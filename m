@@ -1,44 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732435;
-	b=vQWTpXuGv7TTbA8oFTx26uQO3KihdBhdCkEDX/OaEBri4F13D5sL/3YWD/TVGXI8espU
-	 7FKu8GcqmiWrmjRC5r+FF0iw2hYkXj9RysfDA0r56iJWN1Emsc1+Ls8msFIN0PN2Wytmj
-	 ryoaBo0bpDJmyfgXvT16Wr8WpX0QUZ336GnEYMV8WEsbkoYMLWzNasUcJwT8NxUkgJtGc
-	 JpEd1Gblr0Vc3dHHeeALOWZSMHPi3mpQzomgHrZoNPZiDVp2mnnYqHtiG+unc3cRdGcFH
-	 DohFiCz1ibsA1+dLc38ee158jc0r3pywxXjBrNT+QPM6JoKZQXHJIsFsx/WdAIiV9HA==
+	t=1796732493;
+	b=bdG31LK1DrmY6BjVHXXZlyS2lqjKP86wRkfjrYNk+18sb71z1ofBFbAxtLglyj8PpE0H
+	 qL6YB+wLKuOmH/L249VSG2OGknYTeOjQRy5c6QXM9ZMvVGMqiu3tcZmrDzofrTwJQmJUB
+	 jGcjXc0x3zwi0weY3u1uzpcvxxEU7WmACmZxZrmqfTGzwKsHmGTt+4hpoXUp4MJKYX4WU
+	 h8ULqJgRHiK3KXNhmMpi+bFa+mI6FtkzsZz+fvaTZv11uSO2a1uAkkS2Bh2OFnkcjVuo6
+	 U5rGEhEL989bSnHi2GQdxVwR7Qt0GXMVgMK8tDX6/9HTAb1dz5gdnVBoqhlNeC68UZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732435;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=0qI0lg+6yT1InLou+XocS/Cd8WZYqwu0wOWwKkc5CGI=;
-	b=O4tZKcfDd3KssXJ4N3J4akC7/PE8Uq6+3YZq+1Zhis/4xOnacJyNIr1EbxRXnk1kKnbL
-	 fJlaqCxD2iKe0eYXDRa0G4ay7sKBYnZ32r7xj9rl3nwJtgP2i3rWyMcOxxRoYDjmyxx3y
-	 BxDUJn8Uqo4CsYgf7fFvcoAsdIGxeI04i92vSdS1KSxeoPxE0hGg09TqOfAL5KAUgliyI
-	 wwGjBb/sJxiNdA+/55l0FrZjfnB5vPrS64r/V1x0LF/LsiZba7hElKfXfo82J0N0vVPxV
-	 H37K5Z8VbzTcjoNWJOnHj8sJqssgowEkwrbgzbx1E6qHuT00OkByDpv5nw8wbgIwj+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Vj/XgKqSjMDcowP+8Hh2ZyHaFO+vjW7N7ZBtkJr+LwE=;
+	b=FLlFDXu9M0wFxQ47cQbiE8uudtETIDibfnIZgZ7yZlaWs48KciwGPCxG4/ctChUW7C9k
+	 Q1cdDkcIZsG5KspdvBkyP0Sawjkg17fSata8HJuBVah3BAuqyQMt0Y2WU4fazAslmMbt/
+	 atcMyuKH9kd0JaQ2d5XSnzfuFwTygYaATeJOKQBeHqQO2SJ9iXjLTOQB6bqpBtQl4/KTO
+	 nr67FZwshTH18b90b0+L9boqfKNyo3Bt6zGJ/7MRj8g6GtjVznLzNjyqC3RDRyPUaYr5f
+	 4h4KQCFO9gPVlnS3FcHcY14AC8GiOYT/qq4PQLMgwGPWmLWiwSXI8K+REMGuptJc+Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bWLt+gMj;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oyLI05DE;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F93606A31D;
-	Tue,  8 Dec 2026 12:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F93606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4281F606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4281F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bWLt+gMj
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7029da6b4;
-	Tue, 8 Dec 2026 20:20:29 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oyLI05DE
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0621eec70so35970185ad.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 04:21:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796732492; x=1797337292; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vj/XgKqSjMDcowP+8Hh2ZyHaFO+vjW7N7ZBtkJr+LwE=;
+        b=oyLI05DEh+Qt8DqXc0WAPzjzqzAEYUSwwpYess7XC6fch4oYIZizlmjKdakh6WavAV
+         S5FuYf6zEHU7E7bWuZe/B8Fv6yoO0az6zAaCxORs1jahbSg2TjVexnAKQKTYRZ5z9/Fb
+         dPr67IaKSY1F/2quJLbR3cu7Vu1TXLyiCI05ZC6dbX3wtVB4LQcTFv2whHkwFiA+5Elw
+         ynI839SsvcQEdWapTDZMivc6E2hiwydqsU2Alyt8hR/uKE2eXp4Q5z4fbQKZrnQ1iLi2
+         RS2fyH6sXMgaUPuGylrybCuog0fi2MYTyI9W7/KX1efIrPwlu7MB5wuMyG4BlylJkKsM
+         ccbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796732492; x=1797337292;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vj/XgKqSjMDcowP+8Hh2ZyHaFO+vjW7N7ZBtkJr+LwE=;
+        b=XdFEyX6YywX9zmBNJdBW+tih/AxbMrR/yS4lNOpSbfmHIxvpkS5letVUD6KTuIqfEk
+         Fr8BVpjm0TcdEVcCy1fVpKZD1fNCVBjTgT4Wt1M6Sqboi4yvoyAov2FR2tNynpaIU6Wg
+         R8xNSlgkaEUc4ubci8hz9TsYtaBjbQekioprpVA9KEFQRAW4gK3KOl7HuvJkn/9mv3L5
+         I7i2Y+jAxfO3nXU/r7oKSzvpwyPWhC18ssbXhx/b/20AEpJZDW9droSNdjAfGQJnapyf
+         HqEfgYmk+8ffDAhs7LcZJFFLzpp/1CTRQ1+p/hYBNiV3yVWr8jGILkNp+hdf1kN2rSQ4
+         K9lA==
+X-Gm-Message-State: AB4q+uHK+EMge1bHSBzQsasSRyUohkQVLqcS2HJlLTPyjWOqavGrsmz8
+	xzinLHYbs8OtGP5pxdL9LiJEXQDNM8CkE4t+z0JbFcvzTLFyGha3f+mMACIxlfSp9hQ=
+X-Gm-Gg: AZFdTZe2/mGLZjq9BSjMHfDQ1reZoWbR8ishQ9zFoKfYuW5BEki/fOjZFuF7JnT467f
+	QJqAWbqX8PqgdkjtjvD8sfGCPPS04NoTiTIyYqVYtyeAeG+VROIfnyXxiKlbLX5OXKsq80EW5Su
+	LWLGesNHTYkdjg+5EkMspPv/dTeDfortwH+nuGg6qR8x3hZcAqLe0WcWWZNAaM/mSAaq6u729XF
+	hDJdCjc96+jqR+gOfGYVxMyxhGUdKrEl2fCt5fNaqSdQ7m13fMQZFZIJR5uLcdGe38/CSUK/0Iy
+	EFpoTBGEzVgeiIOh5evh5NhNAi6TnByNiVN73Gz6U7/2gPw1WHseFa4XhT0mrNsSWYVX6Wr4GUF
+	ms2VIQKDYsR8bH91dEVNHMMzY+2RhqYyRcVUV5Mo1dbQ6t0ggSiS5NIfxNNteLXEC9yqV+B0d9p
+	VpZ01eNuEFzip6WYaK9g1i5bjPUbQ04zQtnOoZr6sUJYueRVBBzSXABKl6e8KO47iEesIeE/Ff0
+	+d36IBbQMje4IUfHvTCApqoJyUcPvv7dzdDQIudZ0GpTRFvsPwIW0aEyN/fWrcIHJT5Zlo6kkXl
+	aL/w7APffnsfhKRBCx3aD4ykmDvUSMGJTZ4OEE6Li0vuQvHK9XDXuJnCba7W0uR/j7DAKRZ6/JO
+	tWm6f1wo=
+X-Received: by 2002:a17:902:cf0d:b0:2dd:b795:9cb6 with SMTP id d9443c01a7336-2f1ba13413emr135262375ad.21.1796732491946;
+        Tue, 08 Dec 2026 04:21:31 -0800 (PST)
+Received: from patch.eml (n11212090147.netvigator.com. [112.120.90.147])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b796469dsm68207205ad.66.2026.12.08.04.21.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:21:30 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev@vger.kernel.org, dev@openvswitch.org
+Cc: Aaron Conole <aconole@redhat.com>, Eelco Chaudron <echaudro@redhat.com>,
+ Ilya Maximets <i.maximets@ovn.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
+Subject: [PATCH net] openvswitch: keep CT limit pointer type in teardown
+Date: Tue, 08 Dec 2026 20:21:12 +0800
+Message-ID: <20261208202112.54949-1-xuyuqiabc@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -48,164 +97,41 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH net] net: wan: pc300too: request irq after the ports are set
- up
-Message-Id: <AF615ABC-67A9-4961-AE7D-53EA4BC02465@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:20:18 +0800
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Krzysztof Halasa <khc@pm.waw.pl>,
- netdev@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25599241203a1kunm30fe77171644f0
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGEhOVkofGk5KS05CHRgeQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bWLt+gMjsxL7AAW1hQSqeZLf6Df3ASysJ7k0is70UxolwKGXwlscdP3XNJ1P22ql9ZRnFyjPbHQYOrQ+ng8xtcjLHFUxTk9RlnyBUY3vHGJzrcgh9ItLxayiQKG1/AnUYqesrALoiHO+mVtpUeQrPU7YtWExg8ohA1Ehr7IPEGM=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=0qI0lg+6yT1InLou+XocS/Cd8WZYqwu0wOWwKkc5CGI=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
 
-pc300_pci_init_one() requests the shared interrupt line before the ports
-are initialized: request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300",
-card) is at drivers/net/wan/pc300too.c:414, while
-spin_lock_init(&port->lock) is at :435 and port->card =3D card at :444
-inside the port loop that starts at :428 (master 292ac9b693fa).  card
-comes from kzalloc (:303), so port->card is still NULL in this window.
+rcu_replace_pointer() derives the type of its temporary from the
+replacement argument.  Passing NULL makes that void *, while the old
+value is a struct ovs_ct_limit_info *, so sparse reports an
+incompatible initializer.  Cast the typed NULL so the macro keeps the
+pointer type.
 
-request_irq() queues the handler and starts the line before it returns
-(request_threaded_irq() at kernel/irq/manage.c:2137 calls __setup_irq()
-(:2197), which runs irq_startup() at :1773), so sca_intr()
-(drivers/net/wan/hd64572.c:339) can run at any moment.  When ISR0
-reports bits for a port (:347), disable_intr() (:69) evaluates
-sca_inl(IER0, port->card) (:71): the load of card->scabase, which sits
-at offset 0x10 in card_t (drivers/net/wan/pc300too.c:89), dereferences
-the NULL port->card.
-
-Trace from a v7.3 KASAN test kernel with an unmodified pc300too module.
-The interrupt arrived on CPU 1 while the probe thread was held for 1.5 s
-right after request_threaded_irq() by a kretprobe test module:
-
- BUG: KASAN: null-ptr-deref in sca_intr+0x8a/0x120 [pc300too]
- Read of size 8 at addr 0000000000000010 by task init.sh/77
- CPU: 1 UID: 0 PID: 77 Comm: init.sh Tainted: G           O        7.3.0 =
-#1 PREEMPT(lazy)
- Call Trace:
-  <IRQ>
-  sca_intr+0x8a/0x120 [pc300too]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  handle_irq_desc+0x60/0x80
-  irq_work_single+0x94/0x110
-  irq_work_run_list+0x46/0x60
-  irq_work_run+0x18/0x30
-  __sysvec_irq_work+0x51/0x210
-  sysvec_irq_work+0x6b/0x80
-  </IRQ>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
- Kernel panic - not syncing: Fatal exception in interrupt
-
-On a kernel without KASAN the same load faults in sca_intr(); the Oops
-happens in interrupt context, so the kernel panics.
-
-Request the interrupt after the port loop, so that sca_intr() always
-finds initialized ports.  card->irq is stored only once request_irq()
-has succeeded, and dev->irq now reads pdev->irq directly.  The failure
-paths follow the new order: if request_irq() fails, the card pointers
-the loop stored are cleared and pc300_pci_remove_one() releases the
-mappings; if register_hdlc_device() fails, the failed port and the ports
-after it, which were never registered, are cleared, and
-pc300_pci_remove_one() unregisters the ports that were registered and
-frees the interrupt.
-
-Found by a static analysis of probe() ordering in network drivers.
-
-Fixes: 7517c1b78759 ("PC300too alternative WAN driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 403f96c32c9e ("openvswitch: Fix CT limit teardown use-after-free")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261206192628.ueMIjtzc-lkp@int=
+el.com/
+Assisted-by: LLM
+Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
+Reviewed-by: Ren Wei <weir@nebusec.ai>
 ---
- drivers/net/wan/pc300too.c | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ net/openvswitch/conntrack.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-pc300too module built from an unmodified v7.3 source: a test-only stub
-module fakes the PCI device (MMIO on reserved memory, a virtual shared
-IRQ) and fires the interrupt while the probe thread is held for 1.5 s
-right after request_threaded_irq() by a kretprobe test module; this
-produced the report above in 5/5 runs. With this patch applied the same
-test gave no report and both hdlc ports registered normally in 2/2 runs;
-the negative-control module was built from an earlier copy of this patch
-whose only difference is two explanatory comments.  checkpatch --strict
-is clean. The probe order is the same on master 292ac9b693fa, where the
-patch applies.
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index d3326edcabf7..646d3c38a139 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -1633,7 +1633,8 @@ static int ovs_ct_limit_init(struct net *net, struct ov=
+s_net *ovs_net)
+=20
+ static void *ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
+ {
+-	return rcu_replace_pointer(ovs_net->ct_limit_info, NULL,
++	return rcu_replace_pointer(ovs_net->ct_limit_info,
++				   (struct ovs_ct_limit_info *)NULL,
+ 				   lockdep_ovsl_is_held());
+ }
+=20
+--=20
+2.56.1
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/net/wan/pc300too.c b/drivers/net/wan/pc300too.c
-index a91564e..131be70 100644
---- a/drivers/net/wan/pc300too.c
-+++ b/drivers/net/wan/pc300too.c
-@@ -410,14 +410,6 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
- 	/* Enable interrupts on the PCI bridge, LINTi1 active low */
- 	writew(0x0041, &card->plxbase->intr_ctrl_stat);
-=20
--	/* Allocate IRQ */
--	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", =
-card)) {
--		pr_warn("could not allocate IRQ%d\n", pdev->irq);
--		pc300_pci_remove_one(pdev);
--		return -EBUSY;
--	}
--	card->irq =3D pdev->irq;
--
- 	sca_init(card, 0);
-=20
- 	// COTE not set - allows better TX DMA settings
-@@ -433,7 +425,7 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
- 		port->chan =3D i;
-=20
- 		spin_lock_init(&port->lock);
--		dev->irq =3D card->irq;
-+		dev->irq =3D pdev->irq;
- 		dev->mem_start =3D ramphys;
- 		dev->mem_end =3D ramphys + ramsize - 1;
- 		dev->tx_queue_len =3D 50;
-@@ -448,9 +440,25 @@ static int pc300_pci_init_one(struct pci_dev *pdev,
- 			port->iface =3D IF_IFACE_V35;
-=20
- 		sca_init_port(port);
-+	}
-+
-+	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", =
-card)) {
-+		pr_warn("could not allocate IRQ%d\n", pdev->irq);
-+		for (i =3D 0; i < card->n_ports; i++)
-+			card->ports[i].card =3D NULL;
-+		pc300_pci_remove_one(pdev);
-+		return -EBUSY;
-+	}
-+	card->irq =3D pdev->irq;
-+
-+	for (i =3D 0; i < card->n_ports; i++) {
-+		port_t *port =3D &card->ports[i];
-+		struct net_device *dev =3D port->netdev;
-+
- 		if (register_hdlc_device(dev)) {
- 			pr_err("unable to register hdlc device\n");
--			port->card =3D NULL;
-+			for (int j =3D i; j < card->n_ports; j++)
-+				card->ports[j].card =3D NULL;
- 			pc300_pci_remove_one(pdev);
- 			return -ENOBUFS;
- 		}
 
