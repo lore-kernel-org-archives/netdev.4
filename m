@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763326;
-	b=eOkpsNF+Gfry1ByerEuim3Eo2CzQrs8qVLXyb7+HB+wKznhcrkqiI0iNwoutC8SZ/Y9n
-	 1lEhubOOcKr7W/mq0q8NteUJ6ib6scBB6cLDIsC5Yzwf7PYHu6swTWssnNAafHIlhUKbO
-	 eb5i+fwMTq9BGz5fbl81A/xp07IPY0uUhoQhJQzGlXyud4/nDMnsIhjFMogOhetAZq2eT
-	 jjCo8ZyP4LYzff943qhAnzyJv6UvWU/moTm+bBtpXzFID/XSEGD8QEJ21xU1/pEq6sGj2
-	 wf/NZE7PU3XWxTpt8UGbXdcSlurrVzcuRJhijiKZ2o8zd5RTREBMrgLLup2VegEL3Rg==
+	t=1796763327;
+	b=UK1e9Hrxa1O1wpqkoB2XPp+Lghpm7UVvnAuoMXJlQ1BpvMlS9YK5TT9JMRsI80EOg4k1
+	 qx8a/qg+sOmegj+9GbaDJUuwcyqVYMfPz3irzJCeEqaG/zjFX05Dx92TyvfADIjHMw4CM
+	 z36lUPX57BoMppjvNrPllp33wGssEyujgTckXk8Ttav7cb0V+eN35Y7YrKBwwiRBslY4b
+	 f6M/M1p2fIO4IEJD4Lk7ADBXaiuvIsFNAdgGwszovi17tn0w5bak1nyadrh0x0UsFJBhQ
+	 /yuCTJa6SHmRrjTLcDZ/o3c4thsDVnO3iBz9SD6WuFBp8sVpA5sOul4dJR4T2PtfzVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nN5xLl9wbfOycz11lPpOaSsBZZB9d9/NCcdEyvI2Iek=;
-	b=JyUgvmtuE4oBFVHoHiX/ZjBeNg2feKgylQ8qMTvls1MjDVzgQwimiD6yTFaQwMtnB2g/
-	 YcM7OxwxuAyOo4fROtamnhwezJcsES4/OYIK8SDTA0Y1Z+/Y94Sq+xW1Wu8Poa4voz1A/
-	 /Pnqmj53wrr2KWS25D98xctBJOpzoxwWozhEhsZNjiSM7hTfBDaRgP6wt3kgt/WIKVVdc
-	 fiMQn7x6ko6wsppqPUOhHEt2ocZ0grJrL7hqeDmcQ5ED3pBiGl/IynLv8IY6Ng14f3XEz
-	 1SDUghr0DDX7XM46yKQusgPIFgEhOGjSzqqXg8U5vSM3T9I0lwqqVKOkxBWBTrImM9w==
+	bh=dcbWyEHao8CdtVVQpx+OOIMFNh+vkauw3JUr6UzjKWk=;
+	b=5B/HK0AYS/KIRtE2mr8pzU31GXSb5opvSltMK6NeK2lTiVAe3KhDi0gfJ/cyF0G1Y2qL
+	 R0gGBtFH+5nEYSkShEsmEvMlEiTMmMYK6DC9FssVbSfYMpg27dfYV/BY2cx047ow/xPvr
+	 53MbyVxphMN1Xp3/f2qaQ9XGZOIdhrbLdL0zqWwn1RkiS9gGeCfp24ik3b9edrR7qCn8D
+	 jbn1YhZnnA7xvrUB898ZNa0MwlTsm7qKAX/fpw9Hr91ewq2aYkEaWqkPwFoT9xF+MG8T7
+	 L703JuP3oqoF0Z0Lt8fxQnGpF1fsQN1uWe3Z1OXvhHnA0VN0XpbW04rJsLLGvgaNa4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1HHcPag;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bqSaaWI4;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8891606A33B
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 20:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8891606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080D3606A335
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 20:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080D3606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1HHcPag
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f1a4443407so324125ad.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 12:55:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bqSaaWI4
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so97989b3a.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 12:55:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796763325; x=1797368125; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796763326; x=1797368126; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nN5xLl9wbfOycz11lPpOaSsBZZB9d9/NCcdEyvI2Iek=;
-        b=Y1HHcPagIVrqmL4ku727LAep/K9JUvY10bZDJAsPKjlvYvlg9QWhjrRvNZAnmvXExe
-         zu8jFabtUU0cM7ygnzhC06cbsPgpJIe+0qQUnufNUAYiixe8Aa0a3NgP7Ua5EIwTcZ2k
-         jB5mfCPJzjmVbaZhIAIgOcuv3ucSLwdRp27Ug3Ktf5thKAGYDgP/dUviNARYafhy5iVZ
-         PrdCl62EVE6FaJs5iRgwPgBcccsIWFQZnUCbg042mTNYGUcIH3OOzgLy77duzEUTY9a/
-         R41o49glbY302WdiZpQBnHQ1fiQIs5dfXUYSePRJIvinqWf/T81OZw0qrBcBlXCBG9/p
-         dzkQ==
+        bh=dcbWyEHao8CdtVVQpx+OOIMFNh+vkauw3JUr6UzjKWk=;
+        b=bqSaaWI4K9JEQAJLrfGgC8bE8sOCL6xNhDC1eVlFMADnQ5iq2+pzcVc5xKDovCyHj9
+         rM/jIEn7revhdG0MQOqpwjd9xPybLyFkh3oBHL3SOblomhyOfP/+uzuE9X/IELLwC8Y3
+         KDCN+cp8jh11TAPwmqRYoTfDmLCq/q0PE0ZKO7vwi/8pifg99xrgZBRwZc9rUF7PgXZr
+         11sEfdq9F5kEHN9hCjmtj123ScesUM6l1hZivevYjnx6WeqLQLjh0/2xruTQ5eYSNQzU
+         VjHcSvmgoTQrtM2gqc8sVWDWPyZkDOz0Jue7uIUAZYq8Ugu3ZCm3YsqIg/UFbt4UhjAh
+         7n4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763325; x=1797368125;
+        d=1e100.net; s=20260707; t=1796763326; x=1797368126;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nN5xLl9wbfOycz11lPpOaSsBZZB9d9/NCcdEyvI2Iek=;
-        b=A9hRnAnTeKO9gQGVi/E4E4SK4aUQT86enizLuDxCMeYvm1Vbic1vAUUM4qX8fBs6d6
-         xUDRUdFn1zxO6ya84ecyxrKTnvyxfHufWpy5/1+jfRHTncwBfNsmuOxgRt44yrpL+no2
-         y7dk25241+z+/pN0aEXaQlMk3v3Sm9uI7CJMSatsMzCk+q9qYkmJfS8ZuDTQLM+JE61r
-         341B/+jfRFIvSeiMLALBHY+pvHPSfspYnb8a9vpH8CGw7Ln79pKRJ35cJEY0GQFb7rFG
-         ZQzKMkCeeRov6ieaQoaA66yRrMWgaCaEjbgLlBR3o2Q01RHKZ+Pqa3CrGCdIOfg7wAnL
-         7CbQ==
-X-Gm-Message-State: AB4q+uHS5m5bPOWEHXlD14pPeeYf8ifXKgWvCD9CFCDmmIKit0EsOh+E
-	zcyX2iOUjKoR9n/c0YE1yDjo/6V6EKalKjUb1+vSoTzcBw2FI8KJ1iI3
-X-Gm-Gg: AZFdTZfiy9SubA1jUc4bu3xL1fA8FYU50EfD/eTV+fZ1+mAcd/khIO+hNHm74ZsAyhe
-	EWO6S2AR58ikI7KqKdtgFuYjbOz1rrtqnL4gkcow7LKQTOqEHkDfaNV79sQX+Igj/3behww3uyv
-	1k+aGGxhL7ZX+zTCMxbiU5VRkTpd0kBFjC4LSrhlVK2hauQWCLHWItIVhb8bnU0oG2C8i/4gcsJ
-	Y+vM8AzBlBJm1HSP01fNV/ol4vuh05gVqdV0MuYuB/Kkq3NmWeSdwZ+3qyszr17VGNvqyQNI5qe
-	3TmvIyaaPSl28u9RRsmgA1gTn5RgrRyTwaMqRg2jI01n0QcaPkkTtBFKtgu8zXqTCKe6hdIBlIb
-	e/peuTzkROU2zurO75scv63E7ulMSzJc66cKA/Yz98cXCkhMQsf8mXNSnjseKMB5lJ9pJ4Kyney
-	I3+zFV0uqUrG4bJCgcRutW56vZK6RsQyUPxhYkaMQCTHtGVxGmVq9gJWUzRUxrbbwizcpV7k0cV
-	93yHEGU3GpE8siBSU3e6gkKRn9leCNcOF1wxHWZiIcICzVWZw7OUBGKgyfmdPM/OH0EaOS3FHc2
-	+Etrr9IXQiftGkZKvLwcfBTYYBAgGde7cZI=
-X-Received: by 2002:a17:903:4590:b0:2ed:3057:4f79 with SMTP id d9443c01a7336-2f42c55eb59mr4128345ad.20.1796763325234;
-        Tue, 08 Dec 2026 12:55:25 -0800 (PST)
-Received: from localhost ([2a03:2880:7ff:58::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3dde68sm2011935ad.52.2026.12.08.12.55.23
+        bh=dcbWyEHao8CdtVVQpx+OOIMFNh+vkauw3JUr6UzjKWk=;
+        b=g+305A7HJPnA+UI9oc+KNSIaGticSJ6X9yExCKPkxcZnkQvqJ7BLWjy5oQsrJ//IDw
+         vL2wHdoJ1R64GsRhgrjLrTDGRKqigfz1+jCDDjCPiBVL29x87h5lRUaGmV3XRzmNAeBX
+         l9iWFdGUNKxoJsf4xrRoCBHzfFbgMmWjMg02NBARvTncWFnolBlC+jj0Qi0RbkBEA85o
+         XbPwvEhDGmgQlGwAQF34wRnpZH3ub80Mlx/IwdwMKFniyCv0FcGY5naK72de0ZajAORC
+         bF2DVbGbPP6R1x46bvLSPtR5dmUNeM0lXNNMCgzoxm6WFnrSR+bKxm3P2ifCI/u8cae2
+         mI3w==
+X-Gm-Message-State: AB4q+uEVAZqqtYZ92nktlEgPS3+jEVRdxafIE/oczp4ej+lTsMfxjrZa
+	unbCOQpM7imhvRi80EhlrtqD6UcAvxXyWryT6cUpcis/LUx+zMQnNAlO
+X-Gm-Gg: AZFdTZdokKUcslo1D/7fM9mMl9Mn9LDUqvnkcU774+e0zCXlCuhowAQyMIux1Ro2IjO
+	0qwuttK22Douhr5QUCmsOFpOFkkzrZ/DDzuNqyj13efX6eqQ4PKY/Rc788pdy0rCXzjXhKkKVDQ
+	Lmmq+h9ae4p9Aq31R08OHqsISEmqcjnAaseJa+fmsvR2mKw35F7mCUFLNdWIkbbUPfIEoTmOzKt
+	wRMlIBz3FTk7L6KdRNimGKpZJcAfxIX+OpUq6zUp/Duezgv8hmBqxs24XbyUa8p92hxOjaJ+5F3
+	vw5MqkEoiNSgKd/VIe5wR8TeGh8P6bUkrLQHilOy1dxxFC8f//LXC3i4ZlyDlXRmRdgMyuZtdkD
+	BhLMxLWxduAP0c6oF0/HveUmLxAmqxcOOocipjwj0ogWD1h+C12nJpvDDDZ+z2orChOvrIkXOmk
+	BXtTMppeZ3ertydoKLs95+fVOk0OTA9XhWGxQydkl8P03Aqy8dfJqfa6lOi5mbJy9NHeHV7sGh3
+	9CRFKX9BinhvVcYiIPCMuOoGt2vvdBvfhvoS8qVRVmaIq2xUvO+w7YbQYddXtMWv9k/8YPwEaUM
+	Vaa0X4M8h8nyM4oaAsQuJxs8G9ptuVJU5r4=
+X-Received: by 2002:a05:6a00:10d3:b0:8e2:a5ee:b3bc with SMTP id d2e1a72fcca58-8e4fb2cc65emr946235b3a.19.1796763326314;
+        Tue, 08 Dec 2026 12:55:26 -0800 (PST)
+Received: from localhost ([2a03:2880:7ff:54::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d37dfsm386885b3a.19.2026.12.08.12.55.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 12:55:23 -0800 (PST)
+        Tue, 08 Dec 2026 12:55:26 -0800 (PST)
 From: Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
 To: "David S. Miller" <davem@davemloft.net>
 Cc: netdev@vger.kernel.org,
@@ -93,9 +93,9 @@ Cc: netdev@vger.kernel.org,
 	Mina Almasry <almasrymina@google.com>,
 	Dimitri Daskalakis <daskald@meta.com>,
 	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
-Subject: [PATCH net RESEND 2/4] net: add netif_disable_subqueue()
-Date: Tue,  8 Dec 2026 12:55:18 -0800
-Message-ID: <20261208205520.309882-3-dimitri.daskalakis1@gmail.com>
+Subject: [PATCH net RESEND 3/4] eth: fbnic: wait for in-flight xmit in fbnic_queue_stop()
+Date: Tue,  8 Dec 2026 12:55:19 -0800
+Message-ID: <20261208205520.309882-4-dimitri.daskalakis1@gmail.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261208205520.309882-1-dimitri.daskalakis1@gmail.com>
 References: <20261208205520.309882-1-dimitri.daskalakis1@gmail.com>
@@ -112,69 +112,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Dimitri Daskalakis <daskald@meta.com>
 
-netif_tx_stop_queue() does not wait for xmit to finish, and with
-queue API disabling a single queue is becoming more common.
-Add a helper like netif_tx_disable() (which drivers commonly use
-when stopping the interface) but for one queue.
+fbnic_queue_stop() stops the vector's Tx queues with netif_stop_subqueue(),
+which only sets the stop bit. This races with senders who are already in
+fbnic_xmit_frame().
 
-Suggested-by: Jakub Kicinski <kuba@kernel.org>
+Use the new netif_disable_subqueue() helper prevent freeing rings
+while senders are still in xmit.
+
+This bug was found by AI and verified on HW.
+
+Forced by adding a 20ms delay in fbnic_tx_map() on Tx queue 5,
+binding devmem to rxq 5 under traffic:
+  before: BUG: kernel NULL pointer dereference, address: 000000000000002e
+          RIP: 0010:fbnic_clean_twq0+0xa8/0x290
+  after:  fbnic_queue_stop() waits for the in-flight xmit, no crash (10/10)
+
+Fixes: da43127a8edc ("eth: fbnic: support queue ops / zero-copy Rx")
 Reviewed-by: Simon Horman <horms@kernel.org>
 Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
 ---
- include/linux/netdevice.h | 36 +++++++++++++++++++++++-------------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 6c0c38d8884a..18f5eab61b38 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -4994,23 +4994,33 @@ static inline void netif_tx_unlock_bh(struct net_device *dev)
- 	}						\
- }
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+index c0fe89425430..62b67940c13e 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+@@ -3191,7 +3191,7 @@ static int fbnic_queue_stop(struct net_device *dev, void *qmem, int idx)
+ 	for (i = 0; i < nv->txt_count; i++) {
+ 		if (nv->qt[i].sub0.flags & FBNIC_RING_F_DISABLED)
+ 			continue;
+-		netif_stop_subqueue(dev, nv->qt[i].sub0.q_idx);
++		netif_disable_subqueue(dev, nv->qt[i].sub0.q_idx);
+ 	}
+ 	fbnic_nv_disable(fbn, nv);
  
-+/**
-+ * netif_disable_subqueue() - stop subqueue and wait for xmit to finish
-+ * @dev: network device
-+ * @queue_index: sub queue index
-+ *
-+ * Stop the subqueue like netif_stop_subqueue(), but also make sure that
-+ * ndo_start_xmit() is not running on it once this function returns.
-+ * Does not synchronize with xmit of lltx devices.
-+ */
-+static inline void
-+netif_disable_subqueue(struct net_device *dev, u16 queue_index)
-+{
-+	struct netdev_queue *txq = netdev_get_tx_queue(dev, queue_index);
-+
-+	__netif_tx_lock_bh(txq);
-+	netif_tx_stop_queue(txq);
-+	__netif_tx_unlock_bh(txq);
-+}
-+
- static inline void netif_tx_disable(struct net_device *dev)
- {
- 	unsigned int i;
--	int cpu;
- 
--	local_bh_disable();
--	cpu = smp_processor_id();
--	spin_lock(&dev->tx_global_lock);
--	for (i = 0; i < dev->num_tx_queues; i++) {
--		struct netdev_queue *txq = netdev_get_tx_queue(dev, i);
--
--		__netif_tx_lock(txq, cpu);
--		netif_tx_stop_queue(txq);
--		__netif_tx_unlock(txq);
--	}
--	spin_unlock(&dev->tx_global_lock);
--	local_bh_enable();
-+	spin_lock_bh(&dev->tx_global_lock);
-+	for (i = 0; i < dev->num_tx_queues; i++)
-+		netif_disable_subqueue(dev, i);
-+	spin_unlock_bh(&dev->tx_global_lock);
- }
- 
- #ifndef CONFIG_PREEMPT_RT
 -- 
 2.52.1
 
