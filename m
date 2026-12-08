@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755753;
-	b=yGWZXld3cFNwNY95bfDeQlMx66G+2ZqOnVnVgm/J+hC3e9ygcHMOoWq/sBgK5ubcOswD
-	 9l5MHX4fdcoCEmcP6vSl9p7MJWUcyCafInTqqnl8Oq/Vhw16SSckOPM/aX5JZN+h7xNZM
-	 8oO2GBZcj572h9KFXC5Nnzt1LkWnUBVi+9kMaTj49M/eWBudSSqDwwwJ8i4JObPd7oSXq
-	 uPn2R6iToJYlT12zYeA6ogMtqpMCWA64FbwDTnuKzSUNZhoCEUw/hhb7/oOMxlYO8tUT5
-	 IkIuegHW2KUNpXz03NPr4rpB+Pq8Wkp2CtGWNW0noIzNOA56PtiEN5jVuGzWL0LtJug==
+	t=1796755756;
+	b=3cSUeKlneUXfdv7tzYQvv24m4x5p8Vj12vuzJbO2E8wVhDtyELa4L+gf1hCXZhLaSo/Q
+	 HOI6FYhoS7bB2BgMSTJfGX3815BWNfV4VvUwOQRRF0SQM4v0AkQh7z+BGIEAy8O4U+j83
+	 lvxa3/Dtw1uOPPZJ9UFeE+Hpo0yK2vVAzBw1PUPm4BKt1e49fiuAfYbBEqo6SBG29IYqq
+	 TVARKIZvcw2ag+C+0OdbQmYwz93be0jp6CwedJpxWTyepdVsB1QG/LjDwANA0Hm4Go7Bb
+	 vYDXWGeKQI5OfAiJoz3L3484v75qERBzPF1l0s4HWzqLPIx7xpXB9SBtgRj6hz3ueeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755756;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tb39/vZV/e2mNVCvdKedq0xXyhMVU//GMpTAc7qygiY=;
-	b=xbRRC6h47D/vB3FjJi52dIHBW2c7QUMjMJiJ/7owXwPjEKQ5+Tiogq07vJunIzT6QB2n
-	 e1b/43KRjv2Bj0KfBKt3WRvZQdkbZa07p3KpQo4cVvPY/DUdV12zhhOi/+oJZ10+OVitB
-	 YG4Q3W5j8JQZXBQ3wsyO6NcWzk77bztrNI84BnFQCe8wyZZ5UbSSIi6wwUWge5HYPVqc/
-	 HyAL7VmMSH4LE9r1yUYjlgVhXRXNpgBIbMh6sK2na0+dJoQG4x5paF0ircajAly0Jd7cj
-	 azUgxH/rpKkKZYLZ2k3g/3lFBic6kZseGDw41ksb5Bxj8FkVOqzB7MN0pARwqByY5Fw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aUNquSGWyORcZf2pcMJM8Dpw+uKMVWZvZPMiEvFCJsI=;
+	b=IvuakZe46XKaZQ4B6c0qCYEo96XGK9UoUehfIAQ0ZQ9vvGkEUpr/WU+sbGCqcHJ5PUta
+	 zwyZ9Q42RdWhSTDwgZrZGN7nfXpiN5BWq/9sGVlNMSaihp/PhfaoPjh4DtqK0sZZ8hxbj
+	 hUpYeDvTI8slg52QK+kfDg2dumUBGG7HZ0UKYA3l241miIQ3uBi3fU+kzCJVJEXwTHHap
+	 x4BdOXxzySb9Ko3kuULgEviZaDIWGhhW99x28QRFV2d6oFvt+a9x9PZedpab1EbjERJkO
+	 p8RPyDdwLijx1FCPYdOFeOsfRjEdEEka+htxs/qlFhiLr6gD8Luehm2Eo2j8Ml2IqFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtZoFIL5;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6uaZzl2;
 	arc=none smtp.remote-ip=209.85.210.171
 Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6321606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6321606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8FB606A33A
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:49:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8FB606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtZoFIL5
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so67384b3a.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:49:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6uaZzl2
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso697462b3a.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:49:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755752; x=1797360552; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tb39/vZV/e2mNVCvdKedq0xXyhMVU//GMpTAc7qygiY=;
-        b=xtZoFIL5AJY3d9DpwV5G5qX51zF/ho5Q3miemcdoZ4UonsTarF22agDgz3uiOYiRaF
-         8+VJaI6N2ozvorpVgmNBz30/NR44upwaFY233ztUEY7vlSwT6aFjWm6lghL1RxhoG/rT
-         KA/HSvCWKDuxIDFeXxFuMlotRCSATE2yTCghh6od0CtD32gAnBJYhQkhg552bL0VjpBC
-         DSf71y0Ok+p8K0qEFFs07l1U4NAcu2asOjijhfmXOPC90t48EqXDnt2842Hn7FN3Y9vz
-         YIBFenMCMrVLMMG7eg9epN4jX+ajjd6ASEJfXfp9BOe/ZV5Kap2jHfykB5DTdylWZ+tt
-         ahJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755752; x=1797360552;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796755756; x=1797360556; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tb39/vZV/e2mNVCvdKedq0xXyhMVU//GMpTAc7qygiY=;
-        b=BAVw2pe7REkEtzoQ/k+zilkijrGKH21qwPRcKodcHXbsMUl+3Opdx7WDPWaXjZddzu
-         gCzAUxc4NOrKM56mtAc2vLDztaq8ZdhQRh0qRIDVtvkK/E9sQQ7LhLltGtJKGsD/Ut2b
-         d4XDSIikLhxptRNwAEqOAKuk2beIZfPiPW5mcDWlqgSM53ZyY/5kohsqhQa3/g6l9HZt
-         GLgchH8TUDbjR3Bd4yd5N4lofe28qOsUesas+v9afcxQORx6clJtmy8ph4tAIQLnqMFu
-         D2+4PA7cYaNl0SJfKvm/+yrhlw1uxCSByzv60wNiEUFJS42iQ1ftPj4TOVOugB8+Jg6b
-         TFIg==
-X-Forwarded-Encrypted: i=1; AL+hErE0N5JjvdWzar/ZF4iqjLfGWn1mBmm+alNd6sayCvSFim761JEz/7HfY+vov/etJ5I5EXagrtk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoMdDzG/kuXTB1PqEu16mh1SUze/qcqPFyDAoXUxeTloVhwnDD
-	eT2By7cZOAQNcC77RhXLXWpjiGnoyprpWeu46SGm89GMK6f9nwp/r5c=
-X-Gm-Gg: AZFdTZdRSLmHuU4SY63yMamehmJO3QJKlorj+zUw57bSuht6qPIMHHEgVc52IUVI72C
-	qWH0ZKhuraSWIwMh4FPf6houT1lfifN3YELFwKoX0DFQqpwPwPdUapvKYFw5bA7lp1GWsr7bNPW
-	hjqI76TiiA2bMDGTdtimMSl4S3cw7amMDRGTxPMGBcv5kKjtlfoZRxZKhPqgESiJcosx1ss8DIc
-	MfXHOh7EGdPrv3x/wL1ulV1DtAtUUOp7hBFGI+vdbc3dO81l6ex8BXqgsVdoQkwGbbvUArEEfTj
-	NELTdfRxPyPkFI6seTMyxyPp6KmhtSrUQxHIDCm37nOCjvJfHgmjxxr7NxcQLAFtEs6GURGVN5V
-	rD66qFPlUUUO5m3kvQhf8txGU/0Ar+c+Z6x1leKxXpkN9/5LHrqmBcOvOBAxkGAWrk7JRxEenIo
-	wv2wXgHZE6NXT17pKgeKHbyl8Y8eZgt4eSX6BUw7YXRY8vCk5T2U7dPDs7oQ8825b24kVdTU0lq
-	mHoSzzYTQ9LeN9o/PlSQmefYcECg3jO9dQRwYiOZggq364D5SSQ6HyaFv4lbj3oDRVa07/GLoRi
-	AV7zKYpvqWsgpao93t3K3ZH/mQbaBep2ASy1+pSSXcB7w+f3FvZv6wxT+tBDg7EhxzDP
-X-Received: by 2002:a17:90b:564e:b0:3ae:9944:3bf0 with SMTP id 98e67ed59e1d1-3b86f6d73camr475478a91.34.1796755752148;
-        Tue, 08 Dec 2026 10:49:12 -0800 (PST)
+        bh=aUNquSGWyORcZf2pcMJM8Dpw+uKMVWZvZPMiEvFCJsI=;
+        b=w6uaZzl2qLUjiAJlVA+PIQD02NmeNR+OOOcqMkd7aYpjxRXKSyTkRFT0Rs1zLBtgDE
+         uC0OkRuc3uM1x7yy4tAPSPj+H8L+teuGqb3Qy9Z0RC/OONInZjGq+UyqAaiZ+e9cNCZ0
+         fX4MLSRAFP7uzAtY8IUBxro17A0gKvWrD85hE70STqEhPWE0jW9gTLHd5C3Cq/mNgUG0
+         +JiPitJUyT6myv2yGyHwoNhPHM1f0rC7pnZPpzHt/42r5ST72ic0bE1ZQlttc4jw6BOn
+         BPMCS3cYWgPe4zwC+fKkl4HBFhIvrqWL0dNQPF9+SjUapH24XtqPV7rDPVENqwllE5HL
+         gz6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796755756; x=1797360556;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aUNquSGWyORcZf2pcMJM8Dpw+uKMVWZvZPMiEvFCJsI=;
+        b=ktuwPePZzHJh3pJ1Rl91nkGR5i1jNmV9kTynOGJBmEjaDqmu/i0JlcKeRlfL3sHjaO
+         tmeTgMOfEVLtExUtCtB6K03IISEK322lcLMXqQzi8g6tVaUu6r0snCkl5xM9w374Hit2
+         s7az8p2HYxjhtOwJBhzJt4L82NuqYz4LFyZhbl+UgWpQSQDpTdmUBgCaLoC5i//acg8w
+         pgDDqWrKojHkG8YJn/F1NEuezTgH4u5KDvrk/VJmwU8RKOI4STLG0JLWpG8bC7p/mag4
+         qDN4BXb8aXlMIYkCdyu4UcXqJqJo1bENtIH5107XD0769sLJhVcRO+CDTp6cRNbhox5J
+         eKBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRoijyMRyhxJjrz319c82OpFKAB2kx3jF6EFa/w1SFxTHUBU7x8X3f18d2vqv3voqkv0nsnA4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjVkGZXwucWf4Z5SFZskidkwfsTaJrd6w5UcTf8g01/6d/nIcd
+	SsDlyTL0Grw1Drc5T5vYyNuD9ykLUR7cCmBSvQ+zmDmoMSywMKTKbic=
+X-Gm-Gg: AZFdTZddjff6+tGrFjnv/3Ul8/bhZ6lBkmjfpJDdS2vuPvekVpB62UZ60fvBSfo7oEE
+	9Cq2w0mSKHrm9emnstOUQH2J0rGylIPVoAXHg42m7J2fRFj3oFzxrO56TyN6c3SFZuQ5B955IEA
+	SRTNzKVai6CbNBmi8NaUxIG2HNawP36FJ5nQ8SmuFrTARPUiCBOvlpHuHYZnjCL70s6Zr1X8aKW
+	l5Vyu71EM1pcEz7DdyZBjc9EH4w++qDBjrFdNFLhPmbep9zOoL1LDtUZFSAgt90CCSBegqyskIj
+	9fdS2CBpYnK8a6QAf4GfvG075BjZFv6RReU2WDeah6K59p29Z9cjmvN68VnFTBJkrsyWSUI3tgm
+	7RB/Coab7JYXjsupRH4wWfr3RATVt1hl5H6+7aPVt9bZPnFVErypLsK8FdZanIx2wsdhzqLhpMi
+	izOzZhbAL0HJc8ep6W/6TYYm66WjGRFL7BLzhVX3CI907LbtZ5QPaFGSlAMcn0KcL9LpjVlwIae
+	/MI41ZaDTqUHqWrrMYLXEgjqgs7gu/lw0yEOSxr8n/o8STcReM9MYU2wQzipBq/125UEfYOIqlo
+	MZBBqVKRCT4E7QGLJbTEnHoICo37Qx0RPRqdXL1uDj5B0C929Tp3V7PJTkH4lhnJdI+j
+X-Received: by 2002:a17:90b:2e03:b0:3ac:b6eb:e0de with SMTP id 98e67ed59e1d1-3b86f117289mr397714a91.4.1796755755663;
+        Tue, 08 Dec 2026 10:49:15 -0800 (PST)
 Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b86fc96b20sm414465a91.0.2026.12.08.10.49.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b86fc96b20sm414465a91.0.2026.12.08.10.49.12
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 10:49:11 -0800 (PST)
+        Tue, 08 Dec 2026 10:49:15 -0800 (PST)
 From: Yige Jiang <yigejiang86@gmail.com>
 To: Madalin Bucur <madalin.bucur@nxp.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -90,10 +91,12 @@ Cc: Yige Jiang <yigejiang86@gmail.com>,
 	Russell King <linux@armlinux.org.uk>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 0/2] fsl/fman: Free the MAC on probe failure and removal
-Date: Wed,  9 Dec 2026 02:49:07 +0800
-Message-ID: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
+Subject: [PATCH net v2 1/2] fsl/fman: Clean up the MAC when dpaa_eth_add_device() fails
+Date: Wed,  9 Dec 2026 02:49:08 +0800
+Message-ID: <20261208-fman-mac-free-v2-1-64835ff26542@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
+References: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,52 +108,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac_probe() calls init() to set up the MAC, and init() registers the
-MAC interrupt handlers in the FMan interrupt table. Nothing in mac.c
-frees the MAC afterwards: neither the dpaa_eth_add_device() failure
-path nor mac_remove() calls memac_free(), dtsec_free() or tgec_free().
-Once devres has released mac_dev and the register mapping, the
-handlers are left pointing at them, and a MAC exception after that
-results in a use-after-free.
+When dpaa_eth_add_device() fails at the end of mac_probe(), the error
+is returned directly, although init() has already set up the MAC.
 
-Patch 1 adds a free op to struct mac_device and calls it when
-dpaa_eth_add_device() fails. That path now also drops the device
-references it leaked, which is all that v1 did. Patch 2 calls the free
-op in mac_remove().
+init() unmasks the MAC exceptions and registers the MAC interrupt
+handlers in the FMan interrupt table. The handlers are passed the
+fman_mac, which points to the MAC registers mapped with devm_ioremap()
+and to the mac_dev allocated with devm_kzalloc(). Once the probe has
+failed, devres unmaps the registers and frees mac_dev, but the handlers
+stay registered. If the MAC raises an exception after that, the FMan
+interrupt handler calls a stale MAC handler. The handler accesses the
+unmapped registers and passes the freed mac_dev to mac_exception(),
+which is a use-after-free.
 
-The free functions unregister the handlers but leave the MAC exception
-mask set, as the existing init() error paths already do. This series
-does not change that.
+The error return also skips the _return_dev_arr_put and _return_dev_put
+labels, so the references held on the FMan device and on both FMan port
+devices are never dropped. The fman_mac is leaked too, together with
+the lynx PCS instances of an mEMAC and the TBI mdio_device reference of
+a dTSEC.
 
-Both patches were compile-tested only: arm64, GCC 14.2.0, W=1, with
-CONFIG_FSL_FMAN=y, CONFIG_FSL_DPAA=y and CONFIG_COMPILE_TEST=y. The
-fman and dpaa objects build without new warnings. No FMan hardware was
-available, so neither path was run. The series is based on
-next-20261109; the five files it touches are the same in net/main.
+Add a free op to struct mac_device, set it to memac_free(),
+dtsec_free() or tgec_free(), and call it on this path before the device
+references are dropped. These functions unregister the interrupt
+handlers and release the PCS instances, the mdio_device reference and
+the memory.
 
-Changes in v2:
-- Also free the MAC on the dpaa_eth_add_device() failure path, and
-  describe the stale interrupt handlers as a use-after-free rather than
-  a leak (Paolo Abeni, Sashiko review of v1).
-- New patch 2: free the MAC in mac_remove().
-- Cc the author of 1dec67e0d9fb.
+dpaa_eth_add_device() fails on an allocation failure or when
+platform_device_add() fails. Before commit 5d93cfcf7360 ("net: dpaa:
+Convert to phylink"), mac_probe() returned 0 in that case, so mac_dev
+and the register mapping stayed alive. The device references were
+added by commit 1dec67e0d9fb ("fsl/fman: Fix refcount handling of
+fman-related devices").
 
-v1: https://lore.kernel.org/all/rc-b1-20261110-vc-177-85d2478ac4b9@gmail.com/
-Sashiko review of v1: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/rc-b1-20261110-vc-177-85d2478ac4b9@gmail.com
-
-Yige Jiang (2):
-  fsl/fman: Clean up the MAC when dpaa_eth_add_device() fails
-  fsl/fman: Free the MAC in mac_remove()
-
+Fixes: 5d93cfcf7360 ("net: dpaa: Convert to phylink")
+Fixes: 1dec67e0d9fb ("fsl/fman: Fix refcount handling of fman-related devices")
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
  drivers/net/ethernet/freescale/fman/fman_dtsec.c | 1 +
  drivers/net/ethernet/freescale/fman/fman_memac.c | 1 +
  drivers/net/ethernet/freescale/fman/fman_tgec.c  | 1 +
- drivers/net/ethernet/freescale/fman/mac.c        | 8 ++++++--
+ drivers/net/ethernet/freescale/fman/mac.c        | 3 +++
  drivers/net/ethernet/freescale/fman/mac.h        | 1 +
- 5 files changed, 10 insertions(+), 2 deletions(-)
+ 5 files changed, 7 insertions(+)
 
-
-base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
+diff --git a/drivers/net/ethernet/freescale/fman/fman_dtsec.c b/drivers/net/ethernet/freescale/fman/fman_dtsec.c
+index b8d70c0ecb6c..87fbaf93bbcb 100644
+--- a/drivers/net/ethernet/freescale/fman/fman_dtsec.c
++++ b/drivers/net/ethernet/freescale/fman/fman_dtsec.c
+@@ -1424,6 +1424,7 @@ int dtsec_initialization(struct mac_device *mac_dev,
+ 	mac_dev->set_tstamp		= dtsec_set_tstamp;
+ 	mac_dev->enable			= dtsec_enable;
+ 	mac_dev->disable		= dtsec_disable;
++	mac_dev->free			= dtsec_free;
+ 
+ 	mac_dev->fman_mac = dtsec_config(mac_dev, params);
+ 	if (!mac_dev->fman_mac) {
+diff --git a/drivers/net/ethernet/freescale/fman/fman_memac.c b/drivers/net/ethernet/freescale/fman/fman_memac.c
+index e2d8c58deef0..7ccc6cfa4bae 100644
+--- a/drivers/net/ethernet/freescale/fman/fman_memac.c
++++ b/drivers/net/ethernet/freescale/fman/fman_memac.c
+@@ -1175,6 +1175,7 @@ int memac_initialization(struct mac_device *mac_dev,
+ 	mac_dev->set_tstamp		= memac_set_tstamp;
+ 	mac_dev->enable			= memac_enable;
+ 	mac_dev->disable		= memac_disable;
++	mac_dev->free			= memac_free;
+ 	mac_dev->get_pause_stats	= memac_get_pause_stats;
+ 	mac_dev->get_rmon_stats		= memac_get_rmon_stats;
+ 	mac_dev->get_eth_ctrl_stats	= memac_get_eth_ctrl_stats;
+diff --git a/drivers/net/ethernet/freescale/fman/fman_tgec.c b/drivers/net/ethernet/freescale/fman/fman_tgec.c
+index 23db0bc6656c..fa654b9f709c 100644
+--- a/drivers/net/ethernet/freescale/fman/fman_tgec.c
++++ b/drivers/net/ethernet/freescale/fman/fman_tgec.c
+@@ -773,6 +773,7 @@ int tgec_initialization(struct mac_device *mac_dev,
+ 	mac_dev->set_tstamp		= tgec_set_tstamp;
+ 	mac_dev->enable			= tgec_enable;
+ 	mac_dev->disable		= tgec_disable;
++	mac_dev->free			= tgec_free;
+ 
+ 	mac_dev->fman_mac = tgec_config(mac_dev, params);
+ 	if (!mac_dev->fman_mac) {
+diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
+index 29c2fa2be837..6421e1bb554f 100644
+--- a/drivers/net/ethernet/freescale/fman/mac.c
++++ b/drivers/net/ethernet/freescale/fman/mac.c
+@@ -307,10 +307,13 @@ static int mac_probe(struct platform_device *_of_dev)
+ 		dev_err(dev, "failed to add Ethernet platform device for MAC %d\n",
+ 			priv->cell_index);
+ 		priv->eth_dev = NULL;
++		goto _return_mac_free;
+ 	}
+ 
+ 	return err;
+ 
++_return_mac_free:
++	mac_dev->free(mac_dev->fman_mac);
+ _return_dev_arr_put:
+ 	/* mac_dev is kzalloc'ed */
+ 	for (i = 0; i < PORT_NUM; i++)
+diff --git a/drivers/net/ethernet/freescale/fman/mac.h b/drivers/net/ethernet/freescale/fman/mac.h
+index 63c2c5b4f99e..bd2b2af09e4a 100644
+--- a/drivers/net/ethernet/freescale/fman/mac.h
++++ b/drivers/net/ethernet/freescale/fman/mac.h
+@@ -41,6 +41,7 @@ struct mac_device {
+ 	const struct phylink_mac_ops *phylink_ops;
+ 	int (*enable)(struct fman_mac *mac_dev);
+ 	void (*disable)(struct fman_mac *mac_dev);
++	int (*free)(struct fman_mac *mac_dev);
+ 	int (*set_promisc)(struct fman_mac *mac_dev, bool enable);
+ 	int (*change_addr)(struct fman_mac *mac_dev, const enet_addr_t *enet_addr);
+ 	int (*set_allmulti)(struct fman_mac *mac_dev, bool enable);
 -- 
 2.50.1 (Apple Git-155)
 
