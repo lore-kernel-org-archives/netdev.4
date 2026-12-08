@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694937;
-	b=UE69rTFU+EYti1sfprB9IX4hxODkFJ4BanCz0aafeqJhjC7pwIY8tNIixUJMFW8bNShI
-	 Bwt1l96LnzUXZf6H4bSmrrbAz9Fth5OBQnw4k/1wsr2BACSujv2rHQN0AXv74pMmsL0ZO
-	 KIhzOkmRxK19EQbS6k0Q8gyQICod+Nlrk4mtb36/mS+8ezb5zWO5mw9MwSSa7yROVolgh
-	 /HzPWn4fm+LQJHFfAavZhxwDWGwl+L/VC+fxHJOA4YWVoP1hvS6cUR+zTNhv08PXyilZ1
-	 zy0p0gk+Yb1gmVwjG60i68pp8RfsBs4tFkNONTpOYfOfmSpoB2ba7HTXjfXNyN8+Vnw==
+	t=1796695076;
+	b=kShmiOjzUWfOZ7nifG9wcMm5uRyFaElJZMPsa56gwK7lRDCDKpRBsUAqeeXzhQRH/oXg
+	 wTRL8gJix4cOYbPZDjnnxZn/eaQDsYbdhYG+2i2+9VX+92kEBaaB37nFhSijhYcLbnyYB
+	 sDe3nJvEEfv6I3S8xIgtcaC8/cZyoN1gsVA0EUjGHvbvbdv0PqlKHGYjdBtUqBRAFB/mc
+	 fDOe6Y1U6GQBFNl3PDWW/7qFm2vMVPzBkL+R/JYBfijPXhMn/Bcc3yclK3nl0thOOD6dK
+	 yA1wt+i4sPz+IwnnjQJG4GDbbHj5zoQH1+Kx13KBXWaGWbFj1Gc9VDciP2r+l82LRPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=GD5bPw1hpWJ0mMJFrtInislvHn5RUDjA2Qlwmoo7p1w=;
-	b=IxZzmk7ku4YTeO2dBJkrk0v9iOYUZagDj6eD7OQsKHmJlwtMWMuyBm8PtZ4KSk70Wykf
-	 P8IBpTXd+ukm5N01YKc4s+LBGsxRncbJuFiIyw6wR1TPg39t+O2BcIX9AztLmT0T69EAT
-	 OR54oOOXUlatGIAEA3B0vbIG/107QG/0cCNqiflQ8LvISXGDjAK5lrB3n4Okj8DvJ/w6i
-	 Ij/+muZb3zbxn62yeeq2mGnG3oOw78o8/YKSwAneVea9uFAzCMfilX+L6ZfBhlDNidkJD
-	 WCw6eg7vq2MHGiPOXV6AigWs8JWtQsC34H+5dR/q7IlBBYiKaHtR1hGIwfDfbhyyFAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695076;
+	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
+	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LyXFiOgSd/gS7t17gC6C4jnHNJdK0hrmfTDD2nscfFE=;
+	b=Zfyyq4JC4M8rIMJUg7zCvq2wHFJgiORk18lxm4Pt0kKGooXo4Xo2aYkmkJwjp5YDr3DM
+	 km0mbjX2SuXAGdgHCfA3rN4+G4h3QCr4R+VRldtcNtufxO/Vu24H/6SpvquARuJqisnPP
+	 +V4euIMGHMWxHhdNqZ+2Q34+lKz++tnc/AYtrj4Ie6izt36CFFXSNOxAJsKGzZShcJp7b
+	 NhHKauDjSX80jvyQI7M20sa391NMxJ0j0F2qrP7Y+NN7OlpIMQyJcecphnlDi6/o5ay5s
+	 nyC2KgeItPXsl0Tkye9TePW58zzqA+fC9Fo2z2U24cpqXNxKUold7WDCEIWpycJnowQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXEFIiRm;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BABC606A32F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BABC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXEFIiRm
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1987426a91.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 17:55:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796694937; x=1797299737; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GD5bPw1hpWJ0mMJFrtInislvHn5RUDjA2Qlwmoo7p1w=;
-        b=qXEFIiRmOJ/GFTok2YdoFmaNAxZBXYiIAFVlxXUuPj+85Rb/RpkszPaulIe8o1CKNf
-         1CoWEg9kh1gK36/sCkQ4OKxMM1nEyPpFSYygDx8LEu0zKTugUry3Ouaz5kgNiqZhz2rS
-         bMYSOhkVEty67TRqjeW/QI9H8+LdSWp3TSIiZ9rilOTlQnjiQwsfFH5Y4RkNoTgsMhPf
-         IMVlMP4IEUiA11nRjSkcaGPJN5Etoiz+YWHcff2Buk/4Nx0f/FXKLYvVebCe21Qsz6WM
-         5t4G6r94CVRU+wxCXBQ7upljQTLZjyeWEJUQyIHHwzUQRLqe8MXm4ZaNatEAUA3Rq8c8
-         Xj+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796694937; x=1797299737;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GD5bPw1hpWJ0mMJFrtInislvHn5RUDjA2Qlwmoo7p1w=;
-        b=N9gKr3wrtq9cc0vSWCb9auw6oYRo2C0rpjxNjfmZfNCSQVTUK1jpWyIdOt6nQwKBGZ
-         VOYfDbwrLKoRAnFqCzQQr9+dK/Hkg1f0M5/k5UeLufM2svfxBrubZnCA/OCgcub9qQu/
-         jBRhkOPetcMrmMJCkW71lmypPghqxqF6sPtnvW4sjzvT2NR83ufb3CYcOZ9CJPoTifGJ
-         z2OdkouywwAiXz4+pdsCO7QdYjES9L3ap/BSZSTXlm2uiBXw4QiBhCY40g/wJSpnpHR/
-         teAVwyCgKuaXTSx5lewymcjLPRW7LdsfsKq6FgbNVg26bdPsY+YDkc5CBRglliwCvGyG
-         ZZzA==
-X-Forwarded-Encrypted: i=1; AL+hErF7unEYOPdRghkE/h02365f6AjTD3GBnFsDWlpf7ox6yfQFOOlHHh9ZnYW10ins462B7QFeBw0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcyK7oe3XQAabKVH2bUxbN/hPNfGuijEdr4mR3vvS/21i/KHDc
-	Xu/TXJHS+lR4mk8fopTYTZOMU0TOhpkUylUOi8F/4gig8UbusoRle01W
-X-Gm-Gg: AZFdTZeCzqhTrDMz8YCXk8n25F9/NW9vmM1M0dyPS6ztzzYffhLOasYZNzxnT8Rwf6K
-	HjFGZ3jjVr4Rqeanf/uIjoZr1ybPqjhh/fg/Hvdcr/YA1UtOtBAKGdEzYKKl9ryc6nT2INty3di
-	xWLHVbqaYDctbInWy1YONTZVdgdvxbT5CHhBiLzU2/w7R+Qeu9UZT1aPiDmBfst7WDBqnOYDAef
-	3+ae5fjxmrTq1T8hhEeuphC9yEC77fQyjCQBNpS33bosg/ADQnkkgZuCI9aG+K3HcOHosPJHHCq
-	R6jfK5aTojoNUAb/8KPtDdewrTKx+vj/jNwviUhQkrHSAg1tHAAS6rS+AN4jfBLY5v3UxGfzfM+
-	oGj2aVakZ0BqlcO18w2s/z+RnGIynp7BZID3eigK8aDKPP3Dqtc8CDOmxTqwGY0fvRQ/SHQ6l/m
-	Z2IEQeGvxfjtRZJGp+hGbhB2tHoP/pB0zPqSpmzpV4/SjVz4+vumjBkGP+tOzEkI2FxkSGVmuuH
-	LCI6zmaGSNdlyIVyjdrqZbK6QPsHVqn5eGwMG7AVDqPVg5t9o1YZ/LISvE2p52GjSCl8W8prJ+d
-	owwSoYZ7ib5cDcFtruFk1Kfnp/Q9sNZWfyOG5u5zXBNs
-X-Received: by 2002:a17:90b:274b:b0:3b4:d22:85fa with SMTP id 98e67ed59e1d1-3b5e0600e4dmr10017866a91.14.1796694936804;
-        Mon, 07 Dec 2026 17:55:36 -0800 (PST)
-Received: from 1.0.0.127.in-addr.arpa ([2001:df6:11c0:e720::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd1d740sm1573387a91.6.2026.12.07.17.55.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:55:36 -0800 (PST)
-From: Qican Ma <goonsomeway@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net v5] net/smc: serialize clcsock release against CDC
- receive path
-Date: Tue, 08 Dec 2026 09:55:27 +0800
-Message-ID: <179669492767.12253.11078795235027202189@gmail.com>
-In-Reply-To: <sashiko-outbox-254375@kernel.org>
-References: <179657019280.87140.86612621177254460@gmail.com>
- <sashiko-outbox-254375@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66AF606A697;
+	Tue,  8 Dec 2026 01:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66AF606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 8 Dec
+ 2026 09:57:44 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 8 Dec 2026 09:57:44 +0800
+From: Jacky Chou <jacky_chou@aspeedtech.com>
+Date: Tue, 8 Dec 2026 09:57:46 +0800
+Subject: [PATCH RESEND net-next v7 3/7] net: ftgmac100: Add AST2700
+ compatible support
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,20 +49,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
+References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
+In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Po-Yu Chuang
+	<ratbert@faraday-tech.com>, Eric Dumazet <edumazet@kernel.org>, "Heiner
+ Kallweit" <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "Eric
+ Dumazet" <edumazet@kernel.org>
+CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
+	Andrew Lunn <andrew@lunn.ch>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=2037;
+ i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
+ bh=Fhi2QQE0gYXCC0ZbXJOZaqvp8cju90o459tkZDIGBG4=;
+ b=eU7Drf1lBV3xGLoud14Dj8vsD/e9P+UlQNvpv4/vBxgfbp9RdGVqxKVm+mmPpxQr+TkJNuAwi
+ hmgI/3eH3JeCnTTrG3lEU83QfxBLaOuK9nlXRuM9Lq5F/hcVw8a6KWc
+X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
+ pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-Hi,
+Add match data for the Aspeed AST2700 FTGMAC100 controller and wire
+its compatible string into the OF match table. This lets AST2700 device
+tree nodes bind to the ftgmac100 driver.
 
-Correct, and thank you - this was a v5 regression. abort_work is
-initialized only in smc_conn_create(), so closing a socket that never
-connected (socket(AF_SMC, ...) + close(), which reaches SMC_CLOSED with
-use_fallback false) would run cancel_work_sync() on a zeroed
-work_struct and hit WARN_ON(!work->func).
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
+---
+ drivers/net/ethernet/faraday/ftgmac100.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-I have sent v6 moving the initialization to smc_sk_init() alongside
-conn.tx_work and the other per-socket work items, so the work is always
-initialized regardless of whether a connection is ever created. This
-also matches the file's existing convention. conn_create() no longer
-re-initializes it; the work cannot be pending before a connection
-exists, so the move is behavior-preserving for connected sockets.
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 6d2fe5c2f390..67b1fa464a42 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -37,7 +37,8 @@ enum ftgmac100_mac_id {
+ 	FTGMAC100_FARADAY = 1,
+ 	FTGMAC100_AST2400,
+ 	FTGMAC100_AST2500,
+-	FTGMAC100_AST2600
++	FTGMAC100_AST2600,
++	FTGMAC100_AST2700
+ };
+ 
+ struct ftgmac100_match_data {
+@@ -2017,7 +2018,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 
+ 	if (priv->mac_id == FTGMAC100_AST2400 ||
+ 	    priv->mac_id == FTGMAC100_AST2500 ||
+-	    priv->mac_id == FTGMAC100_AST2600) {
++	    priv->mac_id == FTGMAC100_AST2600 ||
++	    priv->mac_id == FTGMAC100_AST2700) {
+ 		priv->rxdes0_edorr_mask = BIT(30);
+ 		priv->txdes0_edotr_mask = BIT(30);
+ 		priv->is_aspeed = true;
+@@ -2131,6 +2133,10 @@ static const struct ftgmac100_match_data ftgmac100_match_data_ast2600 = {
+ 	.mac_id = FTGMAC100_AST2600
+ };
+ 
++static const struct ftgmac100_match_data ftgmac100_match_data_ast2700 = {
++	.mac_id = FTGMAC100_AST2700
++};
++
+ static const struct ftgmac100_match_data ftgmac100_match_data_faraday = {
+ 	.mac_id = FTGMAC100_FARADAY
+ };
+@@ -2142,6 +2148,8 @@ static const struct of_device_id ftgmac100_of_match[] = {
+ 	  .data = &ftgmac100_match_data_ast2500 },
+ 	{ .compatible = "aspeed,ast2600-mac",
+ 	  .data = &ftgmac100_match_data_ast2600 },
++	{ .compatible = "aspeed,ast2700-mac",
++	  .data = &ftgmac100_match_data_ast2700 },
+ 	{ .compatible = "faraday,ftgmac100",
+ 	  .data = &ftgmac100_match_data_faraday },
+ 	{ }
 
-pw-bot: cr
+-- 
+2.34.1
+
