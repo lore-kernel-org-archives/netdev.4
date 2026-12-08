@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754503;
-	b=IrhnketJ0NEYLFPCNTS0IULzFi8bcz1gHUMF7HG89KvFPs+ZjLmbNUEZqDl0xKlSCOBd
-	 V+UJuiE9xrAts4vL8usYJO2TRTAl2VjirXb3kQePS9qfSMGAhLcT9He2tdOomYAbS66aC
-	 bcM+WlnAB4GraZ61v6t1DkvAqTsM4h4Pi6J1jc6wKAEbRUlHPFYJSR7oNokU5GGtFvmUN
-	 Jb6AlDd3g4opsxz56iOGueoIJ1Ujqqt9MyGPlP1KOvfmRH/X1EVL62uWB78KTrTRv+sEm
-	 L21TqRHC4Bqan95ZVPSdXFnnZmgD3pJHKaYp7fiaesmcsjIq9pakclJzpsjk046/kxQ==
+	t=1796754602;
+	b=jRPddF8BvvhNrXg1uSynisis894XAU/5SN4he51JSp3fnmpK9Ui7Vqr7IHVMQvm+AWGz
+	 hYEkxv37Lxu+dobmYa04sAkvzbipaMGCgUcghmvR3vY58t0OwfgrrK5lMqu/JwesfnvKe
+	 LQuStjCKtPSAHrtxnVGvL88d4ns3eMqhwOKkvU4A2nZueAYo8Sv1spH7SuOwwxlRSSouJ
+	 R0dngdctHPTnoGd3JvsAtWN8SN7xtBadteAGDisbGJivyPyU4HjArrn5kT89j1fOAFkJI
+	 gbX2722UBCjViGsadgjEBN57RAfG+/Bm3TGiJfGaj5wqU9mioAo5fX8IxA5+5qtmWHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754503;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
-	b=0v8HaJMgF6u/FMvpnRVTWumaaneTM/KUCnfaZHoDCJ+wv4CxhMDqwVgHiAwU2ZN3ja1c
-	 KblxVLP1WemAxVH4y7dmRG7MQ7AcC5qeiCYlJwGtMj3Y//VqztCzZQ66C3g4aTdEgYL5g
-	 z6SHuFufJOzAxOg4iufiKS176HmUIdNdmm6nx5EtP3EkGrYieGJCf/bD9CqKEhV/JRcx6
-	 SNne8NtuwCvkoDyothrBNvXtqCKbqKE7Ob38krsWdEcsXb4U02Tqar4t7S+f+WRzKZpvW
-	 M4dYNcJTEBVPNXPyexPWNMeLnqISFqGLCAeTBb10ZJp3NH/BH0kE1x1CXfAM4Q1qOkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754602;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=RM7zgB//ubUMI2xD7zwIe0mzDP22Z8EPg8E+zeyImE4=;
+	b=gMXtpdpoiTSSEtusP1ur+iimbqmJNWcqYCxhsOSw31aDviEH2tcAueVjNdN6U7W1p1oT
+	 ODo2C5kprxyXK2UKro1T4IqBfUUHCiI/l10mGwjfHY34ECPMOmGkPZ1CB4jbOpYDI0/yI
+	 Ugq7sgpo3el866gqf3VwBT3+EEzp+91NlGjV0BQBqEVb2kWjEoS7K8ozdWvoba7qHWc+f
+	 GkHnOtkw6ec15n9bAM2pSLQPfQgC8r3GBinc7lczkr8zLmBAtQ22v2AMd5pXnJEOuDqfJ
+	 /0a7sNswuGRZGEQzU0C8u/jOMEbPYgkhfK0HYiQvmGSuMiPxpVRRcbtajzkx/RlZb1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TcpWHkKi;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="CTq/ZQAN";
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 844ED606A32D;
-	Tue,  8 Dec 2026 18:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844ED606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=PZhH9xbn;
+	arc=none smtp.remote-ip=57.103.68.101
+Received: from outbound.mr.icloud.com (mr-2001h-snip4-8.eps.apple.com [57.103.68.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6124606A339
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6124606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TcpWHkKi;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=CTq/ZQAN
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B8IRQv2024913;
-	Tue, 8 Dec 2026 19:27:31 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 0A16A1202CA;
-	Tue,  8 Dec 2026 19:27:23 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796754443; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
-	b=TcpWHkKiir6/bIM0XxUlg5E7t+y4aL/4Qb8nx9gjcu1cQIGZ4DNAKiAzJl+WFIQU8HIwxB
-	xF20yygP3b0W+JCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796754443; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
-	b=CTq/ZQANITLNcu+1r9hKZiUDmNaDMIZ8mFmW+cObJz5Icz6O0OnXiIAnawBcnHg5TqtzZb
-	89vlVhqKUJh6MRRBICobiNSzXT0YaKJRfYKnBJLxdmX11ZC8WH672/IlT8XgBvp/uGcPyE
-	icJ/5wb+F8yaD/JrKmyTU5VyIwskubT6t2DHITvsy1hgnvsgbPd2itYgJJmJNNUQ1b4Upz
-	b5OLUA7sdRv3iQhahjZFU+xvWgIeYsXVOkvVTOndLNp6rhGPmn/VeMwn+pQa+LCukPGmzC
-	XXldJ3b9c3AMTabYyYwuWHUkn0z2OUYB8L71z1zmIwrkHlSkH9RCWqNYIslQtQ==
-Date: Tue, 8 Dec 2026 19:27:22 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
-        Ido Schimmel
- <idosch@nvidia.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Simon Horman
- <horms@kernel.org>, linux-kernel@vger.kernel.org,
-        David Ahern
- <dahern@nvidia.com>,
-        Antonio Quartulli <antonio@mandelbit.com>,
-        Stefano
- Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next 2/2] ipv6: keep a superseded pcpu dst working
- until its holders notice
-Message-Id: <20261208192722.f316f07c1d74f17f9424d7d8@uniroma2.it>
-In-Reply-To: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
-References: <cover.1796382820.git.ralf@mandelbit.com>
- <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=PZhH9xbn
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-3 (Postfix) with ESMTPS id 9C1E91800105;
+	Tue, 08 Dec 2026 18:29:58 +0000 (UTC)
+X-ICL-RepId: 01a256eb-6a20-70e6-b8b6-a16d5a7c818b
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796754599; x=1828290599; bh=RM7zgB//ubUMI2xD7zwIe0mzDP22Z8EPg8E+zeyImE4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=PZhH9xbn6xH5d/hFGFWRriarxL5jYaPUf8tjlsBeYbWQ9xtKBLl1abXnq/YziiuTa7IsoWEmidTRMS2m/B/InQIZjM9QhJkuaVMZT1uvRjZ84wxS3rgLLc9ef8vblHb4bUw6CjGUrzYzIK3W9ZpbpNdaK5cljWP6EmVMmoeidlLY9r2KDcQOldItOUbnh68pYlB5gU9H7FRmejq5T9voxm7eWEruV2jS3apoOfQ7F+5HIkiOBJuWWHohHd4LQnR0JpnmI8ziCl6fXJwmuJCRtIi0dmJ69Ow5v9hBVq5uwdjA0yc0TzlukWNFhVlWzGmz0bPtCEMPVerifdSWOfYWTg==
+mail-alias-created-date: 1621344842221
+Received: from DelNac.mail.msk (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-3 (Postfix) with ESMTPSA id B40171800710;
+	Tue, 08 Dec 2026 18:29:55 +0000 (UTC)
+From: Vladimir Vdovin <deliran@verdict.gg>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Vladimir Vdovin <deliran@verdict.gg>
+Subject: [PATCH net-next v6 0/2] ipv6: Cache pmtu for all paths of a multipath route
+Date: Tue,  8 Dec 2026 21:29:38 +0300
+Message-ID: <20261208182940.78609-1-deliran@verdict.gg>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,129 +69,120 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NiBTYWx0ZWRfX10kuAW3qBAaC
+ m0phR9GONARJul6ct8E2c5o0D3BKH3/8AxP8FnyQqi/JOwjXd/5S/SK2ErbOZR2Wt2DkI64QWZm
+ WISexXpjfgb0kPD9W/rwutYCUtm8eKg=
+X-Authority-Info-Out: v=2.4 cv=C658WgP+ c=1 sm=1 tr=0 ts=6b184ca6
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Lz8lNifEoAKVmCoaIBl5:22 a=E8jVII2KK7UpWL7BkZCs:22 a=VwQbUJbxAAAA:8
+ a=TMXLuFI0AHPqnMfZkS0A:9
+X-Proofpoint-GUID: LBrcwUBLEC8O55iO7PeJNw-L0N67R8pe
+X-Proofpoint-ORIG-GUID: LBrcwUBLEC8O55iO7PeJNw-L0N67R8pe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NiBTYWx0ZWRfX22TaW+jxOEs5
+ igJ2+N7n+zlUizlkLnlw225LLJq9vngmxsWP7obRQAcVqzWxo9pVeuzu81ihsw/LNDAlxL7JPRC
+ 9G5349ZHPrevGdWTR6tseincMhcU5uW8kEGrajDAb0cM/5NaMcw4uBv1VTUD8j2O7xCoi4UEgBH
+ Dl9OCaxrmu9bfKVWlYwECMfR3f5R6mmJZzJKcFVdbC1SioGB0c2klOJPUfoe0Mzsm2ZP4FVaG+K
+ beNYa5HWrmZkqgvXyMuQqEYtfpNebX8TybDCu8CJu9iWfmG8uB8qpTvqifJaFHawUf0iCXag4PV
+ xGJu1FmgfBFXvJ9grXXuNMjPKWsvREikX3GZTX61uphiMbYZRSxPeanRBDDUYw=
+X-JNJ: AAAAAAABjZkRp3mfk4Qm/YsxdGXQSzeO2m8GrzZZ3VeS7Q/iUG04Egu9HSrYo99fMWLnnR
+ LCQfZXfu5IfO54AD+fpYSE6mDzexEVTHuSAgOUvFxI4rPemuCWus38ncHRT0l+HjFnuwda
+ C5HDnS9uLZi5Ou/EbhyZwRp2zdOgkgei+oUA0rZAkl38R8JFQ4G7cv0JmAErmqCibYOlVo
+ 3lxE0b3TfYyWVAlhzqAfPYw7VoPKz8iCPytAKy1sINfue+x2wErd/RFZS+Fosv7PgW9Wv+
+ E1OUwsF+fjqwa9+vXLRLdSEvjH1pX1e4hU1al4pS8dO1Jl8wbuyCjNIdoSpAGfdeK88jy6
+ Gr6Wj3uQlf7EK+UiFxyS6K85OYEWJZ4PVePOlJuKmJuoAxNhdn01l6hxdYyZzSsQbkqB+0
+ XqF6sIjbPP2TAhR80zb3HBaHd+FebFs/rqK1vY2TkRJY0iQkK2VRdZc99/Xy3Oz1MmAB4y
+ CZ+ONEg/6OX/P1qlwJRfNn6FNDX4X+OYCsUK9JASRkerguVkdEb6YE8Q8DK5elrGf5XB28
+ zJ+Xap3kpGPS91Z5THo2pe7LyP/L6twA6KDkj5YhRAEoKZVTmU7Vl1IrLQiBdgfD6agef0
+ 3B+T82dGiIrGRlZoq5neIYL/sWM/xAPz4yScwMCy3hvVtKFp4nOCp9re8MbPbIN7GfowBM
+ neLxi1G8lvMyrU1OApQxHWneqtu6wxrUgevgqdZiM2pfLixv5hRCqO7xwyTMNClcP6WmXI
+ CDCPO2CmoQmuX2OtTzZkKLVSnvPM4QTomvZnC2wh2x+rUEefXd2sSdyNHTrYo6auawqkXj
+ PBpe7qPQaZF5+L5vtOWrD/2wgn+nhgSTjQZvuZHWek4QeM9DxuDDfXN6/HYZN+9BH79Nyv
+ ofwQKcP/i6OHPxHt6wO5i+TpD2qUoNsMlJ0jHelYvtgVx9HnETDrPLjOc0qTZxO5oMl6K3
+ PN2CyXBV8cNb3+L3LfrYl0/tSFWCloWpeEeP4EEtO/1udDg5jXmO4kQGk54tcC3325K8nK
+ akxRbyXrOBhtIGRGnxdrl1IXNqJdcmIhLYcr4TU69ojdjeKgTdBx22Ojp5oxi5ZmiaXuoI
+ JLRMo0/fmhIK8//H0G1sl0xapjs176l6H8CrsuFJVsKjL7vpO0uQm0z8RMsfewiW+YiSCi
+ +zeKEary76l9sLrS9QM+YhR5mhjhPjD0fRhCGnfUPr8n/Qn/EqNjhyiPpGNmS0icUf2901
+ YJw9SyqsxLUVR3Eh5X8kVERrrvRq81CotZF54q2K1D0ZAbnmYF3JgvK7yrh0rTHWqUyo4g
+ 0Zu+dbN3Je605c2R0b
 
-On Fri,  4 Dec 2026 12:29:28 +0100, Ralf Lici wrote:
-> From: David Ahern <dahern@nvidia.com>
->
-> When rt6_get_pcpu_route() finds that a pcpu dst of a route using a
-> nexthop object has been invalidated, it takes the dst out of its slot
-> and calls dst_dev_put() on it. That points the dst at the blackhole
-> device and makes its output a discard, although the dst may still be
-> held: by a socket, a tunnel dst_cache, an xfrm bundle, or an skb that
-> has not reached dst_output() yet (a queued or NFQUEUE reinjected
-> packet, async crypto). Those packets are dropped, where the holder
-> would have noticed that the dst is stale at its next check and looked
-> the route up again.
->
-> The dst does have to be detached from its device when the device is
-> unregistered: it is no longer reachable from the FIB, and a holder
-> such as an idle socket can keep it indefinitely, which would hold the
-> device. Put it on the uncached list instead. It keeps working until its
-> holders let go, and rt6_uncached_list_flush_dev() detaches it on
-> unregister like any other uncached dst.
->
-> Drop the slot's reference after a grace period too. A lookup with
-> RT6_LOOKUP_F_DST_NOREF may have taken the dst from the slot without a
-> reference, and when the only other reference is the child reference of
-> an xfrm bundle, dst_destroy releases it with dst_release_immediate and
-> frees the dst under that lookup.
->
-> A later change to dst validation replaces the per-CPU dsts of all
-> routes the same way.
->
-> Reported-by: Ralf Lici <ralf@mandelbit.com>
-> Closes: https://lore.kernel.org/netdev/20261124204623.45969-1-ralf@mandelbit.com/
-> Signed-off-by: David Ahern <dahern@nvidia.com>
-> Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
-> [ralf: drop the slot's reference after a grace period, drop the comment
->  and the Fixes tag]
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-> ---
->  net/ipv6/route.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 39bcfa1ce01b..df4d670bcfa6 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -1499,8 +1499,8 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
->  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
->  		prev = xchg(p, NULL);
->  		if (prev) {
-> -			dst_dev_put(&prev->dst);
-> -			dst_release(&prev->dst);
-> +			rt6_uncached_list_add(prev);
-> +			rt6_dst_release_deferred(prev);
->  		}
->  
->  		pcpu_rt = NULL;
+Commit 7d3f3b4367f3 fixed an IPv4 PMTU issue that caused packet loss
+on flows behind two ECMP uplinks in production. This series addresses
+the IPv6 case deferred at the time [1]. The IPv4 change from v4 was
+merged separately [2].
 
-Hi Ralf,
+When a Packet Too Big reports an MTU below that of the looked-up
+route, patch 1 checks each nexthop and lowers its PMTU where needed.
+Patch 2 tests IPv6 paths with equal and unequal MTUs.
 
-The superseded dst keeps its sernum and DST_OBSOLETE_FORCE_CHK. When its
-device goes down or is unregistered, rt6_uncached_list_flush_dev()
-points it at blackhole_netdev, whose netns is init_net. ip6_dst_check()
-then compares that sernum with the fib6_sernum of init_net. When the two
-are equal it returns the dst as still valid, and a dst_cache that holds
-the dst keeps using it. The Sashiko review of this patch asks about this
-too.
+v6:
+- Explain when the PTB lookup can skip an update on the original path
+  and why IPv6 keeps the same early return as IPv4.
+- Fix local variable ordering and drop an unrelated blank line.
+- Clarify comments in the route update and the selftest.
+v5: https://lore.kernel.org/netdev/20261202182545.19656-1-deliran@verdict.gg/
 
-I reproduced it with two netns other than init_net, linked by two veth
-pairs:
+v5, after the review of v4 by Ido:
+- the paths are walked for every caller, as for IPv4; v4 kept the walk
+  to ip6_update_pmtu() so that a tunnel's mtu, pushed on its own dst,
+  would not land on the other paths of the inner route, IPv4 lets it
+- the looked-up dst is checked as before, a Packet Too Big at or above
+  its mtu ends the update
+- a blackhole fib6_nh is skipped inside the walk, from the Sashiko
+  review of v4: a replace between nexthop_is_blackhole() and the walk
+  could land an exception on it
+- the IPv4 patch and its test went separately [2]
+v4: https://lore.kernel.org/netdev/20261117193141.27004-1-deliran@verdict.gg/
 
-	sender                           receiver
-	  s0  fc00:1::1 ------------- fc00:1::2  r0
-	  s1  fc00:2::1 ------------- fc00:2::2  r1
-	  dummy0
+v4, after the Sashiko review of v3:
+- ipv4: each path checks the mtu for itself, the early returns on the
+  dst are skipped when it was looked up for the Fragmentation Needed;
+  a locked mtu goes no higher than what a path uses, a path with a
+  locked pmtu is left alone
+- ipv6: walk the paths only from ip6_update_pmtu(), where dst comes
+  from a lookup; sockets and tunnels update their own dst as before,
+  a tunnel mtu no longer lands on the other paths of the inner route
+- ipv6: skip a blackhole nexthop and siblings not in the tree
+- tests: ping with ICMP sockets, a raw socket handles a Packet Too Big
+  a second time and could pass the IPv6 tests without the fix
+- tests: the IPv6 addresses on lo are added with nodad, the pings
+  through R2 are 1280 bytes to stay below the 1350 link
+v3: https://lore.kernel.org/netdev/20261113122237.88990-1-deliran@verdict.gg/
 
-In sender a seg6 encap route keeps the dst of its first SID in its
-dst_cache:
+v3, after the Sashiko review of v2:
+- compare the mtu with what each path uses now, not once with the
+  looked-up dst, so no path gets a pmtu above what it can carry
+- ipv6: keep updating a cached dst itself, the walk may not find it
+- ipv4: Fixes: tag, Fragmentation Needed wording
+- tests: MTU 1350 on the link to R2, so a Packet Too Big from R1 must
+  not be cached on the path via R2
+- tests: return routes on R1 and R2, hex flow labels, skip when
+  "ip route get" has no flowlabel
+v2: https://lore.kernel.org/netdev/20261110095903.84813-1-deliran@verdict.gg/
 
-	# a nexthop object through s0
-	ip -n sender nexthop add id 1 via fc00:1::2 dev s0
+v2, after the Sashiko review of v1:
+- update an existing exception in place, on every Packet Too Big
+- don't walk the siblings of a fib6_info no longer in the tree
+- commit message: the lookup in ip6_update_pmtu() hashes without
+  protocol and ports
+- new ipv4 patch, tests with paths of different MTU
+v1: https://lore.kernel.org/netdev/20261017210508.71849-1-deliran@verdict.gg/
 
-	# the route to the SID goes through this nexthop, and its pcpu dst
-	# gets a sernum
-	ip -n sender -6 route add fc00:5::/64 nhid 1 metric 100
+[1] https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
+[2] https://lore.kernel.org/netdev/20261124153730.56549-1-deliran@verdict.gg/
 
-	# the fallback through s1, taken when s0 is down
-	ip -n sender -6 route add fc00:5::/64 via fc00:2::2 dev s1 \
-		metric 200
+Vladimir Vdovin (2):
+  ipv6: Cache pmtu for all paths of a multipath route
+  selftests: net: pmtu: Add IPv6 multipath tests
 
-	# seg6 encapsulates the packets to fc00:4::1 towards the SID
-	# fc00:5::1, and keeps the dst of that lookup in its dst_cache
-	ip -n sender -6 route add fc00:4::1/128 encap seg6 mode encap \
-		segs fc00:5::1 dev dummy0
+ net/ipv6/route.c                    | 119 +++++++++----
+ tools/testing/selftests/net/pmtu.sh | 253 +++++++++++++++++++++-------
+ 2 files changed, 278 insertions(+), 94 deletions(-)
 
-In the test, before step 1, the fib6_sernum of init_net was raised on
-purpose to the one of sender, by adding routes to init_net. Then, with
-the pings pinned to one CPU:
 
-	1. a ping from sender to fc00:4::1, which puts the dst in the
-	   dst_cache;
-	2. a route added in sender, which makes the dst stale;
-	3. a ping from sender to fc00:5::2, which also uses the route
-	   through nhid 1. Its lookup finds the dst stale and moves it to
-	   the uncached list, and the dst_cache of the seg6 route still
-	   holds it;
-	4. s0 down.
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+-- 
+2.56.0
 
-After step 4 none of the packets from sender to fc00:4::1 reaches the
-fallback route via s1. Routes added in sender do not change this. A
-route added in init_net does, as it changes the fib6_sernum the dst is
-compared with. Without the series, all of them take the fallback route.
-
-As far as I can see, one possible way, also listed in the Sashiko
-review, could be to mark the superseded dst DST_OBSOLETE_DEAD when it is
-moved to the uncached list. rt6_is_valid() would then reject it, as it
-requires DST_OBSOLETE_FORCE_CHK since 86b669b1d3f0 ("ipv6: reject
-released nexthop object routes in ip6_dst_check()"). I tried it with
-this test, and the packets then take the fallback again.
-
-Ciao,
-Andrea
