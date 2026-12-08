@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723654;
-	b=cJ5V1QhSJmGasMd/c+oRm/gnCHTsru5xguxlFp7W58W7ZxluGlubPbsg3I1P3zYHVcFN
-	 z0v/w10Os0e0+jOVRErobIQyvvnY/feAHCKYb1xApE2iqcelQCE6OgO0jFZLYLu0TQpHC
-	 T6tx3c0zc6jPH9rjAvsevXQSWhk+GLlKPxM7a6BTZGv8nVOwKS49uEbO32+3IhPBxyaXs
-	 f7uY/48VpeqrqjnjmSFQjLspx5odS4X5S312B3XZlGRzAZRGT3EkJfNZ5cWpV7Zu7Iwe0
-	 LZlCndBfyDMw+18Vrb+c6tPA1e80rKpPwuV7Vf7AZDapZCSkt8Qc3QUB4G07DOJr92A==
+	t=1796723867;
+	b=m8qB5rzXSvgrcG65myRL1RHS5K4W9jeJlyDB2Fa+CuloMdhetbtvxI3PwmpK1qY6Pf/s
+	 ArqRzqrzFwAzNTLjssldm+yxTUldZyzb3d2R8XoZsBcT9iW3PDNAbSqJKwja7VT61xbyB
+	 Z5xttDgJY7En7+ZA9Mc+si1hrFgtmT7unqDS0g0lbt+kLoJWXjdBr3PXrvZ6AhFuurKL4
+	 vKppRdMk4aCM/qfbiAK3ACqHySCr0S+dp809nIT/0a59AYOEgctLGrYm5BSgR2iQV4VIv
+	 DLE6mO6oEV1l3ZhXtlfIlJqdcXpLDOnLcawuN3zNcW5yqW8EOJREokWF/H3y0dSE4GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723654;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=M7oEjm4wxyQ42l4zyAZjCF7insbQK7rG7YBntarZlGI=;
-	b=GZgW/oLkgj2PUS0Y0BgWpwCefiGlFen0B6U2uWAcPthlAtDuGKmuwqcHMSGC/7BtKTW8
-	 2K+cAeVqemKjKgDLy5EoVG1bnilvE389zg52kjJfZ9lRmTJF+r/NFthc7L4eKCCtMMmCt
-	 DXs9LnIWvMxZ2NmOc0wIh0QHf02bCwV9P4XqjvGxDdbA2reDwJJnpVrJzDdztAnnaNOnW
-	 /Yb6x2DzZqu3p185QVARFdst68zijaMfPXGGVPUlSiN0YsU6z5ZKiWuTn1+uhzY27+vtx
-	 MV1ddtNBE/5L/MlREGciHNfgda7PgQICCOiWtXJqtKgn5qYJmcLQvnu4gKag6dP4QIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723867;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=kI+8piykSr5kXYz45dprHZj9l7SihY3+cXXyqtJgz3A+MvaaOyWP1x43NlQ27R48xQmU
+	 I6p75H/EmqsBVYKbRBDkOpxKRf5sk+L7ISfECEbOPDd3sJWc9WHCkirqx+46tmbqC54E6
+	 +RLlirsgY+aaWAnsVWxnGs0ROozMbxkV7QB6av7r5ztDz7rWwy8SiZ5NHY9KyV4Z6ZQoP
+	 GklZhTejMI59Zm0L9td+dQkyCHvu48t2K6pmE+wgDkWD+uIb/oY3N2yN6meQLp++Xm6tY
+	 W4sXiBMsyetqQCFagOlLqPG9lMMWCDRxNMfncdYrmKF3Edi3vzux7tPYVGFxXXz8BGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=k8PoD9nl;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NVUkvF/o";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB6D606A32F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 09:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB6D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC8606A31D;
+	Tue,  8 Dec 2026 09:57:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=k8PoD9nl
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 5D7364E418F6;
-	Tue,  8 Dec 2026 09:54:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 288F360259;
-	Tue,  8 Dec 2026 09:54:12 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5DF8111EA0A2C;
-	Tue, 08 Dec 2026 10:54:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796723650; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=M7oEjm4wxyQ42l4zyAZjCF7insbQK7rG7YBntarZlGI=;
-	b=k8PoD9nlNgqesCHX7/EmZ1SXz6Gjm4fZEw2cLH1kECkpnb6Y1KTvEMr8SAaP/ye4U0Qulh
-	LgZHtxCWdhYQU8RMexLKcm2vQDP2j3BMrP8vZStudrNpqjcak8zrXaik0XQtoZZNb9TROr
-	xX3CTwGU+Aw5tjBYJy2SJNpcDMvBQ7AzLpk1oxOEVWqQa2zNYtOOeR/HoSFtOmZbe9GSPm
-	MQlwB39KclNb1s7GeWJw0dCb7joB/mkUi5F3v/nrchZbpnQPPQ79qgiAO8HlItF8JBg5l9
-	lCblckC84PniPIIbYJcBllp6/RTmcLoTOEFS+khsTk/nH/7vCimlq9onE/JJ1w==
-Message-ID: <70162626-6571-4c6d-857c-b64a6d377216@bootlin.com>
-Date: Tue, 8 Dec 2026 10:54:03 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVUkvF/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BFA81F00936;
+	Tue,  8 Dec 2026 09:57:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796723867;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NVUkvF/oLlhE99Wsv46HDGeO2bSykrQYElCv9Hgl8SvaDeVdKgMZ/TyWJch+1UvbB
+	 NmMV9JcXyonwTWU6i0pK402LA4QfJr1vNJQFAI02MJukQ1a7UFjTHcGr6sGFWuLZWt
+	 2l28028yizrZGC47bfF85a/WCdiYmxAYcodtikvhJhoX9Ew0XLFwPHnP97qvBZTZ/7
+	 IIwQ07e0IYz4AkysZJ11JpDDbNfHv8i0JgENp5bkJ72uFuolDP7IJcHtuvc3L2+Dzo
+	 tGa+xQ0ld1KgM3q/f7QJeFTFCBk6YuU1wMEOTNmXUO9fQzl8n6tBuct8kugqKBdb7h
+	 KP9qvjaTLf2Fg==
+From: netdev-bot+sinfo@kernel.org
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Edward Cree <ecree.xilinx@gmail.com>,
+ netdev@vger.kernel.org, linux-net-drivers@amd.com, stable@vger.kernel.org
+Subject: Re: [PATCH net] sfc: clear efx->xdp_tx_queues after freeing in
+ efx_remove_channels()
+Date: Tue, 08 Dec 2026 09:57:46 +0000
+Message-ID: <179672386616.3307.6199476901878841258@kernel.org>
+In-Reply-To: <20261208095227.288494-1-0xbeac@gmail.com>
+References: <20261208095227.288494-1-0xbeac@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,103 +65,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v2 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
- and VPWR regulator supply
-To: Conor Dooley <conor@kernel.org>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
- maxime.chevallier@bootlin.com,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org
-References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
- <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
- <20261207-decipher-canola-d46222fee34b@spud>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261207-decipher-canola-d46222fee34b@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On 12/7/26 20:29, Conor Dooley wrote:
-> On Mon, Dec 07, 2026 at 02:08:43PM +0100, Kory Maincent (AddSecure) wrote:
->> The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPWR.
->> Document the VDD and VPWR supply properties.
->>
->> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
->> ---
->> Change in v2:
->> - Extend the vpwr supply description
->> - Modify the vpwr supply devicetree example.
->> ---
->>   .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 +++++++++++++++--
->>   1 file changed, 15 insertions(+), 2 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
->> index 0b3803f647b7b..0c7427335c988 100644
->> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
->> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
->> @@ -30,6 +30,18 @@ properties:
->>     reset-gpios:
->>       maxItems: 1
->>   
->> +  vdd-supply:
->> +    description: Regulator that provides 3.3V VDD power supply.
->> +
->> +  vpwr-supply:
->> +    description: |
->> +      Regulator that provides 54V VPWR power supply. This supply powers
->> +      the controller and is also the source of the power delivered to the
->> +      PSE PIs, therefore the vpwr-supply property of the PIs references
->> +      the same regulator. This is why the same vpwr naming is used.
->> +      Describe the supply both at the controller and PSE PI levels to
->> +      keep the power topology explicit.
-> 
-> If these are channels of the same device, does it not make sense to drop
-> it from the child nodes?
-> 
-> Or is the device re-exporting the supply to external devices connected
-> to the channels/is the supply also attached to the external devices
-> connected to the channels.
-> 
-> I dunno what PSE PI so I cannot tell, but I don't think connecting it in
-> both places is the correct topology unless there are independent
-> connections to the channel and parent.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-The PSE PI (Power Interface) is the RJ45 port.
-The VPWR is wired to the TPS23861 and to all the PIs, so I think it's 
-how we should describe it.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Here is how the datasheet describes it:
-
-VPWR-----+----------------+-----------+
-VDD---+  |                |           |
-       |  |                |           |
-+-----+--+-----+          |           |  +--------------+
-|              |Drain1    |           +--+  RJ45 Port 1 |
-|  TPS23861    +-------------------------+    (PI 1)    |
-|              |          |              +--------------+
-|              |          +---+---+
-|              |              |   |      +--------------+
-|              |Drain2        |   +------+  RJ45 Port 2 |
-|              +-------------------------+    (PI 2)    |
-|              |              |          +--------------+
-|              |              |
-|              |              |          +--------------+
-|              |Drain n       +----------+  RJ45 Port n |
-|              +-------------------------+    (Pi n)    |
-+--------------+                         +--------------+
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
