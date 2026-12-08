@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796702003;
-	b=1S8DpUVkk3hmxzj6FeLFXHfEQ3vP163VanCYAixHRYS4angzXEqU4n16YgGvbtqnhzKd
-	 Hoa2qDVgnRv/NDCmM3SIA6nZGGwsYzC0UQq9xZmeV0uB70d4/TS4PnRZcDWkeAzA5UMdO
-	 qj0/EfJGN+kLDrZaiAG/oPHzFEKXT19lwEATnP6LUYaVJJD7LLHEeTa0dOMtJdLXBnTdr
-	 8MYdpPsUt6IQT6kgKO/FRi1EMk/XgDbOQ8+4oSsf0J2/UtU4tP3OqYigAGAnYMyNTu7aW
-	 j4wrh2CpSwUldGhgSOPCtfB9IxQRYLB0i3u1KDcVRO6kJEau0QRz5/C83bnQxLugMxg==
+	t=1796702434;
+	b=oYZUCIcc79U6y8yBFWt45veOT62UGroHdanFq8eeaMEUgoLxgaEb2L2BWCi4ybIgH3Ce
+	 VqAUWrKi3wYV3dgwMS0m2lwM8lmpUbfN/6T/7XdQdc1SNQwa9oETitDGJCl/TYS/a1d+x
+	 8Gi34jEqbTCDgKGCPrkFXeOeur+IB00ZYCuhwpY6t4uiJ6MxRq6OUWCX8UVl1Or5SAAjU
+	 MzAa96a3yAvKl371o8kgySJ3gahG4/zBs07S429LdX82JaJm7SU8qt/LTx5QCb/xp+3QZ
+	 /M8NpoYNgeMm725HzFCW0EBxb8DBXL0NzqTJlyFQXOue/Qu5U6dzSY5j/hz5w3OQC3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702003;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PR9ANiz22xtXEaBXX4BRQ3wZDMWTiV0c4emhEhVlTaI=;
-	b=mMgAc5dv1XBI3LTZ893ZlOFBPIHsAIrygxdurf+1vm+mgfLpIeEOyYuLQJunLujBX6Ne
-	 hdIP6F2NUGdhD6ePnpGFctLQwxCx9pm3oDoxN/deexH92xS/k5XU6RUHI3NTMH5w39U9Y
-	 amv3vqi0hmm66H9hQzz3B/8vJ54GRcWNYRqDd/rg+NMI+VVHo8KUIOfuq99gP4oap+Anr
-	 kvydFoOgzXLO29vPEjY09Ge+82aaBN4VFvU3gop9iydta8iKMhx3IRV+aVuw4qFpyrye/
-	 7cBRBdid0xEKfn2T1Nf2mYsrbfxiozQCc1HqE0dk54MJJ72jJlTjaPnuNjWgYfE2ztw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702434;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JYcwjDFlGQwZYBxaJ5TgG5dpN4E+RxUz9qH0iaRADsw=;
+	b=JzJHWC/spzdTLiCrin3CAr5zby8ZHOqwej5hRhLJmFTKLcNqcVcscf8OUZgoG52EoZoW
+	 fGwToohizujMuAV1ViAirAKkS+Ub+Vn5jWorlJ8DzqMKFVP8tW5/oy1bL0k/Qou2jd7Dh
+	 YhIL5aavUno3PNqwCGMbRMHUoCDCJxFT+Q8MVEELKhY5mvocL6G5zNvRA7tlbnnziVs4l
+	 ZcpAz/6o24x0u1Nb3oYK9C+TShmiPqmntvbCsUjxIh4I6fUYtbKNwhjrPrj0WH/YijdNs
+	 RaVhhyNRAwdncZlLEHDV2Vrph+N70W1HuF/tejvv/F5xxIh0EeLgXa5NZucz0zFuH6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b="GC/4JZXq";
-	arc=none smtp.remote-ip=109.224.244.117
-Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmJa6o8;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9B4606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 03:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9B4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D884D606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 04:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D884D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=GC/4JZXq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796702000; x=1796961200;
-	bh=PR9ANiz22xtXEaBXX4BRQ3wZDMWTiV0c4emhEhVlTaI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=GC/4JZXq+riEwkbEPSw9xDQ+MTQ1+0pGvnfKdUiNzTeVu8weFB/j4aL99jWk17lE4
-	 GKZF+hzJ+5mnAdVKVyB5AXfniV/JdNQfFvA1F2H4hh87gvWKvGxLVPaX55B+7rqx4t
-	 taQQglCfl+yCu2XETbHX9GW8dawvs6KRiWKdKz+QRdIT1R73SX9ShRlWkWnNIvESfB
-	 WQHMrHZyp7DMI98avz9lytuPDhUBmGCMSwraYZKB0lyf+ihnotDkvJdOuYZWHaVy24
-	 EXM1JDfhMsGSKQLpRtg2uaY4zHvb33qzke1xLOzLnQCOh8/yZZcZ7TiPTAxSQmzv3W
-	 RFiF+P5pdHf2g==
-Date: Tue, 08 Dec 2026 03:53:15 +0000
-To: bpf@vger.kernel.org
-From: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org, ncardwell@google.com, Paul Moses <p@1g4.org>
-Subject: [PATCH bpf 3/3] bpf: Validate TCP option lengths in bpf_tcp_ops_store_hdr_opt()
-Message-ID: <20261208035253.665405-4-p@1g4.org>
-In-Reply-To: <20261208035253.665405-1-p@1g4.org>
-References: <20261208035253.665405-1-p@1g4.org>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: 33787fbe2f08c99c16c3d0fd1233f3c653478d9a
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmJa6o8
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f037bc348dso30393595ad.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 20:00:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796702433; x=1797307233; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JYcwjDFlGQwZYBxaJ5TgG5dpN4E+RxUz9qH0iaRADsw=;
+        b=XYmJa6o888pggN2if55aoTCff34mRvjVRi1nyaZf6kTIA6wFXOIJPODse++RiLC0Bg
+         Ea5+EK0mXcnlLF19jfrd1JPbG0Teh7TA5PK5oM+8Vcj6HODW9Oq4HugnmO4jYjePKlB0
+         Ojiy//PLQagPERJfl6dhR4FOt5oXK1a5OS3VLmb7Vnq9fDr7XqXMhVkvcimkLMjSJDi0
+         ErgTB+eZgUu/yu7ZgHbhqRG5zR7+npUwuR2ShyYC6SYtjsRIaLmUV44m+zMj36fMey7V
+         FPkmRW0diJWzuJYeysrtMDvV0xyD8ZzyjIeSYPq1BA1+XkxMo5tcG/R1LHV5UOSFk18D
+         izog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796702433; x=1797307233;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JYcwjDFlGQwZYBxaJ5TgG5dpN4E+RxUz9qH0iaRADsw=;
+        b=xswCApwlcg/5cowHugSRv29tpYRgcGcnUMlStRMKpGfMJnBc2c2F87deGsuyduMXlF
+         vwAZnnQmx4nvqQTYFF3e5IldPV+N6ICXWQiIxCLJkVTpYV4NqFdfCSHkDWLzDcCxhJIe
+         rVRTb8d25pPw5dYSEzsaGmrfG+3BvMpHaEgj/IFy8At1jVS4lWPyZqVA8QXHatqzbvlv
+         KOyYyFvkqu+om+OlD19fyfEMhFlXWrHr04YzsV6m0XXLtkGywM5InsVMNJS/CYDVv6JX
+         pEgLfjQXCfjJqFRc35WO8sToUTfcAQIlrz7DnjHm0kJrxYeddGbiBx8vJD6j5DpP+AY0
+         ygEg==
+X-Forwarded-Encrypted: i=1; AL+hErFUbNneFxTJ5usVVd8WM5luTRjc0J64m5xVKHSOo+rT85ZFUGKHQ+6Pze4DD8vXgefq8ttNuzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJvJO+kEV+ViNCWvmpO+/ovGlTgTb1prx1Mws4xFsC4NG40By1
+	LwxPi7obprS05JPaRr64hWyBc+cQ9NRZaslwefS533tObdPTUf9aqokL
+X-Gm-Gg: AZFdTZfoORUdrXeJJaUzPYkYknEzFxnt4B1aB4ldraq17bXOwyTdJ+krmkK4acn6i6P
+	ixsxmhKD0EfePLZORINH/Q1LScvojPCzxWO8bNKM7Lh9SNQIwql2KbB+3FuMmzz5G6iKGaQGHdB
+	WeAv5kPmqQzoeBpRO0IB7lzqKoO3xPeH6WiJb5h+H+gs2vTvRNYhrnIGi6dT0kHwz6geSKE+1LS
+	MRFGZFOn8BojGl8kWI9QJ6q4echquTZZMLnDSJLqDesemCIs1RbWjcjAyZVJf7bjEZ6eBnPD9m8
+	7RjGFpd7/fOUEcqpwUKy4ngD/9JzQOauPRtEjxZqetwP1yrlBfuuBhSSwcy68vjdoM9ApWgx+n7
+	EpAO48kaEzunLG8XDQjYYO+sSj8EIK3b2T+Ezyi+KgkeLj6r3OTQzLZXx/myJiU+Bqo3cgWxnzk
+	15ehsZuSQtyGtTgegZmiTTktdMffCJCjxWtY2Bmu/C4Dnx0g2FwksheVGhpd3/yLfM0LkJ4KVVa
+	G4oqs+vlheQBV5+4pcOJT/RZzHwc8oZ6SKD5Fb+zrhu5kX11uK6CMs/1nldoAdvFtHEpIp7aCa3
+	LhLFrCtBDTBWE+2s/YEj1RD1RaVlSmOrRG071dhQVA8U25uX+dz6cci650IlFglcz2jlzrIXOo3
+	Kl+y6Fveq2Xp1d80=
+X-Received: by 2002:a17:903:3905:b0:2ef:f37c:722 with SMTP id d9443c01a7336-2f1ba135620mr130522805ad.17.1796702433035;
+        Mon, 07 Dec 2026 20:00:33 -0800 (PST)
+Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d62bsm59216925ad.39.2026.12.07.20.00.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 20:00:32 -0800 (PST)
+From: Zhao Li <enderaoelyther@gmail.com>
+To: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net 0/2] net: sfp: fix work and hwmon teardown
+Date: Tue,  8 Dec 2026 12:00:09 +0800
+Message-ID: <20261208040011.12500-1-enderaoelyther@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,97 +101,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-bpf_tcp_ops_store_hdr_opt() looks for the first NOP in the reservation.
-If an option length exceeds the bytes left, op advances past opend.
-The writer then stores opend - op in the unsigned remaining_opt_len.
-If the length byte is missing, the walk stops at the kind byte and
-the writer treats it as free space.
+Stop SFP work before releasing GPIOs on unbind or returning from
+shutdown. On probe failure, stop the work and unregister hwmon before
+freeing struct sfp.
 
-Check the starting offset against the header length and each option
-length against the bytes left. Return -EFAULT for a malformed option
-and -ENOSPC if EOL ends the list. The first NOP still marks the start
-of free space.
+Tested in QEMU on net and net-next. The mock SFP had no GPIOs, so
+the unbind ordering was checked by inspection.
 
-Fixes: 3bb54768fe3e ("bpf: tcp: Support parse/len/write header option hooks=
- in bpf_tcp_ops")
-Signed-off-by: Paul Moses <p@1g4.org>
----
- net/ipv4/bpf_tcp_ops.c | 51 ++++++++++++++++++++++++++----------------
- 1 file changed, 32 insertions(+), 19 deletions(-)
+Zhao Li (2):
+  net: sfp: disable state-machine work before releasing GPIOs
+  net: sfp: remove hwmon device during SFP teardown
 
-diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
-index 432ca0783771..c6e0449666dc 100644
---- a/net/ipv4/bpf_tcp_ops.c
-+++ b/net/ipv4/bpf_tcp_ops.c
-@@ -102,32 +102,45 @@ static struct bpf_tcp_ops __bpf_tcp_ops =3D {
- =09.dequeue_rcvq =3D dequeue_rcvq_stub,
- };
-=20
-+static int bpf_tcp_ops_append_off(const u8 *hdr, u32 off, u32 end)
-+{
-+=09if (off > end)
-+=09=09return -EFAULT;
-+
-+=09while (off < end && hdr[off] !=3D TCPOPT_NOP) {
-+=09=09u8 olen;
-+
-+=09=09if (hdr[off] =3D=3D TCPOPT_EOL)
-+=09=09=09return -ENOSPC;
-+=09=09if (end - off < 2)
-+=09=09=09return -EFAULT;
-+=09=09olen =3D hdr[off + 1];
-+=09=09if (olen < 2 || olen > end - off)
-+=09=09=09return -EFAULT;
-+=09=09off +=3D olen;
-+=09}
-+
-+=09return off;
-+}
-+
- BPF_CALL_4(bpf_tcp_ops_store_hdr_opt, void *, ctx, const void *, from,
- =09   u32, len, u64, flags)
- {
--=09u64 *args =3D ctx;
--=09struct sk_buff *skb =3D (void *)(unsigned long)args[1];
- =09struct bpf_sock_ops_kern sock_ops =3D {};
--=09u32 opt_off =3D args[5];
--=09u8 *op, *opend;
-+=09struct sk_buff *skb;
-+=09u64 *args =3D ctx;
-+=09u32 hdr_len;
-+=09int off;
-=20
--=09/*
--=09 * bpf_tcp_ops does not keep track of the end of the written TCP header
--=09 * options, so search for it every time the helper is called. The free
--=09 * space is NOP-filled, so a TCPOPT_NOP ends the search rather than bei=
-ng
--=09 * skipped as in a normal option walk in sockops.
--=09 */
--=09op =3D skb->data + opt_off;
--=09opend =3D skb->data + tcp_hdrlen(skb);
--=09while (op < opend && *op !=3D TCPOPT_NOP) {
--=09=09if (*op =3D=3D TCPOPT_EOL || op + 1 >=3D opend || op[1] < 2)
--=09=09=09break;
--=09=09op +=3D op[1];
--=09}
-+=09skb =3D (void *)(unsigned long)args[1];
-+=09hdr_len =3D tcp_hdrlen(skb);
-+=09off =3D bpf_tcp_ops_append_off(skb->data, args[5], hdr_len);
-+=09if (off < 0)
-+=09=09return off;
-=20
- =09sock_ops.skb =3D skb;
--=09sock_ops.skb_data_end =3D op;
--=09sock_ops.remaining_opt_len =3D opend - op;
-+=09sock_ops.skb_data_end =3D skb->data + off;
-+=09sock_ops.remaining_opt_len =3D hdr_len - off;
-=20
- =09return __bpf_sock_ops_store_hdr_opt(&sock_ops, from, len, flags);
- }
---=20
-2.56.0.lol.gf7de81456940
+ drivers/net/phy/sfp.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+-- 
+2.56.1
 
