@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703531;
-	b=AR9a99frclYC90ciU/Ds37dOsY66uDr3dvlhyVA+FUaQbapef99hV+vzZiHZlIMOZWv7
-	 UaazNCInUP5TiRTEnuF7qLxyqiWSZAJKif16/TZBjd02ko79xsG2yKqT344IiQS04gzlF
-	 oXi+PTl2G8bCwwQMpz2yJr88VE+faGgFFG6312LKuZllvB42Hzf7WpRjwyB7wo3t8y/4r
-	 QjjyF+OGfK3gZwqwGfDvBs4nGN2jhOMBi/NNeJmb0xpukjAQRpNw7LiJ8zmIKoIVXgjky
-	 GDzG8KD47qVfGpZ2sLUA1W+lklBoFvdja9mq6CW/xLU1h6Oannc0SDmfK+nxJaS5ZYA==
+	t=1796703533;
+	b=uoJwYNDPwGoNZMByN77Bo6Sr6DhLOrhfWEezZf0klp5rFMgSOAAnl9KkmY8I6MCcZE9P
+	 Y3FCpt3O3uv6nYWG7V1vb+Ar+tFcdqLUaKYBoylj2wQvkP3so3PcPE/gx5vkAPHgHmAOw
+	 vRVVIdVzwV1lRlgr8TvTCneJxQY6l2zJS7VB+L7HlfBhi7t8Vex1XuqHc2oDqeElFfC/c
+	 RlDUA+PY3XsIHSPap2X1nFMsjEzbpOLO0V7AcebXFEdXdwUmQGmA4dH4rA0GCvhHK3Siw
+	 RJ/BemIPtbOZfla+HTD2lvBsn4Y21u/2RJY5d3MDQJKV3algXwInokDFQkYEe/5N9Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703533;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9h5QHV4m+/EbH+yUO2DeEJeHU+eJmIo03D1GCvPin24=;
-	b=q9XOTt/Xg/8fEvz/aqFC5VEKw8JQCmDIRQyVW4ASWWQVkYWY7paDYmYf9gwhknQDzL9f
-	 Ok3ThkwFxcgwSHwp7la25OzJwHvDZ5yKLqlQJx0QYp68RRf0yi9VacDnydkdMxEQijFCU
-	 /jpgVI1i+DnDKIXH5cwOVQBZUzHQfs83ru8eeLBhimhL1Uz0ViWcXSa7bxQuY+Re8pFjK
-	 3jzh1nXLnAIpWNhPnt5kbxrgRpmIhTDSAKeemayrdOg6Gk82oYoeEiIzVSeQClVTj4S01
-	 E9UdnukIYyiREu+RlUi7AItvqzdvZq9176q7XKAel6+HKSqLAVVdK/pURfcVwrczX0Q==
+	bh=8RvJDzTxE95LfmITJLWL34xxMly4Po2XRX29u2UnQZM=;
+	b=NJbWKclCFuBZNPBhhkbi6VShfJ5akEEFnaDNPBMi99on+wq2CMaH0hWhjTGWy4MOYb9g
+	 TdZrkRxQesxLzC+gDhRN6AW6iU6zzNvT2vPwEvQIyaE51WFuFsXgBg+nvQn7U83WPHeAR
+	 b7j4fAC4BwTWqWSliQMUXzNQWc864Ql2xKBqSe/Pron0Ja/oaT8SiRoC+gc0LcXPWkvVW
+	 iJpyANOJBnBsukuGPTxv6AkQ8yh4p8k7zQfEStYNy7evgiLuvaz9XIpqMR8Ykpat9JWA1
+	 KM3up59ok85F3Xemb0dJR8IC4r5x9CdtCHDa8jq5RhawYYWcyL81yEiI9X/kd3prprA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqcIhsjr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVuTbZ5Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8950606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 04:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5F4606A33B
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 04:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqcIhsjr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF201F00936;
-	Tue,  8 Dec 2026 04:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVuTbZ5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365A21F0092B;
+	Tue,  8 Dec 2026 04:18:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796703531;
-	bh=9h5QHV4m+/EbH+yUO2DeEJeHU+eJmIo03D1GCvPin24=;
+	s=k20260515; t=1796703532;
+	bh=8RvJDzTxE95LfmITJLWL34xxMly4Po2XRX29u2UnQZM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UqcIhsjr4FBp+hvzYnLzKpf4oVGHm4B5MQJ3kTqk67EabWHwQdZIkRFwJaV6sTTAs
-	 BjcD9AVukNfs7YhMBJCqFT/RHClimAvCN3xLJT1lZC7xkF3bjJZI0v9DDYS8Y034Sb
-	 Xxo4X0oVEHSqLcw+qTiAYWxsEI2QMDXR3mt86v/4iJmCjXY7bnq1b5APmzQeoxOr8L
-	 NafUrXe3y+WnFs0/rn/V4SVTiciRzYkv6UenD+Dm+XQ9STxW6wTfhi4cQNzGHvga1S
-	 0LXoxBOPoszGdZqQ+PvaIffDWCMevZR07KQpssY4VHxZunNdmyb4ulIQEtpxR2+2E7
-	 7qXS7DQOwUgUQ==
-Subject: Re: [PATCH v2 net-next 04/10] tcp: Call
- tcp_plb_update_state_upon_rto() after rehash in tcp_write_timeout().
+	b=VVuTbZ5YUn2mehUAd1T9Dvenji0XITjCJi2KLOsujpPa1wXbV2A7B+dYCB6/Mj/Xz
+	 XnRih6cFGeYUfXJxTeJk1ipLZjpaVRBedOUgeZ+sCayD6ZHQ8ayT4Ry+DoWMpC+dT3
+	 W63qED/eNriw3uI/72RRuf8KwtDqgwKrICyVqzapTtYnXcsLRbYdvMmLQ4VQVE3Nh5
+	 kBMFfjgOY8FVemulXDLsB26UmfXWSQMkopPQQrp/lmACv5RU21VUfeWlMnFvv6Thvh
+	 swKv57qrCpZyUDKGrAdpeW/RxMZJscSDGer6EqM+p8x8jzWru/UpJgdE77lsq1JKst
+	 RmEkKrwWrZZkw==
+Subject: Re: [PATCH v2 net-next 08/10] tcp: Introduce Generic PLB.
 From: netdev-bot+sashiko@kernel.org
 To: kuniyu@google.com
 Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
-Date: Tue, 08 Dec 2026 04:18:50 +0000
-Message-ID: <179670353060.3148.8190872190203931348@kernel.org>
-In-Reply-To: <20261207031505.1813000-5-kuniyu@google.com>
-References: <20261207031505.1813000-5-kuniyu@google.com>
-X-sashiko-severity: Low
+Date: Tue, 08 Dec 2026 04:18:51 +0000
+Message-ID: <179670353177.3148.7699337179100472227@kernel.org>
+In-Reply-To: <20261207031505.1813000-9-kuniyu@google.com>
+References: <20261207031505.1813000-9-kuniyu@google.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,72 +63,179 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The commit fixes a real, long-standing PLB bug but has no Fixes:
-  tag.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] tcp: missing plb_stale_hops reset in tcp_rate_gen() causes
+  premature decay
+- [Low] The new ip-sysctl.rst entry for tcp_plb_loss_rehash_prob presents
+  this sysctl as the only switch for Generic PLB ("Setting this to 0…
+- [Low] In tcp_rate_gen() (net/ipv4/tcp_input.c), the new Generic PLB
+  peak-rate update evaluates `(u64)(tp->plb_max_rate + (tp->plb_max_rate…
 
 --
 
-tcp: Call tcp_plb_update_state_upon_rto() after rehash in tcp_write_timeout().
+tcp: Introduce Generic PLB.
 
-This commit moves the tcp_plb_update_state_upon_rto() call out of the
-CA_EVENT_LOSS handler in dctcp_cwnd_event(). The call now sits in
-tcp_write_timeout(), right after __sk_rethink_txhash_reset_dst() has
-rehashed the flow. As a result, the PLB pause and the
-plb_consec_cong_rounds reset happen on every RTO rehash, even when
-tcp_enter_loss() skips CA_EVENT_LOSS.
+This commit adds Generic PLB, a PLB mechanism that works with any
+congestion control. It considers a rehash on every 5th loss recovery
+(Fast Recovery or TLP loss recovery). The rehash probability comes from
+how far the current delivery rate has dropped below a tracked peak rate
+(tp->plb_max_rate), with an exploratory floor, and is controlled by the
+new per-netns sysctl net.ipv4.tcp_plb_loss_rehash_prob (default 128).
 
-> Let's move tcp_plb_update_state_upon_rto() just after
-> __sk_rethink_txhash_reset_dst() in tcp_write_timeout().
->
-> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://gist.github.com/q2ven/c04b56477dea4d1a58f5eadc4b07f9e0
+
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 17e0d1ea08d8c..fc02cec147e60 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+
+[ ... ]
+
+> @@ -1437,6 +1437,30 @@ tcp_plb_cong_thresh - INTEGER
+>  
+>  	Default: 128
+>  
+> +tcp_plb_loss_rehash_prob - INTEGER
+> +	Base probability for Generic PLB repathing, mapped from [0, 1]
+> +	to [0, 255].  Setting this to 0 disables Generic PLB.
+> +
+> +	Unlike tcp_plb_enabled which relies on ECN signals, Generic PLB
+> +	is congestion-control-agnostic and evaluates repathing on every
+> +	5th loss recovery (Fast Recovery or TLP loss recovery), reset
+> +	upon rehash or RTO.
 
 [Severity: Low]
-The code change looks right to me, but should this commit have a Fixes:
-tag?
+Should this entry mention that Generic PLB also needs txrehash enabled
+on the socket (net.core.txrehash / SO_TXREHASH)?
 
-The call removed from dctcp_cwnd_event() was added by c30f8e0b0480 ("tcp:
-add support for PLB in DCTCP"), so the missed PLB pause goes back to that
-commit.
+The rehash goes through tcp_plb_check_rehash_loss() -> tcp_plb_rehash()
+-> __sk_rethink_txhash_reset_dst() -> sk_rethink_txhash(). The last of
+these only rehashes when:
 
-In tcp_retransmit_timer(), tcp_write_timeout() rehashes the flow before
-tcp_enter_loss() runs. icsk_retransmits is only incremented later, by
-tcp_update_rto_stats(). On a second or later back-to-back RTO the socket
-is in TCP_CA_Loss with icsk_retransmits > 0. In that case this check
-skips CA_EVENT_LOSS:
-
-net/ipv4/tcp_input.c:tcp_enter_loss() {
-    ...
-	if (icsk->icsk_ca_state <= TCP_CA_Disorder ||
-	    !after(tp->high_seq, tp->snd_una) ||
-	    (icsk->icsk_ca_state == TCP_CA_Loss && !icsk->icsk_retransmits)) {
-		...
-		tcp_ca_event(sk, CA_EVENT_LOSS);
-    ...
+include/net/sock.h:sk_rethink_txhash() {
+	if (sk->sk_txhash && sk->sk_txrehash == SOCK_TXREHASH_ENABLED) {
+	...
 }
 
-The same applies in CWR and Recovery. So stable kernels running DCTCP with
-net.ipv4.tcp_plb_enabled=1 can still repath right after an RTO rehash,
-possibly back onto the bad path.
+With net.core.txrehash=0 or SO_TXREHASH disabled, the feature looks
+enabled at the default of 128 but never repaths. It still updates
+plb_max_rate in tcp_rate_gen() and still counts recoveries.
 
-Two earlier patches in this series fix PLB code from the same commit, and
-both carry Fixes: tags:
+The "reset upon rehash or RTO" wording has the same dependency.
+tcp_write_timeout() only calls tcp_plb_update_state_upon_rto() when the
+rethink succeeds:
 
-  tcp: Return early when tcp_plb_check_rehash() does not rehash a flow.
-  tcp: Don't call get_random_u32_below(0) in tcp_plb_update_state_upon_rto().
+net/ipv4/tcp_timer.c:tcp_write_timeout() {
+	...
+	if (__sk_rethink_txhash_reset_dst(sk)) {
+		tcp_plb_update_state_upon_rto(sk);
+	...
+}
 
-Would something like this fit here?
+So in that configuration plb_loss_recoveries is not reset on RTO. The
+commit message mentions net.core.txrehash=1 only as an analogy.
 
-  Fixes: c30f8e0b0480 ("tcp: add support for PLB in DCTCP")
+Could the documentation state this dependency?
 
-A backport would need some adjusting. In older trees the call still takes
-&ca->plb, because the signature changed in "tcp: Move struct tcp_plb_state
-to struct tcp_sock." earlier in this series.
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index d2445dc259324..87c28b30ba914 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -1831,6 +1831,18 @@ static void tcp_rate_gen(struct sock *sk, u32 delivered, u32 lost,
+>  		tp->rate_delivered = rs->delivered;
+>  		tp->rate_interval_us = rs->interval_us;
+>  		tp->rate_app_limited = rs->is_app_limited;
+> +
+> +		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_plb_loss_rehash_prob) &&
+> +		    (u64)tp->rate_delivered << 20 >
+> +		    (u64)(tp->plb_max_rate + (tp->plb_max_rate >> 3)) * tp->rate_interval_us) {
+> +			u64 new_rate;
+> +
+> +			new_rate = div_u64((u64)tp->rate_delivered << 20, tp->rate_interval_us);
+> +			if (!tp->plb_max_rate)
+> +				tp->plb_max_rate = new_rate;
+> +			else
+> +				tp->plb_max_rate += (new_rate - tp->plb_max_rate) >> 3;
+> +		}
+>  	}
+>  }
+
+[Severity: Medium]
+Does plb_stale_hops need to be cleared when tcp_rate_gen() records a
+new peak?
+
+The commit message says plb_stale_hops counts consecutive rehashes
+that do not recover to within ~15% of the peak, and that decay only
+starts after two of them. However, only two places clear it:
+tcp_disconnect() and tcp_plb_check_rehash_loss() itself. The latter
+only runs its evaluation on every 5th loss recovery.
+
+Consider a flow that has already reached plb_stale_hops == 2 and has
+decayed plb_max_rate. It then rehashes onto a healthy, faster path:
+
+- tcp_rate_gen() sees samples above 9/8 of the decayed peak and
+  raises plb_max_rate.
+- plb_stale_hops stays at 2. tcp_plb_rehash() reset
+  plb_loss_recoveries, and if fewer than 5 recoveries happen on the
+  healthy path, no evaluation runs to clear it.
+
+Later that path degrades. The first evaluation that sees
+deficit >= 38 and successfully rehashes goes straight to the else
+branch here. It cuts the freshly learned plb_max_rate by 1/8 on the
+first degraded hop, instead of after two consecutive stale hops.
+This erodes the good-path memory that the stale-hop counter is meant
+to protect during exploration on asymmetric ECMP.
+
+Would it make sense to reset plb_stale_hops whenever tcp_rate_gen()
+raises plb_max_rate? plb_stale_hops is not in the tcp_sock_write_rx
+group. Still, that branch only fires when the peak grows by more
+than 1/8, so the extra write should be rare. Or is carrying the
+count across a new peak intended?
+
+[Severity: Low]
+Can the multiplication in this comparison wrap?
+
+plb_max_rate is stored as (packets/us) << 20 and can grow to about
+2^52. rate_interval_us is a u32. Once plb_max_rate reaches about 2^32,
+a later accepted sample with a long interval can push this product past
+2^64:
+
+  (plb_max_rate + (plb_max_rate >> 3)) * rate_interval_us
+
+If the wrapped value is below rate_delivered << 20, the test passes even
+though new_rate < plb_max_rate. Then this line underflows:
+
+  tp->plb_max_rate += (new_rate - tp->plb_max_rate) >> 3;
+
+It adds roughly 2^61 to plb_max_rate, and the value stays there until
+tcp_disconnect().
+
+tcp_plb_check_rehash_loss() has the same unchecked product:
+
+	max_rate = tp->plb_max_rate * tp->rate_interval_us;
+
+If plb_max_rate has wrapped or been corrupted, the deficit computed from
+it is meaningless. rate_prob is then usually pinned at 255, so the flow
+would rehash on almost every 5th loss recovery.
+
+This is unlikely to happen. It first needs an inflated rate sample, for
+example from rate over-estimation with spuriously retransmitted skbs or
+from optimistic ACKs sent by a misbehaving peer. It only affects path
+selection for that one connection. Memory safety is not affected, since
+deficit uses mul_u64_u64_div_u64() and rate_prob is clamped.
+
+Would it help to check new_rate > plb_max_rate before subtracting, or to
+use mul_u64_u64_div_u64() or check_mul_overflow() for these products?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207031505.1813000-1-kuniyu%40google.com
