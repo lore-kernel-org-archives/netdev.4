@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796752092;
-	b=KPAz1C8GI6/IJLe9yB3UIaq3Q7DCMNFYKomb8B3gu/ZUYHlzNlCTshuvQy4bXyTMgoyJ
-	 uKQGDOR3aMYeB/WZuJRoVctk9YjKXL63S7SH0MUXjzDY9cpb1gY/+YuhxI/Dno12vQ757
-	 YsnbxUflluArhefAdU/iVi/plrmzkI4jLP2KpEQpAR94MQrT0dRQUvk3VY5cHn18/u5dn
-	 Loy959iHc+QjZx+efR3Em4uMvS/zuBELsTmW68OEPoxACnPXiC35TNtPY6G+rUZNyCWZw
-	 kauPziEjZ9FWVDw3WVLJz0Txwc9K81wZqvd1WGk3Ch2VX0fgOtm94W860A5ZqdxPnMA==
+	t=1796752198;
+	b=Rxnw6icHl2TC5cTYp7UeonsElj4BVbTxdvOph0fMtW4ynVSgL5s7/DRm+YSpSpZf1LtU
+	 PCJHeP5u6Tmxcdcwvz4lQZzCbByvEiiB1/w3RKUaL/m61Xsx45nZIg3xnmb58/0lPlgBn
+	 s+uYQGzuLwE355uEsTTc32ukDK03pl8OAx3IZXwllFafjsXZ9y8Usr5R7wMr29ux123Pt
+	 uYKOdKnJwqnQES9lvBOfcdShfBXfBiMloPROedhso4NHZ9XDl/D7P2doEl6kNyo2HpyDk
+	 E1KeJZBmceul2XBQMK8lGpR0H0QM2p6ojLK5ME75lkVdOuBIV3/RJ0oUfOfCH0UkFgQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752198;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-	b=dfZNvRjVy5i8RtO3U+oAfoO6G6yoVNodDaxw3uNI5UW1a/u4nGasC3mRYJyNsretr2KW
-	 OMB5SiQ2bk2a17FVO7k7JnLelCtjTeJYrkhReItd6CXK3Tana0tOOZVr+eqnPbowdVaxs
-	 Q1swp7DzjoFiVR4LSw+amo4Ry3+q97HvA7IBlj81NEywA66BhJnSAytTVzFYxplaqhiKI
-	 IduRX/KEJiuXikk03FGwoPI0LqGDsyYxX9ESeEhCc9vSoe3CFYOtQvS3CJj3ScM1yyzEW
-	 Iet2M9fOL/VtG/lWfDwt3rAkoM0PkODs5RgTBmrx9F9e/0ig+hfzw0HUSYkxdYWFsfg==
+	bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+	b=qH19AcQiUBRTjYdrXFgLZ/KL5sSAThXhG93eFvp5eUE1065poMTjSKy5knfPHwcgRqJ2
+	 CRfmzluM1pMNd/kUl8d8tnkTlRJ80PVD/7itFbPpS3YlVdQ1WyCPaTx2YWnsdmouiX7Bw
+	 r8g4xK6XXpG6jl9iAC+tzRhOvQw7r7q4tskWg3e6WaVxO/xtkCZHrtOzD/763JIhXx4Ts
+	 Yu4KYfYXcXyNra498m7KnumIZbYAlauHlTUzM8GQF98gnnivnFvjD/rgB2I7G32kzs8T5
+	 SzTXUOjhO3pU2cWj2tzBG6HGoo09WEraD8IlGE5bCa0winee3D1jRTIKAuc6rNnf6cw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Irun/9K7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHFUjxXb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEC5606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEC5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E62E606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:49:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E62E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Irun/9K7
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-702dedeb70dso2524833eaf.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:48:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796752091; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uHFUjxXb
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-862a5b64755so59340a34.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:49:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796752197; cv=none;
         d=google.com; s=arc-20260327;
-        b=gKcgAc3xOUkAl9Rv1TlPqkIVI6DaJUDECy/V5FqAClr4xyCnPTCrUDyX2E8nj7APgA
-         0T2N4/ulS913FoRq/ukSrBpRqC6g6FyUIDPJ5IV6FewaJ3W4dLf7a+vzQAPCDu/hzcTL
-         MdcAlPYyROp/ixhgKA+2G8+XuJJ45cb15mNeG27m5SFDx5Qv+xOvAqnnAcLKiR7AnLnQ
-         7gtiORorLPrck7rfJ9wv4MM9AQmlV3XxvGfKBLTnwuelqDPTFDi+ZvwJud/57pAuJevS
-         Ns6zqFdzm0mLkOQrSSHdj1s5T/hqa9jWTlz5Xb31g4YKYYn1m5EwEU3ndn66r0yNT7L9
-         udVQ==
+        b=VlB/ny8dK17ljsNsqgmd8hjwBUkbPuzJhGLPhDEGfs2II8C3yzOd5LuEh7Dz/R/Rz/
+         EhsPZTRqBUR92NDqlOo9N3kEN4k6CgiCM0NYKzCm5XN4nkK2hDa3ccCXUHD0d/xMnebr
+         /N9PKuGht7N0hQ3GCc24UUAKLRlXZrmMTSd7v9JMWYu9kGD/7goiH2eQt3/WXrMf4rvi
+         zwx4mLMQvETzg2QDW8YVAnwCbT+CnTR4PzULsIU2Zv6s4dkj61p3rB8ncx+feie4Fl21
+         Uunogp2OmKjkHkFRiiTAQLPJZoG08ngy3LsOjVmTtvQQgifPypi7JDSr9vYzv0O7PwEM
+         nJBw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
+        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
         fh=z2WsCuVnkEUa9u/XlIbs84i4LekVV3Sjli27VUIe33s=;
-        b=MIUt67bh5hB9gqP8aIJbdQYufRw7Mc2Lm5n+YKWOWXcwAC4lkXQRkOHHmxDn2eVJfo
-         jRBDwadvxNwG/rKdQ46t7hz0ZWwGyUnuB/C7I4W3irJcDy58bid+GBAM7SBdBlZ+ete7
-         JKuMM5iT4hFc9YocQ9NWn+x3duAF7JRxu54jSq1V1Y5yqPa7O8r0jOBX6uKnmjQJMpJ+
-         rdqEIh3zcDkyDkjkEFwiRiWuwiuIxx7kUnnPorotRZsgRO5PdZfRuazeibVLVagdxu8s
-         HiE855g1ud2M75afVsubzqLa6Gta1SScn2iDeVxFuXpDauYxbWAQsR5WvQ8m3/uvDVeR
-         U2rQ==;
+        b=jRTsZPjwkmpgU22Wo2oA3bXTHV45i1Zk4oU88eFtcs8hG8NGXuTXSxijRiRakG9H5+
+         FJSZ8PxQyy3ub66GXnY2oYhLYiEKo8BUDBzv82crr4jhGnmDtdByoMhOylPgAMd+iK5r
+         BGVB5KLx+6i37Jn24T97GEIUZKbh6JQVDTGnGm+pxxBHqhg+VW8zzYKej5tBVsZmvpk9
+         acyahG88v8y5L6UDQ15uZgvoD4ksEch4L0+R1RuZPpr/sLsFc76CiTTMy+G2GDmXYzIF
+         cjbkZLbYOCxSh2S3NacKlbYCxAB8s/z+pTr9ktbmbDqbAzlKlkjNLXOUOFMecvURqRMJ
+         JgZQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796752091; x=1797356891; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796752197; x=1797356997; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-        b=Irun/9K7EYBe+fDAXcm2qiu1S+Dw5YPqrEneC6J6ngB/B1AKbY6F899aM+SiZup9eR
-         Lx38raYtjc6sCwSDwvzknjdx0UN4p6cSfZeEg28pC6POg8kx3Oj52d+bINSS/9NJD5u1
-         RGFKIUtHahjTklXp8zXSCNhTff61a3EkiqyE/a6PkAJpHodnvmNd2fSwc3lvjqhNicpN
-         yx+2JACUGIxGIYsl486X1zjKxr4J6i9H2PUdCiAL2ky1lNDAXvNikL9/p4GcQRbwM1KS
-         htkBzOAdfH7m1io9KHUlz9LPqz4fklXULB5ao73R7+7EV5uq3+XIXH2qug9+L4X3Tpxo
-         wMbw==
+        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+        b=uHFUjxXbbMqQK2oG2dVFuUwr13zXtLZT7KNWCbH339dpXDpSknrqO3SxcsdtLhL54c
+         RJsNkvJGl3k5pgkTJRg4D6BYFjCSYQWx51atOB4xPbkytiXJgFo7BCmp4nMJGBXSh3DK
+         gUuFxXPJoFmtKSGJqh4MwbG9foihKGrbnpWsGDQNkWN7rMT4xpdgxa1D0JeARDpoJD+N
+         zlkCdc/lJQjx6Zz0zpIYkyUnGePGcZ8hdxJbf6MiAT2KvQ6vQXUZlEt6H8u1ufwFXytR
+         vqrQx8pqzGTgDiKcGe5EXsP4hmLEu06qpspLtImKLaa4GdFOuDmJupuPCCX/W19vkwch
+         7EQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796752091; x=1797356891;
+        d=1e100.net; s=20260707; t=1796752197; x=1797356997;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=77gH+ADMc1Hx8H1KeVdlT7qjmBNSDpzADzY808FJY+s=;
-        b=bgrctNElB3LSgGwuGXlNB73hKRUUbzxCis+JBLubbTpxLiOXsiEfsrlMfd+K01Aeya
-         UA96uLCqJqP0LKfj/QGqBaHcdvxsJRBqMTYBbpWATDYqj4VZ9RF8oGAi5aqz57pmtYPu
-         pqzgneyTvZ8MJNc4MkU0o/4LCOFzRrP0Vbkd2fY8KuKIY2zWhAUNZyjbxChrJKrbcm0o
-         6MMH/icQxqf3NTZWgIug/tq2CGVqPFPJ25CgdcwDjAs9Cg8bzG3CAdJlPrU59Zrm1N7a
-         fVvc8UOV1u3Ivyr59bINya3T/UqMaLRmiBQGc2Vk3dKIh5EfDqlBmHtM6mn6L5Dh1Gu7
-         Ajxw==
-X-Gm-Message-State: APuU4Z8uNLAfPY8xiOaLqwOQSXBFvEkYB+SDdkMXgFQkJTeOrE2TtbVn
-	qUfqlwq7sl1RUDNT85B+cxp4GCy9SCyMDVWgKUQLfcvESLYC0CrpRVLQdeclfuC3z48sbpY1CS8
-	/wUBBmAHG3t8KugvjGgrAJyisO4M4d2I=
-X-Gm-Gg: AZFdTZdMLzQCf63I9+GdQGDZOfmAVJdGVWWsvOAY83ArU0BubCQcyMWkMv9pTuZHkwd
-	LKuPGBbRcoIldXQSDl8LKW6iwMlY+dcdE2qzKdmN8o9Wj4hCXmQJXNB4aVELQuIZaSte+d+T91u
-	qnRrR2Uh/VofwySQr7IFDCuZG5kAMoqHZA9syDl+hw+rLL/djpn6R4GTMwypCsyo70BXHuPqP02
-	VGrD+UQtGaRdFxoKrTsTJyf1GvycyDiq41cE8BYPxI2FxKVnQdIEAcULRxCNzDr8365O/Vy1/3J
-	JtF4W4go5Qai2k8zge1nDnikZRh94R+DeczmheqmOP6CkatAvapcWZrWuORNhcOm1EyQ2fNt+cN
-	49uzpmqTBToBrN7L1ltdm3FBLop+D7s/GyxqTS/xRIyq/Jrjjk73yasuN48X60tVauYG4qLE5T4
-	20jzvGdYPv/DBGiDjoQ2QKSy0QUu1z1hZ5orclwNYiOhUgCJWxM2oBVBiofedBjzE=
-X-Received: by 2002:a05:6820:c2c9:10b0:71a:fcbf:248f with SMTP id
- 006d021491bc7-71c29c19d9amr170613eaf.65.1796752091382; Tue, 08 Dec 2026
- 09:48:11 -0800 (PST)
+        bh=sv5kKevj5Jn0ASasX4mpCA1GDy0JpnX+mbDw97UY5aE=;
+        b=1e/m0nNA+AWYKCgbXlOGJ0/PQIEoCS4yHsS70ciquixiz3vePZ44Vg5EqryMjpJP6o
+         Y+EdtbgxggMb38pSS9vjIt0Do2gaXGIvK7qH4SD5g2gtUzVrFJSHsSWZitetvkxU3flk
+         QURKU8suweappbCgkmgZvX+EdbbO0oeiL2tbZn+Wr10QlK/KsLNre59b+/IoV59PUR99
+         cmOFPgmYT/9xF4St6xl+063LdM8sqNxHW2Ou2lQqG8JD5ET9dlHabb20EDFIAKNT58dX
+         CBrj5SDU4CVahDQ9I0iu8xKeNGAKPzdqTFvD4R+X/7fVa9XhsbVgnZlBq7ln5Jpa//zk
+         VWaw==
+X-Gm-Message-State: APuU4Z8zRuAaVt3/THUbYWpvgftJ/MVjV1aLMg/PgyqB88ZECq9ppDIk
+	NifYIZbvw0gwwTGzEawLcnH5QWS8GrPuvWD7xS6a94Hgb1mEvVrsU6z0G8ogG8o6697NNExLsoL
+	sS0jLrgQ7VtaqC7TeK9SddxJTeDJJBww=
+X-Gm-Gg: AZFdTZfIeQ/S2KpxULVqPlUM01jBNQ/W5veNWGEv1seDzfHpa0itxfAW/sj0Hz7j+gl
+	BzsEmZ3JCHqHfBesMS6hT0lwrdVCIjdVrzSgmojKJKWUFu50M3iiamxB20xbI5H2aawlPVxLIDk
+	9ejyuHmgqcj6jvPpKAl1MT/RLC24V1X6S0L4ZYywSnxFBRq0MT9poVaw9+P816CC5DzXiEm5mCq
+	cyBmIodcy8zTHQ67WKhvxReEJ10C+/UFd5lZr41jbtpkXG+1k13FqsJvkasau146xMGjG3KNiqG
+	EBbKce8Lco5hXGGPqyNKn5el9NN+ZoWG0QoMEOVhdEFHmRUzdHBN4wLtOq3PG0zTVpU/cs8kwiI
+	8BHXQG7YYMFCSmDPjDUZtzZiH0f78/++2PW9V7fLKCcZg7sAg1j/YPSFtMGC21nnKWHYLkPSPFD
+	TJNgAHCVkw3EkgkGzrq1fVnekXkcJ8REGRtngLPqz+NIu3hnluagMNF8pUd30HkdU=
+X-Received: by 2002:a05:6830:4491:b0:844:4959:e840 with SMTP id
+ 46e09a7af769-8643c43d5e3mr33381a34.21.1796752196738; Tue, 08 Dec 2026
+ 09:49:56 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,14 +103,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com> <20261208-mt7620-pdma-net-20261208-v1-2-870182e54926@gmail.com>
-In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-2-870182e54926@gmail.com>
+References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
+In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Tue, 8 Dec 2026 09:47:34 -0800
-X-Gm-Features: Aa3M54oU1QYwHMvNjqOSDi4ECmiPAMHK0IofnIleGGTLHJMC6asZIk4xFUixMIM
-Message-ID: <CABOQOSW78WRzWsqFuwVrr51tuoozhN-iFRJz2JSi+2_f=MuibA@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] net: ethernet: mtk_eth_soc: do not unmap
- completed PDMA TX buffers twice
+Date: Tue, 8 Dec 2026 09:49:20 -0800
+X-Gm-Features: Aa3M54q8QQ19Cwa4OpScCCnnIO3ucniArC6-wUKb_gEQbSyNt9cV7Un1Q2_LyPQ
+Message-ID: <CABOQOSUJSJHMUfSDo1nKGVfmY-x+d0bE1DdcOHMxFbgXAZOtKA@mail.gmail.com>
+Subject: Re: [PATCH net 0/2] net: ethernet: mtk_eth_soc: fix PDMA transmit DMA bookkeeping
 To: dormancygrace@gmail.com
 Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
 	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -125,50 +124,40 @@ Content-Type: text/plain; charset="UTF-8"
 On Tue, 8 Dec 2026 at 09:46, Gleb Pesin via B4 Relay
 <devnull+dormancygrace.gmail.com@kernel.org> wrote:
 >
-> From: Gleb Pesin <dormancygrace@gmail.com>
+> PDMA packs two buffers in one TX descriptor. Keep the skb until its
+> last descriptor completes, match each DMA mapping with its unmap call,
+> and clear the saved lengths so ring teardown skips completed mappings.
+> The first patch also corrects the shared mapping-error unwind, which is
+> used by QDMA as well.
 >
-> On PDMA, mtk_tx_unmap() decides what to unmap from the lengths stored
-> in the tx_buf, but only clears the flags and the data pointer when it
-> is done. A buffer that has been completed by mtk_poll_tx_pdma() keeps
-> its stale address and length until the slot is reused.
+> These issues were identified by code inspection while developing the
+> MT7620 port. With these two patches applied to net at 06fe740f7bec,
+> mtk_eth_soc.o builds with W=1 and KCFLAGS=-Werror on little-endian MIPS
+> and arm64. The standalone pair has not been run on hardware. Earlier
+> WE826 tests covered a larger MT7620 integration tree, including active
+> teardown with DMA API debugging. No MT7628 or QDMA hardware reproduction
+> or DMA mapping failure injection is claimed here.
 >
-> mtk_tx_clean() walks the whole ring when the interface is closed or
-> the hardware is reset, and unmaps every such buffer a second time.
+> Codex assisted with analysis, preparation and validation.
 >
-> Clear the lengths once the buffers have been unmapped.
->
-> The lengths only exist with CONFIG_NEED_DMA_MAP_STATE, so this is
-> limited to configurations that keep DMA unmap state. Found by code
-> inspection; not reproduced on hardware.
->
-> Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 > ---
->  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Gleb Pesin (2):
+>       net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
+>       net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
+
+You might want to send this in too:
+https://github.com/dormancygrace/net-next/commit/c865cc487e7008aabd7a6616be5515b7541a657d
+
+I can drop this from my patch series in v2.
+
+>  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 ++++++++++++++++++++++-------
+>  1 file changed, 25 insertions(+), 7 deletions(-)
+> ---
+> base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+> change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
 >
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index afc92e39c5fa..1d60af957d1e 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -1432,6 +1432,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
->                                                dma_unmap_addr(tx_buf, dma_addr0),
->                                                dma_unmap_len(tx_buf, dma_len0),
->                                                DMA_TO_DEVICE);
-> +                       dma_unmap_len_set(tx_buf, dma_len0, 0);
->                 }
->
->                 if (dma_unmap_len(tx_buf, dma_len1)) {
-> @@ -1439,6 +1440,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
->                                        dma_unmap_addr(tx_buf, dma_addr1),
->                                        dma_unmap_len(tx_buf, dma_len1),
->                                        DMA_TO_DEVICE);
-> +                       dma_unmap_len_set(tx_buf, dma_len1, 0);
->                 }
->         }
->
-Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
+> Best regards,
 > --
-> 2.53.0
+> Gleb Pesin <dormancygrace@gmail.com>
 >
 >
