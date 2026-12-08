@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742305;
-	b=NWA78DNrej1v+VQilrcnGckY/93BYKIL9x/+Iz2yNhkt7FfD0ElG2ay2n9I3y/YmvGJd
-	 dBHnGQ40bpXvKiPxAFDJQe4UHPwYQ+tjMCXTob0qhLkYYRDWW4aXqXyMV1l4MBbsRilJh
-	 SiXlwpel/ZI3XCG8tLdeLbnoWkZoocpiG/1CNUDyHbIHpe698xhrFNEjFq2WAHI0dSwTZ
-	 7iLxZSO0sVo/t8gHQkxX2i4fduEl72JFjqeA4MnR56wAM64Gv3CDnUQHdB3ybcVaCrwyE
-	 zI2nnYoxHZAcyucUY7gNpV/YnkMjbvbJXmcpUdK/QWrKAwFQnSGrUMP0tuVYbu3pDmA==
+	t=1796742349;
+	b=Wlr2XGM3afrRZTc5EyFKpCaakh8D1KvPTe0rRqkUoYqKT/J36z5u9cvs36Z3AvWKwt4l
+	 XB3LQbcRQLa1CVJDnWh2S494XJjekycLSScW4XGgs/8NW0Z9UiwYPjJHVUqLGsvmnnhfx
+	 QGWbgg61i/3jeTY9Epvx6Lps3VWO0wnsqbGEQn/VLuH2MTmkCTn1T+k6liems6u3/rKZT
+	 0ezQiwY/ggx/7W6azd/HQWDQwuLUjG9uQRecF/JA1yZAkjYNh05+lhRiVXd1zpEMOyOr+
+	 1dG7O2LrwJwb9wvmGKVm53fmkflUINhSCf7wlUsHXcWi19UnfTNzBlktaaT+t6higXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742305;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8JUGG0xq05HFxpnoyf4rP7zFmCvgwMCrGj3NXUePv1g=;
-	b=u05alP4HLjOhLGr8kivMrP86IWDC7iYDBDxtYtTih7Z17cBe8sWeH6iIEjTmLaxyzqhG
-	 cO2+m/Vftm9hivHYXg+pTTd6bXxnXUM6VoAEWb7ZV4TxM1mLBIrFd+FeJk3rtBkiP30RW
-	 tpKMZzDcQmr9sEQaAcE7fNeacI65uvoQoh4OG/4kvqrKoW9bamuJbEmIsdUCd29+z83SH
-	 yrnwmPybK+UYG7/JEbYB4Aq5FhsAGV/FMmuYhXP5G+5LNsUPmh7cG6r2b6chUg5ZLZuW8
-	 txBNi5/y5UzgGGGLhWOz0hMAiM0RquXa7aUcMgM7xFAX2hTYtXe1bmEX+9Phph40NWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742349;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=w/7K0xIHWrn+Bw1ZhQfRwG+MX9+iSClZKxr7iUL8csU=;
+	b=ZhXK4cpGPMgwcDfuynOB8EpGWfVLwLpB18GCHcKWIVCD3+VBPumENWb5+QHVir0UU8/n
+	 ourV40NxDeOEKNnDPcjHkxJ9pBmlBSeZtlls+YkIkCgJrYTqMCwD7/qQpHb5jR5pFR6Fs
+	 W3x73wXm0ofDauu4tYqBWSXFTqzTbJtvwSwCLd/P80a2OkQj5mv8ZFJsCyTm7zmuyA8qS
+	 EdyTfKSRmK30yKzr3LHJHsVKu9P6sz6LLiuaktnnL0szAoMsEMM841CNLkHquqooCsxzO
+	 h2ddsVmplZj0yqRoDHso3A6/XBr57F16xZCtrq4x4e6L9Ujf77uGHGfS8IUtAOC5+Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ospimP5M;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIo8VPrk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8170D606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 15:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8170D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A10606A32D;
+	Tue,  8 Dec 2026 15:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ospimP5M
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so6550705e9.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 07:05:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796742304; x=1797347104; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8JUGG0xq05HFxpnoyf4rP7zFmCvgwMCrGj3NXUePv1g=;
-        b=ospimP5M7MGgmz3jIy6T7MOMksBmpMd7UCQIZ0VPbUnr4k92oLcoaDfQG8wOG69XIJ
-         ZppkoSlvgkY+PpTmaCchnE9NHyDo3gxBbQ0ayEthnGwyNJ3Qdb/ixqx9ufoAuEiBELck
-         U1KMTXEW4FUE4hQ/jqzHXwBhAlPD0dYtIf9b+EsOTvaJekR/Uh7CvkAl2VNTrQDDBPwl
-         fsmgvqdq+w6Mf/roV9wkBLdlIrFaVri2G2BnojBjZekfupme+TtA1VDUNGLauGy2yBsm
-         daETJiqPuWC7MRgPlPlAhzv5JeBbHhxicoA5GDPMNd5fcb0CpxJIiRYznpyCTmWjNmU+
-         OZqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796742304; x=1797347104;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8JUGG0xq05HFxpnoyf4rP7zFmCvgwMCrGj3NXUePv1g=;
-        b=nZh9Ic3I4Ysx0W1DHjm3A4qpXDfvh3BtcD5c2uey8Dr0JM0Zw98DFkdkvfJDSxyy9L
-         NXhMBDBm4AvvWZG/Xg1IfUGVrOJAPNQqpyoH6kyASa3uerrSgYunO9QNoMnWRM971d8u
-         /x00Vu4bEzrthzzkxxrMzFA0BOfUrhOHrdAlJI/P4MS9XwmYlSPfhQoNrHUCCR6UQtQ9
-         uotw10dEpa2L/YFF6y1Bci0etHRSLqpm9SSXQKaG6khGW0FGUqtgmaN8tuCI/mMhJyV3
-         se8LXee7r551mLRnze4FdQ6kw9b4/7tv4ga9geJKsgU8307gNoV8bW0QsUlDliazCwLq
-         5Q3g==
-X-Gm-Message-State: APuU4Z/IAObMeKDi93OgfScPp3P8oj1se96kM/dc0KbM1C8Vt5CBXtjX
-	tCSpENvRMrDQ59CYfrN861FZomFbPxy+elhVfxGxCNEPTfsmqsCikG5oRQNTUQ7G
-X-Gm-Gg: AZFdTZf3CDCGOWknH9gUO7cQegl/fUByPuYyJB48QDZ2a8aACpZJk8LOtCteLU0eMi9
-	tdxK+r8T+o5n94n3jjIuKsRgxSIMD+iTUJ/2q3hZ3mkUscu7n3vXa1fh9zEDyy4RmA3zZ10jWpE
-	a0qDZeNdnv2YrAmEc/lv9qMozhsDCjtv2zR3cKUv2O2+Rigo1Ygytac1Ucv+dIoLtkDpnZzucrv
-	uznU9BoF4Ezv0nMqACw/mbAOvYR7+YQImRzYDXpjHHXIsDXLhxdlfPC+EP8nZAgh2zQ/yADHjxG
-	pSPb3QiYsn4FIsCCFCN+LhomVwji6nRCJ68Y8JruIc2cJ7AFdtX851nSXcPoaXewe0gPwpoyVGR
-	AW3Jo6aSBVbZZQtZ/UL50gBct7q8Ip7ui1HdncnLUeDO/xPbGLO186/cAVcjNpDEikY7Mleb97T
-	XPZnvVpqMaxQD32M66vlNJJ8LieLDOG1K62Ly1CeTbZ54XNWgfvBDOBKBm6CQoiuv3TH41fZgx/
-	IpJzWkvc54i0o6BTPCMlcnLrmx1nlZxhItzpXklLO9YPoMc7amlVhN1WyKFS5WZDYDBcZgRalHl
-	n8W59H6fuAnlVQcm+6fWXtdRI0od7jcaVSzwZvYW6ljL2cXgT8uuZ+MTFpbELU3k8JSy7RjhHzS
-	dMSIwfQ==
-X-Received: by 2002:a05:600c:3b86:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc078e3cb6mr57620415e9.3.1796742303664;
-        Tue, 08 Dec 2026 07:05:03 -0800 (PST)
-Received: from andreayoga.localdomain ([195.96.200.116])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c13d36sm88948875e9.3.2026.12.08.07.05.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:05:03 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Jakub Sitnicki <jakub@cloudflare.com>
-Cc: netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net] tcp_metrics: replace reclaimed entries under RCU
-Date: Tue,  8 Dec 2026 16:04:58 +0100
-Message-ID: <20261208150459.287891-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208140125.3781455-1-jakub@cloudflare.com>
-References: <20261208111709.169014-1-parri.andrea@gmail.com> <20261208140125.3781455-1-jakub@cloudflare.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIo8VPrk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC791F0092B;
+	Tue,  8 Dec 2026 15:05:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796742349;
+	bh=w/7K0xIHWrn+Bw1ZhQfRwG+MX9+iSClZKxr7iUL8csU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OIo8VPrkanG/hI1Gg50ukcsESD9wK79xxSsEUsVxqqKkq9aE2plfM+oHIMe7zCKC9
+	 jHc1PuFdBj8e9pYBtfNe74VhltndRV71pk9ijGV3ibbq5XUncs0rImf7E0nlonUjPc
+	 EIlLjtLRab1B6PMng5E1YOuO+gvfIVqzpTeawQzNxahUOGyWJ2LWwvc91dcTldDQUg
+	 GtSXpuj7lvfCPemX6+eIYeWupzhlYRbQoalXBSD18pJKR/GGh1afWE+5dB4olLWFSn
+	 lJzhqtEpSS2Fk6PojSf8K64eGe6Zfw1eEeXy1Tb9lDwJjNoAyH2/R4pO6c9W3qUQYr
+	 1s0XQGzHeQ0cw==
+Subject: Re: [PATCH] net: arcnet: fix packet length calculations in
+ capmode/rfc1051/rfc1201
+From: netdev-bot+sashiko@kernel.org
+To: enelsonmoore@gmail.com
+Cc: netdev@vger.kernel.org, stable@vger.kernel.org, mgr@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Tue, 08 Dec 2026 15:05:48 +0000
+Message-ID: <179674234807.3148.13467379312535701316@kernel.org>
+In-Reply-To: <20261205220304.399676-1-enelsonmoore@gmail.com>
+References: <20261205220304.399676-1-enelsonmoore@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,27 +63,147 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 03:01:25PM +0100, Jakub Sitnicki wrote:
-> > A reproducer and the test-only delays are available; I'm sending them
-> > to the maintainers privately, referencing this patch.
->
-> Not sure what's all the secrecy for. The recipe is given in the patch
-> description. LLMs can craft it based on that.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-I followed Documentation/process/security-bugs.rst, which asks to send
-reproducers to the maintainers only.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-> I'm not sure if I'd extract the traversal into the helper.
->
-> It was previously folded in and it reads alright (you can simplify it a
-> bit):
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[...]
+- [Medium] The three rx() hunks change `length >= MinTU` to `length >
+  MTU` in drivers/net/arcnet/capmode.c:rx(), rfc1051.c:rx() and…
+- [Low] The commit message says 257-byte packets were being transmitted
+  as 260 bytes and applies this to rfc1201 too.
 
-Fine with me: it keeps the fix smaller, and your loop is simpler.  I'll
-fold it in for v2 once other comments have had time to come in.
+--
 
-Thanks,
-Andrea
+net: arcnet: fix packet length calculations in capmode/rfc1051/rfc1201
+
+This commit takes two off-by-one fixes that were made to arc-rawmode.c
+and applies them to capmode, rfc1051 and rfc1201. In rx(), the test that
+picks ofs changes from length >= MinTU to length > MTU. On the transmit
+side, the long-packet test changes from > MinTU to >= MinTU.
+
+> diff --git a/drivers/net/arcnet/capmode.c b/drivers/net/arcnet/capmode.c
+> index 7a0a799737698..b566313dc87e1 100644
+> --- a/drivers/net/arcnet/capmode.c
+> +++ b/drivers/net/arcnet/capmode.c
+> @@ -51,7 +51,7 @@ static void rx(struct net_device *dev, int bufnum,
+>  	arc_printk(D_DURING, dev, "it's a raw(cap) packet (length=%d)\n",
+>  		   length);
+>  
+> -	if (length >= MinTU)
+> +	if (length > MTU)
+>  		ofs = 512 - length;
+>  	else
+>  		ofs = 256 - length;
+
+[Severity: Medium]
+
+Can a length of 256 actually reach this function? arcnet_rx() computes
+length before it calls the protocol rx():
+
+drivers/net/arcnet/arcnet.c:arcnet_rx() {
+    ...
+	if (rxdata.pkt.hard.offset[0]) {
+		ofs = rxdata.pkt.hard.offset[0];
+		length = 256 - ofs;
+	} else {
+		ofs = rxdata.pkt.hard.offset[1];
+		length = 512 - ofs;
+	}
+    ...
+}
+
+Short frames give 1..255 and long frames give 257..512. The old
+length >= MinTU test already matched that split exactly.
+
+This rx() also never changes length, because the skb is sized from the
+value passed in. So the hunk can't change the received packet length.
+
+The only frames handled differently now are short-format frames with
+offset[0] of 1 or 2. Those have length 255 or 254, which is above MTU
+(253). Before the patch, ofs = 256 - length matched the offset[0] that
+arcnet_rx() used. After the patch, ofs becomes 257 or 258.
+
+Does the following read then fetch the payload tail from the other half
+of the 512-byte card buffer?
+
+	if (length > sizeof(pkt->soft))
+		lp->hw.copy_from_card(dev, bufnum, ofs + sizeof(pkt->soft),
+				      pkt->soft.raw + sizeof(pkt->soft)
+				      + sizeof(int),
+				      length - sizeof(pkt->soft));
+
+That half holds whatever an earlier RX or TX frame left behind. The data
+is then passed up through netif_rx(), and for capmode it reaches packet
+sockets. Since ofs + length == 512, the read stays inside the buffer,
+but the data is stale.
+
+The same change is made in rfc1051.c:rx() and rfc1201.c:rx(). In
+rfc1201.c, ofs feeds copy_from_card() in both the unsplit path and the
+split reassembly path. arc-rawmode.c:rx() already uses the same
+length > MTU test, so it looks like it has the same mismatch with
+arcnet_rx().
+
+This is tagged for stable as a length fix. Should the rx hunks be
+dropped? If they stay, could the commit message say that they don't
+change anything for spec-compliant traffic?
+
+[ ... ]
+
+> diff --git a/drivers/net/arcnet/rfc1201.c b/drivers/net/arcnet/rfc1201.c
+> index f2ec58d06fc35..f8c0d7e125ee6 100644
+> --- a/drivers/net/arcnet/rfc1201.c
+> +++ b/drivers/net/arcnet/rfc1201.c
+
+[ ... ]
+
+> @@ -448,7 +448,7 @@ static void load_pkt(struct net_device *dev, struct arc_hardware *hard,
+>  
+>  	/* assume length <= XMTU: someone should have handled that by now. */
+>  
+> -	if (softlen > MinTU) {
+> +	if (softlen >= MinTU) {
+>  		hard->offset[0] = 0;
+>  		hard->offset[1] = ofs = 512 - softlen;
+>  	} else if (softlen > MTU) {	/* exception packet - add an extra header */
+
+[Severity: Low]
+
+The commit message quotes "257 byte packets were being transmitted as
+260 byte packets" and applies that to rfc1201 as well. Is that accurate
+for load_pkt()?
+
+Before this patch, softlen == 257 failed the softlen > MinTU test and
+took the exception packet branch. That set ofs = 255 and offset[1] = 251,
+and wrote a 4-byte excsoft header with split_flag 0xff in front of the
+data, giving a 261-byte frame.
+
+The receiving rfc1201 rx() already handles this:
+
+	if (soft->split_flag == 0xFF) {		/* Exception Packet */
+		...
+		length -= 4;
+		ofs += 4;
+		lp->hw.copy_from_card(dev, bufnum, 512 - length,
+				      soft, sizeof(pkt->soft));
+	}
+
+So the packet is delivered correctly as 257 bytes.
+
+capmode and rfc1051 pad by 3 bytes, but rfc1201 doesn't seem to have
+had the 260 byte problem. For 257-byte segments, this hunk changes the
+wire format from an exception frame to a plain long frame. Old and new
+receivers decode both correctly.
+
+Could the commit message describe the rfc1201 change separately, so
+stable backporters don't assume rfc1201 users were affected?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205220304.399676-1-enelsonmoore%40gmail.com
