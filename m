@@ -1,60 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696841;
-	b=5a8UNoUgPWnuUak3fa7mMifvh/gzto6qSbzYLMhtsqa7wzNwGWPeMGV9IALfW0lNqKD8
-	 5YAxoOO5pFYH/ci8wmxNtpruIlaXajz/DsQEc2fyfLcY84ASr+ruaBxZrSY9Uj01V1NJs
-	 hrjyYTdURjov7yuoAgitxn3+5RNcy+7Yo3FRkW46JmSll0+UrREu5fSeIXtW6je1a1cA6
-	 aXK8Rc/iRl1VutAOoCLcmL9MfezssUvMSw3vT0uA8t3OJ/DmO0tY8zciPd5Sy5cQKZRbh
-	 d2QGGEIOFBbBhGpwi7uix70BHKEJ4QmfIpJzsikkd0vxQ5oSsDFarWpv8KoTIX1CVNA==
+	t=1796696853;
+	b=P7+3nCngOO1a3qB4xPZvjPD9GeemoBUwYNb8wmFxtCCaV0tO/kMvsSNTaB1hjxE+E3Fu
+	 Lwjis926IKilrTeZrcDk6VoUPl1s00jF0rqj+eg+Ddxm4tysBz3HpOo1pow4Lylv25nXa
+	 5eEBw2x2TehVLvWfjtD9+oWifvH+C3mAFrEpF2yatPFrlyuxEvBXVMqYXOwHgdDlF9liI
+	 SR0B0UAaqOtG5Dn7qn7IuvUbXinvx0uOGgJAPRLFBGRHB/FJMj30dmhM66rsfB6eoX8YD
+	 iry5jQoCZgMV96TUCO2pCtjB/q6EJaAJlbFOS0s/Xz2ZF8WMFMUvRsIS4U++ztT4bPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696841;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=mBWrHrCi/GKi67Gqa48c8gDq/PXWGNlnHN/FuTq29tWkucfHoxwX33Bnlarky+5dEtaA
-	 Qn7Wqbsv32OOgLI/8BJfKc5AvRKA1dFU8C0UyeFpPYak4Ro2mIESdwSDJGzI6xN3AabSE
-	 iAFSa3tR+neYiTPSPLTNtZvx3AxDU5QrJQvjiZArc+GIYO3xyu2pp5pmZPd/2y6cnyEAb
-	 3+SNIRZ33H4VHR6LL8iYAXD9wtbKhe9v1FGLXhyu3xjetjKqULCSWScZWG4gNgo/OgDbt
-	 XobZ7yaSqRFQjNXCklUEX3CGqYrW3MxrEwL6bGrHAbpGdLfAJVFNPr1vS9qAPQXlRDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696853;
+	h=DMARC-Filter:DKIM-Signature:Mime-Version:User-Agent:Cc:Subject:
+	 In-Reply-To:X-Lms-Return-Path:Content-Transfer-Encoding:To:From:Date:
+	 Content-Type:References:Message-Id:X-Original-From;
+	bh=3i6F968wG+xW/EBWDSA0+SEvdOlcDZWVDYY0D9xV7OY=;
+	b=yWhpqSEkZ+sSxwQvKg+/Yrw1t0VsxA6+QuN9d/wRX9tyXnOkgex9v8YbR0E8VXLPIBJT
+	 atJoWmBkf0mxtpP700/ONF3aBgB7TIbhFfC1e+aH28w2dc+77YtRL+nsg0mzDTeieV9z6
+	 9qXVm8NQq2mKJznjuAUkSLf7yzw7qMKfyNbrVS2ieZwZxnEiDbeWCSjvk5cHaU7UbFtW+
+	 Lr87821k4hRjuzcifNK7DWd0uqUPROlhyc37A84qWm3E18gfxfcykeLZCFXgqzgus3pjQ
+	 Y/mOQDW8p/eROzKp3Yhzf6rzvex1PYF6/QVegLrt4M8Eyio+2CE42zEN+AHW+PvMSWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLp2jj+i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XEL8MhvQ;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D10A606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57F5606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:27:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57F5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLp2jj+i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E011F00A04;
-	Tue,  8 Dec 2026 02:27:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696840;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fLp2jj+iFJYfQ3xtbeL/w6p9q7V3vgcBnWP84ZVRjbGahYnjHDNLbj+n9iVriFQrH
-	 FQ4kk6Tnusp67L1QBE9km9XRBhyBGs46qMNeD9vBb0ti4QGr79xptWN9ouTUAA/87X
-	 j0yUJWTZkLsO1GFJdI0oiHnPCS1KSjnMcHPnMeGrGOqYSrA6mkOPdPCOi2DLNRLl5k
-	 2+qV+x6JbNCl47rtykRdJOiuHbSpAgjjW+TuYcAJYowWYuCJf3UsH1XTRyJfGqZEze
-	 b80PaSCRjGTCMA5zf27vr13PooXdPmsAR/yBF6FuHm66ibuCPO6vk9/dx9qLO1fYn7
-	 eKcCCwro0Zdvw==
-From: netdev-bot+sinfo@kernel.org
-To: Binbin Deng <18983559317@163.com>
-Cc: subash.a.kasiviswanathan@oss.qualcomm.com,
- sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net: qualcomm: rmnet: wait for RCU grace
- period before relinking endpoint
-Date: Tue, 08 Dec 2026 02:27:19 +0000
-Message-ID: <179669683975.3307.8579399214960536144@kernel.org>
-In-Reply-To: <20261208022214.15031-1-18983559317@163.com>
-References: <20261208022214.15031-1-18983559317@163.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XEL8MhvQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796696846; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=3i6F968wG+xW/EBWDSA0+SEvdOlcDZWVDYY0D9xV7OY=;
+ b=XEL8MhvQR6hXBCGQBrLtN2JSFReVa1Ck/pzOI5N6zYNZo3eCaaU3i4jBPdFxHWqVA1fDHW
+ og0YuOL4eAWA9KkW4isXgk0fw/mITmfH6QihXz6ngoeAH0F2pUQxPTInvS0cCmbI4EQc0/
+ WWMcEQsP075ptu3EUuIh15B3q15cztYyyCIuUU4YbB46A7oeZXHHIoCcXx6uSAohlDyDS0
+ oQaNjthLpxwM7+iKRxYUoxFHi8Cp2SS+t0Y+ZJuz0ACXqfzdKnavQvmNYW6t8vSCQk1QDc
+ fDIA9cU3EZdFKrEwycdkrBdMusDfGUmL0YJ1Bfm92DtzNuip56FKcOcK+ZAqYw==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,31 +51,45 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] tun: reject oversized skb head allocations
+In-Reply-To: <willemb.30d4ad4cfe4a3@google.com>
+X-Lms-Return-Path: <lba+26b176b0d+3fb046+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+To: "Willem de Bruijn" <willemb@google.com>, <netdev@vger.kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Date: Tue, 8 Dec 2026 10:27:02 +0800
+Content-Type: text/plain; charset=UTF-8
+References: <20261129020508.70428-1-zhaogongyi@bytedance.com> <willemb.30d4ad4cfe4a3@google.com>
+Message-Id: <3efaf039-32a3-4738-a016-88814bc2aa36@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
 
-Hi!
+Hi Willem,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On 12/8/26 10:14 AM, Willem de Bruijn wrote:
+> Please also fix the same pattern in tap_alloc_skb() and
+> packet_alloc_skb(). Separate patches, but as one series.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Thanks for the review. I'll send v2 as a three-patch series, with one
+patch each for tun, tap, and AF_PACKET.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+>> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> 
+> This was introduced in commit ce7c7fef1473 ("net: tun: change
+> tun_alloc_skb() to allow bigger paged allocations") (ae6db08f8b56 for
+> af_packet and 37dfe5b8ddeb for tap).
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+I'll use ce7c7fef1473 for tun, 37dfe5b8ddeb for tap, and ae6db08f8b56
+for AF_PACKET in the respective Fixes tags.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Gongyi
