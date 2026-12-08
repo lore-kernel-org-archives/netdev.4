@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738833;
-	b=0ye19RMEhuvwEl3QrxyrY1Mgi7iQmD9g5JH5//lQD6qSSppKNQ8nOWWoKDdP4j03cVn4
-	 EOLnDFdmoQhGoUbVg1xOKe9WFlzSXhfZ5o5Fcq08+MjLojM/XX/KuWfrz5WKy117Wn+ga
-	 seUn2OCW9QNEcdQtSCb/K4z7htnR3pWBiIYtfIisD5/NAxHA0f/REIX4SztA1PITFUiOb
-	 0TX7maxvTOR64OpyzFWdIwlMis5/6jY2/3zsfa91gINoIKyv0qEzU6QCWGNQEhdT0imid
-	 rBpJ+kFli0hrIaNyIfUU+Cpw6zr8iqV4fOI7vGHmLFMsvM0vznmo4bL+MOXuBtyfJsQ==
+	t=1796739008;
+	b=drH8gSwgaozqUGtN/z66w6KLLbXs32gAfJUMWVChzL63fLAFpk0X8+SWd147Ew6WGYjv
+	 JLXWSsgzMe4oSMistxs+s4kc3rLxmRmT4f55YswOlHbl4SfDlwxg0CBzMc6KykPQ2WPPz
+	 Qf4F6gCy1pvjdhTIb7PJZBVUR1R4fkpAUaXKa8StuN0yWx1FG3yCc3hVQ7DgUtp9BK5yT
+	 ctFZRwvsOKMC+24U+0qU1Ztuo0jJoNQzQq+bHOVQjy/E7g09yXmiq3htn4BLb7oIIl+wE
+	 q357Sig56xA6gr7RplX1Py2OJjZ4MmFU3W4A89DitZXEmbDIFmjmkpYx6iwkzjjd2+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738833;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
-	 X-Citrus-Version:X-Citrus-ID:X-Citrus-Virus-Scanned:
-	 X-Citrus-Spam-Score:X-Citrus-Spam-Report:X-Citrus-Spam:
-	 X-Citrus-Trust;
-	bh=HJZt0ICRtERXtXlmvdyqfcBX/wgSCyCmcGx5/nds/uk=;
-	b=SRJrWIttaPzQPy3zuU4x7WT6kKKK56DkWi1OuC2+9XEL41snsUUJmv3845muidwG3sAx
-	 bZYbmMiLigw/dV0HuD73tWBDe/ePdjr0CIACqwpE1cDLYEUD23JPMq0dON4DafC8nTpL/
-	 YjYDQdknhxnkmAHELoIlskJsGpzw1ka2PVGjwWx9hxH5YKNOm9E/u8K8XYeYlEV2XbMSa
-	 WVsoN+KfU6JYlK7SW9ljxzSEfv7zLD2/kLv9BcHnqwusyOgXxqLzrVnNg1OKgwFjEmJG1
-	 dEFU6WC7X/IUPmTnrID0Z+lklKojJXoUxSZ19sPVplJ8nDLIpR0dQvklngpao2Nx0PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=yXHfyLdA1t9BiRyzWNMgYXaja3gvrmXulqpl/aW4tEc=;
+	b=Ez3iQV1fh9RAsSAPddoiyW6bnlioJRJX0APYuIFJIjtuq2dk1gXVfK5BZfviqWVP+KbM
+	 heRZV/nvYLTS1rDb8EVgR6ijVMUPY2IC617yrsRSIdu6QuS0/fcZq4pMRZ4SIenAv3OtS
+	 wcpqS5gNtgnoIh6YYZItid/03eQM+o1mHOESxDqaV7C4HbMd3qQ8WAuoXPF+ZfOWR51UJ
+	 eZrqqQgPBx3XAI8aLHWHDt00luN0iQT5w54Uo5Qv+ifovEcYZ8n3aHPCSgq3LwfKuPjpH
+	 KbiEfelXnOXLSkg/uW+SVTOtSowGQdQu0qpnEY1siyF9BdL8BHi7zW5d8YSJUvJNt5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrus-it.co.uk;
-	spf=pass smtp.mailfrom=citrus-it.co.uk;
-	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=IJmmLVrj;
-	arc=none smtp.remote-ip=159.8.160.46
-Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+gSWvR4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7976D606A6A8
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7976D606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67B5606A698
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=IJmmLVrj
-Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
-	s=moruga; t=1796738808;
-	bh=7WU9jW42vZPzzWTQ6KyTzTyTlpmFphYFSJifhYmcoKI=;
-	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:X-Sender:
-	 Content-Transfer-Encoding:Content-Type;
-	b=IJmmLVrjrVcz7hOxcZg8oURfPqBJJwSX+1j9aLcxTCmj+BBkLXVzFFyckle3yMiTG
-	 BYIsexbIaXQd3xongWq1DacbZwmhS32dcq8uFMjv1KvVDNUUxnXwj5CnCvIxm8fKlD
-	 JagqpTRhZjPAbhW1KaDdUy6Ru2qUA8r5II9ljAHs=
-Received: from webmail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
-	(authenticated)
-	by mail.citrus-it.net with ESMTPSA id 6B8E6lcn009015
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 14:06:47 GMT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+gSWvR4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FF31F0092B;
+	Tue,  8 Dec 2026 14:10:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739007;
+	bh=yXHfyLdA1t9BiRyzWNMgYXaja3gvrmXulqpl/aW4tEc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=X+gSWvR4KAb7Nw4uRN6+70BoQ0J8VD457nKgSYKuK4c20lByyjCPGVNs70rr4xLeA
+	 0oyjTB+1IQD4N+diZoq5E9fA9hkdESHAkCj/odwSEiapd4B81lBZ50yDI3Pkx0jIUG
+	 VcfkhWCOQ+8vORuB42MWNtcCpMYieegSDPb4aGQOewqjQjqE+W6navn6216Pdb2gJO
+	 010VxEFOOWoas4ok2ONvVwbQkV94saIKPvTEm+YUIzAMdVgACh/qJb6pB+RD31j84X
+	 P4HeIwF8lA0ImBYVj/RTMvB6rrGlKs+GnoNUNWTgrF9iNAqeyTSHoWyJ7HPts41uvy
+	 thhKzhKeHkDvA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AE23808236;
+	Tue,  8 Dec 2026 14:10:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,153 +53,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:06:47 +0000
-From: da@citrus-it.co.uk
-To: da@citrus-it.co.uk, steffen.klassert@secunet.com,
-        herbert@gondor.apana.org.au
-Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-        netdev@vger.kernel.org, ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: iptfs: don't take the sequence number's upper
- half from skb->cb
-Message-ID: <58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk>
-X-Sender: da@citrus-it.co.uk
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Citrus-Version: 6.0.708f41c
-X-Citrus-ID: 106B8E6lcn009015
-X-Citrus-Virus-Scanned: Clean
-X-Citrus-Spam-Score: -4.1
-X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.78
-X-Citrus-Spam: False
-X-Citrus-Trust: Trusted
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/3] net: fix resource release in three old drivers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179673900615.736255.5827530618089587868.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 14:10:06 +0000
+References: <20261201-s2p-net2-v1-0-53345764a1dc@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-net2-v1-0-53345764a1dc@mbzuai.ac.ae>
+To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, chris@zankel.net,
+ linux@dominikbrodowski.net, ratbert.chuang@gmail.com, netdev@vger.kernel.org,
+ jcmvbkbc@gmail.com
 
-__esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
-reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
-->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
-longer holds what xfrm_input() stored there: in skb->cb it overlaps
-XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
-->protocol to the ESP next header just before calling the mode input.
+Hello:
 
-Without ESN, every sequence number therefore has 0x90 (IPPROTO_AGGFRAG)
-in its upper half. That is harmless while it stays constant, but a
-packet that decrypts to a different next header moves the window: a
-lower value makes that packet look old, a higher one makes every
-following packet look old, and the SA silently drops everything until
-it is replaced. With ESN, the low byte of the upper half is replaced
-in the same way.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
-does before it stores it (it returns 0 without ESN).
+On Tue, 01 Dec 2026 23:12:59 +0400 you wrote:
+> Three small fixes for resources that probe or remove do not release
+> correctly: the register region of xtsonic, the net device of
+> xirc2ps_cs when its config fails, and the memory region of ftmac100.
+> 
+> I found these with spec2patch. I model-checked the probe and remove
+> paths of each driver with CBMC against formal specifications of the
+> kernel APIs they call. The specifications are checked against the kernel
+> source, and some of them are proved in Rocq against a transcription of
+> the kernel code. I also checked lock usage separately. With the help of
+> an AI coding assistant (Claude); I reviewed the analysis and the fix.
+> None of these was hit at runtime; all three were found statically.
+> Compile-tested only, not tested on hardware.
+> 
+> [...]
 
-Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
-mainline, with an equivalent change and a counter of packets whose
-cb value was not the expected one: over 190 million packets, the only
-ones were packets with a corrupted ESP trailer (from a separate sender
-bug), each of which cost that packet only. Before the change, one such
-packet with next header 146 made an SA drop all traffic until it was
-replaced. Only non-ESN SAs were tested. The mainline version builds
-without warnings (W=1) but has not been run.
+Here is the summary with links:
+  - [net,1/3] net: natsemi: xtsonic: fix release of the register memory region
+    https://git.kernel.org/netdev/net-next/c/66d88ca2606b
+  - [net,2/3] xirc2ps_cs: free the net device when xirc2ps_config() fails
+    https://git.kernel.org/netdev/net-next/c/8c2f8ceb1562
+  - [net,3/3] net: ftmac100: release the memory region with release_mem_region()
+    https://git.kernel.org/netdev/net-next/c/1587be1183e2
 
-The cause was found and this patch written with an AI assistant
-(Claude, by Anthropic), working from our bpftrace probes and the
-source; the testing is ours.
-
-Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner
-packets")
-Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
----
- net/xfrm/xfrm_iptfs.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
-
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a182..494ac0aabea 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
- }
- #endif /*TRACEPOINTS_ENABLED*/
- 
--static u64 __esp_seq(struct sk_buff *skb)
-+/* The 64-bit ESP sequence number of an input skb. The upper half is
-not
-+ * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared
-with
-+ * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has
-stored the
-+ * ESP next header in ->protocol before calling the mode's input.
-Recompute
-+ * it from the replay state instead (0 without ESN).
-+ */
-+static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
- {
--	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
-+	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
- 
--	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
-+	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
- }
- 
- /* ======================= */
-@@ -978,7 +984,7 @@ static bool __input_process_payload(struct
-xfrm_state *x, u32 data,
- 	first_skb = NULL;
- 	defer = NULL;
- 
--	seq = __esp_seq(skb);
-+	seq = __esp_seq(x, skb);
- 
- 	/* Save the old mac header if set */
- 	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
-@@ -1246,7 +1252,7 @@ static void iptfs_input_ordered(struct xfrm_state
-*x, struct sk_buff *skb)
- 	xtfs = x->mode_data;
- 	net = xs_net(x);
- 
--	seq = __esp_seq(skb);
-+	seq = __esp_seq(x, skb);
- 
- 	/* Large enough to hold both types of header */
- 	ipth = (struct ip_iptfs_hdr *)&iptcch;
-@@ -1441,7 +1447,7 @@ static void __reorder_future_fits(struct
-xfrm_iptfs_data *xtfs,
- 				  struct sk_buff *inskb,
- 				  struct list_head *freelist)
- {
--	const u64 inseq = __esp_seq(inskb);
-+	const u64 inseq = __esp_seq(xtfs->x, inskb);
- 	const u64 wantseq = xtfs->w_wantseq;
- 	const u64 distance = inseq - wantseq;
- 	const u32 savedlen = xtfs->w_savedlen;
-@@ -1492,7 +1498,7 @@ static void __reorder_future_shifts(struct
-xfrm_iptfs_data *xtfs,
- 				    struct list_head *list)
- {
- 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
--	const u64 inseq = __esp_seq(inskb);
-+	const u64 inseq = __esp_seq(xtfs->x, inskb);
- 	u32 savedlen = xtfs->w_savedlen;
- 	u64 wantseq = xtfs->w_wantseq;
- 	struct skb_wseq *wnext;
-@@ -1638,7 +1644,7 @@ static void iptfs_input_reorder(struct
-xfrm_iptfs_data *xtfs,
- 				struct list_head *freelist)
- {
- 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
--	u64 inseq = __esp_seq(inskb);
-+	u64 inseq = __esp_seq(xtfs->x, inskb);
- 	u64 wantseq;
- 
- 	assert_spin_locked(&xtfs->drop_lock);
+You are awesome, thank you!
 -- 
-2.43.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Regards,
-
-Duncan Austin
-da@citrus-it.co.uk
--- 
-Citrus IT Limited | +44 (0)333 0124 007 | enquiries@citrus-it.co.uk
-Rock House Farm | Green Moor | Wortley | Sheffield | S35 7DQ
-Registered in England and Wales | Company number 4899123
 
