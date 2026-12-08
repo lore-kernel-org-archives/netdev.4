@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698206;
-	b=lzymDC9QajBauiaJ+1fTYzUXbvw7QLXKJWe+TRnBIoqmLVOOXu01cQqneExWQnJfTfjH
-	 S+crLBW56myM6P+Sv2VQA58KhmJZTe3nDNeWPf8Wz8MNDy1nNmjIoky6CK9o8NE7yntiX
-	 BoaixrxmSRkUL7FTSpEksqWz7Sa7Xs0jFRld/nQy36+z4/2XEy1MTGqA6tmq7eSfDsgVs
-	 Y4sFzwKjiulaQ2ymRo14+LS3Rp/V4rx0UJFvSMMXidTzYJBeB/uZr28jmLXlTXEOZvQl6
-	 IcezbBxsyrioX+v1vMH9pGEtYZ1o6NhmkvDzvwObobloGEfkJno0Qllvhoc13VFI1cg==
+	t=1796698207;
+	b=bCzZ/GdYAZrilFKowpqbZpGI8k+16EJWITz9sj1DHWIKfW+/WwTsqF1aDJfOGSN9aOXC
+	 vCixGrww4zUqxJ0Yttf7YuKHYirSWGHhJj8UurZuJ69fIzz2DhfVOsM2vBVEjGtVmJbMT
+	 pKz88DfBEgHdBCGhJfkDNZBZXr0ZXJHElHMOiCFa79HQ2UDCvvlNY1+C7V3dGFO5pK+CN
+	 AmrW+TX4XlY6dotaMjTZbxXl0DJRL2S9Hj9dfGN8t9TOCzuiHRrE6ZKe38HLav0Z60LpN
+	 guEvfLlpaNVm8AawDHL1eQbZHm+1QDlze2/IOWeyzxYlQjEBd9oHVZHQHNP//mdLDqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698207;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=B5GDk2+qdBjmVZ+1qZkfAqpSSN6Xg9Cihc9iGHhbjsQ=;
-	b=NWy1uI9cjlBVjVmwPwuWYh58bcKChKLzxXk7SqjE/eB6wxiufdYvH/cxIeEIOdtznOzw
-	 VscVcHjMn6sJHvb61SiYNGh5SYUWehs+jh3sFwDP9swQAcWHIlvzjmFrc0ea3DHTpmZVO
-	 D80ryDpRIxcYVbg195dAVsqkttgC/dc3rP6Lyo3j1CImTY3DvsRbyL2BVJ1HXN0viTzVa
-	 2NG5OB3Clj8F0F2+83uKgkwCUe6QGOaQYXBqzWjcpsyBwSGXpa14O7jkLSD3wHfhbRXkW
-	 FkRRXK/j0sGK5Yz/khYNgxS3SG/xoKqMXQ6Y9jx4qOkYiRmMJ5zn4G+Hbwpv8K8IrKg==
+	bh=/iFh/F/Uw5V8HgE84zD3YnBQNhZCsSytRVfkOSoEpjI=;
+	b=ppYoBmqZYkwx1gN3B/4GLG5s9WYsxDO5xLH7JeOoTYoJc+OT3LnjXHGU0LEySm8cn6Dq
+	 iVhshIw3G/y5EG3O+922keTR21tI/LW5xGrRjRUzXkMY6rd2kYRvOc3dTMYqQVEXKBLs0
+	 m2m6b69DTHbKMZy8A7ft0OWyu+xyND4DRfDr6lyq8DgNVPosOYz/Wq7y1aMAK76Zq4MyP
+	 mFRN3I0FbQ++31g/Yl+XdC6znDYEC1l1hF1P2+5ny/p5Q1RBzv00rkMTvPpbEhFnv1Hp/
+	 PPRnxxQyUBFLcJ3Iy4333HgB9DfFqJfCve5R7ox6Pk3XJooGEec0fi0iQPxAeNGoNVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrDuzVtD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjSU0SpW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3CB606A680
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7747B606A692;
+	Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrDuzVtD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97E51F00A22;
-	Tue,  8 Dec 2026 02:50:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjSU0SpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253791F00A13;
+	Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796698205;
-	bh=B5GDk2+qdBjmVZ+1qZkfAqpSSN6Xg9Cihc9iGHhbjsQ=;
+	s=k20260515; t=1796698207;
+	bh=/iFh/F/Uw5V8HgE84zD3YnBQNhZCsSytRVfkOSoEpjI=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KrDuzVtD+b8HSXERUqczDC74VisojSBEpL7Iy7ezecfy9z6mcrttKiPEO2ZNvQbzy
-	 V9ugyL3WtxVf7+loalIsQ/ycdh2U+D7KnlSXPOQ1YeOij8Mhetx+TEMhqrB3BtoA8o
-	 rlzkgnCdSMmFw7dcD/DOaMMbaVdYu56X+MC7tPqMrphkVCD5oWtR5mOQ1e89vLAVZh
-	 K+/1mDdnCR7muqoFCh6ykAFD3FJ0waIxgY3rmMUOs1ybNN5Z6F3vWOf6TX6kTGRrlp
-	 Gcvvi2oeWdjQPLUQllgHC3MkXXsPL4AOpjGyyY2ANpJfMh/l3QyFSgZFRCr8TkjsS1
-	 p3BTPytmKwPVw==
+	b=UjSU0SpWuYTFitQ2NGkByvCCq7xE89THkYxLP5MoCH1bxOTn9xT/WpGkGSnBe0j7l
+	 SBEDmuX0ncZb9V41JfqsE8LpR9e43RuZ2zEkeBpXd9Wama7J43tGQfaWJJPbZRtSaw
+	 J/2peBTFgxvZ/4r4y0ZLuWbn4Er6OiqUHbXhvmKN6lm5bTXto60+E52PwV9E8Qvo8I
+	 Uf6H13c9hXpziXQCi58KVhZpuyVo1nFiTwHJ2CLCxwClFjp5UtuqiNWn7pTTJxBsdq
+	 NEHWWGBFzdGOAdaY7GP7hW4lx2fH43mlKjpqAvibuSwBl/aHcDDl73fj7vSbp2KsW1
+	 LJkoZV32CJ9+g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B053924A6A;
-	Tue,  8 Dec 2026 02:50:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA403924A6A;
+	Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] tls: avoid recursion in tls_rx_rec_wait()
+Subject: Re: [PATCH net] af_packet: prepare the virtio header before reserving
+ an
+ RX frame
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669820440.427128.14021210535958349882.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 02:50:04 +0000
-References: <20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com>
-In-Reply-To: <20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com>
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
- sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, security@kernel.org
+ <179669820565.427128.4301779480472625848.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 02:50:05 +0000
+References: <20261201080829.51019-1-jingxuanxie@deeproute.ai>
+In-Reply-To: <20261201080829.51019-1-jingxuanxie@deeproute.ai>
+To: Jingxuan Xie <jingxuanxie@deeproute.ai>
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ shaoyanghan@deeproute.ai, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 01 Dec 2026 20:37:45 +0000 you wrote:
-> From: Dickson Wu <dickson.wu@certik.com>
-> 
-> When a ready record disappears from the TCP receive queue while the
-> socket lock is released, tls_strp_msg_load() returns false and
-> tls_rx_rec_wait() retries by calling itself.
-> 
-> The wait-queue helpers receive a pointer to a wait entry on this
-> function's stack. The compiler cannot tell whether they still have
-> that pointer after the entry is removed, so it keeps the stack frame
-> when the function calls itself again. GCC 14.2.0 and 15.3.0 and Clang
-> 19.1.7 and 20.1.8 all emit a call on x86_64 defconfig with CONFIG_TLS=y,
-> both with and without KASAN. Each retry adds 128 to 288 bytes to the
-> kernel stack.
+On Tue,  1 Dec 2026 08:08:29 +0000 you wrote:
+> tpacket_rcv() calls virtio_net_hdr_from_skb() after reserving a ring
+> frame with packet_current_rx_frame(). On TPACKET_V3,
+> __packet_lookup_frame_in_block() -> prb_fill_curr_block() has already
+> incremented BLOCK_NUM_PKTS(pbd), advanced BLOCK_LEN(pbd) and
+> pkc->nxt_offset, updated pkc->prev, written ppd->tp_next_offset, and
+> executed prb_run_all_ft_ops() (setting tp_status, VLAN fields, and
+> tp_rxhash). If virtio_net_hdr_from_skb() then fails (for example, on an
+> unsupported GSO type such as SKB_GSO_UDP), tpacket_rcv() only calls
+> prb_clear_blk_fill_status() to release blk_fill_in_prog_lock and jumps
+> to drop_n_account.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] tls: avoid recursion in tls_rx_rec_wait()
-    https://git.kernel.org/netdev/net/c/fa381479d45d
+  - [net] af_packet: prepare the virtio header before reserving an RX frame
+    https://git.kernel.org/netdev/net/c/2a9607fbde2d
 
 You are awesome, thank you!
 -- 
