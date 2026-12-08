@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731864;
-	b=JUcKROsW9PXFLO5v+HEBaw6tZl8s+gPI2P/eLXkVPj9i1kAWPemonSs2i2FVaCIKc54v
-	 aW9/kjQi/PqOYNHOBAxUbMYh4uACHLQiVUyEJ/2PdF5JVJy6quRyhAs0kaaTTeiCUKDE/
-	 QTXROM2mhb0YzEyvwr8fQzRmk3y+JdtSCXQUuNhLSL+0f0Ypnmacsh7TC7OOZI+6SbMRh
-	 yLd0m2Lve2CNXdHHrA6G0FEBxMeZ+jzYbrq+pq5q1REbFSEsuGYDUVdzxlLEesYh5pJFb
-	 G7HxeuoIeUPD5JoAww3Z3S2rD06PU4YEcxq+pFr835DuBCJlGgkVAPnQq4kSlbwAYJA==
+	t=1796732239;
+	b=b4zHbPDoa3ZYYJ5heCqDq9Cx453D6m0F438x8KLfzksxn9kjh3TZA37SkVmvYs5YxpUa
+	 qXVlAk/kOi4BT2pSaciW5PuUabk+CnF2EzK8TzyWjncJ7D805A92cdTJ2HFxG2WERkw5p
+	 HSUVZKp/Ekzr3wnpYSDcAcSOaqnAfJ8ZBngL2aibVlpvsTmjBM02uiYkzvKLJTM873+k3
+	 yGqpW+a2p3DMRvnUU2yQP7ShK5ZwnHj1d2NHocOA2yaFPepRzkNorw9PQbQvJhHNBWqja
+	 9dudhUvIupRnD0sDW4wh7Pocc3HnahGW2+Nicb9jMob5pjBHrzmnCmVKffWMR0UgaZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731864;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qSSxfX+FA0WCX6i9fkIiYMxBf2B6lrBfYglZ1tWwItk=;
-	b=MaKQgc9Et2ibhnJSNaFN7Ao3M6ZlHQ4i7ojXt3ifw7nBLko7yArnLh8xynTDjixQO2sk
-	 KnIV9QjIbEHPGJ++DmTYz5ZmUy7dkyZhqkzfC8fLDPjVqwrQrf6Y7wdipNR8xzMOyF3Ap
-	 79mtSYBIj+zg2bcZ/HzsoTRgUJWyx++6E/QAwDfBL626GPr9B4FQw7aCDLtbVBSxPLurq
-	 eLMm0P8/tB6+Kw24tUkuSETQKPKlniVpw01xQIKuxQAAygaHOiuFF1JttEAMCJ7rYq+GZ
-	 1wLAb+LFTJwqZ/L2qiFhFs+ldKjYCn7Gno8Gle1jhEWD8gHOcB2Psu85V4Pbr3zdxMQ==
+	bh=B2I8q/RwxPwLiL+lEuaeRCn8PhrO71cjBcjD+oTdM5c=;
+	b=428EoKRN+WuxDnHh0YFIh2nfiwfDahp4pImkz9oi+p+BhSKyaxHE0O5P83QLL86RpPT/
+	 4/I4mh0rAcSRDqh2R9I33xubTpOOy4bnrn8TX9uX/tkzX205biPq78BB/Tvl7FhS5UQrU
+	 c9+5ZP/ENj+vG0USoyXC0T5RWZWe7doMFwVxXor4Ad9SVbfAl54e4CJ/06OdwUb8YaupI
+	 t6RYFy5CsCBuRxRR35AXoR5SHIrEH/6CR/yhEUTxelhk6lqo4dqusGv/jWUsfoFqsj5pt
+	 rdU7GCivuvDEG7oqe11S8t0bM3w0o3GBnYyBwVtdEx+tjeYMilUpIWiAGsvQyolUsFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KKIclOdl;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzeTAEnq;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269C4606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269C4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A56606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A56606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KKIclOdl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzeTAEnq
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so33442465e9.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 04:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796731865; x=1828267865;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=qSSxfX+FA0WCX6i9fkIiYMxBf2B6lrBfYglZ1tWwItk=;
-  b=KKIclOdlMcHqMwLxt6uT/Jrf3AtiTO9kQqGh/17Sb8RaOjIaci+JNyJc
-   xshPsPS3fEiPWrtTodTjH8X8W6FnE3yPYGlLYnolxfS/IAaKGZC4BSykS
-   Rk048lNEnlZqIPwXRUsmr+SP5mYLlbwu0qkLmTH/VBzpxDZInOF5nJ1sG
-   /s7AD86urdeiKqbpWOShm/Dneum23Ax7HNLTWSo3Da6kDYYUhHwriclAD
-   qwMiS1Ki7UL8nWN+Q5xVDc5dKxtznudNHScqSKAyQZlUued2cRLwzQJUA
-   HjtfwYzKweM5mi03bp33JEbTihyHTKL+ZPCAvxdCO4l8NEb8KJyu6SVJh
-   A==;
-X-CSE-ConnectionGUID: rgxo5aKMRjuHVWvbARIpTA==
-X-CSE-MsgGUID: clL3vJndQ1Wm+zoaLnH+jg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5693049"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5693049"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:11:04 -0800
-X-CSE-ConnectionGUID: g/WpF79uSgm9krgw/qlqyA==
-X-CSE-MsgGUID: N2ddG1kRSCyFs6tD34NumQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14837574"
-Received: from boxer.igk.intel.com ([10.102.20.173])
-  by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 04:11:00 -0800
-From: Magnus Karlsson <magnus.karlsson@intel.com>
-To: netdev@vger.kernel.org,
-	magnus.karlsson@intel.com,
-	magnus.karlsson@gmail.com,
-	maciej.fijalkowski@intel.com,
-	sdf@fomichev.me,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	bjorn@kernel.org,
-	kerneljasonxing@gmail.com
-Cc: intel-wired-lan@lists.osuosl.org,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jacob.e.keller@intel.com
-Subject: [PATCH net-next v2 11/11] selftests: xsk: add a case of invalid USO requests
-Date: Tue,  8 Dec 2026 13:09:59 +0100
-Message-Id: <20261208120959.1194255-12-magnus.karlsson@intel.com>
-X-Mailer: git-send-email 2.38.1
-In-Reply-To: <20261208120959.1194255-1-magnus.karlsson@intel.com>
-References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
+        d=gmail.com; s=20260707; t=1796732237; x=1797337037; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B2I8q/RwxPwLiL+lEuaeRCn8PhrO71cjBcjD+oTdM5c=;
+        b=qzeTAEnqlLiVDWb94HNEMHluiDXxgVLSghiJStwm8i3REgQvNT9Y4NAfGegdMkRxdt
+         xB63/FAQL0pIQloFA76h4gv/T9a8KPr1hpsSzDsDmRjWBawRIFP1P8fL9b7KyZjJfsFP
+         +hnM5wewCDsmP3dPUWH8Yz4N7UQtIatbTruyVbiVdX4d3Yvkr4fwf/I400C8RFmNH9xh
+         mUsRF4O6LsXe1U6Wxo8F1TXus2zFjyc5P1xQp0fRxV/3JsvDB1lFawsuGxlAWrXbNVLB
+         26y/f25wbCirLFSzva8v9NNjYWDGXvY1OG1mOelXUT7REWVyKbC3n7GBdyrNxNK1q6XY
+         rpNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796732237; x=1797337037;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B2I8q/RwxPwLiL+lEuaeRCn8PhrO71cjBcjD+oTdM5c=;
+        b=qaYJL9d97csgKrL72SyliXy1TW8ot5DVUlXnalsGbl6UVgrAVd9P9OT4Za9uzXle0G
+         kc6AYG7HlqT9X5t7Lq76lJesXEFNa+2ku5JVnVG3T4Qgx5a2BZRcrWrWpbJbs1QghXxN
+         PVd13GTJQnlNXu+tRoV5wCiGHr9KRGoSolakUOzjZ+7qpxH91ewd+xxFMVKV4y8wuatm
+         blTynaQGSkC4OakHwwIXa9j1A8obbSEygdx42f8MrjTWhvC3wSvioyESRfCFlMmWsDKL
+         0ztwr+LjjM5lSghe1Frr7PGf6ewDjJU1RmTYyJn/l9osUFnLu6ZxIPnP/z/wEVNMCGex
+         Zodg==
+X-Forwarded-Encrypted: i=1; AL+hErGFkog+5szO70sZeKGOpRwzy9dOlOp7Csn9NUIq+JgTRxmvMBWzAwdnWrL4FpY/RvZQ3Yb7v2Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+moDLCTWvMuq7yWhqfel2CNeY/gW9K1IuKuY8FqHT/pWnXKsXf
+	WuykrAyemlDVDqX8TVufqK7l4Lm+CR1zD5ghLNs/WCbgzSoj1LHmQz67uHTRQysc
+X-Gm-Gg: AZFdTZfvpAfhoJPnCKdBJtbhtdBnhVxqLfOZR2SL/xWXJ8+sSuLfuTfjPC7RAnvbbzP
+	GGwx2HIY0IZpb0he+QdJUCCs1wRDx+b8mN72NExX8PaINBg4lg5gQ2KinV7huJnTKAAnbFZRhMN
+	oaZIX4e127mZRa/TPRfZDxBZwaRkwuUC3YmOAV00ywZoEnaU29dR6Rsq64ogM7YRczsHOZkosBl
+	NUaJzUB5I77KJZK+WKDl4OpWPLYGTJ67LF6bgdxyfzLvJtY067uyjpZFIzO0H0+OM+HxbHcyq3a
+	Qxet3PRChA9XZcQniZ4HLvQHdiRaioOChAgI74t6NE+Vs3IC7g9vnIiMWXRHdLkTK8enWs102zG
+	D4jKk7l/etSOW11gTYtocBdQS6+8V3dHc5dNoHPti6OfnTV2AdiHoXTx37a8AEyytchA4Mzf0HT
+	TspAte+E3nSADG0JtjvAsfhbLpV2xRQBSCpvEYn81u8cqhtGj5WoaFIbO/mgtxu8wuc76TOIthK
+	0wmztNid52if3kr1RBQ9ZEbOpjj8GbtqaB339PCd9xaCCkGb7uuJmW4CWYS+gh0PtCR3UJ2nbqJ
+	QkVt8zDHn8VMRG3x/sDxCdGARuy3q/mLntR94XYS0bcPN6z5GUO2N9Eg81v5STH2+HQqczqWB2h
+	TBIKQsqRt72XsIBqzqg==
+X-Received: by 2002:a05:600c:4505:b0:4af:83ad:8f70 with SMTP id 5b1f17b1804b1-4bbeb8f8339mr274907295e9.35.1796732237055;
+        Tue, 08 Dec 2026 04:17:17 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc06bff5cesm69720815e9.14.2026.12.08.04.17.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:17:16 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org
+Cc: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH net] net: phylink: prevent PCS polling from restarting during stop
+Date: Tue,  8 Dec 2026 13:16:55 +0100
+Message-ID: <20261208121657.154180-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,528 +105,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add USO_INV_REQUESTS, which sends valid USO requests of two segments
-alternating with invalid ones, which the kernel must drop and count in
-tx_invalid_descs, in copy and zero-copy mode alike. The invalid
-requests have:
+Link replay can leave force_major_config set when another disable bit
+prevents resolve from being queued.
 
-- a segment size of 0 or GSO_BY_FRAGS, or one that makes too many
-  segments;
-- no checksum offload flag, or a wrong checksum offset or IP header
-  offset;
-- a wrong UDP or IP length;
-- a wrong or unknown IP version, or an IPv4 header length below 20
-  bytes;
-- a protocol other than UDP, an IPv4 fragment, or an IPv6 extension
-  header, malformed or well-formed;
-- an IP header offset at the UDP header, or a UDP header further from
-  the IP header than the IP header says;
-- headers longer than the kernel copies, a UDP header past the end of
-  the packet, or a first descriptor shorter than the headers;
-- UDP_MAX_SEGMENTS + 1 segments;
-- a segment size one byte above what the MTU allows, or a single
-  datagram larger than the MTU allows;
-- a Tx timestamp request, or an unknown metadata flag.
+If phylink_stop() runs before resolve consumes the force_major_config
+flag, a resolve pass during stop can re-arm link_poll for a polling PCS
+after the timer has been deleted. The timer can then outlive the phylink
+instance.
 
-In their place, requests at the limits are valid: UDP_MAX_SEGMENTS
-segments, segments of the size that the MTU allows, an IPv4 header
-length below 20 bytes over IPv6, and a well-formed extension header over
-IPv4, where it does not apply. The RX endpoint checks that the valid
-requests arrive in order between the invalid ones, and the TX endpoint
-that tx_invalid_descs counts each descriptor of an invalid request.
+Clear the pending force flag under state_mutex to synchronize with any
+major configuration already in progress. Delete link_poll after
+disabling resolve so the worker cannot re-arm it after deletion.
 
-The longest requests take three descriptors, so the case binds with
-XDP_USE_SG and is skipped in zero-copy mode if the driver takes fewer
-frags per packet. The MTU limits of the invalid requests are those of
-the TX endpoint, which keeps a larger MTU in SKB mode. xsk.py skips the
-case if NETIF has a gso_max_segs below UDP_MAX_SEGMENTS, as the request
-of UDP_MAX_SEGMENTS segments is then dropped.
-
-A USO request now carries its segment size and whether it is invalid,
-and pkt_stream_uso() takes the Tx metadata function.
-
-Signed-off-by: Magnus Karlsson <magnus.karlsson@intel.com>
+Fixes: 96969b132bf1 ("net: phylink: introduce helpers for replaying link callbacks")
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- tools/testing/selftests/drivers/net/xsk.py    |   7 +
- .../testing/selftests/net/lib/xsk/test_xsk.c  | 358 +++++++++++++++++-
- .../testing/selftests/net/lib/xsk/test_xsk.h  |   2 +
- 3 files changed, 355 insertions(+), 12 deletions(-)
+ drivers/net/phy/phylink.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
-index 3e0c78182ccd..f8370596c8ae 100755
---- a/tools/testing/selftests/drivers/net/xsk.py
-+++ b/tools/testing/selftests/drivers/net/xsk.py
-@@ -112,6 +112,8 @@ TX_SKB = "tx-skb"
- # whole to its peer, and offers no segmentation once the peer has a native
- # XDP program.
- USO_PREFIX = "USO"
-+# UDP_MAX_SEGMENTS, the segments of a valid request in USO_INV_REQUESTS
-+USO_MAX_SEGS = 128
- # Remote features that can merge the segments of a USO request again
- UDP_GRO_FEATURES = ("rx-udp-gro-forwarding", "rx-gro-list")
- 
-@@ -304,6 +306,11 @@ def _setup_uso(cfg, case):
-         dev = cfg.netnl.dev_get({"ifindex": cfg.ifindex})
-         if "tx-uso-zc" not in dev.get("xsk-features", []):
-             raise KsftSkipEx(f"{cfg.ifname} does not report tx-uso-zc")
-+    if case.name == "USO_INV_REQUESTS":
-+        link = ip(f"-d link show dev {cfg.ifname}", json=True)[0]
-+        if link.get("gso_max_segs", USO_MAX_SEGS) < USO_MAX_SEGS:
-+            raise KsftSkipEx(f"{cfg.ifname} has a gso_max_segs below "
-+                             f"{USO_MAX_SEGS}")
- 
-     feat = ethtool(f"-k {cfg.remote_ifname}", json=True, host=cfg.remote)[0]
-     set_ethtool_feat(cfg.remote_ifname, feat,
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-index 00d04663b28f..6193381820df 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-@@ -2684,6 +2684,10 @@ struct uso_req {
- 	u32 words;
- 	u32 nb_frags;
- 	u32 desc_len[USO_MAX_DESCS - 1];
-+	/* Segment size, 0 for USO_SEGMENT_SIZE, and a multiple of 4 */
-+	u32 seg_size;
-+	/* Dropped by the kernel, so not received */
-+	bool invalid;
- };
- 
- /* The UDP payload of a request starts with PKT_HDR_PAD bytes. These leave
-@@ -2727,13 +2731,19 @@ static void uso_tx_meta(struct xsk_tx_metadata *meta, void *data,
- 	udp->check = uso_csum_seed(len - thoff);
- }
- 
-+static u32 uso_seg_size(const struct uso_req *req)
-+{
-+	return req->seg_size ?: USO_SEGMENT_SIZE;
-+}
-+
- /* Replace the streams with nb_pkts USO requests, request i taking the form
-  * of reqs[i % nb_reqs]. The TX stream has an entry per descriptor, and the
-  * RX stream one per segment, each with the headers of the request in front
-- * of its part of the UDP payload.
-+ * of its part of the UDP payload. An invalid request is dropped, so it has a
-+ * single invalid entry in the RX stream instead.
-  */
- static int pkt_stream_uso(struct test_spec *test, const struct uso_req *reqs,
--			  u32 nb_reqs, u32 nb_pkts)
-+			  u32 nb_reqs, u32 nb_pkts, tx_meta_func_t tx_meta)
- {
- 	u32 hdr_len = PKT_HDR_SIZE - PKT_HDR_PAD, nb_tx = 0, nb_rx = 0;
- 	struct pkt_stream *tx, *rx;
-@@ -2744,8 +2754,11 @@ static int pkt_stream_uso(struct test_spec *test, const struct uso_req *reqs,
- 		const struct uso_req *req = &reqs[i % nb_reqs];
- 
- 		nb_tx += req->nb_frags;
--		nb_rx += ceil_u32(PKT_HDR_PAD + req->words * sizeof(u32),
--				  USO_SEGMENT_SIZE);
-+		if (req->invalid)
-+			nb_rx++;
-+		else
-+			nb_rx += ceil_u32(PKT_HDR_PAD + req->words * sizeof(u32),
-+					  uso_seg_size(req));
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index d1f1142a98a4..4e2bd0598bd5 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -2723,13 +2723,18 @@ void phylink_stop(struct phylink *pl)
+ 		sfp_upstream_stop(pl->sfp_bus);
+ 	if (pl->phydev)
+ 		phy_stop(pl->phydev);
+-	timer_delete_sync(&pl->link_poll);
+ 	if (pl->link_irq) {
+ 		free_irq(pl->link_irq, pl);
+ 		pl->link_irq = 0;
  	}
  
- 	tx = __pkt_stream_alloc(nb_tx);
-@@ -2761,8 +2774,10 @@ static int pkt_stream_uso(struct test_spec *test, const struct uso_req *reqs,
- 	for (i = 0; i < nb_pkts; i++) {
- 		const struct uso_req *req = &reqs[i % nb_reqs];
- 		u32 payload = PKT_HDR_PAD + req->words * sizeof(u32);
--		u32 segs = ceil_u32(payload, USO_SEGMENT_SIZE);
-+		u32 seg_size = uso_seg_size(req);
-+		u32 segs = req->invalid ? 1 : ceil_u32(payload, seg_size);
- 		u32 left = hdr_len + payload;
-+		bool valid = !req->invalid;
++	/* Synchronize with any major config already in progress */
++	mutex_lock(&pl->state_mutex);
++	pl->force_major_config = false;
++	mutex_unlock(&pl->state_mutex);
++
+ 	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_STOPPED);
++	timer_delete_sync(&pl->link_poll);
  
- 		for (j = 0; j < req->nb_frags; j++, tx_pkt++) {
- 			tx_pkt->len = j < req->nb_frags - 1 ? req->desc_len[j] : left;
-@@ -2777,19 +2792,19 @@ static int pkt_stream_uso(struct test_spec *test, const struct uso_req *reqs,
- 		}
+ 	pl->pcs_state = PCS_STATE_DOWN;
  
- 		for (j = 0; j < segs; j++, rx_pkt++) {
--			rx_pkt->payload_off = j * USO_SEGMENT_SIZE;
--			rx_pkt->len = hdr_len + min_t(u32, USO_SEGMENT_SIZE,
-+			rx_pkt->payload_off = j * seg_size;
-+			rx_pkt->len = hdr_len + min_t(u32, seg_size,
- 						      payload - rx_pkt->payload_off);
- 			rx_pkt->pkt_nb = i;
--			rx_pkt->valid = true;
-+			rx_pkt->valid = valid;
- 			rx->max_pkt_len = max(rx->max_pkt_len, rx_pkt->len);
-+			rx->nb_valid_entries += valid;
- 		}
- 	}
- 
- 	tx->nb_valid_entries = nb_tx;
- 	tx->verbatim = true;
--	tx->tx_meta = uso_tx_meta;
--	rx->nb_valid_entries = nb_rx;
-+	tx->tx_meta = tx_meta;
- 	rx->check_hdrs = true;
- 
- 	test->ifobj_tx->xsk->pkt_stream = tx;
-@@ -2817,7 +2832,8 @@ static int validate_tx_no_invalid_descs(struct ifobject *ifobject)
- 
- int testapp_uso(struct test_spec *test)
- {
--	if (pkt_stream_uso(test, uso_reqs, ARRAY_SIZE(uso_reqs), USO_NB_PKTS))
-+	if (pkt_stream_uso(test, uso_reqs, ARRAY_SIZE(uso_reqs), USO_NB_PKTS,
-+			   uso_tx_meta))
- 		return TEST_FAILURE;
- 	test->ifobj_tx->validation_func = validate_tx_no_invalid_descs;
- 	return testapp_validate_traffic(test);
-@@ -2838,12 +2854,330 @@ int testapp_uso_mb(struct test_spec *test)
- 
- 	test->ifobj_tx->bind_flags |= XDP_USE_SG;
- 	if (pkt_stream_uso(test, uso_mb_reqs, ARRAY_SIZE(uso_mb_reqs),
--			   USO_NB_PKTS_MB))
-+			   USO_NB_PKTS_MB, uso_tx_meta))
- 		return TEST_FAILURE;
- 	test->ifobj_tx->validation_func = validate_tx_no_invalid_descs;
- 	return testapp_validate_traffic(test);
- }
- 
-+/* USO requests that the kernel must drop and count in tx_invalid_descs, in
-+ * copy and zero-copy mode alike, and valid requests at the limits.
-+ */
-+enum uso_inv {
-+	USO_INV_ZERO_SIZE,
-+	USO_INV_GSO_BY_FRAGS,
-+	USO_INV_NO_CHECKSUM,
-+	USO_INV_CSUM_OFFSET,
-+	USO_INV_NETWORK_OFFSET,
-+	USO_INV_UDP_LENGTH,
-+	USO_INV_IP_LENGTH,
-+	USO_INV_IP_VERSION,
-+	/* An IP version other than 4 and 6 */
-+	USO_INV_UNKNOWN_IP_VERSION,
-+	/* An IPv4 header length below 20 bytes, valid over IPv6 */
-+	USO_INV_IHL,
-+	USO_INV_PROTOCOL,
-+	/* An IPv4 fragment, or an IPv6 next header other than UDP */
-+	USO_INV_FRAGMENT,
-+	/* A well-formed IPv6 extension header, valid over IPv4 */
-+	USO_INV_EXT_HEADER,
-+	/* The IP header offset at the UDP header */
-+	USO_INV_NO_IP_HEADER,
-+	/* The UDP header further from the IP header than the IP header says */
-+	USO_INV_UDP_OFFSET,
-+	/* Headers longer than the kernel copies */
-+	USO_INV_HDR_TOO_LONG,
-+	/* A UDP header past the end of the packet */
-+	USO_INV_HDR_PAST_END,
-+	/* A first descriptor shorter than the headers */
-+	USO_INV_SPLIT_HEADER,
-+	USO_INV_TOO_MANY_SEGS,
-+	/* UDP_MAX_SEGMENTS segments, which is valid, and one more */
-+	USO_INV_MAX_SEGS,
-+	USO_INV_MAX_SEGS_PLUS_ONE,
-+	/* Segments of the size that the MTU allows, which is valid, and of
-+	 * one byte more, and a single datagram larger than the MTU allows
-+	 */
-+	USO_INV_MAX_SEG_SIZE,
-+	USO_INV_SEG_SIZE_ABOVE_MTU,
-+	USO_INV_DATAGRAM_ABOVE_MTU,
-+	USO_INV_TIMESTAMP,
-+	USO_INV_UNKNOWN_FLAG,
-+	USO_INV_MAX,
-+};
-+
-+#define USO_INV_ROUNDS		4
-+/* The More Fragments flag of IPv4, which linux/ip.h lacks */
-+#define USO_IP_MF		0x2000
-+/* The longest headers that the kernel copies, XSK_TX_USO_MAX_HEADER */
-+#define USO_MAX_HEADER		256
-+/* UDP_MAX_SEGMENTS, the most segments of a request */
-+#define USO_MAX_SEGS		128
-+#define USO_MIN_SEG_SIZE	64
-+
-+/* Request 2 * k is valid, and request 2 * k + 1 is of kind k. */
-+static struct uso_req uso_inv_reqs[2 * USO_INV_MAX];
-+/* The MTU of the TX endpoint */
-+static u32 uso_tx_mtu;
-+
-+static const struct uso_req *uso_inv_req(u32 pkt_nb)
-+{
-+	return &uso_inv_reqs[pkt_nb % ARRAY_SIZE(uso_inv_reqs)];
-+}
-+
-+static enum uso_inv uso_inv_kind(u32 pkt_nb)
-+{
-+	return pkt_nb % ARRAY_SIZE(uso_inv_reqs) / 2;
-+}
-+
-+/* A request that carries words payload words in descriptors of
-+ * USO_MAX_DESC_LEN bytes
-+ */
-+static void uso_inv_set_len(struct uso_req *req, u32 words)
-+{
-+	u32 len = PKT_HDR_SIZE + words * sizeof(u32);
-+
-+	req->words = words;
-+	req->nb_frags = ceil_u32(len, USO_MAX_DESC_LEN);
-+	req->desc_len[0] = USO_MAX_DESC_LEN;
-+	req->desc_len[1] = USO_MAX_DESC_LEN;
-+}
-+
-+static int uso_inv_init(struct test_spec *test)
-+{
-+	u32 ip_hdr_len = flow_family == AF_INET6 ? sizeof(struct ipv6hdr) :
-+						   sizeof(struct iphdr);
-+	u32 hdr_len = PKT_HDR_SIZE - PKT_HDR_PAD, max_payload, k;
-+	struct ifobject *ifobj_tx = test->ifobj_tx;
-+	bool ipv6 = flow_family == AF_INET6;
-+
-+	/* An SKB-mode endpoint keeps a larger MTU, see mtu_change_needed().
-+	 * Only the TX endpoint uses it, and only for invalid requests, as the
-+	 * RX endpoint does not know it.
-+	 */
-+	uso_tx_mtu = test->mtu;
-+	if (test->mode == TEST_MODE_SKB && ifobj_is_local(ifobj_tx))
-+		uso_tx_mtu = max_t(u32, uso_tx_mtu, ifobj_tx->dev_mtu);
-+	max_payload = uso_tx_mtu - ip_hdr_len - sizeof(struct udphdr);
-+
-+	for (k = 0; k < USO_INV_MAX; k++) {
-+		struct uso_req *req = &uso_inv_reqs[2 * k + 1];
-+
-+		/* Two segments, and three for the invalid one */
-+		uso_inv_reqs[2 * k] = (struct uso_req){699, 1};
-+		*req = (struct uso_req){1000, 1};
-+		req->invalid = true;
-+
-+		switch (k) {
-+		case USO_INV_IHL:
-+			req->invalid = !ipv6;
-+			break;
-+		case USO_INV_EXT_HEADER:
-+			req->invalid = ipv6;
-+			break;
-+		case USO_INV_HDR_PAST_END:
-+			/* Short enough for its headers to be copied */
-+			req->words = 10;
-+			break;
-+		case USO_INV_SPLIT_HEADER:
-+			req->nb_frags = 2;
-+			req->desc_len[0] = hdr_len - 1;
-+			break;
-+		case USO_INV_MAX_SEGS:
-+		case USO_INV_MAX_SEGS_PLUS_ONE:
-+			/* The pad takes the payload to 2 bytes below a multiple
-+			 * of the segment size, or 2 bytes above it.
-+			 */
-+			uso_inv_set_len(req, USO_MAX_SEGS * USO_MIN_SEG_SIZE / 4 -
-+					(k == USO_INV_MAX_SEGS));
-+			req->seg_size = USO_MIN_SEG_SIZE;
-+			req->invalid = k == USO_INV_MAX_SEGS_PLUS_ONE;
-+			break;
-+		case USO_INV_MAX_SEG_SIZE:
-+			/* At the limit with the MTU of the case, which the TX
-+			 * endpoint has unless SKB mode keeps a larger one.
-+			 */
-+			req->seg_size = test->mtu - ip_hdr_len - sizeof(struct udphdr);
-+			req->invalid = false;
-+			break;
-+		case USO_INV_SEG_SIZE_ABOVE_MTU:
-+			/* A payload longer than the segment, as the kernel
-+			 * checks the shorter of the two against the MTU
-+			 */
-+			uso_inv_set_len(req, max_t(u32, req->words,
-+						   (max_payload + 1) / 4 + 1));
-+			req->seg_size = max_payload + 1;
-+			break;
-+		case USO_INV_DATAGRAM_ABOVE_MTU:
-+			uso_inv_set_len(req, (max_payload - PKT_HDR_PAD) / 4 + 1);
-+			req->seg_size = PKT_HDR_PAD + req->words * sizeof(u32);
-+			break;
-+		}
-+		if (req->nb_frags > USO_MAX_DESCS)
-+			return -EMSGSIZE;
-+	}
-+
-+	return 0;
-+}
-+
-+static void uso_inv_tx_meta(struct xsk_tx_metadata *meta, void *data,
-+			    const struct pkt *pkt, u32 len)
-+{
-+	u32 thoff = PKT_HDR_SIZE - PKT_HDR_PAD - sizeof(struct udphdr);
-+	const struct uso_req *req = uso_inv_req(pkt->pkt_nb);
-+	struct ipv6hdr *ip6 = data + sizeof(struct ethhdr);
-+	struct iphdr *ip = data + sizeof(struct ethhdr);
-+	struct udphdr *udp = data + thoff;
-+	bool ipv6 = flow_family == AF_INET6;
-+
-+	uso_tx_meta(meta, data, pkt, len);
-+	meta->request.segment_size = uso_seg_size(req);
-+	if (!(pkt->pkt_nb % 2))
-+		return;
-+
-+	switch (uso_inv_kind(pkt->pkt_nb)) {
-+	case USO_INV_ZERO_SIZE:
-+		meta->request.segment_size = 0;
-+		break;
-+	case USO_INV_GSO_BY_FRAGS:
-+		meta->request.segment_size = 0xffff;
-+		break;
-+	case USO_INV_NO_CHECKSUM:
-+		meta->flags &= ~XDP_TXMD_FLAGS_CHECKSUM;
-+		break;
-+	case USO_INV_CSUM_OFFSET:
-+		meta->request.csum_offset = 0;
-+		break;
-+	case USO_INV_NETWORK_OFFSET:
-+		meta->request.network_offset++;
-+		break;
-+	case USO_INV_UDP_LENGTH:
-+		udp->len = htons(ntohs(udp->len) - 1);
-+		break;
-+	case USO_INV_IP_LENGTH:
-+		if (ipv6)
-+			ip6->payload_len = htons(ntohs(ip6->payload_len) - 1);
-+		else
-+			ip->tot_len = htons(ntohs(ip->tot_len) - 1);
-+		break;
-+	case USO_INV_IP_VERSION:
-+		if (ipv6)
-+			ip6->version = 4;
-+		else
-+			ip->version = 6;
-+		break;
-+	case USO_INV_UNKNOWN_IP_VERSION:
-+		if (ipv6)
-+			ip6->version = 5;
-+		else
-+			ip->version = 5;
-+		break;
-+	case USO_INV_IHL:
-+		if (!ipv6)
-+			ip->ihl = 4;
-+		break;
-+	case USO_INV_PROTOCOL:
-+		if (ipv6)
-+			ip6->nexthdr = IPPROTO_TCP;
-+		else
-+			ip->protocol = IPPROTO_TCP;
-+		break;
-+	case USO_INV_FRAGMENT:
-+		if (ipv6)
-+			ip6->nexthdr = IPPROTO_DSTOPTS;
-+		else
-+			ip->frag_off = htons(USO_IP_MF);
-+		break;
-+	case USO_INV_EXT_HEADER:
-+		if (ipv6) {
-+			/* Destination options of 8 bytes, which are padding,
-+			 * in front of the UDP header, which moves into the
-+			 * payload as the packet keeps its length.
-+			 */
-+			static const u8 opts[8] = {IPPROTO_UDP, 0, 1, 4};
-+			struct udphdr *moved = data + thoff + sizeof(opts);
-+
-+			memcpy(moved, udp, sizeof(*udp));
-+			memcpy(udp, opts, sizeof(opts));
-+			ip6->nexthdr = IPPROTO_DSTOPTS;
-+			moved->len = htons(ntohs(moved->len) - sizeof(opts));
-+			moved->check = uso_csum_seed(ntohs(moved->len));
-+			meta->request.csum_start += sizeof(opts);
-+		}
-+		break;
-+	case USO_INV_NO_IP_HEADER:
-+		meta->request.network_offset = meta->request.csum_start;
-+		break;
-+	case USO_INV_UDP_OFFSET:
-+		meta->request.csum_start += 8;
-+		break;
-+	case USO_INV_HDR_TOO_LONG:
-+		meta->request.csum_start = USO_MAX_HEADER;
-+		break;
-+	case USO_INV_HDR_PAST_END:
-+		meta->request.csum_start = len - sizeof(*udp) + 1;
-+		break;
-+	case USO_INV_TOO_MANY_SEGS:
-+		meta->request.segment_size = 1;
-+		break;
-+	case USO_INV_TIMESTAMP:
-+		meta->flags |= XDP_TXMD_FLAGS_TIMESTAMP;
-+		break;
-+	case USO_INV_UNKNOWN_FLAG:
-+		meta->flags |= 1ULL << 63;
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
-+static int validate_uso_tx_invalid_descs(struct ifobject *ifobject)
-+{
-+	struct pkt_stream *pkt_stream = ifobject->xsk->pkt_stream;
-+	struct xdp_statistics stats;
-+	u32 i, expected = 0;
-+	int err;
-+
-+	err = get_xsk_stats(ifobject->xsk->xsk, &stats);
-+	if (err)
-+		return TEST_FAILURE;
-+
-+	/* Each descriptor of a dropped request counts. */
-+	for (i = 0; i < pkt_stream->nb_pkts; i++)
-+		expected += uso_inv_req(pkt_stream->pkts[i].pkt_nb)->invalid;
-+	if (stats.tx_invalid_descs != expected) {
-+		ksft_print_msg("[%s] tx_invalid_descs incorrect. Got [%llu] expected [%u]\n",
-+			       __func__, (unsigned long long)stats.tx_invalid_descs,
-+			       expected);
-+		return TEST_FAILURE;
-+	}
-+
-+	return TEST_PASS;
-+}
-+
-+int testapp_uso_inv(struct test_spec *test)
-+{
-+	if (test->mode == TEST_MODE_ZC &&
-+	    xsk_get_cap(test, xdp_zc_max_segs) < USO_MAX_DESCS) {
-+		ksft_print_msg("Zero-copy takes fewer than %u frags per packet.\n",
-+			       USO_MAX_DESCS);
-+		return TEST_SKIP;
-+	}
-+
-+	if (uso_inv_init(test)) {
-+		ksft_print_msg("A request above an MTU of %u takes more than %u frags.\n",
-+			       uso_tx_mtu, USO_MAX_DESCS);
-+		return TEST_SKIP;
-+	}
-+	test->ifobj_tx->bind_flags |= XDP_USE_SG;
-+	if (pkt_stream_uso(test, uso_inv_reqs, ARRAY_SIZE(uso_inv_reqs),
-+			   ARRAY_SIZE(uso_inv_reqs) * USO_INV_ROUNDS,
-+			   uso_inv_tx_meta))
-+		return TEST_FAILURE;
-+	test->ifobj_tx->validation_func = validate_uso_tx_invalid_descs;
-+	return testapp_validate_traffic(test);
-+}
-+
- int xsk_load_xdp_programs(struct ifobject *ifobj)
- {
- 	ifobj->xdp_progs = xsk_xdp_progs__open_and_load();
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-index 837ec186ac8a..fedfa2d0f8db 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-@@ -322,6 +322,7 @@ int testapp_unaligned_inv_desc_4001_frame(struct test_spec *test);
- int testapp_unaligned_inv_desc_mb(struct test_spec *test);
- int testapp_uso(struct test_spec *test);
- int testapp_uso_mb(struct test_spec *test);
-+int testapp_uso_inv(struct test_spec *test);
- int testapp_xdp_drop(struct test_spec *test);
- int testapp_xdp_metadata(struct test_spec *test);
- int testapp_xdp_metadata_mb(struct test_spec *test);
-@@ -393,6 +394,7 @@ static const struct test_spec generic_tests[] = {
- static const struct test_spec hw_uso_tests[] = {
- 	{.name = "USO", .test_func = testapp_uso},
- 	{.name = "USO_MULTI_BUFF", .test_func = testapp_uso_mb},
-+	{.name = "USO_INV_REQUESTS", .test_func = testapp_uso_inv},
- };
- 
- /* A test ID is the index of the test in these arrays taken in order. */
 -- 
-2.38.1
+2.55.0
 
