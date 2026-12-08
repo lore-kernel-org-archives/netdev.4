@@ -1,96 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796691542;
-	b=N5JdSCeNNCTWnBiTWhUuQLPOoMdJxul5g7sOaYbUrhosv3caWRgiv2DbVjAezestbW86
-	 kNfAK8WQH5+QF1Q0ughGQMXnVbxFZGFpH08xvIWXlXQQSaFOGLfD+9rtKzRCOL4fCzNRz
-	 EksUxpBLWKK7DprcC5TMcxDsXEFo0+Vl7/WWaKRn8BRNXWuiS/ZLvWdpqHMlWMxPgaPvY
-	 NABSBIuIcbnshf2UCHcns0e056iDsI29ZwMiSCM2OM1qxpL8d5oF7tLwGLD69NnTXG0fa
-	 uxFAvlL4+qLPG+pErUCRiyCBu6wgzaEWYCF5fA3eoMZ2gT+S5qxJHZjpq993lryG8DQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691542;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/MI59SiWD92vdo88ikP2FNpSU9Pu5rjCuhpwLEGNLVs=;
-	b=FqWXUqDgIOKo8O7mqSbWX8+xMg1ig13cFkj5r+o0Ph5pXW5LkkTVXrksiLrkQ6wrPVto
-	 K8WKU2rkj33ZIfdrXxHvY8SVbfA+X3CLPDSMmBlwT8JegWvtpnWgXl5wTTzlJxRTULjht
-	 amDXsvSTJyJIeymLkbJX5rEV0qSAELsKlYyLk76s+0k9crZLO5rBP94AQZ6oqXM/uNmDN
-	 QJamzkL3um4Zjh21o5DQPXOvKlBGCGnm0k5NlTUFLAf1o74IiwP9yIlthiPzbqdT/tUJT
-	 +GThyyfWY14Sd+Qrfod/X4jksAl9V/Y45lJl1DWbE9NgnnjS6SGGMBjJ5ne2RSbb7PQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=D2IZ8cBj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.30
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010030.outbound.protection.outlook.com [52.101.85.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796691644;
+	b=Ux0+0KzvVqA6b1YNw3d/nrurJYCQKwzJclaxvBI+U1oxf/CivZ1IDvvbH7dI+sQ/TV7e
+	 ntwAm7MbiAULHgUPFj1k0gPvv3mTmxNvXYvXAIW746yFzHeP/Mx5rXWZdEKrlFdcSuWKE
+	 4fsUGU/jKu/Lde4/O9CglQR4kstC/eLFa+lMtDxNHbiuLLKmfUSFhkcomxiBKtDKbgpOw
+	 9SIBc3/9ENmJ0yPzlKg/UDOsJh0XOM/01CXuwZ9NOKlY1/BBdecAUDuJwyVkCRJXbFwOM
+	 rKbyOD9Jnj+iC5IuwG0HCa+ozWd8mU4y8F1/Jzepm2Hapcs8k0IAPKfhhwsREmPxfiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691644;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/K/IYdiRNy/37Ok9JRsGenl7UHDq2L88xRUrPB1ZaG0=;
+	b=M8NvJxzQt2annhABga0XLiKAIeaoAZTozr/z6Y+U6uXQ3twtFnlDpWGZvc6EsCEYNEYw
+	 2G225yRNjsyMxEJvqhkWYneIClCwHkKAOi3t9x27FQ4HJmZZklg0fwNliPdyaD7ibP8Lc
+	 rV1fmUuv9JWR8XQDJWRrGF/m3mbeGHj/TB4UJSkw54Zw1J7r9esaX1Q6FeTDrPFbVMqJ8
+	 AxkZOwlcXjUB/kfrQuoQV+Q8u/K0L1ppfCdZ74hAW6NGNepI2UZfF1BwAt2iJBudKeJwa
+	 0SKXXY8Q2AhNfcDVENPA7jEGsP5rk//k7CpBPlBrW0ZytNIgwsl2Hz3DfUk1e7Aqs5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ohmnslhy;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AD9606A31D;
-	Tue,  8 Dec 2026 00:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62AD9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FE5606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:00:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FE5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=D2IZ8cBj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AnL3gfR1Bmo5q/vvim/RIhc6o5x7gI3J1XOvL1Rdz6WBY3beDdyKBodgOcdapzWWbki86GCjf3jsdwbX/mqz1ndepoFURshFK0qF7G8M0ija6UozNKrgh9SdZ+demjwXO1OzJGNIfeVLhgaia+TgWsEEi3MJ5qnDS5kriq8Q+/+7RtWmHSH6i4WZVmHkgkJQpeHqwh2zOr+JJaGrJKSlwhRwXL8CTngXhUzCmke8o4THr8jlafWMbZbIMTNG4CgY03tQdiW+b4vfMtX93MBVwEhJquzQwYQBJqLSqjQzkfCmrb0NeKsl1XXLNOknjQhuAkpd+NchAUTWnrBxqkYsVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/MI59SiWD92vdo88ikP2FNpSU9Pu5rjCuhpwLEGNLVs=;
- b=XVTC9+PT0EwoFxPsoOmtzj8DAAU+4WNO6b4IgkDvpClI9L2ktyW9wmee9NDAd/Fjdj9nsZ/Qx8hTPgfI4YtmXD67H3+1uXB44ys318N/2gVjX28EnUpfkYS1Pa6fgfJP//RziQgCkrv+W3z8jWZxM75hZFz1yAeep6xdrQMBjmRJeHr9ywUuD2PyZoW0tfOP5eqveMtzQQZ6MInmRchjJRm8A306LRkhY5x+cFF0N7Dt7WcMYa2mqSuqJ2M36pa/EuME2JstgNzx9wXpyBDnA4KSpvnhowN0UnXOxoWSP8Rv0ELaKvX/B4FKUeLh8gvWAXHj6OCx0Jhy0X+8BoaQCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/MI59SiWD92vdo88ikP2FNpSU9Pu5rjCuhpwLEGNLVs=;
- b=D2IZ8cBj9oM/CnBXH74PItP3D5D0WwX45MGvVKmnVFiZt62dI8yXOYct+vk4AzKZQOKcGu3d9Iuc9D76HEIHycgQJCZGvk6RKvfQkTu+JPHu4T4JtTBlRfx4/HLDeO8z9CdFotvmH/EpAAXHdz1egqNZAPFYrWF/RmqErQyD1bN8fVFoyTY6rsbwd1HKgo4wNC27pfHx//eSNWAFZeqk0LTNPPu+fAEajR+j1mHLCYtLXB+3WENIY+skxwx+m9BDE3L15FxhWCRPTDrsjWbAh/9G9iP+avu3xNtGW0VkLYJvOBEXZOGnOkhRUPiA9O3CgUJIkAfoV8SFQoCw6lMsiw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by MN0PR12MB6002.namprd12.prod.outlook.com
- (2603:10b6:208:37e::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:58:58 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:58:58 +0000
-Message-ID: <4b7a008e-6245-43c3-8ace-f63339513d09@nvidia.com>
-Date: Tue, 8 Dec 2026 08:58:52 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: manual merge of the net-next tree with the net tree
-To: Mark Brown <broonie@kernel.org>, David Miller <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Networking <netdev@vger.kernel.org>
-Cc: Changyul Lee <lcy8047@gmail.com>, Cosmin Ratiu <cratiu@nvidia.com>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Willem de Bruijn <willemb@google.com>
-References: <axbH17Va-KXaONEb@sirena.org.uk>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <axbH17Va-KXaONEb@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TP0P295CA0006.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:2::6)
- To SAVPR12MB999143.namprd12.prod.outlook.com (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ohmnslhy
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9212d968d19so76581476d6.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 17:00:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796691643; x=1797296443; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/K/IYdiRNy/37Ok9JRsGenl7UHDq2L88xRUrPB1ZaG0=;
+        b=OhmnslhyyCTGz+0uKxBqkAWRRBmUClZeF+DgTxIfTH8NO8XANZbxxDSVnBnfffPs6y
+         e79nU3qGXDaWmrQKQGKFd8R6o3We8TX1BMB4RyRbwIBscp74zs8XjAK9Kov9AiNKKA3y
+         qmjF0SBsSKKW87ky4aURNSEQvP8WABMSiiEHM2BPR+v/YAtwiVhpMIf+vQOXX6WmEsA0
+         IRgVnHsSOMQ5AgMXTS0lcDTa9msv8gV1XTP0rl8jfEXHeJ6XLgMrKEXFJ+9sSGhDydu7
+         wWhhKcONHtyO0mK/pOfvwBvmIDiniiUajC6FpSJ6sI7EDlzQf05NezTPndmDtApVtHGf
+         /NRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796691643; x=1797296443;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/K/IYdiRNy/37Ok9JRsGenl7UHDq2L88xRUrPB1ZaG0=;
+        b=OO3oCMWHF3PeN68K1MuYrK/RAeo8KgTdihd5TghAqfG3GLrChAAsKHls4thB1jBXWm
+         /j5BhwjNqwwVEb5Vun8s7I7f5dUEig6Zz+x08ZFKoC9BfiUaT8O8YM++ecUZXnm0tx+Z
+         WTo+DdJfbtJMRyke9UzkQxjVayCZ0a4mhR3dgJP6MWY23h/Huc15Jp35lTXM3upQSHsh
+         0O1IJYn9QQ9j62YpRhlNkPQ2teUVLPqxa2yN8Y4La0DTxEmm76BruvCw4b9R0q8Lj0nO
+         WIBY3AIljGwHlFK1VgzQgmKiI/tyucoD47KMggH/tISswQfoR/2crdMNQb9YiBPOPg0R
+         JbOg==
+X-Forwarded-Encrypted: i=1; AL+hErH5bE/wf+AhpQxCYEZJI0V06fzOk7RQswTurKG5Sk8Rw2aVZLXHad9xZ44wN6DVbbrJYRqGUi8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWlG/g9k6XgWecQurqre+rFvUy9j/QOwy5W6/gtbBw/cM06phE
+	YB+8Uj7SUGaTe741xjPBpr6OkvI+nzRSsXaxlGISZ0U4AwM/qS4f3qMCNiVFHL9C1GiL6/rpwSM
+	9ckkhG0hW5g==
+X-Received: from qvbdu1.prod.google.com ([2002:a05:6214:9a1:b0:921:3d96:cbb9])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:c47:b0:91c:74be:97ad
+ with SMTP id 6a1803df08f44-921e2684724mr191427096d6.44.1796691642659; Mon, 07
+ Dec 2026 17:00:42 -0800 (PST)
+Date: Mon, 07 Dec 2026 20:00:41 -0500
+In-Reply-To: <axEqwoKBn16RFXBz@fedora>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,160 +79,52 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|MN0PR12MB6002:EE_
-X-MS-Office365-Filtering-Correlation-Id: acd479bb-c5e3-46ec-0dfe-08df54c670c1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|261022105027099003|261028144727099003|10067099003|56012099006|261102123227099003|261021121427099003|261021135927099003|261026140227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	iBrEdEKqyR+5CBZk7seRwpn2Ob85cI5VzfQX+v1cy9W7AqXkfErXCrgcfI/StDdcu9HpB8keFOVR+C4NINnQf7c4fKksZLfYkourjm3fw8Gkwl4hotFrT6tetEmTv2ZTpZ+zpuvuVHq6dJRz1R1I7FDiOhlXT70BVw6ZuWdFWx6P+6UjYPSlxdhZtlvmhIxyhODf16QrUEgYkbnCG+XqBBYiHqcKjqe/Ma1u5khNll3iaTa/xreMt1ue+wm19Dyr6Wshxvv+IeAAn53gW09pL7YYUeNJDrgWXs7tF0kWn4Fl9/wtPAC5qJJIVHXlG90bJD/oYMzlby8XC+UyoYHa1lEDreF0YT1D8Ramz9ZduCUAVLPWTZaHseQG/Z10bHCwr5U58IbxJW/dpHLVoNETC7b+caC/cesLDElgszapeL26UXGfhq2uyNFEYBgb/Pdkr6kqJ6gRn1heA4fHMGJoP04dIKA0XPs9VpuXcTXiOycMwA39J6QmakYi1iDUMsqEQ/SSfiCBjM9js7wGkqspmiUVxjmWb47QOon5upazr8XPUs7ZJtAjD5KmFjFkLHO6o470jr4quh1hEw96TMKn+SKLDAyTNQJv9M2iwSITwnCqJ4Uxx+zADz9dRJyYea8Vzepyd7yt+68GGJ66rO5WxjlLg1NX+gkHYicO1FaSLog=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021135927099003)(261026140227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NnQ0WGFlN2Z3Z0ZiWW01amVSVlg3Y3ZIOUNWN1RlbkRiZWdqRUxoNk51MHhl?=
- =?utf-8?B?VGlTTlRKUlhKNUhPVzRiR2hMZGZjSWRjZ29EUXpFS293WVRmdjNKTThRWXM0?=
- =?utf-8?B?dEFoQ01pb3hxN252T2wvYk5iZk9handDMEk4ZDVqcjBabUllV2pKek1mUC9i?=
- =?utf-8?B?WUVWMWVQdXptc085YURzVGVqRmVJaUNUWDdxNHEyNjYxaTQvRU14UHNMWk5s?=
- =?utf-8?B?dGlLdjcxRzRYZGRta2lMZGVwaXNFWDNKV2RUL2VRcEdXNGhDSUNmTEh0RVEv?=
- =?utf-8?B?dHdxWUgzVGJsUDVzTUhzMEdGcmhHYUwyUlYyWkdFeEM3d2Y0a1B5UkFZVXZE?=
- =?utf-8?B?QnVZUDc4Vzk3UE5CbFlucXAwK3Y4NzB6M0Q5Mzkvd3dOekJjRnJJYTQyd2FI?=
- =?utf-8?B?TEU4bW1mYXIvS0J1WDNHOWpyMXBHTTNOYzFTdHVBVTRTT2ZyMFU5dXVrN2FL?=
- =?utf-8?B?cS9kWUhvNDBWU0xOR1ROWVR4ZWJubkY3MXRQSlFOS25ZcHp5ZC95bklFMVRY?=
- =?utf-8?B?TkFrR0IxMk84MVhJTklCSGxCQk1jT0x6TjlPMXVpYUw5YXNlV2JQTUlZU1NR?=
- =?utf-8?B?ZThSQ1F5OUl5V29LR3lLTDFmN0s3RHFEMGVTQS90RzlnclVVbyt0ZEJBVjF3?=
- =?utf-8?B?UVp3L2xuVGlJUjhsR2JwSFY1RkR5aFVVTDJzU0Yxb1BaYTFnV1JoUWFGZS9F?=
- =?utf-8?B?RmNaaUdMT3Z3K2ZoOUpDdXZ6TDFRaGd4bjhEYzNjaVMxMzdldGZKd1VNamxE?=
- =?utf-8?B?dDZtNVVocUxtcjVsUkdDZ0FGNXhBZDVkaGhqYnBNMUJYYzJFcXU5TmNpUUpV?=
- =?utf-8?B?MEN1OWcvbUxSamtwOWZEQmFQMWltem1PU1hZSTNGWTh4TnE3TTcyamhqbGNS?=
- =?utf-8?B?RzUxeUU1OWJFZmUyK2E4QWt6K1dWY2x2eUFUSXJoQ2xkRDg3TURzOWx0NzQ5?=
- =?utf-8?B?T2NWVDZqSlBEV2R6RHdxN0J0N1N2Z1lRL0NQY1F2eEJwOFc5L2VZRkxNbVVj?=
- =?utf-8?B?aC9TR00yK3dHRks3VU9uMHc0dGw4Z1B4dkJmVEVDcWNKYlcvcVdlMXRwRkpF?=
- =?utf-8?B?dEVhWS9QQ2dqZXhvRkpudjFvL2MvWlV4ZVRaNkJxRHVRUjZ4UERhc2lpR2tv?=
- =?utf-8?B?UFJOWHA0QWxtTWFBTlhNbTVCSFVQbXp5Mmk3NEVyQm9QQ1d5Y1E5V3prWVU1?=
- =?utf-8?B?MWNGUEM3M1VGQ3JtWFAzUW52UWRUdHlielJYbFZkdDN2YXdBaysxTlpsYkdL?=
- =?utf-8?B?K0dSSzhWUjl3SUpmdVNLOGpBM1NJOURKdDZqUVZqMExWRFo1WFMxVDVkODJP?=
- =?utf-8?B?REFCYzU3SytMRzM0ZnEwODE5K2hiRVVuYTEwY1JLeHFOVENJVjZpWThUdHZ4?=
- =?utf-8?B?SVNpbDA0UlRPRDBwdE5UVjd4QURTVWgxc2VMODFtaC9jenY4QVorMWVhbEUz?=
- =?utf-8?B?aEh1Sm9VZFMwYTVlQnUxaE1BUEFEK1F1cVh6YXpzL3MzMTJ3b0c4YkFHK3Iy?=
- =?utf-8?B?eXdFNXU5ZzdsVzFsd1RDNm00Ym5wQmhncW9kZTFsWEFKcjIrNzllNGY5bUQ1?=
- =?utf-8?B?TTJyMEJiSFZBa1h0T284WkRRTzN0cGdNT2hOaE9Wc0JqQXIvZ2gvRjc1aE40?=
- =?utf-8?B?T0JsOEZ6WHkwclRrV1VicmkwMnFad1RJM041NXZycGlPR040SXVHQmdnbzk4?=
- =?utf-8?B?blF2aExjTW9UeWFGS2hJaTh3S29KOFRDV2tPdHllL3R4OGRwKzYxcHJYYjh5?=
- =?utf-8?B?ZVhKRHFaVmM5NkFGMDJYWUMwOHB3TlNBUkN1Z2VyK2pzTnRzL2ZIYndjbWlI?=
- =?utf-8?B?emtWa09BVktzdjVnRnM5Q1FramszNVhaZkFmS1I1Y2IzbzNCQVc3ZFNoaG82?=
- =?utf-8?B?SDVSaXVWd2hvZW0zcDdaUHkwN2hFK1M2b0ppM1ZPRHJEL29OdVl5MDlObEZk?=
- =?utf-8?B?UVlSMkhCZWlUMjdVOWVIY2xBSkNlYnVHQk9aengxT0hwUDlIL1BXV1h4cnY3?=
- =?utf-8?B?TUpnS1JHL2h2K1NJVk5WR3BCZFJCU3ZJMU5JdDgwZjVJUVZ4MWlEL0laUDV1?=
- =?utf-8?B?TnpaUmp3eXdlNmp1T3dkSTU3VTU1TkFReDducVZ5c1U1UVZEK21aT1RXOFg5?=
- =?utf-8?B?UXo5bWMvYzBjeTMxa0pZakxSckV4SDJGZWFTd0F6QXI0b0R6MkpycXZmeVQz?=
- =?utf-8?B?RVdKRldBWUpBbXhIMjk2TWs1bjZiSVI1TWVyVDFuRUh0bDhCM2NJbnJhOVJP?=
- =?utf-8?B?VE55WEZsNFNINVo5cVJKcjVRaFUyY3ZIelh3VU1yQytXTUVLZmpPNStHM2tW?=
- =?utf-8?B?ZGVlN08rVFRCZy9MRjBWWjRxQnFocTVwQlpaWThXM3ZFUEV1aHRuZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: acd479bb-c5e3-46ec-0dfe-08df54c670c1
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:58:58.4239
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: a/rzys45pVJ6o2X6V9+qKhkVblhqbN7oioYAyIKHSTJ0qsL90tEH/I/Co/ROZOcma7Up+57t0TmXCJAMYa+aKw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6002
+Mime-Version: 1.0
+References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
+ <179627939278.3146.9699110701797983880@kernel.org> <axEqwoKBn16RFXBz@fedora>
+Message-ID: <willemb.39b81eba20335@google.com>
+Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change for
+ broadcast mode
+From: Willem de Bruijn <willemb@google.com>
+To: Hangbin Liu <hangbin.liu@linux.dev>, netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org, 
+	jiangjiehua1@huawei.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hangbin Liu wrote:
+> On Thu, Dec 03, 2026 at 06:29:52AM +0000, netdev-bot+sashiko@kernel.org w=
+rote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issue(s) to consider.
+> >=20
+> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 (2) =C2=B7 Low: 0 (2)
+> >=20
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >=20
+> > - [Medium] In balance-rr, updelay is ignored for good after the bond ha=
+s
+> >   been switched from broadcast mode.
+>=20
+> This issue has been noted in the commit description.
+>=20
+> > - [Medium] bonding: stale usable_slaves in bond_change_active_slave() o=
+n
+> >   LINK_BACK promotion
+>=20
+> This is a valid concern. I'm think maybe we should remove usable arrays
+> for broadcast other than all these followup patches.
 
+Is that sufficient. Notably, no need for the contentious revert patch 1?
 
-On 12/7/2026 10:51 PM, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the net-next tree got a conflict in:
-> 
->    drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> 
-> between commits:
-> 
->    570fa491b1092 ("net/mlx5e: Create IPsec flow counters once per SA")
->    e0fc6ed750039 ("net/mlx5e: Stop counting packets dropped by IPsec RX SA rules")
-> 
-> from the net tree and commits:
-> 
->    95a4108c07a8b ("net/mlx5e: ipsec: Move RX marker from ft_metadata to flow_tag")
->    4559350e01867 ("net/mlx5e: ipsec: Block TC offload when IPsec is enabled")
->    94000ee4029bb ("net/mlx5e: Generalize TC <-> IPsec mutual exclusion")
->    a6e391baedf30 ("net/mlx5e: IPsec, Fix RX mapped ID leak when adding a rule fails")
-> 
-> from the net-next tree.  This is a little nasty, I'm not super confident
-> in the fixup.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
-> 
-> diff --cc drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> index df90ae327f23f,f5dd6320fc787..0000000000000
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> @@@ -2094,24 -2100,28 +2096,31 @@@ static int rx_add_rule(struct mlx5e_ips
->    	flow_act.crypto.type = MLX5_FLOW_CONTEXT_ENCRYPT_DECRYPT_TYPE_IPSEC;
->    	flow_act.crypto.obj_id = sa_entry->ipsec_obj_id;
->    	flow_act.flags |= FLOW_ACT_NO_APPEND;
->   -	flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
->   -			   MLX5_FLOW_CONTEXT_ACTION_COUNT;
->   -	if (attrs->drop)
->   +	/* Keep decrypting packets even when dropped, to allow ESN state
->   +	 * updates.
->   +	 */
->   +	flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT;
->   +	if (attrs->drop) {
->    		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
->   -	else
->   -		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
->   -	if (!attrs->drop && rx != ipsec->rx_esw) {
->   -		spec->flow_context.flags |= FLOW_CONTEXT_HAS_TAG;
->   -		spec->flow_context.flow_tag =
->   -			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
->   -				   MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC);
->   +		rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, NULL, 0);
->   +	} else {
->   +		struct mlx5_flow_destination dest[2];
->   +
-> ++		if (rx != ipsec->rx_esw) {
-> ++			spec->flow_context.flags |= FLOW_CONTEXT_HAS_TAG;
-> ++			spec->flow_context.flow_tag =
-> ++				FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-> ++					   MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC);
-> ++		}
-> ++
->   +		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
->   +				   MLX5_FLOW_CONTEXT_ACTION_COUNT;
->   +		dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
->   +		dest[0].ft = rx->ft.status;
->   +		dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
->   +		dest[1].counter = sa_entry->fcs[MLX5_IPSEC_FC_RULE];
->   +		rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
->    	}
->   -	dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
->   -	dest[0].ft = rx->ft.status;
->   -	dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
->   -	dest[1].counter = counter;
->   -	rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
->    	if (IS_ERR(rule)) {
->    		err = PTR_ERR(rule);
->    		mlx5_core_err(mdev, "fail to add RX ipsec rule err=%d\n", err);
-
-Hi Mark,
-
-Thanks, it seems correct to me. The flow tag only applies to forwarded 
-packets on the NIC tables, so moving it into the non-drop branch keeps 
-the same behavior, and the counter must be 
-sa_entry->fcs[MLX5_IPSEC_FC_RULE] after the net change.
-
-Jianbo
-
+Just keeping usable_slaves unused for broadcast and checking
+curr_active_slave in bond_miimon_inspect()
