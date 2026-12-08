@@ -1,147 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796700630;
-	b=0p6CM3/zdVT+SGYzmnen8YGfyZ5lJhOfGOfw5OXSguDUIwcoyrcTK586b2b8NgikyTU6
-	 Ky5nh19oS5Zy5tTwVIvnae8BB3XrXYyGEeO9LwOm4fzavqYKqSD7IDHFpyBawtAyBnW6Q
-	 KtCqfom7zJFIrQodAhDnzVV5yvxmNXhlbFFffSod3qymjHdIUSxKuVVit8rRysbhDkD1n
-	 snuiUk5AqCeZ0FREIs04zhspt2rTGjQZfhQb4lnv12ikgGR8hgN9WhRrXDQgAcziV1Oik
-	 dDxuxlu50AM/zDnJxlRYQYDfaB4qX3KpzqdR1VaEgEDeA8+9FUyIpAhWjULq73Gwfyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700630;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NRcujFWZRFO98Ldd2QniLRAyYMQ85axNPZGTgQEz064=;
-	b=32nhgjtWq9gmNcwDkENddivOOB84L8gIS6TuGVGVx2hmoEjvrN58W+iTMxMzw+4kqUfj
-	 09+xVLyPrZ9OmLudDvl6qERRjGzL05FbAbAxpEfPH2yS/BG5a4Z6oFrS2jIA4P5jY5wB5
-	 Z7kjhg75YVeMMAH/JanYHlt/VSuiwfr5BPuW8usePz5LbzWCgBRJHjjQEkf2cdUoQ7gTG
-	 DQL30yw0bw2HvMX4xhyUDHbiQcVx+mr9+LKUnzmQGSWacXMHxu8vFwmbh33N+KWw35JFW
-	 rsDW1+GyuVGwYmOt9o7rqXQdpEQTklOmDEKJ3XN504AzKz67J1riB+VmLWFkxg8PBCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ppu3pDEh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.67
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012067.outbound.protection.outlook.com [52.101.66.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796701119;
+	b=dP/zFvLiC/KMYwvK8J7yTtrsLmflwJecteL8aGotOptusmU2tSfNSAGAHgtOlVCSjJmM
+	 cN60N2/4vyzpPz0teshY9Yx8Lv7/lqZbnGJVTM31tkEnmlXaRvpqqcB/FqRlxPAcWrM+3
+	 vXsqSxSN/EwFB/O7S/91BjO9KaFmEtCuqvQIhwryEZla0kG1R2pPeY7vwf7qrXEhp7729
+	 wh1/YSA2Y1M9KdnLWhcmqizhIK4akJFo/rdIwrrRo/KnfiFRQHBkyeOSqahHbsucnDRKA
+	 v5A1v2PsUDB9eiupSQVQoLcd1UgpIN/jZjeK8Q1udtpaSJLceA8fXiJ/JISiOXe4Phg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=luKM12XEiXlGQP6VCR9yUqeoIGonpZdCwPTlX6CK12c=;
+	b=VRICpVqu15384y+7jTW94gx/wUjcaOBzJD7xRC/VHARB17t+uSK1OqX0Bfwir/4IRszJ
+	 fOS5M1dh6pGxEB3JzYFLgovkVY8XJO1PQihhRzVLV6kdWHURZb5QpxXmqcsua2g6vgnNe
+	 mcEHfNUTKaNfAIHsmcv4+EJgiL9UgKZprrBoUdABwbY5vD9/Jtbf5Fqe1henH3jWvnQvb
+	 xAFpGLaCox7osHGaUjstEjDnjFQt9LTIN0zxuuIk7BHnQcSzncwiUGLXgTlLMVKW1XqlV
+	 n/lDKSSs0FaXJkIOXtc3fddCyeomjrfYhx3BIk5N9fCX45LSSg6DaYrVqk4rirjqLlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8EnDrEP;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D337E606A32D;
-	Tue,  8 Dec 2026 03:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D337E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB37606A339
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 03:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB37606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ppu3pDEh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O03x9DT+d/fOiyn6+wMKmkW63Sruu95fdYS7ADk4wxyWOuBZuR2L8WmfJajI4CQSgQZ87IYobk6za+D1Tsss3Ldyn+jLEcfglDte4D4Oz4outCX9rAMRLuuw53dedFrmvrRd9ORQ6rKZDMB757vpdqxrgnpEYrMkeUiNsWOj2kmEQhLnJ48Hdw2oSpjZVng8DWKlgf/ywJObD6Q6224Q0YJkDGt7o7MuJaYAXEq2RgvFS0o+OH9WwpsZey6iI8U1djrF9UD8HlghFUwNhWlK4zudbsuVXzFzZi3rgFY/3n4+MGoNRKOVdbeBZcF8UuNkBFhSy+QTcAu0F10BIdP+UQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NRcujFWZRFO98Ldd2QniLRAyYMQ85axNPZGTgQEz064=;
- b=XLLcWD9eJlbbYn8vRTH4jPBb09dZQpgfLli8w7Q3XQpci6WzmqIOeJ7ddkJJko30RvJ68bp2724hc9pMvQRw8mTma//W+VgLeNWp75dh+/Inw1Q+nX7WC+PVYHVvWW7P/+WnnGFLM5zoHu38OML2LuREJ0YGyTqfgGPEWZVeZKBLY/FSRV4h0HsI2Fi9ce+8nw73HaVidl2Wi26pQ9K/be8gE0WReKdMOWuzJh86vhlbNZwRaq1mK/2DJ+DTlG7xD9hvnbGFQW0JyCrcQpSHr7JgYGUxV3qOvtdNBiNROt+nZ49HvT9/xTIb3p6GyD+DwwIeLYzVVmkt6au7eS1o3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NRcujFWZRFO98Ldd2QniLRAyYMQ85axNPZGTgQEz064=;
- b=Ppu3pDEhlgFwVMQ8CQZ9C5y1URyFgq3Z265D7jaSqv7P3vNjabuONoRP8O9cAxAOWE0+4dLKQoVCnoGoAK2egEkD9rlEu9MMKFVfnVpTDL9FBf7UYRxwv/c4UzSnN76spS+eqSt8xNEfes/D0lo5j7FCqk8lSJzUXYS9yr+V+fv/VmduZ6SLIeYK9XJ6C924D2jmPDa1kCZ9N5CsA1s3TpTUYUlKTlqrW+UiiUDr0oMClDkjXZ8+k5+zFpaL/3J2uwUnjyUzdQkrRUuP2AeAuMmTmnmeBvGEk3QhweSdMTURQqNQHLy626/tgFJ4m0Tolav0iq0ys66vm7kb7WhOFg==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by PAXPR04MB8621.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 03:30:26 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 03:30:26 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard
- Cochran <richardcochran@gmail.com>, "imx@lists.linux.dev"
-	<imx@lists.linux.dev>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-Subject: RE: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Topic: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Index: AQHdhkED4IWTSVtABUaF0vAO11bu/LdSdPDw
-Date: Tue, 8 Dec 2026 03:30:25 +0000
-Message-ID:
- <AS4PR04MB9338FAA812F9E34DE6F4266588562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207114906.2893788-1-shunsheng1218@gmail.com>
- <20261207114906.2893788-3-shunsheng1218@gmail.com>
-In-Reply-To: <20261207114906.2893788-3-shunsheng1218@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PAXPR04MB8621:EE_
-x-ms-publictraffictype: Email
-client-request-id: fe93ea65-a01f-4c34-979e-d9ae6613d85f
-request-id: 0306fab8-ab7c-4d8a-d71d-08df54db9987
-x-ms-office365-filtering-correlation-id: 0306fab8-ab7c-4d8a-d71d-08df54db9987
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|7416014|376014|11063799006|4143699003|3023799007|22082099003|18002099003|56012099006|261026121527099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- 8DTm/cdzsp+4mK2nRWUzBoP1HPCgCbyOYYyjydEREqC8eGy6N3zEG2ECx5a7/V/x/aHNNXRdawrI/9lNAGHWeqmlm8hMQGf0nBafbpIMJ6tHGajvcWxY/bIKc6NlprPHigiC74YDmOCZiu7/FOk6eONQ63X5caAqYmeyoQRrq8ggNyQj4MJXu8CljIAEvrCzGsRlHWdM4rrfriYtxWaEj1Gt1ahdnz5F41z0rxcPREDgD5MgUvtY15MCu87NMEZhmCz1K0wx+ayRGdN/tL6PphSic4t3g4Glat8N84PFbCVQvH6GHO47s2v9oCsTwFGXywOB/Bs5HM8y4NDnSOhPPgWYAz7QRSWhILjg4071bafj+ZvC/3oRPJWNlDJ7TjBfgBR50z6aV6xtXKAo+hLIjEYlfuxYjs/EtdF19ZQtUbRaS3UYf/aaE+Z7OSnjLT8cGQ4eRlXFluqdutow+OaLzAOZLXjdcld+/26LVcUm6YutFFQMh6carF5dfn7SHgFs3aPMam9ZL2phKfVEj5c9brmYRjIp+9YEiY9cwUSe+Q93EeHC3W8+xA8zRfc+ZPEcQGLU1naZKD/y4g32GaMnHfcqUjXqiBzIAAExtLvK78QDR8RqhPkXW5onWh9y4r88XiKjQicAGysQ7T2T7NzpYYORzOLl79qL6YV68OCnN72//M30qhwaxDNzTFzfj0R4kd+nVORv3/6Kgi7o5y+q/QWkgroUcgmekAy16o58wXI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(7416014)(376014)(11063799006)(4143699003)(3023799007)(22082099003)(18002099003)(56012099006)(261026121527099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?LheRZppsHqwVCJXPAr2rwW2Xx4a3GqWakbWxv+KBFDjiS16isgBMURO9U290?=
- =?us-ascii?Q?UE/3NDzbypPyfU3LHiR6/ml+RcsHOHD6IFtXoHZ3ipul7aFghtQ+bpq0DkW8?=
- =?us-ascii?Q?PBhwNJqUBmzXkZAmXThzoyRqUiLvlDh0PptZDvHFW71bBQTXz8CgCrzaEnxO?=
- =?us-ascii?Q?/loyrdVeFG7HGn3CFcypJ2VsMQqH6w869Z5O7uvp4FR9X2k5FOXlv/0stoNx?=
- =?us-ascii?Q?IVS9WQWrcM9qEKzzZD/t/W2odC9K3iUVitg0dYbrI7UOL7GXSyRMIwVNLReX?=
- =?us-ascii?Q?kS4wUt0qJLibfiy4IMsfRZ4Yi9u3/DsSVQakIKBUOlhq7eKXfraqXGJhkWiT?=
- =?us-ascii?Q?AxQOxUQNfZJ6y+Rn/+BAKJMk9O857ZeEeQ1oyVF47PFblmxA70XgAJxL68nL?=
- =?us-ascii?Q?Z0xnckoY4ka9TCjb/vLOiZCMj4LeQPiEMFNXECcNwNwgD4SNmZOtzyRnVW2M?=
- =?us-ascii?Q?jhnudo8ZbNOzFxwyp6zZknw1C9R+MCCG4bZn6dMuzXdIQbqFRMfogVQsXWjJ?=
- =?us-ascii?Q?NvFPdcr5zsLlMRVVfjNQV1gvLu4lcN+qqbmYZ+9Ot+M5xxCt6XjAE9LhCmUQ?=
- =?us-ascii?Q?FFPPtCjSCz67t4QV54pj8PV6qS3JVkESIJuowfiPw6Zv6yACFs4shec20YUy?=
- =?us-ascii?Q?Mis8IfCHVbV/rsk3xthB7TG1aSYYvrimK6Mt1RScapOjAVjhD4j3L+Sh5poB?=
- =?us-ascii?Q?tY+vJR5W9A4O+hT3PEjxI5a+43X9z77oHnvRQiaCYorsu2sOoDv5URVU0/aG?=
- =?us-ascii?Q?ZH1Ox0AFOz9BJMum4TbcFGXO4gJizS4v8uIkRyJ1Ph6C3/CruIKqqm7tlhgP?=
- =?us-ascii?Q?QLdVfohjhpgmreRMKZ+GRdg+SNEF8wirfnF8sthiYo/Fdz3b5OICosYEnc6k?=
- =?us-ascii?Q?rNrKhZq7q60Xo4V5i8iQFUd0lAf39b2C0/O95sKs+gf5kO6cCw8zdBSY7KD0?=
- =?us-ascii?Q?fUMgR4CER/AvjR8JEY7Dlw9MDzHLVDjSjhvbYXEOdK8E+tSWRatm8ywe4wjn?=
- =?us-ascii?Q?GBU1xDTby0Ky7NY5JyuH9ZaALYVKzqyeJ92PuTl3F1i6BfgoxYtbWmLX2Uun?=
- =?us-ascii?Q?/mk6UzOpCScycoKRGyNlvZEf1rMMeMO1u9nt1XvlSoU8JTEHqgHOIxy4l0BL?=
- =?us-ascii?Q?psBhNl4EX3SU0aMXja2QAzNvfZ8A6ziNUWov41mCGPQYGzb07bcpAn4P5Elf?=
- =?us-ascii?Q?379i7DncKP4cpcMAe/9ZNhNUZ2810ZWdf7C8DNZIVtAb5PudDjjP+9QkbHOw?=
- =?us-ascii?Q?vyc9Nfalc1mijS0wYSxwFCWC1PR5F49No3FAhQujxNkvazl98IQ6ynEyt+7W?=
- =?us-ascii?Q?u+VcL2qOemhl/3MYLV/rgrSYiPDN2Ny63MKo8k0extegvcrc6PuCkuOeQdIP?=
- =?us-ascii?Q?RjWo1TJIOgjbeRQviQM28zoByfRh7zWI9Ib/pGPeWwRLp0WqPfZYGluez3W9?=
- =?us-ascii?Q?rXQ/Wct9ov3FHuSYoZCmCBpyRY4CUss2MzYCOaCBYIiYtFA50GR7fwMcJMKZ?=
- =?us-ascii?Q?W2ic/ZPnvbFUQGWAxa1ADV3wXT3893fCiFm1/JyUmKg2ElBgLXA/prGzkSLG?=
- =?us-ascii?Q?OvIldnPdpO+eg2OrUtUE/vgOl2myio1Ku6H6fgiHe5jFaEAOwohtMa4QuiOg?=
- =?us-ascii?Q?WZu7Bh7moNaexwc0XZq6STwlZIL0WIPYvdoECZkPI0QXIZKz3XqODHRIkTih?=
- =?us-ascii?Q?qEkJmFnMFFI2xIwCH7sYkX8MeB/s7g2IZNPvN+5N6/jpSdC8?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8EnDrEP
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5336a723adso52343366b.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 19:38:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796701117; x=1797305917; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=luKM12XEiXlGQP6VCR9yUqeoIGonpZdCwPTlX6CK12c=;
+        b=y8EnDrEPC5Ds9U4k6Pv0WWoqp6WixASjbMHPDet+apGuKTPfLw6w/QWWFMt33E0i1Z
+         sSadLvKIhHdOZto5XM5nMXHpOEDF4nniaSNc8Y0OOIAlBV2gkajPAyKzIPuLzVx6OEVO
+         FkubL+nEuhSatF0HVOSusdTbT8FgF5G6bEqvroLtmjkHwZUQ1KhAjr8o1zWv/bjrwvrG
+         yrgZ4qx7nyXKtWZy6pXLP/31PoNs0S3DddxbrweDxTCrpmbNBlJvTXWdwn73sDtR0Qkf
+         wCIp3VuOlDxuLJhke+GRNvb/yrJSfOuTmFADiaYjgE6FvYbjokL4uBam1qF4EscQaV/l
+         ewRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701117; x=1797305917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=luKM12XEiXlGQP6VCR9yUqeoIGonpZdCwPTlX6CK12c=;
+        b=hJE1TYyrOA582WAB8kMZvvyX2PvEwYsrEIRy6BXATvCZY+xwPfXeSGZ+qUzHiRH/Z1
+         8I9DC2VJ1uGP5pzkkoqY9RMAzKe7Jq++ydyphl0WxDdUfkup0CWvIMTzT5MZ5EIydzWu
+         VwGOhO22/we+TC0YoLDZPHzdhH+MJPeDCgtttOnlFUnCUYkJiKJRV1TJg42EmqGqWZzA
+         YKkx2GKZCPGNkQ1TaLg0UXnswCOSXcRPjYwTp0X/u02AXtOTyN3CChmCcxgxDCyDRmzd
+         8Pr1+/c0ETkdU4Z+Ij+lLeCE7r7CmjEH4VBcj9yPb7LbiFp0iHDfNGLMJM5GbeFwuKg6
+         rnfg==
+X-Gm-Message-State: APuU4Z94Gl2QPg4Ld1JtqFdv7bLLQhWkgCJwdTB+3nEoyoUK7eLIyy/G
+	eUTFrutpuy78fjAQFRHRpYZOYVPl70ukCyUgcgAXDCG/TupzxHeBS02uQANhLitpGyU=
+X-Gm-Gg: AZFdTZdcD+ThsgYgRe1uNVsTgrmRdm4E6BDifRqYzFDcSKpprLU3oi8r+2JsBdnR34P
+	Hu0jlK5wbjs+q7eFLWKArEp4YswjVpXItb+48kxFGBimmofo26kEIAFE7flRs6MQTquzdnGIVhA
+	3GGbOs7cSYjG01Plfl5Rq91Jb85eV87pta8YBw95ssiOYXXAsX1pcC1Lk1Hb+Qlkm9cQsNW3wgE
+	Pgq+Hcxx2vMK268rIEQryLSoZ3KS7G3/cVD/kTGPEAXuR4d9YHyElgE+OO9svaMGYhEQJzEpeTB
+	s1TYN+VmJk6K4GWEPyFjOOvYmxjVVDLFrnjTCrnOmYAZF0lo1DQKvnYNAOI07MaQYdtV/haZgZU
+	37bpZhYgsc6zoZ+XgsQF2K4q53x6YHRhJlMN+uORu6WjrkQ0Bd3adB/yOqMnmwNx8gNuR71NbMa
+	cihGp+mEXG3S3P9xxg9Xm4HQjPJJYhMkE5UtMTJZJkOnDxXLS77z58GS4ameXSft43mYoUWrdis
+	c3oEGMCPehO9wUmlqu9l22FvhNiwETS9s0LOus9MGR+yac07+6zJhxY9U/RHq0oM3NC3MQqj4Jo
+	dG/MfbatvCRO0kQY+PW1Bb/qgoGnhdll8Q+HEpFp2Hz224ViiqvzplbjHPFzTK/Td/KtCbr6nw=
+	=
+X-Received: by 2002:a17:907:841:b0:c51:f492:3396 with SMTP id a640c23a62f3a-c52624cea91mr749033066b.19.1796701117212;
+        Mon, 07 Dec 2026 19:38:37 -0800 (PST)
+Received: from dau-home-pc.. ([95.139.238.191])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b381f73sm483469066b.22.2026.12.07.19.38.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:38:35 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Florian Westphal <fw@strlen.de>,
+	William Tu <u9012063@gmail.com>,
+	Meenakshi Vohra <mvohra@vmware.com>,
+	Matthias May <matthias.may@westermo.com>,
+	Mazin Al Haddad <mazin@getstate.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v9 0/5] ip6_gre, erspan: fix inner header handling for VLAN-tagged and short frames
+Date: Tue,  8 Dec 2026 06:38:19 +0300
+Message-ID: <20261208033824.215908-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -151,114 +107,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0306fab8-ab7c-4d8a-d71d-08df54db9987
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 03:30:25.9835
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Vl/HC0JQ8F1MBeFApu8HsMzBg4sox9V3GFdHapmPqWiobiEvn+GJBWZMWMqzAJaZEZ+zC8+HDfhI5otW6pOlwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8621
+Content-Transfer-Encoding: 8bit
 
-> @@ -499,9 +514,28 @@ static int fec_ptp_pps_disable(struct
-> fec_enet_private *fep, uint channel)
->  {
->  	unsigned long flags;
->=20
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	if (fep->pps_enable) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EBUSY;
-> +	}
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
->  	hrtimer_cancel(&fep->perout_timer);
->=20
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	if (fep->pps_enable) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EBUSY;
-> +	}
+ip6gre can check the length of one header and read another when
+transmitting a VLAN-tagged frame. Parsing the frame again after pushing
+GRE can also lose the inner protocol. This series extends Eric
+Dumazet's original fix and targets net-next because it changes the
+ip6_tnl_xmit() interface.
 
-There are two identical code blocks in this function, and I think the first=
-=20
-one is unnecessary.
+Patches 1 and 2 bound the ERSPAN VLAN and DS-field reads and derive COS
+from the mirrored frame. Patch 3 classifies the payload before
+encapsulation and uses the result for ip6gre dispatch and hop limit
+inheritance. Patch 4 applies it to the remaining ip6erspan decisions
+and the minimum MTU in ip6_tnl_xmit(), including for ip6gretap.
+Patch 5 extends l2_tos_ttl_inherit.sh with keyed ip6gretap and ERSPAN
+v1/v2 over IPv4 and IPv6, including checks of the ERSPAN COS.
 
-In addition, fec_ptp_pps_disable() should always return 0. It just no
-needs to touch the FEC_TCSR reg when the ptp_clock is off. Because
-fec_restart() always do a MAC reset.
+The VLAN version-nibble heuristic in patch 2 can give nonzero COS for
+non-IP payloads such as MPLS. QinQ mirrored from tc ingress on a lower
+device can also leave the network header on the inner TCI. In the VM,
+IPv4 erspan still derived COS from that tag with the series applied.
+The later classification in ip6erspan gave the expected COS.
 
->  	fep->perout_enable =3D false;
->  	writel(0, fep->hwp + FEC_TCSR(channel));
->  	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> @@ -615,7 +649,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  				return fec_ptp_pps_perout(fep);
->  			}
->  		} else {
-> -			fec_ptp_pps_disable(fep, fep->pps_channel);
-> +			return fec_ptp_pps_disable(fep, fep->pps_channel);
->  		}
->=20
->  		return 0;
-> @@ -687,9 +721,17 @@ static irqreturn_t fec_pps_interrupt(int irq, void
-> *dev_id)
->  {
->  	struct net_device *ndev =3D dev_id;
->  	struct fec_enet_private *fep =3D netdev_priv(ndev);
-> -	u32 val;
->  	u8 channel =3D fep->pps_channel;
->  	struct ptp_clock_event event;
-> +	unsigned long flags;
-> +	bool pps_enable;
-> +	u32 val;
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
+A separate PMTU issue remains on ip6erspan. With native v1, underlay MTU
+1400 and encaplimit none, the tested base (3a3cf3118f1f) and v8
+delivered inner IP packets up to 1330 bytes untagged and 1326 with one
+802.1Q tag. The advertised MTU was 1338. With v8, tagged IPv4 gained a
+Frag Needed reply, but retrying at 1338 produced the same error again.
 
-No need to use spin_lock_irqsave() in hard IRQ handler. You can directly
-use spin_lock() here.
+The extended selftest was run in QEMU on the tested base (3a3cf3118f1f)
+and v8 kernels.
+The original 72 checks passed on both. Of the 28 additional checks,
+the tested base failed the same ten cases as the previous standalone test
+and four COS cases for IPv6 inside IPv4 erspan. With v8, all 100
+checks passed. The kernel changes in v9 differ from v8 only in the
+comment above ip6gre_xmit_classify().
 
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return IRQ_NONE;
-> +	}
->=20
->  	val =3D readl(fep->hwp + FEC_TCSR(channel));
->  	if (val & FEC_T_TF_MASK) {
-> @@ -704,14 +746,17 @@ static irqreturn_t fec_pps_interrupt(int irq, void
-> *dev_id)
->  		/* Update the counter; */
->  		fep->next_counter =3D (fep->next_counter + fep-
-> >reload_period) &
->  				fep->cc.mask;
-> +		pps_enable =3D fep->pps_enable;
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->=20
-> -		if (fep->pps_enable) {
-> +		if (pps_enable) {
->  			event.type =3D PTP_CLOCK_PPS;
->  			ptp_clock_event(fep->ptp_clock, &event);
->  		}
->=20
->  		return IRQ_HANDLED;
+The earlier v8 KVM runs passed 16 existing selftests, and the 264-case
+functional matrix matched the previous results. An iperf3 check passed
+BIG TCP over gre, gretap, ip6gre and ip6gretap. The upstream BIG TCP
+selftest skipped for lack of netperf. All five v8 intermediate kernels
+and the final CONFIG_INET=n kernel built. The earlier KMSAN results
+are from 5eb53a1fbf80.
 
-The lock is not freed here.
+On net-next d61ae230f2f0, the base and all five intermediate kernels
+built without compiler warnings, including W=1 on the changed
+networking objects. In QEMU without an external network, the
+extended selftest gave 86/100 on the base and 100/100 on v9; all
+72 original cases passed on both. Fifteen existing selftest
+scripts passed on v9. big_tcp_tunnels.sh skipped without netperf.
+The QinQ COS capture matched the earlier 64-copy matrix on each
+kernel. The native ip6erspan v1 PMTU boundary was unchanged: 1330
+plain and 1326 with one tag; the advertised MTU remained 1338.
 
->  	}
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->=20
->  	return IRQ_NONE;
->  }
-> --
-> 2.34.1
+I used Claude Code, Codex, and Gemini via OpenCode for development,
+testing and review, and take responsibility for the submission.
 
+Changes since v8
+
+ - Rebase onto net-next d61ae230f2f0; rerun builds, selftests, QinQ
+   capture and PMTU checks.
+ - Patch 2 adds Fixes tags and documents the QinQ COS limitation.
+ - Patch 3 narrows the helper comment and clarifies patch 4's role.
+ - Patch 4 documents tagged traffic, the shared MTU floor and the
+   measured PMTU boundary.
+ - Per Matthias May, patch 5 extends l2_tos_ttl_inherit.sh with keyed
+   ip6gretap inheritance and ERSPAN inheritance/COS checks; it also
+   adapts capture filters and bounds waits.
+
+Changes since v7 (introduced in v8)
+ - Rebase onto net-next 3a3cf3118f1f (BIG TCP on GRE devices).
+ - Per Sashiko, patch 4 sends ICMPv6 Packet Too Big only for IPv6.
+   KVM confirms ARP drops without ICMP and IP MTU feedback remains.
+
+Changes since v6 (introduced in v7)
+ - Split the net patch into five net-next patches after [1].
+ - Replace skb_vlan_inet_prepare() on IPv6 GRE transmit, preserving an
+   existing network header, including with VLAN reorder_hdr off.
+ - For Ethernet VLAN packets, walk tags from the frame EtherType and
+   move the network header only when they lead to IPv4 or IPv6.
+ - Pass the classified protocol to ip6_tnl_xmit() across the GRE push.
+ - Put ERSPAN header fixes first, use the classification in ip6erspan,
+   and add tagged and untagged selftests.
+
+[1] https://lore.kernel.org/netdev/20261014005308.1606362-1-littlesmilingcloud@gmail.com/
+
+v8: https://lore.kernel.org/netdev/20261202123613.1708463-1-littlesmilingcloud@gmail.com/
+v7: https://lore.kernel.org/netdev/20261201005941.1536429-1-littlesmilingcloud@gmail.com/
+v6: https://lore.kernel.org/netdev/20261008012554.202925-1-littlesmilingcloud@gmail.com/
+v5: https://lore.kernel.org/netdev/20261005231414.932997-1-littlesmilingcloud@gmail.com/
+v4: https://lore.kernel.org/netdev/20261004145205.226974-1-littlesmilingcloud@gmail.com/
+v3: https://lore.kernel.org/netdev/20260119112512.28196-1-fw@strlen.de/
+v2: https://lore.kernel.org/netdev/20260106144529.1424886-1-edumazet@google.com/
+v1: https://lore.kernel.org/netdev/20260105100330.2258612-1-edumazet@google.com/
+
+Anton Danilov (5):
+  erspan: bound the VLAN tag read in erspan_build_header{,_v2}()
+  erspan: take the COS from the mirrored frame, not from the tunnel
+    family
+  ip6_gre: classify the inner packet once on transmit
+  ip6_gre: use the inner protocol for ip6erspan xmit and the MTU floor
+  selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed
+    ip6gretap
+
+ include/net/erspan.h                          |  68 ++-
+ include/net/ip6_tunnel.h                      |   3 +-
+ net/ipv4/ip_gre.c                             |  13 +-
+ net/ipv6/ip6_gre.c                            |  87 +++-
+ net/ipv6/ip6_tunnel.c                         |  11 +-
+ .../selftests/net/l2_tos_ttl_inherit.sh       | 438 ++++++++++--------
+ 6 files changed, 360 insertions(+), 260 deletions(-)
+
+
+base-commit: d61ae230f2f0abf745283676f206950e8e545bf8
