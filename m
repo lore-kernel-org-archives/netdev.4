@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693851;
-	b=vuzggyM86Z3R6nt9bfCI98iSglzN1Zpa640CkvnBTMpjocg5MB+e6AU/mp+ntjpcFex8
-	 rc8b9gd5+WbAmLjiOe/ALo7R5PWqMZpH5Bkq1YWCvl+16exjRPhPW1qD1I6rJYuCV1JvN
-	 H46xZfY+5Xm4NfBepkmBLSkSSuSkmqRtm1IW0GFyHSNak3WCQi17mAL69fbORX0kRBwP4
-	 oa25t5AJeUETrd97o/8tXOxAmG7tAA16I/FgZVDGlMmDNhTJlWnwl/BHOnpz7bJgwD/R4
-	 dqm//54/5HP/G+PaYZiKNCMnm5dU1r7RdZ/S9CqXug2/yakQ7NwjMFbov3+Quqv41nQ==
+	t=1796693931;
+	b=Ea5oGblolXv5E1MVGPf0jQywGfFC4HEKfsFJHOxRw1jUBMzl6hrUWs1RsDdgkGeIvgGx
+	 LP395VpmESk4wKV4lrCIBMxBWmBi0SUxE/kFqDhSNobUrNJwdTXlmPhJ7XGEceoITu4bs
+	 nWVI/Gqd4xZDRTyGGb8cIgROUtuwuaTckJF1U4h66gEkpOaDR6UTk+gZ1aIsw83VjI9uV
+	 6MRO8gkcFLr+ZCrUbpYfxsPoNT+14EPgiXQHPpZVI6Mr1OEMosdX4j+7FwETMKgr13Rxh
+	 cHYBOrkeIWuBui+37TmHCgg3uL6RvIEr9BcitpIFR5oAlXhNIsoSbCTPv/eUCD1Rbfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693851;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=q0lyNSBZRc3UXkPyBSPnGBk1v6vPuM5DvCthac8O+vo=;
-	b=bqPGfRf61xz1ZBUK+3tfv0eIcaFgRHbWVtuoyG7ytYl7ORCljVDdfAbZyxYYjAzl7dBf
-	 6EiM3OIrzj8jJ2kXRtU3ocuzLYS8OCpj5TLOLQZtzR/3yTnSSiNZD4KEYNKyLaXFWVwnT
-	 HvAIpN7J9JiUByn19g+EjyS1c21KkHhmL8Y1m8Ax5dB1QH6uNiMD9zXP5N+ZzGFPYxMa/
-	 RJfE5YiiR8f0znjmzyQ6RDYnmoZsdse6wJQo/+1zn8CVFjx4cwtjmDiylxDwtgjNHBMc2
-	 RWFv+ePs2pNI+Ro8N0+KPf6KKz3Wh1xuDZf2tbaChCEDIxJmSsQwKL1lVMZei0QGAlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693931;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8K7Mbp/BoMVwMSJ6H22kc+dbhxPkUyQDGMh4j9mUM4Y=;
+	b=wcjdiWMmVdAfFkM3UEXoAS/iHBlsgU8cZYuiJBQ0fAdP1jqHqN/toAB++SrD0+kvFpKG
+	 p6bDz+KHJ10HFBO4lX0ydtmIaYBC5lWLB8QIbzyf6XV6e7w70wp9SmGUoJ9TAKEk72dBm
+	 t6rABAutWqrum6MJ0dSYPFS1xhwLJJbSn+MjM/lwo/nclQrHHv0YeDBQQKSRciSEexZ/2
+	 QlMj3DqTerhCFsNCqouOrnlsb7v0xeGRad9YxNB968e5y7qc7sc3yD3kVKr/SwZUFsW6b
+	 zkF9Snwr1cPZxxcow2OOxDHezQLq0vvju5XcCXsmofjQYqNcZpVNfIDOyZVxZTxaD5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DEFIGtDR;
-	arc=none smtp.remote-ip=91.218.175.140
-Received: from mta0.migadu.com (out-140.mta0.migadu.com [91.218.175.140])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hAHmXcaH;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D8F606A32F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D8F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB72606A31D;
+	Tue,  8 Dec 2026 01:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DEFIGtDR
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=x/0XueIbo7YLIWqLz2mgB4dMHgY17VdTT5Oi9yuM/WE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796693849; v=1; x=1797298649;
- b=DEFIGtDRvlDIudCxs0Nv0tzwaltsueAefeF0DcLwtwA0tAxDI66RDUoJ5HjxvkKJx5UkcD+V
- xOCe1K8DT3x9eB5fE3t0KdVMhG+QJ4uDSNqspr8fM6UqDx0mPC4MVbbeP7WenhX+2A/KDJOLUAb
- 4AG+41zHnKpzQbEQnthIluEs=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 9412b28a1208dbab;
-	Tue, 08 Dec 2026 01:37:28 +0000
-X-Mizu-Trace-ID: 9412b28a1208dbab
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 09:37:17 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, tonghao@bamaicloud.com, razor@blackwall.org,
-	shuah@kernel.org, jiangjiehua1@huawei.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change
- for broadcast mode
-Message-ID: <axdfTcwMVkUB6kMz@fedora>
-References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
- <179627939278.3146.9699110701797983880@kernel.org>
- <axEqwoKBn16RFXBz@fedora>
- <willemb.39b81eba20335@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hAHmXcaH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796693926; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=8K7Mbp/BoMVwMSJ6H22kc+dbhxPkUyQDGMh4j9mUM4Y=;
+	b=hAHmXcaHLERamZpfurwqnA8Dvxd2wHH/mBVSQ4GJu1AZqO4LBM/nc8tuvIyPMWNHunonngz7xSzdFciC6zHvRFo2sjn4nxEfRPWrRTnEjVJQ3oVEfGYapvv70oNwj9dVN2olZ5/C5AsMAC4duwF3mITQPbH7CmVW9+Xd8BoqOdg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R681e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGeER6P_1796693925;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGeER6P_1796693925 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 09:38:45 +0800
+Date: Tue, 8 Dec 2026 09:38:45 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: shyckless@gmail.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com,
+	mjambigi@linux.ibm.com
+Cc: pabeni@redhat.com, linux-s390@vger.kernel.org, tonylu@linux.alibaba.com,
+	kuba@kernel.org, vulab@iscas.ac.cn, willemb@google.com,
+	horms@kernel.org, edumazet@kernel.org, netdev@vger.kernel.org,
+	guwen@linux.alibaba.com, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net/smc: deregister the MR when SG mapping fails
+Message-ID: <axdfpWyD42Yokxxp@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,51 +64,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <willemb.39b81eba20335@google.com>
+In-Reply-To: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
 
-On Mon, Dec 07, 2026 at 08:00:41PM -0500, Willem de Bruijn wrote:
-> Hangbin Liu wrote:
-> > On Thu, Dec 03, 2026 at 06:29:52AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 2 potential
-> > > issue(s) to consider.
-> > > 
-> > > Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0 (2)
-> > > 
-> > > If you believe none of the issues are legitimate, please reply to each
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patchwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your reply
-> > > (one such reply per series is enough).
-> > > 
-> > > - [Medium] In balance-rr, updelay is ignored for good after the bond has
-> > >   been switched from broadcast mode.
-> > 
-> > This issue has been noted in the commit description.
-> > 
-> > > - [Medium] bonding: stale usable_slaves in bond_change_active_slave() on
-> > >   LINK_BACK promotion
-> > 
-> > This is a valid concern. I'm think maybe we should remove usable arrays
-> > for broadcast other than all these followup patches.
+On 2026-12-07 15:35:27, Suyuan Wang via B4 Relay wrote:
+>From: Wentao Liang <vulab@iscas.ac.cn>
+>
+>When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+>smc_ib_get_memory_region() returns -EINVAL with the memory region
+>still allocated and its pointer left in buf_slot->mr[link_idx].
+>The caller only undoes the DMA mapping and frees the SG table, and
+>because buf_desc->is_map_ib[] is set only after this function
+>succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+>MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
+>
+>The stale pointer is also harmful: a retry takes the "already done"
+>shortcut and treats a memory region that was never mapped as valid.
+>
+>Deregister the memory region and clear the slot before returning.
+>
+>Found by code inspection. It has not been seen triggered.
+>
+>Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+>Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+>Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+>Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+>---
+>v2 is Wentao's patch from November, resent with the review comments
+>addressed, since no new version came:
+>- Add the "net" tree to the subject prefix (Mahanta).
+>- Drop the malformed Assisted-by line (Dust, Mahanta).
+>- Say how the issue was found (netdev bot).
+>- Add the Reviewed-by tags given on v1.
+>
+>I found the same leak independently and checked the fix. Compile
+>tested on x86_64 (W=1, no new warnings).
+>
+>v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
+>---
+> net/smc/smc_ib.c | 5 ++++-
+> 1 file changed, 4 insertions(+), 1 deletion(-)
+>
+>diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
+>index daaa8a72da90..fa21d269196e 100644
+>--- a/net/smc/smc_ib.c
+>+++ b/net/smc/smc_ib.c
+>@@ -735,8 +735,11 @@ int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
+> 	}
 > 
-> Is that sufficient. Notably, no need for the contentious revert patch 1?
-> 
-> Just keeping usable_slaves unused for broadcast and checking
-> curr_active_slave in bond_miimon_inspect()
+> 	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
+>-			     buf_slot->sgt[link_idx].orig_nents)
+>+			     buf_slot->sgt[link_idx].orig_nents) {
+>+		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
+>+		buf_slot->mr[link_idx] = NULL;
 
-Yes, the new version I plan to post is drop the revert and just checking
-curr_active_slave for broadcast and balance-rr in bond_miimon_inspect().
-I'm working to update the selftest at present.
+I took another look at this. Since SMC requires full mapping rather
+than partial mapping, I think smc_ib_map_mr_sg() should clean up /
+unmap on partial success, similar to smc_ib_buf_map_sg() [1].
 
-For broadcast mode, I'm also thinking remove the all_slaves for broadcast
-mode, as the all_slaves is actually used by 802.3ad mode in ce7a381697cb
-("net: bonding: add broadcast_neighbor option for 802.3ad"). This update
-could be done later.
+[1] https://lore.kernel.org/netdev/20261204055639.228261-1-mjambigi@linux.ibm.com
 
-Thanks
-Hangbin
----
-pw-bot: cr
+Best regards,
+Dust
+
