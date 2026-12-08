@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747326;
-	b=uo81wRAXO2QsYtmvEJRVwBnoSvjrdRBhBZnhlsa2TjWRgnae+k6Ng5HyGgnPxjYCVqi5
-	 sYkoW6ShYLpcGF++XBK0NNA/8523yUoItKKKKruywvFLzrnlYUXjNrjOSwRe8xuyT193t
-	 w3T8fKaA45SqkeTEIlPtFBW1HW+ixqRqhVhWHjt0ANlbfEbtS4dh5Dtz1x3s2KldLdfWz
-	 Mg2EbN76GnMvH67ZlPdYNghnPONdSE+a2E45CD2znb1J49nSkge28koJiIaz8KI6XinKo
-	 xzrcBdgI8xvVEvAj9ThFDEtvCbmfJxpPhPDFYCIf29yEmF3qQFCBc61pgua3XSXXRMA==
+	t=1796747440;
+	b=mePwQ9AQWcwzMYppMNpuU3q/FTsoihHbNaXx/VzQQeyqdtzhejeACjYLxaSaKdoWy+ie
+	 P4cHvkTUJNhgMoKA7W1exMVWJ5eEHMltdQw5seX56xSPFCSIi0cUHkMNAkXw4sG5d8wNh
+	 +0dwP18W8mV0+I6r6GLPSvvP/DnzBwvxVRvG9oF+kUHDAbefbYt1Xf8L8578xPGuwmw9y
+	 h40Kq5QQKT3xObrPQAIiXfjzBOY3lewaS1Cs82GNMGm54hJqZQuOCX6/uCmuL/s8Jef8h
+	 HzEvmGBhj9L6vngm6J1QwuY6aFga72RAruTfEVKHQNfZ5LnjhQIsrscDpODvs9FowwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747440;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YkvWLjO+lOdqCzZ0Ng3lKL9CyGir00MP3p13Igit/7k=;
-	b=042huINBKLNvaQdr4pljq4tVkYx0XSSenwJaettL0xmKGkZWlQiu8wKg5kopXIDyebxM
-	 m+m38rsWVztDw/L+ioWu1iFzqsnmQ4oSxLoOZ4F+creA56qUutcai0UGnscmaUVbK3rrY
-	 o/wR9xdd5sexgCRcJ+8wlRovoG9VTNACtr3RqkVZzzOeIa2ED5Fivaq9RCcSR6gxN3peb
-	 2PoCTeR3qI9BM7yqPH4VCLlAced5QRBomKaz2Cp9PvbOVIfNhtUmGDfx8PsM31fXZ+2tl
-	 cQoYBSlQnI7vUEQ6bVedRBEz86CIbMweL3+Spqvi5ppbIC30kiRtb71basxpZUabsMA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EgVDp8EWzknSeoQbfG4kRApxgotZ5CqXRqwV9RCtTEc=;
+	b=KbEKUmKWbi3fewz1veQrhdkE5tGdQL0uBv+ByFQSir4HSkQaiZEcPUIjFRqe7Iwx30r0
+	 X4g3yO2MpI6MQAnbNIxHOZVVHdhGblCeYJjERwSsMie97jEHqGF1KoaRUkyToXidOhaAf
+	 /otssiSFTFyo9sOndbRbgMJyxM23g80ixn8j/KEoRxy1wIUMZMMZ1g1dkp6+KlUGE4x09
+	 e4P3hV01WTiGXEZ+vtlmD8qcBLpEC/hJc/rbaWK+JPnRGHNsghrNJobtjWvHiEBXR14ei
+	 MnJiFWwrSvdc8rlfaKzpM3aPOYQAzYibIyFsSD4ZW+2G8V6h0f5aE/7LcUczqxJoCXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGn6xAM3;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDxnlI46;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3B4606A334
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF3B4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3A7606A333
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:30:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B3A7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGn6xAM3
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so8474b3a.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 08:28:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDxnlI46
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0481b35c9so345835ad.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 08:30:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796747325; x=1797352125; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YkvWLjO+lOdqCzZ0Ng3lKL9CyGir00MP3p13Igit/7k=;
-        b=KGn6xAM3XI8K8iZDGvUfh5/G6hV/fKBgPkHdSd+8FxXsrAYJZks6l3KsTbQ2HMI+At
-         ZMLZWSDndUoMicKsaJJZJ5MDxSPmxM1f9WOTnTxekj0yPFwD7uGlhE1Gn7qj16wtU5n4
-         H7K6jpzBLi78sWXxG25QvINo/VBYqxPBni0dUIVEUeBbixSUgArYGqstlUhfz4QcQpY4
-         4riquSofw4uNN8q1H1ZeRrp48Z8D5KHtGAaFlQFwjnhYyFThJCg0yn2YLgUzOYqppVJi
-         pmAeRPpVkrdllZ+quUviD7kz45XDnkuZxqgfqaeHyrVcTCUwO2Q5uASyXshwc3GjXi7G
-         F5Og==
+        d=gmail.com; s=20260707; t=1796747440; x=1797352240; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EgVDp8EWzknSeoQbfG4kRApxgotZ5CqXRqwV9RCtTEc=;
+        b=BDxnlI46UweqtMr2hn2zSFCoj7zilijf4Ruw41Twp6FYsmc64ALtIRTZQwXPtiJCts
+         V9gYB+3bzdyaXaWUjDObqi15MXLb8GDiiruagAQmL7/TkawjerJsC3VrQ8AzTNJQRXbk
+         yNjv+v50AVGwlc0izCozKevbqFyDLdRsT62m3ZCEXVwWoGF7KuHs1p9UoVNa1Pa5Tzyv
+         rzJWBva+n0d1ghRrcAMUjy2eUScE+sgrmlEd/Sym/F/R2FGmTcieOj22tSoy+AGMM9mu
+         M2XzqKzkjoKiX3tHXAROWscK4+e+iC+eFboW31Fa68qwaHC8G+t3WhaoAHsIYp0lg96r
+         Gnww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747325; x=1797352125;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YkvWLjO+lOdqCzZ0Ng3lKL9CyGir00MP3p13Igit/7k=;
-        b=FBnybUiyzvE6+Qn6o3XcEOv7Yn56cE286yIDBb7/KLLVZIiA1/jf8GaAt6kBdLMq/s
-         LOyPT2WKSDYiRdxKNHQPsR6iY8R7e3iKdnzPZBe9YwDLWp+AAEm7oKdXekTnj43B3f2E
-         FvG19tC4nOlOUkkIx2bHqyyzP03aXI92TW9kp5nFY+L6e6h2H3wqBNusBwXZ4+7BbvWW
-         wAGvdri4gZw0jCafafRelJZov/AZimVN7PG258vptsyG8tuwQhXkZSBdlcO0hzkUX9hw
-         c+mMr4rgV9fwam1VLH+HRFHXZCmf3rdYRrJK7Mxl/SU7z15pmUuHS/ciSVoxkn92I91t
-         i62Q==
-X-Gm-Message-State: APuU4Z8oHsGTaSWqneDHcm0h/yIPmM+iNVl/y5KtIciR5z++EiZ7brJY
-	pU9kv+Z87VFZjEqRX377Tdm+Otp2TRyyIVonee6/NBoWcXSrUjoLVXWQYzVzI5hEuKOOJe2Nuzv
-	U4L8ygZ37zQ==
-X-Gm-Gg: AZFdTZf9RQilbd57fFFE8cuP4aQr3O9A6iyfZ0txbnLgXzbRf19Ito0pwP5CeDOHOPQ
-	o+yrWbXgB32ITMox9CXIQEr7Kfb9MFSVpZ2Cr7u10yMOXN25UdTjkF2estkQh2pGP4Vu6SI7VLX
-	fvlsaHnOyRrIjYgakGPgsDjflJwTrlgDxgU/8scY3hc1We6iEPONlfmEdnhOJucmfr06jZuuUGh
-	u5rdOkCPWTR5RnYLC75U4Wv8jIDFYg0H9ofLFtFT31DjS5eLpdykGzDFxy27NnLh5V62yVk6dzu
-	dLbv5L5JvQ9rxMb8Cz/OdSZPjBGYOD/2z9rE1LEXuMoJ5fpV402bRomMALcSllZHUBcN2rucFUl
-	0kbN8ulhBF8VFf7j5dw4z3ocs2EGT84o88t2+LOVuV68M76CSaQ4to+ZBVSCc3euKJ/ZcWjeiNy
-	sWlY9tNCqkH8j5o4w0YcTp0B2ldVMWa9BVCAgdvNeyZ2kY1qxutXwxM8WyUv8Qi3DbJiKm8w5Fq
-	xaQmwdU518J5bq8G5JM2eBXpTTP4kuhAMUA2FKKvGpLEsXvRXM0T0t9nQ9bszVvNZPZAFL/ON/3
-	H2000+OJrVaKaO+UK19u2CZU2Gu31nmnEYEoj+27aE2MG5yXKCAiD4XUmojVeyXLOYHn
-X-Received: by 2002:a05:6a00:1820:b0:8dc:76b5:b717 with SMTP id d2e1a72fcca58-8e4fb9a4aa5mr59759b3a.24.1796747325144;
-        Tue, 08 Dec 2026 08:28:45 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d0e45sm22322b3a.12.2026.12.08.08.28.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:28:44 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2] tc: fix abort in the ipt ematch with libxtables 1.8.11
-Date: Tue,  8 Dec 2026 08:28:42 -0800
-Message-ID: <20261208162842.4189392-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796747440; x=1797352240;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EgVDp8EWzknSeoQbfG4kRApxgotZ5CqXRqwV9RCtTEc=;
+        b=yBMKj5GMmDok2yvfHWC392I2Z+kSP2flrXubOCqwnDF1U9Vr9XmHwsuckqsPDX6zMX
+         fMmpo53IGssGqk1yE93GKXi2QbAG8JLNM7O12z6PI8xynISEwm5r38FtlSq/C/FkyDaf
+         fWUX6n9p1/hz62EZDlteNqp+IknVDKJWC/LitAsznylIB4NyTWmwSe41YFK083tcBxVw
+         /2Xg5JjEOAjF3m54ngKgJoNRTCMYB2vzWj+0kSSxES2KXrFA+vtW6nz2eV16OE2+mKvL
+         EVjmwOe7yiKyBlbWzQpHijb32N9AjpQtnwoT840bNKrD9hidq8s4wZ4KS0+HQZIzj+rq
+         pr+Q==
+X-Forwarded-Encrypted: i=1; AL+hErG9IUUq4ZdkQp2WpwUECuXvUmvVBn88IywAkLqjIOLBGyV1RGvl0BBK50DMxYQd/un8FhAoEoM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2dwh4y+lFEn2axXbZ7rv6Ct81jHLS0ys8QjQq+19QuM0KRwuf
+	YeaZayweayQXHw8AepOADcQotGp+cF8k6NWjwfANnzrTYjngcxbEBgEp
+X-Gm-Gg: AZFdTZdrGAaZy941g44KF3+kVuOpuYBdfX6/AogVzTVYiqrvIodPjSeRFcNHaJ53V1X
+	4J2muHn0+xD+9l6L9Mo9FiOdLFl1jWP14HYOWaCCw/5t3SGzeQt3AcMnzc4LiP01pRGdDKVsZFO
+	YKAoasJikGWoC8OyRQ+t6lvxZtol3/bIkLpfA1VrQBb0sMbwVf490fZzkFhDWL/Wvujf4HMuDxY
+	DDgmB8LQGNjRRr67H5xParaLU8LVXEnv9zVWI5tamNMPIV1cUoxGX3KEGybinKkpSS7lfRwZA5q
+	TYeZ8adJ5ReiAa0Ya9Amg97u/wfX7OjFv7iMIdEUTIEdk2/gdiTBCPKNGAwSNMrWvqxMjndt3Gt
+	4QiQWXkqxVBiRfB9DO5/TBpPwZd4GN6of5MLeMO0P1qU0Toi/n7vfHnzDUZ0kmlqtEyw5B9iG9S
+	gkdVe+KCP+1GP69hg14GbI77QDwyZJ/zD/Ka4CPoByDsmpbyvHKlBXrStJ2aiwKFX9qiksx3V1r
+	+8qFCF9I7DeiLqrcgIC9Uf5PUZyvvsM3nyl4/CLD0QhNDZ+ybEwj0xBL/GNaC6W5piADH8bQjEc
+	e0XnrgoSgwezcmyqwZ2J4JgHhrVnYJJoVbAANxnKWBS3sBSO+DzlZYetbFj+Z7JdswH3Zg==
+X-Received: by 2002:a17:902:fc8e:b0:2ef:d46a:aa2b with SMTP id d9443c01a7336-2f1ba12a68amr129741295ad.38.1796747439554;
+        Tue, 08 Dec 2026 08:30:39 -0800 (PST)
+Received: from G7XWH7K1F3.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa36fsm71757785ad.25.2026.12.08.08.30.35
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 08:30:39 -0800 (PST)
+From: Zhao Li <enderaoelyther@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net 1/2] net: sfp: disable state-machine work before releasing GPIOs
+Date: Wed,  9 Dec 2026 00:30:15 +0800
+Message-ID: <179674735839.43880.9481181857912859613.sfp-reply@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <324704b9-57bc-4166-8e8b-45cd03ac7db2@lunn.ch>
+References: <20261208040011.12500-1-enderaoelyther@gmail.com> <20261208040011.12500-2-enderaoelyther@gmail.com> <324704b9-57bc-4166-8e8b-45cd03ac7db2@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,60 +104,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ipt ematch aborts in free() the first time it is used:
+Fair point — hitting the probe unwind or unbind windows without delay
+and fault-injection hooks is unlikely in practice, and pre-v6.10 trees
+lack disable_delayed_work_sync() anyway.
 
-	$ tc filter add dev lo parent ffff: protocol ip prio 1 \
-	      basic match ipt\(-m limit\)
-	free(): invalid size
-	Aborted
+I'll wait for the 24h cooldown and any further feedback. Then repost for
+net-next without the Fixes and Cc: stable tags.
 
-em_ipt points both .orig_opts and .opts of its xtables_globals at a
-static array, and xtables_set_params() hands that struct to libxtables
-as xt_params. xtables_merge_options() ends by calling
-xtables_free_opts(), which used to skip the free when the two pointers
-were equal. iptables 933e6051 ("xshared: Fix for memleak in option
-merging with ebtables"), released in v1.8.11, dropped that test, so the
-free now lands on the static array.
-
-Follow what iptables does: leave .opts NULL and fall back to
-.orig_opts while no options have been merged yet. The getopt_long()
-call has to cope with the NULL, same as do_parse() in xshared.c.
-
-Note this only stops the abort. The ematch lexer splits arguments on
-whitespace, so a match that needs its own options still cannot be
-expressed; only single token forms such as -m limit get through.
-
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- tc/em_ipt.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/tc/em_ipt.c b/tc/em_ipt.c
-index c6e9f8f2..61eec36b 100644
---- a/tc/em_ipt.c
-+++ b/tc/em_ipt.c
-@@ -37,7 +37,6 @@ static struct xtables_globals em_tc_ipt_globals = {
- 	.program_name = "tc-em-ipt",
- 	.program_version = "0.1",
- 	.orig_opts = original_opts,
--	.opts = original_opts,
- 	.compat_rev = xtables_compatible_revision,
- };
- 
-@@ -90,8 +89,9 @@ static int em_ipt_parse_eopt_argv(struct nlmsghdr *n,
- 		struct option *opts;
- 		int c;
- 
--		c = getopt_long(argc, argv, "6m:", tmp_tcipt_globals.opts,
--				NULL);
-+		c = getopt_long(argc, argv, "6m:",
-+				tmp_tcipt_globals.opts ?:
-+				tmp_tcipt_globals.orig_opts, NULL);
- 		if (c == -1)
- 			break;
- 
--- 
-2.53.0
-
+Thanks,
+Zhao
