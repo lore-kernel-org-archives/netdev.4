@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697247;
-	b=StIAgGH4UchU5Q37I7r9g45ClJKAhOpkgYJuereiJIs3ACHV1YUSmjI7uSo0pdzK5/4/
-	 quFLAuHwa94FKguJKtSPgJ1ectQ2AbKDR3RVlss0wT9K2eVF5qgPDeVptij6ZGVttvde9
-	 i84h73M2/phobMXxdc6c6IbpswnSqoymUbg/4/g8wOoLqfN5tUeYPPXXwaTG/y6QgtcKg
-	 pEr10/1HkXviCKX1HE0BI1zVn8qm70pz+Nqo9PRewDnZsLZijFoeDeQu4Q7nd97l++qKl
-	 0yVzqqMjQTSiwaRPB5ldcz9sD4mmEYYxgRurhsFZ1UweJ8hmTA705uwRSML5nApRKLg==
+	t=1796697248;
+	b=zS3APYJvGpgiqCFr0zHOoIQ9z6tc7NLgMBUInF43hvDpRAi8k9gsHn8KI6aYdYGcHNKq
+	 GHyqKxjcIcW3OdwYgfp0fZPa6dmlmgNtUyIqyubWl7SXJYgktn98LVt4IoX7sMIiIui42
+	 Eeh5gLndEPKVSRstJdXJ0v33QrnUNGiT+8wxWwt9wSQLRH5mekKoOQY6BVq3csGQB8v3X
+	 +wXLromxGF4gV1iXGdrT7H+R9jh7eLCGS0pgfB86quVdwY+U8S4m8LkHgCtn9IhFKVai0
+	 iclB+HI/ZcoGq3TBoBRukmXcPn5GxmA1oNi/pC2jjx+iuyrl29e4cmJf5B61+dmxNYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697248;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9SjTDC93Paivzq5KpKD+YL5iv8lr+OEJ7C6npKX+thw=;
-	b=zRFzOzpFowjsKOpMSXdRkHmEgQlW/0tDZwly4ueLpYvhela6i7+5glBJmAjh5UL2A2lJ
-	 OCgBBeRclDFSUh8mkwL9Sc39SPItArzKGADHrOpcxomV+tRLfG2nLGESwLbS5eqBvl7eH
-	 2UTHHWyf6PSRYCQHOof5SID7gyUTmNjriAuiE6aaT94X8bcpKnMbInakOlSxMw+9DddSg
-	 a7BUs0KpcshacfRPZeL/owo6dJWSBHHmc/81EZvINIUPV0e36ojAEpP433VXTJ1gcLQ3T
-	 7bheqiqD7EjM9dwI/RblfXheUgSwWcAb8+C2E2gyTUB8HV9kCE9M0hnzp2HjBfNeZrw==
+	bh=VdqvI3vck5SXmK5xXiTw2d2LDvW1tYFFMuXzAs8oMuo=;
+	b=q8FdXxqxG9YeBzLr7ymzmcpW+FQfL48JwE8cYL138Bad55x/wQxA7WdxHoQAh+vhv5k4
+	 U1spXDOloZexx9/ryob7HvDKWKjps+U741wHt2PLD5UNu5z3YzFmxxx+IC/EWPuCXRNXv
+	 JyD7hUh5IxxevB9j52nf6ewIeFKQffPVcKFsU0zWLV2Y9awy2n+kjDkSJZYvDqjyQOMG0
+	 M7Gkl6Zl8iCzAIjRuLr021d1ArriPMJTlA2WP+VD0TNxmyaI8XrINlDCdiuRjmeDpPh47
+	 SnvQJhEV2MGJtvPCA9TjpgQvizhUiiBZn5SROoR2X9SOBJEvUrUY6QLHdT2Jft4KhKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNPo3WwV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heW9E6ZN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FF4606A338
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED70606A684
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNPo3WwV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B791D1F0092B;
-	Tue,  8 Dec 2026 02:34:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heW9E6ZN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9F41F0092B;
+	Tue,  8 Dec 2026 02:34:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697247;
-	bh=9SjTDC93Paivzq5KpKD+YL5iv8lr+OEJ7C6npKX+thw=;
+	s=k20260515; t=1796697248;
+	bh=VdqvI3vck5SXmK5xXiTw2d2LDvW1tYFFMuXzAs8oMuo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XNPo3WwVZVnCNLeRNqjy67RoIXi9x5m62/QbngDu94U1+QmMO8MEL/q5ZcY9PQKwj
-	 PqWYnqhSF1qRXNEEyRcgHfU/ZVcAb/6w96xlojXPIByJmMioWMrB9wrCNJcRxtxtCm
-	 jWjOLyz4MIKypGgePSZmk3qAFR9+KAQWbLXe2Q2/QnwdwsHykr08qNeF8VLoO35aB/
-	 XidLddHVV3vhwUhWf8dWjbMWixSv+AL2SMIO8eA0sjConSQmLmPF8R1BGLSzySLD34
-	 eV5IIvRe0A70plDtNNNm7ltZsXbf5ZwxyOUVbuxeq+osMwo98srJk5+S5VbxmwCs0/
-	 ymrxkUD/HBuuA==
-Subject: Re: [PATCH net-next v6 3/7] net: dsa: motorcomm: Derive port
- isolation masks on the fly
+	b=heW9E6ZNCAY9nDVhRGtHEN/3K30jnbmpnjeuH1PPS6uS9zP8Dzfyb9OuQo4zLNySy
+	 MPNc7ZK/Wkt2TGOHeGdGtCNNTjuZM5SAyjdTZuel9JrdEy/NphOsMSQ0n9hS2OvhHG
+	 az2gJGHOCekN2Y7Zfvf0NZyv/xQsSvI9rzSNBaNuJ8HdrIUYyCB0A/0618gSna//hF
+	 C2Fvl/5RjnN6wYF3oLOzYXdzugPoUztc2Te2Jg54xLAUxIGEu/Cd/+/1MY1EPjeULp
+	 TAodDbQQVIIYdy2gafALT6kqyyWDJ1GwZS2dkyLHngYA10Hzsmr4JpYVzqBrRcm1Sc
+	 tR5xeuhmjXxeQ==
+Subject: Re: [PATCH net-next v6 5/7] net: dsa: motorcomm: Reject bridge
+ changes that break redirect rules
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org
-Date: Tue, 08 Dec 2026 02:34:06 +0000
-Message-ID: <179669724633.3148.15740764308708506694@kernel.org>
-In-Reply-To: <20261207022358.37700-4-mmyangfl@gmail.com>
-References: <20261207022358.37700-4-mmyangfl@gmail.com>
+Date: Tue, 08 Dec 2026 02:34:07 +0000
+Message-ID: <179669724740.3148.3313189035771068697@kernel.org>
+In-Reply-To: <20261207022358.37700-6-mmyangfl@gmail.com>
+References: <20261207022358.37700-6-mmyangfl@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,86 +75,97 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In drivers/net/dsa/motorcomm/chip.c, yt921x_isolation_calc()
-  is written to accept a NULL ports_maskp, meaning "compute masks for…
+- [Medium] yt921x_dsa_port_bridge_join()
+  (drivers/net/dsa/motorcomm/chip.c) does not actually reject a bridge…
 
 --
 
-net: dsa: motorcomm: Derive port isolation masks on the fly
+net: dsa: motorcomm: Reject bridge changes that break redirect rules
 
-This commit removes the cached hairpin/isolated port flags from struct
-yt921x_port. Port isolation masks are now derived on the fly from the
-bridge port flags, using new helpers: yt921x_isolation_calc(),
-yt921x_isolation_commit() and yt921x_isolation_refresh().
+This patch adds per-port, per-destination counters for skip_sw redirect
+ACL rules. It uses them in yt921x_dsa_port_pre_bridge_flags() and
+yt921x_dsa_port_bridge_join() to reject bridge flag changes and bridge
+joins whose new isolation masks would block a redirect rule that is
+currently reachable.
 
 > diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 6e57c9262c681..b15c1b821087b 100644
+> index 0fdef7d2c11d2..0bc03ead8d36b 100644
 > --- a/drivers/net/dsa/motorcomm/chip.c
 > +++ b/drivers/net/dsa/motorcomm/chip.c
-> @@ -1322,39 +1322,120 @@ static int yt921x_isolate(struct yt921x_priv *priv, int port)
 
 [ ... ]
 
-> +static void
-> +yt921x_isolation_calc(struct yt921x_priv *priv, u16 *ports_maskp,
-> +		      u16 *isolation_masks)
-> +{
-> +	struct dsa_switch *ds = &priv->ds;
-> +	u32 ports_mask = *ports_maskp;
-                         ^^^^^^^^^^^^
-
-[Severity: Medium]
-Can this dereference a NULL ports_maskp?
-
-The function treats NULL as a valid argument. It checks ports_maskp
-before both the read and the write-back below:
-
-	ports_mask = dsa_user_ports(ds);
-	if (ports_maskp)
-		ports_mask &= *ports_maskp;
-	...
-end:
-	if (ports_maskp)
-		*ports_maskp = ports_mask;
-
-The initializer reads through the pointer before either check. The value
-it loads is overwritten straight away by ports_mask = dsa_user_ports(ds),
-so its only effect is the dereference.
-
-The later commit in this series, "net: dsa: motorcomm: Recompute redirect
-rules on bridge changes", relies on the NULL mode. It adds this call at
-the top of yt921x_acl_refresh() in tc.c:
-
-	yt921x_isolation_calc(priv, NULL, isolation_masks);
-
-That path has no guard and runs from yt921x_dsa_port_bridge_join(),
-yt921x_dsa_port_bridge_leave() and yt921x_bridge_flags() on hairpin or
-isolated flag changes. The initializer is still present at the end of the
-series.
-
-The compiler may drop the dead load, but this is still undefined
-behaviour. Static checkers such as smatch will report it as dereferenced
-before check.
-
-Could the declaration just be "u32 ports_mask;" instead?
-
-> +	struct net_device *bdev;
-> +	struct dsa_port *dp;
-> +	u32 cpu_ports_mask;
-> +	u32 targets_mask;
+> @@ -1583,13 +1629,29 @@ yt921x_dsa_port_bridge_join(struct dsa_switch *ds, int port,
+>  			    struct netlink_ext_ack *extack)
+>  {
+>  	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
+> +	u16 isolation_mask;
+>  	int res;
+>  
+>  	if (dsa_is_cpu_port(ds, port))
+>  		return 0;
+>  
+>  	mutex_lock(&priv->reg_lock);
 > +
-> +	ports_mask = dsa_user_ports(ds);
-> +	if (ports_maskp)
-> +		ports_mask &= *ports_maskp;
-> +	if (!ports_mask)
+> +	isolation_mask = yt921x_isolation_calc_port(priv, port);
+> +	for (int i = 0; i < YT921X_PORT_NUM; i++) {
+> +		if (!priv->ports[port].acl_dst_cnts[i] ||
+> +		    !(isolation_mask & BIT(i)))
+> +			continue;
+> +
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "Cannot join the bridge while there are redirect rules");
+> +		res = -EOPNOTSUPP;
 > +		goto end;
 
-[ ... ]
+[Severity: Medium]
+Does this actually reject the bridge join? The DSA core treats
+-EOPNOTSUPP from a bridge join as "offload not supported", not as a
+failure.
 
+dsa_port_bridge_join() in net/dsa/port.c takes the out_rollback path
+when the notifier fails, and the error goes back up to
+dsa_user_changeupper() in net/dsa/user.c:
+
+	err = dsa_port_bridge_join(dp, info->upper_dev, extack);
+	if (!err)
+		dsa_bridge_mtu_normalization(dp);
+	if (err == -EOPNOTSUPP) {
+		NL_SET_ERR_MSG_WEAK_MOD(extack,
+					"Offloading not supported");
+		err = 0;
+	}
+
+NETDEV_CHANGEUPPER therefore succeeds and the port ends up in the
+software bridge without offload. The driver's message was already set,
+so the weak message is not used. The user gets an ACK with a warning
+saying "Cannot join the bridge while there are redirect rules", but the
+join went through.
+
+One way to hit this is to install a skip_sw flower rule on a standalone
+port that redirects back to the same port. The standalone isolation mask
+does not block the port itself, so the rule is accepted. Then add the
+port to a bridge, where hairpin is off by default. The new check fires,
+and the port is quietly bridged in software, with its bridged traffic
+forwarded through the CPU.
+
+This also differs from the flag path added in the same patch.
+yt921x_dsa_port_pre_bridge_flags() returns -EINVAL for "Cannot isolate
+port while there are redirect rules", and that does block the change.
+
+Is software fallback the intended behaviour? If so, the commit message
+("Reject such changes") and the extack text may need rewording. If not,
+should this return something other than -EOPNOTSUPP so the join really
+fails?
+
+> +	}
+> +
+>  	res = yt921x_bridge_join(priv, port);
+> +
 > +end:
-> +	if (ports_maskp)
-> +		*ports_maskp = ports_mask;
-> +}
+>  	mutex_unlock(&priv->reg_lock);
+>  
+>  	return res;
 
 [ ... ]
 
