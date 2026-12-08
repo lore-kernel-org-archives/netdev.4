@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738812;
-	b=hLHXhlOtcnuAbmz2WmhtnO7e929IkeIy9Ax9rocyGa2b7i4ls4hDSF4rB3IpzasNvUSY
-	 iC2TY2YmmnpxhMmgsvXzllTY4pNfcOpm5+qlaANxtdC9dj7WBxjcQPrqrVlZFBtE7jtrD
-	 aFvNRzK3jMcSHIehH084YJ4lDoM6leUD0/j2+h6cfj+1o+9xQheYMpqc3F95mvEh5i6US
-	 9lNLRxoSkInTwuO0S2q5jxHR3nvYuMdJVPBEgAHwRwuj/yVdC6Iun6B2a5BgVpeJ9yEsE
-	 vp5extBiDqzBmYTbuHXyYtRpQTPRyDVUGogwRnp6ZyOaUkaOodVtWFGs7HkQid0VlwQ==
+	t=1796738833;
+	b=0ye19RMEhuvwEl3QrxyrY1Mgi7iQmD9g5JH5//lQD6qSSppKNQ8nOWWoKDdP4j03cVn4
+	 EOLnDFdmoQhGoUbVg1xOKe9WFlzSXhfZ5o5Fcq08+MjLojM/XX/KuWfrz5WKy117Wn+ga
+	 seUn2OCW9QNEcdQtSCb/K4z7htnR3pWBiIYtfIisD5/NAxHA0f/REIX4SztA1PITFUiOb
+	 0TX7maxvTOR64OpyzFWdIwlMis5/6jY2/3zsfa91gINoIKyv0qEzU6QCWGNQEhdT0imid
+	 rBpJ+kFli0hrIaNyIfUU+Cpw6zr8iqV4fOI7vGHmLFMsvM0vznmo4bL+MOXuBtyfJsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738812;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
-	b=D3M7JKjJAEdpQVibMLlsJkW8DhlM8yqnRcTYWj9PeScKNd1KGKC7iXwPRQbB7T9vZObL
-	 h00G1tWfsMqxlpRqJYGVrp74BGkur+hxuUfOG56iVoLZOq6dXoq5Gltbb5O76brlm3Qo2
-	 CNzlUMejKc2nJ20RJ6WQWmU6FM0Fx6ZGPgWEYMb44/Xe4h0s+tydC+GAhbNoEYQy3HYU7
-	 W7ScMah+IGseudz41dfDonPbScRE3nqG9ttvT3oOkxF7L/3o4NuQhNaJXqEma7jjSqm/F
-	 251/sSUshvhaGWhfG6gZOmtGcfQPPSFfJITNtPeghHWjpd61ZDnnfRzvJn2ZaPjCHcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738833;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
+	 Subject:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
+	 X-Citrus-Version:X-Citrus-ID:X-Citrus-Virus-Scanned:
+	 X-Citrus-Spam-Score:X-Citrus-Spam-Report:X-Citrus-Spam:
+	 X-Citrus-Trust;
+	bh=HJZt0ICRtERXtXlmvdyqfcBX/wgSCyCmcGx5/nds/uk=;
+	b=SRJrWIttaPzQPy3zuU4x7WT6kKKK56DkWi1OuC2+9XEL41snsUUJmv3845muidwG3sAx
+	 bZYbmMiLigw/dV0HuD73tWBDe/ePdjr0CIACqwpE1cDLYEUD23JPMq0dON4DafC8nTpL/
+	 YjYDQdknhxnkmAHELoIlskJsGpzw1ka2PVGjwWx9hxH5YKNOm9E/u8K8XYeYlEV2XbMSa
+	 WVsoN+KfU6JYlK7SW9ljxzSEfv7zLD2/kLv9BcHnqwusyOgXxqLzrVnNg1OKgwFjEmJG1
+	 dEFU6WC7X/IUPmTnrID0Z+lklKojJXoUxSZ19sPVplJ8nDLIpR0dQvklngpao2Nx0PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yPi4ottM;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=citrus-it.co.uk;
+	spf=pass smtp.mailfrom=citrus-it.co.uk;
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=IJmmLVrj;
+	arc=none smtp.remote-ip=159.8.160.46
+Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F25606A6B0
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F25606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7976D606A6A8
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7976D606A6A8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yPi4ottM
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385c497bf94so4900782eec.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:06:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796738810; x=1797343610; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
-        b=yPi4ottMDisGlJtBh9dFP4qEDU/5bbMJXgDLXOTx3QA6/mb2q0A0uPzE/eNEC06m6t
-         TYrWHexa6A0BwG5SUE7DbgaqG3s0M+/XPjX7cuFYlieLT5Azmu/VIT4iup+S8crocFxp
-         tZt2CumVAirbnr2aPD4GtTIivdhqY4X2adnxZpzkyUP/s+HMm7kmJcROEJ1zf1Q0ltmZ
-         b9EFvOuQn98ghYEBqvMhZfA8hKan5ot2JQ1YcQ+0NsuTMllu6MPKsD7hkupj7PHlvtS8
-         o8P0mMplqdpIBN7XXuWqT4OZrfha+PcL/JKoZJHEsi7da6uXlBQu0PTREqhb8r0Mgsc+
-         h+rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738810; x=1797343610;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BsTORcg6xy4jCqG79sYRiOqjNleUcN0eqrzvYJFacGA=;
-        b=fi8xM4MqHp7ZcBY9XIBnwhiZ5OQUAgYpbjwYx/qU0+uaBxStUSx1bFFDofisttpb64
-         Q6lSp+eYBn2NoyXmBfWHW7GksKceumXaaW3aTIqFVt7Pj2oWjWos0hQOglqWpWfbeOfj
-         GrsbEgmoy+hUtB12B15jiwWv299nlqd8xpZVkfMoXn34Ax6BFUkxxtBB9vkwENk07zZw
-         sHvjOt+SHeV9txEun2RoHCfzB22XyElVkxtwIhx2737FWy/A9U5FZt9VH1w7alTEobCG
-         1MfkJ28fxuo/BSINcWMBLGchZFA7xbMBBWJvb8E1yJVGgZ2sBacF2xCv/ZK2Tcz4lx6n
-         PvOA==
-X-Forwarded-Encrypted: i=1; AL+hErHIbmC+MVS7x9sJ7bT4UqtC2ugZdga9YZ4jYkr2SfIqUw/dT8KQYKdCMyZz5zktfe/YQRxNdUs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOhoL0f43lryEDZy8gzPf3LUnzHlsXu/ayNMAXfhqSS7rF8V45
-	cTBMKAaWJkCaSG5M0+ffAL8XBIKbEh/SM2zk0eQsOxg2CgqcyzoJh8KcmKomGlsL0S8=
-X-Gm-Gg: AZFdTZf1rhLRqUTPDIKJhJuDg/j5TohBEeA34p+EsNZqbzbYZGOEGI5psw4FR5dEa6p
-	bxoQ7Q+UmAsc1wxEY+77Uxs5noMEGH0ONjhIgZ6qAGgsQ9FUag5PEqiIdXZDK+cxCCarQ1J7bxZ
-	Ks0zRQXLPOP8c12RoCjbcfYC50lE6Hk7SdbQSR0zZ1+0HzKot4IXhjav0z65imHBCTOdRqFMySO
-	BQeZzQKd6R5/G+Bp3EP8ybqF/uacr9BI5EDmjecX8J1v1u+/A+iTdMXT9pQlD7SraAFjZpm7z7f
-	8a4XkJ3krJLOrNXlrkIXRkWmc9Jy4rroIKGF39Kxc1fUdu0y4K8VVfnmodTL7wqAYG9MCzyORJb
-	/6iA6wT0bPjamypXqpM/PIMDCwq8TbH24XvAR6S5e8enrhJuJCOdxOOl2dxLbAF6UeanVLAM2Wx
-	7GL266m4I+S9QtPnYbTEJwxbV4Qy0/M534wOeyMjXnHMFJuAmiMUkVtzap9NuC17uJfDWqeEMMV
-	ntQRkq2jBUPKgJYvVXF6H3mviJq9jaC73Go9qy3BZQn5JmFuYv1SgGyO3tZc99yEY0ZKSzmvy1h
-	EiWO/x+4epnptXjbrkFTocCHYhC25kHt1BR7gV4NK3ruI+q+l40nR33SJsJHdWj6JReTAWUTmGf
-	lH2YbEAuy9zG+E30rbrTAGic3I9xTa6+RbxhAKsjsxIPwkDAz3DFux9XKjqXJfA7ekfdV
-X-Received: by 2002:a05:693c:60c6:b0:387:30df:333 with SMTP id 5a478bee46e88-387521697bdmr14684551eec.11.1796738809893;
-        Tue, 08 Dec 2026 06:06:49 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm54974293eec.5.2026.12.08.06.06.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:06:49 -0800 (PST)
-Message-ID: <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
-Date: Tue, 8 Dec 2026 07:06:48 -0700
+	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=IJmmLVrj
+Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
+	s=moruga; t=1796738808;
+	bh=7WU9jW42vZPzzWTQ6KyTzTyTlpmFphYFSJifhYmcoKI=;
+	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:X-Sender:
+	 Content-Transfer-Encoding:Content-Type;
+	b=IJmmLVrjrVcz7hOxcZg8oURfPqBJJwSX+1j9aLcxTCmj+BBkLXVzFFyckle3yMiTG
+	 BYIsexbIaXQd3xongWq1DacbZwmhS32dcq8uFMjv1KvVDNUUxnXwj5CnCvIxm8fKlD
+	 JagqpTRhZjPAbhW1KaDdUy6Ru2qUA8r5II9ljAHs=
+Received: from webmail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
+	(authenticated)
+	by mail.citrus-it.net with ESMTPSA id 6B8E6lcn009015
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 8 Dec 2026 14:06:47 GMT
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,70 +58,153 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-To: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>,
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- Donald Hunter <donald.hunter@gmail.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
- <179666322281.13885.3137418719651229732.b4-ty@b4>
- <axgM71ja7qe_czQG@linbit.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <axgM71ja7qe_czQG@linbit.com>
-Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 14:06:47 +0000
+From: da@citrus-it.co.uk
+To: da@citrus-it.co.uk, steffen.klassert@secunet.com,
+        herbert@gondor.apana.org.au
+Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+        netdev@vger.kernel.org, ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: iptfs: don't take the sequence number's upper
+ half from skb->cb
+Message-ID: <58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk>
+X-Sender: da@citrus-it.co.uk
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Citrus-Version: 6.0.708f41c
+X-Citrus-ID: 106B8E6lcn009015
+X-Citrus-Virus-Scanned: Clean
+X-Citrus-Spam-Score: -4.1
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.78
+X-Citrus-Spam: False
+X-Citrus-Trust: Trusted
 
-On 12/8/26 7:02 AM, Christoph B?hmwalder wrote:
-> On Mon, Dec 07, 2026 at 10:07:02AM -0700, Jens Axboe wrote:
->>
->> On Mon, 07 Dec 2026 00:39:20 +0100, Christoph B?hmwalder wrote:
->>> As discussed in [0], this is the DRBD 9 rework series, for
->>> for-7.x/drbd and linux-next, and later the block tree.
->>>
->>> The in-tree driver is DRBD 8.4. Development has continued out of tree
->>> as DRBD 9 [1] for more than ten years, and the two have diverged a long
->>> way. This series brings the in-tree driver up to DRBD 9: multi-peer
->>> replication, a transport abstraction with a TCP transport, the new
->>> state machine and meta-data format, and an optional DRBD 8.4
->>> compatibility layer. The patches are grouped by topic. Some of them are
->>> large, because they replace most of a file.
->>>
->>> [...]
->>
->> Applied, thanks!
->>
-> 
-> Thanks Jens!
-> 
-> Just to make sure we're on the same page on how to proceed: can I
-> infer from the naming scheme (for-7.5/drbd) that you plan to include
-> this in the 7.5 merge window? Originally, I think the plan was to only
-> let these patches sit in -next for a while so they could get some
-> exposure, but I'm obviously also fine with it landing in 7.5 ;)
+__esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
+reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
+->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
+longer holds what xfrm_input() stored there: in skb->cb it overlaps
+XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
+->protocol to the ESP next header just before calling the mode input.
 
-You can't infer anything from where that goes, I just wanted it to get
-some exposure in linux-next. No current plans on including it, I'm going
-to let bug reports and you guys drive when it should land.
+Without ESN, every sequence number therefore has 0x90 (IPPROTO_AGGFRAG)
+in its upper half. That is harmless while it stays constant, but a
+packet that decrypts to a different next header moves the window: a
+lower value makes that packet look old, a higher one makes every
+following packet look old, and the SA silently drops everything until
+it is replaced. With ESN, the low byte of the upper half is replaced
+in the same way.
 
-> Second question that ties into the first point: do you want fixes as
-> follow-up patches with Fixes: tags for the above, or should I continue
-> to send respins (v6+) if any findings show up?
+Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
+does before it stores it (it returns 0 without ESN).
 
-Either way is fine, I'd probably prefer follow-up patches for issues in
-the committed series, and then when you do v6 at some point we can
-replace the series wholesale with you having folded in the fixes.
+Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
+mainline, with an equivalent change and a counter of packets whose
+cb value was not the expected one: over 190 million packets, the only
+ones were packets with a corrupted ESP trailer (from a separate sender
+bug), each of which cost that packet only. Before the change, one such
+packet with next header 146 made an SA drop all traffic until it was
+replaced. Only non-ESN SAs were tested. The mainline version builds
+without warnings (W=1) but has not been run.
 
+The cause was found and this patch written with an AI assistant
+(Claude, by Anthropic), working from our bpftrace probes and the
+source; the testing is ours.
 
+Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner
+packets")
+Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
+---
+ net/xfrm/xfrm_iptfs.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a182..494ac0aabea 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
+ }
+ #endif /*TRACEPOINTS_ENABLED*/
+ 
+-static u64 __esp_seq(struct sk_buff *skb)
++/* The 64-bit ESP sequence number of an input skb. The upper half is
+not
++ * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared
+with
++ * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has
+stored the
++ * ESP next header in ->protocol before calling the mode's input.
+Recompute
++ * it from the replay state instead (0 without ESN).
++ */
++static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
+ {
+-	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
++	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
+ 
+-	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
++	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
+ }
+ 
+ /* ======================= */
+@@ -978,7 +984,7 @@ static bool __input_process_payload(struct
+xfrm_state *x, u32 data,
+ 	first_skb = NULL;
+ 	defer = NULL;
+ 
+-	seq = __esp_seq(skb);
++	seq = __esp_seq(x, skb);
+ 
+ 	/* Save the old mac header if set */
+ 	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
+@@ -1246,7 +1252,7 @@ static void iptfs_input_ordered(struct xfrm_state
+*x, struct sk_buff *skb)
+ 	xtfs = x->mode_data;
+ 	net = xs_net(x);
+ 
+-	seq = __esp_seq(skb);
++	seq = __esp_seq(x, skb);
+ 
+ 	/* Large enough to hold both types of header */
+ 	ipth = (struct ip_iptfs_hdr *)&iptcch;
+@@ -1441,7 +1447,7 @@ static void __reorder_future_fits(struct
+xfrm_iptfs_data *xtfs,
+ 				  struct sk_buff *inskb,
+ 				  struct list_head *freelist)
+ {
+-	const u64 inseq = __esp_seq(inskb);
++	const u64 inseq = __esp_seq(xtfs->x, inskb);
+ 	const u64 wantseq = xtfs->w_wantseq;
+ 	const u64 distance = inseq - wantseq;
+ 	const u32 savedlen = xtfs->w_savedlen;
+@@ -1492,7 +1498,7 @@ static void __reorder_future_shifts(struct
+xfrm_iptfs_data *xtfs,
+ 				    struct list_head *list)
+ {
+ 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
+-	const u64 inseq = __esp_seq(inskb);
++	const u64 inseq = __esp_seq(xtfs->x, inskb);
+ 	u32 savedlen = xtfs->w_savedlen;
+ 	u64 wantseq = xtfs->w_wantseq;
+ 	struct skb_wseq *wnext;
+@@ -1638,7 +1644,7 @@ static void iptfs_input_reorder(struct
+xfrm_iptfs_data *xtfs,
+ 				struct list_head *freelist)
+ {
+ 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
+-	u64 inseq = __esp_seq(inskb);
++	u64 inseq = __esp_seq(xtfs->x, inskb);
+ 	u64 wantseq;
+ 
+ 	assert_spin_locked(&xtfs->drop_lock);
 -- 
-Jens Axboe
+2.43.0
+
+Regards,
+
+Duncan Austin
+da@citrus-it.co.uk
+-- 
+Citrus IT Limited | +44 (0)333 0124 007 | enquiries@citrus-it.co.uk
+Rock House Farm | Green Moor | Wortley | Sheffield | S35 7DQ
+Registered in England and Wales | Company number 4899123
+
