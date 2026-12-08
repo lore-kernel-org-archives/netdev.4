@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741488;
-	b=blkl6H3u4G5M4AX1NssDzNKzhBr8+7/peqCke1O1rSlgE4/XXvhtn+wDcA5JphEReeDK
-	 p3nE/BKrytTBf/e4Zo9w6M7DHwAAJGMNehi+kXB+UjZ9nGXmoOqFEEOjsQxvL79J/UWAE
-	 GBjFsOXFABRivNUXJy/YX+dLZXND3cQDtQuk7B1cpgUSyaM6kYrgW1pXqdNfpxQqMChNg
-	 xDgzNWVGL0mXEfIbR3KJx8nfmpT8uDyFXkQpKbQVKlXnPFIhIi/OC0jmvduQq0q8mnqZ6
-	 RtXb9e0BClC2R0wToUUSJhRb8NoJeBRk6WKNVNyXZIqGBwol1l2nNtnfvKajf9/Mq0A==
+	t=1796741540;
+	b=dARKVIDsskhvjhs4LhKXugaU1rSH0i+ig43sa2YFwAQJWu8q/CKXXWBhCCpIw8vD+UwC
+	 z8eCXqJ6qakl9QPLMPya/Ix5yjOhPjuYgSiZKlToEbi20dm3UsbR9zRmBS+ffCM3QXpSg
+	 uPosRW5xTg4r0EGQ5aNURmXEHxwCI7+DL9Rrnu+4Jv2OZ4gBUowIabgoUOyi+TwXcakr0
+	 imYP63ksuXTpVlubntTlCZAhr1iJ8bh/s0d9IF7qG61n0xwa4GuFvc7pxBUfw95LygE6E
+	 505zZWmaSHgAD7HlP42K2t7H6JlqI9QNOEmGYHkl76cND1Srzv4hToYQMiUUlOd2iUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=co9CjWR4DJ8Nf/LL1CXgV0zsOu1U6L5OaQg1of3jDEA=;
-	b=1xi5ay4AFbsKUGF8X9RbouEOXUv7vyWiVK69QR8R8315FZsI5Ui8Dydjnp6+VPPQ9afx
-	 wGuclVfg4eVrlCf43x/oChvmFBWPcjJyuudSNiaXU7Y7L0nhdJ4rYghACZfnrOHw78zre
-	 dCPm6U+WCKUHW0nrMJqwWreeaPamjvMPnpdFeTJwG/Og9I9fRI3pBi59GW5tR/NLkqnzL
-	 JKjR1sb5LhYRsiUyIXJuS+92qHPEe1H9W4HG2Cy+6o0bD+CogNCMH4pxJVfRadD9RE6Nt
-	 gO+IoBF2lc4xkgtRyb7vTfgYKT1RIrDCKtn3+N57ypc3wVONmiCltOczYXhYG7JBeiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741540;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bT+uYgaNgi5WXUO4Ouu2F5+YxrOsaf0csVuXoCV8JZA=;
+	b=oDN3eb2FwKblmV6eVifw3Me1XFPQZob3RgainMAzPa8UAMEsxSdX8LMT5BKlrzKzN0Lq
+	 6Zv6SSI513EwGL0whXBxWH/OF3VQHnj10zuhzsp1ae5ItbWY2d03CKYtrUou4HjdrqFGJ
+	 M18qFPTeHiJToSYrPU07DzwBJ2cyaZdHRUXhyafzMNHEaZEyiJQqYLosxFwpnrBOmFaw3
+	 EdqE8Zvbw3efaKbVHWq76wE//qWrxCZR2qgHrbfkCigqNsu9EMmcAUXbyl1ScygwwSqcQ
+	 UB+iQRccEvyHvAmtqfj+L0xZHgNheG8MNwYUonloEP/0o3ApdYozB8NoOb69/Mgr0Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjNmXxrI;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVfGnYyQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBDA606A330
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACBDA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3554606A31D;
+	Tue,  8 Dec 2026 14:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjNmXxrI
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38747f42472so7211683eec.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:51:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796741487; x=1797346287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=co9CjWR4DJ8Nf/LL1CXgV0zsOu1U6L5OaQg1of3jDEA=;
-        b=CjNmXxrICUlZtEwJFXJ1b6CweK4M/+UQc7XDwi4YHQ1c8l0pKQfybMTNTK1/klAmdY
-         SOG/rYDwMuZHZOm+vjr4dqC7RSgOhumgSYMWMQjMH7UgCH3gwlANQ/F0Kkgh2x4zJigJ
-         Do9CMaoKsRKNvhUvpNHjE0ZhsLdWpvelbz//adXoNx/DEoL6qgaFXUcny8XwQIekHXwG
-         mKN1PaUhP+YPRDAmKGuZ+0ZQtruzYlgNIFnlQzuS4BrqCYAH9EXZ0kD2OwYWH1KYHI0d
-         Gu7G3XGl3NmWkZUWI9qxwpYVWx/WNoNPdg0QzbcCA1a1iJ4AJWarcGay7H7gQUoH95RB
-         4j4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796741487; x=1797346287;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=co9CjWR4DJ8Nf/LL1CXgV0zsOu1U6L5OaQg1of3jDEA=;
-        b=HWIVoWTw5TpBV8k36n2f/2llGRiA526dKNBDXuuPLYVJibhbWo88SKw/xdynBPaNsI
-         hFHuGPPROvv4T2Bo4z35Cr0YztBW0Hx6aquMZw0uQb2n6YEzcrPlf56CGF9vL5jzV9W+
-         DLZUxRigTK6K8Uk8bgn0i6M2S63fQrKyyUdXVvysE5+LQC6mz3wdXbFisplG6+ITI2yX
-         09nOo0P+R3IzXOoehgxodoFDUsXCrB4hk9E/QcFppBtrpdf2tG2qkUGy1m5QsiMvKxys
-         yUmY+xDz0GsOljjV3H6kPld9B7T3BQzwkXFh+cqmvaiRHys2Mr8zbiu5RsMHEJIocLr5
-         JT3w==
-X-Forwarded-Encrypted: i=1; AL+hErHF8v1s48vMubCIZjpRQWHcmyfca+DSAWb6ckJpILfTS/cc8KBIykK5pQiygGoGcHXPV/TuW3k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnUXNKSqj6zSrNnzIFR2rsOONMptYD8UotlsoG+NWcXjBDA2/X
-	r9BYUaDaWJSScrIWt79M6GjLGLxrDIYUrlImvPJ0ZYr0+jUwwJX2KPZz
-X-Gm-Gg: AZFdTZdACpkYXuKK2PF378bgl1lDt5dHYx7et3hMtUJ9uAcOyfq3GCSF6wYQPLhKIjf
-	jyKen1CEIwRdVCiEBP2YMdR7NAupKK9mYNIKDg30fOBjnaPYXUi0CM4qwbstXDhZ/Jbe2Bbf1IT
-	LB3pd5kVzlM1yehXsiycLIm5fIwa9T7EVYn5aDJXA5LGZ7GemEPgHaEhceQh8KyN7Q1nhohpd7v
-	/GXdxRMbfZyby1dXNHiFF0YjPlQyaag1DazJuHvpZRPHiEiE4bJL5W0XBFlunvj36oJfXM4Q97u
-	0bFg3TF3qEorXjgI9APe/OLJjvKoxUYUs9KlRWgW/NoJqG/IIvkYS7OvdYKhbJGdfHHyzwv/q5/
-	Jdoj7OnO40liZlCl6cYV4te8huTadwyH0UxOceVKosBEnBSOkZ+/uXLg2zn5HZsB7y6EC8dcfky
-	8k77L8Qxt1Wz41GgBAOxnRccPuYncVdqlWAlkG7J6F/u7+KlWyr7EhuC2FenMBmXoMZNAFpduqE
-	Pcxq8pRgPIlMo8SOGxHV+i8x2IFi0S+srGEtLHCkZiCFN1RdhMOlyz6kixxr3f/Hpln22z/3l+8
-	W+gdajmXop6BhjJu7zsQ5pAnETQX0wbFUQtixEhpoUzX
-X-Received: by 2002:a05:7300:3119:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-3875213a1f7mr15177959eec.13.1796741486364;
-        Tue, 08 Dec 2026 06:51:26 -0800 (PST)
-Received: from localhost.localdomain ([2406:7400:51:4c16:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm54271321eec.26.2026.12.08.06.51.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:51:25 -0800 (PST)
-From: Amaan Cheval <amaan.cheval@gmail.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: Amaan Cheval <amaan.cheval@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Yongjian Wang <echoowall@gmail.com>,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] ipv6: ignore IPv4 routes cached in IPv6 sockets
-Date: Tue,  8 Dec 2026 20:21:09 +0530
-Message-ID: <20261208145111.882831-1-amaan.cheval@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261206170540.85663-1-juanagusnicco@gmail.com>
-References: <20261206170540.85663-1-juanagusnicco@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVfGnYyQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92FAE1F00A04;
+	Tue,  8 Dec 2026 14:52:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741540;
+	bh=bT+uYgaNgi5WXUO4Ouu2F5+YxrOsaf0csVuXoCV8JZA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iVfGnYyQ+CzFsPWHBYOl3IlgOy6ZkiuNPSFHSqjjd8TZwdEaPebWZm2KrQUQIPbvw
+	 pJJB0dUrb+fI71Exw86pFgQ/g2EeYScxe6Ac52lOeU9BjOup4OIXFLmu4jIRmKZWpY
+	 89xQR1TX7K/zssQJCtt2UN9S5Gd+M5c9gUVrS+S82VdpDkFvRpM1fOt3DZcw811SH8
+	 Fn2aZ8QU3Q4Hmd+4cOBT+W4KrjU0zv1E/6TzKSuqSwryq7VtlmxZfNuPIFQ2LUfEYu
+	 meKr2wJIxceAerWsEyv+AzbcUZnreU1Jadzqb+ep+pO1fWaKYrOnSSREfXgabvi1xy
+	 Bhaosxyf/3XsA==
+From: Simon Horman <horms@kernel.org>
+To: kaloz@kernel.org
+Cc: Simon Horman <horms@kernel.org>,
+	tsbogend@alpha.franken.de,
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-mips@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/2] net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
+Date: Tue,  8 Dec 2026 14:52:06 +0000
+Message-ID: <20261208145207.540119-1-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128155146.2836-2-kaloz@kernel.org>
+References: <20261128155146.2836-2-kaloz@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,47 +66,174 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Juan,
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128155146.2836-3-kaloz@kernel.org?part=1
+---
+net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
 
-On Sun, 6 Dec 2026 12:05:40 -0500, Juan Agustin Niccolini wrote:
-> [...]
-> The IPv4 ICMP handlers can cache an IPv4 route in an IPv6 socket. An
-> ICMPv4 Fragmentation Needed makes the kernel look up the socket that
-> sent the quoted packet by its IPv4 address fields, without checking its
-> family, and tcp_v4_mtu_reduced() caches an rtable in it. [...]
+With this patch, ioc3_map() returns Bridge 32-bit direct window DMA
+addresses unchanged. Attributes are only OR-ed into 64-bit direct
+addresses that carry a target widget. The ERBAR_VAL macro is replaced
+by ioc3_erbar(), which writes 0 to ERBAR when the RX ring is reached
+through the window.
 
-For the UDP case the IPv4 route gets into the socket in
-ipv4_sk_update_pmtu(), which replaces the cached IPv6 route because
-it fails ->check() with cookie 0. With this patch the IPv4 route is
-dropped again on the next transmit, but until then IPV6_MTU on the
-socket reads the IPv4 value (65536 -> 1000 in my test). I have a
-small patch that makes ipv4_sk_update_pmtu() leave a non-IPv4 cached
-route alone, and can send it as a follow-up if that is useful.
+> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
+> index ee284a4f75ff2..8ea6a54d6da3b 100644
+> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
+> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
+> @@ -152,19 +152,37 @@ static inline int ioc3_alloc_skb(struct ioc3_private *ip, struct sk_buff **skb,
+>  }
+>  
+>  #ifdef CONFIG_PCI_XTALK_BRIDGE
+> +/* A Bridge 64-bit direct-mapped DMA address carries the target widget in
+> + * bits 63:60 and the DMA attributes below it.  An address in the 32-bit
+> + * direct window carries neither, so attributes OR-ed onto one form a
+> + * 64-bit address aimed at widget 0.
+> + */
+>  static inline unsigned long ioc3_map(dma_addr_t addr, unsigned long attr)
+>  {
+> +	if (!(addr & PCI64_ATTR_TARG_MASK))
+> +		return addr;
+> +
+>  	return (addr & ~PCI64_ATTR_BAR) | attr;
+>  }
 
-> [...]
-> The third way is an L2TP tunnel socket over UDP/IPv6 that is not bound
-> to a specific address, which is found by port alone.
-> [...] The third one was confirmed too, no brute
-> force required.
+[Severity: Low]
+This isn't a bug introduced by this patch, but the TX completion path
+seems to unmap with a handle that dma_map_single() never returned.
 
-I had found the L2TP case independently (code review with an AI
-assistant, then a reproducer) and was preparing a report when I saw
-this patch.
+ioc3_start_xmit() stores the modified address in the descriptor:
 
-I ran my reproducers on net 06fe740f7becf with this patch, in QEMU:
-an L2TP tunnel over a wildcard-bound UDPv6 socket, with the ICMPv4
-"fragmentation needed" sent locally and from a separate network
-namespace that shares only an IPv4 link with the victim, also with
-the socket passed via L2TP_ATTR_FD. Without the patch each gives the
-KASAN slab-out-of-bounds read in ip6_xmit(). With it there is no
-report and the transmit after the ICMP succeeds; in the namespace
-cases the peer receives all 40 frames, also in 5 of 5 runs each
-without sanitizers.
+    desc->p1     = cpu_to_be64(ioc3_map(d, PCI64_ATTR_PREF));
 
-> [...]
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+On IP27/IP30 the handle from dma_map_single() includes PCI64_ATTR_BAR.
+ioc3_map() clears that bit and sets PCI64_ATTR_PREF instead.
+ioc3_tx_unmap() then passes the modified value back:
 
-Tested-by: Amaan Cheval <amaan.cheval@gmail.com> # L2TP over UDPv6
+    dma_unmap_single(ip->dma_dev, be64_to_cpu(desc->p1),
+                     len, DMA_TO_DEVICE);
+
+The physical unmap still works, but only because dma_to_phys() in
+arch/mips/pci/pci-xtalk-bridge.c masks off bits 63:56:
+
+    return dma_addr & ~(0xffUL << 56);
+
+With CONFIG_DMA_API_DEBUG enabled, won't every TX unmap be reported as
+freeing unmapped memory, and the debug entry for the real mapping be
+leaked? Would it make sense to keep the original dma_addr_t for the
+unmap?
+
+>  
+> -#define ERBAR_VAL	(ERBAR_BARRIER_BIT << ERBAR_RXBARR_SHIFT)
+> +/* The RX barrier's upper address bits follow the same form. */
+> +static inline u32 ioc3_erbar(dma_addr_t addr)
+> +{
+> +	if (!(addr & PCI64_ATTR_TARG_MASK))
+> +		return 0;
+> +
+> +	return ERBAR_BARRIER_BIT << ERBAR_RXBARR_SHIFT;
+> +}
+
+[Severity: Medium]
+For a 32-bit direct window address, does this leave the RX path with no
+source of the Bridge barrier attribute at all?
+
+ioc3_map() now returns window addresses unchanged. This has two
+effects:
+
+- The RX buffer pointers set in ioc3_rx() and ioc3_alloc_rx_bufs() no
+  longer carry PCI64_ATTR_BAR.
+- The ring bases set in ioc3_init() no longer carry PCI64_ATTR_PREC.
+
+    rxr[n_entry] = cpu_to_be64(ioc3_map(d, PCI64_ATTR_BAR));
+    ...
+    ring = ioc3_map(ip->rxr_dma, PCI64_ATTR_PREC);
+
+ioc3_erbar() also returns 0 here, so the last RX store (w0 with
+ERXBUF_V) has no barrier either.
+
+The commit message says window DMA then takes its attributes only from
+the slot's Device(x) register. In arch/mips/pci/pci-xtalk-bridge.c,
+bridge_probe() only sets BRIDGE_DEV_SWAP_DIR in b_device[slot]:
+
+    for (slot = 0; slot < 8; slot++) {
+        bridge_set(bc, b_device[slot].reg, BRIDGE_DEV_SWAP_DIR);
+
+The IOC3 fixup bridge_disable_swapping() only clears it:
+
+    bridge_clr(bc, b_device[slot].reg, BRIDGE_DEV_SWAP_DIR);
+
+Nothing sets BRIDGE_DEV_BARRIER or BRIDGE_DEV_PRECISE.
+
+ioc3_rx() trusts ERXBUF_V and reads the frame right away:
+
+    w0 = be32_to_cpu(rxb->w0);
+
+    while (w0 & ERXBUF_V) {
+        err = be32_to_cpu(rxb->err);
+
+On a platform that hands out window addresses (IP35, per the commit
+message), could the valid word become visible before the payload? If
+so, a frame with stale buffer contents would be passed up the stack.
+
+This can't happen in-tree today, because IP27/IP30 always set the
+target bits. Should this patch or the IP35 support set BRIDGE_DEV_BARRIER
+and BRIDGE_DEV_PRECISE in Device(x) for the IOC3 slot before window
+addresses are used?
+
+[ ... ]
+
+> @@ -727,7 +745,7 @@ static void ioc3_init(struct net_device *dev)
+>  	readl(&regs->emcr);
+>  
+>  	/* Misc registers  */
+> -	writel(ERBAR_VAL, &regs->erbar);
+> +	writel(ioc3_erbar(ip->rxr_dma), &regs->erbar);
+
+[Severity: High]
+This is a pre-existing issue, but since this patch touches ioc3_init():
+can the timer_delete_sync() at the top of ioc3_init() deadlock?
+
+    timer_delete_sync(&ip->ioc3_timer);	/* Kill if running	*/
+
+Two paths call ioc3_init() with ioc3_lock held:
+
+    ioc3_interrupt()                      (hardirq)
+      ioc3_error()
+        spin_lock(&ip->ioc3_lock);
+        ioc3_init()
+          timer_delete_sync(&ip->ioc3_timer);
+
+    ioc3_timeout()                        (dev_watchdog timer)
+      spin_lock_irq(&ip->ioc3_lock);
+      ioc3_init()
+        timer_delete_sync(&ip->ioc3_timer);
+
+The timer callback takes the same lock:
+
+    ioc3_timer()
+      mii_check_media()
+      ioc3_setup_duplex()
+        spin_lock_irq(&ip->ioc3_lock);
+
+Suppose ioc3_timer() is running on another CPU and is about to take
+ioc3_lock. The CPU in ioc3_init() holds the lock and waits for the
+callback to finish, while the callback spins on that same lock.
+
+Now suppose the IOC3 interrupt arrives on the same CPU while
+ioc3_timer() is in mii_check_media() with interrupts enabled.
+ioc3_error() takes the lock, and timer_delete_sync() then spins in
+hardirq waiting for a callback that can never resume.
+
+The timer is also set up without TIMER_IRQSAFE:
+
+    timer_setup(&ip->ioc3_timer, ioc3_timer, 0);
+
+Wouldn't the hardirq path also hit the WARN_ON(in_hardirq() &&
+!(timer->flags & TIMER_IRQSAFE)) in __timer_delete_sync()?
+
+A packet flood can trigger the RX overflow and RX buffer overflow error
+interrupts, and the timer rearms every 1.2s.
