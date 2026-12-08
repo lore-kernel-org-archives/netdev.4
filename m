@@ -1,99 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737443;
-	b=QfRlyknonqeJUvu/Hp4+C26n4ppyMTaE86Wy7u+iCZx1Ji4qX211hAvS+liqj5aenPgF
-	 64tR6BYn4WPfOcVyBnkRpE/3lpgdVMqlz8SFrkuA8ldtmK4OR/qQO3vqBZMDZvYM5VF3g
-	 IySBchop8C+fYV+vICUjzELWCwcmJZ8krIHjr2c1dT7PmT8F+7Fz3l1MKZtttKqeXi7GJ
-	 uQ92JGFt1L3KpWXZcdYmRwYMPJvAK9RTby2R4785LRcU6nTakF0573Ga0tkkkGP8CgNqV
-	 5Ne6OInFMPnXusf2siAkDeoPPloZL47mx/+OIunYxhhOU3Lz7bLyjltmqKgh9eOsiLA==
+	t=1796737775;
+	b=vTwiKNizN4ydBUCcJ5Y20z0U62UPFO5nyVCJ3LQlLNXVapm4RlNS85UuU4WaGWGaJm3Q
+	 6XEsRqB6FhdN69JRBu2A/XzWQm85G6pjwbVnB5TP00zdiCvlnU8951BzWrW11M32o+sYk
+	 yibQzlUnd7yN6AYTXgOts4YYRTDqyoWjxfvoc4KFa1Q24ZRIPsN6s1TrAUX0NlmU4S6hS
+	 lI1t+Y5Ph+72ikR1RAgug4euZKu/swvfbWNmO97UTX6mi1+bA5FE4vePbOUFRhTBLDiST
+	 9xd76PSkap12Bh5GaJcbkZVWd9V9SrrckU6ohCagoQFoldhd1IciyJWJUKRVx71nS0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LP3jGC9lWPgmLz/GiIQn12yqqKjt1sXl/i07lnjg330=;
-	b=3jctJPt2oM9iBikuAaQnokaS8i8e2spz4ujgFv7FmXb0wY6X0rlAS8lxWXRGTlIKADF0
-	 2slPB48l+tLapiW/EOoIZXKJ3m6nkAAGGb4Mhf4sH2l+3PcdqdzI2kdQNkgcVj66g3ouy
-	 IM+a1lG5r4AnXjtF5HQaezuVKK2NheaiS45b8FgZe+PxIZJSTb0PvNqpFPQVvw6GWI+l9
-	 JbeDJOE1SMM4X1BbjyIsEfKV+fat8A85ony7yzFbhhGl3bdJYEH4ycuPGMVsNBRnFoIO7
-	 j1vHuoPVYXVk+yfjIVMDoL076SpQXiet9u0UDgGkypKq2w528FvcNpKrT6NiKRbhP5g==
+	bh=ATvdhOe75J1Z59hc0shW5J7FcUAwr11WOQHMNTo55Gc=;
+	b=k5eHfvmJOKiiEM3jxcO4eugej5ZPwxkzdjWGmWYjvywnsw7AC2dRPoRxh06y9NRYc2IP
+	 d4mhl0QBAL9AtSsOsWZ00L2BfRX+Jn0RCVSPTRCDUmMxjzOAk9UUIclFUsLTi7W/9pDgY
+	 paIww/aRAKikp8YpT/F5C77Oh9f5PUBjUn8Q5oZPdyYK6P8GERP6i1+h/2u4p13K2YJH+
+	 rHxko7CMeeO5liGr9wCT9iPD+9FmY8nhDU1+N6bRGjbGsMZfx4Aoxi1mgT9h/1WcqHStg
+	 FFuP2NBfWFQKlxW1N/4vHrgWkQjmAL4bK5TWcIPapWtJbCW6Jupnf9kP80FDB/B/yfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=UM6xkqVZ;
-	arc=none smtp.remote-ip=209.85.221.97
-Received: from mail-wr1-f97.google.com (mail-wr1-f97.google.com [209.85.221.97])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YqSp/wtt";
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2C1606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:44:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2C1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64054606A334
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64054606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=UM6xkqVZ
-Received: by mail-wr1-f97.google.com with SMTP id ffacd0b85a97d-4a3ac4ac65bso510515f8f.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 05:44:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YqSp/wtt
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso43513705e9.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 05:49:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796737442; x=1797342242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LP3jGC9lWPgmLz/GiIQn12yqqKjt1sXl/i07lnjg330=;
-        b=UM6xkqVZIdZJ3eSxJUqlTEqnsjHZU1L+ILgtkjIONRY3wSZfXp1iaQh8VgnAupNKaJ
-         GdilHM7qlNkrKEgfOycgejsMtKSzPL0lrcpyI4L2lqseSuqcFLMRO3yn77stNSktQpFY
-         abbgeusttdsw/KMqGNp0NakXnKOouzF0Nk02ARCdoscqa6EPkxLuG8kv94+kR0BuNMVd
-         I6XgZ7MEQk2rJQkVUlhUIFeCn8b0f5PeGWUNTM/MC3XxSknGz4bNvV4jT31kIvY4Objj
-         ybq6hzN1uBvvEHvdjaMzrsW6fvbizWLSypshRBZpMav1L/3p/6dfJmftUMwrTpdUJBlJ
-         SF2Q==
+        d=gmail.com; s=20260707; t=1796737772; x=1797342572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ATvdhOe75J1Z59hc0shW5J7FcUAwr11WOQHMNTo55Gc=;
+        b=YqSp/wttZtwZ8L12k/3tsmGAsfUwCDbZWqUuCnfn9U/A/i4uKRvdcyUbq6Owz0J7y1
+         LvTcPaiWk6xPSaLyypfiPHF8iUNTRanhDKWN9fjCs1ASRnkqqXa/WlC7vpELFixrRB+L
+         ZVEs6yxRU+tnXmOFS+Y1KWzLOmjFwnbq8kklRebUjlkan/nkY/nhuWQHbdQ2gmGbK/4U
+         nDGVq2QKmkWD9Aarwhn1vIcbiVLdNnkxJwupyPkrOadRrxPDf4rP4MB3dpPFYu296q8y
+         rP4v4ng/d2Kcuemb7WQvE0Vt05QFTyuZl9JijOkatmz5YQILNMpOVat4AlHagwDjW4Tp
+         DNOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737442; x=1797342242;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LP3jGC9lWPgmLz/GiIQn12yqqKjt1sXl/i07lnjg330=;
-        b=JMA4ErbR4qZ+Inr/9OygQbRrurX9ce8aEan6F2JqA9AaclKXojXkKX683dmtsKOIzL
-         ccSbAEqX/zFkKnC65ZktUXJLt0b070WHvAG7F7vzrPmJfo7OnOBRxRcFB6wU32h82MGY
-         K+x62Y+7QKXC7casZ6xDwGw/nVZ5LzLp5MFnoOH2/sIkFDxfSi/eu4DoGTK6h3O3llvS
-         Lir2C5nWaL0yC2CXPKtgK7DnUW+bT5OpAp7AVhvzR0998hhzRSpP8I9xA1f0igEmm3wg
-         g4/T+4DzpalA+wCFIzcJldPdir4klizDRgz6iFP6AP/8CW3IX2ecM768fxd0J4fzLAHr
-         /lIA==
-X-Gm-Message-State: APuU4Z9ZjdPwAgHZl/nxj5BXLuxao+U9aDshEg98dcFPe+Hx3fRktAPQ
-	UR+OEQiW0olKgilk2ZLormLMmu6xPAXjuW3RwmKhhQPBWhtsQnUsQ4ns2vN0CfS17EAdQIuNGfa
-	YVRHur2y/Q362G4oMbJ1RPN1tV2zJdRbaHToC
-X-Gm-Gg: AZFdTZeLc+B57aa7aeg7RkLf/+L65ChulApeBaYcomQJRm3QxNtYdf/wcilx9KVxVJm
-	zI4tntCKql76TYLj4swRWLqG/heR0Ezq4h/0bhDSb0sCn1Yf2SntYWS2bw+ScsFZ+20ZPqhBP1e
-	RInFVrFvDMOb1YLtGFTuzqbx5XzQsg0fU/FpEHYEWNFKjm/Vbw3/y8ENDAZ1QS/EPkrM8uMtmwe
-	wNT7R6Z39UVUgvy8Dwg/3TAOGyln5bvJd9vexP2THFqa+6xYZyR2Bc+EAxsSLsyKvUhRFWit7rY
-	jt+BFlFUcpn5l58Su49QCFSriFzQ5dVeduYWN+UDepTZTEjT0VQuZKdJoqzjbTXlKfpeTKa/bVk
-	6RMLYuJQ7g9MGatThnizaQf0bww==
-X-Received: by 2002:a05:600c:e547:10b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bc0a43112amr20772255e9.1.1796737441546;
-        Tue, 08 Dec 2026 05:44:01 -0800 (PST)
-Received: from smtpservice.6wind.com ([185.13.181.2])
-        by smtp-relay.gmail.com with UTF8SMTP id 5b1f17b1804b1-4bc06bf334fsm8383445e9.10.2026.12.08.05.44.01;
-        Tue, 08 Dec 2026 05:44:01 -0800 (PST)
-X-Relaying-Domain: 6wind.com
-Received: from localhost (bretzel.dev.6wind.com [10.17.1.57])
-	by smtpservice.6wind.com (Postfix) with UTF8SMTP id 5A7DA12BAE;
-	Tue,  8 Dec 2026 14:44:01 +0100 (CET)
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-To: "David S . Miller" <davem@davemloft.net>,
+        d=1e100.net; s=20260707; t=1796737772; x=1797342572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ATvdhOe75J1Z59hc0shW5J7FcUAwr11WOQHMNTo55Gc=;
+        b=utf11L1+GOv3vhxB2xjpe2T/Uyv/+7QclV8fBySTEC80WO1lSNl+UyAQdumBkAAzac
+         qjJxxkxN/bMRTEFw5XoWnQL6AuCnAGAmhxCywmWNeV+PHJN1m241IzDJa0ZZZKnUEh3/
+         VQtjVp1bJODYQyUdJIIuK41TKUti2/FhuY9QJ6M2SS4JA7yL+CHd2GxoT/mJsgkSe06n
+         Nhf/Z0Uv6kKu5hAufFcrwQg6oO5nm9bhv6LIIGWPrD/f0FlX3oxLoefh0TX/MRaDse44
+         tdNb6RgN5VSVvRKUPfoDipfCYrXW7XxMHUHizw7GcTie6xQoWvf8pcvRDGA3+9N5RgFs
+         1NNQ==
+X-Forwarded-Encrypted: i=1; AL+hErHtXBXQmZNXEj1KCt0r7hULLV2llFW8mWttfwx3phrFsHOsrqT3TxY2KgIvX+rewC7EXgkHpuU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/78MCWepqgwEIZDXMKL4iatnp3qeGq+6xp5DvbsJShn+U/ssRM
+	QFZbj3UD/6HZ3zt+gVMUZ6O/xxXAxnkumNxASeFmseKj0TlacZNMYXWg
+X-Gm-Gg: AZFdTZfFPPQmA+6X+MWhMmdV73nO1JcOA2K9EqicFxeZm0c0W4zEHDG2COOkh1NUIAS
+	8o2QQ5rPkDseIRamj9hdmgZCkniprXk/LWDy6sYFxmup2QFctNUks/gVZqqBT33SW9PgrMRsleC
+	KmOlVLkp+9T2XR9gWnF9kVRAHR03p3XpY8kFacpVa3IgTx0hdEmIGhoXSu6cr89CYKnaU5NtV87
+	KVmWksqOi87QsDuOmxQw5eRld5O8YkgnfW6AYojMGdgvCaN4CaDQvn4+Dv5l23imm0Bas3bKz3l
+	KmQODce9hz0AWsKH1++/gpF47vThfDdfmtozYcmG7zCWcd5DAncsanRcQeFYqamYx1+ZJ+7J73C
+	T3BczXolyNnokMHgj8SkjJvcbRodG5kyap1gyCbv1zdYVaNc5sgEuzuiSgH8grAQDTr3f1jJJ37
+	/aAvRnCyZI9/4kIQxj842b1O+rykzooflNVWHWBO65OaxuJeurOBENKo8FsMhsxd6gWxQvSeQlD
+	XmDEi1PLFuMcW1WNx5kdQfC74OKqcVwQyGrPtcjsAZ8xdRQCRqWADQtx7oVdl0ro2R3ywax2AHZ
+	ZTRrjoC6GoKcetyCuQtdJS8KNtXcLhA8WPa8uPfkfvsjpVscm01zwNu0arADslizkONiWNsrX7C
+	hQx8REmAycEFjPRZOorYcsQT9eyN86wOi4RzQ+oA=
+X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr279493455e9.16.1796737772153;
+        Tue, 08 Dec 2026 05:49:32 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm65540335e9.1.2026.12.08.05.49.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:49:31 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	James Chapman <jchapman@katalix.com>,
 	Simon Horman <horms@kernel.org>,
-	Qingfang Deng <qingfang.deng@linux.dev>
-Cc: netdev@vger.kernel.org,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4] pppox: drop queued packets on channel handoff
-Date: Tue,  8 Dec 2026 14:43:25 +0100
-Message-ID: <20261208134359.4028549-1-nicolas.dichtel@6wind.com>
-X-Mailer: git-send-email 2.47.3
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH net-next v24 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Tue,  8 Dec 2026 14:48:54 +0100
+Message-ID: <20261208134922.236684-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,211 +125,395 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-added a synchronize_net() call to PPPIOCGCHAN, so that the receive paths
-that observed the old state finish queueing their packets before the queue
-is drained.
+This series introduce a most awaited feature that is correctly
+provide PCS with fwnode without having to use specific export symbol
+and additional handling of PCS in phylink.
 
-PPPIOCGCHAN is issued once per session by PPP daemons, so each session
-setup now waits for a full RCU grace period. With accel-ppp, the PPPoE
-session setup rate drops from ~1100 to ~250 sessions per second, and the
-latency of pppox_ioctl() goes from a few microseconds to 4-8 ms. L2TP is
-affected as well: the setup rate of an LNS is more than halved.
+At times there were 2 different implementation (this and the one
+from Sean) but Sean agreed that this can be picked and used in favor
+of his implementation as long as his case with race condition is
+correctly handled.
 
-The regression was triggered in CI testing by a PPPoE performance test
-(accel-ppp server in a VM using ConnectX-6 VFs, bngblaster client) on an
-unmodified kernel. It was validated by reverting 92c1bf630abf, which
-restores the v7.2 setup rate, and by measuring the latency of pppox_ioctl()
-while PPPoE sessions are being set up:
+---
+First the PCS fwnode:
 
-  bpftrace -e 'kprobe:pppox_ioctl { @s[tid] = nsecs }
-    kretprobe:pppox_ioctl /@s[tid]/ {
-      @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
+The concept is to implement a producer-consumer API similar to other
+subsystem like clock or PHY.
 
-Waiting for a grace period only for the lockless receive paths is not an
-option, as PPPoE is going to receive packets without serialization as well,
-once its __sk_receive_skb() call is removed.
+That seems to be the best solution to the problem as PCS driver needs
+to be detached from phylink and implement a simple way to provide a
+PCS while maintaining support for probe defer or driver removal.
 
-Purging the queue right away is not enough either: a receive path that
-observed the old state can still queue packets after the purge. Instead,
-defer the work to an RCU callback, so that PPPIOCGCHAN does not block: on
-the PPPOX_BOUND transition, take a reference on the socket and queue an RCU
-callback with call_rcu(). Once the receive paths that observed the old
-state are done, the callback purges the receive queue and releases the
-socket.
+To keep the implementation simple, the PCS driver devs needs some
+collaboration to correctly implement this. This is O.K. as helper
+to correctly implement this are provided hence it's really a matter
+of following a pattern to correct follow removal of a PCS driver.
 
-The queued packets are dropped rather than delivered to generic PPP, as the
-callback runs in softirq context and cannot serialize with the
-unregistration of the channel. These packets are early PPP control frames,
-which the peer retransmits. Before the faulty commit, they were not
-delivered either: they stayed in the queue until the socket was destroyed.
+A PCS provider have to implement and call fwnode_pcs_add_provider() in
+probe function and define an xlate function to define how the PCS
+should be provided based on the requested interface and phandle spec
+defined in fwnode (based on the #pcs-cells)
 
-Only PPPoE allows reconnecting a socket that was bound. A callback queued
-for the previous binding must not purge the queue of the new session, which
-is readable, and the rcu_head cannot be reused while the callback is
-pending. Thus, pppoe_connect() waits for a pending callback before
-connecting the socket again. This is rare, as it requires a reconnection
-before the callback runs. As a result, the rcu_head is free on each
-PPPOX_BOUND transition. The callback clears purge_pending with a release
-store, so that the rcu_head is seen as released before it is queued again.
-Nothing is done when PPPIOCGCHAN is issued on an already bound socket, such
-as a PPTP one, which is bound by bind(). pppox_exit() waits for the pending
-callbacks.
+fwnode_pcs_get() is provided to provide a specific PCS declared in
+fwnode at index.
 
-This fix was tested against the reproducer: the PPPoE setup rate goes from
-~250 to ~1070 sessions per second, and the L2TP (LNS) setup rate from ~270
-to ~710 sessions per second. The pppoe.sh and pppol2tp.sh selftests also
-pass.
+A simple xlate function is provided for simple single PCS
+implementation, fwnode_pcs_simple_xlate.
 
-Fixes: 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+A PCS provider on driver removal must call fwnode_pcs_del_provider()
+to delete itself as a provider.
+
+---
+Second PCS handling in phylink:
+
+We have the PCS problem for the only reason that in initial
+implementation, we permitted way too much flexibility to MAC driver
+and things started to deviate. At times we couldn't think SoC
+would start to put PCS outside the MAC hence it was OK to assume
+they would live in the same driver. With the introduction of
+10g in more consumer devices, we are observing a rapid growth
+of this pattern with multiple PCS external to MAC.
+
+To put a stop on this, the only solution is to give back to phylink
+control on PCS handling and enforce more robust supported interface
+definition from both MAC and PCS side.
+
+This series introduce handling of PCS in phylink and try to deprecate
+.mac_select_pcs.
+
+Phylink now might contain a linked list of available PCS and
+those will be used for PCS selection on phylink_major_config.
+
+MAC driver needs to define pcs_interfaces mask in phylink_config
+for every interface that needs a dedicated PCS.
+
+These PCS needs to be provided to phylink at phylink_create time
+by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
+Helpers to parse PCS from fwnode are provided
+fwnode_phylink_pcs_count() that will return the count of PCS entries
+described in the firmware node and fwnode_phylink_pcs_parse() that will
+fill a preallocated array of PCS pointer with the actual available PCS
+(ignoring the one that still needs to be probed).
+
+phylink_create() will fill the internal PCS list with the passed
+array of PCS. phylink_major_config and other user of .mac_select_pcs
+are adapted to make use of this new PCS list.
+
+The supported interface value is also moved internally to phylink
+struct. This is to handle late removal and addition of PCS.
+(the bonus effect to this is giving phylink a clear idea of what
+is actually supported by the MAC and his constraint with PCS)
+
+Phylink starts with the MAC interface modes that do not require a
+dedicated PCS. It then adds the modes listed in pcs_interfaces that
+are supported by an attached PCS.
+
+PCS removal is supported by forcing a mac_config, refresh the
+supported interfaces and run a phy_resolve().
+
+PCS late addition is supported by introducing a global notifier
+for PCS provider. If a phylink have the pcs_interfaces mask not
+zero, it's registered to this notifier.
+
+PCS provider will emit a global PCS add event to signal any
+interface that a new PCS might be available.
+
+The function will then check if the PCS is related to the MAC
+fwnode and add it accordingly.
+
+A user for this new implementation is provided as an Airoha PCS
+driver. This was also tested downstream with the IPQ95xx QCOM SoC
+and with the help of Daniel also on the various Mediatek MT7988
+SoC with both SFP cage implementation and DSA attached.
+
+Lots of tests were done with driver unbind/bind and with interface
+up/down also by adding print to make sure major_config_fail gets
+correctly triggered and reset once the PCS comes back.
+
+The dedicated commits have longer description on the implementation
+so it's suggested to also check there for additional info.
+
+It's worth to mention that OpenWrt is currently using this on
+Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
+already ported in staging tree for testing.
+
+Also realtek is using this and proved to correctly work.
+
+---
+Due to the introduction of Sashiko and the introduction of
+the notifier, a major reorg of the different scenario and capabilities
+parsing was needed. This is to make the bot happy (in theory, but
+it never is) and try to improve the state of the code by
+moving the capabilitis parsing to a centralized place trying to
+address all the scenario in one place.
+
 ---
 
-v4:
-  - wait for a pending purge in pppoe_connect() before connecting the
-    socket again, so that it does not drop the packets of the new session
-    (Sashiko)
-  - clear purge_pending with smp_store_release() (Sashiko)
-  - remove the synchronous purge from PPPIOCGCHAN, it is no longer needed
+Changes v24:
+- Rebase onto net-next
+- Share PCS selection between validation, in-band capability queries
+  and major configuration. Exclude modes that require a PCS from the
+  supported interface mask until a matching PCS is attached, while
+  allowing in-band ports to be created before their PCS is available.
+- Use the common capability update path during creation and refresh.
+  Preserve existing Base-T reporting for fixed links where possible,
+  and fall back to other validated modes with the exact speed and duplex.
+  Clear stale capabilities when validation fails.
+- Refresh SFP cage capabilities on PCS list changes. Publish optical
+  module capabilities only after successful configuration, preserve
+  alternate usable interfaces when the active one disappears, and
+  defer insertion only while a required PCS may still become available.
+- Preserve explicit ethtool requests to re-enable advertisements for
+  temporarily unavailable modes. Apply interface changes and retry
+  failed configurations through resolve, and use the PHY's current
+  interface during forced reconfiguration even while its link is down.
+- Make the PCS provider header self-contained and clarify the consumer
+  setup, PCS ownership and teardown rules in the documentation.
+- On AN7581, run SerDes bring-up only when the interface changes and
+  cache the new interface after successful bring-up. Force writes to
+  clear pending USXGMII interrupt status, report link down for unknown
+  10GBASE-R speed encodings, and correct the TXPLL SSC delta fields
+  and the two-lane JCPLL LDO field mask.
+v23: https://lore.kernel.org/r/20261129230558.612526-1-ansuelsmth@gmail.com/
 
-v3: https://lore.kernel.org/netdev/20261201173520.3359805-1-nicolas.dichtel@6wind.com/
-  - defer the purge to an RCU callback (Qingfang)
-  - do nothing when PPPIOCGCHAN is issued on an already bound socket
-  - if the purge of a previous binding is still pending, wait for a grace
-    period and purge the queue synchronously
-  - wait for the pending callbacks in pppox_exit()
-  - add the L2TP setup rates to the commit log
+Changes v23:
+- Rebase onto net-next at 8b5aba6d328e.
+- Wait for RCU readers on teardown even if the active PCS
+  was already cleared. Share PCS attachment and teardown helpers and
+  serialize ownership changes across phylink instances.
+- Validate pcs_interfaces, num_possible_pcs and fill_available_pcs
+  together in phylink_create(). Limit PCS additions to the supported
+  interface mask to modes selected by pcs_interfaces.
+- Track provider ownership on first lookup, require stable PCS instances
+  from the xlate callback, use unsigned reference indexes and document
+  lookup errors, RTNL requirements and provider resource lifetime.
+- Drop the saved phylink firmware node and fwnode_pcs_get_from_provider().
+  Rescan with fill_available_pcs() on provider add and remove. Serialize
+  list updates with initialization and teardown, and detach departing
+  PCS synchronously even when a rescan fails.
+- Move PCS list and interface helpers into the initial PCS patch. Put
+  in-band capability queries and initial major configuration under the
+  state mutex, and validate an attached PHY with its mutex taken first.
+- Add deferred SFP insertion and retry optical module insertion when a
+  PCS becomes available.
+- Retain raw SFP capabilities and EEPROM limits during recalculation.
+  Clear cached capabilities after failed insertion, invalidate stale
+  modes after PCS removal and check a replacement PCS's in-band
+  autonegotiation mode. Reconfigure when the SFP signal returns after
+  losing the PCS while the signal was down.
+- Track user pause restrictions on links without a PHY. With a PHY,
+  revalidate phylib's current advertisement, retain pause changes across
+  PHY speed down and speed up, and complete EEE clock setup before
+  publishing PHY-derived state.
+- Update the PCS documentation for rescans, deferred insertion and
+  advertisement ownership. Update commit descriptions, local variable
+  ordering and networking comment formatting.
+v22: https://lore.kernel.org/r/20261117123956.11981-1-ansuelsmth@gmail.com/
 
-v2: https://lore.kernel.org/netdev/20261130101628.1560335-1-nicolas.dichtel@6wind.com/
-  - drop the queued packets instead of waiting for a grace period
-    only for lockless receive paths (Qingfang)
-  - new subject, was "pppox: only wait for a grace period for lockless
+Changes v22:
+- Rebase on top of net-next (no idea why patchwork reported failed to apply...)
+Changes v21:
+- Add fixes tag for the RCU patch
+- Preserve user-disabled ethtool advertising during capability
+  updates and SFP interface selection.
+- Add additional kconfig select for Airoha PCS and Airoha Ethernet
+- Fix wrong rcu_assign_pointer NULL in RCU patch
+- Use "pcs-handle-names" as already defined (instead of "pcs-names")
+- Skip phylink_pcs_disable if already disabled
+- Skip phylink_major_config if phylink disabled
+- Better handle capabilites from phylink_parse_mode and phylink_parse_fixedlink
+- Set link_failed on late attach so that resolve is triggered 2 times
+- Improve description of fwnode_pcs_get_from_provider()
+- Improve capabilities tracking for PHY and SFP scenario
+- Add variant for __phy_get_rate_matching
+Changes v20:
+- Fix double declaration error in Documentation
+- Drop mutex from patch 8 for validate_mac_and_pcs
+- Correctly use non lock version in __phylink_validate
+Changes v19:
+- Rebase on top of net-next
+- RCU protect phylink from pcs struct
+- Fix dead-lock on phylink_validate
+- Handle possible PCS provider returning NULL (protective coding)
+- Improve capabilities handling refresh
+Changes v18:
+- Improve handling on late PCS addition
+- Fix wrong comment on airoha PCS driver
+- Rebase on top of net-next
+Changes v17:
+- Rebase on top of net-next
+- Add Review tag for DT patch
+- Recalculate capabilities on late removal/attach
+Changes v16:
+- Rebase on top of net-next
+- Add Tested-by tag
+- Add ACK for airoha ethernet patch + nit fix
+Changes v15:
+- Rebase on top of net-next
+- Fix Coccicheck  warning
+Changes v14:
+- Fix deadlock when fill_available_pcs fails
+- Move notifier and fill down after resolve disable bit is set
+- Fix kconfig description
+Changes v13:
+- Fix regression in fwnode_pcs_get_from_pcsspec from v12
+- Fix reverse lock for phy_lock and state_mutex
+- Better handle lock in phylink_validate_mac_and_pcs and inband
+- Fix wrong pointer to fwnode_pcs_add_provider notifier
+- Fix compilation error for new C type in pcs_provider_notify
+Changes v12:
+- Fix kdoc for function
+- Rework PCS provider add and delete to be provider driven (instead of
+  relaying on scan of fwnode every time) (this also handle
+  multi PCS scenario)
+- Even further rework state mutex locking for concurrent pcs list
+- Restore MAC supported_interfaces validation in phylink_create()
+  wrongly dropped.
+- Use get/put for fwnode reference
+- Fix possible unment depndency for FWNODE_PCS
+- Fix almost impossible problem for PCS calibration
+- Hold rtnl with PCS deletion
+Changes v11:
+- Rework PCS release to notifier way (fix race as pointed out by bot)
+- Add Ack from Lorenzo for Airoha Ethernet driver
+- Introduce devm variant for pcs_provider_add
+- Better support firmware node reference for PCS late attach
+- Better protect list iteration with state mutex
+- Minor fixup to airoha pcs driver (flow control fixup)
+- Rebase on top of net-next
+Changes v10:
+- Minor code cleanup and fixes as suggested by bot
+- Drop devlink patch
+- Add reviewed by tag
+- Configure old_link_state on PCS release
+- Unlink PCS on error in phylink_create()
+- Use list_add_tail
+- Fix typo in Airoha PCS driver
+- Update phylink migration guide
+- Better handle late PCS attach (idempotent function and
+  add unser state_mutex)
+- Use dedicated lock in Airoha ethernet driver
+Changes v9:
+- Rebase on top of net-next/main
+- Drop early verification of supported_interface
+  (it can also be provided by get_capabilites MAC OP)
+Changes v8:
+- Back to RFC (net-next closed)
+- Address additional bug reported by Sashiko bot
+  - Better handle priv interface for Airoha PCS driver
+  - Better handle locking for modifying the PCS list in
+    phylink code
+  - Improve fwnode_phylink_pcs_parse() parsing on -ENOENT
+  - Better handle error condition in phylink_create()
+  - Turn down the link when current PCS is released
+- Fix compilation warning caused by copy paste error
+Changes v7:
+- Address all the bug from the Sashiko bot
+- Rename .num_available_pcs to .num_possible_pcs
+- Link PCS in phylink_create()
+- Correctly unregister the notifier on phylink_destroy()
+- Introduce fwnode_phylink_pcs_count()
+- Better handle locking in phylink for PCS handling
+- Better handle unavailable PCS at phylink_create() time
+- Improve Documentation file
+- Other minor fixes to address suggestion from bot
+- Rebase on top of net-next
+Changes v6:
+- Rebase on top of net-next
+- Add Documentation files
+- Add fw_devlink patch
+- Fix some comments typo
+- Rework the airoha_eth.c implementation with new multi serdes code
+- Extend PCS code with PCIe and USB support
+- Align schema to new property
+Changes v5:
+- Rebase on top of net-next
+- Use the new force_major_config
+- Reword some comments and commit description
+- Return -ENODEV instead of -EPROBE_DEFER to perevent race condition
+- Drop phy_interface_copy patch (Russell pushed an equivalent version)
+Changes v4:
+- Move patch 0002 phy_interface_copy to 0002 (fix bisectability
+  problem)
+- Address review from Lorenzo for Airoha ethernet driver
+- Fix kdoc error with missing Return (actually missing : before Return)
+- Fix UNMET dependency reported error for CONFIG_FWNODE_PCS
+- Revert to pcs.c instead of core.c (due to name conflict with other kmod)
+- Fix clang compilation error for Airoha PCS driver
+- Add missing inline function to pcs.h function
+Changes v3:
+- Out of RFC
+- Fix various spelling mistake
+- Drop circular dependency patch
+- Complete Airoha Ethernet phylink integration
+- Introduce .pcs_link_down PCS OP
+Changes v2:
+- Switch to fwnode
+- Implement PCS provider notifier
+- Better split changes
+- Move supported_interfaces to phylink
+- Add circular dependency patch
+- Rework handling with indirect addition/removal and
+  trigger of phylink_resolve()
 
-v1: https://lore.kernel.org/netdev/20261127152822.2098330-1-nicolas.dichtel@6wind.com/
+Christian Marangi (15):
+  net: phylink: make PCS phylink instance access RCU protected
+  net: phylink: keep and use MAC supported_interfaces in phylink struct
+  net: phylink: introduce internal phylink PCS handling
+  net: pcs: implement Firmware node support for PCS driver
+  net: phylink: make phylink_validate state locked
+  net: phylink: add capabilities helpers and track modified advertising
+  net: sfp: support deferred module insertion
+  net: phylink: support PCS provider release
+  net: phylink: support late PCS provider attach
+  net: Document PCS subsystem
+  MAINTAINERS: add myself as PCS subsystem maintainer
+  net: phylink: add .pcs_link_down PCS OP
+  dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
+  net: pcs: airoha: add PCS driver for Airoha AN7581 SoC
+  net: airoha: add phylink support
 
- drivers/net/ppp/pppoe.c  |  2 ++
- drivers/net/ppp/pppox.c  | 48 +++++++++++++++++++++++++++++++---------
- include/linux/if_pppox.h |  4 ++++
- 3 files changed, 43 insertions(+), 11 deletions(-)
+ .../bindings/net/pcs/airoha,pcs.yaml          |  261 ++
+ Documentation/networking/index.rst            |    1 +
+ Documentation/networking/pcs.rst              |  263 ++
+ Documentation/networking/sfp-phylink.rst      |   44 +-
+ MAINTAINERS                                   |    9 +
+ drivers/net/ethernet/airoha/Kconfig           |    2 +
+ drivers/net/ethernet/airoha/airoha_eth.c      |  197 +-
+ drivers/net/ethernet/airoha/airoha_eth.h      |    5 +
+ drivers/net/ethernet/airoha/airoha_regs.h     |   12 +
+ drivers/net/pcs/Kconfig                       |    8 +
+ drivers/net/pcs/Makefile                      |    3 +
+ drivers/net/pcs/airoha/Kconfig                |   17 +
+ drivers/net/pcs/airoha/Makefile               |    7 +
+ drivers/net/pcs/airoha/pcs-airoha-common.c    | 1323 +++++++++++
+ drivers/net/pcs/airoha/pcs-airoha.h           | 1311 ++++++++++
+ drivers/net/pcs/airoha/pcs-an7581.c           | 2115 +++++++++++++++++
+ drivers/net/pcs/pcs.c                         |  314 +++
+ drivers/net/phy/phy-internal.h                |   22 +
+ drivers/net/phy/phy.c                         |   11 +-
+ drivers/net/phy/phy_device.c                  |    8 +-
+ drivers/net/phy/phylink.c                     | 1758 ++++++++++----
+ drivers/net/phy/sfp-bus.c                     |   16 +
+ drivers/net/phy/sfp.c                         |   17 +
+ drivers/net/phy/sfp.h                         |    1 +
+ include/linux/pcs/pcs-provider.h              |   92 +
+ include/linux/pcs/pcs.h                       |  142 ++
+ include/linux/phylink.h                       |   33 +-
+ include/linux/sfp.h                           |   10 +-
+ 28 files changed, 7531 insertions(+), 471 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+ create mode 100644 Documentation/networking/pcs.rst
+ create mode 100644 drivers/net/pcs/airoha/Kconfig
+ create mode 100644 drivers/net/pcs/airoha/Makefile
+ create mode 100644 drivers/net/pcs/airoha/pcs-airoha-common.c
+ create mode 100644 drivers/net/pcs/airoha/pcs-airoha.h
+ create mode 100644 drivers/net/pcs/airoha/pcs-an7581.c
+ create mode 100644 drivers/net/pcs/pcs.c
+ create mode 100644 drivers/net/phy/phy-internal.h
+ create mode 100644 include/linux/pcs/pcs-provider.h
+ create mode 100644 include/linux/pcs/pcs.h
 
-diff --git a/drivers/net/ppp/pppoe.c b/drivers/net/ppp/pppoe.c
-index 67c28ac763ef..3f02c66a409f 100644
---- a/drivers/net/ppp/pppoe.c
-+++ b/drivers/net/ppp/pppoe.c
-@@ -641,6 +641,8 @@ static int pppoe_connect(struct socket *sock, struct sockaddr_unsized *uservaddr
- 
- 	/* Re-bind in session stage only */
- 	if (stage_session(sp->sa_addr.pppoe.sid)) {
-+		pppox_wait_purge(po);
-+
- 		error = -ENODEV;
- 		net = sock_net(sk);
- 		dev = dev_get_by_name(net, sp->sa_addr.pppoe.dev);
-diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
-index a6f72c813bef..0d298f9f1904 100644
---- a/drivers/net/ppp/pppox.c
-+++ b/drivers/net/ppp/pppox.c
-@@ -64,6 +64,32 @@ EXPORT_SYMBOL(register_pppox_proto);
- EXPORT_SYMBOL(unregister_pppox_proto);
- EXPORT_SYMBOL(pppox_unbind_sock);
- 
-+static void pppox_purge_rcv_queue(struct rcu_head *head)
-+{
-+	struct pppox_sock *po = container_of(head, struct pppox_sock,
-+					     purge_rcu);
-+	struct sock *sk = &po->sk;
-+
-+	skb_queue_purge(&sk->sk_receive_queue);
-+	/* Pairs with smp_load_acquire() in pppox_wait_purge(): the rcu_head
-+	 * must be seen as released before it is queued again.
-+	 */
-+	smp_store_release(&po->purge_pending, false);
-+	sock_put(sk);
-+}
-+
-+/* Called with the socket lock held, before a socket that may have been bound
-+ * is connected again, so that the purge of a previous binding does not drop
-+ * the packets of the new session.
-+ */
-+void pppox_wait_purge(struct pppox_sock *po)
-+{
-+	/* Pairs with smp_store_release() in pppox_purge_rcv_queue(). */
-+	if (smp_load_acquire(&po->purge_pending))
-+		rcu_barrier();
-+}
-+EXPORT_SYMBOL(pppox_wait_purge);
-+
- int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- {
- 	struct sock *sk = sock->sk;
-@@ -74,7 +100,6 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 
- 	switch (cmd) {
- 	case PPPIOCGCHAN: {
--		struct sk_buff *skb;
- 		int index;
- 
- 		rc = -ENOTCONN;
-@@ -91,18 +116,17 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 		 * generic PPP; pppd then attaches the returned channel to
- 		 * /dev/ppp.
- 		 */
-+		if (sk->sk_state & PPPOX_BOUND)
-+			break;
- 		sk->sk_state |= PPPOX_BOUND;
--		/* Let lockless receive paths finish queueing against the old
--		 * state.
-+		/* A bound socket is no longer readable: drop the packets
-+		 * queued before the handoff, once the receive paths that
-+		 * observed the old state are done. Do not wait for them here:
-+		 * this ioctl is issued for each session setup.
- 		 */
--		synchronize_net();
--		/* Drain packets queued before the handoff because a bound
--		 * socket is no longer readable.
--		 */
--		while ((skb = skb_dequeue(&sk->sk_receive_queue))) {
--			skb_orphan(skb);
--			ppp_input(&po->chan, skb);
--		}
-+		WRITE_ONCE(po->purge_pending, true);
-+		sock_hold(sk);
-+		call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
- 		break;
- 	}
- 	default:
-@@ -161,6 +185,8 @@ static int __init pppox_init(void)
- static void __exit pppox_exit(void)
- {
- 	sock_unregister(PF_PPPOX);
-+	/* Wait for pending pppox_purge_rcv_queue() calls. */
-+	rcu_barrier();
- }
- 
- module_init(pppox_init);
-diff --git a/include/linux/if_pppox.h b/include/linux/if_pppox.h
-index 594d6dc3f4c9..5fc295bd8a67 100644
---- a/include/linux/if_pppox.h
-+++ b/include/linux/if_pppox.h
-@@ -47,6 +47,9 @@ struct pppox_sock {
- 		struct pptp_opt  pptp;
- 	} proto;
- 	__be16			num;
-+	/* Purge of the receive queue after the PPPOX_BOUND transition */
-+	struct rcu_head		purge_rcu;
-+	bool			purge_pending;
- };
- #define pppoe_dev	proto.pppoe.dev
- #define pppoe_ifindex	proto.pppoe.ifindex
-@@ -69,6 +72,7 @@ struct pppox_proto {
- extern int register_pppox_proto(int proto_num, const struct pppox_proto *pp);
- extern void unregister_pppox_proto(int proto_num);
- extern void pppox_unbind_sock(struct sock *sk);/* delete ppp-channel binding */
-+void pppox_wait_purge(struct pppox_sock *po);
- extern int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
- extern int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
- 
 -- 
-2.47.3
+2.55.0
 
