@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762034;
-	b=ZEyTq7ZBwwzfwt2KnCrLHckqHLhJJHuO8MWvxlAJWvfCxupgIO6NKXfUi6jTl83MfQoS
-	 pG8tc9XeWvhwvuEeVtYUSFBi7KGDeGpcbmzwyzxDkIqKqGCLGs+Ml+fjNVTU2ztK3nX1/
-	 4flx+Lqnaeab7mKw5PxAFhjkjViFVzdGYE3gJWrfpt6e0KFtP1+QAiH5fj7szpi4gQ7GV
-	 dAb/49FDf5rviGZsIDWs83QgyFFAH595d9ZjmbZs6ESPP1TDvPhPsrnysYvb4TA9XQuMy
-	 Kr4OWhX3fcwHi57LYJsqhmM2xZvhvfnSv7gLcH9B9vux3COhcRDfXKRoet0Eh0NFohw==
+	t=1796762039;
+	b=aLQEq3IUhfRUB9JahRZUY0jDzHf/aEfHMSDMHUrc2RpenqhXExHHxWsgv08oZ0luMrQA
+	 Rq9hNtZefzFiKypifkUDmKRnCCOa+63bRGx8gobkeRu5ssT02w85jJmc0Kpa1NktB3o/u
+	 mhealnBdzKwmgzi71/LzaQJeDmMeodWgxZn8tW+T3wH2ZbWDKmkEc/BL4Gu67WnUIFWzd
+	 IkJro+ZMNCeXaVMzhuTtKkByezeph3D+aQ3pHDQrzPp4B4cjBuJjKQLrzjf3/I+uAw0m5
+	 7rui6I5rbiujBbQ1T7llDpnaE8ureCouQ1ymyzVirNHCieYTyZNqqGv0K4tsYC45R8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762039;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DIqteJUUZxChQnaVpwwzK2His9jKHMxnNKYuqbEaGPs=;
-	b=0ZsUG27xMdHtrRye3Iq5cmFW0LPsYyuJVCaYbIwRUHmZ7KzlqYtTFsIhKwzoxdLhh4Wb
-	 957kzT4fcaaKru2iAybw9HoCOPweiT8fhHtHhJaR7h5f6ps5yW0ADybjO1RWjCuE6Deje
-	 N/7LQ3WRTLP5zEpz2MrEEcziXL5rX8pZZdF6uje1cvzbVxVRsb+xhwccwdeW0WqtDl8/C
-	 8fR0mKx5c4xH/jfNMbtNlmZ6d+jB9oUUMAQ/zuXTRjBXOMvgk0MKrCtQ4yjRsRihwgoXd
-	 U1DemffP/nTBarHv3hRrW4dd9p52FCgk1RIB7A3B6rkkwkUeiMMORGQNz40nNprDLTw==
+	bh=Mvei4pwc3szrZBBiBSWlUtrjSxE4ZJKNYbEIz0NhtP0=;
+	b=LuR4toZjQ6zwRn7QbueC2bp4AuDecAYQEEH57NcWwel57p7hLa+KzGEGSEhLaGDmia4f
+	 R2zI/zlutcKyUd4ezm7h4fcnoEykJlue8X6chQoya8GyZGLzP/P098T9Ct8OqT0Fib0ya
+	 NqLlp2aOLZpI0p4nc9XQXVS6Mpc+YElA58mBWIZlHBPgxiziv7Hc3MSHpCn1BKxSWpvTh
+	 OfehZBJDbZc9yYbviKk/CY5KhTVPwtUuxH/yZZfj3R7SRpNYrw4REKTvAmS5RiW/NcSOu
+	 dCPxrYtvQgO96O2NchpNLWDeymu+Wq8AkolE3oZvtLhDLGhj7Av8I7J0LZsXY1qZw3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gof4a10A;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ONULZAWo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 554D6606A335;
-	Tue,  8 Dec 2026 20:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 554D6606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDCC606A31D;
+	Tue,  8 Dec 2026 20:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDCC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gof4a10A
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ONULZAWo
 Received: from pengutronix.de (p20030102af17cb00a0c5f6d9cd7f933d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:a0c5:f6d9:cd7f:933d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6DBD72021D5;
-	Tue, 08 Dec 2026 21:33:48 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C272F2021D6;
+	Tue, 08 Dec 2026 21:33:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762028;
+	s=20260414; t=1796762032;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DIqteJUUZxChQnaVpwwzK2His9jKHMxnNKYuqbEaGPs=;
-	b=gof4a10A7PdfYo6KEXLqsoxpHdwSlkjMAnYbS1yNu9M76cbOEIzmvwqFvlnqdANEUJMN3T
-	UbiLMB/9gnAibl9f8l7DDNagwoLTMaf3ixx2oAa2COaT/h1etNz+9LqCibtIx14vxXXHU8
-	7zfV3aeJdMqWt0YCI7V37hqaRgucvA4VayK4yYV58hksOJoK7wPtonwASGZWhti2zARdVa
-	7oC0hJ8V/ChyaWGGDVYju4NA0+YmXL4i4AqwDrw7aEyxd/e6f4UKs16ZShsWRhQnhiv11+
-	85augNZ1hdCh2lMEjptUIBM+33d9AWOkPbLYZ+tnI8/aVO5yX17uuLuEFa4XZg==
+	bh=Mvei4pwc3szrZBBiBSWlUtrjSxE4ZJKNYbEIz0NhtP0=;
+	b=ONULZAWozqtgavxIsSuHMNoqvQpu6YSvyP7nPBqaC7KoRkLRG756Bb/DvlM+4bQ/oN50vj
+	JFbcKrxIMZH7F8IMVbo3NKv4xweth1nS5egsaj76vLJUTKNZ8t7tH7dql5Fwgc/1s0bCVn
+	t+9OIcNDZLGR7XilvJ1mYevcjahRRJ1I6LaLmCTwbfBE60lgB/yMWh2QewwzfsSwhW4WvB
+	4/n1C5xQ+XU3WCnilYIR7Oj9CDw7ukPmT+aF/1uLqfYk27EUsYXWg9RmJUkLbvVqHf8pZN
+	Oiek/hatCHSim7AIkWVNLHMxep+WJhbHlUCGEwJWgBn+R70kunBA8e+mfCy86A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762028;
+	s=20260414; t=1796762032;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DIqteJUUZxChQnaVpwwzK2His9jKHMxnNKYuqbEaGPs=;
-	b=FoYNgwKdqMu5kAJNNCSkh6aD3Y1/f7uTDQj7dw5sajz3+fmI664TcFgjKAjpmIVNk8JmsD
-	K+qYfHUZU8byVYNKqrI2O/+1K1Gc8zH/cbPvwwauYcpYvjDF/qhKV49gzMBXgl0NGSs1Lt
-	dYusRhxp6pwP+Kae9CMrwThEDYG4isscBJmWqWByc7XbXDfBfBXIk89kxF/lhxhUlBDMOj
-	BS1ILAdB2QjmvFF9R8S5rq7i7IX+5C510Mabsz13ysiXQ5qFAqQlpYElnuJuoRkznh5CfT
-	7gOAbxXBEOsXyH2S2eBwkzDvVu1RwOCVCg1xAScWcY0iv6GI2UTKSY/+R9FUNA==
+	bh=Mvei4pwc3szrZBBiBSWlUtrjSxE4ZJKNYbEIz0NhtP0=;
+	b=d+XZtew2ru0urd+3KgqtSg2jz7kNV5333KX7ODRGvg5VnSUKYf0yenbftbdrAgx5qgJs35
+	2YsO+gC6VqjtL70gl8ke1hcQNi1WWavenaRmOMWSoBIGlLAHiRegas2YMceSeedcBVlXQ0
+	vZwYibU50Ut0y7OCqgxJsPbXFIA3arDDhe/6G4zQVqojOXxLwxqT9/sliAwf2cv+bnCvaa
+	DBc9otr7QOyNYuRVFWVAZVMMA008ri4v91F2dEiq3vx/iQwfYA/hvl+8Azd9BNpoeHEk6i
+	c7aKuBypYmHMNsvhL9To0QxyBwIlLLG0V88UVmoSrBe8wwk2UKoAB2jy7BnIOQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762028; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762032; a=rsa-sha256;
 	cv=none;
-	b=S50TBrgUM5h6hJgL8vI0FiNSAQf7a8f9O2zzhYyZ1NLykqjfaTN64a3FUIKwaRwmVgC+vQ
-	58c16Y9neDh7FTusllnLFEYLsDTZ0X7IumfbSqcKVsMj47ga2xl4FDyT+m0191h/4gQ9ex
-	anOEWUsKTED5exyt+H7KcaujK8z1hs67w3+X6RL6ACyfIY8sqVlIWi5kY2jX8xYy51DufI
-	fE9+TQAaLF2r/rRbxBl1BpZKejgjWPZrqxLa4VeD7nFwb/ztCALBLo00OJkJaBPOx+Oh48
-	uDIAU4tEGYcd3EUDLZupyAyucPMdSDsddH5B5q7Rhte4A+4fuqtnKdUfFlQvKA==
+	b=BnESA8RtM/omsjjyD2gCqBmEZlkjb5g99fxw5W4XKD6CUwUQl8x9qPeDOhsW0Vqvq2DL6J
+	sJvpk7zgEtUo1WAnyYLXNWnE8ojvps2YGjw6jRLOK0f/WVtpf062vKlAAVy00jIWWk9oM7
+	0rTCPpJnlm0JcsGTsaHwecVEZDNIhUusTpJRa3jH2D92ZsQtsmErKRb18b1iulJGv0qvPL
+	pmV6CbCezVLmI3jWhBnvho3Ba2zvaxdsiuNILp6RFTwJF/TvhijHSsWofBCP9R4wQI70pR
+	yh0Kw+tSU5vkp2ijCdzYtl+0tnkHuDWEtdv7hBUv/rniNzhq6WdCT1DAcn+YtQ==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 10/33] can: raw: read socket options under conf_lock in raw_getsockopt()
-Date: Tue,  8 Dec 2026 21:30:17 +0100
-Message-ID: <20261208203310.3507667-11-mkl@pengutronix.de>
+Subject: [PATCH net-next 11/33] can: isotp: read socket options under conf_lock in isotp_getsockopt()
+Date: Tue,  8 Dec 2026 21:30:18 +0100
+Message-ID: <20261208203310.3507667-12-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
@@ -99,155 +99,101 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-raw_getsockopt() only takes conf_lock for CAN_RAW_FILTER. All other
-CAN_RAW socket options are read without the mutex, while
-raw_setsockopt() updates them under conf_lock. CAN_RAW_XL_VCID_OPTS is
-even copied to user space directly from the socket, so a concurrent
-setsockopt() can lead to a mix of old and new values.
+isotp_getsockopt() copies the CAN_ISOTP socket options to user space
+directly from the socket without taking conf_lock, while
+isotp_setsockopt() updates them under conf_lock. For the options that
+consist of several values, i.e. CAN_ISOTP_OPTS, CAN_ISOTP_RECV_FC and
+CAN_ISOTP_LL_OPTS, a concurrent setsockopt() can lead to a mix of old
+and new values.
 
 Read the option values under conf_lock into a local variable and copy
-them to user space after mutex_unlock(), like raw_setsockopt() does it
-in the other direction. So no user space access happens while the
-mutex is held and a stalled copy can not block raw_notify() under RTNL.
-
-CAN_RAW_FILTER is handled in front of the switch statement, as it takes
-the mutex on its own for the duplication of the filters. Its code is
-not changed.
+them to user space after mutex_unlock(), like isotp_setsockopt() does
+it in the other direction. So no user space access happens while the
+mutex is held and a stalled copy can not block isotp_notify() under
+RTNL. The local variable is zeroed, so that no uninitialized padding
+bytes are copied to user space.
 
 The socket options have been read without a lock before commit
-f7c5b6e19684 ("can: raw: use a private mutex instead of lock_sock()")
-as well, so this is no fix. As the only visible change, a failing copy
-to user space for CAN_RAW_XL_VCID_OPTS now returns the clamped option
-length together with -EFAULT, like the other socket options.
+c781fc329528 ("can: isotp: use a private mutex instead of lock_sock()")
+as well, so this is no fix.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-1-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-2-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/raw.c | 64 ++++++++++++++++++++++++++-------------------------
- 1 file changed, 33 insertions(+), 31 deletions(-)
+ net/can/isotp.c | 37 ++++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/net/can/raw.c b/net/can/raw.c
-index 079df62fe7ce..a89565317c6c 100644
---- a/net/can/raw.c
-+++ b/net/can/raw.c
-@@ -103,7 +103,7 @@ struct raw_sock {
- 	struct can_filter dfilter; /* default/single filter */
- 	struct can_filter *filter; /* pointer to filter(s) */
- 	struct uniqframe __percpu *uniq;
--	struct mutex conf_lock; /* protects bind, filters and setsockopt */
-+	struct mutex conf_lock; /* protects bind, filters and sockopts */
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 642fec500af9..80ea1f168adb 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -182,7 +182,7 @@ struct isotp_sock {
+ 	struct list_head notifier;
+ 	wait_queue_head_t wait;
+ 	spinlock_t rx_lock; /* protect single thread state machine */
+-	struct mutex conf_lock; /* protects bind and setsockopt */
++	struct mutex conf_lock; /* protects bind and sockopts */
  };
  
- static LIST_HEAD(raw_notifier_list);
-@@ -818,9 +818,13 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ static LIST_HEAD(isotp_notifier_list);
+@@ -1862,8 +1862,14 @@ static int isotp_getsockopt(struct socket *sock, int level, int optname,
  {
  	struct sock *sk = sock->sk;
- 	struct raw_sock *ro = raw_sk(sk);
--	int flag;
+ 	struct isotp_sock *so = isotp_sk(sk);
 +	union {
-+		can_err_mask_t err_mask;
-+		int flag;
-+		struct can_raw_vcid_options vcid_opts;
++		struct can_isotp_options opt;
++		struct can_isotp_fc_options rxfc;
++		struct can_isotp_ll_options ll;
++		u32 stmin;
 +	} val;
  	int len;
 -	void *val;
 +	int err = 0;
  
- 	if (level != SOL_CAN_RAW)
+ 	if (level != SOL_CAN_ISOTP)
  		return -EINVAL;
-@@ -828,10 +832,8 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+@@ -1872,39 +1878,52 @@ static int isotp_getsockopt(struct socket *sock, int level, int optname,
  	if (len < 0)
  		return -EINVAL;
  
--	switch (optname) {
--	case CAN_RAW_FILTER: {
-+	if (optname == CAN_RAW_FILTER) {
- 		struct can_filter *filter = NULL;
--		int err = 0;
- 
- 		mutex_lock(&ro->conf_lock);
- 		if (ro->count > 0) {
-@@ -865,72 +867,72 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
- 			opt->optlen = len;
- 		return err;
- 	}
++	/* no uninitialized padding bytes of the structures to user space */
++	memset(&val, 0, sizeof(val));
 +
-+	/* Read the option value under ro->conf_lock and copy it to user
-+	 * space after mutex_unlock(), see raw_setsockopt().
++	/* Read the option value under so->conf_lock and copy it to user
++	 * space after mutex_unlock(), see isotp_setsockopt().
 +	 */
-+	mutex_lock(&ro->conf_lock);
++	mutex_lock(&so->conf_lock);
 +
-+	switch (optname) {
- 	case CAN_RAW_ERR_FILTER:
- 		if (len > sizeof(can_err_mask_t))
- 			len = sizeof(can_err_mask_t);
--		val = &ro->err_mask;
-+		val.err_mask = ro->err_mask;
+ 	switch (optname) {
+ 	case CAN_ISOTP_OPTS:
+ 		len = min_t(int, len, sizeof(struct can_isotp_options));
+-		val = &so->opt;
++		val.opt = so->opt;
  		break;
  
- 	case CAN_RAW_LOOPBACK:
- 		if (len > sizeof(int))
- 			len = sizeof(int);
--		flag = ro->loopback;
--		val = &flag;
-+		val.flag = ro->loopback;
+ 	case CAN_ISOTP_RECV_FC:
+ 		len = min_t(int, len, sizeof(struct can_isotp_fc_options));
+-		val = &so->rxfc;
++		val.rxfc = so->rxfc;
  		break;
  
- 	case CAN_RAW_RECV_OWN_MSGS:
- 		if (len > sizeof(int))
- 			len = sizeof(int);
--		flag = ro->recv_own_msgs;
--		val = &flag;
-+		val.flag = ro->recv_own_msgs;
+ 	case CAN_ISOTP_TX_STMIN:
+ 		len = min_t(int, len, sizeof(u32));
+-		val = &so->force_tx_stmin;
++		val.stmin = so->force_tx_stmin;
  		break;
  
- 	case CAN_RAW_FD_FRAMES:
- 		if (len > sizeof(int))
- 			len = sizeof(int);
--		flag = ro->fd_frames;
--		val = &flag;
-+		val.flag = ro->fd_frames;
+ 	case CAN_ISOTP_RX_STMIN:
+ 		len = min_t(int, len, sizeof(u32));
+-		val = &so->force_rx_stmin;
++		val.stmin = so->force_rx_stmin;
  		break;
  
- 	case CAN_RAW_XL_FRAMES:
- 		if (len > sizeof(int))
- 			len = sizeof(int);
--		flag = ro->xl_frames;
--		val = &flag;
-+		val.flag = ro->xl_frames;
- 		break;
- 
--	case CAN_RAW_XL_VCID_OPTS: {
--		int err = 0;
--
-+	case CAN_RAW_XL_VCID_OPTS:
- 		/* user space buffer to small for VCID opts? */
- 		if (len < sizeof(ro->raw_vcid_opts)) {
- 			/* return -ERANGE and needed space in optlen */
- 			err = -ERANGE;
- 			opt->optlen = sizeof(ro->raw_vcid_opts);
- 		} else {
--			if (len > sizeof(ro->raw_vcid_opts))
--				len = sizeof(ro->raw_vcid_opts);
--			if (copy_to_iter(&ro->raw_vcid_opts, len,
--					 &opt->iter_out) != len)
--				err = -EFAULT;
-+			len = sizeof(ro->raw_vcid_opts);
-+			val.vcid_opts = ro->raw_vcid_opts;
- 		}
--		if (!err)
--			opt->optlen = len;
--		return err;
--	}
-+		break;
-+
- 	case CAN_RAW_JOIN_FILTERS:
- 		if (len > sizeof(int))
- 			len = sizeof(int);
--		flag = ro->join_filters;
--		val = &flag;
-+		val.flag = ro->join_filters;
+ 	case CAN_ISOTP_LL_OPTS:
+ 		len = min_t(int, len, sizeof(struct can_isotp_ll_options));
+-		val = &so->ll;
++		val.ll = so->ll;
  		break;
  
  	default:
@@ -255,14 +201,15 @@ index 079df62fe7ce..a89565317c6c 100644
 +		err = -ENOPROTOOPT;
  	}
  
-+	mutex_unlock(&ro->conf_lock);
++	mutex_unlock(&so->conf_lock);
 +
 +	if (err)
 +		return err;
 +
- 	opt->optlen = len;
--	if (copy_to_iter(val, len, &opt->iter_out) != len)
-+	if (copy_to_iter(&val, len, &opt->iter_out) != len)
+ 	if (put_user(len, optlen))
+ 		return -EFAULT;
+-	if (copy_to_user(optval, val, len))
++	if (copy_to_user(optval, &val, len))
  		return -EFAULT;
  	return 0;
  }
