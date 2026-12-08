@@ -1,74 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744993;
-	b=DaXZak+s1ZVQKTJvMqAiTES8aRrKgcH0aKI3ea2kvcbNXVOj4mLopYQai1kedVU5cawZ
-	 wp5tspm/nTUryZYUG+oHOGdFvLuZK7PcOhjczkrD64Y13EOmztIxxGrqMYQQXGFEaggOU
-	 2i8W/qzrhy2uaG3g8QC8LxIqLJ1RbQ+x2NWnPqy+hqBIZSBPMLNdwhbVWIU9LBIqoefe9
-	 G+gHdCpMUbHIhgwO6wfiSXVQC30pDyHuumHUIRdYCw77c4Q38GaOnIAiSYloz2pW+zLCT
-	 ZWnUrqOeCvHmjibSgKTww1UVQb0iSSBPrDSAg2qAVYQPrtf68AfMJMhB2L85BvMBvug==
+	t=1796745237;
+	b=zTZyyPWyJeclr3RGKB3J6kceUwIO12d9ohP6as2C162TvvitiiKUFV9mJ+Ug6GK9MSFf
+	 ICtNnnWx7K6On/A2VS4oZtK04cH6MeS94NFfLwYUaMIAKCIg2zf24rUU4g75mObdeop+P
+	 G9MMped58HUr5Qv1UN+3ZihBcsvc8V5fDzXNKQ4opd/ADEOvnzC+xgP7jyIAH9P5g0GCP
+	 z0ErmF6b9ALAVzS03tDSFp8aG/c973RMivOshsrw9DfX6eQUR2cEjCDd8C6Z19aC3GGt4
+	 jPjUSX+i59YBe5gtYL/FZWaH5aDiAswJR6VziqBF1JSfVdZphcrDP65z7QAVmLYILXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744993;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=UsCiwNitViQp3d0vwplxlVvOs29qOwTyvdlLWNOZWZI=;
-	b=JBNz6regos1nbG5B+WVRWo2/SAAn/oYKDOsmr4BuDV/b6Tjm4Fo1tvvb+3GcqArfB3v1
-	 JlyvolMK/n5oNgLycrGuoW2l17q3tkdGNvAGRrWHpwevW+Hk5ItLgkAI3eePKovf97Hws
-	 asgWppG0V3vV4dJK3IYh945gVfiwHHeql6E8d+sSQIwaDfIAS5pA0HzoYJsiOjxpdqwmI
-	 6QL8qqsXWMRkMgh9k2N69jvZM5Y2vlChQQ5roN6l0gn6sGOOgr4AEyQG+rkhjEWZF/FQh
-	 3k9mis9t8c8IG4DBqp6WWZPIUsTJOj8verUNlLCokcJg24jpC17AAnx6CK7Y8Vt8AMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745237;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+J62z/Jkz+3c01I4ACL/lqe9ScixoNQeZVKeniHWJmU=;
+	b=iwfcNIIYada5D1RorKbfQjr3yOaW92rNgn008nMiIp2vzv544asYwrYdwPkQ+CO3i5O+
+	 350meILpwddZmOrSHthc7hqOjfhdX2oChV3jwa3Ln1/SEky2l7KHmTHSXpvGZ+hVqkhzM
+	 DPPops7O7mqoIpOiiQ/UXTrtrMczDpVRTt7Cc/3Re66mwftIuiKZnxd1d2DaoWgJQfsqt
+	 SfopoWxa8vS8umayiZjsSfgz91YBZ1AxU7E1qXroRHM6mon4oUpeowPlOpE8wjvbzVYaE
+	 tw8rqW5ZqiZUHMaY3TtnTrtZYlK+XKtVt39PZ+Taq5u/EqKATkPaUWc2HmDb9SBsnIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Q98rror/";
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR2PIgoi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8AB606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 15:49:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4939606A31D;
+	Tue,  8 Dec 2026 15:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q98rror/
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so7072427a91.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 07:49:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796744992; x=1797349792; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UsCiwNitViQp3d0vwplxlVvOs29qOwTyvdlLWNOZWZI=;
-        b=Q98rror/R3dQA4pbM85UP3iyzTzSz4I6Y9guVYSlgSCMwo07H5dVulhHxBZQp8DR/Q
-         pniA1LaAEZwlgbDk/Ci/LiZc63H90W4+ejlfGFojEzBvb7Q2cDQidYnU2+LnbcocbUMY
-         Btz/hIbhBoIwbMHm/dSTHVwhQ1arHnGhhchYtmSdEYewtlyoUgZgEXX61CU/JCJrQA6B
-         qLtvPBJdQmHvxDiJ/SUjOZxoiI1xjSM8jvDTZfIxaslwMS0kAp2a6cJhjFcSc4NVdr/I
-         Xiv56vyuTpLf62hoWpRDI70eUI8PKIMNzTM5HyeIc+xJYdy4dstmVuM5WNlBN/2d4309
-         TSaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744992; x=1797349792;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UsCiwNitViQp3d0vwplxlVvOs29qOwTyvdlLWNOZWZI=;
-        b=iCRlHs6I9qDW2lKrCG5Y1mJ95buurfyGEhZ8pSN22pGG3uChrj3wXH1KB4B96F0Ig4
-         JEGS46vltHxKVxcrYGMobMjCJ7Ua9KxkTpwJNTtN7FOVO14Ok4zbm6l2wnhhiys1Ai8y
-         zrPOiIV1ZSB/y6wrGacdRI+r0VsOgVWulWDFIP9hXjrIqhCBsD582FIDTeJg1BE+nCK2
-         yJPTG3qss7OV9ogU/lPMBzDcyJYeCGqNUhUCHle77vFWJ570mWDDm8yYdxcFco/6N86W
-         RaL42BHcvgB0LtEnV5vwPRg2HEDhDDfHfs1S+YbZcGF27wDyhn0hBIYgk86K45/9JhD4
-         dNmg==
-X-Forwarded-Encrypted: i=1; AL+hErEfhwoGdTie6D66zqNE7FLjPdGFTMHwNE4qGNaepD+HCE+1lUf+tvIBKSDcdyCEIMTww3NDB04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ2IuHbnTR3VcHbYU3BZ0Z0vZ0Wc3j0x8pINQhZQQnO5Kuits3
-	UmllyvuQLOJ/ZfZ6+xVXwnZ5nT2AXGYcVhC5kT27vA+mdxCOoP86ZFSiLzYehbxNsZVzIoSHPNS
-	/EU+3pQ==
-X-Received: from pjoj16.prod.google.com ([2002:a17:90a:9090:b0:3b3:b733:4d9])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:570c:b0:3ac:ffb8:183b
- with SMTP id 98e67ed59e1d1-3b5e06a2a1fmr12890070a91.51.1796744991680; Tue, 08
- Dec 2026 07:49:51 -0800 (PST)
-Date: Wed, 9 Dec 2026 00:49:51 +0900
-In-Reply-To: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR2PIgoi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C31B81F00936;
+	Tue,  8 Dec 2026 15:53:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745236;
+	bh=+J62z/Jkz+3c01I4ACL/lqe9ScixoNQeZVKeniHWJmU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FR2PIgoicUXgYZKnijdpsL2r56HBQACvuGLNaqlBOm/k0zL5hcJxhlc5S/NJHmFbJ
+	 IkuQNLMZlFcf0gtLnTxZbqGZlKlqKVd5+uRZGB3lELVDE9Dz2AEoBJJuBL0kNKkdCM
+	 +qc75pOH6LrbIPl5DUSRlRP0/vvvX5Gux87w3QwVCX9IqCi4lWjh1IlOHC3Ayhetxb
+	 W4D54Z4FkLke+E+VH5jNXaWmQuFdC7FwAJ/XFM0Oj+TtC0+R/X6rcYFSpftfj3Y/EF
+	 yS1aaw8gBTcNmYvcgyQbzSiAw15VwxpLKjlR/IjA7w8Hl3rrRf+SglZi1lUEHIqa+d
+	 jtsOrYHDjVrag==
+From: Chuck Lever <cel@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Yingjie Wang <x-professor@outlook.com>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>,
+	linux-nfs@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] NFSD: reject negative thread counts in threads-set
+Date: Tue,  8 Dec 2026 10:53:51 -0500
+Message-ID: <179674522216.351886.8623575308206546433.b4-ty@b4>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261208075517.3737397-1-x-professor@outlook.com>
+References: <20261208075517.3737397-1-x-professor@outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,55 +72,34 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
-Message-ID: <axgm1QpGXowaqNaY@google.com>
-Subject: Re: [PATCH net v2] tcp: avoid table_perturb overflow on single node hosts
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: me@amir.fyi
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>, netdev@vger.kernel.org, 
-	linux-mm@kvack.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 19:35:03 +0000, Amir Hosseini via B4 Relay wrote:
-> From: Amir Hosseini <me@amir.fyi>
+On Tue, 08 Dec 2026 07:55:20 +0000, Yingjie Wang wrote:
+> NFSD_A_SERVER_THREADS is a u32, but nfsd_nl_threads_set_doit() stores
+> each value in an int array that is then passed to nfsd_svc(). A value
+> above INT_MAX becomes a negative thread count. The /proc/fs/nfsd/threads
+> and pool_threads interfaces reject negative counts, but the netlink
+> command has accepted them since it was added.
 > 
-> Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
-> allocate table_perturb"), table_perturb comes from
-> alloc_large_system_hash(). On 64-bit hosts with more than one node with
-> memory, hashdist is set and the table comes from vmalloc_huge().
-> Everywhere else it needs one contiguous 256KB block.
+> Since commit 2c01f0cf324b ("sunrpc: remove special handling of NULL pool
+> from svc_start/stop_kthreads()"), svc_stop_kthreads() no longer checks
+> that the pool has a thread to stop. On a server with a single pool, if
+> threads-set is sent with 0xffffffff and min-threads is zero (the
+> default), svc_set_pool_threads() computes a delta of
+> -(sp_nrthreads + 1). svc_stop_kthreads() stops every thread in the pool
+> and then waits in TASK_IDLE for one more victim that does not exist.
+> The caller never returns and keeps holding the per-net nfsd_mutex, so
+> the server is left with no threads and later commands such as
+> threads-get in that network namespace block as well:
 > 
-> When that block isn't there, for example after many HugeTLB pages were
-> reserved at boot, alloc_large_system_hash() retries with smaller sizes
-> and ignores low_limit. The caller is never told. __inet_hash_connect()
-> still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
-> writes past the end of the table.
-> 
-> I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
-> to fail just this allocation. The table was halved to 32768 entries and
-> the kernel crashed on the first connect().
-> 
-> Switch to kvmalloc_array(). If a contiguous block is free, the table
-> comes from the linear map. If not, kvmalloc_array() falls back to
-> vmalloc(). Either way the table keeps its full size.
-> 
-> kvmalloc_array() was also proposed in 2022, but
-> alloc_large_system_hash() was picked because it spread the table across
-> NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
-> large order pages from buddy allocator"). Now vmalloc() takes the whole
-> table as one block from one node when it can, and only spreads the
-> pages when there is no such block. That is the same case where
-> kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
-> 
-> Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Amir Hosseini <me@amir.fyi>
+> [...]
 
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Applied to nfsd-testing, thanks!
+
+[1/1] NFSD: reject negative thread counts in threads-set
+      commit: 292c84e14099d9e7af809b78f793133dd30f525e
+
+--
+Chuck Lever <cel@kernel.org>
