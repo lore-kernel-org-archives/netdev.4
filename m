@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706932;
-	b=KGlQFqokqXkExFnAa9xv+ngFOaz43DbAr1TAU1E4xMRqBNP0uLWs3RIM/RFpqSHhEtbc
-	 9XqX6Nt85ILSlSBgCJdhRCosqtjkH7k1zzWJFJaqLq3ArxbZhTggMecCvl3Jt+Rue47ft
-	 68INNAQoXvjVpl7FP2/Y0NNXcAcOmnqsdJXhINVLnrw0kXZpZAiUrUVN/qa808UJhS6Oj
-	 lo5AymoIt+Ydbork4J0d2ZcQ+NZKtA/l7l1HYE3AVN04FWHAjtJ6stAhA5zeMVAFIdZLu
-	 NPGIy4kuJlJjUTyyMpg4xTiH8RlW3FI3jtvhyiNin0jq70l2hOZqDB5EYbPpP3jHmDw==
+	t=1796707008;
+	b=wi8QhTrXnf1BX5h29/2l/lBGfZwD8t6XqLdQz3ziDVjipIvNSDP5sAydbiVxqlcVnbpq
+	 3Pbc1TA7V8W8JG5e3MJE8YeW4K7bpKrrHNttynb81qRrE3IVzI+8I53uUsF5qeb12iIHe
+	 9djKM9JUxDPl7haG5aMevUQmGYbMmI2cgcq46fzNCAex7fpeFXLn4cPsmLcTvNzVzkUBy
+	 4vrXShwjmS4KL9z9IGVbroCdu/hXWAvn91dA4x2MMtLriYqfjl/PMhtKIrBS6DWwOulrk
+	 XRjp91+EdT3R3GAbfWESCFGYWLsP7kt/EHL5RjaShk0TJVohdogye6iiAPXfFIk9aAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706932;
-	h=DMARC-Filter:DKIM-Signature:X-Mailer:Content-Type:From:Date:
-	 In-Reply-To:X-Lms-Return-Path:References:Subject:Cc:Message-Id:
-	 Mime-Version:Content-Transfer-Encoding:X-Original-From:To;
-	bh=KLSH9JecsSXY9/xoewQ8PEgAy6n1pWTV4b/Idm9NLTg=;
-	b=wecvGGDZmd5qVvmiSCmVoml3XEk2XLN7nUj7YG+KEHNb9C+DkP4HOjnn66ez5fcsIo05
-	 JNjSWd1y09Q4CG0blrVk22+fX5t28r4lV94sAuXyr7g3Nk7+p3DncJsvj3OpfwJKpG1mq
-	 EU3U2DZFaNDV7nuFeYevOyfBv4Naj7IR7iN3DVGEE7Ic+SD3WDiqhqdqFKNt4EM2PPeGV
-	 Zp5GR+ppt3R7aZb2TYUVc8e5LjULnE5tZr72Tq4ok0aUbJkgB7EogtiwfmaObKffN37Wz
-	 gkr/O7+Vmud0USyNx/SmL/my/SPy1IGJ5ICBED1I+4b2xzdlKSB+0Dpa5Q0iWTaKb7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707008;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=El4padiE0cfP4Yw0Qu9GNwuW1zN7sBmghRS1Ah+Z3K8=;
+	b=pqbE+7Mo9M9Btgx3jar7jBbtvqrjhnM4ndkfhaCwqRYwGfr6eRZPHF0RR4JHtpVKQlF1
+	 EjRv8YY5w+kcXwQyFbb0/svgld3rGHMlXJYTA943D7wyn+QItn0c62hCrUi2jXqL7G82w
+	 FYoyG0+L8T8sbihVRhwON53Wk+kK8vwBwoGjYfW/JqqCSYjhhV8c8IojCyY35GuJaNVGo
+	 3iAwfqzDEg2titNe/mq0pAuHZUhorjeZGTwNRmDJyDii3rmAPKqD7sBiqyqqP7EBIqGVq
+	 f66ayxdqW/1CWtoXYDKvEqZIQwuINTsjGaQdfj0skZP9yVt8SFUbas4tj5LdhnJmfrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="hhc8TB/m";
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MncE+v7x;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043F7606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 05:15:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 043F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26064606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 05:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26064606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=hhc8TB/m
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796706927; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=KLSH9JecsSXY9/xoewQ8PEgAy6n1pWTV4b/Idm9NLTg=;
- b=hhc8TB/msu4085UEEkuIgKWRqrM5yD5K26wuNvz4EQfjCWacidvnU1HfdLdcM/AlCtvk4K
- pzoRrAzlnTLFP02xxunyefj/Ua8DyBGrE5UZmVOTB7DKYuDe44UScE0dcgh2NNcFeDuUgp
- LWkQn7XEX4sVj+RcQrrYHFNYGZiiGNEhVtRO/jGN8TUfxGAsSWJfuN62RHPcl7be6pEY2o
- 4rE/uN1JCjtmJLVjz/A9Jobup1EYnXEbsUUUROTt+3KFSMYBp9E0i8KOMPkal+BT7bTFAc
- lSBhk7YgoXEQ7kvjqGpCwpGvqfsr7uuZ/kFYNeH/7Og27fcWdEgu7Mw0lBcQ9w==
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset=UTF-8
-From: "Wang Liang" <wangliang.w@bytedance.com>
-Date: Tue,  8 Dec 2026 13:14:05 +0800
-In-Reply-To: <20261208051402.62287-4-wangliang.w@bytedance.com>
-X-Lms-Return-Path: <lba+26b17926e+a62694+vger.kernel.org+wangliang.w@bytedance.com>
-References: <20261208051402.62287-4-wangliang.w@bytedance.com>
-Subject: [PATCH net 2/2] selftests: net: cover learned VXLAN FDB migration
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <willemb@google.com>, 
-	<horms@kernel.org>, <shuah@kernel.org>, 
-	<linux-kselftest@vger.kernel.org>, 
-	"wangliang.w" <wangliang.w@bytedance.com>
-Message-Id: <20261208051402.62287-6-wangliang.w@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MncE+v7x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796707004; x=1796966204;
+	bh=El4padiE0cfP4Yw0Qu9GNwuW1zN7sBmghRS1Ah+Z3K8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=MncE+v7xCQKy8hY2i1DSv5RQ5Rbqzyx66jxcu/yCHZVRjfWHwm/j8PmeAfwgTo5jU
+	 E/qHj2mY+sJQR59BmThIRhNniDAJn4IERiP/DDcGaLuj5WqE/2Xvyd5eX6XjXtTzfR
+	 BCHkrX8/Nr8lJKAolmbL7Xns0TXYWNhnLvgEkngfGYZ7DW1HoftiI6d3ePzTUa6Oxj
+	 D0i0re4pSG8TCpwbDcEG2Z6Oi+gBIUb250Paovfo8SIeWJ6BBW5kz08bNauzCV4wbB
+	 7Zc7ADWvfPGWPf+oIgq756MXBnOu3JRpAm7hFld6oYxSlSaQs7n4o1XMQU85oHuuAF
+	 xdGmPy5m7HQKg==
+Date: Tue, 08 Dec 2026 05:16:40 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+From: Paul Moses <p@1g4.org>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org, ncardwell@google.com
+Subject: Re: [PATCH bpf 3/3] bpf: Validate TCP option lengths in bpf_tcp_ops_store_hdr_opt()
+Message-ID: <ozVItSqN_3mervfTv1T5UCcxhKaOkFNAJZaXW1su8GC-8dmENaIMIBKeaD0V7HRCLILOnEgjnRq_8ed5J2yXt3qzIx-rf_i2Rh5wohlU-Hc=@1g4.org>
+In-Reply-To: <DNF261KV95UT.1JQRX4DOQOFAX@gmail.com>
+References: <20261208035253.665405-1-p@1g4.org> <20261208035253.665405-4-p@1g4.org> <DNF261KV95UT.1JQRX4DOQOFAX@gmail.com>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: 0d541932c773cbcc5b26b989b0590b0a94491f40
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,341 +63,132 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-Original-From: Wang Liang <wangliang.w@bytedance.com>
-To: <netdev@vger.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: "wangliang.w" <wangliang.w@bytedance.com>
 
-Exercise a learned MAC moving between VTEPs reached through different
-underlay gateways and interfaces. Warm the destination cache on up to
-two allowed CPUs, trigger migration with an Ethernet frame from the new
-VTEP, and check the FDB destination separately from unicast delivery.
 
-Cover IPv4 and IPv6 outer tunnels and migration in both directions.
-Keep the underlay routes and neighbours unchanged during migration so
-route invalidation cannot mask a stale VXLAN destination cache.
-Disable DAD in the temporary IPv6 namespaces to avoid racing link-local
-address readiness during topology setup.
 
-LLM assistance (TRAE) generated the test script, its Makefile
-registration, and this changelog. Inputs were the VXLAN migration
-proposal, kernel source, and existing networking selftest conventions.
-Prompt summary: construct a network-namespace topology with distinct
-VTEP routes, warm per-CPU caches with CPU affinity, check FDB migration
-separately from packet reception for IPv4 and IPv6, and handle IPv6
-address readiness.
 
-The test was run on two-CPU upstream kernel guests. Without the cache
-reset, both outer families fail the unicast check after migration from
-VTEP A to B. With the reset, all 12 checks pass, including delivery
-after migration back to VTEP A.
+On Monday, December 7th, 2026 at 10:15 PM, Alexei Starovoitov <alexei.staro=
+voitov@gmail.com> wrote:
 
-Signed-off-by: wangliang.w <wangliang.w@bytedance.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/test_vxlan_fdb_migration.sh | 280 ++++++++++++++++++
- 2 files changed, 281 insertions(+)
- create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
+> On Mon, Dec 07, 2026 at 07:53 PM Paul Moses <p@1g4.org> wrote:
+> > +static int bpf_tcp_ops_append_off(const u8 *hdr, u32 off, u32 end)
+> > +{
+> > +=09if (off > end)
+> > +=09=09return -EFAULT;
+>=20
+> Patches 1 and 2 are not necessary. Don't trust your LLM so blindly.
+>=20
+> instead of all 3:
+>=20
+> diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
+> index 432ca07..78f7171 100644
+> --- a/net/ipv4/bpf_tcp_ops.c
+> +++ b/net/ipv4/bpf_tcp_ops.c
+> @@ -120,7 +120,8 @@ BPF_CALL_4(bpf_tcp_ops_store_hdr_opt, void *, ctx, co=
+nst void *, from,
+>  =09op =3D skb->data + opt_off;
+>  =09opend =3D skb->data + tcp_hdrlen(skb);
+>  =09while (op < opend && *op !=3D TCPOPT_NOP) {
+> -=09=09if (*op =3D=3D TCPOPT_EOL || op + 1 >=3D opend || op[1] < 2)
+> +=09=09if (*op =3D=3D TCPOPT_EOL || op + 1 >=3D opend || op[1] < 2 ||
+> +=09=09    op[1] > opend - op)
+>  =09=09=09break;
+>  =09=09op +=3D op[1];
+>  =09}
+>=20
+> pw-bot: cr
+>=20
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443814..0ffc922cc08c 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -116,6 +116,7 @@ TEST_PROGS := \
- 	test_neigh.sh \
- 	test_so_rcv.sh \
- 	test_vxlan_fdb_changelink.sh \
-+	test_vxlan_fdb_migration.sh \
- 	test_vxlan_mdb.sh \
- 	test_vxlan_nh.sh \
- 	test_vxlan_nolocalbypass.sh \
-diff --git a/tools/testing/selftests/net/test_vxlan_fdb_migration.sh b/tools/testing/selftests/net/test_vxlan_fdb_migration.sh
-new file mode 100755
-index 000000000000..52dfa81db26a
---- /dev/null
-+++ b/tools/testing/selftests/net/test_vxlan_fdb_migration.sh
-@@ -0,0 +1,280 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+# A learned MAC moves between two VTEPs reached through different gateways
-+# and interfaces. Warm the per-CPU destination caches before each move and
-+# check both the learned FDB destination and delivery of unicast packets.
-+# No underlay routes or neighbours are changed during migration, since that
-+# could invalidate the cached routes and hide the bug.
-+
-+if [[ $(uname -s) != Linux ]]; then
-+	echo "SKIP: This test requires Linux"
-+	exit 4
-+fi
-+
-+source lib.sh
-+
-+ALL_TESTS="ipv4 ipv6"
-+LOCAL_MAC=02:00:00:00:00:01
-+REMOTE_MAC=02:00:00:00:00:02
-+PACKETS=10
-+CPUS=()
-+
-+cleanup()
-+{
-+	cleanup_all_ns
-+}
-+
-+select_cpus()
-+{
-+	local mask range first last cpu
-+
-+	mask=$(awk '/^Cpus_allowed_list:/ { print $2 }' /proc/self/status)
-+	for range in ${mask//,/ }; do
-+		first=${range%-*}
-+		last=${range#*-}
-+		for ((cpu = first; cpu <= last; cpu++)); do
-+			CPUS+=("$cpu")
-+			((${#CPUS[@]} == 2)) && return
-+		done
-+	done
-+}
-+
-+setup()
-+{
-+	local family=$1
-+	local ns addr
-+
-+	setup_ns local_ns a_ns b_ns || return $?
-+
-+	# Avoid waiting for DAD of automatically generated link-local addresses.
-+	if [[ $family == 6 ]]; then
-+		for ns in "$local_ns" "$a_ns" "$b_ns"; do
-+			ip netns exec "$ns" sysctl -qw \
-+				net.ipv6.conf.default.accept_dad=0 || return 1
-+		done
-+	fi
-+
-+	ip -n "$local_ns" link add veth-a type veth \
-+		peer name eth0 netns "$a_ns" || return 1
-+	ip -n "$local_ns" link add veth-b type veth \
-+		peer name eth0 netns "$b_ns" || return 1
-+	ip -n "$local_ns" link set veth-a up || return 1
-+	ip -n "$local_ns" link set veth-b up || return 1
-+	ip -n "$a_ns" link set eth0 up || return 1
-+	ip -n "$b_ns" link set eth0 up || return 1
-+
-+	if [[ $family == 4 ]]; then
-+		local_ip=203.0.113.1
-+		a_ip=203.0.113.2
-+		b_ip=203.0.113.3
-+		ip -n "$local_ns" addr add 192.0.2.1/24 dev veth-a || return 1
-+		ip -n "$a_ns" addr add 192.0.2.2/24 dev eth0 || return 1
-+		ip -n "$local_ns" addr add 198.51.100.1/24 dev veth-b || return 1
-+		ip -n "$b_ns" addr add 198.51.100.2/24 dev eth0 || return 1
-+		ip -n "$local_ns" addr add "$local_ip/32" dev lo || return 1
-+		ip -n "$a_ns" addr add "$a_ip/32" dev lo || return 1
-+		ip -n "$b_ns" addr add "$b_ip/32" dev lo || return 1
-+		ip -n "$local_ns" route add "$a_ip/32" \
-+			via 192.0.2.2 dev veth-a || return 1
-+		ip -n "$local_ns" route add "$b_ip/32" \
-+			via 198.51.100.2 dev veth-b || return 1
-+		ip -n "$a_ns" route add "$local_ip/32" \
-+			via 192.0.2.1 dev eth0 || return 1
-+		ip -n "$b_ns" route add "$local_ip/32" \
-+			via 198.51.100.1 dev eth0 || return 1
-+	else
-+		local_ip=2001:db8:3::1
-+		a_ip=2001:db8:3::2
-+		b_ip=2001:db8:3::3
-+		ip -n "$local_ns" -6 addr add 2001:db8:1::1/64 \
-+			dev veth-a nodad || return 1
-+		ip -n "$a_ns" -6 addr add 2001:db8:1::2/64 \
-+			dev eth0 nodad || return 1
-+		ip -n "$local_ns" -6 addr add 2001:db8:2::1/64 \
-+			dev veth-b nodad || return 1
-+		ip -n "$b_ns" -6 addr add 2001:db8:2::2/64 \
-+			dev eth0 nodad || return 1
-+		ip -n "$local_ns" -6 addr add "$local_ip/128" \
-+			dev lo nodad || return 1
-+		ip -n "$a_ns" -6 addr add "$a_ip/128" dev lo nodad || return 1
-+		ip -n "$b_ns" -6 addr add "$b_ip/128" dev lo nodad || return 1
-+		ip -n "$local_ns" -6 route add "$a_ip/128" \
-+			via 2001:db8:1::2 dev veth-a || return 1
-+		ip -n "$local_ns" -6 route add "$b_ip/128" \
-+			via 2001:db8:2::2 dev veth-b || return 1
-+		ip -n "$a_ns" -6 route add "$local_ip/128" \
-+			via 2001:db8:1::1 dev eth0 || return 1
-+		ip -n "$b_ns" -6 route add "$local_ip/128" \
-+			via 2001:db8:2::1 dev eth0 || return 1
-+	fi
-+
-+	for ns in "$local_ns" "$a_ns" "$b_ns"; do
-+		if [[ $ns == "$local_ns" ]]; then
-+			addr=$local_ip
-+		else
-+			[[ $ns == "$a_ns" ]] && addr=$a_ip || addr=$b_ip
-+		fi
-+		ip -n "$ns" link add vx type vxlan id 100 \
-+			local "$addr" dstport 4789 ageing 3600 || return 1
-+		if [[ $ns == "$local_ns" ]]; then
-+			ip -n "$ns" link set vx address "$LOCAL_MAC" || return 1
-+		else
-+			ip -n "$ns" link set vx address "$REMOTE_MAC" || return 1
-+			bridge -n "$ns" fdb add "$LOCAL_MAC" dev vx \
-+				self permanent dst "$local_ip" || return 1
-+			tc -n "$ns" qdisc add dev vx clsact || return 1
-+			tc -n "$ns" filter add dev vx ingress pref 1 \
-+				protocol all flower skip_hw src_mac "$LOCAL_MAC" \
-+				dst_mac "$REMOTE_MAC" action pass || return 1
-+		fi
-+		ip -n "$ns" link set vx up || return 1
-+	done
-+
-+	# Resolve the underlay neighbours before warming the VXLAN caches.
-+	for addr in "$a_ip" "$b_ip"; do
-+		ip netns exec "$local_ns" ping -"$family" -q \
-+			-c 1 -W 2 -I "$local_ip" "$addr" >/dev/null || return 1
-+	done
-+}
-+
-+fdb_check()
-+{
-+	local addr=$1
-+
-+	bridge -n "$local_ns" -j fdb show dev vx | \
-+		jq -e --arg mac "$REMOTE_MAC" --arg addr "$addr" \
-+		'any(.[]; .mac == $mac and .dst == $addr)' >/dev/null
-+}
-+
-+learn()
-+{
-+	local ns=$1 addr=$2
-+
-+	ip netns exec "$ns" mausezahn vx -a "$REMOTE_MAC" \
-+		-b "$LOCAL_MAC" -c 1 -p 100 -q || return 1
-+	busywait "$BUSYWAIT_TIMEOUT" fdb_check "$addr" >/dev/null
-+}
-+
-+packet_count()
-+{
-+	local ns=$1
-+
-+	tc -n "$ns" -j -s filter show dev vx ingress pref 1 | \
-+		jq -er '[.[] | select(.options.actions) |
-+			.options.actions[].stats.packets] | add'
-+}
-+
-+send_and_check()
-+{
-+	local ns=$1
-+	local cpu before after
-+
-+	for cpu in "${CPUS[@]}"; do
-+		before=$(packet_count "$ns") || return 1
-+		ip netns exec "$local_ns" taskset -c "$cpu" \
-+			mausezahn vx -a "$LOCAL_MAC" -b "$REMOTE_MAC" \
-+			-c "$PACKETS" -p 100 -q || return 1
-+		after=$((before + PACKETS))
-+		busywait "$BUSYWAIT_TIMEOUT" until_counter_is "== $after" \
-+			packet_count "$ns" >/dev/null || return 1
-+	done
-+}
-+
-+migration_test()
-+{
-+	local family=$1
-+
-+	RET=0
-+	setup "$family"
-+	check_err $? "Topology setup failed"
-+	if ((RET)); then
-+		log_test "IPv$family topology setup"
-+		cleanup
-+		return
-+	fi
-+
-+	learn "$a_ns" "$a_ip"
-+	check_err $? "Failed to learn the MAC at VTEP A"
-+	log_test "IPv$family learn VTEP A"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	# The cache initialized with the FDB must survive its reset jiffy.
-+	sleep 0.1
-+	send_and_check "$a_ns"
-+	check_err $? "Failed to warm the caches with traffic to VTEP A"
-+	log_test "IPv$family warm VTEP A caches on CPUs ${CPUS[*]}"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	sleep 0.1
-+	learn "$b_ns" "$b_ip"
-+	check_err $? "The FDB did not migrate to VTEP B"
-+	log_test "IPv$family FDB migration A to B"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	RET=0
-+	sleep 0.1
-+	send_and_check "$b_ns"
-+	check_err $? "Unicast did not follow the MAC to VTEP B"
-+	log_test "IPv$family unicast after migration A to B"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	RET=0
-+	sleep 0.1
-+	learn "$a_ns" "$a_ip"
-+	check_err $? "The FDB did not migrate back to VTEP A"
-+	log_test "IPv$family FDB migration B to A"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	sleep 0.1
-+	send_and_check "$a_ns"
-+	check_err $? "Unicast did not follow the MAC back to VTEP A"
-+	log_test "IPv$family unicast after migration B to A"
-+	cleanup
-+}
-+
-+ipv4()
-+{
-+	migration_test 4
-+}
-+
-+ipv6()
-+{
-+	migration_test 6
-+}
-+
-+trap cleanup EXIT
-+trap 'exit 1' INT TERM
-+
-+for cmd in ip bridge tc jq mausezahn taskset ping; do
-+	require_command "$cmd"
-+done
-+
-+if ((EUID != 0)); then
-+	echo "SKIP: This test requires root privileges"
-+	exit "$ksft_skip"
-+fi
-+
-+select_cpus
-+if ((${#CPUS[@]} == 0)); then
-+	echo "SKIP: No allowed CPUs"
-+	exit "$ksft_skip"
-+fi
-+
-+tests_run
-+exit "$EXIT_STATUS"
--- 
-2.50.1 (Apple Git-155)
+The repro used both the forged length and the unbounded walk, so=20
+I closed what was actually used. Stable is still untested. I was
+trying to get rid of all these double fetch bugs. If you have a=20
+easy one for this one too?
+
+Unable to handle kernel NULL pointer dereference at virtual address 0000000=
+000000000
+Mem abort info:
+  ESR =3D 0x0000000096000006
+  EC =3D 0x25: DABT (current EL), IL =3D 32 bits
+  SET =3D 0, FnV =3D 0
+  EA =3D 0, S1PTW =3D 0
+  FSC =3D 0x06: level 2 translation fault
+Data abort info:
+  ISV =3D 0, ISS =3D 0x00000006, ISS2 =3D 0x00000000
+  CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
+  GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
+user pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000042698000
+[0000000000000000] pgd=3D0800000043551403, p4d=3D0800000043551403, pud=3D08=
+0000004354b403, pmd=3D0000000000000000
+Internal error: Oops: 0000000096000006 [#1]  SMP
+Modules linked in:
+CPU: 0 UID: 0 PID: 51 Comm: bpf_bprintf Not tainted 7.4.0-rc5+ #14 PREEMPT=
+=20
+Hardware name: linux,dummy-virt (DT)
+pstate: 80400005 (Nzcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
+pc : __pi_strlen+0x14/0x150
+lr : bstr_printf+0x10c/0x3f8
+sp : ffff800080003990
+x29: ffff8000800039a0 x28: ffffc2bbb4849615 x27: 0000000000000020
+x26: ffff8000800ce000 x25: ffff8000800ce002 x24: ffff0000bf9ab134
+x23: ffff8000800d5000 x22: 0000000000000405 x21: 0000000000000000
+x20: ffff0000bf9ab534 x19: ffff0000bf9ab134 x18: 0000000100000001
+x17: 0000840000000404 x16: 0000000120021001 x15: ffffc2bbb4a4f0a9
+x14: 0000000000000008 x13: 0000000000000004 x12: 0000000000000000
+x11: 0000000000000000 x10: 0000000000000005 x9 : 0000000000000000
+x8 : 0101010101010101 x7 : 0000000000000000 x6 : ffffc2bbb458958c
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+x2 : ffff800080003998 x1 : 0000000000000405 x0 : 0000000000000000
+Call trace:
+ __pi_strlen+0x14/0x150 (P)
+ bpf_trace_vprintk+0x84/0x1a8
+ bpf_prog_486d5de60245a025_bpf_bprintf_probe+0x88/0xb0
+ sk_filter_trim_cap+0x158/0x390
+ udp_queue_rcv_one_skb+0xb8/0x448
+ udp_queue_rcv_skb+0x114/0x158
+ udp_unicast_rcv_skb+0x84/0x98
+ udp_rcv+0x3e0/0x508
+ ip_protocol_deliver_rcu+0x4c/0x130
+ ip_local_deliver_finish+0xd4/0x150
+ ip_local_deliver+0x6c/0x120
+ ip_rcv_finish+0x6c/0x88
+ ip_rcv+0x3c/0xf0
+ __netif_receive_skb_one_core+0x4c/0x68
+ __netif_receive_skb+0x20/0x68
+ process_backlog+0x154/0x450
+ __napi_poll+0x44/0x250
+ net_rx_action+0x138/0x2c8
+ handle_softirqs+0x140/0x468
+ __do_softirq+0x18/0x20
+ ____do_softirq+0x14/0x28
+ call_on_irq_stack+0x30/0x58
+ do_softirq_own_stack+0x20/0x30
+ do_softirq+0x48/0x60
+ __local_bh_enable_ip+0x88/0x98
+ __dev_queue_xmit+0x578/0xb70
+ ip_finish_output2+0x45c/0x4d8
+ __ip_finish_output+0x68/0x140
+ ip_finish_output+0x1c/0x118
+ ip_output+0xa0/0x170
+ ip_local_out+0x64/0x88
+ ip_send_skb+0x24/0x90
+ udp_send_skb+0x208/0x2d0
+ udp_sendmsg+0x6c4/0x770
+ inet_sendmsg+0x48/0x68
+ __sock_sendmsg+0x48/0xc0
+ __sys_sendto+0x108/0x160
+ __arm64_sys_sendto+0x2c/0x40
+ do_el0_svc+0x90/0xe0
+ el0_svc+0x20/0x58
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+Code: 92402c04 b200c3e8 f13fc09f 5400088c (a9400c02)=20
+---[ end trace 0000000000000000 ]---
+
+
+
+
+
