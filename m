@@ -1,68 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697828;
-	b=NjGVYTIS7HRnkhpCTySVRrmUd/Egm2obggexIuiY6efnx6CaFECnY/SwUOXcoTKgjYso
-	 ghHKZW9NyHYPvQ3MtwZBIbDNYb+9OaVcdgYkZpR5yzAqHMoAi78bKI/ifMqcM/IgJB3rt
-	 PWaNU5IEbgDtDn4HBwZrlSr4OoevsZaZVwYiRodo+YO8bXQrXnjPx84tYTwMJAjHai+ne
-	 RrnvGDMf+UpUd0xOZJshuL4kNSvgvlel0xQHFdTiTxgfP5iZJsHxet0znlynA8hY/JsZv
-	 abCamwyOhnjBmnPLtFa2RF+C+76WMeVg/IgC+GKcJb+aBsZEm8ucSvd+4gewqcj3mrw==
+	t=1796697934;
+	b=vfAsRCJc5OMDXiYC4Jf0NBhjgW1a8Scs/LpkE9ZX6d8kH/OSdjfTMIQA8IjuafKX4sci
+	 Uf8htGvVExYhTiwUC92u1QwvqnzsEHxMaPGZvLyYxrSUVpLPWlP3eierICeavV9Z1fgo4
+	 ZELSxKB/VoKRHNQ9XyXkPZk6h+Le7UcUYbghKyfnxunc6Z74ZzuuAUWU50fhd/lf/yn+W
+	 cUAnV7CzDkSWR4UTqmVPGuAzcKIsp/23Ly3EbOuglL+2acT4DtmyOQW+NZb6br7LUEFBo
+	 6Lu6jBW7yGrpiBRHp39hGHK1STPnjJy4NyWm9Ic6QktSWHgFH4hUrU2PRPeLNC9pprA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697828;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nAExnb7HncHfHhf57oaxmOGU2lu5rB19ESmeoM/FUwM=;
-	b=034wjXODYT3z6ZffEaVe26Gj6AyRceHNf4w6VwU4+yH1X42uq+I2DKCeqGBsDZHPxrc2
-	 TmaKm5uBnOdS7bd+BsZGecegjmZGMSFnMJ8r/KBYG20o2JiyNn0A1i4FxkZMKWqZTRd4h
-	 6A1xAyJ+6TSMNob/giGe6iQXwYJaZIkt05B7pT20H//Qk783v4v7NjdLBq7dVvFNv6N30
-	 oPMKcqO1odCCjrlJT+JHN2jBT49Ihdj4gjL9XozBMUrpBIXk3NLHDIhjVl2B3yJ6Gllxm
-	 xe1al11xbBsmRLfnITlnpIS34+or0ZPwpVw74avE0upFNSta8ipcSvlvq7Ydd/dXVGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697934;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LIlksM7B352IZe2brr/m3bg3V9Ht1lChdvBUOWoa3SY=;
+	b=3FAcXyJl1grNdMVfDNtbgYEo/9Wvh+hr1gb92Y48sPVCyCESOELexp0DS7lfgSaiXlDm
+	 6IbGCd7xsP9fiKoJLNTvsufzZonSecxG1sn5W5g4wtgO4s8TF4wqlDWbuxayNW6xapVQD
+	 R/ywSqoX1BkfYhYVawMXj39oWJLRe2ovr+DrakyhAI/xQLDCpYqf6YfrTqrpkHEyiVgdq
+	 Px5OlAmFCjRJm/LB24fFUmSMJICHdPlMY7+rgEjIDD9pfnUieQFA4KOp9LoEjZXT1d0YL
+	 s+438NMMVokt5yPx/8WJdcnOFQTbR7sv8iLk9/XSA9aiKqNggw9YmxlgEFUYNtbcNTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fh4t4ifq;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47F56606A6BF
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F56606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g+i84qP1;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D604D606A333
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:45:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D604D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fh4t4ifq
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g+i84qP1
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9495c71055bso73905385a.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 18:45:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=fh4t4ifq7pZsVbxXtUEMyrUwIgcnXMye1112wwyxrLaT00NakDWoflWF2u0YT1fwN3b3rXPOPTUfM
-	 8zAwIUZ/VSG9buEKs+UZoqRqGyTF5DByra1rau8uC8HcEkYg8XQ3XAf+ONaYrGhCQICmRZ4ie8b+W5
-	 0Lq4BtfokwIBy53M=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b176ee1b06-8d6f3;
-	Tue, 08 Dec 2026 10:43:46 +0800 (CST)
-X-RM-TRANSID:2ee36b176ee1b06-8d6f3
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b176edcf77-13ebe;
-	Tue, 08 Dec 2026 10:43:45 +0800 (CST)
-X-RM-TRANSID:2ee56b176edcf77-13ebe
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Subject: Re: [PATCH net 2/2] vhost_net: drop TX packets with a bad header in the XDP batch path
-Date: Mon,  7 Dec 2026 18:43:37 -0800
-Message-ID: <20261208024339.10809-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <OS3PR01MB10251EA8AFAE703FF475BD621E7572@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <OS3PR01MB10251EA8AFAE703FF475BD621E7572@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+        d=google.com; s=20260707; t=1796697933; x=1797302733; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :references:mime-version:in-reply-to:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LIlksM7B352IZe2brr/m3bg3V9Ht1lChdvBUOWoa3SY=;
+        b=g+i84qP1IzkBNifL8s3fwzjXJoL8BAUM0/AiuF94hxug/gPsvl1L62/v6s6fAgMxw6
+         DDVLkDOcm4sR0hABJYMQSBhSRE0akYgozNP4L4ZgluU+MVIqdQH5H7Ebqe0fbc66gAIh
+         iJzM8aaSbHDQX0aDqT2dtLCe1vpmgMXpydQPoYOj2qooZ/1mdHPSXnX770HYEWhPKj5v
+         ubcPMyXLv2t35vjS11sF9AgY6twTYXbfhz5V5yidjiFsFzfA9/jB19fcMhmqBx9Vq4ha
+         cyy4FB7HcMepseMdrpORdmi+LRJHGi9bxlD7bfkaTNaVScMvTPPAvrI60BpsEwpcTaQq
+         QrZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796697933; x=1797302733;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :references:mime-version:in-reply-to:date:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LIlksM7B352IZe2brr/m3bg3V9Ht1lChdvBUOWoa3SY=;
+        b=wEkuYiQy+nmqpqNC+ofQUUfpyZjXLoiYS/eqn+kgnkfTiEK1EQy5RQoNuUFjP50dMW
+         2lPpEHVD26ROoDbbPAe0Vr5UlUgwkxjyNhMvgpVLKl5r+Lg/LPjaMxImbf3ZY3Z9q1p9
+         KWa3hCmQx8zjJNg0ceypTNB621KkNWd4pNNFVIkyoqzxGXMF0enj2raKsSe1KNxV9GgS
+         B4anrEvVw57tq5EPbET01dFTlV4KmAt1MGm8hdf2PwgSgbVHrQVmX658VZWK9HKFkARa
+         UdWUB01T1gnBNgWOgPq4osl8l51ybzY3HtLZtLCyxhs7JUUEadxetH36MqN7S14FTfiF
+         YFRA==
+X-Forwarded-Encrypted: i=1; AL+hErHFIf56Qn+u2m1yI1Zwbps9886BTCFv+oxOxPnxxOiXFrPBYo/qXsmDAjB21U7mLvwP2I30lGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+foBPobT2rvgblhm18hCQIiGmtkuZkNFxPfp/CqdLaYVIXwblp
+	Icd4foCpcN9j2CIfT29JkuuqRBqgpuqIV/5YR7WAAZFN+UmLTeuqoAVT4Jl8KXWz8qU7V5n/5a7
+	n45jU+FMSeQ==
+X-Received: from qkbbi35.prod.google.com ([2002:a05:620a:31a3:b0:93f:1d5e:b3c9])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:319e:b0:949:5e26:e927
+ with SMTP id af79cd13be357-94a82e1b9e1mr1950976585a.73.1796697932594; Mon, 07
+ Dec 2026 18:45:32 -0800 (PST)
+Date: Mon, 07 Dec 2026 21:45:31 -0500
+In-Reply-To: <401a65e5-d994-4869-9b70-0bed9627e289@6wind.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,32 +78,46 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261201040014.10868-1-qingfang.deng@linux.dev> <401a65e5-d994-4869-9b70-0bed9627e289@6wind.com>
+Message-ID: <willemb.2654f107d32ec@google.com>
+Subject: Re: [PATCH net-next] pppoe: make the session ID byte order explicit
+ in procfs
+From: Willem de Bruijn <willemb@google.com>
+To: Nicolas Dichtel <nicolas.dichtel@6wind.com>, Qingfang Deng <qingfang.deng@linux.dev>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Eric Woudstra <ericwouds@gmail.com>, 
+	Asim Viladi Oglu Manizada <manizada@pm.me>, Felix Fietkau <nbd@nbd.name>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-[Resending with the lists on Cc, the first copy reached Jiaming only.]
-
-On Mon, Dec 07, 2026, Jiaming Fan wrote:
-> > +				pr_debug("Fail to build XDP buff: err %d", err);
+Nicolas Dichtel wrote:
+> Le 01/12/2026 =C3=A0 05:00, Qingfang Deng a =C3=A9crit=C2=A0:> /proc/net/=
+pppoe prints the
+> network-order session ID as a native-endian
+> > integer. A session ID of 0x1234 therefore appears as 00003412 on
+> > little-endian hosts and 00001234 on big-endian hosts.
+> >=20
+> > Explicitly cast the ID to u16 to document this ABI, so a static analysi=
+s
+> > tool won't trip on it. Converting it to host byte order would change
+> > what little-endian userspace reads.
+>=20
+> Which tool, and what does it report? If sparse warns on the current code,=
+ please
+> quote the warning in the commit log. Otherwise this looks like a pure cle=
+anup.
 >
-> Missing \n?
+> Nit: the cast does not make the byte order explicit, it documents that no
+> conversion is done. Something like "pppoe: document the raw session ID in
+> procfs" may be more accurate.
 
-Yes, I copied it from the "Fail to send packet" message below, which
-has the same problem. I will add it.
++1 on both.
 
-Sashiko also pointed out that the vhost_tx_batch() call before the drop
-is no longer needed: the dropped packet is not sent, so there is no
-ordering to keep with the batched XDP frames, and the flush only adds a
-used ring update and notification per bad packet. I will drop it too.
+This same procfs behavior exists in many protocols, including tcp and udp.
+All without this explicit cast.
 
-Both will be in v2, which will be this patch alone (see my reply to
-Michael on the cover letter).
+If a real, common, analysis tool trips on this, we can revisit.
 
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-
-Thanks for the review.
-
---
-Haishuang
-
-
+pw-bot: cr
