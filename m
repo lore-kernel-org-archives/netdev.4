@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731853;
-	b=f0dUmaO1o2Ko1OciYThRKrwMgBwftTmbJ+D08OSBC3jJS+eyBcacBQGXyp3sEQ9V2R/7
-	 BCbJ4AW/tVijSj/1PEGpVFswkzd2ToiYNx/J20cVcl5RyexeV3XRRqBFYusnvvz0YkYyT
-	 hYME+cYQi31hoVuKeS9Ov3sc8v37LCI9WEBUnWTqphNH8BNiOycE9+1Tl1UOOGmrksAE2
-	 X+Te7A0+U+VIhqE953CmSqUCYbKMXcVIaSqUUi1H6aLKWHBxxpnR5YDyUktZP510mcwoq
-	 zzdkT0K4zRl2vDXMXHzC2Becvq+qblibTV6u/jIvyR/d0Try2NOzwP16r3DnAFg+s5w==
+	t=1796731857;
+	b=cenxWGDsOtbiR9EANzkVmWg8yFS0Sk+xE8l5KbfhKRcLyZkl1xYUmgZYJ5BjdYxJu4T9
+	 kqNjw9x2d19x2la+YHLY2sKyornakqD0mbcDIZe2Y72OGNHW4zghxVoxwlpkjnjogLBo+
+	 arSBxZ34ByUI1Gl1Simk9xawkDnaKSHVuJcukPO87godozlzVEzaQ+8KiBq20AjRJihLc
+	 wb6PorHa9apizRcxjuOxjUjXQrOB9pG8q65zfinYYZiHytHS/rj29WjaeQdLCAnluEQcW
+	 gqhqbMGlH3Kih/E33jf4/OX9w/98qnkUlukI+gqcVX3giBotya11lDFGhJRSxl+4heA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731857;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ub0egPV8gV2TyV0nj/pSBzAwd1gkDZvl6b2OJIPv+y8=;
-	b=4+akWgyHux9T2XPQsCu3feF/NTvE8K29uWk+rnxKmV0WHhtFhnNaK4gVRMo1ZG7s/7V4
-	 1Eq6CsCP8j6wTrcBMO5wsuJsmeGYeCMh3VzSEvxfn71OSDk6W3qs+SJb7rz2l1npm46/m
-	 00QEl9DeXzbz/a/e1zLkwXRxdxBEANSldXv1vXlIengW0oRKvPSer3wVJ//Mv+aDzLuUE
-	 ZxmSk9qr7Gi3ijC/xKyAY+nukZmYuZDJFU6YELFKhJ2GI+Rs27DXUaKNE4zXVNebFgp4C
-	 aQh6Qwq40i93B3mOn64S5mk3uhvcuNogQSSstWyC8fbB9VDCRdYEKfFgX2GuobTXNNQ==
+	bh=Ji1UWWbIQbll3x/oCZt6gy4wNRRR7vpmvHS4SE++zpo=;
+	b=YclaXNaR5eVYpxUnWcrDrQeDI4HvFzZGDjynctMSSCLl2UCVelFmOreXi4Stod2SfpkZ
+	 ATk+fpKzsp/ABOiJ7bu4ebWBCZDexbfJT05ohpgI2CSJLCgUsavTdCFWd5dLI3lmS/TR8
+	 LM49yBBScWKVboq9xpy8/IsKiNvorX0/7xJ+iFGfIxdmF53DaDpOLtJ//n2lGOFrCkZ9f
+	 HYy1sxrnZ1l8hrHLWrrBtRdlASgh8FgtXaVcKrwYDtYA53xyuTp6dGN/vOZpxLAkNPx/m
+	 /sQtlBZ6MvhH9UzVIFUu4NW5FNyQ0MQc0GDjO8pGjGNltOWQWQri2htou7gy2kpSWjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ISZtRv0C;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LlF2q+PM;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B03606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B03606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAB6606A333
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:10:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EAB6606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ISZtRv0C
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LlF2q+PM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796731853; x=1828267853;
+  t=1796731857; x=1828267857;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=ub0egPV8gV2TyV0nj/pSBzAwd1gkDZvl6b2OJIPv+y8=;
-  b=ISZtRv0CpLPGJ7EKXsY+/4GYCJGgldxo7U81D0AWRrYRob1G4XLjGBtB
-   CTP/3wD/izlM51nOpNEF0tWpV8pIp6rfO6yBmmHXs/r0GuaLwh+W+Bdkg
-   tAjzZwkJKX69hL22cbLbChYPSxVAjDyDGkMeqTJDllIY/4y1ZZmxnwOW5
-   3dN6w1Bc5OfkA4pArJ5phHSLKzTSAxkztyisMY4/IG7jyVL9kSH21Tw56
-   LXaa0xMhM7glsRFTidVQcImS98IQbA31o//srW555kSjwo0yjx4Rn4O8h
-   ewalSH5kW5IhF9xYgIDZhwLtMadCO1+0BDtS0MDiBqXmpYdTrgrZvEEnd
-   A==;
-X-CSE-ConnectionGUID: KrDfEKlRTZyfaUrcg7zH8Q==
-X-CSE-MsgGUID: UPF/o/SHSHmK0m37RBfmlg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5693016"
+  bh=Ji1UWWbIQbll3x/oCZt6gy4wNRRR7vpmvHS4SE++zpo=;
+  b=LlF2q+PMV5Zv1Y3KUewFxF9wxYttxuOmza6osG2B28Su/zdeulTnsvgu
+   anj1uN6s8CD5dQD/2CeSzYdu5XqpZoWbYYAE7ikZHZQ9Nx8ND0R6pcMVc
+   rQSPNH1PkbqJ4O3chkkgU/vhLtYX+pzfEqzLKDS1Ft3/xdWn0338x9Pm6
+   PFwvfrCGRHw6xF3x+H817pXsMQKCFyYYKhH4i0V7eO5g0gyOnj0A6kb3i
+   qTG9hcSM5r5JBAd9ze07N2JoZU4wuJ3PECd/gcBzwFMq1BWKWEsSmrGhY
+   kDUs4HqykCzQLHq5ZBYXMGPXYep9R6Kv6CSEB6nQZ1q65ZFvlRkQbevsD
+   w==;
+X-CSE-ConnectionGUID: WA+3uzv0St2t+QRClb34MA==
+X-CSE-MsgGUID: JT+jD4ZoTbyX3ojJdnKGMQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5693025"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5693016"
+   d="scan'208";a="5693025"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:10:53 -0800
-X-CSE-ConnectionGUID: pHLx7oJ4RDWjusn0x3THng==
-X-CSE-MsgGUID: NZzIwEzsQCuVWtkxfabh0g==
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 04:10:56 -0800
+X-CSE-ConnectionGUID: EoU4dQWfSJi50cU8PBwV0w==
+X-CSE-MsgGUID: B36mTKu7RbOtBT4Vx88n7w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14837542"
+   d="scan'208";a="14837554"
 Received: from boxer.igk.intel.com ([10.102.20.173])
-  by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 04:10:49 -0800
+  by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 04:10:52 -0800
 From: Magnus Karlsson <magnus.karlsson@intel.com>
 To: netdev@vger.kernel.org,
 	magnus.karlsson@intel.com,
@@ -78,9 +78,9 @@ Cc: intel-wired-lan@lists.osuosl.org,
 	anthony.l.nguyen@intel.com,
 	przemyslaw.kitszel@intel.com,
 	jacob.e.keller@intel.com
-Subject: [PATCH net-next v2 08/11] selftests: xsk: check the headers of received packets
-Date: Tue,  8 Dec 2026 13:09:56 +0100
-Message-Id: <20261208120959.1194255-9-magnus.karlsson@intel.com>
+Subject: [PATCH net-next v2 09/11] selftests: drv-net: let xsk cases also run with a copy-mode sender
+Date: Tue,  8 Dec 2026 13:09:57 +0100
+Message-Id: <20261208120959.1194255-10-magnus.karlsson@intel.com>
 X-Mailer: git-send-email 2.38.1
 In-Reply-To: <20261208120959.1194255-1-magnus.karlsson@intel.com>
 References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
@@ -95,141 +95,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RX endpoint checks the length of a received packet and its payload
-words, but not its headers, as they are the headers that the TX
-endpoint generated. A packet that the device segments has headers that
-the device has built, with the IP and UDP lengths and checksums of each
-segment, which a test of the segmentation offload must check.
+A hardware run of xsk.py gives each role that a case lists to the local
+endpoint in zero-copy mode. A feature that copy mode also hands to the
+device, such as USO, which AF_XDP passes to the driver as a GSO skb,
+needs a run with the local endpoint sending in copy mode as well.
 
-Add check_hdrs to struct pkt_stream, for which the RX endpoint checks
-the IP and UDP lengths of each received packet, the IPv4 header
-checksum, and the UDP checksum over the whole packet, which must be
-set. These packets must have a single frag, which holds all the bytes
-to check. csum_add() now also takes buffers of an odd length, as a UDP
-packet can be one.
+Let a test group set hw_tx_skb, for which xskxceiver -l lists the
+tx-skb role. xsk.py runs a case with that role, on a NIC, with the
+local endpoint sending in SKB mode. A copy-mode endpoint needs no
+zero-copy support, and takes net.core.max_skb_frags + 1 frags per
+packet, as over veth.
 
-No packet stream sets check_hdrs yet.
+No test group sets hw_tx_skb yet. The USO cases that the next patch
+adds are the first to do so, e.g. test_xsk.tx_skb_USO.
 
 Signed-off-by: Magnus Karlsson <magnus.karlsson@intel.com>
 ---
- .../testing/selftests/net/lib/xsk/test_xsk.c  | 69 ++++++++++++++++++-
- .../testing/selftests/net/lib/xsk/test_xsk.h  |  4 ++
- 2 files changed, 71 insertions(+), 2 deletions(-)
+ tools/testing/selftests/drivers/net/xsk.py    | 50 ++++++++++++-------
+ .../testing/selftests/net/lib/xsk/test_xsk.h  |  5 +-
+ .../selftests/net/lib/xsk/xskxceiver.c        |  5 +-
+ 3 files changed, 40 insertions(+), 20 deletions(-)
 
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-index 75eb4ee929ce..62b99af7b6a7 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-@@ -141,13 +141,15 @@ void xsk_set_timeout(u32 timeout)
- 	thread_tmout = timeout;
- }
+diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
+index ebde81fa5140..c24d30f77f43 100755
+--- a/tools/testing/selftests/drivers/net/xsk.py
++++ b/tools/testing/selftests/drivers/net/xsk.py
+@@ -24,8 +24,9 @@ sysctl, so the remote endpoint assumes the default of 17. The cases in
+ TAILROOM_CASES size the UMEM tailroom of each endpoint by its own value, so
+ they are expected failures if the sysctl is not 17.
  
--/* Add up buf as big-endian 16-bit words, len being even. */
-+/* Add up buf as big-endian 16-bit words, padding an odd byte with zero. */
- static u32 csum_add(u32 sum, const void *buf, size_t len)
- {
- 	const u8 *pos = buf;
+-With NETIF, the local endpoint runs in zero-copy mode once in each role that
+-a case lists, e.g. test_xsk.rx_SEND_RECEIVE. It binds to the last queue of
++With NETIF, the local endpoint runs once in each role that a case lists: in
++zero-copy mode for rx and tx, e.g. test_xsk.rx_SEND_RECEIVE, and sending in
++copy mode for tx-skb, e.g. test_xsk.tx_skb_USO. It binds to the last queue of
+ NETIF, which each case takes out of RSS, as a TX endpoint in zero-copy mode
+ fills no RX buffers, so its queue drops what it receives. ntuple rules steer
+ the test flow to the queue of the receiving endpoint, and the control
+@@ -100,6 +101,8 @@ VETH_XFAIL = {
+ # Cases not in VETH_XFAIL that size the UMEM tailroom by
+ # net.core.max_skb_frags.
+ TAILROOM_CASES = ("STAT_RX_DROPPED",)
++# The role of a local endpoint that sends in copy mode on a NIC
++TX_SKB = "tx-skb"
  
- 	for (; len > 1; len -= 2, pos += 2)
- 		sum += pos[0] << 8 | pos[1];
-+	if (len)
-+		sum += pos[0] << 8;
- 	return sum;
- }
  
-@@ -1056,6 +1058,67 @@ static bool is_frag_valid(struct xsk_umem_info *umem, u64 addr, u32 len,
- 	return false;
- }
+ @dataclass
+@@ -119,10 +122,12 @@ def _get_cases(cfg):
+     0: SEND_RECEIVE rx tx
+     9: POLL_RX rx
+     33: BIDIRECTIONAL
++    36: USO tx tx-skb
+     """
+     ret = []
+     out = cmd([str(cfg.bin_local), "-l"]).stdout
+-    cases = re.findall(r"^(\d+): (\w+)((?: rx| tx)*)$", out, re.MULTILINE)
++    cases = re.findall(r"^(\d+): (\w+)((?: rx| tx| tx-skb)*)$", out,
++                       re.MULTILINE)
+     if cfg.sw_drv:
+         for mode in ("skb", "drv"):
+             for test_id, name, _ in cases:
+@@ -131,9 +136,13 @@ def _get_cases(cfg):
+         return ret
  
-+/* Check the IP and UDP lengths and checksums of a received packet of len
-+ * bytes at data. The UDP checksum must be set, also over IPv4, where the
-+ * sent packets have none, so that only a device that fills it in passes.
-+ */
-+static bool is_hdr_valid(const void *data, u32 len, u32 nb_frags)
-+{
-+	const struct udphdr *udp;
-+	u32 ip_len, udp_len, sum;
-+
-+	if (nb_frags != 1) {
-+		ksft_print_msg("[%s] header checks need packets of one frag, got %u\n",
-+			       __func__, nb_frags);
-+		return false;
-+	}
-+
-+	if (flow_family == AF_INET6) {
-+		const struct ipv6hdr *ip6 = data + sizeof(struct ethhdr);
-+
-+		ip_len = sizeof(*ip6);
-+		if (ntohs(ip6->payload_len) != len - sizeof(struct ethhdr) - ip_len) {
-+			ksft_print_msg("[%s] IPv6 payload length %u, expected %zu\n",
-+				       __func__, ntohs(ip6->payload_len),
-+				       len - sizeof(struct ethhdr) - ip_len);
-+			return false;
-+		}
-+		sum = csum_add(0, &ip6->saddr, 2 * sizeof(ip6->saddr));
-+	} else {
-+		const struct iphdr *ip = data + sizeof(struct ethhdr);
-+
-+		ip_len = sizeof(*ip);
-+		if (ntohs(ip->tot_len) != len - sizeof(struct ethhdr)) {
-+			ksft_print_msg("[%s] IPv4 total length %u, expected %zu\n",
-+				       __func__, ntohs(ip->tot_len),
-+				       len - sizeof(struct ethhdr));
-+			return false;
-+		}
-+		if (csum_fold(csum_add(0, ip, sizeof(*ip)))) {
-+			ksft_print_msg("[%s] bad IPv4 header checksum 0x%04x\n",
-+				       __func__, ntohs(ip->check));
-+			return false;
-+		}
-+		sum = csum_add(0, &ip->saddr, 2 * sizeof(ip->saddr));
-+	}
-+
-+	udp = data + sizeof(struct ethhdr) + ip_len;
-+	udp_len = len - sizeof(struct ethhdr) - ip_len;
-+	if (ntohs(udp->len) != udp_len) {
-+		ksft_print_msg("[%s] UDP length %u, expected %u\n", __func__,
-+			       ntohs(udp->len), udp_len);
-+		return false;
-+	}
-+	sum += udp_len + IPPROTO_UDP;
-+	if (!udp->check || csum_fold(csum_add(sum, udp, udp_len))) {
-+		ksft_print_msg("[%s] bad UDP checksum 0x%04x\n", __func__,
-+			       ntohs(udp->check));
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool is_pkt_valid(struct pkt *pkt, void *buffer, u64 addr, u32 frag_len, u32 len)
- {
- 	if (pkt->len != len) {
-@@ -1257,7 +1320,9 @@ static int __receive_pkts(struct test_spec *test, struct xsk_socket_info *xsk)
+     for test_id, name, roles in cases:
+-        for direction in roles.split():
+-            case = Case("zc", direction, int(test_id), name)
+-            ret.append(KsftNamedVariant(f"{direction}_{name}", case))
++        for role in roles.split():
++            if role == TX_SKB:
++                case = Case("skb", "tx", int(test_id), name)
++            else:
++                case = Case("zc", role, int(test_id), name)
++            ret.append(KsftNamedVariant(f"{role.replace('-', '_')}_{name}",
++                                        case))
+     return ret
  
- 		/* The complete packet has been received */
- 		if (!is_pkt_valid(pkt, umem->buffer, first_addr, first_len, pkt_len) ||
--		    !is_offset_correct(umem, pkt, addr))
-+		    !is_offset_correct(umem, pkt, addr) || (pkt_stream->check_hdrs &&
-+		    !is_hdr_valid(xsk_umem__get_data(umem->buffer, first_addr), pkt_len,
-+				  nb_frags)))
- 			return TEST_FAILURE;
  
- 		pkt_stream->nb_rx_pkts++;
+@@ -158,16 +167,20 @@ def _reserve_hugepages(host=None):
+         raise KsftXfailEx("no huge pages")
+ 
+ 
+-def _setup_veth(case):
+-    """Return the frags per packet of the endpoints over veth, or report a
+-    case that cannot pass over veth as an expected failure without running
+-    it."""
++def _max_skb_frags():
++    """Return net.core.max_skb_frags, or what xskxceiver takes without it."""
+     try:
+         with open(MAX_SKB_FRAGS, encoding="utf-8") as fp:
+-            max_skb_frags = int(fp.read())
++            return int(fp.read())
+     except OSError:
+-        max_skb_frags = DEFAULT_SKB_FRAGS
++        return DEFAULT_SKB_FRAGS
++
+ 
++def _setup_veth(case):
++    """Return the frags per packet of the endpoints over veth, or report a
++    case that cannot pass over veth as an expected failure without running
++    it."""
++    max_skb_frags = _max_skb_frags()
+     reason = VETH_XFAIL.get((case.mode, case.name),
+                             VETH_XFAIL.get((None, case.name)))
+     if not reason and case.name in TAILROOM_CASES and \
+@@ -228,12 +241,12 @@ def _steer(cfg, queue, udp_port, ctrl_port):
+     raise KsftSkipEx("the hosts reject the ntuple rules of the test")
+ 
+ 
+-def _setup_nic(cfg, udp_port, ctrl_port):
++def _setup_nic(cfg, case, udp_port, ctrl_port):
+     """Take the last queue with both an RX and a TX ring out of RSS and steer
+     the flows of a case until it ends. Return the queue and the frags per
+-    packet that the DUT takes in zero-copy mode."""
++    packet that the DUT takes in the mode of the case."""
+     dev = cfg.netnl.dev_get({"ifindex": cfg.ifindex})
+-    if "xsk-zerocopy" not in dev["xdp-features"]:
++    if case.mode == "zc" and "xsk-zerocopy" not in dev["xdp-features"]:
+         raise KsftSkipEx(f"{cfg.ifname} does not support AF_XDP zero-copy")
+ 
+     req = {"header": {"dev-index": cfg.ifindex}}
+@@ -262,7 +275,10 @@ def _setup_nic(cfg, udp_port, ctrl_port):
+         raise KsftSkipEx(f"{cfg.ifname} cannot take queue {queue} "
+                          "out of RSS") from e
+     _steer(cfg, queue, udp_port, ctrl_port)
+-    return queue, dev.get("xdp-zc-max-segs", 1)
++    if case.mode == "zc":
++        return queue, dev.get("xdp-zc-max-segs", 1)
++    # An skb takes a descriptor for its linear part and one per frag.
++    return queue, _max_skb_frags() + 1
+ 
+ 
+ def _next_hop_mac(cfg, addr, peer_mac, ifname, host=None):
+@@ -361,7 +377,7 @@ def _test(cfg, case, busy_poll):
+         queue, max_frags = 0, _setup_veth(case)
+     else:
+         timeout, xsk_timeout = NIC_CASE_TIMEOUT, NIC_XSK_TIMEOUT
+-        queue, max_frags = _setup_nic(cfg, udp_port, ctrl_port)
++        queue, max_frags = _setup_nic(cfg, case, udp_port, ctrl_port)
+ 
+     if busy_poll:
+         # So that SO_PREFER_BUSY_POLL of xskxceiver -b keeps the IRQs masked.
 diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-index 67bf15c43925..dabd2abab31b 100644
+index dabd2abab31b..e22149762738 100644
 --- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
 +++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-@@ -232,6 +232,10 @@ struct pkt_stream {
- 	 * room for struct xsk_tx_metadata in front of every descriptor.
- 	 */
- 	tx_meta_func_t tx_meta;
-+	/* Check the IP and UDP headers of each received packet, which must
-+	 * have one frag and a UDP checksum.
-+	 */
-+	bool check_hdrs;
- 	bool verbatim;
- };
+@@ -333,7 +333,9 @@ int worker_testapp_validate_tx(struct test_spec *test);
+  * lists after the name. A hardware run gives that role to its zero-copy
+  * endpoint. It does not do the generic tests: BIDIRECTIONAL swaps the
+  * directions, which a hardware run tests one at a time, and the others
+- * skip in zero-copy mode.
++ * skip in zero-copy mode. A group with hw_tx_skb also lists tx-skb, for
++ * which a hardware run also gives the TX role to a copy-mode endpoint, as
++ * copy mode hands USO to the device too.
+  */
+ static const struct test_spec hw_rx_tx_tests[] = {
+ 	{.name = "SEND_RECEIVE", .test_func = testapp_send_receive},
+@@ -391,6 +393,7 @@ static const struct test_group {
+ 	u32 nb_tests;
+ 	bool hw_rx;
+ 	bool hw_tx;
++	bool hw_tx_skb;
+ } test_groups[] = {
+ 	{hw_rx_tx_tests, ARRAY_SIZE(hw_rx_tx_tests), true, true},
+ 	{hw_rx_tests, ARRAY_SIZE(hw_rx_tests), true, false},
+diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+index bc92de5e8323..131c10e3e2dd 100644
+--- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
++++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+@@ -227,8 +227,9 @@ static void print_tests(void)
+ 	for (i = 0; i < ARRAY_SIZE(test_groups); i++) {
+ 		group = &test_groups[i];
+ 		for (j = 0; j < group->nb_tests; j++, id++)
+-			printf("%u: %s%s%s\n", id, group->tests[j].name,
+-			       group->hw_rx ? " rx" : "", group->hw_tx ? " tx" : "");
++			printf("%u: %s%s%s%s\n", id, group->tests[j].name,
++			       group->hw_rx ? " rx" : "", group->hw_tx ? " tx" : "",
++			       group->hw_tx_skb ? " tx-skb" : "");
+ 	}
+ }
  
 -- 
 2.38.1
