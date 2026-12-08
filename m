@@ -1,107 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711868;
-	b=yXeDwbC1iN7UYK3NVmGv2keQnz4+pjFK/3xkWU6E8NPsVQBIqbXZwe+e4VnVxjsTAjlj
-	 rb+oUY2kzOUtmIV5iRWjsiGR3/yIFeAJoqSBT8bPExr0PCxGENskq7T3kK9WMyIRAgq/R
-	 xAuvLwyb5lALdgYrsmtv1USJ4/N5Jy8N6gHvbn3KtACYFVmPIT6PkQYV6Wi3pgaaPEH41
-	 hyiOERMLh60FL9AVHlorKcyHyzKL1I76cSPQ3q0Z89GnIWsTKF3hP1aHOTAEiBYMCIkyt
-	 zNl0ALZLm6cOr6zuHJrTtzu0WKRIaTu5QmAEL3ha0evk7CBt974K6m/M1E71hdM6org==
+	t=1796712073;
+	b=XX3DrGDxtftllYGh0D+/LjLXXuQHALJuUCn7Ftm2y6UiSod5UWry78NTRlQ609bR7H6I
+	 C9MDS+thPnaSpnTKE97yc4aG7TgznEg9fr569cN6P0WkY5YSiB0WetuQBZIN+oU6DzSCw
+	 wEHLC9MZrDW5g7nC9nvr6z7cfadBTRJKcE0fudMkflbu7+B13W0UpwQ5qIKSc7L0kyd1F
+	 Zvc20LaXKhrcdJeZn8kfWQ1OWM5Att5T3ArOkZ7CTMzrNEb7WSw89NA+pUMR0CdMiDz6C
+	 hhiD7dkHAcTLASnF91UILksni97tPW2VbonJ6nsO7NOlTY35CP2zrd/9YJvVUDPvHvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JA3NG4ZQFhVFYzRdIoa208Yg7MaDu/3M3wj0H2hsNOk=;
-	b=x35exuMpTHWrv8pXBJGgomkCQhW0ypDs0WTuo/Ouwp7za653vHBfhrSWc8x/vgA2XzWs
-	 BJSoLqXb367bSBV0+NrXyGZPRq/0zdOvByKtF/vS9awHNCvd+YDEvQS9LxqfwmzaW7BVV
-	 tHzxcIPXazfTSEvrDL1XWF+IWKeBF8YwiI7QGixGNTkkz60V5QMZTpK7WLXIMhclmRCyg
-	 prR4FXxpZW6c9xGJsVjb6AnglJ83CLJroKDSseOvKyEHI1XcPjumUkYPps4juoLjyBcrl
-	 MrNLJUQ4XjhBDAhwe/MEsdpXFeZo9ZL8K6LnP4cntQ4vJKKv4X4SAYNklou31Kc/b8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712073;
+	h=DMARC-Filter:DKIM-Signature:Subject:From:Date:To:Mime-Version:
+	 X-Mailer:X-Lms-Return-Path:Content-Type:Cc:Message-Id:X-Original-From:
+	 Content-Transfer-Encoding;
+	bh=XtJKgo+RszghkC7bQmfmvsJJIC7OGVOT/obVlILJyU0=;
+	b=pGNnE+CjGalBzA6ainjHoe+LVJfAN3+/VelfB1U8p2+VAIdJRAtvwdPPEWbyHGhkXhsB
+	 7IIrsWr0p9QtA3zlXUPqm8HI3MEqDtctxRvNtAS9qY4t7YsGwz7uZ+Vi2DmjoLyi89Gr+
+	 QNUxb/GsHHXYhxPoCLY86jjtZuMvOH4xoJ9Nyv+DUCJHNla0g/rK6mJvVtKkdZryVHHaf
+	 XHZ5vCwExHUGA6Lg08/HqnoZAmMgvc1kZSvhDw89uB8s1GAE5sqXoHtDnnNwgJLuakL+j
+	 PYBEbC4QofGr6pJC7nLmHqFTlE8jof112pev/GuT28onmw5LbLnMAfteWZAl2ll5BLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="auf036/9";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="V04s/rMU";
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7655606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:37:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7655606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78F9606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B78F9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=auf036/9
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso7474422eec.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:37:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711867; x=1797316667; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JA3NG4ZQFhVFYzRdIoa208Yg7MaDu/3M3wj0H2hsNOk=;
-        b=auf036/9h38YYkVL/1eDwFznZwj9k8c3ufZRboPL9AMHFfFuCxJTFz9w9SSEfr/HO/
-         8912/VyfWIPFgSpGUMv50h7IV/79Xcl+UCcuT0xqUGdBspE6gPl4ImE1wq8srB0DImxt
-         h7aaq4xGsDXr2WSv1ztirAwN8Y/WzvfbptPKYL3wJfEzhigHHKuhVknNKKYanc116LIg
-         VpaZzUq+oyR98pfF+VYHv3aqNoBZIWdTZwb6N6j7VpMtEgFy4Vm7xk9vaUhuWEivvVag
-         D2oDTci5OKD+tlVmAOndV+KhZU8a3aEiHFgWMDpUkPQtEl84tnJ5QTCc/mqtxdpQhiGd
-         bJNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711867; x=1797316667;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JA3NG4ZQFhVFYzRdIoa208Yg7MaDu/3M3wj0H2hsNOk=;
-        b=V4cjoA+CCAfSsTZCPizOJaAxopxZhkYgCUhV2ebOWLodgeYShQVzqRWCTxG8FFhwgD
-         qPCiw8RSPY2sDPatQDH1TTHqjnWQcLs/AN9WODAOzhKi0GnN2OrcP6jbAQMsDsn5VUeQ
-         z+EmAQT5VXCgHd6kkyJ1HApcAYhep7PPih3CnfO4qTfBsK+drc+5jA30uaJJXez49yFx
-         K/sFDPUMGvR48OM0iPtcfATn3HGXIo7eSuHZpQG+H8GpzOri6JLuVYZlkIzOdwEfOVWT
-         nBxIbLQpQ230fs/5jHzNuXlw1OAHkcXkZHnXYt6y44pYYkKlHsaw51WgRD7EO9JLmLae
-         03nA==
-X-Gm-Message-State: AB4q+uHMv36iSWgo8kuXrZpyQYi4yaIFq6ueGFRef6vy/GExs4AlmehI
-	VFy2fnxN/pHLK8UTqF+rLnyKVS2zP50xDCgzaHHRJz0cxtOIl/LY7w0u
-X-Gm-Gg: AZFdTZciXx/vJK+e8YlY0hjvJQnyVCSesWVmDUmDSMeeu9Lrr/Ih6P4MuDQOsC0lQQn
-	WJonOvpIwOjpsEqu+wAHn3iZyk2TrDGmh2sBQA73UfK+KBKDzkm3tZfzZ5MZ/xRzbhhmgAScXWd
-	GN6bsod79Mtwt3M+jdPpWGmeF/cQ60y8Dj/VYGXXBA1QKLAwkWpZjYJwGNxhVO/1S0+qxPnma6F
-	htQzzACSf8CWEfST/DcNMaHfEMC35sqeVTa8bsUd4Ssm8XB3Ih7HNSlXJ4BZCJdTrYj7Ou2yrbr
-	tsH/z5MwPggUE6OVoNnRls1aJUrsnoyEx6H05c5+rkpEUWacV5s3y4cXoUuhp7dmlE5dMYOSzOC
-	sIHbuqNqDPu6XUOwrtZpymSSToZq71VMcdKDKW/dgDjrd04lQJ72DCwVWnqK/jxbzt7ZZcx+gQH
-	oD/JWENxkQUFrn+8rlkivKEMaFt+d8rjkLbTNwj7jsEVy8b3wrE3fUDB5iB2L2SdKDwLvUhVRa8
-	Qzvck49FnQq0Whr7BHe4xuFuMImjGR+WDB4QOa/OFaDwJ2u2GC9+iPDUswh9tCEsZrSt38cPa4Z
-	qCKratSeXIoxq9XwFHc4O/NhozaajQsc+fCxe0TuvLr2gdUQOQ==
-X-Received: by 2002:a05:7301:c88:b0:387:3f07:4869 with SMTP id 5a478bee46e88-3875221b1fdmr12010436eec.37.1796711866629;
-        Mon, 07 Dec 2026 22:37:46 -0800 (PST)
-Received: from gmail.com ([2a03:2880:9ff:6b::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm54694972eec.2.2026.12.07.22.37.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:37:46 -0800 (PST)
-Date: Mon, 7 Dec 2026 22:37:44 -0800
-From: Narcisa Vasile <narcisav.kernel@gmail.com>
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Mina Almasry <almasrymina@google.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Kaiyuan Zhang <kaiyuanz@google.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2 6/8] tls: handle skb_copy_bits() errors in tls_strp
-Message-ID: <axeluFAxLz14y8XS@gmail.com>
-References: <cover.1796673102.git.tavip@google.com>
- <27e1ce48dfbdf09cb07d47546ca697f15de2098d.1796673102.git.tavip@google.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V04s/rMU
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796712067; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=XtJKgo+RszghkC7bQmfmvsJJIC7OGVOT/obVlILJyU0=;
+ b=V04s/rMU27Cojw7fk5N8EhZwaQmwleHrbCB4zZHsRWdxVX1tHKqmr+82xfq4uPE98kBp5o
+ wOwfzgVqv3DwvcEeJPQ3Y9g85LXXvCj8A+MpItywjLo4bEEuK7OdFOjxAbuuVPNU8c9Sxt
+ 3JS4n3+nAGz69d8AuCnlG5BPUv4GQmaOJTzWgWS6c19kg2hMkc31drF0jZGex0/GWAVZA3
+ z3iIu0eh2fjZupCmOmlnaCNgejI3r9n5+wQD9MBSs6ppv4xS5LrIgeA4bUTvkvOn21vYOL
+ Spl0nDeKvxJRoHoJQ67EG8Vc2N+BkQWMeB/fNYw/51ak9YHJf5ojagBpYt8CHQ==
+Subject: [PATCH net v2 0/3] net: reject oversized skb head allocations
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Date: Tue,  8 Dec 2026 14:40:38 +0800
+To: <netdev@vger.kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,45 +55,53 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <27e1ce48dfbdf09cb07d47546ca697f15de2098d.1796673102.git.tavip@google.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b17a681+aa8497+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: "Willem de Bruijn" <willemb@google.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, 
+	<linux-kernel@vger.kernel.org>
+Message-Id: <20261208064041.21819-1-zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 08:08:42PM +0000, Octavian Purdila wrote:
-> tls_strp_skb_copy() and tls_strp_copyin_frag() wrap skb_copy_bits() in
-> WARN_ON_ONCE() and ignore its return value. When skb_copy_bits() fails
-> (for instance with -EFAULT on unreadable net_iov fragments in the
-> receive queue), tls_strp triggers kernel warnings and advances skb->len,
-> skb->data_len, and fragment sizes over uninitialized pages allocated by
-> alloc_page() or alloc_skb_with_frags().
-> 
-> Handle skb_copy_bits() failures generically across tls_strp:
-> 
-> - Return ERR_PTR(err) from tls_strp_skb_copy(), tls_strp_msg_make_copy(),
->   and tls_strp_msg_detach() so callers distinguish permanent copy errors
->   such as -EFAULT from -ENOMEM instead of misreporting them or
->   scheduling tls_strp_wq retries, and clear skb->unreadable on the
->   freshly allocated readable copy in tls_strp_skb_copy() after
->   skb_copy_header().
-> - Abort the strparser and return the error in tls_strp_copyin_frag()
->   (before advancing skb/frag lengths) and in tls_strp_copyin_skb() for
->   non-ENOMEM failures, and propagate tls_strp_read_copyin() errors from
->   tls_strp_read_copy().
-> 
-> Together with the existing skb_copy_bits() check in tls_rx_msg_size()
-> and the skb_to_sgvec() check in tls_decrypt_sg(), this handles
-> unreadable skbs cleanly without adding explicit readability checks in
-> TLS.
-> 
-> This issue was found by code inspection while developing per-socket
-> devmem RX.
-> 
-> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-> Signed-off-by: Octavian Purdila <tavip@google.com>
-> ---
->  net/tls/tls_strp.c | 64 +++++++++++++++++++++++++++++-----------------
->  net/tls/tls_sw.c   |  9 ++++---
->  2 files changed, 46 insertions(+), 27 deletions(-)
+tun, tap and AF_PACKET can move payload beyond the page-fragment
+capacity into the linear head. Check the final aligned head size after
+choosing the layout and reject oversized allocations with -EMSGSIZE.
 
-Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+The original TUN warning was found by syzkaller. The TUN code change in
+v1 was validated in an x86-64 QEMU A/B and is unchanged in v2.
+
+Full x86-64 W=1 builds of v2 on the stated net base passed with
+allyesconfig and allmodconfig using GCC 12.2.0 and CONFIG_WERROR=n.
+tun.o, tap.o and af_packet.o compiled without warnings in both configs.
+
+Changes in v2:
+- Add separate fixes for tap_alloc_skb() and packet_alloc_skb().
+- Use the introducing commit for each Fixes tag.
+- Rebase onto net commit af0e40825a48.
+
+v1: https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
+Review: https://lore.kernel.org/netdev/willemb.30d4ad4cfe4a3@google.com/
+
+Zhao Gongyi (3):
+  tun: reject oversized skb head allocations
+  tap: reject oversized skb head allocations
+  net/packet: reject oversized skb head allocations
+
+ drivers/net/tap.c      | 5 +++++
+ drivers/net/tun.c      | 3 +++
+ net/packet/af_packet.c | 5 +++++
+ 3 files changed, 13 insertions(+)
+
+
+base-commit: af0e40825a48afcfc42e15c65d1235b6e1f6981e
+-- 
+2.39.5 (Apple Git-154)
