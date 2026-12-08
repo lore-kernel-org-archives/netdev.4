@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711715;
-	b=IPmYuev4JGQxNyJkhIpBhxAgiQXAJ2zY6GOGoJzyDYUmjP060rjWy3CNbTXuxEZ4ic1h
-	 N/QBA3cTisESfZJhCDZtA90ungRIea2o4VstYb9YSOyxyfy9ihCU8A4eTxKQFCbzb3g2o
-	 fHAIvqOghWh0tlbdVHCVG0e3EXir9ui9DpfnVQ4+7onesDCF4D47gCQyfNSZd/EpZWMQH
-	 Gb0l5GCSiNmZTB1jdspgzU9KBkIsKEXmzjPL8Ze6W3J5grB8ztRRCEHsBS+eGiiiGWF3n
-	 4Y0rS6fC/Mqwkit0At1Qzj1fpR40l+3V5umuEyVkiU9kuJTFITdcXP+8Wa7GCKFCKrA==
+	t=1796711752;
+	b=iw2DYRmr4llDasLvrw8p5Of8rycwQNQVBpxC/gNQRnp9FbGtvuXmwVh7P9nOvKwDQiS2
+	 arODBR4LLK0Y5b/ODYZIiAi69PQd4p79HxXNmpma9InM3EeBWmRIPGJisCP+EpxcWd6/5
+	 T2Uu8x2OwTPl5+Eoml/Lc2ScJF3E1j4YWJbA3ITT9heeC+wc9JJ0Xwrf2kqA60lia2ZWX
+	 oqJ/wWgDaCSJePapqMjg6wGaW70ia3qzssWUN/SyZTH753I+s5648BBl9k3L3g9NcD4Bp
+	 H9ZfEOQCGAg7mAkQoDHG/L4oeJi8HBKyI50Sso/PJK77IOXUPu9tovjo8vDxRPRgIiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711752;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=rxAWtmpKigzeJLCH9gkRqssVOqiWC/CbSowS7agftTo=;
-	b=bguce4C5eDU3grfSZ6iR7OLoNgBrbdHrOtMd7FunJuHf0o6cQ8uivPjzaVTrqXgRAjVH
-	 tRrromEkuGFtoWLRwzVhlWR/nl0yAeVqHgQXd1v5kwqKQzMLMlfJi+aWU8CEHJB4XNPo3
-	 5TRwM+D3G0r2eYgYbD3q6hSK+zr5v7EfXvBcyecf2Ais0gV2aWwe7nTdmeOba4iHufWf4
-	 pN6k6WLeTD3CpmQ86mr+oqqVG/Jk+GKYgV9pcuSCu0N9KQW/4bz5tVZhQ2IMR/I5fERsA
-	 c+bwko4oUQfupOgpehfI0Z5lE/1qXOWb6/lz92d+n1Z+YA+uKdosFPbxB77lBcOzVeQ==
+	bh=d2O8d0KaATHn6P/AniCWHggQ+eYERNBvmifOYNAHkGo=;
+	b=jFZ3D2b/mEVk2UdFxf64yVmlY3KOF3ZxddK8nfF0W6tEZEgeI6aPA0Cj7hsG4lB1K7KD
+	 u3YPoC9XMKXkuIpEXpCnS8YJUEDoJLsWT/pxT6GFsFVrEehyawbWkSMI5Tgg8jM39uYaE
+	 EHvLnDQ5SLC9VN8b0CtMIkOyoVKlBvS0+MYrSprR5bLEMG48OPkxUenhJGaF5NYA8lxZL
+	 DLGhR4NZK0zHEqCfoEOAyKfpG+Htg+HPCiei1aJUGzNMstwqqtgs+Uq3kxpUYX+xQrRkJ
+	 3/fUs6juA4hnbRk5RoBD+wNtAfL2DDnIY87ykQo5infhzKLk6zCqiFLmDwI3EZvqD4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbZd9Lih;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BaeVzFc5;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBD2606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBD2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62313606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62313606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbZd9Lih
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f9938cso4943935c88.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:35:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BaeVzFc5
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385c497bf94so4133038eec.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:35:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711714; x=1797316514; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796711751; x=1797316551; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rxAWtmpKigzeJLCH9gkRqssVOqiWC/CbSowS7agftTo=;
-        b=FbZd9LihI43VSfOM15HE8jZpk+Q6SlYfAFcLZVM/ASE2l7LZ5YYl2y6YLBT3nX32Zd
-         WswQRg0ys7OjOvNKIX2Ig1TI5FQnwJLzISuHeGwmox0F+L7rREY/h4x5p/GjkGkxQnSf
-         i4tHekd9zgVGwndaP5AagcJyWSrhKlHzafbXieVnDluvRxSZVzJFF24sjzpWJCXRWyts
-         aCuShHmrMIF0QurH4ePUT26ovaUv11iIqTjM+imqZocV2vnOsC3mfnHu595iRU1N4TKP
-         BtBSevoxQDta9kGDbt0mEu0LGVgIl7gUzc50xs4QCT9GbvyGBmOo/J8McncZLwA7ufKs
-         AG6g==
+        bh=d2O8d0KaATHn6P/AniCWHggQ+eYERNBvmifOYNAHkGo=;
+        b=BaeVzFc5txjx4Ujbn7T3aFoaZ7VJGzzwwvEIVbg3SPHJRHHtgz07ixcq93Xpph3mzP
+         wczgVpO3/JYiLIhHNZL/z7dbrgzWpCKK1VbToPCxLwWtjx+yG7QGO1iIYzC/Ty0QD3zh
+         f0qDnKnXD6t+EmVo06u16ZanvGy2hXCWHiEpZTHPEfy9uOrVsUP9fhr/q4Y6zqZW4wSK
+         3vJopQ/RjtxGO+I3XCBnvRgOAKIVjdPmjg9JhRGY4VHyv6AAJBRSRkcsrodyBYlvcr42
+         8q6f+VVvjpInGRq7kFQxV2Q7S/vbaXT0OCyf0b5FY26F6/ASatGJmEZZ6AvHRhifg/9p
+         TDEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711715; x=1797316515;
+        d=1e100.net; s=20260707; t=1796711751; x=1797316551;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rxAWtmpKigzeJLCH9gkRqssVOqiWC/CbSowS7agftTo=;
-        b=MlwN76TiCYZFGHuMSAh0X2OeIzytsyW8x/edOL/SS2nHLA/KGOvFd0yvy7KK4fMFMB
-         FxV6d47nmTxDJ7CF7eq2/eCw+BJCLixweaP4lJ3JZI8ou0DNOrgiDon7ApWOjq7krYhC
-         dmKnyed5EHWipuEfk2HM2bBUvTngqaCIpxsiCjU+dDKJ6hg3JnmkXDTBf2xRDi4CDoJQ
-         xNxJz+UYZMQ6BU7HHYIGV6/wfzfS7qmjwxm2gURxtnH4gqLPPPkjjD7IsDUTXBjYmAvm
-         apJTN+fR3dX9GHc7liQmAnXUnmZdG388GYqwoHa7VoxuyQcznx9SGnv3CpkFPcHxqEvY
-         UPBg==
-X-Gm-Message-State: APuU4Z8UrOb3oOP4mE63lZvEJvtOszGTpcoY4vFv/9Yqf8DMcfVFg7Sj
-	w/k+2/X+sE5Wl/Kok9gSMtbzw78JUs8MJNpUU35F+0kl7AMwF+6ppYL3
-X-Gm-Gg: AZFdTZc58PlGvyY54sp1O+u5cJKROt/r+QYe5V9lcMLfESsqV+qNaHRXVzLHEieB8Ld
-	YVxyjYOfq7zYieGd4m2k8OQFP+Sk331XHLlLa6A68i2C13htq5c/EjXhS0x5olKE3THqLrP097w
-	nNP56Rb8DIehmDJjgB7CFRSpsPiS22O0hupjGnraMLtAMWZAjmm8X9otz3vBdiRxIJCc/HNndYB
-	9DsqH6SMplltvFNhsilx4lIYGVVzLvgexvzoJ/0gzFwMmJBWGRBYhOx44V+FPXIo0YXxjDZ4D56
-	C8wh2EdFvho2f6W7JkILUnqXdsncNS77zye40vwcVbmW/EofQRZKOTVhx2XtEARyaJ2n/snA71M
-	kSvRdbeQpvkUN2mMcAlDJgVbM3PnnbVX+IsMCJAirOmn+C0lcHmTHyWyQtqIHeTJJhczjSOQ/sQ
-	67TF6pO+2S5+KFKL27B95JtYmqiX1fudcnMniQsR1Aw6uTXY45jvr4ApYU/G+RjsWsxU8WxlzzQ
-	Vimz7J7idoSqUHhufbcn6AWu9Lfi/oBAuma6mJW7wukRelMmD1sUfUR80ORWPslR1DYHrgZL3+U
-	Ad/j9rllQNXMVmRsLnKDD4lurB/CC7tKEII4/wq8NVjhvmyuxKc=
-X-Received: by 2002:a05:7022:b151:20b0:195:76af:b810 with SMTP id a92af1059eb24-1b5d72339ddmr11920799c88.25.1796711714569;
-        Mon, 07 Dec 2026 22:35:14 -0800 (PST)
-Received: from gmail.com ([2a03:2880:9ff:61::])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm37302605c88.11.2026.12.07.22.35.13
+        bh=d2O8d0KaATHn6P/AniCWHggQ+eYERNBvmifOYNAHkGo=;
+        b=NmlLRk13LABROytr/El+MdoyfsbHFn7M0Nl1lkPnQQFIexyGrIcdEIn4j5UPHJmKdR
+         CCFEWC9wvVECToxaivEmLQbKWnUxZcSlcnnsValR8W/qErOKsc7/dFTFSY8o9PUpwzkT
+         JymZJu55NYo4Tixy6bUBvdCUMl/yORFTAYLhJgsVxXh1MrBlWRyTO2SUPgYWff4ITntZ
+         kiSo8lEhxsETrvPQqAoXILbnKwdQzp00BpiAogPTt/aJrPxxk/nstpY0tTi8IeEgPOzn
+         QrsbnLsBtYrhiElaN4W+J7f9vVoELC71vPhRKYfJkPkfVcni6ABxZVKbbjvX9nN8/B4t
+         9Elw==
+X-Gm-Message-State: AB4q+uEmNGNRtdfc1OXvZijK7lmLGlBIWDzjn1lJCyVmx3pHANsJ00cb
+	LCgwpUMDDfn+LquzvVWcBPXSDBkzDOw7pPtUTSu+ar6IdR/jvzwukkBq
+X-Gm-Gg: AZFdTZeWyAvfb83mlfmWaS4u7WskBAOVpjEswQ2gYyTZrHhJRg/N9bQevaM57m1a8GB
+	BhZOT9pRwb39AqEf3c5fZ6WyTIRlfTsbSSqohVAVxQKc5i2SgGWgsMNqHB4ZoI9gtoNZ9+/wIew
+	P/xuXeiwgYi3nG8jJSigSz2zCBXNBYN30Wctbh4mWvcc81UggZ0BDQW6uuEtQoYPRSVN7xGDdd9
+	cDCXnjq5N6OQFET+tAJa8O0JEaETwSBROze6pVAwDmLocuDTZCwVx5ZVMjvSAPzubmm4RflcQST
+	DQ1l9lwErvgaZPAlhoebtIxxRIal3ScxJhC2BfsnnAInaUSu+Tn0qYpaovsEu7jxc0dJM0f0vW7
+	nCJbo5CgT60cxwoE5SP8ZZfI9LgB/ENA2Ka0hRNInEHUj0XwcLx83L59S2Kgp7fP1a3cPSOHE7Q
+	CJY4bzzz3oV5VSonMqc3owqnS77oetWc3viM+baeILj6j0J0B9Y+M+tYA9+igcaaBK15+fRCwtu
+	2zxGWbw3i/PAQTshpvlkb28vN6qzNzF2NpnLX2feDd/4ZwiDBh+t/iU7LjL380vFtxYWmkmuGrq
+	xkGuyb1Hc7+WeOD1cn3mblorRJ1dU/8zCRddwCKn2DS7VgxgYQ==
+X-Received: by 2002:a05:693c:2d84:b0:386:b089:3520 with SMTP id 5a478bee46e88-38752199c64mr17933402eec.19.1796711751420;
+        Mon, 07 Dec 2026 22:35:51 -0800 (PST)
+Received: from gmail.com ([2a03:2880:9ff:72::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm48752833eec.20.2026.12.07.22.35.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:35:14 -0800 (PST)
-Date: Mon, 7 Dec 2026 22:35:12 -0800
+        Mon, 07 Dec 2026 22:35:51 -0800 (PST)
+Date: Mon, 7 Dec 2026 22:35:48 -0800
 From: Narcisa Vasile <narcisav.kernel@gmail.com>
 To: Octavian Purdila <tavip@google.com>
 Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
@@ -98,11 +98,11 @@ Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
 	Jesper Dangaard Brouer <hawk@kernel.org>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2 1/8] net: gro: free skb on napi_frags_skb() header
- pull failure
-Message-ID: <axelIO6M8C7PQa5y@gmail.com>
+Subject: Re: [PATCH net v2 3/8] net: gro: do not merge skbs with mismatched
+ readability
+Message-ID: <axelRKFi8hcKSurL@gmail.com>
 References: <cover.1796673102.git.tavip@google.com>
- <76a7f6f628d3deb77380244fc3a4ad7c939c7b0a.1796673102.git.tavip@google.com>
+ <b64deb25156a2895f689bea0361f88147888af52.1796673102.git.tavip@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,36 +114,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <76a7f6f628d3deb77380244fc3a4ad7c939c7b0a.1796673102.git.tavip@google.com>
+In-Reply-To: <b64deb25156a2895f689bea0361f88147888af52.1796673102.git.tavip@google.com>
 
-On Mon, Dec 07, 2026 at 08:08:37PM +0000, Octavian Purdila wrote:
-> When skb_gro_header_slow() fails to pull the Ethernet header in
-> napi_frags_skb() (for instance on an unreadable net_iov fragment without
-> a linear header, or a short/malformed packet), the skb still has its
-> attached fragments (nr_frags > 0, data_len > 0). Calling napi_reuse_skb()
-> on this error path caches the dirty skb back onto napi->skb without
-> releasing or clearing its fragments, leaking attached fragments and
-> corrupting length metadata for the next napi_get_frags() call. In
-> addition, napi_gro_frags() passes the resulting NULL skb straight into
-> trace_napi_gro_frags_entry() and dev_gro_receive(), dereferencing a NULL
-> pointer.
+On Mon, Dec 07, 2026 at 08:08:39PM +0000, Octavian Purdila wrote:
+> skb_gro_receive() checks p->pp_recycle != skb->pp_recycle before merging
+> fragments or chaining skbs onto frag_list, but does not check whether
+> skb_frags_readable(p) matches skb_frags_readable(skb). Likewise,
+> skb_gro_receive_list() chains incoming skbs onto p's frag_list without
+> checking readability parity.
 > 
-> Free the skb with kfree_skb() in napi_frags_skb() on header-pull failure
-> so attached fragments are released cleanly with their original recycling
-> state intact, and return GRO_CONSUMED in napi_gro_frags() when
-> napi_frags_skb() returns NULL.
+> If readable and unreadable page_pool-backed segments of the same flow
+> enter GRO together (for example via gro_cells_receive() or a driver
+> sharing a NAPI instance across queues), GRO can splice unreadable
+> net_iov fragments directly into a readable head skb (leaving
+> p->unreadable clear while p holds net_iov frags) or chain an unreadable
+> skb onto a readable head's frag_list. Subsequent CPU reads or
+> linearization of the merged skb then dereference NULL page pointers.
 > 
-> This issue was found by code inspection while developing per-socket
-> devmem RX and reproduced and verified with the accompanying net_test
-> KUnit tests.
+> Reject GRO merges in skb_gro_receive() and skb_gro_receive_list() when
+> skb_frags_readable(p) != skb_frags_readable(skb), matching the existing
+> pp_recycle mismatch handling so callers flush the held flow in order.
 > 
-> Fixes: f55720680080 ("gro: Fix page ref count for skbs freed normally")
-> Fixes: 1d11fa696733 ("net-gro: remove GRO_DROP")
+> This issue was identified during review of the unreadable net_iov fix
+> series and verified with the accompanying net_test KUnit tests.
+> 
+> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> Suggested-by: Mina Almasry <almasrymina@google.com>
 > Signed-off-by: Octavian Purdila <tavip@google.com>
-> Reviewed-by: Mina Almasry <almasrymina@google.com>
 > ---
->  net/core/gro.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  net/core/gro.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
 
-Thanks for the fixes!
 Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
