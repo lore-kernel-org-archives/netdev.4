@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739379;
-	b=nW0cLaDLpRoHftg7mw5z/UNFHlx0br9KoBJERCr50SflqgzNum7JvfUjOy8k/i42iNZB
-	 38BgutZKjaKUJv90cAN0zMhtYKRd4HRsZ5IMWnBBRa4DNEW2zylgI7jvgCNLgrKC0DMdW
-	 SdBKs1X5MovV/bPlYM8l+SfJpfo7zNgmxbymj/6Sqm1A0D157MCjGoThqirSxmUSiXfEi
-	 HRyFkbJCqwnQq1dRB4+8U8LmaN8sxjfpUWC5mrbRK8sVW2K0oOTxEva/d6UVUB+htXQFQ
-	 e3MSgUvuC1czJ2Ko3q6577GVXmgcE5T3poxj9/N2DSQrrKo0bJE3NQoWblWStQoWnwg==
+	t=1796739540;
+	b=1B3yrFiJyomoVyv7hXG0LsWkku1oACVo50bFPcFrEcC9G4q7s+VaWNLvWnliiJJP3DO2
+	 AhJOmtKiq+SHe2dvtMwadlr5K0wFZITdtG624Mfj9+XU/KRpsofw79ViDOPbVblDYL2gJ
+	 YaVUtC0AOHioYjAyg0oiCUROaIeHpgnR4YqBX9DM0PUXsNDCpHiSVRLQXLrnBtYyiGRSZ
+	 5wGejCWt5GLvvkUhEoyHjV9TQAgNAJdKRnp1AJ6FMWvs2TJqSSJNonIw7R35JvPxxpRm2
+	 ej6QxKxRTLSyYQwACVccN4A9pD8LVb7sWkTf68sT0KZ6ST/FnIlfC9Ajhx2V9ymNMKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739540;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=9M49xFa9TXFdLDx4Gf5HGRRJT6mvOdwElQDpMFPPDOU=;
-	b=aeat8JVXliKPlQm7f/IBLXm2c6P2Kj6zNzG4ubkxEb6vIwR++ngGQvDbDe8J1DvHWbEW
-	 KN28oykXuqbZy8gCRc+cUBcq2iXfvWl8RrcGqhLfvAUp8c6oZKYd3ZVnb3naNEwNmWNJM
-	 hWNnQ/xJko4m2Bjoa7fl9/MQ2Cn8k5n5mQazVJX/Jyl59mizYXNlRbwHmmcQqpJtcuR0/
-	 LcwOYrlbkAnuhgKnHLF5xETDcRS83ceyDVHISHggxILDLS2miJloc1fGYNd0jqZHvym19
-	 mOeCMj6/PhrgrQY6D/KngpkNuv9wifmz8iX62HAOIAkwojHOMnfJiZQDEvqDnDB/BIg==
+	bh=6HxURuEEmpeWAWOAXV4FZiiBm1/BOJj3576AdsqSIjA=;
+	b=0B8HLKs45ReQKZZhp1EI90uRhjwBhkgx5Hn4kqVjBsv8gJ7e17M/bIpzLnTlKVRrIPRD
+	 72jT12yNJn6CEH1m5Xmm4uh0qocSoIORSXpG+0I7EZEtS9ri0AQzqH0tURtzMvRnp6Q+d
+	 0Uy4OfXJBNhhzMq6o5FA0d9iN+PfUEuUJg9BkORHHhlQLWnIPcybe/61BlK3nuho3dE+z
+	 adwoyBKpkb9cdw54THGLVchortXqIhjzVx5zexou/CrQ06kJ7jub0lKKrM9Kpt1SWQ/qk
+	 9Dvk9YZzyCIEi3oS+pLtjt5ul5bDqcA3C991FtUWrDUroRNVA1IRCVUYsSS35+eUyzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=W1dmSqRd;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=U5vcM9Ox;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DB6606A698;
-	Tue,  8 Dec 2026 14:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DB6606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF29A606A31D;
+	Tue,  8 Dec 2026 14:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF29A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=W1dmSqRd
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=U5vcM9Ox
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jkLc15sD6zcl;
-	Tue, 08 Dec 2026 15:16:01 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jkLgG5tRhzLmJx;
+	Tue, 08 Dec 2026 15:18:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796739361;
+	s=MBO0001; t=1796739530;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9M49xFa9TXFdLDx4Gf5HGRRJT6mvOdwElQDpMFPPDOU=;
-	b=W1dmSqRdvR+y5tEmp05OpOBTjTZl2QUkgI6CM4chfdt8dNhU/+uz+WTKHfgQKkobPcFOWk
-	7fxLiS5RMHsKWCRD1dBsEemTbBKDnu7Qmq+xJio0rb7Ekf5g315xeGbS1JcBB3uta5OiPr
-	cUJgVdUTSU5WY5UU17cqgFNW7/Y9Y4EXUAOH7ZNK4c2GDGRL6fNjmHsxF8u/r6ijqVo2AN
-	htk3lHHnv/4pyUFyiLRS9Rc87ALQwY9tdU+N5Q7u7tnAcmqZr2vzCfO1sSVGqu1TAF8lh1
-	4fCMVaiSmhT9vagX737O53DgFGWw7y9Kwqn5Ww2TSmEGO4ky/txniI2unLNljw==
+	bh=6HxURuEEmpeWAWOAXV4FZiiBm1/BOJj3576AdsqSIjA=;
+	b=U5vcM9OxQ6rpaKqdivYhVtpscAUjsO73pdLif4+gelm8PaO3eRtrzboHvq31r7grRizeNY
+	5vY6HI/+ZmBUB5P9vVwqq8+EgwSWYjHVzK2WcUeBEGr3CnyN6Itgw0ikUeZhCOM8fr8CBL
+	iwzmia91KPwxEwvod62ZMOs7CADqi5Dd62151UtZZ8wu+WZb2JaapI4joFqLevDdvMeVmV
+	YZiio4q3FuM5BCFhDdSsEA5suCKtpFj1bmrEiAqhCzU/GOcUJ8qE73FP5QeGFDnkrEaZR6
+	tnsMoaeeSVdLH4XettqPVFAuXEOaoiCvKZwS/wmzGbcYAag7ZbQBi7YgnUeQpQ==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org,
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
 	dsahern@kernel.org,
+	idosch@nvidia.com,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
@@ -66,13 +66,15 @@ Cc: netdev-bot+sashiko@kernel.org,
 	willemb@google.com,
 	horms@kernel.org,
 	linux-kernel@vger.kernel.org,
+	dahern@nvidia.com,
+	andrea.mayer@uniroma2.it,
 	antonio@mandelbit.com
-Subject: Re: [PATCH net-next 2/2] ipv6: allocate the flush serial under each table's lock
-Date: Tue,  8 Dec 2026 15:15:49 +0100
-Message-ID: <20261208141550.380197-1-ralf@mandelbit.com>
+Subject: Re: [PATCH net-next 2/2] ipv6: keep a superseded pcpu dst working until its holders notice
+Date: Tue,  8 Dec 2026 15:18:40 +0100
+Message-ID: <20261208141841.384488-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208105623.GA919883@shredder>
-References: <97a514831d146250ac95222f55ee5a9334b624d1.1796382778.git.ralf@mandelbit.com> <179647124393.3146.12155290401829441082@kernel.org> <20261206102533.195090-1-ralf@mandelbit.com> <20261208105623.GA919883@shredder>
+In-Reply-To: <179647386221.3146.9662783054271208111@kernel.org>
+References: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com> <179647386221.3146.9662783054271208111@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,65 +85,29 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jkLc15sD6zcl
+X-Rspamd-Queue-Id: 4jkLgG5tRhzLmJx
 
-On Tue, 08 Dec 2026 12:56:23 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
-> We can avoid bumping the serial number if it didn't change since the
-> last table was walked. It's safe because the check is done under the
-> table's lock: if the counter didn't change, no node in this table can
-> have a newer serial number.
->
-> Untested:
->
-> diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-> --- a/net/ipv6/ip6_fib.c
-> +++ b/net/ipv6/ip6_fib.c
-> @@ -139,6 +139,8 @@ static int fib6_new_sernum(struct net *net)
->  
->  enum {
->  	FIB6_NO_SERNUM_CHANGE = 0,
-> +	/* Allocate the flush serial under each table's tb6_lock */
-> +	FIB6_NEW_SERNUM = -1,
->  };
->  
->  void fib6_update_sernum(struct net *net, struct fib6_info *f6i)
-> @@ -2337,6 +2339,7 @@ static void __fib6_clean_all(struct net *net,
->  {
->  	struct fib6_table *table;
->  	struct hlist_head *head;
-> +	int table_sn = sernum;
->  	unsigned int h;
->  
->  	rcu_read_lock();
-> @@ -2344,8 +2347,11 @@ static void __fib6_clean_all(struct net *net,
->  		head = &net->ipv6.fib_table_hash[h];
->  		hlist_for_each_entry_rcu(table, head, tb6_hlist) {
->  			spin_lock_bh(&table->tb6_lock);
-> -			fib6_clean_tree(net, &table->tb6_root,
-> -					func, sernum, arg, skip_notify);
-> +			if (sernum == FIB6_NEW_SERNUM &&
-> +			    atomic_read(&net->ipv6.fib6_sernum) != table_sn)
-> +				table_sn = fib6_new_sernum(net);
-> +			fib6_clean_tree(net, &table->tb6_root, func,
-> +					table_sn, arg, skip_notify);
->  			spin_unlock_bh(&table->tb6_lock);
->  		}
->  	}
-> @@ -2367,9 +2373,7 @@ void fib6_clean_all_skip_notify(struct net *net,
->  
->  static void fib6_flush_trees(struct net *net)
->  {
-> -	int new_sernum = fib6_new_sernum(net);
-> -
-> -	__fib6_clean_all(net, NULL, new_sernum, NULL, false);
-> +	__fib6_clean_all(net, NULL, FIB6_NEW_SERNUM, NULL, false);
->  }
->  
->  /*
+On Sat, 05 Dec 2026 12:31:02 +0000, netdev-bot+sashiko@kernel.org wrote:
+> A nexthop replace looks like the most direct way for a nexthop pcpu dst
+> to be superseded. Should fib6_nh_release_dsts() also use the uncached
+> list and the deferred release?
 >
 
-Thanks, that keeps a flush that races with no writer to a single
-advance. I'll take it in v2, together with your nit on 1/2.
+v2 defers the release there too. It keeps dst_dev_put though: on
+teardown, fib6_nh_release_dsts may run after the uncached list was
+flushed for an unregistered device, and a dst added then would pin the
+device. Moving the group replace case to the uncached list needs a
+separate path and can come later.
+
+> The commit message says rt6_uncached_list_flush_dev() detaches the dst
+> "like any other uncached dst", but other uncached dsts have a zero
+> sernum. Does the flush path, or the move to the uncached list, need to
+> clear rt->sernum or mark the dst DST_OBSOLETE_DEAD?
+>
+
+v2 makes ip6_dst_check reject a nexthop-object dst whose rt->from was
+cleared, as it already does for other dsts, which covers both the flush
+and a deleted route. It also does that check under RCU.
 
 pw-bot: cr
 
