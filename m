@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.134
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796719672;
-	b=C/0+BLR8/OTZcB/GYTeJ2jH+afBKUja716UkIxn6DQzhPlwb97lYuy5DNS7Y7Pswabcb
-	 LOIdzvzYwTqDN2ozwM81WARBfdN+iBoAYk9PGVPuRBo7dgHwk3OCzt8P/5JCZDTu6bqXM
-	 FbnVsdeQvkOFjvuEcENkJeRPBm76JE0GpJMuhnIIA2FyxFdA5t5NIK81sBr+RumrxijpJ
-	 2gwVB9CUvBpjgGglhClMvkMMSHD+HUyLwWTYx1psttnHIgIIw4y66eVRQpi4s2/kwR2jc
-	 9lq+lIPGfGg0ds2mEPw0VKmbqryqXr/4WerBC38eryptgbkzTPqz1g817jxMNdhH4XA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719672;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=L3wV4EKA6E0fJIPS4+y/3zPHQfR/vuReS2j5zdCTa1E=;
-	b=wkcu1nXIZxd+5gUw+5GpOaJyhF0N/KioHMfWxTBn3x1MGvG3DdSi+w4iFfVtmjJAqSA6
-	 1MyiXFEFpejVBn61zkyAyvJsVfmzDnWl6EGybudqXIAb591zPWe5EN/l5y1VeoIZRG8H0
-	 DUdo1JVgM7toPfewiVIkF6e1peC5dN9ufIvHo8MHQIMGVXMwBByWiLMhiz2RDGmiJWf2x
-	 g3WgK+o6cSkrVFglofD7mLVqxrHztcdRFZOUtEJcnfEV1JJ6pnWf6mOAoLLW8eYYdAr3u
-	 Akltz/KKyhUuMwKZM2ndyhldVA2iq0DKmg2pQpoQML2ivOeycWIvxHLez6uEfzFoPPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kontron.de;
-	spf=pass smtp.mailfrom=kontron.com;
-	dkim=pass header.d=kontron.de header.i=@kontron.de header.a=rsa-sha256 header.s=selector1 header.b=MLOj+yDF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.134
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023134.outbound.protection.outlook.com [52.101.72.134])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796719809;
+	b=JMHhtFCIUcWzXyhYaQZhM75FJXUc+HI9QHLwcFHQ1d6XsekVITRhJfdXPcojFPevxXBi
+	 545LvQhlewSlb1bU1RW8YiIsJGor/bDpmFaajjYY6ozuG6d0zkdfSdJeHD5dPU+PtOr7I
+	 rv5WSS+qlccOQ5AL4iYREk2D/1yPhLN+9yVh01E8ZB23UplwA2nBUafvQuTO+Xr777SSW
+	 wZvu13y/l/7J1spHNoZ3NguhPno3piF8tNXGjjzl14XExZN+ojCn/7Qixovmdm0SAFGaM
+	 itA7d4/cub+DNBeoMwcFfv2QDrcMGk3NJXlo0bMJaaf5sL6XuPeQBohLexI288rJb7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719809;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=a+wlDTFz+Zw8LepWjXvKBBG90faQDzFuDnTdTc1NPTY=;
+	b=ZvbWGkIVsV2vb+qL+A9hGbeLP39yWEYUQ9Q3TCBPG0AqQ2F9fZ6NnNP27cHJYDZ48uXL
+	 Lj34viJI3ScU0C7srsQ+KPscjKyq9zuPIbH9TAqvZqL8XW8pd+ev4x1y8aCovGgDnF0IA
+	 9M7dDXWzU+h22WcfBjTUnaSIFKyEkfwUbhvipXHmaLbpz2ClioJLyCvLC/nIavoPeY8v6
+	 dA2H9ODMvB84h2biID8AOLZr9CK25mmp1cd6nys9u7w/otROgoMK0tmWgJkESrwlncBwT
+	 BAheKluuR11tuRfyhPTgUbXhVHWsCtkmOTlhzd7zzsBwzDs2UM+FrlIANIYJEZNdhHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpWYg3QG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F49606A31D;
-	Tue,  8 Dec 2026 08:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F49606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kontron.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kontron.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E25B606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 08:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kontron.de header.i=@kontron.de header.a=rsa-sha256 header.s=selector1 header.b=MLOj+yDF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DDmHFW0Bju77l9/JYXw7skvVYexLnAPEI5HvgO99rdQsPUXJPidu2oJHFO6E9PlFARZyEiIWP5Qa2D9xGaY11KWAF1DXroOIkq2X4fTPp8Oo07vIVhriu5hXzekKN76ZsFbA+7VTVDBwmufcjyo20ZvgtwiXKX9X57roTtRg5PeoPWb87MJjVLotXkIAFoXYO/ih+wSXZ8MEe6RW7/lBv5/sEY9991g+Gbk9PhMOMrFUqINXiUaHKxPFVk2tvQcpakesdymEASom92eNPJ8i9/h+GAxJXOzrYtN5ta+HEYdj2a+pfKqlOKsjStqOM+mrfct2c9pbzX3h5bVMoh7wXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=L3wV4EKA6E0fJIPS4+y/3zPHQfR/vuReS2j5zdCTa1E=;
- b=VyTSpkeZMlPWU7pjN56dyGT9VeIIMcwdFjt+cE3TaOPI7L/rPmUJWtfx0ndBHYk0H8qJnP2eROJMrbNxl0oMPP2NagIbzAUvUf9kwWPkqcKoh4vdT6SdQGysHjx7AQNe7eE+dgKzN7Uj0+LkbiLw4PToYjtG8gJcvDNiFi794lTdyVcfAIDiMmyeF2qZfMuVEPoJmr+qypj3uhcMu0xQkdLl3WsGudrYPRRQpCzqwrzmzlm01xdR+gO4gWv/fsdmrQ15BtZLnvMADkoO3dIDfSUX/QJYeQbihRZu8n8sZSRHxefjuDQw49hsgAYyVBVTYtSijExCh2UaLFfxsRagjg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=kontron.com; dmarc=pass action=none header.from=kontron.de;
- dkim=pass header.d=kontron.de; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kontron.de;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=L3wV4EKA6E0fJIPS4+y/3zPHQfR/vuReS2j5zdCTa1E=;
- b=MLOj+yDFgeuPWRIFUPI2yxz+RYUm7zSB7iB9Apb4HNiAudvj6a9jB4fekYiS9taxbWFZL39BNyt4YTbKTdIkWUArUqjUIjYvbSVh/qcj9YTYo1xsn8mkLtdZudo4quVvxWf5OFKj6RcfzWU8KD8Lwm6JZns1W4BkWqSS+wDKTg0WzJM2jJcEJaI6fNNTvleov6OlBugpq9l0EMIuHa7AAA7ZMbAEAd5p1YDqvgvKrq/udfJoukKmZxb4m8eMy/StJJfAb/RagRrE43U3YSNRQH/zlnEG5JesSXO7SfWyK/XK82JjU0YYabVd266mOvQs4b0orIQzfpiHeRCYW3LEPA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=kontron.de;
-Received: from AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:1fb::23)
- by PAWPR10MB7769.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 8 Dec 2026
- 08:47:46 +0000
-Received: from AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a276:4ad7:962:da22]) by AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a276:4ad7:962:da22%3]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 08:47:46 +0000
-Message-ID: <cc58bfca-86d0-408f-aaba-c8f3f2d6524d@kontron.de>
-Date: Tue, 8 Dec 2026 09:47:44 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V3 0/7] net: enetc: add i.MX952 NETC v4.6 support
-To: xiaoning.wang@oss.nxp.com, netdev@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, daniel.baluta@oss.nxp.com,
- Wei Fang <wei.fang@nxp.com>, Rob Herring <robh@kernel.org>
-Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Clark Wang <xiaoning.wang@nxp.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-Content-Language: en-US, de-DE
-From: Frieder Schrempf <frieder.schrempf@kontron.de>
-In-Reply-To: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0149.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:98::10) To AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:1fb::23)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpWYg3QG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC3E1F0092B;
+	Tue,  8 Dec 2026 08:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796719808;
+	bh=a+wlDTFz+Zw8LepWjXvKBBG90faQDzFuDnTdTc1NPTY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hpWYg3QGeVitF/Y7pY/Dd/PVNp/3rDTMidt4QecyBB2gaLmYzzvV15N7P7F4zz2N0
+	 QjwzpqAYVjr0dHN3FdsH2Lw2/DdTxbRGq0ZO4T6ko+6yqu1M7VixzT4kWiIXL+b4/y
+	 bekjuYzBpXVctnNYy7cjtZLVLwUxdfRdj4tUcx2T71VsOut8ux+D7ojuC8aPKaxVdt
+	 qwiI63iK7DJSWCJe7cjdz34Hk9jcSvhqOHKqI73DvKJ3zgVSlgCom22+kP9cCfbLTV
+	 YlBq1RLP0zxqsuL5xcgnhW8X8J3xVBGGv43Qgnaaonxr4St8GmbtFT8Iv1RlwOYqdx
+	 qWARQfytxJm3w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3DF23924A7C;
+	Tue,  8 Dec 2026 08:50:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,89 +53,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR10MB4277:EE_|PAWPR10MB7769:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7f4fe885-78da-4fb4-b2f3-bab6ddf39d99
-request-id: 89467658-c236-426b-8f0c-08df5507ee1c
-X-MS-Office365-Filtering-Correlation-Id: 89467658-c236-426b-8f0c-08df5507ee1c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|11063799006|56012099006|18002099003|10067099003|261022113327099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	tgTNVehRyICzj3yZM1PeFozv2mqjGL59lWTbCYzE6uAWwkl8AL3vvW3fN+Sfxvc5xEEd1iNsjQanOEvU3/vn0TGLtpbYtervwA6UZU2w0CcYsUhnQrGZ362zqKl89uauci6jzdv171mCP1EBKfRSHLSRR2j4ltveMT1BXZrGl/gcsCbvXKEsX1n666k4DruND9IP5GIuE4Zv3Hu+tzf5qOi+iiVGWCfg/N5VdFwy668otX3OnJb7KjY3bcjtmXBLKMmhINhkfveGDkjVz/vd1maNPcyy2UEkEIzHAKyc/MWRjvJRLz9+QdnGJ/pX0BosSPivCFEEne/DJNdO85mBKTO4/wOcdjJWB9znTHNNnxGlp7kXU6x4iu6LQyLZbMKvJ7c/jHm4bd/IkxTaOLUFiBGxFdleEQaFofcg7//OpU+WEgvABDGiMw/413rGnEW1d7YRAiKR6SsNA1QflIGGpLibiCbfZ9sADFM/UG5O2yv5qNqL35WpPFonIcP8kwUXba3yxMXzAyqH03GR95Gw3jZCZCMCVN9W1CN/iRmzUpk12CK5t5VsC0qNfU4rbEtHohVEDtY7UXI0UuwaVQ/DwL3rJ2zbBnDOn5BRdh3nZmD8QZrapy3/UoXxkp7dlhTAosxdJ0JY4qvKAd956JLDD8t7Ri1ppo55I7FkR5yVja4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(18002099003)(10067099003)(261022113327099003)(22082099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VDYzVE9FRFJ0cnovc0FVWGsrOGUyc0ptV3pmRkwvZUljME1qR3lXS0N0U0h2?=
- =?utf-8?B?M2ZKM2VCY1FVQkJyL2o2QXBXc3lxTEF3ZnRIS2FPYi9jT0JMYjJYcmpyUm5k?=
- =?utf-8?B?ZnFOSnFNcVJXcU5mRnJsSXROWGlUeWtVZmFPMDRXSlpzd1dIN2Y5KzdGQnFl?=
- =?utf-8?B?ODgwUnJGdFNMS2JndzB3bnUvajJDKzFEQUtFeGs0RGx4blR0VTVNN2RES1cx?=
- =?utf-8?B?a2ZHYnA0ZGhIaVZMSVV1QUtWcU4yQnNkbnZqSXl2Ui81R3RSWnpNOEQ2d0I3?=
- =?utf-8?B?bGplVkdacHIwUFMrSVl4bWQ2TkVBZmQ5VGcyelBSMWlRdDNoK0xoeGMwZUNM?=
- =?utf-8?B?VGFtMHhMck1sbENwNlNtUWsvd2dOaTBQTk5KRVBpYllxT0NiNFNRMzlFMGRD?=
- =?utf-8?B?L3dGaVQ5ck9JMEtWY0FmbmJTbnBlcFZOOTlMSXgxckh3VXFNOFo3UFFQRXl6?=
- =?utf-8?B?TkRMU3NGOC8wdUNtb09BRXBzUXlJNm5UVldlMVFzb2VUdGR0Rzc3WkRjN3Fn?=
- =?utf-8?B?VDU5eHRzMzdiUE8waDhYcVBlQUlXcmFaK2VXaStrV2NTTGs3SW4zRWZmbCtW?=
- =?utf-8?B?OE1tOTFScS9wTTVnRmxYYVBIOVhxSEwvaXhqWDdGcUUwaXhaVW9Wdyt5ejE3?=
- =?utf-8?B?ZERmTDZ5TFhxWkRRQ1IydXRJdEpCTjZ6RTlaUXV1c3pmMGk4VVdacHI5QXM0?=
- =?utf-8?B?bFNVSTEwUkYwZE95cW1QaFltVW50OWduMmNtbXNlYnQwZnFONGxISXNmUzhF?=
- =?utf-8?B?Y2tKLzNNY1NFNVloc01nS2dsZ2lBTmRHc1l6Q2hjZ1NPMDBUR2p6cVkrNXU0?=
- =?utf-8?B?Nm14dERqbnFjL3pOeTUzSEFHZnBycm0yRGhaYlZzdEgzZU81Z2hpd3poUkZL?=
- =?utf-8?B?ek4vZUpFWURIdnF0K2NKN0Y5MkxWSkdKSEVTbGZLSjNNMS9QV2ZyTlRZTzRx?=
- =?utf-8?B?eGg2OW1nSzRpWlB6MVhtUTF4YTJUL1hTQTc0ZnFmV2FqcjFTRlRjeEtIL3RH?=
- =?utf-8?B?UGRmSzZxTGpZTEZQSmhLd0RGc1pvQ3RDTkE3ZU9LMUU3T2hESTUzUGdlVU90?=
- =?utf-8?B?OXJGakorSFo0T1BHbWhNU3dxS3A0YzZDV2xudEpia09OVytteHFYeW1ZTkxU?=
- =?utf-8?B?d0xjcWtndWszV0ZNT0hqWGdJV1NDTHlzQ2ZNYzdKRjQvNldJYVpUMUdDYlJK?=
- =?utf-8?B?TytuUU5iUmtLRFJ6RUZkc09PNGtVeVM1em51VTZQaS9hSWNrZk1QU09TWkRP?=
- =?utf-8?B?Ui85UzhCb00zZmp4QVJvbjdoSFg5ZDR3TEFLL2lEQWxIRTVGR1psTGc5L3ho?=
- =?utf-8?B?YlcxS1EwS0dCTnIvWktVa1Vrd0xVRXN3ckg4czNMZDJUZk1raWNCMTBvTyt3?=
- =?utf-8?B?cS9vbVQ2aS9HNlJCUk1GZ3BsVFFtdmVuVFJVL0tzNzlvY0J4QzZJVW1MVlRz?=
- =?utf-8?B?UEtXYWFqVFBjQ09IS0NYekphTThySWNnRmZEMzc3cS9GZ2Q3MGVwcjBMVHZW?=
- =?utf-8?B?d2svQ0kvczg2MjB0NFVlek5nWDZ2Rit5YnU1YVQzNkpCcHlxWnR0SkVqUXJM?=
- =?utf-8?B?OWlEWEt3K0F2YjN0Y1JZUTRsanNOZjNFN0FSZ004R1gyU3A0K0IyUG8vUHZH?=
- =?utf-8?B?a25ZbnRDRnI5VUlGemh2NkZwbUx3Mk95OTdhaUVBS0xEVFA2ZW1qd0tBRENE?=
- =?utf-8?B?czgxeG1sT2NrNnQ3RnY2TXc0ekhub2NZZFRHUWhFV0tJOFd0MmVWdDRFYndN?=
- =?utf-8?B?Y3ZDcDN6ak1oOGpOSHJzeDZnQWFnTWMwZDJnWmx3VWN0MkZ2SDgvemdUNzY5?=
- =?utf-8?B?cXdsblV2N3hiSW85dWFUblhEY2EvcXBXOWpNYXlFREYvTzFha3VtVGJCSHUy?=
- =?utf-8?B?MHNLcVdmNjR3RExpUVlXd0lLWnBlV0pYVzNOdzN2VEZKL3UzWlpadnBzY0lv?=
- =?utf-8?B?MzFxZm1PcjhVQ2p1dUFOWUlXaHVNRHRuV2FUZkJ2L3ZPbndVNHRibVlLQ01j?=
- =?utf-8?B?R3pZUkVsUXJDK01mSG5MRGYrZkJGL3htekVnMTVYUHVWdE45bVNqbVF6em80?=
- =?utf-8?B?RFFheFA3S0VMejlSTXgzN3c1QkU3YWxodXpvWEpsWUpRdmVyYVlpZDJPU1E4?=
- =?utf-8?B?cTl2T0xmaFdDVEg4aHVjSTFWS2FDeXVSS09nN0dFRUR4bkk5YmNSZVRlcSs2?=
- =?utf-8?B?YmVMMVpMbVpFSStPUVN1UllwZStHbE9aejBtZ2FKTnBkc0RGWjFWN0IvTGpq?=
- =?utf-8?B?andxTXhxanM1SElqMDI4VzRncTVZUjZJUU05UVZlOXlSNnVmMHRvMGlvMkpy?=
- =?utf-8?B?czgxTXQxamM3N09GdGN0cnllUGVmNWtOSVN6Tyt0NlVhbDJxWkxCc0VTOUxo?=
- =?utf-8?Q?SJofQVxyZema4Pls=3D?=
-X-OriginatorOrg: kontron.de
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89467658-c236-426b-8f0c-08df5507ee1c
-X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:47:45.9437
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 8c9d3c97-3fd9-41c8-a2b1-646f3942daf1
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: p/OSx8nmq9cNeSaMCccJrWraFYtGjJe3r9Jluj3dNQDTzAHfHBalzkU2yMPDLZZx4adln7D6HYxYzlKMGTCctryRVhDXdqKYIoTrCTRp4jM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR10MB7769
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 01/15] Revert "batman-adv: tt: drop ADD+DEL
+ events of
+ never announced clients"
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179671980765.572336.1984646538792859193.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 08:50:07 +0000
+References: <20261206163954.1957972-2-sw@simonwunderlich.de>
+In-Reply-To: <20261206163954.1957972-2-sw@simonwunderlich.de>
+To: Simon Wunderlich <sw@simonwunderlich.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, sven@narfation.org, sashiko-bot@kernel.org
 
-On 07.12.26 10:27, xiaoning.wang@oss.nxp.com wrote:
-> From: Clark Wang <xiaoning.wang@nxp.com>
-> 
-> This series adds Ethernet support for the NXP i.MX952, whose NETC is
-> revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
-> the following ways:
->  - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
->    (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
->    single IEEE 1588 timer;
->  - the NETC system clock is 133 MHz instead of 333 MHz;
->  - the reset value of the ENETC 0 Tx byte credit registers is too small
->    for jumbo frames.
-> 
-> The DTS patch set will be sent separately after this series is applied.
-> 
-Tested on the i.MX952 EVK with ENETC0 (RGMII, RTL8211F). ENETC1 and VFs
-not tested.
+Hello:
 
-Tested-by: Frieder Schrempf <frieder.schrempf@kontron.de> # i.MX952 EVK
+This series was applied to netdev/net-next.git (main)
+by Sven Eckelmann <sven@narfation.org>:
+
+On Sun,  6 Dec 2026 17:39:40 +0100 you wrote:
+> From: Sven Eckelmann <sven@narfation.org>
+> 
+> This reverts commit a859ae9d28de739ad791a5f83482808665d706f9.
+> 
+> The reverted commit assumed that the other nodes never heard about a
+> client whose initial ADD is still queued. This is wrong for a roamed
+> client. The previous originator already got a ROAMING_ADV when the local
+> entry was inserted:
+> 
+> [...]
+
+Here is the summary with links:
+  - [net-next,01/15] Revert "batman-adv: tt: drop ADD+DEL events of never announced clients"
+    https://git.kernel.org/netdev/net-next/c/13b9ce09ce6f
+  - [net-next,02/15] batman-adv: remove unused debug log setup declarations
+    https://git.kernel.org/netdev/net-next/c/f825b25e79c3
+  - [net-next,03/15] batman-adv: tt: don't allocate for updates of queued local changes
+    https://git.kernel.org/netdev/net-next/c/2625a04e8b8f
+  - [net-next,04/15] batman-adv: tt: fix return value of batadv_tt_init
+    https://git.kernel.org/netdev/net-next/c/0d5f9b5aa492
+  - [net-next,05/15] batman-adv: tt: commit sync flags of local entries with their ADD
+    https://git.kernel.org/netdev/net-next/c/6045a2214b1f
+  - [net-next,06/15] batman-adv: tt: limit response for other node to single TVLV size
+    https://git.kernel.org/netdev/net-next/c/9fcba998a587
+  - [net-next,07/15] batman-adv: tvlv: don't send unicast TVLV with truncated length
+    https://git.kernel.org/netdev/net-next/c/85076dd71aeb
+  - [net-next,08/15] batman-adv: bat_v: don't compare throughput of neighbors by subtraction
+    https://git.kernel.org/netdev/net-next/c/67e12091cf8d
+  - [net-next,09/15] batman-adv: mcast: document rtr want lists in want_lists_lock
+    https://git.kernel.org/netdev/net-next/c/8aa43c24f21a
+  - [net-next,10/15] batman-adv: tt: sync requirements of unhash helpers for local entries
+    https://git.kernel.org/netdev/net-next/c/94fe57c741e4
+  - [net-next,11/15] batman-adv: tt: clarify uncounted state of new local entries
+    https://git.kernel.org/netdev/net-next/c/e242408d6cf5
+  - [net-next,12/15] batman-adv: tt: mention purge of pending clients as concurrent removal
+    https://git.kernel.org/netdev/net-next/c/ffde92c2e049
+  - [net-next,13/15] batman-adv: unify kernel-doc about refcount of returned objects
+    https://git.kernel.org/netdev/net-next/c/b75e67c0272e
+  - [net-next,14/15] batman-adv: fix typos in kernel-doc
+    https://git.kernel.org/netdev/net-next/c/6be09aeedc43
+  - [net-next,15/15] batman-adv: correct kernel-doc of return values
+    https://git.kernel.org/netdev/net-next/c/a450dfb62857
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
