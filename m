@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693414;
-	b=xrUFXkCJm8gQ5PG+Sm13aWNpggF3j8s8WFcSE0FKz23iSzSd2Fs1i5BIg5vjVm/2ebzs
-	 CYtFNqPEuZeXDDb4VL9dKoPTIODcaNGLse94kxU/xg+JpggcHiaLIHjwtXIAqth+/nI/C
-	 B0tXNSzptOP4qYhUdPlnYekd0iyNhUB7i/bvDRgTFzCR93G647uYJEBCZZ7wuYi6Manav
-	 6SPhWqTWttD13NqwpLHOo6xZImKEL/bdHqt2n4WLGmb2BpwC4HEmRoL1jrrL2cL23bgRz
-	 539ceKlQe6pRzVot3oOJZeDrRO2mA+f9AyKZaVjtNHFVeuUbUjX4tjNsXffngT1n8cg==
+	t=1796693415;
+	b=1C3OOT8r5PaLBeoFSYE3F+s51Bz6DiVmyMl45SveBwcrgWiUuGGvwvojXlP+RDrOdaTZ
+	 zGUjo8iTeWCmeC7chIy5phchOZwkN2FVBoCLhj0DYKY1ipq7wDJ6YG9YBsHhHBSyHUBud
+	 W61JA4bvMMVgIflt3CPX8d6KoUxa9HAhUROs4d+pnlA0wpGDueXownaQJS9yo9Rt2CLjQ
+	 EfvddECn1IwghanYoRFwd2yAK6cwmnhE+7njjI+A94cg64HbASQXnd30072XbIoPeZLRY
+	 KVGkZKjBXJ+RAG4jcv3WBsP/KRzjNjBVkWdKcSOfeLJTh0DaXpkWojeq01/oiRSg9zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693415;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
-	b=b21MalXwLi+RuYkj/901XUfgBeJk9plcvBYF7K2tmQ4ZUo1bFeHer6N4wVr2F6Th+H0G
-	 zbyPS301YoNpoJH9KNzrdoOY05pBUYZ+Us+r63g21eohqaF0G19VuXodKlmAxBbHuff7W
-	 bgyYh/7IfYuFr7MKuyv7flcegX/yBQE2UnyEwatP+7fN37bMbpnghxROaBfV+C4SdLDZL
-	 Tyn0dQXHl//oJ976uAp6wAOEcLA9R6Sevli1O/ARquW0KkZC+OH32AOKpibiPMn4g/a3j
-	 V/FYbexkNF5LkwS4D5DYh8Lb4Y4odVfBbZBCSRl08XHUY/LU0c2jQLHuv0v50rMAeeg==
+	bh=+eX2FwuKdNE3Ji6yO+v+RJ1kxxe8o3z5KxQKms86cp8=;
+	b=LtMXXCwOdMd5FWNUYgqzLKyEca3l1VMWqWlKl84JsplBXhYLGKJn7iUzIun6w6/VoylU
+	 oAJrKh6m712v++SxmjG49vxpgEoOiZNhFTzlqGM9H7GEj7lgPRff66YXDgNdVlubir5F+
+	 ijnliJsjSU/yMStlt9pXUI3P5nR/yayD1xF5aWoriUnAMGKV8vvkOZFx7DREBQozo7yCy
+	 IflKOY8E+WBJNSU/tZWUB2eUdHFxsbKrsGmvwaCcwCM/Nz+v22Fr2ukVsoH9b9sgSXDqO
+	 VpI/GwIM42Im07yaq5xh3JulI2/ISoFSP95n1hDvpXiS5KLfAYnJVpWBRck5pn4zTDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0VhaJy2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48924606A68C;
-	Tue,  8 Dec 2026 01:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1745606A33B
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9EA1F00A11;
-	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0VhaJy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64BDC1F00A11;
+	Tue,  8 Dec 2026 01:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693413;
-	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
+	s=k20260515; t=1796693415;
+	bh=+eX2FwuKdNE3Ji6yO+v+RJ1kxxe8o3z5KxQKms86cp8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nPyRIHVcFnHY5gwxhoERXQ0g/q26vOMYF/KaeGi5S15IW19eDGv5P3ESc4ZB8JjPu
-	 +e67wiYTY2yNjPysRN5mRe3iEoROE1o2lyjwvBZwxQeEfTspzH/3YFzSXzCE0Md04a
-	 QOa3v3AHEEJ6FieHavIra5eGdXv/hTXPJSXeBs3ws4VvE4f+VLnIu4sO4+cIfwCbnm
-	 6ECUXYYiaqhItUoqUNNvHFexEDyCRn1n+QcKUB6Q8vD9jqnccOXxGfzHbuJtNEpV6p
-	 AQXAbl3O2X4vypQwAgsKATdav5BoyMVBzdAwPg2FCNH+tyRcrgYm+AJ+Xp1nD8GxNl
-	 kV81udlDDT3zA==
+	b=B0VhaJy2rO7nBYSx9Goc2UA+62soRdzMa1CTatFiPFYVx/jQ0ji28w8vqai+2sDbO
+	 EYq+Dj86/YDX0ayxu6yNzisy49zB40MfwrObrDykOpbzRLEJ+TnthCVqm9z9VAal1v
+	 Zbzt47fQhfNLwaPiK6DqsAuz9mp9P8ckYrmXwRgLcyNAhd3tmhcYbXKw3owUh1biim
+	 EE4XvIvjWmbOqBThhB0PCpo3ylBw1jSY6YyPUaEK5n0J4nGp0E/nf++ePevjMy1TEy
+	 DkLIMkBfvIbaYRk9CM7wjKuUAKN9UjlePCdqRtcr5IP88yVm+RfhQLU5jDcCtDCNww
+	 MlGAiSP/+8ZkQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C733800466;
-	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B123800466;
+	Tue,  8 Dec 2026 01:30:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
- request
- fails in xmit
+Subject: Re: [PATCH net] net: cirrus: ep93xx: fix the probe error path
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669341239.393359.13532549709589429022.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 01:30:12 +0000
-References: <20261201174325.1434854-1-irogers@google.com>
-In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: horatiu.vultur@microchip.com, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- elkin@google.com
+ <179669341390.393359.17512882995492990218.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:13 +0000
+References: <20261201-s2p-v04-v1-1-23946f9466c9@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-v04-v1-1-23946f9466c9@mbzuai.ac.ae>
+To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: hsweeten@visionengravers.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, linux@roeck-us.net,
+ miquel.raynal@bootlin.com, linusw@kernel.org, krzk@kernel.org,
+ jeff@garzik.org, buytenh@wantstofly.org, andriy.shevchenko@linux.intel.com,
+ vkoul@kernel.org, nikita.shubin@maquefel.me, arnd@arndb.de,
+ netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  1 Dec 2026 09:43:25 -0800 you wrote:
-> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
-> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
-> skb, and lan966x_port_xmit() returns that negative errno directly from
-> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
-> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
-> is never freed or requeued, leaking the sk_buff and its socket
-> sk_wmem_alloc accounting (which can eventually stall the sending PTP
-> socket once its send buffer fills).
+On Tue, 01 Dec 2026 02:57:25 +0400 you wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> 
+> ep93xx_eth_probe() maps the registers before it looks up the PHY and
+> allocates the net_device. The early returns for a missing "phy-handle"
+> or "reg" do not unmap them. The error path calls ep93xx_eth_remove(),
+> which does nothing when the allocation failed, and does not unmap the
+> registers when reserving the memory region failed, because the mapping
+> is stored in the private data only after that.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: lan966x: Free skb when PTP TX timestamp request fails in xmit
-    https://git.kernel.org/netdev/net-next/c/a0e707594f4e
+  - [net] net: cirrus: ep93xx: fix the probe error path
+    https://git.kernel.org/netdev/net-next/c/24db371f0ed1
 
 You are awesome, thank you!
 -- 
