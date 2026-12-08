@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749935;
-	b=bV4dzcS06M5Z86EZz568spKOH9Yzz4ZRJqbiBH3wYaQ2ZHfs2YTAYYCv3nPbSy5CxbI4
-	 BpkQahUlFiUMcqf3tZxDRHEkTyhyOCm1+I6MOKxOpgLU8lRMaD5By2zFTcdaeBGZebQji
-	 N/fM9UuXJDIhrAJ9+n9EezB9MOSonnUU3iqmjerS20oySa3LIEV22wfcNBQkEtxt0JQhP
-	 MammNMQz7UKcH9tSL6vtReOXSSWHc8PENHF0DNH7dzyq52wn9xl6q2mTN/WosQDwpKSA0
-	 c1/ZBq1+A4auXUGE4r37073lNLxX8Cqlk0JGzcZn76lC8k/wRAhGzh8+kQkC6yGswLg==
+	t=1796750105;
+	b=0YCcL+ivqAQEelnpJoos/TRr0YNX9Fo8GhQMhcFWRCNnGHArFq9a7oV0LIRhNezxtIDn
+	 yTBPLw0YY7FMM/Woc2XiNjGkklQpIzBclg3mbnTOsWAA9s3RPwm3CCZbYDoW3GxiJUK8s
+	 nxsTM4+Zialn5162uE7vt0/cHPQxpHoOpxrQHmjKDDUjVSle97aCzbG48sO6TT1UYYzGg
+	 5kTacBTcvvw+jaNqw+UmyOS8E31PHg2yJVgJUcPjpBCmz9NABIoGsnmo2+AyrNiLvC4wG
+	 6GxK/y0Sy8DHtw0xE66bTxzE+anad1CAl00fOZyiA0122IxJIWzCGIfFZ6DRYn7qsag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749935;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=HH425Jpiv/hR4h28Dm2+URKxJCqNNE1z7FPG5w5o2MI=;
-	b=LiLlj41z2sALVr4bllT2990s604sSQ4MKaOX+DcyhYw9XqOFFhnAfOdBjl5jN6wNd0Qt
-	 TmUH7vowEVJJGWwTbhybfLdIR8/3BeKfPqbU0FPTaDYDT8N0axU3wTe+h4toPz9DCxwMo
-	 2oo3sgdOqznSz3RY13UrrPAH/e4q0svqyS4SCYIfEEt3oYcY4XFTDx+7C9pT7GWF3TBob
-	 +k6k53yHs4siiCOS5neOozhUu1rYBL3Zhd+Q8+L1O69yXo6YcOic0ncmfDQhOXoyg8inJ
-	 /+acVU7c7p0T+F2YpmuJxzfR7pcZ65uEB2xr+YBP6jDnp5Ud3gzpR48zhgvgrSYq8Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
+	b=ZoMb1w5BBQAs+NlSA2MUXkS/KDnaFu6dsD7saLPJ+TUab61G4cGZrQbIYj9NQM3NBFRK
+	 ldc0xi9UHZCBImYlpSRk2Wn0twBexbnIkabZdm7EOJJQVsQKmWwRM114zGBdAAs/WYjwK
+	 A0Nr5CTeri86FQzxJtQNlUZRfV+vbgqL/DOxri70bRLC1e5C0tfVdMxGCiQGU43KCxGcJ
+	 HDauh5NN8R/1voCLyGag06tK4C90pAtQp7WFg8KNaxtdJTKENT5E8XAtmvikxXM0cPPnJ
+	 xJdoTfqlle2FgGbzdJj9MEMeONrsg7YsMV7PKOZlgXoWpxmMT1tH7A11pAnwl7zoekA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vYzYIWSC;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831EC606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 831EC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B00606A330
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6B00606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vYzYIWSC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 948FD1A19D0;
-	Tue,  8 Dec 2026 17:12:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 55BC060259;
-	Tue,  8 Dec 2026 17:12:12 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0837E11ED0034;
-	Tue, 08 Dec 2026 18:12:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796749931; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=HH425Jpiv/hR4h28Dm2+URKxJCqNNE1z7FPG5w5o2MI=;
-	b=vYzYIWSCABc5CyAaPOpfyEugkXOyvj5bIcjzY+1G6+tuwzlWcsgbtetDPgV8A2Xoj3iqLS
-	zdusDVFGPn8xQ/1mgRvZSL5ruDbeMxp7ixKDJ0eiiG+7QOQjq73Rpb2sALoP31qBZi4PCz
-	AYbQiKIKtzIdxcupPG44TbjkBOta6neoCBNiAy+uGF5Llaq6P/9POPnLpoZ7nXxH5jf924
-	yfoMgfbAE1Rv7wksAMai5hJ6Ijk0GFMmNPmGiFvY7IBUUwMvrSD6x/dONAylFn/MG8PVKS
-	IGChgMQffBkgUbrLM13iWOldySjpXoDWsiVvxbhEzLe5MNCEYf91BhsPENXlRQ==
-Message-ID: <93e351e3-5a91-4725-bfa8-1bd0920964e6@bootlin.com>
-Date: Tue, 8 Dec 2026 18:12:01 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so286520eec.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:15:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796750104; x=1797354904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
+        b=ikhqF14OqqkxU2JWUmTDtK8v87qfwbu7cOPYSLrDaJEaQnvxEpGChdoGTJNZigJYsZ
+         ZU/ZAsSQ4dtqP+NxPPPhcbcpRS0v1oWrCACM1fsYfRkHRGL2Po3Hu8u2xq1eZaT+cfqR
+         jH811JdHZIjBXxi6U1i9hVcQf+uW6nb5QRo4FA6T/ObdK2VVrCZXk6jYktAbiHNYXGli
+         W99sSNsjw06Y8Rg6BvgxHOwzNRoKQtdy/pcx7MtS/Oy7Bl96RBvrq+XFuKe8qg3MKE9k
+         MjywE76uxleDamNQkfPHVNRHoS/VHIrPV2j/E63hOO6UZALLnOnF8BKV7gSfT3vYvXKk
+         9f1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796750104; x=1797354904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
+        b=QOsyDM0bYSNOb2NvPzJqWJC8XsV69vyogLuHOml4wJfMYXopwOc9oOrM8jJ+4KTso5
+         pRySf4SfvOe2XZQx6HWDUKKQgIuOrieZHJBZ9Va0+YY/V4A0mGljgqPiv+Kv3qXQWsuC
+         I6WcTH1jhsmVGnL4cGa7TaGFCw2bJbvGLVPgSzTEmpcx+9GK3HFSVXj5aH4kKL3gUrkn
+         dWJudWX0chK87MyPM4T5oZ18KBxgz7edD4golTuSLSQYK/QEFgrcN6y5zdo8Zf61A5aa
+         scfQ84FLSd7xTSfKnGk3W2wMtdNqDxtZKfxKlYJpBVhhapBe05uMGAr+pYaJit32L4lu
+         hcFQ==
+X-Gm-Message-State: AB4q+uFYUT5tO3l8MxHrom3o/efXxwXdQbwPSUElYT2yIZFXoB+hMpZm
+	AkKlfeLr4h5U67PQ3yWrJSGuF6NFpJGQ7/bQnqhKR5Ui+je9o6i+5oVe
+X-Gm-Gg: AZFdTZeCURC/xBx0zWSdASirUnJjvSi7PhrTH6WsGDAZiCLwceHWmJDv43rimrQ0mOI
+	wN/UC82pNh54+HH8CrPeieFnE9gnYWi2q2KSM44joWn6GASnvJvls7LuUUolEUZDYka08my5Nl8
+	cB820X48587Bpi+m4RycRmw0EDRxqUete0IC33qMAfSrK0zDnjOtlF4iRYVYReVjAyuxGv4SghQ
+	mrct72cuhIKwUfhwUnrdYLvpuy2d9ax+FtwOPBzUOfhYQVCeQ1DNp5+afj0luau17mH8vahvSTR
+	VAe6EAl9npKXdvDHauBMDk1uv5bfUHK+m3RewwL93JIIxdUEARR/wfSXwJmqio9HlNdq4uGcW8K
+	bc9bXXaZ0Y3gcpvcc0AWqDiJeFW43kpIeFkrd+LFM7exyF7VZR57eTlWDpxXUJrAS/7d/SMiSmh
+	YuSW6YNbUS6FU4wBLEJSxN59RWijOXksz+OrO24mER48nORFLuy+6/BRv9ZuFweaQEUrLWj5sZz
+	QxGqDujKCTwY9QA1wWqbMfPyfBa+GVF1aKfulEwDsO0O30xVnsUywPVKnHZuXVDIFORUuD/k79O
+	NyrV7Ttrcc30boLlg0bsQUCaT5Zx/6Q5j/1uWUWCy1VqUoaEtZVjPKpzBiWAz1hnxYmQOfMyOSE
+	z+g==
+X-Received: by 2002:a05:7301:514a:b0:387:4cfd:2e29 with SMTP id 5a478bee46e88-389bc3a77f2mr147886eec.34.1796750103471;
+        Tue, 08 Dec 2026 09:15:03 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm62276895eec.0.2026.12.08.09.14.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:15:02 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Cen Zhang <cenzhang@linux.microsoft.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
+Date: Tue,  8 Dec 2026 09:12:31 -0800
+Message-ID: <20261208171230.2285426-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,81 +103,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net: stmmac: rk: Fix clock reference leak on
- probe failure
-To: Wanhui Fu <fuwh1120@163.com>, heiko@sntech.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- david.wu@rock-chips.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261203024525.586218-1-fuwh1120@163.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261203024525.586218-1-fuwh1120@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
+When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
+attached under a locked classful parent, gen_new_estimator() saves
+sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
+qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
 
-On 12/3/26 03:45, Wanhui Fu wrote:
-> rk_gmac_clk_init() acquires a clock reference using of_clk_get().
-> If the subsequent platform init callback fails, stmmac_dvr_probe()
-> returns without calling rk_gmac_exit(), leaking the clock reference.
-> 
-> Fix this by using devm_get_clk_from_child() and removing the
-> explicit clk_put() from rk_gmac_exit().
-> 
-> Found it by self-developed static analysis tool and compile-test
-> passed.
-> 
-> Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
+namespace:
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+  tc qdisc add dev lo root handle 1: prio
+  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast
 
-Sashiko noted there are other leaks like that, let's deal with those separately.
+est_timer() then reads the freed per-CPU stats on every tick. Because
+per-CPU memory is not KASAN-instrumented, those reads stay silent until
+a freed dynamic per-CPU chunk is reclaimed and unmapped, at which point
+est_timer() faults in softirq context:
 
-Thanks,
+  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)
+  Call Trace:
+   <IRQ>
+   est_fetch_counters (net/core/gen_estimator.c:69)
+   est_timer (net/core/gen_estimator.c:83)
+   call_timer_fn (kernel/time/timer.c:1749)
+   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)
+   run_timer_softirq (kernel/time/timer.c:2387)
+   handle_softirqs (kernel/softirq.c:669)
+   __irq_exit_rcu (kernel/softirq.c:786)
+   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Maxime
+Pass the parent qdisc to qdisc_create() and clear NOLOCK right after
+qdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and
+falls back to &sch->bstats. Keep the check in qdisc_graft() for stable
+trees predating commit bc50835e83f6 ("net: sched: Disallow replacing of
+child qdisc from one parent to another").
 
-> ---
-> Changes in v2:
->  - Change to net-next. Thanks, Maxime!
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
->  1 file changed, 2 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> index a37df5767d84..67561252224a 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> @@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
->  	}
->  
->  	if (plat->phy_node && bsp_priv->integrated_phy) {
-> -		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
-> +		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
-> +							    plat->phy_node, NULL);
->  		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
->  		if (ret)
->  			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
-> @@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
->  
->  static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
->  {
-> -	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
->  	struct rk_priv_data *bsp_priv = bsp_priv_;
->  
->  	rk_gmac_powerdown(bsp_priv);
->  
-> -	if (priv->plat->phy_node && bsp_priv->integrated_phy)
-> -		clk_put(bsp_priv->clk_phy);
-> -
->  	reset_control_put(bsp_priv->phy_reset);
->  }
->  
+Found with an LLM-assisted code review (also reported earlier by Cen
+Zhang) and reproduced in QEMU on an unmodified kernel. Tested with the
+reproducer in QEMU; tdc selftests were not run.
+
+Fixes: 8a53e616de29 ("net: sched: when clearing NOLOCK, clear TCQ_F_CPUSTATS, too")
+Reported-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
+Link: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - Pick up Cen Zhang's v1 and credit via Reported-by/Link.
+  - Leave qdisc_clear_nolock() in qdisc_graft() for stable trees and
+    defer removing it to net-next (Jamal).
+  - Note the CAP_NET_ADMIN requirement and add the tc commands to the
+    commit message (Jamal).
+
+v1: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
+ net/sched/sch_api.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
+index f36c41224bcc..6e3ecd1782f6 100644
+--- a/net/sched/sch_api.c
++++ b/net/sched/sch_api.c
+@@ -1327,7 +1327,7 @@ static int qdisc_block_indexes_set(struct Qdisc *sch, struct nlattr **tca,
+ 
+ static struct Qdisc *qdisc_create(struct net_device *dev,
+ 				  struct netdev_queue *dev_queue,
+-				  u32 parent, u32 handle,
++				  struct Qdisc *p, u32 parent, u32 handle,
+ 				  struct nlattr **tca, int *errp,
+ 				  struct netlink_ext_ack *extack)
+ {
+@@ -1351,6 +1351,8 @@ static struct Qdisc *qdisc_create(struct net_device *dev,
+ 	}
+ 
+ 	sch->parent = parent;
++	if (p && (sch->flags & TCQ_F_NOLOCK) && !(p->flags & TCQ_F_NOLOCK))
++		qdisc_clear_nolock(sch);
+ 
+ 	if (handle == TC_H_INGRESS) {
+ 		if (!(sch->flags & TCQ_F_INGRESS)) {
+@@ -1817,7 +1819,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
+ create_n_graft2:
+ 	if (clid == TC_H_INGRESS) {
+ 		if (dev_ingress_queue(dev)) {
+-			q = qdisc_create(dev, dev_ingress_queue(dev),
++			q = qdisc_create(dev, dev_ingress_queue(dev), NULL,
+ 					 tcm->tcm_parent, tcm->tcm_parent,
+ 					 tca, &err, extack);
+ 		} else {
+@@ -1834,7 +1836,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
+ 		else
+ 			dev_queue = netdev_get_tx_queue(dev, 0);
+ 
+-		q = qdisc_create(dev, dev_queue,
++		q = qdisc_create(dev, dev_queue, p,
+ 				 tcm->tcm_parent, tcm->tcm_handle,
+ 				 tca, &err, extack);
+ 	}
+
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+-- 
+2.56.1
 
