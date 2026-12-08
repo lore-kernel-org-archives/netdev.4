@@ -1,97 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728637;
-	b=HIu3ZufBrHXG443TejFwMWmSCkXRalES6WCUtafdfg3VNGXEyOVryPR1wQ2DW8RIBt+I
-	 XDjbzMz992Y60J1zpsdk+RHaGZhIP3uISxq3y2J+DITSQESxzFL2Me748i3YGxvaDg6HA
-	 v4xnS8h3mNEYluHInnP7mBoNEfPhCkUm939XetId5vS4bLw/1yXDySohLogLy48xBXFgB
-	 lCxzj4st27Oc1WwsTiSvYi+8vJ+ftgfJafSCX8RkaHxZpvhGpYNu2xfzhstAdJZgMXkJ8
-	 6cj43bjikqX6y/YvumKn54vW9ZE6KELPKI1t13wQBPhxR+iW29u5J6iPRXtlE/Tf1ww==
+	t=1796728721;
+	b=3xE5F9VkPxsucdvxkvYnb3qcJ/GZMZ/JuWvqQdlVBCiaNmBAuMAgK9z3Dh1kq9MfkrLV
+	 31QCmxy4gRF6cQ+lIi3d4S3TAnahresz362dx/SKPFycwhoufcoQsb80HTQK3eirN2Tlp
+	 JJJ5ZfII1cGcYERXgfktW34l30hEfmEvDQlKEgUJHzYkfe/VB9URih0n8+/ooYUEC0n3+
+	 vR37NVjLx3iYlsA5LeTq61VLr1ruIgMlVqHDNCuWHLgNOg6dClV1Q1XXDlopcscV53JNa
+	 8Ru8MyFjc4mYaeG1t1zGcer8ddoKuVHh+96gOCuB1DRy31YP3zc8RBYo+hFN57WBAzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VFtv1L9k92PW6kaHD2rr5Jtm9DWiAAkZxnHAu0pJmQE=;
-	b=nkuTfKGqKRvFvIQL8omsKPBhCRwhzu8DtNcrH3uOpM5+e306ppPsc6JH3e914Omal+uq
-	 9JJwmqhTpJcAGhcCZRiXu2ERxd6aZDAPuPGv+nlVmgyMesqOI9HoW5ghy+hWYYsnhMR9G
-	 hNeN5/82GQ+30VDpT8Bpbz5rqOJq1wmZYpTX1kFq8TQONkoEaV4n1I8eSadpFgFu2h4+P
-	 bRH3/i5V7dHjyQeWra1+DXaQMRvl62ryceRp9VMqLlq5rxfu5XerFutwdz9fUrWErCUwk
-	 mIiFyNoL3bM0IpfL1lbbDnnYyL0kaG8c4Uhit11n8SAbj5fBIKYZSyj0N5L2nKMD41Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728721;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EO/x09/K8/vFOu12ce3v9T/1WldvPh9s75vDWWGCwsE=;
+	b=R/oNtTk9TDi+OEtAqiU87C88IPHFXmaBiPbp242jpuU5rBYE95nJWFWPCYV/OOeIn4S3
+	 Ds4qU07VHLDxW7njQTza4+E6XlN9neIAirSQZ/etg+3XD9HHCFJBepsy3394s4se0DVdZ
+	 pRNmkD9u8bg4Lq2HgDhcQhuGZsUUTc9ZLUkpeSCDpNGWovyKBAMUyGpT4AhLoMYQnTg8R
+	 ukuTcllFBprRWCU+xKWRA7sFBBaJVxtcJXl5NaR7sD11KO4RAWkbHTablWIqa4jRV7ZYg
+	 ZJmKtT4JVI72KEH3SihZpFYfjBe6GuyfkmbxKh4u1fiSFh4tOBC5s+clbwyQoqowehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFZow5x9;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4556606A681
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 11:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4556606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NPISYfy9;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7F71606A31D;
+	Tue,  8 Dec 2026 11:18:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F71606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFZow5x9
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so457422f8f.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 03:17:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796728635; x=1797333435; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VFtv1L9k92PW6kaHD2rr5Jtm9DWiAAkZxnHAu0pJmQE=;
-        b=CFZow5x9cdxZLKI3YBWmUwDPO0UK6ETUQbXNM2+oocQeMROB4hAByYmIS9Y7Oudmsb
-         0P+EYPN4CKiKUcY6Sv1iwoszAIYsewBRfNaADattcnUptAsetUziugWu51vKGHL8ksYQ
-         gWmJrcE/+9GiQC9FA0Uldthxj63hMmE7bzRZV+l0jfB/PAchcePd8+fLkrWW082gu95h
-         L6pjDpp1qckt884awnT9LNTb0d6/vPVcCOyg6aHtUqr0II4RsCQkcZnmD3C5uIoKJ5Ot
-         uShh0hWAcvoXzoXCDHxr1r9Qne6U7K5dM7J0VFupG9eincl2SC9cZCWeCzpgzf+X9RAj
-         QxLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728635; x=1797333435;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VFtv1L9k92PW6kaHD2rr5Jtm9DWiAAkZxnHAu0pJmQE=;
-        b=ViFOnUtksPgJEyDdMHCok0YQhYyN/rMzr1VYLWeZQyJ0A5eHj0zu6xh+TwnxiQn7qI
-         GYsO+k/mMOmeRQCQAP5B47igGBwnPhIw22ExW8yp23MPg6iR9FDC8FHk5fk3aZEcp5Fa
-         BqARXlmzGaU+e9idVB6F/ooP+FJqaxh6l25XjvrwAMKNmrMEriZNYp8VFS3x5SBfSszp
-         ONJ/7bqrMn8OEA1Hy1pyIKp8OQcM1bERI9UCVMKXTZEH+bHCNEmPpjWzwQ3TiVYD6fPr
-         Z/SqpADuYnBAC5QacA2FHRM0O7Hz9mB5ix+qXcOFd5VWPMFyl7JsOELyuH81Ir4QN45x
-         1BpA==
-X-Forwarded-Encrypted: i=1; AL+hErGJyCfFIcO++04o02DHrWgBMHNDrqf8uC4pFvhlGtiLPlC4tPsrOaIp59C0HaCpEK1PCrHE30I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHF5/lYYgyhp4Ea9LpBDH6hXsxasJ9zEeMCyX+ZY9yrf6iegZcm
-	9CcpOrFvDo9pP3odvjVm/6NKQJ4sCGJVnGz/ViZtyc7161Vysq22HVQx
-X-Gm-Gg: AZFdTZfVxp5R7p7f/CRCYymDjpchGJtFSnc5HxClbcIu+gUGWhCalKnhYIhHdRcYvop
-	VqAZPnxKQsk2VEPPlwdxJLeyvL517iAqI7Zl++B3L9Tl+n1rkhT0WZtzgLwtrWROJgXTa3d0FBn
-	y5HqHRbCqZcVOXH/mdf7/zREab4gaq20yapiz9s8U3dli9Pqv4K0iYshVt4Amm1XcMPPhY9rRho
-	pgCmfRhFw3SQBIcrNsFolBVjXKWIPxAsCL8UY4kq3iF9kMDf9Exm0+VDDTJxJdeUdmRnfJhF19A
-	VhZsgHdowEOpOs/bJTvVYhhbN9YlZOd/EpzoFRSZabhsSfs1FDTqEj0gTXn/TPqmF+Ec27dwBM5
-	61+Fhmnbgkwt3zUl8dcuAJJsAuC0igA8+GV1UOeZUsPaIOG68J+gn7XJeisVrRaZCed0G+uVK5y
-	gLtmlRHrzo8Um3tIuV8mQKFwopoJdiGSQiPl6GfkjA+811VxD+u+PqMfX0cHDbeb2y5yMECGCNA
-	HY+CWs8MEDYJH16Anct57kvAT6Xro8u8eK5Bjc07qbusZ215PU4+SR0MnERMzPtase+lghPR6As
-	U7aQqz6TjOtujiQNchIYvGcIigUCvveuXcHIPcM8S7G4nPG9Ojhrt5KqZaceDr9W4UC/l2U65vZ
-	edQzQolg=
-X-Received: by 2002:a05:6000:4b1e:b0:4a7:150e:cfe5 with SMTP id ffacd0b85a97d-4d1ea4b3b66mr23506202f8f.42.1796728634784;
-        Tue, 08 Dec 2026 03:17:14 -0800 (PST)
-Received: from andreayoga.localdomain ([195.96.200.116])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm30489254f8f.22.2026.12.08.03.17.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:17:14 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] tcp_metrics: replace reclaimed entries under RCU
-Date: Tue,  8 Dec 2026 12:17:08 +0100
-Message-ID: <20261208111709.169014-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NPISYfy9
+Received: by linux.microsoft.com (Postfix, from userid 1231)
+	id E87FF20B717A; Tue,  8 Dec 2026 03:18:37 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E87FF20B717A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796728717;
+	bh=EO/x09/K8/vFOu12ce3v9T/1WldvPh9s75vDWWGCwsE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=NPISYfy9ub385JFLDFMP4TV00hqDrL6WlPi0Lbjs7f+7TDIpbLdTKJJaS6vhU+/Fk
+	 rAuzGjyQzBA8TEM1e8HyRwaKH22tWdV1Px4FKv/FYeX1hfWKBei4XWBt8xwv28T8YK
+	 ukQwqxCyrDYKIWE7PZOlS9mvaz31Wc9X0GhKCOv8=
+From: Aditya Garg <gargaditya@linux.microsoft.com>
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	gargaditya@microsoft.com,
+	gargaditya@linux.microsoft.com,
+	ssengar@linux.microsoft.com
+Cc: Amir Boussejra <amir@boussejra.com>
+Subject: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table across device recreation
+Date: Tue,  8 Dec 2026 03:18:06 -0800
+Message-ID: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,207 +71,251 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tcp_metrics_hash is shared by all network namespaces, and its readers
-hold only rcu_read_lock().  When a chain grows past
-TCP_METRICS_RECLAIM_DEPTH, tcpm_new() reuses the oldest entry in place:
-it stores the new tcpm_net, then the addresses and the metrics, and
-clears the TCP Fast Open state last.
+Changing the MTU, channel count or ring sizes, as well as suspend/resume,
+recreates the RNDIS device and frees the RSS indirection table. The
+replacement is zeroed, but the user-configured flag survives and prevents
+default initialization, directing all RX traffic to queue 0.
 
-A lookup running meanwhile can match the entry on its new namespace and
-addresses, and a TCP_METRICS_CMD_GET dump on its new namespace, while
-reading fields of the old entry, which may be in another namespace.
-READ_ONCE()/WRITE_ONCE() on tcpm_net cannot make the whole record change
-at once.
+Save the custom table before teardown and restore it after host queue
+negotiation if its size and queue indices remain valid. Otherwise use
+defaults and report the lost configuration only after attachment succeeds.
+Preserve the cached RSS key across successful recreation.
 
-Allocate and fill a new entry instead, link it in place of the oldest
-one with rcu_assign_pointer() and free the oldest with kfree_rcu(), as
-tcp_metrics_nl_cmd_del() and tcp_metrics_flush_all() do.  Readers then
-see either the old entry or the new one, both complete.
+If subchannel setup or RSS programming fails, keep the device usable but
+clear the active table and key caches and report the custom table lost
+after attachment succeeds. This prevents nonzero netlink retries from
+being skipped because they match settings that were not restored.
 
-tcpm_net no longer changes after publication, so drop its
-READ_ONCE()/WRITE_ONCE().  A new entry starts zeroed, so tcpm_suck_dst()
-loses its fastopen_clear argument.
+Also free the saved device information if detach fails during suspend,
+releasing the RSS snapshot and any retained BPF program reference.
 
-tcpm_check_stamp() still refreshes an expired entry in place, but that
-keeps the entry's namespace and addresses.
+Use GFP_KERNEL for the saved device information and RSS table allocations,
+as all callers run in sleepable context.
 
-This should be safe because the chain only changes under
-tcp_metrics_lock, and a reader still on the old entry follows its
-unchanged tcpm_next until the grace period ends.  Updates made through
-such a reader to the old entry are lost, as after any eviction.
+The lost-table notification uses ethtool_rxfh_indir_lost(), introduced by
+commit 0475f9e779b456 ("ethtool: Track user-provided RSS indirection table
+size").
+Backports to trees without that commit must adapt the user-configured
+state handling to the older IFF_RXFH_CONFIGURED mechanism.
 
-Reclaim now allocates with GFP_ATOMIC.  If that fails, the oldest entry
-stays and the new metrics are not cached, as when a new entry cannot be
-allocated for a short chain.  Old entries waiting for a grace period
-add memory in proportion to the reclaim rate.
-
-The bug was confirmed with a test-only mdelay(100) after the tcpm_net
-store: with tcpmhash_entries=2, dumps from one namespace showed entries
-of another in 10 of 10 runs.  With this patch and the delay moved before
-rcu_assign_pointer(), they showed none in 10 runs.  Without a delay,
-the unpatched kernel showed none in 10 runs either.
-
-The net/tcp_fastopen_backup_key.sh selftest passes with this patch, with
-the default table size and with tcpmhash_entries=2.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Fixes: 4cab498f33f7 ("hv_netvsc: Allocate rx indirection table size dynamically")
+Reported-by: Amir Boussejra <amir@boussejra.com>
+Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+Signed-off-by: Aditya Garg <gargaditya@linux.microsoft.com>
 ---
-Tested on net at 654084d994427, x86-64, in virtme-ng guests with
-8 vCPUs, a "vng --kconfig" kernel with CONFIG_NET_NS and CONFIG_IPV6,
-and tcpmhash_entries=2, 10 runs per kernel.  In each run, entries of
-one namespace are reclaimed for another while the second namespace
-dumps its entries.  A run fails if a dump lists an entry of the first
-namespace:
+Changes in v3:
+- Clear the cached RSS hash key in rndis_filter_device_add()'s single-channel
+  fallback, matching the subchannel failure path in netvsc_attach().
+- Log guidance to reconfigure both the RSS hash key and indirection table
+  after RSS restoration failure or fallback with an RSS table.
+- Update commit message.
 
-  net + delay after the tcpm_net store              10 of 10 failed
-  net                                                 0 of 10 failed
-  this patch + delay before rcu_assign_pointer()      0 of 10 failed
-  this patch                                          0 of 10 failed
+Changes in v2:
+- Use GFP_KERNEL for the RSS table snapshot and the existing device-info
+  allocation.
+- Update the commit message to cover all recreation triggers, failed-suspend
+  cleanup, and the lost-table notification dependency for older backports.
 
-net/tcp_fastopen_backup_key.sh ran on the kernel with this patch, with
-2 vCPUs.
+v2: https://lore.kernel.org/all/20261203071129.396360-1-gargaditya@linux.microsoft.com/
+v1: https://lore.kernel.org/all/20261125065620.1604647-1-gargaditya@linux.microsoft.com/
 
-In a refreshed entry, a reader can still mix old and new lock bits and
-values.  Commit fe72539089a58
-("tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry")
-handles the zero cwnd clamp this can cause.  From reading the code, a
-refresh that locks a metric can also race with tcp_update_metrics(),
-which tests the lock bit before writing, and leave a learned value
-marked as locked.  Replacing the entry there too would add
-tcp_metrics_lock and an allocation to lookups that hold only
-rcu_read_lock(), so I left it out of this fix.
+ drivers/net/hyperv/hyperv_net.h   |  2 ++
+ drivers/net/hyperv/netvsc_drv.c   | 46 ++++++++++++++++++++++++++++++-
+ drivers/net/hyperv/rndis_filter.c | 37 +++++++++++++++++++------
+ 3 files changed, 75 insertions(+), 10 deletions(-)
 
-A reproducer and the test-only delays are available; I'm sending them
-to the maintainers privately, referencing this patch.
-
- net/ipv4/tcp_metrics.c | 70 ++++++++++++++++++++++--------------------
- 1 file changed, 36 insertions(+), 34 deletions(-)
-
-diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
-index fe29fd433eb62..facbedcbf04fc 100644
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -53,8 +53,7 @@ struct tcp_metrics_block {
+diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
+index 4841367fdab2..aef30cb52010 100644
+--- a/drivers/net/hyperv/hyperv_net.h
++++ b/drivers/net/hyperv/hyperv_net.h
+@@ -182,6 +182,8 @@ struct netvsc_device_info {
+ 	struct bpf_prog *bprog;
  
- static inline struct net *tm_net(const struct tcp_metrics_block *tm)
+ 	u8 rss_key[NETVSC_HASH_KEYLEN];
++	u16 *rss_indir_table;
++	u32 rss_indir_size;
+ };
+ 
+ enum rndis_device_state {
+diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+index 1d43c73fd73f..d2a1a38bd744 100644
+--- a/drivers/net/hyperv/netvsc_drv.c
++++ b/drivers/net/hyperv/netvsc_drv.c
+@@ -928,10 +928,11 @@ static void netvsc_get_channels(struct net_device *net,
+ static
+ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
  {
--	/* Paired with the WRITE_ONCE() in tcpm_new() */
--	return READ_ONCE(tm->tcpm_net);
-+	return tm->tcpm_net;
- }
++	struct net_device_context *ndc;
+ 	struct netvsc_device_info *dev_info;
+ 	struct bpf_prog *prog;
  
- static bool tcp_metric_locked(struct tcp_metrics_block *tm,
-@@ -96,8 +95,7 @@ static DEFINE_SPINLOCK(tcp_metrics_lock);
- static DEFINE_SEQLOCK(fastopen_seqlock);
+-	dev_info = kzalloc_obj(*dev_info, GFP_ATOMIC);
++	dev_info = kzalloc_obj(*dev_info);
  
- static void tcpm_suck_dst(struct tcp_metrics_block *tm,
--			  const struct dst_entry *dst,
--			  bool fastopen_clear)
-+			  const struct dst_entry *dst)
- {
- 	u32 msval;
- 	u32 val;
-@@ -129,15 +127,6 @@ static void tcpm_suck_dst(struct tcp_metrics_block *tm,
- 		       dst_metric_raw(dst, RTAX_CWND));
- 	tcp_metric_set(tm, TCP_METRIC_REORDERING,
- 		       dst_metric_raw(dst, RTAX_REORDERING));
--	if (fastopen_clear) {
--		write_seqlock(&fastopen_seqlock);
--		tm->tcpm_fastopen.mss = 0;
--		tm->tcpm_fastopen.syn_loss = 0;
--		tm->tcpm_fastopen.try_exp = 0;
--		tm->tcpm_fastopen.cookie.exp = false;
--		tm->tcpm_fastopen.cookie.len = 0;
--		write_sequnlock(&fastopen_seqlock);
--	}
- }
+ 	if (!dev_info)
+ 		return NULL;
+@@ -939,6 +940,21 @@ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
+ 	if (nvdev) {
+ 		ASSERT_RTNL();
  
- #define TCP_METRICS_TIMEOUT		(60 * 60 * HZ)
-@@ -151,7 +140,7 @@ static void tcpm_check_stamp(struct tcp_metrics_block *tm,
- 		return;
- 	limit = READ_ONCE(tm->tcpm_stamp) + TCP_METRICS_TIMEOUT;
- 	if (unlikely(time_after(jiffies, limit)))
--		tcpm_suck_dst(tm, dst, false);
-+		tcpm_suck_dst(tm, dst);
- }
- 
- #define TCP_METRICS_RECLAIM_DEPTH	5
-@@ -160,6 +149,25 @@ static void tcpm_check_stamp(struct tcp_metrics_block *tm,
- #define deref_locked(p)	\
- 	rcu_dereference_protected(p, lockdep_is_held(&tcp_metrics_lock))
- 
-+/* Return the link to the least recently updated entry of a full chain. */
-+static struct tcp_metrics_block __rcu **tcpm_oldest_link(unsigned int hash)
-+{
-+	struct tcp_metrics_block __rcu **pp, **oldest_pp;
-+	struct tcp_metrics_block *tm, *oldest;
++		ndc = netdev_priv(nvdev->extension->ndev);
++		if (netif_is_rxfh_configured(nvdev->extension->ndev) &&
++		    ndc->rx_table_sz) {
++			dev_info->rss_indir_table =
++				kmemdup(ndc->rx_table,
++					ndc->rx_table_sz * sizeof(*ndc->rx_table),
++					GFP_KERNEL);
++			if (!dev_info->rss_indir_table) {
++				kfree(dev_info);
++				return NULL;
++			}
 +
-+	oldest_pp = &tcp_metrics_hash[hash].chain;
-+	oldest = deref_locked(*oldest_pp);
-+	for (pp = &oldest->tcpm_next, tm = deref_locked(*pp); tm;
-+	     pp = &tm->tcpm_next, tm = deref_locked(*pp)) {
-+		if (time_before(READ_ONCE(tm->tcpm_stamp),
-+				READ_ONCE(oldest->tcpm_stamp))) {
-+			oldest = tm;
-+			oldest_pp = pp;
++			dev_info->rss_indir_size = ndc->rx_table_sz;
 +		}
++
+ 		dev_info->num_chn = nvdev->num_chn;
+ 		dev_info->send_sections = nvdev->send_section_cnt;
+ 		dev_info->send_section_size = nvdev->send_section_size;
+@@ -973,6 +989,7 @@ static void netvsc_devinfo_put(struct netvsc_device_info *dev_info)
+ 		bpf_prog_put(dev_info->bprog);
+ 	}
+ 
++	kfree(dev_info->rss_indir_table);
+ 	kfree(dev_info);
+ }
+ 
+@@ -1023,6 +1040,7 @@ static int netvsc_attach(struct net_device *ndev,
+ 	struct netvsc_device *nvdev;
+ 	struct rndis_device *rdev;
+ 	struct bpf_prog *prog;
++	bool rss_failed = false;
+ 	int ret = 0;
+ 
+ 	nvdev = rndis_filter_device_add(hdev, dev_info);
+@@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
+ 		if (ret) {
+ 			nvdev->max_chn = 1;
+ 			nvdev->num_chn = 1;
++		} else {
++			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
++		}
++
++		if (ret) {
++			netdev_err(ndev,
++				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
++				   ret);
++			/* Do not report the saved parameters as restored. */
++			memset(ndev_ctx->rx_table, 0,
++			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
++			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
++			rss_failed = true;
+ 		}
+ 	}
+ 
+@@ -1066,6 +1097,14 @@ static int netvsc_attach(struct net_device *ndev,
+ 			netif_carrier_on(ndev);
+ 	}
+ 
++	/* Check whether the custom RSS table was lost and notify ethtool. */
++	if (netif_is_rxfh_configured(ndev) &&
++	    (rss_failed || !ndev_ctx->rx_table_sz ||
++	     ndev_ctx->rx_table_sz != dev_info->rss_indir_size ||
++	     memcmp(ndev_ctx->rx_table, dev_info->rss_indir_table,
++		    dev_info->rss_indir_size * sizeof(*ndev_ctx->rx_table))))
++		ethtool_rxfh_indir_lost(ndev);
++
+ 	return 0;
+ 
+ err2:
+@@ -2719,6 +2758,11 @@ static int netvsc_suspend(struct hv_device *dev)
+ 		goto out;
+ 	}
+ 	ret = netvsc_detach(net, nvdev);
++	if (ret) {
++		netvsc_devinfo_put(ndev_ctx->saved_netvsc_dev_info);
++		ndev_ctx->saved_netvsc_dev_info = NULL;
 +	}
-+	return oldest_pp;
-+}
 +
- static struct tcp_metrics_block *tcpm_new(struct dst_entry *dst,
- 					  struct net *net,
- 					  struct inetpeer_addr *saddr,
-@@ -195,31 +203,25 @@ static struct tcp_metrics_block *tcpm_new(struct dst_entry *dst,
- 		goto out_unlock;
- 	}
+ out:
+ 	rtnl_unlock();
  
--	if (unlikely(reclaim)) {
--		struct tcp_metrics_block *oldest;
--
--		oldest = deref_locked(tcp_metrics_hash[hash].chain);
--		for (tm = deref_locked(oldest->tcpm_next); tm;
--		     tm = deref_locked(tm->tcpm_next)) {
--			if (time_before(READ_ONCE(tm->tcpm_stamp),
--					READ_ONCE(oldest->tcpm_stamp)))
--				oldest = tm;
--		}
--		tm = oldest;
--	} else {
--		tm = kzalloc_obj(*tm, GFP_ATOMIC);
--		if (!tm)
--			goto out_unlock;
--	}
--	/* Paired with the READ_ONCE() in tm_net() */
--	WRITE_ONCE(tm->tcpm_net, net);
-+	tm = kzalloc_obj(*tm, GFP_ATOMIC);
-+	if (!tm)
-+		goto out_unlock;
+diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+index 962251327506..ea1e02f942fb 100644
+--- a/drivers/net/hyperv/rndis_filter.c
++++ b/drivers/net/hyperv/rndis_filter.c
+@@ -1290,6 +1290,7 @@ int rndis_set_subchannel(struct net_device *ndev,
+ 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
+ 	struct hv_device *hv_dev = ndev_ctx->device_ctx;
+ 	struct rndis_device *rdev = nvdev->extension;
++	bool restore_rss_table;
+ 	int i, ret;
+ 
+ 	ASSERT_RTNL();
+@@ -1332,11 +1333,23 @@ int rndis_set_subchannel(struct net_device *ndev,
+ 	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+ 		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+ 
+-	/* ignore failures from setting rss parameters, still have channels */
+-	if (dev_info)
+-		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
+-	else
++	if (dev_info) {
++		/* Validate the whole saved table against the granted channels. */
++		restore_rss_table = netif_is_rxfh_configured(ndev) &&
++				    dev_info->rss_indir_size == ndev_ctx->rx_table_sz;
++		for (i = 0; restore_rss_table && i < ndev_ctx->rx_table_sz; i++)
++			if (dev_info->rss_indir_table[i] >= nvdev->num_chn)
++				restore_rss_table = false;
 +
-+	tm->tcpm_net = net;
- 
- 	tm->tcpm_saddr = *saddr;
- 	tm->tcpm_daddr = *daddr;
- 
--	tcpm_suck_dst(tm, dst, reclaim);
-+	tcpm_suck_dst(tm, dst);
-+
-+	if (unlikely(reclaim)) {
-+		struct tcp_metrics_block __rcu **pp = tcpm_oldest_link(hash);
-+		struct tcp_metrics_block *oldest = deref_locked(*pp);
- 
--	if (likely(!reclaim)) {
-+		tm->tcpm_next = oldest->tcpm_next;
-+		rcu_assign_pointer(*pp, tm);
-+		kfree_rcu(oldest, rcu_head);
++		/* Restore the saved table if valid, otherwise use defaults. */
++		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
++			ndev_ctx->rx_table[i] = restore_rss_table ?
++				dev_info->rss_indir_table[i] :
++				ethtool_rxfh_indir_default(i, nvdev->num_chn);
 +	} else {
- 		tm->tcpm_next = tcp_metrics_hash[hash].chain;
- 		rcu_assign_pointer(tcp_metrics_hash[hash].chain, tm);
- 	}
++		/* Set initial RSS parameters; ignore failures to keep the channels. */
+ 		rndis_filter_set_rss_param(rdev, netvsc_hash_key);
++	}
+ 
+ 	netif_set_real_num_tx_queues(ndev, nvdev->num_chn);
+ 	netif_set_real_num_rx_queues(ndev, nvdev->num_chn);
+@@ -1500,6 +1513,8 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+ 
+ 	net_device->extension = rndis_device;
+ 	rndis_device->ndev = net;
++	memcpy(rndis_device->rss_key, device_info->rss_key,
++	       NETVSC_HASH_KEYLEN);
+ 
+ 	/* Send the rndis initialization message */
+ 	ret = rndis_filter_init_device(rndis_device, net_device);
+@@ -1570,11 +1585,8 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+ 	/* We will use the given number of channels if available. */
+ 	net_device->num_chn = min(net_device->max_chn, device_info->num_chn);
+ 
+-	if (!netif_is_rxfh_configured(net)) {
+-		for (i = 0; i < ndc->rx_table_sz; i++)
+-			ndc->rx_table[i] = ethtool_rxfh_indir_default(
+-						i, net_device->num_chn);
+-	}
++	for (i = 0; i < ndc->rx_table_sz; i++)
++		ndc->rx_table[i] = ethtool_rxfh_indir_default(i, net_device->num_chn);
+ 
+ 	atomic_set(&net_device->open_chn, 1);
+ 	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
+@@ -1598,6 +1610,13 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+ 	/* setting up multiple channels failed */
+ 	net_device->max_chn = 1;
+ 	net_device->num_chn = 1;
++	if (ndc->rx_table_sz)
++		memset(ndc->rx_table, 0,
++		       ndc->rx_table_sz * sizeof(*ndc->rx_table));
++	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
++	if (ndc->rx_table_sz || device_info->rss_indir_size)
++		netdev_warn(net,
++			    "RSS unavailable; reconfigure both RSS hash key and indirection table when available.\n");
+ 	return net_device;
+ 
+ err_dev_remv:
 -- 
-2.53.0
+2.43.0
 
