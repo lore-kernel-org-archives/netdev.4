@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694407;
-	b=s2929uJpNRf9/u8QdjMV52QtlKWcskrHIGhaAHPMkUts/Ni/Gidl1oSkDrlB3Tanpnv9
-	 6/0VeGBPagHJV+p6Fr+x2LV/RwwtK6IRv5AAOOHNnNBHzW6uq73o2zJ8TAFk+qHuAVqTX
-	 Ri130pQgPOlXlUNomCUjuvfD0jBp4G5y/WV9rvvEvtpFSzvCycWX4y0d0XNLwjRqQ84tB
-	 V2vAcRV3qgVrUizGnPjon4V6qKS1Oc6C0m2SCtBVgjSvU6Wt1lN89NanfMnmnfXplxzLd
-	 DFKnuKfOJnWY7wpt2IfhVVT2gYLmZn8oGJkM1htF4iLrL30qCSHXqBkaEapZNiMfkYQ==
+	t=1796694606;
+	b=MN334k+8x5gDQp1yBl9AELBC93rNWU/FDeQuUfwe7e6Pe5QS9dCo+WCC1xQ1qi1FCPJw
+	 IVdsLaDmeguA5X+6DyVO/EXZhNtZmzUGnWKtA8COP26SVUMjZsjpicnTOVLsWZlkv+ZIR
+	 Qv8feUHYatCyJv06NvP7osYiKQI1eqOcmmF+m9NH3Su+fB/35jfLycWLZhzQwJWDeFYfU
+	 AWL/UK9wqnaYbSZXp0uuDsYhE+2LbxsJL/ltN1T3fDILnntgh/wPME7576/WVB4rL82ah
+	 CIHXu5zUETp1gqbEN+WlIqy5aNiloodWyBSnfJPLBnDH9hY5FcSBu72Qwv6GwkIMU3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694606;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
-	bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-	b=feBlpggovOzaMu5Xqo0k72KqI97kimzj4Vax9NVQd8iLJdjjuITHFh8FX6Mn+3L2705U
-	 e8ys+2x0jZR65LBW+EqefQWsNQ/V+tgNtqwWmQancHJBhFTvy0oLUC/hxW6VV2/4jT1ow
-	 ygksI+j5a90O/cRLM8wc/zCTLyp3plc9iOHl0gvnj0Jdz+IrxKJV3eRf8nbUPmNezsBGI
-	 XmiJBkhHSvWU13k0ipzA6xjAmskue1M7cRr6suHYxJ4KKp+HT6+St0/2+D13AhsgCiUoO
-	 YJMk9daSm5MDAj8D7LqgwDcBfBX3N1KFUSOOzq8X5qmuqSw9MLq5E001VyfIfFFPAfA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=v8TgbYcBKcAZetuNQUHOiWRhY0FzGqLKRD3pA4YMEdw=;
+	b=0SB6XeBmDd1BtcwxrAAaBw0KkT3bsktItoY/wVD80rqhMgZxlXZjZvVIxHzhRxGW6NXr
+	 qPWD9aFqtTxcfE43nuctNGoLjNhTqnnY+1uUU/x/fFu0npPeTjHhVBX+Ol756p9WzMxtD
+	 Dax0t3pJOZYZxZnIYsQo9KzTJpQcmA6QhcN6ykR6EQVRaFpXSA95lNjzDDZ3fzAsju39W
+	 rAhuHLDxZXHyi8R90oAMSWzfiid7EGfiGKyDvyr5jMmM/yLtEqQGdd/VddjCdiKb05ujm
+	 fybJXW1vfXXi6rTemLrdPLTJbu78jDInb0ftBYvd6xIHqMxuA1w+uRB4/5BptgbgNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZYgbr9QB;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=Z8Pd2Rkx;
+	arc=none smtp.remote-ip=209.85.222.228
+Received: from mail-qk1-f228.google.com (mail-qk1-f228.google.com [209.85.222.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7066606A330
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7066606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DD8606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:50:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DD8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZYgbr9QB
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92109408212so73320166d6.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 17:46:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=Z8Pd2Rkx
+Received: by mail-qk1-f228.google.com with SMTP id af79cd13be357-949680e6d82so425190785a.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 17:50:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796694406; x=1797299206; darn=vger.kernel.org;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-        b=ZYgbr9QBd05PJ6uS2O+Ir4lqBFjKWO25O6oemfl6E1M63V4gtBO6iTa2jc+BHMAyok
-         RLxfQQ+wWVAlbAZkcPzc8xnTf2UDnsdSHKuiW9SAgyBodNKgjmdBWBkw15cQd2IZHc5P
-         3xKgZ2PdnP7P5Mo61vpLAD49y0vr7hbyl2uqYl3aVCwzmXqT2Z0C19Os6fXRPWtv1zge
-         +v7EQTCnSsIjqLdkEVd0fcM7HiV7lketfv6JNTjq26+4V+unh/Txy3+2O/Gs8raEefnz
-         i2abxgYDH44u02tn2L91beGCGhXdI0MiMl+hfXEHh6NOVLpvYjiBEjZNAjAJ/4duaPkB
-         vzwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796694406; x=1797299206;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=andrii.net; s=gmail-2025; t=1796694604; x=1797299404; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-        b=Am7w1uPYB1hRACHahAAtjBLC7EQtvYGJDPuIaNvuPEoZiu6qmyUAM971QP0Z//By52
-         BjkrmpPAIiJH6O3pUaBkqLEvNL/+07GqB2aiBOGRzjlO1gFG5NuFRtt47owF89rhB26x
-         xGxoATBsSxK0RN+T99Io0ZnKfL2yUdDg+bKgGwuqbjFhFw8IVtH7GFfSkm/L8H11gMFg
-         U+DcJ23wMFGsEZzge7I7GnJBzYvXwUm6s1gs+y94JZjBOScWyg7BjVmC2od3/QTcZFwO
-         Vi68J0xm/KIKCKf8G+s6JXmsHii4bBr8xP+f6adKVZ5V1DEx6EdPN+tqNcYGQzzhH5md
-         yOjg==
-X-Forwarded-Encrypted: i=1; AL+hErFaVMym1SfcwZjhIw87Hmwrjz3hXzyODdNucysvdo6fb8fIwgBw/y64bh9BKnzhhTnC3iS4aVw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFq7/RvzkIJQUh1TodznhVeGD43gpXiSZiGlOCqo2MUhRnd0Dct
-	wSgE+prjLDsCVjgJfzRNC9naMM99AyIjdtFq+QG5HPKYrEOdk7gO5l75BAVFiKHIr8bmyXCUYE0
-	UcPdcoTYb1A==
-X-Received: from qvbqz15.prod.google.com ([2002:a05:6214:406f:b0:920:f726:dc37])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:8592:10b0:921:f099:cc93
- with SMTP id 6a1803df08f44-921f099d4c7mr91490446d6.35.1796694405662; Mon, 07
- Dec 2026 17:46:45 -0800 (PST)
-Date: Mon, 07 Dec 2026 20:46:45 -0500
-In-Reply-To: <20261129230558.612526-1-ansuelsmth@gmail.com>
+        bh=v8TgbYcBKcAZetuNQUHOiWRhY0FzGqLKRD3pA4YMEdw=;
+        b=Z8Pd2RkxxI+brlrNA5OjPVesLJWU8s0KJAOW7ECuG/H4OqGv01cRPU7CHFXNzJ+s4K
+         UksQQYrDWK7cGTQzfhyVS2gN9ieY40ad2lVNleH9Behcweet6oqzn6NfCT//ufcZTEbH
+         6f/tUxAT0Lxi8od4PhWusoaZFcT7d1RWQ1no/nbJD0LgOcMe18UxaQk24o1QLBks0J0N
+         34IEmgF+SzDWQPBaJQ6ILIi2DbkiI4alavr7WzMmPoSL0xevk9FwYz2cXndXzCv4xLOz
+         6BBh7rgiKzyFFF47WfZo2pwos7iELacmOa57jXoKZ3wt/rDUc91TJB85AL48bKS4Afte
+         Bjog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796694604; x=1797299404;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v8TgbYcBKcAZetuNQUHOiWRhY0FzGqLKRD3pA4YMEdw=;
+        b=iRlYO0kJ9LBXcshLKvSzsxtUiGFWw6HyYMId04AXw6gqq+PpIu6LQWQ1aUABm1f4Ky
+         1T6DO7WlhRPi8CM7ICeyWu3hjihcsaGnT9TDKTyc2sKY0YnGlANTZL8XXYwFHfSXNl2F
+         uDhWO+g01FMWgH66WXwpNfCtmTJkq+nXptavgm5yiQKe7cSUrYsAdSasxhzLGowtQvCn
+         aXmGJtVcpQ+gwrSvMTJHFYnJZTvMQwz7kpwzspM6aKnJbHsGTCpKeH7YeWZY19ZA2Gtd
+         UUjQUDIQWythNpabIJF6Np9Pp/qs9WBZS+kXGGDcKKMKxQOR1l+kC4ZMnMoNRgSLtP5Q
+         9jGw==
+X-Forwarded-Encrypted: i=1; AL+hErGiq5OsoyVf9nDsJXtPNyQ4MU6OMTMCkyR1IKH5xIDsGuiEXANVEoMTjqrFPhGD1NQ5AAubtXc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98yXLYx5Ij/9F1K4CAZsJZSVmWiAp9JCX/O42Jm3xZTHP/gWzl
+	CMy6Fqw7c674LRcCSKPKWnUtrsN7F6BA4/nZ2ap62Sc2bJTIAUAUt4rIHfuYPEz1BWN5AZuNYil
+	y47gttmDRpbwNCEeNuly+MXlgBnu9dfkcWZfwqce9Ljw7oNIaDZqA
+X-Gm-Gg: AZFdTZcoRYQxBN7hO4uc+1WIfcx34a2u19nGsWXZxfI8WjO7r1xVU7cD0N8fjqJHRpP
+	t9U8tXvNMAMEp8gb5jePclE5O+V9pMbj4T1hM8iMKYnoDvmujI2QbYOUIaUJLd8zXPTDU27XqfX
+	vpt1dP4cLKBrjV5CWznXI4kG8KfiyVWs14PVdhUOE57W3Shlvb1W284yoYDjSKSqtNhGcUTaomT
+	Vj4PJFmiJx6YTfmA2KN1ZwlDNEjHtw93EjxoKTopcED+If2bSo+eUsCis0noG5fMEZmXA5Vohhp
+	bKk1QerLoiV4HjCjFYG7fRPl18WsdPBKhqQBeDLA3e2djGUulB8GNIjxzrwInY4jjVOnhX/n431
+	zuyj0JvMHxmcUONOpcM8Z+Q==
+X-Received: by 2002:a05:620a:84c7:b0:949:9388:41db with SMTP id af79cd13be357-94a82f12d7dmr1777383085a.58.1796694604511;
+        Mon, 07 Dec 2026 17:50:04 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a7e786b51sm92175885a.12.2026.12.07.17.50.02
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 17:50:04 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: netdev-bot+sashiko@kernel.org
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] udp: drop skb extensions before deferring the free of a consumed skb
+Date: Mon,  7 Dec 2026 17:50:02 -0800
+Message-ID: <fc7e7dee-0791-40ba-98a8-c37672d1e2a9@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <179608303318.3146.3152537105022972219@kernel.org>
+References: <c3d49b69-bd8d-4c34-b02d-60b64d175610@mid.andrii.net> <179608303318.3146.3152537105022972219@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,148 +103,29 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129230558.612526-1-ansuelsmth@gmail.com>
-Message-ID: <willemb.53e17db4a3b1@google.com>
-Subject: Re: [PATCH net-next v23 00/15] net: pcs: Introduce support for fwnode PCS
-From: Willem de Bruijn <willemb@google.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, 
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Christian Marangi wrote:
-> This series introduce a most awaited feature that is correctly
-> provide PCS with fwnode without having to use specific export symbol
-> and additional handling of PCS in phylink.
-> 
-> At times there were 2 different implementation (this and the one
-> from Sean) but Sean agreed that this can be picked and used in favor
-> of his implementation as long as his case with race condition is
-> correctly handled.
-> 
-> ---
-> First the PCS fwnode:
-> 
-> The concept is to implement a producer-consumer API similar to other
-> subsystem like clock or PHY.
-> 
-> That seems to be the best solution to the problem as PCS driver needs
-> to be detached from phylink and implement a simple way to provide a
-> PCS while maintaining support for probe defer or driver removal.
-> 
-> To keep the implementation simple, the PCS driver devs needs some
-> collaboration to correctly implement this. This is O.K. as helper
-> to correctly implement this are provided hence it's really a matter
-> of following a pattern to correct follow removal of a PCS driver.
-> 
-> A PCS provider have to implement and call fwnode_pcs_add_provider() in
-> probe function and define an xlate function to define how the PCS
-> should be provided based on the requested interface and phandle spec
-> defined in fwnode (based on the #pcs-cells)
-> 
-> fwnode_pcs_get() is provided to provide a specific PCS declared in
-> fwnode at index.
-> 
-> A simple xlate function is provided for simple single PCS
-> implementation, fwnode_pcs_simple_xlate.
-> 
-> A PCS provider on driver removal must call fwnode_pcs_del_provider()
-> to delete itself as a provider.
-> 
-> ---
-> Second PCS handling in phylink:
-> 
-> We have the PCS problem for the only reason that in initial
-> implementation, we permitted way too much flexibility to MAC driver
-> and things started to deviate. At times we couldn't think SoC
-> would start to put PCS outside the MAC hence it was OK to assume
-> they would live in the same driver. With the introduction of
-> 10g in more consumer devices, we are observing a rapid growth
-> of this pattern with multiple PCS external to MAC.
-> 
-> To put a stop on this, the only solution is to give back to phylink
-> control on PCS handling and enforce more robust supported interface
-> definition from both MAC and PCS side.
-> 
-> This series introduce handling of PCS in phylink and try to deprecate
-> .mac_select_pcs.
-> 
-> Phylink now might contain a linked list of available PCS and
-> those will be used for PCS selection on phylink_major_config.
-> 
-> MAC driver needs to define pcs_interfaces mask in phylink_config
-> for every interface that needs a dedicated PCS.
-> 
-> These PCS needs to be provided to phylink at phylink_create time
-> by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
-> Helpers to parse PCS from fwnode are provided
-> fwnode_phylink_pcs_count() that will return the count of PCS entries
-> described in the firmware node and fwnode_phylink_pcs_parse() that will
-> fill a preallocated array of PCS pointer with the actual available PCS
-> (ignoring the one that still needs to be probed).
-> 
-> phylink_create() will fill the internal PCS list with the passed
-> array of PCS. phylink_major_config and other user of .mac_select_pcs
-> are adapted to make use of this new PCS list.
-> 
-> The supported interface value is also moved internally to phylink
-> struct. This is to handle late removal and addition of PCS.
-> (the bonus effect to this is giving phylink a clear idea of what
-> is actually supported by the MAC and his constraint with PCS)
-> 
-> The supported interface mask in phylink is done by OR the
-> supported_interfaces in phylink_config with every PCS in PCS list.
-> 
-> PCS removal is supported by forcing a mac_config, refresh the
-> supported interfaces and run a phy_resolve().
-> 
-> PCS late addition is supported by introducing a global notifier
-> for PCS provider. If a phylink have the pcs_interfaces mask not
-> zero, it's registered to this notifier.
-> 
-> PCS provider will emit a global PCS add event to signal any
-> interface that a new PCS might be available.
-> 
-> The function will then check if the PCS is related to the MAC
-> fwnode and add it accordingly.
-> 
-> A user for this new implementation is provided as an Airoha PCS
-> driver. This was also tested downstream with the IPQ95xx QCOM SoC
-> and with the help of Daniel also on the various Mediatek MT7988
-> SoC with both SFP cage implementation and DSA attached.
-> 
-> Lots of tests were done with driver unbind/bind and with interface
-> up/down also by adding print to make sure major_config_fail gets
-> correctly triggered and reset once the PCS comes back.
-> 
-> The dedicated commits have longer description on the implementation
-> so it's suggested to also check there for additional info.
-> 
-> It's worth to mention that OpenWrt is currently using this on
-> Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
-> already ported in staging tree for testing.
-> 
-> Also realtek is using this and proved to correctly work.
-> 
-> ---
-> Due to the introduction of Sashiko and the introduction of
-> the notifier, a major reorg of the different scenario and capabilities
-> parsing was needed. This is to make the bot happy (in theory, but
-> it never is) and try to improve the state of the code by
-> moving the capabilitis parsing to a centralized place trying to
-> address all the scenario in one place.
+Sashiko (netdev AI review) wrote:
+> Does this cover reassembled datagrams? skb_ext_reset() drops extensions
+> only on the head skb. Fragments that were not coalesced stay on
+> skb_shinfo(head)->frag_list, and each keeps its own skb_ext and sec_path.
+[...]
+> Do the frag_list skbs need their extensions released here too, or
+> should skbs like these not be deferred at all?
 
-Please address or respond to the high and medium sashiko findings.
+It does not cover them, going by the code; not reproduced. That case is
+no worse with this patch, so I would like it applied as it is. The
+fragments get a separate patch; where the fix goes is still open.
+
+> This isn't a bug introduced by this patch, but does TCP have the same
+> problem? The commit message says secpath_reset() alone is not enough,
+> and TCP uses only that:
+[...]
+> Should tcp_eat_recv_skb() or tcp_cleanup_skb() also call skb_ext_reset()?
+
+Yes, in tcp_cleanup_skb(): that is the TCP patch posted with this one.
+The TCP patch's review is answered on its thread, and it gets a v2:
+https://lore.kernel.org/netdev/bd169df0-f88c-417b-91aa-c9b0f11a28b8@mid.andrii.net/
+
+Andrii Tereshchenko
