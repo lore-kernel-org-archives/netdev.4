@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701123;
-	b=kx2khLE4NMmfWgkRLeRYdgpGJCc+WliVeNdDnB+Ex3sxDVh2MeeAvRq1vaWzpg4vOmdR
-	 vnZc/bCkmjqUKCveilASU5EtTD7qXgLY+g62vgRp0ZywF2dUGODTa/TMBvIMuy4mbHqup
-	 yIgR1fE7Ut07aL022/+pvquIP0PXGFiTy7pRhxB/129YoH7RwUctiWFrSSEuTsh33P9kz
-	 v59RZlL/ZruAHkbQDM4AfWs+UEFS9BXZNHzFQZ2FeTWmvylPR2jrp3823eerGg0DuMWoo
-	 brgDiSaAjLMfZ6qetJbPiewiHId5bab/ZlLdgFwNUcU3dmYjmKiTMfOtL+LIJT1NJbA==
+	t=1796701131;
+	b=UwtldNYxdu6R7SsDkwFqf5npK9SBvHgeM1LEBzFDSfgppdmJUOIvo4/A5GIANrUZSJTJ
+	 Eex3jfXGd7A6Mc7t3kbLphodnQuuYrnRAnash5Dain0Qe/HIang5ws3CBbxZDEihrv93j
+	 MPpu2tdmZjwbkaskZQHMDqEaL3nZY8AC3vHbnfZLKqDVLvlDcZ02Mj/1J/Rwlkuzbssh3
+	 lj7Mt3azvlDwQKszvbTwschtaN6k+LJrux4D6zjGlfncrwX+eBX0rMdg7ZgYPZyvOKist
+	 URQfbdB0WiK9GSEIuf9V6/qYIE10Jlt4TZQcCpaqcLLqN/qsyPfSvUplStsd4hfRpBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tAaoCixZy5GRXccPe1zkKorN4wQ5BUMlw71Tsl4uIXk=;
-	b=R3YwrgRlQcZZU3Eeg5NrC8aso3XiXRDbWOKvubK6+fSUkHyJunwNTUaHLUxsxBoMmxz2
-	 g1Yi6WJUBwtULvrjFgZVzjsBnSSyKWmkwTdXRK7hgrUgqRg8Grcc47nkvdVrSmGDE5TXM
-	 eL8tll9hJ5J8YicAKx+IGe5n21BeA5Nj2lzOIahpza6BbU+bqJSbOmy8r6FxjMUbFGoEA
-	 t8l5JdGDziDp38dc66IAoTQPPy9Q60xYZPiO5RxfFpCSgloW8e/6LU/fu6GZbP8i4P/Yi
-	 wy7mLLrMQQ68gXRBWW4eFYloL8ntF8k4yaGvy+WX4xok6+eUxlcjLZcLkluSUFVE8Ug==
+	bh=fdphvjptKSrjD4RwKel+k7tParfnhZc1gMu6+nkgpbk=;
+	b=S8lbiv4IP7HhWgw3PG7sU0TQWehrwd572egFxRiWZPDvTWuGfsMmW0dVW839BOOmEgtB
+	 wMI50vEOxn1QFDTfgUgUe+suvEf6MP9Dc2I/6oFy/5vgEr8DKMl1EXhsObqZ/1AA1d2wG
+	 LiNdBbHNwHf1x3NtF17UXZr8PLvZTMEpiXA2avkig+gIuBzcy28BRNbDEgUt1PR17KhRK
+	 +jBkFSIFsy2U16B6wwZ6VbeYlt4rDx3sUZHiy61vqRL76z5Od3RyznXgxT4yuS93wnTye
+	 7RLTAf0uH1oSb9EbzBJqUD4QsjqJCKhu4DHQLgf8vIqQqikOEAxpzrsxXPl24A3/Mxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dVQGwAGZ;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZAjf1en4;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3698606A33A
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 03:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3698606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24FF606A339
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 03:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C24FF606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dVQGwAGZ
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c553fbacdfbso268964166b.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 19:38:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZAjf1en4
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so548745a12.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 19:38:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701121; x=1797305921; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796701129; x=1797305929; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tAaoCixZy5GRXccPe1zkKorN4wQ5BUMlw71Tsl4uIXk=;
-        b=dVQGwAGZN2GwnCYW5A9yPWdZcgQF8/XVIxE3ra2sk/IZw/V1gqtKDM/x2D1KH7A68Z
-         /sGmaBaz1OwR1m7w61guOA9X14S0o+8mIJ1gs1xq2VorS+k7TXaIM47HfQeLgbYF5bag
-         3xfT2cMPe1NWFI/zkch1f6ZBIM6pnEmTaY2E8HBnJ4Axb4sGv99bJrqSDZonXGg8N5F/
-         ulEecl0gHeLotzHzLEowZGOm+IfooiZmSrdsEKFIoyDf721eoPWzH6T2EFifkWg4MbE+
-         c4w69e1O1ACQT3wBC8WUkNFy04+QIyVQykyP0qONV17ErD4K7YmA7Rt5PkeUUd3NpOaj
-         ofww==
+        bh=fdphvjptKSrjD4RwKel+k7tParfnhZc1gMu6+nkgpbk=;
+        b=ZAjf1en4cze7uiB6JD+7n0dTp4Z5WmzSOOfsxyj6Mvz/U9FcX1QFo69MoLJa2nKX3n
+         uWjAJVMFOfUxzDlnNc0tbSjK0scVfcfgFVt0DxtsKrt03iUmaZdB1m8SayddEZk3fq8p
+         jvTeolYtLp68R8q2DeqgM+NsBnrFGCRobO5orbDFxN03MD8f4xzIk1+Xy5hXLYMGOhsF
+         OuR8D1O2eS5Wnb8oIj+U1gqsP2qsBaq9zHMMbPoieDyVRKaqajul/AnhRj/YfNNQeNtP
+         dn9tTyZpFlkRBSlCRoAeyxsU7zscrtrD7YaZNCSmGcPUastacJ8sGu5Ht0BgEf/PVagF
+         Qs0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701121; x=1797305921;
+        d=1e100.net; s=20260707; t=1796701129; x=1797305929;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tAaoCixZy5GRXccPe1zkKorN4wQ5BUMlw71Tsl4uIXk=;
-        b=1SeKyE4wQHWlvH5vOHJ2qj1az9rUd4Ppyqbv8l9iNrEq3xYRltyLpZk4sZ1C3ZmXQP
-         YjWsEmBKHwTU1ibL8DuQzN2RQ1oqdloRMq/8uRMsbHDwfJwMFDjRjbm/6ALwPZ8Fm4lX
-         Iy8q8dlw4SK0GbJCO/Y728m4xta6TmYhawuriqi8ccwhwHvTDAkcJbwVB1r41dq1cslH
-         /N/1oUZXqPgK0yMXndYiLACaeCieGiSOzqf7n7hUbmvGtvGiI0Pa/MOenr7Z8YjZcXGf
-         nish3+xmlXkozEG+A1kJccKCHvxNpMU9BqOY0lunp8L4niaJZq6bGMILfgjB6t6B5mg7
-         tAVA==
-X-Gm-Message-State: AB4q+uEkfqoKJe5vyJ0DuXBTrvBP/Awy5VbogropJeU18LLtv84AO+AH
-	jVdJCOHyfmHNWb7ae2pDHM9tGcvH3nwImR+0rZZBgntl3RB3OCf6dhxMZb3Tv5hJVis=
-X-Gm-Gg: AZFdTZclNbiSDdErsrgFoV0mYPPalFO5d0OIiOASEMIfh0tKN+oq1s88XmJA3jInJ/T
-	xxMW3FKJ+faFSRlWZOj7e/lWS2Z2+Cuhd1x4Q214+4tqXvfvVdOIiZ7pPzWHgburOhaGghd7gyH
-	d4OpUQIQXumb2Yest7VUZic/t4SQ7SUeYKC6SkFMBi10HZT87m+BZl/bwiwZ8QIo0WiPUwaDp4H
-	KN9hMuJXIaitANTYFBAhXGHmHgr5cnjXb/lecMzexJaVu/KGm2Esej4bx6aQ20QSg7JsQ6HTDiH
-	BAqo88Z67FJiI9JnTHA2Ljh+TFumXTeDU99BwNsM29rzEh6PNPkHgSeVP6e/9ShvwCah4r7Jqzs
-	uoYwdlT+rEnD/mRsMhA+dAszU5ay2vPLFFYQQ7ifooopuAzdTmX+5fYM28wnFfNBATH98afKKaM
-	AJrurl4LG+eV5ZpZIOtjk7hB+lCAPZq5WcbGD6m7D5mZW/9UKIw1+yi+5M5kuzD6VWAeyOfHXhg
-	TeC5HourtcQr5AQczRyRnLedGJX7DXHdeDxf94VYNw/F4K+OSjU6uEd0l6hF5QDacM/EeS2J8tE
-	DenPvKq3VxjHryMjeMLXuKfZF3HH1bhVCCeEXpkr29e7bpcVnIen0p5o9qw/8BypCQkoz+pIYw=
+        bh=fdphvjptKSrjD4RwKel+k7tParfnhZc1gMu6+nkgpbk=;
+        b=kewBDu0/g10pDfxBZlYhC+ELeSv/KBfXGd8qbaYmBxXJohIHeaJ49UcrT3YiKMVyF2
+         ylYxUHXNok0pt+yBASxsjpJfj2To8JS+DZy6LgJ7/HU+7+QUaN2v+ZuIIsElWrnAU5gk
+         /Wnx9MRXTpWwN9820HnIDELCvDnvFNTXZdjZ0WbOfTL1IepYt09a4eH/6KE8kJZaTDcA
+         1+nYxgdw2JVSxdLtj00z902rxfE5c6yr5BM71tU+Sc0tW29zISwUt54fmtJJ+BKdz1PE
+         /ubEBKdPR7B0S2VfC9LeuxKMKzLNUM69aLnAT+liTBVBB98QGzrFR4jyw6c3FTUzEPcX
+         3Dmw==
+X-Gm-Message-State: APuU4Z8abKvldZHcKtRnXQJLMeo8m+WgkzT/qdbTOx5W0Xb3/+CktQfB
+	Xj9q4CC7rKrgUxz0/MJMKj422pAQY+/Yfx4yy8b/b0qugW1awqLLhKQaXvCZGT1zcJo=
+X-Gm-Gg: AZFdTZdgnJlVSam3V/DhIczP97PQgMSkLT+pl6f0DBr7fHFfzXEpYd1Jf8ChFI3kwU2
+	p7JYLVy7O338oWJtLS1Fv1vBslsZhEL67BNdQqUHajXgGFXhhpiijwn18VHfeg/nehwKHLYADu7
+	GT3jggG6rn/XGhqBE6xncGiFQ3GJIGlIsSv8UgISnnl0KqrDzT94RT+wOLljunS9qG7MOJm+OUw
+	O6x7Q80mEkK/9fINg+r5hiORrmIJUei9kkA16SaqfWsfFWM4GFJYW3Fc0SvRU0Umk5sBfYNapGn
+	wxnIyYnogbNVVjMjQX4YQ/Bq3rGVLagh5H1s8p4k2+pXzMq8eAgt+pLRgXyLR1Fa/sV0IRThxcc
+	bOOv68/3ZG15or3IfqQw2nObxod+fxJJ1oDLC2e1ibwrhhcpaTQEUOAz80vxPUoFXW+gsCVZxCd
+	oVrHAOi9oFKJWtLyU5uvcxYlxS6aYkuoxVZ/ictDlUToWeyqOGZxn+Ctd2DjFrcv/4INVgYvgen
+	iREaHarQwo3ED1btzEWXpbTqHdlkKkg2t8Us5Nxi1zfzmEgFfRhBQ//9tvlvPaNS4bw9uCyVYnE
+	KKnbSdum7xZdtiD3od7jeGYTo5QdroWo8jYBqwLmKE+WFN54ZBFyNA0gG6AOU3QvpfoUPSCQRQ=
 	=
-X-Received: by 2002:a17:907:928a:b0:c51:51f7:c9e3 with SMTP id a640c23a62f3a-c526224f660mr846293066b.34.1796701121073;
-        Mon, 07 Dec 2026 19:38:41 -0800 (PST)
+X-Received: by 2002:a17:907:1b1d:b0:c50:f08a:eed5 with SMTP id a640c23a62f3a-c5262545197mr804964566b.34.1796701129039;
+        Mon, 07 Dec 2026 19:38:49 -0800 (PST)
 Received: from dau-home-pc.. ([95.139.238.191])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b381f73sm483469066b.22.2026.12.07.19.38.37
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b381f73sm483469066b.22.2026.12.07.19.38.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:38:39 -0800 (PST)
+        Mon, 07 Dec 2026 19:38:47 -0800 (PST)
 From: Anton Danilov <littlesmilingcloud@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Eric Dumazet <edumazet@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v9 1/5] erspan: bound the VLAN tag read in erspan_build_header{,_v2}()
-Date: Tue,  8 Dec 2026 06:38:20 +0300
-Message-ID: <20261208033824.215908-2-littlesmilingcloud@gmail.com>
+Subject: [PATCH net-next v9 3/5] ip6_gre: classify the inner packet once on transmit
+Date: Tue,  8 Dec 2026 06:38:22 +0300
+Message-ID: <20261208033824.215908-4-littlesmilingcloud@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208033824.215908-1-littlesmilingcloud@gmail.com>
 References: <20261208033824.215908-1-littlesmilingcloud@gmail.com>
@@ -113,101 +113,333 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-erspan_build_header() and erspan_build_header_v2() decide whether the
-mirrored frame is VLAN tagged by reading the EtherType at offset 12
-and, for ETH_P_8021Q, the TCI at offset 14, without checking that the
-frame is that long. Shorter frames do reach them: the transmit paths
-check the length with pskb_inet_may_pull_reason() on IPv4 and
-pskb_inet_may_pull() on IPv6. These only make sure that the IPv4 or
-IPv6 header announced by skb->protocol is there. A frame
-that announces anything else gets through, whatever its length.
+ip6gre_tunnel_xmit() and ip6erspan_tunnel_xmit() work out what the
+encapsulated packet carries in three places, each by its own rule:
 
-syzbot reported the EtherType read for a short frame redirected into
-an erspan device by bpf. It does not take bpf: a 10 byte frame
-redirected into erspan or ip6erspan by tc mirred from a tun device
-gives "KMSAN: uninit-value in erspan_build_header".
+ - the length check, pskb_inet_may_pull(), goes by skb->protocol and
+   makes sure of an IPv4 or IPv6 header at the network header;
+ - the dispatch in ip6gre_tunnel_xmit() uses skb_protocol(skb, true),
+   which looks through VLAN tags from skb->data, at a depth taken from
+   skb->mac_len;
+ - ip6_tnl_xmit() calls skb_protocol(skb, true) again for the hop limit
+   to inherit, after the GRE and ERSPAN headers have been pushed, so
+   this walk starts inside those headers.
 
-The TCI read has the same problem two bytes further on. A 14 byte
-frame that ends right after the 0x8100 EtherType gets two bytes from
-past its end copied into the VLAN field of the ERSPAN header, and KMSAN
-reports them when the packet is received on the other side.
+For a VLAN-tagged frame the three disagree:
 
-Read both fields with skb_header_pointer(), so that a frame too short
-to carry a tag is treated as untagged.
+ - the check sees a VLAN type and pulls nothing, while the dispatch
+   finds IPv4 or IPv6 behind the tag and reads the inner header anyway.
+   A tagged frame too short for that header has it read from past its
+   end and is sent, while an untagged one is dropped (the syzbot report
+   below);
+ - the walk in ip6_tnl_xmit() lines up with the inner EtherType only on
+   ip6gretap with a 4 byte GRE header and skb->mac_len 0 or 18. With a
+   key, a checksum, a sequence number, another mac_len, or on
+   ip6erspan, it reads MAC address or ERSPAN bytes instead: the hop
+   limit is then not inherited, or, when those bytes read as ETH_P_IP
+   or ETH_P_IPV6, taken from wherever the network header points,
+   whatever the frame carries;
+ - skb->mac_len is no guide here: on transmit it is whatever the device
+   the skb was received on left, 14 forwarded, 18 from a VLAN device
+   with reorder_hdr off, 24 from an NBMA gre device, 0 for a local one.
 
-The TCI read was found by an AI code review agent, in a review of
-another series that touches these functions. Both reads were confirmed
-in a VM on an unmodified kernel built with KMSAN, with the two frames
-above. With this patch and the next one, which bounds the remaining
-read of this kind, the same frames give no report on erspan.
+Classify the packet once, on entry, and pass the result down:
 
-Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
-Fixes: f551c91de262 ("net: erspan: introduce erspan v2 for ip_gre")
-Reported-by: syzbot+9e27778c0edc62cb97d8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9e27778c0edc62cb97d8
+ - a non-VLAN skb->protocol is taken as it is, with the network header
+   where the sender left it and the same length check as before;
+ - a VLAN skb->protocol on ip6gretap and ip6erspan is resolved from the
+   frame, starting with the EtherType at offset 12 from skb->data,
+   where __vlan_get_protocol() starts once skb->mac_len is ETH_HLEN.
+   When the tags lead to IPv4 or IPv6, that header is pulled and the
+   network header is set on it, and a frame too short for it is dropped
+   as an untagged one is. For other inner EtherTypes, the helper keeps
+   skb->protocol and the network header offset and runs the existing
+   length check;
+ - ip6gre has no Ethernet header at skb->data, so no tags are looked
+   for there and a VLAN skb->protocol is a protocol like any other.
+
+Use payload_protocol for dispatch in ip6gre_tunnel_xmit() and pass it
+to ip6_tnl_xmit() for hop limit inheritance. This removes the VLAN
+walk after encapsulation. The ip6_tunnel devices pass skb->protocol
+directly since they carry IPv4, IPv6 or MPLS.
+
+At this point ip6erspan_tunnel_xmit() still uses skb->protocol for
+the truncation checks, native transmit dispatch and the choice of ICMP
+family on -EMSGSIZE. The minimum MTU in ip6_tnl_xmit() also still
+depends on skb->protocol. The next patch switches those decisions to
+payload_protocol.
+
+What changes for traffic that was not broken before:
+
+ - the hop limit of a tagged frame is inherited on every ip6gretap and
+   ip6erspan device, not only on ip6gretap with a 4 byte GRE header and
+   mac_len 0 or 18;
+ - on ip6gretap, a VLAN-typed frame that arrives with its network
+   header on a tag (after tc act_ife decode, a generic XDP redirect,
+   or tc act_vlan push on an already tagged frame) gets its inherited
+   traffic class from the inner IP header;
+ - a VLAN-typed skb on ip6gre, such as an Ethernet frame forwarded to
+   it by nft fwd, no longer has its traffic class taken through the tag;
+   its GRE protocol stays the VLAN type, with an Ethernet or mangled IP
+   header behind it, before and after.
+
+The length check mismatch was reported by syzbot, the walk after the
+push by the Sashiko review of v5, and the role of skb->mac_len by an AI
+code review agent on an earlier version. All were confirmed in a VM on
+an unmodified kernel:
+
+ - with KMSAN, an 18 byte tagged ARP frame written by a packet socket
+   to a keyed ip6gretap or an ip6erspan device, with bytes that read as
+   ETH_P_IP where the second walk lands, goes out with a hop limit from
+   past its end; with the patch it goes out with the route's hop limit
+   and the reports are gone;
+ - a 20 byte tagged IPv4 frame on a keyed ip6gretap is sent before the
+   patch and dropped with it;
+ - IPv4 packets with TTL 33 and hoplimit inherit were sent to ip6gretap
+   with and without a key and to ip6erspan v1 and v2, in 35 ways: local
+   stack, VLAN devices with reorder_hdr on and off, a bridge, tc mirred
+   from ingress and egress, bpf and generic XDP redirect, nft fwd,
+   packet sockets, act_vlan, act_pedit, act_ife, and a tun device.
+   Before the patch the tagged frames that reach the device with a VLAN
+   skb->protocol go out with hop limit 33 only on ip6gretap without a
+   key and only with skb->mac_len 0, 64 otherwise; with the patch all
+   go out with 33 on all four devices. Frames that reach with an IP
+   skb->protocol are unchanged.
+
+gre_gso.sh, l2_tos_ttl_inherit.sh, ip6_gre_headroom.sh, ip6_tunnel.sh
+and the mirror_gre and ip6gre forwarding selftests give the same
+results before and after.
+
+Fixes: 3f8a8447fd0b ("ip6_gre: use actual protocol to select xmit")
+Fixes: b09ab9c92e50 ("ip6_tunnel: allow to inherit from VLAN encapsulated IP")
+Reported-by: syzbot+6023ea32e206eef7920a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=6023ea32e206eef7920a
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
 Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
 ---
- include/net/erspan.h | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ include/net/ip6_tunnel.h |  3 +-
+ net/ipv6/ip6_gre.c       | 67 +++++++++++++++++++++++++++++++++-------
+ net/ipv6/ip6_tunnel.c    |  9 +++---
+ 3 files changed, 62 insertions(+), 17 deletions(-)
 
-diff --git a/include/net/erspan.h b/include/net/erspan.h
-index c6209e7b6c96..6bda757b6da2 100644
---- a/include/net/erspan.h
-+++ b/include/net/erspan.h
-@@ -174,13 +174,12 @@ static inline void erspan_build_header(struct sk_buff *skb,
- 				u32 id, u32 index,
- 				bool truncate, bool is_ipv4)
+diff --git a/include/net/ip6_tunnel.h b/include/net/ip6_tunnel.h
+index d1f0a427e9c8..50caf745a61b 100644
+--- a/include/net/ip6_tunnel.h
++++ b/include/net/ip6_tunnel.h
+@@ -144,7 +144,8 @@ int ip6_tnl_rcv(struct ip6_tnl *tunnel, struct sk_buff *skb,
+ int ip6_tnl_xmit_ctl(struct ip6_tnl *t, const struct in6_addr *laddr,
+ 		     const struct in6_addr *raddr);
+ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
+-		 struct flowi6 *fl6, int encap_limit, __u32 *pmtu, __u8 proto);
++		 struct flowi6 *fl6, int encap_limit, __u32 *pmtu, __u8 proto,
++		 __be16 payload_protocol);
+ __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw);
+ __u32 ip6_tnl_get_cap(struct ip6_tnl *t, const struct in6_addr *laddr,
+ 			     const struct in6_addr *raddr);
+diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
+index 51f4311bebfa..cc3aa76e37a3 100644
+--- a/net/ipv6/ip6_gre.c
++++ b/net/ipv6/ip6_gre.c
+@@ -730,7 +730,8 @@ static struct ip_tunnel_info *skb_tunnel_info_txcheck(struct sk_buff *skb)
+ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
+ 			       struct net_device *dev, __u8 dsfield,
+ 			       struct flowi6 *fl6, int encap_limit,
+-			       __u32 *pmtu, __be16 proto)
++			       __u32 *pmtu, __be16 proto,
++			       __be16 payload_protocol)
  {
--	struct ethhdr *eth = (struct ethhdr *)skb->data;
- 	enum erspan_encap_type enc_type;
- 	struct erspan_base_hdr *ershdr;
- 	struct qtag_prefix {
- 		__be16 eth_type;
- 		__be16 tci;
--	} *qp;
-+	} *qp, _qp;
- 	u16 vlan_tci = 0;
- 	u8 tos;
- 	__be32 *idx;
-@@ -194,8 +193,8 @@ static inline void erspan_build_header(struct sk_buff *skb,
- 	/* If mirrored packet has vlan tag, extract tci and
- 	 * preserve vlan header in the mirrored frame.
- 	 */
--	if (eth->h_proto == htons(ETH_P_8021Q)) {
--		qp = (struct qtag_prefix *)(skb->data + 2 * ETH_ALEN);
-+	qp = skb_header_pointer(skb, 2 * ETH_ALEN, sizeof(_qp), &_qp);
-+	if (qp && qp->eth_type == htons(ETH_P_8021Q)) {
- 		vlan_tci = ntohs(qp->tci);
- 		enc_type = ERSPAN_ENCAP_INFRAME;
+ 	struct ip6_tnl *tunnel = netdev_priv(dev);
+ 	IP_TUNNEL_DECLARE_FLAGS(flags);
+@@ -797,7 +798,7 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
  	}
-@@ -268,13 +267,12 @@ static inline void erspan_build_header_v2(struct sk_buff *skb,
- 					  u32 id, u8 direction, u16 hwid,
- 					  bool truncate, bool is_ipv4)
- {
--	struct ethhdr *eth = (struct ethhdr *)skb->data;
- 	struct erspan_base_hdr *ershdr;
- 	struct erspan_md2 *md2;
- 	struct qtag_prefix {
- 		__be16 eth_type;
- 		__be16 tci;
--	} *qp;
-+	} *qp, _qp;
- 	u16 vlan_tci = 0;
- 	u8 gra = 0; /* 100 usec */
- 	u8 bso = 0; /* Bad/Short/Oversized */
-@@ -288,10 +286,9 @@ static inline void erspan_build_header_v2(struct sk_buff *skb,
- 	/* Unlike v1, v2 does not have En field,
- 	 * so only extract vlan tci field.
- 	 */
--	if (eth->h_proto == htons(ETH_P_8021Q)) {
--		qp = (struct qtag_prefix *)(skb->data + 2 * ETH_ALEN);
-+	qp = skb_header_pointer(skb, 2 * ETH_ALEN, sizeof(_qp), &_qp);
-+	if (qp && qp->eth_type == htons(ETH_P_8021Q))
- 		vlan_tci = ntohs(qp->tci);
--	}
  
- 	bso = erspan_detect_bso(skb);
- 	skb_push(skb, sizeof(*ershdr) + ERSPAN_V2_MDSIZE);
+ 	return ip6_tnl_xmit(skb, dev, dsfield, fl6, encap_limit, pmtu,
+-			    NEXTHDR_GRE);
++			    NEXTHDR_GRE, payload_protocol);
+ }
+ 
+ static inline int ip6gre_xmit_ipv4(struct sk_buff *skb, struct net_device *dev)
+@@ -821,7 +822,7 @@ static inline int ip6gre_xmit_ipv4(struct sk_buff *skb, struct net_device *dev)
+ 		return -1;
+ 
+ 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
+-			  skb->protocol);
++			  skb->protocol, htons(ETH_P_IP));
+ 	if (err != 0) {
+ 		/* XXX: send ICMP error even if DF is not set. */
+ 		if (err == -EMSGSIZE)
+@@ -860,7 +861,7 @@ static inline int ip6gre_xmit_ipv6(struct sk_buff *skb, struct net_device *dev)
+ 		return -1;
+ 
+ 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit,
+-			  &mtu, skb->protocol);
++			  &mtu, skb->protocol, htons(ETH_P_IPV6));
+ 	if (err != 0) {
+ 		if (err == -EMSGSIZE)
+ 			icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
+@@ -870,7 +871,8 @@ static inline int ip6gre_xmit_ipv6(struct sk_buff *skb, struct net_device *dev)
+ 	return 0;
+ }
+ 
+-static int ip6gre_xmit_other(struct sk_buff *skb, struct net_device *dev)
++static int ip6gre_xmit_other(struct sk_buff *skb, struct net_device *dev,
++			     __be16 payload_protocol)
+ {
+ 	struct ip6_tnl *t = netdev_priv(dev);
+ 	int encap_limit = -1;
+@@ -887,11 +889,54 @@ static int ip6gre_xmit_other(struct sk_buff *skb, struct net_device *dev)
+ 						t->parms.o_flags));
+ 	if (err)
+ 		return err;
+-	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu, skb->protocol);
++	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
++			  skb->protocol, payload_protocol);
+ 
+ 	return err;
+ }
+ 
++/* On success, an IPv4 or IPv6 payload_protocol means that the fixed
++ * IP header is linear at skb_network_header(skb).
++ *
++ * For a VLAN protocol on an Ethernet device, walk the tags from the
++ * frame's EtherType. The incoming mac_len can belong to another device;
++ * use ETH_HLEN to start the walk at the Ethernet header. If the tags
++ * lead to IPv4 or IPv6, pull that header and set the network header
++ * offset to it.
++ *
++ * Otherwise, keep skb->protocol and the existing network header offset
++ * and use the usual length check.
++ */
++static enum skb_drop_reason
++ip6gre_xmit_classify(struct sk_buff *skb, const struct net_device *dev,
++		     __be16 *payload_protocol)
++{
++	enum skb_drop_reason reason;
++	int depth, nhlen;
++	__be16 type;
++
++	*payload_protocol = skb->protocol;
++	if (dev->type != ARPHRD_ETHER || !eth_type_vlan(skb->protocol))
++		return pskb_inet_may_pull_reason(skb);
++
++	skb->mac_len = ETH_HLEN;
++	type = __vlan_get_protocol(skb, skb->protocol, &depth);
++	if (type == htons(ETH_P_IP))
++		nhlen = sizeof(struct iphdr);
++	else if (type == htons(ETH_P_IPV6))
++		nhlen = sizeof(struct ipv6hdr);
++	else
++		return pskb_inet_may_pull_reason(skb);
++
++	reason = pskb_may_pull_reason(skb, depth + nhlen);
++	if (reason)
++		return reason;
++
++	skb_set_network_header(skb, depth);
++	*payload_protocol = type;
++	return SKB_NOT_DROPPED_YET;
++}
++
+ static netdev_tx_t ip6gre_tunnel_xmit(struct sk_buff *skb,
+ 	struct net_device *dev)
+ {
+@@ -900,7 +945,7 @@ static netdev_tx_t ip6gre_tunnel_xmit(struct sk_buff *skb,
+ 	__be16 payload_protocol;
+ 	int ret;
+ 
+-	if (!pskb_inet_may_pull(skb))
++	if (ip6gre_xmit_classify(skb, dev, &payload_protocol))
+ 		goto tx_err;
+ 
+ 	if (!ip6_tnl_xmit_ctl(t, &t->parms.laddr, &t->parms.raddr))
+@@ -909,7 +954,6 @@ static netdev_tx_t ip6gre_tunnel_xmit(struct sk_buff *skb,
+ 	if (t->parms.collect_md)
+ 		tun_info = skb_tunnel_info_txcheck(skb);
+ 
+-	payload_protocol = skb_protocol(skb, true);
+ 	switch (payload_protocol) {
+ 	case htons(ETH_P_IP):
+ 		ret = ip6gre_xmit_ipv4(skb, dev);
+@@ -918,7 +962,7 @@ static netdev_tx_t ip6gre_tunnel_xmit(struct sk_buff *skb,
+ 		ret = ip6gre_xmit_ipv6(skb, dev);
+ 		break;
+ 	default:
+-		ret = ip6gre_xmit_other(skb, dev);
++		ret = ip6gre_xmit_other(skb, dev, payload_protocol);
+ 		break;
+ 	}
+ 
+@@ -941,6 +985,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 	struct ip_tunnel_info *tun_info = NULL;
+ 	struct ip6_tnl *t = netdev_priv(dev);
+ 	IP_TUNNEL_DECLARE_FLAGS(flags) = { };
++	__be16 payload_protocol;
+ 	bool truncate = false;
+ 	int encap_limit = -1;
+ 	__u8 dsfield = false;
+@@ -950,7 +995,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 	__u32 mtu;
+ 	int nhoff;
+ 
+-	if (!pskb_inet_may_pull(skb))
++	if (ip6gre_xmit_classify(skb, dev, &payload_protocol))
+ 		goto tx_err;
+ 
+ 	if (!ip6_tnl_xmit_ctl(t, &t->parms.laddr, &t->parms.raddr))
+@@ -1073,7 +1118,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 			 htonl(atomic_fetch_inc(&t->o_seqno)));
+ 
+ 	err = ip6_tnl_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
+-			   NEXTHDR_GRE);
++			   NEXTHDR_GRE, payload_protocol);
+ 	if (err != 0) {
+ 		/* XXX: send ICMP error even if DF is not set. */
+ 		if (err == -EMSGSIZE) {
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+index d743904425f8..931911b5e8a8 100644
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -1107,6 +1107,8 @@ EXPORT_SYMBOL_GPL(ip6_tnl_xmit_ctl);
+  *   @encap_limit: encapsulation limit
+  *   @pmtu: Path MTU is stored if packet is too big
+  *   @proto: next header value
++ *   @payload_protocol: protocol of the inner packet; ETH_P_IP or ETH_P_IPV6
++ *	only if that header is at the network header, in the linear area
+  *
+  * Description:
+  *   Build new header and do some sanity checks on the packet before sending
+@@ -1120,7 +1122,7 @@ EXPORT_SYMBOL_GPL(ip6_tnl_xmit_ctl);
+ 
+ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
+ 		 struct flowi6 *fl6, int encap_limit, __u32 *pmtu,
+-		 __u8 proto)
++		 __u8 proto, __be16 payload_protocol)
+ {
+ 	struct ip6_tnl *t = netdev_priv(dev);
+ 	struct net *net = t->net;
+@@ -1132,13 +1134,10 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
+ 	unsigned int eth_hlen = t->dev->type == ARPHRD_ETHER ? ETH_HLEN : 0;
+ 	unsigned int psh_hlen = sizeof(struct ipv6hdr) + t->encap_hlen;
+ 	unsigned int max_headroom = psh_hlen;
+-	__be16 payload_protocol;
+ 	bool use_cache = false;
+ 	u8 hop_limit;
+ 	int err = -1;
+ 
+-	payload_protocol = skb_protocol(skb, true);
+-
+ 	if (t->parms.collect_md) {
+ 		hop_limit = skb_tunnel_info(skb)->key.ttl;
+ 		goto route_lookup;
+@@ -1424,7 +1423,7 @@ ipxip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev,
+ 	skb_set_inner_ipproto(skb, protocol);
+ 
+ 	err = ip6_tnl_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
+-			   protocol);
++			   protocol, skb->protocol);
+ 	if (err != 0) {
+ 		/* XXX: send ICMP error even if DF is not set. */
+ 		if (err == -EMSGSIZE)
 -- 
 2.47.3
 
