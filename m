@@ -1,68 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712279;
-	b=dxhnoHg9ddqm4P0ongWzS9AdKJL/0uusTOcNWehsg4uaab0PJRluMR6l6X63PWDWs4uJ
-	 aqiLaR6AVvQB0Ig3FZ2LTlh/SiHNYB8QnSvE1EPzMsn3jSokdqJ/+gvMP6rNHrLcSp2PQ
-	 o5KywCPEgXIwG2sL7DKPBeIG+xWvwSRYi2bEo8g/K/BD8zUONhX/36I2QBTmuhz0TWJy6
-	 gxr3DzJWTcWL9r9EBLk88y/mCkInJLi9oTmmV8JNJTYjEnFlaM8aKiJgKORwV5UoUJFGf
-	 r+icvzkSxmbVxyi7Qo1Z2eQJeCNag/xS8sj0yoyNHtRiXc9zLp9V9yeUj5W3tnLsabg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712279;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mGDZeASk/4XDTvhVG3u09+iXShv8SLqmbMu/1F+Ry1U=;
-	b=KmBxLgvGfdSvehFSOu4w9U7JN8LaRs8FNz48ADxTW0lDjvOLYh7J1u3zNmnwaXiYniXm
-	 dd+7dQfhschPh9Zze8UH8P9zsSpE2sse+BGWhX6HE/bwBMFj6r0NMpLarw8b7T0vOsP7S
-	 xqlfdCOha4BfsjO1zBjTycL0g7JYd86c2XhbzfhNnmIXpK7TgXw647vbJPL8PaQaTeIEx
-	 yEot37ejlRKW3lPInrijeOB0THZ9Zl0Ck8Ngy2eFwFM8rrb0AQLdjxNJfQle5AIblXW87
-	 zTXvjwtT97ay8XSEUT/DP74nzM+WPiqCAD/FQiaNVqo04VCECjOqIYLfNY/K551XKFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UhtyMZUC;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81200606A31D;
-	Tue,  8 Dec 2026 06:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81200606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796712383;
+	b=ZIg0pdorxiis80eZ24Zrj/ZyXcFPTv58zk73PFHyfGDeEPNXhd/Ogt9gATgtSZcljPdN
+	 bNQMVo8C+2OZa9KJhrart9lJNkRk+cYathqiudyc2io5liWRNpVg/SbZJzcCdr9qvr8MT
+	 Rer8rfgNUtJ/83LFS8BOczh5q3HXf2snEUVWM9CiZ2pr+B/r3OI6SgKxUHpoyTdZFBPHf
+	 hWDRznVmxdXf2MOTg28TLFc8rlQX74bWOEwWRte7aWxuFOYPNqnNmACBtScSj3TsUrvmw
+	 AOK1Er9gES/+Z8OeTaTx+MAuZcU40jx0XK4LBJa+SSfIJ181y0Q4mhUEZPn9PxhTzng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712383;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
+	b=krwCmHMxvfw7z0Ts60VlhDCX2/+kp3fZmxftIO71rl1MO75WHkXQLML0NfKYy/AQnPvf
+	 +05FQ+rkEroG7U3QgXwzBuv4aFQQY3/JHFsFXWHdE7rK2mEM25QPD869cg9HqHIl8ozjX
+	 0G17CWrMMXP5UdsxIYoMiwkkY1lT+Y6h+WXz1vwjALDl9LrQVnpjp4OZ/kRAUM0SiFK10
+	 4eHSDC3IF5tGNtHABhzSClM83B0YkY6PdQi6CtrO87xGvZAzEOT0Ole7pLrsexxoF44+O
+	 ixsEiDwr2WRDZwJUzXKzekwwaCWZTw2N0k2ipFCos9uh8iXJ/zIwJV37aTKbirQjCBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=V9zfUww9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013006.outbound.protection.outlook.com [40.107.159.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B24606A31D;
+	Tue,  8 Dec 2026 06:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B24606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UhtyMZUC
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id CDDE120B717B; Mon,  7 Dec 2026 22:44:36 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CDDE120B717B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796712276;
-	bh=mGDZeASk/4XDTvhVG3u09+iXShv8SLqmbMu/1F+Ry1U=;
-	h=From:To:Cc:Subject:Date:From;
-	b=UhtyMZUCknR0+X4VYndponlFWBCKnyriSH3kNuULbni+jmuj+fR1qFmSPX9zy5xDv
-	 9GVwnEbCRWcLnBoR2VbNhDfLDkUGKpQ9fo2gfNRCzHneVsWhMB2RCyhf4lePr7jegg
-	 LSBi2C9lbh+akfAZZu/6rRh8pTo6y6xLjWQ2lhuQ=
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: netdev@vger.kernel.org
-Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Subject: [PATCH net-next v2] net: mana: add XDP RX hash metadata
-Date: Mon,  7 Dec 2026 22:44:33 -0800
-Message-ID: <20261208064435.759203-1-shradhagupta@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=V9zfUww9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v9T1BHziBUFqWZ65RI8rs7+royXze0WouHLDnkrFpviAj9noq1H86wwVBKiQpUTw3gjQniAP1CChGd2mIWPOocDwsQZrJk2gaTMahlJZFtSGOb0+9y9wftXTDkgh6yNNbf0RK3JdKcQhCPvm68Jp0m8TKpHx/ly/BGVrFfKhWl79bqFAiMQZZYnkp6GCjc9SB4aPX/k75LtC58c8OlI3rpxEWEpOIaCQH9iqiaiYNht4vghjvVUT4BecKPJzyzKeOuMeVJ5orBbGE+v94yCiZVCm1axWt2LXAaneZfycHsMXP1JYtFeN/giKN9raMbQ8xJN/C5tg9Y6Fcv+WougIcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
+ b=QpTJQL/8eeu2PvZjhtXl8BrDow7eWGGpTGBD7ya6NrtbsgB9iYEHZqVpqHyjqqg0PMggq01+9Q3s4f6m1jGNJzwSepse+TKT3sI3OPdY/177TykvqyV3M3786m+hlrXB63jX7eVB7Em+hGb0Yj2FQP6R4bD/hWgXel7JSXXuv27mZoT3I8FT6FHrN1BMcVOIt3sp+4t/9OwmZsPDvHT9sm5AVf4uBJtMC7WsVBpkgbXbMtve3KBAso05C8Vl3jpWJukSLgMi9mFWXfE1OdeKmw3YBmBpci7slMbm+RdD+YLC3wcA1ePtQeaBwWPsGSvya5qoYLH9dC7nB5gwt3Cv3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
+ b=V9zfUww9xXdyIV4iwQHw3fL4OLFLJcw52nMxISECCeuLtA5t9OJZepebk48BvQb6TZKhsRXdrtTMJsJ2cK5mckQ0WXn9KXI24VDTl3FHQewlOItZSXrr63L7ONejPDK4rPNR7DOhyXxUTheeSE8UEQXiJt72yQLn5ccJJkJbSk0NBWI8FbSLbcwpndi6OfaZrFjdeWIR3RiXOQvYiWX258iwAbZvDgTajiAhb62DwCFJqIdPt08NoCP9YL8ekAqnfk1ldzHbxKcxQ5hKd7BE4OIZQEt/1OPBcjD2ICY9vsVJ5mjet5qhpYJtcu2viqHKn0uTK4HM0Cb131yHgUyJHw==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by DB8PR04MB6939.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 06:46:17 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 06:46:17 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
+	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
+	<robh@kernel.org>
+Subject: RE: [PATCH net-next V3 3/7] net: enetc: netc-blk-ctrl: share ENETC
+ port MDIO PHY address config
+Thread-Topic: [PATCH net-next V3 3/7] net: enetc: netc-blk-ctrl: share ENETC
+ port MDIO PHY address config
+Thread-Index: AQHdhi1MsXOt3AaKwUSwjy45rSEtUbdSsbGw
+Date: Tue, 8 Dec 2026 06:46:17 +0000
+Message-ID:
+ <AS4PR04MB93389DC81C488F9D37EA682388562@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+ <20261207092735.3028324-4-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261207092735.3028324-4-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB8PR04MB6939:EE_
+x-ms-publictraffictype: Email
+client-request-id: 7b78ec9e-74c4-4fa4-b125-7075d5ea9fe1
+request-id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
+x-ms-office365-filtering-correlation-id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|7416014|23010399003|366016|376014|1800799024|11063799006|4143699003|261009223027099003|3023799007|38070700021|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003;
+x-microsoft-antispam-message-info:
+ nfy3f/jdEHDgxwP2/d8K3uhCKtDdXhs3mMii0UvGwugjRDDiTxgET7GPxvoXEVC+f2+GPXSkV6bLP8s/r6eiPdKPu5UKDPRopJj+1BcdNwvrNfzNFyWMqIzmF4si6KyecdR724vE9PDl+l26woHjXCvoXcfkpoL79RRwbgd4ormdsM/IQw3dZlx3ACXVuT6LWxo/+JqBalODJSKzGSxX1GPtMUsIXBipoEz5qoa+zczXNsNGFrId3fM1yWmbyZOvyP6SKBF140S9DZJ1De9gk0O/eWgOZsnbhP9/Pjmz6E/1iwslU/y7dJ8dCOrdISWVxelNUgSP9r3iHkKegTNvSDEwgGRmQrhanbKA4iZl97BjEyOxgUmNmdKDstWaUK3xBelsJyeqI7Yk+usDSQa6bfkXHhTNlNXyJvIygwNI92ThCUF5VN+C5ToGoRpMoh1nhbgOMnK4csFaRnk5WRu+LsSLec5SKTm6K20SF/lv57QheBW4CF24QkORMf9uIVG1jRs+rhBe3cLw/PFggrt2Mzn3i1aQdfzoxlo0UZmtT4ioiYe5LYnDyGg7ddTYbFcGI1X/gCO2t8At8Ibe+RbQ7b5ohhIOyfuzSl3kpGuJtf7hZx9L37hWe7T50kGsZvX6e0dOaAuvDwq5B1ykhWAvoKN7PwJIS1ERRCOxXNGelfkwm+SK3XshNuJSWPSSAyFLHU1uJ80Cz2b2ZtfVA/kGyEFlB5AD6/rFzQkewCiHkfs=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?YdNJXMsmzNVSt8ChYas5tdsYGiC+m1t0vlXo8u+asU3Z5gTxcu4JLOt75fjI?=
+ =?us-ascii?Q?bVz1zM/AF7RryRUVnKthnpVkQVYH+dxavJRrHqkzhLOUU/ZLRicgSlxxg2le?=
+ =?us-ascii?Q?k4ognr14hhB3ZHqc0ya8zSPOSccxldlOobHpwuYbCWfNUO+u4+MO3pEQ4taL?=
+ =?us-ascii?Q?Szw7w8XUvIUQRYXZH2qBMi9u5a3OeVz33MNAm0XtYhwp8YxFBxJL7YBmkXr2?=
+ =?us-ascii?Q?lywmFs+BBf4pAQv6Frtd4yFkg2oUcLKAiUCfBw/7sA2cQ2ZI+W2WsStcEa3i?=
+ =?us-ascii?Q?2qrrhhFPAvQOKphvyBlBmNNRg8SCedr3Hur34eFaC8XwL52Q8njuP0GgEQzK?=
+ =?us-ascii?Q?qLaIdqLc7TE5H7SDCGum854ThIhX7aldIlDPZuVBHbi+P/HQ6lAGdyg2bnMd?=
+ =?us-ascii?Q?NX7RIvqJ36Xf33gXxZwBNhUhmAs4zqik/UstCiAtQ4RydkGCBxGdZgIBxslI?=
+ =?us-ascii?Q?aPd13UoCZXcQ53U2dk7KQFnfHfybGi4PRPJEckxqG9AIXWo0wviEI+5Qp3XQ?=
+ =?us-ascii?Q?FaIHg/mqrj+Q0QV5L8OOxWfgaaqH0umHSBYMqN3ONMClXaZQkKdA8BfbKyFj?=
+ =?us-ascii?Q?SD06Q+10VvEvZrYp4mQN5ALwVZfhSbEKeDDNqGITJZkrXW8rcsvPv6c3uJl7?=
+ =?us-ascii?Q?BTlAvpPHD0nQ/ZrVOYrb+jyBtmdhCP1biDaESSFC+Oci48MztYblHYqX+TPB?=
+ =?us-ascii?Q?RpUvZYefysyvhazp9I+UVDKK8Cb/cyxWW9E6+i8USFow7R39oQDyg56PbaI7?=
+ =?us-ascii?Q?cLsSb2zmCsAJOQftjbsDBN9zREA8rmrAu2cCEg/4ULzM5sFmap6OPWN2Q9hA?=
+ =?us-ascii?Q?3Q27AxKFUSkIBWsiCGnRX3A/SSM+FQVbrh2znnqHavVMYkM8YsIrZppldA4S?=
+ =?us-ascii?Q?BlFRrjWnY1M2sUj8sihXd32s14ShY4ZQ2dhjBc58dJqhs1oYVt/EJXULfqTN?=
+ =?us-ascii?Q?MpXpasUisjNw6X8D2uh6u5SYofBhrbtQwVzltkgpCE4Zy2O6Wgqg9/ngPnvh?=
+ =?us-ascii?Q?V2aBaBX0WcaFdLn3nIIEYNWYF1F7vrp8kwHOdenO9k8wzNWMuA4mBVQ3/Sha?=
+ =?us-ascii?Q?iqgixXhNCLygF7TuM6xlvvPudXdYyjmJ6PufZM0Z2PO/1QeAfJsKv18GxUwc?=
+ =?us-ascii?Q?W8nxIWGL3D+HZIjNpSIA2iFU237habUy2QMJk4xINONrOfhFvypZvfT5wA3x?=
+ =?us-ascii?Q?spHI+3WVsgtTA20umhaU5QyImIgBoFMfNNLbpoJtj4GO6lPXM+Gw7o/vdfdo?=
+ =?us-ascii?Q?IRS6b29vEwatoydCCQf+lpuPMsg2WdVqwd5VncR4QBOZw5HRhm7n8pSmZEKF?=
+ =?us-ascii?Q?uQvU2xTeEtl8Nu5zZYIJhj4jcSp91XNb5eQ/fQaliWI/Gat+6rORWSC3VeNF?=
+ =?us-ascii?Q?jQAulO1Cjel6QGGhskWMbK6mlmjat994p0lQQYr2K3tw6Mvpxrsz9ZtPxgHW?=
+ =?us-ascii?Q?yI1z1sI2bQPaHcwMU4TQi9KT23eerBZ4G07d2cXujQPZ9xNHMRysVIWdhR3f?=
+ =?us-ascii?Q?gSvrVGLJtEvNbCgmaA4YdLdja8bcA7bcxlmV9ktvt3W5/uec0Fw4QVmwuj+s?=
+ =?us-ascii?Q?UPcP9iwqkkWK5yQme7AhGUO76bBxx2UHjEdIUMlnpP8F4+y+8qbfgDipE1Fy?=
+ =?us-ascii?Q?Vn1A549hqGrqTFftZZa0boUfihBSQm6Rhkaasiwr4+lTCrU4gtqjDZ5cCD7Z?=
+ =?us-ascii?Q?3ea7lk5HVi1qnu/4yonpH84JXk/hzKwkLjYL3YYwJS/rzrNy?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,166 +156,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:46:17.0381
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ZZSyS55gOUwPXnF3ks5V9Ou6QWDaloU4ykTo7QJEP7vP2flPm6NLQrxyVRSgTEmF37SgOaUG0chyjEHlLlH9mA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6939
 
-XDP programs attached to a MANA netdevice currently cannot access the
-receive RSS hash or its protocol type. They must either recompute the
-hash or operate without metadata that the hardware has already
-provided.
+> -static int imx95_enetc_mdio_phyaddr_config(struct platform_device *pdev)
+> +static int netc_enetc_mdio_phyaddr_config(struct netc_blk_ctrl *priv,
+> +					  struct device_node *np,
+> +					  u32 phy_mask)
+> +{
+> +	struct device *dev =3D &priv->pdev->dev;
+> +	int link_id, addr;
+> +
+> +	link_id =3D netc_of_get_link_id(priv, np);
+> +	if (link_id < 0) {
+> +		dev_err(dev, "Failed to get link ID\n");
+> +		return link_id;
+> +	}
+> +
 
-Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
-programs can use the same receive-hash information as the skb path.
-Keep the hash value packet-local for coalesced receive completions, and
-decode the NDIS hash-type bitmask with protocol-specific L4 types
-taking precedence over L3-only types. Return -ENODATA when no
-recognized hash type is present.
+From=20
+> +	addr =3D netc_get_phy_addr(np);
+> +	if (addr < 0) {
+> +		if (addr =3D=3D -ENODEV)
+> +			return 0;
+> +
+> +		dev_err(dev, "Failed to get PHY address\n");
+> +		return addr;
+> +	}
+> +
+> +	if (phy_mask & BIT(addr)) {
+> +		dev_err(dev,
+> +			"Find same PHY address in EMDIO and ENETC
+> node\n");
+> +		return -EINVAL;
+> +	}
 
-Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
----
-Changes in v2:
-- Use an ordered mapping table for explicit precedence.
-- Prefer IPv6 extension-header types over their base types.
-- Link to v1: https://lore.kernel.org/netdev/20261203113055.431519-1-shradhagupta@linux.microsoft.com/
+to here, there is a same code block in imx94_switch_mdio_phyaddr_config(),
+add another common helper would be great.
 
- .../net/ethernet/microsoft/mana/mana_bpf.c    | 52 +++++++++++++++++++
- drivers/net/ethernet/microsoft/mana/mana_en.c | 11 ++--
- include/net/mana/mana.h                       |  7 +++
- 3 files changed, 67 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-index 494267b30..08362c2b0 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-@@ -10,6 +10,58 @@
- 
- #include <net/mana/mana.h>
- 
-+struct mana_xdp_rss_type {
-+	u16 ndis_type;
-+	enum xdp_rss_hash_type xdp_type;
-+};
-+
-+static const struct mana_xdp_rss_type mana_xdp_rss_types[] = {
-+	{ NDIS_HASH_TCP_IPV4, XDP_RSS_TYPE_L4_IPV4_TCP },
-+	{ NDIS_HASH_UDP_IPV4, XDP_RSS_TYPE_L4_IPV4_UDP },
-+	{ NDIS_HASH_TCP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_TCP_EX },
-+	{ NDIS_HASH_UDP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_UDP_EX },
-+	{ NDIS_HASH_TCP_IPV6, XDP_RSS_TYPE_L4_IPV6_TCP },
-+	{ NDIS_HASH_UDP_IPV6, XDP_RSS_TYPE_L4_IPV6_UDP },
-+	{ NDIS_HASH_IPV4, XDP_RSS_TYPE_L3_IPV4 },
-+	{ NDIS_HASH_IPV6_EX, XDP_RSS_TYPE_L3_IPV6_EX },
-+	{ NDIS_HASH_IPV6, XDP_RSS_TYPE_L3_IPV6 },
-+};
-+
-+static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(mana_xdp_rss_types); i++)
-+		if (hash_type & mana_xdp_rss_types[i].ndis_type)
-+			return mana_xdp_rss_types[i].xdp_type;
-+
-+	return XDP_RSS_TYPE_NONE;
-+}
-+
-+static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-+			    enum xdp_rss_hash_type *rss_type)
-+{
-+	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-+	enum xdp_rss_hash_type hash_type;
-+
-+	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
-+	    !mxdp->cqe->rx_hashtype)
-+		return -ENODATA;
-+
-+	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
-+	if (hash_type == XDP_RSS_TYPE_NONE)
-+		return -ENODATA;
-+
-+	*hash = mxdp->pkt_hash;
-+	*rss_type = hash_type;
-+
-+	return 0;
-+}
-+
-+const struct xdp_metadata_ops mana_xdp_metadata_ops = {
-+	.xmo_rx_hash		= mana_xdp_rx_hash,
-+};
-+
- void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
- {
- 	u16 txq_idx = skb_get_queue_mapping(skb);
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3..6bfc3cff1 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
- 	struct net_device *ndev = rxq->ndev;
- 	u16 rxq_idx = rxq->rxq_idx;
- 	struct napi_struct *napi;
--	struct xdp_buff xdp = {};
-+	struct mana_xdp_buff mxdp = {
-+		.cqe = cqe,
-+		.pkt_hash = pkt_hash,
-+	};
-+	struct xdp_buff *xdp = &mxdp.xdp;
- 	struct sk_buff *skb;
- 	u32 act;
- 
-@@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
- 		return;
- 	}
- 
--	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
-+	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
- 
- 	if (act == XDP_REDIRECT && !rxq->xdp_rc)
- 		return;
-@@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
- 	if (act != XDP_PASS && act != XDP_TX)
- 		goto drop_xdp;
- 
--	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
-+	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
- 
- 	if (!skb)
- 		goto drop;
-@@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
- 
- 	ndev->netdev_ops = &mana_devops;
- 	ndev->ethtool_ops = &mana_ethtool_ops;
-+	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
- 	ndev->mtu = ETH_DATA_LEN;
- 	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
- 	ndev->min_mtu = ETH_MIN_MTU;
-diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-index 84afc4199..1085266e3 100644
---- a/include/net/mana/mana.h
-+++ b/include/net/mana/mana.h
-@@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
- 	u32 rx_wqe_offset;
- }; /* HW DATA */
- 
-+struct mana_xdp_buff {
-+	struct xdp_buff xdp;
-+	const struct mana_rxcomp_oob *cqe;
-+	u32 pkt_hash;
-+};
-+
- struct mana_tx_comp_oob {
- 	struct mana_cqe_header cqe_hdr;
- 
-@@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
- void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
- 
- extern const struct ethtool_ops mana_ethtool_ops;
-+extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
- extern struct dentry *mana_debugfs_root;
- 
- /* A CQ can be created not associated with any EQ */
-
-base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
--- 
-2.43.0
+> +
+> +	netc_reg_write(priv->ierb, IERB_LBCR(link_id),
+> +		       LBCR_MDIO_PHYAD_PRTAD(addr));
+> +
+> +	return 0;
+> +}
+> +
 
