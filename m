@@ -1,100 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796732668;
-	b=VrTBxlCS7VhWwe14ldfMD0Bg8Exam4cawEhXLDyRbOobZIYlkDcE+iQMX3d4OEvKiwC7
-	 mS+qB7VJSwBsBry4syJRtXZwuLS3jvqDVn8cv7Sej9lEOCjPgisBnJtuwop3KRu7eVdNq
-	 82JNgN7basRpP/H/5TfjiNsUXcSizXbbL3G/SA2222R4PAzKieT39xtDzlxhfg3ImatoA
-	 KG/6ALhWwq0MEKTz92u2R2AlzN+vEf1s7Ud24FTMTNj5VLXMhvTTEkTLQZFiSIrZIGERM
-	 fc93lgTdTKqf70FAiQInGusbjBdssbvplneK5jXl3pIutLkos8t605toYxL5EOIcpAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732668;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
-	b=3vsQIc8aSy4Os1OQBDERuyXcYBF6hJlpHYbQZiy9HYU/vQkbq6Uk+IqpXZgvPhA8Sexn
-	 kqna3A1GCg0jdm7YE6msgygiwQWz0/j5wOZERIsjRsznFjug6LCU7mfg+ePs+kz191sRZ
-	 Vf9I3G78bwbzS7+K0eoPlguWUmxdiIEmIeh/P+siqAa0yl/+Ok+5Hc0KL3z7taShwMrRi
-	 4UqnFzrizXjFxm4EQg/tiz1ZtYJosv/0tuNMFh/UweavBDQUrAtDHCJ14kLhfLlYBsE/Z
-	 JTAgSwyCB27trJn7+mKXjBEyTGpk+8rj7xbawyYRO2XkXijWkZuEnYhyQZLdAjm9+6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="HfvSr/Go";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796732695;
+	b=ZIG0dK7noFCKPcQ3uzdUOUugBZ8MSOMA6/ltmgfVglikiLovNdTjXoofIY0/VrhAZB2O
+	 Z8d+dbTHJONuvtsZJKqwoKv+zZaSThAEw40Rt/W/lQUvIgy41/dsCDtqN/lddYtVimyY/
+	 eDv/d+WaQaDmrZTukHAtZPrHCkYHUmPRELeeUSDkg++PCDxs1MsaYG8xiRWYPhJqJqHSq
+	 0+8QRwnKQ01b0pQuZmhScmRpPYXLKg8frstkYi329QdPK6qChmaLJBumR882umjz5NisM
+	 n9bnfloE9DLRGFjeO7GcDJghAxBhywFw1za3BbjPafg+O3eny0dhQM2b2yNlvxtGwUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732695;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0B/27Ol68g99zhU9tK8c5FxNwa09QD6nkpYDDr7wB38=;
+	b=n7yFGl5llkEvg/eNhHFQxwK7gcDhse9PUvH9y7UFyD2MoAKnjX/pgKilFc+2kHekUS7B
+	 bYvCKGzVt/KdX+pt7ujU3xIyYXT66rDo/j/pu65CcEGz8L4YXKIOR3+ROFKEJsglOVPv9
+	 xAKXElmdEzYepG2bgasOzmFOIZaaLJg10nIGZa9J9rGNOANscYeH8uKkV5PhpgvlGXFaP
+	 eck5j0+TGcVZYrcuGvpVClDnAk/sGWRWddC17zFxZiVQrRIuPLOxmGNyXqIQUvtoOs0Wf
+	 FMUWrQbyZl9noqqItsvoYABa4gXZqhf7HaMOvlVbmyykGG6l4Vv43WjMpP0OcmMXL3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j8ZaqkpZ;
+	arc=none smtp.remote-ip=43.163.128.54
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8318F606A335
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8318F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7EF606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:24:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A7EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HfvSr/Go
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f9938cso5238924c88.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 04:24:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796732667; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nxgLCLpVNU107WUL1qe8cUf0CBnUvzzlD6lBDegoxtN7z3B2OLaoH/7eUrYQPUwGxT
-         Jbtb8SjQVaz2Y3IaDKbXzDxa9PNd7AiLG09r4ZVD4FUixQmadAcdwiN+3pHM92E0ODgf
-         EApEgiuSjBqQ+ZyTq+VDvh8Nx63g2qrFvU/zD5rzJUE6PoSDYMguy+Nal7j3NXURBW3D
-         f3Hy2wKQi/VQ79GDgMSsZEg3AGvV3gmJUOnnEVFMFlv4T5PkA1SZ4MKgsv4LvO3iDSGV
-         t58RBRdxwGEFoMEo2v5rwDEDLfl9uBvHiPz4XwUBoxUhALp1bVjfK90Y9dAbkj2Bh/fc
-         /igw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
-        fh=rkvd6PCGGCmJo/1IOjGHXMuks26K05ckVWtV+w2p9bQ=;
-        b=mrxa1YZN1peiDmblbV2TF/oWjvyvfrQccGtYHRcgcFn8mmBSWRzqd+eE1KLmiOjPGw
-         YGAMOdI885BqEkPm8+tHPVsEgpdra3bxSahb3/TcS5QrjaCsmqDHYB4r/y7qY4nw8t9w
-         HeYI6fKVIoBXAxVPbUPkFHHZoH1QR0EobwFSs3i2EMQTIMi8tx4cmR6qBb5Bi132IkJc
-         ZfKGxUEtVAgU2RsnSmo4RfM1Y0aK4fmmtsgB3bqDzcm9f8qWtZM1m4bKgi9BU+ueS1Hn
-         g5QkhuoZ0/nHKwZaSSn93J55+qtFoOCy4jK/nJ5DblK9Gt8RZgFWGM10HEDN17jcsrNg
-         OoYA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796732667; x=1797337467; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
-        b=HfvSr/Go6Y+MDUsbtlf4bU4vWy+N4PXELPFrfF4xQxZnYjiDjybSjDvefpRgXSx7JC
-         v7KSUmP/EYAdbzla34F47rawJcCWvmYQfm/YVWb0lVubjWQN+XEjkshcMe+2yC9YqJdI
-         qceNnPHiVsbdUMA0kya+cqm7UBl6K/uocP/H7oimas6qV0Ojt4RZZRX/6x8L2B0y78Q6
-         crSN1IFJhF+S7c7HRnpH+Qy4t0PNfOjZBKb0AUe48rZelAJUG94W7aoOX8VwdRMz/vjA
-         hWXiRkWDq47jPUfOapBDkdUo1NzeynOAgNqeAOPRneOUCS/HKTd+19geOd5FpZBS0P10
-         mUOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796732667; x=1797337467;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
-        b=IoKVjPEWIln4e2ZTM+lKV1imOEvkLAPJmZqOY79LxrGlC1UT73Yt+/DKu+bq7Bm94N
-         fhcYHDbOO/NzDOIJnDCduJvxt3ToQ5NsdaWfH/v4JGW632GU6/TJj1hEb9Vnn+8It3wA
-         6sr/hFkAaE8oF8rkPnbwTPEC+TQnwf3bo3cf7cGp2lOMcUyisTQMyedUKQIzSAZecSsc
-         Mi3G+enSfeISq3MN92utS6dIUXc78ZmUYlxIgAsl0r0jg0MDERTjS2sRbfOvEwrScZlf
-         Xoc6niy6TAnokoOoSBY0Qb1JZAqFnJCGutzKQSOvl7S+nvwO15JN4WYUOE/B+V7pC36O
-         L5dg==
-X-Gm-Message-State: APuU4Z+xk2e/cBYSdPaZgQDrCzjCO5qg86gd2k53G5FJgDSbzdgShr9K
-	vnfMsTDkNhDA4EgC82xeGnMxGsrQHjwb2qcAY2zyCGRDG1kwNOwHci/pfT1BIThYH8xKgS35cE4
-	FMUdVdtuwxhzGL7mmz4NARPmdoq83zm66WhIIZVkZ
-X-Gm-Gg: AZFdTZeg1vj63FRIVI4AbDRjSg3Plif+sF7JH8BhP8zP9dRl0gqadYue+elCjMNUNOI
-	FNRUFKP9qufUItjry4/8nVMCmiZsDTh6SU6Nuosijv3VBxzRy00JmSX58t3D2MJDNOIqTm4phsI
-	tVNylcmIB8I8hs1Vlb/KFoGQbYw/DlCnd3BYc8N5vPuoV/bJ6mJMScsHhmMZ99SDMMREZSkFbUn
-	sSQSloRyQpdK/CodlsNKl6ZWvu3EZ34y7hHTJAEsPs4jATERW0VO8Wf0cPm7/99PFbkTzxrDg6w
-	hlROL/q8lpMj3Sp7C83dj3fiI+spGZMEeTxVVpPkUIr8PMc241V/T3MjlzNLV48fIAzF1KwbVma
-	xtwLyuCcoHdExTyPHo5cHVIlCizgUaL0X1E2MjO04Qr7qsnEnqQf95dxh69L0v/ZAGORnKH4bED
-	0y38qtAdQ8jqx/ANaPHALsJNvnYmMfPIDYkDB+5Op1UEejDDbcf0Iygvz+lFAmErs994GH6Q==
-X-Received: by 2002:a05:7022:b1dd:20b0:1b5:d170:5d3a with SMTP id
- a92af1059eb24-1b5d70641b7mr12791170c88.3.1796732666786; Tue, 08 Dec 2026
- 04:24:26 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j8ZaqkpZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796732692; bh=0B/27Ol68g99zhU9tK8c5FxNwa09QD6nkpYDDr7wB38=;
+	h=From:To:Cc:Subject:Date;
+	b=j8ZaqkpZ5PCVPgbyWX2CWlME8TCohx63RUKrYB1AYv3oN/+Xzbn7LI0gQqjT8K8vM
+	 Wt9yh12KZbaXrmMxXt3yeBNK5B9VVNPtj/EFwRUCEsOPJWOgB7NhbnDk0YDOOBpTFE
+	 eS/Vm42Vt2kz4KM6LXfXCs99PiYdRvajgdRXwjAg=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 62D0240A; Tue, 08 Dec 2026 20:24:45 +0800
+X-QQ-mid: xmsmtpt1796732685t8q0278ze
+Message-ID: <tencent_17089CC2B99FE8CE57580A21C0C7A2B1B60A@qq.com>
+X-QQ-XMAILINFO: N6IfSeM/PG+tiidgtKxf9KNStk/5eF70+inIWBLrSZGZvOXk2odw4+EAiufX7Q
+	 iC+7R1EhVTddqDSMPkxOFQdTC/INjpQWFZIrOhPzJHF8zNrqwixh5/Rvg3Mfv57kC05VEIHDd5g3
+	 GZaWG5UBo6FfuRDy0CrvqaCg36mNUvPP1gmsBsYMkLeEtJ4Rqcu/pk1RWphsWPcAi4uON19pZDMv
+	 9ziuY5UksKeylgi1enx0ZWjMcaImHZKKKdpyNxEV3LlLPRcjr1sQ2ysqXvC4vk0yGWfmuBfLKhga
+	 1z47Njb/yryU3AiLKJZUaEF2McJjHhb/HisOUZnwxH3z6WIcPXEo8A+Sq/GJ2ghrH9ewJLAHB7no
+	 I2k/a9rd6/0uJpwUSxeNWkoxNzZmyRDy+ln6TL74I+8RYLW9ukpK70H9uIAQ8ZlZ7I9N5GpdXJD5
+	 cf9dGmZPoWOxYdfaCGHXxjwVbCMcTjLW3eWcqY7gobBrXu8Mf2O9OGPDizMHT3Erq33ceiniWIzW
+	 G2J1BDePXhFX/8ciyhOSbUagXkN9RTxG8V/6i+3wTeMIMequv+anmVTwWRMTyDa9ZkzJcH6lX6+a
+	 T+g2tw5l99piXFhX3og0jrv/IZtr+tu5m8p6nfSRnVBqFflijpteA2T1sSC+rrqA5S01Ru7dxDQ5
+	 5qK6U/8J1PGNjzjDSl/gnrb5aEnmYmlJqILHkWpkNQ8NqqF1wdsNqt+PokNCAzXGLe3g5VlWYnkL
+	 OKv91ik2rXZffmBOyxMox2I0B/vPpD4fCvz3CnAvdaLDLHZeaeGhyDwei7qxHYrbUMCOd1As/yG6
+	 jjrrxnrD6A8zCHToY90D+GlxnxgYuj2otlnVRzERUYaC23UtFZUlWE8ItA8oLv6a0Pnw4Cp4hp/M
+	 pHIgSXcLeMK/mAJV9I3y7ZJ7Lj6A1VKaW8sMcP/ulOlfL2g1a9aUGKeQIbhjhCxcQHQ0xmAeccfi
+	 oB7+XC9iJc7A+y4vBxThluuUH4r+NN5/qqHTN8xTV6y2Opb39Q/GVwtKVdV6r0Uyr37YfryUns1T
+	 E6MBT3GDhGdNY8Q8FRdIpor1iRaHtOBek9tzCvYvnm2xXcpKj75EosTg+tTzojYUHkNo3B83rLoy
+	 EH5mthJSA3OaVwz8inXkB2IlZd7lijALQkJtSht+kXxiJVBC8=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Horatiu Vultur <horatiu.vultur@microchip.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: phy: micrel: avoid 32-bit truncation in lan8841_rxtstamp()
+Date: Tue,  8 Dec 2026 20:24:43 +0800
+X-OQ-MSGID: <20261208122444.39999-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,53 +87,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207215739.3458898-1-tavip@google.com> <20261207215739.3458898-3-tavip@google.com>
-In-Reply-To: <20261207215739.3458898-3-tavip@google.com>
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Tue, 8 Dec 2026 04:24:14 -0800
-X-Gm-Features: Aa3M54rYWo-zxrYSs6Za7oUOuwrNNLEXbFyFoEDK7w3MDpVy0O6P3YAJVLXIhLc
-Message-ID: <CAAVpQUBnestedE4KAg+PYTxvTGU_d+Fct6cyxQBu8jjmNXTMPA@mail.gmail.com>
-Subject: Re: [PATCH net v2 2/3] tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
-	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
-	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 1:57=E2=80=AFPM Octavian Purdila <tavip@google.com> =
-wrote:
->
-> In tcp_zerocopy_receive(), when copied_seq lands in the middle of a page
-> frag (offset_frag !=3D 0), the loop breaks with zc->recv_skip_hint still
-> set to skb->len - offset, the entire remaining length of the skb.
->
-> For multi-frag skbs (such as GRO or BIG TCP skbs), this overstates the
-> number of unmappable bytes: after skipping only the remainder of the
-> current frag (and any subsequent unmappable frags), the remaining full
-> page frags in the same skb are mappable. Returning skb->len - offset
-> causes callers to read() the whole skb instead of realigning to the next
-> mappable frag, and causes tcp_zc_handle_leftover() to over-copy past the
-> frag boundary when copybuf_len exceeds the remaining bytes of the frag.
->
-> When offset_frag is non-zero, compute the remaining bytes in the current
-> frag and scan subsequent frags with find_next_mappable_frag() directly so
-> zc->recv_skip_hint covers only the bytes up to the next mappable frag,
-> avoiding a redundant skb_advance_to_frag() walk.
->
-> Discovered by code inspection while investigating low TCP receive
-> zerocopy rates with BIG TCP and copybuf enabled. Reproduced on an
-> unmodified kernel with the new tcp_zerocopy_receive selftest added in
-> this series, and tested against it and tcp_mmap.
->
-> Fixes: 05255b823a61 ("tcp: add TCP_ZEROCOPY_RECEIVE support for zerocopy =
-receive")
-> Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
-> Signed-off-by: Octavian Purdila <tavip@google.com>
+In lan8841_rxtstamp(), ts.tv_sec is a 64-bit time64_t loaded from
+ptp_priv->seconds (s64), which tracks the LAN8841's 48-bit hardware LTC
+seconds counter. When combining the upper seconds with the 2-bit seconds
+field from ts_header, ktime_set() masks ts.tv_sec with ~(GENMASK(1, 0)).
 
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Because GENMASK() produces an unsigned long, on 32-bit kernels
+~(GENMASK(1, 0)) evaluates to 0xfffffffcUL and zero-extends to
+0x00000000fffffffcULL when promoted to 64-bit, silently clearing bits
+32..63 of ts.tv_sec. This corrupts RX hardware timestamps on 32-bit
+kernels whenever the 48-bit LTC seconds exceed U32_MAX, or when the
+wrap-around adjustment at ts.tv_sec == 0 subtracts 4 to -4 (yielding
+0xffffffff instead of -1).
 
-Thanks !
+Observed on QEMU ARM32 by invoking lan8841_rxtstamp() on a PTPv2 L2
+frame: ptp_priv->seconds = 0x100000004 with ts_header >> 30 == 1
+produced tv_sec = 5 instead of 4294967301, and ptp_priv->seconds = 0
+with ts_header >> 30 == 3 produced tv_sec = 4294967295 instead of -1.
+
+Use GENMASK_ULL(1, 0) so the negated mask preserves the upper 32 bits of
+ts.tv_sec on 32-bit kernels.
+
+Fixes: cc7554954848 ("net: micrel: Change to receive timestamp in the frame for lan8841")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+ drivers/net/phy/micrel.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
+index ac3a12d0e088..b35bdaa2f0cd 100644
+--- a/drivers/net/phy/micrel.c
++++ b/drivers/net/phy/micrel.c
+@@ -5322,7 +5322,7 @@ static bool lan8841_rxtstamp(struct mii_timestamper *mii_ts,
+ 		ts.tv_sec += 1;
+ 
+ 	shhwtstamps->hwtstamp =
+-		ktime_set((ts.tv_sec & ~(GENMASK(1, 0))) | ts_header >> 30,
++		ktime_set((ts.tv_sec & ~(GENMASK_ULL(1, 0))) | ts_header >> 30,
+ 			  ts_header & GENMASK(29, 0));
+ 	header->reserved2 = 0;
+ 
+-- 
+2.43.0
+
