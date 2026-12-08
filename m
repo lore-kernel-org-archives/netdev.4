@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750105;
-	b=0YCcL+ivqAQEelnpJoos/TRr0YNX9Fo8GhQMhcFWRCNnGHArFq9a7oV0LIRhNezxtIDn
-	 yTBPLw0YY7FMM/Woc2XiNjGkklQpIzBclg3mbnTOsWAA9s3RPwm3CCZbYDoW3GxiJUK8s
-	 nxsTM4+Zialn5162uE7vt0/cHPQxpHoOpxrQHmjKDDUjVSle97aCzbG48sO6TT1UYYzGg
-	 5kTacBTcvvw+jaNqw+UmyOS8E31PHg2yJVgJUcPjpBCmz9NABIoGsnmo2+AyrNiLvC4wG
-	 6GxK/y0Sy8DHtw0xE66bTxzE+anad1CAl00fOZyiA0122IxJIWzCGIfFZ6DRYn7qsag==
+	t=1796750890;
+	b=sutWKqQ0sA/OQDvBc83mCkcfc60tU/fZ/3Z1vluGVgaVayKrar7tlz61AXOG9M318BsR
+	 EKllRwGT7oR0X3ONKvJPJISsCg/Y7ZkBlozFWjWI26p6vG01cDs07YWw7HO/sD493K/E5
+	 Yrmha/daBjQxqgxqwdqraH7N+7DlGFXLO8BuNWwzVS4HWu04zOLJrqRnIEdwfM4xyaRF2
+	 5NVl3vcdIQrnnELkD4OO0vIRe69Sy6MMyR8uWEXG0cvHm253exZ2B8LrlguLDeZDPB7ua
+	 hQ2e+0F/ctJlvsQuzNRJ1NGhF5BKs1eT5HHAUq/YTVIMWMXTBgQ7O8/JxiYyPRwgf+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-	b=ZoMb1w5BBQAs+NlSA2MUXkS/KDnaFu6dsD7saLPJ+TUab61G4cGZrQbIYj9NQM3NBFRK
-	 ldc0xi9UHZCBImYlpSRk2Wn0twBexbnIkabZdm7EOJJQVsQKmWwRM114zGBdAAs/WYjwK
-	 A0Nr5CTeri86FQzxJtQNlUZRfV+vbgqL/DOxri70bRLC1e5C0tfVdMxGCiQGU43KCxGcJ
-	 HDauh5NN8R/1voCLyGag06tK4C90pAtQp7WFg8KNaxtdJTKENT5E8XAtmvikxXM0cPPnJ
-	 xJdoTfqlle2FgGbzdJj9MEMeONrsg7YsMV7PKOZlgXoWpxmMT1tH7A11pAnwl7zoekA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750890;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=e0mu60bW6JLYkgcp0Hwht1JKSD5BLqj7pG7MxUSSHF0=;
+	b=ghG3nyVdvN1wcZFEKMXsgkCTL5Rw94xGvvuzRcsJz8uKx9DJb+0DJCT5zXpOF2bVWwO5
+	 ZTUnVJRowFpND6jgX75PGhetwhDSCxiQ6+npu547xUM8XFVLe4REa2Y2+SFgPG8PmPugS
+	 3wYtMj0mXOD3BHwbz2elozWpi4wWzPyMCAT75+MPTDiy6F9End74BbwPSUT60+XhDMATz
+	 gpfbW2UP3P0SVAb0TY0lFbTK3mgp5JIaTAeZ3wc/XLmes3s70waUXRtG0lB0udUaEWnEq
+	 SUw2slhAXtw9Bwx448Hw0EWWZduvOeFv/VLjTEHQOwpu9LlGIRDD/7EkPLYMv0RZ7Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=0aBiWv+6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JNTt5SD6;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B00606A330
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6B00606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3507C606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3507C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so286520eec.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:15:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796750104; x=1797354904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-        b=ikhqF14OqqkxU2JWUmTDtK8v87qfwbu7cOPYSLrDaJEaQnvxEpGChdoGTJNZigJYsZ
-         ZU/ZAsSQ4dtqP+NxPPPhcbcpRS0v1oWrCACM1fsYfRkHRGL2Po3Hu8u2xq1eZaT+cfqR
-         jH811JdHZIjBXxi6U1i9hVcQf+uW6nb5QRo4FA6T/ObdK2VVrCZXk6jYktAbiHNYXGli
-         W99sSNsjw06Y8Rg6BvgxHOwzNRoKQtdy/pcx7MtS/Oy7Bl96RBvrq+XFuKe8qg3MKE9k
-         MjywE76uxleDamNQkfPHVNRHoS/VHIrPV2j/E63hOO6UZALLnOnF8BKV7gSfT3vYvXKk
-         9f1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796750104; x=1797354904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-        b=QOsyDM0bYSNOb2NvPzJqWJC8XsV69vyogLuHOml4wJfMYXopwOc9oOrM8jJ+4KTso5
-         pRySf4SfvOe2XZQx6HWDUKKQgIuOrieZHJBZ9Va0+YY/V4A0mGljgqPiv+Kv3qXQWsuC
-         I6WcTH1jhsmVGnL4cGa7TaGFCw2bJbvGLVPgSzTEmpcx+9GK3HFSVXj5aH4kKL3gUrkn
-         dWJudWX0chK87MyPM4T5oZ18KBxgz7edD4golTuSLSQYK/QEFgrcN6y5zdo8Zf61A5aa
-         scfQ84FLSd7xTSfKnGk3W2wMtdNqDxtZKfxKlYJpBVhhapBe05uMGAr+pYaJit32L4lu
-         hcFQ==
-X-Gm-Message-State: AB4q+uFYUT5tO3l8MxHrom3o/efXxwXdQbwPSUElYT2yIZFXoB+hMpZm
-	AkKlfeLr4h5U67PQ3yWrJSGuF6NFpJGQ7/bQnqhKR5Ui+je9o6i+5oVe
-X-Gm-Gg: AZFdTZeCURC/xBx0zWSdASirUnJjvSi7PhrTH6WsGDAZiCLwceHWmJDv43rimrQ0mOI
-	wN/UC82pNh54+HH8CrPeieFnE9gnYWi2q2KSM44joWn6GASnvJvls7LuUUolEUZDYka08my5Nl8
-	cB820X48587Bpi+m4RycRmw0EDRxqUete0IC33qMAfSrK0zDnjOtlF4iRYVYReVjAyuxGv4SghQ
-	mrct72cuhIKwUfhwUnrdYLvpuy2d9ax+FtwOPBzUOfhYQVCeQ1DNp5+afj0luau17mH8vahvSTR
-	VAe6EAl9npKXdvDHauBMDk1uv5bfUHK+m3RewwL93JIIxdUEARR/wfSXwJmqio9HlNdq4uGcW8K
-	bc9bXXaZ0Y3gcpvcc0AWqDiJeFW43kpIeFkrd+LFM7exyF7VZR57eTlWDpxXUJrAS/7d/SMiSmh
-	YuSW6YNbUS6FU4wBLEJSxN59RWijOXksz+OrO24mER48nORFLuy+6/BRv9ZuFweaQEUrLWj5sZz
-	QxGqDujKCTwY9QA1wWqbMfPyfBa+GVF1aKfulEwDsO0O30xVnsUywPVKnHZuXVDIFORUuD/k79O
-	NyrV7Ttrcc30boLlg0bsQUCaT5Zx/6Q5j/1uWUWCy1VqUoaEtZVjPKpzBiWAz1hnxYmQOfMyOSE
-	z+g==
-X-Received: by 2002:a05:7301:514a:b0:387:4cfd:2e29 with SMTP id 5a478bee46e88-389bc3a77f2mr147886eec.34.1796750103471;
-        Tue, 08 Dec 2026 09:15:03 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm62276895eec.0.2026.12.08.09.14.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:15:02 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cen Zhang <cenzhang@linux.microsoft.com>,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
-Date: Tue,  8 Dec 2026 09:12:31 -0800
-Message-ID: <20261208171230.2285426-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=0aBiWv+6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JNTt5SD6
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A59A07A012A
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:28:09 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 12:28:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1796750888; x=1796837288; bh=e0
+	mu60bW6JLYkgcp0Hwht1JKSD5BLqj7pG7MxUSSHF0=; b=0aBiWv+6NC5ToYTvQp
+	fOSkRhdhBrFJHZT+4cAPeo9Hq2ZoN1FoRu7iH82Zsh/jjUGdoi2gWnBVjNUtlZ2m
+	PmXawOuXlEREbqS+xu//kVf+dw9ow+Y3qc4esUgBnDKTUxNNiVXFx51O70+YRM9H
+	BIFHdTyZKs8ryGrmADt7/MWgT1w75XIkAJBeBr+6OEVJFRF9++6PJ6JnixHfON4J
+	5yMUI5PpGV+3rjWFx6S5XfaMBMUIHVjAfnfdxKSEgQLiXBYc4C4AN3LaiagNAktB
+	cFfzPEV6ptjN8RaBbIfoHACmW7vXwwvjdxCIpC+fL5hEjuaaBvZ57RrxMZvmcECz
+	wBnA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796750888; x=1796837288; bh=e0mu60bW6JLYkgcp0Hwht1JKSD5B
+	Lqj7pG7MxUSSHF0=; b=JNTt5SD62Xg/2Irkfn2MVb3mYBHUpuTIlz3hU22sEKG2
+	tAGYEH2Co7GMPgXDrA4dc9f+GmUzAt1Nlvw1+dDNESlnGM2kOzC+Lp5baCjaZ4pK
+	aV8kM9Nd5lcS5hnPDZ7ph0bqyg9nfcznaw8lpM8I1O23kdMAAISPsGFJVhmNy3nv
+	3FfbsMfqlDnr4R2XOdLvUUsVcUzBp+dZgausJShMV/XzF0gyEufCFEDPztZe46GJ
+	b702BbAs7gU9KrnmdTuX7M3C77Jpk1DUpielfQ7Ps6qL8W5Abw6is7XiGLkcPqLO
+	p8uIAmA4JXTXWkj6MijeqtrD5+NrVEQQ7geVZdFbrw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796750888; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:CR2aDMW7pNzktw2KMrCE0Q1dbW+1HE5SnLu37LF4feegR/I
+	51dfeNBUiQhm/Oo/dQOxS8DTrA0LTAYmgJvojbuRfwXFb+rG0tkWo8EUCpsiQt4v
+	e9vB4nxOrmfaJvGLnCfAl9/gif8Q4pnyFvN5ORr9RU81CMUq9DFGiRInybwCqoSd
+	3JY3yFKFuDCAKrLgXCOipDFfd1GnYqyFTtiOBsBAGxh42b0zFgcZByuG59MUMijY
+	JU2G/3RT7hsYgzDdF56Bd4fgIY1WqtYeroBRQzp+dCZTk2roZJ3EQ0GW1S5VJ2e1
+	1Mh/Jm0kvkoG6zX6OvtARc8Lvw7Cus/R3ioupRA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:Ji89FRtSslgioH4D0nYD8TiHEFanvOUEFMo8YYfTS1g=:bLCnvLygkTKDjAOkIOoN03l8TVirQvimD+cdyo98kCM=;
+X-ME-Sender: <xms:KD4Ya0Hw9wreJmMhWeJEkAb0tqT2c63lLBwNCwww6IVDkLfhQER1_A>
+    <xme:KD4YazUpWiB8ezf8o0F20NdZLWzuNscDV31UOBZyEIRWaf1mdRwItf1HJtT-rgIJG
+    zGKyp0PfUY4vc_siMZfpd7ArcSe4YhAV5rmUfmlmE1mZEUObIaKPb8>
+X-ME-Received: <xmr:KD4Ya4-SBU4sLEqDVOPv9iV_tkyq9fbDJjdy26dBbtmJJlme1zSQnFtky-KVR6l8gh9cKaV7JLVjfaUk92wrTG_QhhT0DzuL8dmR>
+X-ME-Proxy-Cause: dmFkZTFhyzMZpAlbx5fJ2c+90iu7qjXFNCvfUQyegtKe7GIO3mg26PekiYo3Vdks3RR/P1
+    WPrc6DEnZhIemau2saOivghgCH12VVWsaBztWYxKoloQSTaXNZjOdJ4uYOlsVZIHwre4QP
+    i6dUGuy6GjUdgCJ2vDHRDpweBtzMsdxix+cUywS/FACa0wJdLL7pD0pE6QZeKQfw+StGDn
+    lFk1QrkD4MQioUo4YvfDlkAKMjjTQAk2MWSgtKUsljTxRxngo9scSMoGsLc0ZG0Ba1fgcG
+    U0I2VUNN1aWgEVPONUZJQygfultDKP9jrk5CkdBLiVmZePlaIRp61z7jJpxrwTqeqZFhFl
+    4gRzOQ75wgwtCYU0/RdZBEqks4XzhspTlxk13OJjwgIyCcfRCyvsMqsIk19QtXvipCWgSG
+    WCgqZTMcdxYcFUVqsOd0XUy8QEtvDfRn3fMffYTbzaetftY+QpaFCwrldC6VBtDWWaEOyN
+    g+Lp8rkagMq7chgIpXoCtlAeQF53vvrxZGfTEP4TNmMsC/X9fxDEWgAqIjDZI44og2g6Y0
+    hfId7/lzzryKI/rdSE7rLL8k7ZasUYK+opka79eydfVVXx1XLAEutykCT5Q1L8AZnqJon0
+    S6seD8sDkC5liyxiGsyWVH9RO4n1WCRC7vj4bZmFmZhCBkvrsl8wmWjfK0Fw
+X-ME-Proxy: <xmx:KD4Ya47xURpgm-Oos84uRYpS_3Z3mrnjfM3CANpi9Dtm1_gxaQuw8g>
+    <xmx:KD4Ya5kvTDChKKhxPBsvDJwj40WeLvcaGnqTO_U6X-dCLMEKbEm1ig>
+    <xmx:KD4YazFAuPTtSZS7JV9DYlU9kCIRWHxfXU43sp8GivhJqqx8vJC8qQ>
+    <xmx:KD4Ya4-emV7DFeNcBQSYbXnV1Hqg2Pai_9CsURcIeobw2ilfUxfaBA>
+    <xmx:KD4YazAk6UFjZH_Rsme3vBL6QZSC3wdzLnsBGVMwaIL_GyF83zJ0Tudp>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 12:28:07 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Subject: [PATCH v5 0/3] net: atlantic: AQC113: Fix regression on Apple
+ silicon systems
+Date: Tue, 08 Dec 2026 18:27:57 +0100
+Message-Id: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,110 +119,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/53NvW6DMBRA4Vex7syt/As2U9+jymDsS+MKGYpdl
+ Cri3atkaapMdD3Dd65QaE1UoGdXWGlLJc0ZemYaBuHs8zthitAzkFy2gssWM1X0dfK5poD+Uwi
+ FflkmwknimKZKK5ZprgVbpaURJhglLDQMlpXGdLmv3k4Ng3MqdV6/7+dN3Oo/JptAjrGT5NzQO
+ mPV64fP2X+9ZKpwu2zyVxbcHpAlcuSDszZyJUJnn2T1IMvugKyQ42BoHIKQOobwJOtH2R2QNXL
+ 0KoaBuHZtF//I+77/AGoMp1LvAQAA
+X-Change-ID: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3812; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=bLCnvLygkTKDjAOkIOoN03l8TVirQvimD+cdyo98kCM=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmwJO9VsnW9/d4hN+M2d2CPv0V81/XTffatD/fFikT683
+ +JnbizoKGVhEONikBVTZEnSftnBsLpGMab2QRjMHFYmkCEMXJwCMBGzSob/uaJFE/wfcS3NLm5c
+ ePXMu8uNTgUvKj6ob+ALDzp1rnrGCob/VREp1fpXehQrbVOFf/TzNzwPXiYdOr9RSN2jdde1Cez
+ 8AA==
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
-When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
-attached under a locked classful parent, gen_new_estimator() saves
-sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
-qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
+Hej,
 
-Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
-namespace:
+commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
+slot, MAC address") broke data transmission on Apple silicon systems
+with integrated AQC113. The commit uses the queried filter caps from the
+firmware which may result in using L2 filter slots starting from
+`l2_filters_base_index`.
+hw_atl_b0_hw_packet_filter_set() is not aware of this change and enables
+/disables L2 filter slots starting from index 0. When the firmware
+reported `l2_filters_base_index` is high enough (9 on Apple systems) it
+will likely disable the L2 filter for the NIC's own MAC address
+resulting in a complete loss of data transmission.
+Another issue is that the number of available L2 filter slots might
+smaller than AQ_HW_MULTICAST_ADDRESS_MAX (32). This is the case on Apple
+systems with `l2_filter_count` == 29. To avoid -EBADRQC when L2 filters
+run out query the number of filter slots from the hardware.
 
-  tc qdisc add dev lo root handle 1: prio
-  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast
+The fixes in this series restores Ethernet data transmission on an Apple
+M1 Max Mac Studio and supersedes my previous "fix" in [1].
 
-est_timer() then reads the freed per-CPU stats on every tick. Because
-per-CPU memory is not KASAN-instrumented, those reads stay silent until
-a freed dynamic per-CPU chunk is reclaimed and unmapped, at which point
-est_timer() faults in softirq context:
+Link: https://lore.kernel.org/r/20261024-net-atlantic-aq113-apple-regression-v1-1-b8305415a8b1@jannau.net [1]
 
-  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)
-  Call Trace:
-   <IRQ>
-   est_fetch_counters (net/core/gen_estimator.c:69)
-   est_timer (net/core/gen_estimator.c:83)
-   call_timer_fn (kernel/time/timer.c:1749)
-   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)
-   run_timer_softirq (kernel/time/timer.c:2387)
-   handle_softirqs (kernel/softirq.c:669)
-   __irq_exit_rcu (kernel/softirq.c:786)
-   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
-   </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-Pass the parent qdisc to qdisc_create() and clear NOLOCK right after
-qdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and
-falls back to &sch->bstats. Keep the check in qdisc_graft() for stable
-trees predating commit bc50835e83f6 ("net: sched: Disallow replacing of
-child qdisc from one parent to another").
-
-Found with an LLM-assisted code review (also reported earlier by Cen
-Zhang) and reproduced in QEMU on an unmodified kernel. Tested with the
-reproducer in QEMU; tdc selftests were not run.
-
-Fixes: 8a53e616de29 ("net: sched: when clearing NOLOCK, clear TCQ_F_CPUSTATS, too")
-Reported-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
-Link: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Janne Grunau <j@jannau.net>
 ---
-v2:
-  - Pick up Cen Zhang's v1 and credit via Reported-by/Link.
-  - Leave qdisc_clear_nolock() in qdisc_graft() for stable trees and
-    defer removing it to net-next (Jamal).
-  - Note the CAP_NET_ADMIN requirement and add the tc commands to the
-    commit message (Jamal).
+Changes in v5:
+- Factor promiscuous mode / multicast config out instead of copying it
+- Split variable declarion / initialisation inihw_atl2_hw_packet_filter_set
+- Link to v4: https://lore.kernel.org/r/20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net
 
-v1: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
- net/sched/sch_api.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Changes in v4:
+- clamp fw supplied l2_filter_count to 1 - HW_ATL2_MAC_MAX - l2_filters_base_index
+- simplified min_t to plain min()
+- fix 0 vs. 1 based indexing error in hw_atl2_hw_packet_filter_set()
+- rewritten commit messages
+- Link to v3: https://lore.kernel.org/r/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc@jannau.net
 
-diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index f36c41224bcc..6e3ecd1782f6 100644
---- a/net/sched/sch_api.c
-+++ b/net/sched/sch_api.c
-@@ -1327,7 +1327,7 @@ static int qdisc_block_indexes_set(struct Qdisc *sch, struct nlattr **tca,
- 
- static struct Qdisc *qdisc_create(struct net_device *dev,
- 				  struct netdev_queue *dev_queue,
--				  u32 parent, u32 handle,
-+				  struct Qdisc *p, u32 parent, u32 handle,
- 				  struct nlattr **tca, int *errp,
- 				  struct netlink_ext_ack *extack)
- {
-@@ -1351,6 +1351,8 @@ static struct Qdisc *qdisc_create(struct net_device *dev,
- 	}
- 
- 	sch->parent = parent;
-+	if (p && (sch->flags & TCQ_F_NOLOCK) && !(p->flags & TCQ_F_NOLOCK))
-+		qdisc_clear_nolock(sch);
- 
- 	if (handle == TC_H_INGRESS) {
- 		if (!(sch->flags & TCQ_F_INGRESS)) {
-@@ -1817,7 +1819,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
- create_n_graft2:
- 	if (clid == TC_H_INGRESS) {
- 		if (dev_ingress_queue(dev)) {
--			q = qdisc_create(dev, dev_ingress_queue(dev),
-+			q = qdisc_create(dev, dev_ingress_queue(dev), NULL,
- 					 tcm->tcm_parent, tcm->tcm_parent,
- 					 tca, &err, extack);
- 		} else {
-@@ -1834,7 +1836,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
- 		else
- 			dev_queue = netdev_get_tx_queue(dev, 0);
- 
--		q = qdisc_create(dev, dev_queue,
-+		q = qdisc_create(dev, dev_queue, p,
- 				 tcm->tcm_parent, tcm->tcm_handle,
- 				 tca, &err, extack);
- 	}
+Changes in v3:
+- fix off-by-one error in hw_atl2_hw_packet_filter_set()
+- ensure hw_atl2_hw_packet_filter_set programs only valid L2 filter slots
+- validate firmware provided l2_filter_count
+- swap order of changes to avoid introducing temporary issues with the
+  main fix
+- rename added hw ops function and switched return value to unsigned int
+- fix typos and rewrite commit messages
+- Link to v2: https://lore.kernel.org/r/20261108-net-atlantic-aq113-apple-l2-filter-slots-v2-0-0b988d031c78@jannau.net
 
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+Changes in v2:
+- Leave atl_b0 as is and copy hw_atl_b0_hw_packet_filter_set to hw_atl2
+  to adapt it
+- Enable L2 filters for multicast addresses correctly
+- Query the number of available L2 filter slots from HW to avoid
+  -EBADRQC if it exceeds `l2_filter_count - 1` and use promiscuous mode
+  instead in aq_nic_set_multicast_list()
+- Link to v1: https://lore.kernel.org/r/20261026-net-atlantic-aq113-apple-l2-filter-slots-v1-0-d72e99b69583@jannau.net
+
+---
+Janne Grunau (3):
+      net: atlantic: AQC113: Clamp L2 filter count to [1, 38]
+      net: atlantic: AQC113: Limit multicast filters to available slots
+      net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+
+ drivers/net/ethernet/aquantia/atlantic/aq_hw.h     |  2 ++
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c    |  9 ++++---
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c  |  7 +++++
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  | 24 +++++++++++++----
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  4 +--
+ .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 31 ++++++++++++++++++++--
+ .../aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c   |  4 ++-
+ 7 files changed, 68 insertions(+), 13 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+
+Best regards,
 -- 
-2.56.1
+Janne Grunau <j@jannau.net>
 
