@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763281;
-	b=WY0LZYsC/lj8d5fPalRWwKouIrn2+XmJDGgDXPlVh3eptbFr62lPUyjk5hr9F6qykDAH
-	 apvbnsl1y3r3X4se8o5luHwC/DB9LeHvSec7fpq/RSnEWmeBBvtQlKYKP7BmELqmawITL
-	 oV7lr/3VtIjcljF3PQZBOa0DUiBg3BpHRcRlA5TUWt/vxmSUdJruBEEI0FuI9cDRV0bkG
-	 lnOvm+P1oMX2ngJulisxAxTDEeNxJ7GtqTW2vq85rZgxufDS61+wWaDlKhvO2UwQbkExy
-	 20SaZLk/K0SQHyEeX8KJ9SFq6MChLjFaPrhZAXZAQKuavStLatwkPT779KfYSWSQQmA==
+	t=1796763323;
+	b=2eo/tXh+b7hIn9mLqCwMutgh/wTV/+RVpvMw19YbK4DxmMs1rqJXGVRfjzsXOYHPFKJ4
+	 /DJUsUx5u/WZrsHGl5tOEQazLXFRTULtpTPd0+K6h1GlRxAhojfEUPgqDxE61tIkAatL3
+	 n6uuEWMNsTiuWmb2a6hxxc/YLp0/ldf0cvhxU7qCMrgHgmP93imLs2biOZrMncKrNQ2CA
+	 i49P7pLIht2BbiBP3xRHL+/RNZkkmc9G3Pe3AD77JaCn+oBHHdWo7kaKg0bW8DSxSz1n4
+	 iz/SxEyZv1xdMmuaEQgL8UEVE4q79LEzk2MR2Zrc327oiTo/qCHEGqVLjfD+YVesh2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763323;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VXzg2dNm2WJDn1qKFcaBop2s+KZ0rvIbQ5fBQj/1Pac=;
-	b=QwfHs2FLTXB8DHbt7xCzLxHHnX8EYuLynsCR0ZR2MeSpjEoWxiSwAVW8VvD/hpPfhyRw
-	 ZhL3lujvIR7C1/CsCvp9zRCJRUhylR6JqE6Qo5VVtDu6Dd1JpfFu5y6M3XdkpD4nF3aOm
-	 +uBOEs6qDcj5bJ/tbt4oPKm/KIhSAKhbVhlpuYAmIejxgOgec9UITuO8ubf4ZU/XPSolC
-	 sTYlKOSQsBQv27uvjbNl07auXKwAoJQJgGDSk2EqkLwB6bmxkD3VBBhTmS1VP3R/30opi
-	 Yb69AKBsdOfqBdsSK7kFZehYUENakEWgiv+qKKU3/bYDh6I8V5dcFEKd0sx4yrs7Rog==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9lUKlK7E6eVdhuYZujx2rXiLNIijxU4SIxHJyT5m5QU=;
+	b=aneCT6NoJ1s6GEDKWt8pWWG7VD14ngdpBG+Un4QHscg9Ezn3A4VEbZu31YiArOgkzYZe
+	 ia7PAJwONGqJKwWQApeKvAAwOYKRg6aCr19LvCBgDIrHQB1ltDOsyPnAsgupNBXA1099k
+	 fErcxn9KzgO/x7gPYGLhlv8N/3DQA9GrgN2a6vDXBNHIsLzlg8339FMtqJUQoHQVs1Bst
+	 uh98g8ucR7M0I/zcjcUENgVwaA/+7yx1+0IShhPCUPru9i410/v7AZKTtqo2NSonbzirF
+	 8wvQu/ji76ZEheP9pKV4axDaWpF/c6jg2QPkRm74FxVhmd9zyXfSBRE+6nhXBo6ueQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6vQyoWw;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSDs31ba;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2025606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 20:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2025606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EC7606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 20:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5EC7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6vQyoWw
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55d03bfd477so1816181cf.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 12:54:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSDs31ba
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04fab527eso2334895ad.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 12:55:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796763279; x=1797368079; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796763322; x=1797368122; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VXzg2dNm2WJDn1qKFcaBop2s+KZ0rvIbQ5fBQj/1Pac=;
-        b=g6vQyoWw8Y9QQQi4DbvONRKMa4kj4twmfnjRUCoybiMNKOZf0kZO2f2I7nKKsCZ4uW
-         3LJ2QPCYIDLJojdsBgdUX+dAEqn2jbowjUgTS3EKypfrhXg38JpLhW0Vawv2jWz27STC
-         6e2scGLKCh8cdLwoixDKkOe16Q0cNDbFZ5Mxg3wqfB7LUhfnicS4mjBVsuKGzWkyMyWa
-         U+BR4IMjrpkWIkFqV8lfcmpMb3h8Jr/k/9MrUfmS5OYu6LyYn2D10r6nIN4Q+d0+pszn
-         WjL2IkLIDlCGEvh4u8j8abBTf7WwbO3cOjGX2M4OCPfYvWP6LIJAG6RZbOAVljJsmnK+
-         kKTA==
+        bh=9lUKlK7E6eVdhuYZujx2rXiLNIijxU4SIxHJyT5m5QU=;
+        b=TSDs31badLczyXRtwa9nCLifX/7e26lbvK7HBRNNntQTMEfi871NrqaaoRsN16Lq++
+         UeYzICFBD8I/3yN4B5/4LUXq/Kj1JQSyFqGNU7UylHJFBIpfnEJMcfWa2tx5xg68Xbxn
+         lgOkbcpQQarvvcO0g3WWEWrhVtTyMW1og4L1ov9kvQfAtKGmRoBkYj1k67upTMdTwBul
+         8IN7ypDy/lU5IndykbUWOufnJTkJ5NbpRcm4eFdNahbq7u393rlf5NVZTpPBCr5nlniL
+         BYmWe/PXdxgF0RXfywkZJYYo1q9r+0uZZ4W+4xv2tKIa/gfKkgjTOPmISxl6EtiW5YX7
+         C2yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763280; x=1797368080;
+        d=1e100.net; s=20260707; t=1796763322; x=1797368122;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VXzg2dNm2WJDn1qKFcaBop2s+KZ0rvIbQ5fBQj/1Pac=;
-        b=MngcZ+IIQQ4iRF1T6w3qMdc2WBdeCWu0s3svrKtAd02sIe89e3zHgglQ7HDEJCitje
-         M2Il8j8PdSlVGlYctch6uIV1bHH92iwW54nURJl+VuNJuzhuUpjhAiq/3n0bMsoPYYL6
-         TP6NRO63BZ+cS/C1CzNFlvtQl758IrZtVSSMnExdf4+1b949hq8TktY7smNQhPwmB0RE
-         bo/vqcQ108YKo/Si6NfKLKSZ50Etres6VDWB9PhPjKWHIUS92X5gwTBmz++gRvAMmzIy
-         TPm/LxgQ5s1Frz45s2aIxFrdWTe+vlLnQgD0LKlns3p3/ALDFTDQeJhD1+QxtKR8Af7B
-         oA2A==
-X-Forwarded-Encrypted: i=1; AL+hErGWbn/6Tgb1CmUfyDDacKFddSlu33OhsDUgiq1fxIlS+b6HEewc67SwfhBOISs6TNndLvgq5G8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aml7U83Zlf7LPOpfTeulHOP2i2Ytf/uXIjkqV5jFmhiGUNc2c
-	nevwxLSCHGDGCfOCOazaNXOpiaFNjjpqrgPZytgL89mpIup82bsxOBVp
-X-Gm-Gg: AZFdTZeKbU86mfDdEQ60SuWHMZ3e1JqDamxpXQ82bHjWBeoPbCC1g/uJJzFD4sNBQyE
-	xTWb378YMNlXkDKyrxeK/WSVOrTko4+onSCNbKPjjDVP7PNGn0ktSHUov8BAalNrOgsPU4clehX
-	7Pgm5G51iobLjpqttTtoURkUhDedkHq3UOcSYTI89RRyVhQiSW8sMsaZ82f3tT8iKvjtPiQNdcS
-	8raeoNN9UFf694tm7rKC7mdmH+FkAHtRkAPOrisP4zxQYfxreEAQEEA19IvgFNpWzIgcbcC1fsR
-	U2peeBllXBAovORIXy7GrhRRGifRZ6IVyWqr62Dt9pTeINV5O48kyygZ0vIZIJqK9tqgO2PHQW1
-	fZBFvYLAr0YU2CcarAFM3l4/1K48TqlZIUipr0N9GVR3XtnzK0dU4ADKWc7AMJex0TsKAhRr2Rz
-	Egr2vIUZP2FcTl4latyA/1qd7AD2uHw8pk3Uit2cGpoXqDW+0VLrZI7cg8kRokfE/bSWj+ofmjp
-	L3USDmfqozf3VF0PUD2ZfImGOBb0W9G4YC7LBZ4L44zX3CVkcNXk5/1mXwL7af4R2gWn2/HLjSr
-	Dw4fBMX3P6NNj7F/KQOicYzMjmbOM4vImcq1W0N3JOwJAc+C3+7Kz84=
-X-Received: by 2002:ac8:5d04:0:b0:55e:296a:d6df with SMTP id d75a77b69052e-55e7da7cc9amr3778101cf.71.1796763279503;
-        Tue, 08 Dec 2026 12:54:39 -0800 (PST)
-Received: from i4-l-hqh5357-03.ad.psu.edu ([130.203.139.71])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c315f6ebsm3493086d6.27.2026.12.08.12.54.37
+        bh=9lUKlK7E6eVdhuYZujx2rXiLNIijxU4SIxHJyT5m5QU=;
+        b=NY1t3bThgq5psCM7CbJQWfXw478HvWCm/K2QjgBGSPbFTrRcb7ve2I1a9wj9TWus7V
+         fBoK3La1oTVr92eB1rnMfIQxBfgFRNK5ilnfUNJ8WH0qWV93uB3e7M3ilvxHE+OXRl0T
+         V5t6f6ZxpQidHadenlHmMMztmknJ4ouglLQMW8xPcNI9xUwlNWqGUJ9dZNyCbotFlSQJ
+         mHKdp93kngOkDOSnSG1IL8ixWK4hSqrYGqj8/VQ1tKlWfmE4/WDG7BdZgZbJyWghD1vo
+         vvhfonO4ffN/0BuTTRm3ArxNlmqBL/TQLgbi6+puVMBEV+5mAT5RyMD4/H7guxAb680S
+         byTw==
+X-Gm-Message-State: AB4q+uGxY8EIx8bIHrSDFUO0FzntFXcgT9p4C77jnPZq7Kc00gl2NKRB
+	xy4QoGrZsavqMNkSmnWv+hkDri/klrVBInUqVwJGert+CX/nDfwd3L76
+X-Gm-Gg: AZFdTZfxVRNUAe41gvTVQIwHucelaN0FFshpvMnqBN5vlyzAXjPG87X2JN0p/leJRbG
+	guEZjVH9r4b57b2fUuTwZsAzM2Gqqugjbu+CrSwBbk7E1jmr4Lbc6GK5C5DtzPh2m50x+KSOXCf
+	6RFvzMEce2gHEW1RECAGmf+VOXeRz7WajupjSOVUpGPfQ2IJyTmlRsLSRuHgyCKDuv8Ba1Wy64B
+	3iUFzvSZ4TxbBOkJSNkDLASDc0rNrfcQeDmi+ZKVTU54XDcF+ZO6ie68LuYiAHeXmXcu3JGEZz1
+	ODRQuSfz0h8fEtF6J8zLlLYqCBmkk2WN+yQk8JXXuc6qHgsPVUO0fWxA3RUB2Uc8F6b8YLcqTl8
+	lJ2Mtb9U5bE056ymeXnbr2O0fYDl1antpq10n5TFeIXYHO5BpEXuMfNdh/RROH8BdZveqwW12b+
+	TkXJ60tvUvQuPpxuxMH8V2izx2V/bBdRgiKEojiZiX/l/lZFn98hIEAFs53qJWY4dJdOJzYtDUT
+	RBi9EUENOVR2h0SDrcsVIXJtXTmJkOPXb4Vhw6JwZOi2bwe8EVnhXBzV6cZmhdDfM1c7ZRFTdwH
+	FmqXc9jYIyQxahE6Pn7FwRu2okf82DX7XMIWCrqlIbQSVskXhoZmy14=
+X-Received: by 2002:a17:903:acc:b0:2f0:2a4b:8f82 with SMTP id d9443c01a7336-2f42c42ad19mr5029205ad.32.1796763322163;
+        Tue, 08 Dec 2026 12:55:22 -0800 (PST)
+Received: from localhost ([2a03:2880:7ff:2::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c4e59sm2044835ad.30.2026.12.08.12.55.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 12:54:38 -0800 (PST)
-From: Dingisoul <dingiso.kernel@gmail.com>
-To: Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+        Tue, 08 Dec 2026 12:55:21 -0800 (PST)
+From: Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>
+Cc: netdev@vger.kernel.org,
+	Alexander Duyck <alexanderduyck@fb.com>,
 	Jakub Kicinski <kuba@kernel.org>,
+	kernel-team@meta.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	bridge@lists.linux.dev,
-	netdev@vger.kernel.org,
-	Dingisoul <dingiso.kernel@gmail.com>
-Subject: [PATCH net-next] net: bridge: hand the untagged skb back from br_allowed_ingress()
-Date: Tue,  8 Dec 2026 15:54:32 -0500
-Message-ID: <20261208205432.4092884-1-dingiso.kernel@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Dimitri Daskalakis <daskald@meta.com>,
+	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
+Subject: [PATCH net RESEND 0/4] eth: fbnic: queue stop fixes
+Date: Tue,  8 Dec 2026 12:55:16 -0800
+Message-ID: <20261208205520.309882-1-dimitri.daskalakis1@gmail.com>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,142 +106,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__allowed_ingress() calls skb_vlan_untag() for frames that carry an
-in-band VLAN tag. skb_vlan_untag() goes through skb_share_check(), which
-clones a shared skb and consumes the original. However, the caller keeps
-using the original skb, whose reference has already been dropped.
+From: Dimitri Daskalakis <daskald@meta.com>
 
-  BUG: KASAN: slab-use-after-free in sk_skb_reason_drop
-  Write of size 4 at addr ffff888023b21edc by task kpktgend_0/8176
-  Call Trace:
-   sk_skb_reason_drop
-   pktgen_thread_worker
-   kthread
-  Freed by task 8176:
-   kmem_cache_free
-   dummy_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   br_dev_queue_push_xmit
-   br_forward_finish
-   __br_forward
-   br_flood
-   br_dev_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   pktgen_thread_worker
+AI uncovered some pre-existing issues with fbnic's queue stop handling.
+If the idle wait fails in fbnic_queue_stop(), queues can be reset with
+in-flight DMAs and completions. fbnic_queue_stop() did not wait for in-flight
+xmits to complete before tearing down queues. And fbnic_wait_queue_idle()
+waited on the wrong idle bits for Tx queues.
 
-Pass the skb by reference through br_allowed_ingress() and
-__allowed_ingress().
+Patches 1 and 3 were verified on HW, and patch 4 was verified in QEMU.
 
-Tested on net-next with the reproducer from the report linked below.
+The original series seems to have fallen off the review queue. The status
+in Patchwork was 'New', but it was archived.
+Link: https://lore.kernel.org/all/20261121033215.1020506-1-dimitri.daskalakis1@gmail.com/
 
-Fixes: 12464bb8de02 ("bridge: Fix inabillity to retrieve vlan tags when tx offload is disabled")
-Link: https://lore.kernel.org/all/20261208004820.3727920-1-dingiso.kernel@gmail.com/
-Signed-off-by: Dingisoul <dingiso.kernel@gmail.com>
----
- net/bridge/br_device.c  |  2 +-
- net/bridge/br_input.c   |  2 +-
- net/bridge/br_private.h |  4 ++--
- net/bridge/br_vlan.c    | 10 ++++++----
- 4 files changed, 10 insertions(+), 8 deletions(-)
+I added Simon's Reviewed-by tags, but no other changes.
 
-diff --git a/net/bridge/br_device.c b/net/bridge/br_device.c
-index 0a1ce9e59..07e188333 100644
---- a/net/bridge/br_device.c
-+++ b/net/bridge/br_device.c
-@@ -65,7 +65,7 @@ netdev_tx_t br_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 	skb_reset_mac_header(skb);
- 	skb_pull(skb, ETH_HLEN);
- 
--	if (!br_allowed_ingress(br, br_vlan_group_rcu(br), skb, &state,
-+	if (!br_allowed_ingress(br, br_vlan_group_rcu(br), &skb, &state,
- 				&vlan))
- 		goto out;
- 	vid = vlan ? vlan->vid : 0;
-diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-index b5bd9d680..74f8436dd 100644
---- a/net/bridge/br_input.c
-+++ b/net/bridge/br_input.c
-@@ -107,7 +107,7 @@ int br_handle_frame_finish(struct net *net, struct sock *sk, struct sk_buff *skb
- 
- 	brmctx = &p->br->multicast_ctx;
- 	pmctx = &p->multicast_ctx;
--	if (!br_allowed_ingress(p->br, nbp_vlan_group_rcu(p), skb, &state,
-+	if (!br_allowed_ingress(p->br, nbp_vlan_group_rcu(p), &skb, &state,
- 				&vlan))
- 		goto out;
- 	vid = vlan ? vlan->vid : 0;
-diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
-index 7b12ba946..f6b8e5799 100644
---- a/net/bridge/br_private.h
-+++ b/net/bridge/br_private.h
-@@ -1724,7 +1724,7 @@ br_multicast_ctx_options_equal(const struct net_bridge_mcast *brmctx1,
- /* br_vlan.c */
- #ifdef CONFIG_BRIDGE_VLAN_FILTERING
- bool br_allowed_ingress(const struct net_bridge *br,
--			struct net_bridge_vlan_group *vg, struct sk_buff *skb,
-+			struct net_bridge_vlan_group *vg, struct sk_buff **pskb,
- 			u8 *state, struct net_bridge_vlan **vlan);
- bool br_allowed_egress(struct net_bridge_vlan_group *vg,
- 		       const struct sk_buff *skb);
-@@ -1849,7 +1849,7 @@ static inline u16 br_vlan_flags(const struct net_bridge_vlan *v, u16 pvid)
- #else
- static inline bool br_allowed_ingress(const struct net_bridge *br,
- 				      struct net_bridge_vlan_group *vg,
--				      struct sk_buff *skb,
-+				      struct sk_buff **pskb,
- 				      u8 *state,
- 				      struct net_bridge_vlan **vlan)
- 
-diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
-index 43ca46a5b..f88b8c0d4 100644
---- a/net/bridge/br_vlan.c
-+++ b/net/bridge/br_vlan.c
-@@ -577,10 +577,11 @@ struct sk_buff *br_handle_vlan(struct net_bridge *br,
- /* Called under RCU */
- static bool __allowed_ingress(const struct net_bridge *br,
- 			      struct net_bridge_vlan_group *vg,
--			      struct sk_buff *skb, u8 *state,
-+			      struct sk_buff **pskb, u8 *state,
- 			      struct net_bridge_vlan **vlan)
- {
- 	struct pcpu_sw_netstats *stats;
-+	struct sk_buff *skb = *pskb;
- 	struct net_bridge_vlan *v;
- 	bool tagged;
- 	u16 vid;
-@@ -663,6 +664,7 @@ static bool __allowed_ingress(const struct net_bridge *br,
- 	}
- 
- 	*vlan = v;
-+	*pskb = skb;
- 
- 	return true;
- 
-@@ -672,7 +674,7 @@ static bool __allowed_ingress(const struct net_bridge *br,
- }
- 
- bool br_allowed_ingress(const struct net_bridge *br,
--			struct net_bridge_vlan_group *vg, struct sk_buff *skb,
-+			struct net_bridge_vlan_group *vg, struct sk_buff **pskb,
- 			u8 *state, struct net_bridge_vlan **vlan)
- {
- 	/* If VLAN filtering is disabled on the bridge, all packets are
-@@ -680,11 +682,11 @@ bool br_allowed_ingress(const struct net_bridge *br,
- 	 */
- 	*vlan = NULL;
- 	if (!br_opt_get(br, BROPT_VLAN_ENABLED)) {
--		BR_INPUT_SKB_CB(skb)->vlan_filtered = false;
-+		BR_INPUT_SKB_CB(*pskb)->vlan_filtered = false;
- 		return true;
- 	}
- 
--	return __allowed_ingress(br, vg, skb, state, vlan);
-+	return __allowed_ingress(br, vg, pskb, state, vlan);
- }
- 
- /* Called under RCU. */
+Dimitri Daskalakis (4):
+  eth: fbnic: restart queues in place when fbnic_queue_stop() fails
+  net: add netif_disable_subqueue()
+  eth: fbnic: wait for in-flight xmit in fbnic_queue_stop()
+  eth: fbnic: wait for both TWQs of a Tx queue to go idle
+
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c | 84 ++++++++++++++++----
+ include/linux/netdevice.h                    | 36 ++++++---
+ 2 files changed, 91 insertions(+), 29 deletions(-)
+
 -- 
-2.43.0
+2.52.1
 
