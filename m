@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758131;
-	b=T/jp6uHcLi7EZ7JdbjwwDkAYYQP3t241jTNa5iTdhJO7EJ4Uaf15qh6zWf4XiByR38+L
-	 Pq1uimc0He2EdFqP4pWYIcmznW6ahFRhwmH3VDODDMo01DAbl25VjZYMRKeKNohvQZq53
-	 uxycqUy/ToBu1qH7BdUzlTDHUczsD+VS9SjfnTWmLaDLRfdlgkxhnt1Ic5ZGRUFo93mqN
-	 H+F03bU+av1P+Kh60LrlL1sMdHJggaz1c23mh3Cn/y05wUR4qPdtfngwwLDPTcI2P6iDg
-	 9nA8iETfsKsMcqeCdn/gRrUHX0S14H4xaNrpi6DXV0FQtw++pNzdeY8l6IothA31ydg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758131;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796759219;
+	b=elvF3XdMsr7nlk6ZmR9omQt4+3gSiKkLqeHo4fM7y7BxHmGezvfuY69WPr3s+AcmdFHH
+	 KuHc7EXreIYGfn3Io0v8Jx6XsLc4Kb6q1EjHYk6R2lPgOGoprnRRnYtgXkFjlwUsDHhdx
+	 eCcmePyiU2jF1jM2X4ET3Z84mgnULqCGPUbhadtK6ISX3dRyN8zbmPrA2BT0GGwuXPvO1
+	 OA1EIQDZB9WoSXFnheo214BmEeXbFH8WKuwYEKMLCWIGR811fmQVAKf1jv119bG8xFzZl
+	 y1Hp4Utwrwgj2KS/rKKDy1X6z1raQh9J7upaf4LVDNYAMKA1oZLdPHx6pJhaHrNFbPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GTQlPgYfxiYHzVIY+uOUBHDslUFvJ8VNFuwW8Y/8Ou8=;
-	b=zu7WmiEfCugOnclw87psx8Bp/+vWpl0x2cnJjL/RevgpWGr0X2g8H+rfjAzw7Nqc1huq
-	 DlmLNjQPh4t72XlmQZ+k19DtkrAab72qOHj8+kD6ASGkKyzvhqb0Gtf88Q9sVfs1HcPrm
-	 EnjUk4PuSQTU411XEnyV4MtWRhOOHD4KKRcZHLMQlfb+og0cjfrToT9IQnqVad6zcV6fl
-	 QSb0VgxvFm+eZ3Degt5tX33AUmJ0SPLTeosHWkGGR9gyja5vaXC7ZUaTv18qtSszEF52P
-	 Xkvh4ofPG4QqryMaYr+1FeZtyYBf5kkT3jvQA7UVqeKrVRwinHmN4K2F6Cbm9DkTB9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="kWsufrX/";
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+	b=Sgj92bLpLs5bQDU7KTwJ3D304pZ12CRXTHioKDqq8Cam7k4vKguWf8YsvhoAiwbWYkUV
+	 P/0z6oN1YzBDn9TTImS+o9jP+Hg1UTJeHCLbm1tGG1LZzHbpZ+HkO1CTBb9qTh709N/sw
+	 0OboOVgLg3qW8pUgzdOFQFH+es3lPaHHX7D/lSh7uv2+b1bxi87PDarOwjtI4hYG//Dg4
+	 8EbBBvVp7YAj/5QllZLj87qmZo1dP5wP1XIXZRSTU71Cnf47z/9QrE8ZKh8kMuwjsmuFw
+	 kzwx7Enr33Y2k8/5GzhWMKimqddZrElZ1lSEyxdJbTvjDXsBlb1p2XHG8F0YqXBJ/7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRWsb4Oy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B84606A330
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 19:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B84606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14327606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 19:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14327606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kWsufrX/
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so126317b3a.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 11:28:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRWsb4Oy
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b595601695so2587637b3.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 11:46:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796759218; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PnKCwt0EVorwxFMgoDDwUslNbp5iQkkr6+wmDu8YeqLJkSGPnbq9EvyhobHQIB3fhN
+         B1z3GNRk9uLfuEc+9JhoXhUaOshQIUq9rojfJJQ30JsijfcSBG76cIaWdZMWGfPiXlgG
+         y31elgji34IxqfY3LYvKaDJH2Oa4p7KdMGwR6gtIs4H21us+s6pEMrTNxRa4ENTXDeV1
+         eFAEIVIwcnNXRRmgk0RjyUKaRDvef0FP8K43Q0XaV5OAcwLsWPszxTKC6mHgXVw/7DEr
+         G+aZOwTI6ZYoc7UUhBisGRaSm9chgiZsEVQ3VzV/Wiif7D5Kbl0ajg85+1HsWY7lny5e
+         EaUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+        fh=ubAlBQlFdvmXWErmeWz/ihxdmT5WqAocpm8gmsbrRzQ=;
+        b=CQQfzRtCNWrnyoGxBkwFGy9k624ShCwh9Z7Cs4DF+K0vOhfUX+rHZdx1jSja9MTSEI
+         I/vLpDAyMZbnRSCkPhIrA4KXMO9QAs2IZIQtoBm+nq+vh/zQrIK1ytF7bttXv0spmv7N
+         K/pXR5Yu4NIknlXmQ+UWlz8Fx4jeQnKSYoC1JelY48WrZ78lcOSkWwk92FKUmUJh1dBy
+         eFkjP4u00NTgIyz665ock5oiy4XcLGN9mZj6z3lMXNYN54QX6rCG840i4yeqGH0OJKzb
+         e9L7jxJY4d/Kc611VsEiaF+/Ub95GLzJKIL6thhBKwe2LWN2GvMd3MERitkdbjkNsvEG
+         Iakg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796758130; x=1797362930; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GTQlPgYfxiYHzVIY+uOUBHDslUFvJ8VNFuwW8Y/8Ou8=;
-        b=kWsufrX/q/FJjl6Yj5kekBZrh3AzubhmUw0zn6c31QsZBa63x9dC2CiiaNz9+0vPSf
-         aWvheHlAjV37kyjpKXdXFZgaLTU3burL5jrjFmRInmpxzykgbqxnM6ngjM6zr1bZ1XZa
-         RG+3ORhm2F68oeneNT+xSLE96zPYonf3ftDqVrWUcqto84DKT00am+B5UzF3XASHk1ur
-         G3Bb0lwvIOg3//b2lLEYSuuakjbDgbhDoQ+sk0rYRbwkXyWgrU0w+b3rMPIGzpRkIdVR
-         4xCL4jlKyN2hYDn43V4sBNOSplBCO9nsfHCMHuKSAj3RLT7lN92FAMuem+kIw5VKhCl1
-         brSw==
+        d=gmail.com; s=20260707; t=1796759218; x=1797364018; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+        b=lRWsb4Oyd/HmSGigQf4KT7q+9XDZtk+hiKCxdU6F/+HmyMPdRu67vmgYi7oEXkClz2
+         TaDFyPoeZHdhkZut5g96dxPk/omycbedYTYKNndY73XU+Wa6OmrlSE4crJ9MdrY/2Bg8
+         +edhmx52nI1INT8AtTqr9hcDFz3ls5ldDQxrwKkH+P2E4odqW7FOmK9HGP8IENLIX2Y4
+         DHWcj4E3ZFibMw7GZ5BG8hq/VHu/f9viCVCUVPZWx2B8WFXvwJ12XjG1KOqS8gjYKdfg
+         3G75fF6aM7/xp++R9Xx3j3CfhllGau5nGefg1JBR/vQKUAYvg3w2XXmdLWz9RfpN/6kv
+         hc3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758130; x=1797362930;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GTQlPgYfxiYHzVIY+uOUBHDslUFvJ8VNFuwW8Y/8Ou8=;
-        b=ZzgC/LjA+0ereFFgfGEGpQDay8jWTWmQV9yWwOQHxFG+L/pjTSGnEozv2E9FPK7LPh
-         Vk7swWL4v/HoeZJpmaSORpPj7bkCp+zRciEsPiEt81UZTSQtflpp0va/30w1QcXJZZlS
-         lR7+ppr3f7D7AZ+smIQNOOOFdyAjILoJEKUKHYtcyzCiqxWbav3uEeQk/RE3dazjB07m
-         1DXb2BOAtpGHN2WDe9PVVk0nJOBhVNZJ8MqtWwJaOSl5s7WzEWGLnRzWZR+1UVagvwzY
-         B/LKj2Lqs4buEuA5uYvUNcWyk1ytrugLNxrB8NnGPwQTlKvxFJczOunbAP+lNxhG12cD
-         S4jQ==
-X-Gm-Message-State: AB4q+uG824E+XcyFBdMm9asuJcugA7ZZuIfvlSD5GZONZtUOIMdk9rRi
-	L0T6csnzIyP2HwMvWJDv+AQjs6VpB2ksEWyyR+oyFe2tgI3WA6Y19f4izVS1mTvM/9YtOSoGf3O
-	rOBMs
-X-Gm-Gg: AZFdTZf506isA94rj1oTE+mYpp4kpGW3mh8o3DkMQYkDmr8bSMh6dX0a5hU9dZ8cn7A
-	zmq95MkxdaeLhEf0xpzQGQYMXkadxqpsi9Ok29vvRR2aARKPP2g/r2hof/+DJlmEVViPuKkp+EZ
-	dQFg6liEpv/tAmt4h8Lz8rJDJ13jUiMztNeGSlQM1k60zlnrIkKgvxe5YLnS1ggRBmyjxC/SnQn
-	Hf5iaDvggxBKC/IJ+JMw1WoSl1movx1vUDRzsIDuFCcUTXJQpVMUKtpfU/YsJPPJmUgtj7mPdiP
-	r1VeuZZRoEhMv3kOYH5uck5jf1BonsfXWyh07tjPaVWwoJx5hquRAcfrqUwpJW7UZLRSNs+f3GR
-	12E8VMEGMd3Ik8YU5zoCARou/KqY9QRfBBFNKH1J+u3qA5x8G5avEabUz4dIWElOZxbYkYkCqVy
-	qvq796IzzIFO/DycSIZDJ6KIVYKbOVmnXPIzoeVnZT6Se3yHpVMATx0EcMAfCMNlyUM92SM9FTY
-	5FRmgYtU0VZGD3zXrndZ4eHuOQhOKA70lfL8iVwlx1mDdfPm9QzvhwOHb3Ti1fDUxckQqglagkO
-	PhBt2uHJ9ElwbtKlZ6eAsP9TzcJRNpdjhBnv6Ml3Ng==
-X-Received: by 2002:a17:90b:3a48:b0:3b3:c930:35c7 with SMTP id 98e67ed59e1d1-3b86f38ca9emr592185a91.27.1796758130235;
-        Tue, 08 Dec 2026 11:28:50 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:7::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8717883bdsm155567a91.1.2026.12.08.11.28.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:28:48 -0800 (PST)
-From: Joe Damato <joe@dama.to>
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Breno Leitao <leitao@debian.org>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Joe Damato <joe@dama.to>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: drv-net: netpoll_basic: check traffic still flows after netpoll
-Date: Tue,  8 Dec 2026 11:28:38 -0800
-Message-ID: <20261208192840.2808568-3-joe@dama.to>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208192840.2808568-1-joe@dama.to>
-References: <20261208192840.2808568-1-joe@dama.to>
+        d=1e100.net; s=20260707; t=1796759218; x=1797364018;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
+        b=nA7O+nDkk4FP3g58qMKui6hAooG9OElkNnarYMEggrjkJMXVFBRErgrUDeAglD2oiw
+         S047x8X4O1afFYTejG7XpU12tV1fL0D3Ym3OF5vaIVsj/s1qKtkR7w2OlZjiy3CC1Ri9
+         i8XxthA337TZJ3HydVHjoCmIRq7RBi5Bu+/YO0mjYDwwvT2neylFe+V6hxL1N6Z6YLc9
+         zRfVuOBhOQxwkCx3MkDcT/I0zuNGdfmbEy7TUaGzelRUOtj20Of1UY52S1EY2dCaCetM
+         bJGMozmL7wv0iEd0kYpPLkKGAvdkgpeYYrmAuKKY1udtBSIxXxRWj1CompLYg6YUi3lf
+         xZSg==
+X-Gm-Message-State: AB4q+uEGbMg5UZDjzuMLbsf5GaowfK1xBmSalvtV1YE9nyPRXLFSU+qB
+	m2y3NzI1Y2Bant+eX2kf7FTHA/5OsI5hsnhiw+gnQuLnBCa0RuqfP8zOWyAfnO1P06LKKxksofi
+	AvEjhoFhEbevrEtFsco7/xm8UZF/kLhs=
+X-Gm-Gg: AZFdTZfTYTnDaqj/h4P3Ok1Da31QbBSGnl+JIgOhHfUt/99GWzSKw+hA62untqXJYoC
+	KA7M+AwWHPeMHIztQGrsHGQvgMwjqkAR27xAQqDky0pZB5o2eRcjpzJa5A6RlYaZ61tr/2se0iC
+	cXKFpeTHCWuKsQyQZc1yp4WBvoeh+gv3iTl6pju3eRwFloeg+MPiKooEa6zppk3dRKeXXqUBC6O
+	14z5qAxs/+iAJlE+9EZLnfmMlUcL9Q6e5JVhQKfbFqiJlW5kqsKvbJEFGHtO97HPGNIz1EL4gcw
+	9sFLNAy2l8xriIBOXt2W9iVP1AkOrIki9fmgNmF51a3CQh3BBXp1S6m17mYfJ07rUiehZOxr2oc
+	zMQdaodfDp60ady5cg+s3mc6XfWAH0SWDc/XW7kldHRHXaaIxXI7Sl/U1blfvzUcR7NTX/GLs/U
+	KT0tzJenuywDO0lMwCdKTgqU8Ko6lb2jCHMkSlViFMhUorL04s0NSsRkbVJxeNG0E41hwMqJ5jX
+	LBc9wiLUqPDbV5Tcwv3N8bcy2r85x27FBUwIgiaRw==
+X-Received: by 2002:a05:690e:43c3:b0:67d:f3eb:9e80 with SMTP id
+ 956f58d0204a3-6802db2bdc3mr25212d50.61.1796759217631; Tue, 08 Dec 2026
+ 11:46:57 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 8 Dec 2026 11:46:57 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,101 +106,161 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261208-ankle-evacuate-9c03c9379d2b@spud>
+References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
+ <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com> <20261208-ankle-evacuate-9c03c9379d2b@spud>
+From: Gleb Pesin <dormancygrace@gmail.com>
+Date: Tue, 8 Dec 2026 11:46:57 -0800
+X-Gm-Features: Aa3M54rXTZ4x39eZdnc3I-n9RgwerwdRf9O3mGSb1mriM7CFplr8M8jvKeL5yXM
+Message-ID: <CAKb52UTgQhgqJ1zNHT4=oib-rX_rxsT2-pBNfRS4WJ-WLxx5Uw@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add the
+ MT7620 frame engine
+To: Conor Dooley <conor@kernel.org>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>, 
+	devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
-masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
-timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
-so the device stops receiving and its TX queue times out.
+Hi Conor,
 
-After the netconsole messages are sent, delete the netconsole target,
-wait longer than the usual TX watchdog timeout, then check that the
-device still receives traffic and that no TX queue timed out.
+Thanks for the review. I'll use maxItems: 1 for the MT7620 reset-names
+constraint in v2. The common list already requires "fe" in that position.
 
-Signed-off-by: Joe Damato <joe@dama.to>
----
- .../selftests/drivers/net/netpoll_basic.py    | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
+Gleb
 
-diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-index 331cdf46edca..cebd5fba10d3 100755
---- a/tools/testing/selftests/drivers/net/netpoll_basic.py
-+++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-@@ -17,6 +17,7 @@
- """
- 
- import errno
-+import glob
- import logging
- import os
- import random
-@@ -31,6 +32,7 @@ from lib.py import (
-     defer,
-     ethtool,
-     GenerateTraffic,
-+    ip,
-     ksft_exit,
-     ksft_pr,
-     ksft_run,
-@@ -62,6 +64,10 @@ MAPS: dict[str, int] = {}
- BPF_THREAD: Optional[threading.Thread] = None
- # Time bpftrace will be running in parallel.
- BPFTRACE_TIMEOUT: int = 10
-+# Longer than the 5 s TX watchdog timeout most drivers use
-+TX_WATCHDOG_WAIT: int = 6
-+# Minimum packets received in 1 s once netpoll is idle
-+MIN_RX_PKTS: int = 1000
- 
- 
- def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
-@@ -330,6 +336,36 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
-         time.sleep(0.4)
- 
- 
-+def tx_timeout_count(ifname: str) -> int:
-+    """Sum the TX timeout counters of all TX queues"""
-+    count = 0
-+    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
-+        with open(path, "r", encoding="utf-8") as file:
-+            count += int(file.read())
-+    return count
-+
-+
-+def rx_packet_count(ifname: str) -> int:
-+    """Read the RX packet counter of the interface"""
-+    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
-+
-+
-+def check_traffic_flows(ifname: str, tx_timeouts: int) -> None:
-+    """
-+    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
-+    masked after such a poll stops receiving once netpoll is idle, and its
-+    TX queue times out.
-+    """
-+    time.sleep(TX_WATCHDOG_WAIT)
-+    start = rx_packet_count(ifname)
-+    time.sleep(1)
-+    rx_pkts = rx_packet_count(ifname) - start
-+    if rx_pkts < MIN_RX_PKTS:
-+        raise KsftFailEx(f"Received {rx_pkts} packets in 1 s after netpoll")
-+    if tx_timeout_count(ifname) != tx_timeouts:
-+        raise KsftFailEx("TX timeout after netpoll")
-+
-+
- def configure_network(ifname: str) -> None:
-     """Configure ring size and queue numbers"""
- 
-@@ -364,7 +400,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
- 
-     try:
-         traffic = GenerateTraffic(cfg)
-+        tx_timeouts = tx_timeout_count(ifname)
-         do_netpoll_flush_monitored(cfg, ifname, target_name)
-+        netcons_delete_target(target_name)
-+        check_traffic_flows(ifname, tx_timeouts)
-     finally:
-         if traffic:
-             traffic.stop()
--- 
-2.53.1-Meta
 
+On Tue, 08 Dec 2026 19:00:13 +0000, Conor Dooley <conor@kernel.org> wrote:
+> On Tue, Dec 08, 2026 at 03:46:07PM +0000, Gleb Pesin via B4 Relay wrote:
+> > From: Gleb Pesin <dormancygrace@gmail.com>
+> >
+> > The MT7620A/N frame engine has a single internal MAC in front of the
+> > integrated switch, one FE clock, one FE reset and one interrupt. It has
+> > no ethsys syscon, and its MDIO bus belongs to the switch.
+> >
+> > Add the compatible and describe these resources. The single clock and
+> > the single reset are allowed for MT7620 only. The constraints for the
+> > other compatibles are unchanged, and they still require
+> > mediatek,ethsys.
+> >
+> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> > ---
+> >  .../devicetree/bindings/net/mediatek,net.yaml      | 49 ++++++++++++++++++++--
+> >  1 file changed, 46 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> > index 6bbd83c6aaf7..ef8e98f3e914 100644
+> > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> > @@ -19,6 +19,7 @@ properties:
+> >      enum:
+> >        - mediatek,mt2701-eth
+> >        - mediatek,mt7623-eth
+> > +      - mediatek,mt7620-eth
+> >        - mediatek,mt7621-eth
+> >        - mediatek,mt7622-eth
+> >        - mediatek,mt7629-eth
+> > @@ -31,11 +32,11 @@ properties:
+> >      maxItems: 1
+> >
+> >    clocks:
+> > -    minItems: 2
+> > +    minItems: 1
+> >      maxItems: 24
+> >
+> >    clock-names:
+> > -    minItems: 2
+> > +    minItems: 1
+> >      maxItems: 24
+> >
+> >    interrupts:
+> > @@ -58,9 +59,11 @@ properties:
+> >      maxItems: 1
+> >
+> >    resets:
+> > +    minItems: 1
+> >      maxItems: 3
+> >
+> >    reset-names:
+> > +    minItems: 1
+> >      items:
+> >        - const: fe
+> >        - const: gmac
+> > @@ -137,6 +140,47 @@ properties:
+> >
+> >  allOf:
+> >    - $ref: ethernet-controller.yaml#
+> > +  - if:
+> > +      properties:
+> > +        compatible:
+> > +          const: mediatek,mt7620-eth
+> > +    then:
+> > +      properties:
+> > +        clocks:
+> > +          maxItems: 1
+> > +        clock-names:
+> > +          items:
+> > +            - const: fe
+> > +        resets:
+> > +          maxItems: 1
+>
+>
+> > +        reset-names:
+> > +          items:
+> > +            - const: fe
+>
+> Instead just set maxItems: 1 here, since the first entry is "fe".
+> Looks okay otherwise.
+>
+> pw-bot: changes-requested
+>
+> Thanks,
+> Conor.
+>
+> > +        interrupts:
+> > +          maxItems: 1
+> > +        mediatek,ethsys: false
+> > +        mediatek,wed: false
+> > +        mediatek,wed-pcie: false
+> > +        mdio-bus: false
+> > +        sram: false
+> > +        mac@1: false
+> > +        mac@2: false
+> > +      required:
+> > +        - resets
+> > +        - reset-names
+> > +        - mac@0
+> > +    else:
+> > +      properties:
+> > +        clocks:
+> > +          minItems: 2
+> > +        clock-names:
+> > +          minItems: 2
+> > +        resets:
+> > +          minItems: 3
+> > +        reset-names:
+> > +          minItems: 3
+> > +      required:
+> > +        - mediatek,ethsys
+> >    - if:
+> >        properties:
+> >          compatible:
+> > @@ -473,7 +517,6 @@ required:
+> >    - interrupts
+> >    - clocks
+> >    - clock-names
+> > -  - mediatek,ethsys
+> >
+> >  unevaluatedProperties: false
+> >
+> >
+> > --
+> > 2.53.0
+> >
+> >
