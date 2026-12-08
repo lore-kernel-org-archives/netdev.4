@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736861;
-	b=HVcJx+fqDtxdlEEoJxk6hGTo3W1ogPoqdCMVXqosHkq1OWJmRvJGhxQrlYHpYycfO8dD
-	 o+S2Q9pNWmINCXP87F3WoMwSHL+oVwW7sMHJ2vKioQYHo3hOYa2dBs99qaalozawnX/Rb
-	 IcPJwPd2YupxJVInsPPWrA31WFyMYrhSxqvpoJDRNE/9nsfe/w1Kfc90VGmFF4PISC2/R
-	 lhebWQhfdf5vLwUccd3srGwoFGNrnuas7ucWTKW+wvs6mWLzbZccUexcws0/BYZOf/Fuo
-	 xsSArlsI6YVkqcmhKMUimyJFGnKdm7d/gox0CsseW+ra/qOORV8N0ff9J3rcIKU9kCQ==
+	t=1796737126;
+	b=lMoej8Xueh5NEyWr6S0zly2s8ZJfWHFbJUmILTUv0H2h9J3wyZb1WzwR7qrNO70YcZPC
+	 dIft0hCPz3CzRXVGaRYmxLv+O8t9AD7h1ytBfglsGYTcEv/QSPJ621ez5D5oXsFu3xJdi
+	 v5xoGbZY4qcPDDS9nJxuKEUFKMgmgDXoS9c7+Nbiyf/gOyt/oDzG5hVkGxOSus19TUkUJ
+	 yGjJlxJpwgAEeLz4GCTFoMc1F0HE1uaAs0cMDJJHzpLZDb3TGvJU7toAyFDBSh2RyBwrF
+	 GdedVjFiTsVAFYJqNWhI3oaOJocGxF/br5pcFDsse3V9Gtf9AWoWmJW+JMtaTzGgexA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736861;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
-	b=obiuxdGrWRsxt6zo/6GuqOODqJlqSbilfsnjDLtVxzZAMYWVm7t54MW+Pe/ZJH62if3h
-	 V3apkAtcLUBWae0d/a7es6EuqhZhNxqoleyQRa8vRaBne0Sgw4QQBnsAo1Rr4KJ2EJgnJ
-	 7V6MH2L9uR6g46to3N32avblx53UIhe2GkvbClGorjzj4LILGCaKP6zk3x2yFZL+uxIP4
-	 GpMKP/0DAiw9PRXYG/lYslylvbm12g+A2H5M3Bg2ge/zzXQkOqFaSdliQlKWuhg8UUrFp
-	 b5BJrweY1BfOO+GrDMAQJdsRmEbNu7vkuKqyHGocRxSppoCamq2lviXwoi6FVaan2hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737126;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ht52JUNi+A/E9Z4OTVyGP3/phwaQbh1mnY/ySf/VhvQ=;
+	b=wnutsbRBqTT836OzVizKOhzHNh3EMtCLvVdj19AE8CcrA993wmnArmEFS/kpCElLxjpv
+	 es4r980P3SG2LP0ycaX1j3A8qEjQ/91TXPb8EIrcwBSpc2V6A9f4JttfRR4AQMuOQZWmQ
+	 j5yuI73s9LKyTe46QqULcI6mej6HJCeQvrv0UL2ehub0UtOwTXZaGEhwvShpoyVxmnFSF
+	 qKumrwh2KcYPgy5t0p6uE7+IqmH3JiB7utFQItbe3+z1XckSPKi7RYe5SJAKytiucbuPq
+	 vb9fuJGFErZKzFi1OoDPOwa6K/DV5nP4iqhlWGfK+aKHfSbGJkATwAsiSj+eR6NQ6SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AVjpOsj2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZgYuWUVW;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB8606A32D;
-	Tue,  8 Dec 2026 13:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF79606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF79606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D873F1F00A06;
-	Tue,  8 Dec 2026 13:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796736860;
-	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
-	h=Date:From:To:Cc:Subject;
-	b=oQ1mnmCw/VBJezQGFJMMwa1opQ7LpEdQ1gDfHgS4w94G8o8caPtnu1uFHaeoq/Qdz
-	 73cnjxoV3pPhDl0IZqNgqH3axb5a2AGnMQKPtcOPc/TxI89Oj2a1FNLJEHjFSTY0DT
-	 DVFoEMeWn8lPwKQZY5CA8C/N8Rcwmb3JbFCfSs0HP/ubAviijmISmg6JVwc5d/C+KC
-	 jAGo2exlRKR81A61Cy5bhM3gqR/VpqJXDN20ahlTSiesXrXS0tRVYhTqV8YIMv7yuM
-	 YS87sPJwuFbx5hUeISfdz9WtGSD3H4vk2CsmlKnKpKeoJ6zqqsFFAAjbPG3zqs1Kk4
-	 l1hcrYBzlPFdQ==
-Date: Tue, 8 Dec 2026 13:34:15 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Daniel Zahka <daniel.zahka@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Todd Freed <toddfreed@meta.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: linux-next: manual merge of the net-next tree with the net tree
-Message-ID: <axgHV6Q8up5BHe5L@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AVjpOsj2;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZgYuWUVW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796737125;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ht52JUNi+A/E9Z4OTVyGP3/phwaQbh1mnY/ySf/VhvQ=;
+	b=AVjpOsj2NVH8qS2i+O+CWMtoDihQW5uwuwCArJ6gXb9P2C9GcOJ6ZWjgj6lKsdzAxXPgF4
+	MW99UegdQJV6Y00dEHmFqfzvlnt8o8Yy4R8oulwNGq62cyAa3tnB69fDkvil7UZTsGLQ/D
+	1FXjJcofD2m3zn4M7UzKqRKAR/ZhNXU=
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-389-SywTfAf9PiqLxtfk8sNBrA-1; Tue, 8 Dec 2026 13:38:43 +0000
+X-MC-Unique: SywTfAf9PiqLxtfk8sNBrA-1
+X-Mimecast-MFC-AGG-ID: SywTfAf9PiqLxtfk8sNBrA_1796737122
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5276e8e301so427799066b.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 05:38:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796737122; x=1797341922; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ht52JUNi+A/E9Z4OTVyGP3/phwaQbh1mnY/ySf/VhvQ=;
+        b=ZgYuWUVWhbQdsA7Rh+PkLcMXibRr1vRSC8XONW8S/bZ3I4cs69BrUfLn23QUaS22Kd
+         lxjIj5sM3dz8aOn/j2F1tMxMOk4qMDrrjdkN+dCbc9Xvxxsa+kwe0YAcWzhUT+J/A+q6
+         dmF5wV3U0JjaAPCaVnrLUTbeZQ8E89QXIDTFsQhXfniyMu36ipbhrAgborglRT/94For
+         hbQ7kja4TxXvTIERB9wa6exqOL6s4aH3QTdMQrm7H/bkhNv3HIzbVY6MLOE50xcVFAWG
+         Vjmh6hfexaeEoWUfnCDqGax3sMd7awEgei+nxAeudHMtjYuwrlGS0nbk164Swbx14DM9
+         653Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796737122; x=1797341922;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ht52JUNi+A/E9Z4OTVyGP3/phwaQbh1mnY/ySf/VhvQ=;
+        b=LbnDo3NPO7/dlyIUxSF5djFGbUsEpg8VrLOhoaTmec3mN/3al+8+dxnkMYhzDfpf+T
+         67YeRNVNz/FmzmGG3mXkhjWMEhoWQcZjhI8PTJ28WGlbPF0v0sVfOS+Oe202QoMTGslJ
+         cYr+3c/xCj+t2wDkQSymcej4pmo00HygyXTZwl/HAaygA7vbBuuHhCr0+djIn4GJBEVw
+         b043JrL0YhyQKG1NCIJG4/7cZE9NubIlpXEnQARKZF01GK9C+Wj1F5j08qGioOKIXgnQ
+         S58xmFP5VtEQ0A0TIGte39Bln0DaFhDpsBO7HY4x6Qt93GmTD1FMK9zRsUoK8k0yha8B
+         EbBQ==
+X-Forwarded-Encrypted: i=1; AL+hErE/baihV57E5uZYYpqDbIyVJJDctc7dLUBu1Bl04ORA1nLh99gzCZy6NwOSXPs6uM9JqgPmB84=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SHyHY1eo5HS32tzLqa1ED77aLlhdHLEUvkiH/bD8SfVMBhMnV
+	lhiwKe7nVm1DDRBcjfA7tZvjDOj8+CaMo8Sj9136QuYjQyfx2hWlvLrw5TUYHtmjY0gGggoJEsP
+	QYn6w1uWZ58ANcj6ZiETOIzbDYM6TgrA6C8wXKlXLMK119ZavaaXRxKxWRw==
+X-Gm-Gg: AZFdTZduZ+1hG64TdPzrk9alJDf3Pv+r5yyV89ufwN0azP4iws2lmccyAq7bbvoJt8g
+	dkcuZr164hajlhPFYGkw9ZcyFODfN7/+2mNqIF+Hz/EJ+Qse8Z9oB2I2RsRz8sM5vB9fEJeuLtE
+	JttnKijvHdvi6AyizqGeUq5kVzkKZqGoOzvn6UWDNL31vPqKbqCC2gIllN+cGZfE7GGNhcw1cfI
+	dwIKUhkdQhLoCjg38VM8Sqf04aAUUXJuopkDa6xOeq/drX6F+Yx2CDImKs3+QB25FvWcSd2ZXCS
+	SNzV0PJ34vuotDtUD5UF2giaegbK9226OMC3dJUL/wnSSl5CVaoRVTPW4TeIJmzZ3NyMPd5hiLM
+	xMG8ZZKchaCeLSTS+gyFeimhpEgrnDLWkgFHL5Zg699DPgA4dU8IIV14Sckbqc5cjvjkX17nasy
+	rIOFM1SES+AXKiJxN2QNu5b4WtZX9NRnL7jyWq0vkEe6s=
+X-Received: by 2002:a17:907:84a:b0:c55:8da8:cd4f with SMTP id a640c23a62f3a-c558da8d29cmr54602766b.2.1796737122347;
+        Tue, 08 Dec 2026 05:38:42 -0800 (PST)
+X-Received: by 2002:a17:907:84a:b0:c55:8da8:cd4f with SMTP id a640c23a62f3a-c558da8d29cmr54599766b.2.1796737121951;
+        Tue, 08 Dec 2026 05:38:41 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4def4e64ad8sm2877052f8f.4.2026.12.08.05.38.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 05:38:40 -0800 (PST)
+Message-ID: <2adc9516-07bd-4280-8023-b21ab4dc905d@redhat.com>
+Date: Tue, 8 Dec 2026 14:38:39 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,89 +112,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="l+nTPn5r6N/Aza5r"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/2] net: bcm4908_enet: keep the RX buffer when the
+ refill fails
+To: Kordian Chmielewski <kudzo51@gmail.com>, netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+ bcm-kernel-feedback-list@broadcom.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ linux-kernel@vger.kernel.org
+References: <20261202095611.156840-1-kudzo51@gmail.com>
+ <20261202095611.156840-2-kudzo51@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261202095611.156840-2-kudzo51@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/2/26 10:56, Kordian Chmielewski wrote:
+> poll_rx() refills a descriptor before it passes the old buffer up the
+> stack, but bcm4908_enet_dma_alloc_rx_buf() writes the results of the
+> allocation and of the mapping into the ring slot before it checks them.
+> When either fails, the slot is left with buf == NULL, the old buffer is
+> lost while still mapped, and read_idx stays on a descriptor the DMA has
+> already completed. A later poll takes that descriptor again and, once
+> its refill works, hands the NULL buffer to build_skb(), or to
+> skb_free_frag() on the bad-frame path.
+> 
+> Allocate and map into local variables and update the slot only once
+> both have worked. When either fails, drop the frame and give its buffer
+> back to the DMA, so that the ring keeps going.
+> 
+> Sashiko's reviews of the TX ring series pointed this out. I have not
+> seen a refill fail on its own on the hardware.
+> 
+> Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 
---l+nTPn5r6N/Aza5r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Sashiko drive-by, broken since day-1 are net-next material at this
+point of the cycle.
 
-Hi all,
-
-Today's linux-next merge of the net-next tree got a conflict in:
-
-  tools/testing/selftests/drivers/net/psp.py
-
-between commit:
-
-  4eafd2d7241ba ("selftests: drv-net: psp: test ipv6 tcp socket with extens=
-ion headers")
-
-=66rom the net tree and commit:
-
-  33db05d42abef ("selftests: drv-net: psp: add rekey tests")
-
-=66rom the net-next tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc tools/testing/selftests/drivers/net/psp.py
-index 9c1d4c59b1aca,67577f722b3b8..0000000000000
---- a/tools/testing/selftests/drivers/net/psp.py
-+++ b/tools/testing/selftests/drivers/net/psp.py
-@@@ -22,14 -22,16 +22,18 @@@ from lib.py import KsftSkipEx, KsftFail
-  from lib.py import NetDrvEpEnv, NetDrvContEnv
-  from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
-  from lib.py import NetNSEnter
- -from lib.py import bkg, rand_port, wait_port_listen
- -from lib.py import ip
- +from lib.py import bkg, ctl_file_write, rand_port, wait_port_listen
- +from lib.py import ip, tc
- =20
-  TCP_ULP =3D 31
- +IP_MTU_DISCOVER =3D 10
- +IP_PMTUDISC_OMIT =3D 5
- =20
- =20
-+ _PSP_MAX_KEY_LEN =3D 32
-+ _PSP_ASSOC_MSG =3D f'!IBB2x{_PSP_MAX_KEY_LEN}s'
-+=20
-+=20
-  def _get_outq(s):
-      one =3D b'\0' * 4
-      outq =3D fcntl.ioctl(s.fileno(), termios.TIOCOUTQ, one)
-@@@ -1432,7 -1436,7 +1672,8 @@@ def main() -> None
-                                                           timeout=3D1)
- =20
-                  cases =3D [data_basic_send, data_mss_adjust,
--                          data_send_ipv6_exthdr]
-++                         data_send_ipv6_exthdr,
-+                          rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
- =20
-                  if has_cont:
-                      cases +=3D [
-
---l+nTPn5r6N/Aza5r
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYB1cACgkQJNaLcl1U
-h9AB9Qf/ZYzufsqxmKPamFmUXYGPqxZAxaOHGXSvUwhTcaqM8HedPzD7AUaVgJ1d
-q/1+tNRADluaPcLweE0MYEVlxQdmXP5XAQJKJZWIkYk33PPPR3UzDdEi9bQtx/JB
-Q6T3jGMWH4xUlrBCsXnrOKvT8Nd+odFTqges7mpk/TGymvUD5GatJwX4zMSCQLYr
-sEm+Ws5rcBMa+bPL/2Vxp5pahp33R31A66k5mDKUO5Ar0fF+cjBbqWaZHJEutPZd
-oasNnEKMLaH831R+Bsu1IhcPByx8Sb1m0lD8QN2tGz6uPUOde2XNWlWl5RP63mLx
-KRxqHI2nQ6fRS5H8g3GHbqivCP6X5A==
-=tahk
------END PGP SIGNATURE-----
-
---l+nTPn5r6N/Aza5r--
+/P
