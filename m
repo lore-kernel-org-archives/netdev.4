@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758128;
-	b=I8cCCc9SEKmOhmT6jbux/cKOu1xvZWifAoAiH2b2OON5Js93rcjjkMk95TcAlyKvWHpY
-	 u1E8KicYyfEyxv5fZ8ZtA/HlSK+wgwVt5HuCF1mhe8Nufg+QPOgexntolPokOlq1G4Xkt
-	 ykZXLk69sTYyGRoaDUuWXdrlzRB4nowoqXghkceuRrtUqKCNLyRTZJI30PotrocZSdL3O
-	 i9owSg2uiBF3rnf2GZ2YOvxYdSc1D8FquVxn1R+uS+LLnGKHG+SNJyhucR6kF/roz37VJ
-	 Y3BcR+sTG0wB16/+2NxTUu694i5/AO+FNpToEvQISbxm4xXxkEN0G08VqJAPhtHis6w==
+	t=1796758131;
+	b=T/jp6uHcLi7EZ7JdbjwwDkAYYQP3t241jTNa5iTdhJO7EJ4Uaf15qh6zWf4XiByR38+L
+	 Pq1uimc0He2EdFqP4pWYIcmznW6ahFRhwmH3VDODDMo01DAbl25VjZYMRKeKNohvQZq53
+	 uxycqUy/ToBu1qH7BdUzlTDHUczsD+VS9SjfnTWmLaDLRfdlgkxhnt1Ic5ZGRUFo93mqN
+	 H+F03bU+av1P+Kh60LrlL1sMdHJggaz1c23mh3Cn/y05wUR4qPdtfngwwLDPTcI2P6iDg
+	 9nA8iETfsKsMcqeCdn/gRrUHX0S14H4xaNrpi6DXV0FQtw++pNzdeY8l6IothA31ydg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IEOGIrgGE1d4U2SwtWoXvPWROjUj+zm8tqhT5Gggv9o=;
-	b=iEqWRRqKty0xcG/YzffB7qJeC0VK4Oc0tWcvgaAJn5IY3fxRAsfpSVeDwHHVcWYibndK
-	 6aftq2+Z8mysleFps4waO3ScgetdhFkP8+eO/GDVEli0UvtDTpP751jtQ7Hc+W/9/VT7n
-	 D12xsSBqTxhCQvbdomMvLhm9yc5NwkUY401r+MWElA/0P8cHUMHKni+TATefFeLK233Fs
-	 cQM4e/cAIaUARXxdFqhJMIxBUKnMSW/p9Gk9GESnovKB0I2tVb0iEOY/mFScdBtmxL7cS
-	 wp+OdOgFXiKrbJOH7BA3E7RdKLyYrcwotQnclbi1h7kEpQeODvVkzZ86XvPYbhFRdmw==
+	bh=GTQlPgYfxiYHzVIY+uOUBHDslUFvJ8VNFuwW8Y/8Ou8=;
+	b=zu7WmiEfCugOnclw87psx8Bp/+vWpl0x2cnJjL/RevgpWGr0X2g8H+rfjAzw7Nqc1huq
+	 DlmLNjQPh4t72XlmQZ+k19DtkrAab72qOHj8+kD6ASGkKyzvhqb0Gtf88Q9sVfs1HcPrm
+	 EnjUk4PuSQTU411XEnyV4MtWRhOOHD4KKRcZHLMQlfb+og0cjfrToT9IQnqVad6zcV6fl
+	 QSb0VgxvFm+eZ3Degt5tX33AUmJ0SPLTeosHWkGGR9gyja5vaXC7ZUaTv18qtSszEF52P
+	 Xkvh4ofPG4QqryMaYr+1FeZtyYBf5kkT3jvQA7UVqeKrVRwinHmN4K2F6Cbm9DkTB9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dama.to;
 	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D6tsnxqR;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="kWsufrX/";
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0112606A339
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 19:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0112606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B84606A330
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 19:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B84606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D6tsnxqR
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso98654a91.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 11:28:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kWsufrX/
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so126317b3a.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 11:28:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796758127; x=1797362927; darn=vger.kernel.org;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796758130; x=1797362930; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IEOGIrgGE1d4U2SwtWoXvPWROjUj+zm8tqhT5Gggv9o=;
-        b=D6tsnxqRmI/eEx5VkoKJkX+6omULi3uQyfpmH7Cljdx59iH8t/vShFOEArrVcqjwjY
-         22oPGjF4KmFRRWI6u0rxus3oBidE1F/VpMPpQeoi9lwxNqyJD1wXCjZDKZOz1TkH2yPu
-         8V1O7vHpWzWvKoqY1tau548XZ6AyoQ5N6hvUWUr2s9lO0DfkNs3PA+JOjECtjDO6L6Uj
-         wHrcm9whca9paXTo1KnimTbwvpypGeoHn/vMxp32sP6JyCpL5W7B05PT9U3WXtoWP7Gn
-         HjJEYpdFgCGGCnnwmyzY8waWAlj5DSXiJJBGnCe0NSlWmjPWl7sack6crrhsqRYGABP5
-         0Udg==
+        bh=GTQlPgYfxiYHzVIY+uOUBHDslUFvJ8VNFuwW8Y/8Ou8=;
+        b=kWsufrX/q/FJjl6Yj5kekBZrh3AzubhmUw0zn6c31QsZBa63x9dC2CiiaNz9+0vPSf
+         aWvheHlAjV37kyjpKXdXFZgaLTU3burL5jrjFmRInmpxzykgbqxnM6ngjM6zr1bZ1XZa
+         RG+3ORhm2F68oeneNT+xSLE96zPYonf3ftDqVrWUcqto84DKT00am+B5UzF3XASHk1ur
+         G3Bb0lwvIOg3//b2lLEYSuuakjbDgbhDoQ+sk0rYRbwkXyWgrU0w+b3rMPIGzpRkIdVR
+         4xCL4jlKyN2hYDn43V4sBNOSplBCO9nsfHCMHuKSAj3RLT7lN92FAMuem+kIw5VKhCl1
+         brSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758127; x=1797362927;
+        d=1e100.net; s=20260707; t=1796758130; x=1797362930;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IEOGIrgGE1d4U2SwtWoXvPWROjUj+zm8tqhT5Gggv9o=;
-        b=xxcFjEfm0CS2VY0dSJJMb1ivM6b1AYU0IXN7ej65GMDXjaZ03ujdKF9O1RPriemE/W
-         tJD937oY75hI3wxUVBqzjiYYVqXJJpqqae8Cd0coo8J2yb0z5MtHBQISgjFMvu/JO8sU
-         JrXltXXpec7zv0kLdHBxZWBsJvVA9gvD2vhheQwbbEKr2o3EYcC4neQIfyg0Di5edqS+
-         rsuZVm0eOsl2KmMh+anEmPCwu37ohRSyJ+9Q7ytcu7rEVX0pKMXzh54hbOGmRycuVJGc
-         kRPU/J7wFVnimgd3Ea/X9UlXlU38blHq2oCntn44BXtjZW0e3f0RFkL5nmNeK31YLJZr
-         gblA==
-X-Gm-Message-State: AB4q+uG9ga3JOCQB7l4tYqV2mQQpSam4CNz/xLPrXkgep57Dyjvw8E3t
-	VOh8OaQMw5+appVZT17B4sv43jOls7B+SFAE8o8iG1QCSieo50xZglmk7QuENjNLCXKIK5WAnSN
-	ACedh
-X-Gm-Gg: AZFdTZdtQz1LYFo8jbHHtWMtNrXZEMAQ5gT4RWujPtB83tP/yFpfAjtDJ62VC9pV58i
-	rPEGvBNR/3HsKOb9Sr1j2H3HJVSb25y5+jx8aBHvwHHRSBBnSu8JiWeHH2GWqEO2/sJKnPhyFDR
-	5t3BGNewcdVDAjNx/1i1xS2QKnIMYwiP1me7d0zYAfFvKtsQEEmBGYoksni8NH+WiofT+yfUQW3
-	C5xFG6aiwUqimjhBedKtamSaSNu1MetHSrvif+QA3RrGVenZekvuL2JhBIr8iqBGW8S0IS4taX4
-	YHV4Rskbk52pPt/uu8WK7CGeFj0ydZ6Eq5EBggIDHB/RGb+ZD9UykAZOF9W6c7iiiwrd3GPB56g
-	Gkgel1qgJrFycd6VoYCjrjsfA/so19LKtZebtu+0oHjJZ3jKLsenCgUYCm9MgPjTiieWMxyDLx/
-	8el+CuYZKO7kG89X7rTXV+84Hg8LzOp1oOHqkCuXLpD2VT5VPv/6Qh3wtI0JRrEr1Eallwedgt4
-	yl29lx2BNYlcAnqeoY9quKVrqbnYOKFy94QVh83MiqIbJRoLO9htcc8bY5KSbYsP2kuMznH2MQR
-	oz9ClaZH5ExgBZTeuVyk3e+axeTgrIehGxSi2U/NgFo=
-X-Received: by 2002:a17:90b:3c81:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b86f6db0d4mr552490a91.33.1796758127172;
-        Tue, 08 Dec 2026 11:28:47 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:54::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8708d1e90sm436952a91.10.2026.12.08.11.28.46
+        bh=GTQlPgYfxiYHzVIY+uOUBHDslUFvJ8VNFuwW8Y/8Ou8=;
+        b=ZzgC/LjA+0ereFFgfGEGpQDay8jWTWmQV9yWwOQHxFG+L/pjTSGnEozv2E9FPK7LPh
+         Vk7swWL4v/HoeZJpmaSORpPj7bkCp+zRciEsPiEt81UZTSQtflpp0va/30w1QcXJZZlS
+         lR7+ppr3f7D7AZ+smIQNOOOFdyAjILoJEKUKHYtcyzCiqxWbav3uEeQk/RE3dazjB07m
+         1DXb2BOAtpGHN2WDe9PVVk0nJOBhVNZJ8MqtWwJaOSl5s7WzEWGLnRzWZR+1UVagvwzY
+         B/LKj2Lqs4buEuA5uYvUNcWyk1ytrugLNxrB8NnGPwQTlKvxFJczOunbAP+lNxhG12cD
+         S4jQ==
+X-Gm-Message-State: AB4q+uG824E+XcyFBdMm9asuJcugA7ZZuIfvlSD5GZONZtUOIMdk9rRi
+	L0T6csnzIyP2HwMvWJDv+AQjs6VpB2ksEWyyR+oyFe2tgI3WA6Y19f4izVS1mTvM/9YtOSoGf3O
+	rOBMs
+X-Gm-Gg: AZFdTZf506isA94rj1oTE+mYpp4kpGW3mh8o3DkMQYkDmr8bSMh6dX0a5hU9dZ8cn7A
+	zmq95MkxdaeLhEf0xpzQGQYMXkadxqpsi9Ok29vvRR2aARKPP2g/r2hof/+DJlmEVViPuKkp+EZ
+	dQFg6liEpv/tAmt4h8Lz8rJDJ13jUiMztNeGSlQM1k60zlnrIkKgvxe5YLnS1ggRBmyjxC/SnQn
+	Hf5iaDvggxBKC/IJ+JMw1WoSl1movx1vUDRzsIDuFCcUTXJQpVMUKtpfU/YsJPPJmUgtj7mPdiP
+	r1VeuZZRoEhMv3kOYH5uck5jf1BonsfXWyh07tjPaVWwoJx5hquRAcfrqUwpJW7UZLRSNs+f3GR
+	12E8VMEGMd3Ik8YU5zoCARou/KqY9QRfBBFNKH1J+u3qA5x8G5avEabUz4dIWElOZxbYkYkCqVy
+	qvq796IzzIFO/DycSIZDJ6KIVYKbOVmnXPIzoeVnZT6Se3yHpVMATx0EcMAfCMNlyUM92SM9FTY
+	5FRmgYtU0VZGD3zXrndZ4eHuOQhOKA70lfL8iVwlx1mDdfPm9QzvhwOHb3Ti1fDUxckQqglagkO
+	PhBt2uHJ9ElwbtKlZ6eAsP9TzcJRNpdjhBnv6Ml3Ng==
+X-Received: by 2002:a17:90b:3a48:b0:3b3:c930:35c7 with SMTP id 98e67ed59e1d1-3b86f38ca9emr592185a91.27.1796758130235;
+        Tue, 08 Dec 2026 11:28:50 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:7::])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8717883bdsm155567a91.1.2026.12.08.11.28.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:28:46 -0800 (PST)
+        Tue, 08 Dec 2026 11:28:48 -0800 (PST)
 From: Joe Damato <joe@dama.to>
 To: netdev@vger.kernel.org,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -90,9 +90,9 @@ Cc: Breno Leitao <leitao@debian.org>,
 	Matthieu Baerts <matttbe@kernel.org>,
 	Joe Damato <joe@dama.to>,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 1/2] selftests: drv-net: netpoll_basic: report the number of polls
-Date: Tue,  8 Dec 2026 11:28:37 -0800
-Message-ID: <20261208192840.2808568-2-joe@dama.to>
+Subject: [PATCH net-next 2/2] selftests: drv-net: netpoll_basic: check traffic still flows after netpoll
+Date: Tue,  8 Dec 2026 11:28:38 -0800
+Message-ID: <20261208192840.2808568-3-joe@dama.to>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208192840.2808568-1-joe@dama.to>
 References: <20261208192840.2808568-1-joe@dama.to>
@@ -107,27 +107,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Print how many times netpoll_poll_dev() was called, to show how much
-the test exercised the driver's netpoll path.
+netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
+masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
+timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
+so the device stops receiving and its TX queue times out.
+
+After the netconsole messages are sent, delete the netconsole target,
+wait longer than the usual TX watchdog timeout, then check that the
+device still receives traffic and that no TX queue timed out.
 
 Signed-off-by: Joe Damato <joe@dama.to>
 ---
- tools/testing/selftests/drivers/net/netpoll_basic.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../selftests/drivers/net/netpoll_basic.py    | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
 diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-index a4dc68c828cf..331cdf46edca 100755
+index 331cdf46edca..cebd5fba10d3 100755
 --- a/tools/testing/selftests/drivers/net/netpoll_basic.py
 +++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-@@ -290,7 +290,7 @@ def do_netpoll_flush_monitored(cfg: NetDrvEpEnv, ifname: str, target_name: str)
-     do_netpoll_flush(cfg, ifname, target_name)
+@@ -17,6 +17,7 @@
+ """
  
-     if bpftrace_any_hit(join=True):
--        ksft_pr("netpoll_poll_dev() was called. Success")
-+        ksft_pr(f"netpoll_poll_dev() was called {MAPS['hits']} times")
-         return
+ import errno
++import glob
+ import logging
+ import os
+ import random
+@@ -31,6 +32,7 @@ from lib.py import (
+     defer,
+     ethtool,
+     GenerateTraffic,
++    ip,
+     ksft_exit,
+     ksft_pr,
+     ksft_run,
+@@ -62,6 +64,10 @@ MAPS: dict[str, int] = {}
+ BPF_THREAD: Optional[threading.Thread] = None
+ # Time bpftrace will be running in parallel.
+ BPFTRACE_TIMEOUT: int = 10
++# Longer than the 5 s TX watchdog timeout most drivers use
++TX_WATCHDOG_WAIT: int = 6
++# Minimum packets received in 1 s once netpoll is idle
++MIN_RX_PKTS: int = 1000
  
-     raise KsftXfailEx("netpoll_poll_dev() was not called during the test...")
+ 
+ def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
+@@ -330,6 +336,36 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
+         time.sleep(0.4)
+ 
+ 
++def tx_timeout_count(ifname: str) -> int:
++    """Sum the TX timeout counters of all TX queues"""
++    count = 0
++    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
++        with open(path, "r", encoding="utf-8") as file:
++            count += int(file.read())
++    return count
++
++
++def rx_packet_count(ifname: str) -> int:
++    """Read the RX packet counter of the interface"""
++    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
++
++
++def check_traffic_flows(ifname: str, tx_timeouts: int) -> None:
++    """
++    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
++    masked after such a poll stops receiving once netpoll is idle, and its
++    TX queue times out.
++    """
++    time.sleep(TX_WATCHDOG_WAIT)
++    start = rx_packet_count(ifname)
++    time.sleep(1)
++    rx_pkts = rx_packet_count(ifname) - start
++    if rx_pkts < MIN_RX_PKTS:
++        raise KsftFailEx(f"Received {rx_pkts} packets in 1 s after netpoll")
++    if tx_timeout_count(ifname) != tx_timeouts:
++        raise KsftFailEx("TX timeout after netpoll")
++
++
+ def configure_network(ifname: str) -> None:
+     """Configure ring size and queue numbers"""
+ 
+@@ -364,7 +400,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
+ 
+     try:
+         traffic = GenerateTraffic(cfg)
++        tx_timeouts = tx_timeout_count(ifname)
+         do_netpoll_flush_monitored(cfg, ifname, target_name)
++        netcons_delete_target(target_name)
++        check_traffic_flows(ifname, tx_timeouts)
+     finally:
+         if traffic:
+             traffic.stop()
 -- 
 2.53.1-Meta
 
