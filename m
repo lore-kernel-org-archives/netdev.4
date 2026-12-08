@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718352;
-	b=iM8Et37n5GKe7lnHo2FW+ymHTmcCw2PXewr0S4zuEw+cbGPzQie4tBTxlmafO/lp208B
-	 RuYUxEOudYEP/IZrkL3jKugGQK7gBUQVXZDwnbI8bBR9ubhR23FlJ7V85QV4ytc1tI1vN
-	 shG7/odpza2XdWfsmS+Ocx9WH2UBcHifA9yZGtFxMOLe3xBlECK1NHuONfeb3B2oUOVB7
-	 xZ/RGXMqTxvbwbnr6CYG6eaFhPtyPRsqUtKjzzYsqn3m5OlsyRKo8cHve7UN0EdVYI/vJ
-	 KClwX98iEg/TGHp6/qOmHH7F3QljhIvtApUchdWGIsTBivZlZsdGNqKS1C3W9k8MiOg==
+	t=1796718646;
+	b=3H/oaTP12Vny68nT9aen/VekzvZv9keOGyuZXMo/nV5ABron3RbsxPnhfLFmqrUvCzjL
+	 vZxr33aeq2wS6Dl2J9YZ3T948GJW0/V3uAQWZcAF0R0qhP+G4R4d0GZoy2Yw1Y5fsg90r
+	 ypNCYN85RMCuIs+dloZHXnHvCG5avkJc9/8RuC6dpCc4P7T3+/LUHcTOVf6LjAhCjkAR3
+	 2Tm8+cqVf7XpPJ6C5e09j7p9mOqu0XHFMP68S6aYZ68QM95LLRRwSrVpH/6kv202GUwdC
+	 22s4S4JQ2M2ejRlNRwQlaArv26E8btwLF83NwO+ptTZcbuRd8Go5lB3luOOa3/7VOEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718352;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NVi35ZHAsETJ0czmbg1ZJnI2i5CC+lU7IbQ10eqEzFQ=;
-	b=PtYTjMkYwYK4Vud3OsBjzrbywS8CgKjaNGl7/Cgy3E6P/XRgKoiEFB8AG7G+qndBYU5+
-	 zi/N8nT1PHYoUNay0UQjcgmVbjyGu1/kWQzur5q42rzwqJuoPK0nSb0kmjH5Zlz1Aui9Z
-	 TSQQFDvUurqCizciixxgwUJv9238zHTcJqz7AJPZxHwd4MOL2+ZJ0hLgunyu/b/jrSv5a
-	 3JONg0ZTrwRnVjwjHlP1BozHvuA/77p9KITgyLvGNOaNMk4ZYsLd3UblgJzIeCLMq5nlt
-	 8SsCNmTjG3Q89o7lIQSku/LZKIwObASeegnBBJ5xPPvHAHswt7N9Xlgd8Pc859g948A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718646;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=CiCa3P7P0Ym8eCYG9YybwmzWVSrduxAgMO3zIAnBMGM=;
+	b=PGrTLVhY8iohYi07qCfTgloSVdeSaVVlVGXL7l/IbiSa+yAenFenJCKHwUbU65V+0P+c
+	 YaUokS1PaOMT+V3z/Iw4D3kD4xpFfgDWM5yuY04ZouCE0jbM922+Puwz5ibPY+JUdH4T/
+	 qQV3QhRgFzPYTFYk07sq1aqzIS2zFCtO+FrFFgB52yHCvU7F6eiWnOz30LwMbB68Ml1G2
+	 ND1zWsykZwdJYqlG+OVSMUMp3HPmDpoFzChL/oTrDlhBFArN8NmGCnCmHE1/zLYJGXPxy
+	 5oOEsJfuvnSnPKF/Y7JYVV+qKcIa2pK8ZUZ/GP/1zEQ8FOWsZIF5i3NLPRReiWPWiLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xUlvUTlb;
-	arc=none smtp.remote-ip=91.218.175.220
-Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BU5pByvN;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4704E606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 08:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4704E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB388606A336
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 08:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB388606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xUlvUTlb
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nHt9ylNX3K9G8HY7oVm1p3/nMKcffjSA0Nmaql42ik0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796718348; v=1; x=1797323148;
- b=xUlvUTlb8nqtr7M6/vP9/zqXeH5f/TGZcCJmH7siIt8kOioqoNSiOatEMTPWRuxTVgBpK7O4
- 2O++iSyoqOEltdF6l6knOxEp2TByWcERn8LEvOC8Z7GZAo42LlB19RTF3wk4G+4cafgc/kz4+fJ
- hA+BspI8O87I2yhbjo5UDNuk=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 677dce5d31941983;
-	Tue, 08 Dec 2026 08:25:43 +0000
-X-Mizu-Trace-ID: 677dce5d31941983
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5372e198-abae-436f-bef5-913074600c83@linux.dev>
-Date: Tue, 8 Dec 2026 17:25:28 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BU5pByvN
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f05b465cd1so29426465ad.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 00:30:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796718645; x=1797323445; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CiCa3P7P0Ym8eCYG9YybwmzWVSrduxAgMO3zIAnBMGM=;
+        b=BU5pByvNIzNjfE+6Dudg2YSaTGeW53zIkZ06q+IbftMdCVgPMlRR0E4QMDSrhw4LvY
+         uoDjdTOzExarc7MNWllY2drDFXiDTYPLBHpIdZbGniVhUQQ56499dHoIdtT+R4O6e+7j
+         oQKB7RK4MbqlOQ97GWfXw9MjEYL/mPJynhsdqfwgXcpzYWn9I+S/dmqXTTuNNPvxvH9H
+         4UfLPNpUTueWNP9BjgbFu8WquxZXOM49Z9BtXXhEWE5wggKJAPylj5qKLWPgC1Gdnhpd
+         3/cxk3IRHzpNHw8PxDuO/6dG6TiX7uHyb+CEMtBdktU5bfUc+jrRQIlvBEGKhkGKjwkH
+         Ccww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796718645; x=1797323445;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CiCa3P7P0Ym8eCYG9YybwmzWVSrduxAgMO3zIAnBMGM=;
+        b=zLPbXkdtnMoKr+wH5FzQ++hL2Y1ZIL8X7sXKi7T81fiXw/BKbYDA6V9DlUY3aAUCrK
+         6ATmfjkhJInx74A+5OqS4kKU8Y5/e4r1gRuWwXvhuyr1UaLlAFDTQcCCsUtWYngq1HFM
+         O5NL9XZn0AZxL8kTMewSu1E+TclY7p5rf6m52dtknyAKG3rcEvYUuelGt4gs2XLcu1eD
+         axF8t9T+TtiWx9O+Ayob9TnyX/jugJorIVc8OvNAApDc2p+C2AD4wHgEksDKKIJ+nmLH
+         yCkM/lLL+rGt+Wlo0x1suDcVyzk2pciXug94+NEE/AHYpujTwmN9G/7/uNG0gE73pXzq
+         kpCg==
+X-Forwarded-Encrypted: i=1; AL+hErGXVC3cVvKviixrhxCyBrwQlNXTWRlKjUC9iep5gI2KoF7kR9ruqBREFpurgk5P2PvwvntVvmA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uM80XmdbT+tktOQj1NVaLVoZ5TKWevX0rJn8hoMkQvWRA5rQl
+	K3bMKM+PnijskWq24i3GOpy9IiR9GV9i0cOIYNhGvxjworB1XNmgPS2J
+X-Gm-Gg: AZFdTZf6RbUAR3vnWqzglsStExI2LA5hWt8lyhMExNM/RtV6Ii9jb6RHl2SlFON5PmE
+	pZY52m+quZKUM8fOqayJ/dKu1qPPj5Vm0d1GpqWrmipE/Y+DEyp5VId6hBeYe5IBNDZTtd3mctE
+	CAJi3h6JbcE8A6kfdH9Qs+EAl/Ywn2oEl4Em9daUtw7AgtqAf598P3SRoFsx6Owc0fG9m01wc5B
+	RTvK4lwcvVVvQxh7M+rXVHGMEvXAxT/YyvdI6QtMk3O5EWhVOn9e28S07CUcDDV+nvtlXyTKkdi
+	FGycU0oUipiIne4trEQ1UOu+qHnMvpzwA1xGEQbSJBX6GUqoBVi26W6+seUkzfinkORqfiqnO6v
+	hxx8sQ2iZL0FaDuk4gXKpQPGIOkNgV5ywxh+QEORbyzc+EM7+GqufA5H/0qXBPeo9Hps0j4Qme2
+	53FWN5V6saZu7CXrDqAQ9/J/NorDYxXMKPeiLv36UgiErRj0vd0JuwteWZWDvQFsSnOd1ehh2bs
+	lnE9XgRN+1CDRbu1Hfl2uIxy2el7zQVyA/Ra5KkoG0CiLNKJ3Bycxqi63ke9Vp/AGLYEmQAUggE
+	47qigOKIg2ZIl2OpBqJcw3TDJsudrZaIHTEmMaEuiUnjFLhjFXDATGI=
+X-Received: by 2002:a17:903:22ce:b0:2f1:6fcf:fafe with SMTP id d9443c01a7336-2f1ba2588e0mr116151365ad.61.1796718644710;
+        Tue, 08 Dec 2026 00:30:44 -0800 (PST)
+Received: from [127.0.0.1] ([219.152.236.32])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e7a0sm63462145ad.6.2026.12.08.00.30.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 00:30:44 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: ja@ssi.bg
+Cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org
+Subject:
+ Re: [PATCH net] ipvs: adjust non-SYNC hashing after late destination binding
+Date: Tue, 08 Dec 2026 08:28:40 +0000
+Message-ID: <f9d2087e95994e3fb7bfbf4bac31ed90@kernelpatch.local>
+In-Reply-To: <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
+References: <20261201110012.77694-1-alex000young@gmail.com>
+ <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,77 +103,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ipmr: Fix use-after-free when resolving queued
- packets
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, willemb@google.com, dsahern@kernel.org,
- horms@kernel.org, kafai@fb.com, weiwan@google.com, ozgunkultekin@gmail.com,
- stable@vger.kernel.org, netdev@vger.kernel.org
-References: <20261208070600.821420-1-idosch@nvidia.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <20261208070600.821420-1-idosch@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 2026/12/8 at 16:06 Ido Schimmel wrote:
-> UDP early demux attaches the socket's cached dst to the skb without
-> taking a reference. Such a dst is only valid in the current RCU
-> read-side critical section.
-> 
-> When a multicast packet does not match an MFC entry, ip_mr_input()
-> queues it (or a clone of it) on the unresolved queue of the (S, G) until
-> user space installs a matching entry or the unresolved entry expires. If
-> the socket is closed in the meantime, the dst is freed and when the
-> entry is later resolved the queued packets are forwarded with a dangling
-> dst, resulting in a use-after-free [1].
-> 
-> Unlike in ip6mr, the dst cannot simply be dropped before queueing the
-> packet as ip_mr_forward() uses it to identify looped back packets.
-> 
-> Fix by taking a reference on the dst before queueing the packet and drop
-> the packet if this fails. Do it before taking the unresolved queue lock
-> since it is a global lock and we want to avoid doing unnecessary work
-> while holding it. This also avoids creating an unresolved entry and
-> notifying user space about a packet that is going to be dropped.
-> 
-> [1]
-> BUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
-> Write of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328
-> 
-> Call Trace:
-> <TASK>
-> [...]
-> skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
-> __sock_queue_rcv_skb (net/core/sock.c:512)
-> sock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)
-> ipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)
-> ipmr_prepare_xmit (net/ipv4/ipmr.c:1949)
-> ipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)
-> ip_mr_forward (net/ipv4/ipmr.c:2182)
-> ipmr_cache_resolve (net/ipv4/ipmr.c:1063)
-> ipmr_mfc_add (net/ipv4/ipmr.c:1341)
-> ip_mroute_setsockopt (net/ipv4/ipmr.c:1550)
-> [...]
-> 
-> Freed by task 0:
-> [...]
-> kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
-> dst_destroy (net/core/dst.c:122)
-> rcu_do_batch (kernel/rcu/tree.c:2650)
-> rcu_core (kernel/rcu/tree.c:2919)
-> handle_softirqs (kernel/softirq.c:669)
-> [...]
-> 
-> Fixes: d24406c85d12 ("udp: call dst_hold_safe() in udp_sk_rx_set_dst()")
-> Cc: stable@vger.kernel.org
-> Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
-> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-> ---
-Looks good to me.
+Hello Julian,
 
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> Should we instead change the condition as suggested by Sashiko:
+>
+> if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED))
+>
+> because we try to re-bind only on sync message.
+> It is even valid to check just for IP_VS_CONN_F_HASHED.
 
-Thanks!
-Xuanqiang
+I think the HASHED check should guard only the hash-key update, not the entir=
+e SYNC inheritance block.
+
+ip_vs_try_bind_dest() is called from the synchronization path, but it can ope=
+rate on an existing locally-created non-SYNC connection. That connection stil=
+l needs ip_vs_conn_change_fwd_mask() when the forwarding method changes. If w=
+e make the outer condition SYNC|HASHED, the non-SYNC connection would also en=
+ter the synchronization-specific inheritance path and clear flags such as IP_=
+VS_CONN_F_INACTIVE that are not part of this fix.
+
+Checking HASHED after both existing branches gives the helper the locking req=
+uirement it needs without changing how flags are inherited. The patch therefo=
+re moves only the hashed-connection update outside the SYNC-only branch.
+
+Thanks,
+zhuorao
