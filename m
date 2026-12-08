@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734977;
-	b=09KvpH0usdLuOgNk8nlT09RBb8Z7KbZyPKHeSMdkK7bSQAejBfk10hYs8/BBtu2PAITp
-	 73Cc0Vx2UHiX7QqS+coO0YXha6Tl0a/PDYhbRKtWWXVAUFiqv9nv+l++Daou8PneL75Cm
-	 g8ITLUMZZra4oQRjzsv74doUwsrHI/dtpzGd7bjZY6JO/B4ulxjUmPGIBYrzQoZFaFmkF
-	 dNfla5Sw+7pu8vI+egtxSGIUGu5ATAMc0WvLzr/tv63rbPqR22AItxPrDt+bYnaid2gnG
-	 weFAQhybdu+YYAIh7un91iNeIcyMmJnItgbBv4oMbylZfS0dA9T2+iMU+XbQa7eAXvQ==
+	t=1796735276;
+	b=vlLoOinuX1/26+jzNL6HkgozNMePBc5Z3N5aGJa679UUfi/hdHnZA5V18cIV/M9usC87
+	 WIHE+XTMM4bWB5DauKfRxNwXfF27GBVbDWtpQimOLSt2/jAzFSKLBLz4/uFymIxLXP6Mf
+	 WOXntwuo8XmpNBACkO6jOoNfqt3AdbEnld7VWSpYzXddJiIomW6UePs8NihIdgly5Q/JM
+	 jDclXVQED9+ocmZKozYRSDG0jAmq4SE97p6Qg4+9P6RwEMkcZ3hbP7WKMulBXqjxOoguR
+	 edsY3VvnH+4mzHs+9w9VU3XCgqYyVUlK1zuTke38Ff2X06KoT5WUeSWz/0RwsqRzSGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734977;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LhGFCyGFJ/YBR1YOVyzDFzvlNOGLWAUrkxpVGklqkgc=;
-	b=idGEOJdx9OEje2+U8Q6YlogoolaJv0MrfxOcmwPc8CBIZZAwxenFrr87+wVtjjsk84LZ
-	 L1ObKdCAntMdLbOr13OlyhmLAbvKiz1KVX/btf+7YmIT6+uRuOSi8LDX9037NLjhk830p
-	 nSbSm4bbJx8zmMSNrj+2hcacPpEq7K7k8I4wcX6L6LN4K2oLMbTHqa7dG48Y+9we1o1Nw
-	 wmyLG3bQzcZ76U1PiqG7halK4hIRDIoidPKOfVfG6RZdAqWuQlA5vhQ4SmuLVCXwqD9EG
-	 VAcfDxZzcSjNxWjadcg9PDuF4nYV5/p1nj1pPOdkBlfFC2FM8bPx1+6OKdHPGdQwDcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735276;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=tIEYJn1imexM21iUhwuz8WipR1XsOCKCC2buMKywYgFviuUSRl4yv5m7KMLZyRN28MHz
+	 lMQWsu66kwcrRfzG9rLICDEZGOPb1w/4431j1LanTRes+Aa+hUsOFBv0Zq8Drxzh6y8BF
+	 F/0O0zLQr6/hv1I1adNg8ATydJFmkTx5YtnCMfidDYmSwIjLyWKdAzA+b53Cf0XgK2Ia5
+	 cAsojdlerX0R2GmpZDYmEo3Y976XTMFNwWYKbMIQcd7nLKzWq5AvLZqazaOii1c5G8muV
+	 i50KXp0x00TYWJuqX8/k7ei0rOmi7Gnzx3XUyrYtiZD9PTABF7qD0qw/sPdSH45c81A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="QBAuLD/B";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNHE25Ev;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A745606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:02:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A745606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1791606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QBAuLD/B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lh
-	GFCyGFJ/YBR1YOVyzDFzvlNOGLWAUrkxpVGklqkgc=; b=QBAuLD/BT14fvxNUFV
-	cc3Qb6oyTUTmppVkWk8aVJhtZywV/b/K9/pXpoI/+EiWYb/mrB4WM/hGoM/JnueU
-	VpfCoRdeszvsUXyavJ4YXY8QPePjZFqz9vmwv/+eaMAlsimH8HZylmW5GtlTDamD
-	IkQqJwvPP881OIPwu4lo2akh4=
-Received: from colol4bi5.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnb7nK_xdrcjNpKg--.20015S2;
-	Tue, 08 Dec 2026 21:02:03 +0800 (CST)
-From: Binbin Deng <18983559317@163.com>
-To: shshaikh@marvell.com,
-	manishc@marvell.com,
-	GR-Linux-NIC-Dev@marvell.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	Binbin Deng <18983559317@163.com>
-Subject: [PATCH net-next v1] qlcnic: fix use-after-free of learned MAC filters
-Date: Tue,  8 Dec 2026 21:02:00 +0800
-Message-ID: <20261208130201.93748-1-18983559317@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNHE25Ev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05EC1F00936;
+	Tue,  8 Dec 2026 13:07:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796735276;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mNHE25Ev/KFkzHsH4Pe3UCPh9Zr3o89k3dN4EhCEPL75w0gnNM3jUcfPN9vOV1A8r
+	 cHJQwDLI6nyXaF0GzzPVDo3n35YDSancf6gVFMOhUgHAAeufaxydE8ynz/iRnpzVeY
+	 OvltEGjucr77wELhMuKcw8IARaVL4gixT3oLIdQeGxcfLDzBJXI80be6vbo7vmr/i8
+	 Fffs+kV6+sI6VZ57aMhBc0BNY1knx/LJgrz7EqruqevqvVxR2Bt9T4xtg3AQVdqaX5
+	 ggTtFTxH0MJLNF9Z2z0RVmAqEvqRci8au8/HwbcdpqeJGSF/hXPJysDEL7PsemzAbY
+	 jjWkbZ5xIQbjQ==
+From: netdev-bot+sinfo@kernel.org
+To: Binbin Deng <18983559317@163.com>
+Cc: shshaikh@marvell.com, manishc@marvell.com, GR-Linux-NIC-Dev@marvell.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org
+Subject: 
+ Re: [PATCH net-next v1] qlcnic: fix use-after-free of learned MAC filters
+Date: Tue, 08 Dec 2026 13:07:55 +0000
+Message-ID: <179673527532.3307.9271303792540181812@kernel.org>
+In-Reply-To: <20261208130201.93748-1-18983559317@163.com>
+References: <20261208130201.93748-1-18983559317@163.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,98 +63,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDnb7nK_xdrcjNpKg--.20015S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZFyUXrWDJF4xur4kAw1xAFb_yoW5KFWfpa
-	y7Wa4UCr1kJFy0qws7Za18GF15WFWjkrZFgF95G39a9Fn8tr1I9Fy5KFyag3s8Ars5Xa9x
-	Zr42v3Z8Zrn8AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pREoGPUUUUU=
-X-CM-SenderInfo: jprymmytvvmjmrxbiqqrwthudrp/xtbC4AzTt2sX-8wCZgAA3j
 
-qlcnic_prune_lb_filters(), running periodically from the firmware poll
-work, ages out learned filters from fhash.fhead and rx_fhash.fhead.  It
-unlinks a filter under mac_learn_lock (or rx_mac_learn_lock), but
-releases the memory with a plain kfree() OUTSIDE the lock:
+Hi!
 
-      spin_lock_bh(&adapter->mac_learn_lock);
-      adapter->fhash.fnum--;
-      hlist_del(&tmp_fil->fnode);
-      spin_unlock_bh(&adapter->mac_learn_lock);
-      kfree(tmp_fil);
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-The only readers of these hashes are deliberately lockless hot paths:
-qlcnic_send_filter() walks fhash.fhead in the TX path and takes
-mac_learn_lock only for the insertion (it also writes ->ftime of a
-matched filter), and qlcnic_add_lb_filter() walks rx_fhash.fhead in the
-NAPI loopback path before taking rx_mac_learn_lock.  The locks therefore
-do not cover the lookups, so a prune on another CPU can free a filter
-while a lookup is still dereferencing it -- a use-after-free.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Trigger: device up, firmware poll work pruning aged-out filters while
-TX traffic with fresh source addresses (re)populates fhash, or loopback
-packets from VFs arrive on NAPI (rx_fhash).  Requires real 82xx/83xx
-hardware; the fatal window is kfree() racing a concurrent lookup.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Fix it by embedding a struct rcu_head in struct qlcnic_filter and
-releasing pruned filters with kfree_rcu(), so any in-flight lockless
-reader finishes its grace period before the memory is reused.  The
-close-path qlcnic_delete_lb_filters() is converted as well for
-uniformity (its caller already quiesces TX, but this keeps all three
-free sites of struct qlcnic_filter consistent).  No locks are added or
-reordered, so there is no deadlock risk and no hot-path serialization
-change.  qlcnic_delete_rx_list_mac() only unlinks the node and is
-untouched.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Fixes: b5e5492c0d49 ("qlcnic: support mac learning")
-Signed-off-by: Binbin Deng <18983559317@163.com>
----
- drivers/net/ethernet/qlogic/qlcnic/qlcnic.h    | 1 +
- drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c | 6 +++---
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h b/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h
-index 9728d583b891..e8ef171ad229 100644
---- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h
-+++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic.h
-@@ -1069,6 +1069,7 @@ struct qlcnic_ipaddr {
- 
- struct qlcnic_filter {
- 	struct hlist_node fnode;
-+	struct rcu_head rcu;
- 	u8 faddr[ETH_ALEN];
- 	u16 vlan_id;
- 	unsigned long ftime;
-diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c
-index e58176badc1f..bbf97df5079f 100644
---- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c
-+++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_hw.c
-@@ -650,7 +650,7 @@ void qlcnic_prune_lb_filters(struct qlcnic_adapter *adapter)
- 				adapter->fhash.fnum--;
- 				hlist_del(&tmp_fil->fnode);
- 				spin_unlock_bh(&adapter->mac_learn_lock);
--				kfree(tmp_fil);
-+				kfree_rcu(tmp_fil, rcu);
- 			}
- 		}
- 	}
-@@ -665,7 +665,7 @@ void qlcnic_prune_lb_filters(struct qlcnic_adapter *adapter)
- 				adapter->rx_fhash.fnum--;
- 				hlist_del(&tmp_fil->fnode);
- 				spin_unlock_bh(&adapter->rx_mac_learn_lock);
--				kfree(tmp_fil);
-+				kfree_rcu(tmp_fil, rcu);
- 			}
- 		}
- 	}
-@@ -692,7 +692,7 @@ void qlcnic_delete_lb_filters(struct qlcnic_adapter *adapter)
- 			adapter->fhash.fnum--;
- 			hlist_del(&tmp_fil->fnode);
- 			spin_unlock_bh(&adapter->mac_learn_lock);
--			kfree(tmp_fil);
-+			kfree_rcu(tmp_fil, rcu);
- 		}
- 	}
- }
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
