@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698207;
-	b=bCzZ/GdYAZrilFKowpqbZpGI8k+16EJWITz9sj1DHWIKfW+/WwTsqF1aDJfOGSN9aOXC
-	 vCixGrww4zUqxJ0Yttf7YuKHYirSWGHhJj8UurZuJ69fIzz2DhfVOsM2vBVEjGtVmJbMT
-	 pKz88DfBEgHdBCGhJfkDNZBZXr0ZXJHElHMOiCFa79HQ2UDCvvlNY1+C7V3dGFO5pK+CN
-	 AmrW+TX4XlY6dotaMjTZbxXl0DJRL2S9Hj9dfGN8t9TOCzuiHRrE6ZKe38HLav0Z60LpN
-	 guEvfLlpaNVm8AawDHL1eQbZHm+1QDlze2/IOWeyzxYlQjEBd9oHVZHQHNP//mdLDqQ==
+	t=1796698209;
+	b=xtsIgMDnXbFbVtPS1XD9hcpmqXFnVunJGP4foaiL3Qa1d11nDCQ2s6RAdgOJhcY5NZPo
+	 GZYU8sMThlEIOO0XOUrejcRf0uDVSsYOKxyqn10UYl/20uzDRTM4dcHkKiRGbpRRHC1AF
+	 kqv+e+7cd1mFRcimmBL1oOfTX6/KH9hqyBx5/S7xTl/S4VLIPZpFrebBCLMqH9RcqBkET
+	 PXaatcFmd2LTuIzk0P3/USjhTkBCnOfyACX83dMyqMDekvgrk7241jYpd4RJWRqhZgntT
+	 F/9afVsLro3H4WxfNitKX45x5qSX3gxMFx0rY9/uFhtY0SZ6ha09r1b9FDVAb+Iv7Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=/iFh/F/Uw5V8HgE84zD3YnBQNhZCsSytRVfkOSoEpjI=;
-	b=ppYoBmqZYkwx1gN3B/4GLG5s9WYsxDO5xLH7JeOoTYoJc+OT3LnjXHGU0LEySm8cn6Dq
-	 iVhshIw3G/y5EG3O+922keTR21tI/LW5xGrRjRUzXkMY6rd2kYRvOc3dTMYqQVEXKBLs0
-	 m2m6b69DTHbKMZy8A7ft0OWyu+xyND4DRfDr6lyq8DgNVPosOYz/Wq7y1aMAK76Zq4MyP
-	 mFRN3I0FbQ++31g/Yl+XdC6znDYEC1l1hF1P2+5ny/p5Q1RBzv00rkMTvPpbEhFnv1Hp/
-	 PPRnxxQyUBFLcJ3Iy4333HgB9DfFqJfCve5R7ox6Pk3XJooGEec0fi0iQPxAeNGoNVg==
+	bh=Gcly/GbJQM67x2KnVANzNwCsmJwqINjiNGBiZgprByQ=;
+	b=4ssi0y6gRMCW0/jbDFr6e1lBbN3i1LicMLJ6Uut+EiDbz2lu7m4QEJJW+QBxJG9SP8A1
+	 rRu87+hc+NQXMLWNpletYPNHF25MmIE1PgYxJ+faLZyIR7CtGVOPaYgOu1WYc6DVes18u
+	 XgWrbhPXq0W3TpD3HiEuovqBFDT0IYzHjAcLzs4KVKRLq82ZkG9UbRujNsmoxxmJEevE0
+	 Z7g7oRgUnaOYbyr99OZjkr8GgHTlptGv904HJQQL+dw+gcwDxDvCTAPtJHe6cEvPAQl7d
+	 MUI755ktZXSKTLaCgSxnKd0cqMCPvbQX889X5eR2rdyEAOvOf8i4flrd0VzNL6GwHrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjSU0SpW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUe7f6HB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7747B606A692;
-	Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F7A606A686
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjSU0SpW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253791F00A13;
-	Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUe7f6HB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29ED1F00A13;
+	Tue,  8 Dec 2026 02:50:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796698207;
-	bh=/iFh/F/Uw5V8HgE84zD3YnBQNhZCsSytRVfkOSoEpjI=;
+	s=k20260515; t=1796698208;
+	bh=Gcly/GbJQM67x2KnVANzNwCsmJwqINjiNGBiZgprByQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UjSU0SpWuYTFitQ2NGkByvCCq7xE89THkYxLP5MoCH1bxOTn9xT/WpGkGSnBe0j7l
-	 SBEDmuX0ncZb9V41JfqsE8LpR9e43RuZ2zEkeBpXd9Wama7J43tGQfaWJJPbZRtSaw
-	 J/2peBTFgxvZ/4r4y0ZLuWbn4Er6OiqUHbXhvmKN6lm5bTXto60+E52PwV9E8Qvo8I
-	 Uf6H13c9hXpziXQCi58KVhZpuyVo1nFiTwHJ2CLCxwClFjp5UtuqiNWn7pTTJxBsdq
-	 NEHWWGBFzdGOAdaY7GP7hW4lx2fH43mlKjpqAvibuSwBl/aHcDDl73fj7vSbp2KsW1
-	 LJkoZV32CJ9+g==
+	b=DUe7f6HBJTBV9LJp2SWzVHJBDg8WvvaxnF94AOzYaj4B5htbSSPz/faEGTgjcNCFk
+	 ybtD0DCvdE0QanrdCn3I+wBISlJ1i6o9aGlDdF/Eg55APcwieghMJC11SIErCLvTai
+	 WtR63baIcFUo61IWCIQjjP1hS8heXlaCz/BboJZCFGG3XyFMpDszbSEJNeM/lPEEfq
+	 bv5R0bDU/T4an295N4pOF0W4UA3uvy9coGL4wWJqnOiwWpkmiwqk3OrP2htdMW5SM9
+	 XqiE5B4fBmZ4jpDw18Dolj5pcbzfvL86haA5G8AicvwL3VsLkhqKdszZ9NxKdrDbGC
+	 S6T/MqPRsMt9Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA403924A6A;
-	Tue,  8 Dec 2026 02:50:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A4B3924A6A;
+	Tue,  8 Dec 2026 02:50:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] af_packet: prepare the virtio header before reserving
- an
- RX frame
+Subject: Re: [PATCH v1 net] tcp: Correct wscale mismatch in
+ tcp_acceptable_seq().
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669820565.427128.4301779480472625848.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 02:50:05 +0000
-References: <20261201080829.51019-1-jingxuanxie@deeproute.ai>
-In-Reply-To: <20261201080829.51019-1-jingxuanxie@deeproute.ai>
-To: Jingxuan Xie <jingxuanxie@deeproute.ai>
-Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- shaoyanghan@deeproute.ai, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-kernel@vger.kernel.org
+ <179669820714.427128.675857218031432940.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 02:50:07 +0000
+References: <20261203031139.1898493-1-kuniyu@google.com>
+In-Reply-To: <20261203031139.1898493-1-kuniyu@google.com>
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ Cheng.Cui@netapp.com, kuni1840@gmail.com, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  1 Dec 2026 08:08:29 +0000 you wrote:
-> tpacket_rcv() calls virtio_net_hdr_from_skb() after reserving a ring
-> frame with packet_current_rx_frame(). On TPACKET_V3,
-> __packet_lookup_frame_in_block() -> prb_fill_curr_block() has already
-> incremented BLOCK_NUM_PKTS(pbd), advanced BLOCK_LEN(pbd) and
-> pkc->nxt_offset, updated pkc->prev, written ppd->tp_next_offset, and
-> executed prb_run_all_ft_ops() (setting tp_status, VLAN fields, and
-> tp_rxhash). If virtio_net_hdr_from_skb() then fails (for example, on an
-> unsupported GSO type such as SKB_GSO_UDP), tpacket_rcv() only calls
-> prb_clear_blk_fill_status() to release blk_fill_in_prog_lock and jumps
-> to drop_n_account.
+On Thu,  3 Dec 2026 12:11:15 +0900 you wrote:
+> tcp_acceptable_seq() returns SEQ for ACK or RST.
+> 
+> Before the cited commit, when tcp_wnd_end() is smaller than
+> tp->snd_nxt, it thinks the window size is shrunk and returned
+> tcp_wnd_end() instead of tp->snd_nxt.
+> 
+> However, with Window Scaling, the peer's buffer size could look
+> smaller than actual, e.g. with wscale=7, 1000 bytes is advertised
+> as 896 bytes ((1000 >> 7) << 7).
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] af_packet: prepare the virtio header before reserving an RX frame
-    https://git.kernel.org/netdev/net/c/2a9607fbde2d
+  - [v1,net] tcp: Correct wscale mismatch in tcp_acceptable_seq().
+    https://git.kernel.org/netdev/net/c/16b0459c5be9
 
 You are awesome, thank you!
 -- 
