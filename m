@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709873;
-	b=S1r7E8RHeHif5WFE7cjHJ72tgwr0F3EyrTtvNuN45QTJ1J6k0qsy18Zy4bLJ6Fs4ghkK
-	 myTHqr4Z9lTQhZ3a537a/URn2r+aS9dJVZf36r/V9j7nBRK0WTVVUeZI8qpYmsOb7+C08
-	 Mtw0ZwZyzu5oT3M4FWcjzwZYDYAsvams0m0lq8lcVH+4z/1wO3ouVqGyTEX1LaUdv80Yq
-	 H+Pxjk9Ydx8V+YPnsW/6yoPg74+sf90/Iw1MKSE0uzMtV3tRYNt1v7qmB0hp6VpI4Psi4
-	 O9iMxavqcLzYw5xTi+FQ0Htcvz0FvMcyu01F8MFZPnoxmEkbcktie30glPxOj/HNIow==
+	t=1796710379;
+	b=hz+c0nYs6M5RoitLLNEr76iGz/fBOxwDPQkrcqLSys2DhMvh/3C1TH+ItY0QIx9yilgy
+	 DgH3VfuXh8/a72nqGP+U7HB2H+V3qVirB49N0wFuSM4kjBgTDrVMaLS3EcBpq7a24/qeR
+	 CwM1B9XXvHVhd8d3Jwd5pEACiAHSV8qCwzno7pTIKDQilVB1C2Mz4B4wQaNQUWR/wttHL
+	 XQEY9XU87FdfZ7SyxI0tnhYH7+lQGcKMPeMaK9dm+pFveOiZ5EIrS3ZSNGFd60mT9jQyd
+	 XLnpzeltU5PNeQpltb/O+ae0WkEq6OpH2BPHUSIfUxlalAGBuPWyVJfl2CfRsldnkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709873;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xaYap49uVgCe4O2RVUJV8x9r2Cx4gNcMwFZlnSNrgDE=;
-	b=F/sOllCzYSDAkEUQQi50Pbb67Bcy9uR8aeKOmoOlZfYbB6A3iXM5sQkkf/1ItALjvpRG
-	 hq75ePFmE/isXZvKv/1vDF3nnXvAdZjNY1TZBQykJ52CqkU3uHiHO1Rk+5xwCp7cCJyVO
-	 2CiUVzkWdEgTeTpA93gxjrjMZf6yT4peb3gyQMA0FXrlJA0Ia+P7Z4GyrJhAt9cX++GXn
-	 eHCIzxj8QP2GmsLyk46rP2d6vJJxAjwErQKGtx39g3y7+Zqftptxfegf7B0+CTzt4NW1i
-	 bIzapNt5Akcr3fhY7iZLW2ebgbY54XGxBMSMlcUrPVFGUJa9KnSDwORjVrRkot/iyiQ==
+	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
+	b=26n45sWjF17fmAGd5OqlZgC7HCYcrUlvUP1VFb4qJzL5Yq4Z1eM7jXgyjss3mTOHNMBe
+	 bQudfavWqqWcw+byc1JQejOAELchWwxz6Gcd/3ruDj2zoYkaSisCFDRzg34/pGnON1O9M
+	 TboyQGtxBjxqYyXXFfkQtAmXKzYHbkugMaa/JonPncxlboLYlvD/zwvLHzsYxv/AK2+hA
+	 Jm92GlWMQ7GZomu4S402kKB50M7YnZyfqrA0/aUEKHC72CK1Fy07wuLdw/ykajB+WPBqh
+	 Sq7FtnfOwyf4/RfdZIayoO/DLqjfEHXYzLVOLLOgt10zsh8ma4TUBjoZMUHmEOxzB/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gDnLlwUa;
-	arc=none smtp.remote-ip=95.215.58.144
-Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2092A606A32F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2092A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AA0606A32D;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gDnLlwUa
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Z6TXy22gr0k2YkOPT6vMxmMCBSLpDsS4zo6jIgRK050=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796709868; v=1; x=1797314668;
- b=gDnLlwUaB5OPpTDMx/EqSR7+mwBV2wfoVdpf1DgXsW1Adn9f6Nj7ZeC3pRmvR3sn07IPKpqk
- 84ATOlk4niAHgNFho5QeMM5va86AgRDp3MQBbiyQwiKMXwAnJ6ggk+jJUYMRn2moUf50vwFKo38
- SeI1sK+wWZGbik29rba6ZkqQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c696bf0db9295a44;
-	Tue, 08 Dec 2026 06:04:27 +0000
-X-Mizu-Trace-ID: c696bf0db9295a44
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 14:04:07 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>
-Cc: "David S. Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EFD81F0092B;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796710378;
+	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bGuNbgSaD+rV96a1Ty1rtUf3T2bPrX7/lNq6HYBM29H0vT+hLZsvio/NfIIM/mBm2
+	 /I+0iQ5LGOdep6LcyRQVc04D/SB16u4UInY7QDJA2kF438D1OvCjh3NQBMAFK4Jah7
+	 DzCNGMwJQCkt2Qe3M8XSZMOyH06D8zoe4xKhcGDc=
+Date: Tue, 8 Dec 2026 15:12:53 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Daan De Meyer <daan@amutable.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	Hui Peng <benquike@gmail.com>, Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH net v2 1/2] ipv6: rpl: fix skb->csum updates in
- ipv6_rpl_srh_rcv()
-Message-ID: <axed15MeSMoxLXtJ@fedora>
-References: <20261206184514.38-1-andrea.mayer@uniroma2.it>
- <20261206184514.38-2-andrea.mayer@uniroma2.it>
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Message-ID: <2026120809-stubble-disloyal-f8c7@gregkh>
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,157 +69,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206184514.38-2-andrea.mayer@uniroma2.it>
+In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 
-Hi Andrea,
-On Sun, Dec 06, 2026 at 07:45:12PM +0100, Andrea Mayer wrote:
-> With CHECKSUM_COMPLETE, ipv6_rpl_srh_rcv() does not update skb->csum
-> correctly. It decrements Segments Left and writes the next segment into
-> the IPv6 destination address before skb_postpull_rcsum(), which then
-> removes the modified bytes instead of the received ones. The same
-> happens on the loopback path, where skb->csum is not updated for the
-> Hop Limit decrement.
-> If the packet is then delivered on the same node and skb->csum was
-> computed in software, for instance by conntrack, UDP can drop the packet
-> as a checksum error. With skb->csum computed by the device, TCP can
-> instead log a "hw csum failure", as if the device had computed a wrong
-> skb->csum.
+On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> Hi,
 > 
-> Fix this by updating the decompressed copy of the SRH instead, and by
-> writing the new destination address into the packet after
-> skb_postpull_rcsum(), which now covers all the bytes between the network
-> header and skb->data. On the loopback path, update skb->csum for the Hop
-> Limit decrement with csum_replace().
-> Since the SRH is updated in the copy, Segments Left and the destination
-> address are written into the packet after the pskb_expand_head() later
-> in the function, as the following commit needs. For the same reason,
+> ttys have no way of being told that a single read or write shouldn't
+> block. IOCB_NOWAIT is never looked at, and the files don't set
+> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> io-wq or issues it inline once poll says the tty is ready, where it can
+> then sleep in io_uring_enter().
+> 
+> Patches 1-2 are prep. The line discipline read and write ops get the
+> kiocb rather than the file, and the read op becomes an iov_iter based
+> one, which gets rid of the 64 byte bounce loop and the cookie
+> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> failing a nowait write with -EINTR because io_uring task work is
+> pending, and patch 6 adds a selftest for the io_uring case.
+> 
+> One behavior change to note from patch 2: with VMIN above 64, a
+> non-canonical read no longer returns after the first 64 bytes.
 
-I can see the SRH is updated in the copy. But didn't get why the Segments
-Left and the destination address are written into the packet after
-the pskb_expand_head().
+So the goal here is to use io_uring for tty connections?  While that is
+cool, who actually needs this?  Are people doing lots of tty connections
+that they care about the overhead of a normal read/write?
 
-Thanks
-Hangbin
+Ok, as I write this, I guess cell modems would care as that's how cpus
+are tied to them for network data, but even then, the overall speeds
+seem quite low to require io_uring.
 
-> when a loop is detected, the ICMP Parameter Problem now carries the
-> packet without the Segments Left decrement for the segment being
-> processed, as the other Parameter Problems of the routing headers do.
-> 
-> Found by manual code inspection, and reproduced in a VM without kernel
-> changes or error injection. Kuniyuki Iwashima also pointed out that
-> skb_postpull_rcsum() is applied to the modified header. With skb->csum
-> computed by an nftables ct rule, UDP can drop the datagrams sent through
-> RPL segments of the same node. With this patch, the datagrams sent by
-> the reproducer are delivered.
-> 
-> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-> Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
-> Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-> ---
->  net/ipv6/exthdrs.c | 34 ++++++++++++++++++++++------------
->  1 file changed, 22 insertions(+), 12 deletions(-)
-> 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index ccc549de3c8a..2df32872bced 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -485,6 +485,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	struct net *net = dev_net(skb->dev);
->  	struct ipv6hdr *oldhdr;
->  	unsigned int chdr_len;
-> +	struct in6_addr addr;
->  	unsigned char *buf;
->  	int accept_rpl_seg;
->  	int i, err;
-> @@ -548,9 +549,6 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  		return -1;
->  	}
->  
-> -	hdr->segments_left--;
-> -	i = n - hdr->segments_left;
-> -
->  	buf = kcalloc(struct_size(hdr, segments.addr, n + 2), 2, GFP_ATOMIC);
->  	if (unlikely(!buf)) {
->  		kfree_skb(skb);
-> @@ -559,6 +557,8 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  
->  	ohdr = (struct ipv6_rpl_sr_hdr *)buf;
->  	ipv6_rpl_srh_decompress(ohdr, hdr, &ipv6_hdr(skb)->daddr, n);
-> +	ohdr->segments_left--;
-> +	i = n - ohdr->segments_left;
->  	chdr = (struct ipv6_rpl_sr_hdr *)(buf + ((ohdr->hdrlen + 1) << 3));
->  
->  	if (ipv6_addr_is_multicast(&ohdr->rpl_segaddr[i])) {
-> @@ -575,17 +575,16 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  		return -1;
->  	}
->  
-> -	swap(ipv6_hdr(skb)->daddr, ohdr->rpl_segaddr[i]);
-> +	addr = ohdr->rpl_segaddr[i];
-> +	ohdr->rpl_segaddr[i] = ipv6_hdr(skb)->daddr;
->  
-> -	ipv6_rpl_srh_compress(chdr, ohdr, &ipv6_hdr(skb)->daddr, n);
-> -
-> -	oldhdr = ipv6_hdr(skb);
-> +	ipv6_rpl_srh_compress(chdr, ohdr, &addr, n);
->  
->  	skb_pull(skb, ((hdr->hdrlen + 1) << 3));
-> -	skb_postpull_rcsum(skb, oldhdr,
-> -			   sizeof(struct ipv6hdr) + ((hdr->hdrlen + 1) << 3));
-> +	skb_postpull_rcsum(skb, skb_network_header(skb),
-> +			   -skb_network_offset(skb));
->  	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
-> -	if (unlikely(!hdr->segments_left ||
-> +	if (unlikely(!ohdr->segments_left ||
->  		     skb_headroom(skb) < chdr_len + skb->mac_len)) {
->  		if (pskb_expand_head(skb, chdr_len + skb->mac_len, 0,
->  				     GFP_ATOMIC)) {
-> @@ -594,9 +593,10 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  			kfree(buf);
->  			return -1;
->  		}
-> -
-> -		oldhdr = ipv6_hdr(skb);
->  	}
-> +
-> +	oldhdr = ipv6_hdr(skb);
-> +
->  	skb_push(skb, chdr_len);
->  	skb_reset_network_header(skb);
->  	skb_mac_header_rebuild(skb);
-> @@ -605,6 +605,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
->  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
->  
-> +	ipv6_hdr(skb)->daddr = addr;
->  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
->  	skb_postpush_rcsum(skb, ipv6_hdr(skb),
->  			   sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3));
-> @@ -619,6 +620,10 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	}
->  
->  	if (skb_dst_dev(skb)->flags & IFF_LOOPBACK) {
-> +		/* payload_len, nexthdr and hop_limit */
-> +		__be32 *hlim_word = (__be32 *)ipv6_hdr(skb) + 1;
-> +		__be32 old;
-> +
->  		if (ipv6_hdr(skb)->hop_limit <= 1) {
->  			__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
->  			icmpv6_send(skb, ICMPV6_TIME_EXCEED,
-> @@ -626,8 +631,13 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  			kfree_skb_reason(skb, SKB_DROP_REASON_IP_TTL_EXCEEDED);
->  			return -1;
->  		}
-> +		old = *hlim_word;
->  		ipv6_hdr(skb)->hop_limit--;
->  
-> +		if (skb->ip_summed == CHECKSUM_COMPLETE)
-> +			csum_replace(&skb->csum, (__force __wsum)old,
-> +				     (__force __wsum)*hlim_word);
-> +
->  		skb_pull(skb, sizeof(struct ipv6hdr));
->  		goto looped_back;
->  	}
-> -- 
-> 2.43.0
-> 
+Anyway, sashiko turned up a few issues, if you want to address them?
+
+thanks,
+
+greg k-h
