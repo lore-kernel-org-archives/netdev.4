@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701248;
-	b=jBnRXBw3uFQCHa1t1ZVx0gUSx91phwd74J8qTp+Exe76cL0xZGx/Mzwo9jCtZN/5ZvHO
-	 69/Ju5fB7hzxA5dFyhXGX49TvvnKTovXOY5bucXtBA7b7lcPhUZO3rCY9H5x0r7QU+Ixd
-	 IvFS1RT0il3qHpqJaqvQV0pZLvAxFphG4L12TNHMmVoXYHfuopMBufkYsLsbLPfH+NsF5
-	 b8f9tTxrEWww787/HAnDnW0m4uUY1lXHEWJzO42K2NYcjDV+wqnIjoEhCJakwbus+i3g5
-	 uHc4GCGQMh8EG9uUwCA0dgE6nrXhQ0FEXsMCAx98eXfk0aXAq/oIubu+JfAc3gvkbJQ==
+	t=1796701992;
+	b=O+Bdl1hC0/2/dIKkPzbq8Cpwfao1v1gzTnX6EDp+08viydA+hRcliSDqLCslRZLK5CFE
+	 Y3bjGI+FcG1dQRR6ZYm1/QTAwYoMCauRw1/rw9Pd49ajXgMU6eAnBzLgY1Kzvc79IikSZ
+	 Sj4HUW2EM0golSZZR0OAtT7gCghvvWnUBiTsLJJlT3HsVEEPkjoZOHtnLreLT5xMnjsxy
+	 B0s3ByF6xW2Q+SNgNENrh9I6Rt4SXeMwqTrIbRGqYtlFPwOZ21YoLZFBmZhh0X4OIwoNV
+	 eHXYscLADS2jpXhGn1tJ29kF5U9dBmz56YbKmfdnFwlqxbNYNgfYSOKNWr6wOczL9+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wY7S9+MhH9XVij9gjowgXWarjAoXw/hACnnTyp/o0+M=;
-	b=uUwUVnsJI/gP/Fb6a6Oww7tRXCxz1J50LVOcjtwkHxmJqvPJJKc8TVBZobOzvTXcyFWq
-	 J/SSgdjs+SxqS4eqr4locghhN2rUKFp9R2PtSufUmdSgkA7Kg5J+Cz/YB0286mZ6HJeW+
-	 cvpgql5VyaAqJx4yFVZ6+I5J/cR+Vfc3nk9mvab5GBHOlzHwXomA4zaKAurCM5pAZrz5n
-	 Za/G/jHxvDDq1xvLC+4xw/xbvwt7HFtQFi4jELT1NvQvyTL618Z5EBwjLYl+hiYd7psgB
-	 gnDGOAe4YsHy8mOVtRLnPeXxCPC21lSuYzoDwKV02xO45SnStv4x++cRRCjwMxZ10jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701992;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OgrG3vyjIkGXE4cIswVPUdwurKwgNvzYcEzyIvr5hfY=;
+	b=x/ebGNHgyDZONOOQt46f6qc7bBWzEKncXdgD/uw2/R5NRTlhwExVNm0+4nqmQbK2z2Zc
+	 aqOq85Wo3V+CUrdbFPUVp9CimrP5sPMtIL+ZAKUg8j70PDDVWuLSv6GoR0szZ9GOR93wt
+	 YpohJ1AsjKIOmcN6uZLXQD/dThB145++tEST9etOxXZGXhI4dvOyfWtAh7umgzh9gnIGj
+	 JNDBzF4hj4vN67Ic2D/+jmNrwq8Dnd+Bhfbs+fhHDDb+JqUPcLnZ44HH4mUdkYsC7bUIL
+	 7dfcp4y42sKszzGeQOByWqFOvrVbJSuRBGGpxffuvuZPDIJsCRYuUxFHc/acqUuibbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plRCHjoC;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MDsXYPaL;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610E1606A33A
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 03:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 610E1606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9502606A32D;
+	Tue,  8 Dec 2026 03:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9502606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plRCHjoC
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso5167042a12.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 19:40:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701247; x=1797306047; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wY7S9+MhH9XVij9gjowgXWarjAoXw/hACnnTyp/o0+M=;
-        b=plRCHjoCcV+mr2UvDNYVwdsyIRrzxRQ67PDeL6JovQiL98N1tp9tAAQj2yOo3BTuUY
-         PN5YFSgSOTs9EtZkuCB+x2EJITtG/EaTaFsdNlPD4YxKGyi2oLr+40FsEZvSepE9YQx/
-         pBcHm3PNnr6cUonM1qaoeLPPp8RCZ1DWzWd9IQ5c/pGLE4OzOwLHCbtzcWvndPBy/HtO
-         COAFFEEtZpFIiIijiLQABMaJYs1xaog+2+A8ZJkBdqWFkVDJ/0ID2flAAcrtRTF1pRSO
-         uprIye2m0XH1BlqU01PHWtIEhcI3WBY1JahBk1kbetgmghPMtQNLSI5m94w83f9Ecx+V
-         95Vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701247; x=1797306047;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wY7S9+MhH9XVij9gjowgXWarjAoXw/hACnnTyp/o0+M=;
-        b=pGFKHDbx7FTbTMzIztPCgU5KprjFsAzJXT3j9QCi6r7dNZ/DBk01thGQcGYSEExu+W
-         nHfotF1mvxGcsNUDpx2QPSi2CZkay4u2BMVCRsb4yZJ9aAW55ohYER1yvWkQMuC2n622
-         seGokjFV9KWBHSXryRTu9hckuW7Ih3c6eQTyy6k5QgjCrJ2093mXNTkUZa+0gVivs3fK
-         6ipL5w+SHc8Y/U2l6ZXJPcak87X8L94Whr9kO2JedxFZss1MBHMzP3jjjokquBn6CjCY
-         Ky+sXNB669RYScnHww1/qmkcyXIBThWJ15H9EMitoC57u+u+E/PHpcBOR73oTX+K+U6D
-         oPFA==
-X-Gm-Message-State: AB4q+uF/rSLQfUcLUxTpDPiuE5fJkwVi9xcuPpPLqz7WgQPJ53Lt+TCK
-	/+SFVRGuMZuzg8J9MEawxYDZ1aKRpEdhMKPxnx4MxUkcCanOkUQY3X4E
-X-Gm-Gg: AZFdTZfEeQX6ryR7E3taPs+YR87gNV50dGgVtV+z14U/KKW2alkzU6TGXbcA6uVGCts
-	95sQEePHd8v2+6jgK+akHmbjQ9RlRISApWOPIU2RfmYjs5JPhtTHzRrcKKAir9kt9KiDPNgzoXq
-	dDeXEWPp8lFuvR873RX0hgVkv3dpsE9z9sMHrGqRXDpkBjL8+qrcY48NZEAbViByawGjYIfWEDV
-	fdjBhJwOl1PEYQAyowTX0WuF4SYlQ86kY0Bftj9vBrw6uFJpAcnTKc8dPFUYgknVvV1tlGDctqk
-	E0fMocW+ElWAer/9lYqSbAJQ3kGZsQsD4Vbq0eLWWsFiXJeUa3o4cGE0NDmP/D3YzfiSnIJTjX3
-	ffmu1U06f0KzCWjnHo4jHyZylKLkdvGNtFiRE+gX50+P4uLhBECGzhajEHOb3xOxJggmVSCugSD
-	B2irCGEFyE4vqRC1puHjgoi+YYA8NZGDdj72WSX6cwgYPiTvjGyNkbZECWV3GYV96Rdanx/UV+K
-	dnaCdr68c/XcUXkTHm/oxE0e/iW6uX8M36kRbKvUHLTrk85X8pgV4k/a46esyM4Acul6+o9vVtP
-	OkMqcVavBQyyw5aA01hkHvrD0phTAyX2qYT9W6n974bgH8I/T9Z1qbtZBWxMwttFZLsSjC9fa2c
-	=
-X-Received: by 2002:a05:6402:5410:b0:6bc:a8dc:54d9 with SMTP id 4fb4d7f45d1cf-6bcc192c276mr6957053a12.22.1796701246664;
-        Mon, 07 Dec 2026 19:40:46 -0800 (PST)
-Received: from dau-home-pc.. ([95.139.238.191])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bd749898e2sm45452a12.8.2026.12.07.19.40.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:40:44 -0800 (PST)
-From: Anton Danilov <littlesmilingcloud@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	davem@davemloft.net,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	willemb@google.com,
-	idosch@nvidia.com,
-	fw@strlen.de,
-	u9012063@gmail.com,
-	mvohra@vmware.com,
-	matthias.may@westermo.com,
-	mazin@getstate.dev,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v8 4/5] ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
-Date: Tue,  8 Dec 2026 06:40:09 +0300
-Message-ID: <20261208034018.216108-4-littlesmilingcloud@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179630154270.3146.6100860750270294903@kernel.org>
-References: <20261202123613.1708463-5-littlesmilingcloud@gmail.com> <179630154270.3146.6100860750270294903@kernel.org>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MDsXYPaL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796701988; x=1796961188;
+	bh=OgrG3vyjIkGXE4cIswVPUdwurKwgNvzYcEzyIvr5hfY=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=MDsXYPaLdjWXZo44ltIeQml7UhgHK1SDdVPUs2BrPtMG5u9VXRvDJEAyzmHqXSwug
+	 4HAdCpeocoba2jzFhSbAEYzJh7Z4+vmGpI5DOg4lgrcGgcDQ/MMlvfODNNhG23aDkK
+	 8Rwu2UORjHASTWjFjXmGc4JfEtDnE1QkcEfHK1IARMb2LxALa4C0ViN1MxMOI9EEUN
+	 1PzSm0QYeSaxVolGg9jj1VDS9ZyixT2CEHJvnVwvmLaPpNl+7orVfKkUEeoxGboomv
+	 DqHJtq93C95EiK3JcvRStxlXYUbVAnyosu/JaowFGTnEj6EevCWyQjTe9n6Ac87ogu
+	 e1uxcRgY5/1Rw==
+Date: Tue, 08 Dec 2026 03:53:03 +0000
+To: bpf@vger.kernel.org
+From: Paul Moses <p@1g4.org>
+Cc: netdev@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org, ncardwell@google.com, Paul Moses <p@1g4.org>
+Subject: [PATCH bpf 0/3] bpf: fix TCP header option checks
+Message-ID: <20261208035253.665405-1-p@1g4.org>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: e20522bb8cea7695f0b61e52ba9295fd71dc5499
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,25 +61,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-I confirmed the PMTU issue on the v8 base (3a3cf3118f1f) and
-repeated the delivery-boundary check on updated net-next d61ae230f2f0
-with and without the full v9 series. With native ip6erspan v1,
-underlay MTU 1400 and encaplimit none, the limits were identical for
-inner IPv4 (DF set) and IPv6 on both fresh kernels. These are full
-inner IP packet sizes in bytes.
+Patches 1 and 2 make bpf_store_hdr_opt() write the bytes it checked
+and reject option lengths below two. Patch 3 stops the struct_ops
+writer from walking past the end of the TCP header.
 
-                       Largest delivered   First dropped
-  Untagged                          1330            1331
-  One 802.1Q tag                    1326            1327
+stable: CAP_BPF/CAP_NET_ADMIN
+7.4: CAP_BPF/CAP_PERFMON
 
-The advertised MTU remained 1338 on the fresh base and v9. The earlier
-v8 test also showed a difference in feedback for tagged IPv4: the
-base sent no ICMPv4 Frag Needed, while v8 sent one advertising 1338.
-Retrying at exactly 1338 bytes produced another Frag Needed with the
-same MTU. The v9 cover and patch 4 message disclose this remaining
-PMTU issue; the series does not claim to fix that advertised value.
+Unable to handle kernel paging request at virtual address 0000000012345008
+Mem abort info:
+  ESR =3D 0x0000000096000006
+  EC =3D 0x25: DABT (current EL), IL =3D 32 bits
+  SET =3D 0, FnV =3D 0
+  EA =3D 0, S1PTW =3D 0
+  FSC =3D 0x06: level 2 translation fault
+Data abort info:
+  ISV =3D 0, ISS =3D 0x00000006, ISS2 =3D 0x00000000
+  CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
+  GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
+user pgtable: 4k pages, 48-bit VAs, pgdp=3D00000000424b9000
+[0000000012345008] pgd=3D08000000434f3403, p4d=3D08000000434f3403, pud=3D08=
+00000043503403, pmd=3D0000000000000000
+Internal error: Oops: 0000000096000006 [#1]  SMP
+Modules linked in:
+CPU: 0 UID: 0 PID: 51 Comm: bpf_marker Not tainted 7.4.0-rc5+ #14 PREEMPT=
+=20
+Hardware name: linux,dummy-virt (DT)
+pstate: 80400005 (Nzcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
+pc : skb_segment+0x8e8/0xd80
+lr : skb_segment+0x694/0xd80
+sp : ffff800081a23490
+x29: ffff800081a23520 x28: 0000000000000046 x27: 0000000000000046
+x26: 0000000000000046 x25: ffff000002420600 x24: 0000052000004c69
+x23: 0000000012345000 x22: 000000000001000d x21: 0000000000000000
+x20: ffff000003340730 x19: ffff000003340cb0 x18: 0000000000023304
+x17: 716d4f3369ce0a08 x16: 010100001eacec7f x15: 18902d11e80c82c2
+x14: 31e67f8cccdc0100 x13: 0000000000000001 x12: 0000000000000140
+x11: 0000000000000180 x10: ffff000003340b00 x9 : 0000000000000000
+x8 : ffff000003340c80 x7 : 0045000800000000 x6 : 0000000000000000
+x5 : ffff000003340c40 x4 : ffff0000033406c0 x3 : ffff800081a23348
+x2 : 0000000000000820 x1 : ffff000001e25798 x0 : 0000000000000000
+Call trace:
+ skb_segment+0x8e8/0xd80 (P)
+ tcp_gso_segment+0xf0/0x420
+ tcp4_gso_segment+0x1c4/0x2c0
+ inet_gso_segment+0x134/0x318
+ skb_mac_gso_segment+0xcc/0x130
+ __skb_gso_segment+0x104/0x158
+ validate_xmit_skb+0x264/0x3a8
+ __dev_queue_xmit+0x2c0/0xb70
+ ip_finish_output2+0x45c/0x4d8
+ __ip_finish_output+0x68/0x140
+ ip_finish_output+0x1c/0x118
+ ip_output+0xa0/0x170
+ ip_local_out+0x64/0x88
+ __ip_queue_xmit+0x490/0x508
+ ip_queue_xmit+0x18/0x28
+ __tcp_transmit_skb+0x8a0/0xb48
+ tcp_write_xmit+0x788/0xe48
+ __tcp_push_pending_frames+0x40/0xd0
+ tcp_rcv_established+0x740/0x8f8
+ tcp_v4_do_rcv+0xa4/0x458
+ __release_sock+0x50/0xa0
+ release_sock+0x9c/0xd8
+ tcp_sendmsg+0x48/0x68
+ inet_sendmsg+0x48/0x68
+ __sock_sendmsg+0x48/0xc0
+ __sys_sendto+0x108/0x160
+ __arm64_sys_sendto+0x2c/0x40
+ do_el0_svc+0x90/0xe0
+ el0_svc+0x20/0x58
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+Code: aa1503f4 b85ec3b5 2a170008 37000288 (f94006e8)=20
 
-Thanks,
-Anton
+Paul Moses (3):
+  bpf: Snapshot TCP header options before validation
+  bpf: Reject TCP header options shorter than two bytes
+  bpf: Validate TCP option lengths in bpf_tcp_ops_store_hdr_opt()
+
+ net/core/filter.c      | 14 +++++++-----
+ net/ipv4/bpf_tcp_ops.c | 51 ++++++++++++++++++++++++++----------------
+ 2 files changed, 40 insertions(+), 25 deletions(-)
+
+--=20
+2.56.0.lol.gf7de81456940
+
