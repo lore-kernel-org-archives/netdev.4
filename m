@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762368;
-	b=BCDMPSB3DTsWjql//fooKbOvNDiLAa/tOTuIdWR+WRnYtzO3alFyFhWO1mGge/IWTOKJ
-	 a6CpSIOz5PCUbDyLKUE8CQLTB+bUzTtft2OSl9ZW0Qf2iUaV5+a1kSu64FkKLOr3GyADx
-	 9oa7RabXc66x9dPV+SeDIhDp2nSxnE927CDYkaMjRQyURo1BtN8ZotQvXXu5XRDNgXdQc
-	 JGmhD5Wlk2N1KEB+J1+AVU7EThRtwhCAljZWMFKiIpDC9Wxj1aaq2Wn10klNAXheYk98N
-	 NUpp69/bHKpRWesG5vSJq4//BiG4RTl/e8Lw8Ec/0FIfDjSclco1qJ4VsN7fOcaeGyQ==
+	t=1796762369;
+	b=NQuzRz6B3VpSvGthmqVBJS/EZzdnlzcrnjIFzLfRT/Kj4H0yb12S5TkrUEUz8N7cpcDl
+	 Q/jNcOsBnscbf8Y4ijJpLWPu2YNgedqfy7LkTH0Q4FzH5sV5lMa5NUOU0MbOq2FnCR7T/
+	 F6ehErX2U569EcNFC1cmVdEevCFCF8DTU2jpn0aHuek4Ej9mvgergq3nq8mR8z8Obgbbh
+	 FayhMeRSl0jeu18F1zwZhv53klkkipKSjvrowio4gG3r4lhDN7rLaHCaCzeVZZXMKkQ31
+	 U8HKucLWjNLT37AEuqbhisxfVEFA1be+1RdXstr1QX6NkmuaGMyOiuwEOZOKC+nzvCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762369;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lU/MaETwV4WrEHPF4vWnkEkscBEFfZpTpSluTNAZU6g=;
-	b=YIfDFGdAmc+Ums8aZfhSXVsZSgOIJDNhPcNA9+heqnnf+8YeUxq3mUczz94TVIhX9Mio
-	 a4se5WriduZQmKGbOjZ4maHI5IH4AEl5yHp1MuewkEcU5XLGv0swA+1DJXu0s8o1mX+8s
-	 EwHWjNq32HPHYVlAjcMP92Dxxa1QJK+xFEWXgzMd1Ju3YDNjzsuBhlPwjR7EQhzJy2Wtr
-	 Pp5nF9gtx5t1huVCIfOezwdR/svyOghRBANmOz3HqInGQpR5xNvzYO8fYnwfPRPMYYLet
-	 8M5b6i1pH/4X7C9zlJeziLFb/3mTpDlkfem0Z3ckY9RhsOsm83vVRnsTW1404B6GGwA==
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
+	b=gsjKCvoU2qpitkVEHaAgEJiIFPktaK8U2T0VGcw9kosm8cwceKqm8pMk/GnmTbKY1fvX
+	 nRxzulwaQf/wgozRcMV57Obe8ZA9cwSYzlK5mS6C+2M1/44JZlTYbgmQVua561gz+QaNg
+	 REwr6x3c4E17Cfn1YOg0Z43jbfSAKjS2ONYCr8jDklcRGZB0Q0D/xF0GDTGjBkj2L1wX6
+	 TwC4PNjL9lQ3lSsCR3eyhISuHKe2n5BCZ+895S/2Cxt/9Ld7oc/UqQZHdBd5vmWW0p+7L
+	 gDloV76FnpGgS/fcQOtNfudojjH88+Ydv88jX6fEbgsj5/m2TKdwa4OOHqnS0RPNEdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsTWiB45;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL6jcTC+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B975606A697;
-	Tue,  8 Dec 2026 20:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B014606A6BE;
+	Tue,  8 Dec 2026 20:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsTWiB45
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL6jcTC+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796762368;
-	b=e5N+wa2OwTf6pMng+oQXabZJG4mXKNzgMtYlwvr2wGBb/LLQfWkBEDxrWtkdrTzYBeV+
-	 YwtFnqDvEoC9crrd1M2oVi7MT84vJDu6tB69pZDaLSL2F/yFanPR/P7qQHbYhgcoMxw9S
-	 1QPGJjtg+WYiak3w7Cb5RNDdaceT8gJXamEG7v8jEa9F2+cHrnIlms+zARkbV0qygltmG
-	 7c8AFTs8y/0aL3KkZNPtIO1RXsgj1rOg1BPZbQiyxnFIZI/fjTsq/d/28GZTyHPakaoS/
-	 ec07Ztzr9yC8GutYg84zTaUK5Ojnu7iIAqmQ7BXAb3G3Q6Sws7CWc/M/q4vILNmy4FQ==
+	t=1796762369;
+	b=cbfwVRfqlS/ck/KHlCJa24UlXn9qG+knHrfY0YFSoWCjm8hlCUhKhJLTQKGTZKbwyPDd
+	 5b4pZ5cGuVH6faXcGZBG7hDoOe9LIkAbpV8CmSJgIEOWmqTJpQk93SLRLgVYFWl4v4hgI
+	 AXYIk/cWxUM8bncGd9NVeCp9qxpC+NsGydNvdR7u0F0moADWRCQAudCL1qIqme7APoa9j
+	 MAE3JuFqkKJv0PrsRlgG/P/sUx0hpVS1beklu8vQr9XsjpmbhSWpMoZD4BzKm71JMAn4W
+	 0NzL1IxwnV3UfVGhaD/8mIOkb9eCio0KYF397x4LRMQtmbOwuN8wXizmAsCViBlQGhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796762368;
+	c=relaxed/relaxed; t=1796762369;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lU/MaETwV4WrEHPF4vWnkEkscBEFfZpTpSluTNAZU6g=;
-	b=Mw7LKDCOrH7y9jVcBWxWHVVhnLiV5++f8sbu36gmOiulxGY5PJRNYSkq2Ee+vPbwNBTO
-	 tjYm7vEkvjT4ZgqlFKCUWwsOfxw1C05aH8ZcUnfa4IEPoZ2cluj4VWXwED9vt7g0KzDRi
-	 JxAR9yC9PTytEJB8GTlFs7T5IZQ6JMrFd7RVPi92ZtzofK77cNSS1vnd0E326JIC91V7K
-	 C0JKCJG3VnUrK4NEL7AIi1NjjDhJRO6xRi4kdYcgWXtRVPDF7h7bnm55mp5YEmVegqIRF
-	 JYE80pZkl8YwvqY6OdvTw+VYb4knb7iySY3MSbeaLzGRSnKsDpVcE8tCAeGwwpxnLcw==
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
+	b=yVTWh4x0ZZNw319BHXFU/TwAdivPSE+18r+jcAHaUovxt8BGrxouCJ3hB9WuQQ+ree4K
+	 FDp1mFBJswDPmRbNDu9ouD6r3QAdd/gYbdhMwcD1bNLbkBpIisZFlYLj3N18Y8QEZnvY5
+	 B3d0MZIZi+XohBbZxTtg6P3owmuTSQpO87WsW9saDByh7DPO0Am0bKAjYkxR52pPcPR1S
+	 sCafvf6HMYM5RiTXFBH45IpEMUqoMan+A90vveP97p5WD6wRvzOnWwu0W2QutSAA2CDU4
+	 uT3bTSwIsUN+Qy0ukmlLfmJmT2bOFUFPjKJ8nGDOj+ojyJIUeP/ZnKvRY1sFNVrO+2A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9150F1F00A06;
-	Tue,  8 Dec 2026 20:39:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 618951F00A12;
+	Tue,  8 Dec 2026 20:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796762368;
-	bh=lU/MaETwV4WrEHPF4vWnkEkscBEFfZpTpSluTNAZU6g=;
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IsTWiB456ITBy7Lb5C2Pn2r3P092O/fgrrkBzd5g1UrzFntU/FjzjKGJVXPFMpdEO
-	 52QDUifw14k8VKY7aNdxAllGg1cZoua1XmjkcuQN+xd7gkIbF7yxaZYPuUdPZhuZbP
-	 XsJQVFeNKSMj+AWePAVyYhdg3EyD+tu/+jrmmyQ31Y5WgoWMB1IJaTWuDXCwUyfmtB
-	 ySJXWklvG0BIXTiBmvkl+TNOAA24rbitOePV7Sc8bsJpW7+j/mIXZM5dHS13MQKE/8
-	 g14dhtXbYcRpmcAcvSeC6UzZUJIekrzCVAJVYyqyKkBlb/lmJS9Xy3xQ7ieaE75Vhj
-	 nSyK9VoXqxbKw==
+	b=RL6jcTC+FxALn+KOK+HGd/nHrKYAcZg0XA4UJtJ35MrqEMArFfLlMYzbdrTaksKYg
+	 4p6WXWzhXX3wNCxYtC5N3FfvJUveS7oQic2lPgVETmPZaQbKCYpSYgAtNGSglQ7kG+
+	 EbdkXYXERCguIlVwqPZ9580lDlEF0Jew+3CY4jT2fqpKp2WyhnUeVoBIQ6SByaFVmc
+	 qmXrPfXlznKJwL+eF/7E2ugjhdYeA/w96OfjFqRwrp7x3MK29aigcUYW/07bPm33KM
+	 +2iFYd41FilGFCbmmZwHCmWxRJv563aGvfJ1mZQfFE1auFlSRVu548OI4C/jfHEcDR
+	 y8iWLlkwpSDIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F092515A0;
+	by lkml.kernel.org (Postfix) with ESMTP id A07F9515AC;
 	Tue,  8 Dec 2026 20:39:26 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 20:33:28 +0000
-Subject: [PATCH RFC net-next 3/8] net: ethernet: mtk_eth_soc: carry MT7620
- DSA ports in DMA descriptors
+Date: Tue, 08 Dec 2026 20:33:31 +0000
+Subject: [PATCH RFC net-next 6/8] net: dsa: mt7530: select MAC, MDIO and TC
+ operations from chip data
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-dsa-rfc-draft-20261208-v1-3-e0ae0c27901b@gmail.com>
+Message-Id: <20261208-mt7620-dsa-rfc-draft-20261208-v1-6-e0ae0c27901b@gmail.com>
 References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
 In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -108,11 +108,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762364; l=7349;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762364; l=6661;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=9FPYuV8mvY//MIZkb+lfhI4tlZ3QNKqSs4bzT3Fm3Q8=;
- b=uIAaprMEbr1THlMOfyg/epoRaCmoSpn6y5ua+6C8GoMoVduoW5cF8+2GMjX6bAllvPd13lt/y
- tNU1XA3BtVHClMqaRn0bIGXr/J7csqzeE925RgFESXGAkDg2oF6aNgs
+ bh=l5+N+To5doEtOU+ZFA6T0KLbrL6o7aIxnA68h2IaV7Y=;
+ b=7tPWqhuowoEvK9p78hk4mFO2KINJ3QAr+bgtIK+paOmX2zbLnoo5rdRYKS1KGSB1BqApYlbq3
+ g4yCG7j0mKpAvoFTFRnY68lPIFeseiDpHwhnriKGSFbf0A/dCsw23Lj
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -123,223 +123,200 @@ Content-Transfer-Encoding: 7bit
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-Translate between the mtk-oob tagger's METADATA_HW_PORT_MUX metadata
-and the MT7620 DMA descriptors: write the destination port map to TXD4
-and attach the source port reported in RXD4 on receive.
+Let each chip entry name its phylink MAC operations, the function that
+sets up the internal MDIO bus together with its interrupt source, and
+its traffic control handler, instead of wiring the common ones in
+unconditionally.
 
-Move the allocation of the per-port metadata destinations into a
-helper and call it before the PHY is connected and DMA is started, so
-that a failed allocation is unwound like any other open failure. The
-condition for the existing NETSYS v1 hardware untagging path is
-unchanged. MT7620 allocates them at probe time, before the conduit is
-registered.
+mt7530_setup_mdio() now sets up the interrupt controller before it
+registers the bus, as mt753x_setup() did, and all existing switches
+use it.
 
-Keep the destination on transmitted skbs so the metadata survives
-until the driver's transmit path.
+No functional change intended.
 
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 95 +++++++++++++++++++++++------
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  1 +
- 2 files changed, 77 insertions(+), 19 deletions(-)
+ drivers/net/dsa/mt7530.c | 52 ++++++++++++++++++++++++++++++++++++++++--------
+ drivers/net/dsa/mt7530.h |  7 +++++++
+ 2 files changed, 51 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index eb3119efa109..07e1a9400d80 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -33,6 +33,8 @@
- #include "mtk_eth_soc.h"
- #include "mtk_wed.h"
- 
-+static bool mtk_uses_mtk_oob(struct net_device *dev);
-+
- static int mtk_msg_level = -1;
- module_param_named(msg_level, mtk_msg_level, int, 0);
- MODULE_PARM_DESC(msg_level, "Message level (-1=defaults,0=none,...,16=all)");
-@@ -135,7 +137,10 @@ static const struct mtk_reg_map mt7620_reg_map = {
- #define MT7620_CDMA_CSUM_EN	GENMASK(2, 0)
- #define MT7620_GDMA_CSUM_EN	GENMASK(22, 20)
- #define MT7620_PDMA_BT_16DWORDS	(2 << 4)
-+#define MT7620_TX_DMA_FP_BMAP	GENMASK(27, 20)
-+#define MT7620_TX_DMA_LAST_PORT	5
- #define MT7620_RX_DMA_L4_VALID	BIT(23)
-+#define MT7620_RX_DMA_SP		GENMASK(21, 19)
- 
- static const struct mtk_reg_map mt7986_reg_map = {
- 	.tx_irq_mask		= 0x461c,
-@@ -1617,8 +1622,7 @@ static void mtk_tx_set_dma_desc_v1(struct net_device *dev, void *txd,
- 	WRITE_ONCE(desc->txd3, data);
- 
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
--		/* Let the switch perform normal destination lookup. */
--		data = 0;
-+		data = FIELD_PREP(MT7620_TX_DMA_FP_BMAP, info->port_map);
- 	} else {
- 		data = (mac->id + 1) << TX_DMA_FPORT_SHIFT;
- 	}
-@@ -1726,6 +1730,17 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	int i, n_desc = 1;
- 	int queue = skb_get_queue_mapping(skb);
- 	int k = 0;
-+	u8 port_map = 0;
-+
-+	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) &&
-+	    mtk_uses_mtk_oob(dev)) {
-+		struct metadata_dst *md_dst = skb_metadata_dst(skb);
-+
-+		if (md_dst && md_dst->type == METADATA_HW_PORT_MUX &&
-+		    md_dst->u.port_info.port_id <= MT7620_TX_DMA_LAST_PORT)
-+			port_map = BIT(md_dst->u.port_info.port_id);
-+	}
-+	txd_info.port_map = port_map;
- 
- 	txq = netdev_get_tx_queue(dev, queue);
- 	itxd = ring->next_free;
-@@ -1779,6 +1794,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 			txd_info.size = min_t(unsigned int, frag_size,
- 					      soc->tx.dma_max_len);
- 			txd_info.qid = queue;
-+			txd_info.port_map = port_map;
- 			txd_info.last = i == skb_shinfo(skb)->nr_frags - 1 &&
- 					!(frag_size - txd_info.size);
- 			txd_info.addr = skb_frag_dma_map(eth->dma_dev, frag,
-@@ -2517,6 +2533,17 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 			dev_sw_netstats_rx_add(netdev, skb->len);
- 		skb->protocol = eth_type_trans(skb, netdev);
- 
-+		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
-+		    mtk_uses_mtk_oob(netdev)) {
-+			unsigned int port;
-+
-+			port = FIELD_GET(MT7620_RX_DMA_SP, trxd.rxd4);
-+			if (port < ARRAY_SIZE(eth->dsa_meta) &&
-+			    eth->dsa_meta[port])
-+				skb_dst_set_noref(skb,
-+						  &eth->dsa_meta[port]->dst);
-+		}
-+
- 		/* When using VLAN untagging in combination with DSA, the
- 		 * hardware treats the MTK special tag as a VLAN and untags it.
- 		 */
-@@ -3734,6 +3761,16 @@ static bool mtk_uses_dsa(struct net_device *dev)
- #endif
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index f7f799ee2dc9..c175e00326f3 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -2330,7 +2330,7 @@ mt7530_free_mdio_irq(struct mt7530_priv *priv)
  }
  
-+static bool mtk_uses_mtk_oob(struct net_device *dev)
-+{
-+#if IS_ENABLED(CONFIG_NET_DSA)
-+	return netdev_uses_dsa(dev) &&
-+	       dev->dsa_ptr->tag_ops->proto == DSA_TAG_PROTO_MTK_OOB;
-+#else
-+	return false;
-+#endif
-+}
-+
- static int mtk_device_event(struct notifier_block *n, unsigned long event, void *ptr)
+ static int
+-mt7530_setup_mdio(struct mt7530_priv *priv)
++mt7530_register_mdio(struct mt7530_priv *priv)
  {
- 	struct mtk_mac *mac = container_of(n, struct mtk_mac, device_notifier);
-@@ -3787,15 +3824,44 @@ static int mtk_max_gmac_mtu(struct mtk_eth *eth)
- 	return max_mtu;
+ 	struct device_node *mnp, *np = priv->dev->of_node;
+ 	struct dsa_switch *ds = priv->ds;
+@@ -2378,6 +2378,17 @@ mt7530_setup_mdio(struct mt7530_priv *priv)
+ 	return ret;
  }
  
-+static int mtk_dsa_metadata_init(struct mtk_eth *eth)
++static int mt7530_setup_mdio(struct mt7530_priv *priv)
 +{
-+	int i;
++	int ret;
 +
-+	for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
-+		struct metadata_dst *md_dst = eth->dsa_meta[i];
++	ret = mt7530_setup_irq(priv);
++	if (ret)
++		return ret;
 +
-+		if (md_dst)
-+			continue;
-+
-+		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
-+					    GFP_KERNEL);
-+		if (!md_dst)
-+			return -ENOMEM;
-+
-+		md_dst->u.port_info.port_id = i;
-+		eth->dsa_meta[i] = md_dst;
-+	}
-+
-+	return 0;
++	return mt7530_register_mdio(priv);
 +}
 +
- static int mtk_open(struct net_device *dev)
+ static int
+ mt7530_setup(struct dsa_switch *ds)
  {
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	struct mtk_mac *target_mac;
--	int i, err, ppe_num, mtu;
-+	int err, ppe_num, mtu;
+@@ -3204,11 +3215,7 @@ mt753x_setup(struct dsa_switch *ds)
+ 	if (ret)
+ 		return ret;
  
- 	ppe_num = eth->soc->ppe_num;
- 
-+	if (!mtk_is_netsys_v2_or_greater(eth) &&
-+	    (mtk_uses_dsa(dev) || mtk_uses_mtk_oob(dev)) && !eth->prog) {
-+		err = mtk_dsa_metadata_init(eth);
-+		if (err)
-+			return err;
-+	}
-+
- 	err = phylink_of_phy_connect(mac->phylink, mac->of_node, 0);
- 	if (err) {
- 		netdev_err(dev, "%s: could not attach PHY: %d\n", __func__,
-@@ -3863,22 +3929,7 @@ static int mtk_open(struct net_device *dev)
- 	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
--	if (mtk_uses_dsa(dev) && !eth->prog) {
--		for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
--			struct metadata_dst *md_dst = eth->dsa_meta[i];
+-	ret = mt7530_setup_irq(priv);
+-	if (ret)
+-		return ret;
 -
--			if (md_dst)
--				continue;
--
--			md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
--						    GFP_KERNEL);
--			if (!md_dst)
--				return -ENOMEM;
--
--			md_dst->u.port_info.port_id = i;
--			eth->dsa_meta[i] = md_dst;
--		}
--	} else {
-+	if (!mtk_uses_dsa(dev) || eth->prog) {
- 		/* Hardware DSA untagging and VLAN RX offloading need to be
- 		 * disabled if at least one MAC does not use DSA.
- 		 */
-@@ -5274,6 +5325,9 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 	eth->netdev[id]->netdev_ops = &mtk_netdev_ops;
- 	eth->netdev[id]->base_addr = (unsigned long)eth->base;
+-	ret = mt7530_setup_mdio(priv);
++	ret = priv->info->setup_mdio(priv);
+ 	if (ret)
+ 		return ret;
  
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		netif_keep_dst(eth->netdev[id]);
-+
- 	eth->netdev[id]->hw_features = eth->soc->hw_features;
- 	if (eth->hwlro)
- 		eth->netdev[id]->hw_features |= NETIF_F_LRO;
-@@ -5652,6 +5706,9 @@ static int mtk_probe(struct platform_device *pdev)
- 			err = -EINVAL;
- 			goto err_unreg_netdev;
- 		}
-+		err = mtk_dsa_metadata_init(eth);
-+		if (err)
-+			goto err_unreg_netdev;
+@@ -3362,7 +3369,7 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
+ 	return 0;
+ }
+ 
+-static int mt753x_setup_tc(struct dsa_switch *ds, int port,
++static int mt7530_setup_tc(struct dsa_switch *ds, int port,
+ 			   enum tc_setup_type type, void *type_data)
+ {
+ 	switch (type) {
+@@ -3373,6 +3380,14 @@ static int mt753x_setup_tc(struct dsa_switch *ds, int port,
  	}
+ }
  
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index d33fd82cb704..70942e1496ef 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1140,6 +1140,7 @@ struct mtk_tx_dma_desc_info {
- 	u32		size;
- 	u16		vlan_tci;
- 	u16		qid;
-+	u8		port_map;
- 	u8		gso:1;
- 	u8		csum:1;
- 	u8		vlan:1;
++static int mt753x_setup_tc(struct dsa_switch *ds, int port,
++			   enum tc_setup_type type, void *type_data)
++{
++	struct mt7530_priv *priv = ds->priv;
++
++	return priv->info->setup_tc(ds, port, type, type_data);
++}
++
+ static int mt7988_setup(struct dsa_switch *ds)
+ {
+ 	struct mt7530_priv *priv = ds->priv;
+@@ -3454,6 +3469,9 @@ static const struct phylink_mac_ops mt753x_phylink_mac_ops = {
+ const struct mt753x_info mt753x_table[] = {
+ 	[ID_MT7621] = {
+ 		.id = ID_MT7621,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3472,6 +3490,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7530] = {
+ 		.id = ID_MT7530,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3490,6 +3511,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7531] = {
+ 		.id = ID_MT7531,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3509,6 +3533,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7988] = {
+ 		.id = ID_MT7988,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3527,6 +3554,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_EN7581] = {
+ 		.id = ID_EN7581,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3545,6 +3575,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_AN7583] = {
+ 		.id = ID_AN7583,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3563,6 +3596,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_EN7528] = {
+ 		.id = ID_EN7528,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3604,7 +3640,7 @@ mt7530_probe_common(struct mt7530_priv *priv)
+ 	priv->dev = dev;
+ 	priv->ds->priv = priv;
+ 	priv->ds->ops = &mt7530_switch_ops;
+-	priv->ds->phylink_mac_ops = &mt753x_phylink_mac_ops;
++	priv->ds->phylink_mac_ops = priv->info->phylink_mac_ops;
+ 	mutex_init(&priv->reg_mutex);
+ 	spin_lock_init(&priv->stats_lock);
+ 	INIT_DELAYED_WORK(&priv->stats_work, mt7530_stats_poll);
+diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
+index f326ca936f24..2c7fe588ebb6 100644
+--- a/drivers/net/dsa/mt7530.h
++++ b/drivers/net/dsa/mt7530.h
+@@ -858,8 +858,11 @@ struct mt753x_pcs {
+  * @tag_protocol:	CPU port tagging protocol
+  * @tag_len:		In-band CPU port tag length
+  * @cpu_vlan_egress:	VLAN egress mode of the CPU port
++ * @phylink_mac_ops:	MAC link management operations
+  * @lpi_capabilities:	Speeds with supported transmit LPI
+  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
++ * @setup_tc:		Optional hardware traffic control operations
++ * @setup_mdio:		Register the internal MDIO bus and its interrupt source
+  * @sw_setup:		Holding the handler to a device initialization
+  * @phy_read_c22:	Holding the way reading PHY port using C22
+  * @phy_write_c22:	Holding the way writing PHY port using C22
+@@ -879,9 +882,13 @@ struct mt753x_info {
+ 	u8 tag_len;
+ 	u8 cpu_vlan_egress;
+ 
++	const struct phylink_mac_ops *phylink_mac_ops;
+ 	unsigned long lpi_capabilities;
+ 	const struct phylink_pcs_ops *pcs_ops;
+ 
++	int (*setup_tc)(struct dsa_switch *ds, int port,
++			enum tc_setup_type type, void *type_data);
++	int (*setup_mdio)(struct mt7530_priv *priv);
+ 	int (*sw_setup)(struct dsa_switch *ds);
+ 	int (*phy_read_c22)(struct mt7530_priv *priv, int port, int regnum);
+ 	int (*phy_write_c22)(struct mt7530_priv *priv, int port, int regnum,
 
 -- 
 2.53.0
