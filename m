@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796754352;
-	b=RYz79Jr68HGBDCrw8gaPq9BQb8vLxLjZ5oQ8a6P8Zf2qUPC3kEeHtrvZ024TmtvEYp6i
-	 e2Ve7fBx7EBSg9yWp1BarUvWCtnBlcw+NJcOYBdQynqtGD/io87jBQ4D2S5u8cf+/7xJ3
-	 h66bxXukRZ1lOCxZzl1wMU6BGIw86WMMLzc3PL0YlzMWmLAzPiFgEnhGK5t+6lr5dKwZf
-	 7I535fVtjVmty9oV+N+682Sat1yBTa1IpAl1kX4xXC4JC7R+9JOspIAUWZ1A0yA7chTjl
-	 h++j9BuSkKvn3RgLxLDWuMP/IvPKPEi0lWIw2Ys4Dj4XAXt/joX1RftDl8fEMN4Mxww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
-	b=bK2OmhX1hFkYHYgH9/m/qsIz4/PCdq1CQ2//813bhgfi7bqniKivvpyggfnJI+7FtsWM
-	 wFdUE8gdjIwfGQTGs9FmGcU+G49IhInMK0VQ7aLegLMPjoDC4wxPEQrTHhWsybVa8DvqE
-	 DisW2eO/kv9ck8l1IhOqTqlmqMu4z1fpnO9KsckPEjIFMuYJqOflZdIA26LOmWSHEcvYH
-	 XkRiRqExMqczfk3LZPIxIu4Nx28ejVUs1HhGAGW6ANmO6xnN8m+NrTyIIH2y0BaV15akL
-	 ZRsfXhI1SbQkLUaqVoB4iWMnpkKvK0VnNNymOy6Q8egCAPdpg0NC5/H0NpXFMG6XJJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLovzUcd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D50606A685
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D50606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796754503;
+	b=IrhnketJ0NEYLFPCNTS0IULzFi8bcz1gHUMF7HG89KvFPs+ZjLmbNUEZqDl0xKlSCOBd
+	 V+UJuiE9xrAts4vL8usYJO2TRTAl2VjirXb3kQePS9qfSMGAhLcT9He2tdOomYAbS66aC
+	 bcM+WlnAB4GraZ61v6t1DkvAqTsM4h4Pi6J1jc6wKAEbRUlHPFYJSR7oNokU5GGtFvmUN
+	 Jb6AlDd3g4opsxz56iOGueoIJ1Ujqqt9MyGPlP1KOvfmRH/X1EVL62uWB78KTrTRv+sEm
+	 L21TqRHC4Bqan95ZVPSdXFnnZmgD3pJHKaYp7fiaesmcsjIq9pakclJzpsjk046/kxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754503;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
+	b=0v8HaJMgF6u/FMvpnRVTWumaaneTM/KUCnfaZHoDCJ+wv4CxhMDqwVgHiAwU2ZN3ja1c
+	 KblxVLP1WemAxVH4y7dmRG7MQ7AcC5qeiCYlJwGtMj3Y//VqztCzZQ66C3g4aTdEgYL5g
+	 z6SHuFufJOzAxOg4iufiKS176HmUIdNdmm6nx5EtP3EkGrYieGJCf/bD9CqKEhV/JRcx6
+	 SNne8NtuwCvkoDyothrBNvXtqCKbqKE7Ob38krsWdEcsXb4U02Tqar4t7S+f+WRzKZpvW
+	 M4dYNcJTEBVPNXPyexPWNMeLnqISFqGLCAeTBb10ZJp3NH/BH0kE1x1CXfAM4Q1qOkA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TcpWHkKi;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="CTq/ZQAN";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 844ED606A32D;
+	Tue,  8 Dec 2026 18:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844ED606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLovzUcd
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so113417a12.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:25:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796754350; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rw3COMhnpDQhL6a6/1+6/S6d9BhdTzQwFWiX45sPUpCwATglK2NaydHSlqyFuDNVWW
-         MurcCZS37f0K3bJpYv31+6IrSOHpBW+HndvxpvFV2ptOTTQmJQgOxkv7u93t99pSZOq/
-         PJkxrOWqRFSOSgyA/la0ZJlugEDiP5QiEO6g6FSswZRF/Ru8FSlHeZrPS8E0WBMeJR+5
-         yEasUlYYPLV22x5JwoZV3+JYPbvmqDqfpKhP3qnkPCzt3m50wYcG4Nu6ibROP36aGJME
-         wJ6kFVVFF6ZIdltijrz9+OIuCAXihfs1AbRR6XmfBVa+J0xwM0pPg6gXKZAD9lS5Nam4
-         ohHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
-        fh=xL2NWRE8PZjFJi+w4bGXZd21ffnsPZgz/4IsV264mZE=;
-        b=JQ6LbCokvWhb4TiKE67+9TiSvPDvWwl5EZzX6acp48z1gUkM0R3G37FCFGvYOT/qJF
-         cuNaF/dNZIIrFADKSRZRZ7zNGK0eTQ3CrRTv/+N8EGmdxMzsBnKJjAfYMnMzpnqCYlFi
-         TF1frLcGCAXiwfqnmem1y0Mgftz2DOu1jBc6hP1qBaUB+leYXVLDF5nkIXFHJ10OpNpy
-         KgOdTITKdvRsiquvIQHySX1JMV+eL8nl7/ItMCm4b6dW9z2pJslYsyqP/jNzWPjZz1yO
-         sWkv9bF5XruFAI2NdtyUaXttygjaSEFzIqBJekyPPdxHT+8aP9qGcv/qdx130MFR/LrB
-         FEEA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796754350; x=1797359150; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
-        b=SLovzUcd8QuQmgzjv9UYcCvabojd88gUsbva3UHUN+iGICx6wCo8/j/CIce4FECYcH
-         DsyNBjilXDsrHFJAEHYZ1y9e2Kqj7/AL0AtxqCD+sAfIxj9UAaZjeoc9F5GKD00Af0MS
-         IaAdtNbSftJgKasylYFXlNYcEvyQhJbAZ3cCDCs64BG34h0v9xCS2uCcgDAcznLtN7zc
-         itB914XH0rEyhZQ/d82bt0aMCXt4W3er8TXFwJoVaM8+y2qL4itiFfYMtAjXA06a2YXZ
-         UfY8ZDuhjx2vUca+nL5dKaAqzWiwLwi02+b+D0zTriDzHfAR3eYluUJ6xmNE/Jvh+UeI
-         tznw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754350; x=1797359150;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QNEQ8jz7KHzYz/VIbz7jZ2+hcAzsoZ88BHbgZZyDZQ4=;
-        b=tq7bI8kW4XPJzFz7JnbaBkhUdqthNb2KS9YHRXStBuWR5CmPRArjhcNikEWe2fWiXk
-         27OsN9Fz/ig1jrQdcFxc/CuHmW3JkFyvpEcP3V65JdlHLJRT3IW7oiX4iWXfk92dtcqF
-         uouOaJprwh5iO76nvvxQoux2DVgYEk0//4hsUJGnXziLJEM/n5miGTUo1m9yvmPuYZGV
-         DH951uOIT4+IOZXzxoEBz/NG9Z5VWC1ndGu9MHHBw5mYBZMw2H4Zu9e99XMDc9KG+/+s
-         P4jhkSMj0tdokU3YV3lcxENW8zKN4KLixuRjB/RMlym0w+IOH7I5U1QSTUmcNmlCpSwL
-         Lcpw==
-X-Forwarded-Encrypted: i=1; AL+hErEtwWRrFfh8HKN45VMrSJVB9JWMOnrrDUnIbzzi+nzT3AcUQLJAftvo6/czAVk5o65zZbsj1Sc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErdmVmbB4A42VSUKdXzU8+M+S67heuNR6UZ9jYhYB7WIV+pL/n
-	g//56cymZzYL9jW79X/L35d8X0v/He559xJ9/2yxL8hQO3fZOeEuGes5019IXrZCGRTDiHz/ZP6
-	6XDhr/WWRtxcSzF/SInzICfWaNWXfq5U=
-X-Gm-Gg: AZFdTZdIYe4zrkgNw/VphCM7km53ILLi2XkjTqD0ui2vYA3WJyhIeSmY/v1+DBuyKrY
-	EGWrVSoyKRqMeZx+fEb+Vl/1ZBI5W9cnNdfSOvunGxmo+KkzcpLHRh6mUCskmeXbweClr9YhfB9
-	BlGT6zPtoFt72PqObeLQZSzB75BAAIqihHnPHEtQ662yB+RsfqnZcy8cCK8UBr8kzjEpNnSS4qa
-	JrTG8CzeNy4ZIs1nOn5eKo8Rv/LJ75Db0M8hPRPmb4WFvpBkXE3IxdnW9/3bU3LoRhDRvzdcaV0
-	mPON+RCUCO0hACvDaetm/2WRonMwdP4nWoVnpv6/j33ejmMWs7xanA4U5k5DtqTMiVb7FkBdMwj
-	bs7iBf5wEvcJOgxc/9gd5IRDDRJRnUzu5P780ogL8J7SXJvk/Auj93eiUL9UlaN1C7X4Uore7jH
-	NijbePuzTZpq6yGKon3fekmOfkC17bs7e4X/vLkAf7LfLSCjqY
-X-Received: by 2002:a05:6402:4506:b0:6bd:5e2e:7b40 with SMTP id
- 4fb4d7f45d1cf-6bd5e2e82a3mr2766036a12.8.1796754350060; Tue, 08 Dec 2026
- 10:25:50 -0800 (PST)
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TcpWHkKi;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=CTq/ZQAN
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B8IRQv2024913;
+	Tue, 8 Dec 2026 19:27:31 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 0A16A1202CA;
+	Tue,  8 Dec 2026 19:27:23 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796754443; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
+	b=TcpWHkKiir6/bIM0XxUlg5E7t+y4aL/4Qb8nx9gjcu1cQIGZ4DNAKiAzJl+WFIQU8HIwxB
+	xF20yygP3b0W+JCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796754443; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5V+94njK5OlaoNpQfOvrt2m85kXcyCZRaIjvhdsxpgg=;
+	b=CTq/ZQANITLNcu+1r9hKZiUDmNaDMIZ8mFmW+cObJz5Icz6O0OnXiIAnawBcnHg5TqtzZb
+	89vlVhqKUJh6MRRBICobiNSzXT0YaKJRfYKnBJLxdmX11ZC8WH672/IlT8XgBvp/uGcPyE
+	icJ/5wb+F8yaD/JrKmyTU5VyIwskubT6t2DHITvsy1hgnvsgbPd2itYgJJmJNNUQ1b4Upz
+	b5OLUA7sdRv3iQhahjZFU+xvWgIeYsXVOkvVTOndLNp6rhGPmn/VeMwn+pQa+LCukPGmzC
+	XXldJ3b9c3AMTabYyYwuWHUkn0z2OUYB8L71z1zmIwrkHlSkH9RCWqNYIslQtQ==
+Date: Tue, 8 Dec 2026 19:27:22 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
+        Ido Schimmel
+ <idosch@nvidia.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Simon Horman
+ <horms@kernel.org>, linux-kernel@vger.kernel.org,
+        David Ahern
+ <dahern@nvidia.com>,
+        Antonio Quartulli <antonio@mandelbit.com>,
+        Stefano
+ Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next 2/2] ipv6: keep a superseded pcpu dst working
+ until its holders notice
+Message-Id: <20261208192722.f316f07c1d74f17f9424d7d8@uniroma2.it>
+In-Reply-To: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
+References: <cover.1796382820.git.ralf@mandelbit.com>
+ <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,239 +97,129 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: Herman Semenoff <germanaizek0@gmail.com>
-Date: Tue, 8 Dec 2026 21:26:13 +0300
-X-Gm-Features: Aa3M54pzf0nOfAzD4ZyZsxWeglZR0ozGrR2FTVsxFC8PoHlLZ2hxGqpxcFcCFZY
-Message-ID: <CAMnMt5YBtp1=C1b0E7UOSmTPGxmMFN+TR5zzxedin+2YO38g_w@mail.gmail.com>
-Subject: [PATCH 6/6] netxen_nic: batch RX free-list removal under rds_ring lock
-To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
-	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-From 04c355f15da0f18f5a6a05f66df24aaf9b027cb3 Mon Sep 17 00:00:00 2001
-From: Herman Semenoff <GermanAizek@yandex.ru>
-Date: Tue, 8 Dec 2026 20:24:15 +0300
-Subject: [PATCH 6/6] netxen_nic: batch RX free-list removal under rds_ring
- lock
+On Fri,  4 Dec 2026 12:29:28 +0100, Ralf Lici wrote:
+> From: David Ahern <dahern@nvidia.com>
+>
+> When rt6_get_pcpu_route() finds that a pcpu dst of a route using a
+> nexthop object has been invalidated, it takes the dst out of its slot
+> and calls dst_dev_put() on it. That points the dst at the blackhole
+> device and makes its output a discard, although the dst may still be
+> held: by a socket, a tunnel dst_cache, an xfrm bundle, or an skb that
+> has not reached dst_output() yet (a queued or NFQUEUE reinjected
+> packet, async crypto). Those packets are dropped, where the holder
+> would have noticed that the dst is stale at its next check and looked
+> the route up again.
+>
+> The dst does have to be detached from its device when the device is
+> unregistered: it is no longer reachable from the FIB, and a holder
+> such as an idle socket can keep it indefinitely, which would hold the
+> device. Put it on the uncached list instead. It keeps working until its
+> holders let go, and rt6_uncached_list_flush_dev() detaches it on
+> unregister like any other uncached dst.
+>
+> Drop the slot's reference after a grace period too. A lookup with
+> RT6_LOOKUP_F_DST_NOREF may have taken the dst from the slot without a
+> reference, and when the only other reference is the child reference of
+> an xfrm bundle, dst_destroy releases it with dst_release_immediate and
+> frees the dst under that lookup.
+>
+> A later change to dst validation replaces the per-CPU dsts of all
+> routes the same way.
+>
+> Reported-by: Ralf Lici <ralf@mandelbit.com>
+> Closes: https://lore.kernel.org/netdev/20261124204623.45969-1-ralf@mandelbit.com/
+> Signed-off-by: David Ahern <dahern@nvidia.com>
+> Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
+> [ralf: drop the slot's reference after a grace period, drop the comment
+>  and the Fixes tag]
+> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+> ---
+>  net/ipv6/route.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index 39bcfa1ce01b..df4d670bcfa6 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -1499,8 +1499,8 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
+>  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
+>  		prev = xchg(p, NULL);
+>  		if (prev) {
+> -			dst_dev_put(&prev->dst);
+> -			dst_release(&prev->dst);
+> +			rt6_uncached_list_add(prev);
+> +			rt6_dst_release_deferred(prev);
+>  		}
+>  
+>  		pcpu_rt = NULL;
 
-While holding rds_ring->lock, netxen_post_rx_buffers_locked() previously
-looped over rds_ring->free_list removing buffers one by one with
-list_del(), dirtying prev/next pointers for every descriptor replenished.
+Hi Ralf,
 
-Iterate with list_for_each_entry() instead, hoist constant cpu_to_le32()
-and ring-mask calculations out of the loop, and detach all posted entries
-at once via INIT_LIST_HEAD() (or list_cut_before() on partial fill).
-Also unify netxen_post_rx_buffers() on top of
-netxen_post_rx_buffers_locked() and replace list_for_each()+list_entry()
-with list_for_each_entry() in netxen_process_rcv_ring().
+The superseded dst keeps its sernum and DST_OBSOLETE_FORCE_CHK. When its
+device goes down or is unregistered, rt6_uncached_list_flush_dev()
+points it at blackhole_netdev, whose netns is init_net. ip6_dst_check()
+then compares that sernum with the fib6_sernum of init_net. When the two
+are equal it returns the dst as still valid, and a dst_cache that holds
+the dst keeps using it. The Sashiko review of this patch asks about this
+too.
 
-Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
-192.168.5.1 (8s iperf3 + 40-packet ping, back-to-back A/B vs P1-P5):
+I reproduced it with two netns other than init_net, linked by two veth
+pairs:
 
-  Test (eth2 -> 192.168.5.1)    Before (P1-P5)       After (P1-P6)
-  ------------------------------ -------------------- --------------------
-  ping -c 40 -i 0.1 min/avg      0.408/0.513 ms       0.380/0.507 ms
-  iperf3 TX 1 stream (run1/run2) 661 / 725 Mbps       671 / 749 Mbps
-  iperf3 RX 1 stream (run1/run2) 607 / 423 Mbps       632 / 604 Mbps
-  iperf3 TX 4 streams (run1)     909 Mbps             914 Mbps
-  iperf3 RX 4 streams (run2)     664 Mbps             667 Mbps
+	sender                           receiver
+	  s0  fc00:1::1 ------------- fc00:1::2  r0
+	  s1  fc00:2::1 ------------- fc00:2::2  r1
+	  dummy0
 
-Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
-(2 retr), RX4 655 (P1-P4) -> 673 Mbps, ping mdev 0.050 -> 0.037 ms.
+In sender a seg6 encap route keeps the dst of its first SID in its
+dst_cache:
 
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- .../ethernet/qlogic/netxen/netxen_nic_init.c  | 116 +++++++-----------
- 1 file changed, 44 insertions(+), 72 deletions(-)
+	# a nexthop object through s0
+	ip -n sender nexthop add id 1 via fc00:1::2 dev s0
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index 3779bf38c66d..d848d57df9fc 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -28,7 +28,7 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
+	# the route to the SID goes through this nexthop, and its pcpu dst
+	# gets a sernum
+	ip -n sender -6 route add fc00:5::/64 nhid 1 metric 100
 
- #define NETXEN_NIC_XDMA_RESET 0x8000ff
+	# the fallback through s1, taken when s0 is down
+	ip -n sender -6 route add fc00:5::/64 via fc00:2::2 dev s1 \
+		metric 200
 
--static void
-+static int
- netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-       struct nx_host_rds_ring *rds_ring);
- static void
-@@ -1646,8 +1646,6 @@ netxen_process_rcv_ring(struct nx_host_sds_ring
-*sds_ring, int max)
- {
-  struct netxen_adapter *adapter = sds_ring->adapter;
+	# seg6 encapsulates the packets to fc00:4::1 towards the SID
+	# fc00:5::1, and keeps the dst of that lookup in its dst_cache
+	ip -n sender -6 route add fc00:4::1/128 encap seg6 mode encap \
+		segs fc00:5::1 dev dummy0
 
-- struct list_head *cur;
--
-  struct status_desc *desc;
-  struct netxen_rx_buffer *rxbuf;
+In the test, before step 1, the fib6_sernum of init_net was raised on
+purpose to the one of sender, by adding routes to init_net. Then, with
+the pings pinned to one CPU:
 
-@@ -1709,11 +1707,9 @@ netxen_process_rcv_ring(struct nx_host_sds_ring
-*sds_ring, int max)
-  &adapter->recv_ctx.rds_rings[ring];
+	1. a ping from sender to fc00:4::1, which puts the dst in the
+	   dst_cache;
+	2. a route added in sender, which makes the dst stale;
+	3. a ping from sender to fc00:5::2, which also uses the route
+	   through nhid 1. Its lookup finds the dst stale and moves it to
+	   the uncached list, and the dst_cache of the seg6 route still
+	   holds it;
+	4. s0 down.
 
-  if (!list_empty(&sds_ring->free_list[ring])) {
-- list_for_each(cur, &sds_ring->free_list[ring]) {
-- rxbuf = list_entry(cur,
-- struct netxen_rx_buffer, list);
-+ list_for_each_entry(rxbuf, &sds_ring->free_list[ring],
-+    list)
-  netxen_alloc_rx_skb(adapter, rds_ring, rxbuf);
-- }
-  spin_lock(&rds_ring->lock);
-  netxen_merge_rx_buffers(&sds_ring->free_list[ring],
-  &rds_ring->free_list);
-@@ -1805,101 +1801,77 @@ int netxen_process_cmd_ring(struct
-netxen_adapter *adapter)
-  return done;
- }
+After step 4 none of the packets from sender to fc00:4::1 reaches the
+fallback route via s1. Routes added in sender do not change this. A
+route added in init_net does, as it changes the fib6_sernum the dst is
+compared with. Without the series, all of them take the fallback route.
 
--void
--netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
-- struct nx_host_rds_ring *rds_ring)
-+static int
-+netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-+      struct nx_host_rds_ring *rds_ring)
- {
-  struct rcv_desc *pdesc;
-  struct netxen_rx_buffer *buffer;
-  int producer, count = 0;
-- netxen_ctx_msg msg = 0;
-  struct list_head *head;
-+ __le32 dma_size;
-+ u32 mask;
+As far as I can see, one possible way, also listed in the Sashiko
+review, could be to mark the superseded dst DST_OBSOLETE_DEAD when it is
+moved to the uncached list. rt6_is_valid() would then reject it, as it
+requires DST_OBSOLETE_FORCE_CHK since 86b669b1d3f0 ("ipv6: reject
+released nexthop object routes in ip6_dst_check()"). I tried it with
+this test, and the packets then take the fallback again.
 
-  producer = rds_ring->producer;
--
-  head = &rds_ring->free_list;
-- while (!list_empty(head)) {
--
-- buffer = list_entry(head->next, struct netxen_rx_buffer, list);
-+ dma_size = cpu_to_le32(rds_ring->dma_size);
-+ mask = rds_ring->num_desc - 1;
-
-+ list_for_each_entry(buffer, head, list) {
-  if (!buffer->skb) {
-  if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
-  break;
-  }
-
-  count++;
-- list_del(&buffer->list);
-
-  /* make a rcv descriptor  */
-  pdesc = &rds_ring->desc_head[producer];
-- pdesc->addr_buffer = cpu_to_le64(buffer->dma);
-  pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
-- pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
-+ pdesc->buffer_length = dma_size;
-+ pdesc->addr_buffer = cpu_to_le64(buffer->dma);
-
-- producer = get_next_index(producer, rds_ring->num_desc);
-+ producer = (producer + 1) & mask;
-  }
-
-  if (count) {
-+ if (list_entry_is_head(buffer, head, list)) {
-+ INIT_LIST_HEAD(head);
-+ } else {
-+ LIST_HEAD(done);
-+
-+ list_cut_before(&done, head, &buffer->list);
-+ }
-  rds_ring->producer = producer;
-  NXWRIO(adapter, rds_ring->crb_rcv_producer,
-- (producer-1) & (rds_ring->num_desc-1));
--
-- if (NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
-- /*
-- * Write a doorbell msg to tell phanmon of change in
-- * receive ring producer
-- * Only for firmware version < 4.0.0
-- */
-- netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
-- netxen_set_msg_privid(msg);
-- netxen_set_msg_count(msg,
--     ((producer - 1) &
--      (rds_ring->num_desc - 1)));
-- netxen_set_msg_ctxid(msg, adapter->portnum);
-- netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
-- NXWRIO(adapter, DB_NORMALIZE(adapter,
-- NETXEN_RCV_PRODUCER_OFFSET), msg);
-- }
-+       (producer - 1) & mask);
-  }
-+
-+ return count;
- }
-
--static void
--netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
--      struct nx_host_rds_ring *rds_ring)
-+void
-+netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
-+       struct nx_host_rds_ring *rds_ring)
- {
-- struct rcv_desc *pdesc;
-- struct netxen_rx_buffer *buffer;
-- int producer, count = 0;
-- struct list_head *head;
--
-- producer = rds_ring->producer;
--
-- head = &rds_ring->free_list;
-- while (!list_empty(head)) {
--
-- buffer = list_entry(head->next, struct netxen_rx_buffer, list);
--
-- if (!buffer->skb) {
-- if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
-- break;
-- }
--
-- count++;
-- list_del(&buffer->list);
--
-- /* make a rcv descriptor  */
-- pdesc = &rds_ring->desc_head[producer];
-- pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
-- pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
-- pdesc->addr_buffer = cpu_to_le64(buffer->dma);
--
-- producer = get_next_index(producer, rds_ring->num_desc);
-- }
-+ netxen_ctx_msg msg = 0;
-
-- if (count) {
-- rds_ring->producer = producer;
-- NXWRIO(adapter, rds_ring->crb_rcv_producer,
-- (producer - 1) & (rds_ring->num_desc - 1));
-+ if (netxen_post_rx_buffers_locked(adapter, rds_ring) &&
-+    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
-+ u32 last_prod = (rds_ring->producer - 1) &
-+ (rds_ring->num_desc - 1);
-+ /*
-+ * Write a doorbell msg to tell phanmon of change in
-+ * receive ring producer
-+ * Only for firmware version < 4.0.0
-+ */
-+ netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
-+ netxen_set_msg_privid(msg);
-+ netxen_set_msg_count(msg, last_prod);
-+ netxen_set_msg_ctxid(msg, adapter->portnum);
-+ netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
-+ NXWRIO(adapter,
-+       DB_NORMALIZE(adapter, NETXEN_RCV_PRODUCER_OFFSET), msg);
-  }
- }
-
--- 
-2.55.0
+Ciao,
+Andrea
