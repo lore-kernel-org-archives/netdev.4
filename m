@@ -1,108 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722954;
-	b=iKJFHh6DTrbStL+w3QKESsrjr19d+EGR+U6QSbqxPS/xCRf1PZvOy/Wco0T8TuCXlAfx
-	 y53pWwdeWCeLFRDcR4sbTtyApViCfh935/M0IFv/QkbACVBWUEedQlRTTXkEc8RBlEniv
-	 9f3/qS5MGlK7mBo8zZvsGQQkGCzwZ1wtoZ0AdLmIAi/yxSkSf2xhOQdm2qKGNKnBpNHBi
-	 aw2kpJoKPMzmmc3dNz5qdGV1vAFymhDD5+Q8cPqKX9xodtX6da2EpF3JKHAGjmfutxXZD
-	 r0weG0xxIWpZRP0t+nG6q7WX2jLC3PE3PkGHsWlAZTQ4pBSAEzT6da/M8vgvUm8mUMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722954;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DufP3BXeO6btN/nDfuvKe3mQMm9tXn/KZ4sloEzhV0I=;
-	b=Q2JpavxD1No2QFpk+lW+WabfXibGzgn8JKJaED1gMv9uwEpVF6xau8pHoGJVAgyIS0Vn
-	 VVv12QBXRIGRtCoghVqjwlPYKOW5NECBO6wRDhsAoVorvXnP8SRV4vRK5tGky5+d5iqEP
-	 NMMrcklalINl5vgnivoqO6Y/n8TvVF0hm17Ct4sSEniNDE6Pjaagj6oEn3qRPapq/JOtq
-	 xULcZkGmn1B2tjOQ18EO7tLprZp8DbwiMOy6/1JpqszlIt0+3ZDjafbESW8imjzWfShTc
-	 5OD0AKBPDA8lalr8BB5SHfDU4HzsoTH7BV4hwWdrjaDuyrqPa0LhQgjmW2IKr5Pb0mw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g4TA36Qu;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pxTTT7No;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796723228;
+	b=E1dHLya71KTCWcTt72otEARVkYxxXti4n4vDoFahwc1POAtayqZlUVPzphS2AJ43zt6R
+	 U24srr1oFyTQzfUqfycTsONalFFcoHjKRyV+vlGBdIktd+5N/hGO7c5YNc1Nq/SYsCiY8
+	 q0GtzXY0SYkQEXoaYkgsNOutYiZOBA4ujMt6NeaoNOPxBqDhfOFdrJzIhpzeMvxSwTnB/
+	 k5DpuhTQzFd6/buN4S5OQlo19IabcIqAqbUuHzHwbaHCNIhI7QLF2kR5wdJ/oxNv/Bklg
+	 R6Fb4AK04M1SwzcPJ+Xkm/nNyXMjNhLa3S6zM6yStut0em65S9F2VGeUJiiq6SmrAjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723228;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
+	b=dnpuCu3dFG2m0K3GPjIZkYh7FL8BYp6LGAhAJ0eez7knAzepTJ1KLYuvfN7nHYJjKHdI
+	 v2/R4nGJUqdS8QKA/yjbnxIgqq3TIP2/Rv1QtOt9TToRe1zQw4iN9+KPeNasieFoSaM0J
+	 Elny1+QRHZ9gH+mLE0GdJsEoVhgQLugR3fddv5r9z8yWzR0JdVtO0kW85oFAzGEEyLEbh
+	 Xn6hk/jK1231XpQyDKh4eNjsr7M0Vx2cmQl50pAChxKPh8X1DAL2g2S/zEZKFDJH9jpS2
+	 Ngwu60AvOxCVZQ90ywG29QJFd6GBnayRedRJckcjQUnD5AFyZcvtCb7Fw6Egems4EaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GTdhuqAW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9F7606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 09:42:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D9F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F054D606A32F;
+	Tue,  8 Dec 2026 09:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F054D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g4TA36Qu;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pxTTT7No
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796722953;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GTdhuqAW
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9272A205BD6;
+	Tue, 08 Dec 2026 10:47:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796723224;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DufP3BXeO6btN/nDfuvKe3mQMm9tXn/KZ4sloEzhV0I=;
-	b=g4TA36QuVecfohsz8VQJVKcwbsT87dkR7TZfrFP/FqI2qjzGM0TWUMF0DTk+2aEYcvzFBf
-	Hnb/cBpxv1qqk/HnFKNrcD3QKL1U0CNde0YXycxifNavdyP60nupeeSxGc2ybFmWXhJx5a
-	dHH8yBocGTX8FFg5A9f7aP1Vbc60V/4=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-2-FmiYCK9WNuS7w6b2u9JAhg-1; Tue, 8 Dec 2026 09:42:31 +0000
-X-MC-Unique: FmiYCK9WNuS7w6b2u9JAhg-1
-X-Mimecast-MFC-AGG-ID: FmiYCK9WNuS7w6b2u9JAhg_1796722950
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so31122545e9.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 01:42:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796722950; x=1797327750; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DufP3BXeO6btN/nDfuvKe3mQMm9tXn/KZ4sloEzhV0I=;
-        b=pxTTT7No3spA1V/bMHCBuBdDbJhPkoDz2d+rySM59V4DVh/iJWhp5fQX/YZA/iz8sc
-         SkgoKMifqFqlC4YofO9lRoTO+Xzv+EGM2fht1yXvPLGRIYabO3c/33YliY6hc87r87cL
-         7DSpsSI17ahsA50b2LmTLh7q1MIHurQ+l7E0ctBUge7qIukAWWJJT5ng3dY1cOvutEbM
-         9iwOKg3eNWk8RWRbQYQxZr1YHu0WtkjlBvh/M8JVd47E41PZlbdzXexDJhdDUrnapoDX
-         Iy1WgITMDnT9WkNbzm5lGMi+lKoTvkMHzE7WvFAG3OhX+ixepskxWNvSob7K9jSrzxxK
-         prNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796722950; x=1797327750;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DufP3BXeO6btN/nDfuvKe3mQMm9tXn/KZ4sloEzhV0I=;
-        b=n1rwTDGoxmZdbxsEdci0yB53YhEL+YjlPF5Ex3ctsRAYchAefmY24hW29WDGG5/NNw
-         2dvQs65qlzKCQ3D/f8GH1T7+TAOnxlv9SPJY9CzIQJifOheWvnVKFTbEOc5i7SN6/jns
-         N4hFqq1o+bK8ofKpF3qaLiYpxxCL0k655HUaSpXk1/F1Zv71AWFi4Np+ddzzJcjxBQvH
-         cwtnCCYPF8UNzm2LYXlA1Zja8sebECRUuZrVKgH1L8K9QLGXK85FxqBcFwMZYFUraMGe
-         3C7DGjSWpQrw9sxJmyCBKhgpqX6UhKl4u56ka3hRzAuA9G8Ps0A5M3DcsGPxyTXJ2qUi
-         fVJw==
-X-Forwarded-Encrypted: i=1; AL+hErEtyta98NY477MUswSgyYcxpiQKJ4bsLzj7tBxx75sPd9YY0KIdrCXhQW7sktliQr7CRWC9xNY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8j/jXPmIdIKeHBWN2u2bsCgUI/tl4VhPPN9n+vWVU4nEHBoEZs
-	GX6d1I8EYxATsrAI9UjDmBp2d1gt/8DaRSSBY57Rnasqj7fkiAyXM1uRRQwfDjVhtGHxVe99OuR
-	YE/sl0mNvcyQdNO1/dxNCoOK2HpDR8AJMQiAy9u6Xk8jp2ji0K+rKhzowUX2prPKQDQ==
-X-Gm-Gg: AZFdTZc6RDffhWRsO0kx0rO7vYNjdp4+SVwmRKzKzHN0Tj1SJrbyKAiWAFaIJcxb6lZ
-	jxquFJwPbGb1rGQ6dkL70V9aqD4zpPjkSHOVHGCN/E/QSiqaodujRBQ5LiOsFY4uAgPWTgqw8gj
-	jve/7XffMn2n1QSsoq+QC4R1N4hPkCwIQUdIoR3bKNYsPuHnAoZHH/HAlNIJe+3Hj/CAh+nL1Kk
-	bZty4XjOTtoXZKzGkNyh76I7d8i6d8nlSHpY3tyZ48h7LVnHnObE2YnuUMhFRQ8IraMVhhnOr9e
-	o5/8Y6qTfm8N5/QkQVOpaajk0P2Za4dWqQzYdOQG0Au560ph8R5gRyp9Vsn+7RlifM2FZ6M7Clj
-	I/252W4KO2oTpyWX90IiOEocVeEKS++dxow4wsBlSegnzY35yeMNJfsRryWucw535vAxGZK5U64
-	sLisaI0W4Ra9RqaTzy9PfsQ5P8HP3O3ruK0Nxv/lZ3w6k=
-X-Received: by 2002:a05:600c:a49:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bbeb8bf498mr254454895e9.11.1796722949803;
-        Tue, 08 Dec 2026 01:42:29 -0800 (PST)
-X-Received: by 2002:a05:600c:a49:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bbeb8bf498mr254454535e9.11.1796722949338;
-        Tue, 08 Dec 2026 01:42:29 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30220sm58757625e9.7.2026.12.08.01.42.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:42:28 -0800 (PST)
-Message-ID: <c43677b0-2e38-4e4b-a4d4-c089cddfb5e5@redhat.com>
-Date: Tue, 8 Dec 2026 10:42:27 +0100
+	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
+	b=GTdhuqAWnDsjkZFwXrMWHaDDeo47kKDouYmgd+zCQYGmRsp2kgp4bzAPvGtzpXqEeVPARW
+	/bd9SvtZDrtypemSkyA3Ithz655xzvMRcbMRL7K6wjdkX76/+8O5dy4wfHlqXVy7Fr+MUY
+	Y+lJLzxIiu5ofsjt3BaaZDldNmimrQSV3i9zk8T3qqQjHiy1BtuM+1fPbftSQGXQmeNpNJ
+	O3TBCRb0pkzvOm3F/XSqvk5Hns7MpXALQ7a/JoJosF0rRWEeCxbPCis4fb/jZtWRzI0fnJ
+	VN8yZ+IkzkgF7thQHCWDcXPOugUg0oZJOOH5Db/rKYmHBB1JBaw/z5/O0b9jVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796723224;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
+	b=f8axdeTLjJE1FDnPGz8KU0U4kS+0PjNJEAzmdbaPtiHojVDD5K0IbZtKY3lM8UFFZcpUxO
+	jmXRZC5cpajFs1vWaqFO2oCzJhvzqH0puebr3Y+ZbCklNepf0GQhq49IVHsgzJ4otM3qdP
+	fKmEyp5G5m6gCVxEXtV8snxXrMh2s0CCZSMxKpXUq6WSzzCJG0R/uMTGIqQxbXK03+/bQd
+	sNcwJ5yYbpBJiH76eY+Opb4TCQnolCQ3skLKNk+nhiaX0lXGZLp/yKk/RO0co6KUEykYW/
+	flhpWOLqKr1yBRhB9Ez8uER2+josIoCbxcwaAcKDIK0nd49TlqcJBRyuv0I2rg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796723224; a=rsa-sha256;
+	cv=none;
+	b=CgvWj3CWPgaVw7OwxS4/axmEBqrNrIDsAS7mc10CR6XPFBpdMYAdSfIGYhqy/JeAxZrsUa
+	2oCsRWnF9rJFw7S/pVLTXbl1xq5J6WkJWmPnopaXGouRgOIg4CZU9Umqkjs/Mhw6Vp9yWO
+	VscyprcT1GIEus+/viFRmWoHyFmeBFnOVWFUNYQlhK9noLxRPTUnclclB9PJngFNVKKezR
+	qJ0OC/Bk2trkSz8L0SLeJItYIAMf91QPM7TCgDTzf+wwbPwv1n5J/KfKoD29zU0MTq7Wa4
+	PpATOAUyZqywh1tUlRrxGdgbHuyFVT/rtgWX5aviCKE4oa9c18UTMleBGvNOfw==
+Date: Tue, 8 Dec 2026 10:47:04 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de, 
+	linux-kselftest@vger.kernel.org, fmaurer@redhat.com
+Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
+Message-ID: <20261208-courageous-wandering-armadillo-e0cec1-mkl@pengutronix.de>
+References: <20261207190408.3269333-1-mkl@pengutronix.de>
+ <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,75 +88,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/2] r8169: hold runtime PM reference while link
- is up
-To: Brian Norris <briannorris@chromium.org>,
- Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com,
- Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: "David S. Miller" <davem@davemloft.net>, netdev@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Eric Dumazet <edumazet@kernel.org>, linux-pm@vger.kernel.org,
- Javen Xu <javen_xu@realsil.com.cn>, "Rafael J. Wysocki" <rafael@kernel.org>
-References: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ljfsd2lv6rwc6pbe"
+Content-Disposition: inline
+In-Reply-To: <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
 
-On 12/1/26 20:59, Brian Norris wrote:
-> Commit 8a3c76523e44 ("r8169: add support for phylink") moved link
-> handling from phylib to phylink. Unlike phylib, which calls
-> netif_carrier_on() before adjust_link(), phylink_link_up() calls
-> .mac_link_up() before netif_carrier_on(). This can cause problems in the
-> following scenario:
-> 
-> 1) phylink_link_up() -> rtl_mac_link_up() -> pm_request_resume()
->     (no runtime PM reference held)
-> 
-> 2) rpm_resume() may immediately queue an idle notification
-> 
-> 3) rtl8169_runtime_idle() observes !netif_carrier_ok() and schedules a
->     suspend for 10 seconds later
-> 
-> 4) phylink_link_up() calls netif_carrier_on(), too late
->     (note: #3 and #4 race, as the rpm_idle() behavior here is async)
-> 
-> 5) step 3 + 10 seconds: rpm_suspend() -> rtl8169_runtime_suspend()
->     suspends an active link
-> 
-> This whole construct relies on carefully written
-> .runtime_{idle,suspend}() callbacks. It's better to maintain runtime PM
-> reference counts if we can manage it. Phylink guarantees balanced
-> .mac_link_up()/.mac_link_down() pairing, including via phylink_stop() on
-> close, so they are an appropriate place for reference counts.
-> 
-> Use the asynchronous get/put helpers rather than the synchronous
-> variants to avoid lock-ordering deadlocks with rtnl_lock() taken in
-> rtl8169_runtime_suspend(). This imitates pre-commit-8a3c76523e44
-> behavior, where rtl8169_runtime_suspend() was never invoked
-> synchronously.
-> 
-> This issue was noticed by inspection [1], in part because I'm looking at
-> removing all .runtime_idle() support, as they tend to do one or more of:
-> 
-> 1) duplicate core runtime PM features (such as autosuspend)
-> 2) support strange, buggy, or fragile patterns
-> 
-> I have only compile-tested.
-> 
-> Fixes: 8a3c76523e44 ("r8169: add support for phylink")
-> Link: https://lore.kernel.org/all/aw4WwwCvh_cbkKpu@google.com/ [1]
-> Signed-off-by: Brian Norris <briannorris@chromium.org>
-> ---
-> Patch 1 is a 'net' candidate (the regression is in v7.4-rc). Patch 2 may
-> not be, but it is highly related. I'm not sure how that should be
-> handled, so I've kept the whole thing as 'net-next'.
-Patch 2/2 is net-next material. Also this late in the cycle I would
-refrain from taking net fixes with no H/W testing. I'll wait a little
-more for Heiner or rtk to provide explicit testing in the relevant
-scenario. If so 1/2 could go on 'net' and 2/2 on net-next after
-the PR. Otherwise I'll pick everything in net-next.
 
-/P
+--ljfsd2lv6rwc6pbe
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
+MIME-Version: 1.0
+
+On 08.12.2026 09:15:14, Paolo Abeni wrote:
+> On 12/7/26 20:02, Marc Kleine-Budde wrote:
+> > this is a pull request of 9 patches for net-next/main.
+> >
+> > This pull request consists of 9 patches by Oleksij Rempel that add
+> > self tests for the CAN J1939 protocol.
+> To be sure I'm not misreading this one - keeping up with the
+> incoming flow is hard.
+
+Same here. :/
+
+> This obsoletes can-next 2026-12-06 that in turn obsoletes
+> can-next 2026-12-03, am I correct?
+
+yes - I've used the "pw-bot: cr" to mark them as obsolete.
+
+> Note that you don't need to
+> resolved any sashiko reported issue: when/where it makes sense
+> solution could be deferred to follow-up (especially for net-next)
+
+Ok - however this one is broken, too. I'll send yet another PR after the
+24h period this evening.
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--ljfsd2lv6rwc6pbe
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxfSFgAKCRDMOmT6rpmt
+0p66AP9sxGnF/R6+YICb2jTi41YvmJBK1G3bqR8GQ/1ko2j6fgEA6GqQx/AczuBE
+2yBCWMdqcINQ617yR0Dk2M2bhZaL5ws=
+=ZCgH
+-----END PGP SIGNATURE-----
+
+--ljfsd2lv6rwc6pbe--
