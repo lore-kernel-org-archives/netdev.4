@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752209;
-	b=EbSazmw3gB5N9f2I4HNWfe7htFPi3MziHd674a9PB+pVNP8X0Lh2Il4SJPAhrQi1VvuI
-	 1i098DwbLZgPkonjHDoj90/WCTZ2hbyhxYyw4+bDv9kGa3b2Cp8mTcKqPTxeKz6W/BCAe
-	 5O5T/6e/RKAGAn4nF+n8cyn5pmp+fOGy+gAf5zTkXObdtEEA/7rAVX3U+CxcPfK3T4uxF
-	 hy63QzvgEcHZ6K0izbKhDTopWkSDXgLlrOw2LsJhvO80SxZnwO4sRoUJmN+pSfkdoRmy3
-	 QehJ7Bv4MVmF41y2yBnDCo4O/C7KlGkZFQeTcQNENh5ifzrvCISW9PWN/BcSJkhIbXA==
+	t=1796752210;
+	b=fTMZJDt9eN7FonF95kv3QyQHUbpbnPBZmNLBE0yOk6GczE/I8wnYMiqdg8M7ruxj8icg
+	 vVGNY4EGCjckVQzevIFcbpdxwhKFz/d3c/UdyV2w7RKD9mRrM4fqqMmR271knTiaNDe9X
+	 gxNYS963ttydQ6y77qYM+6mOiPghsOcSWUDFAznecW+cCzNHDzdLwKYU565iRLqzac4f2
+	 SkTvJB+hinFOf/sZrotZ2VXSJmZ3gL7VXPARi1QAjiTRRzVxoT+89y5kRabgLGxJQCtCp
+	 Zm79d/sAHIqgaQc0ONqBOkBSp0vUVc8OL9fCPIMAeAjb9DJIAKIawcsrU6Oins308CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752210;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=MLJQ4wfwNHy+S9bJ+PssAh+fKp9DOotnDDn4wkj1sJ0=;
-	b=pilRl4yodEyUH1WjgR/Yd6F1o6frVRkUihxGBJG0zW7BWG7T1y36KlU8M9oyiGrQNgKR
-	 8AfbkXkYWS2KMQ7nltVOfBsWP0MqO/ypUgJ7q87HfqXW/zNnvqklLh49PYGfNhoiUBaAQ
-	 kJOOBV5HDClsdlwj3vD9+3aaMzKHBvFN1ioEdcBeE/PCnLUgTghWEi3sNoWMDth4IidAQ
-	 0G+/UpERN3R0190MOglIgdQBzJxNtKRfzVk3HEVolGPk77FsDLJIIWwgjcfpS+1ww70nW
-	 LXRdf/sTWWjFvlEbpyvzt7nRhnTJe+ackmFhuYc2lcrPRURAQtEMwSGP1bTgahVcLoQ==
+	bh=QP0iRNz6HUOJXhuUvuJKcDTixLIyq+Ckb0vkkrO8r2Y=;
+	b=bWpHOg6x3FqVES3Nht17dRav/kKM0obY9RxQEhwL4ZjlXyLrHEqmgAyGayQP5kSZD4dy
+	 oJEwVolo0W/6uuosNMpiQsJSuAA3cFgJBqfXnYNboN6TCd+/OwkGByyJZ5hj/4oFgEE7j
+	 RmvZM5uGYkAPIeKsi4BZ6EWKeyxAYl8DR1oy4YOKDLArjq/+rDXwayTUyoCn5VPtla0No
+	 TxHXvZ9WTNGQAYH77Hzapn/h5WyPrvWa249zCNUpIJ+fwH+GpPBgSb7NvIZsCPnHt/9lD
+	 uXKXbkIUEP7C+Ch83CNK5vwwICDCXMFD0HCEDtdfuHvYQ+bdDQe+KdK9UZnF41wSU+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nwQp/Ijy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5x4qIs3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC11606A333
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6975F606A334
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwQp/Ijy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F96B1F00936;
-	Tue,  8 Dec 2026 17:50:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5x4qIs3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9181F0092B;
+	Tue,  8 Dec 2026 17:50:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752208;
-	bh=MLJQ4wfwNHy+S9bJ+PssAh+fKp9DOotnDDn4wkj1sJ0=;
+	s=k20260515; t=1796752210;
+	bh=QP0iRNz6HUOJXhuUvuJKcDTixLIyq+Ckb0vkkrO8r2Y=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nwQp/Ijyc2v/chpmw9kVeC6CsCwCsSbi1Tn19HELlmJULNP4NEXaPOj40BHd9mkNd
-	 fTCaEeUBcL9ENgveFnmd5w8XhCijfoJYSRwuEgIeFiOkXyUVFjdYYJDl13oiqSkMe6
-	 qv1AcGMgd+WRx7RxzPoAntZSWeLC7dqJKoE72pco6ZUM66vkUClQGuFwcNFaWZyhrM
-	 KTJ5Hq9GvZAsbTcN0X6ipzWKuhhXykBxStjqnC24hTiB13cXjRbsn8ueLP8iG7R2Kl
-	 seA43IVYGORkbl9jvbFHCfnq02tEtSI6s7X0cAzUAbwLB9/UIGgz0WqAB2gM6UCXiC
-	 nPeuY6w/DpoGA==
+	b=i5x4qIs3kDy3YthgNosz6zxZtazzaw6YDgR9W28H9pUA2wCNJKTRW7vEHERD5T1Py
+	 oesWep0aorGFvK6gv/8N5McOr10aZpf89f3DiNNr2VYZvcyjicwz70dKL84YwONlGX
+	 VdRUMgWTN8niuimjVcFtgER3XyK5nnkRKmLgziozsps0yMWvQUWBtFQJ+jBXAsAX+c
+	 nt7RJYE1aNB/ZFS73bbn9aTPID/9xJhR2YXdsBaTBSvy+3ORedzRN/K4mUWFbfaBJw
+	 dNrGfsJm/6atZor+mRRSk9+Rf68XC77EZ0ijo3d2Boq+PL3YAZRwCkBoHxLtNfortU
+	 mv47SscBMGWMw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C663808236;
-	Tue,  8 Dec 2026 17:50:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9383808236;
+	Tue,  8 Dec 2026 17:50:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,35 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH iproute2 0/2] tc: fix two memory errors in class show -g
+Subject: Re: [PATCH iproute2] tc: NULL terminate the argv passed to
+ parse_eopt_argv
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179675220714.1352373.7956768206268565720.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 17:50:07 +0000
-References: <20261207051503.1679950-1-dave.seddon.ca@gmail.com>
-In-Reply-To: <20261207051503.1679950-1-dave.seddon.ca@gmail.com>
-To: Dave Seddon <dave.seddon.ca@gmail.com>
-Cc: netdev@vger.kernel.org, stephen@networkplumber.org, dsahern@kernel.org,
- jhs@mojatatu.com, willemb@google.com
+ <179675220864.1352373.9379513904550622568.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 17:50:08 +0000
+References: <20261208160816.4085824-1-stephen@networkplumber.org>
+In-Reply-To: <20261208160816.4085824-1-stephen@networkplumber.org>
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org
 
 Hello:
 
-This series was applied to iproute2/iproute2.git (main)
+This patch was applied to iproute2/iproute2.git (main)
 by Stephen Hemminger <stephen@networkplumber.org>:
 
-On Sun,  6 Dec 2026 21:15:01 -0800 you wrote:
-> Two one-line fixes for graph_cls_show(): a use-after-free, and a double
-> free in batch mode.
+On Tue,  8 Dec 2026 08:08:16 -0800 you wrote:
+> This is bug found while analyzing ematch.
+> The function em_parse_call() allocates an argv arrayb but
+> forgets that POSIX expects argv[argc] to be valid and NULL.
 > 
-> Dave Seddon (2):
->   tc: fix use-after-free in class show -g
->   tc: fix double free in class show -g in batch mode
-> 
-> [...]
+> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+> ---
+>  tc/m_ematch.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
 Here is the summary with links:
-  - [iproute2,1/2] tc: fix use-after-free in class show -g
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=7a8b650408e8
-  - [iproute2,2/2] tc: fix double free in class show -g in batch mode
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=a6af1156c9ae
+  - [iproute2] tc: NULL terminate the argv passed to parse_eopt_argv
+    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=83bb5632a6c0
 
 You are awesome, thank you!
 -- 
