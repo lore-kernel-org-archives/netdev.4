@@ -1,94 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712895;
-	b=v7S+Hh8JRgoSEP78qLxuTjXHczMxo97JC0PfXFjqA8e1jfrNS+6Lei3pN1RSLMQUanSS
-	 DpfKI3KCNA7iFvBRrGfOEOClKnDYQaWOtGFgKkE7SHSO7hNU7NgKuiNGZkF/qF4OB8SwN
-	 43WQuPw2XJKWn4JO5zBYH9AgUyolz2VSGmHTraS5sO4fODvcsRnLy0GIHGYQIugtAyx2W
-	 TRWmke5czbsyN468ChQq2zBFrf9HbYOvx0sep3M0i/76HSoXytK7UwZUuEUm2neZqcXsX
-	 kPs1/fGCINeaaRvrgV2p0XZDftqtNKhjQ9G14DACFWi5ZSlU2SH/wmJDyYDt7Ge2WNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712895;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=vOfvBDfVqIGeu4de4MXUuxqVBqckgB3clqQ9W/Imtsw=;
-	b=AXQvYFs7+4adfGMZyWAb40iLiDdNdH5Ck0nnqhQH0oAcVj76WPb6LVOE+xdsmBlgy0gS
-	 r1d04s5EzAcz8ncox/GTmmieeqQvDNuEyOENM3UsKZIrrYtT7OQWZsYBrQin3pCklEjMX
-	 lOof9tDzoJ38BMsVjvnKnHAg4CwP9CfQ7S0oba6ebuY2vY76Hj+o4TABwXFzWXLJXF3ak
-	 diA2osh6cPLu/T+xJDnFLKOO5qEGZpJtk22bzjIUyAG6gc9GXR85nvuZN1NMo1IEKgzKc
-	 XUD+p0zBRTnU+OeXLaTjlkJ4zU5iDddSswlLafZ+7S1wFZ5uk+RFQUQCRyo0HoZ+bPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=QqRt4eVT;
-	arc=none smtp.remote-ip=66.163.187.148
-Received: from sonic316-22.consmr.mail.ne1.yahoo.com (sonic316-22.consmr.mail.ne1.yahoo.com [66.163.187.148])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796713241;
+	b=uyPa6cy76/FfZ4N4l4yCZCY8YH3mwgwbsMe6RD+N9Fd8bm23WaSvtCDZiN61yYMHTBbf
+	 IQzgCMo1s8NY/W7CJKCj1DR3QpZOzfStxHMJW379AtlesE7r2ot6dPHRFkujIC97t0H/J
+	 UvTUwk6hWZ6IWNi5fvg5VZQQS1AK/1WGpCsvt/7cwDB3g17/zw53pz5112UAhdGxCtEax
+	 tdrPPRkMbhlL0H84OBXDPE1vwOj0wx2osUPhhwJnbBV6CbICYYrCCQcSkCQSRBVOAElzX
+	 C18YrxpPdPFZqAVwvEhY/0l8TokTFH9w+xd5Kl15jZuGbhDAPaZ5jGJ8XX2oVXm+AKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713241;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
+	b=cxzEa79tYmpNdLIZVVw3dCSYVTjm/u3RoxTVrPMm/if5nIj0k/uRmuUkzcAMDM0zcgfE
+	 VwWmDAgkSksVwb3pqG0newqzM03fF2nQf3ljMVJ8O1qbBMCUYKdhMXnkbnV1HHZZ7AomV
+	 jBdTf0x3r/3Swh4XoNwhzpjKa8nXtU5+d2H9+1MrA1mOGPtthky6ppR94XI6ZdSBBUhtG
+	 ZNAnQA3kr/9mG06kUjPqDHkhVLd/cAEmI+gIJaXUozy4di4rVeqvotVLwZs9ucP3StDdb
+	 gk8kigdhfOQalRMJPpqBN3hZssHfyIIBdbQ+7IvCA5rKfCR49ZKrCeEHAdp4YrAF+qQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011038.outbound.protection.outlook.com [40.107.130.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123B4606A333
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:54:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 123B4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE819606A689;
+	Tue,  8 Dec 2026 07:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE819606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=QqRt4eVT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796712893; bh=vOfvBDfVqIGeu4de4MXUuxqVBqckgB3clqQ9W/Imtsw=;
- h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=QqRt4eVTNnH9Y7kXGJa55/zwag2qcjQm9NElYiF8c8VC/ttNR/GExThMOa3X8ErzaBDXxwyNlaM
- N6XEkFbCOmonppJVypofR7y/vfnSmsPpwr1Q/I8k9/8mTZbxPozjV5rZKiOlB8yK92K/o3OgM/7JZ
- nvkXJXvPnw2oUoBez0tduF+hBckfqXtJtaeL5HPhoI6hB4qZomp1K9RcBn5fQKpYTr6PtzERgt6Lc
- uMhPl6aNkrOU5J4/lfUiK1bJug1Bz38dm8kgBJxDGNSf1SOiBI62uUyQUdai4/e/rtL1/DBz85zqZ
- URwlDma8mxKzmBJUbzrb6o9G/zOQ829cAKhQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796712894; bh=hEhBmkijQ9ir/cXT30n2lvxIx0gaHckzsGdzQXhSPCe=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=BBwJmrk7K8n6wsBCyIBHCpKCUpx
- uai0pMPzUavDZQ8YdltO8IfNVGPrTiE8sq5jKe9hfW84oBKHVMOolS2aijadYPYd1wwExDZn7KgNP
- boFvVa2IIaa9TnURMXZsH6KipPnCQsOBop8GcENVh7NnXywSMMC/hTDi4POc6WQYyWMOPMtLRBKXb
- i5+5arkObpeNSMKzWrT5LFjOtTWrTy6VeQvVH6hn4aacG4MHqrEL3erzQc3J1x1AHVCCxaTXNcznh
- b9774UFbhe4rW4eIaOxytQJ0JgQ5l1zYcPHlBLW4d90nDNXx6TWS8Orznd5teD2eDcAIaAJZ2lQb3
- ITVGgbQ==
-X-YMail-OSG: vAUitYUVM1lrIwsrA_J8XomZOzYparlOnDE0f_oEKlx7PR2bHpYC6aVfwqwPC.O
- ps21O3zKpUdqDkCykRz._cl4lR0rjJyDlXPJTEMgjIl8YmJWf6.hYGVqClRPw6L0pQ_BWlQcs1YI
- p9YKMjZiri2kzgr_nfnzlBIvSrGgKTRl26zHnqm4Ct5f884lKJtw_32AFQ1V_3UEAxVH5ABm160Z
- 1EBA1Ohk5Vnw.mLYqjjt6_MK.BrsjRkaIGafsI2VlGWXjHUNHh2dWyTCohpbhxPIVEOP7Wfu85jL
- 9GFuwfiThgDfflLDMe7ADwJc9z2bZZC64UKXeWyq4RUcrU8eidomNFRFjUvClJTlOWGITYfojnPd
- g6pTDIOM7YT6O9Wg5KjpCHvCVp3We2In755X37ZvClndVOE6qWWUDLBk_pmF48dOeygGQ.GFFerQ
- fpO6c3_2O7z2GxRFXmHDsRJpVPluSR5bEsWQmB4JwSl2.CRTlCv7RFnBNPudnhXcfH4jFpIPNW.R
- uuIhFsP3Y8gSlyxcwjTYX7vlk4QRZwgwa.0EFfYGxAUytc.DRnqmt3CHg6WP2mnBaUD3aB4KvT7X
- GrnaUZ_PwcGj5YSa5UaJKsHJouGzzyf97QiXf9j47kA.ynyQaIh9wBg4wKrvCuAhs7nAPaIUTN4h
- mrZeOnqNUZP.h8vf4cXeBBIYig..Fx_Gxz.ziqcaDaOXI8kazk0g3X8i4YokxHYLuwD_21VN43jI
- rub7mHcZshePa6eUMvHEMEf.7bL.Sto32zP.f0z38mcbyfK9N5m3vwZ8ObpnWc4amFzPCljPlqpH
- 8WsL9SRq2RRUIhHFjxGfWHpF4V8LguuIDbb4nOtO2cQrpZQwK.LkqBHwF5qRtDIt6KpRg0YYjtbg
- Ww42Yp7JJQEBedK69VrwyYLwsQs1lg1AxTu1zGq3WteWi63Y8Yv1c5RGXpGa.q_g5g1ugbwbN7Wk
- vVD..C6EYCnSrMTyhVgJl3wgKZr1DVBH9kiztVkEOWO7trWSbwumtJhLouQGTlAb1rehnhL0uoWk
- uXmuH7iZIEdDZGF826xuowkupv3sYUsHehHwevNh1iQdXY_bfx3xJnOLUDijnENm66NZCiVX9UbP
- HmirkrBzSkxzPB5rn6qefqqCWllL5b_tsthzmUxwQ4pkeWngudNzI_0qtBqYENiw_2dfGcOH5ilU
- 48QejWIDD3EimbEFo14fi0seclQJ4eiaqaYQTgHfW6G9lxbSje03Bk3KCIPfnltUcoioQHbRngNs
- YP5zuvQVA0JEzXxQ_tPMZM276PRmdr42ZsIHbEV8iSglqWDaFyjx4klxFZVTHy9JFBm_OQOwl78O
- oAIBLYlqIMnQgQLvJ1I5OuePfTsB0gyj2ljolgvHsFCXcDPs6IW4qpGOsoGMzwNXrGgmCsT0Do6K
- 5.NO2n7BE9E_YJGm_2p3Z8XFn8yLTQSsnI60YHgbNe6R7iA4XQ5h3uFwFM6y5ZTJRVroC9uKyids
- gBD2lUkHW7Yk11qBQODtTy4ELPSXZBw36jWihXQ7nK1D4hd7doJcGpRLIdFOmpB0pAosyX0XoX.H
- BC4Id9AR1syoUXSqNR3DTYLVGcniFTDYv9wJmO5DRq._9MeEPSMNypIHJmdrL.UcesKByoXRLMCi
- ENYSH095IvBg5..PPQ63gq1qgFda44QcDc7Qx2FgiHEer7Ayf_rjIrKVStNaIP1wDk8.vbWLxQev
- aG2sEF8blpqdj_bG8NV24umFC43qIZMZjx2MmKbT0bmTZHpmVBJEMxQ9pyXKJib92cadOnQxYP8l
- wv7vxoR8hDSI49q7EWcFXaOgfgrd3U0G9XvD7aWHQZNElIqy56wQbhnWpIM6zFQc8jq8bs0qMOhO
- QuGriz82h.KfXd_q3Drr28UEVBqFuWtYT0xEUzk.IRmA2HAnQASA_rSVqFAzxnmIhVBwcIwuR9gE
- D.x4rnhj7vVOeZNtV3iPUgI.aK3xrM3P4S2MGA2ctNewgQPloQfJLu08.G79BVIUIYQi5LmXqErQ
- 0Tc8L6sPWxdrJfR1_2CcanCR6JhpCpYWdmAtVQlxocec02Qh4gojG.jD16gN3_xwt86cMUHOKqCB
- vD36OpyFPKQ2FWHQy2_Xa0CPrmvwIrePSxYj2GPPtzqR76i1w3lG.PQvy3ciVkg43UtdCTKEnf1L
- XGHrjCcGuOF6OHmEZa.DxYQpODF6TyDNxy3kfA191B.xlkf0qZatljgNYfjwlFNFjPYwK7aBfbQB
- kv3jBy6dF31pW3H.NwvZKNGneO1NMWzGgVuQE65jjk9RCxXB0uposO8a93qdDPmVv69sdZ33xqLd
- 0hwOdLcSyFVKLEKoWtHDo5diAKw--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 05c7abce-8135-40fd-ba20-cf7c202f71af
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic316.consmr.mail.ne1.yahoo.com with HTTP; Tue, 8 Dec 2026 06:54:53 +0000
-Received: by hermes--production-ir2-7c4859dc89-nqpvs (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 22f57962318e73260ade42fd9965e60c;
-          Tue, 08 Dec 2026 06:54:51 +0000 (UTC)
-Message-ID: <06f0d9fe-510f-4e8a-a417-da18d9860955@yahoo.com>
-Date: Tue, 8 Dec 2026 07:54:47 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qk9YZwuVM2cqx/pBiQrUfJnEKIOb+zfKzoTprUz8j+F75jb/s7pV//dKu6k9dhbh5OJHRLkRWgU2QMf7frhz/8lx1aQ9qCAGP7FX0PSEotdjHyfyx2vy+RH/jVc89Etmq006HX7miq1ooEbRJTSG44obTqPszS3buUN/w/3tp/GmauBVKQ2D/4NmhxL6bD/99OFK4JKkkJg55pD+obTcEU2VWaOxH17QOrxxqq0ZNDNyp5nkw+ThL28fNmRWXmjoYsd6InM91AKOXQyJjp74A26R5Q7nG8wQi8Idjd2x5dsj0e0N4M9lY1ROrv/+XeNHNd/cXsDLvLy5f6uHmkI+/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
+ b=bOAFzo7AHy9z3GgX376RRW5NFVwn0FwiS92DL012VTqmHOnc36bqdNly+1CMGdpmwVlCWusNSQsqDJXV1ulQxRMU+8J+A4TsCdDF+XmXQg7uHnlcVxi2Kyz1czbSkKA9cdXLguRSNhmB+28NytLWfPmO9/8Kn4W4Hfjcx/bvwpOrXuLRsJozwcsA/KsXOjwdyAJmT9QXGESATgDmfQetUKgARjBVpPeM4AS6PEaCJAPDDf1N+rfzAAR4o7Qdbaplo8mx5aLx+E8rOnhGgxg7iheqRVLqRXJHDD+WTJvDjJwqbNYqP1y83x3w3o3Pp1RpNjQOhHhZKai///TSDzgy6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
+ b=AnRwcg0CVtZ5Qr7zj+gV1n9lt7gNX4RzkbQjboPJJk7tw1dpfsdB4PLLYfFH3satWs5RY1q1yUKf4zpfRNFkI/HMIU/O5lZ1iOqM3FPUY0urEiluOP6X3kUZv4uKfxrU+mCvmHMOYjjsQe8wDB3k+57CBjzKXBldI1EmnrZ5Ni+aSXAfEU6OLr6cU0TTW5idqBFRgs7Enp2r+/MeOL/ManfS0AVEyeJIcfx7RfqAMAPITbUa9y1VcU99C6e4eMHphjHrGlEnoXCxjleqbCyPXT+XDH9nEFKBEUu2BeDPNb7mj7WIxH+/IoubAWz/4J7+/0+lWwGQjW8t5U5Ro6dNjQ==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by AM8PR04MB7220.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 07:00:37 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 07:00:37 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
+	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
+	<robh@kernel.org>
+Subject: RE: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
+ control support
+Thread-Topic: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
+ control support
+Thread-Index: AQHdhi1Q3AWpV6EcwEe1aQjFAzzANbdStVfg
+Date: Tue, 8 Dec 2026 07:00:37 +0000
+Message-ID:
+ <AS4PR04MB9338A41A6341D87CDDE3DA0A88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+ <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AM8PR04MB7220:EE_
+x-ms-publictraffictype: Email
+client-request-id: 53534e02-ea2b-4bda-aef5-db4b30c207b5
+request-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
+x-ms-office365-filtering-correlation-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|19092799006|376014|7416014|23010399003|1800799024|4143699003|11063799006|261009223027099003|18002099003|22082099003|3023799007|56012099006|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ yZLVj6v/P3gQ/F/75A1exVAwo0ZsNQNn3K2f6TrDDq3N2GQfyRyeLgtobPVHtvVjpLv5vsNkoU2oaavHQsJ0seWQhTpe3CYlR+Jkid73hLemvtGIDY0nSEJy2er+bdjGREnPMhmhdwI+W+3P0CuJx//zv+f74UqY5VxWLCVyqQDQf+xauaEVBWegMkWFq1WRM/xW8Dfr1jEOEfSzjeJozTRULELpLo2tmbxWpIsURf8b0TuFnoZ1m/K7iARBMqZmRocFVso8haU+OUOFe0I4/U8bSqD53jbGSql9ZJ6IglI1/hWTEtXvXfH//SEYeCZHVSLSx5Kp13h3wvchLW2gLownOTmfJ0moYbivVtOYkkM1eEzAjIRsAUpgzbAS8F7mOXPo/5g8JocP91H+8jxDfxbZJQjNls9KBQksC1nMuRkFAXEuBVfzF7/NnHvEkS6O1IWUTvf2fBgzXFORaypsTjvGqdHmIkKZnmBFBRnv+degh66pAsKryA3Vs83VLI7h3GKXhBPsz9cfkMVLG+bQzSmyjrt+1olYinYv/rm6MUBL9M/UWLL1bo2LWuBtYcki4HTvbSFD/POyTDnFeuF2gR4lGpZsZrhKuHxw9gOhWh7L3obWV+Yp3ROQMd7PsTVf6DQOaOCdMYssJ5R2Dk/fFipLyCtmy62lBoqS2/pSxgNcwVwGdRu5ZsIVQeLuOgYfJO8+PnZ8bm3jgY3hCIhrqI5fAsp9auU6cigrIrQygRI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(7416014)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?d6tEe3Y7OD8W8/Pf8IzSheKROPN+6GphIAsBo1o2PRNaMOv8wEgwZHSDVPLN?=
+ =?us-ascii?Q?nNxNRJRL9rCCL/UtADoldXCY48hHfQJ4SjRAefpcnAjjzL9F9B6Gmug0kvXS?=
+ =?us-ascii?Q?L/ELgR11AwUTfEeai5JNsNSq/SBKHDI2ULtvJgtXxeeziBR0YlvQcusXJCIG?=
+ =?us-ascii?Q?Gj86Uyi4srDMwZKkNRqlLxEP7nc9zbVbuxdaNpEaJB4Tr+xvl8gFu8epcZmy?=
+ =?us-ascii?Q?aaWGSM4N1OpBRuER/XeofYspVkuEK42GmfC1nADF22Cu+LFhinuN3e2gN8J2?=
+ =?us-ascii?Q?z6KacSCqLpyAFgJ5DX5KVCWkkSkG4n3Nmkc2BoMOVnDqacwOk47kxATO7BAe?=
+ =?us-ascii?Q?6N/ntrq0JjciN9EMORB1jk1LrF+xoigXN/UTBzl8JISiLsURt+PqT9qYronu?=
+ =?us-ascii?Q?u5HDyycCMxV9cL27ni7rq7tr2ZEGBlHtqIuJZjDcSe59Bx0tKwFBzDbWdbdj?=
+ =?us-ascii?Q?Sf978eurmSPB1Qr29eM2BJJmP0wCixhnpYamupbsMbnPS/2L0ShW6tsTHxrc?=
+ =?us-ascii?Q?Q8s2uYcD3ihKfno3yORLCa0GPxn7lq3VudDei4kJOrFfCaBoZzVu2fGw1ep9?=
+ =?us-ascii?Q?Ndb8ucbIaVKskMhG/rvZFB0tfa8pEndzS2nHa0dVbcr/roRvsIyhk67aJjYl?=
+ =?us-ascii?Q?DQR+O/nPldfzaUKSZagRuqIgxC/fdXlOhzXSp361dTSUGPihvbrKNXaOY/wU?=
+ =?us-ascii?Q?18fB6fmDXBI5wtoS4uZfeDtjMIDaP/g2MK9FNPb3XgkbZ/wilb9nl5rReYUA?=
+ =?us-ascii?Q?zabkLEFT1QNGX511J+Q2dp1HwSIsW2H1QfX/Msct6pD4O7Ci5VRzSEsDFgPK?=
+ =?us-ascii?Q?SkLLsHT8YPtq4DPb7ZBRPosjeiVB78iG/NibvzA7OCTEmwe+y1494a+HDl5W?=
+ =?us-ascii?Q?fe2iyHJcB4TSAzmWJheXhBuetP7dsAFRKC6KuGSoqaR9GSU4xypFHjTcki0v?=
+ =?us-ascii?Q?rqFo9RCAw1SrxiuqGt+n77B+OsodKKWFSbvLqo1oZVQZpNq0DPoYbJMYg15K?=
+ =?us-ascii?Q?q82ZmKx5YKvEeNOLc19prjW5QZ9aqyXrdtIWJhGKrnKrIDwxPVDieikCxRJk?=
+ =?us-ascii?Q?cRnRDyLGiwhbzGsT9yyqpVHU8y4IktxWHakXDtFD1RRaYPy4hR1v9dWFy1wZ?=
+ =?us-ascii?Q?NERkApQv+DmmaAmzpCkqw73E91Myav12bx0sv4aJP7gztYxzG5gar5rqI5zn?=
+ =?us-ascii?Q?qvgopkl8gq1+ZPsz0KVzkSYOFNDdPsozsKiKYpJtwsKMpi6ax/6eV81DwXPY?=
+ =?us-ascii?Q?/VVIaRNQT5HkVdcTlBo8zdTFqa4teZC31Yc5g3pvMBhN/u53CI1BBeOrk66a?=
+ =?us-ascii?Q?KLcBle/onfX83mYD4zYf+jxbuA92jM3rTs28R3W+tP4niL9F2s9V+rLmRm18?=
+ =?us-ascii?Q?PQLXm/mEba/udbwQoJT6E7g2YPAxucs+NtVD4vLoMyMunTQfXG5/gYHKLKeb?=
+ =?us-ascii?Q?CpM944OcE5XMC49dQL60YVdrXlX26DMasgIZ402lbLmD0EbWGhnMOIVuP1xw?=
+ =?us-ascii?Q?+jdgLI51lO89VNiByimhynULljSWqVOyoPOWiCBsxIgDZ7gBDE3ANAJXCLDc?=
+ =?us-ascii?Q?L9cVfn8Ka5plQCKnkQSd84QqZhvH/SxV9K5Ks3tMTGxwtdsClXF3+FW/jwm0?=
+ =?us-ascii?Q?yZjh6c3jGKpHyOEbP8qLIFfY/NzvwtjVmt8Bkyu4QZZK7Djcsup0SzokAE5k?=
+ =?us-ascii?Q?HdSpxciAUqy/XksQM0MrsIyx7WweKBA/EP5c7XFZyD7IJSIg?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,208 +156,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v21 15/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <7e21a9eb-14f5-40b1-ab9b-c88434d294e9@yahoo.com>
-Content-Language: pl
-In-Reply-To: <7e21a9eb-14f5-40b1-ab9b-c88434d294e9@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:00:37.6907
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 2moEZIiwnDd+8SGZVGgP01hbcufcW5LmqjfJjIZdu4fhRWfg810F5ETU7k5hWwmUwt+b94gn8mfTDnrm/zD9zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7220
 
-Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
-It is the first chip of family D, whose handling was added in the
-preceding patches, so this is the patch that makes it reachable.
+> +static int imx952_netcmix_init(struct platform_device *pdev)
+> +{
+> +	struct netc_blk_ctrl *priv =3D platform_get_drvdata(pdev);
+> +	u32 val;
+> +	int err;
+> +
+> +	/* Default setting of MII protocol */
+> +	val =3D MII_PROT(0, MII_PROT_RGMII) | MII_PROT(1,
+> MII_PROT_RGMII);
+> +
+> +	err =3D imx95_netcmix_get_mii_prot(priv, &val, 0);
 
-The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
-its chip info describes, as for the other chips. The SGMII/HSGMII
-SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
-as on family C, but the external interface indices are one lower (EXT0
-and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
-family D implementations added in the preceding patches: the force-mode
-configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
-(de)serializers and the QoS priority numbering.
+I see imx95_netcmix_get_mii_prot() is also used for i.MX952. Now
+fixed_links_mask makes sense. But after further reflection, I think
+checking fixed_links_mask in imx95_netcmix_get_mii_prot() is
+unnecessary. Because the mii_proto can be parsed by
+netc_of_get_link_mii_protocol().
 
-Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
-family C initialization jam sequence is run during switch setup; the
-subsystems touched by family D program their required registers
-explicitly. This matches the vendor RTL8367D API, where
-dal_rtl8367d_switch_init() returns without writing anything. Several
-addresses of the family C jam table are other registers on family D
-(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
-media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
-pass the same without the jam, although 20 of the 26 jam registers then
-read differently than on an image that still writes it.
-
-0x1200 and 0x0884, which the family C jam table sets, do not control
-the maximum frame length on family D (0x1200 is the egress threshold
-and IPG register there; 0x0884 does not exist in the vendor RTL8367D
-register map). The frame length limit is taken from 0x088C.
-
-The L2 learning limit is the same as on family C (2112 entries), as
-given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
-RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
-comment is updated.
-
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
-(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
-PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
-to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
-with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
-mode and throughput above 1 Gbps on the SerDes port have not been tested.
-See the cover letter for details.
-
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
----
- drivers/net/dsa/realtek/Kconfig          |  3 +-
- drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
- drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
- 3 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
-index f1530ba..e366632 100644
---- a/drivers/net/dsa/realtek/Kconfig
-+++ b/drivers/net/dsa/realtek/Kconfig
-@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
- 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
- 	select NET_DSA_TAG_RTL8_4
- 	help
--	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
-+	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
-+	  RTL8367S-VB.
- 
- config NET_DSA_REALTEK_RTL8366RB
- 	tristate "Realtek RTL8366RB switch driver"
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 0ada87b..bdcd6c2 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -70,10 +70,6 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause);
--
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index b880e34..7c084f1 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -89,6 +89,18 @@
-  * things will work out-of-the-box for other chips, and a careful review of the
-  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
-  * one of the simpler chips.
-+ *
-+ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
-+ * belongs to a newer generation, which this driver calls family D. Its
-+ * registers differ in the VLAN table, the external interface speed and RGMII
-+ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
-+ * EFID, LUT configuration registers) and the table access control register,
-+ * so the code paths specific to it are selected with rtl8365mb_is_d() or
-+ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
-+ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
-+ * empty, the max packet length is taken from 0x088C (selected by default
-+ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
-+ * is left at its reset default.
-  */
- 
- #include <linux/bitfield.h>
-@@ -119,9 +131,9 @@
- #define RTL8365MB_NUM_PHYREGS		32
- #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
- #define RTL8365MB_MAX_NUM_PORTS		11
--/* Valid for the whole family except RTL8370B, which has 4160 entries.
-- * RTL8370B is mentioned in vendor code but it might not even belong
-- * to the same RTL8367C family.
-+/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
-+ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
-+ * vendor code but it might not even belong to the same RTL8367C family.
-  */
- #define RTL8365MB_LEARN_LIMIT_MAX	2112
- #define RTL8365MB_MAX_NUM_EXTINTS	3
-@@ -824,6 +836,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 					    bool link, int speed, int duplex,
- 					    bool tx_pause, bool rx_pause);
- 
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
-+
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
-@@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
-+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-+	.family = RTL8365MB_FAMILY_D,
-+	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-+	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-+	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
-+	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
-+	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
-+	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
-+	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
-+	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-+};
-+
- /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-@@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		},
- 		.num_tx_queues = 8,
- 	},
-+	{
-+		.name = "RTL8367S-VB",
-+		.chip_id = 0x6642,
-+		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_d,
-+		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-+		.extints = {
-+			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-+			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-+				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-+		},
-+		.num_tx_queues = 8,
-+	},
- };
- 
- enum rtl8365mb_stp_state {
-@@ -2020,9 +2067,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause)
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	u32 r_tx_pause;
- 	u32 r_rx_pause;
---
-2.53.0
+> +	if (err)
+> +		return err;
+> +
+> +	netc_reg_write(priv->netcmix, IMX95_CFG_LINK_MII_PROT, val);
+> +
+> +	return 0;
+> +}
 
