@@ -1,86 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748363;
-	b=zJ4ipWdyM9/fDJepSB7LHUK4z11JwgwTy5++pdVg3abW8W4Ch2ZmGIEPKYwSSW7iHerQ
-	 U+C6cxXPR7YR9ONUHeDukFMde0zjWM5ud21DUfNAyW/GO0FHSLu9Y3eu6Y/b1ichmFd06
-	 quAbUpUHMKrIxjHjZS4NtDhPUNN+jFKmqchWRUSosXXu3PCZGoiWKEIz2mGOq7EIMaIo1
-	 9O61XEyQDUxbuO2WoQjWwlen8aDA5/Vy/tUb2H2LdXWEJ0RcTtqrHFdyUfx6BSG6f2/s2
-	 MnToUTjCxgtcUdYm3OuM56qU755LwOexVOTsa5UImtZ5RG+pqENSoSGV9rMqtS9d9iA==
+	t=1796748454;
+	b=ZW+t+dM3CfrdgwnfxAjXeI1E6DVSkxnPpKxaB/VrsstVeB2B9TGmaz8g1K7digoH5EiJ
+	 xH85J6v8sqcRatNs7T3570pSK/dwyneHX3mts6v+7/CJqqnD/YSQn8jxuDPrAJhEYAZ4a
+	 Qri+Ul/z/F4JuBpHwFaScb6JZoK2rKaIJ0+A6HnE+qwloCrq4PaP3UaplCc/1Y0xa/5VI
+	 Us+tTulzJZW2SGY+QMSH2i7ZNshbOp621/SDOJTsnUMGxkTDbIseZVOx0Rium3wy/JHmC
+	 XQ3DIiM9rjLX/RsJnGEnHfkR+9iEfIN15MCl3UKPyjfZe8jPWVCGU6N2mYYPUvHJFvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=IPKhVviTRIQVSJ+/B4VlBK2X1GMQLcYwKhMd6AdMUo0=;
-	b=LW+1zSWxMPYGbNbZyO93VyEQ35nHsFR3VmeCrogd7ryc/C9+O9+zAZMxvoegQcCfpTHx
-	 g2kZI848T3suZX5f1Ca8wELnxPOqwTg7FF+6t15OBjGf0I53qLEohmEqjWONjo7niO1Di
-	 ToX0Wa1YLbNlbvIXgUPpMmX/PeuRYSfuxqQhCJRovkczrCgtK64iQv8iA963XEHsutxSO
-	 Fl1RGPrjYl4SIQbgKyPHLJXdhlevjrKW1UanR7BNHnJSehhbEaeH3EYWuoWIvyG2S3YBh
-	 fIB7CQDpPLhLK/VVCvPl9JG5LvVy2ATn5QmxUeOpoQn+povn+RqEU7Itv21QgbmAAdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748454;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wFWIr8AeHFqIWU0xlxufbZimZ6DktRm3hf3yLEP3j2I=;
+	b=4r9gNb8VmcPmglLhSmFKiYLyw8ohoNHDqoef6/Ly++ys1ryc+Cl5MGwbSN+XdreSiIzy
+	 DfClNahxJucRzYbvxvWuFCvmU4Yb4pO3I9sKuPZpqfhf47AJxTDnZewy4Xsr1yr47sBWA
+	 b0QxZfNtCQpMLkdZFPYDXxHDvtYWvNDaSsiciF+qyLB19fmsOBOObDBcakB8ewp+iNnxr
+	 +vJctRb+IhP64UkoXmB5Z28vkMGYq49inaukL+PQ6It73w+Y22YAK399D8uwIFn9HUKyj
+	 hWxcrCOoQ/WD80aSytO8PbMwplkSqV1i+FgTws2kSnmeDmQw00MdaevyxI3oz2tltAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj06AA++;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHrSwix;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B89D606A685
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B89D606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA7A606A31D;
+	Tue,  8 Dec 2026 16:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj06AA++
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so64359f8f.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 08:46:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796748361; x=1797353161; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IPKhVviTRIQVSJ+/B4VlBK2X1GMQLcYwKhMd6AdMUo0=;
-        b=Aj06AA++ZcNYJuEVP5WWdDXh+m3u8gpcwP5dUyCqARtcPmScAQiCmpywrqsfWd7wD0
-         m7sGSfws4M4hawt4cAyGtp11O7nGL7v3jcZVjGSZ2YIcN7cnQyKpMyrvqFx9hmAq7JIq
-         /193GipIf+3bP/Kb/VXK0Erzn1qwn2SjW7+FpKGbn7k4/iTRIDT90gAZz3P95GVbEgg1
-         Ka+cZPQA7noPy/bS98Hiaetn2Bp3DfUxRtFI7wK8GeuMloc2wXCtF0OCrWDZojhvE5yT
-         dRd5aRFDprykG14gg7TgchhtI1HbHI2stGt3Bn0YvoRJIZEy48+AQytP3/0Yqg9VUXj7
-         Y1gw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796748361; x=1797353161;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IPKhVviTRIQVSJ+/B4VlBK2X1GMQLcYwKhMd6AdMUo0=;
-        b=xBHzDdLziiWFP/G/HKVnnAdEVl+DzAvzwYdkoUrI35OBNXsl6F1hm/2X7F0J3V4c5w
-         VYkHc6hCEePPBfrugbdYh9TeAtHLoiFppf7PjLc4+WLZwheAp+dWPrOBnVHOQA2wplRy
-         ROdMuKSVGPctbYlFBP45BsMTNvJWQzcFOefSUrTm0QEGT3QMO41qWNxCJjP5iSA5Sttj
-         HNYLEXhXfMzXwCRMdSs/xXznWcey2c3cIAxbSwtfiorG6gqJnWu9fBTDs9bQBd3YEhdq
-         zVy3SL5qBbGQr2h2aJRc7TvAWoupN0pZbP8todV34ffcYlL2Q2PxbbOwIt1DM9BHkQus
-         8Tuw==
-X-Forwarded-Encrypted: i=1; AL+hErHCnffAOixdEyWT1sGIpAz0f1seFR0+9Tm2V0cae0/Xku9aRn0KS44pxvu8tOSHJBJDzW9TbJw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAgLcDjSYAhC1ABGUFBg0JJ3+UA6deTZuAcGnQInpN37f75n3l
-	vNSduOrMVvwTsB5C6bTdwqt4Mw/zR3TT0tXNpntmlEewHxoM7fra7QkV
-X-Gm-Gg: AZFdTZeyGzbf6xJ7uLXz7zzHnf7/WhZ3YEhqWguOWrNf5aoU/xAK5b+DZFbvafpoTD/
-	9wrKzciMqtcsZaJrofJMiT1o272o9EokgHG7hDZcKr6Zi91b72qUAcUOVeCrCZGJi3azaFJdMni
-	VxqA/qSvS4JI9Y9unbZ66C7Bvg8N9dAPreLD4b9udKd9+7bdtkHljeUqnmFpppbVg3eTwKkNNyP
-	/UYWC68u6GNWLDXLS86G3+k5XcEyXBg7s+H0kquhb3VWsXGEqoRG9fcQGPoM6GPa6/heqTDqEcJ
-	+z4wGtvM9ie60MZ/UOPG6KhfUCu06o4AMWQbf4LzykVBLlOeTcijXChurhL3RzpdF//cKSpPDn1
-	r+oKXTNmRiJGBWDHslcGfsH45/e99t7JqxC1HVdmqc+fKf4jqo0jB4VQYc1y2+tFciOWmT8fBZm
-	+os2iae7y3cDy1PoX2LpqYxM5+jf/Xvyi2IGaeLR+jZdssGJxSpBPSG9KacKTXsWIR5QzpUN3aZ
-	9J9DOiEJ/pyYIc2NU+WhitPHLNrkjVjDrurBkV86rkbqBZcxeVNSfvKxLooHS9WgenjHGEdGGZn
-	oh9VwnOn2w+gH7N5EzYBTSYP/RnbdwXDD4c=
-X-Received: by 2002:a05:6000:988:b0:4a7:5eea:fd1b with SMTP id ffacd0b85a97d-4d1ebca09f3mr26141226f8f.49.1796748361388;
-        Tue, 08 Dec 2026 08:46:01 -0800 (PST)
-Received: from smtpclient.apple ([45.128.223.51])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73f2sm205106f8f.8.2026.12.08.08.45.56
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:46:00 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHrSwix
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF6F1F00A04;
+	Tue,  8 Dec 2026 16:47:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748453;
+	bh=wFWIr8AeHFqIWU0xlxufbZimZ6DktRm3hf3yLEP3j2I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cNHrSwixTRX8qQOZTeEkG6jDw+VpSOnKpKv1lv6rhcR3X92i6xT5d/IG8aEyR8NVM
+	 NFZG0nPbSJytUNFDMp2ZRAqMXaOVNNHx9jCqncl5qtjuUItcuaigw8F+KCbARtt9/3
+	 YI60XKQOSM6RaPa7Ut0zsXsDKSQsIQ1aSoibaLOzOuMk7xbJx1XFbSO6oXmwp2zgiD
+	 o95OTlp6s/4iROx9yRuNEJnpBPAlJ/eqptSH+wAVTwDDgSnv5jRB5cHXoUdlYIo69g
+	 ZhPwrhmj6In6UPWLkrCDEKwh7a1Mi3qObsgXJFiDQEfQ3aSR1Gzy5cC2jK5N972P4L
+	 n0Pd1I4Ne9qBA==
+Subject:
+ Re: [PATCH net 3/3] bnxt_en: Return XDP_TX fragments when freeing a TX ring
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
+ ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, dw@davidwei.uk,
+ horms@kernel.org, gospo@broadcom.com
+Date: Tue, 08 Dec 2026 16:47:32 +0000
+Message-ID: <179674845216.3148.13385347588182111157@kernel.org>
+In-Reply-To: <20261207163704.3826223-4-bjorn@kernel.org>
+References: <20261207163704.3826223-4-bjorn@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,60 +66,177 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCH net v5 2/2] net/sched: cbs: use atomic64_t for idleslope
- and sendslope
-From: Jack Wang <163wangjack@gmail.com>
-In-Reply-To: <20261206133353.7315f255@pumpkin>
-Date: Wed, 9 Dec 2026 00:43:46 +0800
-Cc: andriy.shevchenko@linux.intel.com,
- vinicius.gomes@intel.com,
- jhs@mojatatu.com,
- xiyou.wangcong@gmail.com,
- jiri@resnulli.us,
- davem@davemloft.net,
- edumazet@google.com,
- kuba@kernel.org,
- pabeni@redhat.com,
- horms@kernel.org,
- victor@mojatatu.com,
- mhm.dawod@gmail.com,
- esalomatkina@ispras.ru,
- netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <1E6556D9-541C-46B0-9E36-E02278A01D29@gmail.com>
-References: <20261205073304.86227-1-163wangjack@gmail.com>
- <20261205073304.86227-3-163wangjack@gmail.com>
- <axPz7kAf0hEBQa-v@ashevche-desk.local>
- <B815AF4F-9212-46D2-914C-E5A3392EA7AF@gmail.com>
- <20261206133353.7315f255@pumpkin>
-To: david.laight.linux@gmail.com
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
+MIME-Version: 1.0
 
-On Sun, 6 Dec 2026 13:33:53 +0000, David Laight wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> Does that actually work?
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Yes, unlike READ_ONCE(), atomic64_read() and atomic64_set() prevent =
-64-bit tearing.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 32bit x86 would have to use cmpxchg to do a 64bit read in a single =
-instruction.
+- [Medium] The new synchronize_net() in bnxt_tx_queue_stop()
+  (bnxt.c:11888) only waits for NAPI polls already running.
+- [Low] The commit message and the Fixes: tag point at different commits.
 
-On 32-bit x86 they use lock cmpxchg8b.
+--
 
-I verified this on a 32-bit SMP kernel (ARCH=3Di386) under =
-qemu-system-i386 -smp 2, testing concurrent cbs_change() and TX dequeue =
-in cbs_dequeue_soft():
+bnxt_en: Return XDP_TX fragments when freeing a TX ring
 
-- Before Patch 2: objdump confirms 64-bit accesses compile into two =
-32-bit mov instructions. Using tc to change sendslope between 0 and -1 =
-(with an injected delay) produces torn reads in cbs_dequeue_soft(): =
--4294967296 (0xffffffff00000000) and 4294967171 (0x00000000ffffff83).
+This patch makes bnxt_free_one_tx_ring_skbs() return the fragments of
+in-flight multi-buffer XDP_TX frames to the RX ring's page pool. It also
+adds a synchronize_net() in the TPH path of bnxt_tx_queue_stop(), so NAPI
+can finish completions it already saw before the TX ring is reclaimed.
 
-- After Patch 2: no torn reads occur, and objdump shows =
-atomic64_read_cx8 and atomic64_set_cx8.
+> Close is not affected, as the NAPI handles the completions of a freed
+> ring before its completion ring goes.
 
-Thanks
-JW
+[ ... ]
+
+> Fixes: a7559bc8c17c ("bnxt: support transmit and free of aggregation buffers")
+
+[Severity: Low]
+
+Does this Fixes: tag point at the right commit? The message places the
+leak only on the TPH queue restart path and says close is not affected.
+
+The TPH block in bnxt_tx_queue_stop() came from fe96d717d38e ("bnxt_en:
+Extend queue stop/start for TX rings"). That block calls
+bnxt_hwrm_tx_ring_free(), bnxt_hwrm_cp_ring_free(),
+bnxt_free_one_tx_ring_skbs() and bnxt_clear_one_cp_ring().
+
+The synchronize_net() hunk sits inside that block, so it can't apply to
+trees without fe96d717d38e. The previous patch in this series fixes the
+same function and uses Fixes: fe96d717d38e.
+
+The bnxt_free_one_tx_ring_skbs() change also runs on close/reset through
+bnxt_free_tx_skbs(). That might justify the older tag, for example close
+with BNXT_NO_FW_ACCESS, where no ring free is sent. The message doesn't
+give that reason, though.
+
+Should the tag be fe96d717d38e, or include it? Alternatively, could the
+message explain which pre-TPH path a7559bc8c17c covers?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index a998d5c0a7022..1bb77f0ab7ce3 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
+>  			continue;
+>  		}
+>  
+> +		/* The head of an XDP_TX frame stays on the RX ring, but its
+> +		 * fragments go back to the page pool only on completion, see
+> +		 * bnxt_tx_int_xdp()
+> +		 */
+> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
+> +			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
+> +
+> +			last = tx_buf->nr_frags;
+> +			tx_buf->action = 0;
+> +			for (j = 1; j <= last; j++) {
+> +				tx_buf = &txr->tx_buf_ring[(i + j) &
+> +							   bp->tx_ring_mask];
+> +				page_pool_put_full_page(pool, tx_buf->page,
+> +							false);
+> +				tx_buf->page = NULL;
+> +			}
+> +			i += last + 1;
+> +			continue;
+> +		}
+> +
+
+[ ... ]
+
+> @@ -11862,6 +11882,10 @@ static void bnxt_tx_queue_stop(struct bnxt *bp, int idx)
+>  
+>  		bnxt_hwrm_tx_ring_free(bp, txr, true);
+>  		bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
+> +		/* The NAPI may still complete frames it saw before the ring
+> +		 * free, so let it finish before freeing what is left
+> +		 */
+> +		synchronize_net();
+>  		bnxt_free_one_tx_ring_skbs(bp, txr, txr - bp->tx_ring);
+
+[Severity: Medium]
+
+Can NAPI still touch txr->tx_buf_ring while bnxt_free_one_tx_ring_skbs()
+walks it here?
+
+synchronize_net() only waits for polls that are already running. NAPI on
+this bnapi is still enabled at this point. bnxt_queue_stop() disables it
+only after bnxt_tx_queue_stop() returns:
+
+bnxt_queue_stop() {
+    ...
+	bnxt_hwrm_rx_ring_free(bp, rxr, false);
+    ...
+	if (bp->flags & BNXT_FLAG_SHARED_RINGS)
+		bnxt_tx_queue_stop(bp, idx);
+
+	/* Disable NAPI now after freeing the rings because HWRM_RING_FREE
+	 * completion is handled in NAPI to guarantee no more DMA on that ring
+	 * after seeing the completion.
+	 */
+	napi_disable_locked(&bnapi->napi);
+    ...
+}
+
+The RX ring is freed with close_path == false, so RX has no completion
+fence. A poll that starts after synchronize_net() could still handle
+leftover RX completions. That could be the has_more_work repoll in
+bnxt_poll_p5(), a ksoftirqd-deferred poll, or busy poll. Such a poll can
+reach:
+
+bnxt_rx_xdp()
+  __bnxt_xmit_xdp()
+    bnxt_xmit_bd()
+    tx_buf->action = XDP_TX
+
+That path doesn't check txr->dev_state. Its stores to nr_frags, the frag
+tx_buf->page entries and action are not ordered against the plain reads
+in the new XDP_TX branch above.
+
+Suppose a frame is posted after the walk has passed its slot. It can
+never complete, because the HW ring is already freed, and
+bnxt_tx_queue_start() resets tx_prod/tx_cons. Wouldn't its fragments
+then stay in flight after the page pool is destroyed? That is the leak
+this patch is meant to close.
+
+On weakly ordered CPUs, could the walk see action == XDP_TX before the
+frag page stores are visible? It would then call
+page_pool_put_full_page() on NULL, or on a stale page that
+bnxt_tx_int_xdp() already recycled. bnxt_tx_int_xdp() doesn't clear
+tx_buf->page.
+
+There is also the budget == 0 case in bnxt_tx_int_xdp():
+
+	if (!budget)
+		return;
+
+By then __bnxt_poll_work() has consumed the TX completions and the
+HWRM_DONE for the ring free, so the ring free wait returns. Meanwhile
+BNXT_TX_CMP_EVENT stays set and tx_cons stays behind tx_hw_cons. A later
+poll before napi_disable_locked() would walk the same slots:
+
+  If it runs while the reclaim is running, both sides check-then-clear
+  action == XDP_TX non-atomically and could put the same frag pages
+  twice.
+
+  If it runs after the reclaim, it finds action == 0 and calls
+  bnxt_sched_reset_txr(), which turns a queue restart into a full reset.
+
+The new comment says NAPI is allowed to finish and only what is left is
+freed, but the code doesn't seem to guarantee that. Would doing this
+reclaim after napi_disable_locked() in bnxt_queue_stop() close these
+windows?
+
+>  		bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207163704.3826223-1-bjorn%40kernel.org
