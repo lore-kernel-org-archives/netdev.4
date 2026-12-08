@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796712629;
-	b=Umm0TSUkcVfaIBqcRLiJGN4Bm967/t/bmhhaNASriFP0+R7MHAmVCPeSYLtpjpMpO8de
-	 BK3iLrIjhf6LSfa6ePg8Wg6l99CbT3Vn6EbzI49cCj0X2D/ReqqureWNVsmO9F2fBlK8C
-	 2S5Gm0mcWG6c0MDc2vzJysKjfcMuN+Gk+49ZK6wgehpeWU0fgVygpcsnfxkbwbDld5n2X
-	 Iby1FdTnSbVG6paTaUu8I9MYz719nVxCtZwN1q05bmZn6XzN03APH9W5ceIYs/HL0oZ5i
-	 Wf4clUcWeHy7AgBAmYI9B40l/LkYh3pfpEO2DZWLyCChs15nGWR1/V9GTzqMglubXcg==
+	b=B1qu7CmbnWneZkj+Z/qr4oM0khuEV1X7b/DeNeBdXTYcABfYDRy7IGId3UsPb/1LFX7c
+	 i8M62J9+DgmwWYVykGTfLfxS5JM5J9elSO9wCX45CIe19ztWlYxaU5AuYVNH8Dg5XbEfp
+	 9DagMafpucBLuswrPXljh7FjGmoHpguxoEkZ6wsOt6yD8zIe/6y82TdLVDZFyr8v8q7HM
+	 xGrfMLQeIVeY2JuF4NiwQIzwkc471UmyY7e9eO8EwUAFGZ1Ld1qpkEURnVzBgxeJUIHBg
+	 vKcj2LYCmqfVoqa/6035a6PcX7c6UGFwQzPELWyLb5W0PmFT/PmbjY9ErNJxUeuAzXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796712629;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gxODX1iIiWaLrq14bZFTuhpBBG1Xo9mMra+0o3wlj5Q=;
-	b=HOXWc3snDZTDxBGuvLUNFDXsc3T1DjcijHqb9lVF+y1EGnr0rkZ32KQtihLivAesRk7t
-	 C2ilCZDz3JIEvNzH3642PzRjLWG2MhOqgZIHfKumYrRYwO2mHmZ++vqjYEL3BramEIW8m
-	 l1E6IVltGqwlsPY8QfalDXIZlATREIkHSIhra1JxAPxLLQUc1OjQVObkBtsM1tlIhjX/h
-	 yCWXXB1acpk2aw1D578CRvG6AtCAAsygUWBrNx8YwThUZ74I5IJpcE63KSIZHJG2l8zp0
-	 eREaxjZ7ZFm2t7wweEzz1Z3Y/QlePRwxdFxZOYitURqqb1zbSL6Yplvs1tsbfWWkV9A==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VKv17rKnLRnohhkwjJYku7asaklnWLNtVUsP+kthBcQ=;
+	b=MCIp7/lHHiUqyhk2Wy17l6SKxcPZLoib8z9xoil5BwnvnFPFz8XsFaDbteCbrhNfl87s
+	 FA1m21vFG04o354LvQT/TI+hcltuDgC2j87bxvNix5x3G0EkeNpBR8Cmv8++eQdI8LGQM
+	 R7c3R7GRJaXtkoS9HN0+ThmYL9+GTSQdTC7OKgmDaCvUZ9yAuCa087tV2GOe6K/mpAhYS
+	 rtOdmuaE0euqHf9tztBsLXrFZJZiSnPM32emdxnDrJaidrJOgjlikEHQP/Kbn0F0JQ86S
+	 n9ZqojLLgrfk4tCtPM67/gZ1qNP0m4cdskCKCa0MTUwoTBHfqa2GJukP5SpA8qMo3rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=simonwunderlich.de;
 	spf=pass smtp.mailfrom=simonwunderlich.de;
-	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=2kBxwxVe;
+	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=hsm+5tbS;
 	arc=none smtp.remote-ip=23.88.38.48
 Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0F78D606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:50:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F78D606A31D
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1D308606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D308606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=2kBxwxVe
-Received: from kero.packetmixer.de (p200300fa270D42809A8A1462DC104A4C.dip0.t-ipconnect.de [IPv6:2003:fa:270d:4280:9a8a:1462:dc10:4a4c])
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=hsm+5tbS
+Received: from kero.packetmixer.de (p200300fA270D42809a8A1462Dc104a4c.dip0.t-ipconnect.de [IPv6:2003:fa:270d:4280:9a8a:1462:dc10:4a4c])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 8EFEFFA039;
-	Tue, 08 Dec 2026 07:50:19 +0100 (CET)
+	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 5877AFA0B2;
+	Tue, 08 Dec 2026 07:50:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796712619;
+	s=09092022; t=1796712620;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=gxODX1iIiWaLrq14bZFTuhpBBG1Xo9mMra+0o3wlj5Q=;
-	b=2kBxwxVe1hFMb02BLOyvsSBNtVGgWYwg84MF9SG2+zOZ3GloTfHyDOQpoOFeHVBMR8K52v
-	aRr65+TcthndYTLuuIzb9aJ5FZqn7b5pqD2SxwVyKIHJZIUTeVK83ZjqWEpxnwfF0bHcol
-	mfORTt2SKQV/nYQFI0uNrTNSm47yWdChitMfmyFOVWhBGiFAR1p6LVz6tauKxTKGL8e60U
-	Yx4+uyorG2wx7FaPXvhYGxDq+vvSOZGfuNDIyvjtey1X3SBjMA8Z76eR4xrZ5AOXUvA7S4
-	Y9RQypUhOf0oUoGIKnaMaroHK2fW8PjMZiMmRFBvkeB59lKp75R2fTJrFoLwdw==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VKv17rKnLRnohhkwjJYku7asaklnWLNtVUsP+kthBcQ=;
+	b=hsm+5tbSBZ5WH2uiB2sriK5e3PlHZB8IKuEzNEH/POEvSb3KpyHW/i7Tqj9HHBnkYesZ4F
+	oFcc1cIPmhYSPQDE3vo/mVVlvqkRofIw2158UqhwY69TOBAJxpPq7YtKVOFyIG4sMX92md
+	n0bZDTBeMv7EOO9HxPgY69X3kMpGB/YkqSf7EmWtDUw/FFBdI9UESxuvWBsRf327K54UIQ
+	teq979TDmdBOD5ACxTIAOR1xJQcWa35dCXXzdDmtYBJG9+XAytVSoFu1YAMR35qV5a0Qbm
+	oJYzoEjA0x2Yf0LyaIelwHx7JCLfb732umcAdTaFmDRn5pkXelsfNu/coeyTFw==
 From: Simon Wunderlich <sw@simonwunderlich.de>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -57,11 +59,15 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
 	b.a.t.m.a.n@lists.open-mesh.org,
+	Sven Eckelmann <sven@narfation.org>,
+	David Lutz <kpanic@ff3l.net>,
 	Simon Wunderlich <sw@simonwunderlich.de>
-Subject: [PATCH net 0/1] pull request: batman-adv 2026-12-08
-Date: Tue,  8 Dec 2026 07:50:16 +0100
-Message-ID: <20261208065017.2848256-1-sw@simonwunderlich.de>
+Subject: [PATCH net 1/1] batman-adv: clear skbuff timestamp on send
+Date: Tue,  8 Dec 2026 07:50:17 +0100
+Message-ID: <20261208065017.2848256-2-sw@simonwunderlich.de>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208065017.2848256-1-sw@simonwunderlich.de>
+References: <20261208065017.2848256-1-sw@simonwunderlich.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,35 +79,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dear net maintainers,
+From: Sven Eckelmann <sven@narfation.org>
 
-here are is a small bugfix for batman-adv which we would like to have integrated into net.
+When a packet is forwarded, it can contain a tstamp in CLOCK_REALTIME. But
+fq's scheduler expects a the CLOCK_MONOTONIC timestamp. If the timestamp
+wasn't reset, it will simply drop the packet (horizon_drops).
 
-Please pull or let me know of any problem!
+commit 8203e2d844d3 ("net: clear skb->tstamp in forwarding paths") already
+fixed this problem for the IPv(4|6) code base. A similar approach is taken
+here with the more skb_clear_tstamp() helper function.
 
-Thank you,
-      Simon
-
-The following changes since commit a137095419b4be0b204a11af4f1cea872ea262e9:
-
-  batman-adv: tt: limit local table to single TVLV response size (2026-10-30 10:11:27 +0100)
-
-are available in the Git repository at:
-
-  https://git.open-mesh.org/batadv.git tags/batadv-net-pullrequest-20261208
-
-for you to fetch changes up to 29430956eb5720ab86a57cd1b6118eaa795bfdd5:
-
-  batman-adv: clear skbuff timestamp on send (2026-11-02 21:07:02 +0100)
-
-----------------------------------------------------------------
-Here is a batman-adv bugfix:
-
- - clear skbuff timestamp on send, by Sven Eckelmann
-
-----------------------------------------------------------------
-Sven Eckelmann (1):
-      batman-adv: clear skbuff timestamp on send
-
+Fixes: fb420d5d91c1 ("tcp/fq: move back to CLOCK_MONOTONIC")
+Reported-by: David Lutz <kpanic@ff3l.net>
+Closes: https://www.open-mesh.org/issues/489
+Tested-by: David Lutz <kpanic@ff3l.net>
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+---
  net/batman-adv/send.c | 1 +
  1 file changed, 1 insertion(+)
+
+diff --git a/net/batman-adv/send.c b/net/batman-adv/send.c
+index 929b6dd34c10..97d5e72a8b59 100644
+--- a/net/batman-adv/send.c
++++ b/net/batman-adv/send.c
+@@ -92,6 +92,7 @@ int batadv_send_skb_packet(struct sk_buff *skb,
+ 	skb->protocol = htons(ETH_P_BATMAN);
+ 
+ 	skb->dev = hard_iface->net_dev;
++	skb_clear_tstamp(skb);
+ 
+ 	/* dev_queue_xmit() returns a negative result on error.	 However on
+ 	 * congestion and traffic shaping, it drops and returns NET_XMIT_DROP
+-- 
+2.47.3
+
