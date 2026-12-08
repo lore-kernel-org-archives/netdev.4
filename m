@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695079;
-	b=ce/PCzVCL6IcIGcjjrxYvBHbzb4TCUW7Rym0R2Cg726h1TRDyfZZw+koZwWaRCZ/N4wa
-	 Qq7Bfo2a05lt3eK2zpHmpsyKbwdWua7KzihGSRqQJvO8P1yMs//ZSo59ujrKlWVVHAvLv
-	 VanLP7tvlpgGu5IGZxEIflU5qc7vQln6UkZINbUPAsfO8WDS45AVICl/1yHrpwhCYD1BP
-	 kFvoq7E+ZfHaj/Hv+5ozqQDtuYp+BFV3Yujwl4uBrC74Sdbw8shkNGLRM3YRhkLC9Kixx
-	 09yUyyIn8ex1MpZDMRx6e7E3cJM4r6izhHh/dBqZhXY4AUGLyqXM0tdvxvskVdZ6XHg==
+	t=1796695074;
+	b=0pMsI6tJrTWfsmreAhw7k2uDjGhjCW4H6G/C4wlFUbh4lSn57O4cyLqzo/YhpcmF5r0z
+	 rttYbXMjwToibB6OdOQc+xbEyGpjp+XMS8lsOVnZviujS1FA/KsQPvoJ0c2+sI+I3XjrO
+	 LTvfZ2aMlvT33l0FiFvnpC1s9fcRe8LB2MvvzR1cpsv/glu1yIDbwaNmqHVgc5yqkBeuc
+	 olXZdETFzRF35nw02SDiQwds12mXK7ABsJ7aGBC/d8dMWorlJHl7qB0VhTAANzv+sUBra
+	 a2kYgPbJD0BaS+uPZPWFwIqWjZAg659zfTyrT4porDYKpr1NhKxDpU1biZMdOdVIJog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695074;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=u71YMcuXbYiqGww6VQynaVqgLkg0cuckwzFUuusIVsA=;
-	b=RBL0PInvtDX2WPnm75QbJJNDg6xZwFKUZNvyzzMwz4XMb7PTvvvcsTuDw5YiOSxrp1rF
-	 KamHlDZCqnRcPWElThH2/Zv/k6Bnjk5F1uWFbK0TA/pPMmuvFUXY0tuQEbh+EZQnjOhUb
-	 Lnup9DmkKWPvZlWbpGBUOwJ7h3rbVxPNYMfzxvxdRXP6iJ0EFhq/5ZJmX5keiJuDqL6uh
-	 C6uf7yWshbHwBO9ig2ETL08yvKwbSyc+BAdu16d/NueN9+wbs5jlhuGFXNC8ShvgFxvJa
-	 iFekWua+CcMOPttHMQdCCTpnXQOfFa5BAA8xkMD9jrxO6wn7/oKWl6K3RIjKbjG4SvA==
+	bh=wrP4vz3B+dQ/LVpPXlagkEppDDhP38RY/qTzYw4Y+h0=;
+	b=Yxu2qEoCzu1sAtFlnaogfgxHEJowspmU7XPUrH9+2gFkLpitXm13xFePlKU0YVq8aDgP
+	 gdaAB1pFZEGIXl1UjnoMdmRKC59bcHvJdVbs099YdD9NHzOF3fEGGw6mPpOAcWdcp/xbK
+	 +gFrcBgic0DshliZrO5FODIUQm3EOiZn5KPRKGPzEDqiWBa4VtmL9BclOWDocev5j8ILi
+	 cob9iwzknWCYbG96XNX4tvxbgXBuJyHPC+UF+koX0Rw37NXAg+iF5NxDpEdVjqrykPBnL
+	 CqFoM9/ush0gHSYbmp/zJ6CfzJunUbDoAMhL2i1vSvMi+dVy9nSIHKQjvBKGu8Kc0Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A105260A2620;
-	Tue,  8 Dec 2026 01:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A105260A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358DD606A334;
+	Tue,  8 Dec 2026 01:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358DD606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 8 Dec
- 2026 09:57:45 +0800
+ 2026 09:57:44 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Tue, 8 Dec 2026 09:57:45 +0800
+ Transport; Tue, 8 Dec 2026 09:57:44 +0800
 From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Tue, 8 Dec 2026 09:57:50 +0800
-Subject: [PATCH RESEND net-next v7 7/7] net: ftgmac100: Allow building on
- ARM64
+Date: Tue, 8 Dec 2026 09:57:44 +0800
+Subject: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
+ Aspeed compatibles standalone
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-support_ast2700-v7-7-02c08cf464e5@aspeedtech.com>
+Message-ID: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
 References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
@@ -63,95 +63,157 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
  Dumazet" <edumazet@kernel.org>
 CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
-	Andrew Lunn <andrew@lunn.ch>
+	"Conor Dooley" <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=3621;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=4688;
  i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=HafZf0aiUWmD0Fi5q+ou5M3phG1DMBwwH5tj0bJIQoA=;
- b=RFx0sOarami/LUMwloZZ8U/vq6SmKiNbspj5UkT2LRyNBhm5Dj+0e21rTZgqYCGkyMG+oHVjW
- CQvkyjvgNWAAwc9+xQocD/t/2c7XDYi3lPI2gg/GVOAsvdVY8iVKf/U
+ bh=K5W2mQHx5jCP/N+qAmNuca+A8h1CazpOKRjpttK+X+E=;
+ b=uAucxpod7hO2Lz6q0CRIEcMG0ToIAKggLi2piA09+d32J8UCPP9AebC4+/fu8BIjOMq1YZlwV
+ LvpMAsk46nHDo64nSjYLrgdwufAar2P/QOjjiWrtI+gfgYlxv4gERSi
 X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
  pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-Allow the Faraday vendor menu and FTGMAC100 driver to be selected on
-ARM64 so AST2700 platforms can enable the MAC. The driver now programs
-the upper DMA address fields, so it no longer needs to be marked BROKEN
-for 64-bit builds.
+The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
+compatibles are currently only valid when paired with the generic
+"faraday,ftgmac100" fallback: if a node ever bound through the
+generic entry alone, ftgmac100_probe() would set
+rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
+BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
 
-AST2700 has no dedicated MACH_ASPEED_G7 symbol; unlike the 32-bit
-generations it is only gated by the common ARCH_ASPEED symbol. On
-32-bit Aspeed platforms, arch/arm/mach-aspeed/Kconfig nests
-MACH_ASPEED_G4/G5/G6 under "if ARCH_ASPEED", so MACH_ASPEED_G6 already
-implies ARCH_ASPEED and is redundant once ARCH_ASPEED is part of the
-condition. Drop it and select MDIO_ASPEED directly on ARCH_ASPEED.
+Make each of them a standalone compatible instead, so none of the
+Aspeed compatibles require the generic fallback alongside them.
 
-This does widen the MDIO_ASPEED select beyond AST2600: it is now also
-selected for AST2400/AST2500, which keep driving their embedded MDIO
-controller from FTGMAC100 itself and have no MDIO node for this driver
-to bind to, so it is built but stays unused there. Update the
-MDIO_ASPEED help text to describe this.
+Now that the Aspeed compatibles no longer need the generic fallback,
+also constrain the clocks and clock-names properties per compatible
+instead of leaving them generically optional: aspeed,ast2400-mac takes
+exactly one clock, aspeed,ast2500-mac and aspeed,ast2600-mac take one
+or two, and the plain faraday,ftgmac100 compatible takes none. Require
+clock-names whenever two clocks are listed.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
 ---
- drivers/net/ethernet/faraday/Kconfig |  7 +++----
- drivers/net/mdio/Kconfig             | 16 ++++++++++------
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ftgmac100_of_match[] has had dedicated entries for AST2400, AST2500,
+and AST2600 since commit 03a2aba50b2c ("net: ftgmac100: List all
+compatibles"), so there is no known kernel + devicetree combination
+where a node has actually bound through the generic entry and gotten
+the wrong EDORR bit. This part is a binding correctness fix, not a fix
+for an observed failure.
 
-diff --git a/drivers/net/ethernet/faraday/Kconfig b/drivers/net/ethernet/faraday/Kconfig
-index 474073c7f94d..9acc2d260c1f 100644
---- a/drivers/net/ethernet/faraday/Kconfig
-+++ b/drivers/net/ethernet/faraday/Kconfig
-@@ -6,7 +6,7 @@
- config NET_VENDOR_FARADAY
- 	bool "Faraday devices"
- 	default y
--	depends on ARM || COMPILE_TEST
-+	depends on ARM || ARM64 || COMPILE_TEST
- 	help
- 	  If you have a network (Ethernet) card belonging to this class, say Y.
+Note that arch/arm/boot/dts/aspeed/aspeed-g4.dtsi, aspeed-g5.dtsi, and
+aspeed-g6.dtsi still declare their MAC nodes with the two-string
+"aspeed,astXXXX-mac", "faraday,ftgmac100" compatible, so this will make
+dtbs_check warn against those files until the redundant fallback
+compatible is dropped there as well. That .dtsi change will be sent as
+a separate series through the Aspeed/arm-soc tree, since dt-bindings
+changes don't go through that tree.
+---
+ .../devicetree/bindings/net/faraday,ftgmac100.yaml | 71 +++++++++++++++++++---
+ 1 file changed, 61 insertions(+), 10 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+index d14410018bcf..9d352e3686aa 100644
+--- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
++++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+@@ -11,14 +11,11 @@ maintainers:
  
-@@ -28,11 +28,10 @@ config FTMAC100
+ properties:
+   compatible:
+-    oneOf:
+-      - const: faraday,ftgmac100
+-      - items:
+-          - enum:
+-              - aspeed,ast2400-mac
+-              - aspeed,ast2500-mac
+-              - aspeed,ast2600-mac
+-          - const: faraday,ftgmac100
++    enum:
++      - faraday,ftgmac100
++      - aspeed,ast2400-mac
++      - aspeed,ast2500-mac
++      - aspeed,ast2600-mac
  
- config FTGMAC100
- 	tristate "Faraday FTGMAC100 Gigabit Ethernet support"
--	depends on ARM || COMPILE_TEST
--	depends on !64BIT || BROKEN
-+	depends on ARM || ARM64 || COMPILE_TEST
- 	select PHYLIB
- 	select FIXED_PHY
--	select MDIO_ASPEED if MACH_ASPEED_G6
-+	select MDIO_ASPEED if ARCH_ASPEED
- 	select CRC32
- 	help
- 	  This driver supports the FTGMAC100 Gigabit Ethernet controller
-diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-index 6f272fae4bb5..ec1794cc64b0 100644
---- a/drivers/net/mdio/Kconfig
-+++ b/drivers/net/mdio/Kconfig
-@@ -50,12 +50,16 @@ config MDIO_ASPEED
- 	depends on OF_MDIO && HAS_IOMEM
- 	help
- 	  This module provides a driver for the independent MDIO bus
--	  controllers found in the ASPEED AST2600 SoC. This is a driver for the
--	  third revision of the ASPEED MDIO register interface - the first two
--	  revisions are the "old" and "new" interfaces found in the AST2400 and
--	  AST2500, embedded in the MAC. For legacy reasons, FTGMAC100 driver
--	  continues to drive the embedded MDIO controller for the AST2400 and
--	  AST2500 SoCs, so say N if AST2600 support is not required.
-+	  controllers found in the ASPEED AST2600 and AST2700 SoCs. This is a
-+	  driver for the third revision of the ASPEED MDIO register interface -
-+	  the first two revisions are the "old" and "new" interfaces found in
-+	  the AST2400 and AST2500, embedded in the MAC. For legacy reasons,
-+	  FTGMAC100 driver continues to drive the embedded MDIO controller for
-+	  the AST2400 and AST2500 SoCs. AST2700 has no dedicated MACH_ASPEED_G7
-+	  symbol and is only gated by ARCH_ASPEED, so FTGMAC100 now
-+	  unconditionally selects this driver on every ARCH_ASPEED platform,
-+	  including the older AST2400/AST2500 SoCs where it has no MDIO node to
-+	  bind to.
+   reg:
+     maxItems: 1
+@@ -88,22 +85,76 @@ allOf:
+     else:
+       properties:
+         resets: false
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: aspeed,ast2400-mac
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++        clock-names:
++          maxItems: 1
++      required:
++        - clocks
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - aspeed,ast2500-mac
++              - aspeed,ast2600-mac
++    then:
++      properties:
++        clocks:
++          minItems: 1
++          maxItems: 2
++        clock-names:
++          minItems: 1
++          maxItems: 2
++      required:
++        - clocks
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - aspeed,ast2400-mac
++                - aspeed,ast2500-mac
++                - aspeed,ast2600-mac
++    then:
++      properties:
++        clocks: false
++        clock-names: false
++  - if:
++      properties:
++        clocks:
++          minItems: 2
++    then:
++      required:
++        - clock-names
  
- config MDIO_BITBANG
- 	tristate "Bitbanged MDIO buses"
+ unevaluatedProperties: false
+ 
+ examples:
+   - |
++    #include <dt-bindings/clock/aspeed-clock.h>
++
+     ethernet@1e660000 {
+-        compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
++        compatible = "aspeed,ast2500-mac";
+         reg = <0x1e660000 0x180>;
+         interrupts = <2>;
++        clocks = <&syscon ASPEED_CLK_GATE_MAC1CLK>;
+         use-ncsi;
+     };
+ 
+     ethernet@1e680000 {
+-        compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
++        compatible = "aspeed,ast2500-mac";
+         reg = <0x1e680000 0x180>;
+         interrupts = <2>;
++        clocks = <&syscon ASPEED_CLK_GATE_MAC2CLK>;
+ 
+         phy-handle = <&phy>;
+         phy-mode = "rgmii";
 
 -- 
 2.34.1
