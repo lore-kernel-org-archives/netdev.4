@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711823;
-	b=fOJrm9XohwZcYSnBjGzCd8GtZDo1fan1M4Fo4FU94GIuVJLTrf/nHoj8CVjQx0yQ7h7h
-	 EOjNclYZYXg5kvAb1LEcrv/IG5uMEdQqGJWeZG5UKHb7tY04XBZXrs5nruboWS+AZIbB0
-	 C8x4ocUPJ+yxgjmx2BK4PSAF9xsYaOrpBm0MKZNXLZrVmH4ge3UI2c5Nxx20LFe7vQ6DF
-	 GJ7ZSdAw48i7tbCZ/XvivIa4r4RiHsxuSl6EUR77kgUVuINRyTc1kwJxACc+T+XXPD7Yv
-	 REDiiJ5NizHEWco3vKr6Vqup4J8dUxfhFyh0aqzQWSIiCx1zfe29I/WkDk4w2ikTxSQ==
+	t=1796711868;
+	b=yXeDwbC1iN7UYK3NVmGv2keQnz4+pjFK/3xkWU6E8NPsVQBIqbXZwe+e4VnVxjsTAjlj
+	 rb+oUY2kzOUtmIV5iRWjsiGR3/yIFeAJoqSBT8bPExr0PCxGENskq7T3kK9WMyIRAgq/R
+	 xAuvLwyb5lALdgYrsmtv1USJ4/N5Jy8N6gHvbn3KtACYFVmPIT6PkQYV6Wi3pgaaPEH41
+	 hyiOERMLh60FL9AVHlorKcyHyzKL1I76cSPQ3q0Z89GnIWsTKF3hP1aHOTAEiBYMCIkyt
+	 zNl0ALZLm6cOr6zuHJrTtzu0WKRIaTu5QmAEL3ha0evk7CBt974K6m/M1E71hdM6org==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=/zinCIUEp9panaR+i2a8TlcKVcq90idTLO8/yxDenY8=;
-	b=z/BCMsgUHXhyDYQuiES0VLn28qnbHvscnueSOxjJ7gDeikJiUtyp0EJ67Z7g3GUytGl9
-	 TYUmJohM1E3VcaUDeRUhc1J0U2nTdSsz6lofMlzv53qElPgQ9VJ5phgiubbVwFbYuqCVZ
-	 ow1/ai0Jz1+htCQTMrY/fntczpeIRxeYzHe0RopW0lS6fbbm/aeGa3sN9AHgLGe5+zm4X
-	 I5dt6YDdsq4/xXwM2OP7EQ1G+668frrZN/G92Roq4OraMLmmbgzCeMefpE/1O3QwDGTnx
-	 p+uVtIpKRuCk/wkVqArqDQvRirBBtzwLdNg2TyHbkbAqCBpDo0ck+fpzsXadVU+SwxA==
+	bh=JA3NG4ZQFhVFYzRdIoa208Yg7MaDu/3M3wj0H2hsNOk=;
+	b=x35exuMpTHWrv8pXBJGgomkCQhW0ypDs0WTuo/Ouwp7za653vHBfhrSWc8x/vgA2XzWs
+	 BJSoLqXb367bSBV0+NrXyGZPRq/0zdOvByKtF/vS9awHNCvd+YDEvQS9LxqfwmzaW7BVV
+	 tHzxcIPXazfTSEvrDL1XWF+IWKeBF8YwiI7QGixGNTkkz60V5QMZTpK7WLXIMhclmRCyg
+	 prR4FXxpZW6c9xGJsVjb6AnglJ83CLJroKDSseOvKyEHI1XcPjumUkYPps4juoLjyBcrl
+	 MrNLJUQ4XjhBDAhwe/MEsdpXFeZo9ZL8K6LnP4cntQ4vJKKv4X4SAYNklou31Kc/b8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Uk33De/Y";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="auf036/9";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DB9606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9DB9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7655606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7655606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uk33De/Y
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so5897938eec.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:37:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=auf036/9
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso7474422eec.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:37:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711822; x=1797316622; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796711867; x=1797316667; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/zinCIUEp9panaR+i2a8TlcKVcq90idTLO8/yxDenY8=;
-        b=Uk33De/YWKcRkJN8I25eEplQYHf2HAUwAFTZHxjvduWJkPLMp8Yp7uDeg2VDJUEKN3
-         WNMja/sc02tCtfq1AxT+E1cJOlqMAB6Y49tpHS746P2ytQTAIZtAK77rxeTvS1Zv+nxD
-         rGs6itjrd30CJTS5Owsxw3U+pvp9LPcJsQaJmNHlBolc+nspudO2Og0nxzCF31ubM6cH
-         pPsVGj68ZAUaMoaPOHTuzZIV5bGpDHus6hS6q3uPYdH3tCsAwjS3y0C5kET7ln1y33Eg
-         woBUTyn+x4Dc6b+mftnL2cUGqyDKEaMWetACdecRgM3mKa9xT5Q6ZbGMJEYyE7bylKyM
-         U/9w==
+        bh=JA3NG4ZQFhVFYzRdIoa208Yg7MaDu/3M3wj0H2hsNOk=;
+        b=auf036/9h38YYkVL/1eDwFznZwj9k8c3ufZRboPL9AMHFfFuCxJTFz9w9SSEfr/HO/
+         8912/VyfWIPFgSpGUMv50h7IV/79Xcl+UCcuT0xqUGdBspE6gPl4ImE1wq8srB0DImxt
+         h7aaq4xGsDXr2WSv1ztirAwN8Y/WzvfbptPKYL3wJfEzhigHHKuhVknNKKYanc116LIg
+         VpaZzUq+oyR98pfF+VYHv3aqNoBZIWdTZwb6N6j7VpMtEgFy4Vm7xk9vaUhuWEivvVag
+         D2oDTci5OKD+tlVmAOndV+KhZU8a3aEiHFgWMDpUkPQtEl84tnJ5QTCc/mqtxdpQhiGd
+         bJNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711822; x=1797316622;
+        d=1e100.net; s=20260707; t=1796711867; x=1797316667;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/zinCIUEp9panaR+i2a8TlcKVcq90idTLO8/yxDenY8=;
-        b=XywzqzscbLuOj2XrUziBvdreKGR2K+xw8S0q7jsKc6g15Qn8CUbTa+Ogsu7SF2z9Mf
-         OuHJPef4XATU3NUYhSct+zlFRNqr371N241gD6uARTfaMcWIg3wH1e52STaiiNUtUj1C
-         3hADO0E95ki/f6rEa9i7UK/HX0/xEghpYz3U7qFVd6529tSv+MkPKPe+r4yyzEPHcMsO
-         uo5b3KUqsyEfApNKY8QTidBGq/skx1TYXoLct7Phn67zFur5U0BOPw3haIP/2VJOqpWs
-         0yQ0TjdUy1Wvr9oCZ0if8rTsIkzIH2e0nfqr8yTCBZun69wQBqArqrXp+Sy3ypeNGi8w
-         oQ5Q==
-X-Gm-Message-State: AB4q+uEAJAV+X+PLOPvOoyAA2ycq2SWZxFih3VSZSwfej7aKJ6G009k/
-	B/OoVW36E5MuZCuX7I/5+B5/Z46mkrItsLZKGiDzVxVJuFwTJqLrpa7g
-X-Gm-Gg: AZFdTZfuOamXJWEby8/BjcytfCXqP4kj9RZjnJyxQnpT/F9mgsC1q2JRurzSpqHK6UQ
-	xQfRUvqsmuO3IBItRJwSkI5dk70ScknHf5dGNRDLzMdTvIUEmbK2jzfVH1Fy3ohZv5qwOZEEjn0
-	xcEWrTkTPNIytER1WXL0QvUcl1rQJFnTcu/zNUTbCuD1b/EAeRDvrGPQXjN656t/lLdCJTFDHOv
-	cUYg1A5K7u0mCPoRraHsNAKTJLxtj8qMm3KtMiiOh5MDP2vuRl3W559hQJASgQ6+kCNzwFuL07B
-	4Th4sEl1ZonBFeqIhTVqIJlRIhvxHY/Dq3WNSapN0kCP4fme3iU5u4uxUt6BHONBGJzL+mSEdSh
-	WcEDe+J+OuD2zBomuxtm10uqNrv7t2X3HqUU5gd1tygFEO6QeVtVYK/KnFKFkGTvDTbzHCB8YTV
-	vRGJx1M7tS3xc1OIvrORsgEjF20hKu9/+fdK2nwUsnzD9DPpEHfJyDaTW6fVhwBkCM5Zxpyv+Vj
-	Z6w7VkvAq+XpU8S9KSudQujPEtITquGBO4n3Ha3fMHwHowUFfQLK0dO3rJG+79jCXbSqpIsyj9V
-	SUAGXRMi1N+CIq4PXxP52j+FQq3v
-X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr14045940eec.4.1796711822012;
-        Mon, 07 Dec 2026 22:37:02 -0800 (PST)
-Received: from gmail.com ([2a03:2880:9ff:63::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm56123971eec.0.2026.12.07.22.37.01
+        bh=JA3NG4ZQFhVFYzRdIoa208Yg7MaDu/3M3wj0H2hsNOk=;
+        b=V4cjoA+CCAfSsTZCPizOJaAxopxZhkYgCUhV2ebOWLodgeYShQVzqRWCTxG8FFhwgD
+         qPCiw8RSPY2sDPatQDH1TTHqjnWQcLs/AN9WODAOzhKi0GnN2OrcP6jbAQMsDsn5VUeQ
+         z+EmAQT5VXCgHd6kkyJ1HApcAYhep7PPih3CnfO4qTfBsK+drc+5jA30uaJJXez49yFx
+         K/sFDPUMGvR48OM0iPtcfATn3HGXIo7eSuHZpQG+H8GpzOri6JLuVYZlkIzOdwEfOVWT
+         nBxIbLQpQ230fs/5jHzNuXlw1OAHkcXkZHnXYt6y44pYYkKlHsaw51WgRD7EO9JLmLae
+         03nA==
+X-Gm-Message-State: AB4q+uHMv36iSWgo8kuXrZpyQYi4yaIFq6ueGFRef6vy/GExs4AlmehI
+	VFy2fnxN/pHLK8UTqF+rLnyKVS2zP50xDCgzaHHRJz0cxtOIl/LY7w0u
+X-Gm-Gg: AZFdTZciXx/vJK+e8YlY0hjvJQnyVCSesWVmDUmDSMeeu9Lrr/Ih6P4MuDQOsC0lQQn
+	WJonOvpIwOjpsEqu+wAHn3iZyk2TrDGmh2sBQA73UfK+KBKDzkm3tZfzZ5MZ/xRzbhhmgAScXWd
+	GN6bsod79Mtwt3M+jdPpWGmeF/cQ60y8Dj/VYGXXBA1QKLAwkWpZjYJwGNxhVO/1S0+qxPnma6F
+	htQzzACSf8CWEfST/DcNMaHfEMC35sqeVTa8bsUd4Ssm8XB3Ih7HNSlXJ4BZCJdTrYj7Ou2yrbr
+	tsH/z5MwPggUE6OVoNnRls1aJUrsnoyEx6H05c5+rkpEUWacV5s3y4cXoUuhp7dmlE5dMYOSzOC
+	sIHbuqNqDPu6XUOwrtZpymSSToZq71VMcdKDKW/dgDjrd04lQJ72DCwVWnqK/jxbzt7ZZcx+gQH
+	oD/JWENxkQUFrn+8rlkivKEMaFt+d8rjkLbTNwj7jsEVy8b3wrE3fUDB5iB2L2SdKDwLvUhVRa8
+	Qzvck49FnQq0Whr7BHe4xuFuMImjGR+WDB4QOa/OFaDwJ2u2GC9+iPDUswh9tCEsZrSt38cPa4Z
+	qCKratSeXIoxq9XwFHc4O/NhozaajQsc+fCxe0TuvLr2gdUQOQ==
+X-Received: by 2002:a05:7301:c88:b0:387:3f07:4869 with SMTP id 5a478bee46e88-3875221b1fdmr12010436eec.37.1796711866629;
+        Mon, 07 Dec 2026 22:37:46 -0800 (PST)
+Received: from gmail.com ([2a03:2880:9ff:6b::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm54694972eec.2.2026.12.07.22.37.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:37:01 -0800 (PST)
-Date: Mon, 7 Dec 2026 22:36:59 -0800
+        Mon, 07 Dec 2026 22:37:46 -0800 (PST)
+Date: Mon, 7 Dec 2026 22:37:44 -0800
 From: Narcisa Vasile <narcisav.kernel@gmail.com>
 To: Octavian Purdila <tavip@google.com>
 Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
@@ -98,11 +98,10 @@ Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
 	Jesper Dangaard Brouer <hawk@kernel.org>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2 5/8] net: skbuff, skmsg, strparser: reject
- unreadable frags
-Message-ID: <axeli7les80FO3pc@gmail.com>
+Subject: Re: [PATCH net v2 6/8] tls: handle skb_copy_bits() errors in tls_strp
+Message-ID: <axeluFAxLz14y8XS@gmail.com>
 References: <cover.1796673102.git.tavip@google.com>
- <3f5c2ab345245e8036dbd071a25c675b940356ca.1796673102.git.tavip@google.com>
+ <27e1ce48dfbdf09cb07d47546ca697f15de2098d.1796673102.git.tavip@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,49 +113,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3f5c2ab345245e8036dbd071a25c675b940356ca.1796673102.git.tavip@google.com>
+In-Reply-To: <27e1ce48dfbdf09cb07d47546ca697f15de2098d.1796673102.git.tavip@google.com>
 
-On Mon, Dec 07, 2026 at 08:08:41PM +0000, Octavian Purdila wrote:
-> __skb_to_sgvec() and __skb_send_sock() assume paged fragments are
-> CPU-accessible struct pages and pass skb_frag_page() to sg_set_page()
-> and bvec_set_page().
+On Mon, Dec 07, 2026 at 08:08:42PM +0000, Octavian Purdila wrote:
+> tls_strp_skb_copy() and tls_strp_copyin_frag() wrap skb_copy_bits() in
+> WARN_ON_ONCE() and ignore its return value. When skb_copy_bits() fails
+> (for instance with -EFAULT on unreadable net_iov fragments in the
+> receive queue), tls_strp triggers kernel warnings and advances skb->len,
+> skb->data_len, and fragment sizes over uninitialized pages allocated by
+> alloc_page() or alloc_skb_with_frags().
 > 
-> With queue-based devmem RX (NETDEV_CMD_BIND_RX + flow steering),
-> unreadable net_iov skbs can reach these paths via kTLS TLS_RX or a BPF
-> sockmap attached to the receiving socket:
+> Handle skb_copy_bits() failures generically across tls_strp:
 > 
-> - kTLS TLS_RX calls skb_to_sgvec() via tls_decrypt_sg().
-> - BPF_SK_SKB_VERDICT redirect panics in skb_splice_from_iter() via
->   __skb_send_sock().
-> - BPF_SK_SKB_STREAM_PARSER hits skb_to_sgvec() and livelocks in
->   sk_psock_backlog(), which retries skb_linearize() on any negative
->   return.
-> - strp_recv() maps mid-message pskb_pull() failures to -ENOMEM,
->   re-queuing indefinitely, and does not propagate skb->unreadable onto
->   head when chaining onto head->frag_list.
+> - Return ERR_PTR(err) from tls_strp_skb_copy(), tls_strp_msg_make_copy(),
+>   and tls_strp_msg_detach() so callers distinguish permanent copy errors
+>   such as -EFAULT from -ENOMEM instead of misreporting them or
+>   scheduling tls_strp_wq retries, and clear skb->unreadable on the
+>   freshly allocated readable copy in tls_strp_skb_copy() after
+>   skb_copy_header().
+> - Abort the strparser and return the error in tls_strp_copyin_frag()
+>   (before advancing skb/frag lengths) and in tls_strp_copyin_skb() for
+>   non-ENOMEM failures, and propagate tls_strp_read_copyin() errors from
+>   tls_strp_read_copy().
 > 
-> Fix these paths as follows:
+> Together with the existing skb_copy_bits() check in tls_rx_msg_size()
+> and the skb_to_sgvec() check in tls_decrypt_sg(), this handles
+> unreadable skbs cleanly without adding explicit readability checks in
+> TLS.
 > 
-> - Return -EFAULT from __skb_to_sgvec() when the requested range touches
->   unreadable frags.
-> - Pre-validate the requested range in __skb_send_sock() so no linear
->   prefix is sent before returning -EFAULT.
-> - In sk_psock_skb_ingress_enqueue(), propagate non-EMSGSIZE errors and
->   return -EFAULT before linearizing an unreadable skb.
-> - In strp_recv(), abort with -EFAULT when pskb_pull() fails on an
->   unreadable skb, and propagate head->unreadable across frag_list
->   appends.
-> 
-> Found by code inspection while developing per-socket devmem RX. The
-> sockmap crash and livelock were reproduced on netdevsim, and the
-> underlying helpers are covered by the accompanying net_test KUnit tests.
+> This issue was found by code inspection while developing per-socket
+> devmem RX.
 > 
 > Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
 > Signed-off-by: Octavian Purdila <tavip@google.com>
 > ---
->  net/core/skbuff.c         | 45 +++++++++++++++++++++++++++++++++++++--
->  net/core/skmsg.c          | 18 ++++++++++------
->  net/strparser/strparser.c |  6 ++++++
->  3 files changed, 61 insertions(+), 8 deletions(-)
+>  net/tls/tls_strp.c | 64 +++++++++++++++++++++++++++++-----------------
+>  net/tls/tls_sw.c   |  9 ++++---
+>  2 files changed, 46 insertions(+), 27 deletions(-)
 
 Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
