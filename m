@@ -1,102 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796711448;
-	b=QkaYSc1uj0kehTk+8MtPb9EllxF5h6PU/JG27l2oQ4fKoNnpsIMUjujOikoNpkJ8fbet
-	 QAHD+ynmYc2xqKR84WBqTtLo+GEz5aas8LT2DFP6RREDiprKuObw1emu1fI8KCYiQgZmy
-	 jPh+Mb1krYNup1WRbdMz3UdiIEKvZLSCzinvLAxpHy/tq4qKbnOazamHNSwoDH6o+MZUY
-	 PzMGdL1bpa+kpenpfsMJIHkYhfONueyXPhYB1Es5nswZrwJGWHhB8Uiin6huWaPZOmow5
-	 QPhSAaMaI7kJMGLWgQaEGdri3L6tFi4mGkEE/dMOrQikb870M2nf0KIQTcfmnpplW6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711448;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796711715;
+	b=IPmYuev4JGQxNyJkhIpBhxAgiQXAJ2zY6GOGoJzyDYUmjP060rjWy3CNbTXuxEZ4ic1h
+	 N/QBA3cTisESfZJhCDZtA90ungRIea2o4VstYb9YSOyxyfy9ihCU8A4eTxKQFCbzb3g2o
+	 fHAIvqOghWh0tlbdVHCVG0e3EXir9ui9DpfnVQ4+7onesDCF4D47gCQyfNSZd/EpZWMQH
+	 Gb0l5GCSiNmZTB1jdspgzU9KBkIsKEXmzjPL8Ze6W3J5grB8ztRRCEHsBS+eGiiiGWF3n
+	 4Y0rS6fC/Mqwkit0At1Qzj1fpR40l+3V5umuEyVkiU9kuJTFITdcXP+8Wa7GCKFCKrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711715;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xyrQYLZG06gt5BaxtykcAYbRm9gr66+4p7YzUnz2LN8=;
-	b=cOQcoaRa68Bqq35rpV4tjWhlMpLBejQE0r7ZqAstqOlgPdCQruvFswA15VBLIu1lsZx6
-	 rmL1gF5Zvu5YjAXq08OQ0wU5kZcQXITJapcGw5KLJ+aV+JilcpDQuDZxV08kC6HrMEwYi
-	 OzZFyYplpHGXKLF/wluEwEzBptkGWrzgTg6GhAsQSZu60gCf1jaNqbGgJdG5t7CXKLBFy
-	 qtuvYkQ5wQgecWXEHe8cmzpSDrLjhGXvZ2qbAYsCS2aNlthWJCVqB3L/gvOexI/byBELz
-	 aX3LcCFNgo2ilbfjaKt+960SqDBWb8u1ppwSoPt7Nng9uv4k5M0vrNkJ1+JOjV3bkFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rxAWtmpKigzeJLCH9gkRqssVOqiWC/CbSowS7agftTo=;
+	b=bguce4C5eDU3grfSZ6iR7OLoNgBrbdHrOtMd7FunJuHf0o6cQ8uivPjzaVTrqXgRAjVH
+	 tRrromEkuGFtoWLRwzVhlWR/nl0yAeVqHgQXd1v5kwqKQzMLMlfJi+aWU8CEHJB4XNPo3
+	 5TRwM+D3G0r2eYgYbD3q6hSK+zr5v7EfXvBcyecf2Ais0gV2aWwe7nTdmeOba4iHufWf4
+	 pN6k6WLeTD3CpmQ86mr+oqqVG/Jk+GKYgV9pcuSCu0N9KQW/4bz5tVZhQ2IMR/I5fERsA
+	 c+bwko4oUQfupOgpehfI0Z5lE/1qXOWb6/lz92d+n1Z+YA+uKdosFPbxB77lBcOzVeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuFABrtt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbZd9Lih;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772BA606A330
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:30:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772BA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBD2606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 06:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBD2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuFABrtt
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f03b268ea7so450463e0c.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:30:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796711447; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rua7ZVvWY2kyoXG4oq/0079SBe667EQ4yAvu/dE+NlVSN24kBEqnS+B6XyoL3WzB5U
-         +RcFVe4s6GGhD+cUC0PRro+djFvR8bQOTt74HONGsj3lVgjok0nkd3OK+diRuc2pWupN
-         4WFNt+fQ+odeYY7Z1udO1jt23MqGWFA4/PJ1297MnrGl04m7ehz1559Q0EjWEhIFU+Om
-         nuolaeNeVghjY9o+/qeVqG+HSiIJqPLT3dhGM1IFJ0amgLiUFm7/zTj+oWz96qn+rSl3
-         Sv0TNn8dFq7RX94tU7lm3pSVLVR6LkDjmn0RkaUGQJgC7nl3nVs/sojZlLAA84x6Dl4G
-         HQ1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xyrQYLZG06gt5BaxtykcAYbRm9gr66+4p7YzUnz2LN8=;
-        fh=BU1eejqIsmbd1akKKbz7voRAcIKzHuSRfDtw3hKUQn4=;
-        b=C0yavDaB6kbvIsj2LXIruEFBMi6WUVirmdiVWFJZjXb6y8sd1vvq3RG7nmkEJhWrAO
-         UFHMmwEPbX/HBPxiX/1p4yD8VuzWhcMpiDb72JTcyZAnEczSPXE6fsz8jbmeXGYn1hOc
-         WNXjylDxG53n7/iojHAxexp5lPoR90KBmyK9gs+Bix0d2vWSgqkHXMYyw0xD4WtGYsBU
-         KrnM3MSFnk00imlu4FpFT2d8jin/BbUs3jtA/IKYAriZzkRumaRv8kj0FWdSwPBMXgIp
-         OFrz1hGf3VPDcFv47fd8q67r76me+uORJm1sIUk56UnUMFYvcPBqBMgo5/wiR00nyaeF
-         EgsQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbZd9Lih
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f9938cso4943935c88.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 22:35:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711447; x=1797316247; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796711714; x=1797316514; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xyrQYLZG06gt5BaxtykcAYbRm9gr66+4p7YzUnz2LN8=;
-        b=QuFABrttpbDnmCN0+weQ5KKalgC+jX9n/qT3NZcyRI1fjTtd3uDzEOXSI+zv+6eRlt
-         MErv9KczJlCs9PIdmJXb2+aDAsh8XTXA937ncsdnxrZFtxC2FkgQsxbgvFebOBSLTGpv
-         aBJS5qBHetiPd4O7YOoa4j4hceg08Ua4Af9XHV/8+M5Mtzzi/BimskiHikUiRfhR1JpO
-         U3J1FXIhR2GQBbrI7yHkdXVi2N1Aw0HXiAa/7N4982JO4tboS7MV/Znb4VDAPRetOoks
-         W8H4rDB+t0qlmMiZtPa6siT0onRboxqbmgqSi53pGYC7asRPT7SeB9EbFr793VtW58KU
-         hukg==
+        bh=rxAWtmpKigzeJLCH9gkRqssVOqiWC/CbSowS7agftTo=;
+        b=FbZd9LihI43VSfOM15HE8jZpk+Q6SlYfAFcLZVM/ASE2l7LZ5YYl2y6YLBT3nX32Zd
+         WswQRg0ys7OjOvNKIX2Ig1TI5FQnwJLzISuHeGwmox0F+L7rREY/h4x5p/GjkGkxQnSf
+         i4tHekd9zgVGwndaP5AagcJyWSrhKlHzafbXieVnDluvRxSZVzJFF24sjzpWJCXRWyts
+         aCuShHmrMIF0QurH4ePUT26ovaUv11iIqTjM+imqZocV2vnOsC3mfnHu595iRU1N4TKP
+         BtBSevoxQDta9kGDbt0mEu0LGVgIl7gUzc50xs4QCT9GbvyGBmOo/J8McncZLwA7ufKs
+         AG6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711447; x=1797316247;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796711715; x=1797316515;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xyrQYLZG06gt5BaxtykcAYbRm9gr66+4p7YzUnz2LN8=;
-        b=gGzndEzqQqUVmf5yAWkiTPIoPo6m7kNqqTaCruGqwdtjfKriCeIFYW/wbbcf7tt1Fv
-         YbxFE19AHxJu0xeJY60d7B+bPawwRWeOT7253HoWQ31qoN5Pp4u1gfIqpXjM3SLj4WgS
-         J+9cjpFfFttP07Soz31cVRZl5eRmx6WhWLhzYJmDZvIUOsLo7kcB2Od/wYRbEwW3k2Vc
-         LnnHipBAvWZyq+9PZUvfZMABSjwSmc4bUG7A5BVqxJMT1NVht5vjj/i08yICu5oAwRpM
-         evW6ThFS89DPXEaiIp7uSg23uQNQ5hnA8iG3KjF3fWRdSkHpjiUlRhnSJ4Bapec8tjuk
-         +G7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGMDy7v/w/9IeYktQW0a90zcOhNzQJeI9lBAqlrwU290WLVzPez8qRVADkBLdF6janplLnljo0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuE8mvFUpTGGdpL9sHaDD9CP2lDdZU7yyJVt48S86VWBhwjKgm
-	qe9a6N3Nznfm7+ekp6Y4rulWIIXRPmeSibw6Dqe+xYMvXQxomi+ndOVyoabi+6J6uL2Jzr/nP/w
-	tDXEsoD/lXY/mZTh54Q5tyQGps2WNtK4=
-X-Gm-Gg: AZFdTZcty2yopJi+MPLg/0OlDbllGEVzZLK7SfAdayMKjHxmWequtkNNz/eNkunktan
-	aQPUcYCDHSQla1qBv88gTwv2PxiIyMhhhMei41TYTolNFkrvXWheEiJbHAbEUVBH92cfBMGY9zs
-	sCaGzbsp+zvQnfxOARcrBhlsQZVcGUcj7ycCI5qNfiy/KFxk7dt56w5a/KWCjfNKyw1p4BJzYfC
-	67GlTvecWMgfnxuDoSkP0mlXKhd1rxUX9bOcotfXGG7hn6KlRjLGYelvvVdT77D4EiQyQ69gDrL
-	S1xLmLDKJJmuURlNxzQBUI2x4tDMVDA1+KhoW5Looj+l9DeXT+wBIaMwO3sCGDK66sW8hs+0J6G
-	TldfqGZsmyIe0UJCqqdP/gUywV3auOWHAGbyHib8rsMrkjEwD3BnuwChxngCe4xT8RX8HNhgWUC
-	BMMfLYMOcoFdCOAMimgqRjCdfOPNdy+k0GnRj3L0lsiq+xTPDGRxCMoQFuc4HFPvd1oP/qOmtTt
-	8B4jHeOmarSFXWSISbdoGtj6CM+gsM=
-X-Received: by 2002:a05:6122:c9c:b0:5f0:452a:7a1d with SMTP id
- 71dfb90a1353d-5f0452a7ebbmr2426918e0c.14.1796711446432; Mon, 07 Dec 2026
- 22:30:46 -0800 (PST)
+        bh=rxAWtmpKigzeJLCH9gkRqssVOqiWC/CbSowS7agftTo=;
+        b=MlwN76TiCYZFGHuMSAh0X2OeIzytsyW8x/edOL/SS2nHLA/KGOvFd0yvy7KK4fMFMB
+         FxV6d47nmTxDJ7CF7eq2/eCw+BJCLixweaP4lJ3JZI8ou0DNOrgiDon7ApWOjq7krYhC
+         dmKnyed5EHWipuEfk2HM2bBUvTngqaCIpxsiCjU+dDKJ6hg3JnmkXDTBf2xRDi4CDoJQ
+         xNxJz+UYZMQ6BU7HHYIGV6/wfzfS7qmjwxm2gURxtnH4gqLPPPkjjD7IsDUTXBjYmAvm
+         apJTN+fR3dX9GHc7liQmAnXUnmZdG388GYqwoHa7VoxuyQcznx9SGnv3CpkFPcHxqEvY
+         UPBg==
+X-Gm-Message-State: APuU4Z8UrOb3oOP4mE63lZvEJvtOszGTpcoY4vFv/9Yqf8DMcfVFg7Sj
+	w/k+2/X+sE5Wl/Kok9gSMtbzw78JUs8MJNpUU35F+0kl7AMwF+6ppYL3
+X-Gm-Gg: AZFdTZc58PlGvyY54sp1O+u5cJKROt/r+QYe5V9lcMLfESsqV+qNaHRXVzLHEieB8Ld
+	YVxyjYOfq7zYieGd4m2k8OQFP+Sk331XHLlLa6A68i2C13htq5c/EjXhS0x5olKE3THqLrP097w
+	nNP56Rb8DIehmDJjgB7CFRSpsPiS22O0hupjGnraMLtAMWZAjmm8X9otz3vBdiRxIJCc/HNndYB
+	9DsqH6SMplltvFNhsilx4lIYGVVzLvgexvzoJ/0gzFwMmJBWGRBYhOx44V+FPXIo0YXxjDZ4D56
+	C8wh2EdFvho2f6W7JkILUnqXdsncNS77zye40vwcVbmW/EofQRZKOTVhx2XtEARyaJ2n/snA71M
+	kSvRdbeQpvkUN2mMcAlDJgVbM3PnnbVX+IsMCJAirOmn+C0lcHmTHyWyQtqIHeTJJhczjSOQ/sQ
+	67TF6pO+2S5+KFKL27B95JtYmqiX1fudcnMniQsR1Aw6uTXY45jvr4ApYU/G+RjsWsxU8WxlzzQ
+	Vimz7J7idoSqUHhufbcn6AWu9Lfi/oBAuma6mJW7wukRelMmD1sUfUR80ORWPslR1DYHrgZL3+U
+	Ad/j9rllQNXMVmRsLnKDD4lurB/CC7tKEII4/wq8NVjhvmyuxKc=
+X-Received: by 2002:a05:7022:b151:20b0:195:76af:b810 with SMTP id a92af1059eb24-1b5d72339ddmr11920799c88.25.1796711714569;
+        Mon, 07 Dec 2026 22:35:14 -0800 (PST)
+Received: from gmail.com ([2a03:2880:9ff:61::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm37302605c88.11.2026.12.07.22.35.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:35:14 -0800 (PST)
+Date: Mon, 7 Dec 2026 22:35:12 -0800
+From: Narcisa Vasile <narcisav.kernel@gmail.com>
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Kaiyuan Zhang <kaiyuanz@google.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
+Subject: Re: [PATCH net v2 1/8] net: gro: free skb on napi_frags_skb() header
+ pull failure
+Message-ID: <axelIO6M8C7PQa5y@gmail.com>
+References: <cover.1796673102.git.tavip@google.com>
+ <76a7f6f628d3deb77380244fc3a4ad7c939c7b0a.1796673102.git.tavip@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,66 +112,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk> <2026120809-stubble-disloyal-f8c7@gregkh>
-In-Reply-To: <2026120809-stubble-disloyal-f8c7@gregkh>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 7 Dec 2026 23:30:35 -0700
-X-Gm-Features: Aa3M54ogFNg04RELarvMFds4n8o15eY4qxNSdKRLr5VmeH1q-mSoboPSuLYzlTg
-Message-ID: <CADvTj4odCeG-yxyxJahkLQ6wR0BjjE8RaZF8We1XuwHTRopOUw@mail.gmail.com>
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, David Heidelberg <david@ixit.cz>, 
-	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, linux-bluetooth@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
-	oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <76a7f6f628d3deb77380244fc3a4ad7c939c7b0a.1796673102.git.tavip@google.com>
 
-On Mon, Dec 7, 2026 at 11:13=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
-> > Hi,
-> >
-> > ttys have no way of being told that a single read or write shouldn't
-> > block. IOCB_NOWAIT is never looked at, and the files don't set
-> > FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
-> > io-wq or issues it inline once poll says the tty is ready, where it can
-> > then sleep in io_uring_enter().
-> >
-> > Patches 1-2 are prep. The line discipline read and write ops get the
-> > kiocb rather than the file, and the read op becomes an iov_iter based
-> > one, which gets rid of the 64 byte bounce loop and the cookie
-> > continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
-> > and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> > FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
-> > failing a nowait write with -EINTR because io_uring task work is
-> > pending, and patch 6 adds a selftest for the io_uring case.
-> >
-> > One behavior change to note from patch 2: with VMIN above 64, a
-> > non-canonical read no longer returns after the first 64 bytes.
->
-> So the goal here is to use io_uring for tty connections?  While that is
-> cool, who actually needs this?  Are people doing lots of tty connections
-> that they care about the overhead of a normal read/write?
+On Mon, Dec 07, 2026 at 08:08:37PM +0000, Octavian Purdila wrote:
+> When skb_gro_header_slow() fails to pull the Ethernet header in
+> napi_frags_skb() (for instance on an unreadable net_iov fragment without
+> a linear header, or a short/malformed packet), the skb still has its
+> attached fragments (nr_frags > 0, data_len > 0). Calling napi_reuse_skb()
+> on this error path caches the dirty skb back onto napi->skb without
+> releasing or clearing its fragments, leaking attached fragments and
+> corrupting length metadata for the next napi_get_frags() call. In
+> addition, napi_gro_frags() passes the resulting NULL skb straight into
+> trace_napi_gro_frags_entry() and dev_gro_receive(), dereferencing a NULL
+> pointer.
+> 
+> Free the skb with kfree_skb() in napi_frags_skb() on header-pull failure
+> so attached fragments are released cleanly with their original recycling
+> state intact, and return GRO_CONSUMED in napi_gro_frags() when
+> napi_frags_skb() returns NULL.
+> 
+> This issue was found by code inspection while developing per-socket
+> devmem RX and reproduced and verified with the accompanying net_test
+> KUnit tests.
+> 
+> Fixes: f55720680080 ("gro: Fix page ref count for skbs freed normally")
+> Fixes: 1d11fa696733 ("net-gro: remove GRO_DROP")
+> Signed-off-by: Octavian Purdila <tavip@google.com>
+> Reviewed-by: Mina Almasry <almasrymina@google.com>
+> ---
+>  net/core/gro.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 
-We run systems with configurations such as 3 uarts running at 12M baud.
-
-Would this help with that sort of use case?
-
-> Ok, as I write this, I guess cell modems would care as that's how cpus
-> are tied to them for network data, but even then, the overall speeds
-> seem quite low to require io_uring.
->
-> Anyway, sashiko turned up a few issues, if you want to address them?
->
-> thanks,
->
-> greg k-h
->
+Thanks for the fixes!
+Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
