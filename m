@@ -1,49 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700009;
-	b=a/g67m8rbcnaQPgBGdob168fKGMFLBwqpZI7Z3tYIApfglTFr/RIOSMieQ/RkmszEPaC
-	 WoWkWglG1OkZOJNu8DiTecQcXx9UnYHLNRpTxlQkANhkk9LHO7jpQfjFfwmMZstaRbknq
-	 1jFvM16/IG99Q+jdTkEBpGQZV1J1wgChQ+UkvSDRTsFPdhWgXLY4LQxnyywBgenXQRzsG
-	 DH1q+RaLdO7q9bt4o09hV6uCu45ffXi2g/Nu2s9K45E1P/3tC3gBR+oi27woLyjJMFYFP
-	 1W4py9OOqgCpCCa1P5xbJwd513i9Drwl7m4cN0EM8yQWHOW8FTVTCIkaXapmYhKqSWQ==
+	t=1796700169;
+	b=l1YaLruu6xKeRT/4fXQQwRgjFUL9TSMFWNBDOcq5L9U3VFgrFGtNfjqjIXjAmCvMDWW2
+	 iFPfECeM+Q3Hi+bMyTuHp4Mgf7O9DagzfiVzIfFoQLm2azOJXiYKoVGkQqLnmR7TdeKHg
+	 rpE9AwX0W+bqDFjGPA6kpS5M4/dsdynrEjpD4KD8xSXp0GJSjIp0zi/hpMGtuBHDcR4dI
+	 2dJ5p2PSdOGxAEn5ImeIXUq1lnSA0K38ihtvCs/LVQVcZXQMmbmKdiTDQE0XLPWwKnasC
+	 TuGX+oNrND18qxxXG+6X+SmpqZvw3lrEmEbUduwWm8Y4NN3xAuOONXuY+8n479Jsb/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700009;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ZreI957np7BKYUWnj5II1ZYJosfn+nWFkHgEEJ7LDv8=;
-	b=rR2eO1terd3mTHZJR8YKSKsiIOkueuVjMRi9FLQzHo3EeEg83ia6oz63t0kQ89+osmL1
-	 g1YRaXtKLSYvWQ59W8Q7zQwnetSHiMb9B22ZYtktp1BJqqrdmTS1oYGRXe/OgmT3az/cI
-	 Uh5azRIQDZ1I+abZ3naOm7eZTicF3xkuwyAdf6MreFLG1NZep39djX/zLjrG3QagCL8T2
-	 I0kOqf7SuJLR3JqIv5GmwUfAyABTm7W8erWwbu1L2SBuI+ydoV6LdapNmeuLctXHZk3Ai
-	 x8XeHxa6WZtjZZ0+QPxGQgwLVmGtcBFbWA3XMxyisYkzoBucL2eN9q4AmBMYT7NJtww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
+	b=2roPXVEEWbi0dsmPVL5ELPQcDpCXHjtu8Gfu3GAzvoGQ/QumL1GWI1qaNIa5XOyoUj+7
+	 /8kJEDUcBSB2xBsTeAyTgP/27SZn9zKfaDFQSRnp6vZ3rmgi8TxQeKCDgX0AdAEdQJ/dl
+	 KRw6xw8Ps0GOZBRjj0JwMUoGRj74l5fa+Aj3oif6obIe8ZFagv0UciSEPr3K21+LZiE5f
+	 MXc14oZBLQpMAr7ZmhWs3s23uP1vmnu1Qid0gFZ7qpuy1j/PcsetgrWR9pzloRWd4+Dy4
+	 p1ICaIQ2Vwr9L7A8nIC1pWijbpOPOfn/k3dqLLZiaFN6p1YXNG+L1eKCGdcalm5OG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATEJKoKn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoveWfsM;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123D8606A333;
-	Tue,  8 Dec 2026 03:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD01606A684
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 03:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD01606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATEJKoKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A491F0092B;
-	Tue,  8 Dec 2026 03:20:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796700008;
-	bh=ZreI957np7BKYUWnj5II1ZYJosfn+nWFkHgEEJ7LDv8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ATEJKoKnKGp17VNfaM1faKFri+kw1+xXpZgYWLPHrvpsMVOEh0GGtTbiyfJ+aRsE+
-	 9CEKiasNVNfoKAqCzD7/CxZHBTJtjeasu4+hPpN+Gst+YEWHsL51bgk479YVEEgfq2
-	 DUvepqM3OnRkn8bddniHNQmSg21oz7TIg6ki46XnwbePjeKLrLw40sIgb6sHi6zTkT
-	 BjDgJDcO1LgGsrqjvGwPaD2Q0ZeTGBdnTRHEKUuN4QXXUpdGC1zZ1NVjIAjtRKpzcE
-	 ONM2usdSSm15XBnmpi0n8NJIhp1mn3Lpupvvu2zkfjuPw8jlOZDRA2J4Ea6TMjRYbj
-	 Y0HlPIB692evQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BFC3924A6D;
-	Tue,  8 Dec 2026 03:20:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoveWfsM
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386d1859e1cso458892eec.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 19:22:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796700167; x=1797304967; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
+        b=UoveWfsMuFFeC9HB3W7i0KcLi1e8RvTQNt5MAvSsGLGOQKsGxEDxRtKM01eK4Ktoys
+         Rv/Q3ENsxGn54f55zJccxeD/aONIMnD7XsBbkU6P1KmK0bV6Eid9+f9Dxc2bVCzt7VOG
+         Agfvbd5WC3ZHG++taUoua1mNpqH7qTXNpHICxXis6H94ZyOTGfRAdIYhsNz05r2rfwg1
+         SsYqV0s90oSCQuzi4XII+VIbhluSum1OKmI4Z9FQbsPa7BoUHBND/ixsE1fe9Awnhsl5
+         6JNup6zIyTD4OKurgHSHOjzIWz0v1WxBUZe5rSdMEanaREtj49ozI6OJw90pL8C7CoR8
+         f8HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796700167; x=1797304967;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
+        b=QHNdBohbLMXeA0QZVVP1ESR8Etwnk24RWZBFbVkisuK7WwfRaUMGg7RjI1TM1cy+SW
+         KaJbKoAaL1abp5UfDdBgeS56+5zVdy5KvFgqlBzU+Tm77qeCa7CNDDZesRugs5tSyGS6
+         jGdjoQjwCGet6IPOPQK0324R3/nunky5j+8770ERMStG7GXRGcShpfolmXGP0IhlVM9O
+         2qes+L0rCO0fDEEORq/lEaqVrlMIgvhLHZUnQ74j7n54DEKe+h/TbeCfNzzEpmlsp7jE
+         tGSsORgHcQaMSjME4qHqZZeEIYosjVS0VmnJQ3DcC77uPfLvM4cE8d292qTVMoqNyhBm
+         Ha3w==
+X-Forwarded-Encrypted: i=1; AL+hErGiQuZZF5eLaEZD0Y+THRisI1UQAZqatj/0bNHbpnWMGBZ5EtJFe96iGaMKo1Iv7KxtwAZvaw8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyNUyTZ8bHvf5ke0qU2YmPJqibEMHrD3c1BfWEHt+IH7s4Wnvx
+	Xg6HRGEncP/PA+XPpJEH/8L9ti984ThMW3yNt7SCyZEnwZSSGMohfNTX
+X-Gm-Gg: AZFdTZfFVDKkDiNkVQfpcF2g5NSXOIDvY0IUMZV1x39cDgQWTMiRDhlTrN0D7SHsXN4
+	5fIHQYIZPDpfBNhDOIremjOZS0uEp+PJnOjYJ1WxAZA8DRLjsUygoSFuMgMjtITAbSUtMhXsjoV
+	HxnDKQXAWrMSZKIzyyoZsf/eIs7Q43D3/xDjYYvjLJ8jELGE7amP0UHEM3b83waq7wtbjoKlwPm
+	G/PkjsMMcN/cGekkrQiKgZ0vrJRL5NUgBiB9l2UK7te9X8YfQZw84zmNmcyJxVLWp5UVn5E3KwO
+	FMcr36QZkzh86SjlcDwH1N1nGYumhokybLOBihL1crJR6tPZ4nXMJsjEF3jdXltHkzEFuHQQT6Z
+	YTVV6Or4Gfwwumh9Zsj0v1k4g0LXi26tKSzSUGxZYw9EKyZHGrM1mL6NeE4Bmh+Et5DCBdL660G
+	KBMu0iW4qh3lP2ggAP5I5FXDet4ZVisQdsiSim2+4hFwciBCvGV7JrtMOXULo3yunjATymdv18W
+	ccQzPaQQZ4qCCwayD08z6icbppntx5PmNNrltz8ZxL22/b0h57csUIFhvp0+/FMAP/tnBHdGJpJ
+	UxpnIPjlX304a3pI6jl7a42MbgcCt3I+2RRLlw==
+X-Received: by 2002:a05:693c:414e:10b0:383:9f52:e54d with SMTP id 5a478bee46e88-389abd655b5mr1660246eec.8.1796700166947;
+        Mon, 07 Dec 2026 19:22:46 -0800 (PST)
+Received: from [192.168.29.85] ([2405:201:8026:213e:cfff:1cea:75cb:fc9b])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm51713386eec.14.2026.12.07.19.22.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:22:46 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,48 +88,154 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179670000714.439357.14711772461701534226.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 03:20:07 +0000
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
-In-Reply-To: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux@armlinux.org.uk, lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
- thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV
+ validation
+From: mdshahid03@gmail.com
+To: willemb@google.com
+Cc: netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com, tariqt@nvidia.com, 
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+ kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com, 
+ ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org, 
+ linux-rdma@vger.kernel.org
+In-Reply-To: <willemb.11a26608d0051@google.com>
+References: <20261130031453.15554-1-mdshahid03@gmail.com>
+ <179609503866.3146.730672463716113079@kernel.org>
+ <willemb.2289dc378a528@google.com> <willemb.11a26608d0051@google.com>
+Date: Tue, 08 Dec 2026 08:52:22 +0530
+Message-Id: <179670014294.25670.8244957379947486146.b4-reply@b4>
+X-Mailer: b4 0.16.0
 
-Hello:
+Hi Willem,
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Thanks for review.
 
-On Thu,  3 Dec 2026 08:31:36 +0100 you wrote:
-> On dwmac sun8i, the TX pause behaviour is controlled via 2 registers:
+One clarification regarding your review: should the discovery and testing 
+information requested by netdev-bot+sinfo be included directly in the commit 
+message, or would you prefer it in the cover letter / patch description?
+
+Thanks,
+Shahid.
+
+On 2026-12-05 22:09 -0500, willemb@google.com wrote:
+> willemb@ wrote:
+> > netdev-bot+sashiko@ wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issue(s) to consider.
 > 
->  - TX_FLOW_CTL_EN, to enable/disable TX pause and set a few extra pause
->    params,
+> > > Critical: 0 · High: 1 · Medium: 0 · Low: 1
 > 
->  - EMAC_RX_CTL1, that configures the fifo thresholds to start/stop
->    sending pause frames
+> > > If you believe none of the issues are legitimate, please reply to each
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let  
+> > patchwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your  
+> > reply
+> > > (one such reply per series is enough).
 > 
-> [...]
-
-Here is the summary with links:
-  - [net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
-    https://git.kernel.org/netdev/net-next/c/fa54bbfafb9e
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> > > - [High] The fix is incomplete.
+> > > - [Low] The commit message understates the impact and leaves out when  
+> > the
+> > >    bug triggers.
+> 
+> > > --
+> 
+> > > net/mlx4: fix missing error code in SR-IOV validation
+> 
+> > > The patch sets err to -EINVAL when SRIOV_VALID_STATE() fails in the
+> > > non-SYS_EQS branch of mlx4_load_one(). Before this, the function jumped
+> > > to err_sriov with err still 0 and reported success.
+> 
+> > > > Otherwise, mlx4_load_one() may return success even though
+> > > > SR-IOV initialization failed.
+> 
+> > > [Severity: Low]
+> > > This isn't a bug, but could the commit message describe the impact more
+> > > precisely?
+> 
+> > > When mlx4_load_one() returns 0 here, the err_sriov->err_adev unwind has
+> > > already done all of this:
+> 
+> > >    - disabled SR-IOV
+> > >    - decremented pf_loading
+> > >    - freed dev_vfs
+> > >    - released HCA ownership
+> > >    - freed dev_cap
+> > >    - cleaned up the adev state
+> 
+> > > Probe or a reload then reports success for a device that has already
+> > > been torn down.
+> 
+> > > It could also say when SRIOV_VALID_STATE() can fail. As far as I can
+> > > tell, the only way is through the failure exits of mlx4_enable_sriov(),
+> > > when dev->flags already has MLX4_FLAG_SRIOV set (existing_vfs != 0):
+> 
+> > > drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_enable_sriov() {
+> > >      ...
+> > > disable_sriov:
+> > > 	atomic_dec(&pf_loading);
+> > > free_mem:
+> > > 	dev->persist->num_vfs = 0;
+> > > 	kfree(dev->dev_vfs);
+> > > 	dev->dev_vfs = NULL;
+> > > 	return dev_flags & ~MLX4_FLAG_MASTER;
+> > > }
+> 
+> > > If the dev_vfs allocation fails, for example, this leaves  
+> > MLX4_FLAG_SRIOV
+> > > set without MLX4_FLAG_MASTER.
+> 
+> > > The Fixes: target 7ae0e400cd93 goes back to 2014. Should this also carry
+> > > Cc: stable@vger.kernel.org? Documentation/process/maintainer-netdev.rst
+> > > now asks netdev patches to follow the standard stable rules.
+> 
+> > > > diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > b/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > > index 036135df23bf1..c3661a346c19e 100644
+> > > > --- a/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > > +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > > @@ -3519,6 +3519,7 @@ static int mlx4_load_one(struct pci_dev *pdev,
+> > > int pci_dev_data,
+> > > >  				dev->flags = dev_flags;
+> > > >  				if (!SRIOV_VALID_STATE(dev->flags)) {
+> > > >  					mlx4_err(dev, "Invalid SRIOV state\n");
+> > > > +					err = -EINVAL;
+> > > >  					goto err_sriov;
+> > > >  				}
+> > > >  				err = mlx4_reset(dev);
+> 
+> > > [Severity: High]
+> > > Are there two more SR-IOV validation sites in mlx4_load_one() with the
+> > > same problem? Both jump to err_fw while err is still 0 from the
+> > > successful mlx4_QUERY_DEV_CAP() just before:
+> 
+> > > drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
+> > >      ...
+> > > 			err = mlx4_QUERY_DEV_CAP(dev, dev_cap);
+> > > 			if (err) {
+> > > 				mlx4_err(dev, "QUERY_DEV_CAP command failed, aborting.\n");
+> > > 				goto err_fw;
+> > > 			}
+> 
+> > > 			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
+> > > 				goto err_fw;
+> > >      ...
+> > > }
+> 
+> > If there are more such cases, please fix them all in one go.
+> 
+> Actually
+> 
+> Please combine this patch with your separate mlx4_load_one() patch (both  
+> resolve the sibling sites flagged by Sashiko on each other) and include the  
+> discovery and testing information requested by netdev-bot+sinfo. If these  
+> legacy SR-IOV error paths are untested, please target [PATCH net-next] (now  
+> open) with Cc: stable+noautosel@kernel.org # untested fix to unlikely  
+> driver error path while keeping the Fixes and Reviewed-by tags.
+> 
+> > pw-bot: cr
+> 
+> 
 
 
