@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796743863;
-	b=to4HmPMdk+wcRoYOJ4KiMSiN/2HGYJM00XtyJUFST+0nxPdExQtqo/4kOyz0jq1q6nk/
-	 fShVuLlXGVg2mpzGYMGo5fV+qru4avIdrUBYV5nCV1SUuIbPWimt5s0RLAnCsy0I8TkF1
-	 KcTn/6x57O2goG2YlzUU6iMtzMZX6x5iiKGFGF1Q42JSFArx6auobUjdqcdkREfDwzx2W
-	 IP+Hs3Va4zOoZ5HwKRH/l5UwiuWmX2gFGhpouvko7bZ67gMFxg8IW5yJkYpnioINf8ioq
-	 GMrCtZczAo3TKBE75aCewXVBM1kXxNzFoW6/6tHAT7zcRY0htvObX6A1+LxsBUifndA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743863;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kjNDcYxBFj3eRnjTb/rJS+fT9c3G+SlWvsUFX4PZyl8=;
-	b=o5CyoUVvXCPJ0696TxYjKqij8XlJrO5ktIhsZDeI9drI/gf+fnL7h8CvGEMe+BN++vDp
-	 SwfVS0GgbIgML0AewTaiKF7zmGt8BOQB2x0luShYX0cUSRIuCT4WvN/8hG6Ur99oCfdFB
-	 qnkdKv7Jx8rAzwYtbWY8NYGVOGns+Y+TeYuaUqwie+gG3GoNVELcxi6sr7ZVIceHdVUE4
-	 9Gsdu+0W+AiSEkom1/EV0+CgnouYzXMvGHd198n/mUR5YaG3PKwRJFStm24E/wmXCNZHM
-	 WtFrDosmV80JwlCaSbVIB73Ldq4cXh+K1rhArX5P6pfXLzNkLFBjbcG1bdCiO7Sm51A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8vsDlS8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED592606A333;
-	Tue,  8 Dec 2026 15:31:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8vsDlS8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796743862;
-	b=dG8EzSLsUk6jAAsVLZiHJNsKXKdjqyFN+mDxmS3KkYxClwlUBtiS9xtuF4/tkgVOXW4l
-	 UhUk3/qN5l/zbOnLMneVyKrAHbsiRQyRZNLZnEgZ1Y135MEPnoE+3q77J4afZ6ZZaQHOl
-	 Pay+qRhbYyaL4Rb5PsuWZPbaQak2+LClry3vWKoym3xX4RC/fTlGtlvYoCwz80qP4tKcD
-	 Prjm/oJdirqcTYxLxAfUyzdPumNIeygJcMYa0vQ9hk250VPQ/RdMq5zwJ6JBiJJbMMwB8
-	 kUALphUdV5bAXNCqRdzaST/RSdLtVLsha5uuBcwUD/2vyvfVHBTIOAw9wh4eMNeXhXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796743862;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kjNDcYxBFj3eRnjTb/rJS+fT9c3G+SlWvsUFX4PZyl8=;
-	b=daTE0ZUnAf5ZYubQf+sgEHEUv5N/xzPzCFFPqv7mKeszTe+14CyhAe/4aZ8JvdZs253a
-	 KqYjRoObnHyqniJoWaE0qRcje4rlmCjqn1mwViz2BWya3fHil7gbn54sAMrQXYTLpEZyn
-	 WVAWdMOpTBFVhvIP7REVZR9W/i9OLyBYY9y3bVx/z+EqVF48jHbvWQqs9aiogT9TFLAfC
-	 c9dMkfyP1L9gTkBhwa7sgGZzvzagzpj1BOd4GLjPep1rYPgfEqrgZU0XrlyaclygzpL1B
-	 6bLChEpW6oZAraPRNZ0GjyT6fXwFYgs2Y098bckNbfCMvwFjmyKelLENduwtL9Ju2WA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796743916;
+	b=WklCNQxHKtWSoN3WQTI1/VsDlNessA75wpT37Xgup4DThviqq18naOcVfhFLIuD5o2Jc
+	 LgTZ9f9INkOfXNd2GXTxBUa8Y0BMkP0Kxy+r1j5ln1+/D75FkNarmkZqsucXK6PB9AB3N
+	 ZDs8d31pyMJxX+FejYDXxl7TLruYzKQTLSUqC4e13Tar647x3fSonSDqatTwPaFm6HdtP
+	 H/foQtY0bn5o1Qz+N3c386ra0McpKHYxsmWYLUPfr0Bry4rg4+SuwVwHzp0UKyvLx/BhV
+	 SBsHD2lWAfoP5OOxIX7CrPkCC4vmXss77iqwF/zn1NMSRdVGNSjZLKisTFgpQCQwyiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743916;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bcgp+tX0AJ2TbIZpZsFaLNObzqv7ZaPfATtVQnQGjXY=;
+	b=sF9kWz7ssucGdBQ/u321fyoZHUZjQ5505so8iPgojwYQmVsl7A38uTk/WhkF/nyt5SS3
+	 HryQGlmphsDPMHGtllW5JAnfCj8AOa2AncwI2tZ76hUM+yKTVRMma5xnxCxWCPAXdqi7J
+	 FUwdJQF/0R9lNuNX5Iz5alDEZDgqYX2pJo5GKkIboPSXiKqiPz/1gbaVeEelyozzBIfST
+	 e3ger8nwRJBYFyve7MsfJAZMenQQGEuRSp6NvogDP7JqZxKs08sQS4MSdav3oNQ0akGnD
+	 l2vxdUGvYPiXUD3f9muJMUpC7vDwUClzP/25xMeDj0KRHKTZy4JvLYoVdHSUJ3txo8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LaopFikb;
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3A1761F00A07;
-	Tue,  8 Dec 2026 15:31:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743862;
-	bh=kjNDcYxBFj3eRnjTb/rJS+fT9c3G+SlWvsUFX4PZyl8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N8vsDlS8pXLYO+PeeQNz1gyv2EYF6/8LCZVLuTJ0dv9Nuf19AIpAtUHJwneDMGoFw
-	 Coukq91PPE/emwuG9YAh72gCRAgXF7VOucER4fupgMLxMd+VEZys+4PhLCjF9paKgT
-	 ZlPTjTNWDe467Pp5a5oDHwWs4rlo4irqS78kBbahYvtYqSAPKwS1Y4rS+rmIEgEHzL
-	 V8+ZMc1yn9nQHe72NPb+RrZizWm/hSFktRmJK/pcaLB34QIxsTFnnhfaq3OQmhGJqH
-	 xtMvkiWER11xDJ1o0ZLjIfdL5mwwqIr+SwahBNJLXxz65tMoWyjo9WSvMp18k5J7zN
-	 aroJIWplmMTcQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7F9051384;
-	Tue,  8 Dec 2026 15:31:01 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:30:34 +0000
-Subject: [PATCH net 1/2] net: ethernet: mtk_eth_soc: fix PDMA TX buffer
- ownership
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0C3606A684
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 15:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0C3606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LaopFikb
+Received: from localhost (localhost [127.0.0.1])
+	by inva129.nxp.com (Postfix) with ESMTP id 000DE60000B5;
+	Tue,  8 Dec 2026 16:31:53 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tMiku03psRZz; Tue,  8 Dec 2026 16:31:53 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva129.nxp.com (Postfix) with ESMTP id 494DD60000B4;
+	Tue,  8 Dec 2026 16:31:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 494DD60000B4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1796743913;
+	bh=bcgp+tX0AJ2TbIZpZsFaLNObzqv7ZaPfATtVQnQGjXY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=LaopFikbrrEj/cxtgefunkh06m2XagXS4Mxwm9Y6v9awCJO3wcU4O2fpTU5AKo5XW
+	 LTuqyXSW0H78L4Qn40S8JnCaf4mRzefJqu/ru864Mgt/xGMnEG0LcdO5XCzd+nArbs
+	 Kwrxd2gkTXmN+vwoyKJb26hu1Usnutobp2vvWmgNj6AsWXfQsXSUasuw4Lq5r0Usrh
+	 PcLFUxbeL1H881NrsLArx3MBzfp+xcrrHvHxFGsi3iQfNxeKKz80mjrhiVFx6yV6Cf
+	 08vfnfbuWWKtH6Xe2LNFTZnESc2PQVJV1I80qCQ+aa9oh1I/CO4yxw3MVzhfR/viSg
+	 Yv2ASdt2Tu7Tw==
+Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 86249202A8;
+	Tue,  8 Dec 2026 16:31:51 +0100 (CET)
+From: Claudiu Manoil <claudiu.manoil@nxp.com>
+To: netdev@vger.kernel.org
+Cc: s32@nxp.com,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Wei Fang <wei.fang@nxp.com>,
+	Clark Wang <xiaoning.wang@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	imx@lists.linux.dev
+Subject: [PATCH net-next] net: enetc: Add VF workaround for erratum ERR053454
+Date: Tue,  8 Dec 2026 17:31:49 +0200
+Message-Id: <20261208153150.2635334-1-claudiu.manoil@nxp.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,157 +82,132 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-pdma-net-20261208-v1-1-870182e54926@gmail.com>
-References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
-In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796743860; l=4554;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=TsTOq6ya/sH1/Rekb/dIiJIklIkV/kZFMicAZELKx8o=;
- b=mluZQywsIdo7HBei8+ETqGZljdithHjtqDA7YH05iIVKccr4TYbRxpsCBnOVDUqeWYeepKVXc
- MRoIfm5u1bGC9we4Afk+PuXmG9TEHNgsBm1xLNvWpC7iu5cwywinFbt
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On ENETC v4 devices with a hardware coherent interconnect (currently
+only S32N7), a VSI FLR loads the Station Interface Buffer Cache
+Attribute Register (SIBCAR) and the Station Interface Command Cache
+Attribute Register (SICCAR) with the reset values from the register
+map. It should load them from the corresponding IERB registers (EaBCAR
+and EaCAR). These registers define the cache attributes of the DMA
+accesses that a VSI issues to data buffers and to the command BD ring
+(CBDR). With the wrong attributes the VF does not work, because its DMA
+accesses do not match the coherency setup of the interconnect.
 
-PDMA packs two DMA buffers into each descriptor and completes
-descriptors one at a time. mtk_tx_map() stores the skb in the tx_buf of
-the first descriptor, so mtk_poll_tx_pdma() frees a multi-descriptor skb
-as soon as its first descriptor completes, while later descriptors still
-point at its fragments.
+This is erratum ERR053454. It does not apply to devices with a
+non-coherent interconnect, where these registers are not applicable.
+PFs are not affected, because a PSI FLR does load the IERB values, and
+the Linux PF driver always resets the PF together with its VFs.
 
-Keep the skb on the last descriptor of the frame instead. QDMA keeps
-its current placement.
+Implement the workaround from the erratum: read SIBCAR/SICCAR before
+the VSI FLR and write the values back after it. For ENETC v4 VFs,
+enetc_pci_probe() skips the initial FLR and reads SIBCAR, which still
+holds the IERB-programmed value at that point. It then issues the FLR,
+saving and restoring the PCI config space around it, as the PCI core
+does for its own resets. enetc_configure_si() writes the saved value to
+both SIBCAR and SICCAR, since the driver uses the same attributes for
+buffers and for the CBDR.
 
-The same function has three related problems on the PDMA path:
+The workaround is harmless on chips with a non-hardware-coherent
+interconnect: there the registers are not applicable, so restoring
+their value has no effect. There is also no practical way to limit it
+to the hardware coherent chips, because the VF cannot tell the two
+interconnect types apart at probe time. The workaround therefore runs
+for all ENETC v4 VFs.
 
-- The descriptor slot is chosen from the fragment index, so a fragment
-  that is split because it exceeds the maximum buffer length reuses a
-  slot that is already populated. Alternate on the number of mapped
-  segments instead.
-
-- The error unwind stops at the descriptor that was about to be used.
-  When that descriptor is the ring tail it has not been mapped, and
-  when the failing segment shares the previous descriptor, that
-  descriptor is skipped. Track the last descriptor that was actually
-  mapped and unwind through it.
-
-- The linear head is mapped with dma_map_single() but unmapped with
-  dma_unmap_page(). Use the matching call; fragments keep the page API.
-
-These were found by code inspection while preparing MT7620 support,
-which uses the same PDMA path with scatter-gather. They have not been
-reproduced on MT7628/MT7688 hardware.
-
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Signed-off-by: Claudiu Manoil <claudiu.manoil@nxp.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 30 ++++++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 7 deletions(-)
+Note for reviewers: this patch is sent via net-next because the erratum
+currently affects only the S32N7 chip, whose support (ENETC v4.4) was
+added in this development cycle and is, for now, available in net-next
+only.
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 6c8b039fad41..afc92e39c5fa 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1422,10 +1422,16 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
- 		}
- 	} else {
- 		if (dma_unmap_len(tx_buf, dma_len0)) {
--			dma_unmap_page(eth->dma_dev,
--				       dma_unmap_addr(tx_buf, dma_addr0),
--				       dma_unmap_len(tx_buf, dma_len0),
--				       DMA_TO_DEVICE);
-+			if (tx_buf->flags & MTK_TX_FLAGS_SINGLE0)
-+				dma_unmap_single(eth->dma_dev,
-+						 dma_unmap_addr(tx_buf, dma_addr0),
-+						 dma_unmap_len(tx_buf, dma_len0),
-+						 DMA_TO_DEVICE);
-+			else
-+				dma_unmap_page(eth->dma_dev,
-+					       dma_unmap_addr(tx_buf, dma_addr0),
-+					       dma_unmap_len(tx_buf, dma_len0),
-+					       DMA_TO_DEVICE);
- 		}
- 
- 		if (dma_unmap_len(tx_buf, dma_len1)) {
-@@ -1597,7 +1603,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	const struct mtk_soc_data *soc = eth->soc;
--	struct mtk_tx_dma *itxd, *txd;
-+	struct mtk_tx_dma *itxd, *txd, *last_mapped;
- 	struct mtk_tx_dma *itxd_pdma, *txd_pdma;
- 	struct mtk_tx_buf *itx_buf, *tx_buf;
- 	int i, n_desc = 1;
-@@ -1626,6 +1632,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		     k++);
- 
- 	/* TX SG offload */
-+	last_mapped = itxd;
- 	txd = itxd;
- 	txd_pdma = qdma_to_pdma(ring, txd);
- 
-@@ -1638,7 +1645,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 			bool new_desc = true;
- 
- 			if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) ||
--			    (i & 0x1)) {
-+			    !(k & 0x1)) {
- 				txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
- 				txd_pdma = qdma_to_pdma(ring, txd);
- 				if (txd == ring->last_free)
-@@ -1673,12 +1680,19 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 
- 			setup_tx_buf(eth, tx_buf, txd_pdma, txd_info.addr,
- 				     txd_info.size, k++);
-+			last_mapped = txd;
- 
- 			frag_size -= txd_info.size;
- 			offset += txd_info.size;
- 		}
+ drivers/net/ethernet/freescale/enetc/enetc.c | 30 +++++++++++++++++++-
+ drivers/net/ethernet/freescale/enetc/enetc.h |  2 ++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
+index e3aa117d323d..7006bc0e33df 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+@@ -2548,6 +2548,10 @@ int enetc_configure_si(struct enetc_ndev_priv *priv)
+ 		enetc_wr(hw, ENETC_SICAR0,
+ 			 ENETC_SICAR_RD_COHERENT | ENETC_SICAR_WR_COHERENT);
+ 		enetc_wr(hw, ENETC_SICAR1, ENETC_SICAR_MSI);
++	} else if (si->errata & ENETC_ERR_VF_CACHE_ATTR) {
++		/* ERR053454: restore SIBCAR and SICCAR after VSI FLR */
++		enetc_wr(hw, ENETC_SICAR0, si->cache_attr);
++		enetc_wr(hw, ENETC_SICAR2, si->cache_attr);
  	}
  
-+	/* PDMA completes descriptors individually. Keep the skb until all
-+	 * of its mapped fragments have been consumed.
-+	 */
-+	if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
-+		itx_buf = mtk_desc_to_tx_buf(ring, txd, soc->tx.desc_size);
+ 	/* enable SI */
+@@ -3717,12 +3721,18 @@ static void enetc_detect_errata(struct enetc_si *si)
+ 
+ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
+ {
++	bool is_enetc4_vf = false;
+ 	struct enetc_si *si, *p;
+ 	struct enetc_hw *hw;
+ 	size_t alloc_size;
+ 	int err, len;
+ 
+-	pcie_flr(pdev);
++	if (pdev->revision == ENETC_REV4 && pdev->device == NXP_ENETC_VF_DEV_ID)
++		is_enetc4_vf = true;
 +
- 	/* store skb to cleanup */
- 	itx_buf->type = MTK_TYPE_SKB;
- 	itx_buf->data = skb;
-@@ -1725,9 +1739,11 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
- 			itxd_pdma->txd2 = TX_DMA_DESP2_DEF;
++	if (!is_enetc4_vf)
++		pcie_flr(pdev);
++
+ 	err = pci_enable_device_mem(pdev);
+ 	if (err)
+ 		return dev_err_probe(&pdev->dev, err, "device enable failed\n");
+@@ -3779,8 +3789,26 @@ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
  
-+		if (itxd == last_mapped)
-+			break;
- 		itxd = mtk_qdma_phys_to_virt(ring, itxd->txd2);
- 		itxd_pdma = qdma_to_pdma(ring, itxd);
--	} while (itxd != txd);
-+	} while (true);
+ 	enetc_detect_errata(si);
  
- 	return -ENOMEM;
- }
-
++	if (is_enetc4_vf) {
++		si->cache_attr = enetc_rd(hw, ENETC_SICAR0);
++		si->errata |= ENETC_ERR_VF_CACHE_ATTR;
++
++		/* The FLR clears the PCI config space, so save and restore
++		 * it around the reset, as the PCI core does.
++		 */
++		pci_save_state(pdev);
++		err = pcie_flr(pdev);
++		pci_restore_state(pdev);
++		if (err) {
++			dev_err(&pdev->dev, "VF FLR failed: %d\n", err);
++			goto err_flr;
++		}
++	}
++
+ 	return 0;
+ 
++err_flr:
++	iounmap(hw->reg);
+ err_ioremap:
+ 	enetc_kfree_si(si);
+ err_alloc_si:
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc.h b/drivers/net/ethernet/freescale/enetc/enetc.h
+index 689ad82b2949..c2e702646bb0 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc.h
++++ b/drivers/net/ethernet/freescale/enetc/enetc.h
+@@ -265,6 +265,7 @@ static inline union enetc_rx_bd *enetc_rxbd_ext(union enetc_rx_bd *rxbd)
+ enum enetc_errata {
+ 	ENETC_ERR_VLAN_ISOL	= BIT(0),
+ 	ENETC_ERR_UCMCSWP	= BIT(1),
++	ENETC_ERR_VF_CACHE_ATTR	= BIT(2),
+ };
+ 
+ #define ENETC_SI_F_PSFP BIT(0)
+@@ -343,6 +344,7 @@ struct enetc_si {
+ 	char msg_int_name[ENETC_INT_NAME_MAX];
+ 
+ 	struct enetc_mac_filter mac_filter[MADDR_TYPE];
++	u32 cache_attr;
+ };
+ 
+ #define ENETC_SI_ALIGN	32
 -- 
-2.53.0
-
+2.34.1
 
