@@ -1,45 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745666;
-	b=KrRWgmH/aj+WY+kL0JUPT8XsML2eKtVPy4ESn88EQalZ4VntuOsJYwWOeyEowlCVxNj/
-	 P5e00BCvj0eLty0N6o5qiDRtAx6E6UHEywT3oQYHZpr9bUjM4k6R5oWWVF6s1QOP5hsTF
-	 6xT7FG5HZtAIK4il8/L6+oMyVQiBvg1kz8MQQsNhs/Ui8Qk9tX/1TimQz8jiu+j4lVJK1
-	 abdzD0zQLnJTShp9QL5rNJHKGAiTifZ1lJ4lWyOGPzXVRKvYpJubQuqT+Ra5ncZsmFH3N
-	 L8oqqMGj93I6Mozqslo4oIA3bjsX6Il/6zGo0tx2GT0OEGiXjZDaziTaTriX7JgB6Aw==
+	t=1796745691;
+	b=dPnyNAUx9n7VHO3CG9jNEo5RWH3PGoGniDvHsmCa/CQYnA6gsunmpED8q3qO/9BcHa9q
+	 5TCoAZy5fWoWpKPNmfLmjvJjUZgz2ZqJmLoKp0vJydlIkYFUgDB+ucG9wZUrx0d0O8BT5
+	 t+fHj9LbnUoKv8dHmEbclrG+MbiNSwNJsJzbxwli7II9U7uectjSgVlkd4PwLGdh2BA5z
+	 /6xnRPOryIrIQFDfDXb13M/McQk6iY5ebiwY65Bsf0Ne1CN10yFKKB9dsslwb2hjPoes/
+	 fDsYLOuTEvSr7jrkk3mjOwHKoAGdlkggPDlmA+vK4L5A/8EtltGD9UOLaaTXMQS27kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745666;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=p0KA+2MB5NGajIxQHz8suNTwrb0tR+0D1lDJ5pymlbQ=;
-	b=mrZ5Yl90it+ZlR4IJryFEUQ883Y2CgEnUwXOo0CMb0YX2ak8dGtICP0JzyshBIW9lbqy
-	 I1V+zbeqohbhCuF6Cky2xyi1cW/rMLSu6zZjofqM+9OmtCqkk2WIP9J/QHbq2YhrVOBxK
-	 aPfR6fUNNDwlXhMvsG5ZyYhftLCUAspDaVMNS8ZJTmX+3rAvDrMwOyzrWtH5uuyagd/U3
-	 Zak4qVRjJuHKwQbpv/ua+1i0hLim+UNojbnUir1PJVPfttgsUmjOHKkjgsMGyN+2ixgtb
-	 0RYzBHrzYAgnBqwyJM4bJJBWsL7A3q+BP5++svb6GBbZZ4oxkvufM1EW4RWTFY0GaYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745691;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hb+EAHyub1rh2VcLBLV0L7AKiZCaDysRpafiNUa5u3E=;
+	b=KLt5lR4PrgqqFVVhoL/TyjEkpLfPP/YL3HLTziprnsOclBaKyBmaDcrD+HfxYlo8ZdWL
+	 A9Qvl8Qwod/hBY0WpYPP07fsmnOGJFeBDZfo0pDY0LKkJ91U468Z95oh4AxiJ4cAJzSDD
+	 ATCGCj89ujinQWQY7L9XMbLAIqnfyk7DdO4+gRV19yZgRGboj+Ng5HnEj+6okYvQhBiHF
+	 iNifGKw9CsPSYo65CVjKNqCLFKg1siVpCju9qILhvaNUxcBmb1fk89hXAMZOc7Xt5Mi9F
+	 /eyMlzbd3GVFax08Z8j37YbqbmczrpqVoXUPiupzSYuKhAg0I07D1cSZYT3vAHR76sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FoQJMmEx;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiSlHI3T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CBE606A32D;
-	Tue,  8 Dec 2026 16:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5CBE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADE2606A31D;
+	Tue,  8 Dec 2026 16:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FoQJMmEx
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c000:5db:6dd7:67ad:3683])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702df84bd;
-	Wed, 9 Dec 2026 00:00:59 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiSlHI3T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C401F0092B;
+	Tue,  8 Dec 2026 16:01:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745691;
+	bh=hb+EAHyub1rh2VcLBLV0L7AKiZCaDysRpafiNUa5u3E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UiSlHI3T6cmp7YY446loY4RSuH480I+9Whkoq1gxLjcfNvCgppywG65kveYuReUt3
+	 CUwNzSPnBjJ2t2BmmcOMrEYb1e0PfjjtW64dfxyrTphIFEh40Xn2XwTbXGmHh56DeN
+	 d+58O0MSxQOE5zmn8TkXPCJddDhSBll2uDZRgBmQppRtX0ltHNQUeSaM3OvZ0nKoxA
+	 bihd37+FHr8jwYx6zEM2SKpl5ebUBrdVWb8O4nZIa+yI9yQxTSLhR2F164OHCFBEmh
+	 rHj58lbYSmrkP+lkMAhk85ymTCnCM7fpUQkbn1J4/snCOARdFbZMi//t11ApzcBCHI
+	 pOFjlAWYHm0Gw==
+Date: Tue, 8 Dec 2026 10:01:29 -0600
+From: Rob Herring <robh@kernel.org>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: sashiko-reviews@lists.linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: ethernet-controller:
+ Allow a device-specific nvmem cell
+Message-ID: <20261208160129.GA411475-robh@kernel.org>
+References: <sashiko-outbox-245013@kernel.org>
+ <20261202081227.6384-1-joseph@telaak.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -48,178 +59,40 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH net] net: ethernet: sunplus: set mac->comm before
- register_netdev
-Message-Id: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 00:00:48 +0800
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: netdev@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa2566303ac03a1kunm7b2a96117b56
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGh8aVhhLTEpDS09NShgdSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0tBTh8ZQU0fH0xBTUwaH0FITU
-	NIWVdZFhoPEhUdFFlBWU9LSFVKS0lITkNDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=FoQJMmExTZXXlU0f+U8WiyGmn91wveBpKGgqaxavkQGxCF8n1nCrUzIncYX1+z7/AisdRV9t6CZbJMAnKQooJk0WY+GaN91LmztcXe4CByzMqL3agKoDOEQh+ufQqI31FJFPkefFbjTJg1+4l6QQfmY7D7y6IpCcLuQ4IwYfE1A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=p0KA+2MB5NGajIxQHz8suNTwrb0tR+0D1lDJ5pymlbQ=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202081227.6384-1-joseph@telaak.dev>
 
-spl2sw_probe() publishes the port before it fills the per-port data:
-spl2sw_init_netdev() registers the net device -- register_netdev(ndev)
-at drivers/net/ethernet/sunplus/spl2sw_driver.c:286, reached from
-spl2sw_probe() at :451 -- and the mac fields, including mac->comm =3D =
-comm
-(:460), are only stored after that call returns (:455-464, master
-292ac9b693fa).  The net device comes from devm_alloc_etherdev() (:272),
-whose priv is zeroed, so mac->comm is NULL in between.
+On Wed, Dec 02, 2026 at 03:12:27AM -0500, Joseph Telaak wrote:
+> > For a fixed two-entry nvmem-cells property corresponding to the
+> > nvmem-cell-names items list below, DT binding conventions prefer an items
+> > list carrying a per-entry description rather than maxItems with a free-form
+> > description that enumerates the entries and restates their optionality.
+> 
+> v3 will list the two cells under items, each with its description.
+> 
+> > Does defining nvmem-cell-names as a positional items tuple require index 0
+> > to always be mac-address while leaving index 1 unconstrained across every
+> > binding that inherits ethernet-controller.yaml?
+> 
+> Yes to both. A fixed order of names is how bindings usually list them,
+> and on the SF19A2890 the MAC address and the delay calibration are in
+> the same factory partition, so a board with only the calibration cell
+> is not expected. A binding that needs that can allow it.
+> 
+> ethernet-controller.yaml cannot name the second cell, since the cell
+> belongs to the device, so a binding that does not narrow
+> nvmem-cell-names accepts any name there. The SF19A2890 binding narrows
+> it to rgmii-delay. I don't see a way for a device binding to add a cell
+> without loosening the common schema, but I'm happy to follow another
+> approach if the DT maintainers prefer one.
 
-Once register_netdev() (net/core/dev.c:11870, which holds RTNL only
-around register_netdevice() (:11878) and releases it before returning
-(:11880)) has returned, the port can be brought up and
-spl2sw_ethernet_open() runs with mac->comm still NULL.  It is the
-.ndo_open of this driver
-(drivers/net/ethernet/sunplus/spl2sw_driver.c:197); it reads mac->comm
-(:28) right away, and its first use, comm->enable |=3D mac->lan_port
-(:33), is a read and write through the NULL pointer.
+I think the only solution is dropping nvmem-cells and nvmem-cell names 
+from ethernet-controller.yaml and defining the properties in each user. 
+We could just define the 1st entry has to be mac-address and require 
+specific bindings to define the rest. But it is conceivable that someone 
+wants to use nvmem-cells, but not have a "mac-address" entry. It is also 
+impossible to enforce users to put constraints in that case.
 
-Trace from a test kernel -- a v7.3 KASAN build with
-CONFIG_RESET_CONTROLLER=3Dy (see the test notes) -- with an unmodified
-sp7021_emac module.  The open() came from a second CPU while the probe
-thread was held for 1 s right after register_netdev() by a kretprobe
-test module:
-
- BUG: KASAN: null-ptr-deref in spl2sw_ethernet_open+0x2f/0xc0 =
-[sp7021_emac]
- Read of size 1 at addr 00000000000006b0 by task insmod/79
- CPU: 1 UID: 0 PID: 79 Comm: insmod Tainted: G           O        =
-7.3.0-dirty #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  spl2sw_ethernet_open+0x2f/0xc0 [sp7021_emac]
-  __dev_open+0x231/0x460
-  netif_open+0xba/0x110
-  trig_init+0x3b0/0xff0 [net_open_trig]
-  do_one_initcall+0xbb/0x3c0
-  do_init_module+0x18f/0x490
-  load_module+0x32dc/0x34e0
-  init_module_from_file+0x15d/0x180
-  idempotent_init_module+0x26a/0x3b0
-  __x64_sys_finit_module+0x84/0xd0
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 00000000000006b0
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-0x6b0 is the offset of the enable field, the last member of struct
-spl2sw_common; with mac->comm still NULL the read faults at NULL + 0x6b0
-and the task that opened the interface dies with the Oops.
-
-Found by a static analysis of probe() ordering in network drivers.
-
-Move the register_netdev() call out of spl2sw_init_netdev() into
-spl2sw_probe(), after mac->comm and the other mac fields are stored, so
-that an open() after registration always finds the per-port data in
-place.  The port enters comm->ndev[] only after it is registered, so a
-register_netdev() failure unwinds through out_unregister_dev with
-comm->ndev[i] unset for this port: the loop skips it, and the old code's
-unregister_netdev() on a device that was never registered goes away with
-it.
-
-Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/net/ethernet/sunplus/spl2sw_driver.c | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
-
-Tested in a QEMU guest with the sp7021_emac module built from an
-unmodified v7.3 driver source.  The kernel is a v7.3 KASAN build from a
-private worktree with CONFIG_RESET_CONTROLLER=3Dy (the shared forensic
-kernel has that option off, which makes the probe fail before the net
-device is registered); it reports 7.3.0-dirty and the exact provenance
-of that build was not archived.  The test has no SP7021 hardware: a test
-stub provides the platform device with a synthetic OF subtree, a fake
-reset controller and register memory on a reserved RAM page.  The probe
-thread was held for 1 s right after register_netdev() by a kretprobe
-test module and a second CPU opened the interface (netif_open()) inside
-the window: the report above came out in 3/3 runs.  The negative
-control, 1/1 clean, was run with an earlier version of this patch that
-made the same ordering change and additionally kept a now unused
-variable declaration in spl2sw_init_netdev() and an explanatory comment;
-in the patched order after mac->comm is set, so the trigger -- it only
-opens the interface while mac->comm is still NULL -- skipped the open
-and the probe completed normally.  The module builds without new
-warnings with this patch and checkpatch --strict is clean.  The order in
-spl2sw_probe() is the same on master 292ac9b693fa, where the patch
-applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c =
-b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-index 9ccaf92..b820cc9 100644
---- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
-+++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-@@ -264,7 +264,6 @@ static u32 spl2sw_init_netdev(struct platform_device
- {
- 	struct net_device *ndev;
- 	struct spl2sw_mac *mac;
--	int ret;
-=20
- 	/* Allocate the devices, and also allocate spl2sw_mac,
- 	 * we can get it by netdev_priv().
-@@ -283,15 +282,6 @@ static u32 spl2sw_init_netdev(struct =
-platform_device
- 	eth_hw_addr_set(ndev, mac_addr);
- 	dev_info(&pdev->dev, "Ethernet (MAC) address =3D %pM\n", =
-mac_addr);
-=20
--	ret =3D register_netdev(ndev);
--	if (ret) {
--		dev_err(&pdev->dev, "Failed to register net device =
-\"%s\"!\n",
--			ndev->name);
--		*r_ndev =3D NULL;
--		return ret;
--	}
--	netdev_dbg(ndev, "Registered net device \"%s\" successfully.\n", =
-ndev->name);
--
- 	*r_ndev =3D ndev;
- 	return 0;
- }
-@@ -453,7 +443,6 @@ static int spl2sw_probe(struct platform_device =
-*pdev)
- 			goto out_unregister_dev;
-=20
- 		ndev->irq =3D irq;
--		comm->ndev[i] =3D ndev;
- 		mac =3D netdev_priv(ndev);
- 		mac->phy_node =3D phy_np;
- 		mac->phy_mode =3D phy_mode;
-@@ -463,6 +452,14 @@ static int spl2sw_probe(struct platform_device =
-*pdev)
- 		mac->to_vlan =3D 0x1 << i;	/* vlan group: i     */
- 		mac->vlan_id =3D i;		/* vlan group: i     */
-=20
-+		ret =3D register_netdev(ndev);
-+		if (ret) {
-+			dev_err(&pdev->dev, "Failed to register net =
-device \"%s\"!\n",
-+				ndev->name);
-+			goto out_unregister_dev;
-+		}
-+		comm->ndev[i] =3D ndev;
-+
- 		/* Set MAC address */
- 		ret =3D spl2sw_mac_addr_add(mac);
- 		if (ret)
-
+Rob
