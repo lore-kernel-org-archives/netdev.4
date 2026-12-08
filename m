@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748842;
-	b=0uGZB1GMUfdHygKXlvbIp0+M1TYrZlJLBLQklYAWtfBdM+2M4BI4cHlfx1rM1VjzbmQe
-	 vOjpIMetS/E+BxPi48UGC09ZXiEbkPmhkufTSJq1eSu6Jf7RLtoATLhlvLqla6L61ZqwT
-	 tXutYEODH1jsLLaIIbiK/q9IChSD2p2RekLCnopAVTsRAMgvuenXtolgoHwUULk6DJFT/
-	 WJQurN21SSuvtWDQ1CmzMJDl1BACR7lYaX4XVu1iEcN0MKm6/2DIkSxArVc1aUH/ccgLF
-	 ege1oN1dRhHQP68qJ26t4ZuvrE++isvQZ77FxyWpVxeCIxT/NIqko1Max73vF36Gofg==
+	t=1796749039;
+	b=48bAvhlTpO9l+E25kXZ49VriCSHafU9Fvyh65z8HTecnudkbLnhtv2pwHJYnNX2+m8/i
+	 Ox0lPn/IGqQ8o+pgj74nIK/+gnFr4hQESoGxTwW26ioJWz4EvpwOW8YLwHPROtRkFyLC3
+	 QqIb0wr+j5euxJaZN62TqrNllxWP1MGGsWwDPrbBtbBzf7PnpGgT6ceF2p8CV3gjLJDJl
+	 02RSThlHM7UsFWVB7O8L8rpTq6wGrNJNx1/9FuT/jBbDSxToqwnKwXa6o6wqTqnG3OhbR
+	 8acwRsUIkwE6tE+qfHI4UMldfxEWKyCP21ZeZ8JhaIfmXf8J04o7lhTXaPU/QPhGnnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749039;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pFkrX17XPvomth01VSfrSF9jCsp/iwb/VP8xRmC+l8g=;
-	b=pckYXl10kdWR6jQZAlwZMfq6+VmidCQsbm6HQPP/Zbz/c/TVCbP4Y8dlGRB7aTxyzq2z
-	 SgtDdwnEYOJhHw5MfYTPBIDqWsBUW03vxVA92rfkupS/KQsgNRZwKsJCJXZLpACcJ7/4f
-	 BJmcOjehQiIoqKwtYTMO7Mu41QQPYyYPpFAP6u7FbdISjwUUT/z49tkOpGIvAHxQMksi5
-	 zXd8ZmZKnd+3ZMxN7sJYsCN9hwct96P4Pnf9car5Uv2NPs4XPYOjsOTVzg/2zVrRucm8W
-	 Z2S2dWQBriNmrPQcJh2oog9wedIGnVgN8ANb5kG0dmxONCixNmoMYz3gFEg/k7hhqTQ==
+	bh=RYquPyPdOIrzdPppc6byXCEo6gRtMPvNQ4JEkWdC1+g=;
+	b=LOb6IZqyrVd57ZZOtyygIhnwfuAX4VYz1oe/TCYCj82P1qXsb26q3JDhnu8u1iP0Noho
+	 KTiQqjrGPThI95MqnSoo3spgauqnydXeDtbWwmR1U2OdVCyBH02e1zIqe5D8PHE2eUHOR
+	 DwDzoullWCb1i7kIm5V6plBKJGTcD1LYtHWsS+JFuEyWWyHHpkoL/gTQHoF/biYuuEYA3
+	 QsZR3nOEq0mTbgz6Ciht8L/2nE8vqN5wP1+Im3w6MwaAgZA3g/Qq5jL6Au0DnZG+loYlf
+	 nha5r3WLOEESEW8mWmYCoM/FmoLN+Nvzr+NlTk77SLyJqdFPSUYkCVFJOhouAWed2fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5TztVB7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPGU7Fn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2ED2606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407B8606A31D;
+	Tue,  8 Dec 2026 16:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5TztVB7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18D871F0092B;
-	Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPGU7Fn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1391C1F00936;
+	Tue,  8 Dec 2026 16:57:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748842;
-	bh=pFkrX17XPvomth01VSfrSF9jCsp/iwb/VP8xRmC+l8g=;
+	s=k20260515; t=1796749038;
+	bh=RYquPyPdOIrzdPppc6byXCEo6gRtMPvNQ4JEkWdC1+g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P5TztVB7vLLcav+cTqAizLS8gLRwZcCI2oVYmBCE9EemVzAWvjcw6GuJMbM5McfzC
-	 YSoBNh12eqnDrwTBeixU9u3+8LFjnvNH1gmlWSbPtX7iWnSFFb1xni6916M6Kuoxuy
-	 2hRet3hsdEH6yFv2vInMUmxX1Wh9tx+sCglvrukYy2eSKG3gr5uXpwY+JnCkEM2Nvu
-	 USAN28qU6rUra3u5iz2fZKIhe9S/+51RQAvrRMwDqwqyATbEG2DdrKTQHu5CqS96GX
-	 Zp/8DZs34BgGGCnIkf+0PrKGIBxB0o4Sk6RO0H/7IPxIa+rAsO3bIf/w+R6hO0LuPo
-	 GtBS7GxJSI09A==
-Subject: Re: [PATCH net-next] net: phy: bcm7xxx: add BCM47622 GPHY support
+	b=QPPGU7FnpuQEEAeWQN/Xo/LfPRzqukTtUm5+a0w+1iRYdGpSVgMGs+8zUgFZ/q2od
+	 jFMsP05O8Q4eU+DLAqmt6Wu5qigMcBpD61Qkmvqm05vhbNmD2dsUnb4EUX81OjCRWc
+	 2fISqA1seYvtqQf5gqXB1aIsLgvyosILv1xP9gyNV5gyGfEHxmni1YAp8CcBmAlRhU
+	 kRAdGXq3oTEPz6HegkGcK+LRKgz+GCqLv/jA0cO88a5tuWNy2DSV3nMKaXJCtZQ6hj
+	 JP5M+dXzb2gPZ643VLJxf7gW7XddM7QKzrBXRH1hLNv1b88keHGYGBnN7HdKmZ3Zug
+	 gExAkHwL4U3Uw==
+Subject:
+ Re: [PATCH net] xsk: Annotate the lockless accesses of cached_need_wakeup
 From: netdev-bot+sashiko@kernel.org
-To: hjf3108@gmail.com
-Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
- bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Tue, 08 Dec 2026 16:54:01 +0000
-Message-ID: <179674884155.3148.13532702522568636490@kernel.org>
-In-Reply-To: <20261207045314.623520-1-hjf3108@gmail.com>
-References: <20261207045314.623520-1-hjf3108@gmail.com>
-X-sashiko-severity: Medium
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ sdf@fomichev.me, horms@kernel.org, jonathan.lemon@gmail.com
+Date: Tue, 08 Dec 2026 16:57:17 +0000
+Message-ID: <179674903763.3148.13566808327437959843@kernel.org>
+In-Reply-To: <20261207160128.3797634-1-bjorn@kernel.org>
+References: <20261207160128.3797634-1-bjorn@kernel.org>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,232 +77,127 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new BCM7XXX_28NM_BCA_GPHY entry in
-  drivers/net/phy/bcm7xxx.c uses the shadow-counter statistics path…
-- [Medium] BCM7XXX_28NM_BCA_GPHY sets .resume = genphy_resume, which only
-  clears BMCR_PDOWN.
-- [Low] The comments in bcm63158_config_init() give register names that
-  contradict the existing MISC register map for the same (reg, chl)…
-- [Low] The comment and function name don't match what the patch
-  registers, and the commit message doesn't match either.
-- [Low] bcm63158_config_init() runs ten MDIO steps and ignores every
-  return value, then returns 0 unconditionally.
+- [High] The patch assumes cached_need_wakeup has one writer at a time.
+
+Pre-existing issues:
+- [Medium] In xsk_set_rx_need_wakeup() and xsk_set_tx_need_wakeup(), the
+  user-visible ring flag (fq->ring->flags or xs->tx->ring->flags |=…
 
 --
 
-net: phy: bcm7xxx: add BCM47622 GPHY support
+xsk: Annotate the lockless accesses of cached_need_wakeup
 
-This patch adds support for the internal Gigabit PHY of the BCM47622 /
-BCM6755 to the bcm7xxx driver. It adds a new AFE setup routine,
-bcm63158_config_init(), and a new BCM7XXX_28NM_BCA_GPHY() driver entry
-macro. It also adds PHY_ID_BCM47622 to brcmphy.h.
+This patch changes the stores to pool->cached_need_wakeup in the set and
+clear need_wakeup helpers to WRITE_ONCE(). The readers in __xsk_sendmsg(),
+__xsk_recvmsg() and xsk_poll() now use READ_ONCE(), and xsk_poll() reads
+the value only once. It targets a KCSAN data-race report between igb's
+NAPI and xsk_poll().
 
-> diff --git a/drivers/net/phy/bcm7xxx.c b/drivers/net/phy/bcm7xxx.c
-> index 44147e4ab294d..202b2c9b34017 100644
-> --- a/drivers/net/phy/bcm7xxx.c
-> +++ b/drivers/net/phy/bcm7xxx.c
-> @@ -140,6 +140,41 @@ static int bcm7xxx_28nm_a0_patch_afe_config_init(struct phy_device *phydev)
->  	return 0;
->  }
+> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> index 48a835e535188..df195d31e11ff 100644
+> --- a/net/xdp/xsk.c
+> +++ b/net/xdp/xsk.c
+> @@ -54,7 +54,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
+>  		return;
 >  
-> +/* BCA SDK GPHY setup, shared by BCM63158, BCM63178, BCM47622 and BCM6756 */
-> +static int bcm63158_config_init(struct phy_device *phydev)
-
-[Severity: Low]
-This isn't a bug, but the comment and the function name don't match what
-the patch registers. Only PHY_ID_BCM47622 is added to bcm7xxx_driver[]
-and bcm7xxx_tbl[]. There are no BCM63158, BCM63178 or BCM6756 IDs in
-drivers/net/phy or include/linux/brcmphy.h.
-
-The commit message says "BCM47622 / BCM6755", but this comment says
-BCM6756. Is one of them a typo?
-
-BCM47622 is the only user of this function and of the _config_init
-parameter of BCM7XXX_28NM_BCA_GPHY(). Should the naming follow BCM47622
-instead?
-
-> +{
-> +	/* Dummy read, see bcm7xxx_28nm_config_init() */
-> +	phy_read(phydev, MII_BMSR);
-> +
-> +	/* AFE_TX_CONFIG_0, turn off AOF */
-> +	bcm_phy_write_misc(phydev, 0x39, 0x1, 0x0000);
-> +
-> +	/* AFE_TX_CONFIG_1, 1000BT AB symmetry Iq */
-> +	bcm_phy_write_misc(phydev, 0x3a, 0x2, 0x0bcc);
-> +
-> +	/* AFE_TX_IQ_RX_LP, LPF bandwidth */
-> +	bcm_phy_write_misc(phydev, 0x39, 0x0, 0x233f);
-> +
-> +	/* AFE_TEMPSEN_OTHERS, RCAL +6 LSB for 100 instead of 112 Ohm */
-> +	bcm_phy_write_misc(phydev, 0x3b, 0x0, 0xad40);
-
-[Severity: Low]
-Are these register names right? They don't match the existing MISC
-register map for the same (reg, chl) pairs. drivers/net/phy/bcm-phy-lib.h
-has:
-
-#define AFE_TX_CONFIG			MISC_ADDR(0x39, 0)
-#define AFE_VDCA_ICTRL_0		MISC_ADDR(0x39, 1)
-#define AFE_HPF_TRIM_OTHERS		MISC_ADDR(0x3a, 0)
-
-bcm_cygnus_afe_config() in bcm-cygnus.c uses these names:
-
-  (0x3A, 0x01) AFE_TX_CONFIG_1
-  (0x3A, 0x03) AFE TEMPSEN_OTHERS
-  (0x3B, 0x00) AFE_FUTURE_RSV
-
-Here, (0x39, 0x1) is labeled AFE_TX_CONFIG_0 and written with 0x0000.
-Elsewhere in the tree that address is the Iq bias control. The
-bcm7xxx_28nm_*_afe_config_init() helpers write 0xa7da to AFE_VDCA_ICTRL_0,
-and cygnus writes 0xA7C8 there.
-
-The other names conflict too:
-
-  (0x39, 0x0) is labeled AFE_TX_IQ_RX_LP
-  (0x3a, 0x2) is labeled AFE_TX_CONFIG_1
-  (0x3b, 0x0) is labeled AFE_TEMPSEN_OTHERS
-
-If the BCA GPHY uses a different AFE layout, could that be noted here? If
-it doesn't, do these writes go to the wrong registers?
-
-Could the existing MISC_ADDR() macros also be used here, the way
-DSP_TAP10 is used below?
-
-> +
-> +	/* DSP_TAP10, master current -4% as RCAL makes R smaller */
-> +	bcm_phy_write_misc(phydev, DSP_TAP10, 0x091b);
-> +
-> +	/* Change rx_on_tune 8 to 0xf */
-> +	bcm_phy_write_misc(phydev, 0x21, 0x2, 0x87f6);
-> +
-> +	/* Change 100Tx EEE bandwidth */
-> +	bcm_phy_write_misc(phydev, 0x22, 0x2, 0x017d);
-> +
-> +	/* Enable ffe zero detection for Vitesse interoperability */
-> +	bcm_phy_write_misc(phydev, 0x26, 0x2, 0x0015);
-> +
-> +	bcm_phy_r_rc_cal_reset(phydev);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should the return values of bcm_phy_write_misc() be checked here? It
-returns a negative errno when the write to MII_BCM54XX_AUX_CTL or to the
-expansion register fails. Every result is dropped, and
-bcm63158_config_init() always returns 0.
-
-If an MDIO write fails, phy_init_hw() treats the PHY as configured even
-though the trims were only partly applied.
-
-bcm_phy_r_rc_cal_reset() returns void. If only its second write (the
-deassert) fails, the R_CAL/RC_CAL engine stays in reset and no error is
-reported.
-
-The older AFE helpers in this file also ignore these errors, but this
-function is new code.
-
-[ ... ]
-
-> @@ -917,7 +952,26 @@ static int bcm7xxx_28nm_probe(struct phy_device *phydev)
->  	.suspend	= bcm7xxx_28nm_suspend,				\
+>  	pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
+> -	pool->cached_need_wakeup |= XDP_WAKEUP_RX;
+> +	WRITE_ONCE(pool->cached_need_wakeup,
+> +		   pool->cached_need_wakeup | XDP_WAKEUP_RX);
 >  }
->  
-> +#define BCM7XXX_28NM_BCA_GPHY(_oui, _name, _config_init)		\
-> +{									\
-> +	.phy_id		= (_oui),					\
-> +	.phy_id_mask	= 0xfffffff0,					\
-> +	.name		= _name,					\
-> +	/* PHY_GBIT_FEATURES */						\
-> +	.flags		= PHY_IS_INTERNAL,				\
-> +	.soft_reset	= genphy_soft_reset,				\
-> +	.config_init	= _config_init,					\
-> +	.suspend	= genphy_suspend,				\
+>  EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
 
 [Severity: Medium]
-Does this lose the PHY counters across suspend? This entry uses the
-shadow counter path:
+This is a pre-existing issue and was not introduced by this patch, but
+is there an ordering problem between these two stores?
 
-  .probe     = bcm7xxx_28nm_probe
-  .get_stats = bcm7xxx_28nm_get_phy_stats
+In xsk_set_rx_need_wakeup() and xsk_set_tx_need_wakeup(), the ring flag
+that user space sees is stored before cached_need_wakeup. Nothing like
+smp_wmb() orders the two stores:
 
-Every other entry here that uses these stats callbacks sets
-.suspend = bcm7xxx_28nm_suspend:
+    pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
+    WRITE_ONCE(pool->cached_need_wakeup, ...);
 
-static int bcm7xxx_28nm_suspend(struct phy_device *phydev)
-{
-	struct bcm7xxx_phy_priv *priv = phydev->priv;
+On weakly ordered CPUs such as arm64, where the KCSAN report was taken,
+can another CPU see XDP_RING_NEED_WAKEUP in the ring before it sees the
+cached bit?
 
-	mutex_lock(&phydev->lock);
-	bcm_phy_update_stats_shadow(phydev, priv->stats);
-	mutex_unlock(&phydev->lock);
+If so, an application could see NEED_WAKEUP and enter sendmsg(),
+recvmsg() or poll(). It would then read a stale cached_need_wakeup
+without the bit and return without calling xsk_wakeup() or
+xsk_generic_xmit().
 
-	return genphy_suspend(phydev);
-}
+Would storing the cached bit first, then smp_wmb(), then the ring flag
+close this? The commit message covers compiler tearing and repeated
+loads, so this may be outside the scope of this patch.
 
-genphy_suspend() alone does not save the clear-on-read hardware counters
-into priv->stats.
+> @@ -71,7 +72,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
+>  	}
+>  	rcu_read_unlock();
+>  
+> -	pool->cached_need_wakeup |= XDP_WAKEUP_TX;
+> +	WRITE_ONCE(pool->cached_need_wakeup,
+> +		   pool->cached_need_wakeup | XDP_WAKEUP_TX);
+>  }
+>  EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
 
-On resume, this path issues BMCR_RESET and clears the counters:
+[Severity: High]
+Does cached_need_wakeup really have only one writer at a time?
 
-  mdio_bus_phy_resume()->phy_init_hw()->genphy_soft_reset()
+The commit message says "Drivers set and clear the need_wakeup flags of
+a buffer pool from their NAPI". However, the early-return test and the
+load that feeds WRITE_ONCE() are still plain. That makes each helper a
+non-atomic read-modify-write of the same u8.
 
-bcm_phy_get_stat() only adds the hardware counts into the shadow when the
-counters are read. Any counts since the last ethtool --phy-statistics read
-would then be lost on each suspend/resume cycle.
+On igb, IGB_FLAG_QUEUE_PAIRS can be clear. That is always the case on
+i211, and on other MACs when rss_queues <= max_rss_queues/2. Then
+igb_alloc_q_vectors() creates separate RX-only and TX-only q_vectors,
+each with its own NAPI:
 
-Commit 32cd651d14fc ("net: phy: broadcom: Save PHY counters during
-suspend") fixed this same problem in this driver.
+igb_clean_rx_irq_zc()
+    xsk_set_rx_need_wakeup(xsk_pool) or xsk_clear_rx_need_wakeup(xsk_pool)
 
-Could this entry use .suspend = bcm7xxx_28nm_suspend instead? That
-function already ends with genphy_suspend().
+igb_clean_tx_irq()
+    xsk_set_tx_need_wakeup(xsk_pool)
 
-> +	.resume		= genphy_resume,				\
+virtio_net looks similar. The same pool is installed in rq->xsk_pool and
+sq->xsk_pool. The rx NAPI goes through virtnet_add_recvbuf_xsk() and the
+tx NAPI goes through virtnet_xsk_xmit().
 
-[Severity: Medium]
-Does this need to re-apply the AFE settings on resume? genphy_resume()
-only clears BMCR_PDOWN. Every other entry in bcm7xxx_driver[] re-runs its
-workaround setup on resume, for example:
+Can one update be lost when these two NAPIs run at the same time on
+different CPUs?
 
-static int bcm7xxx_28nm_resume(struct phy_device *phydev)
-{
-	int ret;
+CPU0 (RX NAPI)                       CPU1 (TX NAPI)
+xsk_set_rx_need_wakeup()             xsk_set_tx_need_wakeup()
+  load cached_need_wakeup (0x00)       load cached_need_wakeup (0x00)
+  WRITE_ONCE(..., 0x01)
+                                       WRITE_ONCE(..., 0x02)
 
-	/* Re-apply workarounds coming out suspend/resume */
-	ret = bcm7xxx_28nm_config_init(phydev);
-	...
-}
+The RX bit is now gone, but fq->ring->flags still has
+XDP_RING_NEED_WAKEUP. When user space then calls recvmsg() or poll():
 
-bcm7xxx_28nm_ephy_resume() and bcm7xxx_16nm_ephy_resume() do the same.
-The 40nm EPHY uses .resume = bcm7xxx_config_init.
+  __xsk_recvmsg() sees no RX bit and returns 0
+  xsk_poll() calls xsk_wakeup(xs, XDP_WAKEUP_TX)
+    igb_xsk_wakeup() kicks only the TX q_vector
 
-On an interface down/up, phy_stop() moves the PHY to PHY_HALTED, and the
-state machine calls phy_suspend()->genphy_suspend(). phy_start() then
-resumes through __phy_resume()->genphy_resume(). phy_init_hw() is not
-called on this path, so bcm63158_config_init() does not run again.
+After that, xsk_clear_rx_need_wakeup() returns early, so the ring flag
+is never cleared.
 
-The other 28nm PHYs appear to lose their misc register settings in
-power-down. If this GPHY does too, would these settings be back at their
-power-on defaults after ifdown/ifup?
+Would the RX queue then stall until something unrelated schedules the
+NAPI? On igb that would be the watchdog's EICS kick, and virtio_net does
+not seem to have an equivalent. A lost TX bit would stall sendmsg() in
+the same way.
 
-  - AOF off
-  - Iq
-  - LPF bandwidth
-  - RCAL
-  - DSP_TAP10
-  - rx_on_tune
-  - 100TX EEE bandwidth
-  - FFE zero detect
-  - the R_CAL/RC_CAL reset
+The plain loads in the writers also still race with the other NAPI's
+WRITE_ONCE(). For example, KCSAN could still report
+xsk_set_rx_need_wakeup() against xsk_set_tx_need_wakeup(), even though
+the subject says the lockless accesses are annotated.
 
-> +	.get_sset_count	= bcm_phy_get_sset_count,			\
-> +	.get_strings	= bcm_phy_get_strings,				\
-> +	.get_stats	= bcm7xxx_28nm_get_phy_stats,			\
-> +	.probe		= bcm7xxx_28nm_probe,				\
-> +}
+Would atomic bitops on cached_need_wakeup, separate per-direction
+fields, or a lock be needed here instead of more READ_ONCE() and
+WRITE_ONCE()?
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207045314.623520-1-hjf3108%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207160128.3797634-1-bjorn%40kernel.org
