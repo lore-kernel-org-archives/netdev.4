@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755760;
-	b=tyXMdBdXcBC8dGibAHZ43LNA+oWaiWylI9dDVR/swWTYxZvQkRQ+9YnCe4Y/BrIZKVog
-	 jOWPwAITyhiGS4VsAAMhwoDsjqzJpvl4GHHFN7Kjn50aTwBlDA8jZCqeWDFAd3ExvNrWS
-	 rj04vNEc1APdze6iPBPdSp10SE3+WoNupmmdHyRTTyyWUMmrWiXezxVVHDE0Am3ioYOk6
-	 doIAFCXyEzHPrxnavTNVxsJKFS4/RLVwVKvXsxAwhYCcOpkQ1IlqjI5cFkAUESBE9Mo+0
-	 w/3g9igTFT4waCtX1Wnj4PliAXyr8lOvr/yWkECkgimiIIZrIZ5MShlwncy6xc0N05w==
+	t=1796756169;
+	b=s9ZBef5D19/5/3l3hfZpTFuW/sHzHCDTWDCfuQRyoyEvvybSpXLXxDdYV/TH2DNRGL/e
+	 lDJNvv98MTVsju09EFrqv+LYg8yf4VIqVfkIJjmM5LTKrfq7DnG+bYjraEUmhdNihudKA
+	 LbRNvA+STxL9hN9ip4arEi29aUnObd0B3gLWlBl5RXzNlMaKi3X7Reb+cTJD9V2jucyS9
+	 T6XJMGZwHOei7AoFsV0Lr6rpPyOUR2JBWHTa7uqg//2hE7JSX1TyIr3d6YIXH2RNcq9FT
+	 6f3TJA9NwS+0+mgM3Q4I6FBsg9FENI4mr2byzQZVb5woSHxuDGgkhgyxVDdqSFgeDzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yxY706yEwxe/Bz+ooN1yGQ1i/O40waBwAJ+IDYfAwFM=;
-	b=uXeWThASO9aman2V3G4p52C02MAyivUyIpq/Fzck8t5T921nHdIGZUAdyypOBQl4ALrC
-	 Cd+oCcDdYWHYXEkE50v3vzBW9sFTC0Z/c7f86qT29Qa1tWpMFLnVgzPCk1PH62I/oqeB4
-	 JIufMj31+FK/qfmTIQEF/sBFMHSt/mhaOCbnxM63SFCriMneI/aRgVUQ5XeojOrEYC1Tz
-	 yNVLcRNc5wlBmC3DgsMKk0XZm77YEMjWanQN6L+WEdtUQUnNDwFk0c7R5Bz68AoWToSMR
-	 bHYuWLWaU8F3niMnmUxJxbD4FR3cCbNNvAtXMUBCHivhIaODueyjrj8HYPGa0h4irlA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nWH9TvlS8na5VEunZAIP57oLBch+ze1wWzB8MC8AYuE=;
+	b=yVC7bM/P7zMyShfhHu48bgO8HQsyCwqR/jaY2Pyi34vt0OYkSrgvh/5ngzXEn5Sjbxuv
+	 lWPCWOTSOIRsUXXYl64PIWIatI4kndQOSdqN2HHXrVODo21ir9EO+Y0BOjz3oHchwvWJd
+	 QjYBqGNs/RxNKLgEpzdEhyoQedF0oSuS0WHzY85zcayqfX48+1v4M6zy3LwsGWnmF1M/o
+	 1kI9c0zv+UOtvT374oIVFE6bHJw96jlo86daaZpBIUYrPTtdBC6U3G7P2+olFlQVFBIcz
+	 xP3BCFDSgQrTuf21u/m/FVMxAi6xokfPNnopepGeWpvrkmqpNEcUt+hbfkCZrzu2w+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCTydqtD;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FquHPHTx;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1243D606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:49:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1243D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F4B606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F4B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCTydqtD
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so66248a91.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:49:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FquHPHTx
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0458cc9easo1643075ad.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:56:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755759; x=1797360559; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yxY706yEwxe/Bz+ooN1yGQ1i/O40waBwAJ+IDYfAwFM=;
-        b=dCTydqtD45fZwhRKw3LPh1ntrZTwDCWa+mOMvarj0oLpZDbi9ybY3w4ZBWvEQUmJId
-         rDeNc7NwPazcS+QSBNFViV/dHTS5M7OCCKMZOshHbyrNnOoYLXIOCGxiVJYnJyrfwJA3
-         Lcf5XzolzutUwf8S2Eq4GfxVP88usgdc1ROrbxUKmK9rUKlIdA0FTVmLTnR60r+NVgZx
-         vQovCBga1gONSzKmIlvh9Jq6etQZqI/epuXl+w5H/iyjkFi2mAszF7GTheKZCZTpAnDp
-         ajHzv4NqY9k0YGy/xumMRfZnrYNloEs4oyHMPdsAabwl7K3vMXATqrRnz+9vBU9RRWgB
-         5NKw==
+        d=gmail.com; s=20260707; t=1796756168; x=1797360968; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nWH9TvlS8na5VEunZAIP57oLBch+ze1wWzB8MC8AYuE=;
+        b=FquHPHTx8van+cMhK37wtrqugcaFFLRHITBJ6nuuEamH67vTLch9leIvAzyMCyTc2C
+         9fYbB1wWif6dzSeSHSYzqo12AVf+I+cACi3xGO8ouRAEcvjuEBoz2/8Y6JvS+An7FDKj
+         kxBi6nU+2Gn2W2FahA8Z+4xhnUqk3o+6ikYTkUBlrYBR0U3Jz2JoSGB6rkFjuXllCGIs
+         m8XvQoCwzjMBEZ27stCV0eP+cGlKHfW2N1NpfLtVE1pXwEXxVDQWousfwKh1QnfhYKR9
+         iCP92nczMiNH3dNSE5Zd0UczGk6zCwZp2q5co6C3g9x0AjyYtIJI0Vj7IeiaD6DA6zwN
+         1GIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755759; x=1797360559;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yxY706yEwxe/Bz+ooN1yGQ1i/O40waBwAJ+IDYfAwFM=;
-        b=jBIJ2Cb5ONnK/M6h6g0ZipWlYARTOYrwA7KWpA0Ine79fLUE1DW8E3KWMBluFglFy2
-         lFBkD1+jXOrODNbNfknts7HXNodoB6EM60YA2GXV8Vw5SxTF8ZNarsv9oZJNwqVbvTOr
-         UZHbvGlnwcGWC7uv2jzisi9xlnM/Bhd3zCn7rRzQ4lUenBSHb7VNI6BreFVOqXEqvLN+
-         Sxk7bT0zLZEa00hyxXq4qRzri45I64Es/dx+e9WxpM1KgxjIn4yLZvsS1veVrz8m4DtS
-         gn69hYCMFsWe2NWPSlaWrzr+UgjqGgllLdKAU8iTMvmDmok8fT+tUISW2psXhjYPDCy5
-         EU+w==
-X-Forwarded-Encrypted: i=1; AL+hErFPI0+DSPc+Y2gys5bZuId1NGe2aZ0Pc6RP1d85Cl3t0qc3IBNfk8NPMqnGk56iWyCY84cSJYU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoFifXpCVR3WQfbVSO+exe83TFKBSIH7z2ERQwpTQxQ8t2WMRH
-	Uzg1H0vZyG4FEVmCxqoiHrnQQ4GZEcAKokMP3JIFp2U+B+/hd0+sFHI=
-X-Gm-Gg: AZFdTZcYGXSGMLQvGZraSaVVDtZm3at8nfxDwXIg+IpxIWulVqNHIVcm3uThJfwVP/Y
-	AKwshT1AdzAgAsNn1CUO404iz23Io9iF7/dxH9mX5prXrsKoBypdimq4IG3ZXiptcNDjsAvdZvW
-	brq0SYa4XHymrqlaycRlns+mxUVpLT2fCoU2kjcLuKfN6ZAUUzDY7cluCG1f42B5YCb5aJfeiRy
-	q24KG/MPUP7YU4mRgDQOq1GZkj98/Pw+rUQcW2SC4lQmp6CUNC9XsRPybFDD0Hu+q+Q41+4ywpE
-	KBwn2s2vs5svZRik5fiVjKnVfeZfFgNbfzqWAEt0xT3HeLZJaGl/Hjlj0BX2QYJnNGLwnr57Ncf
-	BFe3fmvQIyO91mRPhbRXqwS1zW17Y2I9spzovpqGt5pC1WwdZMLA/p2+QtnNEBOPTRAA8aPbqi+
-	ragd4fYe8GFXaJaOQubiqfvbLMMuUc81C2NOKp0VgKr3M6BtpbB+VVqlkByWdEGnVvHfQ/cn55d
-	VAPZM/JEm2kGCAHLm8HyklkH/uJK0vRgmqVZYw7y5sk/sfBQYd/+K4S5amaULAUekHVdH0AIV6l
-	rht8LFK3gwE3m7ZdNRDM+WPddktodkq5s9qjCRJ76VcbCRNmKP5H6Qv7lKlqT7ie7L4Y
-X-Received: by 2002:a17:90b:3809:b0:3ac:a11a:7c7f with SMTP id 98e67ed59e1d1-3b86f6b969amr409122a91.23.1796755759241;
-        Tue, 08 Dec 2026 10:49:19 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b86fc96b20sm414465a91.0.2026.12.08.10.49.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 10:49:18 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Madalin Bucur <madalin.bucur@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+        d=1e100.net; s=20260707; t=1796756168; x=1797360968;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nWH9TvlS8na5VEunZAIP57oLBch+ze1wWzB8MC8AYuE=;
+        b=scZkFsyp1KDnnF7PhY2/Qmxslgcxv6T74aMXB6i8m+j1wbBdNRT8qjwDZILVIG99X4
+         EnOkwY5Aov0vZXo/lzTqUxbdPLaEM9kp4MxY4GTzt3WUYNCYqBeHK09/y3b/BaZCP+Ro
+         hLMtyTuAmrxciN8GEJDgxSx7ZnOnQ0xQFq1FEJ6NBXuf5AQiDAAWl0UH2DG/ea6OtpTq
+         5Bgxtuyo+5nfg+NKjtjOFKF/t18Uv/LnaZkLLdON5J29LdZXxvsDVOSJCRwO+/zs2Q8/
+         k4NCOdUww1EyvpBkWNL4Qk93KTXbv/53kg0mQe6mdaWOrqj4GSlSn/AoUX8dDKyIMYjx
+         vt7Q==
+X-Gm-Message-State: AB4q+uF+EAvdgsdj7/J+GRLdX817+4itdAWLVV9E6vfRkD5CdQkAt+Ex
+	XszNvHSt5l8QcI5rbFJ8gmRgqKWMSXY046xZB1hae3UBgEansUgWVYTVI0DWi7aXejk=
+X-Gm-Gg: AZFdTZefnoasg/fw/WMykLkAjQAbAF7lM5Xm3LQwppsnqGVVI82R5Vrq/CSbs62Vtib
+	u8JlKwSdRe2Y9CvDT6L3qj1CztjMzFBB4sEdy4QjTj1OE+ezoPLwcIwFDF2S3s5arHWxjb3UBi+
+	bSq20b/kcju0IbG5X8zcvhxY31F24tXrxK2dNN4a3hvk2qOlEcExYrnEB8eTkfAUj840o8vFZlw
+	0wDWNl3z81r3hyD4kCFujmUOYd4ycb5Xu/Xnor5cfb9me6EPeP8ZKuw4zc5SHkFkTegWhcpDvn7
+	0scMkbpcswesUiDK/1/dpuw4uMJn6wLRFoCKSONAu2pJMgy8lMGy35YRcR2eN82UhP4Sf8/jbyQ
+	CuOOdvzXpeqpPC35+20PRPteTWLtuJaZxXlmDerpfmykvu3/ZBOmUaxi+BCTz0rH5KRaC1y5YcP
+	fx+dYAGltxhVYBsQd9meMW8gGoPRK1hPhzNVC76z5CcwtoaLEDXefXXHqRs3PwoIjpNYX/G8eDd
+	4ZIhIjymeMkInUtat2mqXjK8zSQgbK+YlrgMMvsuszzTiJX0CY/SAp3W8Mja9JhjMB/2w8zLdg4
+	IyU/G0sdbRArA0lRTVK+M8uKirzQlJbdMvj1+b0QY9e1uQGHRN5aRrQa
+X-Received: by 2002:a17:90b:2547:b0:3ac:9176:e837 with SMTP id 98e67ed59e1d1-3b86f3802d9mr539726a91.50.1796756167777;
+        Tue, 08 Dec 2026 10:56:07 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:6618:1232::1d0:db])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b87162b3fbsm148991a91.0.2026.12.08.10.56.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:56:07 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Sean Anderson <sean.anderson@linux.dev>,
-	Aleksandr Mishin <amishin@t-argos.ru>,
-	Russell King <linux@armlinux.org.uk>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/2] fsl/fman: Free the MAC in mac_remove()
-Date: Wed,  9 Dec 2026 02:49:09 +0800
-Message-ID: <20261208-fman-mac-free-v2-2-a547990b9607@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
-References: <20261208-fman-mac-free-v2-0-a547990b9607@gmail.com>
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Julius Bairaktaris <julius@bairaktaris.de>
+Subject: [PATCH net 0/2] net: dsa: undo a failed bridge join as a leave does
+Date: Wed,  9 Dec 2026 02:54:19 +0800
+Message-ID: <20261208185553.621547-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,51 +102,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac_remove() unregisters the Ethernet platform device and drops the
-device references, but it never frees the MAC that init() set up in
-mac_probe(). After the MAC device is unbound, for example through
-sysfs, devres unmaps the MAC registers and frees mac_dev while the MAC
-interrupt handlers stay registered in the FMan interrupt table. As on
-the probe error path fixed by the previous patch, a MAC exception after
-that makes the stale handler access the unmapped registers and use the
-freed mac_dev, which is a use-after-free. The fman_mac, the lynx PCS
-instances of an mEMAC and the TBI mdio_device reference of a dTSEC are
-leaked as well.
+dsa_port_bridge_join() rollback is not shaped like a bridge leave:
 
-Call the free op after the Ethernet platform device that uses the MAC
-has been unregistered, and drop the references to the FMan and FMan
-port devices last, so that removal undoes mac_probe() in reverse order.
+  - DSA_NOTIFIER_BRIDGE_LEAVE is broadcast before
+    dsa_port_bridge_destroy(), so .port_bridge_leave() sees the port
+    still bridged. mv88e6xxx_port_bridge_leave() and
+    mxl862xx_port_bridge_leave(), who recompute membership based on DSA
+    recording, then write the wrong conf into hardware;
+  - dsa_port_switchdev_unsync_attrs() is not called, but
+    dsa_port_switchdev_sync_attrs(), who does not undo its own partial
+    work, may fail halfway, so the standalone port keeps the bridge's
+    learning flag, STP state and / or VLAN filtering.
 
-The MAC has never been freed on removal. The driver had no remove
-callback until commit b7cbc6740bd6 ("net: fman: Unregister ethernet
-device on removal"), which added one that only unregisters the Ethernet
-device.
+Patch 1 was reviewed as [1]. Julius Bairaktaris hit the same ordering
+defect separately in their [2]. He reviewed patch 1, pointed out that a
+leave also unsyncs the attributes, which became patch 2 here, and
+dropped his version in favour of this one [3].
 
-Fixes: 3933961682a3 ("fsl/fman: Add FMan MAC driver")
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
- drivers/net/ethernet/freescale/fman/mac.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Target to net because both hit real in-tree users.
 
-diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
-index 6421e1bb554f..1d3d30ab2858 100644
---- a/drivers/net/ethernet/freescale/fman/mac.c
-+++ b/drivers/net/ethernet/freescale/fman/mac.c
-@@ -330,11 +330,12 @@ static void mac_remove(struct platform_device *pdev)
- 	struct mac_device *mac_dev = platform_get_drvdata(pdev);
- 	int		   i;
- 
-+	platform_device_unregister(mac_dev->priv->eth_dev);
-+	mac_dev->free(mac_dev->fman_mac);
-+
- 	for (i = 0; i < PORT_NUM; i++)
- 		put_device(mac_dev->fman_port_devs[i]);
- 	put_device(mac_dev->fman_dev);
--
--	platform_device_unregister(mac_dev->priv->eth_dev);
- }
- 
- static struct platform_driver mac_driver = {
+[1] https://lore.kernel.org/r/20261207022358.37700-7-mmyangfl@gmail.com
+[2] https://lore.kernel.org/r/20261206100504.1409651-7-julius@bairaktaris.de
+[3] https://lore.kernel.org/r/20261207104006.3783826-1-julius@bairaktaris.de
+
+David Yang (2):
+  net: dsa: destroy bridge port before the leave on join error path
+  net: dsa: unsync attributes on join error path
+
+ net/dsa/port.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
