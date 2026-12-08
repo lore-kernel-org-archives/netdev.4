@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740588;
-	b=0IwrG5SMmAkZ0zIDgeojXjouslJY2aQ181VbB7q21q4XKwbROPYaMkmdfCOBe1+SeaGF
-	 N+dkAqsmyKRijm44D8QcEX4g/rZcDV/8qoys0zF2FEuf/eLTbI7Oa12kPHdAeTounAj9u
-	 fnGL/bdQ1Cp9bxTi9u9V6UfKWDOFl+3JJ1pPqTvEScmxjZd9BwxQpQRKG8GtbhxF4olvT
-	 HITR+mxXQs0wOhHm71DzP+KiPmT0zEsDwHvq2XS/eOnk2TPTxkKIlzORASMHXyTMP4nXT
-	 bct+o4t6I5K9IeDvr3QDZ/eElqJyYRLeaeT1mI79pBGw4Bm+UmovilYZdaOnts3TK+g==
+	t=1796740614;
+	b=i2WpohhdPu6WK1dBtMq7OzgzDWA+aPPtHlts/CoNFLcuZW54KPs9JE4o9DHV4tNqsGA5
+	 qfxIpnauLUupz88R7WNcqwRw4jHzEVYw5d8/3FM8MJbsmMWzChzrl15/cK55WV7HTq20y
+	 XQpFWzvakjMrPDWhAoc279y0ZVfwvIFY/KB+tSsUM7Zvs1mkxQwPc81ZuYx+MFmWDxdQc
+	 6//x7PiCMeA3qale9YQpN01ALtXHndEm7nbYkYBjjJARKjrpTxEAxbsVnUqjT8VafmxSa
+	 ZQRCba6IbamYWaQBif3jUscqoo8QjJwC5SVXfkYpwX/7EVJCHTlOk0lJOtX8/G0Gw5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740614;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z0s9yZr0RnWwJ+Nf0pXbR2tF26ZLTkEG646UlDr7TtE=;
-	b=n52BaD4QU/mosuQH3HWRtMkf0Fa1mqsiubFGvs3ExRVfoeBYLZ1Mkrf8J7/sjd8siYLM
-	 sMyIOADsWbwkV3TyRVEPTbKi4cwbgFIM1VVu8xdXxVO5FLXliwLZhB1XyX1JLVHPL/dw5
-	 I6Aonp10F5J8tWe5VI2lM04b4MTT/QqjudeY/jzpUgGcNO4UJRPvPDw9EqppSOcSctd9i
-	 q1Yg2CtrYTTWaiqqTKMXsNzII9mQPVos5iYsEIGbT2JWhXTqU0qwgaCa/g4LZo87eMnsd
-	 35SYmQ4Cao8fqJLT5ZuRNjOlvFcT98wy6dwwjPM1EY5mDbDIVV6V8HoQUFJA9Qa1y0Q==
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=pRbfGOCth5GSrMcrdwHoY9fKPG2yOQPupjXKJEvLJXI=;
+	b=qEo7MN6sx3BwdKGVj2FDBEdcMymfLX0K4V0wdSgTv1DeESBjmPTZfDZywPLdIVYI9ttC
+	 /rLCyVu9vbRv7m639ZRlMgQNmJWOkNNqgcEtXn6xopwQaJW4LW+ADLoCbkvvbgT+KCOQ+
+	 wCnARlZmBvvDs5WLs2es0F+xsfLYsFeCdwNd/IshSSoDNmSL8KrwDpGPAjuzFub9PkNvW
+	 M6tnxDWgdsQh9r0ZiV0KDRPjkF3/qUSQdBBk+pFp7b/EolNYMyUbJ5nTgPkWa7HrwzcPU
+	 tBhQPKqDJIvPazJkt87zR2zwdCGgI8VuZmW9O0PFp3bDO/gUkTaTVeJ+VQBU3Q2hL0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v3pacwjc;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6wm3tV3;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6314D606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6314D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7222D606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7222D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v3pacwjc
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f1a4443407so25590145ad.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:36:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6wm3tV3
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02f04a426so36364935ad.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:36:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796740588; x=1797345388; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z0s9yZr0RnWwJ+Nf0pXbR2tF26ZLTkEG646UlDr7TtE=;
-        b=v3pacwjcSLimyH4Cedvacys8fbfNyZexVUq/XkDCButnG0QPrtlzYvwo8cc3yCWTxW
-         oWV4E57LPByH8ZRdhTyy3PhRM0kquwPRCWzgpnlhprwffVJdJyEdIHO6sItKRTJSfvhh
-         Abp+GHqqx+4KgR0R2Ahw7CAWosDsvYbDZzVXoLUIc0cV6AWaSmgm1agf0lWY/X6nptRP
-         do+dyXBPBU3rKHe7XyvAH4FjC+gS+KTwumGmeY0QkWT1GgOkQhfKjHAF40C6c2H1Aqg7
-         HsFp381QPHpDwRqtM4as0P43phUTksfmlXORigelsz8XPY2YzX91amvwsDBL4G8P+kCQ
-         h/+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740588; x=1797345388;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796740614; x=1797345414; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Z0s9yZr0RnWwJ+Nf0pXbR2tF26ZLTkEG646UlDr7TtE=;
-        b=2VT+ZB/q53EHHDJHnzkyMiDbOba84+PqrN/HswuF0Wga4DExTEO02e/8WYl57jrmnq
-         8oNNsB4kPSLdaY16DsNcZB1FEAXwQMSf+lQ5cVNWRZehQra5qLqdYYqIo6giSz5nZ0hC
-         NN2MM2djxj1qt8qa5TA7LIS1Q0PH1sM9bWGhVcnuPSozt3y7gzGVw11kurrMVu14UrPO
-         xfoDys++N6xjslyRzuJ+NG+yUWYSABg/G5U+kZPEl478LsaLf4WfA1orrNnaMqUKlrZX
-         WaA7+tU/mmWp0LHXEUnh/g7qeYV/yMo2QWia3Eih8FsVfN00bPpNlttic/QEAPUXQu8S
-         24tA==
-X-Gm-Message-State: AB4q+uF7nthPexkNwHohl6l5LxAeFmmH3lIlLFSYadRo0LuCAoO/boNW
-	cQ9NScq9C2hES3Ny6+jPhe12r7sqRfCGlMoHZvp92flXh82ZujsTCkZPRp9W6PLcIpc=
-X-Gm-Gg: AZFdTZea5a0vFXOKPHBYGMN5hAL4HEFd4lKFVU4b/0ASQov2/lLplcYbbVnVULWKP4z
-	N4mZ0vpchtZ7Rks73EoHe5WtLYer2mdlnbM9dB6dVYBcgyB/0QTWpSKOv5YnjR/7PApt83AOEEE
-	0iPm7iIalhNcWzAAfcKX/krA59/rLS1+LIKk5qcprtqIY5Z9uQTgNa1kEc92PP0OeLYG/601Qqb
-	6x1dR/CGPTQcw/ys+4/TYW+KSSsc6xszsMacCsJ5ZGBmt5HC+0Uu/Ig0bacobOVw6kDw1ap3nCG
-	FHboGc1Jikufuqv/GHMKyjvJ4iD17Ops6r8CoRiddGqify0HbLNjy76cp6Jy2aV5hCHLZ86uVkd
-	aYUTXpXZ5LzMasEqK+Wz/FJpxgMnQgqHuxqX3LjgIgeFRZygOyJMHbl6Q1Rgg0y47LaWD6KpKNX
-	NDQs3eOQi4AeloJtHcfkxT8b+Wczto77AaT+eDz0WcwRTihq0QFE9pzjpCwJTJ1buNEUej5py2M
-	e0y7HnwNno+SoxPihrVED+pBTjdkHwI7owZht4X3hCo/TTx1DxDn3ijkR5SR7KUdIdYzdXL7N/N
-	509spfUzCUpMXoLOqdbxmDL4709AT67jv0DB76amQ16qlUgu0yM9hwR4Xv6ikWq7Jvl620upvVV
-	1AxsAZ5AoXGXEBGlAVDeIgJa3KB2H+3A=
-X-Received: by 2002:a17:902:db11:b0:2ef:ed4d:d694 with SMTP id d9443c01a7336-2f1b9ffe9dfmr148408075ad.4.1796740587386;
-        Tue, 08 Dec 2026 06:36:27 -0800 (PST)
-Received: from reply.eml (n11212047167.netvigator.com. [112.120.47.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b796469dsm71159745ad.66.2026.12.08.06.36.20
+        bh=pRbfGOCth5GSrMcrdwHoY9fKPG2yOQPupjXKJEvLJXI=;
+        b=J6wm3tV3YPIntnJA6+f35vWHT0V3ZUd2rd0ThB9foxnUiUoQnLpLYpn6QqzyfeRuZW
+         XQkqCVVGJysubPGuLh8k2zwMVS/J5CHozVf0sCbJrTvp8QZHTmUlBqRtAFgDyH1/yArk
+         +a3hfRHJfcoiBQUE5O9nmWUXWw4JDtBNOHDcMWQQbhN6RGA71toKcyGUkggD+dVF+1yT
+         fHix/hjleKl4HuZSyx+EKAomxHOPYR2vQbNbBexDW6l0MIsVsesLo0+vUo5C/V9EOLEX
+         TjmT6KlMkyfhckQpe20LGLqyljaCoAtDo084duI/LHDdbT4UTARB7irK1GCIBP8Xkx34
+         jnBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796740614; x=1797345414;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pRbfGOCth5GSrMcrdwHoY9fKPG2yOQPupjXKJEvLJXI=;
+        b=ywSNHzMk/txVQsaftnWc5roufNeOPP2PTqCeNFBIo82IJhYSdRYLxRZkGStl2DBrju
+         k8VDZTjZdBUCNbFE8Rx9MQY5TXEsNe5BTlcVgCdvZ5AhW9NKw2gxJYpF6dnb84LfW9pM
+         RS2JgOm1cNbqJPsy/egkpnCaQdKEjWE23FcIfx/jVOgJmiDsQouK8a0BcPfRg2LEZzea
+         wOc6oAo3bqROWEc+TaIMmMosrjEPFKRvI4luVVP94GNGdV0pRjxNSmi4fu/NSg3nvUfC
+         vfkMM6JKtCeZNzaILatc3T9MAM0bmyIZf2hALE+BZodcH80kFUMf+aLJ+tXz9LV8ghE6
+         Pa1w==
+X-Gm-Message-State: AB4q+uEF22jyPDgLC1WGn17iQ69iTUH8/9xHUVZlOOwZdGdGlW2GCI3n
+	qR+ugIAc8sqaFK0fXr0UYqx/9dRlSfwwrc7vslAqNZBn5/uwCf/h2kTHTWXBWAP4bGg=
+X-Gm-Gg: AZFdTZfqvS4xP0WCww2RU1cYAv9hsyih84J39yJH04YjkZln0ubILfjktSpXhUCCGMd
+	TEVgDcKkO9QEMjc92RDf5oSrPncwESdbZ3Wk2g7fsMVZ9P1Qc1V1ynfrTNeXngaIMK693ui15+A
+	KERB+Oy/CAXIMIU+74MueCcfdr8Sp6yt5Lv6A0gqLwrFUvtYT6ZUGtzC2N26FIQ6L6WepqERikg
+	Ydt9+PR6pxYHy8B79lssD/n1I+EFKLFtvVfQAtSuFyFDYdm62MVG7r1a78+2xvr+RhVpOGCJSdU
+	KjcbVw/Qcds8PtiE9cdhJo0z5TMst/rdYPz9rjrkaKpW18nBbkmnl0hJYKOANQ3dVtR2IYMz6ve
+	MtklGt+L6YSeOMUptU1742/xyVNnGN8ra8CIcOnj4f8nglw3GwFdXfDNqVhB8hVwoGR3A80T9fI
+	wE1k+A9zfdRrtrwh90vGUAB8JdzmFuOvdXM6KncFXVdKvotFoLk3kq7DoEbTR2as6NWnBKpvHaO
+	EythQURd04LLOivh52qPLPkStAY+Gd+FopjUGH0uulF0HpJuGfvNCs4Hh7GT0eT3E6oKdQvjqv4
+	wmLet+6DcC1ecU4o0FuVdf4iZoIAUqJSQ7Yz3SrCncyprLAmVITk8LMdKT1AOCkOou/52fEW9+f
+	Yq7dH1/4cEw==
+X-Received: by 2002:a17:902:ce82:b0:2f1:1420:24d3 with SMTP id d9443c01a7336-2f1ba223736mr144283595ad.52.1796740613520;
+        Tue, 08 Dec 2026 06:36:53 -0800 (PST)
+Received: from patch.eml (n11212047167.netvigator.com. [112.120.47.167])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3bdbc4a8esm35249995ad.28.2026.12.08.06.36.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:36:27 -0800 (PST)
+        Tue, 08 Dec 2026 06:36:51 -0800 (PST)
 From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: Ilya Maximets <i.maximets@ovn.org>
-Cc: netdev@vger.kernel.org, dev@openvswitch.org,
- Aaron Conole <aconole@redhat.com>, Eelco Chaudron <echaudro@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Vega <vega@nebusec.ai>,
- Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
-Subject: Re: [PATCH net] openvswitch: keep CT limit pointer type in teardown
-Date: Tue, 08 Dec 2026 22:36:00 +0800
-Message-ID: <20261208223600.82300-reply-xuyuqiabc@gmail.com>
-In-Reply-To: <1efb814c-9628-408e-a267-f5f22ec31c29@ovn.org>
-References: <20261208202112.54949-1-xuyuqiabc@gmail.com>
- <1efb814c-9628-408e-a267-f5f22ec31c29@ovn.org>
+To: netdev@vger.kernel.org, dev@openvswitch.org
+Cc: Aaron Conole <aconole@redhat.com>, Eelco Chaudron <echaudro@redhat.com>,
+ Ilya Maximets <i.maximets@ovn.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
+Subject: [PATCH net-next] openvswitch: give the CT limit exit helpers their
+ real pointer type
+Date: Tue, 08 Dec 2026 22:36:39 +0800
+Message-ID: <20261208223639.82501-1-xuyuqiabc@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,31 +100,55 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Ilya,
+ovs_ct_limit_exit_start() returns the detached RCU pointer through void *,
+so rcu_replace_pointer() has to convert struct ovs_ct_limit_info * to
+void *.  sparse reports that conversion as an incompatible initializer
+because the macro types its temporary from the replacement argument.
 
-Thanks, both points are fair.
+Return the real pointer type from ovs_ct_limit_exit_start() and take the
+same type in ovs_ct_limit_exit_finish(), instead of casting the NULL
+replacement argument.  No functional change.
 
-> Why this is not a problem for all other instances of
-> rcu_replace_pointer throughout kernel code?  I do not see any of them
-> casting NULL to something else.
+Fixes: 403f96c32c9e ("openvswitch: Fix CT limit teardown use-after-free")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261206192628.ueMIjtzc-lkp@int=
+el.com/
+Assisted-by: LLM
+Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
+Reviewed-by: Ren Wei <weir@nebusec.ai>
+---
+ net/openvswitch/conntrack.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-You are right, the cast was wrong.  The other call sites assign the result
-to a variable of the real pointer type, so the macro's __tmp already has
-that type.  Our helper declared the return as void *, which forced the
-struct ovs_ct_limit_info * value through void * and that is what sparse
-flagged.  The fix is to give the helper the real type:
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index d3326edcabf7..17a957d170b1 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -1631,7 +1631,8 @@ static int ovs_ct_limit_init(struct net *net, struct ov=
+s_net *ovs_net)
+ 	return 0;
+ }
+=20
+-static void *ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
++static struct ovs_ct_limit_info *
++ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
+ {
+ 	return rcu_replace_pointer(ovs_net->ct_limit_info, NULL,
+ 				   lockdep_ovsl_is_held());
+@@ -1641,9 +1642,9 @@ static void *ovs_ct_limit_exit_start(struct ovs_net *ov=
+s_net)
+  * RCU grace period must elapse before this function runs.  The pernet core
+  * guarantees the grace period between the .pre_exit and .exit callbacks.
+  */
+-static void ovs_ct_limit_exit_finish(struct net *net, void *data)
++static void ovs_ct_limit_exit_finish(struct net *net,
++				     const struct ovs_ct_limit_info *info)
+ {
+-	const struct ovs_ct_limit_info *info =3D data;
+ 	int i;
+=20
+ 	if (!info)
+--=20
+2.56.1
 
-    static struct ovs_ct_limit_info *
-    ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
-
-and to take the same type in ovs_ct_limit_exit_finish().  The NULL
-replacement argument stays as is, like every other user.
-
-> BTW, there is no real point having this in net.  Should be able to go to
-> net-next instead.
-
-Agreed, reposting as [PATCH net-next].
-
-Thanks,
-Yuqi
 
