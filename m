@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782405;
-	b=YF+KZj2jXOPLiMAlxcPFoAtbQTgT8acKcCtyD5erDc3ZIxqNVghxNMf9sGUZ8kYwwZ/o
-	 KeDHpQzWVHqOu1KafRQlBbjuv+1YhDPJYBs1TkbveoCVXBrHIBj20HMna9Mz8Eex3GDPX
-	 /BO5iNOzDK62GZnHWAQ4XSvYuB6XUb5yopxBAFSRgBJDtlbqB0gDIJkrLLWd29KalCvGS
-	 9T2v8V4+1skhoflvxYd3+6uBfB0VgmPcGYhzxeRKrcFL5aqRcgZdblKB4NbQOimy5JUeZ
-	 pUvP7CXPHTJYsI78MSSs81ee5sV2Y5cLGsO8tuEeWuoLuNCDv12/tzyiEh9VxunlSLQ==
+	t=1796782509;
+	b=ylbJ2zdhqFcB4pPtHUHj68SjAE60mD9bFRitFPsnaXZWEGXfPNWJWcanI5K2p0uzP1KN
+	 077U9CGqz5QemjwKf7MtDS+UDkya39VKvhM8eceLlfH12lD6AiRQE4kAXhKAKzMR0jMvc
+	 xY3CAVchuuUWm/lAaQV1D4v3kQn59rw1E6Jg8ATOdearjFn1SxRrWnZNFmBBLN0zzN9G0
+	 61nvBceUpTwpSl9u+/K4QOpKrALQBqFP5VMF8lPW1rwW+1H/slAoTqx/ePRJlgIiwgsUi
+	 yi9xbEm3ftowo7wwsQByAn0hmNNMp6/YSn0mIwoJpIt4uUstM3M3gy+o6PKKJNvCW4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782509;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Cktk0OXZ4ZwU6hKPky/IJwA7+/afu8PD/fR+vO5Wpcs=;
-	b=jAhx+mYgHIdFj7oZRP/IjV+QtQrsoIPB67Rc+EkHpzGKYoH847bXuBXdglRACcuXLr+7
-	 zFyXwh1HlH9xn9QxSJhW+yvvGMLU+fzQx8UCuPUlENnVjvrPicEdNsZX94TUfFxnV/eGc
-	 CrRKzmWv+uhUt9UPY/sxGwdu2v2v0ffqyxWg4whycj4pkNXWi+Kq9y7daAwe/QP/l2OtB
-	 Bvha4GY9Pyx4RoZNJZmXG74sfCqru8G4QVrn8ORG0/EFvmyECJyRCJZC8N70cmCJB168b
-	 E8eaPESg/lnQ53oF6TKGki3MseXVU5qKFb3+lNqlTgD168s4wbr+RIKI6n+5q/Sm0lA==
+	bh=9j+j2rD3+UVTd+CHcn/T6tVKboVAeptHR9qdCSJvHoA=;
+	b=RBNcylPLZ009zs4eplm+lJozQVhQCN0GoEiv6waXiJl0SLuhopj09FE7K1kfqSswjLWc
+	 /BDn4Wg2AgpwWZtfMctR50xrQb5E0NL4YDkgR+CoMdFzfmYpRU8Jd8Dy8ZmFlxCTAHc43
+	 WLAH+Eyxxp5RcFHTUqiBrQOeo8+rx7baRdp1dSDdtZYBKUlHK2k+qjphqWe6hNIkUQLqU
+	 Z/09PkGGAOQWd+IuSRaM2j8y/PaXuZWe4s/FKUDXUk+UmGEe2rCP5gA0w8UI9QRmf21DJ
+	 9Aw1siOQyRE9IWW9h03ZRm50jaII3hci+zZfRd4Vs3p5aywWMj0YhRbere7nvyJ44NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kl6YmN+B;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lV6UqKxU;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 730CE606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 730CE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2D1606A330
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED2D1606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kl6YmN+B
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso390787a91.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:13:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lV6UqKxU
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f3fd180b58so3768535ad.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:15:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796782405; x=1797387205; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796782508; x=1797387308; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Cktk0OXZ4ZwU6hKPky/IJwA7+/afu8PD/fR+vO5Wpcs=;
-        b=Kl6YmN+BoG0Fbapym+8AnNbr2iAMXVhMNEklSbphQhZtsSKtZWxv0/JrhSzr3zvlmY
-         mvCunNp3+WZYHXHv+RC0ZMLm4o0aJkcTaZ8ZzNpyBl2Zaqd/xOEGJ5Sh/hu6YxsGYMYw
-         rsWBITsFYGU03ZzXXb0MZ/Eba9zWA4Qq0rChJyy2/2M5mE2NlZP2DzhfDHyEE5eVDgXQ
-         7vjZMJR0RoJY/hO37CqOrPGSMHR0umQ06T0fNTIIT79n1uRRp//wWuwPD7ksmu3IxcpG
-         dUgYW3fuTycBOVaedMx6of15rcTH24ih8ktT3MLZx1KNe76STMwlmAkr9bxGcU/dz6Pg
-         D+VQ==
+        bh=9j+j2rD3+UVTd+CHcn/T6tVKboVAeptHR9qdCSJvHoA=;
+        b=lV6UqKxUUXio0rIo5Di0f/+DlKWXdQJ5pD4dDUrHUF75rb/bYw5YUKpsG5/kcq3AxJ
+         PPVZwM9ZKP7d0CYR+0TxSFOZVfXOQzxj5l65tb/frjjWvGT04wXwCVOxEmjLxuNzRFuS
+         kHKy6JkxHakY+NAuiG3qlLN3rQOQr5oC6tcXmq8ePaamhfqJfEg1onkoI5sg8RgETm8g
+         ikQQjBjBUz3+QMP8xPlHSjF7CWCAGgPe6FR8DJFebB/f0RhUfEXTNDxoVXmHGEHTPvZE
+         3MnsynrHCucq37LX0od+JWoUUkU7d956/WGuH0sYSo9gaFmIBQhKDsPYJ40T7YgT7WWr
+         LVnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782405; x=1797387205;
+        d=1e100.net; s=20260707; t=1796782508; x=1797387308;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Cktk0OXZ4ZwU6hKPky/IJwA7+/afu8PD/fR+vO5Wpcs=;
-        b=1t28HSCyGH2DzQppv7FczDQ+Yc3/BR+zrY6iENAbXwPgxgJPSIsrFQ8/jXRZR3msra
-         Hus8QzOQ/a1yY2yFwqo2SemgHFSQ0efPRUKR+IxL8aAKZOmxpn/Yq+bqjSEJMIbJJIua
-         z7VJsiZbqR1S9PYq1mQUXf7BGPzpKVOe9ghWohKpZqTAo7F6oP9rNTOEhHtJN3Jeo1+D
-         e+h7QODkFRYfCLtSK6/Krbio/dBTWBmFvaUFOi/khutPbtY8x/DjaPbiNxotFr6fEgqr
-         v/1jSrG/OFS/aF+PRpHtLfcyVeD5g6jOfPX2r231TJNrUKIq8QRX3sJGQRC1xdAAbnK2
-         TM6g==
-X-Forwarded-Encrypted: i=1; AL+hErFysP4wE5SABXGVygBj5yRRqR9pte1L49CViBUwR2/TKHEDaH5KxNVoB6jDzmwG2YkwMaU5qvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpk8H/9FC9RVdaWiCg4GMq2tBt+DGE7DMrO/aLzb3O6St9KJoO
-	CSggVM6L1AUBIrI31EL82LEoKKukCDLaEt8E50O4KvC/ErhD6IEw6vYyupkLbKIj1mZPie7+hGf
-	SSXMKlA==
-X-Received: from pjro16.prod.google.com ([2002:a17:90a:b890:b0:3b5:5f32:56de])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90a:f94f:b0:3b0:9bfa:72b1
- with SMTP id 98e67ed59e1d1-3b86f36147bmr1944402a91.49.1796782404626; Tue, 08
- Dec 2026 18:13:24 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:13:23 +0900
-In-Reply-To: <179670353177.3148.7699337179100472227@kernel.org>
+        bh=9j+j2rD3+UVTd+CHcn/T6tVKboVAeptHR9qdCSJvHoA=;
+        b=nnyj2VDHGKGnQjNPNLV7ftVpw964C14DRExpfz6pKV8yPQaxTDR4uo+yla6Ohd3khg
+         2KQD0en11vbbTVdLACZz4mYC8CJo+JtVXGzxlPS4bo/7j3tz2BGA482j5P0QMFboEeiG
+         U8ipsPKW2UMVU9Qcxslzz3TJIG4QxPeM8A4LRSGn0J9KF/rLtDQjuFI3IDiiA/RXsRMx
+         0m3Vq+h4vXT1Dw4Npkds2zKEZ8JKqfL8BVNCT4OcImipHJRMKNR5BONFrosGzJhlUzBN
+         JL2MzqMfPP0cOdPtrtti+Lf5iWEIyZbafwKfVwXDvW+lJwRvMCVtoNEH0gRLIVNQ8IDK
+         thBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJNhSnvUIwQIVtMUc+ruyzwfqKolQKZdm1GK8JzC6Qhcjg8cXOE1WsxHUOFn4dEefBCHqCgUw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+JWb4G6IuHJjGx05GRFcJPsaMZEYbuuFZiywNSTrHwY79BwFVv
+	ipvZroHV9u+nbcpAGe+oL6zZxWy8j4ZK+5s2X76LeGy5tUr147iRI8QnSDgGMJlResw62jnGRId
+	tC0EppQ==
+X-Received: from plbka15.prod.google.com ([2002:a17:903:334f:b0:2ef:e05b:2c56])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1984:b0:2e6:1c21:158d
+ with SMTP id d9443c01a7336-2f42c53b47emr13408815ad.50.1796782508063; Tue, 08
+ Dec 2026 18:15:08 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:15:07 +0900
+In-Reply-To: <179670353297.3148.14292862924422584427@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,9 +80,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261207031505.1813000-9-kuniyu@google.com> <179670353177.3148.7699337179100472227@kernel.org>
-Message-ID: <axi4bUIt_MAzzWDI@google.com>
-Subject: Re: [PATCH v2 net-next 08/10] tcp: Introduce Generic PLB.
+References: <20261207031505.1813000-10-kuniyu@google.com> <179670353297.3148.14292862924422584427@kernel.org>
+Message-ID: <axi5bTz-Eypl9ngM@google.com>
+Subject: Re: [PATCH v2 net-next 09/10] selftest: packetdrill: Add tests for
+ Generic PLB.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
@@ -91,195 +92,164 @@ Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 08 Dec 2026 04:18:51 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
+On Tue, 08 Dec 2026 04:18:52 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
 >=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+> Low priority / nit picks for your consideration:
 >=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] tcp: missing plb_stale_hops reset in tcp_rate_gen() causes
->   premature decay
-> - [Low] The new ip-sysctl.rst entry for tcp_plb_loss_rehash_prob presents
->   this sysctl as the only switch for Generic PLB ("Setting this to 0=E2=
+> - [Low] Part A of tcp_plb_loss_tlp.pkt does not test the path its comment
+>   names.
+> - [Low] tcp_plb_loss_rate.pkt claims to verify that the delivery-rate
+>   drop causes the rehash, but its assertion would also pass about half=E2=
 =80=A6
-> - [Low] In tcp_rate_gen() (net/ipv4/tcp_input.c), the new Generic PLB
->   peak-rate update evaluates `(u64)(tp->plb_max_rate + (tp->plb_max_rate=
-=E2=80=A6
 >=20
 > --
 >=20
-> tcp: Introduce Generic PLB.
+> selftest: packetdrill: Add tests for Generic PLB.
 >=20
-> This commit adds Generic PLB, a PLB mechanism that works with any
-> congestion control. It considers a rehash on every 5th loss recovery
-> (Fast Recovery or TLP loss recovery). The rehash probability comes from
-> how far the current delivery rate has dropped below a tracked peak rate
-> (tp->plb_max_rate), with an exploratory floor, and is controlled by the
-> new per-netns sysctl net.ipv4.tcp_plb_loss_rehash_prob (default 128).
+> This adds three packetdrill tests for Generic PLB. The first checks that =
+a
+> sharp delivery-rate drop causes a rehash, and the second checks that PLB
+> is suspended after an RTO. The third checks that a spurious TLP does not
+> rehash but a real TLP loss does.
 >=20
-> Link: https://gist.github.com/q2ven/c04b56477dea4d1a58f5eadc4b07f9e0
->=20
-> > diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/net=
-working/ip-sysctl.rst
-> > index 17e0d1ea08d8c..fc02cec147e60 100644
-> > --- a/Documentation/networking/ip-sysctl.rst
-> > +++ b/Documentation/networking/ip-sysctl.rst
+> > diff --git a/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.=
+pkt b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
+> > new file mode 100644
+> > index 0000000000000..3b32807a528f5
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
 >=20
 > [ ... ]
 >=20
-> > @@ -1437,6 +1437,30 @@ tcp_plb_cong_thresh - INTEGER
-> > =20
-> >  	Default: 128
-> > =20
-> > +tcp_plb_loss_rehash_prob - INTEGER
-> > +	Base probability for Generic PLB repathing, mapped from [0, 1]
-> > +	to [0, 255].  Setting this to 0 disables Generic PLB.
+> > +`./defaults.sh
+> > +sysctl -q net.ipv4.tcp_early_retrans=3D0
+> > +sysctl -q net.ipv4.tcp_plb_loss_rehash_prob=3D255`
+>=20
+> [ ... ]
+>=20
+> > +// Lose 5501:5601.
+> > +// 1st SACK at +.05 updates rate sample to 1 segment / 50ms with is_ap=
+p_limited =3D 0.
+> > +// 2nd SACK makes sacked_out =3D=3D 3 and enters Fast Recovery on the =
+5th recovery.
+> > + +.05 < . 1:1(0) ack 5501 win 320 <sack 5601:5701,nop,nop>
+> > +   +0 < . 1:1(0) ack 5501 win 320 <sack 5601:5901,nop,nop>
 > > +
-> > +	Unlike tcp_plb_enabled which relies on ECN signals, Generic PLB
-> > +	is congestion-control-agnostic and evaluates repathing on every
-> > +	5th loss recovery (Fast Recovery or TLP loss recovery), reset
-> > +	upon rehash or RTO.
+> > +// Rate-drop on 5th recovery triggers rehash:
+> > +// Fast retransmit has flowlabel 0x2 and tcpi_rehash =3D=3D 1.
+> > +   +0 > (flowlabel 0x2) . 5501:5601(100) ack 1
+> > +   +0 %{ assert tcpi_rehash =3D=3D 1, tcpi_rehash }%
 >=20
 > [Severity: Low]
-> Should this entry mention that Generic PLB also needs txrehash enabled
-> on the socket (net.core.txrehash / SO_TXREHASH)?
+> Does this assertion really show that the rate drop caused the rehash?
+>=20
+> With tcp_plb_loss_rehash_prob=3D255 and plb_rehash still 0 at the 5th
+> recovery, tcp_plb_check_rehash_loss() in net/ipv4/tcp_plb.c computes:
+>=20
+> 	if (tp->plb_rehash < 2)
+> 		floor =3D base_prob >> 1;
+> 	else
+> 		floor =3D base_prob >> 3;
+>=20
+> 	prob =3D max(rate_prob, floor);
+> 	if (get_random_u32_below(255) >=3D prob)
+> 		return;
+>=20
+> That makes floor 127, so the flow is rehashed with probability 127/255
+> (about 50%) even when rate_prob is 0.
+>=20
+> If a regression left rate_prob at 0, this check would still pass in about
+> half of the runs. Examples would be plb_max_rate never being updated in
+> tcp_rate_gen(), a units mismatch between cur_rate and max_rate, or broken
+> deficit math. A single CI run could easily miss that.
+>=20
+> The test also has no negative control, i.e. a 5th recovery without a shar=
+p
+> rate drop that keeps flowlabel 0x1. Without one, the test can't tell "rat=
+e
+> drop causes rehash" apart from "the recovery count threshold plus the
+> floor causes rehash".
+>=20
+> Would it be possible to make the rate-driven outcome deterministic here?
+> Adding a contrasting case would also help.
 
-It's not mentioned in ECN-PLB knobs, but I can add it.
+No, then the test would get flaky.
 
 
 >=20
-> The rehash goes through tcp_plb_check_rehash_loss() -> tcp_plb_rehash()
-> -> __sk_rethink_txhash_reset_dst() -> sk_rethink_txhash(). The last of
-> these only rehashes when:
+> > diff --git a/tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.p=
+kt b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.pkt
+> > new file mode 100644
+> > index 0000000000000..1de36dcfc13fc
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.pkt
 >=20
-> include/net/sock.h:sk_rethink_txhash() {
-> 	if (sk->sk_txhash && sk->sk_txrehash =3D=3D SOCK_TXREHASH_ENABLED) {
-> 	...
-> }
+> [ ... ]
 >=20
-> With net.core.txrehash=3D0 or SO_TXREHASH disabled, the feature looks
-> enabled at the default of 128 but never repaths. It still updates
-> plb_max_rate in tcp_rate_gen() and still counts recoveries.
->=20
-> The "reset upon rehash or RTO" wording has the same dependency.
-> tcp_write_timeout() only calls tcp_plb_update_state_upon_rto() when the
-> rethink succeeds:
->=20
-> net/ipv4/tcp_timer.c:tcp_write_timeout() {
-> 	...
-> 	if (__sk_rethink_txhash_reset_dst(sk)) {
-> 		tcp_plb_update_state_upon_rto(sk);
-> 	...
-> }
->=20
-> So in that configuration plb_loss_recoveries is not reset on RTO. The
-> commit message mentions net.core.txrehash=3D1 only as an analogy.
->=20
-> Could the documentation state this dependency?
->=20
-> > diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> > index d2445dc259324..87c28b30ba914 100644
-> > --- a/net/ipv4/tcp_input.c
-> > +++ b/net/ipv4/tcp_input.c
-> > @@ -1831,6 +1831,18 @@ static void tcp_rate_gen(struct sock *sk, u32 de=
-livered, u32 lost,
-> >  		tp->rate_delivered =3D rs->delivered;
-> >  		tp->rate_interval_us =3D rs->interval_us;
-> >  		tp->rate_app_limited =3D rs->is_app_limited;
+> > +// Part A: DSACK TLP (no actual loss) must NOT call tcp_plb_check_reha=
+sh_loss().
+> > +// cwnd =3D=3D 9. Write 9 + 2 =3D 11 segments (1100B) so Batch 2 (5501=
+:5701, 200B)
+> > +// is clocked out with is_app_limited =3D 0.
+> > +   +0 write(4, ..., 1100) =3D 1100
+> > +   +0 > (flowlabel 0x1) . 4601:5501(900) ack 1
+> > + +.01 < . 1:1(0) ack 5501 win 320
+> > +   +0 > (flowlabel 0x1) P. 5501:5701(200) ack 1
 > > +
-> > +		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_plb_loss_rehash_prob) &&
-> > +		    (u64)tp->rate_delivered << 20 >
-> > +		    (u64)(tp->plb_max_rate + (tp->plb_max_rate >> 3)) * tp->rate_int=
-erval_us) {
-> > +			u64 new_rate;
+> > +// With packets_out =3D=3D 2 > 1 and srtt =3D=3D 10ms, TLP probe fires
+> > +// at 2 * srtt + 2ms =3D 22ms:
+> > ++.018~+.040 > (flowlabel 0x1) P. 5601:5701(100) ack 1
 > > +
-> > +			new_rate =3D div_u64((u64)tp->rate_delivered << 20, tp->rate_interv=
-al_us);
-> > +			if (!tp->plb_max_rate)
-> > +				tp->plb_max_rate =3D new_rate;
-> > +			else
-> > +				tp->plb_max_rate +=3D (new_rate - tp->plb_max_rate) >> 3;
-> > +		}
-> >  	}
-> >  }
->=20
-> [Severity: Medium]
-> Does plb_stale_hops need to be cleared when tcp_rate_gen() records a
-> new peak?
->=20
-> The commit message says plb_stale_hops counts consecutive rehashes
-> that do not recover to within ~15% of the peak, and that decay only
-> starts after two of them. However, only two places clear it:
-> tcp_disconnect() and tcp_plb_check_rehash_loss() itself. The latter
-> only runs its evaluation on every 5th loss recovery.
->=20
-> Consider a flow that has already reached plb_stale_hops =3D=3D 2 and has
-> decayed plb_max_rate. It then rehashes onto a healthy, faster path:
->=20
-> - tcp_rate_gen() sees samples above 9/8 of the decayed peak and
->   raises plb_max_rate.
-> - plb_stale_hops stays at 2. tcp_plb_rehash() reset
->   plb_loss_recoveries, and if fewer than 5 recoveries happen on the
->   healthy path, no evaluation runs to clear it.
->=20
-> Later that path degrades. The first evaluation that sees
-> deficit >=3D 38 and successfully rehashes goes straight to the else
-> branch here. It cuts the freshly learned plb_max_rate by 1/8 on the
-> first degraded hop, instead of after two consecutive stale hops.
-> This erodes the good-path memory that the stale-hop counter is meant
-> to protect during exploration on asymmetric ECMP.
->=20
-> Would it make sense to reset plb_stale_hops whenever tcp_rate_gen()
-> raises plb_max_rate? plb_stale_hops is not in the tcp_sock_write_rx
-> group. Still, that branch only fires when the peak grows by more
-> than 1/8, so the extra write should be rare.
-
-I avoided updating it in the draft version where the
-update was not rare, but right, it's okay to update it now.
-
-I'll clear it in v3.
-
-
-> Or is carrying the
-> count across a new peak intended?
+> > +// Wait +.05 (< 210ms RTO) and ACK 5601 (1 segment / ~72ms with is_app=
+_limited =3D 0),
+> > +// rearming RTO while keeping tlp_high_seq =3D=3D 5701.
+> > + +.05 < . 1:1(0) ack 5601 win 320
+> > +
+> > +// Wait +.05 and receive DSACK. FLAG_DSACK_TLP skips tcp_plb_check_reh=
+ash_loss(),
+> > +// so plb_loss_recoveries stays 4 and no rehash occurs.
+> > + +.05 < . 1:1(0) ack 5701 win 320 <sack 5601:5701,nop,nop>
+> > +   +0 %{ assert tcpi_rehash =3D=3D 0, tcpi_rehash }%
 >=20
 > [Severity: Low]
-> Can the multiplication in this comparison wrap?
+> Is the FLAG_DSACK_TLP branch really what keeps this assertion from
+> failing?
 >=20
-> plb_max_rate is stored as (packets/us) << 20 and can grow to about
-> 2^52. rate_interval_us is a u32. Once plb_max_rate reaches about 2^32,
-> a later accepted sample with a long interval can push this product past
-> 2^64:
+> The probe retransmits 5601:5701, so tlp_retrans is 1 and tlp_high_seq is
+> 5701. The DSACK ACK here is ack 5701, which equals tlp_high_seq.
 >=20
->   (plb_max_rate + (plb_max_rate >> 3)) * rate_interval_us
+> In tcp_process_tlp_ack() in net/ipv4/tcp_input.c, only the after() branch
+> calls into PLB:
 >=20
-> If the wrapped value is below rate_delivered << 20, the test passes even
-> though new_rate < plb_max_rate. Then this line underflows:
+> 	} else if (flag & FLAG_DSACK_TLP) {
+> 		/* This DSACK means original and TLP probe arrived; no loss */
+> 		tp->tlp_high_seq =3D 0;
+> 	} else if (after(ack, tp->tlp_high_seq)) {
+> 		...
+> 		tcp_plb_check_rehash_loss(sk);
 >=20
->   tp->plb_max_rate +=3D (new_rate - tp->plb_max_rate) >> 3;
+> Since after(5701, 5701) is false, tcp_plb_check_rehash_loss() can't be
+> reached from this ACK whatever the FLAG_DSACK_TLP check does.
 >=20
-> It adds roughly 2^61 to plb_max_rate, and the value stays there until
-> tcp_disconnect().
+> If the FLAG_DSACK_TLP check were moved after the after() check, or
+> dropped, the tcpi_rehash =3D=3D 0 assertion would still pass. Part B woul=
+d
+> catch a fully removed DSACK branch, because tlp_high_seq would not be
+> cleared and no second probe would go out. It would not catch an ordering
+> regression.
 >=20
-> tcp_plb_check_rehash_loss() has the same unchecked product:
+> The FLAG_DSACK_TLP branch only decides the outcome when the probe's DSACK
+> arrives together with a cumulative ACK beyond tlp_high_seq. One way to
+> cover that would be to send new data after the probe and then deliver a
+> combined ACK such as ack 6001 <sack 5801:5901>.
 >=20
-> 	max_rate =3D tp->plb_max_rate * tp->rate_interval_us;
->=20
-> If plb_max_rate has wrapped or been corrupted, the deficit computed from
-> it is meaningless. rate_prob is then usually pinned at 255, so the flow
-> would rehash on almost every 5th loss recovery.
->=20
-> This is unlikely to happen.
+> Should Part A cover that case? If not, the comment could be reworded so i=
+t
+> doesn't claim that FLAG_DSACK_TLP is what skips
+> tcp_plb_check_rehash_loss() here.
 
-Right, it's very unlikely.
-
----
-pw-bot: cr
+I'll reword the comment.
