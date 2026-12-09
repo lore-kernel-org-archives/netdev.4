@@ -1,111 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822983;
-	b=meqTclCNAIYz0URfuGDGNkMz2fWuiAnSCceLJH95pJFYCh+MiNH8YXGdkEn91RUHr8ou
-	 hrpCQ0T5blUO+O91ClczA3ZR88/X5efqSDfIxPK7/YDCsxsY72ymIRDpKhsCbiwZdBM7M
-	 uUq9iZeZdVPWcl3iXHmXLgJSfFIg8vMvIih5Jn8kD8E3EaCiCwlQCP2pbZVnN9/UbEpzB
-	 +mvcLnb8N4DLMYP1TsnHEr1eVFOXlCEmezSfw9VN47n/yY3uXTl1iIbEuMbWmopH3G+J8
-	 lb9RB7FTwuOAzSKJ4wIk0SbbyM77vGXbVOPfNpyZ5zxeLkForGjts+AnBzg8L+WZr5Q==
+	t=1796822985;
+	b=baEsvZ7hfgC++dSN0xnacKtPsjlJhFsXbAkiHspAgpPByG7hjn0Oi7vk8FmoWUHFqPEM
+	 w3xIRegxKdwBcC+QfFLTAcIyfn8r/MWJMIhuJDCouwRib6BxX71SBZojPP7OSyK9PU3/0
+	 SqKXMiVEID+iQjW1bX1GHm7lS1Gc+GG8MA2KV944TnHt7sP++MYDU50UEHtWhGU5Jq3IU
+	 cd9qJYeYP3ajbi0NB5+odEJYeq5IE/9AuWL/dHbF2io6Ak7hgW5gBER3RRZPa/sQ22Kqe
+	 ZB5jHCfJjSqqHmKPdpXeRlrOQotF04xuI2z2EvNBvXw68jZ2KHzBxh3KY7K64VVG82g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822985;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8JxicTl6PHuiwOlFw7pYv7osJIUHee6MKe12lJJpckE=;
-	b=Mrs5nw0EX4c1s0WzTPYzkCz7os6WuT/K0d2UJjH+WJkTuPDVFignAZXyPge75qxLFxuU
-	 CvpnuuU52mLU8h4+EDHtO5vuvNJUhnwYnl57jjVB0i3znvaj52gPmwvrkLkYh+n6+XYDW
-	 SwF8i2lhtqfQtQBaLSA1n0k2DCpRRgaPwp65bQilT8ZNjf4CNeXcLfzTzJeNIDnVXMIda
-	 Jvkl8Y2RnzxAqLtg8yfZTcJ7BMaxfZkYozVD33Ty9LNH+EEv254xftu2QIjws6DEiluDo
-	 6XfyzoujQfFsNgmlbc5wNzOWfSGaCN97FqBFTvwKTsVkO4/kG/H3FBGTxi4qR8dTDYQ==
+	bh=ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=;
+	b=SbOIz7/lEzicZUoly3+bcDn54+mXf74kS2YZqqtekQZ/OAID8bIRzRQuk6xWpyEvIGX+
+	 1vNUOP5kp0gQqNJTHsroa4GsJ07z2+Mm844hM6MbugfWJwevDNe9y78619ILjstx9ZMV8
+	 SgGENAhzCDZ5DkFLPUv5gu0Oh46huuP3/KqDxpiTC19CTOgLP1Y0DkxmADbLZ661zOTdM
+	 bzbFoXMdDS7HpxjEeYCjoEVh8zg/Qlki7ngOuRN7Y5PmmniP8eeVHq/l/8A2v20Eenug4
+	 3VkIPi6hdAO9UqfVS9erReYoeJu72UnXq0F+UbqcT/q84hRkLf681yCJb6bEt8A5Q/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c5uhmCJD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=be+4tE7w;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hv3E44jC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="V/dgSdHl";
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECE1606A335
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 13:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECE1606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41657606A6A1
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 13:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41657606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c5uhmCJD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=be+4tE7w
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hv3E44jC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V/dgSdHl
 Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASJZq2324501
-	for <netdev@vger.kernel.org>; Wed, 9 Dec 2026 13:29:42 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASBt02324231
+	for <netdev@vger.kernel.org>; Wed, 9 Dec 2026 13:29:43 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=8JxicTl6PHuiwOlFw7pYv7
-	osJIUHee6MKe12lJJpckE=; b=c5uhmCJDshgRDqpkwtnHghoqwcfuy6G2xpd15s
-	YECeCPjG/UdQ0XuGq2t/41sb9/lHC/zUIRWaD0lNUSaeFjuT7oDyeQw9cc4aEdgd
-	UsZGGsHS6FWrGjW/3NpET48/VEMBCMN6ZNSq6S9MkPN8+UsVsF/jZO0TrN2G6qPk
-	G4RJV0Gsjzk3NM02iQGEDIIlB5Ko38mdXKIbAQ7rz31fMbpZKAAAW+rU9TVhtq2u
-	T2X9ULXUyxq9Kik5FLb1FZCRsjy5tCz+hhsVe5nqkiWYbCOR06tcalI1RC0RSIy+
-	ec0ZylOtxZeq1KD0HXECLMhzy0lQqBKXZbiG1ZY9VGPpi2mw==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amhffx-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=; b=Hv3E44jCS2juD9nu
+	SXxZom/pYvSfeZvoGOLq46ZalP4V8m0AVGt5lhZuYAh3hCpw/c90pQVMBAdSgAFi
+	dHizomd1/PmzCyhjIw8KMw7F/vQfSW/jx1SD6bIA5kqfGhJG79Hl7nxeccheXIVp
+	3RlgIQe/n771u1ZFAgBRmG7y9oaGCeicwEMOcRipRcPk2Zdw6tpnHwdwv9Rsu7XE
+	pAxeWEo48kbwG9zBQS+uzWcVowWqggbfAhGYJUXKikRPI8RlYUq+YsjqzkwRht2+
+	xHZ8GVkGKzCKqWbjqYyIt+3g/HUGjtD/Mj8g6XymS59xiaVO+Mzwx2HiHgaTArNo
+	LygDDQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amhfg3-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 13:29:41 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d53d0bd3dso14835181cf.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 05:29:41 -0800 (PST)
+	for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 13:29:43 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93909014c85so222970685a.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 05:29:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796822980; x=1797427780; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8JxicTl6PHuiwOlFw7pYv7osJIUHee6MKe12lJJpckE=;
-        b=be+4tE7wN8SNH1kcm3ygyIIZlrBgUBhuJJPXIEyNuhu/LIFnkhao07XEPm2eVpQqOx
-         kas4GUHN18hXQZLgFzZavXX2gz2/OJfw8g9c258Jf1YlQKYG6CWDlphNobZPaBrm7CPl
-         8KRXzJu3OJWFh9hDJbnk58zKcz8Ua77/URMd3yJckCib0pXUbDD3KR2SFo/ELqdOmIqt
-         CiZAv9daUEJqbXqXeioXmxhzIhXZ/paM0HIo1HynD3+ur7ge+8K3+oAHOXf2e/7NSmje
-         ZQcgvjsTzLpxO/imNBV9+vAusLoq9x6hatTshHqDXKJ75q8uvZIgdJCnfyqvFPxvaQZO
-         mnmg==
+        d=oss.qualcomm.com; s=google; t=1796822982; x=1797427782; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=;
+        b=V/dgSdHlUZvn3kVF3TpcjsLRK6/lz8pi4qPh6qSLrhopMRuj9h2Vrnrg1DPImqgoOJ
+         PM3K1HaDi1EAHEC9MnrDHsNpIljjic3wPAPmv1r2x9G0/dabfgPAG83X5YnB/6nYfkC5
+         qFacYT4xsFpbYhnRG9/K+FEBugd8Vxxy/NejS3U8SzEe7VwCrlZ+4GSEGl/3/QhvfR4B
+         EbTvZBW6vYnN1mJ3VthTnn+7FVn97L/m3aA4P9B+1RVO5ba0rL/c2TlxMzisXSdV2k1Q
+         J+c1q+qW8HkXgU6spj6tGgmdFojEmrOls1gqSZvTFXpvah5r4BR6gFzj7EK60+MZ1x4X
+         nneQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822980; x=1797427780;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8JxicTl6PHuiwOlFw7pYv7osJIUHee6MKe12lJJpckE=;
-        b=lLiSd5FP0eQbCRWk1AtaBfkY6zJL2aWvH5/Z2vminBqZHXdgIpZ8y4wpam9XcDJQmV
-         Zzaqodl/nyeAEtAbulufXfISNfBNwDZ87D6tgElUPgkHYVS9yyQXdoZZVPXw5rXYsgzD
-         NUwMFPvWV5KiRcBfoHrXhza6z02kT1CKM+OU7gQ/ZLcSWlNpODUa20Oe2ly5SO0sZ4pp
-         VOY7flTbZJVHLDeiD8hpKx58c60bXJFNI3trw5p2GyVJrtCNdgoWw1u+j6xXhBrOK0zY
-         +X2eoLxG0s7gImeV/adMJ3VTsDtp+VmYC1zma0Huzoim51kXf/aK8ozmkrF+PlghgvJt
-         zRaQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9D+KAI1CeeANZhJ0lOA93VFNGTdtHQgq2xlkIM2PiWm5gmQJ9mtMSlgpXcbtozrILhCtaAik=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GJkpFwmU+P/MebMS1env+Dv10aJkEZvlRNpgPXtm3lO2B9PIZ
-	sYT2dFiuwgN/O/lX8IPkUyyOlBG9ubY7QJqaCzCMl/uI5SABQxB+3dNrTyoAX0QhXwl4+NG72QQ
-	gndjsPjoXXHGNR6LfVh292b80lFDJrGMfd133Xr6Vg9OQbgzhT+opxWTAU8A=
-X-Gm-Gg: AZFdTZeTwFhL82ru8WendHT0BsyVfY7EMFz7S8UDUBGX9rFm8vlHrGfV2Bx5E7wfQTn
-	PDwiu6O4i62c22wu0CbiZwKmHLCqX2KA2tI3LsYq5wl8R99vjBgj/fNKDYWUQ00jPYZO9ubm9Hm
-	2vCx61N1yYpVMOvwKItpecGxJ10+E2Mk4L/M3yWuWR1aG1lVmaNAcNraL6a4F9efnKKKCrX/2VH
-	T3ZvaKXA2Ct7nt0af1DgNcz8iZnqUqWqKljnM7qPDfBDWnQjdJLZD6lW/D97DKc5L/zyRI4f/5/
-	+JW0QZammuTwbIK7IGMFxIy4FtPzvCWK4kLsVbLbiRPs0OuLw3zRUIlAQFdsfCOvmFXBJgontU0
-	f04CRqV257tmyL8c3qXSZ2HdNyWTnCty+T3IRQPi4Vx6HlTVLB2/iycQiFP/kloi0R2AYaXcXz7
-	g8UZlLPYHO/WfQNKqSbpyfm9tFOqUQuqK3mMFMK97tYNRNat9YpVVFYIPM1amuQ3ppE1f7P/JUN
-	sb3EJSMN5af76hPPMY8MhyYU3Cq
-X-Received: by 2002:a05:622a:1ba3:b0:531:2eb:be76 with SMTP id d75a77b69052e-55e67b4281amr83482511cf.22.1796822979960;
-        Wed, 09 Dec 2026 05:29:39 -0800 (PST)
-X-Received: by 2002:a05:622a:1ba3:b0:531:2eb:be76 with SMTP id d75a77b69052e-55e67b4281amr83481581cf.22.1796822979183;
-        Wed, 09 Dec 2026 05:29:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796822982; x=1797427782;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=;
+        b=v7nUX8ZfRjMFHGyRm2AapZmzmLYVVhVGicD+A4Du61nA8vUKAijQksBj7/3cXwyTq0
+         PYzCqdJOtrceuSbOcQOfTQSZcLDsjurvG3tHYbWUhSSmMeAuUw9ePuxjJNiiF/tFpaTZ
+         PSrAHjGGulw4YmobYzbPPKtVl2/TZCkvLTrLivabTXxngfFMN4ZV2mGacXlN4VhuWYBF
+         ZDsmrUZVsSbyzj5Tb/FO6WRlAC/18moRxb0Hoah0jse6R71V3wUE+Dpp5c1yBNDae077
+         h+O9fFn5AoGlUGYS3tS2MuMR2QlM4ZEyBbnwgJfwaCk2akm7DgOPdjtIXFGIGoVHaYF4
+         DN9w==
+X-Forwarded-Encrypted: i=1; AL+hErHVtJZdWTDCZ8PJVcfL6wECvGN7wHiC1R6UGCl3dzNmB8LkQnTX+EUlamUhl1N/qV4qV4d/3N4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/o65U2I0GaGD89CP/yTM4xJglX3okFBtQnYr+t/iu79vX0YIon
+	02siMO+gO9vDh3PAdktmC4/C1pzGSCChUJjSsj9NmRMcDAx7FC2+uP6oiVZJGHhxUtbHqF/tvmj
+	I5CK5TbOSjCDypaANd1aPltdb1bWBefV6Ynus9hBPS5UdALGrjCCJIFOe7Bw=
+X-Gm-Gg: AZFdTZeiarqflggpdiHgVyUIZHJdceoi+8zHW4LHusmaHV94GV8chApWOuqaLp6jVkj
+	fn6lBpH8/qBKE64hOtKbwGhBujC2rJNXRXUOQ8mVeFCpPimfHXpDUHnlrxOxCQbKi41Dll/6A/u
+	YSZKg9kDhaL5DStGpvPNRkjoQ8LIeQKdivSXqdYbNpEJN6wkRdY7VvY8Mg8bjiDBPCNTAAKi0y9
+	IyVuOJMXlk+98MIRd4c1mUDp2l5yukA3whHThqZMMQdzl1Dyu2qy1LJsDCi+1ndkYdYNV4Ic1JM
+	hgZ/HWTijcVjOCCgR0SJtPtp+LMNSCBChI8LT1foXRvYL/pWBTaJidiHcG6ZUcvwqyNd9RU1Uj8
+	fFj1kFZKzN5ufZ8+v7UmiBuPC6hFrfvt1DYyuBtCiEnWnpMR9k37TnsVyuEm3nx4wW4eT8/el2O
+	U3gYj/W/Ttbm6xz+eOveD2kV+rJWytYNyPtsrX/fmgYeGtNTvzqNXEs0JBMYQdgMmn5HYc065Kf
+	IG5y1hx8gPj/hanWr6T0qzMNrAw
+X-Received: by 2002:ac8:5d8c:0:b0:55c:a5d2:c1d5 with SMTP id d75a77b69052e-55e7da0f0a9mr34853561cf.12.1796822982208;
+        Wed, 09 Dec 2026 05:29:42 -0800 (PST)
+X-Received: by 2002:ac8:5d8c:0:b0:55c:a5d2:c1d5 with SMTP id d75a77b69052e-55e7da0f0a9mr34852871cf.12.1796822981586;
+        Wed, 09 Dec 2026 05:29:41 -0800 (PST)
 Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f23d5b5sm46110225e9.4.2026.12.09.05.29.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f23d5b5sm46110225e9.4.2026.12.09.05.29.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:29:38 -0800 (PST)
+        Wed, 09 Dec 2026 05:29:40 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Subject: [PATCH v16 0/2] Support for block device NVMEM providers
-Date: Wed, 09 Dec 2026 14:29:34 +0100
-Message-Id: <20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 14:29:35 +0100
+Subject: [PATCH v16 1/2] block: partitions: of: Attach partition fwnode to
+ the block device
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,16 +118,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAL5XGWsC/33TzW6cMBDA8VeJOJdoZvydU94j6sHGMw1qdmmXB
- DWK9t1j7wUkr3tBwhI/zPjP17DyZeZ1eHr4Gi68zeu8nMsN2h8Pw/Qaz794nHNZGAjIgiY/prd
- l+j3GdTxvJz6NOinw7FOOIQ7loT8XlvnfTXz5We5f5/V9uXzeXrBhXe1SG44w2phJsTMYID4v6
- /r49yO+Tcvp9FguQxU32hUDrlGoKEnQcc4GleaOonbFQrsXVRRP1qMYiFGZjqKPSmgUXRRtHBL
- bRDTZjmIOClKjmKIEw1BGLSIBOoo9KNTuxRZFgMpM8pS1zR3F7YoDbBRXFCXsCQwLRN9R/FFRj
- eLrF/nIipJMOvROOhwUBY0S6hc5Csp4dDlJR0HYGQ+2zQ5qMWyCTxRNGV7P2fNFQNM6tV/xJdz
- JafGuN2HcA0aE9rixFiw6Uiz5wX8cdXCoHTLWhoMV4RJxUIp6zh4x0p0jx1qxiuBEi5C2U88xR
- 6f9MbF2rBLHRCAg4d4/db1evwE+iYHRlAQAAA==
-X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-block-as-nvmem-v16-1-da95d4f75e18@oss.qualcomm.com>
+References: <20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com>
+In-Reply-To: <20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com>
 To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>,
@@ -157,25 +153,25 @@ Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
         Christoph Hellwig <hch@lst.de>
 X-Mailer: b4 0.14.2
-X-Proofpoint-ORIG-GUID: LMOywd-xFwLAWU-VnlvkOwkjwELEcmWq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX4Z9El7/TqX4p
- zSs+ecYtBnOHnohVgE6Y1LLjlLKbPQSwtUrVXlSswxPlzdt2+O9LG1l7PiMa95fHZLYsr15OdAf
- suadvsRZOZvPhF9As/AQLFS2k4Lcc9h0HJFtBy8gm/iOho6Qrk6HBkmYf1lpYCkIrnVmyQjXJEH
- CT19aW/Mf8s9465l18+NT5zFfZQKXS5dEWPJOwBvWiOK8lHj834Iy/w3wD9bTjzyAtITei1nSLF
- 2YuaQEAE+jOA8an3KKi7z/WUx7pHNFPnfRedmWRPwDI2HlwDTlD2ZI6OXhbFvHVZnIN5CRmbk1l
- efs/OSF4nxZxCYpLOtiAHMn4O8JuFUQDikxKZ7QlIx5zr8YiBJG5PVa4CO+pK9BZcJJlBJj7el3
- r3BFOOphSZOILVqYoJKTVbYt2Nw88lzotwHVRq6F0E6xP5rfQmWhCbq1IoF6YHER1BSKaW4Ma8O
- tdyWnot/HXi7383+cOA==
-X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b1957c5 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: ndTd2poKtapde62-VhqWA176e8rpAO-e
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX+GQMIlhhi/u0
+ jtbJJD7jC/K/P7Gr0FC2qrcMCAfFzdvb+BDYMBCjS2o3M/ABZNCFjWdNSD6CWBAEDDvBIMTABZI
+ 64EzIuPNdkPyGu0g25zrupbeX+nrsG29ZbgC9PCviLGyTK0QmVZp5kylPGQc5+1A7jW7Ukm73sN
+ ESWOa74+vFnWrL5CgDKtPjmpLnXC+bSKrWecZJPYJ5kWjS47c2Z5TwMH4ls6P0Dr7ScO5M4UlGM
+ q5vUMzEBewf+qgmu0f3ogTNe/JF38TRrl6bkfkEey5ewYXgQay29d8/HjvhYW/SD1B4xSL8UrRR
+ qXeKlb4XZfBfajja57aBbESv1/0sJwQV9OtjvZnNPsc0nJCTSxvQTzmLVT57YiDi4d547aFZuAY
+ WdyRCVaKQ328CH5hjCIJH5t9uzBxJ6HajjtdxrXu98+D97CeiKEPf7BM44pOhRbCXZU+T/g5bya
+ 4iL5I/jl/eoNMLnUAyg==
+X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b1957c7 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=VRkJMNUitmP5O9H-TA4A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22 a=6CpsfURP9XNmmWg3j1mJ:22
-X-Proofpoint-GUID: LMOywd-xFwLAWU-VnlvkOwkjwELEcmWq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX7vJ/9jukPdWZ
- bksPxrFMccmwl79F5GWYQWy3CIGRc1aTuJNOaDIaxbDGLXPatC516buwKlxyuG5+FakORPbzI7I
- iM2gqCgvqStjru+B2TWovSgrLF1dI2w=
+ a=EUspDBNiAAAA:8 a=1F9jiJWphyhxmvBvXugA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-GUID: ndTd2poKtapde62-VhqWA176e8rpAO-e
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX/IGFwtzRGSAE
+ 7/hxC4LvG/JnR0Y6FJQfhImCOsXZDX/XuSLdDX7WzzLhSutKelIzpM/Pdh/l+055QHpBdX/SHTH
+ xaldtqc/XId2eGli4fq5oj5UboBnYOY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
@@ -185,205 +181,153 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
 
-On embedded devices, it is common for factory provisioning to store
-device-specific information, such as Ethernet or WiFi MAC addresses,
-in a dedicated area of an eMMC partition. This avoids the need for
-and additional EEPROM/OTP and leverages the persistence of eMMC.
+The OF partition parser reads offset, size and label from each
+"fixed-partitions" child node but does not associate that node with the
+resulting partition block device. As a result a partition has no
+of_node, unlike the whole-disk device which gets its firmware node via
+add_disk_fwnode().
 
-One example is the Arduino UNO-Q, where the WiFi MAC address and the
-Bluetooth Device address are stored in the eMMC Boot1 partition.
+Carry the partition's device tree node through the parser and attach it
+to the partition's block device, mirroring the whole-disk case. Only the
+device tree node is attached, not the firmware node: no driver ever binds
+to a partition, so it must not claim the node, which a device that does
+bind one may need, such as an NVMEM layout described by that node.
 
-Until now, accessing this information required a custom bootloader
-to read the data and inject it into the Device Tree before handing
-control over to the kernel. This approach is fragile and leads to
-device-specific workarounds.
+This lets consumers describe per-partition properties in the device tree
+(for example an NVMEM layout on a partition node) and look them up
+through the partition device.
 
-Rather than adding a new NVMEM provider specifically to the eMMC
-subsystem, the new support operates at the block layer, allowing any
-block device to behave like other non-volatile memories such as EEPROM
-or OTP.
+No functional change for existing users, partitions without a matching
+device tree node simply get a NULL of_node.
 
-This series builds on earlier work by Daniel Golle that enables block
-devices to act as NVMEM providers:
-https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
-
-Note that this is currently limited to MMC-backed block devices, as
-only the MMC core associates a firmware node with the block device
-(add_disk_fwnode). This can be easily extended in the future to
-support additional block drivers.
-
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-Changes in v16:
-- block/blk-nvmem: read with bdev_rw_virt() instead of through the page
-  cache, which needs locks and a stable block size we cannot guarantee
-  (sashiko)
-- block/blk-nvmem: refuse a block device whose start or size is not
-  aligned to its logical block size
-- block/bdev: bdev_is_nvmem() becomes bdev_overlaps_nvmem(), an NVMEM on
-  a partition now also blocks an exclusive claim on the disk (sashiko)
-- block/bdev: test the overlap again after the get in bdev_open(), the
-  partition table may have been rescanned in between (sashiko)
-- block/blk-nvmem: refuse to register when the disk is already claimed
-  exclusively (sashiko)
-- block/genhd: register the whole disk NVMEM before bdev_add() instead of
-  taking disk->open_mutex, which could deadlock add_disk() (sashiko)
-- block/genhd, block/partitions: attach only the device tree node, not
-  the firmware node, so that the layout device can claim it (sashiko)
-- Link to v15: https://lore.kernel.org/r/20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com
+ block/partitions/check.h |  1 +
+ block/partitions/core.c  | 22 +++++++++++++++++++---
+ block/partitions/of.c    |  3 +++
+ 3 files changed, 23 insertions(+), 3 deletions(-)
 
-Changes in v15:
-- block/blk-nvmem: initialize the block size of the block device before
-  reading through its page cache. A block device that was never opened
-  still has the block size its inode was created with, which does not
-  necessarily divide the size of the device, and the read of the last
-  block failed with -EIO after running past the end of it (sashiko)
-- block/genhd: unregister the NVMEM device of the whole disk once the
-  disk is marked dead, instead of before the freeze. nvmem_unregister()
-  could otherwise wait for a reader that is itself waiting for an
-  unfreeze that only happens after disk->open_mutex is released (sashiko)
-- block/bdev: test bd_nvmem under disk->open_mutex, the lock it is
-  published under, rather than before claiming the block device, so that
-  an exclusive opener cannot race the NVMEM registration. bd_nvmem is now
-  only ever accessed under that mutex, so the READ_ONCE()/WRITE_ONCE()
-  pairs are gone (sashiko)
-- block/blk-nvmem: flag the firmware node of the block device as
-  initialized without a driver while it provides NVMEM cells. The block
-  device owns that node but never binds a driver to it, which left
-  fw_devlink waiting for one on behalf of the cell consumers (sashiko)
-- Link to v14: https://lore.kernel.org/r/20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com
+diff --git a/block/partitions/check.h b/block/partitions/check.h
+index b0997467b61a54a8a621b9c155c8329289649460..326081499d9a6be730dbd659c110449cfa06921f 100644
+--- a/block/partitions/check.h
++++ b/block/partitions/check.h
+@@ -17,6 +17,7 @@ struct parsed_partitions {
+ 		int flags;
+ 		bool has_info;
+ 		struct partition_meta_info info;
++		struct fwnode_handle *fwnode;
+ 	} *parts;
+ 	int next;
+ 	int limit;
+diff --git a/block/partitions/core.c b/block/partitions/core.c
+index b5c59b79ca7cbb28d4d93478ee1c80908f76ee9f..d609c424331b7857ca222fb06e68fc1a71bf47cf 100644
+--- a/block/partitions/core.c
++++ b/block/partitions/core.c
+@@ -11,6 +11,8 @@
+ #include <linux/sysfs.h>
+ #include <linux/ctype.h>
+ #include <linux/vmalloc.h>
++#include <linux/of.h>
++#include <linux/property.h>
+ #include <linux/raid/detect.h>
+ #include "check.h"
+ 
+@@ -110,8 +112,17 @@ static struct parsed_partitions *allocate_partitions(struct gendisk *hd)
+ 	return state;
+ }
+ 
++static void drop_partitions_fwnodes(struct parsed_partitions *state)
++{
++	for (int i = 0; i < state->limit; i++) {
++		fwnode_handle_put(state->parts[i].fwnode);
++		state->parts[i].fwnode = NULL;
++	}
++}
++
+ static void free_partitions(struct parsed_partitions *state)
+ {
++	drop_partitions_fwnodes(state);
+ 	vfree(state->parts);
+ 	kfree(state);
+ }
+@@ -139,6 +150,7 @@ static struct parsed_partitions *check_partition(struct gendisk *hd)
+ 
+ 	i = res = err = 0;
+ 	while (!res && check_part[i]) {
++		drop_partitions_fwnodes(state);
+ 		memset(state->parts, 0, state->limit * sizeof(state->parts[0]));
+ 		res = check_part[i++](state);
+ 		if (res < 0) {
+@@ -247,6 +259,7 @@ static const struct attribute_group *part_attr_groups[] = {
+ 
+ static void part_release(struct device *dev)
+ {
++	of_node_put(dev->of_node);
+ 	put_disk(dev_to_bdev(dev)->bd_disk);
+ 	bdev_drop(dev_to_bdev(dev));
+ }
+@@ -294,7 +307,8 @@ static const DEVICE_ATTR(whole_disk, 0444, whole_disk_show, NULL);
+  */
+ static struct block_device *add_partition(struct gendisk *disk, int partno,
+ 				sector_t start, sector_t len, int flags,
+-				struct partition_meta_info *info)
++				struct partition_meta_info *info,
++				struct fwnode_handle *fwnode)
+ {
+ 	dev_t devt = MKDEV(0, 0);
+ 	struct device *ddev = disk_to_dev(disk);
+@@ -343,6 +357,8 @@ static struct block_device *add_partition(struct gendisk *disk, int partno,
+ 	pdev->class = &block_class;
+ 	pdev->type = &part_type;
+ 	pdev->parent = ddev;
++	/* attach the device tree node only, leave the firmware node unclaimed */
++	pdev->of_node = of_node_get(to_of_node(fwnode));
+ 
+ 	/* in consecutive minor range? */
+ 	if (bdev_partno(bdev) < disk->minors) {
+@@ -449,7 +465,7 @@ int bdev_add_partition(struct gendisk *disk, int partno, sector_t start,
+ 	}
+ 
+ 	part = add_partition(disk, partno, start, length,
+-			ADDPART_FLAG_NONE, NULL);
++			ADDPART_FLAG_NONE, NULL, NULL);
+ 	ret = PTR_ERR_OR_ZERO(part);
+ out:
+ 	mutex_unlock(&disk->open_mutex);
+@@ -564,7 +580,7 @@ static bool blk_add_partition(struct gendisk *disk,
+ 	}
+ 
+ 	part = add_partition(disk, p, from, size, state->parts[p].flags,
+-			     &state->parts[p].info);
++			     &state->parts[p].info, state->parts[p].fwnode);
+ 	if (IS_ERR(part)) {
+ 		if (PTR_ERR(part) != -ENXIO) {
+ 			printk(KERN_ERR " %s: p%d could not be added: %pe\n",
+diff --git a/block/partitions/of.c b/block/partitions/of.c
+index 53664ea06b6540e3d1155141adaafac7286f2d21..4fc7c80c407de42b2b31be2c82e0e6bc2a30c9e3 100644
+--- a/block/partitions/of.c
++++ b/block/partitions/of.c
+@@ -3,6 +3,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/major.h>
+ #include <linux/of.h>
++#include <linux/property.h>
+ #include <linux/string.h>
+ #include "check.h"
+ 
+@@ -62,6 +63,8 @@ static void add_of_partition(struct parsed_partitions *state, int slot,
+ 		partname = of_get_property(np, "name", &len);
+ 	strscpy(info->volname, partname, sizeof(info->volname));
+ 
++	state->parts[slot].fwnode = fwnode_handle_get(of_fwnode_handle(np));
++
+ 	seq_buf_printf(&state->pp_buf, "(%s)", info->volname);
+ }
+ 
 
-Changes in v14:
-- block/blk-nvmem: read through the block device page cache instead of
-  opening the device, so that a read never takes disk->open_mutex. This
-  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
-  keep other exclusive openers away (moved to bdev_open).
-- block/blk-nvmem: with that out of the way, register and unregister the
-  NVMEM device synchronously again. The v13 ordered workqueue is gone,
-  and so is the window in which the NVMEM device outlived the block
-  device it is a child of (sashiko)
-- block/bdev: refuse exclusive openers of a block device that provides
-  NVMEM cells, which is what the per-read exclusive open was really
-  meant to achieve. Plain openers are unaffected (Christoph)
-- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
-
-Changes in v13:
-- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
-  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
-  driver reads the device from nvmem_register(), and the ABBA deadlock
-  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
-- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
-  synchronously instead of deferring it through fput() (sashiko)
-- block/blk-nvmem: sample the block device size when queuing the
-  registration, so that the validated value is the one handed to the
-  NVMEM core
-- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
-
-Changes in v12:
-- Simplify the series and remove consumer changes (BT/Net) that will be
-  submitted separately.
-- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
-
-Changes in v11:
-- Rebase on linux-next + resend
-- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
-
-Changes in v10:
-- block/blk-nvmem: simplify read error handling (Christoph)
-- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
-- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
-- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
-- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
-- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
-
-Changes in v9:
-- Add nvmem support for partition blocks, not only disk (Christoph)
-- Prevent concurrent exclusive access to the block device on read (Christoph)
-- Add comment about nvmem being a side channel for block device access (Christoph)
-- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
-
-Changes in v8:
-- block: Fix bdev->bd_nvmem on registering failure (sashiko)
-- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
-- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
-  is_configured() and get_missing_options() (sashiko)
-- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
-- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
-
-Changes in v7:
-- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
-  and not a child of fixed-partition. (Rob)
-- Add Support for fixed-layout as the nvmem device node itself
-- Remove "block: partitions: of: Skip child nodes without reg property"
-  This is no more required in this series and will be submitted separately (Rob)
-- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
-- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
-- nvmem_device forward declaration to blk_types.h (Bartosz)
-- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
-- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
-
-Changes in v6:
-- blk_nvmem_add() returns int, error properly propagated (Bartosz)
-- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
-- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
-- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
-- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
-
-Changes in v5:
-- Fixed ath10k binding issue + extended commit message (Krzysztof)
-- Moved blk-nvmem handling to block core instead of a class_interface
-  This allows correct/robust integration with block device life cycle (Bartosz).
-- block: partitions: of: Skip child nodes without reg property (sashiko)
-- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
-
-Changes in v4:
-- Fix squash issue (dts commit incorrectly squashed) (Konrad)
-- Use devres for nvmem resources (Bartosz)
-- use __free() destructor helper when possible (Bartosz)
-- Fix value return checking for bdev_file_open_by_dev
-- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
-
-Changes in v3:
-- Fixed missing 'fixed-partitions' compatible in partition (Rob)
-- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
-- Remove workaround to handle dangling nvmem references after
-  unregistering, this is a generic nvmem framework issue handled
-  in Bartosz's series:
-   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
-- Validate mac (is_valid_ether_addr) before copying to output buffer
-- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
-
-Changes in v2:
-- Fix example nvmem-layout cells to use compatible = "mac-base"
-- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
-- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
-- Simplify nvmem-cell-names from items: - const: to plain const:
-- Factor out common NVMEM EUI-48 retrieval logic
-- Reorder changes
-- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
-
----
-Loic Poulain (2):
-      block: partitions: of: Attach partition fwnode to the block device
-      block: implement NVMEM provider
-
- MAINTAINERS               |   1 +
- block/Kconfig             |  11 +++
- block/Makefile            |   1 +
- block/bdev.c              |  12 ++++
- block/blk-nvmem.c         | 175 ++++++++++++++++++++++++++++++++++++++++++++++
- block/blk.h               |  14 ++++
- block/genhd.c             |  13 +++-
- block/partitions/check.h  |   1 +
- block/partitions/core.c   |  27 ++++++-
- block/partitions/of.c     |   3 +
- include/linux/blk_types.h |   4 ++
- 11 files changed, 256 insertions(+), 6 deletions(-)
----
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-change-id: 20260428-block-as-nvmem-4b308e8bda9a
-
-Best regards,
 -- 
-Loic Poulain <loic.poulain@oss.qualcomm.com>
+2.34.1
 
