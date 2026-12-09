@@ -1,82 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833754;
-	b=p2uWe1wg+GKegYqMbdBvOu9coPhBb6l2hmI3XpeLSg2VdRhqB8MZ1WhKB/0z/GUEUuT+
-	 XdQkarCch/QxZDeMIHxx1YpLMOWEry+UXKlUYj6oEH26mJBTG9zhYyqNUnPI0rvqqaAI8
-	 00JDnAL+L2FAQ8sf4IUwbdO+YVnX0cOduU96iONQCccNor/6OPSBHLvbFI6SjR72Jv0jJ
-	 7Sg0SrRQYYbXyOAmLXYE66rjLqEYjVr0BMOVYojk5tjcYKwWDxB2k8i4Jw7a0rmFxJkbM
-	 O+OQW/1vMuYL+kEU6VVPddKV2YlZ105lmHovVIT5orqaf2AbdH/coJwbsvFwkrlmpNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833754;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=eqOgXrMvr73VciHdY9HQ0mIHxzQf+7Z4JfKQCZUCDIU=;
-	b=3I0oKp4zKUI1tQkIhBSQ+LQgwpCZWs7GNWcXN8CR1PkuNSQKlBlpV193gUknEIGYVQoc
-	 EZXJrVaBBVHzbcDnsZ+C6ANcBCHccbnwaFlH6yLQT3ZmdCxiJewKHJo3OzMjgMZrYZRtJ
-	 i4j9S1czBZFfyECr76ffED0Y0hhU7+YC81N7fgcpvXFRe1yAeRQtqpVpkcQ4uFXauZIuR
-	 pJeSxLpn71s39MJPjh+ZPqVz2s/5y8Jq3F8xGwmIgqH4GBO65SjD0f2sRokCWVQ55998F
-	 2z5/+bXbIVmjY7V9d9jAi9EXOhC97MsK+a0CZDdcjVkEbZciAU1VTodOkCxu3x+kDag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VRoXp9eI;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796833792;
+	b=qDlfzqKWJRYmQehvLEeFzoxKeCxrtSKeh+ZnLZt/uYZbciZuAFeRovi+bjpjC/EtumJB
+	 7Tfn6XOo9u7oMS/Znyefmc3ewHJo1XVya+E04pV+7XdSnSv8Tast06SrNZQjk9cf8TnVQ
+	 2gxGkPsKTkbkTMdjoKUcYtt+8wEW3ESTFyKv/3VtSzWcur+8dkj68eKjYbt+hUvqit7t1
+	 Jn0rePM6zG+9cK8mtZuYcuZrnwhzHsk6cjf0qPsLHGTXSOf9qfnf8zZC4ozHmKdtcWvJ+
+	 iPNdxb57c7c+sW4g1F+EaM9nnFdQryWlfgVnKrdjzxi5rfNu/3GmIHdetlEUttilD9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833792;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=w/zZoHtW2LQMCwP8X700waY8uXQBnaAzW56L4jomc60=;
+	b=s8FbE+d+8tuGayp1iJwiB1PoevGJtweSrzHy+sQlIIWJmldwdL5kQfHgZXf7D2fL0qKi
+	 hZCrs89Xe6i0NOHRKADHE9+SXDafDMNJZpmE8DLMnTfRDQ9Zp3BPykMWJtqmlZdvy8au9
+	 jA5eCkz7OptaW3gxTxsYwlQgU0OAf/H/3G/zdeH4+e1U0+EOTAcBGGAWGyqGo//elgdTi
+	 ogeIwvMXmVFMIEitTHHhA9yKanL11mYFGIu9qdULTHVEjkKV9DFXzE2XH/p762ZrL3F0U
+	 PCHIvzueQZ5Mnn5lT0/A0ifSCJxr9lnqnHm6Q604eRRxN11P/7pWKu+EtCAO0yYWBuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OEgXflCw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012060.outbound.protection.outlook.com [40.107.209.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6C5606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 16:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A96F606A31D;
+	Wed,  9 Dec 2026 16:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A96F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VRoXp9eI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796833753;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eqOgXrMvr73VciHdY9HQ0mIHxzQf+7Z4JfKQCZUCDIU=;
-	b=VRoXp9eIg413JQ3HEdd3tskK7gjCQRsa9LQxDqykdjMt1XWufm0iJQO++gyoJE+96yNCBh
-	kx5aG+mOtg4pl0/UagAEBO1ybY2XtSCAORP1jMFmdlDVb/J9lXOF7QRQyBtDPVp7qip1Vg
-	DKjMrv7dGX5c7fGoHmqiRDdNZroi9VQ=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-563-gknUwyFDPI-EA8MTsxoGkg-1; Wed,
- 9 Dec 2026 16:29:09 +0000
-X-MC-Unique: gknUwyFDPI-EA8MTsxoGkg-1
-X-Mimecast-MFC-AGG-ID: gknUwyFDPI-EA8MTsxoGkg_1796833747
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6D9B9185FE7F;
-	Wed,  9 Dec 2026 16:29:07 +0000 (UTC)
-Received: from jramaseu-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id CE43A195606E;
-	Wed,  9 Dec 2026 16:29:04 +0000 (UTC)
-From: Jakub Ramaseuski <jramaseu@redhat.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: poros@redhat.com,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	Jakub Ramaseuski <jramaseu@redhat.com>
-Subject: [PATCH iwl-next v3 2/2] ice: share RSS hash profile IDs between PFs
-Date: Wed,  9 Dec 2026 17:28:33 +0100
-Message-ID: <20261209162833.2006828-3-jramaseu@redhat.com>
-In-Reply-To: <20261209162833.2006828-1-jramaseu@redhat.com>
-References: <20261209162833.2006828-1-jramaseu@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OEgXflCw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XfxMqSK4n4zCJSJ/39qqDODqqsIXgD+C78pZKNnZWIhAfW1kx0q0oTmfX0lNoA7GyTQKriIY/mEH6tqEMUlOyhoQlwHUcBWgyCd3V/NiiIEBU835HmUip0iD5jZe+J2VbOEYNWjMunSGuICckqODdcfP4oOi6IgARX8Fbjm9zTI0Vz5O1AKWBrSSAlVTnlvnKaKqRcPz6qXawWUHOLGmlf1aBMikJbg4lMxtZAg2ewS5hfXvJiAVptMK+qMUax73MLBMxmRK5eT5sO8ZB5f/0AniCma/hdl9oyWixfahplJvtwHbYCOC7Qz5pO1TKDE1F0IBD1QpqVJaqdGbTuClxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=w/zZoHtW2LQMCwP8X700waY8uXQBnaAzW56L4jomc60=;
+ b=tiWz88VGUfTCwbKuu+qPPDMrL7maFZR2v/sAU8eXpBvKoA6tFvM2tWOVfJvBCk9qOXu2PINtZYvvk0FbwBmjt9CQVSxpLVqRcOJTz7TzA7aGq1FzdJRMqE+GCcofcvMQL1vLBxLqrmWgrXNL5815yYQV9ONeiGDdUjWiekPiG+NUz6M0QUKB/MQWOelLfe2Eh1CrFiN45HhF1TOONtDpnR992MzqMjmM7WL8xWay/0U6kyfg6DkpQb5T37ujEncdthp7Jhb8IJzywbwR2lk1HJvwJs0RIjnm5nIzRC8hIGQxBl3uA9GH+Ej8M17E+Zmc7EGL/5KiEAq59qPVc72H7g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=w/zZoHtW2LQMCwP8X700waY8uXQBnaAzW56L4jomc60=;
+ b=OEgXflCwiWH5Z1YzHpqViihdTD+8ptAFAUw614JVJHhPDaccB6VhtOzW9Cpp5C6SLfgtD5tFClH4WuPMyP/tJcqDHeWYYhqq5BsP5l+trujo+QeQmmU7GqhUyWVRa67sko7EnCuikbA1/VZPjNlh6pyuEp1+AGzaylNH24wj0DqrXZ+TVhMABw3wL23Ka42b4++7sz52rRpUgokwdLVH8cxKko6Ozyv6b6fRBVthRaqrCLbbri2nqAZaXOBwzZAVqUWhWDnVtpieP2QuMvStnncgpewExoIgzgZSZscu2NxcaUZhNFq4e9YgXEH0wKtcpTV+Rs2nFd0bvvrHRbvXRQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22) by SJ0PR12MB6782.namprd12.prod.outlook.com
+ (2603:10b6:a03:44d::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 16:29:46 +0000
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 16:29:44 +0000
+Message-ID: <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
+Date: Wed, 9 Dec 2026 17:29:30 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 13/15] net/mlx5e: Test for XDP-only pages per
+ RQ
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
+ Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
+ kernel-team@meta.com, "Mike Marciniszyn (Meta)"
+ <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-14-bjorn@kernel.org>
+Content-Language: en-US
+From: Dragos Tatulea <dtatulea@nvidia.com>
+In-Reply-To: <20261204162723.755897-14-bjorn@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR3P281CA0104.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a1::20) To CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,724 +125,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|SJ0PR12MB6782:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07bd41df-8300-419f-8d99-08df5611a1cb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|22082099003|921020|261102123227099003|18002099003|261028144727099003|10067099003|261022075727099003|56012099006|261026140227099003|261022105027099003|261009223027099003|261021121427099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	+XFPqAOX8BJu/39Q7UtHlzq8S8nLLkgnURYybqvcR0fIpx0+ayQGDlF9fpWFmxceKOUogoJ9RQGTjdjlcmODXxd6CYWYvkDx+V/lDXBokqbPhlTgZcbv3V2m1i8d7Gu9WlcOgfq2Nsz6ZzraZ3TnK8i5v9hpDRiJBPndRusVs+1lfs3jG/0v33YTg4iCuOWuyumtzXXpnDxLywlmIzKs8xvFloTkzptRhqki/uiuJzc91ZjAN5DoTfeBuUhyIehERkFdSeOBcPblm2nAEXpsVrJPuIYGKtOQ3f20Xy04GzJpLL5HUauMJiBTCuNGFGRr1jXeoxJ1xUMgVlUa+m2a9BlL90qD0+Qs5Z8ScgMjjSTfT/dd6oRe9MI9nSdAD1Trauk9tAMHk2NlamdZjix/c+nOBlB9JcYMcoBbf1w2UmoHRh7xE2/homnjW7bAiwCWEFgvVmMWMvrBwsEEW2tGIQbD37H3NecKrs474VZ0jcry1zwyL18slTXO3WnrDT5BBKdJQ0vYbfnJxSIqceEay0d/mA9hLXM8Mm96GoB4wOo1d+vQ5+YiUt/J0TEn+6eKt9ovm2E90/KgWyk/jH6fz2yZaMirGXKQuhkgcZs9LOrjQhXMDgBD6tvgyYtgrLj4fSLPtZsXIUtxWQ1cAJ5vu16CKzbEW3/FoPSpT71G6U3iLR0KbcHy8sTRUl0uiNPJEKgqMdEuZv9Ir5deg0JWkg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(22082099003)(921020)(261102123227099003)(18002099003)(261028144727099003)(10067099003)(261022075727099003)(56012099006)(261026140227099003)(261022105027099003)(261009223027099003)(261021121427099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bjJVTTBxdThMK2xadFEyQXFMdjhCTHBCVVltcTNtV0pzd25UZVJrcU9rb0NJ?=
+ =?utf-8?B?YVc1VXhxdkZ3SWVzS3VseXA4L2VpekpWTVVFRmUvMi8vRUxIYllCTEJNZG9D?=
+ =?utf-8?B?b3VlZXk5cVBCaWpLbGhyR2c1aDRhUk9BNXZZbzJFNTEvRXBPVW9kRWlHY0Ew?=
+ =?utf-8?B?b0svRXBqNzlTVzhEdHhOaWVUaE1zNkFVQk0yd3p1ZDhLcG1sQldpdkhwdWNx?=
+ =?utf-8?B?NGMzLzZwSFNkVTNTMXQ4KzNZd2htQkJyQzdOd1ZnbEdUK1JuUmdrUXFJRVlO?=
+ =?utf-8?B?V3NvMkZUK3pVL3hscFI2WWlwUjdMbGkxSytsWTZ1eWhLT0NOVmNYSzdMZ3Bj?=
+ =?utf-8?B?SHkxNkkrL1AxWGlqd3pmUUxpdGFyeXFFMlg1SnVlbG92VVJ4SXI3MjQ0Q1pi?=
+ =?utf-8?B?NXhSQTN2cmdzamZrZmhBWE9reU1uWkczaWlZRTY4emRLWk9lZTJ4SlM4cGVS?=
+ =?utf-8?B?THByWXNEOENEVXpqK0lBNSt3WExMNnR2ZGlYR1JybmRGRW9RazVGbWpiWWhp?=
+ =?utf-8?B?OHpIZmVVQW9TdFROUC81SDZBZlNCS2FpSTdlSGovd0FzZ3k4NkZ5VHVhREpO?=
+ =?utf-8?B?T2RrZWY2R0hpU1JTaVJDYnFyRXYybDBLT0dBZ1U4SkdoOU1WYjkrVS9JR3BU?=
+ =?utf-8?B?b1VUU01xTDM4UTg2aG9Sa3dYekZPbUFaeUtSbXBJbmExTXBIaXlwcVNSS0t2?=
+ =?utf-8?B?NWJWSlN1Vkl2Q3YvM3RmSEd4YUowZkoyOTIzWWlsbVIyVzlOZFpJbVo2MFVl?=
+ =?utf-8?B?SUxRRU43QW1Ta1BJNWV1Q3ByQlZnVWc2RzlBQ3lwSVlxOXVXSmpvUTU4SDdq?=
+ =?utf-8?B?czBTL2srajhoRE4xVkhWRlpUbVY2M29GY3MxMkFxTk1rQTNLL2xHRVo4SStq?=
+ =?utf-8?B?MjByZzAyNEQrYm9HTzZPRDByaGJEMklLOTlLMVA1amNnOGwybFdITVRiMnRM?=
+ =?utf-8?B?UEplbDQrYytxWDJORkpIWXIwWS8zU0ppUFNvaVBydWhCZ1hKamZMdWRSUDZx?=
+ =?utf-8?B?eWNPOVA1czhnc0szeUU4N2VZMWpkTkpTRmRkZXJ5Sk12TVRranJuMldtWWZ3?=
+ =?utf-8?B?bkcrc0hTbWNGcTFQWkY5eVFvb2p6NmZ6NE52L2NpdmJjbTA0Mm04RldaOUtE?=
+ =?utf-8?B?bG5haW9MN3R6MGxXNHloUFM5V09IcElrZGhmV3M2WVVyNXNJQ3RhZEFGMTNo?=
+ =?utf-8?B?SHBKazhLTVJjaUVIL0lEb0h3TEFxNTY1cmhvKzBXSGo3T0xtRjJlaVpOeVJK?=
+ =?utf-8?B?WGU1TElXalJEOGdVMWhlV3FJN3RzdVNpMFRYWFBnWDZXVzFxb0hzbGFrVXd4?=
+ =?utf-8?B?eW9OSzFVNWJaUXZIOEtVUFI0V1ZiWms5aWpSVmxDMG9HTDZlNVRLUFBWaVk5?=
+ =?utf-8?B?Qll3TWsyZWhwYTJXYThVQmNKbmpTeVkrbnJwRVQ5RWJJY0N4U0dDRnFGT3h6?=
+ =?utf-8?B?WlFvaGtmRmFDUzJTWUlPS3NXTXNUbERGdDJmaWJpZGh2b2kxUlRTa3hQcnJk?=
+ =?utf-8?B?UkRqdWJWaXJpU2M3TDNoS1Y0aVZBK3FoU2tDVkFSSGxNVWZlYU1MRjh4aG9s?=
+ =?utf-8?B?YVMyUVhMU201MXVFUWl2ZEtZOEhKNnpNUFhsOUVyUTlmQ1IvMGtFRGR5QXhC?=
+ =?utf-8?B?VG96b25TbXdzamU5eTlNL3MrZFBZTnVMQithcEZZaTJPNGRJMHlraXY5dEdR?=
+ =?utf-8?B?dVhFNlJ4WTNmZDR4T0oraXJFenFnaUlhNVhSY3htSExwR1l4dEpvT3RmdWZV?=
+ =?utf-8?B?dEc4Ny9uamNNU3BkTG1YTlhIMlh6Q2kzUFIyUEZnQ3dNQTczZGNzR3V2TjZI?=
+ =?utf-8?B?TG83L0dnV2NjQ3RCcUwycGFwQnJRMWJ4ZktmN2pCV2RCcndhUlRkckxiYmxF?=
+ =?utf-8?B?OUUrSFppSGNDL1Ywcy9BOUJFUVN5bUFyMnJPYlNUUGdUaFYvY251bFZoQTdy?=
+ =?utf-8?B?c3FIS1NreFluRlJhb20zUGZha2NrYmJvMnFRR3ZFdEpyTGx4TFlJRys1R3Yr?=
+ =?utf-8?B?ZTM4eUxnV09EK1NvSTZ2dDVCYXRVWjNhWERuWExZRURLTGxOVVBJY01iL1RM?=
+ =?utf-8?B?SU43cTU0eVlhQlBvM2JLWHdmQzIrSkthcGpkanhnT0dwdFJHbE5xUVU3eWhS?=
+ =?utf-8?B?K1ZwdDI2YXdxUk4zUmVhWUE5T3hlMXRLSGtvRlFMMGtTaVZrQmNEdWhPYzA4?=
+ =?utf-8?B?ZS9RSHo2dE1HdncyR1EvWS81dkZyUkpZRURmMXc1ZWlQZEhZcVhYWk92Qllm?=
+ =?utf-8?B?eDQ2bGxJNi9jUXFHQWNtN0hITzlGUENlclhudHUyMU1QbWRVNmp5TEZGWnZ2?=
+ =?utf-8?B?OEMwZjNLM0FZdFB2U3Jwb1BoZDJRS3U3QjJsdmQ0Vi9SZi9RT1Nndz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07bd41df-8300-419f-8d99-08df5611a1cb
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:29:44.0822
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WIVstkS5+XXE1T2X2LPiHT7zoR27rdJ4jNipz8hHyq7LHmApj9Dz2fV2oOiQffTwz9tAIB7hQ4rDJsbwvKPblw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6782
 
-RSS hash profile IDs are a firmware resource of the whole device: the DDP
-package defines 128 of them, of which IDs 2-127 can be used by the PFs.
-Each PF allocates its own IDs, and since
-commit a6d63bbf2c52 ("ice: Implement RSS settings for GTP using ethtool")
-its default RSS configuration takes 19 of them. On devices with 8 PFs,
-like the E830-XXVDA8F, that is 152 IDs: the PFs probed last lose part
-or all of their default RSS configuration, and RSS configurations requested
-later, e.g. by VFs, fail:
+On 04.12.26 17:27, Björn Töpel wrote:
+> Before this patch, the linear striding RQ handler tested every page
+> for a net_iov, to skip the prefetches of XDP-only pages and to release
+> them after their last stride. RQs of system pages never get a net_iov,
+> yet the test, and the values it keeps live across the program call,
+> cost native XDP 7 instructions per packet on every RQ.
+> 
+> An RQ gets an XDP-only provider only through a queue restart, which
+> allocates new RQs, so whether an RQ receives into net_iovs is fixed
+> when its page pool is created. Make the choice once per RQ. Build the
+> linear handler in two variants and give an RQ the XDP-only one when
+> its pool has such a provider. RQs of system pages then run the code
+> they ran before XDP-only providers existed, and provider RQs skip the
+> test as well.
+> 
+> Binding or unbinding a provider restarts the queue and so picks the
+> handler again. Swapping the program keeps the RQs, and a provider
+> needs a program throughout.
+> 
+> Signed-off-by: Björn Töpel <bjorn@kernel.org>
+> ---
+> [...]
+>  static struct sk_buff *
+>  mlx5e_skb_from_cqe_shampo(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+>  			  struct mlx5_cqe64 *cqe, u16 header_index)
+> @@ -2398,10 +2437,11 @@ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx5e_rq *rq, struct mlx5_cqe64 *cq
+>  
+>  	cqe_bcnt = mpwrq_get_cqe_byte_cnt(cqe);
+>  
+> -	skb = INDIRECT_CALL_3(rq->mpwqe.skb_from_cqe_mpwrq,
+> +	skb = INDIRECT_CALL_4(rq->mpwqe.skb_from_cqe_mpwrq,
+>  			      mlx5e_skb_from_cqe_mpwrq_linear,
+>  			      mlx5e_skb_from_cqe_mpwrq_nonlinear,
+>  			      mlx5e_xsk_skb_from_cqe_mpwrq_linear,
+> +			      mlx5e_skb_from_cqe_mpwrq_linear_xo,
+>  			      rq, wi, cqe, cqe_bcnt, head_offset,
+>  			      page_idx);
+>  	if (!skb)
+Is this really worth it? You are trading code size + retpoline overhead
+for normal code paths for a small optimization.
 
-  ice 0000:6c:00.0: ice_add_rss_cfg failed for VF 0, VSI 2, error:-5
+If you really want the optimization, a helper with static_unlikely
+would seem better...
 
-The default configuration is the same on all PFs, and so are the profiles
-it needs. Unless a profile uses field masks or symmetric hashing, its ID
-depends only on the extraction sequence; everything else (TCAM entries,
-VSI groups) is per PF. The package, for E810 and E830 alike, defines the
-RSS profile IDs as shared resources: firmware lets a PF allocate an ID
-another PF holds, by allocating that index without
-ICE_AQC_RES_TYPE_FLAG_IGNORE_INDEX, keeps the ID until its last user frees
-it, and a PF reset releases the IDs of that PF. What firmware does not
-provide is a lookup of the ID programmed with an extraction sequence.
 
-Keep a list of the profile IDs shared by the PFs in struct ice_adapter,
-keyed by extraction sequence. When a PF needs an ID for an RSS profile
-added through the flow API, it joins the ID another PF uses for the same
-extraction sequence, or allocates a new one and adds it to the list.
-Besides the defaults, this covers the profiles added by ethtool, by VFs
-(advanced RSS and the AVF hash enable bits) and on replay. Each PF takes
-and releases its own firmware reference, through its own admin queue,
-when its reference count of the profile goes from 0 to 1 and from 1 to 0;
-the PFs never access the tables of each other.
-
-Only profiles using neither field masks nor symmetric hashing are shared:
-the GLQF_HMASK registers are split between the PFs, and GLQF_HSYMM is
-programmed by every user of a profile. The others, including the two
-GTP-U ones hashing on the QFI field, keep one ID per PF. Raw (parser)
-profiles program GLQF_HSYMM on their own and never use a shared ID.
-Sharing is off on E825C, whose NACs share one ice_adapter, but not the
-profile IDs.
-
-A PF leaves the list on reset, devlink reload and remove, as firmware
-releases its IDs then. CORER, GLOBR and EMPR empty the list: each PF
-empties it while preparing for the reset, before it can allocate IDs
-again, so no PF joins an ID the reset freed. A PF that prepares late
-may drop entries a faster PF made after its rebuild; their IDs stay
-valid and are freed as usual, only not shared. PFs can also lose their
-IDs before they leave the list, e.g. when the device is reset during a
-suspend; when firmware hands out such an ID as a new one, the stale
-entry for it is dropped.
-
-Replace the fd_swap parameter of ice_add_prof() with flags, to pass the
-new ones.
-
-Measured on an E810-CQDA2 split to 8 PFs (NVM 4.30), with all PFs bound,
-then one VF created on each PF and "rx-flow-hash {tcp,udp}{4,6} fn" set on
-it, reading the IDs the PFs hold from firmware:
-
-               IDs in use     IDs in use after   failed profile ID
-               after probe    VFs and ethtool    allocations
-  before       126            126                70 (30 at probe)
-  after        33             37                 0
-
-Also checked on an E830-XXVDA8F (8 PFs) with a RHEL 9.6 backport: one VF
-per PF and "rx-flow-hash {tcp,udp}{4,6} fn" on each, all 32 input set
-changes succeed with no ice errors.
-
-Fixes: a6d63bbf2c52 ("ice: Implement RSS settings for GTP using ethtool")
-Signed-off-by: Jakub Ramaseuski <jramaseu@redhat.com>
----
- .../net/ethernet/intel/ice/devlink/devlink.c  |   2 +
- drivers/net/ethernet/intel/ice/ice_adapter.c  |  12 +
- drivers/net/ethernet/intel/ice/ice_adapter.h  |   7 +
- .../net/ethernet/intel/ice/ice_flex_pipe.c    | 348 +++++++++++++++++-
- .../net/ethernet/intel/ice/ice_flex_pipe.h    |   9 +-
- .../net/ethernet/intel/ice/ice_flex_type.h    |   1 +
- drivers/net/ethernet/intel/ice/ice_flow.c     |   5 +-
- drivers/net/ethernet/intel/ice/ice_main.c     |   5 +
- 8 files changed, 377 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 9851e6140a944..aba28e33eac58 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -460,6 +460,7 @@ static void ice_devlink_reinit_down(struct ice_pf *pf)
- 	ice_vsi_decfg(ice_get_main_vsi(pf));
- 	rtnl_unlock();
- 	ice_deinit_pf(pf);
-+	ice_put_shared_profs(&pf->hw);
- 	ice_deinit_hw(&pf->hw);
- 	ice_deinit_dev(pf);
- }
-@@ -1326,6 +1327,7 @@ static int ice_devlink_reinit_up(struct ice_pf *pf)
- unroll_dev_init:
- 	need_dev_deinit = true;
- unroll_hw_init:
-+	ice_put_shared_profs(&pf->hw);
- 	ice_deinit_hw(&pf->hw);
- 	if (need_dev_deinit)
- 		ice_deinit_dev(pf);
-diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.c b/drivers/net/ethernet/intel/ice/ice_adapter.c
-index e45f32a84c868..a2db07a33a6d4 100644
---- a/drivers/net/ethernet/intel/ice/ice_adapter.c
-+++ b/drivers/net/ethernet/intel/ice/ice_adapter.c
-@@ -53,7 +53,9 @@ static int ice_adapter_init(void *priv, void *init_param)
- {
- 	const struct ice_hw *hw = init_param;
- 	struct ice_adapter *adapter = priv;
-+	struct ice_pf *pf = hw->back;
- 	struct devlink *devlink;
-+	u64 index;
- 
- 	devlink = shd_priv_to_devlink(adapter);
- 	adapter->devlink = devlink;
-@@ -83,6 +85,14 @@ static int ice_adapter_init(void *priv, void *init_param)
- 
- 	adapter->phc.use_timecounter = ice_adapter_use_timecounter(hw);
- 
-+	mutex_init(&adapter->rss_prof_lock);
-+	INIT_LIST_HEAD(&adapter->rss_profs);
-+	/* RSS hash profile IDs come from the firmware of a single device.
-+	 * The NACs of E825C may share one ice_adapter, but not the profile IDs.
-+	 */
-+	index = ice_adapter_index(pf->pdev);
-+	adapter->rss_prof_share = !(index & ICE_ADAPTER_FIXED_INDEX);
-+
- 	return init_srcu_struct(&adapter->ports.srcu);
- }
- 
-@@ -91,9 +101,11 @@ static void ice_adapter_fini(void *priv)
- 	struct ice_adapter *adapter = priv;
- 
- 	WARN_ON(!list_empty(&adapter->ports.list));
-+	WARN_ON(!list_empty(&adapter->rss_profs));
- 	for (int i = 0; i < ARRAY_SIZE(adapter->cpi_phy_lock); i++)
- 		mutex_destroy(&adapter->cpi_phy_lock[i]);
- 	mutex_destroy(&adapter->cgu_synce_lock);
-+	mutex_destroy(&adapter->rss_prof_lock);
- 
- 	cleanup_srcu_struct(&adapter->ports.srcu);
- 	mutex_destroy(&adapter->ps_lock);
-diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.h b/drivers/net/ethernet/intel/ice/ice_adapter.h
-index 8d7e22ddb2ef5..e5d34d380fd39 100644
---- a/drivers/net/ethernet/intel/ice/ice_adapter.h
-+++ b/drivers/net/ethernet/intel/ice/ice_adapter.h
-@@ -100,6 +100,9 @@ struct ice_phc {
-  * @ctrl_pf_lock: Protect control PF lifetime for sleepable users
-  * @ctrl_pf: Control PF of the adapter
-  * @ports: Ports list
-+ * @rss_prof_lock: Mutex protecting @rss_profs
-+ * @rss_profs: RSS hash profile IDs shared by the PFs, see ice_flex_pipe.c
-+ * @rss_prof_share: The PFs may share RSS hash profile IDs
-  */
- struct ice_adapter {
- 	struct devlink *devlink;
-@@ -121,6 +124,10 @@ struct ice_adapter {
- 	struct rw_semaphore ctrl_pf_lock;
- 	struct ice_pf __rcu *ctrl_pf;
- 	struct ice_port_list ports;
-+	/* For access to the list of shared RSS hash profiles */
-+	struct mutex rss_prof_lock;
-+	struct list_head rss_profs;
-+	bool rss_prof_share;
- };
- 
- struct ice_adapter *ice_adapter_get(struct pci_dev *pdev);
-diff --git a/drivers/net/ethernet/intel/ice/ice_flex_pipe.c b/drivers/net/ethernet/intel/ice/ice_flex_pipe.c
-index b7d159b3da6da..8fa3a1cb3578a 100644
---- a/drivers/net/ethernet/intel/ice/ice_flex_pipe.c
-+++ b/drivers/net/ethernet/intel/ice/ice_flex_pipe.c
-@@ -1215,12 +1215,13 @@ ice_prof_has_mask(struct ice_hw *hw, enum ice_block blk, u8 prof, u16 *masks)
-  * @fv: field vector to search for
-  * @masks: masks for FV
-  * @symm: symmetric setting for RSS flows
-+ * @skip_shared: do not return a profile ID shared with other PFs
-  * @prof_id: receives the profile ID
-  */
- static int
- ice_find_prof_id_with_mask(struct ice_hw *hw, enum ice_block blk,
- 			   struct ice_fv_word *fv, u16 *masks, bool symm,
--			   u8 *prof_id)
-+			   bool skip_shared, u8 *prof_id)
- {
- 	struct ice_es *es = &hw->blk[blk].es;
- 	u8 i;
-@@ -1237,6 +1238,9 @@ ice_find_prof_id_with_mask(struct ice_hw *hw, enum ice_block blk,
- 		if (blk == ICE_BLK_RSS && es->symm[i] != symm)
- 			continue;
- 
-+		if (skip_shared && es->shared[i])
-+			continue;
-+
- 		if (memcmp(&es->t[off], fv, es->fvw * sizeof(*fv)))
- 			continue;
- 
-@@ -1376,6 +1380,321 @@ static int ice_free_prof_id(struct ice_hw *hw, enum ice_block blk, u8 prof_id)
- 	return ice_free_hw_res(hw, res_type, 1, &tmp_prof_id);
- }
- 
-+/**
-+ * struct ice_shared_prof - RSS hash profile ID shared by the PFs of an adapter
-+ * @list: entry in the list of shared profiles of the adapter
-+ * @es: extraction sequence the profile ID is programmed with
-+ * @pfs: bitmap of the PFs (by hw->pf_id) holding a reference to the ID
-+ * @prof_id: the profile ID
-+ *
-+ * The DDP package defines the RSS profile IDs as shared resources: firmware
-+ * lets every PF allocate an ID that another PF already holds, keeps the ID
-+ * until its last user frees it, and a PF reset drops the references of that
-+ * PF. Firmware cannot look up the ID programmed with an extraction sequence,
-+ * the adapter keeps a list of these entries for that.
-+ *
-+ * Only profiles without field masks and symmetric hashing are shared, their
-+ * only hardware state is the extraction sequence, which all PFs write the
-+ * same. The GLQF_HMASK registers are split between the PFs, and GLQF_HSYMM is
-+ * programmed by every user of a profile.
-+ */
-+struct ice_shared_prof {
-+	struct list_head list;
-+	struct ice_fv_word es[ICE_MAX_FV_WORDS];
-+	unsigned long pfs;
-+	u8 prof_id;
-+};
-+
-+/**
-+ * ice_shared_profs_adapter - get the adapter whose PFs share profile IDs
-+ * @hw: pointer to the HW struct
-+ * @blk: hardware block
-+ *
-+ * Return: the adapter of the PF, if its PFs may share profile IDs of @blk,
-+ * NULL otherwise.
-+ */
-+static struct ice_adapter *
-+ice_shared_profs_adapter(struct ice_hw *hw, enum ice_block blk)
-+{
-+	struct ice_pf *pf = hw->back;
-+
-+	if (blk != ICE_BLK_RSS || !pf->adapter || !pf->adapter->rss_prof_share)
-+		return NULL;
-+
-+	return pf->adapter;
-+}
-+
-+/**
-+ * ice_prof_can_share - check if a profile ID may be shared with other PFs
-+ * @hw: pointer to the HW struct
-+ * @blk: hardware block
-+ * @masks: masks for the extraction sequence
-+ * @symm: symmetric setting for RSS profiles
-+ *
-+ * Return: true if the profile uses neither field masks nor symmetric hashing.
-+ */
-+static bool
-+ice_prof_can_share(struct ice_hw *hw, enum ice_block blk, u16 *masks,
-+		   bool symm)
-+{
-+	if (symm)
-+		return false;
-+
-+	if (!masks)
-+		return true;
-+
-+	for (int i = 0; i < hw->blk[blk].es.fvw; i++)
-+		if (masks[i] && masks[i] != 0xFFFF)
-+			return false;
-+
-+	return true;
-+}
-+
-+/**
-+ * ice_find_shared_prof - find the shared profile ID for an extraction sequence
-+ * @adapter: adapter of the PFs sharing the profile IDs
-+ * @es: extraction sequence
-+ * @fvw: number of words in @es
-+ *
-+ * Return: the shared profile, NULL if there is none.
-+ */
-+static struct ice_shared_prof *
-+ice_find_shared_prof(struct ice_adapter *adapter, struct ice_fv_word *es,
-+		     u16 fvw)
-+{
-+	struct ice_shared_prof *sp;
-+
-+	list_for_each_entry(sp, &adapter->rss_profs, list)
-+		if (!memcmp(sp->es, es, fvw * sizeof(*es)))
-+			return sp;
-+
-+	return NULL;
-+}
-+
-+/**
-+ * ice_find_shared_prof_id - find a shared profile by its ID
-+ * @adapter: adapter of the PFs sharing the profile IDs
-+ * @prof_id: the profile ID
-+ *
-+ * Return: the shared profile, NULL if there is none.
-+ */
-+static struct ice_shared_prof *
-+ice_find_shared_prof_id(struct ice_adapter *adapter, u8 prof_id)
-+{
-+	struct ice_shared_prof *sp;
-+
-+	list_for_each_entry(sp, &adapter->rss_profs, list)
-+		if (sp->prof_id == prof_id)
-+			return sp;
-+
-+	return NULL;
-+}
-+
-+/**
-+ * ice_drop_shared_prof - remove a PF from the users of a shared profile ID
-+ * @sp: the shared profile
-+ * @pf_id: the PF
-+ *
-+ * Free the entry when it has no users left.
-+ */
-+static void ice_drop_shared_prof(struct ice_shared_prof *sp, u8 pf_id)
-+{
-+	sp->pfs &= ~BIT(pf_id);
-+	if (sp->pfs)
-+		return;
-+
-+	list_del(&sp->list);
-+	kfree(sp);
-+}
-+
-+/**
-+ * ice_join_prof_id - take a reference to a profile ID another PF allocated
-+ * @hw: pointer to the HW struct
-+ * @blk: the block of the profile ID
-+ * @prof_id: the profile ID
-+ *
-+ * Allocate the given profile ID, without ICE_AQC_RES_TYPE_FLAG_IGNORE_INDEX:
-+ * firmware adds the PF to the users of the ID.
-+ *
-+ * Return: 0 on success, negative error code otherwise.
-+ */
-+static int ice_join_prof_id(struct ice_hw *hw, enum ice_block blk, u8 prof_id)
-+{
-+	DEFINE_RAW_FLEX(struct ice_aqc_alloc_free_res_elem, buf, elem, 1);
-+	u16 res_type, idx;
-+	int err;
-+
-+	if (!ice_prof_id_rsrc_type(blk, &res_type))
-+		return -EINVAL;
-+
-+	buf->num_elems = cpu_to_le16(1);
-+	buf->res_type = cpu_to_le16(res_type | ICE_AQC_RES_TYPE_FLAG_DEDICATED);
-+	buf->elem[0].e.sw_resp = cpu_to_le16(prof_id);
-+
-+	err = ice_aq_alloc_free_res(hw, buf, __struct_size(buf),
-+				    ice_aqc_opc_alloc_res);
-+	if (err)
-+		return err;
-+
-+	idx = le16_to_cpu(buf->elem[0].e.sw_resp);
-+	if (idx != prof_id) {
-+		ice_free_hw_res(hw, res_type, 1, &idx);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * ice_get_prof_id - get a profile ID for an extraction sequence
-+ * @hw: pointer to the HW struct
-+ * @blk: hardware block
-+ * @es: extraction sequence of the profile
-+ * @masks: masks for @es
-+ * @symm: symmetric setting for RSS profiles
-+ * @flags: ICE_PROF_* flags of the profile
-+ * @prof_id: receives the profile ID
-+ *
-+ * Get a profile ID for @es, which the PF does not have yet. With
-+ * ICE_PROF_SHARED, join the ID another PF of the adapter has for @es, or
-+ * allocate a new one and make it available to the other PFs.
-+ *
-+ * Return: 0 on success, negative error code otherwise.
-+ */
-+static int
-+ice_get_prof_id(struct ice_hw *hw, enum ice_block blk, struct ice_fv_word *es,
-+		u16 *masks, bool symm, u32 flags, u8 *prof_id)
-+{
-+	struct ice_adapter *adapter = ice_shared_profs_adapter(hw, blk);
-+	u16 fvw = hw->blk[blk].es.fvw;
-+	struct ice_shared_prof *sp;
-+	bool share;
-+	int err;
-+
-+	if (!adapter)
-+		return ice_alloc_prof_id(hw, blk, prof_id);
-+
-+	share = (flags & ICE_PROF_SHARED) &&
-+		ice_prof_can_share(hw, blk, masks, symm);
-+
-+	scoped_guard(mutex, &adapter->rss_prof_lock) {
-+		sp = share ? ice_find_shared_prof(adapter, es, fvw) : NULL;
-+		if (sp) {
-+			err = ice_join_prof_id(hw, blk, sp->prof_id);
-+			if (!err) {
-+				sp->pfs |= BIT(hw->pf_id);
-+				hw->blk[blk].es.shared[sp->prof_id] = 1;
-+				*prof_id = sp->prof_id;
-+				return 0;
-+			}
-+
-+			ice_debug(hw, ICE_DBG_PKG, "Failed to join profile ID %u, allocating a new one: %d\n",
-+				sp->prof_id, err);
-+			share = false;
-+		}
-+
-+		err = ice_alloc_prof_id(hw, blk, prof_id);
-+		if (err)
-+			return err;
-+
-+		/* Firmware hands out unused profile IDs only, so an entry for
-+		 * the ID is stale: its PFs lost the ID before they could leave
-+		 * the list, e.g. when the device was reset during a suspend
-+		 * and they have not resumed yet.
-+		 */
-+		sp = ice_find_shared_prof_id(adapter, *prof_id);
-+		if (sp) {
-+			list_del(&sp->list);
-+			kfree(sp);
-+		}
-+
-+		if (!share)
-+			return 0;
-+
-+		sp = kzalloc_obj(*sp);
-+		if (!sp)
-+			return 0;
-+
-+		memcpy(sp->es, es, fvw * sizeof(*es));
-+		sp->pfs = BIT(hw->pf_id);
-+		sp->prof_id = *prof_id;
-+		list_add(&sp->list, &adapter->rss_profs);
-+		hw->blk[blk].es.shared[*prof_id] = 1;
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * ice_put_prof_id - release the reference of the PF to a profile ID
-+ * @hw: pointer to the HW struct
-+ * @blk: the block of the profile ID
-+ * @prof_id: the profile ID
-+ *
-+ * Return: 0 on success, negative error code otherwise.
-+ */
-+static int ice_put_prof_id(struct ice_hw *hw, enum ice_block blk, u8 prof_id)
-+{
-+	struct ice_adapter *adapter = ice_shared_profs_adapter(hw, blk);
-+	struct ice_shared_prof *sp;
-+
-+	if (!adapter || !hw->blk[blk].es.shared[prof_id])
-+		return ice_free_prof_id(hw, blk, prof_id);
-+
-+	hw->blk[blk].es.shared[prof_id] = 0;
-+
-+	scoped_guard(mutex, &adapter->rss_prof_lock) {
-+		sp = ice_find_shared_prof_id(adapter, prof_id);
-+		if (sp)
-+			ice_drop_shared_prof(sp, hw->pf_id);
-+	}
-+	return ice_free_prof_id(hw, blk, prof_id);
-+}
-+
-+/**
-+ * ice_put_shared_profs - remove the PF from the users of shared profile IDs
-+ * @hw: pointer to the HW struct
-+ *
-+ * For a PF which forgets its profiles without freeing them one by one: before
-+ * a reset or a devlink reload, which make firmware release the profile IDs of
-+ * the PF, and before ice_adapter_put() on remove, after which the adapter
-+ * holding the list may be gone.
-+ */
-+void ice_put_shared_profs(struct ice_hw *hw)
-+{
-+	struct ice_adapter *adapter = ice_shared_profs_adapter(hw, ICE_BLK_RSS);
-+	struct ice_shared_prof *sp, *tmp;
-+
-+	if (!adapter)
-+		return;
-+
-+	scoped_guard(mutex, &adapter->rss_prof_lock) {
-+		list_for_each_entry_safe(sp, tmp, &adapter->rss_profs, list)
-+			ice_drop_shared_prof(sp, hw->pf_id);
-+	}
-+}
-+
-+/**
-+ * ice_flush_shared_profs - forget all profile IDs shared by the PFs
-+ * @hw: pointer to the HW struct
-+ *
-+ * For a CORER, GLOBR or EMPR, which clear the profile IDs of all PFs.
-+ */
-+void ice_flush_shared_profs(struct ice_hw *hw)
-+{
-+	struct ice_adapter *adapter = ice_shared_profs_adapter(hw, ICE_BLK_RSS);
-+	struct ice_shared_prof *sp, *tmp;
-+
-+	if (!adapter)
-+		return;
-+
-+	scoped_guard(mutex, &adapter->rss_prof_lock) {
-+		list_for_each_entry_safe(sp, tmp, &adapter->rss_profs, list) {
-+			list_del(&sp->list);
-+			kfree(sp);
-+		}
-+	}
-+}
-+
- /**
-  * ice_prof_inc_ref - increment reference count for profile
-  * @hw: pointer to the HW struct
-@@ -1760,7 +2079,7 @@ ice_prof_dec_ref(struct ice_hw *hw, enum ice_block blk, u8 prof_id)
- 		if (!--hw->blk[blk].es.ref_count[prof_id]) {
- 			ice_write_es(hw, blk, prof_id, NULL, false);
- 			ice_free_prof_masks(hw, blk, prof_id);
--			return ice_free_prof_id(hw, blk, prof_id);
-+			return ice_put_prof_id(hw, blk, prof_id);
- 		}
- 	}
- 
-@@ -2122,6 +2441,7 @@ void ice_free_hw_tbls(struct ice_hw *hw)
- 		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].es.t);
- 		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].es.ref_count);
- 		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].es.symm);
-+		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].es.shared);
- 		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].es.written);
- 		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].es.mask_ena);
- 		devm_kfree(ice_hw_to_dev(hw), hw->blk[i].prof_id.id);
-@@ -2155,6 +2475,8 @@ void ice_clear_hw_tbls(struct ice_hw *hw)
- {
- 	u8 i;
- 
-+	ice_put_shared_profs(hw);
-+
- 	for (i = 0; i < ICE_BLK_COUNT; i++) {
- 		struct ice_prof_redir *prof_redir = &hw->blk[i].prof_redir;
- 		struct ice_prof_id *prof_id = &hw->blk[i].prof_id;
-@@ -2187,6 +2509,7 @@ void ice_clear_hw_tbls(struct ice_hw *hw)
- 		memset(es->t, 0, es->count * sizeof(*es->t) * es->fvw);
- 		memset(es->ref_count, 0, es->count * sizeof(*es->ref_count));
- 		memset(es->symm, 0, es->count * sizeof(*es->symm));
-+		memset(es->shared, 0, es->count * sizeof(*es->shared));
- 		memset(es->written, 0, es->count * sizeof(*es->written));
- 		memset(es->mask_ena, 0, es->count * sizeof(*es->mask_ena));
- 
-@@ -2304,6 +2627,11 @@ int ice_init_hw_tbls(struct ice_hw *hw)
- 		if (!es->symm)
- 			goto err;
- 
-+		es->shared = devm_kzalloc_objs(ice_hw_to_dev(hw), *es->shared,
-+					       es->count);
-+		if (!es->shared)
-+			goto err;
-+
- 		es->written = devm_kzalloc_objs(ice_hw_to_dev(hw), *es->written,
- 						es->count);
- 		if (!es->written)
-@@ -3026,7 +3354,7 @@ ice_disable_fd_swap(struct ice_hw *hw, u8 prof_id)
-  * @es: extraction sequence (length of array is determined by the block)
-  * @masks: mask for extraction sequence
-  * @symm: symmetric setting for RSS profiles
-- * @fd_swap: enable/disable FDIR paired src/dst fields swap option
-+ * @flags: ICE_PROF_* flags
-  *
-  * This function registers a profile, which matches a set of PTYPES with a
-  * particular extraction sequence. While the hardware profile is allocated
-@@ -3037,7 +3365,7 @@ int
- ice_add_prof(struct ice_hw *hw, enum ice_block blk, u64 id,
- 	     unsigned long *ptypes, const struct ice_ptype_attributes *attr,
- 	     u16 attr_cnt, struct ice_fv_word *es, u16 *masks, bool symm,
--	     bool fd_swap)
-+	     u32 flags)
- {
- 	DECLARE_BITMAP(ptgs_used, ICE_XLT1_CNT);
- 	struct ice_prof_map *prof;
-@@ -3050,13 +3378,15 @@ ice_add_prof(struct ice_hw *hw, enum ice_block blk, u64 id,
- 	mutex_lock(&hw->blk[blk].es.prof_map_lock);
- 
- 	/* search for existing profile */
--	status = ice_find_prof_id_with_mask(hw, blk, es, masks, symm, &prof_id);
-+	status = ice_find_prof_id_with_mask(hw, blk, es, masks, symm,
-+					    flags & ICE_PROF_RAW, &prof_id);
- 	if (status) {
- 		/* allocate profile ID */
--		status = ice_alloc_prof_id(hw, blk, &prof_id);
-+		status = ice_get_prof_id(hw, blk, es, masks, symm, flags,
-+					 &prof_id);
- 		if (status)
- 			goto err_ice_add_prof;
--		if (blk == ICE_BLK_FD && fd_swap) {
-+		if (blk == ICE_BLK_FD && (flags & ICE_PROF_FD_SWAP)) {
- 			/* For Flow Director block, the extraction sequence may
- 			 * need to be altered in the case where there are paired
- 			 * fields that have no match. This is necessary because
-@@ -3067,7 +3397,7 @@ ice_add_prof(struct ice_hw *hw, enum ice_block blk, u64 id,
- 			status = ice_update_fd_swap(hw, prof_id, es);
- 			if (status) {
- 				ice_write_es(hw, blk, prof_id, NULL, false);
--				ice_free_prof_id(hw, blk, prof_id);
-+				ice_put_prof_id(hw, blk, prof_id);
- 				goto err_ice_add_prof;
- 			}
- 		} else if (blk == ICE_BLK_FD) {
-@@ -3076,7 +3406,7 @@ ice_add_prof(struct ice_hw *hw, enum ice_block blk, u64 id,
- 		status = ice_update_prof_masking(hw, blk, prof_id, masks);
- 		if (status) {
- 			ice_write_es(hw, blk, prof_id, NULL, false);
--			ice_free_prof_id(hw, blk, prof_id);
-+			ice_put_prof_id(hw, blk, prof_id);
- 			goto err_ice_add_prof;
- 		}
- 
-diff --git a/drivers/net/ethernet/intel/ice/ice_flex_pipe.h b/drivers/net/ethernet/intel/ice/ice_flex_pipe.h
-index ee5d9f9c9d53a..29b0dbeb98fb2 100644
---- a/drivers/net/ethernet/intel/ice/ice_flex_pipe.h
-+++ b/drivers/net/ethernet/intel/ice/ice_flex_pipe.h
-@@ -8,6 +8,11 @@
- 
- #define ICE_FDIR_REG_SET_SIZE	4
- 
-+/* ice_add_prof() flags */
-+#define ICE_PROF_FD_SWAP	BIT(0)	/* FD: swap paired src/dst fields */
-+#define ICE_PROF_SHARED		BIT(1)	/* RSS: may share the ID with other PFs */
-+#define ICE_PROF_RAW		BIT(2)	/* parser profile: never use a shared ID */
-+
- int
- ice_acquire_change_lock(struct ice_hw *hw, enum ice_aq_res_access_type access);
- void ice_release_change_lock(struct ice_hw *hw);
-@@ -42,7 +47,7 @@ int
- ice_add_prof(struct ice_hw *hw, enum ice_block blk, u64 id,
- 	     unsigned long *ptypes, const struct ice_ptype_attributes *attr,
- 	     u16 attr_cnt, struct ice_fv_word *es, u16 *masks, bool symm,
--	     bool fd_swap);
-+	     u32 flags);
- struct ice_prof_map *
- ice_search_prof_id(struct ice_hw *hw, enum ice_block blk, u64 id);
- int
-@@ -61,6 +66,8 @@ void ice_free_seg(struct ice_hw *hw);
- void ice_fill_blk_tbls(struct ice_hw *hw);
- void ice_clear_hw_tbls(struct ice_hw *hw);
- void ice_free_hw_tbls(struct ice_hw *hw);
-+void ice_put_shared_profs(struct ice_hw *hw);
-+void ice_flush_shared_profs(struct ice_hw *hw);
- int ice_rem_prof(struct ice_hw *hw, enum ice_block blk, u64 id);
- struct ice_buf_build *
- ice_pkg_buf_alloc_single_section(struct ice_hw *hw, u32 type, u16 size,
-diff --git a/drivers/net/ethernet/intel/ice/ice_flex_type.h b/drivers/net/ethernet/intel/ice/ice_flex_type.h
-index 80c9e7c749c22..5751a9579cf95 100644
---- a/drivers/net/ethernet/intel/ice/ice_flex_type.h
-+++ b/drivers/net/ethernet/intel/ice/ice_flex_type.h
-@@ -148,6 +148,7 @@ struct ice_es {
- 	struct list_head prof_map;
- 	struct ice_fv_word *t;
- 	u8 *symm;	/* symmetric setting per profile (RSS blk)*/
-+	u8 *shared;	/* profile ID is shared with other PFs (RSS blk) */
- 	struct mutex prof_map_lock;	/* protect access to profiles list */
- 	u8 *written;
- 	u8 reverse; /* set to true to reverse FV order */
-diff --git a/drivers/net/ethernet/intel/ice/ice_flow.c b/drivers/net/ethernet/intel/ice/ice_flow.c
-index 646bcdca13260..bbd96b7c80250 100644
---- a/drivers/net/ethernet/intel/ice/ice_flow.c
-+++ b/drivers/net/ethernet/intel/ice/ice_flow.c
-@@ -1505,7 +1505,8 @@ ice_flow_add_prof_sync(struct ice_hw *hw, enum ice_block blk,
- 	/* Add a HW profile for this flow profile */
- 	status = ice_add_prof(hw, blk, prof_id, params->ptypes,
- 			      params->attr, params->attr_cnt, params->es,
--			      params->mask, symm, true);
-+			      params->mask, symm,
-+			      ICE_PROF_FD_SWAP | ICE_PROF_SHARED);
- 	if (status) {
- 		ice_debug(hw, ICE_DBG_FLOW, "Error adding a HW flow profile\n");
- 		goto out;
-@@ -1701,7 +1702,7 @@ ice_flow_set_parser_prof(struct ice_hw *hw, u16 dest_vsi, u16 fdir_vsi,
- 
- 	status = ice_add_prof(hw, blk, id, prof->ptypes,
- 			      params->attr, params->attr_cnt,
--			      params->es, params->mask, false, false);
-+			      params->es, params->mask, false, ICE_PROF_RAW);
- 	if (status)
- 		return status;
- 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 04cc3c27a3c5d..b1edcc7689d34 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -604,6 +604,9 @@ ice_prepare_for_reset(struct ice_pf *pf, enum ice_reset_req reset_type)
- 
- 	/* clear SW filtering DB */
- 	ice_clear_hw_tbls(hw);
-+	/* a CORER, GLOBR or EMPR also clears the profile IDs of the other PFs */
-+	if (reset_type != ICE_RESET_PFR)
-+		ice_flush_shared_profs(hw);
- 	/* disable the VSIs and their queues that are not already DOWN */
- 	set_bit(ICE_VSI_REBUILD_PENDING, ice_get_main_vsi(pf)->state);
- 	ice_pf_dis_all_vsi(pf, false);
-@@ -5317,6 +5320,7 @@ ice_probe(struct pci_dev *pdev, const struct pci_device_id __always_unused *ent)
- unroll_dev_init:
- 	need_dev_deinit = true;
- unroll_adapter:
-+	ice_put_shared_profs(hw);
- 	ice_adapter_put(adapter);
- unroll_hw_init:
- 	ice_deinit_hw(hw);
-@@ -5430,6 +5434,7 @@ static void ice_remove(struct pci_dev *pdev)
- 	ice_setup_mc_magic_wake(pf);
- 	ice_set_wake(pf);
- 
-+	ice_put_shared_profs(&pf->hw);
- 	ice_adapter_put(pf->adapter);
- 	ice_deinit_hw(&pf->hw);
- 
--- 
-2.56.0
-
+Thanks,
+Dragos
