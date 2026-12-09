@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786605;
-	b=JDqjLQOhXGIGOcUmlrUaDfFrAuT4FjJUiI5P7VKW5XLXGjqDRdqmC8DMQkCnr5jKOpBS
-	 BMKorqz5YLigxfeYTVxn92gTDo44bal/IO1usUPr0CLvJJmLbOo9RCtsQoOcNnzKzYIap
-	 bU7TiVHnwurvZexGdBc8Kb2JURMdk/aL+JuVGQa1alKI6ueEPKqNGT3Lpgq/zli2VnYpk
-	 25uTLr7IS2Oak7nzc87zy8pJk1kbz6kjguoZsqKfLtfp/9Gz/J2Vjpm5r0SHGKw1y1Lf5
-	 m3jGsMf/s8pEgqaSFb7k88yRi3pNSXgHQYcamGQ1NaMz52w4QBWs5V+Iy0xTSLUkHyw==
+	t=1796786606;
+	b=h5OGn3XSxxf4RL0t6ntsSFtIKtPkpOf9axRoYqCdU9w7LwJoziLgChI5Qfluk6ECsC1C
+	 aPyoFD9hbhFMwu8J24FGBjmpPJa2DMLY8pKvk5qrvi2COJixhpiid9X1kfR/+9oRnQvEM
+	 ON2+wUpwgFY1IRkKm6hZZqk9ln4xWRbcN/ncyJAka868JOuZYuyTiOHvk5wWjOrNqG2PC
+	 ESOPw1eUGMFRcTXn1WIN05E9fWcGhWFrnReHjSuFPVhpPXzW53KxjrAkY6aGnnOHFZiHG
+	 t6UNqLrifdt4Yr/nCvPwjgOw+lZ7nBPlb5h6tEqq6Scm6yhEbFGQGBbz+xAjglDQIyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786606;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=fnzowfzMd8n3+tQWfPGX72lijYhb7aqFRU8YEZAU3lY=;
-	b=M6GNHM5+rXDmDRSZbn+XxYuRCJacUsBqbYmDIEXOLH9qlOSCrwEjH6fy5lZasZ62c7pe
-	 d/IAXbwpzELicnLNeLxxH+aVcRDA88Y/R/TMAioz+OM1Y20w8c1/tldo9DSjY+E7ERNrU
-	 688ucUMq3tqifz6Fpx7XP0n7mLCgz7bxOBPSA2IokK1B8ItoTm3P576LGkfjQSmm2/TAe
-	 UoXFdj9CFTmMwkOYsaCGGdja2bZau2dOqxvGW+bVznswWz+filXHZwMPMEexZAqDM1ugN
-	 fjeuCkt28raaw3pCaxg47qpEmYYwJ0FQoA6E+KhHCHE88v3tvDKh5adtYI6S457B/aw==
+	bh=4eroj5T/UV6DYa8Mw2VZUJbyCIbJIVXh4N3c6NSFgJI=;
+	b=tAmPpoUxD870hhdcGItaoBSdmpIIeR0lW7I4/A8nTYQS2AG832fqkD4gjBZYslTqlRWJ
+	 aqr+0dAbACw1Egd5thI/pnJAmV5VgiQin1JgZx9Ph8ESlZBSx3gaUv2odTucrpNa4cvmG
+	 LBWFp+Mxj6b6Db85TTTYcAnI8wHYidEKS6HM3CgISOp6Cma4Ob+M7LZ1R+M5kux/Mam0O
+	 fyxdl/Ik97F4UqUEaozolhi0m9qk8iZoEp0JlaTX7o5QVKC//I+jKtC6finIfGgUZto7E
+	 6gmZbWnvoAoyNbg1qT3DyN+a5cU4WkM0XOCBBThMOk3a02AQjE60V6c0zXzxGHqT07g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JQdhSEzG;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=g4XqwseY;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFAB606A334
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FFAB606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0878606A330
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0878606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JQdhSEzG
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=g4XqwseY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796786603;
-	bh=aE+bADLuc22qf/MdaKroJ73gaHuOrP+K4Sh8C010osE=;
+	s=mail; t=1796786604;
+	bh=2RjkR6zkTWhJv1GaSjA0Bi+1BAdczIr7Y9Lh9rTv42s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=JQdhSEzGW/AgIc6y+EQFg3CMttWXRNvoZAAho9H3zjmY2yjOCp3jjKIFfAHK8Re/4
-	 QcTk8ncD/gTi3XeL+zFw/v7AA697Lc/7QFT54IwzmQPuiLg4v6N6bxnzdm10WIhUHi
-	 y97G6sLBgGZHDvkc2v9n+l8X/QoYLg3b2ACTm0rgMDMOnkthMTLwoKUpT05XXGZUBP
-	 9YwY9sIoV5i/wCV+S6+/7sHOb1coweOjZ29tJAn7LPfQp/XPUewEbFKKCWX6wiEXaT
-	 maern81o/cqPM0oMSyCz/HPxFPcDOJZSB+qpWwtlxj2UkLp75RoZchQYzDxfUJNZeX
-	 HL92BVR63/77g==
+	b=g4XqwseYH0FpgR6CB0sb6dbEdeoG58i0dr/7YtXhgwWyl3vTsgh8ed3BCxLKmA3Xe
+	 /A3nBnUTppMGgNvEcLSf/H/Q4DOK/94bKdK/LKXgNCTyF5rg9621i4pCZlJz5Y6CuH
+	 EOoAnH+iGFJ3iH6lVoJfThXoh/Gh9LbhM1ubkfXMKSi/Lqq2sNIUghB50nMmSfpU1R
+	 zl2/8HEt7RVNHEd53Nq5Pgs+Nm4pSH7kYe4+fFRZ8WsBuYtOdXMlmyEhlJKx5jxw2A
+	 MOyCU6Kf9quY+aU5q1QUgSDc7hzOBCplKABj0fiubRaelhKzPlw1mB423E02kAsIEf
+	 j1+OW0mhF9jpg==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7090E17E3B0B;
-	Wed, 09 Dec 2026 04:23:23 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 39DB817E3B0C;
+	Wed, 09 Dec 2026 04:23:24 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 05:22:52 +0200
-Subject: [PATCH net v2 06/11] net: phy: as21xxx: Report the twisted-pair
- port
+Date: Wed, 09 Dec 2026 05:22:53 +0200
+Subject: [PATCH net v2 07/11] net: phy: as21xxx: Add LED patterns not
+ relying on 10M link
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-fixes-v2-6-a867366a7806@collabora.com>
+Message-Id: <20261209-as21xxx-fixes-v2-7-a867366a7806@collabora.com>
 References: <20261209-as21xxx-fixes-v2-0-a867366a7806@collabora.com>
 In-Reply-To: <20261209-as21xxx-fixes-v2-0-a867366a7806@collabora.com>
 To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
@@ -76,117 +76,77 @@ To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
 Cc: kernel@collabora.com, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The supported link modes are read by genphy_c45_pma_read_abilities(),
-which doesn't set any port type, so ethtool shows an empty list of
-supported ports.
+The LED patterns for being on with a link of any speed while blinking on
+activity, or on reception only, list every link speed rule from 10M to
+10G, while those for being on with a 10M, 100M or 1G link, optionally
+blinking on activity, list the 10M, 100M and 1G rules.  The netdev
+trigger only exposes the rules of the speeds the device supports,
+though, so once 10M is dropped from the supported link modes, those
+patterns can never be selected from userspace, and the trigger falls
+back to blinking the LED in software instead.
 
-Add a .get_features callback that sets the TP port before reading the
-abilities from the Clause 45 registers.
+Add the equivalent patterns based on the link rule for the former, and
+without the 10M rule for the latter.  Place them before their
+counterparts, so that they get reported when reading the hardware
+control state back.
+
+This is a prerequisite for removing the 10baseT link modes, which are
+never advertised by the firmware.
 
 Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/net/phy/as21xxx.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/net/phy/as21xxx.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-index 7a42d361dd9d..9edd0e932565 100644
+index 9edd0e932565..735957ec9e06 100644
 --- a/drivers/net/phy/as21xxx.c
 +++ b/drivers/net/phy/as21xxx.c
-@@ -634,6 +634,13 @@ static int as21xxx_probe(struct phy_device *phydev)
- 	return aeon_dpc_ra_enable(phydev);
- }
- 
-+static int as21xxx_get_features(struct phy_device *phydev)
-+{
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
-+
-+	return genphy_c45_pma_read_abilities(phydev);
-+}
-+
- static int as21xxx_read_link(struct phy_device *phydev, int *bmcr)
- {
- 	int status;
-@@ -971,6 +978,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -983,6 +991,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -995,6 +1004,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1007,6 +1017,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1019,6 +1030,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1031,6 +1043,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1043,6 +1056,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1055,6 +1069,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1067,6 +1082,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
-@@ -1079,6 +1095,7 @@ static struct phy_driver as21xxx_drivers[] = {
- 		.probe		= as21xxx_probe,
- 		.match_phy_device = as21xxx_match_phy_device,
- 		.read_status	= as21xxx_read_status,
-+		.get_features	= as21xxx_get_features,
- 		.led_brightness_set = as21xxx_led_brightness_set,
- 		.led_hw_is_supported = as21xxx_led_hw_is_supported,
- 		.led_hw_control_set = as21xxx_led_hw_control_set,
+@@ -217,6 +217,11 @@ static struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
+ 		.pattern = BIT(TRIGGER_NETDEV_LINK),
+ 		.val = VEND1_LED_REG_A_EVENT_ON_LINK
+ 	},
++	{
++		.pattern = BIT(TRIGGER_NETDEV_LINK_100) |
++			   BIT(TRIGGER_NETDEV_LINK_1000),
++		.val = VEND1_LED_REG_A_EVENT_ON_FE_GE
++	},
+ 	{
+ 		.pattern = BIT(TRIGGER_NETDEV_LINK_10) |
+ 			   BIT(TRIGGER_NETDEV_LINK_100) |
+@@ -246,6 +251,17 @@ static struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
+ 			   BIT(TRIGGER_NETDEV_RX),
+ 		.val = VEND1_LED_REG_A_EVENT_BLINK_ACT
+ 	},
++	{
++		.pattern = BIT(TRIGGER_NETDEV_LINK) |
++			   BIT(TRIGGER_NETDEV_TX) |
++			   BIT(TRIGGER_NETDEV_RX),
++		.val = VEND1_LED_REG_A_EVENT_ON_LINK_BLINK_ACT
++	},
++	{
++		.pattern = BIT(TRIGGER_NETDEV_LINK) |
++			   BIT(TRIGGER_NETDEV_RX),
++		.val = VEND1_LED_REG_A_EVENT_ON_LINK_BLINK_RX
++	},
+ 	{
+ 		.pattern = BIT(TRIGGER_NETDEV_LINK_10) |
+ 			   BIT(TRIGGER_NETDEV_LINK_100) |
+@@ -276,6 +292,13 @@ static struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
+ 			   BIT(TRIGGER_NETDEV_RX),
+ 		.val = VEND1_LED_REG_A_EVENT_ON_LINK_BLINK_RX
+ 	},
++	{
++		.pattern = BIT(TRIGGER_NETDEV_LINK_100) |
++			   BIT(TRIGGER_NETDEV_LINK_1000) |
++			   BIT(TRIGGER_NETDEV_TX) |
++			   BIT(TRIGGER_NETDEV_RX),
++		.val = VEND1_LED_REG_A_EVENT_ON_FE_GE_BLINK_ACT
++	},
+ 	{
+ 		.pattern = BIT(TRIGGER_NETDEV_LINK_10) |
+ 			   BIT(TRIGGER_NETDEV_LINK_100) |
 
 -- 
 2.56.0
