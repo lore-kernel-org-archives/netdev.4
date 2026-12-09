@@ -1,79 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799104;
-	b=CE5DQQ3VrsbTmxPZ5YMyFI0fbgNCv09Or/5Q0Dm7DavQMJkYSXthFNyB4L4HseiK0YTI
-	 Pl49fryAo60ahBsSBWBN9+ZNgIHwcG9EbeNT+qA4CQqe3U3RdYkH+8EXbXQLA6YOa6k7R
-	 7fJJGqsGThqipT3TGLm/FQvoBBQlcWrgvTvfHEwen4ocyprMYytFjsKMlNstRaBS6fzqd
-	 r/1Ec47J7chii2cDgDEhQ99bh7D6wAr3xtOsTIAkrfXx8o72kcD5bIlBpjP5zwhZ203Vb
-	 JuSd09y2xijjXaDdszQdxsQYxf+FjkHp92RPeyzPZuOqbjVOd4ShxO9MiCBvWVGW/Yw==
+	t=1796799324;
+	b=B6WeBA3yjI3NMCc5Tgs408LWn0J6EzLNIdK3nzzlUJPU7Rs5ytOK3TH77GxoaAnVNmEf
+	 X5DC6vimL+m47g+7oM+B1U+Up9XuAxoNII9mpdWOrMYU6zlRXfrQI65Ga7a8si9vwDb59
+	 gNv8Qhag7YHx/ipjbkMIJbJEihcTcr4xOKy6d3LBM+QH1D01iZFL0z3GDWYA1tH6q7dZz
+	 wCEPQJ+aiFSkejKSJhpbvpHfkxkPpekE2uxSgQfpGqOurl5+HXrDdQYzESwD2PE9veQE4
+	 TVJXSqqre13osXSPruw9lKz5BFA0pRd7Mv3rtrjqD7+SHwzR2CzyXWymyHEvnV/kV/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799104;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GZk0+N73vaE8AHqkItbJczuNa9eHlYwBDL9HLMruTIM=;
-	b=IUmELboCxsMb2T/qyBAIztyQgFZchM1DDLpIGaiqdkMGlwDV3zbNmgp3eN/DLAi0c4RO
-	 NZQGOxxXDuou0/kpCG4zHmJBXSSbsHc6UASg/T487s7k9PRXnimtJRAbtYpftE4JJBtg1
-	 PLFwRdJdIyS+KTnzwqIbfMa/6mf0G4tx00c1n1egoH+8ZyEcVokxlfJIeiUcOvvHaoIkn
-	 gRhDrdUHx9Ho6s8Jb34DFaorCIoTv2q5QbyNUIxTg5akheLfYj6lZsxDu6vcKU4jyqH6Q
-	 VKWkpoOzE+nKlS3K9Xd3xgzQhpeVLU0lPSMgAVH8dNu7o4cxh8CY1b96sJ9Z+ynKl1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799324;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=TYGj+X24SHu7UgeRcjQ/pPJ7dzPch7Yo+q36acrLcQ0=;
+	b=LFr18r7S6w50yGu8IuILWGjzss+VTXdYHu1u1OfHEO3MtYqk4LJYVhe3wQt+cgYV9S8v
+	 lBChtrxUHwisuQSpgw6UN9E27to+b7ysk280T5CA2r7prZV690EFy9UlT1wimMiZ7JjAM
+	 kTyDws0wRgLMF+rGq/oIGLCqAGxoW8TwAf/HC0V2fs+PaasQFN3a8MwoMx0V2coNUpmhv
+	 DD1O0nujdK0lJ4A3bapNyPB0AsYWb+Schkmdc7UhRASI82nBLf7DdQ0GPFyr2w9QxO212
+	 eLDm8sOSfgViyfraVmJarJc9FT4sxqEPV9j16VlakJydEbS+1KI24RwhXNDmEdfgnFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glaGuaJx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iPeL3d/F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309BA606A336;
-	Wed,  9 Dec 2026 06:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0BB606A31D;
+	Wed,  9 Dec 2026 06:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glaGuaJx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AF41F0092B;
-	Wed,  9 Dec 2026 06:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799104;
-	bh=GZk0+N73vaE8AHqkItbJczuNa9eHlYwBDL9HLMruTIM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=glaGuaJxXR+4+CEPmUieGyXrh6PWgNc7thFQDGdptE0Ix0jpUU2kk7tnDxi1LoZYm
-	 i0uFmSNu1qRUHTh8pSSGcVZuC7WY/Mg+jhc987mtf3yTha4oGjbYPP5E1XYXDpMBgl
-	 Cf/iTJjRp1KnGB7mhFxUBnM0LsfDhNS/bJpBZQHJ31yYAhZ+vZreABfJ9KNvCebpEn
-	 pBbkxH6g1YNm4OpXy7QKje/fGXke1j3+RuUr25FUogqFtD3lNZdzYCazk4ZsO7NaYj
-	 tOEIaIQr8HhWVYW3RCpR82bam1inDtC2HxlRrVYWdhCrflikiuZP7Ub1qd2pOyOwGS
-	 4vcYyLvrj3bfA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, Magnus Karlsson
- <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Alexander Lobakin
- <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
- <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Andrii
- Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar
- Kartikeya Dwivedi <memxor@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
- <ihor.solodrai@linux.dev>, intel-wired-lan@lists.osuosl.org, =?utf-8?Q?Cl?=
- =?utf-8?Q?=C3=A9ment?=
- Lecigne <clecigne@google.com>, Michal Swiatkowski
- <michal.swiatkowski@linux.intel.com>, Sriram Yagnaraman
- <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>,
- Michal Kubiak <michal.kubiak@intel.com>
-Subject: Re: [PATCH net v5 4/4] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-In-Reply-To: <da1c003e-2db6-40ae-98d3-7524ed48e5a8@nvidia.com>
-References: <20261207103558.3530745-1-bjorn@kernel.org>
- <20261207103558.3530745-5-bjorn@kernel.org>
- <c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com>
- <877bhjx2hx.fsf@all.your.base.are.belong.to.us>
- <da1c003e-2db6-40ae-98d3-7524ed48e5a8@nvidia.com>
-Date: Wed, 09 Dec 2026 07:51:41 +0100
-Message-ID: <87h5gnx7ya.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iPeL3d/F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF3E1F0092B;
+	Wed,  9 Dec 2026 06:55:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796799323;
+	bh=TYGj+X24SHu7UgeRcjQ/pPJ7dzPch7Yo+q36acrLcQ0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iPeL3d/FE5Ipmdu2+oq1ev4GDsYMzRe7X/sBQyq2r0UBLvQVv5IG/tFXX52UmZ6+N
+	 PdSS0Dow6tUOAg9GduldVKR/NEo5GAe1iG9D7Ts6G3Q2To2mWz6wrcIBf0KXyTNTFD
+	 xLEajPNeNxb+qb04cRPct60FKiXf1J30G8hnHUik=
+Date: Wed, 9 Dec 2026 15:55:21 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Simon Horman <horms@kernel.org>, Ivy Lopez <skunkolee@gmail.com>,
+	ionut@badula.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: Missing from stable Re: [PATCH net-next v3] net: starfire: fix
+ ioaddr sign-extension causing ioremap() failure
+Message-ID: <2026120913-washstand-frequent-7913@gregkh>
+References: <20260908124119.GW40544@horms.kernel.org>
+ <20260909002829.224639-1-skunkolee@gmail.com>
+ <20260910094328.GR40544@horms.kernel.org>
+ <62aa534e-718f-49fc-a9ec-ebe7dd22cd5f@gmail.com>
+ <bbf1a2b9-5fc7-475b-9d70-efb969bd37a1@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,91 +62,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bbf1a2b9-5fc7-475b-9d70-efb969bd37a1@gmail.com>
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+On Tue, Dec 08, 2026 at 08:38:25PM -0800, Ethan Nelson-Moore wrote:
+> On 12/8/26 20:36, Ethan Nelson-Moore wrote:
+> > On 9/10/26 02:43, Simon Horman wrote:
+> > > On Tue, Sep 08, 2026 at 06:28:29PM -0600, Ivy Lopez wrote:
+> > > > ioaddr is declared as a signed long, but is assigned the result of
+> > > > pci_resource_start(), which returns an unsigned resource_size_t.
+> > > > On configurations where the BAR address has its high bit set, the
+> > > > value sign-extends when passed to ioremap(), producing a bogus
+> > > > 64-bit address and causing device probe to fail:
+> > > > 
+> > > >    ioremap: invalid physical address fffffffffe480000
+> > > >    starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
+> > > > 
+> > > > Change ioaddr to resource_size_t, matching both the return type of
+> > > > pci_resource_start() and the type ioremap() expects for its physical
+> > > > address argument, rather than unsigned long, which is not guaranteed
+> > > > to be wide enough on all configurations. Switch the associated error
+> > > > print to %pa accordingly.
+> > > 
+> > > Sorry for not noticing this earlier, but probably this should
+> > > have a Fixes tag. No need to repost just for this but I think
+> > > it should be:
+> > > 
+> > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> > 
+> > Hi, Simon (and Ivy),
+> > 
+> > This patch didn't make it into stable because the version committed
+> > didn't have a Fixes tag.
+> > 
+> > It fixes the driver failing to work at all, and was tested on real
+> > hardware, so it should absolutely go to stable.
+> > 
+> > It's commit f5f0fcfcb30c ("net: starfire: fix ioaddr sign-extension
+> > causing ioremap() failure") in mainline.
+> > 
+> > Is there a process for forwarding someone else's commit to stable
+> > without destroying the attribution?
+> > 
+> > Ethan
+> 
+> 
+> Oops, misspelled stable's email address. Fixed now.
 
-> On 08.12.26 15:37, Bj=C3=B6rn T=C3=B6pel wrote:
->> Dragos Tatulea <dtatulea@nvidia.com> writes:
->>=20
->>> On 07.12.26 11:35, Bj=C3=B6rn T=C3=B6pel wrote:
->>>> diff --git a/include/net/xdp.h b/include/net/xdp.h
->>>> index 07231adfb5f8..052402766988 100644
->>>> --- a/include/net/xdp.h
->>>> +++ b/include/net/xdp.h
->>>> @@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned =
-char *hard_start,
->>>>=20=20
->>>>  /* Reserve memory area at end-of data area.
->>>>   *
->>>> - * This macro reserves tailroom in the XDP buffer by limiting the
->>>> - * XDP/BPF data access to data_hard_end.  Notice same area (and size)
->>>> - * is used for XDP_PASS, when constructing the SKB via build_skb().
->>>> + * This reserves tailroom in the XDP buffer by limiting the XDP/BPF d=
-ata
->>>> + * access to data_hard_end.  Notice same area (and size) is used for
->>>> + * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
->>>> + * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve no=
-ne.
->>>>   */
->>>> -#define xdp_data_hard_end(xdp)				\
->>>> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
->>>> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
->>>> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff =
-*xdp)
->>>> +{
->>>> +	u32 tailroom =3D SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
->>>> +
->>>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
->>>> +		tailroom =3D 0;
->>>> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
->>>> +}
->>>>=20=20
->>>>  static inline struct skb_shared_info *
->>>>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
->>>>  {
->>>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
->>>> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
->>> Future improvement suggestion for CONFIG_DEBUG_NET: track the xdp_buf
->>> owner in __xdp_buff_add_frag() and check it here against xdp. To catch
->>> places that assume that sinfo is not shared. Does it make sense?
->>=20
->> It does, and sounds useful -- the pool builds one packet at a time, so a
->> check like that would catch a user that keeps the shared info of an
->> older buffer, right? I'll look at it for net-next.
->>=20
-> Thanks!
->
->> [...]
->>=20
->>>> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
->>>> index 5ec092f7cb6f..28bdc63551bf 100644
->>>> --- a/net/xdp/xsk_buff_pool.c
->>>> +++ b/net/xdp/xsk_buff_pool.c
->>>> @@ -229,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
->>>>  		segs =3D 1;
->>>>  	}
->>>>=20=20
->>>> -	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
->>>> -	 * set yet at this point; we are before getting down to driver
->>>> -	 */
->>>> -	frame_size =3D __xsk_pool_get_rx_frame_size(pool) -
->>>> -		     xsk_pool_get_tailroom(mbuf);
->>>> -	frame_size =3D ALIGN_DOWN(frame_size, 128);
->>>> +	frame_size =3D xsk_pool_get_rx_frame_size(pool);
->>>>=20=20
->>> I like the cleanup. But is this appropriate for a fix?
->>=20
->> Hmm! I can respin with only the move of the shared info, and keep the
->> tailroom of multi-buffer pools and the headroom limit as they are.
->> Giving the device the whole chunk, and this cleanup, would then go to
->> net-next once the fix is in.
->>=20
->> Would you prefer that, or is it fine as is?
-> I think it is better to keep the fix small.
+<formletter>
 
-I'll spin a v6!
+This is not the correct way to submit patches for inclusion in the
+stable kernel tree.  Please read:
+    https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+for how to do this properly.
 
-pw-bot: cr
-
+</formletter>
