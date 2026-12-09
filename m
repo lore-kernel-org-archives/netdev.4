@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839688;
-	b=vhf5G8t1d2895vt4uNLciFPlX5WZ/swkJrGfT04twv9vA9qnz/0M13C7iRtkOkX5AhlH
-	 2PFAsnWPfNyumtaaBZJtPn13gwD+rO2oTpeG4qMQmAUxXLA0X5NctSwcKVt2Q6TGVlVLh
-	 cJG7CeraI27ZbRrNuqNHv6VB8PlRj362/Qtqbz/LufdiKchnrrVCIHtESxt/AALFHx5jx
-	 rJWS7u8mbf5Bj0ggM6lxPMlkMMZy/V3RRIxR+TTMjbbloZ+v4VD1jRv1hMw0Oh8/u2Cz/
-	 7OaWbGJ3fx8uVaS5mYjUNbNx/bhQTXaHJ1FEbcLNW4bMy6sax9i7rvS1FSdEpm2N49A==
+	t=1796839689;
+	b=oXVIbPb4YqK3e9ht9hKxCvpc5nTwB7xXxQXnc+HvyZAhLcvwIpJVDCzeMfR7SrX7pAjc
+	 hxGUBs7fSQg7Z7RJuJQQtko2pgDcfvntLaIlmvsaCS7RsLEuZYWBVUf10WGQNzuw4OxAF
+	 1sSr54TsM25gEQpVJ+Ittx/fUolbl3XEBdR409sAO0v3zNBSWSPSohrKSbh5eUMj4wUB8
+	 FWIzULaYZuUfIAUSp741RQkKTaS0mcsAQm/SbNMfuUpQzApGWsJDB2h17wT6VEvjPrmrk
+	 uG2Jfnu+BloZVCY9ku6NQ4t18+G9upMyBsEZB+brcV4GZrAymRPwuLdj/XL1kpYkWSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839689;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=n52nIqekMVQ2uYsj/pI65/6uXkpgTzuj8C8AA1zBxgI=;
-	b=1jO3UYW6yHQDwRhUrAo+DHVqrk5S+o0ZQxBV0nyn91xbSMFrCp3zbiQhNbWpFlXtBoWi
-	 F7uhIs73VK6/CFRTILDfnnNSuMsK2hLr854IbM7yNz824s5x8MRJLI6ksLs/AhsSG0UOc
-	 3vRaIoIl+G+B/mnlcNivrSgXnY85ASjQAj2VcVJHvtSAA26aOXmJvumXKS+rrjQxzmyMf
-	 mGZa9GKugsc+NQkgoxQveQTqlh6Ri8dMPug0M2XiYgb4fKIHfLazdjiAhEcxz/M2VOHnZ
-	 AMKymOc2MXty4SMQzwQY1ddlHKdr8LjKC+qWzTfGMVeX23xyzsGbgyVcUlZlPH0BAIQ==
+	bh=Wk+ggmPVFHyGLgxVb9m0LT8LLi/aEmV9mjVirMdV+Nc=;
+	b=Te2ASUrahKYfYezcIs2ar7qcV2cKutLiv+tW81Zi5xtTQEnVzLbv+allH6lg4miJQT5r
+	 0n0gxY8ot93Z4q5HbLf/QayhToQUufMSGHPcAWIv17LJKgo2meVw6ifO1zrGrhnn36+Y2
+	 dnB00Q/KMfbtIVizDnk2/IRBJsXiTlhvpybzwZv7vO4P4v7pJOEQOaBp2CfxvWiYdhepS
+	 V0wirTyU2G9yqBF303sIweFJBuHiC1s2KTLq8K6qNBLr38JR4m91eD+7zf1jW/oHrOqaO
+	 Ns1d3EU3Q/a5LjKxoaPp14eeby1ckTBNdCkTiYRKumRZPnkgzXvzYrNLuD4BH5ks35g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2AddI8i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnzjt77H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01996606A31A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00B4606A334;
+	Wed,  9 Dec 2026 18:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2AddI8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63991F0092B;
-	Wed,  9 Dec 2026 18:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnzjt77H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B923E1F0092B;
+	Wed,  9 Dec 2026 18:08:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839687;
-	bh=n52nIqekMVQ2uYsj/pI65/6uXkpgTzuj8C8AA1zBxgI=;
+	s=k20260515; t=1796839689;
+	bh=Wk+ggmPVFHyGLgxVb9m0LT8LLi/aEmV9mjVirMdV+Nc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J2AddI8iT8b9X2VN9Cg6DecPneHU4huPJDm6L0rv2Vj3HOeCRIcX2K9D44v5VI8n0
-	 SjThrFm+oWnz7b3VjhHzfduNsbSrL3dqJqQliJLt/+mengOVsoqbd3rvxMuv6t9azZ
-	 DsVGclYLIrra5ctsfbCt5hfcYLUT19352aYiWWjqgr8A/cAcXs+4b46xxpypBaAXl/
-	 3VjtsHHMj7yJ1rv5Qyf3uS5sEiYI9Z9rdAzKTcWjvzgZmGE7+oIjyXxWEa1SXn6kM1
-	 QI+zO8AqbW4SOm9S/DYnf9Ceai5rkhUlP8GNZax7lEEsc2mJcgVhEV7OJtGnMZMDra
-	 y7qH+CqK73n5w==
-Subject:
- Re: [PATCH net] net: stmmac: do not toggle RX VLAN offload while running
+	b=lnzjt77H2igo/IIZMY1FhTQpiHDjzuYahIZUGad39zBkbMP04RteDPDNWuQbzl36E
+	 E5u9Tgn8XvvcX/oen4Mc4bs5fB8cpfSGOLICRHKMb/75UqdbonNHxBsv50kpHHQex7
+	 WJxdBV+pKck4SiZdeILYaHODejMaHB6cuBWnrpRDHDqwOaZ9ZBtpvx5kDuIIg9xbrx
+	 ujolOGdTLejNTXffGjvYU0TqcdfA/E0oMGDSvz3fB6STwD+NXIy9T+jCVkol9t/5L2
+	 tOuDZ+Ki+h4NjWGw3HlVwebvJivZ1TiRbO7aVWXuPeGVP0jPFrYJxXt8BJ8iMFK8xw
+	 Ke6jxLgvt3ltw==
+Subject: Re: [PATCH net-next v5 1/2] net: usb: ax88179: Make receiving FCS on
+ AX88179A configurable
 From: netdev-bot+sashiko@kernel.org
-To: lorenzo.bianconi@oss.qualcomm.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- jun.ann.lai@intel.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Wed, 09 Dec 2026 18:08:06 +0000
-Message-ID: <179683968639.3148.11552306178522582819@kernel.org>
-In-Reply-To: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
-References: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
+To: mail@birger-koblitz.de
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+Date: Wed, 09 Dec 2026 18:08:08 +0000
+Message-ID: <179683968830.3148.2390797177112302831@kernel.org>
+In-Reply-To: <20261206-fcs-v5-1-b84878a684f2@birger-koblitz.de>
+References: <20261206-fcs-v5-1-b84878a684f2@birger-koblitz.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,189 +75,113 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message and the new code comment describe a
-  running-time RX VLAN request differently, and both descriptions are…
-- [Medium] The commit message says that after this patch
-  "ndo_set_features() never changes the mode under a live RX path".
-- [Medium] After this patch the RX VLAN offload mode can only be changed
-  while the interface is down, and the commit message tells userspace to…
+- [Medium] ax88179_set_multicast() in drivers/net/usb/ax88179_lib.c now
+  decides whether to read-modify-write data->rxctl from the chip…
+- [Low] The switch to read-modify-write in ax88179_set_multicast()
+  (drivers/net/usb/ax88179_lib.c) for chip_version >=…
 
 --
 
-net: stmmac: do not toggle RX VLAN offload while running
+net: usb: ax88179: Make receiving FCS on AX88179A configurable
 
-This patch changes stmmac_fix_features() so that, while the interface is
-running, the NETIF_F_HW_VLAN_CTAG_RX and NETIF_F_HW_VLAN_STAG_RX bits are
-masked back to their current dev->features value. The goal is to keep
-ndo_set_features() from changing the RX VLAN offload mode while RX NAPI
-is live. Changing the mode then requires the interface to be down.
+This patch lets the NETIF_F_RXFCS and NETIF_F_RXALL features control
+whether the FCS is kept on received frames on AX88179A-family chips.
+AX_RX_CTL_DROPCRCERR stays set on AX88279. On AX88179A and later,
+ax88179_set_multicast() now does a read-modify-write of data->rxctl.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index d32d3e7b1b8c6..b978e64399d45 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+> index 821ee9cd8ded1..b57d5be56ecec 100644
+> --- a/drivers/net/usb/ax88179_lib.c
+> +++ b/drivers/net/usb/ax88179_lib.c
+> @@ -352,14 +352,23 @@ void ax88179_set_multicast(struct net_device *net)
+>  	struct usbnet *dev = netdev_priv(net);
+>  	u8 *m_filter = ((u8 *)dev->data);
+>  	struct ax88179_data *data;
+> -	u16 rxctl = 0;
+> +	u16 rxctl;
+>  
+>  	data = dev->driver_priv;
+>  
+> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+> +	if (data->chip_version >= AX_VERSION_AX88179A) {
+> +		rxctl = READ_ONCE(data->rxctl);
+
+[Severity: Medium]
+Can this branch clear AX_RX_CTL_START on a device that was bound through
+the legacy ax88179_178a.c path?
+
+The condition depends on the chip revision read from hardware, but only
+ax88179a_reset() stores a starting value in data->rxctl. The legacy
+ax88179_bind() takes chip_version directly from AX_CHIP_STATUS and does
+not check it:
+
+    ax179_data->chip_version = (ax179_data->chip_version & 0xf0) >> 4;
+
+The legacy ax88179_reset() writes AX_RX_CTL from a temporary, so
+ax179_data->rxctl stays 0 from the allocation:
+
+    *tmp16 = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_IPE | AX_RX_CTL_START |
+             AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+    ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, tmp16);
+
+An AX88179A, AX88772D or AX88279 chip could bind through a legacy
+driver_info. That covers any 0b95:1790 device whose bcdDevice is not
+exactly 0x0200, 0x0300 or 0x0400, and the third-party VID/PID entries.
+
+In that case, ax88179_set_multicast() reads rxctl == 0 when the
+interface comes up. It then sets only IPE and PRO/AMALL/AM. START, AB
+and DROPCRCERR are lost, and the result is stored and written out:
+
+    WRITE_ONCE(data->rxctl, rxctl);
+    ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL,
+                            2, 2, &data->rxctl);
+
+ax88179_link_reset() then writes the same value back on every link-up:
+
+    ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2,
+                      &ax179_data->rxctl);
+
+Would reception stay disabled on such a device? Before this patch, the
+legacy path always built START | AB | DROPCRCERR from scratch, whatever
+the chip revision.
+
+I could not confirm that a shipping product actually puts an
+AX88179A-family chip behind one of the legacy IDs. The follow-up patch
+"net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A"
+keeps the same chip_version check.
+
+Could the read-modify-write depend on the driver path instead, for
+example on whether ax88179a_reset() has set data->rxctl, rather than on
+the hardware revision alone?
+
+> +		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
+> +			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
+
+[Severity: Low]
+This mask does not include AX_RX_CTL_AP. ax88179a_reset() sets
+START | AP | AMALL | AB.
+
+Before this patch, the first ndo_set_rx_mode call rebuilt rxctl from
+START | AB | DROPCRCERR, so AP was cleared during normal operation. With
+the read-modify-write, AP now stays set on AX88179A, AX88772D and
+AX88279 across all rx_mode updates.
+
+Is this change in RX address filtering intended? The commit message only
+says:
+
+  "Use read-modify-write for the changes to rxctrl on AX88179A/AX88279."
+
+Since the patch carries a Fixes tag, could the commit message mention or
+explain the change in AP behaviour? The follow-up patch in the series
+does not change this mask.
+
+> +		if (data->chip_version == AX_VERSION_AX88279)
+> +			rxctl |= AX_RX_CTL_DROPCRCERR;
+> +	} else {
+> +		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+> +	}
 
 [ ... ]
 
-> @@ -6393,6 +6395,15 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
->  			features &= ~NETIF_F_HW_VLAN_STAG_RX;
->  	}
->  
-> +	/* The RX VLAN mode cannot be changed while RX is running: frames
-> +	 * received under the old mode might otherwise be processed with the
-> +	 * new one. Keep the current mode and defer the change until the
-> +	 * interface is down.
-> +	 */
-
-[Severity: Medium]
-This comment says the change is deferred "until the interface is down".
-The commit message says a request made while running "is ignored and is
-not deferred to the next open". Does the code match either description?
-
-Both ethtool paths store the request in dev->wanted_features before they
-call __netdev_update_features(). netdev_get_wanted_features() returns:
-
-    (dev->features & ~dev->hw_features) | dev->wanted_features
-
-On GMAC4/XGMAC, CTAG_RX is in hw_features. So this mask hides the
-request from dev->features, but the request stays latched in
-wanted_features.
-
-Nothing on close or open recomputes features, so bringing the interface
-down does not apply the request. It gets applied the next time
-__netdev_update_features() runs while the interface is down, and that
-can be triggered by an unrelated operation. Some examples:
-
-stmmac_change_mtu()
-    netdev_update_features(dev);
-
-dev_disable_lro()
-    netdev_update_features(dev);
-
-The second one runs during bridge or bond enslave. Toggling another
-feature, such as rxcsum, works the same way.
-
-The workflow suggested in the commit message may also do nothing over
-ethtool netlink:
-
-    ethtool -K eth0 rxvlan off      (while up, masked)
-    ip link set eth0 down
-    ethtool -K eth0 rxvlan off
-
-On the second call, the request matches the latched wanted_features:
-
-net/ethtool/features.c:ethnl_set_features() {
-    ...
-	if (!bitmap_equal(req_wanted, old_wanted, NETDEV_FEATURE_COUNT)) {
-		dev->wanted_features &= ~dev->hw_features;
-		dev->wanted_features |= ethnl_bitmap_to_features(req_wanted) & dev->hw_features;
-		__netdev_update_features(dev);
-	}
-    ...
-}
-
-As a result, __netdev_update_features() is never called and the offload
-stays on.
-
-Should the comment and the commit message describe what the code
-actually does? Alternatively, should the pending request in
-wanted_features be handled explicitly?
-
-> +	if (netif_running(dev) &&
-> +	    (features & vlan_rx) != (dev->features & vlan_rx))
-> +		features = (features & ~vlan_rx) | (dev->features & vlan_rx);
-
-[Severity: Medium]
-The commit message says that with this change "ndo_set_features() never
-changes the mode under a live RX path". Does that hold on MAC100/GMAC
-(dwmac100/dwmac1000) cores?
-
-stmmac_dvr_probe() adds CTAG_RX to ndev->features for every core. It
-only adds it to hw_features, and only sets hw_vlan_en, on xmac cores:
-
-stmmac_dvr_probe() {
-    ...
-	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
-	...
-	if (dwmac_is_xmac(priv->plat->core_type)) {
-		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
-		priv->hw->hw_vlan_en = true;
-	}
-    ...
-}
-
-So on these cores dev->features has CTAG_RX while hw_vlan_en is false,
-and RX strips the tag in software through stmmac_rx_vlan().
-
-Suppose another feature is changed while the interface is running, for
-example with "ethtool -K eth0 rx off". The VLAN bits are unchanged, so
-this check lets them through. stmmac_set_features() then sets
-hw_vlan_en unconditionally:
-
-	if (features & NETIF_F_HW_VLAN_CTAG_RX)
-		priv->hw->hw_vlan_en = true;
-	else
-		priv->hw->hw_vlan_en = false;
-
-That flips hw_vlan_en from false to true. Meanwhile, stmmac_rx() and
-stmmac_dispatch_skb_zc() read it for every frame without
-synchronization:
-
-	if (priv->hw->hw_vlan_en) {
-		/* MAC level stripping. */
-		stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
-	} else if (stmmac_rx_vlan(priv->dev, skb)) {
-
-These cores have no .vlan ops. After the flip, the driver stops software
-stripping and leaves untagging to the core stack. The practical impact
-looks limited, but the RX VLAN mode still changes under live NAPI. Also,
-every set_features call rewrites hw_vlan_en with a plain store while
-NAPI is reading it.
-
-Would it make sense to base the check on hw_vlan_en? Another option is
-to update hw_vlan_en in stmmac_set_features() only when the VLAN bits
-actually change.
-
-> +
->  	return features;
->  }
-
-[Severity: Medium]
-After this change, an RX VLAN mode change can only happen while the
-interface is down. On that path, stmmac_set_features() accesses MAC/DMA
-registers through stmmac_rx_ipc(), stmmac_enable_sph() and
-stmmac_set_hw_vlan_mode(), and it holds no runtime PM reference.
-
-Can these accesses hit a clock-gated block?
-
-When the interface is down, stmmac_release() has already dropped its
-reference. The end of stmmac_dvr_probe() does the same:
-
-stmmac_release()
-    pm_runtime_put(priv->device);
-
-stmmac_runtime_suspend() then gates stmmac_clk and pclk:
-
-stmmac_runtime_suspend()
-    stmmac_bus_clks_config(priv, false);
-
-Other ndo paths that can run while the interface is down call
-pm_runtime_resume_and_get() first. These include
-stmmac_set_mac_address(), stmmac_vlan_rx_add_vid() and
-stmmac_vlan_rx_kill_vid().
-
-Depending on the SoC, these accesses could read back garbage, drop the
-write silently, or hang the bus.
-
-Unprotected down-state MMIO in stmmac_set_features() already existed for
-rxcsum toggles. This patch makes it the supported way to change the RX
-VLAN mode.
-
-On open, stmmac_hw_setup() reprograms SPH and the HW VLAN mode from
-priv->hw->rx_csum and priv->hw->hw_vlan_en. Given that, would it be
-enough to update only the software state when !netif_running()? Another
-option is to wrap the register accesses in pm_runtime_resume_and_get()
-and pm_runtime_put().
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b%40oss.qualcomm.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-fcs-v5-0-b84878a684f2%40birger-koblitz.de
