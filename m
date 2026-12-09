@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826799;
-	b=xkZMivUirJSI3gt/FGY66GfnXhXfhLlirCAYwPN44GCn2srBCVHls9FTeNjq/TSYcDUo
-	 /66yKVhXSQbD8Qase+u0hIb/CNTbJmrqNzcrDxuxNiMBYBa1qpoNa1k5A35B3erqOIWKc
-	 um9DRwomD9aEiTSMMF1t7p3wfB2ZUzQtHnlWAeF8MjyIWgB+sHlKmpUM6pj8dWKiYxEf0
-	 MUSNP3JnhARxIbCoy+VpKk91cThA8eKusBiEQDaVbH/UcI40LAzASVMPVr72egPDM19I5
-	 u7hORKxHzgfPPrqC1Dt0B6vYfdyldo68FzkpUIrjSVVRpw5fTICts9bYCXtVnVGAeIA==
+	t=1796826800;
+	b=r3wtL6XAYNcji1Dg7D/6k9xyjABw2uSoIcHJEDVZbsqHUu2a3WM18cBJrcY5/wYbK6N5
+	 E0dHKuULqZ7AOs0MPHNXFIo9wTrXU7fJQtfk5kSuskWxnWmCQxgBYnTTyuwJxZD4VRT5l
+	 1bl9I6f4+uTSCYolq2e+zsfLl17/dQnHNsC+9vnyvWUGFQ8oP5bEu0twmwHp/Z3xTQsjr
+	 fw56qc1wwq91DKh+Nz+JFP21AF6cmJ1ABlHJ0IpaS5gGQpwfifzTPiCTC0KB7gILzuAIr
+	 42t8w+JqtInMjfGDqUlkcywGxnR/mfhZX+yLw399HaBatmoqOTdKs0GOcIFXb7DGyjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826800;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=eD7gBex8NwUWy0EYYR+XHGs2gOKdzk5U7OZ1kxdZHe8=;
-	b=ACaMrwmCx6VLu81zoQ1gHs7JbSMJz9S0EevUsNftTsUCcq+QM8f6QKjwiVmdOppE8doF
-	 jzho4OqZ+FtiRDpXjmr+i9G51u9/+c/gJZxDI8WT+DfnIOcIAA+a9hHBGWrKT9utJLKU2
-	 C7MpydjT0bs1dn3rMZ8BtVV3K8hn4Fy5iUGsB5KqP1bpfNWgBMFC0aew440jyoGLx5eRd
-	 3iVELABJfSG8O9+M8Xiubq9i14v6VgLPS+LrWu27HW7vCPC3m9zs8W4Zg/bTOOLI3Eirh
-	 F1X3g8TrigQa4PjNmS8mTIYyx3OZYg7UA1oi942MqD7OIx7GxS+xjtUCKE1f4jbJffw==
+	bh=Ue1/saDuChT6bZt9JrHSplcRqmdG9oHk+477pGQNdK0=;
+	b=rkDbWPUr2y2D3nyjeIj0LpnOyOKZrd1LetbHyHLYjgQJwSljDG7eDtWLyIzk76kK4yBW
+	 +7mCGjEG33sjdFOYRp7dxGT4hPD/wvbUmaeJzGcn1oh2TDChfCPZiFZQBA8/EkOVXegdV
+	 X+eI5wWnIiorVGw7XKhh5UJouQ1f+V8ovqyFLi7iL6tEgU9etueYlTsOB4O5f/UYkVM4b
+	 8aaG8/aWycy/xhEkf42sl2V5w0Mt6J0+RkhGLJPKVlMuyBiRpPmml4yWObOZhXJacXqtQ
+	 wGgS6WY4y/iD+esQ5Ysq1VpCPj++gr5qB7N+6tdpGjlxdqLynVhJ3uUmUh9U7NGQC5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="QkL/5qhq";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eIV70wok;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2D9606A338
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2D9606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B60606A682
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40B60606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QkL/5qhq
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eIV70wok
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796826799;
+	s=mimecast20190719; t=1796826800;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=eD7gBex8NwUWy0EYYR+XHGs2gOKdzk5U7OZ1kxdZHe8=;
-	b=QkL/5qhqH8DmADUHAc8x4M2WxNwZW5Rqv7mhgTuGFVGsGigrLmRO3e5cyxXO5CmvxDpkz6
-	Wtkd6lfirNxqnkP0xvwSDkNBZIPcsnWHKOtojtV89dKxHxf6wltPMeBo01aNR+Kz1Edl3n
-	AFhICJSFskuhiQx72EftDGOTwScA4QE=
+	bh=Ue1/saDuChT6bZt9JrHSplcRqmdG9oHk+477pGQNdK0=;
+	b=eIV70woklHmQV9S2iT9vp2lg+BNVwJ0jpi/7m/9cA/i33ZQS45HfLTnMCpJCG2q5aOU+3+
+	Ueci7fZl5WCpJkIJ6zg1uN8dwUxXpCgsdQs3ApVXG9ZIBTg5atzRqVUabZeSNn1Vaq7WJI
+	fcgPWH30rcjKN/5cn/rf7A0aIwEb2BQ=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-253-dmPNqOzQO_e08hrBuGe5Pg-1; Wed,
- 9 Dec 2026 14:33:15 +0000
-X-MC-Unique: dmPNqOzQO_e08hrBuGe5Pg-1
-X-Mimecast-MFC-AGG-ID: dmPNqOzQO_e08hrBuGe5Pg_1796826789
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-504-Xo0kFVPXP1Wv-kPB2ZBgXQ-1; Wed,
+ 9 Dec 2026 14:33:12 +0000
+X-MC-Unique: Xo0kFVPXP1Wv-kPB2ZBgXQ-1
+X-Mimecast-MFC-AGG-ID: Xo0kFVPXP1Wv-kPB2ZBgXQ_1796826782
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6D20F185FDA4;
-	Wed,  9 Dec 2026 14:33:09 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A451F1956069;
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 451A1183B4D6;
 	Wed,  9 Dec 2026 14:33:02 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C471B1956064;
+	Wed,  9 Dec 2026 14:32:55 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -90,9 +90,9 @@ Cc: Petr Oros <poros@redhat.com>,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
 	Ivan Vecera <ivecera@redhat.com>,
 	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v3 09/10] ice: program multicast magic wake before tearing down the main VSI
-Date: Wed,  9 Dec 2026 15:31:49 +0100
-Message-ID: <20261209143152.1367868-10-poros@redhat.com>
+Subject: [PATCH net v3 08/10] ice: detect a PF reset that does not complete
+Date: Wed,  9 Dec 2026 15:31:48 +0100
+Message-ID: <20261209143152.1367868-9-poros@redhat.com>
 In-Reply-To: <20261209143152.1367868-1-poros@redhat.com>
 References: <20261209143152.1367868-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -107,22 +107,19 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Since commit 5b246e533d01 ("ice: split probe into smaller functions")
-ice_remove() calls ice_setup_mc_magic_wake() after ice_deinit(), which
-frees pf->vsi. ice_get_main_vsi() then returns NULL and the function
-returns before it sends the Manage MAC Write command, so multicast magic
-packet wake and keeping a locally administered address across the PF
-reset are never set up on shutdown with WoL enabled.
+ice_pf_reset() polls PFGEN_CTRL.PFSWR for up to
+ICE_GLOBAL_CFG_LOCK_TIMEOUT + ICE_PF_RESET_WAIT_COUNT iterations, but
+the timeout check after the loop still compares the counter with
+ICE_PF_RESET_WAIT_COUNT alone. When the reset never completes the loop
+ends with cnt == 5300, the check does not match and the function
+returns success with PFSWR still set. A reset that completes just when
+the counter reaches ICE_PF_RESET_WAIT_COUNT is reported as a failure
+instead.
 
-Program it before the netdev and the VSIs are torn down, as it was done
-before that commit, so the current netdev address is used again.
+Check the PFSWR bit read last instead of the loop counter, the same
+way i40e_pf_reset() does after its poll loop.
 
-i40e had a similar problem, where the multicast magic wake setup ran
-after the admin queue had already been shut down, and fixed it in
-commit e661414c98df ("i40e: Remove duplicated prepare call in
-i40e_shutdown").
-
-Fixes: 5b246e533d01 ("ice: split probe into smaller functions")
+Fixes: c9a12d6d2091 ("ice: Increase timeout after PFR")
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
@@ -131,33 +128,25 @@ Signed-off-by: Petr Oros <poros@redhat.com>
 v3:
 - no change
 
-v2: https://lore.kernel.org/all/20261207102028.1027184-10-poros@redhat.com/
-v1: https://lore.kernel.org/all/20261002130752.2597259-10-poros@redhat.com/
+v2: https://lore.kernel.org/all/20261207102028.1027184-9-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261002130752.2597259-9-poros@redhat.com/
 ---
- drivers/net/ethernet/intel/ice/ice_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/ice_common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index ea2bac7df4ac7a..c698d8bfa79f1c 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
- 	if (!ice_is_safe_mode(pf))
- 		ice_remove_arfs(pf);
+diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
+index 90e01eb49ea210..5ee035407fda8d 100644
+--- a/drivers/net/ethernet/intel/ice/ice_common.c
++++ b/drivers/net/ethernet/intel/ice/ice_common.c
+@@ -1289,7 +1289,7 @@ static int ice_pf_reset(struct ice_hw *hw)
+ 		mdelay(1);
+ 	}
  
-+	ice_setup_mc_magic_wake(pf);
-+
- 	devl_lock(priv_to_devlink(pf));
- 	ice_dealloc_all_dynamic_ports(pf);
- 	ice_deinit_devlink(pf);
-@@ -5404,7 +5406,6 @@ static void ice_remove(struct pci_dev *pdev)
- 	ice_deinit(pf);
- 	ice_vsi_release_all(pf);
- 
--	ice_setup_mc_magic_wake(pf);
- 	ice_set_wake(pf);
- 
- 	ice_adapter_put(pdev);
+-	if (cnt == ICE_PF_RESET_WAIT_COUNT) {
++	if (reg & PFGEN_CTRL_PFSWR_M) {
+ 		ice_debug(hw, ICE_DBG_INIT, "PF reset polling failed to complete.\n");
+ 		return -EIO;
+ 	}
 -- 
 2.56.1
 
