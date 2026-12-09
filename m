@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818234;
-	b=IcbMOEaQ/dFCKK49TVF2TJyj7zUq7++pG4biou/T0nNmAyk9NjeO8KN24R4NICWa2oRV
-	 y/v9KXEJRxcWlpYp50CBiV7wbWiSQPwTu7ezQD2nkQxq2oJT8Q1NOSE6Ib9UyQEHvKQn1
-	 LMGnmRsl0dpv4NU67kPwWhAQuGus87f9hl0HaRviPSLqi1LW+AS3fhOuhdJwM4DgpD1YS
-	 66UiYFIjq6rTCpjvBQCiAV/7V/A9f2oEM6tgjoguELS8gdqNLtDl6wq+CV3j0HkXJiZgi
-	 4kbGNJnkwJ81iuOHmcntk+ZX/JSSwAkg1sxHJ3mvFNrCUnho7puOmC+wapKzLeOG3MA==
+	t=1796818262;
+	b=fNpCDI3qfb2zHeMvBmS10x59fCC4PBAUYrGsMBNAww8S7lBkbHFLP5f6d7uYrHjuNs3Q
+	 4LaC99AoAc8pFbku8BhHk4pFobQ7CPo21Xtjbo5zCKT4HTmi0qjMCZPqGQrrdyoysbBqR
+	 rtyoOEXAKDE1ZZp2Gq/xd9lctQApL20TYJkuAc1K/G0ysvQ1n8fOndjvSj233+V/Qcpul
+	 dy60d7d8R4UCGa3zFgho9B62mCQwuDo088+xCw6GXwOqeSN/phGOs8LtFYH+pvVg1nwxK
+	 cYQSRgL6T+Np+01dtQYi2hrfO4lFoEdPGpwvKxkIE5fLT7y8A7kp4XhqE/qwGtTC8qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BXA7GIKbfDAl2ZjYWgUgEBs1N6XT6MhxJAVHhx8GQGg=;
-	b=UXSxy+gvWtUkrkWHoO2ot9iEvUw6D5GCBnEI2kLCaYktcfyIz7AkoGeHawQsmFvE1mE/
-	 ZBwix5NVu9lG4BsymSXC6HVMhsuKfaxPsXQ2fGIMnyS9CDhQSXQ5xdfhElfYC43Zzg49y
-	 ryvuWYFRnoM6GgW1TFPJmOW8GqyZBiXKyehhDwpYNN22IS2PksnZdQf6Ip2uCRgD3BDXt
-	 BeY/9TtygZx9cxm6NF30OaYJLA38+QKs7ptitG95dRsG0gdiTS8PzkY0y2mlQphiDErBv
-	 jAczG2vhs08vrpRHImkBi4/AXPiPRq73bAvoi0uLU3ol/anWBjc19j3W1cixTEMBj9w==
+	bh=Ek5d1CxJ4eGItB8zh9ePxjXZ+FJFc/6kvCz1S9rKtmU=;
+	b=A7Sdy5bNHyQVUh4QwI+uOcOFcuAq/I+gl0G8oZGXLvuV7dJW+WlMls2LUm5GNtkQQznH
+	 ebcCffIOE+p+CsBbQkUD3OfNrs5n4aysnw8Kq/5//A5ajShB/+usMDiBC1Wnes2N/lGh9
+	 EwrCHMhKk8U2DRJkLeIUV+7/9hxuG3DBCylQChz87+btEZW+NDzEHURP1gMnPJBCw+6/D
+	 aeXl3ssYzdvjif0its6kZxJbUr1uAgGBULJBr/lBefswN8D+Y9U2Ea6Mveb8aNFwt/GFg
+	 SrEzbBL9+z7hPW3YsgGfX2Y9Oy6veUa/Pd6XEKw4Kq3R9lbcotZhCl2Q+7BbICjovzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iT2R+Go5;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=an+wzCWP;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69530606A336
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69530606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44DD606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44DD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iT2R+Go5
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so342842a91.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:10:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=an+wzCWP
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f138cc0a18so3099195ad.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:11:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796818234; x=1797423034; darn=vger.kernel.org;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796818261; x=1797423061; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BXA7GIKbfDAl2ZjYWgUgEBs1N6XT6MhxJAVHhx8GQGg=;
-        b=iT2R+Go54vX8iYhkPI8FA7EWrBBndjdheSffsuLe0m0UTHMGX9eA+ZimyFQIFz2XJK
-         WR7kSLU33GtwvRkT6j+Ff0B8GxW+t0k+ZiePAZAJTmmA6I6TRUXVKlIAfzjkyhEZ4/j9
-         kqs2lOfeKbh3fCPgkT33TK4O8UP/NPBIqrMz/jrtIF0eETqLDv9I+uOhaAlqADa9bkRv
-         p4JfVhuXA8EITCAXaVXfNsM+VKRe01LRdjcHBnAH8LU6iZshEw6hs33CMPUcQ+owh1LG
-         g6G3YgK6xdwN/KYgKgPz9VXNit6wNXGVHbsNXHSVzdh02+MP2jKG4rd7xKexZtYWsPLx
-         DDkA==
+        bh=Ek5d1CxJ4eGItB8zh9ePxjXZ+FJFc/6kvCz1S9rKtmU=;
+        b=an+wzCWPDcLHOxR7yecmmqvE0bFQWQPuAwYVY+MWwnP2Z6QUUV/me7Eyt47KGdACQd
+         YmX9fgO9koRdgiCsQVajFszjGuChmhqvjYl1XTLRY0/nIHvel14QX04XHvtOx2d+6FY2
+         2/+oTQLz6IUOwI2CGFO9kFOFBsULVs4darzwLxdDYcDvIUBckh9pB6htMyCQuwBh6T1C
+         Mt1eFxFI8UJhtbUY+Nr1UvmnZmUMLnvoNWSt9irUmv9kErUZz//4srbJu/pEs4KOVOnw
+         gYU1A7v8ukTdcmEs13KcpUrlTZBtwuSMv6sEwrRR1vkvjGWn+xrSbBKyFzT3NsSr12KK
+         6uig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818234; x=1797423034;
+        d=1e100.net; s=20260707; t=1796818261; x=1797423061;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BXA7GIKbfDAl2ZjYWgUgEBs1N6XT6MhxJAVHhx8GQGg=;
-        b=MaFEwpLDQ09XibsBg4LuX0Jk/iPQqQ9jtsFIlvVPn9kGa/7WFE+ZTqIcPWatogMGsr
-         HE/KNzJ4//ABtoAcJutEC8hlt8us2QoaJfrxKbfgMKeY1cskwt0+l9ieh5axTuH3w25E
-         f+DOsdrQYEu/N6liVzGva62B02Q95edxemAFTqyeXbGkaygCnQH4zPlsOV4b/LZwkkUn
-         /oUBSiO3HXksdVcPWg7zyN4+nJnlrH8wf8LiMNOhotc+R7LbL8h/0l9qP1Ky0lNUVtxF
-         fpWOiQOd6zpIoSnmxzrBGbwmvoj6SbZ9CVfngA6wi/TVamrlNCbp2+l+ImP5HrKvNToQ
-         w4Bw==
-X-Forwarded-Encrypted: i=1; AL+hErEUFDSNp/UPRcsTj0RvXcpm0DQLTiO5Ov8MenqF68xYVQH7YvwtSiyuO8Bu1ku+2EnAJPggI2M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPlh0AGY3zhevq9FVMmrR2qs3ZSjxJnouh24C0vwoKW41RdeLP
-	mBJuTPFCaTCUSCOdYAlF8lLAgzJhf9gnMe5O5lhXLFExi/4alK1HvqAJ
-X-Gm-Gg: AZFdTZcvq6CMJ6dd1B14A22hDBBcF3fJLIAZBYAujoJqIJxl7z6pwgd39B+W0CtR5NU
-	zSSpgxPfVorWePDDGkwWMisl58110dUFkdGOkwuSMOVEkRAaBo5bTF0nJcn2c93eqfAmzJbqEQA
-	TdN5Us4yg3Em2jPOF2zYoHGzkMK5SewJB3hkwQ0PH4Emsr7VuyRQvovvdZ4wEZ7b/31h5eqUg0P
-	pkEDE9Pl07TvULsW4ciQLEytXHLE6CO4uQ0xNkNT/43zyVLCU5H91sex2g9ndfGHXBHFQRX1o3/
-	pYzxNGgJJzmKBdbDiqFl83jgCNcgR0se4vttVW31gHGCjn+gtVX1LvkPFpP6Z7cHmnXi/B/nLiR
-	z0W3P7+e+Qh0WWzLs9aQkuaUD5iGcy7h2GBGU5m7nQ3fz9V2jC5cE6IaqsjJpzfo0ePLknyhQRq
-	Hwg3C2kGmJZO9D1jcG2kBmAp3Vtgm38gveaPm5xUariJlvyAUZ6O90kBkIXkL/kiAB9PjZs3gJB
-	LtJ3Ih454KsPkKrJcN10YJ/zUNil7nq76lwQHE/NPokRweALWsrrMwnRTIOFt2eaSXcS6wyM66f
-	cgVceSwI2YYMku/ETQMVH0YYaMcXDDweOjJfAjq04XOOe2nqzuhZGdI7PqJz/mEy52CFABLmRam
-	pa2giyFnN2Sku5moDH9ZS8xUvcckEhaOlatTQUC+mrMITbxldqm24ANBoqGDMPw==
-X-Received: by 2002:a17:90b:390a:b0:3a0:9640:803a with SMTP id 98e67ed59e1d1-3b86f17bbd3mr3154650a91.5.1796818233725;
-        Wed, 09 Dec 2026 04:10:33 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884651008sm1936603a91.12.2026.12.09.04.10.32
+        bh=Ek5d1CxJ4eGItB8zh9ePxjXZ+FJFc/6kvCz1S9rKtmU=;
+        b=jEjpGC3S4fgEKf+w0D9Ib17z7HBZF8xkmSijWKObDfWefvjnv3t5j/6b55/zVzCM9v
+         8/TNCaa13h3FQbJH2kKYstp540r0eV2bwtWvOnUSVDwLCRkJhfjUyAQ+3xTRsE05LEXy
+         TTyG+b+LVCBJEbFgxGFXlQg1qA2ACgQVYeFpeXPhD03upD5jTNRb3JrKkr5CI/L+G6jz
+         c7KjAomjNrz9e8H93tiIWhfrbptQm0OPQkb6a9qTSTcwXp5gUu6+Am7w9OPZ8hecjHl2
+         KoD721sU/sxLuRRA3DH8eRfM/J2pZQeZuCp+D+YOBPONaNktnx+lFBwBlQtRqRNeXcaq
+         i2fA==
+X-Forwarded-Encrypted: i=1; AL+hErGNrE4sZHeND/fBdFlnOY5auEFaIVxwRUgoU4KAqzPRGt4i5D6QC5dppOztoud0RS9ciL2dins=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKVOp+WiRvcWKfx/XEZD0L5SOgiOAsDuPjAjxRKOp7CHkE54yS
+	TMcmA9C5CitaQHyycM+RgsTtYLJ+DDnGpexntuwf7LvLJQLAgk+QnFAk5hS7YK4n3aXZJHZC25W
+	Sf+hQZ+hQR/YvrQ==
+X-Gm-Gg: AZFdTZdpuokPMMBIfVpWU+c3vk/E25/iVW7N01ip+k7drHKwyiccJFln4/BceQ0vpVl
+	dstAVav/5F8mN0dBTAwv+AgD0W74yKvw7HB7HcbE8DHDMZTvb3ewWQ6H7rm7FbTxvYEdblrWmDj
+	XPw3g7t8HtkuUlvD+5IC9kZ4QNQu2MjoHDdhx4n24W+9gbyj6vSwP//PUtTK5H1Xdc2VN57sAPk
+	tuWsAvu2HInMVVfk0ZQpU+wkDxhCqJH5e611FYKp9KUJMcRvh1wYx6l2eDTIJyGCxg3BcVeaTGM
+	AKNeZ7+w+6X1yC/940RA817B26p/CKmm1L5jXawuCECK+u1yaDi6v1pDZYWLupi4mRiN6+VYYhT
+	rtiIIq6pmyEn8KfK5Cah1pnOHsAo0tLT2Bshm7qGOncUOIKnDSAEMC+LB2Zapy1G/gflzS5wAiw
+	NAwo9j0AZwR2A1iNaXO5TByI7Kxzzv4foPJkPMO6iG+KxVPaaEtReWNEjx80KlMdRfE7YIG41ge
+	ScF/K8Za9IB8txypMuJWIJuP5d7zrep89abYzd3IViarGQvRxYumcffPtKVgDE/NvgmiOy/5vHM
+	5J3YEvZmZKJkoRF/g4f7o3iZ11P6Unf4tf47aVHYi2Tc3e8fnTXg86CkGqX8+KPY9hCxjMKsQTN
+	9zZXCasEuR0ryjsWKd/A=
+X-Received: by 2002:a17:902:e891:b0:2e5:c563:c0dc with SMTP id d9443c01a7336-2f42c54d72dmr27745935ad.42.1796818260903;
+        Wed, 09 Dec 2026 04:11:00 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c555bsm15436875ad.28.2026.12.09.04.10.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:10:33 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
+        Wed, 09 Dec 2026 04:10:59 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrei Vagin <avagin@openvz.org>,
-	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Zxyan Zhu <zxyan0222@gmail.com>,
+	Rohan G Thomas <rohan.g.thomas@altera.com>,
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
 	netdev@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH net-next] net: apply the time namespace offset to SCM_TXTIME
-Date: Wed,  9 Dec 2026 12:09:52 +0000
-Message-ID: <20261209120952.64730-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next] net: stmmac: dwmac-socfpga: complete cross-timestamp on ATSNS
+Date: Wed,  9 Dec 2026 19:10:54 +0700
+Message-ID: <20261209121054.695949-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,50 +109,176 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With SO_TXTIME on CLOCK_MONOTONIC, the SCM_TXTIME value is an absolute
-transmit time that sch_fq compares with ktime_get_ns(). A sender in a
-time namespace reads CLOCK_MONOTONIC with the namespace offset added, so
-the time it computes is off by that offset. With a positive offset the
-packet is held back by the offset, or dropped when that puts it beyond
-the fq horizon (10 seconds by default).
+From: Zxyan Zhu <zxyan0222@gmail.com>
 
-For example, in a time namespace with a monotonic offset of 3 seconds,
-a UDP packet sent with a transmit time of now + 200ms through fq leaves
-after 3.2 seconds. With an offset of 100 seconds it is dropped and
-counted in horizon_drops.
+On Agilex 5, PTP_SYS_OFFSET_PRECISE can time out if an external
+timestamp channel is enabled or disabled while it runs, or while the MAC
+is sending many packets with hardware timestamps. It can also report
+success with a device time that is not from its own snapshot, if a
+channel is enabled or disabled while it runs. This has been the case
+since commit fd8c4f645496 ("net: stmmac: socfpga: Add hardware
+supported cross-timestamp").
 
-clock_nanosleep(), timer_settime(), timerfd_settime(), futexes and
-io_uring convert absolute CLOCK_MONOTONIC times with
-timens_ktime_to_host(). Do the same for SCM_TXTIME. A time before the
-offset becomes 0 there and is then raised to the existing minimum of 1,
-so it is sent without delay like any other time in the past.
+The Agilex5 smtg_crosststamp() handler polls XGMAC_INT_STATUS for TSIS
+to learn that the auxiliary snapshot is latched.  TSIS is a transient
+status bit, cleared by any read of XGMAC_TIMESTAMP_STATUS, so the poll
+is racy in two ways: a stale TSIS from an unrelated event satisfies it
+before the snapshot is latched, leaving *device unwritten while the call
+reports success, and a concurrent reader of XGMAC_TIMESTAMP_STATUS can
+clear it and make the poll time out.
 
-Fixes: 5a590f35add9 ("posix-clocks: Wire up clock_gettime() with timens offsets")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+The FIFO level is also reported by the ATSNS count in
+XGMAC_TIMESTAMP_STATUS, which reading the register does not disturb.
+Poll ATSNS instead of TSIS, after waiting for the PTP_ACR_ATSFC FIFO
+clear, so a stale ATSNS cannot satisfy the poll before the new snapshot
+is latched.
+
+Hold aux_ts_lock across the whole sequence, including the check that
+refuses the request with -EBUSY while a channel is enabled, so the
+PTP_ACR mask programming cannot disarm it and a concurrent request
+cannot disarm the internal trigger before GPO0 is toggled, or flush the
+FIFO between the poll and the drain loop.  The lock is held across the
+SMTG register reads as well, so a concurrent PTP_SYS_OFFSET_PRECISE
+cannot retrigger GPO0 while they run.  The internal snapshot trigger
+is disarmed on the way out, including the error paths, so it does not
+stay armed in PTP_ACR after the cross-timestamp.
+
+On a Terasic DE25-Nano, PTP_SYS_OFFSET_PRECISE was called in a loop
+while an external timestamp channel was enabled and disabled in a loop.
+With this patch, no call timed out or returned a wrong device time:
+39380 calls succeeded, and the 30522 made while the channel was enabled
+failed with -EBUSY, as intended. Without the patch, 2181 calls timed
+out, and 12454 of the 12456 calls that succeeded returned a device time
+that was not from their snapshot.
+
+Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
+[jjc: commit message: described how to reproduce the problem on hardware; a few small changes for clarity]
+Tested-by: James Clark <jjc@jclark.com>
+Signed-off-by: James Clark <jjc@jclark.com>
 ---
- net/core/sock.c | 2 ++
- 1 file changed, 2 insertions(+)
+This is patch 1/3 of Zxyan Zhu's v10 series
+(https://lore.kernel.org/netdev/20261109134506.2794160-1-zxyan0222@gmail.com/),
+sent on its own with his agreement. The code is unchanged from v10. I
+added to the commit message a description of how to reproduce the
+problem on hardware, and made a few small changes for clarity.
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index aa2fc17b78ef..3dbb240db536 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -111,6 +111,7 @@
- #include <linux/init.h>
- #include <linux/highmem.h>
- #include <linux/user_namespace.h>
-+#include <linux/time_namespace.h>
- #include <linux/static_key.h>
- #include <linux/memcontrol.h>
- #include <linux/prefetch.h>
-@@ -3147,6 +3148,7 @@ int __sock_cmsg_send(struct sock *sk, struct cmsghdr *cmsg,
+Patch 2/3 of that series is left for Zxyan Zhu to send separately,
+since it fixes a bug in the generic auxiliary snapshot handler, which
+is not specific to XGMAC.
+
+Patch 3/3 of that series is replaced by "net: stmmac: xgmac: deliver
+external timestamp events"
+(https://lore.kernel.org/netdev/cover.1796744156.git.jjc@jclark.com/),
+which fixes bugs that prevent external timestamps being delivered on
+XGMAC and was sent to net-next. Since enabling and disabling an external
+timestamp channel only becomes a likely scenario once timestamps are
+delivered, this patch is also sent to net-next.
+
+I used an LLM coding assistant to help prepare this patch.
+
+ .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 52 +++++++++++++++----
+ 1 file changed, 41 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+index 76922cbc4526..ccdaa117ff8d 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+@@ -304,13 +304,15 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
+ 	int i, ret;
+ 	u32 v;
  
- 		switch (sk->sk_clockid) {
- 		case CLOCK_MONOTONIC:
-+			txtime = timens_ktime_to_host(CLOCK_MONOTONIC, txtime);
- 			tmin = 1;
- 			break;
- 		case CLOCK_REALTIME:
++	mutex_lock(&priv->aux_ts_lock);
+ 	/* Both internal crosstimestamping and external triggered event
+-	 * timestamping cannot be run concurrently.
++	 * timestamping cannot be run concurrently: the PTP_ACR mask
++	 * programming below would disarm an external channel.
+ 	 */
+-	if (priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN)
++	if (priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) {
++		mutex_unlock(&priv->aux_ts_lock);
+ 		return -EBUSY;
+-
+-	mutex_lock(&priv->aux_ts_lock);
++	}
+ 	/* Enable Internal snapshot trigger */
+ 	acr_value = readl(ptpaddr + PTP_ACR);
+ 	acr_value &= ~PTP_ACR_MASK;
+@@ -337,8 +339,21 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
+ 	acr_value = readl(ptpaddr + PTP_ACR);
+ 	acr_value |= PTP_ACR_ATSFC;
+ 	writel(acr_value, ptpaddr + PTP_ACR);
+-	/* Release the mutex */
+-	mutex_unlock(&priv->aux_ts_lock);
++
++	/* Wait for the FIFO clear, so the poll only sees snapshots from
++	 * this trigger.
++	 */
++	ret = readl_poll_timeout(ptpaddr + PTP_ACR, acr_value,
++				 !(acr_value & PTP_ACR_ATSFC), 10, 10000);
++	if (ret) {
++		acr_value = readl(ptpaddr + PTP_ACR);
++		acr_value &= ~PTP_ACR_MASK;
++		writel(acr_value, ptpaddr + PTP_ACR);
++		mutex_unlock(&priv->aux_ts_lock);
++		netdev_err(priv->dev, "%s: Failed to clear snapshot FIFO\n",
++			   __func__);
++		return ret;
++	}
+ 
+ 	/* Trigger Internal snapshot signal. Create a rising edge by just toggle
+ 	 * the GPO0 to low and back to high.
+@@ -349,10 +364,17 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
+ 	gpio_value |= XGMAC_GPIO_GPO0;
+ 	writel(gpio_value, ioaddr + XGMAC_GPIO_STATUS);
+ 
+-	/* Poll for time sync operation done */
+-	ret = readl_poll_timeout(priv->ioaddr + XGMAC_INT_STATUS, v,
+-				 (v & XGMAC_INT_TSIS), 100, 10000);
++	/* Poll ATSNS instead of the transient TSIS: the ATSNS count is
++	 * the FIFO level and is not cleared by reading the register.
++	 */
++	ret = readl_poll_timeout(ioaddr + XGMAC_TIMESTAMP_STATUS, v,
++				 FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, v),
++				 100, 10000);
+ 	if (ret) {
++		acr_value = readl(ptpaddr + PTP_ACR);
++		acr_value &= ~PTP_ACR_MASK;
++		writel(acr_value, ptpaddr + PTP_ACR);
++		mutex_unlock(&priv->aux_ts_lock);
+ 		netdev_err(priv->dev, "%s: Wait for time sync operation timeout\n",
+ 			   __func__);
+ 		return ret;
+@@ -364,8 +386,7 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
+ 		.use_nsecs = false,
+ 	};
+ 
+-	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK,
+-				 readl(ioaddr + XGMAC_TIMESTAMP_STATUS));
++	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, v);
+ 
+ 	/* Repeat until the timestamps are from the FIFO last segment */
+ 	for (i = 0; i < num_snapshot; i++) {
+@@ -375,9 +396,18 @@ static int smtg_crosststamp(ktime_t *device, struct system_counterval_t *system,
+ 		read_unlock_irqrestore(&priv->ptp_lock, flags);
+ 	}
+ 
++	/* Disarm the internal snapshot trigger, so the PTP_ACR mask does
++	 * not stay armed behind the software state.
++	 */
++	acr_value = readl(ptpaddr + PTP_ACR);
++	acr_value &= ~PTP_ACR_MASK;
++	writel(acr_value, ptpaddr + PTP_ACR);
++
+ 	get_smtgtime(priv->mii, SMTG_MDIO_ADDR, &smtg_time);
+ 	system->cycles = smtg_time;
+ 
++	mutex_unlock(&priv->aux_ts_lock);
++
+ 	return 0;
+ }
+ 
+
+base-commit: 05827910a89999b962ed9ac21026b881b3f11c24
 -- 
-2.43.0
+2.56.1
 
