@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793609;
-	b=QGI8GAKSCufgVmUfYr5547Sbr3yu8Nrmn2CKQumuItxbPSb3sbZpxUzZOckdVUSOxc9k
-	 k+od3XWGtAwl0eh9G+3DsiyJYxtKBOjfoXqWBk4NHGR4WkyCljyZNMkug7kyCnax4c1zR
-	 vq40CynGJUaIATSHD+fZlqp8ctat7wUCLcRqOiwpd+NlEnKUTN1t6Pszo2rnIp4ylZyOC
-	 LmOjluFAKKUEA2KRYean/6giA4YBLviakQmpT90zh2ufje+B+6C6Q2LLjIiLmSWIcbYyb
-	 sQfAfWp4REXAd011nDzSpjTdhuKjJjA93ccq7GP9Bwvory37jW/h6h8c17WXqtg0lJQ==
+	t=1796793612;
+	b=TPXOBDLmimC0n/YTUvOncaUPdfMRQp/TXPSS28r7SOYSxor71WXK8/8A0PCRYh25U2XQ
+	 SQ0BT+/jmJhYjNsR1RMZGH/Gu6PLukakLiAwZUw1gS35c+i7MYLEyE4YrQ5B/5cZ5x6HD
+	 OATUgU+h2+4pPY6WNHiCleysGWXIHsis0CEE96tAKQjjKbn2EVmMt+dDKuSqefsgLNjSP
+	 ooOBgcpomX5dI/UPHIb6/dhM9eHUHrLxATHoBjwUDogMUBaGLjdNDiDiOmcZ7FAXHuvr6
+	 TXb0MKZ7KOmbvd02/HN9ar2sN9Kh0ZoWd9rsJAoA7wQjZie7cHe0+secdQP0RXQSwlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793612;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=hNVsMqM/Zl06YA1UDsbLfoEBp+MUQNNGsMhkcq2+yOI=;
-	b=tD/jXwYrb1kwN3BvVIWjkugC+5IYf0V0GglKPIJDGzoSEZ6cWkRUVMKuBebo3kYtv4hq
-	 7JAhqk/Ruvr0KoYBmHaHTuugqUyQABzgOvBXcNw5091pddcH0VGGQLz3movc3v8ncAMVz
-	 xWxWog2MYoiGnZlhYKRXXyKOfelp5CXHVLBknh73Ac7imsCVbMwpa1s+ahz9oQpT0+ALs
-	 geo1DvHmt7KIwmeuw35by3+8/tiPn8E6js+pmQgEOcQPA4k+UlpEIWCAspzGQRPnwikeR
-	 C+4fL+vrdt8FdLT7xFgBynK6xlYyuh4TOdCj0eyQS+ahJNizf3UM55kd9G5012nrQog==
+	bh=LA6TQvX9pVmjzXtDY3IyCPn81qDUWaTwvLXgq4mLXXE=;
+	b=LF+dZu60/JBJBzUDgMh/IhnrfAYcX7N/I4So49z0bAlaynycCGtQp83cAtlv0ZK/X/TA
+	 RTOBFz/65x9DdrBlhSfStLpbVZefqOkYfeAgMiW1UdrBH2hT5CiD9VcVrZfeMMPFivE3k
+	 qusuTeiX4w++KE0xs+fN90cubbmw53O2BSIk/WPcoJTpFivbpmg/x9vNfqJhxKcC5d/J7
+	 nBOA13TN/+T4qPai4jmXi3ZOOBUp4h89SeFMAFLzysnICTbE6+moelVYzMnelidGyaDkS
+	 7iB06LZZxgOhNWxzFNnE/DyFAmn32oj3sFxlyubggqLb5Z61hG/nzuMrRMjsOX3VCJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZWXMJ/Pq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSoRA5v1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C53606A680
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E23606A320
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWXMJ/Pq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F941F0092B;
-	Wed,  9 Dec 2026 05:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSoRA5v1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD86E1F00A11;
+	Wed,  9 Dec 2026 05:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793609;
-	bh=hNVsMqM/Zl06YA1UDsbLfoEBp+MUQNNGsMhkcq2+yOI=;
+	s=k20260515; t=1796793611;
+	bh=LA6TQvX9pVmjzXtDY3IyCPn81qDUWaTwvLXgq4mLXXE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZWXMJ/Pq2FppYsK5/ZcJeNLdn9sVFNmo0qRgJ0LNc18qAvH8ZuDR0B9QBCUb8YZQo
-	 SHbpPo5nBgjSifmdKuoiC/nDklgnFJP8N+tAwCX/m5cpZFzsllclli6TtenL3/8aDX
-	 Nwq8QFC6bxfT0qKwDD5A2qSo+EWueefgV0jVM074tskTGBbpoIde7eayRk9nS4Tm6L
-	 rq9pX7GLesBgxDjO4I4aDzLyjta38wyEZOR+A3ANWYyCKyuiHhG3VNceN3M3p5Wp9m
-	 st2ZW/iwuwS7yg4wc1+AdKzfyPeY+/A2OjFl82vzTRFUTVSsZCH1ntVOBCuMYIHu+H
-	 /SwQ+5KU20GQw==
+	b=oSoRA5v1UWUAyDBlBXlA74N46Grm65r/iTPl3sihysCR+npFbzc2W9Xk8sfZgBUhK
+	 RAGTeNJ8E+1fw3FjutizoO73RHcExrkPZ86dPhnsR3VfGG+LH8j79AYcWJnmgBy7BC
+	 DCcdg73jPsTLelinARMBeZ9ZjUEpvIQXEJISma0hlFHJFS/gAcdPAVLRxUYmMawVzB
+	 pUHGdjNaH1HEtctZAFu7EDM9H41QpNq8Qd+p1A1GAwpcOzvLzXkNu3FhQiD09vF1GL
+	 +ttE1fIqETPU+B2+Fff1MI1ZCvBazESuD73mcMzXe9bwzq50MQmtL+1Wg7FmWlPyJw
+	 zJQ22OserhkHg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EF9F33808236;
-	Wed,  9 Dec 2026 05:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D233808236;
+	Wed,  9 Dec 2026 05:20:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v13 0/2] tun: fix re-attaching the socket filter
+Subject: Re: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679360764.1636849.5598879584285960863.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:07 +0000
-References: <20261202072158.115822-1-clementwei90@163.com>
-In-Reply-To: <20261202072158.115822-1-clementwei90@163.com>
-To: Rongguang Wei <clementwei90@163.com>
-Cc: netdev@vger.kernel.org, willemb@google.com,
- willemdebruijn.kernel@gmail.com, jasowangio@gmail.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, kuba@kernel.org, alexei.starovoitov@gmail.com,
- weirongguang@kylinos.cn
+ <179679361039.1636849.14829357390372792331.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:10 +0000
+References: <20261205112906.1410872-1-kuniyu@google.com>
+In-Reply-To: <20261205112906.1410872-1-kuniyu@google.com>
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ kuni1840@gmail.com, netdev@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  2 Dec 2026 15:21:56 +0800 you wrote:
-> From: Rongguang Wei <weirongguang@kylinos.cn>
+On Sat,  5 Dec 2026 20:28:54 +0900 you wrote:
+> When SYN processing races with shutdown() for a listener
+> transitioning to TCP_CLOSE followed by listen(), skb could be
+> put into the backlog and processed later.
 > 
-> This series fixes attaching a queue to a TAP device, which re-installs the
-> socket filter saved by TUNATTACHFILTER.
-> 
-> TUNATTACHFILTER keeps only the sock_fprog header, so the instructions are
-> read from user space again for every queue that is attached later. With
-> the inverted check in tun_attach(), a failure there attaches the queue
-> without a filter, while a success returns early and leaves the queue
-> unpublished. Keep the program on the device instead, run it from
-> tun_net_xmit(), and record IFF_NOFILTER per queue.
+> Since the cited commit, tcp_add_backlog() calls tcp_cleanup_skb()
+> and strips skb_dst(skb) to avoid costly refcounting.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v13,1/2] tun: keep the socket filter on the device
-    https://git.kernel.org/netdev/net/c/615814dda475
-  - [net,v13,2/2] selftests: net: add TAP socket filter attach tests
-    https://git.kernel.org/netdev/net/c/c8995a3d2495
+  - [v1,net] tcp: Don't queue skb to listener's backlog.
+    https://git.kernel.org/netdev/net/c/5fa1d7b4f529
 
 You are awesome, thank you!
 -- 
