@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830856;
-	b=TR2f4QIkkiJi43YEZ5YYAMj1JMgh1Q2yuNULYDbHPpDGgqLlb77eMDbAmEF8RFzVSEGb
-	 DBxj3OmRf1F9qZtO6oq7Wq6dM7Rqq5nMnqleJevsJDzU4vTRlxVpaddJTTR7ah5y22VVr
-	 9z2mRYg9sKxjSAFm+Cz6WhTTwRGccuuBBcgZ2qEsVNjswi5FWVNmObrNgEgAkaVA+zf1C
-	 Vx/Jt1sF0I1iX6VO+UrrKJFVVP68hLiQO9c4VMi/T2QIKrAzib9B7dFeS3s2jRbZ3+lhI
-	 Fmqs6gXhBsHjoxHPHkCpZ6fkRC8b0UvpD/QFHFCaV/Aum0w73VpEqGBJaRC2wJpv8eg==
+	t=1796831118;
+	b=3mbir1Q3A7fSuB2jJWbrllsF+r8xioB2gyniW8FkeD/HIxSV2ytquKcoRXxs3p9sxsbf
+	 SiK43PPIRhFQ4DTyfFAzbNjmawbqYFhATy3P7NTWsGwD55G+MceQT7O43Se0Vepuda44/
+	 QOnFseuEhecCQn5h4QIazUbzCPxP+SzvBSOc+g+umWxnwAvkYVeNZViTgXUVEwBSI0HTr
+	 ovxqtCGFHUSihyCyw1reWpIDL/Gbsg7MTR7alzcZ1szpfB8DVpwe+Zzqh8hsknD97c84j
+	 E3tKS0AP9829eMZbJ7pg5WzN+H799r3oBWEtvbRfotqSS7u0zLnV+VlI8Zowp9UKacg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830856;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7oYCNWFuvz00sPQr8quH2pMG7OEtVhiAIB0P4/A6N4E=;
-	b=OM85E/1Vp+ZPZWvNek1nX9ozwFxquPrA5nSSvZWwokee1UIpFqhrjvRin5zo3u2O6Yjn
-	 5ZZICSQOQZcmGaatGjBZxOeNDIth/f3zI4y5JMsWMBWWYxxH53Uss3+pGKfwArVxrCWwy
-	 xzu92XW5joX/0UC5+OXgtqijhq7s4J5fx1MgtW7LGnReVJyZrXlQN8wsjwV/Z+v7UOcLv
-	 zlE4TCACFztwqubQpDo59lnQGoQZ3EkrJKLGDYTo0F6piHatNPAu5Tol3NBwSw3j+ptGY
-	 D9/MPrSUc7z55HK84pQxTCK0Bv3I321LOAJxplL6CQoqkZ0NIKJL+eNO9xh3amZJcEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831118;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lWEnThWI6yBazD9UfkbXv5HELeHLoOwespsDglPjsN4=;
+	b=RiR0LQ/PVQmBDdEpJ6hiwm3kTl/+Rq50SQ+ZGyEI5rntENIEFYeTniFccajtf3FExblm
+	 udztbX4sPsGo9faRDNo5qDoss4Me1BnHBMMKyo9iqWU72kVldD0ZpzgSS03/1agMzvsvH
+	 P4JWbktBCmhtWDaCxvxLBXG8fd6imcCsR0vB1aAbSjzpOT+EwSJ4akevtijq0x2CMqjOD
+	 1XmAJTBYPC2/9BXeS7JtquaSqT7LboJZ5N8sq/G/B/p3+TsRqvd80Oykztxquu5mrMtxe
+	 PdrhKiGsunVefPw6U15qsrARPCvND0qq4pItPWi6UcDbiscXffieCdN9O53mL/BN17A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7fxS2gN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=IflNi3W8;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E488606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 15:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17375606A32F;
+	Wed,  9 Dec 2026 15:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17375606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7fxS2gN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD201F00936;
-	Wed,  9 Dec 2026 15:40:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830856;
-	bh=7oYCNWFuvz00sPQr8quH2pMG7OEtVhiAIB0P4/A6N4E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O7fxS2gN9C3kWUxvJwixR4meqU3RD69fSXMc0+qLkM8nf4bqV74OcjwrBw9Alt3hs
-	 HldSIMCXju79YsAe/c1Jn/GASXIvv4l0FS+MIUNNtY8hCCKomnirH7/FG8+7xooKrY
-	 lNOBpCYxycWo1gDqBTRhFfNhgMIAAQMb7rf8DG4WjhuCaSX2G2R59HVYJ3IGdP4jXO
-	 /WqgDCRdomCwi/FEQoWtAySJaWnYqNXHyISdQJWKP4/QL5PcHEAITEPsERD/FdLqY2
-	 Zqpy6V58cHdjofbRnOTgBzx3FbPzTVkbkvgJdD2bJ8id89xEW9LWx5ZhfrfwFokWqo
-	 s6sP+D9PvHumg==
-Subject: Re: [PATCH net] net: ipa: ignore BYE for nodes other than the modem's
-From: netdev-bot+sashiko@kernel.org
-To: muralikrishna2444b@gmail.com
-Cc: elder@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
-Date: Wed, 09 Dec 2026 15:40:55 +0000
-Message-ID: <179683085522.3148.4172416663505467062@kernel.org>
-In-Reply-To: <20261207034316.310232-1-muralikrishna2444b@gmail.com>
-References: <20261207034316.310232-1-muralikrishna2444b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=IflNi3W8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796831108; bh=RAR3X1wr+gyotaCUXqJQB7mwdL6CSJDpWSwmdvng7GY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=IflNi3W8EDGvtcbWKdceVpdbRSImFxYU4fyn/610NtVMO8NooPLcmJ5IHmukAALq9
+	 NpHVcSvpEdvkeGZNC7+Mxt4orj/vZl7PGRqMPIs3hVP2W+LW3hMCz8Yl2CmEIgvV4B
+	 JtRFPRsctsP9goIUmt4qFbrVsMiMSCybNM/zbXQmm/ikPFhLNsloYVPQ/MrG0yXsi+
+	 gHXUgJrZilGg8+RnIwjx6FkAh1YwxBonObEt/1piwPI+DdOBP6iXLCIKNeBa9gotH9
+	 7oD8Ky9btRb7h0iA5b63rJIWxF5Adwx4XxSL3fp+QXtSEVRb9HoEXJKBFLoyOCbiGA
+	 xTTGHN6h1Ig/w==
+Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
+	by rcs.proxad.net (Postfix) with ESMTPSA id AACC644C0708;
+	Wed,  9 Dec 2026 16:45:08 +0100 (CET)
+From: Alexandre Cassen <acassen@corp.free.fr>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Vlad Buslov <vladbu@nvidia.com>,
+	Roi Dayan <roid@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH net] net/mlx5e: TC, reject tunnel keys without a tunnel device
+Date: Wed,  9 Dec 2026 16:44:57 +0100
+Message-ID: <20261209154503.252869-1-acassen@corp.free.fr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,155 +72,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+The list of supported keys accepts the tunnel ones but only tunnel devices
+parse them. On any other device these keys are silently dropped from the
+match. Following rule is offloaded as a match on all IPv4 traffic:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+      enc_key_id 5 action drop
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Commit 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector
+keys for tunnels") stopped parsing these keys on other devices. Reject
+them there, for NIC and eswitch flows.
 
-- [Medium] The fix leaves a window open, and the commit message gives an
-  inaccurate reason for it.
-- [Medium] The new check in ipa_server_bye() is a check-then-act on
-  modem_sq with no lock, and the field it checks is written from another…
-- [Low] The header comment on ipa_server_bye()
-  (drivers/net/ipa/ipa_qmi.c, line 150) still reads '/* All QMI clients…
+Triggered during code development while preparing a generalized version of
+earlier GTP-U work [1]. Reproduced on ConnectX-7 with firmware 28.48.1000
+without kernel changes in NIC mode and on the uplink representor in
+switchdev mode. With this patch the rule is refused in both modes and rules
+on VXLAN and gretap devices stay offloaded. Not tested against kernel
+selftests because none offloads tunnel keys on a physical port.
 
---
+Fixes: 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector keys for tunnels")
+Link: https://github.com/acassen/research/tree/main/UPF-flow-steering [1]
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-net: ipa: ignore BYE for nodes other than the modem's
-
-This patch makes ipa_server_bye() return early for a BYE from a node
-other than the modem's, once the modem's node is recorded in modem_sq.
-Until the modem's QMI service has been seen, every BYE still resets
-modem_sq and the handshake flags, as before.
-
-Link: https://lore.kernel.org/178915233401.219967.3094305844336909787@kernel.org [1]
-
-> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-> index d771f3a71f94f..17a14de4b8022 100644
-> --- a/drivers/net/ipa/ipa_qmi.c
-> +++ b/drivers/net/ipa/ipa_qmi.c
-> @@ -154,6 +154,13 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
->  
->  	ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
->  
-> +	/* We get a BYE when any node goes away.  Once the modem's node
-> +	 * is known, ignore those for other nodes.
-> +	 */
-
-[Severity: Low]
-This isn't a bug, but the comment above ipa_server_bye() still says:
-
-/* All QMI clients from the modem node are gone (modem shut down or crashed). */
-
-That disagrees with the new comment here. In net/qrtr/ns.c,
-ctrl_cmd_bye() sends a BYE to every local server whenever any node
-goes away.
-
-Should the header comment be updated to match?
-
-> +	if (ipa_qmi->modem_sq.sq_family == AF_QIPCRTR &&
-> +	    node != ipa_qmi->modem_sq.sq_node)
-> +		return;
-
-[Severity: Medium]
-Can a BYE for another node still stall the handshake before this
-check takes effect?
-
-Only ipa_client_new_server() sets modem_sq.sq_family. It runs on
-client_handle when the modem's IPA service appears. The modem's
-INDICATION_REGISTER request arrives separately, on server_handle:
-
-ipa_server_indication_register()
-    ...
-    if (!ret) {
-        ipa_qmi->indication_requested = true;
-        ipa_qmi_ready(ipa_qmi);
-
-Nothing orders these two events. They come in on different sockets,
-and each qmi_handle_init() allocates its own ordered workqueue.
-
-Suppose the modem sends INDICATION_REGISTER first. A BYE for an
-unrelated node then arrives before NEW_SERVER is handled, for example
-from another remoteproc stopping, an MHI IPCR channel being removed, or
-/dev/qrtr-tun being closed. sq_family is still 0, so this check does
-not fire and indication_requested is cleared.
-
-On initial boot, ipa_qmi_ready() needs indication_sent, which is only
-set while indication_requested is true. Would ipa_modem_start() then
-never be called, leaving the modem netdev missing?
-
-The commit message says:
-
-    Until the modem's QMI service has been seen its node is not known,
-    so keep resetting on any BYE in that case, as before.
-
-However, ipa_server_indication_register() receives the modem client's
-sockaddr in sq, so the modem's node is known at that point. Could the
-server request handlers record that node, so the check here also covers
-this window?
-
-The commit message also doesn't mention that indication_requested is
-cleared in this case.
-
-It isn't established whether real modem firmware sends
-INDICATION_REGISTER before the AP has handled NEW_SERVER, so this may
-be hard to hit in practice.
-
-[Severity: Medium]
-Can this check race with ipa_client_new_server()?
-
-ipa_server_bye() runs on server_handle's ordered workqueue and
-ipa_client_new_server() runs on client_handle's, so the two can run at
-the same time on different CPUs. Neither one takes a lock around
-modem_sq or the handshake flags.
-
-Take the case where a BYE for an unrelated node is handled while
-modem_sq is still zero, either at first boot or just after a modem
-restart has reset it:
-
-CPU1 (server_handle wq)
-ipa_server_bye()
-    sees modem_sq.sq_family == 0 and falls through
-
-CPU2 (client_handle wq)
-ipa_client_new_server()
-    ipa_qmi->modem_sq.sq_family = AF_QIPCRTR;
-    ipa_qmi->modem_sq.sq_node = svc->node;
-    ipa_qmi->modem_sq.sq_port = svc->port;
-    schedule_work(&ipa_qmi->init_driver_work);
-
-CPU1
-ipa_server_bye()
-    memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
-    clears modem_ready, indication_requested, indication_sent
-
-system_wq
-ipa_client_init_driver_work()
-    qmi_send_request(qmi, &ipa_qmi->modem_sq, &txn, ...);
-
-qrtr_sendmsg() returns -EINVAL for a zeroed sockaddr. The same happens
-for a torn one, if the plain stores and the memset interleave. Nothing
-sends INIT_DRIVER again until the modem's service reappears. Isn't
-that the same stall the commit message says this patch fixes?
-
-The window is only a few instructions wide. The memset racing with
-new_server was also possible before this patch.
-
-Would a lock that serializes modem_sq and the handshake state across
-ipa_server_bye(), ipa_client_new_server(),
-ipa_client_init_driver_work() and the server request handlers close
-this race?
-
->  	/* The modem client and server go away at the same time */
->  	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
->
-
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 142cccba907e..453e3cc728cc 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -2771,6 +2771,17 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
+ 		err = mlx5e_tc_verify_tunnel_ecn(priv, f, &match_inner_ecn);
+ 		if (err)
+ 			return err;
++	} else if (dissector->used_keys &
++		   (BIT_ULL(FLOW_DISSECTOR_KEY_ENC_KEYID) |
++		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV4_ADDRS) |
++		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV6_ADDRS) |
++		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_PORTS) |
++		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_CONTROL) |
++		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IP) |
++		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_OPTS))) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Tunnel keys are only supported on tunnel devices");
++		return -EOPNOTSUPP;
+ 	}
+ 
+ 	err = mlx5e_flower_parse_meta(filter_dev, f);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207034316.310232-1-muralikrishna2444b%40gmail.com
+2.43.0
+
