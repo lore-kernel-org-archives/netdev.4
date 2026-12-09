@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796882258;
-	b=k5uvmzVWydK2hpXY1mt9iDV/PjGVcrzQoXPwSkjZaE1VLrlqlu+jk8IuyAuXyCfV+l8s
-	 XWHgMPLaNBaYxtkA06CmzdRpJ1qUR0T8nSUszb5xLtbz48SPpx7uhkflJlP1nATdIsfQU
-	 Ky4qTVsLXw+EgnxFsfHRsT+by51CEi15mSzRNsOuvUxvvpRyDolmJE+SS81gf5ZeZwzBi
-	 W5AldSzuLzqV2FYvlhrefaXYk+oLeumqXFvaumoMwfu0c3aKtmtyuN51BZH/rPcA/+nnS
-	 egxEO9IFu8ySOWR4q9qWqd0/FgrWSuov2+P6RUIrG7hQg7sN86e+bW0uVdQsBK6fkMw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796882291;
+	b=ObQE3kSZk9td/JlL0VabMlOmiP8ibRRGO6BAsvOEl4/qmdj3uuVlBBFzDircUe9xpQ+Q
+	 YgPBIl7FvPN9iJj91N9F8sEkgtEBgsnakr9zDYCZwK2aWw4Vfd0VosN2CrUVM+gqkrt1H
+	 RvXP8gWKXJBHaczrHcK1jdzoHXzqAaHVXnrN4oxAu9gS9sWb1GY2Caz7rvM0EKhTVYymJ
+	 Z0ZybSomSOUmhwbQKTeIahuHr1qs/Bg2QdQTUeag9pTr9SzbATMbnjN3DuyrJbtFqvKoB
+	 I/vEYGvqLBV37tPPylreK3XyKHf4QAj9b6dji2G10NxiS5/M2LyHaIG85FW3+s7OGpg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882258;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gwE0Wo/XNV1TkE9HWIrPASGXwa6CjEZcUkcJwuY658Q=;
-	b=4ZhHxSbwOoW035lZx0X+3kP2YFRW0xFVt8CLQDq77cXmBGa3P9jMowLyd5W7eVf5lV0O
-	 LBMBOQwjAEaG99clYy0SLaY0wLpwev5hD2VO7JtevKtkW28MA/OU3rw0yO0daovs2NGdI
-	 IFBLNHSofFFNnuEo07kcpb+ICnVCRJlolEcvoRBIZvttNtL5fGXfv70tAmjpk6GiPWVHj
-	 St/dsxIbnzBT/tgfF9AozRTm/a5gmXBObnzC9JUYKxQ9SGgxhltUWbz8WRfFdVke+fjnl
-	 MQA/jIRL5BPJXEr4OMooYVHfTrCekoexdeUJB3dZHaaH67MKhAuqoFH3RSIKw3SYNXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882291;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uD2ZVO5M/obk1kkeZZHm0jbgpkRUZCnVAli6tS7qCpk=;
+	b=o49Sd9i6n7Y+LmlYs7P+0jxHdZE1/1dPaQFbVo8EndPZ5JzI1mF9fGZTCJpwlueqlxzS
+	 FDd4nN/WduKBo7qI9c/tJX1hJuRU0lvUm7bEPxgxmtOxy0ECFMvqew+SWIvBoJQUB5i74
+	 JkEEFkhkU0fwsqk1DPC7PLFWllN8owNTVrZlhYYWmku3Cw726ZVSsJ3relPoeNA4P6Jyn
+	 QW5fUNHd1RmQGNQXbMTQ42DZ6E9KrMZ9Tgn8XVw+ZqQq+X+8ZODXk/RdjjOz3KvO2MVRG
+	 zBFTK9bYr6u9uvJyLACzye+WjVo0B1yc5mG8QORmATf5G+qYVv+4SzHxqjAl6pYXtkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sN/s4eSt";
-	arc=fail smtp.remote-ip=209.85.160.43
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zn2KpFbV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E2C606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 05:58:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zn2KpFbV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796882291;
+	b=Sjm4y77fxbnJbWXEsJ0i5OiJ1Ua4yoOwVQdG300AxdItW6gZx9QNzcdKfeLnenlxMwDH
+	 LGikw5lAQlOP1rfbML8TuvJNkUnaHw6e6x7LUk4aZOPwsPYFjTQYegNyb6fJJ+mzyswB7
+	 cu2Vl37ODiy/UCtzbmNBpLMaQC64kyYacRYDVqjkfnmqbfhXbPHhKUKs6ecNcT4gpb31F
+	 7yTz2+4rjMu/D5mucnXTipXOaBqDMVKhkn+ZREbtfw5P9DkxiU8ngHDxU8ANgdhY7AxY0
+	 y3Ooc/3+34xbVBQqKm7wCWlwejgkAqXDnLnqcHnw/cPMopEO0oeOcmqmUkyUWaLNrQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796882291;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uD2ZVO5M/obk1kkeZZHm0jbgpkRUZCnVAli6tS7qCpk=;
+	b=KkJyPeO+R3QKu+NoOccMusdBVocK77UsqBtmO9opG8PIWPYlYF1SyvB2m/pOj637KdZO
+	 kKOABJpDFH8yf8PhRS1aJ2RSvNWlyti68Xydb7VDAOhTCz2xQ7lQEmuJHINkWUFIKlwjX
+	 XHwwv2O25jqosiqBtAEs7yOUQNvsYoKA+ipYua/pnx+9AkzvtYTqwMQqERWAnkwMmoSdm
+	 6mZkhEOx/uqvUK2fpjZmPFyvDrYB96ZPoZsQ0DUvvPodyxJGfUIhE2AaWopLSh7Aq4x7I
+	 1yK7F6AWBfsvt5Xrje3n3mF/QO+WsrOmi2nuUSnO09UCG9skylK8npCOsiaWZ7WYUeg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CC2606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 05:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CC2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sN/s4eSt
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-483c607ccb4so128895fac.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 21:57:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796882257; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WG2GzNIEzn0Qv4VylYNjlSy7O0xszs0L8DuwX7ayQNE0r0uAsWmyXvZDF+DwGqGDUe
-         kL2Okjv9E0j6JTDDu9PinCjt2Vm3ZWagfBwGN2X73GXG/4qIdNXTKLvgnhjbCvgKBjqx
-         wP6EBacXN4LvnQfuNDDQ7buPg20AaZb2Zm91UkWkfXv1nZc6hovvVGIvP6ZoReugutR+
-         cbutEu7vdvofJJtsSf34tRtX+Ur08pJhkch1qGUMWFyRUIaAFBnvwBHzXTvYlucWv4ib
-         xSjDGvxWWWLBg2/ww/KnDpIfPZ2mkdyMFFBZZZQSjY4LzBNGQ6klg7d50cIEecA7ZSAj
-         jg2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gwE0Wo/XNV1TkE9HWIrPASGXwa6CjEZcUkcJwuY658Q=;
-        fh=QSXT2/a3q6eRjqMj2H0jnDBOzFbTfKwJieJNoOmmawE=;
-        b=e9QennckNxHsou5q5WCOkXpKAYdJ6y8bOcIeedKomDNcqU53WV+B7qcLLUW+wGbqQH
-         FIANd3Zjj7HUQH/qEgIHJ8xZZbiLiWTD7qhxJIYjKP/Hrq3/JxVYfe9Z9hgTpRvpzLzK
-         OAVCej7xw+3uEbqdfWQGNsmeH7xuAWm603vaD6xyuhTOzbypvB7qRJ18T9YoCmLVrJhb
-         hcTb3Zs7nimzf8FGHjHSNLkYeLHKBH3LbXSxZfkaOKgKbga/vAg0wtsPO8ZkAC0khGaR
-         l7QZaIGwjmeCEpQp/gKngRfuXz2uQ5JmlD8+He5l8BWs04p87jK8Qmaa9/S4859oDqUg
-         V8OQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796882257; x=1797487057; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gwE0Wo/XNV1TkE9HWIrPASGXwa6CjEZcUkcJwuY658Q=;
-        b=sN/s4eSt6E0VJ4CG8eyriFdSckxGNuY4TZ3QjYeSIXlA0N5Gu5waF2Z3dfF38Io8U6
-         jhDHgTiCYfk9IvT7HUJ4sjRZtk/Wy1Dz9cf4zPrh9zQSR1ISBur+RaYGrL/rTA0o8RGC
-         LYAz0TjU3q3yYaYElGPsyb3lRmUgzNsncthzfugsd6x8mrbdbqruEcfXoA8oA9sCHxMu
-         HFhMYP+OQRirOZ9dE7sqTeMPgOUZNH4vrH9JkV5dl1FMnbRYnECDosyoHCIB9Mg7g83p
-         6oIrXVWyjbDJTSc8NK8YpwAJK8rWr5K9N6Z5xpVtxDzhGgAwT8PyVgwZ7xtN6zrDkNGX
-         uCSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882257; x=1797487057;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gwE0Wo/XNV1TkE9HWIrPASGXwa6CjEZcUkcJwuY658Q=;
-        b=qbQZwHosHL2s9lqH4tkhgO4BcRjtUjmBf3pcDKEU+yvLqYkzibuewf1pwEhx/na/Yp
-         ib9anVulwdD3yZCx6kbmnai+7DOq+e9mYnbuqT6v57zDQwqJfNG6wq5bl/bvOTDAnrhr
-         5y2Pi+wlcYIDDONuTBpTwUAlWySNtecnrkuOttoRIt81Q968Xp8FR6jczYYG47Q58UkC
-         cWl7m1lfuV+u9kP0gF+W+Rb7YuZH6Mdo1lpl5d76789c97SXykSYofslINn7B+TovWIL
-         aEyTyANpgigpcys76W5ZZbh6BtbmFHTipR3A+OUkDKDlAUvVSLiMygKDn6f2efnl6d6M
-         /IvA==
-X-Forwarded-Encrypted: i=1; AL+hErHXJjLyCnDPTm5bNn7WumjzZDAc4amZrDBBpr6oSrZo0J45S6vA7BNKtNX9cnEre548XtztGtU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9L9c0haCjPk34/1noZVqdg0mR7JaUc3segNWuCIz3AyPxA/FlG
-	JvjiP2DPL7zZGA9k+y7AuevA5v7ny4vP9UH6VjWajHQIkMUZuZXUZ6I+pHzEOrnhdAgAfn/hlIy
-	SOLDXzNhDjMyvo9NKgjdbUq6tKtKcB3M=
-X-Gm-Gg: AZFdTZcPxycBz79qiNoWHyVyDQh8IuGEnfa8t+gna971o1w0MR6SgkWgPgGYQeim7jq
-	/wEpJkt9NshXK9DOAOxX5hUq3aLQurLsb4GRZsSsFKrZvxE6+P3JmaLjR8gyP7GWd94nF8ngUyO
-	aquOT9kqmBreb+4Nv8Lo7pyEWZN2ooZgGRwb5G7lvdbD/Spofz4t+oCCb1+UoDC9xg18dC5syEb
-	PwQDaTUhIK0ETMBRttcTgVZqivJ4bM38rRPSwREV0CLtDy7RFHOaO1+jGJGfL0kw310+EvYdlMR
-	xjKlKIaWpNxvDMlU1HR6dSfk1acL1pDrW6u9d3L5sGDB/GsKUjB+wlhoAZlrPgiznRTDAAfbx/W
-	azG4c1dJf43ftkGCEoEUUQff5ZqVHpnQMTGHaEhocBbW6e8vYzF7rZvzCraZWNhF9bEyKj/aND1
-	lYdZvl0w3uNxVukmYah51uB8Emnk4QQYyKDztyuAfh7Z2Ins1rfa1F0E99
-X-Received: by 2002:a05:6808:4f14:b0:56c:c450:7a6f with SMTP id
- 5614622812f47-57f93d5f96cmr5056097b6e.21.1796882257398; Wed, 09 Dec 2026
- 21:57:37 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id BC61B1F00936;
+	Thu, 10 Dec 2026 05:58:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796882291;
+	bh=uD2ZVO5M/obk1kkeZZHm0jbgpkRUZCnVAli6tS7qCpk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Zn2KpFbVmuD+KMqivlT6O5uucSur33QuMIOfdv24b2eeYVFvVbYxLLDMdk4L3Gct7
+	 MN+4vjF+xetM2tbCTaTKTsyR/eh9LWDZP+bsjAJEgLOSFW5yLMbZUMwyvL3NaDozUc
+	 ZI0vvIgFOxpXqf7v9G5ifQUNLjJjkxQdG3VhjEe8Lxbgw5g7amTEfWaLSe8vmkE9dn
+	 YNpp452m/T1U780JgexKygHHScW16BT0TBGD0yBGAA4GnCqgY0Q8CMe7jjzR3lgXpB
+	 LOqUG1aVhQ5pDBNH5dNtT2/uiIhzPDdjVyHD9kdjsvHTgwf3u6eB4PxAJEscxyMTa6
+	 yAzYU6plT3gog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 198B351DEE;
+	Thu, 10 Dec 2026 05:58:10 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,53 +79,163 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-exp-phy-rs-maybelocked-v5-1-d4aca7b67e1f@gmail.com>
- <179683164663.3148.12229908057690348687@kernel.org> <20261210.143843.900962606479825664.tomo@flapping.org>
-In-Reply-To: <20261210.143843.900962606479825664.tomo@flapping.org>
-From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Thu, 10 Dec 2026 14:57:25 +0900
-X-Gm-Features: Aa3M54phQDxeTXXESicaxEWUJzOIAgrDs2JFJZApBbheWQN73LWwjglJnljOuhI
-Message-ID: <CAGAB667-Ww9JD-YBS9-e6Bdcoj6C81p_DjssVLgYQVJN=vN4OQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v5 1/2] rust: net: phy: take &self in methods
- that do not need phy_device->lock
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: netdev-bot+sashiko@kernel.org, fujita.tomonori@gmail.com, 
-	tmgross@umich.edu, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, ojeda@kernel.org, 
-	boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com, 
-	lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, 
-	dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, 
-	acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch, hkallweit1@gmail.com, 
-	linux@armlinux.org.uk, netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-sched-flower-indev-v2c-v2-1-8ca0f8d95d1d@certik.com>
+X-B4-Tracking: v=1; b=H4sIAHAkGmsC/yWMywrCMBBFf6XM2oF2ikH9FXGRx8RESiKZGoXSf
+ zfR5TncezYQLpEFLsMGhWuUmFMDOgxgg053xugaA42kJppGFBvYoV/ymwvG5LhiJYvzWZnjSVl
+ PeoZ2fhb28fMLXyHxCre/lJd5sF17ss+MFkZTdLKhK+Hk1pwX7B72/QudYQ3GnwAAAA==
+X-Change-ID: 20261210-sched-flower-indev-v2c-396b586cf2a3
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Wed, 09 Dec 2026 14:13:33 +0000
+Subject: [PATCH net v2] net/sched: protect indev name lookup with RCU
+To: netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, vladbu@mellanox.com, sbrivio@redhat.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796875376; l=5126;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=Gua8mb0wsnF0Hb+x05s7YS9dTwQsiTk2L2EtmJbmcsA=;
+ b=CMZbOkfR1amQZKmdQK6Bd39rxd4RQi5jdNGCOF02M7537vctG6KTbftO8U6g2Ku4beqr2J1uP
+ jE0uMNtOQDaCElWA/j+iXZayMQL6OOwYNV65qRwxNSLxdcJ6OCjFQVz
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 2:38=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
- wrote:
->
-> > [Severity: High]
-> > Is the MDIO bus lock really enough here for C45 registers?
->
-> [...]
->
-> > Could C45 access stay on &mut self, for example by keeping only the
-> > C22 path available from a &Device? Or is there something that keeps
-> > phydev->drv stable during match_phy_device() that I am missing?
->
-> Right, I missed that C45 access uses phydev->drv. Let's change read()
-> and write() back to &mut self. No in-tree Rust driver implements
-> match_phy_device(), so nothing breaks.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Thanks. I'll fix it in v6.
+Flower filter changes can run without RTNL. tcf_change_indev() calls
+__dev_get_by_name(), which walks the netdevice name hash without RCU.
+Concurrent alternate-name removal can free a hash node while the lookup
+still follows it. An unprivileged user can trigger this from a user and
+network namespace and crash the kernel with a general protection fault.
 
-The [medium] issue is already dicussed in v4 [1]. I'll skip it.
-I'll also fix [low] comment issue and leave inlining out.
+Flower chain template notifications can also run without RTNL. Their
+dump path calls fl_dump_key(), which uses __dev_get_by_index() and then
+copies the device name without RCU protection. Concurrent device
+unregistration can free a device while that path walks the index hash
+or copies its name. A concurrent rename can also change dev->name in
+place while the dump copies it, even when RCU keeps the device alive.
 
-pw-bot: cr
+Look up the input device under RCU and copy its ifindex before leaving
+the read-side critical section. The fw and u32 callers can also use
+the RCU-protected lookup while they hold RTNL. In fl_dump_key(), look
+up the device by index under RCU, snapshot its name with
+netdev_copy_name() under the rename seqlock, and put that copy into the
+netlink message before leaving the read-side critical section. Export
+netdev_copy_name() so cls_flower also links when built as a module.
 
-Best regards,
-SeungJong
+A reproducer is available on request.
 
-[1] https://lore.kernel.org/all/CAGAB667-6_gX7_q13GvgmAZQGHNTqxxJ5_nWFLrpvA=
-42ZfAzBg@mail.gmail.com/
+Fixes: 92149190067d ("net: sched: flower: set unlocked flag for flower proto ops")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v2:
+- Protect the reverse lookup in fl_dump_key(), addressing Sashiko's
+  template-notification finding.
+- Snapshot the name with netdev_copy_name(), so a concurrent rename
+  cannot tear the dumped name.
+- Describe both unlocked paths and the rename race in the commit
+  message.
+- Export netdev_copy_name() for modular flower. net-next already has
+  the same export line from commit ef7b12deec78 ("tap: do not hold RTNL
+  in open(), release() and queue ioctls").
+- v1: https://lore.kernel.org/r/20261206-flower-indev2-v1-1-496d534e6161@certik.com
+
+Tested on net 39938b43216:
+- W=1 x86_64 builds of dev.o, cls_flower.o, cls_fw.o and cls_u32.o
+  had zero warnings on base and v2. With CONFIG_NET_CLS_FLOWER=m,
+  cls_flower.ko linked on x86_64 and i386 with zero W=1 warnings.
+  Strict source-diff checkpatch passed.
+- The original base race faulted twice in __dev_get_by_name(); final
+  v2 completed 60 seconds without a fault.
+- Template dump/device replacement ran 30 seconds on both kernels
+  without a fault. Rename stress completed 10,345 changes and 23,849
+  dumps on base, and 10,276 changes and 24,040 dumps on v2; neither
+  finite run observed a torn name.
+- Flower tdc: 4/4 passed on both. Both images booted and shut down in
+  KVM.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ include/net/pkt_cls.h  | 10 +++++++---
+ net/core/dev.c         |  1 +
+ net/sched/cls_flower.c | 12 ++++++++++--
+ 3 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+index 9382405b2ba..03f8262d1b1 100644
+--- a/include/net/pkt_cls.h
++++ b/include/net/pkt_cls.h
+@@ -568,19 +568,23 @@ tcf_change_indev(struct net *net, struct nlattr *indev_tlv,
+ {
+ 	char indev[IFNAMSIZ];
+ 	struct net_device *dev;
++	int ifindex;
+ 
+ 	if (nla_strscpy(indev, indev_tlv, IFNAMSIZ) < 0) {
+ 		NL_SET_ERR_MSG_ATTR(extack, indev_tlv,
+ 				    "Interface name too long");
+ 		return -EINVAL;
+ 	}
+-	dev = __dev_get_by_name(net, indev);
+-	if (!dev) {
++	rcu_read_lock();
++	dev = dev_get_by_name_rcu(net, indev);
++	ifindex = dev ? dev->ifindex : -ENODEV;
++	rcu_read_unlock();
++	if (ifindex < 0) {
+ 		NL_SET_ERR_MSG_ATTR(extack, indev_tlv,
+ 				    "Network device not found");
+ 		return -ENODEV;
+ 	}
+-	return dev->ifindex;
++	return ifindex;
+ }
+ 
+ static inline bool
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 4697b8197b4..fc8b79d604c 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -1244,6 +1244,7 @@ void netdev_copy_name(struct net_device *dev, char *name)
+ 		strscpy(name, dev->name, IFNAMSIZ);
+ 	} while (read_seqretry(&netdev_rename_lock, seq));
+ }
++EXPORT_SYMBOL_GPL(netdev_copy_name);
+ 
+ /**
+  *	netdev_get_name - get a netdevice name, knowing its ifindex.
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 23eba4a00a9..7b5a14cbddf 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -3477,9 +3477,17 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
+ {
+ 	if (mask->meta.ingress_ifindex) {
+ 		struct net_device *dev;
++		char name[IFNAMSIZ];
++		int err = 0;
+ 
+-		dev = __dev_get_by_index(net, key->meta.ingress_ifindex);
+-		if (dev && nla_put_string(skb, TCA_FLOWER_INDEV, dev->name))
++		rcu_read_lock();
++		dev = dev_get_by_index_rcu(net, key->meta.ingress_ifindex);
++		if (dev) {
++			netdev_copy_name(dev, name);
++			err = nla_put_string(skb, TCA_FLOWER_INDEV, name);
++		}
++		rcu_read_unlock();
++		if (err)
+ 			goto nla_put_failure;
+ 	}
+ 
+-- 
+2.43.0
+
