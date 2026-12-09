@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793627;
-	b=e9nHMS1D61LNj9nF6eK/MqsEP7uWpfVEe+lI6nqU8eUhhsGT4f6atLpvav0hKcVVKuUS
-	 phtd9ACtg7zvw1eIYvdSoOWI1kg5MpshG/TEZz2HWocCtgPgMDdFu9oHqXAIKGk/v9Ftn
-	 c0u9hhGMRm9arBGDTiYcom3qEmnZ8eYT08IzBl9zhscZYb5ogsMJOdpUJHeD4WrqY5bDJ
-	 3kV43v/RW4tBrpxO3i8jO3TBOrFhgqWkB9UtyS4F9IPhbR8vlhdJD2e+2ra/7+8+NWWcg
-	 Ix1rwEjRb+ZWpjr/OG6FRi+6oGymAsv/CNd3G8jpse3nG/wQ0XkqLMEe3Y+X7OsKAGw==
+	t=1796793628;
+	b=F7NjNUwU1+WCMLE1zqQpDDLJirHfF4/qf/flnTfAy7DkzAWTnXeCiOD7Ba1jpzigGBB0
+	 mdF8Ui2sBskpzZuW60pElc6tH/BlWW9ymXyfmYmU1TNiMSxhpBBh9qIEtm/I3MyqKVzlt
+	 J+WPPd7xobtpn7etZr+HIr2RKdjUwaSuBYZXElvoD0gr7dIH0Oocx/ef0m8Pq+SbdcnuO
+	 qXCWQsXLnauXVJL5NAX2wmjSe1XRAN+EwXSA+UUgDMok9N68UQDeDNdRZHlXgw/DVu072
+	 XVVqweawiPGnnoTGwbag3k2v7AeWlEwizbvqgH6FEROGqznS6VH6mTteAa08uSksriw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793628;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=2k91PGDkyfO0Z6G/982p7icu5n8inoTDA+rLfnsj+IE=;
-	b=AFMXU8UsfkhkYgh0iIzJkYHuBRbKzex3bx7ypou6LPsKs1vNC5wH2KkGEcd/XeYGIKyM
-	 6B50BGDzC6IwimKLI3dSeNdnMAxHjRdOZ9d7AtEDl7qstn8w6hphyQeI44A8yVI3DTG0+
-	 9c01HTtKOALnJlNoG58SlC+s78iQ2Sqv11T3fLjP7GySP/k3ed3ikbBWbXV2gLbkXPcE0
-	 La2U1fxEOZmnhThj1qVXV/uFFDTpngtaaQ00w3TvXgxNayp0Co8ZKAIKxUKYRfTf4kj5G
-	 Zv40jJ0v7SMfcbXCDymnKV+D1N5VoR+y0uoSuP/9HU/yn1d/FDgt/JFytCEXFeqOseQ==
+	bh=qf2ZY5NvhcE67JSADKA8dHTHAgyC/3qceSvZzOEbuEo=;
+	b=SD+BmiqTfeg9sH3ynp4nQAooTcmSlfyAoy77q2fpS/yPXi0JJOMAks8UD9qoC5yFQtM9
+	 PfX2iki3Vonko5Q9Af6PPcOnLY409bXtbeq4idVhi0lM5zKkvcgGXuXFFvX0ncbBPBzlE
+	 VWzcgWr9psGcwHJ3OunYUJrmLH6WyBP/ejF7+kc29DLXh2nE7tWiGcktmqoE9p7JysloU
+	 +nZS7yqdUqKltgJElyR/adghY1l5nF4iIuJCGiBwu0UvIEIdYidE79N9HfoDgcsWXU9mV
+	 ul0amF1N2+AFzboUaSaoC59+X3Ql/pxwTrNJas7nba8E7Bp65/DPFC7hafB0qcMy1MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ8C0PXD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkDlbSiz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49065606A32D;
-	Wed,  9 Dec 2026 05:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B9D606A320;
+	Wed,  9 Dec 2026 05:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ8C0PXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF0171F0092B;
-	Wed,  9 Dec 2026 05:20:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkDlbSiz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6251A1F00A11;
+	Wed,  9 Dec 2026 05:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793626;
-	bh=2k91PGDkyfO0Z6G/982p7icu5n8inoTDA+rLfnsj+IE=;
+	s=k20260515; t=1796793628;
+	bh=qf2ZY5NvhcE67JSADKA8dHTHAgyC/3qceSvZzOEbuEo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=aQ8C0PXDHPOFLj/5ql+dLoTadFYMH3gtVLia+DtzwQzQcxqM5hbAXuaSp1nWs+zyC
-	 UgPtV5XhOz76L8/SimkmNv1Cs1sUSeWzdRT/ivbJkjsApC43Ta60ZTIxkwkGmVRIby
-	 C2OQzloMnItwMS8sqT83SvUoaszQLZsfzYC08jrkE19BNIpPOG5DV/YRt57H9DE0GX
-	 T2k25zGpirI2pwZlULS5cAQvD0yOvvey0E42U7O9QORtoEfAh0JE2GWePvx9nMUaiw
-	 v+CxUo4oY2wg/fkKtOX7uaEMFn35ayuR94pNL4ZK3mliHZzn2Zi6vdbjG/d9VOtfBI
-	 yggcuzjgGxM8g==
+	b=fkDlbSizY4QogP95/zFMk2csjKl/IrKgD4TVfsYq/q0MgeaZLGCyR9s9PgmmEHGob
+	 ZrDgCfIoVfQ/W367En+6a0eCEzVN+vLMYx06/B4HfLbLYz2VtSK8XP3Kx6r4oS/cQb
+	 /XDfI0Zgmg81hiR9SBlOhoFMPe1PkDK2evXxcN+hUsd/fN1hDN1RGq6ioRBAYRgowK
+	 Ib/o7P4/8IDxKJHNj2xG2dwjKdGXlZQeMJU9mZ5ewNXLI7vCQSYQdqf8dNvRxksHr7
+	 vEWF8aV8JHqLiU6uf+Xd0y8Gh7wldO2+RldIGK2kO5YCzsMioPqV8e7F1OIaBQjO0o
+	 TwSTiNbTB4xTg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3EA23808236;
-	Wed,  9 Dec 2026 05:20:26 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BD23808236;
+	Wed,  9 Dec 2026 05:20:28 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] selftests: nettest: reject negative and
- out-of-range
- values
+Subject: Re: [PATCH net v2 0/2] ieee802154: hwsim: fix PIB lifetime during
+ teardown and error unwind
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679362539.1636849.4101944937261756589.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:25 +0000
-References: <20261201133729.21727-1-zhangminghui01@kylinos.cn>
-In-Reply-To: <20261201133729.21727-1-zhangminghui01@kylinos.cn>
-To: Minghui Zhang <zhangminghui01@kylinos.cn>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, horms@kernel.org,
- dsahern@kernel.org
+ <179679362689.1636849.10280213971383160558.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:26 +0000
+References: <20261206080036.2769662-1-roshaen09@gmail.com>
+In-Reply-To: <20261206080036.2769662-1-roshaen09@gmail.com>
+To: Roshan Kumar <roshaen09@gmail.com>
+Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
+ miquel.raynal@bootlin.com, alex.aring@gmail.com, stefan@datenfreihafen.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, alhouseenyousef@gmail.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  1 Dec 2026 21:37:29 +0800 you wrote:
-> str_to_uint() narrows the unsigned long returned by strtoul() to int
-> before checking the requested range. That conversion is
-> implementation-defined for out-of-range values; on 64-bit systems, for
-> example, 4294967296 wraps to 0. A malformed or incorrectly generated
-> numeric argument can therefore make nettest run with a different DSCP
-> field, protocol, port, or timeout instead of failing, potentially
-> invalidating a test while it appears successful.
+On Sun,  6 Dec 2026 13:30:34 +0530 you wrote:
+> Miquel asked me to forward Yousef's teardown fix after no v2 was posted.
+> Patch 1 preserves Yousef's authorship and existing Signed-off-by. It moves
+> the final PIB lookup and free after unregistering the hardware, uses
+> rcu_access_pointer() as requested, and corrects the Fixes tag after checking
+> the file history.
+> 
+> Patch 2 fixes the related error unwind issue reported by Sashiko. Once the
+> PHY is published, a callback can replace phy->pib and queue the original
+> object for RCU freeing. The unwind must therefore free the final published
+> PIB rather than the stale local pointer.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] selftests: nettest: reject negative and out-of-range values
-    https://git.kernel.org/netdev/net-next/c/35b09b51e3e2
+  - [net,v2,1/2] ieee802154: hwsim: free PIB after unregistering hardware
+    https://git.kernel.org/netdev/net-next/c/567ca6aba05e
+  - [net,v2,2/2] ieee802154: hwsim: free the current PIB on registration failure
+    https://git.kernel.org/netdev/net-next/c/cff89fef3c2c
 
 You are awesome, thank you!
 -- 
