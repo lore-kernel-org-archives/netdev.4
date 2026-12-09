@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819017;
-	b=abla4iZj9Bac2BdOf+oRrzM93sxRbnsIPQntDR99CCQ2IPjN2Et34xHx36NCVGd9nJtM
-	 i7m5p/+JxPtKGYqJHB3DHaB5l1uRcVmgZdsXMkVTcYqRMCc5BUM3sm24cA2+ZSmvD3AKY
-	 Qv/ITcN3xJWQxqxmktmu4a60vEysk36YqsOHH3rF0vZGsOaS34KM5uQC3dK2ITSH1PY0v
-	 FHYtJ4ZxDzjjDBvWTf0+vQ+5gtUZFbGmFYSFqI4fHYTwi9ZD82OggA5u9ur4o/V8ZeZMZ
-	 zqripjixhnk7Zd2LqCMJqStUvPav/AwJyneGfuYlFbXb9pZpYVGRIIazkxHIr6uZt9w==
+	t=1796819215;
+	b=hOJkmzX5kZIrUHKFFpobH7pxkULF8S0rj9gb8Z7D5OS1P8/eE78gJUjMJ3pM1kbaI0ss
+	 jVW7jHOejLFYReOlBenlUHvv+VE1trJ4CVGtg59d+ltrasSTDG225gkkGk5a5UiAVu+aY
+	 /NXQwiVZDtH2aNOPvsSjKLd2ktap34RjqqA4IWxVT1d5uSy0egnWNSNhS5PUEYc3LVVad
+	 SHZCdf1yMnJ0dNNiEBkslppWiEzeX+e1EWWew6swy9UNhwMnNzgFVVIard4AAbnH+Kmcg
+	 WfmIAJ4fiUuLen/9GzMA1ZvFwsBp7YvXKscl5ga/SXG0OU9G2rj3uspXJ3kKYJNQUWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819215;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wCIJR/L+KNlyg6PrdKhDSgdJ/8oj4bwDGAOFgCEfpwk=;
-	b=XDxswkTjdF4KpZWEyJnhO6q4AoTnSwS1b26GCvx4dBblD/jz6qHECTA51/DPnEPE7aRT
-	 f03mcnyWi1mxTfsoGbHyBHa54EqsILQzG51YAvbA+rO+zsA5RYrn7tj4xFuPrYpEN0dE8
-	 tmt6anRQsXA41+gJcLjM2qdEJYDd8NwxAmKGQVyHFLZNA5cruNaiPsJaU1LempBMnyvQO
-	 IuZm/7/hg1OROlpl9RePVBhLuecOXzFU9l7Gx6RlPdGb6P8ENPtn/q8+nIcE8x8zb61EK
-	 Qr2knYk0ztepJxuteieE+5iBMqotBwec4Al6i7fTb3Wvyc5pCnpHLjk9LdRLoU8kAJA==
+	bh=KizH+yDiE8QLz/btRgq0kW8lsCLAW9KwtNbPMiO0sQw=;
+	b=iv9CvP+OhwYN6z1IGIYJbixq1zFHLQ+LKS/94jOlX9v5EknJVKOwCP/WLY1mjt17z/1G
+	 2pBa+pHMPtuieaoeW+iOZLv5xooPiqD5tp+Awk30SWpUOySfHf5Z47MUA/b5sQqH9EypN
+	 /WTM+G9qXvw0BvUaaUgLvgOAbe+DoIKqosQwtBSRMiYlQOpqXSp0bysL6qk9j6EQ+ry6V
+	 +3ei59nzYGuBCdwGuGG0NQAHl2KhfTTtDU3mM1Zg8oejDwjgrJihaQysRxy0qFN7k0Fpt
+	 GqaZcLo/BvC7BukOfK4nujnXVi2mOC5jwcFNEImzR2waOl2r6yM95QCvDfKlUtyApmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vmvv/mqv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lsqp/aLN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207CD606A686;
-	Wed,  9 Dec 2026 12:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA419606A31D;
+	Wed,  9 Dec 2026 12:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vmvv/mqv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876601F00A10;
-	Wed,  9 Dec 2026 12:23:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsqp/aLN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84CC81F0092B;
+	Wed,  9 Dec 2026 12:26:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819016;
-	bh=wCIJR/L+KNlyg6PrdKhDSgdJ/8oj4bwDGAOFgCEfpwk=;
+	s=k20260515; t=1796819215;
+	bh=KizH+yDiE8QLz/btRgq0kW8lsCLAW9KwtNbPMiO0sQw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Vmvv/mqvBWPU37HLNUpFoT9AvDLXRLzbrGNbmytC7Q9bjNjFjGdLS/OK8XqxXcLES
-	 klmAaQZaqbUO5Fn5MFygNlU2/x/pem1vg2XeawE6Cv0pLcATnzCZFB0FbF3bg8jRaV
-	 FIPQiH0lUxeQF8Z8s7V3bRS/H1W9CsocEjAFixzQ4F0jhkOC8YIZ2GweA3s3B3OL8u
-	 lHpddk6XLdMrUR3SiGy1gHM30ydttQP99m3h3nEJ6D7ku3sWriUhcyc1gsHpL6VINE
-	 zFjVms5Ia9soMJZLR/FQdiPF3hNcynT2MbR/MY15B3smIjsfxg8ufwcXjUW71Ud8We
-	 w5FDueuQlLROg==
-Subject: Re: [PATCH net v4 8/8] net/smc: switch the cursors of a connection in
- SMC_APPCLOSEWAIT1
+	b=lsqp/aLNm17vils8N9stpy4C/fjVjYEdulBga3u1CIJsibhIydAsqevv2pGH5Uy6o
+	 qU4+XFAib4PnCT3xh9Vs3DeWCafNrj0S6tw6se9HNXEOBKObTZ4kRYJ+3NgE7f/+3A
+	 2k67Nn8R7JnHVTvb1b9t+RrVbSuTb3g5kQOpIEXOv+K8xPXyngLFw/YeKQnr4FH0GQ
+	 jd1um1SjolzL/j7e2lM6hgVTffzLWHal3knaBAajOW9JXhcLbNMv1xVNWjhVtnpaVf
+	 iensfiBxtw8Xcwj/GbLehOzbGCJNw40ktsy3fCgwVsk0DwZmJsXXHPWD7jaFwTZFua
+	 QldGkhlaPZcpQ==
+Subject:
+ Re: [PATCH net v2] tcp: fix scheduler starvation in tcp_sendmsg_locked()
 From: netdev-bot+sashiko@kernel.org
-To: hexlabsecurity@proton.me
-Cc: alibuda@linux.alibaba.com, pabeni@redhat.com, davem@davemloft.net,
- dust.li@linux.alibaba.com, kuba@kernel.org, sidraya@linux.ibm.com,
- willemb@google.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
- horms@kernel.org, ubraun@linux.ibm.com, netdev@vger.kernel.org,
- raspl@linux.ibm.com, guwen@linux.alibaba.com,
- guangguan.wang@linux.alibaba.com, tonylu@linux.alibaba.com,
- linux-rdma@vger.kernel.org, wenjia@linux.ibm.com, hidayath@linux.ibm.com,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 12:23:35 +0000
-Message-ID: <179681901510.3148.16651955600453127755@kernel.org>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
-References: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
-X-sashiko-severity: High
+To: tahsin@meta.com
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, sgzhang@google.com, joe@dama.to,
+ stable@vger.kernel.org
+Date: Wed, 09 Dec 2026 12:26:54 +0000
+Message-ID: <179681921405.3148.17358329146890884648@kernel.org>
+In-Reply-To: <20261206112432.2391601-1-tahsin@meta.com>
+References: <20261206112432.2391601-1-tahsin@meta.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -72,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,216 +76,140 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete.
-- [High] Taking SMC_APPCLOSEWAIT1 off the fast-path list sends half-
-  closed connections down the slow path of smc_switch_conns().
-- [Low] Claimed race: smc_switch_cursor() runs after close() has
-  cancelled tx_work but before SMC_CLOSED is set.
+- [Medium] The commit message says the fix calls cond_resched() at least
+  once per drain "without restoring the old per-SKB frequency".
+- [Low] The commit message limits the upstream caveat to "PREEMPT_NONE is
+  unavailable on arm64 starting with v7.0, so this arm64 reproducer does…
+- [Low] The subject "tcp: fix scheduler starvation in
+  tcp_sendmsg_locked()" understates the scope.
 
 --
 
-net/smc: switch the cursors of a connection in SMC_APPCLOSEWAIT1
+tcp: fix scheduler starvation in tcp_sendmsg_locked()
 
-This commit removes SMC_APPCLOSEWAIT1 from the list of closing states for
-which smc_switch_conns() only moves the link reference. Connections in that
-state now go through smc_switch_cursor(), like SMC_ACTIVE ones. That path
-resends in-flight writes, sends a failover validation CDC and bumps
-tx_switch_gen.
+This patch changes __release_sock() in net/core/sock.c so that
+cond_resched() is called at least once for every non-empty backlog drain.
+If the first backlog batch has fewer than 16 SKBs, cond_resched() is
+called when that batch ends, and later calls are spaced 16 SKBs apart.
 
-Closes: https://lore.kernel.org/all/sashiko-outbox-249474@kernel.org/
-
-> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index a32f676b19f81..a4783d73bd375 100644
-> --- a/net/smc/smc_core.c
-> +++ b/net/smc/smc_core.c
-> @@ -1165,11 +1165,13 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
->  		/* conn->lnk not yet set in SMC_INIT state */
->  		if (smc->sk.sk_state == SMC_INIT)
->  			continue;
-> +		/* not SMC_APPCLOSEWAIT1: data can still be sent there,
-> +		 * see smc_tx_sendmsg() and smc_tx_sndbuf_nonempty()
-> +		 */
->  		if (smc->sk.sk_state == SMC_CLOSED ||
->  		    smc->sk.sk_state == SMC_PEERCLOSEWAIT1 ||
->  		    smc->sk.sk_state == SMC_PEERCLOSEWAIT2 ||
->  		    smc->sk.sk_state == SMC_APPFINCLOSEWAIT ||
-
-[Severity: High]
-
-The new comment gives "data can still be sent there" as the reason for
-taking the slow path. Doesn't that also hold for states still on this list?
-That includes SMC_PEERCLOSEWAIT1, SMC_PEERCLOSEWAIT2, SMC_APPFINCLOSEWAIT,
-SMC_APPCLOSEWAIT2 and SMC_PEERFINCLOSEWAIT.
-
-smc_close_stream_wait() only waits for smc_tx_prepared_sends() to reach
-zero. That compares tx_curs_sent with tx_curs_prep, so the writes are posted
-but not necessarily completed. It also returns at once when timeout is 0
-(PF_EXITING), and it stops early on linger expiry, a signal, sk_err or
-conn->killed:
-
-net/smc/smc_close.c:smc_close_stream_wait() {
-	if (!timeout)
-		return;
-
-	if (!smc_tx_prepared_sends(&smc->conn))
-		return;
-    ...
-}
-
-smc_close_active() and smc_close_shutdown_write() then post the close CDC
-on the same link. The socket moves to SMC_PEERCLOSEWAIT1, SMC_APPCLOSEWAIT2
-or SMC_PEERFINCLOSEWAIT:
-
-net/smc/smc_close.c:smc_close_active() {
-    ...
-			rc = smc_close_final(conn);
-			sk->sk_state = SMC_PEERCLOSEWAIT1;
-    ...
-}
-
-smc_tx_sndbuf_nonempty() does not check sk_state. smc_cdc_msg_recv_action()
-calls smc_tx_pending() whenever the peer advances its consumer cursor. So
-queued data keeps going out in these states too.
-
-Suppose the link fails while such writes or the close CDC are posted but
-not completed. The fast path leaves tx_curs_sent and local_tx_ctrl.prod as
-they are. smc_cdc_tx_handler() never credits the flushed completions, and
-nothing rewinds tx_curs_sent. The next CDC on to_lnk would then carry a
-producer cursor that covers bytes whose RDMA writes were flushed on
-from_lnk.
-
-Could the peer then deliver stale RMB contents as stream data? Or could it
-never see the lost close indication, so the connection hangs?
-
-The u16 wrap sndbuf_space overflow does seem limited to SMC_ACTIVE and
-SMC_APPCLOSEWAIT1, since SEND_SHUTDOWN blocks new sendmsg() in the other
-states. smc_switch_cursor() skips the validation message only for SMC_INIT
-and SMC_CLOSED.
-
-Should these states take the slow path too? If not, could the commit
-message explain why they are safe to leave on the fast path?
-
-> -		    smc->sk.sk_state == SMC_APPCLOSEWAIT1 ||
-
-[Severity: High]
-
-With this line removed, SMC_APPCLOSEWAIT1 connections take the slow path
-of smc_switch_conns(). That path drops conns_lock and can sleep in
-smc_cdc_get_free_slot():
-
-net/smc/smc_core.c:smc_switch_conns() {
-    ...
-		sock_hold(&smc->sk);
-		read_unlock_bh(&lgr->conns_lock);
-		/* pre-fetch buffer outside of send_lock, might sleep */
-		rc = smc_cdc_get_free_slot(conn, to_lnk, &wr_buf, NULL, &pend);
-		if (!rc) {
-			...
-			smc_switch_link_and_count(conn, to_lnk);
-			rc = smc_switch_cursor(smc, pend, wr_buf);
-    ...
-}
-
-After the sleep, nothing checks conn->freed or whether the connection is
-still registered.
-
-In SMC_APPCLOSEWAIT1, when the peer has already closed, the application's
-close() frees the connection right away. smc_close_active() sets
-SMC_CLOSED, then __smc_release() calls smc_conn_free().
-
-The commit message says "While the link group is listed, a close() that
-meanwhile frees the connection waits in smcr_buf_unuse()". What happens
-when the link group is not listed? smc_conn_free() then skips
-smc_buf_unuse() entirely:
-
-net/smc/smc_core.c:smc_conn_free() {
-    ...
-	if (!list_empty(&lgr->list))
-		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
-	smc_lgr_unregister_conn(conn);
-    ...
-		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
-    ...
-}
-
-Inside smcr_buf_unuse(), smc_llc_flow_initiate() also returns -ENODEV if
-the lgr is delisted during its wait, so the wait is skipped there too.
-
-A remote peer can delist the lgr while the switch runs.
-smc_llc_process_cli_delete_link() handles SMC_LLC_FLAG_DEL_LINK_ALL by
-calling smc_lgr_terminate_sched(), without taking llc_conf_mutex. At the
-same time, smc_link_down_work() can hold llc_conf_mutex for the switch
-without being inside an LLC flow.
-
-If the switch then gets a slot on to_lnk before lgr->terminating is set,
-smc_switch_link_and_count() runs on a freed connection:
-
-net/smc/smc_core.c:smc_switch_link_and_count() {
-	atomic_dec(&conn->lnk->conn_cnt);
-	/* link_hold in smc_conn_create() */
-	smcr_link_put(conn->lnk);
-	conn->lnk = to_lnk;
-	atomic_inc(&conn->lnk->conn_cnt);
-	/* link_put in smc_conn_free() */
-	smcr_link_hold(conn->lnk);
-}
-
-Does this put from_lnk a second time? That could underflow the refcount or
-trigger an early __smcr_link_clear().
-
-The hold on to_lnk would never be dropped either, because a later
-smc_conn_free() returns early on conn->freed. Could that keep
-smcibdev->lnk_cnt from reaching zero? smc_smcr_terminate_all() would then
-block forever in wait_event(smcibdev->lnks_deleted, ...) on RDMA device
-removal.
-
-There is also an edge case in the listed case. smc_buf_unuse() releases the
-sndbuf before it waits for the RMB. For an is_vm sndbuf with is_reg_err
-set, smcr_buf_unuse() calls smc_buf_free() and leaves conn->sndbuf_desc
-dangling. Can smc_switch_cursor() then read conn->sndbuf_desc->len from the
-freed descriptor?
-
-The same window existed for SMC_ACTIVE through peer-driven frees. The
-difference is that in SMC_APPCLOSEWAIT1 a single local close() frees the
-connection at once.
-
->  		    smc->sk.sk_state == SMC_APPCLOSEWAIT2 ||
->  		    smc->sk.sk_state == SMC_PEERFINCLOSEWAIT ||
->  		    smc->sk.sk_state == SMC_PEERABORTWAIT ||
+> tcp: fix scheduler starvation in tcp_sendmsg_locked()
 
 [Severity: Low]
+This isn't a bug, but the only change is in __release_sock() in
+net/core/sock.c, which is not specific to any protocol. It changes yield
+behaviour for every release_sock() and __sk_flush_backlog() caller, in
+every protocol that uses sk_backlog (TCP send and receive, MPTCP, SCTP,
+TLS and others), not only tcp_sendmsg_locked().
 
-One more question about the new slow path for SMC_APPCLOSEWAIT1.
-smc_close_active() cancels tx_work once before it sets SMC_CLOSED. Can
-smc_switch_cursor() then queue tx_work again and post a validation CDC
-after that cancel?
+The two earlier commits that changed these lines, 16c610162d1f and
+c4e4056b2135, both used the "net:" prefix.
 
-net/smc/smc_core.c:smc_switch_cursor() {
-    ...
-	if (smc->sk.sk_state != SMC_INIT &&
-	    smc->sk.sk_state != SMC_CLOSED) {
-		rc = smcr_cdc_msg_send_validation(conn, pend, wr_buf);
-		if (!rc) {
-			sock_hold(&smc->sk);
-			if (!queue_delayed_work(conn->lgr->tx_wq, &conn->tx_work, 0))
-    ...
+Would a "net:" subject that names the __release_sock() change be more
+accurate for reviewers and stable backporters?
+
+> PREEMPT_NONE is unavailable on arm64 starting with v7.0, so this arm64
+> reproducer does not apply to current upstream. The fix remains relevant to
+> affected stable branches.
+
+[Severity: Low]
+Is this limitation really specific to arm64? In kernel/Kconfig.preempt,
+PREEMPT_NONE depends on ARCH_NO_PREEMPT and PREEMPT_VOLUNTARY depends on
+!ARCH_HAS_PREEMPT_LAZY. sched_dynamic_mode() also accepts only "full" and
+"lazy".
+
+Under CONFIG_PREEMPTION, _cond_resched() does nothing:
+
+include/linux/sched.h:
+#else
+static inline int _cond_resched(void)
+{
+	return 0;
+}
+#endif
+
+x86, arm64, riscv, powerpc, s390 and loongarch all select
+ARCH_HAS_PREEMPT_LAZY, so this patch seems to change nothing on those
+architectures upstream. Upstream, it would only have an effect on
+ARCH_NO_PREEMPT architectures (alpha, hexagon, m68k without COLDFIRE) or on
+non-lazy architectures built with PREEMPT_VOLUNTARY.
+
+Could the message state this more broadly? As written, it suggests that
+only arm64 lost the reproducer.
+
+> diff --git a/net/core/sock.c b/net/core/sock.c
+> index 5ed63d2d8976f..8dfe80ed7f6c2 100644
+> --- a/net/core/sock.c
+> +++ b/net/core/sock.c
+
+[ ... ]
+
+> @@ -3350,10 +3354,22 @@ void __release_sock(struct sock *sk)
+>  
+>  			skb = next;
+>  
+> -			if (!(++nb & 15))
+> +			if (++nb - last_resched_nb == 16) {
+>  				cond_resched();
+> +				last_resched_nb = nb;
+> +			}
+>  		} while (skb);
+>  
+> +		if (!last_resched_nb) {
+> +			/* The first batch had fewer than 16 SKBs, so
+> +			 * cond_resched() was not called. Call it now to ensure
+> +			 * at least one call, even if the backlog is not
+> +			 * refilled.
+> +			 */
+> +			cond_resched();
+> +			last_resched_nb = nb;
+> +		}
+> +
+
+[Severity: Medium]
+For small drains, does this bring back the yield that 16c610162d1f removed
+on purpose? The commit message says the fix works "without restoring the
+old per-SKB frequency". However, this block runs every time the first batch
+holds 1-15 SKBs.
+
+At this point the socket is still owned by the user. release_sock() drops
+ownership only after __release_sock() returns:
+
+net/core/sock.c:release_sock() {
+	spin_lock_bh(&sk->sk_lock.slock);
+
+	if (unlikely(sk->sk_backlog.tail))
+		__release_sock(sk);
+	...
+	sock_release_ownership(sk);
+	...
 }
 
-This looks covered. smc_tx_pending() returns early on conn->freed, which is
-set under the socket lock.
+__sk_flush_backlog() never drops ownership at all.
 
-__smc_release() also takes and releases sk_lock.slock between setting
-SMC_CLOSED and calling smc_conn_free(). That orders it against the switch's
-bh_lock_sock() section, so smc_cdc_wait_pend_tx_wr() would cover any
-validation CDC.
+So every non-empty release_sock() or __sk_flush_backlog() now yields once
+while the socket is owned. This covers the release_sock() at the end of
+tcp_sendmsg() and tcp_recvmsg(), the one in sk_wait_event(), and this
+caller in tcp_recvmsg_locked():
 
-The remaining window is in smc_close_passive_work(). It moves
-SMC_PEERFINCLOSEWAIT to SMC_CLOSED and calls smc_conn_free() without taking
-the slock in between. Hitting it would need the switch CPU to stall between
-reading sk_state and the atomic_inc() in smcr_cdc_msg_send_validation().
+		if (copied >= target) {
+			/* Do not sleep, just process backlog. */
+			__sk_flush_backlog(sk);
 
-Is that window a concern here? The same window already existed for
-SMC_ACTIVE.
+For a one-SKB drain, such as the coalesced pure-ACK pattern described in
+c4e4056b2135, the yield rate is now the same as before 16c610162d1f.
+
+16c610162d1f showed that yielding while the TCP socket is owned lets
+packets pile up in the backlog while the peer's TLP/RTO timers fire. That
+caused spurious retransmits and DSACKs with "super_netperf 4 -H srv -T,10".
+c4e4056b2135 reported no regression on that workload, but this patch has
+no similar data.
+
+Could the commit message describe this trade-off? Could that workload also
+be re-tested on a !CONFIG_PREEMPTION kernel?
+
+>  		spin_lock_bh(&sk->sk_lock.slock);
+>  	}
+>
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-b4-disp-7aa83bc6-v4-0-90de285008a0%40proton.me
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206112432.2391601-1-tahsin%40meta.com
