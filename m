@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796852995;
-	b=WlDEW3MmjjFlMMgb8o8OpvNC7nQh8zvQnarVU35/Szo5oS8zLoNVSInFPUdI9xHyflC1
-	 ux38bsnoEtIy6dfNhn+Qd5lhDX505cuD3HMfX2xa8v56qmvGBeq+nB75x8yZLhw46W9ec
-	 FcS6PnSCYabbt2iK79uucyMUKZ+nIifdOt9wqgSOa+xjWBg32l0gaEGX3LslVQiuLnQEv
-	 7I5Oh4D4idYNuIWuhpt5lH0fqOwleFX93D1WlLLisulLagWkL338bqtqlyVUzEDdjBdjQ
-	 T//41w2ENEtDQJtnzmxFPHBycwenraMaatwwXE+qkL7TInzo9HoSPoH++IHaKKKNI0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
-	b=3Hj4x86QuBLxpF/mRmyRwPvZekuQGS3kRQTK0uvg/N7BgePcNxXZT/sqRxvcBadVPki8
-	 /LT7kXCpvztRAzESaqM+XaGAt9bxHVm9ss+QGVGLDU3O5GCYdeEQ5LymmtF4jPS+4VSFv
-	 vtPjij39XHUM8Ac9jOJ/RIaGEHjovCMGWRb/xutFJ/QWCiyDomFPu4c80pZG3o7dueJiQ
-	 IK7evqoAOnbQQm5i4rUc1mHW7s5dPH9ts5opK6GgaqdvHKLW7zue3kYSLLEeqiHK/LD/d
-	 9c8giECgIoCDEZSmDFpDUVAXgkklHNa7HYCREoE+Lh5rnmb0gfEkSLdzIElS+aqRNlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=JOGfCDVA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796852994;
+	b=f7N7HoSr3CXup9EptAqCRIV0RmbWbIxqp5lp3QiP5jSYS6Q16Qi5Dd8gbICg7jlgHgJS
+	 Oa2+8XkKZ4cN0v3ZnWf/KklLoYO+R5xXJJLEJEMOxv8GRcAVAPEsjqCSVHwG8BLnNn174
+	 Rg5Ktoyh9JOmzRxY58COmavEQs2N86zPufjw0Ja6u0Km0LmEdcxQ6WTwuzRR7A2px9+zR
+	 uEvjYml4IP90FJzXqwflfQFmU0czcXwFr4OJLYFDWZT9Rw4npNWKJ6UAFceYp99VOxUqJ
+	 Lz3qtoS/Efa7FDCXS3AvwVtr3nagGcegxhznSqBUedDvEjarN2yfP5GBCFejX76ul+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852994;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=zS0nU1VGFmnmb+qzCjnJfKT54xIoxh88WA/3NwgAJPU=;
+	b=rVlQAI06HT1okaBwyWqW88DaeobfGRfDC8axTcQ838X5GM7bYTtiaA6pFuKloPIx2xbB
+	 Z72VF+7oqDwDPG24Y/l9aROmZfbiBhGEVR+P7pcTNTTb/IEzegi4MC426krCSKkucvInC
+	 Ymjw1D2+EmBW9UCIhLs9o9rif5HifTTQTNnrOcP18Hnx3vkirRmt6008+/EYp6PdZQhE6
+	 lutjzz2tmMvaNQake39PdF4Nye+VKsGD+3ZNTbJYPOKz3eamXzG738HsYNj4fHz2i+Wre
+	 UiGCx/fvSpfK/WX+wneoBI52nSetsjUx7JL7QhAGPw70BW1kFN4C5FCtwTVqWtWgH0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vl6sp2sY;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B20606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 21:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B20606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99A9606A31A;
+	Wed,  9 Dec 2026 21:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=JOGfCDVA
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-99071945aa7so640399241.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 13:49:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796852993; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hMzMPIZr9D+DA0Tji1CvVaRCZq7Q5SdqqdK8Y77WAQQ4bvThshLhpD9cDu8xKMVcWg
-         pmlhnnX84DbrWCVw4zfU3eOw7lz/5jBohHc+MXViS/NYzvKikcNcRhQq9JfMX5GVOP8h
-         4C/vOd+A3EilUDmQlBBV8fO4ienGWWicikSWpywAzq36vdeJ7I9FI+w1sjX2WyX2is79
-         /KxKNaOWjlgJPdjhtbe9jpXJml/qIawB7FBv9De9pylqqaZQ1eMi6HV2YAW1OLa3mN4A
-         2AByHSJRN0uRBqmMP0cK7xjZddaWwcfky5OtH6QAipAXC4bC+imaeAMZecyQZkFsjBQ+
-         W9/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
-        fh=PpPM/s/A9qoh09ptmgNUkdzEyTiY8sShzzbJu2l/L3o=;
-        b=dMCC8HzyZnYtC+Sf6ThQd7VfjF27tU+RXwOHZmpGpFRNA0etKuyp5K+BprNkIAK6iA
-         guT4gwFOpiJJ/iykmq5+q2InHf+my6gBgr9RP1FkwOzWefepvmfRrpWGx3H66CHyIDL2
-         /WNiUMgXeygkNHCnGW7X8wICLCYUdR9WhcwEoICfQxTxCAuY4yVh0jG/oiqX5lXQdd5Q
-         ENPQQjoxBCUBz4XGX4T4bB1PLr6pSZvEbQDoAkC8lxjGb2x4itFOPP7vZGiipsLLOeok
-         eyON4xAFWKcP9yFfHgaKlduOSfGJFvhCorvizFmMM1/VhPg9ooHK6ZqhUnSKWKkPJHgb
-         XFYw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796852993; x=1797457793; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
-        b=JOGfCDVACZBq5vdiy836Zi9vJMq44+t95I1IRSnzBN/j7Yh6tSZQ+Q41hzioy9glcs
-         f/iYHLLl9B1I5GiA87xKRCv8h0gssQ3VcxABlYh0pgLpaRSi+CDkUWLPgo8USdb3Ky6V
-         rK0NKe1MoZDpswq/dFge/G75nf7wt55nHfIPYt7IfdeAqqYvtEwBDjOJSByIUXvCcBEE
-         jzzdI2PE7sihZBJwd/aVbMTInP4dw5pqzDb2Abp2HIF3bE2HHnoKjbfQK9cxTVQ6fmcm
-         cv2cgOKgP7sXlHC/2J6e2LBO4gRf5tUfg/ub/tnnt51hRGcmLuhcXDK4h9CWzLns5I8Z
-         JoTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796852993; x=1797457793;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
-        b=WmWfnr4K3b4V/UmggTC5hQ5GLvaK3hU+WbtmoRKLF/bXG8h/lCtD5BlXlN/5WF0wvt
-         /9A7xXBdBMkIi/xZl3iwYHh8KEKXMgNr2Lm2zdK95kax88kh51jLXm3cc1azVgnWvaL2
-         kqDV2CafomiPi8SPlfY1lxJp58NHr9ViQK5jtwpmqDwNEdsajBuVHsLZids8ZJqRSrrY
-         ND8X4KUkILy2au+Xdn09NZFjqY/Zk3u7SJB1mJjSpyaMODGNRCAK5V7nyKMySCC0c0zY
-         2xA63ti4SsrExPEXhfEcUANbGCcsKyuyaMwwAvvWMsLWZ5thSKh0K3KCCLpT834r+JxN
-         2flg==
-X-Gm-Message-State: AB4q+uE5kKWNz6Fipmpby2Ba/Zecp/M1XdsV4Qe8p2ro24oUfcfbVD5i
-	AD7/Gg3Lc2ffvrEx/7qiDQbbljeOSP22Bme7fjigBuJERE0auzLatKYAJROnQ6A7zDfdMm/E5ZY
-	wMzN9t5qDD+z652GcCvZ0oAvje4ID4zHHQery6QIskw==
-X-Gm-Gg: AZFdTZe+ba9n4YUgfFsGbzIy2diQrF44C3WXqaUoH9nnAnTi3KIo9zOeZN+Zovd+fgc
-	PckgD86I71HtPV4pJie/k6G7sR6tE8U3L217/R+ETfnryDHk69du8PtRIjEaEue3CtRnJAhBLQg
-	5W27Rc7lOOLu9sk614wVUsONlkjVa7zNK/7MtU3Hyj6gYJPiDl/xQ9IVGEA19l5dDdwoH8t3CjY
-	JSdJ4mqvjmADL19OwYi74RbGsObI4XJdg9XJPG7QIxJzOq23ETPvO9VsSxAkSjKrF0+gzCa5zJz
-	fiQ9XJAYI9O2DR0kGY8CXSV6HLK3EJovvuV6F82bXV7CoiLWIvy7IIVzn/iLgOaoeQa/tbAzyGT
-	8PD41lAw1pzrv9p9czcVvySqfNMr9G7MRgcu/wRiT5r8d/vIkDwj2LpgATpSp1n9/4fBCVL/zJ7
-	i8nuUykb61e5G/U+Tcm0uq4pCnMWPyJFjOX3HdOpo5VLMh9AZX4Pnm8DAY6/KXUyJCFwDCqnSnP
-	mJ6/3aqAYLT63nSLmlVFrvoOv4+5qNNFHzIeLi6txq1oR4=
-X-Received: by 2002:a05:6102:2d0e:b0:7d2:c903:515d with SMTP id
- ada2fe7eead31-7db48eaebd3mr2171589137.7.1796852993278; Wed, 09 Dec 2026
- 13:49:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vl6sp2sY
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 705991005;
+	Thu, 10 Dec 2026 05:49:48 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Zilin Guan <zilin@seu.edu.cn>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Yuho Choi <dbgh9129@gmail.com>,
+	Satanand Burla <satananda.burla@caviumnetworks.com>,
+	Felix Manlunas <felix.manlunas@caviumnetworks.com>,
+	Robert Richter <Robert.Richter@caviumnetworks.com>,
+	Raghu Vatsavayi <rvatsavayi@caviumnetworks.com>
+Subject: [PATCH net] liquidio: kill droq tasklet before freeing output queues
+Date: Thu, 10 Dec 2026 05:49:29 +0800
+Message-ID: <20261209214943.1107219-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,109 +67,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209030310.1207320-1-rjethwani@purestorage.com>
- <20261209030310.1207320-2-rjethwani@purestorage.com> <1796814038.1.18709.0@kernel.org>
-In-Reply-To: <1796814038.1.18709.0@kernel.org>
-From: Rishikesh Jethwani <rjethwani@everpuredata.com>
-Date: Wed, 9 Dec 2026 13:49:42 -0800
-X-Gm-Features: Aa3M54pNeLK5f7wsbMebrr5jaZShyFad9VHDehSqyrclwSMr9DObxOKEaRS1hmw
-Message-ID: <CAKaoeS1Z0tC8Z7YFC-UrmMdR_taGLLXG-rNAe5ykavFxUmCh4g@mail.gmail.com>
-Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from
- encrypting its own output
-To: Chris Mason <mason@kernel.org>
-Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
-	Sabrina Dubroca <sd@queasysnail.net>, John Fastabend <john.fastabend@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Willem de Bruijn <willemb@google.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Stanislav Fomichev <sdf@fomichev.me>, Joe Damato <joe@dama.to>, 
-	Alice Mikityanska <alice.kernel@fastmail.im>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25cc8ba3e03a1kunmf5b9697b5f95e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQxgdVkNMHR0YTUtKTE9LSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=Vl6sp2sYzk6aJZIw/HP37tHGEZGgqnOPDt7S51SpmlFb8KWSL9bXn5U09t30BZf2hSiHknKrSq4PFM7wghKixzqw2CDROlJRdwuGK+1udrXWYPtvf1K5++Q/ZpsmmEKdZApCxuy+4pMDsW+q5eC3OT/8uOBxzxp3HECCRRjBwP0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zS0nU1VGFmnmb+qzCjnJfKT54xIoxh88WA/3NwgAJPU=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, Dec 9, 2026 at 6:31=E2=80=AFAM Chris Mason <mason@kernel.org> wrote=
-:
->
-> On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
-> > Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
-> > skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
-> > fragment decrypted skbs") first: otherwise fragments of offload
-> > plaintext can also arrive unmarked.
->
-> Hi everyone,
->
-> This intersected with some TLS fixes claude was making and it flagged
-> the patch.   The bots claim they made a reproducer, but I'm not sure if
-> the race they mention below is expected.
->
-> [ ... ]
->
-> > +     /* Pre-offload data or tls_sw_fallback() output */
-> > +     if (!skb_is_decrypted(skb))
-> > +             return skb;
->
-> It looks like TLS data can also be in an unmarked skb, and this lets it o=
-ut in
-> the clear.
->
-> If one thread enables TLS while another one is still in send(), the data =
-from
-> that send() goes into a new, unmarked skb.  The next TLS record is then a=
-dded
-> to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
->
-> The bots tested this with a module that makes veth claim TLS offload.  Wi=
-th
-> patches 1-3, the TLS data was readable on the wire.  Without them, these
-> connections hang instead.
->
-> The same race can also trigger the new warning in patch 3.
->
-> With the change below on top, the peer gets all the data, and the TLS par=
-t is
-> encrypted.
->
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 80de376a9d2ef..63b91b8403e4f 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msg=
-hdr *msg, size_t size)
->
->                 trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
->
-> +               /* TLS offload data needs an skb of its own. PSP marks it=
-s skbs
-> +                * without the flag.
-> +                */
->                 if (copy <=3D 0 || !tcp_skb_can_collapse_to(skb) ||
-> -                   unlikely(skb_frags_readable(skb) !=3D !binding)) {
-> +                   unlikely(skb_frags_readable(skb) !=3D !binding) ||
-> +                   unlikely(skb_is_decrypted(skb) !=3D
-> +                            !!(flags & MSG_SENDPAGE_DECRYPTED) &&
-> +                            !psp_sk_assoc(sk))) {
->                         bool first_skb;
->
->  new_segment:
->
-> -chris
+octeon_destroy_resources() tears the device down in the wrong order.
+On the OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE path it deletes each
+output queue with octeon_delete_droq(), which memsets and vfrees
+oct->droq[i], and it later unmaps the PCI BARs with
+octeon_unmap_pci_barx(). The droq tasklet is only killed at the very
+end of the function. Until then the tasklet is still enabled and can
+be scheduled: liquidio_destroy_nic_device() re-enables it with
+tasklet_enable(), and lio_wait_for_oq_pkts() calls tasklet_schedule()
+while polling the queues.
 
-Hi Chris,
+octeon_droq_bh() runs in softirq context and shares no lock with the
+remove path. If it runs while octeon_destroy_resources() is between
+octeon_delete_droq() and the final tasklet_kill(),
+octeon_droq_process_packets() dereferences the freed droq, which ends
+in a KASAN vmalloc-out-of-bounds report, a page fault on the vfreed
+memory, and a kernel oops. The path is reached via
+liquidio_remove() -> liquidio_destroy_nic_device() ->
+octeon_destroy_resources().
 
-Thanks, the race is real. The application's own racing send() going
-out in the clear is defensible, but TLS record data must not.
+Found by a static analysis of remove() ordering in network drivers.
 
-tcp_write_collapse_fence() only fences the tail at setsockopt() time,
-and tcp_skb_can_collapse_to() checks only eor, so the next record lands
-in the racing sender's unmarked skb. A TLS-side fence can't fix it: the
-TLS push itself can sleep in wait_for_space partway through, so the
-check has to be in the tcp_sendmsg_locked() loop, as in your change.
+  BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets
+  Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1
+  Call Trace:
+    octeon_droq_process_packets+0x2a/0x230
+    octeon_droq_bh+0xab/0x1a0 [liquidio]
+    tasklet_action_common+0x187/0x200
+  BUG: unable to handle page fault for address: ffffc90000045078
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-For v5 I'll put your patch first, with Fixes: e8f69799810c ("net/tls:
-Add generic NIC offload infrastructure") and Cc stable, and reword
-patch 3's commit message, which assumed the fence was enough. May I
-post it under your authorship with your Signed-off-by, or would you
-prefer Suggested-by?
+Fix this by killing the droq tasklet at the top of the
+OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE case, before the queues are
+deleted. A queued or running tasklet is drained there, so it can no
+longer touch freed queues or unmapped BARs. The tasklet_kill() at the
+end of the function is kept for the other teardown cases. No other
+behaviour changes.
+
+Fixes: f21fb3ed364b ("Add support of Cavium Liquidio ethernet adapters")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.4-rc6 (commit 292ac9b693fa) in QEMU on x86_64 with a
+KASAN-enabled debug kernel. The liquidio modules were built out-of-tree
+against that tree from the unmodified driver sources; the patched
+modules for the negative control were built the same way with this
+patch applied. QEMU has no model for this device, so a helper stub
+module presents the emulated pci-testdev to the driver as a CN23XX PF
+device (fake configuration space and CSR region, with
+pci_enable_device()/pci_request_region() forced to succeed); the
+driver's probe then fails at the interrupt request and its own
+rollback path calls liquidio_remove(). To make the teardown race
+observable, the stub re-kicks droq_tasklet on CPU 1 and widens the
+window at the entry of octeon_droq_process_packets() by 2 s. Before
+the patch, this PoC produced the KASAN vmalloc-out-of-bounds report
+followed by an oops in 3 out of 3 runs; the excerpt below is from one
+of them. With the patched modules, the same PoC drained the tasklet at
+the new tasklet_kill() and reached a clean power-down with no such
+report. The probe and remove path otherwise completes normally in the
+negative control, the patched modules build against 7.4-rc6, and
+scripts/checkpatch.pl --strict reports no errors or warnings.
+
+A reproducer is available privately on request.
+
+[   13.181000] BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
+[   13.181016] Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1/26
+	...
+[   13.181029] Call Trace:
+[   13.181077]  octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
+[   13.181103]  octeon_droq_bh+0xab/0x1a0 [liquidio]
+[   13.181109]  tasklet_action_common+0x187/0x200
+[   13.181125]  run_ksoftirqd+0x33/0x60
+[   13.181137]  kthread+0x1dc/0x220
+	...
+[   13.181192] BUG: unable to handle page fault for address: ffffc90000045078
+[   13.195067] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+---
+ drivers/net/ethernet/cavium/liquidio/lio_main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/ethernet/cavium/liquidio/lio_main.c b/drivers/net/ethernet/cavium/liquidio/lio_main.c
+index e303956b4bf1..0edf4de51e13 100644
+--- a/drivers/net/ethernet/cavium/liquidio/lio_main.c
++++ b/drivers/net/ethernet/cavium/liquidio/lio_main.c
+@@ -1057,6 +1057,7 @@ static void octeon_destroy_resources(struct octeon_device *oct)
+ 		fallthrough;
+ 	case OCT_DEV_IN_RESET:
+ 	case OCT_DEV_DROQ_INIT_DONE:
++		tasklet_kill(&oct_priv->droq_tasklet);
+ 		/* Wait for any pending operations */
+ 		mdelay(100);
+ 		for (i = 0; i < MAX_OCTEON_OUTPUT_QUEUES(oct); i++) {
+-- 
+2.43.0
+
