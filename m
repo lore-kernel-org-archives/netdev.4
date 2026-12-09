@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807288;
-	b=o/82jecanVN8OfFXBF8cJRzTIV6y9nEb7i5bSpVLIl1azjmzYJQRm5NsjKoYEunGuNhI
-	 l15V9K+NuEFrEvnymX+jSEHO+QTMjq592fnABsROebJEbFYxDZJOzq1vG6ZxKluiC9TQ+
-	 IbgsPjjhgfWEDNeiRM+MSw58SsfaJPoNSsDjwr4y/AdEu/6BJ0hB5yPg1ugtsxs/rVWU3
-	 amat86TxN4YSA2vrg226rG8F5nygUJghWnAKc09jKwVqOk8Ygp0bzi5XNeXQ+wmYr9b13
-	 k0S2aXim3wjhANCDwywuuW9h9todI7GMMTBWGJ8/1ozoeE7kEG6b2++/DNbiV9R/GsQ==
+	t=1796807294;
+	b=hk/sm/wSnqg812DwPdytKPq7R4qNvN9an6k1Tg7fpBUs6D9hesR1htaWLFjDaOp2QElt
+	 ibkaLSlIZFE+PbtunkMfBqFwqkRWCAazq8zna0A72diknc8gGJD0bcI9SdwWK7ormdf9P
+	 nKwyZog00bhkecITagELz8aFL6bA0WRfBfGGsipXKXELlgd6yxld9oZ+Zpc4TTMqqcCqE
+	 9sj9Z9IB1EhKSwKuN6/zsMO2+yEB3hX530qkaGeCBLlSQMsULGKEFJx/TwsV3JakIMcgi
+	 wMfYXKpXCt7Q+Nj0NYOQd62JpzCzgzvqx8G4e/vb2r8/ZcjQBRRBf0VI0MpwFIDHFbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807288;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=piNOQ8ZruVHaU7Y2Dfz6qMpYKzS3eRddwsjQfEcD1sQ=;
-	b=KD6M/80MFnINqXA0t7FI8qnnru/OKHu5cm/ndY9bFSkCae7PGRmGNMsQH6Xbxn/14pjD
-	 9pAfa++ptksapijPcuWoS3MCwLvpicZySn9/JQogcYM1wuHtw2ZUoJDy5gsqHBKrMSAMF
-	 1F4LKOo/2OqPrm9B3oZsWBJN8iaCI08SA6s99hYBGWSRX36aDCfK/Xc4aHsnjEQVTpXfX
-	 aCHAAS/8MhDV51QCsdwavVxJgpxJSTF9Zzbu1nEhOyaPqTXI0c9iMkmlFvJtwG5PuMUn9
-	 /4rfhvVfiijYRZUQaDfG2xLXf7MLKa3bXIDHPn/i2aJtR69uC18QFUNZeIISV6L3RVA==
+	bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+	b=mMySHXoz9Pg7WV1PXX9JgQ6FG82zCo1MgxVC6usuzSTBOySkY9A36C/t6yRDOELTMvm4
+	 852X50uiVmVt6BngaXscEHH5sSfR61LCwcvv1+hx1pLJQKTCa3tqzB0nGCtOncZTeetK4
+	 dx4q0voo9y1QYs8dIqWSb2t7YUs4udGqlm2VLtfZGUahw4ZXj4ecIE5H6CeN09CXxwuYy
+	 lDKyeFMzpoHNa9JYx0P4OOWnYsYgTys6XGPpXmBAhYU0NHYM4hheoETZQozAUA+4PFQbF
+	 0Wgyh7/VogC+F7jdm6tuPErcJKH8lceAX7PiLZRnOQHYHPHe2eMImsGTlJCQ+LkiKog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ef32r4KU;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F8A7606A31D;
-	Wed,  9 Dec 2026 09:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F8A7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JewaoShp;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2234B606A33F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2234B606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ef32r4KU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JewaoShp
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38747f42472so969871eec.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:08:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ef32r4KUHff3RuvtuNfq5c5TfslGTCaISldpw30YSK/UNI+N6n7G+kXtqmy2f9sHWxOB5H6g01cby
-	 o4fy7moC6MwYlsNqWBuNDzfYv6Y/Zu/Kn5qBmG3OWgATYBnsQGllpn52iEWedFTLTNLOqSAKbj4hR5
-	 8uo36xdEDnnmbobQ=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b191a70af4-70d2d;
-	Wed, 09 Dec 2026 17:08:02 +0800 (CST)
-X-RM-TRANSID:2ee46b191a70af4-70d2d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b191a6fd67-d94a0;
-	Wed, 09 Dec 2026 17:08:02 +0800 (CST)
-X-RM-TRANSID:2ee26b191a6fd67-d94a0
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v9] net/rds: check the loopback address directly
-Date: Wed,  9 Dec 2026 17:07:59 +0800
-Message-ID: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+        d=gmail.com; s=20260707; t=1796807293; x=1797412093; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+        b=JewaoShpKZO+WYQWKNnKj6vMj40J+10yROSEVgyzWI7zAGtmihPl+AxhgIwoN3tcoy
+         +SwOqoXnHB+phe3VCqksDPYLh343x8MYtE+l9QfJCuuBKUNI2++CUbGMZj+D0S6USaHq
+         0ax307UkvgT4w4eD8u+pBkZg9LQnhplbGLcx7c3gODAikp0KiIpOwnIiR1UeiZeWFIZ2
+         r8vBXMG34i9neptXbol90SpeWMalIMojxbE7UWRbYWygls6Z5JEqRyjMHleGpmr8g9zw
+         bBQAIIUUVO6jn/M9nXiHV7kt8eUXbCTQeHHQWMxzaSVIR6k7MUTaxunmBirlT7u0bGqn
+         7YJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796807293; x=1797412093;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
+        b=V3rDX6C2QTF3aTSRyZQFcAbZu5OnrdrUgvDKl+E0ZZXaXt/w5EhJ7xA5DFbmcpvLz4
+         RPyn6elF+JXSwTaJUnZxX1Rf1tGTe235vQLAIvstmhM8PuadflWoi6KsjCYaXf3TVuDW
+         H6Do900WKU06+GdJFvQC+qFbJY0utHfN3aQvEnP84xFRCfhZrA8ZGx00xnBbQQu4zkOn
+         0SxRKC56Yze3JMoEakveSnHdcOP0yml53q50l1FJTxJgIqkHrTd7tGDx6BIt5fOTiMZH
+         p1F/hFnoZ99r+vaVjbWTF0HERbuHRWrgq2x5WHinNn1MiJNkY7/O1XRKK1YskYYGwPs8
+         5rWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWRejXY3f7n1hwWeqLmio9il03INLrb82Xnvbc/YO1Qfeks03eiwahHLZN6Py4f4E8SQKtyzo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWM/17wxshug1LVIF6OZuNM9Pto+vUFD8z+BmN6rPnHeAwHWqH
+	Dwi2ajZJXzYgyAF7talelY3iKH0FuO6Vqii9IJ9vIdJ3ftdjjPIMxKPZ
+X-Gm-Gg: AZFdTZcnw7R0h8Ym68fNp8Xax9E7ZH+lVYtePIPe4aCN4JBHg+zUMxCDrxJNlAsMf16
+	PbDSD2VxV7HW8L74nB2+nltYwKzDoA0iOAjpVlLtneU2a94Y4y+761G1nl0ldqPFj1gmaXxFKUk
+	uxwnnnJ2U+PWPnq28Uoo5QO7NPsOpuaOxHp3Sg43sYlPaXDZXi2+Gtqg6TA6lJGiEUtk3UdMb0Q
+	hNgsF2AcpWdDduC/OQWOUZREdvZ9t46gKvaSTAigIrcQU3JpYlRIrlkBN6qF5fZnclJJQzOM56L
+	5AgRoN+CBktl9qXI++RPQFotHkkpia1AyoXApT+vtsX9Dwex9bSXcb6PcnQ1an1pYDYnKWWrgp8
+	v9W0R57NFcTp7XIrjCQ4CixGfMgxRkcT3OBH7ePTMSl7zGlmjBu+HKfnBglfUYtSo+H/CH529oU
+	iDrGY7AHHOLmYbryHXTTzaT+HGjaRra16uYJ4upQUOMrZqZqYvS1slYvSW1xynS7f9Yac6aGx7c
+	Yu4HZdHwHVDKj/fAYKlV7HUGm7rViBsZxeMps/jvipHUxMf8qLXPVmaWA/8DOY8b+8B+3Js8y44
+	PZjzPgRHaixcoL1FbokFyJ4mK4uwFRepXZQkH0WgMldKzYyUtG/pp/lX7JYjh4tgV1wxYTrtEYY
+	oDFatptBD4VQAEqsaGWtCAzP5Z+SWGDCx8eFEmGO+lw==
+X-Received: by 2002:a05:7300:ea90:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-389bc32a593mr1914026eec.13.1796807293185;
+        Wed, 09 Dec 2026 01:08:13 -0800 (PST)
+Received: from localhost.localdomain (67.230.180.120.16clouds.com. [67.230.180.120])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm6357507eec.11.2026.12.09.01.08.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 01:08:12 -0800 (PST)
+From: Reat <reat.xyz@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wei Liu <liuwei_sj@live.com>
+Subject: [PATCH iwl-net] i40e: hold RTNL lock and detach netdev in i40e_shutdown()
+Date: Wed,  9 Dec 2026 17:08:03 +0800
+Message-ID: <20261209090803.13115-1-reat.xyz@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,126 +105,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__rds_conn_create() decides whether a connection is loopback by calling
-rds_trans_get_preferred() with the destination address.  That runs from
-the rdma_cm handler path, where cma_ib_req_handler() already holds
-handler_mutex, so the check ends up locking the probe id's own
-handler_mutex, a different instance of the lock class that is already
-held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
-as recursive and circular locking, but neither is a real deadlock since
-the probe id is private.
+From: Wei Liu <liuwei_sj@live.com>
 
-All the decision needs is whether the destination is a local address, so
-check that directly instead of probing every transport: compare against
-the loopback network for IPv4-mapped addresses, inet_addr_type() for
-IPv4 and ipv6_chk_addr() for IPv6.
+Commit dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
+removed rtnl_lock() around i40e_prep_for_reset() in i40e_shutdown().
+Although commit 5cba17b14182 ("i40e: hold the rtnl lock on clearing
+interrupt scheme") later added rtnl_lock() around
+i40e_clear_interrupt_scheme(), i40e_prep_for_reset() remained unprotected.
 
-This is the same answer rds_tcp_laddr_check() gives, without taking any
-transport lock in the rdma_cm handler context.
+During a forced reboot (e.g. "reboot -f"), userspace daemons such as
+netplugd or concurrent "ip link set down" commands can still invoke
+ndo_stop (i40e_close()) while i40e_shutdown() calls i40e_prep_for_reset()
+-> i40e_pf_quiesce_all_vsi() -> i40e_quiesce_vsi() -> i40e_close().
 
-Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-Suggested-by: Allison Henderson <achender@kernel.org>
-Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
-Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-Cc: stable@vger.kernel.org
-Reviewed-by: Allison Henderson <achender@kernel.org>
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Because i40e_vsi_close() only guards i40e_down() with
+test_and_set_bit(__I40E_VSI_DOWN, vsi->state) and then unconditionally
+proceeds to i40e_vsi_free_rx_resources(), both threads can concurrently
+clean and free the same rx_ring->rx_bi:
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000020
+  RIP: 0010:i40e_clean_rx_ring+0x6e/0x160 [i40e]
+  Call Trace:
+   i40e_free_rx_resources+0x12/0x80 [i40e]
+   i40e_vsi_free_rx_resources+0x35/0x60 [i40e]
+   i40e_vsi_close+0x4f/0x90 [i40e]
+   i40e_close+0x15/0x20 [i40e]
+   __dev_close_many+0xa2/0x120
+   dev_change_flags+0x26/0x70
+
+Or in the reverse race order, the reboot thread itself hits a double DMA
+unmap warning in iommu_dma_unmap_page() followed by a NULL pointer
+dereference in __page_frag_cache_drain() from i40e_clean_rx_ring(),
+leaving the system hung during shutdown:
+
+  RIP: 0010:__page_frag_cache_drain+0x5/0x50
+  Call Trace:
+   i40e_clean_rx_ring+0xc8/0x160 [i40e]
+   i40e_down+0x1be/0x1f0 [i40e]
+   i40e_vsi_close+0x88/0x90 [i40e]
+   i40e_close+0x15/0x20 [i40e]
+   i40e_quiesce_vsi+0x34/0x50 [i40e]
+   i40e_pf_quiesce_all_vsi+0x39/0x60 [i40e]
+   i40e_prep_for_reset+0x57/0x150 [i40e]
+   i40e_shutdown+0x9c/0x180 [i40e]
+
+Fix this by acquiring rtnl_lock() before detaching and closing all
+associated netdevs and calling i40e_prep_for_reset(), holding it through
+i40e_clear_interrupt_scheme(). Calling netif_device_detach() and
+dev_close() under rtnl_lock() also ensures IFF_UP is cleared and
+netif_device_present() is false so subsequent userspace up/down requests
+cannot re-enter i40e_open()/i40e_close() after rtnl_unlock().
+
+Fixes: dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
+Signed-off-by: Wei Liu <liuwei_sj@live.com>
 ---
-v9:
-- describe the handler mutex accurately (the probe id has its own
-  instance of the same lock class; neither report is a real deadlock).
-- update the helper comment and the loopback check comment.
-- move the helper above the comment that documents __rds_conn_create().
-- use ipv4_is_loopback() instead of casting the address.
----
-Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
-can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
----
- net/rds/connection.c | 49 +++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 7 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/net/rds/connection.c b/net/rds/connection.c
-index c752a8623..8ecd22cb7 100644
---- a/net/rds/connection.c
-+++ b/net/rds/connection.c
-@@ -35,6 +35,7 @@
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <net/ipv6.h>
-+#include <net/route.h>
- #include <net/inet6_hashtables.h>
- #include <net/addrconf.h>
- 
-@@ -161,6 +162,43 @@ static void __rds_conn_path_init(struct rds_connection *conn,
- 	cp->cp_flags = 0;
- }
- 
-+/*
-+ * Check whether addr is a local address without going through the
-+ * transports: this runs from the rdma_cm handler path, where asking a
-+ * transport's ->laddr_check() would take the probe id's own
-+ * handler_mutex, a different instance of the lock class that is
-+ * already held, or take rds_trans_sem under it.
-+ */
-+static bool rds_conn_addr_is_local(struct net *net,
-+				   const struct in6_addr *addr, int dev_if)
-+{
-+	bool ret = false;
-+
-+	if (ipv6_addr_v4mapped(addr)) {
-+		if (ipv4_is_loopback(addr->s6_addr32[3]))
-+			return true;
-+		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
-+	}
-+
-+	if (ipv6_addr_loopback(addr))
-+		return true;
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (ipv6_mod_enabled()) {
-+		struct net_device *dev = NULL;
-+
-+		rcu_read_lock();
-+		if (dev_if)
-+			dev = dev_get_by_index_rcu(net, dev_if);
-+		if (!dev_if || dev)
-+			ret = ipv6_chk_addr(net, addr, dev, 0);
-+		rcu_read_unlock();
-+	}
-+#endif
-+
-+	return ret;
-+}
-+
- /*
-  * There is only every one 'conn' for a given pair of addresses in the
-  * system at a time.  They contain messages to be retransmitted and so
-@@ -179,7 +217,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index abbc71e..56aa069 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -16581,6 +16581,8 @@ static void i40e_shutdown(struct pci_dev *pdev)
  {
- 	struct rds_connection *conn, *parent = NULL;
- 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
--	struct rds_transport *loop_trans;
- 	struct rds_conn_path *free_cp = NULL;
- 	unsigned long flags;
- 	int ret, i;
-@@ -245,13 +282,11 @@ static struct rds_connection *__rds_conn_create(struct net *net,
- 	}
+ 	struct i40e_pf *pf = pci_get_drvdata(pdev);
+ 	struct i40e_hw *hw = &pf->hw;
++	struct i40e_vsi *vsi;
++	int v;
  
- 	/*
--	 * This is where a connection becomes loopback.  If *any* RDS sockets
--	 * can bind to the destination address then we'd rather the messages
--	 * flow through loopback rather than either transport.
-+	 * This is where a connection becomes loopback.  If the destination
-+	 * address is local then we'd rather the messages flow through
-+	 * loopback rather than either transport.
- 	 */
--	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
--	if (loop_trans) {
--		rds_trans_put(loop_trans);
-+	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
- 		conn->c_loopback = 1;
- 		if (trans->t_prefer_loopback) {
- 			if (likely(is_outgoing)) {
-
+ 	set_bit(__I40E_SUSPENDED, pf->state);
+ 	set_bit(__I40E_DOWN, pf->state);
+@@ -16599,6 +16601,18 @@ static void i40e_shutdown(struct pci_dev *pdev)
+ 	    pf->wol_en)
+ 		i40e_enable_mc_magic_wake(pf);
+ 
++	/* Hold RTNL lock across netdev detach/close, reset preparation, and
++	 * interrupt scheme teardown to prevent racing with concurrent
++	 * ndo_stop/ndo_open calls (e.g. during reboot -f).
++	 */
++	rtnl_lock();
++	i40e_pf_for_each_vsi(pf, v, vsi) {
++		if (vsi->netdev) {
++			netif_device_detach(vsi->netdev);
++			dev_close(vsi->netdev);
++		}
++	}
++
+ 	i40e_prep_for_reset(pf);
+ 
+ 	wr32(hw, I40E_PFPM_APM,
+@@ -16611,11 +16625,6 @@ static void i40e_shutdown(struct pci_dev *pdev)
+ 	    !test_bit(I40E_FLAG_MSIX_ENA, pf->flags))
+ 		free_irq(pf->pdev->irq, pf);
+ 
+-	/* Since we're going to destroy queues during the
+-	 * i40e_clear_interrupt_scheme() we should hold the RTNL lock for this
+-	 * whole section
+-	 */
+-	rtnl_lock();
+ 	i40e_clear_interrupt_scheme(pf);
+ 	rtnl_unlock();
+ 
+-- 
+2.54.0 (Apple Git-157)
 
