@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778015;
-	b=Mgx7yC3VKw5fcDb7/ZCV0u0BgHHBEJHEPGEj6ddmN4FhjXotSisvlTvzpd/oTpPInk1s
-	 AS85WvYKN5j7T3B1fuFq1GA+JZ+q2oo7yaL42WZyrPNrGuE7Ng+Qz3MGvY5JiJuPJdOpJ
-	 LmxLmZR6DLQkrC2mP9ByLacNkCjRMcmgBMOopgW0lJgLfcwUzCxFPuyS9NnAyzL8tFjjb
-	 ds5tykY5KVXN9vQR9O2+Cz2zAQYlYEDKf79Vz5WFdi+7zjny/a3r86rwyoisGT3D3ZGST
-	 LNOhVoGfilBdTl84OH/ELZxEOYFS+x/gAFizqi08H0GZx/GUTWhB/lryqCkSSrgasVQ==
+	t=1796778016;
+	b=32/xjvbtVbHjxVQGEk1D/3+FCAPfBwNt0qqIklPJ9PVBalDZPONJeLTfUDLHmkgPXFCu
+	 ogqLJNkw8nL2R9USDyq5oEgDjlEUg52lkvZ5XpxaFbD8lIbHoegbOLL1RSdhoYOaugver
+	 JJCcvZ4edk4ku3edhLLro9adwPaDWyk1+8Q+BIIHp3X0GBvejTLHR1zMZLYo9Jmsb4a56
+	 UQ3t9Xho9baobIwCroUdc511eFtsjwBMuxFlL5F87Q+2Ii8ZGnluCgp8hXUuJtCaO84Ri
+	 PbIeAh322OsVHqzu0+PxGJYZwnz5Z2XnEe1dRn1w2ErDWkx2rAtgVTA1fQupXUYnGfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778016;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Mj6uZ1k6HrGUaCRCAJZ+v3/moKDDh8+OR3k6/SCEFFo=;
-	b=cqGtXfNjOf8KvnuJFIkKw3tjML+gGzqRYyrn6T95ZbZEECi2TxH1FfFKhsAoDlmEYjjy
-	 mHasHlbtb+nmhvN36IM+qmYrcEcnfaF3Ein6T22ojUJuEsQYLbzJvo3Of6h/DKqyTJYy7
-	 k6VIeudLUEyXugMnaFgUtqvZI/9LQzIVWALwDZ/HJfZMuqD4OccweBk5Jmgumadldyyqv
-	 FDd5Rxyh6P+7qLQGvX4zsT4kf5WktkhYAM1TYDcW3Tn/i1Eda4rI9QRNAWPZSwkc5BNEh
-	 cWYlPJih6hf/NG3Ima28Gp9TKp1ra7NxAgFICahT2Q2piNgIbqhTWIJwla+qeCKihuw==
+	bh=CbzzQdqEk/wRuxmmjrJKJMVL8MyI5tV86nYfMUCzq2E=;
+	b=No7GMEK9vj1aKcixwbj2i9oHY9woSEV+3f7xgVZJ8qVpVmDGuHz87HACux45Q69RN3MY
+	 2TQGaJeNnkzWMVjUe78Sc0BJD8+++xQYNohL3/bdQKCUNDr3+zP3OdT+haVi0KsvNpFKc
+	 xmUzPjYmvEOSrhp5Flk7KXIna2ZVGIdkXzxHtP6QeSgss4+tNgeIF8tz9HZiXrpRWDbtd
+	 7I98v2r5QdEKLIVRTMU9f1bs0zGWqNX+Xk76oXkbQuAoEp0ZCVbt0y4HSSTCoIFKUQ+ro
+	 e0tUpNyGFz+O5Njuz3Oygi3WQgay6B9TEXigXIIQ5/sf643Bi6mlV/kzyfbe5fOdZ+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihwD9lHD;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2lLoIP7;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A6DA606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998CD606A692
 	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 01:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A6DA606A339
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998CD606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihwD9lHD
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so408630c88.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2lLoIP7
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a3c08d6928so588843c88.0
         for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 17:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796778015; x=1797382815; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Mj6uZ1k6HrGUaCRCAJZ+v3/moKDDh8+OR3k6/SCEFFo=;
-        b=ihwD9lHDOWXZl+e+BFNxWIODVbM2Sid5Qr4/cn8ToHFOcJltcxO+OrX8HQHbxC63Nc
-         w6x80D/EoWa7GoTlZngH0wM7hQuH07AJiVqhmarJCoqxD1+7XYLL9VziWG2o4kG9Sy17
-         8dYDadf3E2y6y9LxfDhxNJCLpfFOg7m/2PSaEFPzLtU0M8zXO0O02fuDiEO99g+hRo5I
-         rvFzZuCkmPzaMUhjRoSHFgudtujYihccJwbX3mKUeswO5RRSfALz9GYwXGtcDPWkVVFe
-         du4l6KU66sXd/G/YwETEVhCsWEP5EDV6EJABzZJv2lGtz4hq9zQ2T0D+vtCG83FXLDTd
-         iSfg==
+        bh=CbzzQdqEk/wRuxmmjrJKJMVL8MyI5tV86nYfMUCzq2E=;
+        b=a2lLoIP7xUufvoQc5oqQqK0jeCt83N7Vj9at9+B56bZ6HPx/dHDECOvjwjfD86wQJV
+         9HZfoQTEcya/R+2ID4LI0UJguzuRFXLsDZcrGTPqlJhvH2AT8YkypZWFI1v+0YqWQp8Q
+         P9uXUE+TwAObX6FQJX9ogl5lYDctY6OLpu1Ecb+QO6ImU6N/p6KkAWDBbG/bzsUKlZmB
+         9sNRP33PySInQ5CanOnELqk3VxsFdjAMkzVOsgV9ON1FqfMuTFI9qvxnIzcCIzX2h4Kc
+         byVN1RvJqKy1OTqWjGd8lkBbJz+T+W8DG/1diAv5HSavaE5HuoNWz/o5+Q76zVkb+EqY
+         L0Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796778015; x=1797382815;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mj6uZ1k6HrGUaCRCAJZ+v3/moKDDh8+OR3k6/SCEFFo=;
-        b=jmyv0+0Eej1t6VLxnCTBKV4rr05qYl8awbIfiBnvOVNA3qQxSuKyzxSzTq7GIORrpK
-         EWiMUSWVM4kCgP1g465HgCPBjFLSRj4uVjrB4zv8Tru3TdCruLDfCBXhEfQY7RVGA8Wv
-         D8jWrw1cDzpOooCjj01Z/uN4J3P6nl/ZqQDt7UpqA81ocF2jX/Y3Tke4qRTD5aHcGjLb
-         9QmQCRD4PSg2qNfSassy5AJp+pX1c7XBuvx18KWIObx8knbzBsqPKY9rKhIFELwpHTZn
-         TKnvMLuFJYdpEERfeqoz5BiE60Ly8sILQlqZUYQUx+OPTHt8bldtWuK4y9jJLnfyzA6v
-         d25Q==
-X-Gm-Message-State: APuU4Z98TfC2MtS0xXTyWvzAlK8Glzg7U6FR2baKWb2+QKjbOEjqI8WW
-	15agIiX12G7aDm7OTTi/mA9Coto9ch4hrgybNiq0gMazdezBStade3LZR0Ajog==
-X-Gm-Gg: AZFdTZdepizMwPVS4EVhDy2UpxIMkcAsv2lbUZ44cNiNxEjNsx6IfCHEq9dNkDs0SR2
-	fqQiQkKtI6j5ScRopwG43+yulsMqfU2KHjRs8UjxE9GgPjKsYiCi+i+PLiLgq5s73SRhfGUEawX
-	M49J9VYFUWX/5zrPuV5KKmuhpo3BZHooPXDJTEaohCS4VG5z9I9NRhwHVaHD+BzgnSOERPLtZoN
-	1vme5ZKMFUy/uIQ/aPS1GK7W+D9ZSsLAbLupo/kSb6qZ5uLe0Jp26anpW9KSqQLduLIVJck6omH
-	y/FeL88LLwxtD4wJXhGl8GgNWLUmwTaJ5Cs6VEfN1IVeDR2HI79v2ACGxuk/Os6kHqrR5VMwsEJ
-	o7NZzhWSNNzkXWBq8TKY1BcQsfEV+ol4CfKRhH9Hmawm8f5494z9Y5C9Tbr2Sn2vJ+7KZpy4ncn
-	VNzgYXbDy+gp5dFsaMnBkd+rCnXqPPVLrNIGlMaUbEwTGZh8KMkH+hVqtShcE+kR924i/YdIfRU
-	Ke6VPTwA6aaisMzAmn+k6Mj5E6MuVu7ZngNVtcZFY64OKZmD0d7XA3ZpAuQtxjaLYM/AFzwOC6G
-	pwJCIkFpXDAS3uqn0x7h1aqdJwk3VkCS0o1Pd7N8ONn8+UguARE4vuMfwS4MgwpGr5eQH1ZOY+R
-	PnkL2lBw7oy2jsY27TnrUfGIkmowZDospUyi/ZA9FvBooLRz5xSwMcuDwAHM9QVp9nEY=
-X-Received: by 2002:a05:7023:e61:20b0:1b3:bae1:f5f3 with SMTP id a92af1059eb24-1b5fe87141fmr709308c88.6.1796778013154;
-        Tue, 08 Dec 2026 17:00:13 -0800 (PST)
+        bh=CbzzQdqEk/wRuxmmjrJKJMVL8MyI5tV86nYfMUCzq2E=;
+        b=VTYsZaIXFKtQ4cgnmY+YQXFYym0Wegn9dQQWNzikVAVYOAdcwtua6CNSvlwNzCxYDr
+         rygNyuhVat0Cp1aN6owqaIzQsoysnSbngEn+GB14OypwI05qxf9srMbdHF3KEVrBQps7
+         8JbMeSRVHRDcDGDyZNN7rL8tpaLtnL8JKnbahSR+noqiZU2BluWekbDd1w3Y7rx9Lnbo
+         g+s+4ReCl37QhlbrCB21W3SHBAGHKbKeWepIQxoqXMaxl7kr6Ka4Z6u7DBQ62Ww6X1IF
+         SUNhZxCsOpUJ/Yke+nf7DwN7grblT3ra8uVu0rfg7B6Qix/ox/IpgX3WSn9Af36pY7Zs
+         r7tQ==
+X-Gm-Message-State: APuU4Z/ol9hH6VT1Wr0wytYgUM0/K/wLdZuuH90hKeS0fpVxCK9BBBBJ
+	O71fbUWBuwQdjOGZqghyHXDnn59rBQ0Ryu5Fsf58zXNLcPBEcr/9gsO7cP+nLg==
+X-Gm-Gg: AZFdTZcod9oQ5HVUSoOD4ZXZ2fHGrFP1MIPcIYw1ymiequdXdjZSGErC7qMRnFHKQIm
+	NJqgWy53Qfr8JDNJqIAbdPzixMxe/uJrDKnS2eIre39yra9OHyLCssx6tg+qUmA6wVR77fdP/p1
+	RBTJANEkaFoHJ43Nxs2hE+zjpgMeNoMbbQl7hq/GvO+VaEP8+Rs4F6qW9NaIl6ougZ5upBNgsTU
+	WFoGBMtCauV03QofACKWddKdwgcKOpc1TcKcarzhlccUhxWMaaGQVkUabcCorV3y3XCrkWRFuJl
+	P8N/P8uu8TjIuXXY/MHq/9L0Qx09NONta9rgUhZ2jAbTaX8r8l3JpuuK6JbpwbJ6G6zWI/x8cgb
+	YGJe2XZWMMg1YrVyqk6X1rOXLTU957XB7o/G17J9MGZJzjtaFYwrUzNlBFljN+R5NGp04q2XRSs
+	/A4rn6liN6lWVK1ty78HH5d9OMu+ZWepv8NK/wb9VJCdOWC/URvK45cA+aAZnRbjkWUvvyrjfqH
+	+s99IJlehQ2GjTJ4EyJJOytYcJoXtON7SsFPRs5UDdB9I5VdAYHUqwfsyW2x4Gc/BuWiYAb65PE
+	E7AMtBU1NP17l9yfw/ihoT0xZrRcNol2CpAMavNmZkTeC5Y531tI7DrcKokM5jmptjjJJO/z/5l
+	/qOJxOlyphhimG1KAXmLDSqxLClmlZsBBfwDNtgGk2mARkw==
+X-Received: by 2002:a05:701b:2058:10b0:1b5:7329:90a8 with SMTP id a92af1059eb24-1b5fe884003mr812262c88.38.1796778014684;
+        Tue, 08 Dec 2026 17:00:14 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm2322035c88.1.2026.12.08.17.00.10
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm2322035c88.1.2026.12.08.17.00.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:00:12 -0800 (PST)
+        Tue, 08 Dec 2026 17:00:14 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	David Ahern <dsahern@kernel.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2-next v2 1/5] lib: get_rate64: reject overflow and NaN
-Date: Tue,  8 Dec 2026 17:00:05 -0800
-Message-ID: <20261209010009.629310-2-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2-next v2 3/5] lib: test for overflow before converting a rate or size
+Date: Tue,  8 Dec 2026 17:00:07 -0800
+Message-ID: <20261209010009.629310-4-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209010009.629310-1-dave.seddon.ca@gmail.com>
 References: <20261209010009.629310-1-dave.seddon.ca@gmail.com>
@@ -101,35 +101,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check that the rate fits in 64 bits before converting it to an integer.
-Without the check
-
-  # tc qdisc add dev lo root tbf rate nan burst 10k limit 10k
-
-is accepted and installs "rate 0bit".
-
-ULLONG_MAX rounds to 2^64 as a double, so reject equality as well. The
-explicit cast avoids clang's conversion warning.
+get_rate() and get_size64() test after converting, and converting an
+out of range double is undefined. The only result that changes is in
+get_size64() on arm64, which accepted 2^64.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- lib/utils_math.c | 3 +++
- 1 file changed, 3 insertions(+)
+ lib/utils_math.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/lib/utils_math.c b/lib/utils_math.c
-index 4b0ac266..d082a391 100644
+index d9bf3aa0..9cad9409 100644
 --- a/lib/utils_math.c
 +++ b/lib/utils_math.c
-@@ -97,6 +97,9 @@ int get_rate64(__u64 *rate, const char *str)
+@@ -63,10 +63,10 @@ int get_rate(unsigned int *rate, const char *str)
  		return -1; /* unknown suffix */
  
  	bps /= 8; /* -> bytes per second */
-+	if (isnan(bps) || bps >= (double)ULLONG_MAX)
-+		return -1;
+-	*rate = bps;
+-	/* detect if an overflow happened */
+-	if (*rate != floor(bps))
++	if (isnan(bps) || floor(bps) > UINT_MAX)
+ 		return -1;
 +
- 	*rate = bps;
++	*rate = bps;
  	return 0;
  }
+ 
+@@ -136,12 +136,10 @@ int get_size64(__u64 *size, const char *str)
+ 			return -1;
+ 	}
+ 
+-	*size = sz;
+-
+-	/* detect if an overflow happened */
+-	if (*size != floor(sz))
++	if (isnan(sz) || sz >= (double)ULLONG_MAX)
+ 		return -1;
+ 
++	*size = sz;
+ 	return 0;
+ }
+ 
 -- 
 2.56.0
 
