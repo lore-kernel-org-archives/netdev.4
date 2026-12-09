@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787463;
-	b=YBG52QkEvCT4suY4jYa2/yvOkVxFqQAWYZoYAzxSV/4QsP5a+KBl5IiyyulxGPN++hyA
-	 FDUr47/8opThY0br+q0ySzxjgXqVrPH8iicH8RHhcFF4bXHFXUEyszWW9jX45CEEgozzH
-	 fR/b2Nj4PU8yFz8IA5fFrOdenSf6K335ohWL69TR6sD+2K7TQW6ygJRQgwqaCLiMTdcvf
-	 B8c7R6g9nORm+WFV4Q4IquGkVQsh4u9QWS/sJLlZ2Yx0YR8zWEPSso4OEPkaK/OVcnfIz
-	 fDh4C5lRoOlzlU59lfJQo+RVokMWNg62f3iWbK5J49tiaH1MHhT6sicaw0NZ4UGJ3iA==
+	t=1796787464;
+	b=Ml7Mh14LhRFc7rd0G4ADpu7CiNfFVKCtV96YpSQyLznuZpvmi9l+CoR4BjTw6RzIyMAY
+	 i87CkkIXVjjQH8/GPR4UEWk+Hq5xRaWFNOIgkrJT5RpqLidjBEcPBXvPZ5MI3QN267dnP
+	 p4BjV0X79thLERW89bVf1niTaFYoYMOnfpMBB1B4fWUlYneb7s51tdRKcGdvas/QitVYY
+	 kV1ZG5Nv1m7mHzZ8Jvc/9UpWshvxtrGDH2WWt3x3/H3c86y+9LCJftJpyZvxnyuhJaWOX
+	 MY5U91E6f9AZbA+vJQ3Zl5jfwAxywYI5y42kGqXkkALWe3oxGXUAMvCDL1fy7i7GUZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787464;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OwZIQvZr7PpqH//qSTaFcyIwZuLoO9WqJK76i5LQHd8=;
-	b=jVcDZhJwYJeHwdSBXEHfBUHFeM3gO6cISS4Igz4NB44I1uA5z3jfmGHjG6OXs5/AmEcL
-	 Ynly9v6nDAq/QdCo/4EPRlRyeiy+/U8Ky2DCagicda/VxtPaKGIsvSv5LHAJmUa6yaGkV
-	 35KGIxXk0C+DGRNinwrBPHZY+TEaZ0nngJBVVFuqrpxUedeyqV+hkSHtoYWU1NTsGq8EV
-	 xAdpSm89NPOTtiuuqqAOEtjsrDgZk/81U/LCRpZ+xDUre6iAML2HQNH1JyMT7f+Cc3eRQ
-	 +r8AlW41c64/n9fMUYc6p4BazPMQZZSiYzzj3ONIAxHpxZRlBb9kOmS+jpWtuupnAmg==
+	bh=XSkdeHZFs7xDVVZJjLVPutaJiR5qBsCDS+zrLTGqC/c=;
+	b=I+VkqypXSzGdE0PP2thWswsXHJ3fA2u/u4DhfYI/kKtu48bMWlV/h98Wsl1lP8mFjah2
+	 On6u+moZxS7OBtZuxIqcAdgTleEOyX5qWWu4a+XKBeF3+JpF2L4QhSAmwcRFJYm8+Tigi
+	 6CC+zycXWjvL6A2oWsD+CoIGnPalty5f08IV5IsxG2oYAjKq0K4T5pJjQs21ucF1nNkYh
+	 8RzE+u6cfjTaZrafhwPnZUw6PG7e7YGiWfNDCKEe7RoPtCTdAFpP5zNhykO5PGOttpkSa
+	 X0MVf6AxHQH8i95sJvbS4gGZeBT+fDnnoVGCutZiXGbH/6SWf9WtYu6cxMTt3BNdnQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtXl53rk;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ld2SpK1M;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD83606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3D6606A33B
 	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD83606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3D6606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtXl53rk
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf36e63so769683eec.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ld2SpK1M
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3874cf36e63so769692eec.0
         for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:37:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796787462; x=1797392262; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796787463; x=1797392263; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OwZIQvZr7PpqH//qSTaFcyIwZuLoO9WqJK76i5LQHd8=;
-        b=OtXl53rkfy8Z5DEOZY3ioFuWutGY/r4K+zRXV7SmqihG2go919mEuT15MxCnLnV+FS
-         htV3aMbZFkpUCuYKNIV+vweO+r73ySeJ0cAOZzzJ+aOfvpuj36f6tRX25+z+jf4Gpg47
-         hDGJBKtfIQ0W8udsj+21v9htbYvpnUAKaqZJDhS23nlS6SsNNC+9uuM4y44ViJz+KBPN
-         hqrvBxagZVZ0vpKSVTG2JHq2Ux1mNjyZu+SFPR7gcmyYYglbri23J1z+yJUqkO4hMhD6
-         igzSSvihJGmD2pfrysVRp0NTj20vktliVi44rv6L1Lj9tyO47a6ekbAUoF/fNpFc7utU
-         wWPg==
+        bh=XSkdeHZFs7xDVVZJjLVPutaJiR5qBsCDS+zrLTGqC/c=;
+        b=ld2SpK1MtGKvOImetoZEpMZva8jQBtNOacRqM8qH/mnA7bwX1l7HWYGOwT8gjEGRVk
+         IqhDF6YcgrpkBVAqUMsLAeeRpM6MchK31MiM9Xrymuhs58c+2dgKCgo9dg5kZT8xFAf5
+         4won3M1Oc0ov0UvNBY9/9xfkyZhdTg76F7wKj5hSY9zzZYS1lWn2MxyVYXuvecQo4odC
+         tGqDUvV24xDIrYB66R4Kg9uQDaCBZld0V0DK+XqpSa+90R61+zaBaRTL/0xGCt+wnpg2
+         YWe/MHCZrXOpL+iS+KfAap9sgEatiVOwKhH/j4E1POKolgd0DrQN01C2zGzjl7tV+Six
+         qg3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787462; x=1797392262;
+        d=1e100.net; s=20260707; t=1796787463; x=1797392263;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OwZIQvZr7PpqH//qSTaFcyIwZuLoO9WqJK76i5LQHd8=;
-        b=mHTWm/ooHrbmgFhFLYpTs23avzvZAzdbJ+kszcS/ASzhICRaZ7Co1XWbyb1xVxrdAz
-         MVpjziRy0nDPZiOYyqUTf/Ry8QL7YeO+9E4J2ofjGrAwpwRy5s2N4GU5Qu2D8a/A0RKO
-         39M/WdM+K9hZ7RgkOPY09g/QH+iUeQ/Q7TsVzXXUCINNsWez/UASRCYj054S3vkeHrcC
-         IB91RtAXQO77oXcD5VRF2nGdaKWAq2Zag370wOzvZC2RbtCnmkahk7t97c4Uub2UmMQv
-         HsIu0HqSB0JNi+tICJd5tWdOinZE33jO8smMJSP5DA2uS3U+eSk1y1VUw65/HWF5M7W8
-         gGLA==
-X-Gm-Message-State: AB4q+uEAW/9ap75DPxf5sNDAukjVrDeoIzdbRs5IwUcdIHBpEs25DOqY
-	G+9b6K7fzmmHwyIyIZuJh4bZNdwCr21iqxxFTcCUkSVPWtoo4csUjOX2b2/LHg==
-X-Gm-Gg: AZFdTZcCgokzkiQ2zhGu464yoaevfwXvtJsnrkfk4+WPxB5Q6z14SiCD56lCrlwM1CV
-	K5x50LCz0CY5lm24nbGvR5wpG3sjQcCR5Z7JtOhWdGU4RIlpc/+TtqLFZ5chj/oDYRqkaAdDlIY
-	aTYiW4cDPGQQNpd7Enf+VpYiTEzvdCrh38BDNTCPqUydHcbOu878+oLa2cfweexRK5Bcb3YOvPK
-	ZCZNGMQOi7Ds0kP9p5bt5FLGIMJyC3Gx1VE90mvEm/NrXLZDoZMqSX4PZNulR+jPb7t6XUYRq0i
-	/4LZqmUcAIyH936VrPjA5rAmy6Eg5rJ0H3+Ti8aesbhP3q8iD0VybA48T0JkCQHhK4J8RKbSpW5
-	BhQ+0Q4k+XEmYqsH7dDo2qR44qOdallgC/ZVaBjLjiTBIpNJF45zwC9BeLebPGefIRz20Wi9mZ4
-	/jFp+8K4zfxSZmbnDJNs5wrljOZIQI4L5EQA6cL7XJQeC1M8C01GHvq417bfGB3o3BTk/82+W8p
-	XuyqSbLJCxrbgGn/1HFRfj0L7uhb/BIzrI+h/1o+y0DcxpXD5K4bV/fSw+b4LDCGuul6LPhB3wu
-	3J80Wj0lx8Z8eMlxHJ/CWHIMQ3FVbbhOQp5Z4cgly0WtB+iDuaszHN3SWwIOVBPxjEpqnHQxGbA
-	yRU9Zp4cBB9W1k5/6X8ISRhzaoXqdHJHmM0WqWsCi9qtyjw==
-X-Received: by 2002:a05:7300:e9c7:10b0:387:4952:474c with SMTP id 5a478bee46e88-389bc3a18c4mr1573770eec.21.1796787462041;
+        bh=XSkdeHZFs7xDVVZJjLVPutaJiR5qBsCDS+zrLTGqC/c=;
+        b=1hQMQ6Nzd6+s3fytOBMLSrVkExjp+k6Va7nhrqNfXBKUX/bARMTYmSLF2TSkMbjnVu
+         qNEShbXuY1CPZLP84vPfBqOIYefqTPpD8jmjhmzqkhUM2pTDFVkr+2N04dJAeC358iua
+         0LRjSpiTQcC+p3OR8K1pB8yXig+H1ngzrHdg66pSkfkByxsmLL2AJh8iLvQPnelitcQK
+         8f08ccF6FOoF3ZKHEag1gUhL2JjjSZk1tr5/EQCgMt+2f2d0e8nEId9ASYkLp0h9lAAW
+         Q8ynW9Pbg4VwLhwD2jcb8QT79B+s7vYiHK1UOSQIqTmDzuswfvIiO9eAHHZv1859sbb1
+         XBAw==
+X-Gm-Message-State: AB4q+uGZ/bm4lhmCA/yAFsNQsvWEuGBZ/cx011+pZhD6rAXgBRYMk2t2
+	KscCufCRXmBZK6q2FsXuCQ5cE0wJNaEGS/uqOpWtL03Hlt1S/rxYnWiSC8MdyA==
+X-Gm-Gg: AZFdTZf0b+P6iQQUtU0vfWYSX0msuOatAWMOigHqKYByfq0xaBrQ6CDJZCGhwJ/Sazg
+	PupCWTYlro4A20bHHOuw0s5T8GrG8B0RMrhCUdUKFMlS9hv57AZG844LPBYCvfSNaqcNhSiXSV4
+	eFt6+A1H2xc4aJK3/rYyrcbuxsVBXxgz69G6kjijKw2z5fWaXGS2BF1OtL4V3ZeCCkWVRcpxhpc
+	tjnANLmlUAUq+LmWX9J/mUZyvIAxycod8k7ZY8PgSxA40ywUxL8pael8gk+x577AecePLRO+khu
+	ZhUlUQ/FDAisHhIjQGLXhF2IHwCwymvDc16rORxlG23oqYGQ76qa5RbWLOR34WmVJrLeqrOlIsb
+	od1gIAkOCeOc45k/AHvLhWmWUdKU912aSNBqcPn5Mz1G0vpB9jPinsZly09+ovU8ZEUCXN3czuE
+	H47jkvoNVPcMHBuAamg8w2jdYtSnHTweoQxOkw5DaxD3nAOY8KPyLVzjNQ9IyHzr3ey/mvHleYT
+	cEOukJqmnS0CfGLju0w5sj/N6kEBhnlM6qiM85+JJc9kOWVfIcf8yogQMSZG/V8Ds2ayRlnpJuo
+	T3DLO2OPa9wlUpgU22Ui31+EbboPZddGPWlJN9TpqQXjUKjUJdlu3Pt9JZfGIFocql6Rxga3kzM
+	7MfSUdOs40aBeyS/R+ydQRV6hB2XvMKDLtwQe4/yJH105dQ==
+X-Received: by 2002:a05:7300:e9dc:10b0:369:5583:bf4c with SMTP id 5a478bee46e88-389bc3ae415mr1489602eec.28.1796787462791;
         Tue, 08 Dec 2026 19:37:42 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm2956930eec.13.2026.12.08.19.37.41
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm2956930eec.13.2026.12.08.19.37.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:37:41 -0800 (PST)
+        Tue, 08 Dec 2026 19:37:42 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	David Ahern <dsahern@kernel.org>
-Subject: [PATCH iproute2 1/3] ip xfrm: check the AEAD and auth-trunc payload before the key copy
-Date: Tue,  8 Dec 2026 19:37:37 -0800
-Message-ID: <20261209033739.2472028-2-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2 2/3] ip xfrm: bound the anti-replay ESN bitmap by the attribute's length
+Date: Tue,  8 Dec 2026 19:37:38 -0800
+Message-ID: <20261209033739.2472028-3-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
 References: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
@@ -100,97 +100,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AEAD and auth-trunc printers alloca() and copy alg_key_len / 8 key
-bytes before any length check: a crafted reply with a large alg_key_len
-crashes ip in the alloca(), and a short one reads the key past the
-attribute. __xfrm_algo_print() checks the length only after the copy.
+The ESN printer checks the payload only against the struct header, then
+reads bmp_len words of bitmap, so a crafted XFRMA_REPLAY_ESN_VAL with a
+large bmp_len reads and prints memory past the attribute. A stock kernel
+sends a bitmap that matches the payload.
 
-Check the payload first, printing (ERROR truncated) as it would.
+Bound bmp_len by the payload, printing (ERROR truncated) when it does
+not fit.
 
-Fixes: 1758a81f49d1 ("ip: xfrm: Add AEAD support")
+Fixes: 0151b56d1029 ("xfrm: add support of ESN and anti-replay window")
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- ip/ipxfrm.c | 42 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 4 deletions(-)
+ ip/ipxfrm.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
-index 4a63dc16..37754672 100644
+index 37754672..193e3856 100644
 --- a/ip/ipxfrm.c
 +++ b/ip/ipxfrm.c
-@@ -535,11 +535,21 @@ static inline void xfrm_algo_print(struct xfrm_algo *algo, int type, int len,
- static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
- 			    FILE *fp, const char *prefix, bool nokeys)
- {
--	struct xfrm_algo *base_algo = alloca(sizeof(*base_algo) + algo->alg_key_len / 8);
-+	struct xfrm_algo *base_algo;
-+	int keylen;
-+
-+	if (len < (int)sizeof(*algo))
-+		goto truncated;
-+
-+	keylen = algo->alg_key_len / 8;
-+	if (len - (int)sizeof(*algo) < keylen)
-+		goto truncated;
-+
-+	base_algo = alloca(sizeof(*base_algo) + keylen);
+@@ -877,9 +877,16 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 			fprintf(fp, "%s", _SL_);
+ 			return;
+ 		}
+-		fprintf(fp, "%s", _SL_);
  
- 	memcpy(base_algo->alg_name, algo->alg_name, sizeof(base_algo->alg_name));
- 	base_algo->alg_key_len = algo->alg_key_len;
--	memcpy(base_algo->alg_key, algo->alg_key, algo->alg_key_len / 8);
-+	memcpy(base_algo->alg_key, algo->alg_key, keylen);
- 
- 	__xfrm_algo_print(base_algo, XFRMA_ALG_AEAD, len, fp, prefix, 0,
- 			  nokeys);
-@@ -547,16 +557,33 @@ static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
- 	fprintf(fp, " %d", algo->alg_icv_len);
- 
- 	fprintf(fp, "%s", _SL_);
-+	return;
-+
-+truncated:
-+	if (prefix)
-+		fputs(prefix, fp);
-+	fprintf(fp, "%s (ERROR truncated)", strxf_algotype(XFRMA_ALG_AEAD));
-+	fprintf(fp, "%s", _SL_);
- }
- 
- static void xfrm_auth_trunc_print(struct xfrm_algo_auth *algo, int len,
- 				  FILE *fp, const char *prefix, bool nokeys)
- {
--	struct xfrm_algo *base_algo = alloca(sizeof(*base_algo) + algo->alg_key_len / 8);
-+	struct xfrm_algo *base_algo;
-+	int keylen;
-+
-+	if (len < (int)sizeof(*algo))
-+		goto truncated;
-+
-+	keylen = algo->alg_key_len / 8;
-+	if (len - (int)sizeof(*algo) < keylen)
-+		goto truncated;
-+
-+	base_algo = alloca(sizeof(*base_algo) + keylen);
- 
- 	memcpy(base_algo->alg_name, algo->alg_name, sizeof(base_algo->alg_name));
- 	base_algo->alg_key_len = algo->alg_key_len;
--	memcpy(base_algo->alg_key, algo->alg_key, algo->alg_key_len / 8);
-+	memcpy(base_algo->alg_key, algo->alg_key, keylen);
- 
- 	__xfrm_algo_print(base_algo, XFRMA_ALG_AUTH_TRUNC, len, fp, prefix, 0,
- 			  nokeys);
-@@ -564,6 +591,13 @@ static void xfrm_auth_trunc_print(struct xfrm_algo_auth *algo, int len,
- 	fprintf(fp, " %d", algo->alg_trunc_len);
- 
- 	fprintf(fp, "%s", _SL_);
-+	return;
-+
-+truncated:
-+	if (prefix)
-+		fputs(prefix, fp);
-+	fprintf(fp, "%s (ERROR truncated)", strxf_algotype(XFRMA_ALG_AUTH_TRUNC));
-+	fprintf(fp, "%s", _SL_);
- }
- 
- static void xfrm_tmpl_print(struct xfrm_user_tmpl *tmpls, int len,
+ 		replay = RTA_DATA(tb[XFRMA_REPLAY_ESN_VAL]);
++		if (replay->bmp_len >
++		    (RTA_PAYLOAD(tb[XFRMA_REPLAY_ESN_VAL]) -
++		     sizeof(*replay)) / 4) {
++			fprintf(fp, "(ERROR truncated)");
++			fprintf(fp, "%s", _SL_);
++			return;
++		}
++		fprintf(fp, "%s", _SL_);
+ 		if (prefix)
+ 			fputs(prefix, fp);
+ 		fprintf(fp, " seq-hi 0x%x, seq 0x%x, oseq-hi 0x%0x, oseq 0x%0x",
 -- 
 2.56.0
 
