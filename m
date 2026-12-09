@@ -1,93 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778027;
-	b=lQnP736tI4RjxpHfi46M4vBtiikieIqX0AlcJ5dAqq0xIbjTCjDLtT4fCD3fAtdeTChA
-	 MS5+UlDhDq8wwVACy25PsTK2Rl8VW4Q0qJ1FH5LJKs8MFcGe59EvB7Rj4YJiYEnnU5gax
-	 5pE2Z/A7QbqiUCCe9lq+0VEegv0etJEE7DYtrQPlnvSBBQLcGxKysI8xeVet8aJxevSGw
-	 IirWmqrPfj24056a6zOvWOOwH5fA9hvpNn5Ffk1lpwtZdBHf4FyXMBlYr+eu4uWYvd5Mc
-	 zAdQqLUQ1+ag0vSrL6nmdcLSr91+SDF1F0+JBFwoFMaeS6guXoMDTKv5CgHWwh6yX+A==
+	t=1796778040;
+	b=wGOa1QxmyvTsNdDS8BwuGvlhA8w2Mmoyj1TJufuZ6Eit1DnML4gbEDMqU4yPw6HVOVJ+
+	 srB2qqKjNxve/jwP/I3zV1zDX1GkxVnAUQeelTxiQNWxDpZ6Og02pT6lV4a7H2UZ5z9Iu
+	 4rD534mFbPHmz3BwFVFqzRci8PC9TgmvNCME/MFJfMsaXVTzso/y6aTwc8hoYuB/wpanq
+	 ReFzgILAefU3yO1qRv2zWGbGpDaljmzW5SS04gQxFs9NixPEAgiYKSb5wjQB2bGEd/USv
+	 8XXOP/N5GPFRCOG4gHlhrtUZhFofn1whoL5PgdOxJiDlZLsAMC+erAbZxXw9rn05FfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778027;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Z92n30ufiyUzk1caSnW200a+mui7LLqoWOVauvSTEGg=;
-	b=faJGVCQUHsSCAa+wxW6kbC9gtGR14jLkLYO7LP3CastX1euGJ2bUDA2VbBy60xIyBETO
-	 VfHG0SL3Sc+mSlPssR+phFl1wCz0yjEGRvNpR0RUp/ZEix7n/lBHbJaCYYtoURipB2s0f
-	 0NZelyvmg/obJIBeS/CMhnrOuX1xm+9O90xkofE/4uucxxZs4IcKdy9SP1S+qSg4ieiEp
-	 ZQrRXROUCQlefhaudpNFMjz71jn0/pLzo8d1faMzFBbC5vacYY4KbMUn5IYguzwbLumF5
-	 hhg2edNsYkSp+s+llU+uLuLWrwcyTiSevXEixjvt1WZ1icBk2ncFjZR7MVwlLyba/XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778040;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=K2Mlb7YN4W+tg6QHhQJlywMbRM21o7PVeXHWGjtbIew=;
+	b=Nyj8jCbefINq/fvDb7D3z7Kj/7+iFo+78wtBjBstwSbWYoRobd/nnC8TaTgvwZdD8Mw3
+	 LdznWsA9Sp/BhzUaXkqgSLr8W4tF5XPbapLkT7o4LiPnwr1821fU1PPIvpHiK/umPXo5x
+	 HXJPFvxyoE7/F8QfgffuZRDYJfgU1C/hHdT+tlth8F5cOHI2UNnhKa7XFpCqXOEfYsBV1
+	 /kmQTuGtm2XD8fcnTHDJzKTafPkw8kKhCX49HNkxPTnEUtlBf2UBiioZ4BVmNSRnUgFyZ
+	 HRND0IRRH0iXBU5E8tLZVJrNe/qYSk0afSu9/5JM4s5/9Njj8afwpY5vUcUtTWbSO5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ypd9Oy96;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Is3Js4mh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B26606A69E
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 01:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B26606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75186606BA03;
+	Wed,  9 Dec 2026 01:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ypd9Oy96
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-389b2887035so424035eec.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 17:00:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796778025; x=1797382825; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z92n30ufiyUzk1caSnW200a+mui7LLqoWOVauvSTEGg=;
-        b=Ypd9Oy96pde0m/9VEEyhXoZ/lPK9hh3MR7evlqPNy5KoZkfGzNBdlV6KkFP7suLrPw
-         gICXkFUArHo0an8vN4Hyc4sHv/aGVl8BeaFsGkmlHF1czBevDL7IvaSgLiPPEjJCRDzI
-         388oF4TRxhc4OjlZBALL8iP8LKQDbooCPPcU2AiD3s4ngzlgWATc632wqs7n7gV8O4Ip
-         3PsswyU6/GL6XnavAubYaaXAjiNc18LeJNTpVCQVgYOjhQvh+V6MmNdRJEDlBkE5zuv5
-         HwL0UouOY0nafYYpAdql4xpnWOumhkeQtumo3+RyMUW/mgIwYXRrkHCosB0xIWUsfyKg
-         bR6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796778025; x=1797382825;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z92n30ufiyUzk1caSnW200a+mui7LLqoWOVauvSTEGg=;
-        b=RCL+j/Bfz0Nbfe/FGZbHyPh6pR95aIohGKrXg251Sxghzki23MnEWVpcRmoVRmf4c2
-         1du+DqQxTclmibYhcSbBgf0307gNRn609Ld5w9QL0xWW5cUE65BgcyMrcU5oAOPgEi6J
-         XO05iRRW3JPN08bA29anSHjGezPSXaXDoDg5j6VfDAYpX7RXeCvysBsEw8iX4s5/jhyg
-         3DzVHDvnknWCkCSzS3xNo6CbBj8f94SyMtzf3nFE5aY7VnpGqHBeLTqLDCNyKP9FvsNY
-         2CGhDruEcBEAgEO0u/OtgoITt1Z7VwEf9Gm8iWebvVTXsiHSfAV7QCjTuX+guk+kNcqe
-         29xw==
-X-Gm-Message-State: AB4q+uF6KfkD7af85KeQ9XnOeLjq1RmJPo5YUZ1TFKQ3h1o9Kxo9p0L2
-	+OP8fpsStVNqw26z9MnmEcl0fQQxOJua25B1SwAtWZmrhBlCKLf9B0lU6d2j7A==
-X-Gm-Gg: AZFdTZfXiiV1xbVCzkP35NZnhbIy/K8ZvIvO1/bCLCJsqFzxBTSuHI2CS97VhnRaDfc
-	CvAtl5ft8Ew3p49PqfKFXZt9qch0TT/dhKxB1hTSx0FcCmIczX/dHoEyU+sKx4cNMxdSl+qLi2N
-	fNGrihISEoY+yeUSCZM/u4B2JUsIrn8OWpaLr/jdDKtBBws0RzBa63j8QuZEQLtSGkv43ITY7Od
-	lnBoeZbZiIBt4c729ptx63CKJEhaPVgBWCsbmoKoe2FxalYIsI2QGNNIQ6SIExpy4aEYAOV9Nsz
-	wuEFXEwBgwnxjzFbM66MLVp8rzAn0HaZNxiJTvK0Qd3VwSf/mDoifpYjbTmLjoqNfoIz6ElDodv
-	iFyfB8rl1UU09C/+KmCk1qxguBs/DAViVtPpi9T3QOID3fkTbLKJ3u1PWcWX50yoVPdKdxkAlEt
-	O3BmkUOZT/p3RiRpJzZiILeGJKRVUFTBmm6h7QCzNQnw8TaxSYrmC+/zVyRh/fmfpPTVa3DSqw2
-	ip+XDkUxV7ORMJgq1HLu760xozoY061SveS6En2yqxZwfpgPCt655CuxkR6LTzxisIye/RMqdrF
-	eTuQ9Mjcjy5RSAH2VFFVNumuOQsxo9L8hpTTohj6669xfVaMcM+40dTyYKGoK5LjudSx3RrwvyN
-	i5rx/Hx3WvZkIUjywOV0v4DEvZE7PgXM/ygdKJiZlkVrpdA==
-X-Received: by 2002:a05:693c:88d1:20b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389bc5c9809mr1005010eec.32.1796778024911;
-        Tue, 08 Dec 2026 17:00:24 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm2108314eec.2.2026.12.08.17.00.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:00:24 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
-	David Ahern <dsahern@kernel.org>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	bridge@lists.linux.dev
-Subject: [PATCH iproute2-next] bridge: fdb: do not truncate the brport ifindex on flush
-Date: Tue,  8 Dec 2026 17:00:23 -0800
-Message-ID: <20261209010023.629652-1-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Is3Js4mh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3671F00A10;
+	Wed,  9 Dec 2026 01:00:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796778040;
+	bh=K2Mlb7YN4W+tg6QHhQJlywMbRM21o7PVeXHWGjtbIew=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Is3Js4mhwO1CQS5mE2ZYExdKtOe6JpgQOTcmmOwGHLs9e2Ek3BoagP8/cEQoODOLL
+	 MsKXi8OndRwh3u0yfV3ftImVxKjnJY9IKw4CaqU0TT9eY3Is9hudG/pWIBt9kVJzvM
+	 Y5O0ue8NisiZ1UzDx86IqfubKFcGaSOtB5JYeyjkAJGUhQJSK0InstmP4xjVHU6J8Z
+	 q1BPGMjXEhZIzikncgDljoKcUZGOAtAsSUWFQik9xVE1RNIcv6PiERlDmpstWhKwW5
+	 cjpbelSH/s3jVvJ+QWoAf8BULU21lOyy+NmjFVPsul0UdPw4j8S4qx4Wlm7DWVC46y
+	 NW/ERdZuwhPJg==
+Subject: Re: [PATCH net-next v6 2/3] net: keep the TCP fixed-ID flags on the
+ header they describe
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 01:00:37 +0000
+Message-ID: <179677803722.3148.10477348176937212711@kernel.org>
+In-Reply-To: <20261206165742.2696132-3-julius@bairaktaris.de>
+References: <20261206165742.2696132-3-julius@bairaktaris.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,75 +76,277 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-bridge fdb flush keeps the brport ifindex in a short, so an ifindex
-above 32767 is not sent correctly. The kernel hands out ifindexes in
-increasing order, so a host that creates many interfaces gets there.
-With 32768
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-  # ip link add br0 type bridge
-  # ip link add pa index 32768 master br0 type dummy
-  # ip link add pb index 100 master br0 type dummy
-  # bridge fdb add 02:00:00:00:00:0b dev pb master static
-  # bridge fdb flush dev br0 brport pa static
+Critical: 0 · High: 0 · Medium: 3 · Low: 2
 
-leaves the port out of the request and flushes every port, including
-pb; with 65636 it flushes pb instead of pa.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Keep the ifindex unsigned, as ll_name_to_index() returns it, and send
-it whenever brport is given. Reject a value above INT_MAX, which only
-an "ifN" name can produce.
+- [Medium] The commit message says "Every path that adds or removes a
+  header then has to move the flags, and none does".
+- [Medium] geneve_post_decap_hint() (drivers/net/geneve.c) now sets
+  SKB_GSO_TCP_FIXEDID_OUTER on the nested IPv4 header of every GSO skb…
+- [Medium] bpf_skb_net_shrink() (net/core/filter.c) now clears
+  SKB_GSO_TCP_FIXEDID_OUTER whenever a BPF_F_ADJ_ROOM_DECAP_L4_* or…
+- [Low] The commit fixes behaviour introduced by commit 3271f19bf7b9
+  ("net: gso: restore ids of outer ip headers correctly", Sep 2025) and…
+- [Low] In xfrm_output(), the new comment above `if (!encap)
+  skb->inner_protocol = 0;` says the clear is done "so that the mode…
 
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
----
-Tested in a new netns per row, with one static entry on each of pa and
-pb, then "bridge fdb flush dev br0 brport pa static". Entries left:
+--
 
-  ifindex of pa   before          after
-  32767           pb              pb
-  32768           none            pb
-  65536           pa pb (error)   pb
-  65636           pa              pb
-  2147483647      none            pb
+net: keep the TCP fixed-ID flags on the header they describe
 
-"brport if4294967295" flushed every port before and is refused now.
+This patch makes SKB_GSO_TCP_FIXEDID describe the innermost IPv4 header
+again and replaces SKB_GSO_TCP_FIXEDID_INNER with SKB_GSO_TCP_FIXEDID_OUTER
+for the outermost header. The outer flag is cleared where headers are added
+or removed, and is set in xfrm_output(), geneve and tcp6_gro_complete().
+It also clears a stale skb->inner_protocol in the xfrm crypto offload path.
 
- bridge/fdb.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> Commit 3271f19bf7b9 ("net: gso: restore ids of outer ip headers
+> correctly") made SKB_GSO_TCP_FIXEDID describe the outermost IPv4 header
+> and added SKB_GSO_TCP_FIXEDID_INNER for the inner header of an
+> encapsulated packet. Every path that adds or removes a header then has to
+> move the flags, and none does.
 
-diff --git a/bridge/fdb.c b/bridge/fdb.c
-index 05f093b5..70fc9a57 100644
---- a/bridge/fdb.c
-+++ b/bridge/fdb.c
-@@ -758,7 +758,8 @@ static int fdb_flush(int argc, char **argv)
- 	};
- 	unsigned short ndm_state_mask = 0;
- 	unsigned short ndm_flags_mask = 0;
--	short vid = -1, brport_ifidx = -1;
-+	unsigned int brport_ifidx = 0;
-+	short vid = -1;
- 	char *d = NULL, *brport = NULL;
- 	unsigned short ndm_flags = 0;
- 	unsigned short ndm_state = 0;
-@@ -894,7 +895,7 @@ static int fdb_flush(int argc, char **argv)
- 
- 	if (brport) {
- 		brport_ifidx = ll_name_to_index(brport);
--		if (brport_ifidx == 0) {
-+		if (brport_ifidx == 0 || brport_ifidx > INT_MAX) {
- 			fprintf(stderr, "Cannot find bridge port device \"%s\"\n",
- 				brport);
- 			return -1;
-@@ -912,7 +913,7 @@ static int fdb_flush(int argc, char **argv)
- 
- 	req.ndm.ndm_flags = ndm_flags;
- 	req.ndm.ndm_state = ndm_state;
--	if (brport_ifidx > -1)
-+	if (brport)
- 		addattr32(&req.n, sizeof(req), NDA_IFINDEX, brport_ifidx);
- 	if (vid > -1)
- 		addattr16(&req.n, sizeof(req), NDA_VLAN, vid);
+[ ... ]
+
+> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+
+[Severity: Low]
+The commit message names 3271f19bf7b9 as the cause of the misbehaviour, but
+the trailer has no Fixes: tag. The v4 notes say the tag was dropped when the
+patch was retargeted to net-next.
+
+Documentation/process/maintainer-netdev.rst says:
+
+  for fixes the Fixes: tag is required, regardless of the tree
+
+Could a Fixes: 3271f19bf7b9 tag be added? Without it, stable kernels that
+carry 3271f19bf7b9 have no link to this fix.
+
+> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+> index 59e22c528b0ed..a2c1c58482e97 100644
+> --- a/drivers/net/geneve.c
+> +++ b/drivers/net/geneve.c
+> @@ -644,6 +644,13 @@ static int geneve_post_decap_hint(const struct sock *sk, struct sk_buff *skb,
+>  		/* For IPv4 additionally adjust the nested csum. */
+>  		csum_replace2(&iph->check, old_len, iph->tot_len);
+>  		ip_send_check(iph);
+> +
+> +		/*
+> +		 * GRO merged only segments with identical nested headers:
+> +		 * the now outermost IPv4 header carries a fixed ID.
+> +		 */
+> +		if (skb_shinfo(skb)->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))
+> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
+
+[Severity: Medium]
+Can a GSO skb reach this point without going through geneve GRO? The only
+guard earlier in geneve_post_decap_hint() is:
+
+	if (!skb_is_gso(skb))
+		return 0;
+
+The function already validates the hint for SKB_GSO_DODGY input, and the
+geneve socket uses udp_allow_gso(). So it looks like GSO skbs that were not
+built by geneve_gro_receive() are expected here.
+
+The identical-nested-header guarantee only comes from geneve_hdr_match() on
+the GRO path:
+
+	if (!memcmp(nested, nested2, gro_hint->nested_hdr_len))
+		return true;
+
+Take a locally built GSO skb sent through geneve-in-geneve with gro_hint
+enabled, which crosses a veth without GRO. On the sender,
+iptunnel_handle_offloads() cleared SKB_GSO_TCP_FIXEDID_OUTER, so the nested
+header was supposed to get incrementing IDs.
+
+Suppose the receiver forwards that packet after only the outer decap.
+inet_gso_segment() then reads SKB_GSO_TCP_FIXEDID_OUTER at encap_level 0,
+so every segment gets the same nested IP ID.
+
+net_gso_ok() also now requires NETIF_F_TSO_MANGLEID, which forces software
+GSO. Before this patch these IDs incremented.
+
+Should this flag only be set when the skb was actually merged by geneve
+GRO?
+
+>  	}
+>  
+>  	/* Adjust the nested UDP header len and checksum. */
+
+[ ... ]
+
+> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
+> index 87046ba50d45b..9881fcf57b6c1 100644
+> --- a/include/net/ip_tunnels.h
+> +++ b/include/net/ip_tunnels.h
+> @@ -667,6 +667,7 @@ static inline int iptunnel_pull_offloads(struct sk_buff *skb)
+>  			return err;
+>  		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
+>  					       NETIF_F_GSO_SHIFT);
+> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
+
+[Severity: Medium]
+This covers iptunnel_pull_offloads(), but what about decap paths that skip
+this helper? The netfilter flowtable IPIP/IP6IP6 fast path,
+nf_flow_ip_tunnel_pop() in net/netfilter/nf_flow_table_ip.c, removes the
+outer header like this:
+
+	skb_pull(skb, ctx->tun.hdr_size);
+	skb_reset_network_header(skb);
+
+	if (ctx->tun.inner_proto == IPPROTO_IPIP)
+		skb->protocol = htons(ETH_P_IP);
+
+That leaves SKB_GSO_TCP_FIXEDID_OUTER, SKB_GSO_IPXIP4/6 and
+skb->encapsulation on the skb.
+
+Consider a GRO'd IPIP stream with fixed outer IDs and incrementing inner
+IDs. tcp4_gro_complete() sets SKB_GSO_TCP_FIXEDID_OUTER. The flowtable then
+pops the outer header and the packet falls back to software GSO.
+
+inet_gso_segment() now sees the former inner header at encap_level 0 with
+skb->encapsulation still set. It reads SKB_GSO_TCP_FIXEDID_OUTER, which
+described the removed header, and puts the same ID on every segment.
+
+The behaviour is the same before and after this patch. Still, it is the
+decap case the commit message describes ("Every path that adds or removes a
+header then has to move the flags").
+
+The v5 notes defer this to a separate netfilter fix, but they are below the
+cut and won't be in git history. Could the commit message mention this
+path, or could nf_flow_ip_tunnel_pop() be fixed in the same series?
+
+>  	}
+>  
+>  	skb->encapsulation = 0;
+
+[ ... ]
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 88b8604133da1..4cd2e15cf4396 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -3863,6 +3863,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+>  		/* Clear encapsulation flag only when no tunnel GSO flags remain */
+>  		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
+>  			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) {
+> +			shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
+
+[Severity: Medium]
+Is this the right flag to clear when bpf_skb_adjust_room() runs in
+BPF_ADJ_ROOM_NET mode? The decap flags are accepted in that mode, and the
+offset skips the outer L3 header:
+
+	off = skb_mac_header_len(skb);
+	switch (mode) {
+	case BPF_ADJ_ROOM_NET:
+		off += bpf_skb_net_base_len(skb);
+		break;
+
+So bpf_skb_net_hdr_pop() removes the header after the outer L3 header (for
+IPIP, the inner IPv4 header). The original outer header stays outermost.
+
+tcp4_gro_complete() stored the fixed-ID state of that kept header in
+SKB_GSO_TCP_FIXEDID_OUTER, and it is cleared here. Then
+bpf_skb_clear_encap() clears skb->encapsulation, and inet_gso_segment()
+takes the first branch:
+
+	if (!skb->encapsulation || encap) {
+		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
+		fixedid = !!(skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID);
+
+This applies SKB_GSO_TCP_FIXEDID, which described the removed inner header,
+to the kept outer header.
+
+Before this patch SKB_GSO_TCP_FIXEDID described the outermost header, so
+NET mode decap kept the right state. Now, if the removed inner header had
+fixed IDs and the kept outer header had incrementing ones, every segment
+gets the same outer ID.
+
+Would NET mode need to move SKB_GSO_TCP_FIXEDID_OUTER into
+SKB_GSO_TCP_FIXEDID instead of clearing it?
+
+>  			if (!(shinfo->gso_type & (SKB_GSO_UDP_TUNNEL |
+>  						  SKB_GSO_UDP_TUNNEL_CSUM |
+>  						  SKB_GSO_GRE |
+
+[ ... ]
+
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index f4419ff8dda03..783c0a74cfbf1 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+
+[ ... ]
+
+> @@ -814,7 +815,26 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  		sp->xvec[sp->len++] = x;
+>  		xfrm_state_hold(x);
+>  
+> +		/*
+> +		 * inner_protocol is only valid on an encapsulated skb: a tunnel
+> +		 * that decapsulated the packet leaves it set, and so does
+> +		 * iptunnel_handle_offloads() on a packet without offloads.
+> +		 * Clear it, so that the mode output records this packet's
+> +		 * inner headers.
+> +		 */
+> +		if (!encap)
+> +			skb->inner_protocol = 0;
+>  		xfrm_get_inner_ipproto(skb, x);
+> +		/*
+> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
+> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
+> +		 * one as well.
+> +		 */
+> +		if (!encap &&
+> +		    (x->props.mode == XFRM_MODE_TRANSPORT ||
+> +		     x->props.mode == XFRM_MODE_BEET) &&
+> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
+> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
+
+[Severity: Low]
+Does the "so that the mode output records this packet's inner headers"
+comment hold for BEET? Four functions call skb_set_inner_*_header() under
+!skb->inner_protocol:
+
+  xfrm4_transport_output()
+  xfrm6_transport_output()
+  xfrm4_tunnel_encap_add()
+  xfrm6_tunnel_encap_add()
+
+xfrm4_beet_encap_add() and xfrm6_beet_encap_add() never record inner
+headers.
+
+For BEET crypto offload, the code below still sets skb->encapsulation = 1
+and SKB_GSO_ESP, with whatever inner_transport_header the skb already has.
+qdisc_pkt_len_segs_init() then drops the packet:
+
+	if ((int)hdr_len < 0 ||
+	    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
+		return SKB_DROP_REASON_SKB_BAD_GSO;
+
+That drop already happens without this patch. It does mean the new BEET
+case that sets SKB_GSO_TCP_FIXEDID_OUTER only applies to packets that are
+dropped before transmission.
+
+Could the comment be limited to tunnel and transport mode? Alternatively,
+the BEET case could be left out until its mode output records inner
+headers.
+
+>  		skb->encapsulation = 1;
+>  
+>  		if (skb_is_gso(skb)) {
+
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206165742.2696132-1-julius%40bairaktaris.de
