@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830294;
-	b=gkqbIYBZAt+CHRWsxz9H1Xqx73SNsUBkXqxgogLfEjB8aX5X+DfG4Q5xpYlRto+F7QHq
-	 xK0knDLHfddxQTLis4lOs7msbTNFOpNLYE6UEMWb9PPRtPZrBI7n6u5+21XG53U+iPExy
-	 K01Mtkz8Q5NiHhMa0hEwM9SxfIDPE89J5dOiYVHObXKKH4LjMPLdivSZaA8BcFmAz0Rd4
-	 CxW5MM3E/FKfVH91pFboblE3kOVZb2XRe90PY9wFX7rvI6Um9TSYxvqF+Buj05RyNgfBq
-	 +Bb3pOHJ5/ow/G0zV8ST5zeF3qxlyaL/33ANsrxu7v/NPgaea7BgbAzbM3oPGQ2zilA==
+	t=1796830293;
+	b=fk/sj1tWOA+LVRNeGIFi4WnHNYbmTiXiElmKhP3HQ1S8bOOH3JGNx/g/htA0R1OlQOn5
+	 5ImnlzwkKZvRZ2G2BrAO2LfzTxxLzHndz6wwtVH8Fjvu6PCT5KiaO7HIr+vDHnANkr/6T
+	 Pl+L77XHAPlejLYsHwNeHVlH9yvZg4qchK5FJnZYeASIrsbyM0yh+1Iev0jY6FETqUIAQ
+	 RFochq2OdsITDXuwUSWy63TEU1ujP7IobKsuCbmNeEgDW8rrlWXBwuUw4eTy9fx65VA0D
+	 Sqz0wBPeby3GfaaooSvKTdWThJPlmgyLDFAGinQQKfZB+omVNYH+P65l5R21OPgO7Tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830294;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bhMrGuHHN9OwpqIr8fwfn4sLOZlJD5pcXSu9tv86rug=;
-	b=0W5kARKzkHDS0S/Kr18VH7aykQHf4OPKZQfWTsR6tJm79lMGicpeUFU5G8G5gudbnOv1
-	 iDXUgbmXppwFZECJ4qJjKqunBLkg1Cor44eDluk45vjfKAPNyZ49c1ignPFIu3P7Y1liP
-	 8njy9LG9ChdiL8xx4aS8mEPS0ohNf8BS1O4n6Zs7U0exT8O0RAkqcmtCvdFVFHcBaDfYy
-	 kDJpKeZWMwmUoztRp+Q11oVXNNYtaRDzQIoHYJaLgHicqbDxmuXwKnlaVIABmMOyBfayz
-	 0v3M1fGkkwEiCXDSN2tJmaR1rHbCpQC/QR15zn91S8yNGz7st3yE7qLyzyrVfbMksSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830293;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9PWBuH8iPxzfJD9lZkvsBEuvUZ3y+XfR4lI9IVcQ0DM=;
+	b=KUJKZTtayYubJuk2hvihE8MCsy4bVO04bvgShVVB01G3AVxULd/FEOzys1MSo+he4JPE
+	 +GWQGFp/QzHuEZ3JQFkjIjwg110M46/zA9viVp/gSoO/hMtnbf0+3AE3hEwKhb79IvTSd
+	 Fyrkbid2GM/AxY7HDyJc7KfufL8RynRGvJP++p7Tp1HNR7BkLWpWJmaMNZlY6rYQ7o6/L
+	 VC7FjHftVQT5oC5M+uqVgzAWqkZNw6lozSISrUnZrEk5+yk8eUx7dRwZwuMtAOiZyLK41
+	 hlSGl6/48SHyx3ueLJxWmAv8KcAT2FoXo0+l4vJX4Tk+kRsOO5pCUAq8s0s51sRrf1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCOdHzkw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIjii8tF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A03606A699;
-	Wed,  9 Dec 2026 15:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD13A606A330;
+	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCOdHzkw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIjii8tF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796830294;
-	b=haVguqxTULnd61R2WSrX5iDSwIEioqM4N+NdZ5iCdQS2XkrC1T2vq1TFUSGuGqYGEnTt
-	 GYShaTnnpld4hCz82LnbZn2CfRTeuyCKzU/NXUh+sVhfiuwuYdwb2N4rvoX8DLOyLlQIS
-	 wQ7drxBzTMtjMUcMVupeyhDr2wZvs8EFLS3sgtz1l+ruYqD2dE3Bp+gXLTK991ZlvwpPk
-	 j+7JMeLR0sp/kg4iuymlE6RH4YRT/RjsmO+0U1vvv0KMbdzsuZROBfCQxI10fzUAHko/i
-	 jZ2HK7bnAQQaCx7f6cRv10P7+fozTdNeaGCNDXRj7R/ZN2lJmWS6c4jza7wpTb981/Q==
+	t=1796830293;
+	b=xamcUDhgxlxEur95wH4HNRZ9YWJyDmvdB4sBWYAwCX/BwY+/1HniVEChngTIMe2NhaRO
+	 ExOEEFOfoLZifO0V6tHg8bekLDduO+9bi4efTnbOg4KnXcKn91YRKSpW5VXwutz10jP8u
+	 vpMMEzFhOHshGnC77g9RWW+cUQPha9K+Fxtti9JsYVa/87Ahvd/7OzQPTysCLyW6qiD0z
+	 BV/aZmbOyL4YgBalivHIUZyoh0yflyZZIPuEuXFsCq4irMTMDnjV7ebRqHHgIzED1oE/r
+	 tK0NQRLgFq9cAYBditq8L+Cmog+wBxPJpFGsfR05N3gYd8yxJwFFUnUKMuRbLPP7P3Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796830294;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bhMrGuHHN9OwpqIr8fwfn4sLOZlJD5pcXSu9tv86rug=;
-	b=kjb/CS9KSu+cnnUeb26WFk7JKbuHg0Fo3kzx1S3DdqqR/ltUabTF9AtEu9gk/NJ1eNGd
-	 QqMNV7Dr+wcZGPr4bN1AgOS0FLkgix/rfAslJWKZIM+GyVE1wYWUgYzidq9k5KJZJlDjO
-	 ZzgNBqUMc59tOWL3RkoX9G73hJqKDETGWjF6qUf+oqDjR9/zdL8ZSJcUg8LX61OZKpeR3
-	 COqZyb7rUtvqskHEa+CsD/XLY1aPB/JuxhA9XzU7uXXjodgl+7tRyZIEXbVGGDr1Oluus
-	 3I4i70SZN480jKwZYAKgXe/Kwa/FtcIVtXR5iBK0r7Omwb5t8asyeCMOuMsEdQlAz0Q==
+	c=relaxed/relaxed; t=1796830293;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9PWBuH8iPxzfJD9lZkvsBEuvUZ3y+XfR4lI9IVcQ0DM=;
+	b=X8obLWFJWGieSv08tau1BDZaCsyF8HVhNVxiyXeGT6evNnxKvbfFQS7/UzME2zf8ogyW
+	 5NQCfzUAFzJ/2bjBoCk1Z2aR/Uy0CDRjcVc2YNvuiJh3/pEy7GgRpSw+I45Z67EcbVjsr
+	 r5GpeE6mutmy122wlCLwt7870nEqsLZu6B8QRLUgvP8jj1r9iyMyP6/aZm+WcHBV0rLSE
+	 oeM9z7LvJQjvm3dGHaAyZu02492/zfhME8sJ5GfwBKhtPwU/SWCVXzjHI6jpAedMku4dB
+	 hBJ06rha7Ww6249uEL2gIagMoCaA41BlXPzINDRqx7FSDURy0eH//2iqiRNNo/vnV0w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9ABC1F00A2B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2C00C1F00936;
 	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830294;
-	bh=bhMrGuHHN9OwpqIr8fwfn4sLOZlJD5pcXSu9tv86rug=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dCOdHzkwKSgQRvkHEZzE1ivxC5E68a0mmEU5tiZWQuWaFn6tghrBQL1/SrE/HkbCz
-	 /n2e3HmcCy3GKkTwLZM5MOzIQ81gpgq3CIahkKPjthl+DLNyQ0nyXdCb4hsdvxMU9Y
-	 xQd7vNLW0gB3Dr03nrkOykNu77TfUPbdBTWtXeM/xt2rNukQb/5y9ZE0idoUmFx3Am
-	 yZPhb4v9IpL5FkOKLDA+KWQwmX4DJmRl8krofRDzYlpwAd3WFXEzAL9HoGTTicyHHF
-	 qQW7LpD73oHYgtyAf4oH4SKFE12jE4Gd1kXuYIW2RCbT+Ou1EHVk2vtdz+Hzddd8e/
-	 Op2xCSFWsUnCw==
+	s=k20260515; t=1796830293;
+	bh=9PWBuH8iPxzfJD9lZkvsBEuvUZ3y+XfR4lI9IVcQ0DM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=GIjii8tFJ/+2oMYH8xYU0jqfiYxzV7l5lqM1D5ifxVT4IKwHIlTBBgNvTCSme7wst
+	 0vst6G5ruE0LWfAwAjt16OSilELNjy6LYfm8rDqrnTenGoqydl3B9gpuhQq5K4ujrJ
+	 AbHj5OulKdcTyfRsQAZyyMHJm/rKL5NZK/eKvZbMcgwbUjIbsYywzW7Ay4hxnwsONO
+	 isZLl4JsLYJXAVTDXvjWVRle+EiOgge4Ef/9MPIRQKEW+OXcHHb9PuFgdxNDTgf+Ht
+	 IFCvr775Ff+/XAmhBhAU2xqpFOv8YjP+orqaZknBUF1wWcS2OU2CNrGYDulBm5H3gB
+	 Ex4n+cYJ3nyjg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35FE651A02;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 80864519FE;
+	Wed,  9 Dec 2026 15:31:32 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:31:31 +0000
-Subject: [PATCH net v2 2/3] net: ethernet: mtk_eth_soc: do not unmap
- completed PDMA TX buffers twice
+Subject: [PATCH net v2 0/3] net: ethernet: mtk_eth_soc: fix PDMA transmit
+ DMA bookkeeping
+Date: Wed, 09 Dec 2026 15:31:29 +0000
+Message-Id: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mt7620-pdma-net-20261208-v2-2-be0ed4f7627d@gmail.com>
-References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOTQ6CMBCFr0Jm7WhbhYIr72FYtGWEGgukRaIh3
+ F0o0a3L9/flTRDIWwpwTibwNNpgu3YRYpeAaVRbE9pq0SCYyLhgObpBZoJhXzmFLQ34CyRXXBU
+ 6PRZawjLvPd3sK6KvsDSh3Mzw1Hcywwpda1oFQu1Va5rV2vCHiI/Rl792GxuGzr/j2ZFH8P9fI
+ 0eGuWQ8F5SeCpFdaqfsY286B+U8zx9GbavxAwEAAA==
+X-Change-ID: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
 To: netdev@vger.kernel.org
 Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -98,64 +102,58 @@ Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ho Jie Feng <hjf3108@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=1734;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=1841;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=XSt9rtMOijMW/KNgqOfuYpUci/3bTEv/GkDlGoJWR+E=;
- b=ecg+xClxJzFrN7NvbFGkR+Ys2DMmel/sn8i9RQBuoGEwQlcsYIRQps02GzUOUcG4RO2LZo5RA
- 8xTRXt/X3ogBmh3KpiVq2ufryNQhE3Hsn0XosOPNJr1wq/s+IIp5ZnI
+ bh=EES7N4wcjITYoBNF+Vj6R9c/P8AkI95NG6ekHpU91ho=;
+ b=zx+4E9fkEkjYyxfhPAvEI7wk7N8y1y7PXE8DZtwnXkjUc15mHMxo/LOWOGMCUL/VXWvecpZgF
+ eVMW1hSgteMAT1CeWAT99ICd6ll09pKkYkfEIhvZXemgJEOCUWJF7iD
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+PDMA packs two buffers in one TX descriptor and completes descriptors
+one at a time. Keep the skb until its last descriptor completes, match
+each unmap with its original mapping and clear the saved lengths on
+completion. The mapping-error unwind in the first patch is shared with
+QDMA.
 
-On PDMA, mtk_tx_unmap() decides what to unmap from the lengths stored
-in the tx_buf, but only clears the flags and the data pointer when it
-is done. A buffer that has been completed by mtk_poll_tx_pdma() keeps
-its stale address and length until the slot is reused.
+The third patch resets the software TX completion index when allocating
+a PDMA ring. This lets the poll loop reclaim buffers from slot zero
+after the interface is reopened.
 
-mtk_tx_clean() walks the whole ring when the interface is closed or
-the hardware is reset, and unmaps every such buffer a second time.
+These issues were found by code inspection while developing the MT7620
+port. The driver object builds on little-endian MIPS and arm64 with W=1
+and KCFLAGS=-Werror. A host test using the driver's PDMA setup and poll
+code with mocked hardware reproduced the stale cursor and verified the
+reset. Hardware testing of this standalone series is pending.
 
-Clear the lengths once the buffers have been unmapped.
+OpenAI Codex assisted with analysis, preparation and validation.
 
-The lengths only exist with CONFIG_NEED_DMA_MAP_STATE, so this is
-limited to configurations that keep DMA unmap state. Found by code
-inspection; not reproduced on hardware.
-
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Shorten the slot-zero DMA unmap calls in patch 1 to fit 80 columns.
+- Add Ho Jie Feng's Reviewed-by to patches 1 and 2.
+- Include my original PDMA completion-index reset as patch 3. Ho Jie
+  Feng carried it in RT3883 v1 and offered to drop it from his v2.
+- Link to v1: https://patch.msgid.link/20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index b857bc437a06..3a8a2bfd3552 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1432,6 +1432,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
- 			else
- 				dma_unmap_page(eth->dma_dev, addr, len,
- 					       DMA_TO_DEVICE);
-+			dma_unmap_len_set(tx_buf, dma_len0, 0);
- 		}
- 
- 		if (dma_unmap_len(tx_buf, dma_len1)) {
-@@ -1439,6 +1440,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
- 				       dma_unmap_addr(tx_buf, dma_addr1),
- 				       dma_unmap_len(tx_buf, dma_len1),
- 				       DMA_TO_DEVICE);
-+			dma_unmap_len_set(tx_buf, dma_len1, 0);
- 		}
- 	}
- 
+---
+Gleb Pesin (3):
+      net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
+      net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
+      net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring setup
 
--- 
-2.53.0
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 35 ++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 8 deletions(-)
+---
+base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
 
