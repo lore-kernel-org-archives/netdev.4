@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796789890;
-	b=MOb7qGDdcMZ60Qd9XoX8Qalnd8/vsrjCRJLTttshl2sRhAe1ZDDIxxEPAbnzGP+lG7eW
-	 +0Ce9IuouSavW38+TfL9iQE0F7B8KZeSNnHIZwuTkCvsTDfByrYbVgYJkwRndKLKno9jv
-	 PjsPWVSE68TMxySJeOo1RobV5UxsekSet2gEhI6aGHk9WgXKMW7mqdu/LidsU0JccUlmR
-	 yGygOsFno52oSv+jmt04EB1uXVGlFaVWPJIv18tylfI/Ety/jnNgYVsFwUKev3mA9D6cO
-	 jkotMLA0EDk9FrmW2ZqU7V3Rygnsq0Mu0GaBVtK6fSk1748vdfhTvyRK28skSLsGGGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789890;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796790073;
+	b=G3++wLFjQxAj6Jn9+QUpdLGjusn+fVMSmWfhP8DxhZk7OGdhNIuO5KRvlEz43LMcs1of
+	 JWji9f21AJwRB+hxYnoPBjoDkYjbggbHHRoAjv0ivDM7lzb3wOKA0h+75Gs9mYNKI+xnN
+	 poShJk+zqFWzOV5v/uBF9r4+N1Gq9if0PQ/AOYmDMP40+bUk5EBk8la0AQeefLf1Zzxpf
+	 hDUt1utsqkEPCwoTGrCJd60j6vpM3+3wJcexUViqq033PeQQiiD3WboM0lj3uPjkjVkDm
+	 LySmidC+rZCAFlTYPNUrrjmOEtvR2YJk+/Ssh/Wq1Lsw9v2VWzyAxlt4U7wLYqatEzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
-	b=SEmBEYuUtpAFQOx07+EWoZ51VpV/Z0TRBpTvv7Zi+1AhmMPHYYR5pfuj4gWlbGZ4fymm
-	 FmwZlKoK3ZCyWDQl77NyOTjsiXKvGDjxpa3zq0V5/QXaRNa3k02+QjMF3d/rdpE7BnaFd
-	 3Cfow2UMvQuI0zYchYZ4GBVhGLZh+1ApjK3OItFVIGjUQ/5wzGPta0+jnCy18Y9DNbZ8B
-	 3M+3ENYb/f4fSB5yG2z2uPZwv6/HfFQypYYrW/H6kBwI9j3KwRFGd1xMae6gwPYgdGB7G
-	 uc7E12Vw/Zw19ZWp6YzI4GWN2LdQvbsFIsiGOW4Xf8R+WLKQu6xKixzxyET1vuD0xsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNYmaSqC;
-	arc=fail smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=0RqeXwvQzNwEP+5caJejqvlB+zhL13cfJtt/HfXy3Wk=;
+	b=mlhbVqyqw+JIuJCJR22WoXPnZGVxnAroZHHscWz0ZdWmb8Rwv4ZOXE6FEEEVgEL+7Me1
+	 0VjACsUOtxIvg9yslqYixJNn6c115uU2ecZIJb3k0V3tYIyFU/DdHm816iaGmcfB+ZHDn
+	 XokSBC7aFLD8o0ORtNorGnGGMOckrnF2JAdMhnHl1ql38wkA+2OnYv9KtdUxGVUXxseS+
+	 dl2tXZplIHa//NQJe2uwczIjfr6rX5SetdwbAicO8No8j9DyPVOxA2f0fU7+MvA4oSmeB
+	 QZMBKFBlM6qFK5PBaVvZVhLf589QWAso+2ZSn4M59R/RwIajRQcfKXr/d6bgi9S+VvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aAtEKGJO;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91659606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 04:18:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91659606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEB9606A33B
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 04:21:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEB9606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNYmaSqC
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67be9601f31so410189d50.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 20:18:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796789888; cv=none;
-        d=google.com; s=arc-20260327;
-        b=g3eciAWvn9Xn1MwyOZxiAaQTEX4xwCZ9UZOS78Fh4QL5SqxlIAcDtbkpEq7DeDxfWu
-         tfMGjhhvli7qMEBw6aIgjOK4LjYKzeipiapVYWbyYdXY58940lZQd9GRciT9CLXZoRud
-         hajFlLaryYcCV1l0iYCA7r15iJFiAp1xbrdYiBwc0g/aL673cbEMkKTHssS0CvKdqXbn
-         rhxENE8VIUUoTOK1ENUjI14RIkG7Hythl5PoFEDGzI4tmfa+pnatjh+HJUgsU5f4ab8P
-         xLOxJ+QWY9DqWC5/tMcGLnB+IiJ6s1LmViXbt4AYC6JjW3GCTvctJiYDxNUB4/5NWQOW
-         EW2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
-        fh=yJZw3WEKUgQ8sW1hOh4+MpvvHh+EseMR6jpLiBtUHVk=;
-        b=duhBb5jzCdhzl2eMPRsplwaSD/Pp7zBtdGYXgnbWUubDGAoF10AmHGobjGs/WCfurX
-         LM4D4Jytop0otS2u0YFEAMucVn+lx/xQapbGq1jQAx5TTh+E6QJ5DTg6EDKpu4x09K3B
-         TjX1y3XZl/7Rd+QGFL7yjEe5D6FDDIfoZRftmAo/kcAyUJ3nJi9ouwNdpo70W/ADEeuW
-         lAA/jYhPQc4pFJBju+bG13C78CzovDJxFJT07LbP4C6SX7lBBNsbfksu4rYkuHmegXDy
-         Wg1ZBK653Q5QbdyN9DpMmL6qQBCGzJX9tlAh12BZh0kMqigvr0S2wJ5dn8EaLv0Rcw3E
-         nW5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aAtEKGJO
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9496ff065bcso87779285a.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 20:21:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796789888; x=1797394688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
-        b=cNYmaSqC+0rzn/ZGTDULSfDZmHzBtvcGYJuswhtvbH/MMKHLV4q9Z1UCSH/S7ur06y
-         kLJtBwP5FC2MGtO+XFQFhnOySkZD8V8yb0LyTm6CqT0UnimfJL+gL/cETqByjb5Qeg+b
-         42JAEkUrnXql7p8w5eJ+dpTRxrbcJVguYiksJ86IYYxoW0VoQLLmphqfQQwq9o/bjyar
-         18l0d1IAwwuGRXffyKDjx+MMvmy0AjxnZuR99LdBGJSuQsdq3nGz+hFtziwpY7PqA5bm
-         gEpl6RWJjwBIe9a6hwR0aZsqEiwSVuFdvmTptWeBHJlp/DmIh6+fff0YU7WnZB8lnfB7
-         hjCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789888; x=1797394688;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796790072; x=1797394872; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
-        b=I21EH17FsIJyETejOYoc1chKmoFb846BntynabV3sKpTT+mjOonUsbvqVdmqC1oFis
-         acMI4BQmsNWj3OqQquzSDx8jTyBSIhYoNrpgDtwhErBQuouMniymYGQksoLxxFg5MFMi
-         DcSwDLi554KAGB1KiA7Em3Mq8a7k/homWNX0CRiquOPIpShyEA0JViwpAxESnQk909XC
-         CQhg6/89fT4ebagizJFygECXo4z+8VQz0WHevxOv6GQZXXoZrLvuh6g6GFICGkH8hjeH
-         uGAdKI5Hl0Hj+wG9lKGSPgdlYtHKlqy6tg82bKmYO+kZVlJnV5PH5LfAfWgO0oI+8uOn
-         iUIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFVYg02MhA8STdSg8TuUGi2f5g/eC0bauTxLYfBhIQYS1GwpyRs+5jVXc4/qN6nPVtNzRb4Shc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHndzqmX9KHZ/1FuUegWEbb8UnBBFOX+9Lg4DzoTbQfVivz6qfT
-	61qgC0p5RiOEZXOj6nDL2bXeypvu6Wy+eJeAMxh6lBI7XsntGz1+4ceQ/VUB88vLH8uuI5Csi5p
-	F3E/jdbnT4d5JlyXSyMXiwrfvQr+K4MY=
-X-Gm-Gg: AZFdTZfkMyxTIFreZQOcrhTpxOmqz56egkFI4uGLTW8jsyV003bylko+SCC9t2xfZRf
-	kQVzNuEWmqPdQ4Z3QZ3GE15X15VTxpeV3TvBoFbcOmXbsFxRmrvSllqh6efxBehJotzEZyN17/6
-	BSoLftEd9JhXTszfQLIbPrVyMS7/YARovRnXRf7wSruOnOd53cZ5beS2DQh0YRt4XS1D3CHqCfJ
-	yL5Fe2DnQN6SyaSaX2mPZcEf2nI0T37rTMyzuhEalECqAbEYoPeH4FdzDdBvqvKgDvzEHe1kw9v
-	m29MM6qx1WWUFVbiZ3XeLnYKBc0xRarBcKqERKdGSjCb9t8ctvl05Pu5zJe2vRXS0MVaNi3CIWF
-	YvvWmy94icSyCSg23es4qcEbBdfk0cf0S96cSkA==
-X-Received: by 2002:a05:690e:4147:b0:67d:c50e:5686 with SMTP id
- 956f58d0204a3-6802da5a50fmr416707d50.32.1796789888396; Tue, 08 Dec 2026
- 20:18:08 -0800 (PST)
+        bh=0RqeXwvQzNwEP+5caJejqvlB+zhL13cfJtt/HfXy3Wk=;
+        b=aAtEKGJOfm7/NOXycdxiGCQXWcej4WdmyOJJkmJFN5L5DXUDSLJgN/jVXHsp6s3JX5
+         roY+NmY/soGr71soQfoakNmIN9Fefe2miRpTJTaKyGH+XPweMatC2f8OqbWbFhFZrPQk
+         SjnLwpOP7km99iHgEOwhrwwZlp5ZSQ60SOKhTTDCxx7OPsxZcMeU6PO6U1cuuGVcnPYn
+         PGAoLWTYCEs7O49imY+bgOJ2X9FjCjKsg+4VPyA6x5ytuGz2jhkbplUC407utpH88mqy
+         bzbxUQNqaoRAqUeU7L7jIMOrGd3BWmU7OYxSLa3GrsE59hVv3X+lG4AoJ3mxBwki7/XN
+         8QZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796790072; x=1797394872;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0RqeXwvQzNwEP+5caJejqvlB+zhL13cfJtt/HfXy3Wk=;
+        b=tgIBxTVJslyo5MmwJHrYUS6VBoHILGpF2yP5G9yLmPxbpoiUr59XjWriFqNkICvlpv
+         6UHfH+A2wlUKRBbx/jeVsLGHcAExxEkR7MtdTB7YXKnjJxCdNDpQwuCouEXJeiUuLPJt
+         aUmf88UzWnicJtodQQoOuE2+RO4BBt03+QpgzwlP/53fIet6vkj5UqZAGf4J3b6RwQVE
+         5cLKcrXd4CrQp7b9fCMIyWdJ2f3XnNliAKhd/sh5zRz9Rj9t1tnDyi+nEJIXY3KO/e2O
+         dyaCSUAaIaNLQOrBvo6qqAH7ztWO5Ty1qgL34PjqI89nF8B0IyuYXeSn8LYY+ox/05Ss
+         Qrpw==
+X-Forwarded-Encrypted: i=1; AL+hErH5oA24ZhPze8/FtRKPDh+nNJNkikdl1ZRYfjmiwGgotg3nu+vqNH1seKe/my4l2BD4RFgcfqc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AIupF+KPMxatqLDVkFRGoYospomXjGZSkZJ1Ds4OzA1iBxV2K
+	4fsrRqpJQGbt+yB2Ef1mC+krhhH1d4XMSQJf4q1c99ANN49KSLecJZxhWOHnDQK3/YHp5/bH5cg
+	x+v9LZqSPcQ==
+X-Received: from qvbrd6.prod.google.com ([2002:a05:6214:4ec6:b0:921:6405:b9a0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2710:b0:948:48b8:6738
+ with SMTP id af79cd13be357-94ac2ea7926mr262664285a.7.1796790071568; Tue, 08
+ Dec 2026 20:21:11 -0800 (PST)
+Date: Tue, 08 Dec 2026 23:21:11 -0500
+In-Reply-To: <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,135 +77,197 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261208024238.1413089-1-jmaxwell37@gmail.com> <5ea041e3-6dea-4ff2-ac73-224df9857661-hamza@kernel.org>
-In-Reply-To: <5ea041e3-6dea-4ff2-ac73-224df9857661-hamza@kernel.org>
-From: Jonathan Maxwell <jmaxwell37@gmail.com>
-Date: Wed, 9 Dec 2026 15:17:32 +1100
-X-Gm-Features: Aa3M54oK515GtZ9WufAzkfHg19cjoGT6zGetHlQO4baQUBWyQpwiE6gpn_4b67U
-Message-ID: <CAGHK07BwCW-kVkQ6yS=hyGZFwAXKPgudxoVsEXSHxsR+i2iOBA@mail.gmail.com>
-Subject: Re: [PATCH net-next v2] net: mana: Clamp the recorded RX queue in mana_select_queue()
-To: Hamza Mahfooz <hamza@kernel.org>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com, 
-	longli@microsoft.com, gargaditya@linux.microsoft.com, 
-	hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stephen@networkplumber.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
+Message-ID: <willemb.269cbda263ff@google.com>
+Subject: Re: [PATCH net] sctp: validate SACK gap-ack block ranges
+From: Willem de Bruijn <willemb@google.com>
+To: Shawn Shao <shawnq1@163.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	Xin Long <lucien.xin@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 9, 2026 at 2:12=E2=80=AFAM Hamza Mahfooz <hamza@kernel.org> wro=
-te:
->
-> On Tue, Dec 08, 2026 at 01:42:38PM +1100, Jon Maxwell wrote:
-> > mana_select_queue() falls back to the RX queue recorded in the skb when
-> > the socket-cached TX queue is unusable:
-> >
-> >       txq =3D sk_tx_queue_get(skb->sk);
-> >
-> >       if (txq < 0 || skb->ooo_okay || txq >=3D ndev->real_num_tx_queues=
-) {
-> >               if (skb_rx_queue_recorded(skb))
-> >                       txq =3D skb_get_rx_queue(skb);
-> >               else
-> >                       txq =3D mana_get_tx_queue(ndev, skb, txq);
-> >       }
-> >
-> >       return txq;
-> >
-> > The bounds check only decides whether the socket-cached value has to be
-> > recomputed; it does not validate the value that is returned.  The
-> > recorded RX queue belongs to whichever device the skb was received on,
-> > so when a packet is forwarded from an interface with more queues than
-> > the MANA port has, an out of range index is returned and
-> > netdev_core_pick_tx() complains:
-> >
-> >   enPX selects TX queue 43, but real number of TX queues is 32
-> >   enPX selects TX queue 42, but real number of TX queues is 32
-> >   enPX selects TX queue 33, but real number of TX queues is 32
-> >
-> > netdev_cap_txqueue() then forces every one of those packets onto TX
-> > queue 0, so besides the log spam all affected flows collapse onto a
-> > single queue.
-> >
-> > This is easy to hit when traffic is forwarded out of a MANA port.
-> > Other devices may size their queues differently and end up with more
-> > TX queues than the MANA port has, so the index recorded on receive is
-> > out of range by the time it reaches the MANA transmit path.
-> >
-> > Wrap the queue into range, the same thing the generic path does in
-> > skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.
-> >
-> > Clamp after the whole block rather than only in the recorded-queue arm,
-> > in case mana_get_tx_queue() returns a txq greater than num_txq.
-> >
-> > Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Netwo=
-rk Adapter (MANA)")
-> > Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
->
-> This looks good to me, but it really should Cc: stable and target the net=
- tree,
-> with that addressed:
->
-> Reviewed-by: Hamza Mahfooz <hamza@kernel.org>
->
+Shawn Shao wrote:
+> Hello,
+> 
+> sctp_sack_update_unack_data() subtracts each Gap Ack Block's width
+> from a 16-bit count of outstanding DATA chunks. The SACK path does
+> not validate that the ranges are well-formed. With one outstanding
+> DATA chunk, an established peer can send a SACK with start=65535 and
+> end=0; this makes the reported SCTP_STATUS.sstat_unackdata wrap to
+> 65535.
+> 
+> The patch validates Gap Ack Blocks before processing the SACK. It
+> discards zero, inverted, overlapping, or out-of-order ranges. If a
+> well-formed block acknowledges a TSN that has not been sent, the
+> association is aborted as required by RFC 9260, Section 12.4.
+> 
+> The trigger requires an established SCTP association and a SACK with
+> a valid verification tag and CRC32c. The demonstrated issue is
+> incorrect protocol accounting observable through getsockopt().
+> No crash, memory corruption, information disclosure, or privilege
+> escalation was observed.
+> 
+> Gap Ack Block offsets are relative to the Cumulative TSN Ack, as
+> defined in RFC 9260, Section 3.3.4:
+> https://www.rfc-editor.org/rfc/rfc9260.html#section-3.3.4
+> 
+> Tested source revision:
+> HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> git tree:       194227446ae61b4971eea1b7bed06856fe3cc477
+> source version: v7.3-23903-g7cd8495c0f162 (Linux 7.4.0-rc4)
+> compiler:       gcc 11.4.0, GNU ld 2.38, GNU Make 4.3
+> QEMU:           6.2.0, x86-64 TCG, one vCPU
+> 
+> The complete console logs, kernel configuration, reproducer, and
+> reproduction scripts are available here:
+> 
+> console output:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/console-output.txt
+> kernel config:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/kernel-config.txt
+> reproducer:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/poc.c
+> PoC build script:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/build-poc.sh
+> initramfs builder:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/build-initramfs.sh
+> QEMU runner:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/run-qemu.sh
+> patch:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/fix.patch
+> 
+> The reproducer uses a TUN device to emulate the SCTP peer. It sends
+> one DATA chunk and then injects a SACK for the selected mode. Build
+> the kernel from the tested revision with the supplied configuration,
+> then run:
+> 
+>     set -eu
+>     work=$(mktemp -d /tmp/sctp-sack.XXXXXX)
+>     cd "$work"
+>     gist_id=08241891ab01c14e900a41e9b09cb4b4
+>     gist_revision=32b58cba46b785e30df07414ed0ef7f25045ccd9
+>     gist_base=https://gist.githubusercontent.com/shaos26
+>     gist=$gist_base/$gist_id/raw/$gist_revision
+>     for file in console-output.txt kernel-config.txt poc.c \
+>         build-poc.sh build-initramfs.sh run-qemu.sh fix.patch; do
+>         curl -fL "$gist/$file" -o "$file"
+>     done
+>     git clone \
+>         https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+>     cd linux
+>     git checkout 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+>     mkdir build
+>     cp ../kernel-config.txt build/.config
+>     make O=build olddefconfig
+>     make O=build -j"$(nproc)" bzImage
+>     cd ..
+>     sh ./build-poc.sh poc.c poc
+> 
+> Run the baseline modes against the unmodified kernel, then apply the
+> patch and run the same modes:
+> 
+>     run_modes() {
+>         prefix=$1
+>         for mode in gap range overlap valid nogap; do
+>             sh ./build-initramfs.sh "$mode" "$PWD/poc" \
+>                 "$PWD/linux/build/scripts/gen_init_cpio" \
+>                 "$PWD/initrd-$mode.cpio.gz"
+>             sh ./run-qemu.sh "$PWD/linux/build/arch/x86/boot/bzImage" \
+>                 "$PWD/initrd-$mode.cpio.gz" \
+>                 "$PWD/$prefix-$mode.log"
+>         done
+>     }
+>     run_modes base
+> 
+> Apply the supplied fix.patch and rebuild the kernel:
+> 
+>     git -C linux apply --check sctp.patch
+>     git -C linux apply sctp.patch
+>     make -C linux O=build -j"$(nproc)" bzImage
+>     run_modes fixed
+> 
+> The modes are: gap, an inverted start=65535/end=0 block; range, a
+> start=1/end=65535 block that acknowledges unsent TSNs; overlap, the
+> same one-TSN block twice; valid, one block acknowledging the sent
+> TSN; and nogap, the same SACK with no Gap Ack Blocks.
+> 
+> Observed sstat_unackdata, SctpInPktDiscards, and SctpAborteds:
+> 
+>     baseline gap:       65535, discard 0, aborts 0
+>     patched gap:            1, discard 1, aborts 0
+>     baseline overlap:   65535, discard 0, aborts 0
+>     patched overlap:        1, discard 1, aborts 0
+>     baseline range:         2, discard 0, aborts 0
+>     patched range:  association aborted, discard 1, aborts 1
+>     baseline valid:         0, discard 0, aborts 0
+>     patched valid:          0, discard 0, aborts 0
+>     baseline nogap:         1, discard 0, aborts 0
+>     patched nogap:          1, discard 0, aborts 0
+> 
+> The association stays established for the inverted and overlapping
+> ranges. The range mode closes it because that block acknowledges
+> TSNs not sent. Both valid controls continue to work.
+> 
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> 
+> Thanks,
+> Shawn Shao
+> 
+> ---
+>  net/sctp/sm_statefuns.c | 24 +++++++++++++++++++++++-
+>  1 file changed, 23 insertions(+), 1 deletion(-)
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205de0aa69..79d297af661d4 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -3457,7 +3457,11 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
+>  {
+>  	struct sctp_chunk *chunk = arg;
+>  	struct sctp_sackhdr *sackh;
+> -	__u32 ctsn;
+> +	union sctp_sack_variable *frags;
+> +	__u32 ctsn, max_offset, last_end = 0;
+> +	__u16 num_blocks, i, start, end;
+> +	static const __u8 err_str[] =
+> +		"Gap Ack Block acknowledges a TSN that has not been sent:";
+>  
+>  	if (!sctp_vtag_verify(chunk, asoc))
+>  		return sctp_sf_pdiscard(net, ep, asoc, type, arg, commands);
+> @@ -3497,6 +3501,24 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
+>  		return SCTP_DISPOSITION_DISCARD;
+>  	}
+>  
+> +	/* Gap Ack Blocks must describe sent TSNs in ascending order. */
+> +	frags = (union sctp_sack_variable *)(sackh + 1);
+> +	num_blocks = ntohs(sackh->num_gap_ack_blocks);
+> +	max_offset = asoc->next_tsn - ctsn - 1;
+> +	for (i = 0; i < num_blocks; i++) {
+> +		start = ntohs(frags[i].gab.start);
+> +		end = ntohs(frags[i].gab.end);
+> +		if (!start || start > end || (i && start <= last_end))
+> +			return sctp_sf_pdiscard(net, ep, asoc, type, arg,
+> +						commands);
+> +		if (end > max_offset)
+> +			return sctp_sf_abort_violation(net, ep, asoc, chunk,
+> +						       commands, err_str,
+> +						       sizeof(err_str));
+> +
+> +		last_end = end;
+> +	}
+> +
+>  	/* Return this SACK for further processing.  */
+>  	sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK, SCTP_CHUNK(chunk));
+>  
+> -- 
+> 2.43.0
+> 
 
-Thanks for the review I'll send v3 to the net tree and cc stable.
+Please add an appropriate Fixes tag, address the Sashiko findings
+(including the drop semantics, RFC reference, and email-formatted commit
+body), and answer the sinfo query in v2.
 
-> > ---
-> > v2:
-> > - Make comment accurate for current kernel revision
-> > - Snapshot real_num_tx_queues into a local, so the bounds check
-> >   and the wrap can't see different values if ethtool changes the
-> >   queue count underneath us
-> > - Wrap after the whole block rather than in the recorded-queue
-> >   arm, so the mana_get_tx_queue() path is covered too
-> > ---
-> >  drivers/net/ethernet/microsoft/mana/mana_en.c | 13 +++++++++++--
-> >  1 file changed, 11 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/ne=
-t/ethernet/microsoft/mana/mana_en.c
-> > index 95bf153c3e1a..937a2d356a66 100644
-> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > @@ -684,20 +684,29 @@ static int mana_get_tx_queue(struct net_device *n=
-dev, struct sk_buff *skb,
-> >  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *=
-skb,
-> >                            struct net_device *sb_dev)
-> >  {
-> > +     int num_txq =3D READ_ONCE(ndev->real_num_tx_queues);
-> >       int txq;
-> >
-> > -     if (ndev->real_num_tx_queues =3D=3D 1)
-> > +     if (num_txq =3D=3D 1)
-> >               return 0;
-> >
-> >       txq =3D sk_tx_queue_get(skb->sk);
-> >
-> > -     if (txq < 0 || skb->ooo_okay || txq >=3D ndev->real_num_tx_queues=
-) {
-> > +     if (txq < 0 || skb->ooo_okay || txq >=3D num_txq) {
-> >               if (skb_rx_queue_recorded(skb))
-> >                       txq =3D skb_get_rx_queue(skb);
-> >               else
-> >                       txq =3D mana_get_tx_queue(ndev, skb, txq);
-> >       }
-> >
-> > +     /* The queue was recorded by another device, which may
-> > +      * have many more queues than this port, so wrap it
-> > +      * into range like skb_tx_hash() does. Also take ethtool
-> > +      * txq changes into account.
-> > +      */
-> > +     if (unlikely(txq >=3D num_txq))
-> > +             txq %=3D num_txq;
-> > +
-> >       return txq;
-> >  }
-> >
-> > --
-> > 2.56.1
+pw-bot: cr
