@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777309;
-	b=mzpJly4fsq50A5oMDCPQa52lEQgsATPAuJcYdbwhobUeGjMGHisqdMt7DY7prgZC4PiI
-	 TiFWH/IhNysVfkHT4H0SDU8OAej+ASPkH3CsktJqG5TCSkp/4I+0tQS+/eSEDFmGZoydS
-	 VYtESMjA2Z/1rV0zpyH3cgCKC5i3rlUl/T4oWKw74qMW4n9OujASjX/t83Jk8fenD0ZCE
-	 Enz0T0ti5jC4s4bvOe2BToBG1n3tTDuf2PKIRPni/4RLUJJFIEBWd2szmCeH4ifrXxaU3
-	 WZHGh0AMpb3LWV4PN4Uukdwql8XBdtIwBp7CNU+R6zCHNtzYIInwOL0ZHE3GK7ufzpw==
+	t=1796777441;
+	b=DdCTthF/GD1qVABQSsFVQP6VFGjzySWgAF0U3XfWDpzkin1UxM/S8MUUwMqZTiaVW8G5
+	 g4DZMPYXIOCeeDN3lsqaPkn3ub3U9pbojczVaXNkPI3ToKgcDfwJKePLcZo245kp6r7e8
+	 VPzaVfaloeLS9XSmyAAqKhJ2JM++Ncs2FOzpcakAhgCF5Ek5Kj6lBPRW07UfN6pztkw4l
+	 pGjtJdCegJZKDoBWsIamCrPfwI4Fs36nrnFacm3MRr/KF49lPmVgQlVpk5wL4/NX6XaRc
+	 SbKm5/OdjVhzflyOKSjEZAkQck9YgZtOVKZrmiLxc8RBpCemNvW4f2rxD3pI6PGwjsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777309;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=8aBAxg+ToZfDpMYcDtuC0JeAC3QwykT0uqFrV8KeRkU=;
-	b=i38z/4/kjdvxRj/AVTVDZ/dXKS1eEa5RL6O/sz6jR7H0QcQd6I2vfO0xPwUKBE1C/Vhp
-	 sciouZ7anh1CEY6ivOjVEddTy/AKShsuXDdyv56CsoOFewIg2VeerEE3M673VxYMP9bGp
-	 0PFME7HQ/gQfjZn/7nsj2WBQhd8T34+Y5Fok1a3vArk84BzeHDfSMBwISe6TF+cz7jPzn
-	 h13MJ0NEFGs2VXP8pJxuJd9+jsgjXqSkz5uV6t+yQBCIsPGns2/Nb3nKSe6dddP4G2P1Q
-	 rJxlfBdtw08aeWxoRmUKAaa5nvbNnxW6rW5bj3ARksf3QzGKVbdqCju3CcumUQqp4Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+	b=GNT7Dbhax2Lc7/VVT0rBMqrEziXXvKVUqpjlb89PHv/QAqpyH6SEG44QaR6eHMRtVLVp
+	 lzEvJ9xWGxVqdB+OS678nEhMYBup7WhKW+0lqgw37X7db1mxG5mOOxYEV7F87imJqJapg
+	 xy1VHdHIM128MySoXboEFQTN8QqL5rxwApRlEIzAQ3MFC+EQfo7ZEhvc42yGdpRK8pjJh
+	 YdT20OexzmLEvbMoWwHySQpSmh5wCyfA+3OKhvyUubzNUrlfaUJ2+EDDQlSuqklZbnPFz
+	 3cbibvkbXzI1HHErBJJ4F536g1tymtSMuwjG/uTEqfWzFLkZd/a4ASd1IY44lpGKI9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.134
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34814606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34814606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-862990b7bbbso132620a34.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 16:48:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796777308; x=1797382108;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6464D606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6464D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f3969a2a7so70380585a.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 16:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796777440; x=1797382240; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8aBAxg+ToZfDpMYcDtuC0JeAC3QwykT0uqFrV8KeRkU=;
-        b=ZaNAI4JcyNMhsv5ghAd+UiaDQaAWF9j+5FuKzUwyBoLn/LGOrdfJFaZ0z7XjOH5+pk
-         UodVNJV/xQmv3iVmuJj6c2WFFPcY2HvJ9cl4fZleOKrfuG5qf13LBZUYpgJ9AsYwVE4Z
-         7mtmMgpA+qF1WXSrKSFmg8JW/gBsu316+9G7L8+eE3yZIRl1zVui3G0gSxVi78rp3HMW
-         L/E19SH2DUmj026qAx6c6zZ3+C8JwhjK5bRXr5h84cA97VacHp3j765zB5xOfwQi6ll1
-         XpnHX0c4XS6SJewUgEDR0ySw3g2SLe7fiqTnpH/R/fY4EOgZXoSLu30E5N+vi3tOQ4Ho
-         DyfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMsW0f5t/hC5TIDv10wmhwy6DnPsM+WjuLwCdG1hwllwDNnNxOBzjcDb3A13i7sZgO4/a4LKE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHB9Tp+uqXnYKKRf6Ph82DpcPkkt+MFUy0k+AsCeTrz6z6P9DAb
-	a5KKlPr0nuhe5Zb2xlq75gS4d3OMvYKVbwqyM2V8FeEIHTgCF1DBCo64FzelI/1t8z6sBzuykE2
-	GrSpbV8NY6NrcQjyBMmcWP8gIEPYN1xl7TgDpxQ145lYZ6QVL9k6lO9IG66w=
+        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+        b=UUiffB2fu99gacbmIfFpi6TLwWVCNu4VFZy49xfGV/MYKSQxUP7M8A6MgQ51E4a+Fc
+         GXdxpbR3eYCU01fpFt0g+EXmq4Q4otIeOvvmOO4Vd0Z331/OvPMxMq+i6FJePS/r4btf
+         VMzQFCok+lzlPXoeUoZjPfpB6/LMcFERnCS71/N6gmIf2qq10K8DdYt0mvgvT2O6U/f2
+         HgVMhrBEzeR/+2JI9G/6z0yfg2qkDQt7pBJbcYDbUaHM3KSRQ7t0DstH00vi1fkgDGZb
+         j0KEjL4ZMWMd4DRIpsR+lkoA+YlpIrEzrhpkIGZJ8YnFav+JcFCRXqgN3iiiigLiunjD
+         +ong==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796777440; x=1797382240;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+        b=s/vF7IfnfBtB000Rnd+UalinblABfLe8hF+R8q16Edvi4x9B62BxC+IJppyh8vPpZy
+         wn/ffMN9QlBGDqbTa7a2VoZ7tzSCmUMkpUT/ZizicUsqhBd9aW3b1h1hwFr57F9zkm7u
+         NzJquKJ//Xf9ZhMwFLUee6ZHUoxbzwd1ZBwKWZqOnpxEf/yBTNjIZcuREcBlF41/LCdU
+         2kEmpqUPUv4LlELzregRIVT3vxG4AnrGblPMCM2FzWEDFlqb0PLUoKcks+tvBrglp7+1
+         D9Wb1k0Z0EKrDxBXvV6rlY8vKeVoEqPgSh2xWRwLkhlukP19F6FqFEM7cPRH/n57HEPI
+         KFoQ==
+X-Forwarded-Encrypted: i=1; AL+hErHOXotUGFtsHD7vR3J4HmV98t2RvgLUn/4L3fyq7W8gtyzjS+vgc3yVQn9saWwsCXyA7jyFYE0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xqvNAicrLOorQ0H9fOZZuMl+DDCNNEG+LXAq8Hwo2LKA8ugx+
+	HgKnEm8scUjXbhLXJwezbYmKzGkZ+H2su8HOVncfk0v0Ll72iaC5YsfB0cQ5owdMexT02gkQUFm
+	taEhQJsVbQg==
+X-Received: from qvpr1.prod.google.com ([2002:ad4:4041:0:b0:920:ffe1:3a6b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:710d:b0:93f:1936:b1fc
+ with SMTP id af79cd13be357-94ac2ebf28emr202589685a.78.1796777440075; Tue, 08
+ Dec 2026 16:50:40 -0800 (PST)
+Date: Tue, 08 Dec 2026 19:50:39 -0500
+In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,115 +77,85 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a25:b0:574:54c:4dfb with SMTP id
- 5614622812f47-57f93e39010mr892032b6e.15.1796777308171; Tue, 08 Dec 2026
- 16:48:28 -0800 (PST)
-Date: Tue, 08 Dec 2026 16:48:28 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b18a55c.88da4ad6.39c832.01f4.GAE@google.com>
-Subject: [syzbot] [net?] [afs?] KCSAN: data-race in idr_destroy / radix_tree_delete_item
-From: syzbot <syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com>
-To: davem@davemloft.net, dhowells@redhat.com, edumazet@kernel.org, 
-	horms@kernel.org, kuba@kernel.org, linux-afs@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, marc.dionne@auristor.com, 
-	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <20261207224731.1740952-1-toddfreed@meta.com>
+Message-ID: <willemb.1e312eb5c5e68@google.com>
+Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
+From: Willem de Bruijn <willemb@google.com>
+To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, 
+	Daniel Zahka <daniel.zahka@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Dragos Tatulea <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
+	"=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?=" <ast@fiberby.net>, Qingfang Deng <qingfang.deng@linux.dev>, 
+	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Alexandre Cassen <acassen@corp.free.fr>
+Content-Type: text/plain; charset="utf-8"
 
-Hello,
+Todd Freed wrote:
+> PSP associations today are bound to a TCP socket when created. Traffic
+> on that socket is encapsulated in transport mode PSP, and encrypted.
+> 
+> This series adds PSP which isn't bound to a socket, which allows PSP
+> encapsulation and encryption to be applied to forwarded traffic. You can
+> use this to transparently apply PSP to flows, with help from userspace
+> to manage the tc rules and orchestrate key exchange.
+> 
+> Socket-less PSP is managed over the PSP netlink family. Tx associations
+> hold the peer's key in the device, and are addressable by ID, for the tc
+> psp encap action. Rx does not have any kernel state.
+> 
+> Since the kernel keeps no Rx state, it doesn't enforce key rotation for
+> socket-less Rx. Userspace must remove the decap rules of an SPI before a
+> second rotation lets the device allocate the same SPI again. The
+> documentation patch describes this, with ways to use tc to keep track of
+> the rules.
 
-syzbot found the following issue on:
+A few high level architecture questions, especially with the follow-up
+series in mind:
 
-HEAD commit:    007722b8211f Merge tag 'net-7.4-rc6' of git://git.kernel.o..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=1531b5d9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=12de098a40e11adc
-dashboard link: https://syzkaller.appspot.com/bug?extid=6ec884d5767e64c7dfea
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+In general, tc offload mirrors a software path so software and hardware
+behave the same way (e.g., for exception packets and netdevsim testing).
+This series adds a fair bit of core stack support to handle egress
+transport mode in software, yet the planned switchdev modes (ingress
+encap and tunnel mode) would be offload-only. Is the sw path here
+expected to be actually exercised, or just for testing / tc rules.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+On ingress encap specifically: in switchdev, a VM's transmit arrives on
+its representor's ingress, so the tx rule is encap on ingress followed
+by mirred egress redirect to the uplink. Patch 6 notes that software
+drops encap on ingress because IP routing would overwrite the dst
+carrying the PSP association, but mirred redirect bypasses IP routing
+(similar to act_tunnel_key set + mirred redirect). Could software allow
+ingress encap for that redirected path, and only drop if a packet
+continues past tc ingress into the local stack, rather than making
+ingress encap offload-only? (which also breaks the sw/hw parity which
+questions the reason for implementing sw egress support).
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/52c1f39fbd9b/disk-007722b8.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/fdf892b8b3f1/vmlinux-007722b8.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/9573335853f3/bzImage-007722b8.xz
-
-AI-generated root cause summary:
-`struct rxrpc_local::conn_ids` is an unlocked `struct idr` designed to be
-mutated only by `rxrpc_io_thread()`, but `rxrpc_clean_up_connection()`
-unconditionally calls `rxrpc_kill_client_conn()` ->
-`rxrpc_put_client_connection_id()` -> `idr_remove(&local->conn_ids, ...)` from
-arbitrary teardown contexts including `rxrpc_destroy_call()` scheduled on
-`system_wq`. Additionally, `rxrpc_release_sock()` only flushes `rxrpc_workqueue`
-(not `system_wq`) before dropping `local->active_users` and stopping
-`local->io_thread`, allowing `rxrpc_destroy_local()` to call
-`idr_destroy(&local->conn_ids)` concurrently with `idr_remove()` running in
-`rxrpc_destroy_call()`. This produces an unsynchronized data race between
-`idr_destroy()` writing `idr_rt.xa_head` and
-`radix_tree_delete_item()`/`radix_tree_load_root()` reading it, as well as
-potential races against `idr_alloc_cyclic()` and `idr_remove()` on
-`rxrpc_io_thread()`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6ec884d5767e64c7dfea
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com
-
-==================================================================
-BUG: KCSAN: data-race in idr_destroy / radix_tree_delete_item
-
-read (marked) to 0xffff88811c274128 of 8 bytes by task 29 on cpu 1:
- radix_tree_load_root lib/radix-tree.c:391 [inline]
- __radix_tree_lookup lib/radix-tree.c:758 [inline]
- radix_tree_delete_item+0x2e/0x290 lib/radix-tree.c:1420
- idr_remove+0x2f/0x40 lib/idr.c:156
- rxrpc_put_client_connection_id net/rxrpc/conn_client.c:48 [inline]
- rxrpc_kill_client_conn+0x73/0x140 net/rxrpc/conn_client.c:736
- rxrpc_clean_up_connection+0x1f8/0x3c0 net/rxrpc/conn_object.c:335
- rxrpc_put_connection+0x179/0x250 net/rxrpc/conn_object.c:380
- rxrpc_destroy_call+0x1f4/0x2a0 net/rxrpc/call_object.c:694
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0x583/0xa90 kernel/workqueue.c:3580
- worker_thread+0x56c/0x770 kernel/workqueue.c:3661
- kthread+0x248/0x2a0 kernel/kthread.c:436
- ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-write to 0xffff88811c274128 of 8 bytes by task 6353 on cpu 0:
- idr_destroy+0x156/0x190 lib/radix-tree.c:1564
- rxrpc_destroy_client_conn_ids net/rxrpc/conn_client.c:67 [inline]
- rxrpc_purge_client_connections+0x68/0x140 net/rxrpc/conn_client.c:145
- rxrpc_destroy_local+0x15c/0x190 net/rxrpc/local_object.c:451
- rxrpc_io_thread+0x1f58/0x21a0 net/rxrpc/io_thread.c:579
- kthread+0x248/0x2a0 kernel/kthread.c:436
- ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 6353 Comm: krxrpcio/0 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
+On tunnel mode: skipping a virtual netdev makes sense for transport mode
+only. Once tunnel mode is added, though, there may be outer headers,
+routing and neighbor lookups, fragmentation, and MTU to handle (unless
+always fully end-to-end). Other protocols (like vxlan or geneve) pair a
+tunnel netdev with tc for this rather than doing tunnel encap in an
+offload-only tc action. How do you see tunnel mode fitting into this tc
+action, and would it make sense to work that out before settling on the
+uAPI?
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
