@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839649;
-	b=4ZHp/rWAxUI7SByeeRGxMlaFJs2lfajUMGBNNa7ghHPjyMXjv+FI/dy/d97OwJskiY9m
-	 0UyVyQ7gfj7xnFXPJgc8n6kEVrGKD9MWI02tsPtbT38+cIP+UScN5F+o4C4J74DAMDDPc
-	 cMjmJKtOPhm1tJ3ZmPJn6SGi2CBvpRSg0yEOeqYmamwcH1jOkszb05sfAkh+SCd5K+9Ag
-	 4NUCqwvHB8acJDjjHtqDGbPerrWs8ak596QcNySQB9EWdoeaKW1W4EfGS26vxpt/ogXsN
-	 mAYbNrX3nUyQd4xm38H+feaWBYMByR3Zex+fRhviHMKmSKbES57Dj/moV2rQ4MseraA==
+	t=1796839688;
+	b=vhf5G8t1d2895vt4uNLciFPlX5WZ/swkJrGfT04twv9vA9qnz/0M13C7iRtkOkX5AhlH
+	 2PFAsnWPfNyumtaaBZJtPn13gwD+rO2oTpeG4qMQmAUxXLA0X5NctSwcKVt2Q6TGVlVLh
+	 cJG7CeraI27ZbRrNuqNHv6VB8PlRj362/Qtqbz/LufdiKchnrrVCIHtESxt/AALFHx5jx
+	 rJWS7u8mbf5Bj0ggM6lxPMlkMMZy/V3RRIxR+TTMjbbloZ+v4VD1jRv1hMw0Oh8/u2Cz/
+	 7OaWbGJ3fx8uVaS5mYjUNbNx/bhQTXaHJ1FEbcLNW4bMy6sax9i7rvS1FSdEpm2N49A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839649;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hqQeKnaMP9y1SaCiJaZUQ4ha/skelueVcv5hp9EvVVQ=;
-	b=Vy2VAjtJQRU+ddOtnKGsw9iQI8H6IYoX/uMvMiz+7tFgYCseXsrk0BP2HZKvHwnzB7pW
-	 AMUE5w/czgV2C6o0Bal0oVUffr1YrCKm7hE+7XOXewfFMLH+4YqCTrBOx57fvKlPA7ilO
-	 UqVoV2/a03hP5+UcQM3obibUf4kZMUaYd/s+FsYRlNMC3Jh5/avlQ511M8TsGz3kX46kF
-	 gncm/2ELOjzpzrnATYG9gGyko6Q/+u6oZhpLWq1aJq6qRkzboFVBgcL7lpBr9jidDBnG/
-	 zZa2nHqtHQhHA/K8FKw5HT/KyillruC4Tv2PBDCdBwp2IFYDtWLJA9417dq3JHK6TOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839688;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=n52nIqekMVQ2uYsj/pI65/6uXkpgTzuj8C8AA1zBxgI=;
+	b=1jO3UYW6yHQDwRhUrAo+DHVqrk5S+o0ZQxBV0nyn91xbSMFrCp3zbiQhNbWpFlXtBoWi
+	 F7uhIs73VK6/CFRTILDfnnNSuMsK2hLr854IbM7yNz824s5x8MRJLI6ksLs/AhsSG0UOc
+	 3vRaIoIl+G+B/mnlcNivrSgXnY85ASjQAj2VcVJHvtSAA26aOXmJvumXKS+rrjQxzmyMf
+	 mGZa9GKugsc+NQkgoxQveQTqlh6Ri8dMPug0M2XiYgb4fKIHfLazdjiAhEcxz/M2VOHnZ
+	 AMKymOc2MXty4SMQzwQY1ddlHKdr8LjKC+qWzTfGMVeX23xyzsGbgyVcUlZlPH0BAIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g0ybRX9E;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2AddI8i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C013606A325
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C013606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01996606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g0ybRX9E
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so590287b3a.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:07:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796839648; x=1797444448; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hqQeKnaMP9y1SaCiJaZUQ4ha/skelueVcv5hp9EvVVQ=;
-        b=g0ybRX9E9wCjoBiZtWo4oWSRwb6E2GjDEZb71kkXDQEex+mUJa7+qM+JLsEiUgqtil
-         Vn6vBKCaHviBbv3ctTpBrj6A3CltdV20xmzx8JkhXQNqmPRSb6lCyljiAAUU6jyKIdm8
-         JpptqhU5RMEfREdXedsbCJRnnvuJ3MwjofbXRNQJGNQLtYetJR3xqYM944LDoAsZW22r
-         2lRqB/L+28qgbRKdTNHy2SjxI/+IxGVrf/jDbPtny6QNcB4GqiZszx+Asx+J3Th1G37q
-         wqVbQ/TFOlrK/gHT1ezeq9knKzQEpFCIny6hlkVh+36mzffuB/QYPPDY6TaSyOuaEheI
-         bU8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839648; x=1797444448;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hqQeKnaMP9y1SaCiJaZUQ4ha/skelueVcv5hp9EvVVQ=;
-        b=S4wl8ptNlgLigqbmolap6/rugd9D3h7xQntn/HCEnL3PPUx0ly6TSMpj6yd7uarwdC
-         39a8Rfc3tzVUZhGpZPlyTUQxdLlLKNIE32u8qVcNs5z/9hYqVeOYmsu05VZ6F+rfCvT9
-         KYL2eUG9xkz75FBtduvcKuK6O+bofO1TlLzqTbqFd7B8cBmSmNKTTXCQ9kVMe738dmPh
-         rZNCitrkdkma/+YQirAJeP/jDXIPIDVw3/Gll7wI8aFF8mEuus1JGxKmvMZTf/589RBz
-         +lDxOAYkb5gfKZvC7AWIPfUiPtQYrSiK5yXWE4hLlZpKr818nSLDO3Qc35hWPZxIVxg8
-         2vhQ==
-X-Gm-Message-State: AB4q+uEQsQDpPJoTUQiweVeV1BPvJkKdriMbDGl+osl1v8Tztl02IZ38
-	xmb5qqmfTdGnErV9Tc8Cr5K9EOW3vGOE/LIF5/iCJOAO+TxUiWRMFqmSaKYjr7rMTPg=
-X-Gm-Gg: AZFdTZcuyFvaZYOo+JqdMv/PTH+jEOLBQpwIUU6mWvgaKA9BVXxdwYqqkwmzfOAB+YI
-	fYmwdelX9uyCzz95Z9DKShz9vUtP3UIvgg5BvzodjFX+v1D3UbfeykEn3WpGoQr/gYKaOTbB8oi
-	2MBea70EZS8y3yJ4IhIc64hjm2oqsaX6Q3S1ROk0LcUqqVkzGtERzI4G3LUcAMMSJ1sRvDAvsNi
-	+DyFdJtPyhbrT+nuoSJkHV/4HkOEBGYHv42CNLo8aVEXU9KwJ0UWcIk/tUH7GE2iYRUJvpBEiRC
-	6TPsxxLEv8fMx5KUWL+Dr4Tqjxu0DfDSzaGg7HGFYy3SPcrCiUlyxn7XO1+stveEklidvXVAxVa
-	88uRr+yuw8NUrceJH4JHjP9V+DO2TlD30/evH26d2sp+VtoLYAgsCyZGPk3iWxdoPWMfuuqfGxp
-	veE7jx3ehLEYZXAfMSWpvDemvqSKG4BDGLcs5EOWV+4DQtnAdUdo2L4yiCG7WChVRD9sJapztE0
-	zJ1RDl0NjpWvrw897KFncLS9mhtvDuoKjqGUwHMC25PKtEFGksyuH/o2K3KIBVeZ3kNR4zcT3Hg
-	1HIYOvJcgWxffoNwLbPCfLB08BoyOjNwJ3ihnDOb7XCd/89xftmKhlhaWPbLWg==
-X-Received: by 2002:a05:6a00:8c01:b0:8b6:54c2:a752 with SMTP id d2e1a72fcca58-8e4fb2ce2fdmr4070545b3a.12.1796839648413;
-        Wed, 09 Dec 2026 10:07:28 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:1::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d26a8sm2187330b3a.16.2026.12.09.10.07.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:07:27 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:07:27 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, bjorn@kernel.org
-Subject: Re: [PATCH net] bnxt_en: Re-arm the NQ after a netpoll poll
-Message-ID: <axmY34PbZOk3zLq2@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, bjorn@kernel.org
-References: <20261207223627.1713589-1-joe@dama.to>
- <179677014147.3148.6877685575941883901@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2AddI8i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63991F0092B;
+	Wed,  9 Dec 2026 18:08:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796839687;
+	bh=n52nIqekMVQ2uYsj/pI65/6uXkpgTzuj8C8AA1zBxgI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J2AddI8iT8b9X2VN9Cg6DecPneHU4huPJDm6L0rv2Vj3HOeCRIcX2K9D44v5VI8n0
+	 SjThrFm+oWnz7b3VjhHzfduNsbSrL3dqJqQliJLt/+mengOVsoqbd3rvxMuv6t9azZ
+	 DsVGclYLIrra5ctsfbCt5hfcYLUT19352aYiWWjqgr8A/cAcXs+4b46xxpypBaAXl/
+	 3VjtsHHMj7yJ1rv5Qyf3uS5sEiYI9Z9rdAzKTcWjvzgZmGE7+oIjyXxWEa1SXn6kM1
+	 QI+zO8AqbW4SOm9S/DYnf9Ceai5rkhUlP8GNZax7lEEsc2mJcgVhEV7OJtGnMZMDra
+	 y7qH+CqK73n5w==
+Subject:
+ Re: [PATCH net] net: stmmac: do not toggle RX VLAN offload while running
+From: netdev-bot+sashiko@kernel.org
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ jun.ann.lai@intel.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Wed, 09 Dec 2026 18:08:06 +0000
+Message-ID: <179683968639.3148.11552306178522582819@kernel.org>
+In-Reply-To: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
+References: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,133 +65,201 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179677014147.3148.6877685575941883901@kernel.org>
 
-On Tue, Dec 08, 2026 at 10:49:01PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In bnxt_poll_p5()
->   (drivers/net/ethernet/broadcom/bnxt/bnxt.c:3430), the new condition…
-> - [Medium] bnxt_en: unconditional NQ arm on budget 0 in bnxt_poll_p5()
-> 
-> --
-> 
-> bnxt_en: Re-arm the NQ after a netpoll poll
-> 
-> This patch makes bnxt_poll_p5() write the NQ arm doorbell whenever the
-> poll budget is 0. Under netpoll, napi_complete_done() returns false. A
-> poll that consumed NQ entries could therefore leave the NQ interrupt
-> disabled.
-> 
-> Link: https://lore.kernel.org/netdev/CACKFLi=kCau+yvw9aSoEwyCYbbDG9bgCKSWRnJPSEAujg-ZxHA@mail.gmail.com/
-> 
-> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > index 9f8ceca047f7b..246beb0bae1cb 100644
-> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > @@ -3427,7 +3427,7 @@ static int bnxt_poll_p5(struct napi_struct *napi, int budget)
-> >  				cpr->cp_raw_cons = raw_cons;
-> >  				BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-> >  			}
-> > -			if (napi_complete_done(napi, work_done))
-> > +			if (!budget || napi_complete_done(napi, work_done))
-> >  				BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
-> >  						  cpr->cp_raw_cons);
-> >  			goto poll_done;
-> 
-> [Severity: Medium]
-> When budget is 0, this writes BNXT_DB_NQ_ARM_P5() on every netpoll
-> poll, even when raw_cons == cpr->cp_raw_cons and this poll never wrote
-> the NQ doorbell at all. Is that intended?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-[...]
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-This seems like a performance issue and isn't worse than what existed before.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> [Severity: Medium]
-> Does this arm the NQ on every netpoll poll, including idle polls where
-> raw_cons == cpr->cp_raw_cons? Before this patch, an idle budget 0 poll
-> wrote no NQ doorbell at all.
-> 
-> This could matter in the driver-internal close path. __bnxt_close_nic()
-> stops TX first, then tears down the rings, and only disables NAPI after
-> that:
-> 
-> __bnxt_close_nic()
->     bnxt_tx_disable(bp);
->     ...
->     bnxt_shutdown_nic(bp, irq_re_init);
->         bnxt_hwrm_ring_free()
->             bnxt_disable_int_sync(bp);
->             /* NQs are then freed in firmware */
->     ...
->     bnxt_disable_napi(bp);
-> 
-> This close path runs from the reset task, from ethtool ring and channel
-> changes, and from the FW reset close. None of these take
-> npinfo->dev_lock, and netif_running() stays true throughout.
-> 
-> With a netconsole bound to a P5+ device, the TX queues are stopped at
-> this point. __netpoll_send_skb() then calls netpoll_poll_dev() over and
-> over, which reaches bnxt_poll_p5(napi, 0) while NAPI is still enabled.
-> 
-> Could a netpoll poll in that window re-arm an NQ that
-> bnxt_disable_int_sync() has just disarmed? The comment in
-> bnxt_hwrm_ring_free() says:
-> 
-> 	/* The completion rings are about to be freed.  After that the
-> 	 * IRQ doorbell will not work anymore.  So we need to disable
-> 	 * IRQ here.
-> 	 */
-> 
-> Could it also write an ARM doorbell for an NQ that firmware has already
-> freed? bnxt_disable_int() guards against that case:
-> 
-> 		if (ring->fw_ring_id != INVALID_HW_RING_ID)
-> 			bnxt_db_nq(bp, &cpr->cp_db, cpr->cp_raw_cons);
-> 
-> The new path in bnxt_poll_p5() has no equivalent check.
-> 
-> Some context: a NAPI already running from the IRQ could re-arm in the
-> same window before this patch. The legacy bnxt_poll() has also armed on
-> budget 0 without conditions for a long time. With this patch, P5 does
-> the same, and the arm now happens on every idle netpoll poll.
-> 
-> The commit message describes the bug as "a poll that consumes NQ entries
-> writes the NQ doorbell without the arm bit". Would it be enough to arm
-> in the budget 0 case only when this poll actually advanced the NQ
-> consumer?
+- [Medium] The commit message and the new code comment describe a
+  running-time RX VLAN request differently, and both descriptions are…
+- [Medium] The commit message says that after this patch
+  "ndo_set_features() never changes the mode under a live RX path".
+- [Medium] After this patch the RX VLAN offload mode can only be changed
+  while the interface is down, and the commit message tells userspace to…
 
-I think this is real. I dunno. Maybe a v2 would look like:
+--
 
-  if (raw_cons != cpr->cp_raw_cons) {
-          cpr->cp_raw_cons = raw_cons;
--         BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-+         if (budget)
-+                 BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-+         else
-+                 BNXT_DB_NQ_ARM_P5(&cpr->cp_db, raw_cons);
-  }
-  if (napi_complete_done(napi, work_done))
+net: stmmac: do not toggle RX VLAN offload while running
 
+This patch changes stmmac_fix_features() so that, while the interface is
+running, the NETIF_F_HW_VLAN_CTAG_RX and NETIF_F_HW_VLAN_STAG_RX bits are
+masked back to their current dev->features value. The goal is to keep
+ndo_set_features() from changing the RX VLAN offload mode while RX NAPI
+is live. Changing the mode then requires the interface to be down.
 
-I think that might be right? I'm gonna mark this as cr and drop Michael's and
-Bjorn's tags because the above is a big change.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index d32d3e7b1b8c6..b978e64399d45 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
-I'll hold off on sending a v2 for a bit so Michael can weigh in on Sashiko's
-report and my proposed v2 above.
+[ ... ]
 
----
-pw-bot: cr
+> @@ -6393,6 +6395,15 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
+>  			features &= ~NETIF_F_HW_VLAN_STAG_RX;
+>  	}
+>  
+> +	/* The RX VLAN mode cannot be changed while RX is running: frames
+> +	 * received under the old mode might otherwise be processed with the
+> +	 * new one. Keep the current mode and defer the change until the
+> +	 * interface is down.
+> +	 */
+
+[Severity: Medium]
+This comment says the change is deferred "until the interface is down".
+The commit message says a request made while running "is ignored and is
+not deferred to the next open". Does the code match either description?
+
+Both ethtool paths store the request in dev->wanted_features before they
+call __netdev_update_features(). netdev_get_wanted_features() returns:
+
+    (dev->features & ~dev->hw_features) | dev->wanted_features
+
+On GMAC4/XGMAC, CTAG_RX is in hw_features. So this mask hides the
+request from dev->features, but the request stays latched in
+wanted_features.
+
+Nothing on close or open recomputes features, so bringing the interface
+down does not apply the request. It gets applied the next time
+__netdev_update_features() runs while the interface is down, and that
+can be triggered by an unrelated operation. Some examples:
+
+stmmac_change_mtu()
+    netdev_update_features(dev);
+
+dev_disable_lro()
+    netdev_update_features(dev);
+
+The second one runs during bridge or bond enslave. Toggling another
+feature, such as rxcsum, works the same way.
+
+The workflow suggested in the commit message may also do nothing over
+ethtool netlink:
+
+    ethtool -K eth0 rxvlan off      (while up, masked)
+    ip link set eth0 down
+    ethtool -K eth0 rxvlan off
+
+On the second call, the request matches the latched wanted_features:
+
+net/ethtool/features.c:ethnl_set_features() {
+    ...
+	if (!bitmap_equal(req_wanted, old_wanted, NETDEV_FEATURE_COUNT)) {
+		dev->wanted_features &= ~dev->hw_features;
+		dev->wanted_features |= ethnl_bitmap_to_features(req_wanted) & dev->hw_features;
+		__netdev_update_features(dev);
+	}
+    ...
+}
+
+As a result, __netdev_update_features() is never called and the offload
+stays on.
+
+Should the comment and the commit message describe what the code
+actually does? Alternatively, should the pending request in
+wanted_features be handled explicitly?
+
+> +	if (netif_running(dev) &&
+> +	    (features & vlan_rx) != (dev->features & vlan_rx))
+> +		features = (features & ~vlan_rx) | (dev->features & vlan_rx);
+
+[Severity: Medium]
+The commit message says that with this change "ndo_set_features() never
+changes the mode under a live RX path". Does that hold on MAC100/GMAC
+(dwmac100/dwmac1000) cores?
+
+stmmac_dvr_probe() adds CTAG_RX to ndev->features for every core. It
+only adds it to hw_features, and only sets hw_vlan_en, on xmac cores:
+
+stmmac_dvr_probe() {
+    ...
+	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
+	...
+	if (dwmac_is_xmac(priv->plat->core_type)) {
+		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
+		priv->hw->hw_vlan_en = true;
+	}
+    ...
+}
+
+So on these cores dev->features has CTAG_RX while hw_vlan_en is false,
+and RX strips the tag in software through stmmac_rx_vlan().
+
+Suppose another feature is changed while the interface is running, for
+example with "ethtool -K eth0 rx off". The VLAN bits are unchanged, so
+this check lets them through. stmmac_set_features() then sets
+hw_vlan_en unconditionally:
+
+	if (features & NETIF_F_HW_VLAN_CTAG_RX)
+		priv->hw->hw_vlan_en = true;
+	else
+		priv->hw->hw_vlan_en = false;
+
+That flips hw_vlan_en from false to true. Meanwhile, stmmac_rx() and
+stmmac_dispatch_skb_zc() read it for every frame without
+synchronization:
+
+	if (priv->hw->hw_vlan_en) {
+		/* MAC level stripping. */
+		stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+	} else if (stmmac_rx_vlan(priv->dev, skb)) {
+
+These cores have no .vlan ops. After the flip, the driver stops software
+stripping and leaves untagging to the core stack. The practical impact
+looks limited, but the RX VLAN mode still changes under live NAPI. Also,
+every set_features call rewrites hw_vlan_en with a plain store while
+NAPI is reading it.
+
+Would it make sense to base the check on hw_vlan_en? Another option is
+to update hw_vlan_en in stmmac_set_features() only when the VLAN bits
+actually change.
+
+> +
+>  	return features;
+>  }
+
+[Severity: Medium]
+After this change, an RX VLAN mode change can only happen while the
+interface is down. On that path, stmmac_set_features() accesses MAC/DMA
+registers through stmmac_rx_ipc(), stmmac_enable_sph() and
+stmmac_set_hw_vlan_mode(), and it holds no runtime PM reference.
+
+Can these accesses hit a clock-gated block?
+
+When the interface is down, stmmac_release() has already dropped its
+reference. The end of stmmac_dvr_probe() does the same:
+
+stmmac_release()
+    pm_runtime_put(priv->device);
+
+stmmac_runtime_suspend() then gates stmmac_clk and pclk:
+
+stmmac_runtime_suspend()
+    stmmac_bus_clks_config(priv, false);
+
+Other ndo paths that can run while the interface is down call
+pm_runtime_resume_and_get() first. These include
+stmmac_set_mac_address(), stmmac_vlan_rx_add_vid() and
+stmmac_vlan_rx_kill_vid().
+
+Depending on the SoC, these accesses could read back garbage, drop the
+write silently, or hang the bus.
+
+Unprotected down-state MMIO in stmmac_set_features() already existed for
+rxcsum toggles. This patch makes it the supported way to change the RX
+VLAN mode.
+
+On open, stmmac_hw_setup() reprograms SPH and the HW VLAN mode from
+priv->hw->rx_csum and priv->hw->hw_vlan_en. Given that, would it be
+enough to update only the software state when !netif_running()? Another
+option is to wrap the register accesses in pm_runtime_resume_and_get()
+and pm_runtime_put().
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b%40oss.qualcomm.com
