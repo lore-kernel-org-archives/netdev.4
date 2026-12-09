@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774683;
-	b=orJxQw6RneJwZjCmW877IUjGIoWyNd/8GQcdkw8XQWDKyaXYmOqzp+re2fRMczcY+3EF
-	 jlSsxAtZb7hRy9gCGGW1jWGnoLLs3Beu5FylZrh478hRlBjxUoI4eY0q4WAO3mPE6UdKp
-	 odGk2CHHhzMBI/dvYKqSEmpEKcx4NREI9O4zbvMlcme3GRPKHrkjs0vkzVTIhTumrusQf
-	 zjn3gXdRzPbLdMMejqCkJf6feJsNShjFEr0cAy3dyS+TQS2J2saQOPJWHvB8+I3JgEp+7
-	 4KRgcWWgFooBeRAQs3pxhTt3U2CYrOhBOeIsKyul7+X+kbSnR6egxHhWsTf8dNbIe2w==
+	t=1796774881;
+	b=BtLvkKOIux3WuTKzIZsEo3OLUiDsTHDivWHYs0Pt7H4/mNedUDSphUCe+iA246GH2xIu
+	 IKGtgcipzW/J3I4zRgy3G/2kMKzFF8U79utazdCXyv0xuEWUripH95mSyfqRSv7F2CiIj
+	 s0RShqlYTd8jU/bkrvxXXdTxHbuuaTDH2+fJQpybaYzKqgZLIYBRyjg9KuknKQA6rthI1
+	 C4br6109zol4434CaNtc/QoLPJtN1l8pdJwouUCBKRAOQ1gGhL77LXknXHj7GeAum9f4j
+	 edmLxC1IrPDIjz+fHa7iTrsyfrAvIm4viMXbxrSke+J0YOZo+AjkREeSY+th6mFIVgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774881;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WB1k8Hcw3XDK3ADAuN13RjDz14Xp3DwuJG5usn3gDmE=;
-	b=GkY0VPFKZbthChIpszrGmBzVP1LKW/2jJ0eRfksf/C9eTtle/ocsOPLAzKC7bwfxAbUp
-	 ZbglVZ/TCTT7CRzPH6Sus5eCG710PNEsaqUgQxAtN+dec7/+aMDDI+WReQG+7VzCnvs1Q
-	 fBmybMaZhLACeEaJN9LBNOkpQgrtT09W/xcm4THyadoJ/DjT+zAyBigoEzg22FZtQyTE4
-	 zISPxhspdrHNRuHqdbTU5B5ZjYv6sm1MTrM7Sp/57MQOc03Ds071ePTzC3fmuMPfnkZvN
-	 aStVjNcVN/IyQLhY8cfwGrgMdiVy8cIVkAWovKh9UIomhXVc7wmCah+nPEDbcKkPCgA==
+	bh=YfPRwuIt/ZXRiV0jQhIP+P0bSQDNxjJmzqqBSXBqco8=;
+	b=KL80wPpcILLfOo5zzOZfq4oeFE/+0We7xtbz7GqELScDS4rNIk1QVsEwGnVvWoy2ZHJq
+	 CvYt0JkbnaB2+z25KgQjIGUMCr4NVu9ns1hM0hJrd9avK4uYB0f8WeYd7+qMEWVRw8JL4
+	 JiFngImUcXcX0qRdsbO0nmE04k+c54YgbS9OGy7AFrGJjjGglEabuW0qsr75OnPLA+L7j
+	 Ok3u7GIGogDfGgVIUx12/c1AJrWgiEmNE2GyxoaHbDsEuJplEX/ualxzpbDFxnXgZfmXK
+	 OAzt8II3EsKvBYcBR7EVJERW7pKsmLpghX5y7KuQKkq4K/HxPnMBlfXnnS5nZUYsu6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3E9FRAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzPier9I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04E7606A32D;
-	Wed,  9 Dec 2026 00:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC27606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3E9FRAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F370C1F0092B;
-	Wed,  9 Dec 2026 00:04:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzPier9I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5631B1F0092B;
+	Wed,  9 Dec 2026 00:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796774682;
-	bh=WB1k8Hcw3XDK3ADAuN13RjDz14Xp3DwuJG5usn3gDmE=;
+	s=k20260515; t=1796774881;
+	bh=YfPRwuIt/ZXRiV0jQhIP+P0bSQDNxjJmzqqBSXBqco8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j3E9FRAvMRk2aLpGhJ8ohVHZHH2xzJ5eI3jgqARUM9yIFD9GcsOi5iZdkKxixr9I2
-	 7nrca+R/VnSU+A8cmoeo7pNPu3KkSPZ/U2D4dnVkYOU0PEUGl4RDl4jIaV4MeJxLtQ
-	 qPvPxcJwf7EfAbP+8/kTwILmK1k5io/r5ELMmk3jVO9/wSLvAFquaPn+V6UI+NIF9U
-	 iWfDJLufvy52o/XY83neiJBi0RU/mZLbeFP7fVJQWYRmuEE9JEAIdpoIxOGygLPV/7
-	 ltygCs/IdqSLV9B5X7ezuG70tXQjpATScM8WkJ4wGSjRqGY1vvS9sY79vRDnB1HWJd
-	 y77t46NfgKEzQ==
-Subject:
- Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from becoming ID 0
+	b=fzPier9Ik8GvV6ZszOTxWGppR46IqoKosqb5Rm6F603uSH8MzGhq587mB3pklprOF
+	 dJpSBTfn075RM9ZIuOA4biAF0w5/CmmPRQiayveKkezAalE97ZQ+/s0zVIPfw5nUR+
+	 ukLiUTIaaHDqrPCtruM2i3wsop4dS/SZKGmfuWUzBQaTOWCWH95COLC/o25TqCzRQF
+	 Y3+XVvaC1OwI1Ro4wDypg9igvoEecy5F9//+GPB/SQ2nBIwQuohBlBbp12sRDg5XZA
+	 b9ncSd2gV8PgNaNgn48iYnV0QO1pCspgDWM8FIfb9R/nU8gm8BT6I9H9gLV/08tzqd
+	 9kCVaFjT8NfVw==
+Subject: Re: [PATCH net] ipv6: ignore IPv4 routes cached in IPv6 sockets
 From: netdev-bot+sashiko@kernel.org
-To: kyuwon.cho@skku.edu
-Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, kalpan.jani@mpiricsoftware.com,
- wpasupplicant.patchew@gmail.com, sashiko-bot@kernel.org,
- netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, mptcp@lists.linux.dev
-Date: Wed, 09 Dec 2026 00:04:41 +0000
-Message-ID: <179677468152.3148.12515911186153492205@kernel.org>
-In-Reply-To: <179654229702.483753.14916978481562491065@skku.edu>
-References: <179654229702.483753.14916978481562491065@skku.edu>
-X-sashiko-severity: Medium
+To: juanagusnicco@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, ncardwell@google.com, kuniyu@google.com,
+ jiayuan.chen@linux.dev, fmancera@suse.de, echoowall@gmail.com,
+ imv4bel@gmail.com, netdev@vger.kernel.org
+Date: Wed, 09 Dec 2026 00:07:59 +0000
+Message-ID: <179677487965.3148.1981771929950526847@kernel.org>
+In-Reply-To: <20261206170540.85663-1-juanagusnicco@gmail.com>
+References: <20261206170540.85663-1-juanagusnicco@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -69,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,97 +76,116 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch makes ADD_ADDR and RM_ADDR disagree on the ID of a
-  port-bearing endpoint.
+- [High] inet6_sk_dst_check() (include/net/ip6_route.h, added by this
+  patch) clears an IPv4 route it finds in the cache with…
 
 --
 
-mptcp: pm: keep port-specific endpoints from becoming ID 0
+ipv6: ignore IPv4 routes cached in IPv6 sockets
 
-This patch makes the in-kernel path manager use port zero for MPC endpoint
-lookups. It also rewrites an endpoint's ID to 0 only when its port is zero.
-The aim is to stop the PM from creating a port-bearing ID 0 ADD_ADDR entry
-that the ID 0 removal path cannot match.
+The patch adds an inet6_sk_dst_check() helper. It wraps __sk_dst_check()
+and drops the cached route if it is not an AF_INET6 route. The helper
+replaces __sk_dst_check() in inet6_csk_xmit(), inet6_sk_rebuild_header()
+and the NDISC_REDIRECT handling in tcp_v6_err().
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index f7396628490e3..0c16812c4d366 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
+Link: https://lore.kernel.org/netdev/avFvW7nn7GIZmZ-a@v4bel/
 
-[ ... ]
-
-> @@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+> diff --git a/include/net/ip6_route.h b/include/net/ip6_route.h
+> index 95f936be32c6c..526e88c00b33d 100644
+> --- a/include/net/ip6_route.h
+> +++ b/include/net/ip6_route.h
+> @@ -266,6 +266,18 @@ static inline void ip6_dst_store(struct sock *sk, struct dst_entry *dst,
+>  #endif
+>  }
 >  
->  		/* Special case for ID0: set the correct ID */
->  		endp_id = local.addr.id;
-> -		if (endp_id == msk->mpc_endpoint_id)
-> +		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
->  			local.addr.id = 0;
+> +/* Drop the cached route if an IPv4 ICMP handler stored an IPv4 one. */
+> +static inline struct dst_entry *inet6_sk_dst_check(struct sock *sk)
+> +{
+> +	struct dst_entry *dst = __sk_dst_check(sk, inet6_sk(sk)->dst_cookie);
+> +
+> +	if (dst && unlikely(dst->ops->family != AF_INET6)) {
+> +		__sk_dst_reset(sk);
+                ^^^^
 
-[Severity: Medium]
-With this port check, a port-bearing endpoint whose ID equals
-msk->mpc_endpoint_id is now announced with its real ID. Does the reverse
-mapping still agree with that?
+[Severity: High]
+Is __sk_dst_reset() safe here for the L2TP over UDP/IPv6 tunnel socket,
+which the commit message lists as the third route?
 
-mptcp_endp_get_local_id() only compares IDs:
+__sk_dst_reset() goes through __sk_dst_set(), which reads, stores and
+releases as three separate steps:
 
-net/mptcp/pm_kernel.c:mptcp_endp_get_local_id() {
-	return msk->mpc_endpoint_id == addr->id ? 0 : addr->id;
+include/net/sock.h:__sk_dst_set() {
+    ...
+	old_dst = rcu_dereference_protected(sk->sk_dst_cache,
+					    lockdep_sock_is_held(sk));
+	rcu_assign_pointer(sk->sk_dst_cache, dst);
+	dst_release(old_dst);
 }
 
-The RM_ADDR and rm_subflow lists are built with this helper in
-mptcp_pm_remove_announced(), mptcp_nl_remove_subflow_and_signal_addr() and
-mptcp_pm_flush_addrs_and_subflows().
+That is only safe if every writer of sk_dst_cache holds the socket lock.
 
-The IDs can match because msk->mpc_endpoint_id is not reset on flush:
+For the tunnel socket, l2tp_xmit_core() takes only sk->sk_lock.slock
+before it calls inet6_csk_xmit():
 
-- mptcp_pm_flush_addrs_and_subflows() refills id_avail_bitmap and clears
-  local_addr_used, but leaves mpc_endpoint_id unchanged.
-- MPTCP_PM_MPC_ENDPOINT_ACCOUNTED stays set, so mptcp_mpc_endpoint_setup()
-  does not run again.
-- mptcp_pm_nl_flush_addrs_doit() resets pernet->next_id to 1.
+l2tp_xmit_core()
+    spin_lock_nested(&sk->sk_lock.slock, L2TP_DEPTH_NESTING);
+    l2tp_xmit_queue()
+        inet6_csk_xmit()
+            inet6_sk_dst_check()
+                __sk_dst_reset()
 
-Consider this sequence:
+At the same time, udpv6_sendmsg() on the same connected socket calls
+ip6_sk_dst_lookup_flow() before lock_sock(). The non-corked fast path
+never takes the lock at all. On the ip6_sk_dst_lookup_flow() path,
+sk_dst_check()/ip6_sk_dst_check() reject the IPv4 route. Then
+ip6_sk_dst_store_flow()->ip6_dst_store()->sk_setup_caps()->sk_dst_set()
+stores a new route with xchg().
 
-1. The portless MPC endpoint IP1 has ID 1, so mpc_endpoint_id = 1.
-2. The endpoints are flushed. mpc_endpoint_id stays 1.
-3. A signal endpoint IP2 port P is added and gets ID 1, either reused or
-   set explicitly. In mptcp_nl_add_subflow_or_signal_addr(), mpc_addr.port
-   is now 0. As a result, mptcp_addresses_equal(addr, &mpc_addr,
-   addr->port) is false and mpc_endpoint_id is not updated.
-4. mptcp_pm_create_subflow_or_signal_addr() sends ADD_ADDR with ID 1,
-   because local.addr.port != 0.
-5. Endpoint 1 is deleted.
+Could the following interleaving happen after a forged ICMPv4 Frag Needed
+has stored IPv4 rtable A in the tunnel socket?
 
-In step 5, mptcp_pm_remove_announced() does:
+CPU0 (L2TP data path, slock held)
+inet6_sk_dst_check()
+    __sk_dst_check() returns A
+    __sk_dst_set(sk, NULL)
+        old_dst = A
 
-	list.ids[list.nr++] = mptcp_endp_get_local_id(msk, addr);
+CPU1 (userspace send() on the tunnel fd)
+udpv6_sendmsg()
+    ip6_sk_dst_lookup_flow()
+        rejects A, looks up B
+        sk_dst_set(sk, B)
+            xchg() returns A
+            dst_release(A)
 
-This yields 0. mptcp_pm_announced_remove() matches on address plus port,
-so it still finds the anno entry, and RM_ADDR goes out with ID 0 instead
-of ID 1.
+CPU0
+        rcu_assign_pointer(sk->sk_dst_cache, NULL)
+        dst_release(A)
 
-Would the peer then keep remote ID 1 (IP2:P) and its subflow, and close
-subflows with remote_id 0 instead?
+In that case A would be released twice. It could then be freed while the
+IPv4 FIB nexthop or exception cache still points to it. B's cache
+reference would also leak, because the slot is overwritten with NULL.
 
-Locally, mptcp_nl_remove_subflow_and_signal_addr() passes list.ids[0] = 0
-to mptcp_pm_rm_subflow(). Can that close the initial subflow (local_id 0)
-and leave the JOIN subflow on IP2:P (local_id 1) open?
+lockdep_sock_is_held() is satisfied by the slock on CPU0, so lockdep does
+not catch this.
 
-The flush path builds alist and slist with the same helper, so it looks
-like it behaves the same way.
+The obsolete-dst branch inside __sk_dst_check() already has the same
+non-atomic pattern on this socket. This new branch, however, can be
+triggered on demand by a remote ICMPv4 packet.
 
-Before this patch, ADD_ADDR and RM_ADDR both used ID 0 in this sequence.
+Would sk_dst_reset(sk), which uses xchg(), be a better fit here? The
+branch is unlikely(), and the change would also be correct for the TCP
+callers.
 
-Should mptcp_endp_get_local_id() apply the same port check? Alternatively,
-mpc_endpoint_id could be reset on flush, as
-mptcp_nl_remove_subflow_and_signal_addr() already does for a single
-delete:
-
-	if (msk->mpc_endpoint_id == entry->addr.id)
-		msk->mpc_endpoint_id = 0;
+> +		return NULL;
+> +	}
+> +	return dst;
+> +}
+> +
+>  void ip6_sk_dst_store_flow(struct sock *sk, struct dst_entry *dst,
+>  			   const struct flowi6 *fl6);
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179654229702.483753.14916978481562491065%40skku.edu
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206170540.85663-1-juanagusnicco%40gmail.com
