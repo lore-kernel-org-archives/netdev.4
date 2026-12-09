@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802727;
-	b=CKoRkfSHVPmgUN3F6AKsbgNBU4LmS8I093fmY5S60SLjAn9Oa0WoEnAhM0u8CysDudjf
-	 uvSR/wd5xCseVoi8RPFX5fdzj/bNlvTS0sxIM38biW1UUTi2xfUoeGdeTiSMVtSoXjLPQ
-	 OxlaIQcM82FsMMU6+pefokKRvGd1OTW93FtRaUr1JfuJRjPRVVh5ki4sa/xBuRQPFV+vv
-	 QagnxRiQ3Pm6VXlYIp2HoUkn444dk7YbYgj73zltMbrEPb/G41ZeuyPRWgHgT4sfYrKUW
-	 edc76ygEn07jRKePi8Gy0CCKMf9tbLya0W7hmq8j7teJPk7bC5cqS1PkxbrCxb8ZmRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802727;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7ekqxHX+7VOjlWP01RJo4FG6P//YTQ/NgoJnLz6Xp9M=;
-	b=eUoClMB4w7f0k3TnlzWmsQjfFrl9GSsni79aU5ijc0GyWNwz1cXPQm4rERk9iDXVUB0h
-	 SIpQKOyAhSCLzi0xQpegGwiMXsAL4tnUjDnFR/27XdZf0r7Kx4GB2e4QyWK9/LV9b4BWR
-	 BShTDO9OQspvQQEMpGP4bCvRccBdPZLlojY4ASeJrteQR8kalIEFh7WXTb4ZC7uzo6Exp
-	 p0b7chKzZ/8u3RHX8fYjz4ODODK6gGDtmarOrcqZWi80PIw0Q5PNidQUIdwR7avl8EiZn
-	 27jsm3r3FKCVgMpkDfeQn/q3ySUMMpt4gUiePJBDs3mSY9pbGmU+VZSrMlQ+JMrUOVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4JeoK86;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796805799;
+	b=qAMREKeQ5CeVsAI1tHtnHmXz6iR7unqVTBr7vAEFnNfpo68I1rcTIM6Vf4sgcpnz3oqO
+	 7wdeQT0TqxGcOihZGMHZpABwtgWzYX0A3V5UWxQgMuW0eADRYgght38Vp5BNHoLZNPaho
+	 I7xaf3f1Fbuagze1zSG0ZhLXEy8VkyYEDLG2D/Mc3z82AEBJNg4EE8U8GgB6JKcrdbaue
+	 iUwfgKv3C3tEIu+kRLJQ294OL0bNEuoIfNt2f7qtPUWwU1FK4o6pDTN3CzhYJ+xuGkOd1
+	 nxOpaLFyBixyN4FBLVxaG+7ptkPeAd/RseAMHBOrJ3iJDiyFVsp6rkpUmjOH72MjuJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805799;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
+	b=O/mPE+243LsV7f/I7M2AQ8Q2qez/GDErAbCUNwH9LQXgbxp2owLweJP/3ZQNO/MwGz9x
+	 0sMJTvk698pb9oS03gOgg51yPjW3pA8V+G65Gks7x+iYM2ipFoZd20c1XRjp8FjAUHBII
+	 88k1/BHGYXmFe6gaQc4+iR2YlF1b7Ds/WRKlH+rk6oQ0XzYmLTLfFIo4SvfcZiXJadEiG
+	 uuActV7vdEGH7wokZsRp1t8Q0PoUfWaa6ODbltmo6dTeMSC/6gn+G73JFeVrWt1otDLPU
+	 5pEQUsvSzVEoGX5O9KFKfHcGKKrZV0kCV7+f5H5F1PVo/egCv4Kxy6R0+GUvfliAhEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fP5hg87r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64ECF606A31D;
-	Wed,  9 Dec 2026 07:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A01D606A31D;
+	Wed,  9 Dec 2026 08:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A01D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4JeoK86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8FF1F0092B;
-	Wed,  9 Dec 2026 07:52:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796802727;
-	bh=7ekqxHX+7VOjlWP01RJo4FG6P//YTQ/NgoJnLz6Xp9M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I4JeoK866zOiz9fkTXemxk+x3msiKGoOTOHdaWyL5WTKD88YOurHlCojMrYxTPZNO
-	 uJpaYjhPr/WX47MqcwvJNM4bB0wr/FtpIoJyPlKrTwvem2gjjOuqnOky8tE0cQ0yjP
-	 RCOlHCsPHkaepUb8qw6ufcgJCVV+XAwSVmIiqKgXozrbMzP3uO09k07ZhhQ0HOzjjo
-	 TpsUPs3+T4MGZ8dYJ8HrNIzyvdWSeNxqouoFdYaIpy2FvaHPMBAC8nztsfIzVzd2oO
-	 O/1kKcnWFNPNUf8sL5vo1g+R5qPU5JrWPN8RmgZaizVbOhlVNvuWNwsx3kLKkABTI8
-	 /hLnCG1KYZjjg==
-Subject: Re: [PATCH net v5 1/2] net/sched: cbs: use signed 64-bit math for
- BYTES_PER_KBIT conversions
-From: netdev-bot+sashiko@kernel.org
-To: 163wangjack@gmail.com
-Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
- jiri@resnulli.us, davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, victor@mojatatu.com, mhm.dawod@gmail.com,
- esalomatkina@ispras.ru, andriy.shevchenko@linux.intel.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 07:52:05 +0000
-Message-ID: <179680272574.3148.16924093930202484349@kernel.org>
-In-Reply-To: <20261205073304.86227-2-163wangjack@gmail.com>
-References: <20261205073304.86227-2-163wangjack@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fP5hg87r
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AEE262021D5;
+	Wed, 09 Dec 2026 09:43:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796805795;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
+	b=fP5hg87rKLoSQeWTmSIHyj35LL0euTnsDwnbkc+7sWVe69zxodAjY86OsD/PV/v3AiIB4K
+	IKaSjrpvX3awVi0D1rdgr6zjWAB155jiX5lTXZERUMqO+eZTH7fgb49UrhlxH/DWyAX5oC
+	28mmcZSlv//PsEyJwnSrnzndbjHtUlhxD2DkQ0NoBRQtgFH8F2p/Qnx3eJMRN69lJj/NkJ
+	08viWgxvWR1OlAeT1EwbV9oQRU1R5euD1pfmBqg7wiGHtuo57ZM9Ox+R/1cnAhxcncimyG
+	nDB+iJgki3DCN0v+klKYdlYyUxVrI88WndWkRY6mXC+Z1rAnWkVbJxbVksA+xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796805795;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
+	b=KiyBZpW8aTfEBGx4fl5P+KHbRXEG3a0C7C2BStRTY9tizY6sE2aJYrW1zngi5FYEQsQzNI
+	ppNLZK+XVy9xbCqcu9DErm81p3H/suD5uznXjI6tlHvNqw803S8aLgcuOhvJZyzkath+QV
+	mBKWRP6FUXN7Udi1k/+rPMs8eOrEmuxb2bITiv/XxN2O9oGBghyPHLFp5CexKOfTU7fF6E
+	R5Bdd8YtEIOJiPnNeLVayLjz3FOI06gIr0YMubw48uCAx6UYSyfLGQ+zXsZVvnOMOzKX4Y
+	utdZn+rRpMyIWDTK6Qmsr55hqyRBoZ0bU07LaJnLbbM2OOMQFonw6Ma4frDJMA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796805795; a=rsa-sha256;
+	cv=none;
+	b=gyRH3LBFfF2hSzJfxWI8DiKf7euoMK1IQtx+p2eHvCeYRL4sXIYleM7gJFJic+wpvlb0uT
+	umB558mnTTaLBKSIsSBhikKf3sO8gHA9VR0KEwDD433lktJLEd0S0kd4q+G6NtfgudNHAl
+	t+GQTYdWbSDb34oxMPFfKTXccmM9EfHZpM+BrKX4RwMxXMYF45H2g88NEWiz58FVBDpWTO
+	NoumcNjx05rVV+A0hYQxO45uemol3OdHP4tzkcYNDIH/7MnR/qtCKZmRDwQMO4e0UoTbt2
+	lzgdWotGxy5pq4CLkMBRyyY4HBbsiBndR2F7Klm94WpJE0Z3ly2L5TrtUVGaiQ==
+Date: Wed, 9 Dec 2026 09:43:15 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de, 
+	linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
+Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper
+ header and library
+Message-ID: <20261209-easygoing-pig-of-performance-7e1479-mkl@pengutronix.de>
+References: <20261207190025.3268261-3-mkl@pengutronix.de>
+ <179680563498.3144.3916092785660013665@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,89 +89,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="semkhpks3ptkn6bl"
+Content-Disposition: inline
+In-Reply-To: <179680563498.3144.3916092785660013665@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+--semkhpks3ptkn6bl
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper
+ header and library
+MIME-Version: 1.0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 09.12.2026 08:40:34, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
 
-- [High] This patch does not finish the ILP32 32-bit-arithmetic fix for
-  software CBS.
+Will fix.
 
---
+pw-bot: cr
 
-net/sched: cbs: use signed 64-bit math for BYTES_PER_KBIT conversions
+Marc
 
-This commit casts BYTES_PER_KBIT, and speed in cbs_set_port_rate(), to s64.
-The idleslope, sendslope and port_rate conversions in sch_cbs.c then use
-signed 64-bit arithmetic on ILP32 kernels. The goal is to fix software CBS
-and cbs_dump() on 32-bit kernels, which broke when BYTES_PER_KBIT became an
-unsigned long.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-> diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-> index 1c93469c56e3d..cb14500a1f7cd 100644
-> --- a/net/sched/sch_cbs.c
-> +++ b/net/sched/sch_cbs.c
-> @@ -335,7 +335,7 @@ static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
->  		speed = ecmd.base.speed;
->  
->  skip:
-> -	port_rate = speed * 1000 * BYTES_PER_KBIT;
-> +	port_rate = (s64)speed * 1000 * (s64)BYTES_PER_KBIT;
+--semkhpks3ptkn6bl
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[Severity: High]
-The commit message says the casts "ensure signed 64-bit arithmetic on all
-architectures". Is one 32-bit expression still left in the software path?
-cbs_dequeue_soft() divides by port_rate, and this patch does not change it:
+-----BEGIN PGP SIGNATURE-----
 
-net/sched/sch_cbs.c:cbs_dequeue_soft() {
-    ...
-	int len;
-    ...
-	len = qdisc_pkt_len(skb);
-    ...
-	else
-		q->last = now + div64_s64(len * NSEC_PER_SEC,
-					  atomic64_read(&q->port_rate));
-    ...
-}
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxkUnwAKCRDMOmT6rpmt
+0qpVAQDMiloM+S8wWWvu6DQR1/GCaSRHta0gfE7g+3i+jtC4XgEAlBCaEtD6tj32
+fLfeJtBuOVNIhtORk6s8ojlKD4yN7Qk=
+=ON4E
+-----END PGP SIGNATURE-----
 
-NSEC_PER_SEC is defined as 1000000000L in include/vdso/time64.h. On ILP32,
-len * NSEC_PER_SEC is therefore computed in a 32-bit long. The product
-wraps for any len >= 3, and it is only widened to s64 when it is passed to
-div64_s64().
-
-For example, with len = 1500 the product becomes 1056413696 instead of
-1.5e12. At 1 Gbit/s (port_rate = 125000000) the division gives about 8 ns
-instead of about 12000 ns. So q->last ends up roughly equal to now.
-
-With q->last close to now, this check in cbs_dequeue_soft() almost never
-fires:
-
-	/* The previous packet is still being sent */
-	if (now < q->last) {
-		qdisc_watchdog_schedule_ns(&q->watchdog, q->last);
-		return NULL;
-	}
-
-timediff_to_credits(now - q->last, q->idleslope) also counts idle credit
-during the frame's own transmission time. With a backlog, the effective rate
-becomes about port_rate * idleslope / (port_rate - idleslope). An idleslope
-of 50% of line rate would let close to 100% of line rate through. An
-idleslope of 20% would let about 25% through.
-
-This is the same pattern as the BYTES_PER_KBIT case: a long constant forces
-32-bit math on ILP32. The follow-up commit "net/sched: cbs: use atomic64_t
-for idleslope and sendslope" does not change this expression either.
-
-Does this need a matching cast, such as (s64)len * NSEC_PER_SEC, for
-software CBS to work on 32-bit kernels?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205073304.86227-1-163wangjack%40gmail.com
+--semkhpks3ptkn6bl--
