@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796775276;
-	b=yk+Q0GE5OLb5IDHq0J+CW/qQl6LqMjTguWFmE9PQJe5SbY1zNdnnWbfGOu6R3rd1nTS/
-	 wb9w9WXUV080Yg0nIjGgiAcoLA9ABEk6YOpLVMihgMUYRTntLknRSvp/K2QfeiYG5CjQp
-	 XZ108u+Ic4Gm0yPO3mzNxdiIpfh+UkkE36QCE4nf3LyLKesm9JKCPwBBjTuIHZAXoRrOU
-	 BzU4zXjU5UNkXtQ+JOtaucOxY1k98UZboRbBzOTxk97uqpZ7P+Ad4CixH99r4FFdrYHdF
-	 r5h1SEIZhWiCkcDP5APY7ZKccc+qE/HBwf841osT0SVDNfw1ZAETmny1hDgnwafrd5A==
+	t=1796775631;
+	b=4+QY6krVahaf5jw0zHmc82iFp/wVpV3tdzss2RfQK4cNfesbYYxLgWMaGaYFUgcI1zOY
+	 57xS0f8mEhTS5P8G396GjaGN49s2bc4raHZwYdGgSqEE2H8Uve/bi8L856eiQO4YzqqKe
+	 RwKBACnQzLXj3a6HAMy2RbYQf+E84mT64kG5UqVxS1bGAH+Z2nn2zi9LAOIs11+OBI4Zt
+	 yy1wxrWhZxNRNZF6fhOuZvUQV3bGgTx+HKk/kVsZDZVt4QabOeGtQpmGDdByyKWnv7fbM
+	 mr6r/pN7vVJuiA97Bwm0yGEXeqK3gvMlYm3smsqt3yZq8HsKMFAEHwUBPY+Xhs8uN/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796775276;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VVrYWsiK+0aeBvkSGvfp0HwpS6sxTrkxQ6AtNvPxP3c=;
-	b=bDUDkUFs1bLcdZ3XoZt3osOp9/cz10DAC4I6OUz/vO1cRwgSD0DmTovh9pfcdL4U9YgP
-	 2x6lbhgTrhqWc/sjrtEUQXWiweGsODh85dxB7B7saz36CR1iUg3lS6+AmHld8WxpjnIXI
-	 Y7Bp3UOe33zWu3kFBXjiPIEpu9w4cMGEc54F9j/Pr9LhbVoY5/lK0BmSCd6+Qsth5TOs7
-	 /HAwg9Hj8t2kGdxYOu4lDiJks3F9uXzHAWYh0Sl4RXHyxlNzYdqIyWAb0b1BPxDMllUa1
-	 oP7N3zpRX526uywNPVR0L4T7oWrSo3VsLQtvxdIH8pXt71bjfSdsEvLE1rsvUnr/9Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796775631;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=euKy8FUVcYS20xMmZolASH649o7btuJkxK5nGwiMD7A=;
+	b=ZHDGKQiBtNf2tkgieVy46es4GsqNohESHi+owmfbQ4dcqO2fctN0u1cUmT/clBan3KEX
+	 fnG0XpU6eNroxdwKWMi9XRSxzd+HAeK5rw3cJoTVJ7jvEl/hLyU5zTwnrE0WWgy2Cl0Ri
+	 YlLG5qmigaE/dkl6CPXHdE5zwOjEbk1Up8+gRP/14OlmztugJwqDO1eeuc1V+jN2CmdhH
+	 aFzz4/durtgwuqrp3VYZOsN/9LHYU7y5pHelO6aTpPv7SzZ1it1Xw5H+Yl5MYNjfsN3zV
+	 7zGYWwEU6SXAUU0D7oflUx2xrWL14q7Wg0twi+pb4CWzVMl8NlxATkFC7EC5L6UY5Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+gkWYau;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Tr2ehxs8;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CDD606A32F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5046A606A31D;
+	Wed,  9 Dec 2026 00:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5046A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+gkWYau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143541F00936;
-	Wed,  9 Dec 2026 00:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796775275;
-	bh=VVrYWsiK+0aeBvkSGvfp0HwpS6sxTrkxQ6AtNvPxP3c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H+gkWYauV/njoziAJcVLpFrfV8Wx8L8uXu2+F1ec84TssqhrUlyjiTIUG45xyqHnZ
-	 eDIPQHuBInO7veVz5msZRX0DlcvyH4dNLrbPA65H4VaczEPK8o+2giDtWSVU520B7k
-	 xCQyMED2P8h+9VlDsSp2q6TNpFMEL8R8X7CqIwd1sMKq3G2SEOzdSgz6U1Pqsr2o4E
-	 26F3BzgI+D1lDaJwzJeFCDplj+V+pWmAmYDMXM7WWCKZOocKyY9lhMsTaZx6azrzbA
-	 zYVM/Rrb7483ZJYrv0N8U7+dVC3GKKtqfY/tHZ7kW6FxBY6FJWFg6PlFcnoH2D7ky+
-	 JGVq8EX9hrWGw==
-Subject: Re: [PATCH net-next v2 4/4] net/sched: sch_cake: skip the dissection
- for a packet of an active flow
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: toke@toke.dk, netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, victor@mojatatu.com
-Date: Wed, 09 Dec 2026 00:14:34 +0000
-Message-ID: <179677527466.3148.3013502397833250393@kernel.org>
-In-Reply-To: <20261205151156.2702805-5-julius@bairaktaris.de>
-References: <20261205151156.2702805-5-julius@bairaktaris.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Tr2ehxs8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=euKy8FUVcYS20xMmZolASH649o7btuJkxK5nGwiMD7A=; b=Tr2ehxs80HPyyIc6ubJn31YZy0
+	tLFT8aLkU75ZtfzrJba/2NgnD8zaFhz0EhyDnupxXdBicAf9fPQDa7C9gqH25ybgyL+BIThe6W8DJ
+	LgLSsa2qTB+qjAz/rpsEyYlavWwUSoJOcRt5efVElebH0YKpXGZNjUFA4eDS5cuWbXIg=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xb5Pb-0041rg-72; Wed, 09 Dec 2026 01:19:59 +0100
+Date: Wed, 9 Dec 2026 01:19:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	"Chester A. Unal" <chester.a.unal@arinc9.com>,
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
+	Landen Chao <Landen.Chao@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
+ embedded PHYs
+Message-ID: <dd5e9271-138c-4478-9bee-44bcc75ae592@lunn.ch>
+References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
+ <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,60 +86,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+>  MEDIATEK I2C CONTROLLER DRIVER
+> diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+> index 30e9d22c8d1a..c52a25c98993 100644
+> --- a/drivers/net/phy/Kconfig
+> +++ b/drivers/net/phy/Kconfig
+> @@ -366,6 +366,16 @@ config MOTORCOMM_PHY
+>  	  Currently supports YT85xx Gigabit Ethernet PHYs, YT861x PHYs
+>  	  integrated in YT921x switches, and YT8821 2.5Gbps PHYs.
+>  
+> +config MT7620_EPHY
+> +	tristate "MediaTek MT7620 Fast Ethernet PHYs"
 
-Low priority / nit picks for your consideration:
+When you move this into the mediatek directory, watch out for the
+sorting. It should be based on the tristate string.
 
-- [Low] The commit message argues for a performance change, but its only
-  number was taken before the change: "the dissection and the two host…
+> +static int mt7620_ephy_init_shared(struct phy_device *phydev)
+> +{
+> +	static const struct {
+> +		u16 page;
+> +		u8 reg;
+> +		u16 bga;
+> +		u16 qfn;
+> +	} tuning[] = {
 
---
+Strictly speaking, this break reverse Christmas tree.  You might want
+to move the table out of the function.
 
-net/sched: sch_cake: skip the dissection for a packet of an active flow
+> +static int mt7620_ephy_probe(struct phy_device *phydev)
+> +{
+> +	const struct soc_device_attribute *soc;
+> +	struct mt7620_ephy_shared *shared;
+> +	int ret;
+> +
+> +	/* The integrated MDIO bus uses the hardware's base address zero. */
+> +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
+> +		return -EINVAL;
 
-This patch changes cake_hash() so it can skip flow dissection and the two
-host hash computations. It does this when the skb carries an L4 hash and
-the flow already holds an active queue in its set. In nat mode the
-conntrack tuple is now looked up before dissection, and packets that have
-a tuple still take the full path.
+Normally, we would not hard code knowledge like that here. If probe
+has been reached then one of two things have happened:
 
-> In a perf profile of a shaped download on a Xiaomi AX3600 (IPQ8074,
-> OpenWrt's 6.18 kernel) before this change, the dissection and the two
-> host hashes took 736 of 11380 cycles per received packet (one profile).
+ID registers are address 2 and 3 have been read, and match this device
+driver. That means there really is hardware here which this driver can
+drive.
 
-[Severity: Low]
-Could the commit message also include a measurement taken after the
-change? The only number given is from before the patch. It shows what the
-dissection costs, but not how much of that cost is saved.
+There is a node in DT, with the compatible set to indicate this
+driver. Now, that node could well be wrong, and all reads which this
+driver does will return 0xffff. Bad things will happen eventually.
 
-It would also help to know which flow mode the profile used. Was nat
-enabled, did the received skbs have l4_hash set, and what was the
-IPv4/IPv6 mix? The new shortcut in cake_hash() is:
+We might put checks in the MDIO bus driver. That is a step closer to
+the switch, and it allows the PHY driver to be reused by a number of
+different switches which might have different numbers of PHYs.
 
-	if (hash_flows && use_skbhash && !nat_found &&
-	    (!hash_hosts || cake_flow_active(q, skb->hash)))
-		goto skip_hash;
-
-In nat mode, nat_found comes from cake_nat_lookup()->nf_ct_get_tuple_skb(),
-which resolves to nf_conntrack_get_tuple_skb().
-
-The skb may have no attached ct, for example when ingress is redirected to
-an IFB before netfilter PREROUTING. In that case the function falls back
-to nf_ct_get_tuplepr() and nf_conntrack_find_get(). It still returns true
-for an established tracked IPv4 connection.
-
-Consider an IPv4 NAT router using "nat dual-dsthost" or "nat dual-srchost",
-a common OpenWrt SQM setup. Wouldn't most packets there still run
-skb_flow_dissect_flow_keys() and both flow_hash_from_keys() calls, as they
-did before the patch?
-
-The message does say that a packet with a tuple takes the full path. Without
-the profiled configuration and an after number, though, it isn't clear
-whether the 736 cycles are recovered on the profiled setup. netdev usually
-expects before and after numbers for performance-only patches.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205151156.2702805-1-julius%40bairaktaris.de
+	Andrew
