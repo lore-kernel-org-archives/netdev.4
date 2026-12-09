@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801502;
-	b=rusH8a79sSTZbhAB0m8a+T98md75BU9/IJskwnzcYhgY6H4VFdoTg9YwvBLSbReCm76G
-	 JK2EpUr7bjz2IT9qhaaZXYvLJPd+MTgVNv8s51+ungq+4kf7GD2x0fKPC/sHHY+nRd1dA
-	 w2vITJkCbSh3fqMRB4pVBCFtwjCcYHnhtHrPmq5DHkVOI24mfCC+rkmUk+lDIMTc+qLdU
-	 Z7kC3T+3Ni4moTjK5F0WSA95iX0yR25GIHT8ARPAY7wZoxN4OVlBy2DGJMGrg/qiyMK1n
-	 ODPoe7t4UK3BzNNrLPlgNBcty20nKo+L3sYKsCOj57qlPlcYgjcAzZoGZ5gTHQXhijQ==
+	t=1796801138;
+	b=zhtM4JOvNbv+y5OHviIqyeK4PZh8TwtbCylqvSy7DMERHLyXXJK63oESAxc9yomk4Q/0
+	 O39RxBjaTvz8rLM744HfS9UT7TRYRunrjSgF0WQeET2dQWxmTkFH1CYDPe2tS3nE6kYs0
+	 FBfkn4+zbyjLQOHrc13tyk2iRpxJpL94Lc8vJ5vkb1Y5fLKhLRyprKMhUxvBpELSFcImH
+	 CxWVQoRbcAx2Qs4S+8V24ciIS53V0f5I55KJ5APRJEeEWo+ZTcdfi0wpPEDpuDnzTajyN
+	 qd8Ei1BojwUfMf1n53SnQONqY3fN6OeJMGGQeQE9NzwElyZ9lhtd6Udsxx7f8On6LgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801502;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=4dvqkMn7qwkw4J9sHg2dmBilpfzGs3bS9vYX7s1ykKg=;
-	b=a/P8OQ0iPT27VDuKq2zWbA6uDAs0RJngP/LzNmPytKhJNBOa7MQfeB2+SWeZNKebnIUZ
-	 jgpSa8ouHuQ2A0oPYH6bgp4+SRhO7r1Dsdo/whiBVftKy6DJZ00EmotzJClGY/q3KpVO6
-	 PePRN0eyv0i5gSxa+HCv8+i152Dyz05gCPGjbbaZyxMafd2yKZk3MSKV2kBSZKQ4r9iQ8
-	 m/Mug8UL7OqNVgHJ44VHnlc8yHcKSkH4k/4DcKV6EEBOHR5Jcf4GYpGJa79vzuTFMxf2N
-	 VcEKQeBdEOCREgtwopF/fZJI5dru/ggAaUNgWZx9Zr/ptNRjYoxunovkZn9hNBPV+vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801138;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MDKZQSQGGyuiiOy8JKCDGvi7hzfHj6jjKfRMp5iqitc=;
+	b=zbLZYCpCJ4hAeTrafCwRebum4w9sG9Vms0ociP9r5JxT7Ry4N4g9m5ByysYPOYRYflAN
+	 eXnUeCR6g6IBLIpFop54eLusSYFrgzdKdzEMyHoA4hv0StyYOYq94Cqj9mrD8clSRNeL4
+	 tytYOnPLRa6s7VeYOn6JBKtnwdk4fSD84dGHBCBwh5Jqf5j8DAsPDfFe7xcRz0ASlf7so
+	 qQJbTmbGRkfYjQJVjNohDGbajYrU5sZhwOJ1vkvq0V46uCs3VxOxMaewe+psWBrrmu1cV
+	 8y84F+1tsn6vfVnvPBSadczXSZT2BAlS97iZDsYAgXGPeHaNIgcwrg/EmkbsZxCW7QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=lHtotNwT;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mangoboost.io;
+	spf=pass smtp.mailfrom=mangoboost.io;
+	dkim=pass header.d=mangoboost.io header.i=@mangoboost.io header.a=rsa-sha256 header.s=google header.b=N6ozgGe6;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A05606A31D;
-	Wed,  9 Dec 2026 07:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D80606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 07:25:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D80606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mangoboost.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mangoboost.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=lHtotNwT
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 988B3207BE;
-	Wed,  9 Dec 2026 08:31:33 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id MLffRe4qKD64; Wed,  9 Dec 2026 08:31:32 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id C752F206D0;
-	Wed,  9 Dec 2026 08:31:32 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C752F206D0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796801492;
-	bh=4dvqkMn7qwkw4J9sHg2dmBilpfzGs3bS9vYX7s1ykKg=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=lHtotNwT6kbF1O1bNvXJjEWkxpgUnLPALA4ATfgjgmyRknMX+ZZZoU1NuYAx3epC8
-	 EsZWJFEMk7pIUX6+xpbpby8d0hk5QwZeBqi2/S9TVbQ+GGS0iuseCHx1n/Se8Z+G5j
-	 MfI1RJUJRIh/kNAcey1XgtQqPZ2M0j1XwMN3od06nZmOrnip59D5Q/NsxrmS1flYKO
-	 nTYDbRqiheANYnfkQBhp1K3s+/gFrZwU2luIpHN8yFDrTfegdgRY9vJI3b70wcNTtl
-	 sHGGUtpVcaA6l0K28ZNWnLIr//IAd6i3gt7nar9hUftxVF8S8SHcC0C7x3nnL9jAr9
-	 DAHG7MgEJSqHQ==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 08:31:32 +0100
-Received: (nullmailer pid 2783287 invoked by uid 1000);
-	Wed, 09 Dec 2026 07:31:31 -0000
-Date: Wed, 9 Dec 2026 08:31:31 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Florian Westphal <fw@strlen.de>, Sabrina Dubroca
-	<sd@queasysnail.net>, Hui Peng <benquike@gmail.com>,
-	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec v2 0/2] xfrm: refuse route optimization mode for ESP
-Message-ID: <axkD0yKoaYWsegvU@gauss4>
-References: <cover.1795573672.git.kyuwoncho18@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mangoboost.io header.i=@mangoboost.io header.a=rsa-sha256 header.s=google header.b=N6ozgGe6
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ccca948203aso234868a12.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 23:25:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mangoboost.io; s=google; t=1796801137; x=1797405937; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MDKZQSQGGyuiiOy8JKCDGvi7hzfHj6jjKfRMp5iqitc=;
+        b=N6ozgGe66CpG2ANKrHCw1ZqrQ1ffs5F+W8z1OcPVM7bByOr1Alf75RvBgK3yPwAlAG
+         ZViNxuEQ4pS6Gndc1++2tFFEtuZJtQP73SnVr8hJWrnTqx58K2Noby5318wETWMPJ0I3
+         c74Y2CKfSXUPkx/22qmz1o6tbO15UvJo1MtCM2okrojVmdBSvRl8enPNK+dk7GfqjJkQ
+         GCym4YEeJe4VFXme9TI+mRw6wAZ+MmY1kG8T+02A4Nv7NTCstCWC0ak8WAIH+TiqbCCO
+         H19zbSjVfp8ybeeo7HyRpJQ4hIPv6dfYrMx/8KGnF2fV4sve2WIzzy4lP1pyN98FPMCq
+         xLIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796801137; x=1797405937;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MDKZQSQGGyuiiOy8JKCDGvi7hzfHj6jjKfRMp5iqitc=;
+        b=CUIE4WqY1QKtpzZsaWq99RKAYLPjpbVyay3+NwBcaPELb6pLbVxpWodCqkVkbS1vk6
+         foT4ko//7c7VAOUjBjnMS8qACd/unOMEYyeHTE15lbrDTYZI1f9ymVTd6JOjfMlXL2Ox
+         bia/5aVNkyt7+Egc2SD1Sbe8ojgxzRV5nCm3EJDeIzgF58kOWKwYjNNX6gg3QqIOaA5J
+         G07OK1nVtZYxeYNF88OMCp3IdBybyebhFRrdcP8BDlFqLZ0BFt9e0DwkXEQGEuwGZYxU
+         UUz9FDkh9tPpmi7bmkNmf8HLmjMcD3Gg9LIeriWVy3GZN71InbXthcfOfD9dniYibc0n
+         UzkA==
+X-Forwarded-Encrypted: i=1; AL+hErFLNjDj955PCT7IcN03bNne2hNRHfdZ93V/1xqB0EUqokpW1TdPD15DmvGHJ1NuitHQTBgUjZI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+wvPSv1lh1D/vwNNncSjGuWOIUlOzg5ahCHGKLbSabvnB92Frx
+	OylQNt23wxE6gFDnYq9gpknhhJt9QijTllGSeGRyg1woy7oTrPb1udwWJd1jWiZxSPg=
+X-Gm-Gg: AZFdTZe47XWEW5E1chgyqv0I9bMxEWsZ/jfeYvxhgrpio9Ti5Da8YXj+ir9Pb+2Hd6o
+	gds3LmmKoNHFlbSn1h58Q8p+6xw3tYaeaW5Gb+jArPnJznZAUtkQ5eS1VEpXRREURExJrHTt55Q
+	1PGYdMoP0df3WNILzVGNyzI4PqKQkxf7oM85rtFSxYNFduE60u5P/b0XWveovyUogO+03pqFTwv
+	D0Sk0EaqKpuQK0tpOV8OP9Nsm0OaY/rgk86wWUSfbDans7/rzkVMnuwXC4223RntUQVdlgB2w/4
+	MT64RQ6hfinl2yOkK3Ff6KEG9FKZD3PxyTcHYtpyBc4Ge1QEJiJKHZVfZ+OJkw5Qr6sIiD+QRwF
+	ixnWaPPkO5opv5yEjXtAuV8U3/x8k9jYsTSfOz9J1pDE9F4puHoR6gazMajajHB/zl2DPDmV59h
+	FrK2vO2uBqM9QawLYXAH8+pgyGWJVRECmw1zUSn9sjbvMynE9gO8eWoNpwtEji05+vWr5TodX3y
+	+2t5XU2ry1aAR4xsz2qQF4dHSkUFbgpTBZtoX/GF6pNfndKj2eCzphI6Xf+llE8wjiPJ8x+vGGE
+	3EyKv/6mNA4Y62hHvZWdW7G1PBpWunA0T92CAHk=
+X-Received: by 2002:a05:6a21:3292:b0:3e2:ac91:6bae with SMTP id adf61e73a8af0-41c5c3b7f99mr1832654637.85.1796801136778;
+        Tue, 08 Dec 2026 23:25:36 -0800 (PST)
+Received: from hjkim.. ([114.29.144.232])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475d119sm915258a12.30.2026.12.08.23.25.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:25:36 -0800 (PST)
+From: Hyunjun Kim <hyunjun@mangoboost.io>
+To: Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>,
+	netdev@vger.kernel.org
+Cc: Hyunjun Kim <hyunjun@mangoboost.io>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net] net: mctp: handle TAG2 ioctls in compat mode
+Date: Wed,  9 Dec 2026 07:25:16 +0000
+Message-ID: <20261209072519.75748-1-hyunjun@mangoboost.io>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,55 +101,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <cover.1795573672.git.kyuwoncho18@gmail.com>
-X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 11:37:01AM +0900, Kyuwon Cho wrote:
-> From: ChoKyuWon <kyuwoncho18@gmail.com>
-> 
-> An ESP state in route optimization mode can be created, and its first
-> packet hits the WARN_ON_ONCE()s in xfrm_state_mtu() and
-> xfrm_inner_mode_input(). Patch 1 accepts the mode in
-> verify_newsa_info() only for DSTOPTS and ROUTING, as in v1. Patch 2,
-> as Sabrina suggested, also makes ah_init_state(), esp_init_state() and
-> esp6_init_state() refuse the modes they do not support, like
-> ah6_init_state() already does.
-> 
-> To Sabrina's questions: XFRM_MODE_IN_TRIGGER is already refused by
-> verify_newsa_info() ("Unsupported mode"). AH or ESP over IPv4 cannot
-> get route optimization mode at all: xfrm4_mode_map has no entry for it,
-> so __xfrm_init_state() fails with -EPROTONOSUPPORT before
-> ah_init_state() runs. So only ESP over IPv6 reaches these WARNs, and
-> the IPv4 part of patch 2 is for consistency.
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> v2:
-> - Patch 1: say that esp6_init_state() accepts any mode instead of
->   "treats" an unknown mode as transport (Sabrina).
-> - Patch 2 is new (Sabrina, Steffen).
-> v1: https://lore.kernel.org/netdev/179550330841.535592.4607028415857424638@gmail.com/
-> 
-> The patches were written with LLM assistance; we reviewed and tested
-> them on the ipsec tree. ESP over IPv6 in route optimization mode is
-> refused with -EINVAL with patch 1, with patch 2 alone, and with both,
-> and the reproducer no longer warns. ESP and AH in transport, tunnel and
-> BEET mode over IPv4 and IPv6, and DSTOPTS and ROUTING states in route
-> optimization mode, are still accepted.
-> 
-> Kyuwon Cho (2):
->   xfrm: allow route optimization mode only for DSTOPTS and ROUTING
->     states
->   xfrm: refuse modes that AH and ESP do not support
-> 
->  net/ipv4/ah4.c       | 11 ++++++++++-
->  net/ipv4/esp4.c      | 18 +++++++++++++++---
->  net/ipv6/esp6.c      |  6 +++++-
->  net/xfrm/xfrm_user.c |  9 ++++++++-
->  4 files changed, 38 insertions(+), 6 deletions(-)
+The native ioctl handler supports the TAG2 allocation and release
+commands, but the compat handler only forwards the original commands.
+This leaves 32-bit applications unable to use TAG2 ioctls on a 64-bit
+kernel.
 
-Series applied, thanks a lot!
+Forward both TAG2 commands through the existing compat pointer
+conversion and ioctl handler.
+
+Built the kernel and booted it in QEMU with CONFIG_COMPAT=y and
+CONFIG_MCTP=y. A statically linked 32-bit test program successfully
+allocated and released a TAG2.
+
+Fixes: c16d2380e8fd ("net: mctp: provide a more specific tag allocation ioctl")
+Signed-off-by: Hyunjun Kim <hyunjun@mangoboost.io>
+---
+ net/mctp/af_mctp.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
+index aa22c0860..bde561dd7 100644
+--- a/net/mctp/af_mctp.c
++++ b/net/mctp/af_mctp.c
+@@ -618,6 +618,8 @@ static int mctp_compat_ioctl(struct socket *sock, unsigned int cmd,
+ 	/* These have compatible ptr layouts */
+ 	case SIOCMCTPALLOCTAG:
+ 	case SIOCMCTPDROPTAG:
++	case SIOCMCTPALLOCTAG2:
++	case SIOCMCTPDROPTAG2:
+ 		return mctp_ioctl(sock, cmd, (unsigned long)argp);
+ 	}
+ 
+-- 
+2.43.0
+
