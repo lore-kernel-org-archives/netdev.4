@@ -1,96 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806402;
-	b=GZzRDEC4um7u4IEZYp26STjPYm5e7+cNmyjaLEA+HonZTHVC9gsG6uMJ/sTFbxWlYO4Y
-	 OOtaDI4CWG51w5Mw52UQmJaGYkBBPQOmy+NkglkX7IsKSC2ydos6shmQ4Y+e8XWSP4X7x
-	 uhyxj01k91aQTk6MLwlTVakmuKoIq3Flc3rEA1NGucgrFrypL3naY8PvKHNX/RrBF15CQ
-	 YYBdX5HrnfGA2OuaWkVs/+2BmGVg4N/CIkMRr3jxX/tdM0QzGB4JnVRSE5LS7/10Gf63a
-	 6ZnFnrZW39SrZIgR+cUs95TagXt6BktuPWDCXHP67VKQih3wzxsVJjt2vxiEKXAJLGQ==
+	t=1796806654;
+	b=oceB/I5PIhhAUwaISFSwH0YMZNyRVapAipirdHpgp5oRJRr67dDfFZqR8hOE2tm+EPfC
+	 ejVlnJkyeQXLAp9grpCi1zPLMCSO6B/clwMFR1rACGdfA3P6S8FGRewG1w830WnsNhDRo
+	 0fbZWS2PSGknRD2NqsY2wlCv2FM8ulEjoA2zQWGoIVS1MQffyhECOEFBfwJ+MEjlG/49o
+	 aJiP85GY/Vuf66ldUa/10kspNvxydlAFS1Tvaax7VE+Fg3jB4qunarAk8CLiTeBAXH9/y
+	 oaBsUXzKmsutOAC7/oXVlLv5pkxQ1XbqSM8Gdy7Trf749HiR3IIFEwPr8NcRXsZYxGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806402;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2mCq0lXnKiOjSVm8=;
-	b=XEWNyseTYFA/089iq+25HPry4h5pZBKDyCVjMKS/O7hNcRyomzuTHfCMvYJdz8ZG6nmJ
-	 a98EgX0GoXrSVFZKy/Q4dtaIMdFjEthQPOc3X3I0I3mlCglcLD2DpbROQlbpJvoujgZHU
-	 jLNIdkkhSDXOADgcl14rg16TGZZduiOILLZy9RnZ5uDwE+rNaENxtNH2Vt8vJdJXCZM8x
-	 W2qJAVYal12wOtECCnPcvUBAMvwN6XcWIEfX2VFGrAosmQK8U/zeCXOWU5C5afCaMZLb4
-	 udGX40l4Msq6L7xJ/lid4c/tY6pkHZIjM+uQPoG9PHpjNtLZp9btXc6Gzr2MFdbajPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806654;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Dq2yCYfQaq4XiJ2dLNYnMgGM4wjznDx8Lo2P8c+68h0=;
+	b=T6V68zQvC+gB+7QQErrzS41A4W1AgTU7Qp1jluu1xC3wHlUekFS+3zXh9lxshX7Y9fMh
+	 J8i4hpqqw6cR5sdDNAtRYaPtRwZOXecBq4jwREFy5/MqKlwBV9iD8jxncHiyO2yajdAGv
+	 bUbLr7RzQ/XeF/X15IfNE1AwLXM2SAZMkFe7jgBeopFJuyKh2fONFKdzXJyYg/ZxGVeVY
+	 06y0qqs8vZA753XO/z3CuU4URa897h2wLhR/eOtyNnlWMDLOOmlvst4fpxYaCbHyFlZJH
+	 w0qydrn5CbIN8SWkT56EPeT/QILEjivjXhS6jTx4/sHbQ4fz12j8YR5sUloCbjHHeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K6u7g2pC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W6X8yYuy;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A6E606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A6E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A8E8606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A8E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kNxQQu4d
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980Ass3192444;
-	Wed, 9 Dec 2026 08:53:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pp1; bh=c/SiPDwjXSdj2RFka5bS4JM/8bk2
-	mCq0lXnKiOjSVm8=; b=kNxQQu4dsawbSE3DlyNzlEivwm2ygzjwT4q6a1u/oOKP
-	0iU2ji3plwd6/bkkWO9rjZmpJmEXsK4Hp3WFOexhlI909JVAOA0QSkC/g+lNDaxj
-	76j1baZxa8FZkpqUQA9nMLaQ0Oh7pRQolvijo5bOU4dgmMUGIWfFjSjZUuzgW2Sy
-	w0vJRUhO7r2hfFYKQfzxX2DiK4nBlisOfyThdJQ3huRE0EyjyJEt5Z7U0Jx30llj
-	HYfImlkYcCW7EPS07KcO56cg7GuITmJ03Qt1qK6lqHHxVIuyAwdtFH7Er+9dox5/
-	RoySonMnsfPUjY84WRtKXeKBxdfPRk0IJAAm2rSk9g==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab42pvs-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:53:16 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YgGY1084958;
-	Wed, 9 Dec 2026 08:53:15 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjm5t3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:53:15 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B98rDjR31720150
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 08:53:14 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A0D6458061;
-	Wed,  9 Dec 2026 08:53:13 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7559658058;
-	Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
-Received: from shivang.upadyay (unknown [9.123.11.24])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 08:53:10 +0000 (GMT)
-Message-ID: <6dadf5573f837c6c8fd5d90d65c0dc68c5989a0d.camel@linux.ibm.com>
-Subject: [BUG] i40e: i40e_remove() hangs forever after EEH permanent failure
-From: Shivang Upadhyay <shivangu@linux.ibm.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-        Przemek Kitszel
-	 <przemyslaw.kitszel@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        "Oliver O'Halloran"
-	 <oohall@gmail.com>,
-        Narayana Murty N <nnmlinux@linux.ibm.com>,
-        Tasmiya
-	 <tasmiya@linux.ibm.com>
-Date: Wed, 09 Dec 2026 14:23:09 +0530
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K6u7g2pC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W6X8yYuy
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97a4Ze030928
+	for <netdev@vger.kernel.org>; Wed, 9 Dec 2026 08:57:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=Dq2yCYfQaq4XiJ2dLNYnMgGM
+	4wjznDx8Lo2P8c+68h0=; b=K6u7g2pCWKawdDPFbYta4Phacl5DvJAmmIVEtZHu
+	wdGOasGFa0yLM/K1FeymzK0h7B72KZP01x7DXkljkX8BeZLZ7hhkQdlAO6ItFap7
+	M4a15T0GASK5FZmGC/5sXdAMoD6B8SnR3x9/Vkcbo4HV8tf23CiiS7iFxt2bjSDK
+	xD3tfwHQEgNPMXASNl8/XeLhRro1s/dV4jf059pjKcqlnyKONXG2k33f9pifm6Cz
+	OIu6+KF3+Ze0YaSlnTl5zOCpHblZyTc858I78nov6ierk9MEiGMAy6F07Zl10rU7
+	4ttHaIeezP4lq+LSE5sWauF5Qggp0vomVaTn8S7RRh3IPw==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqbv2ssp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 08:57:33 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e02c0a2a78so125076b3a.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:57:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796806653; x=1797411453; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dq2yCYfQaq4XiJ2dLNYnMgGM4wjznDx8Lo2P8c+68h0=;
+        b=W6X8yYuyFt/8e8KX6/NG0dUGHfTYeybz6KE5XeRnPQbYLPq+c8YuzJ1t2IEI0yTUN6
+         Plj9Y5Mm5uXl/vOyhdo0948xEJomxthgDz8zR24+RyfmonF8rCvy6Xzxfob+ta+wdCwh
+         QgML6uLrkbDyd9jNFKZ/6tEn9bm2LCDapwHeDe/rFV8wvRhK1Z7elH9WKmERPBBia51s
+         G65C9RYnmgBxHcHXmm5KFmzO4AuAdWEzZo1+4giRLQhWDSQ2bavuNa6O3bqBg3tr5NuE
+         e8q1efq1WQaWvk9QcCthHWIt20e6cHLbukOiwXoViBm7kK18is4q+Xn6RK2nu85/egiX
+         uprw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796806653; x=1797411453;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dq2yCYfQaq4XiJ2dLNYnMgGM4wjznDx8Lo2P8c+68h0=;
+        b=PbrUfwhtxUF73Z+chII5oRiOSD0PqqC6dgZ7sbnr/v+BKGIir1cbkM0Kyc5jR949FR
+         EG5M2BQvJ+Hk096Zi6bIb95uZ9s7tFVujprzvS6tGV8RMvZuT6iZCofOwQRrIDne7IjZ
+         heOrGAr1n8zyQ6W0+DX9XyHQ0xvtLXO49ooqKAJ4DgZ+B/nMfEJXgGey91pZS4tIaLPs
+         kbbDdmPCJsZSmoW2P00SFX7rJwkrcIYzYss2Db8OIS4nR4R8nLKd3PbPqVurMdGdaMsF
+         fP/GPFG93P/jquFDjFwZqfCsSkD+A5s3LxD5ASWaDdbxhdd1q+Ib/uiIrXvuRWTaMZau
+         TOpA==
+X-Forwarded-Encrypted: i=1; AL+hErEyJp6O0cYPSmHrapvGAWG5YDGe1ReWGoBS4YXBNvCBqwKZcS3PWRKyb/m3dc4LvQIZN6Ce2js=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmVwal5WmjshMp7RwWgcejrVh5gF5GdOW0ncyTppOHXyvVLryp
+	kkXVPcD1ebNd4iKlVwyjXpxQ1opXRNQixzibNbKcES83RCpMW8lyWyhHUtCt8l4lt/g7G5RebrC
+	hhlddHMmi4Dn/vb4aKFvBUfweEQ+v0HvvuI8Iu6F293St7MOKqd7+XgYcfRU=
+X-Gm-Gg: AZFdTZf3JYAVNyDf8+Arka0PpcaWS+n0We12kkzU4BKZ1VQN65mzTSRu1GQmhkbhW9F
+	R9iiiNQzZxBlTKvybw2JSKGYya+rVTCpKT5nUZHyj9TX5EwMrysAIJz8+oe1FYDMNdIostR6DoQ
+	wgresohidZZnGpEx2/PQT3+HjJXRM6+KaDgYBePsfnw1bd7yyQ2Nw+rqzMVmsjkrV9VWodet51/
+	tJZVOmJ4xgmLEA5uQGToIhqzWHdiPFmRtZERKh4jHsnzcMS3/zjIgZeNG8zA1PZlOIrPFRk+7Bx
+	pdn9xCL/rCdhlaTiLX/rhs8jZ9zO06HsUN9V1wig8K3RKXfnHZMMs01wfbSH0oetP0/e4oAY9Sm
+	/tIM1sgs8vTBT1s9T/4UOzlyGkIr1Ke0AP0o6WN6drfvd7FrPUFJmBoKpJAifwyB2CixoxUqLpy
+	yGXnLCviy85gm3r9zpvOyyP1tMo0cOmKuQSbItYdwCZTNLt5ijw8fIbFbQ19XCkXBte21bQLHt/
+	yD5h+cpZgRzgWWPCOjggh7OCI8=
+X-Received: by 2002:a17:90b:5405:b0:3b7:e56f:2e0d with SMTP id 98e67ed59e1d1-3b87f5fc590mr1486898a91.1.1796806652582;
+        Wed, 09 Dec 2026 00:57:32 -0800 (PST)
+X-Received: by 2002:a17:90b:5405:b0:3b7:e56f:2e0d with SMTP id 98e67ed59e1d1-3b87f5fc590mr1486859a91.1.1796806652122;
+        Wed, 09 Dec 2026 00:57:32 -0800 (PST)
+Received: from hu-vishsain-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b882891d32sm1255848a91.1.2026.12.09.00.57.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 00:57:31 -0800 (PST)
+Date: Wed, 9 Dec 2026 14:27:24 +0530
+From: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Gopikishan Thawre <gopikishan.thawre@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Khalid Faisal Ansari <khalid.ansari@oss.qualcomm.com>,
+        Ajinkya Inchure <ainchure@qti.qualcomm.com>,
+        Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>,
+        Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
+        Wei Deng <wei.deng@oss.qualcomm.com>,
+        Karthik S <karthik.s@oss.qualcomm.com>
+Subject: Re: [PATCH v4 3/3] arm64: dts: qcom: lemans: Add LeMans Draco EVK
+ board
+Message-ID: <axkX9BGO93WYlIag@hu-vishsain-blr.qualcomm.com>
+References: <20261123-lemans-draco-final-changes-bringup-v4-0-dbfc15cd0883@oss.qualcomm.com>
+ <20261123-lemans-draco-final-changes-bringup-v4-3-dbfc15cd0883@oss.qualcomm.com>
+ <0741693b-10fb-48b5-ae0f-8df45b66019b@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,125 +136,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX2YEuEfT41NKT
- BEbrfipgEESqSPEQXcj2tNY64rELIhVvTexPfkX+2JTXUJwi1xzv7wE3/EBNOYLJx+WpgMn8n9c
- QlMzpF6kt0vBDHMIjwd2nRpQizzdwuOGhPIwKB9lrsszc7sBnbmRLFJp76ldcwnhAed9uCXJOkZ
- s9QupA2rkzHzELHOX+cdTMwdF8f8SyKtKQbwMF3CwcJZHC4Akdk9c+YDa+gZKnT/R/sTgt+NU4/
- Iz/4GiUwC0m//KNobPCMRcC6Yu27yGNT1Y0VJC9H5/o78B9RzM44IFzAb7YWx9SRkjeZoulde3T
- lenthOuXOfRXGcSqkftyDb84j2QPwqN5+3mWX/qevGfFXmPt5b/iZuduIeesR0wp0kAWAoDwMVf
- zOwX91fiEh/9UUqvMoid3oMvSBx4Yv1Bd9w5c8ROgI9CjxuWGhm04ueyG221TbzV57cMsBcpa5y
- 34jo3mq42qOHbIDrb8w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX9Z7lX+7eDOBq
- CnkTRoWd5zGWANPzkz0+nMpJok4rR/W5pnSz5ThLfsxTCUnLmpnxmsWLKhIoE+kffFbmrm+onWt
- WvK1Ev7ts8NvcI+2DvQaaOK2RQ8+e9A=
-X-Proofpoint-GUID: UB2YC9iMWG3hbdTgiAgdHZME5eIRbX6U
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1916fc cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=lfrbxbBNlMuemeIUDmMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: YE2LiF8PBSzsN9LgAJfsx2vGdDH-txyM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0741693b-10fb-48b5-ae0f-8df45b66019b@oss.qualcomm.com>
+X-Proofpoint-GUID: 5HB8bT5gLWWgRZbzzzkuJj5TRFykdtfb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX/uM1Zk+gj66d
+ Il1TF8JjvrjTnZzgoJbBHCiDI0nlZJKN/5ZuIoFJvXfXunuNVF8+KSyhGz3leq9fYZ0XwtPN4mx
+ aHV3oyIugQ/gwN4BTZVpmpCL0ThnXYmu4ek1VDcD/DF2hSF/MajRhkQnLgiPP6NipfyV8QAVAlW
+ aE50JQ04TFLrqvEc2jmPFFIvD6+Uy7wD4M8Eym/mGftJlAaCXGYe8BxswByXjl9EmHjgSeLWPJD
+ 0stla8i8GUjDfaGusyPZh/IrAuhp1FeODvxANNwOAjBRWl4cP1qYE77tEu8Kd/ej8MkvMuSCVWc
+ /DIzvbdX0U3vBArt8etyQsWk4GpRznG5eieiC5OcdWuk5TmnJovzSc4d5tn1mSeK+SNUjCfZGQW
+ 4lsNyg+4KYUdRIwr2A10uDRITwP5+gQxloPKLl9I4Ta7zwMg1RK0YrFO00y+6JncKH3z4ATo+1d
+ yeWNM6gQhbgW00ixOHA==
+X-Authority-Analysis: v=2.4 cv=G/CJgNk5 c=1 sm=1 tr=0 ts=6b1917fd cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=_V-EUoJA3_w75XqE080A:9 a=CjuIK1q_8ugA:10
+ a=OpyuDcXvxspvyRM73sMx:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: 5HB8bT5gLWWgRZbzzzkuJj5TRFykdtfb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX06etl983qoNY
+ Wckq/I2BSOpfjfKzWxYPxyIMhzbC+qXm27gdJ6DqtoUntZr1AFjc9AR/Aj3xAZeUJg2WFPnvlDF
+ p7J4DCwt1dIrrab5hBottwNKwGbdtNA=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
+ clxscore=1011 priorityscore=1501 spamscore=0 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 phishscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090032
 
-Reported-by: Tasmiya <tasmiya@linux.ibm.com>
-
-On powerpc (pseries), when an i40e adapter exceeds
-eeh_max_freezes, EEH never finishes removing the device. eehd hangs in
-i40e_remove() while holding pci_rescan_remove_lock.
-
-Kernel: 7.4.0-rc5+  Arch: ppc64le   Driver: i40e
-
-Reproduce:
-  for i in $(seq 6); do
-      # 0041:01:00.0 being the bdf of card
-      echo 0041:01:00.0 > /sys/kernel/debug/powerpc/eeh_dev_break
-      sleep 5
-  done
-
-Events 1-5 recover normally. On event 6 EEH logs
-"permanently disabled" and tries to remove the device. eehd then
-sleeps forever:
-
-  # cat /proc/114/stack
-  i40e_remove+0xc8/0x790 [i40e]
-  pci_device_remove+0x6c/0x100
-  device_release_driver_internal+0x290/0x330
-  pci_stop_and_remove_bus_device+0x88/0xa0
-  pci_hp_remove_devices+0xa4/0x170
-  eeh_handle_normal_event
-  kthread+0x194/0x1b0
-
-bpftrace shows pci_hp_remove_devices() entered and never returning,
-and pci_unlock_rescan_remove() never reached.
-
-Cause:
-Each normal EEH recovery calls the driver twice:
-
-  ->error_detected(frozen)   i40e_io_suspend() sets
-                             __I40E_RESET_RECOVERY_PENDING
-  ... slot reset ...
-  ->resume()                 i40e_io_resume() rebuilds and clears
-                             __I40E_RESET_RECOVERY_PENDING
-
-So after each successful recovery the bit is clear again. That is why
-events 1-5 are fine.
-
-The eeh_max_freezes check runs before the "frozen" callback
-(eeh_handle_normal_event(), freeze_count > eeh_max_freezes). On the 6th
-error EEH skips the normal sequence and goes straight to
-->error_detected(pci_channel_io_perm_failure), then removes the device.
-There is no slot reset and no ->resume().
-
-i40e_pci_error_detected() ignores its "error" argument. It treats the
-permanent-failure call like a normal "frozen" one. Because the previous
-recovery finished cleanly (__I40E_SUSPENDED is clear), it runs
-i40e_io_suspend() -> i40e_prep_for_reset() and sets
-__I40E_RESET_RECOVERY_PENDING. Nothing ever clears it, because the
-->resume() that would do so is never called.
-
-i40e_remove() then waits for that bit:
-
-  while (test_and_set_bit(__I40E_RESET_RECOVERY_PENDING, pf->state))
-          usleep_range(1000, 2000);
-
-and spins forever. eehd holds pci_rescan_remove_lock throughout, so
-all PCI rescan/remove is blocked.
-
-Suggested Fix:=20
-Return early for permanent failure in i40e_pci_error_detected():
-
-  +	if (error =3D=3D pci_channel_io_perm_failure)
-  +		return PCI_ERS_RESULT_DISCONNECT;
-
-Result with this change:
-The device is removed correctly and no task stays stuck. However,
-removal takes about 40 seconds. During that time the console is
-flooded with errors from i40e_remove() accessing the failed device, for
-each of the four functions, e.g.:
-
-  i40e 0041:01:00.0: ARQ: Unknown event 0x0000 ignored
-  i40e 0041:01:00.3: VSI seid 403 Tx ring 383 disable timeout
-  i40e 0041:01:00.3: Error LIBIE_AQ_RC_OK, forcing overflow promiscuous
-on PF
-  i40e 0041:01:00.3: ignoring delete macvlan error on PF, err -EIO,
-aq_err LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: set unicast promisc failed, err -EIO, aq_err
-LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: set multicast promisc failed, err -EIO, aq_err
-LIBIE_AQ_RC_OK
-  i40e 0041:01:00.3: Setting promiscuous on failed on PF, err -EIO
-aq_err LIBIE_AQ_RC_OK
-
-I can send this as a patch if acceptable.
-
-Regards.
-~Shivang
+On Mon, Nov 30, 2026 at 12:36:54PM +0100, Konrad Dybcio wrote:
+> On 11/23/26 11:53 AM, Gopikishan Thawre wrote:
+> > Add the device tree for the LeMans Draco EVK platform which combines
+> > the LeMans Draco EVK SoM and Draco carrier board.
+> > 
+> > This device tree adds board-specific peripheral configuration on top
+> > of the SoM, including:
+> > 
+> > - I2C GPIO expanders (TCA6416/PCA9534) on i2c2 and i2c18
+> > - EEPROM with MAC address nvmem layout on i2c18
+> > - Native DisplayPort output (DP0-DP3)
+> > - Dual Ethernet (ethernet0/ethernet1) with HSGMII PHY over SerDes
+> > - ST33HTPM TPM over SPI16
+> > - AMC6821 fan controller on i2c4
+> > - PCIe0 (connects to NTN3 switch) and PCIe1 (routable to x4 slot
+> >   or M.2 M-key depending on dip switch configuration)
+> > - M.2 E-key connectivity slot with always-on 3.3V supply, PCIe and
+> >   UART graph connections for Wi-Fi/BT via pwrseq-pcie-m2
+> > - Audio playback and capture via max98091 codec (Tertiary MI2S) and
+> >   VA macro for DMIC capture
+> 
+> Sashiko has a number of valid concerns
+> 
+> https://sashiko.dev/#/patchset/20261123-lemans-draco-final-changes-bringup-v4-0-dbfc15cd0883%40oss.qualcomm.com
+> 
+> On top of  that:
+> 
+> [...]
+> 
+> > +&tlmm {
+> > +
+> > +	dp2_hot_plug_det: dp2-hot-plug-det-state {
+> 
+> nit: stray line above
+stray line after tlmm node will be removed in next revision. 
+> > +		pins = "gpio104";
+> > +		function = "edp2_hot";
+> > +		bias-disable;
+> > +	};
+> > +
+> > +	dp3_hot_plug_det: dp3-hot-plug-det-state {
+> > +		pins = "gpio103";
+> 
+> Please re-sort the TLMM subnodes by their pin index
+TLMM subnodes order will be corrected in next revision.
+> Konrad
