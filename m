@@ -1,84 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786542;
-	b=Qq9OZs8VMmbAud8KUHGONnB/E0NBCKFHAgq9pebTX/twzMv5bt5Uu5+Am7tMizEFIhTK
-	 rUkqmOmkouXsl6HjHgSJp5ns23LNouXZ/GrU3XbI5gq69aFVOE7j6gwB33nJT1oLh3WhP
-	 vfjgNE2epG4j4ARXxbHlOGBUhsqBUf59a75HTJwQLzsrLBvO8GSr2TzgPQYs2HFD5S1mm
-	 4dr5pNNpkAjcawvyzRSJh8zVpTdw3H3FgLrnZIP9aJ0jXinDxJUDxBZwBpxcU8VyCZSi+
-	 w+7z/ZBZUJ+4d9fMfyDcvEwULxong/co2ovGaql0FXM4iR5QZ5omT8X+wCme/X2gHMw==
+	t=1796786601;
+	b=roUAJQbZnGTA0p/9bqX8u+gy82QSOVThf3xqZV4U6aUl5iGYToEVRkwKVAmRI1/n0LBj
+	 FNkzhHX4DaLRLYsSqysymdHTI9s7bwJZhDqyQxai/pig/ArWmWRbYL9n+hblCpz+FnsN0
+	 rMVm5Ruvj+G0BPvXaMz7O4xIyWr0CGtTyRCOzsMl25H0Rvsx7EqkZopGJxqUbbeGzXkGh
+	 R42VdiN4Cj2W9gLggUITXOy9HYJ979wpV+PreUO5zpm1EHPfIHmG57oHm+31mcPrysj67
+	 GQF9YoAAlcxvBrkM3rIlteoBk1wTZljP7xrEp7Aw3aoAFm7gA4Qg/DHrhY9wTTPP2Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786542;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=xdob3BHFWfsq5f88nFRLiIe9mJ7+q65tMrub8P95RWE=;
-	b=xOp2G1b9X6nBkN63bD17UNA/8HXr5DezmMwee2EeHVIeUD50VmEjGTGTd+6khFTiUByv
-	 9k6qRQGJP0i8r0U1s3cbpr5FxDMISc8fnJuj7UCFbfZtaUn+cdnF4f29ofF0weUQKmQnD
-	 WqO40LUjAp3Ka33RAGgqc8+53/JLOJ2y0iLys5VgmFxuybL5Z+fdQmvR/mJDhKHIW53yE
-	 483VoLbPSn5+CI5KqT+YuvQRvJe1EfqpPwq+At6plYe0P6rq602oC7LY82NL2HEVVTVlH
-	 KQIAeLL37+JQa/l6WWiwHX0iQcteDAnvSVhYQrQt4ZRc77rZGKz+nLscowm5blA6tTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786601;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=Swz5hVSfwox6LZxVg5WR2gGJMI9u+mNNJK6iKx+PX8c=;
+	b=OHwGmSnOKNTnaanjuHJ/fWuReaV6mKP9jQnfIL1rHnzdzSOlQXoU2muEHOjJUP3Y6a9F
+	 tc3GfqHGf5Ul8OzoL7RqBiAI2WOAttaf8zl4XXMm+A58YQ0O85XxJXvhKLLLCrtoSlR/9
+	 qjP6Hkqt6LrQiRjrgRluTqjU8zKC8QRDXx8/IGHh+l3OZRX4P8ybFFxtapOacad3BbZKf
+	 Nj2KXuCRFTff0KnG3PnbqRgGB6foZ6nZvmu+D//XZN2YcoapXwJitcvY+TLCUKY867UG1
+	 YM1oqOpbjsmzO3l+w/sODFy1mJK5rEFx6xZwfa9De9BPV1jvN/iW8up4MSEYDHWKpHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=T1wt9o8j;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=PW23+lDq;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECE2A606A320
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE2A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TxGS2Y6H;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C55606A333
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C55606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=T1wt9o8j;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=PW23+lDq
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B93LdE0011065;
-	Wed, 9 Dec 2026 04:21:44 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 67E5D1202CA;
-	Wed,  9 Dec 2026 04:21:34 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796786494; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xdob3BHFWfsq5f88nFRLiIe9mJ7+q65tMrub8P95RWE=;
-	b=T1wt9o8j/7IpQIyjPZgLqepYLnV9mKq4FgsIL6B/5cP5knd0/TkvK0ILsmO9SdjHB/VJKU
-	/eola1d6OSrg6EDQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796786494; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xdob3BHFWfsq5f88nFRLiIe9mJ7+q65tMrub8P95RWE=;
-	b=PW23+lDqXeZrpDF2jaSKE3ZO11jvdoUD+WUkW7FAtoGmJj5fKMkZ5Mhg0A6x062N0UrELI
-	jX+lUtgSnpPl1hnBz+HA3BG59C4HvgHgQrcOMhkBTrBUn032K/EGZyMWSSLWeEHBFhJm9u
-	uAKerfA+58xM3Tc6vUivJwICz3Xm2Zs0ra3TpNRp0749UDC2sBP+lC6CMviBBWYUHcPKzd
-	tSeE8U6PtIg5EOgRgQPOI2aA5//cvdPCky978yUYD293FWs7Zt5hb0WIaV5/pEync6FYOa
-	w+zxx3kqpagaIekFECg6aqfeH9Y+soIYHYp0yyQAx6yZy2tYbri05/imHK8jhQ==
-Date: Wed, 9 Dec 2026 04:21:34 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-        david.lebrun@uclouvain.be, alex.aring@gmail.com,
-        Gabriel Goller
- <g.goller@proxmox.com>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer <andrea@common-net.org>,
-        Andrea Mayer
- <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net] ipv6: avoid recursive routing header processing for
- VRF-local routes
-Message-Id: <20261209042134.70225e5685275bb0c6ecef59@uniroma2.it>
-In-Reply-To: <20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com>
-References: <20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TxGS2Y6H
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796786598;
+	bh=8HZmO1ag8MVv9EidzT6TLca1s5KMNOAQImwZZtBpxXc=;
+	h=From:Subject:Date:To:Cc:From;
+	b=TxGS2Y6H//XF1j7qrOuzK1Y0z2lkZ1XmGk/TcoPDJyPKxJ7u7zvWOuL83HfgAEFSC
+	 OFLO8xB/VRtc7igd9YJ2JYzTT0hVanMB+StY7iU68lskRb06gxqGz/UYil83KGAbzl
+	 La/XYf7hNO1zieyawXHSfrg7UMupuLpZKl5slhO8LO3hgnLYwceUxIBPKxOyhuKajP
+	 UsD0rZOPHUnhUn/MDT9U0SN9Y9CdvtKcffOr2rGTZ9Bcp3MvFYmlil3IEdAA6bBexE
+	 lP1Bf9NlAUu+at+9LPsorpPnYsqfgI/wmAci7Qh7NNRHT9ztQQ4IlUPTODOMhSBthw
+	 UWHJdAnnsD+lQ==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9EB1817E0BDC;
+	Wed, 09 Dec 2026 04:23:18 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH net v2 00/11] net: phy: as21xxx: Fix a batch of driver
+ issues
+Date: Wed, 09 Dec 2026 05:22:46 +0200
+Message-Id: <20261209-as21xxx-fixes-v2-0-a867366a7806@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,65 +63,119 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NSw6CMBCGr0JmbQ1TCAFX3sOwmJZRapCaDpIaw
+ t0tsHP5P78FhINjgUu2QODZifNjEvqUge1pfLByXdKgc10h6kaRaIwxqruLLIqboqSOuK5LhLR
+ 5B96DNLnByBO0hykf82Q7bU9brXcy+fDdqTPu5QNQ5H+AGVWu0HSaiStrjb1aPwxkfKCz9S9o1
+ 3X9ARhZtgLFAAAA
+X-Change-ID: 20261129-as21xxx-fixes-e934adae8841
+To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: kernel@collabora.com, netdev@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>
+X-Mailer: b4 0.15.2
 
-On Sat, 05 Dec 2026 02:39:41 +0000
-Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org> wrote:
+While refactoring the Aeonsemi AS21xxx driver to prepare support for the
+2nd PHY generation, a number of bugs were found in the existing code,
+all dating back to its initial support commit.
 
-> From: Dickson Wu <dickson.wu@certik.com>
->
-> When an SRH segment names a local address on a VRF slave,
-> ip6_rt_get_dev_rcu() uses the VRF master as the route device while
-> ip6_rt_init_dst() sets its input handler to ip6_input().
-> ipv6_srh_rcv() recognizes local delivery only from IFF_LOOPBACK, so it
-> calls dst_input(), which re-enters the routing header receiver for each
-> remaining segment. ipv6_rpl_srh_rcv() has the same path.
->
-> On systems allowing unprivileged user namespaces, an unprivileged user
-> can create this setup and send a 127-segment SRH, overflowing the
-> kernel stack and panicking the host. An SRv6-enabled VRF slave can
-> receive the packet from a peer as well.
->
-> Take the existing iterative path when the route's input handler is
-> ip6_input(), while retaining the loopback test. Local addresses outside
-> a VRF already take this path, because ip6_rt_get_dev_rcu() gives their
-> routes the loopback device; VRF-local routes get the VRF master instead
-> and miss it. This applies the existing hop-limit check to VRF-local
-> segments in both receivers. Before decrementing Hop Limit, invalidate a
-> CHECKSUM_COMPLETE receive checksum so the transport layer recomputes it
-> from the changed packet.
->
-> A reproducer is available on request.
->
-> Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
-> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-> [snip]
+Fix them in this series, which was developed and tested on Gen2
+hardware, and additionally verified on an Airoha AN7583 evaluation board
+with a Gen1 (AS21010JB1) PHY, running a 6.12.94 OpenWrt based kernel.
 
-Hi Dickson,
+Note the first two patches were cherry-picked from [1] to avoid bringing
+in a partial dependency, since the remaining patches in that series had
+to be replaced in order to address all the corner cases.
 
-thanks for the patch. I could reproduce the recursion here, and with
-the patch applied I no longer see it in my tests.
+In more detail, the series covers:
 
-In a VRF, the patch changes what LOCAL_IN sees. Today it sees the
-packet at each local segment, with the patch only once, as outside a
-VRF. Input rules on the destination address no longer match the later
-segments. I checked it with a drop rule and an NFQUEUE rule.
+- Firmware loading: handle odd-length firmware without reading out of
+  bounds.
 
-I think it would be worth considering a fix for the recursion that
-keeps the current LOCAL_IN behavior in a VRF. If the change is wanted,
-it might be better as a separate patch, maybe for net-next, rather
-than as a side effect of the fix, since it is visible to user space.
-What do you think?
+- Link status, speed and duplex reporting: avoid reporting link up with
+  a stale speed while autoneg is restarting; fix the speed status mask
+  and the 10M status value (the mask bug had been hiding the latter);
+  read the speed from VEND1_SPEED_STATUS on the autoneg path too, so it
+  is also known after parallel detection; report full duplex only; and
+  report the settings programmed in forced mode even with the link down.
 
-Thanks,
-Andrea
+- Supported link modes: report the twisted-pair port, and drop the
+  10BASE-T and half duplex modes, which the firmware never advertises.
 
-P.S. My RPL series [1] changes the same Hop Limit block of
-ipv6_rpl_srh_rcv(). It conflicts with your patch there.
+- Autoneg advertisement: the PHY doesn't fully support the C45 AN
+  registers written by phylib, which can break the link when restricting
+  the advertisement.  Implement .config_aneg() via the firmware IPC
+  command, which takes only a top speed, so that every slower speed is
+  advertised along with it.
 
-[1] https://lore.kernel.org/netdev/20261206184514.38-1-andrea.mayer@uniroma2.it/
+- LEDs: return -EOPNOTSUPP for unsupported hw control rules instead of
+  overwriting the LED configuration; add the LED patterns that remain
+  selectable once 10M is no longer reported as supported; and restore
+  the LED events the firmware resets when given a new top speed.  The
+  last two are prerequisites for the link mode and autoneg changes
+  above.
+
+Rejecting the advertisements that cannot be described by a top speed,
+which requires a new phylib callback, as well as hardening the IPC
+mailbox and the LED index check, will follow separately via net-next.
+
+[1] https://lore.kernel.org/all/20261028073024.25175-1-ansuelsmth@gmail.com/
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+Changes in v2:
+- Collected R-b tags from Andrew
+- Dropped the following patches that will be sent later via net-next
+  * Fix LED index bounds check
+  * Do not write the IPC reply to a NULL buffer
+  * Write IPC payload under ipc_lock
+  * Handle IPC payload write errors
+  * Reject odd IPC payload lengths
+- Discarded patch "Release reset before reading ID in match"
+- Replaced "Read 10/100/1000 link modes from C22 advertisement" with
+  "Remove unsupported 10/100 link modes"
+- Added new patches:
+  * Report the twisted-pair port
+  * Add LED patterns not relying on 10M link
+  * Restore the LED events reset by the firmware
+- Updated description of "Correct the 10M speed status value" patch to
+  fix the wrong reference to as21xxx_read_status(), as well as
+  explicitly state the dependency on the previous patch (Sashiko)
+- Reworked "Configure autoneg advertisement via IPC"
+ * Got rid of the rather unreliable top speed caching
+ * Discarded the forced update of phydev->advertising - note the
+   unsupported combination of link modes will be rejected as part of the
+   upcoming net-next series
+- Simplified "Fix speed and duplex reporting" by getting rid of the
+  convoluted as21xxx_resolve_duplex() helper and further improving
+  as21xxx_read_speed()
+- Rebased series onto latest net tree
+- Link to v1: https://patch.msgid.link/20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com
+
+---
+Christian Marangi (2):
+      net: phy: as21xxx: handle stale link status during autoneg
+      net: phy: as21xxx: handle odd firmware on loading
+
+Cristian Ciocaltea (9):
+      net: phy: as21xxx: Use the correct mask for the speed status
+      net: phy: as21xxx: Correct the 10M speed status value
+      net: phy: as21xxx: Fix LED hw control set for unsupported rules
+      net: phy: as21xxx: Report the twisted-pair port
+      net: phy: as21xxx: Add LED patterns not relying on 10M link
+      net: phy: as21xxx: Remove unsupported 10/100 link modes
+      net: phy: as21xxx: Restore the LED events reset by the firmware
+      net: phy: as21xxx: Configure autoneg advertisement via IPC
+      net: phy: as21xxx: Fix speed and duplex reporting
+
+ drivers/net/phy/as21xxx.c | 488 +++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 399 insertions(+), 89 deletions(-)
+---
+base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+change-id: 20261129-as21xxx-fixes-e934adae8841
+
