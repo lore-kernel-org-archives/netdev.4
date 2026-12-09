@@ -1,89 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849309;
-	b=iaaz69RWvM+SYq0Sz7jjd7kOcoikHlUYPw8c68hqUMpXxZP30EbCkBgzUzVilOU8c9OW
-	 xTn45aJpVyCyFKNBw50nasqjPmdu/LYP/EZXmT5aV6kS/wGNyBje3UzcVJvJIFjigTQR+
-	 qGz9Go8OspfkTZCaoRDH2rSiGCEOiAwIue5aetEE9DX1orsUr3b+1Pa/2qH6B95lFK+F3
-	 8WNLBeo4wbaOPnlwVBLdK7JJqeK6xNImDO53ge5r2ZAXKaTSyVjFt4sz8uA4Bo7Hx0/at
-	 nfPC+PN9uFSlo18WXyIIB1TFhQuQ6q63qtMuLt7kHsj3pR8ofLhrsg1PzIQAZydzEzg==
+	t=1796849657;
+	b=NAQivFistLHpIwLH9Jad4svwm1d7QTpAD1KEGgRUztJEIhraRRJ1WIPfGzi4e1QAAQYo
+	 0ZGXbVvvLD4phrRPIg5grSEyIdIP7m3UCzVzrrJrKP8NojXAHKg5F58pPPI+nbtt5BIGF
+	 xunKYWZYJ0BRW2aS3PneACaZ2IGob6LjPiRwHMDlkQq7pLPfmbATdWN/SfgokEUFQDtyD
+	 NzAbxGGAiIijAic+PKHoZyD5EFAdyqeQ/8Aw7/LQn3UnH9vDjHnAbEs9KCwNkBdErqoxr
+	 P6pZrfRbY8kprl/ak7/+kbwsJ2DUfg/nXNfohQ0KVbJsj/lm3NJUh4Sf1b147zVQBgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EHSOlXvbFY3IM3mQIaylsCwEOOysI8tSPpEg9DKtNBk=;
-	b=ZPykk2gnlcNwgzeEnR2vgAVP4xWqzV2sGZYBVq+Cjfbn8RRBuIBwsKC3za40RiVTmOyC
-	 /QJGHblm6/IRA31lQwMTbxrCGNKqf+Xo7/7BdPFpP9BLzwFFG8WOvERB7MD7Gu3CoC5nm
-	 25yba/7pfFkZA1Oms8DvSwkI2e6pqPGrWKeSY+ayDToystjEc8xeFZQA4hv83KVNCWOQ1
-	 5bsnMQfqJxY68U8BWrqjoYMhF799R1qaJcAnOvdtIfHP4Lt7w4hUOM9ekrmrcAyQuGsbc
-	 Wo5GY1i1fekhLIxYI4EzjNAhcVyMWv471CtSsttnNFMEAX6sReKlx5QHrh3lGyXK74Q==
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gzGb7VA0VGzpnR/WFJehngtTGSH4HFhv4bKpcd00EV0=;
+	b=2J9OEwS2Q6a1T08Em/WY7TtNwUu7zCkvoc/UIhiN7n7dMsAfZ6FhIT8OAKsWtfFmlGTq
+	 chlHN6PdG5HP04O5sVeZT4v4qO5zD1PiSVreYfTgxE7ILzVK62rF0hez6GR7rp8Kp5J9o
+	 eWdWg4/jebHIFSTwDsOxMIaMm2tPftZ6J1WuTQ/g/TB2xDHKkmZ0RH8WuV2fEBblvyT6t
+	 mM0GwtspNEEs6Rh/MUhGbs3ykHAQcpESlibJxXWtRCo/BTXN9U2Fv5UchQO+llQYT8yPe
+	 izFflDdQsojWXscCjY1DjIBQt438pP5MSU+U2k3QrTltt8ZGTMFOF0auxeHBKDPQJlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFLVwxRo;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="eXbA/WlL";
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF64606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF64606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF735606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF735606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFLVwxRo
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-716c0217635so341261eaf.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:48:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eXbA/WlL
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so794351b3a.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:54:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849307; x=1797454107; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796849656; x=1797454456; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EHSOlXvbFY3IM3mQIaylsCwEOOysI8tSPpEg9DKtNBk=;
-        b=lFLVwxRom+UV7o96FjFEo1SmZwBoCvZO1Die1chraERct134L0hj+CfFMLXWu4F9jd
-         dkxn3x7Bs937DRY/St2skHdHAwudwhJvXVjvkAp34seZEGz3wzBWzZbDoaE6aOsNjGc0
-         ArQShjszJVJJ8ypswqSftm/gVIbh5Sm5pVsJ+OHsY/f+FLUc4vh0yyquPUxdC0QBBoaU
-         0iBMKSOtjrmmJZZOmok2NCZXCgWZQlGsTIpmv3k8JUgdwzGhXWdagaZE7GFbngMrsuXe
-         x4nI+hxdzfusKRZWdY7tYujxlk2pCo7MXOGOGqiTCGn7t+Tvif7ma0o06xeTpABF/3wL
-         9oWA==
+        bh=gzGb7VA0VGzpnR/WFJehngtTGSH4HFhv4bKpcd00EV0=;
+        b=eXbA/WlLV9fi52+ejTi9evPRgWeay+l3KH26NDf5VBZ8utaDP7fLCTh2wa3rgBdKso
+         u4vgaWFTN+sEjuaPvn3+yGMcSDLli/OFZSxvdq2y783dw93tn47tAjLussIQJev7+C5d
+         ZDVvmVJ3rc/zU6jQolOCn/lbx0btz+FaeJCKtoUtwFmRvMeG3tDcnZ9RQPddnPXZD4sK
+         0apY3JdVvMq5EQZH5qo5pVD99yZfw3NVtS8OnQeH+6/auVFfNIRSuYDfQ03boHEAAgN9
+         ZCDsF1RB6HAWrC4z2QUAWjEvvtOmstg0UdWKplM6nJYZ4rPbhbSVngV7V9gU6jNPiyLO
+         LqNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849307; x=1797454107;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EHSOlXvbFY3IM3mQIaylsCwEOOysI8tSPpEg9DKtNBk=;
-        b=I/i3h6gmOxkGJzj8oAkJBc7p/RW/gDHTV1SoSXsdj65MvAK2GMtM/zgbtsdRb+pLmH
-         nP4NRGR97jytXULLch3ac77at2kjphmm45x88zv4LURDSPGwpkM+y07noicuk7mzWcTx
-         s8yJ80SQZj1ukftfXbLw/fbape2VaI9NGjASoZZEtGAUmmGOAN0f0WfZ7elWJwHjalac
-         z8WC6LSI1gtocv6Vt6FVgJRZ1RMJkt9pGk33Rc5KmVuYXbw87JAtD2CZIObnBIGn1GW8
-         V6i2rZFzedcdnDNQXcy5TMj8LOBxJYAVV6thAaA8C9NGn1JES1ujh0oir5KTBT5dwL5Y
-         D1Bg==
-X-Forwarded-Encrypted: i=1; AL+hErFWN6rWtbPG5B7UxuwsiT+aBYCWpEnnMRwlOYzfF6FRsbVcRh+ar5eNsXVaRsnhB8JArkWcjg0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ou/uoDOAe4GlDSSdRZoJFxROwSfUVJGhqYeWkh77S+Qe/GFoi
-	GXlBfM5uaB3ad0v4PGjtjmR5R6pxYP2Tb57vUIt9YCLvdI5xO+B50Iy0
-X-Gm-Gg: AZFdTZe2qexMVT2prCNigKdsMG84nZ4xcZp0UDbV53bkIFMu9jQcMoTG+pZUM2shMCe
-	FAHxPNtuwa0sEEUCQ210JJZ8hbPtgsg4VIQ3yuJBUNM0wEHfa4LbrIUqwULhfktBg7stwqVgHng
-	div7NYuUVTN0CEakvqaex3JBaV546cSIX8iSITW2MTmUgrTMrVwBnPdYD3pOyKPsn+uIw3Tvof7
-	U2I8dZdNVHPC2UBcCRqgzd02b4lH0WyYlqcQOXi9HT3fXwmxdBxDfgz3SGogYErlg15VRk64Het
-	OkcBVrtq/eOj0CMZEDNsHOZ6QefifISauKoVKSjG6RpF/3BWqyL6G/9aUB5HYd7sn7SBAXPsQyz
-	xfEQJu+054FplWrzqHuxKMVCMnsbeIisIPkBzKWl7zwD06WMSQQbO9tgeBGoFxSvj3cahTzpWii
-	rd2DJfDhg1U+uGqxocXiMIdl/i/piP4Lma6VIN8kjvvTQSyLgfQXaG6L7pm0Ei113ijp+Ckclx5
-	vNEKXSOCsYYAdWB7C2zf2+M+fivhSg5V30PYNUAqPG4unAf+tffYJcDloFcdyUu2K9gN78VKsPM
-	B7sH4JgjIlS/ekm0NooZV1J8dqIWPw+vT6sPyqnXSLchAFi7sw17F0elHQYuw/hLC/BKLkL9run
-	dozmGkD+YWI8/wDVB
-X-Received: by 2002:a05:6820:188d:b0:71a:f6be:4089 with SMTP id 006d021491bc7-71c37da0631mr565077eaf.38.1796849307630;
-        Wed, 09 Dec 2026 12:48:27 -0800 (PST)
-Received: from [10.192.50.184] (mobile-130-126-255-142.near.illinois.edu. [130.126.255.142])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1e1214esm2701308fac.15.2026.12.09.12.48.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 12:48:27 -0800 (PST)
-Message-ID: <810f5399-0a5b-4a65-99d5-e2ee3c140589@gmail.com>
-Date: Wed, 9 Dec 2026 14:48:24 -0600
+        d=1e100.net; s=20260707; t=1796849656; x=1797454456;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gzGb7VA0VGzpnR/WFJehngtTGSH4HFhv4bKpcd00EV0=;
+        b=W8B5Ogcd97r40xrBos7GuBtctRIbBUn9rhtG4xf5rZbRxI1bDBNxvxW8rUXUtDXBFh
+         HpRiQpF5PA5XLfH8iYqD8dFhOm8N7LooOnTBIsLOnnxxw9im/IT952AcGU5POvw5fgx+
+         m87Ra8fSaAs1mBVS3a74MeB4esVc5RQGVP24JMtmd/cPrtPxrlY6UKlf7jnFmjbv7ok+
+         YdyCoRbY/UWvUdc26uBh20nl/ze6CziW6YmVC8AvZEAfXfBXlFlsjv5sDVDes0H6x888
+         rpmBnEOV7EZUhr47dnriXM1j43I6a7MJ7o5Thz8iEFsSYT7kCc46O/5z8ZkgL2Eaq8wj
+         n3vQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoya+qioTYbm+/6cEzy3cksTrl3dOl6tKIT+YDHcCZyjHywOicH/nHyysDdowugcM9dNIextc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKXMM+DWqGeAkIvmhZfDbLjhjhjS2EKewyPk/R6/zkG5pzGNq1
+	Gu3Q0ugnhTpRrKnUDJfhBxtjFc3mr7cmuOyF1YLKKkMWZiR+LE+hdpRjbq1xxaeH6a0=
+X-Gm-Gg: AZFdTZcB017lTbGJIEPQaCI8V/rz3IsG9kgoSwdyqhu3bZ0wn5yGybMQCkFf7FedXro
+	f0CvGhz/3gs800kPv+SS1fgiTRnKoNri68Doz8xJ/pfJnUdgWztw0sw3E0yz44NhaqELNy4lQw3
+	N2ylsUHTCNkPhqwVQDbZp9j9wY4Xg68u4pT5SdEjl563zt5z+fz/Pt/W9mt4YiJ2yioqXDB1WX4
+	D+CPdVLUEkSdJUyRKuRiTVIT5ZUgqFBGbIUUAfknTiH+Fa7xaU91IFi5gUndsauuyX2UMmMIPBh
+	Nqr6zOsK3PpAK6Oy3TquwuuQjrXrWjnbtm2crx021L09RK5WtJ5MruQDsvVes0rnJhVOzDEQ/Dg
+	MN9Z3KuZcW+rHSmX4BpPv6aiwXZGLvvd9x2jVNLjaAKMK4D9ChNKctpI8seInRD755ouYTEZWiO
+	zhq1o5+c0dCqyr1AzW+nudDJrgmvDCHttp4TmqAX0wS/J8ms8SwhYRN/QteBC7tUX3wj7q9K4v9
+	jqtmvFh0MTxxLOgGO9Ly/Ob/AKxSQQQ8m8FYIvmCfrXGpq5CDSxnno3bVuhFQB2qIKDVlEoPQKL
+	iMS5loVhdF8z8XDypXmbfUhElb6w1gUW69XM2PsvBA==
+X-Received: by 2002:a05:6a00:10d0:b0:8e0:d02a:bba6 with SMTP id d2e1a72fcca58-8e4ff9d0166mr4083032b3a.41.1796849656165;
+        Wed, 09 Dec 2026 12:54:16 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:72::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2a7sm2445262b3a.55.2026.12.09.12.54.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:54:15 -0800 (PST)
+Date: Wed, 9 Dec 2026 12:54:14 -0800
+From: Joe Damato <joe@dama.to>
+To: Michael Chan <michael.chan@broadcom.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, bjorn@kernel.org
+Subject: Re: [PATCH net] bnxt_en: Re-arm the NQ after a netpoll poll
+Message-ID: <axm/9uFJUb7Iwjta@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>,
+	Michael Chan <michael.chan@broadcom.com>,
+	netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, bjorn@kernel.org
+References: <20261207223627.1713589-1-joe@dama.to>
+ <179677014147.3148.6877685575941883901@kernel.org>
+ <axmY34PbZOk3zLq2@devvm20253.cco0.facebook.com>
+ <CACKFLimRaUpfmEzbLNSBPV+mwXs9Kxrvj5A893R4qc40mwWxig@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,66 +109,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: usb: smsc95xx: check for a full RX header in
- each loop iteration
-To: Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Steve Glendinning <steve.glendinning@shawell.net>,
- UNGLinuxDriver@microchip.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org
-References: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
- <e1e7601ed2daed9b3bc943b3beba38e3@tipi-net.de>
-Content-Language: en-US
-From: Zijie Zhao <zzjas98@gmail.com>
-In-Reply-To: <e1e7601ed2daed9b3bc943b3beba38e3@tipi-net.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CACKFLimRaUpfmEzbLNSBPV+mwXs9Kxrvj5A893R4qc40mwWxig@mail.gmail.com>
 
-On 12/8/26 5:22 PM, Nicolai Buchwitz wrote:
+On Wed, Dec 09, 2026 at 12:17:10PM -0800, Michael Chan wrote:
+> On Wed, Dec 9, 2026 at 10:07 AM Joe Damato <joe@dama.to> wrote:
+> >
+> > On Tue, Dec 08, 2026 at 10:49:01PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> > > [Severity: Medium]
+> > > Does this arm the NQ on every netpoll poll, including idle polls where
+> > > raw_cons == cpr->cp_raw_cons? Before this patch, an idle budget 0 poll
+> > > wrote no NQ doorbell at all.
+> > >
+> > > This could matter in the driver-internal close path. __bnxt_close_nic()
+> > > stops TX first, then tears down the rings, and only disables NAPI after
+> > > that:
+> > >
+> > > __bnxt_close_nic()
+> > >     bnxt_tx_disable(bp);
+> > >     ...
+> > >     bnxt_shutdown_nic(bp, irq_re_init);
+> > >         bnxt_hwrm_ring_free()
+> > >             bnxt_disable_int_sync(bp);
+> > >             /* NQs are then freed in firmware */
+> > >     ...
+> > >     bnxt_disable_napi(bp);
+> > >
+> > > This close path runs from the reset task, from ethtool ring and channel
+> > > changes, and from the FW reset close. None of these take
+> > > npinfo->dev_lock, and netif_running() stays true throughout.
+> > >
+> > > With a netconsole bound to a P5+ device, the TX queues are stopped at
+> > > this point. __netpoll_send_skb() then calls netpoll_poll_dev() over and
+> > > over, which reaches bnxt_poll_p5(napi, 0) while NAPI is still enabled.
+> > >
+> > > Could a netpoll poll in that window re-arm an NQ that
+> > > bnxt_disable_int_sync() has just disarmed?
+> 
+> I think this is actually not an issue for TX/RX rings.  When we call
+> bnxt_disable_int_sync() in bnxt_hwrm_ring_free(), the TX/RX/RX AGG
+> rings have been freed already.  That means we have seen the last entry
+> (HWRM_DONE) in the corresponding completion rings.  These completion
+> rings will not generate any more NQEs, so netpoll should not see any
+> more NQEs at this point.
+> 
+> The one remaining source of NQEs is the async events from the FW.  I
+> need to check if async events are still possible at this point.  Async
+> events only go to the first NQ.
+> 
+> >
+> > I think this is real. I dunno. Maybe a v2 would look like:
+> >
+> >   if (raw_cons != cpr->cp_raw_cons) {
+> >           cpr->cp_raw_cons = raw_cons;
+> > -         BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
+> > +         if (budget)
+> > +                 BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
+> > +         else
+> > +                 BNXT_DB_NQ_ARM_P5(&cpr->cp_db, raw_cons);
+> 
+> I think this looks right mainly to fix Sashiko's first issue.  We
+> don't want to arm the NQ if IRQs aren't supposed to be enabled (e.g.
+> in busy polling mode).  I think this is the right fix, regardless of
+> whether we still get async events on NQ 0 during close.
 
-> On 7.12.2026 23:12, Zijie Zhao via B4 Relay wrote:
->> From: Zijie Zhao <zzjas98@gmail.com>
->>
->> A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
->> read the next status word past the received data. If the length
->> decoded from it is zero, no bytes are consumed and the loop spins
->> forever in usbnet's softirq receive path.
->>
->> Check the remaining length before each header read.
->>
->> Found by a static analysis tool.
->>
->> Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet 
->> adapter driver")
->> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
->> ---
->
->> [...]
->
-> Fix looks right. But IMHO real hardware can't produce such a short tail,
-> so this would need a malicious or emulated device?
+OK, thank you very much for your time and energy and for taking a look.
 
-Yes. Each frame comes with a 4-byte status header and is padded to a
-4-byte boundary, so a working LAN95xx should not leave 1-3 bytes after
-the last frame. Hitting this needs a malicious or emulated USB device
-(e.g. raw-gadget). If such a device does it, rx_fixup() can loop forever
-
-in the usbnet softirq receive path and hang that CPU.
-
-
->
-> Makes it probably material for net-next - but that's for the netdev 
-> maintainers to decide.
-
-Fine with me either way. If the maintainers prefer net-next, I can
-resend it there.
-
-Thanks for the review!
-
->
-> Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
->
-> Thanks,
-> Nicolai
+I'll submit a v2 shortly.
