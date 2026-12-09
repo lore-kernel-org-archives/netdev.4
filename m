@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818796;
-	b=DKCgL6hy3eE/PtBXzuk3XXAPAhD+/r3NdoxIy6tYi8A66WcdaCHNGV7rQmwGHG8E8Emr
-	 yFHjPXU/s6kRP2/HdzPVh1wEHV+RVzLZJQ0HD/N9Ya4sKmP4xtZ3SqmbfjWAGXW/QRvAF
-	 RsvZ0UjmHuFrkdC9aH3ugp9HWLnb08SIYOR9in8dQrAIgS0KotI08LgIK2KVAyyB0l4Ug
-	 ZEBAZfc3A/MBzEq2/gN9ZqKbvvX7KMaDLQ/d43TeebNdLmWnhmSXnMXs5InbsYA/OJOao
-	 SyEFp50xtEJSz+PQAN3GBO3FM8nJrpCbb+nn2/bNXeuqQCcgxt/kq7jVTwyLw3cY+sQ==
+	t=1796818797;
+	b=0i/yqFiMSQmh+FweqlYNTRNE4wVap8btSwZXcMvI6Fd6tK2oem5prVTAqnRQxRWmTNTS
+	 kUiuuY2VwyQNB7yPkzl6W/PoldR8sB41To0R4k9RjIdZibDIA92/lGXv1D4mDvEkgaWzq
+	 8/lcFhRKpQu50T+oSR+xL1XvCBvQrSj+ubf0ii1aEPnqm1uHbesw5+OscspRgJ59GsSxk
+	 3GtdD0CpJP1xscIbICIpaHOc6Y20j3th1D3W+LBvnnEikHZFcZcbp3fmdJuNyldKE9rlD
+	 YV5SYY0qFEqcrnvyjRCSv/MeW9MLq4IfVlQEStcwSu4uHeDZDlVK2GjnSXscsibDnHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818797;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Q+VYjfr59PxQOWVyGVSN19ptv6/7SSKOfIOrCpwukrk=;
-	b=HHojr599gOuEoJcZddy/TBIzde0P2E9RqbOpiyy2Gsy7PircezCqvBatzB/W6/N5YkqB
-	 KGqG5qT09DdVyDHxUKvqffpe4zaoU03LFrGNDLjgfOWyBFSzBx95E+WkOXv0wZrnw5ISi
-	 NzFjfbIDxbXe6LESXzPqWV/Na0vNLpGMZWk9VMHKmtzR0cKNcfcbxSrCK1vKw+4dKr6Kc
-	 qlgVpiTlen963729naunE6bmLi4wUPwBIVLjQ/oixbdU8wi6OyL4OpYpx0ichejbhYc03
-	 dChDPbI/yKomC5SWNOpDU0EhA3g/JJ5mgTFb5QVNp1L/HseSN9kZ/J9omce/4qrlc2A==
+	bh=XJsvac/ZyNZlWadthQBsHJ2f8zj2MIpfjP6RcBrQGDA=;
+	b=rr85NUPM/LNBJDpIsvThyXYFxMmwncjXFb3tuXaoAeW7Ls7boj7xTaU2W03IM2ELHVBA
+	 qfTBmBqiWP70SR5JIlmsUyCJviMuuJjBB07QsNSX2QEYsqh5mui/nkKqn5AN4czrSVxGU
+	 CPlZKkAUqN/utQ1HNLzoy7pG7mduch47ReUGpkxAhAz6x/mscjVGA6fd86QjvEwPae4nK
+	 ByyVnuv8eVSSqn2G+gKjnUUhtfos6RXpSWL2qR4jheECbMDubopMh6FkOdIQVSfe536LO
+	 UjFVjTV3DgJcUTz98VrY21/oYPCQBTZ9nDB+muo7TsMY+stodjbcjZ0BnVj6axNwG7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=kRQaiwZN;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=5nCW8Mdt;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E824560A3804
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E824560A3804
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E91060A381F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:19:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E91060A381F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=kRQaiwZN
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so7143725e9.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:19:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=5nCW8Mdt
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso7222725e9.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:19:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796818794; x=1797423594; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1796818795; x=1797423595; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q+VYjfr59PxQOWVyGVSN19ptv6/7SSKOfIOrCpwukrk=;
-        b=kRQaiwZNPRIsbVD15E09TNOt+39RpX1FH51nLUmoMcURI5uVahD5txp/6O5co+lYwV
-         GbDM9GGrBHvoITb/co6t5Ot/P0E0UVC68jdaH+cqapo72biPjz7GfzPqiqPGSxAqcTUS
-         GLut9kb+ckejzndm92MXWex5GvqJ9Fd/Ly45N+xC8UA5SIsFF/Q36pr2ylHEss/JdrJ4
-         xUQzuQtUmNn26lTcznkPIKCdngdC4FE1Yg2/OOSH8gCilr34q/40+vNz2YONCytDmjL4
-         OyhR9rNZW1jg7yNEjQ3Tpg9Ni74aAxR6onIfzng2GxOoSAaPItgRv29GGkOPZsyIBqqW
-         X4aA==
+        bh=XJsvac/ZyNZlWadthQBsHJ2f8zj2MIpfjP6RcBrQGDA=;
+        b=5nCW8MdtV8GZpKOR5XvzNcor83ZwhskAzqCHIG2xUJiOO+y4PgO1c2SYbR2iRmomX9
+         33IAShLioux8b6retGNmjwMunoXoSz96f6XLT+L17X+pTicpE1FfVmIQi73cgdM1e6TJ
+         /ZAdyoRHQAsE+ZyKCb1VqK9RcMiMZc0/XVQTrNq88PhOi5bjWnBxWC9cPdVMQlnWerOO
+         g59xZllNUQE9kCPlJi1aQpzd/VUjbarq/tGzApoyfIOpvTEBKhNFZfLGx3BCKsm8HPBe
+         mOTqsoj9CyhXd91wDyqKUMz5CpB14VjiVhpW83necbnOvfQn+dML2i/M6TnoGekEhu82
+         80FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818794; x=1797423594;
+        d=1e100.net; s=20260707; t=1796818795; x=1797423595;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q+VYjfr59PxQOWVyGVSN19ptv6/7SSKOfIOrCpwukrk=;
-        b=TMPQk4tgxG3+RFJTngDjdOp3UZv8DrkzWsNOXuF3ot5tTINrZHazzqDSLi36RP8uTe
-         p75OFSH8PB6MvJHhklH5NYJMbHi4lVkk9cKYAAdrJ8c20W4+XiDMLd1ye5LkDJ5kIvGd
-         92QCV/cxcZGYLsHTXjhahLHyhTw0eGbtBxSHxk43TQb089AZxi5YP+DusQyCTW2I7yK4
-         +cCHJzJrcbMw4u1+9Nzuldod3euwPj96czs9vcCpALgjRF2Lmf0fOzlxyaiYAVD+SkBs
-         zbXXL31okqXTZCGmce397qM7cH70bmEC4KoRakp0E6BD1/eyAMe19ya1IxZtbhrFx1UM
-         /n8A==
-X-Gm-Message-State: APuU4Z/yq2IGhm3FF9K7Sm2rN7BIqCneFiCFK4euZGyqzFjSHHFeTZb/
-	DRQVhbw+03Nw4VcCITqJRPxN37NC87uv+54IbSnat7+yIoeG4D1+AUuHkweQbv8Aiw4=
-X-Gm-Gg: AZFdTZfAbvwjUmeg7t7VU3JYr87gb/GBI/HFA5+Mo6z4u0f+Fd1w6dXjwCtgxvaSn2l
-	WUiExjh8xPvECmbRalzOdViEcWJisR/JKPHph0b+N5O5CQlGiVut2bAlqYqex3D3DaRex+MJvh9
-	+NqJ+DVM4An1ux/v+9gyM4g3CbPbq0e+a96chPIHXA5qq1gmewM501gUF3jn7LWySp15RpQn3yD
-	VJixxrW+JRVDanantiOw36Va0OqhXvLzehxhU/at1m1354ClF4KMbTeQ012qHsA5LSS/HXjKc8q
-	kgwFYc7rezvaGBwSpoPL1Uo23wppNQEhWeMQP3CXVJmt9mEW524Xo3cF0vbZfcXk3NnNSrtcqfK
-	iEgylY36zG+xudiuEaA3xUms27Xij4qYLZMsTjZqyE5bvcK3MI9UVYyExbPR5VXPIvXPnnK7dV+
-	ixqj+qp/wFYp/nIS0ScS9wYRpBWKIlyYDZ/3yq3Cuhm6hximAM311QixH4yARofJO3nI0sVQIRe
-	Ymrh43k2GTA5pUAqqvJXBVgmbYnSTCplMy7ZJeQl6peJaaXZMT4LTGlQgGOKrm08MBrDi6hy/Ei
-	eeVW2y3Wt0kXvjcX0gTokCAdhKA2bWqRN6E9Liz6qvy/DC5JSb4CLnuf2DgYJxYOlFzKFSaDq+f
-	hm7QI0XTbXyoJifzS/pNysOVfa4mVa9S8cyZXgBBGEaXdsWUUBXrSHky8pl35DLj0WQWvgaHukl
-	K4G5wKJpDYEFU4XA==
-X-Received: by 2002:a05:600c:4e12:b0:49f:e701:51c8 with SMTP id 5b1f17b1804b1-4bc0ed4098cmr49425055e9.9.1796818794318;
-        Wed, 09 Dec 2026 04:19:54 -0800 (PST)
+        bh=XJsvac/ZyNZlWadthQBsHJ2f8zj2MIpfjP6RcBrQGDA=;
+        b=LSgCVK0D1p4CSrwke0I7CQ9hE1cEBDg3azKdFpMvBiXKTGk0Q9IxIDU0BUKI1sAYo9
+         NWoPNqi0OX2S49GQOjyiEx2fpuUWMAHo0MoSWDT6ooSE+CLxioclyy9NTBCD2046V+xs
+         v19jQPtT4+x1hHi2vcRjFyzICSscUFXBrW4NDt24UG3a+ELJXD4CiO6ARQr2OPtgvUQx
+         R9lCVGPWEXrcJ8XtnwIjD380MEbXCan7DEoypQNJkmLSs+JF4mcM8DhfRxAvMn4pHUjn
+         6QI6tG7lGic1w/Xp9CRT5oDJXrT30743Ti5t8/sJDmrCOW4CWeoFHol2UsjqvjerkGbE
+         3Vjw==
+X-Gm-Message-State: APuU4Z+iTQ/GW3ni5pDScPrW0eZ0rQWzonCpK1xQKHdyMhEB3bHlQSgQ
+	dQeGWYpAL8ci3OX7AQRoljT+FurNJduiS86KXyu9wMOiBtH1coWFv8JwdPhMrPNMhiM=
+X-Gm-Gg: AZFdTZcMzY/M2zTG06EuPa5k48a1erHAOAnti9nLqL48re2KhSnc9/8j7fF+qPsm7kD
+	I5CuJE4P5uPoEFZGdxUMaTiYDE1PBwws0ozjQddvr3q5ECUKvQ5+6BlSpeRn1pCcsddS/hlBAOq
+	0GGDPahEzMFQlqBMQD4X52qtSKGMbwKvPAEgYc2QcIfazw88PEctTdY3r/D4t5xO5gwn5y6N110
+	Zou44uUGU5VNizGhzlAOJOc/jugFU7asCL4VuM1JGUfTpFeQixhd1xsMQU3/3SA0E6Y+X6jpru9
+	9EGyOKsIBUMqF8gSZA90p8SGg7JEQpnbFD4N1+aKOPErjSbgo3iSX2mgrqQLWWLd07B7qweVoNt
+	O5IACEsv4zftr+qYjvDOKyzaKJu8d8+BbWExg6wWBAWgBzM8+/Fno7yhnN76CtpNbbANCGNswgt
+	0/ntf3xjrpIoiyWc761fld2XDwkF4/cq3IkP38o63DGHOdD6xHtRA+4vdV785vBiXZU5DYnPpev
+	328QtqcMS26vlh8Tl1g2HMD6Yt5AYB16drdZhh7mx63stjsyJVD+xU8hdTc9PxIAO8G25H8B7Bi
+	fSiQmQxGh4To2bmJ/07Ob/xGqmSp7VFC62ajc2cy8jMtlzsTWDaAJnBq6YD0zJLhBpSvu7jC/G1
+	udUZoZRgwITzYqdu8ZQPA0EdTuS2xU8HRlVywTDGQqd5yB+eBLpvR7sVJFTyuXOYpeaXd+nStGT
+	c3EXJpr9Q+4aN/2g==
+X-Received: by 2002:a05:600c:a118:b0:4bb:d8f0:20a4 with SMTP id 5b1f17b1804b1-4bc0ed42ff7mr39036295e9.26.1796818795374;
+        Wed, 09 Dec 2026 04:19:55 -0800 (PST)
 Received: from aspen.lan (aztw-33-b2-v4wan-169864-cust3247.vm26.cable.virginm.net. [92.239.204.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm436587f8f.15.2026.12.09.04.19.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm436587f8f.15.2026.12.09.04.19.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:19:53 -0800 (PST)
+        Wed, 09 Dec 2026 04:19:54 -0800 (PST)
 From: Daniel Thompson <daniel@riscstar.com>
-Date: Wed, 09 Dec 2026 12:18:12 +0000
-Subject: [PATCH net-next 7/8] net: stmmac: add support for PFC in dcbnl ops
+Date: Wed, 09 Dec 2026 12:18:13 +0000
+Subject: [PATCH net-next 8/8] net: stmmac: add PFC per-priority counter
+ reporting
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-stmmac-xgmac3-dcbnl-v1-7-f3b1ba984b65@riscstar.com>
+Message-Id: <20261209-stmmac-xgmac3-dcbnl-v1-8-f3b1ba984b65@riscstar.com>
 References: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
 In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
@@ -110,330 +111,177 @@ Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Daniel Thompson <daniel@riscstar.com>, Alex Elder <elder@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11875; i=daniel@riscstar.com;
- h=from:subject:message-id; bh=8fiWekFSqvo9fEMfMS6SHOAW39EvuRoBkGuFU+GSlxQ=;
- b=owEBbQKS/ZANAwAKAXzjJV0594ihAcsmYgBrGUdLBPi+bn4zgTV8YQf3Gm4WNZf0r0aKJhcpG
- /QHgU+O48WJAjMEAAEKAB0WIQQvNUFTUPeVarpwrPB84yVdOfeIoQUCaxlHSwAKCRB84yVdOfeI
- obdED/wK3DCHLiXvnQivG0fzpCrRdg3+YIK373dzVyL8T6jClQZAS4QBPPZHsk+cxx7ujXAiaFy
- yFwLJYySVdCPDp84GWnj3I90h60W1csSR06jLhTp+LAiUsHdYX73sHFFidP72y++VZW/jAtYwxU
- yahGVJoqMnHrTvxVcASvJiGMXUoF20FvtkVUwDCvIXjedCeY/PVTgvpY+ZH8a+xTQ3Bs3g1Zxyd
- CwUXKePKzewxsYL3yZCVP8wLR5AolPfIcQAoyvSo+592GtboHHB7RRC/kunPldnlv+luRl6KL7r
- QaT1ADvrBQmYul6Qq5QxgqZKkiHAYgJI7Dbt1XmOpj4WdMHaLMht4cS9USjS5BjlXIMX7JJG4NA
- 8LjoRxk83LJF8JerrpFObEcP34XRXbvsaTSq689IxDDxS6vg0Mb1uhs7ATF2abqfcfzc2d2WEOs
- DqNm1D60XvaXjkpkE6/E5b5MLMNsQhoyzkUtybwPevzocTJsYZvj1C+aTEmP+lFUveDYIVxmwMs
- roTnWaTPsrhm+yAk7E1fXI6w0zrJYY8s4UXEvny7LmRf3BL/3OHbJBxFzZw3miGF0a7xbr4hm6C
- XUee/xk4u7aAc9aVdzfszEc7qikf9/yt05iXbQ9+KB1ipssgJ3e+SO0PxNKbga21zk/fRfb+P1p
- AJqJHV1avg18hfg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6168; i=daniel@riscstar.com;
+ h=from:subject:message-id; bh=RVPHbJ3VrHqeC4Yej3ImanHskfNPrPKG5qWFnSnpru8=;
+ b=owEBbQKS/ZANAwAKAXzjJV0594ihAcsmYgBrGUdVvFDc3rguTliJGk/rBqCaH+neA3ptRdUpy
+ IBcicmKPROJAjMEAAEKAB0WIQQvNUFTUPeVarpwrPB84yVdOfeIoQUCaxlHVQAKCRB84yVdOfeI
+ oaA5D/0YIoxDmE5KuOjVDVQEVMIFKqFXziSW/S0wlvt+SonW853X1hYSnijmLU9zHNz6aEzhDeI
+ /z0bsvZk+bWCwxpG+RzVuiazIdrfXJ5WumibGYlDIMqG0INzoMYPUkSFYEpQwRCUJhqSAL1l8CC
+ utaNj+HcYPyG066dfzobyBr5FSDhlm9jYhuDOnKnfk+AIQGjn8A0VOQV5WZAfPF4YgN5e/BqgVy
+ 7FIYJltLDiBN1AYxuXwy7M7Br4jcvFdVTIZNGzXLfO5bQWJEkBrpXftEqUkSZEyNwsp4Do061Oa
+ HnykmADHh7r2SjCfnrDpjhyAFT41eE18fV5yRYvM9wKUBs/ilimOGY9yssFZByLSs0p3du0zsJM
+ vhzKI0QWNqW40+40nx8xNFb8CQ3UGtIKKr4IuB0UsR6n9eSIQYFJHT7UgfZbvN6hSRt88SA3iRy
+ CtH+4IT0IuBHR7FPBEY4VUpdb7JmP41o4vmQKrldyvEPzsPKB7kNdl8ntM/d9et/vSJN2jt8bMV
+ enK/Ymyujf+eoF1hWH/BcFdMNm5Qq5qu+qEBVICvpiQp7lniWc4cLs/65XyVldkPUmbvc9aGqGK
+ yewuDlnIAjf/o0TCCWUfRfB+At2trBltST0DXDxMsiRhRTvchGFd3cjGNEZX3okh6UeE7dDwopd
+ zr+YXNA3PTblSIA==
 X-Developer-Key: i=daniel@riscstar.com; a=openpgp;
  fpr=E38BE19861669213F6E2661AA8A4E3BC5B7B28BE
 
-Add support for PFC in the dcbnl ops table.
+Currently we have PFC support but cannot easily test it because there is
+not per-priority pause packet counting. Let's add support for that.
 
-There are a couple of foundational changes needed:
-
- * Firstly we remove the assumption in dwxgmac2_flow_ctrl() that the
-   hardware has just been reset by explicitly setting all pause related
-   registers to known values. This is not intended to change existing
-   pause behaviour but makes this code useful when disarming PFC.
- * Add a new hwif function, stmmac_pfc_ctrl(), to configure the hardware
-   for PFC
- * Add a new state cache, priv->pause, and a new function,
-   stmmac_mac_config_flow_ctrl() to impose that state on the hardware.
-
-With these foundations in place we can migrate existing PAUSE code to use
-the new helper functions and we can add an ieee_setpfc callback to
-stmmac_dcbnl_ops to enable/disable PFC.
+hwif does all the heavy lifting to add PFC per-priority counter reporting.
+The counter registers are banked making accessing them more complex than
+some of the other XGMAC counters. Nevertheless there's little in this patch
+that you couldn't figure out directly from the hardware manual!
 
 Signed-off-by: Daniel Thompson <daniel@riscstar.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  1 +
- .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 41 +++++++++++++++--
- drivers/net/ethernet/stmicro/stmmac/hwif.h         |  5 +++
- drivers/net/ethernet/stmicro/stmmac/stmmac.h       | 10 ++++-
- drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c   | 29 ++++++++++++
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 52 +++++++++++++---------
- 6 files changed, 112 insertions(+), 26 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/hwif.h       |  4 ++++
+ drivers/net/ethernet/stmicro/stmmac/mmc.h        | 11 ++++++++++
+ drivers/net/ethernet/stmicro/stmmac/mmc_core.c   | 27 ++++++++++++++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c |  9 ++++++++
+ 4 files changed, 51 insertions(+)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-index 1fd501728b1840401e924a115ea9ea1197f2f637..05380c44417209875172c3db41e56ecb5b5fb649 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-@@ -93,6 +93,7 @@
- #define XGMAC_TFE			BIT(1)
- #define XGMAC_RX_FLOW_CTRL		0x00000090
- #define XGMAC_RFE			BIT(0)
-+#define XGMAC_PFCE			BIT(8)
- #define XGMAC_PMT			0x000000c0
- #define XGMAC_GLBLUCAST			BIT(9)
- #define XGMAC_RWKPKTEN			BIT(2)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-index 01fec3ce5bde79da4c5a679df1bad49924d4060f..f317a3baf58fefa3f33cf426ed9ae105a7afac73 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-@@ -388,15 +388,46 @@ static void dwxgmac2_flow_ctrl(struct mac_device_info *hw, unsigned int duplex,
- 
- 	if (fc & FLOW_RX)
- 		writel(XGMAC_RFE, ioaddr + XGMAC_RX_FLOW_CTRL);
--	if (fc & FLOW_TX) {
--		for (i = 0; i < tx_cnt; i++) {
--			u32 value = XGMAC_TFE;
-+	else
-+		writel(0, ioaddr + XGMAC_RX_FLOW_CTRL);
-+
-+	for (i = 0; i < tx_cnt; i++) {
-+		u32 value = 0;
-+
-+		if (fc & FLOW_TX) {
-+			value = XGMAC_TFE;
- 
- 			if (duplex)
- 				value |= FIELD_PREP(XGMAC_PT, pause_time);
-+		}
-+
-+		writel(value, ioaddr + XGMAC_Qx_TX_FLOW_CTRL(i));
-+	}
-+}
- 
--			writel(value, ioaddr + XGMAC_Qx_TX_FLOW_CTRL(i));
-+static void dwxgmac2_pfc_ctrl(struct mac_device_info *hw, u32 armed,
-+			      u32 pause_time, unsigned int duplex)
-+{
-+	void __iomem *ioaddr = hw->pcsr;
-+	u32 value;
-+	u8 i;
-+
-+	/* Enter the PFC mode: the RFE bit flow_ctrl programmed is
-+	 * preserved
-+	 */
-+	writel(XGMAC_RFE | XGMAC_PFCE, ioaddr + XGMAC_RX_FLOW_CTRL);
-+
-+	for (i = 0; i < IEEE_8021Q_MAX_PRIORITIES; i++) {
-+		value = 0;
-+
-+		if (armed & BIT(i)) {
-+			value = XGMAC_TFE;
-+
-+			if (duplex)
-+				value |= FIELD_PREP(XGMAC_PT, pause_time);
- 		}
-+
-+		writel(value, ioaddr + XGMAC_Qx_TX_FLOW_CTRL(i));
- 	}
- }
- 
-@@ -1464,6 +1495,7 @@ const struct stmmac_ops dwxgmac210_ops = {
- 	.prog_mtl_rx_algorithms = dwxgmac2_prog_mtl_rx_algorithms,
- 	.prog_mtl_tx_algorithms = dwxgmac2_prog_mtl_tx_algorithms,
- 	.prog_mtl_tx_ets_mask = dwxgmac2_prog_mtl_tx_ets_mask,
-+	.pfc_ctrl = dwxgmac2_pfc_ctrl,
- 	.set_mtl_tx_queue_weight = dwxgmac2_set_mtl_tx_queue_weight,
- 	.map_mtl_to_dma = dwxgmac2_map_mtl_to_dma,
- 	.config_cbs = dwxgmac2_config_cbs,
-@@ -1519,6 +1551,7 @@ const struct stmmac_ops dwxlgmac2_ops = {
- 	.prog_mtl_rx_algorithms = dwxgmac2_prog_mtl_rx_algorithms,
- 	.prog_mtl_tx_algorithms = dwxgmac2_prog_mtl_tx_algorithms,
- 	.prog_mtl_tx_ets_mask = dwxgmac2_prog_mtl_tx_ets_mask,
-+	.pfc_ctrl = dwxgmac2_pfc_ctrl,
- 	.set_mtl_tx_queue_weight = dwxgmac2_set_mtl_tx_queue_weight,
- 	.map_mtl_to_dma = dwxgmac2_map_mtl_to_dma,
- 	.config_cbs = dwxgmac2_config_cbs,
 diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-index 4d7d921914d2474083bf672c56f536a68d6ede65..88075430db8830ba9c1ac4c6430df2a954564e78 100644
+index 88075430db8830ba9c1ac4c6430df2a954564e78..8dd627e680876a04e955f053ec94c63eb6a88979 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
 +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-@@ -340,6 +340,9 @@ struct stmmac_ops {
- 	void (*prog_mtl_rx_algorithms)(struct mac_device_info *hw, u32 rx_alg);
- 	/* Program TX Algorithms */
- 	void (*prog_mtl_tx_algorithms)(struct mac_device_info *hw, u32 tx_alg);
-+	/* Program priority-based flow control */
-+	void (*pfc_ctrl)(struct mac_device_info *hw, u32 armed,
-+			 u32 pause_time, unsigned int duplex);
- 	/* Program the MTL TX ETS status (a set bit in the mask selects ETS) */
- 	void (*prog_mtl_tx_ets_mask)(struct mac_device_info *hw, u32 mask);
- 	/* Set MTL TX queues weight */
-@@ -445,6 +448,8 @@ struct stmmac_ops {
- 	stmmac_do_void_callback(__priv, mac, prog_mtl_rx_algorithms, __args)
- #define stmmac_prog_mtl_tx_algorithms(__priv, __args...) \
- 	stmmac_do_void_callback(__priv, mac, prog_mtl_tx_algorithms, __args)
-+#define stmmac_pfc_ctrl(__priv, __args...) \
-+	stmmac_do_void_callback(__priv, mac, pfc_ctrl, __args)
- #define stmmac_prog_mtl_tx_ets_mask(__priv, __args...) \
- 	stmmac_do_void_callback(__priv, mac, prog_mtl_tx_ets_mask, __args)
- #define stmmac_set_mtl_tx_queue_weight(__priv, __args...) \
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index ea51bd1f97af7121859a8ae131a29a7351885e42..b8f4c1e8a9c7d9fa6d8d541a25d50a1d8684f928 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -291,7 +291,14 @@ struct stmmac_priv {
- 	/* Generic channel for NAPI */
- 	struct stmmac_channel channel[STMMAC_CH_MAX];
- 
--	unsigned int pause_time;
-+	struct {
-+		bool tx_pause;
-+		bool rx_pause;
-+		bool duplex;
-+		u32 pfc_en;
-+		unsigned int pause_time;
-+	} pause;
-+
- 	struct mii_bus *mii;
- 
- 	struct stmmac_pcs *integrated_pcs;
-@@ -451,6 +458,7 @@ static inline bool stmmac_xdp_is_enabled(struct stmmac_priv *priv)
- void stmmac_configure_cbs(struct stmmac_priv *priv);
- void stmmac_mac_config_rx_queues_prio(struct stmmac_priv *priv, u32 prio);
- void stmmac_mac_reinit_tx_queues_prio(struct stmmac_priv *priv);
-+void stmmac_mac_config_flow_ctrl(struct stmmac_priv *priv);
- #ifdef CONFIG_DCB
- void stmmac_dcb_register(struct stmmac_priv *priv);
- void stmmac_dcb_update_netdev(struct stmmac_priv *priv);
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
-index e34d53b3cbbd853c0ae7ad466df01e85615e6f71..b9d3d54311ca2769681a81879bb8edba8a504769 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
-@@ -203,6 +203,7 @@ static int stmmac_ieee_setets(struct net_device *ndev, struct ieee_ets *ets)
- 	stmmac_mac_reinit_tx_queues_prio(priv);
- 	stmmac_mac_config_rx_queues_prio(priv, -1);
- 	stmmac_fpe_map_preemption_class(priv, ndev, NULL, 0);
-+	stmmac_mac_config_flow_ctrl(priv);
- 
- 	return 0;
- 
-@@ -244,9 +245,37 @@ static int stmmac_ieee_getets(struct net_device *ndev, struct ieee_ets *ets)
- 	return 0;
- }
- 
-+static int stmmac_ieee_setpfc(struct net_device *ndev, struct ieee_pfc *pfc)
-+{
-+	struct stmmac_priv *priv = netdev_priv(ndev);
-+
-+	/* The PFC mode bit and the per-priority arming are XGMAC hardware */
-+	if (!priv->hw->mac->pfc_ctrl)
-+		return -EOPNOTSUPP;
-+
-+	priv->pause.pfc_en = pfc->pfc_en;
-+	stmmac_mac_config_flow_ctrl(priv);
-+
-+	return 0;
-+}
-+
-+static int stmmac_ieee_getpfc(struct net_device *ndev, struct ieee_pfc *pfc)
-+{
-+	struct stmmac_priv *priv = netdev_priv(ndev);
-+
-+	/* The capacity is the constant TC capacity, not state */
-+	pfc->pfc_cap = min_t(u8, priv->plat->tx_queues_to_use,
-+			     priv->plat->rx_queues_to_use);
-+	pfc->pfc_en = priv->pause.pfc_en;
-+
-+	return 0;
-+}
-+
- static const struct dcbnl_rtnl_ops stmmac_dcbnl_ops = {
- 	.ieee_setets = stmmac_ieee_setets,
- 	.ieee_getets = stmmac_ieee_getets,
-+	.ieee_setpfc = stmmac_ieee_setpfc,
-+	.ieee_getpfc = stmmac_ieee_getpfc,
+@@ -625,6 +625,8 @@ struct stmmac_mmc_ops {
+ 	void (*ctrl)(void __iomem *ioaddr, unsigned int mode);
+ 	void (*intr_all_mask)(void __iomem *ioaddr);
+ 	void (*read)(void __iomem *ioaddr, struct stmmac_counters *mmc);
++	void (*read_pfc_counters)(void __iomem *ioaddr,
++				  struct stmmac_counters *mmc);
  };
  
- void stmmac_dcb_register(struct stmmac_priv *priv)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 19bd70c8345432dedbefc80df66ef481e239b8d3..27346865ddf280235179a2191cf73f904b6043c2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1014,19 +1014,31 @@ static int stmmac_legacy_serdes_power_up(struct stmmac_priv *priv)
+ #define stmmac_mmc_ctrl(__priv, __args...) \
+@@ -633,6 +635,8 @@ struct stmmac_mmc_ops {
+ 	stmmac_do_void_callback(__priv, mmc, intr_all_mask, __args)
+ #define stmmac_mmc_read(__priv, __args...) \
+ 	stmmac_do_void_callback(__priv, mmc, read, __args)
++#define stmmac_mmc_read_pfc_counters(__priv, __args...) \
++	stmmac_do_void_callback(__priv, mmc, read_pfc_counters, __args)
+ 
+ struct stmmac_est_ops {
+ 	int (*configure)(struct stmmac_priv *priv, struct stmmac_est *cfg,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/mmc.h b/drivers/net/ethernet/stmicro/stmmac/mmc.h
+index 1cba39fb2c44ccce9a1ebd7d893fed112bb5e76f..05840e254aecec3f041cc31aac8855193d95794e 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/mmc.h
++++ b/drivers/net/ethernet/stmicro/stmmac/mmc.h
+@@ -11,6 +11,8 @@
+ #ifndef __MMC_H__
+ #define __MMC_H__
+ 
++#include <linux/dcbnl.h>
++
+ /* MMC control register */
+ /* When set, all counter are reset */
+ #define MMC_CNTRL_COUNTER_RESET		0x1
+@@ -22,6 +24,12 @@
+ #define MMC_CNTRL_PRESET		0x10
+ #define MMC_CNTRL_FULL_HALF_PRESET	0x20
+ 
++/* PRMMCSEL[18:16]: pages the per-priority counter window onto one of
++ * the eight banks
++ */
++#define MMC_CNTRL_PRMMCSEL_SHIFT	16
++#define MMC_CNTRL_PRMMCSEL		(0x7 << MMC_CNTRL_PRMMCSEL_SHIFT)
++
+ #define MMC_GMAC4_OFFSET		0x700
+ #define MMC_GMAC3_X_OFFSET		0x100
+ #define MMC_XGMAC_OFFSET		0x800
+@@ -137,6 +145,9 @@ struct stmmac_counters {
+ 	unsigned int mmc_rx_packet_smd_err_cntr;
+ 	unsigned int mmc_rx_packet_assembly_ok_cntr;
+ 	unsigned int mmc_rx_fpe_fragment_cntr;
++
++	unsigned int mmc_tx_pfc_prio[IEEE_8021QAZ_MAX_TCS];
++	unsigned int mmc_rx_pfc_prio[IEEE_8021QAZ_MAX_TCS];
+ };
+ 
+ extern const struct stmmac_mmc_ops dwmac_mmc_ops;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/mmc_core.c b/drivers/net/ethernet/stmicro/stmmac/mmc_core.c
+index d81581dfa1a7e594bf97167ee00f36032eaa412b..ab723ad469f50e4cac2d9a9e1e298711a8d2eae1 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/mmc_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/mmc_core.c
+@@ -156,6 +156,8 @@
+ #define MMC_XGMAC_TX_LPI_USEC		0xa4
+ #define MMC_XGMAC_TX_LPI_TRAN		0xa8
+ 
++#define MMC_XGMAC_TX_PER_PRIO_PFC	0xd8
++
+ #define MMC_XGMAC_RX_PKT_GB		0x100
+ #define MMC_XGMAC_RX_OCTET_GB		0x108
+ #define MMC_XGMAC_RX_OCTET_G		0x110
+@@ -185,6 +187,8 @@
+ #define MMC_XGMAC_RX_DISCARD_OCT_GB	0x1b4
+ #define MMC_XGMAC_RX_ALIGN_ERR_PKT	0x1bc
+ 
++#define MMC_XGMAC_RX_PER_PRIO_PFC	0x1dc
++
+ #define MMC_XGMAC_SGF_PASS_PKT		0x1f0
+ #define MMC_XGMAC_SGF_FAIL_PKT		0x1f4
+ #define MMC_XGMAC_TX_FPE_INTR_MASK	0x204
+@@ -597,8 +601,31 @@ static void dwxgmac_mmc_read(void __iomem *mmcaddr, struct stmmac_counters *mmc)
+ 			     &mmc->mmc_rx_icmp_err_octets);
  }
  
- /**
-- *  stmmac_mac_flow_ctrl - Configure flow control in all queues
-+ *  stmmac_mac_config_flow_ctrl - Configure flow control in all queues
-  *  @priv: driver private structure
-- *  @duplex: duplex passed to the next function
-- *  @flow_ctrl: desired flow control modes
-  *  Description: It is used for configuring the flow control in all queues
-  */
--static void stmmac_mac_flow_ctrl(struct stmmac_priv *priv, u32 duplex,
--				 unsigned int flow_ctrl)
-+void stmmac_mac_config_flow_ctrl(struct stmmac_priv *priv)
- {
--	u8 tx_cnt = priv->plat->tx_queues_to_use;
-+	unsigned int flow_ctrl;
++static void dwxgmac_mmc_read_pfc_counters(void __iomem *mmcaddr,
++					  struct stmmac_counters *mmc)
++{
++	u32 value = readl(mmcaddr + MMC_CNTRL);
++	int prio;
 +
-+	if (priv->pause.pfc_en) {
-+		stmmac_pfc_ctrl(priv, priv->hw, priv->pause.pfc_en,
-+				priv->pause.pause_time, priv->pause.duplex);
-+		return;
++	for (prio = 0; prio < IEEE_8021QAZ_MAX_TCS; prio++) {
++		/* The counter registers are banked based on PRMMCSEL. We
++		 * rely on holding the RTNL mutex to avoid interference
++		 * when reading the stats.
++		 */
++		value &= ~MMC_CNTRL_PRMMCSEL;
++		value |= prio << MMC_CNTRL_PRMMCSEL_SHIFT;
++		writel(value, mmcaddr + MMC_CNTRL);
++
++		mmc->mmc_tx_pfc_prio[prio] +=
++			readl(mmcaddr + MMC_XGMAC_TX_PER_PRIO_PFC);
++		mmc->mmc_rx_pfc_prio[prio] +=
++			readl(mmcaddr + MMC_XGMAC_RX_PER_PRIO_PFC);
++	}
++}
++
+ const struct stmmac_mmc_ops dwxgmac_mmc_ops = {
+ 	.ctrl = dwxgmac_mmc_ctrl,
+ 	.intr_all_mask = dwxgmac_mmc_intr_all_mask,
+ 	.read = dwxgmac_mmc_read,
++	.read_pfc_counters = dwxgmac_mmc_read_pfc_counters,
+ };
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
+index b9d3d54311ca2769681a81879bb8edba8a504769..46188aaccfd3660e643640ef7e3c116a6f8befa3 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
+@@ -262,12 +262,21 @@ static int stmmac_ieee_setpfc(struct net_device *ndev, struct ieee_pfc *pfc)
+ static int stmmac_ieee_getpfc(struct net_device *ndev, struct ieee_pfc *pfc)
+ {
+ 	struct stmmac_priv *priv = netdev_priv(ndev);
++	int i;
+ 
+ 	/* The capacity is the constant TC capacity, not state */
+ 	pfc->pfc_cap = min_t(u8, priv->plat->tx_queues_to_use,
+ 			     priv->plat->rx_queues_to_use);
+ 	pfc->pfc_en = priv->pause.pfc_en;
+ 
++	if (priv->dma_cap.rmon && priv->hw->mmc->read_pfc_counters)
++		stmmac_mmc_read_pfc_counters(priv, priv->mmcaddr, &priv->mmc);
++
++	for (i = 0; i < IEEE_8021QAZ_MAX_TCS; i++) {
++		pfc->requests[i] = priv->mmc.mmc_tx_pfc_prio[i];
++		pfc->indications[i] = priv->mmc.mmc_rx_pfc_prio[i];
 +	}
 +
-+	if (priv->pause.rx_pause && priv->pause.tx_pause)
-+		flow_ctrl = FLOW_AUTO;
-+	else if (priv->pause.rx_pause)
-+		flow_ctrl = FLOW_RX;
-+	else if (priv->pause.tx_pause)
-+		flow_ctrl = FLOW_TX;
-+	else
-+		flow_ctrl = FLOW_OFF;
- 
--	stmmac_flow_ctrl(priv, priv->hw, duplex, flow_ctrl, priv->pause_time,
--			 tx_cnt);
-+	stmmac_flow_ctrl(priv, priv->hw, priv->pause.duplex, flow_ctrl,
-+			 priv->pause.pause_time, priv->plat->tx_queues_to_use);
+ 	return 0;
  }
  
- static unsigned long stmmac_mac_get_caps(struct phylink_config *config,
-@@ -1106,7 +1118,6 @@ static void stmmac_mac_link_up(struct phylink_config *config,
- 			       bool tx_pause, bool rx_pause)
- {
- 	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
--	unsigned int flow_ctrl;
- 	u32 old_ctrl, ctrl;
- 	int ret;
- 
-@@ -1166,17 +1177,10 @@ static void stmmac_mac_link_up(struct phylink_config *config,
- 	else
- 		ctrl |= priv->hw->link.duplex;
- 
--	/* Flow Control operation */
--	if (rx_pause && tx_pause)
--		flow_ctrl = FLOW_AUTO;
--	else if (rx_pause && !tx_pause)
--		flow_ctrl = FLOW_RX;
--	else if (!rx_pause && tx_pause)
--		flow_ctrl = FLOW_TX;
--	else
--		flow_ctrl = FLOW_OFF;
--
--	stmmac_mac_flow_ctrl(priv, duplex, flow_ctrl);
-+	priv->pause.tx_pause = tx_pause;
-+	priv->pause.rx_pause = rx_pause;
-+	priv->pause.duplex = duplex;
-+	stmmac_mac_config_flow_ctrl(priv);
- 
- 	if (ctrl != old_ctrl)
- 		writel(ctrl, priv->ioaddr + MAC_CTRL_REG);
-@@ -7994,6 +7998,12 @@ int stmmac_reinit_queues(struct net_device *dev, u8 rx_cnt, u8 tx_cnt)
- 	if (priv->est && priv->est->enable)
- 		return -EBUSY;
- 
-+	/* The pause engine is armed: the re-initialization would strand
-+	 * the armed priorities.
-+	 */
-+	if (priv->pause.pfc_en)
-+		return -EBUSY;
-+
- 	if (netif_running(dev))
- 		stmmac_release(dev);
- 
-@@ -8238,7 +8248,7 @@ static int __stmmac_dvr_probe(struct device *device,
- 		return -ENOMEM;
- 
- 	stmmac_set_ethtool_ops(ndev);
--	priv->pause_time = pause;
-+	priv->pause.pause_time = pause;
- 	priv->plat = plat_dat;
- 	priv->ioaddr = res->addr;
- 	priv->dev->base_addr = (unsigned long)res->addr;
 
 -- 
 2.47.3
