@@ -1,80 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834581;
-	b=yR4deYzI6WF/5Og9fzXrMN+knpvhE10kYu+CoiPO32hq3soVc1cU+/kDjtAOhZgB5Fbo
-	 GqkifX3ZJMqLF5dchyAxIdyqoqbXCrzHGu559OIX0z3r2iVHi+ECh36xJNyP6xyePWm9m
-	 zE9QOJwGkaQYK64rdnOpjxDFyxDzFYcnhh+1N8jY3+NrBd9nKaayhSGMA72ELh8jTNcJv
-	 UnlvOZh6exOwYQRYBYjHNfb2mSo87n5H8taZ2LKfIE+TLUbVb6OP4qcxgEK6YJirA3IQo
-	 zFZMBk/5HBTNFCF7ZW2HBVug/CJtnbAkt9xbpGyt5XDEX0enu1sigRbos/wj2dd0Heg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834581;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
-	b=BNln6JoH997jXClLk4M6fblGKRMkMsyjbuwAYb6SVUM2RoKtxWq8yDpCo5r+LD/qlZAW
-	 K6UfijJNv4oZUP4KHmpM639rDRkKnac+dXgaQdmCyse6Ov0SnnkhFLW8b0NU80g3KIraD
-	 hr4txzY/dZiYAXJuDNdGNw3vULJ0wPxgWgsqoaka2CqcwsvmAv9ICPxGH18g2nqKyQAXs
-	 GC8KiWiOWce0djCHvYYD+oMInXd5PtOCKfECxh5t63o9IzOEu9GQ9jT2j/gQ6eSJcELrF
-	 U7IRkD9DPrwjZ7z2GcEsm5Rr/fJ4BdgRGikQrdWR/VKhk1iI8F8cSl1c1G7qnHKB8rA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+tmknm8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFE3606A330;
-	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+tmknm8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834581;
-	b=CpXl3OsHqbwX/g+PK9i8h3Nnp5hFcixEGUIppasSJ0S2bllSYBbgNxsiYno9M4reYh16
-	 hcTPgHquKUo05c/tqZzLRqQK1GTaYXQvNoIsCWCcV7639+R4sqpqtY0hG/LSv4et3fzXQ
-	 3gLSScnBHkcj4ehXe3gg0h4teHBkS0aTnzAHNnWpAdN16J5pihTi4CD5O43roi23vwtge
-	 s9hFeyU4z+eQDb78fXgusG5tRzupnpfeX2MACbIjyrdNGLqEauwyJDNlCr0Wb3cq+gFyA
-	 BxdnWYj6WjCNabAtCVuTLmYQM0zy33BIBS4IiYdyiujI+9T2GsVPfxA+fyQOAWf5fdg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834581;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
-	b=mkjym/LRC0foiRp8nAMOzAYVp0u8H2kfJGMBGC5xAStKm3zSXabgFuOgdCI+BUIX02Tp
-	 GRoU1RMtbjXEp0LMK4e+04e/tQT4KmfoYXOZtBOjku73Fzw/4QvaZ8Kwqq6Xd+uqXurGw
-	 M9tuGwIOwFspEqIpbOxTujhbMlhLOJzLDhan2/S5QRE6YknE2wkw6cu+HoGH7EIoMw30P
-	 gswUAPJzVpKY8eNQxmTqPf/Vwn5fHrz6ZIDNWzOb9arMQ13irsXCQ7q7Ev2wxx7BdNs6K
-	 YXOs0EFQ/IvxvI76Cuouhd4DOtwSM8G9qK2+TRxyC5d8YKjvHzsecOcZhMDjPNdcYTg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796834632;
+	b=v149pLdnnLtYqv1lsvIEFa+McUYQ5w0r2/UjQGqDajiYdexFZ4T/gI3RJLkZYRGb6FLi
+	 nm52Hy4YCqRGOTR1LUHKtD50jpjQaAOoquoewn3Vc+mBw3tXL3dX2ygsPmuPfyHhv9E/Y
+	 kVBbiMLK82kIJ87C8PHgNWuX8QQZJyM/TsShwlndFNB6UbuD1cKDJnbRrjFrlz9REXUAa
+	 Ke3DqnFDFlCghHTWhL0VRAXOv5j1BWBBU2UgUANamvA0dfGLnB8kH9gX9DUS5vEyyTdCX
+	 EwUPwUS9iW0We25l99mu4ZbH522czr3SG/4XHMuehACqh/NYzgeSb15X4XbIyVYl1uQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=p3aUhcqUYkESnFEEbWDzKvnXj1gVbh2lHotFoDZHE7M=;
+	b=jlVrqb/041QJCDzn8/67J19lkkcdefL8ypvCqRreC5pJtRAHb8Joc9GlLaOZIyzzJwU1
+	 fmQLOwTwxwTv0dCk9sCysiOySCPHEYrDEWBaZNu/7wMFCV5btlTyzmH4qitWpk/5gWr4y
+	 VRUaroks5jaOWXdkaNjE9R5pjmV3HmJRtHrieUHFR6qSpmuBp+ALMqeTY9Ees8XAIvEVH
+	 1sO88TVmSFXQ1cEO7ABuLch6hABNk8fo0JIV1CLaFx1239SwQej7iRcV4voTQN1mG9wGj
+	 S9HAwBa2WtN4lmk4d6CpkUt7vCW+k1qm03ngwZok4gpa817Rob1ve2oYySAobpmhmOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCMDBEbN;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 227A71F0092B;
-	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834580;
-	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=T+tmknm87mt+4iTLfWUhL54wQvo/UyoeqDyEfht4pZQ4JkAdAbb1oFIEly+TWaEx0
-	 WldHhF96v2vGENVGn2cg8DxwFvFGkK4UueRIuIT4hYzpAw1mteCknFChQ5HeZ6NzN5
-	 Xu30GZ/zVl/kQhTt7KqBNRW5nCOhP1+QboCNLnJN4p9uIp4qx2mruJcPF9X2JdWuTH
-	 MkMYmLV/hOB9Q21DNhXQB66da9OvzjYLjKjwI3i8VZiNN+wFOgGk4pv1V2OMKjXoiU
-	 EP+J7u6B0B347CCq6mXjKxi+W8qa+xY2VX7PSQGYtp3qZdrgbbwoMxbn/hXj4+dRFf
-	 MifImFi7KPZ0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7854B51A53;
-	Wed,  9 Dec 2026 16:42:58 +0000 (UTC)
-From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Subject: [PATCH v2 0/9] selftests: harness: Provide global metadata pointer
- to allow clean teardown from selftest libraries
-Date: Wed, 09 Dec 2026 08:38:40 -0800
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B947606A33C
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 16:43:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B947606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCMDBEbN
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b467581b98so7443795e9.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 08:43:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796834630; x=1797439430; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p3aUhcqUYkESnFEEbWDzKvnXj1gVbh2lHotFoDZHE7M=;
+        b=XCMDBEbNfPFrpx96c/rnwFYmor4+luCbv4bGFY600+7uyJbvKdCl8Gsh6zOsJvLQl2
+         jpT2I1dqSTA9/7Ivyd8CQh5tN9UiqvHqwVfWeTBcKa+btkZ/8FVvI65BMvk4ZyLV5GXf
+         TQL0gprE9EXfR10VaBdauwK46gywVHLMcYX4S5rvvyNGT75JKGaJY6SuSqsEVmTnXpXz
+         uFzFmYj+3qeK3mUu5vQp5YTLGJFw2wNVQnt1rEe23BaWEdk8KVMqGh/tw46LOmO1+ojQ
+         cQ9Q85pfQOXarMYy8NCRoNOt4c8z5U3YpgWjS3jpnGG8nvpx+crLP58QS/jbkJHBpEAa
+         Xkig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834630; x=1797439430;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p3aUhcqUYkESnFEEbWDzKvnXj1gVbh2lHotFoDZHE7M=;
+        b=dqU4OPauG4Ir3p76gJIqpAR2KP/BjRPcqaCc7kmrXb+4UP57uxHP+I8+FwyAV05aKd
+         wCbwl+vEBDS12DW+KehbHJiGqZNmXKT1ktmV0DZwi47KswveDOt3TG/EIKwJyV53euN3
+         +sNR9Mv6CBDGN8FoV/gZqwQMTHR37cIMjoInYqE8wL7wW3gzGCTeL+GyQ7wLWFiXFb/4
+         5xX4uSYXG2jA4IVeTsvH6oW9d/BvzjLfQxYK6jHQW9pow2Yrl7GmFn93wEKe+tfTQkYE
+         bHcCQxUZQIiNy5ceC9XAuQO9J+pSy+COtg2vgVjhnynImGFvuUDazXPRUicUZlD1Msgy
+         hU3Q==
+X-Gm-Message-State: APuU4Z8cKVtHigNMnJg7fKsngV27cdVVAGzw7S/RO/ul/R8AsncvZI3y
+	81rwmtAc1OFdJIEtJhP/zmtz0gYbCnxM4JhwsfwvTbVYfEI2+XVEC1DzYRgY1z7P4do=
+X-Gm-Gg: AZFdTZcHxc182MAk+NkrRkYaxt6vO7IK6N5B9ZyRn8naTfpYiv/sMpRMQz3H73uVMob
+	JBSbxx6npkhQBZJl+abK5uFV3UnjyQIS9CCNZehphapHnNA+Wx36gp4q5bBHnxmYNRHulPnuS9N
+	MNk/eblqE9FJawPQst2M2v8DntkfTV2QcXF+BuF2oS9Eg4Mt49YbYV32Ur7Kh4MMiBzZTfxlyDy
+	2LIf3/ZSDFEdE8TE83VcNTOeBvrUw3DgAPoBTb1xFNiCeAJNzYJYJD208TpuSJkrojA6fQTeG+m
+	EibPE1OBpp0+asqZkJPThFdCsQ4aDsfh8OAopXHc8ABMl28YT5T2xwf4qoq9qW0wdNIJjsRi0qq
+	AvyZn657t6slGc+PA+/oUxNe4+Ju0DyrAayif8LNaRFipl29S3NCePe94hEe8n+tPyl36TksdPQ
+	c0YRw8+UX98503AbJql9VpT/GNr1ihLqlqc+/N5z/0G8wmQZBW1I6aat+AVRKsdPhXiZPUrVWRM
+	6wjU8mkkNgg4czm2jTPyTJR+PFYoSwrAw/AAXCIawtnAFJMGv8LvlrVAW/dK9RZJ2qZ9xFn3Vki
+	HxHn6M6Bc6O+5Tcisj/TBCDUvmnz9W5HetecYcc3983YgyXZVpGRkh/RXH2w0UnjNmQ7OYQjelW
+	NcGsGVVlncuwaFqTrknMt5naXYvS4Av6IrTPC
+X-Received: by 2002:a05:600c:8709:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bc0ed29500mr72511235e9.23.1796834629505;
+        Wed, 09 Dec 2026 08:43:49 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm58181185e9.5.2026.12.09.08.43.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:43:48 -0800 (PST)
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev@vger.kernel.org
+Cc: willemdebruijn.kernel@gmail.com,
+	jasowangio@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	maheshb@google.com,
+	peterpenkov96@gmail.com,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] tun: reject iterators that are not user backed in NAPI frags mode
+Date: Wed,  9 Dec 2026 18:43:14 +0200
+Message-ID: <20261209164314.12382-1-janislacis06@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,133 +102,292 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABCEGWsC/yXNQQrCMBBA0auUWTuQRAitVxEXMZ3YEU1kJrVK6
- d2Nunyb/1dQEiaFQ7eC0JOVS25wuw7iFPKFkMdmcMZ568yASrdUSStWCjKWJWOScseQ38tEQpj
- CEE3v997aHlrlIZT49TscT3/rfL5SrN8sbNsHWEYjFYMAAAA=
-X-Change-ID: 20261209-selftest-teardown-from-anywhere-fa9c08636118
-To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
- Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
- Davidlohr Bueso <dave@stgolabs.net>, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, 
- David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
-Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
- Ackerley Tng <ackerleytng@google.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=4440;
- i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=8UruHmAMyFRZ+s6yDWO+6tK3MVR1agcg46AWouCSy3U=;
- b=97L0qzEa6QgGeeAmAj9y1pMO4yBkCNn+ZjJ0nujVkjA9XuPuwK/YW5+te90sheirK/8fMMrqU
- QAsdtYYAZqPDjgS3sPr22NUSjnbgwH/0/ma5qn9vXuipUSEFy1xWcC6
-X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
- pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
-X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
- auth_id=649
-X-Original-From: Ackerley Tng <ackerleytng@google.com>
-Reply-To: ackerleytng@google.com
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The fragment allocation loop in tun_napi_alloc_frags() assumes that
+the underlying iterator is of type ITER_IOVEC. However, an io_uring
+fixed-buffer write to /dev/net/tun uses an ITER_BVEC iterator, causing
+the loop to interpret bio_vec entries as iovec entries.
 
-In an earlier RFC [1], I proposed having the kselftest harness expose a
-global pointer to the current test's _metadata so KVM selftests could run
-fixture teardown when an assertion fails inside shared library code.
+This can result in an SKB where the sum of the fragment sizes does
+not match skb->data_len. Consumers relying on skb_frag_size() may
+access uninitialized fragment data, potentially leading to kernel
+memory disclosure. The length mismatch was reproduced using an io_uring
+fixed-buffer write to a TAP device, see the reproducer code below.
 
-In that discussion, Kees welcomed tracking _metadata globally to avoid
-having to pass it down into deep helper functions [2].
+Reject non-user-backed iterators in tun_napi_alloc_frags() with
+-EINVAL. Route both early rejection paths through the existing free
+label to release any skb cached in napi->skb.
 
-Since the kselftest harness runs each test sequentially in its own forked
-process, there is at most one active _metadata per process. Tracking it in
-a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
-SKIP() to work from any helper function or thread without needing _metadata
-in scope.
+The bug was discovered by looking through patchwork and seeing Willem's
+response to Sashiko's review. Tested on an x86-64 QEMU guest with 4 KiB
+pages.
 
-To allow clean fixture teardown on early exits from anywhere, this series
-also adds test_harness_exit() in kselftest.h, backed by a weak hook
-registered by kselftest_harness.h while a test is running. Tests that do
-not use the harness leave the hook unset and fall back directly to exit().
-Because forked children should not tear down the parent test's fixture, the
-harness also records the owning PID after fixture setup completes.
-
-In v2, I removed some earlier refactoring that was orthogonal. In v2,
-test_harness_exit() is provided so callers don't have to know about test
-metadata at all. The struct __test_metadata details stay within
-kselftest_harness.h.
-
-In the RFC, Sean was opposed to special-casing KVM selftests in the common
-harness [3]. This version does more cleanup to seal in the global-ness of
-test metadata. :)
-
-The cleanups in futex and binderfs selftests are kind of necessary to
-remove a warning on -Wall about a now-unused symbol, and act as an
-illustration of further cleanups that are possible.
-
-Existing test and helper signatures remain unchanged for backwards
-compatibility.
-
-If people like this, I could (get AI to) do more cleanup across other
-selftests.
-
-[1] https://lore.kernel.org/all/20260414-selftest-global-metadata-v1-0-fd223922bc57@google.com/
-[2] https://lore.kernel.org/all/202605121800.46695B565@keescook/
-[3] https://lore.kernel.org/all/ag3LYxmbqD3EWfrJ@google.com/
-
-Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+Fixes: 90e33d459407 ("tun: enable napi_gro_frags() for TUN/TAP driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
+Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 ---
-Ackerley Tng (9):
-      selftests: harness: Track current test metadata globally
-      selftests: binderfs: Drop test metadata plumbing
-      selftests: futex: Drop test metadata plumbing
-      selftests: harness: Add test_harness_exit() helper
-      selftests: kselftest: Run harness teardown on ksft_exit_*()
-      selftests: KVM: Run harness teardown on assertion failure
-      selftests: vfio: Run harness teardown on assertion failure
-      selftests: net: af_unix: Run fixture teardown on early XFAIL exit
-      selftests: nfsd: Run fixture teardown on fatal helper exit
 
- .../selftests/filesystems/binderfs/binderfs_test.c | 27 ++++-----
- .../selftests/futex/functional/futex_numa_mpol.c   | 26 ++++-----
- .../selftests/futex/functional/futex_priv_hash.c   | 50 ++++++++--------
- .../selftests/futex/functional/futex_requeue.c     | 12 ++--
- .../selftests/futex/functional/futex_requeue_pi.c  | 18 ++----
- .../functional/futex_requeue_pi_mismatched_ops.c   |  4 +-
- .../functional/futex_requeue_pi_signal_restart.c   |  5 +-
- .../selftests/futex/functional/futex_wait.c        |  5 --
- .../functional/futex_wait_private_mapped_file.c    |  3 +-
- .../futex/functional/futex_wait_timeout.c          |  3 +-
- .../functional/futex_wait_uninitialized_heap.c     |  3 +-
- .../selftests/futex/functional/futex_waitv.c       |  5 +-
- .../selftests/futex/functional/robust_list.c       | 68 +++++-----------------
- .../testing/selftests/futex/include/futex_thread.h |  7 +--
- tools/testing/selftests/kselftest.h                | 37 ++++++++++--
- tools/testing/selftests/kselftest_harness.h        | 54 ++++++++++++-----
- .../selftests/kselftest_harness/harness-selftest.c | 24 +++++++-
- .../kselftest_harness/harness-selftest.expected    | 26 +++++++--
- tools/testing/selftests/kvm/lib/assert.c           |  4 +-
- .../testing/selftests/net/af_unix/unix_connreset.c |  2 +-
- .../testing/selftests/nfsd/nfsd_netlink_listener.c |  2 +-
- .../selftests/vfio/lib/include/libvfio/assert.h    |  2 +-
- 22 files changed, 201 insertions(+), 186 deletions(-)
+v3:
+- Change error from -EOPNOTSUPP to -EINVAL as io_uring retries to send
+  the packet if -EOPNOSUPP is returned.
+
+v2: https://lore.kernel.org/netdev/20261204152303.1731917-1-janislacis06@gmail.com/#t
+- Route both early rejection paths through the existing free label
+  to avoid leaking a cached skb.
+- Mention potential kernel memory disclosure in the commit message.
+- Add Cc: stable.
+
+v1: https://lore.kernel.org/netdev/20261129171337.815175-1-janislacis06@gmail.com/
+
+For the reproduction, the following code was added right before the
+tun_napi_alloc_frags() successful return:
+{
+	size_t frag_bytes = 0;
+	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+    		frag_bytes += skb_frag_size(&skb_shinfo(skb)->frags[i]);
+	printk("bvec=%d len=%u data_len=%u frag_bytes=%zu\n",
+        	iov_iter_is_bvec(it), skb->len, skb->data_len,
+        	frag_bytes);
+}
+
+The output in dmesg was:
+[   31.723287] bvec=1 len=5042 data_len=946 frag_bytes=4096
+
+The reproducer program prints 'written: 5042'
+
+Compile the reproducer with :
+    cc poc.c -o poc -luring
+
+======BEGIN poc.c======
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <netinet/udp.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <net/if.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/syscall.h>
+#include <sys/uio.h>
+
+#include <liburing.h>
+#include <linux/if.h>
+#include <linux/if_tun.h>
+
+// assumes that one page is 4kb
+#define PACKET_PAYLOAD_SIZE 5000
+#define UDP_HDR_SIZE 8
+
+struct packet_iphdr {
+    uint32_t source_addr;
+    uint32_t dest_addr;
+    uint8_t zeros;
+    uint8_t prot;
+    uint16_t length;
+};
+
+static void die(const char *s)
+{
+	perror(s);
+	exit(EXIT_FAILURE);
+}
+
+int setup_tap(char *dev)
+{
+        int fd = open("/dev/net/tun", O_RDWR);
+        if (fd < 0)
+            return -1;
+
+        struct ifreq ifr = {0};
+        ifr.ifr_flags = IFF_TAP | IFF_NAPI | IFF_NAPI_FRAGS | IFF_NO_PI;
+
+        if (*dev)
+            strcpy(ifr.ifr_name, dev);
+
+        int err = ioctl(fd, TUNSETIFF, (void *) &ifr);
+        if (err < 0) {
+            close(fd);
+            return err;
+        }
+
+        strcpy(dev, ifr.ifr_name);
+
+        int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+        if (s < 0)
+	        die("socket");
+
+        memset(&ifr, 0, sizeof(ifr));
+        strcpy(ifr.ifr_name, dev);
+	ifr.ifr_mtu = 9000;
+
+	if (ioctl(s, SIOCSIFMTU, &ifr) < 0)
+		die("SIOCSIFMTU");
+
+	if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0)
+		die("SIOCGIFFLAGS");
+
+	ifr.ifr_flags |= IFF_UP;
+
+	if (ioctl(s, SIOCSIFFLAGS, &ifr) < 0)
+		die("SIOCSIFFLAGS");
+
+	close(s);
+
+    return fd;
+}
+
+static void put_be16(uint8_t *p, uint16_t value)
+{
+	p[0] = value >> 8;
+	p[1] = value & 0xff;
+}
+
+static uint16_t ipv4_checksum(const uint8_t *ip)
+{
+	uint32_t sum = 0;
+
+	for (size_t i = 0; i < 20; i += 2)
+		sum += ((uint16_t)ip[i] << 8) | ip[i + 1];
+
+	while (sum >> 16)
+		sum = (sum & 0xffff) + (sum >> 16);
+
+	return (uint16_t)~sum;
+}
+
+static ssize_t build_udp_packet(uint8_t *frame)
+{
+	enum { ETH_LEN = 14, IP_LEN = 20, UDP_LEN = 8, ETH_MIN = 60 };
+	const uint8_t src_mac[6] = {0}, dst_mac[6] = {0};
+	size_t udp_len, ip_len, frame_len;
+	struct sockaddr_in src_ip, dst_ip;
+	uint16_t src_port = 12345;
+	uint16_t dst_port = 12345;
+	uint8_t *ip, *udp;
+
+        if (inet_pton(AF_INET, "192.0.2.1", &src_ip.sin_addr) != 1) {
+            perror("inet_pton(src)");
+            return -1;
+        }
+
+        if (inet_pton(AF_INET, "192.0.2.2", &dst_ip.sin_addr) != 1) {
+            perror("inet_pton(dst)");
+            return -1;
+        }
+
+	udp_len = UDP_LEN + PACKET_PAYLOAD_SIZE ;
+	ip_len = IP_LEN + udp_len;
+	frame_len = ETH_LEN + ip_len;
+	if (frame_len < ETH_MIN)
+		frame_len = ETH_MIN;
+
+	memset(frame, 0, frame_len);
+	memcpy(frame, dst_mac, 6);
+	memcpy(frame + 6, src_mac, 6);
+	put_be16(frame + 12, 0x0800);
+
+	ip = frame + ETH_LEN;
+	ip[0] = 0x45;
+	put_be16(ip + 2, ip_len);
+	ip[8] = 64;
+	ip[9] = IPPROTO_UDP;
+	memcpy(ip + 12, &src_ip.sin_addr, 4);
+	memcpy(ip + 16, &dst_ip.sin_addr, 4);
+	put_be16(ip + 10, ipv4_checksum(ip));
+
+	udp = ip + IP_LEN;
+	put_be16(udp, src_port);
+	put_be16(udp + 2, dst_port);
+	put_be16(udp + 4, udp_len);
+
+	return (ssize_t)frame_len;
+}
+
+int main()
+{
+    char dev_name[IFNAMSIZ] = "tun0";
+    struct io_uring_sqe *sqe;
+    struct io_uring_cqe *cqe;
+    struct io_uring ring;
+    uint8_t *packet;
+    struct iovec iov;
+    int packet_size;
+    int tap_fd;
+
+    tap_fd = setup_tap(dev_name);
+    if (tap_fd < 0)
+        die("setup_tap");
+
+    if (posix_memalign((void **)&packet, 4096, 8192)) {
+		fprintf(stderr, "posix_memalign failed\n");
+		return EXIT_FAILURE;
+	}
+
+    packet_size = build_udp_packet(packet);
+    if (packet_size < 0)
+        die("build_udp_packet");
+
+    io_uring_queue_init(1, &ring, 0);
+    sqe = io_uring_get_sqe(&ring);
+
+	iov = (struct iovec){
+		.iov_base = packet,
+		.iov_len = 8192,
+	};
+    io_uring_register_buffers(&ring, &iov, 1);
+    io_uring_prep_write_fixed(sqe, tap_fd, packet, packet_size, 0, 0);
+    io_uring_sqe_set_data(sqe, dev_name);  // use dev_name, does not matter
+    io_uring_submit(&ring);
+
+    // get response
+    if (io_uring_wait_cqe(&ring, &cqe) < 0)
+        die("io_uring_wait_cqe");
+    if (cqe->res < 0) {
+        errno = -cqe->res;
+        perror("io_uring_wait_cqe()->res");
+        die("");
+    }
+
+    printf("written: %d\n", cqe->res);
+
+    io_uring_cqe_seen(&ring, cqe);
+    return 0;
+}
+======END poc.c========
 ---
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261209-selftest-teardown-from-anywhere-fa9c08636118
+ drivers/net/tun.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Ackerley Tng <ackerleytng@google.com>
-
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58aba..65954b755bcb 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1502,9 +1502,16 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+ 	int err;
+ 	int i;
+ 
++	if (unlikely(!user_backed_iter(it))) {
++		err = -EINVAL;
++		goto free;
++	}
++
+ 	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+-	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+-		return ERR_PTR(-EMSGSIZE);
++	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN)) {
++		err = -EMSGSIZE;
++		goto free;
++	}
+ 
+ 	local_bh_disable();
+ 	skb = napi_get_frags(&tfile->napi);
+-- 
+2.43.0
 
