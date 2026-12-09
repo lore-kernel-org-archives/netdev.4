@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.34
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796816021;
-	b=iDpGQ7/DhSGNviYJi8NrmreFZXQ1X+ARAlCdwhF8GVXPe48tKLSnpTi2WawITENJFjnr
-	 oYfd5pRN3jixfhuF39bOMzxY2yutP0CghZE7UqVY+npYYEQS2Q1EEG413YxqQhcFNHu7N
-	 2cfx8HRKzthgBo5bPmdERsUVuaJDyt0bES4vZMjmwR1jxJOT+QOgHyZLa/RPEVjAkddRJ
-	 PxXtM2jRtLWhDLJ0V3furls8xsU5jP58NFjkEJ2HDynRpL+xLB5Coh+EENaHB0Lud9pVO
-	 vkZreTRykrPtCGmYXRTjCGIEvnxj6r5U4inxsDhq4mzvy3poBMvkMWgjs1JfxJ8vz4Q==
+	t=1796816226;
+	b=U7X1D5aSek8J/9BN01OnMBQCMbDOAjDSg5Q4e+Yl+d4ZaM380oR2Q7uTSbgZRcUp5K8L
+	 ccD0tJBodOn0iYvkr+GYMWxKEonGvmcl+6fLCBdNqduVPwkRYYdoPQZms50+9XEoljaHJ
+	 EjKIDQ6RpGKLX0tMwIjU5J6v3E+tuHfs6/LQuqnKnC/YBPOKctrj/e28dV3ZblRBkbPrW
+	 I+cKbkiQno9fR5RH+anh9d2uVNalF0TDaPGBnW/bJV10zzjbzgNcGfjEfDDlH6+Zp9B/u
+	 +U9Srs7b9oSvcm69+vvvso6/+q8oEAadfdfzD8rAF0Y60godeESIADX+tkGS8eMKxUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816021;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ke+hWO6hj8UPW3SfFRH+2GKCh+cgvBEbRwoWvx1C+mQ=;
-	b=WBFVKuu7NZF2H+EuynRZo6Thb+4I+1NwIWk4rd2eHkqjuon4C0Q37IWfS6XbxIim3VP4
-	 yYX5OqnPIAY9dc0mOOs9f/lsiHi+QgoXzDw4/70WQTcnlBllMAOfzZDORCsT1PXgGCqgy
-	 B+y/PVHnddwpj8UqR0B4jhMZn2w17JsDoLJ83ex/75Jvp8+jUk4rpv4SyinSl9gKWzYpK
-	 XNTl0+OITjWcgB9JvpOefTWrkcsZCqMUcAGHN3DgN0euQrPIqA6Fi5HhF79DZ7yLU871O
-	 zseLsjsK7ftTRwh6ehEvXByHwAOE57Ri/bml1Re5Wt53WCFtsA9CE+dFh3cxTCYzpfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816226;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0gSAx9qh96siOkk0ILaAYjoVjjuMLWUWGYzAA3qT9GI=;
+	b=ItwM2EhqbKulJNoCPTfOKj98wVPhEbcbFhjxD9J+LAP/xHA6Z3Z4bufP0oRYfkRkdko2
+	 Kin/IeNPmMBK3LThF+cHOWvkugLdx0T0+kWpBk0vd/Cqednn1ZCItWMQ6ZTPnJTvi8QOD
+	 eKbPXbZHT8tJr+IV2/OiNnwA0Ol8MWqNZVpch71RwGHc1J51APA2+SDmBjOu2kGiIi1mC
+	 1mjXDF0zbCMcUP2hGYORvO0qlvHztPOpA8Hh1ylEs19df84XGNU9LYMl94UvJ6RPYWA4g
+	 uUfGXohc8VW23Mv52K6sX1iI94q93mVJ6X3r8Yod2alhHNNO/v5qsCaE1ehnA8+uPrQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Bu0opYVp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.34
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011034.outbound.protection.outlook.com [40.107.208.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHt6T859;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D351606A684;
-	Wed,  9 Dec 2026 11:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D351606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28341606A31D;
+	Wed,  9 Dec 2026 11:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Bu0opYVp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QtmKmwWLIuDUfC1XE0UMkxhAXObOCIyZbia20vjojrZs/GQM8sg7JkhUI9/eYKBDi+DL/aVqhyv5VjopmqXoFdA1TfGEhKK0I9ncEUT8gFaFeA/7x8YA/eElVJiZIQ7xDEybFuPI8koNX/tHUJyk4pWyIA1gVweGxDrllG25nXhoKeSDOCDXl6k6/X3Mj6b3szarG0JZsWTrkbWm8VQNF/PfX74zamxTeYVD/dTIagW4/V0m0Uxcxo26pviRq3v3tppTdN+TqkwFSioiv/CJqqE10t6c1k1Mt9SJAIqzGGgM4bI9eg3dkj9mmHOWM3bqwK/lzDzkpTAfhCvvKNmJSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ke+hWO6hj8UPW3SfFRH+2GKCh+cgvBEbRwoWvx1C+mQ=;
- b=Riwb6Q1EWJX66TlBJRrTVVtfzhK7faaJeT/8YYZ+AFcFr9t6g/9l6sZ/bu9GZUERsw739vLOOxsiLy70GjVK0n42lxH2N3hwBZAFSXAL3n7QLlKKoBEJonSRaefnqTyfQDZQ+8T4PJGHpugot2Edz6V74F2EjBk5DSjKYb8BjgbP1R7U8jqiyuwqg7aqeV2kg7e6/xynrLdCyKgT8fqzwCoM6PbSHQrnu1Jbj8gQ3nmmZRIbapVNXDPm58ZE4OYP0XV6f2IbZJaRQo2aBrzgFpQ7C7++H3kDRlSMLMiIA4vDaafN3JzCwE5VhqQhrkeu9Rkp9nHYPb64uTIEUH/9jg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ke+hWO6hj8UPW3SfFRH+2GKCh+cgvBEbRwoWvx1C+mQ=;
- b=Bu0opYVpRYy/b3BvlYVvnFo7lHh6gGAtyh8EhGMS3aAZhHnNiq/9ngbee0auQ2IlUvsme4HajSPUXhIIRIsYWEgZSQgDO6AIxoFXpTjJN66/H6kXRMwdFQ5iDW9u/fj12ifqwmYOCgg2+5uyjN1h+hcrAfxq7nqzzJS5SH8Lkdp5KS/Af7b4n22J9AWOoexbJxlOafRUoOE/qDgD8Y1f/Cv3Y6ovHpxiPKVII6NItOdj4U+IvnzrLidFGlq+rKYYmsAp33tsq44ldkQ760nir87ONf5MxWpiYZ1buEgDJwo85hZtZmvj3bnCsaQCenVosSnuK0dVQvsuTX+1xl3iRA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by IA1PR12MB8287.namprd12.prod.outlook.com (2603:10b6:208:3f5::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 11:33:37 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 11:33:35 +0000
-Date: Wed, 9 Dec 2026 13:33:25 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Mathew Kastrama <mathewkastrama@gmail.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org, linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org, Leonard Lausen <leonard@lausen.nl>
-Subject: Re: [PATCH net 1/2] ipv6: Honor throw routes in fib6_lookup()
-Message-ID: <20261209113325.GA1525733@shredder>
-References: <20261207203438.433842-1-mathewkastrama@gmail.com>
- <20261207203438.433842-2-mathewkastrama@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207203438.433842-2-mathewkastrama@gmail.com>
-X-ClientProxiedBy: TL2P290CA0002.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::12) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHt6T859
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796816226;
+	b=AFwgA7dpzKMP0kF9zHn4vBZ04A+qN3fFq3E2o7URprQnaVYayIhMwwKhbdCZXMriFQ+m
+	 aqFkLPWsix4jNy2GslFPtxeezjDPcKHJMK9q8Yv7mP6tjO3DQNG+Yl0Y6atL6Jq7X+kna
+	 ie64i0vZ7QMQJuwG671GIxbV8hKLBE3DeciX9oX6Fpy7qiszNM/nXkIJA2l/XanZyUd66
+	 pvMvYXhZqDGQg6PWOIwky4Y1md44SD7DOJvfUdDAHKgmIVLpLA3dmb2f1uR37OtAAvHs0
+	 gSBsloD2b0dBA26RaPiZitL47v2LLN4cZGx1aayXE2ObGFn9p2wdxzlhp/uysisKSQg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796816226;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0gSAx9qh96siOkk0ILaAYjoVjjuMLWUWGYzAA3qT9GI=;
+	b=JiLYPen4vEmFk274HkL93mVEowGwITiohLpq7zyV12Hbdz+4Od6/qEL5Ez7NvT8oxD+u
+	 q/ljteBqbQw8Dhy6mdbGnBmITIpswxA+zu2YCcGI89gidbg9lgD+9aZl/P2e93Hl1prCs
+	 jaW6Fq8vB5JHBg2pQjdIM5wV94/ZZY5tBWdF+er8l6KvGJbanl/IbCqxMPv3y6SGoZgZv
+	 WYwPJGVoqyI1c8BHIqp5vyFYSbXzEKiHwWHB1mRstsjnqKG0pYpxDzDzaeTG12LZJUnyh
+	 5qpxA9U45xElsaHv/Bpz2Ke9BZ2lZIMX8Mpa7Z9GEdk2Egj+Oyppg8vJbGEQQ+ikLgg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6177E1F0092B;
+	Wed,  9 Dec 2026 11:37:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796816225;
+	bh=0gSAx9qh96siOkk0ILaAYjoVjjuMLWUWGYzAA3qT9GI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bHt6T859KqaNVfymkU5Vn5h92Qq9TUR2McP0mWSb/YFF6c5gU+U3Otj9LnkWWneKS
+	 xnC7DqeJ4LuNRTlvJy+1bOO9SIKUq5lWG2PxA8fn/jdS4PFM5MDAYgy2eUJ3glCI3+
+	 Dq+hfNL/Qg6hixk4f3QCA/rQ1Oi10KvHRYxCKHqojbcGyTsJGtJ9dm4+Zjc2SImq8m
+	 bhOoARVzcovhvIwaw2eWnqYLApKrW2NMXbT83s8YlDiDb1xHM/ATlUIZeBcMy6lhSk
+	 T44tnKdXmr6qSdIbQ1Yy/W0xQMbz3xRDoK7mrGg4i5PcjcPZSQqi3OcNRvH/w72UaZ
+	 lsaU+k9IGMuRQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C644851893;
+	Wed,  9 Dec 2026 11:37:04 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Wed, 09 Dec 2026 11:37:02 +0000
+Subject: [PATCH net-next v2] ip_tunnel: handle a tunnel MTU below
+ IPV6_MIN_MTU like sit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,170 +83,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA1PR12MB8287:EE_
-X-MS-Office365-Filtering-Correlation-Id: 408ff7fe-ba9e-4561-566d-08df55e842a3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|5023799004|11063799006|4143699003|6133799003|18002099003|22082099003|3023799007|10067099003|56012099006|261026140227099003|261026121527099003|261009223027099003|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	zVCY4sNhWUC1ULoYqjwFvaRDN7jrUu9GpYXv5gd95A/E9LdVAiCzK6e6NsZOelcz0zhww65BrjHyfTJu2m9pHO2fRKAzg63SMoj5pugN5cIBdu+Cn6sTFOQvPoNb4qwL37fHjaYDym4uIPb6VLNx1FAYDAZWkrREDz3AUv53HPMPOkj73AWe1EgNlN81QUlnatF9LyaeiIue31LkfnXbIYJC9y+INLBetfvVqf7EpRe7+4nVrBZ1TyN1V2R8KiUFyANW35plLyqBbpEJDYuPypaWSFsFx3LxxrWbbTxtxi99kiFCPMYUluNmPeo4GUIRgLxA4aAfO6C1xkZvqQgzne+Kg7hTq7kexyZ+nXIMuD2lrkfBakH94Jjx2DdpRMp1Vsftmen3hQirZRKlq/tIcA2hjyaDxPCjVTRIMUgraNxmZNDB54pRvseP6VUteROh/1NJ7DbpDP8Ydm/83d/hQn4T2419NFexA3S38VnRu8fbPK0roaDe+jm9yMhF/IV++WohgZT6GAFoQyHiy5O1btyaeTj+xuGZEgvJVh5troYs9t8yeNvCky1aoeEG8DZDWlouTa3oueGFBUn6aUPp+pXnVc+DhiPqnku1Il9mWrqjXNM/Agcsnca8JbmGAYXJ14ietkmEFQ7YE00W+vw6jdYEYBwmg3F5H9Ssy58eMd8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(5023799004)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261009223027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?f9mL/eRS+9XXLx827OAzb8U+34PSObMi0cGrkZDsel3Nn9Fe6PYREgwzTP1H?=
- =?us-ascii?Q?22J2XPZ3fCivigEbM0PTqiZFdzrVgqwwZSYF7GwX6ujaJfTnKtoLu5Gmn5ct?=
- =?us-ascii?Q?iZyHNUqIw+04yiP4u5xCf3TbAzh6eO7lFJQLS7Eg8aPLGmeU9agoXhEGRTR1?=
- =?us-ascii?Q?79RJRyRaLWnf/eGTAIdLN/X4CMTB5hW2np1RIaC+993cJsg6LFMxpVpHaeOZ?=
- =?us-ascii?Q?w/BI5zyzQym/A8PCLmkAzr12RtS6aneRaTig6PzLaMLOqVqLD6p98MvgzW95?=
- =?us-ascii?Q?UFh99xQEm91aF3fj+Nnk+ypQtGg7O9AO+R+s4yjxi9b20+TXJhh8unfNrVBy?=
- =?us-ascii?Q?0Us0k05XCn5mSGxfxnOnWZD00/fVO29Z8eLAo+E22b2l4YVQBxb9Q76PWFdz?=
- =?us-ascii?Q?2LkTLGbLuoWxjWa+WcCJ0AZeIoDvzQSx+rIWRNonOptIbON7ACmYxtx5QHpA?=
- =?us-ascii?Q?NFFNxe+PZFg8f/z1q699IXb+rnuI8Y/LHS2DniIp3g3HbWYUFiAN1kPbD0Mi?=
- =?us-ascii?Q?XRZXy3/Scl3C4eWvPtJ9IaYqu//PUsru6hdEtp+gZDfotsTYsi7UXr1hO7zs?=
- =?us-ascii?Q?AAkVdUEZJUkbzUoBndqJkzcSG2DOjUDbpbob49Pr/2GhK12errZEUENlysth?=
- =?us-ascii?Q?fq5OjR6lAqcRkcvplAuHJimFsAoDRM7KlsInRW2EJX3Q0DNRlU0dEon83tjL?=
- =?us-ascii?Q?uhbK/V3degtzkSLl8Zc7jyl3jzr822P3l1u8K+jVVVve7JhqG79XfCMsJTt4?=
- =?us-ascii?Q?H3vO+qzzIDMoyodac/wdDSExgTd36RIFHOtWNwVXfs3naZzV4xYJmxTbgEjR?=
- =?us-ascii?Q?dk74ndKvidJtP4Gb/wzfhGzI4O3mOEp/gFBEPf/u/QvNjlmxL8kAbZtc7nu3?=
- =?us-ascii?Q?TyvyA4e9+sU1OGhteFYfF/UldfyqREbPfjUPPiotQlQexmrZLs5Eqn+uqLJZ?=
- =?us-ascii?Q?tZ1HqzupVcQ0X7MGMFZcevEk5IMEp7lLtJpBaNaoBJKPgXBoZ6HTCug9qgv3?=
- =?us-ascii?Q?LJVYGkKFeyvvhnmzJB572xCADVrTiRtqHq1XoMQuAuG03G3hZOt1iuUCo6Sb?=
- =?us-ascii?Q?W+FGpDZma+UrPbfEmLcQCmJiUINjewusCDyIKr9JRrZXQZfDzgZILZxNBbwF?=
- =?us-ascii?Q?no6mqC+k180LPVxuOanyiFmG0+snrWjQe4ZqNRTdKMZLJgyjYdRtm6Sjd57N?=
- =?us-ascii?Q?i+c95nLq1aTQZkXYGazjD1p6K9qVbK6jA851R41zFnACCIqAL4CU6VoQvYDU?=
- =?us-ascii?Q?Ky7S093d38ZIfnHuduqVAeo7xNC0ehwbbvLeyMwPnFMspccalz0aVyF9veMT?=
- =?us-ascii?Q?SsUTMNWIauaVBf8zJCO75vfoJwwa7fOkgEFBWeW0SJjAQY5lg0EL7slGxbsC?=
- =?us-ascii?Q?NrR2Txo2cbJpFxLOAWmHG6UoaIXM0JQkm7KY6lRc2gxTfX3CT6BxAOIb0s+s?=
- =?us-ascii?Q?7Tg7L+I2zkZxRuBzV7SYS7TMaLmQDwigoChzqSSBV8opWD0JHK0EPhMSewrf?=
- =?us-ascii?Q?xWIXT6dK+qECSsfiE7Tnl6HmFMyu5M73dfPZEeb4gJPqGaAlWO0+0plx+6Kg?=
- =?us-ascii?Q?Pt8+JdeYPEM3ogEkuehmqlcKa0fMNx8m3ahYug4A5m0pPBbbbx01qLAHpfPS?=
- =?us-ascii?Q?2ofGFWKrt63+d9FFjjesnBdHapg130IXN4fIsHvL2BOqtfu2BLrw4tvOFseW?=
- =?us-ascii?Q?4O0c4qpLMthnSNtlmo3qAgAsM4ORxyJwAJBk1DeznKFQlqSb?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 408ff7fe-ba9e-4561-566d-08df55e842a3
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:33:34.9949
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LxPjBeNIVG0f8VKSeCn5yF6MICqzENN/lrtZXD71/aFddtD0/Y+UiD0FxUxL6bQSAg8AcfAi2r9TlxJAKYy/TQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8287
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/41OSw6CMBS8CnlrH6HlJ668h2FR4FWKUkhbEEK4u
+ wUv4G4m893AklFk4RZsYGhWVg3aE34JoG6FfhKqxnPgEc8Yj2JUI7pJa3p7NGfYK429m7CRmKf
+ XIhOyYEUeg8+PhqRazu4HaHKoaXFQ/hQ7VR3V7qg+vK2ybjDreWNmZ+KPxZkhQ5JJlbC0YEyk9
+ 070ZK34rGTCeginF5T7vn8Bb2nCx+YAAAA=
+X-Change-ID: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
+To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Willem de Bruijn <willemb@google.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816224; l=5537;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=pD/xrP6Ah0DgD6uzcM78vW6a7T9dcHybVk0WRhFY72c=;
+ b=Tm+JUIEqf7hwhrz80pkeul7tmcnV4roIxd2GlxXLReM8xrWWUZaI9hmRMRpROm0Q+zCJX33Wk
+ 9VjZT52hJ02D4myrLSNyIVb/tym1ez95sYzsyur9hktiBKGpW2AOqjB
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 10:34:37PM +0200, Mathew Kastrama wrote:
-> When custom FIB rules are configured, fib6_lookup() performs the lookup
-> via fib6_rule_action_alt(), which takes any result of
-> fib6_table_lookup() other than fib6_null_entry as final. A throw route
-> is returned like other reject routes, with RTF_REJECT set and fib6_type
-> RTN_THROW, so the rule walk stops at the table holding the throw route
-> and the caller sees a reject result.
-> 
-> ip6_route_output() and IPv4 continue with the next rule instead: there
-> the throw route yields -EAGAIN (fib6_prop[] and fib_props[] for
-> RTN_THROW), which fib_rules_lookup() treats as "try the next rule".
-> 
-> Since commit 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to
-> fib6_lookup") the nftables FIB expression uses fib6_lookup(), so a
-> reverse path filter such as
-> 
->   fib saddr . mark . iif oif exists accept
-> 
-> drops IPv6 packets whose source address is covered by a throw route in
-> a table consulted by an earlier rule, while "ip -6 route get" and the
-> IPv4 equivalent resolve it through the next rule. Tailscale with an
-> exit node installs exactly this: a default route via tailscale0 plus
-> throw routes for local prefixes in table 52, looked up by rule 5270.
-> Replies from a local TUN or container subnet are then dropped by the
-> NixOS firewall, which uses the rule above.
-> 
-> Return -EAGAIN for throw routes, as for fib6_null_entry, so the lookup
-> continues with the next rule.
-> 
-> bpf_fib_lookup() calls fib6_lookup() too and, by code inspection,
-> returns BPF_FIB_LKUP_RET_NOT_FWDED for such destinations; this was
-> not tested.
-> 
-> The bug was analysed and the patch drafted with an AI coding assistant
-> (Claude, Anthropic); the submitter reviewed it.
-> 
-> Fixes: 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")
-> Link: https://github.com/projectcalico/calico/issues/14122
-> Signed-off-by: Mathew Kastrama <mathewkastrama@gmail.com>
-> ---
->  net/ipv6/fib6_rules.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
-> index 7efb0515b..8055a9535 100644
-> --- a/net/ipv6/fib6_rules.c
-> +++ b/net/ipv6/fib6_rules.c
-> @@ -191,7 +191,8 @@ static int fib6_rule_action_alt(struct fib_rule *rule, struct flowi *flp,
->  
->  	oif = (int *)arg->lookup_data;
->  	err = fib6_table_lookup(net, table, *oif, flp6, res, flags);
-> -	if (!err && res->f6i != net->ipv6.fib6_null_entry)
-> +	if (!err && res->f6i != net->ipv6.fib6_null_entry &&
-> +	    res->fib6_type != RTN_THROW)
->  		err = fib6_rule_saddr(net, rule, flags, flp6,
->  				      res->nh->fib_nh_dev);
->  	else
+From: James Sawyer <james@jamessawyer.co.uk>
 
-The ip-route man page says that throw routes can also be used without
-FIB rules:
+When the path MTU to the tunnel peer leaves less than IPV6_MIN_MTU for
+an IPv6 payload, tnl_update_pmtu() computes an MTU that IPv6 cannot use.
+__ip6_rt_update_pmtu() ignores it, the rt6 metric update and the Packet
+Too Big are both skipped because they require mtu >= IPV6_MIN_MTU, and
+the outer DF stays set, so ip_fragment() drops the encapsulated packet.
+IPv6 over GRE then silently blackholes every packet larger than the
+remaining MTU and the sender gets no signal at all.
 
-"Without policy routing it is equivalent to the absence of the route in
-the routing table"
+The underlay path MTU can be lowered to such a value by an ICMP
+fragmentation-needed message for the tunnel's outer packet. With plain
+GRE (24 bytes of overhead) any value from 552 to 1303 triggers it; values
+below 552 are stored locked and iptunnel_xmit() already clears DF then.
 
-But fib6_lookup() doesn't work that way without FIB rules. It doesn't
-continue to the main table when hitting a throw route in the local
-table. It also returns the throw route itself instead of failing the
-lookup (-ESRCH, as with FIB rules) when hitting such a route in the main
-table.
+sit handles this case in ipip6_tunnel_xmit() by raising the MTU to
+IPV6_MIN_MTU and clearing DF. Do the same in tnl_update_pmtu() for IPv6
+payloads, before the MTU is used, so the existing paths behave as in
+sit: the inner route PMTU becomes 1280, a packet larger than that gets
+a Packet Too Big (1280), and a packet of 1280 bytes or less is sent with
+the outer packet fragmented. tnl_update_pmtu() now takes df by
+reference.
 
-Please test [1], fold it into v2 and adjust the commit message
-accordingly. Please wait for the AI review before sending v2:
+Collect-md tunnels are left unchanged: there df is set only when the
+tunnel key carries IP_TUNNEL_DONT_FRAGMENT_BIT, which is an explicit
+request for DF that geneve also honours, so it is not overridden.
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203438.433842-1-mathewkastrama%40gmail.com
+This issue was found and the fix written with AI assistance.
 
-pw-bot: cr
+---
+Notes for reviewers (not for the commit):
+- Found and fixed with AI assistance. Measured by me in a lab; a
+  reproducer is available privately on request.
+- Tested on x86_64 net-next 984c1923938c (QEMU/KVM), IPv6 over GRE,
+  underlay PMTU lowered to 1000 by an ICMP fragmentation-needed. Without
+  the patch, UDP datagrams with 1232 bytes of payload (a 1280-byte IPv6
+  packet) and 1400 bytes of payload are dropped with no ICMPv6 to the
+  sender. With it, the 1280-byte packets are delivered and the larger
+  ones get a Packet Too Big (1280). W=1 build of ip_tunnel.o is clean.
+- Not changed by this patch: the rt6 metric update in tnl_update_pmtu()
+  writes RTAX_MTU on the forwarding route's per-cpu copy, so it does
+  not expire and "ip -6 route flush cache" does not remove it; only a
+  fib6 change does. This already happens today for any tunnel MTU from
+  1280 up (an underlay PMTU of 1330 leaves 1306 on that CPU in both the
+  patched and unpatched kernel). With this patch a value of 1280 can
+  also be stored there.
 
-[1]
-diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
---- a/net/ipv6/fib6_rules.c
-+++ b/net/ipv6/fib6_rules.c
-@@ -85,9 +85,12 @@ int fib6_lookup(struct net *net, int oif, struct flowi6 *fl6,
- 	} else {
- 		err = fib6_table_lookup(net, net->ipv6.fib6_local_tbl, oif,
- 					fl6, res, flags);
--		if (err || res->f6i == net->ipv6.fib6_null_entry)
-+		if (err || res->f6i == net->ipv6.fib6_null_entry ||
-+		    res->fib6_type == RTN_THROW)
- 			err = fib6_table_lookup(net, net->ipv6.fib6_main_tbl,
- 						oif, fl6, res, flags);
-+		if (!err && res->fib6_type == RTN_THROW)
-+			err = -ESRCH;
- 	}
+Changes in v2:
+- Target net-next and drop the Fixes: tag; it is not a regression
+  (Ido Schimmel).
+- Drop the code comment (Ido Schimmel).
+- Raise the MTU to IPV6_MIN_MTU as well as clearing DF, before the MTU is
+  used, so the inner route PMTU, the rt6 metric update and the Packet Too
+  Big run as they do in sit: packets larger than 1280 get PTB(1280) and
+  only packets of 1280 bytes or less are fragmented. v1 cleared DF only,
+  which left the MTU below 1280 so none of those paths ran and inner
+  packets from 1281 bytes up were fragmented silently (Sashiko).
+- Leave collect_md tunnels unchanged, so an explicit
+  IP_TUNNEL_DONT_FRAGMENT_BIT keeps DF, as geneve does (Sashiko).
+- Link to v1: https://lore.kernel.org/r/20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk
+---
+ net/ipv4/ip_tunnel.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+index c73a53df07dc..e247bcd15254 100644
+--- a/net/ipv4/ip_tunnel.c
++++ b/net/ipv4/ip_tunnel.c
+@@ -525,7 +525,7 @@ int ip_tunnel_encap_setup(struct ip_tunnel *t,
+ EXPORT_SYMBOL_GPL(ip_tunnel_encap_setup);
  
- 	return err;
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -376,6 +376,12 @@ struct dst_entry *fib6_rule_lookup(struct net *net, struct flowi6 *fl6,
- int fib6_lookup(struct net *net, int oif, struct flowi6 *fl6,
- 		struct fib6_result *res, int flags)
+ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+-			    struct rtable *rt, __be16 df,
++			    struct rtable *rt, __be16 *df,
+ 			    const struct iphdr *inner_iph,
+ 			    int tunnel_hlen, __be32 dst, bool md)
  {
--	return fib6_table_lookup(net, net->ipv6.fib6_main_tbl, oif, fl6,
--				 res, flags);
-+	int err;
-+
-+	err = fib6_table_lookup(net, net->ipv6.fib6_main_tbl, oif, fl6,
-+				res, flags);
-+	if (!err && res->fib6_type == RTN_THROW)
-+		err = -ESRCH;
-+
-+	return err;
- }
+@@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+ 	pkt_size = skb->len - tunnel_hlen;
+ 	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+ 
+-	if (df) {
++	if (*df) {
+ 		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
+ 		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
++		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
++		    mtu < IPV6_MIN_MTU) {
++			mtu = IPV6_MIN_MTU;
++			*df = 0;
++		}
+ 	} else {
+ 		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
+ 	}
+@@ -650,7 +655,7 @@ void ip_md_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
+ 
+ 	if (test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags))
+ 		df = htons(IP_DF);
+-	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, tunnel_hlen,
++	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, tunnel_hlen,
+ 			    key->u.ipv4.dst, true)) {
+ 		ip_rt_put(rt);
+ 		reason = SKB_DROP_REASON_PKT_TOO_BIG;
+@@ -838,7 +843,7 @@ void ip_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
+ 	if (payload_protocol == htons(ETH_P_IP) && !tunnel->ignore_df)
+ 		df |= (inner_iph->frag_off & htons(IP_DF));
+ 
+-	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, 0, 0, false)) {
++	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, 0, 0, false)) {
+ 		ip_rt_put(rt);
+ 		reason = SKB_DROP_REASON_PKT_TOO_BIG;
+ 		goto tx_error;
+
+---
+base-commit: 984c1923938c745ae5f286c48af047a589ffcaa1
+change-id: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
