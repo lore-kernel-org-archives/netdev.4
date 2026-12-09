@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811536;
-	b=RcC3qw8ALUs+6+3tEvIvTEzodOhixgLsDG78rSnLbZWE5nvtiMQQgIWAJOSZqzcdSFCq
-	 2I3Q4s9zpvpGPVByd2IDR8uQKx+5DLdAIg+59x081H1+bEy5a11bCpfB7GvOYJAYjNyCh
-	 tkwdyfQOHZB4/5BbEQkJfp10PRjqLrLUpc9R5szNJH049Jyvb1G9Fu+JCJfPnG9m5WRll
-	 8gEpXccYnTsDXfZOyW+wOEDNMGwQmSKLWi6TDDx1f0nAILSM+uQheWcbqu0jdYJSWgcZK
-	 4aiDmAtviSq5XqZwB0J8zE+UVA6eIW9VZvDn2Bqoe7uQI4Q0SFyWvlna/4uxd9K9u8g==
+	t=1796811537;
+	b=3evxBZ9Cv72VbMBWHKK2QRak6zPR7xg8LDVlJDFt2B1MWoO6fOwCl3NvuJu49jJbuDwe
+	 0lXvhJrjBC5Y/MP1+You9FcuH5n1VXQJbLFU8JoImJkY/WrrR0MK3vpDpVHOMlwDq2HLJ
+	 oZwQWsK6zM8l9358XsrOemXqVRUU7HPuldfsIujlLgEZD0MWIm7DMxqmriYVexR44Exkj
+	 M1RXPav6Bw16T6HNsyzLDi9q7w5ZDPBibdc1IlN7o1NAQvS4fuQRLB0ncqCAUiheuovWq
+	 rnluZ1AKHxMNmPdfDQ4U5+NOtz+lLIq3CuwswYh30kTjt3eO6pkuLdGi61IxRxvE0pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811536;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ozHpYUpADPfJXWkWDtZg8CJ8xD61uH5ptWONf0Ajxq4=;
-	b=wyT3qi4i8rLWOx7xM6XZLPGteVVh6jsUuUf+nLaOiuEBjFErIE/PSTM0q0a8qG8A95Oh
-	 N9l1uu6jhzXuLuhxp5gLwgYuicY7o4ygDTw7+C52ApXq3X4KANyD+5m/byvKh6ttZ3O4r
-	 SfVogPLQjyXucLOq5Nv7QpnBqttjdgfknCWAFjRXHPr0lLl4f+52FvCFSarXK0Lc7tQeC
-	 YL6UrGdjKpCIkuEW14jaRdLiJ6hfa5LB04o1jS5frOfddrSru0loMsmRcz6tkGCYuwvkq
-	 IlVcV8OOEf2zuomqh7FBv8Fd+fk30zV1U2vqtqnVissfAJrvbhvOHHkAG6nUaWoUFvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811537;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=MSRqM3sHoutGLakC+ubNqi+gJ2o+B7NYY4r+L4jQv2k=;
+	b=k5ew6fx2DFflhz0+xJs27CFwlNJizPV++GuKk3D3nQkkTAAY5+1Lfm0CjVT7VCm6q2PX
+	 +8NJf4XBD0FLXbfNl3dVBv4xpVjjxiqrLFQtPpRRyNbRU3W7Cx/J/Ogd7+IW2Eb23tKwK
+	 wgmM8JcwCWgGnq1a9kP6UCA7N0UISDv5uFmV5X8NOx1Eqcicbbc0YnDAVWDK9HLA2YisF
+	 15aNR4XhFaMbG8aufjR9ChWPvehu7Lkaup0N9HltOyJg4e+bX8PX/SgCvHG8xdmG0WY/P
+	 L/lZT+7Cc0qDUo+9be59lSOOhzBd0E31FPAZE0D1hqiyCAbLqDIP1HWwe81FsBRnsmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C937606A339;
-	Wed,  9 Dec 2026 10:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C937606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B462606A33B;
+	Wed,  9 Dec 2026 10:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B462606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id CFD2DC92FC; Wed,  9 Dec 2026 19:18:53 +0900 (JST)
+	id E393CC92FE; Wed,  9 Dec 2026 19:18:55 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -55,9 +55,12 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v13 00/10] more virtio-net csum hardening
+Subject: [PATCH RFC net v13 01/10] net: account for ingress-resolved virtio
+ net hdr state
 Date: Wed, 09 Dec 2026 19:12:35 +0900
-Message-ID: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+Message-ID: <20261209.rfcv13.71530.1.zakinko@snowrabbit.org>
+In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,89 +73,240 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Michael's series again, now v13. Patches 1-4 and 7 are his; the others
-are mine. The changes come from Sashiko's review of v12, and from one
-mistake of mine in v12.
+From: Michael S. Tsirkin <mst@redhat.com>
 
-Changes since v12:
-- Patch 1: vector_legacy_rx() no longer frees the skb a second time.
-- Patch 4: the length check compares skb->len rather than pulling two
-  bytes past the checksum field. The transport header is unset when
-  validation fails. has_eth also needs hard_header_len >= ETH_HLEN, and
-  a device without header_ops is validated only when the network header
-  is at offset 0, so bond or team over an IFF_TUN device and SOCK_RAW on
-  ppp or teql get their checksum completed as before. tun counts
-  rx_csum_sw per CPU.
-- Patch 5 is new. A team device takes the type of its first port while
-  it is up; it now waits for senders before the port is enabled, and
-  af_packet holds the RCU read lock from validation until the frame is
-  queued.
-- Patch 6: when the inner checksum has to be completed, the helper says
-  so and skb->encapsulation is cleared. The outer headers are walked
-  once. A packet with two Routing headers that both have segments left
-  is dropped (RFC 8200, 4.1).
-- Patch 7: the sysctl is read-only in a network namespace owned by
-  another user namespace. With v12, root in a user namespace could open
-  it for writing and pass the fd to root in the initial namespace.
-  Whether validation is off is checked once, at the entry points.
-- Patch 8: NSH is skipped only for the checksum check, no longer for the
-  tunnel GSO checks.
-- Patch 9 is new and is a proposal for the first issue Michael listed as
-  open: on the IANA ports of VXLAN and GENEVE, inner_nh_offset is
-  checked against the tunnel header in the packet. Other ports are left
-  as they are.
-- Patch 10 is new and fixes my mistake. A guest with HW_CSUM but no
-  tunnel offload sends IPIP, GRE, VXLAN or GENEVE packets with
-  csum_start at the inner transport header. v12 took these for a
-  mismatch and completed every such checksum at ingress. For packets
-  that are not GSO, one level of encapsulation is now followed.
+A later patch will add ingress resolution of uncommon virtio net
+hdr checksum metadata (software checksum completion at ingress) which
+adds performance overhead to the packet processing.
 
-Patches 9 and 10 are separate so that either can be dropped. Without
-patch 10, overlay traffic from such guests costs a software checksum per
-packet on the host.
+We should make it visible, so a hypothetical workload relying on
+uncommon metadata can be distinguished from none at all. This way issues
+in the parsing will be reported and not quietly pay the host-CPU
+checksum overhead instead of offload.
 
-The second open issue, completing the checksum at input under nf/BPF
-programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
+Flip every call to virtio_net_hdr_to_skb to test for negative errno
+only.  The um vector raw transport even ignored the return value
+altogether: rejected packets went on into the stack with their
+metadata unvalidated, so check it there as well.
 
-I ran the checks from v9 to v12 and the new ones on the base, on v12 and
-on v13, in an arm64 VM. The only differences are the ones listed above.
-For the team change, I changed the type of a team 100 times while
-sending frames through it, and saw no failures and no warnings. Each
-patch builds with W=1 and no new warnings; the um vector driver I built
-but did not run.
+Have tun count these events per device as rx_csum_sw, exposed via
+ethtool -S.
 
-Michael S. Tsirkin (5):
-  net: account for ingress-resolved virtio net hdr state
-  um: vector: trim skbs before verifying the header
-  virtio_net: parse tunnel csum_start little-endian
-  net: resolve uncommon partial checksums at ingress
-  net: add a sysctl to opt out of virtio net hdr checksum validation
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on the has_eth argument of virtio_net_hdr_tnl_to_skb()]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c       |  1 -
+ arch/um/drivers/vector_transports.c |  4 +-
+ drivers/net/tap.c                   |  4 +-
+ drivers/net/tun.c                   | 57 +++++++++++++++++++++++++++--
+ drivers/net/virtio_net.c            |  2 +-
+ net/packet/af_packet.c              |  4 +-
+ 6 files changed, 61 insertions(+), 11 deletions(-)
 
-Showta Ishizaki (5):
-  team: wait for senders when the device type changes
-  net: virtio: compute the outer checksum of non-GSO tunnel packets
-  virtio_net: validate checksum metadata behind NSH headers
-  virtio_net: check inner_nh_offset against VXLAN and GENEVE headers
-  virtio_net: accept the inner checksum of plain encapsulated packets
-
- Documentation/admin-guide/sysctl/net.rst |  19 +
- arch/um/drivers/vector_kern.c            |   7 +-
- arch/um/drivers/vector_transports.c      |   4 +-
- drivers/net/tap.c                        |   4 +-
- drivers/net/team/team_core.c             |  18 +-
- drivers/net/tun.c                        |  57 ++-
- drivers/net/tun_vnet.h                   |   4 +-
- drivers/net/virtio_net.c                 |   2 +-
- include/linux/virtio_net.h               | 615 ++++++++++++++++++++++-
- include/net/netns/core.h                 |   1 +
- net/core/dev.c                           |   7 +
- net/core/net_namespace.c                 |   1 +
- net/core/sysctl_net_core.c               |  60 +++
- net/packet/af_packet.c                   |  80 ++-
- 14 files changed, 838 insertions(+), 41 deletions(-)
-
-
-base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 021f14780b45..232e0006a1f7 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -879,7 +879,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+ 				if (header_check < 0) {
+-					dev_kfree_skb_irq(skb);
+ 					vp->dev->stats.rx_dropped++;
+ 					dev_kfree_skb_irq(skb);
+ 					return 0;
+diff --git a/arch/um/drivers/vector_transports.c b/arch/um/drivers/vector_transports.c
+index 786f6badc52d..6cab3485d82c 100644
+--- a/arch/um/drivers/vector_transports.c
++++ b/arch/um/drivers/vector_transports.c
+@@ -207,7 +207,9 @@ static int raw_verify_header(
+ 		);
+ 	}
+ 	skb_set_network_header(skb, ETH_HLEN);
+-	virtio_net_hdr_to_skb(skb, vheader, virtio_legacy_is_little_endian());
++	if (virtio_net_hdr_to_skb(skb, vheader,
++			virtio_legacy_is_little_endian()) < 0)
++		return -1;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 81dd616909d5..e37d09a17a78 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -654,7 +654,7 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, &vnet_hdr);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			drop_reason = SKB_DROP_REASON_DEV_HDR;
+ 			goto err_kfree;
+@@ -1094,7 +1094,7 @@ static int tap_get_user_xdp(struct tap_queue *q, struct xdp_buff *xdp)
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, gso);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			goto err_kfree;
+ 		}
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58aba..529022aa6e87 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -211,6 +211,8 @@ struct tun_struct {
+ 	u32 flow_count;
+ 	u32 rx_batched;
+ 	atomic_long_t rx_frame_errors;
++	/* Per CPU: bumped on the receive path of every queue. */
++	unsigned long __percpu *rx_csum_sw;
+ 	struct bpf_prog __rcu *xdp_prog;
+ 	struct tun_prog __rcu *steering_prog;
+ 	struct tun_prog __rcu *filter_prog;
+@@ -978,6 +980,12 @@ static int tun_net_init(struct net_device *dev)
+ 	if (err < 0)
+ 		return err;
+ 
++	tun->rx_csum_sw = alloc_percpu(unsigned long);
++	if (!tun->rx_csum_sw) {
++		security_tun_dev_free_security(tun->security);
++		return -ENOMEM;
++	}
++
+ 	tun_flow_init(tun);
+ 
+ 	dev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
+@@ -999,6 +1007,7 @@ static int tun_net_init(struct net_device *dev)
+ 			 ifr->ifr_flags & IFF_NAPI_FRAGS, false);
+ 	if (err < 0) {
+ 		tun_flow_uninit(tun);
++		free_percpu(tun->rx_csum_sw);
+ 		security_tun_dev_free_security(tun->security);
+ 		return err;
+ 	}
+@@ -1969,11 +1978,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		break;
+ 	}
+ 
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
+-				    (tun->flags & TUN_TYPE_MASK) == IFF_TAP)) {
++	err = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
++				      (tun->flags & TUN_TYPE_MASK) == IFF_TAP);
++	if (err < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		err = -EINVAL;
+ 		goto free_skb;
++	} else if (err > 0) {
++		this_cpu_inc(*tun->rx_csum_sw);
++		err = 0;
+ 	}
+ 
+ 	if ((tun->flags & TUN_TYPE_MASK) == IFF_TAP)
+@@ -2446,6 +2459,7 @@ static void tun_free_netdev(struct net_device *dev)
+ 	BUG_ON(!(list_empty(&tun->disabled)));
+ 
+ 	tun_flow_uninit(tun);
++	free_percpu(tun->rx_csum_sw);
+ 	security_tun_dev_free_security(tun->security);
+ 	__tun_set_ebpf(tun, &tun->steering_prog, NULL);
+ 	__tun_set_ebpf(tun, &tun->filter_prog, NULL);
+@@ -2663,12 +2677,15 @@ build:
+ 	/* Frames always start with an Ethernet header here, as the
+ 	 * eth_type_trans() call below expects.
+ 	 */
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr,
+-				    true)) {
++	ret = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr, true);
++	if (ret < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		kfree_skb(skb);
+ 		ret = -EINVAL;
+ 		goto out;
++	} else if (ret > 0) {
++		this_cpu_inc(*tun->rx_csum_sw);
++		ret = 0;
+ 	}
+ 
+ 	skb->protocol = eth_type_trans(skb, tun->dev);
+@@ -3821,7 +3838,39 @@ static void tun_get_channels(struct net_device *dev,
+ 	channels->max_combined = tun->flags & IFF_MULTI_QUEUE ? MAX_TAP_QUEUES : 1;
+ }
+ 
++#define TUN_STATS_LEN	1
++static const char tun_ethtool_strings[TUN_STATS_LEN][ETH_GSTRING_LEN] = {
++	"rx_csum_sw",
++};
++
++static int tun_get_sset_count(struct net_device *dev, int sset)
++{
++	return sset == ETH_SS_STATS ? TUN_STATS_LEN : -EOPNOTSUPP;
++}
++
++static void tun_get_strings(struct net_device *dev, u32 stringset, u8 *data)
++{
++	if (stringset == ETH_SS_STATS)
++		memcpy(data, tun_ethtool_strings,
++		       sizeof(tun_ethtool_strings));
++}
++
++static void tun_get_ethtool_stats(struct net_device *dev,
++				  struct ethtool_stats *stats, u64 *data)
++{
++	struct tun_struct *tun = netdev_priv(dev);
++	u64 sum = 0;
++	int cpu;
++
++	for_each_possible_cpu(cpu)
++		sum += *per_cpu_ptr(tun->rx_csum_sw, cpu);
++	data[0] = sum;
++}
++
+ static const struct ethtool_ops tun_ethtool_ops = {
++	.get_sset_count		= tun_get_sset_count,
++	.get_strings		= tun_get_strings,
++	.get_ethtool_stats	= tun_get_ethtool_stats,
+ 	.supported_coalesce_params = ETHTOOL_COALESCE_RX_MAX_FRAMES,
+ 	.get_drvinfo	= tun_get_drvinfo,
+ 	.get_msglevel	= tun_get_msglevel,
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..fb9359ef48ab 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -2548,7 +2548,7 @@ static void virtnet_receive_done(struct virtnet_info *vi, struct receive_queue *
+ 	skb_set_network_header(skb, ETH_HLEN);
+ 	if (virtio_net_hdr_tnl_to_skb(skb, &hdr->tnl_hdr, true, vi->rx_tnl,
+ 				      vi->rx_tnl_csum,
+-				      virtio_is_little_endian(vi->vdev))) {
++				      virtio_is_little_endian(vi->vdev)) < 0) {
+ 		net_warn_ratelimited("%s: bad gso: type: %x, size: %u, flags %x tunnel %d tnl csum %d\n",
+ 				     dev->name, hdr->hdr.gso_type,
+ 				     hdr->hdr.gso_size, hdr->hdr.flags,
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index e0ebd0627509..930e85e4bf73 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2941,7 +2941,7 @@ tpacket_error:
+ 		}
+ 
+ 		if (has_vnet_hdr) {
+-			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le())) {
++			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le()) < 0) {
+ 				tp_len = -EINVAL;
+ 				goto tpacket_error;
+ 			}
+@@ -3164,7 +3164,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 
+ 	if (vnet_hdr_sz) {
+ 		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
+-		if (err)
++		if (err < 0)
+ 			goto out_free;
+ 		len += vnet_hdr_sz;
+ 	}
 -- 
 2.54.0 (Apple Git-157)
 
