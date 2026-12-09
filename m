@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846649;
-	b=knVIMkrmGLN/rlIpTfjaiKFALKGMGGKBus7gaSUmOI5Hm0owEvR4iVL9KWmbtP1DWzhS
-	 S2TTsYuAxL92soMQhoTLt/JvzoOznHo4o0xL0fdA329/BhcckK5+6B/lR7GGtizlTfJdg
-	 0jbz1vESjaVtURkORd2ffLhBdL1qG7XeFuT0r6k0TPigdRO0LzJ67wDPAmGWQZAcAedMg
-	 O6dq/t4jtRY5PgfAizi7N5+kz4YO0onBi0Q+3G7OgD+kA1YNiRlouiCwzkfTLcwYuPWu3
-	 a+T6chyqMgCa1EQHoakSnVPcPrfFJgumDKK9550JwEKRCR/cHIJHM4R9w8e9/vESW1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846649;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8b/Klhcen8gydllCOy3srcMztMhTRel9UbiLLKakjt0=;
-	b=Ru7LQ1dlpOQ6g0mY60HSzX634of8HSokAn+AajFto3LM069UklchB/H51AU4EpfHMrlJ
-	 /wo3TP3v8qXtgdZCnd44yg9bwKXMKglud7RkozKlzb1bTANE7Zd6wyE+J2MDfsPnnptf5
-	 hSnV+6xedL+6ip4MCT2KDmhZ2Z2w7FcqhYOPYke/ME3Pq11wnVJu0jg1D1PNvwOigB+uz
-	 4vWF4tIeRfWzIzGU+QdnEY3BUccCTtBNDiNImB47Vi4pCccLek7X35xIGtFVYTQ3bsfvW
-	 8Xf/3XskgoInmB+LpBrlbvTDCnTtpl29dHMT5Lnjx/TItEkvE0neCHVHT5Ni9fTjmRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fsSAs6bD;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796846870;
+	b=j3QNXfP6WyIs5IrcHN2zPicabQWkMoRjZbJeX2Yvp7jkYElFCl/emycHlgdJaVA26lcf
+	 2VKtmLOeWPK4sL66VUabJlhsFGYCwE0Rtn+ZSO9HkXNt4LTpL1K9ZWckwMMb6emSoz9eq
+	 UHMq+4dPszIvZ80vYqJFthU8KCtPR40Jf80nSEzc/UOPQGm2SNh2bzbbHNDfpySXFAurG
+	 MwxW3MmVJCLjhWp6+Z7q7GrWzgvMyAhPisN3sriRZpej7ixPtyIkeiOTjLGJTYl+l9pls
+	 RyWMWHp9IWZVvEXCAaiVnl3bqFiLUOLD6o7XuOelGXT98vXyDHLTPCqMpZnpDlaBK5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846870;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IsacyjkH51SD2HyFVjeolAEf+UpQAZyjGB37gI7+ZDk=;
+	b=L1CGKuP9s7qiLsLZe383CC+2nrGZ4LXj2Kl7Bkg68kf1Lxkl1yGWm0tHin897xOP7TWy
+	 aBGTJl3qwbVZtX4qrlNjlSpfS9jVCSUa/5A/QuwlEj7ms/NcPeRO15CItaxzBFLUp/MLS
+	 gW1Mth3AmWlD6l/aXe39XldvinNQoe54bVabe1EBpseP3h2qR3giFWDKyAA6vqE9Dg01r
+	 Mb6QMCx2vkgQO42Yfflnzd2q9G8CBJCkbHPkXhQGUZ8raqJw8TsgQwVdqOs17GFDns/rk
+	 BA/jQGSeCWMRk52iY6uryTiDxDUcvd7EDZlgwCc+cmnhqJqnAeCvVPzNHgwyig5m5Ag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJsvbdOV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A6B606A31A;
+	Wed,  9 Dec 2026 20:07:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJsvbdOV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796846870;
+	b=y5Qlcc1Vtw/o515LnypD6kTdpxYIvx+5c3VfdmhpgDY8gmgDbv5s1HxFXEptqGFIGrHU
+	 7BtapBrKNxud0v/jcdNCjUmVfzSnsBEaEY9NxG9vW5EksLZoSLpEBkXdfk0QZMZ08njtN
+	 VOQ4Ry5Gi+J1oGKWwDZ6H/CsfBepR3LhgipFJ4p8t3Yxjcel20guEF++RSIznSYTcOiVv
+	 /wN0uAxx1S+8tV60N/qyu2eBC77txdWABErX41Laf2jCZzxqqK0J8yb5kCf5cU/qpemWM
+	 6+yY2XfUypsB1p3DlBwD4sxX6ZwXTkq1SLmI3SH+RohY0l0DKmVbKl/Yq2AwOyCxr5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796846870;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IsacyjkH51SD2HyFVjeolAEf+UpQAZyjGB37gI7+ZDk=;
+	b=gP4mLtNmfnEH8wm69U5PmVmIhjuHyX3Nljotb+iHFEqE52bdljEd0t+pZ7QeO4CK0wdv
+	 K0D9qmf8+tnRKa0AvgEUf+T4ZEtM2TSGQCJYxQW6y/shy6s7shpCSSMLCP+JorGXWt/fH
+	 VEVEh8k3UzAy0wbWhuAnKKuvfmrRqssmRS/Si76JS8EZRF1oNVV0ZnLdb1M6FUno9o6I+
+	 VAl4bnZAsVlmLEUzEnmi9cktESikkWGHSbUXHRxVxZ+FxjHqdHrmxNugBYC92lsYVWRKK
+	 LAN/3Wuoc/wdOrcdD0gppjQBHwJhsSO4uWImvXo4ulGu91GlS/HpxfcKJQX4zMPmCaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFB1606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BFB1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fsSAs6bD
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so764785a91.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:04:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796846648; x=1797451448; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8b/Klhcen8gydllCOy3srcMztMhTRel9UbiLLKakjt0=;
-        b=fsSAs6bDz6g+OLk8ctj9u0oMmw7OIp0Q0tjnl1VWpN2+kCiAXDPfDYbxUdLBlz5djf
-         cvFwBdKeUHaC4pP8zu9VdDY0fGRsrZXsVxeGeyvuBk0GnLpu9dbTkPfJN3AW+nzOlfPO
-         AgAkJQ3vDOL0s49Yv5Qb2hEaA/RxsZzw0M3xRBm1JxT+JG3v9dZdYgC7TPyuo+mhbwgr
-         sqahm9CLO+UEsa1F+WmBBdo1xubxJCfcwXKwlS7owIKdJFGAGB0fENEAU/PmEJf5C2g2
-         9NfeqwGjvy51pWo6aYBPiRYbcecf6MB6LZ3lYKHTaPkUqJVgEK3kr6nFCNXVlv7+clw7
-         6bqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846648; x=1797451448;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8b/Klhcen8gydllCOy3srcMztMhTRel9UbiLLKakjt0=;
-        b=H1h6HSgYCInS8p53PxFw/BdCTNeX7u3iFtdy5swsc+yprDAQJun4Hf0qDCqvFFWdnH
-         +vzg1MhRYj8mUqlWpdEYWiKxwIRmZKF4zmnkO3eTY8qEy4zseyfYvOlw/tygYOIxWrld
-         1KZzhBGcpkz6Mzjqjdlm84oniQUvjASI2zRhpyHLgN/ffHGZiVv4pNKUb4lgC5S0E6Kd
-         NR9iauvMJeft/LArTdqN6AXsDrRgkE2QnH54BL3NTtHSOvKnvbhgCW1NgrB+GE9dT0Fe
-         QOYytQj/l8YWZ7Cic3SXhAIHyOenB/m37RIH3HgJ4nJ1+int15lQnWlHQNVIBGCNSgjx
-         5Ixg==
-X-Gm-Message-State: AB4q+uFxAGlesc4sS8uykhch/Ab6PrwpEt9NqFBb9m7xzwnmwwyd7ilA
-	YhulObVgYnDmi20Em3A4mkelOZQHEqKXBO61cywVPgtItdhycoaEWiVaZwGII8FQcPc=
-X-Gm-Gg: AZFdTZejTJqafCQCDTvyJKTQuovgNw3EQZOV7jyEgDN6D9olq3U6g1hqWtEuAYFcZNP
-	PwPeBua8z3NBY9gQYPV5WD7xQAX/z4fDdnR4Rmvv9TTZcw0Q4VEtWKOvkT3DDfX4pxaEALa4QDq
-	kKRhdgsGBBJaty7uSnmbwehZO4HXrHrbmOO7ctjiphhZ8baJ1ekHAngjMXe0Uf+B1inUeUEC7fi
-	KzK2QY7L/X8EQddCqPUQvwCT7LCDC419KcDvlc0WIJNz011MuLTkaSP8T3WAsZTHq9pezbVoZo6
-	feHKxNcbpAxVVIkQX0uxprPLZS2TePnNb8bDFfGXEtRl3ZZ26hZ1pV3fXcTC2ZLp2TlwyGgrfGR
-	C0sMmeTf/VyzusKfYBTKRPP9ScbJnoLUTxDT9tbOCrppqkLfNHU7gB5Bzj/E62N10O82v38UdE5
-	myNpb7vOxR4yT3MXlUy+qPQZVBdrPY2EemT5Dhdb++FUUcyELr0ZnjQHFEi7LBU0mAYjf50NYYc
-	SkuLNuyFx602sm1Z8G2nVgEbEe/VPZj7pUaSFoD0yMuBmzSZ49VZ01ugmj/
-X-Received: by 2002:a17:90b:5803:b0:3ad:d4aa:8559 with SMTP id 98e67ed59e1d1-3b86f36fda7mr3617795a91.17.1796846647962;
-        Wed, 09 Dec 2026 12:04:07 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d398a1bsm622880a91.8.2026.12.09.12.04.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:04:07 -0800 (PST)
-Date: Wed, 9 Dec 2026 12:04:05 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Dave Seddon <dave.seddon.ca@gmail.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>, Ido Schimmel
- <idosch@nvidia.com>, Nikolay Aleksandrov <razor@blackwall.org>,
- bridge@lists.linux.dev
-Subject: Re: [PATCH iproute2-next v2] bridge: fdb: do not truncate the
- brport ifindex on flush
-Message-ID: <20261209120405.40dde986@phoenix.local>
-In-Reply-To: <20261209182919.3045778-1-dave.seddon.ca@gmail.com>
-References: <20261209182919.3045778-1-dave.seddon.ca@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AE7D81F00A04;
+	Wed,  9 Dec 2026 20:07:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796846870;
+	bh=IsacyjkH51SD2HyFVjeolAEf+UpQAZyjGB37gI7+ZDk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LJsvbdOVu+hnr2VqlClTBzHcgMyxU6cNlZY1OPFWwsTk/fiqThK7LZpVH8eJpAqgm
+	 WPV5bE90wKzDJYaj5MO12uf/ES9mNHVOeWPtD3Z2JoeWzP6L7edWGs9nYxalT5shlr
+	 RSQXwEXkD+yzKyYzz3CtVboCYXKwy/pGg3Kq+xWVcPPm+sb9aR0dLON0A9x99tKV2H
+	 r9qo71+7HrbRUxzski2gzUCWyDp3ROy064xbgZCKDaZpwtLOglJuyHvZRQ6cgc9GtX
+	 yBp3wvgB++6Cblg+E6vPluPKSoJKXJbv/10be2W7O00QF0oXMzWavA6fufOYNjRVXW
+	 WxnPOkH5wlLTQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 107C051277;
+	Wed,  9 Dec 2026 20:07:49 +0000 (UTC)
+From: Dave Butler via B4 Relay <devnull+david.butler.appgate.com@kernel.org>
+Date: Wed, 09 Dec 2026 20:07:49 +0000
+Subject: [PATCH iwl-net v2] iavf: cap max frame size and max MTU at the MAC
+ maximum of 9728
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,14 +83,179 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-iavf-v2-v2-1-40afc11572b9@appgate.com>
+X-B4-Tracking: v=1; b=H4sIABS1GWsC/yWMwQqDMBAFf0Xe2YW4itD+SvGQxk27pcSS2LQg/
+ rtRj8MMsyBJVEm4VguiZE06hQJcV3BPGx5COhYGG+4bNhdSmz1lJm8b77q266U1KPUnitf/cbp
+ Bf28KMmM4RfreX+Lm/YN13QBht8OfdAAAAA==
+X-Change-ID: 20261209-iavf-v2-fa1fc4346e30
+To: intel-wired-lan@lists.osuosl.org
+Cc: linux-kernel@vger.kernel.org, 
+ Alexander Lobakin <aleksander.lobakin@intel.com>, netdev@vger.kernel.org, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, Kohei Enju <kohei@enjuk.jp>, 
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>, 
+ Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Dave Butler <david.butler@appgate.com>, 
+ Jacob Keller <jacob.e.keller@intel.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796846868; l=7018;
+ i=david.butler@appgate.com; s=agun-relay; h=from:subject:message-id;
+ bh=dCSGu5d0I54c0XH0diAVtmCekuEkn7OFWx0UBLkuB70=;
+ b=Mm56L8Es8JUXnXHH5CKVzgltJoI8irGIuXBhGiLhIjsQhcoQW3hq/6LM5HR0pYolYOnh4ANQ9
+ UsIkux6sgZGDp/tTk9ON4+Q7IacIstj090A1VLR3zhsxx0iA7EPZpVj
+X-Developer-Key: i=david.butler@appgate.com; a=ed25519;
+ pk=LcLlsrKZhYth62YutgL9FMXiMdrU/1p28umDwN9qtdw=
+X-Endpoint-Received: by B4 Relay for david.butler@appgate.com/agun-relay
+ with auth_id=1814
+X-Original-From: Dave Butler <david.butler@appgate.com>
+Reply-To: david.butler@appgate.com
 Content-Transfer-Encoding: 7bit
 
-On Wed,  9 Dec 2026 10:29:19 -0800
-Dave Seddon <dave.seddon.ca@gmail.com> wrote:
+From: Dave Butler <david.butler@appgate.com>
 
-> Keep the ifindex unsigned, as ll_name_to_index() returns it, and send
-> it whenever brport is given. Reject a value above INT_MAX, which only
-> an "ifN" name can produce.
+Since commit 5fa4caff59f2 ("iavf: switch to Page Pool"), when the PF
+does not advertise a max frame size (vf_res->max_mtu == 0), the VF
+derives both limits from the Page Pool multi-buffer ceiling, which is
+16382 bytes with 4K pages:
 
-Maybe better to fix ll_idx_n2a to validate the result.
+	max_pkt_size    = LIBIE_MAX_RX_FRM_LEN() = 16382
+	netdev->max_mtu = LIBIE_MAX_MTU          = 16356
+
+Before that commit max_pkt_size was capped at IAVF_MAX_RXBUFFER (9728)
+and max_mtu was fixed at 9702. Commit b84852170153 ("iavf: fix
+netdev->max_mtu to respect actual hardware limit") made max_mtu follow
+the frame size advertised by the PF, but a PF that advertises none
+still gets 16356.
+
+The MACs behind iavf (Intel E8xx/X7xx) support frames of at most 9728
+bytes, and the Linux ice and i40e PFs never advertise more, so they do
+not hit this. The ESXi "icen" PF for E810 does: guests behind it report
+maxmtu 16356 and no "invalid max frame size" warning is printed, so icen
+advertises max_mtu == 0 (or exactly 16382). The VF then sends
+max_pkt_size = 16382 in VIRTCHNL_OP_CONFIG_VSI_QUEUES, icen rejects it,
+and the queues never come up:
+
+	iavf 0000:0b:00.0: PF returned error -5 (IAVF_ERR_PARAM) to our request 6
+	iavf 0000:0b:00.0 ens192: NETDEV WATCHDOG: CPU: 3: transmit queue 3 timed out
+
+virtchnl does not define what max_mtu == 0 means, and no PF that iavf
+supports can carry frames above 9728, so treat it as "use the MAC
+maximum", as the VF did before the Page Pool conversion.
+
+Add IAVF_MAX_FRAME_SIZE (9728) and IAVF_MAX_MTU (9702). Cap
+max_pkt_size at IAVF_MAX_FRAME_SIZE, and use IAVF_MAX_MTU as max_mtu
+when the PF advertises no value or an invalid one, and as an upper
+bound otherwise. iavf_configure_queues() still reads vf_res on every
+call, so a smaller limit advertised after a reset (e.g. ice subtracts
+VLAN_HLEN when a port VLAN is added) is still honoured. With icen this
+restores the pre-Page Pool values, and an MTU above 9702 is now
+rejected by dev_validate_mtu(). A PF value between 9729 and 16382 is
+clamped silently; values above 16382 and too-small values still warn.
+
+Found in production on E810 + ESXi icen with SR-IOV and reproduced on
+E810-C (NVM 3.00) with ESXi 8.0.3 and icen 1.14.2.0. Tested there:
+unpatched, the queues never come up; patched, the VF comes up at 25G
+with maxmtu 9702, MTU 12000 is rejected and MTU 9000 is accepted. Also
+tested against the Linux ice PF on the same E810, adding and removing a
+port VLAN while the VF is up: no errors.
+
+Fixes: 5fa4caff59f2 ("iavf: switch to Page Pool")
+Cc: stable@vger.kernel.org # v6.10+
+Link: https://community.intel.com/t5/Ethernet-Products/E810-C-iavf-driver-issue-on-Linux-6-12/m-p/1737490
+Signed-off-by: Dave Butler <david.butler@appgate.com>
+---
+v2:
+ - also cap netdev->max_mtu (at 9702) so it matches the capped
+   max_pkt_size; raised by the Sashiko AI review bot on the net PR:
+   https://lore.kernel.org/netdev/20260928230429.495442-1-anthony.l.nguyen@intel.com/T/#me6ef69bdc42c3c1642d050e6b069ffca10e817e9
+ - add iavf-local IAVF_MAX_FRAME_SIZE / IAVF_MAX_MTU instead of reusing
+   LIBIE_MAX_RX_BUF_LEN (a descriptor limit) for the MAC limit
+ - warning text: "using default MTU" -> "using max MTU"
+ - commit message: both limits, b84852170153, ice/i40e vs icen, port
+   VLAN handling, how it was found and the hardware it was tested on
+ - target iwl-net; add Cc: stable; Closes: -> Link: for the forum thread
+ - dropped v1 Acked-by/Reviewed-by tags due to the new max_mtu change
+ - v1 ("iavf: cap advertised max_pkt_size at the single-buffer HW
+   limit") is already in the iwl-net dev-queue. This v2 is based on net
+   and is a full replacement: please drop v1 and apply this instead. If
+   you would rather keep v1 and take the max_mtu change as a follow-up on
+   top of it, I can send that instead.
+ - v1: https://lore.kernel.org/intel-wired-lan/20260616200152.1421033-1-david.butler@appgate.com/
+
+Stable: the iavf_main.c hunk modifies code added by b84852170153 ("iavf:
+fix netdev->max_mtu to respect actual hardware limit"), which is already
+in 6.12.y and 6.18.y; this patch applies to those trees with line
+offsets only.
+
+The failure also reproduces with icen 2.3.3.0 and with E810 NVM 4.51.
+---
+ drivers/net/ethernet/intel/iavf/iavf_main.c     | 12 +++++++-----
+ drivers/net/ethernet/intel/iavf/iavf_txrx.h     |  4 ++++
+ drivers/net/ethernet/intel/iavf/iavf_virtchnl.c |  1 +
+ 3 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+index 4de3ea852..84c2a255e 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_main.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
+@@ -2812,16 +2812,18 @@ static void iavf_init_config_adapter(struct iavf_adapter *adapter)
+ 	 * Convert to MTU.
+ 	 */
+ 	if (!adapter->vf_res->max_mtu) {
+-		netdev->max_mtu = LIBIE_MAX_MTU;
++		netdev->max_mtu = IAVF_MAX_MTU;
+ 	} else if (adapter->vf_res->max_mtu < LIBETH_RX_LL_LEN + ETH_MIN_MTU ||
+ 		   adapter->vf_res->max_mtu >
+ 			   LIBETH_RX_LL_LEN + LIBIE_MAX_MTU) {
+ 		netdev_warn_once(adapter->netdev,
+-				 "invalid max frame size %d from PF, using default MTU %d",
+-				 adapter->vf_res->max_mtu, LIBIE_MAX_MTU);
+-		netdev->max_mtu = LIBIE_MAX_MTU;
++				 "invalid max frame size %d from PF, using max MTU %d",
++				 adapter->vf_res->max_mtu, IAVF_MAX_MTU);
++		netdev->max_mtu = IAVF_MAX_MTU;
+ 	} else {
+-		netdev->max_mtu = adapter->vf_res->max_mtu - LIBETH_RX_LL_LEN;
++		netdev->max_mtu = min_t(u32, IAVF_MAX_MTU,
++					adapter->vf_res->max_mtu -
++					LIBETH_RX_LL_LEN);
+ 	}
+ 
+ 	if (!is_valid_ether_addr(adapter->hw.mac.addr)) {
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_txrx.h b/drivers/net/ethernet/intel/iavf/iavf_txrx.h
+index df49b0b1d..6e78619a1 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_txrx.h
++++ b/drivers/net/ethernet/intel/iavf/iavf_txrx.h
+@@ -105,6 +105,10 @@ enum iavf_dyn_idx_t {
+ 		prefetch((n));				\
+ 	} while (0)
+ 
++/* Max frame size supported by Intel E8xx/X7xx MACs */
++#define IAVF_MAX_FRAME_SIZE	9728U
++#define IAVF_MAX_MTU		(IAVF_MAX_FRAME_SIZE - LIBETH_RX_LL_LEN)
++
+ #define IAVF_MAX_BUFFER_TXD	8
+ #define IAVF_MIN_TX_LEN		17
+ 
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+index e6b7e8f82..f640c6c8a 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+@@ -383,6 +383,7 @@ void iavf_configure_queues(struct iavf_adapter *adapter)
+ 
+ 	max_frame = LIBIE_MAX_RX_FRM_LEN(adapter->rx_rings->pp->p.offset);
+ 	max_frame = min_not_zero(adapter->vf_res->max_mtu, max_frame);
++	max_frame = min(max_frame, IAVF_MAX_FRAME_SIZE);
+ 
+ 	if (adapter->current_op != VIRTCHNL_OP_UNKNOWN) {
+ 		/* bail because we already have a command pending */
+
+---
+base-commit: 39938b43216c6b673630304413616042d6cced3f
+change-id: 20261209-iavf-v2-fa1fc4346e30
+
+Best regards,
+--  
+Dave Butler <david.butler@appgate.com>
+
+
