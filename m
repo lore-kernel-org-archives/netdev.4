@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840679;
-	b=cxijEt9FrlzZk8ABJuO7j1cV8omlXdNBLh0ZPe/HTZtWEWnFcyhluSZFAYlokHqgzwyu
-	 kaoqcuAvYM2BnpaqOKW9GRjmc+vFVypkSaJAeRieI3NZGJaYuXnNyLhRqKO+oxnbcZoQJ
-	 /RhQHMXvAiUyhQaRQgJCNDuBkBtdmsXEi534Vdltlo6yfpcnw48qXsIovjcm1gThL0llQ
-	 HOtEX9/1E+Gp+MdULptCc+ybcisfwwMkdCysJiXLrpTmPSesXwXvknL9B66JdRrmDjwCk
-	 CxhUJ9bOh55l2oczwm6n0wydRlZT3ZupXi/uR86NmqNX4h/01AwohEfbJ9GWT3ulCng==
+	t=1796840727;
+	b=uThIgwGIk0nTgE1xBtklga8ReoMTkIPM6LzkVX5byDH4pFIPAg9FcWDV2sKkurceMAbV
+	 +LDKsxJf4Zk4/ABz9iLGieWfOzta34l3g4w9VzPIzj3DN+VrmabXeMxHK2U8lbJSEur8r
+	 WaA3JEaOPW6UP0phxUwUEotMcEnaoLQE5lXf03Q00+5FNzBgGuAqTeQOmnYK8no93CFhT
+	 5mQXT92h8dqHC72l28ZTugVh8y+dLCnUMUcbNwuWSF4h9P84n22J54Bl1bntcP5e0hZS1
+	 8sATF1CSJhtVQdB9FJVCKZtXJ1RQBujOIDT2H8D4rIEioLcalX6nADPJDjjNQgS9lrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840679;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E/yLDXtYXOxSYnipjG0KNSPS7rvbqrLoJaKWxNgKdo4=;
-	b=d2dtNPBgSBDRK8kf20/eiLsetRO6eth5hbEHkbAQjcuJy6x1PxhnVsPxo22gSRdFtmTy
-	 okbIUTpgsBhtW1+hl0Rq1qp/pJ5RKluCM7cJaphCiGjs44EnQm77bGwRWLhSOYhdkJWah
-	 +aHzJ5ro2q9A0jQA3rhlMoN87Q3rieAMAAnGWKccC9NOjXo3INLxvzjdBrrmLjURk7QhT
-	 ynygSmX9TCD83WkE88jLF8s45+9Jcc0vj05raq+/LiBb1Fe17fyruSrVPvXEnxEgAkuF4
-	 HmCzHRyS3w8xy+QES+X6+atGfk6PoGXvSPGPhYnRliyAgYfHm5wc+wfZVIRIcslSnRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840727;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
+	b=WPGpYKQeGiAOL3zaP66vPQ7X9RsJnHYfWQu/OVtOB3D6xFACwooNFiS2LBXyVdb1xA2j
+	 2aDKJU3gHTsm82IavpacTaDkOYLcWL0vQ+wO912yf6PCNxBKIv0zB4qcslqDJ5Q/DuqnO
+	 2Y8ksdgousddRzaixOaTGetmCgfvh79XFU7l544OPoQKuH/IbuxMKpynWYKD8fXgwmerm
+	 HCJjrMG0DgqTyyEeCpSOSKSOq9evNCfMxgSWFtdY4tPkqrGn4K3zCQvbVL+lUQRvl7+JN
+	 6LcLRb0M3W85IwHGbZgbUMRE7XgbY77w2V35cLySxJxiIjpqjoWayeUg/K6brEXGSTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP2qNj1b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YupB7HxI;
+	arc=none smtp.remote-ip=209.85.128.226
+Received: from mail-yw1-f226.google.com (mail-yw1-f226.google.com [209.85.128.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2032606A31A;
-	Wed,  9 Dec 2026 18:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7700A606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:25:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7700A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP2qNj1b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FB3D1F0092B;
-	Wed,  9 Dec 2026 18:24:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840679;
-	bh=E/yLDXtYXOxSYnipjG0KNSPS7rvbqrLoJaKWxNgKdo4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LP2qNj1bwFp7y6rmy0dTFyjzV0N9Ztb37/4P22/6lqGgfBznaaMQglpzHkLbbtIb1
-	 +gRAwmiXHJA2oNpFyPPDmvf3RJZHYzmmipTFXbsgsHPnXrDIB+EsAWRmLE//fIPiVB
-	 giET2z3lxsfD5qILB2rhSbLmaLBYktmAYKNBnJ7EjzpNKRIzC34gdKYpczt+7XweBH
-	 4p0ifhJKCGwsmAt+tkVdYqhZTBSqrFRIlDISSOLV0NVieCkD7RNcDTT0tZT1lrNuMO
-	 jDi4ZKnqC6klDeSQSSRgt2wc/YNpdk+NM9G0nJwRwhvhhQO7ZQvRV+El908bsD/sP9
-	 2+w+Sb/RK3lTA==
-Message-ID: <188342a2-423d-4c43-b34a-6fd5a7058aeb@kernel.org>
-Date: Wed, 9 Dec 2026 19:24:33 +0100
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YupB7HxI
+Received: by mail-yw1-f226.google.com with SMTP id 00721157ae682-8b5e346b658so14310157b3.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:25:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796840726; x=1797445526;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
+        b=ZPA2orQrByhrQqwzUVewLrp4Rw9hY9Xmn0mrc2PETVHQCbeNv9IrAtNAXS+UEAKB9b
+         xJLDVaREYc9sngMNc5r/mqvJWhTPT9eNMKYj9PKQNk78raRC8Z7CJphmrr8H6zNZW/Rz
+         8NedML70SxCL4fAW6ICquiQtCn5tVknmtfBGl3kNuFa+KUM+vNoYCUnOzoH9Ru227DBu
+         E5bjdTArukPTL/bvTkq5F19nECcd7KEmMTZ+KwhemrVRjv4bTUMjxwj0BAWmm3bFS5ib
+         IKrmSx/KmDJmI8abPasHVuwwTprZyYZrgmpGLjqYoy6/pQmmE4OKvl9EVAj3rFBYCFvt
+         gzuQ==
+X-Gm-Message-State: APuU4Z8y8OScxfRqhLWRqlV40xGsR5rDjdDZcsrhu1Dey0DAioUNRrM2
+	w6utljyYjczyxrnyJMhUpJyy8PjZ3c7aB6PzXc9v0Mavka8Efk7BzQyBlCXycOif5eiE9yyP8O2
+	VJAzN79esKWxEn0JJuwSkCQYrQ4gZki69/f0a1sKF+rDFPmFo33NAeeuY623JBmhkC+l8SYRF29
+	1sEFITOmsvEl26ABG8OJ2b7lYBbnazcdBgcAAXb782FDFAEiouxVyEAfGViKX+NhNgw3NHtqZMJ
+	cGN5WIyRmraXbw8
+X-Gm-Gg: AZFdTZfvVjwcFCypJBK4ZUrw4IxjUCVDBbjkBmeqnxTbHFyP/vx7TJFWYnuckyk3w+v
+	4+b0whUCauOjnLtRtJDucOR4OX4iVCV4QRzgcojTqRd0EAjIU5gXFchQ5TD2TccwnIH8tB5A7WR
+	p7J8uE/uN00yrHwrkRdVAh1X//0N69n02OgE/HCh9QxfAzHuZHstjQ5hPLcmZMyyt5zPI4CxmiN
+	2SPoJi58KSMHJXcoaDODwUxbUOKktuHO2xN7KFagdhb7S3EjC8i2t6vX40sDMGhgVH3Z+CaCMf7
+	LmwOXE3/7IGEqbmecYRa8yQIkwevE4OpX2c7IQJ5HBThr9YwJBowW1Mz7C9dK7eaW13YXC9aQPC
+	U1bhjxg6lidYODxDvphHtpQfBeZP+VNuh1KKRvWjDcvftcJjMJZz+XuafINhwysiTJFNXGEPoNY
+	ZEAjlFvOU5o0YUKy7uTLpwgMYhvrEKKEYtwDggv+rtMhY=
+X-Received: by 2002:a05:690c:f91:b0:8b0:ac9e:14e8 with SMTP id 00721157ae682-8b7358b286amr22551807b3.7.1796840726459;
+        Wed, 09 Dec 2026 10:25:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
+        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b736693f52sm178207b3.39.2026.12.09.10.25.26
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 09 Dec 2026 10:25:26 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2005ce21so252776185a.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:25:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796840726; x=1797445526; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
+        b=YupB7HxIDsmuu3Kfl+AV6KC+MD5UOV/XQ9pyBHJVw/mDQ/pw+5mRmse6yuSf4g94FO
+         yarbkOflZAh2KW1ujXfIEWYYtG0TbeXA2hUX7gMcsx+9L1P0l3yaypYVaOhygvOVydcL
+         pZd9nOl9oQewS1SaZfICyLvwXth8svPOiWu4U=
+X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr639852185a.1.1796840725755;
+        Wed, 09 Dec 2026 10:25:25 -0800 (PST)
+X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr639847085a.1.1796840725272;
+        Wed, 09 Dec 2026 10:25:25 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4468542sm240166285a.37.2026.12.09.10.25.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 10:25:24 -0800 (PST)
+Message-ID: <be141b5c-cd67-4811-82ed-db16b90b1c41@broadcom.com>
+Date: Wed, 9 Dec 2026 10:25:21 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,266 +104,88 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net: mana: add XDP RX hash metadata
-To: Shradha Gupta <shradhagupta@linux.microsoft.com>, netdev@vger.kernel.org
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+Subject: Re: [PATCH net-next 2/4] net: dsa: b53: Get reset GPIO from device
+ tree
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Jonas Gorski <jonas.gorski@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
  "David S . Miller" <davem@davemloft.net>, Eric Dumazet
  <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>
-References: <20261208064435.759203-1-shradhagupta@linux.microsoft.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261208064435.759203-1-shradhagupta@linux.microsoft.com>
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207221352.64396-1-wafgo01@gmail.com>
+ <20261207221352.64396-3-wafgo01@gmail.com>
+ <2e1563ab-3833-4fa9-9ae6-341829d9516f@broadcom.com>
+ <20261209081407.26294-1-wafgo01@gmail.com>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261209081407.26294-1-wafgo01@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-
-
-
-On 12/8/26 07:44, Shradha Gupta wrote:
-> XDP programs attached to a MANA netdevice currently cannot access the
-> receive RSS hash or its protocol type. They must either recompute the
-> hash or operate without metadata that the hardware has already
-> provided.
+On 12/9/26 00:14, Wadim Mueller wrote:
+> On 12/7/26 14:31, Florian Fainelli wrote:
+>> This is a pre-existing thing, but the GPIO could presumably be on a
+>> sleepable bus so we might need to convert this to
+>> gpiod_set_value_cansleep().
 > 
-> Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
-> programs can use the same receive-hash information as the skb path.
-> Keep the hash value packet-local for coalesced receive completions, and
-> decode the NDIS hash-type bitmask with protocol-specific L4 types
-> taking precedence over L3-only types. Return -ENODATA when no
-> recognized hash type is present.
+> Yes. The reset runs from b53_setup(), so sleeping is fine there. I will
+> use gpiod_set_value_cansleep() and msleep() in v2.
+
+Thanks!
+
 > 
-> Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-> Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> ---
-> Changes in v2:
-> - Use an ordered mapping table for explicit precedence.
-> - Prefer IPv6 extension-header types over their base types.
-> - Link to v1: https://lore.kernel.org/netdev/20261203113055.431519-1-shradhagupta@linux.microsoft.com/
+>> I was concerned this could introduce a regression on BCM47xx systems but
+>> those set GPIOF_OUT_INIT_HIGH and using gpiod_toggle_active_low() does
+>> what we would want.
 > 
->   .../net/ethernet/microsoft/mana/mana_bpf.c    | 52 +++++++++++++++++++
->   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 ++--
->   include/net/mana/mana.h                       |  7 +++
->   3 files changed, 67 insertions(+), 3 deletions(-)
+> Thanks for checking this.
 > 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> index 494267b30..08362c2b0 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> @@ -10,6 +10,58 @@
->   
->   #include <net/mana/mana.h>
->   
-> +struct mana_xdp_rss_type {
-> +	u16 ndis_type;
-> +	enum xdp_rss_hash_type xdp_type;
-> +};
-> +
-> +static const struct mana_xdp_rss_type mana_xdp_rss_types[] = {
-> +	{ NDIS_HASH_TCP_IPV4, XDP_RSS_TYPE_L4_IPV4_TCP },
-> +	{ NDIS_HASH_UDP_IPV4, XDP_RSS_TYPE_L4_IPV4_UDP },
-> +	{ NDIS_HASH_TCP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_TCP_EX },
-> +	{ NDIS_HASH_UDP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_UDP_EX },
-> +	{ NDIS_HASH_TCP_IPV6, XDP_RSS_TYPE_L4_IPV6_TCP },
-> +	{ NDIS_HASH_UDP_IPV6, XDP_RSS_TYPE_L4_IPV6_UDP },
-> +	{ NDIS_HASH_IPV4, XDP_RSS_TYPE_L3_IPV4 },
-> +	{ NDIS_HASH_IPV6_EX, XDP_RSS_TYPE_L3_IPV6_EX },
-> +	{ NDIS_HASH_IPV6, XDP_RSS_TYPE_L3_IPV6 },
-> +};
-> +
-> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(mana_xdp_rss_types); i++)
-> +		if (hash_type & mana_xdp_rss_types[i].ndis_type)
-> +			return mana_xdp_rss_types[i].xdp_type;
-> +
-> +	return XDP_RSS_TYPE_NONE;
-> +}
-
-
-Thanks for fixing the _EX order. But I don't like a for-loop here.
-This is XDP fast-path code, and it runs for every packet where the
-prog reads the RX hash. The loop is a search, not a lookup: an L3-only
-IPv6 packet walks all 9 entries.
-
-By "lookup table" I meant a table that the hash type indexes, like igc
-and mlx5 do. Their HW gives a small encoded type, so they index the
-table with it directly. MANA's rx_hashtype is a bitmask, with a
-separate bit for each NDIS hash type. So, I understood the V1 choice
-of a simple if-statement function.
-
-
-I asked AI, and it suggested using __fls() to find the highest set
-bit, and using that bit position as an index into a lookup table.
-
-The bits come in three groups, one per IP type. In each group, the
-L3-only bit is the lowest bit, and the two L4 bits follow:
-
-   group     L3 bit       L4 bits
-   IPv4      0 IPV4       1 TCP_IPV4      2 UDP_IPV4
-   IPv6      3 IPV6       4 TCP_IPV6      5 UDP_IPV6
-   IPv6 EX   6 IPV6_EX    7 TCP_IPV6_EX   8 UDP_IPV6_EX
-
-So the highest set bit gives the precedence you want: L4 wins over L3
-inside a group, and the _EX types win over the base types. There is
-one exception: the L3 bit IPV6_EX (bit 6) is above the IPv6 L4 bits
-(4 and 5). The fix is to clear the L3 bits when any L4 bit is set,
-which is the MANA_HASH_L4 test that mana_rx_skb() already does for
-the skb path.
-
-This is the untested AI code:
-
-static const enum xdp_rss_hash_type mana_xdp_rss_type[] = {
-	[ilog2(NDIS_HASH_IPV4)]		= XDP_RSS_TYPE_L3_IPV4,
-	[ilog2(NDIS_HASH_TCP_IPV4)]	= XDP_RSS_TYPE_L4_IPV4_TCP,
-	[ilog2(NDIS_HASH_UDP_IPV4)]	= XDP_RSS_TYPE_L4_IPV4_UDP,
-	[ilog2(NDIS_HASH_IPV6)]		= XDP_RSS_TYPE_L3_IPV6,
-	[ilog2(NDIS_HASH_TCP_IPV6)]	= XDP_RSS_TYPE_L4_IPV6_TCP,
-	[ilog2(NDIS_HASH_UDP_IPV6)]	= XDP_RSS_TYPE_L4_IPV6_UDP,
-	[ilog2(NDIS_HASH_IPV6_EX)]	= XDP_RSS_TYPE_L3_IPV6_EX,
-	[ilog2(NDIS_HASH_TCP_IPV6_EX)]	= XDP_RSS_TYPE_L4_IPV6_TCP_EX,
-	[ilog2(NDIS_HASH_UDP_IPV6_EX)]	= XDP_RSS_TYPE_L4_IPV6_UDP_EX,
-};
-
-static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-			    enum xdp_rss_hash_type *rss_type)
-{
-	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-	u16 type = mxdp->cqe->rx_hashtype;
-
-	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) || !type)
-		return -ENODATA;
-
-	/* L4 wins over L3. Needed as IPV6_EX is above the IPv6 L4 bits */
-	if (type & MANA_HASH_L4)
-		type &= MANA_HASH_L4;
-
-	*hash = mxdp->pkt_hash;
-	*rss_type = mana_xdp_rss_type[__fls(type)];
-
-	return 0;
-}
-
-rx_hashtype is a 9-bit field, so __fls() returns 0..8, and the table
-has an entry for every bit. That is one instruction and one load, no
-loop and no bounds check, and the XDP_RSS_TYPE_NONE case goes away.
-The precedence is the same as in your v2.
-
-Can the HW set more than one hash-type bit in a CQE? If it always sets
-exactly one bit, then the MANA_HASH_L4 masking is not needed either,
-and the commit message does not need the precedence rule.
-
-
-Did you test this with the xdp_hw_metadata tool
-(tools/testing/selftests/bpf/xdp_hw_metadata.c) on MANA? It would be
-good to mention the result in the commit message.
-
---Jesper
-
-
-> +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-> +			    enum xdp_rss_hash_type *rss_type)
-> +{
-> +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-> +	enum xdp_rss_hash_type hash_type;
-> +
-> +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
-> +	    !mxdp->cqe->rx_hashtype)
-> +		return -ENODATA;
-> +
-> +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
-> +	if (hash_type == XDP_RSS_TYPE_NONE)
-> +		return -ENODATA;
-> +
-> +	*hash = mxdp->pkt_hash;
-> +	*rss_type = hash_type;
-> +
-> +	return 0;
-> +}
-> +
-> +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
-> +	.xmo_rx_hash		= mana_xdp_rx_hash,
-> +};
-> +
->   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
->   {
->   	u16 txq_idx = skb_get_queue_mapping(skb);
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3..6bfc3cff1 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   	struct net_device *ndev = rxq->ndev;
->   	u16 rxq_idx = rxq->rxq_idx;
->   	struct napi_struct *napi;
-> -	struct xdp_buff xdp = {};
-> +	struct mana_xdp_buff mxdp = {
-> +		.cqe = cqe,
-> +		.pkt_hash = pkt_hash,
-> +	};
-> +	struct xdp_buff *xdp = &mxdp.xdp;
->   	struct sk_buff *skb;
->   	u32 act;
->   
-> @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   		return;
->   	}
->   
-> -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
-> +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
->   
->   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
->   		return;
-> @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   	if (act != XDP_PASS && act != XDP_TX)
->   		goto drop_xdp;
->   
-> -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
-> +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
->   
->   	if (!skb)
->   		goto drop;
-> @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
->   
->   	ndev->netdev_ops = &mana_devops;
->   	ndev->ethtool_ops = &mana_ethtool_ops;
-> +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
->   	ndev->mtu = ETH_DATA_LEN;
->   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
->   	ndev->min_mtu = ETH_MIN_MTU;
-> diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-> index 84afc4199..1085266e3 100644
-> --- a/include/net/mana/mana.h
-> +++ b/include/net/mana/mana.h
-> @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
->   	u32 rx_wqe_offset;
->   }; /* HW DATA */
->   
-> +struct mana_xdp_buff {
-> +	struct xdp_buff xdp;
-> +	const struct mana_rxcomp_oob *cqe;
-> +	u32 pkt_hash;
-> +};
-> +
->   struct mana_tx_comp_oob {
->   	struct mana_cqe_header cqe_hdr;
->   
-> @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
->   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
->   
->   extern const struct ethtool_ops mana_ethtool_ops;
-> +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
->   extern struct dentry *mana_debugfs_root;
->   
->   /* A CQ can be created not associated with any EQ */
+>> Since this switch is likely on a MDIO bus, the MDIO core can already
+>> claim a "reset-gpios" GPIO, can this conflict with your code here?
 > 
-> base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
+> I think no. mdiobus_register_device() only gets the reset GPIO when
+> MDIO_DEVICE_FLAG_PHY is set. The switch is a plain mdio_device, so the
+> core does not touch it. mv88e6xxx also gets its "reset" GPIO in its own
+> probe. On my board /sys/kernel/debug/gpio shows only the b53 user.
 
+Ah indeed, thanks for the reminder.
+-- 
+Florian
