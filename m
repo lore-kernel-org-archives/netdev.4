@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785667;
-	b=FrbINh31jGqV41X3ww6gsGlW3vg/29NcBkhMo9ixPWg8dq2eEilxKze/uxGdYXMBSU8C
-	 dTtilFOESnYLcdVRhXSRaU3dAsP0xlPySSMZhtHK8kKYqSkt4BSKX8nz9CWZvc+drXBgh
-	 rnjVSwCRF4wPRa0mQIm08tFtvjtXGMTcbeKSVPF7YZZr2ZqrJbk/QCbm6vtnQvp8tBudF
-	 p0PqOYCad7Y3YjQLo/AA9Inbi9HRDSINMlmfg3oX7Jt2aJaLx3M/IcF+4JYKdKno4GHd4
-	 AoWm1tu0e20CdBJqi9ij7+Clo0b3tHWNF7nFIGDbswMV8gvFTxWu1sDTsZvHQuxSXbg==
+	t=1796785673;
+	b=cMo6uvjmhxhfVQxtPdbmN2MjsXHoHdV9hZjK55azJS9Ag20FWv4lOGwoWFzTn8ROd00d
+	 VSq2Z+kPLb5nW0yMxVLzKHCAmsaR6Ezud0SxGjQnwT+By5m7zQ38ni86aR3lh1jjCk9GB
+	 oOaF90VM9ejz997ipUY2HlKZETN4vPWrekef7l6IsBmly7toslns6MpxFBmLHusGR8le4
+	 TWoor+za2FmjYgBFKtXTSgRh8gBxtUPEQ7g3jNeGCg8DOcZZjqcd6+mvMcn/uGNx2hJ/7
+	 N4u5nCpppVnmm6n/MHbqLGjd5hArfiysynMo5v7SaU2VNmjvtcIKkVIcmSjt5HetMiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785667;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fev6ENNfr9hoB1RvJ7lIF5IYp4YXN9cSzYbw9oXgWB8=;
-	b=RaM5WLv4toW4Wj3X+JvCLg3tA6rNxEPl5HG6Kj4IE5oo29/wORGKe03rc1Qd9bQOuFh/
-	 NpGTJbHTS8beSFcGuPB3xqby36s/lk6DABPdY6xZp1w7fI4+WgQSuW/QJgLoiPy3LXavn
-	 LcZSYbo/cHdN1vFSKxTSuhea4XTOCBsknezp8kQKBNlqiAj1Pj8DqK5bjqe6dPNj4vPjj
-	 AH52ykuNoyZIwuus0VMImju//PCyZzISfjmnQcqnUMXOIfKqc2fMTOuko6EFrogkDJHbb
-	 avBsYSO7mJgqaylZYyGolarDpt/nXaTbaVrhrdxPU/TYk5ioBZfnsb/DMWD2819WctA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Pws61o4jDhM2k4/v9pV/tZosT/BYt79+QAgzXQVJjqg=;
+	b=x79BpdJTGpiPHwDiKxyWGYambesX0mehFzzWP+9v21VCvFxZ3s18v2dbMwWdwZxDEd4y
+	 8OVs0LOioT+wEFTZvVPZbLDTnYRNgPkFf42b2xcUpGaJAkTdOcZTk0QmuMPr04Oxd/VS+
+	 thtUG63jeIB6aLwC89lTkbWRSvqCLIfR8bAboBQ7OwxfkMXIDtTD3V5JtyBPsEWyu5Xad
+	 +wcAWGJ0YDzqJEkCVDtoVgmy2+HXFaktYdukctkJ8g+j6mDroGvFEzwJlazlPEmp2T3XE
+	 jjkzFJeJ2F3uVpQCRjZlONP3Lgj6RYqZRXIxPXBYAD6Q+76sA7oTFMOfc8VmH0DLMxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GS5l/pPL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RLk9urIv;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 631C5606A31D;
-	Wed,  9 Dec 2026 03:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EF6606A68D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99EF6606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS5l/pPL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0009C1F00936;
-	Wed,  9 Dec 2026 03:07:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785666;
-	bh=fev6ENNfr9hoB1RvJ7lIF5IYp4YXN9cSzYbw9oXgWB8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GS5l/pPLSNFvtFr0A51eCC50rQgKOfXA/llag71BGJqtm5rHZLG+Bcg/4hIS5QoFY
-	 grUc0vrAPjwwkbbFtexIuGEvXQDMKG5UTLWritQuEY2699F0yzxGtuyuNgyTq4H14s
-	 J6DqbnX9bRWuBPqHOX/TFFf/IGbgsbm3v4iEWs5aK855djMa5+Gpls73D5ETHtEe58
-	 2gsfzOfMk/do90MrqgaNs/M2NjyvNeZ6Vf650tL90dZi241b+pU3hAaiRCr5I85+4V
-	 bfqnk6ckcOblWiJ1eazUBU9IikC2XUzJyqhNUaIUkDRQzHEFq07lAXKKu2TIIhFsKX
-	 5QaHhJcFc6bhQ==
-Subject: Re: [PATCH net v3 2/3] net: bridge: switchdev: count an offload only
- after its hwdom is set
-From: netdev-bot+sashiko@kernel.org
-To: koralilgun@gmail.com
-Cc: jiri@resnulli.us, razor@blackwall.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, vladimir.oltean@nxp.com,
- ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, daniel.machon@microchip.com,
- bridge@lists.linux.dev, netdev@vger.kernel.org, koral.ilgun@adtran.com
-Date: Wed, 09 Dec 2026 03:07:45 +0000
-Message-ID: <179678566547.3148.6652381234081284837@kernel.org>
-In-Reply-To: <20261205024943.3657727-3-koralilgun@gmail.com>
-References: <20261205024943.3657727-3-koralilgun@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RLk9urIv
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41f4ca1bfso455985a91.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:07:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796785672; x=1797390472; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pws61o4jDhM2k4/v9pV/tZosT/BYt79+QAgzXQVJjqg=;
+        b=RLk9urIv4rr+VYfF97cuSoHsZap2KbRWWX6FoDEHRIXfhMRJEM7+OHgMTlISjBjC5a
+         6CGNkhKtPfAFKNI1UFQjQ0xthtFSnIE9+wkMfkcs4qaxnTJ+8FUEFZVB8d45j5jdGl6/
+         op5XkSXmVq9SIpI0ccdn31NJ0MEPIuaodxkImpEEI/7v9Y5JNve3YVy/Qj6QIkkFoIDK
+         qoe+aQswFJLU+VfDbVpGkepXrQNMB5V25ml5+upmKQpWvNAJLOSa0ulXRqzBxLGxtABF
+         NkhwKr3YGnP7m9L8FeGUwzH8qb3joktNkCoqLAaXRt5io3As2HTV8Z8yzXCuUfk3JqU4
+         wsLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796785672; x=1797390472;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pws61o4jDhM2k4/v9pV/tZosT/BYt79+QAgzXQVJjqg=;
+        b=wzdRXT/oeO1zrcuV9YN3Dxgvy77GSciSmjoWM7ct3H7hb2doaBGRcuWTUWIh6G6LyZ
+         YMBtZ5NUO8hHtmB+9xkvHPCP+7RdulCHHCAP2r+I1s7/8vih09YEJraAoJusJayCMvim
+         wX/o95hAUlUxtSrEPklB+8kOqikr2Yzt3KvFxLW+nnMJH6EcDiSMinnwSUX2l0L0XFAp
+         hLrnqyVVL68L7FIABIJtKmHtOa+8JA7QvSuKEB4KDicIDWIWcjd0kYKSYpJYU8l16JC/
+         kk23+nZCEo5QJf0MV0ZNMBK3oVjiClVHmCRQreQiZYPR4UM82ysoGEBwP6aXkgHyYExi
+         AGSg==
+X-Forwarded-Encrypted: i=1; AL+hErHLA/q1IYLHKUlE/rUEPxgvMNSoMPrWxW4I4/QlpdCzWwV/kOLoIfclHFlqsrj9gzdsS40lB88=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKYzM26oW/dY9y3/do9AlCSJ5MqEV+cuOME24GPb1ZK00nEYDG
+	Ve1Du54hkVPbdZhdTEbJpWYHna550GrocWjn70n3EIqrmNYBP134qOKYYP9tubdL6N2RR3fg+uJ
+	+wxE+gw==
+X-Received: from pjbsz8.prod.google.com ([2002:a17:90b:2d48:b0:3b8:484f:eafd])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:57eb:b0:3b4:f23:43f8
+ with SMTP id 98e67ed59e1d1-3b86f39b84bmr1770836a91.20.1796785671935; Tue, 08
+ Dec 2026 19:07:51 -0800 (PST)
+Date: Wed,  9 Dec 2026 12:07:21 +0900
+In-Reply-To: <20261209030745.2198852-1-kuniyu@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,79 +78,100 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261209030745.2198852-1-kuniyu@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209030745.2198852-7-kuniyu@google.com>
+Subject: [PATCH v3 net-next 06/10] tcp: Factorise tcp_plb_rehash().
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+We will introduces Generic PLB.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+It will share some code with tcp_plb_check_rehash_ecn() to
+perform rehash, update plb_pause_until, and increment stats.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Let's factorise the common part as tcp_plb_rehash().
 
-- [Medium] net: bridge: switchdev: ocelot_netdevice_lag_changeupper()
-  swallows -EBUSY
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+---
+ net/ipv4/tcp_plb.c | 46 +++++++++++++++++++++++++++-------------------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
---
-
-> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-> --- a/net/bridge/br_switchdev.c
-> +++ b/net/bridge/br_switchdev.c
-> @@ -280,12 +280,13 @@ static int nbp_switchdev_add(struct net_bridge_port *p,
->  	}
->  
->  	p->ppid = ppid;
-> -	p->offload_count = 1;
->  
->  	err = nbp_switchdev_hwdom_set(p);
->  	if (err)
->  		return err;
->  
-> +	p->offload_count = 1;
-> +
->  	if (tx_fwd_offload) {
->  		set_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
->  		static_branch_inc(&br_switchdev_tx_fwd_offload);
-
-[Severity: Medium]
-With this change a failed hwdom assignment leaves p->offload_count
-at 0. That is only safe if every caller of
-switchdev_bridge_port_offload() passes the error on, so that
-br_add_if() tears the port down. The changelog says this holds once
-rocker is fixed, but I don't think ocelot passes it on.
-
-When an offloaded ocelot LAG is added to a bridge,
-ocelot_netdevice_lag_changeupper() calls
-ocelot_netdevice_changeupper() for each lower. That function already
-returns notifier_from_errno(err), and the LAG path then wraps the
-result in notifier_from_errno() a second time:
-
-  - For -EBUSY, the inner call gives 0x8011.
-  - The outer call gives 0xfffffff0.
-  - notifier_to_errno() in __netdev_upper_dev_link() clears
-    NOTIFY_STOP_MASK and gets a negative value. That value is not
-    greater than NOTIFY_OK, so it returns 0.
-
-The upper link therefore succeeds, and br_add_if() keeps the bond in
-the bridge with no hwdom and offload_count == 0.
-
-When a member port later leaves the bond,
-ocelot_netdevice_pre_lag_leave() calls
-ocelot_netdevice_pre_bridge_leave(). That calls
-switchdev_bridge_port_unoffload() on the bond, and
-nbp_switchdev_del() then hits WARN_ON(!p->offload_count). Before this
-patch the stale count of 1 balanced that unoffload, so the WARN is
-new with this patch. It needs all hwdoms in use, so it is not easy to
-hit. It is still the same situation the rocker patch earlier in the
-series is meant to close.
-
-Could the series also fix ocelot_netdevice_lag_changeupper() to
-return the value from ocelot_netdevice_changeupper() unchanged, ahead
-of this patch? And could the changelog's claim that drivers pass the
-error on be checked against the other callers, or reworded?
-
+diff --git a/net/ipv4/tcp_plb.c b/net/ipv4/tcp_plb.c
+index 37c7b6be8763..59e4fe3bfaf1 100644
+--- a/net/ipv4/tcp_plb.c
++++ b/net/ipv4/tcp_plb.c
+@@ -41,30 +41,12 @@ void tcp_plb_update_state(struct sock *sk, const int cong_ratio)
+ }
+ EXPORT_SYMBOL_GPL(tcp_plb_update_state);
+ 
+-/* Check whether recent congestion has been persistent enough to warrant
+- * a load balancing decision that switches the connection to another path.
+- */
+-void tcp_plb_check_rehash_ecn(struct sock *sk)
++static void tcp_plb_rehash(struct sock *sk)
+ {
+-	bool forced_rehash = false, idle_rehash = false;
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	struct net *net = sock_net(sk);
+ 	u32 max_suspend;
+ 
+-	if (!READ_ONCE(net->ipv4.sysctl_tcp_plb_enabled))
+-		return;
+-
+-	forced_rehash = tp->plb_consec_cong_rounds >=
+-			READ_ONCE(net->ipv4.sysctl_tcp_plb_rehash_rounds);
+-	/* If sender goes idle then we check whether to rehash. */
+-	idle_rehash = READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds) &&
+-		      !tcp_sk(sk)->packets_out &&
+-		      tp->plb_consec_cong_rounds >=
+-		      READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds);
+-
+-	if (!forced_rehash && !idle_rehash)
+-		return;
+-
+ 	/* Note that tcp_jiffies32 can wrap; we detect wraps by checking for
+ 	 * cases where the max suspension end is before the actual suspension
+ 	 * end. We clear tp->plb_pause_until to 0 to indicate there is no recent
+@@ -86,6 +68,32 @@ void tcp_plb_check_rehash_ecn(struct sock *sk)
+ 	WRITE_ONCE(tp->plb_rehash, tp->plb_rehash + 1);
+ 	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPPLBREHASH);
+ }
++
++/* Check whether recent congestion has been persistent enough to warrant
++ * a load balancing decision that switches the connection to another path.
++ */
++void tcp_plb_check_rehash_ecn(struct sock *sk)
++{
++	bool forced_rehash = false, idle_rehash = false;
++	struct tcp_sock *tp = tcp_sk(sk);
++	struct net *net = sock_net(sk);
++
++	if (!READ_ONCE(net->ipv4.sysctl_tcp_plb_enabled))
++		return;
++
++	forced_rehash = tp->plb_consec_cong_rounds >=
++			READ_ONCE(net->ipv4.sysctl_tcp_plb_rehash_rounds);
++	/* If sender goes idle then we check whether to rehash. */
++	idle_rehash = READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds) &&
++		      !tp->packets_out &&
++		      tp->plb_consec_cong_rounds >=
++		      READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds);
++
++	if (!forced_rehash && !idle_rehash)
++		return;
++
++	tcp_plb_rehash(sk);
++}
+ EXPORT_SYMBOL_GPL(tcp_plb_check_rehash_ecn);
+ 
+ /* Upon RTO, disallow load balancing for a while, to avoid having load
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205024943.3657727-1-koralilgun%40gmail.com
+2.56.1.987.g2ec0ab4260-goog
+
