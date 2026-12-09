@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841860;
-	b=t7lcfYgZNT30GWMdeN9MAvnUIEidhi7eU32+jggDqJ1WLkAj5bXELqNIzKuvvyjzL3vd
-	 w8k+CHkdVhfekIbGQazteLHZI7DT7e3UikYHEM9b8gGVs1510U70cgCUn7wZEmpOeFFFr
-	 dfWGNV0nQazopcHU405c5QvGe6wfxegxfIeKfJW2AoFtg4FMLRjj4Um34zOT/AWU7AqG4
-	 +YhgADi6+IneBWzBw9MiacbB4qeJO3vw0WAcVFCZFDEVIDS5OsJlwcfiHyD0/wmAw8yoH
-	 7rkLtf7wSf0yh1l3zqQEKUkU7oV7bXR8uvTHt9eixqXFU9KZVxH7CEl/filerdy/bHg==
+	t=1796841865;
+	b=HHd7IVVsYy7loO+7a+qdjXAhdwkh+nZA0xD1p/guFfxHgLidNN08KDXJ0eH4vE622qv+
+	 EKQIKN3rODMG+Fnk19S45D9bfGI07qQpEU0HgkkSzxJxH6bpmM4FuQBVIWueAZLv9Z7GZ
+	 K7FLnlB2twN57MmRRMih3eMdMm6BlIntcDjHQHFu9K/Ynph8LqQ1bBpNBKFdOCKf0Vem0
+	 bW7CC48Zkmcml5VqZ4NQ/PPRma0LzTKw+ioYOvJcxidYFZnRSLmyc+ynLuY0I1Rxor3dz
+	 nh80V7P6fSAJOnsbmRpHjRDGxBtnhhsn4ToniGJPMBD5VXWcDhwRPpqhP9Kg8wDrNow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841865;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=S7ogoaktPditnShY6f2s7BZWM3ibGnttrmSo0oQPmVA=;
-	b=d8CXtV9pY+aO/FCYOF1/NpfV6xCQEA1EnP5avuU3O48q/drnnPQ2mYQ2Mgh1xB6idYxo
-	 EwMblTIf0E0wf9TLxFn91i+oNuY89LEuVXnZ8gD5c52Ix9BZLefR9XrFQGb8FcOWRAHbd
-	 z9OoohwMEb4AjhIoiLvsNIGGpupDdJp4+2ZspWwVoAjqnX7tGFIy6odjq78ROWUKMK9xa
-	 Wf794V2AGh5ruH9ErURhpkn3yc3akTxVofOyVY5wMT6WXF7s5zVGHB2FixjLbHsDuWqrc
-	 VcflkLXfQ9dT90jSPvufxgpdbdn7DYhw8OaYUq9qveaF2Uwdxpv+Pz2XZa0vMo+z4kA==
+	bh=3ldOkplWlhgxMt1OwCM7pL+fZKHKjWrJixmCyWCW3SU=;
+	b=rEPxKQvEUQFsqDzj73fFiMHBVHozph5SJzZ6RJOwd9evmSRADWjypRVM5ct1bw16io5O
+	 vQ33kg8YDrWH9On6fUj+YkBB1cc6mEYTKsIkisKz+10PJ42luwP+ymMRzAnysAlp+thf7
+	 9pKAyzm99g7EsEQyp83i9+ac5vhzV+Q3AKUWOUYRLwZMUQFp5hAmEqaGYPM23xDYugcgS
+	 IGi0fNakmjXrBEl6Yh1aYZZRGYFIdWf6N63S1JRKKdIeiLergHBet+issL8QMbjeCGiGK
+	 QA6qrdPQvyGj8zUGSWUjiadDg9DXWsqEMUPAEiLIKRK1hP3DVGhJMj2ZYbQPHSt3bJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbxGYKTw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/yxDotG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7F8606A686;
-	Wed,  9 Dec 2026 18:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8AB3606A69B;
+	Wed,  9 Dec 2026 18:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbxGYKTw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F075A1F00A14;
-	Wed,  9 Dec 2026 18:44:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/yxDotG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4674C1F00A2D;
+	Wed,  9 Dec 2026 18:44:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841860;
-	bh=S7ogoaktPditnShY6f2s7BZWM3ibGnttrmSo0oQPmVA=;
+	s=k20260515; t=1796841865;
+	bh=3ldOkplWlhgxMt1OwCM7pL+fZKHKjWrJixmCyWCW3SU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LbxGYKTwJgBAN58bjFI8z2hu2v5LQf81ybJv0T1+HdZyRzayVIqBz8o/rn5QtgWeF
-	 ACrJkRIy3YD+3LIk3tYQ5bMTiUEGtc7DOM/Qs1VgEp6zxIDXmqoQK1HyWPmBUqOnSk
-	 4NiTGC0nHv3JnWLwQ0GVatm/hymVCODwUCUjhIwdqj7ysgS79IAlFjVSEnCpajZqiD
-	 tXXIvy4tco3MuDLUKixfkX66nmmXy4fkVuUvSvwSbjpGpZRKp2C26COAMEnQ1q8HCY
-	 Kojub4ZEfeCXPqJr/qLc4hHQBXoWQJ304RsEM6QELglvKKQyLFCRG+uQx8uyjhGe/7
-	 hb/E0U/tW65wA==
-Subject: Re: [PATCH net-next 06/13] dt-bindings: net: mediatek,net: add
- ralink,rt3883-eth
+	b=e/yxDotGn5zVXaNbGlIp3wMqqmEF7I4MJ40SqndX3KyDWZ8s5W6z2fhhraBoY2XeM
+	 39vjr2vTO40N+bfmm1zam9NpGb5AXb7HPFAhDSlSs+EeLD5mKCxA/CFhxTzq2Zp0AH
+	 Lwo4w6MXYuSDQ5oLTjZFsGXXkv6hgxuo3C4V9YPfsgYOtMd5TLtffkgh0v9MWHYLHM
+	 pVRXJb8obDrvW0x7r1X+WDna5J7XnP1hqlw198KGDBBNK2jhzWu6I24vovo9WArtMj
+	 474+9A8Z6FAZggwgsJLsOeRJMU8Mhs92SSxFAjUurdi8rDg9FgWmowZwKPes2QrDaN
+	 UUJoMzeEzfpPg==
+Subject: Re: [PATCH net-next 10/13] dt-bindings: net: mediatek,net: add
+ ralink,rt2880-eth
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:18 +0000
-Message-ID: <179684185851.3148.5451884359914007059@kernel.org>
-In-Reply-To: <20261205172152.3142989-7-hjf3108@gmail.com>
-References: <20261205172152.3142989-7-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:23 +0000
+Message-ID: <179684186380.3148.16168775703565241183@kernel.org>
+In-Reply-To: <20261205172152.3142989-11-hjf3108@gmail.com>
+References: <20261205172152.3142989-11-hjf3108@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,121 +74,52 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The new `ralink,rt3883-eth` branch in
-  Documentation/devicetree/bindings/net/mediatek,net.yaml only limits…
-- [Low] The concern is that this patch documents `ralink,rt3883-eth` in
-  the compatible enum of…
+- [Low] dt-bindings: net: mediatek,net: omit wed-pcie/sram/infracfg bans
+  on rt2880
 
 --
 
-dt-bindings: net: mediatek,net: add ralink,rt3883-eth
-
-This patch adds the ralink,rt3883-eth compatible to the mediatek,net
-binding. It adds an rt3883-specific allOf branch that limits interrupts,
-clocks and resets to one entry each. It also adds rt3883 to the shared
-Ralink branch that forbids mediatek,ethsys and mediatek,wed.
-
 > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> index a7291852bf65b..5c3ec3b3a4833 100644
 > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
 > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> @@ -25,6 +25,7 @@ properties:
->        - mediatek,mt7981-eth
->        - mediatek,mt7986-eth
->        - mediatek,mt7988-eth
-> +      - ralink,rt3883-eth
->        - ralink,rt5350-eth
+> @@ -445,7 +446,9 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: ralink,rt3883-eth
+> +            enum:
+> +              - ralink,rt2880-eth
+> +              - ralink,rt3883-eth
+>      then:
+>        properties:
+>          interrupts:
 
 [Severity: Low]
-At this commit, of_mtk_match[] in drivers/net/ethernet/mediatek/mtk_eth_soc.c
-has no entry for ralink,rt3883-eth. The enum also takes only one string, so
-ralink,rt5350-eth can't be used as a fallback. Is that intended?
+The commit message says RT2880 has no ethsys syscon and no WED. This
+block, which now also covers ralink,rt2880-eth, only disallows
+mediatek,ethsys and mediatek,wed. It still allows mediatek,wed-pcie,
+sram and mediatek,infracfg.
 
-A later patch in the series, "net: ethernet: mtk_eth_soc: add RT3883
-support", seems to resolve this by adding:
+The MediaTek blocks in the same file reject these properties where
+they don't apply. The mt2701/mt7623, mt7621, mt7622 and mt7629 blocks
+all set sram: false and mediatek,wed-pcie: false. The SoCs without
+MTK_INFRA set mediatek,infracfg: false.
 
-	{ .compatible = "ralink,rt3883-eth", .data = &rt3883_data },
+The driver points the same way. In mtk_eth_soc.c, rt2880_data uses
+RT3883_CAPS, which has neither MTK_SRAM nor MTK_INFRA, and it sets no
+offload_version. So none of these three properties means anything on
+RT2880. Leaving mediatek,wed-pcie allowed also contradicts the "no
+WED" statement in the commit message.
 
-That entry has its own RT2880-family register map and caps, so no fallback
-compatible is needed. No in-tree DTS uses the string before the driver
-entry is added, and adding the binding first is the usual order, so this is
-probably fine as is.
+None of this breaks valid RT2880 nodes. The problem is that
+dtbs_check will accept an RT2880 node carrying any of these
+MediaTek-only properties without complaint. The later rt3050 patch in
+the series doesn't close the gap either.
 
-[ ... ]
-
-> @@ -440,11 +441,41 @@ allOf:
->          mediatek,wed:
->            minItems: 2
->  
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ralink,rt3883-eth
-> +    then:
-> +      properties:
-> +        interrupts:
-> +          maxItems: 1
-> +
-> +        interrupt-names:
-> +          maxItems: 1
-> +
-> +        clocks:
-> +          maxItems: 1
-> +
-> +        clock-names:
-> +          items:
-> +            - const: fe
-> +
-> +        resets:
-> +          maxItems: 1
-> +
-> +        reset-names:
-> +          maxItems: 1
-> +
-> +      required:
-> +        - resets
-
-[Severity: Low]
-Should this branch also forbid the properties that only the newer MediaTek
-SoCs have?
-
-For rt3883, neither this branch nor the shared Ralink branch below rules
-out sram, mediatek,infracfg, mediatek,sgmiisys, mediatek,wed-pcie,
-mediatek,hifsys or power-domains. The shared branch only has:
-
-    then:
-      properties:
-        mediatek,ethsys: false
-
-        mediatek,wed: false
-
-(The else branches of the mt2701/mt7623 and mt7622 blocks already rule out
-mediatek,pctl and mediatek,pcie-mirror.)
-
-The mediatek,mt7621-eth branch is the closest single-interrupt variant, and
-it does forbid them:
-
-        sram: false
-
-        mediatek,infracfg: false
-
-        mediatek,wed: false
-
-        mediatek,wed-pcie: false
-
-As written, an rt3883 node containing something like
-mediatek,sgmiisys = <&x>; or sram = <&y>; would pass dt_binding_check. The
-driver would ignore it, because RT3883_CAPS is (MTK_RGMII | MTK_SHARED_INT |
-MTK_SOC_RT2880) and has no MTK_SGMII, MTK_INFRA or MTK_SRAM.
-
-The gap is still there at the end of the series. It also affects
-ralink,rt2880-eth and ralink,rt3050-eth, which "dt-bindings: net:
-mediatek,net: add ralink,rt2880-eth" and "dt-bindings: net: mediatek,net:
-add ralink,rt3050-eth" add to the same two branches. ralink,rt5350-eth
-already had the same gap before this patch.
-
-[ ... ]
+The gap already exists for ralink,rt3883-eth and ralink,rt5350-eth.
+Would you add the three false constraints to this block, either in
+this patch or as a separate fix earlier in the series? Or is there a
+reason they were left out for the Ralink parts?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
