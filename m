@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789371;
-	b=OJr0UJ5pcHmUO6SJBQ1vbs88NeJ+EkWuD/DAfci898idi93IeINghlNF/nhDP/Gehq2F
-	 LVtMvLPmR8JfdNDdGVtEqlwGNV+w8e9Lxz7zlzcYsLrdbHB5wM4xj63OlaE4kEylUNPoF
-	 Zk5XdyNsaalCyP0Nceb+CA4GZnCY8w7BizeFm6P/cAlFeaTwvKyrOSJbwmQzrCDkg5/3q
-	 zKjIIwzAqfhzvoXSEpwwuBAwGDYOzMyAdR9+9u3oidQ1H5gGbHBqCnO8RwuUEWQ3z9yW1
-	 YGtPUtsXFhGrdyLb3eCnK5J7qdFqLxdRyb3p03PKlQ9DYEov0DWY3H3fxdL8VrLqx5w==
+	t=1796789372;
+	b=oW/I34HsZxEIB+u2PThgY7DkXsMe3P9sveZXu1pbljkgAtU/FPZYHT1kGjvePPlcXhX5
+	 iSd/IssHmw0Zxxq+YE6OYLIPsHfvkyVrx48aCPLXr0i2/P78EsjSFpaU3URK6NzMYnYgp
+	 zv28x9so1i34Ay9KpubrjIz7rFAZrM2aTF/tFcNquQy7U0F6xyF1hX7DG3hyQZC05bJrQ
+	 rAcCIFDnQZe85g9bwDcryo9eGLtT78KRYWBlF6HVtsMZhmIN09YM1HTd4boU3qYhZP2Fb
+	 0AlXmVfMXutSv7cBBLGdIHEYz3A7YaJV4zRCbWxtzlLf2BOdKnhqvVhoFf8k8YvbXkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789372;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=mq7xEjLDCJFmdpEWPpGgXnMAGn07hAaKiPxzlNYQn1A=;
-	b=rDtRdE55hkP1S7X7ruLb1JUG472h4BsSnWgSWSuUPOBxUFp2hGS/WduxpldyEK/8xTiE
-	 ylgvUhb5e6gIqocPpP5CzXKIDajyf8SnAxOlvNZ/Q1wCB0VmM+Vf4Ph14v2+rPYwm3yE7
-	 57epXlNOYXEjiKbGK2cYcxtGswaVDEXM+GonBIg7FjSNO98ctZzbr0V92F8Tlmg/VJK4i
-	 sqkmTueHoXGOMHfjtXInnUcad5S1TtlwsulKOMccrjvP3A0tUSqgzaML2d2q0ii3hyVFJ
-	 gIdjY/K1NYlQKBzUm82+J8bQ+7zptDlNNadmz4rQwARI/MbZTfEGu4o/gm54EcsmrwQ==
+	bh=IjX2xd8zv4ElUggjI9PO6UduLlyqiuz926q2+39zQuw=;
+	b=xGuWjvQuraW+hKTa8Fn9tZgWsr2sjo9+PhaVrTiQqxgHUGfhiGw66iux/CRX+He8rJLP
+	 UckKdtX33SSkz37i+0x0tCldL/IioI3raW3bCCaxuG0Kp9PesutCSf4lGHTPsdRw1Scoc
+	 C/R1dse1SeRCTcyg+vwgooIAp3IQW4wb2/+SNz3aMw/RX38Su6FnO5NF/iLHMpM5lUxG9
+	 /YxMpSj6kLZS4DAt0f3Bs+Upu2ET4E9IakdPJdL7nfhybkLoF97sw9GxlCPkxZRm1z6bx
+	 qiGReqw6kUSnmGuHM2fmuudconQ7kSowDA1hkcYMcSqhS56TNizqmwug1r7m9cXLndA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZdPbPsEc;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aqR19z5B;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4264D60A2610;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE06760A2605;
 	Wed,  9 Dec 2026 04:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4264D60A2610
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE06760A2605
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZdPbPsEc
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aqR19z5B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796789369;
-	bh=YS6ZVey39ltoesm31WVtHSkNBGi4CP4xb19PobK+XrI=;
+	s=mail; t=1796789370;
+	bh=lVfZ/F6qaAyqL9zfzQNVT6kb/gpnSy+7ycMBf5NvBIc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ZdPbPsEcyHtzV0+iFMhVBGt12I6wr7cOlNkRilIfaxYnsl4J30MpsKmC76f9R33wC
-	 gBtgimlrILnH1CkUzaczMFepnzWY9FjSDGMiHTn7x5TaidzfyAKpVbqp1Iyz+8xm6V
-	 pfUAb8pqGO8mVMHvT/5mD9SOMXOHawthFvjp6SSeHYh2SKnMpMqPOueF0+HQCKro1U
-	 bk3UcIkOn7sLb9cFxXMJdedm1bbjQ+t/ouZwEJUiGLSupTj9hHYVoeFAu2DGmYy/BN
-	 lwmWpKbdKeB64xAUt8ZMnbPzIuxbiq5sIyinDl7lmk8+4qOsFKkU97UJzQMjj5FhXL
-	 DUXkt6I21WTFg==
+	b=aqR19z5BuAqzDDrjO5X15kgUpF7wViiBFikfJlWjGiQWbzi+Iz3tBCF3BPwRyV2Qi
+	 jimuVsZy4PsElEKNhlaSUAFzcZFsu8vij3xL5HgQa5mYi5fS7Z0gFs5tzpEC1+Ezju
+	 sZWbXYd0GKa4/m2ASXNfSjUBdb2nz9YHWnvpExErm2nh8JN6K0Q9aQY8MJ6PVoPDMh
+	 7hULWyDB3t1qY7tCMiL1GGkoOz5bWvaY2k2tiRE/UOwZO5of6WBu3MBLdxPDFIpxp4
+	 WcQSUOfilpkt3HHwSrZKLPoO8yxNlyndR64pzmg0XPluxASppN5IamD6mjPm4tqwOb
+	 lMFxv9pY+87XQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7F29717E0883;
-	Wed, 09 Dec 2026 05:09:29 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4BE7D17E0939;
+	Wed, 09 Dec 2026 05:09:30 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 06:09:17 +0200
-Subject: [PATCH net-next 16/23] net: phy: as21xxx: Ignore unsupported
- speeds in LED patterns
+Date: Wed, 09 Dec 2026 06:09:18 +0200
+Subject: [PATCH net-next 17/23] dt-bindings: net: aeonsemi,as21xxx: Add
+ AS22xxx Ethernet PHY
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-gen2-v1-16-f38c790f65bb@collabora.com>
+Message-Id: <20261209-as21xxx-gen2-v1-17-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 In-Reply-To: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -80,226 +80,71 @@ Cc: kernel@collabora.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Several LED patterns combine link speed rules, e.g. those for 10M, 100M
-and 1G, or for 2.5G, 5G and 10G, and the rules have to match them
-exactly.  The netdev trigger only exposes the link speed rules of the
-speeds the device supports, though.  Hence the patterns relying on any
-other speed can never be selected from userspace, like the 10M, 100M and
-1G ones on a PHY lacking 10M support, or the 2.5G, 5G and 10G ones on a
-PHY limited to 5G.  The trigger then falls back to blinking the LED in
-software instead.  Reading the hardware control state back also reports
-rules the trigger does not expose.
+AS22xxx is the next generation of Aeonsemi 10G PHYs.  It reports the PHY
+ID 0x7500 0x94a1 while no firmware is loaded and, unlike the AS21xxx,
+this ID is preserved after the firmware is running.
 
-Ignore the link speed rules of the speeds the PHY does not support when
-matching the patterns, and when reporting the rules of the current
-event.  Skip the patterns relying only on unsupported speeds, which
-could otherwise match a request without any link speed rule.
+Document the new ID and require firmware-name for it as well.
 
-This makes the patterns without the 10M rule, added for PHYs lacking 10M
-support, redundant, so drop them.
+While at it, drop the stale 0x7500 0x7500 ID from the description, as
+the AS21xxx exposes 0x7500 0x9410 while no firmware is loaded.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/net/phy/as21xxx.c | 129 ++++++++++++++++++++++++++++++++++------------
- 1 file changed, 97 insertions(+), 32 deletions(-)
+ .../devicetree/bindings/net/aeonsemi,as21xxx.yaml    | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-index 5994ae77d695..ca91db4925ce 100644
---- a/drivers/net/phy/as21xxx.c
-+++ b/drivers/net/phy/as21xxx.c
-@@ -257,11 +257,6 @@ static const struct aeon_led_pattern_info aeon_led_supported_pattern[] = {
- 		.pattern = BIT(TRIGGER_NETDEV_LINK),
- 		.val = VEND1_LED_REG_A_EVENT_ON_LINK
- 	},
--	{
--		.pattern = BIT(TRIGGER_NETDEV_LINK_100) |
--			   BIT(TRIGGER_NETDEV_LINK_1000),
--		.val = VEND1_LED_REG_A_EVENT_ON_FE_GE
--	},
- 	{
- 		.pattern = BIT(TRIGGER_NETDEV_LINK_10) |
- 			   BIT(TRIGGER_NETDEV_LINK_100) |
-@@ -332,13 +327,6 @@ static const struct aeon_led_pattern_info aeon_led_supported_pattern[] = {
- 			   BIT(TRIGGER_NETDEV_RX),
- 		.val = VEND1_LED_REG_A_EVENT_ON_LINK_BLINK_RX
- 	},
--	{
--		.pattern = BIT(TRIGGER_NETDEV_LINK_100) |
--			   BIT(TRIGGER_NETDEV_LINK_1000) |
--			   BIT(TRIGGER_NETDEV_TX) |
--			   BIT(TRIGGER_NETDEV_RX),
--		.val = VEND1_LED_REG_A_EVENT_ON_FE_GE_BLINK_ACT
--	},
- 	{
- 		.pattern = BIT(TRIGGER_NETDEV_LINK_10) |
- 			   BIT(TRIGGER_NETDEV_LINK_100) |
-@@ -1106,11 +1094,88 @@ static int aeon_led_brightness_set(struct phy_device *phydev,
- 	return data->led_ops->set_event(phydev, index, event);
- }
+diff --git a/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml b/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml
+index 69eb29dc4d7b..14f4cc96b357 100644
+--- a/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml
++++ b/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml
+@@ -4,17 +4,22 @@
+ $id: http://devicetree.org/schemas/net/aeonsemi,as21xxx.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
-+/* Link speed rules the patterns may be made of */
-+#define AEON_LED_LINK_SPEEDS	(BIT(TRIGGER_NETDEV_LINK_10) |		\
-+				 BIT(TRIGGER_NETDEV_LINK_100) |		\
-+				 BIT(TRIGGER_NETDEV_LINK_1000) |	\
-+				 BIT(TRIGGER_NETDEV_LINK_2500) |	\
-+				 BIT(TRIGGER_NETDEV_LINK_5000) |	\
-+				 BIT(TRIGGER_NETDEV_LINK_10000))
-+
-+/* The netdev trigger only exposes the link speed rules of the supported
-+ * speeds, so return the other ones, to be ignored in the patterns.
-+ */
-+static unsigned long aeon_led_ignored_speeds(struct phy_device *phydev)
-+{
-+	struct ethtool_link_ksettings ks;
-+	unsigned long speeds = 0;
-+	unsigned int mode;
-+
-+	for_each_set_bit(mode, phydev->supported,
-+			 __ETHTOOL_LINK_MODE_MASK_NBITS) {
-+		ethtool_params_from_link_mode(&ks, mode);
-+
-+		switch (ks.base.speed) {
-+		case SPEED_10:
-+			speeds |= BIT(TRIGGER_NETDEV_LINK_10);
-+			break;
-+		case SPEED_100:
-+			speeds |= BIT(TRIGGER_NETDEV_LINK_100);
-+			break;
-+		case SPEED_1000:
-+			speeds |= BIT(TRIGGER_NETDEV_LINK_1000);
-+			break;
-+		case SPEED_2500:
-+			speeds |= BIT(TRIGGER_NETDEV_LINK_2500);
-+			break;
-+		case SPEED_5000:
-+			speeds |= BIT(TRIGGER_NETDEV_LINK_5000);
-+			break;
-+		case SPEED_10000:
-+			speeds |= BIT(TRIGGER_NETDEV_LINK_10000);
-+			break;
-+		}
-+	}
-+
-+	return AEON_LED_LINK_SPEEDS & ~speeds;
-+}
-+
-+/* Return the rules a pattern boils down to without the ignored speeds, or
-+ * 0 if it only relies on ignored speeds and thus cannot be selected.
-+ */
-+static unsigned long aeon_led_pattern_rules(unsigned long pattern,
-+					    unsigned long ignored)
-+{
-+	if ((pattern & AEON_LED_LINK_SPEEDS) &&
-+	    !(pattern & AEON_LED_LINK_SPEEDS & ~ignored))
-+		return 0;
-+
-+	return pattern & ~ignored;
-+}
-+
-+static const struct aeon_led_pattern_info *
-+aeon_led_find_pattern(struct phy_device *phydev, unsigned long rules)
-+{
-+	unsigned long ignored = aeon_led_ignored_speeds(phydev);
-+	const struct aeon_led_pattern_info *info;
-+	unsigned long pattern_rules;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++) {
-+		info = &aeon_led_supported_pattern[i];
-+
-+		pattern_rules = aeon_led_pattern_rules(info->pattern, ignored);
-+		if (pattern_rules && pattern_rules == rules)
-+			return info;
-+	}
-+
-+	return NULL;
-+}
-+
- static int aeon_led_hw_is_supported(struct phy_device *phydev, u8 index,
- 				    unsigned long rules)
- {
- 	const struct aeon_phy_data *data = aeon_get_data(phydev);
--	int i;
+-title: Aeonsemi AS21XXX Ethernet PHY
++title: Aeonsemi AS21XXX and AS22XXX Ethernet PHYs
  
- 	if (!data->led_ops || !data->led_ops->set_event)
- 		return -EOPNOTSUPP;
-@@ -1118,17 +1183,15 @@ static int aeon_led_hw_is_supported(struct phy_device *phydev, u8 index,
- 	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
+ maintainers:
+   - Christian Marangi <ansuelsmth@gmail.com>
  
--	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++)
--		if (rules == aeon_led_supported_pattern[i].pattern)
--			return 0;
--
--	return -EOPNOTSUPP;
-+	return aeon_led_find_pattern(phydev, rules) ? 0 : -EOPNOTSUPP;
- }
+ description: |
+-  Aeonsemi AS21xxx Ethernet PHYs requires a firmware to be loaded to actually
+-  work. The same firmware is compatible with various PHYs of the same family.
++  Aeonsemi AS21xxx and AS22xxx Ethernet PHYs require a firmware to be loaded
++  to actually work. The same firmware is compatible with various PHYs of the
++  same family.
  
- static int aeon_led_hw_control_get(struct phy_device *phydev, u8 index,
- 				   unsigned long *rules)
- {
- 	const struct aeon_phy_data *data = aeon_get_data(phydev);
-+	const struct aeon_led_pattern_info *info;
-+	unsigned long ignored, pattern_rules;
- 	int i, val;
- 
- 	if (!data->led_ops || !data->led_ops->get_event)
-@@ -1141,13 +1204,21 @@ static int aeon_led_hw_control_get(struct phy_device *phydev, u8 index,
- 	if (val < 0)
- 		return val;
- 
--	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++)
--		if (val == aeon_led_supported_pattern[i].val) {
--			*rules = aeon_led_supported_pattern[i].pattern;
-+	ignored = aeon_led_ignored_speeds(phydev);
+-  A PHY with not firmware loaded will be exposed on the MDIO bus with ID
+-  0x7500 0x7500 or 0x7500 0x9410 on C45 registers.
++  A PHY with no firmware loaded will be exposed on the MDIO bus with ID
++  0x7500 0x9410 on the C45 registers for the AS21xxx family and with ID
++  0x7500 0x94a1 for the AS22xxx family.
 +
-+	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++) {
-+		info = &aeon_led_supported_pattern[i];
-+		if (val != info->val)
-+			continue;
-+
-+		pattern_rules = aeon_led_pattern_rules(info->pattern, ignored);
-+		if (pattern_rules) {
-+			*rules = pattern_rules;
- 			return 0;
- 		}
-+	}
++  An AS21xxx PHY switches to a model specific PHY ID once the firmware is
++  running, while an AS22xxx PHY keeps exposing 0x7500 0x94a1.
  
--	/* Should be impossible */
-+	/* No pattern describes the event with the supported speeds */
- 	return -EINVAL;
- }
+   This can be done and is implemented by OEM in 2 different way:
+     - Attached SPI flash directly to the PHY with the firmware. The PHY
+@@ -54,6 +59,7 @@ select:
+           - ethernet-phy-id7500.9472
+           - ethernet-phy-id7500.9482
+           - ethernet-phy-id7500.9492
++          - ethernet-phy-id7500.94a1
+   required:
+     - compatible
  
-@@ -1155,8 +1226,7 @@ static int aeon_led_hw_control_set(struct phy_device *phydev, u8 index,
- 				   unsigned long rules)
- {
- 	const struct aeon_phy_data *data = aeon_get_data(phydev);
--	enum aeon_led_event event;
--	int i;
-+	const struct aeon_led_pattern_info *info;
- 
- 	if (!data->led_ops || !data->led_ops->set_event)
- 		return -EOPNOTSUPP;
-@@ -1164,16 +1234,11 @@ static int aeon_led_hw_control_set(struct phy_device *phydev, u8 index,
- 	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
--	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++)
--		if (rules == aeon_led_supported_pattern[i].pattern) {
--			event = aeon_led_supported_pattern[i].val;
--			break;
--		}
--
--	if (i == ARRAY_SIZE(aeon_led_supported_pattern))
-+	info = aeon_led_find_pattern(phydev, rules);
-+	if (!info)
- 		return -EOPNOTSUPP;
- 
--	return data->led_ops->set_event(phydev, index, event);
-+	return data->led_ops->set_event(phydev, index, info->val);
- }
- 
- static int aeon_led_polarity_set(struct phy_device *phydev, int index,
+@@ -73,7 +79,9 @@ if:
+   properties:
+     compatible:
+       contains:
+-        const: ethernet-phy-id7500.9410
++        enum:
++          - ethernet-phy-id7500.9410
++          - ethernet-phy-id7500.94a1
+ then:
+   required:
+     - firmware-name
 
 -- 
 2.56.0
