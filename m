@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819369;
-	b=oxssUzthQC2mWxT3C/m556bC8dPhvBMjmBKK7KHJ9zJwYNzFSnxa2xm8MgVMx6p8s6r2
-	 E+s1l8MvwqsE9p3MFH20l+Ore06g/HVMsak4WcVGvPoxTd4yWFR6JQYFz7QU/tNFhIvJD
-	 gcU2ZqjdcgdBDwUXv/7metIaIvN+eb+O3Ets6GyQWapw/tMPiX7EICp+fzlkzpYtYSGWT
-	 X6vls6fErUoRHpKfBDDztgOhrsdyo/9k65iFMxyf158uDKoDf6AstVx1Mg4tsCdJN+Ajd
-	 b+jkel6MezqL+Z5r2VAHv5UGWw7OaYVORtV4CQ79jlcOzSBMBO9DX35nXbbzJLb1tSA==
+	t=1796819376;
+	b=4FEtWHBl5bdu/jubJLdZx+3+HiTmN1/4Q1o5mpyLa1z4nxtz6lQ0hntbhggUckkXZ55Y
+	 OR6OOiRVhSyez+zBbixJutybG6UrPAuZEaYQ/NWmYJYG6ta0uoqRMQexCT3ryQ2RPXHgh
+	 qGTVXQ+2dEzk8QyduTVyWr34UGgDU+lqnSHBZ/JcoPnWtCGeRe7USXbQakKvqO1dJiIML
+	 dbp7K+eHi11HOv4r9hJEsdpNFdJ5uSGzg+WWDHd9CWwkEYtnejzExE/ibfiEMD/swjFLC
+	 lI1RPPdiufDwDnDCPtOYL3jw21wIYSWSI+3NQf4mmix2UYiUKeRs/gfFzsZZ9HDRakw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819376;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ke+2OV6hdpOIlg9jErMNm5mVivIiszG8K2Ow+xczdnI=;
-	b=qYQSPfRMzEpJD3D8150ouNVmBp9Crfbn/Pw6oCc0cp0CQzKKe89Eew2BpPub7RDfMpdf
-	 ImYbareCcHaOwN6pOWcdaSkt5yxkSlwlgNy8Dtw40Fb1lBGfhrq3DM18raYtq/beMHrhC
-	 f9Evhq07B/Djres+b8wJzELg60ylBGH1MWl4eqtW/FM+YBcqCj4jnHRfQm/3MOAadouOu
-	 yHexQiKrUBNC8bpDpfSHGb0hlG5rjWYATiA/LTnZCjntzDVVY72q9b1YWtd4kYJMfJwAz
-	 NfyuCGqmNK4od8JbRrLpFDbHOHO1fVN7K+kClVfpYMn9hCOp8CwY06vu1H4nd2TW6hw==
+	bh=zZT2ExQO4oihO0ENiszhpGJSVgrCkxFEBISe2K2f4Jo=;
+	b=sHt22UGyW0R7rSILRqXK8zoH5sUcUnn+q4B/dU4r/E+knuzFH501XZ763V530g6mmpAL
+	 MAZtzgG3/A/ofkdIYGouLRoGkerJtGELeD61OKGJw/y0HR7cCJNKdePF4wyL/fW678/9I
+	 7Oebqekbo9bY1Fk7UWnuxQMQptyDIid6KMWc4+7rXKm+TbZK9KGSmOH7UCmEOfMKvS3j5
+	 oSFh3L4psWMJYMCUFtQZq2Cxu9rWgKzM+/GsM1FI9vNjH3BFeQPwSOy1swzDL4kVVUoDk
+	 NQqaw4WJmfXLbBWJtNEpeIdWgJi+8sds+s7wHCDQTVk42jfs4E7TnU+LasR7AOnShGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdlmpJ1S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcjBYBqs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF851606A32F;
-	Wed,  9 Dec 2026 12:29:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54531606A32F;
+	Wed,  9 Dec 2026 12:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdlmpJ1S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA461F00936;
-	Wed,  9 Dec 2026 12:29:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcjBYBqs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06E01F0092B;
+	Wed,  9 Dec 2026 12:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819368;
-	bh=ke+2OV6hdpOIlg9jErMNm5mVivIiszG8K2Ow+xczdnI=;
+	s=k20260515; t=1796819376;
+	bh=zZT2ExQO4oihO0ENiszhpGJSVgrCkxFEBISe2K2f4Jo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jdlmpJ1Szu4qmm8Gn1jqLhkoVE1+SQ5w8y5BfP8j/lI0cTsXyYL2fY3NaDVcxiXQR
-	 cFVdOUyU8I+jBplu3FIcKrCsGyIiFJpx6hAuujcA4/GzfwnKZIBp/egx+43K0D/Dwo
-	 491xHFZctYqRVzIDRX5BDIMfiGfTlGl/erzKl+Wi81Urkwmi9X+Nxkt2IKVIDY77M2
-	 eZMd5iGuzvMngW16Iu5dCyqfAX9MQlCHznYyYUttE7CmUzrsIpTNA+Pd92CJm7PAc4
-	 iSTgccfNvOBCLOvjMh7nImoMdD/+llmTSN7mzLVWFpvevQ+YY4Wot5f172MjdBDUzm
-	 dlINjv1bIYFtA==
+	b=FcjBYBqsX9kHSEITlKy9x50uyBESWBjqvkecdZ6TNtqqS4twdCDwm5utmRTZzgjIH
+	 0VO886VyJ2MA9Fxss6cO0WWsJFJM2hxVKbS31B1ImZtjjA8Rd+52yKVRZkIGwezNqb
+	 Df9+nE+afPktLI27XmVpleaZP8WReCHlI/9Urr49taFVbc+IMhBsCJaqiuVSCGcqxh
+	 jWl4/RQVLYJ/WDrxU/5FO2QGiWpllVPAOyXMhA3dDqaJhMtFRj4N/fkc+R2w1wS2zQ
+	 9BO8I5UtrwUmQz5/5Ipxw2xrNtqs58dM2l3eexlqf8HD3ui9obu817LBZ6l3q84wqn
+	 2iky7id/A/+4Q==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 09 Dec 2026 13:28:47 +0100
-Subject: [PATCH net 1/9] mptcp: arm the rtx timer if a push leaves data
- behind
+Date: Wed, 09 Dec 2026 13:28:50 +0100
+Subject: [PATCH net 4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM
+ listeners
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-1-60e7d20d3bb6@kernel.org>
+Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-4-60e7d20d3bb6@kernel.org>
 References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -67,103 +67,90 @@ Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev,
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3691; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=c8K4giF1Vx/ApZEKb/uCTaYoGWftL1/O2edL6arzfmo=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPafMnHAm1NU2Utvb0TYpPWKfIlOZOHfOhvvb7vb8P
- DcxW2VJRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwERWqTMy/Dh/SPT0+UONeQki
- xlZr3fbXRd5NfMD8LSPM5rJmpRzjGob/fnvYJilbvorkWzV/7YcZYvpPpjTmC5veMo7ZkaDl3PK
- RCQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3473; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=e53i61orBFU/24XpcUN0vo/bEJSSDEvirCv6TPaVaLc=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPWeG2605+et07UIuidqv31IOXr0TcIBVseLsofSEf
+ 5tEFkZ+6ChlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZjIXldGhhO2Ny+t2hZjvPnj
+ 4y+TmH5mRQdyzei9pM6dw328WOF1lxMjw7s50RHb1+9/mSHPmJT04Pw3RakjRtNPCp5U4HZMup6
+ +gQcA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
 From: Chris Mason <mason@kernel.org>
 
-In a memory shortage, send() on an idle MPTCP socket can succeed but
-leave its data unsent, and the connection stays stalled after the
-shortage has ended.
+With SYN cookies enabled, a port-based MPTCP signal endpoint can stop
+accepting new subflows until it is deleted.
 
-send() puts its data in the write queue of the MPTCP socket, and the
-push to a subflow leaves the data there if the memory charge to the
-subflow is refused or no skb can be allocated. A push that leaves data
-in the write queue has to be tried again, on the acknowledgment of data
-in flight or from the handler of the MPTCP retransmission (rtx) timer.
-But __mptcp_push_pending() and __mptcp_subflow_push_pending() arm that
-timer only if they have pushed data, so with no data in flight and no
-timer pending, the data waits for another event, such as the next
-send().
+Nobody calls accept() on the listener that the in-kernel path manager
+opens for such an endpoint, so it must create only MP_JOIN subflows,
+which never enter the accept queue. The listener is marked pm_listener,
+and since commit 3d041393ea8c ("mptcp: prevent MPC handshake on
+port-based signal endpoints") subflow_check_req() refuses a SYN with no
+MP_JOIN option on it. But a SYN cookie does not record the MPTCP option
+of the SYN, so mptcp_subflow_init_cookie_req() picks the kind of child
+from the options of the ACK, without looking at pm_listener:
 
-The fix used here is to also arm the timer, in both functions, if unsent
-data is left in the write queue.
+    ACK with a valid cookie and no MP_JOIN option
+      creates a plain TCP child, or an MPTCP one if it has MP_CAPABLE
+        which stays on the accept queue until the endpoint is deleted
+          once the queue is full, the listener drops MP_JOIN SYNs too
 
-This does not help a socket that has fallen back to TCP, as its rtx
-timer is disabled since commit e2ab913f68c7 ("mptcp: do not reschedule
-the RTX timer for fallback sockets"). A later fix will avoid a refused
-charge in this case, but not a failed skb allocation.
+These children also hold a reference on the netns: since commit
+724ee40d2dda ("mptcp: pm: don't let listeners pin their netns"), they
+are what keeps it alive for ever once its last process is gone, unless
+somebody deletes the endpoint, as noted by Clashiko on that commit.
+
+The fix used here is to refuse an ACK with no MP_JOIN option on such a
+listener in mptcp_subflow_init_cookie_req(), so that the request sock is
+freed and the ACK is dropped.
 
 This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-with fault injection: one skb allocation made to fail during a send().
-Without this patch, the data accepted by this send() was only sent with
-the next one, 60 seconds later here:
+VM, with the reproducer shared with the original version of this patch:
+a client sent 1025 ACKs with valid SYN cookies and no MP_JOIN to the
+listener of such an endpoint. Without this patch, its accept queue
+stayed full, and another client could not create its additional subflow,
+even 130 seconds later:
 
-  3.007 s: CLIENT send() of 1,000 bytes returned 1000. Allocations that were made to fail in it: 1
+  TCP: request_sock_subflow_v4: Possible SYN flooding on port 10.9.0.2:6666. Sending cookies.
   [...]
-  63.008 s: CLIENT the second send(), of 100 bytes, returned 100
-  63.008 s: SERVER has 1200 bytes
-  RESULT-FAILSLAB [...] the_1000_bytes_at_the_server_at=never [...]
-  [...] arrived_before_the_second_send=no [...]
+  C2         4.007  [130 s after C1 has gone] RESULT: subflows established 1, in SYN_SENT 1, the service works
+  --- V, after that try of C2
+      listener 10.9.0.2:6666 Recv-Q 1025 Send-Q 1024
 
-Fixes: 2ea6190f42d0 ("mptcp: schedule rtx timer only after pushing data")
+With the same reproducer, adapted to delete the namespace of the
+listener after a few of these ACKs, this namespace was not freed:
+
+  srv: listener of the endpoint: Recv-Q 4
+  srv: deleted, then NOT taken down after 60 s
+
+Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Commit message: sockets that fell back to TCP are not
-  covered + how the issue was found, and its symptoms. ]
+[ Shorter comment, the details are in the commit message. Commit
+  message: how the issue was found, its symptoms, and the netns pinned
+  by the queued children. ]
+Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ net/mptcp/subflow.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index cef861ea026e..c866fcb72ad0 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1809,14 +1809,11 @@ void __mptcp_push_pending(struct sock *sk, unsigned int flags)
- 	if (ssk)
- 		mptcp_push_release(ssk, &info);
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 3c2aff563575..7e0534d91f0e 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -315,6 +315,11 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
  
--	/* Avoid scheduling the rtx timer if no data has been pushed; the timer
--	 * will be updated on positive acks by __mptcp_cleanup_una().
--	 */
--	if (copied) {
--		if (!mptcp_rtx_timer_pending(sk))
--			mptcp_reset_rtx_timer(sk);
-+	/* also retry later if unsent data is left: no ack may trigger it */
-+	if ((copied || mptcp_send_head(sk)) && !mptcp_rtx_timer_pending(sk))
-+		mptcp_reset_rtx_timer(sk);
-+	if (copied)
- 		mptcp_check_send_data_fin(sk);
--	}
- }
- 
- static void __mptcp_subflow_push_pending(struct sock *sk, struct sock *ssk, bool first)
-@@ -1878,13 +1875,15 @@ static void __mptcp_subflow_push_pending(struct sock *sk, struct sock *ssk, bool
- 	if (copied) {
- 		tcp_push(ssk, 0, info.mss_now, tcp_sk(ssk)->nonagle,
- 			 info.size_goal);
--		if (!mptcp_rtx_timer_pending(sk))
--			mptcp_reset_rtx_timer(sk);
- 
- 		if (msk->snd_data_fin_enable &&
- 		    msk->snd_nxt + 1 == msk->write_seq)
- 			mptcp_schedule_work(sk);
- 	}
+ 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
+ 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
 +
-+	/* see __mptcp_push_pending() */
-+	if ((copied || mptcp_send_head(sk)) && !mptcp_rtx_timer_pending(sk))
-+		mptcp_reset_rtx_timer(sk);
- }
- 
- static int mptcp_disconnect(struct sock *sk, int flags);
++	/* PM listeners only take MP_JOIN, like in subflow_check_req() */
++	if (unlikely(listener->pm_listener) && !opt_mp_join)
++		return subflow_reset_req_endp(req, skb);
++
+ 	if (opt_mp_capable && listener->request_mptcp) {
+ 		if (mp_opt.sndr_key == 0)
+ 			return -EINVAL;
 
 -- 
 2.55.0
