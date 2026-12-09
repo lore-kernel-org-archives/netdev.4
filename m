@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819366;
-	b=DplG3DnFBw5jTI8q5N3+578rwTk4mwPFZn5kwB+PAlqoAaLKTaMiFiYs5BXqoy4VDU56
-	 AlB1+w6J0918zT3HkqsItDURch+zAzLWzskmvSA+7QJ6MwnO8zR+ZKnSWW2IuJ+Zkzn5i
-	 vv7o8pk0TfZvGEe3AT9H4vcTbDuTF0yOLlQC+BTOCfEe9Fc7lmtxWHYoHeL7NA/nX91kL
-	 g4j0na7mn90Jni8jEh3qQuKyLXBOyLhcPfYeFG0F9Q0oyVgIbNKRf3rQNNfZ31WycnWon
-	 hBzRxVHMGKcMGomI9bz06Ru4f4kEDTfQUfqZlBs/+g97eJlyQdgGbs01oXpp8gH9ckw==
+	t=1796819371;
+	b=ihf9TI/2JHLOPIkOElbpxqhPaY3J1pW6xYMm8D1KImna+HfTw7hVXrsWDRSPG8b36jdW
+	 Eeq3cLq+BFvWaXKNtJi0xlCOAtoCxMdDSgBERq/cgDyDGo44YZa6GptSp6prsZTPLMzyt
+	 FHSAT6JiD+G5cJqZJ3wROOFINmrdNcpVjlHsdwZg8XbVWppaML7YGXfUbaXrtOns6kNLj
+	 zs4QFS6QSNKcAVF64HBk4FZ/XBjXRO6bkJenao3lv8snVjiIax3kMzNwMBZdfbiR+TE9I
+	 rMfSmJ7FTBgBprzhW78Z/VJ+Xm1Li2nctBP9cME/htj9qnXVenLx9s9eDIXZUN/Qlbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819366;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Umd95vcz7m7uCsPnf2kwd6CMLDS2GQuuNffosekuaaI=;
-	b=pp5VHWV79HN3dYIHATnbhAWAT6vgRZeNK16enAxRiXui4YBwaUQHIltd0BRTuZeVzY/j
-	 EgPjjk3OzCUef6dKfSgDyW2LkpKMnf964QUMLVTj+gritpvW0oIKctTp/I4v7AD1a7Bj3
-	 JwZ7MZ7j4K5Z320nkA69F+ozb+K4lY2IIniOOxVbP0k/6A4fdIBcyRvanYxGG4EMGBIUl
-	 0AB5AASMUtw9B8qW14rVJBGQ2P/00YEI6r1gQE/z7Ov5S7bSY3xYV4TEfFFYnq0567VNL
-	 e0Bj+bOWTcgTOLX9UNVqsQUi0XBDJAjqoeFKI6/5ooXB697ZSYQFreYljN/FAuX1VNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819371;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YAdW72Et4OXVNPCdgB3FwzeStBkTphUCeJgopS/9zfo=;
+	b=o6Mxp0BrHPBDBantTjHvyqPSohvPvLLbQAzETcZiB1d7h5nEpmTvJazEOYNjq78qBy66
+	 HPwW4a2/x3f8cOomFJr/4mQ6eOVUNTFXzutYxqxsiqEmhkIHnAKisFPEzVcvgrlDImheS
+	 aReJY2EAYmtbXsRmdy+57emi9IGMRByj2SYkwHb/XrxWATkvcku10sLen0jzNydLddh+2
+	 w5USrgV1IKpYZMa/ae0xeXZmZhrdfyfJCJyU+xzgo7RLlz3DBguawMVkyOOhjE85r2lrt
+	 j4ddtgscnRa2NiU7u+1+CfeM1dZWh0ZJXD0U6iUpIlXk5dejmXMcpqwAz50XwaECUlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IzY4X65/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXXKwM8J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442FD606A32F;
-	Wed,  9 Dec 2026 12:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 582BF606A31D;
+	Wed,  9 Dec 2026 12:29:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzY4X65/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1811F0092B;
-	Wed,  9 Dec 2026 12:29:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXXKwM8J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFBB1F0092B;
+	Wed,  9 Dec 2026 12:29:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819365;
-	bh=Umd95vcz7m7uCsPnf2kwd6CMLDS2GQuuNffosekuaaI=;
-	h=From:Subject:Date:To:Cc;
-	b=IzY4X65/8xk+GQASI52tAhdYmFhuHzkr4Oq0CU/1d4w4LSZc94qj10B2xad0D8rKC
-	 vx07wQx95T7PlktLs4RWbTZBKiqc1jNjTSwY+mDsMsF76qiXEq5UBTs41/EHgGv1cg
-	 bvws3muaBj0RpFjGeUESZTkacOgWT2mlRGHlu74qysB/OlUpcHIVhBgMnZL09rGcRN
-	 EuUi9k94Ipnhwdxjc3ZgHnQTpKEuft8F0pWwyNKUfExoBAGs9bxZytyi2tg+KL7hmK
-	 tPkEfUZc7IDyWkoSumvcPl/hxhGfbKsWkQKMf+ola0ISMjko9GGQJl2JqRQaG8AOAR
-	 MoX2qbleeAXhg==
+	s=k20260515; t=1796819371;
+	bh=YAdW72Et4OXVNPCdgB3FwzeStBkTphUCeJgopS/9zfo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=lXXKwM8Jusi1+tZ+nWA9wWEDewTobRmmmcJLOhjxd7kRmxLvewN21F4XZOsmmqPNq
+	 YTKAf1lFcjJKeAxw6AhZouBpTKkjCqYIlCwb04tBILziUIJf2hxAMKSov2K/wKOsbs
+	 cWpkAPXuDN1Dv+NK5d/VIy42YpY87jkrXpE6Bh/rdeUU2UwjS/hHhZzwwQiR1/72xf
+	 2bov20UJtpf0H06+rMF2LFcTEg7D/+ZGemuOr15QGJqltQqCUszQvdR2RE2zlWU9NQ
+	 K6yknOUEglX3TFRv7b5xEAcxtpgBsFyb0SAGKZAcGlb/6gAwFaDXBV0xjJUlr3+q1X
+	 b85KBk2gNYDFA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc8
-Date: Wed, 09 Dec 2026 13:28:46 +0100
-Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
+Date: Wed, 09 Dec 2026 13:28:48 +0100
+Subject: [PATCH net 2/9] mptcp: reset the subflow on abort after fallback
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,86 +54,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2UBbhiv+ivhQY6oRVktTRRj79
- 0X3eC73nAWUm7DCaVig8UdUXsXAHwagRyp3RrkZQ3Dh6IOLWLjjXDtVnEUJs3xZccIRG0WcfMp
- pdORy9GCJ2vh/sMIZzITLPur7+mTqvzCs6wYQ5/n7hQAAAA==
-X-Change-ID: 20261208-net-mptcp-misc-fixes-7-4-rc8-71afa40c0f81
+Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
+In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Florian Westphal <fw@strlen.de>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2587; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=qyfnhkiYucu8KXxpqfA4/4lh8aEx7iukXMaPDnXwHqI=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPXs+bcx5ZqWRm3Qm5sTWBwrxnyqfXvmy6LyRSkCw9
- 7az+3bzdpSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEzkPA8jQ0PwNq7eTPsf2uF/
- 21Lk4n6lLU0uiyywFZv0T/N9ibD3BEaGP1zqvveFZl7VXH6tQvnf05Vuy+4nXrvS7WfVqHBWdTU
- XHwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3393; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=J5NGtjLv0SHvWdB1YnQRPOIYVxXBWP14DAe3c3dEp4g=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPaf9L++ds2vd+RUCWv9255ReavomI13wcuVnlQ0W9
+ vmz/0yY3FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjARwY+MDPtaVC0UnyoFhr5b
+ fbbzM3/+j4abM5ru6KXKb5Ptc1MQEWP4X7Kl5Ih2sW2YkbVZCBuHud6nQzbNqz6Y2k2wYeE/v/I
+ XMwA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Here are some unrelated fixes:
+After a fallback to TCP, closing an MPTCP socket with unread data did
+not reset the connection as TCP does: the data still in the MPTCP send
+queue was dropped, and the subflow was closed with a FIN. The peer then
+got a truncated stream, followed by EOF, without error.
 
-- Patch 1: in a memory shortage, retry pushing the data left unsent, not
-  to stall an idle connection. A fix for a fix introduced in v6.19 and
-  backported to v6.1.
+mptcp_do_fastclose() sends a reset on each subflow, except after a
+fallback: send it in this case too. No MPTCP option is added after a
+fallback: this is a plain TCP reset. In the other cases using it, with
+SO_LINGER set to 0, on disconnect() and when the close timeout of an
+orphan expires, the subflow was already reset after a fallback, via
+tcp_disconnect(), in most states: the reset is now sent as without a
+fallback, also in LAST_ACK or CLOSING, while TCP does not send one there
+once everything has been sent.
 
-- Patch 2: after a fallback to TCP, send a reset when closing with
-  unread data, as TCP does: the peer got a truncated stream, followed by
-  EOF. A fix for a fix introduced in v6.18 and backported to v6.1.
+When a listener is closed, its MPTCP sockets not accepted yet then got a
+second reset from tcp_disconnect(), as already without fallback since
+the commit below: move their subflow to TCP_CLOSE after the first reset
+too, as done for the other subflows. This has been found by an AI code
+review agent (Clashiko), and confirmed with Packetdrill, by counting the
+resets: two in both cases, one with TCP.
 
-- Patch 3: start the close timeout when only the initial subflow is
-  left, and has been shut down, e.g. after a FIN without DATA_FIN:
-  send() or recv() calls stayed blocked for good. A fix for a fix
-  introduced in v6.6 and backported to v6.1.
+This issue has been found by an AI code review agent, while reviewing
+another fix, and confirmed with a new Packetdrill test: an MPTCP client
+falls back to TCP, receives data, and closes the socket without reading
+it. Without this patch, a FIN was sent instead of a reset:
 
-- Patch 4: with SYN cookies, do not let ACKs without MP_JOIN fill the
-  accept queue of the listener of a port-based endpoint: new subflows
-  were then refused, and the netns pinned. A fix for v5.12.
+  v1_connect_tcpfallback_close_unread_data.pkt:19: error handling packet: live packet field tcp_fin: expected: 0 (0x0) vs actual: 1 (0x1)
 
-- Patch 5: close a subflow reset because of a bad mapping, not to keep
-  the connection without subflow, and blocked, for good. A fix for
-  v5.12.
-
-- Patch 6: after an MP_FAIL, send the infinite mapping in a single
-  segment, not to stall the connection. A fix for v5.19.
-
-- Patches 7-9: do not fall back to TCP while old data is in flight, and
-  stop resending data to a peer that fell back: when a middlebox removed
-  the MPTCP options, the stream could be silently corrupted, with data
-  delivered twice, or more. Fixes for v5.19, and for a fix introduced in
-  v6.12 and backported to v5.15.
-
+Fixes: ae155060247b ("mptcp: fix duplicate reset on fastclose")
+Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Chris Mason (5):
-      mptcp: arm the rtx timer if a push leaves data behind
-      mptcp: drop non-MP_JOIN cookie ACKs on PM listeners
-      mptcp: close a subflow reset for a bad mapping
-      mptcp: do not fallback while old data is in flight
-      mptcp: stop resending data to a peer that fell back
+ net/mptcp/protocol.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Matthieu Baerts (NGI0) (4):
-      mptcp: reset the subflow on abort after fallback
-      mptcp: start close timeout on initial sf shutdown
-      mptcp: send the infinite map in a single segment
-      mptcp: don't resend data acked without MPTCP opts
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index c866fcb72ad0..5493f8ec7f31 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2674,6 +2674,10 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 		subflow->lent_mem_frag = 0;
+ 	}
+ 
++	/* also before accept(), not to reset again in inet_child_forget() */
++	if (subflow->send_fastclose && ssk->sk_state != TCP_CLOSE)
++		tcp_set_state(ssk, TCP_CLOSE);
++
+ 	/* If the first subflow moved to a close state before accept, e.g. due
+ 	 * to an incoming reset or listener shutdown, the subflow socket is
+ 	 * already deleted by inet_child_forget() and the mptcp socket can't
+@@ -2692,9 +2696,6 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 	if (dispose_it)
+ 		list_del(&subflow->node);
+ 
+-	if (subflow->send_fastclose && ssk->sk_state != TCP_CLOSE)
+-		tcp_set_state(ssk, TCP_CLOSE);
+-
+ 	need_push = (flags & MPTCP_CF_PUSH) && __mptcp_retransmit_pending_data(sk);
+ 	if (!dispose_it) {
+ 		__mptcp_subflow_disconnect(ssk, subflow, msk->fastclosing);
+@@ -3182,10 +3183,7 @@ static void mptcp_do_fastclose(struct sock *sk)
+ 	mptcp_backlog_purge(sk);
+ 	msk->fastclosing = 1;
+ 
+-	/* Explicitly send the fastclose reset as need */
+-	if (__mptcp_check_fallback(msk))
+-		return;
+-
++	/* Explicitly send the fastclose reset, a plain one after a fallback */
+ 	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
+ 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
+ 
 
- net/mptcp/mib.h      |  2 +-
- net/mptcp/options.c  | 19 ++++++++++++
- net/mptcp/protocol.c | 85 +++++++++++++++++++++++++++++++++++++++++-----------
- net/mptcp/protocol.h | 11 ++++++-
- net/mptcp/subflow.c  | 12 ++++++--
- 5 files changed, 108 insertions(+), 21 deletions(-)
----
-base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-change-id: 20261208-net-mptcp-misc-fixes-7-4-rc8-71afa40c0f81
-
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
+-- 
+2.55.0
 
