@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793643;
-	b=csj48MllnvEOtMvWJZjmgO7Ns1tWc1Uz0VXfzZbjF4jJmfhx6JnQB4ie7gX3Bi3/xypv
-	 blxNv41EeNjO25AptP3ubdnKwPtq2lk8hWUZYE18onJhfiQrp83S2oObKBXPBD8VudbFM
-	 nn3L1wVDa0a91uKw4zfjsj6rw1Ud8iOiTWYBJtlt/Tik2rdvaCxlWkgDHr3BZMhFKh/ot
-	 QlPdSzxKqQDfHtTqPUR2OZR22DPGknq6WiIffHc0V8R324yKAdK427C/u0TQIJvlccIXy
-	 rkcxeRikZussaxMIU2TnTt3IXuMGtLAqYUnlDpmDt8+tpig8iIaBVLUW4cHd9DMFMmA==
+	t=1796793648;
+	b=n5lRuot7z6u7P9osF0UboUnGVFTPm4XrVVCI6XudUn9+d4hJvaUG2X0sCHCWiaHMZ7tp
+	 jzwCtoRM3tpoCncphom+3aaxJU39MfyXoktl9Oi2B0A/N7MJAl9QkYd/4kEvPn8L3JGhV
+	 Bz9O/kjRS4lZtW8AaI0IwsqadTNSuv1QXTWZSusGzHJi6c1F9EGOdg3Fjc48D7fc22ReA
+	 Eb6aopFNj3gyJ5nhkoNADmXziC6x6PIGoa7zKHF/UY3VH/h6FvzKmOeoOCoxtheDJOpfZ
+	 3fPr5HMO9WGVutYhzY9Y9zqtEFRdgqU0KhRkHMe9e4ze970katF2ISMJIzmK503DhPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793648;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=quBh8rnX2cpqWphyuiUw0iF2ce5KZIiWGzqSX5dTe+o=;
-	b=RxKOcHdJ8JWK/Qz+7YgiTu0sbkv8mUaqGqtwjUWQ+cXmND7HMN8Kfy2EUiyJvl+6piZD
-	 +bFAvurRLZ73gs9hWvYHbI5iJstDNbvgIaBNHofMb/0Ob23mhsmFraRXzz3D5HysCueLn
-	 GuBfpL5btbDxTbPDmRXSEdeW7Z9jzPCBFtzS2JxOZ0mYZBqB19djMqD2Ei70TZbccbyGH
-	 Kmy59l/9kJW9efnbkA4zeZjIE/M5zNDfaJN5F65rjVed6f/9dj6uerTrC9kipSFrF1NcT
-	 /MoQbla7pMeyz9iBiq5B8dy3ivt5ot2jzdwhtMzACyQw06CjtYdI3i9viJpSCcYYeCQ==
+	bh=plpiG0sVcmHo0BMsuK66U3d1H/VRKKeKF5vKSdFKdDg=;
+	b=lOMR0DtFIyYxWYjhtMHOLX2bzb/kgF8Ew0itUcpsQt3iZsKV2mgokEi6pjNzFU7Au4ka
+	 B+3/64CTGDYUyYb3cF8Q4nQBXeF8wUYJBPN6aY1h4LCnUvtDNqKrnYduscgSwkaEAAozP
+	 niGaprB9YJUWxdNy1oxiAn2/izDhHCATjf70nGG/7860DzTPoO3j9wCy3Om967HJJdj+p
+	 MNtZWMoQU2FyT4Pbb3uDmmb5BAuYoeukCjJ18KYHOGmU0U3jR6SHZz34+UyfRYlRnscwo
+	 jCxusdrzZA+ZoUKnCDMQAHjK09sGB+HfCJnFsz+Krr5BEP/NT1cFeE6ogMCNxnMDw+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzI+YLah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHSFGziY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B72F606A6AF;
-	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502E8606A333;
+	Wed,  9 Dec 2026 05:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzI+YLah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C5D1F00936;
-	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHSFGziY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06A01F00936;
+	Wed,  9 Dec 2026 05:20:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793643;
-	bh=quBh8rnX2cpqWphyuiUw0iF2ce5KZIiWGzqSX5dTe+o=;
+	s=k20260515; t=1796793647;
+	bh=plpiG0sVcmHo0BMsuK66U3d1H/VRKKeKF5vKSdFKdDg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bzI+YLahQ+Ej2PTiclcweGEEDLsk+0EZuE+jhU2TX7xoArgyrD30Jn3aAXaOQC32D
-	 v5QTbNZBrsaq27VzGv8H0yCl0pKhOkwdqw6TZKiWhCkowGhdIO3pngUtMtK+5qAIzF
-	 lTCrdHBsZe0eiTpOPEc9b3Ncf6SickmtDyTW7ZNyDY5OhlmlfbXG8c4b3sCAC8wbAA
-	 kZsQrLy5V4CvEKI2TTGekFLi3D7dI+fLLKUxweDztAT1K66KIeIU+sZg8/tj8u4xtW
-	 2Tg/Z+wEIYC+AgAsddVyhg5K4RODx1+pKV/kLdH0HaB1vG+2TCIToH8Cj04Bhu948u
-	 vm0kh70kqWxGw==
+	b=iHSFGziY+LXgixBlUlYSE8yJ0bHSlNMgaW5XCe685Nxmzr0gB2YtYMgjK9KbK146R
+	 xuWCetPbxx1gNISxT/9O5C+DcTp2YvYVg4uSHo8nfDIQ6A5MPo4LwCmD5ffKmtb0Qk
+	 5RMRQHimGnmdqWL3iIC5QvkCrL9vLVamac5O+mYpCzqCuRNTMGUufcDNi8+UYxchFD
+	 RY+4B526oDcEln086ZpYBYLXFXaZwxBMdSyKCIwgyO88scASzyO2r1xyJE5ldmYSxG
+	 sLDVl1XNoT7Xmk8Khy0qkgZcSf4dPBi3r6FBVPbMUOaen1IWvhC7w209Y3nd/5CeHb
+	 uVGyCR8sQUcLQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B5D3808236;
-	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D603808236;
+	Wed,  9 Dec 2026 05:20:47 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] keys, dns: Limit the payload dump in
- dns_resolver_preparse()
+Subject: Re: [PATCH net-next v2] eth: fbnic: Support XDP redirect
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679364189.1636849.14597177507992215514.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:41 +0000
-References: <20261202123156.764901-1-x-professor@outlook.com>
-In-Reply-To: <20261202123156.764901-1-x-professor@outlook.com>
-To: Yingjie Wang <x-professor@outlook.com>
-Cc: dhowells@redhat.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jarkko@kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179679364639.1636849.477268778823454285.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:46 +0000
+References: <20261203180924.3862144-1-bjorn@kernel.org>
+In-Reply-To: <20261203180924.3862144-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: alexanderduyck@fb.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ willemb@google.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ kernel-team@meta.com, sdf@fomichev.me, horms@kernel.org,
+ dimitri.daskalakis1@gmail.com, bobbyeshleman@meta.com,
+ daniel.zahka@gmail.com, mike.marciniszyn@gmail.com, hmohsin@meta.com,
+ leitao@debian.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 2 Dec 2026 12:31:59 +0000 you wrote:
-> With the dns_resolver "debug" module parameter set,
-> dns_resolver_preparse() prints the whole key payload, using datalen as
-> the "%*.*s" precision.  add_key() accepts payloads of up to 1MiB - 1
-> bytes, but vsnprintf() limits the precision to 32767, so a larger
-> payload hits:
+On Thu,  3 Dec 2026 19:09:21 +0100 you wrote:
+> fbnic treats XDP_REDIRECT as an invalid action: it warns and drops the
+> packet, so programs on fbnic cannot redirect to devmap, cpumap or
+> AF_XDP sockets.
 > 
->   precision 32768 too large
->   WARNING: lib/vsprintf.c:2659 at vsnprintf+0x1019/0x12a0, CPU#0: repro/284
+> Support the verdict and advertise NETDEV_XDP_ACT_REDIRECT. The buffers
+> of a redirected packet go to the target, and a failed redirect drops
+> the packet as XDP_ABORTED does. Each RX queue flushes its redirects
+> once per poll.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] keys, dns: Limit the payload dump in dns_resolver_preparse()
-    https://git.kernel.org/netdev/net-next/c/72b2808b4db9
+  - [net-next,v2] eth: fbnic: Support XDP redirect
+    https://git.kernel.org/netdev/net-next/c/2272edc1d2b6
 
 You are awesome, thank you!
 -- 
