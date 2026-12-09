@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776455;
-	b=a5OwaCWqPdDm3dVDFs+ydOgmMI9bIWZSa17Wzdq2S7n1hGJkkOl85izt125aOQshKZCg
-	 xb6Qlx4w0ZH7uIazR6wjQatw8mp0Y/3fjSK4gzncdhBsJSOW/AhhKsJB2lXDwiyqWrI0I
-	 AZocIFBSpeoKpvbmwhGrBRWd4q58qHbMJgBBIjY+rFqieLkEOfpfDzjc2QEHqPvFiAFDP
-	 bnq2FqkmH3XRHyS4M/s4b8CW9eVdV8dwxfFStyfE6y4pWN/s2m1axgTePMTBDM2Fmhawc
-	 e94SDFU7qnyYf65/kvtIX4uLTBepyDg5wd9zxKkB0R94j6SLirFXNwTDyHGdrSpXvWQ==
+	t=1796776481;
+	b=UEB7bPq36NrH2Q3CITfpavWDPIksM3zHWoKFRkev4vh5olCqbsirCYq9uCR26TRFj7Ks
+	 SfFvqfas280EYDZyWHFx/x3djKfzYkRcYHmdxBxDF2uUZw2QOcK/oI8UAhE7qHyhGqHxG
+	 x3sBZagxmkdtY0q/Ukycftr1PWo9LsnNCBsdnRt71F536kRDvvtZK/R7p+fntdjmoMVQI
+	 6MhG2AAHAWdybToWX4ImTRj4k8W6QGdXUNkRlXGX4isPJVZtClb0qi9lOce0OJcASELjs
+	 MMtHZMvJDR3lQOXQWxfrPv+D/4MH5v0G3vpcci84GYOsG+cFbuIraJDp1mu5Q6XGX0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776455;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zaZrM8ol8/WxgYjeAnHMYZSCfZTHcwHUkpSwdwDE4xs=;
-	b=F6KF9Mj6whQurglQqOCKWdyIyKTDc950BnIUp5kFP4oUQsF9My7yPaAg3nJWMii3Np9T
-	 JPqdBafFq6bs1zqW4PkBWKSauzrW6ic1cBVZmSFl1elVfYPGyc1rmH+yzDrgtm1MeltuQ
-	 nra6GZKA1LQCk1eUrQQNNNu7dAUlIK0wrTYfeSpUvokmB6McD2Z1HVNBcpdnWqaPELsKK
-	 Yc5WoEvyHdkrh1mPdYmR2RADQ7eBANsL5ieWlJydSYfHxMiKYhndkjZHkucT3XCLjemI0
-	 8VCXttn4cLjIu7SjrDQ3WT2yfjy6TEk/Xy9i/ed++S44xfJimOu/pYvtMRzSjR/N8pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776481;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=h31NSaaBlP/ozAs7GvA1bb0MNahkjSFzRfLKKwBCjQg=;
+	b=MuwbdEzKB+6z0aawfVsDkfp5aW7CtEWMjoznJF5P4M0qY4SBPJxJ5LFq75kJvWxI8Mnf
+	 bgL6TNyqei9Yi2SJ/2jGXn9N3JZK5MtvTZJDs27A6Qq0Yg7TFefGT08lS1RWqe3wShTTq
+	 rMdmACKo0dUVu2JSCl0kdDBI2OnxcFR3bjxz5vh1noqd1jtNZi6ej+qK2kMlqPNggKPKS
+	 U0nP/JwB+Yclq87a1ovi69QJRfkPEINdhfvYt9ekdXiEotIt5V2mT4oGmogbE52f3qiVN
+	 swyTqAxPpPIIWtYOJFodvt2Ajqn1+VpxPJpuLuE5vvvCGBIkUPXNXeFh6PmxehF1S5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rtb9Ki0n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NP21YpPZ;
+	arc=none smtp.remote-ip=91.218.175.128
+Received: from mta0.migadu.com (out-128.mta0.migadu.com [91.218.175.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7238E606A31D;
-	Wed,  9 Dec 2026 00:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF90F606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF90F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rtb9Ki0n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 574121F0092B;
-	Wed,  9 Dec 2026 00:34:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796776455;
-	bh=zaZrM8ol8/WxgYjeAnHMYZSCfZTHcwHUkpSwdwDE4xs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Rtb9Ki0nDx1xiKj/H2UXvzoebLY6URU6XvAWRVw+XDYW6x/i2rpWD4bQD91OeQfnI
-	 gabIct0NvDBYxOK8Bx6tmBGCoQhjafoN6B1WmIeI+Fr1w9Yuh96DhCXUWj68qxeVPH
-	 0JIQ8G5aK0eVgq8O7DzW9Hl2/BF4xAZmhscBSStOpzYwdOBYtaMG2rK0/E4mYfXJWa
-	 /bdvNmfXTSO1BgQ9RWVZcQnYlDNLjYrhJRWIxzxcK860G7IJS0ufk8pPsogoxTiYIh
-	 7qmU/QNbeXkoTGUOn89Bu0/sTxTn4IbIvX8HsGSj0WlGUPdzsRsE6Vd8+3rnwR9RJk
-	 nWpZwj0F3FKmQ==
-Subject: Re: [PATCH net v2 1/2] net: dsa: tag_8021q: undo a partial VLAN add
- on the ports of a switch
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: andrew@lunn.ch, olteanv@gmail.com, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, paweldembicki@gmail.com,
- joey@tinyisr.com, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 00:34:13 +0000
-Message-ID: <179677645387.3148.4792709934304731919@kernel.org>
-In-Reply-To: <20261206083139.1730290-2-julius@bairaktaris.de>
-References: <20261206083139.1730290-2-julius@bairaktaris.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NP21YpPZ
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=h6YBnUt/jlu0zhDAMpltkSJTIozSE7hhIGO8MIxQOP0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796776478; v=1; x=1797381278;
+ b=NP21YpPZdOEbvvJWZJ+KlLqODob+IsfwmR8R/i6CESykVdD4qwcFKmGFny8XpK7mxqIWBMh6
+ M5IZAf59XOEm7AjZjVTug5GTYtfFHifLoYr/OOn34DS5eSPFbaBf3+NVBMVTRho8u5e+WyOwo0c
+ iwpLAeteLusIP0WB8Ta8lago=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 95ae83e779ea4fab;
+	Wed, 09 Dec 2026 00:34:38 +0000
+X-Mizu-Trace-ID: 95ae83e779ea4fab
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 08:34:29 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Stefano Salsano <stefano.salsano@uniroma2.it>,
+	Hui Peng <benquike@gmail.com>, Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH net v2 1/2] ipv6: rpl: fix skb->csum updates in
+ ipv6_rpl_srh_rcv()
+Message-ID: <axiiFffgXJ5rBStQ@fedora>
+References: <20261206184514.38-1-andrea.mayer@uniroma2.it>
+ <20261206184514.38-2-andrea.mayer@uniroma2.it>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,171 +73,152 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206184514.38-2-andrea.mayer@uniroma2.it>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] [Resolved later in the series, not reportable] At this commit,
-  a failed dsa_tag_8021q_register() still leaves state behind.
-- [Medium] The new rollback in dsa_switch_tag_8021q_vlan_add()
-  (net/dsa/tag_8021q.c, lines 248-253) also deletes the VLAN from the…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the new
-  rollback in dsa_switch_tag_8021q_vlan_add() (net/dsa/tag_8021q.c,…
-
---
-
-net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
-
-When adding a VLAN to a port fails in dsa_switch_tag_8021q_vlan_add(),
-the function now walks back over the ports of the switch that were
-already done and deletes the VLAN from them. The VLAN add notification
-then ends up on all matching ports of the switch or on none of them.
-
-> diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
-> index f91646e602465..78c9fe735e80c 100644
-> --- a/net/dsa/tag_8021q.c
-> +++ b/net/dsa/tag_8021q.c
-> @@ -239,11 +239,18 @@ int dsa_switch_tag_8021q_vlan_add(struct dsa_switch *ds,
->  			err = dsa_port_do_tag_8021q_vlan_add(dp, info->vid,
->  							     flags);
->  			if (err)
-> -				return err;
-> +				goto rollback;
->  		}
+On Sun, Dec 06, 2026 at 07:45:12PM +0100, Andrea Mayer wrote:
+> With CHECKSUM_COMPLETE, ipv6_rpl_srh_rcv() does not update skb->csum
+> correctly. It decrements Segments Left and writes the next segment into
+> the IPv6 destination address before skb_postpull_rcsum(), which then
+> removes the modified bytes instead of the received ones. The same
+> happens on the loopback path, where skb->csum is not updated for the
+> Hop Limit decrement.
+> If the packet is then delivered on the same node and skb->csum was
+> computed in software, for instance by conntrack, UDP can drop the packet
+> as a checksum error. With skb->csum computed by the device, TCP can
+> instead log a "hw csum failure", as if the device had computed a wrong
+> skb->csum.
+> 
+> Fix this by updating the decompressed copy of the SRH instead, and by
+> writing the new destination address into the packet after
+> skb_postpull_rcsum(), which now covers all the bytes between the network
+> header and skb->data. On the loopback path, update skb->csum for the Hop
+> Limit decrement with csum_replace().
+> Since the SRH is updated in the copy, Segments Left and the destination
+> address are written into the packet after the pskb_expand_head() later
+> in the function, as the following commit needs. For the same reason,
+> when a loop is detected, the ICMP Parameter Problem now carries the
+> packet without the Segments Left decrement for the segment being
+> processed, as the other Parameter Problems of the routing headers do.
+> 
+> Found by manual code inspection, and reproduced in a VM without kernel
+> changes or error injection. Kuniyuki Iwashima also pointed out that
+> skb_postpull_rcsum() is applied to the modified header. With skb->csum
+> computed by an nftables ct rule, UDP can drop the datagrams sent through
+> RPL segments of the same node. With this patch, the datagrams sent by
+> the reproducer are delivered.
+> 
+> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+> Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+> Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+> ---
+>  net/ipv6/exthdrs.c | 34 ++++++++++++++++++++++------------
+>  1 file changed, 22 insertions(+), 12 deletions(-)
+> 
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index ccc549de3c8a..2df32872bced 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -485,6 +485,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  	struct net *net = dev_net(skb->dev);
+>  	struct ipv6hdr *oldhdr;
+>  	unsigned int chdr_len;
+> +	struct in6_addr addr;
+>  	unsigned char *buf;
+>  	int accept_rpl_seg;
+>  	int i, err;
+> @@ -548,9 +549,6 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  		return -1;
 >  	}
 >  
->  	return 0;
+> -	hdr->segments_left--;
+> -	i = n - hdr->segments_left;
+> -
+>  	buf = kcalloc(struct_size(hdr, segments.addr, n + 2), 2, GFP_ATOMIC);
+>  	if (unlikely(!buf)) {
+>  		kfree_skb(skb);
+> @@ -559,6 +557,8 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  
+>  	ohdr = (struct ipv6_rpl_sr_hdr *)buf;
+>  	ipv6_rpl_srh_decompress(ohdr, hdr, &ipv6_hdr(skb)->daddr, n);
+> +	ohdr->segments_left--;
+> +	i = n - ohdr->segments_left;
+>  	chdr = (struct ipv6_rpl_sr_hdr *)(buf + ((ohdr->hdrlen + 1) << 3));
+>  
+>  	if (ipv6_addr_is_multicast(&ohdr->rpl_segaddr[i])) {
+> @@ -575,17 +575,16 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  		return -1;
+>  	}
+>  
+> -	swap(ipv6_hdr(skb)->daddr, ohdr->rpl_segaddr[i]);
+> +	addr = ohdr->rpl_segaddr[i];
+> +	ohdr->rpl_segaddr[i] = ipv6_hdr(skb)->daddr;
+>  
+> -	ipv6_rpl_srh_compress(chdr, ohdr, &ipv6_hdr(skb)->daddr, n);
+> -
+> -	oldhdr = ipv6_hdr(skb);
+> +	ipv6_rpl_srh_compress(chdr, ohdr, &addr, n);
+>  
+>  	skb_pull(skb, ((hdr->hdrlen + 1) << 3));
+> -	skb_postpull_rcsum(skb, oldhdr,
+> -			   sizeof(struct ipv6hdr) + ((hdr->hdrlen + 1) << 3));
+> +	skb_postpull_rcsum(skb, skb_network_header(skb),
+> +			   -skb_network_offset(skb));
+>  	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
+> -	if (unlikely(!hdr->segments_left ||
+> +	if (unlikely(!ohdr->segments_left ||
+>  		     skb_headroom(skb) < chdr_len + skb->mac_len)) {
+>  		if (pskb_expand_head(skb, chdr_len + skb->mac_len, 0,
+>  				     GFP_ATOMIC)) {
+> @@ -594,9 +593,10 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  			kfree(buf);
+>  			return -1;
+>  		}
+> -
+> -		oldhdr = ipv6_hdr(skb);
+>  	}
 > +
-> +rollback:
-> +	dsa_switch_for_each_port_continue_reverse(dp, ds)
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the rollback only walks
-the ports of the switch that failed.
-
-dsa_port_tag_8021q_vlan_add() sends DSA_NOTIFIER_TAG_8021Q_VLAN_ADD
-through one of two paths. dsa_port_notify() reaches every switch in the
-tree. dsa_broadcast() stops at the first tree that fails:
-
-net/dsa/switch.c:dsa_broadcast() {
-    ...
-		err = dsa_tree_notify(dst, e, v);
-		if (err)
-			break;
-    ...
-}
-
-If a later switch fails, do the switches notified before it keep their
-hardware VLAN on the CPU and DSA ports, and their refcounted
-dsa_tag_8021q_vlan entries? dsa_tag_8021q_bridge_join() and
-dsa_tag_8021q_port_setup() just return the error. Nothing sends a
-matching VLAN_DEL to those switches.
-
-These entries are freed at the next dsa_tag_8021q_unregister(). Other
-DSA notifiers behave the same way: dsa_port_bridge_join() does not
-broadcast BRIDGE_LEAVE after a failed DSA_NOTIFIER_BRIDGE_JOIN. The
-follow-up patch in this series also mentions entries left behind
-because the notification stopped at an earlier switch.
-
-> +		if (dsa_port_tag_8021q_vlan_match(dp, info))
-> +			dsa_port_do_tag_8021q_vlan_del(dp, info->vid);
-
-[Severity: Medium]
-The VLAN on info->dp was added with BRIDGE_VLAN_INFO_UNTAGGED |
-BRIDGE_VLAN_INFO_PVID. On sja1105 and vsc73xx, that add has already
-replaced the tag_8021q PVID of the port. Does deleting the VLAN here put
-the previous PVID back?
-
-On sja1105, sja1105_dsa_8021q_vlan_add() does:
-
-	if (flags & BRIDGE_VLAN_INFO_PVID)
-		priv->tag_8021q_pvid[port] = vid;
-
-	return sja1105_commit_pvid(ds, port);
-
-But sja1105_dsa_8021q_vlan_del() only calls sja1105_vlan_del() and does
-not touch tag_8021q_pvid[port]. Then sja1105_bridge_join() handles a
-failed dsa_tag_8021q_bridge_join() like this:
-
-	rc = dsa_tag_8021q_bridge_join(ds, port, bridge, tx_fwd_offload,
-				       extack);
-	if (rc) {
-		sja1105_bridge_member(ds, port, bridge, false);
-		return rc;
-	}
-
-sja1105_bridge_member() calls sja1105_commit_pvid(). Wouldn't that apply
-the stale bridge_vid as the PVID of the port, which is standalone again?
-
-On vsc73xx, vsc73xx_tag_8021q_vlan_del() clears
-pvid_tag_8021q_configured. That leaves the port with no tag_8021q PVID,
-even though its standalone VID is still a member.
-
-In both cases, would untagged ingress on that port stop being
-classified into the standalone VID? RX to the CPU from that port would
-then stay broken until something commits the PVID again.
-
-dsa_tag_8021q_bridge_leave() seems to hit the same problem the other way
-round. The rolled-back standalone_vid was the PVID, and bridge_vid is
-deleted right after.
-
-The end state before this patch was broken in a similar way, so this
-looks like an incomplete fix rather than a new regression. The commit
-message says it addresses the case where:
-
-    a user port can keep a tag_8021q VLAN without its CPU and DSA port
-    entries
-
-On sja1105, though, the PVID still names a tag_8021q VLAN that has no
-CPU entry.
-
+> +	oldhdr = ipv6_hdr(skb);
 > +
-> +	return err;
->  }
+>  	skb_push(skb, chdr_len);
+>  	skb_reset_network_header(skb);
+>  	skb_mac_header_rebuild(skb);
+> @@ -605,6 +605,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
+>  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
+>  
+> +	ipv6_hdr(skb)->daddr = addr;
+>  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
+>  	skb_postpush_rcsum(skb, ipv6_hdr(skb),
+>  			   sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3));
+> @@ -619,6 +620,10 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  	}
+>  
+>  	if (skb_dst_dev(skb)->flags & IFF_LOOPBACK) {
+> +		/* payload_len, nexthdr and hop_limit */
+> +		__be32 *hlim_word = (__be32 *)ipv6_hdr(skb) + 1;
+> +		__be32 old;
+> +
+>  		if (ipv6_hdr(skb)->hop_limit <= 1) {
+>  			__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
+>  			icmpv6_send(skb, ICMPV6_TIME_EXCEED,
+> @@ -626,8 +631,13 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  			kfree_skb_reason(skb, SKB_DROP_REASON_IP_TTL_EXCEEDED);
+>  			return -1;
+>  		}
+> +		old = *hlim_word;
+>  		ipv6_hdr(skb)->hop_limit--;
+>  
+> +		if (skb->ip_summed == CHECKSUM_COMPLETE)
+> +			csum_replace(&skb->csum, (__force __wsum)old,
+> +				     (__force __wsum)*hlim_word);
+> +
+>  		skb_pull(skb, sizeof(struct ipv6hdr));
+>  		goto looped_back;
+>  	}
+> -- 
+> 2.43.0
+> 
 
-[Severity: Medium]
-With this commit, a failed dsa_tag_8021q_register() can still leave
-state behind. dsa_tag_8021q_setup() returns on the first failing port
-and does not tear down the ports already set up:
-
-net/dsa/tag_8021q.c:dsa_tag_8021q_setup() {
-    ...
-		err = dsa_tag_8021q_port_setup(ds, port);
-		if (err < 0) {
-			dev_err(ds->dev, ...);
-			return err;
-		}
-    ...
-}
-
-Those earlier ports keep their standalone VID on the user port (VCAP
-rules on felix), on the CPU and DSA ports, and in the conduit RX filter
-through vlan_vid_add().
-
-The error path in dsa_tag_8021q_register() then only frees ctx:
-
-err_free:
-	kfree(ctx);
-	return err;
-
-Are the ctx->vlans entries leaked here? This path also leaves
-ds->tag_8021q_ctx pointing at the freed ctx.
-
-The next patch in the series, "net: dsa: tag_8021q: clear the context
-when dsa_tag_8021q_register() fails", seems to fix this. It adds a
-reverse dsa_tag_8021q_port_teardown() loop to dsa_tag_8021q_setup(). It
-also frees the remaining ctx->vlans entries and sets ds->tag_8021q_ctx
-to NULL before kfree(ctx).
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206083139.1730290-1-julius%40bairaktaris.de
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
