@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810180;
-	b=0Mu4AslU7MBGdU/O6zLvX93bNCP4NDSeY/YctnC6b5tMQ0bwdGxoBWzGjH5adrSXGPlg
-	 gjqQ85VDE4yAR1b9E7Ba0KHKro32gwDngupKFL3FQRVVPOAuEVu2MzkFr4yb9amZq6du7
-	 o4M19AEJOWsRgjh7FOEAK/6uN+686tMxNz1rRrNt34wOkjFVmMZ3JXh87coRcRqPP6eu5
-	 6kTzIdHdxCGwKpUA4hCvGJ3m+FlxqZfy1d4NudmyKolSjDVBPXUbVKAyxW79L7cPSpnc4
-	 Rl2sPXHCOn4UAjjfSC+C5TDqcVLpb+coJA9MCTKrSTkvVlH7q0uzgPUXoKIuXhf68KA==
+	t=1796810210;
+	b=v9O7UDm0p0FbWScPu6qBHHhEWLWwsxKKKC8L5eOluy8uB9QaJhlzUKKimQ6jJWa/OQLH
+	 W1tWoRpqkivovYFr175wWfeG4hjXr5/ZhxSF1PwnZSBrwIAiWhZVS1Z9i3iFyuY3WbGO1
+	 bM/kdghWIUU8sLx7KLgS/zRZ8xm/HA7zWtG0LIp7OjWSsy+BNgzt14yKHD5uvDNhf7Jh5
+	 T1cv2w+S0SR9HAu3kOoMz/S23GclGK5IWld/y7MBmt4z1mdCzNd/NyEMnaHsOQH3Q2hKT
+	 4S4HvoLTiVh6wz7OA+0j3F24K12HFt3e5nTQmnRbaONDN+DP6oQynFp9hDBYlvH8wOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dkO8hnFpUzEyVhQE2eZe+HaKF+xrRJn6gNTXrjCj12w=;
-	b=FQR++1k7rcDDaI5vT7DjhxqmQom6ZqjecnLBqc0ijAQBXcPoJ1xT//zFCO8rtNcNHvri
-	 F7AtTk3asa7t84kSw56QpkxDAL3NP0akJg4pZvrCzN0O31vqWJ+S2Mi0cmh8BcPJA6ATt
-	 jV72Knma1LtbuX4LfNgay4PBKwAtyWqht0GKmwXT+cVGoS9kJZbOeQTosYlubO7Yk0wTE
-	 rHa+yxWQoE0CtpCH7CBt7zcj3jyDWMGWecjBdcsS9d7w41LbdzV055ftnRfvFj/7TMzKU
-	 uhNuJnEBG5BUMp5wugHM/GHG0ZEGYqxwzR2VQY7wE+xUDoBwHxqamsfub9kHvpn0MAQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PjQAsheXCp6XSbt/CLNxqDLsORFhH/LTLjP6FRkJQZ8=;
+	b=mTTHFcwAzJZeuxwq5BqAqeTGtDJJdKOu21e1Dq6AHW7VJkyZoUxMHgAH14bmzW0SOIAS
+	 zKWOLOhcdpTRqxhZmGgj8acIEklnKthCb7xWuHOiSNaszai68hFZXEBcZoLiD/qhDos//
+	 d6UKdQPVVTIwAXkVWhPhVO5/WZSQWch9egECzMgdPVpu+BDqhV4gg0ZSF0H+kp3xsiDcy
+	 bmsRJ+ip1GXGPqIgfnWwJnp6YF4qPI8EjyVo5s+RVq+hdvVVZ4ghWD4tD0/BiNz1WoYAX
+	 YESZXTy3wdWYQNNZq1QHY5YhsKwvlloh0y+SnHDGbkgWHskW/EgZCmMNxhU9z1/gv1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQ8Cszh3;
-	arc=none smtp.remote-ip=74.125.82.194
-Received: from mail-dy1-f194.google.com (mail-dy1-f194.google.com [74.125.82.194])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GIMc+auz;
+	arc=none smtp.remote-ip=74.125.229.4
+Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C6E606A338
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C6E606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50394606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50394606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQ8Cszh3
-Received: by mail-dy1-f194.google.com with SMTP id 5a478bee46e88-386c336eab8so1958867eec.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:56:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GIMc+auz
+Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so296758eec.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:56:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796810179; x=1797414979; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dkO8hnFpUzEyVhQE2eZe+HaKF+xrRJn6gNTXrjCj12w=;
-        b=iQ8Cszh34r/mq3Yzc28u8vjEjUT3fwykpgwj8Fv5QatMNFaQc/VQvQkmjdLnCTYSiz
-         ou6LrHcl9Tn5e8tNAOltbTQ2U8gj5MQtM3Yaslh/oiENOjz8TEUml4ZilsFiMq9GlDS5
-         ovB9CmGpLc+iKpuPISNcgK5O9A2wduri+MemB6DlJtvuMuUbRJp7Ifq5uoGIt1L/LGmX
-         vPi/4Q1MidxqXsFqjmxQo5LvjWw4hcSgXFyCnM15TapiuDEkytHrwyfa69zAqbI3qV1q
-         /8uLtVzF6JZ6GqkADcaJASdguadZ+xTa4FC7hYKUTO3s1NvE9XfatmDuE5xX7JikhzXa
-         rCFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810179; x=1797414979;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796810209; x=1797415009; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dkO8hnFpUzEyVhQE2eZe+HaKF+xrRJn6gNTXrjCj12w=;
-        b=bzoSgihSX9x4v8oaSzrRgmrgj983JMmoki2QHUAjnzOWxszM9puD15tQZOAmlfhSGj
-         ZJ1P/vuEFXVGOeLffWv1P6fMJojIZwkEZgSiloTEmbH1fEMlEFhwp2BZzkNZra0/P07y
-         Nisycn9nH1WXux5/19nuYBHsPQevr4X76FFxuYHfage3mPg+A/sczR5/G9orXf3WRnRf
-         I4ubmQw37ZPQH6NcGA9I5Cv/f97yRMltT9VSejecDxJ2Ws8iv2MJDqngmd+J9w5Qp1Ii
-         ZlBtuiH4Hspo4+8NzXufmk+z8wyBR8oyLAw2kbcpzgIVlvFIRbQBev13uDJCv/VARfZy
-         wbhw==
-X-Forwarded-Encrypted: i=1; AL+hErEVDo8FMaXFCaW5vaoxdiCUCMgYZmH4rM0+piWqwhPnZkaohXixwuUHEvL37eZukv1EQPJcRRY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPTR6vwHg0oa3fuzECcMCIajMzOvVW3U9Q4JWuUGK5w57RRJkG
-	ImOWukJJQqO4r7FdM0IWYUKNKGzRkk+AU9M3Ycw/pZ/p6aAZb2TOWp0=
-X-Gm-Gg: AZFdTZdvPhTfH+Ta2JLzvaHNlkZ8rBNTX7KJcyZ7aWR3T6EvGX4d3eV5sYPGSoJAHAf
-	sN44uSFV1WpcvoM1ICGBiHfaHGJMTX0Qa6dByOs2bBNpJ3NyHNluLjD27kqiYByOJt65ETXqHc1
-	+OAYm+vPzdALYbrhkMLt11YztwQNDUbdVzCRFYFlcyZpBfpAXhRNMCppb2c5yG3B64Z+p8xz8Ha
-	7QPG0XhhkWG8Xzbgu6yUd+k4LcXkhocOkMTSRu8Ntf1Uc/rb6p24MGd8WtG22e14BgzzCWirSOc
-	gwxoW7vb98K9ID0BxXUuCbExEakW9PHl+uTdnjIrJG+iWw9Zxve1Dq+IVDgFFUTnbuzRDPEitO6
-	9K9HK9lEz3A29XpPZAc0ATzB+2XJMwtJhrdaHjW1KHpmYysCT2RCXO2J9HUUMwUqRnlybfAqYFq
-	LZ5R1vp6/TGYyIOaS77GqtM5JaxuDtdBaWiUuACCsKprMrb8dgAQ8IicHmwc4tNswTg5l3Wvo4a
-	wZYzUDH4Nk4Lp+P/FbZyH2c8vWR7599db+3MnqiPjrPXnC1i1Rz/lPImO6jhPzwea4K5/gYV2I5
-	FFp1liZxKn00NPq19RK+mWU8
-X-Received: by 2002:a05:693c:65cd:b0:386:ac78:a2c4 with SMTP id 5a478bee46e88-389abfeabddmr5295827eec.17.1796810179009;
-        Wed, 09 Dec 2026 01:56:19 -0800 (PST)
+        bh=PjQAsheXCp6XSbt/CLNxqDLsORFhH/LTLjP6FRkJQZ8=;
+        b=GIMc+auzqspjAEKajIpFwLXSfNirGuRC7iF+VPrfjVAmAnmbaenOYuRJYEcs4PrF5z
+         /RcDuUz18hi9iMaXT1N5YhMmb2rFM+zjyq/LZZokrQjlvgIMStOhutdpSsWNiRkLAQNv
+         XIQ2Wy2bAXaD+RwYQbE3+M4jbTVox1cAb5yg5x0N2EbbFEnTJ/ura7/Lzb9hGj4DUbL2
+         Q/Mj9C71/E3rz1IrLGnNveRi/brolKwk8/0df53Z0nFweyX/lU+YxQNW+EjqE7DUuGpV
+         31vUc2H7qOIMTxgcQyEyhQxk3Gp7vcyP+PzYGVxigiTbopeN7pXoAbgw8BZ98gM2bw3C
+         +9Nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810209; x=1797415009;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PjQAsheXCp6XSbt/CLNxqDLsORFhH/LTLjP6FRkJQZ8=;
+        b=0mRmZoOJ2+g58VXk4VSglOKZ2rvevJl+N0tW3taqlKWlFkaNcaa1EpTV32QWxiOBUG
+         3dC0gEbEKyI1f1o0mEH3NEeArnAD+I50cur/D23vLPcHBfZvDPHFkUEXQXCD9+ma/pAU
+         +0W6qKN0mkGkTFRMOxpea8zvy9TbtmogCcCkJgITbmJ5VPjVhybhGxgmdq9bdoA9B1Wa
+         ks2LvBFaS1YPM9jqcIpiwfwZnQv91BvBEXT+RDOqf9FCH9Ejiv1oSyJLo2vaerUad1FB
+         FwjiK3GCkE13O8TNx+fPshl3u/od3AFlHc3K9lHihs5b8URcKx62PaNIlZL9icf8KVLo
+         b+ew==
+X-Forwarded-Encrypted: i=1; AL+hErGB9dXhTIbpaRj9Meb15iAK7Lt984TZJ4vg5Iydkvuu8Dvvg7fzx0nji954IozbCSFhkizpEJs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFczWaGXRUSlgYrZZBDsFjFV627y2kP4lwdfNxtZrxAJuiHlDng
+	JASNRgA0M1xHiDNm07cJ5IXINeYLQ/gEZJFEbgInkKMnF33K4+3BUJk=
+X-Gm-Gg: AZFdTZeZCZr8M2SL4CK9n2r6xjLV08yNt6sc2OHaCzqrs1AyfLDMSDmrS39np/BoCeM
+	lyGfCL6Q94HDGuethBKjZFBrPi08fQN4w0KwAZYdTuEy+DPqgnITzlNlPjkhx4S3yNPARDh/D2s
+	dpHDKw+krmEmSgP6mTisppLNJ23H7x94gqbdPE36Oj7xoatDR/wwPYgo9/1L/QFOqXr70m/G3W+
+	cOW7mm3A2NILEp3J0Wu6OZfuQb7uGMWDSSh49tDHeP8p/hxV1f0ZRHeX+p+V2pDifdZZjdranMX
+	ZqiV/ZSBC5Ss/KRP8GjE8CJ1s+uOMXTSXC8nuV78dikSJrRg5Sx+RoXHBUaK41+EiE2X/SNYlHD
+	mxeRaZf8fxmOS8xQm3xwQ29dHJwpky3YLw8IOgx0oBd5ehqpBvU9luWV20qRFJYG9zqb1pk0iN6
+	gEyXO1x8psI1J5rpN3VxVGkD0h3Eg8Jc1KEF4L8tT5AN0Cq5ZF8ZR5BGNEt3t++5x4JPA9XqsAD
+	TsjZT0pefs7gLvboEXl2LTWDjRNDboH7+NbzxrSzSo3HlLCwAJOAqyNS2cYRUIQYQs7Flg7Z9C8
+	GE4lZoyMUg35Ym8wWL30GzwV
+X-Received: by 2002:a05:693c:40c2:b0:387:43db:4d5 with SMTP id 5a478bee46e88-389bc42d827mr2451375eec.2.1796810209171;
+        Wed, 09 Dec 2026 01:56:49 -0800 (PST)
 Received: from localhost ([2a09:bac5:3b22:1a8c::2a5:3a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm6861519eec.11.2026.12.09.01.56.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm6861519eec.11.2026.12.09.01.56.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:56:18 -0800 (PST)
+        Wed, 09 Dec 2026 01:56:48 -0800 (PST)
 From: Murali Krishna <muralikrishna2444b@gmail.com>
 To: Alex Elder <elder@kernel.org>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -85,10 +86,12 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org
-Subject: [PATCH net v2 0/2] net: ipa: fix BYE handling in the QMI server
-Date: Wed,  9 Dec 2026 15:23:04 +0530
-Message-ID: <20261209095540.13069-1-muralikrishna2444b@gmail.com>
+Subject: [PATCH net v2 1/2] net: ipa: ignore BYE before the modem's QMI service is known
+Date: Wed,  9 Dec 2026 15:23:05 +0530
+Message-ID: <20261209095540.13069-2-muralikrishna2444b@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209095540.13069-1-muralikrishna2444b@gmail.com>
+References: <20261209095540.13069-1-muralikrishna2444b@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,38 +103,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ipa_server_bye() resets the AP/modem QMI handshake state on every BYE
-it gets. Patch 1 ignores a BYE that arrives before the modem's QMI
-service has been seen, when it can't be tied to the modem. Patch 2
-ignores a BYE for any node other than the modem's.
+ipa_qmi_setup() adds the IPA QMI server before it sets up the client
+handle, and the modem's address, modem_sq, is only filled in when
+ipa_client_new_server() later sees the modem's QMI service. A BYE that
+reaches the server in between still resets the handshake state.
 
-Both are build-tested only; I have no IPA hardware.
+The modem can register for the INIT_COMPLETE indication on the server
+in that window: nothing in the driver orders its INDICATION_REGISTER
+request after ipa_client_new_server(). A BYE then clears
+indication_requested, so on the initial boot ipa_qmi_ready() never
+sends INIT_COMPLETE and never calls ipa_modem_start(), and the modem
+network device is not created until the modem restarts.
 
-The server and client handles run on separate workqueues and nothing
-locks modem_sq or the handshake flags between them. Patch 1 orders
-sq_family after sq_node, which is all these patches rely on. The
-memset() in ipa_server_bye() can still race with the client side, as
-before this series; if a lock across both handles is wanted for that,
-I can send it as a separate patch.
+Return early from ipa_server_bye() until modem_sq is filled in. Before
+then the BYE can't be tied to the modem, so a BYE from the modem itself
+in that window is ignored too.
 
-v2:
-- Split in two, as Alex suggested: return early while modem_sq is not
-  filled in, then return early for a BYE from another node
-- Set sq_family last with smp_store_release() and read it with
-  smp_load_acquire() (Sashiko review)
-- Shorter description for patch 2, naming the state that is reset
+The server and client handles run on separate workqueues, so
+ipa_client_new_server() can be filling in modem_sq while
+ipa_server_bye() reads it. Set sq_family last with smp_store_release()
+and read it with smp_load_acquire(), so that a BYE that sees it set
+also sees the modem's node.
 
-v1: https://lore.kernel.org/20261207034316.310232-1-muralikrishna2444b@gmail.com
+Alex Elder pointed this case out in review, and the Sashiko AI review
+pointed out the ordering. It is build-tested only: I have no IPA
+hardware. The fix and this message were drafted with an LLM coding
+assistant and reviewed by me.
 
-Murali Krishna (2):
-  net: ipa: ignore BYE before the modem's QMI service is known
-  net: ipa: ignore BYE for nodes other than the modem's
+Fixes: 530f9216a953 ("soc: qcom: ipa: AP/modem communications")
+Suggested-by: Alex Elder <elder@kernel.org>
+Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+---
+ drivers/net/ipa/ipa_qmi.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
- drivers/net/ipa/ipa_qmi.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+index d771f3a71f94..f71e1e29c130 100644
+--- a/drivers/net/ipa/ipa_qmi.c
++++ b/drivers/net/ipa/ipa_qmi.c
+@@ -154,6 +154,16 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
+ 
+ 	ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
+ 
++	/* The server handle is set up before the client handle, and the
++	 * modem's address is only known once ipa_client_new_server() has
++	 * filled in modem_sq.  A BYE that arrives before then can't be
++	 * tied to the modem, so ignore it.  The acquire pairs with the
++	 * release in ipa_client_new_server(), which runs on the client
++	 * handle's workqueue.
++	 */
++	if (!smp_load_acquire(&ipa_qmi->modem_sq.sq_family))
++		return;
++
+ 	/* The modem client and server go away at the same time */
+ 	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
+ 
+@@ -451,9 +461,10 @@ ipa_client_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
+ 
+ 	ipa_qmi = container_of(qmi, struct ipa_qmi, client_handle);
+ 
+-	ipa_qmi->modem_sq.sq_family = AF_QIPCRTR;
+ 	ipa_qmi->modem_sq.sq_node = svc->node;
+ 	ipa_qmi->modem_sq.sq_port = svc->port;
++	/* Set last: ipa_server_bye() reads the node once this is set */
++	smp_store_release(&ipa_qmi->modem_sq.sq_family, AF_QIPCRTR);
+ 
+ 	schedule_work(&ipa_qmi->init_driver_work);
+ 
 -- 
 2.43.0
 
