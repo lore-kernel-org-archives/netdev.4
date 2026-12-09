@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789365;
-	b=Zp2+iuPAo4puKeiJFFEh00XtqWoMvwmyKJqD6wru0G3Mbo42EnuxYZBDlwTehDe55S1X
-	 mtf5cB3Uysh0AfcapCuE+o6IFAs685rkewxaM2w2GDmsF4D2PGk4F4jOuc/a3AuDDkfJJ
-	 0cTGYd7z2x8t16oJXvRUFicRULh+mhw/rzEGxDvXLGEIv88jbCmFOWz32VSX3qvlGIR65
-	 EXOoBEG0xCS09QyEryYSJlxJeBUNhBPkIX1xOu+e+QaEbU0zZDE0WI0WaWfRGYPlVbN92
-	 riGxiQaZVnvmNu9tz1uLztHzc/0hNT1ds2MbcovYYoaLeBe7yDnCmO+LjQrhMJSCdMg==
+	t=1796789366;
+	b=UcIpmXx0fQ/8Tbdw956BhdN09/i3+MBbrwrMBeWUrj5OHunpsssbHzZLM2t4fz1RUV6n
+	 zLgH+wdpAcynp3KXuWQvZy7pHqAfMk0+TYXc9Q8PfQA3Xv4RKeZh0dRORLm1kAOGy86LH
+	 JZZivFNeHt3dH81mLXF5qJvu/nUFPBr7Zvl0gHJzAncHGCkJPEJv/5fkMpwj0FYXtWemo
+	 0ysZ1o0VcXtAIaIQ4PNlvBXuVKwoYs7IQW1LbwV/LZuMfEMTP5AMX7rgaA+DKAv0mqf8l
+	 +hvM3FgrZayB4V8+ITc24VRL3OUyXrHROvyD//6pFPVkBlQ/2Hg2D01xutRuZ/zHG/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789366;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=FAFRVPpopxK6u68/aEExyT+xvcXh2fRbRhphTxfjxT8=;
-	b=xTYNO1E0do+Jza2Uh6E1gxuuo64Fykcs/O30lpRLXGR1SzpAUDOCx//KsRHw9KqdhHFM
-	 7+stnAXkMCjyWuhUpQyAVC+N1bovVYxX7hniOuhJY4K5RLaVJ6Ttq1vhp6z7Ux10uv85g
-	 trfmF44LtcxT3i+381xhYA8iEUkso8XEAsgDIQc9KSrSyEr/zFhQ6kJwY17fYiON2O822
-	 /5HuIStbop6DK5zRqv5cCl6ZZmvcaS6f+gE+mIbG7IxTy5O7jtd8OyIbiFCJvkOkcfV7l
-	 6FiREo3Jl6jEhDE/XA975qfiK+j5ML6pJAK5Q6Wry+RrjR2zM2ETxfREj99b/bFXZ9Q==
+	bh=Vp3owxVY3kd1hAKGUJU2qr56fmqTnWtosh3TK0+Zwdg=;
+	b=ToxxHG3MsV92vAySDR35dNgc/Me8w2geDdTUe3FIQNZ3xe0z6UAig+4G3kX/w5/hwwnG
+	 CpdISzMQJABV/kUN0bP+Qid7/fY67SCFLmHLju7goy4qM3zTi2g4haEAPjUscel5777Xe
+	 YlEnd7hyJD+WACgDZHhJQAT/NRJe5UcQ4X4NsaBlCjT6sHo1QMG1ks/kUruiYUeqfBfNY
+	 Dp+J5b8yWY9fUAdPggLF7zWVV5eHWI93oKFoXwXVxvLkU7PPytXUlQGYON38WufL7cUz5
+	 uKUtvMVwop5Sd/54l0d0v0//0nXeehgnshG47OW07GHhEEnjS29JyJcXYvFruaDuu9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MSOJW7FB;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ps2zyeFy;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8B6606A687;
-	Wed,  9 Dec 2026 04:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A8B6606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 952A1606A69C;
+	Wed,  9 Dec 2026 04:09:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 952A1606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MSOJW7FB
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ps2zyeFy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796789363;
-	bh=J72poJnp8XBqB/loJcP+huerQLmKdGdI5sdpLkpkp4Y=;
+	s=mail; t=1796789364;
+	bh=BzwUyfie8R5G2yIDfGhUgeSr/+AM3COKNCbUo59q/zU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=MSOJW7FBaOfl94GKf1BAiWYhCoS/pA1sHj09N7PdaXwZAOnsxSK4bDtnp+JQnUO+5
-	 Cw+Zs4NJy8P/QL9PU2Cqeau/1UraAQEnZqDNR8cqYbV8Ncgkchz5iBwcqCPeHRZ2Zz
-	 QnarFHWGIBjHqt++EN2GtZesznWSjGAYoPu+FJcE+EzvL7/OApQ+qwW9+ebRVoeRm5
-	 HCDrlXMa+3Zj0kMUo8HuwtCJDcRqEcKgdvtL7XwhWZSgItR0Q/mWW3XNQZdHYUqQfx
-	 43zpevCxawqvhagHS4dgPyWp95NBz6Ak6fuGwl0WN5WlWNBcmpeiV4l1abPso4K1Xt
-	 94QOd7fbvuCBw==
+	b=Ps2zyeFyeGy5WgPZmiMmyTrV6Ej6IbyoYb3dVaZajm6nvXELvWwynjJZgjfWxeGA5
+	 9/Adpq7AuwgNlCQlwQK/g14vvpwXYQ/o14lk+ALyy9D+5kqPa+BzQHEzptBHlY8xTF
+	 0Txe7asnItgEmKkihPvJuXUvwqtyhJp+MsehrN/d7nN2dUIwC15aaBYalDxNfy2oJa
+	 X8Qx8VE0ra9wN2a6d+JHrRKgc35ZR1RGHODZNgZKU19UVjAU9I/CyQ+f3NUMT+eapn
+	 rzkg6fCkYjNSQuxWbsszWQhCQduRnwpVyZ18/mgZQmu77yBM6WXMcEDEp5/rXmrlYg
+	 1KT8v9vDQITuA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4AE3017E0939;
-	Wed, 09 Dec 2026 05:09:23 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 12BB717E0C9E;
+	Wed, 09 Dec 2026 05:09:24 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 06:09:09 +0200
-Subject: [PATCH net-next 08/23] net: phy: as21xxx: Correct generic PHY ID
- in Kconfig help
+Date: Wed, 09 Dec 2026 06:09:10 +0200
+Subject: [PATCH net-next 09/23] net: phy: as21xxx: Constify
+ led_supported_pattern array
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-gen2-v1-8-f38c790f65bb@collabora.com>
+Message-Id: <20261209-as21xxx-gen2-v1-9-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 In-Reply-To: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -80,39 +80,32 @@ Cc: kernel@collabora.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The Kconfig help text states that the AS21xxx PHYs register with the PHY
-ID 0x7500 0x7500 before the firmware is loaded.  The driver actually
-matches PHY_ID_AS21XXX, i.e. 0x7500 0x9410, so update the help text
-accordingly.
+as21xxx_led_supported_pattern is a lookup table that maps LED trigger
+rules to hardware event values.  It is only ever read, by
+as21xxx_led_hw_is_supported(), as21xxx_led_hw_control_get() and
+as21xxx_led_hw_control_set(), and is never modified at runtime.
 
-While at it, reword the garbled sentences mentioning the firmware
-requirement and listing the supported PHYs.
+Mark the array as const so it is placed in read-only memory and cannot
+be modified accidentally.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/net/phy/Kconfig | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/phy/as21xxx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
-index 30e9d22c8d1a..4ca48b793f3c 100644
---- a/drivers/net/phy/Kconfig
-+++ b/drivers/net/phy/Kconfig
-@@ -83,11 +83,11 @@ config AS21XXX_PHY
- 	help
- 	  Currently supports the Aeonsemi AS21xxx PHY.
+diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
+index deaca666028a..3ba123a252e6 100644
+--- a/drivers/net/phy/as21xxx.c
++++ b/drivers/net/phy/as21xxx.c
+@@ -205,7 +205,7 @@ struct as21xxx_priv {
+ 	u16 led_cfg[AEON_MAX_LEDS];
+ };
  
--	  These are C45 PHYs 10G that require all a generic firmware.
-+	  These are 10G C45 PHYs that all require a generic firmware.
- 
--	  Supported PHYs AS21011JB1, AS21011PB1, AS21010JB1, AS21010PB1,
--	  AS21511JB1, AS21511PB1, AS21510JB1, AS21510PB1, AS21210JB1,
--	  AS21210PB1 that all register with the PHY ID 0x7500 0x7500
-+	  Supported PHYs are AS21011JB1, AS21011PB1, AS21010JB1, AS21010PB1,
-+	  AS21511JB1, AS21511PB1, AS21510JB1, AS21510PB1, AS21210JB1 and
-+	  AS21210PB1, which all register with the PHY ID 0x7500 0x9410
- 	  before the firmware is loaded.
- 
- config AIR_AN8801_PHY
+-static struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
++static const struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
+ 	{
+ 		.pattern = BIT(TRIGGER_NETDEV_LINK_10),
+ 		.val = VEND1_LED_REG_A_EVENT_ON_10
 
 -- 
 2.56.0
