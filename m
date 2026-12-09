@@ -1,86 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811529;
-	b=TtIGLYhQ5B/bS25D7kraCeiI8a+rjghNLVJDuMxpJR7KB70sMT4c/b9OCi19UBDRg4S5
-	 8BisI3shtGrlI9jJ13Cg1lpk+b/bjR6mYtEfRlzSD0s6riavTBk79nDZycrYL1IKJMG8O
-	 aApL36aclsuBxmZyEMq4UuXyD1VEbUpwA35zitvmbTyaal8UAd74FrdYmQrdAk0ZWutz4
-	 ZCu0OYUGKq41q6i/wudlN+rEg9d65+Z0+USOKRDRwp6AStBvdyoHwb6C4r0DPGoq9KGoX
-	 T5bzWBHTRZOtygTP9O3pn6N/ORVEiKuqubsv3ehTRKmWHsdU+oQuYaFlmWbfoaC7Q/Q==
+	t=1796811536;
+	b=RcC3qw8ALUs+6+3tEvIvTEzodOhixgLsDG78rSnLbZWE5nvtiMQQgIWAJOSZqzcdSFCq
+	 2I3Q4s9zpvpGPVByd2IDR8uQKx+5DLdAIg+59x081H1+bEy5a11bCpfB7GvOYJAYjNyCh
+	 tkwdyfQOHZB4/5BbEQkJfp10PRjqLrLUpc9R5szNJH049Jyvb1G9Fu+JCJfPnG9m5WRll
+	 8gEpXccYnTsDXfZOyW+wOEDNMGwQmSKLWi6TDDx1f0nAILSM+uQheWcbqu0jdYJSWgcZK
+	 4aiDmAtviSq5XqZwB0J8zE+UVA6eIW9VZvDn2Bqoe7uQI4Q0SFyWvlna/4uxd9K9u8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811529;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
-	b=VEE9/54Q3KFnIZKdwznfJHX8S/mQXXlMKjRW5gXfPNwK90Xh6mtBIC2ydSs6EcGE9lzz
-	 SdB/mxSF3R8YarxNSmJDEXw1k2Q2KETbtzXXb3mfCuHQoAtqB+SfaAk/F0bj+orNYwXgv
-	 XxEwU2R++3cltRHQb7mi2B9MxMZgTgTRb+BFe1oquWYNNe4BX1OHXDKGR3YMBvb3q+lOx
-	 3nRpSJ5jpS42idp8gYCvHBkpzjGVIfvA63r7pUTOTkZjlruFy6dBnZB9ECy5kOb/S0IbS
-	 6pZsZx0eXIzFVVCzo5VGLFUns5wa0RMYkBms4WnFZQ+vcxsPERX8xCDVwAhxV1b/R6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811536;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ozHpYUpADPfJXWkWDtZg8CJ8xD61uH5ptWONf0Ajxq4=;
+	b=wyT3qi4i8rLWOx7xM6XZLPGteVVh6jsUuUf+nLaOiuEBjFErIE/PSTM0q0a8qG8A95Oh
+	 N9l1uu6jhzXuLuhxp5gLwgYuicY7o4ygDTw7+C52ApXq3X4KANyD+5m/byvKh6ttZ3O4r
+	 SfVogPLQjyXucLOq5Nv7QpnBqttjdgfknCWAFjRXHPr0lLl4f+52FvCFSarXK0Lc7tQeC
+	 YL6UrGdjKpCIkuEW14jaRdLiJ6hfa5LB04o1jS5frOfddrSru0loMsmRcz6tkGCYuwvkq
+	 IlVcV8OOEf2zuomqh7FBv8Fd+fk30zV1U2vqtqnVissfAJrvbhvOHHkAG6nUaWoUFvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A5ScYKfv;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FBD606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FBD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A5ScYKfv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796811529;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
-	b=A5ScYKfvM8IjdG0ipjBHmmSRw+3pZdlW2a3L1cvcJyZLLgTJE7vvZsrhdzplPcjlu92B9H
-	GSK2CzFJx7hszVr4GYB62lw9SXJSldpupBQda54cRnj8ulI+inKkum3HWGpYR9LXq0eCoV
-	PFF6id+rd6s9Rg5fc3W99J4pBLNHC0o=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-300-Tm9Nb2vWMGeKfUsjh72FzQ-1; Wed,
- 9 Dec 2026 10:18:44 +0000
-X-MC-Unique: Tm9Nb2vWMGeKfUsjh72FzQ-1
-X-Mimecast-MFC-AGG-ID: Tm9Nb2vWMGeKfUsjh72FzQ_1796811522
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A08D9180A22C;
-	Wed,  9 Dec 2026 10:18:41 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 53C4336A3C;
-	Wed,  9 Dec 2026 10:18:37 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>
-Cc: Petr Oros <poros@redhat.com>,
-	netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C937606A339;
+	Wed,  9 Dec 2026 10:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C937606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id CFD2DC92FC; Wed,  9 Dec 2026 19:18:53 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Michael S. Tsirkin <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	Simon Horman <horms@kernel.org>,
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	Ivan Vecera <ivecera@redhat.com>
-Subject: Re: [PATCH net v2 0/2] ice: DPLL init fixes for E810 timing boards
-Date: Wed,  9 Dec 2026 11:18:28 +0100
-Message-ID: <20261209101832.1108578-1-poros@redhat.com>
-In-Reply-To: <20261202211046.3007751-1-poros@redhat.com>
-References: <20261202211046.3007751-1-poros@redhat.com>
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v13 00/10] more virtio-net csum hardening
+Date: Wed, 09 Dec 2026 19:12:35 +0900
+Message-ID: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,25 +67,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Hi Przemek, Tony,
+Michael's series again, now v13. Patches 1-4 and 7 are his; the others
+are mine. The changes come from Sashiko's review of v12, and from one
+mistake of mine in v12.
 
-this series is marked Awaiting Upstream in the netdev patchwork and so
-is v7 of "ice: fix DFLT Rx rule handling for promisc and switchdev"
-[1], so neither is in the netdev queue any more.
+Changes since v12:
+- Patch 1: vector_legacy_rx() no longer frees the skb a second time.
+- Patch 4: the length check compares skb->len rather than pulling two
+  bytes past the checksum field. The transport header is unset when
+  validation fails. has_eth also needs hard_header_len >= ETH_HLEN, and
+  a device without header_ops is validated only when the network header
+  is at offset 0, so bond or team over an IFF_TUN device and SOCK_RAW on
+  ppp or teql get their checksum completed as before. tun counts
+  rx_csum_sw per CPU.
+- Patch 5 is new. A team device takes the type of its first port while
+  it is up; it now waits for senders before the port is enabled, and
+  af_packet holds the RCU read lock from validation until the frame is
+  queued.
+- Patch 6: when the inner checksum has to be completed, the helper says
+  so and skb->encapsulation is cleared. The outer headers are walked
+  once. A packet with two Routing headers that both have segments left
+  is dropped (RFC 8200, 4.1).
+- Patch 7: the sysctl is read-only in a network namespace owned by
+  another user namespace. With v12, root in a user namespace could open
+  it for writing and pass the fd to root in the initial namespace.
+  Whether validation is off is checked once, at the entry points.
+- Patch 8: NSH is skipped only for the checksum check, no longer for the
+  tunnel GSO checks.
+- Patch 9 is new and is a proposal for the first issue Michael listed as
+  open: on the IANA ports of VXLAN and GENEVE, inner_nh_offset is
+  checked against the tunnel header in the packet. Other ports are left
+  as they are.
+- Patch 10 is new and fixes my mistake. A guest with HW_CSUM but no
+  tunnel offload sends IPIP, GRE, VXLAN or GENEVE packets with
+  csum_start at the inner transport header. v12 took these for a
+  mismatch and completed every such checksum at ingress. For packets
+  that are not GSO, one level of encapsulation is now followed.
 
-Arkadiusz reviewed v1 of this one and Alexander tested it on
-intel-wired-lan, and v2 only extends a kernel-doc comment. Ivan
-reviewed all four patches of [1].
+Patches 9 and 10 are separate so that either can be dropped. Without
+patch 10, overlay traffic from such guests costs a software checksum per
+packet on the host.
 
-Could one of you ack them so they can go to net directly? If you are
-fine with a series, please add a "pw-bot: under-review" line to the
-ack in its thread, I cannot move the series back myself.
+The second open issue, completing the checksum at input under nf/BPF
+programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
 
-Thanks,
-Petr
+I ran the checks from v9 to v12 and the new ones on the base, on v12 and
+on v13, in an arm64 VM. The only differences are the ones listed above.
+For the team change, I changed the type of a team 100 times while
+sending frames through it, and saw no failures and no warnings. Each
+patch builds with W=1 and no new warnings; the um vector driver I built
+but did not run.
 
-[1] https://lore.kernel.org/all/20261202071642.2527605-1-poros@redhat.com/
+Michael S. Tsirkin (5):
+  net: account for ingress-resolved virtio net hdr state
+  um: vector: trim skbs before verifying the header
+  virtio_net: parse tunnel csum_start little-endian
+  net: resolve uncommon partial checksums at ingress
+  net: add a sysctl to opt out of virtio net hdr checksum validation
+
+Showta Ishizaki (5):
+  team: wait for senders when the device type changes
+  net: virtio: compute the outer checksum of non-GSO tunnel packets
+  virtio_net: validate checksum metadata behind NSH headers
+  virtio_net: check inner_nh_offset against VXLAN and GENEVE headers
+  virtio_net: accept the inner checksum of plain encapsulated packets
+
+ Documentation/admin-guide/sysctl/net.rst |  19 +
+ arch/um/drivers/vector_kern.c            |   7 +-
+ arch/um/drivers/vector_transports.c      |   4 +-
+ drivers/net/tap.c                        |   4 +-
+ drivers/net/team/team_core.c             |  18 +-
+ drivers/net/tun.c                        |  57 ++-
+ drivers/net/tun_vnet.h                   |   4 +-
+ drivers/net/virtio_net.c                 |   2 +-
+ include/linux/virtio_net.h               | 615 ++++++++++++++++++++++-
+ include/net/netns/core.h                 |   1 +
+ net/core/dev.c                           |   7 +
+ net/core/net_namespace.c                 |   1 +
+ net/core/sysctl_net_core.c               |  60 +++
+ net/packet/af_packet.c                   |  80 ++-
+ 14 files changed, 838 insertions(+), 41 deletions(-)
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+-- 
+2.54.0 (Apple Git-157)
 
