@@ -1,49 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814609;
-	b=yaugIV2MOH8mTb4NyXiPndAZEzv+APiuIWKUquhDNOzUHV953JjKYDHE4QyygOQ62omn
-	 1NrrmWJ/F685eH1qgP1yKljmiwQ+8ZXc0xrZR7Pd0km7w6drMtg4PFaDxBp101linnQ6a
-	 KZ8pZ1ek+COrdlF1VLEFhIZAJvjUjBT/Esk6PdFpelzbz4el1BVsYRA1McaaCzlPmQJCC
-	 +EPdB5e5Bz2CxjFvOYJaMCDAUqGbv85OD1bXiY2C54qHShIkGkWczx7ZYxWjOc94M9Nmz
-	 h2pBs2UffFWfmus2jkgCUeCQvzuJG1VpEUV9C7enTn5xXJZLkOS8oJ5q5IkYXpX4Yxw==
+	t=1796814864;
+	b=CxlUNbr/7l0mwtHjg0Dh9GQaJSL3ZmYJu8oOSrOeYDrMVHoiGg30huOzgsd0eDwNxFl8
+	 qujl5mk4m1JLZUKVE/85ZKU1tZYxzazG4mhPwUhjgbFWKmOFoYX3UkEaNYloyc35+3gTb
+	 BPqM9SbgQH8h4AMHkvwVxU0byPyqRSZtHvA2Lv6qLpr3EZJDiuE58goYH8Y9Wcy09n5q+
+	 AKvYqyyHyQ0PVrfzUeqOCKbmXLTDbL6T6TD8VFevWThdv7yCS1UfjSyl+3OqMfHEX6OYs
+	 Kg6YFjvOUQ1Efc9CEtfl4DE3KA05JF+CmeTUjskbV6CCCE+Ex+/HzscewaR4z6m6eTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814609;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=rPvqbI5BLP4B0YeFPCColU+cbT0vBUF7anutaUZNHig=;
-	b=kuTbF84f221xSiV+IEvNFuoosqsF/sZx7o1rIwpeTb1GcRd57xEr/uoMZbwvbHLeBVCg
-	 /b3qiQHD096JzNXLfDs6scTIjBerpe+ytIeAAPTRELOicydFmDDMt+Evf6NtUGlUgdzYx
-	 oTjP7MZwd1u6IpWRngXs3Mhf4xcAB8u66LXF9/m6WOeavfOIPupMnFVhbnUE2y96nxeJp
-	 W/Wbc/pCGj4qb9VQjdtFiSbPOFEekOXyG2Fm7H70m5E9eqrOgSTQv9mjDaCMt35Za7bAg
-	 fX8fSub90UGmYyKACyA8OiUWdWF7GtcUAXWduPNN7ergrGSDy/82jRozfOZzyvKN0MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814864;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=urLkU2rxd7+KmDL56yZxXmtg45aN80dUTqIlLoZm5YY=;
+	b=DKqetlvYYR76p7uWtUrYMacgxnWVRbpd4tlglkstPhFnxnt8H7rFTmcut2k0MeGzmIvD
+	 WYO75eAIbT+XNJKexyJjYhcUVQZn/caiyDgFfqHOdvQE9WtEuvtav5GLm0a7Oq2o2NdBK
+	 Mymy8E48XfRwq9F0LVMnsPe+SkBBQcLL1kC3sMB9Pm92NOXchDDbHWUpACssYk8Mwgf96
+	 tlvhwEXOXkcyK3qGjcFv40FPAt5vmbZF0mtCLLb1OXw/iFA/goovIrp46f0q6HBgzLsPI
+	 myGKLSbMSaadmvHbnmKc/vUEUwyyNu7Ym2Oi4Zm86jktCaKBcYmx/FUBYaZHVzAPLAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Arz1Z8rw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsIBx2E9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6936F606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F411606A32D;
+	Wed,  9 Dec 2026 11:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Arz1Z8rw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 263361F00936;
-	Wed,  9 Dec 2026 11:10:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsIBx2E9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 441071F0092B;
+	Wed,  9 Dec 2026 11:14:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796814609;
-	bh=rPvqbI5BLP4B0YeFPCColU+cbT0vBUF7anutaUZNHig=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Arz1Z8rw5CJ29WxgwMUAHP2q0e4kplfqCXHr8IZIStWFQBONrYvU+WYfiGGD2Nk8L
-	 WKP1o8UDdSXQ4RhN1BB+5C2DC0vKKY+IDPsumApM9lqQuyu8g7l/BH1QdqsT5eg2wS
-	 LWLtWN6G6gZFW3C5LA2kdRGl3b5J7XsLW4Mx+r/ntCsbi6vQ2AwR/az9Eke00e708f
-	 Imt+v2f5WkV74XKLpB/OknAM97hgm0TQqyqNFyonpeF3CqskS25+kxH+sEOv18ePMI
-	 04ZW1UfmelxT79iheP80GRCNyHKJFqvpz8vd0Jid73joWEuVvxQpYOkXKw0thpT2PR
-	 At0OQdpOZtV+g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBE93808236;
-	Wed,  9 Dec 2026 11:10:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796814864;
+	bh=urLkU2rxd7+KmDL56yZxXmtg45aN80dUTqIlLoZm5YY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZsIBx2E9rSiHt1nNPHImT+IgIGOnZqBDFzPH1lYJz2io4TlvJnQyBawoNcIZx3SP6
+	 +lE0iuuSTq6KQR0Op0RKAn1d4eFAUMPqsBi294eY6DWFyYrwDJyIvA1kJ2qV2NVk/E
+	 4UJT70f9LHh3Ii0KK1z+vT3FOIyQVeU6FOsqFQIpFfGcvbRsLKIKMea6hiLeB+7w1H
+	 D/2wdMM6asvjzdoqOWPLovab/2yNNjjINYUi6L4Rn2sWiD0NY/N2NhA7m8pi8yy4/Y
+	 4cj8K24ltHCFasJigQn41GpxDhXlXNk9JgGWKqiSwZBBwHErYzYuzQuQT5AWqvCFSR
+	 k2jTM6keLRP+w==
+Date: Wed, 9 Dec 2026 12:14:14 +0100
+From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Gregory Clement <gregory.clement@bootlin.com>, Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Christophe Leroy <christophe.leroy@csgroup.eu>, Herve Codina <herve.codina@bootlin.com>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
+	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
+	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
+	Aleksei Sviridkin <f@lex.la>
+Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
+ port multiplexer
+Message-ID: <axk2gdWw1w_WudUN@solitude>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +71,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] octeontx2-af: Fix partial NPA health reporter cleanup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179681460764.1805531.9402645545720175116.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 11:10:07 +0000
-References: <20261201141259.2945040-1-202635561@mail.sdu.edu.cn>
-In-Reply-To: <20261201141259.2945040-1-202635561@mail.sdu.edu.cn>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- george.cherian@marvell.com, jerinj@marvell.com, netdev@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
 
-Hello:
+Hi Maxime, thank you! This looks very good. One question below.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
 
-On Tue,  1 Dec 2026 22:12:59 +0800 you wrote:
-> NPA health reporter setup allocates a container and an event context
-> before creating the individual reporters. If setup fails before the
-> RAS reporter is created, teardown skips the container and leaks the
-> allocations and any reporters already created.
-> 
-> Unwind failed setup before registering NPA interrupts. Destroy the
-> reporters that were created, free the event context and container,
-> and clear the container pointer so the outer teardown can skip it.
-> Return the original setup error.
-> 
-> [...]
+...
 
-Here is the summary with links:
-  - octeontx2-af: Fix partial NPA health reporter cleanup
-    https://git.kernel.org/netdev/net-next/c/6c31585fe795
+> +	wan_mux: mii-mux {
+> +		compatible = "mii-mux-auto";
+> +		#address-cells = <1>;
+> +		#size-cells = <0>;
+> +
+> +		port@0 {
+> +			reg = <0>;
+> +			sfp = <&sfp>;
+> +			takes-precedence;
+> +		};
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+SFP port takes precedence unconditionally on Omnia revisions < 32.
+On 32+, it takes precedence by default, but this behavior can be
+changed. I am thinking what would be the most practical solution here
+after PHY mux supports changing the port from userspace:
 
+- keep the `takes-precedence` property in the device-tree, and on boards
+  revision 32+:
+  - remove the property
+  - add descriptions to the GPIO pins that configure the precedence
 
+- add custom `mii-mux-turris-omnia` driver that takes care of the
+  revision on Turris Omnia
+
+What are your thought about this?
+
+Thank you again for working on this!
+
+Marek
