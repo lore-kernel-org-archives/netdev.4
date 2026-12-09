@@ -1,60 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811427;
-	b=bLAT6McOhFQ42VUgVbHyCdt/d/P91iOE/2sljYL74swwWK6tcRq58pHAM1Jyleo/9TSQ
-	 jETOfnVfwMBo9kapOeI1/6palEuX8KRJCGHs7S3flmbG8KaNit+OV3cpt5fp1nAaMi0/v
-	 W9cNz1aO2J7dKW0Dzk3+KBHbHK6JHOWjGceGFyipSRqiGDDjShjEROP7Uxjb2KmyCqyDl
-	 ZmZwPBgDTMvj888m7nb7KeTTsKeRUPzn/gtE6O8dub1F3pGo0NLZYLXXtoZ6QbVXi8dqG
-	 hgmx15t+QIu/EjoJhI9oeqoPswP1GgEQ6yZg4/dD7hiv1O+d8AY19RBPax6EMRA5eGA==
+	t=1796811529;
+	b=TtIGLYhQ5B/bS25D7kraCeiI8a+rjghNLVJDuMxpJR7KB70sMT4c/b9OCi19UBDRg4S5
+	 8BisI3shtGrlI9jJ13Cg1lpk+b/bjR6mYtEfRlzSD0s6riavTBk79nDZycrYL1IKJMG8O
+	 aApL36aclsuBxmZyEMq4UuXyD1VEbUpwA35zitvmbTyaal8UAd74FrdYmQrdAk0ZWutz4
+	 ZCu0OYUGKq41q6i/wudlN+rEg9d65+Z0+USOKRDRwp6AStBvdyoHwb6C4r0DPGoq9KGoX
+	 T5bzWBHTRZOtygTP9O3pn6N/ORVEiKuqubsv3ehTRKmWHsdU+oQuYaFlmWbfoaC7Q/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811427;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=Kgw6sge9JKka61WpBPDMyCbVzV/pssx3bernX8rxUfIEhkQDAK1iNAOPFmMgy2QmyHWi
-	 cgBXtjBQJ8RUIcuEKj/F7sKXXc+In2gFwB+uS8dqPvnFSc8nsdCK0laay4NmCtrHRw7Kg
-	 bCW07L9bvQI3GAyiP3sU5n4K3oyeyB+xmnUOWOBksBLCXwgO1HQlId+ADkF2vXmnQ6hTb
-	 Er+7C6EokEY2HVKWbvVtzhiJZP4zZfwZwxOX7C+3tSj1ZiDHjUX9KRT5sS/olhEiU6FEi
-	 Ije2WB8CIMifCwMptkdj0VY4UFMkBEu7+ccS0jyHIWn1ykzgmenLV++/SGQm0SFkjGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811529;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
+	b=VEE9/54Q3KFnIZKdwznfJHX8S/mQXXlMKjRW5gXfPNwK90Xh6mtBIC2ydSs6EcGE9lzz
+	 SdB/mxSF3R8YarxNSmJDEXw1k2Q2KETbtzXXb3mfCuHQoAtqB+SfaAk/F0bj+orNYwXgv
+	 XxEwU2R++3cltRHQb7mi2B9MxMZgTgTRb+BFe1oquWYNNe4BX1OHXDKGR3YMBvb3q+lOx
+	 3nRpSJ5jpS42idp8gYCvHBkpzjGVIfvA63r7pUTOTkZjlruFy6dBnZB9ECy5kOb/S0IbS
+	 6pZsZx0eXIzFVVCzo5VGLFUns5wa0RMYkBms4WnFZQ+vcxsPERX8xCDVwAhxV1b/R6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvKWADA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A5ScYKfv;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E74F606A31D;
-	Wed,  9 Dec 2026 10:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FBD606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FBD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvKWADA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B50D1F00A04;
-	Wed,  9 Dec 2026 10:17:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811426;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NJvKWADA0pwixHtaPZqpSLW6kZdDwfgzBofvJh5HRtokXtpU4PohSph6yeG/EMK2K
-	 I3mQbOrgAMO66dXoLtBMYWc+bZ20WBcQaDbj1pqr538I/gDYZjsDkL0zE/V+QSpcCH
-	 4T39W35DF98EXex/yd+bmS3SS9gHItkxBBRFW0fFJlalCzrb6g0IfZ+v+TiQ0rs7St
-	 8BgSOtASyLrl1hUAt+x+yR2o7dILci2csB9pNvBZ9LUL3wumvQwQ22vWULic7H3o6S
-	 o/Ws5QkIL/jNy7lv5LqMgnKMwlOvnezPK+KmQSvxeh4jJ38u5Ddm/rQC464e/RyWWJ
-	 OpCYjjGf/7poQ==
-From: netdev-bot+sinfo@kernel.org
-To: zhuorao yang <alex000young@gmail.com>
-Cc: ja@ssi.bg, pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH net v2] ipvs: inherit forwarding fields when binding
- hashed connections
-Date: Wed, 09 Dec 2026 10:17:05 +0000
-Message-ID: <179681142560.3307.880014345822182011@kernel.org>
-In-Reply-To: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
-References: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A5ScYKfv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796811529;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aqYPXCoO1yJehrQhUaZEwL1sHSYQG7sw6I4wvuCYYo8=;
+	b=A5ScYKfvM8IjdG0ipjBHmmSRw+3pZdlW2a3L1cvcJyZLLgTJE7vvZsrhdzplPcjlu92B9H
+	GSK2CzFJx7hszVr4GYB62lw9SXJSldpupBQda54cRnj8ulI+inKkum3HWGpYR9LXq0eCoV
+	PFF6id+rd6s9Rg5fc3W99J4pBLNHC0o=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-300-Tm9Nb2vWMGeKfUsjh72FzQ-1; Wed,
+ 9 Dec 2026 10:18:44 +0000
+X-MC-Unique: Tm9Nb2vWMGeKfUsjh72FzQ-1
+X-Mimecast-MFC-AGG-ID: Tm9Nb2vWMGeKfUsjh72FzQ_1796811522
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A08D9180A22C;
+	Wed,  9 Dec 2026 10:18:41 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 53C4336A3C;
+	Wed,  9 Dec 2026 10:18:37 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>
+Cc: Petr Oros <poros@redhat.com>,
+	netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	Ivan Vecera <ivecera@redhat.com>
+Subject: Re: [PATCH net v2 0/2] ice: DPLL init fixes for E810 timing boards
+Date: Wed,  9 Dec 2026 11:18:28 +0100
+Message-ID: <20261209101832.1108578-1-poros@redhat.com>
+In-Reply-To: <20261202211046.3007751-1-poros@redhat.com>
+References: <20261202211046.3007751-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,26 +90,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Hi!
+Hi Przemek, Tony,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+this series is marked Awaiting Upstream in the netdev patchwork and so
+is v7 of "ice: fix DFLT Rx rule handling for promisc and switchdev"
+[1], so neither is in the netdev queue any more.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Arkadiusz reviewed v1 of this one and Alexander tested it on
+intel-wired-lan, and v2 only extends a kernel-doc comment. Ivan
+reviewed all four patches of [1].
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Could one of you ack them so they can go to net directly? If you are
+fine with a series, please add a "pw-bot: under-review" line to the
+ack in its thread, I cannot move the series back myself.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Thanks,
+Petr
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+[1] https://lore.kernel.org/all/20261202071642.2527605-1-poros@redhat.com/
+
