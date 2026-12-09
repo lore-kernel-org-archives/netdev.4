@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818407;
-	b=FdmCM7vnwnow85u1FY40vhw79C3Wa9ENHpBwLDrDpSJCyi69t1ZmpxkyggCjBqc5/O1q
-	 OojZ+csJy4dttjuNJ2xXy/aWUpwaWUH/qZQ83P4xVkvky5QoDjO94HudLp6vGGAPZG8M4
-	 /79ZLcrwLCQYNI1wYfSlnmN0isLJ4l/IVurnh3zy9wP7EfVX5ORofw+rm/s0/ZjUfb1sR
-	 Zxf+WsPogFiMlyg5stDpnzT45b+Fepd3PYvRRgM9TC7vebY0XWIfPbiq1lLqR7H31fR/m
-	 GolSCP+flrlIrHPLDy7qn7U4mW+VopceaXwN4aIfFVbkQXIUP8DoUvLeC8mEXV+9eyQ==
+	t=1796818613;
+	b=iY4HgokR/3WhuK22qBn1YzO8I3GEsMSenTvNad+JDb3/5JYB46TUX5EjZGwBkD7ImGyN
+	 hXsBXD2KZR0/Je5U5llD77Z+8lpz2evIk/9rpBu27U0xBGJTyeGgVViiU8XJX8UvvAuQm
+	 Mzh+aaTWBAuNLyUoVZeMYo8Cxm2cqcwVbqajYVKDTli30BgAT6sQtxCYZNL4rzCV6isrH
+	 cmwl5B8y7YziGvHLT7JeNAikA6NY//71RWcl88F8h0wMDHXRC9Nzd0UFdRKbEthMfUDIO
+	 cTLZ2XAOhVP0YaIimXy89lsUmZBAupr1yu306A91hs5sdL7icirxoUl91AWEt9e2E2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6Nnzu8Z36Rd1APaFClp7m/LPhEjs+HQjxakI3lLwIw8=;
-	b=nKw5zez4Ks1HEu+lmQn1XZ1G7SXJ4mOAcEzsg2NdBVlvHpW+mDf+OiCqWi5wI4TewmE6
-	 p5LOibQHKeYl7xuU61fJNQhHkxCXf4O8Z/nJH1wFikNRbr6eRLtkv1xfSDpb+XYj7HPT6
-	 YCbFrjnrKfIVo1MV6S334gLIIkO3d/OekMO+3CV5eAeqWWC7e/Qoc5sMRfIwySK1b12sd
-	 bffwnUev1otygLscvtzb3w+FcZ4/gvcmjAWhA2hyrxYHzPXCbac3czhepUDoYWYyXlX/F
-	 ireo6nd3Jnmd+R/mMRBIQPD1w+5dcoSGcDbaRCbkcFoT2GQ9muif9JtpH4X1ooiNMbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818613;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7Gqd82zFPv+z1nj3Pw2FXg1jpK6FoEDlLZDcH2/HaYk=;
+	b=PBfHKpHp/rKIV5A10oG6dSVPy0aRtjLGtTbS7L191uDsF0cVLRZw4dLchP1Mpvu8VTUV
+	 /DqpCyO10LUnry9VR7q/W7C3oKiEW3uHl2ydS1DXai/1USxh9odk/ZAUp9tRL3RW9e2/P
+	 TSstEg7dOua021dN8YWIZfmEW7I8IKwIGu9Y9h4Mt6YkpUot6fgowXuyzU0XntODroXei
+	 e+S5nCGz20IxGWNdfjG/lkU16gf+JxPGT7I32BY1BAWEmHxXzJ+t6kx+JU8UY+eSmueZq
+	 3t2BtPw2uU3OXcYoCXuJY9TLNuwwn1B7Kd/2HkMmpONdvLr7l7W1AXS9T7xCZjPtGMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwKJse3+;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FChvz9st;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E4F606A681
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20E4F606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D23606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwKJse3+
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e292a53ff5so509313b3a.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:13:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796818406; x=1797423206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Nnzu8Z36Rd1APaFClp7m/LPhEjs+HQjxakI3lLwIw8=;
-        b=YwKJse3+c96xclan0r1TCUwWapP1SuYLIWE7ZDayrsJLPuRbPzO8EmzQvYisvYdGRv
-         Jtts+ImtpS+Fpq+Pt1SLPsPMZN3CRmZ1ZGMGTWHHGkcBdXFPV4lfKvcxTviUQRmYS9uE
-         3ZmE6AV/e/4xrMJphfWtKUnYawtRvQKm4BXi+UiuLMdXnKnImP0U05kAsVeiiy1UMHEu
-         rrp3E9xj81osEkHxhCwuIz2ONKYsZEWuE9jyzsF1oYu3mIIHaH95ZJ+tY/wAhhrGTixz
-         hbhncrCxYMWzofxl8jATW5e3Uy/ZZoEXJOIIFwkzsM0F6jKp80hQfW5Q/9t06mlq0Ms8
-         1MVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818406; x=1797423206;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Nnzu8Z36Rd1APaFClp7m/LPhEjs+HQjxakI3lLwIw8=;
-        b=iF+ZyTbusZjtRN+daUuWUhdVqkHbNXzqy56H9M8EK5KFFw1dPXTZlLyRoneOWuQP7E
-         G5tdo79nt28Lb/CJRfnh7byAmYw2NQsRXjD4U7W+Z+Xjgl8hP7AOu/5fgUfgzIBWST9x
-         eMcCjfOMq/ecxsYfcv2SLzr3r1dEnyxf0oCE73skNMUWIw+1NcHZ6ITpOazG6asZGy/S
-         Om0EQlZjsYa4FgMNdi1nXYrSR6xAejukjRTO/kSPgQRk4diHgVGICIWj8dXXiyM1PGam
-         NSjPDQjjD5EQSW4IwWs07lJXfSyIGfQ0psy1uXk6fV1uw5LnQ7xtva+CjuDpnXlDP/Si
-         vhuQ==
-X-Gm-Message-State: AB4q+uFMqCvjI6KEhLXLD79hmahE4qk+xVB2LFuy5JBhHzlpnG6uftHZ
-	9rbyn+qlh3fLxJ8eN7dMLFKeev3oJw/jP41KZTR2/RDF0tzja0LAYRg/rbSIQM37ko4=
-X-Gm-Gg: AZFdTZdkY8C+9xxrBqm9gAXpESM2t9aMOjZ2gxsTxiLwpvQ2sWBUvviZXKy6aVXSt+9
-	ffWbrkAGdZX5Hbv85F4Sq+WPr2wFKKJzK9Ygjgy1TqnNON+vQwUl5veXieGiWOxc/e+MBLNSVp6
-	C11H+fIqg3AXxDjMQD3yrfEePay01V1Bnm28XltSgm5raCB/dUenHkZz042F/v+54Xnu6xPcYy5
-	gyvmw66M9gd9Rx6tpfuOKOUoeiNBJYXMggPznu0aVM1caqW3Ps0LvyUk23ES5sy+WKCJw//60BD
-	JTekoef5OmWNz3zQsQ3o+jbS8Q4ZZmObPDoJXm9koN/SiEjsu+GhZIkQ+K3pNCVXBQfPO4LUDOc
-	5nGJk9K0i6lH3/HXS5lVKFnYmypN8xysGNmESfqC0l5dOxw1EbQv0dMuolywIiCS5A9Ji6HFubw
-	2sVmDIbqzh1Ek1XJoUgwLXKFaU8/iR0rCgQFsth8tnBYyf7XhNSqCNMoyoBl1GXuR1RkN6mlTv1
-	oOv7zJdIUsai2UzjuMY2FCVJlW9NJKNnNZaUs+1ZClcv7ADAPKHRgPaJzkJxuIWPmiDyXEDrSJ4
-	hE1WYobeW6+Rz1tVaiG1fTOYsszQqPddB51Os/u7ciyWtXVHVuUPEZxUmrMusw==
-X-Received: by 2002:a05:6a00:4f88:b0:886:77eb:38fb with SMTP id d2e1a72fcca58-8e4ff5de473mr2987559b3a.25.1796818406341;
-        Wed, 09 Dec 2026 04:13:26 -0800 (PST)
-Received: from localhost.localdomain ([125.81.164.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fbf8cf25sm1646249b3a.33.2026.12.09.04.13.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 04:13:25 -0800 (PST)
-From: Jack Wang <163wangjack@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Elena Salomatkina <esalomatkina@ispras.ru>,
-	Simon Horman <horms@kernel.org>,
-	Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Jakub Kicinski <kuba@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Paolo Abeni <pabeni@redhat.com>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Subject: [PATCH net v6 2/2] net/sched: cbs: use atomic64_t for idleslope and sendslope
-Date: Wed,  9 Dec 2026 20:13:01 +0800
-Message-ID: <20261209121301.66308-3-163wangjack@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209121301.66308-1-163wangjack@gmail.com>
-References: <20261209121301.66308-1-163wangjack@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FChvz9st
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844FF1F0092B;
+	Wed,  9 Dec 2026 12:16:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796818613;
+	bh=7Gqd82zFPv+z1nj3Pw2FXg1jpK6FoEDlLZDcH2/HaYk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FChvz9stGYPp8zC5ylLZYcmUDcVGVMu9//jGtLaZ/zjcsf8M80xZytBJOEkkDzRuW
+	 /fPt2Kn3bcoG3zJPY06wZAoRO3vBKQBiHXVlc6Ez93p4+jDbE67hD7wsSD60sbFkUo
+	 RmQdmTHj7a00JJ0ufxZLj5Ry+Cm7MZC/CjXnijaRfuusff4qNunbVJ3C5k6ntdpoHo
+	 LybJlbiQ4F1h7GYrBi4E6/oCr4Rd89ejYVwjm82Rc5RoMUfdHAG2JUS4fyjY0HxmXG
+	 yKVcu6xWLQusVKTmonBMehZVscq+mA63GUecRBNITLxZcY43YHrivaSJyXYB4SkQp/
+	 I8kzt8oveDi+Q==
+Subject: Re: [PATCH net] net/sched: bound ematch container evaluation
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org
+Date: Wed, 09 Dec 2026 12:16:52 +0000
+Message-ID: <179681861203.3148.7771572794929424914@kernel.org>
+In-Reply-To: <20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com>
+References: <20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,92 +62,144 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-q->idleslope and q->sendslope are written in cbs_change() under
-rtnl_lock() without holding qdisc_lock, while cbs_dequeue_soft() reads
-them concurrently on the TX path under qdisc_lock. On 32-bit SMP
-kernels, non-atomic 64-bit accesses split into two 32-bit accesses and
-can tear.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Convert both fields to atomic64_t. cbs_dump() is also updated to use
-atomic64_read() for type consistency and future lockless dumps.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0 (1)
 
-Found by manual code inspection and verified on a 32-bit SMP kernel
-(ARCH=i386) under qemu-system-i386 -smp 2.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 585d763af09c ("net/sched: Introduce Credit Based Shaper (CBS) qdisc")
-Signed-off-by: Jack Wang <163wangjack@gmail.com>
----
- net/sched/sch_cbs.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+- [Medium] The new per-packet budget in __tcf_em_tree_match()
+  (net/sched/ematch.c:509) is `2 * tree->hdr.nmatches +…
 
-diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-index 9ef31ecdaa05..0638d58a8e87 100644
---- a/net/sched/sch_cbs.c
-+++ b/net/sched/sch_cbs.c
-@@ -75,8 +75,8 @@ struct cbs_sched_data {
- 	s64 credits; /* in bytes */
- 	s32 locredit; /* in bytes */
- 	s32 hicredit; /* in bytes */
--	s64 sendslope; /* in bytes/s */
--	s64 idleslope; /* in bytes/s */
-+	atomic64_t sendslope; /* in bytes/s */
-+	atomic64_t idleslope; /* in bytes/s */
- 	struct qdisc_watchdog watchdog;
- 	int (*enqueue)(struct sk_buff *skb, struct Qdisc *sch,
- 		       struct sk_buff **to_free);
-@@ -188,15 +188,16 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 		return NULL;
- 	}
- 	if (q->credits < 0) {
--		credits = timediff_to_credits(now - q->last, q->idleslope);
-+		s64 idleslope = atomic64_read(&q->idleslope);
- 
--		credits = q->credits + credits;
-+		credits = q->credits +
-+				timediff_to_credits(now - q->last, idleslope);
- 		q->credits = min_t(s64, credits, q->hicredit);
- 
- 		if (q->credits < 0) {
- 			s64 delay;
- 
--			delay = delay_from_credits(q->credits, q->idleslope);
-+			delay = delay_from_credits(q->credits, idleslope);
- 			qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
- 
- 			q->last = now;
-@@ -213,7 +214,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 	/* As sendslope is a negative number, this will decrease the
- 	 * amount of q->credits.
- 	 */
--	credits = credits_from_len(len, q->sendslope,
-+	credits = credits_from_len(len, atomic64_read(&q->sendslope),
- 				   atomic64_read(&q->port_rate));
- 	credits += q->credits;
- 
-@@ -405,8 +406,8 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
- 	/* Everything went OK, save the parameters used. */
- 	WRITE_ONCE(q->hicredit, qopt->hicredit);
- 	WRITE_ONCE(q->locredit, qopt->locredit);
--	WRITE_ONCE(q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
--	WRITE_ONCE(q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
-+	atomic64_set(&q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
-+	atomic64_set(&q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
- 	WRITE_ONCE(q->offload, qopt->offload);
- 
- 	return 0;
-@@ -475,8 +476,8 @@ static int cbs_dump(struct Qdisc *sch, struct sk_buff *skb)
- 
- 	opt.hicredit = READ_ONCE(q->hicredit);
- 	opt.locredit = READ_ONCE(q->locredit);
--	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), BYTES_PER_KBIT);
--	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), BYTES_PER_KBIT);
-+	opt.sendslope = div64_s64(atomic64_read(&q->sendslope), BYTES_PER_KBIT);
-+	opt.idleslope = div64_s64(atomic64_read(&q->idleslope), BYTES_PER_KBIT);
- 	opt.offload = READ_ONCE(q->offload);
- 
- 	if (nla_put(skb, TCA_CBS_PARMS, sizeof(opt), &opt))
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but
+  __tcf_em_tree_match() now has two abort paths with opposite meanings…
+
+--
+
+net/sched: bound ematch container evaluation
+
+This patch adds a per-packet budget to __tcf_em_tree_match(). The
+budget is 2 * nmatches + CONFIG_NET_EMATCH_STACK visited matches. It
+stops trees where several containers point at the same later sequence
+from causing exponential classification work. When the budget runs out,
+the walker logs a ratelimited warning and returns 0 (no match).
+
+> diff --git a/net/sched/ematch.c b/net/sched/ematch.c
+> index a8e06cf053c9a..92e568c8e6c26 100644
+> --- a/net/sched/ematch.c
+> +++ b/net/sched/ematch.c
+> @@ -506,9 +506,12 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
+>  	int stackp = 0, match_idx = 0, res = 0;
+>  	struct tcf_ematch *cur_match;
+>  	int stack[CONFIG_NET_EMATCH_STACK];
+> +	unsigned int budget = 2 * tree->hdr.nmatches + CONFIG_NET_EMATCH_STACK;
+>  
+>  proceed:
+>  	while (match_idx < tree->hdr.nmatches) {
+> +		if (unlikely(!budget--))
+> +			goto match_limit;
+>  		cur_match = tcf_em_get_match(tree, match_idx);
+>  
+>  		if (tcf_em_is_container(cur_match)) {
+
+[Severity: Medium]
+Could this budget make trees that are valid, cheap to evaluate and
+working today start to misclassify?
+
+The budget grows only with the size of the match array.
+tcf_em_validate() rejects only container refs that are out of range or
+that point backwards:
+
+net/sched/ematch.c:tcf_em_validate() {
+    ...
+		if (ref >= tree_hdr->nmatches)
+			goto errout;
+    ...
+		if (ref <= idx)
+			goto errout;
+    ...
+}
+
+That means several containers can share one forward sequence.
+RTM_NEWTFILTER accepts such a tree, and tcf_em_tree_dump() reports it
+back unchanged.
+
+For example, take 10 AND containers (indices 0..9) that all point at
+one 10-leaf AND/END sequence at index 10. That gives nmatches = 20 and
+a budget of 72. A packet that satisfies every leaf needs at least
+K * (L + 1) = 110 visits. It hits match_limit and gets 0 back.
+
+Callers read that 0 as no match:
+
+net/sched/cls_basic.c:basic_classify()
+		if (!tcf_em_tree_match(skb, &f->ematches, NULL))
+			continue;
+
+cls_cgroup_classify() and flow_classify() do the same, so the filter's
+classid and actions are skipped.
+
+The while loop breaks on tcf_em_early_end(). Packets that short-circuit
+early still get the right answer, but packets that walk the full path
+are cut off. For an AND-shared tree, those are exactly the packets that
+should match.
+
+The only sign of this is a global "tc ematch: match limit exceeded"
+message. It names no filter, block or prio, unlike the reclassify loop
+warning in tcf_classify().
+
+The commit message says:
+
+    A tree without shared or overlapping substructures remains
+    within the budget.
+
+It doesn't mention that shared trees which are accepted today will now
+misclassify silently.
+
+Container refs only point forward. Could tcf_em_tree_validate() instead
+compute the worst-case visit count in O(N) and reject trees over a
+limit with -EINVAL? The result would then be deterministic and reported
+at configuration time.
+
+> @@ -546,6 +549,10 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
+>  
+>  	return res;
+>  
+> +match_limit:
+> +	net_warn_ratelimited("tc ematch: match limit exceeded\n");
+> +	return 0;
+> +
+>  stack_overflow:
+>  	net_warn_ratelimited("tc ematch: local stack overflow, increase NET_EMATCH_STACK\n");
+>  	return -1;
+
+[Severity: Low]
+This is a pre-existing issue, not one introduced by this patch. The new
+match_limit path and the existing stack_overflow path now mean opposite
+things to callers.
+
+stack_overflow returns -1. The documented return values of
+tcf_em_tree_match() in include/net/pkt_cls.h are only 1 and 0. All
+callers test !tcf_em_tree_match(), so -1 is treated as a match:
+
+net/sched/cls_cgroup.c:cls_cgroup_classify()
+	if (!tcf_em_tree_match(skb, &head->ematches, NULL))
+		return -1;
+
+	res->classid = classid;
+
+tcf_em_tree_validate() doesn't check nesting depth. A tree nested
+deeper than CONFIG_NET_EMATCH_STACK can be installed, and packets that
+reach that depth are reported as matching.
+
+The new match_limit path returns 0 in the same kind of situation.
+Should the two abort paths return the same result?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-sched-ematch-v1-1-24c0efb35d6d%40certik.com
