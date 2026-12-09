@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796782542;
-	b=meu9pWBhH3TM8GP8rWlSvxxbg5ijl3zS1NzR8d0HNacwofw2P7HmwC3tYOIyVh+5297s
-	 uAon49Em11iyrdAWjFsgs0jWzF6V6xJlFTArKk12C6YvYSsN/+8R3V1QKd2WhkoOxh+Xa
-	 LrxNJlBwJBKGJlAX/zMeyluvx9y5y8lcxWiCgnbmcHgcBnohfKn9DQM9DGkJ0IxZ/2T2Q
-	 Sy4EQPGcjV/rg4PzyB81jNoWFYOoFBKFSHsk3p1igp88IHcGGng6NZc7Eskyo7OTKsTkW
-	 xNCMSQY3wTA1wYUw4Mlrtd8vupTXLb+DVftB6pcv52UtE3SZu2D3QpokT9C7R/eaJng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
-	b=Ma6tnGBZNgNtfaPIW/IqPbPoB8S02+8z9d8gt32LRY6YsnlIw+G8RqMUhKwKDLUrTe9e
-	 BuVcewYbdGicHCIGV5pNQ2CMNWq+t4A5484Uhmt7ltP1ZxP/PImi+NVSqUQYy57aiMbuG
-	 ALU1HycX/sUTJbm5q63NS6aXlkbEaeUYUT3AVBBHII20mq9UiOoT4D0SdzB225zI2UKdv
-	 xMVabzqGCm9lMHYdgm0KCs6Tn6GJOdnX6h0c6tiRb5Uihx4VdyZwgIpY6Tc4Iph3f+uWf
-	 0h6+SwWp2raIxH5guW6OWHfhP8DYXTX3CRdrrVyvMiGg1fHF6o+OWXtg0Ue98a/V+Ug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e9ndUKrT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E01606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E01606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796782654;
+	b=Mie/VG22WtEzLkPoST4cJ9ruBxvkenxzEZ6IBe1VxSaovmgRZI9F7nE1BU34A7RNmf7U
+	 sIbN3uCVPWQ1jUZhrCYEmp/jHLSkbsK6fVK9xE4hy3B3f4enegegQvAuaGBIDMZNG4oi6
+	 0hHtzwOAaGQVp2l3gffMt2Crtrvtm1uLKxFLyjyH34FGsePBSy1j8rvfZ2qOp3n1AtY/y
+	 MTDHuqLlXRJuiEQBzi+rXCN1a9p/CFXKHfIkDG4kAXZoPdPdBxOVQTg2Xyt9w2ttdte/L
+	 H0x1eS3JOqTW/Klyyb18Hc82eIccfYNoxvA72ExRB5vlLWMqcuK+D8YbuRAVPPui8pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782654;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=P6hxUSAnMSANgyn/Pq4GSXLw3OpCpY1MSOIuDF1eUNxgfNkzOH5UWXDv0jQ/JDz3xfef
+	 J1BEBKtynEm3ekJvs2HpCXiQEDzp5tJ9/ERi6Ptz1RXcwhiZaM1sdOxNmdxyhgequu3Zn
+	 vFQQtbicj3XR9wuuax5hFeFhLlrhvAN2uQayrJ885T4dwUdTuXPs8qWgQxGGA9qdhpIsL
+	 INKfRlijyiBBRr0w8NuYopVS+tvn83UpVIJgQNZTCUwqdxq/FjO2x5JW2Jx4/wyST76RN
+	 QCDRWGyRsoqzk+DZi0GrDUK/RnWkJ3v4uODz+0lh4DshqQ48V07I57JirTvq4AadLUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TtNYHmcY;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="k/D4oeTS";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6326606A31D;
+	Wed,  9 Dec 2026 02:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6326606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e9ndUKrT
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-54492d8a988so116281cf.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:15:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796782541; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SKwECo3ENw8QbxZx7rHaM/JawXsF0roem36I2csKReKPeoBGoZPCvebLxBP4dPNFyM
-         ei/rr5DmZcnZSEF4U9Ml2ffiU3EtiZ217KzV76PsAeq/gG/jzHk2L/9FYsFaW11qNFoc
-         mVfJAwGAR23OAFBXqktvfXmFei3iXV3rCQWCjMkq13TDuwip3LNK0uLqa1BVXCYORhaX
-         Q4GuSMI3FPwkbBWDbfW6MjdtdPW097Q3u5UlZZiiKq9+M6y5B7jZIequr36xTGDOu83/
-         6+NjIbbKxc+LSlaCjl1gGanMl2rikUc6vEKp238XXix6S2wN+fSrg0tnZfwuXg4SOIng
-         usGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
-        fh=lOhRavQSgAnQkfiXJIlR7UU/WVUJAC8BpDFpnNXawtM=;
-        b=mBNUShRgy7Jkve32RP/gOMypjer2SR32skKZL82sDlQUbhJoh41KFiDdC6+EhUuCjT
-         r2aTF6VMVwKInIEOX2PJ6bt7HV4O/hi2nKchy+XETTJGPv9vyEizQCNoxhM63FjycTWt
-         yTdggY+ILXQ1N81F7pjoc7I8jGbvKc2Miu/DW4vq3cO+AY7R1jFMVUxkSc5h+5SJ68PZ
-         3IYAkEj1JsohA/L8w3jKYIq0COgqj/gZyYIPj/Y2PhNB891zDVIscdEBye1ofOTP/SQK
-         whTA21ohlmCpQH9Ga7qU8Y6tm63YQYuwrUZfkJYwte3+fXiHJAD3k3PC6cs1ofwqMgpG
-         Ob5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796782541; x=1797387341; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
-        b=e9ndUKrTPGWs9tcjl5uXM75rnMCcgTetLtRr28Zp4svWPpMEfJePIaCFUheVRvd1f9
-         ZWD0Ht7pn65ErAEXMcF3e6s/Rj9+wjPPggI6Wgjyy7RK5w5kZRyPeReb26YZjyj+rJa2
-         yNr6u4wq3Io0V8d7XPtMUWKvE4ytzv7d0JGQ+VEirP/f/h/1XFmr561c5iXVvJsFsK9n
-         FkVUwXzv1KGq1/XnMrgOCNsxW1+7V3n7LTrgJM51kt4drPrkQn2z1LVOnseDfQG0nWPL
-         1l/eh2AXDLrj3lW1+pL2imFI8UclhAONx+G6e6mFodgt+8GfxTsSn0ChBMmSLcAki+cu
-         WrkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782541; x=1797387341;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
-        b=Zm8hwJ9ozPV+KbXjamDyfGJPQbMaM2adgQtZBZ5mshf+TuKVJD7IywrHh/a/8Pw6ia
-         1h6VJj4gGNWGPhJjCQG2InoiPBWWevCj+S50BqsayklugHnaORoDJgXtkUj9xG0UEaNf
-         uvX/SIF8Kt8q+s33gYHUwdZBzp6Xnw8zaRwqfxWHD2iKpjj4EtI9pfc7rMNa1S0THQXk
-         aGY85VZOsX3aSBsAdn0eRUkOTO1vNWXvGTULZApvJR5wm4fIlbQhEOzga8batbBgvkOL
-         9pkUQoFGgiLGdLTI8nBkCK1l75+sY6nHLD7PO4vHWCXZ9y5umuc0UavHBfuPDQwtjCnD
-         SKBw==
-X-Forwarded-Encrypted: i=1; AL+hErFC7iFK1W08+AClPVTehtKcVnUoFY6YTVWuY1oZNwJBeW0D8iH+mu18OigOtw7IBh2MpVvrfXY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/60z0UD0/LbbAfb9p01AGA9KnNMNPpvOXh3/Oq17y1HcEYYfiZ
-	KySDFwXmVTmsFGRJsCFxm8lNG1mRHB5qse/ousotK+B7syz4qa5o6/Kd4gJjTfxJiZ4sCpGT2p2
-	3QQ6e3ewAvmu9bZn6Dwtckpq4IOq6yliGdrNbR9I9
-X-Gm-Gg: AZFdTZewvVPtlra3QiRiPkwxUI4L92OVKxnTRaVXOCkr54tvLvbIgt3ByU1irlIcWv7
-	p4UnbGLp9vBL2pYgKdK2MEGOJ3nTGXilSZAhbZCoKbmNgi9CnZ4wXvJjh2kmSiz6jbcVsORhGu4
-	eJSEhsXD6VjxyE2FOi5kCC793YJ+OJTxk5IkgxzS7xAZwNwOZpdsVhvb92N87GPnP78vyWoLCFU
-	sq4elSBQe+yVQ8tXtk7TVknhQ/T+vH9MfOSbXiyRRymLzP/M8y3QecBulJaXKoay6emh+qckU0S
-	+Me1r1ijHsYr+pGK8S7dqwTsnH6zjJPt3+o0+w+9Ug0Jj2s2gZ+g+FWS98PRYUm2+KcEcpKCjQl
-	m8QoAkmiCApkkilvISo3YxQ8ET2MEJrwUdZq0dNYtVs6xMcXAGBnGZXjE66DBK9+LXIgBu+GISa
-	+cTeuhhJkaEdAaag==
-X-Received: by 2002:ac8:6f0f:0:b0:535:84ef:2e26 with SMTP id
- d75a77b69052e-55e8059c70cmr2066421cf.7.1796782540134; Tue, 08 Dec 2026
- 18:15:40 -0800 (PST)
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TtNYHmcY;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=k/D4oeTS
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B92GxOA009596;
+	Wed, 9 Dec 2026 03:17:04 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 6BF2B1202CA;
+	Wed,  9 Dec 2026 03:16:54 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796782614; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=TtNYHmcYPK74l/8xEPSXbRce6lNTo3DnBZswttssgJAoZVbGUzhdfW8oMgkumXMPnCboC7
+	umq+KssWbNFFuIBA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796782614; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=k/D4oeTSged17tsBVDE8GXyyGRgnH7JbDOMxXIewHQ3KNEH+phjkt89OOPDPoR9baQJqs9
+	h0SYwPr/01hWW377ts/awYHxTIq/8Q/oWR3waoXnK4JaMvWAL8BBvDZPgj1R1ByJbEXVJ4
+	kPFnx49Z2NMFp8dVQHT96KYQUT2sV1/Bb0DBNL+S/vZ0QwuA+UnTI4DqIMK4I+1nB40y/O
+	x42fjeSAlAxdsBwhiJQHZD5DmyKa+wYvsVU1s6+rtCWBSsy+54VDn2kZU9jwIUsrIGGNj5
+	KKQI9Zo3wBt0dcP0M9Cf3dPd3bjWYKAokc2wkdwxSS4AsTMJx00cjDNzVv4lTg==
+Date: Wed, 9 Dec 2026 03:16:54 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v7 6/6] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261209031654.8eeacd3feecab0870f9401f7@uniroma2.it>
+In-Reply-To: <20261207-srv6_flavors_endx-v7-6-915f36aaaa35@kylinos.cn>
+References: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
+ <20261207-srv6_flavors_endx-v7-6-915f36aaaa35@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,42 +91,47 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261206062639.1384561-4-yuyanghuang@google.com> <179677606151.3148.10306343819741897300@kernel.org>
-In-Reply-To: <179677606151.3148.10306343819741897300@kernel.org>
-From: Yuyang Huang <yuyanghuang@google.com>
-Date: Wed, 9 Dec 2026 11:15:03 +0900
-X-Gm-Features: Aa3M54o-izrT2thyMZxrhx_6lOsZuHNFQzUZ13w-0yBxqIdmkCStZoSc77PTufE
-Message-ID: <CADXeF1GESs+Up2sdg0qUuAFhCgDG_tRaLhKBXgGrWHYCOo0L7w@mail.gmail.com>
-Subject: Re: [PATCH net-next 3/3] net: walk dev->mc under RCU in mc dump and dev_mcast
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, aleksandr.loktionov@intel.com, andrew+netdev@lunn.ch, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	sdf.kernel@gmail.com, willemb@google.com, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-On Wed, Dec 09, 2026 at 12:27:41AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Can this drop a live entry from a multi-skb dump without setting
-> NLM_F_DUMP_INTR?
+On Mon, 07 Dec 2026 09:25:16 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-[ ... ]
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
+> the same PSP policies as the End scenario, alone and combined with
+> NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
+> rt-4 towards rt-2, 2>h towards the host).
+>
+> Extend policy elements to <nodeid:op:act>, with <op> specifying the
+> flavors and <act> selecting the action. Encode the adjacency in End.X
+> SIDs, for example fcff:3::400a and fcbb:0:34a9:: for rt-3 toward rt-4.
+>
+> Add consumed-SRH coverage for End.X. Insert the extra SRH at ingress
+> because End.X forwards through its configured adjacency.
+>
+> Install unreachable routes in table 90 on rt-3 and rt-4 for the hs-1
+> to hs-2 policies (i.a) and (i.c). These routes make the next SID
+> lookup fail if End.X falls back to End, while forwarding via nh6
+> still succeeds. The route on rt-4 in (i.c) covers the NEXT-C-SID
+> shift.
+>
+> Probe kernel support for End.X PSP and skip the End.X tests if the
+> probe fails. Document the packet paths to each test section so the
+> route taken by the traffic is clear.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
 
-> The commit message says "Changes between rounds are still flagged with
-> NLM_F_DUMP_INTR through dev_mc_genid". Does that still hold for changes
-> made during the last round?
+Many thanks for fixing the $2 comment of setup_rt_unreachable(), and
+for taking in all the review comments across the versions of this
+series.
 
-Right, a change during the last round can be missed, because the
-reader may see the removal before the dev_mc_genid bump.
+Ciao,
+Andrea
 
-IPv4 and IPv6 address dumps work the same way. They walk the list
-under RCU and bump the genid after the unlink, so NLM_F_DUMP_INTR is
-best effort there too. I will fix the commit message in v2.
-
-> [Severity: Low]
-> The commit message says "An entry whose refcount reached 0 is about to
-> be unlinked". Is that true for every writer of ha->refcount on dev->mc?
-
-It seems i40e can store 0 on a live entry. The old code still printed it
-with 0 users, but the skip would hide it, which is a regression. I
-will send v2 patch to fix that.
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
