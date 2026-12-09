@@ -1,95 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847592;
-	b=kOVmM91V0hkxvVC66gHs0OEkxlmMaUCTuM6wWJEKOB9e1E7OGE4w8BkDuQL55BoBN752
-	 Hy0KDVynGRNVbHZCAIlqyfeYZDt4yjmM2W8HjOP9BN+9J/XL9iEYq+H/5sLpbBGG0An7Z
-	 IZPXyFfIldMNmczyE2PsCXuF6SXhrNnNjOoPq6LWSTErNIm9klRs3XscIMwnYMLWcg/rp
-	 I4hX1U5t/pEbTqXbx1vdc6MWcNG6cBns2JbpZgnvthEP4KRw5TmiLBQo39pMDHmUU84g2
-	 f0zq3cs39nff4CdyBBqZAAjkFkCAonQFJgn8Ndljsc1ggrJbHjIPxBDS1KCg7M3d07A==
+	t=1796848465;
+	b=mmAGX242dfCGjALg0nPGC9G72hP2uI2eiPJFPZAMnk60TrqANYUbcgWQ50Z1/q5BWe6u
+	 j1EXfPYAWueoEBffsLgmYtM4IdM9hMe4IRK5UbzgstQKlpyUl6Txx1qfDBne6dS4notNf
+	 7e9oT6+jdkMoOJj3BmRWToOoJZrZp7osynAS/nDxq75ZiLZ6wdatxrugEaxnvaw0u6GBJ
+	 g6em+OLev8lj1UWuLuD5O9N11j2nlPoWLRdPYusQBh3GhR2uF0iUTs4Atb8F6LBzTQk0k
+	 fpWMZFk+o8pmr8iZN9ynJmyIYlFwS5eclyytIyBWC3yxrmYQZL0NILPSycNV1NsLNqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=u/j4ElGpc4f217DRgTCiB8di0ygpo+imtUUA0QgSnyY=;
-	b=yiVEWy5yiyJA0SvG1m7DvvxCQta+AbmJz3rpM9g6r8bKK6vnG6pillL7tD9/QqTMmgKD
-	 zVugBkzQjQxnjRk6LWzXGVAMqKxbA/EGWVMvMag0NGL51NmX8l64BPlmAU6U5AGh97bKR
-	 WzSzN6ZdbYPgghXctsyInO3a43+9cdbMBIJ+TWCZJdWCdky0mo/9tRtjxJ4glHwVx5gWQ
-	 jFyWdNSIE/B/dVwLLX9wdKMn94wixW0m2ovHKKUE5bSVNYFPt43XS721tmr/aOfsXv6Ch
-	 NV06udW8O/Kr6H/eCE+7zVy3xhl/DbfQvsmBA1R5DfzsTc7sp5s6rXeGuCmgMaZImVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848465;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=zSWwT3yYgHlaRPRYOgaHKoFf/pC1R//C/CVdLlUcihc=;
+	b=m5Qbe8xeW2r8bul9LaXk25BHQYwqyJfvWrqLgmx3UVk9TUv2e814OcErCYCE6xmRHvxS
+	 xGUTx2Cc/QSLdOlndQJGc8Bspu6NA96Qx7wEHh1f2MWNzq8rwF/NOcW8OxcR0/tld18HB
+	 EX/ww0awzr6nYPGQzzNhsHwM7ZNeUOLiZVf2aj/naQAS152FQ97gh+1BwmNkAlZ8VJi9w
+	 J+GSBp1M+CtgFnpSMcvP4jC+avjnv2d6COVeAEKQZqVjXvKQ+rk+HEgGNsinYhONerzD4
+	 p4ntrVNy/sMtqzxG4e2iCEItuZlNH5tWqvKOOSVhU38wE7O+n8bUJLm7VHb4eVilqVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkUXVXqe;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ph4wMEK3;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED6606A31A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A60606A323
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:34:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A60606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkUXVXqe
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so132515a91.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:19:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ph4wMEK3
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so911061a91.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:34:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796848464; x=1797453264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zSWwT3yYgHlaRPRYOgaHKoFf/pC1R//C/CVdLlUcihc=;
+        b=I0iTI6JuolmR6/7+B7qrlwMvCKmjBHE7d4ilZ5LgUDIqrQDFlQU+/MLHtefqra8d78
+         lVraAm/nTjpEPw1onEKb8P9mq+HEOT67aW9egiNaQrQG2gvtdt3mEp8X48HSGQMbFiU7
+         Pj93EahOiEfJrAV14pITBLyrTk0nJICw+jqLNnHvvXqZ4lqaP0ZoVmbcVxnAI519r0Ui
+         M1z7EH7ZsJz8J+XXFoHLpGx8Xus+cyxNKClyt3YL0LAosXahUBwL1jqGyNL1hC4jHjaO
+         dlPpSl1PpUMm5CibAA6eGb1cx8RFZWnGx1N5GDG1wH2Enf75ov/RFiocZJFUln2fGFnm
+         pv8A==
+X-Gm-Message-State: AB4q+uF+ap4gTS/2cEXEeIQQ0GJhuzZoRfjdYtEj0JhLaG8pVgsXLUl4
+	4KgsrLBYx0EbjjYk3sIU8T0woAkUoMFkj/uIldcqT5/Ujl0CqCuXfdmIaIi7iKSJcKxKVK3RwED
+	PCHn5GtY5SGT8b16xJdrkOlnLV9yPbayX9CF8VJv4iutkftBfGafnm2Me27N/7CB3v9ugtUYwS6
+	U453mvUe0NHgF1ZbqqF2FV0naAhevLpPw2foWHlFxSdLcdQw28dPk6+VlYlYUSd0I6tcZGnpdFZ
+	G6QMpitoC0T5AMj
+X-Gm-Gg: AZFdTZfohyrIt732xADiRFhMcy4A3NTGqD69dvjFUtXECyGsbZDQLejoLbL/lg729I1
+	SYmZcS37kt26qezQJl/aMq3C3x4MrN4Midg9ZMnPYQ9ps2Xba1SIMSd7CgQIidyAFxjjQfhtB5R
+	ca676sKABhO5IHT6oJyMKZkLU67h7xmHU5hYFgS/0cqQnFUvDjXx2wGI4a7OnDWoUpB1NiKcIhj
+	jMJ6SoiVjQ99ce2DA/V+RGQW4gNOqdQawv5ZWZwNfE8HcXgStAh5KfWicrhZhZfp3hSoTWWXgRP
+	hFOyK4ZwPnEeDPrIoQ2Y24J9sgxlJedGNOp08hOzeM7WAHQx+afplPCxiu0URtafccmiDh4KuoF
+	UokOgZ1nlky63roMY5Ofg5zrG1FoqmuqzhOnMZWgTkCQ5TYLJDfqlYPZVoOx1Ut8bXrMswebvOj
+	viBm8H5tZotN2H+MBlFVicqsx00mref5i5xsjBwMN+
+X-Received: by 2002:a17:90b:2689:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3b86f4e5982mr4038545a91.51.1796848463937;
+        Wed, 09 Dec 2026 12:34:23 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89f5f417esm57901a91.0.2026.12.09.12.34.23
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 09 Dec 2026 12:34:23 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-54af6c38092so18294971cf.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:34:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796847591; x=1797452391; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796848463; x=1797453263; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u/j4ElGpc4f217DRgTCiB8di0ygpo+imtUUA0QgSnyY=;
-        b=OkUXVXqeRyOIZrG3S4pjt6fL2h84idaZJuv4m9pqYeVokdl9SYrCTQJuyzcOaTkn9p
-         Kbci0W4HxUkc8PeWgOQynDQfpUeyJLnRwpyNo0jmZsn7dAw6KCnVS5jITTSaG0qfxnUU
-         WTPVqnuh8497emnrkjomFzbXRCaQG8bTM2jhvCC0FV2dYbKfqkidW6580/04vlsPpSln
-         qQHU6KBntOV4vKFLN3XTPRJGTzTqZfS4Zc56bth/JNyZH7FTcsq3f22bYeQEpON7mV8y
-         hNTlj4+s7lAqa2k3ok8MjN1ehQC6JXY129mse/9LJl92syMjqq5bA/wUDIUsnA0Ss73b
-         FVjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847591; x=1797452391;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u/j4ElGpc4f217DRgTCiB8di0ygpo+imtUUA0QgSnyY=;
-        b=eWlLsvcy209PQ8SP3x5Id3FvJ2nyO1EzTQPNrZWhQ3vuvt2e/mM2bvvMgnw0En7Ebv
-         /VvTaxegd9d/oiartdTLMLyOhTj/hszYwVQlL1x+JHs0SqBXvmPqwXfuaLczmV0BLAoH
-         8jsqJqoxS6LME7S6477h2Nz9Vjea9OXguZpS1tVHwHGlK1f/wEn7dPtai7hlo+bZzGqe
-         sXRQ6TtnHXpOxXrIyPURICdUhMgDhM5Go5RvJ/9FWxWuNHm8I80DPwlLzP+iM1Ln/ZRF
-         xjgjqvDZAhzdtLrP0WJ1mqlvcOjt/wLSM89fVD73XtJUEiZsb8Hg2E77Ep6ISnsyv0+W
-         Iz7Q==
-X-Gm-Message-State: AB4q+uGScYV0iKz1o3DC8ImsYoUxOunW2c5GmWgpcnjupuiKAOjC/Xv0
-	U11ElUZhmvnSHr2CEHxuz15d5xk3Jm+X5vaCS+jqfYLYkFDGTkwWCKmfSSuzcW4pujdu/UNTyy7
-	u6LMb333LJQ==
-X-Gm-Gg: AZFdTZcKtHevski/DcHJIeICyUeH4cwMBkAtrQLfns11S2ZdfWSI9BVDpHj/eeSEQzr
-	OAPvyTUnuEvxpoE/Dm3IOoocG+lEAkuV83KqlYwl/P14l7RiFRz2TmOWkcxrRQyErgvKrqan8TT
-	tTPox7U5vzNCHLjQJWcuswFpDFYBckiovJQhcHbGl0XdYKKsdWmCjqvNH+JIEFhirZymrLWNHe8
-	cGTYZbYgiIglpvqse06MDmoOAdnzzzuGQr0dTrPDcigrL2ImSBFp3xDg5bbzMAf/tdbYPJTTc70
-	bI5ubXEGyQ3FAbHSLhisefujWwnqu9V/ePfn8biq7/3Yk0wshWSU56zZWhUIY6Jy+7ILqJQREXR
-	w2huMK8oSd94SK1CvAg23LbtjYAl1DXsrsxWkRqwX1A9o3+bnaSPrF2vsLI70QiGqbUJdZKU8yC
-	36k38rWeuIEHhv1rvwXaHBoIhHkgQfGNhvJQhiv0nK4KHBS1lZwx/Ldqp5yRenMinQrDJGYRmPI
-	CQ4QQNNBXHAQO9gGJwbZrdmBSEZW+ITbq0su0MTCh7Ss+S9+Oys9hbGEsLndVWlal/gNWHK7G7D
-	x6ewHlR3RsQnM9pYtwhYyHL4XduYEtv/W4Oivc8Q0IDqZsOt0I3vkAvhRngaNlhfTCyH
-X-Received: by 2002:a17:90a:1688:b0:3ac:1629:4091 with SMTP id 98e67ed59e1d1-3b89d284993mr236213a91.45.1796847590777;
-        Wed, 09 Dec 2026 12:19:50 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fba11sm2423998b3a.3.2026.12.09.12.19.49
+        bh=zSWwT3yYgHlaRPRYOgaHKoFf/pC1R//C/CVdLlUcihc=;
+        b=Ph4wMEK30AX4NEZSWJNN1UNQwQMAxHjq1cUzMssQYOcNqKWfmQnC2H5kkO5H7nVp49
+         48bOdsY06FUw61ApdPBtvB2rkbwenX+TaZoEbgFL0yGVFTiiDbp23Z+CCwn8v7Tw7qWw
+         PX/xIiSNS2UAhrfQ7Ygmh18EhXEWkE76nDG1s=
+X-Received: by 2002:a05:622a:259a:b0:549:df10:f62a with SMTP id d75a77b69052e-55e7da6dac9mr59492431cf.73.1796848462393;
+        Wed, 09 Dec 2026 12:34:22 -0800 (PST)
+X-Received: by 2002:a05:622a:259a:b0:549:df10:f62a with SMTP id d75a77b69052e-55e7da6dac9mr59491481cf.73.1796848461503;
+        Wed, 09 Dec 2026 12:34:21 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm28693041cf.1.2026.12.09.12.34.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:19:50 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
+        Wed, 09 Dec 2026 12:34:20 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
-Cc: jhs@mojatatu.com,
-	jiri@resnulli.us,
-	horms@kernel.org,
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	andrew+netdev@lunn.ch,
+	andrew@lunn.ch,
+	bcm-kernel-feedback-list@broadcom.com,
+	bridge@lists.linux.dev,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	coreteam@netfilter.org,
 	davem@davemloft.net,
+	devicetree@vger.kernel.org,
 	edumazet@kernel.org,
+	fw@strlen.de,
+	horms@kernel.org,
+	idosch@nvidia.com,
+	jonas.gorski@gmail.com,
+	krzk+dt@kernel.org,
+	kuba@kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	olteanv@gmail.com,
 	pabeni@redhat.com,
-	willemb@google.com,
-	eyal.birger@gmail.com,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH net-next v2] net/sched: Retire ipt ematch
-Date: Wed,  9 Dec 2026 12:18:41 -0800
-Message-ID: <20261209201948.82200-1-stephen@networkplumber.org>
+	pablo@netfilter.org,
+	phil@nwl.cc,
+	rafal@milecki.pl,
+	razor@blackwall.org,
+	rdunlap@infradead.org,
+	robh@kernel.org,
+	skhan@linuxfoundation.org
+Subject: [PATCH net-next v3 0/8] Add Northstar FA TCP/UDP NAT offload with per-flow bridge validation
+Date: Wed,  9 Dec 2026 12:34:03 -0800
+Message-ID: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -101,431 +133,181 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Found while cleaning up stale xtables support in iproute2: the ipt
-ematch has not worked in two years, and nothing in tdc exercises it.
+Add nftables flowtable offload for the original flow accelerator in
+BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
+and exception paths, cached-owner validation, per-flow bridge cache
+revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
+and a qualification guide.
 
-Since iptables v1.8.11, xtables_free_opts() frees xt_params->opts
-unconditionally. iproute2 points that at a static array, so tc aborts
-in free() before sending a single netlink message:
+Support a standalone WAN opposite an untagged LAN bridge with wired
+ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
+and UDP SNAT/DNAT can use FA; software members keep software forwarding.
+Two standalone DSA router ports remain supported. Require distinct
+LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
+network namespace. Include only physical wired DSA ports in that table.
 
-  free(): invalid size
+GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
+and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
+exceptions outside FA. Both protocols require the auxiliary connection.
+Shared source-MAC guards force continued tuples arriving on another
+physical port through Linux learning. Resource exhaustion preserves
+software forwarding. Existing device trees must explicitly opt in.
 
-The only reports since have come from scanners, not users. Commit
-94cea342e891 ("net: sched: em_ipt: validate hook value from netlink")
-came from a security audit, reached by writing the netlink attributes
-directly rather than through tc. The last feature change was in 2019.
+Changes in v3:
+  - Address Rob Herring's review with a complete BCMA GMAC schema,
+    referencing common Ethernet and MDIO schemas and rejecting unknown
+    properties. Remove the hard-coded unit-address constraint, use
+    plain descriptions and add a complete GMAC example.
+  - Address Nikolay Aleksandrov's bridge review by removing the global
+    FDB netevent and namespace-wide generation. Bridge learning and
+    FDB publication/deletion are unchanged; no static key is needed.
+  - Reuse the cached bridge-path resolver during flowtable GC and
+    admission. Retain validation-only routes for software bridge
+    caches, including hardware-capacity fallback owners. An unrelated
+    MAC or bridge no longer retires the connection. Add no packet-path
+    FDB lookup. Preserve unsupported-path and non-bridge semantics.
+  - Recover asynchronously through GC and queued hardware deletion.
+    Full OFFLOAD-owner release can take another GC pass. Do not claim
+    immediate convergence or zero transient loss during a client move.
+  - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
+    revalidation, and independent bridge STP accessor preparation.
+  - Pair the accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
+    Place the bridge preparation immediately before its new RCU caller.
+  - Remove the driver's global FDB-event handler. Per-flow destruction
+    retires NAT rows and shared source guards. Keep other topology and
+    policy notifications.
+  - Add focused GC/reference/ownership tests, update queued hardware
+    admission tests and document the new convergence policy. Repeat
+    targeted board qualification of the driver and flowtable code.
 
-Retire it rather than fix a frontend nobody has missed. The iproute2
-side is being removed in parallel.
+Changes in v2 (retained features):
+  - Support the usual bridged-LAN router layout and software members,
+    with shared source guards and ordinary LAN switching preserved.
+  - Validate the owner's cached routes and neighbours without creating
+    entries; obtain the authoritative reverse peer for ingress guards.
+  - Strengthen TCP control, route-policy, next-hop, low-MTU, exception
+    guard and notifier lifetime handling. Reject uncertain hardware.
+  - Correct the register-window binding and auxiliary CPU-port naming,
+    expand tests and document bridge and fallback qualification.
+  - The v2 global FDB generation is superseded by the v3 GC approach.
 
-TCF_EM_IPT is kept in the uapi header and marked obsoleted, as was done
-for TCA_ACT_IPT in commit ba24ea129126 ("net/sched: Retire ipt action").
+v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
-Acked-by: Eyal Birger <eyal.birger@gmail.com>
-Acked-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
-v2 - retain the EM_IPT defines and enum
-     because module autoload indexes off of kind
+Dependencies:
+The base-commit and prerequisite-patch-id trailers identify the tested
+net-next snapshot and the same five independent fixes supplied with v2:
 
- include/uapi/linux/pkt_cls.h              |   2 +-
- include/uapi/linux/tc_ematch/tc_em_ipt.h  |   1 +
- net/sched/Kconfig                         |  12 -
- net/sched/Makefile                        |   1 -
- net/sched/em_ipt.c                        | 300 ----------------------
- tools/testing/selftests/tc-testing/config |   1 -
- tools/testing/selftests/tc-testing/tdc.sh |   1 -
- 7 files changed, 2 insertions(+), 316 deletions(-)
- delete mode 100644 net/sched/em_ipt.c
+  net: ethernet: bgmac: validate RX length against the DMA packet capacity
+  netfilter: flowtable: do not forward frames not addressed to the host
+  netfilter: flowtable: retain offload ownership until deletion completes
+  net: dsa: tag_brcm: fix link-local detection with a prepended tag
+  net: ethernet: bgmac: update netdev MTU after changing the MAC
 
-diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
-index 28d94b11d1aa..77541f6643c3 100644
---- a/include/uapi/linux/pkt_cls.h
-+++ b/include/uapi/linux/pkt_cls.h
-@@ -785,7 +785,7 @@ enum {
- #define	TCF_EM_VLAN		6
- #define	TCF_EM_CANID		7
- #define	TCF_EM_IPSET		8
--#define	TCF_EM_IPT		9
-+#define	TCF_EM_IPT		9 /* obsolete, do not reuse */
- #define	TCF_EM_MAX		9
- 
- enum {
-diff --git a/include/uapi/linux/tc_ematch/tc_em_ipt.h b/include/uapi/linux/tc_ematch/tc_em_ipt.h
-index 49a65530992c..2c4333c4f6e5 100644
---- a/include/uapi/linux/tc_ematch/tc_em_ipt.h
-+++ b/include/uapi/linux/tc_ematch/tc_em_ipt.h
-@@ -5,6 +5,7 @@
- #include <linux/types.h>
- #include <linux/pkt_cls.h>
- 
-+/* Unused; kept only for source compatibility */
- enum {
- 	TCA_EM_IPT_UNSPEC,
- 	TCA_EM_IPT_HOOK,
-diff --git a/net/sched/Kconfig b/net/sched/Kconfig
-index 6ddff028b81a..537717dff85c 100644
---- a/net/sched/Kconfig
-+++ b/net/sched/Kconfig
-@@ -687,18 +687,6 @@ config NET_EMATCH_IPSET
- 	  To compile this code as a module, choose M here: the
- 	  module will be called em_ipset.
- 
--config NET_EMATCH_IPT
--	tristate "IPtables Matches"
--	depends on NET_EMATCH && NETFILTER && NETFILTER_XTABLES
--	help
--	  Say Y here to be able to classify packets based on iptables
--	  matches.
--	  Current supported match is "policy" which allows packet classification
--	  based on IPsec policy that was used during decapsulation
--
--	  To compile this code as a module, choose M here: the
--	  module will be called em_ipt.
--
- config NET_CLS_ACT
- 	bool "Actions"
- 	select NET_CLS
-diff --git a/net/sched/Makefile b/net/sched/Makefile
-index 5078ea84e6ad..a2c4b7a9a0d4 100644
---- a/net/sched/Makefile
-+++ b/net/sched/Makefile
-@@ -82,4 +82,3 @@ obj-$(CONFIG_NET_EMATCH_META)	+= em_meta.o
- obj-$(CONFIG_NET_EMATCH_TEXT)	+= em_text.o
- obj-$(CONFIG_NET_EMATCH_CANID)	+= em_canid.o
- obj-$(CONFIG_NET_EMATCH_IPSET)	+= em_ipset.o
--obj-$(CONFIG_NET_EMATCH_IPT)	+= em_ipt.o
-diff --git a/net/sched/em_ipt.c b/net/sched/em_ipt.c
-deleted file mode 100644
-index 26f1c4269a48..000000000000
---- a/net/sched/em_ipt.c
-+++ /dev/null
-@@ -1,300 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-or-later
--/*
-- * net/sched/em_ipt.c IPtables matches Ematch
-- *
-- * (c) 2018 Eyal Birger <eyal.birger@gmail.com>
-- */
--
--#include <linux/gfp.h>
--#include <linux/module.h>
--#include <linux/types.h>
--#include <linux/kernel.h>
--#include <linux/string.h>
--#include <linux/skbuff.h>
--#include <linux/tc_ematch/tc_em_ipt.h>
--#include <linux/netfilter.h>
--#include <linux/netfilter/x_tables.h>
--#include <linux/netfilter_ipv4/ip_tables.h>
--#include <linux/netfilter_ipv6/ip6_tables.h>
--#include <net/pkt_cls.h>
--
--struct em_ipt_match {
--	const struct xt_match *match;
--	u32 hook;
--	u8 nfproto;
--	u8 match_data[] __aligned(8);
--};
--
--struct em_ipt_xt_match {
--	char *match_name;
--	int (*validate_match_data)(struct nlattr **tb, u8 mrev);
--};
--
--static const struct nla_policy em_ipt_policy[TCA_EM_IPT_MAX + 1] = {
--	[TCA_EM_IPT_MATCH_NAME]		= { .type = NLA_STRING,
--					    .len = XT_EXTENSION_MAXNAMELEN },
--	[TCA_EM_IPT_MATCH_REVISION]	= { .type = NLA_U8 },
--	[TCA_EM_IPT_HOOK]		= { .type = NLA_U32 },
--	[TCA_EM_IPT_NFPROTO]		= { .type = NLA_U8 },
--	[TCA_EM_IPT_MATCH_DATA]		= { .type = NLA_UNSPEC },
--};
--
--static int check_match(struct net *net, struct em_ipt_match *im, int mdata_len)
--{
--	struct xt_mtchk_param mtpar = {};
--	union {
--		struct ipt_entry e4;
--		struct ip6t_entry e6;
--	} e = {};
--
--	mtpar.net	= net;
--	mtpar.table	= "filter";
--	mtpar.hook_mask	= 1 << im->hook;
--	mtpar.family	= im->match->family;
--	mtpar.match	= im->match;
--	mtpar.entryinfo = &e;
--	mtpar.matchinfo	= (void *)im->match_data;
--	return xt_check_match(&mtpar, mdata_len, 0, 0);
--}
--
--static int policy_validate_match_data(struct nlattr **tb, u8 mrev)
--{
--	if (mrev != 0) {
--		pr_err("only policy match revision 0 supported");
--		return -EINVAL;
--	}
--
--	if (nla_get_u32(tb[TCA_EM_IPT_HOOK]) != NF_INET_PRE_ROUTING) {
--		pr_err("policy can only be matched on NF_INET_PRE_ROUTING");
--		return -EINVAL;
--	}
--
--	return 0;
--}
--
--static int addrtype_validate_match_data(struct nlattr **tb, u8 mrev)
--{
--	if (mrev != 1) {
--		pr_err("only addrtype match revision 1 supported");
--		return -EINVAL;
--	}
--
--	return 0;
--}
--
--static const struct em_ipt_xt_match em_ipt_xt_matches[] = {
--	{
--		.match_name = "policy",
--		.validate_match_data = policy_validate_match_data
--	},
--	{
--		.match_name = "addrtype",
--		.validate_match_data = addrtype_validate_match_data
--	},
--	{}
--};
--
--static struct xt_match *get_xt_match(struct nlattr **tb)
--{
--	const struct em_ipt_xt_match *m;
--	struct nlattr *mname_attr;
--	u8 nfproto, mrev = 0;
--	int ret;
--
--	mname_attr = tb[TCA_EM_IPT_MATCH_NAME];
--	for (m = em_ipt_xt_matches; m->match_name; m++) {
--		if (!nla_strcmp(mname_attr, m->match_name))
--			break;
--	}
--
--	if (!m->match_name) {
--		pr_err("Unsupported xt match");
--		return ERR_PTR(-EINVAL);
--	}
--
--	if (tb[TCA_EM_IPT_MATCH_REVISION])
--		mrev = nla_get_u8(tb[TCA_EM_IPT_MATCH_REVISION]);
--
--	ret = m->validate_match_data(tb, mrev);
--	if (ret < 0)
--		return ERR_PTR(ret);
--
--	nfproto = nla_get_u8(tb[TCA_EM_IPT_NFPROTO]);
--	return xt_request_find_match(nfproto, m->match_name, mrev);
--}
--
--static int em_ipt_change(struct net *net, void *data, int data_len,
--			 struct tcf_ematch *em)
--{
--	struct nlattr *tb[TCA_EM_IPT_MAX + 1];
--	struct em_ipt_match *im = NULL;
--	struct xt_match *match;
--	int mdata_len, ret;
--	u8 nfproto;
--
--	ret = nla_parse_deprecated(tb, TCA_EM_IPT_MAX, data, data_len,
--				   em_ipt_policy, NULL);
--	if (ret < 0)
--		return ret;
--
--	if (!tb[TCA_EM_IPT_HOOK] || !tb[TCA_EM_IPT_MATCH_NAME] ||
--	    !tb[TCA_EM_IPT_MATCH_DATA] || !tb[TCA_EM_IPT_NFPROTO])
--		return -EINVAL;
--
--	if (nla_get_u32(tb[TCA_EM_IPT_HOOK]) >= NF_INET_NUMHOOKS)
--		return -EINVAL;
--
--	nfproto = nla_get_u8(tb[TCA_EM_IPT_NFPROTO]);
--	switch (nfproto) {
--	case NFPROTO_IPV4:
--	case NFPROTO_IPV6:
--		break;
--	default:
--		return -EINVAL;
--	}
--
--	match = get_xt_match(tb);
--	if (IS_ERR(match)) {
--		pr_err("unable to load match\n");
--		return PTR_ERR(match);
--	}
--
--	mdata_len = XT_ALIGN(nla_len(tb[TCA_EM_IPT_MATCH_DATA]));
--	im = kzalloc(sizeof(*im) + mdata_len, GFP_KERNEL);
--	if (!im) {
--		ret = -ENOMEM;
--		goto err;
--	}
--
--	im->match = match;
--	im->hook = nla_get_u32(tb[TCA_EM_IPT_HOOK]);
--	im->nfproto = nfproto;
--	nla_memcpy(im->match_data, tb[TCA_EM_IPT_MATCH_DATA], mdata_len);
--
--	ret = check_match(net, im, mdata_len);
--	if (ret)
--		goto err;
--
--	em->datalen = sizeof(*im) + mdata_len;
--	em->data = (unsigned long)im;
--	return 0;
--
--err:
--	kfree(im);
--	module_put(match->me);
--	return ret;
--}
--
--static void em_ipt_destroy(struct tcf_ematch *em)
--{
--	struct em_ipt_match *im = (void *)em->data;
--
--	if (!im)
--		return;
--
--	if (im->match->destroy) {
--		struct xt_mtdtor_param par = {
--			.net = em->net,
--			.match = im->match,
--			.matchinfo = im->match_data,
--			.family = im->match->family
--		};
--		im->match->destroy(&par);
--	}
--	module_put(im->match->me);
--	kfree(im);
--}
--
--static int em_ipt_match(struct sk_buff *skb, struct tcf_ematch *em,
--			struct tcf_pkt_info *info)
--{
--	const struct em_ipt_match *im = (const void *)em->data;
--	struct xt_action_param acpar = {};
--	struct net_device *indev = NULL;
--	u8 nfproto = im->match->family;
--	struct nf_hook_state state;
--	int ret;
--
--	switch (skb_protocol(skb, true)) {
--	case htons(ETH_P_IP):
--		if (!pskb_network_may_pull(skb, sizeof(struct iphdr)))
--			return 0;
--		if (nfproto == NFPROTO_UNSPEC)
--			nfproto = NFPROTO_IPV4;
--		break;
--	case htons(ETH_P_IPV6):
--		if (!pskb_network_may_pull(skb, sizeof(struct ipv6hdr)))
--			return 0;
--		if (nfproto == NFPROTO_UNSPEC)
--			nfproto = NFPROTO_IPV6;
--		break;
--	default:
--		return 0;
--	}
--
--	rcu_read_lock();
--
--	if (skb->skb_iif)
--		indev = dev_get_by_index_rcu(em->net, skb->skb_iif);
--
--	nf_hook_state_init(&state, im->hook, nfproto,
--			   indev ?: skb->dev, skb->dev, NULL, em->net, NULL);
--
--	acpar.match = im->match;
--	acpar.matchinfo = im->match_data;
--	acpar.state = &state;
--
--	ret = im->match->match(skb, &acpar);
--
--	rcu_read_unlock();
--	return ret;
--}
--
--static int em_ipt_dump(struct sk_buff *skb, struct tcf_ematch *em)
--{
--	struct em_ipt_match *im = (void *)em->data;
--
--	if (nla_put_string(skb, TCA_EM_IPT_MATCH_NAME, im->match->name) < 0)
--		return -EMSGSIZE;
--	if (nla_put_u32(skb, TCA_EM_IPT_HOOK, im->hook) < 0)
--		return -EMSGSIZE;
--	if (nla_put_u8(skb, TCA_EM_IPT_MATCH_REVISION, im->match->revision) < 0)
--		return -EMSGSIZE;
--	if (nla_put_u8(skb, TCA_EM_IPT_NFPROTO, im->nfproto) < 0)
--		return -EMSGSIZE;
--	if (nla_put(skb, TCA_EM_IPT_MATCH_DATA,
--		    im->match->usersize ?: im->match->matchsize,
--		    im->match_data) < 0)
--		return -EMSGSIZE;
--
--	return 0;
--}
--
--static struct tcf_ematch_ops em_ipt_ops = {
--	.kind	  = TCF_EM_IPT,
--	.change	  = em_ipt_change,
--	.destroy  = em_ipt_destroy,
--	.match	  = em_ipt_match,
--	.dump	  = em_ipt_dump,
--	.owner	  = THIS_MODULE,
--	.link	  = LIST_HEAD_INIT(em_ipt_ops.link)
--};
--
--static int __init init_em_ipt(void)
--{
--	return tcf_em_register(&em_ipt_ops);
--}
--
--static void __exit exit_em_ipt(void)
--{
--	tcf_em_unregister(&em_ipt_ops);
--}
--
--MODULE_LICENSE("GPL");
--MODULE_AUTHOR("Eyal Birger <eyal.birger@gmail.com>");
--MODULE_DESCRIPTION("TC extended match for IPtables matches");
--
--module_init(init_em_ipt);
--module_exit(exit_em_ipt);
--
--MODULE_ALIAS_TCF_EMATCH(TCF_EM_IPT);
-diff --git a/tools/testing/selftests/tc-testing/config b/tools/testing/selftests/tc-testing/config
-index 0e5618be0335..f7724c463e56 100644
---- a/tools/testing/selftests/tc-testing/config
-+++ b/tools/testing/selftests/tc-testing/config
-@@ -79,7 +79,6 @@ CONFIG_NET_EMATCH_META=m
- CONFIG_NET_EMATCH_TEXT=m
- CONFIG_NET_EMATCH_IPSET=m
- CONFIG_NET_EMATCH_CANID=m
--CONFIG_NET_EMATCH_IPT=m
- CONFIG_NET_CLS_ACT=y
- CONFIG_NET_ACT_POLICE=m
- CONFIG_NET_ACT_GACT=m
-diff --git a/tools/testing/selftests/tc-testing/tdc.sh b/tools/testing/selftests/tc-testing/tdc.sh
-index 25cdc256287d..d286e70ec987 100755
---- a/tools/testing/selftests/tc-testing/tdc.sh
-+++ b/tools/testing/selftests/tc-testing/tdc.sh
-@@ -46,7 +46,6 @@ try_modprobe cls_u32
- try_modprobe em_canid
- try_modprobe em_cmp
- try_modprobe em_ipset
--try_modprobe em_ipt
- try_modprobe em_meta
- try_modprobe em_nbyte
- try_modprobe em_text
--- 
-2.53.0
+Validation of v3:
+  - December 9: binding meta-schema, YAML lint/style, both compiled
+    examples and 193 validation cases pass. These include all 176
+    GMAC nodes from 44 existing Northstar boards and eight malformed
+    nodes rejected by the revised schema.
+  - The driver and flowtable qualification below ran on December 2
+    on BCM953012ER / BCM53012. The only source change since that run
+    is the GMAC schema; runtime code, tests and board DTs are identical.
+  - ARM W=1 built-in and full module link/modpost, plus targeted objects
+    with FA disabled and BRIDGE=n. No new warnings in changed files;
+    the full build retains warnings in unrelated existing code.
+  - 38/38 combined QEMU KUnit cases. Intermediate generic-only and
+    bridge-cache stages pass 3/3 and 6/6 standalone flowtable cases.
+  - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls,
+    with advancing FA direction counters, raw keys, payload integrity,
+    correct checksums and one TTL decrement.
+  - 160 unrelated FDB add/delete operations across software and hardware
+    controls, both on the active bridge and another bridge. Existing
+    owners remain cached; hardware direction counters keep advancing.
+  - Continued-tuple movement from a software member to wired ingress
+    and back. Measured full owner release was 903 ms in the software
+    case and 1440 ms in the hardware-to-software case. Hardware rows
+    and source guards retire without global FA invalidation; strict
+    delivery checks pass after convergence.
+  - Simultaneous wired hardware NAT and software-member NAT, plus
+    wrong-ingress source-guard trapping. No payload failures or new
+    runtime kernel/FA faults; the board remains untainted.
+  - All eight feature patches pass checkpatch.pl --strict without
+    suppressions. Mail replay reproduces each intermediate tree and
+    the final source, whose only hardware-tested-tree delta is the binding.
 
+A software bridge member was emulated with veth; no actual WLAN radio
+was tested. A fresh 24-hour soak of the GC implementation has not run.
+The completed v2 soak does not qualify this changed implementation.
+BCM4708/BCM53011 hardware, every physical LAN port, FA2/FA+, PPPoE and
+maximum throughput remain outside this validation. Register access
+still depends on the bootloader's GMAC3 state as documented.
+
+OpenAI Codex assistance covered implementation, tests, documentation,
+lab orchestration, changelogs and this unsent submission draft, using
+kernel sources, prior work and the supplied review feedback.
+
+Florian Fainelli (8):
+  dt-bindings: net: describe the Northstar flow accelerator
+  net: dsa: add Broadcom FA metadata and IPv4 exception paths
+  net: flow_offload: allow drivers to validate and invalidate cached
+    paths
+  netfilter: flowtable: revalidate cached bridge destinations during GC
+  net: bridge: allow RCU readers of the port STP state
+  net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
+  net: add KUnit coverage for FA and flowtable path validation
+  docs: net: document Northstar FA setup and NAT qualification
+
+ .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
+ .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
+ .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
+ .../device_drivers/ethernet/index.rst         |    1 +
+ MAINTAINERS                                   |    7 +
+ drivers/net/dsa/b53/Kconfig                   |   12 +
+ drivers/net/dsa/b53/b53_common.c              |  520 +++-
+ drivers/net/dsa/b53/b53_fa_test.c             |  124 +
+ drivers/net/dsa/b53/b53_priv.h                |   16 +
+ drivers/net/dsa/b53/b53_regs.h                |   39 +
+ drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
+ drivers/net/ethernet/broadcom/Kconfig         |   39 +
+ drivers/net/ethernet/broadcom/Makefile        |    1 +
+ .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
+ drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
+ drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
+ drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
+ drivers/net/ethernet/broadcom/bgmac.c         |   30 +
+ drivers/net/ethernet/broadcom/bgmac.h         |    2 +
+ include/linux/dsa/brcm.h                      |   34 +
+ include/net/dsa.h                             |    2 +
+ include/net/flow_offload.h                    |   14 +
+ include/net/netfilter/nf_flow_table.h         |   11 +-
+ net/bridge/br_stp.c                           |    9 +-
+ net/dsa/Kconfig                               |   23 +
+ net/dsa/tag_brcm.c                            |  166 +-
+ net/dsa/tag_brcm_test.c                       |  200 ++
+ net/netfilter/Kconfig                         |   15 +-
+ net/netfilter/nf_flow_table_core.c            |   22 +-
+ net/netfilter/nf_flow_table_core_test.c       |  274 ++
+ net/netfilter/nf_flow_table_offload.c         |  174 ++
+ net/netfilter/nf_flow_table_offload_test.c    |  243 ++
+ net/netfilter/nf_flow_table_path.c            |    3 +
+ net/netfilter/nft_flow_offload.c              |    6 +-
+ 34 files changed, 5771 insertions(+), 34 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+ create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+ create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
+ create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
+ create mode 100644 net/dsa/tag_brcm_test.c
+ create mode 100644 net/netfilter/nf_flow_table_offload_test.c
+
+
+base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
+prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
+prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
+prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
+prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
+prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
