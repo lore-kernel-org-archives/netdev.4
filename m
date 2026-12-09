@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826681;
-	b=XqMI04oYzvqSCHSFf/xObke0Dh4puut/e5DpOSiRDlLdYSa8wX8SrwOWPbnrELqG+AwX
-	 D7wmWcH2pFfvhbN8Lkh8eBs486e+mGjSfSODNubB0x9A7vC5orI9hSl5x9+0UhqXE24vT
-	 uHKwZOeMkRb4VGPZp8PLTU8R+tAkReL3XUnX9zsz3LWSyvDE9D6rqX/82FA8ZHXfgJEfi
-	 xbCsuE4ey4LEnhcUYh14r8G2I3uXmYmVkC9oRbhvGPW/iqepnUWtcoAUt6xm2jPnW004e
-	 wA6I/1XhhT0gPo3QGI1xfbNrefeOOHfqG4L6JNa8KVdWomiGhkuoLhtoY+P6AUqojew==
+	t=1796826732;
+	b=stEPbgLBq6bbTcemL+/+bKkHTXxWYweU7g/3mdbKQ6Fm18mlaq+hir9RxumGBzqYwDPU
+	 2r+Fc1CKmfHTeofOhN3uSl0nKAL9usrLKYQ3fDmVVbxVvHLkhtLcafnNR/0klVh0KVCCb
+	 GAlRmFgbFcFan96zV3wNKQeCoQfvTMSZAS5iYE8xzZXhFm4ihseca7VH6wMOpwhA4svrW
+	 qxXZodj/pH1m0dpGWSLcXoKHfw++yTTWgqkAWdGt18Z8d2k+Fimvjm8WuFNyulwnznwPd
+	 M3tVKvZFMMTsi4xQvFE+zY40XCwhNMcITsvbKPs5IpxDmGFUrnSs19SUI+oBzgomiEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826681;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
-	b=H3O8kO1OctIzuSUbWzp8wH5R5zSz91dzMGrUrBio+R95B8fU4H1YYoTERu+6bYwKWpXO
-	 aBE0aVnnKB1r1xoiD5an0sYFYNoP3d4+KOH8U0tdeio14QblDC41OVaWKnb8sXqhXbXTs
-	 db0cFrG1Dsxg7dTXMiJPq3/vNOVwssirUI4JZP9TFsOSmvC7IXGsE5gPma8zU1aa3VVBZ
-	 ehTE4Cg2QKz2GFC6OSbvS21nWmo9IlWZzLbxD5xAd68f2WavN31OGhhBBXIsNn/54zBSJ
-	 JZBPqBuy5IjOzFIEVl5K1H35Y+9zdXQVjR925Wo4a0Bn98LtaLxVZ5KzpSI1pC4kGyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826732;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=uXYkTGcFN1w8bDghad0aMYGWeXdFd43PVcIoTDHccZ8=;
+	b=uVk3CtPiagGHJYJ2Ln+NT0pir5pZ+J3cpBkLvw7RX/WjWU+p+kInJBIlhM8UQIe3l6+y
+	 ZvkY3dd44pynVjCqTENPr6Bsjsk6kp4/MrDLt7ODRKOyQu+VhpuQC0aDl0PdjVylBG54k
+	 Zj+N4o6CNQWCMmryEa02iejmAgqLVKCqBq6Hq9OwiPKTc6CpUltRiywJmATp/qOS7Y8RR
+	 UrvMKp2XH7bLNZZ2WGn5SRStLxjlyWo1LLpwRzylG5NxWsMsU5rn4+QzYuhXx5UWwx1fx
+	 OX6GsWukqI/3xY+MKEftLmVodXk65IKtjvcacOmA96zwZRU9ZICqDg/olkeK2UHqvkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cKuBU6P4;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42986606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2376606A680
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:32:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2376606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2DE81F00A04;
-	Wed,  9 Dec 2026 14:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826681;
-	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=PNPh0+aF/DAf5ftq2eQXKwHbL3vGbB1z+hMyqdFPS8BBKUzw+vXxUzcWS4GoTvCpM
-	 C/mUkRdGIjVVJR2WsQqFHDuMO1kFSbkdQXYfwX8fMZRY7TzLBqueuO1dePbIKV9lEj
-	 KTBXrMBTwQGx3FPCtyzGu50/zZ4zGZZafxPPbL11U7HRM79Ka/RWRSY0vHQmKKEfho
-	 y4wnWUZMRKaQe6xHSFVKGHfPa2LopDjcOUwb1psVAIDwB674rC/+0S+ApjwRpY3gqr
-	 E6RIq+AO1kjNZqyNWAszj0xxHZk4+tlQNy3tCnsAE/ZVFlybuWkfUy40BC+nAid0aA
-	 OjXFOgpQI6bjw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 33D5278006B;
-	Wed,  9 Dec 2026 09:31:20 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 09:31:20 -0500
-X-ME-Sender: <xms:OGYZa2rOA-2slzg9jtTDKyz7dzkggsGvIazudwECVIULIUCKHtCOCA>
-    <xme:OGYZa_fyWGeJlAbYHGof-mZbV3mFpxFh7-sQIvFdS-JYKcy3de9nOUvFrxj5maKm4
-    pRqhEL1Zc6u-oVVQoslDjDAJMxZV6VUoL6RcDrBqjFpUxQV_CuhuHku>
-X-ME-Proxy-Cause: dmFkZTGmm0GzSz5/5njXvJUQ2iZVErq+BawYnmjPb/XbwB7LJa4q2yPAY+EXDURn65fdHZ
-    74RRq9UNuw3exUfVWhTIpcUHSTbLdMXIKIxqiTotOzP9q8EBJGcM64jXM1YmZze/yZfyKs
-    xR8oou2eF9/wzTYkO1CC9gri1JA6Rx6npdu1SLOKgXQeJhPPVv4o6AFUCsbE5y/9Ld6GnQ
-    wzHFHvfu3Pf+5ROdrmDpyogVVy5YqMNda3/K7ixrM81JJhVte77JPHFqdVGqqOUuhQfTDq
-    SfQ3S7wilJzGDY3BdvmB4L8ZP7iMWxR7t7kuhZYKSMN1wQVNuaPdybUQwX6ucx5dnNzcOw
-    f5dzAQQa3C5DM/LamY81SYFsyOe2N1S7tT6mF9JqlPMe6zndxbrcmwHNOce3isNhV7oIdq
-    CKILOaFiqXd9wzTpdKIA8s/t4Qf0PrbQ/2SvcF023twmCqhxmjiVRuyr9Ln9oDc/26VoqN
-    6kkmTgr3QJZ06xCy2Gusr4SQbm8WnKpNQJ328npyFqCXJPDFgR0/SmmbYNuTcQtYKucPAt
-    xkn8NMse5cx12INgl6anK3sC2gNa0rfPL0eaYnIKtBAHvOj6z9yn8Tjunph2+P6iZHO9FM
-    yA+BiA9mGfrcBLsiNNSXhME4TEqhS7q3gOOsA8KF0J2DO5AUT+skNznORaOw
-X-ME-Proxy: <xmx:OGYZaxQUgIncq-uK41sWVSbR4nobcuGu4Qbw6DuF7_rcedlC0nQ1Bg>
-    <xmx:OGYZaw6JMRPYOks1D16PZ3fS39MavtkPukJBWRWYLbcegJDSF_Zb9w>
-    <xmx:OGYZa8aW3dRDPvrjqmWSXLAVFJ8Dp8bPhxOCkLGvPcxek829HWMtEg>
-    <xmx:OGYZa8azfLAybEbLdG1VfmzcO7y6YdVPxJQ55xHEfbbwfupRPL6rjA>
-    <xmx:OGYZa302kbh9fvhW3ALiwb4GeW7Sy86hqPDFRMehf8hxsf9evW9JY4aK>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E98ACF60088; Wed,  9 Dec 2026 09:31:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cKuBU6P4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796826731;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=uXYkTGcFN1w8bDghad0aMYGWeXdFd43PVcIoTDHccZ8=;
+	b=cKuBU6P46EfUlNmf/SolK+DL1Iuobb8PPMklhW7pc9KCDrFJgakhzx5Rpno6zCiB3ePI1b
+	iY+mZGnqwU01CboNjK3vAxh5B5AOIQPxnRGVw0TXUQn5X0y9CQaAYKLCClPfxbumP/HdxP
+	wmQC1WSOHIzHRJ0NeWU4soNHZQi3eX8=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-210-jYs_PZJgMAOmqAw06X5ugg-1; Wed,
+ 9 Dec 2026 14:32:06 +0000
+X-MC-Unique: jYs_PZJgMAOmqAw06X5ugg-1
+X-Mimecast-MFC-AGG-ID: jYs_PZJgMAOmqAw06X5ugg_1796826723
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 94B761851071;
+	Wed,  9 Dec 2026 14:32:02 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0548B1956068;
+	Wed,  9 Dec 2026 14:31:54 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Henry Tieman <henry.w.tieman@intel.com>,
+	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Preethi Banala <preethi.banala@intel.com>,
+	Kiran Patil <kiran.patil@intel.com>,
+	Dan Nowlin <dan.nowlin@intel.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net v3 00/10] ice: port missing i40e fixes
+Date: Wed,  9 Dec 2026 15:31:40 +0100
+Message-ID: <20261209143152.1367868-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,84 +100,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYdJPS_l6_-o
-Date: Wed, 09 Dec 2026 09:30:59 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Rishikesh Jethwani" <rjethwani@purestorage.com>
-Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
- "Sabrina Dubroca" <sd@queasysnail.net>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
- "Alice Mikityanska" <alice.kernel@fastmail.im>,
- "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <1796814038.1.18709.0@kernel.org>
-In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
-References: <20261209030310.1207320-1-rjethwani@purestorage.com>
- <20261209030310.1207320-2-rjethwani@purestorage.com>
-Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
- own output
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
-> Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
-> skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
-> fragment decrypted skbs") first: otherwise fragments of offload
-> plaintext can also arrive unmarked.
+This series fixes bugs in ice that have been fixed in i40e, some of them
+years ago, but are still present in ice. They were found by going
+through the i40e history and checking each fix against the current ice
+code.
 
-Hi everyone,
+Patches 3, 6 and 8 have no i40e counterpart. They showed up while
+verifying the ports and are kept in the series. Patch 3 was found while
+testing patch 2. With the IRQ unwind fixed the netdev still could not be
+opened again after the failed ndo_open, so patch 2 alone does not make
+that error path recoverable. Patch 6 was found while building a
+reproducer for the i40e MAC filter overflow fixes. Those are not part of
+this series, because a full switch table on E810 leaves no room for the
+promiscuous rule either. Patch 8 was found while checking the i40e PF
+reset fixes. It is an ice regression of the poll loop timeout check,
+which i40e does correctly.
 
-This intersected with some TLS fixes claude was making and it flagged
-the patch.   The bots claim they made a reproducer, but I'm not sure if
-the race they mention below is expected.
+Every patch was checked on E810 before and after the change. Patches 1,
+4, 5 and 6 have plain reproducers, which show UDP tunnel offload lost
+after CORER, an always empty default XPS map, VF tx_dropped stuck at
+zero and multicast filters silently not programmed. Patches 2, 3, 8, 9
+and 10 need conditions the test box does not hit on its own (a failing
+request_irq, a hung PFR, a WoL capable port, counters past 2^32) and
+were verified with fault injection. Patch 7 was verified by filling the
+switch table, with debug prints for the failure analysis.
 
-[ ... ]
+An LLM was used to go through the i40e history, to write the
+reproducers and fault injection hooks and to draft the patches and
+changelogs. All of it was reviewed, and every fix was tested on E810 as
+described above.
 
-> +	/* Pre-offload data or tls_sw_fallback() output */
-> +	if (!skb_is_decrypted(skb))
-> +		return skb;
+Resending directly to netdev. The series went through review on
+intel-wired-lan and collected tags, but was never picked up.
 
-It looks like TLS data can also be in an unmarked skb, and this lets it out in
-the clear.
+Changes since v2:
+- patch 1 takes rtnl_lock around udp_tunnel_nic_reset_ntf() and skips
+  the replay in Safe Mode, both came out of the Sashiko reviews of v2.
+  It looks the netdev up only once RTNL is held, since the netdev can
+  go away while the rebuild waits for the lock. Its commit message no
+  longer says that rtnl_lock is not needed
+- patch 1 changed code, so it does not carry the Reviewed-by and
+  Tested-by tags it had in v2
+- patch 3 uses a different name for the new error label, as Przemek
+  asked, and carries his Acked-by
+- patch 7 says in its commit message that a full send queue returns
+  -ENOSPC as well, no code change
+- rebased on net, the other patches did not change
 
-If one thread enables TLS while another one is still in send(), the data from
-that send() goes into a new, unmarked skb.  The next TLS record is then added
-to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
+The reviews of v2 also point at problems that are there without this
+series. They are not addressed here, see my replies in the v2 thread.
 
-The bots tested this with a module that makes veth claim TLS offload.  With
-patches 1-3, the TLS data was readable on the wire.  Without them, these
-connections hang instead.
+Changes since v1:
+- repost to netdev, rebased on net, no code change
+- patch 7 has a second Fixes tag, for the ice_vsi_sync_fltr() part
+- Reviewed-by and Tested-by tags collected in the patches
+- Assisted-by tags dropped, the process documentation no longer asks
+  for them
 
-The same race can also trigger the new warning in patch 3.
+Link to v2:
+https://lore.kernel.org/all/20261207102028.1027184-1-poros@redhat.com/
+Link to v1:
+https://lore.kernel.org/all/20261002130752.2597259-1-poros@redhat.com/
 
-With the change below on top, the peer gets all the data, and the TLS part is
-encrypted.
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d2ef..63b91b8403e4f 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 
- 		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
- 
-+		/* TLS offload data needs an skb of its own. PSP marks its skbs
-+		 * without the flag.
-+		 */
- 		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
--		    unlikely(skb_frags_readable(skb) != !binding)) {
-+		    unlikely(skb_frags_readable(skb) != !binding) ||
-+		    unlikely(skb_is_decrypted(skb) !=
-+			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
-+			     !psp_sk_assoc(sk))) {
- 			bool first_skb;
- 
- new_segment:
 
--chris
+
+Petr Oros (10):
+  ice: replay UDP tunnel ports after a core or global reset
+  ice: fix IRQ freeing in ice_vsi_req_irq_msix() error path
+  ice: stop the LAN Tx queues when ice_vsi_open() fails
+  ice: restore the default XPS map after a netdev TC change
+  ice: report VF tx_dropped with tx_errors instead of tx_discards
+  ice: keep adding MAC filters after one that already exists
+  ice: take the switch rule AQ error from the response descriptor
+  ice: detect a PF reset that does not complete
+  ice: program multicast magic wake before tearing down the main VSI
+  ice: fix unsigned stat widths
+
+ drivers/net/ethernet/intel/ice/ice.h        |  8 ++--
+ drivers/net/ethernet/intel/ice/ice_common.c |  2 +-
+ drivers/net/ethernet/intel/ice/ice_lib.c    |  6 +++
+ drivers/net/ethernet/intel/ice/ice_main.c   | 44 +++++++++++++++------
+ drivers/net/ethernet/intel/ice/ice_sriov.c  |  2 +-
+ drivers/net/ethernet/intel/ice/ice_switch.c | 17 ++++++--
+ 6 files changed, 58 insertions(+), 21 deletions(-)
+
+
+base-commit: 8a1263432522e04e3e56b2af6925cae8ab271566
+-- 
+2.56.1
+
