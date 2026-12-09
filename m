@@ -1,81 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801569;
-	b=ItdZQ8ILsF2C/6Qjf9SkhhjelD4TRtm5svWNXARdBs4kzOrW8HMvB1jSoVv0hZLc0r5S
-	 E8HYkvKVvBiWUfo7OiZV2RITIRfywIBxYUDAdWN/ETAMBb+li+kDiXPWWydnZUbzVKYY5
-	 oSRaiHLl8OPPumRL0DEzY0fPSf5musn26Rm4/lW94/EL0Z5/oSiirFOFvSrhqN8DPJV4I
-	 VaMXobzC8GltSvLwHsCBEgAOGwT2SHJB+5AH4DAIukzXhgxOiEScbKoQa1wDwY+Ko96eb
-	 8xGNXQwUrPt4N4yNUH0pTz/gJ8iR4rdHrUTpjJxud3m2WlZlKLQ/k6k1gEBnBI8Xnrw==
+	t=1796801658;
+	b=esvuFsXSQDsDRbo1Q0StIFlpPAPs9JdI7awA9wSYLhDTxLk0ghoEulTxstvL7bSmAhc3
+	 9ZLouRv7NLR7/7/Ly7LeQLcO3Fp3CLU3HMZ7bPoQlrukUjO5z5OGXpd4eVeZhguSaZx/c
+	 A4tAXIYuu0rsfyWnw1PqmAM3kWvjUUReF68VAP0fP/osbh4TZ+/363AxbCUc4RX8SJkDs
+	 ih6TkmJLxgI00FYxUK2my8CjCap0Pvpg8gljXwcoCuyRFZVfJexP3e6tb3i68oZ9joMzq
+	 IlsH3RlZd7k3cv3OCQBe9lrXq6plRyznhFO8Oi9O9SjO8brfGuNmkT4qLq1jT9crlYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801658;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-ClientProxiedBy;
-	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
-	b=K+h2EInYz6dPlMnEYzAETN17bif4R74aREgLqy+fdBl4ZuIRYUKtKiMlCVlZ9+KWUCS9
-	 aBzY6bVbB4evFnjzQ/QWaYudUq7wgesT54ppyXQZEnRY290pxcxvwPyH8Q74Il96zE2S3
-	 fTYnnhdcMqb0veuQppan3XebvYW8rQ2+T53GfnX7LGshOl6oGRDiQMiKWurKYa9U1Rdin
-	 YClo7K5HWhI4ThAKtetQv4QM9nmlHrGkjWWitsnkyv6t2bV3WJiEqVLVl2UrA6Ff3aPn7
-	 9zm8cHd3G27WSSD2m2LW+u8n3i9YXGT/kShO8pJMssb0b1McOpOjY6wF4iMic89vOuQ==
+	bh=UAl8wwqxjz8eAp2P3WepV7meklU4KfpGjrI6yeIm98s=;
+	b=QMs3vu6o88MAQHz97L24r/IltfCYP1TwZx9MGBv8FOYqFlY2VEqOC3zJUFQ9j3NPlY3A
+	 Rx3oz/qGpXJHKJsZWAtOurE3t8fSc5zED/cwaSQHDOSxGABeGePFGcSYbnZBcRKenQ2qr
+	 1AS1j+sgf+EBI2ptuhnw63MWy6tgjrKtP7M5pwOzuIQTc3kGFyIQvXr+sDrR+11JOOps/
+	 GuMvMY6XbalBdc1KIZma85r3BVZbV1/0DqGKjdCzzmQU77KvpZDI1rQkGIbT8P4puXBBo
+	 27zhHxNv/nqKC7K0eStHMu1fnJxTV/WnP5PUSfocU8YkIDDcN9pu9NzDM2/GtUDyYeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=secunet.com;
 	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="wK3+3SG/";
 	arc=none smtp.remote-ip=62.96.220.36
 Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B66D606A32D;
-	Wed,  9 Dec 2026 07:32:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B66D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A84606A688;
+	Wed,  9 Dec 2026 07:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A84606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=wK3+3SG/
 Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 73129206D0;
-	Wed,  9 Dec 2026 08:32:47 +0100 (CET)
+	by mx1.secunet.com (Postfix) with ESMTP id A4F61206D0;
+	Wed,  9 Dec 2026 08:34:16 +0100 (CET)
 X-Virus-Scanned: by secunet
 Received: from mx1.secunet.com ([127.0.0.1])
  by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id YTOv3ipm_3il; Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+ with ESMTP id cYNox-Upq5HP; Wed,  9 Dec 2026 08:34:16 +0100 (CET)
 Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id AAA742053D;
-	Wed,  9 Dec 2026 08:32:46 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com AAA742053D
+	by mx1.secunet.com (Postfix) with ESMTPS id 1CD052053D;
+	Wed,  9 Dec 2026 08:34:16 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 1CD052053D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796801566;
-	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	s=202301; t=1796801656;
+	bh=UAl8wwqxjz8eAp2P3WepV7meklU4KfpGjrI6yeIm98s=;
 	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=UqqziRVgQeC0M2eTSn9QbmGnZJFqwbMtM6ZmBjfMIRX/tWqiqtjI167BE0EwNNPAZ
-	 qGed85cA8/rDe7aiMhW1NMudW6XUQ10nferDqMLJx5Ao6zgeBAV8AWoPpxs5BaHhF4
-	 sBOoBTe5Sjdi7sJzRaxE/uskVqsIXA2+v3idUV7BYtaERF+Rk12/a2eSfR1RiTUvcP
-	 Y1rr3O/GNTHqtdH7DunCmpzPNxqwhysFQrpGdYK4EFd5mtFl/QCsH+Xz9lSPDcdJ3L
-	 fsZC04BbLzYQY7Qw9zCW4BBdwJaCAcCaRVdzlxI6sTpdetXU2cBTs35M/rD4DZ5ik2
-	 M4IxeZqXMbmSA==
+	b=wK3+3SG/8sINY2N1JH2MI+w1yjcwpdSq+2Obl1iwrw4Uoz07A308e316JWU0uKYLQ
+	 s9e3SLS1MvtPhZ0Qv61hgknhgHl3PLBjWqHB2slp1dyp07qTvSViA39gkIaRygzlCf
+	 hKSJ+JXdzYZAoFMmCrZBujJ+Hi+g5sW+/NF9tseQ3aHmrYrLRzq/NLwhSq+JF07vuP
+	 ZLCDMdH4xc0W09TVNAETh/naUf7gJ0/nYTNKHmRHAwyPvVuur3LctX2SYv7fh0ovLY
+	 7P8pbHekU9lkLCyDNXpgarxWS1SPKk2WDy28YMUqs4qfBzZ/155v9kxdFI2TM4s5MT
+	 AoKKlg3u84huQ==
 Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 08:32:45 +0100
-Received: (nullmailer pid 2786131 invoked by uid 1000);
-	Wed, 09 Dec 2026 07:32:45 -0000
-Date: Wed, 9 Dec 2026 08:32:45 +0100
+ 2026 08:34:14 +0100
+Received: (nullmailer pid 2789657 invoked by uid 1000);
+	Wed, 09 Dec 2026 07:34:13 -0000
+Date: Wed, 9 Dec 2026 08:34:13 +0100
 From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Andrii Tereshchenko <opensource@andrii.net>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
 	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
-	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <security@kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't modify skbs it doesn't own
- when aggregating
-Message-ID: <axkEHXJ1OrfDnEYK@gauss4>
-References: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Kuniyuki Iwashima
+	<kuniyu@google.com>, Josef Bacik <josef@toxicpanda.com>, Alexei Starovoitov
+	<ast@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH ipsec v3] net: free the socket policies when sk_clone()
+ fails
+Message-ID: <axkEdcxCpgY027i5@gauss4>
+References: <179568863376.462699.9896914557163021386@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,34 +88,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+In-Reply-To: <179568863376.462699.9896914557163021386@gmail.com>
+X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
  (10.32.0.171)
 
-On Thu, Nov 26, 2026 at 07:43:24PM -0800, Andrii Tereshchenko wrote:
-> iptfs_output_queued() aggregates inner packets into the first skb,
-> writing to its shared info and relinking frag_lists. But a first skb
-> can share those with someone else: a clone (the original TCP keeps
-> for retransmission), a frag_list shared without cloning (skb_cow(),
-> pskb_copy()), or a nested frag_list (conntrack). The result is memory
-> corruption, a CPU-hanging list cycle, or leaked skbs:
+On Fri, Nov 27, 2026 at 01:58:10PM +0900, Kyuwon Cho wrote:
+> sk_clone() clones the parent's socket policies with
+> xfrm_sk_clone_policy() and then its BPF socket storage with
+> bpf_sk_storage_clone(). If either fails once a policy has been cloned,
+> the new socket goes to the "free" label, which only clears sk_destruct
+> and calls sk_free(), as the socket is still a raw copy of the parent.
+> Nothing frees the cloned policies: they stay on the namespace's policy
+> list and in its count, and the namespace teardown warns in
+> xfrm_policy_fini().
 > 
->   skbuff: skb_over_panic: ... len:-340 put:-340 ...
->    skb_copy+0xfc/0x180
->    esp_output_head+0x38a/0xb40
+> __xfrm_sk_clone_policy() fails that way when cloning the second policy
+> fails, with the clone of the first already in the new socket.
+> bpf_sk_storage_clone() fails when memory is short or when the copy does
+> not fit into net.core.optmem_max.
 > 
-> Aggregate only into what IP-TFS owns: unclone the first skb, send a
-> first skb that has a frag_list on its own, and stop at a following
-> skb that has one. Nothing is un-nested any more, so
-> iptfs_rehome_fraglist() goes.
+> Free the policies in a new label at the end of the function. A failed
+> filter charge still goes to the old one: xfrm_sk_clone_policy() has not
+> run then, and sk_policy[] still holds the parent's pointers.
 > 
-> The two frag_list cases were found by an AI code review agent after
-> v1 was posted. The patch was written with an AI coding assistant and
-> reviewed by the submitter.
-> 
-> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-> Link: https://lore.kernel.org/all/179171627713.434549.11629734394381610294@kernel.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+> Fixes: d188ba86dd07 ("xfrm: add rcu protection to sk->sk_policy[]")
+> Fixes: 8f51dfc73bf1 ("bpf: support cloning sk storage on accept()")
+> Suggested-by: Jakub Kicinski <kuba@kernel.org>
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-Applied, thanks a lot Andrii! 
+Applied, thanks a lot!
