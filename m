@@ -1,108 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796838431;
-	b=fae4Ec7yaoRgsvLWMTs9xgvFJ0UNkyVO/2N9VNDA3Q0UQXhU5XYNTtKlITg1zv3yoH0S
-	 VIfS/KX2+nJA2B+W84kANJKwVGgbyFCjXkuu7Z0GHTIijSJjba18jCZgpomah1MXzvL6x
-	 bmWImoD2flzrbk6e44Dqtnh5cDTj+tPZPdrRlga2BCkbrSHlH8gvKIS9TVrfcdN55BSjL
-	 6vjxPs7iojiqEqxsT3HaDmEaxUTwgd03tw+ANyUQ1fCgYPQDXAudi3ZzAybAchvABGZ05
-	 ohga0wfuzFrnYexKqyfysxLc4JeNnRhk0xttWsrCvJvFTjN0ZQekDSuC0FtWxOtBy8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838431;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=z3QCbbGQeKTiBOEBn65dN+WfS04UYC36t9UB1TGWXuI=;
-	b=teFNT2mxIcfbCFiidPSB349meWouURwEDjziAz96cFQNb5gj8cK6/w9DO8kSwsqUSGqm
-	 qt8ERss0LcF5yz/AzRB+DclyFo9861fw/Ec4BYeTbvwcy4h3xnRtfva19ll0hKqsD0T6l
-	 mRPZihLBeJOIINjBHz9CH97ZDleZs2PhQte+zjPkh6+G8+/HEnrbQ8L0+Wl+4u3GKP8QV
-	 ZC++3W+id6dq/VOJJ/qCLm3r4e3ampHFuH5DIV18k/bmuDf3eseT0Ss5ZKIboimjnDZz9
-	 fuGKVTsUP2ogKitFDZq0W3vMykj5fIsHZGC+RZhdu+nHxrNbYNyT7zfOM07XHBrf/Fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Q6h4CVYw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011066.outbound.protection.outlook.com [40.93.194.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796838497;
+	b=l/5WUzKr3GBi+0OXGhEuPBGQdho1m7z2r7s1f+R4B5dwk7hnAR9PNDXc/w8rHu6bE1v3
+	 qEoSPaGAyF0LotZ238ZBWHayfWbHh7lh+ScIs6gILPWdhkiHwdg5Z9Pc+sQ2mWZCFerJp
+	 nLeMZARarzvws7yZwZeqqFj1aOlstZINZYi8HZVHmbBHSrnXtdHKPjL/8vvo07meviS9y
+	 QgJSEedfECm0mdXkuOf5QCB6kDhIka9apR42+vjYVZzgHHiMWmopSNBDTf0Tj+cmYZ26P
+	 oM0Y16WkvhAETKu6+HCQjsuWerhy1bIMkNAkdhkzMKD+HupKShPF416zmgzAW6NatJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838497;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+ccjw2b+XDvzWPKUfykQlnc5R6/rpNJCBpA55YypkYo=;
+	b=v6x3UQgJS1IdgFzrfnJqr4M9x+v0TyMRIFrjbHwflTrIelHfeGd/s7C1otwRg7S6Mkuy
+	 ZCYYKzXs6Cu4AoItFtqzsJKv6olOeIODDSbHb9liAdbBar1B/8PVZRfNBH5L8EpOdHvOU
+	 LrJ6WoeWexFqa491M5f7Su/yoz9+aJezZWtn6VJTOjrd8IiQ8hnAZdeaBMXgEC7yuiOjW
+	 E2TEWdu21MRDksawqajkT2LEWiTOZe858bFPoDPc1jivc5LBulrPT3H5QBu8Rx7sUxauI
+	 wKwkhsm07Tk0SBXcudOGlkoCnxTMuNLnseTWzlNlWDSY+uy1hr/r4p+q5g2ivb6qOTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yr6QcRyx;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hjeBFnkb;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28E5606A32A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 17:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D28E5606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AE5606A323
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 17:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AE5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Q6h4CVYw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AodA5g29gyO8k0O2H2qP8W2TlNHk0IpIbeGL3Dvew6SlezZOd5l2xZmc87z51oodvmd8bMnRy3SFtPydyQCznUkVkShiTNPLiXv9vNDGHkf+ZXfHBp3hlaVoJV5FPfYK/clQHPj1SBV1/c5OPXJhvChMkVIsjU62CDMa5Tj50gYNIU9+zU6EobgPR5dpbrbnWLuFLBQsKxgn5n1ySl0j4vtbtzWyyFSfKFqz0jNFw0kIDz3bBdSAOZmBC6LE0eAH4cwxnpixid0blx/BPbn1gyADgtT86G9X63cm2Z5cy4xAd/UMgOwNn+XedG4uOAqoDjBCKSo2bnaFBDexy3GQxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z3QCbbGQeKTiBOEBn65dN+WfS04UYC36t9UB1TGWXuI=;
- b=tL1N1hDQx6meYs/rXEdydtEIBOGM7gIfFy6i7THO3YMcrBZDEc5oz6KXtEN7NkMFrlHQ466A5q/wmfDhcwYxkzSQ2UrWxNthiasDMn/ceFGJpOEZIvbHGTDmaQQMDl+0Q/iqs0v7scwDhTOs9Jzf8tE9eNKRRKjMz0cDV8U8ouCP5XBnoNCD2kpRkk2bPoFvioejIkiHfUpxaD9BnKVX+2CHKoUT0hq1IIrEAmQ5pjkVJVDUING3GMBqK/fMkIn+QcW/zNOIfSUCKZWZFthIkThxCRseLguKpGHV9NtAqd02awrnw06uSnNZQmfflFC5QYqJRev59VAUTDYoNhpa+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z3QCbbGQeKTiBOEBn65dN+WfS04UYC36t9UB1TGWXuI=;
- b=Q6h4CVYwdTb21UrktoG2SAbCETdUk9x3ISm7ExRFs4Ccnp/V2+sFjzdHBPsp2mk8GxnHwyZiAtVfvqDWZI2QzjO5PObO5ByVBIXX55RvHP2nkSarseytzf23YvyligIQJE0ae9QmpQntJJcsc/9FKa+jHBOoQooDKjoqHv6ErqU=
-Received: from MW4PR03CA0202.namprd03.prod.outlook.com (2603:10b6:303:b8::27)
- by LV0PR12MB691222.namprd12.prod.outlook.com (2603:10b6:408:608::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 17:47:07 +0000
-Received: from SJ5PEPF000001D0.namprd05.prod.outlook.com
- (2603:10b6:303:b8:cafe::48) by MW4PR03CA0202.outlook.office365.com
- (2603:10b6:303:b8::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed, 9
- Dec 2026 17:47:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF000001D0.mail.protection.outlook.com (10.167.242.52) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 17:47:07 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 11:46:06 -0600
-Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 11:46:03 -0600
-From: Suraj Gupta <suraj.gupta2@amd.com>
-To: <netdev@vger.kernel.org>, <kuba@kernel.org>, <davem@davemloft.net>,
-	<edumazet@kernel.org>, <pabeni@redhat.com>, <andrew+netdev@lunn.ch>,
-	<radhey.shyam.pandey@amd.com>
-CC: <michal.simek@amd.com>, <linux@armlinux.org.uk>,
-	<linux-arm-kernel@lists.infradead.org>, <shubhrajyoti.datta@amd.com>,
-	<daniel@iogearbox.net>, <andybnac@gmail.com>, <git@amd.com>
-Subject: [PATCH net 2/4] net: xilinx: axienet: Check device reset result in ndo_open
-Date: Wed, 9 Dec 2026 23:15:52 +0530
-Message-ID: <20261209174554.547951-3-suraj.gupta2@amd.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209174554.547951-1-suraj.gupta2@amd.com>
-References: <20261209174554.547951-1-suraj.gupta2@amd.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yr6QcRyx;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hjeBFnkb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796838495;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+ccjw2b+XDvzWPKUfykQlnc5R6/rpNJCBpA55YypkYo=;
+	b=Yr6QcRyxonEqQFGIt7AA32EMoJ1EJucG/iuKXlMNBVhzo1H7aOfoclxfbO02sT42eikupw
+	uZLM30FTKGHEo6wqSwdneuDFcFwVGjShsezSpiALMDro1YicHtuLfXqgE0FKjbxFGK7UUn
+	IFp/+ok9zO0mGELlg1iAlZQccNtdqe8=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-97-owhsNeD_MLWTDXlUNDSsEw-1; Wed, 9 Dec 2026 17:48:14 +0000
+X-MC-Unique: owhsNeD_MLWTDXlUNDSsEw-1
+X-Mimecast-MFC-AGG-ID: owhsNeD_MLWTDXlUNDSsEw_1796838493
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso10320455e9.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 09:48:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796838493; x=1797443293; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+ccjw2b+XDvzWPKUfykQlnc5R6/rpNJCBpA55YypkYo=;
+        b=hjeBFnkbXb2i+VLfzOtfAByyX3K4oxGJKWvYUndPvisb4lexaPW3pTXLgh8EcaBf0a
+         GjxeM4MII3ALVr/IKlq6fCaGn7bjtQL3YIB3p9Zz+Ns5cXqOsoU9Jl/K9wg9g4lPur9J
+         SJEhgaNQUFmsgka/FtxY/WgOlQ9fX3p89aLjLDNd4RrRdxHi9Fu8RPwZz6XqTJIyIzyB
+         vH0W6KNDv1QrLV/TcIL/McMklylrDHSByI2Qp90LcmZCu2cf2U3RunyxqKq6co+nxg6D
+         QluKpgxaAxg0+XKygBE3YFNgR3XX7iIYBtIhPZpK+TCLp6I158pD1OZq/6s1qvF9E6x7
+         IDuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838493; x=1797443293;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+ccjw2b+XDvzWPKUfykQlnc5R6/rpNJCBpA55YypkYo=;
+        b=jzdYUG7jlu+qEgy1HlkBQ4DASSNLDfc0Kx28/PvLmi/9mWL9xLBTSZ2I81k+mvNuYK
+         Y1JsJMOhseOuG6T6YgGFEac/pYPC7ZvGkmNPdz4TF4Met+qNU/diDJ0rHtbYXGTxgp+L
+         I8uE0NfAw5RBzC6wGleyya+1PnmbEvK3/YAODo8bmzU3YggSsUORuHpcn/epOXWyLeZN
+         Q7SI6SETjyg/ugzygcvIqFC2+2ly/xyXbMwEPP9u/psdWruQmObOsLrmMSxc6ftDvPX5
+         N0nigsAr/LDgxjTLo77e2Gee6VMp7SIEHWUntAq0uH7iI2BYLBpBVhlTkWhk8h4D1XVY
+         aLVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpBeVMpmPB2XN1d6SAycPQh8cXKVcE+fHCZ5YBn7+44TprB06B1GN6OocUbRE2FrWU9P/U8rA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ofOZG4Qm2+93tJ0t6ETguDAl4r/o7zDzysUZu23E6UEJoH6Xu
+	KPaCB0GxBpVICCQ2V8412mZHqiMtqVr3mDlDhOlCzw9TN6tu3yN/pZIUOCebzZceiag5xMTn//B
+	fGcth/sK/EBcfx90/G/YxujjXmS/aGnzoGF2BI6aMi1GQR39NkSfWH7i0Yw==
+X-Gm-Gg: AZFdTZd+XbKK0VYmDHtv6rEugFEzegkxNxznUBiOe2gwyG4ekGumP3qAyERK6wJXTfo
+	9tBnfWfYJlxCoqig86AE7bgmE60NKwL06hbvpky5FFljadDCvmljFxVoQRjiluvcalzpPZg5mVM
+	g73tCFSvTLxiUoBTdiI9vCVhnEOOnR7Zi/fVHqA5Dj67xEoYmsJPlue2cJVLjB+RZTT2nJsjHzS
+	6p2L3IIcRIjpwCOlOnhCIsUgBkECWgQV3RiznChpC139JkQ4QZdtb/LZ2XJOoOZ9UILmKF5LsGs
+	gOLhJNPRwhgSnyxJ8TRqDQmaywvn37wlTzqWkzGq6xX99UBjNApGXNrp98pkT7oAL5J4YcqyvLi
+	lho3HY8qD+1YQDPAAbtnDSBsDC4SF99NAQOO7mshz
+X-Received: by 2002:a05:600c:8b10:b0:4bc:5e8:80ea with SMTP id 5b1f17b1804b1-4bc0ed192bemr67784525e9.18.1796838492675;
+        Wed, 09 Dec 2026 09:48:12 -0800 (PST)
+X-Received: by 2002:a05:600c:8b10:b0:4bc:5e8:80ea with SMTP id 5b1f17b1804b1-4bc0ed192bemr67784015e9.18.1796838492106;
+        Wed, 09 Dec 2026 09:48:12 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671642sm7201072f8f.26.2026.12.09.09.48.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:48:11 -0800 (PST)
+Date: Wed, 9 Dec 2026 12:48:07 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>, virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
+Message-ID: <20261209124715-mutt-send-email-mst@kernel.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,68 +132,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D0:EE_|LV0PR12MB691222:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0d27b7c5-0aef-4ff3-4370-08df561c719f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|82310400026|1800799024|36860700016|11063799006|5023799004|261009223027099003|261021121427099003|18002099003|22082099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	now2sgTJ+2m++HijWIFMt/L0da9sv5COw4JwfU9wPCQjsve9LE2wy5M3woitvJsg2mHvzNrexsMbJ5E+1ZKb6IWo03J8oELIG1Dd37p27Hy6B/CJ1RX5psh4vdbK1Hh4dSISmqr1axZc5JE7OfzcR1rdOc1WYgL0HCRyRoZI/ij6t3kAN6WUZ+COy5iv7UEfL+Vk/Px9tgfgAT8jXWL2R4CIrHUcoBxj8cVMBYCjom3K3Po6dHdSbrjSUHXJWApDMWsaTxtq0988lBpd6xVpfoNIqwuxofVfXdBlCbjY5IgYY8a1NZMx4E+8m5gwu2BOhJb0bnlTMXgzXDg4aeJk3dqL1hiexYVXUUJKvo2jPNcwIFlwRWIgR85i1z0EQsr8eR1qXMUilWA0eURAU/j5YOusXD9o8z1IIXdM7Dkv30/LyOwgeGlVc+zJ7fq+Ffdxr3FEUYuwH+BDX53Zl1k4d2BWl7JBq+YYSpp2fZYvDDu3kQeHTKT0962peYiKHFOjjEtpTYFR5HMEMgYn6maTiXNJLh1M08F/RKgTl/49lty+8BBWHw/norF1eRjTVJ2pp8hJPc9U94AdXGnn5lxkuig2688zc0zO2R1G4Ula/xQUDQK0ft2qCsWhVCfpETZkWzsZbNM9WGv6CuB+YzOhJ/+ESdJJCYXTulgKanBnLFdf7yvsJAvJVMv5MAfs2KeCLCsSiKr7Yz2R7noVet/vQQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(82310400026)(1800799024)(36860700016)(11063799006)(5023799004)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Jz3MEYAWsYuEXG/4N3jLKaXrP3h3LeuCLYcWU1g4zfQs9FHxAYYNo5Ex4hPnnUe8Vlyws7MWbVLz7/TzjfUt/Ir2oJx8L5oVRIRXac/5BfdfYq979SSmjOEJw0tbCHq/p2TV151Pglif0pzLKQvHlHBpjqZh1gas7gx1bix4qK94Hz2LX0SM/udc/cjhYbjPsoNfbr3vSqukYW+jTSDh5RMHpFweilx+vwo9rq/APW13dDWJ7yyx5k3tUkVhP3259+Bg7pJskds1hxEmEBXHmkdMwaZw/eNOGgM91SvfmUDBil+xgmFL80mNLCvzDQbyyaLFMTjBshHAjcpX+mZElyPgnNRKDvPjJi760ZYso52Elx/cQrSuF3upEB5+L85oBLFufZ3izryU62R1s38Qea/2qiWC9wwt8n4QQDIeSYGUFgLlEK8Umq1exZrGBV9v
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:47:07.4186
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0d27b7c5-0aef-4ff3-4370-08df561c719f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001D0.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB691222
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 
-axienet_open() stores the axienet_device_reset() return value in ret and
-then overwrites it with the phylink_fwnode_phy_connect() result without
-checking it. On the non-dmaengine path, a DMA reset timeout or a failed
-descriptor ring allocation goes unnoticed, and the device is brought up
-on a datapath that does not work.
+On Wed, Dec 09, 2026 at 07:12:35PM +0900, Showta Ishizaki wrote:
+> Michael's series again, now v13. Patches 1-4 and 7 are his; the others
+> are mine. The changes come from Sashiko's review of v12, and from one
+> mistake of mine in v12.
+> 
+> Changes since v12:
+> - Patch 1: vector_legacy_rx() no longer frees the skb a second time.
+> - Patch 4: the length check compares skb->len rather than pulling two
+>   bytes past the checksum field. The transport header is unset when
+>   validation fails. has_eth also needs hard_header_len >= ETH_HLEN, and
+>   a device without header_ops is validated only when the network header
+>   is at offset 0, so bond or team over an IFF_TUN device and SOCK_RAW on
+>   ppp or teql get their checksum completed as before. tun counts
+>   rx_csum_sw per CPU.
+> - Patch 5 is new. A team device takes the type of its first port while
+>   it is up; it now waits for senders before the port is enabled, and
+>   af_packet holds the RCU read lock from validation until the frame is
+>   queued.
+> - Patch 6: when the inner checksum has to be completed, the helper says
+>   so and skb->encapsulation is cleared. The outer headers are walked
+>   once. A packet with two Routing headers that both have segments left
+>   is dropped (RFC 8200, 4.1).
+> - Patch 7: the sysctl is read-only in a network namespace owned by
+>   another user namespace. With v12, root in a user namespace could open
+>   it for writing and pass the fd to root in the initial namespace.
+>   Whether validation is off is checked once, at the entry points.
+> - Patch 8: NSH is skipped only for the checksum check, no longer for the
+>   tunnel GSO checks.
+> - Patch 9 is new and is a proposal for the first issue Michael listed as
+>   open: on the IANA ports of VXLAN and GENEVE, inner_nh_offset is
+>   checked against the tunnel header in the packet. Other ports are left
+>   as they are.
+> - Patch 10 is new and fixes my mistake. A guest with HW_CSUM but no
+>   tunnel offload sends IPIP, GRE, VXLAN or GENEVE packets with
+>   csum_start at the inner transport header. v12 took these for a
+>   mismatch and completed every such checksum at ingress. For packets
+>   that are not GSO, one level of encapsulation is now followed.
+> 
+> Patches 9 and 10 are separate so that either can be dropped. Without
+> patch 10, overlay traffic from such guests costs a software checksum per
+> packet on the host.
+> 
+> The second open issue, completing the checksum at input under nf/BPF
+> programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
 
-The check was dropped together with the MDIO re-enable in commit
-253761a0e61b ("net: xilinx: axiethernet: Enable dynamic MDIO MDC").
-Restore it. axienet_device_reset() releases the rings itself when their
-allocation fails, so there is nothing to unwind.
 
-Fixes: 253761a0e61b ("net: xilinx: axiethernet: Enable dynamic MDIO MDC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
----
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 4 ++++
- 1 file changed, 4 insertions(+)
+So we can alleviate this a bit by detecting that someone is
+looking at the packet and only doing all of these tricks then?
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 9b0897954dca..e43bbfd2b0fb 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -1740,6 +1740,10 @@ static int axienet_open(struct net_device *ndev)
- 	axienet_lock_mii(lp);
- 	ret = axienet_device_reset(ndev);
- 	axienet_unlock_mii(lp);
-+	if (ret) {
-+		dev_err(lp->dev, "axienet_device_reset() failed: %d\n", ret);
-+		return ret;
-+	}
- 
- 	ret = phylink_fwnode_phy_connect(lp->phylink, dev_fwnode(lp->dev), 0);
- 	if (ret) {
--- 
-2.25.1
-
+> I ran the checks from v9 to v12 and the new ones on the base, on v12 and
+> on v13, in an arm64 VM. The only differences are the ones listed above.
+> For the team change, I changed the type of a team 100 times while
+> sending frames through it, and saw no failures and no warnings. Each
+> patch builds with W=1 and no new warnings; the um vector driver I built
+> but did not run.
+> 
+> Michael S. Tsirkin (5):
+>   net: account for ingress-resolved virtio net hdr state
+>   um: vector: trim skbs before verifying the header
+>   virtio_net: parse tunnel csum_start little-endian
+>   net: resolve uncommon partial checksums at ingress
+>   net: add a sysctl to opt out of virtio net hdr checksum validation
+> 
+> Showta Ishizaki (5):
+>   team: wait for senders when the device type changes
+>   net: virtio: compute the outer checksum of non-GSO tunnel packets
+>   virtio_net: validate checksum metadata behind NSH headers
+>   virtio_net: check inner_nh_offset against VXLAN and GENEVE headers
+>   virtio_net: accept the inner checksum of plain encapsulated packets
+> 
+>  Documentation/admin-guide/sysctl/net.rst |  19 +
+>  arch/um/drivers/vector_kern.c            |   7 +-
+>  arch/um/drivers/vector_transports.c      |   4 +-
+>  drivers/net/tap.c                        |   4 +-
+>  drivers/net/team/team_core.c             |  18 +-
+>  drivers/net/tun.c                        |  57 ++-
+>  drivers/net/tun_vnet.h                   |   4 +-
+>  drivers/net/virtio_net.c                 |   2 +-
+>  include/linux/virtio_net.h               | 615 ++++++++++++++++++++++-
+>  include/net/netns/core.h                 |   1 +
+>  net/core/dev.c                           |   7 +
+>  net/core/net_namespace.c                 |   1 +
+>  net/core/sysctl_net_core.c               |  60 +++
+>  net/packet/af_packet.c                   |  80 ++-
+>  14 files changed, 838 insertions(+), 41 deletions(-)
+> 
+> 
+> base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+> -- 
+> 2.54.0 (Apple Git-157)
