@@ -1,49 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826606;
-	b=JI5p4gW3i25gWIveyqqSy0ASfKbOBnK37gtQ7wD8XN8b6so1tgfK0GXgZQ9WHj88NT76
-	 MOzBSlbCGhC3xGG6hYg3sQXoX40YEKo4H78yicSovey+PzjJLobyDxM3nrw6474NKJL3H
-	 zWJxdk/EbcHnhjmBVsB0gvuQIMFVWTt3wVSwvSP0KjNdhOCwKRQXN5vuqef8NSP6aGCK5
-	 pRZqI/+i3B/xf5ggC6v5B8U/QAD8LFOL98rfUKPUB0XrGQNkg4oniTj3dMqxxuNykQR4q
-	 rIAE1Yzh4pY8EAi3zqAi4RXQz3bGZGrc7RnTE7w/JH9px6vHeNsQvP8iq/TmwFwE59g==
+	t=1796826681;
+	b=XqMI04oYzvqSCHSFf/xObke0Dh4puut/e5DpOSiRDlLdYSa8wX8SrwOWPbnrELqG+AwX
+	 D7wmWcH2pFfvhbN8Lkh8eBs486e+mGjSfSODNubB0x9A7vC5orI9hSl5x9+0UhqXE24vT
+	 uHKwZOeMkRb4VGPZp8PLTU8R+tAkReL3XUnX9zsz3LWSyvDE9D6rqX/82FA8ZHXfgJEfi
+	 xbCsuE4ey4LEnhcUYh14r8G2I3uXmYmVkC9oRbhvGPW/iqepnUWtcoAUt6xm2jPnW004e
+	 wA6I/1XhhT0gPo3QGI1xfbNrefeOOHfqG4L6JNa8KVdWomiGhkuoLhtoY+P6AUqojew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=/jj3PXIB3a6PIyhwkOz0gmYchO4lJzRMI/CmhJCUTmI=;
-	b=y0NkbVm1q9VOzQyGc9MDs55aJjPx7BvN57GtlLuhTfEVb3IYXd21LVS+3B5+vgEMKoW7
-	 eVaQdjLbg32UdpoqAV7p6cHBZqVUHun3C8WTjKH+5nNWI3X5WOyN5zcbUsoVI7o8QEkHc
-	 jAlIESO5Ozvn5dd4nYQI53Q43idAoawu6y93LOBiGRoGX16whDXRtoWnIHtN8llCNw1Ir
-	 9mKBFLDPUEdXx0/roTtqBB1hbo1ji34bZHf3tojrXJbjxhJYzR72TwJA2DqTXeYvKmVjf
-	 ctY64lrIQ9w+SDz3hDjce3MiVR9DIIn8C4uakArb3u8IJoGgv/vDlA1t+gbf/4r3k4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826681;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
+	b=H3O8kO1OctIzuSUbWzp8wH5R5zSz91dzMGrUrBio+R95B8fU4H1YYoTERu+6bYwKWpXO
+	 aBE0aVnnKB1r1xoiD5an0sYFYNoP3d4+KOH8U0tdeio14QblDC41OVaWKnb8sXqhXbXTs
+	 db0cFrG1Dsxg7dTXMiJPq3/vNOVwssirUI4JZP9TFsOSmvC7IXGsE5gPma8zU1aa3VVBZ
+	 ehTE4Cg2QKz2GFC6OSbvS21nWmo9IlWZzLbxD5xAd68f2WavN31OGhhBBXIsNn/54zBSJ
+	 JZBPqBuy5IjOzFIEVl5K1H35Y+9zdXQVjR925Wo4a0Bn98LtaLxVZ5KzpSI1pC4kGyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDu57pSC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F365606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42986606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDu57pSC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31711F00A04;
-	Wed,  9 Dec 2026 14:30:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2DE81F00A04;
+	Wed,  9 Dec 2026 14:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826605;
-	bh=/jj3PXIB3a6PIyhwkOz0gmYchO4lJzRMI/CmhJCUTmI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cDu57pSC5PgbBuo+ReC0sQNShdn1DfXXcx9oAB+ycbbtB8KhjJz4/luf27miVcxDy
-	 p6f2pYWKeXdtBlvXFkH7A8cn/pUpJFeam0fCg2TCTD53qarBS0krbC/zXLrvAQJ3HA
-	 qhULafWeaqqRLozDaJKafgJ7OcAJyigpp0e5d5V8EsIxzNVJ8oOh7TAffCBxjsDfVD
-	 QJzEqlURDqzX45USW+sHrnE1tE9hdbSiqUJNSxk+n+WeKr7MUvhoyy9QRsxYfjPvsG
-	 UpTufwgjWWpHT7rxlRd2QvHso8a93ij+obyzqc8rWuaZm3q97wZMdnrrXZqQafGz/x
-	 ydojcB/cWVe8Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BED3809A13;
-	Wed,  9 Dec 2026 14:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796826681;
+	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=PNPh0+aF/DAf5ftq2eQXKwHbL3vGbB1z+hMyqdFPS8BBKUzw+vXxUzcWS4GoTvCpM
+	 C/mUkRdGIjVVJR2WsQqFHDuMO1kFSbkdQXYfwX8fMZRY7TzLBqueuO1dePbIKV9lEj
+	 KTBXrMBTwQGx3FPCtyzGu50/zZ4zGZZafxPPbL11U7HRM79Ka/RWRSY0vHQmKKEfho
+	 y4wnWUZMRKaQe6xHSFVKGHfPa2LopDjcOUwb1psVAIDwB674rC/+0S+ApjwRpY3gqr
+	 E6RIq+AO1kjNZqyNWAszj0xxHZk4+tlQNy3tCnsAE/ZVFlybuWkfUy40BC+nAid0aA
+	 OjXFOgpQI6bjw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 33D5278006B;
+	Wed,  9 Dec 2026 09:31:20 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 09:31:20 -0500
+X-ME-Sender: <xms:OGYZa2rOA-2slzg9jtTDKyz7dzkggsGvIazudwECVIULIUCKHtCOCA>
+    <xme:OGYZa_fyWGeJlAbYHGof-mZbV3mFpxFh7-sQIvFdS-JYKcy3de9nOUvFrxj5maKm4
+    pRqhEL1Zc6u-oVVQoslDjDAJMxZV6VUoL6RcDrBqjFpUxQV_CuhuHku>
+X-ME-Proxy-Cause: dmFkZTGmm0GzSz5/5njXvJUQ2iZVErq+BawYnmjPb/XbwB7LJa4q2yPAY+EXDURn65fdHZ
+    74RRq9UNuw3exUfVWhTIpcUHSTbLdMXIKIxqiTotOzP9q8EBJGcM64jXM1YmZze/yZfyKs
+    xR8oou2eF9/wzTYkO1CC9gri1JA6Rx6npdu1SLOKgXQeJhPPVv4o6AFUCsbE5y/9Ld6GnQ
+    wzHFHvfu3Pf+5ROdrmDpyogVVy5YqMNda3/K7ixrM81JJhVte77JPHFqdVGqqOUuhQfTDq
+    SfQ3S7wilJzGDY3BdvmB4L8ZP7iMWxR7t7kuhZYKSMN1wQVNuaPdybUQwX6ucx5dnNzcOw
+    f5dzAQQa3C5DM/LamY81SYFsyOe2N1S7tT6mF9JqlPMe6zndxbrcmwHNOce3isNhV7oIdq
+    CKILOaFiqXd9wzTpdKIA8s/t4Qf0PrbQ/2SvcF023twmCqhxmjiVRuyr9Ln9oDc/26VoqN
+    6kkmTgr3QJZ06xCy2Gusr4SQbm8WnKpNQJ328npyFqCXJPDFgR0/SmmbYNuTcQtYKucPAt
+    xkn8NMse5cx12INgl6anK3sC2gNa0rfPL0eaYnIKtBAHvOj6z9yn8Tjunph2+P6iZHO9FM
+    yA+BiA9mGfrcBLsiNNSXhME4TEqhS7q3gOOsA8KF0J2DO5AUT+skNznORaOw
+X-ME-Proxy: <xmx:OGYZaxQUgIncq-uK41sWVSbR4nobcuGu4Qbw6DuF7_rcedlC0nQ1Bg>
+    <xmx:OGYZaw6JMRPYOks1D16PZ3fS39MavtkPukJBWRWYLbcegJDSF_Zb9w>
+    <xmx:OGYZa8aW3dRDPvrjqmWSXLAVFJ8Dp8bPhxOCkLGvPcxek829HWMtEg>
+    <xmx:OGYZa8azfLAybEbLdG1VfmzcO7y6YdVPxJQ55xHEfbbwfupRPL6rjA>
+    <xmx:OGYZa302kbh9fvhW3ALiwb4GeW7Sy86hqPDFRMehf8hxsf9evW9JY4aK>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E98ACF60088; Wed,  9 Dec 2026 09:31:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,43 +77,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] octeontx2-af: Prevent double free in
- nix_setup_txvlan()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179682660441.1922065.17164221121344909283.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 14:30:04 +0000
-References: <20261204143316.649751-2-fourier.thomas@gmail.com>
-In-Reply-To: <20261204143316.649751-2-fourier.thomas@gmail.com>
-To: Thomas Fourier <fourier.thomas@gmail.com>
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
+X-ThreadId: AYdJPS_l6_-o
+Date: Wed, 09 Dec 2026 09:30:59 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Rishikesh Jethwani" <rjethwani@purestorage.com>
+Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
+ "Sabrina Dubroca" <sd@queasysnail.net>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
+ "Alice Mikityanska" <alice.kernel@fastmail.im>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <1796814038.1.18709.0@kernel.org>
+In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
+References: <20261209030310.1207320-1-rjethwani@purestorage.com>
+ <20261209030310.1207320-2-rjethwani@purestorage.com>
+Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
+ own output
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
+> Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
+> skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
+> fragment decrypted skbs") first: otherwise fragments of offload
+> plaintext can also arrive unmarked.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+Hi everyone,
 
-On Fri,  4 Dec 2026 15:33:15 +0100 you wrote:
-> When the entry2pfvf_map allocation fails, nix_setup_txvlan() frees
-> vlan->rsrc.bmap and returns -ENOMEM without clearing the pointer. The
-> error goes up through rvu_nix_block_init() and rvu_nix_init() to
-> rvu_setup_hw_resources(), which jumps to nix_err and calls
-> rvu_nix_freemem(). rvu_nix_block_freemem() then calls
-> kfree(vlan->rsrc.bmap) a second time.
-> 
-> [...]
+This intersected with some TLS fixes claude was making and it flagged
+the patch.   The bots claim they made a reproducer, but I'm not sure if
+the race they mention below is expected.
 
-Here is the summary with links:
-  - [net] octeontx2-af: Prevent double free in nix_setup_txvlan()
-    https://git.kernel.org/netdev/net-next/c/61864a820038
+[ ... ]
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> +	/* Pre-offload data or tls_sw_fallback() output */
+> +	if (!skb_is_decrypted(skb))
+> +		return skb;
 
+It looks like TLS data can also be in an unmarked skb, and this lets it out in
+the clear.
 
+If one thread enables TLS while another one is still in send(), the data from
+that send() goes into a new, unmarked skb.  The next TLS record is then added
+to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
+
+The bots tested this with a module that makes veth claim TLS offload.  With
+patches 1-3, the TLS data was readable on the wire.  Without them, these
+connections hang instead.
+
+The same race can also trigger the new warning in patch 3.
+
+With the change below on top, the peer gets all the data, and the TLS part is
+encrypted.
+
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2ef..63b91b8403e4f 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 
+ 		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
+ 
++		/* TLS offload data needs an skb of its own. PSP marks its skbs
++		 * without the flag.
++		 */
+ 		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+-		    unlikely(skb_frags_readable(skb) != !binding)) {
++		    unlikely(skb_frags_readable(skb) != !binding) ||
++		    unlikely(skb_is_decrypted(skb) !=
++			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
++			     !psp_sk_assoc(sk))) {
+ 			bool first_skb;
+ 
+ new_segment:
+
+-chris
