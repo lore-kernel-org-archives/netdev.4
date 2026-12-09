@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819376;
-	b=4FEtWHBl5bdu/jubJLdZx+3+HiTmN1/4Q1o5mpyLa1z4nxtz6lQ0hntbhggUckkXZ55Y
-	 OR6OOiRVhSyez+zBbixJutybG6UrPAuZEaYQ/NWmYJYG6ta0uoqRMQexCT3ryQ2RPXHgh
-	 qGTVXQ+2dEzk8QyduTVyWr34UGgDU+lqnSHBZ/JcoPnWtCGeRe7USXbQakKvqO1dJiIML
-	 dbp7K+eHi11HOv4r9hJEsdpNFdJ5uSGzg+WWDHd9CWwkEYtnejzExE/ibfiEMD/swjFLC
-	 lI1RPPdiufDwDnDCPtOYL3jw21wIYSWSI+3NQf4mmix2UYiUKeRs/gfFzsZZ9HDRakw==
+	t=1796819381;
+	b=x38tWOA2GqEsNFiR1Kdxa4YJ82tGTNeCBdCA71dGLmQ9jM3PyC+4+gIQhYVuap2Ck7yo
+	 2YP0fu6+YF3Jlov5lai+yTp6C6Cw+GtGzo9dShMTtuEhNpPMxYPaHGD/sFKR+VgRKPjPB
+	 TN4kqcn/OHGRtL2+KdaCHk1Q27AonST28HA2tBYS2KA/yB5GD0hWKbo84OoA1lwqiwp0M
+	 z950x5Y5EX9Gpw4H1xMWUqym4zIz3oyAQfwNP9SqOjRzL+5+O7KX04KVdZcZyQckp+ibq
+	 GG7JHhSoptiWRHognGqQYUfj3kRKMfnoRTqT34OBvTiIfGgujlGLy8JWE28rrOxlQ2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819381;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zZT2ExQO4oihO0ENiszhpGJSVgrCkxFEBISe2K2f4Jo=;
-	b=sHt22UGyW0R7rSILRqXK8zoH5sUcUnn+q4B/dU4r/E+knuzFH501XZ763V530g6mmpAL
-	 MAZtzgG3/A/ofkdIYGouLRoGkerJtGELeD61OKGJw/y0HR7cCJNKdePF4wyL/fW678/9I
-	 7Oebqekbo9bY1Fk7UWnuxQMQptyDIid6KMWc4+7rXKm+TbZK9KGSmOH7UCmEOfMKvS3j5
-	 oSFh3L4psWMJYMCUFtQZq2Cxu9rWgKzM+/GsM1FI9vNjH3BFeQPwSOy1swzDL4kVVUoDk
-	 NQqaw4WJmfXLbBWJtNEpeIdWgJi+8sds+s7wHCDQTVk42jfs4E7TnU+LasR7AOnShGw==
+	bh=fxPChS+MmhwuWAfYAojMxPxACEjlO3xStIWEPmSL8SA=;
+	b=F/uxOTyFOMiiRqt98PyhIburVDPHsn78hfBmJzKioQzqVY2+xk2a5UyrFgDPaD6Xopru
+	 oTSK62KE3jXZBNdseol5q4UzlqNXJ2oVvIwWHRGf2+RqL4gwONYveMqJGc04p7k05DZZf
+	 SDLB3WXDSoV8p0knZmytFYW75h8HeQzCuMB9uhWpEyFXdruq8npBVeJXlfcY0H1lKoVie
+	 4UVDqgrH17soNdbmmIGqpxGzYHnxNbv21t5SXwDcMTqIeJFDGxAudcWKEnWxhl24eu0cx
+	 Xu8cWnbomLr+vLGk2X7Ctm2EoysG7H0iVSJLs3UCXlsvQ86TNTQyM+qiqn2P7nJNpfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcjBYBqs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avfBq58c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54531606A32F;
-	Wed,  9 Dec 2026 12:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8204C606A32D;
+	Wed,  9 Dec 2026 12:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcjBYBqs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06E01F0092B;
-	Wed,  9 Dec 2026 12:29:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avfBq58c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432941F0092B;
+	Wed,  9 Dec 2026 12:29:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819376;
-	bh=zZT2ExQO4oihO0ENiszhpGJSVgrCkxFEBISe2K2f4Jo=;
+	s=k20260515; t=1796819381;
+	bh=fxPChS+MmhwuWAfYAojMxPxACEjlO3xStIWEPmSL8SA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FcjBYBqsX9kHSEITlKy9x50uyBESWBjqvkecdZ6TNtqqS4twdCDwm5utmRTZzgjIH
-	 0VO886VyJ2MA9Fxss6cO0WWsJFJM2hxVKbS31B1ImZtjjA8Rd+52yKVRZkIGwezNqb
-	 Df9+nE+afPktLI27XmVpleaZP8WReCHlI/9Urr49taFVbc+IMhBsCJaqiuVSCGcqxh
-	 jWl4/RQVLYJ/WDrxU/5FO2QGiWpllVPAOyXMhA3dDqaJhMtFRj4N/fkc+R2w1wS2zQ
-	 9BO8I5UtrwUmQz5/5Ipxw2xrNtqs58dM2l3eexlqf8HD3ui9obu817LBZ6l3q84wqn
-	 2iky7id/A/+4Q==
+	b=avfBq58cI+N+21EfMsqfJOWyzCHEP3ufzKIBRmQHQ6z28RmKPcPXWKg4x459c4xef
+	 ky+z/yE8LBBcGlCHQ7c60IsNbalgFrjjY1z4p0Y7hVLtK3sRUTZMsSEI/FILD5h2w2
+	 1wFsnTrHaBTdKdcMdbBK7rA71ZX2+Y2g1Bmr0VCJ0TFdM/0ypyUX3SYMaSa4FaQmbv
+	 Jn9qcGk6qjNdE+Lc20TxhR69L3c9CEFwNJnI3kZVc1JNPnACayQX5pegQiBBpGQKb8
+	 cu4BDrrabGrMxUC7cX5jdxz+rEASkKcflRd6ujzgyVaoR1+jBepV3T8pFqRYCl+vHb
+	 b5a8BuUolBcTw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 09 Dec 2026 13:28:50 +0100
-Subject: [PATCH net 4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM
- listeners
+Date: Wed, 09 Dec 2026 13:28:52 +0100
+Subject: [PATCH net 6/9] mptcp: send the infinite map in a single segment
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-4-60e7d20d3bb6@kernel.org>
+Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-6-60e7d20d3bb6@kernel.org>
 References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -64,93 +63,91 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Florian Westphal <fw@strlen.de>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3473; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=e53i61orBFU/24XpcUN0vo/bEJSSDEvirCv6TPaVaLc=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPWeG2605+et07UIuidqv31IOXr0TcIBVseLsofSEf
- 5tEFkZ+6ChlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZjIXldGhhO2Ny+t2hZjvPnj
- 4y+TmH5mRQdyzei9pM6dw328WOF1lxMjw7s50RHb1+9/mSHPmJT04Pw3RakjRtNPCp5U4HZMup6
- +gQcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3434; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=0QLcMJtjDT1zyIaVVwnS2KXN2VEqocK5feCfwUQfs4M=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPec6sTU9POsyP85f+9J8jd1zTokY9FbOPvzwAINjz
+ hb+oh+bOkpZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACbC8Jnhn2FntEPBZSe59OsS
+ Jyes4pzuePrNpPuq55Omm5zp3GFssIzhv+cRqfNWX7aJHp4u33ma9d/zBc6pf+7vPzz52WrDKpY
+ TDUwA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-From: Chris Mason <mason@kernel.org>
+After an MP_FAIL with a single subflow, mptcp_sendmsg_frag() puts the
+infinite mapping on the next skb with new data, then falls back to TCP.
+This skb can be bigger than one MSS: it is sized with the size goal
+computed before the fallback, from an MSS reserving the space for the
+DSS option.
+After the fallback, this space is no longer reserved when the MSS is
+computed, but this skb still carries a DSS option, which is copied to
+each of its segments: with the new MSS, they are bigger than the MTU.
 
-With SYN cookies enabled, a port-based MPTCP signal endpoint can stop
-accepting new subflows until it is deleted.
+The new MSS is used for the next transmissions, e.g. when only a part of
+the skb can be sent at first, or for a retransmission, and it can also
+be used for the first one, when more data is pushed in the same batch.
+The IP layer drops such segments, as DF is set, and sends an ICMP
+"Fragmentation Needed" to the local host, which doesn't change the PMTU:
+the transfer stalls.
 
-Nobody calls accept() on the listener that the in-kernel path manager
-opens for such an endpoint, so it must create only MP_JOIN subflows,
-which never enter the accept queue. The listener is marked pm_listener,
-and since commit 3d041393ea8c ("mptcp: prevent MPC handshake on
-port-based signal endpoints") subflow_check_req() refuses a SYN with no
-MP_JOIN option on it. But a SYN cookie does not record the MPTCP option
-of the SYN, so mptcp_subflow_init_cookie_req() picks the kind of child
-from the options of the ACK, without looking at pm_listener:
+This issue was causing the "Infinite map" subtest from mptcp_join.sh to
+be flaky, with the client counting these ICMPs as OutOfWindowIcmps, and
+its subflow stuck with unsent data:
 
-    ACK with a valid cookie and no MP_JOIN option
-      creates a plain TCP child, or an MPTCP one if it has MP_CAPABLE
-        which stays on the accept queue until the endpoint is deleted
-          once the queue is full, the listener drops MP_JOIN SYNs too
+  copyfd_io_poll: poll timed out (events: POLLIN 1, POLLOUT 0)
+  (...)
+    TcpExtOutOfWindowIcmps          134
+  (...)
+  tcp FIN-WAIT-1 (...) timer:(persist,21sec,7) (...) notsent:98333 (...)
+  (...)
+        infi rx server       [FAIL] got 0 infinite map[s] RX expected 1
 
-These children also hold a reference on the netns: since commit
-724ee40d2dda ("mptcp: pm: don't let listeners pin their netns"), they
-are what keeps it alive for ever once its last process is gone, unless
-somebody deletes the endpoint, as noted by Clashiko on that commit.
+The root cause has been confirmed with a Packetdrill script, a variant
+of the new dss_infinite_map_mss_server.pkt test from the MPTCP
+Packetdrill tests, with an MP_FAIL received before any data, and a cwnd
+of 1: without this fix, the rest of the infinite mapping, after the
+first MSS, was never sent:
 
-The fix used here is to refuse an ACK with no MP_JOIN option on such a
-listener in mptcp_subflow_init_cookie_req(), so that the request sock is
-freed and the ACK is dropped.
+  IpFragFails                     2                  0.0
+  (...) timer:(persist,305ms,1) (...) cwnd:2 (...) notsent:1564 (...)
+  infinite_map_stall-v4.pkt:27: error handling packet: Timed out waiting for packet
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-a client sent 1025 ACKs with valid SYN cookies and no MP_JOIN to the
-listener of such an endpoint. Without this patch, its accept queue
-stayed full, and another client could not create its additional subflow,
-even 130 seconds later:
+To fix this issue, limit the skb carrying the infinite mapping to one
+MSS, as computed before the fallback. The segments of this skb can still
+be too big if the MSS decreases before it is acked, e.g. after a PMTU
+drop, but this is unlikely right after an MP_FAIL, and this connection
+would then stall as with a PMTU black hole.
 
-  TCP: request_sock_subflow_v4: Possible SYN flooding on port 10.9.0.2:6666. Sending cookies.
-  [...]
-  C2         4.007  [130 s after C1 has gone] RESULT: subflows established 1, in SYN_SENT 1, the service works
-  --- V, after that try of C2
-      listener 10.9.0.2:6666 Recv-Q 1025 Send-Q 1024
+A side effect: when the last unsent skb is bigger than one MSS, the
+infinite mapping is now put on a new skb. This unsent skb is then sent
+without DSS after the fallback, as it was already the case for the ones
+before it, and the peer falls back before receiving the infinite
+mapping.
 
-With the same reproducer, adapted to delete the namespace of the
-listener after a few of these ACKs, this namespace was not freed:
-
-  srv: listener of the endpoint: Recv-Q 4
-  srv: deleted, then NOT taken down after 60 s
-
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
+Fixes: 1e39e5a32ad7 ("mptcp: infinite mapping sending")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment, the details are in the commit message. Commit
-  message: how the issue was found, its symptoms, and the netns pinned
-  by the queued children. ]
-Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/subflow.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/mptcp/protocol.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 3c2aff563575..7e0534d91f0e 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -315,6 +315,11 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 79fcebefcea5..c93b3858216e 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1426,6 +1426,12 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 	info->mss_now = tcp_send_mss(ssk, &info->size_goal, info->flags);
+ 	copy = info->size_goal;
  
- 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
- 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
++	/* After the fallback, the MSS no longer includes the DSS option of the
++	 * infinite mapping: send it in a single segment.
++	 */
++	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map))
++		copy = info->mss_now;
 +
-+	/* PM listeners only take MP_JOIN, like in subflow_check_req() */
-+	if (unlikely(listener->pm_listener) && !opt_mp_join)
-+		return subflow_reset_req_endp(req, skb);
-+
- 	if (opt_mp_capable && listener->request_mptcp) {
- 		if (mp_opt.sndr_key == 0)
- 			return -EINVAL;
+ 	skb = tcp_write_queue_tail(ssk);
+ 	if (skb && copy > skb->len) {
+ 		/* Limit the write to the size available in the
 
 -- 
 2.55.0
