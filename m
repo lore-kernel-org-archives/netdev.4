@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812814;
-	b=fvRBp8+Ov3WeMj0qSw9R91en2cj8yPiUir5BNBDvoVIfqBBluw3m1E6Ezoft20skSe3o
-	 ZLgkv9m2K1sxIrPMI5V0d3Ruxf2+m6f2Sh2+MJy5SkdrHxkj88qkl+aSf1w7jR+gteiyB
-	 CzOPM2IZZENeiobrkbzcYOiyKoJeHURUlhX4t88awhXx0ZNrkRg/io2CfAgAwx04Gi24/
-	 ShJJ8hc8IqQWf+S7wBTTsI97mRMqdymFK0LmF2DLmQ8pW4V3mTk3o1FcNdATgbF0gC0z7
-	 Zj9ssb17mSWWWhCl7pfN/pwMOHJN1LuvlGbgkUXJ1N9ASGs4I5FWITmzlKd8m5ouy0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812814;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
-	b=phIx6qeVYIKTQElV7bdI8JNyjplNHMUNji3w/GKw71EN7fKlrnnC8dmm3xsB5X5VyUC7
-	 0f2/9aB+YjT/wKRK149eBpBuSNm7TwQ1avfQudbr8O6zBf/lvFD/pNs2Jr+YfbzjnV1SN
-	 pTPfghA54fOpGjGsp8Jkrc/Fm3rXnjrIiU6wGwkY8wfaZ7DIdU3Toyt2bohxCML3qUvcY
-	 /ff2Rj0+EO3+n6ZCFdv/apdejcVCTWZfzRC/r4U4XcrvcsVIhmG9Of3XCN65UKtFmS6mN
-	 DJeaDbr5USMtiTJqyLDErpB93jPfGuvmaOxm0fkfzuE9VYq2h2nef38t2tSp8lvtqPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7YTibk3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796812822;
+	b=bkwpN+5cim7t6h4a89qMoK57sQ9DTYKE2ov7FsUC1+zQKpow0Sne4xV5gTEAtZU6WZij
+	 uGK5SjvXsWZcYIdwZtEoua2KH3zdIh8lavok9pELKAPCMiZyX+w/yMzxx075fyA8LcqKA
+	 38Pv9QQKUD3cj6Mu1rEvtxF/lNkXyxjwE+hLw/7qRmexQayYH9BRENjZFNg5KE4Y4A6a7
+	 vLdRM9hNRzP19Edw4wAUVbi3dF/tg7cXRdvX6xbCBzPkdcWzwIZ+aIWrvx1Vhe6Ub7fd+
+	 0uzMjrWunI/z6mESerBdBMSzkbc0xYVS6nry2fUDMztqa294VJYi1oNOcL8c+nPRf2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812822;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=fAVJfIc9EKN6LY/qoHyCNZVJH6Z7pR4wcgWSCJMU4h8=;
+	b=RzN4ObpwtTAxe2wChVgxwduyBztWFOjezhc56b9xrvu7oETVPT63eRAWlnD5to8gdxRY
+	 xu0OC7N84k7o24l9cAFuiIWo0X86vqRCLs2tVOtMyR/sGfw+2ZEVYLMNHG+CLJ17OvWUQ
+	 It374O75uC9Q4cvVqukYVAxQZFEx1ctqyW+OhZRgjTVYXBdR/zX8zv4PD0bbDrN7wGBET
+	 apeAyStNHn546GhHYeeWs1fEuLCzMsBBQSL6SHeB6ZJgwHNItWi1Wa2qshtgXLvil9oWq
+	 Ev3Cs+wzmOgZ0p/y+/j1l64etELyILJbhQsl3/fIBXlvbOJon2H5I2jPq8Q7Liq3W/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DCzo1zAl;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AD9606A335;
-	Wed,  9 Dec 2026 10:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B0A606A6AB
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B0A606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7YTibk3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796812814;
-	b=S3JDAwBYgZrLt6svTrgB15tahv4ROoZOGIk5SLb/xaN95mv9sgh/YuYbL09quTMGj8E8
-	 mZBBTe5RY0w3Fx7LA+4rU6SyqQLgo9dhHNPVpPiDDH3517pzYxFkJjWyLNim5eSctS6ye
-	 6jsaP2KhxE/Yc61TPRwGnc4o9o8zepsdYSVqfPmp5Kp302sgAtWXVrRCudy6mmbE6ukJm
-	 pT/yGIumyv4PpHAiT8yyOaJx8ylysm4sNLfz6ZNsCEqwBPfqStLRJ80f1o+s2+ZelbQ90
-	 /rQq+Mrb9pSW5C8hKcPgyuF9706Ji/7cXH+qyCDUhploirvuxfFbOCtViW9X21qi+tg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796812814;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
-	b=nxJiODIXGMKiRVYW9vy3Rivuhxx6CRWpY8kd0jyEXAxa4s1+QXX1WjkfNi5blDURWGxR
-	 ArFk/m0QegyLT5HHhHX7cfm9CVyZC6ze4KyBnwXxcagvbmzfq0wvXg2c2vBTWnH77+mT7
-	 FuxvDZ+pxZACjAEygOXSzrvwU8rXCp4pXjEJ6RRbIY4MH7kp98GckR6wbawESxh9Wa1N6
-	 AzDFZtko+rK/as40GBOf1QwEQec+INdlHSPoMjwoLHPNstt8MLZVMrFFC9jh2FGeASYb7
-	 E0okGmctiueTTBIMRJdkNWLiJ0w5zBCr7jWOIkNFzndfX2t+KVyEnqdXC00XzyK7EuA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DCzo1zAl
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id CD1D02064C;
+	Wed,  9 Dec 2026 11:40:19 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id IeNv8M6rebdI; Wed,  9 Dec 2026 11:40:19 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2AADA1F00936;
-	Wed,  9 Dec 2026 10:40:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812814;
-	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E7YTibk39F8oqyw5MwKABhrGLGDvJnPo9umjig9l/KfTdb6lzDWmVVOerL+Nr+Rqs
-	 hbjBtUzZnokhCOQTLuEL+60RCok/BMdBy3Abg8YpFeJfZY6yNrnBfEMkmL85Smhu8f
-	 pvCKKKUIfP5Nog4QAaUB9eLgKRIfYab8aR2NhZmrYIbXS0cTRCMx7AsGVhSLQDnJZ7
-	 H3KwONY2/XulL8QvItslyEotQZaA3QtELDzBpev6rDjq/sSx3nBsCqmKt5vNfyVG0z
-	 Mz6ZWu39FjE39SWBG9E2zHBAvk+j7gJQRedPffeSh2nA+LA8yF6eM90QBOf60wsjrM
-	 1Docgy28E7s4A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADA7D51869;
-	Wed,  9 Dec 2026 10:40:12 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:40:11 +0300
-Subject: [PATCH net-next v12 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
+	by mx1.secunet.com (Postfix) with ESMTPS id 2832820049;
+	Wed,  9 Dec 2026 11:40:19 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 2832820049
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796812819;
+	bh=fAVJfIc9EKN6LY/qoHyCNZVJH6Z7pR4wcgWSCJMU4h8=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=DCzo1zAl4m3ADcLaGc+9sPtxHw6zUa8skeWyQ7zZv/DSmUtLp1A6u8pxoPITOlE53
+	 /mm3Z3dlXqSyKqU8d8DF1vJmFFhhV9hZnndfiSQ/LDLvdeX5ekAXO5bgQCXAPQsYGp
+	 6m3IuNcIg6oYbZ8yWCVOW1+VbViuhj5r1g9soZ3b66uMUtiY8HLKsLb8wZ1kBNfScC
+	 mBbKxMXiDeMVxHHXp9DipDrq9QvvEHlw6b2sRYfHiU6yXKGEjnta9iCy3+4oOKEYjz
+	 sSMFhvjLZEuvaIZSXbAKE4H6Pd32NK3MRgrQZ0kwvm61fRm3AXD6E9/SFzdn0/nDCo
+	 ar1rPz5ESM/Kw==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 11:40:18 +0100
+Received: (nullmailer pid 3199740 invoked by uid 1000);
+	Wed, 09 Dec 2026 10:40:18 -0000
+Date: Wed, 9 Dec 2026 11:40:17 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+	<davem@davemloft.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>, Christian Hopps <chopps@labn.net>, Antony Antony
+	<antony.antony@secunet.com>, Sabrina Dubroca <sd@queasysnail.net>, Shaomin
+ Chen <eeesssooo020@gmail.com>, Roshan Kumar <roshaen09@gmail.com>
+Subject: Re: [PATCH ipsec 1/4] xfrm: iptfs: free held packets on SA delete to
+ fix a netns UAF
+Message-ID: <axkwEUulzQSXwg94@gauss4>
+References: <20261201032200.37030-1-juanagusnicco@gmail.com>
+ <20261201032200.37030-2-juanagusnicco@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,218 +86,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-cs7542-ethernet-v12-1-388c22942101@gmail.com>
-References: <20261209-b4-cs7542-ethernet-v12-0-388c22942101@gmail.com>
-In-Reply-To: <20261209-b4-cs7542-ethernet-v12-0-388c22942101@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796812811; l=5951;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=/xcfgFnegJa2sVj605MP6dZ+AGl0Uu01I2Cojdx1Cag=;
- b=V9kSEUFUTX1zKVgfUJSUKMjWGbvGavUhX3gQZUBBVFjbOVmX5CljIoym2Oy2oVvtZAPk7G/uW
- qtFqw/CHwsjAw3i7lo9B63VEqQ6tGAiHvOnn4s5bIleJoK2lLB7x5I/
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201032200.37030-2-juanagusnicco@gmail.com>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
 
-Describe the CS7542 network engine register windows, interrupts, GMACs
-and reserved queue-manager memory. Require exclusive ownership of the
-seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
-The shared DMA line includes both LSO and SSP. Use rgmii-id for the
-example switch peer which inserts RX and TX clock delays.
-
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+If you believe none of the issues are legitimate, please reply to each
+issue and explain why the AI is wrong.
 ---
- .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
- 1 file changed, 162 insertions(+)
+Author: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-new file mode 100644
-index 000000000000..c5ba9b30e215
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-@@ -0,0 +1,162 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 network engine
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description: |
-+  The CS7542 network engine contains three GMACs, the network interface (NI),
-+  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
-+  CPU XRAM interface and packet DMA. The CPU datapath uses the DMA-LSO TX
-+  queue and QM-managed RX buffers. The complete DMA-LSO/SSP register block
-+  and the combined reset domain must be exclusively owned by this device;
-+  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
-+  using PIO does not consume that DMA block.
-+  The three GMAC station addresses share their first five bytes in NI
-+  registers; only the last byte is independent for each port.
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-ethernet
-+
-+  reg:
-+    items:
-+      - description: NI registers
-+      - description: Complete DMA-LSO and DMA-SSP registers
-+      - description: FE registers and indirect table interfaces
-+      - description: QM registers
-+      - description: TM registers
-+      - description: Scheduler registers
-+      - description: CPU XRAM
-+
-+  reg-names:
-+    items:
-+      - const: ni
-+      - const: dma
-+      - const: fe
-+      - const: qm
-+      - const: tm
-+      - const: sch
-+      - const: xram
-+
-+  interrupts:
-+    items:
-+      - description: GMAC0 CPU receive queue interrupt
-+      - description: GMAC1 CPU receive queue interrupt
-+      - description: GMAC2 CPU receive queue interrupt
-+
-+  interrupt-names:
-+    items:
-+      - const: eth0
-+      - const: eth1
-+      - const: eth2
-+
-+  cortina,global-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Global control syscon for network drive strength and status.
-+
-+  resets:
-+    items:
-+      - description: Network interface reset.
-+      - description: Forwarding engine reset.
-+      - description: Traffic manager reset.
-+      - description: Scheduler reset.
-+      - description: Queue manager reset.
-+      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
-+      - description: Network interface XRAM reset.
-+
-+  reset-names:
-+    items:
-+      - const: ni
-+      - const: fe
-+      - const: tm
-+      - const: sch
-+      - const: qm
-+      - const: dma
-+      - const: xram
-+
-+  memory-region:
-+    maxItems: 1
-+    description: |
-+      Reserved no-map DDR region used by the packet queue manager. Initial
-+      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+patternProperties:
-+  "^ethernet-port@[0-2]$":
-+    type: object
-+    $ref: ethernet-controller.yaml#
-+    unevaluatedProperties: false
-+    properties:
-+      reg:
-+        maxItems: 1
-+      phy-mode:
-+        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
-+    required:
-+      - reg
-+      - phy-mode
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - interrupt-names
-+  - cortina,global-syscon
-+  - resets
-+  - reset-names
-+  - memory-region
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-+
-+    ethernet@f0010000 {
-+        compatible = "cortina,cs7542-ethernet";
-+        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
-+              <0xf0020000 0x4000>, <0xf0030000 0x400>,
-+              <0xf0040000 0x800>, <0xf0060000 0x100>,
-+              <0xf0400000 0x100000>;
-+        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
-+        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "eth0", "eth1", "eth2";
-+        cortina,global-syscon = <&global>;
-+        resets = <&global CS7542_RESET_NI>,
-+                 <&global CS7542_RESET_FE>,
-+                 <&global CS7542_RESET_TM>,
-+                 <&global CS7542_RESET_SCH>,
-+                 <&global CS7542_RESET_QM>,
-+                 <&global CS7542_RESET_DMA>,
-+                 <&global CS7542_RESET_NI_XRAM>;
-+        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-+        memory-region = <&qm_reserved>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        ethernet-port@1 {
-+            reg = <1>;
-+            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
-+            phy-mode = "rgmii-id";
-+            fixed-link {
-+                speed = <1000>;
-+                full-duplex;
-+            };
-+        };
-+    };
+xfrm: iptfs: free held packets on SA delete to fix a netns UAF
 
--- 
-2.53.0
+This commit adds a delete_state mode callback to free packets held in the
+IP-TFS reorder window and reassembly state when an SA is deleted, and
+flushes SAs during network namespace pre_exit.
 
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..0dde380eb16c4 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
 
+[ ... ]
+
+> @@ -1308,6 +1310,13 @@ static void iptfs_input_ordered(struct xfrm_state *x, struct sk_buff *skb)
+>  		skb_abort_seq_read(&skbseq);
+>  		kfree_skb(skb);
+>  	}
+> +
+> +	if (unlikely(READ_ONCE(xtfs->dead))) {
+> +		spin_lock(&xtfs->drop_lock);
+> +		if (xtfs->ra_newskb)
+> +			iptfs_reassem_abort(xtfs);
+> +		spin_unlock(&xtfs->drop_lock);
+> +	}
+>  }
+
+Can checking xtfs->dead after __input_process_payload() leave
+xtfs->drop_timer armed or leak an overwritten xtfs->ra_newskb?
+
+__input_process_payload() assigns xtfs->ra_newskb and starts
+xtfs->drop_timer under xtfs->drop_lock without checking xtfs->dead:
+
+net/xfrm/xfrm_iptfs.c:__input_process_payload() {
+	...
+		if (skb->len < iplen) {
+			/* Start reassembly */
+			spin_lock(&xtfs->drop_lock);
+
+			xtfs->ra_newskb = skb;
+			xtfs->ra_wantseq = seq + 1;
+			if (!hrtimer_is_queued(&xtfs->drop_timer)) {
+				/* softirq blocked lest the timer fire and interrupt us */
+				hrtimer_start(&xtfs->drop_timer,
+					      xtfs->drop_time_ns,
+					      IPTFS_HRTIMER_MODE);
+			}
+
+			spin_unlock(&xtfs->drop_lock);
+	...
+}
+
+When iptfs_drop_timer() runs and processes dequeued packets after
+releasing xtfs->drop_lock, it can race with iptfs_delete_state():
+
+CPU0                              CPU1
+iptfs_drop_timer()
+  spin_lock(&xtfs->drop_lock)
+  ...
+  spin_unlock(&xtfs->drop_lock)
+                                  iptfs_delete_state()
+                                    spin_lock(&xtfs->drop_lock)
+                                    WRITE_ONCE(xtfs->dead, true)
+                                    hrtimer_try_to_cancel(&xtfs->drop_timer)
+                                      --> returns -1 (callback running)
+                                    spin_unlock(&xtfs->drop_lock)
+  iptfs_input_ordered()
+    __input_process_payload()
+      spin_lock(&xtfs->drop_lock)
+      xtfs->ra_newskb = skb
+      hrtimer_start(&xtfs->drop_timer, ...)
+      spin_unlock(&xtfs->drop_lock)
+    if (READ_ONCE(xtfs->dead))
+      iptfs_reassem_abort()
+        ...
+          hrtimer_try_to_cancel(&xtfs->drop_timer)
+            --> returns -1 (callback running)  <-- timer remains queued
+
+Because hrtimer_callback_running(&xtfs->drop_timer) is true for the entire
+duration of iptfs_drop_timer(), hrtimer_try_to_cancel() fails to remove
+the re-armed timer, leaving xtfs->drop_timer active after the SA is
+deleted.
+
+In addition, because iptfs_input_ordered() runs without xtfs->drop_lock
+(and iptfs_input() bypasses the xtfs->dead check when reorder_win_size is
+0), two CPUs executing __input_process_payload() concurrently on partial
+inner packets can both assign xtfs->ra_newskb = skb before reaching the
+xtfs->dead check.  The second store overwrites the first skb pointer, so
+iptfs_reassem_abort() only frees the last skb and leaks the overwritten
+skb along with its secpath reference to the SA.
+
+Checking xtfs->dead under xtfs->drop_lock before assigning xtfs->ra_newskb
+or arming xtfs->drop_timer in __input_process_payload() and
+iptfs_reassem_cont() (and before re-arming xtfs->drop_timer in
+__reorder_drop()) would avoid both issues.
