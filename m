@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846323;
-	b=Fo2omPwMaLAUWMYPAREM5p04z9Ks9cL8iQgJ1+sV/bMwFbI/gWh1pzTK0MWlk3qEkqaX
-	 XoGCxdqcO+brRzFM3WISS5ifOrosCBMxBnQy4yJARdgqG0k4bXn9dmKskcXHA8PT7UzEy
-	 h7SPcJF2MaPdiZ50neVXCVjI2LYshhEiFeCtc5zDXich+j4Yu3rzi+6OHHRTmV1aHCbLr
-	 QYT2sZuX59xcoLyKPUtIgHxezH/+HNCvWHX1yQoW1KfMQL4sON9SGUcF/tGtuX9Mr1oWJ
-	 WO2FjHvC8B3CWf+vbzanbcrBj9dYNexIF42Q/FQ202TbAUYRKTTWlbqJU8GnifTnpmg==
+	t=1796846649;
+	b=knVIMkrmGLN/rlIpTfjaiKFALKGMGGKBus7gaSUmOI5Hm0owEvR4iVL9KWmbtP1DWzhS
+	 S2TTsYuAxL92soMQhoTLt/JvzoOznHo4o0xL0fdA329/BhcckK5+6B/lR7GGtizlTfJdg
+	 0jbz1vESjaVtURkORd2ffLhBdL1qG7XeFuT0r6k0TPigdRO0LzJ67wDPAmGWQZAcAedMg
+	 O6dq/t4jtRY5PgfAizi7N5+kz4YO0onBi0Q+3G7OgD+kA1YNiRlouiCwzkfTLcwYuPWu3
+	 a+T6chyqMgCa1EQHoakSnVPcPrfFJgumDKK9550JwEKRCR/cHIJHM4R9w8e9/vESW1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846323;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
-	b=FD6MiY9RDRA6JzeinZCeyAOEkDJorbMPoL8Z6H1/T0IT/e1nKis0zm6fM1/3BCmiNPov
-	 UeE0EZ2Rvd50tVkjLowoRj7A7howGkDnbjNbQ9tnyf62DBKy3oqMqfMYSPhfDc83mX7Vm
-	 ntkgIb9WrFbj+9Qe55KwB7mUqhjdqfx4BIn92IS6VSugPL6ihsofgvQIi/Gw+g/y1pZJi
-	 Ij3EZvLdvMoVGWG7FFxXgUbwyJJ5VghX4wbwRU6LqYxInlgKfWxzfVaWwr4n5XC+Pk434
-	 UsTMbLMLseVkOPEATpObkMJmu6leiPa9XSLcEXsVxNAwWm2Ku7se5J4SgJNKtnlakzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846649;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8b/Klhcen8gydllCOy3srcMztMhTRel9UbiLLKakjt0=;
+	b=Ru7LQ1dlpOQ6g0mY60HSzX634of8HSokAn+AajFto3LM069UklchB/H51AU4EpfHMrlJ
+	 /wo3TP3v8qXtgdZCnd44yg9bwKXMKglud7RkozKlzb1bTANE7Zd6wyE+J2MDfsPnnptf5
+	 hSnV+6xedL+6ip4MCT2KDmhZ2Z2w7FcqhYOPYke/ME3Pq11wnVJu0jg1D1PNvwOigB+uz
+	 4vWF4tIeRfWzIzGU+QdnEY3BUccCTtBNDiNImB47Vi4pCccLek7X35xIGtFVYTQ3bsfvW
+	 8Xf/3XskgoInmB+LpBrlbvTDCnTtpl29dHMT5Lnjx/TItEkvE0neCHVHT5Ni9fTjmRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fsSAs6bD;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B15A606A31D;
-	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFB1606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:04:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BFB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236561F00936;
-	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846322;
-	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Q9mZVq3d4Hs53LwAR2Bc/tJTYO2PmB4cFV9J1T/1Snjpbd6LsQrnCuOzu7YHISpI0
-	 1+CX06OSZbOhogfgEOJ3F+WaMMqa+2c45g0MQ7oR7tmdrFb4nJVUDKBZdV7fFrrc6F
-	 3Ti9Ll//dAtViybn9DeDowXbF8ZeLYNL3IhOG9vLRIXLn9+m6BQmmPMn+izGGMSkjU
-	 /gdveABGrqyt92kUaCicsQuu1bxWyH4ab8HJkzoCSs2/7CdFhsKNsu0CbIHnz2ttt3
-	 vVlv1xnSYDFb9OPtS9pXjFczlC8U0nCUddW8UAHC3vfkHylK4BoRgaogMjAK9ve5l4
-	 RJ8W01a76l4sg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Kris Pan <kris.pan@intel.com>
-Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
- Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
- Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
- Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
- <mkoutny@suse.com>,
- x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- netdev@vger.kernel.org, Radu Rendec <radu@rendec.net>, Joerg Roedel
- <joro@8bytes.org>, Steve Wahl <steve.wahl@hpe.com>, Vasant Hegde
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Haiyang Zhang
- <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
- <decui@microsoft.com>, David Woodhouse <dwmw2@infradead.org>, Lu Baolu
- <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
- linux-hyperv@vger.kernel.org
-Subject: Re: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
-In-Reply-To: <20261208064413.1613273-5-kris.pan@intel.com>
-References: <20261208064413.1613273-1-kris.pan@intel.com>
- <20261208064413.1613273-5-kris.pan@intel.com>
-Date: Wed, 09 Dec 2026 20:58:39 +0100
-Message-ID: <87mrqei5u8.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fsSAs6bD
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so764785a91.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:04:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796846648; x=1797451448; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8b/Klhcen8gydllCOy3srcMztMhTRel9UbiLLKakjt0=;
+        b=fsSAs6bDz6g+OLk8ctj9u0oMmw7OIp0Q0tjnl1VWpN2+kCiAXDPfDYbxUdLBlz5djf
+         cvFwBdKeUHaC4pP8zu9VdDY0fGRsrZXsVxeGeyvuBk0GnLpu9dbTkPfJN3AW+nzOlfPO
+         AgAkJQ3vDOL0s49Yv5Qb2hEaA/RxsZzw0M3xRBm1JxT+JG3v9dZdYgC7TPyuo+mhbwgr
+         sqahm9CLO+UEsa1F+WmBBdo1xubxJCfcwXKwlS7owIKdJFGAGB0fENEAU/PmEJf5C2g2
+         9NfeqwGjvy51pWo6aYBPiRYbcecf6MB6LZ3lYKHTaPkUqJVgEK3kr6nFCNXVlv7+clw7
+         6bqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796846648; x=1797451448;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8b/Klhcen8gydllCOy3srcMztMhTRel9UbiLLKakjt0=;
+        b=H1h6HSgYCInS8p53PxFw/BdCTNeX7u3iFtdy5swsc+yprDAQJun4Hf0qDCqvFFWdnH
+         +vzg1MhRYj8mUqlWpdEYWiKxwIRmZKF4zmnkO3eTY8qEy4zseyfYvOlw/tygYOIxWrld
+         1KZzhBGcpkz6Mzjqjdlm84oniQUvjASI2zRhpyHLgN/ffHGZiVv4pNKUb4lgC5S0E6Kd
+         NR9iauvMJeft/LArTdqN6AXsDrRgkE2QnH54BL3NTtHSOvKnvbhgCW1NgrB+GE9dT0Fe
+         QOYytQj/l8YWZ7Cic3SXhAIHyOenB/m37RIH3HgJ4nJ1+int15lQnWlHQNVIBGCNSgjx
+         5Ixg==
+X-Gm-Message-State: AB4q+uFxAGlesc4sS8uykhch/Ab6PrwpEt9NqFBb9m7xzwnmwwyd7ilA
+	YhulObVgYnDmi20Em3A4mkelOZQHEqKXBO61cywVPgtItdhycoaEWiVaZwGII8FQcPc=
+X-Gm-Gg: AZFdTZejTJqafCQCDTvyJKTQuovgNw3EQZOV7jyEgDN6D9olq3U6g1hqWtEuAYFcZNP
+	PwPeBua8z3NBY9gQYPV5WD7xQAX/z4fDdnR4Rmvv9TTZcw0Q4VEtWKOvkT3DDfX4pxaEALa4QDq
+	kKRhdgsGBBJaty7uSnmbwehZO4HXrHrbmOO7ctjiphhZ8baJ1ekHAngjMXe0Uf+B1inUeUEC7fi
+	KzK2QY7L/X8EQddCqPUQvwCT7LCDC419KcDvlc0WIJNz011MuLTkaSP8T3WAsZTHq9pezbVoZo6
+	feHKxNcbpAxVVIkQX0uxprPLZS2TePnNb8bDFfGXEtRl3ZZ26hZ1pV3fXcTC2ZLp2TlwyGgrfGR
+	C0sMmeTf/VyzusKfYBTKRPP9ScbJnoLUTxDT9tbOCrppqkLfNHU7gB5Bzj/E62N10O82v38UdE5
+	myNpb7vOxR4yT3MXlUy+qPQZVBdrPY2EemT5Dhdb++FUUcyELr0ZnjQHFEi7LBU0mAYjf50NYYc
+	SkuLNuyFx602sm1Z8G2nVgEbEe/VPZj7pUaSFoD0yMuBmzSZ49VZ01ugmj/
+X-Received: by 2002:a17:90b:5803:b0:3ad:d4aa:8559 with SMTP id 98e67ed59e1d1-3b86f36fda7mr3617795a91.17.1796846647962;
+        Wed, 09 Dec 2026 12:04:07 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d398a1bsm622880a91.8.2026.12.09.12.04.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:04:07 -0800 (PST)
+Date: Wed, 9 Dec 2026 12:04:05 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Dave Seddon <dave.seddon.ca@gmail.com>
+Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>, Ido Schimmel
+ <idosch@nvidia.com>, Nikolay Aleksandrov <razor@blackwall.org>,
+ bridge@lists.linux.dev
+Subject: Re: [PATCH iproute2-next v2] bridge: fdb: do not truncate the
+ brport ifindex on flush
+Message-ID: <20261209120405.40dde986@phoenix.local>
+In-Reply-To: <20261209182919.3045778-1-dave.seddon.ca@gmail.com>
+References: <20261209182919.3045778-1-dave.seddon.ca@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,206 +97,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
-> +/*
-> + * The isolation policy is evaluated from the descriptor's own irq_data,
-> + * the outermost level on the device side: the filterability walk then
-> + * follows parent_data to the delivery chip.  x86_vector_activate() runs
-> + * with the vector level's irq_data (the root; its parent_data is NULL), so
-> + * a walk from there would only see the vector chip and bypass the
-> + * FILTERABLE/PASSTHROUGH contract of the intermediate domains.
-> + */
-> +static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
-> +{
-> +	struct irq_desc *desc = irq_data_to_desc(irqd);
-> +
-> +	return desc ? &desc->irq_data : irqd;
-> +}
+On Wed,  9 Dec 2026 10:29:19 -0800
+Dave Seddon <dave.seddon.ca@gmail.com> wrote:
 
-<SNIP> Several pages of incomprehensible copy & pasta </SNIP>
+> Keep the ifindex unsigned, as ll_name_to_index() returns it, and send
+> it whenever brport is given. Reject a value above INT_MAX, which only
+> an "ifN" name can produce.
 
-This is yet another variant of the same now duct taped into the vector
-management code. Again, this isolation decision is not as convoluted as
-you are trying to make it and the vector management can simply be
-reworked to use the _ONE_ function in the core code which handles this.
-
-But let's go back to the first sentence in your change log:
-
-> x86_vector_activate() allocates an initial APIC vector before
-> irq_setup_affinity() runs, so the initial target can be a runtime
-> isolated CPU even though later affinity updates are filtered.
-
-That's not a complete problem description. That comes way later after
-you elaborated on WHAT your code is doing:
-
-> A re-activation which has to move the vector because its previous
-> target is now isolated schedules the cleanup of the old vector itself.
-
-Re-activation only happens when the vector was reserved and that needs
-zero vector cleanup.
-
-> Activation runs while the interrupt is shut down, so no interrupt can
-
-I assume you mean setup_affinity() which runs before startup.
-
-> arrive on the old vector to complete the move from its ack path, and
-> the interrupt-remapping chips do not run their set_affinity wrapper
-
-What is a set_affinity wrapper?
-
-Can you please use proper and established technical terms and not some
-made up wording which just provides a source of confusion.
-
-> either; the old vector would otherwise leak and leave every later
-> set_affinity at -EBUSY.
-
-The interrupt startup code does:
-
-	activate()
-        if (pre_startup)
-        	setup_affinity()
-        startup()
-
-So the obvious solution for that is provide a new activate callback
-variant which takes a cpumask argument and then the whole pre_startup
-set_affinity dance can be skipped. That needs some thoughts design wise,
-but that's absolutely not rocket science.
-
-There is one case remaining which is not covered by that. The case of
-non-maskable PCI/MSI interrupts. Those get vector(s) assigned when the
-interrupt is allocated (they can't use reservation mode). That's way
-_before_ request_irq() happens. That's only relevant without interrupt
-remapping and for a start this can be ignored because that hardware
-design fail is not worth it to overcomplicate the whole mechanism.
-
-There are solutions to that problem, but that's a topic once the basic
-design for sane interrupt controllers is agreed on and the basic
-infrastructure is in place and working.
-
-Now let's look at the case which needs this flag insanity:
-
-> The Hyper-V synthetic IOAPIC chip is not a pure forwarder:
-> hyperv_ir_set_affinity() only accepts CPUs in ioapic_max_cpumask,
-> i.e. 8-bit APIC IDs, and the isolation fallback can relocate an
-> automatic request outside that range, so it is deliberately left
-> unmarked and its chain stays unfiltered.
-
-So there is _ONE_ chip in the x86 universe for which this does not work
-and therefore you want to introduce two nonsensical flags and loops to
-retrieve them all over the place?
-
-But your argument about the isolation fallback is non-sensical.
-
-If the last fallback provides a CPU mask outside that range, then the
-callback returns -EINVAL. So why can't this isolation muck deal with it?
-You simply can ignore it when the last fallback returns -EINVAL and
-leave the interrupt where it is. That's not any different from the last
-fallback failing with -ENOSPC on some other domain.
-
-This whole thing is best effort, so there is no guarantee for full
-isolation under all circumstances and the sysadmin/orchestrator better
-knows about the constraints of the system this is running on and plans
-for such restrictions, whether it's the limited CPU range or vector
-exhaustion. That's not a kernel problem. The kernel manages resources
-and rejects or ignores attempts from user space to do invalid placement
-or resource exhaustion. When user space makes an inconsistent request,
-which can be partially granted under the given constraints of a system
-then user space can keep the pieces.
-
-That said this whole series wants to be put aside and this all needs to
-be redone from scratch.
-
-  1) Fix the existing problems first
-  
-     Such patch[es] can go into the tree immediately
-
-  2) Solve the affinity state problem with a state member in the irq
-     descriptor as I outlined before.
-
-     This does not introduce any new things, it just consolidates this
-     mechanism in a sensible way.
-
-  3) Rework the core code so that it takes a 'mode' argument in the
-     innermost function, i.e. irq_do_set_affinity(), and apply the state
-     change on success depending on state and mode.
-
-  4) Provide a config switch that depends on hierarchical interrupt
-     domains and can be selected by architectures once they vetted their
-     interrupt chips.
-
-  5) Add a static key which can enable/disable the whole mechanism
-
-  6) Come up with a sensible algorithm for applying the isolation mask
-     which does not end up in massive runtime loops with interrupts
-     disabled in the worst case within an interrupt handler.
-
-  7) Integrate it into irq_do_set_affinity() and only there
-
-  8) Come up with a sensible solution for activate_with_affinity() which
-     is opt-in for domains which need it like the x86 vector domain and
-     the child domains depending on it.
-
-  9) Enable it on x86
-
-Add the details I forgot and the issues which come up when you do a
-proper design, refactoring and integration at the appropriate place.
-
-Some thoughts about #6:
-
-The whole loop and multiple fallback aproach can be avoided completely
-on sane architectures which do not have a vector space constraint like
-x86 and loongson, which decided to re-implement the same design decades
-after everyone knew that it's doomed.
-
-Any sane architecture has a large enough freely routable vector space
-and therefore no limitations on the target CPU.
-
-This whole maze of isolation mask fiddling functions, which cannot even
-handle this hyper-v IO/APIC restriction sanely, is only therefore
-only relevant for two architectures.
-
-So the obvious question is whether these two architectures can expose
-information which helps to implify this?
-
-Both use the generic matric allocator to manage their vector space. The
-matrix allocator has obviously valuable information, which is not
-exposed to the interrupt domains today. That information is held mostly
-in per CPU data.
-
-The most important information is which CPUs have vector space
-available. It's easy enough to keep track of that in a cpumask in the
-matrix allocator and expose that through the vector domain in some
-way. The exposure is the problematic part due to locking but that's
-solvable.
-
-With that the selection mechanism for non-managed interrupts becomes:
-
-     av_mask = vector_available_mask & hk_mask
-
-     if not empty(av_mask)
-
-        result = requested_mask & av_mask
-        if not empty(result)
-           return result
-
-        // Let the vector domain sort it out
-        return av_mask   
-
-    else
-    
-        return requested_mask
-
-No loops, no node handling, no widening or whatever. It's a simple and
-straight forward cpumask check.
-
-No?
-
-Thanks,
-
-        tglx
-
-     
-
-     
+Maybe better to fix ll_idx_n2a to validate the result.
