@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793607;
-	b=sBmxMgiBboDE9QZJZrXLPOzqhCzT4O1/zY2E6k1UOlUGl+dmwBWdNLpSKvLjOYJ+0FaJ
-	 Xk4RrHX2zvfmiK7DlvLCGiYGWLRx2jmBPjAW+bOas1gNN9I2M6hSOO5APUm+E3kjdE4e0
-	 3NQjHuSEa93OhB8skIRcuG86yQmKYcWu2CmQV+nxJ0tW817ZbTdlVJ4blI0hD1bpw+nqO
-	 WeJMiNL37FzjWflk1r0z9JzOezqDREAmet/pkWzsGnRsHHXtCu2w5OyID2u2q94SYC8oE
-	 bcHn8h13Gbr+yRrjbHdIWxbh9RKUfrali3fGWYzvk2egurHYGgNgiEKAiJMDajSemVg==
+	t=1796793613;
+	b=zEpcW3TgRCtFd2EqWo8p1oJm1JbUZS62YKqBlv5UnByPjDOKUKyj4MpW0kkEnIQ4dEwx
+	 wWIl6hBadhuzuPjsJIvDzFuJrEHrS/hJO9L5/XDd/VOxOnXOUjsqrCsAJscRLfiACaODU
+	 6m3RVWVHym6bxVMQmNZHUv1l4a3iFbLZndRqr3s5fFMh8EmG7Gn/i0QkTrk/ufcKoS57J
+	 UVFv8JHxMsaCy+xVkmBACj/vxBBT3stDBMhA/QZQIeehWU8MwC5tq7eX1ehSN9Lfx5VIV
+	 08z1oQ3Pr0ZD6ukk1GQQMO3AZciPqLayLUrVxvAzFTbY683U7J3FLzr7wse9z85c6og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793613;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ct3OxmSp62HkyBcVUosHp4SzngWFCqQAotqgY6vp7Es=;
-	b=EHbbi4i6MPRWlrVir4D8Kt5o05qwOlLNvqkKJQD3ThRiIye6n7ScX4M0aJiP8KPGiGYt
-	 wfTU5WVWLmjfxbngPsopUuBpopnk19w7QXYBpfl7Lz/+9aDPWoWPZz6vQ4QtUhMPHHijP
-	 fH1BsKpAXJviwqIMYoKvCfbF+fyEeDxDB/f2ZHjY4ycOeOQ2kLD2CvLgp7p6dr/JPo7ho
-	 WJaPC/jcLHQeQfL9SpFLFqSAZ7JeUuQNbVQ/22rOyxc758uQdawwfJQOCOIv4CSca/OsQ
-	 n3uNaLV2fMMwMU8H2I4F7gTzlk9wNpNQgFE6PymALy0FjMLaVOZLGd3xk+Wh9De4e9g==
+	bh=NLIGIsutVrcAZ3V8+GgIZVpdMna/4ExTjI6ZPpFoGYo=;
+	b=fu6uZutDy4ubCOJyQD4jGlDHx/HEQY27pFags/BjX/DYh4BZprDEA1eQ+8GXOHGD2l0N
+	 twX11FXZce3VzGCiLGiWT1TFCTU6M2RKf60ayiRA95aWCr4UDdRxz+12whF+ugssRz1Z1
+	 dZhXeaX1ozaqBFULmOzIdKsdLY6gy3BkwNLk6ZXkcU21HHoTbjqMwXaCk5Rhz654TusZV
+	 ml7XSQiFIThAJm298mPEmvxVBHUxWsxxQqTt+xUFxivFwp+9+h3L51Mr1cajHgktd45O8
+	 y/AXxk6D3qoY79u+BHxO6eguu8yr23Qr51YR3HMPw6qFlOzMv3LTKSrPnsJQEU1sYzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnxM0czf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Te+Ps5R9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB453606A31D;
-	Wed,  9 Dec 2026 05:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F637606A696
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnxM0czf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10011F0092B;
-	Wed,  9 Dec 2026 05:20:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Te+Ps5R9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C181F0092B;
+	Wed,  9 Dec 2026 05:20:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793607;
-	bh=ct3OxmSp62HkyBcVUosHp4SzngWFCqQAotqgY6vp7Es=;
+	s=k20260515; t=1796793613;
+	bh=NLIGIsutVrcAZ3V8+GgIZVpdMna/4ExTjI6ZPpFoGYo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=FnxM0czfcGCe7G2ZqVB2bLU+VeR7/uJp9NiEwYiVck0H+XnLPf7by4cz7av0Ksjwc
-	 T7rSNe1xeKCBSpHI8gVlqQLLBcLbQz91uEzB1b7U7P+2l10Yy1ujbI75/P55E3UbQE
-	 n8Z8/R3e/N+x+rYgFHu0y7kDXiVL9KI/icvXTnRd4/aTPPwNzpidkedVXMjnZ92yq2
-	 DEeMDblODQX72xeS069TOfUmrLUPWg6n+vQxuTiP4m9VTQoewg2sRQ6ITGslerYXqF
-	 UIIxcRkMLNJE4uhsbJd3kHOwnlrjVzrOKE7S8TyYJibOP4vppcogA22vN733vfz7vF
-	 VuEF11rQJuAvw==
+	b=Te+Ps5R9pnKBVmmKzqXbOxoipXsNeX/szMnUDaPooS0DuqDUXx2Qu1ciG9zoKZs32
+	 rWzmscu8LONLVF1xxnsXq+G0+Q94Svz3rIhfCZlTW/04L1BTfB8Tm/Uf5VvV2Oq3Fn
+	 nLDQgI16J7wtG26bQpQUx2kxMiPBsDHuwQvxkFCOUksgh9cMKz6Tevyu2O7ZYDSX6n
+	 gvUOYWTsQtS2VEuIqkANxiJN0iQU/ZdsGZsK5QMoIM5LZZS95nUsZXDqdiVbUFaXzc
+	 uVjzelbbwMR7u9ZLKk1+06r6klORts3KJU48XQeOEua8n/2+kzpF+/hPl21lDCyQDC
+	 gqyQGy0PGN9gA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B763808236;
-	Wed,  9 Dec 2026 05:20:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BFD3808236;
+	Wed,  9 Dec 2026 05:20:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: pse-pd: tps23881: Fix FOLDBACK register access
- width
+Subject: Re: [PATCH,net,v2] ice: Fix uninitialized ndlist in ice_lag_rebuild()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679360640.1636849.15881195981033293394.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:06 +0000
-References: <20261203144455.473477-1-kory.maincent@bootlin.com>
-In-Reply-To: <20261203144455.473477-1-kory.maincent@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: pabeni@redhat.com, o.rempel@pengutronix.de, kuba@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, sashiko-bot@kernel.org,
- thomas.petazzoni@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org
+ <179679361189.1636849.12569201351520792103.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:11 +0000
+References: <20261203081338.2175-1-lirongqing@baidu.com>
+In-Reply-To: <20261203081338.2175-1-lirongqing@baidu.com>
+To: lirongqing <lirongqing@baidu.com>
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, david.m.ertman@intel.com,
+ daniel.machon@microchip.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 15:44:51 +0100 you wrote:
-> From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+On Thu, 3 Dec 2026 16:13:38 +0800 you wrote:
+> From: Li RongQing <lirongqing@baidu.com>
 > 
-> The register map is configured for 16-bit accesses, but the FOLDBACK
-> register was read and written with 8-bit accesses. All other registers
-> use 16-bit accesses, except for the accesses done during firmware
-> loading and boot configuration.
+> ice_lag_rebuild() only populates ndlist on the non-primary path, yet it
+> unconditionally passes ndlist to ice_lag_destroy_netdev_list() on exit.
+> When rebuilding on a primary interface, ndlist.node is never initialized
+> and the cleanup path walks uninitialized stack memory, passing bogus
+> pointers to kfree().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: pse-pd: tps23881: Fix FOLDBACK register access width
-    https://git.kernel.org/netdev/net/c/6112b393442d
+  - [net,v2] ice: Fix uninitialized ndlist in ice_lag_rebuild()
+    https://git.kernel.org/netdev/net/c/4cb319e4c63c
 
 You are awesome, thank you!
 -- 
