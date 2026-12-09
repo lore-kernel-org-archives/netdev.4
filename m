@@ -1,94 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804994;
-	b=1Up/RY95CTVhoiGE7dOFsET//u6GCmJO0l3gUHWr4ke+hkNcU+COV14+F8dDu5ZYkax/
-	 r56c8Gq4Y4lKVzkH9gmnZtxT4pMbPCpB0fpNOYT9ErwOgi7Vihn+gtSAjDSSSiHLjnMU5
-	 xtnIIbMk1jGOsJqlYDGh9CsMcNvOTnUjxRG5xpiHw/hmbiehaMLmZqcJI+9TS+HRmZXyT
-	 fuOt6uPrtITRwURxjjuywCvb4IzVcWP+EcLLI+E89d79cOdRrs+QyxY6sJVubMJMzeoAc
-	 iMlzdVaZ2X/64aXHWjdd7aso+83UdCYO3EYbhNu2MpfYBv7Z2LfoHG1I5+8fkt0qTBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804994;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=avCnzw0ABOoeYqjcZZ7lidFN319yagR6GWz/QA9hO2w=;
-	b=TEsnR4GM6a3Ihp71LL+MoQOu9jNc4FnpiNAMXZHMFjHdxdAEcX/ePfe3545zh7bwofWN
-	 133DsqJBa2DnSk3BCeEV2dZuQ7zcyf6DTwHXv8a7LZ5iNr6TGvzow4kLIhlM3LHSg/c4k
-	 INHLh/sqGxhB2IVxjHZnikpglyKxWQVDPSynyfTsraTVKNfxsj/flUU++9QHySUzqkh9y
-	 gQEZCju6gGRNhHb92vZdRV63p3FR7y6zAM+kiKlQlQ1dANP2LCwPH6zbA1blQChDQIMJo
-	 IOxjrOAkL80Qbcpht+b60zqYO2rLWoEqq0Ni4Mzg6orYR0Ne3YMFyKlZK85105Qh2GQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K+jfwQVa;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796805210;
+	b=0JCjzcrvzdKk3Xr42p2Qsof30AyFNql5eGDNTVJd3ePoxN78/XTB/ihR9ge+F7XpUGDg
+	 duE1gbb295XT9p4H7lFMG4JEMfJP4cskIXHkCSasjISy1EWrp/TzZA7tlLER7IvaowHvf
+	 EGQ4zwaTYXTn0p0ZYq8A75NoilVo+CuQHGsjs3v8pkY6omSuin3aZnTzNoKU27ekWbpP2
+	 v/GkImfFFv+TQawvJjRoDqDBGmYoDiUqYKpZ2w4T4a/z5fum8lev/o5RY1rGfWm/Ik+y4
+	 2r5xbjFtocIYJwnlF7grbSckTQb3P7Njtw6VVKz+tZ33AEUw28lQX3YUppehKmDjaYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805210;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=F7lsmfhlJSNFZXdwAeGYQls05BvLl5ohgbAbPO6M5eY=;
+	b=VGAA+bL8P/Pu4ZiDLW8blM44lQeRetEj0oIUYIGOq9w8qCn38KkaaSEh/EptoYN3hiSS
+	 s3FXqRJSaAGDtZvI0K8W+yREVUN9UxvQVAbafqslB+zem6jtfYMTqv+yl4wPKfJGO0lKX
+	 zi0U1THpb4DCI6bSdpWhHW29RxAlV81hx9tYJOjcVRVGxs49DmMgwA3MeFcSEdjxSOn4Z
+	 WlhP8MpdbHz0LkyFi7Twp2CJagz9ezMWCuVUua+mkb8QgoNE7v839XQjy7Momjx62EPU5
+	 zpw+py8UMvsp7L9dQY8FLimq5rD7QfIrmiBWJX21CcL/pvjETaornyIdv3odAx9CfSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D52606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15D52606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K+jfwQVa
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 0EB4314000F1;
-	Wed,  9 Dec 2026 03:29:53 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 03:29:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796804993; x=1796891393; bh=avCnzw0ABOoeYqjcZZ7lidFN319yagR6GWz
-	/QA9hO2w=; b=K+jfwQVa1C+4jpW2fcNvH4SFulEPw/b2/DQ+O0sELLZ4Rtn93f3
-	5buhlQZbKGAlr1Yu4WbZ6GBrQB9WgHMQrgKnXDv/6MNQlLSo/7NoXOGajkZR/7KJ
-	tKKwaDBPdkv3UXk/gUrn7vAPvqFlZlpBNG2vOaBnUBWvEimF70x0BwbzlrXCOw7e
-	t0Jc5f297MzRIbhuPmshFWfVvSp9y0KAnJjR/tUBDTNNWv8Ssjrd3ztnAaHmU6f0
-	Ylk96rAmooT7lP0tpCyioAbx04TbtGbx6sUANPh3+oXNbqu3z3FjPTpPKZp7Slpf
-	p/n5sDleTOqnY+WM/KJ7PmeBZgFdKZ4v05Q==
-X-ME-Sender: <xms:fxEZa-dwB19rqp25AvulxcJInV6yTXw_v_8NSw1GXk8z5R624SNniw>
-    <xme:fxEZa9bjDr07VS3tgqdg9-I7IxoFZpdFM-UPm8v7Vhdz1mGNu5Zxv9MWfgFThGoXD
-    HTXULkvk6BQ4SMk-jf242REazzxA97FQv9RL75U-EiAs86UeJkl7uEr>
-X-ME-Received: <xmr:fxEZay7Ou5zO3u1bW-T1JQZZqpAX7pk_HO9O5B73L-gFjHTnQKDktiPkKEErY9RdATyQUabBXMBLoO0ruNNg8FoxvDG7AoNXq7M>
-X-ME-Proxy-Cause: dmFkZTGM+H78ElSyP6WKO0fugv/AbxmuVtfSfT/K2jR/bm6JrmHU/DgHFKDvOKKPDf1Nj6
-    OV7qg2wi+OkwHqngOZ2RDXWCJYaMOa39IvKNgyAISN4Qwh6yOSHjIBeRwbsA9AN08LMDSN
-    pWZp5CRUkH0SFXZYK489KE0J+BPGqo6aqA9L056VUwpLPgsxktw14caR4NBmYudZd3HTT3
-    YDwXGtJwzne61L766IXCeYO/GxgCleWvCRbhZ3cFk3hIYpkvY0MdM3092AQ4Qpw94UUuFY
-    +35DYDBTXmgHxkU6HDCtxKCol/vKBwutUyMPKpSlyFzng7vohpZB04wOPuqpxQhxu6mFLr
-    JZ0KawUfa+z3yGuswixBhtCrfKJnzYdwmfYu+AkLm+Jp0LDH9lacdJYXN7RAujqatuJeN1
-    qNuyguu5I4udkhPxb7pUEIKtRTUV9GOUipqiZFKSEKm9rd1UKu/Z3BXXm5bT74c4WPQT1U
-    3q4MD8s9Ly8L93NVkt7rgDjhjtrCYXVCTqFGSP8luTvXz6zo0WGXw40n/5v96YPdTPkLKy
-    9oIcVNB+jMK5e0DQyjGq3ZEPaVLqrCeU9Bouqm/0cjH6pIJ7aBFg5p3eZYzmQqZ2yJkfcY
-    zgITNwIGLYWADL/ztV38vVlHvvqncpJUW+liXP/AhlcP4ADx7YNzTE3B0Dtg
-X-ME-Proxy: <xmx:fxEZa7dcuguFMW7RgcGcN-KPssvF4NjQtdbML1Mlg-PDtAvrIKA2Ng>
-    <xmx:fxEZa1x31XqF5DOAcfbgEYzL5_kgJ0bRVvb6Q5X9XpEV_ir7K8JWmg>
-    <xmx:fxEZaxr60Ceocdqs35J_nw9iJYViwtC5Ebs0w8omq3ai8MPGabTTtg>
-    <xmx:fxEZazxqYRPP-MEmQyzvEwmOrJBSoYxuHJagU6He1-vfZ7VUXSUnVg>
-    <xmx:gREZa1CEN1GBI98O-Hw3rp_iJ3B9qx2CFf5SrXb7D9FmxyKbP5RsrZPV>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 03:29:48 -0500 (EST)
-Date: Wed, 9 Dec 2026 19:29:43 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-    Dominik Brodowski <linux@dominikbrodowski.net>, 
-    Arnd Bergmann <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-    linux-m68k@lists.linux-m68k.org, netdev@vger.kernel.org, 
-    Greg Ungerer <gerg@linux-m68k.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S. Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-    Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
- for supported HW since 6.13
-In-Reply-To: <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
-Message-ID: <d86bf426-f0cb-026e-c028-da32a1170e77@linux-m68k.org>
-References: <20261207212759.14162-1-enelsonmoore@gmail.com> <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org> <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4B6606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B4B6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-990a39ba4fbso165217241.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:33:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796805209; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BvVoqBoQIuudpS5al8tMKHrH+AI11/T3a+yB3J3HOL19yCiMRz3ZwJhsqgrTTAkvAj
+         RvTntRQ2ZUNz4zipEn5VSaHmbZje02xZqF5SZW96pPaTEhsgt+eNdXpbKy3LkjinZGwo
+         MaSxNY99Z0hFOsNU39GjwiQozoKD46gbIgFLgotF5O6HPGxweLi/rnNlONwhCmumKHzj
+         vdZjVrFXzYO/M1OUh29588iYI6bWB5CF0fhvTfb1HT3+98daSjifUS+gVdR20z63XczU
+         AUXkQn20UJdUhTu57oSw7tiNYB1x+lNEldZ0qUnybmzqBqFHGzrOXyR7YGSEzhuXvAmv
+         c1qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from;
+        bh=F7lsmfhlJSNFZXdwAeGYQls05BvLl5ohgbAbPO6M5eY=;
+        fh=Mbb1gb4hXSs3G3KKtNIrPn0bpobG8junzCr00CH3E98=;
+        b=poaXjvsch5yGGVdUQ5FM2pVO2gPKafQpfGG1LAuupY7zSBkjHX117F/V5VwCBkXrUK
+         T8PBHSXWhYznBCP8p6//e+8HrC7b/RD+RxxCZLMYs4PZQzNypTk78tf24rJwXtAR0nfA
+         9Fy/p9gGVdsws5/oGgZtd2/PYit43kbZr/doCJNc7lSvFrE9hHvbw7AKTpJkLbfOqbFV
+         KvIiLyFw1ldoUwD5zxXuSWBjG/XO2PfSXlPHtM6x2C5B7msV59bFdsLQTTe1+RpAA2mr
+         mL053GhZrqQzXFOpbE3sfkxfTd+XZxNrTjx5/wbhsdzacThcZN32Y/gcifVeXyxgnLY1
+         63Rw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796805209; x=1797410009;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=F7lsmfhlJSNFZXdwAeGYQls05BvLl5ohgbAbPO6M5eY=;
+        b=b9k4vg7ddAvXMu5oIx9klnPlYplski708zBWsXmmFwnhMYmEEh8ozminJb72HsUo3O
+         JeHqeTzUv1F/3brHktQnzSPvIOmvgVIOuUgqqk+i1JjP3kUyzsvZpjkGAFM/6bxkX2fD
+         kc//1acYcTqHYLkipY1vp+Sodbqwy5nt+w79lGRDNygIceWcOaJN3G3n7zr1XhQmgrkF
+         m/jiFS2nVb8IDzhinGr7LaVrUWQdN99A9OHDHMmUR8HA4F+8VrqZ5uXOFxmNjAo9l0zn
+         G/Fz7+2vnHDFWmdjLYK8f6RIVs9Z+MTrUnZidEchSctzMWx9BKPGOnFo8dgvBwSrPz/z
+         4H2A==
+X-Gm-Message-State: AB4q+uHLiAFqTtrP7pOWwdah+PjHIppiSzEV4TfBtKmczUpLJ1Pe7had
+	WGUSjjjUSOPYD6OP0g8pLMqCZhYx+O9nmQXfTJRhVnszTZiviJDkCZHildwnUfm7UgeDHn4w0Je
+	GBUwJgXoWjVSyy/DVVlc0CTyfPo+R2jwJN9M0
+X-Gm-Gg: AZFdTZdsDNw40CxBTDEeHmQfzeZp9tfTy0RqVC5Dg+ta681ypJkPazENfbpPk8EP8FI
+	biBdGXZkUh3HbQKTsMzKPh1tV9bn+BnaqdNb+kUKhEKic9eD4Q7QiLctb9pu752GQS6YzCUWtOK
+	BAWPEPNkMW2O2jSTodvHHulI57AHWlSRE6XehLOr+wOhFH8DOaibDCwnxMVDQsxNF5CfjvmWSSx
+	C7Hg0yZHounHjqSK38CnKh1Pe5pV9Putp7b1QA1KYFD8dVelWvRAdm5/+/fuATk3kzop0mrs9KO
+	/NijGSZ+DPGR/SOyILqlyitkCHsJlkJOQSnJHd08JqGZhmO16XF4IMn6oTXMKDBJm/e40rVXiwQ
+	24iM1IbS2qMcjumPWX80B8WeCI5y9qOC66Nu1G+Ywvn5fSYi/UlnQuW5cbCZzh3Q48zir8c9oal
+	/0vxd8fP/o99s=
+X-Received: by 2002:a05:6102:6d5:b0:7c5:4da3:aefb with SMTP id
+ ada2fe7eead31-7db48fbd7d3mr609587137.34.1796805208843; Wed, 09 Dec 2026
+ 00:33:28 -0800 (PST)
+Received: from 511566560828 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 9 Dec 2026 00:33:28 -0800
+From: Mariano Ignacio Baragiola <mbaragiola@linux.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,100 +89,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Date: Wed, 9 Dec 2026 00:33:28 -0800
+X-Gm-Features: Aa3M54q9IXS-vvKYTl42i1cJrTBwbl9Y6k7894YKgHN08Xp5fGQxwY3ApOLOU4o
+Message-ID: <CAEEjyQDMPn9F5sWsGYWPaOkE42vZ7VhVVfUjquRRC4J9XZEE0Q@mail.gmail.com>
+Subject: [PATCH net] selftests: net: hsr: reject duplicate ping replies
+To: netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	shuah@kernel.org, lukma@denx.de
+Content-Type: text/plain; charset="UTF-8"
 
+The output normalizer in do_ping_long() discards ping's duplicate
+counter. A summary with ten replies, one or more duplicates, and no
+loss can therefore pass even though the test says that it rejects
+duplicates.
 
-On Tue, 8 Dec 2026, Ethan Nelson-Moore wrote:
+Gemini 4 Neon in Antigravity CLI found the bug during code review.
+Confirm it with a live veth pair and netem, without changing the kernel:
 
-> On 12/7/26 15:37, Finn Thain wrote:
-> > 
-> > On Mon, 7 Dec 2026, Ethan Nelson-Moore wrote:
-> > 
-> >> The fact that no one has fixed this indicates that this hardware is 
-> >> not being used anymore.
-> > 
-> > Apparently you can't build it, but that means little -- absent A LOT 
-> > of flawed assumptions:
-> > 
-> > 1) All users build mainline within 2 years.
-> 
-> There only has to be one person doing so for this to be noticed.
-> 
-> Don't you think that the fact that no user of any of the nine board/CPU 
-> combinations this driver supports has reported this in the past two 
-> years suggests no one is using it?
-> 
+  ip netns add a; ip netns add b
+  trap 'ip netns del a; ip netns del b' EXIT
+  ip link add va netns a type veth peer name vb netns b
+  ip -n a addr add 192.0.2.1/24 dev va
+  ip -n b addr add 192.0.2.2/24 dev vb
+  ip -n a link set va up; ip -n b link set vb up
+  ip netns exec b tc qdisc add dev vb root netem duplicate 100%
+  cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
+  do_ping_long a 192.0.2.2
 
-I think this perceived suggestion doesn't amount to much at all.
+iputils reported 10 received replies and 9 duplicates. The unpatched
+helper returned success. Reject a positive duplicate counter separately
+for both iputils and BusyBox formats. Keep the existing normalizer for
+other ping summary differences, and include one more field so an
+explicit zero duplicate count remains valid.
 
-> > 2) There is no stable branch that pre-dates the breakage.
-> 
-> To me, the existence of a working stable branch provides an argument 
-> *for* removing the driver: because kernel 6.12, where it was perhaps 
-> still working, is supported through CIP until 2035, anyone who happens 
-> to still be using it can just stick with 6.12.
-> 
+The same live reproducer failed as expected after the change. A clean
+veth run passed. Live BusyBox duplicate and clean cases behaved as
+expected. Eighteen format fixtures passed. hsr_ping.sh, prp_ping.sh, and
+hsr_redbox.sh passed against the host kernel; hsr_prp_redbox.sh skipped
+because that kernel lacks PRP RedBox interlink support.
 
-Allow me to explain what I wrote. You won't get bug reports within 2 years 
-from users on a stable branch. So your "indication" signal is bogus and 
-the justification for removal is bogus, and none of that nonsense belongs 
-in a commit log entry.
+Fixes: 40b90bf60ce1 ("test: hsr: Extract version agnostic information
+from ping command output")
+Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
+---
+ tools/testing/selftests/net/hsr/hsr_common.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-> > 3) Users are unable to fix broken mainline code out-of-tree.
-> 
-> I find it hard to believe that someone would do this without reporting 
-> the bug, especially since the fix is quite straightforward.
-> 
+diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh
+b/tools/testing/selftests/net/hsr/hsr_common.sh
+index 1dc882ac1c7..9c94597b0ac 100644
+--- a/tools/testing/selftests/net/hsr/hsr_common.sh
++++ b/tools/testing/selftests/net/hsr/hsr_common.sh
+@@ -50,9 +50,10 @@ do_ping_long()
+		return 1
+	fi
 
-Sure, I remember when that was true -- 20 years ago. But the bar for patch 
-submissions has gradually been raised quite high. Hence, everyone 
-increasingly carries patches out-of-tree. In that sense, Linux is a victim 
-of its own success.
-
-> > 4) Mainline users replace hardware when the mainline driver breaks.
-> 
-> In the case of hardware this old (note that newer ColdFire CPUs have 
-> built-in Ethernet controllers), this assumption seems fairly reasonable.
-> 
-> > 5) Mainline users will not resume using the hardware once the bug is 
-> >    fixed.
-> 
-> When embedded hardware of this age stops working with newer kernels, it 
-> is often just replaced or left alone on an older kernel.
-> 
-
-If you are an end-user of this code, then sure, I accept your opinion as 
-informed and useful. Otherwise it looks like empty guesswork.
-
-> I understand that arch/m68k is to some extent a retrocomputing 
-> playground (an idea I empathize with). However, I think shedding some 
-> dead weight can help it survive in an increasingly fast-paced kernel 
-> development process. I'm not proposing that support for machines with 
-> historical and sentimental value, like the Atari or Amiga, be removed. 
-> The less unused code sticks around, the less code there is to adapt to 
-> kernel changes (e.g. a potential future requirement that all drivers 
-> support Device Tree).
-> 
-
-For me, this isn't just about m68k, it's about writing sane commit logs 
-entries, and finding a sane process for maintainers.
-
-> Would you be open to removing it, but restoring (and fixing) it if 
-> someone complains? This process worked for two PCI Ethernet drivers that 
-> had been thought to be unused but turned out to have users (and to be 
-> working), fealnx and sundance.
-> 
-
-If it was up to me, I'd put every orphaned driver on the same removal 
-schedule tree-wide. By "orphaned" I mean, no responsive maintainer with 
-ready access to relevant hardware.
-
-Moreover, if the products using the code in question are not minimally 
-functional (e.g. a cell phone with no driver for its camera), then all of 
-the code and drivers tree-wide which exist to serve only those degraded 
-products would also be eligible for removal.
-
-Per-sub-system or per-arch policy-making isn't going to work because a 
-working product requires co-operation across the tree. Whereas, unilateral 
-deletion of one driver under subsystem policy can render the whole product 
-useless.
+-	VAL="$(echo $OUT | cut -d' ' -f1-8)"
++	VAL="$(echo $OUT | cut -d' ' -f1-9)"
+	SED_VAL="$(echo ${VAL} | sed -r -e
+'s/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2
+received \3 loss/')"
+-	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
++	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
++	   [[ "${OUT}" =~ [[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?, ]]
+	then
+		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
+		echo "Expect to send and receive 10 packets and no duplicates."
+-- 
+2.52.1
