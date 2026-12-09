@@ -1,102 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796788706;
-	b=x6Q+w5JqFpxc1k0/1MAaEFyNqim12EiGEgsK2Nif1alqmmGKxxIh7+r4Lo07OFs5Hj/J
-	 FzZanLCXCHkHwb0IAwi1fFEwgFI16FQ/Gwy6ixqpYOwGvUmRU0+7foo5Xh7ODJJK0Euwg
-	 cNPR0mgqFYp1LAkoI11XpttIUa4BknwqpppjMlH3Wm/0GIv4fBCSV9DEH2JMMiudy+++P
-	 bCFvLY/ucIDhXYFOfyNEBSxDRVho2fFip+1htaedmkVz1Gy45q+C6zkWUuWLY7fQI4v/J
-	 EiHfpq+3nmZl1p5f9NbREzo9PJugzDvbr0T3utQQkkQoYs0VWAQGRscjALkh365qQOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788706;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796788789;
+	b=GHpXvWRmGXtkp1d+pXwWoQ2yRoRnuy/3vjrxT1b3vaTK4ESMxuXx6/KuEQMmHYcbPczY
+	 qGDr1Vyxc88CKXDPi4CYS42UD8LCEAvniFZiX73kwcKKaCJs6pmznGfT76MXozZIvvbkf
+	 48BP2aqSfGCU4nsT6PWBTPP5+DMFK+gm5AcfyqfUKdBoRBCaErHWoNvEDMsBazG9YMGmj
+	 643oeNGDf3qN6qondryGl7gpnqtM4APZ+ddhY1/aBolvOOwkH5CObscrACU8G/oGJfOAT
+	 IgEmcThHbuYtiNB3O77FOLMazfa2umWMzxn+atedZTZ0kQFL+tAXMNQJAjVX34jLagw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Uuh61yilqbOfv5mkingf/GSZLfsX/TQ6N82UYEzJqik=;
-	b=PGb93x7l4dY7MbuWGSect5zZbqrAy2RFresW5n7iyPH3oa1H/fzeU4qruSa/O51dsy+0
-	 ZxSgB4RfXtJ3HjnOV6ET2Dl58nVJkH7Y0R2f0iOUNBoiwDhJKYFu50CnxGGW5lbKalA8p
-	 qBEdKDe6BYGuME/D7rxiYG1QthZqFjsmAtohAhbZR+KIiX5nSBKhtL/9yPRd+rkHSWwCH
-	 /hVx1lV567k/m7WyMG8Bh0TG4Y1AfCJjSeteO65tvDQgvAcmDQl2WCSmkXe+6/wh/oYxT
-	 t68ET4hkAh5tVVNG5yXYNX8Gt+vQRFMmavH2JXcnn+28itVnoASVsQtuLOUmMnp3rKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ajbury5b3NwQKPnAF4VciRyo6vtffJAmJtTMI/YKzZI=;
+	b=u0SZwViOeQ6NT8oFSZXF72eOGsXXiieNQqNacDQ5zst74vFegfCiwVar5L1gsOUne0G4
+	 0m4eK2PpGV1iA3jGVdsEYtS7CeP4SyKK+2LwSBv/Y36oJ6g7nQLQgkWLFrRaDtDqwqCnZ
+	 cpMc43fqqJigCD2BydQfTv+k9TPyVuH1PgXHgsdEN+bKM7UV6m1tEYltmexkk22kO1Pzl
+	 CqpSW4lQ9ynCqRPnOSeSmV8+x3uyXBHrgPp75/1mKczdCCouU71rUaX9s7859/W8PnqZD
+	 RehcejgtfCROcqaHzU/OcEAEm2bx/tkZAKHI1qJWYxABswFLEssS38q2UlIFY0wX3sw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BR1kANvP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Al/gMHcu";
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C288C606A330
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C288C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79AF8606A688
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79AF8606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BR1kANvP
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso4098881fa.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:58:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796788704; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KgRkxvl34HTbH/TaglZO3TLGZ6Qr+pl3WTfnQFZvbFjHsJOxg3FVnsXxtDIvf9SCcR
-         suMi6+Y7mwGpkADgsANqW3zy8mYrFuR68VxFa0cd0EHt7GUAMWkn9+cdr4q+8yB2UENl
-         rJP/LePcafpk9Xk3SqwnYmCp3dlJpxSjQxj2Sfh5jtIUBpfNpdnwqoW4iTnI386rQB9B
-         oHr/PWxeJYdQ/g+M6uv/xh2azpFfbZSgc7yEBzN9+2cQ5Ccok2Fm9qofGKDaJpZIFV8O
-         AmmOTcxSs7TWjkoenuEmgT0nNXrb5iBut2nCLdSPjBaZnJ+v3ibA/cJW3bwbdqEy3DZ8
-         dSOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Uuh61yilqbOfv5mkingf/GSZLfsX/TQ6N82UYEzJqik=;
-        fh=nShBaXjTHaLHDj3J7rURLkFucIy8myopRYqz3jTL7Jc=;
-        b=b/DCsIOkql51sNEEX6PajBxuwVTQgkusOcASuLpss9zPoC6g4vyD0RiqOEU0Xb3q04
-         IzdNhZcSDSSwNHL9OHKpPhqTk47k6+KkZJuxLew/K+T2S8Wd2hXGFwwSXlN4kAkJPbgc
-         Qfpyqmmef5ppEsJ0RkcdjRbnTwbpq2x5g6/qzcL+8W5uOuzgyzWwWzfi4rCTe3H2YTlb
-         3K0V7Q2u3JiV2lTbiQgNzx7bJw54rFOO9javT2T2vWLO6bFLVELoSAXBqwp5chXe2uN6
-         D3o7aBkVE7shPjNyZRCUrBC7p0n8KO2XKCpAZjzjpqfU/5AGfDPWWj8hLch8d8ewJGE5
-         nvig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Al/gMHcu
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844e383so105029685a.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:59:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796788704; x=1797393504; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Uuh61yilqbOfv5mkingf/GSZLfsX/TQ6N82UYEzJqik=;
-        b=BR1kANvPtT/+29zPT+urgN/XDOh0FGMBkMBj4iPjZkMnRGtmuOq88B1Nu/P2bQl8wY
-         smqISuTdKhJmu2UcZxH8RgR5ckXE9hcMU+qB+LvX+gjlypzVBxiJzCM5QLWwM3sVYWPs
-         i/lcAqy62XJ0NjLgaQvt3iH1gRWz1bfz7vplkhmfN0mLPq+RgoZRLXJXgFE2wV2doIV3
-         TTQf+eKNm+c5btIlj/lRjq/E0uP4eAnMNaiN8avDBmg0Z+6yNyUmaGvudiYwCwenUItL
-         WPfhvXNcWMWX6yQ3v88ao4Ta3ve1jY3p/L++WuA0Qy6UoNPRRMRbvrUGjjTQtPpFChGP
-         Qp6A==
+        d=google.com; s=20260707; t=1796788788; x=1797393588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ajbury5b3NwQKPnAF4VciRyo6vtffJAmJtTMI/YKzZI=;
+        b=Al/gMHcuSOoNTKOqlOU8alIBkCeGSOkND0dILSR4q3lBYpkCqBHl1Iw3e4DLF7YAO9
+         yAYI6la7XCGuixYRfqqfMZUJfsMfACE+2i0TGo5wF6pDqivYeJ+hQ9L5q/uIn/za3zTv
+         WNRAPJi9CmUNmts1m35OBIOZCCPWlFJxzhzIL9grj7XnfkVq1YMWfSWrbjpnDLMKCYan
+         q0Drr8VzapeCE6xjf9m4WbrfhxKXtjcDPf6WXeN81d8+uVJHuGh/cj2Q4ow5YVyeGaM5
+         REEDj6sfi1MAhmviVyh03vhN08i3p2r0VDmAzl5PiZaevN28VZOQ5g4RqvZi8ba0i2rT
+         SafA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788704; x=1797393504;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796788788; x=1797393588;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Uuh61yilqbOfv5mkingf/GSZLfsX/TQ6N82UYEzJqik=;
-        b=1Tsm8BMq9VZ2ned/HlbPZAsor/rlye/8til66RybyIOzFX2o4zJYoc00jBMFEGfO5m
-         n2pa3DYvZz4SNFwfRixjZju4Km4mOhBG747q4+9vykmuS0CSEGpEDJQj6B4zuEsaVrSo
-         9HH1W6AYu2i3LxuGmE7RY/Sxjcukn60Gm+6dlW2RKKk3wa0kLdGTW6kWqJlgALT0OdRq
-         epDgzpMckTj51yO+cx8T2Pie/mw5un89SDe7YtsqpRsIH6CQlH9/QLnSIwki3IzxEqU/
-         oASV/Bv6C7vtNzYpNATOxwF/8w7iYqgdlXetsIty++i1FX8EGUhkG82WSjCWAiBBICKU
-         4FPw==
-X-Forwarded-Encrypted: i=1; AL+hErF09oOgvRIUixfi/Z8vzg7tYxoZerzfhBCVjx83G03lqY9uVc+dQlDDus3DsktFsjgGOZLAciA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBSS/nWFOVlEqsYsglcDFjtrUG2idhY8gAxtLJeGxTJBYXR6NJ
-	BKHW/WF6F2mhoEvrtJzRHM5QjChNHXTJcAzbDukSKyrjgikqi3W+BlNpCzULdeLjnsJ7hmK6Qsy
-	bMfrS9lkFlUK/A13uP1IhFSxZaYQCgrj6ewjS/yhH
-X-Gm-Gg: AZFdTZcBrK34Kf5vNb3kk5dMwfnwwYnEoIrv6dKm87kR8o0J5ZrKtGwKkivavRdtGuL
-	CvClcwN6DluSH/kELrsN9uO3NTJmFd7+reIPT9nHZXkUMCHyb6m4Ojuzt5nQ4zXKD0w3yzJlHec
-	9oqA+SJxZX7X7yZ+xrGihNjsgJlj+4fvQwZTTAk7UPqMwpsktp5c9KjmJokBxz9AP6N2AzvJ18X
-	iGx6k3h0iQITWHm3K6R9MvT7OAleu+HhJsFBOzLum84Pg8Xc2hh6y8BsovLqSg1ifizUuogKKDs
-	WEn395isGfwUnFoVIl4ZBwnknOfQmTiwobpox8+JKPf9uonHEFyPldhkUNg4/rJbbW/9WBHF4Va
-	EDuZIrzwXRQqE66HrUgefKeIBZ+eHoUayyU3bBfb0qzfZLTAKXML+Wto80rdQs8yaosyvdjIdOc
-	XEQsdm/dMdgnoRrb/K6TQs5PUtGxRlulOc6SOTylW/L648ICeI0kY0ChKRcfR+aajaUvZHZFudH
-	Lf4foO2ybg9pUl53QAl/I96RiLTAId95bT++w==
-X-Received: by 2002:a05:6512:2215:b0:5c3:9e8c:3f7e with SMTP id
- 2adb3069b0e04-5c3b4bb2d7cmr366474e87.22.1796788703648; Tue, 08 Dec 2026
- 19:58:23 -0800 (PST)
+        bh=ajbury5b3NwQKPnAF4VciRyo6vtffJAmJtTMI/YKzZI=;
+        b=EJEunk6x2pjm0XBz9Ef/yE34WiDe8uR+AVis6XqbJuCrDvub826gNYtAPtJZud/1Hd
+         PUVYB0+50FXTgCjpUf4WS2ocbY0i47lMulhmzVJ2DqNF3xgSZYHiac18TOQIdwRuKhHo
+         81m+k7pIAdls7H4DpEPTrf3beUOPw272DgIzhFiKNz6vCcEXNjT6LTxJqd/TRRP8vUX3
+         cHrhCLWevdyGkvwKCgM7Z2KUzukneQ+7LOS6FeBOBO9Wsg5+czaYvugzNUn/4Eiv5qzR
+         Cd3s4LAFp9Hyze2ovKVbOTf43n+bPSz3bivxZyX544YzY2Acxp/ti/rf+pwdxn/ydy2V
+         CKig==
+X-Forwarded-Encrypted: i=1; AL+hErEf/h+L4DOr1txJJ0r6h2jqggM0J9FzRgVCnCeML4iC1vE7HjnMO33JwAlXyn3eDlIhW+QF1dc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9y+IS6whHwhADTwIRG2BsiS+7+last+0VpWJV4M2EtDsZoQ8FL
+	2YIUQLzm7bWk/ufsCNDW7epgYw8WSHIdEU2GRkzbS4qXsQ0DAV2Y60fI6dRxVdWdVaGNHXb9yoi
+	tIlRwLoHR6Q==
+X-Received: from qkkp5.prod.google.com ([2002:a05:620a:1125:b0:94a:746c:2766])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:6f0e:b0:94a:934:6e87
+ with SMTP id af79cd13be357-94ac2f85daamr251916785a.50.1796788787724; Tue, 08
+ Dec 2026 19:59:47 -0800 (PST)
+Date: Tue, 08 Dec 2026 22:59:46 -0500
+In-Reply-To: <179632710033.3146.5432425460925812356@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,29 +79,26 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201031146.56825-1-alex000young@gmail.com> <179632168593.3146.17576515938905468722@kernel.org>
-In-Reply-To: <179632168593.3146.17576515938905468722@kernel.org>
+Mime-Version: 1.0
+References: <20261202194338.3593396-1-tariqt@nvidia.com> <179632710033.3146.5432425460925812356@kernel.org>
+Message-ID: <willemb.e1bd7d63aeaa@google.com>
+Subject: Re: [PATCH net] net/mlx5: Serialize command interface flush
 From: Willem de Bruijn <willemb@google.com>
-Date: Tue, 8 Dec 2026 22:57:46 -0500
-X-Gm-Features: Aa3M54qU-9_OBZKMohwDoiiI43mTc1DdRsng4CPnObQobEtN2HcX-JCwlYWONOQ
-Message-ID: <CA+FuTSdt9szaVMYi9zz308HGZunToRZdb5g1YP2qLUGUw_kosg@mail.gmail.com>
-Subject: Re: [PATCH net] net: ipv4: reject invalid fragment ranges
-To: netdev-bot+sashiko@kernel.org
-Cc: alex000young@gmail.com, dsahern@kernel.org, idosch@nvidia.com, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	willemb@google.com, gal@nvidia.com, leon@kernel.org, 
+	linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com, 
+	saeedm@nvidia.com, shayd@nvidia.com, udar@nvidia.com
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 1:14=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
+netdev-bot+sashiko@ wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue(s) to consider.
->
+>=20
 > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
->
+>=20
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
 > If any of them are legitimate and you plan to respin, please let patchwor=
@@ -135,137 +106,99 @@ k
 > know by including "pw-bot: cr" as a separate line at the end of your repl=
 y
 > (one such reply per series is enough).
->
-> - [High] The patch does not close the bug it says it fixes.
->
+>=20
+> - [High] The patch only partly closes the permit-splitting deadlock it
+>   targets.
+>=20
 > --
->
-> net: ipv4: reject invalid fragment ranges
->
-> This patch adds an end <=3D offset check to inet_frag_queue_insert(). The
-> check rejects invalid fragment ranges that nf_ct_frag6_queue() can produc=
-e
-> when payload_len underflows below the extension header length. The goal i=
-s
-> to keep the rbtree ordered, which avoids the inet_frag_reasm_prepare()
-> WARN_ON() and the one-byte out-of-bounds write in nf_ct_frag6_reasm().
->
-> > diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> > index f330d0a398233..9f3b632f57536 100644
-> > --- a/net/ipv4/inet_fragment.c
-> > +++ b/net/ipv4/inet_fragment.c
-> > @@ -444,6 +444,9 @@ int inet_frag_queue_insert(struct inet_frag_queue *=
-q, struct sk_buff *skb,
-> >  {
-> >       struct sk_buff *last =3D q->fragments_tail;
-> >
-> > +     if (end <=3D offset)
-> > +             return IPFRAG_OVERLAP;
-> > +
->
+>=20
+> net/mlx5: Serialize command interface flush
+>=20
+> This commit adds a mutex, cmd->flush_lock, around mlx5_cmd_flush(). Two
+> concurrent flushes can split the cmd->vars.sem permits and spin forever,
+> and the mutex prevents that. The scenario given is the fatal health work
+> calling enter_error_state() without intf_state_mutex while the PCI error
+> handler enters error state.
+>=20
+> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c b/drivers/ne=
+t/ethernet/mellanox/mlx5/core/cmd.c
+> > index 84583dc5eb1c0..4874c81b642a8 100644
+> > --- a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
+> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
+> > @@ -1876,6 +1876,7 @@ void mlx5_cmd_flush(struct mlx5_core_dev *dev)
+> >  	struct mlx5_cmd *cmd =3D &dev->cmd;
+> >  	int i;
+> > =20
+> > +	mutex_lock(&cmd->flush_lock);
+> >  	for (i =3D 0; i < cmd->vars.max_reg_cmds; i++) {
+> >  		while (down_trylock(&cmd->vars.sem)) {
+> >  			mlx5_cmd_trigger_completions(dev);
+>=20
 > [Severity: High]
-> Does this check fully close the one-byte out-of-bounds write in
-> nf_ct_frag6_reasm() that the commit message describes?
->
-> It catches the case where payload_len underflows. But nf_ct_frag6_queue()
-> still takes end from payload_len and never checks it against the bytes th=
-e
-> skb actually holds:
->
-> net/ipv6/netfilter/nf_conntrack_reasm.c:nf_ct_frag6_queue() {
+> Does this cover every function that collects all the permits?
+>=20
+> Two other functions in cmd.c also take every cmd->vars.sem permit one at =
+a
+> time, and they do not take flush_lock:
+>=20
+> drivers/net/ethernet/mellanox/mlx5/core/cmd.c:mlx5_cmd_allowed_opcode() {
 >     ...
->         end =3D offset + (payload_len -
->                         ((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
->     ...
->         if (pskb_trim_rcsum(skb, end - offset)) {
+> 	for (i =3D 0; i < cmd->vars.max_reg_cmds; i++)
+> 		down(&cmd->vars.sem);
+> 	down(&cmd->vars.pages_sem);
 >     ...
 > }
->
-> pskb_trim_rcsum() returns 0 and does nothing when len >=3D skb->len. An s=
-kb
-> that holds less data than its payload_len claims is therefore queued with
-> the range [offset, end), even though its skb->len is smaller and can be 0=
-.
->
-> In the act_ct path, defragmentation runs first:
->
-> tcf_ct_act()->tcf_ct_handle_fragments()->nf_ct_handle_fragments()->
-> nf_ct_frag6_gather()
->
-> nf_ct_skb_network_trim() only runs after that, and it hits the same early
-> return. Nothing rejects these short skbs before they reach the defrag
-> queue. The native ip6_frag_queue() path is not affected, because
-> ip6_rcv_core() has already checked skb->len against payload_len.
->
-> inet_frag_queue_insert() detects overlaps with the real last->len and
-> frag_run_len, not the claimed end. Consider this sequence of fragments,
-> all with the same frag id, saddr and daddr:
->
-> 1) Fragment Z has an IPv6 header and a fragment header with nexthdr set t=
-o
->    NEXTHDR_NONE, frag_off 0 and IP6_MF set. Its payload_len is 16 and it
->    carries no data (48 bytes total).
->
->    ipv6frag_thdr_truncated() returns false, because ipv6_skip_exthdr()
->    returns -1 on NEXTHDR_NONE. end is 8, but skb->len is 0 after
->    pskb_pull(), so pskb_trim_rcsum(skb, 8) does nothing.
->
->    The new end <=3D offset check passes. fragrun_create() makes a run wit=
-h
->    frag_run_len 0, and fq->nhoffset is set to 6.
->
-> 2) Fragment D has offset 0, IP6_MF set, and 8 bytes of data behind about
->    1KB of hop-by-hop and destination options headers, so nhoff is about
->    1064. In inet_frag_queue_insert():
->
->         else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
->                 ...
->                 if (offset =3D=3D FRAG_CB(last)->ip_defrag_offset + last-=
->len)
->                         fragrun_append_to_last(q, skb);
->
->    Since 0 + 0 < 8, D takes the tail branch. offset =3D=3D 0, so D is
->    appended instead of returning IPFRAG_DUP or IPFRAG_OVERLAP. Then
->    nf_ct_frag6_queue() overwrites nhoffset with D's value:
->
->         if (offset =3D=3D 0) {
->                 fq->nhoffset =3D nhoff;
->
-> 3) The last fragment covers [8, 16). meat reaches 16, which equals q.len,
->    so nf_ct_frag6_reasm() runs.
->
->    The head is rb_first, which is Z at offset 0, so the WARN_ON() in
->    inet_frag_reasm_prepare() never fires. But nhoffset came from D:
->
->         skb_network_header(skb)[fq->nhoffset] =3D skb_transport_header(sk=
-b)[0];
->
-> Wouldn't this write an attacker-chosen byte about 1KB past the end of Z's
-> 48-byte header area? That would land in the tailroom, in skb_shared_info,
-> or past the allocation. The end <=3D offset check never fires here, becau=
-se
-> end (8) is greater than offset (0).
->
-> An exact claimed-vs-real length check probably can't go into the shared
-> helper, since lowpan_frag_queue() passes end =3D d_size (the whole datagr=
-am
-> size).
->
-> Would it work better to validate in nf_ct_frag6_queue() or
-> nf_ct_frag6_gather()? Some options:
->
->   - reject a payload_len that is smaller than the extension header length
->   - reject skb->len < end - offset after pskb_pull()
->   - have act_ct check and trim the skb against payload_len before
->     defragmentation
->
-> The check added here could stay as hardening.
->
-> >       /* The reassembled skb keeps the first fragment's secpath. */
-> >       if (last && !secpath_equal(last, skb))
-> >               return IPFRAG_MIXED_SECPATH;
+>=20
+> mlx5_cmd_change_mod() has the same loop. It is reached through
+> mlx5_cmd_use_events() and mlx5_cmd_use_polling().
+>=20
+> If one of these runs at the same time as mlx5_cmd_flush(), the two can
+> still split the max_reg_cmds permits. The collector would then sleep in
+> down() forever.
+>=20
+> mlx5_cmd_flush() would spin in its down_trylock() loop. Calling
+> mlx5_cmd_trigger_completions() there would not help. No regular command
+> slot can be allocated while the two collectors hold every permit, so
+> ~bitmask & MLX5_CMD_MASK is 0 and nothing is completed.
+>=20
+> This looks reachable in the scenario from the commit message. The fatal
+> health work drops intf_state_mutex before it flushes:
+>=20
+> mlx5_fw_fatal_reporter_err_work()
+>     mutex_unlock(&dev->intf_state_mutex);
+>     enter_error_state(dev, false);
+>         mlx5_cmd_flush()
+>=20
+> mlx5_pci_err_detected() calls mlx5_unload_one() before
+> mlx5_drain_health_wq():
+>=20
+> mlx5_pci_err_detected()
+>     mlx5_enter_error_state(dev, false);
+>     mlx5_error_sw_reset(dev);
+>     mlx5_unload_one(dev, false);
+>     mlx5_drain_health_wq(dev);
+>=20
+> The unload path reaches both collectors:
+>=20
+> mlx5_unload_one()->mlx5_unload()->mlx5_eq_table_destroy()->destroy_async_=
+eqs()
+>     mlx5_cmd_allowed_opcode(dev, MLX5_CMD_OP_DESTROY_EQ);
+>     mlx5_cmd_use_polling(dev);
+>         mlx5_cmd_change_mod()
+>=20
+> create_async_eqs() on the load path calls mlx5_cmd_allowed_opcode() and
+> mlx5_cmd_use_events() in the same way.
+>=20
+> If this happens, the PCI error handler or the load/unload thread sleeps
+> forever in an uninterruptible down() while holding devl_lock and
+> intf_state_mutex. The health kworker keeps spinning in mlx5_cmd_flush().
+>=20
+> Should mlx5_cmd_allowed_opcode() and mlx5_cmd_change_mod() take the same
+> mutex? If so, a more general name than flush_lock would fit better. The
+> comment in struct mlx5_cmd in include/linux/mlx5/driver.h ("serialize
+> command interface flush") would need updating as well.
+>=20
+> >  			cond_resched();
+>=20
 
-Please respond to this comment.
-
-As sashiko suggests, it is preferable to address such issues at the
-source (nf_ct_frag6_queue and nf_ct_frag6_gather).
+Please respond to this report
