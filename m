@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852994;
-	b=f7N7HoSr3CXup9EptAqCRIV0RmbWbIxqp5lp3QiP5jSYS6Q16Qi5Dd8gbICg7jlgHgJS
-	 Oa2+8XkKZ4cN0v3ZnWf/KklLoYO+R5xXJJLEJEMOxv8GRcAVAPEsjqCSVHwG8BLnNn174
-	 Rg5Ktoyh9JOmzRxY58COmavEQs2N86zPufjw0Ja6u0Km0LmEdcxQ6WTwuzRR7A2px9+zR
-	 uEvjYml4IP90FJzXqwflfQFmU0czcXwFr4OJLYFDWZT9Rw4npNWKJ6UAFceYp99VOxUqJ
-	 Lz3qtoS/Efa7FDCXS3AvwVtr3nagGcegxhznSqBUedDvEjarN2yfP5GBCFejX76ul+Q==
+	t=1796853155;
+	b=3OA9V6gZZdBO6Va8BCyncdc/b2Sog/wvh5XctT9ErGb2NaL/CEK07Ra1KBzbNEMW1ktO
+	 rSRCBdU4fViVroMWO3/Q93RkKC4qdVl+p80MJdJWuWWPGKEB7CrFls/ipzhdIdVE176IX
+	 tmex2QekqO/7XtFeMaiAO2Lr3rNeEubgXCGa7gXkj7b6+IsX6z2Uk9fk03XlF/D2nS+GW
+	 yv0pNWXpBpteuJhBEgC01MAOjFY9fHvoYpnMj9ZELc5Bfe6dGhQc7m1jg6OEhHCg2s1cy
+	 5bYBfpRGBV2v2GM6TBMYPvA3OJ1ezO1QEcriOoba3t6R+/rGAC5bKLVzyNSjQ+MepEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852994;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=zS0nU1VGFmnmb+qzCjnJfKT54xIoxh88WA/3NwgAJPU=;
-	b=rVlQAI06HT1okaBwyWqW88DaeobfGRfDC8axTcQ838X5GM7bYTtiaA6pFuKloPIx2xbB
-	 Z72VF+7oqDwDPG24Y/l9aROmZfbiBhGEVR+P7pcTNTTb/IEzegi4MC426krCSKkucvInC
-	 Ymjw1D2+EmBW9UCIhLs9o9rif5HifTTQTNnrOcP18Hnx3vkirRmt6008+/EYp6PdZQhE6
-	 lutjzz2tmMvaNQake39PdF4Nye+VKsGD+3ZNTbJYPOKz3eamXzG738HsYNj4fHz2i+Wre
-	 UiGCx/fvSpfK/WX+wneoBI52nSetsjUx7JL7QhAGPw70BW1kFN4C5FCtwTVqWtWgH0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853155;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer;
+	bh=lLWXjXqJ9zbuEXm8Xxu5BjY5WB64ucU+LR5rR2V1bTs=;
+	b=p4SmrZeO+Ad7OLiqFtfbuHATF1utGd6Byt0Ek6Paa1MNWwOdSEohkH02/aJvSoCSpCB1
+	 Wv5ocjnSzQcp1iPoyrdomdmLxb3PSzEqkPvDBvLWFfN4MJGzo8+UBqubS//kNJufniAGx
+	 hDGL0/iCnDd8dEwuKHtI18G0aXBDbAzxiLaEj0mEzEyvaixgXvCRk9A8mx0ceETeGw5FU
+	 IGPutpwGOqvKO2ghjFRgJvhyLriJ2DkREmyJWMm8oAEH0XbiXbtK6usOJ2U1GNYal22QN
+	 bY8fRI5PoKbcjCqt5qsMiZopV56NUO4iAQVMP01pK1nSonifpEN0LntpC52CQnzMZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vl6sp2sY;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=mhZP8aYq;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99A9606A31A;
-	Wed,  9 Dec 2026 21:49:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B262606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 21:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B262606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vl6sp2sY
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 705991005;
-	Thu, 10 Dec 2026 05:49:48 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Zilin Guan <zilin@seu.edu.cn>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Yuho Choi <dbgh9129@gmail.com>,
-	Satanand Burla <satananda.burla@caviumnetworks.com>,
-	Felix Manlunas <felix.manlunas@caviumnetworks.com>,
-	Robert Richter <Robert.Richter@caviumnetworks.com>,
-	Raghu Vatsavayi <rvatsavayi@caviumnetworks.com>
-Subject: [PATCH net] liquidio: kill droq tasklet before freeing output queues
-Date: Thu, 10 Dec 2026 05:49:29 +0800
-Message-ID: <20261209214943.1107219-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=mhZP8aYq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796853155; x=1828389155;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=nN5RQeZi0Ng/UvDmAZgrNvNpD5BPlmLG40G3aP3QqkQ=;
+  b=mhZP8aYqFSMJsh9DxMyDny+UvJM7h4QCGjMsCHXjdQezy86iUOLDWAQM
+   7Pt87yp/eTN7mQs6vu7El6HLKQUn+/BTvOSrqB1LAFDiwvSfKOMqvCpR0
+   BgeeV0CiGKqqgXfg+Jbn4Dx0pinaGD9PWvb7D0/1p+U9WLUvamwzL9KzL
+   gwVE+kEirbDMDUG2QyQp4Cwul2U6JWxM0uZpgp6J3q4wlb/GPoapv/ZqR
+   Idzn0E50v8+Dn7aNMaaXRsW7yk3CttJV9+lbz/c7ouK/XsQAq6XCaemsP
+   N58p6A5/O7nAn60tihuoBzytqfQjmcunVPQyfav8VgY37tmKKx0Z+fqIE
+   w==;
+X-CSE-ConnectionGUID: o/PFaNY2QCmmymLIXISAtw==
+X-CSE-MsgGUID: Ktp3oi9TTfy8x8MmrgyHCw==
+X-IronPort-AV: E=Sophos;i="6.29,87,1794898800"; 
+   d="scan'208";a="67698722"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 09 Dec 2026 14:52:29 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Wed, 9 Dec 2026 14:52:27 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 9 Dec 2026 14:52:25 -0700
+From: Daniel Machon <daniel.machon@microchip.com>
+Date: Wed, 9 Dec 2026 22:52:23 +0100
+Subject: [PATCH net-next v4] net: sparx5/lan969x: remove MDB entries on
+ last bridge leave
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,108 +74,216 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25cc8ba3e03a1kunmf5b9697b5f95e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQxgdVkNMHR0YTUtKTE9LSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=Vl6sp2sYzk6aJZIw/HP37tHGEZGgqnOPDt7S51SpmlFb8KWSL9bXn5U09t30BZf2hSiHknKrSq4PFM7wghKixzqw2CDROlJRdwuGK+1udrXWYPtvf1K5++Q/ZpsmmEKdZApCxuy+4pMDsW+q5eC3OT/8uOBxzxp3HECCRRjBwP0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=zS0nU1VGFmnmb+qzCjnJfKT54xIoxh88WA/3NwgAJPU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261209-sparx5-mdb-bridge-leave-v4-1-baadb8a6d645@microchip.com>
+X-B4-Tracking: v=1; b=H4sIAJbNGWsC/4XOz2rDMAwG8FcpPtcjkuOk7anvMXawZWURLH+wg
+ 8kIefeZXDbG1h4/PuknbSpxFE7qdtpU5CxJprGE+nxS1LvxnbWEkhVW2ACg0Wl2cbV6CF77KKE
+ MfLDLrIOvrx6sI2NrVbbnyJ2sh/yqRl70yOui3krTS1qm+HmczHD0T/UMGnRdeVuF1rcO6D4Ix
+ Yl6mV9oGg4347eFFfxvYbEAW3LUkXdN+MsyP60Hf5liXYyl1iJ3DV5+W/u+fwHtFV3jZAEAAA=
+ =
+X-Change-ID: 20261123-sparx5-mdb-bridge-leave-db49b15ac354
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Steen Hegelund
+	<Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>, "Casper
+ Andersson" <casper.casan@gmail.com>
+CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	"Haoxiang Li" <haoxiang_li2024@163.com>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: b4 0.14.3
 
-octeon_destroy_resources() tears the device down in the wrong order.
-On the OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE path it deletes each
-output queue with octeon_delete_droq(), which memsets and vfrees
-oct->droq[i], and it later unmaps the PCI BARs with
-octeon_unmap_pci_barx(). The droq tasklet is only killed at the very
-end of the function. Until then the tasklet is still enabled and can
-be scheduled: liquidio_destroy_nic_device() re-enables it with
-tasklet_enable(), and lio_wait_for_oq_pkts() calls tasklet_schedule()
-while polling the queues.
+sparx5_port_bridge_leave() clears hw_bridge_dev when the last port
+leaves the bridge. The bridge deletes the permanent MDB entries of a
+port only after the port has left it, in br_multicast_del_port(), and
+the deletes reach the driver from the switchdev deferred work.
 
-octeon_droq_bh() runs in softirq context and shares no lock with the
-remove path. If it runs while octeon_destroy_resources() is between
-octeon_delete_droq() and the final tasklet_kill(),
-octeon_droq_process_packets() dereferences the freed droq, which ends
-in a KASAN vmalloc-out-of-bounds report, a page fault on the vfreed
-memory, and a kernel oops. The path is reached via
-liquidio_remove() -> liquidio_destroy_nic_device() ->
-octeon_destroy_resources().
+Before this patch, sparx5_handle_port_mdb_del() then calls
+br_vlan_enabled() on the NULL hw_bridge_dev, so deleting a bridge with a
+permanent MDB entry on one of its ports crashes the kernel:
 
-Found by a static analysis of remove() ordering in network drivers.
+ Unable to handle kernel NULL pointer dereference at virtual address 0000000000000c10
+ Workqueue: events switchdev_deferred_process_work
+ pc : br_vlan_enabled+0x0/0xc
 
-  BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets
-  Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1
-  Call Trace:
-    octeon_droq_process_packets+0x2a/0x230
-    octeon_droq_bh+0xab/0x1a0 [liquidio]
-    tasklet_action_common+0x187/0x200
-  BUG: unable to handle page fault for address: ffffc90000045078
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Remove all MDB entries when the last port leaves the bridge, before
+hw_bridge_dev is cleared, and ignore MDB adds and deletes while no
+bridge is offloaded. Disable the CPU copy of a host group before its
+PGID is freed, as sparx5_pgid_alloc_mcast() does not reset it for the
+next group.
 
-Fix this by killing the droq tasklet at the top of the
-OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE case, before the queues are
-deleted. A queued or running tasklet is drained there, so it can no
-longer touch freed queues or unmapped BARs. The tasklet_kill() at the
-end of the function is kept for the other teardown cases. No other
-behaviour changes.
+The flush also removes the host groups, which the bridge keeps. Have the
+bridge replay its MDB when a port joins, so they are offloaded again,
+and ignore replayed objects of other ports. Flush again if the first
+port fails to join, as the bridge does not undo a partial replay. As
+the replay calls the blocking notifier block directly, set it up before
+a port can join.
 
-Fixes: f21fb3ed364b ("Add support of Cavium Liquidio ethernet adapters")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Found by an internal test. Reproduced on a lan9698 EV board by deleting
+a bridge with a permanent group on a single port:
+
+  ip link add br0 type bridge
+  ip link set <port> master br0
+  ip link set br0 up
+  ip link set <port> up
+  bridge mdb add dev br0 port <port> grp 239.1.1.1 permanent
+  ip link del br0
+
+Fixes: 3bacfccdcb2d ("net: sparx5: Add mdb handlers")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
 ---
-Tested on Linux 7.4-rc6 (commit 292ac9b693fa) in QEMU on x86_64 with a
-KASAN-enabled debug kernel. The liquidio modules were built out-of-tree
-against that tree from the unmodified driver sources; the patched
-modules for the negative control were built the same way with this
-patch applied. QEMU has no model for this device, so a helper stub
-module presents the emulated pci-testdev to the driver as a CN23XX PF
-device (fake configuration space and CSR region, with
-pci_enable_device()/pci_request_region() forced to succeed); the
-driver's probe then fails at the interrupt request and its own
-rollback path calls liquidio_remove(). To make the teardown race
-observable, the stub re-kicks droq_tasklet on CPU 1 and widens the
-window at the entry of octeon_droq_process_packets() by 2 s. Before
-the patch, this PoC produced the KASAN vmalloc-out-of-bounds report
-followed by an oops in 3 out of 3 runs; the excerpt below is from one
-of them. With the patched modules, the same PoC drained the tasklet at
-the new tasklet_kill() and reached a clean power-down with no such
-report. The probe and remove path otherwise completes normally in the
-negative control, the patched modules build against 7.4-rc6, and
-scripts/checkpatch.pl --strict reports no errors or warnings.
+Changes in v4:
+- Rebase on net-next, as asked by Paolo.
+- Link to v3: https://lore.kernel.org/r/20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com
 
-A reproducer is available privately on request.
+Changes in v3:
+- Set up the blocking notifier block before the netdevice notifier is
+  registered, so a port that joins the bridge during probe does not
+  replay to a NULL notifier_call.
+- Rebase on net.
+- Note the conflict with the sparx5 router legs in net-next, and how to
+  resolve it.
+- Link to v2: https://lore.kernel.org/r/20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d@microchip.com
 
-[   13.181000] BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
-[   13.181016] Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1/26
-	...
-[   13.181029] Call Trace:
-[   13.181077]  octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
-[   13.181103]  octeon_droq_bh+0xab/0x1a0 [liquidio]
-[   13.181109]  tasklet_action_common+0x187/0x200
-[   13.181125]  run_ksoftirqd+0x33/0x60
-[   13.181137]  kthread+0x1dc/0x220
-	...
-[   13.181192] BUG: unable to handle page fault for address: ffffc90000045078
-[   13.195067] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Changes in v2:
+- Replay the MDB when a port joins the bridge, so host groups are
+  offloaded again when a port rejoins the bridge.
+- Link to v1: https://lore.kernel.org/r/20261123-sparx5-mdb-bridge-leave-v1-1-40b50d7b7a1c@microchip.com
 ---
- drivers/net/ethernet/cavium/liquidio/lio_main.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../ethernet/microchip/sparx5/sparx5_switchdev.c   | 50 ++++++++++++++++++----
+ 1 file changed, 41 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/cavium/liquidio/lio_main.c b/drivers/net/ethernet/cavium/liquidio/lio_main.c
-index e303956b4bf1..0edf4de51e13 100644
---- a/drivers/net/ethernet/cavium/liquidio/lio_main.c
-+++ b/drivers/net/ethernet/cavium/liquidio/lio_main.c
-@@ -1057,6 +1057,7 @@ static void octeon_destroy_resources(struct octeon_device *oct)
- 		fallthrough;
- 	case OCT_DEV_IN_RESET:
- 	case OCT_DEV_DROQ_INIT_DONE:
-+		tasklet_kill(&oct_priv->droq_tasklet);
- 		/* Wait for any pending operations */
- 		mdelay(100);
- 		for (i = 0; i < MAX_OCTEON_OUTPUT_QUEUES(oct); i++) {
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+index 322806fbfe2bb..b63117d7a9805 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+@@ -184,6 +184,30 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
+ 	return 0;
+ }
+ 
++static void sparx5_cpu_copy_ena(struct sparx5 *spx5, u16 pgid, bool enable)
++{
++	spx5_rmw(ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA_SET(enable),
++		 ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA, spx5,
++		 ANA_AC_PGID_MISC_CFG(pgid));
++}
++
++static void sparx5_mdb_flush(struct sparx5 *sparx5)
++{
++	struct sparx5_mdb_entry *entry, *tmp;
++
++	mutex_lock(&sparx5->mdb_lock);
++	list_for_each_entry_safe(entry, tmp, &sparx5->mdb_entries, list) {
++		if (entry->cpu_copy)
++			sparx5_cpu_copy_ena(sparx5, entry->pgid_idx, false);
++		sparx5_pgid_clear(sparx5, entry->pgid_idx);
++		sparx5_mact_forget(sparx5, entry->addr, entry->vid);
++		list_del(&entry->list);
++		sparx5_pgid_free(sparx5, entry->pgid_idx);
++		kfree(entry);
++	}
++	mutex_unlock(&sparx5->mdb_lock);
++}
++
+ static int sparx5_port_bridge_join(struct sparx5_port *port,
+ 				   struct net_device *bridge,
+ 				   struct netlink_ext_ack *extack)
+@@ -207,7 +231,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
+ 
+ 	set_bit(port->portno, sparx5->bridge_mask);
+ 
+-	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
++	err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
++					    &sparx5->switchdev_blocking_nb,
+ 					    false, extack);
+ 	if (err)
+ 		goto err_switchdev_offload;
+@@ -233,6 +258,10 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
+ 
+ err_switchdev_offload:
+ 	clear_bit(port->portno, sparx5->bridge_mask);
++	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
++		sparx5_mdb_flush(sparx5);
++		sparx5->hw_bridge_dev = NULL;
++	}
+ 	return err;
+ }
+ 
+@@ -248,6 +277,7 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
+ 	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
+ 		/* L3 offload has no datapath left on this bridge. */
+ 		sparx5_rr_bridge_legs_flush(sparx5, bridge);
++		sparx5_mdb_flush(sparx5);
+ 		sparx5->hw_bridge_dev = NULL;
+ 	}
+ 
+@@ -553,13 +583,6 @@ static struct sparx5_mdb_entry *sparx5_mdb_get_entry(struct sparx5 *sparx5,
+ 	return found;
+ }
+ 
+-static void sparx5_cpu_copy_ena(struct sparx5 *spx5, u16 pgid, bool enable)
+-{
+-	spx5_rmw(ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA_SET(enable),
+-		 ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA, spx5,
+-		 ANA_AC_PGID_MISC_CFG(pgid));
+-}
+-
+ static int sparx5_handle_port_mdb_add(struct net_device *dev,
+ 				      struct notifier_block *nb,
+ 				      const struct switchdev_obj_port_mdb *v)
+@@ -574,6 +597,9 @@ static int sparx5_handle_port_mdb_add(struct net_device *dev,
+ 	if (!sparx5_netdevice_check(dev))
+ 		return -EOPNOTSUPP;
+ 
++	if (!spx5->hw_bridge_dev)
++		return 0;
++
+ 	is_host = netif_is_bridge_master(v->obj.orig_dev);
+ 
+ 	/* When VLAN unaware the vlan value is not parsed and we receive vid 0.
+@@ -630,6 +656,9 @@ static int sparx5_handle_port_mdb_del(struct net_device *dev,
+ 	if (!sparx5_netdevice_check(dev))
+ 		return -EOPNOTSUPP;
+ 
++	if (!spx5->hw_bridge_dev)
++		return 0;
++
+ 	is_host = netif_is_bridge_master(v->obj.orig_dev);
+ 
+ 	if (!br_vlan_enabled(spx5->hw_bridge_dev))
+@@ -672,6 +701,9 @@ static int sparx5_handle_port_obj_add(struct net_device *dev,
+ 	const struct switchdev_obj *obj = info->obj;
+ 	int err;
+ 
++	if (info->info.ctx && info->info.ctx != netdev_priv(dev))
++		return 0;
++
+ 	switch (obj->id) {
+ 	case SWITCHDEV_OBJ_ID_PORT_VLAN:
+ 		err = sparx5_handle_port_vlan_add(dev, nb,
+@@ -774,6 +806,7 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+ 	int err;
+ 
+ 	s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
++	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+ 	err = register_netdevice_notifier(&s5->netdevice_nb);
+ 	if (err)
+ 		return err;
+@@ -783,7 +816,6 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+ 	if (err)
+ 		goto err_switchdev_nb;
+ 
+-	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+ 	err = register_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
+ 	if (err)
+ 		goto err_switchdev_blocking_nb;
+
+---
+base-commit: c6178d99575e0f97246ac255c7b086393bb6af90
+change-id: 20261123-sparx5-mdb-bridge-leave-db49b15ac354
+
+Best regards,
 -- 
-2.43.0
+Daniel Machon <daniel.machon@microchip.com>
 
