@@ -1,99 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796825121;
-	b=L8NY894B6AwY6bBhONb9nTkuCC3+jb6fe/Gv/CS5YUk1JrBW7yZVlkfyDg2s/iyEFCB+
-	 2G5esFAOmbhP26/y8MFStSzgTYXz3HHOkqTskQbvZc3jWyJ0w6KTFBWMN3/Ko7U0nKVvE
-	 Vlor8sa6SWcK77LWaOX5CQtfPUdxw3xPBPs4Xu1SSzvp8YRx9GWsTKNHGqzJJwfIhDruB
-	 LmHdxp7Xx0r119MwXYo/dkX3DdALjxYyDWECD5AeAGEsX0+qZXtJshxTVOaQPsATgEJjU
-	 EqSp2PKXFJSSt8M8lD3e7EqWka+fIpeXAtniQng+12txz78TJJEz+GtNi8MwJYNhSoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825121;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796825185;
+	b=ooXy0xEpwD4MIiCqrmOWg87FQ2HcvXMZFTdQ5dGgy+lY6V8x5QHYv+g1fe0ymhFPHrZP
+	 tLiKP06YKdT+xuzjNqTz+O0Xo03X2RiHmq1UogenkjtSRwRGxCjriI/zB2SOflKQnkR+c
+	 lubLN5AXRrSklrgUewRVAxozIgRPWYYPpGQ/QZ/tYU/aW5CBW7YVnwQBAAEdyVcdER301
+	 sru5Efiwmzia+fqi6wpcivfJwhZxXtP9H+3H7UbhVkT8uC7nI6CEeiFzixel//g8xZIkq
+	 nnaw1vUEResfYj89tCvWweizbiDNPIExAcP/XfeYdp0JrGg0M7MBvZ8QJBPWP96JSdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825185;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0YXnO9ZZuCvDnzQj/yStv//Afx7KGQBYbDXSU58X9xw=;
-	b=eD/raONoy4ofUBlia+sM6jfUdF4+s4AXC5n/jGeU84a+Y5q1ZC8cqmHPSOhPfEuT2rsb
-	 0NHOeryVaeefHyL8lwX/BdFmSqJsA/unw/Sav7zmRL0hy9b7QGdGDWZMB4hJyh6pHMBTi
-	 fWUlvxRACUKl3Imnbtywm+AHtfy8tOClL8TOtcqCsQAPLjAFdKU0hf/XBaT+JPwHuEJop
-	 JTayD59GzZBPmHEDlMNHkeNhyg8PqCPYBUb+/SKQC4wxIpvTS+2w3AhBys5I5nUDaACyc
-	 Wm74q/SB7wdxMGG1hlJysgzcg4nNnLU7zXNv2/ceaQbVtRZD0e3OLWt+QBbqwrkN7GQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=ewKkcRW3HlAb+KHix2DgC1JFv3gzH/tqphapVq9pIa8=;
+	b=W9o5uLXVUZXRmQdu8hjwObMpEmvgZUd7FXULNPDpA0YpBNdCwuDAUbAfDTfH3IGOHVgX
+	 dHxX9ms6CN3i1Wx/nDhmtRJChVnZO9eQ0+71s32gxMb2ee5dybRPGgzQ9dPZPYLTAjOqp
+	 UFeRJi3wpouJjwEC4+GDG+E3NpgSW/anmq+wj4cJEXSki3FJfTKPSYCw91moJheHMQWsZ
+	 UoQ1XZTlELNAWSEN/u5at+qBmPvRhEUTjOGesR40s2SOBw+rEGsadtmK5UApUCWpELhaS
+	 y2PEaETZSnYO/eqzr7aAiwesZsBxAvdbxbEPsgGAheyY+5Iz6sebvYsg0t6gJ47L2BQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bj5pthLj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osTa7ad5;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597D2606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:05:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 597D2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC44606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC44606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bj5pthLj
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-86288992de5so658737a34.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 06:05:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796825120; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DPGI/xkToKWZuPaU47ASKxhL2kk6rCSvGhKKeCP2KaZkaPybEgnEm69Ontdec28ttu
-         UeKZE7hy4t+XkMvKpn3Ayy4i0FbO5zMxrxkLMTTFtYjEKv6U6BEx3w8u8gUrKUOrUbCh
-         n5vzWFqsd+KM8xwbNKXGbQs6a7ELC1AVNUdTXKAq4+uoVPSeBz+1XV5ee9h/2mu529w6
-         X3pZp0DDVgLizejhSLzl/Awq8jYQvEwctmYbPlMDSHTJSK4m+EP5kPs6ArcfoVgga7GA
-         76Pwl9jtSBfLFNBfb63uz2vwiCNsUr9DKcy0c1gq860CiIAUX5uW8uI9q4YHLNpoJ/C3
-         iZ3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0YXnO9ZZuCvDnzQj/yStv//Afx7KGQBYbDXSU58X9xw=;
-        fh=OM2DYvhS4rMKot+KO9llsQkHkrkhSpbuGZ/iERpF2e4=;
-        b=kKNbjB7bPpvG4SRKAZaTvJGdGKRNVmIcgdiGHwLT4CWid3Tkc6Itns3w0264RPifs9
-         bf2zXFX6i15vDDT9Hv3BnmcX5dzlb5uBSUEt9IhgEg/zcbj3sx7JjnFn+A+YMVeU5ziy
-         3i9Y5UyEjnv99PTBBsRqOkkbGvfGu/y1HAakS+NsdkFmMS005KqVPzvad7ougoW8kRsu
-         qBIAJfgjt/ukCpM+/fwwiC6wjW6IComQxzEMCFB7IMX6YIFWIN/QjdHsaFzZ1GZABPBz
-         XPecf0scxOwPegG9PUSTNRCklNnBg8W8HxZGub+Jbtg4Ryxhl1kxtq9KRKEPepJrXwkw
-         R4KQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osTa7ad5
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e07f81c279so650009b3a.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 06:06:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796825120; x=1797429920; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0YXnO9ZZuCvDnzQj/yStv//Afx7KGQBYbDXSU58X9xw=;
-        b=bj5pthLjKGhICQlcXMuHfWUYqHQ+UcXhNZLlIkB+9LXuScp/HnPF+ftDRA7z65c+Mz
-         YrK/3zGTlxH90oASJwoYEtGuZO9NFD5rfjWarCvpr0aPzYW0dwBlhG1lEimBpMfC88K0
-         5elYlJlmVhFxf7p2y3AVBGT84Ogr6ZMrZSFVg408iq0woQFr1MXknkYnMTuKgqxaTaZa
-         kr4yexto07fEd5aF1iwusUonFXS/n4TBCZ1iYQaEh3G8x4c534P3l+WJmEgcRmIK0wG5
-         Ijx7p+fvyW3yk3IXezSjL/0FrkFR/PTZYTazZnCdps11MRz/6KGK0dzWp6OFA4uqXY/i
-         X7gA==
+        d=gmail.com; s=20260707; t=1796825184; x=1797429984; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ewKkcRW3HlAb+KHix2DgC1JFv3gzH/tqphapVq9pIa8=;
+        b=osTa7ad54fhyChqCaeU9o+33+Ajq/uM2TcOIWBhOFAKNThtiUqf2MTb2Kd5nVe7j5B
+         ErLmnJG8tIhjmYqpJxEYGl14O5KRtvTxmYIu9EFw0BIqG8BtM8JaY1D8pSr+RArQ5iMv
+         xacRZWeghVu9Ixdccs799qSxXsp/MxhhEMAGq4VnP/ZpVq/mPEQQvplG1DVE+9ZvXAAM
+         amB8mJQzPFohWS2BnvU5el1xEs3tbd7utOqyJyrwIe6vkvnhxzIvBO+ECts0CRll1e1E
+         DNT86rTSciPoa1HnUVQKeJT/kiVtZkDSNMVuq6wi4sDLSOHjz3EllActZhOnDQM0wdd+
+         z7uQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825120; x=1797429920;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0YXnO9ZZuCvDnzQj/yStv//Afx7KGQBYbDXSU58X9xw=;
-        b=jvidc/A1hqNd8IVMgxTVEJieyeikCSv+pwp2H9/UKv2R2tZUIJDu652gKwNGCr1ANl
-         JA1+8q6nxx6laC/lqvFCD8fiOOWOnXHOmq7lfYO7Bp3QMkWt7MjpFYj5Co62IClXfdS/
-         iIzmh45mNa30ef3YA7Q3Rq0LSRkEpwnyP/XU6NQRknENrcjOHs12ROrHAXFQSlviXjv1
-         xWOMvPUY9cHhDF4EYDnMseGsl27yNHIcHBOgdfiwJa5hgzORN8N4L5XRr3XwFmQSHpWW
-         W0fPO9NxlO2voLdgLo04BJTg6egqtHEZKc3ptYXzpyYpYWqFp4Ins/B0eC9PxEXZoe5H
-         CAOQ==
-X-Gm-Message-State: APuU4Z9c+4nX+lPnXbJD93z+jDfPLBWZnM2zfQhzBHz/COZQoOJXEpC7
-	OA6gTXsoV2cZKMej0Fh8UkVEd0ghiSIpT3n2LAIkSOiEt6aPQbY0x/CqHoqd8ndUEpnmOTXt8+2
-	clyfP3sLqX58NPVmAMNpznqUIWTou3IQ=
-X-Gm-Gg: AZFdTZehR/7B9fYHlyqdcnmwED1gzy0dJ6mrfs5vua0X2qBHTWQXCU6/wteYSBsEgUL
-	Bw4K3XVryiCgkLUdxe794tnXFjhzlpqhSK7QUmWA7TM8rAxQN3dgVXQeO8E+URZqr0BC2TC84lr
-	tdXtEMcYPnHPuaIzYmqSNHaKoi7pIOS6RYza7Stngv40bIu0S03dmUVdYuewmXo1XViI/CpJulh
-	ytHEOVY4sn1Lir06jH+0g4ECnYhxXE6DXBl13hqicrtUnkrX4LVwmJSVtEet4RoClL6meMQ0MjG
-	reSOcCxVLEihpVf8wNg5j6zNh5rKg7eezXuroTiJobPRL2Bbw8Ht+8q5ai6dZNb9O6MjSKbg49F
-	vtvrfXTucOciKEOKNFQhwQtAHnsRg/srAlNxF
-X-Received: by 2002:a05:6830:a14d:20b0:862:bb95:4148 with SMTP id
- 46e09a7af769-8642a2ec07dmr2549383a34.33.1796825120209; Wed, 09 Dec 2026
- 06:05:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796825184; x=1797429984;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ewKkcRW3HlAb+KHix2DgC1JFv3gzH/tqphapVq9pIa8=;
+        b=kOQ7pqhkInVfopS8B2lI7nE3gXALtaOl4RNnCAy8a8EdNyoMHT6KSY8bp0JqvhvAZq
+         9LIbeCVH7YXUF3YtWgxbRJoyeT5t6VHY1znZLwRT9VLA+KP8ZYxwzx7JXJXKu9yl8Ae2
+         blULEsenPJVahxnrlGLwdxD6ZFzMiFCPjRCR4UPq3pUVYUZxa8AI0/CPasg9g9z8JunU
+         IKH3DX4QqYFqWHEcZ0teAFyHCSmT0PW016lOdIPB8pf8yXwrsXBpy8a7X3jtnsyuoiVG
+         v+4Ge/0tkwv/u8AhP9w0UxGxALvAdx3Rt0qoDqOuYTi46h4qMrPhr600oOx2bGw7uH//
+         3Btg==
+X-Forwarded-Encrypted: i=1; AL+hErEBxLy0d/CxHDi+xT6Jz5eTsr0GV+yThqqLjgB5DhlU8qCXmzeHfejhXa1R2wdPojKY/q/9PA8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4fx008yO/rsdEBXqsb4VaNMU1swRML03ExcECQBoDrPcm9Wnj
+	+BdvGXQnCLQJvIJEFfj6QjtA4zdllmJ/5MTncTYBg4o6r2nm8KMzZW2lbkbslA==
+X-Gm-Gg: AZFdTZcLiK1hhec9vE35loHoL24GZoP4KVkyO/y6F5mYWPQGU4QkwjY/jTBfsrZb7c3
+	MWU1IkoSwsU12wDgJiTS5qZnt7Q8zokVz/z+u2twQYmyQ6lnE7PGSZT/51CElbMctqEZ33ACJLS
+	H985SzWZHeK8S37KcnuMXGusAl7icG1akkslvuV4VogJ4J0oD4lR0FFKDXwBgPnGSyJ+oy8k14n
+	72kWA1PxWbJDBbIQC9O5VdHtAmiM6cHrgHw3bdAAz6ZJzzxCkcd+PKOus7XucsypVKMCNhDW609
+	ITwntGFVPM/7Q/NIlmNg93Bsd32pvSxrzn1GjBtCxZj1O7tonOuCV2OqUC5SfSbFMlsB4DnJvYp
+	E8GsuO0MM4OupJtUkpYkNY9c4aG7vSSCR90eUgFgp/mx/M0Gj7poCcGjBDYBXLXIP8ujJyGtrjy
+	yP7aunNCpmLA4RIqZJ0lpKpDFBFOzD9yz3seSjVyeem2zLnzoCW4O3WuEmfKDdVqK1AzjTyZXno
+	Ogtn1Frvb2QGYCAUVFt7qrcuRUirBdZG9wk1YyDZl2nhVJ5Dsx/D7ZULBHPwn9eIC0TQgqfxqPy
+	laRqQ1+HKu74HpfoTNcCeZBwKNqh3xqwmiUJL4J6
+X-Received: by 2002:a05:6a00:3c93:b0:882:7bed:3b3b with SMTP id d2e1a72fcca58-8e5000a2af4mr2914621b3a.36.1796825183848;
+        Wed, 09 Dec 2026 06:06:23 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm1728106b3a.54.2026.12.09.06.06.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:06:22 -0800 (PST)
+Subject: [PATCH iwl-net] i40e: use 5000baseT in the 5G entry of i40e_speed_lut
+From: Alex Guo <alexguo1023@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Mateusz Palczewski <mateusz.palczewski@intel.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 14:06:16 +0000
+Message-ID: <179682517631.1752025.8370989447810280025@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,46 +95,47 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261208164929.73330-1-stephen@networkplumber.org>
-In-Reply-To: <20261208164929.73330-1-stephen@networkplumber.org>
-From: Eyal Birger <eyal.birger@gmail.com>
-Date: Wed, 9 Dec 2026 06:04:26 -0800
-X-Gm-Features: Aa3M54qR6KQun6qG_ZDs9N68Qj6H38WIOQ8AyceoWo69qf9Wno5KiDneKNevTp0
-Message-ID: <CAHsH6Gvjnh=yBw3vizbL3x0CXpymJs7xBYOb8KPfiQ=SgjjpZg@mail.gmail.com>
-Subject: Re: [PATCH net-next] net/sched: Retire ipt ematch
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, 
-	Jamal Hadi Salim <jhs@mojatatu.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 8:49=E2=80=AFAM Stephen Hemminger
-<stephen@networkplumber.org> wrote:
->
-> Found while cleaning up stale xtables support in iproute2: the ipt
-> ematch has not worked in two years, and nothing in tdc exercises it.
->
-> Since iptables v1.8.11, xtables_free_opts() frees xt_params->opts
-> unconditionally. iproute2 points that at a static array, so tc aborts
-> in free() before sending a single netlink message:
->
->   free(): invalid size
->
-> The only reports since have come from scanners, not users. Commit
-> 94cea342e891 ("net: sched: em_ipt: validate hook value from netlink")
-> came from a security audit, reached by writing the netlink attributes
-> directly rather than through tc. The last feature change was in 2019.
->
-> Retire it rather than fix a frontend nobody has missed. The iproute2
-> side is being removed in parallel.
->
-> TCF_EM_IPT is kept in the uapi header and marked obsoleted, as was done
-> for TCA_ACT_IPT in commit ba24ea129126 ("net/sched: Retire ipt action").
+In i40e_speed_to_link_speed(), the SPEED_5000 row of i40e_speed_lut checks
+for ETHTOOL_LINK_MODE_2500baseT_Full_BIT, a copy-paste slip from the
+SPEED_2500 row. When a user forces 5000 Mb/s with autonegotiation off, a
+port that supports 5000baseT_Full but not 2500baseT_Full gets
+I40E_LINK_SPEED_UNKNOWN, i40e_set_link_ksettings() logs 'Given speed is
+not supported' and returns -EOPNOTSUPP. Conversely, a port that only
+supports 2500baseT would wrongly pass the 5G check.
 
-Thanks!
+Check for 5000baseT_Full in the 5G row.
 
-it was useful at the time but indeed better to remove than leave as
-scanner food.
+Fixes: 7f72d923149c ("i40e: Add support for ethtool -s <interface> speed <speed in Mb>")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-Acked-by: Eyal Birger <eyal.birger@gmail.com>
+Evidence that the bug can trigger:
+i40e_set_link_ksettings() -> i40e_speed_to_link_speed(5000, ks): the SPEED_5000 row 
+tests 2500baseT_Full in ks->link_modes.supported (i40e_ethtool.c:1188). Real NBASE-T 
+parts support both, so the wrong result is only seen on ports that advertise 5000baseT 
+without 2500baseT or vice versa.
+
+Similar fixes:
+- No close historical fix found; i40e_ethtool.c itself uses 5000baseT_Full for the 
+5G bits elsewhere (lines 863, 876, 1386).
+
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index 6a992df06fa1..5a4d3dea3f2c 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -1185,7 +1185,7 @@ i40e_speed_to_link_speed(__u32 speed, const struct ethtool_link_ksettings *ks)
+ 		{SPEED_20000, I40E_LINK_SPEED_20GB,
+ 		 {I40E_LBIT(20000baseKR2)} },
+ 		{SPEED_2500, I40E_LINK_SPEED_2_5GB, {I40E_LBIT(2500baseT)} },
+-		{SPEED_5000, I40E_LINK_SPEED_5GB, {I40E_LBIT(2500baseT)} }
++		{SPEED_5000, I40E_LINK_SPEED_5GB, {I40E_LBIT(5000baseT)} }
+ #undef I40E_LBIT
+ };
+ 
+-- 
+2.43.0
+
