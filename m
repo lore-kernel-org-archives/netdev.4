@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782509;
-	b=ylbJ2zdhqFcB4pPtHUHj68SjAE60mD9bFRitFPsnaXZWEGXfPNWJWcanI5K2p0uzP1KN
-	 077U9CGqz5QemjwKf7MtDS+UDkya39VKvhM8eceLlfH12lD6AiRQE4kAXhKAKzMR0jMvc
-	 xY3CAVchuuUWm/lAaQV1D4v3kQn59rw1E6Jg8ATOdearjFn1SxRrWnZNFmBBLN0zzN9G0
-	 61nvBceUpTwpSl9u+/K4QOpKrALQBqFP5VMF8lPW1rwW+1H/slAoTqx/ePRJlgIiwgsUi
-	 yi9xbEm3ftowo7wwsQByAn0hmNNMp6/YSn0mIwoJpIt4uUstM3M3gy+o6PKKJNvCW4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782509;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796782542;
+	b=meu9pWBhH3TM8GP8rWlSvxxbg5ijl3zS1NzR8d0HNacwofw2P7HmwC3tYOIyVh+5297s
+	 uAon49Em11iyrdAWjFsgs0jWzF6V6xJlFTArKk12C6YvYSsN/+8R3V1QKd2WhkoOxh+Xa
+	 LrxNJlBwJBKGJlAX/zMeyluvx9y5y8lcxWiCgnbmcHgcBnohfKn9DQM9DGkJ0IxZ/2T2Q
+	 Sy4EQPGcjV/rg4PzyB81jNoWFYOoFBKFSHsk3p1igp88IHcGGng6NZc7Eskyo7OTKsTkW
+	 xNCMSQY3wTA1wYUw4Mlrtd8vupTXLb+DVftB6pcv52UtE3SZu2D3QpokT9C7R/eaJng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9j+j2rD3+UVTd+CHcn/T6tVKboVAeptHR9qdCSJvHoA=;
-	b=RBNcylPLZ009zs4eplm+lJozQVhQCN0GoEiv6waXiJl0SLuhopj09FE7K1kfqSswjLWc
-	 /BDn4Wg2AgpwWZtfMctR50xrQb5E0NL4YDkgR+CoMdFzfmYpRU8Jd8Dy8ZmFlxCTAHc43
-	 WLAH+Eyxxp5RcFHTUqiBrQOeo8+rx7baRdp1dSDdtZYBKUlHK2k+qjphqWe6hNIkUQLqU
-	 Z/09PkGGAOQWd+IuSRaM2j8y/PaXuZWe4s/FKUDXUk+UmGEe2rCP5gA0w8UI9QRmf21DJ
-	 9Aw1siOQyRE9IWW9h03ZRm50jaII3hci+zZfRd4Vs3p5aywWMj0YhRbere7nvyJ44NQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
+	b=Ma6tnGBZNgNtfaPIW/IqPbPoB8S02+8z9d8gt32LRY6YsnlIw+G8RqMUhKwKDLUrTe9e
+	 BuVcewYbdGicHCIGV5pNQ2CMNWq+t4A5484Uhmt7ltP1ZxP/PImi+NVSqUQYy57aiMbuG
+	 ALU1HycX/sUTJbm5q63NS6aXlkbEaeUYUT3AVBBHII20mq9UiOoT4D0SdzB225zI2UKdv
+	 xMVabzqGCm9lMHYdgm0KCs6Tn6GJOdnX6h0c6tiRb5Uihx4VdyZwgIpY6Tc4Iph3f+uWf
+	 0h6+SwWp2raIxH5guW6OWHfhP8DYXTX3CRdrrVyvMiGg1fHF6o+OWXtg0Ue98a/V+Ug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lV6UqKxU;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e9ndUKrT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2D1606A330
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED2D1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E01606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E01606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lV6UqKxU
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f3fd180b58so3768535ad.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:15:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e9ndUKrT
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-54492d8a988so116281cf.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:15:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796782541; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SKwECo3ENw8QbxZx7rHaM/JawXsF0roem36I2csKReKPeoBGoZPCvebLxBP4dPNFyM
+         ei/rr5DmZcnZSEF4U9Ml2ffiU3EtiZ217KzV76PsAeq/gG/jzHk2L/9FYsFaW11qNFoc
+         mVfJAwGAR23OAFBXqktvfXmFei3iXV3rCQWCjMkq13TDuwip3LNK0uLqa1BVXCYORhaX
+         Q4GuSMI3FPwkbBWDbfW6MjdtdPW097Q3u5UlZZiiKq9+M6y5B7jZIequr36xTGDOu83/
+         6+NjIbbKxc+LSlaCjl1gGanMl2rikUc6vEKp238XXix6S2wN+fSrg0tnZfwuXg4SOIng
+         usGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
+        fh=lOhRavQSgAnQkfiXJIlR7UU/WVUJAC8BpDFpnNXawtM=;
+        b=mBNUShRgy7Jkve32RP/gOMypjer2SR32skKZL82sDlQUbhJoh41KFiDdC6+EhUuCjT
+         r2aTF6VMVwKInIEOX2PJ6bt7HV4O/hi2nKchy+XETTJGPv9vyEizQCNoxhM63FjycTWt
+         yTdggY+ILXQ1N81F7pjoc7I8jGbvKc2Miu/DW4vq3cO+AY7R1jFMVUxkSc5h+5SJ68PZ
+         3IYAkEj1JsohA/L8w3jKYIq0COgqj/gZyYIPj/Y2PhNB891zDVIscdEBye1ofOTP/SQK
+         whTA21ohlmCpQH9Ga7qU8Y6tm63YQYuwrUZfkJYwte3+fXiHJAD3k3PC6cs1ofwqMgpG
+         Ob5A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796782508; x=1797387308; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9j+j2rD3+UVTd+CHcn/T6tVKboVAeptHR9qdCSJvHoA=;
-        b=lV6UqKxUUXio0rIo5Di0f/+DlKWXdQJ5pD4dDUrHUF75rb/bYw5YUKpsG5/kcq3AxJ
-         PPVZwM9ZKP7d0CYR+0TxSFOZVfXOQzxj5l65tb/frjjWvGT04wXwCVOxEmjLxuNzRFuS
-         kHKy6JkxHakY+NAuiG3qlLN3rQOQr5oC6tcXmq8ePaamhfqJfEg1onkoI5sg8RgETm8g
-         ikQQjBjBUz3+QMP8xPlHSjF7CWCAGgPe6FR8DJFebB/f0RhUfEXTNDxoVXmHGEHTPvZE
-         3MnsynrHCucq37LX0od+JWoUUkU7d956/WGuH0sYSo9gaFmIBQhKDsPYJ40T7YgT7WWr
-         LVnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782508; x=1797387308;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796782541; x=1797387341; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9j+j2rD3+UVTd+CHcn/T6tVKboVAeptHR9qdCSJvHoA=;
-        b=nnyj2VDHGKGnQjNPNLV7ftVpw964C14DRExpfz6pKV8yPQaxTDR4uo+yla6Ohd3khg
-         2KQD0en11vbbTVdLACZz4mYC8CJo+JtVXGzxlPS4bo/7j3tz2BGA482j5P0QMFboEeiG
-         U8ipsPKW2UMVU9Qcxslzz3TJIG4QxPeM8A4LRSGn0J9KF/rLtDQjuFI3IDiiA/RXsRMx
-         0m3Vq+h4vXT1Dw4Npkds2zKEZ8JKqfL8BVNCT4OcImipHJRMKNR5BONFrosGzJhlUzBN
-         JL2MzqMfPP0cOdPtrtti+Lf5iWEIyZbafwKfVwXDvW+lJwRvMCVtoNEH0gRLIVNQ8IDK
-         thBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJNhSnvUIwQIVtMUc+ruyzwfqKolQKZdm1GK8JzC6Qhcjg8cXOE1WsxHUOFn4dEefBCHqCgUw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JWb4G6IuHJjGx05GRFcJPsaMZEYbuuFZiywNSTrHwY79BwFVv
-	ipvZroHV9u+nbcpAGe+oL6zZxWy8j4ZK+5s2X76LeGy5tUr147iRI8QnSDgGMJlResw62jnGRId
-	tC0EppQ==
-X-Received: from plbka15.prod.google.com ([2002:a17:903:334f:b0:2ef:e05b:2c56])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1984:b0:2e6:1c21:158d
- with SMTP id d9443c01a7336-2f42c53b47emr13408815ad.50.1796782508063; Tue, 08
- Dec 2026 18:15:08 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:15:07 +0900
-In-Reply-To: <179670353297.3148.14292862924422584427@kernel.org>
+        bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
+        b=e9ndUKrTPGWs9tcjl5uXM75rnMCcgTetLtRr28Zp4svWPpMEfJePIaCFUheVRvd1f9
+         ZWD0Ht7pn65ErAEXMcF3e6s/Rj9+wjPPggI6Wgjyy7RK5w5kZRyPeReb26YZjyj+rJa2
+         yNr6u4wq3Io0V8d7XPtMUWKvE4ytzv7d0JGQ+VEirP/f/h/1XFmr561c5iXVvJsFsK9n
+         FkVUwXzv1KGq1/XnMrgOCNsxW1+7V3n7LTrgJM51kt4drPrkQn2z1LVOnseDfQG0nWPL
+         1l/eh2AXDLrj3lW1+pL2imFI8UclhAONx+G6e6mFodgt+8GfxTsSn0ChBMmSLcAki+cu
+         WrkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796782541; x=1797387341;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uKcTGlxDkoFovDA9NWEbGFjJbC6BbqB609Q5IFEcgrY=;
+        b=Zm8hwJ9ozPV+KbXjamDyfGJPQbMaM2adgQtZBZ5mshf+TuKVJD7IywrHh/a/8Pw6ia
+         1h6VJj4gGNWGPhJjCQG2InoiPBWWevCj+S50BqsayklugHnaORoDJgXtkUj9xG0UEaNf
+         uvX/SIF8Kt8q+s33gYHUwdZBzp6Xnw8zaRwqfxWHD2iKpjj4EtI9pfc7rMNa1S0THQXk
+         aGY85VZOsX3aSBsAdn0eRUkOTO1vNWXvGTULZApvJR5wm4fIlbQhEOzga8batbBgvkOL
+         9pkUQoFGgiLGdLTI8nBkCK1l75+sY6nHLD7PO4vHWCXZ9y5umuc0UavHBfuPDQwtjCnD
+         SKBw==
+X-Forwarded-Encrypted: i=1; AL+hErFC7iFK1W08+AClPVTehtKcVnUoFY6YTVWuY1oZNwJBeW0D8iH+mu18OigOtw7IBh2MpVvrfXY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/60z0UD0/LbbAfb9p01AGA9KnNMNPpvOXh3/Oq17y1HcEYYfiZ
+	KySDFwXmVTmsFGRJsCFxm8lNG1mRHB5qse/ousotK+B7syz4qa5o6/Kd4gJjTfxJiZ4sCpGT2p2
+	3QQ6e3ewAvmu9bZn6Dwtckpq4IOq6yliGdrNbR9I9
+X-Gm-Gg: AZFdTZewvVPtlra3QiRiPkwxUI4L92OVKxnTRaVXOCkr54tvLvbIgt3ByU1irlIcWv7
+	p4UnbGLp9vBL2pYgKdK2MEGOJ3nTGXilSZAhbZCoKbmNgi9CnZ4wXvJjh2kmSiz6jbcVsORhGu4
+	eJSEhsXD6VjxyE2FOi5kCC793YJ+OJTxk5IkgxzS7xAZwNwOZpdsVhvb92N87GPnP78vyWoLCFU
+	sq4elSBQe+yVQ8tXtk7TVknhQ/T+vH9MfOSbXiyRRymLzP/M8y3QecBulJaXKoay6emh+qckU0S
+	+Me1r1ijHsYr+pGK8S7dqwTsnH6zjJPt3+o0+w+9Ug0Jj2s2gZ+g+FWS98PRYUm2+KcEcpKCjQl
+	m8QoAkmiCApkkilvISo3YxQ8ET2MEJrwUdZq0dNYtVs6xMcXAGBnGZXjE66DBK9+LXIgBu+GISa
+	+cTeuhhJkaEdAaag==
+X-Received: by 2002:ac8:6f0f:0:b0:535:84ef:2e26 with SMTP id
+ d75a77b69052e-55e8059c70cmr2066421cf.7.1796782540134; Tue, 08 Dec 2026
+ 18:15:40 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,177 +103,42 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207031505.1813000-10-kuniyu@google.com> <179670353297.3148.14292862924422584427@kernel.org>
-Message-ID: <axi5bTz-Eypl9ngM@google.com>
-Subject: Re: [PATCH v2 net-next 09/10] selftest: packetdrill: Add tests for
- Generic PLB.
-From: Kuniyuki Iwashima <kuniyu@google.com>
+MIME-Version: 1.0
+References: <20261206062639.1384561-4-yuyanghuang@google.com> <179677606151.3148.10306343819741897300@kernel.org>
+In-Reply-To: <179677606151.3148.10306343819741897300@kernel.org>
+From: Yuyang Huang <yuyanghuang@google.com>
+Date: Wed, 9 Dec 2026 11:15:03 +0900
+X-Gm-Features: Aa3M54o-izrT2thyMZxrhx_6lOsZuHNFQzUZ13w-0yBxqIdmkCStZoSc77PTufE
+Message-ID: <CADXeF1GESs+Up2sdg0qUuAFhCgDG_tRaLhKBXgGrWHYCOo0L7w@mail.gmail.com>
+Subject: Re: [PATCH net-next 3/3] net: walk dev->mc under RCU in mc dump and dev_mcast
 To: netdev-bot+sashiko@kernel.org
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: davem@davemloft.net, aleksandr.loktionov@intel.com, andrew+netdev@lunn.ch, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	sdf.kernel@gmail.com, willemb@google.com, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 08 Dec 2026 04:18:52 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->=20
-> Low priority / nit picks for your consideration:
->=20
-> - [Low] Part A of tcp_plb_loss_tlp.pkt does not test the path its comment
->   names.
-> - [Low] tcp_plb_loss_rate.pkt claims to verify that the delivery-rate
->   drop causes the rehash, but its assertion would also pass about half=E2=
-=80=A6
->=20
-> --
->=20
-> selftest: packetdrill: Add tests for Generic PLB.
->=20
-> This adds three packetdrill tests for Generic PLB. The first checks that =
-a
-> sharp delivery-rate drop causes a rehash, and the second checks that PLB
-> is suspended after an RTO. The third checks that a spurious TLP does not
-> rehash but a real TLP loss does.
->=20
-> > diff --git a/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.=
-pkt b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
-> > new file mode 100644
-> > index 0000000000000..3b32807a528f5
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
->=20
-> [ ... ]
->=20
-> > +`./defaults.sh
-> > +sysctl -q net.ipv4.tcp_early_retrans=3D0
-> > +sysctl -q net.ipv4.tcp_plb_loss_rehash_prob=3D255`
->=20
-> [ ... ]
->=20
-> > +// Lose 5501:5601.
-> > +// 1st SACK at +.05 updates rate sample to 1 segment / 50ms with is_ap=
-p_limited =3D 0.
-> > +// 2nd SACK makes sacked_out =3D=3D 3 and enters Fast Recovery on the =
-5th recovery.
-> > + +.05 < . 1:1(0) ack 5501 win 320 <sack 5601:5701,nop,nop>
-> > +   +0 < . 1:1(0) ack 5501 win 320 <sack 5601:5901,nop,nop>
-> > +
-> > +// Rate-drop on 5th recovery triggers rehash:
-> > +// Fast retransmit has flowlabel 0x2 and tcpi_rehash =3D=3D 1.
-> > +   +0 > (flowlabel 0x2) . 5501:5601(100) ack 1
-> > +   +0 %{ assert tcpi_rehash =3D=3D 1, tcpi_rehash }%
->=20
+On Wed, Dec 09, 2026 at 12:27:41AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Can this drop a live entry from a multi-skb dump without setting
+> NLM_F_DUMP_INTR?
+
+[ ... ]
+
+> The commit message says "Changes between rounds are still flagged with
+> NLM_F_DUMP_INTR through dev_mc_genid". Does that still hold for changes
+> made during the last round?
+
+Right, a change during the last round can be missed, because the
+reader may see the removal before the dev_mc_genid bump.
+
+IPv4 and IPv6 address dumps work the same way. They walk the list
+under RCU and bump the genid after the unlink, so NLM_F_DUMP_INTR is
+best effort there too. I will fix the commit message in v2.
+
 > [Severity: Low]
-> Does this assertion really show that the rate drop caused the rehash?
->=20
-> With tcp_plb_loss_rehash_prob=3D255 and plb_rehash still 0 at the 5th
-> recovery, tcp_plb_check_rehash_loss() in net/ipv4/tcp_plb.c computes:
->=20
-> 	if (tp->plb_rehash < 2)
-> 		floor =3D base_prob >> 1;
-> 	else
-> 		floor =3D base_prob >> 3;
->=20
-> 	prob =3D max(rate_prob, floor);
-> 	if (get_random_u32_below(255) >=3D prob)
-> 		return;
->=20
-> That makes floor 127, so the flow is rehashed with probability 127/255
-> (about 50%) even when rate_prob is 0.
->=20
-> If a regression left rate_prob at 0, this check would still pass in about
-> half of the runs. Examples would be plb_max_rate never being updated in
-> tcp_rate_gen(), a units mismatch between cur_rate and max_rate, or broken
-> deficit math. A single CI run could easily miss that.
->=20
-> The test also has no negative control, i.e. a 5th recovery without a shar=
-p
-> rate drop that keeps flowlabel 0x1. Without one, the test can't tell "rat=
-e
-> drop causes rehash" apart from "the recovery count threshold plus the
-> floor causes rehash".
->=20
-> Would it be possible to make the rate-driven outcome deterministic here?
-> Adding a contrasting case would also help.
+> The commit message says "An entry whose refcount reached 0 is about to
+> be unlinked". Is that true for every writer of ha->refcount on dev->mc?
 
-No, then the test would get flaky.
-
-
->=20
-> > diff --git a/tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.p=
-kt b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.pkt
-> > new file mode 100644
-> > index 0000000000000..1de36dcfc13fc
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.pkt
->=20
-> [ ... ]
->=20
-> > +// Part A: DSACK TLP (no actual loss) must NOT call tcp_plb_check_reha=
-sh_loss().
-> > +// cwnd =3D=3D 9. Write 9 + 2 =3D 11 segments (1100B) so Batch 2 (5501=
-:5701, 200B)
-> > +// is clocked out with is_app_limited =3D 0.
-> > +   +0 write(4, ..., 1100) =3D 1100
-> > +   +0 > (flowlabel 0x1) . 4601:5501(900) ack 1
-> > + +.01 < . 1:1(0) ack 5501 win 320
-> > +   +0 > (flowlabel 0x1) P. 5501:5701(200) ack 1
-> > +
-> > +// With packets_out =3D=3D 2 > 1 and srtt =3D=3D 10ms, TLP probe fires
-> > +// at 2 * srtt + 2ms =3D 22ms:
-> > ++.018~+.040 > (flowlabel 0x1) P. 5601:5701(100) ack 1
-> > +
-> > +// Wait +.05 (< 210ms RTO) and ACK 5601 (1 segment / ~72ms with is_app=
-_limited =3D 0),
-> > +// rearming RTO while keeping tlp_high_seq =3D=3D 5701.
-> > + +.05 < . 1:1(0) ack 5601 win 320
-> > +
-> > +// Wait +.05 and receive DSACK. FLAG_DSACK_TLP skips tcp_plb_check_reh=
-ash_loss(),
-> > +// so plb_loss_recoveries stays 4 and no rehash occurs.
-> > + +.05 < . 1:1(0) ack 5701 win 320 <sack 5601:5701,nop,nop>
-> > +   +0 %{ assert tcpi_rehash =3D=3D 0, tcpi_rehash }%
->=20
-> [Severity: Low]
-> Is the FLAG_DSACK_TLP branch really what keeps this assertion from
-> failing?
->=20
-> The probe retransmits 5601:5701, so tlp_retrans is 1 and tlp_high_seq is
-> 5701. The DSACK ACK here is ack 5701, which equals tlp_high_seq.
->=20
-> In tcp_process_tlp_ack() in net/ipv4/tcp_input.c, only the after() branch
-> calls into PLB:
->=20
-> 	} else if (flag & FLAG_DSACK_TLP) {
-> 		/* This DSACK means original and TLP probe arrived; no loss */
-> 		tp->tlp_high_seq =3D 0;
-> 	} else if (after(ack, tp->tlp_high_seq)) {
-> 		...
-> 		tcp_plb_check_rehash_loss(sk);
->=20
-> Since after(5701, 5701) is false, tcp_plb_check_rehash_loss() can't be
-> reached from this ACK whatever the FLAG_DSACK_TLP check does.
->=20
-> If the FLAG_DSACK_TLP check were moved after the after() check, or
-> dropped, the tcpi_rehash =3D=3D 0 assertion would still pass. Part B woul=
-d
-> catch a fully removed DSACK branch, because tlp_high_seq would not be
-> cleared and no second probe would go out. It would not catch an ordering
-> regression.
->=20
-> The FLAG_DSACK_TLP branch only decides the outcome when the probe's DSACK
-> arrives together with a cumulative ACK beyond tlp_high_seq. One way to
-> cover that would be to send new data after the probe and then deliver a
-> combined ACK such as ack 6001 <sack 5801:5901>.
->=20
-> Should Part A cover that case? If not, the comment could be reworded so i=
-t
-> doesn't claim that FLAG_DSACK_TLP is what skips
-> tcp_plb_check_rehash_loss() here.
-
-I'll reword the comment.
+It seems i40e can store 0 on a live entry. The old code still printed it
+with 0 users, but the skip would hide it, which is a regression. I
+will send v2 patch to fix that.
