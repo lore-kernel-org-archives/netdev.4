@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839062;
-	b=Ot+DFH8KPVFrWDFwGOlUIvI1HI56jK6q5Y5qSLbYMNpSK5l2LPHcqxRGLYAdfG83OWWZ
-	 6nnEDzOKnMhj1NwmZeo+2+92w8Nfo/5580C3eIEYT/8oJ4paZojiaTeUjV0pw1xkpsO/e
-	 K18tNMrIBpv3xhrGHNNoGrKgeOczHmfBI8RmE4stNs+bKnDLzpdKh2Yyq8qKpeUH0fEmF
-	 GcWrP/X2eAZuC3pD9l4Me65quFPUYRL1K10B55u1DvzUQc7jWd+axeKUBcdHn3QNrXy4d
-	 taVJf+kaXZkMv4P3LWUqfNlFHXFjpLPhzSCswtyRrDtOV7iKCJ0JR3650caZRP+OTeg==
+	t=1796839242;
+	b=tTFg6rtDtrCLvBofmkISmjXyOPQ3kICbaKuHmlGF4nIiiL4YrPDRAmRNaQX3KF/aKSyO
+	 Zu9oESIp50OdYxGIkm7s6xi9u5qyNV/1WKlsMmjET64Y2A3Cp9xsBM2ZhGIzBAknF5KM/
+	 98hVcD1kHVerYYcy0dHw+8XclIarNWlbuQaxhLrNCuQN2cVuCY0I3gjpsT4tjxlmtMxsK
+	 NkBN0/vXI6P5zDpuBn5kim3B/nqnH63eykZE1INBwVwTMkTunPslxZs2a6k0FNozOaNGD
+	 6BcPqet4axFh1kFPnwSHuMm1zsZkg87y3QbUdzbyZS8j5cQZGQz/2+BvikdURgwB/pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839062;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MxYFM1W0NFaEc/9WI2GFR27beWvHqkLL0jVE9jOfK3I=;
-	b=kfEoTSa/tZa3v6r4GDP9x8tvtMJIjFDAbOIcajDF7wL5b9ByoKJcSWcYIrAQ1mDfOBfn
-	 I/YVylz0Lqf73HN9xWc43FPMJovxDD5z3B8kjqWwwefmOTOWytr0yi/fz4eipJF6PPJfm
-	 YirTEBPkDAidrwpNSoAAHWG7nFiCn1ZFJfibcuXdyxXsMhY2/GUKcftKZVfuyVUau9uey
-	 iWBTcw9JoalC32AJkKxsacnBu/C3YelAcil/9uWd+Yb54bPjkQfoVa2YbEd/D96vqVQUq
-	 /c6sGImq/NQEGgpXtv49b4E1NhQK4xMbU4Ez8puuxG34dk7lhTLHPJRpeGyJq6aTxOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839242;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YnGYYkvQwO3mwk9DdPf4nLOrTh2quoQ5sWnoiwb+6xA=;
+	b=N4yvSlCN0UJO+2FLRYiUoSbm0TE/b5APuM6CE+uguN4NHd5/qZMj+TIAOWXpeFKgWQtH
+	 olItVIJvDRl0b9Nqh8IZte90Y/GViyJRrboXDJYScYfxr7TYdUGJchKUq1EJMPUsSJayU
+	 fyNZwHoj4GaXmpa0eKiEsLHI9rYUkDHQAJxeQG3QngNk+2tIIpAyDlGG7qmAXWz8uoVLO
+	 8VN7CoChXpw07IsM/6kwq6XBidbQmjHrD+6MjWzVQ1g/x7lJ+sMfV9V6safk47TOYZXFe
+	 6spkpFiLVTYd3k5E4Z9RU+/GioVS2YWIGqdW3Pyt74y9nM9BlN25VULbNBDjMDfT1lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNXO4yAw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dhMHcY1U;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69F2606A31A;
-	Wed,  9 Dec 2026 17:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41240606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41240606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNXO4yAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7C11F0092B;
-	Wed,  9 Dec 2026 17:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839062;
-	bh=MxYFM1W0NFaEc/9WI2GFR27beWvHqkLL0jVE9jOfK3I=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=lNXO4yAwpy4+xFNPEqoqi1GXNiG3qSSkTP4OR+mLJfbJnLTf5PT3OUiiBUgGeImWw
-	 rjKpJp6yJML4N6XQWV+dOL5i8bELQV5yhjGAmocEorG4VtZ4def191JEAh9NIgj1Qu
-	 nyuAFZTGD1kfXSI7+v8AsDi4yk1MTHTTvcavkp6jQtcTerD0T45kWjGnfFG/0PRPJt
-	 ryfYSThorzKqNlI7riw0UJEmC9NoNiiyJ8HhYjG7c7vHeAj0fgO05udz10E74HUKSt
-	 it8/zRqjFsaP0Bw+5f+8yYzQ/DOpMJw+panNBTnmI5wbdlaGVOdSt+OBop4iWMNj/X
-	 NMuj+cMmw8Fiw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
- Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
- <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
- <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
- <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
- "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 13/15] net/mlx5e: Test for XDP-only pages
- per RQ
-In-Reply-To: <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-14-bjorn@kernel.org>
- <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
-Date: Wed, 09 Dec 2026 18:57:39 +0100
-Message-ID: <87fqw6wd4c.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dhMHcY1U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796839240;
+	bh=fBkBdm/vf6Q0FPyPGx34+Za712pHrjrOVp1Q9D03bE0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=dhMHcY1UDf6hKCMCndrq53xUW2O+2MMD4C18nuuXrSolyRXgrstx4ddy2Gclq2Ro0
+	 BAWaoT7AU9PKz1RxnWn+I0fpYIwwoxFO3owQDyEYwuFppqtB1RY/IQxq+1UxvIxaGs
+	 A/lM5I3O9W3Ymb9pTmfEn9Nr5bYOq+GvnYLra1GohlRsikKCelkvTBQHRn8EKEj2r4
+	 0D4Y/OsYnmtcH8BGUX4FBAnPJh3eESF1maY2UsHbitO9A3oUh9KL0sQtBCYH+1yHV6
+	 Bbq2lRJcvhjJhn8asT92Toydt2AQrM/pA3TQnQd7GxUn1Xtj/p7cA9p9EgupUE2sV1
+	 ohOGHKanYn8MA==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DB0AF17E021E;
+	Wed, 09 Dec 2026 19:00:39 +0100 (CET)
+Message-ID: <0b799df8-9253-4f6b-a109-ec92a20e2515@collabora.com>
+Date: Wed, 9 Dec 2026 20:00:39 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,61 +61,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 10/11] net: phy: as21xxx: Configure autoneg
+ advertisement via IPC
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, kernel@collabora.com, netdev@vger.kernel.org
+References: <20261209-as21xxx-fixes-v2-0-a867366a7806@collabora.com>
+ <20261209-as21xxx-fixes-v2-10-a867366a7806@collabora.com>
+ <b94c8379-9b98-42b4-be69-17a127892d0d@lunn.ch>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <b94c8379-9b98-42b4-be69-17a127892d0d@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+On 12/9/26 6:09 PM, Andrew Lunn wrote:
+> On Wed, Dec 09, 2026 at 05:22:56AM +0200, Cristian Ciocaltea wrote:
+>> The PHY does not properly support the Clause 45 auto-negotiation
+>> registers, hence restricting the advertisement from userspace does not
+>> have the expected outcome on the wire.  For example, setting it to
+>> 2500baseT/Full will confuse the peer, as 5000baseT/Full still shows up
+>> in the link partner advertised link modes.  Even worse, setting it to
+>> 100baseT/Full + 1000baseT/Full will end up with a broken link, because
+>> the peer would only see the unrelated 2500baseT/Full + 5000baseT/Full
+>> modes.
+>>
+>> Implement the .config_aneg() callback, passing the highest advertised
+>> speed to the firmware.  The related IPC command only takes a top speed,
+>> and every slower speed the PHY supports is advertised along with it.
+>> Advertisements that cannot be described this way, i.e. lacking some of
+>> the slower speeds, are extended to all speeds up to the highest
+>> advertised one.
+>>
+>> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
+>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> 
+> I would say this is net-next material. The PHY never worked correctly,
+> so this is not a regression. I see this as just ongoing development to
+> make the PHY less broken. 
 
-> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> Before this patch, the linear striding RQ handler tested every page
->> for a net_iov, to skip the prefetches of XDP-only pages and to release
->> them after their last stride. RQs of system pages never get a net_iov,
->> yet the test, and the values it keeps live across the program call,
->> cost native XDP 7 instructions per packet on every RQ.
->>=20
->> An RQ gets an XDP-only provider only through a queue restart, which
->> allocates new RQs, so whether an RQ receives into net_iovs is fixed
->> when its page pool is created. Make the choice once per RQ. Build the
->> linear handler in two variants and give an RQ the XDP-only one when
->> its pool has such a provider. RQs of system pages then run the code
->> they ran before XDP-only providers existed, and provider RQs skip the
->> test as well.
->>=20
->> Binding or unbinding a provider restarts the queue and so picks the
->> handler again. Swapping the program keeps the RQs, and a provider
->> needs a program throughout.
->>=20
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
->> ---
->> [...]
->>  static struct sk_buff *
->>  mlx5e_skb_from_cqe_shampo(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w=
-i,
->>  			  struct mlx5_cqe64 *cqe, u16 header_index)
->> @@ -2398,10 +2437,11 @@ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx=
-5e_rq *rq, struct mlx5_cqe64 *cq
->>=20=20
->>  	cqe_bcnt =3D mpwrq_get_cqe_byte_cnt(cqe);
->>=20=20
->> -	skb =3D INDIRECT_CALL_3(rq->mpwqe.skb_from_cqe_mpwrq,
->> +	skb =3D INDIRECT_CALL_4(rq->mpwqe.skb_from_cqe_mpwrq,
->>  			      mlx5e_skb_from_cqe_mpwrq_linear,
->>  			      mlx5e_skb_from_cqe_mpwrq_nonlinear,
->>  			      mlx5e_xsk_skb_from_cqe_mpwrq_linear,
->> +			      mlx5e_skb_from_cqe_mpwrq_linear_xo,
->>  			      rq, wi, cqe, cqe_bcnt, head_offset,
->>  			      page_idx);
->>  	if (!skb)
-> Is this really worth it? You are trading code size + retpoline overhead
-> for normal code paths for a small optimization.
->
-> If you really want the optimization, a helper with static_unlikely
-> would seem better...
+Ack, as discussed earlier.  I assume the last patch also falls into the very
+same category..
 
-Yeah, agreed. The core already has a static key for XDP-only providers,
-xdp_only_mp_key. I'll drop this patch and gate the test with that key.
-Hosts without a provider then pay nothing, and with one bound, plain XDP
-RQs pay the net_iov test.
+I'll send a new revision dropping the last three patches from the series, unless
+the others can be picked up directly.
 
-
-Bj=C3=B6rn
+Thanks,
+Cristian
