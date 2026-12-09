@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782897;
-	b=j26Svpzpgm+QrD7BuisgQJNlA484dTfYdsO36z5FfXvlvCbW5Esx1C5fljddDB7/eVXo
-	 /5tfpt4X47SIGN/TWfqbwPFYcgEBn1kVw/VnQXnV9zfzKemabjukejCRCGmxn2uWA1fP0
-	 zmEzGYrU4eVUFH5sFdRLmfYNu4SWfsvnh12nTBVaAxzHMpQ2F+q+NKDFA+fOJuby2P6MQ
-	 fPYS8Luf7dpjsrjoJfyFwOK8E7jqETXdwHNfB+1ZLdUIy1+TNqSELIehZ9bSWyDSKJjYm
-	 9IP9gZagoSqpf5/+k9GZKpVFgaT9cn5+4gzmPL2YEI6upES/byqXN7Y4AnTN1ESAxXQ==
+	t=1796782898;
+	b=0cHdr+BqU/mzePGow0FAo8Z7u4TMdhqqaa7bheWJ/9IRLsV+hzD+FBVSPESMTNIL3iZa
+	 47a5YrQ1imFPhanY8Nt2iWi2UG0Oxxs8Q3suO0zKKokFDWAv9VBZqp4iO7qmCTJAZtYPG
+	 oQiOHnHdIQRQwP00rugwO321e/Ie2qaOpp+TU2Sdhv0dS3zs77tt2yFUxw0F8Uuz+xAxm
+	 QaIxig8TuniMKxNzwszybRilfCQStjqtfLHyoYP0zIEGoDuVdcooH/5hpVzHmf6GMrKq5
+	 PDvNUXBwTwZM+mDGjQ2UbPkYq9qYXPCuS0xjbno5BaA6FV2rIpRrOoVXCQZCd8iSraQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782897;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=aOnOKHmIwF0QcDcFLWT+4c0l3MaUHYdpZbJeRdzwZww=;
-	b=TYgn9OA7NccXpzJQc3Fm6HXO6a+Ckh+p575E6nvYa2OZDVRKn3JR0kIvVxs4Qn7oKMuE
-	 NCO+QOSIiU6a1jzAGEybSCp5u71MnQa6FsJGMFnBNAUjH+7wKvmBaumUTxD05zue0WAi3
-	 N0Ua7ZzDuxjIxsx/ckiBfdzLNpIWavHDcGiqKD4JP7XPqc1zp6L0ElpfQRpLi3Vz6lJaH
-	 M61GQOHrHITHaEA2Tnog6xJqMbjEnN0kjxvGUDDWwpM7J1vZc5B/AWs5lvvOaE+b54OJV
-	 lecMjRBCULJCK9gABc1vUhxbeGCtMVed0S/bGwPoO4Rsv7T9VPD0QbOlESHmnAa7OrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782898;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2wcyb//iXFamOfqymIB4AIVWn9/gCSd+YOufXH9EElA=;
+	b=KMC7zXX5PlFnSRoOrKWmytXOtNVDvtOBxDTyZHpS48QOy6vJj5FxQBANfSafTb71YkM1
+	 Wgv7ppEoTXH/cpV2Jr4tYKklZVX7/Pq7Y/3x6jfMqN1qU/4F+Ked5xsk5TFiX3GhP/I72
+	 v3zeT6HzUdHYhrrl9Omv7J1IuJ7lRHfgMSEoYQbG1XgeAKMDIY10XBmJLQpqypxD0PUUR
+	 TJo0AHC7F8BuKhiGznaq63xm64wFVtXSZ+UbQH3m/5/Vw8vc7KKAmrXfIPuRkU8GzeXH9
+	 tpLs8GHPpd9v2vddP0ydkGfqh+GxdxOLlQQuyVXTaR2PxUlMHxTxW7+s2p3J8Q0u1Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Liuo0I7m;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EACOf6p4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79895606A335
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:21:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79895606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51747606A68A;
+	Wed,  9 Dec 2026 02:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Liuo0I7m
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f26dd2165so56146085a.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:21:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796782896; x=1797387696; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aOnOKHmIwF0QcDcFLWT+4c0l3MaUHYdpZbJeRdzwZww=;
-        b=Liuo0I7ma2QnaGqmxQAjUCY7g7i+K6inMEbe3yF4hV6t4vG8c/8QJ+Gz5dfBgC3rgS
-         hudxZ+gCl0ZBDJv4X6GtshSLv38/V1cYo0lQ2QlZ5fUM+xSgnHLXAmbmEGCgePtsBjHi
-         HzA4xZh0tXii5OnY4JdcbInBxCfczZzLlajD+ufrpFm2GqpG2MyWjjR/6zbEMScqac3f
-         s7t1RI/Jrh/18COEJ6UdS7rBMoeBc6ZMvTtr0Q2SjBmyuK/Kf6b9ripI5HPajnh7Tjs0
-         xUMOTDaIgCQLYZcG3vUYzaaEwf4pMfwvMp3KWYc2jxvsA6AR+dcduVc2K8j85DAX2kuC
-         a4xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782896; x=1797387696;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aOnOKHmIwF0QcDcFLWT+4c0l3MaUHYdpZbJeRdzwZww=;
-        b=t1qtxUnqdF3PTmN8DJ6lQOWFiGBsX0JXsUcGSmYPzbYbxY60si6w78Ud8Xme0VdbaX
-         SUvMKbZrtPs0Lf2AI+qFUqFda6g04twwhe+cE0Rg7MRZhTTTLul9xXPGJ1WE6W6+M7x5
-         L0ZyznE6EzJPldhzjKS/cmhb7h3Ln6vtipEk1uTJM/eL9UsxcNDDVwDg4gMPL37aHnb1
-         5ZhHTCa42UNyz1VpCF+huOTBQEUCeCcRZNe8PK+CsjR5W8mcywadcrk0mgH4lY2kMGyx
-         uiSuWMH+vWDPNvl8qmO/JYbYfl3aRu5kon57BRJ3sNH1EOyWzd6N6edyK1vVKPXcN9CH
-         fW5Q==
-X-Forwarded-Encrypted: i=1; AL+hErEUOdL7jb0kRPv4HqSHgB/YvmwZzvgmC4yeTKI7atNOWfjiJfRnRBmLJ5pWga4edglZ+185WQs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bf8gqVVf4CQBY+5LxNM/H2gTQI6WlbgUIwP1QX/R0fD+ZmLhu
-	GXmjfnqxwBNtOt2ZG+ftQefqE8YtEYHER3rKzvJI+s3r1rhCo540rzAInsa5ga6NTzD9250l3NL
-	JeGyht/imOA==
-X-Received: from qkhb20.prod.google.com ([2002:a05:620a:4f4:b0:93f:6448:7e42])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4483:b0:94a:a39:6fb7
- with SMTP id af79cd13be357-94ac2d4d108mr264340285a.46.1796782896298; Tue, 08
- Dec 2026 18:21:36 -0800 (PST)
-Date: Tue, 08 Dec 2026 21:21:35 -0500
-In-Reply-To: <c5ecd118-e175-47d1-a885-0ac2690cc2f8@lunn.ch>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EACOf6p4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 872961F00A10;
+	Wed,  9 Dec 2026 02:21:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796782898;
+	bh=2wcyb//iXFamOfqymIB4AIVWn9/gCSd+YOufXH9EElA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EACOf6p4RFh92yLwTs6NlMDuo14cBZR2ZEpBQ1zfygkPGwzNDDUsAWRRhOLtz9Szk
+	 J+TDYxjIJUpHcX6G8NEQnvJN+euBf3rr7PS/FXC9+cmFCa2jdgzGmj7UUWBln31FjQ
+	 W8FI0xeXkw9HbvLyN9+qG8H7wbZ0jNFvjQ70FQIgzBwQzooqL7PBUG6cSCsAYD+rEa
+	 Ppm78IHd4nM7lgIzVbcHKbaKGV+FeWAz+d4CvJBt+IQ6J2SClfDv3xNQ/owhd+pXy5
+	 9rZ5CVVXlq9aKdWT/9JqAuka908q8UxhBN+y4MXXy9bHezNj1H8YAHmNxUHLpe6G6+
+	 BvgnD9QfIolGw==
+Subject: Re: [PATCH net-next 3/3] selftests/vsock: use virtme-ng's ssh client
+ on virtme-ng >= 1.41
+From: netdev-bot+sashiko@kernel.org
+To: bobbyeshleman@meta.com
+Cc: sgarzare@redhat.com, shuah@kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com
+Date: Wed, 09 Dec 2026 02:21:37 +0000
+Message-ID: <179678289713.3148.8162912748310534509@kernel.org>
+In-Reply-To: <20261207-vsock-vmtest-vng-v1-3-8eea9c753c97@meta.com>
+References: <20261207-vsock-vmtest-vng-v1-3-8eea9c753c97@meta.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,42 +62,113 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at> <c5ecd118-e175-47d1-a885-0ac2690cc2f8@lunn.ch>
-Message-ID: <willemb.2391518bd5ad5@google.com>
-Subject: Re: [PATCH] net: ravb: Honor the promsicuous mode state on device re-init
-From: Willem de Bruijn <willemb@google.com>
-To: Andrew Lunn <andrew@lunn.ch>, David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Cc: paul@pbarker.dev, niklas.soderlund@ragnatech.se, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, upstream+netdev@sigma-star.at
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Andrew Lunn wrote:
-> On Mon, Nov 30, 2026 at 08:28:55AM +0100, David Oberhollenzer wrote:
-> > When the device is initialized via ravb_emac_init, called from
-> > the ndo_open implementation, the ECMR register is initialized
-> > with a configuration that has the promiscuous mode bit cleared.
-> > 
-> > While this may be desireable for the default case, this device
-> > (re-)initialization is also performed e.g. when changing the MTU
-> > on a running device. An interface that has been set into
-> > promiscuous mode (e.g because it has previously been attached to a
-> > bridge), now silently drops out of promiscuous mode, but with the
-> > IFF_PROMISC flag still set (leaving the bridge to no longer forward
-> > frames correctly).
-> > 
-> > Make sure we honor the state of the IFF_PROMISC flag from the netdev
-> > when initializing the ECMR.
-> > 
-> > Signed-off-by: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-> 
-> You are missing a Fixes: tag indicating where the problem started.
-> 
-> https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
-> 
-> 	Andrew
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Since respinning anyway: also s/promsicuous/promiscuous
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On virtme-ng >= 1.41 (when use_vng_ssh() is true),
+  vm_wait_for_listener() in tools/testing/selftests/vsock/vmtest.sh used…
+
+--
+
+selftests/vsock: use virtme-ng's ssh client on virtme-ng >= 1.41
+
+On virtme-ng >= 1.41, this patch makes vm_ssh() in vmtest.sh use
+"vng --ssh-client" in place of its own ssh invocation and generated key.
+vng --remote-cmd does not read stdin, so vm_wait_for_listener() now passes
+its script as a command-line argument instead of a heredoc.
+
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> index ecc1206608615..e92a5a81539ae 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
+> @@ -255,6 +255,22 @@ vm_ssh() {
+>  
+>  	shift
+>  
+> +	if use_vng_ssh; then
+> +		# ssh(1) consumes "--", but --remote-cmd would pass it to the
+> +		# shell, so drop it.  --cwd overrides the implied --pwd.
+> +		if [[ "${1}" == "--" ]]; then
+> +			shift
+> +		fi
+> +
+> +		HOME="${TEST_HOME}" ${ns_exec} vng \
+> +			--ssh-client "${SSH_HOST_PORT}" \
+> +			--ssh-tcp \
+> +			--cwd /root \
+> +			--remote-cmd "$*"
+> +
+> +		return $?
+> +	fi
+> +
+
+[ ... ]
+
+> @@ -601,10 +620,8 @@ vm_wait_for_listener() {
+>  	local port=$2
+>  	local protocol=$3
+>  
+> -	vm_ssh "${ns}" <<EOF
+> -$(declare -f wait_for_listener)
+> -wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}
+> -EOF
+> +	vm_ssh "${ns}" -- "$(declare -f wait_for_listener)
+> +wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}"
+
+[Severity: Medium]
+How many rounds of shell parsing does this string get in the guest when
+it goes through vng --remote-cmd?
+
+The string now holds the full body of wait_for_listener(), and none of its
+$ references are protected from further expansion:
+
+	local port=$1
+	local interval=$2
+	local max_intervals=$3
+	local protocol=$4
+	...
+	for i in $(seq "${max_intervals}"); do
+
+With ssh(1) and a heredoc, the guest shell parsed the script exactly once.
+As far as I recall, virtme-ng's ssh-client code wraps remote_cmd as
+bash -c "<cmd>", escapes only the double quote characters, and hands that
+to ssh. I can't confirm this from the kernel tree, so it depends on
+virtme-ng internals.
+
+If vng does wrap it that way, the guest login shell would expand every $
+inside the double quotes before the inner bash runs. The inner bash would
+then see:
+
+	for i in ; do
+	...
+	done
+
+That loop never iterates, so wait_for_listener() returns at once and
+vm_wait_for_listener() stops waiting.
+
+Callers such as vm_vsock_test() in server mode would then start the
+host-side client without waiting for the guest listener. Tests that should
+pass could fail now and then, and some negative or namespace tests could
+pass for the wrong reason.
+
+Could the quoting behaviour of --remote-cmd be confirmed, or could the
+script be passed in a form that survives an extra expansion? Neither the
+commit message nor the new comment in vm_ssh() describes how vng quotes
+the command.
+
+>  }
+>  
+>  host_wait_for_listener() {
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-vsock-vmtest-vng-v1-0-8eea9c753c97%40meta.com
