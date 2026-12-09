@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804458;
-	b=ZLz2+IuoCUaS3HuIU2dG6UPeMwcuE05v5ozJ2+PGC2pLZsdcRNm1AeDQtxcTShjMi5qa
-	 oeHss4oqooeq4sKq/uyIdGGSR6FAsVfew7+IjHcatOs1gYr7iPcpPO3A07YJ/bP44iRO3
-	 wc5PIXm2GaDA4t0LfKa3vlKotyxaJ5bLzB5eVz5sd+bZkb5fcwpdRagsBNHrpERichBcU
-	 Vq5XTV2Rile9S6dq+hu+GFAIo1jJ12tXQFt2C2lEkl47u7jTGrZnfgNVSbvRAHZ0if2BW
-	 8n0rZpFbmUFI3Btcb/JvSWV3AU/tUsfzNWeKPQIqRaHSQtMOmdHFBvuu7H2QerK4Bcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804458;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Subject:X-Priority:X-Mailer:
-	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=p62SeddFIfbWbcq4fiHcZtidlrJdc9ubg8AijhHpg+M=;
-	b=Jv8y+GRVB4Qy1ZZ609OfFVFRWR1/sUgw/FQkPR+iAIS2Ob/NaQNNLZ+vaP4JgbhbnBMD
-	 zh2SnzSVHWbf/ddQwY15k1kB82qLyGBVef8dGECT+DydsrgaVu67AFTfVh2DjdXBYISde
-	 9ygLH5DlJYPNr4dukZ+D0S5Xdhk87Xdbib0cKJojwEgO5Wn+/ee7NylK11hzYJdLrt7+y
-	 6wjh8sGVOM2M9UJyCMxJ6OTBg889dI2kSaQojvngMQqRnhSSbF4l/2ke3RuzEpSbsxbQS
-	 e3JUwWi77zVAxHRtrUAy9Ivjz43D+TCdaqra+vZlJY6VZE3U+s1l5Rr4EL2ETc91P9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mail.tsinghua.edu.cn;
-	dkim=fail reason="signature verification failed" header.d=mail.tsinghua.edu.cn header.i=@mail.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YtY4wy44;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF7AB606A336
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7AB606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796804464;
+	b=EEDEfzQE+0AHdW3Qxf7UXlp+q8yjb8oE7CPDN7sqaio1IR+kzgZIt5Q9bU0k5KUIQHN+
+	 aS1U4d0skMqbAPqGO5tj6f63vYqbdS6kv4imv58OUZOxGktM+HsLN0T1CBV9Mgp9/L09B
+	 jpLBMuVSBYSZsIccxjUJawN1+gMiTnROjOOVPvbl1BkC8tLjxnBGevmedGXdxXZH6XYMQ
+	 CsALFGJhyZI3wMCr5sIy2gaDxrxsPguZWFcz9woCduo4ITXZqp4BwLY33ZEr/yzUuj05p
+	 7IMEmZMwLU7elAl2NXPyVFk05JQC6f/qV8k9lDhQqjElcuBq8pcLc43HWdmTirnL2Bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hUc1Y56/6ycS1Dp8zmD+T9RdsXrWJ86qxLtRR26o02c=;
+	b=OL9ijvLKHugeRY2i7hpGbz0xK3ZZBvua+ycd0CXMdmb6Nq4QK/GXbDBEoa0T+mfuz8oL
+	 GAbGY4EBVKELHCuBotfaYrr4TdHK8qk90yknAc6rx5TaoDnul+QNDa5yjRGY300KYkGur
+	 InYKmaP3AiyW8gMVJqZEnCu+sjDJLSUVwFB3BG6fGHseD8qKx46sggfO1xRd5WCT0ijR3
+	 kPcOIBLysCcVWJYU3wNs3LKKqV8eck+XbSik4DvZpV6O64yWTWpvAtkCU6icg+sNdGbqU
+	 Ky+IO5+DGO6hjC2AQsTuM+YpPBNE4tk78eKLAy7gkaYb3z7VrzAiRP6O8JSpZcFNH/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="kw/Fw7c3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57340606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:21:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57340606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mail.tsinghua.edu.cn header.i=@mail.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YtY4wy44
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=kw/Fw7c3
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so644582b3a.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:21:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796804463; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jZ9h6Tes7tF4UlwD+f20WREBf4+lYySnM0eB+heIf+V7NOhRCwmV2bqYqjpYqSW4D6
+         xRXdH0xUBsR/a1Haib0n5Ii4JL2hhtdRIo9U6sPd1OmY57fkboU2nxu/WC45jnItal94
+         emsfyZTenYb/L20jI4Z8T/tOZ/wj1v9ZnB4oDjkacszLIrr+ZRqbTu3DJCSPc2bTvL1d
+         5dlfrmUjCqYI7WsBf3X3jhOpGkZSj+NvnPJZYFT9vUxIBbKxylYZ6pVDvDOzfD0H4neL
+         ZgAI8XKbJSrH13+AuMoxEGkZLhkj2FX6rwY8N5idXEdKx14rVToWiu8Bg7gfb8nCoa74
+         vSFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hUc1Y56/6ycS1Dp8zmD+T9RdsXrWJ86qxLtRR26o02c=;
+        fh=0ARCiv9K1V7g8gS335ORvrD/H6UBBi+irei3Pi6+SZw=;
+        b=dz1hmdXLp0OM5nK2kxJJRGZQ2/CnN/IUXzTuwJAYBZb4t6iUtmvN69wiRDWzbE3mKW
+         A9kkQmvvj1as3Q26a4XiWX+xjV73txdnL463pkhNmIn47cTTnrI1/0IfF1EMZcO3+tpp
+         iiZvcXTVnS/ZOXkf3qsViUawW/YyMz79R8edE+Cnzl2tLVdxnNGB1VyugZ9/PZhc+ZAH
+         v9N7aZg34ZhNq00nAPQiSRvYHQQnN1I+PJxzMSZzrN0KkA1Vc3iksSlEftH8KUrgZUXW
+         wbSdvWwiEFzgMiUX9dDPvqU/XHgq4m/Sb4oNwSXVqaLVGQHJoxe2FB/bIst0BGXF7CYQ
+         DKNw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.tsinghua.edu.cn; s=dkim; h=Received:Date:From:To:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=L+GCaGJi3AJis2BwTqUOIWLSGK84EaP/BS2OVYQg3eY=; b=YtY4wy44ypSKG
-	u2aBTKqyzCB2rcR9DUD1+yUgWSPNkK9PMJDjMsGL+h7xk8mx4Zhb2OF40xN1E/NI
-	3ykpl7mptLli+Psz0JScAzT7TlliKgySxsfsOzbag80vn+94yZCpgW0006nsGO4+
-	5Cc4JXuUrK0kk70hOF9hoTxV8VGEtQ=
-Received: from ziqiangwang$mail.tsinghua.edu.cn ( [103.233.162.254] ) by
- ajax-webmail-web4 (Coremail) ; Wed, 9 Dec 2026 16:20:51 +0800 (GMT+08:00)
-Date: Wed, 9 Dec 2026 16:20:51 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?546L6Ieq5by6?= <ziqiangwang@mail.tsinghua.edu.cn>
-To: netdev@vger.kernel.org
-Subject: [RFC] Optional TCP control-header NOP padding against encrypted
- Wi-Fi frame-size side channels
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.2-cmXT5 build
- 20261010(691d8f62) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-4df55a87-4b50-4a66-85a0-70f79cb6c8b5-tsinghua.edu.cn
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+        d=mojatatu.com; s=google; t=1796804463; x=1797409263; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hUc1Y56/6ycS1Dp8zmD+T9RdsXrWJ86qxLtRR26o02c=;
+        b=kw/Fw7c3kuHBFohtTPFAaflzv1zF4zJ8TaKhOePPUnkNQKXM4+qE9Di24QKOMkpaWP
+         Q966r0cNfEZEeqSRmXPfU5wZGeG8pKT7ZjH5RMn+KH8WjKwWCCxsoEmqsihy/Jyq1c2a
+         31EDxNo8VvmaiZpmnmAc8UDfPTMdAfXpRQoHk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796804463; x=1797409263;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hUc1Y56/6ycS1Dp8zmD+T9RdsXrWJ86qxLtRR26o02c=;
+        b=RnmaiQY5Ma/UdwR1DCIxkyPTiQmEL5ubfyFPOfd26vmryUGvUKUmm5q3GtQObGGIc+
+         mp71Y2Mz3UF7TMwLNYt7aqlYREVoBpHdx0rxQZwMIQTG90zG8ubdyh08qRrq8+VhxmVB
+         rer0vMXc3BoaWvWgQYxE2dA8U5fUyFVcW9Is0DMXKI9ivTye/lkgNd0ie22XCBX7v4pd
+         Ow0cD2Honyb0UOaHygEP1sdgiSMGBUoLddAVT1SrQJR21981Mlp64eGVGv8BURK8FlGw
+         CsDZYjYBFxKWddNrF00fMHMmCBsHBdbguKPzSxyufKpoAAtz8PVAbYdnjJNQmzAh+nux
+         ZcbQ==
+X-Gm-Message-State: AB4q+uHBJt5CTcmRXDOYHy0rXaCbC7u6hY98fu9bt+ZXgIOv1SQfUMZb
+	npfHUMkWwvAs1lHgBnWYyYE7rYBiCbtA1CRoUFYawY2EMIRdyAHLX/JgOJrRGosbnBTCrmyFiQv
+	U7T/CQAJm9moGQ+6VnAX6FlGSwWroT3OnPkv5I3M3NwMddyJu+RkXiSoDy6o=
+X-Gm-Gg: AZFdTZdA7fZ0dy/NaC0J9LxHeAMs5g9U7rwT+hFirv/zIEPJtBbkdHBP1c+nORiml8B
+	0dE1OzdRVZtyiuCyf9nacX5cSUdt0/Rfoc1OXXUo2koBnMY810B0Rt77en13NL9Cl8B6Lz5XeEY
+	p7FdZxaGXI0/mIMMrrItC8Sl+5JYfeBBoacLKDltV+XZKlrP4QPwvHStH+MfA2zqCXQHNMLtOaT
+	p9RUP14DAdHcpcBV03uw7fB9qqwWihvGfLe4UsjsEkyDVg9l4MMaDl61Rx7lSWPan5F8hf9S5dp
+	MGw7HWUcNmaiq0gptTVQ8KUbJX1AfdBZ0wOK0A64CBFtQGFXzOO8i+XjvReIkZp7aze1NWmwPD0
+	EkR1hXi8sSXxT4Gg6TmvGquKXOIbrJjGb5UzqhkfwQRaDBAvi8gzngyayy1xhoq2bvun/G+SEVg
+	mY172In9QS6h+Ed0mWY+DTLgix9LKUOUGKqEwEwkNb7ClAIyuMSAhnfFDr5CwHk+EXk+giOw8Un
+	l5OIJI=
+X-Received: by 2002:a05:6a00:1898:b0:8e2:bb3d:bb95 with SMTP id
+ d2e1a72fcca58-8e4fffae139mr2447346b3a.49.1796804462676; Wed, 09 Dec 2026
+ 00:21:02 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,54 +102,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <120e2c57.45cc0.1a259e41e00.Coremail.ziqiangwang@mail.tsinghua.edu.cn>
-X-Coremail-Locale: en_US
-X-CM-TRANSID:ywQGZQBHBwVjDxlrVg2aAg--.64577W
-X-CM-SenderInfo: 52ltxtpqjzt03j6w2x5qjk3toohg3hdfq/1tbiAgAQA2sYhdHMhQA
-	Cs9
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+References: <QDISC-BA27.v16.r0.20261205113823@mojatatu.com>
+In-Reply-To: <QDISC-BA27.v16.r0.20261205113823@mojatatu.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Wed, 9 Dec 2026 03:20:48 -0500
+X-Gm-Features: Aa3M54oSUUMG9qxe8SzoECjweGfPEbD028OvBKpeOTKxqGznJbUEZQRsxoY3xaU
+Message-ID: <CAM0EoMm0y9iio21HwQ=SvWa+JLcgMz0XMoDjWO1ZABZ8cqu5ig@mail.gmail.com>
+Subject: Re: [PATCH net-next v16 0/4] net/sched: cap the accounted backlog
+ before it can wrap
+To: netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>, 
+	Stephen Hemminger <stephen@networkplumber.org>, 
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>, =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>, 
+	cake@lists.bufferbloat.net, Jussi Kivilinna <jussi.kivilinna@mbnet.fi>, 
+	Victor Nogueira <victor@mojatatu.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
+	Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-RGVhciBMaW51eCBOZXR3b3JraW5nIE1haW50YWluZXJzLAoKCldlIGFyZSB3cml0aW5nIHRvIHNo
-YXJlIG91ciBmaW5kaW5ncyBvbiBhbiBvZmYtcGF0aCBUQ1AgaW5qZWN0aW9uIHNpZGUgY2hhbm5l
-bCBvdmVyIGVuY3J5cHRlZCBXaS1GaSBuZXR3b3JrcyAocHVibGlzaGVkIGF0IE5EU1MgMjAyNSwg
-Ik9mZi1QYXRoIFRDUCBIaWphY2tpbmcgaW4gV2ktRmkgTmV0d29ya3M6IEEgUGFja2V0LVNpemUg
-U2lkZSBDaGFubmVsIEF0dGFjayIpIGFuZCB0byBpbnF1aXJlIGFib3V0IHRoZSBmZWFzaWJpbGl0
-eSBvZiBhbiBvcHRpb25hbCBUQ1AtbGF5ZXIgaGFyZGVuaW5nIG1pdGlnYXRpb24gaW4gdGhlIExp
-bnV4IGtlcm5lbC4KCgoxLiBQcm9ibGVtIFN1bW1hcnkKRXZlbiB1bmRlciBXUEEyL1dQQTMgbGlu
-ay1sYXllciBlbmNyeXB0aW9uLCA4MDIuMTEgZGF0YSBmcmFtZSBzaXplcyByZW1haW4gb2JzZXJ2
-YWJsZSBhbmQgY29ycmVsYXRlIGRldGVybWluaXN0aWNhbGx5IHdpdGggdXBwZXItbGF5ZXIgcGFj
-a2V0IHNpemVzLiBCZWNhdXNlIExpbnV4IFRDUCBlbWl0cyBkaXN0aW5jdCBoZWFkZXIgc2l6ZXMg
-Zm9yIElQdjQgUlNUICg1NCBCKSwgcHVyZSBBQ0sgd2l0aCBUaW1lc3RhbXBzICg2NiBCKSwgYW5k
-IEQtU0FDSyBBQ0sgd2l0aCBUaW1lc3RhbXBzIGFuZCBTQUNLICg3OCBCKSwgYW4gdW5wcml2aWxl
-Z2VkIG9mZi1wYXRoIGF0dGFja2VyIHNoYXJpbmcgdGhlIHNhbWUgV0xBTiBjYW4gZGlzdGluZ3Vp
-c2ggdGhlc2UgcmVzcG9uc2VzIGJ5IGVuY3J5cHRlZCBmcmFtZSBsZW5ndGggdG8gaW5mZXIgYWN0
-aXZlIFRDUCA0LXR1cGxlcywgc2VxdWVuY2UgbnVtYmVycywgYW5kIGFja25vd2xlZGdtZW50IG51
-bWJlcnMuCgoKMi4gUHJvdG90eXBlIEV2YWx1YXRpb24KVG8gZWxpbWluYXRlIHNpemUgZGlzdGlu
-Z3Vpc2hhYmlsaXR5IGFtb25nIHB1cmUgVENQIGNvbnRyb2wgc2VnbWVudHMgd2hpbGUgcHJlc2Vy
-dmluZyBmdWxsIHdpcmUtbGV2ZWwgY29tcGF0aWJpbGl0eSwgd2UgcHJvdG90eXBlZCBhIExpbnV4
-IE5ldGZpbHRlciAoTkZfSU5FVF9MT0NBTF9PVVQpIG1vZHVsZSB0aGF0IHBhZHMgcHVyZSBJUHY0
-IFJTVCAoKzI0IEIpIGFuZCBwdXJlIEFDSyAoKzEyIEIpIGhlYWRlcnMgd2l0aCBzdGFuZGFyZCBU
-Q1BPUFRfTk9QIG9wdGlvbnMgdG8gYSB1bmlmb3JtIDQ0LWJ5dGUgVENQIGhlYWRlciAoNzgtYnl0
-ZSBFdGhlcm5ldCBmcmFtZSwgbGVhdmluZyBkYXRhLWNhcnJ5aW5nIHNlZ21lbnRzIHVuY2hhbmdl
-ZCkuCgoKQWNyb3NzIDEyIHBhaXJlZCBydW5zIHBlciB3b3JrbG9hZCB1bmRlciBUQ1AgQ1VCSUMg
-KDEwMCBNYnBzLCA2MCBtcyBiYXNlIFJUVDsgbWVkaWFuIGFmdGVyIG9uZS1wYXNzIFR1a2V5IDEu
-NXggSVFSIGZpbHRlcmluZyksIHRoZSBtZWFzdXJlZCBvdmVyaGVhZHMgYXJlIG1vZGVzdDoKwqAg
-LSBCdWxrIGRvd25sb2FkICgzMCBzKTogMC4wNyUgYmFuZHdpZHRoIG92ZXJoZWFkLCAwLjU4JSBs
-YXRlbmN5IGNoYW5nZQrCoCAtIFdlYiBicm93c2luZyAoMSwwMDAgcmVxcyk6IDAuNDElIGJhbmR3
-aWR0aCBvdmVyaGVhZCwgMC4yNiUgbGF0ZW5jeSBjaGFuZ2UKwqAgLSBJbnRlcmFjdGl2ZSAoMTI4
-LzI1NiBCKTogMy43MSUgYmFuZHdpZHRoIG92ZXJoZWFkLCAwLjAxJSBsYXRlbmN5IGNoYW5nZQoK
-CjMuIFF1ZXN0aW9uIGZvciB0aGUgQ29tbXVuaXR5CldvdWxkIHRoZSBuZXR3b3JraW5nIG1haW50
-YWluZXJzIGNvbnNpZGVyIGFuIG9wdGlvbmFsLCBkaXNhYmxlZC1ieS1kZWZhdWx0IGhhcmRlbmlu
-ZyBzeXNjdGwgKGUuZy4sIG5ldC5pcHY0LnRjcF9wYWRfY29udHJvbF9oZWFkZXJzKSBpbXBsZW1l
-bnRlZCBkaXJlY3RseSBpbiB0aGUgVENQIG91dHB1dCBwYXRoIHdvcnRoIGV4cGxvcmluZywgb3Ig
-YXJlIHRoZXJlIHByYWN0aWNhbCBzdGFjaywgaGFyZHdhcmUtb2ZmbG9hZCwgb3IgbWlkZGxlYm94
-IGNvbnNpZGVyYXRpb25zIHRoYXQgYXJndWUgYWdhaW5zdCB1bmlmb3JtIGNvbnRyb2wtaGVhZGVy
-IHBhZGRpbmc/CgoKT3VyIHByb29mLW9mLWNvbmNlcHQgYW5kIHRlY2huaWNhbCBkZXRhaWxzIGFy
-ZSBhdmFpbGFibGUgYXQ6Cmh0dHBzOi8vZ2l0aHViLmNvbS9JbnRlcm5ldC1BcmNoaXRlY3R1cmUt
-YW5kLVNlY3VyaXR5L1BhY2tldC1TaXplLVNpZGUtQ2hhbm5lbC1BdHRhY2sKCgpUaGFuayB5b3Ug
-Zm9yIHlvdXIgdGltZSBhbmQgY29uc2lkZXJhdGlvbi4KCgpCZXN0IHJlZ2FyZHMsClppcWlhbmcg
-V2FuZwpQb3N0ZG9jdG9yYWwgUmVzZWFyY2hlciwgRGVwYXJ0bWVudCBvZiBDb21wdXRlciBTY2ll
-bmNlIGFuZCBUZWNobm9sb2d5ClRzaW5naHVhIFVuaXZlcnNpdHkKemlxaWFuZ3dhbmdAbWFpbC50
-c2luZ2h1YS5lZHUuY24K
+On Sat, Dec 5, 2026 at 12:21=E2=80=AFPM Jamal Hadi Salim <jhs@mojatatu.com>=
+ wrote:
+>
+> This series bounds the shared qdisc backlog (sch->qstats.backlog) so that
+> it cannot wrap mod 2^32.  A qdisc with per-CPU statistics books into
+> cpu_qstats and is outside this guard (stats-only).
+>
+>   1/4  cake: classifier refactor: cake_tcf_classify() returns its result
+>        to the caller.
+>
+>   2/4  cake: use a dedicated split-GSO list iterator.
+>
+>   3/4  the fix: drop at enqueue once the stored backlog cannot represent
+>        the packet's accounted length, saturate the fixed-removal helpers,
+>        and keep the tree reconciliation modular.  The ancestor-room check
+>        is shared by tbf, dualpi2 and netem; cake adds it in 4/4.
+>
+>   4/4  cake: split cake_hash() into key extraction (on the unsegmented
+>        skb) and resolution (after admission), move the split-GSO path
+>        ahead of the resolution, and refuse a split an ancestor cannot
+>        absorb.
+>
+> For the sashikos: net-next, no Cc: stable.  The aggregate wrap predates
+> every touched qdisc; 3/4 carries a Fixes: naming the size-table commit
+> that makes it reachable, which a net-next patch may carry.
+>
+> 1/4 and 2/4 are unchanged from v15 and carry no revision-history block.
+>
+
+It seems this doesnt apply anymore according to nipa
+Also gemini sashiko found more issues. So will send v17
+
+pw-bot: cr
+
+cheers,
+jamal
+
+> Changes in v16:
+>   - the ancestor-room walk skips a parent that never books the counter
+>     (multiq, mq, mqprio), and the tree reconciliation does not debit it.
+>   - netem keeps the duplicate depth on every segment of a corrupt split,
+>     and the split reserves the segment sum on netem and each ancestor.
+>   - taprio's mirror saturates instead of wrapping, and a graft resyncs it=
+.
+>   - the split headroom reserves twice the larger of the segment sum and
+>     the original length, not the growth alone.
+>   - the segment drop reason is tagged before a split list is freed at
+>     tbf, dualpi2, taprio's SDU drop and netem's limit and linearize arms.
+>   - the offload and non-work-conserving flags use a compare-and-swap.
+>   - 3/4 now also touches sch_multiq.c, sch_mq.c and sch_mqprio.c, so the
+>     Cc set is re-derived.
+>   - 3/4 and 4/4 carry the v15 -> v16 block; 1/4 and 2/4 are unchanged.
+>
+>
+> Jamal Hadi Salim (4):
+>   net/sched: cake: return the classifier result to the caller
+>   net/sched: cake: use a dedicated split-GSO list iterator
+>   net/sched: cap the accounted backlog before it can wrap
+>   net/sched: cake: hash before segmenting and reject an overlong split
+>
+>  include/net/pkt_sched.h   |   3 +-
+>  include/net/sch_generic.h |  75 ++++++++++++++-
+>  net/sched/sch_api.c       |  66 +++++++++++--
+>  net/sched/sch_cake.c      | 191 ++++++++++++++++++++++++++------------
+>  net/sched/sch_cbs.c       |   6 ++
+>  net/sched/sch_choke.c     |   6 ++
+>  net/sched/sch_codel.c     |  16 ++--
+>  net/sched/sch_drr.c       |   6 ++
+>  net/sched/sch_dualpi2.c   |  30 +++++-
+>  net/sched/sch_etf.c       |   6 ++
+>  net/sched/sch_ets.c       |   6 ++
+>  net/sched/sch_fifo.c      |  15 ++-
+>  net/sched/sch_fq.c        |   6 ++
+>  net/sched/sch_fq_codel.c  |  11 ++-
+>  net/sched/sch_fq_pie.c    |   3 +-
+>  net/sched/sch_generic.c   |   9 ++
+>  net/sched/sch_gred.c      |   9 ++
+>  net/sched/sch_hfsc.c      |   6 ++
+>  net/sched/sch_hhf.c       |  23 ++++-
+>  net/sched/sch_htb.c       |  16 +++-
+>  net/sched/sch_mq.c        |   2 +-
+>  net/sched/sch_mqprio.c    |   2 +-
+>  net/sched/sch_multiq.c    |   2 +
+>  net/sched/sch_netem.c     |  85 ++++++++++++++++-
+>  net/sched/sch_pie.c       |   3 +-
+>  net/sched/sch_plug.c      |   3 +-
+>  net/sched/sch_prio.c      |   6 ++
+>  net/sched/sch_qfq.c       |   6 ++
+>  net/sched/sch_red.c       |  10 ++
+>  net/sched/sch_sfb.c       |   6 ++
+>  net/sched/sch_sfq.c       |  11 ++-
+>  net/sched/sch_skbprio.c   |  19 +++-
+>  net/sched/sch_taprio.c    | 165 +++++++++++++++++++++++++++-----
+>  net/sched/sch_tbf.c       |  32 ++++++-
+>  34 files changed, 736 insertions(+), 125 deletions(-)
+>
+>
+> base-commit: 19c484e12ed269c1ce734f049cc5ccf12cb93a20
+> --
+> 2.43.0
