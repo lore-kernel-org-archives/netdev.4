@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796804452;
-	b=MNHPW2u/B9aK1ucRYLn3ikCcjaeqG3ycXgL/t67I76LWULe5N8ekOeP6eQMsTJtrAfI6
-	 yXkKyvsh/CiXAZBes3AoSD7CSPggB9jr9ZH+3d7PkTmb14koTxz182baxQ9OQGH8JWpv4
-	 cT5HWn6yJpU+HVHELiF6ccOoewn+Nwp4ZhdV4wVV9rV41ali9jGaI/wbGvegYPseRgIVc
-	 ihx12dYJEvirHYA9YFZkTTRjARXkQvz8pAshWxD/HF7ENXfwS/cXLku71sx7UhkGw9pm3
-	 V6uIS9oLi1dESPb6MT9FJS5LhEBg2dPLP8o8lGW3Nvhxmv7nRezLNPaJDZyA6fS/1kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804452;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
-	b=eh6JjcR31LAem6JM2QofPQXnBtlAskq3QBxrw0C13u4BVjsYIBB1YVTC5jbFg9d86FzK
-	 8D69saKltQIUlKYsQ+g3uLGSZjzsnh2WsNbLcfPLx2G62X7Pw88pXwgqV1OcXVaOcZOeC
-	 7V101yalUAxWJ3VHlXIYNqfc37AUo7Wn9vu4aXQraMKXBYzFZqVIJ1RfvifzkLDlaRVr3
-	 FJtQCZydUwIRKwA5OBTpmv/ktyypw5fjVaDWyRUTKPrWcijbL/4yV3OBWwLYq16NTjPge
-	 ycdiVmr25/273Cj+wo67xOigw4ePz6gNmLOcoWKpzm4uEb26L/QthqzHvVOY13CmrWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnozSlUn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823D7606A68D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 823D7606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796804458;
+	b=ZLz2+IuoCUaS3HuIU2dG6UPeMwcuE05v5ozJ2+PGC2pLZsdcRNm1AeDQtxcTShjMi5qa
+	 oeHss4oqooeq4sKq/uyIdGGSR6FAsVfew7+IjHcatOs1gYr7iPcpPO3A07YJ/bP44iRO3
+	 wc5PIXm2GaDA4t0LfKa3vlKotyxaJ5bLzB5eVz5sd+bZkb5fcwpdRagsBNHrpERichBcU
+	 Vq5XTV2Rile9S6dq+hu+GFAIo1jJ12tXQFt2C2lEkl47u7jTGrZnfgNVSbvRAHZ0if2BW
+	 8n0rZpFbmUFI3Btcb/JvSWV3AU/tUsfzNWeKPQIqRaHSQtMOmdHFBvuu7H2QerK4Bcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804458;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Subject:X-Priority:X-Mailer:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=p62SeddFIfbWbcq4fiHcZtidlrJdc9ubg8AijhHpg+M=;
+	b=Jv8y+GRVB4Qy1ZZ609OfFVFRWR1/sUgw/FQkPR+iAIS2Ob/NaQNNLZ+vaP4JgbhbnBMD
+	 zh2SnzSVHWbf/ddQwY15k1kB82qLyGBVef8dGECT+DydsrgaVu67AFTfVh2DjdXBYISde
+	 9ygLH5DlJYPNr4dukZ+D0S5Xdhk87Xdbib0cKJojwEgO5Wn+/ee7NylK11hzYJdLrt7+y
+	 6wjh8sGVOM2M9UJyCMxJ6OTBg889dI2kSaQojvngMQqRnhSSbF4l/2ke3RuzEpSbsxbQS
+	 e3JUwWi77zVAxHRtrUAy9Ivjz43D+TCdaqra+vZlJY6VZE3U+s1l5Rr4EL2ETc91P9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mail.tsinghua.edu.cn;
+	dkim=fail reason="signature verification failed" header.d=mail.tsinghua.edu.cn header.i=@mail.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YtY4wy44;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF7AB606A336
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7AB606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnozSlUn
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67dabd38cdfso657723d50.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:20:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796804451; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IFmbeRWMnNC04svPoWijQbfMecBO+qiCKY8As0FYuhDaPp57ULQFkcPHE9BoVVpBsg
-         F9bLMEX9RTZotSo6d2i5yz1jRyfdoDsyo/yBRuH0pXeLdzWNmQQqTjaw4yTGz7nmA4Dd
-         LIg1n5PL1BkHoivdtV9JDhbui8y3hQKmOJEEI9AhO3F8XvF+TMdfAvfhDbtQewYTJsM4
-         ov/jK1rRoEkey1JnO1830u3HlJ1y0DRP2FaHAIZKYyy87DxGJvtwuIqIj3mwzM2wWowX
-         pGLnb2hjXxo02FsYxn0m6W7xnhV30G5uO8m+dXSPbXYZAutJnCVluelm6ztk/VSdldvy
-         dvig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
-        fh=kjoUgh2uYS6Z6W7GjeKpMjwqqOHwSFNrzqXxDDauuEk=;
-        b=IqsGEmSx/8wZ6ZLAIBB+zWERhuFQHlNw38sHWgnRcw6TVj4rufEB5yErYpRuo08bL/
-         0V+oVAE48Lx9U2KFbKYBDlYQsQBCs+kgkHuua3PnB6vj4du5JkdqV1tc4Ki7Jxi2R5MS
-         T3jxEmswTTJsMnjkG73yNSmKnFMIioHr9vNhra9fwSFA9MIZFKvZ49EVUfxcsmxzRV/3
-         heIQHctFTU0ObdfefNjT553srzq/6j6WO6HJhD2uUMGBcysAlIP5+5GWmng2meh5Xb6W
-         3oKskP+0/hDRIyQgNb4ntgLiucwq2FKTGmRaC8YQqDDXrh140aqzJquJcpC/KcyV22kB
-         +xjg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mail.tsinghua.edu.cn header.i=@mail.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YtY4wy44
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796804451; x=1797409251; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
-        b=rnozSlUnv+t3T0EvX6zmoC7jHdGOH0r0vZFvQEYOUogagUE6DMkyuYMOX2kwAkgL91
-         5qZ3ffMm3zQMIbpdyjIBwOaZJZI1AqxMV+qDR8QzDcUU+sJSfz335ugTHqh+4erUSh13
-         xGTKeDvG5aUz4Lf6QCK/3VYZncOJ2t01hGtZa2ySFwZqIXfjj7gqphbpNHhDGNK4sB8F
-         lc9COUeZeWUe9Jzy/6Q0gRb4fRTXqmuMvpTTRkH8Z45xx7FKeQfHH5TYpBlwkJPSfOBm
-         UpEpp5Wont9S8KpVsHy0ke4mg3n/ExC/Nk/LKK75+8eqL2y4Py9xfyaPeX7BUHOjyvKP
-         tQzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804451; x=1797409251;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
-        b=mkZFMtPA8r1Zi9+jXYmGVW6kQV6WQRQQU5Rwyp9sRHIgs6ZS12xMluuziZS3ODU9Jb
-         NKwp6l7sDHI0hlh7quINsCfVd/9dxzrguFRTqbX4AzpAZxDBXJob3C38n140JuVCcEo/
-         7qlcyx9S7t4USn02xcfzJs8DIIhH055LwJXIGKW6Db0HEIT/nzMWLqVahi2Fw9BAu/pR
-         GOB64fp8L5NED8SHcb2TYphbg2kZIAFmH9TdHok+qpN3LqZn2reUCYofc/AKwx9jw0xv
-         fULoB/OzDg1GFDxgvXvv8gpEg25JygC6hbSlA1uAKguQp4ClszEO04Y+dcI2G3gpTeHG
-         GzJw==
-X-Forwarded-Encrypted: i=1; AL+hErHe1G2upwyjG25eJ5G8CLIJ9ZXghQ4dCmF/90P40R+gxu68O99BHNXBNwk+szIhJBxJjm7ZJYo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8r7bDGTHP0KxI2FqWDmROsoXzYprOx/jCWc94HuEVDMkgyiOs7
-	H7lXsGwxOvqsZOK8mBAUwPMrVoXpOe90GD/wTT6GQKc72PW0JKzBPVH4I/rG4Lg9JA6IcvJ+Lfx
-	YUNxlQt5YmwMyuW9m+dJQoJfgRCgu7mM=
-X-Gm-Gg: AZFdTZeEMTY59uiN5UYKRfAxzO4fGLrtPBhWjaLOPvrJ7JsWEXROwfbKB26vtftwDSt
-	HBuZj2rDVeCkT9GI0xc8e36UmuinPv9O/k0pmP05Yg2iZweXm1fcJnJodrAy9uXRzu9BIDy5l80
-	EaqIOhw2vtjDCuopYmgn+95vRnEWenkXFV1biyCBu/yraFLSWANb+ApR3uBre5KPCML3Fz/VJcv
-	vdfQ26YtkUgupf9oJ2uZECLUJdW5UADF5f0KoJ2+QbsHDa+K26a+MsUiThbr+nWPuRgwJ78w9Am
-	GckT+HgYqVCaCaqq933WI6tDgd/iN3kxao0/hIXRWM7RVbUYyqlNyAb33OeujWzmIWDvhQoF3ul
-	e6cizhRKe59volcHkd6l9ScHtpdv09sz9x0mjSri9/i3lpMR/aWmfn9o6dpHeZw3FXIVhUOv9tp
-	9OYlk4AOUW9j5+N9+Kgj/MIFaSJ6OmJ0VgneVuRUVJLoRx7QNDN23Jn2d+7zTS4/hwuOvNaw3DU
-	K8aYkyUnjeZ6j76rHEJY/smgz9WGr59cxSFThY=
-X-Received: by 2002:a05:690e:12c4:b0:680:2e6f:13ed with SMTP id
- 956f58d0204a3-6802e6f16c4mr779984d50.26.1796804451444; Wed, 09 Dec 2026
- 00:20:51 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 00:20:49 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 02:44:17 -0500
+	d=mail.tsinghua.edu.cn; s=dkim; h=Received:Date:From:To:Subject:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
+	bh=L+GCaGJi3AJis2BwTqUOIWLSGK84EaP/BS2OVYQg3eY=; b=YtY4wy44ypSKG
+	u2aBTKqyzCB2rcR9DUD1+yUgWSPNkK9PMJDjMsGL+h7xk8mx4Zhb2OF40xN1E/NI
+	3ykpl7mptLli+Psz0JScAzT7TlliKgySxsfsOzbag80vn+94yZCpgW0006nsGO4+
+	5Cc4JXuUrK0kk70hOF9hoTxV8VGEtQ=
+Received: from ziqiangwang$mail.tsinghua.edu.cn ( [103.233.162.254] ) by
+ ajax-webmail-web4 (Coremail) ; Wed, 9 Dec 2026 16:20:51 +0800 (GMT+08:00)
+Date: Wed, 9 Dec 2026 16:20:51 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?546L6Ieq5by6?= <ziqiangwang@mail.tsinghua.edu.cn>
+To: netdev@vger.kernel.org
+Subject: [RFC] Optional TCP control-header NOP padding against encrypted
+ Wi-Fi frame-size side channels
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.2-cmXT5 build
+ 20261010(691d8f62) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-4df55a87-4b50-4a66-85a0-70f79cb6c8b5-tsinghua.edu.cn
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,64 +61,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <3418c0f3-665a-4b00-9768-0dd1693f0bbe@lunn.ch>
-References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
- <20261208-mt7620-dsa-rfc-draft-20261208-v1-2-e0ae0c27901b@gmail.com> <3418c0f3-665a-4b00-9768-0dd1693f0bbe@lunn.ch>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Wed, 9 Dec 2026 00:20:49 -0800
-X-Gm-Features: Aa3M54qjAoNfjlpYkaOqqq2W7UKma1e9VJWi6YUVa_UeDUhjX-MfZwz2aDSHtk0
-Message-ID: <CAKb52UTTt-AgMh4U_WrAdQ0Mc20a6Xj8OFBQAhC29uxx8HXT1w@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 2/8] net: dsa: add a tagger for MediaTek DMA
- descriptor metadata
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
-	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	"Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	=?UTF-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>, 
-	Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Message-ID: <120e2c57.45cc0.1a259e41e00.Coremail.ziqiangwang@mail.tsinghua.edu.cn>
+X-Coremail-Locale: en_US
+X-CM-TRANSID:ywQGZQBHBwVjDxlrVg2aAg--.64577W
+X-CM-SenderInfo: 52ltxtpqjzt03j6w2x5qjk3toohg3hdfq/1tbiAgAQA2sYhdHMhQA
+	Cs9
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Hi Andrew,
-
-> If there was another MediaTek switch which needs to use OOB data, can it
-> be incorperated into this tagger?
-
-Yes, if its conduit can express the port as a DSA user-port number on
-switch 0. On TX the tagger puts that number in METADATA_HW_PORT_MUX.
-The conduit encodes it in the descriptor. On RX the conduit decodes the
-source port, and the DSA core calls dsa_conduit_find_user(dev, 0, port).
-The descriptor layouts themselves can therefore differ.
-
-The metadata has no switch index, queue or trap reason. A switch that
-needs one of those would need additional information. MT7620 is the
-only implementation I've tested. I've documented the switch-0 constraint
-in the Kconfig help and commit message for v2.
-
-Thanks,
-Gleb
-
-
-On Wed, 09 Dec 2026 01:23:58 +0100, Andrew Lunn <andrew@lunn.ch> wrote:
-> > +config NET_DSA_TAG_MTK_OOB
-> > +	tristate "Tag driver for MediaTek descriptor metadata"
-> > +	help
-> > +	  Say Y or M if you want to enable support for MediaTek switches
-> > +	  whose frame engine selects the destination port in the transmit
-> > +	  descriptor and reports the source port in the receive descriptor.
->
-> I've not looked at this in too much detail, but how generic is it? If
-> there was another MediaTek switch which needs to use OOB data, can it
-> be incorperated into this tagger? Or are we going to get into a naming
-> mess?
->
-> 	Andrew
+RGVhciBMaW51eCBOZXR3b3JraW5nIE1haW50YWluZXJzLAoKCldlIGFyZSB3cml0aW5nIHRvIHNo
+YXJlIG91ciBmaW5kaW5ncyBvbiBhbiBvZmYtcGF0aCBUQ1AgaW5qZWN0aW9uIHNpZGUgY2hhbm5l
+bCBvdmVyIGVuY3J5cHRlZCBXaS1GaSBuZXR3b3JrcyAocHVibGlzaGVkIGF0IE5EU1MgMjAyNSwg
+Ik9mZi1QYXRoIFRDUCBIaWphY2tpbmcgaW4gV2ktRmkgTmV0d29ya3M6IEEgUGFja2V0LVNpemUg
+U2lkZSBDaGFubmVsIEF0dGFjayIpIGFuZCB0byBpbnF1aXJlIGFib3V0IHRoZSBmZWFzaWJpbGl0
+eSBvZiBhbiBvcHRpb25hbCBUQ1AtbGF5ZXIgaGFyZGVuaW5nIG1pdGlnYXRpb24gaW4gdGhlIExp
+bnV4IGtlcm5lbC4KCgoxLiBQcm9ibGVtIFN1bW1hcnkKRXZlbiB1bmRlciBXUEEyL1dQQTMgbGlu
+ay1sYXllciBlbmNyeXB0aW9uLCA4MDIuMTEgZGF0YSBmcmFtZSBzaXplcyByZW1haW4gb2JzZXJ2
+YWJsZSBhbmQgY29ycmVsYXRlIGRldGVybWluaXN0aWNhbGx5IHdpdGggdXBwZXItbGF5ZXIgcGFj
+a2V0IHNpemVzLiBCZWNhdXNlIExpbnV4IFRDUCBlbWl0cyBkaXN0aW5jdCBoZWFkZXIgc2l6ZXMg
+Zm9yIElQdjQgUlNUICg1NCBCKSwgcHVyZSBBQ0sgd2l0aCBUaW1lc3RhbXBzICg2NiBCKSwgYW5k
+IEQtU0FDSyBBQ0sgd2l0aCBUaW1lc3RhbXBzIGFuZCBTQUNLICg3OCBCKSwgYW4gdW5wcml2aWxl
+Z2VkIG9mZi1wYXRoIGF0dGFja2VyIHNoYXJpbmcgdGhlIHNhbWUgV0xBTiBjYW4gZGlzdGluZ3Vp
+c2ggdGhlc2UgcmVzcG9uc2VzIGJ5IGVuY3J5cHRlZCBmcmFtZSBsZW5ndGggdG8gaW5mZXIgYWN0
+aXZlIFRDUCA0LXR1cGxlcywgc2VxdWVuY2UgbnVtYmVycywgYW5kIGFja25vd2xlZGdtZW50IG51
+bWJlcnMuCgoKMi4gUHJvdG90eXBlIEV2YWx1YXRpb24KVG8gZWxpbWluYXRlIHNpemUgZGlzdGlu
+Z3Vpc2hhYmlsaXR5IGFtb25nIHB1cmUgVENQIGNvbnRyb2wgc2VnbWVudHMgd2hpbGUgcHJlc2Vy
+dmluZyBmdWxsIHdpcmUtbGV2ZWwgY29tcGF0aWJpbGl0eSwgd2UgcHJvdG90eXBlZCBhIExpbnV4
+IE5ldGZpbHRlciAoTkZfSU5FVF9MT0NBTF9PVVQpIG1vZHVsZSB0aGF0IHBhZHMgcHVyZSBJUHY0
+IFJTVCAoKzI0IEIpIGFuZCBwdXJlIEFDSyAoKzEyIEIpIGhlYWRlcnMgd2l0aCBzdGFuZGFyZCBU
+Q1BPUFRfTk9QIG9wdGlvbnMgdG8gYSB1bmlmb3JtIDQ0LWJ5dGUgVENQIGhlYWRlciAoNzgtYnl0
+ZSBFdGhlcm5ldCBmcmFtZSwgbGVhdmluZyBkYXRhLWNhcnJ5aW5nIHNlZ21lbnRzIHVuY2hhbmdl
+ZCkuCgoKQWNyb3NzIDEyIHBhaXJlZCBydW5zIHBlciB3b3JrbG9hZCB1bmRlciBUQ1AgQ1VCSUMg
+KDEwMCBNYnBzLCA2MCBtcyBiYXNlIFJUVDsgbWVkaWFuIGFmdGVyIG9uZS1wYXNzIFR1a2V5IDEu
+NXggSVFSIGZpbHRlcmluZyksIHRoZSBtZWFzdXJlZCBvdmVyaGVhZHMgYXJlIG1vZGVzdDoKwqAg
+LSBCdWxrIGRvd25sb2FkICgzMCBzKTogMC4wNyUgYmFuZHdpZHRoIG92ZXJoZWFkLCAwLjU4JSBs
+YXRlbmN5IGNoYW5nZQrCoCAtIFdlYiBicm93c2luZyAoMSwwMDAgcmVxcyk6IDAuNDElIGJhbmR3
+aWR0aCBvdmVyaGVhZCwgMC4yNiUgbGF0ZW5jeSBjaGFuZ2UKwqAgLSBJbnRlcmFjdGl2ZSAoMTI4
+LzI1NiBCKTogMy43MSUgYmFuZHdpZHRoIG92ZXJoZWFkLCAwLjAxJSBsYXRlbmN5IGNoYW5nZQoK
+CjMuIFF1ZXN0aW9uIGZvciB0aGUgQ29tbXVuaXR5CldvdWxkIHRoZSBuZXR3b3JraW5nIG1haW50
+YWluZXJzIGNvbnNpZGVyIGFuIG9wdGlvbmFsLCBkaXNhYmxlZC1ieS1kZWZhdWx0IGhhcmRlbmlu
+ZyBzeXNjdGwgKGUuZy4sIG5ldC5pcHY0LnRjcF9wYWRfY29udHJvbF9oZWFkZXJzKSBpbXBsZW1l
+bnRlZCBkaXJlY3RseSBpbiB0aGUgVENQIG91dHB1dCBwYXRoIHdvcnRoIGV4cGxvcmluZywgb3Ig
+YXJlIHRoZXJlIHByYWN0aWNhbCBzdGFjaywgaGFyZHdhcmUtb2ZmbG9hZCwgb3IgbWlkZGxlYm94
+IGNvbnNpZGVyYXRpb25zIHRoYXQgYXJndWUgYWdhaW5zdCB1bmlmb3JtIGNvbnRyb2wtaGVhZGVy
+IHBhZGRpbmc/CgoKT3VyIHByb29mLW9mLWNvbmNlcHQgYW5kIHRlY2huaWNhbCBkZXRhaWxzIGFy
+ZSBhdmFpbGFibGUgYXQ6Cmh0dHBzOi8vZ2l0aHViLmNvbS9JbnRlcm5ldC1BcmNoaXRlY3R1cmUt
+YW5kLVNlY3VyaXR5L1BhY2tldC1TaXplLVNpZGUtQ2hhbm5lbC1BdHRhY2sKCgpUaGFuayB5b3Ug
+Zm9yIHlvdXIgdGltZSBhbmQgY29uc2lkZXJhdGlvbi4KCgpCZXN0IHJlZ2FyZHMsClppcWlhbmcg
+V2FuZwpQb3N0ZG9jdG9yYWwgUmVzZWFyY2hlciwgRGVwYXJ0bWVudCBvZiBDb21wdXRlciBTY2ll
+bmNlIGFuZCBUZWNobm9sb2d5ClRzaW5naHVhIFVuaXZlcnNpdHkKemlxaWFuZ3dhbmdAbWFpbC50
+c2luZ2h1YS5lZHUuY24K
