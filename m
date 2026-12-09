@@ -1,97 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801138;
-	b=zhtM4JOvNbv+y5OHviIqyeK4PZh8TwtbCylqvSy7DMERHLyXXJK63oESAxc9yomk4Q/0
-	 O39RxBjaTvz8rLM744HfS9UT7TRYRunrjSgF0WQeET2dQWxmTkFH1CYDPe2tS3nE6kYs0
-	 FBfkn4+zbyjLQOHrc13tyk2iRpxJpL94Lc8vJ5vkb1Y5fLKhLRyprKMhUxvBpELSFcImH
-	 CxWVQoRbcAx2Qs4S+8V24ciIS53V0f5I55KJ5APRJEeEWo+ZTcdfi0wpPEDpuDnzTajyN
-	 qd8Ei1BojwUfMf1n53SnQONqY3fN6OeJMGGQeQE9NzwElyZ9lhtd6Udsxx7f8On6LgA==
+	t=1796801569;
+	b=ItdZQ8ILsF2C/6Qjf9SkhhjelD4TRtm5svWNXARdBs4kzOrW8HMvB1jSoVv0hZLc0r5S
+	 E8HYkvKVvBiWUfo7OiZV2RITIRfywIBxYUDAdWN/ETAMBb+li+kDiXPWWydnZUbzVKYY5
+	 oSRaiHLl8OPPumRL0DEzY0fPSf5musn26Rm4/lW94/EL0Z5/oSiirFOFvSrhqN8DPJV4I
+	 VaMXobzC8GltSvLwHsCBEgAOGwT2SHJB+5AH4DAIukzXhgxOiEScbKoQa1wDwY+Ko96eb
+	 8xGNXQwUrPt4N4yNUH0pTz/gJ8iR4rdHrUTpjJxud3m2WlZlKLQ/k6k1gEBnBI8Xnrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801138;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MDKZQSQGGyuiiOy8JKCDGvi7hzfHj6jjKfRMp5iqitc=;
-	b=zbLZYCpCJ4hAeTrafCwRebum4w9sG9Vms0ociP9r5JxT7Ry4N4g9m5ByysYPOYRYflAN
-	 eXnUeCR6g6IBLIpFop54eLusSYFrgzdKdzEMyHoA4hv0StyYOYq94Cqj9mrD8clSRNeL4
-	 tytYOnPLRa6s7VeYOn6JBKtnwdk4fSD84dGHBCBwh5Jqf5j8DAsPDfFe7xcRz0ASlf7so
-	 qQJbTmbGRkfYjQJVjNohDGbajYrU5sZhwOJ1vkvq0V46uCs3VxOxMaewe+psWBrrmu1cV
-	 8y84F+1tsn6vfVnvPBSadczXSZT2BAlS97iZDsYAgXGPeHaNIgcwrg/EmkbsZxCW7QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801569;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	b=K+h2EInYz6dPlMnEYzAETN17bif4R74aREgLqy+fdBl4ZuIRYUKtKiMlCVlZ9+KWUCS9
+	 aBzY6bVbB4evFnjzQ/QWaYudUq7wgesT54ppyXQZEnRY290pxcxvwPyH8Q74Il96zE2S3
+	 fTYnnhdcMqb0veuQppan3XebvYW8rQ2+T53GfnX7LGshOl6oGRDiQMiKWurKYa9U1Rdin
+	 YClo7K5HWhI4ThAKtetQv4QM9nmlHrGkjWWitsnkyv6t2bV3WJiEqVLVl2UrA6Ff3aPn7
+	 9zm8cHd3G27WSSD2m2LW+u8n3i9YXGT/kShO8pJMssb0b1McOpOjY6wF4iMic89vOuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mangoboost.io;
-	spf=pass smtp.mailfrom=mangoboost.io;
-	dkim=pass header.d=mangoboost.io header.i=@mangoboost.io header.a=rsa-sha256 header.s=google header.b=N6ozgGe6;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D80606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 07:25:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D80606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mangoboost.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mangoboost.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B66D606A32D;
+	Wed,  9 Dec 2026 07:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B66D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mangoboost.io header.i=@mangoboost.io header.a=rsa-sha256 header.s=google header.b=N6ozgGe6
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ccca948203aso234868a12.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 23:25:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mangoboost.io; s=google; t=1796801137; x=1797405937; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MDKZQSQGGyuiiOy8JKCDGvi7hzfHj6jjKfRMp5iqitc=;
-        b=N6ozgGe66CpG2ANKrHCw1ZqrQ1ffs5F+W8z1OcPVM7bByOr1Alf75RvBgK3yPwAlAG
-         ZViNxuEQ4pS6Gndc1++2tFFEtuZJtQP73SnVr8hJWrnTqx58K2Noby5318wETWMPJ0I3
-         c74Y2CKfSXUPkx/22qmz1o6tbO15UvJo1MtCM2okrojVmdBSvRl8enPNK+dk7GfqjJkQ
-         GCym4YEeJe4VFXme9TI+mRw6wAZ+MmY1kG8T+02A4Nv7NTCstCWC0ak8WAIH+TiqbCCO
-         H19zbSjVfp8ybeeo7HyRpJQ4hIPv6dfYrMx/8KGnF2fV4sve2WIzzy4lP1pyN98FPMCq
-         xLIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801137; x=1797405937;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MDKZQSQGGyuiiOy8JKCDGvi7hzfHj6jjKfRMp5iqitc=;
-        b=CUIE4WqY1QKtpzZsaWq99RKAYLPjpbVyay3+NwBcaPELb6pLbVxpWodCqkVkbS1vk6
-         foT4ko//7c7VAOUjBjnMS8qACd/unOMEYyeHTE15lbrDTYZI1f9ymVTd6JOjfMlXL2Ox
-         bia/5aVNkyt7+Egc2SD1Sbe8ojgxzRV5nCm3EJDeIzgF58kOWKwYjNNX6gg3QqIOaA5J
-         G07OK1nVtZYxeYNF88OMCp3IdBybyebhFRrdcP8BDlFqLZ0BFt9e0DwkXEQGEuwGZYxU
-         UUz9FDkh9tPpmi7bmkNmf8HLmjMcD3Gg9LIeriWVy3GZN71InbXthcfOfD9dniYibc0n
-         UzkA==
-X-Forwarded-Encrypted: i=1; AL+hErFLNjDj955PCT7IcN03bNne2hNRHfdZ93V/1xqB0EUqokpW1TdPD15DmvGHJ1NuitHQTBgUjZI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wvPSv1lh1D/vwNNncSjGuWOIUlOzg5ahCHGKLbSabvnB92Frx
-	OylQNt23wxE6gFDnYq9gpknhhJt9QijTllGSeGRyg1woy7oTrPb1udwWJd1jWiZxSPg=
-X-Gm-Gg: AZFdTZe47XWEW5E1chgyqv0I9bMxEWsZ/jfeYvxhgrpio9Ti5Da8YXj+ir9Pb+2Hd6o
-	gds3LmmKoNHFlbSn1h58Q8p+6xw3tYaeaW5Gb+jArPnJznZAUtkQ5eS1VEpXRREURExJrHTt55Q
-	1PGYdMoP0df3WNILzVGNyzI4PqKQkxf7oM85rtFSxYNFduE60u5P/b0XWveovyUogO+03pqFTwv
-	D0Sk0EaqKpuQK0tpOV8OP9Nsm0OaY/rgk86wWUSfbDans7/rzkVMnuwXC4223RntUQVdlgB2w/4
-	MT64RQ6hfinl2yOkK3Ff6KEG9FKZD3PxyTcHYtpyBc4Ge1QEJiJKHZVfZ+OJkw5Qr6sIiD+QRwF
-	ixnWaPPkO5opv5yEjXtAuV8U3/x8k9jYsTSfOz9J1pDE9F4puHoR6gazMajajHB/zl2DPDmV59h
-	FrK2vO2uBqM9QawLYXAH8+pgyGWJVRECmw1zUSn9sjbvMynE9gO8eWoNpwtEji05+vWr5TodX3y
-	+2t5XU2ry1aAR4xsz2qQF4dHSkUFbgpTBZtoX/GF6pNfndKj2eCzphI6Xf+llE8wjiPJ8x+vGGE
-	3EyKv/6mNA4Y62hHvZWdW7G1PBpWunA0T92CAHk=
-X-Received: by 2002:a05:6a21:3292:b0:3e2:ac91:6bae with SMTP id adf61e73a8af0-41c5c3b7f99mr1832654637.85.1796801136778;
-        Tue, 08 Dec 2026 23:25:36 -0800 (PST)
-Received: from hjkim.. ([114.29.144.232])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475d119sm915258a12.30.2026.12.08.23.25.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:25:36 -0800 (PST)
-From: Hyunjun Kim <hyunjun@mangoboost.io>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>,
-	netdev@vger.kernel.org
-Cc: Hyunjun Kim <hyunjun@mangoboost.io>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net] net: mctp: handle TAG2 ioctls in compat mode
-Date: Wed,  9 Dec 2026 07:25:16 +0000
-Message-ID: <20261209072519.75748-1-hyunjun@mangoboost.io>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 73129206D0;
+	Wed,  9 Dec 2026 08:32:47 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id YTOv3ipm_3il; Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id AAA742053D;
+	Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com AAA742053D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796801566;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=UqqziRVgQeC0M2eTSn9QbmGnZJFqwbMtM6ZmBjfMIRX/tWqiqtjI167BE0EwNNPAZ
+	 qGed85cA8/rDe7aiMhW1NMudW6XUQ10nferDqMLJx5Ao6zgeBAV8AWoPpxs5BaHhF4
+	 sBOoBTe5Sjdi7sJzRaxE/uskVqsIXA2+v3idUV7BYtaERF+Rk12/a2eSfR1RiTUvcP
+	 Y1rr3O/GNTHqtdH7DunCmpzPNxqwhysFQrpGdYK4EFd5mtFl/QCsH+Xz9lSPDcdJ3L
+	 fsZC04BbLzYQY7Qw9zCW4BBdwJaCAcCaRVdzlxI6sTpdetXU2cBTs35M/rD4DZ5ik2
+	 M4IxeZqXMbmSA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 08:32:45 +0100
+Received: (nullmailer pid 2786131 invoked by uid 1000);
+	Wed, 09 Dec 2026 07:32:45 -0000
+Date: Wed, 9 Dec 2026 08:32:45 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Andrii Tereshchenko <opensource@andrii.net>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
+	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <security@kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't modify skbs it doesn't own
+ when aggregating
+Message-ID: <axkEHXJ1OrfDnEYK@gauss4>
+References: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,39 +85,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-The native ioctl handler supports the TAG2 allocation and release
-commands, but the compat handler only forwards the original commands.
-This leaves 32-bit applications unable to use TAG2 ioctls on a 64-bit
-kernel.
+On Thu, Nov 26, 2026 at 07:43:24PM -0800, Andrii Tereshchenko wrote:
+> iptfs_output_queued() aggregates inner packets into the first skb,
+> writing to its shared info and relinking frag_lists. But a first skb
+> can share those with someone else: a clone (the original TCP keeps
+> for retransmission), a frag_list shared without cloning (skb_cow(),
+> pskb_copy()), or a nested frag_list (conntrack). The result is memory
+> corruption, a CPU-hanging list cycle, or leaked skbs:
+> 
+>   skbuff: skb_over_panic: ... len:-340 put:-340 ...
+>    skb_copy+0xfc/0x180
+>    esp_output_head+0x38a/0xb40
+> 
+> Aggregate only into what IP-TFS owns: unclone the first skb, send a
+> first skb that has a frag_list on its own, and stop at a following
+> skb that has one. Nothing is un-nested any more, so
+> iptfs_rehome_fraglist() goes.
+> 
+> The two frag_list cases were found by an AI code review agent after
+> v1 was posted. The patch was written with an AI coding assistant and
+> reviewed by the submitter.
+> 
+> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+> Link: https://lore.kernel.org/all/179171627713.434549.11629734394381610294@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 
-Forward both TAG2 commands through the existing compat pointer
-conversion and ioctl handler.
-
-Built the kernel and booted it in QEMU with CONFIG_COMPAT=y and
-CONFIG_MCTP=y. A statically linked 32-bit test program successfully
-allocated and released a TAG2.
-
-Fixes: c16d2380e8fd ("net: mctp: provide a more specific tag allocation ioctl")
-Signed-off-by: Hyunjun Kim <hyunjun@mangoboost.io>
----
- net/mctp/af_mctp.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-index aa22c0860..bde561dd7 100644
---- a/net/mctp/af_mctp.c
-+++ b/net/mctp/af_mctp.c
-@@ -618,6 +618,8 @@ static int mctp_compat_ioctl(struct socket *sock, unsigned int cmd,
- 	/* These have compatible ptr layouts */
- 	case SIOCMCTPALLOCTAG:
- 	case SIOCMCTPDROPTAG:
-+	case SIOCMCTPALLOCTAG2:
-+	case SIOCMCTPDROPTAG2:
- 		return mctp_ioctl(sock, cmd, (unsigned long)argp);
- 	}
- 
--- 
-2.43.0
-
+Applied, thanks a lot Andrii! 
