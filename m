@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793610;
-	b=JElIrFmWm3+fM1GYf7AyAEuP8+d62qgoU5KTYnouELmyAr6z73i2mEis9tkUl1cxNJNj
-	 yah1/W+GHRFHrlHVNY/G9jecBjbgUmlK0PnEUefnqAun7d/3QDnD3J4ss3BZg2hbxynTt
-	 x+pKTEM3lLt3PxSV/M630Hfhq/An3k10PbkEPsCJ6PinFld7PzPyDoAzMsCevRhTMEpw1
-	 zwVLL3ehTU3yQ5G8cSCYgPjMNGPjIi8BLbFAT9HP5fA4rhBrkWO535Rn+QZ5QsBjaSkEA
-	 HdfBRhMPQjKT7ZLui9wC94iI7arI7PjV9UyygXJ+GuyOME6ktG3+gd95ZGw6bj8z1RQ==
+	t=1796793617;
+	b=vE3doWVqkX+S7y5DJikCnuKMBLXkVLKkdY6SKodJdZbSr/ryYoa6EdgNbuMDs6wVeVXU
+	 /krSv648cu1WhREshbxncCeQbkUbSIANeizMuwaASAYAmno3dq4gjW4ZsAQfdij0smDPZ
+	 pabG41/bFtzsB8jaEV5AyjHzkFn+snbLZMQAya/Qi+qwqgXBlEDjY5LEbLYpVspyqO4I2
+	 oD8nBZfFTYeMI8HeNExc3U7cZF0ZVBmlPKjPrHdW8Ti0EiN1OX+lYuFlEZIWH/7FZfsTP
+	 7tG9HIV0fTSOgkRer1EXcmeublcW+u5cmYkerKRnCzpR2DY4lYj04QIj6+iB9GmzXsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793617;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=hIbnK1Zh4oHuW4LI0itMKE+taE+h3LS9cbLIl42wnlE=;
-	b=F7IHzthjkjSq0gUP7noqJMpU9FAOtfx/jSrbUVEdeeCC2Czym3XhnXtw8BrZmOo05WwR
-	 qmMpZshdJxnrgSMv8Iq3E2wgdvLAi8L9QwjG4DOFBqk0DCCY7HszWfBm2PwCLGUiiCIle
-	 oe0+nhAnRhVUPwFsMMlUfhURTXw+kn0zcnc6j+6gb6ItIiQVbAE3z1r74uuIK6PaYSaXK
-	 NxsQfHlouyH7s11W2+kfbSbQSCGxwBfFTtX8ozdD/QJI0wbmq6t4LzGFTblZt4fheOkEp
-	 pbwoa6LbFztuPjcYtqXMeF5m6cxAIPIoAwlHdDvdMyRmA2zKFdYczOuPCYOX5f4OgSQ==
+	bh=GozfArjltk6iIKXcSQpd/xp+Makr27Cst5yxVdzWwBw=;
+	b=5TVmFxdnul8lahKoIvUPg4Ylxf2C73A01KK2zvRWX9/nJVgESzgabzNAiVdUhWqXGz+G
+	 coz22ESIdtBLhDTGIT/iyzYvWq7gwPSH4wNEowVdO05QfIF8mAjBIdMzDbM7OSHeKO/V3
+	 E7cnK/CKF2GrkVJNt+RUEJWXE6W2yRr+7CdZ8YyQXnuOJaxt5m4V2D/slvRp7e3I0F/g1
+	 6whuDyO0Zp5QGck6z82wG/zwxMnqGAtrDuiF9EQlSyIMtgn5B3+afgMRZstg897SFtK+l
+	 lPQfueaMcMBRq57HHhO9PLY+8aLZvWK3ahmR1c/pEr3gX0WT8RkSnaxllVepG2JdXdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gB+fVMAq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Utgex1wk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB42F606A335;
-	Wed,  9 Dec 2026 05:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D3E606A680
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gB+fVMAq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 626691F0092B;
-	Wed,  9 Dec 2026 05:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Utgex1wk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63DD41F00A06;
+	Wed,  9 Dec 2026 05:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793610;
-	bh=hIbnK1Zh4oHuW4LI0itMKE+taE+h3LS9cbLIl42wnlE=;
+	s=k20260515; t=1796793616;
+	bh=GozfArjltk6iIKXcSQpd/xp+Makr27Cst5yxVdzWwBw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gB+fVMAqGpp3u87XqtxkqFy5uv7sRIxk81257mC0gb7P4ZbHKppqyJXup+v2yMuS5
-	 aQqkBQ67We+CSgF+JWPabmrkhi7yJ6zaj+LC6f1aSYjLCPuujp7vZWPFiH3FsrDnu8
-	 8fWLxc0HvKH3dH3/n+8BKOGJ49IaWOCZm/YNerY/TzlHHB8Y4XgIxef2ohUFVS4KQF
-	 iJBbj4Zp/kI4QaLqXJOtGL8qwXYTeAiXo5fZekuBKo5OTqGq8uIieOeQCv0WAOIlje
-	 WKdTQscIU1WW22bllIcEZkBM3pd9zRJVFnF4Y3RRHtZ8fJyHzPl2a5t7D/KKqaDpbN
-	 4iU/HypdoKNcA==
+	b=Utgex1wkv1Qh79V0iyVg92SntvM/VGIVlnNqs4SVWsN+SsK4LOMZAFDmRtjxdvGhc
+	 bmIL2Y1k1Ezf2x7i/YO0l13NPNXUke4rX5V5cAt1bkjaRe1e02MR43WbI1iZvjFVQ0
+	 EnHCqKj9jTcbALunB0iKU4nRf+lBmeO432U8Bnsic9ZXvAZTltzOBB0wY0kg732tei
+	 C4Dl6uT4PhK4DqRiAmgrWmBerX0ksrmaS93IeHDfY7t3VmSd79QCH3M4gy1AN85kbQ
+	 Yl/e6f4lKvJVHkHd/1+xs3Zx9zRC3xVE5H3tNm+ETTmTwJetkqKrlMlku0yF9lmNz1
+	 NuhUvnGDTX0TA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A6F3808236;
-	Wed,  9 Dec 2026 05:20:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AC13808236;
+	Wed,  9 Dec 2026 05:20:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ipv4: do not trust ICMP-locked PMTU while forwarding
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix disabling flexible PPS output
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679360901.1636849.2380630770498525625.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:09 +0000
-References: 
- <20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f48573bbf0@jamessawyer.co.uk>
-In-Reply-To: 
- <20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f48573bbf0@jamessawyer.co.uk>
-To: James Sawyer <james@jamessawyer.co.uk>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- sbrivio@redhat.com, sd@queasysnail.net, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179679361489.1636849.15128463509554025228.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:14 +0000
+References: <20261205092716.17734-1-jjc@jclark.com>
+In-Reply-To: <20261205092716.17734-1-jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ Jose.Abreu@synopsys.com, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 03 Dec 2026 11:59:01 +0000 you wrote:
-> From: James Sawyer <james@jamessawyer.co.uk>
+On Sat,  5 Dec 2026 16:27:16 +0700 you wrote:
+> On a Terasic DE25-Nano (Agilex 5, XGMAC core 3.10), disabling PPS
+> output 0 with PTP_PEROUT_REQUEST leaves about 15 pulses a second on the
+> pin instead of stopping it.
 > 
-> Commit f87c10a8aa1e ("ipv4: introduce ip_dst_mtu_maybe_forward and
-> protect forwarding path against pmtu spoofing") made the forwarding
-> path ignore path MTUs learned from ICMP, because they can be forged,
-> and only honour an MTU the administrator locked on the route.
+> In the XGMAC register MAC_PPS_CONTROL, bit PPSEN0 selects what bits 3:0
+> mean. When PPSEN0 is set, they are PPSCMD0, a command to the flexible
+> PPS logic. When it is clear, they are PPSCTRL0, the frequency of output
+> 0 in fixed PPS mode. The disable path in dwxgmac2_flex_pps_config()
+> clears PPSEN0 and then writes the stop command (0x5). The MAC reads
+> this as PPSCTRL0 = 5, so output 0 switches to fixed mode at that
+> frequency setting.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ipv4: do not trust ICMP-locked PMTU while forwarding
-    https://git.kernel.org/netdev/net/c/f3d14cc756d5
+  - [net] net: stmmac: xgmac: fix disabling flexible PPS output
+    https://git.kernel.org/netdev/net/c/5b9348168b13
 
 You are awesome, thank you!
 -- 
