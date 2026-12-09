@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803315;
-	b=JA6k3YkySyeqEvN73/9dS7WJ3SFsC2AtFtMC12ATDt2hFKzoZu3JmeKAUZtINc8Peua0
-	 nlYQKZPPlh+7ffrwVivShUcUrO0Xy5vC6rTuzUobZ+o1e7wR1GqM+xjCisiM4Dhm8BEKh
-	 05rnWxxZZ17xCWUjsMO4PRAAzzLFzoLo3krLutn6ybNXIcT835ROThOGvYuqRfDiFklEw
-	 ttQkCsT4D8LUBdasEyKqa1W4pbE8axrZW95WQMZvp4UPfTMMvl77etRKDQJ/5vJLJUTgg
-	 EMdusF3XUHEeaGlL+Jlrc72e3NXgFyLrJpohlT4P0ML4QpQdlQvkxySxr0aV1zBQzhw==
+	t=1796803607;
+	b=WSYf14WYBc4tEU8oFwM5SnRLvd4rVvnEwSFDEzjgY5DXcgYNnKKYlMohbCJNMeu+De4o
+	 EpgNoIQd874dbmrOEheRPsu/VY00py0V5q6opagA+gpw5KmW0i/lygJ9vEKeq8pWVJ1oH
+	 DQNQZy53oUCSoAgmmhM4M0jih50JNuBAxRcjUCPpe+b2m5UtRu2rO9m1wPKkIUZDYG/Sh
+	 D6mp/MjPW72axHv+3Mh+HIfYL6Uh3TXPLHIiUNIO+4iHR0UV1XqC74wp1lmwGjeU/XpsB
+	 2f1nP1qUv4gx7SwNDFHlMAQJA+u+89vpBTAlFa3GkBX1sDNqesbJnRD3g8fe9M4GFSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803315;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=MK0aaXYPmvWNNUxNDVg1yPCLbaHLFA+a3cPnicmIa4Y=;
-	b=LtOXnQFIQJvIHapx9gc4PU2THHllT75q6FHO4QTc+wu4Gjhcx7CLRLy5jmPU4nkXUJZW
-	 sAnI+ezl0Int1S7vGDpNp4DD6UvXk2+yl5YNkxwHichAcTsO0nvUBhAHZoyk38HV5N8xs
-	 n20/AJ7t0syYEcuZsGEZPPwh7AZ1y+Adk1tT+NTl7E5VNuieHsgj+0vKJnh84RRbkr8qm
-	 L30gSUWuvxYt+LOKb6aaPdN0unakd0EDSjD/QNOmrOg/IyQHz/b3LXSJurGkkQsHpKboQ
-	 d1kNKWiNq1NkJ30s0DwyePyjmrgkHievD+88F2lonyNhzhx0Q7vSWIBgbC9fkt0p2SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7NvURvLgqXYTXB9ag9nBjbXJfL4OGT95b6a9FoSpTCU=;
+	b=WO+ZkZzSCH0NoNYCe6LfHtUNVNNDeLQa4W8sSM7eKisvDC7sbI+bKQBak6RtnN64LBXB
+	 HhZPmEyNi4XWDDgeTfab9nvhK01+eSsWOkTrmcoXo2484vMvDD2Z71HPTPLESeBF3PIuK
+	 Vr6PVg9VAjPPSuKVEcj2NBkh7GaraRrL0Y+oW/4ragUYSLWlUxPUFydg+RsFMAKdwwLnr
+	 +/cdJF2pLLrsvt4X05UtbPDtU3RD9/MW3mWd/D3ggUADX3V2mgWAJsM7WhSVM7jSa8GxW
+	 Gn3uGfETNNJslFkjk/iNJglF19f0WIpan5aHhBMcBipDv7SkUQFc/p6tok7qPNI6yuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOArZNh2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNSIz2TO;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39352606A687
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08762606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08762606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOArZNh2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2828E1F00A11;
-	Wed,  9 Dec 2026 08:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803314;
-	bh=MK0aaXYPmvWNNUxNDVg1yPCLbaHLFA+a3cPnicmIa4Y=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BOArZNh2NdQPgW2xmZZW0g4sU53Hx0kDp1J9CoriavOjFi73DigcIxGxcD5D5nY6N
-	 5bHi+06KErU4W1x/bW4X81QmXHwIqjbFY3TQbEBR+/DzRptfvamUQRtTsnd2RZyNrO
-	 QpL4WpY+yMI2dY5oMlJ9SxRC7uskJcayTzrtiSdvkBc50/qtk94G8FrAde67I/DDTT
-	 iwy345NlEuQQGT7Y2E0fOyJPpEGgJgSYEk93eitenRlXtvGxftPwYfVDeLbzyWg47G
-	 QDMlGhB80+4IWTD2vPbyl7IIEh7uRGU3ui6O4LWZLYIGNCBnRzgCRe7z/99h298CRd
-	 Wjcst0n37GyZA==
-Subject: Re: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
-From: netdev-bot+sashiko@kernel.org
-To: zxyan0222@gmail.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Wed, 09 Dec 2026 08:01:53 +0000
-Message-ID: <179680331364.3148.9003989757012024433@kernel.org>
-In-Reply-To: <20261207080058.1529334-1-zxyan0222@gmail.com>
-References: <20261207080058.1529334-1-zxyan0222@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNSIz2TO
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5552751333so84064766b.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:06:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796803605; x=1797408405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7NvURvLgqXYTXB9ag9nBjbXJfL4OGT95b6a9FoSpTCU=;
+        b=hNSIz2TOfjWCszHj7upWjtegwn+iI8jkogOQudvgkXs0TVcqUc2E9g3dWL+o4MAoa/
+         aP+DmOo1E31JgQWiUCewwXQ6EytTfiiozzxTPaQTivWW2ZsBJdAiQwIu7QLZrIyrC1q8
+         r3+YeFjZyWZMv1oiZg0O7fOEChoqxrB90RboKPNoE4OXDbzILfS0iHG8FDQ98EBk+u6z
+         08iWhacpxOzVePFtrlreUtsg7vH+h1sRT20pfer7WgDNMVE2NkGqwt4FRUs6woxlznT7
+         vop0UOfbhTEb/N+5kjXKTI9NrH8HJu4VsLvGwUnE4dlztHQqX/aiGajKLTXxdufR758A
+         v72w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796803605; x=1797408405;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7NvURvLgqXYTXB9ag9nBjbXJfL4OGT95b6a9FoSpTCU=;
+        b=nI7hDCFyTlZd6ZN26qqYytHIEVYLPxByydugSE2g8bNC2yUO6LFkYY/euHmgpSGFZI
+         ZzzU6Xfkw8WlxYVEMuECagbWIrcrGRavKFOSlpqjXv85Jv/eut8aBc/WhHh33yQxOUt4
+         1DEJzGQWek1LxsQoPF6rG5vMVx1fe6mX47fOSw3q7/kjPX/K5ca5z8bF4LcLBKGhLHU7
+         RI8rlJafp67WiLX3XQZnUaPtcpURRpV7OndnTx2XGuKEGG/StGTzarTaMg3RvMzFmmBG
+         71iECUnnT9bopQkOSv9Yt3av1nv77j0gHAG5gEPJBwrNYcG6213oBZGstZJt6kJohmmP
+         H/jQ==
+X-Gm-Message-State: AB4q+uFHd74RCLgXnbAOzzaFr3uV0VvmQNuATdjUQVRKVuM9vjMkrBQ5
+	qhyMcFBPAITBNxKbfuJTzFH60Of8kWyQeMvQKXwTbJgtlSLPFuqpMd9UNcx/MEDB
+X-Gm-Gg: AZFdTZd6mPNAX8Xp0TrLOg68cstDwoTsSsRxm0SaO12kqbiGuJpI1TpArLXRIzcFwlJ
+	JAOviJjiU3zxFuMTBtFlN3r1oKwgkBIT1XOTEmsJlwWpYv1K7QW1ndehTfiE/znag3RlLkJ/TPs
+	ggmHuUx+p4NJy/IjhRm16s/4sUeglDTGZIhXTGdfa0DFCQ8JdFKtgNyXHlPaX3BL5hcNiyG0Ugf
+	Q36RaNPaTxHohd2YrnzM5YOaqYjOMFMj0NJ3YM+5WjcS/Ymn5MG3K3h+DxC1KC22wBSWwMo8o5t
+	AuaYsHnARewjtpX0Vq3jfn6OtwNIaJc0P08UyJN21ZJznKXIJP6ZhIa7jKaQgpX/G7YHTO2N6KC
+	in90Ebzlerl7d3rm5KFayV5nVQkVCYpa48PA1Dg1WiGFIKvMcz6TnXpGSh/n5eP5szv7RPaa8iN
+	5MZFDnddk2pCnCzd+pVe/JyWcEsL88gQR/JURqDXwp8w+eSW4klUvg61k1+DUDoJ3+MlEnTM+Lb
+	DFvifQ4Tz3VhG+aoXf/Ycf+2yWEmvrK6qv+HswbQz7G0yHT2nswamp4P7aj/Pw7IVivc2Dt3mXf
+	9pYOhMIlVYs/6p2yT7JrDm7qiPU=
+X-Received: by 2002:a17:906:4348:b0:c55:8c17:3798 with SMTP id a640c23a62f3a-c55965dd926mr106378966b.33.1796803605319;
+        Wed, 09 Dec 2026 00:06:45 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf8543sm58164366b.45.2026.12.09.00.06.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 00:06:44 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Russell King <linux@armlinux.org.uk>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [PATCH net-next v3 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
+Date: Wed,  9 Dec 2026 09:06:40 +0100
+Message-ID: <20261209080642.24787-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,104 +110,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
+(BCM6755 on ASUS RT-AX56U). UniMAC is like in bcmsysport, but the DMA
+engine is different, so it is a new driver.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Tested on RT-AX56U WAN port: iperf3 TCP 940 Mbit/s both directions,
+ping up to 1500 bytes, MTU change, link down/up. With my local LAN
+patches I also tested routing and NAT between WAN and LAN at about 1G
+line rate.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Changes since v2:
+- RX: do not drop frames with RSB byte 0x0e bit 0 set. It is not an
+  error bit, v2 dropped all TCP frames (ping still worked)
+- probe: stop the DMA left running by CFE after a network boot
+- RX/TX NAPI: ack the interrupt before the last ring check (Sashiko)
+- TX: fix tx_cons ordering with smp_store_release/load_acquire, drop
+  too long skbs, try_stop on a full ring (Sashiko)
+- lock UMAC_CMD read-modify-write (Sashiko)
+- set max_mtu, RSB and frame must fit into one RX buffer
+- name the IRQs <ifname>-rx/-tx
+- binding: describe the interrupt router, drop the mdio node from the
+  example, BCM6755 uses the BCM47622 compatible (Conor Dooley)
 
-- [Medium] The patch sets CPEN (bit 0) of MAC_SCSR_Control at MAC offset
-  0x164 in dwxgmac3_safety_feat_config()…
+v2: https://lore.kernel.org/all/20261206193516.136771-1-wafgo01@gmail.com/
 
---
+Wadim Mueller (2):
+  dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+  net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
 
-net: stmmac: enable the XGMAC CSR parity checker
+ .../net/brcm,bcm47622-systemport.yaml         |   75 ++
+ MAINTAINERS                                   |    7 +
+ drivers/net/ethernet/broadcom/Kconfig         |   13 +
+ drivers/net/ethernet/broadcom/Makefile        |    1 +
+ .../net/ethernet/broadcom/bcmbca_sysport.c    | 1185 +++++++++++++++++
+ 5 files changed, 1281 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+ create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
 
-This patch enables the XGMAC CSR parity checker in
-dwxgmac3_safety_feat_config(). It does this by setting CPEN in
-MAC_SCSR_Control at offset 0x164 for every ASP configuration other than
-the EASP-only one. The commit message says it was tested on XGMAC 3.10
-and 3.40 cores.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index d5bcbd6dfadf0..3aa61e37a9f29 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -889,7 +889,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  		writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
->  	}
->  
-> -	/* 5. Enable Data Path Parity Protection */
-> +	/* 5. Enable CSR Parity Protection */
-> +	value = readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
-> +	value |= XGMAC_CPEN; /* CSR Parity Feature */
-> +	writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
-
-[Severity: Medium]
-Does every core that reaches this code have MAC_SCSR_Control.CPEN at
-0x164?
-
-dwxgmac3_safety_feat_config() is used by both dwxgmac210_ops and
-dwxlgmac2_ops. In hwif.c those ops are bound to every XGMAC core from
-DWXGMAC_CORE_2_10 onward and to every XLGMAC core from
-DWXLGMAC_CORE_2_00 onward.
-
-The only gate on this write is the ASP capability. There is no
-synopsys_id check, and the testing covered only 3.10 and 3.40.
-
-On a 2.x XGMAC or an XLGMAC core, 0x164 could be reserved, in which case
-the write does nothing. If it holds some other register, bit 0 of that
-register would change silently.
-
-If the CSR parity block does exist on those cores but expects a
-different programming order, could the periodic safety read raise CPI?
-Here CPEN is set after stmmac_core_init() has already written the other
-CSRs.
-
-CPI reported through MCSIS is always handled as uncorrectable:
-
-dwxgmac3_safety_feat_irq_status() {
-    ...
-	err = (mtl & XGMAC_MCSIS) || (dma & XGMAC_MCSIS);
-	corr = false;
-	if (err) {
-		dwxgmac3_handle_mac_err(ndev, ioaddr, corr, stats);
-		ret |= !corr;
-	}
-    ...
-}
-
-stmmac_safety_feat_interrupt() then calls stmmac_global_err(). The
-restart path is:
-
-stmmac_hw_setup()->stmmac_safety_feat_configuration()->
-    dwxgmac3_safety_feat_config()
-
-That path sets CPEN again. Would this cause repeated interface resets
-on such cores?
-
-The CPI bit has been listed in dwxgmac3_mac_errors since commit
-56e58d6c8a56. The neighbouring safety registers at 0x150, 0x158 and
-0x15C are also programmed on all of these cores without a version
-check. Both suggest that the 2.x register model includes CSR parity.
-Still, nothing in the tree confirms the 0x164/CPEN layout for 2.x XGMAC
-or XLGMAC.
-
-Could this be gated on a minimum synopsys_id (and the XLGMAC
-equivalent)? Alternatively, could the commit message cite databook
-evidence that this register exists on every core that uses these ops?
-
-> +
-> +	/* 6. Enable Data Path Parity Protection */
->  	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
->  	/* already enabled by default, explicit enable it again */
->  	value &= ~XGMAC_DPP_DISABLE;
-
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207080058.1529334-1-zxyan0222%40gmail.com
+2.56.1
+
