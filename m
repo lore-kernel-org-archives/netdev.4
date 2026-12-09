@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810301;
-	b=l4P3WH2H6PPLbv3N3RqNwo/a6Q7oserBpG6qCmXWR1U5uIwJ++j6WdJf1LuCJLL9W7Pj
-	 N0ij6CcfEzRsP/AvJ/U1HRZ3Zb2uZH/DQ1NdemxzIOSUKgTmhd2NoX9ZOXTVBKGZsuRUr
-	 Xd5EZNPfVxSmzhtXYzuPY1K9rB69TWnOyL+hXvBYqWgXnwGOLmfCmq50bAVfSEVAGDZ01
-	 Np9JXGnKvynME1PUNXsjmNy6lCLXKPn8zISctlNgiZ1XS8fZqnThzsT9RZYNe/YZ7uOcL
-	 7hxGvoU2mTdYyWCqQwEmsQSf8Gz/y43VsTEMnxvZmh1qr7iFg2BmZmxHiPTIfSKKPtw==
+	t=1796810492;
+	b=fsWxhdJJGyO+bhg7dctzEMlV8kughjQm1luNWr4MFiEAjTeblla+KebpovA3Hc0UuJS6
+	 Ax3FAwiXgS6UyV399mjHqL100sDspFK2otNA9ahV8ZKh0rvVtz44/bNcD3wpo784P6dUq
+	 OBRPHbBLPwJDD32xVTLhl+OxGgMr+ezV1y/8x4/kGqrsaLarfnEHc604kuwfumb6spp0s
+	 oXCiH+2+0tzyRZpKogYn7unK0eYUVy1Yc6cIZ1f56UGUJHgl0YyEZSnxjJH3ZYOdnQXmX
+	 i7QSnYr7Iq0rMJZkFuymJSAZG8SH7vQqaJ3MJi7L8sCKEc48GVly1wfcGQ8pE+Bvk6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=42qxXYkbDxFg2qsv5TR7fRua40o6Fltqmx03Xh/5l9s=;
-	b=ByqLpe3o29iotpXnk1W0R+Aq8Uac8vWTXETe18nzL01XlN1xrw/aqGnWAmsQ6DpRGEu4
-	 YRsnd59qzv4xYda8TSifZstzrT9/FAVNAq+oQ94xVXctlLrwgVu1H2OSDiEsTWwqEvwQi
-	 DmuNeafm4PNSv34l2FlyjRl5OHqEPi/HhflnaO76p9ghNDKwJliqINUCY8p6OSmK89wDC
-	 jkC30DqQZpLXvbyWLrvg5WEa+oumoKr/8ck3IPhprBccMK2a3oTKCX/Kbz/Nk0ElZWCKx
-	 43RYzy3jx8rdmkuTBa/lSTfMKXyqFqekvdq/GlF4wF8JHmn1Mg7Pnz/bm3AlNkP7d9w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T9ddfUikLC/n0H1x5N8b1qvcl2lg9jIAqi1qf9eVQho=;
+	b=SwRcmyADgdqqxlHjYKQS3loWGE3Jqv39CY5RzLJC4Zz9fYJ9VedDgX+0MIlOFDgvGzHF
+	 I2Hqk+S8IkebthaisTTQYH5RUGmuZJ64syMHDAsHIHOIaFrUlg1gH5tnnjUx28SwR/gbw
+	 1LOlwmk1D3tZiG7m/fStqKi1UOgAXD6nIVGqAXadoKky+mL8WMshRuOf+ijr4Us+ZoRx0
+	 BBbL5K0N+ZCbzahw0lsKXdBdn5y/16Lsekc00124DpvZKyXTVJEAI9TINgTPJJkr1hsIi
+	 +W9+03CmOlRW9wLpm2JKrJQxNnvCUXDK29qSJvDMmrkWJ2kdOGkGNFk/aSDzUkZmYGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BtYK4cBv;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sSVgj0U7;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39639606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39639606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A34606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A34606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BtYK4cBv
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0634667aaso10172275ad.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:58:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sSVgj0U7
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c516a574bffso96631066b.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 02:01:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796810300; x=1797415100; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=42qxXYkbDxFg2qsv5TR7fRua40o6Fltqmx03Xh/5l9s=;
-        b=BtYK4cBvGZJAwuglnCWh2G+JH71hkeKCIonVWbER2puJPjpDtxI3aIAJ01ugVW/A96
-         1a+Sd0L/WKgZtnaskc+F3cG8Bv1ILM2GJZVuonWQeFyors4zuwMOC7If0anQvo96jMbk
-         GksnGX7AuARvio2s5c7EgW+nKibWNO5sDLPlIVcKQZ8vz1P0br4hyhhT04ty+QRctYy8
-         OU05Ws8uDDk4mHy4ag1bQPZthGukrRZlv9CUlwn36zBVHZT4tv3O+U35MTx1U7DmYBnh
-         xzh0d/GEH0vghPnF8H+SiPbYbiF4ppv2USpzTzUfsQdkwSSY6fmXMdBOyJQoxZl/xLZq
-         /4og==
+        d=gmail.com; s=20260707; t=1796810491; x=1797415291; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T9ddfUikLC/n0H1x5N8b1qvcl2lg9jIAqi1qf9eVQho=;
+        b=sSVgj0U7AGxlvEvI8zlX0y9iCkD4XRvBsHpcgmFPyv9CyOW1MzU8xN0M+3tTscI62/
+         9SjnH1VU5ru+P4suR1zCA05zkeFQHlYyfQTIVpmphCTKwbbpDkHhFOYu593zt211lpI8
+         FCC6vPUpG5Piwf+/atEcbl/qR0O+PwwTbrFKd4S6cmuCOf46ntFFEo5m/ptljslTa4Hi
+         bhJEH5VmU9XcZs/t155G+7jKJBbpxA0frlPzYzlxOLsGtAS7Gudgd8ax4IeCZ3kLXg69
+         9+Nn4ZO7DplVtR8zLgKvi6+21JEqkatZnfX45NPCWZDECyi0sucRQYGSr8b4LvjcjsAQ
+         schA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810300; x=1797415100;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=42qxXYkbDxFg2qsv5TR7fRua40o6Fltqmx03Xh/5l9s=;
-        b=uKhliYGzgoxyphs5RsEVP9GgSOjgW1zgEqOztxaFXKMnL3YPnr4XW/2M/g0inv9TYU
-         qjVI4MsaM04+I+l8Rk6/I3rJyGOogNRt3cPVv6rxH6vdPM5txtt64ezZpZUc1hcBjqMs
-         GbFPmeNPYBYbWsBgCuzXBzwp7RUNHefJ2Z0++v+6mAOT2iuJ4B4XcSfKpNsEa8scF+8C
-         pNah7SfGR4BAA+YSwcx+IN38VYCzULj1uD2Gz+HGpDBDdx4Pwv2mutYOkFNRmlG/BzXj
-         e9xx25ALwkJzJJrRvq8e51fBVqDD0FfKAKcCTEKc1OkyMz529Zn/pzZ/cfykQ6GA6zmX
-         WasQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgUcNbZTjfou+wP5KUCjNaeQWmPQX2mB/YKel16TN55BTykXn6whXyiVYXituqUdPDFZsXYZ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5sy2nmXZMpYCTZtSlIOL9/5S3j4D1iFRXwDHSa00u6KR7zPyS
-	dErro+21fikCqbQhQFgHT5OR+7DIEAKKGvbwU1XkrNiTp52fXiLfsGjv
-X-Gm-Gg: AZFdTZfrizu5Gkk9ErSsMDQ3DOJlyp/B+vuvnxVvedJHvEDuqxY2DPWY8jHr3QuK5kU
-	/4u62rHfOMmlDHH2TYBl3onI2vBZTKDCbCtqywbPbEA5Awikt7itQs04HY6HvVPm9w7wGmVkn2d
-	IEN2lNwTxN5YNMFRmWRDbRXjQ3IAfYB1FaZwFNj3eu/chTLyJ3TA4lRclPO/pOlr4Qs50wBeqAw
-	hNqpOL98jNxlMNExlQAWd9nUxITZb/oUCfLaQ7VMjS7Yn6jEvsimlSkThPPWxgCmHJObhqv5AkL
-	WVZun9jVjBSiK8kGDoa/B+3TiB9oHkC8PoTm/iNhPfYG7Xdvc1URl+m2FJ41c09Ob3RsYzH7nug
-	4s6SxctfmYrzw0eEUxWwkeKmPyFlp7xcIiLR0QTjwU4R359JsKUkbW37BCfr17Ik4TPDOmhT0zi
-	efgAQSWB9HN110QXwyA+zpXS08w6LHnvNxm550qIGui1B8ICUlDB2fEDbFkOwYXAWzp7bWW39hx
-	q9JM0bSou1L3OF6IYdj0R5oVd2Ol6nXAYBZS8WSRPl8q22jDLnNpO5sa8jU36EgtNdzQ+Z7W6I1
-	g9dc3l3WIWmUd9Zx0l4a4h/P4KTDBWzAas0iHFqIAAg6ZsUOVWF3dnj08PQnjokXXr3CSMBshRo
-	4mQ==
-X-Received: by 2002:a17:903:2f8b:b0:2ed:fb0:bfd6 with SMTP id d9443c01a7336-2f3fe7ac914mr43873445ad.11.1796810300166;
-        Wed, 09 Dec 2026 01:58:20 -0800 (PST)
-Received: from [127.0.0.1] ([219.152.236.32])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3e0a30sm12986645ad.53.2026.12.09.01.58.16
+        d=1e100.net; s=20260707; t=1796810491; x=1797415291;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T9ddfUikLC/n0H1x5N8b1qvcl2lg9jIAqi1qf9eVQho=;
+        b=gCVSFSCfOE97byf5SX37ORgCU847d55yKcnc8XxmRarxruuqRqm83gwzyj5bW03G7t
+         jOd53ze1lC/kg6t4b4Bi0BFBWty1Nfznc7fADMS6xXlgqG9P6TmW+kwOFMYc0rPhy+O2
+         VOfo4AYcVMF8gq07L99wyY8aDq0BNdRLjo19pSIyh+P6pL2ihXf97lmmINvjE1Ag8x59
+         ykohs8qU2eJVrGnpmN5Gd8n7pZrV/j+0Sf6Cw/+xqlieNWquCbks+E1X0oPsI+5s2jAr
+         QhJ1+Ub0lJEKUYZCxWc8EcXHL7IlImkjFAEmrn9syPXi4R2vKhMVime/Tlrl0yqu/xUO
+         rJqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHbqcrRWbnui9LxA9McBU2SbUnwb0yAe6qycHJnFLpO0WL+jzxbS8/TbQKx0hsCPxLjS8T8h+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtFU01pMNq/moTG6ic7hl4Ns1wMeeEc7lH0mNp0vGFS7MGuixl
+	BGsccYcVRaSTjProQrGL1RNVcAFE8sJoUa0t7nrkZWkycyRo2mEA+lMe
+X-Gm-Gg: AZFdTZdNDBNV6SH9JhKG9242RwX5Zburs9RfdjtMk6jZshEA8R4HKMI2yJN6V3kIO6o
+	IJ7Z0KPhKws01EBox4Jz700YmUedtjdpAqmqcjSjWh053qaYYPo0aLGey+N2g7zZ96l+EreQDTb
+	Ymcis2jCjWleMIDXpBsGBO56lhkg65cXxBY1wy+KJCgvYpe8eGIN8dMAg1be+V9C80QqXXXynYJ
+	7inDv8cq5u4OujZ2dAPEC6CCngLGwAj01Mb9zN+DWLj0JPQP+yr6lS9ABZUvGWFRjnXaRk83HRX
+	o8ptGXs2scLh/AicuHFwZJYVhINdWkwwfrTdbBUDjKgzyCwB4r7JPkzfnqY4K5/NBSA0khbvp8y
+	KSFdy4OKYN/SOEfNKCv8AXIXdnKx23Y4Z+DYxlKtV6gcm2UKXFZ+wAiNPFncPDWOD104YAJE+UY
+	wK2+WoN+9KCMfUmWas2L2lgVuvxVIfBjAQ7r5vyjJKojpFJy0rLRamrOy+Km7iNr/P0t01a/3pN
+	UfJlw+SQqPuJdabZ2c9pHTflBm64O7ML8TkMOVoKPYgZa5xlQ/bjBqxi3BWu9J2MESNBN0eZMah
+	sT1A4buWc0BjEfBJEoDP0JqmWtu8HQEgTxRk0iUT9Q==
+X-Received: by 2002:a17:907:96a1:b0:c55:93b8:9de5 with SMTP id a640c23a62f3a-c55961d3cc0mr156147866b.1.1796810490381;
+        Wed, 09 Dec 2026 02:01:30 -0800 (PST)
+Received: from theodors-laptop.. ([5.255.118.7])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm66422566b.87.2026.12.09.02.01.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:58:19 -0800 (PST)
-From: zhuorao yang <alex000young@gmail.com>
-To: willemb@google.com
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
-Subject: [PATCH net v2] net: ipv4: reject invalid fragment ranges
-Date: Wed, 09 Dec 2026 09:57:40 +0000
-Message-ID: <a418afbc8b6a4cf38a39297bd2bec529@kernelpatch.local>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        Wed, 09 Dec 2026 02:01:30 -0800 (PST)
+From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+To: "Jason A . Donenfeld" <Jason@zx2c4.com>
+Cc: wireguard@lists.zx2c4.com,
+	netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+Subject: [PATCH net] wireguard: device: wait for receive processing in wg_stop()
+Date: Wed,  9 Dec 2026 13:01:26 +0300
+Message-Id: <20261209100126.123746-1-theodorlarionov@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,86 +100,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Please see the source-side length validation and change log in this version.
+Since commit db2952dfbdf1 ("wireguard: device: leverage core stats
+allocator"), netdev_run_todo() frees dev->tstats before it calls
+wg_destruct(). wg_stop() closes the sockets but does not wait for
+receive processing that is already running, so a handshake receive
+worker or a NAPI poll can call update_rx_stats() after the stats are
+freed. This use-after-free write corrupts the per-cpu object allocated
+there next. When that object is a fib6 route cache, route teardown
+crashes:
 
-From fc7e5b355339d129b6a61d7765cb32bd43088c14 Mon Sep 17 00:00:00 2001
-From: zhuorao yang <alex000young@gmail.com>
-Date: Wed, 9 Dec 2026 17:45:17 +0800
-Subject: [PATCH net v2] net: ipv4: reject invalid fragment ranges
+  KASAN: null-ptr-deref in range [0x0000000000000118-0x000000000000011f]
+  RIP: 0010:__fib6_drop_pcpu_from.part.0+0x103/0x310
 
-inet_frag_queue_insert() assumes offset is smaller than end when it
-inserts a fragment into the interval tree. nf_ct_frag6_queue() can
-violate that assumption for an unclipped IPv6 skb.
+After closing the sockets, wait for wg_receive() calls that are still
+running, flush the handshake receive and crypt workqueues, and wait
+for each peer's NAPI poll to finish. Transmit needs no change: send4()
+and send6() return before updating the stats once the sockets are
+cleared, and wg_socket_reinit() waits for senders already past that
+check.
 
-The shared helper now rejects end <=3D offset before insertion. However,
-pskb_trim_rcsum() does not fail when an skb holds less data than the
-claimed fragment range, so a short skb can still be queued while its
-metadata describes bytes that are not present.
-
-Validate the fragment range and the length remaining after pulling the
-fragment header before adding the skb to the defrag queue.
-
-Fixes: c23f35d19db3 ("net: IP defrag: encapsulate rbtree defrag code into cal=
-lable functions")
-Signed-off-by: zhuorao yang <alex000young@gmail.com>
+Fixes: db2952dfbdf1 ("wireguard: device: leverage core stats allocator")
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
 ---
-Changes in v2:
-- Validate the payload-derived fragment range at the source.
-- Reject an skb whose remaining length is shorter than the claimed range.
-- Keep the shared interval check as defensive hardening.
-- This addresses the zero-length fragment case reported by Willem de Bruijn.
-- Link to v1: https://lore.kernel.org/all/20261201031146.56825-1-alex000young=
-@gmail.com/
+Found with a custom syzkaller-based fuzzer. Affected: v6.9 and later.
+A reproducer is available.
 
- net/ipv4/inet_fragment.c                | 3 +++
- net/ipv6/netfilter/nf_conntrack_reasm.c | 9 +++++++++
- 2 files changed, 12 insertions(+)
+syzbot has reported crashes that fit this bug, closed as invalid or
+obsoleted:
 
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index f330d0a39823..9f3b632f5753 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -444,6 +444,9 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, str=
-uct sk_buff *skb,
- {
- 	struct sk_buff *last =3D q->fragments_tail;
-=20
-+	if (end <=3D offset)
-+		return IPFRAG_OVERLAP;
-+
- 	/* The reassembled skb keeps the first fragment's secpath. */
- 	if (last && !secpath_equal(last, skb))
- 		return IPFRAG_MIXED_SECPATH;
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_=
-conntrack_reasm.c
-index f25ff2a12a82..cc8680154900 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -188,6 +188,11 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, stru=
-ct sk_buff *skb,
- 	end =3D offset + (payload_len -
- 			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
-=20
-+	if (end <=3D offset) {
-+		pr_debug("invalid fragment range.\n");
-+		return -EINVAL;
-+	}
-+
- 	if ((unsigned int)end > IPV6_MAXPLEN) {
- 		pr_debug("offset is too large.\n");
- 		return -EINVAL;
-@@ -244,6 +249,10 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, stru=
-ct sk_buff *skb,
- 		pr_debug("queue: message is too short.\n");
- 		goto err;
- 	}
-+	if (skb->len < end - offset) {
-+		pr_debug("queue: fragment data is too short.\n");
-+		goto err;
-+	}
- 	if (pskb_trim_rcsum(skb, end - offset)) {
- 		pr_debug("Can't trim\n");
- 		goto err;
---=20
-2.56.0
+  general protection fault in __fib6_drop_pcpu_from (6)
+  https://syzkaller.appspot.com/bug?extid=1e7754bbf472315fa1e2
+  general protection fault in __fib6_drop_pcpu_from (7)
+  https://syzkaller.appspot.com/bug?id=2faf8b62933cd4c2221c6e1babc5cc0a2f3c00b5
+  general protection fault in __fib6_drop_pcpu_from (8)
+  https://syzkaller.appspot.com/bug?id=720b4a284d4d0cd43e38c0b918c21038cf8b5b70
+  general protection fault in dst_dev_put (7)
+  https://syzkaller.appspot.com/bug?id=780f554e4d489bd0205400f9fcfcd4f3d7b4e5ea
+  general protection fault in dst_dev_put (8)
+  https://syzkaller.appspot.com/bug?id=ac1d140e92ae45461c3d66eae7bb4df980be0d7b
+  general protection fault in wg_packet_receive
+  https://syzkaller.appspot.com/bug?id=508816a33dbf17dd721533884e51359373912e81
+  general protection fault in wg_packet_send_staged_packets
+  https://syzkaller.appspot.com/bug?extid=74b619ee17a93629f02c
+  general protection fault in get_work_pool (2)
+  https://syzkaller.appspot.com/bug?id=de35c5142a1ab96aa894e0e461a74cff9ea38c5a
+  general protection fault in get_work_pool (3)
+  https://syzkaller.appspot.com/bug?extid=4e0017337d722bcb26a9
+
+ drivers/net/wireguard/device.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
+index 67b07ee2d660..0e5b0d4a47ff 100644
+--- a/drivers/net/wireguard/device.c
++++ b/drivers/net/wireguard/device.c
+@@ -131,6 +131,13 @@ static int wg_stop(struct net_device *dev)
+ 		kfree_skb(skb);
+ 	atomic_set(&wg->handshake_queue_len, 0);
+ 	wg_socket_reinit(wg, NULL, NULL);
++	synchronize_net();
++	flush_workqueue(wg->handshake_receive_wq);
++	flush_workqueue(wg->packet_crypt_wq);
++	mutex_lock(&wg->device_update_lock);
++	list_for_each_entry(peer, &wg->peer_list, peer_list)
++		napi_synchronize(&peer->napi);
++	mutex_unlock(&wg->device_update_lock);
+ 	return 0;
+ }
+ 
+-- 
+2.34.1
+
