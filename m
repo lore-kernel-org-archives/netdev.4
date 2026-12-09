@@ -1,87 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855565;
-	b=Hue8bS9Iveg494twUkyD2wVt8BbzFte/pPIhBvztTR046TsNTLDkcjL+G3uRHOcgB4of
-	 lYN4D58jKxdtDLaOT5kYzNx8rioG1Q8dG41YzwJKQsodbxIPtdmlPJvj6JM/Patj1cNk2
-	 R0YpQndwlq8vRrvtN23liPHBVFwr45DLYYrnbQ+5my3OKiAnTGonfEQCHiv+b0zeOR1XA
-	 YFHXfseV1/TMtgx98t9CHFY0tPq5dWe5jbqsKHKpMk9o43rWNsIhPN2kxV63aq5GMTwKY
-	 rZRiOLq4/EzM/zmQxUKfypDpL9tzTqHxIXN68n/UoiK87PoBPxOvOzOrw8CF1P+7hdA==
+	t=1796855923;
+	b=ZpYGL4+gGceatHaWk5o7lg8H/9pvESCfgwh8NjshZeQN+3bcTPyLHkisJuoNOLmYsOoR
+	 YQ1LwCP/O4GFGqaTJKsQphj+88lw7D8qqb0U7ErFSM/L66UjS1t3Foa9nUwyspK/KB8Do
+	 D85/cv6jzAqzWdbVcQw0Top1WDb1UF9dj8/h/JIASE/2qs+siZhPYK3a0lkVLnuavFaHN
+	 erm0ryhdyo/SmYXvDEm05OQ1ztSQWiGp/lr2mPOeVfq5O9ePSzrx5XQl02cfQz5S9QzSP
+	 iADx7umJ5CseTNbQUCKz/7Qv/WgAJNU0mA7CV/R+hYHBv8VYj5rke9bxlRFXXS68sSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
-	b=StgXY0gJ9hyTUj0xT+7iMrOVUD3M2BW5yXLkmxujRNj50IyUKIPBzIoDe582pANKLFt6
-	 GEfFC3NXRuGDSKPxDIsqVNV1zn1YR2eaaBjx255SfpyXZtCYM2c154bAA7AcY6bPkgrFg
-	 HuSCsfCDPK/DDb70CTWwzKt0kh1gZiti2da13aYvwtqw6e0GtheDppag7ug9u1TMHJteh
-	 VegYLzIoVZehc+loUq0WnU24d3QwP40OAQ+JSpjKGsDzAMRhr9N2f3l+DLoaGJW5WsgQn
-	 SzYSb3YA3NMtO0/F9Su5DbwyVdlC16ly20igpR06gk99Tj07SgxhouAUFAizJO30OvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855923;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/qDV3vO7pOhpQIBtT+fliO3s/XwpsjjZPCyS98+QhMg=;
+	b=u0Fy1bWkUg+3uZYnvjEIvtFQnPYa/PNofptk0s4G1UDtIGRcat51ZQdul41SyusDw7hx
+	 jPPl06tGFWACSm99cA5zeHzgxCtifETzDw2d2cydruuWkdLtpm7cgaXEytxc6Yxwy0llG
+	 LPx82Dn42n3iRmbEBmfeRNI72jsMDFB5Xb4qu/+6v36PvGZClW66gRL1He/DTP9tQ/6bO
+	 XYWExw9JgLTUarIjJ/+tGpOyVhAJKLv5qc6GcQ0btcs5WGRZR7dx6md6fG+I8GIvcpKS+
+	 I+3lcfiehOs57FhWDelL390UTJM6/hFs3e+OVLtXB1Pj31qt3NxJZs69ee8pk0qhgeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGd9yPDb;
-	arc=none smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5IcWNFSK;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433F7606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 22:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433F7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9CE606A31A;
+	Wed,  9 Dec 2026 22:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9CE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGd9yPDb
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so1023308e87.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 14:32:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796855562; x=1797460362; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
-        b=jGd9yPDbd9gvqJtmqn6ij4BYAPhnNUukGjy09kin6POA3Q3Z9lHigZgLudKRI4b1HU
-         +0SBiYZCewdZ92WSGyof5FGPvyF8DRhl+r2aUrXLqzl9Mn5zv+XLdKF6X7BJlm+p4ewt
-         k0oD46ZOYFlGODwxVnEMNcX0Q6ADb0hnMEGABPRj3iIKYbCM5NMLk51rI12uZq6H67ve
-         XeiXbJvQeG9xtyVeuQHsZYwiyHYcy+5PJxZuIS7hYw2YQwFdExlEXQu0Cj59sb6xTeK0
-         kRmso7cvYz56yWg7f0ZOUJwKbpDOd3pTCABnPWEWtsnW4jH2HCr0QVQ1dTaI6f386p4l
-         FpBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855562; x=1797460362;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
-        b=xk0U3Y5Hny4WUIauKGj2kvpxdrLqynCbrvXV6IfRn8IUeLLv6SZ31jyK76bbfHo3xI
-         d7CLfaYGdOToOIoyUGEgpwG+Aih0sPZAndwTETGoNDDuzZS0WmC6xZFxGThqhqfD8rCC
-         Sts4bwLzxa5uGnvW6yxrK0BEkjqCGYY8NkoolKy94mftl0qkHdoUIMteGVQub2iYJYZN
-         jGoZAPhLY22GicKyV1E2ejmdfrHP1BWXisMt3gu9dugD8aZvk8a+gR3GCSzalyr/aBft
-         skIv0R1wlSltfGjgH5qULhJfxSj45s3DHDloTX3SUrUVVHAGRI1m7T/Kkb9IHK48ZkrK
-         ClTw==
-X-Forwarded-Encrypted: i=1; AL+hErGi13bvQhhHhTXFvkq1Z7yi/mPt3rURsUJFtnHDlTd4J9ehFklj1xMI/T01eednoNyON9OBsbQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDbRtBOMSXXs4IHE4HxIEw+jN3220dVeakKqr7FvXtbAmeSiib
-	2TOiSHbJqEh30XH4IigFJAuDdU775Jbwio11tQZwBr3Na4ZMVuAF9qQ=
-X-Gm-Gg: AZFdTZdaJEk9S2waObIufSlWTtnMtGe/YX/A/F09on3ruB/puEvODy43/vjKAbMQ/Iq
-	0ue/twFcHsYCj1cgaSjzXqOqG7qS12L2daDT+8WL5XGGHrIk1MbySxKG95O3/FcyC6O4micQepg
-	+yWTc322IHwL4XitAybBX4aN3kFmETQe1D52E91vbZFBN64aUF3DZboXMBmEJQAtKbRrun+ung4
-	sQNUoS0lYjyEVH+rpPqSFfXlOMg5iL8LPuKFwRA5KqShj1mB7J0C4SdQuTg6Vohp5l4ByJNqOTB
-	erkknOnRqM/Dy3Zba8QhlhfLoFJLubdl2KPNBOnl9a+XxV3E3X60voKLakGCEvvG3YqOCfV5+MP
-	uZwEt3tclT0ZZ1DZcfm/X55+1yAemt2o5agI48aUewtWqnPqW59fVhJN/k9nfY2yVfOvnVbpsEu
-	yvZyimzbrBlZ+K0X10XFiKcawWZpJn/hVZhEbiE78ePJEzoSVqqD0zjvEopYXhSoQWfhgbMqwQ2
-	CxTve0nUQzCgxwlRIqlk7J06YPgKo7odaxq6CwDSOD4/3vpn5YdrndgpJ5hsdKF4HUvCmXrucIa
-	JETdRlQWbEka/Qz8TXFz9BlshOrxiimGZTt3NQkU1zcxHKqhqR3h+Q==
-X-Received: by 2002:a05:6512:304a:b0:5c1:4a42:fb17 with SMTP id 2adb3069b0e04-5c3b4c1b405mr963272e87.59.1796855562452;
-        Wed, 09 Dec 2026 14:32:42 -0800 (PST)
-Received: from [127.0.1.1] ([185.159.163.49])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45e2865sm816593e87.56.2026.12.09.14.32.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:40 -0800 (PST)
-From: Asdlerto Korry <korryasdlerto@gmail.com>
-Date: Thu, 10 Dec 2026 00:32:18 +0200
-Subject: [PATCH net-next v4 2/2] nfc: s3fwrn5: i2c: Enable the supplies
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5IcWNFSK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=/qDV3vO7pOhpQIBtT+fliO3s/XwpsjjZPCyS98+QhMg=; b=5IcWNFSKUYyjt/NJlgiXFlAKxb
+	LBRn3SOPEc5+oSVzt1p18IWv9o+KjFofuhN8YyELcYY5NErd/4go4ubVFxnjWTHvFSxSXQAtfhahx
+	0JJKTsxZsEXJ5WiBa9hkttsHg1Y7//zhkpXyQUxYKPaAVS4tRhx04FCoDFD7RrwtOCXs=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xbQJ0-004EAa-EB; Wed, 09 Dec 2026 23:38:34 +0100
+Date: Wed, 9 Dec 2026 23:38:34 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, kernel@collabora.com,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next 02/23] net: phy: as21xxx: Reject unsupported
+ autoneg advertisements
+Message-ID: <f7c7ac82-a27e-458b-983f-b0357dd5532e@lunn.ch>
+References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
+ <20261209-as21xxx-gen2-v1-2-f38c790f65bb@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,76 +71,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-m52xq-nfc-netdev-v4-2-b757b24adcca@gmail.com>
-References: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
-In-Reply-To: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>, David Heidelberg <david@ixit.cz>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Asdlerto Korry <korryasdlerto@gmail.com>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-as21xxx-gen2-v1-2-f38c790f65bb@collabora.com>
 
-Get and enable the optional supplies before the enable GPIO is
-driven. Boards that switch one of these supplies from the SoC, like
-the PVDD supply on the Samsung Galaxy M52 5G, no longer have to mark
-the regulator always-on.
+> +	/* Slower speeds dropped from phydev->supported by the host, e.g. by
+> +	 * phylink due to interface limitations, are still advertised on the
+> +	 * wire, which cannot be prevented here.
+> +	 */
+> +	linkmode_and(required, required, phydev->supported);
 
-Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
----
- drivers/nfc/s3fwrn5/i2c.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Let me check i understand. If the MAC can do 100Mbs and 1G, but not
+10Mbps, it does not matter, the PHY is going to advertise 10M, and
+potentially the link is going to negotiate 10Mbps.
 
-diff --git a/drivers/nfc/s3fwrn5/i2c.c b/drivers/nfc/s3fwrn5/i2c.c
-index 783c87425..c13cfab8b 100644
---- a/drivers/nfc/s3fwrn5/i2c.c
-+++ b/drivers/nfc/s3fwrn5/i2c.c
-@@ -11,6 +11,7 @@
- #include <linux/gpio/consumer.h>
- #include <linux/delay.h>
- #include <linux/module.h>
-+#include <linux/regulator/consumer.h>
- 
- #include <net/nfc/nfc.h>
- 
-@@ -144,9 +145,14 @@ static irqreturn_t s3fwrn5_i2c_irq_thread_fn(int irq, void *phy_id)
- 	return IRQ_HANDLED;
- }
- 
-+static const char * const s3fwrn5_i2c_supplies[] = {
-+	"vbat", "pvdd", "avdd", "dvdd", "pllvdd", "tvdd",
-+};
-+
- static int s3fwrn5_i2c_probe(struct i2c_client *client)
- {
- 	struct s3fwrn5_i2c_phy *phy;
-+	unsigned int i;
- 	int ret;
- 
- 	phy = devm_kzalloc_obj(&client->dev, *phy);
-@@ -160,6 +166,16 @@ static int s3fwrn5_i2c_probe(struct i2c_client *client)
- 	phy->i2c_dev = client;
- 	i2c_set_clientdata(client, phy);
- 
-+	/* The chip has to be powered before EN is driven */
-+	for (i = 0; i < ARRAY_SIZE(s3fwrn5_i2c_supplies); i++) {
-+		ret = devm_regulator_get_enable_optional(&client->dev,
-+							 s3fwrn5_i2c_supplies[i]);
-+		if (ret && ret != -ENODEV)
-+			return dev_err_probe(&client->dev, ret,
-+					     "failed to enable %s supply\n",
-+					     s3fwrn5_i2c_supplies[i]);
-+	}
-+
- 	phy->common.gpio_en = devm_gpiod_get(&client->dev, "en", GPIOD_OUT_HIGH);
- 	if (IS_ERR(phy->common.gpio_en))
- 		return PTR_ERR(phy->common.gpio_en);
+Maybe we want read_status() to look for this FUBAR state and actually
+report the link is down? That is probably better than reporting it up,
+but no traffic flowing.
 
--- 
-2.53.0
-
+    Andrew
