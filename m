@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799007;
-	b=G7C18wzOJd/C1yHbQsG/jBVU6iFKaUXeJLc5cezquMOQHmOWNfgTWqUBwtoiYbkfWC0z
-	 VYw7uqTk1vA/t7McUrlwC5vySQ+1cigwBtsVcS/7DAiPvbH3Ev+WcV8BEzwAcWb0tEN8F
-	 LlsICnfdpTeAm/BZPKW4Jxxo2cp4Ai/K/NnIMLtF19gg35b1TZC4plcc6jT8+sM2vmnVu
-	 PzfWIqnXWIrAeBxZ+iHV96Mq1J15DCohLSfz85/midFrb813zG0SoW/S2dzuAE+zla/Ut
-	 YXDvLzVQwSK3rhpzm3xobhx+Xo2Xce7MIu3Dkn4ga0Od+FLc2HIMA36LgF3d5mdQ18Q==
+	t=1796799009;
+	b=FYNe9hx1OCucYIhvt6zcfG/ozCtbuOMWospnBPKVE5orJ9x9KFqurYovyaPgbfQtWSba
+	 PaJ8z2myJGQmebf9fbF+Dn29Re/ek1+I+fN4M8mUlnL2EqoS00Qup9kP6kkBujqjO6pLD
+	 tFt+wzvitWu3Jd0IhAt8hD04lK+uOabvRUC2z8HNtUh1pA4/TsJJ66h5yn8nrvKLERz0D
+	 FBW7Z/nN512RPFhRZisTVlKSOX9VyDyGp/T/LHWZWXxKXK4ErDcT0GWUPKMGkUhILajoH
+	 0Y39hap1ZeJiwYqdFJ3q5lftM7f8qpNGggPbGmhnQ9NVL4Sy4JZbu0gKcqx3MXG08nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799009;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WyHRAejZZ1+XDWv3lr8LZ6XFC/7j1zKEiPUN2uQ9HzU=;
-	b=3WysL4HPgNxoFRMEXFxAHl05KzmNmwztm2T6xfKFSEos+85tljXRVH1ME32FY22wUWrg
-	 6StVqSYfgZOylAL7r5rm8FjewFJZXUvfYsCNYOsTlJnpIpJBs6Htvl+3b6Kqfqjr9ZEk0
-	 YnxtTDW0bnGcChbMEk6fp1dQnY3yth9xrV4XKr72Mrn9TT9KIbxH5cByKj4oyXd+if4CI
-	 9esPWHch+PEl4TrNqJs5bx+UGDlMq+aa/MtyUOqePvXr04hCb6Q7SntuXlVJO7N8LETLh
-	 wXnmq4eHEs97s4CDhOl4kEp4axYZI+u2f7KUcjGwbtczzUPkCffSdwCFLlft/jdgSJg==
+	bh=qA2N2qaqVzp5dvq4FgRZw1Ng+JgDfeMwOHUVlCv9S0Q=;
+	b=a6UbEJh6NkB1k5uc8Gmgc4uqOyu+wOZUL+Bn3L2Oixv4U6+qiAHnyj3xVaNAXKTCb7Vm
+	 6Di4UtV6ieMhjHvirozis+yGbk3LsYSFofIgHqSK28JAKxlTVbvQhUx7jYJYIRWjjeJfZ
+	 EDBcRzi/OmB4PzbpKbi495eNR/3GsTVMfVW/httjvopMFO66RoGMdxJe1V/rxOZo8LpHh
+	 wQxjOy6BjZy4CKaEoirWjtAI3OKx7TdwSYBnclwHEx20elLlUHwnHd3dAgn4HFIMI8Rrb
+	 ODF0JHnDQoTmRXxmAfONUbserO2FuyZcFYQ0NgPAjMqs+oFUse8vYGYxh52e8hbKnXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E69yFdcg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZeAj7ff;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC304606A33B
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CB6606A339
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E69yFdcg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08D1A1F00936;
-	Wed,  9 Dec 2026 06:50:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZeAj7ff
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2BD1F00A10;
+	Wed,  9 Dec 2026 06:50:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799007;
-	bh=WyHRAejZZ1+XDWv3lr8LZ6XFC/7j1zKEiPUN2uQ9HzU=;
+	s=k20260515; t=1796799008;
+	bh=qA2N2qaqVzp5dvq4FgRZw1Ng+JgDfeMwOHUVlCv9S0Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=E69yFdcgJDUcTn3EHCkL9RuOblScSyB3XwfdrExCpGzCzVleMG7W8PJwFmaDk+w2d
-	 QvZ9pZdRHn9eeQG4OH/qGKk0lgaX3kc1YHrTJ5nBFpj8zFq3B2oeZjH7wrLUv6PZmP
-	 2qcO+9i6EPdeUvXgBEZ6KCmpRyDFxCNHeXvLEwKbVQDv3YVSfwdYPepRZN0sv30yha
-	 vJeaikeJMwVPcHM1yHmwrSISnSzCl2CPiosfxR8euzVD3vwblTBt1hFnya4pfxUb6D
-	 ZTmShqNP32oEoKtfGBN/yD7cOEQXqyzW5GpdRwLlUFesz2wg4o2VNWd/Hm4voG28PN
-	 Z/WWecyJtpBgA==
-Subject: Re: [PATCH net-next v10 05/14] net: ethernet: cortina: Correct free
- queue DMA mappings
+	b=TZeAj7ffablJ92RKYNHK2UR/fELkAWy/EULdovPp0pfwkvsPHVQgjaes35er0FXcI
+	 FfY3Pz4lp/Dcu+UU4sj2OilWxrDu3BoeBeYEJ3I+XA2ZWLcM+dvmPmm1AKEcLEw9SA
+	 62NlqeAgqizzxQnjf4MeeQl2H2KzVjVudpO3WH7X4jM6dcUoMk3HpHfZeWb1QNApy7
+	 NZBRtVGzztmcwxmx1SBOs/NpI+W4zmMls07JbTUBw3182fnfI3kBFFkb7YBDUkqAN6
+	 ix0jjLBs7rnF/hTTm5bWV55hnk2LtdEwARy3cDM0mosvXUOrUB9a9CwDsAAtjuQy13
+	 bRxPc0yWfuZ6g==
+Subject: Re: [PATCH net-next v10 07/14] net: ethernet: cortina: Preserve
+ in-flight free queue pages
 From: netdev-bot+sashiko@kernel.org
 To: linusw@kernel.org
 Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
  netdev@vger.kernel.org
-Date: Wed, 09 Dec 2026 06:50:06 +0000
-Message-ID: <179679900652.3148.2051014402949930497@kernel.org>
-In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-5-9edd2057429c@kernel.org>
-References: <20261205-gemini-ethernet-fixes-3-v10-5-9edd2057429c@kernel.org>
-X-sashiko-severity: Low
+Date: Wed, 09 Dec 2026 06:50:07 +0000
+Message-ID: <179679900785.3148.17603681748506276586@kernel.org>
+In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-7-9edd2057429c@kernel.org>
+References: <20261205-gemini-ethernet-fixes-3-v10-7-9edd2057429c@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,299 +65,299 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 4 · Low: 1
 
-- [Low] This commit fixes long-standing RX free queue bookkeeping bugs,
-  all of which date from the original driver commit 4d5ae32f5e1e ("net:…
-- [Low] geth_freeq_lookup() now runs a linear scan over all
-  geth->num_freeq_pages entries while holding geth->freeq_lock with…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] geth_cleanup_freeq() does `while (page_ref_count(gpage->page) >
-  0) put_page(gpage->page);` for every slot.
-- [Medium] geth_fill_freeq() replaces a slot when page_ref_count(page) >
-  1, which can mean fragments of the old page are still in flight in a…
-- [Medium] geth_freeq_lookup() validates only the fragment start: inside
-  a current freeq page and frag_len-aligned.
-- [Medium] At this commit, freeq pages stay DMA_FROM_DEVICE-mapped for
-  their whole life.
-- [Low] geth_freeq_lookup() was rewritten by this patch but keeps the
-  comment "Look up a ring buffer page from virtual mapping" (line 780).
+- [Medium] Leaked page slots add up with nothing to reclaim them while a
+  port is up, so they can eventually stop free-queue refill for good and…
+- [Medium] geth_resize_freeq() now tears down and rebuilds the shared
+  SWFQ on every open while the peer port is down, even when the geometry…
+- [Medium] net: cortina: geth_setup_freeq() rebuilds freeq with
+  GFP_ATOMIC on open
+- [Medium] net: cortina: high-order kzalloc_objs() for freeq_pages in
+  geth_setup_freeq()
+- [Low] Missing Fixes: tag.
 
 --
 
-net: ethernet: cortina: Correct free queue DMA mappings
+net: ethernet: cortina: Preserve in-flight free queue pages
 
-This commit keeps the free queue page DMA base separate from the fragment
-iterator and drops the invalid replacement unmap. It also replaces the
-"mapping + PAGE_SIZE" lookup with a locked geth_freeq_lookup() that
-derives fragment offsets from the saved DMA base, and rejects mappings
-that do not fit in the 32-bit hardware descriptors.
+This commit stops tying the Gemini free queue page metadata to free queue
+ring positions. Metadata slots now come from a pool tracked by a bitmap,
+and each posted fragment holds its own page reference. Each fragment is
+claimed and DMA synced on its own, the page is unmapped once all of them
+are claimed, and geth_resize_freeq() now rebuilds the queue whenever the
+peer port is down.
 
-> The locked linear scan is temporary: the following "Index free queue
-> fragments with XArray" patch removes it. Backport this change together
-> with that patch, "Preserve in-flight free queue pages" and "Recycle
-> claimed free queue pages", which complete the mapping lifetime and DMA
-> synchronization fixes.
+> The following "Recycle claimed free queue pages" patch restores recycling
+> independently of queue position. Backport both changes together with
+> their prerequisites, including "Index free queue fragments with XArray".
 
 [Severity: Low]
-This asks for a backport together with three other patches, but there is
-no Fixes: tag or Cc: stable. All of the bookkeeping being corrected here
-appears to come from the original driver commit:
+This isn't a bug, but since this asks for a backport, should the commit
+carry a Fixes: tag and Cc: stable?
 
-- the advanced iterator saved as gpage->mapping
-- the re-read of buf_adr followed by dma_unmap_single(..., frag_len, ...)
-- the mapping + PAGE_SIZE lookup in gmac_rx() and gmac_cleanup_rxq()
-
-Should this patch, and the follow-up fixes it depends on, carry:
+The code being replaced indexes page metadata by queue position. That
+covers geth_freeq_alloc_map_page(geth, pn) and the refill path in
+geth_fill_freeq() that replaces pages when the refcount is above one. Both
+date back to the original driver, so the tag would be:
 
 Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
 
-so the stable tooling can identify the group?
-
 > diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index bd3afb1082a00..d7a2a3766a9dc 100644
+> index f0feb82503aaa..a9f4f2951e58d 100644
 > --- a/drivers/net/ethernet/cortina/gemini.c
 > +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -759,32 +759,43 @@ static int gmac_setup_rxq(struct net_device *netdev)
->  	return 0;
+
+[ ... ]
+
+> @@ -768,15 +773,32 @@ geth_freeq_mapping_index(const struct gemini_ethernet *geth,
+>  	return (unsigned long)(mapping >> geth->freeq_frag_order);
 >  }
 >  
-> -static struct gmac_queue_page *
-> -gmac_get_queue_page(struct gemini_ethernet *geth,
-> -		    struct gemini_ethernet_port *port,
-> -		    dma_addr_t addr)
-> +static struct page *geth_freeq_lookup(struct gemini_ethernet *geth,
-> +				      dma_addr_t mapping,
-> +				      unsigned int *page_offs)
->  {
+> -static struct page *geth_freeq_lookup(struct gemini_ethernet *geth,
+> -				      dma_addr_t mapping,
+> -				      unsigned int *page_offs)
+> +static int geth_freeq_alloc_slot(struct gemini_ethernet *geth)
+> +{
+> +	unsigned int slot;
+> +
+> +	lockdep_assert_held(&geth->freeq_lock);
+> +
+> +	slot = find_first_zero_bit(geth->freeq_page_bitmap,
+> +				   geth->num_freeq_pages);
+> +	if (slot == geth->num_freeq_pages)
+> +		return -ENOSPC;
+
+[Severity: Medium]
+Can leaked slots in this fixed pool eventually stop free queue refill on
+both ports?
+
+A slot is released only when geth_freeq_claim() drops gpage->fragments to
+zero, or when geth_freeq_release_pages() runs at teardown. Some paths
+never claim a fragment the hardware took from the SWFQ. For example,
+gmac_rx() drops a zero DMA descriptor before any claim:
+
+drivers/net/ethernet/cortina/gemini.c:gmac_rx() {
+    ...
+		if (!mapping) {
+			if (net_ratelimit())
+				netdev_err(netdev,
+					   "rxq[%u]: HW BUG: zero DMA desc\n",
+					   r);
+			goto err_drop;
+		}
+
+		page = geth_freeq_claim(geth, mapping, &page_offs);
+    ...
+}
+
+A "could not find mapping" miss on a corrupted address also leaves the
+real fragment unclaimed. The commit message also mentions fragments that
+"never returned a usable RX address".
+
+Each such page keeps its slot, a page reference and its DMA mapping. While
+the peer port is running, geth_resize_freeq() returns 0 or -EBUSY without
+rebuilding. Leaked slots are therefore never returned while either port
+stays up.
+
+The pool from geth_freeq_page_slots() has a full ring plus both RX rings,
+so unused RX ring capacity is the only headroom. Once leaks fill the whole
+pool, geth_freeq_alloc_slot() returns -ENOSPC on every call. Each time,
+geth_fill_freeq() maps a page, then unmaps and frees it, and stops without
+logging:
+
+		if (ret) {
+			dma_unmap_single(geth->dev, page_mapping, PAGE_SIZE,
+					 DMA_FROM_DEVICE);
+			put_page(page);
+			break;
+		}
+
+gmac_napi_poll() and gemini_port_irq_thread() ignore the return value. The
+SWFQ would then drain and RX would stall on both ports until both
+interfaces are taken down. Before this patch, a lost fragment only leaked
+a page reference and never blocked refill.
+
+The later "Recycle claimed free queue pages" and "Separate RX buffer
+capacity from free queue size" patches don't seem to change this. A slot
+whose fragments never reach zero is never added to freeq_recycle_bitmap.
+At the end of the series, gmac_rx() still jumps to err_drop for zero
+mappings without claiming.
 
 [ ... ]
 
-> -	/* Only look for even pages */
-> -	mapping = addr & PAGE_MASK;
-> -
-> +	spin_lock_irqsave(&geth->freeq_lock, flags);
->  	if (!geth->freeq_pages) {
->  		dev_err_ratelimited(geth->dev,
->  				    "try to get page with no page list\n");
-> -		return NULL;
-> +		goto unlock;
+> @@ -1200,8 +1282,19 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+>  	new_order = max_t(unsigned int, new_order, fls(rptr));
+>  	dev_dbg(geth->dev, "set shared queue to size %d order %d\n",
+>  		new_size, new_order);
+> -	if (geth->freeq_ring && geth->freeq_order == new_order)
+> -		return 0;
+> +	if (new_order <= PAGE_SHIFT - geth->freeq_frag_order)
+> +		return -EINVAL;
+> +
+> +	/* Rebuild an idle queue to reclaim fragments which were never claimed. */
+> +	if (geth->freeq_ring && other_running) {
+> +		page_slots = geth_freeq_page_slots(geth, geth->freeq_order);
+> +		if (geth->freeq_order >= new_order &&
+> +		    geth->num_freeq_pages >= page_slots)
+> +			return 0;
+> +	}
+> +
+> +	if (other_running)
+> +		return -EBUSY;
+
+[Severity: Medium]
+geth_setup_freeq() now runs on every gmac_open() and every RX
+gmac_set_ringparam() while the peer port is down. On single-port boards
+that is every time. Before this patch, the same-order check in
+geth_resize_freeq() returned early and the existing pages were reused.
+
+Every rebuild has to fill a full ring through geth_fill_freeq(). Any
+shortfall against expected fails setup, and gmac_open() then returns an
+error. All of those pages still come from geth_freeq_map_page(), which
+calls alloc_page(GFP_ATOMIC). That allocation can't enter direct reclaim
+and dips into the atomic reserves.
+
+Under memory pressure, a routine ifdown/ifup can therefore fail where it
+used to succeed. Even when it succeeds, it can take a ring's worth of
+pages from the reserves, which is several hundred pages with the
+default ring sizes.
+
+The old setup path also used GFP_ATOMIC, but it had no choice because it
+allocated under freeq_lock. geth_setup_freeq() runs in process context
+under RTNL and already uses GFP_KERNEL for the ring, the metadata array
+and the bitmap.
+
+With this patch geth_freeq_map_page() is called outside freeq_lock. Could
+geth_fill_freeq() and geth_freeq_map_page() take a gfp_t, so that
+geth_setup_freeq() passes GFP_KERNEL while gmac_napi_poll() and
+gemini_port_irq_thread() keep GFP_ATOMIC?
+
+The xa_insert() in geth_freeq_add_page() still runs under freeq_lock.
+It would need to stay GFP_ATOMIC unless the entries are reserved before
+the lock is taken.
+
+This is unchanged at the end of the series.
+
+[Severity: Medium]
+The same-order early return is gone. Every open of a port while the peer
+is down now runs geth_cleanup_freeq() and geth_freeq_release_pages(). Is
+it safe to free pages whose fragments the hardware already took from the
+SWFQ but never returned in an RX descriptor?
+
+geth_freeq_release_pages() unmaps and drops all references for every page
+still in freeq_mappings:
+
+		dma_unmap_single_attrs(geth->dev, gpage->mapping, PAGE_SIZE,
+				       DMA_FROM_DEVICE,
+				       DMA_ATTR_SKIP_CPU_SYNC);
+		while (gpage->fragments) {
+			put_page(page);
+			gpage->fragments--;
+		}
+		put_page(page);
+
+Nothing on the gmac_stop() -> gmac_open() path resets or drains the RX DMA
+engine. gmac_stop_dma() only clears the enable bits:
+
+	dma_ctrl.bits.rd_enable = 0;
+	dma_ctrl.bits.td_enable = 0;
+	writel(dma_ctrl.bits32, dma_ctrl_reg);
+
+gmac_start_dma() only sets them again. The hardware does keep SWFQ state
+across teardown: rptr is retained, and fls(rptr) is used to pick the new
+order.
+
+The RX DMA engine might also hold a buffer address it already fetched
+from the SWFQ. In that case, could the next gmac_start_dma() let the
+device write a frame into a page that is already unmapped and freed?
+
+Without an IOMMU, a newly allocated page could even get the same DMA
+address and match a new XArray entry.
+
+Before this patch, a rebuild only happened on a real ring order change.
+Now it happens on every single port down and up. The final code of the
+series keeps this rebuild on every open.
+
+[ ... ]
+
+> @@ -1036,27 +1140,22 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
 >  	}
 >  
->  	/* Look up a ring buffer page from virtual mapping */
-
-[Severity: Low]
-This is a pre-existing issue, but since geth_freeq_lookup() is being
-rewritten, should this comment still say "virtual mapping"?
-
-The loop compares the DMA address the hardware returned in
-rx->word2.buf_adr against gpage->mapping. The struct gmac_queue_page
-kernel-doc calls that field "the dma address handle", and the comment in
-geth_freeq_alloc_map_page() calls the same value a "physical address".
-
-The comment goes away later in the series, when geth_freeq_claim()
-replaces this lookup.
-
->  	for (i = 0; i < geth->num_freeq_pages; i++) {
->  		gpage = &geth->freeq_pages[i];
-> -		if (gpage->mapping == mapping)
-> -			return gpage;
-> +		if (!gpage->page || mapping < gpage->mapping)
-> +			continue;
-> +
-> +		page_mapping = gpage->mapping;
-> +		if (mapping - page_mapping > PAGE_SIZE - frag_len ||
-> +		    ((mapping - page_mapping) & (frag_len - 1)))
-> +			continue;
-> +
-> +		page = gpage->page;
-> +		*page_offs = mapping - page_mapping;
-> +		break;
->  	}
-
-[Severity: Low]
-This loop now runs with freeq_lock held and local interrupts disabled.
-gmac_rx() calls it once per RX descriptor in NAPI, and gmac_cleanup_rxq()
-calls it in a loop.
-
-With freeq_order up to 15 and two fragments per page, can a single lookup
-walk up to 16384 freeq_pages entries with hardirqs off? Meanwhile the
-other port's NAPI and geth_fill_freeq() would spin on the same lock.
-
-The commit message says the scan is temporary. The following "Index free
-queue fragments with XArray" patch replaces it with a single xa_load() in
-geth_freeq_claim(), so this only affects the intermediate state.
-
-[ ... ]
-
-> @@ -868,31 +888,25 @@ static struct page *geth_freeq_alloc_map_page(struct gemini_ethernet *geth,
->  	 */
->  	frag_len = 1 << geth->freeq_frag_order; /* Usually 2048 */
->  	fpp_order = PAGE_SHIFT - geth->freeq_frag_order;
-> +	gpage = &geth->freeq_pages[pn];
-> +	if (gpage->page)
-> +		put_page(gpage->page);
-> +
-> +	/* Then put our new mapping into the page table */
-> +	gpage->mapping = page_mapping;
-> +	gpage->page = page;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens to fragments
-of the old page that are still in flight at this point?
-
-geth_fill_freeq() only calls geth_freeq_alloc_map_page() when
-page_ref_count(page) > 1. That can mean a port RX queue still holds
-descriptors that point into the old page.
-
-Here the old page's base reference is dropped and gpage->mapping and
-gpage->page are overwritten. The old PAGE_SIZE DMA_FROM_DEVICE mapping is
-not unmapped, and its address is not kept anywhere.
-
-geth_freeq_lookup() only matches each slot's current gpage->mapping, so
-for those descriptors:
-
-gmac_rx()
-  geth_freeq_lookup() returns NULL
-  goto err_drop    /* page == NULL, so no put_page() */
-
-The frame is dropped, and the per-fragment reference added by
-page_ref_add() in geth_fill_freeq() is never released.
-gmac_cleanup_rxq() skips the put the same way. geth_cleanup_freeq() only
-unmaps the current slot mappings, so the old streaming mapping leaks too.
-
-The commit message defers this: "The replaced mapping cannot be released
-until its in-flight fragments have been claimed, which is handled with
-their lifetime later in the series". "Preserve in-flight free queue
-pages" and "Recycle claimed free queue pages" address it.
-
-At this commit, though, are the "could not find mapping" drops described
-above fixed only for the new page, and not for the replaced page's
-in-flight fragments?
-
-> +
->  	freeq_entry = geth->freeq_ring + (pn << fpp_order);
-
-[ ... ]
-
+>  	/* Allocate page metadata referenced by the mapping index */
+> -	geth->freeq_pages = kzalloc_objs(*geth->freeq_pages, pages);
+> +	geth->freeq_pages = kzalloc_objs(*geth->freeq_pages, page_slots);
+>  	if (!geth->freeq_pages)
+>  		goto err_freeq;
+> -	geth->num_freeq_pages = pages;
 > -
-> -	/* If the freeq entry already has a page mapped, then unmap it. */
-> -	gpage = &geth->freeq_pages[pn];
-> -	if (gpage->page) {
-> -		mapping = geth->freeq_ring[pn << fpp_order].word2.buf_adr;
-> -		dma_unmap_single(geth->dev, mapping, frag_len, DMA_FROM_DEVICE);
+> -	dev_info(geth->dev, "allocate %d pages for queue\n", pages);
+> -	for (pn = 0; pn < pages; pn++) {
+> -		spin_lock_irqsave(&geth->freeq_lock, flags);
+> -		page = geth_freeq_alloc_map_page(geth, pn);
+> -		spin_unlock_irqrestore(&geth->freeq_lock, flags);
+> -		if (!page)
+> -			goto err_freeq_alloc;
+> -	}
+> +	geth->freeq_page_bitmap = bitmap_zalloc(page_slots, GFP_KERNEL);
+> +	if (!geth->freeq_page_bitmap)
+> +		goto err_freeq_pages;
+> +	geth->num_freeq_pages = page_slots;
+>  
+>  	/* Match the software pointer to the retained hardware pointer. */
+>  	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
+>  	SET_WPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG, rptr & (len - 1));
+>  
+> -	filled = geth_fill_freeq(geth, false);
+> -	if (!filled)
+> -		goto err_freeq_alloc;
+> +	expected = len - (1 << fpp_order);
+> +	filled = geth_fill_freeq(geth);
+> +	if (filled != expected)
+> +		goto err_freeq_bitmap;
+>  
+>  	qt.bits32 = readl(geth->base + GLOBAL_QUEUE_THRESHOLD_REG);
+>  	qt.bits.swfq_empty = 32;
 
 [Severity: Medium]
-This is a pre-existing issue, but with this unmap gone, is any cache
-maintenance left on the refill path?
+The freeq_pages array is only CPU-side metadata, but it is still
+allocated physically contiguous with kzalloc_objs(), and this patch
+makes it a lot bigger. struct gmac_queue_page grows from 8 to 12 bytes
+on 32-bit Gemini. geth_freeq_page_slots() also adds both ports' RX ring
+sizes on top of the free queue page count.
 
-At this commit, freeq pages stay DMA_FROM_DEVICE mapped for their whole
-life:
+With both ports at the default RX ring size, page_slots goes from 1024
+to 2048. The array grows from 8 KiB to 24 KiB, which is an order-3
+allocation. With the advertised maximum of 32768 RX descriptors per
+port, page_slots reaches 81920 and the array is 960 KiB, an order-8
+allocation.
 
-- geth_fill_freeq() reposts a page with page_ref_add() whenever
-  page_ref_count() is 1, with no dma_sync_single_for_device().
-- gmac_rx() passes fragments to skb_fill_page_desc() with no
-  dma_sync_single_range_for_cpu().
-- gemini.c has no dma_sync_* calls at all at this point.
+This runs from gmac_open() and gmac_set_ringparam() under RTNL, after
+geth_resize_freeq() has already dropped the old queue with
+geth_cleanup_freeq(). The rebuild now happens on every open while the
+peer is down, so this is no longer a rare path.
 
-On non-coherent configurations, could the CPU read stale cache lines from
-the stack's handling of an earlier packet in a recycled page, instead of
-what the GMAC wrote? With swiotlb bouncing, the data would never be
-copied back from the bounce buffer.
+On a fragmented low-memory Gemini board, the allocation can stall in
+reclaim and compaction while holding RTNL. It can also fail with -ENOMEM
+even though plenty of order-0 memory is free, and the port then fails to
+open.
 
-A later commit in the series says CPU sync is a no-op on the FA526, so
-the practical impact on Gemini may be limited. Later in the series,
-geth_freeq_claim() adds dma_sync_single_range_for_cpu() for each claimed
-fragment, and geth_freeq_post_page() adds dma_sync_single_for_device()
-when recycling.
+The array is never handed to the hardware. Could it be allocated with
+kvzalloc_objs() instead, and freed with kvfree() in geth_cleanup_freeq()
+and in the geth_setup_freeq() error path?
 
-[ ... ]
-
-> @@ -1056,12 +1067,10 @@ static void geth_cleanup_freeq(struct gemini_ethernet *geth)
->  
->  	for (pn = 0; pn < pages; pn++) {
->  		struct gmac_queue_page *gpage;
-> -		dma_addr_t mapping;
-> -
-> -		mapping = geth->freeq_ring[pn << fpp_order].word2.buf_adr;
-> -		dma_unmap_single(geth->dev, mapping, frag_len, DMA_FROM_DEVICE);
->  
->  		gpage = &geth->freeq_pages[pn];
-> +		dma_unmap_single(geth->dev, gpage->mapping, PAGE_SIZE,
-> +				 DMA_FROM_DEVICE);
->  		while (page_ref_count(gpage->page) > 0)
->  			put_page(gpage->page);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can this loop drop page
-references that the driver does not own?
-
-skbs still queued in sockets can hold references to pages whose earlier
-fragments were delivered to the stack. Looping until page_ref_count()
-reaches zero puts those references too.
-
-Once the page is freed, the loop condition reads page_ref_count() on a
-freed struct page. If the allocator has already given the page to someone
-else with refcount 1, the next iteration would call put_page() on an
-unrelated page.
-
-This can happen at runtime through geth_resize_freeq(), from ndo_open or
-ethtool set_ringparam with both ports down, while previously received
-skbs are still alive.
-
-"Preserve in-flight free queue pages" later replaces this loop with
-geth_freeq_release_pages(). That function puts exactly gpage->fragments
-references plus the base reference.
-
-[ ... ]
-
-> @@ -1576,14 +1582,12 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
->  			goto err_drop;
->  		}
->  
-> -		/* Freeq pointers are one page off */
-> -		gpage = gmac_get_queue_page(geth, port, mapping + PAGE_SIZE);
-> -		if (!gpage) {
-> +		page = geth_freeq_lookup(geth, mapping, &page_offs);
-> +		if (!page) {
->  			dev_err_ratelimited(geth->dev,
->  					    "could not find mapping\n");
->  			goto err_drop;
->  		}
-> -		page = gpage->page;
-
-[Severity: Medium]
-This is a pre-existing issue, but geth_freeq_lookup() only validates where
-the fragment starts. Is frag_len ever checked against the space left in
-the page before the fragment is attached?
-
-Further down in gmac_rx():
-
-		frag_len = word0.bits.buffer_size;
-		...
-			page_offs += NET_IP_ALIGN;
-			frag_len -= NET_IP_ALIGN;
-		...
-		if (word3.bits32 & EOF_BIT)
-			frag_len = frame_len - skb->len;
-		...
-		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
-
-The subtraction of NET_IP_ALIGN wraps if buffer_size is below 2. The
-frame_len - skb->len calculation wraps if earlier fragments already
-exceed byte_count.
-
-Could a malformed descriptor then make an skb frag run past the posted
-2 KiB fragment into a sibling fragment the device may still own, or past
-the page into adjacent memory?
-
-"Validate RX fragment lengths" later in the series adds these checks
-before skb_fill_page_desc().
+The later patches in the series reduce the slot count on small systems,
+but freeq_pages is still allocated with kzalloc_objs() at the end of the
+series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c%40kernel.org
