@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831650;
-	b=17Zik9+YPkszHJWQEtn6EjH0CcHa4TKMJk/iT5YQpFBPO11WLOzEWUCtKcSm9x/oO7qu
-	 r9wKeyHM4XWZZmB3c2NrtsAMwQPJadd+sJ9F/QCM7UlGwxumjEMvcCH3602/VB4NFfduG
-	 IUnsuTYzCEUhMANr20BRARfggOQgkhh7/knyLGdKeyL2ZGc0WhrjbfCoeXkHZWtC1FtsF
-	 grWSDj3APIM0EF3tiCif2IiGo+kgInefgzaZtGFIi4Mynx2KnjQnGnKXKRfNLg4sAvAwe
-	 lEfStuUiG29Y/KkFzlZP0Uq5H4iOfKDjKh6QwldTLo/+pZ1gKU95bPoensgNVki6ajQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831650;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=F1OBD1/Bb6CDAzAZmsjeX0JwPgjGqWJBFrZuWpAQKbg=;
-	b=G9puFztcA8BM2WT0DlwB79r1D6ruoVZ3/fIT4m3NyguF8aglZ50jbyofssBDhf12X+Yf
-	 hi8oPLugc8j2Ip9oUFqaz7qSZsdPpRJNk6aUaXjsj3Q1j9lmhHz5nc4L4aS1wJIziFIvh
-	 tI97S8IfeF84HkM5ltfJIynL+1N87VvlzvjfcZd1mM3sRHxLS5PjgiRRH7BuIT9l+wib2
-	 6XlVKsR1IjjbX0JhDW4NEne1YpSKm7ITmbDwRcA5q3h/i7V9kLXnQnGzmQOEfwAhKEwtZ
-	 V0EaLNwA40H7F/GB+KOXPbCdOPhHArMhwxC1VSyi+XkjcA6N046N/G+UayMdU7qrPIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIPYVFNG;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796831673;
+	b=LZuk/K5hoLlp1ZY48rhnHqCy89SCmXhSZiNCmoUnKJfggWbgOUBpQkFlTHxucsJWLTCB
+	 ihUND/EbZaeoKUwyadvf7/FyX4sJqO4JS/Zdflyuvd4f9u0KvU5n0IQYyHlUr1h+6fjj0
+	 wc7eoNIKdN14LLz2Yu41wMXoAoBJeDxdnuKwpSnC+cjJGdtL34kiNPmqXbuO1T8tBaYaR
+	 +I1OhUdn3wm1Ev4uL9b064yrVlavdoyAFpELHtl9QGDKUYIBqbluwdubEPHw/uYoagCkM
+	 VQ1Q52VYnVkTnwYIAzUecb6oMiLq0JG1POwpy8g8uMYCk7noXekIqEz3NOL24yRO18A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831673;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Dh8HJJVBoBi2iUQOOD1nbtbNSBmQdQJaiYrn/pQkTNE=;
+	b=XYn10lCAv+QtUaJ/KIJ13W5FyGIpYb9/wmcYlcmrG9FvEzuBLnoDxWt5J45POAxf3de6
+	 Ub/ITJoR5/VGX7ZaeMIzpOgGEwcH6/c7PYqkg7uijy0reuQeQmOPazGUkR+a4ArZvV5ch
+	 tTHyBrGDMbGFpjFvyXQ0DoySBUVfKwVsJsoRdc88vytZ362eyz22HJNc9HEvYTQdaTImT
+	 Sy9A2D/cHKlfAdynJnJZBXR10m1DRx2Va10DuoEAxpkqPfvRbOMBm6Wu6Aa6ynqVaoZzv
+	 /GnHUENX9o6+6GocYYg3VGUFAdLgd5Ikxt/NdHHNVLjqcwYP9T6KsONOouRP1Vn3U2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keAVmCp1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9A5606A68B;
-	Wed,  9 Dec 2026 15:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AB2606A33E;
+	Wed,  9 Dec 2026 15:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIPYVFNG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5272B1F00A12;
-	Wed,  9 Dec 2026 15:54:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keAVmCp1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796831672;
+	b=Sbh4iWu7n/xctsg30x9LbBirwHvR172P181kruhb5o52cAuVxwd1fv9VJTnttBZQaxGC
+	 zmHUK7KTGmER7UBDXtqDiMLNsVTnznqM7wFtmxWwr3SpyfNZtdlqrJMf4058xNvmFHYvs
+	 jIdPUSk41lQFuxdXTxIzewt4YZyrbhNqufZyCt7ILiFghXp5FqUroUALMP+TkLyqM4heQ
+	 h8INK6aS8PeHHniUH4CzSB1FUmEYSxWtSi6rhx6qgfjQdItlSGPN8ExhguHSI90FJ1ZHg
+	 VZC7YLS3weFbCgO6qz3ZA/Cm3RofvPPaOQm7MkIDIy24GWs+/V+jnybVXlB6LH7Tx/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796831672;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Dh8HJJVBoBi2iUQOOD1nbtbNSBmQdQJaiYrn/pQkTNE=;
+	b=iBUWekzFB6IvJ+juT+RfSA0qDpDrEA2Fmg07YXXL6tB0LXcTznlLFkFeFXfVGN3s4chK
+	 kZYfpcrwwoPoST7RbJpMWzKgGNmkvE7/1f9yntqhmfSdRLUF68xyy4kFnyxNlA4lgqnR8
+	 2uY8MrF4sCvaK8AclO1ZXE+1BpIF28bNTMBQV7fC/ZM77/ZUn3cbcKHlKs+dtj+XVCK9C
+	 iNO+4JT06+pc4SVaLTNnSXKS96ycL5RIljAhOEcI4wEhqWWTAIznWqFh6Yq0rZQIV+M7M
+	 ssF32phGmywFlZlZIWxI8Ci3XFDnU6KbmTybpEB1M/Mt24Lre9+Cm3DJZT0i7ir09FA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 54C411F00A11;
+	Wed,  9 Dec 2026 15:54:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831650;
-	bh=F1OBD1/Bb6CDAzAZmsjeX0JwPgjGqWJBFrZuWpAQKbg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BIPYVFNGFGHN7mMYsK3R6iMVlKJXM3IFWOtDmJnHiGe5KQPAcBxjA7F18xpMrFs1Z
-	 19a6goUx8GcwyDtfuKLMP2NjQKG4gsmvtIchb79tieCjAVcPX8gCjC1XnnynC2+I1I
-	 Kg654PgaNsjYbBaGTKIxjk3UtOxeSJ5QuKg9Dsmdn2VCX8mdSefQlIz0tBZkd4Y82k
-	 CJiit9zBsaC1O1//SffNUhOS4Is/ia6golTb6wIxUQth7otfP+Wq89sdVJUWqLnbmM
-	 QmQBPX+bUI6L3x0Otn6Ko5r7wR7pkLTStobIrm+/DrNqZWBvATjQkaSXcLRgQXVFMP
-	 Izb6OyXkAitjw==
-Subject: Re: [PATCH net-next v5 2/2] rust: net: phy: pass &Device to suspend,
- read_mmd and write_mmd
-From: netdev-bot+sashiko@kernel.org
-To: engineer.jjhama@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 15:54:08 +0000
-Message-ID: <179683164889.3148.6648887731312234838@kernel.org>
-In-Reply-To: <20261207-exp-phy-rs-maybelocked-v5-2-d4aca7b67e1f@gmail.com>
-References: <20261207-exp-phy-rs-maybelocked-v5-2-d4aca7b67e1f@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796831672;
+	bh=Dh8HJJVBoBi2iUQOOD1nbtbNSBmQdQJaiYrn/pQkTNE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=keAVmCp1jf1c4Ard+Dc0F+vr+gw8Y76XCoA8vC5Mx02ZUrIfGcy5rQLVfEVVTBKUo
+	 1oKJ5E65OdoSXGfMRbgoXyFHhY2jtZhPIlQ44x4VquZFDDp0HGqv7GJhO0XKtbUQtJ
+	 +I1fwsPBtuDNr1er5/oAXqmP2iwrxHrFVRW2kbPmitwDX+G34dgSYnBZcxxuRwMaLU
+	 /M5MWegx1nmAyvauZeSLEe5Q0RRnARlHsJXb1OeyX/9PPbspXwe3HyHzYeHagqv5Ma
+	 2xqMp7qnghdx6WH6V8txM6nd1E9qRBt3+I0CJsTnxG4A+iVY0MwRsW1bb8N7s/9mzF
+	 h5I1u9yyyeUKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5CC351A1B;
+	Wed,  9 Dec 2026 15:54:29 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 15:54:27 +0000
+Subject: [PATCH RFC net-next v2 3/3] net: ethernet: mtk_eth_soc: expose the
+ MT7620 CPU GDM1 counters
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,118 +83,268 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-mt7620-ethernet-rfc-20261208-v2-3-e714c1853dd7@gmail.com>
+References: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
+In-Reply-To: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
+To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831668; l=8487;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=Z6LAW3GTQ7PW1L0ruE9IyfZU9uF/phvbHM+3HDZwLPs=;
+ b=HU1Y0C3ngBrqF1302ZTWuxBrRpX53QKXt8mPFEN7KjgML8mGsF5u3RinhIwZT0za62jaItyg8
+ VbZZBYaOg3XCMmORrgWXFc8UHSbelesvrkuoJiCM+sOBnh7IFODZstG
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Low priority / nit picks for your consideration:
+The MT7620 conduit only reports software interface counters. Its CPU
+GDM1 MIB uses different offsets from NETSYS, so the generic hardware
+statistics path would read unrelated registers, and the switch port MIB
+does not account for frames the frame engine drops for checksum or
+length errors.
 
-- [Low] The patch adds docs to `Driver::read_mmd` and `Driver::write_mmd`
-  (rust/kernel/net/phy.rs:639, :647) saying that calling a `Device`…
-- [Low] `Device::from_raw` (rust/kernel/net/phy.rs:95) lists two `#
-  Safety` preconditions for `'a`: the pointer must point at a valid…
+Add the twelve CPU GDM1 counters to ethtool: bytes, packets, TX skips
+and collisions, RX overflow, FCS, length and checksum errors, and flow
+control frames. The rtnetlink counters stay in software.
 
---
+The registers are 32 bits wide and clear on read. Accumulate them in
+the existing 64-bit statistics under the statistics lock, poll them
+once per second while the conduit is open, and serialise ethtool reads
+with that worker. Cancel the worker before DMA is shut down, drain the
+counters on close and before a forced frame engine reset, and return
+the cached totals while the interface is down or resetting.
 
-rust: net: phy: pass &Device to suspend, read_mmd and write_mmd
+Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_20121101.pdf
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 99 +++++++++++++++++++++++++----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |  1 +
+ 2 files changed, 86 insertions(+), 14 deletions(-)
 
-This changes the suspend, read_mmd and write_mmd callbacks of the Rust phy
-Driver trait to take &Device instead of &mut Device. phylib can invoke
-them without phy_device->lock held. It also documents that read_mmd and
-write_mmd run with the MDIO bus lock held, and updates ax88796b_rust
-accordingly.
-
-> diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
-> index 6430725f4a55a..e16c116fe1881 100644
-> --- a/rust/kernel/net/phy.rs
-> +++ b/rust/kernel/net/phy.rs
-> @@ -375,10 +375,10 @@ impl<T: Driver> Adapter<T> {
->      /// `phydev` must be passed by the corresponding callback in `phy_driver`.
->      unsafe extern "C" fn suspend_callback(phydev: *mut bindings::phy_device) -> c_int {
->          from_result(|| {
-> -            // SAFETY: The C core code ensures that the accessors on
-> -            // `Device` are okay to call even though `phy_device->lock`
-> -            // might not be held. `phy_device->drv` is set, see `Device`.
-> -            let dev = unsafe { Device::from_raw_mut(phydev) };
-> +            // SAFETY: `phydev` is valid for the duration of the callback. `phy_suspend()` does not
-> +            // take `phy_device->lock`, and `phy_state_machine()` calls it right after dropping the
-> +            // lock, so this gets a `&Device`.
-> +            let dev = unsafe { Device::from_raw(phydev) };
-
-[Severity: Low]
-This isn't a bug, but the rewritten SAFETY comment only justifies that
-phydev is valid, plus the lock state. Device::from_raw() has a second
-precondition:
-
-rust/kernel/net/phy.rs:Device::from_raw()
-    /// For the duration of `'a`,
-    /// - the pointer must point at a valid `phy_device`.
-    /// - `(*ptr).mdio.dev` must be valid.
-    unsafe fn from_raw<'a>(ptr: *mut bindings::phy_device) -> &'a Self {
-
-Could the comment also cover the mdio.dev requirement? The returned
-&Device exposes AsRef<kernel::device::Device>, and that relies on this
-invariant.
-
-The rewritten comments in read_mmd_callback() and write_mmd_callback()
-leave out the same precondition.
-
-At runtime this looks fine, because mdio.dev is embedded in phy_device and
-phy_device_create() initializes it.
-
->              T::suspend(dev)?;
->              Ok(0)
->          })
-
-[ ... ]
-
-> @@ -635,12 +635,18 @@ fn resume(_dev: &mut Device) -> Result {
->      }
->  
->      /// Overrides the default MMD read function for reading a MMD register.
-> -    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Result<u16> {
-> +    ///
-> +    /// PHYLIB calls this with the MDIO bus lock held, so calling a [`Device`] method that takes
-> +    /// the MDIO bus lock here deadlocks.
-> +    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u16> {
-
-[Severity: Low]
-How would a driver author know which Device methods take the MDIO bus
-lock? The Device rustdoc doesn't say.
-
-As far as I can tell, every hardware access method reachable through
-&Device takes it:
-
-  Device::read()/write() -> C22::read()/write()
-    -> mdiobus_read()/mdiobus_write()
-
-  Device::read()/write() -> C45::read()/write()
-    -> phy_read_mmd()/phy_write_mmd() -> phy_lock_mdio_bus()
-
-  Device::genphy_suspend() -> genphy_suspend() -> phy_set_bits()
-
-The only hint is a plain comment (not a doc comment) above Device::read():
-
-    // The MDIO bus lock serializes the access, so this takes `&self`.
-
-Device::write() and the Register trait docs say nothing about locking. A
-driver author following this rustdoc could call dev.read(C22::...) inside
-read_mmd and self-deadlock on the MDIO bus mutex.
-
-There is also no unlocked accessor, like __phy_read() or
-__mdiobus_read(). So under this contract a Rust read_mmd or write_mmd
-override can't touch the hardware at all.
-
-Could the doc say which methods are affected, or state that none of the
-register accessors on Device can be used here? The same applies to the new
-doc text on write_mmd() below. No in-tree Rust driver implements read_mmd
-or write_mmd today.
-
->          build_error!(VTABLE_DEFAULT_ERROR)
->      }
-
-[ ... ]
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 742a63101b58..eb3119efa109 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -267,6 +267,28 @@ static const struct mtk_ethtool_stats {
+ 	MTK_ETHTOOL_XDP_STAT(tx_xdp_xmit_errors),
+ };
+ 
++#define MT7620_MIB_STAT(x, reg) \
++	{ #x, offsetof(struct mtk_hw_stats, x) / sizeof(u64), reg }
++
++static const struct {
++	char str[ETH_GSTRING_LEN];
++	u16 offset;
++	u16 reg;
++} mt7620_mib[] = {
++	MT7620_MIB_STAT(tx_bytes, 0x00),
++	MT7620_MIB_STAT(tx_packets, 0x04),
++	MT7620_MIB_STAT(tx_skip, 0x08),
++	MT7620_MIB_STAT(tx_collisions, 0x0c),
++	MT7620_MIB_STAT(rx_bytes, 0x20),
++	MT7620_MIB_STAT(rx_packets, 0x24),
++	MT7620_MIB_STAT(rx_overflow, 0x28),
++	MT7620_MIB_STAT(rx_fcs_errors, 0x2c),
++	MT7620_MIB_STAT(rx_short_errors, 0x30),
++	MT7620_MIB_STAT(rx_long_errors, 0x34),
++	MT7620_MIB_STAT(rx_checksum_errors, 0x38),
++	MT7620_MIB_STAT(rx_flow_control_packets, 0x3c),
++};
++
+ static const char * const mtk_clks_source_name[] = {
+ 	"ethif",
+ 	"sgmiitop",
+@@ -1187,15 +1209,18 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
+ 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
+ 	struct mtk_eth *eth = mac->hw;
+ 
+-	/* MT7620 uses a different MIB layout. The conduit keeps software
+-	 * netdev counters.
+-	 */
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
+-		return;
+-
+ 	u64_stats_update_begin(&hw_stats->syncp);
+ 
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		u64 *data = (u64 *)hw_stats;
++		int i;
++
++		/* Read the CPU GDM1 clear-on-read counters. */
++		for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
++			data[mt7620_mib[i].offset] +=
++				mtk_r32(eth, eth->soc->reg_map->gdm1_cnt +
++					mt7620_mib[i].reg);
++	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
+ 		hw_stats->tx_packets += mtk_r32(mac->hw, MT7628_SDM_TPCNT);
+ 		hw_stats->tx_bytes += mtk_r32(mac->hw, MT7628_SDM_TBCNT);
+ 		hw_stats->rx_packets += mtk_r32(mac->hw, MT7628_SDM_RPCNT);
+@@ -1270,6 +1295,24 @@ static void mtk_stats_update(struct mtk_eth *eth)
+ 	}
+ }
+ 
++static void mt7620_stats_read(struct mtk_eth *eth)
++{
++	struct mtk_hw_stats *stats = eth->mac[0]->hw_stats;
++
++	spin_lock_bh(&stats->stats_lock);
++	mtk_stats_update_mac(eth->mac[0]);
++	spin_unlock_bh(&stats->stats_lock);
++}
++
++static void mt7620_stats_poll(struct work_struct *work)
++{
++	struct mtk_eth *eth = container_of(work, struct mtk_eth,
++					 mt7620_stats_work.work);
++
++	mt7620_stats_read(eth);
++	schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++}
++
+ static void mtk_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *storage)
+ {
+@@ -3812,8 +3855,12 @@ static int mtk_open(struct net_device *dev)
+ 	phylink_start(mac->phylink);
+ 	netif_tx_start_all_queues(dev);
+ 
+-	if (mtk_is_netsys_v2_or_greater(eth) ||
+-	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++		return 0;
++	}
++
++	if (mtk_is_netsys_v2_or_greater(eth))
+ 		return 0;
+ 
+ 	if (mtk_uses_dsa(dev) && !eth->prog) {
+@@ -3868,6 +3915,7 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
+ 		break;
+ 	}
+ 	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		mt7620_stats_read(eth);
+ 		reset_control_assert(eth->rst_fe);
+ 		usleep_range(60, 120);
+ 		reset_control_deassert(eth->rst_fe);
+@@ -3892,6 +3940,9 @@ static int mtk_stop(struct net_device *dev)
+ 	if (!refcount_dec_and_test(&eth->dma_refcnt))
+ 		return 0;
+ 
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++		cancel_delayed_work_sync(&eth->mt7620_stats_work);
++
+ 	for (i = 0; i < MTK_MAX_DEVS; i++)
+ 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
+ 
+@@ -3907,6 +3958,9 @@ static int mtk_stop(struct net_device *dev)
+ 		mtk_stop_dma(eth, eth->soc->reg_map->qdma.glo_cfg);
+ 	mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg);
+ 
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++		mt7620_stats_read(eth);
++
+ 	mtk_dma_free(eth);
+ 
+ 	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
+@@ -4754,7 +4808,7 @@ static void mtk_get_drvinfo(struct net_device *dev,
+ 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
+ 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
+ 	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
+-			0 : ARRAY_SIZE(mtk_ethtool_stats);
++			ARRAY_SIZE(mt7620_mib) : ARRAY_SIZE(mtk_ethtool_stats);
+ }
+ 
+ static u32 mtk_get_msglevel(struct net_device *dev)
+@@ -4789,8 +4843,12 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 	int i;
+ 
+-	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		if (stringset == ETH_SS_STATS)
++			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
++				ethtool_puts(&data, mt7620_mib[i].str);
+ 		return;
++	}
+ 
+ 	switch (stringset) {
+ 	case ETH_SS_STATS: {
+@@ -4810,7 +4868,8 @@ static int mtk_get_sset_count(struct net_device *dev, int sset)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 
+ 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
+-		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
++		return sset == ETH_SS_STATS ? ARRAY_SIZE(mt7620_mib) :
++					     -EOPNOTSUPP;
+ 
+ 	switch (sset) {
+ 	case ETH_SS_STATS: {
+@@ -4850,9 +4909,20 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
+ 	unsigned int start;
+ 	int i;
+ 
+-	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
+-	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		if (netif_running(dev) && netif_device_present(dev) &&
++		    !test_bit(MTK_RESETTING, &mac->hw->state))
++			mt7620_stats_read(mac->hw);
++
++		data_src = (u64 *)hwstats;
++		do {
++			start = u64_stats_fetch_begin(&hwstats->syncp);
++			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
++				data[i] = data_src[mt7620_mib[i].offset];
++		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
++
+ 		return;
++	}
+ 
+ 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
+ 		return;
+@@ -5371,6 +5441,7 @@ static int mtk_probe(struct platform_device *pdev)
+ 	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
+ 	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);
+ 	INIT_DELAYED_WORK(&eth->reset.monitor_work, mtk_hw_reset_monitor_work);
++	INIT_DELAYED_WORK(&eth->mt7620_stats_work, mt7620_stats_poll);
+ 
+ 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
+ 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+index 45f4b4ed877e..d33fd82cb704 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+@@ -1355,6 +1355,7 @@ struct mtk_eth {
+ 	struct rhashtable		flow_table;
+ 
+ 	struct bpf_prog			__rcu *prog;
++	struct delayed_work		mt7620_stats_work;
+ 
+ 	struct {
+ 		struct delayed_work monitor_work;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f%40gmail.com
+2.53.0
+
+
