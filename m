@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809031;
-	b=z6OUbfmylBv5oZzkKQpa0QKA+jGhg4jcvDRIJqOyB81TC71rqRRSMErQJZryq6Gm2Xro
-	 /ahp8GV807g4uAScMnjaYjAAxEDpGSlbu5AVR1xRnZ0MsltH6q9zo3eZonfBvfH+ZPDGK
-	 r35Z5LRo4e1YOjLrxOpPUfIgqhcdwnIu5hyw+m+2Eqput/BYD4zLQjupcBeGL8HW8Zu4I
-	 m397kivTd45F2HXK2L1+KK1Mwy+mQByG3u1gUUXCigcrRr3Lqj1GB3g6Z0XPjquZbSGYu
-	 cfq2x7UP7QrJYfyISRjYqKg0OvoZjcxnkLoZ8MbCz/+wVcYzq9RXWSY/jQ69FV3ToMA==
+	t=1796809127;
+	b=At7TCGHowNwfGz6K5mTNBSqf8HuHy+e/ycZgxeCJgfQfcNM7M6aKKUxHoSpwxwFvsnb/
+	 j0Qrd278ZqcJ1CereNsOau8btAYhO36gedIa1hUfjrQx9O0x/YPhtypkFKx9uX1IJFW0G
+	 FB9L0OVgOmwS7tCH4KarOkJbaW11WoFS9zuTQyeG6aTPD7CR+ggWitnVHvl9pgcHXI9i5
+	 gFIheMfh1kGqv2oigerQo2ScuBKobxEtuAWwkpshpVtsvMidJLj8VEyyX6pLV7GbRULN4
+	 YoEMn4WmanB/+lV/05wcHa6MkFCxK7u8wdWBOn6iQDWAMY2oLypLs6rW8MGwPWZyjuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809127;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=NFhPx6NcxROktP+Ohwjk/hJCPjz9VLtKb9LnTtvHk3A=;
-	b=TQvsunCPFkUaS9khwZyxzYZv4o73uq79kjIwnt3fXnvbuBZktEzzsZk/GJFaq+oCaXeY
-	 3Zp6Vosfx4eJDS9O5pIl7BCSrCwUjH/0K5qEhWhqreqrCvSJWYFuI/CwUS91AMCUBoWSm
-	 +ed3r1izqxR2IpLDrakajqWvKZaY+Dn1iuMRUGASQHjWwWCt2g7TQ3BrPIxC4gWIwGuf3
-	 tv6kKNAA76fZ/ZWmXSCfAevt+ct2k4DiTSq0MpvJ/pF3gUt5uJ1ei7lHBLETIbaBlcg4r
-	 +W94UP1QAMlAP214aV9206pDZNxihcQ5x8K/QizVk+ojCc/swThTQV6LJkCWPQuqLzg==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=O5pwiWZLqdlvl6fYQx6NgAC6xBuCJKFweekP7p7+bTs=;
+	b=Rps2FroeXNeHzFnwt9+Wbz7koS2volEy6mmc7y1QmNyKoIYa+CiQAFs+aE8rME9yFUSD
+	 Ckmnaav/9J9pflsGUn5wBHE9KAMTB226p43wGq8EbQF4sko/Vh0yWUX8eJp5psAgS3lHd
+	 p9RcTrdTDbp+mbArD7etRjxHtZCXgWsWr0HrrVl4yZwj2mIXuwXBEmOSV3nVNWjSBWAWx
+	 OpQPDyz10BzMep7dz5l0WnBuRRJ3dpqSjb3zYX6cVN1/NqyANAfjMg+Oq+R7/h7tThgUo
+	 V7xeLLZZvBZU2NqhMLcQru/aiq8hE874pdG6pKyKbLynVmsvv206F0Ip7l0V/EinQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uCeIItK8;
-	arc=none smtp.remote-ip=91.218.175.3
-Received: from mta0.migadu.com (out-3.mta0.migadu.com [91.218.175.3])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Jl8/Pj8j";
+	arc=none smtp.remote-ip=95.215.58.77
+Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDA3606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:37:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDA3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB6F606A689
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB6F606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uCeIItK8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jl8/Pj8j
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gqlUT9YVowbSbeBt9MaEjUNbNtN/bM44IaxzEUxaVY0=;
+DKIM-Signature: a=rsa-sha256; bh=798Xyj5mYwl7dElRIdviPwdbxd/sqtiD4Il0WzQq+gw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796809029; v=1; x=1797413829;
- b=uCeIItK8dU1fgjkrDvyCAWvU9iZv5ZKTUmH5F0Ic61PcIBagBaWaj1ouENxSCB6CJX7fOumh
- q7zRUVFStir8iaos94EqkDyVc8S315Orf6Zpu6emBEju6Atz3IkGMjnXc5Dj1EmU5zBbJ+5JYZo
- 4X4J8ggaxVUMeDOxf7WSKqks=
+ t=1796809124; v=1; x=1797413924;
+ b=Jl8/Pj8jJOjXFr8WAfiB0pJvaX/+pMZj0Mo6Fwp2sxeIbbXCDSQY/aayHlN1xcg0RAJLTzq6
+ ZQ9TmhXj5sog0tvruEyWa6mSWKRzk7gXdD8mbekJeqyeSFtcbNLiZsPdXGZL8DNP7xs4IACsWMP
+ lQPcyylt3asUGrVgM+exXtjw=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 96b97669029bc932;
-	Wed, 09 Dec 2026 09:37:09 +0000
-X-Mizu-Trace-ID: 96b97669029bc932
+Received: by mta11.migadu.com with ESMTPS id 5bd9c0d42cc64523;
+	Wed, 09 Dec 2026 09:38:44 +0000
+X-Mizu-Trace-ID: 5bd9c0d42cc64523
 X-Migadu-Flow: FLOW_OUT
 From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 09 Dec 2026 17:36:01 +0800
-Subject: [PATCH net-next RFC 2/2] selftests: net: add SRv6 OAM psample test
+Date: Wed, 09 Dec 2026 17:38:32 +0800
+Subject: [PATCH iproute2-next RFC] ip: lwtunnel: add OAM flag support for
+ seg6
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,508 +62,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-seg6_oam-v1-2-90b99b311215@kylinos.cn>
-References: <20261209-seg6_oam-v1-0-90b99b311215@kylinos.cn>
-In-Reply-To: <20261209-seg6_oam-v1-0-90b99b311215@kylinos.cn>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>, 
- Ido Schimmel <idosch@nvidia.com>, Andrea Mayer <andrea.mayer@uniroma2.it>, 
- Andrea Mayer <andrea@common-net.org>, Shuah Khan <shuah@kernel.org>
+Message-Id: <20261209-srv6_oam-v1-1-f546d30925a1@kylinos.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auEWRtIAwbjVvAAbouUtBl1BJMyk
+ 5ZC6d0bdfnh8VcQZEKBs1qBcSahnGo0BwXDK6Qnaoq1wRrrGmu8Fp5dl8NHx6M5OR986CNC5SP
+ jg5bfqgUaOU8FrU64FHW7XuD+JzL1bxzKdwnbtgOQ3cSafwAAAA==
+X-Change-ID: 20261209-srv6_oam-d50869a9abde
+To: David Ahern <dsahern@kernel.org>, 
+ Andrea Mayer <andrea.mayer@uniroma2.it>, 
+ Andrea Mayer <andrea@common-net.org>
 Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Hangbin Liu <hangbin.liu@linux.dev>
+ Hangbin Liu <liuhangbin@kylinos.cn>
 X-Mailer: b4 0.16.0
 
 From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Send an IPv6 Echo Request through an inline SRv6 policy with two End
-SIDs and set the OAM flag on egress. Subscribe to psample in the
-router namespace and verify the ingress interface, timestamp, and
-SRH before each End action.
+Add an optional oam keyword to encap seg6 routes to set the OAM flag
+in the Segment Routing Header, as defined in RFC 9259. SRv6 endpoints
+can use the flag to select packets for telemetry.
 
 Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- tools/testing/selftests/net/.gitignore          |   1 +
- tools/testing/selftests/net/Makefile            |   2 +
- tools/testing/selftests/net/config              |   2 +-
- tools/testing/selftests/net/srv6_oam_listener.c | 278 ++++++++++++++++++++++++
- tools/testing/selftests/net/srv6_oam_test.sh    | 134 ++++++++++++
- 5 files changed, 416 insertions(+), 1 deletion(-)
+ include/uapi/linux/seg6.h |  1 +
+ ip/iproute.c              |  2 +-
+ ip/iproute_lwtunnel.c     | 15 ++++++++++++---
+ man/man8/ip-route.8.in    | 10 ++++++++++
+ 4 files changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
-index 83d68e2dd4ac..d8543592a39f 100644
---- a/tools/testing/selftests/net/.gitignore
-+++ b/tools/testing/selftests/net/.gitignore
-@@ -45,6 +45,7 @@ so_incoming_cpu
- so_netns_cookie
- so_reserve_mem
- so_rcv_listener
-+srv6_oam_listener
- stress_reuseport_listen
- tap
- tcp_fastopen_backup_key
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 4409ecaf0b5f..c51e5fbf5ab8 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -108,6 +108,7 @@ TEST_PROGS := \
- 	srv6_hencap_red_l3vpn_test.sh \
- 	srv6_hl2encap_red_l2vpn_test.sh \
- 	srv6_iptunnel_cache.sh \
-+	srv6_oam_test.sh \
- 	stress_reuseport_listen.sh \
- 	tcp_ecmp_failover.sh \
- 	tcp_fastopen_backup_key.sh \
-@@ -173,6 +174,7 @@ TEST_GEN_FILES := \
- 	so_netns_cookie \
- 	so_rcv_listener \
- 	socket \
-+	srv6_oam_listener \
- 	stress_reuseport_listen \
- 	tcp_fastopen_backup_key \
- 	tcp_inq \
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index dab62cdfa27b..28e13c1a5760 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -127,7 +127,7 @@ CONFIG_NFT_NAT=m
- CONFIG_NUMA=y
- CONFIG_OPENVSWITCH=m
- CONFIG_PAGE_POOL_STATS=y
--CONFIG_PSAMPLE=m
-+CONFIG_PSAMPLE=y
- CONFIG_RPS=y
- CONFIG_SYNC_FILE=y
- CONFIG_SYN_COOKIES=y
-diff --git a/tools/testing/selftests/net/srv6_oam_listener.c b/tools/testing/selftests/net/srv6_oam_listener.c
-new file mode 100644
-index 000000000000..b972543e0858
---- /dev/null
-+++ b/tools/testing/selftests/net/srv6_oam_listener.c
-@@ -0,0 +1,278 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <arpa/inet.h>
-+#include <errno.h>
-+#include <inttypes.h>
-+#include <linux/genetlink.h>
-+#include <linux/psample.h>
-+#include <linux/seg6.h>
-+#include <net/if.h>
-+#include <netinet/icmp6.h>
-+#include <netinet/ip6.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/time.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../kselftest.h"
-+
-+#define NETLINK_BUFFER_SIZE 65536
-+#define NSEC_PER_MSEC 1000000
-+#define MSEC_PER_SEC 1000
-+
-+static void print_timestamp(uint64_t stamp)
-+{
-+	uint64_t millis = stamp / NSEC_PER_MSEC;
-+	time_t seconds = millis / MSEC_PER_SEC;
-+	char utc[sizeof("YYYY-MM-DDTHH:MM:SS")];
-+	struct tm tm;
-+
-+	printf("timestamp=%" PRIu64 " ms", millis);
-+	if ((uint64_t)seconds == millis / MSEC_PER_SEC &&
-+	    gmtime_r(&seconds, &tm) &&
-+	    strftime(utc, sizeof(utc), "%Y-%m-%dT%H:%M:%S", &tm))
-+		printf(" utc=%s.%03" PRIu64 "Z", utc, millis % MSEC_PER_SEC);
-+}
-+
-+static const void *attr_data(const struct nlattr *attr)
-+{
-+	return (const char *)attr + NLA_HDRLEN;
-+}
-+
-+static unsigned int attr_len(const struct nlattr *attr)
-+{
-+	return attr->nla_len - NLA_HDRLEN;
-+}
-+
-+static const struct nlattr *next_attr(const void **data, int *len)
-+{
-+	const struct nlattr *attr = *data;
-+	int step;
-+
-+	if (*len < NLA_HDRLEN || attr->nla_len < NLA_HDRLEN)
-+		return NULL;
-+	step = NLA_ALIGN(attr->nla_len);
-+	if (step > *len)
-+		return NULL;
-+	*data = (const char *)*data + step;
-+	*len -= step;
-+	return attr;
-+}
-+
-+static void parse_attrs(const void *data, int len,
-+			const struct nlattr **attrs, unsigned int max)
-+{
-+	const struct nlattr *attr;
-+
-+	while ((attr = next_attr(&data, &len))) {
-+		unsigned int type = attr->nla_type & NLA_TYPE_MASK;
-+
-+		if (type <= max)
-+			attrs[type] = attr;
-+	}
-+}
-+
-+static int subscribe(int fd, struct nlmsghdr *reply, size_t size)
-+{
-+	struct {
-+		struct nlmsghdr nlh;
-+		struct genlmsghdr genl;
-+		struct nlattr attr;
-+		char name[NLA_ALIGN(sizeof(PSAMPLE_GENL_NAME))];
-+	} request = {
-+		.nlh = {
-+			.nlmsg_len = sizeof(request),
-+			.nlmsg_type = GENL_ID_CTRL,
-+			.nlmsg_flags = NLM_F_REQUEST,
-+			.nlmsg_seq = 1,
-+		},
-+		.genl = { .cmd = CTRL_CMD_GETFAMILY, .version = 1 },
-+		.attr = {
-+			.nla_len = NLA_HDRLEN + sizeof(PSAMPLE_GENL_NAME),
-+			.nla_type = CTRL_ATTR_FAMILY_NAME,
-+		},
-+		.name = PSAMPLE_GENL_NAME,
-+	};
-+
-+	const struct sockaddr_nl kernel = { .nl_family = AF_NETLINK };
-+	const struct nlattr *attrs[CTRL_ATTR_MAX + 1] = {};
-+	const struct nlattr *group;
-+	const void *groups;
-+	uint16_t family;
-+	int len;
-+
-+	if (sendto(fd, &request, sizeof(request), 0,
-+		   (const struct sockaddr *)&kernel, sizeof(kernel)) < 0)
-+		return -errno;
-+
-+	len = recv(fd, reply, size, 0);
-+	if (len < 0)
-+		return -errno;
-+	if (!NLMSG_OK(reply, len))
-+		return -EPROTO;
-+
-+	if (reply->nlmsg_type == NLMSG_ERROR &&
-+	    reply->nlmsg_len >= NLMSG_LENGTH(sizeof(struct nlmsgerr))) {
-+		const struct nlmsgerr *err = NLMSG_DATA(reply);
-+
-+		return err->error ?: -EPROTO;
-+	}
-+
-+	if (reply->nlmsg_type != GENL_ID_CTRL ||
-+	    reply->nlmsg_len < NLMSG_HDRLEN + GENL_HDRLEN)
-+		return -EPROTO;
-+
-+	parse_attrs((char *)NLMSG_DATA(reply) + GENL_HDRLEN,
-+		    reply->nlmsg_len - NLMSG_HDRLEN - GENL_HDRLEN,
-+		    attrs, CTRL_ATTR_MAX);
-+
-+	if (!attrs[CTRL_ATTR_FAMILY_ID] || !attrs[CTRL_ATTR_MCAST_GROUPS])
-+		return -EPROTO;
-+
-+	memcpy(&family, attr_data(attrs[CTRL_ATTR_FAMILY_ID]), sizeof(family));
-+	groups = attr_data(attrs[CTRL_ATTR_MCAST_GROUPS]);
-+	len = attr_len(attrs[CTRL_ATTR_MCAST_GROUPS]);
-+
-+	while ((group = next_attr(&groups, &len))) {
-+		const struct nlattr *entry[CTRL_ATTR_MCAST_GRP_MAX + 1] = {};
-+		const struct nlattr *name, *id;
-+
-+		parse_attrs(attr_data(group), attr_len(group), entry,
-+			    CTRL_ATTR_MCAST_GRP_MAX);
-+
-+		name = entry[CTRL_ATTR_MCAST_GRP_NAME];
-+		id = entry[CTRL_ATTR_MCAST_GRP_ID];
-+
-+		if (!name || attr_len(name) != sizeof(PSAMPLE_NL_MCGRP_SAMPLE_NAME) ||
-+		    memcmp(attr_data(name), PSAMPLE_NL_MCGRP_SAMPLE_NAME,
-+			   sizeof(PSAMPLE_NL_MCGRP_SAMPLE_NAME)))
-+			continue;
-+
-+		if (!id || attr_len(id) != sizeof(uint32_t))
-+			return -EPROTO;
-+
-+		if (setsockopt(fd, SOL_NETLINK, NETLINK_ADD_MEMBERSHIP,
-+			       attr_data(id), attr_len(id)))
-+			return -errno;
-+
-+		return family;
-+	}
-+
-+	return -EPROTO;
-+}
-+
-+static bool check_sample(const struct nlmsghdr *nlh, unsigned int sample)
-+{
-+	const struct nlattr *attrs[PSAMPLE_ATTR_TIMESTAMP + 1] = {};
-+	char src[INET6_ADDRSTRLEN], dst[INET6_ADDRSTRLEN];
-+	static const char * const expected_sids[] = {
-+		"cafe::2", "fc00::2", "fc00::1",
-+	};
-+	const struct icmp6_hdr *icmp6;
-+	const struct ipv6_sr_hdr *srh;
-+	const struct nlattr *data;
-+	const struct ip6_hdr *ip6;
-+	unsigned int srh_len, i;
-+	uint16_t ingress;
-+	uint64_t stamp;
-+	bool ok;
-+
-+	parse_attrs((const char *)NLMSG_DATA(nlh) + GENL_HDRLEN,
-+		    nlh->nlmsg_len - NLMSG_HDRLEN - GENL_HDRLEN,
-+		    attrs, PSAMPLE_ATTR_TIMESTAMP);
-+
-+	data = attrs[PSAMPLE_ATTR_DATA];
-+	if (!attrs[PSAMPLE_ATTR_IIFINDEX] || !attrs[PSAMPLE_ATTR_TIMESTAMP] ||
-+	    !data || attr_len(data) < sizeof(*ip6) + sizeof(*srh))
-+		return false;
-+
-+	memcpy(&ingress, attr_data(attrs[PSAMPLE_ATTR_IIFINDEX]), sizeof(ingress));
-+	memcpy(&stamp, attr_data(attrs[PSAMPLE_ATTR_TIMESTAMP]), sizeof(stamp));
-+
-+	ip6 = attr_data(data);
-+	srh = (const void *)(ip6 + 1);
-+	srh_len = (srh->hdrlen + 1) * 8;
-+	if (ip6->ip6_vfc >> 4 != 6 || ip6->ip6_nxt != IPPROTO_ROUTING ||
-+	    srh->type != 4 || sizeof(*ip6) + srh_len + sizeof(*icmp6) > attr_len(data) ||
-+	    sizeof(*srh) + (srh->first_segment + 1) * sizeof(struct in6_addr) > srh_len)
-+		return false;
-+
-+	icmp6 = (const void *)((const char *)srh + srh_len);
-+	inet_ntop(AF_INET6, &ip6->ip6_src, src, sizeof(src));
-+	inet_ntop(AF_INET6, &ip6->ip6_dst, dst, sizeof(dst));
-+
-+	printf("in_ifindex=%u ", ingress);
-+	print_timestamp(stamp);
-+	printf(" src=%s dst=%s\n", src, dst);
-+
-+	printf("  SRH next_header=%u hdrlen=%u type=%u segments_left=%u last_entry=%u flags=0x%02x tag=%u\n",
-+	       srh->nexthdr, srh->hdrlen, srh->type, srh->segments_left,
-+	       srh->first_segment, srh->flags, ntohs(srh->tag));
-+
-+	ok = stamp && !strcmp(src, "fd00::1") &&
-+	     !strcmp(dst, expected_sids[sample]) &&
-+	     srh->nexthdr == IPPROTO_ICMPV6 &&
-+	     icmp6->icmp6_type == ICMP6_ECHO_REQUEST &&
-+	     srh->segments_left == sample && (srh->flags & SR6_FLAG1_OAM) &&
-+	     srh->first_segment == 2;
-+
-+	for (i = 0; i <= srh->first_segment; i++) {
-+		char sid[INET6_ADDRSTRLEN];
-+
-+		inet_ntop(AF_INET6, &srh->segments[i], sid, sizeof(sid));
-+		printf("    SID[%u]=%s\n", i, sid);
-+		if (i < 3 && strcmp(sid, expected_sids[i]))
-+			ok = false;
-+	}
-+
-+	return ok;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	const struct timeval timeout = { .tv_sec = 5 };
-+	union {
-+		struct nlmsghdr nlh;
-+		char data[NETLINK_BUFFER_SIZE];
-+	} buf;
-+	unsigned int remaining = 2;
-+	int fd, family;
-+
-+	fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_GENERIC);
-+	if (fd < 0 || setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO,
-+				 &timeout, sizeof(timeout)))
-+		ksft_exit_fail_msg("Cannot open psample socket: %s\n", strerror(errno));
-+
-+	family = subscribe(fd, &buf.nlh, sizeof(buf));
-+	if (family == -ENOENT)
-+		ksft_exit_skip("psample family unavailable\n");
-+	if (family < 0)
-+		ksft_exit_fail_msg("Cannot subscribe to psample: %s\n", strerror(-family));
-+
-+	printf("Ready\n");
-+	fflush(stdout);
-+	while (remaining) {
-+		const struct nlmsghdr *nlh = &buf.nlh;
-+		int len = recv(fd, buf.data, sizeof(buf), 0);
-+
-+		if (len < 0)
-+			ksft_exit_fail_msg("Receiving psample: %s\n", strerror(errno));
-+
-+		for (; remaining && NLMSG_OK(nlh, len); nlh = NLMSG_NEXT(nlh, len)) {
-+			const struct genlmsghdr *genl = NLMSG_DATA(nlh);
-+
-+			if (nlh->nlmsg_type != family ||
-+			    nlh->nlmsg_len < NLMSG_HDRLEN + GENL_HDRLEN ||
-+			    genl->cmd != PSAMPLE_CMD_SAMPLE)
-+				continue;
-+
-+			if (!check_sample(nlh, remaining))
-+				ksft_exit_fail_msg("Unexpected SRv6 OAM sample\n");
-+			remaining--;
-+		}
-+	}
-+
-+	close(fd);
-+	return KSFT_PASS;
-+}
-diff --git a/tools/testing/selftests/net/srv6_oam_test.sh b/tools/testing/selftests/net/srv6_oam_test.sh
-new file mode 100755
-index 000000000000..d7ddf3b6ff9c
---- /dev/null
-+++ b/tools/testing/selftests/net/srv6_oam_test.sh
-@@ -0,0 +1,134 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# This test checks that an SRv6 endpoint mirrors a packet with the OAM
-+# flag set to a psample listener before executing its local SID behavior.
-+#
-+# Network topology
-+# ================
-+#
-+# +------------------------+                 +------------------------+
-+# |           hs           |                 |           rt           |
-+# |                        |                 |                        |
-+# | veth-hs (fd00::1/64)   +-----------------+ veth-rt (fd00::2/64)  |
-+# | egress: set O-flag     |                 | seg6_oam=1 on veth-rt  |
-+# |                        |                 | psample listener       |
-+# +------------------------+                 +------------------------+
-+#
-+# Routes and OAM marking
-+# ======================
-+#
-+# hs sends one ICMPv6 Echo Request to cafe::2 using this inline policy:
-+#
-+#   cafe::2/128 encap seg6 oam mode inline segs fc00::1,fc00::2
-+#       via fd00::2 dev veth-hs
-+#
-+# Inline insertion makes the original destination the final SID. The
-+# O-flag is set via ip link command.
-+#
-+# rt installs two seg6local routes on veth-rt:
-+#
-+#   fc00::1/128 encap seg6local action End
-+#   fc00::2/128 encap seg6local action End
-+#
-+# Expected samples
-+# ================
-+#
-+# The listener subscribes to psample in rt before hs sends the request.
-+# It expects two samples, one before each End action:
-+#
-+#   Current destination   Segments Left
-+#   fc00::1               2
-+#   fc00::2               1
-+#
-+# Both samples must contain the Echo Request from fd00::1, the ingress
-+# ifindex of veth-rt, a timestamp, and the same SRH SID list. The listener
-+# prints the SIDs in wire order: cafe::2, fc00::2, fc00::1.
-+#
-+# The test checks sample delivery. cafe::2 is used only as the probe
-+# destination, so an Echo Reply is optional.
-+
-+test_dir=$(dirname "$(readlink -f "$0")")
-+source "$test_dir/lib.sh"
-+
-+for cmd in ip ping; do
-+	if ! command -v "$cmd" >/dev/null; then
-+		echo "SKIP: $cmd is required"
-+		exit "$ksft_skip"
-+	fi
-+done
-+
-+if ! ip route help 2>&1 | grep -qo " oam "; then
-+	echo "SKIP: iproute2 SRv6 OAM support is required"
-+	exit "$ksft_skip"
-+fi
-+
-+if [[ $EUID -ne 0 || ! -e /proc/sys/net/ipv6/conf/all/seg6_oam ]]; then
-+	echo "SKIP: root and SRv6 OAM support are required"
-+	exit "$ksft_skip"
-+fi
-+
-+LOG_FILE=$(mktemp /tmp/srv6_oam.XXXXXX)
-+listener=
-+
-+listener_ready()
-+{
-+	grep -qx Ready "$LOG_FILE" || ! kill -0 "$listener" 2>/dev/null
-+}
-+
-+cleanup()
-+{
-+	if [ -n "$listener" ]; then
-+		kill "$listener" 2>/dev/null || true
-+		wait "$listener" 2>/dev/null || true
-+	fi
-+	rm -f "$LOG_FILE"
-+	cleanup_all_ns
-+}
-+trap cleanup EXIT
-+
-+set -e
-+setup_ns hs rt
-+# shellcheck disable=SC2154 # variables assigned by setup_ns
-+ip -n "$hs" link add veth-hs type veth peer name veth-rt netns "$rt"
-+ip -n "$hs" link set veth-hs up
-+ip -n "$rt" link set veth-rt up
-+ip -n "$hs" -6 addr add fd00::1/64 dev veth-hs nodad
-+ip -n "$rt" -6 addr add fd00::2/64 dev veth-rt nodad
-+ip -n "$rt" -6 addr add cafe::2/64 dev lo nodad
-+
-+ip -n "$hs" -6 route add fc00::/64 via fd00::2 dev veth-hs
-+# Set the oam(O-flag) with inline insertion.
-+ip -n "$hs" -6 route add cafe::2/128 encap seg6 oam mode inline \
-+	segs fc00::1,fc00::2 via fd00::2 dev veth-hs
-+
-+ip netns exec "$rt" sysctl -qw net.ipv6.conf.all.forwarding=1
-+ip -n "$rt" -6 route add fc00::1/128 encap seg6local action End dev veth-rt
-+ip -n "$rt" -6 route add fc00::2/128 encap seg6local action End dev veth-rt
-+ip netns exec "$rt" sysctl -qw net.ipv6.conf.veth-rt.seg6_oam=1
-+
-+ip netns exec "$rt" "$test_dir/srv6_oam_listener" > "$LOG_FILE" &
-+listener=$!
-+
-+if ! slowwait 3 listener_ready; then
-+	echo "FAIL: psample listener did not become ready"
-+	exit "$ksft_fail"
-+fi
-+
-+# cafe::2 is only a destination for the probe. Ping exits with status 1
-+# when there is no echo reply. The listener determines the test result.
-+ip netns exec "$hs" ping -6 -n -c 1 -W 1 -I fd00::1 cafe::2 &> /dev/null || true
-+
-+wait "$listener"
-+listener=
-+
-+cat "$LOG_FILE"
-+
-+if grep -q "src=fd00::1 dst=fc00::1" "$LOG_FILE" &&
-+	grep -q "src=fd00::1 dst=fc00::2" "$LOG_FILE"; then
-+	echo "PASS: received psample messages for both End SIDs"
-+	exit "$ksft_pass"
-+else
-+	echo "FAIL: received psample messages for both End SIDs"
-+	exit "$ksft_fail"
-+fi
+diff --git a/include/uapi/linux/seg6.h b/include/uapi/linux/seg6.h
+index e888b002b6ed..c5c25245897f 100644
+--- a/include/uapi/linux/seg6.h
++++ b/include/uapi/linux/seg6.h
+@@ -45,6 +45,7 @@ struct ipv6_sr_hdr {
+ #define SR6_TLV_HMAC		5
+ 
+ #define sr_has_hmac(srh) ((srh)->flags & SR6_FLAG1_HMAC)
++#define sr_has_oam(srh) ((srh)->flags & SR6_FLAG1_OAM)
+ 
+ struct sr6_tlv {
+ 	__u8 type;
+diff --git a/ip/iproute.c b/ip/iproute.c
+index ce7c9ef28699..11c299c3f90f 100644
+--- a/ip/iproute.c
++++ b/ip/iproute.c
+@@ -100,7 +100,7 @@ static void usage(void)
+ 		"FEATURES := ecn\n"
+ 		"ENCAPTYPE := [ mpls | ip | ip6 | seg6 | seg6local | rpl | ioam6 | xfrm ]\n"
+ 		"ENCAPHDR := [ MPLSLABEL | SEG6HDR | SEG6LOCAL | IOAM6HDR | XFRMINFO ]\n"
+-		"SEG6HDR := [ mode SEGMODE ] segs ADDR1,ADDRi,ADDRn [hmac HMACKEYID] [cleanup]\n"
++		"SEG6HDR := [ mode SEGMODE ] [ oam ] segs ADDR1,ADDRi,ADDRn [hmac HMACKEYID] [cleanup]\n"
+ 		"           [ lookup TABLEID ]\n"
+ 		"SEGMODE := [ encap | encap.red | inline | l2encap | l2encap.red ]\n"
+ 		"SEG6LOCAL := action ACTION [ OPTIONS ] [ count ]\n"
+diff --git a/ip/iproute_lwtunnel.c b/ip/iproute_lwtunnel.c
+index 9a1e747c6951..e3657d0335ff 100644
+--- a/ip/iproute_lwtunnel.c
++++ b/ip/iproute_lwtunnel.c
+@@ -120,6 +120,9 @@ static void print_srh(FILE *fp, struct ipv6_sr_hdr *srh)
+ 	else
+ 		fprintf(fp, "] ");
+ 
++	if (sr_has_oam(srh))
++		print_bool(PRINT_ANY, "oam", "oam ", true);
++
+ 	if (sr_has_hmac(srh)) {
+ 		unsigned int offset = ((srh->hdrlen + 1) << 3) - 40;
+ 		struct sr6_tlv_hmac *tlv;
+@@ -128,6 +131,7 @@ static void print_srh(FILE *fp, struct ipv6_sr_hdr *srh)
+ 		print_0xhex(PRINT_ANY, "hmac",
+ 			    "hmac %llX ", ntohl(tlv->hmackeyid));
+ 	}
++
+ }
+ 
+ static const char *seg6_mode_types[] = {
+@@ -904,7 +908,8 @@ void lwt_print_encap(FILE *fp, struct rtattr *encap_type,
+ 	close_json_object();
+ }
+ 
+-static struct ipv6_sr_hdr *parse_srh(char *segbuf, int hmac, bool encap)
++static struct ipv6_sr_hdr *parse_srh(char *segbuf, int hmac, bool encap,
++				     __u8 flags)
+ {
+ 	struct ipv6_sr_hdr *srh;
+ 	int nsegs = 0;
+@@ -934,6 +939,7 @@ static struct ipv6_sr_hdr *parse_srh(char *segbuf, int hmac, bool encap)
+ 	srh->type = 4;
+ 	srh->segments_left = nsegs - 1;
+ 	srh->first_segment = nsegs - 1;
++	srh->flags |= flags;
+ 
+ 	if (hmac)
+ 		srh->flags |= SR6_FLAG1_HMAC;
+@@ -973,6 +979,7 @@ static int parse_encap_seg6(struct rtattr *rta, size_t len, int *argcp,
+ 	__u32 lookup = 0;
+ 	int encap = -1;
+ 	__u32 hmac = 0;
++	__u8 flags = 0;
+ 	int ret = -1;
+ 	int srhlen;
+ 
+@@ -1021,13 +1028,15 @@ static int parse_encap_seg6(struct rtattr *rta, size_t len, int *argcp,
+ 			/* note that table 0 is considered an invalid value */
+ 			if (rtnl_rttable_a2n(&lookup, *argv) || !lookup)
+ 				invarg("\"lookup\" value is invalid\n", *argv);
++		} else if (strcmp(*argv, "oam") == 0) {
++			flags |= SR6_FLAG1_OAM;
+ 		} else {
+ 			break;
+ 		}
+ 		argc--; argv++;
+ 	}
+ 
+-	srh = parse_srh(segbuf, hmac, encap);
++	srh = parse_srh(segbuf, hmac, encap, flags);
+ 	if (srh == NULL)
+ 		goto out;
+ 	srhlen = (srh->hdrlen + 1) << 3;
+@@ -1595,7 +1604,7 @@ static int parse_encap_seg6local(struct rtattr *rta, size_t len, int *argcp,
+ 		int srhlen;
+ 
+ 		srh = parse_srh(segbuf, hmac,
+-				action == SEG6_LOCAL_ACTION_END_B6_ENCAP);
++				action == SEG6_LOCAL_ACTION_END_B6_ENCAP, 0);
+ 		srhlen = (srh->hdrlen + 1) << 3;
+ 		ret = rta_addattr_l(rta, len, SEG6_LOCAL_SRH, srh, srhlen);
+ 		free(srh);
+diff --git a/man/man8/ip-route.8.in b/man/man8/ip-route.8.in
+index 1e6042c427ff..5cfb7bfa7dda 100644
+--- a/man/man8/ip-route.8.in
++++ b/man/man8/ip-route.8.in
+@@ -243,6 +243,7 @@ throw " | " unreachable " | " prohibit " | " blackhole " | " nat " ]"
+ .B seg6
+ .BR mode " [ "
+ .BR encap " | " encap.red " | " inline " | " l2encap " | " l2encap.red " ] ["
++.BR oam " ] ["
+ .B tunsrc
+ .IR ADDRESS " ]"
+ .B segs
+@@ -909,6 +910,15 @@ applying the reduced segment list. When there is only one segment
+ and the HMAC is not present, the SRH is omitted.
+ .sp
+ 
++.B oam
++- Set the OAM flag in the Segment Routing Header (SRH). With
++.B encap.red
++or
++.BR l2encap.red ,
++the kernel may omit the SRH when there is a single segment and no HMAC.
++In that case the packet carries no OAM flag.
++.sp
++
+ .B tunsrc
+ .I ADDRESS
+ - IPv6 address of the tunnel source (outer header), not used with inline mode.
 
--- 
-2.56.0
+---
+base-commit: 06b62d179bbb5b62cba965dcda48a613dbc59416
+change-id: 20261209-srv6_oam-d50869a9abde
+
+Best regards,
+--  
+Hangbin Liu <liuhangbin@kylinos.cn>
 
