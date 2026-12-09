@@ -1,60 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799012;
-	b=Y7LAEdR5YPN9V75GPUxf0KQ67K9CeWfH5DWxleo8cLchMEpwpoJVso9m0O3L2V1uMehT
-	 +K6cHhVb4R/ZvoIwetPIrOmjWgcj/OurM7wV2Q8uAR0fkobkzA9wmJg0/NGwstyCx3Y+U
-	 kQhIAwSIesroJO1OiXYRpz4y4UFVHctzxoR57KT9wAx2FjSPXu4c1wpS+KXKq0czI/14H
-	 jHm57gU9tz7Jtth6y3SVEqQ888scB068TjeaESBxg9NA/MW982Cg5PUbCoVLzCeqKny26
-	 rip1fM8lnyYiDvuo3zvBF8reyge8TmCL2iK8LBw+6RsSlV/C4zE97fJYkJ31VUtzVYQ==
+	t=1796799104;
+	b=CE5DQQ3VrsbTmxPZ5YMyFI0fbgNCv09Or/5Q0Dm7DavQMJkYSXthFNyB4L4HseiK0YTI
+	 Pl49fryAo60ahBsSBWBN9+ZNgIHwcG9EbeNT+qA4CQqe3U3RdYkH+8EXbXQLA6YOa6k7R
+	 7fJJGqsGThqipT3TGLm/FQvoBBQlcWrgvTvfHEwen4ocyprMYytFjsKMlNstRaBS6fzqd
+	 r/1Ec47J7chii2cDgDEhQ99bh7D6wAr3xtOsTIAkrfXx8o72kcD5bIlBpjP5zwhZ203Vb
+	 JuSd09y2xijjXaDdszQdxsQYxf+FjkHp92RPeyzPZuOqbjVOd4ShxO9MiCBvWVGW/Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799012;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=61gAetUCiDQ9fMb/JBjccEVCmKWl01YJrCyrCQ13lvI=;
-	b=SFvsBf+JHlN0FVWSgOi3lKdsrLS9gfXi87jrWr12Sm6Vm6pIaR+6UQS/yOP3Ua9fgy1s
-	 ZEZ64csIsXrdGIh5nvQdinkxd3kXMKdHxkea8YMjx5lYhiXOVj7sc+HRLLkCZrbIDI6kB
-	 3b5BQNPRTl/y7+f8o/bMSy8NDpxXFYqfQHJfmz+tNYZ5ZsoPxbZ34zMrbPutHtyJTe6kt
-	 DwtgmjoyozhUTyO7/TaICQQKKu+HleFj58qLewFK0cfHORlZA0fh7F63y4H/ZP33zjPtx
-	 tFqMgeIpp+86qhRxFOPN0Bhr6DAWfWOZCkpAsXgHDLEthgD6/HgFlSCnpJy4UreH3aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799104;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GZk0+N73vaE8AHqkItbJczuNa9eHlYwBDL9HLMruTIM=;
+	b=IUmELboCxsMb2T/qyBAIztyQgFZchM1DDLpIGaiqdkMGlwDV3zbNmgp3eN/DLAi0c4RO
+	 NZQGOxxXDuou0/kpCG4zHmJBXSSbsHc6UASg/T487s7k9PRXnimtJRAbtYpftE4JJBtg1
+	 PLFwRdJdIyS+KTnzwqIbfMa/6mf0G4tx00c1n1egoH+8ZyEcVokxlfJIeiUcOvvHaoIkn
+	 gRhDrdUHx9Ho6s8Jb34DFaorCIoTv2q5QbyNUIxTg5akheLfYj6lZsxDu6vcKU4jyqH6Q
+	 VKWkpoOzE+nKlS3K9Xd3xgzQhpeVLU0lPSMgAVH8dNu7o4cxh8CY1b96sJ9Z+ynKl1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmTWQ8GX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glaGuaJx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65DA606A338
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309BA606A336;
+	Wed,  9 Dec 2026 06:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmTWQ8GX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FE531F0092B;
-	Wed,  9 Dec 2026 06:50:12 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glaGuaJx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AF41F0092B;
+	Wed,  9 Dec 2026 06:51:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799012;
-	bh=61gAetUCiDQ9fMb/JBjccEVCmKWl01YJrCyrCQ13lvI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LmTWQ8GXrNbyqY1jt21+gIm27czEUBulFKXxdN1DxleKFmjrGUguSu680WMZZU9Vi
-	 j2P0ElqJGnKFj6pVp9QkbE7r/H1yNF+TtGHP4AUhaEDnzRVz5ciwB4JSwnvN4B0DAs
-	 FDXtkvGcg/PDfISCeN+J08XlrpfZmsrpMp4YKD8f9svZDLsRrDLD32tfCNU5vkWGCF
-	 iwfduVxFpybu7oQ4s8i7XpViBBiDhHwZa8yqZU24WYUKHjAk7AByGzTFyk5zp3Ko/C
-	 6yYu6IObdyGEyxTMNY8FEG3cNpJ3UBEzvt7LiXxsKiX//LIlkLzIQIKuCdi+BFA9kO
-	 EXYpctwsz1RDg==
-Subject: Re: [PATCH net-next v10 13/14] net: ethernet: cortina: Release
- partial RX frames on stop
-From: netdev-bot+sashiko@kernel.org
-To: linusw@kernel.org
-Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
- netdev@vger.kernel.org
-Date: Wed, 09 Dec 2026 06:50:11 +0000
-Message-ID: <179679901165.3148.14652166346356274999@kernel.org>
-In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-13-9edd2057429c@kernel.org>
-References: <20261205-gemini-ethernet-fixes-3-v10-13-9edd2057429c@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796799104;
+	bh=GZk0+N73vaE8AHqkItbJczuNa9eHlYwBDL9HLMruTIM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=glaGuaJxXR+4+CEPmUieGyXrh6PWgNc7thFQDGdptE0Ix0jpUU2kk7tnDxi1LoZYm
+	 i0uFmSNu1qRUHTh8pSSGcVZuC7WY/Mg+jhc987mtf3yTha4oGjbYPP5E1XYXDpMBgl
+	 Cf/iTJjRp1KnGB7mhFxUBnM0LsfDhNS/bJpBZQHJ31yYAhZ+vZreABfJ9KNvCebpEn
+	 pBbkxH6g1YNm4OpXy7QKje/fGXke1j3+RuUr25FUogqFtD3lNZdzYCazk4ZsO7NaYj
+	 tOEIaIQr8HhWVYW3RCpR82bam1inDtC2HxlRrVYWdhCrflikiuZP7Ub1qd2pOyOwGS
+	 4vcYyLvrj3bfA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, Magnus Karlsson
+ <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Andrii
+ Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar
+ Kartikeya Dwivedi <memxor@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, intel-wired-lan@lists.osuosl.org, =?utf-8?Q?Cl?=
+ =?utf-8?Q?=C3=A9ment?=
+ Lecigne <clecigne@google.com>, Michal Swiatkowski
+ <michal.swiatkowski@linux.intel.com>, Sriram Yagnaraman
+ <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>,
+ Michal Kubiak <michal.kubiak@intel.com>
+Subject: Re: [PATCH net v5 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <da1c003e-2db6-40ae-98d3-7524ed48e5a8@nvidia.com>
+References: <20261207103558.3530745-1-bjorn@kernel.org>
+ <20261207103558.3530745-5-bjorn@kernel.org>
+ <c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com>
+ <877bhjx2hx.fsf@all.your.base.are.belong.to.us>
+ <da1c003e-2db6-40ae-98d3-7524ed48e5a8@nvidia.com>
+Date: Wed, 09 Dec 2026 07:51:41 +0100
+Message-ID: <87h5gnx7ya.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,131 +83,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Dragos Tatulea <dtatulea@nvidia.com> writes:
 
-Low priority / nit picks for your consideration:
+> On 08.12.26 15:37, Bj=C3=B6rn T=C3=B6pel wrote:
+>> Dragos Tatulea <dtatulea@nvidia.com> writes:
+>>=20
+>>> On 07.12.26 11:35, Bj=C3=B6rn T=C3=B6pel wrote:
+>>>> diff --git a/include/net/xdp.h b/include/net/xdp.h
+>>>> index 07231adfb5f8..052402766988 100644
+>>>> --- a/include/net/xdp.h
+>>>> +++ b/include/net/xdp.h
+>>>> @@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned =
+char *hard_start,
+>>>>=20=20
+>>>>  /* Reserve memory area at end-of data area.
+>>>>   *
+>>>> - * This macro reserves tailroom in the XDP buffer by limiting the
+>>>> - * XDP/BPF data access to data_hard_end.  Notice same area (and size)
+>>>> - * is used for XDP_PASS, when constructing the SKB via build_skb().
+>>>> + * This reserves tailroom in the XDP buffer by limiting the XDP/BPF d=
+ata
+>>>> + * access to data_hard_end.  Notice same area (and size) is used for
+>>>> + * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
+>>>> + * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve no=
+ne.
+>>>>   */
+>>>> -#define xdp_data_hard_end(xdp)				\
+>>>> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+>>>> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+>>>> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff =
+*xdp)
+>>>> +{
+>>>> +	u32 tailroom =3D SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+>>>> +
+>>>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>>>> +		tailroom =3D 0;
+>>>> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+>>>> +}
+>>>>=20=20
+>>>>  static inline struct skb_shared_info *
+>>>>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>>>>  {
+>>>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>>>> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+>>> Future improvement suggestion for CONFIG_DEBUG_NET: track the xdp_buf
+>>> owner in __xdp_buff_add_frag() and check it here against xdp. To catch
+>>> places that assume that sinfo is not shared. Does it make sense?
+>>=20
+>> It does, and sounds useful -- the pool builds one packet at a time, so a
+>> check like that would catch a user that keeps the shared info of an
+>> older buffer, right? I'll look at it for net-next.
+>>=20
+> Thanks!
+>
+>> [...]
+>>=20
+>>>> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+>>>> index 5ec092f7cb6f..28bdc63551bf 100644
+>>>> --- a/net/xdp/xsk_buff_pool.c
+>>>> +++ b/net/xdp/xsk_buff_pool.c
+>>>> @@ -229,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+>>>>  		segs =3D 1;
+>>>>  	}
+>>>>=20=20
+>>>> -	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
+>>>> -	 * set yet at this point; we are before getting down to driver
+>>>> -	 */
+>>>> -	frame_size =3D __xsk_pool_get_rx_frame_size(pool) -
+>>>> -		     xsk_pool_get_tailroom(mbuf);
+>>>> -	frame_size =3D ALIGN_DOWN(frame_size, 128);
+>>>> +	frame_size =3D xsk_pool_get_rx_frame_size(pool);
+>>>>=20=20
+>>> I like the cleanup. But is this appropriate for a fix?
+>>=20
+>> Hmm! I can respin with only the move of the shared info, and keep the
+>> tailroom of multi-buffer pools and the headroom limit as they are.
+>> Giving the device the whole chunk, and this cleanup, would then go to
+>> net-next once the fix is in.
+>>=20
+>> Would you prefer that, or is it fine as is?
+> I think it is better to keep the fix small.
 
-- [Low] The commit fixes a real defect but carries no Fixes: tag.
+I'll spin a v6!
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the
-  rx_coalesce_timer lifecycle in drivers/net/ethernet/cortina/gemini.c…
+pw-bot: cr
 
---
-
-net: ethernet: cortina: Release partial RX frames on stop
-
-When gmac_stop() runs, this patch frees any partially assembled RX frame
-still held in napi->skb. A later reopen therefore does not get the stale
-skb back from napi_get_frags(). The discarded frame is counted in
-rx_dropped under the RX stats sequence counter, using the irqsave helpers.
-
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index 1089cd0a4b07b..dc6e36ebaddea 100644
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -2269,12 +2269,19 @@ static int gmac_open(struct net_device *netdev)
->  static int gmac_stop(struct net_device *netdev)
->  {
->  	struct gemini_ethernet_port *port = netdev_priv(netdev);
-> +	unsigned long flags;
->  
->  	hrtimer_cancel(&port->rx_coalesce_timer);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Is
-rx_coalesce_timer ordered correctly against the port IRQ here?
-
-gmac_stop() cancels the timer first. The port interrupts are only masked
-later by gmac_enable_irq(netdev, 0), and the handler is only removed by
-free_irq(). In between, a NAPI poll that is completing can re-enable the
-RX IRQ. A latched DEFAULT_Q0_INT_BIT can then run gmac_irq():
-
-drivers/net/ethernet/cortina/gemini.c:gmac_irq() {
-    ...
-		if (!port->rx_coalesce_nsecs) {
-			napi_schedule(&port->napi);
-		} else {
-			ktime_t ktime;
-
-			ktime = ktime_set(0, port->rx_coalesce_nsecs);
-			hrtimer_start(&port->rx_coalesce_timer, ktime,
-				      HRTIMER_MODE_REL);
-		}
-    ...
-}
-
-Can that leave the timer queued after gmac_stop() returns?
-
-On the next open, gmac_open() unmasks the IRQ before it sets up the timer:
-
-drivers/net/ethernet/cortina/gemini.c:gmac_open() {
-    ...
-	gmac_enable_irq(netdev, 1);
-	gmac_enable_tx_rx(netdev);
-	netif_tx_start_all_queues(netdev);
-
-	hrtimer_setup(&port->rx_coalesce_timer, &gmac_coalesce_delay_expired, CLOCK_MONOTONIC,
-		      HRTIMER_MODE_REL);
-    ...
-}
-
-Two cases lead to the same problem. The timer may still be pending from
-the previous session. Or a latched status bit may fire as soon as
-gmac_enable_irq() returns. Either way, __hrtimer_setup() does
-memset(timer, 0, sizeof(struct hrtimer)) on a timer that is still linked
-in the per-CPU timerqueue.
-
-Could that corrupt the hrtimer rbtree, or cause a hard lockup in the
-expiry loop?
-
-On the first open the timer is still zeroed netdev_priv memory. An RX IRQ
-between gmac_enable_tx_rx() and hrtimer_setup() would then call
-hrtimer_start() with timer->base == NULL. Also, if the timer is still
-pending when the netdev is freed, it would fire on freed memory.
-
-This path is only live with a non-zero rx_coalesce_nsecs. The default,
-DEFAULT_RX_COALESCE_NSECS, is 0, so an admin has to run ethtool -C ethX
-rx-usecs N first. gmac_set_coalesce() does not bound the value, so the
-delay can reach about 4.29 seconds.
-
-The ordering dates back to 4d5ae32f5e1e, and hrtimer_setup() came in with
-f12185af60cb4b. It is still the same at the end of this series.
-
-Would it work to call hrtimer_setup() once at probe time? Then gmac_stop()
-could cancel the timer only after the port IRQ is masked or freed.
-
->  	netif_tx_stop_all_queues(netdev);
->  	gmac_disable_tx_rx(netdev);
->  	gmac_stop_dma(port);
->  	napi_disable(&port->napi);
-> +	if (port->rx_skb) {
-> +		napi_free_frags(&port->napi);
-> +		flags = u64_stats_update_begin_irqsave(&port->rx_stats_syncp);
-> +		port->stats.rx_dropped++;
-> +		u64_stats_update_end_irqrestore(&port->rx_stats_syncp, flags);
-> +	}
->  	port->rx_skb = NULL;
-
-[Severity: Low]
-Should this patch carry a Fixes: tag?
-
-The port->rx_skb = NULL line in gmac_stop() came from commit 06937db21ee3
-("net: ethernet: cortina: Make RX SKB per-port"). That commit cleared the
-per-port pointer but left the partial skb in napi->skb. napi_disable()
-does not free napi->skb. After a down/up cycle,
-gmac_skb_if_good_frame()->napi_get_frags() returns the stale skb.
-
-06937db21ee3 itself carries Fixes: 4d5ae32f5e1e and is headed to stable
-trees. Without a matching tag here, backporters may pick up the regression
-without this follow-up. Something like:
-
-Fixes: 06937db21ee3 ("net: ethernet: cortina: Make RX SKB per-port")
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c%40kernel.org
