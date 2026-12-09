@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780396;
-	b=SBXUVVvMK41ju5gB3UDvel+Y3otYtGYfljLYNv+CEw/2fWEVf6PLbP+1ZE60alF2sbU2
-	 yfPYVxRsZKpZ5MLmQ7zBrK1xID30vv/Fl3HHXy9j8U52mO304N61ZTLQK9kB04xxhj9LE
-	 WPKdOauQ2GFRZtOxPRGZA7w5zzObgV7urDQlpdLzkvqEJny6a87jhxrdQfnqo5vuihFoX
-	 n119hCcsHad2PZiQcb1YBGgVWGsPt1NFTUnB/uF3wOzOyzJK0h9RFni/H8kOp/floHBMj
-	 bFOlX9F9JcqJf5L8hWDAxb2RUAxPr3sE3K5xV3xsme3TEFGWyntWSIvyfxQnpKIsmvg==
+	t=1796780391;
+	b=Ep+kXFWkUDv47vaBzV6vQCo5T4g3NKlBejvKJwddA69r/RJ5yttNvVErzBBGX5Y8D9YY
+	 RuXEI5r4SzQ5cewu48+jghUsum5mVknQTS3q5Jo6z7qAUfZzb3wRlIroLEsNjw0aVEVLs
+	 7brY6qjbT/SIMqG3VroS+cf88+baUjIfRoHGZD8xaDrwk2+uy4InS/1/TkznBrf4My13h
+	 kY0fd0QT2eFjrPO7DOYRWybI2eIfeYlOLh+HTC5Q/XA1VdFY4FuBjSNEotvh0vHq/CsTP
+	 pINBSoAHW/xpON/BGUhePM1lpZnWqBFGHu5b4uYtdxFEaiQRRc4DImfHOZqeGzBBXLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780391;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=uYBDyGtuusGmdR6hBquITFmkdBvZK8pUh16djSYk/JQ=;
-	b=uu0ah8H4MsQEY9P2HX6Ku1cDPPsBxMT5LO+pMA1bxddak49e2qPIu5zmr3/hZ36ztu+n
-	 f9ajwM6BFilQ/KJnmPajE6bpamo2zE3LOZH6D9SF7caFShnCFtRJuPtEnHKjJUurIP1l3
-	 xQWg8uO5IUeU3xVN6F5Y49xImjmzpynrziizboHMdqvyNRVIkXsWDonK6krLhn2b5S79k
-	 CDr6JZ/0CuNMlo0cNLM6SUrxxZRVxOs+L9Foq58kbPO9bCFOBiNQ4GouowPiCCj6m5eNJ
-	 17tRuNpkYwJLGyNeD0GMi5HKkYQnZ3XXhSkzhZvDFL3aDnHCCy1Zc+kDshYpwjlpo4Q==
+	bh=qbX4DusT5vhs+u+mbQG2v+OL5Wq3nr79hsWmRNYYdgg=;
+	b=XYt0uqaZmo/kudbs2bdpXmxZSBjpAm4VycKnj2Ag38MQRk5PP/bv1xW7PDY0CEE5yDNC
+	 dL08eZLaUg2Oo5GqHx3InuaN+Ip37oZOMuiXjmxxpyED9OWjCuej9HVxRfhj0oe6SMfCR
+	 j1+g5rZZkR+fsTlrJ95edE7+BNLAFQIXe3PrXnCJOf5Kefj8SSi1RcfW4QKXZRIis9kYg
+	 3OM0IOm8SBdLP+NPOcACpKq/ebL24RB7W3Wtr3E9IM+HJqNX42z+UornZKzlXDzmu+kcT
+	 XqxynuYmm/lCyVMkx6MSSc0o4ykG0KqUc3433cghL6kZXtJa2agIWQd6rFBP979a+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lUcDD/+M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI5lWjqJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A279606A335;
-	Wed,  9 Dec 2026 01:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1D4606A31D;
+	Wed,  9 Dec 2026 01:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUcDD/+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C891F0092B;
-	Wed,  9 Dec 2026 01:39:55 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI5lWjqJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51341F0092B;
+	Wed,  9 Dec 2026 01:39:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796780396;
-	bh=uYBDyGtuusGmdR6hBquITFmkdBvZK8pUh16djSYk/JQ=;
+	s=k20260515; t=1796780391;
+	bh=qbX4DusT5vhs+u+mbQG2v+OL5Wq3nr79hsWmRNYYdgg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lUcDD/+M0VSFAi8UtfMmHoqZjvdWrOMZwMOpD8YZvjB5WcQIOjfzrQXMwODib2XTa
-	 gC/LXCah/6ZV7SItNoLSNDb39tGd+sIbBAXgx2yusO3oRP72o6ylFjctYHupzWpgDM
-	 pTD4pK50gEgGZ6zg34x3bppzLe11Nl48Gip73OGXaA9OvcZI1totlsitbTMoMkC1+G
-	 CjkiNu9fheXJM/24D7rqK2cuaBxK5MgBzIJVVVUjX5CpXWARs1MK2BOX22UJ61sWhs
-	 rYibxc3q5OwaM5ws8JFvDOF3hIQm28FQOlMaHScP5+JUUh9XK7KqQnCW6jiH3qUrfg
-	 Fy/+fLgyDGAzA==
-Subject: Re: [PATCH net-next 5/5] netfilter: ipset: re-add forceadd support
+	b=HI5lWjqJbTOqKTGoyU0ZgmlVVN4jJ9vAEjORkZbwy9aEvmr/fjKj+ZRBKGqXhRScs
+	 2GPgs7SO4JQ2z5GiGwDfjB5voBrnQ4JvNVQ5OZvcafEJqW7Zvi13Ck/otijh86a/52
+	 7+hWX3bni74t/0eROVCrWAPna7nHS6kIiRFoIOTC1lznRFbsvB+Z4cE1Rn1/cVE1FQ
+	 DePQhXvhdxGBADeFTRrNTvisWv+Heee3DuBYurpDr3xlx2u35eL/LWJgje5aHNwPin
+	 5RjLmjwMxSDG4vaeoPHEZJHJ8p8RFOzdNimxFJKrnKnBzwFqh8el1UJOgNPuaInVK9
+	 DIr0GStZmPKAg==
+Subject:
+ Re: [PATCH net-next 1/5] rhashtable: Add rhashtable_flush_and_free helper
 From: netdev-bot+sashiko@kernel.org
 To: pablo@netfilter.org
 Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
  netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Date: Wed, 09 Dec 2026 01:39:55 +0000
-Message-ID: <179678039515.3148.17323713783732588656@kernel.org>
-In-Reply-To: <20261208011540.2179355-6-pablo@netfilter.org>
-References: <20261208011540.2179355-6-pablo@netfilter.org>
+Date: Wed, 09 Dec 2026 01:39:50 +0000
+Message-ID: <179678039027.3148.5048707017753989446@kernel.org>
+In-Reply-To: <20261208011540.2179355-2-pablo@netfilter.org>
+References: <20261208011540.2179355-2-pablo@netfilter.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,157 +75,233 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] For hash:net,iface sets (IP_SET_HASH_WITH_MULTI), forceadd can
-  never evict from the group that the caller already holds locked.
-- [Medium] With FORCEADD, mtype_new_elem() commits an irreversible
-  eviction before running steps that can still fail.
+- [Medium] The kernel-doc for the new exported
+  rhashtable_flush_and_free() (lib/rhashtable.c:1372-1392) says only…
+- [Low] When the body of rhashtable_free_and_destroy() is moved into
+  rhashtable_free(), the patch deletes the comment that explained why…
+- [Low] rhashtable_flush_and_free() affects iterators in ways that depend
+  on timing, are not documented, and do not match the…
+- [Low] The rhashtable_flush_and_free() kernel-doc
+  (lib/rhashtable.c:1380-1381) says 'The detached table is then walked…
 
 --
 
-netfilter: ipset: re-add forceadd support
+rhashtable: Add rhashtable_flush_and_free helper
 
-This patch brings back SET_WITH_FORCEADD eviction for the
-rhashtable-based hash types. It adds mtype_remove_random(), which looks up
-a random key with an always-match compare function and evicts the matching
-element. For IP_SET_HASH_WITH_MULTI types it evicts the first element of
-the matching group instead. mtype_new_elem() calls it when the set is full
-and forceadd is set.
+This patch adds rhashtable_flush_and_free() and rhltable_flush_and_free().
+They swap the bucket table for an empty one and free the elements of the
+old table, and the hash table stays usable afterwards. ht->tbl is briefly
+NULL during the flush, so the rest of rhashtable is updated to handle
+that, and rhashtable_free_and_destroy() now uses disable_work_sync().
 
-> diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-> index f362ccbafd76c..193a5e87989f3 100644
-> --- a/net/netfilter/ipset/ip_set_hash_gen.h
-> +++ b/net/netfilter/ipset/ip_set_hash_gen.h
-
-[ ... ]
-
-> @@ -994,6 +998,93 @@ mtype_rht_size(struct ip_set *set, u32 *elements, size_t *ext_size)
+> diff --git a/lib/rhashtable.c b/lib/rhashtable.c
+> index 500c45cd13048..7b33dd046f677 100644
+> --- a/lib/rhashtable.c
+> +++ b/lib/rhashtable.c
 
 [ ... ]
 
-> +static bool
-> +mtype_remove_random(struct ip_set *set, const void *locked)
-> +{
-> +	u32 k[HKEY_DATALEN / sizeof(u32)];
-> +	struct htype *h = set->data;
+> @@ -1223,45 +1232,12 @@ static void rhashtable_free_one(struct rhashtable *ht, struct rhash_head *obj,
 
 [ ... ]
 
-> +	get_random_bytes(k, sizeof(k));
+> -void rhashtable_free_and_destroy(struct rhashtable *ht,
+> -				 void (*free_fn)(void *ptr, void *arg),
+> -				 void *arg)
+> +static void rhashtable_free(struct rhashtable *ht, struct bucket_table *tbl,
+> +			    void (*free_fn)(void *ptr, void *arg), void *arg)
+>  {
+> -	struct bucket_table *tbl, *next_tbl;
+> +	struct bucket_table *next_tbl;
+>  	unsigned int i;
+>  
+> -	irq_work_sync(&ht->run_irq_work);
+> -	cancel_work_sync(&ht->run_work);
+> -
+> -	/*
+> -	 * Do NOT take ht->mutex here. The rehash worker establishes
+> -	 * ht->mutex -> fs_reclaim via GFP_KERNEL bucket allocation under
+> -	 * the mutex; callers on the reclaim path (e.g. simple_xattr_ht_free()
+> -	 * from evict() under the dcache shrinker for shmem/kernfs/pidfs
+> -	 * inodes) would otherwise close a circular dependency
+> -	 * fs_reclaim -> ht->mutex.
+> -	 */
+
+[Severity: Low]
+This comment explained why rhashtable_free_and_destroy() must not take
+ht->mutex. The rehash worker creates ht->mutex -> fs_reclaim through its
+GFP_KERNEL allocation. Callers such as simple_xattr_ht_free() from evict()
+under the dcache shrinker create fs_reclaim -> ht->mutex.
+
+rhashtable_free_and_destroy() still avoids the mutex, but the reason is
+gone. The commit message does not mention removing it. The new
+rhashtable_flush_and_free() takes ht->mutex, and its kernel-doc says
+nothing about reclaim context.
+
+Was dropping this comment intended? Could it stay in
+rhashtable_free_and_destroy()?
+
+Separately, rhashtable_walk_stop() now checks tbl->dying instead of
+calling rcu_head_after_call_rcu(), so nothing in lib/rhashtable.c uses
+rcu_head_after_call_rcu() any more. Is this call still needed?
+
+lib/rhashtable.c:bucket_table_alloc() {
+    ...
+	rcu_head_init(&tbl->rcu);
+    ...
+}
+
+rcu_head_init() is documented as existing only for
+rcu_head_after_call_rcu().
+
+[ ... ]
+
+> @@ -1362,3 +1368,79 @@ struct rhash_lock_head __rcu **rht_bucket_nested_insert(
+>  
+>  }
+>  EXPORT_SYMBOL_GPL(rht_bucket_nested_insert);
 > +
-> +#ifdef IP_SET_HASH_WITH_MULTI
-> +	{
-> +		static const struct rhashtable_params ip_set_hash_grp_rnd_params = {
-> +			.head_offset	= offsetof(struct mtype_group, node),
-> +			.key_offset	= offsetof(struct mtype_group, key),
-> +			.hashfn		= mtype_rht_hashfn,
-> +			.obj_hashfn	= mtype_group_obj_hashfn,
-> +			.obj_cmpfn	= mtype_remove_cmpfn,
-> +			.key_len	= HKEY_DATALEN,
-> +		};
-> +		struct mtype_group *grp;
-> +		struct mtype_rht_elem *e;
-> +
-> +		grp = rhashtable_lookup(&h->ht, k, ip_set_hash_grp_rnd_params);
-> +		if (!grp || grp == locked)
-> +			return false;
+> +/**
+> + * rhashtable_flush_and_free - detach and discard all current elements
+> + * @ht:		the hash table to flush
+> + * @free_fn:	callback to release resources of an element, may be %NULL
+> + * @arg:	pointer passed to free_fn
+> + *
+> + * Swaps the bucket table backing @ht for a new, empty table.
+> + *
+> + * The detached table is then walked and every element found is
+> + * unlinked, and, if @free_fn is given, handed to it for release.
+
+[Severity: Low]
+Does this match what rhashtable_free() does? The whole bucket walk is
+guarded by free_fn:
+
+lib/rhashtable.c:rhashtable_free() {
+    ...
+restart:
+	if (free_fn) {
+		for (i = 0; i < tbl->size; i++) {
+    ...
+}
+
+With a NULL free_fn, no elements are visited and only the bucket tables
+are freed. Even with a free_fn, elements are never unlinked. Their next
+pointers still point into the old chains. They just can no longer be
+reached from ht.
+
+Also, the rhltable_flush_and_free() kernel-doc in
+include/linux/rhashtable.h looks copied from rhltable_free_and_destroy():
+
+ * @hlt:	the hash list table to destroy
+
+Should this say flush, since the table stays usable afterwards?
+
+> + *
+> + * Unlike rhashtable_destroy(), @ht is left fully initialized and may
+> + * continue to be used for lookups, insertions, and removals.
 
 [Severity: Medium]
-For hash:net,iface sets, can forceadd evict anything when all entries
-share a single net/cidr/physdev key?
+Could this kernel-doc describe what concurrent callers see during the
+flush? Between RCU_INIT_POINTER(ht->tbl, NULL) and
+rcu_assign_pointer(ht->tbl, new_tbl), with a synchronize_rcu() in between:
 
-Groups are keyed on HKEY_DATALEN, which does not include the iface. So a
-set built like this ends up with exactly one group G in h->ht:
+  - Inserts fail with ERR_PTR(-ESTALE). No insert API returned this
+    before. Both __rhashtable_insert_fast() and rhashtable_try_insert()
+    return it:
 
-  ipset create s hash:net,iface maxelem 4 forceadd
-  ipset add s 10.0.0.0/8,eth0
-  ...
-  ipset add s 10.0.0.0/8,eth3
+	void *data = ERR_PTR(-ESTALE);
+	...
+	tbl = rht_dereference_rcu(ht->tbl, ht);
+	if (!tbl)
+		goto out;
 
-The next add of 10.0.0.0/8,eth4 then goes through:
+  - Lookups return NULL.
 
-mtype_add()
-  mtype_group_get_or_create()   <- returns G with G->lock held
-  mtype_new_elem(..., grp)      <- locked == G
-    mtype_remove_random(set, G)
+  - __rhashtable_remove_fast() and rhashtable_replace_fast() return
+    -ENOENT without looking at the old table.
 
-Because obj_cmpfn always matches, rhashtable_lookup() can only return NULL
-or G here. Both cases take the early return above. mtype_new_elem() then
-returns -EMFILE, and every attempt fails with IPSET_ERR_HASH_FULL.
+After new_tbl is published, removing an object that is still in old_tbl
+also returns -ENOENT, because the object is not in new_tbl.
 
-Before the rhashtable conversion, the new element hashed to the same
-occupied bucket, and the forceadd path always evicted:
+In each of these cases the object is still linked in old_tbl. It is later
+passed to free_fn by:
 
-    if (reuse || forceadd) {
-        if (j == -1)
-            j = 0;
-        ...
-        goto copy_data;
-    }
+	rhashtable_free(ht, old_tbl, free_fn, arg);
 
-The same failure happens with a few groups whenever the random draw lands
-on the caller's own group. That is the group the old code evicted from.
+Meanwhile, the rhashtable_remove_fast() kernel-doc still says:
 
-The caller already holds G->lock and has finished walking G->iface_list.
-Could the first element of the locked group be evicted directly here
-instead of returning false? Calling spin_trylock_bh() on the held lock
-would fail, so this case would need its own branch.
+ * Returns zero on success, -ENOENT if the entry could not be found.
 
-The commit message says the add is allowed "just like before the
-rhashtable conversion". For this layout the add used to always succeed and
-now never does.
+None of the insert kernel-docs mention -ESTALE.
+
+Consider a caller that runs rhashtable_remove_fast() and then
+kfree_rcu(obj) regardless of the return value, or one that re-inserts
+the object after -ENOENT. Wouldn't that be a double free or
+use-after-free against free_fn? Likewise, an insert that lands on the old
+table just before the NULL store returns success, and the object is then
+freed by free_fn.
+
+The ipset user in this series frees an object only when remove returns 0.
+After a replace returns -ENOENT it falls back to insert. So it handles
+ownership correctly. However, mtype_add() passes -ESTALE from
+rhashtable_lookup_insert_key() back to ipset callers.
+
+Should the kernel-doc document the transient -ESTALE and -ENOENT results?
+It could also state that free_fn owns any object whose remove fails
+during a flush.
 
 [ ... ]
 
-> @@ -1037,7 +1130,7 @@ mtype_new_elem(struct ip_set *set, struct htype *h, const struct mtype_elem *d,
->  		 * its pretty much pointless, userspace can just retry once
->  		 * gc has fired, resp. decrease the gc interval.
->  		 */
-> -		if (1) {
-> +		if (!SET_WITH_FORCEADD(set) || !mtype_remove_random(set, locked)) {
->  			mtype_warn_full(set, h);
->  			return ERR_PTR(-EMFILE);
->  		}
+> +	/* Detach walkers from the old hash table. */
+> +	tbl = old_tbl;
+> +	spin_lock(&ht->lock);
+> +	do {
+> +		tbl->dying = true;
+> +		list_for_each_entry(walker, &tbl->walkers, list) {
+> +			struct rhashtable_iter *iter = container_of(
+> +				walker, struct rhashtable_iter, walker);
+> +
+> +			walker->tbl = NULL;
+> +			iter->end_of_table = true;
+> +			iter->p = NULL;
+> +		}
 
-[Severity: Medium]
-With forceadd, the eviction is committed here, before the rest of
-mtype_new_elem() and mtype_add() has run. What happens to the evicted
-entry if a later step fails?
+[Severity: Low]
+Is this walker behaviour intended? Depending on timing, a walk that
+overlaps a flush either ends silently or restarts on the new table.
 
-mtype_remove_random() unlinks the random element and passes it to
-kfree_rcu() via ipset_hash_elem_destroy_free(). For multi types it uses
-mtype_group_remove_elem() plus mtype_group_unlock(), which may also free
-the group.
+A walker parked between rhashtable_walk_stop() and the next start is on
+old_tbl->walkers, so this loop sets end_of_table on it. The next
+rhashtable_walk_start_check() then returns 0:
 
-After that, mtype_new_elem() can still fail:
+	if (iter->end_of_table)
+		return 0;
 
-	e = kzalloc(offsetof(struct mtype_rht_elem, elem) + set->dsize,
-		    GFP_ATOMIC);
-	if (!e)
-		return ERR_PTR(-ENOMEM);
+rhashtable_walk_next() then returns NULL. The walk ends and the caller
+gets no signal.
 
-For IP_SET_HASH_WITH_NETS types, mtype_add_cidr() can also return -ENOMEM
-or -EOVERFLOW at this point.
+A walker that is active during the flush is not on the list. Its
+rhashtable_walk_stop() sees tbl->dying and clears walker.tbl. The next
+rhashtable_walk_start_check() reloads ht->tbl and returns -EAGAIN. That
+looks like a resize, and the walk rewinds onto new_tbl.
 
-In the non-multi mtype_add() path, rhashtable_lookup_insert_key() can fail
-afterwards too. One example is -EEXIST when two CPUs add the same new key
-to a full set at the same time: both evict a random element, and only one
-inserts. The error branch only cleans up the new element:
+A walker that enters while ht->tbl is NULL gets end_of_table set in
+rhashtable_walk_enter(). It never sees the new table.
 
-	if (ret) {
-		ip_set_ext_destroy(set, &e->elem);
-		kfree_rcu(e, rcu);
-		/* error: Undo mtype_add_cidr(). */
-		mtype_del_cidr_all(set, h, d);
-	}
+The rhashtable_walk_start_check() kernel-doc ties -EAGAIN only to resize
+events, and the flush kernel-doc says nothing about walkers. The ipset
+user in this series parks walkers across netlink dump callbacks
+(mtype_list()) and gc reschedules (mtype_gc_do()), so both paths look
+reachable.
 
-In each of these cases the set loses an entry and the add still fails.
+Could the walker behaviour be documented, or made consistent?
 
-The old array-based forceadd path overwrote the evicted slot in place via
-goto copy_data, with no allocation after the eviction. An eviction there
-always resulted in a successful add.
+> +
+> +		tbl = rcu_dereference_raw(tbl->future_tbl);
+> +	} while (tbl);
+> +	spin_unlock(&ht->lock);
 
-Could the eviction be moved after the allocation and the cidr accounting,
-or otherwise be done only once the add is known to succeed?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208011540.2179355-2-pablo%40netfilter.org
