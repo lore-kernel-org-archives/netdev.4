@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805641;
-	b=R7RRHd69gdMeniXgs+E0ume9avlL63ljwByJWFqJtM1BCNl4BKKKsKllH03VGoPEEiE4
-	 +iMXAsNh36mLciSmjms86tfBDDqJ070xCWj6YlEb0Lz6HRyXkU1dormGjwt8L+vCVVoWW
-	 Rh/ud0ZtanoHxr2gDv95l3a1f4ktycKMJAfm2VCj9kRbPuYMQWY63Gueq7GG62dDu4NME
-	 Kr9onmHvWy9VJdTn2APj6GTkA84Q4kgIiqLbV8vJbgSQorxqTvdFAKIVodwL23velTtJr
-	 xKUbSFF/+xZ872EFDOPmFvUywm3b0BVpfwAW50pV6WoBak0bYQjcyCnAaqHHY+BoouA==
+	t=1796805644;
+	b=MKBAGO+2QEOnHEay9vF8D+TaaLBvsuYb6TJsvxhlr0s+wVF5Ds19xgWK8mom4wcJ1IGf
+	 mXcKDM2MRno0++uKxRH6BF86Oo/dKJm4nWOwwfxu2UImqlup7CGHLwfFI1X0QogjBUT8j
+	 EzkNuivrbufkcZjvvPZ+rLNsIL2G1WBc0fvYEKMYP0VT6ePNEYjyYW8uPfByJPTD5hwmp
+	 eDGHkRm1Bqo0Jid8qOCTOps9pMzyhxACu+uwYSQorge2NOu9F+hePYetsWShFxK7zg0pb
+	 qnWw2lrQ0UyzWE3sFZhgtxTEqTC7srGwsXE8RcSNYsAEaw+QPLLO8EnzrOFSJBahoqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805644;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=j43L4iMwmPVrZD5FRCcMXr76QGjc5yALbo0mPXnV1do=;
-	b=TwP3kAzcCTb4yGb6KyKVZVvH26nZo5KvZFRIy5x/LHJWM+BOGnbY5uI8DxiSjyjVVqGK
-	 giCDVHiGaEfin973GQyQjedGiWXNoiqiihMy9tRWft2AQqUhCeXfLa0ucjfWy+1lJMoFl
-	 odAW3xPTEXKOQfGjIwyr/zX6Av+FnL+qYDIE1ATlfsLKsoejEazgVBytIsonoPHw3+9Yp
-	 nZgjCeVWE5CHuy3xuCu8JOPRqDlPJIq+DFQLB1iw4LSK4DR9+VPaThPiZrXiSurgOxy+7
-	 plHEINg7P6L1Xq0g6C/jbe7I2szQDrWE1p35oSy5S+2xu0egQArApyWumQfeRZwnfmg==
+	bh=ZmFnHYYQEnI8bQL5BCcQIdsksc6Fi+GZLUOrLQIylfs=;
+	b=1I1TiUS20ub84kRBu5rTPgn1FDxY6wFKX1qu5vHBYgIVkVIoAOqIq6MAOdAVBp+goovL
+	 9iZ/cSAfJdDvdf5NK+1tdOeok4JdT0tMxQESo2oNzHDvly7DKslU/GnFG5CBYYMrTZieA
+	 w4oHRbTo3qRanFJQiV2rV7cnOjdAvnK2GXpJR7JBsB/x9XFXtP9C6eU2Oabg8kZbj3ork
+	 Op0n2vPeQBxu6FctaXDeP4UND50jTPFBlMfJ/RQUopytSMjJa7hBvVTLy5AgGGpkkIPep
+	 MZNYwak/UoWBS7+uoDe+0ybUVhmQ347bAIiLs9h7Tf1umqBxZ8uerPo72sfc+TeLPxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJ0i48Lb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7UA228b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5592E606A692;
-	Wed,  9 Dec 2026 08:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23C0606A32F;
+	Wed,  9 Dec 2026 08:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJ0i48Lb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA371F00A1D;
-	Wed,  9 Dec 2026 08:40:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7UA228b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D6A1F00A15;
+	Wed,  9 Dec 2026 08:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805641;
-	bh=j43L4iMwmPVrZD5FRCcMXr76QGjc5yALbo0mPXnV1do=;
+	s=k20260515; t=1796805643;
+	bh=ZmFnHYYQEnI8bQL5BCcQIdsksc6Fi+GZLUOrLQIylfs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FJ0i48LbDvhvlQQITXhMzBvxxNQ/ls91fep78khuWm67dWfSMQxlVgjG6iNEk8dZI
-	 k4Aav1rKAVk3KH6LIEftPWjQXU65qiB7Ieau23onaDor3yOo1AfUl8s5PvXFBnDII5
-	 B8kLbDetWPuqSa0qaLWBfR9rpKCkCzh5XIUrceO3G8984z/ooYBxOzzsLIIHGDlAYb
-	 Km/Z5xnJ/+CPFm7iNMwStUC8y+CadGgUgWeXJDQspuWSBR9D0HTXlEV4Re4xDL3zlv
-	 8LGVrI9OoXeB5DDa62MGz436bzMxk5/hgDE1lEBi5JzjQwk1fWXm4rz/p9PgCFg3pq
-	 AUOwUCP4bfr3w==
-Subject: Re: [PATCH net-next 6/9] selftests: can: add J1939 wire-format tests
- against CAN_RAW
+	b=A7UA228bMnHUMhTXL3l9vQi2Qas/CzNvCMP4uutOddqN/FgxIVmB8FhCxBuSRn+Bq
+	 OYdIjX/f4NreCIAl7Ltn5PuYKfWfFOZzW2NHyji0KqID5CS7kywOADppNoKsqFgqtf
+	 0LRd5/N1t+JKZO80QCd8TdHiq3UAowK7ERXDC/c5PeN9zEOtVErDe2COdStlGOM1tp
+	 CdN/CdD4TbrWXQaYzJC1POrIVf/ojjg6w+v/hGWnrg7V8eQHZJRVbQlUp4LPpJ3JT4
+	 iQrwLOo3GSEFsWOi/i6FWPFlDrhHdYUMTdF6KE0AG8rKjbMbL+TcX9eIW1mP/FcK7+
+	 oZQJHa/y19fEg==
+Subject: Re: [PATCH net-next 8/9] selftests: can: cover J1939 transport abort
+ and timeout paths
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de,
  linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
-Date: Wed, 09 Dec 2026 08:40:39 +0000
-Message-ID: <179680563990.3144.11280651700110898523@kernel.org>
-In-Reply-To: <20261207190025.3268261-7-mkl@pengutronix.de>
-References: <20261207190025.3268261-7-mkl@pengutronix.de>
+Date: Wed, 09 Dec 2026 08:40:42 +0000
+Message-ID: <179680564245.3144.13123116665815366807@kernel.org>
+In-Reply-To: <20261207190025.3268261-9-mkl@pengutronix.de>
+References: <20261207190025.3268261-9-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,244 +70,223 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] selftests/can: j1939_if_index() returns 0 on error, breaking
-  setup check
+- [Low] With the default relaxed bounds, the new T2/T3 timeout tests
+  (tp_tx_rts_cts_timeout and tp_rx_timeout in…
+- [Low] selftests: can: j1939_if_index() returns 0 instead of -1 on
+  failure
 
 --
 
-> diff --git a/tools/testing/selftests/net/can/test_j1939_wire.c b/tools/testing/selftests/net/can/test_j1939_wire.c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_j1939_wire.c
-> @@ -0,0 +1,202 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+selftests: can: cover J1939 transport abort and timeout paths
+
+This adds TP edge cases to the J1939 multi-frame selftests: a CTS block
+limit below the message packet count, the T3 timeout after RTS, the T2
+timeout after CTS, and an Abort from the peer. The timeout tests check
+the time to the kernel's Connection Abort against relaxed bounds by
+default, or strict bounds when J1939_STRICT_TIMING is set.
+
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-8-2491693ccb8d@pengutronix.de
+
+> diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
+> index 410e602a475c3..ad1085472cbbd 100644
+> --- a/tools/testing/selftests/net/can/test_j1939_multi.c
+> +++ b/tools/testing/selftests/net/can/test_j1939_multi.c
+
+[ ... ]
+
 > +/*
-> + * J1939 wire-format selftests: a J1939 socket against CAN_RAW.
-> + *
-> + * Run by test_j1939_wire.sh, see j1939_tests.h.
+> + * Bounds for the time from before the test opens its socket to the kernel's
+> + * abort.
+> + * The values below are guesses, not spec values.
 > + */
-> +#include <errno.h>
 > +
-> +#include "j1939_tests.h"
-> +
-> +/* arbitrary addresses and PGNs, within the asserts below */
-> +#define SA_LOCAL		0x90	/* the J1939 socket under test */
-> +#define SA_PEER			0x20	/* the CAN_RAW peer */
-> +/* a destination-specific and a broadcast PGN, both with DP set */
-> +#define PGN_PDU1		(J1939_PGN_DP | 0x0ab00)
-> +#define PGN_PDU2		(J1939_PGN_DP | 0x0feee)
-> +static_assert(J1939_IS_PDU1(PGN_PDU1) && !J1939_IS_PDU1(PGN_PDU2),
-> +	      "PGN_PDU1 must be PDU1 and PGN_PDU2 must be PDU2");
-> +static_assert((PGN_PDU1 & J1939_PGN_DP) && (PGN_PDU2 & J1939_PGN_DP),
-> +	      "both PGNs must have the DP bit set");
-> +static_assert((PGN_PDU1 & UINT8_MAX) == 0,
-> +	      "the kernel rejects a PDU1 PGN whose PS byte is not 0");
-> +static_assert(PGN_PDU1 <= J1939_PGN_MAX && PGN_PDU2 <= J1939_PGN_MAX,
-> +	      "PGN_PDU1 and PGN_PDU2 must be valid PGNs");
-> +static_assert((SA_LOCAL != SA_PEER) &&
-> +	      (SA_LOCAL <= J1939_MAX_UNICAST_ADDR) &&
-> +	      (SA_PEER <= J1939_MAX_UNICAST_ADDR),
-> +	      "SA_LOCAL and SA_PEER must be two different unicast addresses");
-> +
-> +#define PRIO			J1939_PRIO_DEFAULT
-> +
-> +FIXTURE(j1939_wire)
-> +{
-> +	int ifindex;
-> +	int j1939;
-> +	int raw;
-> +};
-> +
-> +FIXTURE_SETUP(j1939_wire)
-> +{
-> +	self->j1939 = -1;
-> +	self->raw = -1;
-> +
-> +	J1939_SETUP_IFINDEX(self);
-> +
-> +	J1939_SETUP_RAW(self, J1939_RAW_RCVBUF_DEFAULT);
-> +}
-> +
-> +FIXTURE_TEARDOWN(j1939_wire)
-> +{
-> +	if (self->j1939 >= 0)
-> +		close(self->j1939);
-> +	if (self->raw >= 0)
-> +		close(self->raw);
-> +}
-> +
-> +/*
-> + * Inject one CAN frame from the raw peer and check that the J1939 socket
-> + * receives the same CAN_MAX_DLEN-byte payload, from SA_PEER and with PGN pgn.
-> + * Opens the J1939 RX socket into self->j1939 (the fixture teardown closes it).
-> + * open_flags are the J1939_OPEN_* flags of the socket. pgn is the PGN of the
-> + * injected frame and the one the socket binds to; da is the frame's
-> + * destination.
-> + */
-> +static bool rx_single_frame_ok(FIXTURE_DATA(j1939_wire) *self, int open_flags,
-> +			       pgn_t pgn, uint8_t da,
-> +			       const uint8_t payload[CAN_MAX_DLEN])
-> +{
-> +	struct sockaddr_can src = {};
-> +
-> +	self->j1939 = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_LOCAL,
-> +				       pgn, open_flags);
-> +	if (self->j1939 < 0) {
-> +		fprintf(stderr, "# open failed: %d\n", errno);
-> +		return false;
-> +	}
-> +
-> +	if (!send_raw8_ok(self->raw, PRIO, pgn, da, SA_PEER, payload)) {
-> +		fprintf(stderr, "# raw send failed: %d\n", errno);
-> +		return false;
-> +	}
-> +
-> +	if (!recvfrom_verify_ok(self->j1939, payload, CAN_MAX_DLEN,
-> +				J1939_RECV_TIMEOUT_MS, &src)) {
-> +		fprintf(stderr, "# payload missing or not the one sent\n");
-> +		return false;
-> +	}
-> +
-> +	if (src.can_addr.j1939.addr != SA_PEER ||
-> +	    src.can_addr.j1939.pgn != pgn) {
-> +		fprintf(stderr, "# SA/PGN 0x%02x/0x%05x, want 0x%02x/0x%05x\n",
-> +			src.can_addr.j1939.addr, src.can_addr.j1939.pgn,
-> +			SA_PEER, pgn);
-> +		return false;
-> +	}
-> +	return true;
-> +}
-> +
-> +/*
-> + * Send one CAN_MAX_DLEN-byte payload from the J1939 socket to the raw peer and
-> + * return the CAN frame seen on the wire via *frame, so each caller can assert
-> + * the id fields it cares about. Opens the J1939 TX socket into self->j1939
-> + * (the fixture teardown closes it) and connects it to (da, pgn);
-> + * open_flags are its J1939_OPEN_* flags.
-> + */
-> +static bool tx_to_raw_send_recv_ok(FIXTURE_DATA(j1939_wire) *self,
-> +				   int open_flags, pgn_t pgn, uint8_t da,
-> +				   const uint8_t payload[CAN_MAX_DLEN],
-> +				   struct can_frame *frame)
-> +{
-> +	self->j1939 = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_LOCAL,
-> +				       J1939_NO_PGN, open_flags);
-> +	if (self->j1939 < 0) {
-> +		fprintf(stderr, "# open failed: %d\n", errno);
-> +		return false;
-> +	}
-> +
-> +	if (!j1939_connect_ok(self->j1939, self->ifindex, da, pgn)) {
-> +		fprintf(stderr, "# connect failed: %d\n", errno);
-> +		return false;
-> +	}
-> +
-> +	if (!send_all_ok(self->j1939, payload, CAN_MAX_DLEN)) {
-> +		fprintf(stderr, "# send failed: %d\n", errno);
-> +		return false;
-> +	}
-> +
-> +	if (!recv_frame_ok(self->raw, frame, J1939_RECV_TIMEOUT_MS)) {
-> +		fprintf(stderr, "# no frame on the raw socket\n");
-> +		return false;
-> +	}
-> +	return true;
-> +}
-> +
-> +/* J1939 TX -> CAN_RAW: destination-specific (PDU1) single frame. */
-> +TEST_F(j1939_wire, tx_pdu1_to_raw)
-> +{
-> +	uint8_t payload[CAN_MAX_DLEN];
-> +	struct can_frame frame;
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tx_to_raw_send_recv_ok(self, J1939_OPEN_NONE, PGN_PDU1,
-> +					   SA_PEER, payload, &frame));
-> +	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-> +		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-> +		       frame.can_id);
-> +
-> +	EXPECT_EQ(j1939_id_prio(frame.can_id), PRIO);
-> +	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_LOCAL);
-> +	EXPECT_EQ(j1939_id_ps(frame.can_id), SA_PEER);
-> +	/* PGN, with the PS (the destination) masked off */
-> +	EXPECT_EQ(j1939_id_pgn(frame.can_id) & J1939_PGN_PDU1_MAX, PGN_PDU1);
-> +
-> +	ASSERT_EQ(frame.can_dlc, sizeof(payload));
-> +	EXPECT_EQ(memcmp(frame.data, payload, sizeof(payload)), 0);
-> +}
-> +
-> +/* CAN_RAW -> J1939 RX: destination-specific (PDU1) single frame. */
-> +TEST_F(j1939_wire, rx_pdu1_from_raw)
-> +{
-> +	uint8_t payload[CAN_MAX_DLEN];
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(rx_single_frame_ok(self, J1939_OPEN_NONE, PGN_PDU1,
-> +				       SA_LOCAL, payload));
-> +}
-> +
-> +/* J1939 TX -> CAN_RAW: broadcast (PDU2) single frame. */
-> +TEST_F(j1939_wire, tx_pdu2_to_raw)
-> +{
-> +	uint8_t payload[CAN_MAX_DLEN];
-> +	struct can_frame frame;
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tx_to_raw_send_recv_ok(self, J1939_OPEN_BCAST, PGN_PDU2,
-> +					   J1939_NO_ADDR, payload, &frame));
-> +	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-> +		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-> +		       frame.can_id);
-> +
-> +	EXPECT_EQ(j1939_id_prio(frame.can_id), PRIO);
-> +	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_LOCAL);
-> +	EXPECT_EQ(j1939_id_pgn(frame.can_id), PGN_PDU2);
-> +
-> +	ASSERT_EQ(frame.can_dlc, sizeof(payload));
-> +	EXPECT_EQ(memcmp(frame.data, payload, sizeof(payload)), 0);
-> +}
-> +
-> +/* CAN_RAW -> J1939 RX: broadcast (PDU2) single frame. */
-> +TEST_F(j1939_wire, rx_pdu2_from_raw)
-> +{
-> +	uint8_t payload[CAN_MAX_DLEN];
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(rx_single_frame_ok(self, J1939_OPEN_BCAST, PGN_PDU2,
-> +				       J1939_NO_ADDR, payload));
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
-> +}
+> +/* relaxed (default, for slow VMs): catches a timer that fires early or never */
+> +#define TP_RELAXED_EARLY_MS	450
+> +#define TP_RELAXED_LATE_MS	1250
+> +#define TP_RELAXED_MIN_MS(t)	((t) - TP_RELAXED_EARLY_MS)
 
 [Severity: Low]
-This fixture relies on J1939_SETUP_IFINDEX() to stop early when CANIF
-cannot be resolved, but I don't think the macro can catch that.
+Can the default relaxed bounds tell a 1250 ms T2/T3 apart from the 750 ms
+receive timeouts that net/can/j1939/transport.c arms in other places?
 
-j1939_if_index() in j1939_helpers.c returns if_nametoindex(CANIF)
-unchanged. if_nametoindex() returns 0 on failure and never a negative
-value. J1939_SETUP_IFINDEX() then checks the result with
-ASSERT_GE((self)->ifindex, 0). Since 0 >= 0, a missing, empty or
-misspelled interface name passes the assert, and the TH_LOG diagnostic
+With TP_T2_MS and TP_T3_MS at 1250, TP_RELAXED_MIN_MS() gives a minimum of
+800 ms. j1939_timing_ms() uses that value unless J1939_STRICT_TIMING is
+set.
+
+transport.c uses 750 ms in several places, for example:
+
+net/can/j1939/transport.c:j1939_xtp_rx_dat_one() {
+    ...
+	j1939_tp_set_rxtimeout(session, 750);
+    ...
+}
+
+In tp_tx_rts_cts_timeout() and tp_rx_timeout(), t0 is taken before the
+socket is opened and before the RTS/CTS exchange:
+
+	clock_gettime(CLOCK_MONOTONIC, &t0);
+	ASSERT_TRUE(tp_rx_start_session_ok(...));
+	...
+	ASSERT_GE(elapsed_ms, min_ms)
+
+Suppose j1939_session_tx_rts(), j1939_xtp_rx_rts(), j1939_session_tx_cts()
+or j1939_xtp_rx_cts_one() wrongly armed 750 ms instead of 1250 ms. The
+abort would then arrive at about S + 750 + D ms. S is the setup time up to
+the last timer restart, and D is the time the abort takes to reach the raw
+peer.
+
+ASSERT_GE(elapsed_ms, min_ms) would only fail if S + D stays below 50 ms.
+That margin is easy to exceed on the slow VMs the relaxed mode targets.
+
+Only strict mode, with its 1150 ms minimum, reliably catches that case.
+Should the relaxed comment be narrowed so it does not claim to catch "a
+timer that fires early"? Alternatively, could TP_RELAXED_EARLY_MS be
+lowered, or the early check be measured from the last timer restart
+instead of t0?
+
+> +#define TP_RELAXED_MAX_MS(t)	((t) + TP_RELAXED_LATE_MS)
+> +
+> +/* strict: also catches a doubled timer */
+> +#define TP_STRICT_EARLY_MS	100
+> +#define TP_STRICT_LATE_MS	200
+
+[ ... ]
+
+> @@ -689,6 +863,101 @@ TEST_F(j1939_multi, etp_tx_to_raw)
+>  		TH_LOG("no TX-completion ACK after the EOMA");
+>  }
+>  
+> +/* Send a TP.CM_Abort control frame from the peer to the kernel. */
+> +static bool send_abort_ok(int raw, uint8_t reason)
+> +{
+> +	uint8_t dat[CAN_MAX_DLEN];
+> +
+> +	cm_dat_init(dat, TP_CMD_ABORT);
+> +	dat[TP_ABORT_REASON_OFF] = reason;
+> +	return peer_send_cm_ok(raw, TP_CM, dat);
+> +}
+> +
+> +/*
+> + * Open a TP RX j1939 socket, send an RTS that allows all packets in one CTS
+> + * and check that the first CTS asks for all of them.
+> + */
+> +static bool tp_rx_start_session_ok(int *j1939, int raw, int ifindex,
+> +				   struct can_frame *cts)
+> +{
+> +	unsigned int sent = 0;
+> +
+> +	if (!tp_rx_open_and_send_rts_ok(j1939, raw, ifindex, TP_CTS_ALL))
+> +		return false;
+> +
+> +	if (!recv_kernel_cm_ok(raw, TP_CM, TP_CMD_CTS, cts,
+> +			       J1939_RECV_TIMEOUT_MS))
+> +		return false;
+> +
+> +	return cts_accept_ok(cts->data[TP_CTS_PKTS_OFF],
+> +			     cts->data[TP_CTS_NEXT_OFF], sent,
+> +			     J1939_NUM_PKTS(TP_SIZE), TP_CTS_ALL);
+> +}
+> +
+> +/*
+> + * TP RX timeout: the CAN_RAW peer opens a session with RTS but never sends the
+> + * data; the kernel's T2 timer must abort the session and emit a TP.CM_Abort.
+> + * The kernel starts its receive timer when it gets the RTS
+> + * (j1939_xtp_rx_rts()). It starts it again as T2 when it sends the CTS
+> + * (j1939_session_tx_cts()) and on the CAN echo of that CTS
+> + * (j1939_xtp_rx_cts_one()). The wait is timed from before the socket is
+> + * opened.
+> + */
+> +TEST_F(j1939_multi, tp_rx_timeout)
+> +{
+> +	struct can_frame frame;
+> +	struct timespec t0;
+> +	int min_ms, max_ms;
+> +	long elapsed_ms;
+> +
+> +	tp_abort_window(TP_T2_MS, &min_ms, &max_ms);
+> +
+> +	clock_gettime(CLOCK_MONOTONIC, &t0);
+> +	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
+> +					   self->ifindex, &frame))
+> +		TH_LOG("failed to open and start the TP rx session");
+> +
+> +	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
+> +					&elapsed_ms))
+> +		TH_LOG("kernel did not abort the stalled rx session");
+> +
+> +	/* the T2 timer has to run before the abort */
+> +	ASSERT_GE(elapsed_ms, min_ms)
+> +		TH_LOG("abort after only %ld ms, expected at least %d ms",
+> +		       elapsed_ms, min_ms);
+> +	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
+> +}
+> +
+> +/*
+> + * TP RX abort: the CAN_RAW peer aborts an open session; the kernel must cancel
+> + * it and deliver nothing to the J1939 socket.
+> + */
+> +TEST_F(j1939_multi, tp_rx_abort_from_raw)
+> +{
+> +	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
+> +	uint8_t payload[TP_SIZE];
+> +	struct can_frame frame;
+> +
+> +	fill_pattern(payload, sizeof(payload));
+> +
+> +	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
+> +					   self->ifindex, &frame))
+> +		TH_LOG("failed to open and start the TP rx session");
+> +
+> +	ASSERT_TRUE(send_abort_ok(self->raw, ABORT_REASON_BUSY));
+> +
+> +	/*
+> +	 * Send all DT frames anyway. A kernel that ignored the abort would
+> +	 * deliver the message.
+> +	 */
+> +	ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
+> +					TP_FIRST_PKT, num_pkts, payload,
+> +					sizeof(payload)));
+> +
+> +	EXPECT_TRUE(recv_none_ok(self->j1939))
+> +		TH_LOG("socket delivered data despite the abort");
+> +}
+> +
+>  int main(int argc, char **argv)
+>  {
+>  	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
+
+[Severity: Low]
+This patch does not introduce the problem, but the new
+tp_rx_start_session_ok() passes the fixture's ifindex straight into
+tp_rx_open_and_send_rts_ok(), so I'm raising it here.
+
+Does J1939_SETUP_IFINDEX() ever catch an unresolved CANIF?
+
+j1939_helpers.h says that helpers returning a file descriptor or an
+ifindex return -1 on failure. j1939_if_index() in j1939_helpers.c is
+just:
+
+tools/testing/selftests/net/can/j1939_helpers.c:j1939_if_index() {
+	return if_nametoindex(CANIF);
+}
+
+if_nametoindex() returns 0 on failure, not -1. J1939_SETUP_IFINDEX() in
+j1939_tests.h then checks ASSERT_GE((self)->ifindex, 0). That check is
+always true for 0, so the "failed to resolve ifindex for '%s'" message
 is never printed.
 
-For this test the fixture then opens the CAN_RAW socket in
-J1939_SETUP_RAW() anyway. The failure only shows up later, when the
-J1939 bind() with ifindex 0 fails with ENODEV, and the message is less
-helpful.
+With a missing or misspelled CANIF, FIXTURE_SETUP passes with
+self->ifindex == 0 and every test runs into its body. The failure then
+shows up later as ENODEV from bind(), because j1939_sk_sanity_check()
+rejects can_ifindex == 0. Here that happens in
+tp_rx_open_and_send_rts_ok(). A simple setup mistake then looks like a
+J1939 transport failure.
 
-The other J1939 tests share the same macro, and there it can be worse.
-A test that expects bind() to fail for some other reason, such as
-bind_wrong_family in test_j1939_opts, can pass with no usable interface
-at all.
-
-j1939_helpers.h documents -1 as the failure return for the ifindex
-helpers, and open_raw_rcvbuf() already treats a 0 index as an error.
-Would you rather have j1939_if_index() map 0 to -1, or change the
-macro to ASSERT_GT()? Both come from an earlier patch in this series,
-so the fix probably belongs there rather than here.
+Should j1939_if_index() map a 0 return to -1? open_raw_rcvbuf()
+already does this with its "if (!if_raw) return -1" check.
+Alternatively, J1939_SETUP_IFINDEX() could use ASSERT_GT(..., 0). The
+helper came in with an earlier patch in this series, so the fix
+probably belongs there.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207190025.3268261-1-mkl%40pengutronix.de
