@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837280;
-	b=N2D+WlV5nshBqJxg8oqfMVvLCZqCRvwpcKm3cLWiCRfJu6g3AH+WKaVmoTvJkdpmKRrw
-	 n/HOMqHA4i38R0hjfvaseDjul6CeaS+02sPmQJDOhM1Ger618uR2M4iaIkYn9ifsn69LC
-	 pswPvan/5UU4z6px8UdFiojIZ+NA2+G8R29NnDjg190/ptRob4cT9INh0feDS6Lucqfl8
-	 2Pe6wbIxkdHOXDBYw8MktbjL/49aeV/DEwT+tppk+1MMXkD9NdmRYocb4XapFLYwxrAyV
-	 a2X8YyiVvE3vaukInkRfrBKT01x0lIOiapy9wTTNLD2lPG9ZDB/qgFAvNFQJPgA0lzw==
+	t=1796838261;
+	b=CDyaqpRK/sNG6KfoHrKlnWXDcRRoaAhux4f7QaAPnddOfeFkZ70lnWgtDv2ZxGLGSr8N
+	 wlJGaCzHUtarrzvjrX8RNqdp2oCV7PdWH/n3zqSSBLIcMq1SRYLbEF2jmDvw0ThoWbRSL
+	 DY5CMkGWuc3Bcfio7hiAt6MEtEdCKMb6QdkUD81VskjsuYzeoDYxOTTZdY742pdoyPMA5
+	 8Bz1W5g6BcAhF5t1srJ1YD2k+kA5Q7S24TTabUhuIH1O+red6mdSYRbIP5jJlJKykmnr8
+	 sSvVVj3OjSaSLohXu6XkCGlPsnUcEGAzl5TXz+3DfPJEB/GJHm2EESgXwzHvVApZMbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837280;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Y+joF8+EltBo8LqV84RmRpxT3rBv24m1MCLT+xDvNU4=;
-	b=NNRQu5tGIoRp3INxvx7300INS8RthbLKswuaYW2yrdqPmjugMUAuwQ4Qow5spdduo4xB
-	 zYztmoqxiLCJZK/jI5MkGvpypzRl89F0+UGTBG/L/B8QEGSNWJGCHZuSdEwFfEx6dLZly
-	 IB4jHmjvs9MexTsD8kd/RDgKiG9V+yjRuKpiYlufcc97SyMX7Kwe3oe1+9sa3T9IABCoJ
-	 xcXcy6ZxR076Xjvr4gTfNhI1VOpI1z7QqokcpxEP17ygEKGsn7Yv/I0fQSTWxoa6VC6OQ
-	 dVond6xCUeIm6jq2p76RrgsfZIUPY9e2/1nJc+fU3S1bLktiyhbnOyTJzq8ANVP1e+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838261;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=G4GugiL7OkNkoKPguURBbeoKzwCkj+K6yGqUiNXvUwQ=;
+	b=rvqq5kkyGcDWAVgwEDnHJnXkC22pNMfMATHgHUOMIwrxLR7N/0zSVysY64RbQrfBxDxM
+	 nr9ugenfxFml/ibZGBY1d+qZo7wy/ypRMJXoNk36hJk0WooN3PqXCprCbtUgHL6HBg9bK
+	 rre6UJu8s0Ac2QutViCIuoCOdnlSgqXiymmblOKL4XXsuq6yga0m+TtmGBZw+IBPmVKRW
+	 SqhX+2dPBQRSi0BL0DKP+12cksVcB5w85hhxCCr1i6aiiTwZD+UtUoVEqve80Sn88mRe7
+	 wndYryaaUkWm+41Pa3bSW6zmnEJ+OBMNRL04aOQ31qzfLKiG78Ysy6G3u0k1AsMvWRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=jIl0mC7U;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=b6xvbJLl;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBE1606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 17:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DBE1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1B1C6606A31D;
+	Wed,  9 Dec 2026 17:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1C6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=jIl0mC7U
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xbLS9-0024qc-1u; Wed, 09 Dec 2026 18:27:41 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=Y+joF8+EltBo8LqV84RmRpxT3rBv24m1MCLT+xDvNU4=; b=jIl0mC7UpRPYBTUG74qLWN+vE2
-	1B7+RjUHFwUAveJUyK+8yyPYY99NmO5YFFI0VgVx6j7gs0P30WJt12fe5yPzZ8u3RC+l0ACoTR9FL
-	Z1V6OyGNP78OdfcA5MGK8n3/XFxuLl6DR++NwtBwYaHgDWkwfVTTSN9ChfUM/ciGdkfGMO3KZ5coi
-	cG9ZRuWAbrCZfgmJTP56u0pMKEtfYrfNQtfnS40Ut3AxwegjbB4V25jjydElLx1p0W/DDnJylG8J4
-	gZ0gCK7CrEZYeTC9ZRqwQB2Zq29Jpl7GyI+SaoEToyCyeD5PXQ+wYaTsBTn1SkeS2vV/trymbNQtL
-	g9YnI36Q==;
-Received: from [10.9.9.73] (helo=submission02.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xbLRs-0006Vo-7E; Wed, 09 Dec 2026 18:27:24 +0100
-Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xbLRp-0018UQ-E1;
-	Wed, 09 Dec 2026 18:27:21 +0100
-Message-ID: <d7e3373f-6ac4-4b86-9c7d-c34c75cd1a47@rbox.co>
-Date: Wed, 9 Dec 2026 18:27:20 +0100
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=b6xvbJLl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796838257;
+	bh=G4GugiL7OkNkoKPguURBbeoKzwCkj+K6yGqUiNXvUwQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=b6xvbJLluhi+WRVx3Gs+GYHfgXWhrbQdcrHFYO9u4+NulzbGa7bw3oXqa+yxE/SFU
+	 EIVSjL+3gG5hJ1SIaETdFtiGnpQ+/8/9yObIxORPhxUKDWVkyJIieaChC3yZ+F+gt7
+	 CLtgJi7FLkIYJ7/qS/OHculThWOaJoCD9y+Rv78x+UqRt1wcmfBsCuV7Oi3wWpcHeu
+	 g49yf4Y4pgf9QMBhA4IjemKoJg/2xUZmR784frrxjUTb88akd2kKWEnkNMZhnhfOwE
+	 hFdDGYO4Wb4brnOI4EfSGNFu7p11Nyn3TDrUanOjCmxRqGSJ7Prcd2d9d5QaOh7fSZ
+	 vPgULljaUrvvA==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 6927C6005A;
+	Wed,  9 Dec 2026 18:44:17 +0100 (CET)
+Date: Wed, 9 Dec 2026 18:44:15 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Eli Cohen <elic@nvidia.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Qihang <q.h.hack.winter@gmail.com>, sashiko-bot@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net/sched: cls_api: unwind a failed indirect bind
+Message-ID: <axmTb_-0LB2rWk7M@chamomile>
+References: <CORE-YCVG.v3.r0.20261207115554-1@mojatatu.com>
+ <axlJ8smRlaihn7Wt@chamomile>
+ <CAM0EoMnWynN8pjgOnmOrhJ--D=KepfwcEWT0ct2ZQ=2Tiby-NA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,38 +73,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net 1/2] vsock: clamp SIOCINQ count to INT_MAX
-To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>, sgarzare@redhat.com
-Cc: bobbyeshleman@meta.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
-References: <cover.1796693971.git.ryosuke@ikotaslabs.com>
- <d3c53e7f6bab7d0c42d2874da22d2a9bd1407bbf.1796693971.git.ryosuke@ikotaslabs.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <d3c53e7f6bab7d0c42d2874da22d2a9bd1407bbf.1796693971.git.ryosuke@ikotaslabs.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAM0EoMnWynN8pjgOnmOrhJ--D=KepfwcEWT0ct2ZQ=2Tiby-NA@mail.gmail.com>
 
-On 12/8/26 22:31, Ryosuke Iwahashi wrote:
-> In vsock_do_ioctl(), the SIOCINQ handler stores the s64 result of
-> vsock_stream_has_data() in a local ssize_t and writes it to a userspace
-> int with put_user(). When more than INT_MAX bytes are queued, put_user()
-> narrows and wraps the value. On 32-bit architectures, ssize_t is also
-> narrower than s64.
+Hi Jamal,
+
+On Wed, Dec 09, 2026 at 09:33:45AM -0500, Jamal Hadi Salim wrote:
+> Hi Pablo,
 > 
-> Keep the count in an s64, preserve negative error handling, and clamp
-> non-negative values to INT_MAX before calling put_user().
+> On Wed, Dec 9, 2026 at 7:30 AM Pablo Neira Ayuso <pablo@netfilter.org> wrote:
+> >
+> > Hi Jamal,
+> >
+> > On Wed, Dec 09, 2026 at 02:33:36AM -0500, Jamal Hadi Salim wrote:
+> > > This is a followup of commit 1fac52da5942c ("net: flow_offload:
+> > > consolidate indirect flow_block infrastructure") as reported by Sashiko.
+> > >
+> > > The issue:
+> > > When an indirect bind fails, tcf_block_bind()'s err_unroll frees the
+> > > callbacks that the indirect provider created. flow_indr_block_cb_alloc()
+> > > had linked each callback on flow_block_indr_list, but err_unroll leaves
+> > > that link in place, so the next flow_indr_dev_unregister() walks the list
+> > > and reads freed memory; the cleanup it then runs touches the same freed
+> > > node.
+> >
+> > It looks like a notifier to drivers is missing, so they can clean up
+> > what they have internally allocated and registered on this error path.
+> >
+> > Would it be possible to follow that path instead?
+> >
+> 
+> The driver is already asked to clean up on that path: the failed bind
+> frees each callback, dropping its per-bind state. The only thing left
+> over is the core's own entry on the indirect list i.e following the
+> unbind notifier wouldn't reach those callbacks. On a failed bind they
+> never made it into the block's callback list, so the providers would
+> just report they can't find them, and the unbind would then ask for
+> filters that were never added. That's why I kept the unlink in the
+> core for this fix. I can implement the provider-notified side as a
+> separate net-next cleanup.
 
-Hi, are you sure you're fixing the root cause? This seems related to [1]
-which remains unfixed, as pointed out by Stefano [2].
+Please, let me take a look and see if I can provide anything else,
+give me a few days, otherwise we can proceed with your patch.
 
-[1]
-https://lore.kernel.org/netdev/523A8D3C-F4D9-43DD-A3A6-01C9EC335656@doyensec.com/
-[2] https://lore.kernel.org/netdev/acuKUpZQq6z1DY_n@sgarzare-redhat/
-
-thanks,
-Michal
-
+Thanks jamal
