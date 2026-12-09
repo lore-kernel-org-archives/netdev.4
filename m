@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796911;
-	b=nTtmCHNWhUvj8/L1xuULd4y7zHMIPX3FHQ9HA+fvc0AUjtD8+9uPMnbUHELSwr2TBvzf
-	 ls9mbsMfDvTvu+Mqojy2reCVRQe8wB4KlwyqX8J3dzG18KPKqs98f9PavLI5y5WX6zHtL
-	 dqfdJEssVOeXa+MhfHK341MjMsRNbTEn74OTl0YiWUmXtUMYVo21diWHsLYkeMmRtB+l4
-	 gHW9YEn0WpwvMU86cWAzsgbqybRm1wddVc6OEPYG0/xrIJ2w3GJITXMwYMxbuL6sJ6e7K
-	 MBD0pdQh8BayGZRK4Al3CMy5YDGH9mkZ1T+eb4gdyXDLiEjyRZLvP4oyTz5NZqtfElA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796911;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LmG4zYOz7bLUCMdu8GjMCUsbTTWzMk69neU+hUplFng=;
-	b=qEKfid2KfyifMLns7i5cURfvtzH7zBsUUP0blG1MfBTILFI7L+u6KASSvA0N3rZq5VMo
-	 vap7fvgON4rr7kREdCg5W/23Q4R3lYpwCJSUi2wKseuLYCzbwSmPROryCyKinFSmVXuRn
-	 nMV9xTedA7d/vZB6TV+dxPbp1GIVdSRkwA/Xi5Bh7NqT0KMoXbRVw2TTC41YCDc+zmUoD
-	 EzQWW3TtLsJhTkkKUQISfiqcjkkJ84pFYkIQLRu1PQDkKRbdmvXXx2Y+NU6X3m1SCLbrk
-	 54cCdGeMiPfG4ORJ5wtbEvB3tfoMQdEzdJm5vgwtYjaCWZocKxtsw5OHuJQ5/POVbkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O77JY+1N;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796797463;
+	b=vOHQT8mbtpstFfIljv1uIZbEQPun1rqR9Ir8sMw8oIPtfusWRyFnvKCpgNA3WSXKYsqq
+	 oBcS6TLmo0hH1fULkO9GoDRt0wwVC2FCmFEclHak2C0BATPn/Dfq/qnyxSIsiovs6hLYO
+	 dMq+NPQFvfzPSDbjEjynZ26RH+cyq0Afi71Pk84OxsBi7YWmTXnjYxZSET+2HseeIUg9B
+	 WgBlM8CtLk73kD5wX6IVeUvnWoNr5MozQS2mC67LsSoVnUY+QOt7l9U2toMWZHF2SzN/M
+	 nFvLVkx/27aVN7seJkPcA14dkqwx6bdvPORN/CgnV/i4uvN2FTzNBjfzx5y9Vrhu4Bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797463;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+1Ujt2h3RMZanl/zHtw220XH5CkkRzIEIT8WqIaPVMs=;
+	b=R078aZ4lv6qX0lR0IROMhf6T6cogsb9YeaGLkRc/vz272KZJ83kGzN49g3DpEk+hrYef
+	 cbuQZixj9t6z863yj5RL+tmiA4MFvyhvfOza8SIva7GBQzAvYTWZ4uDfFsSelMdoI4wcC
+	 gG7xSMhN9vNvNQhlP/UyRoBsKiUGgYuqJorKY73TYt+6oUKVQ2yXX6cTywK4gAj8UwGZC
+	 GxG7T0/dsadRcKIi+pvUdkALpauXwCWK2AknWO84C9w8VO9fWS2UTNcSUAx188TPhaNKX
+	 JLgDgDYJhX7mgj/ukxZ9s1pUlRx7b5wBj2IGO26TCTQmVCdhNJb+Cn+9r8+tJvHZwXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9RaS8zN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B27606A320;
-	Wed,  9 Dec 2026 06:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B27606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859EF606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O77JY+1N
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0Ab81906330;
-	Wed, 9 Dec 2026 06:15:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LmG4zY
-	Oz7bLUCMdu8GjMCUsbTTWzMk69neU+hUplFng=; b=O77JY+1NCIYBeIfMjxyDH0
-	OicCa9m2U8RkgRj7voRsvYC2yOlvZBluNMToM6tsIgCYvuOCg45qB9CEc1Vbxfgr
-	RgDeR2b6Sqnp/lggLVDv76Fut65mVoP0WeeLfS4b74airpCSKc8sMib2XiQxmeju
-	bSjPoIRR35jJRTBG2rv+2Q07z137oN1cTeRZ6zbxMTMfznmnp/wTlpyqZXd8cnLj
-	AE/31jDA353KZowiOaOp/4VjpP1Gcv0MoU+vOj+/rXK5Uxf2L0ph7udg+hXd3LXQ
-	atH3nc8eM/TaZKFymbTJYhiAE0OSB9ya7XPZ5yr/BB/gKCiY2tj4y33fYnqRoMlQ
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4262u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:15:03 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92V2tW3568503;
-	Wed, 9 Dec 2026 06:15:02 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84hf6r-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:15:02 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96F0WX62587188
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 06:15:00 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D31B158061;
-	Wed,  9 Dec 2026 06:14:59 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D601C58063;
-	Wed,  9 Dec 2026 06:14:51 +0000 (GMT)
-Received: from [9.39.25.42] (unknown [9.39.25.42])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 06:14:51 +0000 (GMT)
-Message-ID: <6f51c486-e7c3-4d9e-aaa8-ce239ace5df4@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:44:50 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9RaS8zN
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f2049ea7aso44941185a.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 22:24:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796797462; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T57imVe05WRyLBQDXvp+Ho9zFkFCgWFFbddevzcZNtXHOcEHJAw6qsQ1gFeeYPD/LV
+         iA2LTYxc/m/oaFb2BUX29Lr+sUMW6exQcnyVPW/rFVKMkaam5+Pe1xpnUkWVETuDTf0Y
+         /hPQ7kqLotW/ZaNxu63t1KsEqDcNiaOmIWRjwv5xCSBAR19dMu6kHwQ3ZzNyBiZuWWPV
+         4dejOwg2pMWUCew5ZWgogNLozMPseFM45177gabwajxgyNGGla1zmTOUF1DHNDVESJx+
+         vykxVLQhNwhSuaCL+cv5ssvAR1Vpf7B75pqf+jjyPck15xzEAlzVqCeUvkbXzl3qtfR8
+         Knpw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+1Ujt2h3RMZanl/zHtw220XH5CkkRzIEIT8WqIaPVMs=;
+        fh=URimoUNu6W8pcOVSa+0Hhi1LfqltUSPXZpPGEVox/Os=;
+        b=YKMKA6ydrejOM/o2GIOjggDrRrZB7BSwURUKNiAVCFN+N9GGcHqbSmxXYVgjNGPOIV
+         JvCVQKq0wDgSDeV6gMOUUWbx4XeHTkzAivfzWK8j4mdEsug0XIhKv+bovksVfZ455+NQ
+         D9spiBpuOzVt9wjOqBzkUZl62fLmlswiRORgDoGn0uaEvF3C68kpX+qtysplHC7guOxj
+         RJv837CDb02VBgG9ucyMjETzjRMpMbtii+7Hmc3AzJ5mogvKgXYBZ198nqoWayGu01dW
+         j+awbNrZ+DRMDAiwG+CgKivyLrEPDfTG5J76lkqRQb5a9+mlLvN1bNwwYr142+0Z5th5
+         jPzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796797462; x=1797402262; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+1Ujt2h3RMZanl/zHtw220XH5CkkRzIEIT8WqIaPVMs=;
+        b=j9RaS8zNhc3PEqi80Y8WnDVA9Xihb6aXxrtQAs79OfVkHdz2fOHx0XyLfDx6xRenY4
+         FBoryRprs12YmLy0ygY2w8nifBSMEl8hSdMq+Xe3g56fe1HEbwjrGlris3brtGwbEBsZ
+         hngZyqxDVJPbzHT/2JWxnJ49wMvydbB3uoUhcHy0wrPQ0chET6/1XKLMfa6gfySGKUby
+         OPIBOacGePBKFd50f+Pv6QezpAOdy/pUMKQ00PVB/UKc/Ry+MP1toKOvyjk26pFh0Wds
+         Y1pKgPoOT/twz3oc+VoHBttpB3sUGlwqiJx0y5iiFWoLUnINMrR8Mmey5CK0+scnezDI
+         855A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796797462; x=1797402262;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+1Ujt2h3RMZanl/zHtw220XH5CkkRzIEIT8WqIaPVMs=;
+        b=K0KD/3qPBizQ74NytiJK4tJDymun73NZbBWNh2+rhn0FxeVL/OJxUA5pBIRK8M7/gp
+         odLDLohTCqXT86j8pRtVGQbbss97yIDwJAge6205QZyPky5awtEiianAI8wfycmy0Q6E
+         eUVnZO5ebK37eckZYkNUhWttVL9msShNBW9NS3+UjOvQT6m5ahurBznkrBB72IMz/uUD
+         YXDUJ2xKCAxT2dDO1vfmvPtweB95x9v+lenUdgOD2kaRyPdjNZkcvZMpt/FxiX7EwEX0
+         0z5pVmriHaAVY+4P5nXKcTJ3RCnjd0socNB1Rap0PGSJTKOUSDq+5vFgxuxGWTsL2W6i
+         909Q==
+X-Forwarded-Encrypted: i=1; AL+hErGdZ9UXHlmmB+30bW9SJpoLYdPxf8N9C4mh45zYJ97F7wd/jiS/aoMEr31LYToc9wogB/ajwcA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85xVfoE2q/LDLST0Ec52ubQ8Stc0rGU9MaNBJpFrfg1+I71Iin
+	oEGigfuGuZCPOBKITcrvzLD11pkrD/Gx1oTwrMI3RCuEoUdGZ6+QMbbjqfhwe7jxodUTGVcsk/9
+	ZNUAmeQ1sxTRYSOdhQmPiO+V2nD8BO4U=
+X-Gm-Gg: AZFdTZff6in50Lo1uym6qG9juVL7pQGQP7cIkzyDtswoSO4UhIa0FJkHXUwh5i9rsK6
+	DS4kIlfueega8ZolabuVtT9/PZkBd9ezqvpSdnmc3aE8ZOdKgJVBPZqxQllXlzTuVuDUGtpUEKJ
+	Wf3aj4p+rk2DzHU4RTnwmNvl8OgAyR1g6iJEwcBdOMmVBWuC3Z14IgqCdh9hRmNFJHSLxb0pz1s
+	6WDRE5PPvoVM7IxQaEuxhsa2GigqTm++z7ipsCGemtv8h5pM1DdRX+mk6U3rRo+RYNA7Fx6XBJ4
+	NIk0gnzmGezj5tHXqOSFe18Tn/iaGvY27bpwoIkzB0JKu8K3iI+9QAQssO5kSIYj3h4ZdG5w1/b
+	tgkBJAz/bdRvo88YTe7x19PQaodjRhxPcwKqC
+X-Received: by 2002:a05:620a:6c06:b0:93c:6417:f9c8 with SMTP id
+ af79cd13be357-94ac2ea5f08mr316526685a.29.1796797462319; Tue, 08 Dec 2026
+ 22:24:22 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,162 +104,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 4/8] net/smc: fix the failover catch-up across the
- cursor wrap rollover
-To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
-        Willem de Bruijn <willemb@google.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
-        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
-        Wen Gu <guwen@linux.alibaba.com>,
-        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
-        Wenjia Zhang <wenjia@linux.ibm.com>,
-        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
-Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX2FsJBIbMt8dT
- 43Rowc5A3Hh32gE2h0pLVp6QH1LWTNWM2KNu2pZJprWKmmEbvMNykRMbfPWEjlUpWYeAoofdq9M
- xzz1AjSEzcBOQ7WOe38DoWbPRTO0Y2gurS7I+axhO4D9J+LAiq3CWMD6K3ZLmd9JZI7U+1QqLAB
- 0G10bdtUU1ASwxyPXVnkzmjyXzZ4oQCQ2X1d4Hd6ViwkVN+l7KiocCQ4eB9aM07Vfa+HaXv/WF3
- BmQ7x25kqea44dIuO4TQ8xPlmaM1a1IHxAO5chDxwRjrovWZhUuGMEBRTrQeRqjjdp+AS7YjURb
- 1xOGO9ucKOSzXrKYNPsmKmBa6h6rqS4QYm7ZeLXJpMnRr/T/w0kOjbWHteeaAPudOzYjF806SaP
- 6DQ+Los+QpDyt0HCY2KaWNjsPpsZXgiKrMkfuex5+A9NR3Ii05lXD+a8xw7Dt2mPDUMYnyJEloy
- 50KLa3LmZ3dQl/AgJJg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX0XFACXUyLCMS
- lwkk/7vXo4L7ylpoEDmP/NnaUmQFxAjN5qZIUB0suoDj67+yfvX7JbnQPhKMpm0HOFMuf6gZnBE
- DOcbsRdNRNyWTqegQUjRRt41yoeqvGI=
-X-Proofpoint-GUID: mAxZ9p6wfolANwmde9x_zfoOxT1Er2dJ
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b18f1e7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=9R54UkLUAAAA:8
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=0lSy9TE7-mqai0hDyHAA:9 a=QEXdDO2ut3YA:10
- a=YTcpBFlVQWkNscrzJ_Dz:22
-X-Proofpoint-ORIG-GUID: boU38IGUMNo39F0NfySsmkM3IO3vZNAW
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090020
+References: <cover.1796744156.git.jjc@jclark.com>
+In-Reply-To: <cover.1796744156.git.jjc@jclark.com>
+From: zhu xin <zxyan0222@gmail.com>
+Date: Wed, 9 Dec 2026 14:24:09 +0800
+X-Gm-Features: Aa3M54ovKJ322qttvr-tyOH3K5Pu2Y8CjPmf3XXVvyoJ6nAYG6-5-AI-8aq0AbM
+Message-ID: <CAP7veTJURz6S-SeAaQidgeMKg1YjM7Fye5e993LanJXY1W0M3g@mail.gmail.com>
+Subject: Re: [PATCH net-next 0/3] net: stmmac: xgmac: deliver external
+ timestamp events
+To: James Clark <jjc@jclark.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Richard Cochran <richardcochran@gmail.com>, 
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>, 
+	Rohan G Thomas <rohan.g.thomas@altera.com>, netdev@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi James,
+
+Thanks for posting the series.
+
+Tested on a DWXGMAC2 (core 3.10) board: EXTTS, ptp4l transmitting,
+and TSIE arm/disarm hammer (and combinations), no panics, errors,
+time jumps, or event losses.
+
+Tested-by: Zxyan Zhu <zxyan0222@gmail.com>
 
 
-
-On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
-> 
-> smc_switch_cursor() orders the peer's consumer cursor against
-> local_tx_ctrl_fin with smc_curs_comp(), which misorders them across the
-> 65535 -> 0 rollover of the u16 wrap. A consumer cursor that is behind
-> reads as ahead: the catch-up can credit sndbuf_space for bytes never
-> sent and tell the peer they are in its RMB, so the next send() can copy
-> past the end of the send buffer. One that is ahead reads as behind and
-> the catch-up is skipped. With a send buffer larger than the peer's RMB,
-> the catch-up can also be short once the peer is more than one RMB past
-> local_tx_ctrl_fin, and the connection then stalls.
-> 
-> Use the signed cursor distance, advance the RMB cursors across any
-> number of wraps, and bound the catch-up by tx_curs_prep: a conforming
-> peer has read no further, and, unlike tx_curs_sent, no failover
-> rewinds it. A forged consumer cursor is taken off the wire with no
-> check against what was sent; the bound also caps what it can add to
-> sndbuf_space.
-> 
-> Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261029-b4-disp-33001ace-v8-0-f9bb96e17827%40proton.me?part=4
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
-> ---
->  net/smc/smc_cdc.h  | 12 ++++++++++++
->  net/smc/smc_core.c | 16 +++++++++++-----
->  2 files changed, 23 insertions(+), 5 deletions(-)
-> 
-> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-> index 74e675407410..27d24a893e87 100644
-> --- a/net/smc/smc_cdc.h
-> +++ b/net/smc/smc_cdc.h
-> @@ -13,6 +13,7 @@
->  #define SMC_CDC_H
->  
->  #include <linux/kernel.h> /* max_t */
-> +#include <linux/math64.h>
->  #include <linux/atomic.h>
->  #include <linux/in.h>
->  #include <linux/compiler.h>
-> @@ -97,6 +98,17 @@ static inline void smc_curs_add(int size, union smc_host_cursor *curs,
->  	}
->  }
->  
-> +/* smc_curs_add() for a value that may exceed size */
-> +static inline void smc_curs_advance(unsigned int size,
-> +				    union smc_host_cursor *curs, u32 value)
-> +{
-> +	u64 count = (u64)curs->count + value;
-> +	u32 rem;
-> +
-> +	curs->wrap += div_u64_rem(count, size, &rem);
-> +	curs->count = rem;
-> +}
-> +
->  /* Copy cursor src into tgt */
->  static inline void smc_curs_copy(union smc_host_cursor *tgt,
->  				 union smc_host_cursor *src,
-> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index 303c31db3529..a32f676b19f8 100644
-> --- a/net/smc/smc_core.c
-> +++ b/net/smc/smc_core.c
-> @@ -1054,9 +1054,9 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
->  			     struct smc_wr_buf *wr_buf)
->  {
->  	struct smc_connection *conn = &smc->conn;
-> -	union smc_host_cursor cons, prod, sent;
-> +	union smc_host_cursor cons, prep, prod, sent;
->  	int rc = 0;
-> -	int diff = 0;
-> +	s64 diff;
->  
->  	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
->  	/* The cursors of the connection have readers outside send_lock and
-> @@ -1065,14 +1065,20 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
->  	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
->  	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
->  	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
-> +	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
->  
-> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
-> +	/* cons comes off the wire: go no further than tx_curs_prep, which
-> +	 * a conforming peer has not read past and no failover rewinds. That
-> +	 * also keeps diff within one send buffer for smc_curs_add().
-> +	 */
-> +	diff = min(smc_curs_sdiff(conn->peer_rmbe_size, &prod, &cons),
-> +		   smc_curs_sdiff(conn->sndbuf_desc->len, &sent, &prep));
-> +	if (diff > 0) {
->  		/* cons cursor advanced more than fin: the peer has read
->  		 * that far, so resend from there and count it as confirmed.
->  		 */
-> -		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
->  		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
-> -		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
-> +		smc_curs_advance(conn->peer_rmbe_size, &prod, diff);
->  		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
->  		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
->  	}
-> 
-
-Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+On Tue, Dec 8, 2026 at 11:36=E2=80=AFPM James Clark <jjc@jclark.com> wrote:
+>
+> On an XGMAC core, external timestamp events are not delivered after
+> being enabled with the PTP_EXTTS_REQUEST ioctl. There are two causes.
+> The interrupt handler reads the timestamp status register at the GMAC4
+> address, and the timestamp interrupt is never enabled. Patch 1 fixes
+> the first, and patch 3 fixes the second.
+>
+> But a local Sashiko review of the fix for the second revealed a further
+> problem, which was confirmed by testing. With patches 1 and 3 alone,
+> with ptp4l transmitting and an external timestamping channel enabled,
+> the XGMAC timestamp interrupt fired continuously, a CPU stalled for
+> about 20 seconds, and the TX watchdog reset the adapter. This is
+> because a TX timestamp waiting in the MAC holds the interrupt asserted
+> until it is read. So patch 2 makes the interrupt handler collect TX
+> timestamps and hold them for the TX path.
+>
+> This is joint work with Zxyan Zhu. This patch fixes the critical bugs
+> that completely prevent external timestamping from working on XGMAC; it
+> replaces patch 3/3 of his v10 series:
+>
+> https://lore.kernel.org/netdev/20261109134506.2794160-1-zxyan0222@gmail.c=
+om/
+>
+> The other two patches in his v10 series fix other less critical bugs,
+> and these patches will be sent separately. In this series, patch 1 is
+> based on patch 1/2 in his v4 series; patch 2 is new; and patch 3 is
+> similar to part of his v10 3/3.
+>
+> Tested by Zxyan Zhu on a non-Agilex DWXGMAC2 board. Tested by me on a
+> Terasic DE25-Nano; this board needs an FPGA design that connects a
+> header pin to the EMAC's auxiliary snapshot trigger input, and a patch
+> that makes dwmac-socfpga take that input from the FPGA instead of from
+> an HPS pin:
+>
+> https://lore.kernel.org/netdev/cover.1796460469.git.jjc@jclark.com/
+>
+> A suitable FPGA design is at:
+>
+> https://github.com/jclark/de25-nano-debian
+>
+> I used an LLM coding assistant to help prepare these patches.
+>
+> James Clark (2):
+>   net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt
+>     handler
+>   net: stmmac: xgmac: enable the timestamp interrupt for external
+>     timestamps
+>
+> Zxyan Zhu (1):
+>   net: stmmac: xgmac: read the timestamp status register at the XGMAC
+>     address
+>
+>  drivers/net/ethernet/stmicro/stmmac/common.h  |  10 ++
+>  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 111 +++++++++++++++++-
+>  drivers/net/ethernet/stmicro/stmmac/hwif.c    |   6 +-
+>  drivers/net/ethernet/stmicro/stmmac/hwif.h    |   5 +-
+>  .../ethernet/stmicro/stmmac/stmmac_hwtstamp.c |  12 ++
+>  .../net/ethernet/stmicro/stmmac/stmmac_main.c |   4 +-
+>  .../net/ethernet/stmicro/stmmac/stmmac_ptp.c  |  11 +-
+>  .../net/ethernet/stmicro/stmmac/stmmac_ptp.h  |   2 +
+>  8 files changed, 148 insertions(+), 13 deletions(-)
+>
+>
+> base-commit: 05827910a89999b962ed9ac21026b881b3f11c24
+> --
+> 2.56.1
+>
