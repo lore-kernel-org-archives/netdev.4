@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777441;
-	b=DdCTthF/GD1qVABQSsFVQP6VFGjzySWgAF0U3XfWDpzkin1UxM/S8MUUwMqZTiaVW8G5
-	 g4DZMPYXIOCeeDN3lsqaPkn3ub3U9pbojczVaXNkPI3ToKgcDfwJKePLcZo245kp6r7e8
-	 VPzaVfaloeLS9XSmyAAqKhJ2JM++Ncs2FOzpcakAhgCF5Ek5Kj6lBPRW07UfN6pztkw4l
-	 pGjtJdCegJZKDoBWsIamCrPfwI4Fs36nrnFacm3MRr/KF49lPmVgQlVpk5wL4/NX6XaRc
-	 SbKm5/OdjVhzflyOKSjEZAkQck9YgZtOVKZrmiLxc8RBpCemNvW4f2rxD3pI6PGwjsw==
+	t=1796777443;
+	b=KfDBRFnd+MCA50zHIfJMmOmkkeLtcbRmY+OsJPioBtQUF8BBHUXTFT/kHoL5gtCq5NKe
+	 iF/3aFR1ldM8N7oJsYFSsF67OznJlu5WLzZ4kVSlE2Z9aQhTpnsgdgiHJen/rPewSXYQG
+	 Ympli2RvpsdsEsq5oxjgraF9uchFeJB/aBe2wm+MFuVRxGeCypxjb5hHO0WilkFGV47Hx
+	 xatYCIy6bHxwiBVIvW/Yv6ocFyZ+lsvQqYW0aCg2Kjy9iwZ8jgAl/bQM3NMN3CE8nebKi
+	 Auy0nyU2gOEgANwuuIgYIpmpoy+PqjJ8mOe41+TFqSo8yirWVGsL2xdDqSTVeUj0DBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
-	b=GNT7Dbhax2Lc7/VVT0rBMqrEziXXvKVUqpjlb89PHv/QAqpyH6SEG44QaR6eHMRtVLVp
-	 lzEvJ9xWGxVqdB+OS678nEhMYBup7WhKW+0lqgw37X7db1mxG5mOOxYEV7F87imJqJapg
-	 xy1VHdHIM128MySoXboEFQTN8QqL5rxwApRlEIzAQ3MFC+EQfo7ZEhvc42yGdpRK8pjJh
-	 YdT20OexzmLEvbMoWwHySQpSmh5wCyfA+3OKhvyUubzNUrlfaUJ2+EDDQlSuqklZbnPFz
-	 3cbibvkbXzI1HHErBJJ4F536g1tymtSMuwjG/uTEqfWzFLkZd/a4ASd1IY44lpGKI9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777443;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=JnN/Yz7Q91WwwNU3vMJcga3EeC0hEd+aTRvLBnq+lUw=;
+	b=2+CZLnfDMsLiFORjxVZcnhKnP7W0arkPnH1Rj+rn7qhRqN6vNEAN0N9F8oHn5TFM0YCv
+	 +/rvbHfZwhchBxudh//Qvv7BX2kOFqAm2g/cesoIK92CS+Q7AsfneYKMc8JPp6Qr8Xp0r
+	 /sR3SoIRernblanJxfQgDjEAFORbK14kvwVwuNNCq5rcJhuKenDZiiL+z+fvA4JEs7+Wm
+	 oa4mgJag3sbPOFyPQIPP0nGRbOLo6CSmLbHNpbBN16npyyd1lI080WGvuNrESyZrLN2ex
+	 +//YAJhWS6x8sAVqAEd3SGUhyD/e4Vhjz0ArAnVa389nXX+iowtfqjI18MaWni491SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eFR/V0To";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6464D606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6464D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEDD606A68D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f3969a2a7so70380585a.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 16:50:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796777440; x=1797382240; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
-        b=UUiffB2fu99gacbmIfFpi6TLwWVCNu4VFZy49xfGV/MYKSQxUP7M8A6MgQ51E4a+Fc
-         GXdxpbR3eYCU01fpFt0g+EXmq4Q4otIeOvvmOO4Vd0Z331/OvPMxMq+i6FJePS/r4btf
-         VMzQFCok+lzlPXoeUoZjPfpB6/LMcFERnCS71/N6gmIf2qq10K8DdYt0mvgvT2O6U/f2
-         HgVMhrBEzeR/+2JI9G/6z0yfg2qkDQt7pBJbcYDbUaHM3KSRQ7t0DstH00vi1fkgDGZb
-         j0KEjL4ZMWMd4DRIpsR+lkoA+YlpIrEzrhpkIGZJ8YnFav+JcFCRXqgN3iiiigLiunjD
-         +ong==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796777440; x=1797382240;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
-        b=s/vF7IfnfBtB000Rnd+UalinblABfLe8hF+R8q16Edvi4x9B62BxC+IJppyh8vPpZy
-         wn/ffMN9QlBGDqbTa7a2VoZ7tzSCmUMkpUT/ZizicUsqhBd9aW3b1h1hwFr57F9zkm7u
-         NzJquKJ//Xf9ZhMwFLUee6ZHUoxbzwd1ZBwKWZqOnpxEf/yBTNjIZcuREcBlF41/LCdU
-         2kEmpqUPUv4LlELzregRIVT3vxG4AnrGblPMCM2FzWEDFlqb0PLUoKcks+tvBrglp7+1
-         D9Wb1k0Z0EKrDxBXvV6rlY8vKeVoEqPgSh2xWRwLkhlukP19F6FqFEM7cPRH/n57HEPI
-         KFoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOXotUGFtsHD7vR3J4HmV98t2RvgLUn/4L3fyq7W8gtyzjS+vgc3yVQn9saWwsCXyA7jyFYE0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xqvNAicrLOorQ0H9fOZZuMl+DDCNNEG+LXAq8Hwo2LKA8ugx+
-	HgKnEm8scUjXbhLXJwezbYmKzGkZ+H2su8HOVncfk0v0Ll72iaC5YsfB0cQ5owdMexT02gkQUFm
-	taEhQJsVbQg==
-X-Received: from qvpr1.prod.google.com ([2002:ad4:4041:0:b0:920:ffe1:3a6b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:710d:b0:93f:1936:b1fc
- with SMTP id af79cd13be357-94ac2ebf28emr202589685a.78.1796777440075; Tue, 08
- Dec 2026 16:50:40 -0800 (PST)
-Date: Tue, 08 Dec 2026 19:50:39 -0500
-In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFR/V0To
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2558A1F00A10;
+	Wed,  9 Dec 2026 00:50:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796777442;
+	bh=JnN/Yz7Q91WwwNU3vMJcga3EeC0hEd+aTRvLBnq+lUw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=eFR/V0To7DfJtbQhNh4/5ZYtGrVnu4+4Nf1vIUAqNagVgA3B2sl57U/Yh4qO3sgez
+	 ncad3RVgNS+24Qv9TrQoJYHFrUOZAeon5vDUeqGpfpq1YpuixkVNv4Pojm8rCoMwPd
+	 qVy2EqkGBacgu+U57QQsNP2GTdz+50J+xFwP6gfH96gIIBn9SVujqk+Fou3xweq1Ot
+	 kA2fH0ZZGbC1F8ebc62qcWZgjHX0frfj4k5G0Gmu0UqxX6oz3idHHBXtcF7ouP5u5f
+	 kdAU4ESTVY1HIeq5SkJ/ZNso24AyGMU8Fcr40RD1e9+dZf6MF7NwDMt0nHTo/abU4h
+	 7CuU9Rb9ht44A==
+Subject: Re: [PATCH net v2] macvlan: reset conntrack on broadcast delivery
+From: netdev-bot+sashiko@kernel.org
+To: kyuwon.cho@skku.edu
+Cc: kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
+ davem@davemloft.net, andrew+netdev@lunn.ch, pablo@netfilter.org, fw@strlen.de,
+ jiri@resnulli.us, marcelo.leitner@gmail.com, yossiku@mellanox.com,
+ paulb@mellanox.com, juanagusnicco@gmail.com, netdev@vger.kernel.org
+Date: Wed, 09 Dec 2026 00:50:41 +0000
+Message-ID: <179677744165.3148.3575948125870750007@kernel.org>
+In-Reply-To: <179650126445.3819839.1650251654907234826@skku.edu>
+References: <179650126445.3819839.1650251654907234826@skku.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,85 +62,156 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207224731.1740952-1-toddfreed@meta.com>
-Message-ID: <willemb.1e312eb5c5e68@google.com>
-Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
-From: Willem de Bruijn <willemb@google.com>
-To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, 
-	Daniel Zahka <daniel.zahka@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Dragos Tatulea <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
-	"=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?=" <ast@fiberby.net>, Qingfang Deng <qingfang.deng@linux.dev>, 
-	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Hangbin Liu <hangbin.liu@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Alexandre Cassen <acassen@corp.free.fr>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Todd Freed wrote:
-> PSP associations today are bound to a TCP socket when created. Traffic
-> on that socket is encapsulated in transport mode PSP, and encrypted.
-> 
-> This series adds PSP which isn't bound to a socket, which allows PSP
-> encapsulation and encryption to be applied to forwarded traffic. You can
-> use this to transparently apply PSP to flows, with help from userspace
-> to manage the tc rules and orchestrate key exchange.
-> 
-> Socket-less PSP is managed over the PSP netlink family. Tx associations
-> hold the peer's key in the device, and are addressable by ID, for the tc
-> psp encap action. Rx does not have any kernel state.
-> 
-> Since the kernel keeps no Rx state, it doesn't enforce key rotation for
-> socket-less Rx. Userspace must remove the decap rules of an SPI before a
-> second rotation lets the device allocate the same SPI again. The
-> documentation patch describes this, with ways to use tc to keep track of
-> the rules.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-A few high level architecture questions, especially with the follow-up
-series in mind:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-In general, tc offload mirrors a software path so software and hardware
-behave the same way (e.g., for exception packets and netdevsim testing).
-This series adds a fair bit of core stack support to handle egress
-transport mode in software, yet the planned switchdev modes (ingress
-encap and tunnel mode) would be offload-only. Is the sw path here
-expected to be actually exercised, or just for testing / tc rules.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-On ingress encap specifically: in switchdev, a VM's transmit arrives on
-its representor's ingress, so the tx rule is encap on ingress followed
-by mirred egress redirect to the uplink. Patch 6 notes that software
-drops encap on ingress because IP routing would overwrite the dst
-carrying the PSP association, but mirred redirect bypasses IP routing
-(similar to act_tunnel_key set + mirred redirect). Could software allow
-ingress encap for that redirected path, and only drop if a packet
-continues past tc ingress into the local stack, rather than making
-ingress encap offload-only? (which also breaks the sw/hw parity which
-questions the reason for implementing sw egress support).
+- [High] The fix is incomplete.
+- [Medium] macvlan: nf_reset_ct() in macvlan_broadcast_one() breaks
+  br_netfilter
 
-On tunnel mode: skipping a virtual netdev makes sense for transport mode
-only. Once tunnel mode is added, though, there may be outer headers,
-routing and neighbor lookups, fragmentation, and MTU to handle (unless
-always fully end-to-end). Other protocols (like vxlan or geneve) pair a
-tunnel netdev with tc for this rather than doing tunnel encap in an
-offload-only tc action. How do you see tunnel mode fitting into this tc
-action, and would it make sense to work that out before settling on the
-uAPI?
+--
 
+macvlan: reset conntrack on broadcast delivery
 
+This patch adds nf_reset_ct() to the non-local path of
+macvlan_broadcast_one(). Broadcast and multicast skbs delivered to a
+macvlan device then no longer share an unconfirmed tc act_ct conntrack
+entry with other deliveries. The bridge-mode transmit path already scrubs
+the skb through __dev_forward_skb().
 
+> diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+> index 4f8416bb5169b..237744d6bfc2d 100644
+> --- a/drivers/net/macvlan.c
+> +++ b/drivers/net/macvlan.c
+> @@ -237,6 +237,7 @@ static int macvlan_broadcast_one(struct sk_buff *skb,
+>  	if (local)
+>  		return __dev_forward_skb(dev, skb);
+>  
+> +	nf_reset_ct(skb);
+>  	skb->dev = dev;
+>  	if (ether_addr_equal_64bits(eth->h_dest, dev->broadcast))
+>  		skb->pkt_type = PACKET_BROADCAST;
+
+[Severity: Medium]
+Does this break conntrack for macvlan devices stacked on a bridge with
+br_netfilter enabled?
+
+nf_reset_ct() clears skb->_nfct here unconditionally, including for
+entries that are already confirmed, but it leaves the SKB_EXT_BRIDGE_NF
+extension attached. The local path avoids this because
+__dev_forward_skb() goes through skb_scrub_packet(), which also calls
+skb_ext_scrub().
+
+Take a broadcast or multicast IPv4/IPv6 frame arriving on a port of br0.
+br_nf_pre_routing() allocates the nf_bridge_info and runs
+NF_INET_PRE_ROUTING, which attaches a ct. br_nf_pre_routing_finish()
+then clears nf_bridge->in_prerouting. br_nf_local_in() confirms the ct,
+and the skb is handed up to br0, where macvlan_handle_frame() picks it
+up.
+
+Before this patch the macvlan skb kept that confirmed ct. With it, the
+ct is dropped. The skb then reaches ip_rcv() or ipv6_rcv() on the
+macvlan device, and ip_sabotage_in() runs at NF_IP_PRI_FIRST. It sees
+nf_bridge->sabotage_in_done == 0 and in_prerouting == 0, so it sets
+sabotage_in_done, calls state->okfn() directly and returns NF_STOLEN.
+
+nf_conntrack_in() never runs, so the packet reaches NF_INET_LOCAL_IN
+and NF_INET_FORWARD with no ct at all. ct state rules on the macvlan
+device see it as untracked, which silently breaks stateful firewalling
+on macvlan-over-bridge setups.
+
+This looks reachable in a few ways:
+
+- the src vlan branch in macvlan_handle_frame() that calls
+  macvlan_broadcast_one(skb, vlan, eth, 0) and then __netif_rx(skb)
+  returns RX_HANDLER_CONSUMED, so br0 never runs ip_rcv() and the
+  macvlan delivery always sees sabotage_in_done == 0
+- for IPv6 multicast when br0 has disable_ipv6 set, ip6_rcv_core()
+  drops br0's copy before NF_INET_PRE_ROUTING
+- for clones queued by macvlan_broadcast_enqueue(), the nf_bridge_info
+  is shared with br0's skb, so the result depends on whether
+  macvlan_process_broadcast() reaches ip_sabotage_in() before br0 does
+
+The commit message only talks about unconfirmed entries attached by tc
+act_ct. Should the reset be limited to unconfirmed entries? Or should
+the bridge extension be dropped as well, for example with
+skb_ext_del(skb, SKB_EXT_BRIDGE_NF), so the macvlan device runs
+conntrack again the way the __dev_forward_skb() path does?
+
+[Severity: High]
+Does the source-mode delivery path still share the conntrack entry?
+
+macvlan_forward_source_one() in drivers/net/macvlan.c clones the skb and
+queues the clone without resetting conntrack:
+
+drivers/net/macvlan.c:macvlan_forward_source_one() {
+    ...
+	nskb = skb_clone(skb, GFP_ATOMIC);
+	if (!nskb)
+		return;
+    ...
+	ret = __netif_rx(nskb);
+    ...
+}
+
+skb_clone()->__copy_skb_header()->__nf_copy() copies _nfct and takes a
+reference. Each clone therefore holds the same unconfirmed act_ct entry
+as the original.
+
+macvlan_handle_frame() calls macvlan_forward_source() before any of the
+macvlan_broadcast_one() calls. It does this on both the multicast branch
+and the unicast branch:
+
+	if (macvlan_forward_source(skb, port, eth->h_source)) {
+		kfree_skb(skb);
+		return RX_HANDLER_CONSUMED;
+	}
+
+If no NODST vlan matches, the original skb keeps the same ct and goes on
+to one of these:
+
+- back up the lower device via RX_HANDLER_PASS
+- the matched src vlan
+- on the unicast branch, the target macvlan via RX_HANDLER_ANOTHER
+
+If several MACVLAN_MODE_SOURCE vlans match the same h_source, their
+clones also share the ct with each other.
+
+Is the race in the commit message ("Concurrent netfilter processing may
+then reallocate or free conntrack extensions while another skb accesses
+them") still reachable this way? For example, nf_ct_ext_add() could
+reallocate ct->ext while a queued source-mode clone reads it.
+
+The commit message says:
+
+    Reset conntrack state on every non-local broadcast delivery before
+    passing the skb to the macvlan device.
+
+Broadcast and multicast frames delivered to source-mode vlans fit that
+description, but this patch does not cover them.
+
+The companion source-mode fix is referenced only below the --- line, as
+"Juan's source-mode v2". That text is dropped when the patch is applied.
+A stable backport driven by the Fixes: tag could then pick up only this
+half of the fix.
+
+Also, "The source-MAC receive path" in the commit message means the
+macvlan_hash_lookup(port, eth->h_source) branch. Readers can easily
+confuse it with MACVLAN_MODE_SOURCE, which is the path left unfixed.
+
+Should this patch also call nf_reset_ct(nskb) in
+macvlan_forward_source_one() before __netif_rx(), or be merged together
+with the source-mode change?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179650126445.3819839.1650251654907234826%40skku.edu
