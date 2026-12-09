@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818613;
-	b=iY4HgokR/3WhuK22qBn1YzO8I3GEsMSenTvNad+JDb3/5JYB46TUX5EjZGwBkD7ImGyN
-	 hXsBXD2KZR0/Je5U5llD77Z+8lpz2evIk/9rpBu27U0xBGJTyeGgVViiU8XJX8UvvAuQm
-	 Mzh+aaTWBAuNLyUoVZeMYo8Cxm2cqcwVbqajYVKDTli30BgAT6sQtxCYZNL4rzCV6isrH
-	 cmwl5B8y7YziGvHLT7JeNAikA6NY//71RWcl88F8h0wMDHXRC9Nzd0UFdRKbEthMfUDIO
-	 cTLZ2XAOhVP0YaIimXy89lsUmZBAupr1yu306A91hs5sdL7icirxoUl91AWEt9e2E2A==
+	t=1796818615;
+	b=vvWe0D1Hch1u1TWL4+kjOvCcqpNF9g5mwaeDMndSNXAL/CmWHpyUzTWkyi7KQ4PZxHct
+	 wfvNGyf4GoJzmBxoaI6XMdiwDjqy94DdkfuYZAuqX1OO7cHjjEaGFu2Rs/FrXXfhA6/M+
+	 BvH4rVOSxUwqcAW6gM7yVktI926SEwgpJKI7J+waJPerpTMjX4N8acbHZMK8AAo5xDGGx
+	 K+kIQSTvffzh2xvkkE4mIqIj+1PW6GkZusGjyFefo4g9gmMdzg87/jV4L8d2VPbcOsieu
+	 fbTkZUkH70bCmkYgPC0Vzreb/ckTNYiA0HvbBZdvB/zDOEVD74AjTlf3JvTmq3SfuyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818615;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7Gqd82zFPv+z1nj3Pw2FXg1jpK6FoEDlLZDcH2/HaYk=;
-	b=PBfHKpHp/rKIV5A10oG6dSVPy0aRtjLGtTbS7L191uDsF0cVLRZw4dLchP1Mpvu8VTUV
-	 /DqpCyO10LUnry9VR7q/W7C3oKiEW3uHl2ydS1DXai/1USxh9odk/ZAUp9tRL3RW9e2/P
-	 TSstEg7dOua021dN8YWIZfmEW7I8IKwIGu9Y9h4Mt6YkpUot6fgowXuyzU0XntODroXei
-	 e+S5nCGz20IxGWNdfjG/lkU16gf+JxPGT7I32BY1BAWEmHxXzJ+t6kx+JU8UY+eSmueZq
-	 3t2BtPw2uU3OXcYoCXuJY9TLNuwwn1B7Kd/2HkMmpONdvLr7l7W1AXS9T7xCZjPtGMQ==
+	bh=8ARS3sPpGFIFbH8wn7J81oZ/wqCdvFusGpmyhSgPpLc=;
+	b=XU3j0aAd4ebLnIPPdRwqsiNXS+OCrLLJCN8dQPaTnlV4agzMe2lY39B047/KaeyX6Kdf
+	 AB7WBsiZ8NS5q5PMMawCqm/bVpdWD9PiouaXPnkozLK+AO1IYuFrirW7rN3ROsBzDnrVA
+	 H/t8vv4mTYg76AlNfYn6ei7T7hRmMFKGEIVkagvf3LUtA1Owk+S7rK8LjHQ0ZFJusddkr
+	 WsOF5HlavfrCUGIcWmiPzLT1uHQ5LYiZJNKbQ+Xynydi5vD0TpC4CxVylaT1JMzcFbOSe
+	 8z9mmluMRiYrQOpqAbp4pQaaANzdTPeKFgLgSR2Vodl47OEjGm0Eaq0EnnYYXWtZnYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FChvz9st;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJ2Tayqn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D23606A32F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A6C606A336
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:16:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FChvz9st
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844FF1F0092B;
-	Wed,  9 Dec 2026 12:16:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJ2Tayqn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDB51F0092B;
+	Wed,  9 Dec 2026 12:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818613;
-	bh=7Gqd82zFPv+z1nj3Pw2FXg1jpK6FoEDlLZDcH2/HaYk=;
+	s=k20260515; t=1796818614;
+	bh=8ARS3sPpGFIFbH8wn7J81oZ/wqCdvFusGpmyhSgPpLc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FChvz9stGYPp8zC5ylLZYcmUDcVGVMu9//jGtLaZ/zjcsf8M80xZytBJOEkkDzRuW
-	 /fPt2Kn3bcoG3zJPY06wZAoRO3vBKQBiHXVlc6Ez93p4+jDbE67hD7wsSD60sbFkUo
-	 RmQdmTHj7a00JJ0ufxZLj5Ry+Cm7MZC/CjXnijaRfuusff4qNunbVJ3C5k6ntdpoHo
-	 LybJlbiQ4F1h7GYrBi4E6/oCr4Rd89ejYVwjm82Rc5RoMUfdHAG2JUS4fyjY0HxmXG
-	 yKVcu6xWLQusVKTmonBMehZVscq+mA63GUecRBNITLxZcY43YHrivaSJyXYB4SkQp/
-	 I8kzt8oveDi+Q==
-Subject: Re: [PATCH net] net/sched: bound ematch container evaluation
+	b=cJ2Tayqn3CS8yNWJHPwjJq5yU7/9J+ZpMrsz1VoXLMRjn040sqGZr2IsP+bJFV58v
+	 xbivYhAJJ7afAJd3IXfa9iduuopvoDd1OJoiRI8k9tv/fw1iwLo/mi7Rofa2bd+pvI
+	 4Mn15Ee6eddwDbbcd3GpN0GTXCq7SKuoFydLoOWI0XKTIWZ/Qvo+nCgvCcs0mXr7IB
+	 thLopGUHXTSzJTvoEwpNMkSRAhS7mHkJK0HjoALvSI6J7f5SnCru/rk6TGNzL5ie1t
+	 ArHs9zV1YDWHZWBnN96YUsTqbYGCGwYoT7IXxtX5EfXQ3Ti2rWVdNCr6eXnIVNkYgp
+	 OVmdcTJ6dzblg==
+Subject:
+ Re: [PATCH net] net: phy: air_en8811h: keep CKO enabled on first PHY attach
 From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+To: czaja52@gmail.com
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
-Date: Wed, 09 Dec 2026 12:16:52 +0000
-Message-ID: <179681861203.3148.7771572794929424914@kernel.org>
-In-Reply-To: <20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com>
-References: <20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com>
-X-sashiko-severity: Medium
+ netdev@vger.kernel.org, lucienzx159@gmail.com, bjorn@mork.no
+Date: Wed, 09 Dec 2026 12:16:53 +0000
+Message-ID: <179681861373.3148.15367302710617724617@kernel.org>
+In-Reply-To: <20261206-en8811h-cko-v1-1-1b3c7d84c09b@gmail.com>
+References: <20261206-en8811h-cko-v1-1-1b3c7d84c09b@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0 (1)
+Critical: 0 · High: 1 (2) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,132 +75,213 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new per-packet budget in __tcf_em_tree_match()
-  (net/sched/ematch.c:509) is `2 * tree->hdr.nmatches +…
+- [High] The patch leaves the root cause named in its own commit message.
+- [Medium] priv->cko_is_enabled is written in only three places:
+  an8811hb_clk_save_context(), en8811h_clk_save_context(), and the new…
 
 Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but
-  __tcf_em_tree_match() now has two abort paths with opposite meanings…
+- [High] This problem wasn't introduced by this patch, but the patch
+  builds on it.
+- [High] This problem wasn't introduced by this patch, but the patch
+  relies on it.
 
 --
 
-net/sched: bound ematch container evaluation
+net: phy: air_en8811h: keep CKO enabled on first PHY attach
 
-This patch adds a per-packet budget to __tcf_em_tree_match(). The
-budget is 2 * nmatches + CONFIG_NET_EMATCH_STACK visited matches. It
-stops trees where several containers point at the same later sequence
-from causing exponential classification work. When the budget runs out,
-the walker logs a ratelimited warning and returns 0 (no match).
+This patch sets priv->cko_is_enabled from the hardware state in
+an8811hb_clk_provider_setup() and en8811h_clk_provider_setup(), before
+the CKO clock is registered. The aim is that the global
+clk_restore_context() called from en8811h_resume() on the first PHY
+attach no longer gates CKO, since no clk_save_context() has run yet at
+that point.
 
-> diff --git a/net/sched/ematch.c b/net/sched/ematch.c
-> index a8e06cf053c9a..92e568c8e6c26 100644
-> --- a/net/sched/ematch.c
-> +++ b/net/sched/ematch.c
-> @@ -506,9 +506,12 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
->  	int stackp = 0, match_idx = 0, res = 0;
->  	struct tcf_ematch *cur_match;
->  	int stack[CONFIG_NET_EMATCH_STACK];
-> +	unsigned int budget = 2 * tree->hdr.nmatches + CONFIG_NET_EMATCH_STACK;
+> diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
+> index 81aa9df08deec..02578f94d6e08 100644
+> --- a/drivers/net/phy/air_en8811h.c
+> +++ b/drivers/net/phy/air_en8811h.c
+
+[ ... ]
+
+> @@ -1066,6 +1074,12 @@ static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+>  	init.num_parents = 0;
+>  	hw->init = &init;
 >  
->  proceed:
->  	while (match_idx < tree->hdr.nmatches) {
-> +		if (unlikely(!budget--))
-> +			goto match_limit;
->  		cur_match = tcf_em_get_match(tree, match_idx);
->  
->  		if (tcf_em_is_container(cur_match)) {
+> +	/* Start from the hardware state: clk_restore_context() can run
+> +	 * on PHY attach before any clk_save_context(), and must not gate
+> +	 * CKO then.
+> +	 */
+> +	priv->cko_is_enabled = en8811h_clk_is_enabled(hw);
 
-[Severity: Medium]
-Could this budget make trees that are valid, cheap to evaluate and
-working today start to misclassify?
+[Severity: High]
+Does this fix the root cause the commit message describes? The changelog
+says:
 
-The budget grows only with the size of the match array.
-tcf_em_validate() rejects only container refs that are out of range or
-that point backwards:
+  Since the restore walks every registered clock, attaching one PHY gates
+  CKO on all EN8811H and AN8811HB in the system.
 
-net/sched/ematch.c:tcf_em_validate() {
-    ...
-		if (ref >= tree_hdr->nmatches)
-			goto errout;
-    ...
-		if (ref <= idx)
-			goto errout;
-    ...
+However, en8811h_resume() and en8811h_suspend() still call the
+system-wide helpers:
+
+drivers/net/phy/air_en8811h.c:en8811h_resume() {
+	clk_restore_context();
+
+	return genphy_resume(phydev);
 }
 
-That means several containers can share one forward sequence.
-RTM_NEWTFILTER accepts such a tree, and tcf_em_tree_dump() reports it
-back unchanged.
+drivers/net/phy/air_en8811h.c:en8811h_suspend() {
+	clk_save_context();
 
-For example, take 10 AND containers (indices 0..9) that all point at
-one 10-leaf AND/END sequence at index 10. That gives nmatches = 20 and
-a budget of 72. A packet that satisfies every leaf needs at least
-K * (L + 1) = 110 visits. It hits match_limit and gets 0 back.
+	return genphy_suspend(phydev);
+}
 
-Callers read that 0 as no match:
+clk_restore_context() walks clk_root_list and clk_orphan_list and runs
+every provider's .restore_context through clk_core_restore_context().
+So on the first attach:
 
-net/sched/cls_basic.c:basic_classify()
-		if (!tcf_em_tree_match(skb, &f->ematches, NULL))
-			continue;
+phy_attach_direct()
+  phy_resume()
+    en8811h_resume()
+      clk_restore_context()
+        clk_core_restore_context() on every root and orphan clock
 
-cls_cgroup_classify() and flow_classify() do the same, so the filter's
-classid and actions are skipped.
+every other clock provider in the system still gets a restore with no
+earlier save. Other drivers implement .restore_context too. For example,
+clk_divider_restore_context() in drivers/clk/ti/divider.c writes the
+saved value into the hardware divider register:
 
-The while loop breaks on tcf_em_early_end(). Packets that short-circuit
-early still get the right answer, but packets that walk the full path
-are cut off. For an AND-shared tree, those are exactly the packets that
-should match.
+	val |= divider->context << divider->shift;
+	ti_clk_ll_ops->clk_writel(val, &divider->reg);
 
-The only sign of this is a global "tc ematch: match limit exceeded"
-message. It names no filter, block or prio, unlike the reclassify loop
-warning in tcf_classify().
+Without an earlier clk_divider_save_context(), that value was never read
+from hardware.
 
-The commit message says:
+Every later ifdown/ifup of any EN8811H or AN8811HB port also saves and
+replays the whole SoC clock tree, along with every other PHY's CKO
+state.
 
-    A tree without shared or overlapping substructures remains
-    within the budget.
+Would it be better to drop the global clk_save_context() and
+clk_restore_context() calls and save/restore only this instance's
+&priv->hw, together with the initial value set here?
 
-It doesn't mention that shared trees which are accepted today will now
-misclassify silently.
+[Severity: Medium]
+Can this probe-time value go stale before the first restore?
+cko_is_enabled is written only here and in the save_context ops. The
+enable op turns CKO on in hardware without updating it:
 
-Container refs only point forward. Could tcf_em_tree_validate() instead
-compute the worst-case visit count in O(N) and reject trees over a
-limit with -EINVAL? The result would then be deterministic and reported
-at configuration time.
+static int en8811h_clk_enable(struct clk_hw *hw)
+{
+	...
+	return air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
+					   EN8811H_CLK_CGM_CKO,
+					   EN8811H_CLK_CGM_CKO);
+}
 
-> @@ -546,6 +549,10 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
->  
->  	return res;
->  
-> +match_limit:
-> +	net_warn_ratelimited("tc ematch: match limit exceeded\n");
-> +	return 0;
+The restore op gates CKO based only on the cached value and ignores the
+framework's enable_count:
+
+static void en8811h_clk_restore_context(struct clk_hw *hw)
+{
+	...
+	if (!priv->cko_is_enabled)
+		en8811h_clk_disable(hw);
+}
+
+If CKO can be off in hardware at probe time, the value set here is 0. A
+DT consumer of the exported clock could then call clk_prepare_enable()
+before the netdev is opened. The first attach, via
+phy_attach_direct()->phy_resume()->en8811h_resume()->clk_restore_context(),
+would then gate CKO while the clock framework still counts it as
+enabled. That seems to contradict "a restore without a prior save keeps
+CKO as it is".
+
+A similar sequence can happen after a save:
+
+  consumer clk_disable_unprepare()  -> en8811h_clk_disable()
+  any port down -> en8811h_suspend() -> cko_is_enabled = 0
+  consumer clk_prepare_enable()     -> en8811h_clk_enable()
+  any port up   -> en8811h_resume()  -> en8811h_clk_disable()
+
+In both cases the chip fed by CKO loses its reference clock while the
+framework reports the clock as enabled. The same applies to
+an8811hb_clk_enable(), an8811hb_clk_restore_context() and the value set
+in an8811hb_clk_provider_setup().
+
 > +
->  stack_overflow:
->  	net_warn_ratelimited("tc ematch: local stack overflow, increase NET_EMATCH_STACK\n");
->  	return -1;
+>  	ret = devm_clk_hw_register(dev, hw);
+>  	if (ret)
+>  		return ret;
 
-[Severity: Low]
-This is a pre-existing issue, not one introduced by this patch. The new
-match_limit path and the existing stack_overflow path now mean opposite
-things to callers.
+[Severity: High]
+This isn't a bug introduced by this patch, but the clk_ops this change
+builds on do sleeping MDIO accesses. en8811h_clk_enable(),
+en8811h_clk_disable() and en8811h_clk_is_enabled(), and the an8811hb
+versions, go through air_phy_buckpbus_reg_modify() and
+air_phy_buckpbus_reg_read(). Those call phy_select_page(), which takes
+the MDIO bus mutex.
 
-stack_overflow returns -1. The documented return values of
-tcf_em_tree_match() in include/net/pkt_cls.h are only 1 and 0. All
-callers test !tcf_em_tree_match(), so -1 is treated as a match:
+include/linux/clk-provider.h documents .enable and .disable as "Called
+with enable_lock held. This function must not sleep.", and says
+.is_enabled must not sleep. The framework calls them under enable_lock,
+a spinlock taken with IRQs disabled:
 
-net/sched/cls_cgroup.c:cls_cgroup_classify()
-	if (!tcf_em_tree_match(skb, &head->ematches, NULL))
-		return -1;
+clk_prepare_enable()
+  clk_enable()
+    clk_core_enable_lock()
+      clk_enable_lock()            <- spin_lock_irqsave
+        clk_core_enable()
+          en8811h_clk_enable()
+            air_phy_buckpbus_reg_modify()
+              phy_select_page()    <- takes the MDIO bus mutex
 
-	res->classid = classid;
+clk_disable_unused_subtree() also calls .is_enabled and .disable under
+enable_lock at late_initcall_sync, if the PHY has probed by then.
 
-tcf_em_tree_validate() doesn't check nesting depth. A tree nested
-deeper than CONFIG_NET_EMATCH_STACK can be installed, and packets that
-reach that depth are reported as matching.
+A DT consumer using CKO to clock another chip is exactly the board
+setup this patch targets. Can that consumer's clk_prepare_enable() end
+up sleeping in atomic context here?
 
-The new match_limit path returns 0 in the same kind of situation.
-Should the two abort paths return the same result?
+Also, en8811h_clk_provider_setup() registers the clock with:
+
+	init.flags = 0;
+
+Without CLK_IGNORE_UNUSED, clk_disable_unused() can gate a CKO that no
+consumer has claimed, while the cko_is_enabled value set at probe stays
+1. Does that work against the goal of keeping CKO as the firmware left
+it?
+
+[Severity: High]
+This is a pre-existing issue, but en8811h_suspend() and en8811h_resume()
+call clk_save_context() and clk_restore_context() from ordinary process
+context. Those functions walk clk_root_list, clk_orphan_list and each
+core->children list with plain hlist_for_each_entry(), and take neither
+prepare_lock nor enable_lock:
+
+drivers/clk/clk.c:clk_core_restore_context() {
+	if (core->ops && core->ops->restore_context)
+		core->ops->restore_context(core->hw);
+
+	hlist_for_each_entry(child, &core->children, child_node)
+		clk_core_restore_context(child);
+}
+
+Their documentation says they run "deep within the suspend code". Here
+they run on every PHY suspend/resume (ifdown/ifup and
+phy_attach_direct()), while other parts of the clock framework change
+the lists under their own locks.
+
+For example, clk_reparent(), reached from clk_set_parent() or from
+orphan adoption when a new provider registers, does
+hlist_del(&core->child_node). That poisons ->next, and the unlocked
+walker can follow it. clk_unregister() of another provider frees
+clk_core objects the walker may be using.
+
+Suppose another EN8811H or AN8811HB is unbound while this PHY's resume
+is inside that PHY's restore_context, which sleeps on MDIO I/O. Could
+the walker then use the freed devm priv and clk_core?
+
+Two PHYs suspending and resuming at the same time would also read and
+write every instance's cko_is_enabled with no common lock.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-sched-ematch-v1-1-24c0efb35d6d%40certik.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-en8811h-cko-v1-1-1b3c7d84c09b%40gmail.com
