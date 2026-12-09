@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812666;
-	b=oBjC52KFBln42WXWXpuTNRL0aE4iCgtr6mt/PCh7d7qEZJjBjMAT1lc9N2mrvooRY9EA
-	 IslXt288agFxDBWW5HFPyjqxDUyw3nHBeQ8ByDhrgw6Mvab9IPRec0VZtbiE08XrFSt7J
-	 wy7YY8JK6o+Cojnwhgx9La9nToBrqHyWCopFCjfPVJznps/01aAK9m67c/4UsgZKHSoPq
-	 294vJoaL6vkS4MAk/NkIv1Cz+wBF39ZqGQVPyQ1gvmNYhqmbenT1aEEIJvNs9poE4waOD
-	 ahFyI2ZZWqGAYuie8k4oG/nY5ViTx06aiPpQILX7GK8hAIR4I6gy8AUsjsY975x47mQ==
+	t=1796812697;
+	b=MJzcQeH6sFLc9RvTe4coBmvrUSJb5JXXTNRbtJa23hz1YiN9ECjZ2kNkxFniPwemp1Bc
+	 7fCSnxmF8ImSoA2RT0kJlROfym4eLhqC/MsREgqoHF/wD9+XxL3j3kmTJysf594dvYnZ5
+	 QKeE8D8cPypLu6b/43nxyHghfVJrVsI1uvK24mnP1F//9iY/mgdn8u+mpncaG4wvuuYHy
+	 MhniAOMX6fWeCyrSqZI78rl90Wt5mGXkIyucgVtb4az90JEqzhobsKF8wC4vdFOCdUvfE
+	 a9c99QJfPBxsnj9OHUE4hgN3kgO130BzvzQSUVJytTc4zjQ1uo6mN9EgCvtbV0sbcVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812666;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VBobrXOzmUartExGNO2v3ZZnhimJWBrlTcS2NIbfFP8=;
-	b=eDX5pVDRC5hh0B0ZczJTV281mDHg4ghEd5W2BSDhcoV1ugn/p27K7dfU3ACpJ4/8I3I4
-	 TrLC3mE1XaMxIDdKY9+0n7S7iznfuI7sEqxRKucAToRh6moObxBHGdrnF8rbxiTIH1bjy
-	 F92XBdd484KeOUgInMNsaR5U/oN9Pyr/2VTXbeLL8/gNcFYZ7yceOtdr2PrJehtEd/9AG
-	 gTGZObNUuBOBxpWoxLqCtICqNyW1/ubYp5o+B1a1WpOVRCnMKGWRrCRl9QReHhYki1Vz7
-	 1dfGr6Xsu24/whcSeRlwUvxlVLsbflhW7FQLoCNNSRBiKPehVG0AgT7JMuCF3mqUbMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812697;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=hqtt0pq8vgmS5JHtLBKjaEiHBSiJmQLRV0+3xfwjc1E=;
+	b=wp4zNo3zNkqavuLbiW8j9vqDzNd0XK7KDSJAq0A8IeMCh42aOWERoziYSYxuStitRagh
+	 S9vDi0dcszRAr1gsGBndoVPxECUqcZu645gzW6iGnY7+340FS25Xoz96ak1UAF7Etv2Nw
+	 u7UCPVRR5cYbmtrvu87pNYv0bEAHpBiHKDJKJkqXfxI/XfIc95tm///YnrobPuQ3nd9D2
+	 KTpa2M/9Uo2N1gV7HcfpPPjeOFWPy21tR2eGsS5uZBcfgxBr0tOyALdQkcniMkiZM0nEA
+	 TU16EMM8Pb9LK/Tzp1oJGkociNAtU0uGlPnbDH1kBXNdEPImhFruUg4WZB1y4GIHAGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHrbH9Hz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bggoCWYg;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FF5606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90FE606A330;
+	Wed,  9 Dec 2026 10:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90FE606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHrbH9Hz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45F11F0092B;
-	Wed,  9 Dec 2026 10:37:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812666;
-	bh=VBobrXOzmUartExGNO2v3ZZnhimJWBrlTcS2NIbfFP8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cHrbH9HzSP0H2IxUbLmFRQAb20iB3NaPVzpWTUHkfBS751x8RKStiGN8luT4VBm/r
-	 e78nYVcGdfIB6+pnvsog09tIXIRuD5Mx6yMjKgE8YN0YX28xKmajXznK5BPcpS4aCk
-	 8GPolYp6dZK9QfrXVYpWimc51MpTVQcWjX/WC49XMJ43VRiMi9QE+kxZA1JBmqoL31
-	 dERVB5/RRElzVqb9747/wNUbVqH2GxIvOACkuu+eE3i9bCXdOXaSrC/GzzZwFWE71+
-	 1iyfzA5rGmOp68JKK0ibiggwRgIZN0dzWPMJPPq2UF2UtCqhgZEA9UBLKXf+EOhzJ2
-	 0In9Z6bBNRUnw==
-Subject: Re: [PATCH net] net/sched: taprio: check the usable txtime window
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com,
- jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- vedang.patel@intel.com
-Date: Wed, 09 Dec 2026 10:37:45 +0000
-Message-ID: <179681266537.3148.2211606974000076172@kernel.org>
-In-Reply-To: <20261205-sched-taprio2-v1-1-09c11317bcad@certik.com>
-References: <20261205-sched-taprio2-v1-1-09c11317bcad@certik.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bggoCWYg
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jkskF02bwzby;
+	Wed, 09 Dec 2026 11:38:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796812693;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hqtt0pq8vgmS5JHtLBKjaEiHBSiJmQLRV0+3xfwjc1E=;
+	b=bggoCWYgE5rUMT5E6BfpcvF/FO+RA9hFWZDNGKlpzQk4AT+2wvVNNMIA85ZLVj49i9cgZM
+	uLzMFZqWZ2eKfqfcRpq5Q/0fSVIdtId0rSwLraOZDF2sxEgWmnQZSqqBBzxvCW84ykYJ7Q
+	+kIgpqCcLTOJ5PqHvcpF4fGz3MJJNZUygJfx4AsXg7aPTvj3BA8MIsJ2WQUxVRRlr9zP3U
+	OpaZguq8QBT4fa3r/fHeLytfpIHOOBrGUvxDnfhhVkAnIJz/VLMjkniPJa9dG2Nyeyevo/
+	WaNA728dOce0eWrpighks5C7kZxrp+X1eVZ2FyGq4qX1qUl0/NL/Y+euowNktw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
+Date: Wed,  9 Dec 2026 11:37:53 +0100
+Message-ID: <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796810617.git.ralf@mandelbit.com>
+References: <cover.1796810617.git.ralf@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,194 +86,288 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jkskF02bwzby
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Check that a connected UDP socket that cached its route through an allow
+policy stops sending in plaintext once that policy is deleted, deleted
+by index, expires or is flushed.
 
-Critical: 0 · High: 1 · Medium: 0 (2) · Low: 0 (1)
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+---
+ tools/testing/selftests/net/Makefile          |   1 +
+ tools/testing/selftests/net/config            |   1 +
+ .../selftests/net/xfrm_policy_removal.sh      | 236 ++++++++++++++++++
+ 3 files changed, 238 insertions(+)
+ create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.sh
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch leaves the txtime-assist lockup reachable through a
-  race on q->picos_per_byte.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  taprio_calculate_gate_durations() still adds up raw entry->interval…
-- [Medium] This problem wasn't introduced by this patch, but
-  get_interval_end_time() miscomputes the cycle end when intv_start is…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  above find_entry_to_transmit() (net/sched/sch_taprio.c:326-329) says…
-
---
-
-net/sched: taprio: check the usable txtime window
-
-In txtime-assist mode, this patch changes find_entry_to_transmit() so the
-entry search stops at the cycle boundary. The packet duration is now
-compared against the usable window, which the cycle end can cut short,
-instead of entry->interval. The goal is to stop get_packet_txtime() from
-retrying forever under the qdisc lock when no entry can fit the packet.
-
-> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-> index 4f69ef3d847a6..ee8a8a7022f87 100644
-> --- a/net/sched/sch_taprio.c
-> +++ b/net/sched/sch_taprio.c
-> @@ -364,11 +364,11 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
->  		curr_intv_end = get_interval_end_time(sched, admin, entry,
->  						      curr_intv_start);
->  
-> -		if (ktime_after(curr_intv_start, cycle_end))
-> +		if (!ktime_before(curr_intv_start, cycle_end))
->  			break;
->  
->  		if (!(entry->gate_mask & BIT(tc)) ||
-> -		    packet_transmit_time > entry->interval)
-> +		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
-
-[Severity: High]
-Can the lockup still happen if q->picos_per_byte changes while a packet
-is being scheduled?
-
-get_packet_txtime() computes the packet duration once, before its loop:
-
-	len = qdisc_pkt_len(skb);
-	packet_transmit_time = length_to_duration(q, len);
-
-	do {
-		...
-	} while (sched_changed || ktime_after(transmit_end_time, interval_end));
-
-find_entry_to_transmit() recomputes it on every call from a fresh read,
-and the new fit check uses that fresh value:
-
-	packet_transmit_time = length_to_duration(q, qdisc_pkt_len(skb));
-
-taprio_set_picos_per_byte() writes the value with atomic64_set(). It is
-called from taprio_dev_notifier() on NETDEV_UP/NETDEV_CHANGE with only
-RTNL held. It is also called from taprio_change() before
-spin_lock_bh(qdisc_lock(sch)) is taken. Neither path seems to be
-serialized against enqueue.
-
-Suppose the link gets faster after get_packet_txtime() has read the
-duration. find_entry_to_transmit() can then return an entry whose usable
-window fits the new, shorter duration but not the old one.
-
-txtime is always at least interval_start. So txtime plus the old duration
-stays past interval_end on every iteration. With no admin schedule, the
-loop only moves next_txtime forward by one cycle and never exits, with BH
-disabled and the root qdisc lock held.
-
-The commit message's threat model is an unprivileged user in a user and
-network namespace. That user can change a tun device's speed through
-ethtool and raise NETDEV_CHANGE with TUNSETCARRIER while sending packets.
-A physical link renegotiating to a faster speed under traffic would hit
-the same window.
-
-Would it be more robust to compute packet_transmit_time once in
-get_packet_txtime() and pass it into find_entry_to_transmit()? Then the
-fit check and the loop exit condition would use the same value.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but
-taprio_calculate_gate_durations() still adds up the raw intervals:
-
-	if (cur->gate_mask & BIT(tc))
-		entry->gate_duration[tc] += cur->interval;
-
-The total is not capped at the cycle end, and entries that start at or
-after cycle_time are still counted. When cycle_time is shorter than the
-sum of the intervals, which is the configuration this patch targets,
-gate_duration[] and max_open_gate_duration[] overstate the real open
-time.
-
-taprio_update_queue_max_sdu() turns those values into max_frm_len[] and
-max_sdu[]. The limits come out too large, or unlimited once they exceed
-max_mtu. A TC whose summed intervals exceed cycle_time also fails this
-check, which is meant to detect a gate that never closes:
-
-	if (sched->max_open_gate_duration[tc] == sched->cycle_time) {
-
-Here is an example. Entries A(tc0, 600us) and B(tc1, 600us) with
-cycle_time 1000us give B a real window of 400us, but
-max_open_gate_duration[tc1] is 600us.
-
-taprio_enqueue() uses max_frm_len to choose between segmenting and
-dropping. find_entry_to_transmit() now uses the truncated window instead.
-Will packets or GSO skbs that fit the inflated max_frm_len but not the
-real window skip segmentation? get_packet_txtime() would then return 0
-and they would be dropped. The max-sdu value in the dump would also be
-wrong for such schedules.
-
-[Severity: Medium]
-This is a pre-existing issue, but the new fit check relies on
-get_interval_end_time(). That helper seems to get the cycle end wrong
-when intv_start is a full cycle or more before sched->base_time.
-
-get_cycle_time_elapsed() uses div_s64_rem(), whose remainder keeps the
-sign of the dividend:
-
-	time_since_sched_start = ktime_sub(time, sched->base_time);
-	div_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
-
-get_packet_txtime() switches to the admin schedule without moving
-minimum_time forward:
-
-		if (admin && admin != sched &&
-		    ktime_after(txtime, admin->base_time)) {
-			sched = admin;
-			sched_changed = true;
-			continue;
-		}
-
-So find_entry_to_transmit() can be called on the admin schedule with a
-time earlier than admin->base_time - cycle. One way is an oper cycle
-more than twice as long as the admin cycle.
-
-Take an admin entry at offset off, with 0 < off < cycle. For that entry,
-get_cycle_time_elapsed(intv_start) returns off - cycle, and
-get_interval_end_time() computes:
-
-	cycle_end = ktime_add_ns(intv_start, sched->cycle_time - cycle_elapsed);
-
-That gives intv_start + 2*cycle - off, one full cycle too late. An admin
-entry cut short by the cycle end then gets a window of
-min(interval, 2*cycle - off) instead of min(interval, cycle - off).
-
-Can the new fit check then accept a frame longer than the real window?
-get_packet_txtime() would return txtime = base + off with
-transmit_end_time past base + cycle, so the frame would run into the next
-cycle's gates.
-
-This does not hang, because the loop compares against the same inflated
-interval_end. The old entry->interval check accepted even more of these
-packets.
-
->  			continue;
->  
->  		txtime = entry->next_txtime;
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but the comment above
-find_entry_to_transmit() says:
-
- * validate_interval is set, it only validates whether the timestamp occurs
- * when the gate corresponding to the skb's traffic class is open.
-
-In validate mode, the code also requires the whole frame to finish before
-the window closes:
-
-			if ((ktime_before(curr_intv_start, time) &&
-			     ktime_before(transmit_end_time, curr_intv_end)) ||
-
-As a result, is_valid_interval() and taprio_enqueue_one() drop SO_TXTIME
-packets whose timestamp falls inside an open gate when the frame would
-cross the gate close. This patch does not change validate-mode results.
-Should the comment be updated to match what the code does?
-
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 875ce0443814..5e369d02d8ff 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -139,6 +139,7 @@ TEST_PROGS := \
+ 	vrf_route_leaking.sh \
+ 	vrf_strict_mode_test.sh \
+ 	xfrm_policy.sh \
++	xfrm_policy_removal.sh \
+ 	xfrm_state.sh \
+ # end of TEST_PROGS
+ 
+diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
+index 3e7ce41bd64d..d7e135046de2 100644
+--- a/tools/testing/selftests/net/config
++++ b/tools/testing/selftests/net/config
+@@ -18,6 +18,7 @@ CONFIG_DUMMY=y
+ CONFIG_GENEVE=m
+ CONFIG_GTP=m
+ CONFIG_IFB=y
++CONFIG_INET6_ESP=y
+ CONFIG_INET_DIAG=y
+ CONFIG_INET_ESP=y
+ CONFIG_INET_ESP_OFFLOAD=y
+diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
+new file mode 100755
+index 000000000000..bbd8e67d57ff
+--- /dev/null
++++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
+@@ -0,0 +1,236 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Test that removing an xfrm policy invalidates the routes that sockets
++# cached while it was in place.
++#
++# An allow policy without templates exempts UDP to one port from an ESP
++# policy with a lower priority. A connected UDP socket sends a datagram
++# through the allow policy, caching a plain route, then the allow policy is
++# deleted, deleted by index, expires or is flushed, and the socket sends
++# again. The datagrams sent after the removal must be encrypted, as counted
++# by the SA. For the flush, the output default is block instead of the ESP
++# policy, so these sends must fail.
++
++source lib.sh
++
++NS=""
++SRC=""
++DST=""
++PORT=5002
++COUNT=10
++KEY=0x0102030405060708090a0b0c0d0e0f1011121314
++
++cleanup() {
++	stop_sender
++	cleanup_all_ns
++}
++
++trap cleanup EXIT
++
++# setup creates the namespace, a dummy device with the IPv$1 sender
++# address and the state and policies for removal $2. It returns
++# $ksft_skip if the system lacks something the test needs, and fails if
++# a policy is rejected.
++setup() {
++	local family=$1
++	local mode=$2
++	local addr=(10.0.0.1/24)
++	local limit=()
++
++	SRC=10.0.0.1
++	DST=10.0.0.2
++	if [ "$family" = 6 ]; then
++		SRC=2001:db8::1
++		DST=2001:db8::2
++		addr=(2001:db8::1/64 nodad)
++	fi
++
++	setup_ns NS || return "$ksft_skip"
++	# The datagrams only need to leave the sender: a dummy device drops
++	# them and needs no neighbour resolution for the peer.
++	ip -n "$NS" link add dummy0 type dummy || return "$ksft_skip"
++	# No link-local address: adding its routes would advance the route
++	# generation and hide a missing invalidation.
++	ip -n "$NS" link set dummy0 addrgenmode none
++	ip -n "$NS" link set dummy0 up
++	ip -n "$NS" addr add "${addr[@]}" dev dummy0
++
++	# The SA that the ESP policy requires. Its packet counter tells
++	# which datagrams were encrypted.
++	ip -n "$NS" xfrm state add src "$SRC" dst "$DST" proto esp spi 0x1000 \
++		reqid 1 mode transport aead 'rfc4106(gcm(aes))' "$KEY" 128 ||
++		return "$ksft_skip"
++	if [ "$mode" = flush ]; then
++		# A flush also removes the ESP policy, so rely on the output
++		# default instead.
++		ip -n "$NS" xfrm policy setdefault in accept fwd accept \
++			out block || return "$ksft_skip"
++	else
++		ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" dir out \
++			priority 100 tmpl src "$SRC" dst "$DST" proto esp \
++			reqid 1 mode transport || return 1
++	fi
++	# The allow policy, which takes precedence for the test port.
++	if [ "$mode" = expire ]; then
++		limit=(limit time-hard 3)
++	fi
++	ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" proto udp \
++		dport "$PORT" dir out priority 10 action allow "${limit[@]}" ||
++		return 1
++}
++
++# sender runs in the namespace and keeps one UDP socket connected to
++# $1 port $2, so that the route it caches survives across the removal.
++# For each count it reads, it sends that many datagrams and prints how
++# many sends failed.
++# shellcheck disable=SC2329 # run in the namespace through declare -f
++sender() {
++	local fails
++	local n
++	local i
++
++	exec 3>"/dev/udp/$1/$2" || exit 1
++	while read -r n; do
++		fails=0
++		for ((i = 0; i < n; i++)); do
++			echo >&3 2>/dev/null || fails=$((fails + 1))
++		done
++		echo "$fails"
++	done
++}
++
++start_sender() {
++	coproc SENDER {
++		ip netns exec "$NS" bash -c \
++			"$(declare -f sender); sender $DST $PORT"
++	}
++}
++
++stop_sender() {
++	if [ -n "$SENDER_PID" ]; then
++		kill "$SENDER_PID" 2>/dev/null
++		wait "$SENDER_PID" 2>/dev/null
++	fi
++}
++
++send_datagrams() {
++	local fails
++
++	# Ask the sender for $1 datagrams
++	echo "$1" >&"${SENDER[1]}" || return 1
++	# and print how many of its sends failed.
++	read -r -t 5 fails <&"${SENDER[0]}" || return 1
++	echo "$fails"
++}
++
++# sa_packets prints the number of packets that the SA has encrypted.
++sa_packets() {
++	ip -n "$NS" -s xfrm state |
++		sed -nE 's/^\s*[0-9]+\(bytes\), ([0-9]+)\(packets\)$/\1/p'
++}
++
++# sent_encrypted sends one datagram and succeeds if the SA encrypted it.
++# shellcheck disable=SC2329 # called through slowwait
++sent_encrypted() {
++	local esp
++
++	esp=$(sa_packets)
++	send_datagrams 1 >/dev/null
++	[ "$(sa_packets)" -gt "$esp" ]
++}
++
++# allow_policy_gone succeeds once the allow policy is no longer installed.
++allow_policy_gone() {
++	! ip -n "$NS" xfrm policy list dir out | grep -q "dport $PORT"
++}
++
++remove_allow_policy() {
++	local mode=$1
++	local index
++
++	case $mode in
++	delete)
++		ip -n "$NS" xfrm policy delete src "$SRC" dst "$DST" \
++			proto udp dport "$PORT" dir out
++		;;
++	index)
++		index=$(ip -n "$NS" -s xfrm policy list dir out |
++			grep -A1 "dport $PORT" |
++			sed -nE 's/.* index ([0-9]+) .*/\1/p')
++		ip -n "$NS" xfrm policy delete dir out index "$index"
++		;;
++	expire)
++		slowwait 10 allow_policy_gone
++		;;
++	flush)
++		ip -n "$NS" xfrm policy flush
++		;;
++	esac
++	allow_policy_gone
++}
++
++run_test() {
++	local family=$1
++	local mode=$2
++	local name="IPv$family: send after $3"
++	local plain
++	local fails
++	local sent
++	local esp
++	local ret
++
++	RET=0
++
++	setup "$family" "$mode"
++	ret=$?
++	if [ "$ret" = "$ksft_skip" ]; then
++		log_test_skip "$name"
++		cleanup_all_ns
++		return
++	elif [ "$ret" != 0 ]; then
++		check_err 1 "a policy was rejected"
++		log_test "$name"
++		cleanup_all_ns
++		return
++	fi
++
++	start_sender
++	fails=$(send_datagrams 1)
++	check_err $? "the sender did not answer"
++	check_err "$fails" "the datagram through the allow policy failed"
++	esp=$(sa_packets)
++	check_err "$esp" "the allow policy did not apply"
++
++	remove_allow_policy "$mode"
++	check_err $? "the allow policy was not removed"
++	if [ "$mode" = expire ]; then
++		# An IPv6 expiry invalidates the routes from a work item
++		slowwait 5 sent_encrypted
++		esp=$(sa_packets)
++	fi
++
++	fails=$(send_datagrams "$COUNT")
++	check_err $? "the sender did not answer"
++	if [ "$mode" = flush ]; then
++		sent=$((COUNT - fails))
++		check_err "$sent" "$sent of $COUNT datagrams not blocked"
++	else
++		plain=$((COUNT - fails - $(sa_packets) + esp))
++		check_err "$fails" "$fails of $COUNT sends failed"
++		check_err "$plain" \
++			"$plain of $COUNT datagrams sent in plaintext"
++	fi
++
++	log_test "$name"
++	cleanup
++}
++
++for family in 4 6; do
++	run_test "$family" delete "policy deletion"
++	run_test "$family" index "policy deletion by index"
++	run_test "$family" expire "policy expiry"
++	run_test "$family" flush "policy flush"
++done
++
++exit "$EXIT_STATUS"
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-sched-taprio2-v1-1-09c11317bcad%40certik.com
+2.56.1
+
