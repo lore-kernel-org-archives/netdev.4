@@ -1,49 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827209;
-	b=gjnvkgOu6rEvVtopUpcu/DR8Wy+3Ci++4wYx8VfJRUqEU69S8rMHj7to7QsfCru+ajv8
-	 npqGDiHRyYKMwZH4IGjt4fDVToJdZ/Pi3OxfVr8OgcsL9ELm1Nx/DvJc9A5evbCuhx4NS
-	 DUq94RJ7TvF9JSx1yXTJEQmhz8/TKW2HdRHQE9VEVkCY0IGY13Ny2HFZCQ/EAvV5u3b0x
-	 rzcVZRfR7C/xGg19whPeV41L/oEmlDpuIKSxt8GICXlMAr3kmOFSxoivMC5TEoWknUy8z
-	 6G3muBQn4pBn7UwvaRblDh2B7r/ivj7/Z0yiNaeslSUSAkFsxPbA5t5tusm5M2cc8DQ==
+	t=1796827404;
+	b=h2LhPc0XiIuKNRyA/jBWy9diXDwac6aDL6Y9bVoUEIifK/5+KtX2qVgNiuRwzv9MCitY
+	 lhArqPDk6G1XggBSwM79XHZPx46pLu/1xA23IcdKBaHAIJhZGenTAA9Gxk3F+/JuoNkal
+	 X4F6pXhcz5oiAf3GQEM2oA2N3PVfTtsL6FsXvwgP0cIvVEhqYurmFvh52IclyCG6cm8VW
+	 XenE64aWIrQHWAuOn3ZvdU67UKkg1vxGGw8pj1zANyUOojJDIU27hP1adRm32O625q+ST
+	 fnwgTDN4e5Hf5Maj0m1Tq7iwvbLL/MVBWFxoTXujsX6Z85gpl6v7LtN2aMrk+L8jVUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=lP0nGiiOIDN62QsvCewKDlPjjM4cywXXs/kiC94tbEk=;
-	b=KgyI4KNLqbWMHltSc0WXGgd98/rRRnhi6B7GJ9PDLymimARwc7GNOC/lFHWqoGkx4jyb
-	 HLdLuekKq3johAENjRmqz7CcuSuOi5tL+/eXfnDQBiP57Zp0n4bqLiKw2CejqOTJa0Wfu
-	 mPr3MAA+biGm1cjTI8sbuo0QDFBVnxOccZSJubDdSXh3KulxRwL50Czk46bORrS/UW2Rg
-	 7JUcUahS61i+RrELGqtTOwrkmM0p8JKIdX6ZZEKMB+wljzjvKNZlTYR11hh+M3TNOFAd6
-	 H7i4iJtCyt9O+68a1yzgtdHOpL/o/pTX9PoK9Nb+OZiGVJNlnSnCOTUQiFSFSxdjj3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827404;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=NzCpcPmhgMd51nwaOGc20LrjvwYxb8hI98z5K8+oUJebKcI/hcjqpZB7ZxQIWubekcGk
+	 3jDCRKCFBs1Jh1nmgEtstJUVnPXHG0meVfynfX0MSj6ZpelujPQm4ktPi5/Ze19JFxsAm
+	 2eEAsqAyBELw/WRNyeJMjPm7RLiqOnkyK8KLbcXyT4nRNKYfmG2xPOvx9kP1sm2tlgC2r
+	 hnBTfWrCZzdM8f8LL582pt8tosfNzso2/7hTGrAVENK5Le5l+Lx71GAAvC/l+p3kI9q4n
+	 gr/hkr64LlxmaYL1jBvEmnGyKPe8m9oqtG6b+uctWs+msmjiaEpaacmYOVqIo0paPAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fV0gANDl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LOfMUQu/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82CC60A262C
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BCA606A31D;
+	Wed,  9 Dec 2026 14:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fV0gANDl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A249A1F0181F;
-	Wed,  9 Dec 2026 14:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOfMUQu/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F491F00936;
+	Wed,  9 Dec 2026 14:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827209;
-	bh=lP0nGiiOIDN62QsvCewKDlPjjM4cywXXs/kiC94tbEk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fV0gANDlQGl2Vig9TM1A9JGKyjOxWzdPI/wRB5x78ERj2FVYR3KZ4nIKmbzbgb5rO
-	 GbeSQqbUtKmsxev547spO//uDBW1cTl1xfYJZVbcXmtnirynJS/WpLaGJA7k/2KWN0
-	 NE5S2YfgzGKeeXJT7CZL5vZ6p9y4hgQzpEx/wYaT075qr64pyZ0s11v4VlakxX8Gxp
-	 vjChntWo1uIiThYevRYiDlPz8x3/rwdQrfWXSk+NcWBaM0HhZgyeFmywruT+4EPA4h
-	 FH3krD9Xtd6TKKpaK93Zy1ThTeYFQfnqA9sH0nMsRNhsceoUViQzYJwEnL4ZRzskcQ
-	 CexUyxV61Ljng==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B193809A18;
-	Wed,  9 Dec 2026 14:40:09 +0000 (UTC)
+	s=k20260515; t=1796827404;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LOfMUQu/L9tT5v5iz7DnXbD53+RyDWrJ2h007wjWfKMHzGaz06tTpxGoMP/kVXE2Y
+	 S5GsdDVEMBm7kDIMSSXFyjUFbZxuqM+SPSRbKfqxINzBFfJbuu2nd37yVe0Jc02CAG
+	 bdenIGv6AG0w3pH5Dr29wO5qsWmrNuJEajzyCg3ISJf2PqlecgJzemMw5csVjEdCNL
+	 9ca2mmS8wWvMLcfekkpQRZUAJWKxb55zCdrU2kHIBi/UcvewotniE/kjas0s1MlOsy
+	 ndq5CxNxXurHLvMIrwgQVEoo1rRzKwRBc1Z1A7G22YMZMbH+Da9tfsV4XNeHFZ03wM
+	 lPZ7bweS/QV9Q==
+From: netdev-bot+sinfo@kernel.org
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>,
+ Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Frank Li <Frank.Li@nxp.com>,
+ LnxRevLi@nxp.com, imx@lists.linux.dev, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the timer
+Date: Wed, 09 Dec 2026 14:43:23 +0000
+Message-ID: <179682740300.3307.3066903831816940270@kernel.org>
+In-Reply-To: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+References: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +67,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: phy: dp83822: add EDPD support for DP83826
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179682720815.1928872.12321610263736955477.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 14:40:08 +0000
-References: <20261201064909.2698827-1-jie.gu@leica-geosystems.com>
-In-Reply-To: <20261201064909.2698827-1-jie.gu@leica-geosystems.com>
-To: Jie Gu <jie.gu@leica-geosystems.com>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, jie.gu@leica-geosystems.com.cn
 
-Hello:
+Hi!
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On Tue,  1 Dec 2026 06:49:09 +0000 you wrote:
-> From: Jie Gu <jie.gu@leica-geosystems.com.cn>
-> 
-> The DP83826 supports Active Sleep, a link-down power-saving mode that
-> periodically transmits normal link pulses to detect a link partner.
-> Expose this mode through the ethtool energy-detect power-down tunable.
-> 
-> Program PHYSCR bits [14:12] to select Active Sleep while preserving
-> unrelated register fields. The transmit interval is fixed at 1400 ms,
-> so accept either that value or the default interval when enabling
-> EDPD. Reject other intervals and requests to disable pulse transmission.
-> 
-> [...]
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Here is the summary with links:
-  - [net-next] net: phy: dp83822: add EDPD support for DP83826
-    https://git.kernel.org/netdev/net-next/c/c6178d99575e
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-You are awesome, thank you!
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
