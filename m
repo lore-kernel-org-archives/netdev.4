@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811326;
-	b=R9xIlE+ARjzc5DV+DMeXS9semW62P1LwSIbTqBPWoMHg9qHzGhjGtP74U/krLRg1t/iQ
-	 Nlc6jr63Xt5KopWcMGqaGRBur7UOMEyflhje9zWJkYupVGn4iSSJfH4Ja1T5bP/Qp4dvM
-	 XgVLCoCdIcmIq7kqERgTUWEIGqQBXxjtj3MEacy0iKM+G/1HDXXNTFZUZvjIbLZ+qAAHX
-	 4bwuOARbHzLRShrA2GTqgtAsxxz8FS5e3CXybRQ3amQm/XzV0hGdXX//As3/pyM89INhv
-	 Z4grUbpT5ZaAk51R7xOnLBD8mP1bKR2QXw2HxTCSBIAtq8lHP60A6ab4514cYRWSLag==
+	t=1796811377;
+	b=w3F/wRcQIgkEuObMtEfGgRLpTnOSJq3CYBcZCwsaJP6jPusau3XFTFWvTaxCaWz34o+7
+	 kNTj8rncyIKmYn+tw5uFurtshzE61uIZ6EAQKITYe3VRmkwdU5fCwp9IOuTcRlCf4oLOz
+	 SLLgNRZsLbt78/49FjWaefACUTNZ3eUl6DnRpgkpSMKkRX7AebCmP8j62Fifswm3/5pmh
+	 DyVBOd3PDplTdA0790Nlg1ZYGTfIeWGeD1h73eKGyF/Mk9x6Vdk3TlV4HdainrWmIvPiJ
+	 xX2ERZ4QbYaKtGfv3sIw3CjJAcjXDOmSAVPps1KXpmEPZuMhUaUGLCrO0Y99ovJukOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811326;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=DYGvS4y8AMpSQNO4dW9qQ79akCfmSztfpMTNMRkEhjQ=;
-	b=VOCG5N/1Ac8dEW3juwSNM0aJCXB6PuIzNZgYKe6fk4aTWwJoNLK9liSrQ3IHwsvWFOgS
-	 YykSO6H5cNuPCwbY3gQqbzfSRh/cqEpnHu0d83stdRRI9HGp3x9q7mNH8t57op4g8NyHq
-	 qbSscuPwpar0yQfNCvBJPuWZdr6wCFelXD0U+CYrTFriOndMcxuoPDq6uD4JJGikoiAJM
-	 a3cCrDF9wB7C4lMrHGDv+YAAsri0ZN35nNg/bas4P/0pwbeGQC9s/iwqq7m89TdUWOl5y
-	 ao7IGLRj1Luns0oaedA7OKQTXivsHhskwlvUWyeI3mKEt8LPhNIr/LVsGWTkukH8wvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811377;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xHR7u0dKoFzkLfQQDijhPfKZnTY8lpEH/ST39U+NGU8=;
+	b=g1dkSx6+KXGm9jTTROLfOFF2F/tRbq4L27yvPicOL/EHyWsgwz/UiG1AwvkU0lM4c0n9
+	 +xH5XH8u4oLfKe3bYWfat6BYDwSFt/80WrwT1TCcFWPsYLty+StEdajBqqrxAtC8ZepPz
+	 S9YrwXNLau0pZANH89SG1faEeiR2RD0fdbxfndPCfbXPKKcHsSfXjzdtVquAUcZSuHkWX
+	 LI7Y1W2Q80tDAyawHZ6oqvTeb0fuCeI1cKDByENjjbyYClD80kLopE+DSJHTfwV/fnE7h
+	 swVDHU4NgetoJUi0f1Z5xu7lRVgPDwL1sZ1iaeh9hFLJLoU5OUbobNV1VrfnIuS1P+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=dIZ8U8Mx;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S1ci1SZg;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD9F606A339;
-	Wed,  9 Dec 2026 10:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD9F606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92032606A31D;
+	Wed,  9 Dec 2026 10:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92032606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=dIZ8U8Mx
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 34E42207B2;
-	Wed,  9 Dec 2026 11:15:23 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id 5zh9xJ1EW_Z0; Wed,  9 Dec 2026 11:15:22 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 98EAA20754;
-	Wed,  9 Dec 2026 11:15:22 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 98EAA20754
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796811322;
-	bh=DYGvS4y8AMpSQNO4dW9qQ79akCfmSztfpMTNMRkEhjQ=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=dIZ8U8MxjSK5MhvCc7QwgkvMXT+xrGiwJVouOE/HJc7yOQpP6e/hmy0n4czEu9mvT
-	 UpaB2PBmCdpUkCS4adxmGV2E8Zhbalg9/9i6DPuvxwgkidLnMlMKQGyOXutEK1Mhr7
-	 fB6RR595vCuY8LYCFy80TlyN5/gap25J6xbtDbNFuuu1Kl5b99PKTZMXDuioP2Jj+E
-	 Mh+aOimN2LUfarl2puBhS4nOdSY0FVt/Kp/q1aGk2MGCfpysXlIB0IMchlJUlTBtLD
-	 T+fWVb0oBKb2nZx0zHxytU4D2V9HfnPFVHpxpDpe3zBlvax17aRBWS/jO5swE9DYy7
-	 FhwXv2WOMfs9w==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 11:15:21 +0100
-Received: (nullmailer pid 3144532 invoked by uid 1000);
-	Wed, 09 Dec 2026 10:15:21 -0000
-Date: Wed, 9 Dec 2026 11:15:20 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Andrii Tereshchenko <opensource@andrii.net>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemdebruijn.kernel@gmail.com>, Simon Horman <horms@kernel.org>, Christian
- Hopps <chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec 2/2] selftests: net: test the truesize of IP-TFS
- inner packets
-Message-ID: <axkqOPPpBt__wtZ2@gauss4>
-References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
- <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S1ci1SZg
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980GlP3179524;
+	Wed, 9 Dec 2026 10:16:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=xHR7u0
+	dKoFzkLfQQDijhPfKZnTY8lpEH/ST39U+NGU8=; b=S1ci1SZgXAsBpw5y4AxA9d
+	uNCrLv8iRHrnHSNlbvJ3qAT5HST9tNhFFQYJMe908fIIxqYYVpMeiRHnJ5uPtQkO
+	hT0euWBij/zI+kKI1gvQVN/B9z60l1E4/rJivKNt7dpzUBMtZHEnmHRQifmJbyE4
+	kxKbf0PrvHYq/LaUFyXk3Rbb61C+Vv9PwPzBfVCN+LoZj67KIKXb+NDtcI5HHa/2
+	3hY1BQ0MAxE0FqUSWcVzFCHqHwmz2JBqhj2aFTUxWvi5DMNY1a2O9KpnhVlxd4XM
+	J+Dficxhiu+cFOrgONybjCRfcr2RpHyRlhJ5rgDZ3nIHh8YipNiHSZXCpLmZRl5g
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qfj72-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 10:16:08 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YgKU2299881;
+	Wed, 9 Dec 2026 10:16:08 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehebn9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 10:16:08 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9AG6D319530264
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 10:16:06 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BCD1258055;
+	Wed,  9 Dec 2026 10:16:06 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CE5615803F;
+	Wed,  9 Dec 2026 10:15:59 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 10:15:59 +0000 (GMT)
+Message-ID: <ce9a4a39-a4e7-4975-8793-fc0f15afab1e@linux.ibm.com>
+Date: Wed, 9 Dec 2026 15:45:57 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,38 +86,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net/smc: validate smc_diag_req length before
+ reading diag_ext
+To: Alexandra Winter <wintera@linux.ibm.com>, netdev-bot+sinfo@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
+        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org
+References: <20261120113708.3950966-1-mjambigi@linux.ibm.com>
+ <179517500688.3291.13559881517966104725@kernel.org>
+ <5c2c45b5-6393-4fe1-9ac4-31a60105b648@linux.ibm.com>
+ <dfac46e9-a7b6-4a7f-8fe4-0de38650cfe7@linux.ibm.com>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <dfac46e9-a7b6-4a7f-8fe4-0de38650cfe7@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: sUR3qyTNkLALdaSQjBAiIcE2AXzG8kPV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfXx+1C1wgV7KbV
+ cvWqxJoSBWrOeolVfS77QVUe0023XlEAs3Uj8IOWnUC3cSKar5isS3oz0qhWV8zIQIIKOuJXITH
+ dg8+vwJSD2oeoNF3Kay8lN9050UsjoEacbIu9zmR/biHaubPKWClxotnf97NvIvV5Sx1IJWgQ6f
+ 7mlx9OqznA/cEnBHl+S4/vWSzGGkf5qmZB1mBfwEw6IPlJJaIXf3z54m1NqWc1+nPsoJyj4d/qL
+ g7qEctxa0TSpColJT4Z+WLNt27FSEDNpHrNRjGqDR86JqsDqRBYBjDhiYhnOjEQA0tT4j6NdqI4
+ ZjUNP1Cz997cOD5Id7V98dtwvuzr4WipCIm5ymJZEj7yEkcBSD0n1PWzISMuYChwG6vcgSdpsJd
+ zZnNSCR5K/NQp4D8BNpl4DMnP7oEZyMrsl8DU/OB9px/HcVSkMq47Q9kNg8lnWG3esz116c6Arm
+ GFOo2MjlWUyYZVk7LWw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfX0xeY9PaDIRIr
+ MtsB0SeNfb8BA4NIId/H9BjO5nDZL440eShos24fnfMdnGXbfhAoQs+sleo2wpopcHeeGrhEYFG
+ AMgg5jL8suWaY54DCmzQ+bYS7foqwiY=
+X-Proofpoint-GUID: uKJAXMg-FxNnTPrmSUXa5mszi6lU-jTX
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b192a69 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=k6c8M_-fM2IKiNeslX4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090036
 
-On Sat, Nov 28, 2026 at 07:00:44PM -0700, Andrii Tereshchenko wrote:
-> No selftest covers IP-TFS, and ip(8) cannot configure it yet. Add
-> xfrm_iptfs_truesize.sh and a helper that adds the SAs over xfrm netlink.
-> A sender namespace only sends packets, which reach the receiver through a
-> tap device, as tun builds skbs with a page fragment head:
-> 
->   frags  3000-byte IPv6 and 3500-byte IPv4 datagrams, which the sender
->          fragments; their reassembly must not warn
->   queue  datagrams for a socket that does not read them; it must be
->          charged at least the bytes it holds
-> 
-> Both fail without the fix.
-> 
-> Made with an AI coding assistant, reviewed by the submitter.
-> 
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
-> ---
->  MAINTAINERS                                   |   1 +
->  tools/testing/selftests/net/.gitignore        |   1 +
->  tools/testing/selftests/net/Makefile          |   2 +
->  tools/testing/selftests/net/config            |   2 +
->  .../selftests/net/xfrm_iptfs_truesize.c       | 297 ++++++++++++++++++
->  .../selftests/net/xfrm_iptfs_truesize.sh      | 135 ++++++++
->  6 files changed, 438 insertions(+)
->  create mode 100644 tools/testing/selftests/net/xfrm_iptfs_truesize.c
->  create mode 100755 tools/testing/selftests/net/xfrm_iptfs_truesize.sh
 
-Do we really need this just for a truesize check? I don't mind
-having a IPTFS selftest, but it should cover more than this then.
+
+On 09/12/26 3:19 pm, Alexandra Winter wrote:
+> 
+> 
+> On 09.12.26 10:34, Mahanta Jambigi wrote:
+>>
+>>
+>> On 20/11/26 5:13 pm, netdev-bot+sinfo@kernel.org wrote:
+>>> Hi!
+>>>
+>>> This is an automated message. This series looks like a fix, but its
+>>> commit messages seem to be missing some information:
+>>>
+>>>  - How the issue was discovered, e.g. hit in production, hit during
+>>>    development, syzbot report, manual code inspection, LLM or static
+>>>    analysis tool scan.
+>>
+>> During a code review / static-analysis audit of net/smc/smc_diag.c,
+>> while reviewing the SOCK_DIAG request path. The short-request/diag_ext
+>> read was flagged as a potential read past the validated netlink message;
+>> it was not found by syzbot, and not observed in production. (The audit
+>> was LLM-assisted, in the same review pass that produced the SMC diag notes.)
+>>
+>>>
+>>>  - Whether the issue was actually triggered, or is only theoretical
+>>>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>>>    please include the symptoms, like the stack trace or kernel messages.
+>>
+>> Theoretical; not triggered at runtime. No crash, WARN, stack trace or
+>> other symptom was observed.
+>>
+>>
+> 
+> Couldn't you craft a broken netlink message and prove with KCSAN or the
+> like that you are solving a real problem?
+
+KCSAN would not report this: it is a data-race detector, and this is a
+missing length validation, not a race. The matching detector is *KMSAN*,
+which is not available on the s390x test setup I used.
+
+The path is reachable from the code: __sock_diag_cmd() only requires
+nlmsg_len >= sizeof(struct sock_diag_req) (2 bytes), so a
+SOCK_DIAG_BY_FAMILY + NLM_F_DUMP request for AF_SMC with nlmsg_len = 18
+is accepted; smc_diag_dump() then reads req->diag_ext at payload offset
+3 from the skb trailing bytes or tailroom.
