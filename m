@@ -1,73 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853600;
-	b=QDEXW+jXVJBVG3cmG1zArdP6LvI8LG77NOV+Hq/AevXWRAeelzu/xlwMJmBgTZTexvrq
-	 /dnuRSjFTtFwNRw0ph05+ydlAS5ANzaeMniz0j9qm57NGdJw4/DtSGLOWU1OR8WvSWknD
-	 JJWHYqHyhI1IB9Ny5SBOC3PFoH9eMht7pXaG/wTLo0Dj0e5jTleX2n5IdARBuLS23XJKy
-	 qngTfhkjy+U6BSkRpTSnY09vJzht7yf0ohQnodGOLDRaEfI9PeA/QJErkbYoMoqjAhGij
-	 YzPmZVo62yWh7izQIu+VYVs66IP2yWM6x8FKdZzQz9RKrslYfSfzI2GDg5qtvMCfUIA==
+	t=1796853608;
+	b=sg0ghHe7jt5QsQjinNTIW+Q6T2AOrSvgNpsbQE/ryobAMRcG9/VOsOiIgOhMFF7CMW4X
+	 kQB6MNnDzmaczPWayWJQJllfx6G11/2uzQE9QP+/+h+N+D4tD0pQ12BZ9ezPu8daZld7C
+	 YN4scyh0371UPMwikltGk5haAOjA8JT20kgAzC5ybe1vPa04vXsJ7m/z4wV3veN0sbJOc
+	 pvwLGa02b64oQPsb0Ogx2p+wVF2SWVhv5FG1FGvD5Zo0hn6aECc2WTHaZyq+n0uGp1a54
+	 sk7aEBEjKSdNHjkrlb2I2wuewKzBVIVXsc2RnSjUPx4ZUcn3RiCxP9q3tjJ7ovJAYEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853600;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=gvsz0GsI25OGJG0QgAlC9+yrweaOVIdoKEuutcKItn4=;
-	b=4RC8VKKwRMfYdosMRIZ1mVZdR41fFOkUBL2hXqe7VIqExAhhhBvjbzh1PoRIlvcJq4Fy
-	 hwu/tiHM9onmDk3Ijj4p6d2kt2qGWkr0cKqglvsrTbhihPFEYKwPbtpPPCJ69yn90lvPD
-	 nRZqN2EBvOeSNcKA0J/2OGGYgT8eWysuq3UAEOOEWGOD9VxArOI399E8gv6h85e/zMQfx
-	 PcZn3osiUKh88Aj8y3dEEn2ffdI7N61vxquKb4BN8j3YJtpqUmGsHy2AmhqCy0G+ARa0l
-	 WhBlo+H+7c1FhVBvGHakW3w+N+1PWbiNuiN++XZEjYTSCapUqbcND2fPYLdiPmgnwUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853608;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=FBt95sCP4V6HYOyavGAK83TfPyRWjCAR2L53bAM3d/8=;
+	b=h+5T87aHrF9QAM5TeTfFesb209GIewJSw/iJJASYXWxr5ubaPdm3Ygscg1/c3oCJMapd
+	 fB+8BE4BEhiWea3YQJd7twhAUWmj5COcEEhYJ8tvIV2gPsifWgK0RI2e4SyWOt3Csgcrm
+	 0AU8pFId85rSMtS3MnK0GEaIy+wWyB/diLHD2iW/B1eR6QXRkyW/OBSwdhQ+mWfwyeZVC
+	 GIscGIsCdNUn72EhF+0J495PZid7x/FMr4cIq7T33PNjyxlr8G2gNjPOW9YOi3UcpOH6r
+	 4A+rSZqK7fKxvxFvmPHv8cWqt8EGmpjCw2yyW2wm1T9BsOZ6mQsifygqQW01oVL8Nhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehRTnHvJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e4vYQycw;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C41606A323;
-	Wed,  9 Dec 2026 22:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1299B606A327
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 22:00:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1299B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehRTnHvJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6581F0092B;
-	Wed,  9 Dec 2026 22:00:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853600;
-	bh=gvsz0GsI25OGJG0QgAlC9+yrweaOVIdoKEuutcKItn4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ehRTnHvJgzrLQ34JwZl4bXJN+C6tHfQpIQt9ay9FNHAVNW48k5pQu8sRGvkbggjLb
-	 v4hW+Jm5jMFQbL85+L3Bag0zxAOXutsGfVfmSyeZ8TlGYil1kFelNFysXJwRgRyOLx
-	 Z4vOZiR8NJBBnGzJXxx7KjwwbwJ0CVGU0Z0cxe8gQbkAVgRIh1VTq/WIyRg7TVK4R9
-	 0truX9UqZPqILDnbYKlwMj8yhVF/lAfngu0Ow3iiwh5o11YshNUiBhvs+UpmD6e0gp
-	 Uz+j5/V3wKvhC63ycUCTx6hGClRP2uEKOJvQAde6tATKzzA4clwprpYJLDFUAL5Ktx
-	 3dlOmWnGikhdQ==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 83DCE780043;
-	Wed,  9 Dec 2026 16:59:59 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 16:59:59 -0500
-X-ME-Sender: <xms:X88Za3onCxKud3z4kQBUI2L8D0Qz5tKuo9K_gZK1LoiwBUPB2hTD8w>
-    <xme:X88Za8c-PsDV8uQt7bvNPNWoOVi6EN67hppt9PgOK4sI4Xfxy1QNBXTFbzGr3BOKq
-    QWHdOJGqFoVfPLh85E2AD8DxucGZRJZb3nrU4h-qQvq8KL7Yk1U5IRL>
-X-ME-Proxy-Cause: dmFkZTFgITzZ8nfYORVIEbo43jn08OFv16O3rwTqToIjYYyYTssOYgFLiUUiyOpajgq1ev
-    y8SLdfN2Si4tU5KR5poKW7AbQYhnZ+OsiQ8w3854l/q4CNRHdPzqkE9THsVIjP43tyX1ji
-    PHNd5KOIz2ZZL44JS0EgBny7WVv+Kt+fZpqOfgt2M2JLoGYZ8zDACSZHEIGuntv3V1KOJx
-    KOdF/9ms+cIKh3OW/ZLllTNZLEKags2J6xyoCbwzf1Lo9mMifMmajsWhg44TxT1WwYjDNi
-    3hNgckkLqpDJZDYPR+y/92wH5ulfIhFJY7ocRwmCquOwHeNjauDRF+N9JB/DGxyalUewQ4
-    Znn3kxrXvKe5493H2nPjsgtiBR6q6Nl3cuC69kl0K1nm1SKhXDz0702cc0lhDKUAsGGOEf
-    /whCeKgLmTcSngIsIYC/IQptqLfZlp430D7nR//vyITB3rhFOoX3AzKbe2LAePrheJDMSU
-    7xHliC0anYEKDcPRVI4xdRcLamqaYZxpKEnC3UUDb2FQvth6tCsBM5PrUv6lbylZwN3RI7
-    YOVYISYSJLW6wslu0spOoEgc8M1TZephi5rQuNQYAQPjua+uOvXVIblf4aijNjiDjXyzF1
-    wxdy6zghWV9sdWV4b9OFt8ZU27ZVrYT7lDuf1hFNRydGam90Go/uJ9+JZQHQ
-X-ME-Proxy: <xmx:X88Za-SpaXvXRBEWiPEqGprbKvzVs7eFyCL5PsSDqYwBjqv45kLopw>
-    <xmx:X88Za54y_2sosVZUd2IKO-t36mJIaEZjVfiFRXZdvCmNBw4loaNIpg>
-    <xmx:X88ZaxYphpsbHUJgM24BA-NwFv5GkJ0xp6EMB2xfrAI91XC1xHAV4w>
-    <xmx:X88Za9bfdvszdDTTO7AP3y57i1k_XJs1bL9Ncyf48GX4ITs-jnknTA>
-    <xmx:X88Za01ZbOc05G2ZdfuhAAZavUJgFpE0vVbKfzLQ3LQOsq_aSw41nOKx>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 2FA79F60088; Wed,  9 Dec 2026 16:59:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e4vYQycw
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id EEF411D00282;
+	Wed,  9 Dec 2026 17:00:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 17:00:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796853606; x=1796940006; bh=FBt95sCP4V6HYOyavGAK83TfPyRWjCAR2L5
+	3bAM3d/8=; b=e4vYQycwK739AaM4Pzyk0pRF8gNi+t0NgonivMwYzjtCjBlCkuu
+	Hl6Mb7QGdt+cpM8Rm+1ZwnrbhTbZHbu3NUFcc2q5uo2Qpn6c7/vL7AqPa+lsZABg
+	15aUIcnqnnDTXVGeXhfoeKeTOl4sMk0Ge8XIXwUyS7xW7eaFhuvYa6Lp8j+/1iWr
+	Y8rLt+ewAAC0kweoS2IuNAM4Y/61ePq2wDUGkm3q8oyZmYOY3PfF4VJtsXy0g+i7
+	rXBY4MF/OHwgPVnWqqfHUiLOuz3Gx9PwCjZb4DUSrIS0v5NiKaMLrg4eiGy7rqts
+	1C1L/dZJ0eP5E9BDXIRNF6VdhSM/SYthemA==
+X-ME-Sender: <xms:Zs8Za7oFeg3q4Fb120xCeQMc3c7VAT7GX_azkFa5G30SSsMSNbnkMg>
+    <xme:Zs8Za63TESKiyi3Daicexn7jeRtyGCUVzFWlMr7c0YkYmXPJfv0_h-44tSEsN9DhY
+    ZulqUb9OVF7GcXUt-mx1IS5NyCVcRlN8nf7t0EHe_B6hOgPLLTFx5Q>
+X-ME-Received: <xmr:Zs8Za7kWq87AAcTO-ijxp7Oi_4jsHAfSHd6gql4tbUbgPzJMYK0xwH_2yrFc9NsZd9Cw_ZLrwQZfdHB-aWCXf26B9H28y2xlucw>
+X-ME-Proxy-Cause: dmFkZTGMJm6J15NY6kMXbQNDRE8Eyvi9iGmRN9ES/lIdg14qgMq6H80ax+nK5omOYWM9Lb
+    fZsCSbHOX+5lCgXUjm8GOkp5BlAG1O2tCJA44bHTwlDiAzU+HbjvW9jb3PuDRzKrv802ke
+    5Z9QYNncJNmpFaF9Lg7AN4e5MJ090dyB4LfayHAl4UThYvsDvkifc03HrrYWdlCtOVH2Ob
+    61UKO3y2Hg0odedJ1ZHEAmu+gQKE0laq8X089m/pQr2d9aNSJjvIksqrsRBL6z1NRfoVpl
+    10X8dEuQVgZpcFmstnlGn96dO2PfcOgPb+MCAogNKKUB4nt42WY44Q5ZMYlvQufcjF5tej
+    nbnR1P9ClOnOXMM9CiBTL1LX8xYsbCJ6MX7BS8HALtUdEgc88VmMWPll7BxOdbpQQfFK66
+    LbEo61MkKOTegmJyO8y3pWArknDo3MExmr+FuefnK1LtPY8YM2Xn26ByXwjx1GJ79vsPAe
+    T2Er0/oGcpACUbCfdCJuB6rqVB1UV4APQTMS9d8dnuz7dq/rsETm+8i6qPQz3x9eQNaiRF
+    OcM+T8G2OU7W7LauRQy+5KL2E4S4yawg65TPpd/MbDy6aRcFj696WxDrDWfs9gyUJqLJYs
+    n4qH6bKmLe+/AixHYR0MWVlQoUKIIgxn1liVmm3SXqNMMuVYg/sEHqbV8fzg
+X-ME-Proxy: <xmx:Zs8Za-Yh7bNCCPMxMfkKn3XFdDoLKqXYTmYSBBgMn82gGHpEoE-XUg>
+    <xmx:Zs8Za1-m7z66978J67SpGqMhGhwSKgKIRNtooJU-d6FY3XGBOtMt4g>
+    <xmx:Zs8Za2Gw9x15_gVF9m8EhtEq7mYwfWQRiIWLN1I3zQRvuMl39NPkTQ>
+    <xmx:Zs8Za3fQFEWZauCs2VTfocLpsqEKIOmyWiXHVGop7M09p0LryGkf4Q>
+    <xmx:Zs8ZayGskf2ipb-tFJ3tO9iiJIR6WFUI87OCjtaR_oQ9UBuwnfmsU87g>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 17:00:02 -0500 (EST)
+Date: Thu, 10 Dec 2026 08:59:56 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Arnd Bergmann <arnd@arndb.de>
+cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
+    Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+    Dominik Brodowski <linux@dominikbrodowski.net>, 
+    Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+    Netdev <netdev@vger.kernel.org>, Greg Ungerer <gerg@linux-m68k.org>, 
+    Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S . Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+    Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
+ for supported HW since 6.13
+In-Reply-To: <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
+Message-ID: <a47faa8b-425a-5f1b-8c40-b7772fca24a0@linux-m68k.org>
+References: <20261207212759.14162-1-enelsonmoore@gmail.com> <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org> <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com> <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,54 +99,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYdJPS_l6_-o
-Date: Wed, 09 Dec 2026 16:59:38 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Rishikesh Jethwani" <rjethwani@everpuredata.com>
-Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
- "Sabrina Dubroca" <sd@queasysnail.net>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
- "Alice Mikityanska" <alice.kernel@fastmail.im>,
- "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <6bc7bede-4103-48ee-8b3e-8cac40751d42@app.fastmail.com>
-In-Reply-To: 
- <CAKaoeS1Z0tC8Z7YFC-UrmMdR_taGLLXG-rNAe5ykavFxUmCh4g@mail.gmail.com>
-References: <20261209030310.1207320-1-rjethwani@purestorage.com>
- <20261209030310.1207320-2-rjethwani@purestorage.com>
- <1796814038.1.18709.0@kernel.org>
- <CAKaoeS1Z0tC8Z7YFC-UrmMdR_taGLLXG-rNAe5ykavFxUmCh4g@mail.gmail.com>
-Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
- own output
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 
-On Wed, Dec 9, 2026, at 4:49 PM, Rishikesh Jethwani wrote:
->
-> Hi Chris,
->
-> Thanks, the race is real. The application's own racing send() going
-> out in the clear is defensible, but TLS record data must not.
->
-> tcp_write_collapse_fence() only fences the tail at setsockopt() time,
-> and tcp_skb_can_collapse_to() checks only eor, so the next record lands
-> in the racing sender's unmarked skb. A TLS-side fence can't fix it: the
-> TLS push itself can sleep in wait_for_space partway through, so the
-> check has to be in the tcp_sendmsg_locked() loop, as in your change.
->
-> For v5 I'll put your patch first, with Fixes: e8f69799810c ("net/tls:
-> Add generic NIC offload infrastructure") and Cc stable, and reword
-> patch 3's commit message, which assumed the fence was enough. May I
-> post it under your authorship with your Signed-off-by, or would you
-> prefer Suggested-by?
 
-I'm good with everything, but if the fixes fit into an existing patch of yours,
-you're welcome to just steal them.
+On Wed, 9 Dec 2026, Arnd Bergmann wrote:
 
--chris
+> 
+> What I'd love to see here would be to move to a more formal way of 
+> describing the supported boards, even board files would be an 
+> improvement over the combination of board specific #ifdef blocks and 
+> defconfig files that define what platform devices are present. That way, 
+> there would at least be a chance to determine whether a driver is used 
+> or not.
+> 
+
+AFAICS the only thing special about boards and drivers is that behavioural 
+emulation doesn't cut it because of timing sensitivity. So testing needs 
+physical hardware (or gate level simulation for those who can afford 
+that).
+
+You need to look past drivers and boards if you want good policy. IMO, for 
+code to remain in-tree, it should have value to someone. That means 
+someone must be willing to exercise that functionality.
+
+MAINTAINERS doesn't offer coverage except by pathname. But what's needed 
+is full coverage, in the sense that each token has a purpose, and that 
+purpose has a configuration that requires it, and that configuration has a 
+workload and an end-user, and that end-user provides periodic regression 
+test results.
+
+So I would add a USERS file that maps tokens and symbols to end-users and 
+testers, and if that isn't sufficient, keep defining new symbols until it 
+is.
