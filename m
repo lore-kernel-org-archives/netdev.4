@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806220;
-	b=Bi6JV9Kodv/tk/fKg8cCd/wMTFhIrNqYrhy9JBgZV3EwOeP/Tu8a7fpdpc8niIGEmNqJ
-	 VQ66iCUyV/M2d9QRdgH2j+f/UkWJ6j63peZzntWIiSIIbsFvCciRS/PNM+Hg1cP86h8Ft
-	 XDTvwiG+amdmUSAfVfP+xvXkNOFeKpYvdnXsdGCvG3S9TJBuCdUQjHh6PtU3NmukfEN9L
-	 ape6y5XMXhDYRO3NIMDoEKzJ8WwPP4TUOJZsE2HEQhHjbk2y2ZUp6VkKeVmHZc2VSexVt
-	 8XvVrtQrphpiwQ4sDiXiLK1jiD7KMP/jp28UQrCvZSRSy3Krpr3+RDgInrflCDAu49g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806220;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dsgA8CcbCjtZfzs9n0Oz3cejdoZF8Z/T+Hb+sbJXoUw=;
-	b=ODeW+97qa2eZlwKU1kCgbNkBPSaJGSr+FsW5UG3swP8ox8xHjEH9sfoKe1gEfE/lF6wT
-	 vthK7D8lsZpJU3OzjolqFGAFSHREwkGNKEkjmQ+X3RmbIutfFxocVUm0naxyFNS0fcyUT
-	 PVNsfGxelKokeZfyhZNgAF5wi07Dmoi3jOtDqM9bKOcStoJwlvotrXB/it205HmtpbuGi
-	 M8QA0BSyWLuNpW33qR++knuK3w2kvrR50sjW0u0QOaRd+7n7F4nsYFXp7wIjmjyZvFRrH
-	 DqYdJKHYCzR4YF0Qs3MkMz/7e2DDthVP2QY2v8WE+VYJUIDKU40flFhqax+IBPdklgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvUQiwX2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796806277;
+	b=FdeUomFBLQ7Xxmik4Kdg2Sh+fBino576KY+ltngxu1zkNx+2SOrFtV8dMAeHtAoxU2XS
+	 d9dHF95ATF/qQZaGa6z3LU+kQJfYYwnjkJyXEyWGIcYNfqgKyqO2NfP04f6GD07nZS6JA
+	 +8x1rqhi97QAyD6vWy+PperTceO5V0U8gXZZ0muEgKSjawBEEL2xIuhYUja6GepO4PwKz
+	 32wkN9VbFtdAzsOYCGO68DO/LxRSUcPUVSS8HRK2BjP0iYA0uYNIfpcnHW1lDaagYgUaJ
+	 nA/4NA++bBef+CNXkCl2n3/r1oDwo+SPANSUxV3AvbxNek8lLB6FGSkZ8WtRRdISwRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
+	b=F4kJi04GwSP+6059lW0SEuboCJLXwuVGE7D0G+19KFG0+jXD3BVw1oFghzQpjS/eWnIk
+	 jzPb7zShinHwqNZ5Xy8XJ6MNbyUg8WT0Yxreq+4SdmMpOvS4FoSG2u+eo8MIyxrsKm0Ue
+	 khWpzpFMBM/00VMd2buPPwVa+FEKFWkSuKedLFHXRyIS/hkCyVa2zqnyz1AvMKTlDl8UF
+	 Ejqz/92rNkAQr1IgFvDaUM0DiQJJxpC0/BLLu1nUhbw48T76ijhZs23mi+lEqi4YZeg/P
+	 Lyhja6507e93nH9bSsOWx/9LcRCmYhc/pHea1nNvPq/AplOJWyrwrc6O63swjgfiI7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3hAJisS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F317B606A31D;
-	Wed,  9 Dec 2026 08:50:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E854E606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E854E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvUQiwX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BE61F0092B;
-	Wed,  9 Dec 2026 08:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806219;
-	bh=dsgA8CcbCjtZfzs9n0Oz3cejdoZF8Z/T+Hb+sbJXoUw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bvUQiwX28fkYPw/NzSwbImS14oXPNgkXAmws8YBugMiALzzEdvNjpYwwhjo0+J3N0
-	 YZn9e1MxqSwm3K1Knm7likAbaOTZ2M+/xalZDAFL48psJdNX0a9ygEAqR6rCmmdH8o
-	 17jCNzUYE8EVmPmKfvS0TQplMBFTsrNy8ayRtO+y7Q9V8xmzfS3pAEY4PGKEG3S/xg
-	 MMsf4X/voXcZduInubzRVU33BlbwOJDiaExf71ayliIAqRXMPylP+Y2YRQtg+OLkYl
-	 ty4cj0L/N1RvtjECPw9tbOJn4i6c6pWWifhtbw9Iult9dio9swqUXjol6idT0r1uTl
-	 X2/CAE11CNfoA==
-Date: Wed, 9 Dec 2026 09:50:17 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Zhi-Jun You <hujy652@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sujuan Chen <sujuan.chen@mediatek.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
- mtk_wed_free_rx_buffer
-Message-ID: <axkWScPj_giztkIN@lore-desk>
-References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3hAJisS
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-91f0274f88cso6937916d6.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:51:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796806276; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z0HzBSbe/1DGMGela9AuyzV6KmUxlrKAyYLodARZwrcVjp6K+gNqrs4h3c2z0I30c7
+         JyYRV9y3wgAPOVufo7WfaRmYqmHAsKab53vBeB8JtqDnD6KqF3h7Vu/z0EFLxTRo1CRL
+         mJ5MtpADLYLW42pBemOGhjvSEYXeiM8/VwDS6nPqiCY9osVifVNF4NkQ8XKgIf585cwc
+         7aO4llMw8U/u9VAjCovelETDMMndmXip6LmWlwW5uAOuZp2L0j55fSk8Aq414TtmV2gC
+         KUubkN6g7bhS+ad/KXPWtDsZnlnfsqIqawNkWFUE05tSLSPiG1n7a+Cu25gl2RYPyIwn
+         wyTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
+        fh=bzmL3LeJUevuACkpcIKztsETa4n51n7xJnNYrjkD4W0=;
+        b=O+Daq9N6eDvbhFMAlzOp5RyM6OcqpscEtiabe09Hy5D/V7blv4qIZrhtoPJ3kfjHOF
+         UwKReiQdcuwMvBWSAmwBgq+K+fF86TioFTzxnw8gzkSdg3+tBupu4nn3lBaxmAY274ZO
+         wfBVKLWGNvWOuBUv+kmOBpSPacWQhvanNLyz6hp5Petp9GCOuhnhjFW6LI1TjV6B7JeH
+         Z5pkvwJdYtNy1w+GkdQRKmfOnzO6n7iVw11Fb28kIvBsI/KDiLH5vJlR1GZ5peRO2acM
+         xHaiWiwW4B95Whwb0OpaK4L88Fiu5xFYaBvzb/5KLLLGjGZ6apV4lSDYN6zA9j8ZzUFP
+         IRnw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796806276; x=1797411076; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
+        b=R3hAJisSgnpEQMFjeOdAWAI0QgmetoKBr8FspUwGYdXDdY+ramsuy0VhZp4CEvCbSF
+         fcU1TYvzztfbzuVT10fcknh+OWAq9905WkJaUXHLzh0a7ZBV/Jukl4KMtHzjQ9G4951z
+         grMc7lzGKZnhZhS/gzYUsso9o3GOv/pQoRHR6WIt8MaeRECAUWzVjKZysKQ+W3lXnCoV
+         LYFX5RvPPUwMvITffyJ9jZp/hg69tr6FG1URViNYWbDq2GTJxoAaqqPK8KaGZi+XF+Qz
+         MR0lo9MM3Qbg1rmKxUSNE1kQ/K2SfnTbK0AhuS+CHM7pztK3sn70gV0dgObHAL1xMbSx
+         H16A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796806276; x=1797411076;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
+        b=lehjJlq4fSMwvd4qxxdnuPs/20kR+qTuBNzvklv/cr8DQw8tQGy/zJWUFsDUnE41Yi
+         VdorLHRk9iLvxHjkmPlCg8K8zxQZV4L3xoevdfNi3A/75yQr9uBL4tFItH2YvHCZdCU8
+         EE0wuDGCYKJRpgkbkMgdVk7ubbrf+y4jCwuE5Ju3j1GgaElKOYDMsIqJP3gAOl9U5bY+
+         CLUsLD/LXMeKOEG42ZGd8ISOfJ9sJO4UJeARj5ldnZa3QyxYd1UnGw8BVZNAcaUkIqCe
+         6d77RnJwRBNi4QFtP2xycl5qt4yEnn6jAXE1eQx3BfWSq3QVZP2mWfOa8KhnUYWOCZKh
+         DF+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEl5hdSB/ee9+/drCMz/U8w8Qnl6I9J/y4yms0Lt8IOhAe0ZCI0nplCzMiO89hXoZc2C+3sWPE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6Bsush7oxXKiZWhJrAblNVSkPxTXpLfim5+E8/JmW2AWE4jmZ
+	SzVJeBpNI9RQQspfb/c7NsA8QmPADSAkCFy7jvkbGbQTYe2zNZAT6ExCiH4nwlwmL8vD4kh/sEV
+	/yvrfaXn8jxnvntSM+bkQ3bn5BPfyG9w=
+X-Gm-Gg: AZFdTZf+UuUmIcMSUdP2XLFF/rcLLSzN3iM6HYlPTWwTzsOGB+zjpX+sfDwJUynSp7o
+	RKApGABMwCsAU5XylbbkY00ahlHBZviDF9QV/AvxsFGvbEN/oGb2AKdCnBm2G3IyGFUUktPvykN
+	CCtLVkWxcnBnRxOr1aRYnRAAS7uhDm+ElLRQ/GI74rVA0bsG5P2D/RE1BcP8A8DmWNRzoaNS96h
+	0IaUDT2OMDtQOoRb7FGwvQ2eHU+xXEt+kMznECI2MebNxvK7WB1Gy1Vul7ScE4XLIyzvKr7udAV
+	RCpP6zEXsSUI6CuA5+HPGMPFxbm0y56kThdz5iO2Nq6N4UkXJqPDLTJ+WT0/cTP/5JLZ0TkRueN
+	3bLkiuiA8LNblI0m6omWCgS0fPbKEnzYy2vQE
+X-Received: by 2002:a05:6214:2a4d:b0:921:e572:ddb9 with SMTP id
+ 6a1803df08f44-923c370460emr24491256d6.40.1796806275527; Wed, 09 Dec 2026
+ 00:51:15 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,124 +104,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="e3/M8UuSgmQU01Po"
-Content-Disposition: inline
-In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
-
---e3/M8UuSgmQU01Po
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261207080058.1529334-1-zxyan0222@gmail.com> <179680331364.3148.9003989757012024433@kernel.org>
+In-Reply-To: <179680331364.3148.9003989757012024433@kernel.org>
+From: zhu xin <zxyan0222@gmail.com>
+Date: Wed, 9 Dec 2026 16:51:03 +0800
+X-Gm-Features: Aa3M54qk1i_xsFsi-YbnkUAlVWbWY-rMfzeisJQz3ZveNnErUPh5-m8ayejzvL4
+Message-ID: <CAP7veTKXE2VtRs5qPGQCNvMdprNB5ue_-Q=hEMb6+LL321AGQw@mail.gmail.com>
+Subject: Re: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
+	netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-> mtk_wed_free_rx_buffer and mtk_wed_hwrro_free_buffer leave
-> rx_buf_ring.desc, hw_rro.desc and hw_rro.pages set.
->=20
-> On v3 hardware, this would lead to double free because
-> mtk_wed_hwrro_free_buffer is called twice and the NULL checks are
-> bypassed.
->=20
-> On v2 hardware, a failed mt7915_dma_start follow by unbind would also
-> lead to double free.
->=20
-> Fix this by cleaning up dangling pointer of rx_buf_ring.desc, hw_rro.pages
-> and hw_rro.desc.
-> Also remove the duplicated mtk_wed_hwrro_free_buffer call.
->=20
-> Fixes: b08134c6e109 ("net: ethernet: mtk_wed: add mtk_wed_rx_reset routin=
-e")
-> Fixes: 1543b8ff02f0 ("net: ethernet: mtk_wed: add wed 3.0 reset support")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/map/216156
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhi-Jun You <hujy652@gmail.com>
+Hi,
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+On Wed, Dec 9, 2026 at 4:01=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The patch sets CPEN (bit 0) of MAC_SCSR_Control at MAC offset
+>   0x164 in dwxgmac3_safety_feat_config()=E2=80=A6
 
-> ---
-> Changes in v3:
-> - Update commit message
-> - Add anoter fix tag
-> - Link to v2: https://patch.msgid.link/20261127-doublefree-v2-1-c0c6d3da3=
-b52@gmail.com
-> ---
-> Changes in v2:
-> - set dev->rx_buf_ring.desc, dev->hw_rro.pages and dev->hw_rro.desc
->   to NULL after freeing
-> - update commit message
-> - link to v1: https://patch.msgid.link/20261104-double-free-v1-1-efa52326=
-702f@gmail.com
->=20
-> To: Felix Fietkau <nbd@nbd.name>
-> To: Lorenzo Bianconi <lorenzo@kernel.org>
-> To: Andrew Lunn <andrew+netdev@lunn.ch>
-> To: "David S. Miller" <davem@davemloft.net>
-> To: Eric Dumazet <edumazet@kernel.org>
-> To: Jakub Kicinski <kuba@kernel.org>
-> To: Paolo Abeni <pabeni@redhat.com>
-> To: Matthias Brugger <matthias.bgg@gmail.com>
-> To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> To: Sujuan Chen <sujuan.chen@mediatek.com>
-> Cc: netdev@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-mediatek@lists.infradead.org
-> ---
->  drivers/net/ethernet/mediatek/mtk_wed.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethern=
-et/mediatek/mtk_wed.c
-> index 0bae25247798..0f215dd3d2d4 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_wed.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-> @@ -880,9 +880,11 @@ mtk_wed_hwrro_free_buffer(struct mtk_wed_device *dev)
-> =20
->  	dma_free_coherent(dev->hw->dev, dev->hw_rro.size * sizeof(*desc),
->  			  desc, dev->hw_rro.desc_phys);
-> +	dev->hw_rro.desc =3D NULL;
-> =20
->  free_pagelist:
->  	kfree(page_list);
-> +	dev->hw_rro.pages =3D NULL;
->  }
-> =20
->  static void
-> @@ -896,6 +898,7 @@ mtk_wed_free_rx_buffer(struct mtk_wed_device *dev)
->  	dev->wlan.release_rx_buf(dev);
->  	dma_free_coherent(dev->hw->dev, dev->rx_buf_ring.size * sizeof(*desc),
->  			  desc, dev->rx_buf_ring.desc_phys);
-> +	dev->rx_buf_ring.desc =3D NULL;
-> =20
->  	mtk_wed_hwrro_free_buffer(dev);
->  }
-> @@ -1722,7 +1725,6 @@ mtk_wed_rx_reset(struct mtk_wed_device *dev)
->  				   false);
->  	}
->  	mtk_wed_free_rx_buffer(dev);
-> -	mtk_wed_hwrro_free_buffer(dev);
-> =20
->  	return 0;
->  }
->=20
-> ---
-> base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-> change-id: 20261115-doublefree-c43a6e0c0149
->=20
-> Best regards,
-> -- =20
-> Zhi-Jun You <hujy652@gmail.com>
->=20
+- The DWC_xgmac databook revision history lists "Automotive Safety Features=
+"
+as added in v3.00a, and the ASP field's reset value is 0 whenever
+DWCXG_ASP_ALL is 0 (safety package not selected). A 2.x core therefore
+returns early at the `if (!asp)` check.
 
---e3/M8UuSgmQU01Po
-Content-Type: application/pgp-signature; name=signature.asc
+- For XLGMAC I don't have a databook to confirm its register map, but the
+same function already enables FSM parity (PRTYEN), FSM timeout (TMOUTEN)
+and data-path parity (DPP) under the identical ASP gate. Those have been
+applied to XLGMAC and XGMAC 2.x since commit 56e58d6c8a56 ("net: stmmac:
+Implement Safety Features in XGMAC core", 2019) with no per-version
+handling, and MAC_SCSR_Control (0x164) sits in the same 0x150-0x16c
+safety block as MAC_FSM_Control (0x158), which the existing code already
+writes. If the ASP gate let a core without the safety block through, those
+existing writes would already have been hitting the same non-existent
+registers. CSR parity is therefore no different from the already-enabled
+PRTYEN/TMOUTEN/DPP and needs no special treatment.
 
------BEGIN PGP SIGNATURE-----
+So no additional version/dev_id gate is warranted; the ASP capability check
+already selects exactly the cores that have the safety registers.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxkWSQAKCRA6cBh0uS2t
-rGEqAPsEgACckKuk1/SnhMntllxsJduDU7HVSnpsnCpRJkQAXAEA4JdJxIVsuFut
-ELFcZXCKr1zUFOZbqG16jTrmsoZ43Ak=
-=Q450
------END PGP SIGNATURE-----
-
---e3/M8UuSgmQU01Po--
+>
+> --
+>
+> net: stmmac: enable the XGMAC CSR parity checker
+>
+> This patch enables the XGMAC CSR parity checker in
+> dwxgmac3_safety_feat_config(). It does this by setting CPEN in
+> MAC_SCSR_Control at offset 0x164 for every ASP configuration other than
+> the EASP-only one. The commit message says it was tested on XGMAC 3.10
+> and 3.40 cores.
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driv=
+ers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> > index d5bcbd6dfadf0..3aa61e37a9f29 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> > @@ -889,7 +889,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, =
+unsigned int asp,
+> >               writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
+> >       }
+> >
+> > -     /* 5. Enable Data Path Parity Protection */
+> > +     /* 5. Enable CSR Parity Protection */
+> > +     value =3D readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
+> > +     value |=3D XGMAC_CPEN; /* CSR Parity Feature */
+> > +     writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
+>
+> [Severity: Medium]
+> Does every core that reaches this code have MAC_SCSR_Control.CPEN at
+> 0x164?
+>
+> dwxgmac3_safety_feat_config() is used by both dwxgmac210_ops and
+> dwxlgmac2_ops. In hwif.c those ops are bound to every XGMAC core from
+> DWXGMAC_CORE_2_10 onward and to every XLGMAC core from
+> DWXLGMAC_CORE_2_00 onward.
+>
+> The only gate on this write is the ASP capability. There is no
+> synopsys_id check, and the testing covered only 3.10 and 3.40.
+>
+> On a 2.x XGMAC or an XLGMAC core, 0x164 could be reserved, in which case
+> the write does nothing. If it holds some other register, bit 0 of that
+> register would change silently.
+>
+> If the CSR parity block does exist on those cores but expects a
+> different programming order, could the periodic safety read raise CPI?
+> Here CPEN is set after stmmac_core_init() has already written the other
+> CSRs.
+>
+> CPI reported through MCSIS is always handled as uncorrectable:
+>
+> dwxgmac3_safety_feat_irq_status() {
+>     ...
+>         err =3D (mtl & XGMAC_MCSIS) || (dma & XGMAC_MCSIS);
+>         corr =3D false;
+>         if (err) {
+>                 dwxgmac3_handle_mac_err(ndev, ioaddr, corr, stats);
+>                 ret |=3D !corr;
+>         }
+>     ...
+> }
+>
+> stmmac_safety_feat_interrupt() then calls stmmac_global_err(). The
+> restart path is:
+>
+> stmmac_hw_setup()->stmmac_safety_feat_configuration()->
+>     dwxgmac3_safety_feat_config()
+>
+> That path sets CPEN again. Would this cause repeated interface resets
+> on such cores?
+>
+> The CPI bit has been listed in dwxgmac3_mac_errors since commit
+> 56e58d6c8a56. The neighbouring safety registers at 0x150, 0x158 and
+> 0x15C are also programmed on all of these cores without a version
+> check. Both suggest that the 2.x register model includes CSR parity.
+> Still, nothing in the tree confirms the 0x164/CPEN layout for 2.x XGMAC
+> or XLGMAC.
+>
+> Could this be gated on a minimum synopsys_id (and the XLGMAC
+> equivalent)? Alternatively, could the commit message cite databook
+> evidence that this register exists on every core that uses these ops?
+>
+> > +
+> > +     /* 6. Enable Data Path Parity Protection */
+> >       value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+> >       /* already enabled by default, explicit enable it again */
+> >       value &=3D ~XGMAC_DPP_DISABLE;
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261207080058.1529334-1-zxyan0222%40gmail.com
