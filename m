@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830294;
-	b=AvBugukfnJDmmpsQDKUsaQMnrH+kmA5Xr/XoCEsiF+fLJEdkMMohWQ8af8E/L3FNjWRJ
-	 k+pmVnu67fjYEzzVdvuhXwOIVtMAUFIdi64N74YbNRX9r9mFGe8laswFvJqWq1LawxU0C
-	 BiubddI5mibFQ/iQWPobnO2sNfjV349fQFNm1MeIZXur8OaqpW7TdEicO3PRj1tsJyyhZ
-	 55AMBj+sQdgq1DwLp7iwNI2Hzzv6REwPfJca2Oc3mxsIQY2HuEKZd91hJ6dbbwN+d7pvF
-	 sKveVN7p0T9keOFRxIWMAJKMDfONZ5YbSzP+lvUqMgZ7onGOvZIAo8XnXIT0Ts7xZaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830294;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5Tr1tmozLklUXBXtASaa/gyX+l01FxQSpX5u4fOrulc=;
-	b=cAuUmmj7l+U72ecgsOS8qNxT2CuGAYidY69O9+S3PPKams0qoxYRPAq0DCWm5raWHVAd
-	 sWjEk1e9dPoRZ4oj4eQH1b+LXr1cwkIj5f2yW9qYr9s2w58swS3Zr+Y1wAHZmTgGfk0RB
-	 jt0RRnymVrmNNPbqsML/PjSSI8RsX1VSy7ck5ZXrAjbP64LhzBMkMBp/fkDxGaLzD4L/7
-	 sRx8rbU+uYg9oiuJTiDc5PDW9SQHVpQ2vWGTApv7rrhmVfOIachG6gbBoS8wXs91HOUYc
-	 P+VtyUsyjjH/Q8FA0aq167m3LgRUVJRjMfLkF//MKQD2eKS0By8lyGIEKT3wcgL5IDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MYQ/SeOL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796830400;
+	b=MhsgCFPeUG4zbOjD2Gx5cOEhs3eygDa+VqlyiDK7ZRJ58XU0aMarvrSFs9o1EK4XOjCJ
+	 7jwFfTvnWkH25sJ0yoSM5+rvFniWvocvU79kHNObFDuemhmaXaVB9ZGw2ZWWuU3m3DM5m
+	 akssI3u3ptwPUZkbRKhOHJ4P87dhUR394gP3buBla1SL8IK1R1Ex+j3efRWDDX31Keaii
+	 ArOdHztIlohPbniqxigW3ELKJ673ROLAby4FUGlLdK7QAnQbeYYtBPkOq9t//CpyX8Z11
+	 rk/xgnIfR7QcK+saK8I4NtLa0yDlSVEUbjrf1spP6vH6ix0WSad3KBcyLCzEYNHfXRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830400;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=FEQz0hg2RKE65E/r8pZhKsKLrY42xvXTiOrwzvmHQ7o=;
+	b=FMv+xfrhg6Wng6QKjB/Y77KzFaQi5jArV6xto3o3xm3HDE7PcckbuFPqRwydGx7nimPo
+	 +d0Xa8Rj9PTap3zDQoyZv/btaI1T9Q5uK41HWh0kJaasSpoXpyZFutc5IyLiIzuAaWX8/
+	 oG0BSIU+fSDUEnlkfUwMou4yqExg1NHhhxu2hOrK8s0eWLMyG6Ss4OJYW/9pDCASpOpyr
+	 JerjS6HN/C/DU62c/iV/TUlwlLq5uSdAppgesOC6SXkPybs8pL757yOST34Js8aVreUr0
+	 +Rx6YNYJshO9jUXqa3kG8tQRgDZ/0qCia9zHvw9TvKoZORaJ2rHv+GaRGfeUTRTQoEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ+AVwAN;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B89606A6A0;
-	Wed,  9 Dec 2026 15:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C05606A32D;
+	Wed,  9 Dec 2026 15:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYQ/SeOL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796830294;
-	b=GLeD61EemObec0Nkd++Px89F3CrSDEWdqT/iW7HqTK5l0X5l6S+ukLP19yTUwM0FhMtF
-	 /EeDPJIG/lQT9BxsnzmGSVq/rxbloc7biTxoiayMTTjoxq/B63L0Wgmv6XzuNdecbBP13
-	 VXqOdX5i5OX2jCDyr/WwG+txj62DOO6hMbtKxTXV+eI46/GKwBuQEFgo/tUl7SmUWc0DW
-	 7x2hGIw+nqVOKugIDTj+3uUy87gF3kudj95KiX8337cWq10nqTHgtRRah22YF+UuMcpX6
-	 HyZFP0HbXtP73VQq54GM5loNgOZqGVPHbmrZKSyYJIvclRnyhNTPGjTe1X5BuizzG7A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796830294;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5Tr1tmozLklUXBXtASaa/gyX+l01FxQSpX5u4fOrulc=;
-	b=XVLtVqSnq1TxDJgQZXhgMJGYv80fGvk1b3fqowae8AXH9VpflSdLUEf8oMAQSgqVRnHY
-	 IZEn5GLCdHW1RW8u+rFoeI0LuZbNs6yks/ynTYeYUL2xPSX6GIb/WCc6hPOLJpjN4XAqL
-	 FsfH2XAjYuPjSanXIM1/0JcBOE/Dve+0F6ZurqW304NqJUfwuPp6DMqUjQrHNZEg7cNDj
-	 1iiUBzwTvQrmGPPCJMb6fZPU5ELOapHP60SK8cUAKWM652OVFHhrRU+qhPcuWdWbftUNX
-	 MOEcPUVU/2MaeQ3nUv2bxdqQW6qPZj+Bx1if5cDDoiuiCL55K5gwyzTWonw0z5UZT1A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5A061F00A18;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ+AVwAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0C41F0092B;
+	Wed,  9 Dec 2026 15:33:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830294;
-	bh=5Tr1tmozLklUXBXtASaa/gyX+l01FxQSpX5u4fOrulc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MYQ/SeOLEdxbd9tLD0XteTDLidxGND1oPocNQ/Oe4i48Dq2nKtpi8BPF8L7brhXt9
-	 m34b5F5JUhLQXr6iY4ejogjqsr9rp1v+7MF9o9x8nZhdrvMG5Bj8rt3as4kE+8aJhH
-	 tItm2ct1trp8UrAxUaTasXJdbDO6g9HmoazxLIYhpW/nSLqPbFmOZXCCJLk4r7LBYx
-	 Og4KEcMC+YYhrDWlD0NiIcb+YznN09Kf/lWmPsfM+wSLjc9VBeiiMCipl2adsz3vtg
-	 AxCldWCakCqMDTCOaj3f9fUTA1DF2ED7ZzcURPI/RK2YWlgUc67d3F8YjMeyisqiz+
-	 4mCXMHHKD0lYA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6422E51A06;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:31:32 +0000
-Subject: [PATCH net v2 3/3] net: ethernet: mtk_eth_soc: reset PDMA TX
- completion index on ring setup
+	s=k20260515; t=1796830399;
+	bh=FEQz0hg2RKE65E/r8pZhKsKLrY42xvXTiOrwzvmHQ7o=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=oQ+AVwANQ81ukyFL6de2kwLda0N7PUrubsJR3gGirYCvtsDw+TnhfA4FLoNI1OBXF
+	 SLRASyEZW5x3XIAiUL356khpuvHurA5Qy1VBxHax52I2Drf4AH4PN4o7AZG7JFloEV
+	 hawhum3ys8HJUMgDpF1qzLglP14cMQk+eTy1no3uXgTK3lJyh+QNBc/4oyWrpKO/TL
+	 DpVGhe3aVBbbhoASm6PhCLU7UAQVop/i9BKDBxfqjo7Y1lTRfTAwEZUi/+e0175CH5
+	 bnMxCLfHlXbi4/clsGv20m595/gpvpRS2+xXce3y69tgHa8Po5UobHK7byvHMQyr4d
+	 vlI791xz+Ow3Q==
+Subject:
+ Re: [PATCH net] net: stmmac: keep RXC running for atomic filter updates
+From: netdev-bot+sashiko@kernel.org
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux@armlinux.org.uk,
+ rmk+kernel@armlinux.org.uk, jacob.e.keller@intel.com, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Date: Wed, 09 Dec 2026 15:33:18 +0000
+Message-ID: <179683039826.3148.1823259277098811385@kernel.org>
+In-Reply-To: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,70 +66,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mt7620-pdma-net-20261208-v2-3-be0ed4f7627d@gmail.com>
-References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Ho Jie Feng <hjf3108@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=1580;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=uzfpu6JXlgWH30+wfK1MWv+psrzCdFCLwQ5PsccZHo8=;
- b=KMrCXcEGArxKXRrrLykM1G7MBxs4erUwO6E0ZW/NBX2JwndGpfyQ+FaFIWtgJISKQJLZ4HvcQ
- a7a7r5CyII8B65awSyQKQccKyzcJqYYB5865mKwhK+6u0l9G0G4bSwJ
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-mtk_tx_alloc() starts a new PDMA ring at descriptor zero. After a
-close and reopen, mtk_poll_tx_pdma() still starts at the index saved
-from the previous ring. If that slot is empty, the poll loop stops
-without reclaiming the outstanding buffers at the start of the ring.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Reset the software completion index when programming the new PDMA
-ring. The QDMA completion path uses separate pointers.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Found by code inspection while working on MT7620. With a mocked DMA
-index and one completed skb in slot 0 after reopen, the poll function
-reclaims no skb when the old cursor is 5, and one with this change.
-This has not been reproduced on MT7628/MT7688 hardware.
+- [Medium] After this patch, the only write that keeps the PHY's RX clock
+  running in LPI is a single clear of MMD 3 PCS Control 1 bit 3.0.10…
+- [Low] The Fixes: tag names 4218647d4556 ("net: stmmac: convert to
+  phylink managed EEE support"), but that commit did not introduce the…
+- [Low] The patch adds a comment in stmmac_phylink_setup() saying RXC is
+  now always kept running in LPI because stmmac_set_rx_mode() and the…
 
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Link: https://lore.kernel.org/r/20261205172152.3142989-2-hjf3108@gmail.com
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 1 +
- 1 file changed, 1 insertion(+)
+--
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 3a8a2bfd3552..88626e01e1cd 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -2773,6 +2773,7 @@ static int mtk_tx_alloc(struct mtk_eth *eth)
- 		if (mtk_is_netsys_v2_or_greater(eth))
- 			mtk_w32(eth, val, soc->reg_map->qdma.tx_sch_rate + 4);
- 	} else {
-+		ring->cpu_idx = 0;
- 		mtk_w32(eth, ring->phys_pdma, MT7628_TX_BASE_PTR0);
- 		mtk_w32(eth, ring_size, MT7628_TX_MAX_CNT0);
- 		mtk_w32(eth, 0, MT7628_TX_CTX_IDX0);
+net: stmmac: keep RXC running for atomic filter updates
+
+With this patch, stmmac_phylink_setup() never sets eee_rx_clk_stop_enable,
+so the PHY is never allowed to stop RXC during LPI. The VLAN feature check
+that used to gate clock stop is dropped. STMMAC_FLAG_RX_CLK_RUNS_IN_LPI is
+removed, and so is its qcs404 setting.
+
+> Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE support")
+
+[Severity: Low]
+Is this the right commit for the Fixes: tag?
+
+4218647d4556 removed this from stmmac_mac_link_up():
+
+    phy_eee_rx_clock_stop(phy, !(priv->plat->flags &
+                                 STMMAC_FLAG_RX_CLK_RUNS_IN_LPI));
+
+and added the equivalent in setup:
+
+    if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI))
+        priv->phylink_config.eee_rx_clk_stop_enable = true;
+
+Its own commit message says this makes the phy_eee_rx_clock_stop() call
+redundant. So before that commit, PHY RX clock stop in LPI was already
+enabled on every platform except qcs404. Older kernels did the same through
+phy_init_eee(phy, clk_stop_enable).
+
+The atomic filter and VLAN register write problem in the commit message
+seems to predate 4218647d4556. Could backporters read this tag and decide
+that trees without 4218647d4556 (6.12, 6.6 and 6.1, for example) are
+unaffected?
+
+Those older trees don't have eee_rx_clk_stop_enable, so they would need a
+separate backport anyway.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index d32d3e7b1b8c6..4199e3c2d0385 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -1418,12 +1418,11 @@ static int stmmac_phylink_setup(struct stmmac_priv *priv)
+>  	/* Stmmac always requires an RX clock for hardware initialization */
+>  	config->mac_requires_rxc = true;
+>  
+> -	/* Disable EEE RX clock stop to ensure VLAN register access works
+> -	 * correctly.
+> +	/* stmmac_set_rx_mode() and the VLAN filter callbacks run in atomic
+> +	 * context and cannot block the PHY RX clock stop, so keep RXC
+> +	 * running even in LPI. A platform that has verified its filter
+> +	 * programming does not need RXC can re-enable PHY clock stop later.
+>  	 */
+> -	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
+> -	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
+> -		config->eee_rx_clk_stop_enable = true;
+
+[Severity: Low]
+The new comment says RXC is kept running because of these atomic callbacks.
+Three FIXME comments in the same file still describe the problem as open.
+This one sits above stmmac_set_rx_mode():
+
+ *  FIXME: This may need RXC to be running, but it may be called with BH
+ *  disabled, which means we can't call phylink_rx_clk_stop*().
+
+The same text also appears above stmmac_vlan_rx_add_vid() and
+stmmac_vlan_rx_kill_vid().
+
+Should these be updated or removed so they agree with the new comment in
+stmmac_phylink_setup()? Nothing sets eee_rx_clk_stop_enable any more, so
+every phylink_rx_clk_stop_block() and phylink_rx_clk_stop_unblock() call in
+stmmac is now a no-op as well. A later per-platform opt-in would need an
+accurate list of the atomic paths that depend on RXC.
+
+[Severity: Medium]
+With eee_rx_clk_stop_enable always false, the only write that keeps RXC
+running appears to be the one-time clear of CLKSTOP_EN (MMD 3 PCS Control 1
+bit 10). That happens at PHY connect, in phylink_bringup_phy():
+
+    ret = phy_eee_rx_clock_stop(phy,
+                                pl->config->eee_rx_clk_stop_enable);
+
+phylink_rx_clk_stop_block() and phylink_rx_clk_stop_unblock() check the same
+flag, so they no longer reprogram the PHY:
+
+    if (pl->mac_rx_clk_stop_blocked++ == 0 &&
+        pl->mac_supports_eee_ops && pl->phydev &&
+        pl->config->eee_rx_clk_stop_enable)
+        phy_eee_rx_clock_stop(pl->phydev, false);
+
+What happens if the PHY loses its register state across system suspend?
+
+stmmac sets mac_managed_pm, so mdio_bus_phy_resume() and phy_init_hw() are
+skipped. phylink_prepare_resume() only calls phy_resume(). The
+stmmac_resume()->phylink_resume()->phylink_start()->phy_start() path does
+not rewrite CLKSTOP_EN either.
+
+dwmac-rk is one concrete case. rk_gmac_suspend() cuts PHY power when the
+device is not a wakeup source:
+
+    if (!device_may_wakeup(dev))
+        rk_gmac_powerdown(bsp_priv);
+
+That path ends in rk_phy_powerdown()->regulator_disable().
+
+Suppose the PHY's power-on default for bit 3.0.10 allows clock stop. Could
+RXC then stop in LPI again after resume? If so, stmmac_set_rx_mode() and the
+VLAN filter callbacks would be back to programming registers with RXC
+stopped. Filter updates could be lost, or VLAN add/del could hit the
+"Timeout accessing MAC_VLAN_Tag_Filter" failure from c171e679ee66.
+
+Whether this happens depends on the vendor default for that bit. That is
+why phylink writes it explicitly at bringup. Before this patch, platforms
+with clock stop enabled had RXC stop allowed anyway. So this is a gap in the
+fix rather than a new regression.
+
+>  
+>  	/* Set the default transmit clock stop bit based on the platform glue */
+>  	priv->tx_lpi_clk_stop = priv->plat->flags &
+
+[ ... ]
 
 -- 
-2.53.0
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98%40oss.qualcomm.com
