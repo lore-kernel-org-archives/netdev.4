@@ -1,69 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800302;
-	b=udl72TFTYkv4PPrBB7w1DnIRYS41iVfU6ob+jRwUdr/aOfcxLkadC3924ezl9+XuCmgy
-	 95mg3fu9YQ9vjQ7JYfg5ajMc1RcmZaQmKOT44/wqyoTmvj4EgE8RUOusA2xFnjbPRgq65
-	 vFhP2CMJ6UQkyu2AQmeH+of7GDHTD62LIOVjahSFDZQYcAIJhq7kktE42Qa7pUpXO0/kK
-	 SNZwTG0hj+BJqd8GpBqCtt7Q08mPCXs/ffq8h776yWkzB6rwXPHLaS+TmCqsaLso0gRfX
-	 F2sC6h4rhZXSnt1dUij2P40L5S/QaqNGDKNeYpnsqfgkWGfr+w9+WXw7RKOcIyRw3JA==
+	t=1796801286;
+	b=DmjbTGTQjMacCN8mwaBD8oyEWKlBRF7ZUvd+Yu8oBKFgq3dDtyrterrTX1Ym+LFYq+b/
+	 CHfNR9nAHzNLKn8Crb1mmZwIXamgCEjDuooKwff4f4S0kJvrWNGYI/8MANoEc6V35OvNI
+	 Nuc9LC5El7RXEl08a6Q1ovuKlwukJNWxXNqQUH7L0Vhgf0dcNiHfuCFIvARED0/+rxS9d
+	 kQMl3GALyNP8pAQ0vaDXCCBKDZKD3/FS+N5eQdzmlVP3hJvHdnZ6/Lf0MNTTc5mcbmsf7
+	 vlgoDldVk9MA4eTzRafU5cTghdA2NLFFCQb1kQFi7iLA9WBFB6iUwZJFpAOfaVl43CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800302;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=o9dnsGzyqXf1OAy0HvuSwfeFNdCHOHMnp0D3YWrkIx8=;
-	b=4RswDnqY3tkqSzac9KaEydK3wAZPOJK1r84AJhp1u3OikXe0VDJYiEbpU+TMkj7cXFnn
-	 SsHiViDdzjReqxsW+tjjg57MkjtVyxrEOR67FA1IL0p/uBxWCzuoutAnBkkWUxkTVqZOp
-	 nIh47jlIWri1ytvKBFK1j3RSeQA4oRydzSVZNoCrxM/N9FPqJ+pK6I0Wuq5EvCtNaIj2n
-	 1F6wCFht6900syowonJIUafXpYCcuJgVkvJFVgm+6SSh/goY4vfiObYQTVC0ouE5FslDb
-	 4fJmnX8TqASBBiLv+gA9R5M3eevD+S3PB0lrHSjsfH5jvwgspXjzxYxM67ZhXXH2cUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=udNJ1rdhPTIXFYIOax5X34lmYHsfqu0OHBtRdxOLK2A=;
+	b=KJLmwc4K+gknd+LDQ/lYD4/tU7oUCN7FnFyVSSEQdXT4Z+rjyHQ2eueMQjh8wPgzB29d
+	 srXPsxRuOH9jXysZ+xq9rC8AT/WhMONYYHgBInNPvwKBdOc7G0nj/2y5WVfva1pXSpw4V
+	 sjVIqpD4XrVtzPBwUulfl+FTu3vopUxdw9HEpYI9SpUG+YofvpHzWG5hstBW5m8/K5XOS
+	 z1VuZZQvDa/4i1K8V2GsJcCRydSTQ1oSDUl9gYBd4vGEMimUFcWmiplZ/QZJ8QMEQhXeL
+	 szOH80tlimdmxKG218cBgCuG+LUb/bDqVWm5uJFX7f3dmY7azMEnRdl2EPmQUyOHMYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IpXPKFqF;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BEE9606A31D;
-	Wed,  9 Dec 2026 07:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BEE9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Xi/EfBB0";
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87830606A680
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 07:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87830606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IpXPKFqF
-Received: from kali.mshome.net (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 2134820B7168;
-	Tue,  8 Dec 2026 23:11:33 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2134820B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796800298;
-	bh=o9dnsGzyqXf1OAy0HvuSwfeFNdCHOHMnp0D3YWrkIx8=;
-	h=From:To:Subject:Date:From;
-	b=IpXPKFqFwdgYVAHwFe5LbjPH7qYVzZo0Z7f+ZJKFNCt/mk1xbScessn/0lRlUJ0Zn
-	 lVBzkf7ncLjGi60zSQvGnNFl7YV1gkF12gvLaODH3nfYZLoUSRFCQwPjAdansKlWr8
-	 m2sze0EykVOE04jqfxJ7uug/tunWthalNCTDXmpY=
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-To: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	kotaranov@microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	gargaditya@linux.microsoft.com,
-	mawasthi@linux.microsoft.com,
-	leitao@debian.org,
-	linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net-next v3] net: mana: Add CQE polling as first level TX timeout recovery
-Date: Wed,  9 Dec 2026 01:11:15 -0600
-Message-ID: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xi/EfBB0
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so466719b3a.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 23:28:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796801286; x=1797406086; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=udNJ1rdhPTIXFYIOax5X34lmYHsfqu0OHBtRdxOLK2A=;
+        b=Xi/EfBB0Yjm++p2iVmyLT3cKYaRClmqh77o8+Jnk/RsJL/o1gEXUI3kKLT1uFj5Zy8
+         eGLxW1/9IDH+oXytMAb9sP6UI9c+JoFuRptwiensdSF68lBSmOV93kyWOxWK71znMe70
+         1CIO7pcC7+EGHDOeyZhlVPz1Pr3fdrfEEpI9iRV69azjC0z15Nxv1TcAfyxGpp1OSmtx
+         Dh8kmeVlo5Dzl04CehXZp5fk3O/3LZ2NrezLAHS1F6ruaDSFAKhcwhbA9zZ544VaAsvS
+         DiuZZQqfJwjL9LfaAoPZ0R1ekxLHHVYRhazaqP5H8A6z4Tj41QAMWpZ6vhhJ6vycD7+X
+         s1aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796801286; x=1797406086;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=udNJ1rdhPTIXFYIOax5X34lmYHsfqu0OHBtRdxOLK2A=;
+        b=b+rICIK9kwAlBdd5e8giENL9RKhl35R17MccKr9tZN2Tmcl6lBLi+f4Ql+NyWBCFrV
+         otK8pHuXAQx6FPkHnhtX8bMHUf8EixJZYAf9+BzQg5JRCr/c65z8MC/sjeTCRhiJ0DG7
+         xs7fl3RHnxi40uAwcC4J1hMhGvBvW4o4uJRLNaXzs6zf9jrM7JiG+IQjRDEA5+4HHYxy
+         zqediN6Fq9Tu/lJuUEHMJBXcu6rUGGxx7KLlD288nqyRLiIvpLO7TzcDh1xh4Zu8T3ps
+         lOa1k5/QSjotMxwFTc1G2B41P7Qb6JT8maNS9krwO/eeMMwpyWEHu0cyLpeUmqjSr5QD
+         7Obg==
+X-Forwarded-Encrypted: i=1; AL+hErGa/fvLJy6Uo1BXfJYlqNa+lqJVTh1QUX082dILFc/fYDJK6XypsyjKzVXs29NfBfWyc5fW5Q8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIPYqTffO6a1eqMGioDlig1AT/H7V7vcXtna6x05QSoirmAhUY
+	LyU+Arj3my1fqng+Su/+wbbyCVQbPNmHiMPLEsgNWO1eqOrt7UtecKvr/nNMKkny2RFnfr1HDA7
+	utEgGgp/2i9MK3cdUJxe7+7pJZw==
+X-Received: from pfij24.prod.google.com ([2002:aa7:8018:0:b0:8a0:4085:d831])
+ (user=yuyanghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:aa7:9063:0:b0:8dc:8857:49d5 with SMTP id d2e1a72fcca58-8e4fe91dc9bmr2304838b3a.14.1796801285718;
+ Tue, 08 Dec 2026 23:28:05 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:27:56 +0900
+In-Reply-To: <20261209072757.564319-1-yuyanghuang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,193 +78,103 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209072757.564319-1-yuyanghuang@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209072757.564319-2-yuyanghuang@google.com>
+Subject: [PATCH net-next 1/2] net: do not skip addresses when the dumped
+ device is gone
+From: Yuyang Huang <yuyanghuang@google.com>
+To: Yuyang Huang <yuyanghuang@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, David Ahern <dsahern@kernel.org>, 
+	Eric Dumazet <edumazet@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
+	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, linux-kselftest@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The current mana_tx_timeout() handler unconditionally schedules a full
-port queue reset (detach/attach) whenever the TX watchdog fires. This is
-unnecessary for transient stall scenarios which can occur when the TX
-completions are already in the TX CQ and only the notification for that
-CQ did not reach the driver, for example because the CQ was not
-re-armed.
+inet_dump_addr() and inet6_dump_addr() resume multi-part dumps from
+ctx->ifindex and ctx->ip_idx, the entry index on that device. If a
+round ends mid-device and that device is unregistered before the next
+recvmsg(), for_each_netdev_dump() moves to the next device. Because
+ctx->ip_idx is kept, the dump skips the first ip_idx entries of that
+unrelated device. If that device has ip_idx entries or fewer, the dump
+skips all of them.
 
-Implement a graduated recovery approach: on a queue's first TX timeout
-(or when its previous timeout was more than 2 * watchdog_timeo ago, 30
-seconds for MANA), schedule NAPI on the stalled queue's TX CQ. This
-triggers mana_poll_tx_cq() through the normal NAPI path, processing any
-pending completions and recovering the queue without a queue reset.
-However, the polling drains TX CQ once but does not recover lost MSI-X
-on parent EQ.
+This affects RTM_GETADDR and RTM_GETMULTICAST for IPv4 and IPv6, and
+IPv6 RTM_GETANYCAST. The dump is flagged with NLM_F_DUMP_INTR except
+for IPv6 RTM_GETMULTICAST and RTM_GETANYCAST, where the loss is silent.
 
-If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
-of the previous one, or in case multiple queues are stalled, or without any
-new TX CQ interrupt since the last timeout, escalate to existing port-level
-detach/attach reset, as the CQE poll did not recover the queue.
+When the loop reaches a device other than the one the dump stopped at,
+reset ctx->ip_idx. This mirrors dev_mc_dump() in commit ebff14be20c3
+("net: add AF_PACKET multicast dumps").
 
-Add a tx_timeout_cqe_poll ethtool counter for the number of CQ polls.
+Sashiko AI review found this pattern in the AF_PACKET multicast dump.
+Code inspection then found it here. Reproduced in virtme-ng: device A
+had 2000 IPv4 addresses. Deleting A after the first round of an
+RTM_GETADDR dump made the next device return 0 of 3 addresses. With
+IPv6 RTM_GETMULTICAST, it returned 0 of 2 groups without
+NLM_F_DUMP_INTR. With this patch, all entries are returned.
 
-Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
+Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
 ---
-Changes in v3:
-- Add smp_mb() before reading nq->trans_start in
-  mana_tx_multi_queue_stalled()
-- Guard against txqueue >= apc->num_queues in mana_tx_timeout()
-- Track tx_cq.dim_event_ctr across timeouts to escalate to port reset
-  if no EQ interrupt arrived since the previous timeout
+ net/ipv4/devinet.c  | 7 +++++++
+ net/ipv6/addrconf.c | 7 +++++++
+ 2 files changed, 14 insertions(+)
 
-v2: https://lore.kernel.org/r/20261207054831.3262209-1-sahilchandna@linux.microsoft.com
-
-Changes in v2:
-- Track last_tx_timeout per queue and use 2 * watchdog_timeo instead of
-  2 minutes.
-- Escalate to port reset when multiple TX queues are stalled.
-- Clarify commit message on per-CQ notification vs lost EQ MSI-X.
-
-v1: https://lore.kernel.org/all/20261112105752.978446-1-sahilchandna@linux.microsoft.com/
-
- drivers/net/ethernet/microsoft/mana/mana_en.c | 79 ++++++++++++++++++-
- .../ethernet/microsoft/mana/mana_ethtool.c    |  2 +
- include/net/mana/mana.h                       |  3 +
- 3 files changed, 81 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a..0775c4a87fc8 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -959,11 +959,45 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
- 	return err;
- }
-
-+static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
-+{
-+	struct mana_port_context *apc = netdev_priv(netdev);
-+	bool queue_stalled = false;
-+	struct netdev_queue *nq;
-+	unsigned int i;
-+
-+	for (i = 0; i < apc->num_queues; i++) {
-+		nq = netdev_get_tx_queue(netdev, i);
-+
-+		if (!netif_xmit_stopped(nq))
-+			continue;
-+
-+		/* Paired with WRITE_ONCE() + smp_mb...() in
-+		 * netdev_tx_sent_queue() and netif_tx_stop_queue().
+diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
+index 1e9d988849c9..ab56ef5ee569 100644
+--- a/net/ipv4/devinet.c
++++ b/net/ipv4/devinet.c
+@@ -1933,6 +1933,7 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+ 		int ip_idx;
+ 	} *ctx = (void *)cb->ctx;
+ 	struct in_device *in_dev;
++	unsigned long s_ifindex;
+ 	struct net_device *dev;
+ 	int err = 0;
+ 
+@@ -1960,7 +1961,13 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+ 
+ 	cb->seq = inet_base_seq(tgt_net);
+ 
++	s_ifindex = ctx->ifindex;
+ 	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
++		/* The device the dump stopped at is gone, do not
++		 * skip entries of the next one.
 +		 */
-+		smp_mb();
-+
-+		if (!time_after(jiffies, READ_ONCE(nq->trans_start) +
-+				netdev->watchdog_timeo))
-+			continue;
-+
-+		if (queue_stalled)
-+			return true;
-+
-+		queue_stalled = true;
-+	}
-+
-+	return false;
-+}
-+
- static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
- {
- 	struct mana_port_context *apc = netdev_priv(netdev);
- 	struct mana_context *ac = apc->ac;
- 	struct gdma_context *gc = ac->gdma_dev->gdma_context;
-+	u16 last_dim_event_ctr, dim_event_ctr;
-+	struct mana_tx_qp *tx_qp;
-+	unsigned long last;
-
- 	/* Debug knob for bringup/qualification: when set, log the timeout and
- 	 * skip the reset so the failing state is preserved for telemetry.
-@@ -980,9 +1014,48 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
- 	if (test_bit(GC_IN_SERVICE, &gc->flags))
- 		return;
-
--	/* Note: If there are pending queue reset work for this port(apc),
--	 * subsequent request queued up from here are ignored. This is because
--	 * we are using the same work instance per port(apc).
-+	if (!apc->port_is_up || txqueue >= apc->num_queues)
-+		return;
-+
-+	tx_qp = apc->tx_qp[txqueue];
-+	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
-+	last_dim_event_ctr = READ_ONCE(tx_qp->txq.last_timeout_dim_cnt);
-+	dim_event_ctr = READ_ONCE(tx_qp->tx_cq.dim_event_ctr);
-+	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
-+	WRITE_ONCE(tx_qp->txq.last_timeout_dim_cnt, dim_event_ctr);
-+
-+	/* If more than one queue is stalled or if particular queue has been
-+	 * stalled again within 2 * timeout, progress to port level
-+	 * reset recovery.
-+	 */
-+	if (mana_tx_multi_queue_stalled(netdev) ||
-+	    (last && time_before_eq(jiffies, last +
-+	     2 * netdev->watchdog_timeo)))
-+		goto reset;
-+
-+	/* dim_event_ctr is only incremented from the EQ interrupt path
-+	 *  and not by the napi_schedule() below. If it has not moved since
-+	 *  the previous timeout on this queue, no interrupt arrived for this
-+	 *  CQ even after the previous CQ poll re-armed it, e.g. because the
-+	 *  parent EQ lost its MSI-X. Polling the CQ again will not help.
-+	 */
-+	if (last && last_dim_event_ctr == dim_event_ctr)
-+		goto reset;
-+
-+	/* Try to recover by polling the TX CQ for completions before
-+	 * escalating to a port level reset.
-+	 */
-+	apc->eth_stats.tx_timeout_cqe_poll++;
-+	netdev_info(netdev,
-+		    "TX timeout on queue %u: polling TX CQ\n", txqueue);
-+	napi_schedule(&tx_qp->tx_cq.napi);
-+	return;
-+
-+reset:
-+	/* Note: If there are pending queue reset work for this
-+	 * port(apc), subsequent request queued up from here are
-+	 * ignored. This is because we are using the same work
-+	 * instance per port(apc).
- 	 */
- 	queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
- }
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
-index 96aabf7a8f08..5de2f2ae3969 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
-@@ -22,6 +22,8 @@ static const struct mana_stats_desc mana_eth_stats[] = {
- 				       tx_linear_pkt_cnt)},
- 	{"rx_cqe_unknown_type", offsetof(struct mana_ethtool_stats,
- 					rx_cqe_unknown_type)},
-+	{"tx_timeout_cqe_poll", offsetof(struct mana_ethtool_stats,
-+					tx_timeout_cqe_poll)},
- };
-
- static const struct mana_stats_desc mana_hc_stats[] = {
-diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-index 84afc4199e87..420424a69d5d 100644
---- a/include/net/mana/mana.h
-+++ b/include/net/mana/mana.h
-@@ -148,6 +148,8 @@ struct mana_txq {
- 	bool napi_initialized;
-
- 	struct mana_stats_tx stats;
-+	unsigned long last_tx_timeout;
-+	u16 last_timeout_dim_cnt;
- };
-
- /* skb data and frags dma mappings */
-@@ -452,6 +454,7 @@ struct mana_tx_qp {
- struct mana_ethtool_stats {
- 	u64 stop_queue;
- 	u64 wake_queue;
-+	u64 tx_timeout_cqe_poll;
- 	u64 tx_cqe_err;
- 	u64 tx_cqe_unknown_type;
- 	u64 tx_linear_pkt_cnt;
---
-2.53.0
++		if (dev->ifindex != s_ifindex)
++			ctx->ip_idx = 0;
+ 		in_dev = __in_dev_get_rcu(dev);
+ 		if (!in_dev)
+ 			continue;
+diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+index 0c4f0a0ad451..28870650f928 100644
+--- a/net/ipv6/addrconf.c
++++ b/net/ipv6/addrconf.c
+@@ -5500,6 +5500,7 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+ 		unsigned long ifindex;
+ 		int ip_idx;
+ 	} *ctx = (void *)cb->ctx;
++	unsigned long s_ifindex;
+ 	struct net_device *dev;
+ 	struct inet6_dev *idev;
+ 	int err = 0;
+@@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+ 	}
+ 
+ 	cb->seq = inet6_base_seq(tgt_net);
++	s_ifindex = ctx->ifindex;
+ 	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
++		/* The device the dump stopped at is gone, do not
++		 * skip entries of the next one.
++		 */
++		if (dev->ifindex != s_ifindex)
++			ctx->ip_idx = 0;
+ 		idev = __in6_dev_get(dev);
+ 		if (!idev)
+ 			continue;
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
