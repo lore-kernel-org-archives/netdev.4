@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796797703;
-	b=wEq933VKF92KWLRNL/tckdc+TiyL1qO8na9RS/g3P7xuSxlOwOZ08GLaIvWo2qTrhIlA
-	 +pc7TlzmsxA2pTvbrTWTQnuK56BrqbdZJJVzXa8y43kpym6Glf9sJSwmuN7ez19gZ6vnJ
-	 5eoW+NVCBCfrW0E8lbU369uupFrCVeg/YVrJJ1mdr3k5Pd1c1yiBDkTSn3yfDJa7NkFmL
-	 qBlzoFCThPiwwiSDJtXMKUpzZm6S3XzNiMqYbBU/UUO2p7pmBsXenZxe8O6f90+OUtNiG
-	 osZ5ZHHCJ8+fkfHZ6IE62EQuh0y0oIHfFlSwfuWdtSoxJ6Vo/5tDQT34quiCtVkKYyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797703;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sjemugVS2CD5JiQj2d9mbzEpOTPRWEJxo/R5EI1KV9U=;
-	b=jA6dSqx7DApQFV28U6TmaEe2YSF+syVZjFScdbx5VUV/4K2/UbrNRRrcpvQrN4X2daS9
-	 Cdmi3EYP1hEFqT9QhGA/RIFj39fehxtJZ9SBmhHd/xZXWIFlatstZ2IgiG0pVGCf9QP2K
-	 fOOGn3HLg2Kr4eP3VP2Bdd4BoG3ty+NHkyx6xQogZDt85wbnjlaIaM2cSIs2XTSy56S7z
-	 m22ABv7dc3LwjJkXTntmz2gd4WgWDtkpo+KIB9uQIuPSvpm28kMUNXwZ1Zqh3rjAcgMWE
-	 006lJGVV1NRuB+BQB48dWK57N5BI533CAf+ReKiOYm79YhEOKCGKvOgz6HbjQlF4VIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TnncKuPB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.27
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012027.outbound.protection.outlook.com [52.101.43.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796798412;
+	b=v3Kvk+2cYhEir3cygTujQM2zbQMPDrDi4irnUvln8C/4+/1b/siDJma1DiWVyALQqaSU
+	 CpGHv22yJl/WdMC1VOQ4OS9GQRo1t43V00UU27EtM0+VurWJg6i829K+wCihtWtb/h9tm
+	 TKlRyVBjLiXP2YuwHAJerkk6ouOtoNp9vw4VctdYzLJK928uBvgeE0hlAXZE1RA/cAVmP
+	 1kKIY2ioCiIXbPZKlmx3HYvlG2UJRkgyZpBc647tmoOvCZNA4YCggZCeW1HX8nRi1/v3m
+	 pVHqlFAztpG3NK4lfa/jTCOcg7yKZoqrjsGb0wz3MMCv53LnFePMluU6xkmcI2Str/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798412;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4mRAGliwLNuw+2BFZgL6UUUNFj6mz9nyFNhLC0l8B3k=;
+	b=0X5TInL9KBBv+H5UKRFcxDuj2tVaP46XCnx9BhmdUSeU8ghdmNqsgQzCBkYxYvTuKbeW
+	 8wDDOnFYz4ozbGy1yjskyprMDI9L43BqVEz6gTw1g45tWZR5/+rJlcNgbnNDA1T1KW6jR
+	 sfcKOMhqDINwRjnCAKJPrOZLa64QtH9uRgtIH7cHQNirUbrbxJvO5VDpn6TGsqLlkFF/H
+	 ETTpFePUuikFpUdXno2R5xDelGg9w9n3TU+2OsOqEBPQaxHu7TX89YNRmWI8KN61AXKpD
+	 Xkl18Z02Nl7wLUo6iWrLkKACjiY1cn4LrmcEHPokXX+27pZvktiIN4CV7+6gn2fOuvQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYdDHzgf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177AA606A31D;
-	Wed,  9 Dec 2026 06:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F79606A335
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TnncKuPB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K+ogxE0OrRxGoLMMIIZ3qb9cgP5XKrAnCADqb0Id3QiqAFRNV8ezrJgFElB7a1LA/XHwAUFKuYPgHmZCDpywf1QlHEuycv6e2I4Q4WOkrv/egcmzOI1aNHe3F6IrNr95pYOP07yOSKHAK6KTfmdJPyoyFcrXAKwr0/vknJPL8836OQV05lfYpLcuhuD/g/8CmPsL4Yy/vnlnqaYDt9yEXVVg+89bpP3EAA5zxvzqmuTdWn+HcZWadaxHI7atP9mQn5hLDk/Ykl+7Mgi42UL5OVuPQTINDywhcSrJ9+Vyt1jFKLZN64ojZy+RhEsRo4QdwDbWN9+y48SPhWX6IMlCOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sjemugVS2CD5JiQj2d9mbzEpOTPRWEJxo/R5EI1KV9U=;
- b=OJZRy96J1X3mwYbAaB3y95ia9fvgdJ9fr9lFT+SQW6vEfeuNLGuoiT6mMeOG3UUt+2k+V8FbCysL6jG9elkZs7igTHL0DoHXg5J64ND2JEYCnxr8RMgTQEkc2sb2mFzOAE0eIcH5ATCHMG6pcCscqNE0NsFhD9/uKYuguzpfbsuJBvIF+pRY2Cja/2VVw5UgiRm1koqkgyuw/KElJ4txPIDkZ6LsgKYYnqHRNCKysGHdynHClhq8+2wlHqHufc0fl7j6a3KyNWasVZWWW73KudD2iHQVpK8Urw6dvjRNPzJOg51RJFvJDg9W2Pv0jBQ1m255JMynKdJ4BhoCygvIbQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sjemugVS2CD5JiQj2d9mbzEpOTPRWEJxo/R5EI1KV9U=;
- b=TnncKuPBYIo9Yry16B7O0xm22ZGU6RnMuCzzau9Rb5E0gvm3MfD/HduAl7qG+6GjiuCaJ8sBYFAkKqekAYjq16YUbjTmF4yMD+/E7T4HFWTYMeIyJ90UuZj/VNdZonK42gNH0EpxBUOthyN1QdpU5w250pB3TbmdODh5nAyg+hk5n1zM70/bZcEH7W+P9CcVeyXMU75nyAfGJUyDGv1W6Roa2mBpWbL6cCzJ070C1f3mz1Un5uP7/tzIab5vBo7CScEl2FWZqYVRjqEgmcIEzzNc8RDesAG0X8ESCDokfi+tepnIUPcP3tAAbPKvtdmA0VmPFQ5nQI9N7/lXjr04cA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15) by CH3PR12MB449639.namprd12.prod.outlook.com
- (2603:10b6:610:347::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 06:28:19 +0000
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 06:28:19 +0000
-Message-ID: <46e98c0c-0365-4363-a36e-bd08089731d6@nvidia.com>
-Date: Wed, 9 Dec 2026 08:28:14 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] net/mlx5: Use generic power management
-To: Vaibhav Gupta <vaibhavgupta40@gmail.com>,
- Bjorn Helgaas <helgaas@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Bjorn Helgaas <bjorn@helgaas.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Carolina Jubran <cjubran@nvidia.com>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <dbcb3cfa-25e0-40c8-a3fa-e381a8db5445@nvidia.com>
- <20261204185308.6819-1-vaibhavgupta40@gmail.com>
-Content-Language: en-US
-From: Tariq Toukan <tariqt@nvidia.com>
-In-Reply-To: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TLZP290CA0001.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::14) To IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYdDHzgf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416591F0092B;
+	Wed,  9 Dec 2026 06:40:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796798412;
+	bh=4mRAGliwLNuw+2BFZgL6UUUNFj6mz9nyFNhLC0l8B3k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WYdDHzgffBr+PYB7ivyYxwLe5+RYEldR8bpLJbN4qLja6frPdx+AuXQ8wF6lVtvo+
+	 jq0YG0fOeh4ODkLkp+tgDzetq96PBj8jRQvIZgl6Y5oRSXe/jQJV9b7EzfHPCnRbU2
+	 7rEfH4WAKU1Lmj7G9VK+sjO9uXADRXuQRFcYmbUK0cyT6MJ3LFwXfMQXmXMRWU+ueQ
+	 3egF+EtffdHRx+L9wqqYKd086c1/oJ5XOq8N54OLA8pZr/Z5S5YuNgSfP9Wnmsp4eI
+	 XpTXUjqkI05xWukTB99z1wEubN2hsMab/5NiBjt0ZVUJKmbUX/dhdQAj7LNCJ/vEAC
+	 jXDBLJ8zCFN/w==
+Subject: Re: [PATCH net] ipv6: avoid recursive routing header processing for
+ VRF-local routes
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it
+Date: Wed, 09 Dec 2026 06:40:10 +0000
+Message-ID: <179679841077.3148.5081379800694104657@kernel.org>
+In-Reply-To: <20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com>
+References: <20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,89 +64,203 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|CH3PR12MB449639:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7e46c113-9bb2-4518-99e0-08df55bd9dbf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|23010399003|366016|376014|921020|261022105027099003|10067099003|261028144727099003|56012099006|261026140227099003|22082099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Zdt6Wyg7j+NgmT4Ej7bHmcwaMxN1zOaSHya9mksn+pVqWjL4L/ColfeO+lyi3rk+HmQyREooZ0feKQcHl+JAhBPJCf+qtBPMwBWVkhLwPmhmVZ7kIxKn4gt419NIFXPpCAzPTy3oilRYXPwCiFHmZs7JOQAbyZVlYPsP6MKwoXS6114psqlIcnjUv2/C3RCGTMpxYMXMx70A8EHCjm/nE86BO7A5B9/VYJlu1E6P/ezRUp8yKJ3ELM2wUVAjeKlIwJfOLDrNzIswlmBzyRbHBD7A05oNdDwoF4PbySJxF0iAG2uCErNY5Y0V3qVfuAXGcO/eepckDxvLHp5+ID5q+0JWrKEtwdYBbbJgDMewJre6LkP42hwvztOa0Crk+DR+GJyr7sfYGQamzoZhWEDwDuxrOaBBlF4jS95wQQ325I4bEY239urrsk1pJXWx6LjMjqITSCfkOjzwhrT2gyQvkqBegCqymGAGXFcJTodZvkIvtDMKLy/zybjStM3JszT0cqo6AC3ejiLdJ51shXWn2yQXBE6LkwWPpHhtul8SoBuoygxdMpCMZqUGwnOqkbmOmi60o4b0wXUkOLD0xNNXbrl959Ca3LctejJak0704L6gJf7PlxW9ViLM8JfbBa2dWk4q9oq7eu9uQ0Xix4IWOQ9fdweZbIft+VOdThLAD/cATzUx1g1b2ra7s0EeWuyInPHL7eUEu6dUjKEVcSmyKw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(366016)(376014)(921020)(261022105027099003)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?M252anM2emVvMVdkdjgyS3l3TitmL2dZN3RRZkd2Ni83Uzg4S296dnZYN1B3?=
- =?utf-8?B?NEtCUjRYN1dzbUVPYjRYUlFrODhoTjRFN3Uvdkk0YnltTXBJT0lhanV4aHo2?=
- =?utf-8?B?UjlEMVQ2VVMwNTJWbVlNNWVORlk1SmZTdE5VL2RnaUVvNGllc3Mzb0g5R1Na?=
- =?utf-8?B?c0FXamw1NERXZUFMV0VmQVhqNnpaTEdZOWdpOVBsb0JPSEpjREczNmNwN3Nz?=
- =?utf-8?B?OXNDVVEyaXM0MGVjeFk4K0twaUNTTXNtRmJtNm5RdVkwZ1FCZUcwb3E4WWor?=
- =?utf-8?B?bHJIUEhjQ2FxR0JJNGdkVVlsSnlya2pPZm5Rb0xXbXNCa2puR1VJTTdtU0RU?=
- =?utf-8?B?UWRpdmZvRDNrQ2RqS0pLM3NXc3hRTUhJeFNKNHFjRkhSMG9xdGt2VEdXVSt0?=
- =?utf-8?B?RTVsT1NLa0N1SnFYUkZpai80ckhpV1IwZ3hlUE0zZ3ZaY21mcnp0YzVZT0U0?=
- =?utf-8?B?VGQrNXJ2Q0piYi9UUXZTZThVMDErQ0NLdFYwQkVzNjQySUdodU4yd25nQzJs?=
- =?utf-8?B?L3pOU05wTDFVVnA2dy9QTkdNV0t1QVZ6N0I1bFlWOHpNZ203YitFN1FZcUt0?=
- =?utf-8?B?Vk1hbEhMc2VOYVVOeFIxZzFnQWp0d1YwMlYwUzlNa0s3MzBVTmZ5cGdrVU95?=
- =?utf-8?B?Sm10VlY1ejlyMzEyRTQ4N3lkNmIwRDBsdHkwYnEyTnllU3hRekdLUk52M2p5?=
- =?utf-8?B?T0RSTkU1dkNxZUFVWnJzMnVrdFA2ai9jcGl5d294ekdpWWl4dG5aS1hHN2lj?=
- =?utf-8?B?cWlDTGZCTktLcy96QW9xNmhrQkUzaHF5LytKSzNZTnJhUG52bzlXcHNLZDUy?=
- =?utf-8?B?RXlZSXUya2NXWFNxVXN6RlRzZHZYSnF5S1d2aStqT0lkZzNMYzNYSldNaGVM?=
- =?utf-8?B?V1ZWRzVCYlNoK2poSktYUlZEeUwvSGlqOCswdUF3SDBUUkZpWWc4RUlycmhS?=
- =?utf-8?B?ZWoyRGd2ODFSdVliTWVWamJGS01mcVg1djBFT2xxcVJVQ2JsaWZKZHpjR1Qw?=
- =?utf-8?B?NFI4SmRxVk5hU0RxcGg3V3hGOWNmS1ZpWGFOcDk4cE5sZ1JicTcwZWdSaStw?=
- =?utf-8?B?OFV0K0lDYzRnZjVOV0pWdmdXbk1GOXJxWEFzSHR3THpZblpRbU9KUnFVUXEw?=
- =?utf-8?B?R2tLWGdXN01uSGU0a3hjK2JNQTE4U2ZUSXY5dzZaM1R5bGlRR2JDWTRvaFF5?=
- =?utf-8?B?UytQcC9LWVpwWnNlZmFhN3BzVGcwK0JpODUzVHVuOHRMQU01RjRBaStpNVQ2?=
- =?utf-8?B?bkVkTXUrWmdmS24xNDZnczB6c3ZqdkNEVHA3SFVDM24zcnYxcUdzK3VCZHpv?=
- =?utf-8?B?Sk95aUZPYVZTRkpvMzlHeUlzeXA3ZnRnUzJyZnZWU1QwY0w3MzcycTA1b0Uw?=
- =?utf-8?B?bTNXRTREQjJkdkRoVVZBdkVUdzBnNUtnRmdFVFpnOHFQdEZxd1lIOC85NWhw?=
- =?utf-8?B?VkxkZmpyNys3cE5ZWHo2TVI5UFNzbC9vYTJ6TFphZG52NWc5SDFLcGZiQ0k0?=
- =?utf-8?B?bjNodVdNbEErK1JkWFN2T2F2UmNoWmRLVmFteE9ORWp2OGpSYjRKd1BXYUhK?=
- =?utf-8?B?L21DR3J3T3U1UUZEM2RRbExta3drbTN4RmVqZU9reWI2eDg3Q3NQb2d4UDd4?=
- =?utf-8?B?bVpGenhTS01kbE1LY2xocmZHQ1lLamtNaTJNRUpHU2hPWEExQ21mYTc2KzRz?=
- =?utf-8?B?c2s3RUNaRkdqVDlnZHZYcUg2bDU3d1h2WklQRGh1am1uUXhoVkJxTmNjbGdy?=
- =?utf-8?B?aUxKNG5rYVNacmtyVU4xN0JDL2I2NytaeWhjMER4ODY5c0dkblJ3NTNQaDlw?=
- =?utf-8?B?Q2VrWVNaZ0ZRY1hocHVTSHJMdXVROUpZRlRNSFVWT1RSTE5GeVg4SEkzcFV5?=
- =?utf-8?B?U2FWN1JVUkZNMThRdjcyV0tUY3dTWEhINzg4UlZhUTZjZmdaWStzbGhYRHR3?=
- =?utf-8?B?QTA3dkpUWUpvQktscVQvNUlFSlN3MTBQcmtlcGVzYlNoM0ttTGJJc213VFRl?=
- =?utf-8?B?RkRqbUNrNjFDTDdZMVIvRy9nbXZSZTFCUUVWczhMZ0FpRW9RMWRnUkJJWUcz?=
- =?utf-8?B?bmJjbnVQdmRDdHNFdVpmQ0hCbGNLMVo1dU51dkhDV2s1NzMwckUwVUVBTHJo?=
- =?utf-8?B?TkZybzd3MXM0cVhnekdCNGk4QTUva1oxMlN1WHRnYk5POVlIdjhXNElsQ2xT?=
- =?utf-8?B?TFpDQWJBTnRVaklEaDMxRXN5eHBGc2FpVGpIRlppVU1vV0REOXFGZzRGRm41?=
- =?utf-8?B?TG1PQXNSaHV5NDc2aWtXQlM3UE1rcHllL1NQTmV2VzRja2NVUThjWGdJWW5V?=
- =?utf-8?Q?MWbKaYbMHzmdmnIbci?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7e46c113-9bb2-4518-99e0-08df55bd9dbf
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 06:28:19.5734
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 56U2ROM+9HkIA1b6U2Hrg3rW9Ub2EIh9UPRPRYtTgOD2b9zy8TlE/jB+FstrG8lgAVp7j41Uwd32PRaW5+m1mw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB449639
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-On 04/12/2026 20:52, Vaibhav Gupta wrote:
- > Switch to the generic power management and remove the usage of legacy
- > (pci_driver) hooks.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This is not a pure refactoring, and the commit message should say
-so. Please describe the behavior changes in the commit message, so that
-whoever bisects a suspend/resume problem to this commit finds it there.
+- [Medium] VRF-local SRH/RPL segments no longer pass through netfilter
+  NF_INET_LOCAL_IN.
+- [Low] The commit message states the remote trigger condition
+  incorrectly: "An SRv6-enabled VRF slave can receive the packet from a…
+- [Low] The new `if (skb->ip_summed == CHECKSUM_COMPLETE) skb->ip_summed
+  = CHECKSUM_NONE;` lines in ipv6_srh_rcv() and ipv6_rpl_srh_rcv() sit…
+- [Low] The new check `skb_dst(skb)->input == ip6_input` in
+  ipv6_srh_rcv() (net/ipv6/exthdrs.c:463) and ipv6_rpl_srh_rcv()…
 
- > v2: The patch itself is no different than v1. v2 because it has been
- > resigned and compile tested after rebasing it over linux-next-20261204
- > and torvalds-linux at commit 8dac6df92a2e.
+--
 
-For v3, please put the target tree in the subject,
-[PATCH net-next v3], and post it as a new thread rather than as a
-reply to the previous version.
+ipv6: avoid recursive routing header processing for VRF-local routes
 
-Thanks,
-Tariq
+This patch changes ipv6_srh_rcv() and ipv6_rpl_srh_rcv() so that they
+take the iterative looped_back path when the route's input handler is
+ip6_input, and not only when the route device is loopback. VRF-local
+segments then no longer recurse through dst_input(). It also invalidates
+a CHECKSUM_COMPLETE checksum before decrementing hop_limit on that path.
 
+> On systems allowing unprivileged user namespaces, an unprivileged user
+> can create this setup and send a 127-segment SRH, overflowing the
+> kernel stack and panicking the host. An SRv6-enabled VRF slave can
+> receive the packet from a peer as well.
 
+[Severity: Low]
+
+Is the last sentence right about which device's setting matters?
+
+For any non-NDISC packet, vrf_ip6_rcv() replaces skb->dev with the VRF
+master before the routing header is processed:
+
+drivers/net/vrf.c:vrf_ip6_rcv() {
+    ...
+	if (!is_ndisc) {
+		struct net_device *orig_dev = skb->dev;
+
+		dev_dstats_rx_add(vrf_dev, skb->len);
+		skb->dev = vrf_dev;
+    ...
+}
+
+ipv6_rthdr_rcv() then takes idev from skb->dev:
+
+	struct inet6_dev *idev = __in6_dev_get(skb->dev);
+
+ipv6_srh_rcv() gates on min(devconf_all->seg6_enabled,
+idev->cnf.seg6_enabled). That means the slave's seg6_enabled has no
+effect here.
+
+Remote exposure depends on all.seg6_enabled plus the VRF master's
+seg6_enabled, or rpl_seg_enabled for RPL.
+
+Should this sentence refer to the VRF master instead of the slave?
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index ccc549de3c8a0..2e0d247366d26 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -459,7 +459,8 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  		return -1;
+>  	}
+>  
+> -	if (skb_dst_dev(skb)->flags & IFF_LOOPBACK) {
+> +	if ((skb_dst_dev(skb)->flags & IFF_LOOPBACK) ||
+> +	    skb_dst(skb)->input == ip6_input) {
+
+[Severity: Medium]
+
+With this change, do VRF-local SRH and RPL segments stop passing through
+the netfilter NF_INET_LOCAL_IN hook?
+
+Before this patch, a VRF-local route used the VRF master as its device
+(or the slave, for strict addresses), so the IFF_LOOPBACK test failed.
+ip6_rt_init_dst() still gives such a route ip6_input:
+
+net/ipv6/route.c:ip6_rt_init_dst() {
+    ...
+	if (res->fib6_type == RTN_LOCAL || res->fib6_type == RTN_ANYCAST) {
+		rt->dst.input = ip6_input;
+    ...
+}
+
+So each rewritten destination went through dst_input()->ip6_input(),
+which runs:
+
+	res = NF_HOOK(NFPROTO_IPV6, NF_INET_LOCAL_IN,
+		      dev_net_rcu(skb->dev), NULL, skb, skb->dev, NULL,
+		      ip6_input_finish);
+
+With the new input == ip6_input test, these segments take goto
+looped_back instead. LOCAL_IN then runs only once, for the first outer
+destination.
+
+The final segment address goes back to ip6_protocol_deliver_rcu() via
+return 1. INPUT chain rules never see it.
+
+Here is an example. A host has seg6_enabled set on all and on the VRF
+master, and has the INPUT rule "ip6 daddr B drop". A packet is sent to an
+allowed local address A, with an SRH listing B in the same VRF.
+
+Before this patch, the packet was dropped when LOCAL_IN ran again with
+daddr B. With this patch it would be delivered to sockets bound to B.
+
+Non-VRF local routes on the loopback device already behave this way, so
+this brings the VRF case in line with them. The same applies to the
+matching change in ipv6_rpl_srh_rcv().
+
+Could the changelog say that VRF-local segments lose per-segment INPUT
+filtering? It currently only mentions the hop-limit check being newly
+applied.
+
+>  		if (ipv6_hdr(skb)->hop_limit <= 1) {
+
+[ ... ]
+
+> @@ -467,6 +468,8 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  			kfree_skb_reason(skb, SKB_DROP_REASON_IP_TTL_EXCEEDED);
+>  			return -1;
+>  		}
+> +		if (skb->ip_summed == CHECKSUM_COMPLETE)
+> +			skb->ip_summed = CHECKSUM_NONE;
+>  		ipv6_hdr(skb)->hop_limit--;
+
+[Severity: Low]
+
+These lines are inside the shared IFF_LOOPBACK || input == ip6_input
+block. They also change the existing non-VRF loopback path, not only the
+new VRF case.
+
+That path already did hop_limit-- without adjusting a CHECKSUM_COMPLETE
+skb->csum, which left the csum stale:
+
+  - in ipv6_srh_rcv(), after seg6_update_csum()
+  - in ipv6_rpl_srh_rcv(), after skb_postpush_rcsum() over the new IPv6
+    header
+
+ip6_protocol_deliver_rcu() then subtracts the modified network header
+via skb_postpull_rcsum().
+
+The commit message presents the invalidation as part of newly applying
+the hop-limit decrement to VRF-local segments. Could it also say that
+this fixes an existing checksum problem on the plain loopback path?
+
+The note below the changelog says net-next 47f89dfc930b ("seg6: update
+skb checksum when ipv6_srh_rcv() decrements the Hop Limit") fixes the
+SRH side differently, and that the merge drops these lines there.
+
+[ ... ]
+
+> @@ -618,7 +621,8 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  		return -1;
+>  	}
+>  
+> -	if (skb_dst_dev(skb)->flags & IFF_LOOPBACK) {
+> +	if ((skb_dst_dev(skb)->flags & IFF_LOOPBACK) ||
+> +	    skb_dst(skb)->input == ip6_input) {
+
+[Severity: Low]
+
+This is a plain load of dst->input, both here and in the same check in
+ipv6_srh_rcv().
+
+Another CPU can write that field without a lock while the noref dst set
+by ip6_route_input() is still in use:
+
+net/core/dst.c:dst_dev_put() {
+    ...
+	WRITE_ONCE(dst->input, dst_discard);
+    ...
+}
+
+Other lockless readers use READ_ONCE(), for example dst_input():
+
+	return INDIRECT_CALL_INET(READ_ONCE(skb_dst(skb)->input),
+				  ip6_input, ip_local_deliver, skb);
+
+lwtunnel_set_redirect() also uses READ_ONCE(dst->input).
+
+Would KCSAN report a data race against dst_dev_put() here?
+
+Using READ_ONCE(skb_dst(skb)->input) == ip6_input in both receivers
+would follow the existing convention. Either value read leads to safe
+behavior, so only the annotation is missing.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-ipv6-srh-vrf2-v1-1-422e7756101c%40certik.com
