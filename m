@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.62
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834535;
-	b=HHz8cQ4W7feK+dyq20CUivn6Pe7WZ7kzWEsjCLztl0yqdsId7LEqzNqHtmDQE2g8xxNz
-	 94QSwUMXN4BtzfBqcrcpWDC2fCxj2AMQpJi5tZlV24m4XBZF8WJnioNLL8nVxf8o6jYtn
-	 tnbdznHE3wiT7cqM7C28p61dBShbcekicEzsW38ivf8Jy1UjjSAC6uZQ2HzyEPX9DAhkC
-	 fnR1UiwGHWI7QIRyMIeaGLTJ1qelq/mh4e+dWW72n24OJWazyrHDxXKjzuX3tsQvbbfhS
-	 nVZmCVMQkkm/vV4w8F98kJzew0opT0Atf212mqyKXsipP9NOIHyEIngE91Q2uTdXdPw==
+	t=1796834583;
+	b=E2cNehCFMReBiK+5eqIkht8Rymcwd1rN42tyla6zWninMBIebm35Kd/rrtdtQHl+3Oib
+	 DbPBJKJCZOxJ7pN175WPZeMUlic+YplHN9g3kYaxyZ+wa9LnyzzLOVVcEFYT9blA0wjWm
+	 BiIxE3FF75sxdi8NXewMTtv0J40CTJA12vIXbMUi/2sG3/d6w3j+FGbuGlauMA8YjMpxr
+	 8H6jmyazz0zoo5o6fHWiEBi4xHoS31mCRazCYoaczjMH2/QgqxlQnQk6XUxDyeoeu6hiC
+	 Wv0W1AtViGz7FtsbzCgN2gPFnLs7NYGRJ/l39PhBsKeLqXNZQVXwS1SkRJG1lOAC+Cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834535;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EippUnBJPKH/GXYHs56zv/4ZHRosJGniyaUCQl3BI+c=;
-	b=UbBiCH2yIEBVzluWdRYZ9ngMPSvCMgnfd1n51EYjo8n/JyowY85RM/chDrLXz9i3KrNt
-	 s4MBE/aSBE//prevaJysC5Lk02RWCgn+8J2bTAzMtal+KOIFeTYPkJ2niG/unonCStsz2
-	 vqxmsyeLut/yUlJ6rPad/kfovpcP9bj5nMsYlUdbLj2Pn0bjG1yZ2X+xkMasZCxqDB7EH
-	 E/NUwUacybLKQjkQ1YarlgH8C+Yw3X2iqX70UvjG1NzdNzDQjJa6CSA3lKCc+Bqv1TXxO
-	 yNVxQpxHfU0d9e2Y3PjGwFoEMq4pTRkrFLGQt8P3u82hyp5lp7kYK4M45Ot+L9ZQUdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834583;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
+	b=YpF1qIOhuqc0KCRx1MHkLiPRVL9B2miDw83RrJ7uuldprL+94/JDPg5p5eb2GCLnjJ1Q
+	 VSQFSW3E+WGTpYr5SFLuMEN6tX49Fu160j7UBSlNozXjEDgTGvT0PDKHR6re+kPkfr7a2
+	 L5FcCYn2FgG+NRd6H7DNY3Bn2u5PoRgZv59GMGSEOcquDdwe9MngxQEwcZMs2bJBXdPYY
+	 nkDWewj4RKcHhd7fPZQGL/NHU81UN0mUddwyy1EQIdK9Y1O7tN/OTPdYRkG+04rrUUu9k
+	 YU9Wpr1H121nJ+KRIrmX+RWY1i/vH/u/mwgOMDIkTKIqQRuUU/XS/y+Ls/hDoSMgHLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UqndrI6d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.62
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013062.outbound.protection.outlook.com [40.107.162.62])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8ZJwou+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B19E606A695
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 16:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B19E606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B996606A6A6;
+	Wed,  9 Dec 2026 16:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UqndrI6d
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=szzT/7QN6fisdspHEDsOe0wuw7jpYy/4atQMNgh7Ay5dgvKFxEug05qzOeyt9HNJNY27t2XVn9QnnLV2gFREQu/WgX3B3JuXH1GHe0naxpxmN4LaDMir3hu8KvpSaNi0u/cknqKfl+a4ocYp/mXqV2pJUVIS9UyMk6MIKwWS/Sf7TZ377sWQLIm9BRBhMeyjOQy7XthZ6qQjfLRb54upVrUWCQWkwSiISgftXw7P72y2g9LBmdLNVzCxUGz/1/2YrsgSADybGvlj42y6b7mbqfVa4NcLh5BmdzAMK1OH6SfYaYNCUEbmpnbwz9L93dEAM3KrqPpS3+KCB4HfPNkKWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EippUnBJPKH/GXYHs56zv/4ZHRosJGniyaUCQl3BI+c=;
- b=fwiKxT5KJmZqke4RPiKYZSb9nIyyf0ju1DmqjyHPsTcmapKScmrpm1+5Dao0Ntk27rHvyBAuJMWa9jDhZRE6+SPUO0bpy9nY+wlfKpE0W60SQwN/Tniy5oABykhnuSXq9BLza6XCKwKjvLzI6Vpr4r1iLfIDd6+ZiSCmiMa9uI5pcs+hskUT0o+uVTmx/6o+qkLvAAWAq2vlJkXt3u87aXXyM9AnZTE2kI/+U34XNcKXC/8Lf6fHeTLaqwOu1d3qRFFd9bhisgIrZm40SgSjQm7nqePm4cRjh/Zla9abp1V9NPpwQjSP15zrfDu09s7O3KM9j4cQtTsDPlSWy/vkgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EippUnBJPKH/GXYHs56zv/4ZHRosJGniyaUCQl3BI+c=;
- b=UqndrI6dQzlLtn8OR5FhX1TuSkkrE003FfK8T/9X6nnEH3AXY70Sr+XYcgGQf3myZSxMlrCdM7k8+rG2HNfDoyQwLEK4P2/5B9OFloVVmIsOAbp8lrvrEDs7vZmSSEi4iXna/Oys9LDSbk0W5BJx6Tv6FMYS7fyoHYX9TrJGhGO4qCis1h8ykLvaUfyU6dsw+3sXXZwvVbfArUaYnQufv9IPwNI4XFrqoBGi7aGkzPuHau8rGmXGAXSzR8lWJ5sm3VSGfa1jLEfsnIgKc38dgvgxRGqheQUltqYqt/uj7UYSelPB/lrNuNP2yQ9pfkfBPA+hc/rVWa08WY4aADCKvw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM0PR04MB6834.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 16:42:11 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 16:42:10 +0000
-Date: Wed, 9 Dec 2026 11:42:02 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Sam Agazaryan <samagazaryan@google.com>
-Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Leo Yang <Leo-Yang@quantatw.com>,
-	Bart Van Assche <bvanassche@acm.org>, netdev@vger.kernel.org,
-	linux-i3c@lists.infradead.org
-Subject: Re: [PATCH net] net: mctp: i3c: fix deadlock on device removal
-Message-ID: <axmE2giLzAfJK432@lizhi-Precision-Tower-5810>
-References: <20261208075450.3594767-1-samagazaryan@google.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208075450.3594767-1-samagazaryan@google.com>
-X-ClientProxiedBy: PH8PR02CA0027.namprd02.prod.outlook.com
- (2603:10b6:510:2da::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8ZJwou+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796834583;
+	b=n6VIPi0vdUwGSn+SvCUfVu9IW0m0Mn10JeZerU68ZwvRg9cDrTS2uloIIbNVj0ygZYZk
+	 lftgDsO+R4Bf0D7xunWvFvTikRquoEpfgZem45S+T/5Xjx+Z8G7/TgXUR0/J/huuDfqIh
+	 AjpQyB5iE/DajDRdcNyRWtHucPw4TTAVabADCaI3R2VD+uRQ/RSo89A1EIAiqhl4XlcVB
+	 4ArFGw5N0XJ8XVIHVltcmVGlY3Ygs5SNLgcGlIOYmaRq3rcHjE3ob/FgQWW21clh9OFy/
+	 toqpVgHTzsbLQHWAS+8hhKPbYPIhxEtR53Fo0pTohA32dwvubScPmMCIi5pLXFiJSfw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796834583;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
+	b=y53HTWSlqH70dzfOpLHrcCSEpoUmjAUZMEroQwR2F4MJWq4sUrR3AvvQpU2o8If5+K3z
+	 FVpiUS5aPiGDbxEyXhAepuC2EiCtoIIUcC+99XWIxF3HLVJEMRno6oREWM5pXFi8ZuCCJ
+	 f+g9S6qIqRJTSNYx1qKEF3gAWhO/SEuBNNVy71mZk4b5bXG2ZWJVsnEFMCAJ4hifMJ9JU
+	 exNfVXhqy+VulHhxmX30N6WAwrN1n/1GVOwqxWxdR59JdHwNRUB9/b6HZUc9i3oZPvrwG
+	 u4bNpZAV4Vvk8C2/OyIDZlTN/r0TxZdNnDSlFB6kn54j6+fXbRx5tNRGhXYH4Ab5yrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 532311F0092B;
+	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834583;
+	bh=xClH9MKMNJwDQNpOpKC/cb30SEdS7BBm/JNSfzK8p5U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=i8ZJwou+985uGS1H6G4O3fXPmioMNl/qTTrmoQRVoeUbdVYDSr76hbGEcgyr+U0s3
+	 9DpyowAAbXwWzZw3eBCXEV/u0K4Ox1R+J6cYYcOYCeVMlPZEkizZxih4hNN49CxxlJ
+	 xY0u96ZNpyG3bCCbV+7ol74y0zKRyCC0efs28N71BDP/PM2NlqdtFR+nGzsmosyrBp
+	 dM2mWV8lRDyrCdux2MQeLbKvkS2VLyu1+DL70P5M8tp7r3d4JAJ2Cgrq7ciTTHqQlo
+	 mzU/E5IoH/0uCQzrIVlLvYk8MDzFxfIacP18LnlOAxyteMa28fHDbWUUQv6pN2gxXS
+	 avO14xUeAiN1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 90F6651A6D;
+	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
+From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
+Date: Wed, 09 Dec 2026 08:38:45 -0800
+Subject: [PATCH v2 5/9] selftests: kselftest: Run harness teardown on
+ ksft_exit_*()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,137 +83,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB6834:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f6c5f25d-adca-4c7b-9a3c-89226f846a28
-request-id: c5567a29-df03-411d-2f56-08df56135ec6
-X-MS-Office365-Filtering-Correlation-Id: c5567a29-df03-411d-2f56-08df56135ec6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|19092799006|23010399003|10067099003|56012099006|261022105027099003|261009221727099003|261022115727099003|261009221227099003|261102123227099003|261009223027099003|261009220027099003|261009223327099003|261021123027099003|261026140227099003|261028144727099003|261021121427099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	NlPYeBegn81R5rGsq3RjQwXRtEpIer414TDXr3Yyg2nEIgXoSCriATgK6paYLMZeExjNkUZeOO7UBTVu5Cnx8SBiAvxVd1rfpzuSADQKyRKINlKChHj3wboPzTUcgUl3aNT/h6kqfWD1XexqBw1YwNuKGU61iLvjG0Tq2u6eK3+g4qBQiXNSuIaBHr7RL6SW6eHBdiRZITzxyRkcCnKaTDW7F+A1DL7hkNfwmkKbT7J2u2Dz8tJBo+XDxJjtxB+/QY3i1fmY2cMO0qaV/RS3lIlAUeeQ/ovgWpsLD3G99mHlfNLu/znXNZStr2jFRzq6zXYF6uJmm6uO8cwGUhmgnSgkBg5TGr2rbDN29SoP3er3lAi1i3yE0B7aBX3Cbo/aRztCplRa8V2R0uLUGfrbttgeYcWEC07fe3HI3zJQOYgeshCdLSDPdUs/8hytbfvr6B/q0gh/hOZUjAzoyHzynbORKA2OW6sO1Ue/AN6zkJbcd2xkulE/tosG1ZIQLvZZEKf+reCpCm1t+Om46u0SNbbI2vZzL1nwfTCyLIdPNkbWfos0g7m8pxWyrfePqDy72OaHZ2K5rqGAw0vKW6vErvyQ0YwCWTrl6lBfLMzwceJ920oVFrKJ4z3t/zDuNyXADep1AmCcugaV+yG9axWnzksCDdoTmaLnfOlLECFb4Lg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(19092799006)(23010399003)(10067099003)(56012099006)(261022105027099003)(261009221727099003)(261022115727099003)(261009221227099003)(261102123227099003)(261009223027099003)(261009220027099003)(261009223327099003)(261021123027099003)(261026140227099003)(261028144727099003)(261021121427099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ICvTKnj+AQvTNrGborNPNGYD0ed/kMY+P3Zdw6+qK60E2gi9aRqjAVowRdNg?=
- =?us-ascii?Q?dvBcjjSXfXGKqi1Qb1BaWrUbdmpeW53Ylv/hGznJWVVOExOTuTl+/cIzbu8S?=
- =?us-ascii?Q?vNgYV8P8Fi4wD1dBD6oEQOe9dPB0uiilV8RlG9VFvMdw27j+USM/mIjKJ9Pb?=
- =?us-ascii?Q?kdIScZfpmJnuqC9RybxZ0Z1WPM6TH9K9Dvqe21LTd5YpZI/dgFyZybn5ZRW7?=
- =?us-ascii?Q?NHalDY/OTnRlkcWeb6+Oe6Dzf03ByJmjh1hLW/p4PFz5jDDnKKRaEyf8CbJi?=
- =?us-ascii?Q?a82c13nGWnuFTKwilKxt8deLK9y32FuP08XIJ/bnlrBrVYLZ5cqkFLTGi6Mq?=
- =?us-ascii?Q?bokyWlJIjgHF/oD14ie/ZUEqphIWGliSwjVmvSSI/VlnrCmHwMlJ1ku+9yJA?=
- =?us-ascii?Q?qbBxLR29pGSkZB7nShlhzfYOppgI/JDfDfX0vBSHhZEPcx6elzQgFzOzSQx2?=
- =?us-ascii?Q?VxZPS19r0frQcbClDPqkV+iWoGodc+8Yg/oRBJyI/e4xb4JQr4Zh5xbNsfZ7?=
- =?us-ascii?Q?3DXHDUZTnZA2RUvNsIk4izYNStsIzKcYf8q26HDFBsDa0SAXnCCvxzDJocQe?=
- =?us-ascii?Q?N7YGJa6RUbOy107T3Bt4jVQdLx3TtNIouK81Ct3Mo9cx+KYBi/fgQXVyXDsD?=
- =?us-ascii?Q?/5+xslUgnsyQGOwK1nzkyM4aWgxR5byfQFtrua5Nivmy4hRVYcvSEW0A4SVi?=
- =?us-ascii?Q?yvCZCi+FLhRRIbOgd2ZTOdpz+EsrATt99or7l38RE4QRTcdkOjAs4JmLXzZt?=
- =?us-ascii?Q?4+WgaEcW9X7hcufAPdm/3v5XWGR8btY3j3+avDALnDQbUAwqyy6BGfbtQ/le?=
- =?us-ascii?Q?cgjZyFzF5qPM9rZSzMxP1kiz4+ScTxUJAlXD84MS1CBDu3V7pSedhS7FpoyY?=
- =?us-ascii?Q?Zk8lCjsNaWepliDhq5phIqYYwO8Rxjbvc+vnCHDBQYr3hzaPVYfvfPwZl3KR?=
- =?us-ascii?Q?42mTLe+m5mzTcOPrZDzLOzY+sFHe4kuDsf5eb6U5SEpGP0Wtgu4rNgZKrif/?=
- =?us-ascii?Q?aobYlpiv3jE7QrdgblX+g1p7Ew1n6NDBNhctrWoVbMl5a/RN2Ts0Qs5777VV?=
- =?us-ascii?Q?jOJRKcpdDbjLDx+PF05LlJXP4jYLeHtHJPVE7+K0hz7Vgp7bYSzgxEUCHNIk?=
- =?us-ascii?Q?t1rrZIv9aRhJhnTnLPHuTcfDZJ2OOdgaAfQGnVCnYzyhvisPMn229I4AvXPQ?=
- =?us-ascii?Q?qE5XwrDEN/eZ5L24xR/rO8KDXf12sXNKRzQMHx9JerWV6e6w8SoK9d4ynS33?=
- =?us-ascii?Q?OygirhEosdJYa4ORLEPGPOEPrW9DVfv0Nka+99Ea/F8OQoegeNyV9S0XXMHI?=
- =?us-ascii?Q?KMIZQstE/IjTRAjH4GuB0C0hzX7gWfyQp1MtAfbPn9Ipu8rwurhKkS1EiPfK?=
- =?us-ascii?Q?8ZdtoiwHXnEoBWaRVEzKzSEIf+rmSRwEY1fjBGhy3iYomLzM2nGPv2BN4YKA?=
- =?us-ascii?Q?3Df5WOv6FzZJ1r8NS3gEyXKrJTsS3qdIScVeRLOaUsd4iEWCYcrMldGZZ9xX?=
- =?us-ascii?Q?bxM07nZ4sfMuLNOiIUKC/669kbHQzSsdQjuUEdJrxbMD4AtdM+5AVy8036ad?=
- =?us-ascii?Q?Q+xPLGJnzyvij9gMmOxHx77KwLOpb0GPPqtOfCb3qygAVL0SnXNxyaGiBh/I?=
- =?us-ascii?Q?IJhf28A51X6rZctxBTq2l++SallNbL57Ha1sdtNfgzLeUWagjvdsCO3NSQx6?=
- =?us-ascii?Q?NzHOMcJZNIbNeWMhMeLhJMwYaxubemrgipOzQ3nh1YEHIFMb4yNA8LtzK9JB?=
- =?us-ascii?Q?xBeIaCVcGWlAArKG28zJ0B3tIz39b9RwIeCSliCOJKkRqf2B2EjY?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5567a29-df03-411d-2f56-08df56135ec6
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:42:10.5905
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qUamXUsTkDXtshksXWZOcZFWAwETEfowcwEHhlBXx1yM4/Z78C35pfwcjPqevukqncgTPH2QRsOBoVcQrcOvu5Ii2hCJUI6w08zDYNUCMJcnhVd0ONnq2T6jzKuLgGbl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6834
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-5-fa01689bdf1a@google.com>
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
+ Davidlohr Bueso <dave@stgolabs.net>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, 
+ David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+ Ackerley Tng <ackerleytng@google.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=2213;
+ i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
+ bh=2fNsBNPcdJUCaJ1nrZzLqC/2AD9x3Dk3TUPV7/+0h7M=;
+ b=/G+Mq6lG0hpYqvw7Z2XY7A113H7M4FbIiyFNWNWbLJvDvwVd7TOgzSxC/eCSlenPLCV75ADat
+ /USqfOpuojbAFvuySTLDGkbv08NioBw4Idgy1rFaU4wYpFo+mRGV5UX
+X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
+ pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
+X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
+ auth_id=649
+X-Original-From: Ackerley Tng <ackerleytng@google.com>
+Reply-To: ackerleytng@google.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 07:54:50AM +0000, Sam Agazaryan wrote:
-> mctp_i3c_remove_device() takes mi->lock and then disables and frees the
-> device's IBI. Both wait for an IBI handler that is already running:
-> i3c_device_disable_ibi() waits for pending IBIs to be handled, and
-> i3c_device_free_ibi() destroys the IBI workqueue. Since commit
-> 2d2d4f60ed26 ("mctp i3c: fix MCTP I3C driver multi-thread issue"), the
-> IBI handler takes mi->lock in mctp_i3c_read(), so removing a device
-> while one of its IBIs is being handled deadlocks:
->
->   INFO: task kworker/u16:0:510200 blocked for more than 31 seconds.
->   Workqueue: 10-20a0168000f i3c_master_handle_ibi
->   Call trace:
->    mutex_lock+0x3c/0x50
->    mctp_i3c_ibi_handler+0x124/0x2e0
->    i3c_master_handle_ibi+0xc0/0x150
->    process_one_work+0x178/0x3f0
->
->   INFO: task sh:526818 blocked for more than 31 seconds.
->   Call trace:
->    wait_for_completion+0x80/0x160
->    i3c_dev_disable_ibi_locked+0x7c/0xa0
->    i3c_device_disable_ibi+0x38/0x70
->    mctp_i3c_remove_device+0x2c/0x90
->    mctp_i3c_remove+0x34/0x50
->    i3c_device_remove+0x28/0x58
->
-> mctp_i3c_remove() also holds busdevs_lock, so the tx threads of all
-> mctp-i3c buses block behind it, and MCTP over I3C stops on every bus.
->
-> Disable and free the IBI before taking mi->lock. The lock only needs to
-> keep the tx thread away while the device is taken off the bus list.
->
-> Fixes: 2d2d4f60ed26 ("mctp i3c: fix MCTP I3C driver multi-thread issue")
-> Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
-> ---
+From: Ackerley Tng <ackerleytng@google.com>
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Some harness tests call the low-level kselftest exit helpers inside
+fixture test bodies or requirement checks. Calling exit() directly from
+those helpers bypasses in-child fixture teardown.
 
->
-> Notes:
->     Tested on an AST2700 BMC, with a test-only delay at the start of
->     i3c_master_handle_ibi() so that IBI handlers are still queued when
->     mctp-i3c is unbound. Without this patch the first unbind hung, with the
->     report above. With it, 16 unbinds on two buses completed while handlers
->     were queued, and MCTP traffic resumed after each rebind.
->
->  drivers/net/mctp/mctp-i3c.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-> index 5f225999d715..15a2d670cec8 100644
-> --- a/drivers/net/mctp/mctp-i3c.c
-> +++ b/drivers/net/mctp/mctp-i3c.c
-> @@ -311,13 +311,16 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
->  static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
->  __must_hold(&busdevs_lock)
->  {
-> -	/* Ensure the tx thread isn't using the device */
-> -	mutex_lock(&mi->lock);
-> -
-> -	/* Counterpart of mctp_i3c_setup */
-> +	/* Counterpart of mctp_i3c_setup. Stop IBIs before taking mi->lock:
-> +	 * the IBI handler takes mi->lock in mctp_i3c_read(), and disabling
-> +	 * or freeing the IBI waits for a running handler to finish.
-> +	 */
->  	i3c_device_disable_ibi(mi->i3c);
->  	i3c_device_free_ibi(mi->i3c);
->
-> +	/* Ensure the tx thread isn't using the device */
-> +	mutex_lock(&mi->lock);
-> +
->  	/* Counterpart of mctp_i3c_add_device */
->  	i3cdev_set_drvdata(mi->i3c, NULL);
->  	list_del(&mi->list);
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
+Route the low-level exit helpers through the harness exit helper so
+that active fixture teardown runs when a test is executing under the
+selftest harness, while non-harness tests continue to exit directly.
+
+Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+---
+ tools/testing/selftests/kselftest.h | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftests/kselftest.h
+index 093f6c2648f4e..3428c2543f127 100644
+--- a/tools/testing/selftests/kselftest.h
++++ b/tools/testing/selftests/kselftest.h
+@@ -397,13 +397,13 @@ static inline __noreturn void test_harness_exit(int exit_code)
+ static inline __noreturn void ksft_exit_pass(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_PASS);
++	test_harness_exit(KSFT_PASS);
+ }
+ 
+ static inline __noreturn void ksft_exit_fail(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_FAIL);
++	test_harness_exit(KSFT_FAIL);
+ }
+ 
+ /**
+@@ -440,7 +440,7 @@ static inline __noreturn __printf(1, 2) void ksft_exit_fail_msg(const char *msg,
+ 	va_end(args);
+ 
+ 	ksft_print_cnts();
+-	exit(KSFT_FAIL);
++	test_harness_exit(KSFT_FAIL);
+ }
+ 
+ static inline __noreturn void ksft_exit_fail_perror(const char *msg)
+@@ -451,13 +451,13 @@ static inline __noreturn void ksft_exit_fail_perror(const char *msg)
+ static inline __noreturn void ksft_exit_xfail(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_XFAIL);
++	test_harness_exit(KSFT_XFAIL);
+ }
+ 
+ static inline __noreturn void ksft_exit_xpass(void)
+ {
+ 	ksft_print_cnts();
+-	exit(KSFT_XPASS);
++	test_harness_exit(KSFT_XPASS);
+ }
+ 
+ static inline __noreturn __printf(1, 2) void ksft_exit_skip(const char *msg, ...)
+@@ -486,7 +486,7 @@ static inline __noreturn __printf(1, 2) void ksft_exit_skip(const char *msg, ...
+ 	}
+ 	if (ksft_test_num())
+ 		ksft_print_cnts();
+-	exit(KSFT_SKIP);
++	test_harness_exit(KSFT_SKIP);
+ }
+ 
+ static inline int ksft_min_kernel_version(unsigned int min_major,
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
+
