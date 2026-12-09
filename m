@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796829838;
-	b=SmviSmcSumqMTRWv54RK8V/44IYdqM4DOYfY/bievBoWUD5xn9QB5mMGsoEiDwY5C2Cb
-	 PQOpn7KIS/mbyLWVSVbrI4kurXxBH5KoYMc6ZnOAqVeupy2ngZc2yQjdMbkkz5t1Wgzy6
-	 hVZhgMFZzhrXEedQfx+74uBX2SyN4xu6MCeB9jkEd3F3xKCVAGBZNxTZy3CueCm7rWqHc
-	 7fYbFedBwruh3g9GkhM+q2caAXsdMtQ5dS5LFyr+5BqeCS7K7NFCjEPFhY/Bx42CJsTMz
-	 /HUciGaO/uWHVc02OiaKFDvA/cz1g/3QJSQMk7CjIVoAMiaJ8twl03DAnb8CK35Micw==
+	t=1796829907;
+	b=Uh4lAIW1FDfST+gLYg0BFMAadTrNUvrhzQko6cmMrO3ZzUbOXM91EEgXIMBCEmU0+41w
+	 F+vMusKmUCjrMOOYsOjGjkXv+kRYAmibusj7R9pE8LZWpHp56UEaKE3ptpoWXe6dWCauZ
+	 WXSpte6Cto5QrAoZUW5oqwHs59/rQVmRipWE0YFy9pQJnfc8+71F91lckx3Cjx772gNty
+	 adiS0PdfNU4vn+NJHoKKkpygYcOaSzp/4dbMs9PIdrUSBB1mzI+XbDjatN5w3Y9UxLv7p
+	 dsCs30VNWWQqTqWtV5mhz5TYbx2Nld9joI9yUqeUQM7cmlW/gYm3CJt6Jzv0tTKzneA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829838;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	b=cNPZbitUC+e50Aele8lZ2YcdZ+xJpttKCxOwfP+NwMRymZZfXtvi9BEs/vxrUuED0aVX
-	 gML5Rd9W0TgQ+g5GFxT8YLG6+kv91w1VsZ3Uxpl5Hi4mHDLiuUv0dYRMBHanZv24uKNtU
-	 4sht2qJo3Vg28N2fEjSfUnzgMWO/mg7HwqL9a3slO84482hZZIQoeoy7nWsh04ozFNkTk
-	 L7VAfee7cAn+BTIl3SO0xVw+1lzlBQBJXQ44zfDxQdGLnWOKPfygbT6Kxg/qZikM+sDO7
-	 rtOKxoxNx/I7KTNVKcVgaWqI4PLYlACyKOjFzrH0vo/EBbxMMuo0IZ2iI3l4Ho0NuIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829907;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
+	b=DgImOd3rYZ1M98PShJxBpqBXyAhSnjb9L7wI+t61ml1zS5BHYYZpPQPZO3g5XzEZEHM3
+	 eDn8DkNw2WLjcwb1/Uc6RHuI2+iLvj2fNI9juc/ciPLx0Sw1ZCkBiMsdnXRUudiR0HBcN
+	 +rvpAsq8OiuohSYI+eOlo+O99euJ6brLIBr3aannRa4vb8LbCZa7aEO4G3u6r1LlR4cxg
+	 dDFsQC5eJztgu7XhU5Ly+wnfXNh7ncEL+zciIj5WckJ6eSaPIIc6ZyEkVWAio3UyjVCMx
+	 OF9p8G2N/pDQ+I+BhguaTlMAdQOWw5cU6f+Hz1oif3s0LkbNNDFH8fntQvDq+OicltA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1fnmoBK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC95A606A32F;
-	Wed,  9 Dec 2026 15:23:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1fnmoBK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796829838;
-	b=0CE+eF2nrxIcbDjKTDK8miGJdjBuwxR75KJ2PYcvyFRt1zSjGe/t1qPNtxG7QOuBI+ok
-	 qKlyYoG987tQUGK4dzSRI5VrsAXeromtjHrDiF0sdDMYoDMxj4AgO+8u7WcfbLRUaQnnt
-	 m/VGI4ZA/vOCjk8m6yr90EwENSE3A+LuuqjEBfN1INckd864O8R8/epvKgt7RBCrQiz4O
-	 xj+yd8EAbpjy8+iXLOi/MU95FmF0VvgIWYivprcyfEoQTJFKBrBpnw4vdZLQWpeMrE+BC
-	 Pig4MkqgbaUGb6WaLvmRG0KcK/LCXCkBm/GFM4Pl4+qV5wsouctc+LQTLjgJ437MH9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796829838;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	b=ofG+RMZy28l3JsLtKn0AmsCn7iBOo1Pnkto94yhn3/GM9qP/XpzvMCtewYVN4IpmzVzU
-	 cgeX7vXnSgHfyi/NanNCobxQ4Hqp+m9KSDk+JE4p1DSe/cMAxZdWZE8XNAfaz45npMGEv
-	 CkAGA53jUp28DG3omlXEK8KFqQkujTVFMTafShmk4+lijQ0UKouQENtJc+w/AqZMYUg34
-	 N5EiHpwsFRFrAhVuUxNeQdzeesAusIT2gXxYV7tHTDAlucAiIZcdzOiyFqrMUUa8bqM3l
-	 GLTzoUzpbLMP/mJD00SEUqKPacaC82VT2H8/KaAanguQt7eiZT8ZXdupseYVgEmb12Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxCOlPev;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C33451F0092B;
-	Wed,  9 Dec 2026 15:23:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829838;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X1fnmoBK/FRpp2JZZo1cSVnB4nI8zUkMEQuWslFaEUelw6Ifyxsq2MvnqkMUcjGtc
-	 RsWlU0gcl5CMK2hDOHZRPq4eXugnNlJmDpHwBqvx17xVGBwd5JieEHxVwhNjIGsYx9
-	 ZNtm400eECRRs7+xBq1e7MlS+uFw7UwCsnhjqs3N54sc+9SbeXGL/d2ZJpDcWdK5lw
-	 grriuESpCepDupl4qv7+ZHh42gsd7G/HfUnlppALr828+Sq8wpC9wo0z5bRV5QqSr9
-	 E8ktWb5DuZFJ6fig188KVvEKuxie4WI+/wlIN/VjYHBSdf2SXgM4CauipOOIShW5LP
-	 Q+vpFaeP6hnWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 428C0519ED;
-	Wed,  9 Dec 2026 15:23:57 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:23:56 +0000
-Subject: [PATCH net v3] net/smc: deregister the MR when SG mapping fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8013E606A6B8
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 15:25:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8013E606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxCOlPev
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4f4095a7aso10720657b3.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 07:25:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796829904; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nRsOeGTBnkDuWMvAOjMFBj3ijYuM446AnLQv7YMl1bAuUnAc3Nk/fFjavFGZaq3Tox
+         yKNDYYLO3pn70sBcs9N1AYlAOdYExT6ljbdJhHdQrHc581Kcf4Xvp/rHur85z/7aBr7y
+         aN/DrRDeNE0ilqXIZgvpRuhBnWwgOgbmy2xbQ0cKOJuCXu6d0GLsyUFDqkYIxZ+TGWCD
+         PAZYyf/oF7fuCwoh17B13hwobbDmypixj/w4FPyx8FKA4QDoxaIUvtFfGfPr4zcEBJT/
+         4UvxhvtLiWd4eHmV0s9GchI+vmIzeY/P3NYAlqrVvN0CZL7DsYAapJpRFtomwWWiY4rA
+         Fx0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
+        fh=kHXDID0bRdHKSARNDElvbdY7BHITe/N6zMDj2ck9Z5I=;
+        b=NAWIuf+kmWTMzRwV5WZfP3WMnSDfLGXVVtGibjBiRP8kXnLBSAj7PUleIx0Y5teJzr
+         1FJAv5Eeo+vKT/b5pQGn90GcpuT1s0i9ZkiBZuYhT3dPfUOXEaC3AGowz6irCDT1vNy7
+         rJiZor+LGglo5gYPFmEIniaFwuhfGBd66TuYWqHD93gPmHBQqH1FhQYqtzKruaXSwmll
+         gLqUVDiaVUuYIw/CYVRzErZ38HH8qIJfYhh9GuYb3T9Gd/MS+iKWyCwEKLf8wI09HPVS
+         V0Y/Acxyga7Gb2Hy73H3Xq2igUgrO42Z18kK7c/+FTBof9EkE9KJM6eefm0QMbC77VA+
+         /a2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796829904; x=1797434704; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
+        b=HxCOlPev1Ll0iYnWE6B8Z1d7sC+Q01OB8p7vTUwW0REdgZRyb0cG/g8dizr89uBy8x
+         cHx+cFMKZgJKSmTjCjx6TVzSKI6d1eawTuDyc1EB5vCe5nE5eEM7N9c2yQ3nePLBATUJ
+         RTluK72HZ/SucX/AkixFnxqLPscgCdqBPY2+7yCoTuIM74/oK3O3nZMUFhD53o0ulznv
+         DmmfsS+oqexKMvzIu1VQ0yHIH77sDbFmWrxlbPGFrLxZ1Rl31W2QUoI8a+7fsFPBqztk
+         duh/QXCJvZQff3d2qq8nGoLwX/tNeAX92hmUHKq7xsAPV6DIigfCwYW5zGJpOedb+5hf
+         sMAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796829904; x=1797434704;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
+        b=VNVx2tH/QuZq43RaPiZ1sF1LP2hbjT5z7xpIe/Y0Cs1cJXdssjfqpZpVOeoQnWMqqZ
+         d2Syq4WUH4yDsdWgS/ZHMiAbvCAwUKR1uvB3USumEUeahonftcUiNr5eqbOCTQ0Ljs/+
+         4YWOteQ03qYrJqM4jgUwYF8C5uTz8DKUZb8xt9oZ1QJ2ve6/W4NAWj4k3CCxhOeIq7rs
+         ap1oqsn6UbccyX0zTVSgwoni2rljXqUDdeG7PzaQCjmPoEp3n/lPoPWG8cUHOZEUZvOl
+         idHvp6TSD6yWi/i/w47jfFUJWdrgcL2QDNiEax3g0iQZ8ZCPnx36hvjeKOw2aflvnXza
+         XNRg==
+X-Forwarded-Encrypted: i=1; AL+hErEQGsooVonLJhvjbU2mDOwKGqtRsj2Z/9qw9sf/8SKKicNyPHzCnHz+OeiWkuk1LIIYa/A0nVg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+w2000m0+o3F5YQfCBH7V6btgqhWLJnTvEBh2urzqySvhQTFmk
+	+czlL4WDTam2dibd7obbcVtxPTzB/aq2J3mA7tNToC6sVUGVzNf6Nww5PB6Cob/HWqgOl+ArUJK
+	9r3/yKN/NIpb48oWoPkY4HOAOJD2bM6MfmKQtYkc=
+X-Gm-Gg: AZFdTZdWYt+PKK6UD/xVj/Pw/BhHTcHJGn2zZbNzzOlHaBrzso3UX0lJ0/yPts1lY4r
+	KD10ar8UxiQNJOSw48frZwHTxBlA7cITTr9a1wmyhSznjf276Z2IBh6WbrXy0zz1p6+3WUgz4MQ
+	hYl7bZYpVRAXlkGp91mqHAPJZ2fQe/BYH5i9jZ9EG+6R2dpuHgwrS4pJ7tg3n5mpB10OkRIH/na
+	WxIXokIYJ0zVqs2OqFJFJSdp1pXTXowwxoRY2UeXGDRNoIK0dABRftIEXmVn61kxfy1sl4VpRyo
+	zf6eBeNmJWl0/NCNOpRn0sROL62szDgBHhv227v5ZnEb1oF8DV+G8EaBxdYzX+NJA8g6SPvKEar
+	xXWVvc8c5MOM58IX88KSAmfMInDMR/BW+1a/3hZLBC4qrZDM+KQa1THMZq7gTRn39Idsg1VdL/1
+	QVr0V1FLX+qr5rDLuyJsGWIuJ8Zw==
+X-Received: by 2002:a05:690e:4849:b0:67d:a102:b8f5 with SMTP id
+ 956f58d0204a3-6802dbb148dmr862726d50.104.1796829904277; Wed, 09 Dec 2026
+ 07:25:04 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,122 +105,186 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAItyGWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3eLcZN3cIt0Ug7TklGSLNJMkM1MloOKCotS0zAqwQdFKeaklSrE
- QweLSpKzU5BKQEUq1tQAgZgJrbwAAAA==
-X-Change-ID: 20261209-smc-mr-d0fcdc8f4b65
-To: dust.li@linux.alibaba.com, mjambigi@linux.ibm.com, 
- sidraya@linux.ibm.com, alibuda@linux.alibaba.com
-Cc: linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, pabeni@redhat.com, 
- kuba@kernel.org, guwen@linux.alibaba.com, netdev@vger.kernel.org, 
- linux-rdma@vger.kernel.org, willemb@google.com, vulab@iscas.ac.cn, 
- edumazet@kernel.org, horms@kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796829836; l=3091;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=LyuQ/eQofKvnPTccYmHQ5xf2uA4gr3TYqVeTr42vJF0=;
- b=7wH9CiJI9Z0Lg7XZQ0PCkLbSli/trRomzw3kj41nl9LJu62F5FZPvUIfXKtYnAc5BTY3iM1+/
- 13qMq5UHsjBAtCGgceUrgbnideBWwRBPBcwPhoASDn+v9z72H027y1x
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+References: <20261206-rtl8251b-v2-2-754bb4264ad0@gmail.com> <179681861561.3148.9665875618930669110@kernel.org>
+In-Reply-To: <179681861561.3148.9665875618930669110@kernel.org>
+From: John-Michael Mulesa <jmulesa@gmail.com>
+Date: Wed, 9 Dec 2026 10:24:52 -0500
+X-Gm-Features: Aa3M54paYora58XjWMFwdXCvOEONJ6gwjC2JAE3zdcEQe5GZL4v-9MTrCiwFln8
+Message-ID: <CAHTGGXOxk7VApRE7EF5mdV3UxEP7Kf9xhgii-8kana72Y4Qr+w@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 2/2] net: phy: realtek: add support for the
+ RTL8251B 5Gbps PHY
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	daniel@makrotopia.org, markus.stockhausen@gmx.de, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+> [Severity: Medium]
+>
+> Is it safe to assume a fixed host interface for every RTL8251B?
 
-When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
-smc_ib_get_memory_region() returns -EINVAL with the memory region
-still allocated and its pointer left in buf_slot->mr[link_idx].
-The caller only undoes the DMA mapping and frees the SG table, and
-because buf_desc->is_map_ib[] is set only after this function
-succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
-MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
+The v1 review asked the same question, and the v2 changelog states the
+limit: the driver leaves the host SerDes in the mode it comes up in.
 
-The stale pointer is also harmful: a retry takes the "already done"
-shortcut and treats a memory region that was never mapped as valid.
+On the SR-S5G3008, the only board with this PHY I can test, that mode is
+USXGMII (10G-SXGMII). It carries every speed, so phydev->interface
+doesn't need to follow the link, and the link passed ping traffic at 5,
+2.5 and 1 Gbit/s.
 
-Have smc_ib_map_mr_sg() check for a full mapping itself and return 0
-or -EINVAL, as smc_ib_buf_map_sg() does for the DMA mapping, and
-deregister the memory region and clear the slot in
-smc_ib_get_memory_region() when it fails.
+I don't have documentation for the RTL8251B's SerDes mode registers.
+rtl822xb_update_interface() reads the RTL822x SERDES_CTRL3 register and
+only knows 2500BASE-X and SGMII, so using it here would rest on a guess
+that the register layout matches, and it couldn't report a 5 Gbit/s mode
+anyway. Filling possible_interfaces would be the same kind of guess. As
+the review notes, the generic C45 driver that bound before didn't track
+the interface either. Support for another strapping can be added once
+there's hardware that uses it.
 
-Found by code inspection. It has not been seen triggered.
+> [Severity: Low]
+>
+> This entry has no .set_loopback.
 
-[Suyuan: let smc_ib_map_mr_sg() check for a full mapping, as Dust
-suggested]
+Right. The RTL8224 and RTL8261x entries and the generic C45 driver have
+the same gap, and I haven't checked whether genphy_c45_loopback() works
+on this PHY, so I've left loopback out of this patch.
 
-Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Changes in v3:
-- smc_ib_map_mr_sg() now checks for a full mapping and returns 0 or
-  -EINVAL, and smc_ib_get_memory_region() deregisters the MR when it
-  fails, as discussed with Dust on v2.
-- Drop the Reviewed-by tags from v1, since the code changed.
-
-v2: https://lore.kernel.org/netdev/20261207-smc-mr-v2-1-84586876eece@gmail.com/
-v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
-
-Compile tested on x86_64 (W=1 and sparse, no new warnings).
----
- net/smc/smc_ib.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
-index daaa8a72da90..dfea999a564c 100644
---- a/net/smc/smc_ib.c
-+++ b/net/smc/smc_ib.c
-@@ -714,29 +714,36 @@ static int smc_ib_map_mr_sg(struct smc_buf_desc *buf_slot, u8 link_idx)
- 			      buf_slot->sgt[link_idx].orig_nents,
- 			      &offset, PAGE_SIZE);
- 
--	return sg_num;
-+	/* SMC protocol depends on mapping the whole SG list */
-+	if (sg_num != buf_slot->sgt[link_idx].orig_nents)
-+		return -EINVAL;
-+
-+	return 0;
- }
- 
- /* Allocate a memory region and map the dma mapped SG list of buf_slot */
- int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
- 			     struct smc_buf_desc *buf_slot, u8 link_idx)
- {
-+	int rc;
-+
- 	if (buf_slot->mr[link_idx])
- 		return 0; /* already done */
- 
- 	buf_slot->mr[link_idx] =
- 		ib_alloc_mr(pd, IB_MR_TYPE_MEM_REG, 1 << buf_slot->order);
- 	if (IS_ERR(buf_slot->mr[link_idx])) {
--		int rc;
--
- 		rc = PTR_ERR(buf_slot->mr[link_idx]);
- 		buf_slot->mr[link_idx] = NULL;
- 		return rc;
- 	}
- 
--	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
--			     buf_slot->sgt[link_idx].orig_nents)
--		return -EINVAL;
-+	rc = smc_ib_map_mr_sg(buf_slot, link_idx);
-+	if (rc) {
-+		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
-+		buf_slot->mr[link_idx] = NULL;
-+		return rc;
-+	}
- 
- 	return 0;
- }
-
-
-
-
+On Wed, Dec 9, 2026 at 7:17=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The new RTL8251B driver matches every C45-probed PHY with ID
+>   0x001cc86a (rtl8251b_c45_match_phy_device ->=E2=80=A6
+> - [Low] The new RTL8251B entry in realtek_drvs[]
+>   (drivers/net/phy/realtek/realtek_main.c, lines 3430-3438) does not set=
+=E2=80=A6
+>
+> --
+>
+> net: phy: realtek: add support for the RTL8251B 5Gbps PHY
+>
+> This adds a Clause 45 driver entry for the mass production RTL8251B
+> (PHY ID 0x001cc86a). It reuses the RTL8224 C45 helpers. Its probe clears
+> devices-in-package bit 0 so that phylib restarts autonegotiation through
+> MMD 7 on Clause 45 only MDIO buses.
+>
+> > diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/r=
+ealtek/realtek_main.c
+> > index ece327d3cfc37..460184e1e6d56 100644
+> > --- a/drivers/net/phy/realtek/realtek_main.c
+> > +++ b/drivers/net/phy/realtek/realtek_main.c
+>
+> [ ... ]
+>
+> > @@ -3409,6 +3427,15 @@ static struct phy_driver realtek_drvs[] =3D {
+> >               .resume         =3D rtlgen_resume,
+> >               .read_page      =3D rtl821x_read_page,
+> >               .write_page     =3D rtl821x_write_page,
+> > +     }, {
+> > +             .match_phy_device =3D rtl8251b_c45_match_phy_device,
+> > +             .name           =3D "RTL8251B 5Gbps PHY",
+> > +             .probe          =3D rtl8251b_c45_probe,
+> > +             .get_features   =3D rtl822x_c45_get_features,
+> > +             .config_aneg    =3D rtl822x_c45_config_aneg,
+> > +             .read_status    =3D rtl822x_c45_read_status,
+>
+> [Severity: Medium]
+>
+> Is it safe to assume a fixed host interface for every RTL8251B?
+>
+> rtl8251b_c45_match_phy_device() matches on the PHY ID alone. This entry
+> has no .config_init, .get_rate_matching or .inband_caps, and it never
+> fills phydev->possible_interfaces.
+>
+> rtl822x_c45_read_status() only decodes copper speed and duplex from
+> RTL_PHYSR. The RTL8221B and RTL8226 entries use rtl822xb_c45_read_status(=
+)
+> instead, which also keeps phydev->interface in step with the SerDes mode.
+>
+> The commit message says:
+>
+>   The driver doesn't configure the host SerDes. On this board it comes up
+>   in USXGMII mode, which doesn't change with the link speed.
+>
+> Some boards may strap the RTL8251B to a SerDes mode that changes with
+> speed, for example switching between 5GBASE-R, 2500BASE-X and SGMII.
+> Others may use a mode that needs rate matching. On those boards
+> phydev->interface would keep the value it had at attach time.
+>
+> Would phylink then leave the MAC/PCS in the wrong mode? That would show
+> link up but pass no traffic, and give no warning.
+>
+> This depends on whether other boards strap the PHY differently. The
+> generic C45 driver that bound before this patch did not track the
+> interface either.
+>
+> Could the driver at least read and check the SerDes mode, for example
+> in a config_init, or fill in possible_interfaces?
+>
+> > +             .suspend        =3D genphy_c45_pma_suspend,
+> > +             .resume         =3D rtlgen_c45_resume,
+>
+> [Severity: Low]
+>
+> This entry has no .set_loopback. What happens when loopback is requested
+> on the Clause 45 only bus described in the commit message?
+>
+> phy_loopback() falls back to the Clause 22 helper:
+>
+> drivers/net/phy/phy.c:phy_loopback() {
+>     ...
+>         if (phydev->drv->set_loopback)
+>                 ret =3D phydev->drv->set_loopback(phydev, enable, speed);
+>         else
+>                 ret =3D genphy_loopback(phydev, enable, speed);
+>     ...
+> }
+>
+> genphy_loopback() then accesses MII_BMCR and MII_BMSR directly:
+>
+> drivers/net/phy/phy_device.c:genphy_loopback() {
+>     ...
+>         phy_modify(phydev, MII_BMCR, ~0, ctl);
+>
+>         ret =3D phy_read_poll_timeout(phydev, MII_BMSR, val,
+>                                     val & BMSR_LSTATUS,
+>                                     5000, 500000, true);
+>     ...
+> }
+>
+> Clearing MDIO_DEVS_C22PRESENT in rtl8251b_c45_probe() only changes the
+> paths taken by phy_restart_aneg() and phy_config_aneg(). phy_loopback()
+> does not check devices_in_package.
+>
+> For example, ethtool -t on a DSA user port takes this path:
+>
+> dsa_user_net_selftest()->net_selftest()->net_test_phy_loopback_enable()
+>   ->phy_loopback()->genphy_loopback()
+>
+> The C22 accesses fail on this bus, because otto_emdio_run_cmd() returns
+> -ENXIO. The PHY loopback selftest then returns an error.
+>
+> The generic C45 driver that bound before this patch has the same gap,
+> and so do the RTL8224 and RTL8261x entries. It is also not certain that
+> genphy_c45_loopback() would work on this PHY.
+>
+> Is a C45 loopback implementation worth adding here?
+>
+> [ ... ]
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261206-rtl8251b-v2-0-754bb4264ad0%40gmail.com
