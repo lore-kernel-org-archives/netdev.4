@@ -1,58 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799324;
-	b=B6WeBA3yjI3NMCc5Tgs408LWn0J6EzLNIdK3nzzlUJPU7Rs5ytOK3TH77GxoaAnVNmEf
-	 X5DC6vimL+m47g+7oM+B1U+Up9XuAxoNII9mpdWOrMYU6zlRXfrQI65Ga7a8si9vwDb59
-	 gNv8Qhag7YHx/ipjbkMIJbJEihcTcr4xOKy6d3LBM+QH1D01iZFL0z3GDWYA1tH6q7dZz
-	 wCEPQJ+aiFSkejKSJhpbvpHfkxkPpekE2uxSgQfpGqOurl5+HXrDdQYzESwD2PE9veQE4
-	 TVJXSqqre13osXSPruw9lKz5BFA0pRd7Mv3rtrjqD7+SHwzR2CzyXWymyHEvnV/kV/w==
+	t=1796799383;
+	b=oHR0ju4lIkoJU37ueWAKMUsCPHAcQsvbQtEBf0utKweV/7I7XnOtYrOUHDqZrlBpZVRj
+	 Us663Sff38UOHnlBuZivVMw28nikZIf9aHdf3xKz7UlA5Pf5tRE8/piHic2iWV+ZLo3ug
+	 1wjLdG3vssmCCdU2YKt9d174HG58RfVV+3w07Vs2bOiXu2hOO68jz4dxjR66I0yL8zn5A
+	 CpwpZz2ygxAFDcyP72ooSQ1nhIMDuDonRvkxxUT1eGCM+FIdZmWvAgRZcouOLv3m0LodV
+	 LYWS8Wh/DiPj5uY4GWvd46k6zMwiTLvbruxVfpXozhIsTmvahxwXttkuH3RVEwYjtHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799324;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=TYGj+X24SHu7UgeRcjQ/pPJ7dzPch7Yo+q36acrLcQ0=;
-	b=LFr18r7S6w50yGu8IuILWGjzss+VTXdYHu1u1OfHEO3MtYqk4LJYVhe3wQt+cgYV9S8v
-	 lBChtrxUHwisuQSpgw6UN9E27to+b7ysk280T5CA2r7prZV690EFy9UlT1wimMiZ7JjAM
-	 kTyDws0wRgLMF+rGq/oIGLCqAGxoW8TwAf/HC0V2fs+PaasQFN3a8MwoMx0V2coNUpmhv
-	 DD1O0nujdK0lJ4A3bapNyPB0AsYWb+Schkmdc7UhRASI82nBLf7DdQ0GPFyr2w9QxO212
-	 eLDm8sOSfgViyfraVmJarJc9FT4sxqEPV9j16VlakJydEbS+1KI24RwhXNDmEdfgnFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799383;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=fQaDhBsp1/1qKhmATaG4kqPqNwj79v/6mm5iuxZzi+0=;
+	b=upLg9Y6BZ/4DzZEaTfdMnFECKE5Vl09t2vPZVxPNa1r64cMshCHKvYnZOBWglk4ovsDV
+	 GSCMl4Xy7Nh3tAJBrxi2gbKY6tea7tSUVFcwF6AHEIcT7d7c9/yOzsasjANK1Wr+Xe0m2
+	 qOzcB/KpECMxxKOsheF+wyRjno2O6qR2DlV4LnjGsjK5zuW7gy3rKOgN4aI91IXgMSScN
+	 ru3LsxTWVo3w/lolNyFyNzlb6Am1V5AKVV7Ys1uY2fDmaj37vF4+kJSUDksrcAkEv8wnQ
+	 Oqzuie3/bYtXc4Bulcq9d6B9D6HnVisDrv/S40K5U8Ed3iWI2ttoNhK8VYYRY1PGqHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iPeL3d/F";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=d+bt4sPh;
+	arc=none smtp.remote-ip=220.197.31.9
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0BB606A31D;
-	Wed,  9 Dec 2026 06:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDFB8606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDFB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iPeL3d/F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF3E1F0092B;
-	Wed,  9 Dec 2026 06:55:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796799323;
-	bh=TYGj+X24SHu7UgeRcjQ/pPJ7dzPch7Yo+q36acrLcQ0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iPeL3d/FE5Ipmdu2+oq1ev4GDsYMzRe7X/sBQyq2r0UBLvQVv5IG/tFXX52UmZ6+N
-	 PdSS0Dow6tUOAg9GduldVKR/NEo5GAe1iG9D7Ts6G3Q2To2mWz6wrcIBf0KXyTNTFD
-	 xLEajPNeNxb+qb04cRPct60FKiXf1J30G8hnHUik=
-Date: Wed, 9 Dec 2026 15:55:21 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Simon Horman <horms@kernel.org>, Ivy Lopez <skunkolee@gmail.com>,
-	ionut@badula.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: Missing from stable Re: [PATCH net-next v3] net: starfire: fix
- ioaddr sign-extension causing ioremap() failure
-Message-ID: <2026120913-washstand-frequent-7913@gregkh>
-References: <20260908124119.GW40544@horms.kernel.org>
- <20260909002829.224639-1-skunkolee@gmail.com>
- <20260910094328.GR40544@horms.kernel.org>
- <62aa534e-718f-49fc-a9ec-ebe7dd22cd5f@gmail.com>
- <bbf1a2b9-5fc7-475b-9d70-efb969bd37a1@gmail.com>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=d+bt4sPh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fQ
+	aDhBsp1/1qKhmATaG4kqPqNwj79v/6mm5iuxZzi+0=; b=d+bt4sPhnKnoTfeNrU
+	DICcOJ1BgTnoeo7IR1W9Pyx9uB+rmEhHMsrTK7pPQ97GmYjx8HvnIzZf7qNaQq7P
+	B867OheN5Iz8VeNeWpG9CmgUd1v/vPq/ly6KJZs0rWMTAVq3BPZOXhlFF7sO1SSi
+	8TfoDEYbpQWApcjeNasBlyfy4=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSkvCgD3xedW+xhr87jOEA--.21664S2;
+	Wed, 09 Dec 2026 14:55:20 +0800 (CST)
+From: Linkui Xiao <xiaolinkui@126.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Linkui Xiao <xiaolinkui@126.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Tim Fuechsel <t.fuechsel@gmx.de>,
+	Lukas Prause <lukas.prause@ikt.uni-hannover.de>,
+	Linkui Xiao <xiaolinkui@kylinos.cn>
+Subject: Re: [PATCH net] tcp: roccet: reject bic_scale values that overflow cube_rtt_scale
+Date: Wed,  9 Dec 2026 14:55:16 +0800
+Message-Id: <20261209065516.381576-1-xiaolinkui@126.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <179678416234.3307.4079431848974479851@kernel.org>
+References: <20261209023559.39919-1-xiaolinkui@126.com> <179678416234.3307.4079431848974479851@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,60 +73,248 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <bbf1a2b9-5fc7-475b-9d70-efb969bd37a1@gmail.com>
+X-CM-TRANSID:PSkvCgD3xedW+xhr87jOEA--.21664S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtr18tw1rKrW8Zr1UCF45KFg_yoW3Jw1Upa
+	18CFy5Gr4kGayUCrn7Zr4DCa4rCr9rCas8Xr1ktry2vr48Xw1IkFy0ka4ruF9Ikws5Ka12
+	v3y2qw4jkr47taUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pioqcUUUUUU=
+X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlRj1zGsY+1i5gAAA3d
 
-On Tue, Dec 08, 2026 at 08:38:25PM -0800, Ethan Nelson-Moore wrote:
-> On 12/8/26 20:36, Ethan Nelson-Moore wrote:
-> > On 9/10/26 02:43, Simon Horman wrote:
-> > > On Tue, Sep 08, 2026 at 06:28:29PM -0600, Ivy Lopez wrote:
-> > > > ioaddr is declared as a signed long, but is assigned the result of
-> > > > pci_resource_start(), which returns an unsigned resource_size_t.
-> > > > On configurations where the BAR address has its high bit set, the
-> > > > value sign-extends when passed to ioremap(), producing a bogus
-> > > > 64-bit address and causing device probe to fail:
-> > > > 
-> > > >    ioremap: invalid physical address fffffffffe480000
-> > > >    starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
-> > > > 
-> > > > Change ioaddr to resource_size_t, matching both the return type of
-> > > > pci_resource_start() and the type ioremap() expects for its physical
-> > > > address argument, rather than unsigned long, which is not guaranteed
-> > > > to be wide enough on all configurations. Switch the associated error
-> > > > print to %pa accordingly.
-> > > 
-> > > Sorry for not noticing this earlier, but probably this should
-> > > have a Fixes tag. No need to repost just for this but I think
-> > > it should be:
-> > > 
-> > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > 
-> > Hi, Simon (and Ivy),
-> > 
-> > This patch didn't make it into stable because the version committed
-> > didn't have a Fixes tag.
-> > 
-> > It fixes the driver failing to work at all, and was tested on real
-> > hardware, so it should absolutely go to stable.
-> > 
-> > It's commit f5f0fcfcb30c ("net: starfire: fix ioaddr sign-extension
-> > causing ioremap() failure") in mainline.
-> > 
-> > Is there a process for forwarding someone else's commit to stable
-> > without destroying the attribution?
-> > 
-> > Ethan
-> 
-> 
-> Oops, misspelled stable's email address. Fixed now.
+Hi,
 
-<formletter>
+the missing information: this was found by an LLM-assisted code
+inspection, not hit in production and not reported by syzbot.
 
-This is not the correct way to submit patches for inclusion in the
-stable kernel tree.  Please read:
-    https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
-for how to do this properly.
+I asked an LLM coding assistant (OpenAI Codex CLI) to audit the recent
+additions in net/ipv4/ and net/ipv6/ for bugs and propose fixes. While
+reviewing the new ROCCET module, it compared param_check() and
+param_precompute() against the CUBIC code they are derived from and
+noticed that the bic_scale > INT_MAX / 10 upper bound introduced in
+CUBIC by commit 7d52b5d16afc ("tcp_cubic: fix divide by zero and endless
+loop on bad module params") had not been carried over.
 
-</formletter>
+The assistant produced the fix, a draft changelog and a small userspace
+reproducer; I reviewed the code and the call path (param_check() is
+only called from roccet_register(), before param_precompute()) and the
+reproducer results: bic_scale=2000000000 passes the old check and
+bic_scale * 10 wraps to 2820130816, while the boundary value 214748364
+is still accepted (214748364 * 10 = 2147483640 fits in int). The
+reproducer source and its output are included below. The patched
+module builds cleanly, and I verified the fix by loading the real
+module on both a baseline and a patched kernel (observed output below).
+
+I will not repost just for this; if the patch is reposted for other
+reasons, the discovery information will be folded into the changelog.
+
+Thanks,
+Linkui
+
+---
+Reproducer (userspace; mirrors the int arithmetic of param_check() and
+param_precompute(), old check vs. new check), followed by its output:
+
+#include <stdio.h>
+#include <limits.h>
+#include <stdint.h>
+
+typedef uint32_t u32;
+typedef uint64_t u64;
+#define BICTCP_BETA_SCALE 1024
+#define BICTCP_HZ 10
+
+static int beta = 717;
+static int bic_scale;
+static u32 cube_rtt_scale;
+static u64 cube_factor;
+
+static int param_check_old(void)
+{
+	if (beta <= 0 || beta >= BICTCP_BETA_SCALE)
+		return -1;
+	if (bic_scale <= 0)
+		return -1;
+	return 0;
+}
+
+static int param_check_new(void)
+{
+	if (beta <= 0 || beta >= BICTCP_BETA_SCALE)
+		return -1;
+	if (bic_scale <= 0 || bic_scale > INT_MAX / 10)
+		return -1;
+	return 0;
+}
+
+static void param_precompute(void)
+{
+	cube_rtt_scale = (bic_scale * 10);
+	cube_factor = 1ull << (10 + 3 * BICTCP_HZ);
+	cube_factor = cube_factor / (u32)(bic_scale * 10);
+}
+
+int main(void)
+{
+	int vals[] = {41, 214748364, 214748365, 300000000, 2000000000};
+	unsigned int i;
+
+	printf("INT_MAX/10 = %d\n\n", INT_MAX / 10);
+	for (i = 0; i < sizeof(vals)/sizeof(vals[0]); i++) {
+		bic_scale = vals[i];
+		int old = param_check_old();
+		int new = param_check_new();
+		printf("bic_scale=%-11d old=%s new=%s",
+		       bic_scale, old ? "REJECT" : "ACCEPT",
+		       new ? "REJECT" : "ACCEPT");
+		if (old == 0) {
+			param_precompute();
+			long long want = (long long)bic_scale * 10;
+			printf("  cube_rtt_scale=%u want=%lld%s",
+			       cube_rtt_scale, want,
+			       (u64)want != cube_rtt_scale ? "  <-- OVERFLOW/wrong" : "");
+		}
+		printf("\n");
+	}
+	return 0;
+}
+
+Output:
+
+INT_MAX/10 = 214748364
+
+bic_scale=41          old=ACCEPT new=ACCEPT  cube_rtt_scale=410 want=410
+bic_scale=214748364   old=ACCEPT new=ACCEPT  cube_rtt_scale=2147483640 want=2147483640
+bic_scale=214748365   old=ACCEPT new=REJECT  cube_rtt_scale=2147483650 want=2147483650
+bic_scale=300000000   old=ACCEPT new=REJECT  cube_rtt_scale=3000000000 want=3000000000
+bic_scale=2000000000  old=ACCEPT new=REJECT  cube_rtt_scale=2820130816 want=20000000000  <-- OVERFLOW/wrong
+
+For bic_scale=214748365 and 300000000 the u32 result still matches the
+mathematical product, but the signed int multiply is undefined
+behaviour regardless, which is why the bound is INT_MAX / 10 (as in
+CUBIC) rather than UINT_MAX / 10.
+
+A kernel-side test is provided as well. Unlike the userspace harness
+above, it loads the real module, so it must run as root on the target
+kernel with CONFIG_TCP_CONG_ROCCET=m:
+
+  sh test-module.sh patched      # patched kernel
+  sh test-module.sh unpatched    # baseline kernel
+
+I ran this on a baseline and a patched kernel (CONFIG_TCP_CONG_ROCCET=m,
+loading the module once per bic_scale value). Observed output:
+
+Baseline (unpatched) kernel -- all four values load, no ROCCET error in
+dmesg:
+
+bic_scale=41          ACCEPT
+bic_scale=214748364   ACCEPT
+bic_scale=214748365   ACCEPT
+bic_scale=2000000000  ACCEPT
+
+Patched kernel -- 41 and the boundary 214748364 load, the two larger
+values are rejected with -EINVAL:
+
+bic_scale=41          ACCEPT
+bic_scale=214748364   ACCEPT
+bic_scale=214748365   REJECT
+bic_scale=2000000000  REJECT
+
+ROCCET messages in dmesg (pr_err_once prints only on first failure):
+[   74.224027] TCP ROCCET: bic_scale must be between 1 and 214748364
+[  697.583636] TCP ROCCET: bic_scale must be between 1 and 214748364
+[  697.625307] TCP ROCCET: bic_scale must be between 1 and 214748364
+[  710.303093] TCP ROCCET: bic_scale must be between 1 and 214748364
+[  710.332436] TCP ROCCET: bic_scale must be between 1 and 214748364
+
+pr_err_once latches per module load, so each failing load in the test
+run logs one line. The boundary value 214748364 still loads because
+214748364 * 10 = 2147483640 fits in int, matching the userspace harness
+above.
+
+#!/bin/sh
+# Kernel-side test: actually load the tcp_roccet module to verify the
+# bic_scale upper-bound check. Unlike harness (a pure userspace arithmetic
+# simulation), this script must run as root on the target kernel.
+#
+# Usage:
+#   sh test-module.sh             # just print the actual ACCEPT/REJECT
+#   sh test-module.sh patched     # assert against "patched" expectations
+#   sh test-module.sh unpatched   # assert against "unpatched" expectations
+#   KO=/path/to/tcp_roccet.ko sh test-module.sh patched
+#       # use a freshly built, not-yet-installed .ko (via insmod)
+#
+# Prerequisite: CONFIG_TCP_CONG_ROCCET=m and the module installed
+# (make modules_install). If built-in (=y), use the kernel command line
+# tcp_roccet.bic_scale=... instead; this script does not apply.
+#
+# Notes: bic_scale is a 0444 parameter, so it can only be set at load time
+# and cannot be changed via sysfs afterwards; pr_err_once prints only on
+# the first failure, so the verdict is based on the load return code.
+set -e
+
+MODE="${1:-report}"
+KO="${KO:-}"
+MOD=tcp_roccet
+
+[ "$(id -u)" = 0 ] || { echo "Please run as root"; exit 1; }
+
+if [ -z "$KO" ] && ! modinfo "$MOD" >/dev/null 2>&1; then
+	echo "Module $MOD not found: need CONFIG_TCP_CONG_ROCCET=m and the" >&2
+	echo "module installed, or point KO=/path/to/tcp_roccet.ko at a fresh .ko." >&2
+	exit 1
+fi
+
+unload() {
+	if lsmod | grep -q "^$MOD "; then
+		rmmod "$MOD" || { echo "Cannot unload $MOD (in use?), aborting"; exit 1; }
+	fi
+}
+
+load() {
+	if [ -n "$KO" ]; then
+		insmod "$KO" bic_scale="$1" 2>/dev/null
+	else
+		modprobe "$MOD" bic_scale="$1" 2>/dev/null
+	fi
+}
+
+fail=0
+for val in 41 214748364 214748365 2000000000; do
+	unload
+	if load "$val"; then
+		got=ACCEPT
+		unload
+	else
+		got=REJECT
+	fi
+
+	want=""
+	case "$MODE" in
+	patched)
+		case "$val" in
+		41|214748364) want=ACCEPT ;;
+		*) want=REJECT ;;
+		esac
+		;;
+	unpatched)
+		want=ACCEPT
+		;;
+	esac
+
+	if [ -n "$want" ]; then
+		if [ "$got" = "$want" ]; then
+			printf 'bic_scale=%-11s %s (expected %s)  PASS\n' "$val" "$got" "$want"
+		else
+			printf 'bic_scale=%-11s %s (expected %s)  FAIL\n' "$val" "$got" "$want"
+			fail=1
+		fi
+	else
+		printf 'bic_scale=%-11s %s\n' "$val" "$got"
+	fi
+done
+
+echo
+echo "ROCCET messages in dmesg (pr_err_once prints only on first failure):"
+dmesg | grep -i roccet | tail -5 || true
+exit "$fail"
+
