@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827122;
-	b=Q05KG9IWVk1hDbCVqJ0ZDoUQgzH5jCrqjrdIqypRCtr33MmSa4TWLoo5Na5uNaFD0AtE
-	 fPfqRXNPHHSBuQvIDNC4ZgcQU3t8touk02lVwykZOKXithpx2GKjzvYihPtR5tUvml9Yu
-	 jXKXrRilUXmkz11n8r5liDEiHFwN0QhIMzLp4Ax60UmkXaZjUuTR9/knzs1kgUMIlUSHp
-	 IqEBttU9NuDtIG61Ntn9w6AQvPHMuHZbBW0bZJ66rs4rUehziAIxM8+wQqkA7bvubIvjY
-	 54hYAtmQBKDlTePw1QS640BnjLOLbbq9Zv2EC/MgsCMAGgrG4BrntEdN0oBmh0wrgmw==
+	t=1796827211;
+	b=Uy5NOGFng+2SYv2D4w2Q+/G/B3OvtfM6/TUY3Ub/pCwwCAmLHa1rHV3BzFsbrbiKXv9m
+	 paUzeEXsQkDnRflla4hfOgmZDdGWFoSPNvzwGujbPbYKIPb050RTiZKVJpesoj7BryUcK
+	 TIdcDRrdJTlg6c60N9ak3iWnFHEso1Bnk64TkGTdGc1+F4MUDz9gVc3mac8yiaTxO5Kpo
+	 M5EAeXedR34mbMuZjdD3AIHkg/o9dlQPBf6m5sTQ6Kq8nG3Bvqx2NCABNgFBRplReJkkt
+	 SPk6C6n/fDHFRhziycSR81sEf3qDh3hOyli/sL9V1P01L7TmT0lP42CFvBHmkQpRFkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827122;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
-	b=GSCeZ8e4lqFphgCw5BAOqBWcIv9nL6Mmy+fZZNkgVZCRAzWt8rccP5qtDiuayNSPxeyx
-	 jkqvB0dLX+sL6eIuTgYRvbyeQRc1jSDvDag3ypmCsoOcTeCOwAb50lYYAac9VG56fgWQ3
-	 w0sBVZ66Dwqb5TxqGRkhAbXcuOqoP+nMl1Ks+mn0eko0rg6/oeFLaNFceu2NvGVNlNpD3
-	 MyLp7NdhAyuLh3i/IL/gI0ZRe9hoty8I6ff4FbESMI16UeBai0gcPfO1EWuFnduhrOnjY
-	 3PRY8V5baYDbFFslB5TsztMyW/kUd7KTOHH99hhanAdnJewLwhLVmhSU/PmXsi7ud6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827211;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=74QvMgcBkWJiEAtGeNBgGzTpVKBfwySPI9mesYQw5rI=;
+	b=t8CajcYTYa93i71RrUT0rjbMCRMxmOMuwR6ljsN3q2zKLq9W+2rYDqU/l3B69L9ctXgZ
+	 fPEbcbEbfWK/IJQwkl/H5bVaPpHKD8LJmlTlutNpur+3kt0LyeMy6Ewi9ccj739+N2ejH
+	 RPFB3exXiScWQ4PuK/2pCsyr3IlW2jX/yItxJ2dacOX9g+uLqlgG3B60eImdKZJVKihPh
+	 RkmZSQFteaJB2+dlF/L8SSJl7HSgenxoxKv9aJexRLD+HWecfUmNzYA8vZbDVHPZcGEBs
+	 zKwx4sXIHvG/lwW28uKu98Vjm+h37EEMZyAT5Xq/VC8sLXaNGOZcfwLGx9kXmHJ2JiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gjog8Wp4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C0E606A31D;
-	Wed,  9 Dec 2026 14:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C0E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2309B60A3815
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 458211A19E8;
-	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 16410601DE;
-	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1DE011ED190D;
-	Wed, 09 Dec 2026 15:38:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796827118; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
-	b=WfmnGGVQy5VjDH2XTvY39cLFRHp4YpwJeNTrqRhNF6MlxPaJFU8YUv6C+bsURgZU75OG/V
-	9tzuRXfgqAyeG6UpRirJOC6jqLDTD6yppbiGGzEV0Ys/3ze2OWoyIwaeCEHSjbCbuGDuHm
-	HMoq9NHqHh51/H3rKp6ZAlUE/iHTNbp3cMSFhtzu0QdB8HE/j+NRkMqYEaNpYfTIqP7T+U
-	3LFsdKihZK6x77GKVBIpSTWfHaByzWTFFBCa6Enn/jCAPjFbg3sILTplBN7S8c66S0f+0w
-	dVGUGIAme6vWjMl4jeGQ9TsQoppJC3vkBSuoOskD67hkT3bpH+lr1unTuyAuOQ==
-Message-ID: <b8b7363f-31de-459b-9afb-8d0055996709@bootlin.com>
-Date: Wed, 9 Dec 2026 15:38:29 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gjog8Wp4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B4B1F01830;
+	Wed,  9 Dec 2026 14:40:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796827211;
+	bh=74QvMgcBkWJiEAtGeNBgGzTpVKBfwySPI9mesYQw5rI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Gjog8Wp4I90aLvNQvEssK5taKEd+9OhpaABhRJxIRPqf25MI6JaAwlaFkoc6MWYDi
+	 L2gVZCa4Apd0I8OGHFSCgT63WLVp+Mi0N2L4i2n9YQa2D8kCkXIpoMMt6TilwNvL8G
+	 pN61MZix20Zbb5zy7Lhd1PLfE1y11ZVcRgyclDRrSRqsApbXPIVR0Om2xIe1sads0E
+	 pZVVPeYICyScpTIFAwIXD0JKIlVUINBmEiBjT/+HItE5lKk+5/6vyLa1argrdnPahd
+	 jf3xJv37nRDRQEu6CgmN7XqMgrq2BTx6BZ2TSqqhWYqkLXsvlBcuAY0iOr6oP4a5jh
+	 CGJdjKBnFV+LA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C2A3809A18;
+	Wed,  9 Dec 2026 14:40:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,73 +53,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
- sees the link when probed
-To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Bobby Eshleman <bobbyeshleman@meta.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>, matttbe@kernel.org
-Cc: thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v6 0/6] ionic: FEC reporting fixes and
+ .get_fec_stats handler
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179682720964.1928872.11654452418698203.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 14:40:09 +0000
+References: <20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com>
+In-Reply-To: <20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com>
+To: Brett Creeley <brett.creeley@amd.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, sln@onemain.com, netdev@vger.kernel.org,
+ horms@kernel.org, vadim.fedorenko@linux.dev, nikhil.rao@amd.com,
+ eric.joyner@amd.com, leitao@debian.org, ArunKumar.Prakash@amd.com
 
-Hi,
+Hello:
 
-On 11/28/26 11:17, Maxime Chevallier (Netdev Foundation) wrote:
-> When probing for the kselftest remote in the Pause test, we try to
-> detect if it is directly connected to the DUT, or if it's reached
-> through switches.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Wed, 25 Nov 2026 15:22:21 -0800 you wrote:
+> Add a .get_fec_stats ethtool handler, and fix the FEC reporting it
+> depends on.
 > 
-> For that, we trigger a renegotiation on the DUT, and check if the link
-> flaps on the remote end. The current implementation may hit a race
-> condition if the link flap happens so fast that we don't see it when
-> checking on the remote.
+> Patch 1 makes the driver write the IONIC_STAT_INVALID markers in
+> extra_stats, and take the ethtool -S snapshot of that block, one
+> counter at a time, so a reader that tests a single counter cannot see a
+> torn value.
 > 
-> Let's rework the logic by measuring the number of link state changes on
-> the remote, then triggering the renegotiation, then re-checking on the
-> remote if the link change counter has changed, or changes within the
-> timeout window.
-> 
-> While at it, do a small refactor to store the "get the link change
-> counter" command into at dedicated variable that we re-use afterwards.
-> 
-> This has been found while running the stmmac kernel selftest suite
-> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
-> renegotiation happened too fast to reliably see it on the intel card
-> side.
-> 
-> Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
-> Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+> [...]
 
-It seems to me that this V2 doesn't trigger the problem that
-v1 did. Looking at the runner logs, the various runners that fail
-the pause tests do so because the driver doesn't behave according
-to our expectations:
+Here is the summary with links:
+  - [net-next,v6,1/6] ionic: access the extra_stats counters one at a time
+    (no matching commit)
+  - [net-next,v6,2/6] ionic: report FEC off as a supported link mode
+    https://git.kernel.org/netdev/net-next/c/6a6e5f3d252d
+  - [net-next,v6,3/6] ionic: report the configured FEC mode in ethtool_fecparam.fec
+    (no matching commit)
+  - [net-next,v6,4/6] ionic: map the FEC type through a helper in ionic_get_fecparam()
+    (no matching commit)
+  - [net-next,v6,5/6] ionic: report the operational FEC mode from ethtool --show-fec
+    (no matching commit)
+  - [net-next,v6,6/6] ionic: Add .get_fec_stats ethtool handler
+    (no matching commit)
 
-ice, i40e and apparently mlx5 have the same kind of issues I've
-seen with igb and ixgbe, they report the negotiated pause params
-instead of the configured ones, and they don't report supporting
-Asym while they actually do.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-I haven't looked more deeply into the other failures though, but
-they pre-date this patch.
-
-To me it seems this V2 is fine, but let me know if there's any
-more improvements I can do. In the meantime, I've setup the
-fiber runner as Andrew suggested, I'll add it in the remote when
-this patch lands,
-
-Thanks,
-
-Maxime
 
