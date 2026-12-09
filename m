@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849012;
-	b=0ZlY+uT3MP+8FaakNW5lKJ6UnlnAhXBUCWOdOnBFV++avuXLbpD/6lr85dX9bhPAO9vL
-	 bl+un8jmVZ4c5SObm5CP+8cUNYC3d95mIWSOLFoydIxkflKFd/nN2GfrGYLkDx6tPeKg6
-	 0KqJ9bpK0u0GpDqXiB5YO9jh9y9ne52ewA4kSToeMyWp7B/iiRQYVjLX/2BZSr+3XN2tS
-	 baZ7NdXrnSFZdom8TqHtUBhUhbYlcgkpcZEUM5iY7oW/+l9+CtgGq6aYBAKiakR1UiaIr
-	 S4FpN81ohrVR1N2nGWRj1NQX3UrPt+45vehZvxXX1SRtSd89jPb1wyrFavOFsnnAxSQ==
+	t=1796849014;
+	b=n0Fi9/4xPOCkLbUXQaJWgZGiN2KG7SdbiISyepRAEJyHkIYsF+zigZKfmVBp3xEWj7d8
+	 f/ty49416jXCjzuClTX1eMK/wAoaD/vW4BsLm6kaiE+K/3/EKs9CNQL0gjh3Pic1qn0CJ
+	 8DCVksV+qXV3SSuyu0KN1jSg6rkvrHnZJK3X9q9dJHRo0XNhivcqCth0sgc7jlGlqV9+w
+	 Aa/BgzuaLnBCf57bELa2vB5L2A4k7DU7KoSmTSsxSzx4tDcYk2TOJFCSTTOTXWEzSSqQX
+	 F2axKeXXTAdH8I04rJUcTqdZgVvf5pURYGkacjKof7jbM2NBbJjJJhOB6PKOmdCAiJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849014;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=iHFmdVruC1/qcYJJtKG2lJq4tgyLxHxwmUPzEvTN0zg=;
-	b=0VA9lSeasf4hVZKFZJ5cPg6eLQMjkN04A3RI7gsQg3IWWICZieZXsXMq8XRlJPMRaV9G
-	 aNPB8KQMwkp2xh8amRVIFPtHqaUKrOQWpimKn0dqzbCyz5EjPZA6A1UHIld4JESqMG6Ve
-	 dlADbWB+DJxitrQtSj8mOm2ryG1NlbxEYIqBuyh9YAxfCuXca8X/utn55xiy8x5T8WFtm
-	 FEKRMEPwYq8G4QNaC/axqLNnYpiMus+/9P5MaF3lo48qkNLFB5sKtmKNRkJeFs9cgV4Jp
-	 YfAjcAcGRCZ0SLNvLnCd7eXbXI9RgxgeR+lfYSUmw0KdoCK4GSDL+mOSZdqEfjOCEag==
+	bh=3PMyPRRHz3N+OVrwDKOXCl5jLd9RtZnBUoj7WIeRCdQ=;
+	b=3PMrexNFDbQMUd++pn5TkujTxciM7aZwg89SHFZD7V0kvAm1qFRqBF7+Ef4z2nhpIlRv
+	 Ho3QnXUjaIc1BAubErxg6KmU2rQe+TgzgczbUhB9L5DOw9Kilnb+lbttkpLyFMCuXYZRk
+	 UAjrfuLlitfX9fWvm0REEuZymUoIfeVywFCajT3pgcu+Cx8flwGEls4WazuQ8yVP7b6wH
+	 DudOAErrfKEf+w/BxtlMaCeeurltC8U483LyrhN4vxqyGOhkWfRSluSAxg0jxozSLO6tf
+	 Mz+DLaUKy78R1gYg7ZruZkTQOGSwyfubpJI1HawcY30LheBe6JDpAdf9PPRto9Rny/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AncaG+dJ;
-	arc=none smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eFHEeCvN;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAED606A69B
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDAED606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C3B606A334
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C3B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AncaG+dJ
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-6767d92cde6so1353984d50.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:43:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eFHEeCvN
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4efdc8c20so10068717b3.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:43:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849011; x=1797453811; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796849013; x=1797453813; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iHFmdVruC1/qcYJJtKG2lJq4tgyLxHxwmUPzEvTN0zg=;
-        b=AncaG+dJS760m0FD4NYpF7hDlV8O4vY+MhbPnmbYfEE5SSjG9ynj8uJZ0fuY+gHlGP
-         faQ15RcnSQc4RFxmygH7qJ19wxhZoXLIi5wu8Gaq2J4sUb7EjAnIqHrbccmtgdjsXvN5
-         gLB1URUzDFRlxMmZkVlFoHRvlV4ZiSyIDBSyeKx7Eb0ml7DP7B5G0415cVroL3lo49a7
-         t21aeS3EDIq2xRi2eC1OcsY6Uw6CXx7AHwC2a4KXzE3MgTa2JyitelGgxc5brmvaaC5C
-         FUil1cqSucSUh9cBng2c7FSMbl9XD8jKiI4l7yaAPzADJ0UjkSbQzoJbzj3DO/TT2VDQ
-         0nIg==
+        bh=3PMyPRRHz3N+OVrwDKOXCl5jLd9RtZnBUoj7WIeRCdQ=;
+        b=eFHEeCvNyrt7tzZBDX4GWcW2+JCHv+3J2hKO7srz5ZE1uiiL4+mdbHk+jLdjqvueVu
+         bxEK8SWEz8PyalOnm18FXwYyp9cpRBaaz2nA6Gzf36FN2OIIxrDQRuMj6zwAqzCroamr
+         +MNjLl+FHHbf6CL0yxrVpB/+o4moi4koPcW1luyK6fK1YR0tpXnhQ8snIAYRTaZisgwP
+         12ZEiyxhNb5cJoLhhSfFuNK6cYCMH1AkBw/kepOHedWkKVymzfppsN/VknC6/963W3tW
+         4eKJBV7BvkVFxaQl1EQIc+whPjlQxfQYuNSuC5acGchRrdmUxS525SWo5if5a5a/WWFQ
+         mzSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849011; x=1797453811;
+        d=1e100.net; s=20260707; t=1796849013; x=1797453813;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iHFmdVruC1/qcYJJtKG2lJq4tgyLxHxwmUPzEvTN0zg=;
-        b=zTY3TcTNo+UfZ56NmIqtPmF5XPx8F+3Ukq3qamfDWcXUKCgAt1jBSoDRHA5SoMUeVN
-         E8mq31G2vz9PkEh2TmJ16ES0UXTTYUobSUCXb97dmpFqGJxvXKUdSBrpLE6Wakd1DuAa
-         bsFb65uggGFdjAoogsJoymFxW/AG6SI6NZu/yZXA0LMkZVv12Hc9hg8NSLsjIeIKY1eE
-         SlbmPbktuucy7IDMEEDoxHwok3ajbj1H3V17yK3Hc0QcKUwMDjTnS908Ivw1fsXbfSmz
-         KD8Jd+oFHJ1wG9BpmUoqVWZB3wBeKYXvWmi0EYsZxhOIiyVCqQTOQWrMhW3idJk9VdmG
-         ysEg==
-X-Forwarded-Encrypted: i=1; AL+hErG7tFTWXE/EOyQ41C9DvZZzdSrStZRUuIAhxj9Vgv+6cSlOPlrhValpx75Zt53iLmvb4q1yM4s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z94XWRFxTmlnoh1ThJQnllKBi0trTb4nVi/KY4Vy2lzWOzodnlG
-	GEyIDbCo/trw8PXSN/UuVd6A2/fQ9WWNgPA3vcaPm3cjNRp0/+5/6twB
-X-Gm-Gg: AZFdTZdfceeTRThui+USpiEFBIVBf9Jto2Qyu2vwtgdZItR19abDUhaGCoU2kq5xJ0H
-	89X8sjFgzwewXlnqefqf9oR2XrKoSXpnzfMFmLKitSn628sGCckTWzpXvTwOER1tdv6tGLSd5It
-	+FHRcWNXgYglCc4oh6AcfldKGoIDhDc/jEBZ/z6RO51RL5ENsJ6gesER8CNEo04qdV6V2ZXdaem
-	1yBDrqPSWiI+8AzZw9CtoxCnznk9IcIw5Wb6vzDrQrWsYZRTG7J/xkGZkqpp98Jb1nSsLn+XUvB
-	aA4q5m/urN1k8WWWClH1Ph9razup8W3lmZqb8JLe266iCSG3PYVgs2rIvmtGWBUer/80iajZ7mC
-	OotmM/DGy8mayWcugAgQDFzNxXdtK4b+GAu21Ugat5vwAU1svqVLQkijK2M0JIPoMlL2qWcNkgX
-	qjxS6hSh6XLCYRHWLEh34KKaO4kEJswm8D6sCxjD5mcK8dj9OyMrHKkVJa8/ws7Gay8NVPX2Wba
-	RHu5Cp47NO7apq6nfgX1OVNNJZjZKlRDnFpvUsjKQ1bqJY/BshmolPjVEaWhEjpMFACchEJAdpJ
-	aBlddIXu8K3Ffu3iK34TDL7ty10=
-X-Received: by 2002:a53:d005:0:b0:67c:6a94:f104 with SMTP id 956f58d0204a3-6802db30935mr1461666d50.61.1796849010770;
-        Wed, 09 Dec 2026 12:43:30 -0800 (PST)
-Received: from localhost ([2a03:2880:30ff:74::])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadd53esm1826316d50.13.2026.12.09.12.43.30
+        bh=3PMyPRRHz3N+OVrwDKOXCl5jLd9RtZnBUoj7WIeRCdQ=;
+        b=FTzfMfoHkNvWMKA3trEYwTRjyxAiCbz6+fkkuNELGCxrBZldiGKeE2TCKmcs0mpNGm
+         BA6wLb62UgE7OACOzYGaih+hldV31PLza4q2vNM3NDcii4/8MU9bCYw/5FuWcB9rKGIv
+         1iv9zch8KfbRp/1CW1DBdWJ1KCDhVO8b6bpKqJFBS8TfiVMAvOU3I9qEbpg2QVKr7BT7
+         Or+PGKJa2G1X9qIES6VNrsCx1NhdPI1uOHxoxbKdJk7FAIZYoRXYUSVdOWT/Xhfbhh58
+         rkXSYFtV0BfhExTRqOa2zcgQgoZjrbdwDvOxcpBMunC1lDhHF+SUidNvGdWXQz93qvMA
+         e8hA==
+X-Forwarded-Encrypted: i=1; AL+hErHnRu3FfLiVNTVlkRef4py1eRBgqdhyR2TU3XsIzfpGvTdJucMcra8ksMtCSuUGMSNFp48fZIg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vtSuc9XuHdev2ZoNoy/9KCSVWdgN7TWLP8I9CKQ9cn6f6OV4f
+	phkGsBLz9OcuFaJkf6CgQlfAUWcvtUyccsmC5+139rLo2naqCsMvLnzE
+X-Gm-Gg: AZFdTZdW3JmTWUiLab4+mK18YGnPh9lhlrFgpi9oJ4r8X1d8aKj3XQGCZ9+fF/eR0vD
+	sX2+28zrPt0IL/BSyw7qraTgpFqclCBBAd6O0a1tuQWnDv84tkob8S0mcv23O/HkFBu9ZEKOog/
+	t56xTYVtjDZN8f+Jx0HBwjJEgQ00YGKebUgaMBPAonso+hlrH1RodRhGwze0vYjwHtVwqxZdpQ+
+	//auihWXNNxi4hDVzgRY/RR9dwuIzbI9q3sVL6OvBndFgQMODQTN6t34CjvtOdIqc7LJNXGfZAY
+	6cAkCSfcmlhRsqo7erTrM9iLwg9Y1QoMt54H6OG3Ub/xjhHH4jdsYtndb+ovq8eg0H2aFSqdLV1
+	8cPw6j3SklcfCpgnM75V7M0Dp+MBZOVLWktPWCn8hnffzTas9lBps4EJQttycwCQ5k/pFfGF/ei
+	c8rdUBc6Ofn0g/ptT8snoO47z2S/+/jtrdnUv0MIguXb2D9VIUa7tF9SZ+VUa/NSI/Uho7C0rvI
+	lMfyGr9QOGW8jLuvSipFPgJeie/ebtSVBZaZr8UgYh1YliT52a6hwnnxH4BxIwDyBsYypwH2876
+	7MMXslxOE+YSGSZcK7vRPxppWw==
+X-Received: by 2002:a05:690c:60c5:b0:8b5:6873:52c2 with SMTP id 00721157ae682-8b735789ca7mr22860247b3.0.1796849012866;
+        Wed, 09 Dec 2026 12:43:32 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:3::])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ea58asm14941617b3.37.2026.12.09.12.43.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:43:30 -0800 (PST)
+        Wed, 09 Dec 2026 12:43:32 -0800 (PST)
 From: Daniel Zahka <daniel.zahka@gmail.com>
-Date: Wed, 09 Dec 2026 12:43:19 -0800
-Subject: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
+Date: Wed, 09 Dec 2026 12:43:20 -0800
+Subject: [PATCH net-next 3/4] eth: mpnic: support configuring the RSS key
+ and indirection table
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
+Message-Id: <20261209-mpnic-rss-v1-3-76f5baa71327@gmail.com>
 References: <20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com>
 In-Reply-To: <20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com>
 To: Alexander Duyck <alexanderduyck@fb.com>, 
@@ -107,160 +108,171 @@ To: Alexander Duyck <alexanderduyck@fb.com>,
  Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, 
  Mohsin Bashir <mohsin.bashr@gmail.com>, Eric Dumazet <edumazet@kernel.org>
 Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- bpf@vger.kernel.org, Dimitri Daskalakis <daskald@meta.com>, 
- Mohsin Bashir <hmohsin@meta.com>
+ bpf@vger.kernel.org
 X-Mailer: b4 0.13.0
 
-From: Dimitri Daskalakis <daskald@meta.com>
+Let the user read and replace the RSS key and indirection table with
+ethtool -x / -X. Only the Toeplitz hash function is supported.
 
-Populate skb hash fields per NETIF_F_RXHASH. The device reports a 32b
-RSS hash and 4b packet type for every frame.
-
-To minimize the amount of logic needed to determine the type of the
-hash, we keep a bitmap of packet types that use PKT_HASH_TYPE_L4. The
-reason we can't check the packet type directly is because a future
-change allows reconfiguring the hash fields used per flow type e.g, hash
-TCP6 only on L3 addresses.
-
-Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
-Co-developed-by: Mohsin Bashir <hmohsin@meta.com>
-Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
 Signed-off-by: Daniel Zahka <daniel.zahka@gmail.com>
 ---
- drivers/net/ethernet/meta/mpnic/mpnic_csr.h    | 18 ++++++++++++++++++
- drivers/net/ethernet/meta/mpnic/mpnic_netdev.c |  1 +
- drivers/net/ethernet/meta/mpnic/mpnic_netdev.h |  1 +
- drivers/net/ethernet/meta/mpnic/mpnic_rpc.c    | 16 ++++++++++++++++
- drivers/net/ethernet/meta/mpnic/mpnic_txrx.c   | 16 ++++++++++++++++
- 5 files changed, 52 insertions(+)
+ drivers/net/ethernet/meta/mpnic/Makefile        |  1 +
+ drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c | 83 +++++++++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.c  |  1 +
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.h  |  2 +
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.c     |  2 +-
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.h     |  1 +
+ 6 files changed, 89 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_csr.h b/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
-index e71fea55d00a..d7e874e07c46 100644
---- a/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
-+++ b/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
-@@ -80,7 +80,25 @@ enum {
- #define MPNIC_RCD_AL_PAGE_FIN		DESC_BIT(53)
+diff --git a/drivers/net/ethernet/meta/mpnic/Makefile b/drivers/net/ethernet/meta/mpnic/Makefile
+index 1910df806d77..d31969343d57 100644
+--- a/drivers/net/ethernet/meta/mpnic/Makefile
++++ b/drivers/net/ethernet/meta/mpnic/Makefile
+@@ -8,6 +8,7 @@
+ obj-$(CONFIG_MPNIC) += mpnic.o
  
- /* Metadata Completion Descriptors */
-+#define MPNIC_RCD_META_RSS_HASH			DESC_GENMASK(31, 0)
- #define MPNIC_RCD_META_L2_CSUM			DESC_GENMASK(47, 32)
-+#define MPNIC_RCD_META_PKT_TYPE			DESC_GENMASK(51, 48)
-+enum {
-+	MPNIC_RCD_META_PKT_TYPE_OTHER		= 0,
-+	MPNIC_RCD_META_PKT_TYPE_IPV4		= 1,
-+	MPNIC_RCD_META_PKT_TYPE_IPV6		= 2,
-+	MPNIC_RCD_META_PKT_TYPE_V6V4		= 5,
-+	MPNIC_RCD_META_PKT_TYPE_V6V6		= 6,
-+	MPNIC_RCD_META_PKT_TYPE_IPV4_TCP	= 8,
-+	MPNIC_RCD_META_PKT_TYPE_IPV4_UDP	= 9,
-+	MPNIC_RCD_META_PKT_TYPE_IPV6_TCP	= 10,
-+	MPNIC_RCD_META_PKT_TYPE_IPV6_UDP	= 11,
-+	MPNIC_RCD_META_PKT_TYPE_V6V4_TCP	= 12,
-+	MPNIC_RCD_META_PKT_TYPE_V6V4_UDP	= 13,
-+	MPNIC_RCD_META_PKT_TYPE_V6V6_TCP	= 14,
-+	MPNIC_RCD_META_PKT_TYPE_V6V6_UDP	= 15,
+ mpnic-y := \
++	mpnic_ethtool.o \
+ 	mpnic_init.o \
+ 	mpnic_irq.o \
+ 	mpnic_netdev.o \
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+new file mode 100644
+index 000000000000..a299dd785f12
+--- /dev/null
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+@@ -0,0 +1,83 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) Meta Platforms, Inc. and affiliates. */
++
++#include <linux/ethtool.h>
++#include <linux/netdevice.h>
++
++#include "mpnic.h"
++#include "mpnic_netdev.h"
++
++static u32 mpnic_get_rx_ring_count(struct net_device *netdev)
++{
++	struct mpnic_net *mpn = netdev_priv(netdev);
++
++	return mpn->num_rx_queues;
++}
++
++static u32 mpnic_get_rxfh_key_size(struct net_device *netdev)
++{
++	return MPNIC_RSS_KEY_BYTES;
++}
++
++static u32 mpnic_get_rxfh_indir_size(struct net_device *netdev)
++{
++	struct mpnic_net *mpn = netdev_priv(netdev);
++
++	return mpnic_rss_indir_size(mpn->num_rx_queues);
++}
++
++static int mpnic_get_rxfh(struct net_device *netdev,
++			  struct ethtool_rxfh_param *rxfh)
++{
++	struct mpnic_net *mpn = netdev_priv(netdev);
++	u32 size = mpnic_rss_indir_size(mpn->num_rx_queues);
++
++	rxfh->hfunc = ETH_RSS_HASH_TOP;
++
++	if (rxfh->key)
++		memcpy(rxfh->key, mpn->rss_key, sizeof(mpn->rss_key));
++	if (rxfh->indir) {
++		for (int i = 0; i < size; i++)
++			rxfh->indir[i] = mpn->rss_indir[i];
++	}
++
++	return 0;
++}
++
++static int mpnic_set_rxfh(struct net_device *netdev,
++			  struct ethtool_rxfh_param *rxfh,
++			  struct netlink_ext_ack *extack)
++{
++	struct mpnic_net *mpn = netdev_priv(netdev);
++
++	if (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
++	    rxfh->hfunc != ETH_RSS_HASH_TOP) {
++		NL_SET_ERR_MSG_MOD(extack, "Only Toeplitz hash is supported");
++		return -EOPNOTSUPP;
++	}
++
++	if (rxfh->key)
++		memcpy(mpn->rss_key, rxfh->key, sizeof(mpn->rss_key));
++	if (rxfh->indir) {
++		for (int i = 0; i < rxfh->indir_size; i++)
++			mpn->rss_indir[i] = rxfh->indir[i];
++	}
++
++	if (netif_running(netdev))
++		mpnic_rss_write(mpn);
++
++	return 0;
++}
++
++static const struct ethtool_ops mpnic_ethtool_ops = {
++	.get_rx_ring_count	= mpnic_get_rx_ring_count,
++	.get_rxfh_key_size	= mpnic_get_rxfh_key_size,
++	.get_rxfh_indir_size	= mpnic_get_rxfh_indir_size,
++	.get_rxfh		= mpnic_get_rxfh,
++	.set_rxfh		= mpnic_set_rxfh,
 +};
 +
- #define MPNIC_RCD_META_L4_CSUM_UNNECESSARY	DESC_BIT(52)
- #define MPNIC_RCD_META_ERR_MAC_EOP		DESC_BIT(53)
- #define MPNIC_RCD_META_ERR_TRUNCATED_FRAME	DESC_BIT(54)
++void mpnic_set_ethtool_ops(struct net_device *dev)
++{
++	dev->ethtool_ops = &mpnic_ethtool_ops;
++}
 diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c
-index 8e011db85b63..634d8c8006e1 100644
+index 634d8c8006e1..28147870d3c5 100644
 --- a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c
 +++ b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c
-@@ -452,6 +452,7 @@ struct net_device *mpnic_netdev_alloc(struct mpnic_dev *mpd)
- 	netdev->features |=
- 		netdev->gso_partial_features |
- 		NETIF_F_GSO_IPXIP6 |
-+		NETIF_F_RXHASH |
- 		NETIF_F_SG |
- 		NETIF_F_HW_CSUM |
- 		NETIF_F_RXCSUM |
+@@ -417,6 +417,7 @@ struct net_device *mpnic_netdev_alloc(struct mpnic_dev *mpd)
+ 	mpd->netdev = netdev;
+ 
+ 	netdev->netdev_ops = &mpnic_netdev_ops;
++	mpnic_set_ethtool_ops(netdev);
+ 	netdev->stat_ops = &mpnic_stat_ops;
+ 	netdev->request_ops_lock = true;
+ 	netdev->priv_flags |= IFF_UNICAST_FLT;
 diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h
-index 2423dc97edc7..cbc397dabfc1 100644
+index cbc397dabfc1..26eb06c5dd15 100644
 --- a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h
 +++ b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h
-@@ -66,6 +66,7 @@ struct mpnic_net {
+@@ -74,4 +74,6 @@ struct net_device *mpnic_netdev_alloc(struct mpnic_dev *mpd);
+ void mpnic_netdev_free(struct mpnic_dev *mpd);
+ int mpnic_netdev_register(struct net_device *netdev);
  
- 	u32 rss_indir[MPNIC_RSS_TBL_MAX];
- 	u32 rss_flow_hash[MPNIC_NUM_HASH_OPT];
-+	u32 rss_l4_hash_mask;
- 	u8 rss_key[MPNIC_RSS_KEY_BYTES];
- };
- 
++void mpnic_set_ethtool_ops(struct net_device *dev);
++
+ #endif /* _MPNIC_NETDEV_H_ */
 diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
-index 8626df6bd4b0..8f47188eff89 100644
+index 8f47188eff89..40b071ccb259 100644
 --- a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
 +++ b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
-@@ -211,10 +211,23 @@ static const u8 mpnic_pkt_hash_opt[MPNIC_PKT_IDX_DEFAULT + 1] = {
- 	[MPNIC_PKT_IDX_DEFAULT] = MPNIC_ETHER_HASH_OPT,
- };
- 
-+static const u16 mpnic_l4_pkt_types[MPNIC_NUM_HASH_OPT] = {
-+	[MPNIC_TCP4_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV4_TCP) |
-+				BIT(MPNIC_RCD_META_PKT_TYPE_V6V4_TCP),
-+	[MPNIC_TCP6_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV6_TCP) |
-+				BIT(MPNIC_RCD_META_PKT_TYPE_V6V6_TCP),
-+	[MPNIC_UDP4_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV4_UDP) |
-+				BIT(MPNIC_RCD_META_PKT_TYPE_V6V4_UDP),
-+	[MPNIC_UDP6_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV6_UDP) |
-+				BIT(MPNIC_RCD_META_PKT_TYPE_V6V6_UDP),
-+};
-+
- void mpnic_rss_write(struct mpnic_net *mpn)
- {
-+	u32 l4_fields = RXH_IP_SRC | RXH_IP_DST | RXH_L4_B_0_1 | RXH_L4_B_2_3;
- 	u32 size = mpnic_rss_indir_size(mpn->num_rx_queues);
- 	struct mpnic_dev *mpd = mpn->mpd;
-+	u32 l4_mask = 0;
- 	u64 key;
- 
- 	/* RSS parameters for each packet are set by the device's Rx action
-@@ -229,7 +242,10 @@ void mpnic_rss_write(struct mpnic_net *mpn)
- 
- 		mpnic_wr64(mpd, MPNIC_RSS_HASH_ENABLES(i),
- 			   mpnic_flow_hash_to_rss_en(flow_hash));
-+		if (flow_hash == l4_fields)
-+			l4_mask |= mpnic_l4_pkt_types[i];
- 	}
-+	WRITE_ONCE(mpn->rss_l4_hash_mask, l4_mask);
- 
- 	for (int i = 0; i < ARRAY_SIZE(mpnic_pkt_hash_opt); i++) {
- 		mpnic_wr64(mpd, MPNIC_ACT_STG_PKT(i, 0),
-diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-index 90bb37fab8ca..c5b606e39090 100644
---- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-+++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-@@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *skb,
+@@ -132,7 +132,7 @@ void mpnic_write_macda(struct mpnic_dev *mpd)
  	}
  }
  
-+static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
-+{
-+	unsigned int pkt_type = FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
-+	struct mpnic_net *mpn = netdev_priv(skb->dev);
-+	enum pkt_hash_types type = PKT_HASH_TYPE_NONE;
-+
-+	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
-+		return;
-+
-+	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
-+		type = PKT_HASH_TYPE_L4;
-+
-+	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
-+}
-+
- static int mpnic_clean_rcq(struct mpnic_napi_vector *nv,
- 			   struct mpnic_q_triad *qt, int budget)
+-static u32 mpnic_rss_indir_size(unsigned int num_rx_queues)
++u32 mpnic_rss_indir_size(unsigned int num_rx_queues)
  {
-@@ -879,6 +894,7 @@ static int mpnic_clean_rcq(struct mpnic_napi_vector *nv,
- 			if (likely(skb)) {
- 				mpnic_rx_csum(rcd, skb, &csum_complete,
- 					      &csum_unnecessary, &csum_none);
-+				mpnic_rx_hash(rcd, skb);
- 				napi_gro_receive(&nv->napi, skb);
- 			} else {
- 				mpnic_put_pkt_buff(&state->pkt, true);
+ 	return max(MPNIC_RSS_TBL_MIN, roundup_pow_of_two(4 * num_rx_queues));
+ }
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.h b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.h
+index ab3de1139aec..0b051e4abc75 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.h
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.h
+@@ -60,6 +60,7 @@ void mpnic_promisc_sync(struct mpnic_dev *mpd, bool uc_promisc,
+ 			bool mc_promisc);
+ void mpnic_write_macda(struct mpnic_dev *mpd);
+ 
++u32 mpnic_rss_indir_size(unsigned int num_rx_queues);
+ void mpnic_rss_init(struct mpnic_net *mpn);
+ void mpnic_rss_write(struct mpnic_net *mpn);
+ 
 
 -- 
 2.52.1
