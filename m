@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785535;
-	b=se9E0SRDMvyVkZPnNc3jlTu8GKQleN/N7oaDcw1UV5AxcVa9PKEP8l5Wh86c0HeapGa7
-	 PQVsm6xUVfK+RDJSqKYZrpB6w/+/0zZjTi8luVXMHc5IAZTX9yszeIuGopxHbBqUkC5DU
-	 GMK8T/+7EOeElfPuel+kFx7v+DuJnn9aAyw4Wm4wX66iTucXp+QXccmy3EALckSAl17GA
-	 KOiT2K3As8kaGeJuj39PVgqD/x9xMs1v5rs4aXgRgWn2KBkZF0IwFBbcoSoXFtTnOwo8P
-	 z6W2K76llsALYMQ25PXmGdPT4upM4KGzpuLQzHVyG4mgc6LQ7uQ6Jy7pM6vegYBBXag==
+	t=1796785538;
+	b=VsN7APWuvmGRcVlYizyTaTSZjEF0xQ/b6F4bKfY3uJVVP7jzSEzudOU2l4manvGA8DVw
+	 y41mmbLqJAOdD8qApVnk6Qa8PfftmLUJ+lRjfO5qAH48KRdywCLtF97Zhh2MlmY8Z2FkS
+	 X5ir+9/QSPGnduzpER/WxDDkmq1zP5ECMo3hGEnbH3IHjLCgXMEsNkcD+LKr1vn+0i6HM
+	 k++NAHVi7RBSneqKKgCAPaHAbmhPcrDOOCfgvatkqxWk/Ba6wHDBqcUywGHBmiC6DB9A+
+	 r3Xudc7dIMa0Bwh2d5sk++Y+6A0ReyF5bhUR06VCFqL1LIbAvH3eSpZa4xNYIOXkE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785538;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=XnGy5sd/3c06ruDaeGcKd42hM297TiSZVdZmmWKS/Bg=;
-	b=CbtluIjdYBMrIpmTRyQaN52yf2N3WPIVf8x93dSXbGxXpzrirm3yO/HH/rDKPZCJ/zPo
-	 GtWxAffTHhVABsI18Cf153loLIhpq0A3p7femkcjbEfv2Q2V9caY8eunfprUI0bgd4JwM
-	 kFvdWG82iFEUWlnVYphg23lJp1ciBgBP86phiwj+CMm17PYJMQIJH7XZCHRW+LvPVWJ3j
-	 oEbznu2F0dnxVD3Bg6Xxo1j0Fz7Nt0oAxsOzSsGVogkp7AHBzY97amLdgiPMaynJXccQm
-	 urRPLR33U1IpRP1wSf90qIBs4ozN16sbYlosc8w9oRhR0ven44Xb1qOg4iL5o5sg1IQ==
+	bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
+	b=pnAZgU0lq/ZygYZ+kFdww5TjYQMY2bcw5UH+oFMtswV917gXNvkEo1+D9+8pBobv9rnL
+	 iqFnD2xjHhUPtU9HJxbtgNvIat4+NjrTt+j3BvMDynM6syNopmXZ09+UaKFOJoxadpa1b
+	 AZMJh+oCYrg/UA75oMYTfZVqDByRb2FZS/sJNQgscnSSgAXJ/4QwG/U+9pCmDi6Khmjz+
+	 WjpT+IuCDR70AbBg4KK8oW+4bumyAD28MI1Fg72BUpaxkBxbtmfsGteX1tjFJpO78KdD2
+	 AY3PCb42a5Fwjr7HBQ0ZaBIvdZAjsKd093hURLIm/N/4X6xGELubCbJVRU78QXXm9DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="l/JctF95";
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QShCMIcj;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46AE606A333
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:05:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46AE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E46D606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:05:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E46D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l/JctF95
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9495af07676so88710185a.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:05:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QShCMIcj
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-91b937ecbb4so9197436d6.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:05:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796785534; x=1797390334; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796785536; x=1797390336; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XnGy5sd/3c06ruDaeGcKd42hM297TiSZVdZmmWKS/Bg=;
-        b=l/JctF95E4oWqFwAQMMjEFvO7hEuleOVkA1hTUKPC5ESUWFiexn3Gj7yDJZsewW7C0
-         4LlM1o8WELgRX/1pUPotGOg1gKf64+aH0/XJ8mcWA5VZtghIrVtZzlcqYEXaiEfhDZkZ
-         ZzVxJMvQ60KFf8fIwJwXOG3hSOsZ2j55w1qKFSvvpLszWM1oCZbsu1U7gU0+N8eHS5Tu
-         veoimJHBeXsLGxR4hofsg3sja4ng9ZTInCSrrsGPfNdNnXpL5C+1xz35e/EtCYgW0uo2
-         9dqIFmTb4uVwSK0GCBGVvtiZgrL1NJmN1F1v8T0SZ3ijKv3e3+G2c8eGMa0gJ5FQUCEG
-         Magw==
+        bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
+        b=QShCMIcjQkrnIWZww79/39H19x4THNJkWtwQCYreMKk67Zg+ed2ofIjHahJsLgtbsO
+         vEfx2BGAkptwlSNjgAqzevHz/FEdiKanrj3Ct6zNxm3TvNb9siGjLf2fadS7WR2tyO+e
+         8S5tiLSHevlOmdgXxqzMMILHiBHEFz72Qa0I92GakjQCJJhb7AeUorn7eG2dWgHbCn2a
+         urBcWcQfEYH6NS9pS0Si46q269hLYndtKCQTSLrH8kqf+/rHaAbaNTzWIkQhOftfhjq9
+         qR0xOy7f916FDhcYoR+zcFTo7HsqIFw4IiIWarYzdDK/K2v0i2nDoIx9Wr60BlPs5RBD
+         99cQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785534; x=1797390334;
+        d=1e100.net; s=20260707; t=1796785536; x=1797390336;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XnGy5sd/3c06ruDaeGcKd42hM297TiSZVdZmmWKS/Bg=;
-        b=MpXBQnMSbg7pyRsiew5yNIkzAnMqT4vvG5xyoEL/hT9QJLvVi3Lw8Q/YYjXOqWA28z
-         8vlA6fVOYDuvf7kSCxHOaJaSI4ds827a+0hyam6AEd5Emx+5Qor1k0cjuTXYYIY/HNTc
-         H0mpZZhhbNeuduVdpRY6eTTzihEM34TucFpjk8g0eieXh6kaidnXsc6PFd4EtymPmso/
-         lNx0Kz9AHGn6O1njWg4FCl2FEcpDP+yJRsu/cMJMG7zTx6vlXWg4C5JYVN8/bFDU06ZC
-         XxvpV8RYFWCS1tt4oT9Re90jo2YQKLguGDCKfowsZkAFrXNKTTpZCMhrVIgyTDTrE4sK
-         wBpQ==
-X-Gm-Message-State: APuU4Z/bdc4mADspj+tPOD4EpBmDi+3hkCHWovJJLkHieaE0hojZ0Dm5
-	4L919EFa20RQPRcBt2Sa+uwN3J2Wa9EMex/XKfkbRWWYnrYE1MyWOqVYYMpqSCnTIVrl5vLC5Rm
-	6vOACDVB5mA==
-X-Received: from qkf21.prod.google.com ([2002:a05:620a:a215:b0:945:ea5e:43b2])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:19a7:b0:949:90a3:3ccb
- with SMTP id af79cd13be357-94ac2e9c651mr263854585a.61.1796785533708; Tue, 08
- Dec 2026 19:05:33 -0800 (PST)
-Date: Wed,  9 Dec 2026 03:05:21 +0000
+        bh=R7fluzomVNO5t3hMEE81LwRv6O3zr/FiwU7WjGp/ZrM=;
+        b=rQs+cVzu8iLRJhvokqeoC0BjUCkIFjpajkzaS2dDLPH2lj4Dd1/RGsye+9IkWWvnq7
+         6IiYPUlktg2KXm+Xi7m+1OVIGJc1jA6uXNyebccNO6lh4eMcf8yBRsYGsXUZJScoi10i
+         DEI3A1vFHdphF/grQE9059ZiWcivTP6frng9nOyeitKO8Oj8cnchpCArIbEdnQP5nEux
+         CczSxt40IVu323NwgIMPg873fjvBzbuC/DxF2dkx/B74EHmCmTjwJhRy1z3hIYyfVxrd
+         da0AIy2sn/3lRilfp6Fk2YpnVHXSUCAIdsBv5LlewaIF2t81vyi4nE0jxxPuNAadrcow
+         GIcA==
+X-Gm-Message-State: APuU4Z9nufxbc54bF6vcfwLGv5GPc9gNXFVSPdSTLqAcebP9SznFkd1f
+	n514w44L3hazsV5PCwapWjMwv9E7Li4RybaVw8V7HC/KX2YySh8RgXmp4AuxB51d/kYwjYY65VJ
+	bWWIcAhEiXQ==
+X-Received: from qknpi39.prod.google.com ([2002:a05:620a:37a7:b0:93c:2c1a:736d])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:19a6:b0:94a:86a:4977
+ with SMTP id af79cd13be357-94ac2f44668mr273702785a.41.1796785536417; Tue, 08
+ Dec 2026 19:05:36 -0800 (PST)
+Date: Wed,  9 Dec 2026 03:05:22 +0000
 In-Reply-To: <20261209030522.1257086-1-jmoroni@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209030522.1257086-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209030522.1257086-3-jmoroni@google.com>
-Subject: [PATCH iwl-net 2/3] RDMA/irdma: Wait for reset completion before
- releasing memory
+Message-ID: <20261209030522.1257086-4-jmoroni@google.com>
+Subject: [PATCH iwl-net 3/3] RDMA/irdma: Wait for the reset when a dma-buf
+ revoke fails
 From: Jacob Moroni <jmoroni@google.com>
 To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
 	przemyslaw.kitszel@intel.com
@@ -93,217 +93,65 @@ Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
 	Jacob Moroni <jmoroni@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Once a reset is pending, irdma rejects every CQP command, but the
-hardware keeps running until the reset actually happens. Destroy
-verbs issued in that window are problematic because:
+If the deregistration issued by irdma_umem_dmabuf_revoke() fails, the
+key may still be valid in hardware. The callback therefore requests a
+reset since it's the only option, but it returns without waiting for
+the device to actually enter reset. The exporter then releases the
+pages while the hardware can still access them.
 
-- irdma_dereg_mr() fails with an error code. If this occurs during
-  process exit or device removal, it results in an IB core warning
-  and any pinned pages are leaked.
-- QP, CQ and SRQ destroy ignore the failure and free queue memory
-  that the hardware may still be using.
+Fix this by waiting for the reset to actually complete before returning.
 
-Fix this by waiting for the AFTER_RESET event from idpf whenever a
-destroy related CQP command fails due to a reset, and then return
-success.
+The wait only applies for idpf. ice and i40e do not yet send the event.
 
-If the event does not arrive within 30 seconds, or before the core
-device is removed, the command fails as before.
+Tested on an idpf VF (GEN3 HW) with a test exporter and a debug hook
+that fails the deregistration, while a peer writes into the MR. Before
+this change the revoke returned at once and writes continued for ~27 ms
+in 2/2 runs. With it the revoke returns after ~3 seconds and nothing is
+written afterwards in 5/5 runs.
 
-The wait only applies for idpf. ice and i40e do not send the event
-and are unchanged but will be fixed in a subsequent commit.
-
-Tested on an idpf VF (GEN3 HW), with resets requested through a debug
-hook that simulates a CQP timeout. Destroys returned 0, and five
-resets with 8 GiB of registered memory left nothing pinned. With a
-peer writing into an MR across the reset, nothing was written after
-ibv_dereg_mr() returned in 10/10 runs. Without this change, writes
-continued for ~23 ms in 3/3 runs. A dma-buf MR gave the same result
-for deregistration and for a revoke by a test exporter (5/5 each).
-
-Fixes: d5edd33364a5 ("RDMA/irdma: Add GEN3 core driver support")
+Fixes: 4707bf5f6c86 ("RDMA/irdma: Add support for revocable pinned dmabuf import")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
- drivers/infiniband/hw/irdma/hw.c         |  2 +
- drivers/infiniband/hw/irdma/ig3rdma_if.c |  6 ++
- drivers/infiniband/hw/irdma/main.h       |  5 ++
- drivers/infiniband/hw/irdma/utils.c      | 74 +++++++++++++++++++++++-
- 4 files changed, 85 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/irdma/main.h  | 1 +
+ drivers/infiniband/hw/irdma/utils.c | 2 +-
+ drivers/infiniband/hw/irdma/verbs.c | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
-index 1d57b3c9f490..bc829ee716bb 100644
---- a/drivers/infiniband/hw/irdma/hw.c
-+++ b/drivers/infiniband/hw/irdma/hw.c
-@@ -2022,6 +2022,8 @@ int irdma_ctrl_init_hw(struct irdma_pci_f *rf)
- {
- 	struct irdma_sc_dev *dev = &rf->sc_dev;
- 	int status;
-+
-+	init_completion(&rf->reset_comp);
- 	do {
- 		status = irdma_setup_init_state(rf);
- 		if (status)
-diff --git a/drivers/infiniband/hw/irdma/ig3rdma_if.c b/drivers/infiniband/hw/irdma/ig3rdma_if.c
-index b3e49e5bef10..f7f91c8fd82a 100644
---- a/drivers/infiniband/hw/irdma/ig3rdma_if.c
-+++ b/drivers/infiniband/hw/irdma/ig3rdma_if.c
-@@ -13,6 +13,8 @@ static void ig3rdma_idc_core_event_handler(struct iidc_rdma_core_dev_info *cdev_
- 	if (*event->type & BIT(IIDC_RDMA_EVENT_WARN_RESET)) {
- 		rf->reset = true;
- 		rf->sc_dev.vchnl_up = false;
-+	} else if (*event->type & BIT(IIDC_RDMA_EVENT_AFTER_RESET)) {
-+		irdma_hw_reset_done(rf);
- 	}
- }
- 
-@@ -182,6 +184,9 @@ static int ig3rdma_core_probe(struct auxiliary_device *aux_dev,
- 	if (err)
- 		goto err_cfg_rf;
- 
-+	/* idpf supports "reset done" notification */
-+	rf->hw_reset_wait = true;
-+
- 	err = irdma_ctrl_init_hw(rf);
- 	if (err)
- 		goto err_ctrl_init;
-@@ -211,6 +216,7 @@ static void ig3rdma_core_remove(struct auxiliary_device *aux_dev)
- 	struct iidc_rdma_core_dev_info *cdev_info = idc_adev->cdev_info;
- 	struct irdma_pci_f *rf = auxiliary_get_drvdata(aux_dev);
- 
-+	complete_all(&rf->reset_comp);
- 	idpf_idc_vport_dev_ctrl(cdev_info, false);
- 	irdma_ctrl_deinit_hw(rf);
- 	ig3rdma_decfg_rf(rf);
 diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
-index 8c17a201c1fd..45cc2eda58d0 100644
+index 45cc2eda58d0..e94cef5a14d6 100644
 --- a/drivers/infiniband/hw/irdma/main.h
 +++ b/drivers/infiniband/hw/irdma/main.h
-@@ -84,6 +84,7 @@ extern struct iidc_rdma_core_auxiliary_drv ig3rdma_core_auxiliary_drv;
- #define IRDMA_EVENT_TIMEOUT_MS		5000
- #define IRDMA_VCHNL_EVENT_TIMEOUT	100000
- #define IRDMA_RST_TIMEOUT_HZ		4
-+#define IRDMA_HW_RESET_WAIT_MS		30000
- 
- #define	IRDMA_NO_QSET	0xffff
- 
-@@ -343,6 +344,9 @@ struct irdma_pci_f {
- 	struct irdma_device *iwdev;
- 	DECLARE_HASHTABLE(ah_hash_tbl, 8);
- 	struct mutex ah_tbl_lock; /* protect AH hash table access */
-+	struct completion reset_comp;
-+	bool hw_reset_done;
-+	bool hw_reset_wait; /* destroys wait for hw_reset_done */
- };
- 
- struct irdma_device {
-@@ -517,6 +521,7 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
- 			u16 maj_err_code, u16 min_err_code);
+@@ -522,6 +522,7 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
  int irdma_handle_cqp_op(struct irdma_pci_f *rf,
  			struct irdma_cqp_request *cqp_request);
-+void irdma_hw_reset_done(struct irdma_pci_f *rf);
+ void irdma_hw_reset_done(struct irdma_pci_f *rf);
++bool irdma_wait_hw_reset(struct irdma_pci_f *rf);
  
  int irdma_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr, int attr_mask,
  		    struct ib_udata *udata);
 diff --git a/drivers/infiniband/hw/irdma/utils.c b/drivers/infiniband/hw/irdma/utils.c
-index 3efc4125bb59..5c5a03950a41 100644
+index 5c5a03950a41..c3bd30f5fa3b 100644
 --- a/drivers/infiniband/hw/irdma/utils.c
 +++ b/drivers/infiniband/hw/irdma/utils.c
-@@ -736,6 +736,64 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
- 	return true;
- }
- 
-+/**
-+ * irdma_hw_reset_done - Signal that the hardware has been reset
-+ * @rf: RDMA PCI function
-+ *
-+ * Called once the LAN driver reports that the reset took effect. Hardware DMA
-+ * is guaranteed to be stopped at this point, so it is safe to release objects
-+ * without issuing any CQP command.
-+ */
-+void irdma_hw_reset_done(struct irdma_pci_f *rf)
-+{
-+	WRITE_ONCE(rf->hw_reset_done, true);
-+	complete_all(&rf->reset_comp);
-+}
-+
-+/**
-+ * irdma_wait_hw_reset - wait for a pending reset to stop the hardware
-+ * @rf: RDMA PCI function
-+ *
-+ * rf->reset only means that a reset was requested or announced (the hardware
-+ * may still be running). Wait for the LAN driver to report that the reset took
-+ * effect, but only if the LAN driver supports the notification.
-+ *
-+ * Return: true if the hardware was reset, false if it is not known.
-+ */
-+static bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
-+{
-+	unsigned long timeout = msecs_to_jiffies(IRDMA_HW_RESET_WAIT_MS);
-+
-+	if (rf->hw_reset_wait &&
-+	    !wait_for_completion_timeout(&rf->reset_comp, timeout)) {
-+		dev_warn(&rf->pcidev->dev,
-+			 "timed out waiting for device reset\n");
-+		/* Do not make every later destroy wait this long again */
-+		complete_all(&rf->reset_comp);
-+	}
-+
-+	return READ_ONCE(rf->hw_reset_done);
-+}
-+
-+/**
-+ * irdma_cqp_op_is_destroy - check whether a command destroys an object
-+ * @cqp_cmd: CQP command
-+ *
-+ * Return: true if the command frees an object with memory subject to HW DMA.
-+ */
-+static bool irdma_cqp_op_is_destroy(u8 cqp_cmd)
-+{
-+	switch (cqp_cmd) {
-+	case IRDMA_OP_QP_DESTROY:
-+	case IRDMA_OP_CQ_DESTROY:
-+	case IRDMA_OP_SRQ_DESTROY:
-+	case IRDMA_OP_DEALLOC_STAG:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- /**
-  * irdma_handle_cqp_op - process cqp command
-  * @rf: RDMA PCI function
-@@ -746,11 +804,15 @@ int irdma_handle_cqp_op(struct irdma_pci_f *rf,
+@@ -760,7 +760,7 @@ void irdma_hw_reset_done(struct irdma_pci_f *rf)
+  *
+  * Return: true if the hardware was reset, false if it is not known.
+  */
+-static bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
++bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
  {
- 	struct irdma_sc_dev *dev = &rf->sc_dev;
- 	struct cqp_cmds_info *info = &cqp_request->info;
-+	bool wait_reset = cqp_request->waiting &&
-+			  irdma_cqp_op_is_destroy(info->cqp_cmd);
- 	int status;
- 	bool put_cqp_request = true;
+ 	unsigned long timeout = msecs_to_jiffies(IRDMA_HW_RESET_WAIT_MS);
  
--	if (rf->reset)
--		return -EBUSY;
-+	if (rf->reset) {
-+		status = -EBUSY;
-+		goto reset;
-+	}
- 
- 	irdma_get_cqp_request(cqp_request);
- 	status = irdma_process_cqp_cmd(dev, info);
-@@ -779,6 +841,14 @@ int irdma_handle_cqp_op(struct irdma_pci_f *rf,
- 	if (put_cqp_request)
- 		irdma_put_cqp_request(&rf->cqp, cqp_request);
- 
-+reset:
-+	/* A destroy that fails because of a reset is not needed once the reset
-+	 * is done. Wait for that so that the caller does not release memory the
-+	 * HW may still be using.
-+	 */
-+	if (wait_reset && rf->reset && irdma_wait_hw_reset(rf))
-+		return 0;
-+
- 	return status;
+diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
+index 9cc1b65eea26..7fd56a12a051 100644
+--- a/drivers/infiniband/hw/irdma/verbs.c
++++ b/drivers/infiniband/hw/irdma/verbs.c
+@@ -3723,6 +3723,7 @@ static void irdma_umem_dmabuf_revoke(void *priv)
+ 			iwdev->rf->reset = true;
+ 			iwdev->rf->gen_ops.request_reset(iwdev->rf);
+ 		}
++		irdma_wait_hw_reset(iwdev->rf);
+ 	}
  }
  
 -- 
