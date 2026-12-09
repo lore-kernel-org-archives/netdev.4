@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811831;
-	b=HXvbHRVHoUHxCoBoSRXEx64dQpnsNvZNs9E87A+mRM00/hn0wqjKLtxynowg7L5O1oGC
-	 mPlaBiitMX6hj3w0B+sAWER/ayt5kO0IT+mvCz9eXuqNZmVsmspwQcvWxfiWCBGmMN3e6
-	 OzFz4KGuVTpDvzsjnAMQg3zv0rsDhYFF9P8Vyu2jroynnJ2vZ4vGbT40Qgj5QJY0wwk3G
-	 hdP+hi3eVyhM4S9R3E19NMUQzrxd17WpeOvQWp70M28ATmtu7D6fuu5pWugwG0utrs6wP
-	 dnky69Q4ft+DnD+dXomqqJe34NR1dS4rZq58gIWYXNnWuzU3KNQl/WWRndZhkSujpPQ==
+	t=1796812089;
+	b=xNDSbYYppad26Ll5wXyJDu9tdTQvPjD0Pa1upxywPk16icOJKIU5nGDeZPoiqWxLiYED
+	 4VFprmnl4BU+CtUwEEYQivkyo9AIiss+skwAARVNyNxk6pWzWvwTn0c/2tlLgWx4vmBHI
+	 0NoK/wwRnDHx+xhl78a7nygVNUrpbIah1tJvcFfxHC1jbij5LWLf217S+bMeU+jdc8jQM
+	 Wsc1RUVVIZEL+RSTB78WVbWX/rGJTC4Itr7orDyempOpZXP7CfcZ1HeElYCSZ4KJmv2N0
+	 GtSSKZ5JhxKDEhCSJzpqe6Vfqdm7wjt5q4YamKNJ0T3MfpSY5vTnLNzGajwph+HPvgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811831;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cV7KZU2fYqeg99mY52q8T8u28ElMIh0YT8cw/XLkMmY=;
-	b=Bmnwm39D+KrSNxTbQwBex4iMBSphCER6qtS0NhIrNNGdOHOs2w+trfqNr65MlrEDKa5g
-	 UBRnftreqZpSIg8oc7eLRC38qe+Y2j3UU2w5fYkCeHkDQtsQQImOLaMwDRUWWzn+HJEPg
-	 GVxfEEK7zmj1pV3yRRG6qPh/+KzWqqPQ2D3r9LvdDP+3bjkl+/bNO2QvLHJ8lS2O8ZAQt
-	 xmwMhwjrFKJE7uwgLrWctMHZ5M58hrLdwupYLp9zRL2yYZOQPOjqd0iieMHX4TlU0Gyfn
-	 zQwxQPSb6rWfneb0oaKlOH+Fg/jqxSaqUL4k60/z+IesqwvgNhR8KiF1XhGl5jvgiDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812089;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rABgNuhQbv5Mwct3YAtxmdY7E3dEgf0Rm5v95PEYTLo=;
+	b=d9c4XWwwLy3dv9LaYedCS/yLCvsL6Csao42ncxl2iEmv8lG/us1PwjvV7ZwQU1WUWbQx
+	 uuEY5lWGUm/aNMxeNmTeAdTJ6gedRDA2ugVvXjAlkyWcg9H7fnqLfNAxmLLIzGCy0YYsP
+	 jVFiL4na/Iqpv5yH3OwiQyrrLc+3Hgj9+SrKdS3TL57e2B1mCfr9mTxueSc1+xsrHc58x
+	 dUI79PUlPqyoMkjlTg1w0FuH3G0pvlKO0LV74whgVscYfmoh4JJ62oTOsepKGNPqgJ/AI
+	 aHw2LTd4VVv8XTiEMWF+Wb873Z7f/HAlzGedocVqNQFzZO/EnrGZ/D4N6UcVaWHhN7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1YiFp+3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hJgcbdop;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="HAtv/CFt";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9526606A32F;
-	Wed,  9 Dec 2026 10:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8197D606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8197D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1YiFp+3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09741F0092B;
-	Wed,  9 Dec 2026 10:23:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811831;
-	bh=cV7KZU2fYqeg99mY52q8T8u28ElMIh0YT8cw/XLkMmY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q1YiFp+3svcZfELTes0jPmJqBJiwbRXukBppQHZQxnCi2l6/3TV0RUuCJjS7dmJYW
-	 YqLrrdkNsuRG2Gl+pMmeGjJSnfGk2KXqLA5YgTfJkLTkp2nI/g7xAtKg8oKCxZUhEB
-	 yQ1tBlabjhrJR85+9/9x/XP5+VJdnXpol3hBtiNWsrsh20RnFllm50yFhKgABG5lHY
-	 +TFEt2mPFiDnPqMkIJPO877hkrpqSM73cin6PoZ4MB2cKxAb13Rgc4Fy+e5tcc2jcq
-	 W8thADe5VuQEZIpMgTJiss/d3b2ooUxQ44ZOAYLK93fTLrJGqOIGfilD7/eDsNRuVY
-	 8U+LvUVacynRQ==
-Subject:
- Re: [PATCH net] octeontx2-af: mcs: validate ctrlpktrule index and ownership
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 09 Dec 2026 10:23:50 +0000
-Message-ID: <179681183037.3148.8102308536736296206@kernel.org>
-In-Reply-To: <20261206074134.88987-1-zihengw03@163.com>
-References: <20261206074134.88987-1-zihengw03@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hJgcbdop;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HAtv/CFt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796812085;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rABgNuhQbv5Mwct3YAtxmdY7E3dEgf0Rm5v95PEYTLo=;
+	b=hJgcbdop9gEAS9pamMKmXbnsYZ4JkJKZfE46qJ9kcK2i7R/+PpXIomY1LYJ1UNHAdlyfkj
+	x0RPXY5y4Jy8fR50AWypKjs/gWyHJEhiRS2jI3tIHDmueygC9y0/hcZi5XHSsKmBjq6+9f
+	lb08dJRO2C6YF/J2Y+dPjY7bqJGMLko=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-91-ezTohnAiOJyRGRpdo4mcLA-1; Wed, 9 Dec 2026 10:27:58 +0000
+X-MC-Unique: ezTohnAiOJyRGRpdo4mcLA-1
+X-Mimecast-MFC-AGG-ID: ezTohnAiOJyRGRpdo4mcLA_1796812075
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so4531475e9.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 02:27:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796812075; x=1797416875; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rABgNuhQbv5Mwct3YAtxmdY7E3dEgf0Rm5v95PEYTLo=;
+        b=HAtv/CFtGq/xrq6Ak4+GEiEAvBu1ApLtcP4UvJKaK35jHn7PudnSaqjnGxeCp0QgV1
+         xBG3a6nLcN0vBibnKStgNOjtRMPzQVBG+fYBwNCZVs2ZppREJ9nd/uo1LlCBltQrlSgi
+         Kitd90X417vPhhfStltxtYjrv0bvJTXwYkJ8uPb/N7sSsxE7DXKr3F94uyWHFDt56sSK
+         Vwh5LDwvJjJRzeucazfDDHrv7OFxPUFngn81q3btqxySZvo1aG+KEDxCrG8IXbJwylUu
+         gMkwxn1v6VRvuxEukU6yYo06q9Azdp4noLBUSxZT5L3T80TH6Z+rkies3mhD4I7iKvUT
+         oRGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796812075; x=1797416875;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rABgNuhQbv5Mwct3YAtxmdY7E3dEgf0Rm5v95PEYTLo=;
+        b=abfZm1r4oqaBwHrFzb9MqSbEmpEWi/58SHUbYLco5+8UPIhoXxfOmzzEX2AOHjFdVU
+         0JwCufThgw8GFJTlZJRmjguWMNEeMIl4iheVPv2tuIES96YJqCVqwYJtNfPwcgOrHzVR
+         t+skAXCs45FSrMo0Jol9slafjGFk40N5q4qCg1sGLuHcFKVjxquvbQ5NBed5oxWnZ5ET
+         YPrp+YLqKlH0YbczWH2a53kM7MSaJKyL9wKLQkmA+6rdV9CPzvKA39UacALQMg/ShCZF
+         zhjR5OPwQAwbBkn9uv4WnNIWFEdpUbSkYS4TbM1PRKEU0g+Q4zVtViVobWehgtFeLENk
+         l7pA==
+X-Forwarded-Encrypted: i=1; AL+hErFU00GLLyasJQPN/uCJ6gC8NjtC4ufPBraYElTUDQ1CO78/KjQWyt39FAzQetVGbVEyVEgABEs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8BYMXodCM7RfU2fvwEBfqb7eq/bIPykfQpEXj1UAEpJhH31eoD
+	6sfHQLLMZvCbZB4JOqkDqeApAMI+xaSiyGP1OQ+huvOTD/kCwKvKIxvs1Ubs/KlGly0GbKXaTsU
+	uuQhyHlwOYtdJ0TFNuPxlmPvJ1re9NPUaBSPmTunHi38Yfj4PHrcUrONAwA==
+X-Gm-Gg: AZFdTZdsfXUbl3L563n/LeFAqWk/C6U5nfxIiG3kISHN7UZsxkOjtzMA0BZ3xGok04e
+	j8MoRlTD+P6EU4VGGHnfViQIhPoPzhu7d0C1gcdbTDHE/3hjmmUpdLJOOk/1QHX7QyZwtqzWGGO
+	qCMSOjY5KKW+dkxhDZC8INwegS4pboUOne/YUjKPxiJ8sRvLtV3AZ/APikqFHoJvNherclfIXpA
+	5tjhdr5TH3ryRdB/qGm3UUJQtQVQKqkbMav3McSPDPt0BjB1xryJ6pCD2JqtHhGavBEakR6BY8/
+	0Gz9b5YRpLcdWGzz4xTdRA8HJj8BcL6p1cSlQQh1uxsP6fa00FtY4dUhz4vsbNU7gQyM+SKx+bA
+	+v9/Ao/kt1V5METhEegVumrYXfwTZBFAbPOXBIWjhKFiq8N6WfowJ6R7dmyobe/GAl+j+YTskt4
+	YEa0RtGV8klW8mR+sFrTasJd3IRtg9DQievjhYDSbsNZI=
+X-Received: by 2002:a05:600c:3acf:b0:4bc:78e:3a70 with SMTP id 5b1f17b1804b1-4bc0ed40540mr41831065e9.34.1796812074746;
+        Wed, 09 Dec 2026 02:27:54 -0800 (PST)
+X-Received: by 2002:a05:600c:3acf:b0:4bc:78e:3a70 with SMTP id 5b1f17b1804b1-4bc0ed40540mr41830735e9.34.1796812074315;
+        Wed, 09 Dec 2026 02:27:54 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11b0573bsm24828545e9.0.2026.12.09.02.27.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 02:27:53 -0800 (PST)
+Message-ID: <9ff86565-719f-413e-87e6-6696144beb8e@redhat.com>
+Date: Wed, 9 Dec 2026 11:27:52 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,248 +112,174 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: avoid clobbering active cork flowi union on
+ datagram connect
+To: Dominik Maier <dmnk@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>
+Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Simon Horman <horms@kernel.org>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, James Chapman <jchapman@katalix.com>,
+ Tom Parkin <tparkin@katalix.com>, netdev@vger.kernel.org,
+ dmnk+artist@google.com
+References: <20261130160427.2653731-1-dmnk@google.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261130160427.2653731-1-dmnk@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 11/30/26 17:04, Dominik Maier wrote:
+> Connecting a datagram socket while a corked packet is queued overwrites
+> the queued packet's routing state in place.
+> 
+> Datagram connect shares the socket's cork flow union for route lookups.
+> On a dual-stack socket with a corked IPv4 packet, connecting to an IPv6
+> peer overwrites the IPv4 flow so flushing the cork sends with aliased
+> address bytes as the source address (and vice versa). Connected lockless
+> UDP sends and L2TP transmit also read or reuse that shared flow while
+> corked frames are pending.
+> 
+> Use stack flow keys when connecting with queued frames, restore the
+> connected IPv4 or IPv6 flow once a UDP cork finishes, fill the lockless
+> UDP send flow from socket fields, and skip L2TP transmit while frames
+> are corked.
+> 
+> Fixes: 3038eeac027d ("ipv4: Lock socket and use cork flow in ip4_datagram_connect().")
+> Fixes: 4e6c91cf60f2 ("ipv6: use inet->cork.fl.u.ip6 and np->final in ip6_datagram_dst_update()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dominik Maier <dmnk@google.com>
+> ---
+> v3:
+> - Initialize fl4_stack from socket fields on udp_sendmsg()'s cached-route
+>    path instead of reading shared inet->cork.fl.u.ip4 locklessly (Sashiko).
+> - Restore inet->cork.fl.u.ip6 and np->final in udp_cork_restore_connected()
+>    when an IPv4 cork completes on a native-IPv6-connected AF_INET6 socket
+>    (Sashiko).
+> - Skip l2tp_xmit_core() while sk_write_queue is non-empty so L2TP UDP/IP
+>    encapsulation neither sends with nor overwrites an active cork flow,
+>    guard ip6_datagram_flow_key_init() with IS_ENABLED(CONFIG_IPV6), and
+>    keep udp_v6_flush_pending_frames()'s comment in place (Sashiko).
+> - v2: https://lore.kernel.org/netdev/20261124180604.73257-1-dmnk@google.com/
+> - v1: https://lore.kernel.org/netdev/20261119192147.2640881-1-dmnk@google.com/
+> 
+> Found with an AI-assisted code review tool (ARTIST) and verified in
+> QEMU/KVM across dual-stack cork + connect, concurrent lockless
+> udp_sendmsg() + MSG_MORE, L2TPv4/v6 encapsulation, and CONFIG_IPV6=n.
+>   include/net/ipv6.h   | 33 ++++++++++++++++++++++++
+>   include/net/udp.h    | 31 ++++++++++++++++++++++
+>   net/ipv4/datagram.c  | 32 +++++++++++++++++++----
+>   net/ipv4/udp.c       | 18 ++++++++++---
+>   net/ipv6/datagram.c  | 61 +++++++++++++++++++-------------------------
+>   net/ipv6/udp.c       |  8 ++++--
+>   net/l2tp/l2tp_core.c |  3 ++-
 
-Critical: 0 (1) · High: 1 (2) · Medium: 0 · Low: 0
+Ouch, the diffstat alone is not very 'net' friendly at this point of the
+cycle.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Also the first blamed commit ai 15y old, this looks really like net-next
+material to me.
 
-- [High] The ownership check this patch adds to mcs_ctrlpktrule_write()
-  does not keep tenants apart in hardware, because the register macros…
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but several
-  MCS write handlers reachable from the PF/VF mailbox use request-…
-- [High] This problem wasn't introduced by this patch, but
-  rvu_mbox_handler_mcs_free_resources() has the same two defects this…
-- [High] This problem wasn't introduced by this patch, but
-  rvu_mcs_flr_handler() calls mcs_free_all_rsrc() for RX and TX holding…
-
---
-
-octeontx2-af: mcs: validate ctrlpktrule index and ownership
-
-This patch adds bounds and ownership checks on req->rule_idx in
-mcs_free_ctrlpktrule() and mcs_ctrlpktrule_write(). It also adds per-type
-register range checks, rejects unknown rule_type values, and takes
-rvu->rsrc_lock around the control packet rule write mailbox handler.
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> index 6784c0a6be547..d74ebdc532abc 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> @@ -601,21 +601,35 @@ int mcs_free_ctrlpktrule(struct mcs *mcs, struct mcs_free_ctrl_pkt_rule_req *req
->  		return 0;
->  	}
->  
-> +	if (req->rule_idx >= map->ctrlpktrule.max)
-> +		return -EINVAL;
+>   7 files changed, 140 insertions(+), 46 deletions(-)
+> 
+> diff --git a/include/net/ipv6.h b/include/net/ipv6.h
+> index 3de07e738538..3b55b7758a2c 100644
+> --- a/include/net/ipv6.h
+> +++ b/include/net/ipv6.h
+> @@ -1151,6 +1151,39 @@ int __ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *addr,
+>   int ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *addr, int addr_len);
+>   int ip6_datagram_connect_v6_only(struct sock *sk, struct sockaddr_unsized *addr,
+>   				 int addr_len);
+> +#if IS_ENABLED(CONFIG_IPV6)
+> +static inline void ip6_datagram_flow_key_init(struct flowi6 *fl6,
+> +					      const struct sock *sk)
+> +{
+> +	const struct inet_sock *inet = inet_sk(sk);
+> +	const struct ipv6_pinfo *np = inet6_sk(sk);
+> +	int oif = READ_ONCE(sk->sk_bound_dev_if);
 > +
->  	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, req->rule_idx, pcifunc);
-> +	if (rc)
-> +		return rc;
+> +	memset(fl6, 0, sizeof(*fl6));
+> +	fl6->flowi6_proto = sk->sk_protocol;
+> +	fl6->daddr = sk->sk_v6_daddr;
+> +	fl6->saddr = np->saddr;
+> +	fl6->flowi6_mark = READ_ONCE(sk->sk_mark);
+> +	fl6->fl6_dport = inet->inet_dport;
+> +	fl6->fl6_sport = inet->inet_sport;
+> +	fl6->flowlabel = ip6_make_flowinfo(np->tclass, np->flow_label);
+> +	fl6->flowi6_uid = sk_uid(sk);
 > +
->  	dis = mcs_reg_read(mcs, reg);
->  	dis &= ~BIT_ULL(req->rule_idx);
->  	mcs_reg_write(mcs, reg, dis);
->  
-> -	return rc;
-> +	return 0;
->  }
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch.
-rvu_mbox_handler_mcs_free_resources() in mcs_rvu_if.c appears to have the
-same two problems that are being fixed here for mcs_free_ctrlpktrule():
-
-drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c:rvu_mbox_handler_mcs_free_resources() {
-    ...
-	case MCS_RSRC_TYPE_FLOWID:
-		rc = mcs_free_rsrc(&map->flow_ids, map->flowid2pf_map, req->rsrc_id, pcifunc);
-		mcs_ena_dis_flowid_entry(mcs, req->rsrc_id, req->dir, false);
-		break;
-	case MCS_RSRC_TYPE_SECY:
-		rc =  mcs_free_rsrc(&map->secy, map->secy2pf_map, req->rsrc_id, pcifunc);
-		mcs_clear_secy_plcy(mcs, req->rsrc_id, req->dir);
-		break;
-	case MCS_RSRC_TYPE_SC:
-		rc = mcs_free_rsrc(&map->sc, map->sc2pf_map, req->rsrc_id, pcifunc);
-		/* Disable SC CAM only on RX side */
-		if (req->dir == MCS_RX)
-			mcs_ena_dis_sc_cam_entry(mcs, req->rsrc_id, false);
-		break;
-    ...
-}
-
-req->rsrc_id is a u8, and nothing checks it against flow_ids.max,
-secy.max, sc.max or sa.max. The flowid/secy/sc maps have 64 entries on
-CNF10KB and 128 on CN10KB, and the SA map has 128 or 256.
-
-Can mcs_free_rsrc() read flowid2pf_map[] and the other maps out of bounds
-when rsrc_id is past the end?
-
-If the out-of-bounds u16 happens to equal pcifunc, mcs_free_rsrc() would
-also run __clear_bit() past the end of the bitmap and store
-pf_map[rsrc_id] = 0 out of bounds.
-
-The handler also ignores rc before calling mcs_ena_dis_flowid_entry(),
-mcs_clear_secy_plcy() and mcs_ena_dis_sc_cam_entry(). Could a VF use this
-to tear down another tenant's flow-id TCAM entry, SecY policy or RX SC CAM
-entry even though mcs_free_rsrc() returned -EINVAL?
-
->  
->  int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *req)
->  {
-> +	struct mcs_rsrc_map *map;
->  	u64 reg, enb;
->  	u64 idx;
->  
-> +	map = (req->dir == MCS_RX) ? &mcs->rx : &mcs->tx;
-> +	if (req->rule_idx >= map->ctrlpktrule.max ||
-> +	    map->ctrlpktrule2pf_map[req->rule_idx] != req->hdr.pcifunc)
-> +		return -EINVAL;
+> +	if (!oif)
+> +		oif = np->sticky_pktinfo.ipi6_ifindex;
 > +
+> +	if (!oif) {
+> +		if (ipv6_addr_is_multicast(&fl6->daddr))
+> +			oif = READ_ONCE(np->mcast_oif);
+> +		else
+> +			oif = READ_ONCE(np->ucast_oif);
+> +	}
+> +
+> +	fl6->flowi6_oif = oif;
+> +	security_sk_classify_flow(sk, flowi6_to_flowi_common(fl6));
+> +}
+> +#endif
 
-[ ... ]
+While targeting net-next, please use a separate patch to move
+around this helper.
 
-> @@ -637,6 +655,10 @@ int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *r
->  		mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
->  		break;
->  	case MCS_CTRL_PKT_RULE_TYPE_RANGE:
-> +		if (req->rule_idx < MCS_CTRLPKT_DA_RANGE_RULE_OFFSET ||
-> +		    req->rule_idx >= MCS_CTRLPKT_DA_RANGE_RULE_OFFSET +
-> +				     MCS_CTRLPKT_DA_RANGE_RULE_MAX)
-> +			return -EINVAL;
->  		if (!(req->data0 & BIT_ULL(40)) || !(req->data1 & BIT_ULL(40)))
->  			return -EINVAL;
->  
+> +
+>   int ip6_datagram_dst_update(struct sock *sk, bool fix_sk_saddr);
+>   void ip6_datagram_release_cb(struct sock *sk);
+>   
+> diff --git a/include/net/udp.h b/include/net/udp.h
+> index 5bc25dcf25fb..921d2a32431b 100644
+> --- a/include/net/udp.h
+> +++ b/include/net/udp.h
+> @@ -25,6 +25,7 @@
+>   #include <net/sock.h>
+>   #include <net/snmp.h>
+>   #include <net/ip.h>
+> +#include <net/ipv6.h>
+>   #include <linux/ipv6.h>
+>   #include <linux/seq_file.h>
+>   #include <linux/poll.h>
+> @@ -417,6 +418,36 @@ INDIRECT_CALLABLE_DECLARE(int udp_recvmsg(struct sock *sk, struct msghdr *msg,
+>   					  size_t len, int flags));
+>   void udp_splice_eof(struct socket *sock);
+>   int udp_push_pending_frames(struct sock *sk);
+> +static inline void udp_cork_restore_connected(struct sock *sk)
+> +{
+> +	struct inet_sock *inet = inet_sk(sk);
+> +	struct flowi4 *fl4 = &inet->cork.fl.u.ip4;
+> +
+> +	if (sk->sk_state != TCP_ESTABLISHED)
+> +		return;
+> +
+> +#if IS_ENABLED(CONFIG_IPV6)
+> +	if (sk->sk_family == AF_INET6 &&
+> +	    !ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
+> +		struct ipv6_pinfo *np = inet6_sk(sk);
+> +		struct flowi6 *fl6 = &inet->cork.fl.u.ip6;
+> +
+> +		ip6_datagram_flow_key_init(fl6, sk);
+> +		rcu_read_lock();
+> +		fl6_update_dst(fl6, rcu_dereference(np->opt), &np->final);
+> +		rcu_read_unlock();
+> +		if (inet6_test_bit(SNDFLOW, sk) &&
+> +		    (fl6->flowlabel & IPV6_FLOWLABEL_MASK))
+> +			sk_dst_reset(sk);
+> +		return;
+> +	}
+> +#endif
+> +	WRITE_ONCE(fl4->daddr, READ_ONCE(inet->inet_daddr));
+> +	WRITE_ONCE(fl4->saddr, READ_ONCE(inet->inet_saddr));
+> +	WRITE_ONCE(fl4->fl4_dport, READ_ONCE(inet->inet_dport));
+> +	WRITE_ONCE(fl4->fl4_sport, READ_ONCE(inet->inet_sport));
+> +}
 
-[Severity: High]
-With the new ownership check in place, are RANGE and COMBO rules actually
-kept apart in hardware? Each range rule has two registers, but the macros
-in mcs_reg.h step only 8 bytes per index:
+All the above looks very complex to handle a scenario that really
+looks like an application bug. Would catching the race and erroring
+out be simpler?
 
-#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(a) ({	\
-	...
-	offset = 0x4040ull;				\
-	...
-	offset += (a) * 0x8ull;				\
-	offset; })
-
-#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(a) ({	\
-	...
-	offset = 0x4048ull;				\
-	...
-	offset += (a) * 0x8ull;				\
-	offset; })
-
-That makes DA_RANGE_MINX(1) == 0x4048 == DA_RANGE_MAXX(0).
-
-Suppose tenant A allocates RANGE rule 16 (idx 0) and tenant B allocates
-rule 17 (idx 1). B's write passes the new bounds and ownership checks,
-and then:
-
-mcs_ctrlpktrule_write()
-    idx = req->rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;   /* 1 */
-    reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(idx);          /* 0x4048 */
-    mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
-
-Wouldn't that overwrite the MAX register of A's rule 16, whose enable bit
-is still set?
-
-COMBO rules have three registers each and the same 8 byte stride, so
-COMBO_MINX(1) == COMBO_MAXX(0) and
-COMBO_MINX(2) == COMBO_MAXX(1) == COMBO_ETX(0). The TX macros and the
-mcs_blks > 1 offsets overlap in the same way.
-
-The commit message says the old code was "allowing a VF to overwrite or
-enable another tenant's rule". These macros come from the Fixes: target
-cfc14181d497. For that claim to hold, should the stride also change
-(0x10 for range, 0x18 for combo)?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c
-> index cd9cca5a9cf5c..d2cbc5bf2b467 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c
-> @@ -848,7 +848,9 @@ int rvu_mbox_handler_mcs_ctrl_pkt_rule_write(struct rvu *rvu,
->  
->  	mcs = mcs_get_pdata(req->mcs_id);
->  
-> +	mutex_lock(&rvu->rsrc_lock);
->  	rc = mcs_ctrlpktrule_write(mcs, req);
-> +	mutex_unlock(&rvu->rsrc_lock);
->  
->  	return rc;
->  }
-
-[Severity: Critical]
-This isn't a bug introduced by this patch. Several other MCS write
-handlers in mcs_rvu_if.c also use indices from the request without any
-bounds or ownership check.
-
-rvu_mbox_handler_mcs_tx_sc_sa_map_write():
-
-	mcs->mcs_ops->mcs_tx_sa_mem_map_write(mcs, req);
-	mcs->tx_sa_active[req->sc_id] = req->tx_sa_active;
-
-mcs_probe() allocates tx_sa_active with
-alloc_mem(mcs, mcs->hw->sc_entries), which gives 64 u16 entries on
-CNF10KB and 128 on CN10KB. sc_id is a u8. Can an sc_id at or above
-sc_entries write past the end of tx_sa_active[]?
-
-rvu_mbox_handler_mcs_sa_plcy_write():
-
-	for (i = 0; i < req->sa_cnt; i++)
-		mcs_sa_plcy_write(mcs, &req->plcy[i][0],
-				  req->sa_index[i], req->dir);
-
-In struct mcs_sa_plcy_write_req, plcy is u64 [2][9] and sa_index is
-u8 [2], but sa_cnt is not bounded. Does an sa_cnt above 2 read past the
-end of the request?
-
-sa_index[] is also never checked against sa.max or sa2pf_map[]. Can a VF
-overwrite another tenant's SA policy and key material this way?
-
-rvu_mbox_handler_mcs_secy_plcy_write(),
-rvu_mbox_handler_mcs_rx_sc_cam_write() and
-rvu_mbox_handler_mcs_flowid_entry_write() also program entries at any
-index without an ownership check. The last one even says so:
-
-	/* TODO validate the flowid */
-	mcs_flowid_entry_write(mcs, req->data, req->mask,
-			       req->flow_id, req->dir);
-
-[Severity: High]
-This is a pre-existing issue, but it is related to the rsrc_lock added
-here. rvu_mcs_flr_handler() frees the shared MCS bitmaps and pf_maps
-without taking rvu->rsrc_lock:
-
-rvu_flr_handler()                 /* runs on rvu->flr_wq */
-  __rvu_flr_handler()             /* holds rvu->flr_lock only */
-    rvu_mcs_flr_handler()
-      mcs_free_all_rsrc()
-        mcs_free_rsrc()
-          rvu_free_rsrc()
-            __clear_bit(id, rsrc->bmap);
-
-Meanwhile, rvu_mbox_handler_mcs_alloc_resources() runs on the mbox
-workqueue under rsrc_lock. It reaches rvu_alloc_rsrc(), which uses
-find_first_zero_bit() and __set_bit(). Other FLR sub-handlers, such as
-rvu_detach_rsrcs(), do take rsrc_lock.
-
-Can an FLR of one PF/VF race with MCS_ALLOC_RESOURCES from another
-function on the same bitmap word and lose one of the non-atomic updates?
-
-That could leak an entry. It could also leave a SecY/SC/SA that is still
-owned marked as free, so it gets handed out to a second tenant.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206074134.88987-1-zihengw03%40163.com
+/P
