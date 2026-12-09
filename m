@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818789;
-	b=Ms2TKZu6Y7xqLHq10Ru0r0iM+SKHKugbw487+ik09OdBLFLTyRMHkXlYYbDsf72UlQdc
-	 KJ5UGt/HNK4gkbRyVCF5+JA5A++56OvWpXZJnegNeOtRaJOKIwVz3jCXkQshnTbH4eWpu
-	 eWw8XTokP5qwckBNcvk598n1R+2u6MEviPU+++9N8WncEz5g9JO22kEsoZd5Yl92Behmt
-	 7lVcuDeiLqnBybj3CHWY7cVzYlN+k6R1BHtXzTga7DfeJU9paxgPsgQ647+SMZH2/FYGJ
-	 FrRAEzDBTzd0RB+Y6/bE8jdjapi7rvDQts5Ab8rZNL/FYQd7OYY3jfulpxcwxA3yHCQ==
+	t=1796818795;
+	b=sJytJNjo/HZPGKO87A+n5NlJ/zUFdTfromAvge8N+9AfkC9P5ByAYHF/2p9gJdbHEcqo
+	 DUIUYpOauzRGEkt02NQLx2XeJVzZNY4WAmA8zawe2xNb+xWqCjf7QJjs6xP93CTCGLcqM
+	 /Y1g48IAVWh5CtQqwTPBlshzJ7DbgdhAwHZOre63Fuc4JnG/VVSRWMEmfejB1NzmPqJmP
+	 tyZPy8+k719ZYVswYyehsEmf1MGK4Rx655/InPxHCGXhAxVkCPbqHXlXdCRmX6RSQaao2
+	 OCJNbNTw9lqaT/HyQEGJ1M3r8o/qSlX2xvwuu6E2jREk/NMmUcPLzOXv1KtfkqvNyjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=OXFIW1zOfGvBDeizwlfN9/WWii23YuYgg2xftrlrN4o=;
-	b=CWKYSSBm5LBcMta/Z6xe0W/Ivi2xAb3IUSD1TXof9ko9yt98k9UPHAIua6IcCxLx/Fw3
-	 PlzGYUEP3r1VkGDQ83yLtgElSYQUihjV74q9rqKGxsg6prkQOwTsqWaM+DhrcE2Xub5j8
-	 5WxyqKFet5yCHO/2UHUJWnNRhhrdoctZgJp8xWLd75RvrPOhoZQiyG/x49yvP/HSZ6Vcn
-	 0sMiyhvOIhmoqAkU7TLoUXKAJ6bZNUIwm/OsFlnDZJIcjGFFxyHG4aVB0Y+2GRVEVBKOx
-	 XuN9Li73sOVTGf0drhAzNzSiku/onum2ezRq5Iv5x+ZKG4Sc2zOgeKyhPgb65QtOmAQ==
+	bh=zfiT49FrM7UWgpBMicTPSUEptvzXvBg9fJNkY46aqUk=;
+	b=bhUzFRyqmI/djWGr6bZUOg2cldLytSBqQv7qnWwjzUwyZeqdM5LquvDmMYJdvBNtyj9I
+	 /99OYpRaG1iRrr70fNnMZvCXJu/jf8OvYUyMzWesWiTyyzU6KkZ3xqwKjVv1/mU3cpgwh
+	 LcjNKCXhrKA5Toj+scpg3JoDcvojOlZLoVtZqyDtpj7FnnFe4c+74bTX8yHSEQt0hakin
+	 pTb5LfqWebnNkBdg7qw1VZ8qnsHWeq7CkhdOfAGxsDFTyT/ID0RdY/5lnzUMb6Xc3h+tG
+	 /bpiLI92gX5XFYYXGh8BO3jD6ss2SF6bPAbjGPzoygUZlWsmfSdrW5QyvwXIyu/6sew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lCzGj7oT;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lrhO4qIa;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D813606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D813606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D0960A2624
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:19:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D0960A2624
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lCzGj7oT
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so596247f8f.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:19:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lrhO4qIa
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a32576da88so444273f8f.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:19:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796818786; x=1797423586; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OXFIW1zOfGvBDeizwlfN9/WWii23YuYgg2xftrlrN4o=;
-        b=lCzGj7oTn79FXPT7DFXzTbfOTC74oPeyOr7wAOgISujk8/kCubI2tcfGzAl8hqPo1S
-         Vy+RhGfp/y5/INa5DmrlTCT+IhA2E22ecXv9FkEmJDgTRiF57odiFT5zFoAKF2zH9/8S
-         kwsIeoDwmTeMbLZ4ciosSSIhVwxaMouxCc5rBdMpM3Kfau0hrb8r1OPoi/iSE7So0TIn
-         xyWjAK5bUPzTPspSZdhDbFGtvcVhvaRX/NnBXoyywDNACwJFDt/1JWs09TlHnH9lWaVB
-         QgjlgfcBxNeT6sgl2kB3But5yisyNKbWZrsirw1vLbadVcIdW44ri7e74DCf1EyQRdeK
-         bITw==
+        d=riscstar.com; s=google; t=1796818793; x=1797423593; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zfiT49FrM7UWgpBMicTPSUEptvzXvBg9fJNkY46aqUk=;
+        b=lrhO4qIaWkujoz4dYTz1js+d3hc7lpLKdYEBacrkgo26Qg7C/Nfeizp+5fpdELKKrj
+         FIPN3w+H9uUxLyvM3zQRJCHGi3jyyLB4NZUHiNZh4rydcxTOVH0r+hXCr6OlSHFgOjcb
+         geiwKXKm2Qwu2JP9ZFvZFol//AjBwEXS807nGciuesUTqC7VRX8mw5wdYIq9qLXs2e//
+         vlq2aNz3Fd1E0OG07wqKy1Yq68Tqt5FANBrgwmN8KsZ/aqbAeKAKGqv8qR+EKtg3XABE
+         sNQ/IamrBJe7cww3HCQ1Jnm+x6IVLT+wG8mu5JNxVrpi9kNStcWbMcqD2n1ACrcIJt1/
+         AIUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818786; x=1797423586;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OXFIW1zOfGvBDeizwlfN9/WWii23YuYgg2xftrlrN4o=;
-        b=A9pRqtlsZT3p9mDS41sA44Kk/sVzr3MuoBnS5UzhhZqQfoNTdoKUOiLBzhRVUFQskT
-         7WPc9HznqCOrjEnzpfIUh1a7Jy6GIGq9Gd/nbXWfZq1ueFOQan8Gbtv2mudCBBmPTbzA
-         xU1AezEj8XjjzwgC7ZYgoUDkIb11iLLhXebtE71soJNJHdSOW0oX2jDJWBz5NwEaeUWv
-         VSMTmnT9rVtzEjg7t8TB4VTyG9LuGkvkIDiFFgsGB+4p85vQsN/ZCH7CGB5Z4WS/ZkrY
-         M47yC5RA9oXT4Qx/CPV5R3vmEVbf0TcMjGENpuYQCqrUBx6m8wMD/xeE7vjW/O9Fh3ov
-         9reg==
-X-Gm-Message-State: AB4q+uH7eh/l4OxYWXOHTKDmJmvosMvfpPKrnWn2oazosxzbvp0FvQ15
-	G2JdQBPiTCb2w5aGSDNJfFfxmd3S9kSVdBcr+gydtZU5P4n/hPQXyiuluq+FhYFa2BUHWZCijJn
-	XkcHnIac=
-X-Gm-Gg: AZFdTZc+PwQtVeLEQPjkTtdmSLhCEuxSazWNc3Xijf1E0oNBUCOH/E8iXJNNJDoFNym
-	g45hW7WbGKQIxNLSfjF63biIGB85iVSbrLhg4q9wO/WCucb9AH0+TZATDubykKRwLgsIvRX9ogu
-	UqnUU/Rxbu3cWz15WaVac9OQ7GxkWo/67WR9M7ohsDx8AF6HDIXwXQfA+D88f/AdCF23PZng6+g
-	Iyk2A5C+4zKz/IB3BFSYY9yUKqpPPa5qjIvdWzCM4Hqv6KrkG2OPLOMWla+K2V7oTAHl4qhDinZ
-	LexOZLansuVTAqba05MSF1D2hVfpB6RV1kf2wjOFITAgBnR+LWemiAj3NfEyVF8fJuJM8KjxCze
-	5xGAE8C5jVXZ444FkEHj5VCkciqjWBfYPVmp5G+C7mbMx9syRhEiWjdwMMqqoaWrl20GLfpTSME
-	TvPYpUlzh+2+6QuKfUVEBVGbUFO2E0WYw0eqo0xfzIguuZco1mchaHCn87FUzbT+BEdt2brCS6G
-	xC6sERmL3akuKhGOjP6oMbRHI/wLHtShfPYHfDETv43iy/sOdi94QqaH/O99v2anSXAseLjY7ZC
-	ISRbNMX0cz9P1cyOGrgFeq6ZBqSt4Iz5e+kSMmIGhntWGuw9D0+SWRc6YLNmP2/vqAS7rCkjYDZ
-	hCUnPtQSqDSjr3RZ/UPHcQau7WfBiRxKB0OSkfwg7NqoEXzOuBD+ERqfkmzq+rjcaXi0QkVAVty
-	HB8AesunAD6fAQfw==
-X-Received: by 2002:a05:6000:2382:b0:4b4:510c:519e with SMTP id ffacd0b85a97d-4e0467009demr5336916f8f.27.1796818785963;
-        Wed, 09 Dec 2026 04:19:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796818793; x=1797423593;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zfiT49FrM7UWgpBMicTPSUEptvzXvBg9fJNkY46aqUk=;
+        b=ttzh676h/VJFJPTNcyaEvMZ1ereRrnKybktuX1Gwde7FcL7+NPDM9omUhgAccyp8Ez
+         lCn221663sMzZiUCcUtDtk/o9PlO8+CnMhHFzG3PK0oCWJb0eqCL8T1Bn4jMkkZ/voXL
+         SXcF6iN9Ztyl5L+/8RGgtBjG704LpRCJyDc7v4j8/Aw2Ps5d32iQ6EgA3nL+CjTPFkrA
+         HE7OeZs2L3s35vdb7j03v0IIhaOx1raj2L4pbeilZP/ZlIEHrWH3iMLC+Y7betysCtRY
+         t4WT8A7nTmzUDLCMrZVcMqoJjvG+kSqNbmgXVTWDmLSqG+KHQE9D3+jNiBHuf4O6za25
+         1nQw==
+X-Gm-Message-State: AB4q+uGh+ZJBtrS1kWjT8u9B9vK19yP/AqHvTaFC69FmK2l3lAfZl1qC
+	pmpq3Quv9fSWOTcno0BGd0+fJyPYlOCnSVm6Xfdsmo9Br3Qmw7lsRrqt/Py/ByD4aIA=
+X-Gm-Gg: AZFdTZft0qRw9Cdy103Q7yEPVzTchkWNKBMMhVfskDuGr61JPgVWXNM3ZYtNQdUbm/G
+	ltrIViXQFjB2ZMqPUGYWt1jDTj6QYSr4qorKdURMp4QsVoKA4dQsnvrHFnW9N9dvy6sqXFnp2Et
+	It7w3s9UdEMCCzbHsOLhwhraN/oMO/mQLDln2YA/JD28KWJs3sdv1m1sPc6AmcKO0f7HFnFjqsP
+	LQqNbG8V2z0iKJtPtBpKyEH3EHvQZcCZ4dGE8PGrqeOwstBV9J9ijXXLS04hBMxR/EhlbEFS9DR
+	dvMfTJW5CFILFSu/SUb5SoPWqWephpuLHhSGx4GFSgFdtG6x3LuEl+jVplH6qvc7anSLLZiHij7
+	j+75jX4+XRObz3YRUtydHIpZIBSH76p23niR0estLwqqYy05SIqYdpvlzhflhzrDH1fx4DHlrR9
+	dZUu4gzCjMTy1BEIHeE44yioOVw6dgWjwEW6rAzprqUaOO44B/ApAKo/1H0HTWdpjdYq25N1qnm
+	vuN8+AC9jFRfeasGFtEL0QT1cOdyd8TY69X7ddRLOMr3mgCMBftma/AYsqppbe1JCxzJ/0Vst6M
+	wcsTjVoRprI29+VQ7dhkpnQgKfenMhkFiImcK8nKkdWLq4yPggD40TQlTTWJEaaK9SgXaL2yp9o
+	YlOmlKed4dstVBrxRIxsbQthLXWzM903CJZTESBDgCCeYxaG+0wApFkw05/Plzhp+UFTNBY02S7
+	r2vOSuE1+fUW2fWA==
+X-Received: by 2002:a5d:604c:0:b0:4b7:6dcb:e92f with SMTP id ffacd0b85a97d-4e04793aac9mr3600857f8f.21.1796818793178;
+        Wed, 09 Dec 2026 04:19:53 -0800 (PST)
 Received: from aspen.lan (aztw-33-b2-v4wan-169864-cust3247.vm26.cable.virginm.net. [92.239.204.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm436587f8f.15.2026.12.09.04.19.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm436587f8f.15.2026.12.09.04.19.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:19:45 -0800 (PST)
+        Wed, 09 Dec 2026 04:19:52 -0800 (PST)
 From: Daniel Thompson <daniel@riscstar.com>
-Subject: [PATCH net-next 0/8] net: stmmac: Add support for the dcbnl
- interface
-Date: Wed, 09 Dec 2026 12:18:05 +0000
-Message-Id: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
+Date: Wed, 09 Dec 2026 12:18:11 +0000
+Subject: [PATCH net-next 6/8] net: stmmac: add support for mixing strict
+ and ETS in dcbnl
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,10 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAP5GGWsC/x2MywqEMAwAf0VyNtDWJ/srsofaRg1oXNqyFMR/t
- 3gZmMPMBZECU4RPdUGgP0c+pYiuK3CblZWQfXEwyvTaqBFjOg7rMK+FDXo3y46t9oPtlGm1VVD
- KX6CF83udQCihUE7wve8HYzelxG8AAAA=
-X-Change-ID: 20261208-stmmac-xgmac3-dcbnl-41d7a50241a0
+Message-Id: <20261209-stmmac-xgmac3-dcbnl-v1-6-f3b1ba984b65@riscstar.com>
+References: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
+In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -113,92 +111,221 @@ Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Daniel Thompson <daniel@riscstar.com>, Alex Elder <elder@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3494; i=daniel@riscstar.com;
- h=from:subject:message-id; bh=rETtrcUuMstu6QFiUK3ddPJKTVId1gDwu4i0Odkp55A=;
- b=owEBbQKS/ZANAwAKAXzjJV0594ihAcsmYgBrGUcAVWmPLKlezW0OnMd/btgYUbvM3UjWnTeI1
- PE6XbEHkXmJAjMEAAEKAB0WIQQvNUFTUPeVarpwrPB84yVdOfeIoQUCaxlHAAAKCRB84yVdOfeI
- oSHvD/0arRJvtmkZbInlMDkZLd2ownDRS2sUDD8VoqDBx3dXcHEidVuzMbK6JBy6KBQCVYLAaI7
- XY3VAMk6P/2+zk+DvYSJ6lpe5tAYkT9nL2q3fpK4uY/biUdfQtE6x1T0HKiQenvuIdyo37m0cA2
- KiCey6HPgI102/BT4ABqZytkn4kFYuUhHFYYfYfEcneLeqhaZDXDw2jYuOH9dsP6jVdth4b9cae
- jegm3t3IUGU8lAFJJJ1SKdwF5C772zLGoprOpUxR2mWFmB7ic+1ffr1iAZEvpALEgjpayZV/zJ5
- gMHVBBk/YwMrBTkFbTXi7CFAuE2dGOQALLznDDII30HTzmwHjoHOdQquakvopnHd3nd068hoAe5
- 6BMANDCiYdy+QxkKFK/kuaoW2B0j3X11E5S/O9PYzvhsK3SNLyFYsWmh/BtYu3MdRqOxhKWwXvM
- kiciBNJgSn67K2ys6WuvaCLFiPJCI0kmFZQslTDg+tLErSCVXQ13k4zViaJUWz1bsBlGW2/BMz0
- lUQKXfNy21ML+nnmL5xM/op+MuYU4A027DUSOvR0HR8AUV2/0mugf+yyUw3C1LRrRl5YltIzt2c
- V8FvEWDp8Dau0eCB+ptWrFeXJ9F7kwbxgKqVn5nCiBSGCuX+d42ycerHud5XKvyRx1P2MMTDU14
- sQ7r0/OKISQlR2w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9003; i=daniel@riscstar.com;
+ h=from:subject:message-id; bh=g7dUhVTOu1QaDy/0nl+5uGPq/YUrzX9C6S0OD+x5+Tk=;
+ b=owEBbQKS/ZANAwAKAXzjJV0594ihAcsmYgBrGUdADUwDk1+CQGJYrGYKAqfCzg54Y7x95ib0C
+ EprI9mrbdaJAjMEAAEKAB0WIQQvNUFTUPeVarpwrPB84yVdOfeIoQUCaxlHQAAKCRB84yVdOfeI
+ oWZGD/9fjPEEdlYb5A46nZwc+S9zFz4S8M8mAcicM0zWO5vGhSXqb9oRC/STysoNqDNBJpYH8tr
+ 9Q4nReVjekGf6Caggo27c/k0/CSbjBuzGJLRg94d3r34Us10j5fy00nIJb2+5Q5r0fKtruUAU3h
+ ZeFrk6gX16Rd8sFzbo9dLHBF5wY8kq4HQSj86/CvcpIrY6Sm8NTy2OvyU28JlUFGGvpRLPEHQT0
+ nieCK7w4iZdZ30UTuXbCa2u2+aat36YByo0XrYOtkPjmBTwUunT4TxqEcgghyQnxH7XrmG1oN3+
+ EO6Q5lOcyciZPI+Fw0rKRWVtjpBxwIYk1h6ZSBXF9xi0QCdHHR4QDEawq0Xg4SLvWOvXnnd+qzO
+ bXPH4OjLux2DsDXWzBCf9IZ2Q9obmz30kNfKnNPPFiwZRue9jJlg9XQg+ztIKEtl1GpBP2yHA4J
+ My7W4tb5LdJIvBp+zjAn3+ja5rS3jaZcxQHDejGHW/duO5LcNu7WZjp+4nwecCj7JJqwc0aXe+q
+ Dev2mSbHY53r+gBrF9lupxXOj1jYp4QqHRURNIt+SMdxN+aLMZRFl5tYNxEZsBP1RF68Cw/iJsS
+ 2++IqX/RMq2NkHOSyA8MwLTsDTtbE7Dx1cZwGau66Iy8rUPUPJj1b1CDq0fGGwNGXdm29FEp8bs
+ BzBSOvVTnCnV6fQ==
 X-Developer-Key: i=daniel@riscstar.com; a=openpgp;
  fpr=E38BE19861669213F6E2661AA8A4E3BC5B7B28BE
 
-This series provides support for the dcbnl interface. It is motivated
-by PFC. However since the PFC interfaces are not standalone a lot of
-additional infrastructure had to be added.
+Currently the driver does not allow mixing strictly prioritized and ETS
+traffic. However XGMAC introduces support for this by changing the
+register layout (older dwmac implementations have register maps that
+structurally prevent mixing.
 
-As a result this patchset is larger than I'd like but I've arrange
-it to introduce things gradually. In fact I think it could be partially
-applied anywhere in the patchset and still offer some improvements
-(especially patch #1 which is bug fix for something queued for the next
-kernel).
+Add support for this when stmmac is running on XGMAC.
 
-The first three patches are foundational fixes, although admitedly
-these fixes also make it easier to add dcbnl support on top. For
-these patches I hope the individual commit messages are sufficient
-to justify each change even if it was not laying foundations for
-the dcbnl code.
-
-The final five patches fill out the dcbnl interface:
-
-4. Is a minimal implementation of dcbnl::ieee_set/get_ets that limits
-   support to strictly prioritized traffic only. Whilst not especially
-   useful on its own is a minimal way to show how dcbnl ops interact
-   with the rest of the system. On that basis #7 is the most important
-   patch to understand how I have integrated dcbnl ops.
-5. Adds support for ETS
-6. Adds support for mixed ETS/strict-priority traffic. This is
-   separated from patch #8 because it is XGMAC specific and supporting
-   it requires changes to the hwif. It also marks the point in the
-   series where we start adding capabilities that we could not emulate
-   with offloaded qdiscs.
-7. Adds PFC support (yay)
-8. Adds stats counters that can (and have) been used to verify the PFC
-    packets are being issued for the right priorities when the RX
-    queues are overwhelmed.
-
-All testing has been on XGMAC 3.01a cell found on the Toshiba TC9564
-(which Alex Elder has been sending patches for separately). However
-this series is independent of the device support code. Other than
-providing a test platform there should be no other dependencies on the
-Toshiba hardware.
+This change requires a new hwif function to program mixed scheduling
+into the hardware. We use the presence/absence of this callback to
+control the sanity tests.
 
 Signed-off-by: Daniel Thompson <daniel@riscstar.com>
 ---
-Daniel Thompson (8):
-      net: stmmac: reset priority when a VLAN flow is deleted
-      net: stmmac: reapply the VLAN flow filters during open
-      net: stmmac: refuse to reinit queues when taprio is offloaded
-      net: stmmac: add strict priority dcbnl support
-      net: stmmac: add TSA ETS support to dcbnl
-      net: stmmac: add support for mixing strict and ETS in dcbnl
-      net: stmmac: add support for PFC in dcbnl ops
-      net: stmmac: add PFC per-priority counter reporting
+ drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c | 18 ++++++++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/hwif.h          |  4 ++++
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h        |  2 ++
+ drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c    | 17 +++++++++++++++--
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c   | 17 +++++++++++++----
+ 5 files changed, 52 insertions(+), 6 deletions(-)
 
- drivers/net/ethernet/stmicro/stmmac/Makefile       |   2 +
- drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   7 +
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |   1 +
- .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  66 ++++-
- drivers/net/ethernet/stmicro/stmmac/hwif.h         |  17 ++
- drivers/net/ethernet/stmicro/stmmac/mmc.h          |  11 +
- drivers/net/ethernet/stmicro/stmmac/mmc_core.c     |  27 ++
- drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  35 ++-
- drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c   | 294 +++++++++++++++++++++
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 192 +++++++++++---
- drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c    |  49 +---
- 11 files changed, 612 insertions(+), 89 deletions(-)
----
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
-change-id: 20261208-stmmac-xgmac3-dcbnl-41d7a50241a0
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index d87943ca40505b8e817e08d066b5eaa81baaf05c..01fec3ce5bde79da4c5a679df1bad49924d4060f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -252,6 +252,22 @@ static void dwxgmac2_prog_mtl_tx_algorithms(struct mac_device_info *hw,
+ 	}
+ }
+ 
++static void dwxgmac2_prog_mtl_tx_ets_mask(struct mac_device_info *hw,
++					  u32 mask)
++{
++	void __iomem *ioaddr = hw->pcsr;
++	u32 value;
++	int i;
++
++	for (i = 0; i < MTL_MAX_TX_QUEUES; i++) {
++		value = readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(i));
++		value &= ~XGMAC_TSA;
++		if (mask & BIT(i))
++			value |= XGMAC_ETS;
++		writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(i));
++	}
++}
++
+ static void dwxgmac2_set_mtl_tx_queue_weight(struct stmmac_priv *priv,
+ 					     struct mac_device_info *hw,
+ 					     u32 weight, u32 queue)
+@@ -1447,6 +1463,7 @@ const struct stmmac_ops dwxgmac210_ops = {
+ 	.rx_queue_routing = dwxgmac2_rx_queue_routing,
+ 	.prog_mtl_rx_algorithms = dwxgmac2_prog_mtl_rx_algorithms,
+ 	.prog_mtl_tx_algorithms = dwxgmac2_prog_mtl_tx_algorithms,
++	.prog_mtl_tx_ets_mask = dwxgmac2_prog_mtl_tx_ets_mask,
+ 	.set_mtl_tx_queue_weight = dwxgmac2_set_mtl_tx_queue_weight,
+ 	.map_mtl_to_dma = dwxgmac2_map_mtl_to_dma,
+ 	.config_cbs = dwxgmac2_config_cbs,
+@@ -1501,6 +1518,7 @@ const struct stmmac_ops dwxlgmac2_ops = {
+ 	.rx_queue_routing = dwxgmac2_rx_queue_routing,
+ 	.prog_mtl_rx_algorithms = dwxgmac2_prog_mtl_rx_algorithms,
+ 	.prog_mtl_tx_algorithms = dwxgmac2_prog_mtl_tx_algorithms,
++	.prog_mtl_tx_ets_mask = dwxgmac2_prog_mtl_tx_ets_mask,
+ 	.set_mtl_tx_queue_weight = dwxgmac2_set_mtl_tx_queue_weight,
+ 	.map_mtl_to_dma = dwxgmac2_map_mtl_to_dma,
+ 	.config_cbs = dwxgmac2_config_cbs,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index f2d3c54aa7a071d5745ef9ec999aa219087a1925..4d7d921914d2474083bf672c56f536a68d6ede65 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -340,6 +340,8 @@ struct stmmac_ops {
+ 	void (*prog_mtl_rx_algorithms)(struct mac_device_info *hw, u32 rx_alg);
+ 	/* Program TX Algorithms */
+ 	void (*prog_mtl_tx_algorithms)(struct mac_device_info *hw, u32 tx_alg);
++	/* Program the MTL TX ETS status (a set bit in the mask selects ETS) */
++	void (*prog_mtl_tx_ets_mask)(struct mac_device_info *hw, u32 mask);
+ 	/* Set MTL TX queues weight */
+ 	void (*set_mtl_tx_queue_weight)(struct stmmac_priv *priv,
+ 					struct mac_device_info *hw,
+@@ -443,6 +445,8 @@ struct stmmac_ops {
+ 	stmmac_do_void_callback(__priv, mac, prog_mtl_rx_algorithms, __args)
+ #define stmmac_prog_mtl_tx_algorithms(__priv, __args...) \
+ 	stmmac_do_void_callback(__priv, mac, prog_mtl_tx_algorithms, __args)
++#define stmmac_prog_mtl_tx_ets_mask(__priv, __args...) \
++	stmmac_do_void_callback(__priv, mac, prog_mtl_tx_ets_mask, __args)
+ #define stmmac_set_mtl_tx_queue_weight(__priv, __args...) \
+ 	stmmac_do_void_callback(__priv, mac, set_mtl_tx_queue_weight, __priv, __args)
+ #define stmmac_map_mtl_to_dma(__priv, __args...) \
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+index 9f351f61e7f646c605509b58913e407ca8561f06..ea51bd1f97af7121859a8ae131a29a7351885e42 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -458,6 +458,7 @@ u8 stmmac_dcb_num_tc(const u8 *prio_tc);
+ void stmmac_dcb_invalidate_prio_tc(u8 *prio_tc);
+ bool stmmac_dcb_ets_configured(const u8 *prio_tc);
+ int stmmac_dcb_lookup_tx_prio(struct stmmac_priv *priv, unsigned int queue);
++u32 stmmac_dcb_tc_ets_mask(struct stmmac_priv *priv);
+ void stmmac_dcb_program_ets_weights(struct stmmac_priv *priv);
+ #else
+ static inline void stmmac_dcb_register(struct stmmac_priv *priv) { }
+@@ -467,6 +468,7 @@ static inline void stmmac_dcb_invalidate_prio_tc(u8 *prio_tc) { }
+ static inline bool stmmac_dcb_ets_configured(const u8 *prio_tc) { return false; }
+ static inline int stmmac_dcb_lookup_tx_prio(struct stmmac_priv *priv,
+ 					    unsigned int queue) { return -1; }
++static inline u32 stmmac_dcb_tc_ets_mask(struct stmmac_priv *priv) { return 0; }
+ static inline void stmmac_dcb_program_ets_weights(struct stmmac_priv *priv) { }
+ #endif
+ void stmmac_disable_rx_queue(struct stmmac_priv *priv, u32 queue);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
+index b877f38c10df6823c7ffc0fe776f9de8d16f07e6..e34d53b3cbbd853c0ae7ad466df01e85615e6f71 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
+@@ -64,6 +64,19 @@ int stmmac_dcb_lookup_tx_prio(struct stmmac_priv *priv, unsigned int queue)
+ 	return prio;
+ }
+ 
++u32 stmmac_dcb_tc_ets_mask(struct stmmac_priv *priv)
++{
++	u8 num_tc = stmmac_dcb_num_tc(priv->dcbnl_settings.prio_tc);
++	u32 mask = 0;
++	int i;
++
++	for (i = 0; i < num_tc; i++)
++		if (priv->dcbnl_settings.tc_tsa[i] == IEEE_8021QAZ_TSA_ETS)
++			mask |= BIT(i);
++
++	return mask;
++}
++
+ void stmmac_dcb_program_ets_weights(struct stmmac_priv *priv)
+ {
+ 	u8 num_tc = stmmac_dcb_num_tc(priv->dcbnl_settings.prio_tc);
+@@ -164,8 +177,8 @@ static int stmmac_ieee_setets(struct net_device *ndev, struct ieee_ets *ets)
+ 		if (budget > 100)
+ 			return -EINVAL;
+ 
+-		/* At present, we cannot mix strict and ETS classes */
+-		if (ets_tc_count != num_tc)
++		/* Handle dwmac versions that cannot mix strict and ETS classes */
++		if (ets_tc_count != num_tc && !priv->hw->mac->prog_mtl_tx_ets_mask)
+ 			return -EOPNOTSUPP;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 1726c352f2b79f033107ec5cf64a139c25184feb..19bd70c8345432dedbefc80df66ef481e239b8d3 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -3660,6 +3660,7 @@ static void stmmac_mac_config_tx_queues_prio(struct stmmac_priv *priv)
+  */
+ static void stmmac_mac_init_tx_queues_prio(struct stmmac_priv *priv)
+ {
++	u32 ets_mask = stmmac_dcb_tc_ets_mask(priv);
+ 	u32 tx_sched_algorithm;
+ 	int i;
+ 
+@@ -3674,9 +3675,8 @@ static void stmmac_mac_init_tx_queues_prio(struct stmmac_priv *priv)
+ 	}
+ 
+ 	if (stmmac_dcb_ets_configured(priv->dcbnl_settings.prio_tc))
+-		tx_sched_algorithm = priv->dcbnl_settings.tc_tsa[0] == IEEE_8021QAZ_TSA_ETS ?
+-					     MTL_TX_ALGORITHM_WRR :
+-					     MTL_TX_ALGORITHM_SP;
++		tx_sched_algorithm = ets_mask ? MTL_TX_ALGORITHM_WRR :
++						MTL_TX_ALGORITHM_SP;
+ 	else
+ 		tx_sched_algorithm = priv->plat->tx_sched_algorithm;
+ 
+@@ -3691,11 +3691,14 @@ static void stmmac_mac_init_tx_queues_prio(struct stmmac_priv *priv)
+  */
+ void stmmac_mac_reinit_tx_queues_prio(struct stmmac_priv *priv)
+ {
++	u32 ets_mask = stmmac_dcb_tc_ets_mask(priv);
++
+ 	stmmac_mac_init_tx_queues_prio(priv);
+ 
+ 	stmmac_set_tx_queue_weight(priv);
+ 	stmmac_mac_config_tx_queues_prio(priv);
+ 	stmmac_prog_mtl_tx_algorithms(priv, priv->hw, priv->xmit_qdisc.algo);
++	stmmac_prog_mtl_tx_ets_mask(priv, priv->hw, ets_mask);
+ 
+ 	/* Re-configure AVB queues if necessary */
+ 	stmmac_configure_cbs(priv);
+@@ -3757,10 +3760,16 @@ static void stmmac_mtl_configuration(struct stmmac_priv *priv)
+ 				priv->plat->rx_sched_algorithm);
+ 
+ 	/* Configure MTL TX algorithms */
+-	if (tx_queues_count > 1)
++	if (tx_queues_count > 1) {
+ 		stmmac_prog_mtl_tx_algorithms(priv, priv->hw,
+ 					      priv->xmit_qdisc.algo);
+ 
++		if (stmmac_dcb_ets_configured(priv->dcbnl_settings.prio_tc) &&
++		    !priv->xmit_qdisc.enabled)
++			stmmac_prog_mtl_tx_ets_mask(priv, priv->hw,
++						    stmmac_dcb_tc_ets_mask(priv));
++	}
++
+ 	/* Configure CBS in AVB TX queues */
+ 	if (tx_queues_count > 1)
+ 		stmmac_configure_cbs(priv);
 
-Best regards,
 -- 
-Daniel Thompson <daniel@riscstar.com>
+2.47.3
 
