@@ -1,108 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815277;
-	b=agqksBUQfguxLa4iCm7g+hvC/sKE8lRJQDfvY1PXhEImM6Z0skgGk+Q8mpSiheDlBwBM
-	 TW2W7nFpA8buYqgtzocyGQnQIHMHfZijzNkRbkIArHg6cQrxK2yAKgX2YWQuGZducAmNU
-	 Tg2TWP7Sa+BO6h/+vGRgKfNuz6sSLNA5dfR/s185SPl79XhY7RCTAijvocbixG9Yx+3Sd
-	 KndO/Efwhc9825qqSqCWAdVsEjQzzcN8XV8oWIKNLTtbowgpmqF4m6JXEZeDG1Ao4Defu
-	 0+GyMhdpjxxLsYnrG6BAlxPn+yKokgqVmYSxcvcgHWQJ+MLlOB8JeSiBi25a1fNgTBA==
+	t=1796815539;
+	b=jXKUFiNXLjtdCC6gQ/F4E2vr5M74dbCAVr6uoOtCYCHLWw/Ahl9/jtQpjDXQsUvsO9iI
+	 6HgrGrSbqhWiRGBAIGTwc7LoUseM5FyMLNxqHyjRw6J64427p8glzelvw8VvDJpBs9Z1x
+	 KsUQXzKuKim4bDok81RpGXd6aocoVZAo5x2PS3BoEba0qZzuRIG3cpz/CbkEZG9WYoJZs
+	 vnnes+nbB3mxOdoue7QPauWhkfNJU1Up2xCbUZ/JEyPTatJPUvWdFedcVio+VNmDT15aH
+	 EMtWOy9H0kUVoHlt7s68ki8O+3x/lL05OLUm+4hsLA+gyZKEzOQQrYEb1VHn6PK/TrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815277;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-	b=XjC1Ms5RYxC6xMuETt61nd8viZa5j2gbNUCPh8MRpIYhrqHlCf/JrC5v6Ge9bIXF77eQ
-	 j/EbIneQEljpXnm+iE6d74CoSkPeyD3NWZl9SOnYfCj6vi3W2n6la0pmhdlNJdk4Cda6Q
-	 gFZHdRU5LB2yaZSp1yizqc24iYkjyCU/OVmUyqqQUAyp1gf0pYAI0YBG/B0uqsyAPUJfQ
-	 kTHbPxPFRMnq5f7keJd8KXTrKjm0l1TaEpNNqLsVwOhyNFPyPKOObivyzQUqKlQaz2bA6
-	 CI/56S/y03394swwbVMUH5GQMOaBODIzODk9l2biOZESIRAS1ZiitP32bf1L4C0Czww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+	b=fIk6jayKhkkr1fhXyn4+9nvABc75KZZZe9iYC+6J1cO9tE7CMKm8TvEMhNlhRlCGMQDU
+	 8PHw88IZPEr4fGZnL1avEg/G26HdmvuGfy34QKG9voonL8PzCYMI8E3dvHnpQbtpV5w8z
+	 vjfAYtOZsn0qP91mQGtydGZ8sg736wbqA4l9UJYsF/XSktmqRrJ9CcR7ViX4yKUbUZ/GK
+	 PXiXWF2J5gTmKON6p55YFYYHoChYbUJNTOAVuG908s3si3UBoBxrCw19nqOFcUx9zLZyi
+	 1KWUL834vi+wesBeA+uOJW9MiLE9cPisNw6+oVYEV7H7Xip1kkyWif1jYyd5y/hiMzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MTFOxb2p;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XrghOtx4;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95292606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95292606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB21606A330
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB21606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MTFOxb2p;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XrghOtx4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796815276;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-	b=MTFOxb2plt1A9CC368pH8z1D7HG6EH8A8KcyV8oD6DbfFDFzJUpn51gEipzT1tAOBWU957
-	+Tp5cWMPaK2Y0yzbHixqwGUwbpz7ctaKmhUMfqe0CgFKxaQvC3Z/TGq4MK5VEnwp1O9Urb
-	ZrNWXYPOAOtBAA/KSile2onlvvipmSc=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-636-denGXFqaNsCeIi9kid9YXw-1; Wed, 9 Dec 2026 11:21:11 +0000
-X-MC-Unique: denGXFqaNsCeIi9kid9YXw-1
-X-Mimecast-MFC-AGG-ID: denGXFqaNsCeIi9kid9YXw_1796815271
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4db89ee9994so533992f8f.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 03:21:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e09aa5264so506619f8f.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 03:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796815270; x=1797420070; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-        b=XrghOtx4G3AveaO4P4iajNy3L7hg2CnU08ObHfdfE5Ns1Ic4zg2jRs9wkoBUfS4S3b
-         kQBU8E8qbaJ2Zil7a92Ab01vSb+xSnmTpBfNMJctddbNe5/MutCc51VqTHLwEYb6r1Hu
-         X9jUtzBQr+pPKzboH6EWfyO2eB9WfrfqmBdi3CfsmYVdOcxmXTvTLa8/1yP63216Hy1m
-         JLRFlMqznE/ha6aRZKka7YJPQ5xjFgwoJjEA/CKUQ/XYngSa+/6Mx0ErEFDqdWA1JPnC
-         /otR+1OI4NRceLUGCDE+B3JQ43NIAkC81WqxFAt2cc7hXburx+6fkb2Z+puAuL1ijxh7
-         2sSQ==
+        d=gmail.com; s=20260707; t=1796815537; x=1797420337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=kVeuMUBTk8fmLKA0Eef+2E+36f8Wfx3gSU0IvnG+7dFO2LANWYRhOfqcL16oCCu5ns
+         qGYfaYTR4evOOqum4lyMgn7ENszYEwi7+TSKxa3TldineCzkjhwhUcAbJGNiZca9UJF8
+         OJTvd7poEfBstdhfWrV9ctE1OgplYKMDUkQPANmvAYeWiZCMvAVkGSuIzJOm7ft78S8O
+         JNDPp/KwF7cgVat/jUDsacUXHX4b2m/iTos3de7U2Yalvb1VDvQ/5aAHvH0dsGmGO6wC
+         qGyXDdlIClgop3MA33p/kef+5CbV2p6SeM8993F0ADtVPfJlf4M+p8duZ6s1B9vv2Lul
+         V8Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815270; x=1797420070;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-        b=TQ47tQRYGDZYrRQUQSuOnBjlrOOdsa7MLoWllk7EKeKVLNPB2Ngy9hp6OWjbd2f/4Z
-         p3aXIBABWYT8UM6UmikkoAKeiT+Tyn9O3n0IyMaEaKygE/UZJES5j9C5LNJKN0Q8iVQ6
-         SnAA1jjiEEuPHK9aG9eIjwJiguYre+tDntfeJJ3NBfAMANGuLGVTxLIt6SOKN1eBwyZs
-         xH4iKnIEgH7dAQduFMV7yaw+5pYUDA6entuMLE9nmILC7lyYKrSvnzdA2RNM1QDAfM0w
-         A7udTVD6vbIchBLbPJvk6S77PhaAQSkL5RgRahEXZjyWfjtAGNl+gm6xZgPrQffFro6Z
-         tlqQ==
-X-Forwarded-Encrypted: i=1; AL+hErG6q3NWEgr1xG3QTzZWZn06J/c8YyWiEpdGiMGrBHj3/cY7SM0AehNjggA5AtbSai46VdpG1zo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHC4JP6S1p4afUil3S7hFwXhR2OkydtVkMwhD8uo4OLaH1X5E40
-	hfCcRfBYJkcJJFlWkpSHMAzCRZTdh+leRx08TZIqsotEZPSOniPpYWfIiZY2KQIsPnHA7RbApL3
-	nSuvqJVtVa5jgsGReaH0ZBj/jyhYwOVk9KOW4ZzuJET4cn6CWWXP7wOTlBw==
-X-Gm-Gg: AZFdTZeotoacMS7dAWkc8LA2WVgx8wHGmHb0BMZ/k4UoZIDHT5PUd7aFn6skPN/sMSC
-	cAQgysKsy8KUnzI8v5oqlhhPbt9UGbwbcl6+p9ePM1reF4MN7gIthG6vXIWyFm33PmzsHt5HE88
-	Czq+Ougrf0E8fLJWFXU6vgPlLozP8mD5WTII2MRwDHfk3H6B+PWMYLvCU/ujYvR7tqW4fRne+Go
-	rAJdw/uLwuejpf79+3D4V5B1LRtTL6z2LsercWs+whdQQeWMsplFwCuNU4O9M1KmZQSPXBhKHkn
-	pvk2b5zWCXV4qx2WpOLJI3sMTLHsvZO8fLKsDN1vQp6tNeay0T6IxUkVEzCZs4TSvD876yLpou0
-	flTnizLP/CYzruZvYm3KeEdPjQDFTL0w+ZeqEY2BI+tOX/riYWsoZPEKNT/MFtDNwPZTluCaLvs
-	BuEpMVojHos828whzy3gF6EsLg0jXzp2vzZ44LmCMAunE=
-X-Received: by 2002:a5d:594a:0:b0:4ae:43e9:da61 with SMTP id ffacd0b85a97d-4e040bf75bamr2745173f8f.4.1796815270574;
-        Wed, 09 Dec 2026 03:21:10 -0800 (PST)
-X-Received: by 2002:a5d:594a:0:b0:4ae:43e9:da61 with SMTP id ffacd0b85a97d-4e040bf75bamr2745129f8f.4.1796815270001;
-        Wed, 09 Dec 2026 03:21:10 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5b8bsm5740482f8f.9.2026.12.09.03.21.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 03:21:09 -0800 (PST)
-Message-ID: <76fd599d-ba31-4a65-9e25-81ea53fd4e55@redhat.com>
-Date: Wed, 9 Dec 2026 12:21:08 +0100
+        d=1e100.net; s=20260707; t=1796815537; x=1797420337;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=muiJnORlG3ZQRJl7EV1jxrl0UdPY657RYgR6FU0W4GpxDl5Um9UBWr2Y9+PN9mrW8M
+         ZjzeB5OcIEKgdiVmBCYi0UlQVla6ZQ6xQ9J2raddEsrZ4QDe54rbfX7M3qXqQ+JrVRrP
+         ESfflINrk1zcP9zaMmitYoan/p2tboQlQTKc+30rSiRzbGmZkQtnSTPhxEtmzPVpxne3
+         Yqup67wrPBcYjPyzLZbMTerAmtcXb7Tm8+hxtwQvbXpL6pfIwTRprLWEnXJQNdObojBr
+         IQ+eTOSgxJ5fQy2yx6YuE9YQEoQMlHNiojhx+BNdTcL6HyqADR73tXS/hjtSlAualBtc
+         I7tQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1Dear6V0gms0vxBD/syi1NDVTZ8d14YVX3VklcGNImg0CSdxxp+qZYFM44ZOTr/aH8B46BPM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VRRVX7ed1YmVncrVIGtULjuzu8RjfKgyODFGNYxYQr0TBi7Zt
+	mzpLfd6bC4DpWEH7W8ofILbvb9nenaGSlYR4BMda7Xe0tLcb4zIrUWm1BckC7+yq
+X-Gm-Gg: AZFdTZdWGuQboGsE2pAjwrMC4vq6hm1/yR3bTmFHAREAM4SRgNxoZ0P7gKxD3suORqZ
+	WN2ZlD6ltrODAmoVnJqWrVBsLvKgef4Z84fan9dyXsW6rVbDghnShPr+TIZit8gU/SUAHZGXbx8
+	0isaHhyus+85og1zXV5zyV5PKXL4rYwebdxAZfBv8OjJVKQAbLd3HeFR/BDP4bVMvG8WDXDDDHM
+	3N3knL5tnwNoj8Qi/C+LC/4jvvI9K70VxgtgT9QX6ogvDsBfhs4ohoZYof5g8tTXRa4uWhvsoMs
+	nHO3AXJ3LMLm6/u4jSGy2up70HUUVGApQuyl1XOsz+cmWptImlsP7YZa9cNHDUvPKH4a5fzavDI
+	0lABJcrA/CpzZycEnwf27gmSjXL9RjyiCk5R6s8urLSUnbKQ1goQ2r5Ai+4R4D3S2HW8JC+jrPL
+	QKeyYvQhP0fOWnqabnAVcCGjKURw2hbrUPJ6mSHKrl/loRhT8dpnfDU5Y1Z0E/J1TLyOyJC0xXx
+	P/h+F2ATB/hNMhc3UgSAXAKevOyb4QrGBVaI9u5DTHuVO2LdvfD8l0bMKUgprNZ3zGk3PIyKklV
+	2oK2NQzEqoxJbQE5LceNu6I4c4WqTJ+Fbx7Rqqdi5ho9dzCOrhf/aQ6q2DZzQEVC
+X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr46137895e9.22.1796815536984;
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm5448295f8f.21.2026.12.09.03.25.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:25:35 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261209112535.1abd1229@pumpkin>
+In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,123 +108,196 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
-To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, willemb@google.com,
- alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, msanalla@nvidia.com, mbloch@nvidia.com,
- moshe@nvidia.com, saeedm@nvidia.com
-References: <20261202131331.3445566-1-tariqt@nvidia.com>
- <179630377858.3146.2768042714544546840@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <179630377858.3146.2768042714544546840@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 12/3/26 14:16, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The commit message says the request is refused "before any
->    register write".
-> 
-> --
-> 
-> net/mlx5e: Fix shared buffer size underflow
-> 
-> This commit adds a check to port_update_shared_buffer() that rejects a
-> request when the new headroom is larger than the current headroom plus
-> the lossy egress and lossless ingress pools. Without the check, the u32
-> shared_buffer_size wraps and the wrapped split is written to SBPR.
-> 
->> Refuse such a request before any register write.
-> 
-> Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
-> prio-to-buffer mapping and the buffer sizes? More detail is inline
-> below.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->> index 4720523813b97..622ea8d9b12a5 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
->>   			    lossless_ipool.size;
->>   	shared_buffer_size = total_buffer_size - new_headroom_size;
->>   
->> -	if (shared_buffer_size < 4) {
->> +	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
-> 
-> [Severity: Medium]
-> Can a request rejected here leave SBCM already reprogrammed?
-> 
-> mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
-> MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
-> current config. It then calls mlx5e_port_manual_buffer_config() once.
-> In that function the PRIO2BUFFER block runs first:
-> 
-> mlx5e_port_manual_buffer_config() {
->      ...
-> 	if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
-> 		...
-> 		err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, prio2buffer, xoff,
-> 					  port_buff_cell_sz, &port_buffer, &update_buffer);
->      ...
-> }
-> 
-> If the remap flips the lossy bit on any buffer, update_buffer_lossy()
-> writes the pool config right away:
-> 
-> update_buffer_lossy() {
->      ...
-> 	if (changed) {
-> 		...
-> 		err = port_update_pool_cfg(mdev, port_buffer);
->      ...
-> }
-> 
-> When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
-> MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
-> the new lossy bits and the old sizes.
-> 
-> Next, the SIZE block passes the coarser spare_buffer_size check. Then
-> port_set_buffer()->port_update_shared_buffer() reaches the new condition
-> and returns -EINVAL. PBMC is never written, and
-> mlx5e_port_manual_buffer_config() returns before it gets here:
-> 
-> 	if (update_prio2buffer)
-> 		err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
-> 
-> The device is then left with SBCM pool bindings for the new
-> lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
-> PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
-> and user space only sees -EINVAL.
-> 
-> This can be reached with mlnx_qos using both --prio2buffer and
-> --buffer_size, as long as the remap flips a lossy bit and the requested
-> headroom passes the PBMC spare check but is larger than the current
-> headroom plus both pools.
-> 
-> The missing rollback is older than this patch, since the existing
-> spare_buffer_size reject behaves the same way. However, the commit
-> message says the request is refused before any register write.
-> 
-> Should the shared buffer admission check move ahead of
-> update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
-> could the commit message be reworded so it doesn't make that claim?
-Tariq, could you please TAL here and confirm this is really net material?
-(i.e. real regression impacting users)
+On Tue,  8 Dec 2026 14:23:33 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
-Thanks,
+> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
+> that doesn't fit makes seq_read_iter() free it and try again with twice
+> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
+> smaller buffer it forces that overflow until the buffer has grown to
+> PAGE_SIZE.
+> 
+> Let the opener set the size of the first buffer and have sysfs ask for
+> PAGE_SIZE, so that the default can shrink without every sysfs read on
+> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> seq_preallocate(), the buffer is still allocated by the first read or
+> seek, so sysfs files that are opened only for writing, or never read,
+> don't pay for it.
+> 
+> Since the first allocation now uses m->size when it is set, clear it when
+> growing the buffer fails.  Otherwise the next read would retry the size
+> that just failed, even for a record that fits the default buffer, and
+> fail again where it used to start over at PAGE_SIZE.
 
-Paolo
+If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+code can go away for readers.
+That would let a whole lot of 'slightly dubious' duplicated code
+be deleted.
+
+Once the buffer is allocated (by open for pre-alloc, or the first read
+otherwise) it isn't freed until close - so it doesn't really make much
+difference to the amount of kernel memory a user process can keep allocated.
+
+David
+
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  fs/seq_file.c            | 32 ++++++++++++++++++++------------
+>  fs/sysfs/file.c          | 10 ++++++++++
+>  include/linux/seq_file.h | 15 +++++++++++++++
+>  3 files changed, 45 insertions(+), 12 deletions(-)
+> 
+> diff --git a/fs/seq_file.c b/fs/seq_file.c
+> index a4644cdda7e646..f4acbb8f9f2d35 100644
+> --- a/fs/seq_file.c
+> +++ b/fs/seq_file.c
+> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
+>  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
+>  }
+>  
+> +static char *seq_alloc_first_buf(struct seq_file *m)
+> +{
+> +	if (!m->size)
+> +		m->size = PAGE_SIZE;
+> +	m->buf = seq_buf_alloc(m->size);
+> +	return m->buf;
+> +}
+> +
+>  /**
+>   *	seq_open -	initialize sequential file
+>   *	@file: file we initialize
+> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	if (!offset)
+>  		return 0;
+>  
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			return -ENOMEM;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		return -ENOMEM;
+>  	p = m->op->start(m, &m->index);
+>  	while (p) {
+>  		error = PTR_ERR(p);
+> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	kvfree(m->buf);
+>  	m->count = 0;
+>  	m->buf = seq_buf_alloc(m->size <<= 1);
+> -	return !m->buf ? -ENOMEM : -EAGAIN;
+> +	if (!m->buf) {
+> +		m->size = 0;
+> +		return -ENOMEM;
+> +	}
+> +	return -EAGAIN;
+>  }
+>  
+>  /**
+> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  	}
+>  
+>  	/* grab buffer if we didn't have one */
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			goto Enomem;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		goto Enomem;
+>  	// something left in the buffer - copy it out first
+>  	if (m->count) {
+>  		n = copy_to_iter(m->buf + m->from, m->count, iter);
+> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  		kvfree(m->buf);
+>  		m->count = 0;
+>  		m->buf = seq_buf_alloc(m->size <<= 1);
+> -		if (!m->buf)
+> +		if (!m->buf) {
+> +			m->size = 0;
+>  			goto Enomem;
+> +		}
+>  		p = m->op->start(m, &m->index);
+>  	}
+>  	// EOF or an error
+> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+> index 02b98c109bbd1b..52be3f93e02b40 100644
+> --- a/fs/sysfs/file.c
+> +++ b/fs/sysfs/file.c
+> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
+>  	return 0;
+>  }
+>  
+> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
+> +{
+> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
+> +	return 0;
+> +}
+> +
+>  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+>  				 size_t count, loff_t pos)
+>  {
+> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  };
+>  
+> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  };
+> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.no_splice	= true,
+>  };
+> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  	.no_splice	= true,
+> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+> index 834daff48b7da9..a74415e75214af 100644
+> --- a/include/linux/seq_file.h
+> +++ b/include/linux/seq_file.h
+> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
+>  	}
+>  }
+>  
+> +/**
+> + * seq_set_initial_size - set the size of the first buffer
+> + * @m: the seq_file handle
+> + * @size: buffer size in bytes
+> + *
+> + * For ->show() methods that want at least @size bytes of buffer from the
+> + * start.  Call it from ->open().  The buffer is still allocated by the
+> + * first read or seek.  No effect once the buffer has been allocated.
+> + */
+> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
+> +{
+> +	if (!m->buf)
+> +		m->size = size;
+> +}
+> +
+>  /**
+>   * seq_setwidth - set padding width
+>   * @m: the seq_file handle
+
