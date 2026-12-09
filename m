@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850648;
-	b=Q3+EWKMCox7LDsSnsITl3FxSyodePozidnVCfQmjqFCJt0ZwP7fIhIUfWam9I+ECPh4p
-	 m5dSA+lONbXpHYQVLpEtkKArMoOXu/m8XUw/JbA9lXppaMiw1NoSjj21J821EHyaZvhXL
-	 SyqkAj2fJdNGmWf09CPXYlyAd0fsWM5J5rpg2KtbRYdqvWqxlGoYBHUFqRo7teOXuerK7
-	 UaJQBg0DFEQVC4K2ky4mcFxjAJAS/4lcZLC1xFwHIkVJjfj1Nn7CZDMhYz+dl9FiDSKo5
-	 2bLXfzVE8PfMaUn1VWMUiQnevA20WwFsvxYWXBsey4AonUkELsnpa1UKqSh6hiXio2w==
+	t=1796850649;
+	b=LUidTTTs7vv8dMvhEYrvEDHy/k76MWC4hzaf0B8jStQKJ9n15gvtZDhFNVsJqb5YGVI/
+	 lVn42EMbq+R7bt/r4oSrCuMIwz/2m+t+Sh6p6KZ7MIT+25s1qWBMxkD3ChY/ui+MAZPC7
+	 /TbTGeoZK/BFJPIxmcdFpwNqpAGjbeHb/fAEFiRefQoiyg4mOubsbvvA0/Bo7nI7D2dBK
+	 6irfEdZw5a93yloTlKYmlzMLfwtgtclKmh48KY5FGeWee176moEzYcXfIMf5ww4h42dFy
+	 e9E7BalKm8CsZGSHt0faZhQhfUhj7YeWSfWu2zV1gbdClhB1QPQhVIxRw4/wa3v15hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850649;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=QxCtVIuPIEF/jx8CU58rKmPlkXFx6sivkpzPyw1pLVI=;
-	b=r2lzxNWmWXmNvaQovNQ8ngO36RzNMQqIW3kxWE0jvzNPWNpgSrYHff4nglpa8MOie0az
-	 6s4idm1WrEnj+sgkSQ2VgMxXikfnoiOqt3RH2GTPh+NBPWm3fzKIrhfeuD3qktfE8gEed
-	 EvDtXWsq70/xQHSvp34hsaNYBL97fISQRqa2MlJ1W0gyKAZZ2NnSMo+e/FAIpNYISHL5A
-	 jzHNpDYCGkUjRbLytDPLToaWIvqmhesgbf8vC9Y0PyTMI+FT3KP/daRXL6cYXhrrvA6dI
-	 U3mDG56q0ryMgCxv4YRTXQeMpRXhwVUxUCZufbYDIeXjPKCoy2TsKzD3s3if/LIB9eA==
+	bh=E7IbROGOO/9M9+KS3cnUJJbn3rYB1+uWUSVjNVlN1lE=;
+	b=KQWgdnS3c40ChUjzjpc5e4QP2ncnqM+3louT7SGQKSHSi2CmKZmm+15wj+XX4txk2vaq
+	 pO7ARszbwIa2MX5RGCMXXxFKZHGAvJp4o2uh8VIDn54VOpAlftyGRS1Ilc8+2ZgWBuCKs
+	 AZwUmHUbPxtabICy4f0tiSxQjtFxOFHIhOGVoVcKsTJ1c80acDgxamY79V1jdv5Ia03WD
+	 fbpR514PZQhywyKEL4rWun7Dik//olY6zDyIA4+yHL5CbXRWtBAzLIhhIPolpfbPbPNBl
+	 4D8fLHlutFDUVYSoOSKg/ofeolwhHoHVM9RAwumd0drAmS99jZ2bQPwQ6BY8WnQ+lEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/WvAR0x";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6ztfp3z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5807B606A685;
-	Wed,  9 Dec 2026 21:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42160606A686;
+	Wed,  9 Dec 2026 21:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/WvAR0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859A11F0092B;
-	Wed,  9 Dec 2026 21:10:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6ztfp3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F84D1F00936;
+	Wed,  9 Dec 2026 21:10:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850647;
-	bh=QxCtVIuPIEF/jx8CU58rKmPlkXFx6sivkpzPyw1pLVI=;
+	s=k20260515; t=1796850648;
+	bh=E7IbROGOO/9M9+KS3cnUJJbn3rYB1+uWUSVjNVlN1lE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h/WvAR0xf66ITg9E+hiGgCvUZ97u0sgfdeEQ1OD7x9I9h27e4vXy+m1HDZn2VjQjs
-	 jSHvFGB8Kr+L/knezFSW7ZQCt9389UFB4tUy/SrCGo+WEpjq4XG6BK0Llqp7u91R0g
-	 mLhtNg4JxuM4sUIxpSZ/imUOPrJLMG3zFUtigWMlRoeaJrE0CXM/nYVl31+muEmSRn
-	 NagNQ0aLvpbTijuHi5dee5HVXJ6nAKBfZ1u2nefhB5cqAPTVYeDPVasc1+TyziqLLj
-	 VoZE9KE0XiiTrJnXwCb7KAe71RALnMCo2EW8hPXEtB+Nu8FSBoufh5wvBs93hknOs4
-	 hKaTNRwalk4jQ==
-Subject: Re: [PATCH net-next 21/33] can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA
- without CAN_ISOTP_RX_PADDING
+	b=J6ztfp3zV8E7bJEPBec5/rCINMS4qCAjTKeymUmc8TJRgqIowQ50YGkfzWoqVm8Uo
+	 uHeX71YINesUuQs9Tga92cORfjhtXT4Oo5aLhqPgVzHPmuTPeknBtFX8NhqVO88xwV
+	 NzhI81Pee611FIcCH2kb+nD3+s4EnuBwsFqmDmoZh4VaPav0CgK06aUy4ijCqNmgfT
+	 yOA21H5E2iPpF6hLdAlJ3wHst39ryrkOSzYuUVz0uZ/ICt8Stoffr+goLh4p7EPp+4
+	 CI7H2015/nVh8qAEX+ryiPzlz4IVSV432KfEVIV7BUVBOp97kkjljIAr0ZGQrnMqVS
+	 L1opO1oTnXBgA==
+Subject: Re: [PATCH net-next 24/33] can: isotp: check the minimum FF_DL
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
  kernel@pengutronix.de
-Date: Wed, 09 Dec 2026 21:10:47 +0000
-Message-ID: <179685064712.3148.11855483507019418872@kernel.org>
-In-Reply-To: <20261208203310.3507667-22-mkl@pengutronix.de>
-References: <20261208203310.3507667-22-mkl@pengutronix.de>
+Date: Wed, 09 Dec 2026 21:10:48 +0000
+Message-ID: <179685064810.3148.12610630176188257683@kernel.org>
+In-Reply-To: <20261208203310.3507667-25-mkl@pengutronix.de>
+References: <20261208203310.3507667-25-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,45 +69,46 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message contradicts itself.
+- [Low] The commit message of "can: isotp: check the minimum FF_DL"
+  contradicts its own trailers.
 
 --
 
-can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
+can: isotp: check the minimum FF_DL
 
-This commit changes check_pad() in net/can/isotp.c to return 0 instead
-of 1 when CAN_ISOTP_RX_PADDING is clear and CAN_ISOTP_CHK_PAD_LEN is not
-set. CAN_ISOTP_CHK_PAD_DATA is now ignored in that case, as
-iso15765-2.rst documents. Before this change, every received frame was
-rejected for that flag combination.
+This commit tightens the FF_DL check in isotp_rcv_ff(). The check now
+compares against the maximum SF_DL for the sender LL_DL, the same way
+isotp_sendmsg() does on the tx path. First frames whose FF_DL would fit
+into a single frame, or into the first frame itself, are now ignored.
 
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-12-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-15-9048c0f3919d@hartkopp.net
 
-> Ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING in this case
-> as well, as documented. As this flag combination has never been able to
-> receive any PDU, no working setup depends on the old behaviour.
-> Therefore the patch has no Fixes tag.
+> As only FFs that do not comply with ISO 15765-2 are affected and the
+> copied FF data stays within the receive buffer, there is no Fixes tag.
 >
 > Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 > Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
 
 [Severity: Low]
-This isn't a bug, but the commit message contradicts itself. The body
-says "Therefore the patch has no Fixes tag.", yet the trailer block
-contains a Fixes: tag.
+The commit message body and the trailers disagree here. The body says
+"there is no Fixes tag", but the trailer block has a Fixes: tag for
+e057dd3fc20f, placed between the author's Signed-off-by and the Link:.
 
-The tag itself looks accurate. The replaced lines in check_pad() came in
-with e057dd3fc20f:
+Stable tooling uses the Fixes: trailer, not the prose. So this patch
+will likely be backported to every stable tree that has isotp.
 
-	/* no valid test against empty value => ignore frame */
-	return 1;
+The change also alters rx behaviour in isotp_rcv_ff(). With normal
+addressing, first frames that were accepted before are now silently
+ignored: FF_DL 6 and 7 for LL_DL 8, and FF_DL 61 and 62 for LL_DL 64.
 
-Stable tooling keys on the Fixes: trailer. It would pick this patch up
-for trees containing e057dd3fc20f, while the body says no Fixes tag was
-intended.
+hrtimer_cancel() and WRITE_ONCE(so->rx.state, ISOTP_IDLE) run before the
+new check. Such a frame therefore also aborts any reception already in
+progress.
 
-Should either the sentence or the tag be dropped, so the stable intent
-is stated only once?
+Which one is intended? If this should go to stable, the sentence about
+the missing Fixes tag should be dropped. If it should not, the Fixes:
+trailer should be dropped. The tag itself does point at the commit that
+introduced the original check.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208203310.3507667-2-mkl%40pengutronix.de
