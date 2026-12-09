@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796831577;
-	b=w5/m320Q6vXM/QIbwToMuCGHbC1W76U2ExioaMDqtwdwVWlKB0VG7CZB9RFhL7n1Udq1
-	 vi5Wc83Na0zr3YJnEoN8KLwwH3Fn+WVlG9PNASGNK1O+x0BisXgjHM4XbpcY0YqwCfJnt
-	 Y+P+Sg2rhXxcPR9vKzKA8jSi4tqqFggGrwXCoA97/Wpg8S+Ozpdcif9GXHsFlquB+dyl6
-	 Ag89mnNXrIn33SotcOWfwDosZzHOHHq3F3x/IrYnLgbWqgj40THKfPDFxd/TRAFg4WKhI
-	 LKViXLJC8vRmaP03zdefOOppfmzgKCtNmnZ3QNE+6kyvW2FxBn+tK1LxnMfUTM63sFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4BLSK4QoAo0wpVXKer58gvZkv17k+HyXeTivr86pOag=;
-	b=p+4y86Qs7RyKEtRe536jh1EsZROiLl74OC1JKBWyC2GTcebkTMOkQdLe+XJ+MuoBCvIZ
-	 gubMgI6r8kjQZMpAazk5QvmSWPqP3gDdDh69I2svcH8G3OO3Kr1SYiS6Bjo4vrM8+3928
-	 I+uG5j7EXQXjn5w/J3BMerVy0sWVbXOz3FzVq52hQBAiEETQmnyTHhIOoa68sZMzBoykW
-	 BK67WDhseMKvK1Vg8BNoj+XtutvuKByLqrvux3ZKE1ZRYc6ngZ2LUFt2B9GjTXhxkA07G
-	 h+BTBG3upadAB/T4iJTiZLS56zrYh+6Zl5GorUJPiHqlVOSIFGtkF8yNzIicOizIcrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexthop.ai;
-	spf=pass smtp.mailfrom=nexthop.ai;
-	dkim=pass header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=gLzhjMd3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796831648;
+	b=n8AnE1/IysNsOtXtTS1TRZ+HUd5BUJLueZwm62EYibvxxsM0dSzS2WbxrltKKgOTAEQF
+	 xWSoQfC8kELDDVnke0Xi7k+K6ztxUljj30EdqJvEA4HsdZ1296VP4IVfNfgkPuIgXErsq
+	 jzzZD1tiQmEz0Onca3HIKYNexKHW3nppljSgscsH5QJO/zjxzj9Pe9RM+6c1WC/jeGeMd
+	 G5ssMdluNkewlsFl5TPf9sPOU+RI+B7k5E34eVTHlQm9/eUUFo2le1o5XDe6QT7JskKqC
+	 eNCL5zluKI9bq8LNyDCGy9h6kK5+L2THsVVkm6wWDNv0ik7JRLdheGK/mZ1LGCJxXDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831648;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ugPzxDLAkZPM9o8zEKRdw1QhvcSLLtglBrfvjSSd+Pk=;
+	b=OQDE8QWcs/V6sXfptGUaWD4jM/GtjjV1VuVUomHFA1JsuTjeyseVLr5VgzRiQfefy5gy
+	 kL+lyUwrHWS5WlGAxCxIeKYR/k4D6t6PU5N4Bf7+xiE1BLhZGXx+OgHUHTJqo6zZ+9EzL
+	 5EaE2sOFS3D0e56fRLJkYIzpLMUqTUPBhn3JVJS4+hGrzbKx3rDM0vh/lQLAfIz6nT7IE
+	 bmo3ISAy5CAEDqe0rfw/CsIylIh9WSm/VW7kKwc1YAduIWRa1+sphIyQmRNON1Vk50BVH
+	 j3c6mxaZ9qklk4sDGSRsSaeO+PlhE3c6A1iwp8c/ssXWCZwZX+lK5a7Te2zyEjIQ8tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdMqCNx5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89508606A687
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 15:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89508606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexthop.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexthop.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D7D606A32F;
+	Wed,  9 Dec 2026 15:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=gLzhjMd3
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b502b9b702so13551777b3.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 07:52:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796831575; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i3/vMy1dqm/IqvEOY2KGwqzTWz6Ekqq6OfrT0oB3l2/hpswOp7KiUdhNrCpC7LZJRt
-         eIcVBGtsLIrRCCR93UAMy9xLfJcHiVo/9mnNPAzT7G1w62WN8ipwdl3vGzYbMxtChJZL
-         8cL/U6W7YAP9PgdYuKbBjGYIo+Nt6dK0+y5Y7gYJgz4Dj3KAaovYY/ec/WdI2nbYEwnT
-         uiTo3pEOASgcLxiAkTSqC8SGzZEGLfS/cT8hihd11vpmLiVriMSgXPw0h9iBAq3GwFW/
-         Y0uvEp/IWPo0R9Av09ZV8z5zV/iaYTbugEqjATxpFbmBgefSFclTPQq/LSOUYo3fcTq+
-         sD2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4BLSK4QoAo0wpVXKer58gvZkv17k+HyXeTivr86pOag=;
-        fh=GwratyJlXsy0vP6dDWdCOc3ZE0ml64Ipu77yTENq2ZQ=;
-        b=L7NEwdj2Aye9wf492unnTo5qEl8LQyMaEIFDKOaOGZIYEZ8mw1xvHTeAZZdjFiHGNz
-         9b0gHgwxuE/pSFt1+u04Jmtci0Yua25SOc4QlnqAJu8yu0cTPUMoZaE4mQE2/RU6m6qB
-         SgLkuzNYD9IJD2GE2BNjNeJoW33SUbdDPdB1NjcmTEywp3MUdrOtLModyBPlgnJfSHV1
-         3IORa8Oa+m3+hpGHP82Bf1Bkl3eKIscd7dck4PzEoCU/tUF38OR3cGFAaKYhwCN/ZRkX
-         rcVjRkYVlZLXOzjxa6QfKIW74EZiZA9+Ge3IFHct1VEoxD+fLN6NTQlXS5DrVEtoafjE
-         s1GQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nexthop.ai; s=google; t=1796831575; x=1797436375; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4BLSK4QoAo0wpVXKer58gvZkv17k+HyXeTivr86pOag=;
-        b=gLzhjMd3aGyRURG//8WCLjl12Ymw6aRqZrWpf7zTh3F9EOo8tPKyN2j/fWAq8v72zS
-         BPdv2T7VHUrA5jpVroh31RsBSVntGvrxLrhigVGo61oD9zOLEvhWwyE47stOQ+Vx2Z+T
-         Nvbc3iu1NHim5SHLWkHwxWg/MLvgaqLxECM3R7nz5ttJT298oCj9SWfIjXA+5ocFB4yr
-         /CvwlR1s4R8RbI9X/+ga1ueO8g/3uoaBQd0dmtC6bPCZBX2hAixrWp1+0nHHcu4ioWix
-         qyby1WhOcpbVuump3k2WTj6xdgziz8/n4HSjOkRPUu67cv6NGKH3t3KEu6gyJCWtr7mg
-         w3iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796831575; x=1797436375;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4BLSK4QoAo0wpVXKer58gvZkv17k+HyXeTivr86pOag=;
-        b=vIKNiDv70pZVJ+ith67IY9fDgxlHeMBA7jQkSBMZrBniVSAUYCWATXp5waqoGw+ykE
-         avuA0/YWIbc8oSQ6yZKwp6hXcjEeYCh8Ju71K2trG0RzV1g3hD680iwR1YUOqBM8AwwH
-         +ozbg5KR4oH4mVgsdtsheaWZGf0AUnqE9/34RM1Ov+T9Os5eB9feYDUUz8cVcImhqDTM
-         +Fpc4C/KfaWl6x24ECJziwWkdVck/W/tJxLw0rV2eIx2eZkyJyZsyU0ZeiG8MxqqRZCh
-         DGYSZuiyOWElxEKAT3iGr2UpulBq3uIkVJbJHqDcrbTWwuVEUfVpyHIrSatg8p1lZvJN
-         mZmw==
-X-Forwarded-Encrypted: i=1; AL+hErEbokIz7e7vaOBM/ymd+cVXrEam4NBoF9O2FaqH5ZG8pPIr/MojW7Iuy2R1GC7nN6of0HD4a74=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9quZ0CSccyQjIpWkQYoOGhuNSYUpEdrBDkEV3knSIeKXdZWdNP
-	zRiqdvcQ51BvULyHT+4LnOnPumS9xG44k5+xXU65E78kzvUGmf3TqHSPorVmPfxP/X0qO2zKXDj
-	6HmoAlFrrY7P3IV6tbkV0y8d3p8ddB8uWESaK6J2iVg==
-X-Gm-Gg: AZFdTZcQpBvckZ2vNled3TfFnBzyPFuVtS18wtp6Uj3f4D3nG5AgCjeUqyrNURWUICD
-	WskBNgJEgtq5DyuKWHFOkf2+ahjdO94ch/OMZYuMIhnNG6QlXadl8u0e+wjS9/5WXSTxGkt+zw9
-	Y4c66wNlJ3+4g8sxfGpmPtVBQWX1iDw4xto5lBnAko7CFnKtHY6Czp5WH1BtZxTnhq1PAkxxJGo
-	WQMZWEAqWK7tmE1h8OEPTPxFj+bn6Nqd3TxbrzrfaBjPJ/UqZyuVjH9oFBS+ep8TYfvEnQWZSNW
-	t79dPbynV65jHJYHSB7N9ucPEBDuGKfekLI6aig2shNZZUg8t4l6b+aAJGNvuH8lGQJddyQARpk
-	QSUOKGczDzG7IZe0cpkRXL3d8Qqfk344e89fzilxY+C/PVokVRpkr/03qnW3rsXQPkHhp
-X-Received: by 2002:a05:690e:12c8:b0:67d:ab75:a917 with SMTP id
- 956f58d0204a3-6802dab32d8mr1048468d50.60.1796831575436; Wed, 09 Dec 2026
- 07:52:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdMqCNx5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E061F00936;
+	Wed,  9 Dec 2026 15:54:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796831648;
+	bh=ugPzxDLAkZPM9o8zEKRdw1QhvcSLLtglBrfvjSSd+Pk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CdMqCNx5JlzTg1Xs64iKqImQDX3Kh9eWHrtrO+RnOOMkyOi0pOeXvPhdICCPL6zn/
+	 L5UCED/4izI6MmT6lvDx6vPLC5gI6naF0T8byHWfeTods4trFMe/UPFnlMhO2OaSIh
+	 p70DnandYQ/DjTFf8UG5sccTquDFa0BqiDOI3Et1CF6xC+8E1rVAb7w7tv3IQCGci9
+	 py+P//CgaNVDfnuWhGMlckwqi4RHnANhebWZgnPOmI1yzU6fi5GgjwTBtiKuAlCv+L
+	 LKUuWQDkDbToM3Wr/uuUF2dGuqbuqqmjmpUCybckW9mM+1KcpHjy+qehATddsEuy11
+	 CR3xP5cXTgWog==
+Subject: Re: [PATCH net-next v5 1/2] rust: net: phy: take &self in methods
+ that do not need phy_device->lock
+From: netdev-bot+sashiko@kernel.org
+To: engineer.jjhama@gmail.com
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 15:54:06 +0000
+Message-ID: <179683164663.3148.12229908057690348687@kernel.org>
+In-Reply-To: <20261207-exp-phy-rs-maybelocked-v5-1-d4aca7b67e1f@gmail.com>
+References: <20261207-exp-phy-rs-maybelocked-v5-1-d4aca7b67e1f@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,43 +68,237 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
- <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai> <axjS0mZGabl_AzvD@google.com>
-In-Reply-To: <axjS0mZGabl_AzvD@google.com>
-From: Kalash Nainwal <kalash@nexthop.ai>
-Date: Wed, 9 Dec 2026 08:52:44 -0700
-X-Gm-Features: Aa3M54pXRP3ME6-u0qkaoUag0FNZ6e-cG_VuHC2eYDR7L6IgyM-mf_If5JaGvEE
-Message-ID: <CAAv61uR1oPjoUd1rM5RYcx7oPQUcXCfaJB3xb1t00yHfJTV=rw@mail.gmail.com>
-Subject: Re: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
- an unbound SO_REUSEPORT one
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Neal Cardwell <ncardwell@google.com>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 9:42=E2=80=AFPM Kuniyuki Iwashima <kuniyu@google.com=
-> wrote:
->
-> On Fri, 04 Dec 2026 22:06:14 -0700, Kalash Nainwal wrote:
-> > compute_score() scores a listener bound to a device higher than an
-> > unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() return
-> > the SO_REUSEPORT pick of the first socket that beats the current best
->
-> This has been raised multiple times, and I have local
-> patches to address this and related issues more cleanly,
-> so let me post that.
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks Kuniyuki, I am fine with that. Could you please add me to your
-patch threads so that I can locally test your patches in our local environm=
-ent?
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-Regards,
--Kalash
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] rust: net: phy: C45::read()/write() on &Device race on
+  phydev->drv
+- [Medium] `Device::from_raw_mut()` (rust/kernel/net/phy.rs) now has the
+  safety precondition "the caller must have the exclusive access that…
+- [Low] rust: net: phy: missing #[inline] on small Device and Register
+  wrappers
+
+--
+
+rust: net: phy: take &self in methods that do not need phy_device->lock
+
+This patch splits Device::from_raw() into a shared from_raw() and a new
+from_raw_mut(). After the split, &mut Device means exclusive access to the
+phy_device state that phy_device->lock protects. phy_id(), read(), write()
+and genphy_suspend() now take &self, the state getters take &mut self, and
+the SAFETY comments on the callbacks are updated.
+
+> diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
+> index c4e7b1d6c6f4a..6430725f4a55a 100644
+> --- a/rust/kernel/net/phy.rs
+> +++ b/rust/kernel/net/phy.rs
+> @@ -57,50 +57,75 @@ pub enum DuplexMode {
+>  /// A [`Device`] instance is created when a callback in [`Driver`] is executed. A PHY driver
+>  /// executes [`Driver`]'s methods during the callback.
+>  ///
+> +/// A `&mut Device` has exclusive access to the state of the `phy_device` that `phy_device->lock`
+> +/// protects, such as `state`, `link`, `autoneg`, `autoneg_complete`, `speed` and `duplex`, and the
+> +/// methods that use that state take `&mut self`. A `&Device` makes no such claim.
+> +///
+> +/// PHYLIB calls the callbacks that get a `&mut Device` with `phy_device->lock` held, except:
+> +///
+
+[ ... ]
+
+> +/// - [`Driver::soft_reset`], which `phy_init_hw()` calls without the lock while the state machine
+> +///   is not running, or from a MAC driver that then ensures exclusive access. `phy_mii_ioctl()`,
+> +///   which PHYLIB documents as "use at own risk", is outside this guarantee.
+
+[ ... ]
+
+> +    /// Creates a new mutable [`Device`] reference from a raw pointer.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// For the duration of `'a`,
+> +    /// - the pointer must point at a valid `phy_device`.
+> +    /// - `(*ptr).mdio.dev` must be valid.
+> +    /// - the caller must have the exclusive access that [`Device`] describes.
+> +    /// - `(*ptr).drv` must point to a valid `phy_driver`.
+> +    unsafe fn from_raw_mut<'a>(ptr: *mut bindings::phy_device) -> &'a mut Self {
+
+[Severity: Low]
+This one is a nit. from_raw_mut() is new, and from_raw(), phy_id(),
+read(), write(), read_paged() and genphy_suspend() are all touched
+by this patch, but none of them has #[inline]. They are pointer
+casts, single field reads, trait delegation or thin wrappers around
+a bindings:: call. The sibling accessors is_link_up(),
+is_autoneg_enabled() and is_autoneg_completed() in the same impl
+block already carry #[inline], and the Rust guidelines ask for it on
+small or forwarding functions in abstractions.
+
+The same goes for the C22 and C45 implementations of Register::read()
+and Register::write() in reg.rs, which forward directly to
+mdiobus_read(), mdiobus_write(), phy_read_mmd() and phy_write_mmd().
+
+Since these signatures are being changed anyway, could you add the
+annotations while here, or in a small follow-up?
+
+[ ... ]
+
+> @@ -309,10 +334,11 @@ impl<T: Driver> Adapter<T> {
+>      /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+>      unsafe extern "C" fn soft_reset_callback(phydev: *mut bindings::phy_device) -> c_int {
+>          from_result(|| {
+> -            // SAFETY: This callback is called only in contexts
+> -            // where we hold `phy_device->lock`, so the accessors on
+> -            // `Device` are okay to call.
+> -            let dev = unsafe { Device::from_raw(phydev) };
+> +            // SAFETY: `phy_init_hw()` calls this with `phy_device->lock` held, or without it while
+> +            // the state machine is not running or a MAC driver ensures exclusive access. The
+> +            // `phy_mii_ioctl()` path is outside this guarantee, see `Device`. `phy_device->drv` is
+> +            // set, see `Device`.
+> +            let dev = unsafe { Device::from_raw_mut(phydev) };
+
+[Severity: Medium]
+
+This SAFETY comment says the phy_mii_ioctl() path is outside the
+guarantee, but soft_reset_callback() calls from_raw_mut() on every path.
+On that path, isn't the new from_raw_mut() precondition left unmet? The
+precondition says:
+
+    the caller must have the exclusive access that [Device] describes
+
+The path in question goes like this:
+
+SIOCSMIIREG ioctl
+  phy_mii_ioctl()
+      if (prtad == phydev->mdio.addr &&
+          devad == MII_BMCR &&
+          val & BMCR_RESET)
+          return phy_init_hw(phydev);
+    phy_init_hw()
+      phydev->drv->soft_reset(phydev)
+        Adapter::soft_reset_callback()
+          Device::from_raw_mut(phydev)
+
+On this path phydev->lock is not held and the state machine is not
+stopped. So phy_state_machine() can run on another CPU under
+phydev->lock and write state, link, speed, duplex and autoneg at the
+same time.
+
+T::soft_reset(&mut Device) can then call state(), is_link_up(),
+is_autoneg_enabled(), set_speed(), set_duplex() or the genphy_* helpers
+from safe code. Is that a data race that safe Rust can reach? The in-tree
+ax88796b_rust driver implements soft_reset() for all three of its PHYs.
+
+The practical impact is limited. The path needs CAP_NET_ADMIN, the C
+side of phy_mii_ioctl() is documented as "use at own risk", and it writes
+autoneg, duplex and speed without the lock itself. Still, the commit
+message gives the goal as:
+
+    so that safe code cannot use that state without the access
+
+The later patch "rust: net: phy: pass &Device to suspend, read_mmd and
+write_mmd" does not change soft_reset_callback(), so this is still open
+at the end of the series.
+
+Could soft_reset get a &Device instead? Or could the ioctl path get a
+real exclusivity argument, rather than being carved out in a comment?
+
+>              T::soft_reset(dev)?;
+>              Ok(0)
+>          })
+
+[ ... ]
+
+> @@ -178,21 +203,21 @@ pub fn set_duplex(&mut self, mode: DuplexMode) {
+>      }
+>  
+>      /// Reads a PHY register.
+> -    // This function reads a hardware register and updates the stats so takes `&mut self`.
+> -    pub fn read<R: reg::Register>(&mut self, reg: R) -> Result<u16> {
+> +    // The MDIO bus lock serializes the access, so this takes `&self`.
+> +    pub fn read<R: reg::Register>(&self, reg: R) -> Result<u16> {
+>          reg.read(self)
+>      }
+>  
+>      /// Writes a PHY register.
+> -    pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
+> +    pub fn write<R: reg::Register>(&self, reg: R, val: u16) -> Result {
+>          reg.write(self, val)
+>      }
+>  
+>      /// Reads a paged register.
+>      pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
+>          let phydev = self.0.get();
+> -        // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+> -        // So it's just an FFI call.
+> +        // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
+> +        // `phy_driver`, by the type invariant of `Self`.
+>          let ret = unsafe { bindings::phy_read_paged(phydev, page.into(), regnum.into()) };
+>  
+>          to_result(ret).map(|()| ret as u16)
+
+[Severity: High]
+Is the MDIO bus lock really enough here for C45 registers?
+
+C22::read() and C22::write() go straight to mdiobus_read() and
+mdiobus_write() using mdio.bus and mdio.addr, but C45::read() and
+C45::write() call phy_read_mmd() and phy_write_mmd(). Those take
+bus->mdio_lock and then __phy_read_mmd() and __phy_write_mmd() do:
+
+    if (phydev->drv && phydev->drv->read_mmd)
+        return phydev->drv->read_mmd(phydev, devad, regnum);
+
+so they read phydev->drv and call through it. This patch puts the
+invariant that self.0.drv points to a valid phy_driver only on
+&mut Device, and read_paged() stays on &mut self for that reason.
+Yet Device::read() and Device::write() with a C45 register are now
+reachable from a &Device.
+
+Driver::match_phy_device() gets exactly such a &Device, and the new
+SAFETY comment in match_phy_device_callback() says phy_bus_match()
+calls it without any PHY lock, possibly on a device that is bound to
+another driver:
+
+__driver_attach() / bind_store()
+  driver_match_device()
+    phy_bus_match()
+      Adapter::match_phy_device_callback()
+        T::match_phy_device(dev)
+          dev.read(C45::new(...))
+            phy_read_mmd()
+              __phy_read_mmd()
+                phydev->drv->read_mmd()
+
+driver_match_device() runs before device_lock(dev) is taken. At the
+same time phy_remove() can run phydev->drv->remove() and then set
+phydev->drv = NULL under device_lock but without mdio_lock, after
+which the other driver's module can be unloaded. Doesn't that let
+safe Rust race on phydev->drv, or call through a phy_driver whose
+module text is gone?
+
+There also seems to be a variant without any concurrency. phy_probe()
+sets phydev->drv before calling the driver's probe and does not clear
+it on its error paths. If that driver is then unloaded, a later
+match_phy_device() from another Rust driver doing a C45 read would
+follow a stale phydev->drv.
+
+Reaching this needs bind/unbind via sysfs or module load/unload, so
+it is privileged, but it is still a soundness hole in a safe API.
+The second patch in the series changes read_mmd_callback() and
+write_mmd_callback(), but leaves C45::read(), C45::write() and
+match_phy_device_callback() as they are, so this is still open at
+the end of the series.
+
+Could C45 access stay on &mut self, for example by keeping only the
+C22 path available from a &Device? Or is there something that keeps
+phydev->drv stable during match_phy_device() that I am missing?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f%40gmail.com
