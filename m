@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.60
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796836965;
-	b=zBT5LdyZ+YoL46lZCouR2CpVwWClAmzh5cER1VpnZ7svspQa1Iik1MHolTtlEiavd8da
-	 wbo1sYwloI2olDVWCj/td7r556409AdEiQCL46awYrvVvZZn7g7ZvFaHB2bs65LzaqYvy
-	 ZJubB4paVL6ty1wMHSdTu8g+TZu7TdPkUaFLxSZcK00Qr1YrhGIMzC1sR0/torIrAuxWP
-	 8OmfpZloFhdTvremTLebr7DVOaKfTa1Wqsl97EfrjU/fhTaCRFH30Gv009E9tsidwxlsH
-	 QKJ+AoOaz7UgAb/aUX8UoY17pqNgePqB+ixwye4dzlDD3JMpCqWeIVwidEi018RyXfA==
+	t=1796837169;
+	b=Dk5QYhmbvR/t0E/KuXhMPAIVwz6klkxWWWk1NnkUN4RZ18Q9PKIZXRF9ANmIFw65bMoa
+	 /RQBDb4mI3F+aUCLFHdv13WVjD8k4Velh5AF1R+zpKv86P0GxdsDcHmqwi3gwkA9ZBUnf
+	 MQvv6UCAntvSYnpb7cLPIy2g9P73BQbZ4cHBYrt3BD0D+RtIdtI/16CLtIm8hZndeCVzv
+	 oXJKkZ6QHBlwP8e2PIWBEuIxJEZpX/9+9Voc7S9yrOe56wwpbsktRLqJhilTWGJ8PpGEj
+	 Yk3Cn9Wc5j4jHixb1307nXth1gZErxq8BBZfSwCKKQh6IOoF/yNxswFg8t/vFgNyYyQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836965;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QmoKGbjD55qJwWQMvJCTzglwt3paU2AsvyPEVOgFS2k=;
-	b=XijrJUQzoeBXLgmmkP5LwpZ3RCc23aP/VrGvMlad9aCxemwMaVX+Oz+NpwLshf1Jk6rO
-	 4aiwgrQ2QVbVZo3aGHv1ybkeSZ+qamfYOG/Mro2bTKNOJxHBtAvgsmYZisH0bovgw0Gs6
-	 9svfuaXTqg16tIP7s/eW83pvVABhLaCAzIQH87pMFWkUoCxA89VAxQUKUGRxz1wnoWduE
-	 kPdEG+fdk30Ep2V6Ibg1KAKVV8C4crI02MpBghfggyDSjKTyR0rYQj1oOTpX45pdjd2Q+
-	 30nM6x4kUWR7qDwt1v0z6mRsGJSPxrrE/ASFxQJbVy78D75LqmokbWnpsSFlt9py/ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837169;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mitbEJPRZsJbSxdYP7Wawtj66tx6uatLGpMGiQCRNvk=;
+	b=2n4e8+bZMcaCoRijumiYTGFrWDa+tEINXdbKBFvBwaF7PPPCk5ZE1bWkyPPJOOEQfMOx
+	 ctoUM/Z2jjXDJkqutowk2+1KiJOHUpeNXiwl4v+w/wncpAp+fSxS5ITtebcLrBcR3RHFj
+	 gcGgSH9L9R+z+PpoRvlP1R1IraRob4rsFIztJsQHPercagGN4lXBY5o7C63/mY0KynnGA
+	 534nA98Pto+I61tt6dMoeCntP32B2vc96+aDJLF0j7zs3Au/ga+1Hnx+smOVRf82hT5LH
+	 CkBTz9PzGfw4TMZjoh67yeu7tg/v03TnFPuja1gRgrnz1JHm0ZWvui7eGUIm+Lb2vLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrB6+iQJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CVxQI2tl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.60
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012060.outbound.protection.outlook.com [40.93.195.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA66606A330;
-	Wed,  9 Dec 2026 17:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82E1606A31D;
+	Wed,  9 Dec 2026 17:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82E1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrB6+iQJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796836965;
-	b=vj7wS64TbozN9CoWJCj0B3G1x/qr8Izp3ou36RyOTXA1ye7Y3AB7HTSg9h4SScLK01De
-	 Rjk4YDphhovSE6bp/TPRRP2y1o5Pw1hVGW5c2fjVPbK816NW9elh/gkEWG05iutUIKWUQ
-	 j5BjbFWmbrxOTZIXUj3v+OvQdoTXkb0H5YUcAB77W13GaM7Uqn/ZSUW5Dk53IjTmogqVP
-	 ixzWiXtYLijEV77dRHwmVt7PX8oafeyVoG5aAxgdGyhuR8XlKe3RJjeVHcZuysYZ1d59g
-	 D5hu+hhAIyVE+g4gEozCrlS3DSQ5ReXrTL4DzRLbg8a4GFfuop4gjstPFFl+y8bJOsg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796836965;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QmoKGbjD55qJwWQMvJCTzglwt3paU2AsvyPEVOgFS2k=;
-	b=m8LCFFSUFst7KC/w5cfdSYzRLRJ7+GUFkhomk8UrrWQywqAdvzMBByyI0YcUYL32OEx5
-	 uO8phBZtY+F4+x8Y7G8lM1TJk0z9izZy2iAd3r6tab2cXlOdmrGme574cPHOU6tDFjdVU
-	 K4cMDdLfTwVcvbHNKuxdB1Ken+CYpua8X6AsvzLq98Yn9An7g2wO7HEriolZAAvSrDGEK
-	 ILp3y6+/DSnotWCMYtKsn1+uxzHBD326AAdejngHLn5cmeE3o2NIktjBryxRqL20dGQjQ
-	 i6n4iFhzDyt58vLIff/bH1olhNXoN5PzqDuQaLAkDhg3TvLmiR5MkpNkwjNZWTwufcQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 872F41F0092B;
-	Wed,  9 Dec 2026 17:22:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836965;
-	bh=QmoKGbjD55qJwWQMvJCTzglwt3paU2AsvyPEVOgFS2k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WrB6+iQJHUTqBISbykJ33XP2xd/6UxZkVD3x5gfsKLW3EJONrl/GFSFer9nhyy8Y2
-	 S4GpG41C/Syy+6r4LTyJ4dHuk1pLa+FZu7/3uTBgPFMmGF8O7fo4sNadT+s2ZUULry
-	 dOeuvs9uXMhkUgGBl15A//owHui3h+J/OgRwcWWeJf+uJh7tcqaLqokBnDkHv4JvJ/
-	 9r7xrC7B8plDc+Sax3Z/f4T2f/cqnH4LBzE2DO/6PQ3CfovJkn5Igyt9Y8g00Vo45T
-	 gvyRHLp6dkccNGjyorCHUvBPdiaYMtGKn0PcAqruLCyh5deCbeBvxh0u4p7firZB21
-	 lkdrUCddXINaA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1956151A85;
-	Wed,  9 Dec 2026 17:22:44 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 09 Dec 2026 17:22:36 +0000
-Subject: [PATCH 5.15.y] tcp: ipv6: do not read ireq->pktopts from
- tcp_v6_send_synack()
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CVxQI2tl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bvjm5RqYobcQB3NlFCEomeM6Hfoz148qW6+0pmFjqodXiTmX29HM4Tn6AKWU8L5h9UPjIa5j2QoFbc2KFINUrWIsMTi9G93+vMnDB18+slPVsRFT0M4s4Hh1W8fQUiJrLQkb/mTnzRZunoS/XLXldDelQj5ZkK7sE8lLowiGsM93bx+l7PdiKsKIl7tYXgtE69vekZsURfMV15mWExRJtoNPWzmn3rBIdiS4FklKtIc5M7WBZUyrc+aZVeVBgtrTCsXqiBVWJJk+tjGkyMaQjd47DFe+qOudFM1D9xjeRfuo1ENjE1Z/Hk2I/a1xg42zud0UmPxApfKbLCfyBA5o0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mitbEJPRZsJbSxdYP7Wawtj66tx6uatLGpMGiQCRNvk=;
+ b=tGu3Pre0k2y0GgvxnTpJ13+SqUK0aBFPXmckF3i5QcuHMBd814O6RtZygB6lLtLsZogzxoI3Av3RSwcge0xwereyz0ALCWpXInRdwGD9PeNMBFBXIugLvZX3C1SBe7IXgQ9jfCD/yUEdHOqNy43kFw/X5kjJS4f+sK8urf+rcE4BYXYT9+DVKXzQ/mYsgkhPE8DuVvYgrgnMxNwPJlWrVDfC7J6BfiRVST4K3KrqVg+hw1OqSJmuNhr9jD2u6A32TkrjSrprJmoESIgN/JdyNWISR8GqvkFirnl7KhKHvGyN19Zjaj9/vXiO+CNkc7wQrvXgkPb1xwzmYFQv9/kVNQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mitbEJPRZsJbSxdYP7Wawtj66tx6uatLGpMGiQCRNvk=;
+ b=CVxQI2tlHpNBw1pR+D/rnwrdns6cXuy2DCkt//KPznftVRCoRxL/tqW9av+ho5znam1/2KFsvwlpplfRC+qBwHgMC6XI/gRahrOmbf4rNeiuTpuv/DoVhLxousGkNFCdYIASc0zvDbIoS9cqDrhI+1gjj8VSw7n9qI+i8G86m0zD4iBCruEgeCnuDVcj6OU5OmrKOeKPHBH12tI6OudUJOVWjpjuoh50mLOF7HPIi01/ojV/6CqDCSY7Ft/3b9AcJ8rqo0mA1GiCK1n5/m8taAQ/1xPkQGQJqGo2Gi0dPkR2zqNadN8kooUwViLCcItmlSZpU79Eo68e/sdry+qOVg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by PH7PR12MB8124.namprd12.prod.outlook.com (2603:10b6:510:2ba::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 17:26:02 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 17:26:01 +0000
+Date: Wed, 9 Dec 2026 19:25:53 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Yuyang Huang <yuyanghuang@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	David Ahern <dsahern@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>, Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next 1/2] net: do not skip addresses when the dumped
+ device is gone
+Message-ID: <20261209172553.GA1798420@shredder>
+References: <20261209072757.564319-1-yuyanghuang@google.com>
+ <20261209072757.564319-2-yuyanghuang@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209072757.564319-2-yuyanghuang@google.com>
+X-ClientProxiedBy: TL2P290CA0009.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::10) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,163 +102,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-pktopts-5-15-y-v1-1-c729e6deda46@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvEgbFsH9ytjDrJnGgZamjon47
- +u2xzu428EkqRhcqh2SvNR0mQv4UwVhvM+DoPaFgRw1nlyL8ZmXmA0ZPeOGjoS7szR9IAclikk
- e+v4Nr8C153qD29/b2k0S8vcGx/EBia5U13oAAAA=
-X-Change-ID: 20261209-pktopts-5-15-y-02e5b4e6dc20
-To: stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
- Anvik Loitongbam <permissiontogallop@gmail.com>, 
- Yingjie Wang <x-professor@outlook.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, Neal Cardwell <ncardwell@google.com>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796836963; l=5929;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=eHZLGZm01QWXA1t+ykfXXSJELmkZf2MFxdONXqjTsRw=;
- b=o8NSLQUdhs1NTG+G5HjpuSXE+/DyGunluH70elLawrfLeiwe6YjaYuwpGxG8GEA6jm0C3Nqi3
- Iw/5xAnB8jNDaUtInSr66Q5Be8gAXdbxgOU72Bl7zot9g+5adC6k3KI
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|PH7PR12MB8124:EE_
+X-MS-Office365-Filtering-Correlation-Id: 69fc9e6b-7ac9-4352-ce10-08df56197e8d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|11063799006|4143699003|6133799003|261021123027099003|261021135927099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	REFVDx9G1cv+nh0vdTpfhl3cjVYqTaImMqNaixB6VwUXkNj5XR401AMt4utgEDCBHVV1mcDR/yXH8/+Lsl5nfS+Nnpf2BPdrlUrvdV8Tes9UFlX5QKKB5y5sXG4DA8n/CQpbyPV2FkvxGRNlmcZyMfc/5CHvW50Pc31Wm5ZFcHCy33OIJ+lhfHFSOa7KcIJ8517Up004mwn0nYQjkbojWkQ/u4aAg5xQkOhobgV2w5QizKC+7BU3TkmkdPCE0gv2EGvdIiGLqVEVteVVoos6J0Y/8rxaypL/pvYleTfd4aFR/uNSVACIx16jFfBOffiPugxBFNX9WLGtyf6O3akAgmv+ptNUxPPBlLZ0+5kVGHdWNBSsh3ZuBfj8nebnNQOGNI1t1OOK3HYxY89/KuJOVLz1zM2uv69nwZH7nBya9BCMJzdBEyofD6adz+geMvJ/CBqWO5PENalwefvGOJOAbEbGgSt882C4izAJaKcEn1WZ2GALPjDoKLCx5r0vnqIY+PoZVX2DphPY5X6IV/XH/WEwjq0vg9Uc+T2e0+JqQpqc2NQsHJXH/yRDqwBL8gj1kDFhXWSuhOc86I1qMMxrI6UcuiAg2L+PcRRbIwc0O5EA5NAr4LGowkFizuOFP/byh3D9BOpFa9d86AHb3TIthCIOZ+YpZlU3fAqXgQh5PeQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261021123027099003)(261021135927099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?mcBNhN6dG1gMO3QaslNVAP3pHU51F3EP/PWkkNhutrI27p2PsJXKnxrQGsXJ?=
+ =?us-ascii?Q?xlSIoXMjXM+5Z4Lp7OMDOdQrV8CS6cX6t0pMg+ojY3o6tEGZd1n7wcjaTD82?=
+ =?us-ascii?Q?gSY5QT0AgDjZ8QVVmYEos2f1dvPhQ5dTTzn46isKpxuUjMVb67ZKPdW3Dcl2?=
+ =?us-ascii?Q?Ff0FTsyWSmOSjrAHDMcj55TGhgk4NFy5pgHKncWN44B8GxBi8ilAPKTmcT0l?=
+ =?us-ascii?Q?KdtXDS/JL3QLZD6qbJ2MNrpMIR2Q8/oNMQlVCGFwf28b7z9ClmNCYPE8qXQD?=
+ =?us-ascii?Q?pul6wqwA1XZAA8AUTBX8unvP2ye3VCR9bm4sXR5gb81TL+qtgZ+lvLUWrqcs?=
+ =?us-ascii?Q?osagFk3oAtKpxORCuS13xo5ARl4e6v0D2GNJ9UjSAymoJ7IFx6l4OV+hKEHr?=
+ =?us-ascii?Q?B8Voo4ksQXvGLpGbEovC0NhZ4/R5CmRlGN9Iwvm4dGawo7XqK8R13tQG8Q9Q?=
+ =?us-ascii?Q?xhSdZLKWdGOum1iB+xhSFyD6IrjjWwd9HKdZRkpfxHxtKZQOnaMf3n/ySYYr?=
+ =?us-ascii?Q?eFXvW0fJbvYFXZByMqdMJeiSlHaKvy7yC7/4A8OcZgeWOfSXS73Ake2FMH0r?=
+ =?us-ascii?Q?+tx23X0SszJY036wHecyjoRJZo0/PjkuMBCTcliV4bi1ptv5USlUxYJzMHJQ?=
+ =?us-ascii?Q?3yszW5HEkI/C9S7NxKePms78xzaGCG4w3vPyy976LLLRJ7dQOO+AwWrCIfZG?=
+ =?us-ascii?Q?hXkxOp8g8pgLY5l0Cc94/taY4VIcGXgwF3N//OibhOqEZRENB29+xK7i92W2?=
+ =?us-ascii?Q?hJsFG2z7RN1FxuvKmsssB9pzjOMk0Cup7EN4hgvJ+XSlIxZ/5S+/bgrXoYN7?=
+ =?us-ascii?Q?ar97/QSFGymGvD08ynN/4b1TJgdYAjhDD6SbXRHW0xGH0uHkkmNlQ9/f4y0/?=
+ =?us-ascii?Q?Zb49tGn4Az9rIWaeWAdkSL8dNh1f4o+VDSKD9f1zPHMvFHoE9lVopJwNm1n5?=
+ =?us-ascii?Q?rEIoHWHY8HAiD8xuWWiWweLiTCn2rr/oUNqhrJy4LE963v+uiS8mKd/mIqqt?=
+ =?us-ascii?Q?sDrzxcsgSbpeluvsn1NQodgZTizA19h3tRx01Wy9w5yvC8UyLI36ZKbh7krT?=
+ =?us-ascii?Q?bi34UUwo9H8lCIaOUpX+izbkDFnC2eOdAwVtAVhqZ0180oGY2UPpNQWFSCvX?=
+ =?us-ascii?Q?kmFATVE63iuZKwyVI3yUljkHm5h9tIwSOU+Zp+fzm1WmU0v9Ci1CTZNmFbmt?=
+ =?us-ascii?Q?yGCC1jRnW8QvzdnsUgFrN4qEXfm2Tbwp8atnExp93AIGPKSwxpLyUhvNt8CD?=
+ =?us-ascii?Q?1GShR96Rv6WB+ur4s73GN7ntz9IWHlVmd27pT98ZOzxVn06dO9R0moSJFUbe?=
+ =?us-ascii?Q?dBnqDzfZBqwwcufB+kswatjDNjQ+h4B9UwuIYBvj1P/9CktZ+XCCaaCDhBWn?=
+ =?us-ascii?Q?qD8ZZz59P/yjeENh57mDXWII0a5Iiu2oUyWic3TgmG9EMVrNMlRHozZf/c52?=
+ =?us-ascii?Q?RsGu+YayAjqSTktem11SXh2mDAx7A73T/ThmcZiLgVZMESCmSh3zbwCNki68?=
+ =?us-ascii?Q?4DgyVkti1M4glxdL52omVK4Zo4CuWlc/s9+E7lgKZylr1qWC85LUdA38fxhI?=
+ =?us-ascii?Q?jG0EXi2DOOdwW2ve/tfs5GdWu2Zdq3JX+nyKo3t12FMdG/tE+NZUCTi1NGh1?=
+ =?us-ascii?Q?YSeBqx+nOw5rTZggqAzqWeRq0hJL307znCDI0aliqyA9CoHShYAyhfyhTy3e?=
+ =?us-ascii?Q?iBOelTnydRDa6nQOEfWIfXizE2FzGJD/TFzugbGkG7aX8XLX?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 69fc9e6b-7ac9-4352-ce10-08df56197e8d
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:26:00.9262
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lnN4cqNKNiw7ySjzInazX+4Wt4lQCmOQ4MLeg6sP/yxexwZ7SI+naSWAmKBzZtl0IdDDob2uBuxQapsk6meOYA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8124
 
-From: Eric Dumazet <edumazet@kernel.org>
+On Wed, Dec 09, 2026 at 04:27:56PM +0900, Yuyang Huang wrote:
+> inet_dump_addr() and inet6_dump_addr() resume multi-part dumps from
+> ctx->ifindex and ctx->ip_idx, the entry index on that device. If a
+> round ends mid-device and that device is unregistered before the next
+> recvmsg(), for_each_netdev_dump() moves to the next device. Because
+> ctx->ip_idx is kept, the dump skips the first ip_idx entries of that
+> unrelated device. If that device has ip_idx entries or fewer, the dump
+> skips all of them.
+> 
+> This affects RTM_GETADDR and RTM_GETMULTICAST for IPv4 and IPv6, and
+> IPv6 RTM_GETANYCAST. The dump is flagged with NLM_F_DUMP_INTR except
+> for IPv6 RTM_GETMULTICAST and RTM_GETANYCAST, where the loss is silent.
+> 
+> When the loop reaches a device other than the one the dump stopped at,
+> reset ctx->ip_idx. This mirrors dev_mc_dump() in commit ebff14be20c3
+> ("net: add AF_PACKET multicast dumps").
+> 
+> Sashiko AI review found this pattern in the AF_PACKET multicast dump.
+> Code inspection then found it here. Reproduced in virtme-ng: device A
+> had 2000 IPv4 addresses. Deleting A after the first round of an
+> RTM_GETADDR dump made the next device return 0 of 3 addresses. With
+> IPv6 RTM_GETMULTICAST, it returned 0 of 2 groups without
+> NLM_F_DUMP_INTR. With this patch, all entries are returned.
+> 
+> Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
 
-[ Upstream commit 8e069fd3fd396b89af417e50b359bc9892dd41cd ]
+Technically this is a regression so it can be merged with Fixes tags
+(don't respin). Previously there were cases where the ip_idx was
+correctly reset.
 
-When IPV6_FL_F_REFLECT is set on a listener, or the
-net.ipv6.flowlabel_reflect sysctl has FLOWLABEL_REFLECT_ESTABLISHED,
-tcp_v6_send_synack() reflects the flowlabel of the SYN packet,
-reading it from the skb stored in ireq->pktopts.
+Fixes: cdb2f80f1c10 ("inet: use xa_array iterator to implement inet_dump_ifaddr()")
+Fixes: 9cc4cc329d30 ("ipv6: use xa_array iterator to implement inet6_dump_addr()")
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 
-Since commit 079096f103fa ("tcp/dccp: install syn_recv requests
-into ehash table"), request sockets are processed without holding
-the listener lock. A cpu can then process a retransmitted SYN for a
-request socket, and send a SYNACK from tcp_check_req(), while another
-cpu receives the ACK completing the 3WHS. tcp_v6_syn_recv_sock()
-consumes ireq->pktopts when it wins the hashdance, and the first cpu
-reads a freed skb:
-
-  BUG: KASAN: slab-use-after-free in tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
-  Read of size 8 at addr ffff88802b08b608 by task poc-ipv6-pktopt/5076
-
-  Call Trace:
-   <IRQ>
-   tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
-   tcp_rtx_synack (net/ipv4/tcp_output.c:4719)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:762)
-   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
-   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
-   ip6_input_finish (net/ipv6/ip6_input.c:534)
-   ip6_input (include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:545)
-   ipv6_rcv (include/net/dst.h:481 net/ipv6/ip6_input.c:119 include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:351)
-
-  Freed by task 5074 on cpu 0 at 15.412249s:
-   kmem_cache_free (include/linux/kasan.h:235 mm/slub.c:2780 mm/slub.c:6630 mm/slub.c:6757)
-   tcp_v6_syn_recv_sock (net/ipv6/tcp_ipv6.c:1528)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
-   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
-   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
-   ip6_input_finish (net/ipv6/ip6_input.c:534)
-
-Request socket migration has the same issue: reqsk_migrate_reset()
-transfers ireq->pktopts to the clone, which can be freed while
-another cpu holding a reference on the old request socket is still
-sending a SYNACK.
-
-The SYNACK timer itself is not an issue, because
-inet_csk_reqsk_queue_drop() calls timer_delete_sync().
-
-Save the flowlabel of the SYN in the request socket instead, so that
-tcp_v6_send_synack() no longer needs ireq->pktopts.
-
-As a side effect, the flowlabel is also reflected for SYN packets
-reusing a TIME_WAIT socket, as ireq->pktopts is not set in this case.
-
-[ Adapted: 5.15.y tests np->repflow rather than
-  inet6_test_bit(REPFLOW, sk), and struct tcp_request_sock has no TCP-AO
-  members, so syn_flowlabel follows syn_tos. ]
-
-Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets")
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
-Reported-by: Anvik Loitongbam <permissiontogallop@gmail.com>
-Reported-by: Yingjie Wang <x-professor@outlook.com>
-Closes: https://lore.kernel.org/netdev/82c31e4d5043f3dbd11b44177cfba779d335aae3.1793599929.git.x-professor@outlook.com/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261102075441.3771550-1-edumazet@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
----
-Notes for the stable maintainers (not for the commit):
-- 8e069fd3fd39 has no Cc: stable. It is in 6.12.120, 6.18.66 and 7.3.7,
-  but 5.15.y still reads ireq->pktopts in tcp_v6_send_synack(), and so
-  do the other older stable trees. The change is the same as upstream; the
-  only differences are np->repflow and the position of syn_flowlabel, as
-  noted in the changelog.
-- Compile-tested only on 5.15.227 (x86_64, W=1, no new warnings in the
-  touched files). The same change was runtime-tested on 6.6.164, where an
-  unpatched kernel hits the KASAN slab-use-after-free in
-  tcp_v6_send_synack() and the patched one does not.
-- Found and backported with AI assistance, per
-  Documentation/process/coding-assistants.rst.
----
- include/linux/tcp.h | 3 +++
- net/ipv6/tcp_ipv6.c | 5 +++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 07a84ae6bf81..3ab4c6bfb205 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -135,6 +135,9 @@ struct tcp_request_sock {
- 						  * after data-in-SYN.
- 						  */
- 	u8				syn_tos;
-+#if IS_ENABLED(CONFIG_IPV6)
-+	__be32				syn_flowlabel;
-+#endif
- };
- 
- static inline struct tcp_request_sock *tcp_rsk(const struct request_sock *req)
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 4303d46fd405..af79afe7f92a 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -542,8 +542,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
- 				    &ireq->ir_v6_rmt_addr);
- 
- 		fl6->daddr = ireq->ir_v6_rmt_addr;
--		if (np->repflow && ireq->pktopts)
--			fl6->flowlabel = ip6_flowlabel(ipv6_hdr(ireq->pktopts));
-+		if (np->repflow)
-+			fl6->flowlabel = tcp_rsk(req)->syn_flowlabel;
- 
- 		tclass = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_reflect_tos) ?
- 				(tcp_rsk(req)->syn_tos & ~INET_ECN_MASK) |
-@@ -833,6 +833,7 @@ static void tcp_v6_init_req(struct request_sock *req,
- 
- 	ireq->ir_v6_rmt_addr = ipv6_hdr(skb)->saddr;
- 	ireq->ir_v6_loc_addr = ipv6_hdr(skb)->daddr;
-+	tcp_rsk(req)->syn_flowlabel = ip6_flowlabel(ipv6_hdr(skb));
- 
- 	/* So that link locals have meaning */
- 	if ((!sk_listener->sk_bound_dev_if || l3_slave) &&
-
----
-base-commit: 9bdc23a21e3dd189f7352bc41f3c7f225a21ec07
-change-id: 20261209-pktopts-5-15-y-02e5b4e6dc20
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+BTW, this pattern exists in other multi-index dumps, are you going to
+handle those as well?
