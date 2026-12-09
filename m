@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841357;
-	b=E1ETif3nbB/eieWIwYXWtBBc4Bl90Km1YD8vXNxW9JoaC1Xu9QQce6f8DxBvGHOz3f1D
-	 2HJ4EWiHfDmVNcNoKKN9m+ySvCSdrZnkg3xKvbX9RmZ9VGfLJYitxOVUXD7TwYpNY7Gtt
-	 8QwVpQYBLrR2NVqIm0Piy8I7/VEuEsiuSt9RC3aGa2XBzsOLZi2sGkNBGKNT4ribvzHrW
-	 mOham8Tskg3NNsgjJwRHp7o8WZWVASr120qxdarteYknfPmA//C/9bwSgDGro432jUv/j
-	 zGy3FutyaROK046IQyUn0P8+wOJQLoLvMKPD1zUpLcRPI5j8f9gzVkwAfUtwCuvBgiw==
+	t=1796841359;
+	b=l6u8tcse9kakmmPYqn4c3UB6/O1aghmjKoJnbLdcf7FfgKYwFwWcVlzxeMMRaw23OJZ4
+	 KDF1s/ec3uW45oji+1fI7wswXCCHixxlJcJSrq6HIkoGmpKOC5aMVfsYeRvPOvy0VE0yr
+	 cA3Jiytwpakq0VanFcgFaaPfdY/DkGodRT8eVe7YxSIWDMDBrNqGqTgerqp2B0r19QOWH
+	 9VkQL4jm91kwXNXQZcwQw9AfVgL6jHcjzHAQl1YN/F6DIbuu2p8Z+iK6zHrU1QjELAx3u
+	 Bq5Fohp3OlrCkef5xPAVdHgmA50a6z7qm2NJ0l19F5+FbmfTrWo+zZZFg9DDn4UFQeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=JJ8Ab0IMLXsS8IMIKeGhJq5QUbiZD/FRANhQFSSPVLM=;
-	b=v2Sbqz5uvgLlnjp3EdDyw/omzMbvtBo4a4nquWHTIfmaF7J2hIAK3leN8ChGammSlssr
-	 6NeImwijaHI1J28f2vxvrSfa1ocG1D3Tck8eVcBIG6n086vxYAGN2e7W1TJzauj+abkoa
-	 bKZEfyWJpLtf9DnWZ6b/1E0PlpH4/e/MxQb/Az61tXM3RbKfljo0UnYNEJb/bKDGImoAT
-	 89ubq6S63hPpdQKTd9jlklTVKp5YTyMJQ5SsbAtB7h34VAr06sWP2gM+9HPtT9HfcFK95
-	 gzSkLEoOK3CPOp3hrxsMLIsWxE1B8TxU/8roqv5mbKuY5UQKZ7uscDi2FLCNbeKw94w==
+	bh=0Fd0qNS+pQFsdMyCS5PTI8fKEjhN70nTL6iM3gD25GA=;
+	b=bXugavZCPl3XV15Vwfc8FH9bwWhv/BJhZNTConlHAUqb59NE/lh9jKoBM94bHmACUmQ3
+	 lR92L21ybude9FTHkwaQbersH+KspldJ0eKJlqwE8wQ2fkP5Qj6DcHhMsinp+137tkmlS
+	 CsshjjzVHsrn6gH6UpNDqGk79HhojwUHp3Lq+/eNdiUuUHQXMmfg5CCybk/KQ8Rl7xyaD
+	 T/UDZOlKGMHVrsjfuJZxpUSD4762L1eywmJsryN055MCAwu4s1gzxNt0eQjqhF/1t+7Rv
+	 BD1VNpxdUNUrM/5w7ECs4r0JQkPeYapHPjvskeAdnTdgbLygsBkT7d8kUQuOG8/RktA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lhbPNHmV;
-	arc=none smtp.remote-ip=209.85.167.174
-Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HUTyUHn5;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971D6606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971D6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28967606A338
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28967606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lhbPNHmV
-Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-57297329b3eso676034b6e.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:35:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HUTyUHn5
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so408785fac.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:35:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796841355; x=1797446155; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796841358; x=1797446158; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JJ8Ab0IMLXsS8IMIKeGhJq5QUbiZD/FRANhQFSSPVLM=;
-        b=lhbPNHmVxIuFAZB3QdtdkSGzlqv8CWC7Awk4Bs04lQQW6RNae+ypn3jn0ZSS6f43WN
-         Rv4yi8sqxR2NLMsi1TpgUXDcKdZbxLV63CMGmO+zOWpfTMiaAnWrYgzWMvKbqFL1/NcK
-         t00PIZelBTTlU5tRWk5e5To9SYMCZWkVq2CEO3Ooo7ai7sGZ9q3ETxYLTKReo1yRaA1X
-         REftXfPHZ+apbKbgN4NvdWHEY7qhLvh8BmoCBAnvEtvCXsOjx18GUXsl9EJrzBO25uWS
-         IbpzYJXHTaKLjw8y55EEaZBnuIYGPup+8uQxkjzYZnS0l54V7mVwy9rtpcTatL6tVyc6
-         n+DA==
+        bh=0Fd0qNS+pQFsdMyCS5PTI8fKEjhN70nTL6iM3gD25GA=;
+        b=HUTyUHn5yQfRh9LYqOpWpFEbO+sC7cFacPcD9NyoBK+uVF41fVBQ6mS/Z+2VCg3xle
+         0DkrY0JHh7beC3t1ygM05dK8mYfhcAVcVDfZoacY4u3Sk6mgH33UPpWAgka9yB6isLPw
+         M8onzeCDyRgxalcFMt/yCtzwhwcqrVC98fQmlK2RLfhiEF0SYoaFUP03vqFU7Vv+Eb+r
+         CJr/scYWNetL9WVkycPvBarT6CePzPrFQjF+03PN/VFkw0ENK5szGcSRLUEAlTUIKUVX
+         Ddbvd8fz2ba6ZF067T8mwyXDYmj3leCClAm7FNdJnlB2un/zIvKvQoD6DwqoW5BCtNWH
+         PNmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841355; x=1797446155;
+        d=1e100.net; s=20260707; t=1796841358; x=1797446158;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JJ8Ab0IMLXsS8IMIKeGhJq5QUbiZD/FRANhQFSSPVLM=;
-        b=SmjqhxON4RE0pD83+tCfQfZp2Up3RhpPRSqTgaLrXuh4WNYGtyX4MY9fwQ/pWq7Tsm
-         9PWYvcQr8b37cqntz0zCX7c/xJUrCZmbR4oWeWTJ0JYO3M03K7ZRov29TZt4YOReSfuh
-         BBSv11Pv5qNSkn1qiWITSQPcDQdXV9WdS8HMM3yrUyQTUzteC//GuPqFAfbf1NcpL6LO
-         +vfkHjg72JiI4X5kCA9D2BqlYGWmMtSr2PvGibb1hJe6R9Jisj8mUcwE7c/UYggKnQtP
-         /CJHiILR26DLQov5QgloQBIujmEuNEVxGR2i3/I+DZuo9yloZ3+R+oi30hc7A1Tv+Ixz
-         ZKgg==
-X-Forwarded-Encrypted: i=1; AL+hErHP1lT7UDgM/xo16l1kLXyHta5n4VxPcGAVYWb3m9A4nzFkmbnuIz6TAla2YQdODwP3sR2NFEk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdVRLQ0deMhj7WCj6XSiWizfpLfGXdRx2wBkIPI7PDBQDT/lmR
-	AxBZxqOeLbyTD6jXdbwepkr6OAkVO3AM0U0okyLXO/MyaMrz3gHEXDwNb3qOYE/U/UoOrPN7ZME
-	aFdgoJEE=
-X-Gm-Gg: AZFdTZfAu1etK9yu/nD7TPMkYZHWIg/yLRAW4WQi8BBcc3aImgb68+kemDRDPiQGV5w
-	ztb5kwVjlkE9eWbXPJy1piAt3nAzEboWYb7IxvcECJWKT/u+/JWQab4h8t6Ac0JWvIJdQZGbb1X
-	QijixOrkRwLZPBddttlljFTKDG0UpvermSGKkDpbkqxcK8yX1B5BlnQFygY9VDF4FeGVqSpzslu
-	h400zfTTk166ZDPdkzCOaPbU6SoOJqXMIsHHZlyxXYyaMqgwEvc2g9XKXllGG58IY3jcrWDYeEw
-	qvNyItnFGqoLAEKNbSF6heMwXHIRV9Fk7wxf89gi6m4HNJkTfKrOcmQXdarBM0XCXpq+uTJxBUh
-	ueF6u27oIYTeWkPHCTAyfWL7VDlGpqTkgX8CVNJ6tto+x4CIIfc80syMCn7mYdfYLkdD9ZNLtuQ
-	yCm7sz7kJgiHtDX+Rtkgk7p9lmddWMMwezx0Nmy1t4INcpwNb+OuShO74XTui082By13JjJrcwW
-	VGW91jek/DwcaNjz9lDEuvj/bAkK/Myur2DwnrwmYuLGzG8X37OZUSJSnlphJV8C/x4Q6HBuSh2
-	1ho/HwXAF6fxf7qymdSB1gGpgGMnaAeLMoYNkAbR1++SIHTMJcEAqUEBXlSnJsRuGRHgw+aVKlt
-	62/NL1NH73McqXC/aGvre7/ck6CJeVB1X9ww7IHDv60lRDlxssifBMgDix0UecqDmPK2O
-X-Received: by 2002:a05:6808:6801:b0:57f:4406:a223 with SMTP id 5614622812f47-57f938512f9mr3199615b6e.0.1796841355661;
-        Wed, 09 Dec 2026 10:35:55 -0800 (PST)
+        bh=0Fd0qNS+pQFsdMyCS5PTI8fKEjhN70nTL6iM3gD25GA=;
+        b=1dGHrK5SyARbRy6712qFg6ttMIYIK3v4fnx+8Sn1kkW2pKrLkAGmmt7BhF+ayoBj8j
+         Jm+E8Tqkgeo89VXwgImwPK+nheInyXg6J/b13cSu7uYAR9WuHcp2GAeOdaJn04HGCvPi
+         YTejsais35hwKq0Qop6+amht5qUFwsvOs3amRgYV+/vfuPx2vc2csYAQ5ndSHTln7nmK
+         cWu9OpocwoKFakzMSMLHTa1Kqo5mVioYucGgIeHq4X0r4/+kM06ak5wZYnsvHBmfHK0X
+         D+fz/sStMU4JF26MR60VU9ExH8FG2fZrfUxjfzSso5HCpJ+Yx3gggmf/KoTScBRwwKc+
+         Em7A==
+X-Forwarded-Encrypted: i=1; AL+hErGlNay525NOe6BvepKOjuzStPOhqQbTxNzx6sKcshsk2AI9cnxk0SCz9d49TlJ7brOjkS9Mol8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+q5+qtzjHBGTJl61pcs6o3qoTx63JT9lPsJ4gduC3VmfaDYPYl
+	bFHFz5ohzHykxq3KAt1IJ3NdzKO7rKz5UvBZ50I9uiCWuJ5i3N6UonvsWjvydURJOUrwMeetXVi
+	y8kL7I2c=
+X-Gm-Gg: AZFdTZe0jZU8OqfIBmQd8pvPaEfIN9xV4I6+tdxv7EmLoICMZMycJNLb/vGwT9bTFOM
+	OUBL/ayW7LgDzftJzoeX6gCAnNwYO66t1PuZu2Tmp+Y8qFvxTM6yUhntnI5opNhNTlwu5c3CCYg
+	S3a3WyBPjRp8DExyl9PnQg71KwkNnmLhSqhkTsXePz61e/aCZbolFRCtWJsldOzBFj1gbQuE6tK
+	szb/51vjmM6WMYueYoQESHK7z9vJt2nSe2DMSe/H3/NNalZYtky0ffM9LqP+jk4d7df0p2hy2z5
+	/VDz+KnZq9mngb+PxD6Xe0NX8S9IA1jTguEB6/LDQbIUGc/OdUV/i9XJ8lyEse4/tL3PckMwa1e
+	3dAznfD9YdnJUAX+INa0Uvl3PpaviB6PHEUam7Vcf6M0rBNv6XAU2+gqloBwn87/kACRE9moAvw
+	uJQP2Ts/t65CBwpFmxFBQobKEs9ow8XVbSh1DE9Epnc+1/3xdT1epDwN3tsm1iRFfFPB7OpWwtt
+	4+5e2JkCZFPmp67rr0m0BgsCzUaD7MO8zTyPriE7yzb/+nPSIiKGlbm6gn80CsdNF51nW5azVwq
+	yV25gw01LcmukxCZ/ykNldaP1G7+EoxczCImyurYQeAmXpn60K0GDrZSHVBlisii9vTZUQ3PqwQ
+	00TN/d/nGU39bA5JhiW2RYu0CHeQ+CMdLTiUxzgk7n493Xc4=
+X-Received: by 2002:a05:6808:14ca:b0:573:b33c:1e6a with SMTP id 5614622812f47-57f93e39b58mr2948444b6e.12.1796841358026;
+        Wed, 09 Dec 2026 10:35:58 -0800 (PST)
 Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9609a09bsm2136306b6e.14.2026.12.09.10.35.53
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9609a09bsm2136306b6e.14.2026.12.09.10.35.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:35:54 -0800 (PST)
+        Wed, 09 Dec 2026 10:35:57 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Date: Wed, 09 Dec 2026 11:35:50 -0700
-Subject: [PATCH v2 2/5] vhost: let an IOTLB message write be done without
- waiting
+Date: Wed, 09 Dec 2026 11:35:51 -0700
+Subject: [PATCH v2 3/5] vhost-net: honor IOCB_NOWAIT for IOTLB messages
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-nowait-vhost-v2-2-4fdb58124b3c@kernel.dk>
+Message-Id: <20261209-nowait-vhost-v2-3-4fdb58124b3c@kernel.dk>
 References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
 In-Reply-To: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
 To: "Michael S. Tsirkin" <mst@redhat.com>, 
@@ -110,162 +109,52 @@ Cc: Jens Axboe <axboe@kernel.dk>, kvm@vger.kernel.org,
  virtualization@lists.linux.dev, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Processing an IOTLB message takes dev->mutex and the mutex of every
-vq, and a vq mutex is held for as long as the worker handles that vq.
-Add a nowait argument to vhost_chr_write_iter(), which uses trylocks
-and returns -EAGAIN if any of them is taken. Nothing else in there
-waits, the IOTLB update itself is done with a GFP_ATOMIC allocation.
-
-No functional change, all callers pass false. vhost-vdpa has its own
-message handler and stays that way.
+Treat IOCB_NOWAIT like O_NONBLOCK when reading IOTLB messages, and
+don't wait for the device and vq locks when writing one. Set
+FMODE_NOWAIT on the device file so io_uring can attempt both inline.
 
 Cc: "Michael S. Tsirkin" <mst@redhat.com>
 Cc: Jason Wang <jasowangio@gmail.com>
 Cc: "Eugenio Pérez" <eperezma@redhat.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>
 Cc: kvm@vger.kernel.org
 Cc: virtualization@lists.linux.dev
 Cc: netdev@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- drivers/vhost/net.c   |  2 +-
- drivers/vhost/vdpa.c  |  2 +-
- drivers/vhost/vhost.c | 39 +++++++++++++++++++++++++++++++++------
- drivers/vhost/vhost.h |  2 +-
- drivers/vhost/vsock.c |  2 +-
- 5 files changed, 37 insertions(+), 10 deletions(-)
+ drivers/vhost/net.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 4b325e771645..8612f050185d 100644
+index 8612f050185d..93b5fa34dd48 100644
 --- a/drivers/vhost/net.c
 +++ b/drivers/vhost/net.c
-@@ -1864,7 +1864,7 @@ static ssize_t vhost_net_chr_write_iter(struct kiocb *iocb,
+@@ -1398,6 +1398,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+ 			vqs[VHOST_NET_VQ_RX]);
+ 
+ 	f->private_data = n;
++	f->f_mode |= FMODE_NOWAIT;
+ 	page_frag_cache_init(&n->pf_cache);
+ 
+ 	return 0;
+@@ -1852,7 +1853,8 @@ static ssize_t vhost_net_chr_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	struct file *file = iocb->ki_filp;
+ 	struct vhost_net *n = file->private_data;
+ 	struct vhost_dev *dev = &n->dev;
+-	int noblock = file->f_flags & O_NONBLOCK;
++	int noblock = file->f_flags & O_NONBLOCK ||
++		      iocb->ki_flags & IOCB_NOWAIT;
+ 
+ 	return vhost_chr_read_iter(dev, to, noblock);
+ }
+@@ -1864,7 +1866,7 @@ static ssize_t vhost_net_chr_write_iter(struct kiocb *iocb,
  	struct vhost_net *n = file->private_data;
  	struct vhost_dev *dev = &n->dev;
  
--	return vhost_chr_write_iter(dev, from);
-+	return vhost_chr_write_iter(dev, from, false);
+-	return vhost_chr_write_iter(dev, from, false);
++	return vhost_chr_write_iter(dev, from, iocb->ki_flags & IOCB_NOWAIT);
  }
  
  static __poll_t vhost_net_chr_poll(struct file *file, poll_table *wait)
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index c912ac40ca37..6622e30fcb50 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1414,7 +1414,7 @@ static ssize_t vhost_vdpa_chr_write_iter(struct kiocb *iocb,
- 	struct vhost_vdpa *v = file->private_data;
- 	struct vhost_dev *dev = &v->vdev;
- 
--	return vhost_chr_write_iter(dev, from);
-+	return vhost_chr_write_iter(dev, from, false);
- }
- 
- static int vhost_vdpa_alloc_domain(struct vhost_vdpa *v)
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 9f145a9dc7c4..0dc1d42820a1 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -1564,6 +1564,30 @@ static void vhost_dev_unlock_vqs(struct vhost_dev *d)
- 		mutex_unlock(&d->vqs[i]->mutex);
- }
- 
-+/* Lock the device and all vqs, without waiting for any of them if @nowait */
-+static int vhost_dev_lock_iotlb(struct vhost_dev *d, bool nowait)
-+{
-+	int i;
-+
-+	if (!nowait) {
-+		mutex_lock(&d->mutex);
-+		vhost_dev_lock_vqs(d);
-+		return 0;
-+	}
-+
-+	if (!mutex_trylock(&d->mutex))
-+		return -EAGAIN;
-+	for (i = 0; i < d->nvqs; i++) {
-+		if (mutex_trylock(&d->vqs[i]->mutex))
-+			continue;
-+		while (i--)
-+			mutex_unlock(&d->vqs[i]->mutex);
-+		mutex_unlock(&d->mutex);
-+		return -EAGAIN;
-+	}
-+	return 0;
-+}
-+
- static inline int vhost_get_avail_idx(struct vhost_virtqueue *vq)
- {
- 	__virtio16 idx;
-@@ -1669,15 +1693,16 @@ static bool umem_access_ok(u64 uaddr, u64 size, int access)
- }
- 
- static int vhost_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
--				   struct vhost_iotlb_msg *msg)
-+				   struct vhost_iotlb_msg *msg, bool nowait)
- {
- 	int ret = 0;
- 
- 	if (asid != 0)
- 		return -EINVAL;
- 
--	mutex_lock(&dev->mutex);
--	vhost_dev_lock_vqs(dev);
-+	ret = vhost_dev_lock_iotlb(dev, nowait);
-+	if (ret)
-+		return ret;
- 	switch (msg->type) {
- 	case VHOST_IOTLB_UPDATE:
- 		if (!dev->iotlb) {
-@@ -1721,7 +1746,7 @@ static int vhost_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
- 	return ret;
- }
- ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
--			     struct iov_iter *from)
-+			     struct iov_iter *from, bool nowait)
- {
- 	struct vhost_iotlb_msg msg;
- 	size_t offset;
-@@ -1774,9 +1799,11 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
- 	if (dev->msg_handler)
- 		ret = dev->msg_handler(dev, asid, &msg);
- 	else
--		ret = vhost_process_iotlb_msg(dev, asid, &msg);
-+		ret = vhost_process_iotlb_msg(dev, asid, &msg, nowait);
- 	if (ret) {
--		ret = -EFAULT;
-+		/* nothing was done if the locks couldn't be had */
-+		if (!nowait || ret != -EAGAIN)
-+			ret = -EFAULT;
- 		goto done;
- 	}
- 
-diff --git a/drivers/vhost/vhost.h b/drivers/vhost/vhost.h
-index 5a684ba5e389..2a254f89b4c7 100644
---- a/drivers/vhost/vhost.h
-+++ b/drivers/vhost/vhost.h
-@@ -280,7 +280,7 @@ __poll_t vhost_chr_poll(struct file *file, struct vhost_dev *dev,
- ssize_t vhost_chr_read_iter(struct vhost_dev *dev, struct iov_iter *to,
- 			    int noblock);
- ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
--			     struct iov_iter *from);
-+			     struct iov_iter *from, bool nowait);
- void vhost_clear_device_iotlb(struct vhost_dev *d);
- int vhost_init_device_iotlb(struct vhost_dev *d);
- 
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 88a310390eb0..0a8dc5c6ca2c 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -1007,7 +1007,7 @@ static ssize_t vhost_vsock_chr_write_iter(struct kiocb *iocb,
- 	struct vhost_vsock *vsock = file->private_data;
- 	struct vhost_dev *dev = &vsock->dev;
- 
--	return vhost_chr_write_iter(dev, from);
-+	return vhost_chr_write_iter(dev, from, false);
- }
- 
- static __poll_t vhost_vsock_chr_poll(struct file *file, poll_table *wait)
 
 -- 
 2.55.0
