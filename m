@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838877;
-	b=zYURA34q3ZrMf4SmB1WF4TJOQZW8vV3FNb0fetWFeksAh5v/681JawKm2JebVXk83Rxa
-	 PUpDxpihBHxGECrDQJZIbK5Sz0mqurojMXAqITXlKympF6DM3ZGP0NZO4PWHRGHMiou2N
-	 qNQP0oTUChtxAj3OrVQdgE0lnaMcYc26uhKfyKxcvuP5yeHkBeW2G4fpMZRkUN3KWU4J8
-	 zh7w4BLUwx3LYTklCAaB+EgIZf+VL5694AjqXHlvQkTsVHp3UIZLPFBNjGZqk3qe1Baqn
-	 1mEGNxJQD4E3xfQZU0pfMwHHvf0upv9Y+1O3G12dbr4yGDp++vWVTlApfU7Zxu82fTQ==
+	t=1796838970;
+	b=xm+zcH/VtsFTK+vaO4D343IIEwMF/JNhUGHgx5mNVwg6KiajyV7QDL4FD8gLgavvHQHa
+	 vnaT9XwCzX+oOJX1RZ4kbgPmDQ9lPpVtm4pjxp2Ri9PJ4bnEzYOKP7OolKw2COhBmq2bH
+	 inzaLxjBR1/S2ODGN/oGflmdciQlp0l85sFnT3ztccTM+tDEkWpOCwNriMTFMx5psyyIn
+	 eTJ+l7bnr0GRcNkZiF1QulNWIUZ+ahQGKlCeolBvc//U+VbksNiKeUJfnoxHGBX1Sd7xs
+	 8zzw+QEHRbFS8C6nTYsH5TAGzvoq0jF58XqbN9xDRjSpXJfnNvkZ9ZPPk3Kl18VzoWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838877;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=ow9aOCxfEJSiGF8gSpJK08HNaWFBaZwvgSgggPZIxI4=;
-	b=1W15WbMqS0q2av/4ULwTyrbfO/Bg9ekKYWvJ+21mxWy+xfD61ujaOw9YoDzKb3QBxI+V
-	 SU6Q9aB9JwDEbM/Kf2ajsj4PvJS+E44MUz1PPswXNhzCZgu5C+FhQ0P/xcDvvkYI/h47+
-	 WJfKYculiIWbaNwC8GZqLxAp7G4gqcBBSjXH8MwyGBSGybFdiL7YN/Codpib4XcJuCXOh
-	 pUZSgjrSoqBd7doTfOlRjgdIADtlQzQZGG6YEmsJ9mY/tsrasQ8UE3Gk4UdBDQ8RWJlUl
-	 lSm6GKBr68ARwVQCUwEWVI42H7oz4SDXs8jqcRCtgHP2TmZ1TakWAi+yC3sGD+UNVog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838970;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sB4WAQYXsZfDqIhXIHacmQP61P4+XT3V/pREuwbfCHw=;
+	b=Vhg8LXI4vKP+9UVizc1w9IGIn5mvTxynX7uwdgPElvCmvytReeDay6VuZa5944FbQe0p
+	 m9XElln+W95JkdC6bqxXiYi+bXKdNCkbTXp7ur+UrEkE3Ui0cB/7JZsjmSVu8sNIa8lxE
+	 9/a08w67/637Y7+e5QwZalzsbzQfc2y61rp++2yXx8TYWkPZoAXGn0+eBSQo3dLJqDDvD
+	 cpYGO2vh07W+z5H/tgYSkv6B8ID9piirjwALQKWXnEyFDQx63IYjSjxn234LAy5I695q1
+	 BeS/97tYgdw3NGX5SaF7FU60pclzVBXzyjxtD/tm/z8WQcX32IJ7d/C0v1d8SitjLRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dWewZRXd;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+MfiANV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54CB606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 17:54:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D54CB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868D2606A31D;
+	Wed,  9 Dec 2026 17:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dWewZRXd
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f041f88577so8438555ad.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 09:54:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838876; x=1797443676;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ow9aOCxfEJSiGF8gSpJK08HNaWFBaZwvgSgggPZIxI4=;
-        b=tv5LL08g2hryrfq0fL3kLTBYnRr2OWUQGBQ/xI98IKBfo/5xQFdiIzCcSp3LH/U4EB
-         KNzOVHbjuL2oub8Kis6oMFrmXHaWzUMrRLaaKVSaLtSlCpLxr9OEQNzwS87jwgSPyzsP
-         GKl9eQSIIxe3OJ8bejbOH8FT27fMeA2+QigjCGb2D3gbqF4SAxug2/7kgtzOBv+8TUr0
-         Z/MtVhFiY2btSGQyTSwxHG2rg/mwpdMNtGrHX4ktBDyJ3ILhQiDs/UanKcaN7vgGU5mg
-         GIo2zqXsaWUgtjKSsmWtI4JMX81RvFerJ3PPq2tcce/hecNmnyb7CQsHjqLgBUFvbeJQ
-         L2cg==
-X-Forwarded-Encrypted: i=1; AL+hErHk2PFK6leMAP66Y3fOYQ9dNWtgh6d6jbK+ygI5mgmovt/qEDTMIB+hF7mQ7OX7qyCbvkzX3WQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF07TLCM7USN20LUEScel8PFpTD0+4MMi9h/evQrS5wnA3i2l05
-	eXg3/asc0uia53aLEjMn5DOl7sFBP2PQNyJXEXikKD46H2q2QKAc0P8dT3G2Cwj8wQd5x0Wsl2i
-	hp00B0nksp3xSTheLM0QALFblpbYn+Ruy80K0tB+2vWiiZT5+D+YSm3wV7bvvAa7p2uK3Mo1L0h
-	ci32uJXObKIXoj3egdWoY3uM4uIWHNggLx01/mT51a7OS+UDqJCsZVlghyvCHG7R13AN/vqaYLL
-	s4EulArXz1Lk4bw
-X-Gm-Gg: AZFdTZddBkzdJS2QNP2L7Y8p/1Oc5kvIGWnbt7/AyZClgH4kgwjFPxdoiIe7fDq5mqr
-	gu120GPpEDwZFZ0b1HGIVPQkM582LYlKpq0+/JtjhSh2bhnIXyI9gtVCjwoPl5N8NzZe7v6lo1Z
-	y/7J4Or5n9ywA6UYAgjCuHyhP2YCP2guUiZD+a3zf8VFQgtwsL4YFx0PQnftlpillNSnh2QHbgg
-	EsB55CfbetAcZ3kDFeEaYLupHkPpKCZWuG8Hwsoj/3Lr7T/HC8qXlsN1fdQvcJep9on4d9T5+i7
-	icY664NbtsfKtd6zw1CS2uQoViLNPY07ZJPhL8t2hI385Eiu5FYoeRd9+Icr8p8vMLZmOxsjODy
-	iX+86fD9nHtGi1CfGmg3QA8tkD7UOIN8x9QxIUJRmGzo6nHfyUi5lLQJNJJBxs+AtKoR49q2bmP
-	j1NCCkxyv6n4+3Avc8SWMAlrR7LHbc8yWaSAl6bIMd
-X-Received: by 2002:a17:903:41cc:b0:2ed:b7bc:d2a4 with SMTP id d9443c01a7336-2f42c5835e4mr37928535ad.62.1796838875922;
-        Wed, 09 Dec 2026 09:54:35 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-26.dlp.protect.broadcom.com. [144.49.247.26])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f42c412cabsm1108895ad.56.2026.12.09.09.54.35
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 09:54:35 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-920fb8b9859so33719106d6.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 09:54:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796838874; x=1797443674; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ow9aOCxfEJSiGF8gSpJK08HNaWFBaZwvgSgggPZIxI4=;
-        b=dWewZRXd4xDEoRI/yE2nOqAQcgWL/nBwWDktCtZIKU7m8paAQvIZ1jWg5Jhq6uKNas
-         qdo8eEQ37jcwmxYE3d3s7/H3R2q82bFwDQ841HCMeTBoSpeZiL+neww3vgAKFA271GIN
-         Pla70Q38OLNabHbO8VWlUpx5NSZbtGh3+HtbE=
-X-Forwarded-Encrypted: i=1; AL+hErE+5jINw8rFbmWH2gZqA4VjAIPC1jzkCnXJ9ul+e0XaLP0s01Zu/OdWrO6cZuZyvGmhqnQP5Ok=@vger.kernel.org
-X-Received: by 2002:a05:6214:4a8d:b0:922:e5f6:8aad with SMTP id 6a1803df08f44-923c3699e10mr54697306d6.19.1796838874443;
-        Wed, 09 Dec 2026 09:54:34 -0800 (PST)
-X-Received: by 2002:a05:6214:4a8d:b0:922:e5f6:8aad with SMTP id 6a1803df08f44-923c3699e10mr54696786d6.19.1796838873854;
-        Wed, 09 Dec 2026 09:54:33 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31a1ba5sm22918726d6.44.2026.12.09.09.54.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 09:54:33 -0800 (PST)
-Message-ID: <1292f551-4865-4887-8711-51107c9d024a@broadcom.com>
-Date: Wed, 9 Dec 2026 09:54:31 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+MfiANV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656471F0092B;
+	Wed,  9 Dec 2026 17:56:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796838970;
+	bh=sB4WAQYXsZfDqIhXIHacmQP61P4+XT3V/pREuwbfCHw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=V+MfiANVcqdmRCMhnv/D9h1etxc3H3F79K28PgUlUIu74UrXehI9oDf9+cKaYx+I8
+	 MQQ0VdqAaABy8irlfbQABdEcpffCpEbnRsjBu2z0uFNkv0FvrpakVgrbXaAgJDEM/a
+	 qTdzOxfWk902VKCsUB3BvmPBSGGze/GtJfkbEbMs8ItuLIl1e2bkTCiHzGJYm+RglJ
+	 J1C4UMBaxuy2XW0dIG56gXtW5Mai5xyQTgPGGwXCj3iq+MkmSomL2CmSf5huxHBQjS
+	 bOsXs8NIMmOXPw8TocZVJcs3XWvpmTURdYNld4rzkyiIP/69LzQVvfwPb4ZgKE4zfO
+	 4vxyv9Ah+h/fw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
+ <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
+ "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 12/15] net/mlx5e: Release XDP-only pages
+ earlier
+In-Reply-To: <709aed45-9040-465c-9626-e3522038a385@nvidia.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-13-bjorn@kernel.org>
+ <709aed45-9040-465c-9626-e3522038a385@nvidia.com>
+Date: Wed, 09 Dec 2026 18:56:07 +0100
+Message-ID: <87mrqewd6w.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,73 +83,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/2] net: bcm4908_enet: fail open() when the RX
- ring cannot be filled
-To: Kordian Chmielewski <kudzo51@gmail.com>, netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, bcm-kernel-feedback-list@broadcom.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-kernel@vger.kernel.org
-References: <20261209152016.3293927-1-kudzo51@gmail.com>
- <20261209152016.3293927-2-kudzo51@gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261209152016.3293927-2-kudzo51@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/9/26 07:20, Kordian Chmielewski wrote:
-> bcm4908_enet_open() ignores the return value of bcm4908_enet_dma_init().
-> When an RX buffer cannot be allocated or mapped, bcm4908_enet_dma_init()
-> unmaps and frees the buffers it has already put in the ring and returns
-> before bcm4908_enet_dma_ring_init(), but open() goes on. It enables the
-> DMA and the RX channel with the descriptor base that
-> bcm4908_enet_dma_reset() has just set to 0. The descriptors armed before
-> the failure still hold the bus addresses of the freed buffers, and every
-> slot of the ring is left without a buffer, so NAPI would pass NULL to
-> build_skb() or skb_free_frag() for any descriptor it finds completed.
-> 
-> Free the IRQs and return the error instead.
-> 
-> Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Dragos Tatulea <dtatulea@nvidia.com> writes:
 
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
+> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
+>> Before this patch, a striding RQ released pages only when reposting
+>> their WQE, so a provider page returned its chunk late, on an extra
+>> empty descriptor. The chunks come back without this patch; it only
+>> saves that descriptor.
+>>=20
+>> On the linear path, release a provider page once XDP took the buffer
+>> in its last stride, and let the WQE skip it, also at close. The chunk
+>> then comes back on the packet's descriptor, as the socket drops its
+>> references last. The device writes nothing to a page after its last
+>> stride, so this cannot race with DMA.
+>>=20
+>> Also skip the head and xdp_frame prefetches of XDP-only pages. Only
+>> the program reads them, and after the early release each packet lands
+>> in an untouched page, where a prefetch may cost a page walk.
+>>=20
+> The prefetch optimization seems to belong in patch 13.
+
+Agreed, it's a separate change. I'll measure it on its own and either
+give it its own patch or drop it.
+
+>> On ConnectX-7, one core, 66-byte frames offered at 61 Mpps, a program
+>> that parses headers and an application that reads the payload, this
+>> and the batched reference drops took a 4 KiB-chunk queue from
+>> 12.40-12.66 to 15.65-15.92 Mpps.
+>>=20
+> Could you measure the benefit of each please?
+
+Will do! I'll measure the batched reference drops, the early release and
+the prefetch skip, each on its own, with the same setup.
+
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/n=
+et/ethernet/mellanox/mlx5/core/en_rx.c
+>> index 43a382fcd3ad..a93eefa581c0 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+>> @@ -2121,18 +2122,36 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq =
+*rq, struct mlx5e_mpw_info *wi,
+>>  	addr =3D page_pool_get_dma_addr_netmem(frag_page->netmem);
+>>  	dma_sync_single_range_for_cpu(rq->pdev, addr, head_offset,
+>>  				      frag_size, rq->buff.map_dir);
+>> -	net_prefetch(data);
+>> +	/* The kernel reads an XDP-only head only if the program does, and a
+>> +	 * prefetch may cost a page walk
+>> +	 */
+>> +	xdp_only =3D netmem_is_net_iov(frag_page->netmem);
+>> +	if (!xdp_only)
+>> +		net_prefetch(data);
+>>=20=20
+> The xdp_only seems to indicate that it is a generic XDP optimization,
+> when it is actually for XSK. In plain XDP it is quite useful to prefetch
+> the header for processing (except for plain XDP_DROP, which I consider
+> the exception).
+
+It only covers net_iovs, and in this path only an XDP-only provider,
+i.e. AF_XDP, gives the RQ those. System pages never are, so plain XDP
+keeps both prefetches. The name says less than it should, and I'll
+rename it.
+
+Programs on provider memory parse headers too, though. So the skip has
+to show a gain on its own, with a program that reads the packet, as
+above.
+
+> Also note this upcoming change:
+> https://lore.kernel.org/all/20261104195241.1883539-1-antonio@mandelbit.co=
+m/
+
+Thanks. If it lands first, I'll rebase on it and measure provider RQs
+with it. Prefetching a few strides ahead may make the skip moot.
+
+>>  	prog =3D rcu_dereference(rq->xdp_prog);
+>>  	if (prog) {
+>>  		struct mlx5e_xdp_buff *mxbuf =3D &rq->mxbuf;
+>>=20=20
+>> -		net_prefetchw(va); /* xdp_frame data area */
+>> +		if (!xdp_only)
+>> +			net_prefetchw(va); /* xdp_frame data area */
+>>  		mlx5e_fill_mxbuf(rq, cqe, va, rx_headroom, rq->buff.frame0_sz,
+>>  				 cqe_bcnt, mxbuf);
+>>  		if (mlx5e_xdp_handle(rq, prog, mxbuf)) {
+>>  			if (__test_and_clear_bit(MLX5E_RQ_FLAG_XDP_XMIT, rq->flags))
+>>  				frag_page->frags++;
+>> +			/* The device is done with a provider page after its
+>> +			 * last stride. Letting go of it now, before the socket
+>> +			 * drops its references, gives the chunk back on the
+>> +			 * packet's descriptor rather than an empty one.
+>> +			 */
+>> +			if (xdp_only &&
+> I think this could apply also without xdp_only.
+
+It could. For system pages nothing waits for the page, so the gain would
+be fewer pages in flight, and it changes the path every XDP RQ takes.
+I'd rather keep it to provider pages here and look at the general case
+separately, with numbers.
+
+
+Bj=C3=B6rn
