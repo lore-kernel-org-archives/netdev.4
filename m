@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843878;
-	b=dLya3szfDgZg/+ThNq0J4Ua8VCCKdMpHameJUDDLuNTSwO9hCy3m5IAlN5pFzD0quiNl
-	 yY9SyBFfoSwc86zetHdXoI7cBgzXqaH8n+gTKmDXLxDPkSpOCo5rQ68Ve3i4FPlcQpqFp
-	 AemHEgGxnkx0EtgIzDEERVwJSUDRzZxK9xk2WiiDtE7yExK2An+YezciCYnnIbC0XS0p9
-	 PtFZTiT4ESweiDTnVPBORzyypE30Lhd33LqAqsEJMQoC5wel8eljK7bMLeNsKoQ9n7d7+
-	 i4VFj+E129L5Jg/OOK983XZC64Dh8dJvCojCJGvX9VwaDGf8b+j8svi4+zqeXLAUWkQ==
+	t=1796843899;
+	b=C1ZwlyoFTgnI1uyK2xDNF4nQTnRt9/iz/dwOv12sgDzqxOd7pX6am5/YIZ7iXC513/r6
+	 YzgGRxPcIFcLM+egf+1nZJdETyrYnCJKfLWe8sMJh+cfU4LxbXXm2NufsAkhw1nosNPHk
+	 XF3y2GWq6dA8LCLveahiPxZa2GEibBDONZzNQ9QQohFveVNJniePcthvATugzLryTkz+1
+	 dL5oYBBV6pM/XIE55ll30ZDYSwYOtAawsHqs2r8OUmyv+8dcE3X/n+hH3xRMCpvCEmdkB
+	 qCPH+ha1NtI9tCZb/XhtEew3FjXp0v9a8hKLaIibgwDkw9IhgKr/D8JBBAg/1YOoXrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843899;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GxGZMa9riZht4SBL7kNJnWAtTxhuD4/eYsRPvTT54wg=;
-	b=MUKyGTTJ02f1JmH3Qf8pAj7HsvDQtDuvjKfJAOZtGYJtQcB8mMSEICIV1dxKVALMLnzv
-	 Pn7mXY2otQPtdvqyP4ihQzSWY9aCyo4MCnmpu/G5HvTn1HfoSJ01vrVmkXMxOKsfz0O2g
-	 +1Uh+zKBKy5exrG2aZNg8zxq0CQvcSH+HVAknXIfK1Tg92hAia3ND07IYI1NwtExEqePl
-	 ZEPJfTJFUGOsJcJAnzWN2/KJOZGwovClBKGGvAIyrj3+PZFqT62JnRbTTK4v/2hFYCau6
-	 3ms4mopJWuhmhdfLzbfCdg3oE58IR7w/4ma7/am80+3Pf73xZaeDEjB9nYfzIs4SjzA==
+	bh=BfV7DyeZyermbnUGEPXkjWD+REA8CvvBSlupXH4Lc4o=;
+	b=eya7vp+zfZ9DXCiYqDg6DtBzyAwcxUdIfID7h2Uq0T6nGAKoj8kaLUEOOp/j7B1qsP5a
+	 wcvIn2c25UqGZ8Yhon6q5Iwj0VzYWoLqE+kaZEnr7AUBaAa/76rW/bQ5mIvGHy/O8N/du
+	 9GZ+MKDpl/ISUcmzilI8zFGxbfCyM05wIz3HmXV4cyi8h7/T3lvXP+D+MRscbuAs1D4Et
+	 4XgMg62v4Tia2vl7iACkEHY63KAUxsf53UIMhX0nXylKno07pNoLe/fbp4oUiLhuX4sE/
+	 xPTrXKzA8fvVzq/3TAFdn2STww1CTsbGaaDbH0QGYOPi4xbFYKx6mJI8yttLqM3Qp4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cellusys.com;
 	spf=pass smtp.mailfrom=cellusys.com;
-	dkim=pass header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=FfhxPaRJ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=HiUyvUEZ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4103E606A31A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 19:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4103E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428C8606A327
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 19:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428C8606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cellusys.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cellusys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=FfhxPaRJ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so1670195e9.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 11:17:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=HiUyvUEZ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4b467581b98so8889925e9.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 11:18:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cellusys.com; s=google; t=1796843876; x=1797448676; darn=vger.kernel.org;
+        d=cellusys.com; s=google; t=1796843898; x=1797448698; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GxGZMa9riZht4SBL7kNJnWAtTxhuD4/eYsRPvTT54wg=;
-        b=FfhxPaRJ7FZTh0fM3kum9/EJLxJSxSwsfQllcEmg4fjOXRk/B3yYdAzgwzKPKAqWPJ
-         xDOk8HY42k/fGmcUlOq2W+SV2+JRQFyFvpeAHCbeHbtxc7rHUKLZvMN6LZQp74hzXyvx
-         9wSS+6Q/d+R0zI1Gv4JTEo9Qk5lGoBwMMnsHL5A1TVsw44gUEVxEIapOhTc6Bbx556ZF
-         T3DWU+4XD/Xnw1N3QP2BDmubPB1hrbCWwzN6zXaeal/3tc+LoFqaWRSbTNicIOjy6VNV
-         AgH5C0AinXmcFovb+mXxMbD/z90XOa7VowJ6G9T8awR9RKriUvDqrxCdO1lUU4f37zrK
-         MFWQ==
+        bh=BfV7DyeZyermbnUGEPXkjWD+REA8CvvBSlupXH4Lc4o=;
+        b=HiUyvUEZX74ob6gGv7EeY3vNXdbFKLMeDPxaaGI/gh7obHcXy0T6fs4NeBeGzhQ3UC
+         ZwvSDuwQO4ZLvfaVYl85Zl/+QqkfeGxTR1eyU9nR3fHQvcl4H0gEstg0NT0h7QzmIkKt
+         +UuPQIi+Qgee2pN28AZYLs+2X2lXveu5OMcVJ362UPu1jnkOjK+hrYiBr8IQ4a8j67bH
+         ++9cvn7smPGquBU4AlvG1KriB2fjV20A7WbhFMeuVVriMPXTxTqx/ekaQnbzr8ihTbhC
+         eWrbSDQzrrritDkGpxm1kZ13abqA2aOw5RziuRr19U9P9lcAn9P2vDIySIstg+mzXVu0
+         +hdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843876; x=1797448676;
+        d=1e100.net; s=20260707; t=1796843898; x=1797448698;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GxGZMa9riZht4SBL7kNJnWAtTxhuD4/eYsRPvTT54wg=;
-        b=KIQ37D+pYdI5rmXyEqSeVD7hHripTiM1/JP4F2fy2iocqL1Vbf4k4N7pIroTU5EfgN
-         /IiNcIFm+EVmR94BagLVMtTZyVBgXyU70/WYBSN/H/PVPxdLW5MahInWhJkGgSX8KRlA
-         k80Ya9oCDYheUBbQ1Yjg9XNVTg89mIqpXNHBWwjvgJ5cHYECFVAA5rPUdd8FlvNvwzy6
-         1DfHiTWZ1kEqpkU+HokZHn84iB0yujN5TImyXBxnuTVN6RiXcpnKRiM/PTrPgBymBX1J
-         iQNqtK+JWnO1Wy/ZY+r2QMxMqo3gOY04GqIIknRBr7OTNB5uabPMxw8E5mSUFlTCk5o5
-         33Hg==
-X-Forwarded-Encrypted: i=1; AL+hErH4/epZsOB3nYm2BJr0+vk9isZ5Z6Inh8CVixTaS6FidC1Xui0iCi2FPof7Cju6jTyV6lC6+2c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2ithJ+VjBtD+BeCTo/afNCcPEcO2WfnZSJ+eqSncFduksWw9j
-	wz1X50tsvrY8ybfBNgDbguZBt6uvPL9NU8WkohajGy8047dUcLYsS/QieSW0HhnFAMPzmKZ0NzR
-	0PVe7tic7Qg==
-X-Gm-Gg: AZFdTZcMo6ctMguZfeTG/0qBTtC1MitEfzrR39odnkQv1YCaUUzASXqxRCPtv60LxbR
-	scwuJlkKrgbbSzI5IHtCXmWiEJMzMCNNdIykQcNlc7m2dWjh+v8jc8InIDpAX7MGU5Dj8rIyApZ
-	ii5ytdgsU6HEHwCT6Q0RW9BWXtsbcI6q8+p7RpQdcnT1TTO5op1rk/oBLZNi9aj9rs4Ded/Ftge
-	8MAdxbdvW/s86Q4YRr4HLPX35ASegMuFnltrJayEDA4s8R1r0VAzRZZLU+NkzPE+Gd/PySvzkSZ
-	QwkxGf6pHHWxCyGfIhpjqEKr6cJtkPVrBy1Et2YTWwTlMIw1JHUB1aezVj0p8IN+Vfho0P3ZcQs
-	4c5UtDwVVhKnQBtf3F9KU4Mm9bgpGMo+9LJEw/AwFLCWWiClxalHNQDFE6qrop0POpB2YTrjMyI
-	l/rQazys1n6CLpvQtO2z3wjX70Ee3y44F9NnWE77Uwy9RXVDwcEXjLQ9uifr31JLKEjnJji+Tf8
-	+b1JHq3Kn6SBlW9CNBf9Q5pEvg/SEOnz/IkD2t7tsP+wwmgoTe22jBcFVopAPKup1Rd9hBa/yj0
-	f+NsBqLej5DQ7pYffp8nsiVZVF1fQJupgqLf05vWqgtJMzlk/4VCtMIgcFtqZOzeDUjNxqQH1AP
-	vOn//srCl+s30BEi3RcE=
-X-Received: by 2002:a05:600c:46d4:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bc19d0b4fdmr9691325e9.0.1796843875689;
-        Wed, 09 Dec 2026 11:17:55 -0800 (PST)
+        bh=BfV7DyeZyermbnUGEPXkjWD+REA8CvvBSlupXH4Lc4o=;
+        b=SZgpUxQODUhkubwAK/vMFeGgYPPfEPLtUm2BhEbieMn0oMRRcfz8ZFgOLKsmhhX2cV
+         a6Cmqtl7lN3RUUup0eJOYXDMFmFo2VML8IGHAS1gM4z+NZbnM0UZqM5vuCRjQ/wlHDnN
+         z1JaXE7ULVZbOGjwQZR8Tm62oKUwdjkzlmm3YiStk77zrgfcW3/1xA5vcGiz/fBQCE0d
+         Kti7QiHiay2oJfnkfEwPtX7PFQH7zlYnZ1dob9bRkga+SCw4RlUpw88YvRBsodVo1Quh
+         zifTjNPZHYAxQiyEH2Jw4gU6E79dOBbgRNfZlU3VQh6abQ+j4+AlIwT7PD8obYn+FbuF
+         KhjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWrd1px7PNyljt85hIImHcO4AXdUo3T6ZIr+lz6sabLpv0Wt8O5mrz/Z+lxpVdSwfJJLdoO0o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Nz5gfQUcwB7vQcM6ZTXUCd5IfJWySxZG7lrFcHD7+yW8IE+9c
+	y2gZwsO2vuI2el100JyIIYHf3J/xgZ2d+hGz849sOELIAzJo2DvpMCRzqDAQFkTaVBc=
+X-Gm-Gg: AZFdTZfRA23aOjYd37byPI0nq3QNMkvhlJRa4rCPjdwchJrr7NiweJ3e3UiBGh5MHoZ
+	hSDCvvlSMmWRCecNndk1ZQu/tg8x0NRNHBXZR4Z4zKME1JHsPfghp/ul+3yaMueMHkqXq4Gh/QW
+	aBM7anBghwyifUNn3RBtnnmnjbg1tIvDTRCKIttx05ErOWmja9f8MD2/wDs2bCFYRVoujAz3y14
+	Jznz/TrWGtR2JzuAbOOkSf4rJCn82EF7FV/3oXl+YZaTrWs5FONEwXAUlkCMM3UUs7Wz5M32UNx
+	vg5oXzjDcvaTtZdlgLzJVMUX6jI9LURsRjJjbviyKY7BlyAYOaEQUZxYeOcwbK2Zk0Pf9zdnj5r
+	tHace+Tq2oQKR0k2+XDoo2MVgD+zbLXcghm9gTPuse/sTc+rXkRxihe86/rOFzkvlyVcKHzMYWN
+	yuwOqB8nvBnPnWrQlNy/TfpsECN5OZkUXa3f6A9o6btkM7iG5SM3xIF9j1E/tAu13V3Oa8CjHEf
+	kUcOowl6IrScFhYRnP26QI2Qd+2J1pvn+X+oqcUO4Qi0L6slNxyY3EtVjnt3gIXRq1T2WIhcJZN
+	+HPPhpLoWvwy8w5R1orlrPW0CtUrVUzJ9xtcavVFOb8E10rJTK07ajR0VqONAUTIpDy3KxYRUwl
+	QGVCTzqFAYj+liJkkWX0=
+X-Received: by 2002:a05:600c:c167:b0:4bb:781f:6067 with SMTP id 5b1f17b1804b1-4bc0ecc5588mr66699855e9.1.1796843897694;
+        Wed, 09 Dec 2026 11:18:17 -0800 (PST)
 Received: from dscRocky-build.localdomain (ip-83-147-170-154.wfd.metro.digiweb.ie. [83.147.170.154])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff5277sm7679415e9.15.2026.12.09.11.17.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff5277sm7679415e9.15.2026.12.09.11.18.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:17:55 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:17 -0800 (PST)
 From: Warren Briggs <wbriggs@cellusys.com>
 To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
 	Xin Long <lucien.xin@gmail.com>,
@@ -93,9 +92,9 @@ Cc: linux-sctp@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Warren Briggs <wbriggs@cellusys.com>
-Subject: [PATCH net v5 1/2] sctp: carry peer capabilities across an INIT collision
-Date: Wed,  9 Dec 2026 14:17:06 -0500
-Message-ID: <20261209191707.3301-2-wbriggs@cellusys.com>
+Subject: [PATCH net v5 2/2] sctp: drop a pending stream reconf request on peer restart
+Date: Wed,  9 Dec 2026 14:17:07 -0500
+Message-ID: <20261209191707.3301-3-wbriggs@cellusys.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261209191707.3301-1-wbriggs@cellusys.com>
 References: <20261209191707.3301-1-wbriggs@cellusys.com>
@@ -110,137 +109,262 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sctp_assoc_update() folds a temporary association into the existing
-one. It is called through sctp_sf_do_assoc_update() from
-sctp_sf_do_dupcook_b() when an INIT collision is resolved, and from
-sctp_sf_do_dupcook_a() when the peer restarts. Besides the transport
-list, the AUTH parameters, the stream state of an association not yet
-established and, on a restart, our own TSN state, it copies only
-asoc->c, peer.rwnd, peer.sack_needed, peer.auth_capable and peer.i.
+When the peer restarts, sctp_sf_do_dupcook_a() merges the new
+association into the existing one through sctp_sf_do_assoc_update()
+and sctp_assoc_update(). If one of our stream reconfiguration
+requests is still waiting for its answer at that point,
+asoc->strreset_chunk is kept and its reconf timer keeps running, but
+the restarted peer has no record of the request. When the timer
+fires the request is retransmitted with its old request sequence
+number. Unless it was the first request on the association, that is
+not the number the restarted peer expects, so the peer answers it
+with "Error - Bad Sequence Number" and sctp_process_strreset_resp()
+then increments strreset_outseq. With strreset_outseq taken from the
+new association by the previous patch, our sequence number is then
+one ahead of what the peer expects, so every later stream reset,
+association reset or add-streams request on the association fails
+the same way.
 
-The remaining peer capability bits therefore keep whatever the
-surviving association held before, rather than what the peer
-advertised in the INIT being processed. In the collision case, with
-the surviving association still in COOKIE-WAIT, that is the value it
-was created with.
+The same established branch of sctp_assoc_update() is also reached
+from sctp_sf_do_dupcook_b() on an established association. There
+too the peer's verification tag has changed, so the peer has no
+record of the request either.
 
-Forward TSN is the visible case. The INIT-ACK is built from the
-temporary association, so it advertises Forward-TSN-Supported; once the
-collision is resolved the surviving association holds
-peer.prsctp_capable == 0, and the first FORWARD TSN chunk the peer sends
-is answered with ERROR "Unrecognized chunk type". ecn_capable,
-asconf_capable and reconf_capable are lost in the same way.
+On a peer restart ASCONF is not affected: sctp_sf_do_dupcook_a()
+queues commands that stop the T4 timer and tear down the ASCONF
+queue (SCTP_CMD_PURGE_ASCONF_QUEUE), and they run right after the
+update.
 
-ASCONF and RE-CONFIG also depend on two inbound sequence counters,
-peer.addip_serial and strreset_inseq, which sctp_process_init() derives
-from the peer's Initial TSN (initial_tsn - 1 and initial_tsn) on the
-temporary association only. Without them the surviving association
-would have the capability but discard the peer's ASCONF and refuse its
-RE-CONFIG requests as out of sequence, so they are re-derived from the
-copied peer.i.
+Drop the pending request in the established branch of
+sctp_assoc_update(), where strreset_outseq is taken from the new
+association. Undo what sending it did, as the failure path of
+sctp_process_strreset_resp() does: shrink outcnt back for an
+add-outgoing-streams request, and reopen the outgoing streams for an
+outgoing SSN reset or an association reset. Stop the reconf timer,
+release the chunk, clear strreset_outstanding, and report each
+pending request to the user with the event a failed answer raises:
+SCTP_STREAM_RESET_EVENT, SCTP_ASSOC_RESET_EVENT or
+SCTP_STREAM_CHANGE_EVENT with the FAILED flag set.
 
-On a peer restart the surviving association is already established,
-and its own outbound counters, addip_serial and strreset_outseq, have
-moved on with each ASCONF and RE-CONFIG request it has sent. The
-restarted peer expects them to start again from our Initial TSN, which
-the restart keeps: sctp_tietags_populate() retains it, and
-sctp_unpack_cookie() bases both counters of the new association on it.
-They are therefore taken from the new association in the ESTABLISHED
-branch, next to next_tsn. Without that the restarted peer discards our
-ASCONF and answers our RE-CONFIG request with bad sequence number.
+The request may never have been transmitted, for example while
+src_out_of_asoc_ok holds back every control chunk other than ASCONF,
+and then strreset_chunk->transport is still NULL. Since
+commit 2db9bfa3e27b ("sctp: fix NULL deref on untransmitted RECONF
+completion"), sctp_chunk_lookup_strreset_param() refuses such a
+chunk, as its answer paths need, so split the parameter walk out of
+it into __sctp_chunk_lookup_strreset_param() and use that for the
+purge.
 
-The two address flags fail the other way round. sctp_process_param()
-clears ipv4_address and ipv6_address and sets them from the peer's
-Supported Address Types, but only on the temporary association. The
-surviving association keeps the permissive defaults from
-sctp_association_init(), so it can believe a peer supports an address
-family that peer never advertised.
+This relies on the previous patch, which takes strreset_outseq from
+the new association in the same branch. Without it the next request
+still goes out with the old sequence number.
 
-peer.adaptation_ind is recorded on the temporary association in the
-same way, so the SCTP_ADAPTATION_INDICATION notification raised after
-the merge reads a stale value, or none.
-
-intl_capable is lost too but is deliberately not carried here. It
-selects asoc->stream.si and affects the fragmentation point, and the
-outqueue may already hold data when the merge runs, so changing it
-safely needs more than a copy. It will be addressed in a separate
-patch.
-
-peer.auth_capable is already carried, added by commit 1be9a950c646
-("net: sctp: inherit auth_capable on INIT collisions") for the same
-reason. This extends that to the rest of the block.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Suggested-by: Xin Long <lucien.xin@gmail.com>
+Fixes: 7f9d68ac944e ("sctp: implement sender-side procedures for SSN Reset Request Parameter")
 Signed-off-by: Warren Briggs <wbriggs@cellusys.com>
 ---
-Changes since v4:
- - on a peer restart, take addip_serial and strreset_outseq from the
-   new association in the ESTABLISHED branch, as found in review of
-   v4.
- - the commit message covers both callers, the INIT collision
-   (sctp_sf_do_dupcook_b) and the peer restart (sctp_sf_do_dupcook_a).
- - rebased on current net.
- - a stream reconf request left pending across a peer restart, found
-   while testing this version, is fixed separately in patch 2.
+New in v5, see the cover letter.
 
-Changes since v3:
- - re-derive peer.addip_serial and strreset_inseq from the peer's
-   Initial TSN, so inbound ASCONF and RE-CONFIG are accepted.
- - dropped intl_capable, to be handled in a separate patch.
- - carry peer.adaptation_ind.
+ include/net/sctp/structs.h |   1 +
+ net/sctp/associola.c       |   1 +
+ net/sctp/stream.c          | 150 +++++++++++++++++++++++++++++++++++--
+ 3 files changed, 145 insertions(+), 7 deletions(-)
 
-Changes since v2:
- - dropped asoc->peer.hostname_address. The field no longer exists,
-   removed by commit bd4b28189469 ("sctp: delete the obsolete code for
-   the host name address param").
- - wrapped the commit message at 75 columns.
- - added the Fixes tag.
- - retargeted at net, subject prefix corrected.
-
-Changes since v1:
- - added ecn_capable, asconf_capable, reconf_capable and intl_capable,
-   the missing fields identified in review of v1.
- - also added ipv4_address and ipv6_address, which are set from the
-   peer's Supported Address Types on the temporary association and are
-   lost at the merge in the same way.
-
- net/sctp/associola.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
+diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
+index b21f23b736fd..ab7cf15a1493 100644
+--- a/include/net/sctp/structs.h
++++ b/include/net/sctp/structs.h
+@@ -386,6 +386,7 @@ int sctp_stream_init_ext(struct sctp_stream *stream, __u16 sid);
+ void sctp_stream_free(struct sctp_stream *stream);
+ void sctp_stream_clear(struct sctp_stream *stream);
+ void sctp_stream_update(struct sctp_stream *stream, struct sctp_stream *new);
++void sctp_stream_reconf_purge(struct sctp_association *asoc);
+ 
+ /* What is the current SSN number for this stream? */
+ #define sctp_ssn_peek(stream, type, sid) \
 diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-index 4521be3bd85a..9a78fd8ec80c 100644
+index 9a78fd8ec80c..49a02567c8ab 100644
 --- a/net/sctp/associola.c
 +++ b/net/sctp/associola.c
-@@ -1107,8 +1107,19 @@ int sctp_assoc_update(struct sctp_association *asoc,
- 	asoc->peer.rwnd = new->peer.rwnd;
- 	asoc->peer.sack_needed = new->peer.sack_needed;
- 	asoc->peer.auth_capable = new->peer.auth_capable;
-+	asoc->peer.prsctp_capable = new->peer.prsctp_capable;
-+	asoc->peer.ecn_capable = new->peer.ecn_capable;
-+	asoc->peer.asconf_capable = new->peer.asconf_capable;
-+	asoc->peer.reconf_capable = new->peer.reconf_capable;
-+	asoc->peer.ipv4_address = new->peer.ipv4_address;
-+	asoc->peer.ipv6_address = new->peer.ipv6_address;
-+	asoc->peer.adaptation_ind = new->peer.adaptation_ind;
- 	asoc->peer.i = new->peer.i;
- 
-+	/* Re-derive sequence counters from the peer's Initial TSN */
-+	asoc->peer.addip_serial = asoc->peer.i.initial_tsn - 1;
-+	asoc->strreset_inseq = asoc->peer.i.initial_tsn;
-+
- 	if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
- 			      asoc->peer.i.initial_tsn, GFP_ATOMIC))
- 		return -ENOMEM;
-@@ -1134,6 +1145,8 @@ int sctp_assoc_update(struct sctp_association *asoc,
- 		asoc->next_tsn = new->next_tsn;
- 		asoc->ctsn_ack_point = new->ctsn_ack_point;
+@@ -1147,6 +1147,7 @@ int sctp_assoc_update(struct sctp_association *asoc,
  		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
-+		asoc->addip_serial = new->addip_serial;
-+		asoc->strreset_outseq = new->strreset_outseq;
+ 		asoc->addip_serial = new->addip_serial;
+ 		asoc->strreset_outseq = new->strreset_outseq;
++		sctp_stream_reconf_purge(asoc);
  
  		/* Reinitialize SSN for both local streams
  		 * and peer's streams.
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 30037d0ca160..94ee96adc6f9 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -495,17 +495,13 @@ int sctp_send_add_streams(struct sctp_association *asoc,
+ 	return retval;
+ }
+ 
+-static struct sctp_paramhdr *sctp_chunk_lookup_strreset_param(
+-			struct sctp_association *asoc, __be32 resp_seq,
+-			__be16 type, bool match_seq)
++static struct sctp_paramhdr *
++__sctp_chunk_lookup_strreset_param(struct sctp_chunk *chunk, __be32 resp_seq,
++				   __be16 type, bool match_seq)
+ {
+-	struct sctp_chunk *chunk = asoc->strreset_chunk;
+ 	struct sctp_reconf_chunk *hdr;
+ 	union sctp_params param;
+ 
+-	if (!chunk || !chunk->transport)
+-		return NULL;
+-
+ 	hdr = (struct sctp_reconf_chunk *)chunk->chunk_hdr;
+ 	sctp_walk_params(param, hdr) {
+ 		/* sctp_strreset_tsnreq is actually the basic structure
+@@ -522,6 +518,146 @@ static struct sctp_paramhdr *sctp_chunk_lookup_strreset_param(
+ 	return NULL;
+ }
+ 
++static struct sctp_paramhdr *
++sctp_chunk_lookup_strreset_param(struct sctp_association *asoc,
++				 __be32 resp_seq, __be16 type, bool match_seq)
++{
++	struct sctp_chunk *chunk = asoc->strreset_chunk;
++
++	if (!chunk || !chunk->transport)
++		return NULL;
++
++	return __sctp_chunk_lookup_strreset_param(chunk, resp_seq, type,
++						  match_seq);
++}
++
++static void sctp_stream_reconf_event(struct sctp_association *asoc,
++				     struct sctp_ulpevent *ev)
++{
++	if (ev)
++		asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
++}
++
++/* The peer's verification tag has changed, so the peer has no record of
++ * a stream reconfiguration request still waiting for its answer. Drop
++ * the request, undo what sending it did and report it to the user as
++ * failed, as a failed answer would. The request may not have been
++ * transmitted yet, so it is looked up without the transport check.
++ */
++void sctp_stream_reconf_purge(struct sctp_association *asoc)
++{
++	struct sctp_chunk *chunk = asoc->strreset_chunk;
++	struct sctp_stream *stream = &asoc->stream;
++	struct sctp_strreset_addstrm *addstrm;
++	struct sctp_strreset_outreq *outreq;
++	struct sctp_strreset_inreq *inreq;
++	struct sctp_ulpevent *ev;
++	struct sctp_transport *t;
++	__u16 i, nums, flags;
++	__be16 *str_p;
++	__be16 type;
++
++	if (!chunk)
++		return;
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST)) {
++		type = SCTP_PARAM_RESET_OUT_REQUEST;
++		outreq = (struct sctp_strreset_outreq *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (outreq) {
++			flags = SCTP_STREAM_RESET_OUTGOING_SSN |
++				SCTP_STREAM_RESET_FAILED;
++			str_p = outreq->list_of_streams;
++			nums = (ntohs(outreq->param_hdr.length) -
++				sizeof(*outreq)) / sizeof(__u16);
++			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
++								   nums, str_p,
++								   GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_IN_REQUEST)) {
++		type = SCTP_PARAM_RESET_IN_REQUEST;
++		inreq = (struct sctp_strreset_inreq *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (inreq) {
++			flags = SCTP_STREAM_RESET_INCOMING_SSN |
++				SCTP_STREAM_RESET_FAILED;
++			str_p = inreq->list_of_streams;
++			nums = (ntohs(inreq->param_hdr.length) -
++				sizeof(*inreq)) / sizeof(__u16);
++			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
++								   nums, str_p,
++								   GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST)) {
++		flags = SCTP_ASSOC_RESET_FAILED;
++		ev = sctp_ulpevent_make_assoc_reset_event(asoc, flags, 0, 0,
++							  GFP_ATOMIC);
++		sctp_stream_reconf_event(asoc, ev);
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_OUT_STREAMS)) {
++		type = SCTP_PARAM_RESET_ADD_OUT_STREAMS;
++		addstrm = (struct sctp_strreset_addstrm *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (addstrm) {
++			const struct sctp_sched_ops *sched;
++			__u16 number;
++
++			nums = ntohs(addstrm->number_of_streams);
++			number = stream->outcnt - nums;
++
++			sched = sctp_sched_ops_from_stream(stream);
++			sched->unsched_all(stream);
++			sctp_stream_outq_migrate(stream, NULL, number);
++			sched->sched_all(stream);
++			stream->outcnt = number;
++
++			flags = SCTP_STREAM_CHANGE_FAILED;
++			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
++								    0, nums,
++								    GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_IN_STREAMS)) {
++		type = SCTP_PARAM_RESET_ADD_IN_STREAMS;
++		addstrm = (struct sctp_strreset_addstrm *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (addstrm) {
++			flags = SCTP_STREAM_CHANGE_FAILED;
++			nums = ntohs(addstrm->number_of_streams);
++			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
++								    nums, 0,
++								    GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST) ||
++	    SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST))
++		for (i = 0; i < stream->outcnt; i++)
++			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
++
++	t = chunk->transport;
++	if (t && timer_delete(&t->reconf_timer))
++		sctp_transport_put(t);
++
++	sctp_chunk_put(asoc->strreset_chunk);
++	asoc->strreset_chunk = NULL;
++	asoc->strreset_outstanding = 0;
++}
++
+ static void sctp_update_strreset_result(struct sctp_association *asoc,
+ 					__u32 result)
+ {
 -- 
 2.43.7
 
