@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789361;
-	b=OEWi0mRDZkrNbOyBk01NqJLkMT4Nk/okDD3UkdRsJnd4Ow5hkjGx0J9dz9NH/KnXYNR8
-	 buM7erOz6WIOaq3WJ1sV5kkibabyWcf/++R0bHHAerrWSI3Pt7rujAevL9VsQtDS9RU7z
-	 b9tlJR8Rc/Athyn1uwxysZWIrNxD8m9mGecZVnwyw+LRVLJaO9EIW30X+64PhCjKvT2IY
-	 LVY0LltPeVYCMevvfSb7L+2WrQ++TkJbnJKDxCIhHzfq6h7DAcsxNlm/xlXTjJcNwwQZx
-	 YTaOcrzsJU6D2qjpr02wLqrp0abSbESO/yAvfZXGpmvOLxAkIjCX4JaTKotbEZVLxew==
+	t=1796789367;
+	b=sEOsK7bY1v0U7nrky2iDSh4M0k82df8YeiV/xJki+nrUALz5T9qDd96UwvEg4Py9jV5h
+	 SgDZMMt8TNwgw236J9HVgs31Hh1pqiCL+jlWMDbkl4K1BYd5CZ5i2ukPYByJZ7KSmPzRm
+	 I56jbgOIs0CYjFSQ7/a+RODxdNNv+NtU9jZ7iu6mGrvWtE9T2OURcwx/f3WRHqenMtVhz
+	 eeumaQ8PesPHag5qO/5ObGxwOCZJhNRoM0el7B9dQ7635/soaFo4hLqu83OTPmKJJiPbs
+	 XZRhR7Nc36Fcl7ghghqnfhTUeDKasyH4eX7FiQHnz4ODgx1Bhi7lf5RASlG87Xbe+AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789367;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=JsDrg0oVjoAUby1xyRpbhgj/DqJbwd2whUsw5hIx0iQ=;
-	b=M3ebVmyUPAHtqK1tsMoSDEg/pXKaVBxqdE7Kuaod65iFb1mmPn7AlfQ52jiHpUCT6BBA
-	 0AvCSOV24bTMMwyn+H2qkkpacN55SnoYTEwAcDja/phUlEEUQU1n0vMS9k3wRuVczY4in
-	 tHXl893qw2ZbrQdiZBW2OLs84VGyYNKR/4PFbAHIxJvMLFN+aQ0ZsIqbLp2/CGuU0FLBy
-	 D/a8wrZ97e0nJgkU4y4d3ulWkifJPArSQD5d2ZLP52WI/tB1oI83wDoNLGi5dX2EXX+xN
-	 YyqHIULzPE+XRIDkTNqhQ6NcIGT5RvjvmSF0UTv137NjCaWOgJDkUapOGu032OVTIHg==
+	bh=aSeWzkqorIFiOArxlidJ6+ctSwv6IYAMGTMELqAtabk=;
+	b=yXALDVMbRcppcBMfty817HsZXl4cJsT082xujZEe/D6lDWZVM4pRE/drSybrEyYomSUu
+	 GFTigSHxgJR7/U1cT2pQxvJz9p7KxaE0PMavBlLPj3yJ98P4PpGrdAzThikSBJKBcNQAA
+	 rcIqMa8vwd57JjxeSBLLXY1Ssx+f8dGgaskh1y8L2Z7HrOYvr5wQ+uAXu+GJ692m9CgEr
+	 mxg2tXqtloHUq7Eb6t1jBEJw8qhNzByeCfyJrkuwulJR+AYMGSQ7Z8zseqAXlOL4h8MJV
+	 i49cv4sIRaUu2ZQ26EgwKdMCnD9DrVHuegoQ9bk66zqkturSA5NhdNWbt6MM3O2McXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Du7emSVi;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JZPml0HO;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37352606A689;
-	Wed,  9 Dec 2026 04:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37352606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981F5606A686;
+	Wed,  9 Dec 2026 04:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981F5606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Du7emSVi
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JZPml0HO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796789359;
-	bh=0Rbhf2FQBTvlU2gSWpPEiWVHwljK4IHDDkdVGAoGuN4=;
+	s=mail; t=1796789365;
+	bh=Vhehtw6l8Pe6TUmD+qCUlHg5yeRXWnDxyqWhbGwKH+0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Du7emSVizG2iSrAbRbLUobZpeau0O/LNkmrXjEt1YcAnGBiIQ21xypxM86gKSKtA8
-	 QUZRPxcX926J6rVZ7/JBbVFTLXEOr4R7LNQzOE/n0I4jVdSfEFEfj32NmugcD/Tz04
-	 ev5POzSpyvdpi9RGCbRc9jlhuwP+fILPxoEVkmzxZNcaaCDFUtH4nljF2f7Ek+hlGp
-	 fH8jKa/Vh796rRE/cRvdW5iGM8cb07jSyqbdcL9GRrk4j09rxH4/hIy71W3GoHjY0f
-	 d5P33fYW5V/716qYuqOH2IlRt7SZHtiEBy7BQXn71Lv1XodSN3C5c5fEYmUuuSNlNl
-	 OxPyprmgITSJQ==
+	b=JZPml0HOwzagz/PCOu/56zoVr/RoXSARtICsLECjgElOn4Dgwiu4rZ8b1lim6YKgw
+	 UAXiBT2j20aAyU01Yt28GwDaxUFBqriPcKi6xlbxBOLkFHmAy3lmFT+PhIi7Ylsy9P
+	 1JHJSGXpbXyhkroBLLgdBLaYJoZupXlxR8mEklm3Kg1OckRLCql/iuF/AWPKnWUgOm
+	 gBxC4ONIJ+DWGbRv7WJHUmX/iUJqbSZ/+NVge4v7aJNdT47wq/FMAhtnJK0rS3X5Wl
+	 MnQiOAwJrz0FPfovg9hpnZjGiUBhvxYgvOv7zqrlpGe2dGkz8+7cp8E1uOyemJMp3h
+	 2gEGqz76ninJQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6C14F17E0D65;
-	Wed, 09 Dec 2026 05:09:19 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CE3DA17E0FC9;
+	Wed, 09 Dec 2026 05:09:24 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 06:09:04 +0200
-Subject: [PATCH net-next 03/23] net: phy: as21xxx: Reject out-of-range LED
- index
+Date: Wed, 09 Dec 2026 06:09:11 +0200
+Subject: [PATCH net-next 10/23] net: phy: as21xxx: Drop redundant goto in
+ match_phy_device()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-gen2-v1-3-f38c790f65bb@collabora.com>
+Message-Id: <20261209-as21xxx-gen2-v1-10-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 In-Reply-To: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -80,75 +80,31 @@ Cc: kernel@collabora.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The LED indexes are zero-based, so valid indexes are strictly less than
-the number of LEDs, AEON_MAX_LEDS.  However, the LED ops only reject
-indexes greater than AEON_MAX_LEDS, which wrongly accepts an index equal
-to AEON_MAX_LEDS, one past the last valid LED.
+The error check after the last aeon_ipc_noop() call in
+as21xxx_match_phy_device() jumps to the out label, which immediately
+follows it.  The goto is therefore redundant, as ret is returned
+unchanged either way.
 
-Such an index makes VEND1_LED_REG() compute an address outside the LED
-register block, and overruns the led_cfg shadow array.  A bogus LED node
-in the device tree can then cause reads and writes of an unrelated
-vendor register, as well as past the end of the driver private data.
+Drop it.  No functional change intended.
 
-Reject indexes greater than or equal to AEON_MAX_LEDS so that only valid
-LED indexes are accepted.  Since this is a hardening change only,
-backporting is not required.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/net/phy/as21xxx.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/net/phy/as21xxx.c | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-index 8f8fe3c63b35..0a64a9d6e1fa 100644
+index 3ba123a252e6..7cf49ee54ee6 100644
 --- a/drivers/net/phy/as21xxx.c
 +++ b/drivers/net/phy/as21xxx.c
-@@ -1081,7 +1081,7 @@ static int as21xxx_led_brightness_set(struct phy_device *phydev,
- 	u16 val = VEND1_LED_REG_A_EVENT_OFF;
- 	int ret;
+@@ -1252,8 +1252,6 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
  
--	if (index > AEON_MAX_LEDS)
-+	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
+ 	/* ...and send a third NOOP cmd to wait for firmware finish loading */
+ 	ret = aeon_ipc_noop(phydev, priv, &ret_sts);
+-	if (ret)
+-		goto out;
  
- 	if (value)
-@@ -1102,7 +1102,7 @@ static int as21xxx_led_hw_is_supported(struct phy_device *phydev, u8 index,
- {
- 	int i;
- 
--	if (index > AEON_MAX_LEDS)
-+	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
- 	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
-@@ -1118,7 +1118,7 @@ static int as21xxx_led_hw_control_get(struct phy_device *phydev, u8 index,
- 	struct as21xxx_priv *priv = phydev->priv;
- 	int i, val;
- 
--	if (index > AEON_MAX_LEDS)
-+	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
- 	/* Report the shadow copy, as the hardware may hold the events reset
-@@ -1143,7 +1143,7 @@ static int as21xxx_led_hw_control_set(struct phy_device *phydev, u8 index,
- 	int i, ret;
- 	u16 val;
- 
--	if (index > AEON_MAX_LEDS)
-+	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
- 	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
-@@ -1172,7 +1172,7 @@ static int as21xxx_led_polarity_set(struct phy_device *phydev, int index,
- 	u16 mask, val = 0;
- 	u32 mode;
- 
--	if (index > AEON_MAX_LEDS)
-+	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
- 	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
+ out:
+ 	mutex_destroy(&priv->ipc_lock);
 
 -- 
 2.56.0
