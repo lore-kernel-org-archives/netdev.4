@@ -1,76 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788066;
-	b=fhoxLgqV9Gfa7ZdTDDJM446GonKBcMtc6okIORTvferonUQYMGYw4hzSGFwJadCbpn5h
-	 VYXRGDTG1z4C1Lp3cTN3Gfz/vrRDaSxAOg7xz/he/cPZMIaE5ynkgIgyp2NcTkWgnluhk
-	 NNYPONbowLcVDEhr1FFtAXJzYbV57OHWoMQUuvvXOPOJBAhegpIr34gu2jVCnnoUWcx/z
-	 BuiGhoIJy7j9t7WsmG7N1mRvxhYLvo4OLE+a9gOu01tomxvi/pCU8fsso0fCIV2LxGpM+
-	 3/XL8DQ/fsSjFFHRYz7nS+S0pKUTaexDMBznWIdeS3/wMuz4jmGFQ345tdFzCclIC8Q==
+	t=1796788130;
+	b=tgKxpIacdjOX5hqriOt2MjgoL2xanxhNcUVh92bcsJpSTLYObmkQLF7htnRDB1TeJ5hg
+	 CzKE7G/wOpQIeZizSq6Le9b2lk4em00VzEfKFahvC0RujH9mroqhx+LJKp9f1ZzxDOsgH
+	 RSdSbOMccFE0BZ3fzrlzXMHMIMAKB4k2jsQVAutiVqQi6ffZrXtZeWCaZnkJnAtZc1rl7
+	 xla4rY+00pmJdJF/FIrv7SKUUgll6KMrvrE12px5eYzIie1/fuVmvlFwCtwYFgD72pZAm
+	 LMRLE9UQwshHpkTdqM02iir38i+BqbHJlVezi5MpZwnsONBK9Qrlruti8H5qlCUh/Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788066;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-	b=teEeZmapSZdYH9hGMmaRy5ZYmLF8OMxNMW3Yi/8G1aD4Eq2+cA20Wt/7BLeOsZs5ze6C
-	 6u8OSnxpe920CJAvPqxdW72fUHR9r1nXr6vpcIIgVwfOX7pm/Y7A9LvpptrhcjBKD5SJc
-	 bx5KiknNYInz/h3J6ITSVySlvtrLlUbKxfyUEHTZ+/oUnLp9NVQ+BrH3wYwbLpJ3ZcnrR
-	 NNrKanDFpgWdjVZxAyXXdoxaE+iR/LkPbcXZRTtKPcxf6Ki1p/qAcEAtEAIGgqJPcP3Sn
-	 JdzrryrZiIhj7V6xIi2EtMQWrQAIUc06mOme3jaceC5HAwhhNKQ+fbv5bwrQq/8w7QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788130;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-CM-DELIVERINFO:X-Coremail-Antispam;
+	bh=JZ6xCpf/NHxcTRHQl5R05a+mraiewIhyd67GeigBGYA=;
+	b=mE70LBBQOMy2YhGqXpRjVr25DL7+NFdqP2e/YvcZ4w9TzPyi61/al0RByZxZpMagK0sZ
+	 AEK+O3IXGs/LkbjRdb5IPagsy7Np353Km3uTvp/dhAvEkVYH1+sl3QqZHh+7TW3uWJa1U
+	 JtnU/k6YQVGFiCoo/nUXZIG65yZPWl6jWkcATY2JdnJiE1Qhj+0fBIEvIF/h8z2jbhoC0
+	 wFrszLeHyRqh12dvnmD3COp3Qdq8kwNudqoNrfTtUakSr6eY4zBBj30LZqQ0HTiCWaon9
+	 Xo0eZn+D2kw1hVk1aClznCw0BIobZm5mRAH1yoiOjwovVQPTnbBzioL3GCMAnddynCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LwvbzozV;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02696606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02696606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=none header.from=zju.edu.cn;
+	spf=pass smtp.mailfrom=zju.edu.cn;
+	dkim=pass header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=gw2610 header.b=hxloVy5q;
+	dkim=pass header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=cm2610 header.b="Bo/s5bvK";
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4B39606A320
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:48:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B39606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=zju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LwvbzozV
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f33438950so57393385a.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:47:45 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=gw2610 header.b=hxloVy5q;
+	dkim=pass (2048-bit key, unprotected) header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=cm2610 header.b=Bo/s5bvK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796788065; x=1797392865; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-        b=LwvbzozVpOTvWpWNsDcgpoX9zbPqcZHCvzh4plyIAMkY0Gu01yTbhxVvi7s8CElXiK
-         LilevwesNQ9mbDie7IxXjgLtl1Lz4o4+ZAqMWEqNGFRo5d+i/Op80OEbZOMdMxkzfwst
-         /lcqmiZNb0cQnEVzIPbzDv4RyEOjEfVYo9ZPVGikvN6TY95A3WDM7qtNVemzrihYdqIe
-         sN2G0Sb+CdrVikzq0Izm9tEIBIpXfKV3xOubHaRWGQ2NuHGooqvJayCzCQWcsQrhmPIl
-         cZSPrZPujzs7CNlxyIppXoYOsWGuOAEMuYapN2LBWXVzjQCsauF6KZwKhTPj156sf7U5
-         zfaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788065; x=1797392865;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-        b=AOhXxsHo/aVeDT+45fTfUmfMIL6Q97WYQAlN0AftkIsmjJUoYgcryTBNGMuLhYVt45
-         uDYWPKBKXwjyKEjtU8RFzqKUMAyTgkORp0U91WTKfYwOa5sNGzNDDJjraia9ZWp9eMAK
-         QUaEdWDy5u/la0PiFfjHkOihPSL/m980L20CjiU4y4njGaLP5J9NTgArOY0lVpOuDjxS
-         hKvlQjJcza5S8kTeN+/XgF3hdLcEx7Nut2VtkN6veIyGGjMNyqzv4qXDgNveTI6YyA7T
-         BR8hZZvm16HyNQ9v4tENcM7s2+GtvRqUhw/9f/OOp04P6dR0DtyNvONWD2fGHeyE7Y81
-         cDWg==
-X-Forwarded-Encrypted: i=1; AL+hErFvmCeEFbSF1gD82ta8P7tRHm3HPvncvvllkPYH+3FbjtcnZ+rpo+WcOA4bmmz7lxImTbH/0gs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AinAP8q84AIlHjL1J65KtzsAJryhgHQLCWqdj7fcCFrpZvySJ
-	ubfVceeHyrpegFyKjWUjRUyYeYBnxhE+rYrfWSMNMpRpprWL5sr4e5ZIIcBE1T2n/LJEzydFUnY
-	Q7NGnrRoxzg==
-X-Received: from qknvq9.prod.google.com ([2002:a05:620a:5589:b0:945:c8a5:4543])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:280c:b0:94a:7665:6eac
- with SMTP id af79cd13be357-94ac2e889edmr291587785a.52.1796788064726; Tue, 08
- Dec 2026 19:47:44 -0800 (PST)
-Date: Tue, 08 Dec 2026 22:47:44 -0500
-In-Reply-To: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
+	d=zju.edu.cn; s=gw2610; h=Received:DKIM-Signature:Received:From:
+	To:Cc:Subject:Date:Message-ID:MIME-Version:
+	Content-Transfer-Encoding; bh=JZ6xCpf/NHxcTRHQl5R05a+mraiewIhyd6
+	7GeigBGYA=; b=hxloVy5qGDErKdz7SA5+UhzMEZqyNEovHfgwffg4AbBmU/BnOe
+	99gvjnzHmy7T5SCPArzi9DKjI5Tkh3uB++RlPJE74p6pyZSm5B/4fzLyJI5cCcLu
+	ZBBySD2VI4GjP3Q3IKZvkPhDz2tYAQdaBW6FuX1VvhFs+OJUJ9vBSPtk8=
+Received: from zju.edu.cn (unknown [123.60.231.41])
+	by mtasvr (Coremail) with SMTP id _____wA3EX6bzxhrg+1eAg--.3262S3;
+	Wed, 09 Dec 2026 11:48:43 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=zju.edu.cn; s=cm2610; h=From:To:Subject:Date:Message-ID; bh=JZ
+	6xCpf/NHxcTRHQl5R05a+mraiewIhyd67GeigBGYA=; b=Bo/s5bvKC5ONJWvxeT
+	hAlxH7YyZW1AHcNqgxKAWbIpLqW+Mvwzsu+Zir5FioTRbhjUv596Gdsf/cxvVO20
+	l7Sodx3W4alixakTQhgtSmlj1uBkoiwtMQg/3WCC0Zcq2/UX4yQejeKaWn3cK0in
+	4CwoHGT2y6iPiVUHG6dWGJB/J55tSgiUAa/6KiYaQ/XPNvV8urkSm96Ah7fnukfy
+	kB5mJ9qWiU7+WbdgLhXqiK2V0gGtk3b0iq34EyuZipIXR0LNB9lAav4mBFeOaSuR
+	MJX2uNt544vMamt/L4nZLHawRUOYC3PYzEvS1tjsHcaaazQzKWdHs/H7SoE+IU0X
+	vD+w==
+Received: from ubuntu2404-234226.. (unknown [123.60.231.41])
+	by mail-app1 (Coremail) with UTF8SMTPSA id yy_KCgAHF4SYzxhrdFNiAQ--.20198S4;
+	Wed, 09 Dec 2026 11:48:41 +0800 (CST)
+From: Lin Ma <linma@zju.edu.cn>
+To: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>
+Cc: netdev@vger.kernel.org,
+	linux-afs@lists.infradead.org,
+	Lin Ma <linma@zju.edu.cn>
+Subject: [PATCH] rxrpc: Return -EAGAIN when rxrpc_wait_to_be_connected() times out
+Date: Wed,  9 Dec 2026 11:47:27 +0800
+Message-ID: <20261209034727.3119489-1-linma@zju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,76 +73,65 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
-Message-ID: <willemb.b3adf29f006d@google.com>
-Subject: Re: [PATCH net-next v5 0/4] TCP Prague preparation series
-From: Willem de Bruijn <willemb@google.com>
-To: chia-yu.chang@nokia-bell-labs.com, emil@etsalapatis.com, 
-	martin.lau@kernel.org, ast@kernel.org, kafai.wan@linux.dev, 
-	bpf@vger.kernel.org, willemb@google.com, horms@kernel.org, 
-	linux-kernel@vger.kernel.org, kuba@kernel.org, netdev@vger.kernel.org, 
-	pabeni@redhat.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuniyu@google.com, ij@kernel.org, ncardwell@google.com, koen0607@gmail.com, 
-	g.white@cablelabs.com, ingemar.s.johansson@ericsson.com, 
-	mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at, 
-	Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com, 
-	Jeff_Howe@comcast.com, srichard@netapp.com
-Cc: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yy_KCgAHF4SYzxhrdFNiAQ--.20198S4
+X-CM-SenderInfo: qtrwiiyqvtljo62m3hxhgxhubq/1tbiAwEOEmsPex8V3gATsG
+X-CM-DELIVERINFO: =?B?u1ep+gXKKxbFmtjJiESix3B1w3tPqcowV1L23Bze5QtIr9Db75bEBiiEybVhThS0pI
+	APHo/Dj03YD8CGyP9hjhOn6iDcwVwv0zmr3OKXrx1H2xNs5+yKSld9IpgNWsTQicJlzBgm
+	9Ukpk7Pte8CNYnPVS0yeK1Cy8ujZ4g3EnVDBzghdlDLuZi0zjOJRuW0AkWXhNw==
+X-Coremail-Antispam: 1Uk129KBj93XoW7Kw4kZFyDtry5ArWUWFyxXrc_yoW8JFWxpr
+	Z0qF47Jrn7Ar1IvF4xCFWkuan0gr4kWFy7WF1Y93ySywnrtF93GFy7Ka9xt3WayrZ7J3W8
+	WFsaq3y3AFWqywcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvvb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IE4IxF12IF4wA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AK
+	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
+	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAF
+	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0Y48IcxkI7V
+	AKI48G6xCjnVAKz4kxMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I
+	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
+	WUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
+	cVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
+	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuY
+	vjxU72NtDUUUU
 
-chia-yu.chang@ wrote:
-> From: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
->=20
-> Hello,
->=20
-> Please find v5 of the TCP Prague preparation series. TCP Prague will
-> be submitted as a follow-up series.
->=20
-> This series includes:
-> (1) Export CE information in rate_sample through acked_sacked_ce;
-> (2) Rename the ECN transmit helper to better reflect its behavior;
-> (3) Add TCP_ECN_SEND_ECT_1 to allow congestion control modules to select
->     ECT(1) after ECN negotiation;
-> (4) Add an MSS ceiling callback to allow congestion control modules to
->     limit tp->mss_cache.
->=20
-> Changes since v4:
-> - Rebased onto the latest net-next tree
-> - Clarified acked_sacked_ce semantics for AccECN and RFC3168 ECN
-> - Added detailed documentation for ECN transmit helpers
-> - Clear TCP_ECN_SEND_ECT_1 when switching congestion control modules
-> - Move mss_ceiling() handling to tcp_sync_mss()
-> - Document mss_ceiling() semantics and add reference material
-> - Add BPF support for mss_ceiling()
->=20
-> Please refer to the changelog in individual patches for further details.
->=20
-> Best regards,
-> Chia-Yu
->=20
-> ---
-> Chia-Yu Chang (3):
->   tcp: rename ECN transmit helper function
->   tcp: add TCP_ECN_SEND_ECT_1 flag for congestion control
->   tcp: add MSS ceiling callback for congestion control
->=20
-> Ilpo J=C3=A4rvinen (1):
->   tcp: export CE count in rate_sample
->=20
->  include/net/tcp.h     | 15 ++++++++++++++
->  include/net/tcp_ecn.h | 47 +++++++++++++++++++++++++++++++++++++++----
->  net/ipv4/bpf_tcp_ca.c |  7 +++++++
->  net/ipv4/tcp_cong.c   | 16 ++++++++++++---
->  net/ipv4/tcp_input.c  | 36 +++++++++++++++------------------
->  net/ipv4/tcp_output.c | 29 +++++++++++++++++++++++++-
->  6 files changed, 122 insertions(+), 28 deletions(-)
->=20
-> --=20
-> 2.34.1
->=20
+rxrpc_wait_to_be_connected() loops until the call leaves
+RXRPC_CALL_CLIENT_AWAIT_CONN, calling schedule_timeout(*timeo) on each
+iteration. When rxrpc_send_data() is invoked with MSG_DONTWAIT or after
+SO_SNDTIMEO expires, *timeo is 0, so schedule_timeout(0) returns
+immediately with the task back in TASK_RUNNING and the loop spins
+without yielding or exiting.
 
-Please respond to the medium and higher sashiko findings
+Break out with -EAGAIN when !*timeo so non-blocking and timed-out sends
+return as expected instead of busy-looping, similar to commit
+8288ba942cfd ("net/smc: don't spin in smc_rx_recvmsg() while a pipe
+holds spliced data").
 
+Found by manual code inspection; not runtime-tested.
+
+Fixes: 9d35d880e0e4 ("rxrpc: Move client call connection to the I/O thread")
+Signed-off-by: Lin Ma <linma@zju.edu.cn>
+Assisted-by: Antigravity:Gemini
+---
+ net/rxrpc/sendmsg.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
+index 312be27ca75b..bdde532d8748 100644
+--- a/net/rxrpc/sendmsg.c
++++ b/net/rxrpc/sendmsg.c
+@@ -75,6 +75,10 @@ static int rxrpc_wait_to_be_connected(struct rxrpc_call *call, long *timeo)
+ 			ret = sock_intr_errno(*timeo);
+ 			break;
+ 		}
++		if (!*timeo) {
++			ret = -EAGAIN;
++			break;
++		}
+ 		*timeo = schedule_timeout(*timeo);
+ 	}
+ 
 
