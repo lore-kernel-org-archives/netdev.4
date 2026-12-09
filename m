@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796785670;
-	b=BeR4mB3qgcGW13ZG4UROEy0V/u8r5SPTNl1oy5fflOhcj8yXBQaOS+JZF0DG7mN22Ybn
-	 Kgl3VkTmmQR0MHeWilqNnrg+WsPdOEYPHgylRxxYmsnVd7F7zB0JpfL6ogfpThZtGrn1u
-	 tj4fM9mqthiqiyI8DAvctl5vdI1tcPEYY1EXeIu84WNnIqYz5PWdrDHoewP8QcbSnZDJ9
-	 8p7xy9kI76Uj6xPcZLX9tbYgc/if/tDL5QwTAVa2YW5O7Y3Zuqr/7MXwIb5elJvvo8J9c
-	 JC9apyCppswIhWDAsFhvoClOlarjJvhBKDrv8c2lp6whmhH2wySzc0XkyxMMc5rQ5Pg==
+	b=Ly9uPL4KS2b0OIlVBOfWcXHlynMSWisTDeiYbkcif3af+hhJSo8Ctle02tKVTu8JcNMp
+	 e0kzJJ8J0OI5LW8ENudqOb3tyAt1OAqy1Qd5+/Exa9Uy1NUMsRqkFMw1Ce93MG3SGy9Ip
+	 Y9YpCT12/fkiRuOOGOALWztAaR5as7adyJReAc2xsKiVo2KGcRx62r5SBOwzk398suKQ0
+	 pYFvlVPU7JbpFdOBdTreW/foeL6Xasjt2fi1Fk46pvB2gNXL3HViALD29XmP0JpWSDeS2
+	 trHtTIHoAuFaQcC9jNZh9AosFnIVZjJ5waCOqbFe98myPN8LuyvYPW8iMeFuXE3J9gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796785670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=2RHN0BVpjy6RmF6vCSVCoEc8ZXdIpLFDF9CrDWyXl1o=;
-	b=TsOPKlBMAPSDHM1b4dTWeQ30UVwplWNsO/xKIW5hHt+LaOjfvxCBb037ByCsVXuO/O+G
-	 pREM1utdVdiTZ2o2Ej+YcizYJ6lddp7vxcnL2i2SLWY9DI7N6udCSAd2HfwMSxyNAPZvN
-	 mtcMgyF/SQhN9ZB57UI3U38Rm6Xj/tiV3PUM2maMnTs0APunowN/RqBTtCdpJqbQUHmks
-	 vkqPoas+a88XcsP3WWrMlgPHAOQxHtAbRmY6vbNNmv5PAzt/lXLq43WbmQh6VXkDqfix7
-	 hK0FInWJZQL3i82sZ16bWin9W6O8zhoyI04rfpZ4AcjCEIK5yMBIXuM+H3q5F7qU8EA==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZV2v5z7B45FbgUo6qOyZMeEjD5Hz6jFjPqvJXK8GfOU=;
+	b=WvqsBv6a/7ZDqk3+c90hMW/1hC7LUYabronpIBvMDAXCGZDTaE4/EnkmN0dKIJLGJ91+
+	 dA3rXHzfvdVRwrGWMvzrkdMa+BmY4sXO1JnVW7cq/qHJ15wKXMnjSJgdzWsSXk7dTwqbe
+	 NPsp+oa0jyBZUv4Vz8YHhUN2B6XjaGPkKxQOJar4LtEnigCKRcfBs+XRMNiuD6UYc8ryb
+	 7Nlm2DbuyXf+2RDY2Qe1+r+czwgAbhcoEd6r7MAP5iGh9Z1CXHWDByb+N1yougTfuMfkz
+	 fa7xxoK+LpCQvP1NppibJVqKFijK0c8HOTLVyjsJbCOJTbyND0R8hy5Jm459W5uZrfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BIRrIx+g;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0nZWIJX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B90606A320
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:07:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B90606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6441E606A334;
+	Wed,  9 Dec 2026 03:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BIRrIx+g
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5dd3ea77eso444176a91.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:07:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796785669; x=1797390469; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2RHN0BVpjy6RmF6vCSVCoEc8ZXdIpLFDF9CrDWyXl1o=;
-        b=BIRrIx+goqZU4r1P2DaRUNz6+/U0zznHna/uhBC3C+Pgq+DIUl1O7i27lSE3dC2qfc
-         dz/RugyDSVq/mVtD9g1t6U/Zcnf0L0AEtqmwE9W12/kPK2Xeab9FCxmC+FynzSnHtXEE
-         UNxDghw2R8JLMqu+eGXasj8DXwmfUNI4GKTpfsWsAvC0zk+CobiSBE5H9vhBnM7zk1O2
-         M4IogY0z+Ic7VUgttNMXuWZqOgpsUR9BX0cGU6RBZjHASH/JjDeJr+BNIcYd7E/FKvaP
-         4/SOolb4NUm+7isil3ln75iBmyOJGiqG1Bn0CvbG2JrDQeYwKM4O+S5xH8yKFtPivoPk
-         4zWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785669; x=1797390469;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2RHN0BVpjy6RmF6vCSVCoEc8ZXdIpLFDF9CrDWyXl1o=;
-        b=OVjPUMXuWC58Bo5BgKm4wWm99QsR5HeaydkWT29wxaw91vgO/1I3uDpwI5djHFh9Q2
-         iEzzhS3tw/I4Oy4dADZXVgJvZ8Rq8TVDVTlH0hSurbBmMTXoL8AArLDjAbRSA00s7GQs
-         Zd80jrtd1S7a+x82SgQbG6jkos/+WoUPXcn8M2mUbb0Cmcb2AHt6/EvThtv33+Tw6Jcs
-         Ywtk7zKwySbZ8W2sCVztVf7wc9L+FLItd9GLYOEt0pZ6/N37mZuF8DwmQW82Tj++93YH
-         +GB5m6zXOTZgqBNYYjEeW04ivEYr/NR8oyNKYbGgwwCJYQ7a1IqFUADgO8oUnqCjO9Kc
-         eB0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEOAy6jkOAuL0CGEeeIaJL6nseQB5YP4welDts0ceV/SSxO5gjrUI8mkuD17+OT2L2TMTQ99dg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtmOfb4pTc/7iWBXUkjaKBAGz7kUI8ZfaVgoQzHFgCdO4C/If8
-	iSex8SvaIKEoOjyr+RumOAFp06DYez8QeJxha6Jh7xcLJMzz2eu/tjNFAbB76MTnubhr8B9fpeG
-	J09WJKQ==
-X-Received: from pjgg5.prod.google.com ([2002:a17:90b:57c5:b0:3b4:d24d:f77f])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3b4b:b0:3b3:c00e:56a7
- with SMTP id 98e67ed59e1d1-3b86f6dc605mr1516278a91.42.1796785669098; Tue, 08
- Dec 2026 19:07:49 -0800 (PST)
-Date: Wed,  9 Dec 2026 12:07:17 +0900
-In-Reply-To: <20261209030745.2198852-1-kuniyu@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0nZWIJX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4574C1F00A04;
+	Wed,  9 Dec 2026 03:07:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796785670;
+	bh=ZV2v5z7B45FbgUo6qOyZMeEjD5Hz6jFjPqvJXK8GfOU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J0nZWIJXK6a0KOjuR65hzX2TKzBAuSiTvvbDkEahH/KX72YV+rimsE/6hL0p1C4WK
+	 nKj2022FJUBJXeJGhKxwTqim3Ap+NncASUkeuIZDvM+1MojSfC0uk9ZAWob8jrtL/2
+	 q10YI/hAYd+6M/5PXkjmo8gZD7GrNcUJWH11c916dtmKqFWbXqguCRZV3daPRsA+Zr
+	 cpTHZReacPC41dNcwWzRfYSchpL1ArNIWjnE/HFLnQla5x+qRWN0k3uwnjNx+rsMor
+	 QFDPFumAGAdHrRR7nLb7AExdqIOht57dnb3AJ6KKKyVRWi3IkZMNah9uK8qvra2Z6o
+	 29BIgW5zsj1DQ==
+Subject: Re: [PATCH ipsec] xfrm: set the inner transport header in BEET mode
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, cratiu@nvidia.com, ilant@mellanox.com,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev
+Date: Wed, 09 Dec 2026 03:07:48 +0000
+Message-ID: <179678566882.3148.4137738007858492267@kernel.org>
+In-Reply-To: <20261206230503.627379-1-julius@bairaktaris.de>
+References: <20261206230503.627379-1-julius@bairaktaris.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,57 +62,158 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209030745.2198852-1-kuniyu@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209030745.2198852-3-kuniyu@google.com>
-Subject: [PATCH v3 net-next 02/10] tcp: Don't call get_random_u32_below(0) in tcp_plb_update_state_upon_rto().
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org, 
-	"Jason A. Donenfeld" <Jason@zx2c4.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-Even when net.ipv4.tcp_plb_suspend_rto_sec is set to 0,
-tcp_plb_update_state_upon_rto() calls get_random_u32_below().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Since the cited commit, when get_random_u32_below() is called with 0,
-it falls back to get_random_u32(), which results in [0, UINT_MAX].
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Then, plb->pause_until is set to a random value, which is normally
-cleared in tcp_plb_check_rehash() while tcp_plb_suspend_rto_sec stays
-0, but can pause PLB unintentionally if the sysctl is raised later.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Let's not set pause_until when tcp_plb_suspend_rto_sec is 0.
+- [Medium] In xfrm6_beet_encap_add() (net/xfrm/xfrm_output.c:374-376),
+  and in xfrm4_beet_encap_add() when the inner family is IPv6, the new…
+- [Low] The commit message names only f1bd7d659ef0 (2017) as the origin
+  and says TCP over a BEET SA 'stops as soon as the packets are GSO'.
 
-Fixes: 7f576b2593a9 ("random: add helpers for random numbers with given floor or range")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
----
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
----
- net/ipv4/tcp_plb.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+--
 
-diff --git a/net/ipv4/tcp_plb.c b/net/ipv4/tcp_plb.c
-index 0cc14cf41f8a..d101a424c444 100644
---- a/net/ipv4/tcp_plb.c
-+++ b/net/ipv4/tcp_plb.c
-@@ -100,8 +100,10 @@ void tcp_plb_update_state_upon_rto(struct sock *sk, struct tcp_plb_state *plb)
- 		return;
- 
- 	pause = READ_ONCE(net->ipv4.sysctl_tcp_plb_suspend_rto_sec) * HZ;
--	pause += get_random_u32_below(pause);
--	plb->pause_until = tcp_jiffies32 + pause;
-+	if (pause) {
-+		pause += get_random_u32_below(pause);
-+		plb->pause_until = tcp_jiffies32 + pause;
-+	}
- 
- 	/* Reset PLB state upon RTO, since an RTO causes a sk_rethink_txhash() call
- 	 * that may switch this connection to a path with completely different
+xfrm: set the inner transport header in BEET mode
+
+This patch saves the inner transport header in xfrm4_beet_encap_add() and
+xfrm6_beet_encap_add() unless a tunnel layer has already saved it. Without
+it, a forwarded GSO skb that takes the ESP GSO path over a BEET SA has an
+unset inner_transport_header. qdisc_pkt_len_segs_init() then drops it as
+SKB_DROP_REASON_SKB_BAD_GSO.
+
+> For a forwarded TCP packet that was never encapsulated it
+> is unset, qdisc_pkt_len_segs_init() gets a negative inner transport
+> offset and drops every GSO packet as SKB_DROP_REASON_SKB_BAD_GSO: TCP
+> over a BEET SA stops as soon as the packets are GSO, with or without
+> crypto offload.
+
+[Severity: Low]
+Could the commit message also mention the commits that turned this into
+drops?
+
+The Fixes: f1bd7d659ef0 tag looks right for the root defect. That commit
+added the inner header offsets for transport and tunnel mode but not for
+BEET.
+
+The drop itself only started with 7fb4c1967011 ("net: pull headers in
+qdisc_pkt_len_segs_init()"). That commit replaced skb_header_pointer()
+with pskb_may_pull() and SKB_DROP_REASON_SKB_BAD_GSO. Later,
+35d2d6e5ac0d22 ("net: reject a negative TCP header offset in
+qdisc_pkt_len_segs_init()") added the explicit check:
+
+net/core/dev.c:qdisc_pkt_len_segs_init() {
+    ...
+		if ((int)hdr_len < 0 ||
+		    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
+			return SKB_DROP_REASON_SKB_BAD_GSO;
+    ...
+}
+
+Before 7fb4c1967011, a negative inner transport offset only made
+skb_header_pointer() fail and skewed the qdisc pkt_len. Packets were not
+dropped.
+
+The 35d2d6e5ac0d22 message also says "the code that leaves the header
+stale needs its own fix", and this patch looks like one of those fixes.
+Naming both commits would let stable backporters see that the drops are a
+recent regression exposed by the qdisc change.
+
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..e52d924fe8798 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+
+[ ... ]
+
+> @@ -367,6 +371,10 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+>  	struct ip_beet_phdr *ph;
+>  	int optlen, hdr_len;
+>  
+> +	if (!skb->inner_protocol)
+> +		skb_set_inner_transport_header(skb,
+> +					       skb_transport_offset(skb));
+> +
+
+[Severity: Medium]
+Does skb_transport_offset() always point at the TCP header here?
+
+For a forwarded IPv6 packet, ip6_rcv_core() sets the transport header
+right after the fixed IPv6 header:
+
+net/ipv6/ip6_input.c:ip6_rcv_core() {
+    ...
+	skb->transport_header = skb->network_header + sizeof(*hdr);
+    ...
+}
+
+ipv6_parse_hopopts() only moves it past a Hop-by-Hop header, and
+ip6_forward() moves it no further. For a TCP packet with a Destination
+Options or Routing header, the new inner_transport_header therefore points
+at that extension header.
+
+With x->sel.family == AF_INET6, XFRM_MODE_SKB_CB(skb)->ihl is only
+sizeof(struct ipv6hdr). The extension headers stay in the BEET payload.
+
+GRO still merges these packets, because ipv6_gro_pull_exthdrs() pulls the
+rthdr/dstopt headers. With no offload device, xfrm_dev_offload_ok()
+returns before it checks for extension headers:
+
+net/xfrm/xfrm_device.c:xfrm_dev_offload_ok() {
+    ...
+	if (!dev)
+		return true;
+    ...
+}
+
+So xfrm_output() sets skb->encapsulation and SKB_GSO_ESP. Then
+qdisc_pkt_len_segs_init() reads the extension header as a TCP header:
+
+net/core/dev.c:qdisc_pkt_len_segs_init() {
+    ...
+		th = (const struct tcphdr *)(skb->data + hdr_len);
+		tlen = __tcp_hdrlen(th);
+		if (tlen < sizeof(*th))
+			return SKB_DROP_REASON_SKB_BAD_GSO;
+    ...
+}
+
+With an 8-byte Destination Options header, the nibble read as doff is the
+top nibble of the TCP sequence number's most significant byte. The flow is
+dropped whenever that byte is below 0x50.
+
+With a Routing header such as an SRH, that byte is fixed for the flow, so
+the flow is either always dropped or never dropped. When it is not
+dropped, qdisc_pkt_len() is computed from a wrong hdr_len.
+
+Doesn't that leave the "TCP over a BEET SA stops as soon as the packets
+are GSO" symptom reachable for this traffic?
+
+Segmentation already handles this, since xfrm6_beet_gso_segment() skips
+the extension headers:
+
+net/ipv6/esp6_offload.c:xfrm6_beet_gso_segment() {
+    ...
+		skb->transport_header +=
+			ipv6_skip_exthdr(skb, 0, &proto, &frag);
+    ...
+}
+
+The same applies to xfrm4_beet_encap_add() when the inner family is IPv6.
+Transport and tunnel mode take the offset from skb_transport_offset() too,
+and have the same problem.
+
+Would an offset that always points at L4 work better here? For example,
+skb_checksum_start_offset() for CHECKSUM_PARTIAL GSO skbs, or the offset
+past the extension headers.
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206230503.627379-1-julius%40bairaktaris.de
