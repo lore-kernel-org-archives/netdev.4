@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811545;
-	b=vcz5TenQySVpS1FrTc0vU9Qme1ADxfm1NZ03fQ59268zRzM3O+Q9gh2VxuVVziT0S0IS
-	 IWdmBtZc/S/kehgLpIllvS0czxiBbs9fUb5UE4W0VPQ4kRH+7cREqIzWntntroBXgf2VF
-	 VtErdoRDAAlbqwLmuAbuFhaKIRAKzeGutMbL5cGHXnoXhVUecchxmO64t3GENIMnKqr4H
-	 qDkxYqBc6dAxBzwo5d6clW04+X8AL6JGKDZHYmzM3KORM9t9arI0RZSpenDoKSKHKmXYN
-	 9tlGg5DaaLQP6rcOC+QEq2FsXW/UwyHQAIq0u7/ZTXJSE2uWzPeydGsV7qZ2AIDDXjQ==
+	t=1796811551;
+	b=DnsF1UXRQ3vyy7V/0Lm/Vwgolo6hBQlgWKJrY8dvaFudETIVKM13GqcQ547/F8G7Modl
+	 fjxNpk5RwaZnGM/2LCk1YVQLFroBrsr1nHaQ2bIfslXxQQL3Dhiq1FLSU+E/SgYzdGOrm
+	 Ot/CkKumi2gTmCHknUpUSyoWaYb2dw2FHdCRlRrjiXsoy7q6jxiNb+BlynspvX2xTicMc
+	 qBknfqoTE8U1bMIGpiXWWq66b0XHkCYd/ttXKx2Zb3DKV55y7HZId5kCRmp0fqUQ2hvaV
+	 F+GF2bQKkq9sJQoPn9E30c7Lt/9v1H6PtI5Izvm5njGLzy+RUBB7vfS0ouThdkIeIFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811551;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gh6ezY/v1MVzth8bU1xwDQtIM1bNRCJ/tRlEpjSu4dM=;
-	b=eg9+tDxrrX8grWBJsQM5CJRaAsuCWzIavle/wviZwKo1M32lfwVDGo7Wnw/4H2xHbf11
-	 FrPAVZCQy343jXVNNStY+aJGMBtt4W/uXxWO8FGBGYDW5Ww0DFurWDh6VG6pb8wLg4h3s
-	 cgFBuv9CCBcP7q0MCtPOK7FwRNwJvvl96Tbdj3x72BIwA+yiVZFtdHe84RaDYr0IXVAes
-	 /967P79/k50zrM2mYhu4oxk2Od0jcAWLDi15Jq5r1q/h3KBZYAU3Jop64/ZvzmXxm+/Wz
-	 IMvIxuyoQir69ziG4Cs9Zw8KhYnElbOn7fOoI5DdQ4d+FCYnWd4KsOttTyAaFnq4xUg==
+	bh=eMJSmOucACLcgoHW/1OP9FmOt4PDHngqZeQvZYRPiOU=;
+	b=VlTdgS8rSAuqp2y722WNGyWEpDwUgRqEixhHGDtnsWBsac2sXXTUt+wQrtmAdWKCzenj
+	 Lb55r4Cae/qNRsKBMCulb5AwndRPH9hFJr07oK4LgodXMSPF8yPAbgp/Ar5rjZatO8WZ7
+	 XGfCbzmyiFJaZ22ckYgQibCLwIB20nYMSNV733+47rbzMrTtn3nxwvcU/VwX+d47jo9zn
+	 +aPVVR259KuN+X03UygLldi4M6cnQN2ojRnMcKrbvTe0e0Mfuo4xLm5ZmKoVn9hzf6Hkv
+	 L1c4chiS1DThp1k0ZG+lDHszL4YlUa68QWZffgpqHhgWadjXfeFt7/eSiqw1gHmq0bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6FBB606A336;
-	Wed,  9 Dec 2026 10:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FBB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 479B1606A696;
+	Wed,  9 Dec 2026 10:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 479B1606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 47D56C9361; Wed,  9 Dec 2026 19:19:04 +0900 (JST)
+	id 8C3D6C936D; Wed,  9 Dec 2026 19:19:10 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -55,10 +55,10 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v13 05/10] team: wait for senders when the device type
- changes
+Subject: [PATCH RFC net v13 08/10] virtio_net: validate checksum metadata
+ behind NSH headers
 Date: Wed, 09 Dec 2026 19:12:35 +0900
-Message-ID: <20261209.rfcv13.71530.5.zakinko@snowrabbit.org>
+Message-ID: <20261209.rfcv13.71530.8.zakinko@snowrabbit.org>
 In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
@@ -73,79 +73,90 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-A team device changes its type, header_ops and hard_header_len to
-those of the first port added to it, while it stays up.  af_packet
-decides from them how to validate the virtio net header of a frame,
-without a lock: a frame validated as Ethernet could then be sent
-through a port of another type that was just added, with its
-checksum offsets never checked against what that port parses.
+The checksum validation only finds a transport header behind IPv4 or
+IPv6, so a GSO packet with NSH in front of the IP header never matches
+and is dropped.  The stack can segment such a packet: nsh_gso_segment()
+skips the NSH headers and hands the rest to the GSO handler of the next
+protocol.  tools/testing/selftests/net/nsh_gso.sh sends exactly this
+through a packet socket with a vnet header, and fails.
 
-Write the fields with WRITE_ONCE() for the lockless readers, and
-synchronize_net() after the change, before the port is enabled.
-af_packet holds the RCU read lock from validation until the frame is
-queued, so no sender that saw the old type transmits through the new
-port.  A bond closes the device across the change, which waits for
-senders already.
+Skip NSH headers the same way before looking for the IP header.  Only
+IP directly behind NSH is followed; an inner Ethernet frame is left
+unvalidated as before, so it is dropped when GSO and gets its checksum
+completed otherwise.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- drivers/net/team/team_core.c | 18 +++++++++++++-----
- net/packet/af_packet.c       |  4 ++--
- 2 files changed, 15 insertions(+), 7 deletions(-)
+ include/linux/virtio_net.h | 41 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index 65ac25e97ae3..277c7146ece5 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -2319,13 +2319,14 @@ static void team_setup_by_port(struct net_device *dev,
- {
- 	struct team *team = netdev_priv(dev);
- 
-+	/* Read without locks by af_packet (packet_vnet_hdr_to_skb()). */
- 	if (port_dev->type == ARPHRD_ETHER)
--		dev->header_ops	= team->header_ops_cache;
-+		WRITE_ONCE(dev->header_ops, team->header_ops_cache);
- 	else
--		dev->header_ops	= port_dev->header_ops ?
--				  &team_header_ops : NULL;
--	dev->type = port_dev->type;
--	dev->hard_header_len = port_dev->hard_header_len;
-+		WRITE_ONCE(dev->header_ops, port_dev->header_ops ?
-+					    &team_header_ops : NULL);
-+	WRITE_ONCE(dev->type, port_dev->type);
-+	WRITE_ONCE(dev->hard_header_len, port_dev->hard_header_len);
- 	dev->needed_headroom = port_dev->needed_headroom;
- 	dev->addr_len = port_dev->addr_len;
- 	dev->mtu = port_dev->mtu;
-@@ -2364,6 +2365,13 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	dev_uc_flush(dev);
- 	dev_mc_flush(dev);
- 	team_setup_by_port(dev, port_dev);
-+	/* The device stays up across the change, unlike a bond, which
-+	 * closes it.  af_packet decides how to validate a frame from the
-+	 * device type and keeps the RCU read lock until the frame is
-+	 * queued: wait for such senders before the port is enabled, so
-+	 * that none that saw the old type transmits through it.
-+	 */
-+	synchronize_net();
- 	call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE, dev);
- 	return 0;
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index f002c556004c..972f5f773f8b 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -12,7 +12,9 @@
+ #include <net/ip.h>
+ #include <net/ip6_checksum.h>
+ #include <net/ipv6.h>
++#include <net/nsh.h>
+ #include <net/tcp.h>
++#include <net/tun_proto.h>
+ #include <net/udp.h>
+ #include <uapi/linux/tcp.h>
+ #include <uapi/linux/virtio_net.h>
+@@ -114,6 +116,37 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
+ 	return disabled;
  }
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 329fdcc7e4d1..1f4f03cd60a0 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -2794,8 +2794,8 @@ static int packet_vnet_hdr_to_skb(struct sk_buff *skb,
- 				  const struct virtio_net_hdr *vnet_hdr)
- {
- 	const struct net_device *dev = skb->dev;
--	/* Neither RTNL nor RCU is held and team changes both on a live
--	 * device: read each once.
-+	/* RTNL is not held, and team changes these on a live device
-+	 * (team_setup_by_port()): read each once.
- 	 */
- 	const struct header_ops *ops = READ_ONCE(dev->header_ops);
- 	unsigned short type = READ_ONCE(dev->type);
+ 
++/* nsh_gso_segment() gives up once the GSO recursion count passes
++ * IP_TUNNEL_RECURSION_LIMIT, and the IP header behind NSH counts too.
++ */
++#define VIRTIO_NET_NSH_MAX_DEPTH	4
++
++/* Skip NSH headers as nsh_gso_segment() does, to the IP header behind
++ * them.  An Ethernet frame or MPLS behind NSH is not followed.
++ */
++static inline bool
++virtio_net_nsh_l3_start(struct sk_buff *skb, int *nhoff, __be16 *proto)
++{
++	int depth;
++
++	for (depth = 0; *proto == htons(ETH_P_NSH); depth++) {
++		const struct nshhdr *nsh;
++		unsigned int len;
++
++		if (depth == VIRTIO_NET_NSH_MAX_DEPTH)
++			return false;
++		if (!pskb_may_pull(skb, *nhoff + NSH_BASE_HDR_LEN))
++			return false;
++		nsh = (const struct nshhdr *)(skb->data + *nhoff);
++		len = nsh_hdr_len(nsh);
++		if (len < NSH_BASE_HDR_LEN)
++			return false;
++		*proto = tun_p_to_eth_p(nsh->np);
++		*nhoff += len;
++	}
++	return true;
++}
++
+ /* Where does the L3 header start, and what protocol is it?
+  * With @has_eth, the frame starts with an Ethernet header, possibly
+  * followed by VLAN tags. Otherwise the L3 header starts at the network
+@@ -284,6 +317,14 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
+ 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
+ 		return false;
+ 
++	/* Here only: virtio_net_l3_start() is shared with the UDP tunnel
++	 * GSO checks, and a tunnel GSO packet behind NSH is not one the
++	 * stack segments.
++	 */
++	if (proto == htons(ETH_P_NSH) &&
++	    !virtio_net_nsh_l3_start(skb, &nhoff, &proto))
++		return false;
++
+ 	return virtio_net_csum_partial_ok_at_offset(skb, hdr_gso_type, nhoff,
+ 						   proto);
+ }
 -- 
 2.54.0 (Apple Git-157)
 
