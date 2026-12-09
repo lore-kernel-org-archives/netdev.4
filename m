@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826777;
-	b=jdYDkO+tc00vvKkBYuN1hyhiaeAsXd6Kk4uVqq25g3W8R8j71V8SSeJNpF1OeQgnPPuv
-	 UUvv4ix8wCdP9TccShnoqfr1zbF7mYmkQ4CDS/U6NPQ4/JAPiFQGSoMDb+VGsyJyl2oKy
-	 tfMdmKswewa31apD9EDDIZeeSKXNJE3ejAOBmXK+atDG730U9tJdbSBx2SGNV7+GpaAlh
-	 N+r70MpcmzcMPNTjyVYmXETBrBAw9Ze3OOaOMSG+G6nLOfQbmmXf8KQ8ItzUBm9Z0iGqN
-	 Mg4lGhJ5Ew0D7etb5GQL1b8eYzTSYP7yx3dHvvhtSvEB8pALX9pclDwFdONVrZxeykA==
+	t=1796826786;
+	b=XLiN1P+wr8nWBUlnHKsZmkUjoPk/dhGwc1VRucfXl9lKLmse9RrI7HJo91VkwWMVR82l
+	 sqEefM/NjJv9fNHema3pcgNnAYLM+a5pBbdAxQd3kkR9/gIUv6sSDVZCXkgMjxqwnIx2w
+	 gWCkLSoisoVmRGBvxFIWqR4rKX3rSRoR09gN20k0JH9SLERUsTjMA5MeqrY8irZgynnA4
+	 dvhh72WHxbrXjUw1af03DKFAbwvgvHDCgElAEX9AiMfrcfa+2GRLrk5D6Q2X4fiIGa4O1
+	 QbFsje12H6eu3K/EDmCWcNDdvoOfTGD30ArDrUwQNCqRzduHUSlZ/Y9qX0+4pYIHOUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826786;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=HKwb8THZvOnEBgOe7AMB8byA5clIpoT6EhrhVllWRk8=;
-	b=J/j8+A3FgRUE3H9+68bBqwoWcNStFY2EjxLrgZJwyq4aRQxAOgssNd13G5kYBvKYXBmj
-	 50HClTmIy47MAqqPIrzy/0tshmeRtNeXm66EZo/QjmjrMwIpMCdcH3c2D7mSSw2SDfnA0
-	 T1p2rpY8sQBpZ9mBhg2dFtjHYzBdZL9kUlDUvHG3O5IRmqoAaKkto4V3qaB/S9Mo5obQu
-	 r4MIGklvr9zafvnRnaUHdvCGW/XMdmJ306BouDL1a31KNsDx/sk5/exQcmG2LGLSbyHDo
-	 69WzIOkWO8yaCMXwxLzEcgpe4pTxuuFl8eeV+4Ih08pLjK0216NjxGsrDfp6YkO4pMQ==
+	bh=syLtcIfwgiiTlxI9902Jmaw8rHYFGJkXx0/4bGoaPkg=;
+	b=JEw8VUMzNtu1c9xdAAToJZu1r1Lvx40GKIlMnnP10BlV0VnU8+Zwh7AsAJHhVAWUP0O4
+	 wV9i4GQ9lo2BaDPGeoAtTBOMB9884EQ6//x8Q5RG2klc5uKyvAFwUV7RSKRNjUAHh1V5K
+	 zwWBFS38g+3BhbmoECOZSISAOvcpYzeNqoA/DNbmRUQmO1fZuD1+DVNMmvnmxS8bZleQq
+	 QaKYoXorywBFJyABumEvXM63YAUYVrHHPL0y3NWV9O6XZz6FLfh9emkpIx4vzo0V9sArI
+	 sf+ylKiUL8ZNt/hY8MW+Kw9gYtG/aL+wLcNSWKwFwuwQjvkIrRyYJ9v02tZssylqVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YrdtezFX;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UJcISL0I;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0B0606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0B0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D525606A330
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D525606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YrdtezFX
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UJcISL0I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796826777;
+	s=mimecast20190719; t=1796826785;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HKwb8THZvOnEBgOe7AMB8byA5clIpoT6EhrhVllWRk8=;
-	b=YrdtezFXX6D7WYYtsogGA6vuF6kW+gh7rn3iYzAyrh96uZgg9cc2GBpNYmR4tOvvhBwy3c
-	9V4EuUxoFnJwqK6yzOAjLguPZiYC80YvPrWBDFzbwLtZgcsn0jJd26042UYccbVPzw0lkN
-	MnxbMEYuBr39BNJi9h8Ry41Nz0mn2C8=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+	bh=syLtcIfwgiiTlxI9902Jmaw8rHYFGJkXx0/4bGoaPkg=;
+	b=UJcISL0I7HHmsZ9G8c9V7ijWwSNiAngEJK+O17lhgA/mCSsiOQsO+hW9ebQBqFd7wvx2e/
+	CiKi0njrTwzqiDqJnW7wL69SP3r3pX5UdiJ7gfkBXmZr64cUbbdbuSUBOpS6QlOWJeeVvp
+	+NZ1RlaSPZTqNy6BB3CE0rwsJXYcS1A=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-76-dPf7SIzXM5Gc12BtLMazsw-1; Wed,
- 9 Dec 2026 14:32:51 +0000
-X-MC-Unique: dPf7SIzXM5Gc12BtLMazsw-1
-X-Mimecast-MFC-AGG-ID: dPf7SIzXM5Gc12BtLMazsw_1796826761
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-453-uLzm21i1OnGno_RfY4OxCg-1; Wed,
+ 9 Dec 2026 14:32:59 +0000
+X-MC-Unique: uLzm21i1OnGno_RfY4OxCg-1
+X-Mimecast-MFC-AGG-ID: uLzm21i1OnGno_RfY4OxCg_1796826770
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DC32E185FBB5;
-	Wed,  9 Dec 2026 14:32:40 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2E9FD185BD4D;
+	Wed,  9 Dec 2026 14:32:48 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A88CA1956068;
-	Wed,  9 Dec 2026 14:32:33 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 643721956064;
+	Wed,  9 Dec 2026 14:32:41 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -89,11 +89,10 @@ Cc: Petr Oros <poros@redhat.com>,
 	bpf@vger.kernel.org,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
 	Ivan Vecera <ivecera@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Rafal Romanowski <rafal.romanowski@intel.com>
-Subject: [PATCH net v3 05/10] ice: report VF tx_dropped with tx_errors instead of tx_discards
-Date: Wed,  9 Dec 2026 15:31:45 +0100
-Message-ID: <20261209143152.1367868-6-poros@redhat.com>
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net v3 06/10] ice: keep adding MAC filters after one that already exists
+Date: Wed,  9 Dec 2026 15:31:46 +0100
+Message-ID: <20261209143152.1367868-7-poros@redhat.com>
 In-Reply-To: <20261209143152.1367868-1-poros@redhat.com>
 References: <20261209143152.1367868-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -108,28 +107,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-ice_get_vf_stats() fills tx_dropped from eth_stats.tx_discards, which
-ice_update_eth_stats() never updates because the GLV_TDPC register it
-would come from is not implemented in E810 hardware. The Tx drops of a
-VF, such as switch drops on an anti spoof violation, malicious driver
-drops or TTL expiry, are counted by GLV_TEPC into eth_stats.tx_errors
-instead, so the VF always reports zero dropped packets.
+ice_add_mac() returns as soon as one entry of the list fails, including
+-EEXIST for a filter that is already programmed for the VSI. The rest of
+the list is never added. ice_vsi_sync_fltr() treats -EEXIST as success,
+so the skipped addresses are considered synced and their traffic is
+dropped until they are removed and added again.
 
-With spoof checking on, a VF sending 60 valid frames and 30 frames with
-a forged source MAC shows:
+In a test that adds 50 multicast addresses to a port in a burst with
+the port MAC address in the middle of it, 19 of them were left without
+a filter.
 
-  vf 0 ... spoof checking on, link-state auto, trust off
-    TX: bytes  packets   dropped
-          3600       60        0
+Continue with the next entry on -EEXIST and report it once the whole
+list has been processed. Other errors still stop the loop.
 
-Report tx_errors as tx_dropped, the VF stats have no separate error
-field. With the change the same test reports 30 dropped packets.
+There is no i40e counterpart of this fix, i40e keeps its MAC filters in
+a hash with a state per filter and syncs them differently. It was found
+while building a reproducer for the MAC filter overflow handling that
+i40e fixed in commit e58872398684 ("i40e: fix disabling overflow
+promiscuous mode") and commit 7363115efb04 ("i40e: do not force filter
+failure in overflow promiscuous").
 
-i40e fixed the same issue in commit 50b2af451597 ("i40e: report VF
-tx_dropped with tx_errors instead of tx_discards").
+Commit bbb968e8b34c ("ice: Fix issues updating VSI MAC filters") dealt
+with the same problem for the VF MAC filter requests, which are now
+added one by one with -EEXIST tolerated, but left ice_add_mac() and the
+PF filter sync as they were.
 
-Fixes: 730fdea40bef ("ice: implement VF stats NDO")
-Tested-by: Rafal Romanowski <rafal.romanowski@intel.com>
+Fixes: 89f3e4a5b762 ("ice: Do not bail out when filter already exists")
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Signed-off-by: Petr Oros <poros@redhat.com>
@@ -137,25 +141,27 @@ Signed-off-by: Petr Oros <poros@redhat.com>
 v3:
 - no change
 
-v2: https://lore.kernel.org/all/20261207102028.1027184-6-poros@redhat.com/
-v1: https://lore.kernel.org/all/20261002130752.2597259-6-poros@redhat.com/
+v2: https://lore.kernel.org/all/20261207102028.1027184-7-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261002130752.2597259-7-poros@redhat.com/
 ---
- drivers/net/ethernet/intel/ice/ice_sriov.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/ice_switch.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_sriov.c b/drivers/net/ethernet/intel/ice/ice_sriov.c
-index c49f48b5ae38cc..81e955e345eaa7 100644
---- a/drivers/net/ethernet/intel/ice/ice_sriov.c
-+++ b/drivers/net/ethernet/intel/ice/ice_sriov.c
-@@ -1655,7 +1655,7 @@ int ice_get_vf_stats(struct net_device *netdev, int vf_id,
- 	vf_stats->broadcast  = stats->rx_broadcast;
- 	vf_stats->multicast  = stats->rx_multicast;
- 	vf_stats->rx_dropped = stats->rx_discards;
--	vf_stats->tx_dropped = stats->tx_discards;
-+	vf_stats->tx_dropped = stats->tx_errors;
+diff --git a/drivers/net/ethernet/intel/ice/ice_switch.c b/drivers/net/ethernet/intel/ice/ice_switch.c
+index d873eda9af8260..ecd021bbc98f89 100644
+--- a/drivers/net/ethernet/intel/ice/ice_switch.c
++++ b/drivers/net/ethernet/intel/ice/ice_switch.c
+@@ -3636,7 +3636,9 @@ int ice_add_mac(struct ice_hw *hw, struct list_head *m_list)
  
- out_put_vf:
- 	ice_put_vf(vf);
+ 		m_list_itr->status = ice_add_rule_internal(hw, ICE_SW_LKUP_MAC,
+ 							   m_list_itr);
+-		if (m_list_itr->status)
++		if (m_list_itr->status == -EEXIST)
++			status = -EEXIST;
++		else if (m_list_itr->status)
+ 			return m_list_itr->status;
+ 	}
+ 
 -- 
 2.56.1
 
