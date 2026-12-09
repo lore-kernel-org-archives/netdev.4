@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793645;
-	b=aTO2LsG7kdD5Whv3I16yuogExbvgLCOp/MqrM8q3KxSvRl785ZH+OfUrCT9ahOh0LeE8
-	 ySElATBqc5ZKW6ciVhZ+s95gAP3D+Ay4atvTjYmJpnvW2hud9+JQtfn39/+11RaLnCx/D
-	 LDFx1ho+e3o/WmHdCTbyAJZEkwp8Ww4Idm8shiv3kWf+uQYJASiRgWnLxI/4mgj3CsKkI
-	 Zpo27l/oCGEIBWOmvYOB8QFHsHDCZod+FSAjb7egLgMPiGZ3AxSgWnT3kOeK8zHNEhzrU
-	 Wwe/pdTPHr7DfP3VFfcnMHXqqOsNStS0anH0MRqF+MRaz6Tflxb/ZaFH+TK4NSTY4lw==
+	t=1796793646;
+	b=X5Q8xnQRv0EPmjdbP/mK8uLNErA4UPvLTMCY0+UroTyHZEqiRTxXGY6BrkUH6lmZP8iB
+	 v7S4isON3qI79WME4o1o7r6h+Qh8YV/QqFtARsOSXjtBs6RinK/4TXHWCdYw1YtCvnwus
+	 hrTtsYLbowz9P+fd4NGu0UeSZ+RRIEPx5WpmXDNE0ghQYPoo1Dny4d41dVavVKN0OoaE/
+	 /+F7ZYzm6YXBzYWXDjozRC7By2+VSw7AyAXp0CkddcRPRxlrtqGGPX+BJXEWg4xsfpDTV
+	 uUkN9ERgIaMkUw3ffJO2B5F2/Iz+3Qmy+tGB3j12L/TSmsJGvR5OeOjB/dsuvsHhkKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793646;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=K/XzcYqm6nEgufJWR1BPwndJSCqan+yZDJf5n32ge5E=;
-	b=sn+99QDRNEw9s2KxVebiXETY4ARyJQuhQ6Hu67a4pYRLguSuoQHwne8JayLaq2pVnDcR
-	 3KiH076HCTdD0wxzaKw3D0Bcf4L+yJpks7gQulV45iNneCkqEF3/X6XRe5xIJPgQA2HoZ
-	 Z+LNFRx0wB50toJkFo15pTPgzxejZSEnLd7SdTHFjMLCSYPKsIZa2sPNbeanq15x+A8NF
-	 Bw6xfGE0EVo5AXJXHi+BIKV3ECSMPI5wDcwkI61WmiOFHmHqwnbnJUEhHglMN6BpcqJee
-	 b8AZy1W0vbpu2FTqkcKzTefGUSFISg7TA0G8Ghpf2NKw8JX1IeZWX8i24uAvZDT8lkw==
+	bh=KLYMkPMhYyM98rE34t3GkP+HPSVwlTqvZtvhYnHSEH0=;
+	b=pJ5BejTeGMqpEeoHjZ6SZpKXP/8J7/h/wDRmnr4ZkhHsYd92IuGqR0CRQFLnc2xnFmNV
+	 kItAdUthVbn8m4XZP3FHWQbI8u9ZizMrBxttK60O7pVs6MXHf2ldkVyYRJ+XLmOQy4S1/
+	 oyzZygI/y3j2x+rp+OCTMjohaDoW/rKbOlwGs843CLU0bLgH83v8foVrxHitpvJndFiPU
+	 0gtno87tF2/IFyDFbBDq064iLUYt/HGe8ymIkgLZ0b6haR4Oni8IPmKtrp5maQRuvfIqW
+	 /OHRMil7d2bc+PrRb1m4+MCjr2ZGYB+LxArwbMyxWCTldK2XXvqhajagGG8IJITD1jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGLmwaIp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0HBwlcb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB59606A681;
-	Wed,  9 Dec 2026 05:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDC7606A333
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGLmwaIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD561F00A06;
-	Wed,  9 Dec 2026 05:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0HBwlcb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CD21F00A17;
+	Wed,  9 Dec 2026 05:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793645;
-	bh=K/XzcYqm6nEgufJWR1BPwndJSCqan+yZDJf5n32ge5E=;
+	s=k20260515; t=1796793646;
+	bh=KLYMkPMhYyM98rE34t3GkP+HPSVwlTqvZtvhYnHSEH0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YGLmwaIptUC4qWcEi+HWPTdCb24WrmSfnPSOof98ZLG/7ws5K3Sq9nsjBamayUmSn
-	 4wUsXh2KSWgJtAD7K6cA1tZSX9OsaPtz571gxauP8jT0X20BBUPXdVQEurhw8KDUCL
-	 kagGdtHm6Yj6n0pdQCpwMwXNrc3NXxcndhCu3+hx2glrBHJgPzrSiHDXvZx+8LOzvc
-	 lmDGHWbdiIFiHQc7htcOlYcJ/UkCzUGA+9p2d6SyGYnLZAENL0/4o/DKvjvBBNsZ7r
-	 6GCMazTFpkvHY5P5gATgvEO3OV5x1ivDnI70escOxkCLQ1nEUpcdaPNHfNVFhheKLx
-	 /R9lKW8lUk6rQ==
+	b=Y0HBwlcb2QvkY4+NUJtfZs5+Uu07K7/d8N6DbUKPntkTaXUTNGec+a6hN6b6AbFv2
+	 VUZji8w8o39TyuzKy30TYhK5YfUIeP4l0CxZPxqTPg/uzYTzMjERgdoKL8/r4Y7E/F
+	 Lvez6f/zFBN3KKCxLAA9HUY1RKWjShYlyQ6S7ZisCCe73xg8WnwH8w0BMovErzzLAC
+	 2wtTUKpnRLvAYQtm+dZQv7Rx4+MxbfMOQ5JHsW5p50wGC54PFecPvun4P89IpwX5H0
+	 dW96A7NS6TJpVxtqYbwnSF/9+UR0p4Ip+bXxTfIE1UdDcle4924p6HgyMp5P8BhxhI
+	 pPCDhTaou91cQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BE93808236;
-	Wed,  9 Dec 2026 05:20:44 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59D8A3808236;
+	Wed,  9 Dec 2026 05:20:46 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,37 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net V3] net/mlx5: Detach auxiliary devices on attach
- failure
- during load
+Subject: Re: [PATCH v3 net] net/sched: sch_qfq: bound backward slot rotation
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679364340.1636849.15563771226215989912.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:43 +0000
-References: <20261202122425.3433355-1-tariqt@nvidia.com>
-In-Reply-To: <20261202122425.3433355-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, noren@nvidia.com,
- saeedm@nvidia.com
+ <179679364490.1636849.11386758893754553655.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:44 +0000
+References: <20261202091853.78490-1-ljp1205831794@gmail.com>
+In-Reply-To: <20261202091853.78490-1-ljp1205831794@gmail.com>
+To: Lin Jiapeng <ljp1205831794@gmail.com>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, paolo.valente@unimore.it, netdev@vger.kernel.org,
+ jiapenglin@tencent.com, corvus@tencent.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 2 Dec 2026 14:24:25 +0200 you wrote:
-> From: Dragos Tatulea <dtatulea@nvidia.com>
+On Wed,  2 Dec 2026 17:18:43 +0800 you wrote:
+> From: Lin Jiapeng <jiapenglin@tencent.com>
 > 
-> The device attach phase fails in mlx5_load_one_devl_locked() when
-> the first device fails to attach. The error path doesn't detach
-> the remaining devices that successfully attached.
-> 
-> Fix the above condition by properly calling detach on the error
-> path.
+> QFQ+ rotates a group's occupied-slot bitmap when an older aggregate start
+> time requires a backward adjustment. TencentOS Corvus AI found that a
+> crafted QFQ configuration and packet sequence can corrupt this state and
+> crash the kernel.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,V3] net/mlx5: Detach auxiliary devices on attach failure during load
-    https://git.kernel.org/netdev/net-next/c/a18be7d79cf7
+  - [v3,net] net/sched: sch_qfq: bound backward slot rotation
+    https://git.kernel.org/netdev/net-next/c/00f3452069c9
 
 You are awesome, thank you!
 -- 
