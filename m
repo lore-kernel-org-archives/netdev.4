@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793646;
-	b=X5Q8xnQRv0EPmjdbP/mK8uLNErA4UPvLTMCY0+UroTyHZEqiRTxXGY6BrkUH6lmZP8iB
-	 v7S4isON3qI79WME4o1o7r6h+Qh8YV/QqFtARsOSXjtBs6RinK/4TXHWCdYw1YtCvnwus
-	 hrTtsYLbowz9P+fd4NGu0UeSZ+RRIEPx5WpmXDNE0ghQYPoo1Dny4d41dVavVKN0OoaE/
-	 /+F7ZYzm6YXBzYWXDjozRC7By2+VSw7AyAXp0CkddcRPRxlrtqGGPX+BJXEWg4xsfpDTV
-	 uUkN9ERgIaMkUw3ffJO2B5F2/Iz+3Qmy+tGB3j12L/TSmsJGvR5OeOjB/dsuvsHhkKg==
+	t=1796793642;
+	b=1U0TFXZDXKqsRaB9oMiZYI11xVpULJbiHI6J7uhFYPTF+03d+gT+DWjmJk2b2ISVgww4
+	 hI2oEFlA3GpKpEV/2j20Z91ze8bJV/eU1RrQkp2JWzh+sQlnBINM7WkMtrk6VShG5LfYF
+	 6nfssm9GUobP7xz2SI3DLbTJ+XY6mOVuPWhMxI5Gkyda0RU8wLq88mty7WRxczdemq9xa
+	 4ALGNIZOvAoNyI8vdmUNAWQkYATGFiUBJiPu3IfavO9TGgsHp0rbYlo7ju9HyAgMDJHO9
+	 x6EtWm5XTBSitIgc2YnIE6QC5yICFc16IsM7LS/UHhbusW5NTEOob8PuKA/H+7PR36g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793642;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=KLYMkPMhYyM98rE34t3GkP+HPSVwlTqvZtvhYnHSEH0=;
-	b=pJ5BejTeGMqpEeoHjZ6SZpKXP/8J7/h/wDRmnr4ZkhHsYd92IuGqR0CRQFLnc2xnFmNV
-	 kItAdUthVbn8m4XZP3FHWQbI8u9ZizMrBxttK60O7pVs6MXHf2ldkVyYRJ+XLmOQy4S1/
-	 oyzZygI/y3j2x+rp+OCTMjohaDoW/rKbOlwGs843CLU0bLgH83v8foVrxHitpvJndFiPU
-	 0gtno87tF2/IFyDFbBDq064iLUYt/HGe8ymIkgLZ0b6haR4Oni8IPmKtrp5maQRuvfIqW
-	 /OHRMil7d2bc+PrRb1m4+MCjr2ZGYB+LxArwbMyxWCTldK2XXvqhajagGG8IJITD1jw==
+	bh=6uLW1zKjh2mGt2YKZ5rnn8xC+/r3vDdIbNYtyZXoHxs=;
+	b=DyEn8ynIIY4pN3PZ6lXpAV5nSMQB2Qu1DPQHqeaqgzJpFczxhzwi9l9O7dsDfqAIBtEM
+	 WAdoCdRJdjN6rFsOQr1xl4/0EL99OC7CJwelYjwJ61i6tOJNB25tZGVq8KRfvVvTdpGK5
+	 0UobtRXz5HzVk2JBGsNFpoGgQPVj5l9Uh/2EMNYJdCI7DCSA1zjsxMKvXEUYTtDu+oMip
+	 roZFFBeWPxdxqPv+6VIY1/ND9tNjtE9DaePTes2kUqeYqONWe+W6XHU6pqBWLHNqz0p0j
+	 n7KXghV/Fj3pEAEO3LjgxG/yORfHvCLbSOXJL42O0sHFQZbz0gdh1ApLnRp+J7ZkYpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0HBwlcb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT0mqLSR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDC7606A333
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10492606A69C;
+	Wed,  9 Dec 2026 05:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0HBwlcb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CD21F00A17;
-	Wed,  9 Dec 2026 05:20:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT0mqLSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02451F00A11;
+	Wed,  9 Dec 2026 05:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793646;
-	bh=KLYMkPMhYyM98rE34t3GkP+HPSVwlTqvZtvhYnHSEH0=;
+	s=k20260515; t=1796793641;
+	bh=6uLW1zKjh2mGt2YKZ5rnn8xC+/r3vDdIbNYtyZXoHxs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Y0HBwlcb2QvkY4+NUJtfZs5+Uu07K7/d8N6DbUKPntkTaXUTNGec+a6hN6b6AbFv2
-	 VUZji8w8o39TyuzKy30TYhK5YfUIeP4l0CxZPxqTPg/uzYTzMjERgdoKL8/r4Y7E/F
-	 Lvez6f/zFBN3KKCxLAA9HUY1RKWjShYlyQ6S7ZisCCe73xg8WnwH8w0BMovErzzLAC
-	 2wtTUKpnRLvAYQtm+dZQv7Rx4+MxbfMOQ5JHsW5p50wGC54PFecPvun4P89IpwX5H0
-	 dW96A7NS6TJpVxtqYbwnSF/9+UR0p4Ip+bXxTfIE1UdDcle4924p6HgyMp5P8BhxhI
-	 pPCDhTaou91cQ==
+	b=QT0mqLSRrZ4ZYEp2nVQPP0EoE1jAQ5sMrnfxhkHeCnrV4PAFCVo0c2ExtfH22a3qP
+	 Do/Thm0htsJj/LUXKLD9G4Ybo8FP3ItvrL3m8qrCm04aHgjixB4E4Pg0Oe8F9r1kZ7
+	 Dsq0ApEEROCnpuA2NcQjdWVoFh5lZkL167oarvCot1jrC5opfhjp6l2jXtyZbjSSmd
+	 EnsN1iJNWZMzUVdlBPbpZd5AWdziobtPhEKLCecfzJIaIIICr2BwGsYhoirkf9tbs7
+	 hF2nqBMC0I2vocm2uU5HjA0BzPUpOXcx9YRYcqffqQoF2mIGHScccSVGlqrz2O6Rcd
+	 2AHlIXoiZGc8A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59D8A3808236;
-	Wed,  9 Dec 2026 05:20:46 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D1F3808236;
+	Wed,  9 Dec 2026 05:20:41 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3 net] net/sched: sch_qfq: bound backward slot rotation
+Subject: Re: [PATCH net-next] xen-netback: size the queue name for multi-digit
+ ids
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679364490.1636849.11386758893754553655.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:44 +0000
-References: <20261202091853.78490-1-ljp1205831794@gmail.com>
-In-Reply-To: <20261202091853.78490-1-ljp1205831794@gmail.com>
-To: Lin Jiapeng <ljp1205831794@gmail.com>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, paolo.valente@unimore.it, netdev@vger.kernel.org,
- jiapenglin@tencent.com, corvus@tencent.com
+ <179679364039.1636849.15906840180474779768.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:40 +0000
+References: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
+In-Reply-To: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: wei.liu@kernel.org, paul@xen.org, xen-devel@lists.xenproject.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  2 Dec 2026 17:18:43 +0800 you wrote:
-> From: Lin Jiapeng <jiapenglin@tencent.com>
+On Wed,  2 Dec 2026 12:42:03 +0800 you wrote:
+> xenvif_connect() names each queue with
 > 
-> QFQ+ rotates a group's occupied-slot bitmap when an older aggregate start
-> time requires a backward adjustment. TencentOS Corvus AI found that a
-> crafted QFQ configuration and packet sequence can corrupt this state and
-> crash the kernel.
+> 	snprintf(queue->name, sizeof(queue->name), "%s-q%u",
+> 		 be->vif->dev->name, queue->id);
+> 
+> QUEUE_NAME_SIZE is IFNAMSIZ + 5, which has room for a three digit queue
+> id.  The interface name can be 15 characters and %u can print ten
+> digits, so the format can produce 28 bytes including the terminator into
+> a 21 byte buffer.  gcc notices this in a W=1 build, and CONFIG_WERROR
+> turns it into a build failure:
 > 
 > [...]
 
 Here is the summary with links:
-  - [v3,net] net/sched: sch_qfq: bound backward slot rotation
-    https://git.kernel.org/netdev/net-next/c/00f3452069c9
+  - [net-next] xen-netback: size the queue name for multi-digit ids
+    https://git.kernel.org/netdev/net-next/c/e0684dc62b4e
 
 You are awesome, thank you!
 -- 
