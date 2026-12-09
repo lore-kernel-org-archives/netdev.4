@@ -1,107 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832100;
-	b=a/iZyspE+PogFgcUydb0l5tbPvTGQCdlIiKtvzxqmxON0TslKxKomEh5iaVXTCVlPs08
-	 QJWHLS+lhT65OAaMipwh/2UodIQ0bnfjNNqeLFi28LOkGrB0T0ytz/ivQ9juCvLgqj4AV
-	 nZC3BqDq9OeZAB/eFNn49dr9efAH36W1Q3pEVkMH1Kc8CFQgla1/Jce/bdXsG+wvIqcw2
-	 UmBI5JXBdpHpfKUGL0vQTa3m9uujpT7MmjuHDxywWoYAS6NMuwAe3VHcbw+iPCCPoHtFx
-	 cJFfrFFtDoZx3KhztVbEjNhb+VHNcBz3MDklIYJtNNswaNOvoMR16TR2QKWqYwk6DDg==
+	t=1796832115;
+	b=ZNkJFc8qHlgnTbyBI4kfcComrRk6WhPx2FG0AutC2flih7fL5w9Up2Rs5OP/lwFCqNT+
+	 ANNNnqmM+UEggYQOcqfrjt8ymlNDahW134e71N4NIiz7gqD8/3SPdHaHr/+CysTajMYQy
+	 TkqHtlSsaFlkvjh10MVYKfd1ccrFsYE6XqBMgC8swEnpMZtrrVv2uxXUoXcJRlU5ysbze
+	 1HN9SMVy0U7u3612iJQdGwCnKD8+E0vMCxqP0iqPRSoTIdTWMmiM2/foV9p9TAGR9uJ3l
+	 Jaq0qUWloWo4kQ12XU7Y3MQU7rdTcEsZl4FmckFR2JRUYhPzMeMK85AJ/zw1Rg2OfFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832115;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
-	b=yrkq5mlLYftLdai4Z6qMt6nmLY38Kt0lO5zLcpqSsjw3S/iR9quMtgLfufhomTHs2ymz
-	 SgR1x01Cp9x+NdkmGrmxEY4C5bWDJGqymRgoZDmSzYF6mn0LKPQMre7odjdsW6aeSGfZF
-	 5HowZzfjePAv2HbruShOyUxEeq+buhoy8dc250yYOk2ZjrhV3bDOxPPqyThD3eXQRd/Ds
-	 1efflgiqvCCDfc1sOCIzxMqRmthF5MtSfkw1A9Bo1sK8BOmBt8yWU3fpcjKQcZVpoYY8h
-	 XvQE77BVENXhr63NqY+vU5ZBAjfsNmfDSPj6nZq1R03iW+mdvC8l/SwvN9zgtgH6sgQ==
+	bh=1vF+jh1I61jSGjZ4iqZ6YXowwUE7ZNUgReHAucxG3wQ=;
+	b=xIzhzw56ogWQMfg2xzPwuPN1md4JYTFAXTST9DLZn5ksYeYaqEUVqeC0lRaiZodsEYre
+	 ViKV2AnCxgZ+EhFeUc8E26l63bDNUHaC0XO1n7Qty7/6rpr7K4QvdiSAqvPPji26pEC0W
+	 hdd6wx6sQErtjgW94kNq/DTKzbXo4Fe6FVXBQjqmoHBm2UJafmFKPKWb2Rm/JtM37VXx/
+	 kGS7XbLeQ6ilQYFHU22yG2aNcLDeJfsgzpX3Rsm6pdDNIFBXm2IOLlidq+REt1acbvXNC
+	 rAXbN00CPyttVtUimdZAcjZwBmLsB15EXh58j3wx4Rimm1u2m7uYOtJVgzozhKsPSdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHitAK6N;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U2d+68a8;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hw+LHYqT;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADF5606A32F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 16:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADF5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A523A606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 16:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A523A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHitAK6N
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38699cf08dfso1582350eec.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 08:01:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U2d+68a8;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hw+LHYqT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796832113;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1vF+jh1I61jSGjZ4iqZ6YXowwUE7ZNUgReHAucxG3wQ=;
+	b=U2d+68a8Y+ShcJfDzlRDTJ7yTNzJKDn/Aj2mqt3/usNlZQtXGMI092Pm8MU/WfjeLozkCu
+	RHIwBjNoRnlQbZlJuzAwT1MkvlJKs0bYtbcKtZo2k0iZQVSZHzwWIXLKf9iT+mu8H/5Sbv
+	u3WMPQPVhGHXxsyoZ0qyI4MlDfYodcU=
+Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com
+ [209.85.208.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-570-v8k1PRXuMaKbhHtJYsk4JA-1; Wed, 9 Dec 2026 16:01:50 +0000
+X-MC-Unique: v8k1PRXuMaKbhHtJYsk4JA-1
+X-Mimecast-MFC-AGG-ID: v8k1PRXuMaKbhHtJYsk4JA_1796832109
+Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6ba810fb848so828463a12.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 08:01:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796832100; x=1797436900; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
-        b=xHitAK6N00GYPn3t60WKrZwniuTRJEug4LMvzOcKYTzKO96E/TtopRNWcbkgv2UNsc
-         fhCSHUaTKj20JnuD/hdF9+LuKwcPtk1m31BEa36je6CrrRtK9tBCGcRsWHMPHzEi1Air
-         AGCOi0GCYaFHhgJ3IxRKGGGDr7HL1RRCJSWLMB6JdC7tQAnJ7U1kBvKkvvIKhupXpuXW
-         fNXaX8+7NA09Qp3U/NhE30O0ezKqsy0QWGXc3Hr/xaVZNoFJr671PrSg2g8sCVAQJJZq
-         eXR3jrPbP3rMjww0/9/ZH5nFgiEHVUAl/53Cgbcv1MhsGEK6qfQA5W9NFNqoSgnLFVf4
-         3Dnw==
+        d=redhat.com; s=google; t=1796832109; x=1797436909; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1vF+jh1I61jSGjZ4iqZ6YXowwUE7ZNUgReHAucxG3wQ=;
+        b=hw+LHYqTfuMhw2syWY44AU3uBjdIpujqWMDHP78IDmBTBsBdKgE85bY77r0uF6kMOb
+         10FWrB29Q1TqgPFQgHh8ntgZg67VdkRF5s33lnPlSKWv+d1b8tQ/JulcQzhXsbHJbMQ0
+         NO8IUG3BplUbES5Sb9Cz5XZbxIJ8Ub5xZzrv5iJgqgXaFnss378rOo8uzP+wsyp0wkq0
+         9jEkGy55pM4Foa+IeUD0/vJkIkTB94LoDtURS7qrLQmz0e6Gq2mHE4LWoI9SnBtK/EYy
+         7Pr0mGhilocm5xHVXHDLiBg++lcYs2hsBl5yLTm8VDUKadK5iD4ZvBZp8O1ttXMVw8ye
+         5HFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796832100; x=1797436900;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
-        b=TIxeM7i6qMG7cfxBFyqpoUACFSXForziLOz6Xm9VHJJ9W/9XIPtYjH1p9gVn+APi4z
-         xZP7NFetvFeidlZ1ZPkeh750KxgTfiZC+ha0pVTOkcKULH1a4Xs4dXYOP6erZR3xPxgK
-         Ii34Qn/hn4bYGlQxjpRK9xOX9FY2QiRe215mX7sGg2lj3yDZvDJSlKkKmoHuG497nE7+
-         wR8kFb2bUStzdNkd8AIPHilXJgVZqKZSC8FNi/a0teX21d8StNDfVdgoQ5+CbThPgaU5
-         q4PtnsYJn2AVowdBMmG4uaq0MVHe3kUYj4me6MMWz7ksBEsyr7mXmAkZAI8DarSsRjgH
-         OqbQ==
-X-Gm-Message-State: AB4q+uFhchUvr+XSSQZ0vxFDnfaUh7trlv7LJ+f8X8uxUGUWsA7YAmCL
-	S9Hnw3+eesSRfg8R72ZCcCa1PlpTBMMMRjvC9bVd0YVyIVI87mfTpKFH7YT3kUxS
-X-Gm-Gg: AZFdTZdld1W24b05iHqmUjjYUHAhweStEOCUzCLaWXC54+JzkQPIITsw+/lUGs2HVCN
-	0SyUhzOGVnoW0up9L6y7oM/voiV295gV00mWFbUuI5YC69Pf6Wutuokb+PhG4INaQ/p1VYGF+m1
-	iHRI2KMGZwBTVNZzNKCSfqPbzlws09gEq03OPRRfGar8EmsfLxeG4hbHN9fUyLt4GemKHIaceme
-	ax6mvghYaNLPsrMop+ec5gtMRwLAnTRhX4VaMser/XDcUKklrm0U9O5vJo+tGEFdaL3sG8xRUDT
-	Naqg2DfIbrIKyHuOG7VQEyRSxzY4qOSqj/qEPEFM8M15Mtt3t1yrm840QZ4/C8r0ZjXUOcaNN5r
-	1DY/WVJxWhiF+GZQd1ZKOzN1mBT1B/D9eWij2S9q5ZD6Gvkxso5nE/8o3cUlHIjDEfuzH3uFWdZ
-	2CTWDWn2Dx9EBML2jqb2HEsNCe9G58GfChNUjP+eXY2X6APyoau8cmVRBzKY7JoahQwPMLm4WLF
-	6MHUzye5xMdz3N5jA/WT4meup95ST2tsGlW7dFRHrWdZz72us8Sgx03ba3xqNdGrPflvznUxVjf
-	wiR/KCueaqEujkN9Atcfginh36lt89omm5ULWuNLK2Ghvinan740jQ==
-X-Received: by 2002:a05:7300:b905:b0:384:3123:a0cb with SMTP id 5a478bee46e88-389bc3af106mr4091136eec.27.1796832099366;
-        Wed, 09 Dec 2026 08:01:39 -0800 (PST)
-Received: from plex ([2406:6d00:a27c:4200::7be])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm8797867eec.19.2026.12.09.08.01.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:01:38 -0800 (PST)
-From: Chris Scott <gilroyscott1970@gmail.com>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	lorenzo@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	pawlik.dan@gmail.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH net-next 1/3] dt-bindings: net: airoha: npu: add DMA pool memory region
-Date: Thu, 10 Dec 2026 01:55:43 +1000
-Message-ID: <20261209160128.2491709-1-gilroyscott1970@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-256412@kernel.org>
-References: <20261207120955.88611-1-gilroyscott1970@gmail.com> <20261207120955.88611-2-gilroyscott1970@gmail.com> <sashiko-outbox-256412@kernel.org>
+        d=1e100.net; s=20260707; t=1796832109; x=1797436909;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1vF+jh1I61jSGjZ4iqZ6YXowwUE7ZNUgReHAucxG3wQ=;
+        b=Ej75PEULkqejv5RDarWnnvUAbRarBeU60mplyVKxh33RFSMXwlUWysIdY+w9OPc8fF
+         tzFmZirzkcUpC0C9O0LBLe6NLYcWes7TVVKALWdac7Zr5LKnBzkqNZqBo3Ysk0l4xpe1
+         NBnRq6oWUeJ/QYQskij1rk1p4CIXWnlMVC74vpDEdBqXBYSW2xRigXsUlZn6vrA5REdY
+         QJZ96c/q6nKIaLUZdKwMYfJj9TSMs9zzi5HEoMUWmJZbW25WC8mR7B96+tZMOOFNm/pa
+         GHofueYCseQR4vP+bk/aDqwRnLyyp9SBzQ+ADBFqYpO6/3Hr9fg0ollv8At9DWYjb4qZ
+         Yq2w==
+X-Forwarded-Encrypted: i=1; AL+hErFqQ6TrGyoWeQbI8fwE74PDY7JZgiUNI60cN5w7U2r5LxGRv1VBlEYfuh5hUj7RMZOr74My7GM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSU7lIykYqk8h14P1mxTkVnGxGAT9JJoV0KPtSnqZR+1BlLTTm
+	onBmEWQMSVCIVGJBYwlUWg29xzyIkUyeBoN7ewI3pPVZngwS/4BQbUJRE+5cqgTVvP8JzeNahJ/
+	lLP5/Dnw//5uJEGuYq6HItp8MXsmWnz/KCvj/2OiIofQsIN3kave1sWctIQ==
+X-Gm-Gg: AZFdTZd7fsfM1Kpih8zN7IrgpJkg95XtSksvth6IQLFDUrChwOgOvs/y4PyP9URVKvd
+	rPpz+acQ9erOM/eKZ1qGGFI19HSHsNrmqzkADWx2MCTZuQOfLCJir5FgJoDjxll/0mYeo9hdqQv
+	eNmlCdTt0NxyXIA076iuCLQ+/I8cIyHvXH+0Q764wtIegaOvazVO5qxnkH3mjVVd8gyzIotrWPS
+	3B/y9ZWW55aPycnIx7iGCBLP5PJt9dsZM73Urx1CyG76woYNBAZe+i3fzwZf0sVEOztc4jVGRVY
+	OzgdHb5X3w91j0AR+6V3MMcLB8YOh3PK9hhuNB/owDzk2HG4z/N+JyLdcdcZ/r03MVqb8ZAZPRp
+	6DIvkQv3f1jsK0+s5UPIXvA+Slxn6N/WGUVEvUiJtBAJl+usEBRjAdmSiLRYeyQynnE/Us0Otyz
+	A4kAXWCLpkrkQ3e3pz7hXVOdAEVk4fhhTl/BqlJKJ7Rjw=
+X-Received: by 2002:a05:6402:2116:b0:6bb:ed6b:b973 with SMTP id 4fb4d7f45d1cf-6be65ff9ac6mr1924998a12.36.1796832109246;
+        Wed, 09 Dec 2026 08:01:49 -0800 (PST)
+X-Received: by 2002:a05:6402:2116:b0:6bb:ed6b:b973 with SMTP id 4fb4d7f45d1cf-6be65ff9ac6mr1924966a12.36.1796832108744;
+        Wed, 09 Dec 2026 08:01:48 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm6251533f8f.0.2026.12.09.08.01.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:01:48 -0800 (PST)
+Message-ID: <569db664-b291-4956-884d-bbf80e7aa1e6@redhat.com>
+Date: Wed, 9 Dec 2026 17:01:47 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,28 +112,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 net-next 08/10] tcp: Introduce Generic PLB.
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Yuchung Cheng <ycheng@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>,
+ netdev@vger.kernel.org
+References: <20261209030745.2198852-1-kuniyu@google.com>
+ <20261209030745.2198852-9-kuniyu@google.com>
+ <6745baa2-0d47-4301-8225-b4ea2b22ca46@redhat.com>
+ <axkW3gp9IQBOgd3e@google.com>
+ <09e854d9-9c20-460f-843b-dfb257a416db@redhat.com>
+ <axluRuAACYgUd1Fn@google.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <axluRuAACYgUd1Fn@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Low]
-> Should this schema require memory-region-names when memory-region has
-> more than one entry?
+On 12/9/26 16:22, Kuniyuki Iwashima wrote:
+> On Wed, 09 Dec 2026 15:53:03 +0100, Paolo Abeni wrote:
+>> On 12/9/26 10:32, Kuniyuki Iwashima wrote:
+>>> On Wed, 09 Dec 2026 09:24:52 +0100, Paolo Abeni wrote:
+>>>> Meaning GPLB is enabled by default, right? could this be source of
+>>>> regressions? Worth considering opt-in?
+>>>
+>>> I think users who could be affected by rehash should have turned
+>>> off net.core.txrehash or SO_TXREHASH because that was the motivation
+>>> of the knob/option.
+>>>
+>>> Initially, net.core.txrehash was only enabled on the server side
+>>> by default, but since 2023 (c11204c78d69), it has been enabled on
+>>> both sides by default.
+>>>
+>>> There is no regression report for more than 3 years, so I think
+>>> it's unlikely that this change causes a new regression.
+>>
+>> Out of sheer ignorance, and just skimming over it, patch 10/10 hints
+>> at one such possible regression?
+> 
+> Those two subtests in ecmp_rehash.sh verify that dst invalidation
+> and syncookie socket creation deterministically keep the same local
+> ECMP path, and fail if even 1 out of 10 rounds changes path.
+> 
+> However, they generate traffic by blasting unpaced
+> "socat OPEN:/dev/zero" over veth, which causes lots of backlog drops
+> and >= 5 Fast Recoveries, triggering Generic PLB as intended (and a
+> flowlabel change on a reordered/duplicate packet can also trigger
+> tcp_rcv_spurious_retrans() on the server side).
+> 
+> So it's not a regression in real workloads, just a conflict between
+> the test's lossy traffic generator and its strict path-pinning
+> assertion.
 
-Agreed. The driver only takes the firmware region by index; the WLAN
-regions and the DMA pool are looked up by name, so a multi-region node
-without names would validate but the pool would be silently skipped.
+Understood, thanks!
 
-v2 adds:
+If another revision is needed for other reasons, please capture
+something of the above in the patch 10/10 changelog.
 
-  if:
-    properties:
-      memory-region:
-        minItems: 2
-        maxItems: 6
-  then:
-    required:
-      - memory-region-names
-
-maxItems is spelled out because dtschema otherwise fills in
-maxItems = minItems and the condition only matches exactly two entries.
-A firmware-only node without names stays valid. No in-tree DTS uses the
-NPU node yet, and the example already carries the names.
+/P
