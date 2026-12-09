@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793640;
-	b=4DV0d7KNlT0OK42Iq8dSRdo7IjJDaqHly7WjHlzpGMHk19/lSAzu+pEhDaUGo5q6azxn
-	 nVX6KIlmIE2undq6/6FNCaKdqNbP/zve6/GgV5EZO+rx60ko2Tu3C09kcebZ/Sh10ZEUH
-	 pPhJpn7R4RsTggVkJGskOXtipdUggnfXE33KQ78kq5xrk8+UrIriwRmLgN8SbGgOVEq1V
-	 iDORXRKfbl1JEpdH1kVNzuWeeEqop00VkpCTVzZKKlC//qrfj5aV2fMyectjqEMYMZHNq
-	 G472I9htVbhB1SIc+5OTau5LPO+w1G/Vq0y2mnD4N3Lz4OAxNpgEALex6LwrM+tBPfA==
+	t=1796793636;
+	b=VEx43LXNWsL6UzFaB8bnHMnrvjXN1w75FAiwytuSqPd3ZFEBfCD9Yg8ro9xjc3OuMVUH
+	 kYFBl6vVoKXl0VacUeWvC3Nkw41KkKOzY4f2vSmoBIU+OG9kWjhI1z4iuof7YFv4GnZzl
+	 QwvWuAQqNYCL3DuEwEPhaZCSUmAPBAL1eFMcuLreFLqhlyKnOftsBELIe/6vnguCag19/
+	 QA0zZ9CC6xAsTYbX1pXyN/cDkk69dOZVqBwYLVk2BatEfGRpmAX2gK8pogn4Jrjymu/Pc
+	 CiV1lHrnk9BJm+TdeiyLJlHdLOMIVPTLAF2+C/52ytxXDDcq/NqN/foft4zb7r+vSwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793636;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=X+qGdPBvZn07UHDI/6V6UerhR6ja1vSCgtt8ChG+lfs=;
-	b=0HExTCyHjJcoS7LPuClt0NRuBvGWaU/kOwdJfXxKdKAnB3deKbmM0eVpKAw2dAvd6G8m
-	 /1CbXrScST5m8ylKvADlcuR3Sz/tH3cEBNBzEu3I2fiGnGaTsamyhGPWqecJGJ5JWRZ5P
-	 /1NcL0eMl1QSBBcWq5hlWXXlontAmS3Wpuw4f/azhJeGR2xavwjIZS++Td3iZmQBILBWZ
-	 IGh1IjS8V6TA0KRWD3m4w/xVuE2KqM1Rq/3iAgAJMY6NjzzFACWmrJKNPaB56bn6hxhIj
-	 Y86QkFU6JjR52LRL91zlsk1ipnBYXTZNTDSMag7Gci4Mnizplfe7UxOmRC+I0F4JMUQ==
+	bh=n8qyYUqvPc5zzM2Mezz2A15l7CZ7qIkUvvgG/PVwfQY=;
+	b=k0iHZAMJzX4otnEkds0AHjWv5B2Dmx+VnfZ7ORvMSauViuMLcpKYNCBrPDuaiH3g059S
+	 B+eXnUMq+4hqCQXyAazUo2HpNah84K6XUsjoY+OelArajTaF3KMvM4VmuPo2ZPOgd6gJp
+	 gZYF53vHBCQQbci9UH9pch5pduui98i3lP8Wr/TCiwDN9k6UIv0puG1YmIP6Tk+dkQEqk
+	 s90pWu/6Ch9PUteXNSP84ExfDPj19nfp0AygN+BSNGEoitc59whUiijHQ6n4Xm0c3pdiY
+	 Db+sf/ySyn1eIHJiZN0siwns0XTPsH05kXidWzhW4VTs+qHEQoWU/pWwwhXpyDjussQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuIeOEY5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly+V4wem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72E2606A68F;
-	Wed,  9 Dec 2026 05:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179BC606A33A;
+	Wed,  9 Dec 2026 05:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuIeOEY5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630091F00A10;
-	Wed,  9 Dec 2026 05:20:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly+V4wem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DCC1F0092B;
+	Wed,  9 Dec 2026 05:20:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793640;
-	bh=X+qGdPBvZn07UHDI/6V6UerhR6ja1vSCgtt8ChG+lfs=;
+	s=k20260515; t=1796793635;
+	bh=n8qyYUqvPc5zzM2Mezz2A15l7CZ7qIkUvvgG/PVwfQY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LuIeOEY5rOHB57PU90gFqMqRdvwNi2IdZNgnXsccYjS0SKkCd2BKUNkiN2xUNbAZu
-	 n83lFYhAg7X/l9xcrLOIiId0KRlKgX2KZEpJwcNN8HntSHqVDSY5EN4KrKCS4IX+n9
-	 rxvKK9aevS4saosWe/FlmmZ6sMp7P4E7JadaLcmNmoWGIiThfpVd3QfFwhieekz6v5
-	 Cq7QQDdWhnqBDJQ3Pk45NPCjbbe9ZMurrxS84VJhbOHmgF7CUkQHl+6Zj/D6l6fDaj
-	 fuGfI4632kcMRYvMNAGRQ25P4tvbLc9EpN2zzyJWcY20AYH5jZr9N7efeAZVCP8GBV
-	 +yFUYrDBgbAqA==
+	b=ly+V4wemuiu0sEY/9c5OCYZ0qBFHOg0gKdeVAIjCgU9RY4iWF/yh7vrhGDyJYFrio
+	 7hyC2gjuCoqLj20QECIjSpdpyNP5QYJBmm6/p+qD1ajrrtji8eUT2aDDau46gl8Jqv
+	 w1zDxPxdVV0uhhIB+GEmqgsFkmzBEF4wNpogv2mVBUrxmy0tL8i0Uz91j8JmRxp+TE
+	 +oBLxkjX4Fv/zR2elAs9kFHq3RYDO3lywcGlaJflANQPbwlpxy7ogcMRRPIjQz1vNJ
+	 Pm0zRBQJtbVWB3wG1RpTBfp5KVkmF9JMfJ6znfl9RHDK9BqFdKkgHrEcW93ECMYuma
+	 RNaT0kUi7E2JA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B393808236;
-	Wed,  9 Dec 2026 05:20:40 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C993808236;
+	Wed,  9 Dec 2026 05:20:35 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: prestera: size the firmware version buffer
+Subject: Re: [PATCH net-next V2] net/mlx5: E-Switch,
+ Size FDB peer groups for asymmetric peers
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679363890.1636849.3052222460274983538.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:38 +0000
-References: <20261202051549.927-1-chenaibing@cmss.chinamobile.com>
-In-Reply-To: <20261202051549.927-1-chenaibing@cmss.chinamobile.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: enachman@marvell.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179679363439.1636849.89118044660763396.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:34 +0000
+References: <20261203210604.4092532-1-tariqt@nvidia.com>
+In-Reply-To: <20261203210604.4092532-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
+ saeedm@nvidia.com, shayd@nvidia.com, udar@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  2 Dec 2026 13:15:49 +0800 you wrote:
-> prestera_dl_info_get() formats the firmware revision with
+On Thu, 3 Dec 2026 23:06:04 +0200 you wrote:
+> From: Uri Dar <udar@nvidia.com>
 > 
-> 	snprintf(buf, sizeof(buf), "%d.%d.%d",
-> 		 sw->dev->fw_rev.maj, sw->dev->fw_rev.min,
-> 		 sw->dev->fw_rev.sub);
-> 
-> into a 16 byte buffer.  The three fields are u16, so each can print up to
-> five digits and the format can produce 18 bytes including the
-> terminator.  gcc reports this in a W=1 build, and CONFIG_WERROR turns the
-> warning into a build failure:
+> The slow path FDB send-to-vport and peer-miss groups are sized from the
+> local eswitch total_vports, assuming every eswitch that may pair has the
+> same number of vports. Per-PF VF configuration (e.g. PF_NUM_OF_VF set
+> differently per port) breaks that assumption: the larger peer installs
+> rules sized by its own total_vports into the smaller peer's groups,
+> which cannot hold them, so pairing fails.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net: prestera: size the firmware version buffer
-    https://git.kernel.org/netdev/net-next/c/f6ffdae7cb1a
+  - [net-next,V2] net/mlx5: E-Switch, Size FDB peer groups for asymmetric peers
+    https://git.kernel.org/netdev/net-next/c/e1ab594b82db
 
 You are awesome, thank you!
 -- 
