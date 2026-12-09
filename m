@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799010;
-	b=zU5GcLbHvh0AX92+h2gUO/elsL8OPG/UYN9a7wnWB8Q4ebay9da7HvxfotSV5v2hTqVc
-	 PG6MYuF3fvuHhEf8z6OOxlUgqoaAPgLqG09Lp/ze9S2p75mUPBzOr/NoWdR2DJv8AzPAe
-	 FtdwlAgCKl4kPS7bKeNT+GjM/D0wUSF+51/WOeUkZ3e0cl2wHj65OWJkanu8emQIZigUm
-	 Af7Mch2OqH7iKiBWKoTduxUGcEOjYlNFQF/9EeNQzEokTSl6GEKODCAMkKSRhDzyOaGRs
-	 oJ3ysw93vXkmklanNIv32AleyZUy6jPUtgZ0kKv7TBFGlPNcc7enYU+iSwnxSjWBTBg==
+	t=1796799011;
+	b=yeE2n3pBOYKoNSZW05HXi15OxQaoJNlvu375kZYpQR4B8JEfWgf7ahlKITQGygTJLvef
+	 BNu6Zpo1zK5lwhY/WZ0G83XS+ETzeMNuLkpjO/vqWDHNPEWYnvCztec+GRIVm6aObCvZU
+	 SALL1YMIXFnMbwBmqwEDvqJZGA0yxsnQTQb80LluVdxaPH86CbOTsHxATViSiNTxxzG/1
+	 bNkhuaqH4iVxc6+yLiJerQu1+nid5BfxZYvyXGuX48JnHzclW4FwwZL30pTJpJdQ/9Bkd
+	 Mfi0MY+fvWlXjyFZ/T8XZ3Sjhir74KMXrgIOEgEn22Thisrm62TzKFN0/CTQhhWc0HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799011;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HKmTG13/IiWcsB0UkjlTFB2EGSGRftNcng/HWju8+PI=;
-	b=BCQx2UGsYRyjP82upwbezseGKJy8gnC1vbNel6xVd9mDC1ToQkuxKHTbnBZAysZbaXTg
-	 7qOwUUcwqBJ8NiSOjmjx5+glN96G7EH41Ww3ejlv4GF+csKancVVv6o3UbKbmBXnbefrO
-	 WK/tw3y75ESiUngznjG3U8gn8SFIVjb/N8P8dz05ecQYbZfjb9du0E/ahACl72xsD1O0v
-	 k2LFPVqyCCVKzUv5D7HYz3wwOt0b5jt+IwULujPDG0q5H7y/ehezOjStqekqU255mdPjm
-	 KIFojYwGjvUz578gKx6FG+bNxKCaMJjqzbkSP2K57dbW8fWsuV0xQZuPve69J491T0w==
+	bh=zMqtZWfbW65gd+FMXVUhSq3BPxlyfqFci28bQpOraaI=;
+	b=h7aKhKNuUvREHhBHqN+NKncDlxcSk5cztuX7bXsZBJ5Z4KSxEnPdkUa4BdhcsoPBTFfT
+	 pOEScdnzZlaOqUJP5QbAtshs/hfgIX7FEprFAgs67Qn/nSQx1w1A3gu7GdEJvEmu2MMhc
+	 qR/KorGVkqcD28aZwAB3lSnMk571+wogyq7hfvcDBwPDk+oheQRifdRvL1BOBPClVXJVs
+	 eYqqLZ4ZOX0F22zMCwbGMyRKEJodB1GJ8X0V8PIgeNxniYjK0HCiH2aWzJJ/RcYTlxqgF
+	 Yg/DSsuTct6fk/CbJnOW5FabUItD2Lcl73SXy8w6Ez+RKBSiK+id4QUxp6dHcVmdCIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCcsoc6M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0Rp22V6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 948CC606A335
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1D1606A336
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCcsoc6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903C61F00A06;
-	Wed,  9 Dec 2026 06:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0Rp22V6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A0B1F00A04;
+	Wed,  9 Dec 2026 06:50:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799010;
-	bh=HKmTG13/IiWcsB0UkjlTFB2EGSGRftNcng/HWju8+PI=;
+	s=k20260515; t=1796799011;
+	bh=zMqtZWfbW65gd+FMXVUhSq3BPxlyfqFci28bQpOraaI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gCcsoc6MZbMNh0Bb+fGL6sp8y/pnADQIYlOe0l2UQXQqLLMatqRBFuS6ncvceNz7G
-	 PPugLk/VzgnUqZn/DaVIwgs5OfNY0aen4YqZZiHuQcUyyGzmW48HF+XMD9UmEhjJ4W
-	 u6WMreUQp1oE9Sty/Eew0adwtsB9uKPKfg4nSTGkWmIMfVsm8SL62cGJ40R4IG0jfk
-	 vI4gTiRbUTeTGbIQlMmNrVq11i7wW4kjD4VyUqHPRvwZ9u7gVdonWWDEN2dlOpnkaG
-	 SJfjlUbJzd1Fe+g3JDkLnz5sHz28Ii+SBg/4ll+GKzPtfOKe+XF/5FKyHRzi+DvB4m
-	 grSdcFunIjUkA==
-Subject: Re: [PATCH net-next v10 11/14] net: ethernet: cortina: Validate RX
- fragment lengths
+	b=C0Rp22V69/1uBgydz8pGhEPu2HdnpkO7e7j6S9zZOPt/yFpdSAOSPQ7Hyjb6QweCA
+	 43Nf5yA9woUc2Ha/jJ4B7DSUMOU3XaHaXlrllfTg/5srI3JDz3ynjdLzodSmHygu0h
+	 9nVDlLZ1fURRkM0nnVV28JeaWUn7NOwjpFW3whMeZ2yQUG3NI9TMPII9d27UoxJoUa
+	 i7y7FspQJdGrC1hE5OaZaf74My6Es5mtThkurVuJdWQZrBMCZErrzANVbA6Z+w07/p
+	 4MElLMl8zoOw7A/b3wlOjg36iKw6T6X1eJy2IUz8zWNLRpNOG+qe9i6zH64arhHh6a
+	 e9/77ORV7IGLQ==
+Subject: Re: [PATCH net-next v10 12/14] net: ethernet: cortina: Account RX
+ buffer size in truesize
 From: netdev-bot+sashiko@kernel.org
 To: linusw@kernel.org
 Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
  netdev@vger.kernel.org
-Date: Wed, 09 Dec 2026 06:50:09 +0000
-Message-ID: <179679900906.3148.2255591324699268779@kernel.org>
-In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-11-9edd2057429c@kernel.org>
-References: <20261205-gemini-ethernet-fixes-3-v10-11-9edd2057429c@kernel.org>
+Date: Wed, 09 Dec 2026 06:50:10 +0000
+Message-ID: <179679901041.3148.2289684388397619649@kernel.org>
+In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-12-9edd2057429c@kernel.org>
+References: <20261205-gemini-ethernet-fixes-3-v10-12-9edd2057429c@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,68 +71,46 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] Commit "net: ethernet: cortina: Validate RX fragment lengths"
-  fixes length bugs in gmac_rx() (drivers/net/ethernet/cortina/gemini.c)…
+- [Low] The commit "net: ethernet: cortina: Account RX buffer size in
+  truesize" fixes a real bug, but its message has no Fixes: tag.
 
 --
 
-net: ethernet: cortina: Validate RX fragment lengths
+net: ethernet: cortina: Account RX buffer size in truesize
 
-This patch adds bounds checks on the RX descriptor lengths in gmac_rx().
-It rejects a short SOF fragment before NET_IP_ALIGN is applied, an EOF
-byte count smaller than the assembled skb, and fragments that extend
-past the DMA fragment or the page. Zero-length non-final descriptors are
-dropped, and an empty EOF descriptor completes the frame.
+This commit changes gmac_rx() to add the full free queue fragment size
+(1 << geth->freeq_frag_order) to skb->truesize for each attached page
+fragment. Previously it added only the received payload length. Short
+packets are now charged for the whole DMA buffer they pin.
 
-> net: ethernet: cortina: Validate RX fragment lengths
+> The issue was found by reviewing the RX fragment accounting. The series was
+> tested on a D-Link DIR-685 with media playback and ksmbd transfers under
+> ping load.
 >
-> RX descriptor lengths are used to adjust the page offset and populate skb
-> fragments without checking that the resulting range remains inside the
-> posted free queue fragment. A zero-length descriptor is logged but is still
-> appended.
-
-[ ... ]
-
 > Signed-off-by: Linus Walleij <linusw@kernel.org>
 
 [Severity: Low]
-Should this patch have a Fixes: tag?
+Should this patch carry a Fixes: tag?
 
-Before this patch, frag_len in gmac_rx() could wrap in two places:
+The under-accounting in gmac_rx() seems to go back to the original driver
+submission. This line has not changed since commit 4d5ae32f5e1e ("net:
+ethernet: Add a driver for Gemini gigabit ethernet"):
 
-    frag_len -= NET_IP_ALIGN;           /* SOF, buffer_size < NET_IP_ALIGN */
-    frag_len = frame_len - skb->len;    /* EOF, byte_count < skb->len */
+    skb->truesize += frag_len;
 
-Zero-length fragments were also logged and then appended anyway. The
-wrapped value went into skb_fill_page_desc(), skb->len and
-skb->data_len.
+The baseline already splits pages into fragments of
+1 << freeq_frag_order bytes, which is 2048 by default. So a 64 byte frame
+was charged about 64 bytes instead of about 2048.
 
-git blame traces these lines back to the original driver:
+The one-line change also does not seem to depend on the earlier patches in
+the series.
+
+Could this tag be added so that stable and backport tooling picks up the
+fix?
 
 Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
 
-An earlier Gemini fix in netdev, c5faf1d4df8f5b ("Bound RX descriptor
-processing"), also went in without a Fixes: tag. Leaving the tag out may
-therefore be deliberate. Without it, though, stable tooling may not pick
-up this fix.
-
-Separately, the new range check depends on earlier patches in this
-series:
-
-    if (frag_len > freeq_frag_len -
-               (page_offs & (freeq_frag_len - 1)) ||
-        frag_len > PAGE_SIZE - page_offs)
-
-page_offs here comes from geth_freeq_claim(), which is not in the
-baseline tree. That helper was added in "net: ethernet: cortina: Index
-free queue fragments with XArray". The check also needs page_offs to be
-derived from the saved DMA base, which comes from "net: ethernet:
-cortina: Correct free queue DMA mappings".
-
-"Correct free queue DMA mappings", "Index free queue fragments with
-XArray" and "Preserve in-flight free queue pages" already list their
-backport prerequisites. Could this commit message list its prerequisites
-too, so a backporter knows it cannot be applied on its own?
+If the patch is not meant for stable, could the commit message say why?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c%40kernel.org
