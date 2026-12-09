@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807294;
-	b=hk/sm/wSnqg812DwPdytKPq7R4qNvN9an6k1Tg7fpBUs6D9hesR1htaWLFjDaOp2QElt
-	 ibkaLSlIZFE+PbtunkMfBqFwqkRWCAazq8zna0A72diknc8gGJD0bcI9SdwWK7ormdf9P
-	 nKwyZog00bhkecITagELz8aFL6bA0WRfBfGGsipXKXELlgd6yxld9oZ+Zpc4TTMqqcCqE
-	 9sj9Z9IB1EhKSwKuN6/zsMO2+yEB3hX530qkaGeCBLlSQMsULGKEFJx/TwsV3JakIMcgi
-	 wMfYXKpXCt7Q+Nj0NYOQd62JpzCzgzvqx8G4e/vb2r8/ZcjQBRRBf0VI0MpwFIDHFbw==
+	t=1796807383;
+	b=bY1VvhnbRPkeu4k9yTSRfazaNbCtQtkf/HezdsqvhuPQd5AwX6iiBix849/1uSBBRPz3
+	 seu2D0P6Wz0IAAm0BhvhjfgMbb1adw/9NTSTJcVuXQ8uWLy1XdI1uiIcxMXbEH+UaJqIX
+	 6ybG1m2z7MqhhXzUI5Wnak5f1U0xQZQaiDKNNOyM+TZd1Dq++/1fPeQJtvlPxx+ptgWBL
+	 yhzNUeF+xjMTH3E2oqAPMTBSDAAJ7NwZIGfOFJj5+LDy3cNW0Z/X5rvMtI69MewoIrBcd
+	 g5/9SHxioYTYe3gsOj0EBSkU2Wn/+kUju+JuxEcFTkuZb64pf9SkiIDTkKGS7BNc2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807383;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
-	b=mMySHXoz9Pg7WV1PXX9JgQ6FG82zCo1MgxVC6usuzSTBOySkY9A36C/t6yRDOELTMvm4
-	 852X50uiVmVt6BngaXscEHH5sSfR61LCwcvv1+hx1pLJQKTCa3tqzB0nGCtOncZTeetK4
-	 dx4q0voo9y1QYs8dIqWSb2t7YUs4udGqlm2VLtfZGUahw4ZXj4ecIE5H6CeN09CXxwuYy
-	 lDKyeFMzpoHNa9JYx0P4OOWnYsYgTys6XGPpXmBAhYU0NHYM4hheoETZQozAUA+4PFQbF
-	 0Wgyh7/VogC+F7jdm6tuPErcJKH8lceAX7PiLZRnOQHYHPHe2eMImsGTlJCQ+LkiKog==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c/vA/dz2SWOr6ABfT2ywSkHkvNxkITfZvmaaR8D8ubg=;
+	b=0ygFNcj55e7hM2VjMVpROPHJBj76/GcPyjVYwv6WATG4rlqq7XkvcaSVbEDyPFHA5yZS
+	 muXgzjJaEqbh4aG5GSIrH/Y4AGUrc306XrLcls+HwjUm7dzOfa+Gqk/H/yyFEaNe3UNJ8
+	 R+KNifNUFlqe9Rnq+qfxhYZgjuHMCSl2zXAR42D+dwpHGQgv8k9OUVJ02bRP4heEp1WvG
+	 PgXij3O3OfhtaSfRPHOHcHb6V8MKCAd0svD8DKcIcmweaR+vwwrjLqFe6E/mmbTaYvqhl
+	 HVJZSLhZG69W5zAUKOqYWXh5rgA+B8lLejbXi+ex4DSS5hQYGRFAD1fEE5tYl0HDtTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JewaoShp;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pISDCG6v;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2234B606A33F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2234B606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74833606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74833606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JewaoShp
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38747f42472so969871eec.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:08:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pISDCG6v
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38747f42472so971543eec.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:09:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807293; x=1797412093; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796807383; x=1797412183; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
-        b=JewaoShpKZO+WYQWKNnKj6vMj40J+10yROSEVgyzWI7zAGtmihPl+AxhgIwoN3tcoy
-         +SwOqoXnHB+phe3VCqksDPYLh343x8MYtE+l9QfJCuuBKUNI2++CUbGMZj+D0S6USaHq
-         0ax307UkvgT4w4eD8u+pBkZg9LQnhplbGLcx7c3gODAikp0KiIpOwnIiR1UeiZeWFIZ2
-         r8vBXMG34i9neptXbol90SpeWMalIMojxbE7UWRbYWygls6Z5JEqRyjMHleGpmr8g9zw
-         bBQAIIUUVO6jn/M9nXiHV7kt8eUXbCTQeHHQWMxzaSVIR6k7MUTaxunmBirlT7u0bGqn
-         7YJA==
+        bh=c/vA/dz2SWOr6ABfT2ywSkHkvNxkITfZvmaaR8D8ubg=;
+        b=pISDCG6vIkDwkIdFofyHgQVTbCs+cvZ4aTkCkDvEazez2E8QSi7DcsiHvR41H78lt4
+         C/86Dn18q5t9ArBVMHbwLiT6zNEH6NT3gAwQWb0FAB+bkb5f1UJddlAqyidHG+oKGRdI
+         0hEGRA2KA7jGHDwWIshmjSDaIK35oULFEYNwftjERHcMYaQgukMBzGHlxBIe5ctnKKxT
+         3tTrptHY8nTzjG+pxjQ+XIoSMnBdMeDzT+pWxmA2ekZUlWcZSuAtUt2gcDOSxFvLHMHe
+         CftT8vJ0hyP3xzjZO+u55nbrbfgjGgHUbCf4AlWMS6FoPY4h00tHSULZ607qT6Re5wL0
+         pG6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807293; x=1797412093;
+        d=1e100.net; s=20260707; t=1796807383; x=1797412183;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vqovc+Qkrjy5cmkxHnUojxgByTVpQ8KyaccJMpJ0D7s=;
-        b=V3rDX6C2QTF3aTSRyZQFcAbZu5OnrdrUgvDKl+E0ZZXaXt/w5EhJ7xA5DFbmcpvLz4
-         RPyn6elF+JXSwTaJUnZxX1Rf1tGTe235vQLAIvstmhM8PuadflWoi6KsjCYaXf3TVuDW
-         H6Do900WKU06+GdJFvQC+qFbJY0utHfN3aQvEnP84xFRCfhZrA8ZGx00xnBbQQu4zkOn
-         0SxRKC56Yze3JMoEakveSnHdcOP0yml53q50l1FJTxJgIqkHrTd7tGDx6BIt5fOTiMZH
-         p1F/hFnoZ99r+vaVjbWTF0HERbuHRWrgq2x5WHinNn1MiJNkY7/O1XRKK1YskYYGwPs8
-         5rWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWRejXY3f7n1hwWeqLmio9il03INLrb82Xnvbc/YO1Qfeks03eiwahHLZN6Py4f4E8SQKtyzo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWM/17wxshug1LVIF6OZuNM9Pto+vUFD8z+BmN6rPnHeAwHWqH
-	Dwi2ajZJXzYgyAF7talelY3iKH0FuO6Vqii9IJ9vIdJ3ftdjjPIMxKPZ
-X-Gm-Gg: AZFdTZcnw7R0h8Ym68fNp8Xax9E7ZH+lVYtePIPe4aCN4JBHg+zUMxCDrxJNlAsMf16
-	PbDSD2VxV7HW8L74nB2+nltYwKzDoA0iOAjpVlLtneU2a94Y4y+761G1nl0ldqPFj1gmaXxFKUk
-	uxwnnnJ2U+PWPnq28Uoo5QO7NPsOpuaOxHp3Sg43sYlPaXDZXi2+Gtqg6TA6lJGiEUtk3UdMb0Q
-	hNgsF2AcpWdDduC/OQWOUZREdvZ9t46gKvaSTAigIrcQU3JpYlRIrlkBN6qF5fZnclJJQzOM56L
-	5AgRoN+CBktl9qXI++RPQFotHkkpia1AyoXApT+vtsX9Dwex9bSXcb6PcnQ1an1pYDYnKWWrgp8
-	v9W0R57NFcTp7XIrjCQ4CixGfMgxRkcT3OBH7ePTMSl7zGlmjBu+HKfnBglfUYtSo+H/CH529oU
-	iDrGY7AHHOLmYbryHXTTzaT+HGjaRra16uYJ4upQUOMrZqZqYvS1slYvSW1xynS7f9Yac6aGx7c
-	Yu4HZdHwHVDKj/fAYKlV7HUGm7rViBsZxeMps/jvipHUxMf8qLXPVmaWA/8DOY8b+8B+3Js8y44
-	PZjzPgRHaixcoL1FbokFyJ4mK4uwFRepXZQkH0WgMldKzYyUtG/pp/lX7JYjh4tgV1wxYTrtEYY
-	oDFatptBD4VQAEqsaGWtCAzP5Z+SWGDCx8eFEmGO+lw==
-X-Received: by 2002:a05:7300:ea90:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-389bc32a593mr1914026eec.13.1796807293185;
-        Wed, 09 Dec 2026 01:08:13 -0800 (PST)
-Received: from localhost.localdomain (67.230.180.120.16clouds.com. [67.230.180.120])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm6357507eec.11.2026.12.09.01.08.10
+        bh=c/vA/dz2SWOr6ABfT2ywSkHkvNxkITfZvmaaR8D8ubg=;
+        b=o376eAEI5YLtNicP+zoYr49J1ZatNStAJbdntDOHbg58ewmY+2GO08fynee2z6oLmm
+         dVjitkefMEGdGfO42JZ23YU15gCdwB7cFpOxDRumk5o0fOtouU3n1HhQiQmvfQbzhs48
+         LdonmO3YEve0K0gpy4NulYQO6OoGdoboRpnMa+NVu8LHyfsbCbEnXmX+p+P8CyFIXFLt
+         FunEu65QrW5czRlwfoBX6YLX2Eed5EYSwSqCWzLzYglyZgeXW4IPPGyBirdR2b31vuaS
+         nwzRTQ/q32uJFtm4/Hc4b10mERMPFDfdeg2OysUX9BMV8M4y1KDE6dkvCNpPjxKOdJ91
+         bNYQ==
+X-Gm-Message-State: AB4q+uG8s1VkWRnNjqe++k+6gUDHDBERoka3pmK2G/MVyXWk9DIWVXfq
+	uMj32JlTSLCqNpYfpQJTxTRBBirMEAIVq0BrK/HEO+tcPupp2Lt6+nY7
+X-Gm-Gg: AZFdTZdrhmjAd6fSJh/tAZX9G+jo7Hn1Z/YuuhAGDOHD8yjivLG8TGhBW1LgfOi0RS4
+	Lt+hDWYbu0xXy86mCfiWi2Gxhh3Ql2KCb2DkzMM+f9STxZEaBfNd33UDXcrhm12ZP4ZGTSmIFmG
+	+TLk+Rzp1npUzNR7xorSOxC+SUVTsmhYV5vAg48owMV+NlNlxJBxOfdTAd3xEeLq83+oxNj3dJk
+	0zR9Urk4nEmz4i9GqgFWIgP6I2IZp8McfzNKuntC01bz8wD62eF/vJJ8LkU9HKcm1voym5VgIHs
+	GI6AWKooPoKwZZfzIeXYSTkOcc3hsnhPaWCTuYzeoFhsBd1TNvcH+U1tcddMq+qqOAgspwjk3f8
+	ToW5B8CCp9vuK7dT4ncT78h6KLJxAHfST1frfv7im82J0hbbGElMJ0MqFc+cWulVadC0uh0I25M
+	zHPQrcfylLddvA1NqzWOZL0DbwHU/HIhEI1jnRaM5+kPsjUTcHY0M10R7W1a+NOAHY1E1sz06Wu
+	2gx469o2tyRmsU6DlE2akIZObquiR1dIFqr12gfJzUsUXh2X77KvrLGj4NlgwwA21B1Cj6+KnU3
+	gUMrIeR9KbCTvFaxE0JabsgD/3D/+s2AHNXx+Tr9HCpVv/AdqNmx/vK3fVZ8TY7MqscgqgIS22L
+	wLvYgdHgpLFeeCDz1DXVKdw74AtX6B8Mh6pd6nqefqXkMyuWumfznMZS02X/G9tNTc+4hSjcMzg
+	==
+X-Received: by 2002:a05:7300:c00b:20b0:389:aca9:1cb8 with SMTP id 5a478bee46e88-389bc378163mr2079645eec.28.1796807382533;
+        Wed, 09 Dec 2026 01:09:42 -0800 (PST)
+Received: from localhost.localdomain ([38.114.108.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befe690csm5812060eec.28.2026.12.09.01.09.39
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 01:08:12 -0800 (PST)
-From: Reat <reat.xyz@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wei Liu <liuwei_sj@live.com>
-Subject: [PATCH iwl-net] i40e: hold RTNL lock and detach netdev in i40e_shutdown()
-Date: Wed,  9 Dec 2026 17:08:03 +0800
-Message-ID: <20261209090803.13115-1-reat.xyz@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        Wed, 09 Dec 2026 01:09:41 -0800 (PST)
+From: Jason Xing <kerneljasonxing@gmail.com>
+To: willemb@google.com,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net-next 0/8] xsk: reorganize struct xsk_buff_pool
+Date: Wed,  9 Dec 2026 17:09:25 +0800
+Message-ID: <20261209090933.58563-1-kerneljasonxing@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,107 +106,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wei Liu <liuwei_sj@live.com>
+struct xsk_buff_pool is shared by the application thread calling
+sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
+processing, but its members are laid out in the order they were added.
+As a result, read-mostly geometry fields that every packet needs sit
+on the same cache line as fields that the other CPU writes.
 
-Commit dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
-removed rtnl_lock() around i40e_prep_for_reset() in i40e_shutdown().
-Although commit 5cba17b14182 ("i40e: hold the rtnl lock on clearing
-interrupt scheme") later added rtnl_lock() around
-i40e_clear_interrupt_scheme(), i40e_prep_for_reset() remained unprotected.
+The worst case is cq_prod_lock. In copy mode the skb destructor on the
+NAPI CPU takes it for every completed packet, while the sending CPU
+reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
+64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
 
-During a forced reboot (e.g. "reboot -f"), userspace daemons such as
-netplugd or concurrent "ip link set down" commands can still invoke
-ndo_stop (i40e_close()) while i40e_shutdown() calls i40e_prep_for_reset()
--> i40e_pf_quiesce_all_vsi() -> i40e_quiesce_vsi() -> i40e_close().
+perf c2c on net-next shows this line as the hottest shared line of
+the whole xdpsock txonly -S run:
 
-Because i40e_vsi_close() only guards i40e_down() with
-test_and_set_bit(__I40E_VSI_DOWN, vsi->state) and then unconditionally
-proceeds to i40e_vsi_free_rx_resources(), both threads can concurrently
-clean and free the same rx_ring->rx_bi:
+  cache line            : xsk_buff_pool bytes 256-319
+  local HITM            : 2476 (15.9% of all local HITM)
+  loads (sending CPU)   : +0x27 unaligned     69.2%
+                          +0x28 tx_sw_csum    28.0%
+                          +0x24 tx_metadata_len, +0x25 cached_need_wakeup,
+                          +0x30 addrs, +0x08 chunk_size   <3%
+  stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99.99%
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000020
-  RIP: 0010:i40e_clean_rx_ring+0x6e/0x160 [i40e]
-  Call Trace:
-   i40e_free_rx_resources+0x12/0x80 [i40e]
-   i40e_vsi_free_rx_resources+0x35/0x60 [i40e]
-   i40e_vsi_close+0x4f/0x90 [i40e]
-   i40e_close+0x15/0x20 [i40e]
-   __dev_close_many+0xa2/0x120
-   dev_change_flags+0x26/0x70
+With the application thread on the other NUMA node the same line shows
+1394 remote HITM at roughly 380 cycles each.
 
-Or in the reverse race order, the reboot thread itself hits a double DMA
-unmap warning in iommu_dma_unmap_page() followed by a NULL pointer
-dereference in __page_frag_cache_drain() from i40e_clean_rx_ring(),
-leaving the system hung during shutdown:
+After the series the pool no longer appears in the perf c2c HITM table
+in either mode: the cq_prod_lock line is only touched by the NAPI CPU
+and the read-mostly lines are only read.
 
-  RIP: 0010:__page_frag_cache_drain+0x5/0x50
-  Call Trace:
-   i40e_clean_rx_ring+0xc8/0x160 [i40e]
-   i40e_down+0x1be/0x1f0 [i40e]
-   i40e_vsi_close+0x88/0x90 [i40e]
-   i40e_close+0x15/0x20 [i40e]
-   i40e_quiesce_vsi+0x34/0x50 [i40e]
-   i40e_pf_quiesce_all_vsi+0x39/0x60 [i40e]
-   i40e_prep_for_reset+0x57/0x150 [i40e]
-   i40e_shutdown+0x9c/0x180 [i40e]
+This series is derived from the previous work[1] that was discovered
+when implementing batch xmit. The whole idea was originally from tcp[2]
+which is beneficial for different workloads.
 
-Fix this by acquiring rtnl_lock() before detaching and closing all
-associated netdevs and calling i40e_prep_for_reset(), holding it through
-i40e_clear_interrupt_scheme(). Calling netif_device_detach() and
-dev_close() under rtnl_lock() also ensures IFF_UP is cleared and
-netif_device_present() is false so subsequent userspace up/down requests
-cannot re-enter i40e_open()/i40e_close() after rtnl_unlock().
+[1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxing@gmail.com/
+[2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables")
 
-Fixes: dfc4ff644674 ("i40e: don't hold RTNL lock for the entire reset")
-Signed-off-by: Wei Liu <liuwei_sj@live.com>
----
- drivers/net/ethernet/intel/i40e/i40e_main.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+Benchmark
+---------
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index abbc71e..56aa069 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -16581,6 +16581,8 @@ static void i40e_shutdown(struct pci_dev *pdev)
- {
- 	struct i40e_pf *pf = pci_get_drvdata(pdev);
- 	struct i40e_hw *hw = &pf->hw;
-+	struct i40e_vsi *vsi;
-+	int v;
- 
- 	set_bit(__I40E_SUSPENDED, pf->state);
- 	set_bit(__I40E_DOWN, pf->state);
-@@ -16599,6 +16601,18 @@ static void i40e_shutdown(struct pci_dev *pdev)
- 	    pf->wol_en)
- 		i40e_enable_mc_magic_wake(pf);
- 
-+	/* Hold RTNL lock across netdev detach/close, reset preparation, and
-+	 * interrupt scheme teardown to prevent racing with concurrent
-+	 * ndo_stop/ndo_open calls (e.g. during reboot -f).
-+	 */
-+	rtnl_lock();
-+	i40e_pf_for_each_vsi(pf, v, vsi) {
-+		if (vsi->netdev) {
-+			netif_device_detach(vsi->netdev);
-+			dev_close(vsi->netdev);
-+		}
-+	}
-+
- 	i40e_prep_for_reset(pf);
- 
- 	wr32(hw, I40E_PFPM_APM,
-@@ -16611,11 +16625,6 @@ static void i40e_shutdown(struct pci_dev *pdev)
- 	    !test_bit(I40E_FLAG_MSIX_ENA, pf->flags))
- 		free_irq(pf->pdev->irq, pf);
- 
--	/* Since we're going to destroy queues during the
--	 * i40e_clear_interrupt_scheme() we should hold the RTNL lock for this
--	 * whole section
--	 */
--	rtnl_lock();
- 	i40e_clear_interrupt_scheme(pf);
- 	rtnl_unlock();
- 
+  Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
+  NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
+  Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
+              10 rounds, mean pps over the 10 rounds
+
+  copy mode (-S), application on cpu2 (remote NUMA node 0)
+    before : 1189320 pps
+    after  : 1265621 pps
+    delta  : +6.4%
+
+  copy mode (-S), application on cpu30 (same NUMA node as NAPI)
+    before : 2263538 pps
+    after  : 2289144 pps
+    delta  : +1.1%
+
+  zero-copy (-z), application on cpu2 (remote NUMA node 0)
+    before : 16.82 M pps
+    after  : 17.50 M pps
+    delta  : +4.0%
+
+  zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
+    before : 19.99 M pps
+    after  : 20.38 M pps
+    delta  : +2.0%
+
+Jason Xing (8):
+  xsk: drop unused control buffer fill helpers
+  xsk: group control path only members of xsk_buff_pool together
+  xsk: group the read-mostly members shared by Tx and Rx in
+    xsk_buff_pool
+  xsk: group the Tx read-mostly members of xsk_buff_pool
+  xsk: group the Rx read-mostly members of xsk_buff_pool
+  xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
+    threads
+  xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
+  xsk: group the Rx read-write members of xsk_buff_pool
+
+ include/net/xdp_sock_drv.h  | 17 ---------
+ include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
+ net/xdp/xsk.c               | 50 ++++++++++++++++++++++++++
+ net/xdp/xsk_buff_pool.c     | 12 -------
+ 4 files changed, 94 insertions(+), 55 deletions(-)
+
 -- 
-2.54.0 (Apple Git-157)
+2.43.7
 
