@@ -1,75 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796853685;
-	b=JwxzUX1+nvLPnNxCDfQBcRt+dmV7z9KOi2z+pxhQtLk0cON9DjPRkNKuy1FRbqEnQMmm
-	 VHNJtNT+HQGnWzZea6/zm1tA6Z7LCoczxj9TyxmYDcOxu0rt+u6bJOSLj8ntwFoUaoFef
-	 MsOtx63j4JOdFhlaDareWjzjqKF9NPfJNE5gZVcwN29fNCxrkdP+mqjVwL4VfllpTD//I
-	 mHJt2TdbeqsNMgnLfX7vCr7P9rTQlj1HWUJPF6letcOjgw+riMiKcBB9bydEm14t9uEuu
-	 rYfsBP0shDlhZz3y2MRQuOd4BiF9qnY6jR8UC54aIVSXWzghAT9eL2Xi08ZQ14ZXftQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853685;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=67NAFlv0Y2WD4hB6CEcpKCLjR77gvvLSuBUzI7NQyXk=;
-	b=j6pL/Xo/gLGB+moFG7SdUPjgBgRYnxA/8aCXpFzBNWrDE+nSYfcpwvyWLzqJFMm+ynMC
-	 xrG6j9ofZdAVQSbGDYPcVcfv58DB4Gqmv43cHFKxfaRewtIymGUXT+rH686K2XOqEN1Sp
-	 jxdzVYQjq8Hjiemgir4a31xvGE4Jh2jlKSlRscRUWw8Q1QvgFlAfh3zVXNtvHAnU5Wo37
-	 wRpA9TOpo+JBm5b3ayx9LaAQSkTL8BPEf+EhBZ4H1rm/xV5fiqKYTpL+HwuOrtARHINVh
-	 D+LHXpfkdYXW293axH5CiUwWjt6EIXvmsNuLgc6EU/dabdoDfyc27yU/LmzQKdE5rpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDzRQTIX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796854698;
+	b=jggF4DYhB87w9dMzmWuWjW185+jVgiwj5NWXbjn1Vrx1q2Y+4TMt/gbofU+SI6AwG6lR
+	 C4t+o27isup/J2Wy0Zsvo5UIxdIUOrqDTnDYg3kllbiVEyJBqz2LjTSrEfBicur9crGDm
+	 zxpNMSx2xFBPNPS/5ZWFkXCU4n5xfK7Z3E7fIwCnniagPW0SJ4UOdCyX9AaihyoS0fq9/
+	 okLFa2N6Fai9PSBtRc0D7f+usmQ6dBEawNL6i8xsY/Rmc2vfHFE9+wuh2KmsFBD7Wau5D
+	 NE7E4T52ejjuYd7rVntCPzfF4WGsbzJMgR6CU3b3n8M9l6+GEjHkVrfzCtTcWc7OaTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=SjrITBw9K5HMsEED2iCjCM49w31ZiQixyQShjQlOKM8=;
+	b=MqJkT9IyTC+kT7FX17JOhGsRd1G5RPT7PS5fQn0wAZYXEweP0hxUKS9ZHP0kqrUuOJOy
+	 JR8jrGdAt6yBztUIzMrqogxKlX1i4vgYx3YYkl6/hvx9jujt1Zs7Q2lYA0XXwLlBFaOfA
+	 E/WzOW5BBmSRzdx9oItStYFro+SJXyYX2fUwcGwL7nf2Pbp7biQTGvzypetsn/ewS2/7K
+	 CTzChs9tec8+3JVqzDOethhJTL8qcSy1xj8YeM1xZTy7Ayi4eea9QmBnXjxgbZ4FGN/df
+	 mqa2n/8dR7RLFeJ0wzdWKEtPxOp6tzCGEMZhL9djbrSrcgTvjrW39mC0lzbGH0zkRrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=N1ydBwG+;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CC7606A31A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 22:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02F7606A325;
+	Wed,  9 Dec 2026 22:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D02F7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDzRQTIX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796853684;
-	b=BagaTlf3aXU0Qy8yQi2y3zBQJCXH6bBVtaQaJ47XwJEIzL45Bp4AsQ5+EkNHvqwGuWtI
-	 ogZF6V+pvSQM4Iu/UC/FymCxQjN659x9ZtjNFfKRdMtFComv0X895biC+zZ534tRNVRBk
-	 g/i5A1u5/n9ZOsBmJEceD4E0J6PylmbAkCpITBuOZW4+F0aH2CB1j4wI/r3ETPcxWiL2v
-	 TPgxwkWO3fZVxLCOGwq/t8g7Exs9JVdHpG5tV/5ckDftaBPWRP+64nXyLfI+44fampmBC
-	 6mf8qrIHGuhHh6u+W/KOVk7XKdi8Wy5y6WsrqTdt/DQpiYDdXCharPegR+urHdb27hg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796853684;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=67NAFlv0Y2WD4hB6CEcpKCLjR77gvvLSuBUzI7NQyXk=;
-	b=KPm2iYFZcwCEqU2HkHS8xLj4QU7etH34TPje2tJDrQ8IK+JGqZdHnUlPacE9Ij9s5LTw
-	 iqziLPRtVnfNyknbz8lUHdHQ3xAGsZzeIEfeS0sMepEU/rl17f8P+iYBq5xxDo020NPrJ
-	 Q0YihOT6khEHOhFqfB6rRrPkPFM64AehL1LKGGN7/0No6D6grnRlfQ0zaeogGvPyF2Naf
-	 nEYTw+uWaVaBkAGt6uhCDbG6wUObEKRWM+85q1AL2Eq8FoQP1WrS1rBpxPn1OeIaDCuLf
-	 CO3Ju2j5rrjb1RMzn9MsV2K3dPUHTQnFBZ+kmEXDk+UG6rHoAT978ZnMjCImVcyoLPA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 102EE1F0092B;
-	Wed,  9 Dec 2026 22:01:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853684;
-	bh=67NAFlv0Y2WD4hB6CEcpKCLjR77gvvLSuBUzI7NQyXk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UDzRQTIX2GIIsOB+cpUynwZeLUUfTSEGU5cJiFPhbyn5gBVjE/gGXR85c4S5asMCn
-	 YD7y2UhhtsVDUKpeCf6OSp/fSBwD9L5+CP0D4jUgFmdN4UzbYETTcKlll9V0MLBeiZ
-	 E2hV6t/0wKxT1zWZS0Z2yS/KagmAL/NoUcmBq/Zh8tWHB602XConLEmcvQQ7lFLnzh
-	 wSM0rkwGPZgxWiex+Dn2edDxySpop14yR2yzoKXn4xyhrvRm3f04dEPKsnCApapKIq
-	 hWVZidtWzYWZuTdR8YFAUChLlsLI+JX2LBqKB/oB7ac7Bi/uxLxZHBSMq50itx+AOu
-	 wxjORcNYJpO1w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 76DD551BFF;
-	Wed,  9 Dec 2026 22:01:23 +0000 (UTC)
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=N1ydBwG+
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 132BBE831AD;
+	Wed, 09 Dec 2026 23:18:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1796854696;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SjrITBw9K5HMsEED2iCjCM49w31ZiQixyQShjQlOKM8=;
+	b=N1ydBwG+SPm+++eyHwWcKM276CmuuhmaKBxd1SHNmzsdm0IVv1kH9v/7wGeSBMSGfgxZ/A
+	3oEi/W6/2Q0SyTLCbzQYvhHyoVQUeYoOvCl0nFTl9u1QfOacokAQX9MU82oTqaX27vTXOY
+	OtVcVoefG8XxX8quEjpCJohFdfIvNqfbEzRGd1toxQ7+jmCBG2ExCR6igx8ALXOmQYxlPT
+	R/Se5RwbnA+zGZV8BB3CBsw7CJOvemJ+IuwUQqrR+wYmVOfjoyVQrpR2XWH/qO46gTTHrJ
+	SxIw9IlHY6KqjdlS1qoEOnzUkRG/n9a/2xc5cwwSl/rW17GnoktrlIqRPsqsVQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id 92Tn2oSqZJeX; Wed,  9 Dec 2026 23:18:16 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 09 Dec 2026 23:18:15 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
+	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v7 1/2] net: pse-pd: add devm_pse_poll_helper()
+Date: Wed,  9 Dec 2026 23:18:11 +0100
+Message-ID: <20261209221812.2048269-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-252452@kernel.org>
+References: <sashiko-outbox-252452@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,228 +86,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-sched-tfilter-v2b-v2-1-987a05c47ded@certik.com>
-X-B4-Tracking: v=1; b=H4sIAGDOGWsC/yWMSwoCMRAFrzL02oYYNESvIi7y6ZiWISPpOAjD3
- N1El1W8VxsIVSaB67RBpZWFl9JBHyYI2ZUHIcfOoJU2R60uKCFTxJZ4blRx1R7N2ZyStcqqmKD
- /XpUSf37NGxRqcP9LefsnhTZqY+adEPrqSshDCZXYlmXG4WHfv1mb20aaAAAA
-X-Change-ID: 20261209-sched-tfilter-v2b-6564f88080df
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Wed, 09 Dec 2026 14:37:30 +0000
-Subject: [PATCH net v2] net/sched: reject a filter action reservation held
- by the current task
-To: netdev@vger.kernel.org
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
- horms@kernel.org, marcelo.leitner@gmail.com, vladbu@mellanox.com, 
- druth@chromium.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796853344; l=6786;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=Vv6Y3QTafFINvzj9s58cYWVBSwdCUvj50D1I02UCjQI=;
- b=OhLZtT3rCNGjV2pS181hQQqUV1DbpybtI6FYNyAXvf2DaKsvkxYe6PPqaxOOQfKt6z0bNSauh
- Y5f1A8FKeShASbX0KhyIjI3x17K2Bi8YjlXT/K/RBHrVIGRY5nuPTUR
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+On Sun, 06 Dec 2026 13:38:21 +0000, sashiko-bot@kernel.org wrote:
+> Should devm_pse_poll_helper() be callable after
+> devm_pse_controller_register(), matching devm_pse_irq_helper()?
 
-A filter request can reserve an action index and name the same kind and
-index again before the request commits. The second action sees an EBUSY
-placeholder and returns EAGAIN. Filter replay rebuilds the same request
-indefinitely.
+Both orders can work. With yours, the helper needs its own devm action
+to stop the poll. I keep this order: register starts the poll when all
+is set up, and unregister stops the IRQ, the poll and the LED work in
+one place, before it frees anything. Both drivers I will post use it
+this way.
 
-Track the task that owns each pending action reservation. Return a
-permanent error with extack when that task encounters its own placeholder.
-Keep EAGAIN for reservations held by other tasks, so transient contention
-can still replay. This also replaces the v1 replay cap, which could fail
-valid requests under contention.
+> Starting pse_poll_worker() inside pse_controller_register() also runs
+> before the driver can finish post-registration event configuration or
+> clear stale latches.
 
-A reproducer is available on request.
+A polled driver can set up its events and read the start state before
+register, or in setup_pi_matrix(). Both run before the first poll. It
+can also clear old events in its first map_event() call.
 
-Fixes: d864319871b0 ("net/sched: act_api: fix possible infinite loop in tcf_idr_check_alloc()")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Detect a reservation held by the executing task and return EEXIST with
-  extack, addressing Sashiko's deterministic-collision finding.
-- Keep unlimited replay for reservations held by other tasks, addressing
-  Sashiko's transient-contention finding.
-- Correct Fixes to d864319871b0 as Sashiko suggested.
-- v1: https://lore.kernel.org/r/20261205-sched-tfilter3-v1-1-ec7237e72988@certik.com
-
-Tested: W=1 x86_64 and i386 builds of act_api.o, act_gact.o and
-cls_matchall.o had zero warnings on base and v2. Strict checkpatch
-found no issues. In KVM, the original flower request hung on base and
-returned EEXIST with extack on v2. A matchall collision showed the
-same result. Distinct indices, concurrent requests and 50 action
-teardown cycles completed on both. Matched gact/matchall tdc: 52 passes
-and no failures on both; four selected flower cases also passed on
-both. The v2 guest booted and shut down normally.
-
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
-
- include/net/act_api.h |  3 +++
- net/sched/act_api.c   | 39 ++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 41 insertions(+), 1 deletion(-)
-
-diff --git a/include/net/act_api.h b/include/net/act_api.h
-index fd03f6319..59b7f5c99 100644
---- a/include/net/act_api.h
-+++ b/include/net/act_api.h
-@@ -7,6 +7,7 @@
- */
- 
- #include <linux/refcount.h>
-+#include <linux/xarray.h>
- #include <net/flow_offload.h>
- #include <net/sch_generic.h>
- #include <net/pkt_sched.h>
-@@ -16,6 +17,7 @@
- struct tcf_idrinfo {
- 	struct mutex	lock;
- 	struct idr	action_idr;
-+	struct xarray	pending_owners;
- 	struct net	*net;
- };
- 
-@@ -168,6 +170,7 @@ int tc_action_net_init(struct net *net, struct tc_action_net *tn,
- 	tn->idrinfo->net = net;
- 	mutex_init(&tn->idrinfo->lock);
- 	idr_init(&tn->idrinfo->action_idr);
-+	xa_init(&tn->idrinfo->pending_owners);
- 	return err;
- }
- 
-diff --git a/net/sched/act_api.c b/net/sched/act_api.c
-index e142d33dc..da1c1e287 100644
---- a/net/sched/act_api.c
-+++ b/net/sched/act_api.c
-@@ -15,6 +15,7 @@
- #include <linux/kmod.h>
- #include <linux/err.h>
- #include <linux/module.h>
-+#include <linux/sched/task.h>
- #include <net/net_namespace.h>
- #include <net/sock.h>
- #include <net/sch_generic.h>
-@@ -366,6 +367,15 @@ static void tcf_action_cleanup(struct tc_action *p)
- 	free_tcf(p);
- }
- 
-+static void tcf_idr_release_owner(struct tcf_idrinfo *idrinfo, u32 index)
-+{
-+	struct task_struct *owner;
-+
-+	owner = xa_erase(&idrinfo->pending_owners, index);
-+	if (owner)
-+		put_task_struct(owner);
-+}
-+
- static int __tcf_action_put(struct tc_action *p, bool bind)
- {
- 	struct tcf_idrinfo *idrinfo = p->idrinfo;
-@@ -375,6 +385,7 @@ static int __tcf_action_put(struct tc_action *p, bool bind)
- 		atomic_dec(&p->tcfa_bindcnt);
- 	if (refcount_dec_and_test(&p->tcfa_refcnt)) {
- 		idr_remove(&idrinfo->action_idr, p->tcfa_index);
-+		tcf_idr_release_owner(idrinfo, p->tcfa_index);
- 		mutex_unlock(&idrinfo->lock);
- 
- 		tcf_action_cleanup(p);
-@@ -875,6 +886,7 @@ void tcf_idr_cleanup(struct tc_action_net *tn, u32 index)
- 	mutex_lock(&idrinfo->lock);
- 	/* Remove ERR_PTR(-EBUSY) allocated by tcf_idr_check_alloc */
- 	WARN_ON(!IS_ERR(idr_remove(&idrinfo->action_idr, index)));
-+	tcf_idr_release_owner(idrinfo, index);
- 	mutex_unlock(&idrinfo->lock);
- }
- EXPORT_SYMBOL(tcf_idr_cleanup);
-@@ -893,6 +905,7 @@ int tcf_idr_check_alloc(struct tc_action_net *tn, u32 *index,
- {
- 	struct tcf_idrinfo *idrinfo = tn->idrinfo;
- 	struct tc_action *p;
-+	struct task_struct *owner;
- 	int ret;
- 	u32 max;
- 
-@@ -904,8 +917,9 @@ int tcf_idr_check_alloc(struct tc_action_net *tn, u32 *index,
- 			/* This means that another process allocated
- 			 * index but did not assign the pointer yet.
- 			 */
-+			owner = xa_load(&idrinfo->pending_owners, *index);
- 			rcu_read_unlock();
--			return -EAGAIN;
-+			return owner == current ? -EDEADLK : -EAGAIN;
- 		}
- 
- 		if (!p) {
-@@ -940,6 +954,18 @@ int tcf_idr_check_alloc(struct tc_action_net *tn, u32 *index,
- 	mutex_lock(&idrinfo->lock);
- 	ret = idr_alloc_u32(&idrinfo->action_idr, ERR_PTR(-EBUSY), index, max,
- 			    GFP_KERNEL);
-+	if (!ret) {
-+		get_task_struct(current);
-+		owner = xa_store(&idrinfo->pending_owners, *index, current,
-+				 GFP_KERNEL);
-+		if (xa_is_err(owner)) {
-+			idr_remove(&idrinfo->action_idr, *index);
-+			put_task_struct(current);
-+			ret = xa_err(owner);
-+		} else if (WARN_ON_ONCE(owner)) {
-+			put_task_struct(owner);
-+		}
-+	}
- 	mutex_unlock(&idrinfo->lock);
- 
- 	/* N binds raced for action allocation,
-@@ -958,6 +984,7 @@ void tcf_idrinfo_destroy(const struct tc_action_ops *ops,
- 	struct idr *idr = &idrinfo->action_idr;
- 	bool mutex_taken = false;
- 	struct tc_action *p;
-+	struct task_struct *owner;
- 	unsigned long id = 1;
- 	unsigned long tmp;
- 	int ret;
-@@ -978,6 +1005,10 @@ void tcf_idrinfo_destroy(const struct tc_action_ops *ops,
- 	if (mutex_taken)
- 		rtnl_unlock();
- 	idr_destroy(&idrinfo->action_idr);
-+	id = 0;
-+	xa_for_each(&idrinfo->pending_owners, id, owner)
-+		put_task_struct(owner);
-+	xa_destroy(&idrinfo->pending_owners);
- }
- EXPORT_SYMBOL(tcf_idrinfo_destroy);
- 
-@@ -1354,6 +1385,7 @@ void tcf_idr_insert_many(struct tc_action *actions[], int init_res[])
- 		mutex_lock(&idrinfo->lock);
- 		/* Replace ERR_PTR(-EBUSY) allocated by tcf_idr_check_alloc */
- 		idr_replace(&idrinfo->action_idr, a, a->tcfa_index);
-+		tcf_idr_release_owner(idrinfo, a->tcfa_index);
- 		mutex_unlock(&idrinfo->lock);
- 	}
- }
-@@ -1463,6 +1495,11 @@ struct tc_action *tcf_action_init_1(struct net *net, struct tcf_proto *tp,
- 		err = a_o->init(net, nla, est, &a, tp, userflags.value | flags,
- 				extack);
- 	}
-+	if (err == -EDEADLK) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Action index already reserved by this request");
-+		err = -EEXIST;
-+	}
- 	if (err < 0)
- 		goto err_out;
- 	*init_res = err;
--- 
-2.43.0
-
-
+Carlo
