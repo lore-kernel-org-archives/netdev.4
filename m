@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787324;
-	b=HUafE59nKs0mZ81Qih1hLvPd/x1pih8GCILnEnlKqj23pgwkyGRF9zaB/GDxU1lf67wd
-	 y3HM7n9HndqISCNGDBkomdeWBoFXK59HbL9sbfPSBtHljBFso8gzBA75pOGDzHye+LZg9
-	 JBFg1TFJFD1DYfZACU+8HVsfFd8QRzdW1xMj/d/Aa90OW+XIPkJxio2bef0R7zlFoHRva
-	 Cs3BbJC9aaxKo4qxU+tJfh+ZA65kUj3cmMCnkWMUTikO7trmk3fdQSbkyU6Ucf2irCX/p
-	 Z8Z6oCybJeW8IPi6OiI9nQdQH41+xjjqPJd459et0MFb0e7Q3svoPDm3THxms7sM8zw==
+	t=1796787462;
+	b=Kv52E81NoSfdEBlqN/6lnqOeFiml+0YlPF4O+QP4FnFEru6hmWAgLpfilbykkdOWT+z3
+	 MJhwFIhCinCtUM/F5yJyDG2S011YKAEfDpgF6s49+pjot0zcnfSGGPrEntwFn6whTtZkW
+	 yeMP7145vGa9HitMPPTH1cMA+UozQla8XUYOiP84Z50j9AGtwdFy+CfqzpEJT5yg41DY+
+	 9Mv8KKWWwXdttrAiDb6CKMzssQJzJZbNvU43c19im5TQrPH5044Ou9Ki+MvIE9OEWvNsX
+	 cGv0IIZtWALxIQSn4tX1ekpFXB1lP3lgS8sxdHxr/cHjw69KeCRWnVyb17g8+Yr9Now==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=3FZmHO+BLvDCgg0dGpltKyvUXdF8pLebLMUOM7tz0BM=;
-	b=q3U0BOM83+WyeX5Aq0ReSMmMQlZ2KIv3KsurqHs7dqNN0OiLw44O6hGldxdSII01iJvA
-	 xhHaHnIfnGMKdinid2nl1AgbgQm2rf2AC7DDMpQogUTp5JwRH9LvPkZDP3lsKBfElw3JC
-	 stq2pPD1upTiPD3gfWp0YvteFPD0ZQ5KIQ16pk5WgwXcA/bK53APduAlpvGunMMMYuYoB
-	 2myx3zII65JajR/InBNQ71aqa8nXY07ylhvFRWQr1hV9HOR+QBdUTrhKKkp9n8X0hDdsQ
-	 3uPXdMa8Gse60CWPM+1JB86vEAAxMQn1SyEMmzDNLvQmLUdvYtNWIqOqRCaHmoCq1xg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yJdpPz8qc+fQivfmwCWuitDU0YAyAzDo+Nn6u2CnLOI=;
+	b=EmP9QsWzO9wbPD6RtrSlA+/Yszzv6kzah7WrzBC7lymLL7hBCisikM9CldeteA5v/ITI
+	 Z4G/GEpLy6FYkev/MNsaLMIRznLS5H8Vnx79h43thnaWe9NJW3RWzgXUcNWT3Vn/eX4G3
+	 r57k2e8m/ntsgQzTwpxilvoGQB0U8ldukUFuC/F0V7RnP+p1Nz3VWYTZVoli7yVWCbtys
+	 6mXKhlDdBjq9IO6RtYazDbUhdOkOzva0NXltopjzKrUKUmjUoeX7Ld96uDb41OLga0HTC
+	 UW97ec5qKQ2JcVjcYIjuYW/Zi2u7h2gRw51ocvqMiRJg7DiOLZYQOdYda3a6Iv2909w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k6y65S8u;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSPNdU+G;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1F2606A320
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1F2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42325606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42325606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k6y65S8u
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e386028a0bso428593b3a.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:35:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSPNdU+G
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so771580eec.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:37:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796787323; x=1797392123; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3FZmHO+BLvDCgg0dGpltKyvUXdF8pLebLMUOM7tz0BM=;
-        b=k6y65S8uy01+wqJkxBlkoYxDlu4idfa+yJSAN0jeXR4jA07ALLzEoBtPrQnqSxNgb4
-         eoHZ2MfOP4WRPF6wyRcDRWh/ZJz0WX9+H8NpeRfazzMIURTJcU3ocg0+wNN2piyebSqW
-         ry9X28PPU7jhbtEgzCeckR9mqidKDTAQ/pHRRj8xbVZGoxaD3qKKpggP64n+TejpvxKB
-         5diF8hOuOF0jK86GbuANkPSF8O9wLmUfrwnFSLiCdvfZjlleeo/lbDIZp4R8ekyehak1
-         fVL9Q3zFSjUduT43FjyjqXv/+r5N+3rMdhP/Mx6odjgqVlFAVwmQckjvWNH+skbfrhUA
-         vzZw==
+        d=gmail.com; s=20260707; t=1796787461; x=1797392261; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yJdpPz8qc+fQivfmwCWuitDU0YAyAzDo+Nn6u2CnLOI=;
+        b=dSPNdU+GUIKPSAdHw0B865qigKNuJtLdkK5BNBXv1nzSfdCHXxG0dnUWfu7sjnyjYh
+         0q8t5MuVOxtcHNL2Xbf884q5RiJhOWy0vaMnAUSrFK0UyXwmRnCigCiU4DEhsaYNALjw
+         L0Qu7XVnKh688istVM6GUs2x9MFJW1hu7CV11495l1qgXMDraIT5/JvRVB0sfoPDYApn
+         HXYxafbTFr6nGRUBE83cnXcEEc99VoslpP5RI6MoPRPZgWNv0uEj5OvAoSPSmRg5JeEe
+         drEvFODMT0ZMng6aYggYcsd3BIDzja9EO/U7mA/b4/vHO9cJcMtWmUDebQI00ijGfLnD
+         a1KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787323; x=1797392123;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3FZmHO+BLvDCgg0dGpltKyvUXdF8pLebLMUOM7tz0BM=;
-        b=SP+D2UH07PLHf3XMEsYsuH30941Oa7coKRuJNpJ8E5qQh9POXwEcyPcstFD98RC1Si
-         JPJUVZR3DQXnV8gXofT+hccqiXHPctVmBTYofeXQta54BbUKR81pDrUbviqxVabI+QUh
-         tXz9jE4BHOStYnpINMAcqZxAZMDVPMXtCPi3GGY+JovvXrUMSs8oSSQ1oCg12qIfhL+1
-         UZCHMVKtE8qn0uMecfSMIyQq8iwAxx/0OxzIVJzA2Vy8ieNDmfS1QCfX+CNGPkfMrzqJ
-         KgqZt+uN5Bauy6Qw9/BdSeTTfbowv7py7z8Eg+Pcs3PVwNSwqa0eUcRx8loPPD1YAy0r
-         sPLg==
-X-Forwarded-Encrypted: i=1; AL+hErFBq++8ydZJEpK1QsY7o8690b76vZ7DIF8C45Gjd0WwZQP3GYZSHb1gniNY403dZBJ5qJFUvLo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z90f+G3dP/PIp4qe85rowj98k+WWvljezeEc7EGszd4hiNEumI/
-	FP4zARtIZa5V0uUZQZh+qGyyh51OeEdOXiqJO+bB2pLfL8avP8xEuF6xgPOyHEqyVTB6lTFl7Gf
-	5r4b/QA==
-X-Received: from pgckw4-n2.prod.google.com ([2002:a05:6a02:8d04:20b0:ce1:5480:6e30])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:e20f:b0:3f9:e8f1:697e
- with SMTP id adf61e73a8af0-41c5aff94femr1542768637.34.1796787323175; Tue, 08
- Dec 2026 19:35:23 -0800 (PST)
-Date: Wed,  9 Dec 2026 12:35:17 +0900
+        d=1e100.net; s=20260707; t=1796787461; x=1797392261;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yJdpPz8qc+fQivfmwCWuitDU0YAyAzDo+Nn6u2CnLOI=;
+        b=lLcKU6x2fcgdvq7n17kxYtR1xm6HSO36zYYqFpfS7sCFqAqa1GnsJ64lTNgiG6Sn7B
+         8ctKp3+HIMAAiaEESZltFUmEB4mDy8Xar4YwIrDLw5Vf9S38KQGHSAXLGDgOE0xm9VYr
+         73tn1U0QFjl/gmiwElUclb8ZR1mxkE8H0sJcaSKF6EwNg50q9JKUDWDgX4D77XW45on0
+         mNMifZzMl6K30MJHlf8BkR8dpVl98zLJQgFrnSzC0aISGI7vtl1IEcU8fi2DOLZBUP1Z
+         4U2LtGUDwkP0Nk3WhwCq34qsTIG1sm4DjJ6urXBK0vwJ3JjHn33FcifhkKrOVGRBvqHO
+         9ddg==
+X-Gm-Message-State: AB4q+uHHoQvSRqmmYFBsxy38zzdiq2x3c06mnIGsfm50oxl0+AKJS0pk
+	aJfztQxVE8eyisuBrZRY807NSZqdoa3xrRZuB+tw3dQtt93aSyxGjRYVjLmQgQ==
+X-Gm-Gg: AZFdTZf+rInfWwThYYziegC4h177yJnpdWFKDG8TsbWdichLCOAhynfEUBY6kI879gD
+	Cj7G03yAi8Fg+3BG+gc1o7Dfb89lxsNgR0E7oKy/kmFfP7HaYTl15JLWpgj5IM+WfZAmEdaYtBr
+	5aoBgJTLWLIR0exirv7HiXO3M1//xL17WHwNN+R7matHXfAuomJlgA6Xmfqzq0MOE+Z4qHWNufg
+	jEP34ShKGqfTjbXxgQO1V60g2aFV08mCFJUZsU1ocPpYFzyEsaUSGmQEqLM5XeHjhtz2i/1N3p7
+	qxxSXdqk+megdvT41E8EmcnMNfqhe0Uyr53VOSNLK3q6koQ05ENaTA8XYl4DU7ikQ6x7mxydcvU
+	vq1A0e/qWm/MEa3PoybX/FFYddTSjGBzCUE13D7jB3+3AeGDLhP0o5iYHTEwk9TAiV9s6Rc3ljU
+	lhSdli0AWs+jNTAMTQfEGIj1DVtuKU7ZRRPovMS/TMrwazStpHhTlz8aUcqm24pjK8fgTu13kD2
+	Q2p47BCXCVTZDX6eG+viBH7Oq+DV6m8jJqwJOA1sV6V0Fr4oyHn2BHuLSE+nseWqjY3nHNuUBrz
+	RauESVuKEXDK2+vvWfrAoJCPkaANDIeP9oiFAUqMybK0ib0qWnIU4WHzdw3h+4rkTiqNoWb2F9Y
+	wkqY91OeZt8SADfuVY9D6pFsp+LNV29CJ/WOAQG9nrtlveA==
+X-Received: by 2002:a05:693c:87c1:10b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-389bc5925e2mr1396846eec.21.1796787461257;
+        Tue, 08 Dec 2026 19:37:41 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm2956930eec.13.2026.12.08.19.37.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:37:40 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	David Ahern <dsahern@kernel.org>
+Subject: [PATCH iproute2 0/3] ip xfrm: check reply lengths before reading past them
+Date: Tue,  8 Dec 2026 19:37:36 -0800
+Message-ID: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,130 +93,33 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209033521.2368394-1-kuniyu@google.com>
-Subject: [PATCH v2 net] tcp: Fix MTU probe with zerocopy or devmem skb.
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, Mina Almasry <almasrymina@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When tcp_mtu_probe() creates a new MTU probe, it allocates a
-new skb with tcp_stream_alloc_skb() and clones payload to it
-with tcp_clone_payload().
+The xfrm printers trust lengths that live inside an attribute: a reply
+that lies about one is read past, and for alg_key_len the key buffer is
+alloca()'d before anything is checked, so a large value crashes ip. A
+stock kernel sends lengths that match its payloads, so none of this
+shows on a dump; all of it is reachable through `ip xfrm monitor file`,
+which walks a file of netlink messages through the same printers.
 
-However, it does not clone uarg nor propagate skb->unreadable.
-Also, tcp_clone_payload() compares skb_frag_page() when merging
-adjacent frags, which returns NULL for every net_iov frag.
+Reproduced with crafted messages: an AEAD with alg_key_len 0x7ffffff8
+crashes stock ip (SIGSEGV, ASan: stack-overflow), an AEAD or auth-trunc
+with a short payload reads its key past the attribute (ASan:
+stack-buffer-overflow), and the same for an ESN bitmap and a security
+context. With the series, each prints (ERROR truncated) instead. The
+other 30 crafted messages in the corpus print identically to stock.
 
-As a result, SO_EE_ORIGIN_ZEROCOPY notification could be sent
-too early while the new skb references the data, devmem frags
-from different net_iovs could be erroneously merged and corrupt
-the payload, or devmem skb could be read wrongly (e.g. tcpdump),
-triggering the splat below. [0]
+Dave Seddon (3):
+  ip xfrm: check the AEAD and auth-trunc payload before the key copy
+  ip xfrm: bound the anti-replay ESN bitmap by the attribute's length
+  ip xfrm: bound the security context by the attribute's length
 
-Let's propagate uarg and skb->unreadable to MTU probe skb and
-check skb_frag_netmem() in tcp_clone_payload().
+ ip/ipxfrm.c | 59 ++++++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 52 insertions(+), 7 deletions(-)
 
-Note that tcp_can_coalesce_send_queue_head() now refuses to
-coalesce skbs with different skb_zcopy() pointers since the
-MTU probe skb can hold only a single uarg.
 
-[0]:
-Oops: general protection fault, maybe for address 0xff414336b9cc4098: 0000 [#1] SMP NOPTI
-CPU: 214 UID: 0 PID: 16013 Comm: repro_devmem_ud Tainted: G S      7.4.0-smp
-Tainted: [S]=CPU_OUT_OF_SPEC
-RIP: 0010:memcpy (arch/x86/lib/memcpy_64.S:37)
-Code: cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 48 89 f8 48 89 d1 <f3> a4 c3 cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ff65efe9e57b74f8 EFLAGS: 00010206
-RAX: ff414336b9cc4098 RBX: 0000000000000520 RCX: 00000000000004ca
-RDX: 00000000000004ca RSI: 17fbf35600000000 RDI: ff414336b9cc4098
-RBP: 000000000000003c R08: 00000000000004ca R09: ff414336b9cc4098
-R10: 0000000000000562 R11: ffffffffac579060 R12: 00000000000004ca
-R13: ff414336b9cc4098 R14: 0000000000000000 R15: 00000000000004ca
-FS:  000000001aca7400(0000) GS:ff414375c8af2000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000001acab000 CR3: 0000004106058001 CR4: 0000000000f71ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- skb_copy_bits (net/core/skbuff.c:3084)
- tpacket_rcv (net/packet/af_packet.c:2442)
- dev_queue_xmit_nit (net/core/dev.c:2680)
- dev_hard_start_xmit (net/core/dev.c:4066)
- sch_direct_xmit (net/sched/sch_generic.c:411)
- __dev_queue_xmit (net/core/dev.c:4421)
- ip6_finish_output2 (include/linux/netdevice.h:3485 include/net/neighbour.h:538 include/net/neighbour.h:552 net/ipv6/ip6_output.c:138)
- ip6_finish_output (net/ipv6/ip6_output.c:?)
- ip6_output (include/linux/netfilter.h:314)
- ip6_xmit (include/net/dst.h:472)
- inet6_csk_xmit (net/ipv6/inet6_connection_sock.c:121)
- __tcp_transmit_skb (net/ipv4/tcp_output.c:1773)
- tcp_write_xmit (net/ipv4/tcp_output.c:1790 net/ipv4/tcp_output.c:2863 net/ipv4/tcp_output.c:3048)
- __tcp_push_pending_frames (net/ipv4/tcp_output.c:3309)
- tcp_sendmsg_locked (net/ipv4/tcp.c:1430)
- tcp_sendmsg (net/ipv4/tcp.c:1467)
- __sock_sendmsg (net/socket.c:800)
- ____sys_sendmsg (net/socket.c:2713)
- ___sys_sendmsg (net/socket.c:2770)
- __x64_sys_sendmsg (net/socket.c:2802)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-RIP: 0033:0x44ce22
-Code: 18 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 75 1a 83 e2 39 83 fa 08 75 12 e8 1b ff ff ff 0f 1f 00 49 89 ca 48 8b 44 24 20 0f 05 <48> 83 c4 18 c3 66 0f 1f 84 00 00 00 00 00 48 83 ec 10 ff 74 24 18
-RSP: 002b:00007ffc4bc96850 EFLAGS: 00000202 ORIG_RAX: 000000000000002e
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000044ce22
-RDX: 0000000004000000 RSI: 00007ffc4bc96990 RDI: 0000000000000008
-RBP: 00007ffc4bc96908 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000008
-R13: 0000000000000005 R14: 0000000000003908 R15: 0000000000000004
- </TASK>
-
-Fixes: bd61848900bf ("net: devmem: Implement TX path")
-Fixes: 736013292e3c ("tcp: let tcp_mtu_probe() build headless packets")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
----
-v2: Check skb_frag_netmem() in tcp_clone_payload()
----
- net/ipv4/tcp_output.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index cf3ddc055d48..b98f40522f5c 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2660,7 +2660,8 @@ static bool tcp_can_coalesce_send_queue_head(struct sock *sk, int len)
- 		if (len <= skb->len)
- 			break;
- 
--		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next))
-+		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next) ||
-+		    skb_zcopy(skb) != skb_zcopy(next))
- 			return false;
- 
- 		len -= skb->len;
-@@ -2693,7 +2694,7 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
- 			len += todo;
- 			skb_shinfo(to)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
- 			if (lastfrag &&
--			    skb_frag_page(fragfrom) == skb_frag_page(lastfrag) &&
-+			    skb_frag_netmem(fragfrom) == skb_frag_netmem(lastfrag) &&
- 			    skb_frag_off(fragfrom) == skb_frag_off(lastfrag) +
- 						      skb_frag_size(lastfrag)) {
- 				skb_frag_size_add(lastfrag, todo);
-@@ -2826,6 +2827,8 @@ static int tcp_mtu_probe(struct sock *sk)
- 	sk_mem_charge(sk, nskb->truesize);
- 
- 	skb = tcp_send_head(sk);
-+	nskb->unreadable = skb->unreadable;
-+	skb_zcopy_set(nskb, skb_zcopy(skb), NULL);
- 	skb_copy_decrypted(nskb, skb);
- 	mptcp_skb_ext_copy(nskb, skb);
- 
+base-commit: 06b62d179bbb5b62cba965dcda48a613dbc59416
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.0
 
