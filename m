@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818216;
-	b=MgETt0zrWZXsjhklj+w+GsOwEpJ5X8GcZR1unGxMwQbcAI55TAmzqnUa9B+BUBzT9SdW
-	 HTvKu2uIUIMup1qDTu6W2W6zv4KrLJ6pvYxddOtrKjaBJ7Wyztw8uNIU1ufp2xumEyApW
-	 50dx0d2c75wJexSjo0h53CzckpRdAfWTfsyjo1v8DNN+IvnueCva0XtPF2DjZazqAWD0I
-	 IBqVkYq0zZmTIGgF5CmuAMiffPZPWGox5AybpyXPsmxWrJMdF21KDfKHEbGKXi2pXKaGM
-	 9V7oHmM3+DdfWnsqmwYIfoWHqzsRr9OV7rotsg6OYnl8SeJg01sbCsa5LK20zyQyM+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818216;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SUt3bBs/s/QtbUjk42iOwZ1anH7Q+QYk1tLc8XzGGAY=;
-	b=XhPhf7HOlnIQOgAGWs2xoVpwOa/iJY0k5I3/TcAw5rlZ3xvMidnNH8FFz65klFcZScQQ
-	 AAXMT4NGpHELYwDk4Bbrq2IjhOcq4bAxmAEo0s/EnvEGul3BV63zORkd+y4LJosgSDqY3
-	 eDCCgcdy+Jll8FDKtBEk0PV9yRGj0m8sZWRY4ptUO4Bj0JpbB0Q6v3s5Xms6z0mZKZsqd
-	 3uPT1/IL8SNqKB6d0jcAQZ7KQM3AAbmP6u2nSStVSA7t6uzpUaZJXX3MDAuDL12ivTUzl
-	 2ivmj9lb/S7z3e9dnDfhGjiYpiXCK5i1lMEiUU8JaPH8UjBUUCgQp9Lcq33MdMUl7uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opKPy5Zu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796818229;
+	b=E1hJ2GsaavB/LPH1TDAbCCptvVax28g39379fOdJUK92Zm3pX3spgMpxYpka5TEoDZDx
+	 /h1yabaAC3Dfhw82s/w/li6glUroboa852ZVDfjxkU7viL3JotD/kQqrSoeP0stjHZgf4
+	 ZI1RaPBz+NgL24I/FChqZvLoayhRuuUWzEUBeDs+pq6PwaEVSni9doznSzKlBIxeYZRL1
+	 oC0F6+juXFElhL6bjGA2ceq2+cgiYAxBJGQECqZTuPj9wezzLZRvyky1gW6Bg0CrW+CNx
+	 XFZ75VHOmzMa9udiKGfLaTT1hhqk9GK2Ln0UNLCF/BiS89zacQ4LpzJCT8X67NU2MVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=K01hsHxgi5Qg5R0YEX5CZKFCSLW0/AbCxlk1kh7zDDs=;
+	b=3zNLWhOmYbHK63lxlYa9iXhcps0DVamgKRXjcUxjuxuj0V3SF/PAIZtjgSrrhOlT8S4V
+	 smqaXnjel156p0sXqTRn/wZBGvqK4yGCbrjHGk9M3+7g3y2HcFj8C1uJaANEwTkKMwMN9
+	 XWtMZ5kMhJYRQPpXX9KxqTUevNJc1SzONpH2K05i2+ejZuMDIPjrQO85niHpgj9Pu2/BM
+	 1MVHQ0Z7YGS69x4GntSGll7HBKrHoNhZQu4XpjXEm0msb2C/huJPtoseAr+NX/fVHJsS/
+	 fu+zpIDZimB1owxOQ7grDFdygdjNuNfppGsUt9pCIgQMr59uLFd69JNyempl1lTr+AA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nebusec.ai;
+	spf=pass smtp.mailfrom=nebusec.ai;
+	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=Eu6nx2WI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C35606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:10:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEF0606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEF0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opKPy5Zu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C32B1F00936;
-	Wed,  9 Dec 2026 12:10:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818216;
-	bh=SUt3bBs/s/QtbUjk42iOwZ1anH7Q+QYk1tLc8XzGGAY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=opKPy5Zu9uklDkKLuU75c5R7KFgL+tH1TudjVvQ/fyTHWJvBuEXLD5AZBF09+XME9
-	 K4Iz1+NtcstvnNSjW7LbQz3SMEBFOXyvVVQRa7Z5ZYSaSrqxWKoO6IbFeYsZqsCqpf
-	 Dn+PdsNEwtyzK/TzhtOttrAu8qPF4JH9BqXyxvxy3qHr7MSBa0MScmU4HLva2tPRZK
-	 u642vWxcd7c5+YcuqntPLyj8A45tPk3/VsrgGMgAeI0Xm/VwaKGEAkPKnxLj2I+WoB
-	 OaSzKu/iiAxr4/jUUps5v3WRaMWMhnxrQiqv8vz/7SHcgyNKM8VacLtq+Tvdu5BT/M
-	 BFPOTtfTrrGkA==
-Subject:
- Re: [PATCH net] net/sched: bound filter replay after action index collision
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, marcelo.leitner@gmail.com,
- vladbu@mellanox.com
-Date: Wed, 09 Dec 2026 12:10:14 +0000
-Message-ID: <179681821481.3148.9904971018236824287@kernel.org>
-In-Reply-To: <20261205-sched-tfilter3-v1-1-ec7237e72988@certik.com>
-References: <20261205-sched-tfilter3-v1-1-ec7237e72988@certik.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=Eu6nx2WI
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so671945e87.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 04:10:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796818227; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ppuQ0dlZeLmwsBpTmkJ8t8m8GZWAYEY2gWshjK8PvCfuO8X+mDPiM9iyPPEP9PnTM1
+         NYq5RPb5Qjz7ygWzqPtNbHnLG050LdIWelPbetuE0QgJC6rR5LTqRHZ2T4VXNhJt/8t3
+         kGiKKwQTSy2t8x/JJGUpgycs3KlIBMYkvEAo4YMPgAAmWyZU/2R7G4CkOZXIN0uKMtBz
+         ANg3m/abQ8TZEYNGoWz0w8OFpeMA7PI5W1mdY25Fu/Gm21VTYwzMcOC/wKh5I2YMJXHS
+         as1VAnrVqQelWtiMcTeI5R66P62/eLW2WWY2UdIzQwsE84rmdGoHB5FZ/FFvqqQKQQbv
+         FMkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=K01hsHxgi5Qg5R0YEX5CZKFCSLW0/AbCxlk1kh7zDDs=;
+        fh=OOBJ7G7X//RiWm13AZincZepRfUD/xqUVsN2wGzNnP8=;
+        b=lOXcL6bL80OK4c2rsIFMKBlQ4gHrHR8fB3BT6JVghNv9iupVOIJ/aTSkKX0ln1oY4D
+         q6WUdCtThqaA/u0UDQRsnLPZFUtbvul/KtPd7OVzEy5SSf1sl/0kzdhe/23JzlOVFNbA
+         iilUt0kkxqAmNDPnmDoisK+zearlNL9zgOBMCsnFUpJNoGKusKPqv9WErImmQIHXwvhC
+         x4ZYLaWYwJcHrDL1+UgWWNTppBE8Mj4gzETlXwSTomS0Zzdrtfmr/2Y4wh9iv4O9AXJL
+         UFkA2/kErgUmsoKnjP8pkz7+b7vQvTr7rFlsGbteLDZ5JRLb42+IyMecwu/SYpgkYB5u
+         VTHw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nebusec.ai; s=google; t=1796818227; x=1797423027; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=K01hsHxgi5Qg5R0YEX5CZKFCSLW0/AbCxlk1kh7zDDs=;
+        b=Eu6nx2WIdvEcEtgMpZDjWdT/2BYps0pIjVS6HfvO1yceOXlAWshCbcQoCwJoNNqK1V
+         g5wZcl+7YsyVZUS2+oGQs8s0SNK8bwGmC2q9prF09IBCogrmvyKzKwSjuyuvUe00YB1V
+         kQHWJg+pXcMyT2gP/EqdvrM9DLBPksnE/++oq6pm4qWTfDscekQODK6HHwSJAwoq1fUS
+         mQ4fH/EdjHDBpEGAoM2qkVZ3PXhHTRQ2sA4OfWhcqWoncxBp1ZdR9BbUmjVcQ7uBmpJD
+         jIO8M0eFmGEr1q/ycvz0y3CKBa3hM2CrphKMhnpH/vsZFTPP4dgQUkew5w6l8igFanXm
+         z5Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796818227; x=1797423027;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K01hsHxgi5Qg5R0YEX5CZKFCSLW0/AbCxlk1kh7zDDs=;
+        b=VOMeMJy+09q3r+6RVjsCBZpAZ1ZuuHR1jnYgavbKgwmxwk8ElUhGTxQpvz5rpvagCU
+         OjUkykCkOnN9o6arqP8zwdsBMurykpJ/1lvpxrD0ZYhrG2z1iCXK8AUXy7/PgZueDdGW
+         TVtayuU1ROPDNh7IeszNexfe8Uhsvl6mfTuHn9Lgrw8Jk1N+BQgnof+7Wd6oyXtQiyXv
+         oGbAMuhJwEd+tQIMfvb03QmHRJx4WFZxpo/OCLYKTyGQTOQTjAaWTbYv4RO5W2Z6aTRf
+         oDj5kLwBQobL3hX5S8LMLYA/ax16G/FBbxEe6UfO182YO5vCUsNj+1NiEEogzFh7AuDe
+         QxgA==
+X-Gm-Message-State: AB4q+uHbzj9/LMx5iBlWJRX5O2QXGFvbuhYy9eMBhD8/b6LQj/atbrNW
+	FummpDjE4iufmNCyJoTDhbX9JP9RBd2a/6h9jTDqkr1eZDzFWSU+Xfia4GDmvrhwBbk6cxu2Oa2
+	knmzEpBuBYZuAyzv56dkA0UpEDKakzs0tFpeQXtGWWes=
+X-Gm-Gg: AZFdTZeXgJ4WuPJcfMhT9s0VUcB/PHRJuBavn/1UzwP6dUu/0exslv1NRWv+SSunmb6
+	us8eVc7Qe44kQsfsfDI1nM7hRMSjOV9K1JbUAXanZ0Rr4VZOlVx6lIXfRjmDZ9jd7UiUuVDjiMW
+	0iIVaP7a8RSBYnGfeka3u/xXVhu3inT9ATyImaEQ8erHbAoIlsyqyhKcczQkUGSc/g0hqnXrSMZ
+	7Fxhp5qoDFY43betQFR/SVxEY5YqFZJCsOtCbwdV0SV/oWTg38gSB9QP1ij1cZzuC9VrC58mB+K
+	0gwxhd3hlyAi1JfkX8FCc3e9MzEYrfzTf04rAdhDmgnlCWzPNiAr1Rnxq0hGSMdVBVdPGpkNer0
+	Gz/jKct1o7j8HwUnUJrBWHqoFDnfDNpxDmQj0gjy2nnZJlNuB9V4LDU7KSGtZNnyhpzG1cSMZq7
+	q1m9AOMHtxIRbqPCBj1gM0Sl6yMckfdg==
+X-Received: by 2002:a05:6512:4017:b0:5bf:cea4:b26a with SMTP id
+ 2adb3069b0e04-5c3b4b7a7f1mr601324e87.48.1796818227304; Wed, 09 Dec 2026
+ 04:10:27 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,189 +104,387 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <45ffb33a96ca45bcef39985177e420a206e0a4cd.1796043121.git.zihanx@nebusec.ai>
+ <179644199314.3146.5014098859356358811@kernel.org>
+In-Reply-To: <179644199314.3146.5014098859356358811@kernel.org>
+From: zihan xi <zihanx@nebusec.ai>
+Date: Wed, 9 Dec 2026 20:10:15 +0800
+X-Gm-Features: Aa3M54rTcUqqGXnE9msQIpOcnmkNOIDBNNVzhXoBBZcv21RTu66rPmgFOUDPoKw
+Message-ID: <CAANe3eQbDasxYR9Fb6P_sL7ih_Moy_aN_jgbkLtK0dX5Lcyh5g@mail.gmail.com>
+Subject: Re: [PATCH net v2 2/2] net: kcm: document transmit memory budget
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, linux-doc@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	rjethwani@purestorage.com, zirajs7@gmail.com, leitao@debian.org, 
+	brauner@kernel.org, jiayuan.chen@shopee.com, runyu.xiao@seu.edu.cn, 
+	tom@herbertland.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, vega@nebusec.ai, kuba@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In net/sched/cls_api.c, tc_new_tfilter() now stops replaying
-  after 2 * TCA_ACT_MAX_PRIO = 64 attempts, but the patch never detects…
-- [Medium] In net/sched/cls_api.c, tc_new_tfilter() now gives every
-  -EAGAIN source one fixed budget of 64 back-to-back attempts, with no…
-- [Low] net/sched: inaccurate Fixes tag citing 0190c1d452a9 in
-  tc_new_tfilter() fix
-
---
-
-net/sched: bound filter replay after action index collision
-
-This patch caps the -EAGAIN replay loop in tc_new_tfilter() at
-2 * TCA_ACT_MAX_PRIO attempts. Without the cap, a filter request whose
-actions collide on the same IDR index replays forever. The commit message
-sizes the budget to cover one module load per action slot, plus classifier,
-ematch and textsearch module loads and transient races.
-
-> diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
-> index bd0d635fe3fed..0187442bf0f5c 100644
-> --- a/net/sched/cls_api.c
-> +++ b/net/sched/cls_api.c
-> @@ -2291,6 +2291,7 @@ static int tc_new_tfilter(struct sk_buff *skb, struct nlmsghdr *n,
->  	int err;
->  	enum tcf_tp_insert_state tp_state;
->  	bool rtnl_held = false;
-> +	int retries = 2 * TCA_ACT_MAX_PRIO;
->  	u32 flags;
+On Sat, Dec 5, 2026 at 11:39=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
 >
->  replay:
-
-[ ... ]
-
-> @@ -2505,7 +2506,7 @@ static int tc_new_tfilter(struct sk_buff *skb, struct nlmsghdr *n,
->  	if (rtnl_held)
->  		rtnl_unlock();
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issue(s) to consider.
 >
-> -	if (err == -EAGAIN) {
-> +	if (err == -EAGAIN && --retries > 0) {
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 4 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The new kcm.rst paragraph (lines 105-108) says the transmit
+>   budget covers the message data, skb metadata and the backing pages=E2=
+=80=A6
+> - [Medium] kcm.rst (lines 109-110) says the limit for a message "is taken
+>   when message construction starts", and mentions only that a later=E2=80=
+=A6
+> - [Medium] net: kcm: broken partial-wspace wait logic in
+>   kcm_wait_memory()
+> - [Medium] net: kcm: signed/unsigned sk_stream_wspace() comparison in
+>   kcm_sendmsg()
+> - [Low] kcm.rst (lines 108-109) says "A send that would exceed the per-
+>   socket budget fails with EMSGSIZE." Two parts of the code disagree=E2=
+=80=A6
+>
+> --
+>
+> net: kcm: document transmit memory budget
+>
+> This commit adds a paragraph to Documentation/networking/kcm.rst about th=
+e
+> SO_SNDBUF budget that KCM applies on transmit. The paragraph covers which
+> memory is charged, when EMSGSIZE is returned, and when the limit for a
+> message is captured.
 
-[Severity: Low]
-Is 0190c1d452a9 the right commit for the Fixes tag?
+Thanks for the documentation review.
+>
+> > diff --git a/Documentation/networking/kcm.rst b/Documentation/networkin=
+g/kcm.rst
+> > index 07778f29211c4..e64fd3c357730 100644
+> > --- a/Documentation/networking/kcm.rst
+> > +++ b/Documentation/networking/kcm.rst
+> > @@ -102,6 +102,14 @@ greater than this limit a corresponding error (EMS=
+GSIZE) is posted on the TCP
+> >  socket. The BPF program may also enforce a maximum messages size and r=
+eport an
+> >  error when it is exceeded.
+> >
+> > +On transmit, the KCM socket's SO_SNDBUF also limits the memory used to=
+ build
+> > +and queue a message. This budget includes the message data, skb metada=
+ta and
+> > +the backing pages retained by page fragments, so the maximum payload c=
+an be
+> > +smaller than SO_SNDBUF. A send that would exceed the per-socket budget=
+ fails
+>
+> [Severity: Medium]
+> Does this match the accounting in kcm_sendmsg()? For each copy that does =
+not
+> coalesce, the whole page_frag has to fit in the message budget. The whole
+> page_frag is charged whatever pfrag->offset is:
+>
+> net/kcm/kcmsock.c:kcm_sendmsg() {
+>     ...
+>                         if (!merge) {
+>                                 if (pfrag->size > msg_space) {
+>                                         err =3D -EMSGSIZE;
+>                                         goto out_error;
+>                                 }
+>     ...
+>                                 padding =3D pfrag->size - copy;
+>                                 if (padding &&
+>                                     !kcm_wmem_charge(sk, txm, padding))
+>                                         goto wait_for_memory;
+>                         }
+>     ...
+>                         txm->wmem_charge +=3D copy;
+>     ...
+> }
+>
+> skb_page_frag_refill() normally hands out a 32 KiB page
+> (PAGE_SIZE << SKB_FRAG_PAGE_ORDER). Take SO_SNDBUF=3D16384, which gives
+> sk_sndbuf=3D32768. Then pfrag->size is larger than msg_space
+> (32768 - head->truesize). Wouldn't even a 1-byte send fail with EMSGSIZE?
+> In that case the maximum payload is zero, not just "smaller than
+> SO_SNDBUF".
+>
+> sk_page_frag() can also return current->task_frag. Earlier bytes of that
+> page may belong to other sockets, but they are still billed to this
+> message.
+>
+> On the merge path (MSG_MORE on DGRAM, or no MSG_EOR on SEQPACKET), paddin=
+g
+> is 0, but txm->wmem_charge +=3D copy still runs. The earlier padding char=
+ge
+> already covered those bytes, so they get charged twice. That is not in th=
+e
+> list of what the budget includes.
+>
+> The splice path charges the whole folio for each page that does not
+> coalesce:
+>
+> net/kcm/kcmsock.c:kcm_splice_from_iter() {
+>     ...
+>         if (!skb_can_coalesce(skb, i, page, off)) {
+>     ...
+>                 charge =3D folio_size(page_folio(page));
+>         }
+>     ...
+> }
+>
+> skb_can_coalesce() needs the same struct page, so each subpage of a large
+> folio can be charged the full folio size. Can spliced sends from
+> large-folio page cache hit EMSGSIZE at the default sndbuf?
+>
+> The accounting itself comes from the preceding commit "net: kcm: account
+> retained message memory". This paragraph seems to understate it.
+>
+> > +with EMSGSIZE. The limit for a message is taken when message construct=
+ion
 
-The loop described in the commit message needs two things. First, the
-earlier action's index must still be an ERR_PTR(-EBUSY) placeholder
-when the later action is parsed. Second, tcf_idr_check_alloc() must
-return -EAGAIN when it finds that placeholder.
+Agreed. The current wording understates the conservative whole
+page-frag and folio accounting policy.
 
-As far as I can tell, neither was true at 0190c1d452a9. Each action's
-init function still called tcf_idr_insert() before returning to
-tcf_action_init(), so a later action in the same request found the
-committed pointer, not a placeholder. Also, on IS_ERR(p),
-tcf_idr_check_alloc() looped internally with goto again rather than
-returning -EAGAIN to the caller.
+The documentation will distinguish payload bytes from retained backing
+charges and will state that a small SO_SNDBUF can reject a small payload
+when the required backing allocation does not fit.
 
-Deferring the IDR commit to tcf_idr_insert_many() after the
-tcf_action_init() loop came with 0fedc63fadf0 ("net_sched: commit
-action insertions together"). That change leaves the request's own
-placeholder in the IDR while later slots are parsed.
+The accounting implementation will also be revised so that the same
+folio is not charged repeatedly within one message.
+>
+> [Severity: Medium]
+> This is outside the documentation change itself, but it decides whether
+> the EMSGSIZE and blocking behaviour described here actually holds. What
+> does kcm_wait_memory() do when wait_for_space is entered with some write
+> space left, but less than min_space?
+>
+> kcm_proto has no .stream_memory_free, so sk_stream_memory_free() is true
+> whenever sk->sk_wmem_queued < sk->sk_sndbuf. kcm_wait_memory() then
+> takes the vm_wait backoff path:
+>
+> net/kcm/kcmsock.c:kcm_wait_memory() {
+>     ...
+>         if (sk_stream_memory_free(sk)) {
+>                 current_timeo =3D get_random_u32_below(HZ / 5) + 2;
+>                 vm_wait =3D current_timeo;
+>         }
+>     ...
+> }
+>
+> That path looks meant for a failed page allocation while socket space
+> is available. Here the socket space is the problem. wait_for_space in
+> kcm_sendmsg() needs sk_stream_wspace(sk) >=3D min_space, and min_space is
+> pfrag->size, the folio size or SKB_TRUESIZE(0). The wake condition
+> (sk_stream_memory_free(sk) && !vm_wait) stays false until vm_wait
+> expires, so sk_write_space() from kcm_write_msgs() can't wake the
+> sender. Once vm_wait is cleared, the loop exits with err =3D 0 even
+> though wspace is still below min_space:
+>
+>                 if (sk_stream_memory_free(sk) && !vm_wait)
+>                         break;
+>
+> kcm_sendmsg() then goes back to start, lands in wait_for_space again
+> and repeats. With a 32 KiB page_frag that covers any wspace from 1 to
+> 32767 bytes. Doesn't this turn into a poll loop with sleeps of up to
+> about HZ / 5, rather than a wait for write space?
+>
+> The shrink case looks worse. Suppose sk_sndbuf was lowered so that
+> txm->wmem_charge < sk->sk_sndbuf < txm->wmem_charge + min_space, and
+> another message is still on sk_write_queue. wait_for_space only checks
+> min_space against the captured limit:
+>
+>                 if (min_space > kcm_tx_msg(head)->sndbuf -
+>                                 kcm_tx_msg(head)->wmem_charge) {
+>
+> kcm_wait_memory() only aborts when txm->wmem_charge >=3D sk->sk_sndbuf.
+> Neither check fires. The sender keeps looping even though min_space
+> can never fit in the current sk_sndbuf, and it does not get the
+> EMSGSIZE this paragraph promises.
+>
+> Should kcm_wait_memory() be given min_space, wait until
+> sk_stream_wspace(sk) >=3D min_space, and check min_space against the live
+> sk_sndbuf as well as txm->sndbuf? That fix would presumably belong in
+> the preceding "net: kcm: account retained message memory" commit
+> rather than here.
 
-The -EAGAIN return on IS_ERR(p) came with d864319871b0 ("net/sched:
-act_api: fix possible infinite loop in tcf_idr_check_alloc()"). That
-change turned the self-collision into the unbounded replay in
-tc_new_tfilter() that this patch caps.
+Agreed. kcm_wait_memory() currently waits for generic stream memory rather
+than the requested minimum. This can cause repeated timed polling when
+positive write space is still smaller than min_space.
 
-Since this patch bounds the replay in tc_new_tfilter(), should the
-tag point at d864319871b0 instead? If the self-collision were fixed
-in act_api.c, 0fedc63fadf0 might be the better reference. With the
-current tag, stable tooling would pick trees based on a commit that
-did not have this behavior.
+The next code revision will pass min_space through the complete wait path,
+require enough live write space in the wake condition, and return
+EMSGSIZE when the current sndbuf cannot satisfy the request.
+>
+> [Severity: Low]
+> Is "per-socket budget" the right term here? The commit message calls it a
+> "per-message SO_SNDBUF budget". EMSGSIZE seems to come back only when the
+> message's own charge would go past txm->sndbuf - txm->wmem_charge, or whe=
+n
+> the message is the only thing queued.
+>
+> When socket-wide write space runs short, kcm_sendmsg() goes to
+> wait_for_space. It then blocks in kcm_wait_memory(), or returns EAGAIN wi=
+th
+> MSG_DONTWAIT. kcm_splice_from_iter() also returns EAGAIN in that case:
+>
+>         if (charge > sk_stream_wspace(sk)) {
+>                 *min_space =3D charge;
+>                 err =3D -EAGAIN;
+>                 goto revert;
+>         }
+>
+> SOCK_SEQPACKET behaves differently again. If the budget is hit after some
+> bytes were already copied in the current call, out_error returns a short
+> count with no error:
+>
+>                 if (copied)
+>                         goto partial_message;
+>
+> EMSGSIZE then only shows up on the next call. Should the paragraph mentio=
+n
+> this?
 
-[Severity: Medium]
+Agreed. The documentation will use =E2=80=9Cper-message budget derived from=
+ the
+socket's SO_SNDBUF=E2=80=9D and will distinguish it from socket-wide write-=
+space
+exhaustion.
+>
+> > +starts; changing SO_SNDBUF does not enlarge an already started message=
+. Set
+>
+> [Severity: Medium]
+> Is this accurate for kcm_sendmsg()? The limit is captured when the head i=
+s
+> allocated:
+>
+>                 kcm_tx_msg(head)->sndbuf =3D sndbuf;
+>
+> The accumulated charge is also checked against the live sk->sk_sndbuf in
+> several places: at the top of the copy loop, after sk_page_frag_refill(),
+> in wait_for_space, in wait_for_memory, and in kcm_wait_memory(). For
+> example:
+>
+>                 if (txm->wmem_charge >=3D txm->sndbuf ||
+>                     txm->wmem_charge >=3D READ_ONCE(sk->sk_sndbuf)) {
+>                         err =3D -EMSGSIZE;
+>                         goto out_error;
+>                 }
+>
+> So the effective limit looks like min(captured sndbuf, current
+> sk_sndbuf), and a started message is aborted if sk_sndbuf shrinks.
+>
+> Two things can shrink it. A user can lower SO_SNDBUF. The kernel can also
+> lower it: when sk_page_frag_refill() fails, it calls
+> sk_stream_moderate_sndbuf() on sockets without SOCK_SNDBUF_LOCK. The code
+> comments say as much:
+>
+>                 /* sndbuf can shrink while page-frag allocation moderates=
+ it. */
+>
+> For DGRAM sockets, out_error then throws away the whole partly built
+> message:
+>
+>         } else {
+>                 if (head)
+>                         kcm_wmem_uncharge_msg(sk, head);
+>                 kfree_skb(head);
+>                 kcm->seq_skb =3D NULL;
+>         }
+>
+> That includes bytes that earlier MSG_MORE sendmsg() calls reported as
+> sent. Should the documentation cover the shrink case and this loss of the
+> pending message?
 
-The commit message describes a self-collision case. Once retries runs out
-in that case, is -EAGAIN the right errno to return to userspace?
+This is incomplete. Increasing SO_SNDBUF does not enlarge the captured
+budget of an already-started message, but lowering the live socket sndbuf
+can still prevent further appends.
 
-The collision is deterministic. tcf_action_init() reserves the first slot
-with an ERR_PTR(-EBUSY) placeholder. For the second slot,
-tcf_idr_check_alloc() then reaches this check:
+For SOCK_DGRAM, an unfinished message may then be discarded. For
+SOCK_SEQPACKET, the partial-message behavior is preserved. The
+documentation will state this distinction explicitly.
+>
+> [ ... ]
+>
+> > @@ -102,6 +102,14 @@ greater than this limit a corresponding error (EMS=
+GSIZE) is posted on the TCP
+> >  socket. The BPF program may also enforce a maximum messages size and r=
+eport an
+> >  error when it is exceeded.
+> >
+> > +On transmit, the KCM socket's SO_SNDBUF also limits the memory used to=
+ build
+> > +and queue a message. This budget includes the message data, skb metada=
+ta and
+> > +the backing pages retained by page fragments, so the maximum payload c=
+an be
+> > +smaller than SO_SNDBUF. A send that would exceed the per-socket budget=
+ fails
+> > +with EMSGSIZE. The limit for a message is taken when message construct=
+ion
+> > +starts; changing SO_SNDBUF does not enlarge an already started message=
+. Set
+> > +SO_SNDBUF before sending messages that require a larger budget.
+> > +
+> >  A timeout may be set for assembling messages on a receive socket. The =
+timeout
+> >  value is taken from the receive timeout of the attached TCP socket (th=
+is is set
+> >  by SO_RCVTIMEO). If the timer expires before assembly is complete an e=
+rror
+>
+> [Severity: Medium]
+> Does starting a new message work when sk->sk_wmem_queued is already
+> above sk->sk_sndbuf? That is the state after SO_SNDBUF is lowered with
+> messages still queued, or after sk_page_frag_refill() moderates
+> sk_sndbuf. This sentence gives advice about exactly that situation.
+>
+> sk_stream_wspace() returns an int, which is negative here, but
+> skb_charge in kcm_sendmsg() is a size_t:
+>
+> net/kcm/kcmsock.c:kcm_sendmsg() {
+>         size_t copy, copied =3D 0, sndbuf, skb_charge;
+>     ...
+>                 while (skb_charge > sk_stream_wspace(sk)) {
+>                         kcm_push(kcm);
+>                         if (skb_charge <=3D sk_stream_wspace(sk))
+>                                 break;
+>     ...
+> }
+>
+> The negative int is converted to a huge size_t, so the loop condition
+> is false. Both kcm_push() and sk_stream_wait_memory() are skipped.
+> head is then allocated and charged with kcm_wmem_charge(sk,
+> kcm_tx_msg(head), head->truesize). kcm_wmem_charge() takes an int
+> charge, so there charge > sk_stream_wspace(sk) is true and the charge
+> fails:
+>
+>                         err =3D -ENOMEM;
+>                         goto out_error;
+>
+> A blocking sender therefore gets ENOMEM straight away instead of
+> waiting for the queue to drain, and the already queued messages are not
+> pushed first. The new paragraph does not mention ENOMEM either. Should
+> skb_charge be compared as a signed value, or should a negative
+> sk_stream_wspace() be handled explicitly before the loop?
 
-net/sched/act_api.c:tcf_idr_check_alloc() {
-    ...
-		if (IS_ERR(p)) {
-			/* This means that another process allocated
-			 * index but did not assign the pointer yet.
-			 */
-			rcu_read_unlock();
-			return -EAGAIN;
-		}
-    ...
-}
+Agreed. This is the same signedness issue covered in the code review. The
+next revision will normalize the signed write-space value before any
+size_t comparison and explicitly handle non-positive write space.
 
-It does not check whether the placeholder belongs to the same request.
-tcf_action_destroy() then removes the placeholder. Each replay therefore
-rebuilds the same state and fails the same way.
+The documentation will describe the resulting distinction between
+impossible message-budget failures and temporary socket-wide space
+shortages.
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/cover.1796043121.git.zihanx%40nebusec.ai
 
-With this patch the request still runs 64 full attempts. Each one covers
-parsing, the qdisc/block/chain lookups, the classifier ->change() and
-tcf_action_init() with up to 32 actions. The first replay sets
-rtnl_held = true, so 63 of those attempts hold RTNL. The request then
-returns a bare -EAGAIN with no extack message.
-
-A client that retries on EAGAIN would loop forever in userspace, because
-this request can never succeed.
-
-Could the duplicate index be detected in tcf_action_init() instead? That
-function sees every slot before tcf_idr_insert_many() commits them. The
-request could then fail once with something like -EINVAL or -EEXIST and an
-extack message. The bound would still be useful for other cases that make
-no progress.
-
-The kernel-doc above tcf_idr_check_alloc() also says:
-
- * May return -EAGAIN for binding actions in case of a parallel add/delete on
- * the requested index.
-
-The code returns -EAGAIN for any placeholder, whatever the value of bind,
-including the request's own reservation. That comment predates this patch.
-It may explain why the replay loops treat this condition as transient.
-
->  		/* Take rtnl lock in case EAGAIN is caused by concurrent flush
->  		 * of target chain.
->  		 */
-
-[Severity: Medium]
-
-Can valid filter requests now fail with -EAGAIN under contention?
-
-Every -EAGAIN source shares this one budget, and the replays run back to
-back with no wait or backoff. Before this patch, a request that lost a
-transient race kept replaying until the other party finished.
-
-Unlocked classifiers such as flower on ingress/clsact (rtnl_held == false)
-depend on that replay. For example, fl_check_assign_mask() inserts a
-temporary mask node with refcnt zero. It then calls fl_create_new_mask(),
-which does GFP_KERNEL allocations that can sleep. Meanwhile a concurrent
-insert with the same mask key hits:
-
-net/sched/cls_flower.c:fl_check_assign_mask() {
-    ...
-	} else if (!refcount_inc_not_zero(&fnew->mask->refcnt)) {
-		/* Mask was deleted concurrently, try again */
-		ret = -EAGAIN;
-	}
-    ...
-}
-
-There are other sources of -EAGAIN as well:
-
-- an action index placeholder held by a concurrent request in
-  tcf_idr_check_alloc()
-- an action deleted concurrently, also in tcf_idr_check_alloc()
-- the -ENOSPC to -EAGAIN conversion in fl_change(), whose comment says
-  "Returning EAGAIN will cause cls_api to try to update concurrently
-  inserted rule"
-- the tp->deleting path in fl_change(), which counts on the caller to
-  look up the proto again
-
-Taking RTNL on replay does not make the replayer wait for an unlocked
-holder, because that holder never takes RTNL. If the holder is preempted
-or sleeping in reclaim, the replayer can use up all 64 attempts and return
--EAGAIN to userspace.
-
-Module-load replays also come out of the same budget. A request that
-loads many modules has less margin left for real races.
-
-The commit message says the extra allowance covers "transient races", but
-a fixed count with no wait cannot guarantee that.
-
-Should the commit message mention this new failure mode? Alternatively,
-could the bound apply only to cases that make no progress, such as the
-self-collision?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-sched-tfilter3-v1-1-ec7237e72988%40certik.com
+pw-bot: cr
