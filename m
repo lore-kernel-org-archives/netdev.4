@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817068;
-	b=AmVYVF7/WIUjLiL5CaZO/1v8Q7XNPl6OzDb2FSsF87NggsKeN8caUlg7Qsl3j+nPJugC
-	 Xg9Fad/3NwHeXbSKgWsAMXGVKRDHI/VYYrH0VoHr0fGjJy5OAtAurnAbKiIAQTnYPNQ66
-	 1plTVRsbhzRHv5jpdC8bNxsTq7Q8/SkRY8upAFNUvXadTAlfJUsXCQ9J6PF22mfc4b2gb
-	 Ua/w77hLSd4qpceDLBtipdLYC81IKM6DuxYfnPxYFWozrUhz/tgxSu9ep+Ct9yrIYvQou
-	 jf8RmRPpPXeSeBpeYzoMCn2pvznAt5ifF7I4gbViv7Og1xAun2X7Blv3pppztixg5qw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817068;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=CSgl6iHxBtAUygIAS1Qt25EpQbzGyIHGtf37/o2XV8Q=;
-	b=yXmLeqRZTy5JNIZfma9DtOMJXMUqLsctB1v5w2m8tVhuBJZ5BzFAFuUO4BEIxreK/5w/
-	 u9oW2vuhxnZJrJKWZBA+h47mdfdTX7aKuwTukgu/19MmZp7NOHlMT71PdsKCehofu8wyX
-	 rRsY3IhCHU386ionk9PSku7e7vzkI5TLect+OftPLOr0j8QSu6rDwtL0j5i7TcZIjaCjn
-	 fNe+yO0YwceFS+J6/PpcJvuG4MBtVqE56Pg2sOYMtugbcXKlKNL9wgHo/P4n7l0JmXPE3
-	 ql8yR7S+6Yth/ZKMgzWO0R5Mrnq9kcB2MxEocwmyF3aYVGgGL8W2ZYa4SbESFwMjpGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XTXMamPo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.149.7.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796817605;
+	b=dhUWrMw7z3/Mpli0I89FizuapPJNfmzlVN1Pn1Qmv8TSR8zcjFtFWvnQt+aHeBsjf5Kv
+	 hzXDjLbdB/lpmWsIyAfK0CSH8dIk84ti8NzwDXzkyfhi8pL5ugkPGMK22gFEonF5UNaw2
+	 y35fkBU6Ut2XzdCwipw4tuBrCFKdgt86Vnv5A16BJcXExrpGyn5jAkgKr31bEQOLd/bGn
+	 YQwQGmqtNJhaxsxMFu12S1vLLc/pVT/tVJdlLl5vmpTxF/4tDcnK5mNxPSHrGWmaqNJxa
+	 5Kw88nhpm1EHU8j+fR6k3utyQVZ3xckV1JfXFjpKZisPzILdZtVhLPwAVpKSPCotkPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817605;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZC80o8DuiUEnpuiH7eIEr46Gx+x0n2pfa8gz5zTM0rE=;
+	b=EmgYmtAfg/B2LfvvXqPt1nmQGbypznXHd5lZBH0F0d7pMzeLoaofAfWVYZ3xlOCfjtln
+	 iYa7AGKVm/p1cyWWIYdUk7KoJ2ZExCTAIbYxkcSMBdqnQdvHCkwIO+zONrhdRYUn/tlGe
+	 HOJyVW4PQcgAQcNajps5WoD8LSH3adVXgRk4nTZOTL2te2CSN9JPjFtsYzxiQVs1iK1if
+	 /m75PnbshrESHkhXsTkwOBybGwrioLqvnIVXoYAOhb9ZqfG7vxdkuDrVSm2TrybJ5lqlb
+	 SsMYw+CsgVbzU/mK6wfjZYoUfNUmpwCrc/Kn2E1Swy9YR3ZId4UCv39rMVmza7NwkIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tu-berlin.de;
+	spf=pass smtp.mailfrom=tu-berlin.de;
+	dkim=pass header.d=tu-berlin.de header.i=@tu-berlin.de header.a=rsa-sha256 header.s=dkim-tub26 header.b=dXqcwvhK;
+	arc=none smtp.remote-ip=130.149.7.70
+Received: from mailrelay.tu-berlin.de (mailrelay.tu-berlin.de [130.149.7.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDA6606A335
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FDA6606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722BD606A31D;
+	Wed,  9 Dec 2026 12:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 722BD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tu-berlin.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-berlin.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XTXMamPo
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 08A1E205B83;
-	Wed, 09 Dec 2026 12:51:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796817065;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CSgl6iHxBtAUygIAS1Qt25EpQbzGyIHGtf37/o2XV8Q=;
-	b=XTXMamPoFDriP9qrtGZTpmg6BdSLlO5e7EVn/Nahf1cyTWEpW+PzeVngKTW6yXRwDRWbPt
-	F0maLKjGXtr4v5GB73nHZl7PTkcJE0XtVLPZj+4muKtQ3SI/Qou8RCIuHvDWwfQYgVIilX
-	yaf/VcTyNm8ckU9Fyv/yU59FAshbw3Tfz4u+Vat8xGTsP/U3M0UUO0pUzftD779DPvMINC
-	ESVSn+kX3x0Tiy3qSLONtXJVw4lFFQTQqsUOkmt+7hAgYmbT9rOTmhXMBkcUikWRm0e2tC
-	8SJRclTxV+N9Q0l4aRsKz1DMrN8DbwwprwsZSzw/BIM/d7Vczi7sOtLGAvbV4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796817065;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CSgl6iHxBtAUygIAS1Qt25EpQbzGyIHGtf37/o2XV8Q=;
-	b=JmoAoRmiSoyFxCEceiBkafSzRXLQ8yVb4XoIYtBaaapLLQOqy08QO51+y+GSUksqb9pQ8n
-	sIkfM/F1rMYMDzEYqxqNMXNoTzEftGEDox1RT2T9DcAIwG1q9cD0ihlPiFhRpCSvxiRx8W
-	raUw8kXF5Kqa0Cd+k4pO4ZAirFNVQhLPk/Ml1V9lUPggXRsGlePeZI9IwuM7uolyasKebt
-	0g0g93vOZQxz5MMMq9CuTAIAik76SSIOXarZNnzHlDZdmXH9LdTmr3vWGJqcSm6KlQLoGg
-	6QPt3WvcvKeWuCRt0ABBKVw3R7OUp9BsWdhInCPpSZ+OuiOmxnw0M/7d1vt07A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796817065; a=rsa-sha256;
-	cv=none;
-	b=KuIgGd/MnVsCh/ocXr2zxY3wmtTaj2OxEFs+YsVm53bUDHImJ5vbO3hgytK00ecJDKm3Q6
-	hNdSToBidPqUuo8Dm4/tEYC3Ir3JtIYDec6JkkC2Ax+bDpwysyXGDLDNYZ/XidBFB5RvHF
-	GdQqqjYxbU+hiJdRmRPkDHdRRYhkvSWkD9QJlrRGaMarC9rxW2uV4r8nr2wjL0OfnUqM6d
-	d6Z/CFlkCOkXc5OrqbyUQEHURmHN8cwspnPRW6UZZaLutMcuNTqL/FKFyyPieoV2uwBGyC
-	DVK/EFiMwTU64anqTywS699cd98XfJ7HgsDru66Gxj3rjApn1kgquIU8CDOuHA==
-Date: Wed, 9 Dec 2026 12:51:04 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de, 
-	woojung.huh@microchip.com, andrew@lunn.ch, willemb@google.com, f.fainelli@gmail.com, 
-	kernel@pengutronix.de, idosch@nvidia.com, razor@blackwall.org, daniel@makrotopia.org, 
-	bridge@lists.linux.dev, UNGLinuxDriver@microchip.com, edumazet@kernel.org, 
-	horms@kernel.org, netdev@vger.kernel.org, kuba@kernel.org, olteanv@gmail.com, 
-	davem@davemloft.net
-Subject: Re: [PATCH net-next v2 5/7] net: dsa: microchip: ksz9477: do not
- learn addresses on the CPU port
-Message-ID: <20261209-falcon-of-uncanny-resistance-ef5e41-mkl@pengutronix.de>
-References: <20261201-ksz-stp-link-local-v2-5-5dd1201d67c6@pengutronix.de>
- <179638565405.3146.5813472222670938710@kernel.org>
- <93ed92ea-e840-45fd-9006-5d71c4c70e1d@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tu-berlin.de header.i=@tu-berlin.de header.a=rsa-sha256 header.s=dkim-tub26 header.b=dXqcwvhK
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/relaxed;
+  d=tu-berlin.de; s=dkim-tub26; t=1796817604;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ZC80o8DuiUEnpuiH7eIEr46Gx+x0n2pfa8gz5zTM0rE=;
+  b=dXqcwvhK+zBQgIcgwVmLBO7ypMKJutbpbyjR/U2MTZNEglAr6zs3X9fw
+   iJj/haZTmWymVC6TIFEx51xpVmMTULJQOoxPLmEzWqBUfD55OxOaeT9/b
+   B6/qVxQMXFJ2ZRKt7Q/QdMXwLNjlSUXDDn5bLZ1FXyJYDVBhv8dsJBezh
+   mYqPukh9p5sQsVlzFvFPwmDXU2xi2N2YGLoFk9aKZrFx0i6wurzyfg3uM
+   LsSGzYvvF3lHHATFuKr0R2kJ4RnWkeGZGCUn1pGRT80vj0NGLyGrVtRXI
+   8ESM65FgCY/DQIHuPBKroxB0vFHGHF2t6xz7APo7iSbGp+kgqsEsTpTg0
+   w==;
+X-CSE-ConnectionGUID: fqydyv8kSbyhzaqRohNHnw==
+X-CSE-MsgGUID: JiTvQEEDR4G+YbORAFNDTg==
+X-IronPort-AV: E=Sophos;i="6.29,87,1794870000"; 
+   d="scan'208";a="70605971"
+Received: from bulkmail.tu-berlin.de (HELO mail.tu-berlin.de) ([141.23.12.143])
+  by mailrelay.tu-berlin.de with ESMTP; 09 Dec 2026 13:00:01 +0100
+Message-ID: <f4abec4b-e30d-4316-9bb5-77b3d3ae15d2@tu-berlin.de>
+Date: Wed, 9 Dec 2026 12:59:59 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,63 +63,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rkjfwfmsvv24lqj2"
-Content-Disposition: inline
-In-Reply-To: <93ed92ea-e840-45fd-9006-5d71c4c70e1d@redhat.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+To: David Laight <david.laight.linux@gmail.com>, Simon Schippers
+	<simon.schippers@tu-dortmund.de>
+CC: <netdev@vger.kernel.org>, <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <horms@kernel.org>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<akpm@linux-foundation.org>, <ast@kernel.org>, <daniel@iogearbox.net>,
+	<hawk@kernel.org>, <john.fastabend@gmail.com>, <sdf@fomichev.me>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<bpf@vger.kernel.org>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+ <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
+ <20261209110320.09c32dce@pumpkin>
+Content-Language: en-US
+From: =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>
+In-Reply-To: <20261209110320.09c32dce@pumpkin>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/9/26 12:03 PM, David Laight wrote:
+> On Tue,  8 Dec 2026 20:05:31 +0100
+> Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
+> 
+>> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+>> ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
+>> once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
+>> in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
+>>
+>> BQL charges one unit per packet instead of skb->len, as veth takes about
+>> the same time per packet regardless of its size. On veth, the limit,
+>> limit_min, limit_max and inflight files in byte_queue_limits therefore
+>> count packets.
+> 
+> Why is that any different from making the 256 entry ring smaller?
+Hi David,
+No single ring size fits all cases. If the receiving NAPI poll is fast
+relative to the sender, a small ring fills up before the next poll
+drains it, the qdisc gets stopped, which costs throughput. If the
+receiver is slower, a large ring (256 entries) only adds latency. BQL
+adapts the limit to the drain rate it actually observes, so it covers
+both cases. I can follow up with measurements.
+> 
+> Isn't it also likely that the packets will end up on a physical network?
+> In which case it probably makes sense to count the bytes.
+The consumer of the ring is the peer's receive path, which runs the
+network stack, and its cost is mostly per packet, not per byte. If the
+packets eventually hit a physical NIC, that NIC has its own ring with
+byte-based BQL in place (hopefully :) ). I think the case you are
+hinting at is an XDP program on the peer redirecting to a physical NIC. 
+But this is the lack of BQL support for XDP. Or do you have another 
+scenario in mind?
 
---rkjfwfmsvv24lqj2
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next v2 5/7] net: dsa: microchip: ksz9477: do not
- learn addresses on the CPU port
-MIME-Version: 1.0
+Counting bytes would let the packet sizes, which say little about the
+latency added in the network stack, control the queue size. If all
+packets have the same size this makes no difference. If the sizes vary,
+a byte limit maps to a very different number of packets, and BQL (or
+here, more accurately, a packet queue limit) performs suboptimally.
+We measured this on an earlier version of the series [0].
 
-On 09.12.2026 12:14:37, Paolo Abeni wrote:
-> On 12/4/26 13:00, netdev-bot+sashiko@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 4 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [Medium] This patch adds a new refusal path to ksz9477_hsr_join()
-> >    (drivers/net/dsa/microchip/ksz9477.c:1959-1965).
-> The above looks like material for a follow-up to me, not blocking
-> this series.
->
-> @Oleksij: please note that you are expected to handle/reply to
-> sashiko nipa comments.
+Best,
+Jonas
 
-FYI: Oleksij already left the office for End-of-Year vacation :)
+[0] 
+https://lore.kernel.org/netdev/7d404bd3-4444-464e-8831-c8304ecf5b40@tu-berlin.de/
+> 
+> If the BQL limit is configurable, then counting bytes would make it
+> have a similar range to other interfaces.
+> 
+> David
 
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---rkjfwfmsvv24lqj2
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxlApgAKCRDMOmT6rpmt
-0uO6APsHEC5p+SHhHX9cjdUBUkmkTLmKJ1Z+hURGwJJ8nCP3pAD/V3IYeKLwTXzP
-HQmNwlu8DCibxI8lkZJ3FqCtm2V+7Q4=
-=X6WD
------END PGP SIGNATURE-----
-
---rkjfwfmsvv24lqj2--
