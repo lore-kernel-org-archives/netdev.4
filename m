@@ -1,100 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785242;
-	b=4Vg4WFP2maQZNsWW+1Sw1s5X/x89Ukd3m2C7753zeq+QCWma2ILCEWvX0GW9Jms1tsHY
-	 kYKUmG4x7LkfL1JvRtnbmtrpT3lQDh7wYXJmDzAH8W9ETne+Auxs8jDevtUFEIsrPaTHU
-	 zoohT2uuVM2vhChnhU1ejh1nDuqK3qHRBvkjfG014Q3vX7jagWjwAHadwrlxcbuuJ1D0J
-	 LYPxadDvFYe0wsFuAgEbGxi03/5mcjj7riBfn41qWPiSZpKgZtrZUXXSWiWAeBvG9ckxg
-	 nHIVvClGGwUNy6x+DXQrb8ZEyil3GEIhg82PjE3XXhPYHvUvt3letgM/3qY6LDM4sbw==
+	t=1796785396;
+	b=2S5n225eYvKA+14awH2/yuxVGBYweO7I1kNM6qvkQ8XgX7SSDniLqk4SVa9H2+KDWC+D
+	 orfwue97DK8V8irZdExkFJb6HBKl5vX2R5GwQ+evGL3+tEAGmWSSxHq7OnJBdY2aw3GcB
+	 CoGkENqeAIGCz11S7hQfC+NHhjoUDddwz/XNC4hPDQ9CAC/PT2Lg8otMJMKjd41JB1UPu
+	 /uE4lQPvJxt4U3X5GNFdysk55aUdInBGJI+LpcRh5Tm+V1Poo2rCYqSD9qLRtw+imW7ni
+	 /38mcri+E0bCqppP+p76ywI6rOvsQlq1Kf5UNTlzwZSfzSOQmrxTVDTh7YLM4HcpH2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Subject:From:To:Cc:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VfVmMfyIYGM7DUEELa33BSqOnNebZ1bMx7Zm7XziZYI=;
-	b=m55/QMW1wgPVwtljT+C10HzYaOcrlxVafLW9OyY9AIN+WYb1696xCROynEAlsxk4jnaK
-	 idSd5XukOJrQLnrSplN3o0JOmq/6+WdgF7hAnq5Zx3/pJMG/EWqXlZrCKYlIopRfzh/3x
-	 eRKuuXtgeVRdDvXBmwAAFAz/dWqzmHYYm3g45VRPnP6OGKghmuy+FTThBJ3Ju6U8OMm31
-	 FuWCxj+EFGrJ+D3WsHqQn+zQe7tZxIFP0QeliE8AbJ97LiB9Mdp4MkSPbR5+MmKXtOLGw
-	 TP/HKAvEwgFtC3d1880KNcGJ31U0wf1OLo7kskUC21bOUqKWomcd8VaRy3Y58QsuUjw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=a4QcpBdCr5GSxLatZUPrH7560U3uQjstH7tENVD6kr8=;
+	b=bfxaBPmG12P1dk1rvd8yWK4wvZEBmBST2dMVXiMKkwHvvnfKk563kYUy+KaLBs2LEJm9
+	 2Zf8ieD/J0D1h8lVsx13dk6L5s6YltyCst9OTYf70qv2p/0jdNG+hmOx+yebY6ti3nE/8
+	 cOxH3pPIvXUb2ZEs6mA7/lY/WmGq4b2pIREVzxh6/ZS/V+YyAxxJMfojbdu+XriyLgpSh
+	 GL3KEaw5jpldQuXVVQHtv85tbeRovp5L3oNUu5zKzFXn6Os6Ki+aAMqFNBl21s3MvNkvp
+	 x058KDSTBBZyyGmq+dvD1DUUUxCt98ywF6rOPybR8GnQT708CYdDFODkrRukdhxRNcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rP3HdoHP;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="bs/ntd0M";
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47EF606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D47EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79539606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79539606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rP3HdoHP
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso256911b3a.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:00:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=bs/ntd0M
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so249048a91.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:03:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796785241; x=1797390041; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+        d=purestorage.com; s=google2022; t=1796785396; x=1797390196; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VfVmMfyIYGM7DUEELa33BSqOnNebZ1bMx7Zm7XziZYI=;
-        b=rP3HdoHPqra0AbonJ+lv1/Ktp8oTNrqx+cC0odQxYjmXR3k+kuAvXvfv0Rab4rk/r8
-         qcchEjk5eWsvD8XtLZQyEszCVvMZ9wt0Cfjy5nijhglNk8EhCOxhBCxJQaS7FN5xVTwm
-         0ZSst4MCvIVFG/bWxcMuewVYcBigPlVHj+tVj73xmQPDFP1bkmy9Rl8R8nhIR2vhFXBM
-         aheHGra2juxwzy/SUgMcPVDciQuIdcFZOgXZuXBGTAlQtjI25CDOCKjrMQCZtRl2xSWH
-         jYkPqKoGsdKzIjJbvK9c1Ti5qDTRbBchIIeRjm0bTSRbU2xCYlvHydTMaJFgblQBvVMV
-         742A==
+        bh=a4QcpBdCr5GSxLatZUPrH7560U3uQjstH7tENVD6kr8=;
+        b=bs/ntd0MK6IVOR8ZjkcaCpJkQll8mFv0ZAVasmlbXKIBsO4WVVC9RLZ9PZfEm5o3U1
+         KJGwIKsgVyrs2GvzZckpmx9QtnjB2YWcvF89Vi+wo1BXCoxRVRr1YkN0GdEZypaqBawE
+         1Jh59+G63L0zDf64H9alWZzjPvHZ2iw/q54/xiol0lHlqHZpKUdVf0MMRf5+Ulr39qfN
+         yBhDlsMxSkTy6yZ1Jo3+O1OPMeiHZAyGG4fvLIG6zttbqoH1JgtN/AwjBg4u43oyroUX
+         AlddZnmUVbHsC7lZUAjlhIUUAn4MDErQxuICeKxS/oRoi8UeOudr9MNLV5KwSEweYIAp
+         pnRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785241; x=1797390041;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VfVmMfyIYGM7DUEELa33BSqOnNebZ1bMx7Zm7XziZYI=;
-        b=2I1G8KMbnB7r2MDebKB+K/ecQX4vIEOA8q5yx2yNR1GOXUXpJmUt/jyopUWVRe4jV/
-         bMHzS0oQTy6tqWaRpChhfj/MTtzR9BXbYZjhRC9PTqML4NWOef4SfeOpBbJUwVwMup+v
-         b+7TEw9juRIBP5uNY36fjmD4HE/mD5hFDzQ4MhCQ8h1ErnZLFmP0moKSEatkKs/bxwTk
-         VbRqhc3pwZ5DWQ1WOuHiicYNOAwW8FXU4/KAzAc9nMO3itwPKJwblR3bABaHw6RwTA0N
-         cNNOJHbY/AqM7PGGfPymqu4wE3LBqw3zQ4Jxr/eqVZNTjJ4aj1bdYgAConDDi6LRI3Qm
-         xGyQ==
-X-Gm-Message-State: AB4q+uEtmAVSvgINwe86k8+BB1Mlk09xySGgA56MiD9Q63viw+jy2wdr
-	ng0dzSCOwdzgFrRyC0eP8/eR14IrwWbwvXJL0djfm3/VRpP+isCsgTZ5
-X-Gm-Gg: AZFdTZf2rpBOPUrIGlSsLx/zoeQQg1ih+Cth1YaY8nf+4/oyOgF0b0G5lmmtKiLxfkP
-	8gihki/uEZJn56BRU7qrkeCaqwQx/cuagfaBBYP4P9eXL2nzfHVaj1RQvRqA+x+CqzLuhg9Ob3O
-	I8/WcigO/VG5q27Aq5AZXTXB6KBUkJ5iAtBADtXpt8wg64wCeLbkjqK4H4Bt8IXzFi2f1LPrw2D
-	Y7mlvsBck3nWnY6F80T0w9Ap+BaNRF5exzUlIGEY1jzQ8/g+g6M+dGJN1ODoigoMKxghgilgjHq
-	0vAubwh2a0AenQQ61flTjL9+Ors0RmKPIO6NHTy/Ao06pcme+iKRqpWQmJD5fdpCjNIa30T1F65
-	6ovUPBF08Qr5ueoOQxtW3tQJpT3CqU+34Xo6Xa8Tim8HhDQkxvP94k8QSfSleAG2W9IuOoXlJxB
-	6rtjOg/4wNuiU+M+UP/Y4HdnOkBsIAzK5DsdsO2PXZh8TdnWM/FQPja1YPFLj9jOv1+y/yM59Qt
-	U40Eu8bMLBVzlRxyl4UBSayXHpilseu4YmxPTQ3RJR21CK6NmzNqCGrvy8JpTmN5syGENlS+MHg
-	KTpMeXqt7EFYYron4Z2V3+zvpItdwIUhy7VogCGo2GcB/hTbJG0pkSqpZB/iBULk1Zsm/i+ST8L
-	mV40gXp0NhVx7UNd+HUknSA5rVRVkzljZmwQ=
-X-Received: by 2002:a17:90b:4e86:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b86f102448mr1904254a91.9.1796785241165;
-        Tue, 08 Dec 2026 19:00:41 -0800 (PST)
-Received: from localhost ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870ade415sm1567752a91.14.2026.12.08.19.00.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 19:00:40 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 03:00:39 +0000
-Message-Id: <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
- <dtatulea@nvidia.com>, <noren@nvidia.com>
-Cc: <netdev@vger.kernel.org>, <linux-pci@vger.kernel.org>,
- <iommu@lists.linux.dev>, <torvalds@linux-foundation.org>,
- <gregkh@linuxfoundation.org>, "Jakub Kicinski" <kuba@kernel.org>,
- <bhelgaas@google.com>, <robin.murphy@arm.com>, "Saeed Mahameed"
- <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch" <mbloch@nvidia.com>
-In-Reply-To: <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796785396; x=1797390196;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a4QcpBdCr5GSxLatZUPrH7560U3uQjstH7tENVD6kr8=;
+        b=eOQUd7cUbapZ/cqs18w5j8aS+RonhOJut/a2qRJWC4kX33rx9650tjLJH5A+vTyGe3
+         USSijlQqheoKKYfMwb/EBwt1zZCJI7TkZ8bM/q5bG2vUniGXL/lbdY5832Z9/hV9c4TU
+         oE524jnRQzxRCwaZ6l34oJU8TshXIcZENHL46nLFcjX8wIpJ3mNfWjmCupSTv86XGXHb
+         i9iuq/WiY9lhncH+/LusPkGS4xUXaWhmvfjMORPiciOQ4r81Oh8xek6i2uA8VP1vzonh
+         Zo+iEwnQYA+qnzZMMLCwL5HDGok1U0Sp7kqa1qwvLKOjvZiG4YsQh0HUIGIiaRRKyD42
+         eQaQ==
+X-Gm-Message-State: AB4q+uHPGp9Kr1T6o18hcASrmtxvUZLtpjtHK2aPIKniTlct1D/iIRJZ
+	9koVe+yNHnD4AuUqrBNVKkgZ9sMReiaR/o+EiphE/1iYC5Pcwvq31DMAQ7TOD1JzWflpHxs2VP2
+	EgdRJPdo9Zl1xCFLLxW/ZdDPLt/j0s6gViOLuXL9WhZcenyepP3G5
+X-Gm-Gg: AZFdTZfXznqO46bjR1Vm7uVgMH//2TfUH2lzLcgyLOuqZC5zH84hUxRw+F2RhyKONd5
+	LA1zCI7/QHx3wow70b0lkN05M2cwBYdPIdHND3YEcPFbeIUQNVC6z29Y3mhp6uONM6EwP4scqg3
+	hmY5Wjwpsu2et2xdd4Z+n7Cx78vH0uGkKDn31CAsT7XEThuViYFD5tiVNDO/dn0IdOfhXyoJDlA
+	TCR92OTWDCqnVR6vBxWJxhTo5TEZO4bUH6ZNmP4GyPN0CwrfgN2kxth9Pt738W1PrgmFBt7L4Oy
+	yJTjANH4SbBr4H8CUCOXJvG/6zvaWjULelxpo89AY689rtU4PY2SY8/fjv1j5lUC/UQTuXEWj9n
+	i92nna5UwtyD0bbIHP2OQ
+X-Received: by 2002:a17:90a:d88c:b0:3b1:3e7a:6d8e with SMTP id 98e67ed59e1d1-3b86f370f77mr1714731a91.10.1796785395872;
+        Tue, 08 Dec 2026 19:03:15 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bddd45asm2643782a91.8.2026.12.08.19.03.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:03:15 -0800 (PST)
+X-Relaying-Domain: purestorage.com
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 3EE9A40117;
+	Tue,  8 Dec 2026 20:03:15 -0700 (MST)
+Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
+	id 3BCB2DCE148; Tue,  8 Dec 2026 20:03:15 -0700 (MST)
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
+To: netdev@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Joe Damato <joe@dama.to>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its own output
+Date: Tue,  8 Dec 2026 20:01:11 -0700
+Message-ID: <20261209030310.1207320-2-rjethwani@purestorage.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261209030310.1207320-1-rjethwani@purestorage.com>
+References: <20261209030310.1207320-1-rjethwani@purestorage.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,47 +118,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 03:10 AM Alice Mikityanska <alice.kernel@fastmail.im> wrote:
-> I see that the error handling in this implementation is different from
-> the mainline driver: instead of tearing down partially open resources
-> and reverting the "open channels transaction" to the previous set of
-> channels, this driver just bails out (and then the BPF-NIC
-> infrastructure resets the NIC?). That's an interesting idea, so...
+After the TLS device goes down, tls_validate_xmit_skb_sw() runs
+tls_sw_fallback() at both the bond and its slave. The second pass
+encrypts ciphertext with the same keystream and can expose plaintext.
 
-I made it minimal, so the patch series are readable.
-It can be anything.
+Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
+skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
+fragment decrypted skbs") first: otherwise fragments of offload
+plaintext can also arrive unmarked.
 
-> Ccing more Mellanox folks to open a discussion of pros and cons of each
-> approach (maybe the simpler one is worth adopting in the classic driver
-> to reduce the bug surface? maybe the simpler one becomes not viable when
-> there are more features in the BPF driver?).
+Found by manual inspection. On two mlx5 hosts with TLS 1.2 AES-GCM-128,
+both the idle and in-flight bond bounce tests returned a mismatched
+echo without the fix and passed with it.
 
-networking folks for long time has this philosophy that
-change that fails to apply should cleanly restore the state and keep
-things working. I recall few debates from the past where some
-people argued strongly that it's impossible or very hard to do
-while the other side put the foot down and demanded transactional semantics.
-I don't think it has to be such a hard line.
-Imo the simpler the better.
-For C-based NIC the cost of reset is bad, since netdev goes away,
-so I can see an argument toward recovery.
-For bpf NIC netdev stays, so simplicity wins. imo
+Fixes: c55dcdd435aa ("net/tls: Fix use-after-free after the TLS device goes down and up")
+Cc: <stable@vger.kernel.org> # 5.10.x: 7a4b2f431908: net: don't fragment decrypted skbs
+Cc: <stable@vger.kernel.org> # 5.10.x: fc6d80eb5044: tcp: prevent collapsing skbs across boundary in rtx queue
+Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
+---
+ net/tls/tls_device_fallback.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-> with the guarantee that the traffic will resume. How would it work with
-> this simplified init sequence? Does, for example, the admin's attempt to
-> change MTU to an unsupported value cause a full driver reset?
+diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+index b547027cc879..42afbe7e60b5 100644
+--- a/net/tls/tls_device_fallback.c
++++ b/net/tls/tls_device_fallback.c
+@@ -192,6 +192,9 @@ static void complete_skb(struct sk_buff *nskb, struct sk_buff *skb, int headln)
+ 	skb->destructor = NULL;
+ 	skb->sk = NULL;
+ 
++	/* Ciphertext now: don't encrypt it again */
++	nskb->decrypted = 0;
++
+ 	update_chksum(nskb, headln);
+ 
+ 	/* sock_efree means skb must gone through skb_orphan_partial() */
+@@ -371,6 +374,10 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+ 	s32 sync_size = 0;
+ 	u64 rcd_sn;
+ 
++	/* Pre-offload data or tls_sw_fallback() output */
++	if (!skb_is_decrypted(skb))
++		return skb;
++
+ 	/* worst case is:
+ 	 * MAX_SKB_FRAGS in tls_record_info
+ 	 * MAX_SKB_FRAGS + 1 in SKB head and frags.
+-- 
+2.50.1
 
-No. The core refuses an MTU above max_mtu and doesn't call the driver.
-There is a reset only if the card refuses a smaller one. dev->mtu doesn't
-change then, so the driver starts again with the old MTU.
-
-> Would the heavier implementation of the classic driver survive within
-> the BPF complexity limits? How many features (hardware offloads,
-> different RQ modes, XDP, etc.) from the classic driver can be added to
-> the BPF driver before it stops passing the verifier?
-
-The verifier was rewritten twice in the last couple months
-Most of the limits are gone, including old dreaded 1M insn complexity limit.
-I experimented with 250k lines of BPF C that JITs into ~1Mbyte of x86.
-You can write pretty much anything you want with bpf arenas.
