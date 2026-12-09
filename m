@@ -1,95 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853608;
-	b=sg0ghHe7jt5QsQjinNTIW+Q6T2AOrSvgNpsbQE/ryobAMRcG9/VOsOiIgOhMFF7CMW4X
-	 kQB6MNnDzmaczPWayWJQJllfx6G11/2uzQE9QP+/+h+N+D4tD0pQ12BZ9ezPu8daZld7C
-	 YN4scyh0371UPMwikltGk5haAOjA8JT20kgAzC5ybe1vPa04vXsJ7m/z4wV3veN0sbJOc
-	 pvwLGa02b64oQPsb0Ogx2p+wVF2SWVhv5FG1FGvD5Zo0hn6aECc2WTHaZyq+n0uGp1a54
-	 sk7aEBEjKSdNHjkrlb2I2wuewKzBVIVXsc2RnSjUPx4ZUcn3RiCxP9q3tjJ7ovJAYEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853608;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=FBt95sCP4V6HYOyavGAK83TfPyRWjCAR2L53bAM3d/8=;
-	b=h+5T87aHrF9QAM5TeTfFesb209GIewJSw/iJJASYXWxr5ubaPdm3Ygscg1/c3oCJMapd
-	 fB+8BE4BEhiWea3YQJd7twhAUWmj5COcEEhYJ8tvIV2gPsifWgK0RI2e4SyWOt3Csgcrm
-	 0AU8pFId85rSMtS3MnK0GEaIy+wWyB/diLHD2iW/B1eR6QXRkyW/OBSwdhQ+mWfwyeZVC
-	 GIscGIsCdNUn72EhF+0J495PZid7x/FMr4cIq7T33PNjyxlr8G2gNjPOW9YOi3UcpOH6r
-	 4A+rSZqK7fKxvxFvmPHv8cWqt8EGmpjCw2yyW2wm1T9BsOZ6mQsifygqQW01oVL8Nhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e4vYQycw;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796853685;
+	b=JwxzUX1+nvLPnNxCDfQBcRt+dmV7z9KOi2z+pxhQtLk0cON9DjPRkNKuy1FRbqEnQMmm
+	 VHNJtNT+HQGnWzZea6/zm1tA6Z7LCoczxj9TyxmYDcOxu0rt+u6bJOSLj8ntwFoUaoFef
+	 MsOtx63j4JOdFhlaDareWjzjqKF9NPfJNE5gZVcwN29fNCxrkdP+mqjVwL4VfllpTD//I
+	 mHJt2TdbeqsNMgnLfX7vCr7P9rTQlj1HWUJPF6letcOjgw+riMiKcBB9bydEm14t9uEuu
+	 rYfsBP0shDlhZz3y2MRQuOd4BiF9qnY6jR8UC54aIVSXWzghAT9eL2Xi08ZQ14ZXftQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853685;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=67NAFlv0Y2WD4hB6CEcpKCLjR77gvvLSuBUzI7NQyXk=;
+	b=j6pL/Xo/gLGB+moFG7SdUPjgBgRYnxA/8aCXpFzBNWrDE+nSYfcpwvyWLzqJFMm+ynMC
+	 xrG6j9ofZdAVQSbGDYPcVcfv58DB4Gqmv43cHFKxfaRewtIymGUXT+rH686K2XOqEN1Sp
+	 jxdzVYQjq8Hjiemgir4a31xvGE4Jh2jlKSlRscRUWw8Q1QvgFlAfh3zVXNtvHAnU5Wo37
+	 wRpA9TOpo+JBm5b3ayx9LaAQSkTL8BPEf+EhBZ4H1rm/xV5fiqKYTpL+HwuOrtARHINVh
+	 D+LHXpfkdYXW293axH5CiUwWjt6EIXvmsNuLgc6EU/dabdoDfyc27yU/LmzQKdE5rpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDzRQTIX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1299B606A327
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 22:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1299B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CC7606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 22:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=e4vYQycw
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id EEF411D00282;
-	Wed,  9 Dec 2026 17:00:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 09 Dec 2026 17:00:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796853606; x=1796940006; bh=FBt95sCP4V6HYOyavGAK83TfPyRWjCAR2L5
-	3bAM3d/8=; b=e4vYQycwK739AaM4Pzyk0pRF8gNi+t0NgonivMwYzjtCjBlCkuu
-	Hl6Mb7QGdt+cpM8Rm+1ZwnrbhTbZHbu3NUFcc2q5uo2Qpn6c7/vL7AqPa+lsZABg
-	15aUIcnqnnDTXVGeXhfoeKeTOl4sMk0Ge8XIXwUyS7xW7eaFhuvYa6Lp8j+/1iWr
-	Y8rLt+ewAAC0kweoS2IuNAM4Y/61ePq2wDUGkm3q8oyZmYOY3PfF4VJtsXy0g+i7
-	rXBY4MF/OHwgPVnWqqfHUiLOuz3Gx9PwCjZb4DUSrIS0v5NiKaMLrg4eiGy7rqts
-	1C1L/dZJ0eP5E9BDXIRNF6VdhSM/SYthemA==
-X-ME-Sender: <xms:Zs8Za7oFeg3q4Fb120xCeQMc3c7VAT7GX_azkFa5G30SSsMSNbnkMg>
-    <xme:Zs8Za63TESKiyi3Daicexn7jeRtyGCUVzFWlMr7c0YkYmXPJfv0_h-44tSEsN9DhY
-    ZulqUb9OVF7GcXUt-mx1IS5NyCVcRlN8nf7t0EHe_B6hOgPLLTFx5Q>
-X-ME-Received: <xmr:Zs8Za7kWq87AAcTO-ijxp7Oi_4jsHAfSHd6gql4tbUbgPzJMYK0xwH_2yrFc9NsZd9Cw_ZLrwQZfdHB-aWCXf26B9H28y2xlucw>
-X-ME-Proxy-Cause: dmFkZTGMJm6J15NY6kMXbQNDRE8Eyvi9iGmRN9ES/lIdg14qgMq6H80ax+nK5omOYWM9Lb
-    fZsCSbHOX+5lCgXUjm8GOkp5BlAG1O2tCJA44bHTwlDiAzU+HbjvW9jb3PuDRzKrv802ke
-    5Z9QYNncJNmpFaF9Lg7AN4e5MJ090dyB4LfayHAl4UThYvsDvkifc03HrrYWdlCtOVH2Ob
-    61UKO3y2Hg0odedJ1ZHEAmu+gQKE0laq8X089m/pQr2d9aNSJjvIksqrsRBL6z1NRfoVpl
-    10X8dEuQVgZpcFmstnlGn96dO2PfcOgPb+MCAogNKKUB4nt42WY44Q5ZMYlvQufcjF5tej
-    nbnR1P9ClOnOXMM9CiBTL1LX8xYsbCJ6MX7BS8HALtUdEgc88VmMWPll7BxOdbpQQfFK66
-    LbEo61MkKOTegmJyO8y3pWArknDo3MExmr+FuefnK1LtPY8YM2Xn26ByXwjx1GJ79vsPAe
-    T2Er0/oGcpACUbCfdCJuB6rqVB1UV4APQTMS9d8dnuz7dq/rsETm+8i6qPQz3x9eQNaiRF
-    OcM+T8G2OU7W7LauRQy+5KL2E4S4yawg65TPpd/MbDy6aRcFj696WxDrDWfs9gyUJqLJYs
-    n4qH6bKmLe+/AixHYR0MWVlQoUKIIgxn1liVmm3SXqNMMuVYg/sEHqbV8fzg
-X-ME-Proxy: <xmx:Zs8Za-Yh7bNCCPMxMfkKn3XFdDoLKqXYTmYSBBgMn82gGHpEoE-XUg>
-    <xmx:Zs8Za1-m7z66978J67SpGqMhGhwSKgKIRNtooJU-d6FY3XGBOtMt4g>
-    <xmx:Zs8Za2Gw9x15_gVF9m8EhtEq7mYwfWQRiIWLN1I3zQRvuMl39NPkTQ>
-    <xmx:Zs8Za3fQFEWZauCs2VTfocLpsqEKIOmyWiXHVGop7M09p0LryGkf4Q>
-    <xmx:Zs8ZayGskf2ipb-tFJ3tO9iiJIR6WFUI87OCjtaR_oQ9UBuwnfmsU87g>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 17:00:02 -0500 (EST)
-Date: Thu, 10 Dec 2026 08:59:56 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Arnd Bergmann <arnd@arndb.de>
-cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-    Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-    Dominik Brodowski <linux@dominikbrodowski.net>, 
-    Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-    Netdev <netdev@vger.kernel.org>, Greg Ungerer <gerg@linux-m68k.org>, 
-    Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S . Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-    Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
- for supported HW since 6.13
-In-Reply-To: <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
-Message-ID: <a47faa8b-425a-5f1b-8c40-b7772fca24a0@linux-m68k.org>
-References: <20261207212759.14162-1-enelsonmoore@gmail.com> <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org> <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com> <4872f19a-6465-427e-97c3-d8e28a819a73@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDzRQTIX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796853684;
+	b=BagaTlf3aXU0Qy8yQi2y3zBQJCXH6bBVtaQaJ47XwJEIzL45Bp4AsQ5+EkNHvqwGuWtI
+	 ogZF6V+pvSQM4Iu/UC/FymCxQjN659x9ZtjNFfKRdMtFComv0X895biC+zZ534tRNVRBk
+	 g/i5A1u5/n9ZOsBmJEceD4E0J6PylmbAkCpITBuOZW4+F0aH2CB1j4wI/r3ETPcxWiL2v
+	 TPgxwkWO3fZVxLCOGwq/t8g7Exs9JVdHpG5tV/5ckDftaBPWRP+64nXyLfI+44fampmBC
+	 6mf8qrIHGuhHh6u+W/KOVk7XKdi8Wy5y6WsrqTdt/DQpiYDdXCharPegR+urHdb27hg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796853684;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=67NAFlv0Y2WD4hB6CEcpKCLjR77gvvLSuBUzI7NQyXk=;
+	b=KPm2iYFZcwCEqU2HkHS8xLj4QU7etH34TPje2tJDrQ8IK+JGqZdHnUlPacE9Ij9s5LTw
+	 iqziLPRtVnfNyknbz8lUHdHQ3xAGsZzeIEfeS0sMepEU/rl17f8P+iYBq5xxDo020NPrJ
+	 Q0YihOT6khEHOhFqfB6rRrPkPFM64AehL1LKGGN7/0No6D6grnRlfQ0zaeogGvPyF2Naf
+	 nEYTw+uWaVaBkAGt6uhCDbG6wUObEKRWM+85q1AL2Eq8FoQP1WrS1rBpxPn1OeIaDCuLf
+	 CO3Ju2j5rrjb1RMzn9MsV2K3dPUHTQnFBZ+kmEXDk+UG6rHoAT978ZnMjCImVcyoLPA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 102EE1F0092B;
+	Wed,  9 Dec 2026 22:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796853684;
+	bh=67NAFlv0Y2WD4hB6CEcpKCLjR77gvvLSuBUzI7NQyXk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UDzRQTIX2GIIsOB+cpUynwZeLUUfTSEGU5cJiFPhbyn5gBVjE/gGXR85c4S5asMCn
+	 YD7y2UhhtsVDUKpeCf6OSp/fSBwD9L5+CP0D4jUgFmdN4UzbYETTcKlll9V0MLBeiZ
+	 E2hV6t/0wKxT1zWZS0Z2yS/KagmAL/NoUcmBq/Zh8tWHB602XConLEmcvQQ7lFLnzh
+	 wSM0rkwGPZgxWiex+Dn2edDxySpop14yR2yzoKXn4xyhrvRm3f04dEPKsnCApapKIq
+	 hWVZidtWzYWZuTdR8YFAUChLlsLI+JX2LBqKB/oB7ac7Bi/uxLxZHBSMq50itx+AOu
+	 wxjORcNYJpO1w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 76DD551BFF;
+	Wed,  9 Dec 2026 22:01:23 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,35 +79,228 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-sched-tfilter-v2b-v2-1-987a05c47ded@certik.com>
+X-B4-Tracking: v=1; b=H4sIAGDOGWsC/yWMSwoCMRAFrzL02oYYNESvIi7y6ZiWISPpOAjD3
+ N1El1W8VxsIVSaB67RBpZWFl9JBHyYI2ZUHIcfOoJU2R60uKCFTxJZ4blRx1R7N2ZyStcqqmKD
+ /XpUSf37NGxRqcP9LefsnhTZqY+adEPrqSshDCZXYlmXG4WHfv1mb20aaAAAA
+X-Change-ID: 20261209-sched-tfilter-v2b-6564f88080df
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Wed, 09 Dec 2026 14:37:30 +0000
+Subject: [PATCH net v2] net/sched: reject a filter action reservation held
+ by the current task
+To: netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, marcelo.leitner@gmail.com, vladbu@mellanox.com, 
+ druth@chromium.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796853344; l=6786;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=Vv6Y3QTafFINvzj9s58cYWVBSwdCUvj50D1I02UCjQI=;
+ b=OhLZtT3rCNGjV2pS181hQQqUV1DbpybtI6FYNyAXvf2DaKsvkxYe6PPqaxOOQfKt6z0bNSauh
+ Y5f1A8FKeShASbX0KhyIjI3x17K2Bi8YjlXT/K/RBHrVIGRY5nuPTUR
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
+
+From: Dickson Wu <dickson.wu@certik.com>
+
+A filter request can reserve an action index and name the same kind and
+index again before the request commits. The second action sees an EBUSY
+placeholder and returns EAGAIN. Filter replay rebuilds the same request
+indefinitely.
+
+Track the task that owns each pending action reservation. Return a
+permanent error with extack when that task encounters its own placeholder.
+Keep EAGAIN for reservations held by other tasks, so transient contention
+can still replay. This also replaces the v1 replay cap, which could fail
+valid requests under contention.
+
+A reproducer is available on request.
+
+Fixes: d864319871b0 ("net/sched: act_api: fix possible infinite loop in tcf_idr_check_alloc()")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v2:
+- Detect a reservation held by the executing task and return EEXIST with
+  extack, addressing Sashiko's deterministic-collision finding.
+- Keep unlimited replay for reservations held by other tasks, addressing
+  Sashiko's transient-contention finding.
+- Correct Fixes to d864319871b0 as Sashiko suggested.
+- v1: https://lore.kernel.org/r/20261205-sched-tfilter3-v1-1-ec7237e72988@certik.com
+
+Tested: W=1 x86_64 and i386 builds of act_api.o, act_gact.o and
+cls_matchall.o had zero warnings on base and v2. Strict checkpatch
+found no issues. In KVM, the original flower request hung on base and
+returned EEXIST with extack on v2. A matchall collision showed the
+same result. Distinct indices, concurrent requests and 50 action
+teardown cycles completed on both. Matched gact/matchall tdc: 52 passes
+and no failures on both; four selected flower cases also passed on
+both. The v2 guest booted and shut down normally.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ include/net/act_api.h |  3 +++
+ net/sched/act_api.c   | 39 ++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 41 insertions(+), 1 deletion(-)
+
+diff --git a/include/net/act_api.h b/include/net/act_api.h
+index fd03f6319..59b7f5c99 100644
+--- a/include/net/act_api.h
++++ b/include/net/act_api.h
+@@ -7,6 +7,7 @@
+ */
+ 
+ #include <linux/refcount.h>
++#include <linux/xarray.h>
+ #include <net/flow_offload.h>
+ #include <net/sch_generic.h>
+ #include <net/pkt_sched.h>
+@@ -16,6 +17,7 @@
+ struct tcf_idrinfo {
+ 	struct mutex	lock;
+ 	struct idr	action_idr;
++	struct xarray	pending_owners;
+ 	struct net	*net;
+ };
+ 
+@@ -168,6 +170,7 @@ int tc_action_net_init(struct net *net, struct tc_action_net *tn,
+ 	tn->idrinfo->net = net;
+ 	mutex_init(&tn->idrinfo->lock);
+ 	idr_init(&tn->idrinfo->action_idr);
++	xa_init(&tn->idrinfo->pending_owners);
+ 	return err;
+ }
+ 
+diff --git a/net/sched/act_api.c b/net/sched/act_api.c
+index e142d33dc..da1c1e287 100644
+--- a/net/sched/act_api.c
++++ b/net/sched/act_api.c
+@@ -15,6 +15,7 @@
+ #include <linux/kmod.h>
+ #include <linux/err.h>
+ #include <linux/module.h>
++#include <linux/sched/task.h>
+ #include <net/net_namespace.h>
+ #include <net/sock.h>
+ #include <net/sch_generic.h>
+@@ -366,6 +367,15 @@ static void tcf_action_cleanup(struct tc_action *p)
+ 	free_tcf(p);
+ }
+ 
++static void tcf_idr_release_owner(struct tcf_idrinfo *idrinfo, u32 index)
++{
++	struct task_struct *owner;
++
++	owner = xa_erase(&idrinfo->pending_owners, index);
++	if (owner)
++		put_task_struct(owner);
++}
++
+ static int __tcf_action_put(struct tc_action *p, bool bind)
+ {
+ 	struct tcf_idrinfo *idrinfo = p->idrinfo;
+@@ -375,6 +385,7 @@ static int __tcf_action_put(struct tc_action *p, bool bind)
+ 		atomic_dec(&p->tcfa_bindcnt);
+ 	if (refcount_dec_and_test(&p->tcfa_refcnt)) {
+ 		idr_remove(&idrinfo->action_idr, p->tcfa_index);
++		tcf_idr_release_owner(idrinfo, p->tcfa_index);
+ 		mutex_unlock(&idrinfo->lock);
+ 
+ 		tcf_action_cleanup(p);
+@@ -875,6 +886,7 @@ void tcf_idr_cleanup(struct tc_action_net *tn, u32 index)
+ 	mutex_lock(&idrinfo->lock);
+ 	/* Remove ERR_PTR(-EBUSY) allocated by tcf_idr_check_alloc */
+ 	WARN_ON(!IS_ERR(idr_remove(&idrinfo->action_idr, index)));
++	tcf_idr_release_owner(idrinfo, index);
+ 	mutex_unlock(&idrinfo->lock);
+ }
+ EXPORT_SYMBOL(tcf_idr_cleanup);
+@@ -893,6 +905,7 @@ int tcf_idr_check_alloc(struct tc_action_net *tn, u32 *index,
+ {
+ 	struct tcf_idrinfo *idrinfo = tn->idrinfo;
+ 	struct tc_action *p;
++	struct task_struct *owner;
+ 	int ret;
+ 	u32 max;
+ 
+@@ -904,8 +917,9 @@ int tcf_idr_check_alloc(struct tc_action_net *tn, u32 *index,
+ 			/* This means that another process allocated
+ 			 * index but did not assign the pointer yet.
+ 			 */
++			owner = xa_load(&idrinfo->pending_owners, *index);
+ 			rcu_read_unlock();
+-			return -EAGAIN;
++			return owner == current ? -EDEADLK : -EAGAIN;
+ 		}
+ 
+ 		if (!p) {
+@@ -940,6 +954,18 @@ int tcf_idr_check_alloc(struct tc_action_net *tn, u32 *index,
+ 	mutex_lock(&idrinfo->lock);
+ 	ret = idr_alloc_u32(&idrinfo->action_idr, ERR_PTR(-EBUSY), index, max,
+ 			    GFP_KERNEL);
++	if (!ret) {
++		get_task_struct(current);
++		owner = xa_store(&idrinfo->pending_owners, *index, current,
++				 GFP_KERNEL);
++		if (xa_is_err(owner)) {
++			idr_remove(&idrinfo->action_idr, *index);
++			put_task_struct(current);
++			ret = xa_err(owner);
++		} else if (WARN_ON_ONCE(owner)) {
++			put_task_struct(owner);
++		}
++	}
+ 	mutex_unlock(&idrinfo->lock);
+ 
+ 	/* N binds raced for action allocation,
+@@ -958,6 +984,7 @@ void tcf_idrinfo_destroy(const struct tc_action_ops *ops,
+ 	struct idr *idr = &idrinfo->action_idr;
+ 	bool mutex_taken = false;
+ 	struct tc_action *p;
++	struct task_struct *owner;
+ 	unsigned long id = 1;
+ 	unsigned long tmp;
+ 	int ret;
+@@ -978,6 +1005,10 @@ void tcf_idrinfo_destroy(const struct tc_action_ops *ops,
+ 	if (mutex_taken)
+ 		rtnl_unlock();
+ 	idr_destroy(&idrinfo->action_idr);
++	id = 0;
++	xa_for_each(&idrinfo->pending_owners, id, owner)
++		put_task_struct(owner);
++	xa_destroy(&idrinfo->pending_owners);
+ }
+ EXPORT_SYMBOL(tcf_idrinfo_destroy);
+ 
+@@ -1354,6 +1385,7 @@ void tcf_idr_insert_many(struct tc_action *actions[], int init_res[])
+ 		mutex_lock(&idrinfo->lock);
+ 		/* Replace ERR_PTR(-EBUSY) allocated by tcf_idr_check_alloc */
+ 		idr_replace(&idrinfo->action_idr, a, a->tcfa_index);
++		tcf_idr_release_owner(idrinfo, a->tcfa_index);
+ 		mutex_unlock(&idrinfo->lock);
+ 	}
+ }
+@@ -1463,6 +1495,11 @@ struct tc_action *tcf_action_init_1(struct net *net, struct tcf_proto *tp,
+ 		err = a_o->init(net, nla, est, &a, tp, userflags.value | flags,
+ 				extack);
+ 	}
++	if (err == -EDEADLK) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Action index already reserved by this request");
++		err = -EEXIST;
++	}
+ 	if (err < 0)
+ 		goto err_out;
+ 	*init_res = err;
+-- 
+2.43.0
 
 
-On Wed, 9 Dec 2026, Arnd Bergmann wrote:
-
-> 
-> What I'd love to see here would be to move to a more formal way of 
-> describing the supported boards, even board files would be an 
-> improvement over the combination of board specific #ifdef blocks and 
-> defconfig files that define what platform devices are present. That way, 
-> there would at least be a chance to determine whether a driver is used 
-> or not.
-> 
-
-AFAICS the only thing special about boards and drivers is that behavioural 
-emulation doesn't cut it because of timing sensitivity. So testing needs 
-physical hardware (or gate level simulation for those who can afford 
-that).
-
-You need to look past drivers and boards if you want good policy. IMO, for 
-code to remain in-tree, it should have value to someone. That means 
-someone must be willing to exercise that functionality.
-
-MAINTAINERS doesn't offer coverage except by pathname. But what's needed 
-is full coverage, in the sense that each token has a purpose, and that 
-purpose has a configuration that requires it, and that configuration has a 
-workload and an end-user, and that end-user provides periodic regression 
-test results.
-
-So I would add a USERS file that maps tokens and symbols to end-users and 
-testers, and if that isn't sufficient, keep defining new symbols until it 
-is.
