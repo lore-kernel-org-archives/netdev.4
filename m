@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793612;
-	b=TPXOBDLmimC0n/YTUvOncaUPdfMRQp/TXPSS28r7SOYSxor71WXK8/8A0PCRYh25U2XQ
-	 SQ0BT+/jmJhYjNsR1RMZGH/Gu6PLukakLiAwZUw1gS35c+i7MYLEyE4YrQ5B/5cZ5x6HD
-	 OATUgU+h2+4pPY6WNHiCleysGWXIHsis0CEE96tAKQjjKbn2EVmMt+dDKuSqefsgLNjSP
-	 ooOBgcpomX5dI/UPHIb6/dhM9eHUHrLxATHoBjwUDogMUBaGLjdNDiDiOmcZ7FAXHuvr6
-	 TXb0MKZ7KOmbvd02/HN9ar2sN9Kh0ZoWd9rsJAoA7wQjZie7cHe0+secdQP0RXQSwlQ==
+	t=1796793607;
+	b=sBmxMgiBboDE9QZJZrXLPOzqhCzT4O1/zY2E6k1UOlUGl+dmwBWdNLpSKvLjOYJ+0FaJ
+	 Xk4RrHX2zvfmiK7DlvLCGiYGWLRx2jmBPjAW+bOas1gNN9I2M6hSOO5APUm+E3kjdE4e0
+	 3NQjHuSEa93OhB8skIRcuG86yQmKYcWu2CmQV+nxJ0tW817ZbTdlVJ4blI0hD1bpw+nqO
+	 WeJMiNL37FzjWflk1r0z9JzOezqDREAmet/pkWzsGnRsHHXtCu2w5OyID2u2q94SYC8oE
+	 bcHn8h13Gbr+yRrjbHdIWxbh9RKUfrali3fGWYzvk2egurHYGgNgiEKAiJMDajSemVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793607;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=LA6TQvX9pVmjzXtDY3IyCPn81qDUWaTwvLXgq4mLXXE=;
-	b=LF+dZu60/JBJBzUDgMh/IhnrfAYcX7N/I4So49z0bAlaynycCGtQp83cAtlv0ZK/X/TA
-	 RTOBFz/65x9DdrBlhSfStLpbVZefqOkYfeAgMiW1UdrBH2hT5CiD9VcVrZfeMMPFivE3k
-	 qusuTeiX4w++KE0xs+fN90cubbmw53O2BSIk/WPcoJTpFivbpmg/x9vNfqJhxKcC5d/J7
-	 nBOA13TN/+T4qPai4jmXi3ZOOBUp4h89SeFMAFLzysnICTbE6+moelVYzMnelidGyaDkS
-	 7iB06LZZxgOhNWxzFNnE/DyFAmn32oj3sFxlyubggqLb5Z61hG/nzuMrRMjsOX3VCJg==
+	bh=ct3OxmSp62HkyBcVUosHp4SzngWFCqQAotqgY6vp7Es=;
+	b=EHbbi4i6MPRWlrVir4D8Kt5o05qwOlLNvqkKJQD3ThRiIye6n7ScX4M0aJiP8KPGiGYt
+	 wfTU5WVWLmjfxbngPsopUuBpopnk19w7QXYBpfl7Lz/+9aDPWoWPZz6vQ4QtUhMPHHijP
+	 fH1BsKpAXJviwqIMYoKvCfbF+fyEeDxDB/f2ZHjY4ycOeOQ2kLD2CvLgp7p6dr/JPo7ho
+	 WJaPC/jcLHQeQfL9SpFLFqSAZ7JeUuQNbVQ/22rOyxc758uQdawwfJQOCOIv4CSca/OsQ
+	 n3uNaLV2fMMwMU8H2I4F7gTzlk9wNpNQgFE6PymALy0FjMLaVOZLGd3xk+Wh9De4e9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSoRA5v1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnxM0czf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E23606A320
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 05:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB453606A31D;
+	Wed,  9 Dec 2026 05:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSoRA5v1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD86E1F00A11;
-	Wed,  9 Dec 2026 05:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnxM0czf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10011F0092B;
+	Wed,  9 Dec 2026 05:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793611;
-	bh=LA6TQvX9pVmjzXtDY3IyCPn81qDUWaTwvLXgq4mLXXE=;
+	s=k20260515; t=1796793607;
+	bh=ct3OxmSp62HkyBcVUosHp4SzngWFCqQAotqgY6vp7Es=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oSoRA5v1UWUAyDBlBXlA74N46Grm65r/iTPl3sihysCR+npFbzc2W9Xk8sfZgBUhK
-	 RAGTeNJ8E+1fw3FjutizoO73RHcExrkPZ86dPhnsR3VfGG+LH8j79AYcWJnmgBy7BC
-	 DCcdg73jPsTLelinARMBeZ9ZjUEpvIQXEJISma0hlFHJFS/gAcdPAVLRxUYmMawVzB
-	 pUHGdjNaH1HEtctZAFu7EDM9H41QpNq8Qd+p1A1GAwpcOzvLzXkNu3FhQiD09vF1GL
-	 +ttE1fIqETPU+B2+Fff1MI1ZCvBazESuD73mcMzXe9bwzq50MQmtL+1Wg7FmWlPyJw
-	 zJQ22OserhkHg==
+	b=FnxM0czfcGCe7G2ZqVB2bLU+VeR7/uJp9NiEwYiVck0H+XnLPf7by4cz7av0Ksjwc
+	 T7rSNe1xeKCBSpHI8gVlqQLLBcLbQz91uEzB1b7U7P+2l10Yy1ujbI75/P55E3UbQE
+	 n8Z8/R3e/N+x+rYgFHu0y7kDXiVL9KI/icvXTnRd4/aTPPwNzpidkedVXMjnZ92yq2
+	 DEeMDblODQX72xeS069TOfUmrLUPWg6n+vQxuTiP4m9VTQoewg2sRQ6ITGslerYXqF
+	 UIIxcRkMLNJE4uhsbJd3kHOwnlrjVzrOKE7S8TyYJibOP4vppcogA22vN733vfz7vF
+	 VuEF11rQJuAvw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D233808236;
-	Wed,  9 Dec 2026 05:20:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B763808236;
+	Wed,  9 Dec 2026 05:20:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,36 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
+Subject: Re: [PATCH net] net: pse-pd: tps23881: Fix FOLDBACK register access
+ width
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679361039.1636849.14829357390372792331.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:10 +0000
-References: <20261205112906.1410872-1-kuniyu@google.com>
-In-Reply-To: <20261205112906.1410872-1-kuniyu@google.com>
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- kuni1840@gmail.com, netdev@vger.kernel.org
+ <179679360640.1636849.15881195981033293394.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:06 +0000
+References: <20261203144455.473477-1-kory.maincent@bootlin.com>
+In-Reply-To: <20261203144455.473477-1-kory.maincent@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: pabeni@redhat.com, o.rempel@pengutronix.de, kuba@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, sashiko-bot@kernel.org,
+ thomas.petazzoni@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat,  5 Dec 2026 20:28:54 +0900 you wrote:
-> When SYN processing races with shutdown() for a listener
-> transitioning to TCP_CLOSE followed by listen(), skb could be
-> put into the backlog and processed later.
+On Thu,  3 Dec 2026 15:44:51 +0100 you wrote:
+> From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
 > 
-> Since the cited commit, tcp_add_backlog() calls tcp_cleanup_skb()
-> and strips skb_dst(skb) to avoid costly refcounting.
+> The register map is configured for 16-bit accesses, but the FOLDBACK
+> register was read and written with 8-bit accesses. All other registers
+> use 16-bit accesses, except for the accesses done during firmware
+> loading and boot configuration.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v1,net] tcp: Don't queue skb to listener's backlog.
-    https://git.kernel.org/netdev/net/c/5fa1d7b4f529
+  - [net] net: pse-pd: tps23881: Fix FOLDBACK register access width
+    https://git.kernel.org/netdev/net/c/6112b393442d
 
 You are awesome, thank you!
 -- 
