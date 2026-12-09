@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803311;
-	b=k3obpK78oSZNPWYe4CC4g2ta8U20J6oM3/DLSQF8+mU7n2CYGw7x5zJbl838E31a0Zxi
-	 Ujmn3eud6U4v9wpbxHbfPLXlB+ygMPYFffmywuiuwYJjvY7N43IlIFU8/JUcaVX2nmCKu
-	 Zj42LafkAGQHX2tf47fhiSe0pmHNfWrTzXgWqPrUIiuEHg7HP539LNLwJuZWePHdOXj3H
-	 2MmHMU8fVGxeKQTJqPODxiq2K1vmAhbWmvHnuw32KrslgmL/Ur7pCtBdEzyJMNgwLrbWL
-	 ClHTi62BawkUZIwRvrxDQaPGQvHbCiY5WxcNhO60P8cL79vqD8vBD5PIvBT4xVW2fNA==
+	t=1796803315;
+	b=JA6k3YkySyeqEvN73/9dS7WJ3SFsC2AtFtMC12ATDt2hFKzoZu3JmeKAUZtINc8Peua0
+	 nlYQKZPPlh+7ffrwVivShUcUrO0Xy5vC6rTuzUobZ+o1e7wR1GqM+xjCisiM4Dhm8BEKh
+	 05rnWxxZZ17xCWUjsMO4PRAAzzLFzoLo3krLutn6ybNXIcT835ROThOGvYuqRfDiFklEw
+	 ttQkCsT4D8LUBdasEyKqa1W4pbE8axrZW95WQMZvp4UPfTMMvl77etRKDQJ/5vJLJUTgg
+	 EMdusF3XUHEeaGlL+Jlrc72e3NXgFyLrJpohlT4P0ML4QpQdlQvkxySxr0aV1zBQzhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803311;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=v/6RJD8US1qgwpF2v9NRbvKCk0hZhyiWLSrJSAdYIrc=;
-	b=ZE+bZps1aKetOEY3OST4jkgwqBEcegreVFSH8zvMDn3vLyd467R5EauM4BoW3tEMGZ4F
-	 2w9JsUmo/R74sX0EoKxQveKMQhcQtvmRc37GKwC5E5Bar36jc90fy7PocBb5cGiIgzCZf
-	 Q7Ngp5oJx22Yka7CgQP14bVeTa4YFKw7k759J0D81ZcgVMgy5db6hwfcywTidel5DAuqM
-	 neHHqmHT82Qok1APnWkI5aZ8CqqiUnD7d5S460okDehjs73gAWzfMRQODZXJKMWmBTKt7
-	 8c9XNwF+eZgnnSSyM8RXhPojKpDcJUaJPJAH21ZNFSg4oJy1Me55+8vmzzJEk24xXVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803315;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=MK0aaXYPmvWNNUxNDVg1yPCLbaHLFA+a3cPnicmIa4Y=;
+	b=LtOXnQFIQJvIHapx9gc4PU2THHllT75q6FHO4QTc+wu4Gjhcx7CLRLy5jmPU4nkXUJZW
+	 sAnI+ezl0Int1S7vGDpNp4DD6UvXk2+yl5YNkxwHichAcTsO0nvUBhAHZoyk38HV5N8xs
+	 n20/AJ7t0syYEcuZsGEZPPwh7AZ1y+Adk1tT+NTl7E5VNuieHsgj+0vKJnh84RRbkr8qm
+	 L30gSUWuvxYt+LOKb6aaPdN0unakd0EDSjD/QNOmrOg/IyQHz/b3LXSJurGkkQsHpKboQ
+	 d1kNKWiNq1NkJ30s0DwyePyjmrgkHievD+88F2lonyNhzhx0Q7vSWIBgbC9fkt0p2SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="StTY/xVq";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m+RMXcVo;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOArZNh2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5EA3606A684
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5EA3606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39352606A687
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=StTY/xVq;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m+RMXcVo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796803309;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v/6RJD8US1qgwpF2v9NRbvKCk0hZhyiWLSrJSAdYIrc=;
-	b=StTY/xVqtUpwmMrR9QjSF+6w/Ronq/1jvp0uvKno72MAP2K8PA4RFj/niwCrEYAeo4tBq/
-	iQ480QiNbVq8wMy4QHaDXxiDG++/3Ma0JszgD4+R7fTyTvqYYFZAy1OfSeTHuzMmPTycgJ
-	bXpNv3PypFJ7CId9Au4teCR3n8ohj7s=
-Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com
- [209.85.208.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-341-yia65ZdoP4mNsdmOMciofg-1; Wed, 9 Dec 2026 08:01:47 +0000
-X-MC-Unique: yia65ZdoP4mNsdmOMciofg-1
-X-Mimecast-MFC-AGG-ID: yia65ZdoP4mNsdmOMciofg_1796803306
-Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6ba91bdc511so456946a12.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:01:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796803306; x=1797408106; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v/6RJD8US1qgwpF2v9NRbvKCk0hZhyiWLSrJSAdYIrc=;
-        b=m+RMXcVon9nGCDsIyUDJivI6JL+rwncfXRrylP2iipKAA0Bj+thJw83nIUGFlcSYKt
-         sOAj9z6ytSkzvcO0eqeuQ5YNHgdeMkArborEza6x46EFGV35jti5fGMKlZcka27djFyk
-         3Kso7ZwfissiVO/Si3AwAxzgFOVLdCyZa/+Z8o4JfzyhKOE1x2TiFG6wBUV2dDYXzIuO
-         UpOG7oRidqTO2qP8tKZeWREjzbNXFPmr58232Va2eIoMLdVZA8lUzxdXMxN9O/saMqNC
-         I5O0nX3Vbcd9n4GMtHgcW31LVObtlVsBAyF8ytySYjXdNxXcRDH/EYhvetFBkAf3PWKj
-         W8iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796803306; x=1797408106;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v/6RJD8US1qgwpF2v9NRbvKCk0hZhyiWLSrJSAdYIrc=;
-        b=Cxcx7roeCUVF7wTugmNFx3eCIZq2LzDoMP9dlTUNsmbQTecebkJcaINomlVL6UKlVn
-         oDGnWxnYRgtqZGI032QPA1OXxqTtb3P6QmSjN/oSG+T9rp1N1d09V9wNFOY/X5mi3Gf5
-         CZcUc49BS2K3FleZXIDOnQZRZiAGcWILupbXXxBpDTMXW3ECDKR3vdTwJ8BlNv7SzgAq
-         5aGaHB36NeKjNcEWGE5S/7hZT2OKZcINQeXf5Cxn+eNRR2D93AJ3FuBIiVepDGcBykX0
-         iYzZvlX6NQle9gLGk7CfsxwbeltPnY206VnsDg6RLycRXqZHXc1NE8BTtcaiBlDBwb6I
-         jN/w==
-X-Forwarded-Encrypted: i=1; AL+hErEPDCPuUFT5lhrB99/gkeHrrTFhypuUdzjFyk7P86w7oJjZdfqQ6QuY4yfeLXxs3tm04RFDsvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaBIPvBp1tPTHiXqtw7Z8VDmBUIU4pNp1XOIXaQ7gDkpUB5KWF
-	uNy+sQRu2ptZj/OAch4ywp0aD/N1YUolTL2Y5rqOGnDNmSGNmUU/bd7theESdoiNBDdTkwecUVa
-	wZhKl54tO9VAfhpjkt+HWAHac75mqUyIzhfZOr0nNVAKBaTM3prmZTaimPg==
-X-Gm-Gg: AZFdTZe9/IF60l6EcSlsa8eJwrz1iAOcsM8/ppxg0jX9CPEJ+fUEKb7ubbTQavAwKb+
-	7D1V3wZC/vPGlRWZVeyPBT3q4XHQ3QTdiuSMYek2yTe0KQYICLKb7SqbEYueHKncEj6czRxkPHZ
-	qgr3dqZbrXIM9XuArxmICqruiKhDwW2A7DEtKcpKyk7zjyTnpV47ofRX9m9oz3YqjlL0FXeLXsR
-	eqdU5hO0jmVlrPC/NLTS35Y5BZBz1vr30FSrXgtBlfzleRSrnuYkNXS0EsKL5xI83JFpuH/KY0t
-	JWHCBqMhjH2asJyDTFuU4dCLJ/NbmK2qYgs/u6KK5YNpLu7G8bvm/7LXitLZknH87AqEik4SL4j
-	knVr/fzc8XKOEHS6MdWXdycGGRxbGDNIeBgIjpdrzJzyTwJtAzN3EnVwX52AfLX68K7+28qxKsv
-	ZNvHhHw6Q55LXZTdq9PZnkLAxIV1vB4Ci/VxGoTCPHm+k=
-X-Received: by 2002:a05:6402:c9e3:b0:6bd:2fdd:4d0b with SMTP id 4fb4d7f45d1cf-6be65fde917mr934252a12.42.1796803304995;
-        Wed, 09 Dec 2026 00:01:44 -0800 (PST)
-X-Received: by 2002:a05:6402:c9e3:b0:6bd:2fdd:4d0b with SMTP id 4fb4d7f45d1cf-6be65fde917mr934149a12.42.1796803304036;
-        Wed, 09 Dec 2026 00:01:44 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca713dsm4773308f8f.3.2026.12.09.00.01.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 00:01:43 -0800 (PST)
-Message-ID: <c7c91238-f292-4fb0-a5d4-0e52f2e2290d@redhat.com>
-Date: Wed, 9 Dec 2026 09:01:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOArZNh2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2828E1F00A11;
+	Wed,  9 Dec 2026 08:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796803314;
+	bh=MK0aaXYPmvWNNUxNDVg1yPCLbaHLFA+a3cPnicmIa4Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BOArZNh2NdQPgW2xmZZW0g4sU53Hx0kDp1J9CoriavOjFi73DigcIxGxcD5D5nY6N
+	 5bHi+06KErU4W1x/bW4X81QmXHwIqjbFY3TQbEBR+/DzRptfvamUQRtTsnd2RZyNrO
+	 QpL4WpY+yMI2dY5oMlJ9SxRC7uskJcayTzrtiSdvkBc50/qtk94G8FrAde67I/DDTT
+	 iwy345NlEuQQGT7Y2E0fOyJPpEGgJgSYEk93eitenRlXtvGxftPwYfVDeLbzyWg47G
+	 QDMlGhB80+4IWTD2vPbyl7IIEh7uRGU3ui6O4LWZLYIGNCBnRzgCRe7z/99h298CRd
+	 Wjcst0n37GyZA==
+Subject: Re: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
+From: netdev-bot+sashiko@kernel.org
+To: zxyan0222@gmail.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Wed, 09 Dec 2026 08:01:53 +0000
+Message-ID: <179680331364.3148.9003989757012024433@kernel.org>
+In-Reply-To: <20261207080058.1529334-1-zxyan0222@gmail.com>
+References: <20261207080058.1529334-1-zxyan0222@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,54 +64,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 0/3] ice, devlink: fixes needed for XLVF
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
- willemb@google.com, jiri@resnulli.us
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- donald.hunter@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
- Petr Oros <poros@redhat.com>
-References: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
- <253241ce-bf42-45d7-a84c-6b7ca3f8d0cc@intel.com>
- <17e30043-cb98-40cc-a41e-fa01c302c338@redhat.com>
- <e3c74600-54f3-4b3b-afe1-75354636e78b@intel.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <e3c74600-54f3-4b3b-afe1-75354636e78b@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/8/26 19:02, Przemek Kitszel wrote:
-> On 12/8/26 3:27 PM, Paolo Abeni wrote:
->> On 12/4/26 13:53, Przemek Kitszel wrote:
->>> On 12/2/26 1:48 PM, Przemek Kitszel wrote:
->>>> These are fixes for problems that are already there upstream, found
->>>> while working on the XLVF series for ice and iavf (more than 16 queue
->>>> pairs for a VF) [1]. XLVF builds on top of them, so I'm sending them
->>>> for net first.
->>>
->>> summary of sashiko feedback:
->>>
->>> ice patches - no/or pre-exisitnig only, please merge as-is
->>>
->>> devlink patch - too many bytes allocated for same netns handles (8B),
->>> please let me know if you want v2 of this patch or its ok now
->>> (more precise allocation would result in more code ofc)
->>
->> I don't think a repost is needed for sashiko's sake, but IMHO patch 1
->> and 3 should be moved to net-next at this point of the cycle.
->> Are there any functional dependency between 2/3 and the others?
-> 
-> all three are independent between each other
-> 
-> note taken for "late in the cycle", apologies
-> 
-> would it work to merge into -next tree from this PR or should we resend?
-We try to avoid re-submissions when possible. Sometimes I trip on tools
-limits, but it looks like this one should be straight-forward. No need
-to resubmit unless asked for.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Thanks,
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Paolo
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch sets CPEN (bit 0) of MAC_SCSR_Control at MAC offset
+  0x164 in dwxgmac3_safety_feat_config()…
+
+--
+
+net: stmmac: enable the XGMAC CSR parity checker
+
+This patch enables the XGMAC CSR parity checker in
+dwxgmac3_safety_feat_config(). It does this by setting CPEN in
+MAC_SCSR_Control at offset 0x164 for every ASP configuration other than
+the EASP-only one. The commit message says it was tested on XGMAC 3.10
+and 3.40 cores.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index d5bcbd6dfadf0..3aa61e37a9f29 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -889,7 +889,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+>  		writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
+>  	}
+>  
+> -	/* 5. Enable Data Path Parity Protection */
+> +	/* 5. Enable CSR Parity Protection */
+> +	value = readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
+> +	value |= XGMAC_CPEN; /* CSR Parity Feature */
+> +	writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
+
+[Severity: Medium]
+Does every core that reaches this code have MAC_SCSR_Control.CPEN at
+0x164?
+
+dwxgmac3_safety_feat_config() is used by both dwxgmac210_ops and
+dwxlgmac2_ops. In hwif.c those ops are bound to every XGMAC core from
+DWXGMAC_CORE_2_10 onward and to every XLGMAC core from
+DWXLGMAC_CORE_2_00 onward.
+
+The only gate on this write is the ASP capability. There is no
+synopsys_id check, and the testing covered only 3.10 and 3.40.
+
+On a 2.x XGMAC or an XLGMAC core, 0x164 could be reserved, in which case
+the write does nothing. If it holds some other register, bit 0 of that
+register would change silently.
+
+If the CSR parity block does exist on those cores but expects a
+different programming order, could the periodic safety read raise CPI?
+Here CPEN is set after stmmac_core_init() has already written the other
+CSRs.
+
+CPI reported through MCSIS is always handled as uncorrectable:
+
+dwxgmac3_safety_feat_irq_status() {
+    ...
+	err = (mtl & XGMAC_MCSIS) || (dma & XGMAC_MCSIS);
+	corr = false;
+	if (err) {
+		dwxgmac3_handle_mac_err(ndev, ioaddr, corr, stats);
+		ret |= !corr;
+	}
+    ...
+}
+
+stmmac_safety_feat_interrupt() then calls stmmac_global_err(). The
+restart path is:
+
+stmmac_hw_setup()->stmmac_safety_feat_configuration()->
+    dwxgmac3_safety_feat_config()
+
+That path sets CPEN again. Would this cause repeated interface resets
+on such cores?
+
+The CPI bit has been listed in dwxgmac3_mac_errors since commit
+56e58d6c8a56. The neighbouring safety registers at 0x150, 0x158 and
+0x15C are also programmed on all of these cores without a version
+check. Both suggest that the 2.x register model includes CSR parity.
+Still, nothing in the tree confirms the 0x164/CPEN layout for 2.x XGMAC
+or XLGMAC.
+
+Could this be gated on a minimum synopsys_id (and the XLGMAC
+equivalent)? Alternatively, could the commit message cite databook
+evidence that this register exists on every core that uses these ops?
+
+> +
+> +	/* 6. Enable Data Path Parity Protection */
+>  	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+>  	/* already enabled by default, explicit enable it again */
+>  	value &= ~XGMAC_DPP_DISABLE;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207080058.1529334-1-zxyan0222%40gmail.com
