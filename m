@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815213;
-	b=bIgc1JNZLzW6CR+03S4FJwiKMhxNXI0wvEhdY1z5TDxOfdmnClf+PEdJ0kKieV+IBbe0
-	 cdOdypdtkph4QT+oPoJBSiV4bV9xWNrpJz/ovKmXHiffIYef+m79A9ViVzoV0FsUrk9gt
-	 V8mrE9RNlNVJZ95y6yjuG5iyq8vkhyatGMx6vi/qddgiHGydCLrhAxfA4+k651PnS+Nvt
-	 fWJUmvNerwxeNTsdn6/ajqfP/bUI1ku5AobOUYBYJ9eC1XHKCVy3u+Epw5ZbTRel5cI+c
-	 tQAXjPNpydfKpUPSCDEd80hrflWjsFYaX7kWKXT2+/fkvu2qblFbrjItPbHawKCGa1w==
+	t=1796815208;
+	b=18vLbpl6mN4sp7u/BevlomMO4PJXsxS9jlH1oPbE9dHfPLUC0y0FlZEnLhpFoT+5HD0D
+	 imYQ0m6qCwOZGP0l4uWfQXZcZ21sU0UONcMLRFZ+bZB/OrMXYUQz+8DTefsIXphew+oTw
+	 DYjIEBzhaFIv8Qw6nOyFsfTMeH5akpcNRJht/Ccp9aGZ9H0/xq5C/eKBl+8Zduv3FP5Ii
+	 2H2aV8vGvZ0cKdsCaVy57wIvORVqGy/mQAPzAS3PWyQQsUNWJdNY3ExMum1B26IVkHqp7
+	 cjFnf+xIaHxlktV6s09vn7iadk7UbezoILV5jCbJcX6yyqi49jvV/qVLJxiToTdG5+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815213;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=aTCjPqrBClYTxz8CbAJBqM52R5Q7i90J6IztdAwmPE4=;
-	b=h1zebA17Ub4gHJA3LMs4KxDAcQHh2OJuU/ShY0NS7cnU1wmhM33sxB4TCIU45qVu+DBS
-	 bTPjaNvgaoqx5ibPzbCWykANdGh+nlRGmTPTiDaC83Ea7IL55vCNiMY9LwMBB3s8REnQS
-	 tAYn4dWwAy7k69bW4xear3ED7D9605Ac1L73SE7zIQwXenMSmtwhf0pxqSSrjY79H9hRR
-	 XaAvDlXgMHx4NXXvSdRmSiCXYE8XSrfhUlcw6HuBXdpwElE6onwidy/Q/Op7wxZd2yHYD
-	 xlsJslJXD6Qs5Ty4JZQuuReSHw6uwddZlqUjb5lbWedOY4n7fzAkoAKtno9oaaZAaYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815208;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=k3PWBNez34huDx1z12M48HXevRm7ScCTurbVt9DyHOI=;
+	b=PU9ezQ2KwxxfvthWSgdm0npbtF43VRQPT+iQbal0Vjp4OlvnrNbYmN/1WRWSBcDjKZ9u
+	 jzj+eEAqcOWFgbpVSeI21tYDj/dN4fofRxO+2nUATT4cep0wtrLIAOzsGF2PN3AIKK14Y
+	 Pd5VLiWUJPjhD/FW8lsnhZ7OKh5SbU+8eRnNvzdkHpbY3u8d8sHKAxrl1Ido4cRfvK2fP
+	 gKyHn8fMCUqbH+U5Bosr0/d9yDs7hQ8VURbDAhZFjjtrRiL1JFnB7gU22DJ4sBucgE2Jg
+	 lXmvNCUNib5HmcBaGciHTYv3wUUOeOSB4NvaTFXm65ltIlAGzXvqZ6CfRXpUwAlUtIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bmE8g2Nz;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdszHvqb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D77606A330
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D77606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCB8606A68A;
+	Wed,  9 Dec 2026 11:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bmE8g2Nz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796815212;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aTCjPqrBClYTxz8CbAJBqM52R5Q7i90J6IztdAwmPE4=;
-	b=bmE8g2NzYcNy4xX9BFgeNn4JX4x4j4xDdD2a4+8EmsZYwXsNOEJrYwX8mypLMz7N+Vmdes
-	o3kkRSrT6HYXAiTZWkUExqvftB2qgSwOFdTUDhVJlMH6T7vCtuBrPCi9oGaJBpZDp4zXhh
-	DhwIqB0bZoXTvcqWwXfXsDYhu9zN0aY=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-347-bxEIxYuXPvWyfY2dirHDVA-1; Wed,
- 9 Dec 2026 11:20:08 +0000
-X-MC-Unique: bxEIxYuXPvWyfY2dirHDVA-1
-X-Mimecast-MFC-AGG-ID: bxEIxYuXPvWyfY2dirHDVA_1796815207
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 66A09193DE25;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdszHvqb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD13D1F00A07;
 	Wed,  9 Dec 2026 11:20:07 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 17E01195605E;
-	Wed,  9 Dec 2026 11:20:05 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v2 09/10] ice: program multicast magic wake before tearing down the main VSI
-Date: Wed,  9 Dec 2026 12:19:56 +0100
-Message-ID: <20261209111958.1145471-4-poros@redhat.com>
-In-Reply-To: <sashiko-outbox-256174@kernel.org>
-References: <20261207102028.1027184-1-poros@redhat.com> <20261207102028.1027184-10-poros@redhat.com> <sashiko-outbox-256174@kernel.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796815207;
+	bh=k3PWBNez34huDx1z12M48HXevRm7ScCTurbVt9DyHOI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=SdszHvqbsdesaT0cCF2t3PwAfTbmTTnndXznePpIvs+q8UNwmyJS+Xh6E3YxPlqJ7
+	 GjPPp13e2DNB1JTYVlZhft+QucSedGh8WL1x300mjiFsLaagGTtHY2PxgznIOOudjg
+	 j1NY8hwR7MGJZ1mVT/cGTomTFUaYigFUsNmQSHxyKkpY68CIv6JyKlq6qZC93kBMyc
+	 ziEKEVB5VvLeF3h/MjV2XeBlAiRtCwqTnrD3AbaGFc+0yT9HrkT0KWjhJ4LoXdSaEc
+	 v5w/XH6hUHU3SlG8SkPR+THLi7eYLGrOI7NQ9o0Pp/yh1xzyXGHPpk8ApQHY6URg6k
+	 XmvZLpEIDH5Rg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C193808236;
+	Wed,  9 Dec 2026 11:20:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,29 +54,58 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Subject: Re: [PATCH net-next v2 0/7] net: dsa: microchip: let the bridge
+ decide
+ about link-local frames
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179681520665.1811267.14036304695674159150.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 11:20:06 +0000
+References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
+In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
+To: Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: woojung.huh@microchip.com, UNGLinuxDriver@microchip.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, daniel@makrotopia.org,
+ horms@kernel.org, f.fainelli@gmail.com, razor@blackwall.org,
+ idosch@nvidia.com, netdev@vger.kernel.org, bridge@lists.linux.dev,
+ kernel@pengutronix.de
 
-On Tue, 08 Dec 2026 10:22:03 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can calling ice_setup_mc_magic_wake() before ice_unload() allow
-> ice_set_mac_address() to overwrite the firmware WoL flags?
+Hello:
 
-Without the patch the function returns before it sends anything, for
-every port. If the Manage MAC Write that bonding triggers on
-unregistration drops MC_MAG_EN again, that port ends up where all ports
-are today. It is not worse than before.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-> While vsi->netdev is still registered, ice_setup_mc_magic_wake() also
-> reads vsi->netdev->dev_addr without rtnl_lock() or netif_addr_lock_bh(),
+On Tue, 01 Dec 2026 12:59:43 +0100 you wrote:
+> On networks of KSZ9893-based devices, we saw frames take unexpected
+> paths and suspected a loop. With STP off, the KSZ bridges could not
+> help to find it: unlike a software bridge, they did not relay BPDUs,
+> so other bridges could not detect a loop through them. With STP on, we
+> hit other problems, fixed in net-next by the series merged in
+> 6e0542a18a75 ("Merge branch
+> 'net-dsa-make-a-shorter-bridge-ageing-time-take-effect'").
+> 
+> [...]
 
-ice_suspend() calls it with the netdev registered and without RTNL too.
-The read of dev_addr and of wol_ena is the same there.
+Here is the summary with links:
+  - [net-next,v2,1/7] net: dsa: add dsa_link_local_offload_fwd_mark()
+    https://git.kernel.org/netdev/net-next/c/f423add7ed49
+  - [net-next,v2,2/7] net: dsa: tag_mxl862xx: use dsa_link_local_offload_fwd_mark()
+    https://git.kernel.org/netdev/net-next/c/8a5d855c0a49
+  - [net-next,v2,3/7] net: dsa: tag_ksz: do not mark trapped link-local frames as forwarded
+    https://git.kernel.org/netdev/net-next/c/c64749be9950
+  - [net-next,v2,4/7] net: dsa: microchip: ksz9477: do not keep the learned port in FDB entries
+    https://git.kernel.org/netdev/net-next/c/b463d49d4c1f
+  - [net-next,v2,5/7] net: dsa: microchip: ksz9477: do not learn addresses on the CPU port
+    https://git.kernel.org/netdev/net-next/c/924c9eb13abf
+  - [net-next,v2,6/7] net: dsa: microchip: ksz9477: refuse FDB/MDB entries for trapped groups
+    https://git.kernel.org/netdev/net-next/c/77778ca764c9
+  - [net-next,v2,7/7] net: dsa: microchip: ksz9477: report the trapped link-local groups
+    https://git.kernel.org/netdev/net-next/c/89f60efc4f95
 
-> Calling ice_setup_mc_magic_wake() after ice_unregister_netdev() completes
-> and before ice_decfg_netdev() frees vsi->netdev would avoid both the
-> NETDEV_UNREGISTER overwrite and the concurrent netdev and ethtool races.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Both are inside ice_unload(), which devlink reload uses as well, so that
-means splitting it. I would rather not do that in a fix. The bonding
-case can be handled on top.
 
