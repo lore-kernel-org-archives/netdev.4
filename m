@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832571;
-	b=3sBbPNy9mwuIUSBNzPGpJ9rBlec8fHcUaokkWFdYkO4NA2kSbqHb+kzwT42131f7xDYg
-	 vbG59cOSRd0KjDTGiAL/xHl66tnI4+QcftyJohYpFUHP6V13vmHfLoxYmhnezwPvb3k+H
-	 WN+DdOeaNJxNuKJ7Q6M7LbQnEdspvxQ7ZEeVUrgH6c04maBo0FabwIwF986/ySYLgP+b2
-	 5SRw5DOgQhIeeRvfwLFSsJfKFbRa1X5prRxgzTmHH45PpOU6edbhK5vAYJpnROWItwILR
-	 Fufx8qXoSFJmX1rjXZW8afhORDOa/4IUfw7N34A4bzw3Dy26OH13acsdEakHJ21EW3w==
+	t=1796832572;
+	b=UtQTk6PrqxH/62eUgM60K7wmohsExy8F+8RJxUDQGTZBEv2CbYIHlP/aJxx1xqbr7RF5
+	 GRQdigadp7hNsuLwBqSUa8nsDxDrToFIM3HUd9uLFWCCI9tG8AtS3nSZInoCsN0MlM7y9
+	 G4xkXm9eAVSCuG2zDuE45rhpcjGnZRjlGsAO431wL/EvMJwHreAg9WttolCwe5EgPF+tC
+	 PI4tM7WG5eO4/7SYP8K6aFeKXZ1pKugXJwaJ1P5t6f2WbM898c8zshrxl209cLJJPg4u+
+	 qEqsEdypEjZEEnPN+Mzt4BFLRv0yZkjUK/iq2OeYA4asBOGw+sRyU7FLyjNrTrddbeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832572;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=O83WSpoMbuc9ANPt/lKaWTTfUkkHGMkxEVdQPMxan70=;
-	b=OOuMfGlUQY4+lnEbncoS76h0lhgOLj/2hHh+1rZhg0MqJxD93Xxm6XPQqkl4aO3v8rhD
-	 KhX6e76/8LFWhhOLZp7/kkAHeBl+q1syh9JRzuYCN0l3Paoz2S8TaEt08f8P3XCllEMnC
-	 wrJstJaPTUXpvFx6H51dgSdIWhE+0tc27FuSHtlbj/xOnfE6QVKPjdslPg34+Cf2AmZBg
-	 ZIkWPVmh8RAmiN4cLJvmEioNTbobFSKCvbczd9qL9Xt4m60UOn1tQfoQRuJ+0KGL2wJdf
-	 N6bSsgId3FeNGrw6gs35HifttP/I2mWPBoRksw5OsBmGceJRY+sPjPxdJzJkgUSkDfA==
+	bh=PyPc7MccWUHH6zH5Wh5NzDPCu3ZZHQnKckR21CN6izU=;
+	b=nilMJ5FyK21GwNY0iPg5wEp2uhqxTmrZxJlyIMG/iqOLa61Sl/Gu/PLoKDPBzJF241zM
+	 dE/Zsnd2VX4k9KWJ9EOq1elWf5x67j1sh/lJWR9t0//U7jh9b5aw7SWXrBQgg2JBDE6BN
+	 ezqu1kkNgI1QEyJChstcddJBQMe0BslEuB55/2mn653l+5jizQnlikJVbENqjygfP+Lki
+	 8GSuLtL+bMBP+mM2qKvvqHWFmbeHNGGtFBkR7wuWQBGdBugGLT+zD45qom0vAOwMx5IKd
+	 UaUyEVbnEefYrdssETM/PCCV7J+Er8Pqd/qWIGJYl9mRyoCQMfOqSeJCNKDSh382fpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MNzeLWwi;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ktAnFLr+;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA7E606A68F;
-	Wed,  9 Dec 2026 16:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA7E606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5817606A6A3;
+	Wed,  9 Dec 2026 16:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5817606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MNzeLWwi
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ktAnFLr+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796832569; bh=XdoL08BYedpKukVaojZiQBEAS27ym3CBIS5kRl6M63Y=;
+	t=1796832570; bh=3gMDnDVTDT653EiPtixPZVvz7z9iMTaaU3Hm2Iyyg2w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MNzeLWwiWQkCpCetzB3Jaa88FXyzb4pPrEuvgXpgMyh/jK7S8cHznUw0ZuTEozIZP
-	 bNq967ZeYUrGaKd1vANvEc8I8oVzQxzgffDZQRzaqA46w5bQ9d7UpM65dJG5WHwVCw
-	 dpi/FEnO247kG9I6K+nL7WeQ/pK6bjs3i1cx/XOBGOhls4UUFVxmGGZoBE0brmNhGE
-	 rCwpKQxkt8gfYxVMx2EUMSVsqS3gmHDpYuW5FwDJW0ahFMJU5bqhAg5b1dX66WMmth
-	 6JUr3tOvE2YklILDavwGdleNOqtS1jR1zhVHtfZXcaOVBO+rGqvgfhQTYnpxjOpikF
-	 cPPKqRe5VaYIQ==
+	b=ktAnFLr+fPE3XqXtzukz0GRscomwRGTHx3SmpGVutzT4OZD/w3cfaQHln2YAiNID3
+	 O1pO96NGPGN29/EaYp3AH5B+2WAGFWdm7f0QneHHesmnCCgwVwR9wHuSrnTJRxrX+T
+	 1oZhVfhJfkZ5/JmTs79Ow6SgBiGh8FrG64JIugSUWSHHUtwCHYXm/3sKfb0G7A/DDP
+	 p+wJG/Ds3nMZeHUsHuRk3UY6fI76Q1D7BiA0oVUtlEMaCX+ZF/wQb/eI3kocx9uR+a
+	 yBazsGgE81UuaedxXvAwTpKsTG66gkdR4NtrqsrhfKgzB7M7ZiNykwRuIKrfb8rQhu
+	 MyoQIbhgZfeiA==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id EFA1944C00DD;
-	Wed,  9 Dec 2026 17:09:28 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id DF4D944C011A;
+	Wed,  9 Dec 2026 17:09:29 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -71,9 +71,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v4 4/6] selftests: forwarding: tc_flower: test the GTP-U TEID key
-Date: Wed,  9 Dec 2026 17:09:17 +0100
-Message-ID: <20261209160921.274900-5-acassen@corp.free.fr>
+Subject: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID partitioning in TC queue filtering
+Date: Wed,  9 Dec 2026 17:09:19 +0100
+Message-ID: <20261209160921.274900-7-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
 References: <20261209160921.274900-1-acassen@corp.free.fr>
@@ -88,96 +88,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A filter on a block of TEIDs must match a TEID inside the block and no
-TEID outside it. A second filter proves that the frame outside the block
-reaches the device. A TEID without UDP destination port 2152 must be
-refused.
-
-A probe filter must dump the key first. An old tc refuses the key and an
-old kernel drops it. The test then only logs this. The test only needs the
-software match and does not run in the skip_sw pass.
+GTP-U TEID partitioning steers blocks of sessions to RX queues with a
+mask on gtpu_teid. Document this use and the port the key requires. Also
+document what happens to such a filter when its queue goes away.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- .../selftests/net/forwarding/tc_flower.sh     | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ Documentation/networking/tc-queue-filters.rst | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/tools/testing/selftests/net/forwarding/tc_flower.sh b/tools/testing/selftests/net/forwarding/tc_flower.sh
-index b58909a93112..9fbfb8b29deb 100755
---- a/tools/testing/selftests/net/forwarding/tc_flower.sh
-+++ b/tools/testing/selftests/net/forwarding/tc_flower.sh
-@@ -3,6 +3,7 @@
- 
- ALL_TESTS="match_dst_mac_test match_src_mac_test match_dst_ip_test \
- 	match_src_ip_test match_ip_flags_test match_pcp_test match_vlan_test \
-+	match_gtpu_teid_test \
- 	match_ip_tos_test match_indev_test match_ip_ttl_test
- 	match_mpls_label_test \
- 	match_mpls_tc_test match_mpls_bos_test match_mpls_ttl_test \
-@@ -280,6 +281,63 @@ match_vlan_test()
- 	log_test "VLAN match ($tcflags)"
- }
- 
-+match_gtpu_teid_test()
-+{
-+	local ret
+diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
+index 6b417092276f..c664dda41754 100644
+--- a/Documentation/networking/tc-queue-filters.rst
++++ b/Documentation/networking/tc-queue-filters.rst
+@@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
+    devices, TC filter directing traffic to a queue have higher
+    priority over flow director filter assigning a queue. The hash
+    filter has lowest priority.
 +
-+	RET=0
++GTP-U TEID partitioning splits the TEID space into blocks. One filter with
++a mask on gtpu_teid steers a block to its own queue. This helps with
++traffic that RSS cannot spread because its hashed fields barely vary, such
++as GTP-U tunnels between a few endpoints. The user plane of a mobile
++network can then place a session on a queue by allocating its TEID from
++the block of that queue::
 +
-+	# The test only needs the software match
-+	if [[ $tcflags == "skip_sw" ]]; then
-+		return 0
-+	fi
++  # GTP-U TEIDs whose two top bits are 01 go to queue 1
++  tc filter add dev eth0 ingress protocol ip flower skip_sw \
++      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
++      action skbedit queue_mapping 1 skip_sw
 +
-+	# An old tc refuses the key and an old kernel drops it
-+	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
-+		action drop 2> /dev/null
-+	tc filter show dev $h2 ingress pref 1 | grep -q "gtpu_teid 256/0xf00"
-+	ret=$?
-+	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		2> /dev/null
-+	if [[ $ret -ne 0 ]]; then
-+		echo "SKIP: tc or the kernel lacks the GTP-U TEID key"
-+		return 0
-+	fi
++The gtpu_teid key requires UDP destination port 2152.
 +
-+	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		$tcflags ip_proto udp gtpu_teid 300 action drop 2> /dev/null
-+	check_fail $? "Accepted a TEID without UDP destination port 2152"
-+
-+	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
-+		action drop
-+	tc filter add dev $h2 ingress protocol ip pref 2 handle 102 flower \
-+		$tcflags ip_proto udp dst_port 2152 gtpu_teid 600 action drop
-+
-+	# G-PDU header with TEID 300
-+	$MZ $h1 -c 1 -a $h1mac -b $h2mac -A 192.0.2.1 -B 192.0.2.2 \
-+		-t udp "sp=2152,dp=2152,p=30:ff:00:00:00:00:01:2c" -q
-+
-+	tc_check_packets "dev $h2 ingress" 101 1
-+	check_err $? "Did not match a TEID inside the mask"
-+
-+	# G-PDU header with TEID 600
-+	$MZ $h1 -c 1 -a $h1mac -b $h2mac -A 192.0.2.1 -B 192.0.2.2 \
-+		-t udp "sp=2152,dp=2152,p=30:ff:00:00:00:00:02:58" -q
-+
-+	tc_check_packets "dev $h2 ingress" 102 1
-+	check_err $? "Did not receive the TEID outside the mask"
-+
-+	tc_check_packets "dev $h2 ingress" 101 1
-+	check_err $? "Matched a TEID outside the mask"
-+
-+	tc filter del dev $h2 ingress protocol ip pref 2 handle 102 flower
-+	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower
-+
-+	log_test "GTP-U TEID match ($tcflags)"
-+}
-+
- match_ip_tos_test()
- {
- 	RET=0
++Reducing the number of channels below the queue of a filter drops the
++traffic of that filter on mlx5 devices until the channel returns.
 -- 
 2.43.0
 
