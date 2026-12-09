@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815208;
-	b=18vLbpl6mN4sp7u/BevlomMO4PJXsxS9jlH1oPbE9dHfPLUC0y0FlZEnLhpFoT+5HD0D
-	 imYQ0m6qCwOZGP0l4uWfQXZcZ21sU0UONcMLRFZ+bZB/OrMXYUQz+8DTefsIXphew+oTw
-	 DYjIEBzhaFIv8Qw6nOyFsfTMeH5akpcNRJht/Ccp9aGZ9H0/xq5C/eKBl+8Zduv3FP5Ii
-	 2H2aV8vGvZ0cKdsCaVy57wIvORVqGy/mQAPzAS3PWyQQsUNWJdNY3ExMum1B26IVkHqp7
-	 cjFnf+xIaHxlktV6s09vn7iadk7UbezoILV5jCbJcX6yyqi49jvV/qVLJxiToTdG5+g==
+	t=1796815210;
+	b=fkEqpsndwahT/IJO7A9gZKHUr73yrFixH3lES63xopQ2kCrJ8PlWUMFOgExZvOew2BEg
+	 QV/J6baIAQ3JEilHybE70mbt02ubnrEeEChfgiZvRD2se8CoHkZKecFvuYML3jME1Pan7
+	 52KmEsyRiEt3x5uz76IlSC3tyR9/0McrOWRncpeZibkCfxDTDGzFBpge7cpUlwqblhw/t
+	 kJd0SOqI/SrTekBSEFvm7cIHTDg1b04uZ19GGsPhbFz1PC4jqU+fJWQT+M42z4soh46t6
+	 E1MXIuS3JqWFF7fdTnamxL44o3JEbDDzrxEdS2yOIoi3xhHbD3Sq1yU2HsfbPWNTKUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=k3PWBNez34huDx1z12M48HXevRm7ScCTurbVt9DyHOI=;
-	b=PU9ezQ2KwxxfvthWSgdm0npbtF43VRQPT+iQbal0Vjp4OlvnrNbYmN/1WRWSBcDjKZ9u
-	 jzj+eEAqcOWFgbpVSeI21tYDj/dN4fofRxO+2nUATT4cep0wtrLIAOzsGF2PN3AIKK14Y
-	 Pd5VLiWUJPjhD/FW8lsnhZ7OKh5SbU+8eRnNvzdkHpbY3u8d8sHKAxrl1Ido4cRfvK2fP
-	 gKyHn8fMCUqbH+U5Bosr0/d9yDs7hQ8VURbDAhZFjjtrRiL1JFnB7gU22DJ4sBucgE2Jg
-	 lXmvNCUNib5HmcBaGciHTYv3wUUOeOSB4NvaTFXm65ltIlAGzXvqZ6CfRXpUwAlUtIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815210;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=17PZV3LGEIq95VGYVSwoOXNxHHqZ6XSWXwtiBHsSxec=;
+	b=BJ3b45epuWsrqeorKX5GLcf6Xz/miUwVBs6IaJN+cCiZXrn7YbR8y0rwcSLqVlrfAgz7
+	 cfSUikpN137LgBUVLYWj808kURXZcvH6RIHdJVPyW3NiK92UUWyClBVnZ1bnTCFSUsyT8
+	 nPw5ikJuG0DnDNRQ6NvR3tPNfpnbetgJ6Lq5eloiuk15ZA70bFxwY0P28Vj75qTyqFZ0i
+	 verwjU+xBsC4lWotEn+I8AKvjUjvSKJ+hQ/mW3LKH731XUcrQ1QzYF4Vm/4nEK5o+5hyu
+	 4PFA1qs6Uo3gqTK7tMpbuF6xQ2bYAdh/RjArtHmZqaZNaAEzEG0wS9LlSONg3nI5+0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdszHvqb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a30EduIJ;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCB8606A68A;
-	Wed,  9 Dec 2026 11:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B86D606A69C
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:20:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B86D606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdszHvqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD13D1F00A07;
-	Wed,  9 Dec 2026 11:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796815207;
-	bh=k3PWBNez34huDx1z12M48HXevRm7ScCTurbVt9DyHOI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SdszHvqbsdesaT0cCF2t3PwAfTbmTTnndXznePpIvs+q8UNwmyJS+Xh6E3YxPlqJ7
-	 GjPPp13e2DNB1JTYVlZhft+QucSedGh8WL1x300mjiFsLaagGTtHY2PxgznIOOudjg
-	 j1NY8hwR7MGJZ1mVT/cGTomTFUaYigFUsNmQSHxyKkpY68CIv6JyKlq6qZC93kBMyc
-	 ziEKEVB5VvLeF3h/MjV2XeBlAiRtCwqTnrD3AbaGFc+0yT9HrkT0KWjhJ4LoXdSaEc
-	 v5w/XH6hUHU3SlG8SkPR+THLi7eYLGrOI7NQ9o0Pp/yh1xzyXGHPpk8ApQHY6URg6k
-	 XmvZLpEIDH5Rg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C193808236;
-	Wed,  9 Dec 2026 11:20:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a30EduIJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796815209;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=17PZV3LGEIq95VGYVSwoOXNxHHqZ6XSWXwtiBHsSxec=;
+	b=a30EduIJQ2Yj1WJyhJoLPGqp7Ayj2B2OjO7dYFavzxzKEbcJq8ji9Wq7+di6jNQHCRimNc
+	HH9kloNxb/qs/zhL6ucjYn48PmkP67rY4me8uCnj5Sg4KM9pem9G2GVjbmxCgNxeSRZ7GS
+	wLY4XfKB4jhHEIETwf3xSt5ShduZOEY=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-606-oFZurI4GMN-Xd1LeaCrA4A-1; Wed,
+ 9 Dec 2026 11:20:06 +0000
+X-MC-Unique: oFZurI4GMN-Xd1LeaCrA4A-1
+X-Mimecast-MFC-AGG-ID: oFZurI4GMN-Xd1LeaCrA4A_1796815205
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9861D180A228;
+	Wed,  9 Dec 2026 11:20:05 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5F472195605E;
+	Wed,  9 Dec 2026 11:20:04 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v2 07/10] ice: take the switch rule AQ error from the response descriptor
+Date: Wed,  9 Dec 2026 12:19:55 +0100
+Message-ID: <20261209111958.1145471-3-poros@redhat.com>
+In-Reply-To: <sashiko-outbox-256172@kernel.org>
+References: <20261207102028.1027184-1-poros@redhat.com> <20261207102028.1027184-8-poros@redhat.com> <sashiko-outbox-256172@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,58 +80,32 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/7] net: dsa: microchip: let the bridge
- decide
- about link-local frames
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179681520665.1811267.14036304695674159150.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 11:20:06 +0000
-References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
-In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
-To: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: woojung.huh@microchip.com, UNGLinuxDriver@microchip.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, daniel@makrotopia.org,
- horms@kernel.org, f.fainelli@gmail.com, razor@blackwall.org,
- idosch@nvidia.com, netdev@vger.kernel.org, bridge@lists.linux.dev,
- kernel@pengutronix.de
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hello:
+On Tue, 08 Dec 2026 10:22:02 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can this miss MAC filter overflow handling when a shared MAC filter
+> exhausts firmware VSI list replication resources?
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+[...]
 
-On Tue, 01 Dec 2026 12:59:43 +0100 you wrote:
-> On networks of KSZ9893-based devices, we saw frames take unexpected
-> paths and suspected a loop. With STP off, the KSZ bridges could not
-> help to find it: unlike a software bridge, they did not relay BPDUs,
-> so other bridges could not detect a loop through them. With STP on, we
-> hit other problems, fixed in net-next by the series merged in
-> 6e0542a18a75 ("Merge branch
-> 'net-dsa-make-a-shorter-bridge-ageing-time-take-effect'").
-> 
-> [...]
+> Because err is -EIO, ice_vsi_sync_fltr() skips forcing promiscuous mode,
+> re-arms the filter changed bits, and causes ice_sync_fltr_subtask() to
+> retry endlessly while repeatedly logging "Failed to add MAC filters".
 
-Here is the summary with links:
-  - [net-next,v2,1/7] net: dsa: add dsa_link_local_offload_fwd_mark()
-    https://git.kernel.org/netdev/net-next/c/f423add7ed49
-  - [net-next,v2,2/7] net: dsa: tag_mxl862xx: use dsa_link_local_offload_fwd_mark()
-    https://git.kernel.org/netdev/net-next/c/8a5d855c0a49
-  - [net-next,v2,3/7] net: dsa: tag_ksz: do not mark trapped link-local frames as forwarded
-    https://git.kernel.org/netdev/net-next/c/c64749be9950
-  - [net-next,v2,4/7] net: dsa: microchip: ksz9477: do not keep the learned port in FDB entries
-    https://git.kernel.org/netdev/net-next/c/b463d49d4c1f
-  - [net-next,v2,5/7] net: dsa: microchip: ksz9477: do not learn addresses on the CPU port
-    https://git.kernel.org/netdev/net-next/c/924c9eb13abf
-  - [net-next,v2,6/7] net: dsa: microchip: ksz9477: refuse FDB/MDB entries for trapped groups
-    https://git.kernel.org/netdev/net-next/c/77778ca764c9
-  - [net-next,v2,7/7] net: dsa: microchip: ksz9477: report the trapped link-local groups
-    https://git.kernel.org/netdev/net-next/c/89f60efc4f95
+There is no endless retry. __dev_uc_sync() and __dev_mc_sync() count an
+address as synced once ice_add_mac_to_sync_list() has queued it, so the
+next run of ice_vsi_sync_fltr() has nothing to add and returns 0.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Nothing is forced on in the overflow branch either.
+ICE_FLTR_OVERFLOW_PROMISC is not read anywhere else, and with
+promisc_forced_on the code below only acts on IFF_PROMISC, which the
+overflow does not set. What a failed VSI list allocation loses with
+this patch is the "Reached MAC filter limit" line.
 
+> Translating LIBIE_AQ_RC_ENOSPC to -ENOSPC on allocation failure in
+> ice_aq_alloc_free_res() would preserve the overflow path.
+
+ice_aq_alloc_free_res() is a common helper and the translation would
+change the return value for every caller. That is not part of this fix.
 
