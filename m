@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776757;
-	b=COMZvif6xgg9Mcevh8CofyuHzMp8BeXKbDjETVePMzmKFGs2elcnoSao9ImVnayE2CET
-	 goC5AbJdtPoe0enUhzM90IRx4PQ4mWTkMOt5kGUGf/dm4PMBlbAkz1I6QyQJosz62idZ1
-	 KhRpjuXNJZOXKRtzkciK8oUWn003iQKf9YdnN6Gc4mbm3pSYe+EPfZjzIS9VV0+3e78V8
-	 epUisPVqW9QgjpMSOK3talF4tkAZ6f8OhIN86KdBavhGTShYDwe+TQdvlt32peJekqiTD
-	 uhWWo7tYjTi59l5ESdTtLOTkgRJBS9c50oxVd2iOhpibVyGBbeSeFf0cprMR1+8bV9A==
+	t=1796776850;
+	b=kQgiMF0Kp38awCcwB29IkpwWrBPOvD6xI+9+CBzxVS09lRFQpggkGCe96kkQSFTLu2Yp
+	 T+7oK7nn8C4Wft22S99QBqdAtEjDmsv1UK0slcyr7337u4/Mq2O4p+NRJeu4u6fbe+CQl
+	 5N8jHf8ViglfGSNhZsoSrK0pK+cZompiq1MtoScyB/skLEg25fQJHEKB4usPHPbOokESr
+	 FwJTA+UXSqxMjun2mqkQu9sJ2uCNzYlsl5+yaQYGOXsiN0ygMfCrx2CvON5zYLG62+RRb
+	 4K2UeLPiNFmiSwgIbCnYd7atE/YFr1zrAYcwK1DhBtUEIdsh75+E79azLk3PPB5q7ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776757;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
-	b=ZZuf3thEdQvX/cqs7Yfp5kTlFwJwYiAF1MCMLLIep0g3oTK26Pvez6qtQZP9+ENYe3RZ
-	 xelRJaBkcBqcA2pmduUq7U+kit52+bCoL6aX/BWraLpHyx++IHXV4jg55jUOCRz4o9DaR
-	 YZpMOSBf8GAPkIGJPBsXJAizY81Qj+MuYHy11qs7+cdedHNPmJsSkWT8O8ztMWnmn5yWl
-	 9WhAI/y+gQEKpO53O9D6bho36NmNVRdU7V9dm9oWqiEuBeyZ9B5FMtSd0EgKNYiHEhNiM
-	 EJws1XIb7CmIo8auQ6vDmiVUSBj4T/ojo0w/iHF7jccEqwovRigyJaMCN8HrthG6qIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776850;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=NDWWZSBGBlFP6sslrnFK5gOVZBnZktmHwLAjJNTZAH4=;
+	b=lv3Z8tDnTIhnpWMdnAuoUWoD9nWorVPOi6wwtUXtlkEbir9GfCJ1+aibczt4ofmdQmzk
+	 v2fvHZRajWj51Yu5Yn8TAsywR/+3Om+W+MDIvq2CPIJIVwmY7mIJdnUBzlZoSpUWzGOoJ
+	 IlaySqiKaz02u7gfgO95dRz7+JsuUdJ0ZI+eA8pSDChXSav+x3mf282IQGrS3uIxqSTT4
+	 ElgDm3KMQmfX3WvT1A61p3da32YQjolHjRXvrCyBfEgAaUDfNJfEi17WmQDb2rKEbAy+5
+	 Bux1ZKtQDWXx7OwNerPsgCXXMJ27WPfFY2h4dJ/K76C4NaLgm+cgT2jb+Od8gq906wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unhiQd9T;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nOlN0J9/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8776606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 00:39:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8776606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA71606A333;
+	Wed,  9 Dec 2026 00:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unhiQd9T
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso854208b3a.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 16:39:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796776756; x=1797381556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
-        b=unhiQd9TapeApjyp9NC2X9UPi1/KTwPTyRumMT29HD3/iZgkFSzyox4LE6o776JaVZ
-         k+RSt6ulW1IYnvvc/NeEFjJwxpL0TJkoZmInHbyMv5CTK+85QYZdE6ZUOUwHwae5kAdV
-         JVACYBLYQkehF/w27LP6SrhTKLaznJyoHe5a06eFPeC4N7IZCddRK83+u6nJZeJmFTaZ
-         brFfzUExrMoN8ZXp9L+ChJ4LJkN+1sXApjlzpVSShRIQfIaPFlmU7OC1r3gVChqr11/N
-         D2bl/Dv1xbbqFeSU8eCgARppInam5IEmSf51CzQC/ww4DvZwEauoVOoGwomMARtRQMFw
-         LvVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796776756; x=1797381556;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
-        b=M/5U3wy+O5nvPjECvFgNlllpdg0edQUGK+5a5oCmy/dOy0O1tWvCkvVmIp+QVS5CYh
-         jshMwQKKfYqAxCrgqiZDW6EXzX3YkWAj3i5XwF5pk0cBoPpCEe6c4g+icblCvYcKDpc4
-         eMBY9OjLah2gc+BMizsC0MCWwWbZwB5nemNouMiGq/Ya5/IBUCnl4ZbDZBJnF6T/FtLY
-         RIGWyiLRMs3T9OsrNNQbyFab+FAr9xoX+y26ZHPcZzRt4lBaC5v6eaOz9BB/Sw5IWDii
-         3hevzCq6irDafsWHhmOlQmdyR6bhKjvPfeXWS4LT0eyARJBvFpS33S5pkt3X2Q+IVTu4
-         7vvQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/woEQiZG+QNAqifayEuqXY2NHc5sMpp1BA9Z1tuYOk7sFKMZQm9GE3HO48fF1OCPtZpDikgI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtrEqXbJPL0Cg7LApj+3Bc8mWTYNneOIxVXEqYzPhTwBOz9ozr
-	dxfsKa5jDkTCyziJjhx5uwXNvJZ+i9XU5HLHgfsezgj603Xkyr8ScovD
-X-Gm-Gg: AZFdTZcPgaY2GBVo4DE2ZgQHhilaJk6rllEQGrWKYMp5aF4WTysKtCVfkA3gxcsb+ar
-	LYvCYvxNYb/tS2Ho1d2Bc56DhK/pVtgbV68ZOCZ7LBo0lE5esyzWa+Zuz1uMpmfj7aHbK7aViXi
-	mr+teFDDa744jrIzUlqG+V7oX61KNQ1put862Yb8MCNvBi9AJgdfitRc5oXuQ/CpjNCa81/ymAa
-	0mbpoHc+eOo0NbH8yYpTVtd+jrhw03i0/TX/CDGrQNCUKHoBsVfurK6JMH17eeT3Ca2aih/RO7U
-	y2WyoQ9GXT9viWGz1uV57onnK3VmQiE6EKhcmQKinjgsoKCWxS22pF6ZvV2gqbCCeEt1umSIPov
-	cj6gbOFu/Fb+fy68z4RabYzROLW3P0MWat6Te9FPzDHES8s4FzbkqaN/AVS5aYNrq6Dfub08idN
-	3E5zviQ9qCHP2gQcOzM552EsaJw4L+94OyaUU0HJsq5tVXwbndKD9CPaQ/KLehTamK6GlV3SNpI
-	YEPbl/MqyPJqmq5q+0hPLB+xboW90dfFdqRP/LI4ogJAMoNXudn+rChpbs0/cTgOD+sJMYfiOM3
-	RpA9uWqqcwfOV1K7RPn3m1fAT95EdAS0P1B6fPCe+MaSK1yX5zkMMTnFS4gRbYCJOiiXiYw=
-X-Received: by 2002:a17:90b:39a3:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b86f1173fdmr1024579a91.2.1796776755918;
-        Tue, 08 Dec 2026 16:39:15 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870add77asm1173448a91.11.2026.12.08.16.39.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 16:39:15 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>
-Cc: Wolfram Sang <wsa@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] mctp i2c: initialise read bytes when no netdev is selected
-Date: Wed,  9 Dec 2026 08:38:36 +0800
-Message-ID: <20261209003836.1284176-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
-References: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOlN0J9/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997681F00936;
+	Wed,  9 Dec 2026 00:40:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796776850;
+	bh=NDWWZSBGBlFP6sslrnFK5gOVZBnZktmHwLAjJNTZAH4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nOlN0J9/pwzkSgfxTIaNZY/WMRjggfr3Iaqx0zVHNUPiV2A6I0TlZ1ti8mdtFxq/H
+	 jahjUBVm5vPuYajcGY3J8Cdk/fkwkF92YP4qNGCWaRg+FK4lhVAoOHK14LM4syiAiA
+	 YChxqtGm+OTKJjMbRucLAcxPEmIRxUYGO5RuOxwPmWkO1wF3sVlW3OBN0xmzPmP1j8
+	 DWmdZ4T+PtBwcOj2MQwp4whgqqCnn/viNPreSsZZruOEXypRAyxWHdw2E05Uso3gdb
+	 YzK4SkW6YweaghUrfStavwGtTG4d+/JSnqIH0e1goXPrcXSob9qbRN8x8Xde5DbC9J
+	 wnQwLm0O/zdJw==
+Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
+From: netdev-bot+sashiko@kernel.org
+To: github@szelinsky.de
+Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ lee@kernel.org, pavel@kernel.org, jelonek.jonas@gmail.com, ross@r-sc.ca,
+ netdev@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 00:40:49 +0000
+Message-ID: <179677684920.3148.12008346487296489577@kernel.org>
+In-Reply-To: <20261205133742.905114-3-github@szelinsky.de>
+References: <20261205133742.905114-3-github@szelinsky.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,17 +64,205 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Adding Wolfram, whom I missed on Cc for the commit in Fixes: (the
-netdev cc_maintainers check flagged it).
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Wolfram, this is a backend fix of the kind you asked for in [1]:
-mctp_i2c_slave_cb() returns before its switch when no netdev is
-selected, so I2C_SLAVE_READ_REQUESTED and I2C_SLAVE_READ_PROCESSED
-leave *val unset on that path. The patch sets 0xff there, as the
-callback already does when a netdev is selected.
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-[1] https://lore.kernel.org/r/axhZiQKpYJ-tlo3q@shikoro
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Eric Yun Lin Chiang
+- [Medium] On pd692x0, the new LED refresh worker reads the controller
+  every second on its own, and nothing coordinates it with a firmware…
+- [Medium] pd692x0_i2c_probe() registers the PSE controller, and so the
+  new LED triggers, even when the firmware is FW_NEED_UPDATE or…
+- [Low] The commit message says a board can bind an LED to the new
+  triggers with linux,default-trigger.
+- [Low] The kernel-doc of pse_pi_get_states() (pse_core.c:740) says
+  @enabled is "true if the PI is admin enabled, as ethtool reports it".
+
+--
+
+net: pse-pd: add LED triggers for each PI
+
+This commit adds two LED triggers per PSE PI, "delivering" and "enabled",
+behind the new PSE_LED_TRIGGERS option. While an LED is bound to a
+"delivering" trigger, a delayed work polls the power status of every PI
+once per second. Several core paths now also update the LEDs under
+pcdev->lock.
+
+> Add two LED triggers per PI. "delivering" is on while the PI powers a
+> PD, "enabled" while the PI is admin enabled. The triggers are named
+> "pse-<dev_name>:pi<N>:delivering" and "...:enabled". Userspace binds an
+> LED to them in sysfs, or a board with linux,default-trigger, like the
+> PHY LED triggers.
+
+[Severity: Low]
+Can a board actually use linux,default-trigger for these triggers without
+failing dtbs_check?
+
+Documentation/devicetree/bindings/leds/common.yaml limits
+linux,default-trigger to a oneOf. It allows a fixed enum plus these
+patterns:
+
+    - pattern: "^cpu[0-9]*$"
+    - pattern: "^hci[0-9]+-power$"
+    - pattern: "^mmc[0-9]+$"
+    - pattern: "^phy[0-9]+(rx|tx)$"
+
+A name like "pse-1-0020:pi0:delivering" matches none of them, and the
+patch does not change the binding.
+
+The name is also built from dev_name() in pse_led_trigger_register()
+("pse-%s:pi%d:%s"). For I2C controllers that is the bus number plus the
+address, so a DT string would depend on how Linux enumerates the buses.
+
+Apart from the Kconfig help text, nothing documents these new trigger
+names. The PHY LED triggers cited as precedent have the same schema gap.
+
+> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+> index 07cbc585a8984..f350e3c567d6a 100644
+> --- a/drivers/net/pse-pd/pse_core.c
+> +++ b/drivers/net/pse-pd/pse_core.c
+
+[ ... ]
+
+> +#if IS_ENABLED(CONFIG_PSE_LED_TRIGGERS)
+> +/**
+> + * pse_pi_get_states - Read the delivering and enabled state of a PI
+> + * @pcdev: PSE controller device
+> + * @id: PI index
+> + * @delivering: out, true if the PI delivers power. NULL to not read it.
+> + * @enabled: out, true if the PI is admin enabled, as ethtool reports it.
+> + *	     NULL to not read it.
+
+[Severity: Low]
+This isn't a bug, but does "as ethtool reports it" hold for PIs without a
+power domain?
+
+pse_ethtool_get_status() only fills the admin state when pw_d is set:
+
+    if (pi->pw_d) {
+        status->pw_d_id = pi->pw_d->id;
+        if (pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d)) {
+    ...
+
+With pw_d == NULL, ethtool reports no admin state at all. Here,
+pse_pw_d_is_sw_pw_control(pcdev, NULL) returns false, and the code below
+reads the hardware state through ops->pi_get_admin_state().
+
+[ ... ]
+
+> +static void pse_led_refresh_worker(struct work_struct *work)
+> +{
+> +	struct pse_controller_dev *pcdev =
+> +		container_of(work, struct pse_controller_dev, led_work.work);
+> +	unsigned long start = jiffies;
+> +	bool bound = false;
+> +	int i;
+> +
+> +	for (i = 0; i < pcdev->nr_lines; i++) {
+> +		struct pse_pi_led_triggers *trigs;
+> +		bool delivering;
+> +
+> +		mutex_lock(&pcdev->lock);
+> +		trigs = pcdev->pi[i].led_trigs;
+> +		if (trigs && trigs->nr_delivering && !pcdev->unregistering) {
+> +			bound = true;
+> +			if (!pse_pi_get_states(pcdev, i, &delivering, NULL))
+
+[Severity: Medium]
+Could this periodic read collide with a pd692x0 firmware upload?
+
+Before this patch, pd692x0 had no IRQ or poll source, so all of its I2C
+traffic came from user actions. This worker now sends
+pi_get_pw_status() commands on its own every second.
+
+pd692x0_pi_get_pw_status() only checks priv->fw_state through
+pd692x0_fw_unavailable(), and nothing synchronizes that check. The
+firmware upload ops talk to the same I2C client and never take
+pcdev->lock. pd692x0_fw_prepare() just does:
+
+    priv->fw_state = PD692X0_FW_PREPARE;
+
+and then enters program mode.
+
+Suppose a refresh read passes the fw_state check just before
+pd692x0_fw_prepare() runs. Its write, the 30 ms sleep and the
+i2c_master_recv() would then overlap with the DOWNLOAD_CMD and "TPE\r\n"
+handshake.
+
+If the reply is lost, pd692x0_recv_msg() falls back to this:
+
+    msleep(10000);
+
+    ret = pd692x0_send_msg(priv, msg);
+    ...
+
+and finally pd692x0_reset(). Those keep reaching the bus for more than
+10 s while the bootloader erases flash and receives S-records.
+
+Can the refresh steal the reply bytes that pd692x0_fw_recv_resp()
+expects as exact strings, or insert command and RESET frames into the
+programming stream? That could fail the update and leave the controller
+in PD692X0_FW_BROKEN.
+
+> +				pse_led_set(&trigs->delivering,
+> +					    &trigs->last_delivering,
+> +					    delivering);
+> +		}
+> +		mutex_unlock(&pcdev->lock);
+> +	}
+> +
+> +	/* Stop when no LED uses "delivering". Binding one starts it again. */
+> +	if (!bound)
+> +		return;
+
+[Severity: Medium]
+What happens when the read keeps failing, for example on a pd692x0 with
+outdated or broken firmware?
+
+pd692x0_i2c_probe() still calls devm_pse_controller_register() when
+fw_state is PD692X0_FW_NEED_UPDATE or PD692X0_FW_BROKEN, so the triggers
+get registered. In that state, and during an update, every
+pd692x0_pi_get_pw_status() call hits pd692x0_fw_unavailable():
+
+    case PD692X0_FW_PREPARE:
+    case PD692X0_FW_WRITE:
+    case PD692X0_FW_COMPLETE:
+        dev_err(&priv->client->dev, "Firmware update in progress!\n");
+        return -EBUSY;
+    case PD692X0_FW_BROKEN:
+    case PD692X0_FW_NEED_UPDATE:
+    default:
+        dev_err(&priv->client->dev,
+            "Firmware issue. Please update it!\n");
+        return -EOPNOTSUPP;
+
+The worker sets bound = true regardless of the error and requeues
+without any back-off.
+
+With a "delivering" LED bound, for example through
+linux,default-trigger, would this log one dev_err() per bound PI per
+second until the firmware is updated, and during the update as well? On
+a PD69200 system that is up to 48 lines per second.
+
+> +
+> +	/* Wait at least as long as this round took. So on a slow
+> +	 * controller with many PIs, at most half of the time goes to the
+> +	 * LEDs.
+> +	 */
+> +	queue_delayed_work(system_freezable_power_efficient_wq,
+> +			   &pcdev->led_work,
+> +			   max(msecs_to_jiffies(PSE_LED_REFRESH_MS),
+> +			       jiffies - start));
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205133742.905114-1-github%40szelinsky.de
