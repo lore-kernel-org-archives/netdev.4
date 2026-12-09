@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847136;
-	b=TI9ObYieYItDPxypfldZmVwnqjebpe6P+f1zFK3biWlNtvMXYVnY/TZ6xw7c9UZcrQmH
-	 l3pHuGo9AwfpJjep+GGLcCBFnA4SAHJZ8CIHIPbxdmNoTBZZ0f0SORtFquVIn0YdJneon
-	 5CWbDeD8BgC5emqZ80WbDnlV2xUKKm+Zsb5BS0KzKeq99GR/YYvsJ7FEsKsqt2EdKhBPT
-	 Z1YmL4CeUK4Ud87z1YLvmx1tkGn9aA8GAutmUhWDGVlox0kdGyeOko4CgoxnOaX5XlpnU
-	 YyaYEYtGws9LF57XLm7lhVy7GM+a9VJZGFBoF957sGJZ6yUCycLVzA5Ts20MCju8HUg==
+	t=1796847400;
+	b=HYZ98zIgMaw5gA6rBK6TL1FsWwPEpDF0ScYFtAYBpBSaPJyw6cV8z5eDjUzVlwgrp8iZ
+	 jWCjRFYFauws9a1wkVB+I3v/JV5Sfr1GFIVEhzPzOT2SUqJG1q8G23aDVM7FKOrPGND72
+	 aeL+0N1kTE5LUw41sCtoXxqQbx+rQDpCvUosdrBVbOgq1F5snczRD2IqyjBPsc+VVMZLD
+	 utg9vmzsDmef0J7U2JVZy2mgC64KIaFG3OstmJOQja1bZT1G+B6jZr6Tuk1aXLa0Fe7f2
+	 wN0l0JvbjqH8XaggrUsTaWeD98gblCp2viTtLhQ82CylnHtPIb78UEOOlwykTtg6Oog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847136;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=9EW06oZkJ0F5LDkiHO3XbTkzjn9xj4NW1Ko5woo3R5Q=;
-	b=qxyJI3meAgUkDwwM3//jU3S0E+g+rSHQE9yxxCMhTr4YvZuZWPhZpauF+FI7FD37A2KD
-	 VBSYNm8Crr4azoTZQFWsOTMhGXLP+B+8199w8/dxdIR90L1+CMXJ+OgB+gFXUIupIlBqR
-	 4qVmCnc9eSVG2Z5x0BlR6UXPHbeWBpu4O5vRiKG9jknMvWSTDpBHvjW39tPVB6SJ/9/p3
-	 8v0n7qwWrRkjXEuJ8KaIg0+gP63MyC7zplqrDtqoe1odf1ltKLc9+Syhw3WVJtsUe7KqK
-	 mG81BHuxl/oaCXOzDqp5124+JycVZ9dW9gKz32Z1CfQzJ5/nVuwSXkJICVVe4oylUjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847400;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=21bPoqJHsw5bOAhYn8O37zifCkNj1SF9uEzWbkJ7sz0=;
+	b=NKj8e5stK4r7e7867Gf5kuoatp5kSmgPeOx3u5ru48ojprTSR8KDDSVg6MkHQ/86iV19
+	 yxKjfHTxj6FNT0gvNoKA0nxWhF36RyFOi1t2BG6VMXEatDrp0jBpuLDIwVsskj9AUnXjP
+	 qijjhrhBHcggYzooNuEdyBQ+kzPh/W4sf9U3/0DHSGYoi098MD/8d1W9pOxHFBlsHMf3q
+	 bNw+7DaYj3Q8YCliLzoGAAQgk4diBxskHDTXGoYO8+lyk7DWR48R9CeNvqD8S1jvtfWyu
+	 mPJDIt2c6bfHAl9iR9xqTMpuDvQIZ3z5sDixia0vCD237aeecNUpVTFR4isbXyVonYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XPPgP07O;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.208
+Received: from mail-oi1-f208.google.com (mail-oi1-f208.google.com [209.85.167.208])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE42606A31A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FE42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XPPgP07O
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso140230a91.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:12:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796847136; x=1797451936; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9EW06oZkJ0F5LDkiHO3XbTkzjn9xj4NW1Ko5woo3R5Q=;
-        b=XPPgP07O1dveE2tu797MRKhO0C1VjKyS2Brfc9qa/FZlb0rkGNXcpWqHw9zq+b7AgE
-         RTt+mj9q71ct1UrJ04b0yI9fscIJa44bQNLz70wVifcvbQ3zF2Psv52GxZ4Y13oL3+a7
-         xbZOcUGv0vhfomsEdkZsQPOsLl5mhN9CEsDhSrkpEgGyKMUsWZ15PtocQzhY9+s9IXi/
-         V30EDJY8hyhoh+zCsdp2iQot9N9SYcOy8xym0tzmNSKDGr8bBgOBScHu5gd13oXipcy8
-         afaG8kcTZRVzy4j9Otr0kMnGIIZiHOC0kz1XaYJgX7127XSPJXO+kcYk3qZuUhjOkQSo
-         57WA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E042606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E042606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f208.google.com with SMTP id 5614622812f47-55bf11583d9so360291b6e.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:16:40 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847136; x=1797451936;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9EW06oZkJ0F5LDkiHO3XbTkzjn9xj4NW1Ko5woo3R5Q=;
-        b=Zdyz7figX4L3SvxUhFFD5LjeT3MjgmatEsgmw3ZpN3urMhtJV0/ZvG2Pj5G9XvOVLl
-         seB2VfYHfqbXltmf8C7RQ6tMi4Oa1PdX89rTF5CDrl7G2w7wVmLz5lD2k17HjgA9Saru
-         w5UeZumIby6Ciu+9mL9EOmohjKuk9t3MWy0VK8eqQFR+twbG30FmsW9235Ne9wsFruHB
-         3imRyUdikh9sb5WICKgKZjArzUiNh4o77pZxqiUUBKgrQHLyUDmGtXfHvvgQ9kqZBl0V
-         XQGAVpTCBn2/KZnQF2wFV6ZrVMOgzNRRrOsXAmNHNVdIYAN9uV9o8NtNorQDRGM+GdcV
-         c3bg==
-X-Gm-Message-State: AB4q+uGvGFjxfG37XCqrvbxy7vAT2tgFZF2elhdXtP8DQ4pMKUtOlwZl
-	nxoCGdGDuP2vI/3ZJi1L1vm9WAs31RlDPFYsMfBwjDWva7IOPkRDjNxHGn/4Z4jF6Uc=
-X-Gm-Gg: AZFdTZeti//JidY27ZtI1Uqf7pUPmoK9WcPkpIDWssU3bKOXXxOyk05tvfzGRVAq+bA
-	S9YP/Z+zEuvUYl5jJweiz4EIE4dAjUUB+f4P+s8dZupgepzDfXXt2P1yEpT5e4KXk1bd9fPiKgD
-	Rc/y8PlwZkb5U1MSe3SDzdetpHSY8rA38XVsOR92Leyr8cb6Ylgi6bSSmW1rzDhZHeq3c0H9Wjg
-	Ds3ZWpQH7qd3MNILwS8lsRp+2k579tdztQtw4H8TCDxUynqiMYJpHGlimDH6PSFuU8ScvSls7HQ
-	PerIOGd62JQOh0FXK6K4Q6DUsk8GcZM2uumoyRYKwaXY41NjkcFXvyZ8QF9jrQODj7eqHN8eBSA
-	27wB+XkDlwYutTZ5PGHDgBX5mKuJXIJmAH/ns0AXqaqQJf4LNwvNC0IFRKgKFcx5h/caBemOsRr
-	vmzPNo/ZXDGInVIpMIQHbO5wuQ4RVfzmSdaFZ0jXHAZKX9A/f5O7AT82AWPz9F75IN399aSm4yq
-	8uyivAR8JUSx9AYoA6uk0NwZCkNOitxcygjbcAieUjCYz+KDkouASZ/ddMSPcIzszTZip8RDXge
-	l1EXRRFaIynWcXgd78AbCQcz1NJd0HIHe8TdAvg/sw==
-X-Received: by 2002:a17:90b:3e8a:b0:3b4:f093:f83e with SMTP id 98e67ed59e1d1-3b89d240484mr316947a91.33.1796847135603;
-        Wed, 09 Dec 2026 12:12:15 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:4f::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc17cc5esm2366759b3a.36.2026.12.09.12.12.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:12:14 -0800 (PST)
-Date: Wed, 9 Dec 2026 12:12:13 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	shuah@kernel.org, leitao@debian.org, matttbe@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next 2/2] selftests: drv-net: netpoll_basic: check
- traffic still flows after netpoll
-Message-ID: <axm2HT+wqurKdvy4@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	shuah@kernel.org, leitao@debian.org, matttbe@kernel.org,
-	linux-kselftest@vger.kernel.org
-References: <20261208192840.2808568-3-joe@dama.to>
- <179684460436.3148.7414116316120804613@kernel.org>
+        d=1e100.net; s=20260707; t=1796847399; x=1797452199;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=21bPoqJHsw5bOAhYn8O37zifCkNj1SF9uEzWbkJ7sz0=;
+        b=B6UVMHS4wpuYM9vAqgU3myzkZSa09g/Vnj/LioVoFRoemaEmsT6lhZ1xfX0F8t5LuI
+         Ok7qvf47lYyQQT0H3pBh841hMj0MX/8nCydEdyT1rFSxmHHLzv5qJnjIBJAGoIeDo7qf
+         jfvgxvAXU8E7Nv0ZP+tTxopa6Qw469idHOPh5orsDj7cfzpv76kHxDEd4059Dm3HD2rd
+         LlAv4gNQIJIzaC/pOeH7TR/Aex/44/WL3QlKIavvRkNdF3oCZJuFI6YVfuRQHcCuwtGo
+         4ceANb3dUtqO+iwaz2l3iHWdMeBfcc2uaeeULPpy87ugggxY3x7zqSgIBgvLKLvIkMEs
+         8Xlw==
+X-Forwarded-Encrypted: i=1; AL+hErGdqJYs+aXaAI8bmc1MOWVKgDutTErV5uiScvHBiV2yMv6TnTpyqd/PRmS5mpiu08s5PdPiaYo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8x4tjwsbo2IeGbSxwhFta3DMhXK7kRE5LM0GH7EAUSSGiQ1Vhy
+	G4vRNXxyn5AFqkRNWUOnUiLEuWIklGdgl3H6DtElavQaGUr31wgUbds3qwh8pgOKFv7VA/w2Rd4
+	ZLB2Gr0WjKFTLN7fVITf7EUt339+yyh5VV9aUrts5Jux+h9Xpao4/cD+Ll9E=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,95 +58,199 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179684460436.3148.7414116316120804613@kernel.org>
+X-Received: by 2002:a05:6808:1a1f:b0:4dd:f8bb:e1bd with SMTP id
+ 5614622812f47-57faaf1206dmr573055b6e.13.1796847399552; Wed, 09 Dec 2026
+ 12:16:39 -0800 (PST)
+Date: Wed, 09 Dec 2026 12:16:39 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b19b727.632e6a64.1258a2.0002.GAE@google.com>
+Subject: [syzbot] [net?] possible deadlock in posix_clock_register
+From: syzbot <syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com>
+To: 25031212117@stu.xidian.edu.cn, 26031212468@stu.xidian.edu.cn, 
+	andrew+netdev@lunn.ch, byu@xidian.edu.cn, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org, pabeni@redhat.com, richardcochran@gmail.com, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 07:30:04PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 2
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] check_traffic_flows() in
->   tools/testing/selftests/drivers/net/netpoll_basic.py (lines 359-364)…
-> - [Low] The module docstring in
->   tools/testing/selftests/drivers/net/netpoll_basic.py (lines 14-16)…
-> - [Low] The TX-timeout assertion in check_traffic_flows()
->   (netpoll_basic.py:365-366) is unlikely to catch a TX stall in this…
-> 
-> --
-> 
-> selftests: drv-net: netpoll_basic: check traffic still flows after netpoll
-> 
-> After the netconsole messages are sent, netpoll_basic.py now deletes the
-> netconsole target and waits longer than the usual TX watchdog timeout. It
-> then checks that the device still receives traffic and that no TX queue
-> timed out. The target is drivers that leave their IRQ masked after a
-> zero-budget netpoll NAPI poll.
-> 
-> > diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-> > index 331cdf46edca6..cebd5fba10d3b 100755
-> > --- a/tools/testing/selftests/drivers/net/netpoll_basic.py
-> > +++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-> 
-> [ ... ]
-> 
-> > @@ -62,6 +64,10 @@ MAPS: dict[str, int] = {}
-> >  BPF_THREAD: Optional[threading.Thread] = None
-> >  # Time bpftrace will be running in parallel.
-> >  BPFTRACE_TIMEOUT: int = 10
-> > +# Longer than the 5 s TX watchdog timeout most drivers use
-> > +TX_WATCHDOG_WAIT: int = 6
-> > +# Minimum packets received in 1 s once netpoll is idle
-> > +MIN_RX_PKTS: int = 1000
-> 
-> [ ... ]
-> 
-> > +def check_traffic_flows(ifname: str, tx_timeouts: int) -> None:
-> > +    """
-> > +    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
-> > +    masked after such a poll stops receiving once netpoll is idle, and its
-> > +    TX queue times out.
-> > +    """
-> > +    time.sleep(TX_WATCHDOG_WAIT)
-> > +    start = rx_packet_count(ifname)
-> > +    time.sleep(1)
-> > +    rx_pkts = rx_packet_count(ifname) - start
-> > +    if rx_pkts < MIN_RX_PKTS:
-> > +        raise KsftFailEx(f"Received {rx_pkts} packets in 1 s after netpoll")
-> 
-> [Severity: Medium]
-> Can this fail on a healthy device whose rtnl RX counters only update about
-> once per second?
+Hello,
 
-i think this is real and cfg.wait_hw_stats_settle should fix this, so I'll
-send a v2 that addresses.
+syzbot found the following issue on:
 
-[...]
+HEAD commit:    9506959bd8b3 Add linux-next specific files for 20261208
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+console output: https://syzkaller.appspot.com/x/log.txt?x=12c0e96d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=24a25f9b22c289ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-> [Severity: Low]
-> This isn't a bug, but should the module docstring be updated to match? It
-> still says:
-> 
->  In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
->  so, the test passes, otherwise it will be skipped.
-> 
-> check_traffic_flows() now runs after a netpoll_poll_dev() hit. The test can
-> therefore fail on the RX rate or TX timeout checks even when the poll was
-> hit.
-> 
-> The "skipped" wording was already inaccurate before this patch, because the
-> miss path raises KsftXfailEx.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-OK i'll fix the docstring since i'm gonna fix the issue above anyway
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/513b1b69b6c5/disk-9506959b.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/d880f3e7f370/vmlinux-9506959b.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/b72999269b4b/bzImage-9506959b.xz
+
+The issue was bisected by AI to:
+
+commit 8db547d3ecd3a1ca528839c43a37371330835eea
+Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Date:   Mon Nov 16 03:28:53 2026 +0000
+
+    posix-clock: Initialize cdev state before publishing
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=cb160e8d-aae4-4d61-9f1b-afb723b0c797
+
+AI-generated root cause summary:
+In drivers/ptp/ptp_vclock.c, ptp_vclock_register() calls
+ptp_vclock_set_subclass() to assign the PTP_LOCK_VIRTUAL lockdep subclass to the
+virtual clock's posix_clock.rwsem only after ptp_clock_register() returns.
+Inside ptp_clock_register(), posix_clock_register() initializes clk->rwsem with
+the default subclass (PTP_LOCK_PHYSICAL) and, if cdev_device_add() fails,
+immediately acquires down_write(&clk->rwsem) to mark clk->zombie = true while
+the caller n_vclocks_store() still holds the parent physical clock's
+ptp->n_vclocks_mux. Because the virtual clock's rwsem still shares the physical
+clock's lockdep class at that point, lockdep flags a circular dependency against
+the physical clock's clock_settime() path (&clk->rwsem -> &ptp->n_vclocks_mux).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8814eb62f4237492f201
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
+
+ptp3 unable to add device 244:3
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L      
+------------------------------------------------------
+syz.2.1824/15616 is trying to acquire lock:
+ffff8880269b6128 (&clk->rwsem){++++}-{4:4}, at: posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
+
+but task is already holding lock:
+ffff88802ddd48b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x103/0x940 drivers/ptp/ptp_sysfs.c:219
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #1 (&ptp->n_vclocks_mux){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       ptp_vclock_in_use drivers/ptp/ptp_private.h:123 [inline]
+       ptp_clock_freerun drivers/ptp/ptp_private.h:140 [inline]
+       ptp_clock_settime+0x17c/0x290 drivers/ptp/ptp_clock.c:100
+       pc_clock_settime+0x243/0x2b0 kernel/time/posix-clock.c:308
+       __do_sys_clock_settime kernel/time/posix-timers.c:1152 [inline]
+       __se_sys_clock_settime kernel/time/posix-timers.c:1136 [inline]
+       __x64_sys_clock_settime+0x253/0x2a0 kernel/time/posix-timers.c:1136
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&clk->rwsem){++++}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+       down_write+0x91/0x200 kernel/locking/rwsem.c:1631
+       posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
+       ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
+       ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
+       n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
+       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:672
+       ksys_write+0x150/0x270 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&ptp->n_vclocks_mux);
+                               lock(&clk->rwsem);
+                               lock(&ptp->n_vclocks_mux);
+  lock(&clk->rwsem);
+
+ *** DEADLOCK ***
+
+locks held by syz.2.1824/15616: 5, on CPU#0:
+ #0: ffff88807ecd8d30 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x118/0x160 fs/file.c:1435
+ #1: ffff88802c7ec478 (sb_writers#7){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2785 [inline]
+ #1: ffff88802c7ec478 (sb_writers#7){.+.+}-{0:0}, at: vfs_write+0x22b/0xba0 fs/read_write.c:668
+ #2: ffff88807dc97c80 (&of->mutex){+.+.}-{4:4}, at: kernfs_fop_write_iter+0x1e0/0x610 fs/kernfs/file.c:342
+ #3: ffff88802dbce1e8 (kn->active#59){.+.+}-{0:0}, at: kernfs_get_active_of fs/kernfs/file.c:73 [inline]
+ #3: ffff88802dbce1e8 (kn->active#59){.+.+}-{0:0}, at: kernfs_fop_write_iter+0x22f/0x610 fs/kernfs/file.c:343
+ #4: ffff88802ddd48b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x103/0x940 drivers/ptp/ptp_sysfs.c:219
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 15616 Comm: syz.2.1824 Tainted: G             L       syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+ down_write+0x91/0x200 kernel/locking/rwsem.c:1631
+ posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
+ ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
+ ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
+ n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
+ kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:672
+ ksys_write+0x150/0x270 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007f915c1a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f915d008028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007f915c436098 RCX: 00007f915c1a9c99
+RDX: 0000000000000034 RSI: 00002000000008c0 RDI: 0000000000000005
+RBP: 00007f915c23b18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f915c436130 R14: 00007f915c436098 R15: 00007fffdb7850b8
+ </TASK>
+failed to create posix clock
+ptp ptp0: delete virtual clock ptp2
+
 
 ---
-pw-bot: cr
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
