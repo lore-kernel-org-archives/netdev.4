@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846297;
-	b=bBmZh67tAkCSDTAuOF1kVam+LLhDGKgl1OdnzPSRferba1TxouUItWv0A2Cbo3NY6d13
-	 Tu8477k95QZLyZ86/MVH0fT8UTuOd8OH//u7M8k/4+rt5wf4F3QLb2MNvPyr9dfJ18HED
-	 IroWBOU/KlXQUo3mExU6Rsgpa+ncd4xi6etgM1h4zbzMSaBltZdXn8LDi8o/oTTORSU1A
-	 NsdLPVQFt6st/KC3bQEoWFe1QCQOyMkbWf2mIQhj9lefbitFWn6HEliaHDVqmcWTgUOvO
-	 ff5ASFeiGlVY0lthf5WMDBf1+hPu3BNP57pPILedUCaaZCejkYzKnXa/r+06dSEO5YA==
+	t=1796846323;
+	b=Fo2omPwMaLAUWMYPAREM5p04z9Ks9cL8iQgJ1+sV/bMwFbI/gWh1pzTK0MWlk3qEkqaX
+	 XoGCxdqcO+brRzFM3WISS5ifOrosCBMxBnQy4yJARdgqG0k4bXn9dmKskcXHA8PT7UzEy
+	 h7SPcJF2MaPdiZ50neVXCVjI2LYshhEiFeCtc5zDXich+j4Yu3rzi+6OHHRTmV1aHCbLr
+	 QYT2sZuX59xcoLyKPUtIgHxezH/+HNCvWHX1yQoW1KfMQL4sON9SGUcF/tGtuX9Mr1oWJ
+	 WO2FjHvC8B3CWf+vbzanbcrBj9dYNexIF42Q/FQ202TbAUYRKTTWlbqJU8GnifTnpmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846297;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1N+Y2oYCpMz2uKRSScmk6EcM4E8L8dudCWXlk7VHq1c=;
-	b=ttD43bwGme+plxIm1JGAsiP+gcqbMKF04BfNbNglZVowDvl+45Df9PeU+JFROoaA2iva
-	 FgqN3OCmKuwIocfQsE4awegDdspAXdz6kEumPETjwCIkPADesfWHVrb5I7+bbuhEHe0he
-	 u7VMJvBUFM8sgMZHUcn/7mEknizVH7vzV+J/xdkScFjYPsyqypumP7vUmQsNtuNhjOKV8
-	 34roL1Wb70Bg2nmbMP66zNzUqiZCKrC+X/gEsebUUz+ElwQ3XwmwnZAgTVyj7Hw1iEQ2b
-	 l+kDrJcNZSK1TlDwR+784z0P6eiKa4NFRJLcuncWS13/wEhdwJkiepOVkvA9ysUNXbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846323;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
+	b=FD6MiY9RDRA6JzeinZCeyAOEkDJorbMPoL8Z6H1/T0IT/e1nKis0zm6fM1/3BCmiNPov
+	 UeE0EZ2Rvd50tVkjLowoRj7A7howGkDnbjNbQ9tnyf62DBKy3oqMqfMYSPhfDc83mX7Vm
+	 ntkgIb9WrFbj+9Qe55KwB7mUqhjdqfx4BIn92IS6VSugPL6ihsofgvQIi/Gw+g/y1pZJi
+	 Ij3EZvLdvMoVGWG7FFxXgUbwyJJ5VghX4wbwRU6LqYxInlgKfWxzfVaWwr4n5XC+Pk434
+	 UsTMbLMLseVkOPEATpObkMJmu6leiPa9XSLcEXsVxNAwWm2Ku7se5J4SgJNKtnlakzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVZgDJZE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49472606A686;
-	Wed,  9 Dec 2026 19:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B15A606A31D;
+	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVZgDJZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 079D51F00A1B;
-	Wed,  9 Dec 2026 19:58:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236561F00936;
+	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846296;
-	bh=1N+Y2oYCpMz2uKRSScmk6EcM4E8L8dudCWXlk7VHq1c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QVZgDJZEclqdshcPi+6LP2wvUaiCSdLC6rFO9by6kFlTpJCh4QIJr7Hb1TsKTaPij
-	 FGG00Y/oPjGneq2uV2eEb0sLdjeOTWQXWCgezxCEO4kcElI0IuEvISpg+TArHl4kZR
-	 dv8Lq2d3MuOYHUKrMvLYdG2n8I9E3HXXvVlY8qrg3NKkwzu9eM6N+KNW9n3ikPlFu3
-	 ilDufejjbyNT6mFDnU4CIERy9iUlaSB/qUBAonpJ2bayJzBVVmfVbnmJgrk8w8Trxk
-	 wh/mCpkvz5r/GeZA38lW4B1vieYXmGalFJxiENVjSku2G3Njg7sL/9zQ1pVqxVJwh2
-	 xAllO1RHhQKTQ==
-Subject: Re: [PATCH net-next v7 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
- controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 19:58:15 +0000
-Message-ID: <179684629556.3148.15839347303117433955@kernel.org>
-In-Reply-To: <20261207-b4-cs7542-mdio-v7-1-6c0301b27eaf@gmail.com>
-References: <20261207-b4-cs7542-mdio-v7-1-6c0301b27eaf@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796846322;
+	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Q9mZVq3d4Hs53LwAR2Bc/tJTYO2PmB4cFV9J1T/1Snjpbd6LsQrnCuOzu7YHISpI0
+	 1+CX06OSZbOhogfgEOJ3F+WaMMqa+2c45g0MQ7oR7tmdrFb4nJVUDKBZdV7fFrrc6F
+	 3Ti9Ll//dAtViybn9DeDowXbF8ZeLYNL3IhOG9vLRIXLn9+m6BQmmPMn+izGGMSkjU
+	 /gdveABGrqyt92kUaCicsQuu1bxWyH4ab8HJkzoCSs2/7CdFhsKNsu0CbIHnz2ttt3
+	 vVlv1xnSYDFb9OPtS9pXjFczlC8U0nCUddW8UAHC3vfkHylK4BoRgaogMjAK9ve5l4
+	 RJ8W01a76l4sg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Kris Pan <kris.pan@intel.com>
+Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
+ Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
+ <mkoutny@suse.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ netdev@vger.kernel.org, Radu Rendec <radu@rendec.net>, Joerg Roedel
+ <joro@8bytes.org>, Steve Wahl <steve.wahl@hpe.com>, Vasant Hegde
+ <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Haiyang Zhang
+ <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+ <decui@microsoft.com>, David Woodhouse <dwmw2@infradead.org>, Lu Baolu
+ <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
+ linux-hyperv@vger.kernel.org
+Subject: Re: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
+In-Reply-To: <20261208064413.1613273-5-kris.pan@intel.com>
+References: <20261208064413.1613273-1-kris.pan@intel.com>
+ <20261208064413.1613273-5-kris.pan@intel.com>
+Date: Wed, 09 Dec 2026 20:58:39 +0100
+Message-ID: <87mrqei5u8.ffs@fw13>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,118 +70,206 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-  forbids the generic mdio.yaml `clock-frequency` property (`clock-…
-- [Low] Concern: the compatible `cortina,cs7542-mdio` has no in-tree
-  consumer, and the commit message's claim that "the driver preserves…
-
---
-
-dt-bindings: net: Add Cortina CS7542 MDIO controller
-
-This adds a YAML binding for the Cortina CS7542 Clause 22 MDIO
-controller, built on top of mdio.yaml. It requires a single reg region
-and an APB input clock. It also disallows the inherited clock-frequency
-and suppress-preamble properties.
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-> new file mode 100644
-> index 0000000000000..9993c45857318
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-> @@ -0,0 +1,55 @@
-
-[ ... ]
-
-> +description:
-> +  Clause 22 MDIO controller with a programmable 16-bit MDC prescaler.
-> +  The MDIO register interface does not provide a preamble suppression setting.
+On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
+> +/*
+> + * The isolation policy is evaluated from the descriptor's own irq_data,
+> + * the outermost level on the device side: the filterability walk then
+> + * follows parent_data to the delivery chip.  x86_vector_activate() runs
+> + * with the vector level's irq_data (the root; its parent_data is NULL), so
+> + * a walk from there would only see the vector chip and bypass the
+> + * FILTERABLE/PASSTHROUGH contract of the intermediate domains.
+> + */
+> +static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
+> +{
+> +	struct irq_desc *desc = irq_data_to_desc(irqd);
 > +
-> +allOf:
-> +  - $ref: mdio.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: cortina,cs7542-mdio
+> +	return desc ? &desc->irq_data : irqd;
+> +}
 
-[Severity: Low]
-In this patch on its own, nothing in the tree matches cortina,cs7542-mdio.
-The commit message says "the driver preserves firmware-assigned MDC", but
-there is no code here to check that against.
+<SNIP> Several pages of incomprehensible copy & pasta </SNIP>
 
-Later patches in the series appear to cover this. The commit "net: mdio:
-Add Cortina CS7542 bus controller" adds drivers/net/mdio/mdio-cs75xx.c.
-Its cs75xx_mdio_of_match table contains:
+This is yet another variant of the same now duct taped into the vector
+management code. Again, this isolation decision is not as convoluted as
+you are trying to make it and the vector management can simply be
+reworked to use the _ONE_ function in the core code which handles this.
 
-	{ .compatible = "cortina,cs7542-mdio" },
+But let's go back to the first sentence in your change log:
 
-cs75xx_mdio_probe() uses a single unnamed clock and one reg region. That
-matches the clocks and reg maxItems: 1 constraints here. The commit
-"MAINTAINERS: Add Cortina CS7542 MDIO controller entry" adds entries for
-both the binding and the driver.
+> x86_vector_activate() allocates an initial APIC vector before
+> irq_setup_affinity() runs, so the initial target can be a runtime
+> isolated CPU even though later affinity updates are filtered.
 
-Will the driver patch be merged together with this binding?
+That's not a complete problem description. That comes way later after
+you elaborated on WHAT your code is doing:
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    maxItems: 1
-> +    description: APB input clock
-> +
-> +  clock-frequency: false
+> A re-activation which has to move the vector because its previous
+> target is now isolated schedules the cleanup of the old vector itself.
 
-[Severity: Medium]
-Should this binding forbid clock-frequency?
+Re-activation only happens when the vector was reserved and that needs
+zero vector cleanup.
 
-The description above says the hardware has "a programmable 16-bit MDC
-prescaler". The required APB clock feeds that prescaler, so MDC =
-APB clock / prescaler can be programmed to the requested rate.
+> Activation runs while the interrupt is shut down, so no interrupt can
 
-mdio.yaml defines clock-frequency as the "Desired MDIO bus clock frequency
-in Hz". That describes the board and the devices on the bus, not a
-particular driver. The commit message gives driver behaviour as the only
-reason:
+I assume you mean setup_affinity() which runs before startup.
 
-  "The driver preserves firmware-assigned MDC, so exclude the common
-  clock-frequency property."
+> arrive on the old vector to complete the move from its ack path, and
+> the interrupt-remapping chips do not run their set_affinity wrapper
 
-suppress-preamble: false is different. The description justifies it with
-an actual hardware limitation.
+What is a set_affinity wrapper?
 
-The binding has unevaluatedProperties: false, so a board DT that states
-its MDC requirement would fail dtbs_check. Under
-Documentation/devicetree/bindings/, clock-frequency: false appears only
-here and in an unrelated watchdog binding (qcom-wdt.yaml). No other net
-or MDIO binding does this.
+Can you please use proper and established technical terms and not some
+made up wording which just provides a source of confusion.
 
-Later in the series, cs75xx_mdio_probe() in drivers/net/mdio/mdio-cs75xx.c
-only does a read-modify-write to set MDIO_CFG_MANUAL:
+> either; the old vector would otherwise leak and leave every later
+> set_affinity at -EBUSY.
 
-	cfg = readl(priv->base + PER_MDIO_CFG);
-	cfg |= MDIO_CFG_MANUAL;
-	writel(cfg, priv->base + PER_MDIO_CFG);
+The interrupt startup code does:
 
-MDC therefore depends entirely on what the bootloader left in bits 31:16.
-The DT has no way to state or correct that rate. If a later driver wants
-to honour clock-frequency, the binding would have to be relaxed after
-DTs have already been written against it.
+	activate()
+        if (pre_startup)
+        	setup_affinity()
+        startup()
 
-Could clock-frequency be inherited from mdio.yaml instead? The driver
-could then keep the firmware divider only when the property is absent.
+So the obvious solution for that is provide a new activate callback
+variant which takes a cpumask argument and then the whole pre_startup
+set_affinity dance can be skipped. That needs some thoughts design wise,
+but that's absolutely not rocket science.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf%40gmail.com
+There is one case remaining which is not covered by that. The case of
+non-maskable PCI/MSI interrupts. Those get vector(s) assigned when the
+interrupt is allocated (they can't use reservation mode). That's way
+_before_ request_irq() happens. That's only relevant without interrupt
+remapping and for a start this can be ignored because that hardware
+design fail is not worth it to overcomplicate the whole mechanism.
+
+There are solutions to that problem, but that's a topic once the basic
+design for sane interrupt controllers is agreed on and the basic
+infrastructure is in place and working.
+
+Now let's look at the case which needs this flag insanity:
+
+> The Hyper-V synthetic IOAPIC chip is not a pure forwarder:
+> hyperv_ir_set_affinity() only accepts CPUs in ioapic_max_cpumask,
+> i.e. 8-bit APIC IDs, and the isolation fallback can relocate an
+> automatic request outside that range, so it is deliberately left
+> unmarked and its chain stays unfiltered.
+
+So there is _ONE_ chip in the x86 universe for which this does not work
+and therefore you want to introduce two nonsensical flags and loops to
+retrieve them all over the place?
+
+But your argument about the isolation fallback is non-sensical.
+
+If the last fallback provides a CPU mask outside that range, then the
+callback returns -EINVAL. So why can't this isolation muck deal with it?
+You simply can ignore it when the last fallback returns -EINVAL and
+leave the interrupt where it is. That's not any different from the last
+fallback failing with -ENOSPC on some other domain.
+
+This whole thing is best effort, so there is no guarantee for full
+isolation under all circumstances and the sysadmin/orchestrator better
+knows about the constraints of the system this is running on and plans
+for such restrictions, whether it's the limited CPU range or vector
+exhaustion. That's not a kernel problem. The kernel manages resources
+and rejects or ignores attempts from user space to do invalid placement
+or resource exhaustion. When user space makes an inconsistent request,
+which can be partially granted under the given constraints of a system
+then user space can keep the pieces.
+
+That said this whole series wants to be put aside and this all needs to
+be redone from scratch.
+
+  1) Fix the existing problems first
+  
+     Such patch[es] can go into the tree immediately
+
+  2) Solve the affinity state problem with a state member in the irq
+     descriptor as I outlined before.
+
+     This does not introduce any new things, it just consolidates this
+     mechanism in a sensible way.
+
+  3) Rework the core code so that it takes a 'mode' argument in the
+     innermost function, i.e. irq_do_set_affinity(), and apply the state
+     change on success depending on state and mode.
+
+  4) Provide a config switch that depends on hierarchical interrupt
+     domains and can be selected by architectures once they vetted their
+     interrupt chips.
+
+  5) Add a static key which can enable/disable the whole mechanism
+
+  6) Come up with a sensible algorithm for applying the isolation mask
+     which does not end up in massive runtime loops with interrupts
+     disabled in the worst case within an interrupt handler.
+
+  7) Integrate it into irq_do_set_affinity() and only there
+
+  8) Come up with a sensible solution for activate_with_affinity() which
+     is opt-in for domains which need it like the x86 vector domain and
+     the child domains depending on it.
+
+  9) Enable it on x86
+
+Add the details I forgot and the issues which come up when you do a
+proper design, refactoring and integration at the appropriate place.
+
+Some thoughts about #6:
+
+The whole loop and multiple fallback aproach can be avoided completely
+on sane architectures which do not have a vector space constraint like
+x86 and loongson, which decided to re-implement the same design decades
+after everyone knew that it's doomed.
+
+Any sane architecture has a large enough freely routable vector space
+and therefore no limitations on the target CPU.
+
+This whole maze of isolation mask fiddling functions, which cannot even
+handle this hyper-v IO/APIC restriction sanely, is only therefore
+only relevant for two architectures.
+
+So the obvious question is whether these two architectures can expose
+information which helps to implify this?
+
+Both use the generic matric allocator to manage their vector space. The
+matrix allocator has obviously valuable information, which is not
+exposed to the interrupt domains today. That information is held mostly
+in per CPU data.
+
+The most important information is which CPUs have vector space
+available. It's easy enough to keep track of that in a cpumask in the
+matrix allocator and expose that through the vector domain in some
+way. The exposure is the problematic part due to locking but that's
+solvable.
+
+With that the selection mechanism for non-managed interrupts becomes:
+
+     av_mask = vector_available_mask & hk_mask
+
+     if not empty(av_mask)
+
+        result = requested_mask & av_mask
+        if not empty(result)
+           return result
+
+        // Let the vector domain sort it out
+        return av_mask   
+
+    else
+    
+        return requested_mask
+
+No loops, no node handling, no widening or whatever. It's a simple and
+straight forward cpumask check.
+
+No?
+
+Thanks,
+
+        tglx
+
+     
+
+     
