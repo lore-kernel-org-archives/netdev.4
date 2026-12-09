@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816597;
-	b=3vUhu2JQP6vsLV9/I2T7Z0krKFrtVvjVFHrQOTAnr1Cv+oUEnOLKqs28k86IZamFocCT
-	 T/az1bQX8uKL/BgZ1JrDgvQ15iDd/QYt7OViii7w+WsZh8/WAXTdMPl1PBRC3B9C6Ne4g
-	 gkz+ZB5HJ21m5SPx6gb/4tp1MrHBjVKkCYbg4HEwwIb2bOrBLHzGIox27rsZ849czDyDC
-	 9MKtqMNYpe9DYN6S6JN+I5cBdyIbdxbDHJqygK0x3T7tqhPQIZuGrn2zoLLgfm6P88UoQ
-	 be+nswKD//4q6XhsUM/Z3hOblLgEOXjSbcox4d0XK7sPTw5DqIsoggpEvqGL34ZjYxg==
+	t=1796816792;
+	b=f7Ouj7/3ly7Xy197mVTyZ0JrbjP9raQbiTgG0iyp/hzC3Y8Nq8++2oMYVm9QJ4Kzd/ON
+	 +ChpwPgH7oJqM0UW5qBfhnYbD22fTpIOiFdOEHrI+hsqG7fFKK3dGh2UA8FiltDfsrFH6
+	 8grIe5ry1lyScDW6TiSlnxyWmGq51IRDLCPsIZ6uhzxy56geLH0hQPloFaxSpE4JHEOy5
+	 KRWapr5lW0xVwtZyA3YkqdfPyFx7NKkhRHRZQbwdKzOl71FJzCZvqxXBpcgZDPeVWlRXL
+	 iDA1LLY25DEqT9Qkv28C7NXX+z3MzeU5ZNmbs8bJckVszvgDZlZJo2gSbCqFACLXMCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816597;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=i+lAwW0Vm/pnFZtBLIYfjYxHFMd9Jpap2ZsyFaLVzKQ=;
-	b=MAjcCwOYvokVLuNG5iDLPAAGU0mbjA0bAVsSptX+5e4aJrW+WW5ocDk8dbj5OoqZvM5h
-	 XSViEnLemienolNu1eMAD7B79vIEPa+4dlqrgIVPlhVccWnGZFAe57/H7GrHbyI9j9zlA
-	 585Y7Tj7pY5hdy3BWQkM/hWfubh8oJD7yl8eLWIRXjKk5hXYwbVFgtK1mY3+KTtThJu7+
-	 CsK81gq7XM0K7yducBvewk0bKtHnqb4X/q1cZcVQHzisGt70jTh6RxqZyyJTMRru+htce
-	 PGWl+8MZiqKhKGyNmqkvk29aaVsAC1AJd3ikQ7D7UTkX7LU30UClZvzV/cTftki9QFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FcivH95TNQYFQ5FKa5VJRApGJVnGsvDnh9QGTKMUqD0=;
+	b=SYFGuBtUrdsXCqO26Etbqs3IPAk93tmGb6YkJFbe8p3cTBks2qTbAAUVlqBns8SaVDB8
+	 co9x9UGi3J+g+7JOkzFeZHusb/HzZT2l8YxIc7YL/hyqhF2TQvbmSnArA/cv+SDGSvLu8
+	 zrTtJuR5CfzrMnnjAOyivZxlxiSpdC5lYallODDmnUycA1xN6SXDAtVa0fx8CRM3fNwEo
+	 wHvXIwvrVpEmktKAoF1qxzwj8hhi4tuvo3PN2FrhEYxQD2Rzwk0q+tb5PY+BvLD6FreI9
+	 bugGmD/EdC9fOxfOzkn9uKWt2df0+Hd4VP91KIh9HFIm3D4imcFGCF9RnJZTUNulBuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9zCdctA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N7VvxkEv;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44062606A32D;
-	Wed,  9 Dec 2026 11:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F06606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F06606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9zCdctA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800C81F0092B;
-	Wed,  9 Dec 2026 11:43:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816597;
-	bh=i+lAwW0Vm/pnFZtBLIYfjYxHFMd9Jpap2ZsyFaLVzKQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=c9zCdctAI/T46eF0T86ZIGvNvuyVGs3Fm028AFFi0IOckPp8Tkr0sWCLzOXpEFX4i
-	 ze/4wOlWc4X7VbG1P6r9NohnZuwczNA7kTXE0KtCVrUnswdNA1jRfcxndD4u9finzS
-	 oLdIzoDOTvicFBtidw5JxNnoBWmUIowc3TymQqItKA2UKIEuCPY7tXbS2Rg+AZkEqr
-	 Pz4p01qadO5GyPgyiuUU9DCx5i7lGGebpnnO7B/hUhW1Qo3JizBn46WbaAq5f/9eFl
-	 uShDWWoFJ0H++ry+lgigj3700U6XlC98a/AEBWpl8tRJHtJCoRERZRKRC02nqsq7cJ
-	 ll4frcxYpS8xQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
- ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, dw@davidwei.uk,
- horms@kernel.org, gospo@broadcom.com
-Subject: Re: [PATCH net 3/3] bnxt_en: Return XDP_TX fragments when freeing a
- TX ring
-In-Reply-To: <179674845216.3148.13385347588182111157@kernel.org>
-References: <20261207163704.3826223-4-bjorn@kernel.org>
- <179674845216.3148.13385347588182111157@kernel.org>
-Date: Wed, 09 Dec 2026 12:43:14 +0100
-Message-ID: <8733s6y90t.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N7VvxkEv
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so679861b3a.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 03:46:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796816791; x=1797421591; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FcivH95TNQYFQ5FKa5VJRApGJVnGsvDnh9QGTKMUqD0=;
+        b=N7VvxkEvrkYVmWzNQQqtk3lmIHmqVKg8oHjGz5QKqSI2OZspoRsfsaIopaNI/sCaEs
+         0TTHnMXu26OgTw2CzkWEl8buHThwQjqAhbBCfjVzDpCG6zCqP4MBdHtIyjn7tbE8vQvq
+         MCmJtcp4fMlqWo9aT6f+SblXsmlddrHS2q7MStrIYL2KiteupmhfvSPvQtmEZ4szRHl0
+         Uw8GoElMVCO9ZAYKbgFYsIn93RxudulkolUoBVqf6ifmyed2+ZROfZoBvBvqWtGfFLIU
+         TM/Il/qy/sfKYe1jEoX2UkbA9pxNWic5j60EBPlKZ4yQqZ02euPgJQ+MeRCo22mIUmvS
+         FDDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796816791; x=1797421591;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FcivH95TNQYFQ5FKa5VJRApGJVnGsvDnh9QGTKMUqD0=;
+        b=GxBAX//S4X4iVETq6AWFX+6PA7cgFKw070gn1wlwinuDdWZqkW8kl/8kB/O8sHA6du
+         HghePJ+7B5noQ2itrh6CVa2h6ETFdj4BfAfGctLWcfRPJwFdDNdVpkTEE4rE/CSC/CUi
+         aB/LMt5FYc5sDIPqf2LyFShz3EZztAsq2eh+tIyxprtu0kp+2oY45twioUP27H9jOyIV
+         W9G7Bbvzm47JlSiztxnLQp7/MRnuDvMjWpQ0jDnyvwPHIaDkvEXh6K1lAJ6AmAhhtCPZ
+         v9g6Z6Se+i+hdQArJn3QwrpSjEZz0qZNXwuCw5kl53kVL7wVrNyAnDfuN2D/c3+Bz3+D
+         HIuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrdXzcXNn+869rMgqGCaeINaCWirGlc6ORUCmXWpsaxyI4pkmVP0NTHCRKB+IlqaGBBfGD+ro=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAV//P2qnm+cV1HPRPh6eCbd+6r+rz8NBq5dyPoL7lr2xmUZO4
+	YebdfkiHWbyqzsG3Y6dvNqjsdwcdp2JqANBkWn3K5JbL2FD3NhxVuX6vK278iv2G7F6DRMjvGMO
+	N6zWEAA==
+X-Received: from pfbna3.prod.google.com ([2002:a05:6a00:3e03:b0:8df:db1a:5acd])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:1d89:b0:8e1:1559:8fb8
+ with SMTP id d2e1a72fcca58-8e4fe824ee2mr2836871b3a.18.1796816791071; Wed, 09
+ Dec 2026 03:46:31 -0800 (PST)
+Date: Wed,  9 Dec 2026 20:45:37 +0900
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,27 +75,36 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209114629.3120399-1-kuniyu@google.com>
+Subject: [PATCH v1 net 0/2] tcp: Fix VRF bugs for bhash.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, Joanne Koong <joannelkoong@gmail.com>, 
+	Robert Shearman <rshearma@vyatta.att-mail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-netdev-bot+sashiko@kernel.org writes:
+Patch 1 fixes a bug reported by syzbot, and Patch 2 fixes a sibling
+bug found while fixing the first one.
 
-> [Severity: Low]
->
-> Does this Fixes: tag point at the right commit?
-
- No. The leak is on the TPH restart path, so I'll use fe96d717d38e.
-
-> [Severity: Medium]
->
-> Can NAPI still touch txr->tx_buf_ring while bnxt_free_one_tx_ring_skbs()
-> walks it here?
-
-Yes. synchronize_net() waits only for a poll that is already running,
-and the skb walk had the same race before this patch.
-
-The TX ring free has to stay before napi_disable_locked(), as the NAPI
-handles its completion...
+This series is related to another series that I'll post to net-next
+to forbid SO_BINDTODEVICE and SO_BINDTOIFINDEX after bind() / listen()
+because it confuses SO_REUSEPORT logic.
 
 
-pw-bot: cr
+Kuniyuki Iwashima (2):
+  tcp: Don't allow changing l3mdev between bind() and listen().
+  tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and
+    __inet_inherit_port().
+
+ net/ipv4/inet_connection_sock.c |  3 +++
+ net/ipv4/inet_hashtables.c      | 12 +++++-------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
