@@ -1,108 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808832;
-	b=f44OCOJU/Hrsd6rJcP32BeRecPv73+XT/RTEnN7sW+bY9vlJDEYD61MORg7BemS/fg+7
-	 ff8fvHj4WwKcBpAp//W/J5Xn+ia4AfQmDiSrPMkGuF2HCBGh823e5W9+IfbmMDvCcqIUM
-	 yZp+eKIikzHAHsslUqBz9e2gh8O3eLG6iU4eiATZGbW4djfg45nq2p8gP+4eCM1kCWFKW
-	 6N4ixwPSllyL8NxXFy6U0x1rEpFsP/ZdlRJ2ncswjTCAXnBY8lCaKrB6OCACnapZ6M5R1
-	 ijTPQ+d6ma4NOK6cl/x9g5XSUPqVmWlnLaakg4gWAMdtBC0a32nmcbpSGLD1gB1nKag==
+	t=1796808861;
+	b=ZclSrnQ9+2wV/rosxorfsb/VVFJ0R/WL6CONC91PY3AlPMpKgtBoFawSbOvPt3lQokJu
+	 vHALWXF7sPCv1xy6Kdubs5WE/YcwmcyvyKADes1RNU2Bvs9Fl+1vGFOOXGXPQMQ1a56ok
+	 m7iYWozaA0xHMIb6tZnhXd5blcr2IIhDQi2nOcUyRB3Gi4ylRJLVMSSqYSwBo+iqFPQlO
+	 PXbl17gTUtW3LkI2T5a8LKKOcguPRdT54pbxvftLREgq0gaoLqac2OY4ogiNrP3VaJPT1
+	 PAi7cTW0FWBkypb7tugMCYEdU/5885xsQmbD9p24n2SnJVFUDnM+HPp3XF510/iF4Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808832;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-	b=yf6/SaXymPVo4EHru6Gi0eCfdhyUSHggWjHry2ZJaYQ+qZ9MY3Oou042atlTE30BDnkn
-	 dQbhU3gcdgOEQYEcSnRGpdnoCaXER6hs65foeS+uhpjcOGDto9wfnlDcKyZpFAAEqZhMD
-	 aVaTKdOC7VYwxaV1FHx7MyWxzP04U+ibV3mFDmEwp2lUTtHfUTgN/yQR4HT6xtFi7nk/0
-	 2q65kDK3Hzd6dQ3ZwyuGIkd/NgCjwhPHIQo++e0SIKnBSjPGdbtuy2ZA3wsWag1D9N3Ua
-	 1hwJeWvsomqxlFlWaN9qAKdIBchycBb6aY3UJKfmpyrivS/caxzz/5vmUor5ORhLH/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808861;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=epuKQJvZL7oeHhEXfjU6csiW0tLgs6ArkHtyJ5F02Es=;
+	b=aYw4/YowpjrrPy+4jYElTvyHT0f0QoCBLhhJwo/voThRWVv1NW0SrNxDvfM5eULwHg9Y
+	 p6jCHYbLtw65s331v+JlR9L2w1zCzyL5b/NZU5OBu1KBo6LIEgW7u9f12Pri1yayE5m5g
+	 llk2hDqHSUeTii11uy/IWXAHCY0HXZsDfYizE1Z/1Gu9MdKogKm9yjGjBF7/Vm2WiJe40
+	 19A462muFpigUvCqxVInZnyN2immfFrQVfbLSTc8dSo8n8sz3salNVcY/eJkqdJcCcdm1
+	 wRogf6NHuvi7SgS5lKIbg47V4h5EqrNfTfHv8hPuKnFCf/djJ7luQsLIwycPZD44S0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ch3W3JIW;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LWxehwtO;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ltsjcC10;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1C9606A334
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:33:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D1C9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EBF606A31D;
+	Wed,  9 Dec 2026 09:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96EBF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ch3W3JIW;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LWxehwtO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796808830;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-	b=ch3W3JIWqAFfCmfswRNqHyuO8Gjsj3FUhKJB3fqlrh7zR0DjeL0itairJDS2ma8nnJKl93
-	JSVppXOPWVXuUlZVSTDi6ObWGcQwKAo/mANDvHFpSdq/xJTFtdinCmvtMnUWUqRNlT4d+Q
-	eISqX0ZZruUCxdNSvREvDmIK8Ic8s+k=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-634-hQARBwTxM2Wf2ymVOyUdIg-1; Wed, 9 Dec 2026 09:33:49 +0000
-X-MC-Unique: hQARBwTxM2Wf2ymVOyUdIg-1
-X-Mimecast-MFC-AGG-ID: hQARBwTxM2Wf2ymVOyUdIg_1796808828
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so512194f8f.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:33:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796808828; x=1797413628; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-        b=LWxehwtOUvsd1qX5HlPgTpy0z+dwWalUeadpGOTBoWzJ5aZHmuyVmch0sMjDa/WOL0
-         BorJVzm8OCsPPCZjzUvses5mKaR0uOVeP1pSqHObIW+aS5nlucICUemwJLDhTr+nbKUr
-         G5nDCTdzyqIkGuMLU1ekncVg1F+Faog2kZ1bo0BHqOPWOdt/cQCZdmJKkgLZbngJINpc
-         lexh0TB+wJ6YjMHqPu7PUrO+mT00qRidqzjqjaAudYLIcBnnSUdg50DE06D0uXhTcl0c
-         y/4TufxhxDyC2WSBYTVZ95gIV6hrp5pT4Ja1qp9iWl2UV54tPpxki38JwiiwWtjaR46Y
-         oCgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808828; x=1797413628;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-        b=NpKwjOh7G/mQW0QNLHSmhocQlqGje7pU7ZcBR9EYhUB6DI4JpS8PV2AXeuFF1lxHda
-         BYt2IWa2VRWFBSQ8a4EocJqWCB5qgkxtuqnQvG2lcUgAQOPJWrfDJX5wcRMYLpDNa8qI
-         VY6EMDu48A0+rtqV3HbxyAL/NIfUrfnEO5BvD6OBkgVrN5eu0rLILnKxhiLgzmjZSMey
-         J2VvSZu2L8WCS2b1EQrMZ76UKDGPXWKwsI+PLYFUXQo2o21KX4BmbkEUXbWcx82ICZ3L
-         +vQQVuHJjfu2sj6kifXeuigpYXg726Cbz3v/iTbhbaS2eE+7APrAD031Mc7YFzwaXh5l
-         Vouw==
-X-Forwarded-Encrypted: i=1; AL+hErFtKrl3Hs2ymP+t7Au8oKzFYEccJtRyCG590qjecan7G4A2PeLEj1D0eC9NAtyelK9K1nb1cOY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6UpbuZFgmhOfdo/0BW6R6emOM+lIuVUBVqMdUWdK+Jvrn5vd8
-	WfOKjaDTpnXCKRWJvZ3OBG2zCtkIjgPYdaLvd9WZK+qQJTvMhj3ZLLMB515OPz/UQisORI8qgMl
-	mzSZQBZM9b7e2x24GI99r0U9h/1yvJFxa8KxkcItj0mbZudzYczQPGBEelg==
-X-Gm-Gg: AZFdTZcLI0q1j+2KlCNVwLwfUV/Km8rURh06NbAbMsEhY1SFN/fb9AIZKVFXAs4T75S
-	LcxB1QJzoSFnQsFrQYc9tWRtRmybuRyYmwx0RxmyipzHA8SGIyqSGK8E3RQ92VQ75H2fqGuXQG1
-	cFxELy9ylA7sI8OgCt276fdftiOGni6Q0rX2xmk2liBwbuoQ+scwmvw7OK3+vzekUFsHWxZhuyq
-	8H2W84CmVnRZgnvk3QOoiDojQ4CASIJpody4k3+c3HzosP8EgQuQL7hUVIzYK/HVX6fOT4QLES1
-	G12arIL+LXfMnjmPSnNBfF1iqVEp3ofxpcxYn7+3juOVIlzZMfp6Q1V+eWHDA16LcsduRU1hcxQ
-	44p5zqR7l52+AXqsiVmEBj+iN4cTSQr83aaW5IPDYKj/7m3KkYKgY8v6ADqvHBNk5OAMw/ehaSD
-	lnveMAbfRN3t+5+IE2b6uzPrHADZegvNYxVaZrKwG9bWM=
-X-Received: by 2002:a05:600c:3e0f:b0:4bb:abcd:4233 with SMTP id 5b1f17b1804b1-4bc0ed48ab5mr37425585e9.19.1796808827735;
-        Wed, 09 Dec 2026 01:33:47 -0800 (PST)
-X-Received: by 2002:a05:600c:3e0f:b0:4bb:abcd:4233 with SMTP id 5b1f17b1804b1-4bc0ed48ab5mr37425185e9.19.1796808827316;
-        Wed, 09 Dec 2026 01:33:47 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d3ee92sm23710835e9.1.2026.12.09.01.33.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:33:46 -0800 (PST)
-Message-ID: <45bbcc6d-98ea-4e07-a229-da7231160865@redhat.com>
-Date: Wed, 9 Dec 2026 10:33:45 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ltsjcC10
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980J5v3181044;
+	Wed, 9 Dec 2026 09:34:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=epuKQJ
+	vZL7oeHhEXfjU6csiW0tLgs6ArkHtyJ5F02Es=; b=ltsjcC10IHO9kZE0JUZVfm
+	lAeMc3dn7FTmQ6vAUZGdKIAePThrU+ioKjTTy/4ko+34IvcoqiYgcsabHfZK863r
+	r2tUzctZr6UbJgempX3AfP54Lbym6rzJvA31Ulj9xE7YogIXCJfKNn51sJwlBLj9
+	p9HSdJkSFORLFTDKvW2Sl7C4aBjauXj7PJIIY65U5siSfdCRnI0HfrIBY+zQqp8o
+	1h4JosOvftG5LGoe9aIk+ya9SwCp+gGPf6/4g/nmbnfVllUonzcJeYzYMa0eVjSR
+	gg2fPcd21WHhjPcp9cwbdgQWiypTEBcFVTi4D8kAoa2kuue9bUrfS7tc0AEx8wtg
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uewmu-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 09:34:13 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YqNX456093;
+	Wed, 9 Dec 2026 09:34:12 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j68ru3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 09:34:12 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B99YBSe9438046
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 09:34:11 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9AEFC58055;
+	Wed,  9 Dec 2026 09:34:11 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 732C95804E;
+	Wed,  9 Dec 2026 09:34:04 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 09:34:04 +0000 (GMT)
+Message-ID: <5c2c45b5-6393-4fe1-9ac4-31a60105b648@linux.ibm.com>
+Date: Wed, 9 Dec 2026 15:04:02 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,124 +87,75 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-To: Vincent Jardin <vjardin@free.fr>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
- <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
-References: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
- <20261202-for-upstream-lisp-v1-v3-1-5106ead913fd@free.fr>
+Subject: Re: [PATCH net-next] net/smc: validate smc_diag_req length before
+ reading diag_ext
+To: netdev-bot+sinfo@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
+        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org
+References: <20261120113708.3950966-1-mjambigi@linux.ibm.com>
+ <179517500688.3291.13559881517966104725@kernel.org>
 Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261202-for-upstream-lisp-v1-v3-1-5106ead913fd@free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <179517500688.3291.13559881517966104725@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX4bWO6NtcyOLU
+ wI2CHCdacEL9LKxecWG8ZqorML6ZbqvWKETKF5bGsUgFnzsoN+4HlN/XNmy1PnlTA78c0eom/RT
+ ykBTrVJF68z1cBkMfFiPUTmkpbzosVRLkwc0Bpj3BsbIYK0Cn0093Oaxwrazk7OIxOYTuVyyaNI
+ lTuhXbKJgAI/LXv5i6063TDVdx85Y8nGSYEmVe3Q48QDIKXQ8qafImBR9NWnt3fPuWB6Qo9o9to
+ mSEteS5VBBfPq1vHiI9/k5/Mj92mQkOlC2O4g4MvjTSTjZavilU+kAlxfeRycie1jWlvJoyTE/s
+ b1DGv9n2MhX5SN2j8JPxo36ie/eldFX75lUTiaeTYJu+Oosy4q3lHhjm1AFFz4mrBSedAtg9t+G
+ A8C8NCS52YqZjkJZAg2ohX57d0XXIc0qwLGHPN9/Jj6VWDnK5T0YHcoZc0CeU3/vMIvLagSDURf
+ nuRvqteF1nd2looZ6MA==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b192095 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=FduPDl0pxOQpwSqxSNkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: MUfjhJ123m4iYXINBHjDyky05oURjNWl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX2w/xKrom1baJ
+ PGwBchw2WePblve+yMUYY0NGbxEi12LURiRADLho/spcjDINFouFxFCRk3JNX2qX8S/PU6SnQGd
+ CVVaqfvx925XgMN9hN0+KzSiu1NlqVg=
+X-Proofpoint-ORIG-GUID: O-ph2TO_tipAZV3U8WgzL83FckAUu21o
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090034
 
-On 12/2/26 15:16, Vincent Jardin wrote:
-> +static int lisp_udp_encap_recv(struct sock *sk, struct sk_buff *skb)
-> +{
-> +	unsigned short family = AF_INET6;
-> +	struct metadata_dst *tun_dst;
-> +	const struct lisphdr *lh;
-> +	struct lisp_sock *ls;
-> +	struct lisp_dev *lisp;
-> +	unsigned int len;
-> +	__be16 proto;
-> +	u32 iid = 0;
-> +	u8 tos, ttl;
-> +	int err;
-> +
-> +	ls = rcu_dereference_sk_user_data(sk);
-> +	if (!ls)
-> +		goto drop;
-> +
-> +	if (!pskb_may_pull(skb, LISP_BASE_HLEN + 1))
 
-Why + 1 above? Either LISP_BASE_HLEN value is incorrect, or `+ 1` is not needed.
 
-> +static int lisp_newlink(struct net_device *dev,
-> +			struct rtnl_newlink_params *params,
-> +			struct netlink_ext_ack *extack)
-> +{
-> +	struct net *link_net = rtnl_newlink_link_net(params);
-> +	struct lisp_net *ln = net_generic(link_net, lisp_net_id);
-> +	struct lisp_dev *lisp = netdev_priv(dev);
-> +	struct nlattr **data = params->data;
-> +	struct nlattr **tb = params->tb;
-> +	const struct lisp_dev *tmp;
-> +	int ifindex;
-> +	int err;
-> +
-> +	if (!data ||
-> +	    !data[IFLA_LISP_ID] == !data[IFLA_LISP_COLLECT_METADATA]) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "Either an instance ID or the collection of metadata is required");
-> +		return -EINVAL;
-> +	}
-> +
-> +	lisp->net = link_net;
-> +	lisp->dev = dev;
-> +	INIT_LIST_HEAD(&lisp->next);
-> +	lisp->rcu_state = get_completed_synchronize_rcu();
-> +
-> +	lisp->collect_md = nla_get_flag(data[IFLA_LISP_COLLECT_METADATA]);
-> +	lisp->iid = nla_get_u32_default(data[IFLA_LISP_ID], 0);
-> +	lisp->local = nla_get_in_addr_default(data[IFLA_LISP_LOCAL], 0);
-> +	if (data[IFLA_LISP_LOCAL6])
-> +		lisp->local6 = nla_get_in6_addr(data[IFLA_LISP_LOCAL6]);
-> +
-> +	if (tb[IFLA_LINK]) {
-> +		lisp->link = nla_get_u32(tb[IFLA_LINK]);
-> +		if (!__dev_get_by_index(link_net, lisp->link)) {
-> +			NL_SET_BAD_ATTR(extack, tb[IFLA_LINK]);
-> +			return -ENODEV;
-> +		}
-> +	}
-> +
-> +	ifindex = lisp_l3mdev(lisp);
-> +	mutex_lock(&ln->lock);
-> +	list_for_each_entry(tmp, &ln->dev_list, next) {
-> +		if (lisp_l3mdev(tmp) != ifindex ||
-> +		    tmp->collect_md != lisp->collect_md)
-> +			continue;
-> +
-> +		if (lisp->collect_md) {
-> +			mutex_unlock(&ln->lock);
-> +			NL_SET_ERR_MSG(extack,
-> +				       "A LISP device already collects the metadata of these RLOCs");
-> +			return -EEXIST;
-> +		}
-> +		if (tmp->iid == lisp->iid) {
-> +			mutex_unlock(&ln->lock);
-> +			NL_SET_ERR_MSG(extack,
-> +				       "A LISP device already has this instance ID for these RLOCs");
-> +			return -EEXIST;
-> +		}
-> +	}
-> +	mutex_unlock(&ln->lock);
-> +
-> +	err = register_netdevice(dev);
-> +	if (err)
-> +		return err;
-> +
-> +	mutex_lock(&ln->lock);
-> +	list_add(&lisp->next, &ln->dev_list);
-> +	mutex_unlock(&ln->lock);
+On 20/11/26 5:13 pm, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
-This double lock scheme is quite not nice. Can the lookup be
-postponed after registration, to acquire the lock only
-once?
+During a code review / static-analysis audit of net/smc/smc_diag.c,
+while reviewing the SOCK_DIAG request path. The short-request/diag_ext
+read was flagged as a potential read past the validated netlink message;
+it was not found by syzbot, and not observed in production. (The audit
+was LLM-assisted, in the same review pass that produced the SMC diag notes.)
 
-Side note: I *think* that if you move the gennl related code
-in a separate file, you could leverage ynl to generared some
-/most of it.
+> 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-/P
+Theoretical; not triggered at runtime. No crash, WARN, stack trace or
+other symptom was observed.
+
