@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796816240;
-	b=XiOBWFNi+I9F6RQVdZSq6cdNtwxn7iU1AxuhIYS1SM15QkTWWdZQjO0h5j7d1zIIa5Wi
-	 trUDFtmWtGvncWzdZMy3qjrKmFJBShggZnkHWTButUEOd8YLddisCAxe/Zy9HEPDw/yqy
-	 r8fq/iV4xXjkyZAI710duZsJWGr+NqltzOxvnvjmm7svxAfihMdzvohhAkEvIe1gUkKYy
-	 KLbrHWYQO9DALb6mJRd0FWWID3U4jd4o/jiSCPkegQWoyTFEUqtOHxrRwwedT0n0PvvP4
-	 9Fxg/uTSdCP+fkSCp0wGGr4pEUe0nAr/LWkX3aR/+YgTsE0ARTOQFVpcJBpMrevkjjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816240;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rWdDnNRLTkrsdI2n034Trae2CB8O7N9IIyyrB/MkTcQ=;
-	b=I7ljCxUkey3b7t6NwfB4YYDBYfAKs6w8pngo4zIWbC7uOgLZRoL6wVwrLC9RS1s/DHkV
-	 y0e4NHBbQLvpWF8qix/ZcsWBrwDfHfAgy813eGwL+KbZDFOpnPCL3HsKnHLCS82YAtvWG
-	 oM++JgHmATikNuJzyY+T9C3lFrGlQ9jZhMdZud4eXXXFZK2HXv5SCtCie84kcKbKu9K5S
-	 MqdsOTCj6CX3S086BxeCQMZJSuCFjsKenDm549zGiOfrGB+a3LmlCD+ebS6lMx9VszxYV
-	 WKJhh726cEJWZIH/3L5CElAYVv6q8+vxpPcyo1AVEVQ1e062ZVYV9VS3IRR3y9IPXaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLkAAvpk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A55606A32F;
-	Wed,  9 Dec 2026 11:37:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLkAAvpk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816239;
-	b=fvZbzEwXKae6Jj3hQWVAPhct1j4TR/O12uVS7rBn13CI8wxMHTUBYy2VSD+eKfqchD11
-	 sOTZBWAxEClAjVXJ3KUpoYyIX9AJ6PAxwFIpXVSp1DEwGzAQUQigVrquVBuvrjoKdURTm
-	 qVU7K366rKRSS/q6B5jJmmCorjJS97uZytSbr7aFEarjGNH/+/FIjsjynEsjsEPHz7DIy
-	 U4c2xU8NonD8iit8uXAxLKjwJcK3e8XjsscPZw9MkCy7/cyE5GxPwAYCAoP1obT5d4vhP
-	 RvSG5GVsB1O3g38wXg4luSd22FGNaVJpsTFZXldJAdj24eMckgaz+Jo3wSpuoMKQc+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816239;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rWdDnNRLTkrsdI2n034Trae2CB8O7N9IIyyrB/MkTcQ=;
-	b=r531a8J9BPa28OrcbiaHBulUzm/mxMnWEItxIVekJWUyjj1K2QXkZDwXDsuXg7Hot1CQ
-	 CP6j7JOEMF0GnOHb/T/exEbYO8Jk+lNNG1MOHPvfe66rOrNQXc5aqB6ToRJ+W8yvKuOWG
-	 YBTsAuyR+MK6FdAv7r1QEGvpNDLK29K1pGjmwVyosp3e8Bos6TPaJxgJZLP7DpBAAkjjW
-	 DbiZjtBNStVWWjG1Lh6LQZALzT+QTDwUjGcJR8m/YFlbQZFebISFXioGchCunZ6NSEhEb
-	 CV04mw5zmTOyjCtby4GmY3incLGJYcKGP/ZaCo5PYTBuWiwb+kJ9phanWTdXkwwswbg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796816490;
+	b=5PbekNh5XOanQx3dxeMppjGh8AAsfpT3OaIjrH7+Cp3b3ewqpeQ7LcPORK6x7mD9PwTx
+	 XLn3xlHJmZ2IWSkpnwla+/haX5YPp59kHY73f1qAk9MLeDADR5E8RW8gnfd5wIBn277lN
+	 FiPFLcfU27vcQJNCBUFBNAj1D9JmLc2zWnUUfsx9NYgWt+6pQtxct9HeTJxCZqSg1OHPf
+	 p5RpFh0lXhDGicdfjnBv3dEcFway+uhxCHedyiYsosOL2W6z9R2M6iCFWmUMRZIDjZ/wr
+	 6X2hOM7huQQLwhHBOPsGwR1p0kdFtXSv0bV5ayIuvhWTUsqa6CaIjibj+FWpte9GIqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816490;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=aM/rCwHT4zrDzOuUcDhf1e5poHhRafNRdN1lM3twvqc=;
+	b=AK4mljTaJBmM0yPZXYLW9OSQVwiDarFvydUbAHfo9hSgi9xMjEzJmEjTkCuLot/bABjF
+	 3OjFZD7/XY1b5155bJkP9c6NfHeSrjrOPl/6Dc9iJxqrx5QOxOieYCDzsXgDMaUtBGVND
+	 yJZqAFAUxXKR5Zb4TW//GhylhLkfG9oWbKdQ/JQYkKi9/3NWqNCxRns7zgmSH/0GBZX1Z
+	 5XMAqGyMZG2dzm5FJYaVEXKjbHj4371ErvNu0+PvhQ3BATO9izPj7ASp/lnZuGGk3dJjY
+	 5WMiROz/j8ZpPNBDeFFCoqFW/sL/UMV5Jot1yZFtgGw+XULU9KLPOeDvXgJedf6dOdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A7001F00A10;
-	Wed,  9 Dec 2026 11:37:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816239;
-	bh=rWdDnNRLTkrsdI2n034Trae2CB8O7N9IIyyrB/MkTcQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YLkAAvpkw3MyMlca9jstoc883w7M/NG9oHHKMvxw6Vz8a8XHCnzZNhxf++kVS9Z57
-	 z6QFxMHcuXVKV9wSS/TGrWKV1eUxRQXTjBwBuWfPNTDiv0lrbtU5FJdyoJwfaIi3YX
-	 ILc1D3nJfGpt9fwdaa0/l3WR4UWPqw2TDrMQsbjG7iZUyFk3T2KVsHI3aa1eyKLEAi
-	 1ZhFvcCw0ztl/IlWi6/OpTDny2rVljneyVLMPmSp2RF+Dyr7qR8ZOajpUDADsERU2F
-	 +jg20MNAyLj7MKGiAqfd40lQxQndcK/urd+goY8icKtJzlzJdfWPDTcxuXyzcJHbSC
-	 phYcwmBFstKxA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AE34351886;
-	Wed,  9 Dec 2026 11:37:18 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 09 Dec 2026 11:37:16 +0000
-Subject: [PATCH net-next] vsockmon: require CAP_NET_ADMIN in the initial
- user namespace
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A007606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A007606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4eb0b989f0eso996656b6e.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 03:41:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796816489; x=1797421289;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aM/rCwHT4zrDzOuUcDhf1e5poHhRafNRdN1lM3twvqc=;
+        b=IrJHLJ4pRvVvUfdaebK+FnQsv7n1cBFGYZPGc4QtzgA7YYt9vgVBVjak68WFBR+jND
+         X2HSISog3bi6UdSxSnkipqCKWVqJ8KXRyVZza815KONRF+jKHKZd1fsnwk3vttd8ojEB
+         NSqPypHsH/EyPnacj9TaDm4aNdWBcfOIlG5lLTwOJu2o/4Hk30wvu6BZOtB+b8oBVWg2
+         Y6tY6eqmD3XwayXmH2BoHHGO4VsmeFG1CUyJ8js/50DL8KQF/eHNFjnQ0UjOEVdFtgqD
+         RbtDGQR2aX+on++w+vQOYzzVZ1D/acjPZRfKzDwo0xfqjRij+mboMQfsQbl4A8xVyPOf
+         wtUw==
+X-Forwarded-Encrypted: i=1; AL+hErHHig9NfwSDqrDv1PkcSMcuFZmiAB5TbvguMeDMvmPev3aGX41Gw2Z0BBYgjHXow//kgwz4gVc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z87YbgagoznG1pXMByg9srux+Kb4/Y0OAGTpveaZxUpdkRjRxH9
+	2S5X2PagMhfN6U4OPwPnlTSKB10Ch1+YTU51KlCTJy4KCL/oq7oP8niamWNAgL/xdcOXHkKtQbl
+	cT5QbAuGSQyrTlkufymo1wBjx3Ft1HrYHQ/KCEMVXt8aihEUWMuNNeYf5T4A=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,154 +58,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2YU2YCX+iniIyVNXcVOysRRK/
- 92ox2GYWclQBEbHbqWCWUyyNhh2HcV70BtYUmNyvRsH13ueLcfnKyuLSuUYJj5EhASP0e8TtW4
- quMrye55IUVmxVDr/jb0vD8T6XdK2fQC1F2lQfwAAAA==
-X-Change-ID: 20261209-vsockmon-init-cap-7ceade9e695d
-To: Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
- Stefan Hajnoczi <stefanha@redhat.com>, virtualization@lists.linux.dev, 
- kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816238; l=5616;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=UamBOQW6ghU7BavWivzKiave10lCyqYAGHV//xyV4SI=;
- b=Ne3ssH+Y9iRGg19EfYxoUTfZcVTIrI29GWz59A9SN+jeYf48bcVTG1GDtoa7/S1XYSNLLcxgL
- VoQx5VEENGhBa55QcB1oPSgqLoScO9IOiJ1/jHIbkcC+I2wJw0k3S/Q
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:1494:b0:4af:aaca:7be3 with SMTP id
+ 5614622812f47-57f7ade8438mr4398947b6e.12.1796816489151; Wed, 09 Dec 2026
+ 03:41:29 -0800 (PST)
+Date: Wed, 09 Dec 2026 03:41:29 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b193e69.032c4f57.1554a0.0000.GAE@google.com>
+Subject: [syzbot] [net?] WARNING in inet_csk_get_port (4)
+From: syzbot <syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com>
+To: davem@davemloft.net, dsahern@gmail.com, linux-kernel@vger.kernel.org, 
+	mmanning@vyatta.att-mail.com, netdev@vger.kernel.org, 
+	rshearma@vyatta.att-mail.com, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Hello,
 
-vsock taps copy every packet the virtio, vhost and loopback transports
-send or receive to the vsockmon devices of every namespace that can reach
-it, which by default is every namespace. Creating a vsockmon only needs
-CAP_NET_ADMIN in the caller's network namespace, which RTM_NEWLINK checks
-against the namespace's owning user namespace. Any user gets that by
-creating a user namespace, so an unprivileged user can capture vsock
-traffic, payload included: host agents talking to guests over vhost-vsock,
-a guest's channel to its host, and other users' loopback streams.
+syzbot found the following issue on:
 
-This predates vsock namespace support. Taps were global before it, and
-creating the device never required more than namespace-local
-CAP_NET_ADMIN, so the check that "CAP_NET_ADMIN is needed to sniff"
-appeared to give has not held since vsockmon was added.
+HEAD commit:    305deb54c6c2 net: stmmac: xgmac: do not treat TBU as a TX ..
+git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/davem/net.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=12d5b831580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c4b098695335c89f
+dashboard link: https://syzkaller.appspot.com/bug?extid=9e2979f57ea95c9dd682
+compiler:       Debian clang version 22.1.8 (1~deb13u4), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16d5b831580000
 
-Commit 2388bb763e32 ("vsock: only deliver taps to namespaces that can
-reach the device") filters taps by vsock namespace mode, which protects
-local-mode namespaces. A new namespace is in global mode unless an
-administrator opts in to local mode, and global namespaces reach each
-other, so the default configuration stays open after that commit.
+The issue was bisected by AI to:
 
-Require CAP_NET_ADMIN in the initial user namespace to create a vsockmon,
-and mark the device netns-immutable so a tap created by a privileged user
-cannot be moved into a less privileged namespace afterwards.
+commit 3c82a21f4320c8d54cf6456b27c8d49e5ffb722e
+Author: Robert Shearman <rshearma@vyatta.att-mail.com>
+Date:   Wed Nov 7 15:36:02 2018 +0000
 
-The only behaviour change is for a vsockmon created from a non-initial
-user namespace, which now fails with an extack message. Root in the
-initial user namespace, including privileged containers that share it,
-is unaffected.
+    net: allow binding socket in a VRF when there's an unbound socket
 
-This issue was found and the fix written with AI assistance.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=a344e855-ccb1-4adf-aa07-0c4af6c35e0a
 
-Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
----
-Notes for reviewers (not for the commit):
-- This is the follow-up to Stefano's question on 2388bb763e32 ("vsock:
-  only deliver taps to namespaces that can reach the device"): a user in a
-  global-mode namespace can create a user namespace, gain namespace-local
-  CAP_NET_ADMIN and capture all global vsock traffic.
-  https://lore.kernel.org/all/20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com/
-- On Bobby's point that the checks should only apply where CAP_NET_ADMIN
-  was required before the netns work: creating a vsockmon has always
-  passed RTM_NEWLINK's netlink_net_capable(), which is checked against the
-  netns's owning user namespace, and the tap list was global. So the
-  initial-user-namespace requirement is new; it is not a restoration of
-  something the netns series removed.
-- On Paolo's compatibility concern: the only users who lose anything are
-  those creating a vsockmon from a non-initial user namespace. Root on the
-  host and privileged containers that share the initial user namespace
-  are unaffected. I don't know of a tool that relies on unprivileged
-  vsockmon creation; if you know of one, I'd like to hear about it.
-- Targeted at net-next, where 2388bb763e32 went, because of Paolo's
-  compatibility concern. netdev rules ask for a Fixes tag on fixes in
-  either tree, so I added one. If you would
-  rather this not reach stable because of the behaviour change, I'm happy
-  to drop it.
-- Tested on x86_64 net-next 984c1923938c (QEMU/KVM), which includes
-  2388bb763e32. Without the patch, an unprivileged user in a new user and
-  network namespace (default global vsock mode) created a vsockmon and
-  captured another user's loopback vsock payload. With the patch, creation
-  fails with the extack message, root in the initial namespace can still
-  create a vsockmon and capture, and moving it to another netns fails
-  because the device is netns-immutable. The same result was seen earlier
-  on arm64 7.4-rc3 (net). W=1 build of vsockmon.o is clean.
-- Found and fixed with AI assistance, per
-  Documentation/process/coding-assistants.rst. The test scripts are
-  available on request.
----
- drivers/net/vsockmon.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com
 
-diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
-index 53fb76d574c6..d7d3754ac3e7 100644
---- a/drivers/net/vsockmon.c
-+++ b/drivers/net/vsockmon.c
-@@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
- 
- 	dev->mtu = DEFAULT_MTU;
- 	dev->pcpu_stat_type = NETDEV_PCPU_STAT_LSTATS;
-+
-+	/* A tap may only see what its creator was allowed to see; do not
-+	 * let it be handed to another namespace after creation.
-+	 */
-+	dev->netns_immutable = true;
-+}
-+
-+static int vsockmon_newlink(struct net_device *dev,
-+			    struct rtnl_newlink_params *params,
-+			    struct netlink_ext_ack *extack)
-+{
-+	/* vsock taps receive packets from every network namespace that can
-+	 * reach the sender, and on kernels or configurations without vsock
-+	 * namespace isolation that is all of them. Namespace-local
-+	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
-+	 * not be enough to watch other namespaces' traffic.
-+	 */
-+	if (!capable(CAP_NET_ADMIN)) {
-+		NL_SET_ERR_MSG(extack,
-+			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace");
-+		return -EPERM;
-+	}
-+
-+	return register_netdevice(dev);
- }
- 
- static struct rtnl_link_ops vsockmon_link_ops __read_mostly = {
- 	.kind			= "vsockmon",
- 	.priv_size		= sizeof(struct vsockmon),
- 	.setup			= vsockmon_setup,
-+	.newlink		= vsockmon_newlink,
- };
- 
- static __init int vsockmon_register(void)
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 3c82a21f4320 ("net: allow binding socket in a VRF when there's an unbound socket")
+
+------------[ cut here ]------------
+inet_csk(sk)->icsk_bind_hash != tb
+WARNING: net/ipv4/inet_connection_sock.c:580 at inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580, CPU#0: syz-executor329/5951
+Modules linked in:
+CPU: 0 UID: 0 PID: 5951 Comm: syz-executor329 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 10/07/2026
+RIP: 0010:inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580
+Code: fe ff ff e8 c7 29 7c f7 4c 8b 64 24 08 e9 01 f8 ff ff e8 b8 29 7c f7 c7 44 24 28 00 00 00 00 e9 c1 fb ff ff e8 a6 29 7c f7 90 <0f> 0b 90 e9 8a fc ff ff e8 98 29 7c f7 90 0f 0b 90 e9 a7 fc ff ff
+RSP: 0018:ffffc9000351fc10 EFLAGS: 00010293
+RAX: ffffffff8a4be6da RBX: ffff88807715ae00 RCX: ffff8880286f8000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc900018184a8 R08: ffffffff8a4bf580 R09: 0000000000000000
+R10: ffff88807715ae00 R11: fffffbfff22f4e90 R12: 1ffff1100f039286
+R13: dffffc0000000000 R14: ffff8880781c8d00 R15: ffff8880781c9430
+FS:  0000555577589400(0000) GS:ffff888123abf000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffea795aedc CR3: 000000007a876000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ inet_csk_listen_start+0x17c/0x380 net/ipv4/inet_connection_sock.c:1358
+ __inet_listen_sk+0x2d3/0x5c0 net/ipv4/af_inet.c:225
+ inet_listen+0xa5/0x110 net/ipv4/af_inet.c:247
+ __sys_listen_socket net/socket.c:1999 [inline]
+ __sys_listen net/socket.c:2014 [inline]
+ __do_sys_listen net/socket.c:2019 [inline]
+ __se_sys_listen net/socket.c:2017 [inline]
+ __x64_sys_listen+0x1c7/0x240 net/socket.c:2017
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f978c41ca97
+Code: 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffea795c108 EFLAGS: 00000202 ORIG_RAX: 0000000000000032
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007f978c41ca97
+RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
+RBP: 00007f978c479224 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffea795c160
+R13: 0000000000000002 R14: 00007f978c479240 R15: 0000000000000002
+ </TASK>
+
 
 ---
-base-commit: 984c1923938c745ae5f286c48af047a589ffcaa1
-change-id: 20261209-vsockmon-init-cap-7ceade9e695d
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
