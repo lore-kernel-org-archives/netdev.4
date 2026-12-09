@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782067;
-	b=EZlPzPUyA8jTxlHjF0vYJ/9l9bC0T/a1dyJZfR5Q1RY5V9KoxkekWfSgUvLtSADjPiUx
-	 GDruH5fgmUFUYF4/isxAIxrR6Qw1D4SMJbSfGZiEtjHQyiIN6PwU4y2SldtGm1ytRQzvP
-	 3+31cMwut3OpHriMt/sSNaWCZslDgT5UFtw74Xvs4ziX8T3DukkZbsFCYVnXE6+1vf1CA
-	 qzJadzlcJZXbFHhVVyb9FBnjnOkx0g4tEj1kk3DV4pNtNtp2BFmRJcGn7UkX5kqgrOCjM
-	 MbLLBdL0MKxTM9kTLlBNvyN16kw2+voc7NOT9uNP40GFsT87z4DxmwWfRFwKzQuUO1g==
+	t=1796782126;
+	b=viKMvjglK0Egkj+BYlMJUJAqro7Iq9ZiiUhXHt2Cr2da9LfyDMVaQMc2D7E0TDRvO2v1
+	 PnDNz/Vyb3IUmjOtkuQl5yYogWmCzwaRidZHibLKb8FC82lyYdQ9Ue51nY73/YnKik+11
+	 3MLLeMSX1MZqvBdMc/AJExn9QzFwam6KHdMx4KYsLFvAaHKgEsf3I7F+GQjhRW+7ZwKQ9
+	 ny3/ZYZ6/GVkWIoeENpT5f0g4+LN4V0NR/7bX/x+vGV1LDaSDpw9CqzjE9aT6rmgDcF0V
+	 ibCr+VZF31lw5vJ3VXFQ+8X+6hagM/qsNj3s9atymTjnMP1QZdU1ST71NhvV5iHEjCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782067;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sKjL4jeJStNas6MThIKv7O/mKMywBN7FJKH9Avneo4I=;
-	b=UtauhOhS0VySJb65pG/S8BsdvMoq0oGqcS/CBdckcwWRrJqjgcoC6xghrCKba3inFuwX
-	 vgx7xUnW+rTcnSxly/DMmKRQpRNQKKEzac4hB0P2hYVTe9Rd/N/o9YiWH7Y2YIHMWDNFY
-	 sA7CEuu1soLPgcsKZH1OGR4qYN6XPNAlsW8Sf2TA5abY3jvScJjDpkPjB8A2rozYhyUiA
-	 eL8UuppoAaM0AsGWakdOUc2rl2+So0ZLnMLfLnLM324xdbwdS70cwiqiFfM4cyIgQdpB9
-	 yIakIMNQhou3O9M1mjnNrbxAuzbG4VHuLjqcB5Smcw8VnLLQUfTXd+PcJBWHoyq8wyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
+	b=pjxtFWe/mncK7TN/l4sCbyzG0KauZzf9/cxtQFAXK0rqgjAQw+R6hZr20Z/y/qVc5Pu1
+	 +5wQS57mGv84pm9O6Nnf+BgyYN/VZE0CL7ct21Kwph965hyU7DPI8PW+QeEScIWxfQSkY
+	 GP0NrWa48zBP1lmKlvIcVwQ6Cg742aa0DfwBjU9lgfg6f1rOiBD0VfEFUVeyGJ810EOJB
+	 UwguYwQnrRXwuo49oZ+lWHktAYwPAO6fMe/qIQfJK3h3ssIL8o02KbYgt0eTV7pStDFTr
+	 XxazUItJUZ6tD6VJUjTGzvNQIgQ82tBF8iMWlE/RU3snq1epRwesaYwVS9YIU74xe9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIqU51dh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TWB38kYs;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4D1606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D89B606A320
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 02:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D89B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIqU51dh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0411F0092B;
-	Wed,  9 Dec 2026 02:07:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796782066;
-	bh=sKjL4jeJStNas6MThIKv7O/mKMywBN7FJKH9Avneo4I=;
-	h=From:To:Cc:Subject:Date;
-	b=NIqU51dhtkI/JyleqE3dFbCAU37DoeMC/u7yk29UZ3rSv5U4IdqaVx+r9JDXWQOba
-	 857yWM8VfwJJ4tiEMtXkom49wqwLBg97mgq0CfhQChzC7FGr4eCWh5bCXmH8NmIDys
-	 RrjX415VLB/3KrDGuMXw0d1gcbrsAeL4KdsyUBtAuFopb+KlEqo4FdeY7SM1cFDFOX
-	 oFBDgP8t33SPVIfj03R+9IZjMn1ULHgTs9yEPuIv6LxvHsnR/UecwrCYaek1M6wdDf
-	 VSNT+7GCYQRqqqkYA/TbXhNGc1cb6kRdkemiLbZluhKrh415NVuHQNEy9uNV+0PQ6k
-	 4wqx5T8NEKJQA==
-From: Sasha Levin <sashal@kernel.org>
-To: Justin Iurman <justin.iurman@gmail.com>,
-	netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alice Mikityanska <alice.kernel@fastmail.im>
-Subject: [PATCH net] ipv6: ioam6: skip inline insertion when the payload would not fit
-Date: Tue,  8 Dec 2026 21:07:43 -0500
-Message-ID: <20261209020744.3733546-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TWB38kYs
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f1f2fafeaso71322885a.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 18:08:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796782124; x=1797386924; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
+        b=TWB38kYs+biRxQYHFoax0+cZf9pqidspDiYiqM/19IYgCUD13RtX8DlpVIBHk0+cN0
+         41Dv0p27hAiM8C/9BFOqeWR8pZXuXdsmQEH8mgp4jwbUMf5GyemAm/uDEIbTgtO66x5h
+         lHnZZHyv1EVZwjnxJ0oHoIY43VzawingIBBuZdVIgAC61KDf7E1UI1qO7+MrzJrmiDcI
+         tcxBTgIhLXi1t8p+dX9QRsZTdzNI56PVpDjeCrL8UfziQKamVRWefiSok3AxGK7SIdUF
+         ZGrqu46Yjz0DxwYq4RjuHpLmon1iXx/rRhFMLMeZi0dEUnvFeXYWx/3aUJ5BiF0iEzba
+         GY9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796782124; x=1797386924;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
+        b=ac55B4v73IttrFFa97mTJV2JwIksbQsCojgPB4nI8TP1aSw9NGajf1egIU39sfVjx6
+         20+mijmXAOnwJKEPKWobjIdxwcD2qjJ+e+5eyFwGYtxByNY4JVRAxEsm5BtlyY0heqTa
+         Yi8rBYgXxsFZPRAbAWxd2xGImMHrRdVRyOFsCHw9bwXa6oRIkXZMkGaKhPfE5zf6qe1x
+         6/mtyX+Pu2rxCdsBxVsZg0xlKHn0unun6BX/GifUJGYWJDH5mHBUfAwvhUWFAWJ9e144
+         SP+JtElQye1DhQyjf6VymVO0+TrV3mpnzrW1c6wdZuWxoBymYKdNO6Bduxb/2X+mM3rW
+         YhVw==
+X-Forwarded-Encrypted: i=1; AL+hErFTxpc1MLFgkT+9ujQLCjTQS5jvRHFD/dejausrNGM/Wz8ilJgBcy8CRkUZs+lY+pQhW8Mi32Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sxx0MwF+FfSrbd1mogSRokdBCVxMwH8ntYtmEljgdt4+sz/VA
+	ckA0PcQiCNxlRNrjwF15elZv6nroCgAz197El2xwRWqOv5yEvKxA6IgX8DdzQ2pCYYb98ZHklUD
+	alXM1YX4iAQ==
+X-Received: from qkod9.prod.google.com ([2002:a05:620a:1669:b0:946:7d9:9d53])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:d8e:b0:949:6476:91da
+ with SMTP id af79cd13be357-94ac2f68cbdmr258593485a.31.1796782123902; Tue, 08
+ Dec 2026 18:08:43 -0800 (PST)
+Date: Tue, 08 Dec 2026 21:08:43 -0500
+In-Reply-To: <179630022795.3146.4180735893350917415@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,60 +79,133 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261202121422.3422569-1-tariqt@nvidia.com> <179630022795.3146.4180735893350917415@kernel.org>
+Message-ID: <willemb.13e7e16e1d0c3@google.com>
+Subject: Re: [PATCH net] net/mlx5e: Fix the missing WQE count of large
+ striding RQs
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	willemb@google.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org, 
+	linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@mellanox.com, 
+	saeedm@nvidia.com, tariqt@mellanox.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Since commit 741d069aa488 ("net/ipv6: Drop HBH for BIG TCP on TX side")
-and commit 81be30c1f5f2 ("net/ipv6: Drop HBH for BIG TCP on RX side"),
-BIG TCP packets no longer start with a Hop-by-Hop header. ioam6_output()
-used to skip them in inline mode because of that header. Now it inserts
-the IOAM option into them, and ioam6_do_inline() stores
-skb->len - sizeof(struct ipv6hdr) in the 16-bit payload_len, which wraps
-for anything over 64K.
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] The commit message says "The ICOSQ is already sized for the
+>   UMR WQEs of the whole RQ, so posting them in one refill fits." That=E2=
+=80=A6
+>=20
+> --
+>=20
+> net/mlx5e: Fix the missing WQE count of large striding RQs
+>=20
+> This commit widens the missing WQE count and loop counter in
+> mlx5e_post_rx_mpwqes(), and the umr_in_progress, umr_last_bulk and
+> umr_completed fields of struct mlx5e_rq, from u8 to u16. Before this, the
+> u8 truncation limited each striding RQ to 255 posted WQEs even when the
+> ring was configured larger.
+>=20
+> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/=
+net/ethernet/mellanox/mlx5/core/en_rx.c
+> > index 1586cb2404c01..63ac293bfceb4 100644
+> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+>=20
+> [ ... ]
+>=20
+> > @@ -933,11 +933,11 @@ static void mlx5e_reclaim_mpwqe_pages(struct mlx5=
+e_rq *rq, int head,
+> >  INDIRECT_CALLABLE_SCOPE bool mlx5e_post_rx_mpwqes(struct mlx5e_rq *rq)
+> >  {
+> >  	struct mlx5_wq_ll *wq =3D &rq->mpwqe.wq;
+> > -	u8  umr_completed =3D rq->mpwqe.umr_completed;
+> > +	u16 umr_completed =3D rq->mpwqe.umr_completed;
+> >  	struct mlx5e_icosq *sq =3D rq->icosq;
+> >  	bool reclaimed =3D false;
+> >  	int alloc_err =3D 0;
+> > -	u8  missing, i;
+> > +	u16 missing, i;
+>=20
+> [Severity: Medium]
+> The commit message says:
+>=20
+>   The ICOSQ is already sized for the UMR WQEs of the whole RQ, so posting
+>   them in one refill fits.
+>=20
+> Now that missing and i are u16, mlx5e_post_rx_mpwqes() can post up to
+> RQ size - 1 UMRs in a single refill. Before, the u8 capped that at 255.
+> Is the ICOSQ sizing really enough to cover this?
+>=20
+> In mlx5e_build_icosq_log_wq_sz() in en/params.c, the comment asks for
+> (PAGE_SIZE - (max WQE size - MLX5_SEND_WQE_BB)) useful bytes per page.
+> The code does this instead:
+>=20
+> 	useful_space =3D PAGE_SIZE - mlx5e_get_max_sq_wqebbs(mdev) + MLX5_SEND_W=
+QE_BB;
+>=20
+> mlx5e_get_max_sq_wqebbs() returns a count of WQEBBs (up to 16), not
+> bytes. With 4K pages that makes useful_space 4144, which is larger than
+> PAGE_SIZE.
+>=20
+> So the estimate reserves no room for the page-edge NOPs that
+> mlx5e_icosq_get_next_pi() inserts. For 10-WQEBB UMRs that is 4 NOPs per
+> 64-WQEBB page, about 6.7% overhead. This calculation dates back to commit
+> 0b9c86c78586c2. The 255 in-flight cap has been hiding it until now.
+>=20
+> Neither mlx5e_alloc_rx_mpwqe() nor mlx5e_xsk_alloc_rx_mpwqe() checks for
+> room in the ICOSQ. Both just advance sq->pc and write sq->db.wqe_info[pi]=
+.
+>=20
+> c->rq and c->xskrq share c->icosq, and both can be refilled from empty in
+> the same NAPI poll. Two paths lead there:
+>=20
+>   mlx5e_xsk_disable_locked()
+>     mlx5e_activate_rq(&c->rq);   /* while the XSK RQ is still active */
+>=20
+>   mlx5e_rx_reporter_err_icosq_cqe_recover()
+>     re-activates both RQs
+>=20
+> I could not find a valid configuration that actually overflows.
+> Power-of-two rounding and mlx5e_mpwrq_validate_xsk() seem to keep the
+> footprint within the ICOSQ. The margins are thin, though. For example,
+> with non-ECPF, 4K pages, umr_wqebbs =3D 10 and an XSK RQ twice the size o=
+f
+> the regular RQ, the worst case is about 4081 of 4096 WQEBBs.
+>=20
+> What if some device capability combination does go over? Then pc - cc
+> would exceed the ICOSQ size, and in-flight UMR WQEs and wqe_info[]
+> entries would be overwritten. mlx5e_poll_ico_cq() could also credit
+> umr_completed to the wrong RQ, and this could underflow the u16:
+>=20
+> 	rq->mpwqe.umr_in_progress -=3D umr_completed;
+>=20
+> Would it make sense to fix the useful_space calculation, so that the max
+> WQE size is in bytes, before full-ring refills rely on it? Or should the
+> commit message be reworded so it does not depend on that sizing?
+>=20
+> >  	u16 head;
+> > =20
+> >  	if (unlikely(!test_bit(MLX5E_RQ_STATE_ENABLED, &rq->state)))
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261202121422.3422569-1-tariqt%40nvidia.com
 
-Software GSO rewrites payload_len per segment, but when the aggregate is
-handed over unsegmented, as on veth, the receiver trusts the wrapped
-value and trims the packet to it. With gso_max_size 185000 on a veth
-pair between two namespaces and an inline IOAM route on the sender, a
-64 MiB TCP transfer doesn't finish in 30 seconds and the sender keeps
-retransmitting. With either setting alone it finishes right away.
-
-Skip inline insertion when the resulting payload would not fit in
-payload_len, the same way we skip packets that already have a Hop-by-Hop
-header. This also covers packets just under 64K that the IOAM option
-would push over.
-
-Fixes: 741d069aa488 ("net/ipv6: Drop HBH for BIG TCP on TX side")
-Fixes: 81be30c1f5f2 ("net/ipv6: Drop HBH for BIG TCP on RX side")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-ioam6_do_encap() has the same 16-bit store for the outer header. That one
-isn't new, encap mode never skipped packets with an HBH, so I left it
-alone here.
-
- net/ipv6/ioam6_iptunnel.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv6/ioam6_iptunnel.c b/net/ipv6/ioam6_iptunnel.c
-index e8be0d922f746..9363c3e86cb01 100644
---- a/net/ipv6/ioam6_iptunnel.c
-+++ b/net/ipv6/ioam6_iptunnel.c
-@@ -375,8 +375,12 @@ static int ioam6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
- 	switch (ilwt->mode) {
- 	case IOAM6_IPTUNNEL_MODE_INLINE:
- do_inline:
--		/* Direct insertion - if there is no Hop-by-Hop yet */
--		if (ipv6_hdr(skb)->nexthdr == NEXTHDR_HOP)
-+		/* Direct insertion - if there is no Hop-by-Hop yet and the
-+		 * payload length still fits in the IPv6 header
-+		 */
-+		if (ipv6_hdr(skb)->nexthdr == NEXTHDR_HOP ||
-+		    skb->len - sizeof(struct ipv6hdr) +
-+		    ipv6_optlen(&ilwt->tuninfo.eh) > IPV6_MAXPLEN)
- 			goto out;
- 
- 		err = ioam6_do_inline(net, skb, &ilwt->tuninfo, dst);
--- 
-2.53.0
-
+PTAL at this Sashiko finding
