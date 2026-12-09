@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854694;
-	b=ZgisRLfYmVCXQmv4ANu2iEknHrzpqFU6nN9QCAOilpbPOpSMroCq4svShmxcHzoke4KN
-	 778nuV/uUMlIglviL6ZR/mYmC8GLO7feQYhSE8jfQaEfhvYwNuacvcqVjiJX64ukTfQuC
-	 j67BLUncNQIFycrPUcgLcmJypv1jr5gkeoyAzwk3hH8ay/u2wDUtYtrGlKADctbc3Sqnr
-	 Ewbd+fjIJXV8x27T6kMpeFJZb/NudmHBJhSwuICSKOlngGjExUUdlv4hPmLyXcXFByGTx
-	 A/K7EdCXiSEY4sgCKb3Ft8c0BpqdC0j9CyZbrXnB+FRkKAs+IzkewufU6yZ0tsSLGpg==
+	t=1796854702;
+	b=rfAyv15q0Jk2kxKXMaCbl+j0HA/iRtD5UhNefVbJda+TK0JiFIQBERefC6xkZ2AJu/Qr
+	 gkM+u3yuiXWaRynSHADKoPmNKf/h2sxxbCiyMY273MAlaGFXK+xRj65FiOxuYHNw7qKN0
+	 4BzgpH2oquXSQhSLrAgctZc6e5oTAiIP+rKpYEEASZhils1U2UGmPzFSM9qVE6CXEZofe
+	 MnjTiIA29HeWdmOOLSjmRfez2FgWLdmibnOq0nOzrfWPAsfGS0BRsdn/5usOyT3HdZc2U
+	 912IrA7AZU2lXlz+iOYv9h6R7Z8b5x/Rn+2lH9zSDpBEg9r97z7HYIJh8i8WUftKgDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854702;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=STi49fDHaLs1IpOKAuZkMNSD+scYvj1Lqvn1b8b0njw=;
-	b=s8tvZVOxq8Js/HN8eVIYsaNtKoNzPQOc6f8QtGk4nPgJ14dAQqWnNV1joqluUx4yo7Sh
-	 le6AgL+TgvmhFHv5t2v3FaLfa+hbjaop7uZ2yKA9xlTBsucxgu33NUW0rf06XxXy0+sDN
-	 ap0gKkknUyjGmp0TZNHmL2rbjlAvmQiG9e0K5EvBvIEKPFFbGh2CG0CciCvxqvuYLzaAL
-	 oG4G8/Tqx4nWFHmZ6+MV390dpWZvL4bgNmfx8iGYNlkORWrHsNFBmjT++lhJdB6z2yMnv
-	 9R08CpKhDqzh2Kijhcf39vfzWizpKDXsC36LK5Kir4ihXL9O67pTZK0tZ43QSsjvBZA==
+	bh=bDLXmaQXGxP9+z16ZzHByfuUl+YZgmxktco+LDAmjt8=;
+	b=dIa7obp4RGg2w3ss5p2fRnJnJMP08M5TqiFaz0/g5JCNmzJCLqMu0Porud8YhAOCjYId
+	 ngCvcj5jWBRF7YeQwcTPad2/ju27VrUytf8rs/kmYx4+zm9GeLpGuz4wwv1ViAHhMVwYA
+	 d41j9AQArNX8SgPz4sEt0+7oDD9Rtj6So8/IqlDiHS7/rzxAwAgqpaWUcPSFZjbUAs9rm
+	 EDUj4C5+sbN2HEdBoVvIYrdkYgFWeU9o2eNOsAn7KcEmhtUBS5WmpV+sXrd2SelFJNnK1
+	 5H1cW3zKAj50QltdVKie41dhiPQEJrmFbP7x2Dp0qRZHpC+2dha62fNHdOjrzAE7Rkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=gtMkqkmR;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=hK2qVjy6;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242C6606A31D;
-	Wed,  9 Dec 2026 22:18:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 242C6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 646D1606A33A;
+	Wed,  9 Dec 2026 22:18:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 646D1606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=gtMkqkmR
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=hK2qVjy6
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 8CC6BE83178;
-	Wed, 09 Dec 2026 23:18:11 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id CC4CAE83178;
+	Wed, 09 Dec 2026 23:18:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1796854691;
+	s=mail; t=1796854700;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=STi49fDHaLs1IpOKAuZkMNSD+scYvj1Lqvn1b8b0njw=;
-	b=gtMkqkmRq7w0RoUUxzNNvrpalRRYzQiH9BsS68yIYyrLuwaOKgpSYzKZfuX/fXXvB99u98
-	L2xKa0IvtKLGe4k1LHfHhJH+a3HqGLnpHBRQ+u0MlO4O5LaY9DMAMs/ZTPvZYB6VaWGU3z
-	RrBgKk3HFbBvBIvWsC8jHqsPOLAL5hWrmk865VZ5ArDrqG4qHKwl1mM3iqQIi67IrrABTy
-	yc0GSrgHq20lA6N9jTYROWmvkYYUZYH4fBhG2WMa/uzTv30Tzcy07YD9U9aDvkmd9zBJzx
-	7GCye2L6Y8/kGUDlx450DWe0f/GlGgLW5qYxw3ExddqWiH9BmZmpuMmdx45kHQ==
+	bh=bDLXmaQXGxP9+z16ZzHByfuUl+YZgmxktco+LDAmjt8=;
+	b=hK2qVjy69kO+D1ZF9biWVehYMeafBK7jDEr7VkbRo82YLRyUs+Op9M0VQyiCLg+KaUthdJ
+	qWV0LxToTwRsaqmxNslG4S3nLcSDuiJZKovlVir2nMARODlCQYNCAIwEvvk6GgwsXa5BA5
+	ml0/KKJEI2K1U9QX7NBQlXZUDVFV9zITqyEqLQl0esI2yy7hIJO0xmrii9oaxY5Rxr5nPO
+	+vwBPijPT/Gk35dsDxZ0wNCM6d3VZTmM+hgsW4iQEQD9gfiJV159to5qR2JJIwxxyLUBHM
+	fQKO2ApMbgUc8hqgb9i2qw5qhBCJUWisQpNXfrHXq4fAOKUFqmp/SkgNhSbFQg==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id 0WTVcVPEUL1E; Wed,  9 Dec 2026 23:18:11 +0100 (CET)
+ id UXkAP1dntGSS; Wed,  9 Dec 2026 23:18:20 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 09 Dec 2026 23:18:11 +0100 (CET)
+	Wed, 09 Dec 2026 23:18:19 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
-To: netdev-bot+sashiko@kernel.org
+To: sashiko-reviews@lists.linux.dev
 Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
 	Kory Maincent <kory.maincent@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -72,11 +72,11 @@ Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
 	linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
-Date: Wed,  9 Dec 2026 23:18:05 +0100
-Message-ID: <20261209221805.2048235-1-github@szelinsky.de>
+Date: Wed,  9 Dec 2026 23:18:16 +0100
+Message-ID: <20261209221816.2048295-1-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179677684920.3148.12008346487296489577@kernel.org>
-References: <179677684920.3148.12008346487296489577@kernel.org>
+In-Reply-To: <sashiko-outbox-252453@kernel.org>
+References: <sashiko-outbox-252453@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,55 +88,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 00:40:49 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can a board actually use linux,default-trigger for these triggers without
-> failing dtbs_check?
+On Sun, 06 Dec 2026 13:38:21 +0000, sashiko-bot@kernel.org wrote:
+> Can calling pse_led_update() unconditionally after failed hardware ops
+> and ignoring errors between its two reads amplify rtnl_lock() stalls?
 
-No, you are right. v8 drops that claim from the commit message.
+Yes for the failed ops. After a failed enable or disable, the state the
+core keeps does not change, so v8 updates the LEDs only when it worked.
 
-Lee, Pavel, I would like your view before v8, as it changes the design.
+I keep the two reads apart. After that change, pse_led_update() runs
+almost only right after a bus access that worked. Under software power
+control, "enabled" needs no bus read at all.
 
-A PoE switch chip powers up to 48 ports (PIs). Each port can show two
-things on an LED: "delivering" (power is on) and "enabled" (admin on).
+> Can queue_delayed_work() in pse_led_activate() defeat the round-duration
+> backoff in pse_led_refresh_worker()?
 
-Option 1, as in this patch: two triggers per port, named
-"pse-<dev_name>:pi<N>:delivering" and "...:enabled". Simple, works like
-the PHY LED triggers. But a 48-port chip adds 96 entries to the trigger
-list of every LED, the names contain the I2C bus number, and DT cannot
-use them (common.yaml does not allow these names).
+Yes. v8 uses mod_delayed_work() in the worker, so its own pause always
+wins. pse_led_activate() keeps queue_delayed_work(), so binding many
+LEDs cannot keep moving the refresh.
 
-Option 2, like the netdev trigger: one "pse" trigger. Each LED picks the
-port and the mode in sysfs attributes, for example "pi" and
-"delivering"/"enabled". In DT a board could use trigger-sources with a
-phandle to the PI node. This adds one entry, and the names do not
-depend on the bus.
+> As reported by Jakub Kicinski on v5 [1], shouldn't
+> pse_led_triggers_register() propagate registration errors to fail probe
+> instead of swallowing them with dev_warn()?
 
-Which one do you prefer? If option 2, I will rework the patch for v8.
+In v5 the triggers that were registered stayed in sysfs, but got no
+more updates. v7 fixes that: they keep working until unbind. Only the
+PI that failed can miss its triggers, the other PIs keep theirs. LEDs
+are optional, so I do not want them to stop PoE. phy_probe() also does
+not fail when the PHY LED triggers fail.
 
-> This isn't a bug, but does "as ethtool reports it" hold for PIs without a
-> power domain?
+> Does registering LED triggers before PI regulators and power domains
+> cause probe-deferral churn and an enabled LED boot glitch?
 
-No, you are right. v8 changes the comment to say what the code does:
-the state the core keeps under software power control, else the
-hardware state.
+No churn: nothing after the triggers defers. The regulator core
+registers the PI regulator even when its supply is missing.
 
-> Could this periodic read collide with a pd692x0 firmware upload?
+The glitch is real for an LED that is bound before the power domains
+exist. Your order also works, with a devm action that clears led_trigs
+first. It avoids the glitch with the static strategy. v8 will do that.
 
-Yes, but the race is older: "ethtool --show-pse" during an upload can
-hit it today. pd692x0_fw_prepare() changes fw_state without
-pcdev->lock. I will send a small pd692x0 fix that sets it under the
-lock. Then a read either ends before the upload starts, or sees it and
-stops.
-
-Kory, can you test that fix? I don't have pd692x0 hardware.
-
-> What happens when the read keeps failing, for example on a pd692x0 with
-> outdated or broken firmware?
-
-Yes, this floods the log. In v8 a round stops at the first failed read,
-and the next round waits 10 s. I will also change pd692x0 to log a
-firmware problem only once, in the same fix series as the lock.
-
-Kory, can you test this one too?
+The other points (the trigger names, the pd692x0 log, stopping after a
+failed read) are the same as in the netdev bot review. I answered them
+there. Stopping at the first failed read also limits the pd692x0 stall
+to one failed read per round.
 
 Carlo
