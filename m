@@ -1,88 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799581;
-	b=vetXvla0UH+LV0b1MGAzODqBxjRycDMU+9xReG+Zb1LZ13TC3zkm8cMl9lco0/P6sKy7
-	 P0hiVEe0vHt5EIGALO73nemT7xabe86BXScdPaZTEggCzDZywmmCyDNt4STuqCgtFMV0Y
-	 AUsAysuOK/dg3THn7EVh42udB9583KhARoBKuZ2kn8S63PavbuCWTghUgCjf+iuxNHLHo
-	 0eqe0jAg5mBbv9UCPUZLxVbOoizMbl3oUpzgvx7znp4I88asChOwhtYflsa35Rx3TXPFy
-	 0IblaWBvUJEftFL2oRSxk9KZT5f3Eg++FgUnM+TQJ2wgzAnah3GO3Lvjq1LFU6IxIOw==
+	t=1796799746;
+	b=s1PUTjj9UcIE5oP2/K/hCmFnJRZOJkjXEZ2eNpEubT64JLvxEFBLd4yq5E6klm+Wjv1U
+	 E2damRMF7jR9ZyreKy4smgpc02bQf2Fl9RvloJ/lSymj3OCT1f52jo95uHPJXrWDPoLES
+	 BemadnbiP2lLgvynT75j3i4XyvO09nc8JtoQfIE48IYIvqlTOs0LEk00ObQI95uos7+l8
+	 mN0pa/fEADXOwROD2y3TDzstpJ+Ku931hQAfC4VRo2JicxNsrX7OVWY1v6i+b9cL3Kr6x
+	 IgxwzFpRJtdm41DVOrh/iBG8LMP9ac/CodP5xX6aEYwUj0OnwaBH9kJ+Rt/ZUWVbPNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799581;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8Kpu+11Hx86Y3qs0NJR7YlRclHqhQKcONAHfKmvx1G4=;
-	b=yAr/j9rEvo+8jGzM2Ppl0//nEdHBFT317tfDl6SOU7tq/aIObXR4+SsZb5R3rc3W2xUv
-	 8jucWOTxabKz16/9GmaBGCc95xjJ7At+4VPDLnUdFHxm/rDwRQchizfVZ9kTvCHJKcpbl
-	 u4AFT3q5hkX6vN4gx4BWRP3M+ptjvAYQoIb7LCUWwdp7ydMpenmIOBqA5WwA0pvT8aIat
-	 9wUz3PFzXb+9FI8dFcGTcseWpeWVPqwA1eI2hmmxyHl2w3saHejvrUQxHp4UB9M2Rh11d
-	 8Q4bYQOBWXIY8EH8clhrh2SWPntzQNeGKHnqwNfp0HYZxQB1A/PpCG21ekk65L2nPJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799746;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=;
+	b=g7ejBcobG4KYZiQwRWHqauyyZnAuyiIv5Po561qUHB7eH09GBaUNxdIQb+SJfLkDA5NL
+	 XeeyFvh0isN8viCUI8lT4D3oLCCPZndwRji9jzPM9HEFscmpdHVmEj8nKtgjOXGUQDqfs
+	 tdmvqLQOvzcHb4k4w8mCVeeUJpQn7l/W29Gw/4inCed+hZ0pxoFLrCA+GNOWvDuNS5HyN
+	 e/qFo2h6T4U+AwvEPSgZteVBBIgcPBVkHgyFTUmbLzzfaLyHunv3PLOUSjjXJRzxXUYds
+	 n/eOX++jF0Hwo9M8+nF7Wnsu16fbtBMFM0F1dUFTalOtEco9j2VyRdRVreNqwn3RoCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPTE05fm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7690606A697;
-	Wed,  9 Dec 2026 06:59:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPTE05fm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0C651F0092B;
-	Wed,  9 Dec 2026 06:59:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799581;
-	bh=8Kpu+11Hx86Y3qs0NJR7YlRclHqhQKcONAHfKmvx1G4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CPTE05fmhkWSka6dldFsZbzmUcCbYMZUAfd4z0X1crY7e/Z345nHB/ScW8TY83v8C
-	 i3a8za27t4e8pn8XmdzSXUCTtase8GipXKFNlJMqflaqRQYOsTUjsd9MG54xueWLeX
-	 +uuOMq2QoRF2oqlopl8Ua0bpQarsZGNzNL7S3rL9noQDhB6579IaR54q07QVqMcCR1
-	 Wzfg5bIMtVxMlU85B//LFUoWk/iOlcJupQ0kvEM7y5jSd43CeKjPiJgxCkel9+hcET
-	 BVXc9uTKIQSSa2gdhVMJHerEh1Lj0BXuNZkIN88jRiiTzPcO1yqqpjD5j2kanBUf0v
-	 f7iOytPt+f4sg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	intel-wired-lan@lists.osuosl.org,
-	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Michal Kubiak <michal.kubiak@intel.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>
-Subject: [PATCH net v6 4/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
-Date: Wed,  9 Dec 2026 07:59:02 +0100
-Message-ID: <20261209065904.1420738-5-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209065904.1420738-1-bjorn@kernel.org>
-References: <20261209065904.1420738-1-bjorn@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB67606A31D;
+	Wed,  9 Dec 2026 07:02:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from [192.168.0.103] (unknown [123.116.51.226])
+	by APP-03 (Coremail) with SMTP id rQCowACnt5i2_BhrZd+tAg--.19238S2;
+	Wed, 09 Dec 2026 15:01:11 +0800 (CST)
+Message-ID: <b1f1fdbe-515a-444f-8278-e9153dcdf987@iscas.ac.cn>
+Date: Wed, 9 Dec 2026 15:01:10 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,152 +45,159 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+To: joseph@telaak.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, Vladimir Oltean <olteanv@gmail.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>,
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Claudiu Beznea <claudiu.beznea@microchip.com>,
+ Paul Cercueil <paul@crapouillou.net>,
+ Gerhard Engleder <gerhard@engleder-embedded.com>,
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>,
+ NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas
+ <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>,
+ Christophe Roullier <christophe.roullier@foss.st.com>,
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>,
+ Michal Gorlas <michal.gorlas@9elements.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Content-Language: en-US
+From: Vivian Wang <wangruikang@iscas.ac.cn>
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:rQCowACnt5i2_BhrZd+tAg--.19238S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJF47ur1kZrykXr13GrW8Xrb_yoW7Jr1fpF
+	WfCF1ftr1ktr1xW39aqw48CrnxXrnYya1UKFn2v347KFs8GFySqr4a9rn8XF1UCw48Wayj
+	qF4j9F1rKFyDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_ZF0_GFyUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWrXVW8Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
+	IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
+	evJa73UjIFyTuYvjxUyPr4UUUUU
+X-CM-SenderInfo: pzdqw2pxlnt03j6l2u1dvotugofq/
 
-A multi-buffer packet received in zero copy keeps its shared info, the
-fragment list and its count, in the tailroom of the UMEM chunk of its
-head. Userspace may write the UMEM at any time. A forged page, offset
-and length of a fragment make xdp_copy_frags_from_zc() copy kernel
-memory at an address userspace picks into an skb, and
-bpf_xdp_frags_increase_tail() clear memory there. A forged count makes
-the next fragment land up to 4 KB past the chunk. This needs
-CAP_NET_RAW in the user namespace of the netns, a zero-copy device and
-a socket bound with XDP_USE_SG.
+On 12/9/26 11:47, Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+>
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
+>
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
+>
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+>
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+> Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+> binding needs a second nvmem cell for the factory calibration of its
+> RGMII delay lines. That series will be based on this patch.
+>
+> With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+> and riscv, and dt_binding_check, report nothing new on net-next or on
+> next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+> whose name fails ethernet-controller.yaml, no longer also reports its
+> nvmem cells as unevaluated.
+>
+> Two of the bindings have users only in linux-next so far:
+> microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+> spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
+>
+> Two series in review also use these properties. Alexey Charkov's [2]
+> adds a "unique-id" name to the common definition; with this patch, the
+> bindings of the controllers that use it would list that name instead.
+> Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+> example, so it would list the properties itself. Whichever lands second
+> needs the change, and I can rebase on either.
+>
+> [1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+> [2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+> [3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+> ---
+>  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+>  Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+>  Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+>  Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+>  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+>  .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+>  Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+>  Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+>  Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+>  Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+>  22 files changed, 118 insertions(+), 16 deletions(-)
 
-Keep the shared info in the buffer pool, which outlives its buffers
-and the queues that point to it. One shared info per pool is enough,
-as a pool builds one multi-buffer packet at a time. Buffers carry a
-flag for this, set again on every reuse, as drivers may clear it.
-
-Multi-buffer pools keep the tailroom they reserved. Handing it to the
-device changes buffer sizes, which is left for net-next.
-
-A backport needs the first patch of this series.
-
-Found by an AI code review agent, in its review of another series. Not
-triggered at runtime.
-
-Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Fixes: 24ea50127ecf ("xsk: support mbuf on ZC RX")
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Acked-by: Dragos Tatulea <dtatulea@nvidia.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- include/net/xdp.h           | 13 +++++++++++++
- include/net/xdp_sock_drv.h  |  7 +++++--
- include/net/xsk_buff_pool.h |  2 ++
- net/xdp/xsk_buff_pool.c     | 13 +++++++++++--
- 4 files changed, 31 insertions(+), 4 deletions(-)
-
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index 07231adfb5f8..d0269a995b16 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -65,6 +65,10 @@ struct xdp_rxq_info {
- 	u32 reg_state;
- 	struct xdp_mem_info mem;
- 	u32 frag_size;
-+	/* Shared info of buffers with %XDP_FLAGS_SINFO_EXT, in the XSk buffer
-+	 * pool, set by xsk_pool_set_rxq_info().
-+	 */
-+	struct skb_shared_info *ext_sinfo;
- } ____cacheline_aligned; /* perf critical, avoid false-sharing */
- 
- struct xdp_txq_info {
-@@ -81,6 +85,12 @@ enum xdp_buff_flags {
- 	 * XDP program is not attached.
- 	 */
- 	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
-+	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
-+	 * the frame, as userspace may write the frame. The pool builds one
-+	 * such buffer at a time, so a consumer that uses the shared info
-+	 * later must copy what it needs.
-+	 */
-+	XDP_FLAGS_SINFO_EXT		= BIT(3),
- };
- 
- struct xdp_buff {
-@@ -189,6 +199,9 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
- static inline struct skb_shared_info *
- xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
- {
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		return READ_ONCE(xdp->rxq)->ext_sinfo;
-+
- 	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
- }
- 
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index a40ad3f90f13..af38cb1d8731 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -226,8 +226,11 @@ static inline void xsk_buff_set_size(struct xdp_buff *xdp, u32 size)
- 	xdp->data = xdp->data_hard_start + XDP_PACKET_HEADROOM;
- 	xdp->data_meta = xdp->data;
- 	xdp->data_end = xdp->data + size;
--	/* Frags flag is cleared when the frags of a head are released */
--	xdp->flags &= XDP_FLAGS_HAS_FRAGS;
-+	/* Frags flag is cleared when the frags of a head are released. The
-+	 * shared info stays in the pool, see xp_set_rxq_info(), also for a
-+	 * buffer whose flags a driver cleared.
-+	 */
-+	xdp->flags = (xdp->flags & XDP_FLAGS_HAS_FRAGS) | XDP_FLAGS_SINFO_EXT;
- }
- 
- static inline dma_addr_t xsk_buff_raw_get_dma(struct xsk_buff_pool *pool,
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 02e89350faf9..ef4bbf7f66b9 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -95,6 +95,8 @@ struct xsk_buff_pool {
- 	 * destructor callback.
- 	 */
- 	spinlock_t cq_prod_lock;
-+	/* Own cache lines, as zero-copy multi-buffer Rx writes it per packet */
-+	struct skb_shared_info sinfo ____cacheline_aligned_in_smp;
- 	struct xdp_buff_xsk *free_heads[];
- };
- 
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 5ec092f7cb6f..a7d23548fb9d 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -107,6 +107,7 @@ struct xsk_buff_pool *xp_create_and_assign_umem(struct xdp_sock *xs,
- 		xskb = &pool->heads[i];
- 		xskb->pool = pool;
- 		xskb->xdp.frame_sz = umem->chunk_size - umem->headroom;
-+		xskb->xdp.flags = XDP_FLAGS_SINFO_EXT;
- 		INIT_LIST_HEAD(&xskb->list_node);
- 		if (pool->unaligned)
- 			pool->free_heads[i] = xskb;
-@@ -125,8 +126,15 @@ void xp_set_rxq_info(struct xsk_buff_pool *pool, struct xdp_rxq_info *rxq)
- {
- 	u32 i;
- 
-+	/* Userspace may write the UMEM, so keep the shared info in the
-+	 * pool. A NAPI may still run on the buffers, so publish the shared
-+	 * info first.
-+	 */
-+	rxq->ext_sinfo = &pool->sinfo;
-+	/* Pairs with READ_ONCE(xdp->rxq) in xdp_get_shared_info_from_buff() */
-+	smp_wmb();
- 	for (i = 0; i < pool->heads_cnt; i++)
--		pool->heads[i].xdp.rxq = rxq;
-+		WRITE_ONCE(pool->heads[i].xdp.rxq, rxq);
- }
- EXPORT_SYMBOL(xp_set_rxq_info);
- 
-@@ -629,7 +637,8 @@ struct xdp_buff *xp_alloc(struct xsk_buff_pool *pool)
- 
- 	xskb->xdp.data = xskb->xdp.data_hard_start + XDP_PACKET_HEADROOM;
- 	xskb->xdp.data_meta = xskb->xdp.data;
--	xskb->xdp.flags &= XDP_FLAGS_HAS_FRAGS;
-+	xskb->xdp.flags = (xskb->xdp.flags & XDP_FLAGS_HAS_FRAGS) |
-+			  XDP_FLAGS_SINFO_EXT;
- 
- 	if (pool->dev)
- 		xp_dma_sync_for_device(pool, xskb->dma, pool->frame_len);
--- 
-2.56.1
+Acked-by: Vivian Wang <wangruikang@iscas.ac.cn> # spacemit,k1-emac
 
