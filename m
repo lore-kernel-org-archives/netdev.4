@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874835;
-	b=2jg0iC3snK3fAIXl8ooKj0nAxpH9vswZuyyIJ0iCvRrUV9bznvRN/iotXdwgz28WJAko
-	 86XsaoVSpNU22XnQDbYSgm1G2go/xkkNQ449gAijPjg+jUr05ZPMO+6DFGCQ8pcgs1IkZ
-	 99cvW7YTrul2jpR/kgLOPva9uM2qOKyD43Eqn7ofArTkY8NgM2VsQURbgm2r0fY6kuWwn
-	 QN/Cg52BaFexWr3vb+74B78mtMJ4j7wB6Ku3IAN0NzCeQ/RdAbRE9cZasTnX+/hR9v5Hz
-	 BA6hyTYdaIbiF101TIWlIJx5/J2gdYhYKyoIIHjfVJqa7B3ImuvdY1Kastvd8j/ckzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874835;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2NcLwXw2GNn3GanuS2Vql4HIOW/qQ21EEOt6yV0xSWs=;
-	b=OFP1FWExhI9P0gKq562tgl+m82m+n5LVA87bmQhNDy4AGD5b4ZHBYJm98Ta2esFxJgQ0
-	 wLPaIFZGiPBSY/vH4mFHaUxWaVUcfkEP+SCVnspmtDpf7wrMI2hNoxrguP3uuGR/X6q0s
-	 Rtx+0lutMXy6VIMBfky/S25eHZNPPVAPxnIVzsR+nCvvKmYuyoYOPoGPv/DfRAVSWH3XW
-	 6ZT8LHhgtNEqLa/qSVy89lq0Xi0/T950Mgt/StIToRMbZ7G+sCGTyfC/z1/P6jIRHbdUW
-	 FOwsJjahezQRVaqQ1qJEvrk5C0rWo4ey4BHlWOHWZK7GiG8nNJVM99wKuT/V6I7V4dA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvsbLWcF;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796874972;
+	b=CNJ5SdIL1v9qqes6Eof/6n2k33OuT9NP8l/m8IILtcVDnKkUtlY4uZ0zanaJK5/6mu2i
+	 xRvyNKH5aNHouv9bayPjSuoKQjjSzT6pTE/iyvSugXXwor7u1/UTEMP7YuHctRxxzAn/g
+	 6f/d6N6Qx6KNOqAnq3R/ZoFacxV4isxQSTBE8aKIaX7/ma6z5Tg46qDKEmzDwL9Jh3hr6
+	 b5ewddQ76D0yMQQJsppcQLwbS0Jckh8ydICiNA5//luZYWGPtGWor3wkR1XBXRq6nAZtB
+	 33GasVhjP7/tiRu3kOH09CbIV/QzTdZ182TMAh1sbBgikjYUNM+vEyh+rV8GIrHdlmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874972;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RxOdxq6LftnQlDgnsEKv0upSbgtVR8OEh2NXVx6ytKY=;
+	b=oYwggffur+3JUtOShILly7XcTH1mJ5L8wlHNi5aAP1U9e5WgaIXJWQJgn3afjzZD+0nB
+	 YK9w61P+Ba8d2MKuwmKgkjKDnqtOjjtmex6u5W3Dl013xODDkK/NVRysUmohuIfACNbJ3
+	 obBuxPkPycT5tEKz9CqpBsGD9bLbgEUZ+NLXZL+6CnjTqwjzuVf43fjum27O2PHt8WGbS
+	 sj3XmDg/M1J4xSWLhKRdagyzaOuct1gSOGzFjFRN3TQToCU/bVotfz6wcDroLrtwwClTB
+	 x9RjwkBu/q7X0TJZt09TJfNvs2IvGg8UaOy8XtHblyrEh29wuA6iXXhHZz2UQ+rVmeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbiyaxWA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D257606A31A;
-	Thu, 10 Dec 2026 03:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB7A606A329
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvsbLWcF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE7B1F0092B;
-	Thu, 10 Dec 2026 03:53:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbiyaxWA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796874971;
+	b=b5xdfx6zHNhAg0g4OhpDkZWYnQpcqtDpht5hOn3rH02StafGL+aAOBC/SNEcy5Fa7Czm
+	 Wifr1UdL+XPL2YLy8SdphMhkNKT9aMEQxxe6a36AnvJhpmGoiZNHG7RGzsgF/4SZMkoTH
+	 GZVONruhRzYu7T+XcMoh1boEYd4O9ORpFQK3KC0RHucRMkn3CrHg3f/z9RahU028ZUJQR
+	 Hy8k2cvXROyfKmOUyqhWyzD66B2LeVr4cJSALdmE+yhVNLTvgJ8pkH9YqkGU6Rd3QDzxb
+	 /4PugtIw1hlJSrERpVjZAxqcXDuWfcJdMHpu9IaXVv2NZAZZpumNXvWk5zxIYsM1/rw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796874971;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RxOdxq6LftnQlDgnsEKv0upSbgtVR8OEh2NXVx6ytKY=;
+	b=kcwEEKDqTgFNS/M/1vj3FhCH0hjRI+fjNg8s1bolBGw22Q1hPvGJsZjo08Tk2C4Ctx4s
+	 XH65/77MZbBn+tqwdN+Crfmy6DrglRKiWHLJwCQA3M1iI3zcJmfCyh9NfO/AlPKpLl0vx
+	 6gu0CTUuCibRszEbWHO7O7Th0kcqQMsgXaOpKkdFfhHkld23SCF8t+HikWOjPyrI265Ca
+	 2O7ehxsNWJEfWENjRhGs647UnJRtA0MwplMvuCNAtkbJhu/KTjGVezbxNswpVIH4+5yJL
+	 6wYgtCmjvh+aCvwy5i+xHHQaN57+ea829N5Y6y95Qvvw/r0sawTNRXqvAJoOxXp6FaQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D2FC1F0092B;
+	Thu, 10 Dec 2026 03:56:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796874834;
-	bh=2NcLwXw2GNn3GanuS2Vql4HIOW/qQ21EEOt6yV0xSWs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NvsbLWcFPxp+qSCBtKcmgzyjgEDhN1x5hDiTVpKzUVXHM8gbMdKT0qhM/3vhEb7GW
-	 0GWs7tRFIP3YpUFvFvboX6xpv3FyB8lvV3JIedI2ixNibOqZIFuRyZ1UItDgUpct9g
-	 1/ySr8o2kmQAUCsQGYWPwYgBiw0LrbF7g5FisoHilToRtvJqXEp7v/0ta+MxA1RE6P
-	 LVT3Ufn71AXDpM4HfVYQaYgqhPmKz3vGu6bbWUay8LqI7j8A4dfsUFOdkF3La4cDzK
-	 nhs3A/kpn+AjYh4AWDdA/zKPPlGFStxnKm/maVdW8nYI88lRgGpRSX82PZW74cheDE
-	 2w/GMlJj7okIw==
-Subject: Re: [PATCH net-next v2 1/2] ipv6: stamp the default route node with a
- fresh serial on link failure
-From: netdev-bot+sashiko@kernel.org
-To: ralf@mandelbit.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
- antonio@mandelbit.com
-Date: Thu, 10 Dec 2026 03:53:53 +0000
-Message-ID: <179687483346.3148.17680599486416040956@kernel.org>
-In-Reply-To: <6b9d3777898764fe065d87be4aeb42e89dcd4b32.1796737684.git.ralf@mandelbit.com>
-References: <6b9d3777898764fe065d87be4aeb42e89dcd4b32.1796737684.git.ralf@mandelbit.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796874971;
+	bh=RxOdxq6LftnQlDgnsEKv0upSbgtVR8OEh2NXVx6ytKY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XbiyaxWAvvcQqPuYOdhi3hvTxm/kD+otTSOHEa6QnpCn2pIw9CER2w9yGP2bfpXGx
+	 WktYxZ4gX8Ege64Vsw4+3ltRjAZjgWAdgrUWHo3HT98DeLcPnC3x+ktyMiJ8l/YIwR
+	 yGJg579Y6O05BZjcul3cSRfkPKx38FWKYQXBiaiG1E6sqo5RNDDwEvibEe42L7hRH4
+	 mRYrUzkX/N8+N5DpE3xVNmTUJ0rKQhh8ZR1FXKG9GwIkjcwIokKmDSuJCdQXLGY4DN
+	 BM4tkPdlO7FhNuEzHLDFXoRXSxUxf6ZjoaUhAWPbP8mtUPX62OKCslArPN+/vR3eN9
+	 oI05RP54pM5OA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9E1EB51D70;
+	Thu, 10 Dec 2026 03:56:10 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,152 +79,216 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com>
+X-B4-Tracking: v=1; b=H4sIAN0QGmsC/yWMSwrDMAwFrxK0rsARaRa9SunCH6VWKXaw3BAIu
+ XvtdjnDe3OAchFWuA0HFN5EJacGdBnAR5uejBIaAxmaRxoNqo8csNq1SMaNPF7DFGierDOLg3Z
+ bCy+y/5J3SFzh8Zf6cS/2tcf6zFlldMUmH7tSTqHm/Mbu4Ty/C17h6ZkAAAA=
+X-Change-ID: 20261210-sched-taprio-v2c-5d4d264ab0fb
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Wed, 09 Dec 2026 14:04:44 +0000
+Subject: [PATCH net v2] net/sched: taprio: check the usable txtime window
+To: netdev@vger.kernel.org
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us, 
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+ vedang.patel@intel.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796870365; l=7657;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=EUcTRpjuK/5ciD/ZUvnk92GMJsXRoouUY4Bpua2zDQg=;
+ b=AoVzxcXyIQ1YQyW82KlRzKF4s6e8Wh/Q7NkujJBCFWFZA0R/Whu+RAGIR1W4lDT0QYoowPUlY
+ LVUM3Rxu7NJBoHKzHmJO60xB4NDhWvlOuFxLmL/XnZ7oirSFKle6JVn
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+In txtime-assist mode, find_entry_to_transmit() compares a packet's
+transmission time with the configured entry interval. A cycle can end
+an entry earlier, leaving a window shorter than the packet. The
+function still selects that entry, and get_packet_txtime() retries
+one cycle at a time while holding the qdisc lock. It never finds a
+window that fits.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The search also considers an entry starting exactly at the cycle end,
+even though the schedule restarts at its first entry there. Stop the
+search at the cycle boundary and compare against the usable window.
+A packet that fits no active entry takes the existing drop path.
 
-- [Medium] ipv6: unthrottled tb6_lock and root serial updates in
-  ip6_link_failure()
-- [Low] The commit message describes a real correctness bug in the
-  existing code, but the patch is presented only as "a preparation for…
+A link speed change can make the search and retry loop disagree if
+they compute the packet duration separately. Pass one duration from
+the caller so both checks use the same value.
 
---
+When a future admin schedule replaces an oper schedule, the search
+can use a time before the admin base. A negative signed remainder then
+puts the apparent cycle end one cycle late, allowing a packet into an
+entry whose real window is too short. Normalize the remainder and
+start searching the admin schedule no earlier than its base time.
 
-ipv6: stamp the default route node with a fresh serial on link failure
+An unprivileged user can trigger the lockup in a user and network
+namespace with one packet. A peer can trigger it by eliciting a large
+reply when the host has such a schedule configured.
 
-In ip6_link_failure(), the constant -1 written into fn_sernum for
-RTF_DEFAULT routes is replaced by a fresh serial allocated through
-fib6_update_sernum() under tb6_lock. The commit message says this is
-preparation for validating dsts by comparing serials by age.
+A reproducer is available on request.
 
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index d3c77941d2cf8..7abf78b623384 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
+Fixes: 4cfd5779bd6e ("taprio: Add support for txtime-assist mode")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v2:
+- Pass one packet duration into the search, addressing Sashiko's
+  speed-change finding.
+- Normalize the cycle remainder and clamp an oper-to-admin search to
+  the admin base, addressing Sashiko's future-base finding.
+- Remove the stale search comment. Raw gate-duration accounting is a
+  separate reporting and max-SDU issue; enqueue checks the clipped
+  window.
+- v1: https://lore.kernel.org/r/20261205-sched-taprio2-v1-1-09c11317bcad@certik.com
 
-[ ... ]
+Tested on net 39938b43216:
+- In the future-admin-base case, base sent one 6,250-byte UDP packet
+  with no qdisc drop; v2 dropped it.
+- The original 1,400-byte reproducer timed out on base; v2 sent the
+  packet and exited normally.
+- A 45-second speed stress completed with 51,746 changes on base and
+  51,103 on v2; neither run hit the race.
+- taprio.json: 12 pass, 0 fail, 2 dependency skips on both sides.
+- W=1 sch_taprio.o built on x86_64 and i386 with zero warnings on
+  both sides. The v2 bzImage booted in KVM. Strict checkpatch reported
+  0 errors, 0 warnings and 0 checks.
 
-> @@ -2874,13 +2876,12 @@ static void ip6_link_failure(struct sk_buff *skb)
->  			rt6_remove_exception_rt(rt);
->  		} else {
->  			struct fib6_info *from;
-> -			struct fib6_node *fn;
->  
->  			from = rcu_dereference(rt->from);
-> -			if (from) {
-> -				fn = rcu_dereference(from->fib6_node);
-> -				if (fn && (rt->rt6i_flags & RTF_DEFAULT))
-> -					WRITE_ONCE(fn->fn_sernum, -1);
-> +			if (from && (rt->rt6i_flags & RTF_DEFAULT)) {
-> +				spin_lock_bh(&from->fib6_table->tb6_lock);
-> +				fib6_update_sernum(rt6_exception_net(rt), from);
-> +				spin_unlock_bh(&from->fib6_table->tb6_lock);
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
 
-[Severity: Medium]
-Does taking tb6_lock and allocating a new serial on every call turn
-these error paths into a contention point?
+ net/sched/sch_taprio.c | 35 +++++++++++++++++------------------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
-Before this change, the non-RTF_CACHE branch did a lockless
-WRITE_ONCE(fn->fn_sernum, -1). That became a no-op after the first
-failure. Now every call takes spin_lock_bh() on the table-wide
-from->fib6_table->tb6_lock. It also writes a distinct value from
-fib6_new_sernum(). Nothing deduplicates repeated failures on the same
-route.
-
-Some of these callers run often:
-
-- neigh_invalidate() calls ndisc_error_report() -> dst_link_failure()
-  once per skb on neigh->arp_queue.
-- ip6_tnl_xmit(), ipip6_tunnel_xmit() and ip_tunnel_xmit() call
-  dst_link_failure() on every transmitted packet while t->err_count
-  is non-zero.
-- ip6gre_err() and ipip6_err() bump err_count on each ICMP error
-  received from the remote end.
-- The tx_err_link_failure paths in those drivers, vti6_xmit() and
-  xfrmi_xmit2() also call it per packet.
-
-These tunnel devices are lltx, so several CPUs can end up spinning on
-the RT6_TABLE_MAIN tb6_lock in softirq. The icmpv6_send() rate limit
-at the top of ip6_link_failure() only suppresses the ICMP reply. It
-does not limit the locking that follows.
-
-That lock is also held across full-table walks in __fib6_clean_all(),
-fib6_gc_all() and the dump walkers. These softirq callers can stall
-behind those walks.
-
-There is a second effect. A ::/0 route sits directly on
-table->tb6_root, so fib6_update_sernum() now changes
-tb6_root.fn_sernum on every call. fib6_dump_table() and
-ipv6_route_check_sernum() compare the walker root's fn_sernum with
-the value saved at the previous step. When it differs, they restart
-from the root with w->skip = w->count.
-
-With a steady stream of link failures, RTM_GETROUTE dumps and
-/proc/net/ipv6_route reads on a large table keep rescanning from the
-start under tb6_lock. That lengthens the lock hold times that the
-link failure path contends on.
-
-The commit message says these are error paths that add no cost to
-the fast path. But when a remote peer keeps a tunnel's err_count up,
-this code runs on the per-packet xmit path.
-
-Could the update be skipped when the node's serial has already moved
-past the cookie the failing dst carries? Or could it be throttled in
-some other way? If the unconditional bump is intended, could the
-commit message spell out the cost on these paths?
-
-[Severity: Low]
-This isn't a bug in the code, but should the commit message present this
-as a fix as well?
-
-The message describes a real problem with the old behaviour:
-
-  Once the node already holds -1, another link failure leaves the serial
-  unchanged, so dsts cached with that cookie can survive subsequent
-  failures.
-
-It then frames the change only as:
-
-  This is a preparation for validating dsts by comparing serials by age,
-  which needs every node serial to come from fib6_new_sernum.
-
-With the old code, a dst looked up after the first failure picks up cookie
--1 through rt6_get_cookie()->fib6_get_cookie_safe(). A second failure
-writes -1 again. Validation only checks for equality:
-
-net/ipv6/route.c:rt6_check() {
-	...
-	if (!from || !fib6_get_cookie_safe(from, &rt_cookie) ||
-	    rt_cookie != cookie)
-		return NULL;
-	...
-}
-
-fib6_check() does the same, so ip6_dst_check() keeps accepting that dst.
-A connected socket can then keep using a default-router route whose
-neighbour has failed again.
-
-Could the message say whether this fix is wanted on its own, and if so,
-add a Fixes: tag? Blame traces the -1 stamping back to 1da177e4c3f4
-("Linux-2.6.12-rc2"). It was later reworked in c5cff8561d2d, a68886a69180
-and aafc2e3285c2.
-
-It would also help to say whether this is meant for net or net-next and
-stable. The same message notes that each call now bumps the netns-wide
-generation, and that a remote host can trigger that path. A backporter
-would want to know if that side effect is acceptable in stable.
-
->  			}
->  		}
->  		rcu_read_unlock();
-
+diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+index 4f69ef3d8..50edeaa3c 100644
+--- a/net/sched/sch_taprio.c
++++ b/net/sched/sch_taprio.c
+@@ -228,13 +228,15 @@ static void switch_schedules(struct taprio_sched *q,
+ }
+ 
+ /* Get how much time has been already elapsed in the current cycle. */
+-static s32 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
++static s64 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
+ {
+ 	ktime_t time_since_sched_start;
+-	s32 time_elapsed;
++	s64 time_elapsed;
+ 
+ 	time_since_sched_start = ktime_sub(time, sched->base_time);
+-	div_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
++	div64_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
++	if (time_elapsed < 0)
++		time_elapsed += sched->cycle_time;
+ 
+ 	return time_elapsed;
+ }
+@@ -244,7 +246,7 @@ static ktime_t get_interval_end_time(struct sched_gate_list *sched,
+ 				     struct sched_entry *entry,
+ 				     ktime_t intv_start)
+ {
+-	s32 cycle_elapsed = get_cycle_time_elapsed(sched, intv_start);
++	s64 cycle_elapsed = get_cycle_time_elapsed(sched, intv_start);
+ 	ktime_t intv_end, cycle_ext_end, cycle_end;
+ 
+ 	cycle_end = ktime_add_ns(intv_start, sched->cycle_time - cycle_elapsed);
+@@ -323,10 +325,6 @@ static void taprio_update_queue_max_sdu(struct taprio_sched *q,
+ 	}
+ }
+ 
+-/* Returns the entry corresponding to next available interval. If
+- * validate_interval is set, it only validates whether the timestamp occurs
+- * when the gate corresponding to the skb's traffic class is open.
+- */
+ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+ 						  struct Qdisc *sch,
+ 						  struct sched_gate_list *sched,
+@@ -334,19 +332,18 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+ 						  ktime_t time,
+ 						  ktime_t *interval_start,
+ 						  ktime_t *interval_end,
++						  ktime_t packet_transmit_time,
+ 						  bool validate_interval)
+ {
+-	ktime_t curr_intv_start, curr_intv_end, cycle_end, packet_transmit_time;
++	ktime_t curr_intv_start, curr_intv_end, cycle_end;
+ 	ktime_t earliest_txtime = KTIME_MAX, txtime, cycle, transmit_end_time;
+ 	struct sched_entry *entry = NULL, *entry_found = NULL;
+-	struct taprio_sched *q = qdisc_priv(sch);
+ 	struct net_device *dev = qdisc_dev(sch);
+ 	bool entry_available = false;
+-	s32 cycle_elapsed;
++	s64 cycle_elapsed;
+ 	int tc, n;
+ 
+ 	tc = netdev_get_prio_tc_map(dev, skb->priority);
+-	packet_transmit_time = length_to_duration(q, qdisc_pkt_len(skb));
+ 
+ 	*interval_start = 0;
+ 	*interval_end = 0;
+@@ -364,11 +361,11 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+ 		curr_intv_end = get_interval_end_time(sched, admin, entry,
+ 						      curr_intv_start);
+ 
+-		if (ktime_after(curr_intv_start, cycle_end))
++		if (!ktime_before(curr_intv_start, cycle_end))
+ 			break;
+ 
+ 		if (!(entry->gate_mask & BIT(tc)) ||
+-		    packet_transmit_time > entry->interval)
++		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
+ 			continue;
+ 
+ 		txtime = entry->next_txtime;
+@@ -416,7 +413,8 @@ static bool is_valid_interval(struct sk_buff *skb, struct Qdisc *sch)
+ 	admin = rcu_dereference(q->admin_sched);
+ 
+ 	entry = find_entry_to_transmit(skb, sch, sched, admin, skb->tstamp,
+-				       &interval_start, &interval_end, true);
++				       &interval_start, &interval_end,
++				       length_to_duration(q, qdisc_pkt_len(skb)), true);
+ 	rcu_read_unlock();
+ 
+ 	return entry;
+@@ -491,7 +489,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+ 	rcu_read_lock();
+ 	admin = rcu_dereference(q->admin_sched);
+ 	sched = rcu_dereference(q->oper_sched);
+-	if (admin && ktime_after(minimum_time, admin->base_time))
++	if (admin && !ktime_before(minimum_time, admin->base_time))
+ 		switch_schedules(q, &admin, &sched);
+ 
+ 	/* Until the schedule starts, all the queues are open */
+@@ -509,7 +507,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+ 		entry = find_entry_to_transmit(skb, sch, sched, admin,
+ 					       minimum_time,
+ 					       &interval_start, &interval_end,
+-					       false);
++					       packet_transmit_time, false);
+ 		if (!entry) {
+ 			txtime = 0;
+ 			goto done;
+@@ -520,8 +518,9 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+ 		txtime = max_t(ktime_t, txtime, interval_start);
+ 
+ 		if (admin && admin != sched &&
+-		    ktime_after(txtime, admin->base_time)) {
++		    !ktime_before(txtime, admin->base_time)) {
+ 			sched = admin;
++			minimum_time = max_t(ktime_t, minimum_time, admin->base_time);
+ 			sched_changed = true;
+ 			continue;
+ 		}
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796737684.git.ralf%40mandelbit.com
+2.43.0
+
+
