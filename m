@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825406;
-	b=AuyCslsfcvrD8fXDL6vljH5XDx8R1B+ymRO89rYJF/6BBLIp29sajJq2kMJC/k7pc26F
-	 x+rLKRM42LrlhGlTv7sXufj/9SjiV3dZIzFxaUe3uaAOR9Q14tnZBM9w0V6q1RIUj4GOu
-	 o6VEHAdrS2ZHxOZG19OMWUKd3z4E15KKmeOwy1RHSxmYd7OJOGpl9XKOi4580vQTQkroW
-	 Nrccqjft+u6UDpRjGkllnGE0TXwBuBgTbIPCTsd3nhX1+twjmkbpCagIeHXb2DONp8bnG
-	 hRtRKqZ67LzAIfiyX3VBPYgC6qf3bF9j/GpFJVz7Cnl0u1VRZUJfUw/160lrLTtaNXg==
+	t=1796825604;
+	b=MnNxyMDF4ROAi0XTNLc9mTb5HvKNAXmS6GeXodeD6k/F5QObtBRhvIw9XIwrHGDo/5Dh
+	 rF6SLpu3XS9LyPk0OFjsyVlhwLgd2VzCbgnxXTC+lmyWNmIlQuTGygEwuZH/C9m08Yz6c
+	 LD7rxMJJl+TJhOGmxeNnE4rYZ5trrCnU7y9Hvv/F1VallPMiyKYODoOlDKtJqeZQRz9LH
+	 4J/oZdr+PKfuRrqqeHljQMo/B4KAdFAc8hGeKz9kcCPGTC4zY32SF53Dr8ZcS44312Yrf
+	 QjndeLHjbDIdg6tMXbSrSEWfEXHWYNMjfyB5edz8GvLmvLVS+fLDBOsXhgMhLlY21LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825406;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=VEnnclqRpJXdZyoSTE6VQ8MvrmhsoKKoUGMmDPsmI94=;
-	b=mtQwERtD4kFM6Cw5JORZa3xaOvk4PhIvMXkLnL7qbRWZlK6G/dM7yJlrK/jW2ZYKVcnh
-	 dgnHqi4KkBMg3lnCsUm7eNQidX+KXBJwOBJeqn+aqGNL8hKWXIOVwFZGTk5XEwyyCWhva
-	 wPeTiN67x01KPKBjpX/XbLODwYIrdcsHGJ8nGNG+ZZnfwuPiuJtTv0C8fqWGEOpSUd/1U
-	 m8/L5QighAIHyDukriMXQggowRSZyaeyUotUXEjQOxS0N0VEjWjRdBv3Q9jkJkreovXdH
-	 2/b3I3r0wRWoRg5leAkBrX/SjDxjSnh9QNjsyY3H8hNRpAtkEsYOLI2kGzlg7otugiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825604;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=1IbX4Vq26xQ5lsWQV1VxyWjC7xnfc13fd1CL9qmjEAEDKq8Dlj+aRwI5eIlnDGld00z1
+	 Gdpr228MyQIwWcpXZcH1x3aSZ5fZi3zxcccVGZm5YHaeJGArzGMSpnhXxKA5d6KV7PD19
+	 LiIipMC+QNMggxr1puhjmirCzQsfqFok31ufsPKMEJOZO5+0zICj4b4TX1eVhenTjqEHb
+	 Wb6wwhl4U4SrfbQqqkgBSL+c0RTQ8lOx22bk4krLfd1+LS39eOlk14ncjSXBJ1LuvfW99
+	 kjRcGqFubdSXTDohno02Nduy9SS9wbpDXjnFGlhFcKr5G0LiGvUJouBbkTzsuB/8MKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyjX1sLu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W42ADjQz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4B2606A32D;
-	Wed,  9 Dec 2026 14:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD2D606A31D;
+	Wed,  9 Dec 2026 14:13:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyjX1sLu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23DA1F00936;
-	Wed,  9 Dec 2026 14:10:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W42ADjQz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405341F0092B;
+	Wed,  9 Dec 2026 14:13:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825405;
-	bh=VEnnclqRpJXdZyoSTE6VQ8MvrmhsoKKoUGMmDPsmI94=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=RyjX1sLu/dKJktKhIhHZMhrupZ6F3TLRRG0mIOAXEwNWDQrf6SlbYT/858wjdGszx
-	 GS+YKhwyt8p5AgLFLsajmw4FV6QTlawGHbNJMyWkpMnnSfHkYXfjCMPyHQzsNAID5X
-	 x56nG69+XsATSlsRQVSCs7MvFwPvoi2kGoMiEUogBV4CxemXkF06nGmO9wOe9mHq+u
-	 ChJi8/6wS0PXytsnDtQLvOC0t9SKjV7gcKl2C7YZvs4va2IcKootO84kleJhMiNz7A
-	 qfTX8n+5l39+2QiQhOVHS3kCOYOV1n18cTqqwEVxmx1KDtxX8bC9XMGYeBWItK57nt
-	 zihkTaPhtWe+Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96F663809A0D;
-	Wed,  9 Dec 2026 14:10:05 +0000 (UTC)
+	s=k20260515; t=1796825603;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=W42ADjQzTE3DpYQTQr464VDQdri1Ou7bhMG+BD+HonpwB4BRGMkb2dIN8Cj2+N9S/
+	 u5ZJDoFheXJOVNDv8lV6XFyqQ4WuqXkUJAc9VgK+MwCDD64jqlFjQGs7cgtbmmgQCH
+	 HPMmrSt+WgGrdtMk7+Yh9ITfObxkpyW3Msiu5YunCueqHBriIgwLCQ1mZDnqIrAjgI
+	 o8grbF1GoLAifgrvXzE+B2kw2V342x8a6laiUW2b2NX1SJ3NZ5O2Xjg0Fx9gxPY9pg
+	 hPUaGY34OCOcdR4FCqd+rLDEQhFyYmwZsIzkWNX7DiozIMQ93u7Qxdm5u5fl2s4MZj
+	 VtFPWoVer0E5Q==
+From: netdev-bot+sinfo@kernel.org
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>,
+ Mateusz Palczewski <mateusz.palczewski@intel.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH iwl-net] i40e: use 5000baseT in the 5G entry of i40e_speed_lut
+Date: Wed, 09 Dec 2026 14:13:22 +0000
+Message-ID: <179682560275.3307.11856473352484139374@kernel.org>
+In-Reply-To: <179682517631.1752025.8370989447810280025@gmail.com>
+References: <179682517631.1752025.8370989447810280025@gmail.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,49 +68,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: update RX queue kobjects during device
- unregistration
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179682540441.1908403.6631872461110079450.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 14:10:04 +0000
-References: <20261202102744.31020-1-yanhaishuang@cmss.chinamobile.com>
-In-Reply-To: <20261202102744.31020-1-yanhaishuang@cmss.chinamobile.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- kuniyu@google.com, sdf@fomichev.me, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, qmo@kernel.org,
- mkarsten@uwaterloo.ca, mst@redhat.com, jasowangio@gmail.com,
- xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- virtualization@lists.linux.dev, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+Hi!
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On Wed,  2 Dec 2026 02:27:44 -0800 you wrote:
-> When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
-> calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
-> (such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
-> only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
-> while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
-> then leaks the extra RX queue kobjects and their netdev references,
-> hanging unregister with "waiting for eth0 to become free. Usage count
-> = 2".
-> 
-> [...]
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Here is the summary with links:
-  - [net,v2] net: update RX queue kobjects during device unregistration
-    https://git.kernel.org/netdev/net/c/39938b43216c
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-You are awesome, thank you!
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
