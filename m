@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847445;
-	b=RCryIAxAfzO46fqGUaX6qozsCU9zdy8zbjQdGoEbfH5sA3wicSgT327W2Ej+7bpTkRyb
-	 vP5Q6riNfVvJ2L7DbXB8z0EgpMJG/JmJDyi66LJzWvH8uhGLdxXuT86eNEssF+3tdakhu
-	 CsGK/QURIPayb2XToHeqbYpQ7Szk4aTsAsPlI0rL+kHS88HHIMib7phZ+v1dGx4ix6ct3
-	 7Nc8z/WmI6lDl4Zsa2AueOJ6QvOhiB5KGD1OwpbcN3wtphc1TL+hU4OiZH3zNsmTgP2IY
-	 PfzhI+Ny78QmSY1WM4KhEbVfAMaOusjfEG1QGIicivsPq3S3Le2LTx8L1f283w83WdA==
+	t=1796847592;
+	b=kOVmM91V0hkxvVC66gHs0OEkxlmMaUCTuM6wWJEKOB9e1E7OGE4w8BkDuQL55BoBN752
+	 Hy0KDVynGRNVbHZCAIlqyfeYZDt4yjmM2W8HjOP9BN+9J/XL9iEYq+H/5sLpbBGG0An7Z
+	 IZPXyFfIldMNmczyE2PsCXuF6SXhrNnNjOoPq6LWSTErNIm9klRs3XscIMwnYMLWcg/rp
+	 I4hX1U5t/pEbTqXbx1vdc6MWcNG6cBns2JbpZgnvthEP4KRw5TmiLBQo39pMDHmUU84g2
+	 f0zq3cs39nff4CdyBBqZAAjkFkCAonQFJgn8Ndljsc1ggrJbHjIPxBDS1KCg7M3d07A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847445;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:X-DetectorID-Processed:
-	 Content-Type;
-	bh=7p5rkA3i8BCY4K0rGxIMT9YRpRyMH6ETX53gLcqCNcs=;
-	b=oWl1jZ0d8mrzrEMkHQdUqnC8GWLPCVj+fc37z4VpqlMnvBwPljPzo1nxKL6dIeO9vOwT
-	 YOKSXUgldrWmWgD1Urxl32TWU1dShli5cn8asOiqKxcA7P3RO0Yn2cYAtSIshQOYSplh/
-	 wgTWRT146A38YZNHeQ7QZP8eadTcJFKVjtIP9Z86HkhJ5yh0rgH2sb+uzgMWQEoxBuHi3
-	 NhsewPYoyK9VMlGVRonsnc608nTinjGTXuAX3yyQgw3FRGEkQ2/GYCylSVOR4am6DE/gE
-	 E5v3c8qW11PG7ei4ALbP6P1EWJTSwnTHngPI4SsqcgPwZGWvD2A6/8o5GlV6rF0yn/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=u/j4ElGpc4f217DRgTCiB8di0ygpo+imtUUA0QgSnyY=;
+	b=yiVEWy5yiyJA0SvG1m7DvvxCQta+AbmJz3rpM9g6r8bKK6vnG6pillL7tD9/QqTMmgKD
+	 zVugBkzQjQxnjRk6LWzXGVAMqKxbA/EGWVMvMag0NGL51NmX8l64BPlmAU6U5AGh97bKR
+	 WzSzN6ZdbYPgghXctsyInO3a43+9cdbMBIJ+TWCZJdWCdky0mo/9tRtjxJ4glHwVx5gWQ
+	 jFyWdNSIE/B/dVwLLX9wdKMn94wixW0m2ovHKKUE5bSVNYFPt43XS721tmr/aOfsXv6Ch
+	 NV06udW8O/Kr6H/eCE+7zVy3xhl/DbfQvsmBA1R5DfzsTc7sp5s6rXeGuCmgMaZImVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5LAEYmg;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkUXVXqe;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CCA606A33C
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CCA606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED6606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5LAEYmg
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so901361a91.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:17:24 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847444; x=1797452244;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7p5rkA3i8BCY4K0rGxIMT9YRpRyMH6ETX53gLcqCNcs=;
-        b=orbPgKcgDCZeLb/M28si/0AAft8h9JPxkr2f51AJW97PQzGzSZ5iSW8FFiwQ7eleLR
-         HQh1wPZXpFZDge1YtzCdzkytV+YtdH34Wf0kimo0W4l7nIwT3YlgKvJSrDLgFakyjl5D
-         VfjD1UMoP8/7zXLiY+oEnPa2xB+JwYuEeISuslSlOxb+zikvo/izYt58j3F3m/8ajrKy
-         11H6XQpZFo8uGoHofF9JzMSsb68VQ7DoLhTODaVzplHBGM2vhXiaUnPWDIggVbZVS95M
-         JApjexLBvrxz3eISTEiyAhpmy5PMI35vHDW4D1SHiNoTXKb04iILdU95NDz94DXbDxp8
-         TyTA==
-X-Forwarded-Encrypted: i=1; AL+hErFLFB7WXsfCZKYM2e7090dh1TX+6CJDH2K8tFnMtycqnSpXQ7Z707omaZQ+wpDGTLMrvkCiV+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8bGwSqlphiDfg/oCl+nKmD+/kSLEEdziXVK18tHrK29fT0nYb
-	CBfktIIVTUlmEY4bmStqve0nWCSe3dcbY2IOvgmRh0R8ENgERmNkbH6YNyBagCGHaRv87d3jm9g
-	dI/Xb5kHKeKWwnZulJIOI4PEQhFUsU4ZFE2+q13MuYy52tzl//g9HqywO9TMOPSxleQ0chGYPMI
-	s0pteMYQU2Fiam+/0vW8uP9YCJ9SU3xP3U6LQDgcI9jJ7JsNosUcYF52poWAZnxsphsTlIiGwhN
-	tUtCu12UWM=
-X-Gm-Gg: AZFdTZc1jJuKY41x52OYeeKAtXxKyfR0DJz48/26zzlTd3ISMlLe+EfoioVxJxv0bkH
-	YlYB/+IiWCLJNg0aiCSHLy9yMpfDGIQRisYWM2WuLYOBhOf8DOag3F2+kOF/aqB996NXWgqh6dt
-	weJflKpoxqX3+H6qdta8N/u7r/+m0OlL7e4kZcuVRQxLRjP3n66JM7dAEA2zAGoweGqmKdqXPij
-	ebGVcKjtKxiW4W7JfBvgt3R5kWQ2cPNbvUts99vvFBZ9u91lRyK0iT9Z35vDeWgrP9Ll2BsDrTH
-	eJF8pwtZ/F6hl0enycaKVzbrKIMmCQNW5QVw09pZthIqec72Mf7/uLiA6zqgDzGELJLTDjsuA6n
-	2U9UfXtceCuc9K00qX09X6d9UG1sjG/8d5T5aaXErx+6sWwRtwy6KbsnlFuHgCsVITCntWTn3nW
-	/usJxgcZGADcgNsNMi5RlrgzVSZkzn2lBjZmspJw==
-X-Received: by 2002:a17:90b:3b47:b0:3b0:ab34:afc8 with SMTP id 98e67ed59e1d1-3b86f3cccccmr4177864a91.20.1796847444368;
-        Wed, 09 Dec 2026 12:17:24 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89cf61dc8sm265881a91.0.2026.12.09.12.17.23
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 12:17:24 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c52763ecaa5so81194666b.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:17:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkUXVXqe
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so132515a91.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:19:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796847442; x=1797452242; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7p5rkA3i8BCY4K0rGxIMT9YRpRyMH6ETX53gLcqCNcs=;
-        b=h5LAEYmgFhtful6ktsreROSNZCnI3ViPLOCgxOBQiBIhJlH0IDWNffI28KxYXXTo7f
-         8tlj3MK4Tiyglu/MVAR/0SWWNkiMgKNzoqdwAA6u/s71cePlVi9gwK+C00LNS5h/INm/
-         1MA5FUSi1HX1qYGRT4MT/GI0eLsSKE7sdaf/8=
-X-Forwarded-Encrypted: i=1; AL+hErEvVpXSAO4RDiMIjbgzWjuCZ5iL0EXjeXhENmKnXqzwT1TtYsPUjxZ4S2l2RunZzTMyCdMW7rU=@vger.kernel.org
-X-Received: by 2002:a17:907:60d1:b0:c25:504a:1e25 with SMTP id a640c23a62f3a-c559644b93emr294852166b.13.1796847442221;
-        Wed, 09 Dec 2026 12:17:22 -0800 (PST)
-X-Received: by 2002:a17:907:60d1:b0:c25:504a:1e25 with SMTP id
- a640c23a62f3a-c559644b93emr294851166b.13.1796847441814; Wed, 09 Dec 2026
- 12:17:21 -0800 (PST)
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796847591; x=1797452391; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u/j4ElGpc4f217DRgTCiB8di0ygpo+imtUUA0QgSnyY=;
+        b=OkUXVXqeRyOIZrG3S4pjt6fL2h84idaZJuv4m9pqYeVokdl9SYrCTQJuyzcOaTkn9p
+         Kbci0W4HxUkc8PeWgOQynDQfpUeyJLnRwpyNo0jmZsn7dAw6KCnVS5jITTSaG0qfxnUU
+         WTPVqnuh8497emnrkjomFzbXRCaQG8bTM2jhvCC0FV2dYbKfqkidW6580/04vlsPpSln
+         qQHU6KBntOV4vKFLN3XTPRJGTzTqZfS4Zc56bth/JNyZH7FTcsq3f22bYeQEpON7mV8y
+         hNTlj4+s7lAqa2k3ok8MjN1ehQC6JXY129mse/9LJl92syMjqq5bA/wUDIUsnA0Ss73b
+         FVjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796847591; x=1797452391;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u/j4ElGpc4f217DRgTCiB8di0ygpo+imtUUA0QgSnyY=;
+        b=eWlLsvcy209PQ8SP3x5Id3FvJ2nyO1EzTQPNrZWhQ3vuvt2e/mM2bvvMgnw0En7Ebv
+         /VvTaxegd9d/oiartdTLMLyOhTj/hszYwVQlL1x+JHs0SqBXvmPqwXfuaLczmV0BLAoH
+         8jsqJqoxS6LME7S6477h2Nz9Vjea9OXguZpS1tVHwHGlK1f/wEn7dPtai7hlo+bZzGqe
+         sXRQ6TtnHXpOxXrIyPURICdUhMgDhM5Go5RvJ/9FWxWuNHm8I80DPwlLzP+iM1Ln/ZRF
+         xjgjqvDZAhzdtLrP0WJ1mqlvcOjt/wLSM89fVD73XtJUEiZsb8Hg2E77Ep6ISnsyv0+W
+         Iz7Q==
+X-Gm-Message-State: AB4q+uGScYV0iKz1o3DC8ImsYoUxOunW2c5GmWgpcnjupuiKAOjC/Xv0
+	U11ElUZhmvnSHr2CEHxuz15d5xk3Jm+X5vaCS+jqfYLYkFDGTkwWCKmfSSuzcW4pujdu/UNTyy7
+	u6LMb333LJQ==
+X-Gm-Gg: AZFdTZcKtHevski/DcHJIeICyUeH4cwMBkAtrQLfns11S2ZdfWSI9BVDpHj/eeSEQzr
+	OAPvyTUnuEvxpoE/Dm3IOoocG+lEAkuV83KqlYwl/P14l7RiFRz2TmOWkcxrRQyErgvKrqan8TT
+	tTPox7U5vzNCHLjQJWcuswFpDFYBckiovJQhcHbGl0XdYKKsdWmCjqvNH+JIEFhirZymrLWNHe8
+	cGTYZbYgiIglpvqse06MDmoOAdnzzzuGQr0dTrPDcigrL2ImSBFp3xDg5bbzMAf/tdbYPJTTc70
+	bI5ubXEGyQ3FAbHSLhisefujWwnqu9V/ePfn8biq7/3Yk0wshWSU56zZWhUIY6Jy+7ILqJQREXR
+	w2huMK8oSd94SK1CvAg23LbtjYAl1DXsrsxWkRqwX1A9o3+bnaSPrF2vsLI70QiGqbUJdZKU8yC
+	36k38rWeuIEHhv1rvwXaHBoIhHkgQfGNhvJQhiv0nK4KHBS1lZwx/Ldqp5yRenMinQrDJGYRmPI
+	CQ4QQNNBXHAQO9gGJwbZrdmBSEZW+ITbq0su0MTCh7Ss+S9+Oys9hbGEsLndVWlal/gNWHK7G7D
+	x6ewHlR3RsQnM9pYtwhYyHL4XduYEtv/W4Oivc8Q0IDqZsOt0I3vkAvhRngaNlhfTCyH
+X-Received: by 2002:a17:90a:1688:b0:3ac:1629:4091 with SMTP id 98e67ed59e1d1-3b89d284993mr236213a91.45.1796847590777;
+        Wed, 09 Dec 2026 12:19:50 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fba11sm2423998b3a.3.2026.12.09.12.19.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:19:50 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: jhs@mojatatu.com,
+	jiri@resnulli.us,
+	horms@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	eyal.birger@gmail.com,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH net-next v2] net/sched: Retire ipt ematch
+Date: Wed,  9 Dec 2026 12:18:41 -0800
+Message-ID: <20261209201948.82200-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,188 +100,432 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207223627.1713589-1-joe@dama.to> <179677014147.3148.6877685575941883901@kernel.org>
- <axmY34PbZOk3zLq2@devvm20253.cco0.facebook.com>
-In-Reply-To: <axmY34PbZOk3zLq2@devvm20253.cco0.facebook.com>
-From: Michael Chan <michael.chan@broadcom.com>
-Date: Wed, 9 Dec 2026 12:17:10 -0800
-X-Gm-Features: Aa3M54onLDC0EmQZyD6WD1C-Z9pm4yXOxt84OVsSHjtIQwvodGedSWSHtUqO0GQ
-Message-ID: <CACKFLimRaUpfmEzbLNSBPV+mwXs9Kxrvj5A893R4qc40mwWxig@mail.gmail.com>
-Subject: Re: [PATCH net] bnxt_en: Re-arm the NQ after a netpoll poll
-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, 
-	michael.chan@broadcom.com, pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, bjorn@kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000872b190662392547"
+Content-Transfer-Encoding: 8bit
 
---000000000000872b190662392547
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Found while cleaning up stale xtables support in iproute2: the ipt
+ematch has not worked in two years, and nothing in tdc exercises it.
 
-On Wed, Dec 9, 2026 at 10:07=E2=80=AFAM Joe Damato <joe@dama.to> wrote:
->
-> On Tue, Dec 08, 2026 at 10:49:01PM +0000, netdev-bot+sashiko@kernel.org w=
-rote:
-> > [Severity: Medium]
-> > Does this arm the NQ on every netpoll poll, including idle polls where
-> > raw_cons =3D=3D cpr->cp_raw_cons? Before this patch, an idle budget 0 p=
-oll
-> > wrote no NQ doorbell at all.
-> >
-> > This could matter in the driver-internal close path. __bnxt_close_nic()
-> > stops TX first, then tears down the rings, and only disables NAPI after
-> > that:
-> >
-> > __bnxt_close_nic()
-> >     bnxt_tx_disable(bp);
-> >     ...
-> >     bnxt_shutdown_nic(bp, irq_re_init);
-> >         bnxt_hwrm_ring_free()
-> >             bnxt_disable_int_sync(bp);
-> >             /* NQs are then freed in firmware */
-> >     ...
-> >     bnxt_disable_napi(bp);
-> >
-> > This close path runs from the reset task, from ethtool ring and channel
-> > changes, and from the FW reset close. None of these take
-> > npinfo->dev_lock, and netif_running() stays true throughout.
-> >
-> > With a netconsole bound to a P5+ device, the TX queues are stopped at
-> > this point. __netpoll_send_skb() then calls netpoll_poll_dev() over and
-> > over, which reaches bnxt_poll_p5(napi, 0) while NAPI is still enabled.
-> >
-> > Could a netpoll poll in that window re-arm an NQ that
-> > bnxt_disable_int_sync() has just disarmed?
+Since iptables v1.8.11, xtables_free_opts() frees xt_params->opts
+unconditionally. iproute2 points that at a static array, so tc aborts
+in free() before sending a single netlink message:
 
-I think this is actually not an issue for TX/RX rings.  When we call
-bnxt_disable_int_sync() in bnxt_hwrm_ring_free(), the TX/RX/RX AGG
-rings have been freed already.  That means we have seen the last entry
-(HWRM_DONE) in the corresponding completion rings.  These completion
-rings will not generate any more NQEs, so netpoll should not see any
-more NQEs at this point.
+  free(): invalid size
 
-The one remaining source of NQEs is the async events from the FW.  I
-need to check if async events are still possible at this point.  Async
-events only go to the first NQ.
+The only reports since have come from scanners, not users. Commit
+94cea342e891 ("net: sched: em_ipt: validate hook value from netlink")
+came from a security audit, reached by writing the netlink attributes
+directly rather than through tc. The last feature change was in 2019.
 
->
-> I think this is real. I dunno. Maybe a v2 would look like:
->
->   if (raw_cons !=3D cpr->cp_raw_cons) {
->           cpr->cp_raw_cons =3D raw_cons;
-> -         BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-> +         if (budget)
-> +                 BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-> +         else
-> +                 BNXT_DB_NQ_ARM_P5(&cpr->cp_db, raw_cons);
+Retire it rather than fix a frontend nobody has missed. The iproute2
+side is being removed in parallel.
 
-I think this looks right mainly to fix Sashiko's first issue.  We
-don't want to arm the NQ if IRQs aren't supposed to be enabled (e.g.
-in busy polling mode).  I think this is the right fix, regardless of
-whether we still get async events on NQ 0 during close.
+TCF_EM_IPT is kept in the uapi header and marked obsoleted, as was done
+for TCA_ACT_IPT in commit ba24ea129126 ("net/sched: Retire ipt action").
 
---000000000000872b190662392547
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+Acked-by: Eyal Birger <eyal.birger@gmail.com>
+Acked-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+v2 - retain the EM_IPT defines and enum
+     because module autoload indexes off of kind
 
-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
-DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
-qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
-5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
-rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
-qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
-2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
-K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
-H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
-Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
-WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
-q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
-2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
-bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
-R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCAgEQwn
-HB78oihQ5tSYF2vGkZhoj3ewq9Et4KnAiAgl6TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjEyMDkyMDE3MjJaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBuxmiNTFbhLU1ZNQn/rG1rUd8tCmfJvV8sZwSzvuPx
-FxQEVDdWDKKNNQ8MOxMgmzmlsyfmB1BuNCMInD9pXcCZRwdzcYKg9WqxPnosqJdE9+EAq/MKP2bD
-6zB/yiUfFrVjYYCuCzq8eVvpi9Z4OXqBIcYx3fml9zNv3YeKD1SA9in4x69c0WeqsjfoXcnkT90i
-8lBPOfnM/TGYjCd6CmOZJ5jRDEPTWAeyJLxVXWMOYJNHz+R1yXnvTn5INBdD7HtAB/0H7hOpDaTR
-ZIoJh8u6SchLad+4KFLrrnU2QYgGDIhitb0fmfOZsrvG6vLJu8MVc48tv1hHG+tMYVXTyUWi
---000000000000872b190662392547--
+ include/uapi/linux/pkt_cls.h              |   2 +-
+ include/uapi/linux/tc_ematch/tc_em_ipt.h  |   1 +
+ net/sched/Kconfig                         |  12 -
+ net/sched/Makefile                        |   1 -
+ net/sched/em_ipt.c                        | 300 ----------------------
+ tools/testing/selftests/tc-testing/config |   1 -
+ tools/testing/selftests/tc-testing/tdc.sh |   1 -
+ 7 files changed, 2 insertions(+), 316 deletions(-)
+ delete mode 100644 net/sched/em_ipt.c
+
+diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
+index 28d94b11d1aa..77541f6643c3 100644
+--- a/include/uapi/linux/pkt_cls.h
++++ b/include/uapi/linux/pkt_cls.h
+@@ -785,7 +785,7 @@ enum {
+ #define	TCF_EM_VLAN		6
+ #define	TCF_EM_CANID		7
+ #define	TCF_EM_IPSET		8
+-#define	TCF_EM_IPT		9
++#define	TCF_EM_IPT		9 /* obsolete, do not reuse */
+ #define	TCF_EM_MAX		9
+ 
+ enum {
+diff --git a/include/uapi/linux/tc_ematch/tc_em_ipt.h b/include/uapi/linux/tc_ematch/tc_em_ipt.h
+index 49a65530992c..2c4333c4f6e5 100644
+--- a/include/uapi/linux/tc_ematch/tc_em_ipt.h
++++ b/include/uapi/linux/tc_ematch/tc_em_ipt.h
+@@ -5,6 +5,7 @@
+ #include <linux/types.h>
+ #include <linux/pkt_cls.h>
+ 
++/* Unused; kept only for source compatibility */
+ enum {
+ 	TCA_EM_IPT_UNSPEC,
+ 	TCA_EM_IPT_HOOK,
+diff --git a/net/sched/Kconfig b/net/sched/Kconfig
+index 6ddff028b81a..537717dff85c 100644
+--- a/net/sched/Kconfig
++++ b/net/sched/Kconfig
+@@ -687,18 +687,6 @@ config NET_EMATCH_IPSET
+ 	  To compile this code as a module, choose M here: the
+ 	  module will be called em_ipset.
+ 
+-config NET_EMATCH_IPT
+-	tristate "IPtables Matches"
+-	depends on NET_EMATCH && NETFILTER && NETFILTER_XTABLES
+-	help
+-	  Say Y here to be able to classify packets based on iptables
+-	  matches.
+-	  Current supported match is "policy" which allows packet classification
+-	  based on IPsec policy that was used during decapsulation
+-
+-	  To compile this code as a module, choose M here: the
+-	  module will be called em_ipt.
+-
+ config NET_CLS_ACT
+ 	bool "Actions"
+ 	select NET_CLS
+diff --git a/net/sched/Makefile b/net/sched/Makefile
+index 5078ea84e6ad..a2c4b7a9a0d4 100644
+--- a/net/sched/Makefile
++++ b/net/sched/Makefile
+@@ -82,4 +82,3 @@ obj-$(CONFIG_NET_EMATCH_META)	+= em_meta.o
+ obj-$(CONFIG_NET_EMATCH_TEXT)	+= em_text.o
+ obj-$(CONFIG_NET_EMATCH_CANID)	+= em_canid.o
+ obj-$(CONFIG_NET_EMATCH_IPSET)	+= em_ipset.o
+-obj-$(CONFIG_NET_EMATCH_IPT)	+= em_ipt.o
+diff --git a/net/sched/em_ipt.c b/net/sched/em_ipt.c
+deleted file mode 100644
+index 26f1c4269a48..000000000000
+--- a/net/sched/em_ipt.c
++++ /dev/null
+@@ -1,300 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- * net/sched/em_ipt.c IPtables matches Ematch
+- *
+- * (c) 2018 Eyal Birger <eyal.birger@gmail.com>
+- */
+-
+-#include <linux/gfp.h>
+-#include <linux/module.h>
+-#include <linux/types.h>
+-#include <linux/kernel.h>
+-#include <linux/string.h>
+-#include <linux/skbuff.h>
+-#include <linux/tc_ematch/tc_em_ipt.h>
+-#include <linux/netfilter.h>
+-#include <linux/netfilter/x_tables.h>
+-#include <linux/netfilter_ipv4/ip_tables.h>
+-#include <linux/netfilter_ipv6/ip6_tables.h>
+-#include <net/pkt_cls.h>
+-
+-struct em_ipt_match {
+-	const struct xt_match *match;
+-	u32 hook;
+-	u8 nfproto;
+-	u8 match_data[] __aligned(8);
+-};
+-
+-struct em_ipt_xt_match {
+-	char *match_name;
+-	int (*validate_match_data)(struct nlattr **tb, u8 mrev);
+-};
+-
+-static const struct nla_policy em_ipt_policy[TCA_EM_IPT_MAX + 1] = {
+-	[TCA_EM_IPT_MATCH_NAME]		= { .type = NLA_STRING,
+-					    .len = XT_EXTENSION_MAXNAMELEN },
+-	[TCA_EM_IPT_MATCH_REVISION]	= { .type = NLA_U8 },
+-	[TCA_EM_IPT_HOOK]		= { .type = NLA_U32 },
+-	[TCA_EM_IPT_NFPROTO]		= { .type = NLA_U8 },
+-	[TCA_EM_IPT_MATCH_DATA]		= { .type = NLA_UNSPEC },
+-};
+-
+-static int check_match(struct net *net, struct em_ipt_match *im, int mdata_len)
+-{
+-	struct xt_mtchk_param mtpar = {};
+-	union {
+-		struct ipt_entry e4;
+-		struct ip6t_entry e6;
+-	} e = {};
+-
+-	mtpar.net	= net;
+-	mtpar.table	= "filter";
+-	mtpar.hook_mask	= 1 << im->hook;
+-	mtpar.family	= im->match->family;
+-	mtpar.match	= im->match;
+-	mtpar.entryinfo = &e;
+-	mtpar.matchinfo	= (void *)im->match_data;
+-	return xt_check_match(&mtpar, mdata_len, 0, 0);
+-}
+-
+-static int policy_validate_match_data(struct nlattr **tb, u8 mrev)
+-{
+-	if (mrev != 0) {
+-		pr_err("only policy match revision 0 supported");
+-		return -EINVAL;
+-	}
+-
+-	if (nla_get_u32(tb[TCA_EM_IPT_HOOK]) != NF_INET_PRE_ROUTING) {
+-		pr_err("policy can only be matched on NF_INET_PRE_ROUTING");
+-		return -EINVAL;
+-	}
+-
+-	return 0;
+-}
+-
+-static int addrtype_validate_match_data(struct nlattr **tb, u8 mrev)
+-{
+-	if (mrev != 1) {
+-		pr_err("only addrtype match revision 1 supported");
+-		return -EINVAL;
+-	}
+-
+-	return 0;
+-}
+-
+-static const struct em_ipt_xt_match em_ipt_xt_matches[] = {
+-	{
+-		.match_name = "policy",
+-		.validate_match_data = policy_validate_match_data
+-	},
+-	{
+-		.match_name = "addrtype",
+-		.validate_match_data = addrtype_validate_match_data
+-	},
+-	{}
+-};
+-
+-static struct xt_match *get_xt_match(struct nlattr **tb)
+-{
+-	const struct em_ipt_xt_match *m;
+-	struct nlattr *mname_attr;
+-	u8 nfproto, mrev = 0;
+-	int ret;
+-
+-	mname_attr = tb[TCA_EM_IPT_MATCH_NAME];
+-	for (m = em_ipt_xt_matches; m->match_name; m++) {
+-		if (!nla_strcmp(mname_attr, m->match_name))
+-			break;
+-	}
+-
+-	if (!m->match_name) {
+-		pr_err("Unsupported xt match");
+-		return ERR_PTR(-EINVAL);
+-	}
+-
+-	if (tb[TCA_EM_IPT_MATCH_REVISION])
+-		mrev = nla_get_u8(tb[TCA_EM_IPT_MATCH_REVISION]);
+-
+-	ret = m->validate_match_data(tb, mrev);
+-	if (ret < 0)
+-		return ERR_PTR(ret);
+-
+-	nfproto = nla_get_u8(tb[TCA_EM_IPT_NFPROTO]);
+-	return xt_request_find_match(nfproto, m->match_name, mrev);
+-}
+-
+-static int em_ipt_change(struct net *net, void *data, int data_len,
+-			 struct tcf_ematch *em)
+-{
+-	struct nlattr *tb[TCA_EM_IPT_MAX + 1];
+-	struct em_ipt_match *im = NULL;
+-	struct xt_match *match;
+-	int mdata_len, ret;
+-	u8 nfproto;
+-
+-	ret = nla_parse_deprecated(tb, TCA_EM_IPT_MAX, data, data_len,
+-				   em_ipt_policy, NULL);
+-	if (ret < 0)
+-		return ret;
+-
+-	if (!tb[TCA_EM_IPT_HOOK] || !tb[TCA_EM_IPT_MATCH_NAME] ||
+-	    !tb[TCA_EM_IPT_MATCH_DATA] || !tb[TCA_EM_IPT_NFPROTO])
+-		return -EINVAL;
+-
+-	if (nla_get_u32(tb[TCA_EM_IPT_HOOK]) >= NF_INET_NUMHOOKS)
+-		return -EINVAL;
+-
+-	nfproto = nla_get_u8(tb[TCA_EM_IPT_NFPROTO]);
+-	switch (nfproto) {
+-	case NFPROTO_IPV4:
+-	case NFPROTO_IPV6:
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
+-
+-	match = get_xt_match(tb);
+-	if (IS_ERR(match)) {
+-		pr_err("unable to load match\n");
+-		return PTR_ERR(match);
+-	}
+-
+-	mdata_len = XT_ALIGN(nla_len(tb[TCA_EM_IPT_MATCH_DATA]));
+-	im = kzalloc(sizeof(*im) + mdata_len, GFP_KERNEL);
+-	if (!im) {
+-		ret = -ENOMEM;
+-		goto err;
+-	}
+-
+-	im->match = match;
+-	im->hook = nla_get_u32(tb[TCA_EM_IPT_HOOK]);
+-	im->nfproto = nfproto;
+-	nla_memcpy(im->match_data, tb[TCA_EM_IPT_MATCH_DATA], mdata_len);
+-
+-	ret = check_match(net, im, mdata_len);
+-	if (ret)
+-		goto err;
+-
+-	em->datalen = sizeof(*im) + mdata_len;
+-	em->data = (unsigned long)im;
+-	return 0;
+-
+-err:
+-	kfree(im);
+-	module_put(match->me);
+-	return ret;
+-}
+-
+-static void em_ipt_destroy(struct tcf_ematch *em)
+-{
+-	struct em_ipt_match *im = (void *)em->data;
+-
+-	if (!im)
+-		return;
+-
+-	if (im->match->destroy) {
+-		struct xt_mtdtor_param par = {
+-			.net = em->net,
+-			.match = im->match,
+-			.matchinfo = im->match_data,
+-			.family = im->match->family
+-		};
+-		im->match->destroy(&par);
+-	}
+-	module_put(im->match->me);
+-	kfree(im);
+-}
+-
+-static int em_ipt_match(struct sk_buff *skb, struct tcf_ematch *em,
+-			struct tcf_pkt_info *info)
+-{
+-	const struct em_ipt_match *im = (const void *)em->data;
+-	struct xt_action_param acpar = {};
+-	struct net_device *indev = NULL;
+-	u8 nfproto = im->match->family;
+-	struct nf_hook_state state;
+-	int ret;
+-
+-	switch (skb_protocol(skb, true)) {
+-	case htons(ETH_P_IP):
+-		if (!pskb_network_may_pull(skb, sizeof(struct iphdr)))
+-			return 0;
+-		if (nfproto == NFPROTO_UNSPEC)
+-			nfproto = NFPROTO_IPV4;
+-		break;
+-	case htons(ETH_P_IPV6):
+-		if (!pskb_network_may_pull(skb, sizeof(struct ipv6hdr)))
+-			return 0;
+-		if (nfproto == NFPROTO_UNSPEC)
+-			nfproto = NFPROTO_IPV6;
+-		break;
+-	default:
+-		return 0;
+-	}
+-
+-	rcu_read_lock();
+-
+-	if (skb->skb_iif)
+-		indev = dev_get_by_index_rcu(em->net, skb->skb_iif);
+-
+-	nf_hook_state_init(&state, im->hook, nfproto,
+-			   indev ?: skb->dev, skb->dev, NULL, em->net, NULL);
+-
+-	acpar.match = im->match;
+-	acpar.matchinfo = im->match_data;
+-	acpar.state = &state;
+-
+-	ret = im->match->match(skb, &acpar);
+-
+-	rcu_read_unlock();
+-	return ret;
+-}
+-
+-static int em_ipt_dump(struct sk_buff *skb, struct tcf_ematch *em)
+-{
+-	struct em_ipt_match *im = (void *)em->data;
+-
+-	if (nla_put_string(skb, TCA_EM_IPT_MATCH_NAME, im->match->name) < 0)
+-		return -EMSGSIZE;
+-	if (nla_put_u32(skb, TCA_EM_IPT_HOOK, im->hook) < 0)
+-		return -EMSGSIZE;
+-	if (nla_put_u8(skb, TCA_EM_IPT_MATCH_REVISION, im->match->revision) < 0)
+-		return -EMSGSIZE;
+-	if (nla_put_u8(skb, TCA_EM_IPT_NFPROTO, im->nfproto) < 0)
+-		return -EMSGSIZE;
+-	if (nla_put(skb, TCA_EM_IPT_MATCH_DATA,
+-		    im->match->usersize ?: im->match->matchsize,
+-		    im->match_data) < 0)
+-		return -EMSGSIZE;
+-
+-	return 0;
+-}
+-
+-static struct tcf_ematch_ops em_ipt_ops = {
+-	.kind	  = TCF_EM_IPT,
+-	.change	  = em_ipt_change,
+-	.destroy  = em_ipt_destroy,
+-	.match	  = em_ipt_match,
+-	.dump	  = em_ipt_dump,
+-	.owner	  = THIS_MODULE,
+-	.link	  = LIST_HEAD_INIT(em_ipt_ops.link)
+-};
+-
+-static int __init init_em_ipt(void)
+-{
+-	return tcf_em_register(&em_ipt_ops);
+-}
+-
+-static void __exit exit_em_ipt(void)
+-{
+-	tcf_em_unregister(&em_ipt_ops);
+-}
+-
+-MODULE_LICENSE("GPL");
+-MODULE_AUTHOR("Eyal Birger <eyal.birger@gmail.com>");
+-MODULE_DESCRIPTION("TC extended match for IPtables matches");
+-
+-module_init(init_em_ipt);
+-module_exit(exit_em_ipt);
+-
+-MODULE_ALIAS_TCF_EMATCH(TCF_EM_IPT);
+diff --git a/tools/testing/selftests/tc-testing/config b/tools/testing/selftests/tc-testing/config
+index 0e5618be0335..f7724c463e56 100644
+--- a/tools/testing/selftests/tc-testing/config
++++ b/tools/testing/selftests/tc-testing/config
+@@ -79,7 +79,6 @@ CONFIG_NET_EMATCH_META=m
+ CONFIG_NET_EMATCH_TEXT=m
+ CONFIG_NET_EMATCH_IPSET=m
+ CONFIG_NET_EMATCH_CANID=m
+-CONFIG_NET_EMATCH_IPT=m
+ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_ACT_POLICE=m
+ CONFIG_NET_ACT_GACT=m
+diff --git a/tools/testing/selftests/tc-testing/tdc.sh b/tools/testing/selftests/tc-testing/tdc.sh
+index 25cdc256287d..d286e70ec987 100755
+--- a/tools/testing/selftests/tc-testing/tdc.sh
++++ b/tools/testing/selftests/tc-testing/tdc.sh
+@@ -46,7 +46,6 @@ try_modprobe cls_u32
+ try_modprobe em_canid
+ try_modprobe em_cmp
+ try_modprobe em_ipset
+-try_modprobe em_ipt
+ try_modprobe em_meta
+ try_modprobe em_nbyte
+ try_modprobe em_text
+-- 
+2.53.0
+
