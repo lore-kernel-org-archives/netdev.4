@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811549;
-	b=kO3IO2V2yXB+tj1F/TtG6D6R0LgCmABBTT0MTb/M25VfiprLu774pvQF1fUUADcg45gM
-	 JBUsXLvDE12WmOQLdVy4+Jpf2Gnvd4hIIAXh4jMFUVZbmO5eNLrHNg41SVFM0BMpZA1Dw
-	 AVVlrfw4uR5E97p69W0sozf9+N7xG/lXNCuMdxq2uN3syziMhKDTywIE/sA3dYxxUf6eP
-	 gWXqmzwWdB+BGUv/5W4tSlRcbfKp40Ist7UjnAHG4VvXigE1K8CgmruEsklJLVPJdFltH
-	 QIfUern59gDrUgfrvKE15XQaCLMj65W0MSDp8TJs3YpE3qtOUTvh7CimhYxSozlmPjA==
+	t=1796811550;
+	b=hdZWdC/86cfcZksjnpFcPO2mhR55gNavldd00nxTX5oWYRiKVg8nXxL8wXPAQnooj78G
+	 h1Vn3bFr+UIRezthgMfOmgXPNhN6Vvyywip4QkDEQwJwjZU12EmJ76EMCu6Y6aJDcp/KT
+	 OWRldXwN9IlqTgHc+5SspP/NLIaq7F6O6UQkrojSho01B0GzAfpG2DuGTGnSeN5RVMZXy
+	 fK0Esb/Q71RTvauMyYTbomGcsQ9BgktOxR29B7F+HF3fN+OLJq4tdeoOB99DGXIjCJsww
+	 Ri/bMML0qXIgieD9O8IVO/CBDzJvq9QPPMWBqaCK6cJdxiOg4ocVhFKgvvRoRmlHqrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811549;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CFhuR838QOemcoNcK6KFUWDtV/TYObiA2WkCuWz/O8I=;
-	b=TODrNgmKcdrBT+fmXj2mXdv43HVC2UDOP4vnVKUDljH78Q4JtLEi2Lf51vnNCDWJ73r+
-	 1dPumS+uKqm4l5Us3NezPlY/RnL/Fcqqkjc9nD+vzx7V7dYi7Cc1FxHEe9f0JCrVe3bV1
-	 vVID+Agc7GOihd0zWVYqLO0zzU07CT9d2LJ6xFZzdRrO5GiMGMAPMHhLvP38nGcyc1Scu
-	 U+ipT07P1Ctn3t7IEcQBH9/hMewILbxg13H6oCQU6HHRAoGZ6vJr9gyNiIROvlevPqVCf
-	 vHz+csMxhw5VFtGVzH3ExYUvO+fyApljfv5uVbXFIdqjGApE34ugbtqLxQzCdGfRfYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811550;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3e2PgBsBMNRK6eFfvijPaBkcge2LjDVwjd8HLhfyr68=;
+	b=cFc4/+CTPbzygknJPKRCrW0Yn1xKntmZ/JEdDwWZNPDYj7WKj3RTFsxmn3BYO02G/Z9I
+	 c7CmTEzPg4O8I1MC8Gt/Vbr/om5FtqtfBVfxORbGGLBehhjPIfwB0U9mhRGD/BmAVEX3r
+	 2pAqJSzUZ367qVZYKsmbG9jmtzP7oaY0Acp/7FEq+HOpetPcOPJZn01+RtklVKJ2I593W
+	 XP6Mt7difDat9IwvrY9y9wHHKTEDYTpmesMS0efMKv+cwFB3b1mutTB9nlRd223F4TK5B
+	 wzf5gou7bV/xGIGijq71maUxA1OEKaSNDtjm7Y62d2yC/LOEP/2ooZrdilFxNSTj8PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=strlen.de;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EAA606A680;
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F031E606A687;
 	Wed,  9 Dec 2026 10:19:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EAA606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 205FA60CC5; Wed, 09 Dec 2026 11:19:06 +0100 (CET)
-Date: Wed, 9 Dec 2026 11:19:05 +0100
-From: Florian Westphal <fw@strlen.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: pablo@netfilter.org, netfilter-devel@vger.kernel.org,
-	davem@davemloft.net, netdev@vger.kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, edumazet@kernel.org, horms@kernel.org, ja@ssi.bg
-Subject: Re: [PATCH net-next 4/5] netfilter: ipset: re-add
- IP_SET_HASH_WITH_MULTI support
-Message-ID: <axkrGdvPuHJF8_nK@strlen.de>
-References: <20261208011540.2179355-5-pablo@netfilter.org>
- <179678039398.3148.144256481688638146@kernel.org>
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F031E606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 74617C936A; Wed,  9 Dec 2026 19:19:08 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Michael S. Tsirkin <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v13 07/10] net: add a sysctl to opt out of virtio net
+ hdr checksum validation
+Date: Wed, 09 Dec 2026 19:12:35 +0900
+Message-ID: <20261209.rfcv13.71530.7.zakinko@snowrabbit.org>
+In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,49 +70,287 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179678039398.3148.144256481688638146@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org> wrote:
-> Can packet and byte counter updates be lost here when an existing
-> hash:net,iface element is re-added?
-> 
-> In the IP_SET_HASH_WITH_MULTI branch, old is replaced by e with
-> hlist_replace_rcu() and then grp->lock is released. Only after that does
-> mtype_add_replace_old() merge the counters, and it does so with a single
-> snapshot:
-> 
-> net/netfilter/ipset/ip_set_hash_gen.h:mtype_add_replace_old() {
->     ...
-> 	if (ext->packets == ULLONG_MAX)
-> 		atomic64_add(atomic64_read(&old_c->packets), &new_c->packets);
-> 	if (ext->bytes == ULLONG_MAX)
-> 		atomic64_add(atomic64_read(&old_c->bytes), &new_c->bytes);
->     ...
-> 	kfree_rcu(old, rcu);
->     ...
-> }
-> 
-> The packet path only holds rcu_read_lock_bh() and never takes grp->lock.
-> A reader that found old before the replace can still update old's
-> counter:
-> 
-> mtype_test() / mtype_test_cidrs()
->   mtype_group_test()
->     mtype_data_match(&e->elem, ...)
->       ip_set_match_extensions()
->         ip_set_update_counter(counter, ext, flags)
-> 
-> Any increment that lands on old after the atomic64_read() snapshot goes
-> to an element already queued for kfree_rcu(). It is never carried over
-> to e, so the counter ends up too low.
+From: Michael S. Tsirkin <mst@redhat.com>
 
-I'm stupid and cannot find better ways to do it.  AI could never propose
-a patch to 'solve' this problem either.
+The ingress validation as implemented earlier in this
+series is stricter than what it replaced: GSO
+packets whose checksum metadata matches no transport header are
+dropped, and non-GSO ones get their checksum completed in place.
+Such packets used to pass with the metadata unvalidated,
+and with no overhead.
 
-We can't synchronize_rcu here, and doing the update from RCU callback
-(when counters would be stable) requires costly re-lookup of the
-new element, else we'd add a fresh UaF write.
+I judge that this should not affect any deployments, but there is still
+some risk that it does.  In case a deployment depends on them anyway,
+provide a per-netns switch to get the old behavior back:
 
-Snapshot was the best I could do here.
+echo 0 > /proc/sys/net/core/virtio_net_hdr_validate
+
+The default is validating.
+
+Cc: Björn Töpel <bjorn@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased; virtio_net_tnl_offsets_ok() is not subject to the knob:
+ the tree checks the outer headers unconditionally; v12: read the
+ netns under RCU, not every caller is in an RCU section; the knob
+ also covers the frames af_packet does not validate]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ Documentation/admin-guide/sysctl/net.rst | 19 ++++++++
+ include/linux/virtio_net.h               | 33 ++++++++++++-
+ include/net/netns/core.h                 |  1 +
+ net/core/dev.c                           |  7 +++
+ net/core/net_namespace.c                 |  1 +
+ net/core/sysctl_net_core.c               | 60 ++++++++++++++++++++++++
+ 6 files changed, 120 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
+index fe43e8595958..22faaebfcf09 100644
+--- a/Documentation/admin-guide/sysctl/net.rst
++++ b/Documentation/admin-guide/sysctl/net.rst
+@@ -246,6 +246,25 @@ processes are dropped unless socket option SOF_TIMESTAMPING_OPT_TSONLY is set.
+ Default: 1 (on)
+ 
+ 
++virtio_net_hdr_validate
++-----------------------
++
++When processing packets with a virtio net header (through tun, tap, a
++packet socket or a virtio network device) that request checksum offload
++(VIRTIO_NET_HDR_F_NEEDS_CSUM), validate the packet: complete the checksum
++in software, or drop the packet where the header does not match it.
++
++When disabled, the header is trusted not to corrupt the packet, and the
++checksum is offloaded to hardware (or not verified if it never reaches
++hardware). This is only safe if no protocol is processing the packets.
++
++The setting is per network namespace, but only writable by the host
++root: it is read-only in a network namespace owned by a user namespace
++other than the initial one, so root there cannot disable the validation.
++
++Default: 1 (on)
++
++
+ wmem_default
+ ------------
+ 
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index c77aaec34d29..f002c556004c 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -5,6 +5,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
++#include <linux/jump_label.h>
+ #include <linux/netdevice.h>
+ #include <linux/seg6.h>
+ #include <linux/udp.h>
+@@ -89,6 +90,30 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
+ 	return (struct iphdr *)(skb->data + nhoff);
+ }
+ 
++/* Defined in net/core/dev.c, enabled while any network namespace
++ * has net.core.virtio_net_hdr_validate set to 0.
++ */
++DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
++
++static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
++{
++	const struct net *net;
++	bool disabled;
++
++	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
++		return false;
++
++	/* Not every caller is in an RCU section, and the device can
++	 * change netns while tun_get_user() or packet_snd() run.
++	 */
++	rcu_read_lock();
++	net = dev_net_rcu(skb->dev);
++	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
++	rcu_read_unlock();
++
++	return disabled;
++}
++
+ /* Where does the L3 header start, and what protocol is it?
+  * With @has_eth, the frame starts with an Ethernet header, possibly
+  * followed by VLAN tags. Otherwise the L3 header starts at the network
+@@ -448,7 +473,12 @@ virtio_net_hdr_to_skb_checked(struct sk_buff *skb,
+ 		return ret;
+ 
+ 	old_protocol = skb->protocol;
++	/* Failsafe: a namespace opted out of the validation, trust the
++	 * checksum metadata as before.  Checked here, once per packet, and
++	 * in virtio_net_hdr_tnl_to_skb(); the helpers below do not.
++	 */
+ 	if (likely(skb->ip_summed != CHECKSUM_PARTIAL ||
++		   virtio_net_hdr_validate_disabled(skb) ||
+ 		   (can_validate &&
+ 		    virtio_net_csum_partial_ok(skb, has_eth, hdr->gso_type))))
+ 		return 0;
+@@ -836,7 +866,8 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	inner_proto = inner_isv6 ? htons(ETH_P_IPV6) : htons(ETH_P_IP);
+ 
+ 	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL. */
+-	if (unlikely(!virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
++	if (unlikely(!virtio_net_hdr_validate_disabled(skb) &&
++		     !virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
+ 							   inner_nh,
+ 							   inner_proto))) {
+ 		/* __virtio_net_hdr_to_skb set the transport header to
+diff --git a/include/net/netns/core.h b/include/net/netns/core.h
+index 9ef3d70e5e9c..02ce232fe9a9 100644
+--- a/include/net/netns/core.h
++++ b/include/net/netns/core.h
+@@ -18,6 +18,7 @@ struct netns_core {
+ 	u8	sysctl_txrehash;
+ 	u8	sysctl_tstamp_allow_data;
+ 	u8	sysctl_bypass_prot_mem;
++	u8	sysctl_virtio_net_hdr_validate;
+ 
+ #ifdef CONFIG_PROC_FS
+ 	struct prot_inuse __percpu *prot_inuse;
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c39a588d9c0a..b727607a7d10 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -128,6 +128,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <net/ip.h>
++#include <linux/virtio_net.h>
+ #include <net/mpls.h>
+ #include <net/route.h>
+ #include <linux/ipv6.h>
+@@ -2429,6 +2430,12 @@ EXPORT_SYMBOL(tcf_sw_enabled_key);
+ 
+ DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
+ EXPORT_SYMBOL(netstamp_needed_key);
++
++/* Enabled while any network namespace has net.core.virtio_net_hdr_validate
++ * set to 0.
++ */
++DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
++EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
+ #ifdef CONFIG_JUMP_LABEL
+ static atomic_t netstamp_needed_deferred;
+ static atomic_t netstamp_wanted;
+diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+index 217021eeab13..8c61892d94c6 100644
+--- a/net/core/net_namespace.c
++++ b/net/core/net_namespace.c
+@@ -401,6 +401,7 @@ static __net_init void preinit_net_sysctl(struct net *net)
+ 	net->core.sysctl_optmem_max = 128 * 1024;
+ 	net->core.sysctl_txrehash = SOCK_TXREHASH_ENABLED;
+ 	net->core.sysctl_tstamp_allow_data = 1;
++	net->core.sysctl_virtio_net_hdr_validate = 1;
+ 	net->core.sysctl_txq_reselection = msecs_to_jiffies(1000);
+ }
+ 
+diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
+index 473c162736d6..fc4e0e9e865d 100644
+--- a/net/core/sysctl_net_core.c
++++ b/net/core/sysctl_net_core.c
+@@ -18,6 +18,8 @@
+ #include <linux/slab.h>
+ #include <linux/sched/isolation.h>
+ #include <linux/hex.h>
++#include <linux/virtio_net.h>
++#include <linux/jump_label.h>
+ 
+ #include <net/ip.h>
+ #include <net/sock.h>
+@@ -693,6 +695,43 @@ static struct ctl_table net_core_table[] = {
+ 	},
+ };
+ 
++/* Protects changes to virtio_net_hdr_validate_disabled_key and each
++ * net->core.sysctl_virtio_net_hdr_validate.  The packet path reads
++ * the value without a lock.
++ */
++static DEFINE_MUTEX(virtio_net_hdr_validate_mutex);
++
++static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
++					  int write, void *buffer,
++					  size_t *lenp, loff_t *ppos)
++{
++	u8 *value = table->data;
++	u8 old, new;
++	int ret;
++
++	/* Root in a user namespace must not be able to weaken the
++	 * validation for the network namespace it controls.
++	 */
++	if (write && !capable(CAP_NET_ADMIN))
++		return -EPERM;
++
++	mutex_lock(&virtio_net_hdr_validate_mutex);
++
++	old = READ_ONCE(*value);
++	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
++	new = READ_ONCE(*value);
++	if (write && !ret && old != new) {
++		if (new)
++			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
++		else
++			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
++	}
++
++	mutex_unlock(&virtio_net_hdr_validate_mutex);
++
++	return ret;
++}
++
+ static const struct ctl_table netns_core_table[] = {
+ #if IS_ENABLED(CONFIG_RPS)
+ 	{
+@@ -752,6 +791,15 @@ static const struct ctl_table netns_core_table[] = {
+ 		.extra1		= SYSCTL_ZERO,
+ 		.extra2		= SYSCTL_ONE
+ 	},
++	{
++		.procname	= "virtio_net_hdr_validate",
++		.data		= &init_net.core.sysctl_virtio_net_hdr_validate,
++		.maxlen		= sizeof(u8),
++		.mode		= 0644,
++		.proc_handler	= virtio_net_hdr_validate_sysctl,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= SYSCTL_ONE
++	},
+ 	/* sysctl_core_net_init() will set the values after this
+ 	 * to readonly in network namespaces
+ 	 */
+@@ -816,6 +864,16 @@ static const struct ctl_table *netns_core_table_dup(struct net *net)
+ 		if (tbl[i].data == &sysctl_wmem_max)
+ 			break;
+ 
++		/* Only CAP_NET_ADMIN in the initial user namespace may
++		 * turn the validation off.  The write check in the handler
++		 * sees the writer, not the opener: a user namespace root
++		 * could open it and pass the fd on.  So it cannot be
++		 * opened for writing in a namespace that root owns.
++		 */
++		if (tbl[i].data == &init_net.core.sysctl_virtio_net_hdr_validate &&
++		    net->user_ns != &init_user_ns)
++			tbl[i].mode &= ~0222;
++
+ 		tbl[i].data += (char *)net - (char *)&init_net;
+ 	}
+ 	for (; i < table_size; ++i)
+@@ -856,6 +914,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
+ 	tbl = net->core.sysctl_hdr->ctl_table_arg;
+ 	unregister_net_sysctl_table(net->core.sysctl_hdr);
+ 	BUG_ON(tbl == netns_core_table);
++	if (!net->core.sysctl_virtio_net_hdr_validate)
++		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
+ #if IS_ENABLED(CONFIG_RPS)
+ 	kfree(net->core.rps_default_mask);
+ #endif
+-- 
+2.54.0 (Apple Git-157)
+
