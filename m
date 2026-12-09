@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813884;
-	b=fbWIcID0VBJJX7+0/jzBWVLwYE7yG43X2Lgyn1kl2lMta/zQbvV7EoqLQaEGz/gyivsi
-	 PkmRCUDEti6EYSOpnaf7dglQikf4IF81/rVQEekwZ/uzSovIj68eeBa4naSIxTqZ6Ksoh
-	 R5jYhEoM3tvojLNTLXHBf5FGT7zP79JBHABKe7bSnWw0vEucIlhtYB/bbyIMdt0DmbbGp
-	 aXXEfC+k3hojsu7mr27ZHI1uZMBjEG04L4TsIIsz74v/jLhJezIJCS4rzgJP1RPX5UMdj
-	 kZdvg8sCYh2MGnR8TKCIuOMNtlVM1czMRnGWlAJH7MvxcPdwUGYyrnlid7nIileGwGg==
+	t=1796814187;
+	b=vRAGdeATJAFL26iZi1Tkelrih1bGgq7OChVDGqJKTTR10oPtdtLH64Ybeuf5ixWSempn
+	 VTDgdNsz4ADK7X7tHH4C6OnqgJ++IX5g2oYIeFjo4TU7PoHjT/aZRJDlrR45X+iEqi5Ti
+	 S2a7V6EX/c/sx3N/OzOHCJREWyNBifmdivTo3laXAQ1cavyjr7zl/SRnsQg9Fvb9RLZ/g
+	 iNvPqJ/Ic94VXitrfVUl+4y5EEu5mJq+PQl/cU4WRWVvTXWCcwnE1UHAj5JIQmPO0cmwM
+	 21hHBBKNzODEmLHAEFJAnSridk5UiLtEBWBGwXdJQWLNXuInodDDuTFKRJjQG23vIgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813884;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=a40xyEa/VCBmDHyX1mufmVkaCcvHrn1x1nei2u8UNAM=;
-	b=Ya8mycKMDTTZx8oK9Ez8o6b1BMh2jETA+5OJod0P6R6Z8n6rZKWldCA3ljQipXAXb600
-	 /XwK/IXFr/EHPdH9suYSlDvj0gLrvGY2+Z8WwW7FYJGe6b8at2jAjHUgfiN22ZTtkTVTg
-	 WNRLNXkouJcuf6e42bUtdnFOniCO/fr+LEAGxvxVYmYjTJuGilDYWlVoN9Ss5igcgbmsS
-	 1Ibwm0JHn4JLa+ZWJMLWByCsQ7ATOm/5iFinm+KMpTr7ZfaO2XsI+L+gvPtZHHEEJbzMH
-	 aZHyi1LAnNEqlIPVdisj2uGx36uZwSelofRrAdvloW1YecV5T2X44uGbcU3s411Vy5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814187;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=yr48t7MYguN5+mB4a1G1sOltXGqooNn/iV4sGx+6PWo=;
+	b=Qm5sSrM3fNXccWjV2izIFQSSanTsPaAnXGzGiaVlBg8cmYKgWznEj4/cvRCRQb9I+7BD
+	 4+cDh8I3n7gaH5VYFLvyOFuQ2wjdIzmze7emSZhumZA0WQOf+oR2p2p4uFNzBNLbVw4cD
+	 x8Ymb0zZG0rV01Fe1+XfndapqEq09pFF+cUd0sDGcF2M9Su2GctzSXtyJgqR/RFLHj3nu
+	 oIr26x7X7w9/hV0LB6ZJymVWwjFMESGsJiJbH8gF7XE+zIGmvTQ56GAuDevPzY0cUvXER
+	 7g4ZLWo6kdaT7cAFKTZikABfv1hY9RVoKJUofwSeMackI9uSmEg8cI9uCiyHqnZZyGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNGoITYU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A7JP2fN3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0A7606A32F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 10:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B1A606A330
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:03:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B1A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNGoITYU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363A81F0092B;
-	Wed,  9 Dec 2026 10:58:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796813883;
-	bh=a40xyEa/VCBmDHyX1mufmVkaCcvHrn1x1nei2u8UNAM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eNGoITYUfdVYz/YoDVKhnyVC7XQV2aytq4Z2L9Z5RGcvb3vaRdjSCno0NG9s7leqK
-	 XH6BFj5RdArfoA1rh7DE5fjPoawQzzxPjma+cURRoV2qDJm5f/bng3cZIy7a4uQZsE
-	 9a1J14YTrQYM6UQUhnz5R+y0/aObZjOhXkr2CSf62KawJ+oNmsuZejGaNvuWzJusQL
-	 mujqQ2XViYfjOgsVjfBjFaOGIpJIMmH6qpG6arAWpxDZAuIvF4I3+QXRIYjwLv9vWU
-	 G7DZgEx6huYMAL5zUaScwoQDWWlWeJWMGkH4D6/Nm8ZY34JheUMXmuYelOnJEiXQFp
-	 qomwkShPaRj5Q==
-Subject: Re: [PATCH net-next] tcp: make tcp_timewait_state_process() drop
- monitor friendly
-From: netdev-bot+sashiko@kernel.org
-To: jiayuan.chen@linux.dev
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
-Date: Wed, 09 Dec 2026 10:58:02 +0000
-Message-ID: <179681388265.3148.8748584531483119769@kernel.org>
-In-Reply-To: <20261208105508.315881-1-jiayuan.chen@linux.dev>
-References: <20261208105508.315881-1-jiayuan.chen@linux.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A7JP2fN3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796814186;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yr48t7MYguN5+mB4a1G1sOltXGqooNn/iV4sGx+6PWo=;
+	b=A7JP2fN3HbpZfcghia1ulzGJjvHkGGg/ny4a0IbLa9Tq4EjUAzLkDWlN1Yk6TAcefXhef8
+	T1DpnMKvvpa+89d3sQkhJ+h+EFO2lc2FW/SuswcBZYkLZpE071Qnxl9zBpTiD+lV3mJ7IP
+	NjWd3eUR5Lii0pHh5tzTYF3TgNgsV8o=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-518-SANqUpQ6OQK5rJHfBrzG2w-1; Wed,
+ 9 Dec 2026 11:03:00 +0000
+X-MC-Unique: SANqUpQ6OQK5rJHfBrzG2w-1
+X-Mimecast-MFC-AGG-ID: SANqUpQ6OQK5rJHfBrzG2w_1796814177
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4A5391800BC3;
+	Wed,  9 Dec 2026 11:02:56 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D31DB19560AB;
+	Wed,  9 Dec 2026 11:02:48 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	aleksander.lobakin@intel.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	henry.w.tieman@intel.com,
+	anirudh.venkataramanan@intel.com,
+	michal.swiatkowski@linux.intel.com,
+	jbrandeb@kernel.org,
+	preethi.banala@intel.com,
+	kiran.patil@intel.com,
+	dan.nowlin@intel.com,
+	stephen@networkplumber.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	alexander.nowlin@intel.com,
+	aleksandr.loktionov@intel.com,
+	ivecera@redhat.com
+Subject: Re: [PATCH net v2 01/10] ice: replay UDP tunnel ports after a core or global reset
+Date: Wed,  9 Dec 2026 12:02:39 +0100
+Message-ID: <20261209110246.1130521-1-poros@redhat.com>
+In-Reply-To: <179676855713.3148.7556078167147902437@kernel.org>
+References: <20261207102028.1027184-2-poros@redhat.com> <179676855713.3148.7556078167147902437@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,87 +104,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Tue, 08 Dec 2026 22:22:37 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Does this call come too late in ice_rebuild()?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+[...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> The same thing happened before this patch, because the ports were never
+> restored at all. But the patch is meant to make tunnel offloads survive
+> these resets. With the call placed here, the configuration that uses
+> tunnel rules still breaks.
 
-- [Medium] The fix is incomplete for RSTs that kill a timewait socket.
+Agreed that this is not new. On E810 with a tc flower drop rule on a
+VXLAN device, a CORER ends in "replay VSI failed, error -5" and "Rebuild
+failed" on the parent kernel and with the series alike. The patch does
+not touch the filter replay. It restores the ports for the parser, which
+is the case from the commit message. Replaying the ports ahead of the
+VSI rebuild reorders the rebuild and needs testing with offloaded tunnel
+filters, so I will send it as a follow-up.
 
---
+> [Severity: High]
+> Can this race with udp_tunnel_nic_unregister() and access a freed
+> struct udp_tunnel_nic?
 
-tcp: make tcp_timewait_state_process() drop monitor friendly
+[...]
 
-This patch sets *drop_reason to SKB_CONSUMED in
-tcp_timewait_state_process() in two cases: when a FIN moves a FIN_WAIT2
-timewait socket into TIME_WAIT, and when an RST kills a FIN_WAIT2 timewait
-socket. As a result, sk_skb_reason_drop() calls trace_consume_skb() for
-these packets instead of reporting them as NOT_SPECIFIED drops.
+> Is that accurate? Commit 1ead7501094c replaced RTNL with utn->lock for
+> serializing table operations. It does not seem to protect the lifetime of
+> utn when the caller does not hold RTNL.
 
-> diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
-> index 934012cdac276..9def69562231d 100644
-> --- a/net/ipv4/tcp_minisocks.c
-> +++ b/net/ipv4/tcp_minisocks.c
-> @@ -143,8 +143,10 @@ tcp_timewait_state_process(struct inet_timewait_sock *tw, struct sk_buff *skb,
->  			return tcp_timewait_check_oow_rate_limit(
->  				tw, skb, LINUX_MIB_TCPACKSKIPPEDFINWAIT2);
->  
-> -		if (th->rst)
-> +		if (th->rst) {
-> +			*drop_reason = SKB_CONSUMED;
->  			goto kill;
-> +		}
+Correct, and kernels before v6.17 still have the ASSERT_RTNL() in
+__udp_tunnel_nic_reset_ntf(). v3 takes rtnl_lock around the call, the
+way i40e_rebuild() does, and its commit message no longer has that
+sentence.
 
-[Severity: Medium]
-Does this cover every RST that kills a timewait socket? The assignment is
-made only on the FIN_WAIT2 jump to kill:. The kill: label itself is inside
-the real TIME_WAIT branch of tcp_timewait_state_process():
+> [Severity: Low]
+> Should this replay be skipped if the PF fell into safe mode earlier in the
+> same rebuild?
 
-	if (!paws_reject &&
-	    (TCP_SKB_CB(skb)->seq == rcv_nxt &&
-	     (TCP_SKB_CB(skb)->seq == TCP_SKB_CB(skb)->end_seq || th->rst))) {
-		...
-		if (th->rst) {
-			...
-			if (!READ_ONCE(twsk_net(tw)->ipv4.sysctl_tcp_rfc1337)) {
-kill:
-				inet_twsk_deschedule_put(tw);
-				return TCP_TW_SUCCESS;
-			}
+v3 adds the check.
 
-Consider an in-window RST that reaches a socket already in the TIME_WAIT
-substate, with no PAWS reject, no PSP drop and the default
-sysctl_tcp_rfc1337 == 0. Control falls straight into kill: and
-*drop_reason is never set.
+pw-bot: cr
 
-tcp_v4_rcv() then gets to discard_it and does:
-
-	SKB_DR_OR(drop_reason, NOT_SPECIFIED);
-	sk_skb_reason_drop(sk, skb, drop_reason);
-
-so this RST is still reported through kfree_skb with reason
-NOT_SPECIFIED. tcp_v6_rcv() does the same.
-
-The header comment of the function treats this as a normal close:
-
- * * When TIME-WAIT socket receives RST, it means that another end
- *   finally closed and we are allowed to kill TIME-WAIT too.
-
-Could the assignment go right after the kill: label instead, so that one
-line covers both the FIN_WAIT2 and the TIME_WAIT RST paths?
-
->  
->  		if (th->syn && !before(TCP_SKB_CB(skb)->seq, rcv_nxt))
->  			return TCP_TW_RST;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208105508.315881-1-jiayuan.chen%40linux.dev
