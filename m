@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.208
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847400;
-	b=HYZ98zIgMaw5gA6rBK6TL1FsWwPEpDF0ScYFtAYBpBSaPJyw6cV8z5eDjUzVlwgrp8iZ
-	 jWCjRFYFauws9a1wkVB+I3v/JV5Sfr1GFIVEhzPzOT2SUqJG1q8G23aDVM7FKOrPGND72
-	 aeL+0N1kTE5LUw41sCtoXxqQbx+rQDpCvUosdrBVbOgq1F5snczRD2IqyjBPsc+VVMZLD
-	 utg9vmzsDmef0J7U2JVZy2mgC64KIaFG3OstmJOQja1bZT1G+B6jZr6Tuk1aXLa0Fe7f2
-	 wN0l0JvbjqH8XaggrUsTaWeD98gblCp2viTtLhQ82CylnHtPIb78UEOOlwykTtg6Oog==
+	t=1796847445;
+	b=RCryIAxAfzO46fqGUaX6qozsCU9zdy8zbjQdGoEbfH5sA3wicSgT327W2Ej+7bpTkRyb
+	 vP5Q6riNfVvJ2L7DbXB8z0EgpMJG/JmJDyi66LJzWvH8uhGLdxXuT86eNEssF+3tdakhu
+	 CsGK/QURIPayb2XToHeqbYpQ7Szk4aTsAsPlI0rL+kHS88HHIMib7phZ+v1dGx4ix6ct3
+	 7Nc8z/WmI6lDl4Zsa2AueOJ6QvOhiB5KGD1OwpbcN3wtphc1TL+hU4OiZH3zNsmTgP2IY
+	 PfzhI+Ny78QmSY1WM4KhEbVfAMaOusjfEG1QGIicivsPq3S3Le2LTx8L1f283w83WdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847445;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=21bPoqJHsw5bOAhYn8O37zifCkNj1SF9uEzWbkJ7sz0=;
-	b=NKj8e5stK4r7e7867Gf5kuoatp5kSmgPeOx3u5ru48ojprTSR8KDDSVg6MkHQ/86iV19
-	 yxKjfHTxj6FNT0gvNoKA0nxWhF36RyFOi1t2BG6VMXEatDrp0jBpuLDIwVsskj9AUnXjP
-	 qijjhrhBHcggYzooNuEdyBQ+kzPh/W4sf9U3/0DHSGYoi098MD/8d1W9pOxHFBlsHMf3q
-	 bNw+7DaYj3Q8YCliLzoGAAQgk4diBxskHDTXGoYO8+lyk7DWR48R9CeNvqD8S1jvtfWyu
-	 mPJDIt2c6bfHAl9iR9xqTMpuDvQIZ3z5sDixia0vCD237aeecNUpVTFR4isbXyVonYA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:X-DetectorID-Processed:
+	 Content-Type;
+	bh=7p5rkA3i8BCY4K0rGxIMT9YRpRyMH6ETX53gLcqCNcs=;
+	b=oWl1jZ0d8mrzrEMkHQdUqnC8GWLPCVj+fc37z4VpqlMnvBwPljPzo1nxKL6dIeO9vOwT
+	 YOKSXUgldrWmWgD1Urxl32TWU1dShli5cn8asOiqKxcA7P3RO0Yn2cYAtSIshQOYSplh/
+	 wgTWRT146A38YZNHeQ7QZP8eadTcJFKVjtIP9Z86HkhJ5yh0rgH2sb+uzgMWQEoxBuHi3
+	 NhsewPYoyK9VMlGVRonsnc608nTinjGTXuAX3yyQgw3FRGEkQ2/GYCylSVOR4am6DE/gE
+	 E5v3c8qW11PG7ei4ALbP6P1EWJTSwnTHngPI4SsqcgPwZGWvD2A6/8o5GlV6rF0yn/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.208
-Received: from mail-oi1-f208.google.com (mail-oi1-f208.google.com [209.85.167.208])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5LAEYmg;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E042606A32F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E042606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f208.google.com with SMTP id 5614622812f47-55bf11583d9so360291b6e.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:16:40 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CCA606A33C
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 20:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CCA606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=h5LAEYmg
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so901361a91.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:17:24 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847399; x=1797452199;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=1e100.net; s=20260707; t=1796847444; x=1797452244;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7p5rkA3i8BCY4K0rGxIMT9YRpRyMH6ETX53gLcqCNcs=;
+        b=orbPgKcgDCZeLb/M28si/0AAft8h9JPxkr2f51AJW97PQzGzSZ5iSW8FFiwQ7eleLR
+         HQh1wPZXpFZDge1YtzCdzkytV+YtdH34Wf0kimo0W4l7nIwT3YlgKvJSrDLgFakyjl5D
+         VfjD1UMoP8/7zXLiY+oEnPa2xB+JwYuEeISuslSlOxb+zikvo/izYt58j3F3m/8ajrKy
+         11H6XQpZFo8uGoHofF9JzMSsb68VQ7DoLhTODaVzplHBGM2vhXiaUnPWDIggVbZVS95M
+         JApjexLBvrxz3eISTEiyAhpmy5PMI35vHDW4D1SHiNoTXKb04iILdU95NDz94DXbDxp8
+         TyTA==
+X-Forwarded-Encrypted: i=1; AL+hErFLFB7WXsfCZKYM2e7090dh1TX+6CJDH2K8tFnMtycqnSpXQ7Z707omaZQ+wpDGTLMrvkCiV+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8bGwSqlphiDfg/oCl+nKmD+/kSLEEdziXVK18tHrK29fT0nYb
+	CBfktIIVTUlmEY4bmStqve0nWCSe3dcbY2IOvgmRh0R8ENgERmNkbH6YNyBagCGHaRv87d3jm9g
+	dI/Xb5kHKeKWwnZulJIOI4PEQhFUsU4ZFE2+q13MuYy52tzl//g9HqywO9TMOPSxleQ0chGYPMI
+	s0pteMYQU2Fiam+/0vW8uP9YCJ9SU3xP3U6LQDgcI9jJ7JsNosUcYF52poWAZnxsphsTlIiGwhN
+	tUtCu12UWM=
+X-Gm-Gg: AZFdTZc1jJuKY41x52OYeeKAtXxKyfR0DJz48/26zzlTd3ISMlLe+EfoioVxJxv0bkH
+	YlYB/+IiWCLJNg0aiCSHLy9yMpfDGIQRisYWM2WuLYOBhOf8DOag3F2+kOF/aqB996NXWgqh6dt
+	weJflKpoxqX3+H6qdta8N/u7r/+m0OlL7e4kZcuVRQxLRjP3n66JM7dAEA2zAGoweGqmKdqXPij
+	ebGVcKjtKxiW4W7JfBvgt3R5kWQ2cPNbvUts99vvFBZ9u91lRyK0iT9Z35vDeWgrP9Ll2BsDrTH
+	eJF8pwtZ/F6hl0enycaKVzbrKIMmCQNW5QVw09pZthIqec72Mf7/uLiA6zqgDzGELJLTDjsuA6n
+	2U9UfXtceCuc9K00qX09X6d9UG1sjG/8d5T5aaXErx+6sWwRtwy6KbsnlFuHgCsVITCntWTn3nW
+	/usJxgcZGADcgNsNMi5RlrgzVSZkzn2lBjZmspJw==
+X-Received: by 2002:a17:90b:3b47:b0:3b0:ab34:afc8 with SMTP id 98e67ed59e1d1-3b86f3cccccmr4177864a91.20.1796847444368;
+        Wed, 09 Dec 2026 12:17:24 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89cf61dc8sm265881a91.0.2026.12.09.12.17.23
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 09 Dec 2026 12:17:24 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c52763ecaa5so81194666b.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 12:17:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796847442; x=1797452242; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=21bPoqJHsw5bOAhYn8O37zifCkNj1SF9uEzWbkJ7sz0=;
-        b=B6UVMHS4wpuYM9vAqgU3myzkZSa09g/Vnj/LioVoFRoemaEmsT6lhZ1xfX0F8t5LuI
-         Ok7qvf47lYyQQT0H3pBh841hMj0MX/8nCydEdyT1rFSxmHHLzv5qJnjIBJAGoIeDo7qf
-         jfvgxvAXU8E7Nv0ZP+tTxopa6Qw469idHOPh5orsDj7cfzpv76kHxDEd4059Dm3HD2rd
-         LlAv4gNQIJIzaC/pOeH7TR/Aex/44/WL3QlKIavvRkNdF3oCZJuFI6YVfuRQHcCuwtGo
-         4ceANb3dUtqO+iwaz2l3iHWdMeBfcc2uaeeULPpy87ugggxY3x7zqSgIBgvLKLvIkMEs
-         8Xlw==
-X-Forwarded-Encrypted: i=1; AL+hErGdqJYs+aXaAI8bmc1MOWVKgDutTErV5uiScvHBiV2yMv6TnTpyqd/PRmS5mpiu08s5PdPiaYo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8x4tjwsbo2IeGbSxwhFta3DMhXK7kRE5LM0GH7EAUSSGiQ1Vhy
-	G4vRNXxyn5AFqkRNWUOnUiLEuWIklGdgl3H6DtElavQaGUr31wgUbds3qwh8pgOKFv7VA/w2Rd4
-	ZLB2Gr0WjKFTLN7fVITf7EUt339+yyh5VV9aUrts5Jux+h9Xpao4/cD+Ll9E=
+        bh=7p5rkA3i8BCY4K0rGxIMT9YRpRyMH6ETX53gLcqCNcs=;
+        b=h5LAEYmgFhtful6ktsreROSNZCnI3ViPLOCgxOBQiBIhJlH0IDWNffI28KxYXXTo7f
+         8tlj3MK4Tiyglu/MVAR/0SWWNkiMgKNzoqdwAA6u/s71cePlVi9gwK+C00LNS5h/INm/
+         1MA5FUSi1HX1qYGRT4MT/GI0eLsSKE7sdaf/8=
+X-Forwarded-Encrypted: i=1; AL+hErEvVpXSAO4RDiMIjbgzWjuCZ5iL0EXjeXhENmKnXqzwT1TtYsPUjxZ4S2l2RunZzTMyCdMW7rU=@vger.kernel.org
+X-Received: by 2002:a17:907:60d1:b0:c25:504a:1e25 with SMTP id a640c23a62f3a-c559644b93emr294852166b.13.1796847442221;
+        Wed, 09 Dec 2026 12:17:22 -0800 (PST)
+X-Received: by 2002:a17:907:60d1:b0:c25:504a:1e25 with SMTP id
+ a640c23a62f3a-c559644b93emr294851166b.13.1796847441814; Wed, 09 Dec 2026
+ 12:17:21 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,199 +98,188 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a1f:b0:4dd:f8bb:e1bd with SMTP id
- 5614622812f47-57faaf1206dmr573055b6e.13.1796847399552; Wed, 09 Dec 2026
- 12:16:39 -0800 (PST)
-Date: Wed, 09 Dec 2026 12:16:39 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b19b727.632e6a64.1258a2.0002.GAE@google.com>
-Subject: [syzbot] [net?] possible deadlock in posix_clock_register
-From: syzbot <syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com>
-To: 25031212117@stu.xidian.edu.cn, 26031212468@stu.xidian.edu.cn, 
-	andrew+netdev@lunn.ch, byu@xidian.edu.cn, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, pabeni@redhat.com, richardcochran@gmail.com, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org
+References: <20261207223627.1713589-1-joe@dama.to> <179677014147.3148.6877685575941883901@kernel.org>
+ <axmY34PbZOk3zLq2@devvm20253.cco0.facebook.com>
+In-Reply-To: <axmY34PbZOk3zLq2@devvm20253.cco0.facebook.com>
+From: Michael Chan <michael.chan@broadcom.com>
+Date: Wed, 9 Dec 2026 12:17:10 -0800
+X-Gm-Features: Aa3M54onLDC0EmQZyD6WD1C-Z9pm4yXOxt84OVsSHjtIQwvodGedSWSHtUqO0GQ
+Message-ID: <CACKFLimRaUpfmEzbLNSBPV+mwXs9Kxrvj5A893R4qc40mwWxig@mail.gmail.com>
+Subject: Re: [PATCH net] bnxt_en: Re-arm the NQ after a netpoll poll
+To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, 
+	michael.chan@broadcom.com, pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, bjorn@kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000872b190662392547"
+
+--000000000000872b190662392547
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Wed, Dec 9, 2026 at 10:07=E2=80=AFAM Joe Damato <joe@dama.to> wrote:
+>
+> On Tue, Dec 08, 2026 at 10:49:01PM +0000, netdev-bot+sashiko@kernel.org w=
+rote:
+> > [Severity: Medium]
+> > Does this arm the NQ on every netpoll poll, including idle polls where
+> > raw_cons =3D=3D cpr->cp_raw_cons? Before this patch, an idle budget 0 p=
+oll
+> > wrote no NQ doorbell at all.
+> >
+> > This could matter in the driver-internal close path. __bnxt_close_nic()
+> > stops TX first, then tears down the rings, and only disables NAPI after
+> > that:
+> >
+> > __bnxt_close_nic()
+> >     bnxt_tx_disable(bp);
+> >     ...
+> >     bnxt_shutdown_nic(bp, irq_re_init);
+> >         bnxt_hwrm_ring_free()
+> >             bnxt_disable_int_sync(bp);
+> >             /* NQs are then freed in firmware */
+> >     ...
+> >     bnxt_disable_napi(bp);
+> >
+> > This close path runs from the reset task, from ethtool ring and channel
+> > changes, and from the FW reset close. None of these take
+> > npinfo->dev_lock, and netif_running() stays true throughout.
+> >
+> > With a netconsole bound to a P5+ device, the TX queues are stopped at
+> > this point. __netpoll_send_skb() then calls netpoll_poll_dev() over and
+> > over, which reaches bnxt_poll_p5(napi, 0) while NAPI is still enabled.
+> >
+> > Could a netpoll poll in that window re-arm an NQ that
+> > bnxt_disable_int_sync() has just disarmed?
 
-syzbot found the following issue on:
+I think this is actually not an issue for TX/RX rings.  When we call
+bnxt_disable_int_sync() in bnxt_hwrm_ring_free(), the TX/RX/RX AGG
+rings have been freed already.  That means we have seen the last entry
+(HWRM_DONE) in the corresponding completion rings.  These completion
+rings will not generate any more NQEs, so netpoll should not see any
+more NQEs at this point.
 
-HEAD commit:    9506959bd8b3 Add linux-next specific files for 20261208
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=12c0e96d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=24a25f9b22c289ac
-dashboard link: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+The one remaining source of NQEs is the async events from the FW.  I
+need to check if async events are still possible at this point.  Async
+events only go to the first NQ.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+>
+> I think this is real. I dunno. Maybe a v2 would look like:
+>
+>   if (raw_cons !=3D cpr->cp_raw_cons) {
+>           cpr->cp_raw_cons =3D raw_cons;
+> -         BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
+> +         if (budget)
+> +                 BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
+> +         else
+> +                 BNXT_DB_NQ_ARM_P5(&cpr->cp_db, raw_cons);
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/513b1b69b6c5/disk-9506959b.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d880f3e7f370/vmlinux-9506959b.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/b72999269b4b/bzImage-9506959b.xz
+I think this looks right mainly to fix Sashiko's first issue.  We
+don't want to arm the NQ if IRQs aren't supposed to be enabled (e.g.
+in busy polling mode).  I think this is the right fix, regardless of
+whether we still get async events on NQ 0 during close.
 
-The issue was bisected by AI to:
+--000000000000872b190662392547
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-commit 8db547d3ecd3a1ca528839c43a37371330835eea
-Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Date:   Mon Nov 16 03:28:53 2026 +0000
-
-    posix-clock: Initialize cdev state before publishing
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=cb160e8d-aae4-4d61-9f1b-afb723b0c797
-
-AI-generated root cause summary:
-In drivers/ptp/ptp_vclock.c, ptp_vclock_register() calls
-ptp_vclock_set_subclass() to assign the PTP_LOCK_VIRTUAL lockdep subclass to the
-virtual clock's posix_clock.rwsem only after ptp_clock_register() returns.
-Inside ptp_clock_register(), posix_clock_register() initializes clk->rwsem with
-the default subclass (PTP_LOCK_PHYSICAL) and, if cdev_device_add() fails,
-immediately acquires down_write(&clk->rwsem) to mark clk->zombie = true while
-the caller n_vclocks_store() still holds the parent physical clock's
-ptp->n_vclocks_mux. Because the virtual clock's rwsem still shares the physical
-clock's lockdep class at that point, lockdep flags a circular dependency against
-the physical clock's clock_settime() path (&clk->rwsem -> &ptp->n_vclocks_mux).
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8814eb62f4237492f201
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
-
-ptp3 unable to add device 244:3
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L      
-------------------------------------------------------
-syz.2.1824/15616 is trying to acquire lock:
-ffff8880269b6128 (&clk->rwsem){++++}-{4:4}, at: posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
-
-but task is already holding lock:
-ffff88802ddd48b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x103/0x940 drivers/ptp/ptp_sysfs.c:219
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #1 (&ptp->n_vclocks_mux){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       ptp_vclock_in_use drivers/ptp/ptp_private.h:123 [inline]
-       ptp_clock_freerun drivers/ptp/ptp_private.h:140 [inline]
-       ptp_clock_settime+0x17c/0x290 drivers/ptp/ptp_clock.c:100
-       pc_clock_settime+0x243/0x2b0 kernel/time/posix-clock.c:308
-       __do_sys_clock_settime kernel/time/posix-timers.c:1152 [inline]
-       __se_sys_clock_settime kernel/time/posix-timers.c:1136 [inline]
-       __x64_sys_clock_settime+0x253/0x2a0 kernel/time/posix-timers.c:1136
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&clk->rwsem){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1631
-       posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
-       ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
-       ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
-       n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&ptp->n_vclocks_mux);
-                               lock(&clk->rwsem);
-                               lock(&ptp->n_vclocks_mux);
-  lock(&clk->rwsem);
-
- *** DEADLOCK ***
-
-locks held by syz.2.1824/15616: 5, on CPU#0:
- #0: ffff88807ecd8d30 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x118/0x160 fs/file.c:1435
- #1: ffff88802c7ec478 (sb_writers#7){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2785 [inline]
- #1: ffff88802c7ec478 (sb_writers#7){.+.+}-{0:0}, at: vfs_write+0x22b/0xba0 fs/read_write.c:668
- #2: ffff88807dc97c80 (&of->mutex){+.+.}-{4:4}, at: kernfs_fop_write_iter+0x1e0/0x610 fs/kernfs/file.c:342
- #3: ffff88802dbce1e8 (kn->active#59){.+.+}-{0:0}, at: kernfs_get_active_of fs/kernfs/file.c:73 [inline]
- #3: ffff88802dbce1e8 (kn->active#59){.+.+}-{0:0}, at: kernfs_fop_write_iter+0x22f/0x610 fs/kernfs/file.c:343
- #4: ffff88802ddd48b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x103/0x940 drivers/ptp/ptp_sysfs.c:219
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 15616 Comm: syz.2.1824 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- down_write+0x91/0x200 kernel/locking/rwsem.c:1631
- posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f915c1a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f915d008028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007f915c436098 RCX: 00007f915c1a9c99
-RDX: 0000000000000034 RSI: 00002000000008c0 RDI: 0000000000000005
-RBP: 00007f915c23b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f915c436130 R14: 00007f915c436098 R15: 00007fffdb7850b8
- </TASK>
-failed to create posix clock
-ptp ptp0: delete virtual clock ptp2
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+MIIVWQYJKoZIhvcNAQcCoIIVSjCCFUYCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
+ghLGMIIGqDCCBJCgAwIBAgIQfofDCS7XZu8vIeKo0KeY9DANBgkqhkiG9w0BAQwFADBMMSAwHgYD
+VQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSNjETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UE
+AxMKR2xvYmFsU2lnbjAeFw0yMzA0MTkwMzUzNTNaFw0yOTA0MTkwMDAwMDBaMFIxCzAJBgNVBAYT
+AkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBS
+NiBTTUlNRSBDQSAyMDIzMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwjAEbSkPcSyn
+26Zn9VtoE/xBvzYmNW29bW1pJZ7jrzKwPJm/GakCvy0IIgObMsx9bpFaq30X1kEJZnLUzuE1/hlc
+hatYqyORVBeHlv5V0QRSXY4faR0dCkIhXhoGknZ2O0bUJithcN1IsEADNizZ1AJIaWsWbQ4tYEYj
+ytEdvfkxz1WtX3SjtecZR+9wLJLt6HNa4sC//QKdjyfr/NhDCzYrdIzAssoXFnp4t+HcMyQTrj0r
+pD8KkPj96sy9axzegLbzte7wgTHbWBeJGp0sKg7BAu+G0Rk6teO1yPd75arbCvfY/NaRRQHk6tmG
+71gpLdB1ZhP9IcNYyeTKXIgfMh2tVK9DnXGaksYCyi6WisJa1Oa+poUroX2ESXO6o03lVxiA1xyf
+G8lUzpUNZonGVrUjhG5+MdY16/6b0uKejZCLbgu6HLPvIyqdTb9XqF4XWWKu+OMDs/rWyQ64v3mv
+Sa0te5Q5tchm4m9K0Pe9LlIKBk/gsgfaOHJDp4hYx4wocDr8DeCZe5d5wCFkxoGc1ckM8ZoMgpUc
+4pgkQE5ShxYMmKbPvNRPa5YFzbFtcFn5RMr1Mju8gt8J0c+dxYco2hi7dEW391KKxGhv7MJBcc+0
+x3FFTnmhU+5t6+CnkKMlrmzyaoeVryRTvOiH4FnTNHtVKUYDsCM0CLDdMNgoxgkCAwEAAaOCAX4w
+ggF6MA4GA1UdDwEB/wQEAwIBhjBMBgNVHSUERTBDBggrBgEFBQcDAgYIKwYBBQUHAwQGCisGAQQB
+gjcUAgIGCisGAQQBgjcKAwwGCisGAQQBgjcKAwQGCSsGAQQBgjcVBjASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBQAKTaeXHq6D68tUC3boCOFGLCgkjAfBgNVHSMEGDAWgBSubAWjkxPioufi
+1xzWx/B/yGdToDB7BggrBgEFBQcBAQRvMG0wLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9i
+YWxzaWduLmNvbS9yb290cjYwOwYIKwYBBQUHMAKGL2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5j
+b20vY2FjZXJ0L3Jvb3QtcjYuY3J0MDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jcmwuZ2xvYmFs
+c2lnbi5jb20vcm9vdC1yNi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUAA4IC
+AQCRkUdr1aIDRmkNI5jx5ggapGUThq0KcM2dzpMu314mJne8yKVXwzfKBtqbBjbUNMODnBkhvZcn
+bHUStur2/nt1tP3ee8KyNhYxzv4DkI0NbV93JChXipfsan7YjdfEk5vI2Fq+wpbGALyyWBgfy79Y
+IgbYWATB158tvEh5UO8kpGpjY95xv+070X3FYuGyeZyIvao26mN872FuxRxYhNLwGHIy38N9ASa1
+Q3BTNKSrHrZngadofHglG5W3TMFR11JOEOAUHhUgpbVVvgCYgGA6dSX0y5z7k3rXVyjFOs7KBSXr
+dJPKadpl4vqYphH7+P40nzBRcxJHrv5FeXlTrb+drjyXNjZSCmzfkOuCqPspBuJ7vab0/9oeNERg
+nz6SLCjLKcDXbMbKcRXgNhFBlzN4OUBqieSBXk80w2Nzx12KvNj758WavxOsXIbX0Zxwo1h3uw75
+AI2v8qwFWXNclO8qW2VXoq6kihWpeiuvDmFfSAwRLxwwIjgUuzG9SaQ+pOomuaC7QTKWMI0hL0b4
+mEPq9GsPPQq1UmwkcYFJ/Z4I93DZuKcXmKMmuANTS6wxwIEw8Q5MQ6y9fbJxGEOgOgYL4QIqNULb
+5CYPnt2LeiIiEnh8Uuh8tawqSjnR0h7Bv5q4mgo3L1Z9QQuexUntWD96t4o0q1jXWLyrpgP7Zcnu
+CzCCBYMwggNroAMCAQICDkXmuwODM8OFZUjm/0VRMA0GCSqGSIb3DQEBDAUAMEwxIDAeBgNVBAsT
+F0dsb2JhbFNpZ24gUm9vdCBDQSAtIFI2MRMwEQYDVQQKEwpHbG9iYWxTaWduMRMwEQYDVQQDEwpH
+bG9iYWxTaWduMB4XDTE0MTIxMDAwMDAwMFoXDTM0MTIxMDAwMDAwMFowTDEgMB4GA1UECxMXR2xv
+YmFsU2lnbiBSb290IENBIC0gUjYxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2Jh
+bFNpZ24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCVB+hzymb57BTKezz3DQjxtEUL
+LIK0SMbrWzyug7hBkjMUpG9/6SrMxrCIa8W2idHGsv8UzlEUIexK3RtaxtaH7k06FQbtZGYLkoDK
+RN5zlE7zp4l/T3hjCMgSUG1CZi9NuXkoTVIaihqAtxmBDn7EirxkTCEcQ2jXPTyKxbJm1ZCatzEG
+xb7ibTIGph75ueuqo7i/voJjUNDwGInf5A959eqiHyrScC5757yTu21T4kh8jBAHOP9msndhfuDq
+jDyqtKT285VKEgdt/Yyyic/QoGF3yFh0sNQjOvddOsqi250J3l1ELZDxgc1Xkvp+vFAEYzTfa5MY
+vms2sjnkrCQ2t/DvthwTV5O23rL44oW3c6K4NapF8uCdNqFvVIrxclZuLojFUUJEFZTuo8U4lptO
+TloLR/MGNkl3MLxxN+Wm7CEIdfzmYRY/d9XZkZeECmzUAk10wBTt/Tn7g/JeFKEEsAvp/u6P4W4L
+sgizYWYJarEGOmWWWcDwNf3J2iiNGhGHcIEKqJp1HZ46hgUAntuA1iX53AWeJ1lMdjlb6vmlodiD
+D9H/3zAR+YXPM0j1ym1kFCx6WE/TSwhJxZVkGmMOeT31s4zKWK2cQkV5bg6HGVxUsWW2v4yb3BPp
+DW+4LtxnbsmLEbWEFIoAGXCDeZGXkdQaJ783HjIH2BRjPChMrwIDAQABo2MwYTAOBgNVHQ8BAf8E
+BAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUrmwFo5MT4qLn4tcc1sfwf8hnU6AwHwYD
+VR0jBBgwFoAUrmwFo5MT4qLn4tcc1sfwf8hnU6AwDQYJKoZIhvcNAQEMBQADggIBAIMl7ejR/ZVS
+zZ7ABKCRaeZc0ITe3K2iT+hHeNZlmKlbqDyHfAKK0W63FnPmX8BUmNV0vsHN4hGRrSMYPd3hckSW
+tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
+2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
+phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
+a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
+ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
+07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
+SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
+rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGjzCCBHeg
+AwIBAgIMZh03KTi4m/vsqWZxMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
+ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
+MDIzMB4XDTI1MDYyMDEzNDk1NloXDTI3MDYyMTEzNDk1NlowgdcxCzAJBgNVBAYTAlVTMRMwEQYD
+VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
+MDExNzENMAsGA1UEBBMEQ2hhbjEQMA4GA1UEKhMHTWljaGFlbDEWMBQGA1UEChMNQlJPQURDT00g
+SU5DLjEiMCAGA1UEAwwZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTEoMCYGCSqGSIb3DQEJARYZ
+bWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+AKkz4mIH6ZNbrDUlrqM0H0NE6zHUgmbgNWPEYa5BWtS4f4fvWkb+cmAlD+3OIpq0NlrhapVR2ENf
+DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
+qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
+5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
+rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
+oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
+Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
+BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
+IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
+FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
+hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
+BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
+HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
+qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
+2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
+K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
+H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
+Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
+WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
+q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
+2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
+bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
+R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
+ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
+MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCAgEQwn
+HB78oihQ5tSYF2vGkZhoj3ewq9Et4KnAiAgl6TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjEyMDkyMDE3MjJaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
+MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
+SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBuxmiNTFbhLU1ZNQn/rG1rUd8tCmfJvV8sZwSzvuPx
+FxQEVDdWDKKNNQ8MOxMgmzmlsyfmB1BuNCMInD9pXcCZRwdzcYKg9WqxPnosqJdE9+EAq/MKP2bD
+6zB/yiUfFrVjYYCuCzq8eVvpi9Z4OXqBIcYx3fml9zNv3YeKD1SA9in4x69c0WeqsjfoXcnkT90i
+8lBPOfnM/TGYjCd6CmOZJ5jRDEPTWAeyJLxVXWMOYJNHz+R1yXnvTn5INBdD7HtAB/0H7hOpDaTR
+ZIoJh8u6SchLad+4KFLrrnU2QYgGDIhitb0fmfOZsrvG6vLJu8MVc48tv1hHG+tMYVXTyUWi
+--000000000000872b190662392547--
