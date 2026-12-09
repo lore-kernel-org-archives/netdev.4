@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841324;
-	b=hwf82VQ1DMK7lnrfcofYq8URQUMnL2b1d1KV6irJ8gJo4TL8v0tuRUXd1Ng7b1qhOg00
-	 TAYFGOSpcuPiKS090GA0nB/SOccJw6S4PBSdkHsmUnkVx+l3CgGoyStWDhQk3OQUVw3LY
-	 97ulB5NW5HUdo8FEYsYaU3QW69HWY68CwLPu2DISYp+PyAgoeMVuT1Iu8ksbz4vp/HPwW
-	 97YesN92R2eqPKIncjE/e+t4uqbNeR2u9oZYMN8elF4ZpwRyyxYsHIXUmqVEVwYQppTtY
-	 NB6soX86wE1Fhzep/NovHUK9mOSPV8iw6w7OA39Hx9gnTL53tIn282+C9Co5yyijvww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841324;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PJWC+CSn9kywAjc7rHrVYQv2gr4zqJ11uFy53KOg2H8=;
-	b=28JohkvbTz1V36bTC8EXpkiAj3BTma4QVha+bKbr995uWn2EKBz/sQc2Kn+kvFWAG04y
-	 AkaWP44MJ9H9Ca7mB8IW/3zdZYgR60Arnr+IwxFio9vRskmE7q9wAWstlnNNzpKUGVqF8
-	 3PO67Vm6FIQek/yyfo4M1jK4HMkEep8XZptnasYijuvmWBTiGQ9B6WTQpg8e9CCoy9ney
-	 xy7lhAmK6HsDlxLtrLKf8NG7efTCoOOv4sC5chskEeCjsuhYHiWrQB130nZMOKo/Fm451
-	 5cHpiI5kbMn1YR/uoHB+zKppuKAZZwwbKCYoisHezXJFekEp8HvtspTdt1fXDpE4Dpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q8xzsZwu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.16
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010016.outbound.protection.outlook.com [52.101.193.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796841329;
+	b=ZOI8vZRg+lHnbKaI0TuICfIrxmpi2ZBtYZu4v5UEc6h3zvRVJK+PXywkfT1CTPwQEh+3
+	 z+RFFeAB6N3q8XnuJN88TPo6gltR8XFG4H1xhy9ngR2v2YGQ1KJBXP52Y5FMeLgz+aagP
+	 GTaw1tcabKjEuyeOuz7TzFFfMQndmjS1gXodIb6Q+lUzBDQOg9Y1/NaNx3BOkFrJ6BRxi
+	 2Hu1cU5QWYe/Ej6VwoZ8xRyUMld5HNW8NuHzgnLdp0ppuW/qsyeIUym/WndQHtXPrG+kE
+	 fzOfKzVakm4+hsV5HzTh5jvMTYa5dJhbnS5ppb91AIGitVJii7B38FzysMjZ0F2sCEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
+	b=0O9rABOHtCXoPGf1FXAbprQ+DWxyg7KVyicYemP9oZYuPYGQWay+hAqaqtbfAyJs5Io3
+	 cvXMAGPsjAusX2cdQSiq2fWoMx8YXGvJGkKJ2aszb27GoH78WRHS6mAbc0PI/pn47fGSA
+	 ikk/l83OgfBP5ntgoJlfSNxD/5dAGrRMllIM7yE20MyaqfjbClVPMw7UnVTmunUvWEHM3
+	 DqODlgEgJucxhc1blR36n9VDxh3Xw4tGyBAhlEUmACbzz5quYztZoMaAkU+rH9PATgoKI
+	 WVDhobKdwYLHB4tUWiInn5JNTKs8txtkSd5jsP+30+20FVjcuY8n5tfsRIkijGKJTjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=t7q3zzq0;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0714606A31D;
-	Wed,  9 Dec 2026 18:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0714606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B20D606A334
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B20D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q8xzsZwu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mS6STJTJNdBPUor0BBMNREr39ClDh0xflyxqJbcWto/H74RqaHF4I0pTabhyMp+otU8nGhwPaIuwEktoomy6azG4mK9H+OY6BI/8TX6btTz5hi2jTNZMgtSKpGA4VtviGb0hzr3Ed8MK3gXM1jd79qiZ85N8+wVB5Ku9eSxPkgdAnuLrILfzfDx4VocW71m4VMJGm8NM1StGBAZnhD6dkFBTwkJ0o/LODSKVrZk73rlbIQCgO4Y2SGFsDkRKy7FI+AC//hUTzXjqZvTxRpMSXHl31nuxYhDIeQ+dS6KZdkXs4gYvMZ5zDoBUH/6zLGXwOpUwZOoYAvklXRkv3tIUbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PJWC+CSn9kywAjc7rHrVYQv2gr4zqJ11uFy53KOg2H8=;
- b=SwZ+LVAICkWicYWRMbgE9PShsHxJ/Qeq5oGurm5iLYyfIMq8IG/3nU5h84iBYcEemUgTV5nbZqFNJdgX809hT9NRod4dq9PfLQhfSCvaOz9LJh57W0BtWshjnL7qfvLD+avNxgMa5V8WhIr5/mXXkVXea9WxzWwil26q0yXKmAkqHAzHfYsih8QJFl7w2Pc6YwFUtL2WSXUCcI1a3pbepQ0TdCW/vPnGKdTM7IW96mi15TYJ8RplYl/ySRzXhXuypQgvtaqvarNlpcq8mP/e6jZj9M7vjMJS71SI6YElyiHNSn7AJkrAGA56gD8NTjMv9HWGXx16QTQYNwixNRTD6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PJWC+CSn9kywAjc7rHrVYQv2gr4zqJ11uFy53KOg2H8=;
- b=Q8xzsZwuoI8cW5UvgjslWbmGvIAPc77nOl8Rw0NJMCSm/bMU+Py6yGwJjQOvv8zNsX5vdZ+0RT/bGKB+S0VE+uDu29GYGGvWl7UJw9q2/vyjK9PTd7Tzxn9qNNQf2Q35vYOVGaoQuqZbmYW7bWsM0TEjhA5pCe/w9jnwX9qyxZgAqAkyrZwXAwpwQjbr17z32G67NCFFs23l28zBELB45yY8S+ayBJTquwnift2kTGcKRcT2HHkEPJ6YbO5M3EYtRjOHK82RNpxRSyEdzbNJPzBlDuzaCEaAHzqZus9n9GPBEZVHNpgTpUoFtKeKNQo5GHwcCNv5/LQnULR5nnfCDQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15) by BL1PR12MB5945.namprd12.prod.outlook.com
- (2603:10b6:208:398::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 18:35:13 +0000
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 18:35:13 +0000
-Message-ID: <f409565c-0777-473d-91bf-cc2802d51d13@nvidia.com>
-Date: Wed, 9 Dec 2026 20:35:08 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
-To: Paolo Abeni <pabeni@redhat.com>, netdev-bot+sashiko@kernel.org,
- tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, willemb@google.com,
- alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, msanalla@nvidia.com, mbloch@nvidia.com,
- moshe@nvidia.com, saeedm@nvidia.com
-References: <20261202131331.3445566-1-tariqt@nvidia.com>
- <179630377858.3146.2768042714544546840@kernel.org>
- <76fd599d-ba31-4a65-9e25-81ea53fd4e55@redhat.com>
-Content-Language: en-US
-From: Tariq Toukan <tariqt@nvidia.com>
-In-Reply-To: <76fd599d-ba31-4a65-9e25-81ea53fd4e55@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::14) To IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=t7q3zzq0
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71b7b706946so551015eaf.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:35:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796841327; x=1797446127; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
+        b=t7q3zzq0itie9jqfkZJjZu95Oy+iUD8TgfRguXqM7TYyjdEpvlQ2pPTmLDwh0klPjt
+         UdaI2ZA+3MmORtddgHAy75HQ/8GDnMgfX+ooilRfo/2fAVZQOdJlYABvpMaNJkFtDCiV
+         HJLv3Y/7pFJLrTWOucIX8kVBDjSLAgEqS4Mq+HXm5qYZbb3R7fY+lbbocd+dZNS+qRgu
+         fGYAybvqR0oAa7hXE57rvLkePn562qG+Lk2fwcWTCQhKVUMUhX5kyoozqNMQKIgMlDoV
+         UMjcMj4oawQiVU48lbv7X+lN1kmINA5SaK8RXE0wm3fbegF1m71o65FeJBKjFauqzmOu
+         tPIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841327; x=1797446127;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
+        b=26nBQqkJ/la+sC7n//1dmIXpw4C/2GdYDqgpTwQwau8kff+scd1lzYN4MJ0G24F3uY
+         Zqrg6e8M3U0mhlc9mgvoBKDn1c6rJqho2Hp49MGwjC5smp8x6o5X4QxfXsos1X7PtzE6
+         ZvoDF/iAa5LTbhl96hWcc9hk0hWZqXKWDLzkfQaqPUWWzY3S0QPXD63wMzspgfM7/7pb
+         /W3p7wcanfVSIwBYNiyHay4kTo7SOv+QR8Nd3xKqnmvQ0r4MyTy0b7tVIHm0ZNw9rEok
+         UZSz/Z4tk1U2ekgjumx4Tq3/8vjSjJ4QKSha3l06mp3JfG0w1qhszRR0zXqETeH/GaOd
+         CVvA==
+X-Forwarded-Encrypted: i=1; AL+hErGFLnCtI5H1+MlDsOhxjIe9YQuP7VrjgnmPUuGGT/Yy8bI6m2MHHJPiugxKfN5fWByGb5+yIvw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GmzQezivePbS/fLGw7EJioJUkGXKNU+YlF6zK7k1ovEzSKfpJ
+	D/fEESTjb7EOTDME+Y6l1oWKbZJvRcmbf9HSwHLORByyQHBD5Is4MnSMwgUAwj8cixk=
+X-Gm-Gg: AZFdTZc1/nGRsuahurvltVeKsUECcuCssIqie4PSxANLBXMUpG/OLyml30iWZytWFCM
+	nkgHA+DGzY2OzCyxHWU9pWPwGT0/KCbyIq4fmfyQiBRY/7W3VYv2CjfOCqPAJejLAIAJj+N1JFj
+	VtLVSAMlRYHsc0q3gp5JNhz+U5Vh7fe3t0igEv0UQHiVCdXzj/MnMIkeMjt+mOg88pQpgFzQmia
+	mGLJWJ0ckVe0KCZDPUgs4oBkMy5zKq+ISPZbNVVPqu9DmNvhs/IJIqbcIr22yBaD1Nzz03ALmTk
+	sW27mT2H4UdH1PK0lSHaOBG+MW42+aSV7wD5RcqBY3SnisIwLVmmqQ3350mZg/qNivjA6Nf+6KW
+	+nItz+cX60499PNMgzqTW/qYqPQ27TQczaqj3Tx2uL5mX4Xny5h9PQS4B7j1Ktwt5PSwxoLKRQA
+	z0GDDfh+q6pfU340TMlzrH4VVCLOPX3bgF1oM2EMoy+qGvN0IdZefoaxBml6gZXy1jNKZoLzHCY
+	lhoJJ7sKE7BWfiA7994IHTQHNjfSBIuPjNoeQCGpQcKUWV2NUHbPQOVX/03/nl5trXEr2/L0BFu
+	2rfJD2ULTdX5wiC/9yO7V5aMvaXsz6MzsNzTefqzAuFZv9O/I/dDKVJb2nBy/RMKoAiye8zel91
+	IXumPaO9nUNx8Qpgwf2HXmID3TfRNEky/F2Pc763gm3gIit0=
+X-Received: by 2002:a05:6820:c602:10b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c299e746emr1883799eaf.35.1796841327254;
+        Wed, 09 Dec 2026 10:35:27 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac68b6esm2974259eaf.4.2026.12.09.10.35.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:35:26 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Date: Wed, 09 Dec 2026 11:35:23 -0700
+Subject: [PATCH v2 1/6] tty: pass the kiocb to the line discipline read and
+ write ops
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,189 +93,559 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|BL1PR12MB5945:EE_
-X-MS-Office365-Filtering-Correlation-Id: e51eafbe-cddb-4383-25ca-08df562329aa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|10067099003|260925021911599003|260925021311599003|260925022911599003|261026121527099003|261102123227099003|261009223027099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|22082099003|18002099003|56012099006|5023799004|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	r4mvv24qutVJr3K3Ghdy23tqboOUNL0L8H8EB4mvtaUstDHm7bpGGa0Ajk7Bf3PttxBWDV+HTlut+EFSwGXlAWfk2CJ2aQ1Op+X3FLpl951r089P+B9jU42vEg49W6mYKWfo7dLgWMy8ueHS6iAH9sl4QmP6H8asjPupNSGBqq1I9PXREA7bNvrYVFgO3CU8N/Jea0OWtM5q3g/BQUweMXnYDCEdr6TOV19oRBKcv51lhNHMKZtTux4AxKWzLNvFzaMPXGmGjiL30Msaz/P13O17m3eMBw0mmzM1MpuWU54Ioo9dyFAyc2V+uy9405YzOAzhYwBzsPDL6r1orE+sBkFsH2/P1JcqnPvjRhtjNcXlsQ0oKQRV2b66VleyAVnjtXeU78De1R8cMjvsBsmJqQeKH97HcXOZYgdh3LfAfBTStVcmEr+DuFPmePFZnv7MJNrX9VV9ni+irswQI0bvmr+y9R4+sEB/bWrzQ/7Zlkj4ZuWEtiVoIUsJjLafpvr7H3yCtJZqkT19rWJ/Dw2/69liOgkI67lpU8KwlJ5LB+uIvTKTqDXSJmgIWH5RyUQ1uln9/7GajsYNJDVRt9BcbGY+d4mp804jPx4dPnTgCaa35a0oBIw+6Pb1v60ntjnEAwdPRaR67wu66pjhkVUxb2RLGrWD04x4vgYA7DB+2v8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(261026121527099003)(261102123227099003)(261009223027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(22082099003)(18002099003)(56012099006)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ejd6MUxKQWk5RU5pZlpxUTdIRzJxTlNNYzNHSC8vT1FpcXJxanVHQ280MERP?=
- =?utf-8?B?cGNDRUNSNnFWNmZJYlpoQTZxbXd2emMzVXpwYVd4d1JsdGYvdzBUY2dib3l3?=
- =?utf-8?B?VjVCbnRIWW5CNERJNXhvV29pc092WHBPUFNFMXdGMjVVdGFZWjhoazlIRjVo?=
- =?utf-8?B?WDBSZ0xNL21NTmJNTHh2elRmdzJPK2FXdGhtRG5YWDhyZEZ6eXJNdlJmZlRD?=
- =?utf-8?B?emFEdlFCZWhvL01OWVRSaFUraExMd1poWG9NNW8zWmEzZ0p2WVpiZVhxV2Iw?=
- =?utf-8?B?NnJRUThEek9yQmRFNXVKeDAzU2NKWG4vdGd3d0dkblFhOThuZ3A3cGo1MnRF?=
- =?utf-8?B?bTRSVFR5aStoWnk4TnhaVmlQU0cwclFwVFpKdTFkdHg3dlBvVUJmZ1ppTzNJ?=
- =?utf-8?B?UENqdURqUmwxVWhvTlFuY1hZTkZ0ZjZGM2pvbG5iSG1EdzQzMWZVTHdab3Mz?=
- =?utf-8?B?cmtnZEczS2ViSHA3M3RoeU1Ka2g1dklTV05iTHFRVDArUGdDaHNXSHdjU0xy?=
- =?utf-8?B?UUtZSjlTVE91dUpYSlV3N0IzZVB3dXNPbjkwYzdmaDdIWkcrWEFHL1VKT1po?=
- =?utf-8?B?eVp2ZHF1SU82TG9qNXMrVGQ4MHJSR0Y2QngzL3BQeXR1T3E0U3VjYldVWnIy?=
- =?utf-8?B?K0djeENmeG5mV0s3V00vMDY5K2VDOUk4bkkzbXIycDNUUFJXR1lQRnFMMS92?=
- =?utf-8?B?NDlUUmQyYk1oNVpzU1V2RU1XVFFCb0ZZNXZhc1JGUU1rMkZPRnZxMkk3bHI2?=
- =?utf-8?B?RHA0ZGp5SlZKSVlBUUFPeC9DT1RMRjFHakVRVHpwZUVVYk95VXdpcUVpQWpL?=
- =?utf-8?B?Q1J1WnZyRlkvNHpLR3ZhREZVMXJSZTVuUjlpL3dQdk1QbW1XS0hXOXdGZFpY?=
- =?utf-8?B?UVJwZ0MzN3hFNCtUOFl1b2U1dXUweStBbjdrNzZpbGVjYWNmUy93UUd2MlNQ?=
- =?utf-8?B?SFBIRzBleFNQUDA0eDBZUTJDbkVMczdFUUFGZklWQTc3am5SRko4TmZ0bVBO?=
- =?utf-8?B?WHByK0VwMWMzVEFkU05xNndoeHdjN1o0NTRSYTJyRlkxYWtvck10RVZ4YThT?=
- =?utf-8?B?ZHBFMnVUMWFCREsvYWVscUtVMElIVkwyNzNXeHVFbTBlMXJ6QjZaby85SUty?=
- =?utf-8?B?WXNTTkt4R1VFeng2QkZzZUFqWWFBNmVXZ2dEZ3JUdzA3MmhLbWFxUUVoZnFD?=
- =?utf-8?B?TmlTWGxiaXV5VkxvSjBkUm9SV1JHSlk1M2t5dUtzR2ZlbDlLT3BpOERLckxB?=
- =?utf-8?B?emwyeXVtZGxhcHNXNWlNZURpWFByUHkrUk5aMjhrc3B3M2JKWCtYY3J5eWEv?=
- =?utf-8?B?bnMxNTdWNWQycmM0SG5FcEpnVWwxNDFLbDF3bXVKa3RMeU9rM0NJRVV2Skh5?=
- =?utf-8?B?SEhXSFdIUmIxTDA5Wks1MC9GQ1VuWjV2QUZmNW9PV2dpNXNudVNqSVpSWGtT?=
- =?utf-8?B?WUFNOHF4K01pZ3RvY3Y0OWloVks5Ulk1bVRrVEVwbWhrcjFYYm4zRytGbVkx?=
- =?utf-8?B?Tm92eURDOE80cHNLV3gzaUdSM1l6czFDRy9lWjlmR0F3N1MweDl1OTVlWnYz?=
- =?utf-8?B?OFRVTUh2Y2ZhRUFnL2tmcU9rdDZDdHBnKzNvaWxMbW5nRnZsRTdYTEdhRVNW?=
- =?utf-8?B?bXByeUNCVHpkWVZua1Zabjhjem00WDFxT1Z6c09DSkJtd0xwQW1TWU5sbGRE?=
- =?utf-8?B?ZGVLU0RTV1ExYm81Wkhzd3hPWC9rbWJYSjFWNk81aVY2WW01a1pJM0x5OWY1?=
- =?utf-8?B?UzQ5eitCdXE1aWNtTGwvMWJsVVhDcG1CWmpWNDBuS2hhNUFjUk9aTFA1RGQ0?=
- =?utf-8?B?eUJWbjhWbGpPRExUamczby85YURrOENwTTBsZHhVYmIvc045OHVDWXpxVlNo?=
- =?utf-8?B?b2ZKclBZQ2dVaTkxd0k3TFlNSVprbEhxdXk2YjNLcCtmaTNxZHRoQk1yRGN2?=
- =?utf-8?B?WWhKZEpKZFVjTjNkeUlzZ2IybEhRSVJDbmEweXppUzQzNmxESFdBYUFLdEFH?=
- =?utf-8?B?UHR0KzNrZGlHbm5XT3lTUDRaTUNVUmF3d1BYVVcvWU8xOVd3YVloODY1U0l4?=
- =?utf-8?B?czVtVE83bTlnbDJQaEpRWlBmOEduMEYzQzd6bzhFQjJUd0ZWejhKcmhMSTQ2?=
- =?utf-8?B?a1VsQnZKaEVMS0xJQ1AvanlEbzczL2JZTm9zWXAwU2VSdHdXc0xUeG5rSUNv?=
- =?utf-8?B?RTg4T2VKQSsxa1lGYUc1TWdrTW9UQUtIS05NZVd2ayt2SHY3QjY1WlFLbkZj?=
- =?utf-8?B?Y3lJYUJSaUZFTURQZkI3UnpSRFZFU3haVkZFZHNMVGszbGd3MHpaMnBEVTNN?=
- =?utf-8?B?TjhjZy9xdjQvY3ovcFEwVUJzUmwrUTJMSHZLVXZnRTd4UlJJOWJiQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e51eafbe-cddb-4383-25ca-08df562329aa
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:35:13.3790
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: evrI0rqMlHTl5MBK+Ar0+6MJRy+osq4X8zArkhtaMqGC5d2Q3yq1APPrGvEjqs4iacLFhSAlg1NJX63UPp1IgQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5945
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-nowait-tty-v2-1-7a3d24c4a141@kernel.dk>
+References: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
+In-Reply-To: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
+ oe-linux-nfc@lists.linux.dev
+X-Mailer: b4 0.15.2
 
+The line discipline read and write ops get the file so they can check
+O_NONBLOCK and whether the tty was hung up. Pass the kiocb instead,
+which has the file and also carries the per-call IOCB_NOWAIT, so that
+a later patch can honor that too. No functional changes.
 
+redirected_tty_write() used to pass the redirect target file next to
+the original kiocb, give it a kiocb of its own instead.
 
-On 09/12/2026 13:21, Paolo Abeni wrote:
-> On 12/3/26 14:16, netdev-bot+sashiko@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue(s) to consider.
->>
->> Critical: 0 · High: 0 · Medium: 1 · Low: 0
->>
->> If you believe none of the issues are legitimate, please reply to each
->> issue of Medium severity or higher and explain why the AI is wrong.
->> If any of them are legitimate and you plan to respin, please let 
->> patchwork
->> know by including "pw-bot: cr" as a separate line at the end of your 
->> reply
->> (one such reply per series is enough).
->>
->> - [Medium] The commit message says the request is refused "before any
->>    register write".
->>
->> -- 
->>
->> net/mlx5e: Fix shared buffer size underflow
->>
->> This commit adds a check to port_update_shared_buffer() that rejects a
->> request when the new headroom is larger than the current headroom plus
->> the lossy egress and lossless ingress pools. Without the check, the u32
->> shared_buffer_size wraps and the wrapped split is written to SBPR.
->>
->>> Refuse such a request before any register write.
->>
->> Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
->> prio-to-buffer mapping and the buffer sizes? More detail is inline
->> below.
->>
->>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c 
->>> b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->>> index 4720523813b97..622ea8d9b12a5 100644
->>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->>> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct 
->>> mlx5_core_dev *mdev,
->>>                   lossless_ipool.size;
->>>       shared_buffer_size = total_buffer_size - new_headroom_size;
->>> -    if (shared_buffer_size < 4) {
->>> +    if (new_headroom_size > total_buffer_size || shared_buffer_size 
->>> < 4) {
->>
->> [Severity: Medium]
->> Can a request rejected here leave SBCM already reprogrammed?
->>
->> mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
->> MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
->> current config. It then calls mlx5e_port_manual_buffer_config() once.
->> In that function the PRIO2BUFFER block runs first:
->>
->> mlx5e_port_manual_buffer_config() {
->>      ...
->>     if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
->>         ...
->>         err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, 
->> prio2buffer, xoff,
->>                       port_buff_cell_sz, &port_buffer, &update_buffer);
->>      ...
->> }
->>
->> If the remap flips the lossy bit on any buffer, update_buffer_lossy()
->> writes the pool config right away:
->>
->> update_buffer_lossy() {
->>      ...
->>     if (changed) {
->>         ...
->>         err = port_update_pool_cfg(mdev, port_buffer);
->>      ...
->> }
->>
->> When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
->> MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
->> the new lossy bits and the old sizes.
->>
->> Next, the SIZE block passes the coarser spare_buffer_size check. Then
->> port_set_buffer()->port_update_shared_buffer() reaches the new condition
->> and returns -EINVAL. PBMC is never written, and
->> mlx5e_port_manual_buffer_config() returns before it gets here:
->>
->>     if (update_prio2buffer)
->>         err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
->>
->> The device is then left with SBCM pool bindings for the new
->> lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
->> PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
->> and user space only sees -EINVAL.
->>
->> This can be reached with mlnx_qos using both --prio2buffer and
->> --buffer_size, as long as the remap flips a lossy bit and the requested
->> headroom passes the PBMC spare check but is larger than the current
->> headroom plus both pools.
->>
->> The missing rollback is older than this patch, since the existing
->> spare_buffer_size reject behaves the same way. However, the commit
->> message says the request is refused before any register write.
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: David Heidelberg <david@ixit.cz>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: linux-ppp@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
+Cc: oe-linux-nfc@lists.linux.dev
+Cc: Daan De Meyer <daan@amutable.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ drivers/bluetooth/hci_ldisc.c |  4 ++--
+ drivers/input/serio/serport.c |  2 +-
+ drivers/net/ppp/ppp_async.c   |  4 ++--
+ drivers/net/ppp/ppp_synctty.c |  4 ++--
+ drivers/tty/n_gsm.c           |  8 ++++----
+ drivers/tty/n_hdlc.c          | 12 ++++++------
+ drivers/tty/n_null.c          |  4 ++--
+ drivers/tty/n_tty.c           | 29 ++++++++++++++++-------------
+ drivers/tty/tty_io.c          | 25 ++++++++++++++-----------
+ include/linux/tty.h           |  4 ++--
+ include/linux/tty_ldisc.h     | 10 +++++-----
+ net/nfc/nci/uart.c            |  4 ++--
+ 12 files changed, 58 insertions(+), 52 deletions(-)
 
-This is correct. We will fix the commit message in v2.
+diff --git a/drivers/bluetooth/hci_ldisc.c b/drivers/bluetooth/hci_ldisc.c
+index 697e32122cc8..f16650313b4a 100644
+--- a/drivers/bluetooth/hci_ldisc.c
++++ b/drivers/bluetooth/hci_ldisc.c
+@@ -859,14 +859,14 @@ static int hci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
+ /*
+  * We don't provide read/write/poll interface for user space.
+  */
+-static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct file *file,
++static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 				 u8 *buf, size_t nr, void **cookie,
+ 				 unsigned long offset)
+ {
+ 	return 0;
+ }
+ 
+-static ssize_t hci_uart_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t hci_uart_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 				  const u8 *data, size_t count)
+ {
+ 	return 0;
+diff --git a/drivers/input/serio/serport.c b/drivers/input/serio/serport.c
+index cabe3876c168..9ed445dec1e0 100644
+--- a/drivers/input/serio/serport.c
++++ b/drivers/input/serio/serport.c
+@@ -149,7 +149,7 @@ static void serport_ldisc_receive(struct tty_struct *tty, const u8 *cp,
+  * returning 0 characters.
+  */
+ 
+-static ssize_t serport_ldisc_read(struct tty_struct * tty, struct file * file,
++static ssize_t serport_ldisc_read(struct tty_struct *tty, struct kiocb *iocb,
+ 				  u8 *kbuf, size_t nr, void **cookie,
+ 				  unsigned long offset)
+ {
+diff --git a/drivers/net/ppp/ppp_async.c b/drivers/net/ppp/ppp_async.c
+index 6e6e2b944128..45a0aaeb3404 100644
+--- a/drivers/net/ppp/ppp_async.c
++++ b/drivers/net/ppp/ppp_async.c
+@@ -192,7 +192,7 @@ ppp_asynctty_close(struct tty_struct *tty)
+  * Pppd reads and writes packets via /dev/ppp instead.
+  */
+ static ssize_t
+-ppp_asynctty_read(struct tty_struct *tty, struct file *file, u8 *buf,
++ppp_asynctty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 		  size_t count, void **cookie, unsigned long offset)
+ {
+ 	return -EAGAIN;
+@@ -203,7 +203,7 @@ ppp_asynctty_read(struct tty_struct *tty, struct file *file, u8 *buf,
+  * from the ppp generic stuff.
+  */
+ static ssize_t
+-ppp_asynctty_write(struct tty_struct *tty, struct file *file, const u8 *buf,
++ppp_asynctty_write(struct tty_struct *tty, struct kiocb *iocb, const u8 *buf,
+ 		   size_t count)
+ {
+ 	return -EAGAIN;
+diff --git a/drivers/net/ppp/ppp_synctty.c b/drivers/net/ppp/ppp_synctty.c
+index b90ae0583c84..42088aae85cd 100644
+--- a/drivers/net/ppp/ppp_synctty.c
++++ b/drivers/net/ppp/ppp_synctty.c
+@@ -188,7 +188,7 @@ ppp_sync_close(struct tty_struct *tty)
+  * Pppd reads and writes packets via /dev/ppp instead.
+  */
+ static ssize_t
+-ppp_sync_read(struct tty_struct *tty, struct file *file, u8 *buf, size_t count,
++ppp_sync_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf, size_t count,
+ 	      void **cookie, unsigned long offset)
+ {
+ 	return -EAGAIN;
+@@ -199,7 +199,7 @@ ppp_sync_read(struct tty_struct *tty, struct file *file, u8 *buf, size_t count,
+  * from the ppp generic stuff.
+  */
+ static ssize_t
+-ppp_sync_write(struct tty_struct *tty, struct file *file, const u8 *buf,
++ppp_sync_write(struct tty_struct *tty, struct kiocb *iocb, const u8 *buf,
+ 	       size_t count)
+ {
+ 	return -EAGAIN;
+diff --git a/drivers/tty/n_gsm.c b/drivers/tty/n_gsm.c
+index e55779ff0af2..45d10857c3d1 100644
+--- a/drivers/tty/n_gsm.c
++++ b/drivers/tty/n_gsm.c
+@@ -3732,7 +3732,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
+ /**
+  *	gsmld_read		-	read function for tty
+  *	@tty: tty device
+- *	@file: file object
++ *	@iocb: the read's kiocb
+  *	@buf: userspace buffer pointer
+  *	@nr: size of I/O
+  *	@cookie: unused
+@@ -3746,7 +3746,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
+  *	This code must be sure never to sleep through a hangup.
+  */
+ 
+-static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
++static ssize_t gsmld_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 			  size_t nr, void **cookie, unsigned long offset)
+ {
+ 	return -EOPNOTSUPP;
+@@ -3755,7 +3755,7 @@ static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
+ /**
+  *	gsmld_write		-	write function for tty
+  *	@tty: tty device
+- *	@file: file object
++ *	@iocb: the write's kiocb
+  *	@buf: userspace buffer pointer
+  *	@nr: size of I/O
+  *
+@@ -3766,7 +3766,7 @@ static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
+  *	avoids pain user side.
+  */
+ 
+-static ssize_t gsmld_write(struct tty_struct *tty, struct file *file,
++static ssize_t gsmld_write(struct tty_struct *tty, struct kiocb *iocb,
+ 			   const u8 *buf, size_t nr)
+ {
+ 	struct gsm_mux *gsm = tty->disc_data;
+diff --git a/drivers/tty/n_hdlc.c b/drivers/tty/n_hdlc.c
+index 895b850a5950..ada7ce329929 100644
+--- a/drivers/tty/n_hdlc.c
++++ b/drivers/tty/n_hdlc.c
+@@ -414,7 +414,7 @@ static void n_hdlc_tty_receive(struct tty_struct *tty, const u8 *data,
+  *
+  * Returns the number of bytes returned or error code.
+  */
+-static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
++static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 			       u8 *kbuf, size_t nr, void **cookie,
+ 			       unsigned long offset)
+ {
+@@ -435,7 +435,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
+ 			ret = -EIO;
+ 			break;
+ 		}
+-		if (tty_hung_up_p(file))
++		if (tty_hung_up_p(iocb->ki_filp))
+ 			break;
+ 
+ 		set_current_state(TASK_INTERRUPTIBLE);
+@@ -445,7 +445,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
+ 			break;
+ 
+ 		/* no data */
+-		if (tty_io_nonblock(tty, file)) {
++		if (tty_io_nonblock(tty, iocb)) {
+ 			ret = -EAGAIN;
+ 			break;
+ 		}
+@@ -501,13 +501,13 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
+ /**
+  * n_hdlc_tty_write - write a single frame of data to device
+  * @tty: pointer to associated tty device instance data
+- * @file: pointer to file object data
++ * @iocb: the write's kiocb
+  * @data: pointer to transmit data (one frame)
+  * @count: size of transmit frame in bytes
+  *
+  * Returns the number of bytes written (or error code).
+  */
+-static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 				const u8 *data, size_t count)
+ {
+ 	struct n_hdlc *n_hdlc = tty->disc_data;
+@@ -533,7 +533,7 @@ static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct file *file,
+ 		if (tbuf)
+ 			break;
+ 
+-		if (tty_io_nonblock(tty, file)) {
++		if (tty_io_nonblock(tty, iocb)) {
+ 			error = -EAGAIN;
+ 			break;
+ 		}
+diff --git a/drivers/tty/n_null.c b/drivers/tty/n_null.c
+index 5a429d923eb3..887ad9e3ef6b 100644
+--- a/drivers/tty/n_null.c
++++ b/drivers/tty/n_null.c
+@@ -10,13 +10,13 @@
+  *  Copyright (C) Intel 2017
+  */
+ 
+-static ssize_t n_null_read(struct tty_struct *tty, struct file *file, u8 *buf,
++static ssize_t n_null_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 			   size_t nr, void **cookie, unsigned long offset)
+ {
+ 	return -EOPNOTSUPP;
+ }
+ 
+-static ssize_t n_null_write(struct tty_struct *tty, struct file *file,
++static ssize_t n_null_write(struct tty_struct *tty, struct kiocb *iocb,
+ 			    const u8 *buf, size_t nr)
+ {
+ 	return -EOPNOTSUPP;
+diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+index e6a0f5b40d0a..0279ad5f0db9 100644
+--- a/drivers/tty/n_tty.c
++++ b/drivers/tty/n_tty.c
+@@ -2076,9 +2076,9 @@ static void canon_skip_eof(struct n_tty_data *ldata)
+ /**
+  * job_control		-	check job control
+  * @tty: tty
+- * @file: file handle
++ * @iocb: the read's kiocb
+  *
+- * Perform job control management checks on this @file/@tty descriptor and if
++ * Perform job control management checks on this @iocb/@tty descriptor and if
+  * appropriate send any needed signals and return a negative error code if
+  * action should be taken.
+  *
+@@ -2087,8 +2087,10 @@ static void canon_skip_eof(struct n_tty_data *ldata)
+  *  * current->signal->tty check is safe
+  *  * ctrl.lock to safely reference @tty->ctrl.pgrp
+  */
+-static int job_control(struct tty_struct *tty, struct file *file)
++static int job_control(struct tty_struct *tty, struct kiocb *iocb)
+ {
++	struct file *file = iocb->ki_filp;
++
+ 	/* Job control check -- must be done at start and after
+ 	   every sleep (POSIX.1 7.1.1.4). */
+ 	/* NOTE: not yet done after every sleep pending a thorough
+@@ -2134,12 +2136,12 @@ static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
+ 	return kb - kbuf;
+ }
+ 
+-static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
++static int n_tty_wait_for_input(struct tty_struct *tty, struct kiocb *iocb,
+ 				struct wait_queue_entry *wait, long *timeout)
+ {
+ 	if (test_bit(TTY_OTHER_CLOSED, &tty->flags))
+ 		return -EIO;
+-	if (tty_hung_up_p(file))
++	if (tty_hung_up_p(iocb->ki_filp))
+ 		return 0;
+ 	/*
+ 	 * Abort readers for ttys which never actually get hung up.
+@@ -2149,7 +2151,7 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+ 		return 0;
+ 	if (!*timeout)
+ 		return 0;
+-	if (tty_io_nonblock(tty, file))
++	if (tty_io_nonblock(tty, iocb))
+ 		return -EAGAIN;
+ 	if (signal_pending(current))
+ 		return -ERESTARTSYS;
+@@ -2181,7 +2183,7 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+  *	claims non-exclusive termios_rwsem;
+  *	publishes read_tail
+  */
+-static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
++static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+ 			  size_t nr, void **cookie, unsigned long offset)
+ {
+ 	struct n_tty_data *ldata = tty->disc_data;
+@@ -2197,14 +2199,14 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ 	if (*cookie)
+ 		return n_tty_continue_cookie(tty, kbuf, nr, cookie);
+ 
+-	retval = job_control(tty, file);
++	retval = job_control(tty, iocb);
+ 	if (retval < 0)
+ 		return retval;
+ 
+ 	/*
+ 	 *	Internal serialization of reads.
+ 	 */
+-	if (file->f_flags & O_NONBLOCK) {
++	if (iocb->ki_filp->f_flags & O_NONBLOCK) {
+ 		if (!mutex_trylock(&ldata->atomic_read_lock))
+ 			return -EAGAIN;
+ 	} else {
+@@ -2250,7 +2252,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ 			tty_buffer_flush_work(tty->port);
+ 			down_read(&tty->termios_rwsem);
+ 			if (!input_available_p(tty, 0)) {
+-				int ret = n_tty_wait_for_input(tty, file, &wait,
++				int ret = n_tty_wait_for_input(tty, iocb, &wait,
+ 							       &timeout);
+ 				if (ret <= 0) {
+ 					retval = ret;
+@@ -2315,7 +2317,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ /**
+  * n_tty_write		-	write function for tty
+  * @tty: tty device
+- * @file: file object
++ * @iocb: the write's kiocb
+  * @buf: userspace buffer pointer
+  * @nr: size of I/O
+  *
+@@ -2332,9 +2334,10 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+  *	 (note that the process_output*() functions take this lock themselves)
+  */
+ 
+-static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t n_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 			   const u8 *buf, size_t nr)
+ {
++	struct file *file = iocb->ki_filp;
+ 	const u8 *b = buf;
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	ssize_t num, retval = 0;
+@@ -2398,7 +2401,7 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
+ 		}
+ 		if (!nr)
+ 			break;
+-		if (tty_io_nonblock(tty, file)) {
++		if (tty_io_nonblock(tty, iocb)) {
+ 			retval = -EAGAIN;
+ 			break;
+ 		}
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 150052f6d9db..891402a0834c 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -835,7 +835,7 @@ static void tty_update_time(struct tty_struct *tty, bool mtime)
+  * ldisc maintains state for and needs to free.
+  */
+ static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
+-				struct file *file, struct iov_iter *to)
++				struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	void *cookie = NULL;
+ 	unsigned long offset = 0;
+@@ -846,7 +846,7 @@ static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
+ 	do {
+ 		ssize_t size = min(count, sizeof(kernel_buf));
+ 
+-		size = ld->ops->read(tty, file, kernel_buf, size, &cookie, offset);
++		size = ld->ops->read(tty, iocb, kernel_buf, size, &cookie, offset);
+ 		if (!size)
+ 			break;
+ 
+@@ -921,7 +921,7 @@ static ssize_t tty_read(struct kiocb *iocb, struct iov_iter *to)
+ 		return hung_up_tty_read(iocb, to);
+ 	ret = -EIO;
+ 	if (ld->ops->read)
+-		ret = iterate_tty_read(ld, tty, file, to);
++		ret = iterate_tty_read(ld, tty, iocb, to);
+ 	tty_ldisc_deref(ld);
+ 
+ 	if (ret > 0)
+@@ -952,12 +952,12 @@ int tty_write_lock(struct tty_struct *tty, bool ndelay)
+  * denial-of-service type attacks
+  */
+ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+-				 struct file *file, struct iov_iter *from)
++				 struct kiocb *iocb, struct iov_iter *from)
+ {
+ 	size_t chunk, count = iov_iter_count(from);
+ 	ssize_t ret, written = 0;
+ 
+-	ret = tty_write_lock(tty, file->f_flags & O_NDELAY);
++	ret = tty_write_lock(tty, iocb->ki_filp->f_flags & O_NDELAY);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -1005,7 +1005,7 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+ 		if (copy_from_iter(tty->write_buf, size, from) != size)
+ 			break;
+ 
+-		ret = ld->ops->write(tty, file, tty->write_buf, size);
++		ret = ld->ops->write(tty, iocb, tty->write_buf, size);
+ 		if (ret <= 0)
+ 			break;
+ 
+@@ -1034,8 +1034,9 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+ 	return ret;
+ }
+ 
+-static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_iter *from)
++static ssize_t file_tty_write(struct kiocb *iocb, struct iov_iter *from)
+ {
++	struct file *file = iocb->ki_filp;
+ 	struct tty_struct *tty = file_tty(file);
+ 	struct tty_ldisc *ld;
+ 	ssize_t ret;
+@@ -1053,7 +1054,7 @@ static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_
+ 	if (!ld->ops->write)
+ 		ret = -EIO;
+ 	else
+-		ret = iterate_tty_write(ld, tty, file, from);
++		ret = iterate_tty_write(ld, tty, iocb, from);
+ 	tty_ldisc_deref(ld);
+ 	return ret;
+ }
+@@ -1074,7 +1075,7 @@ static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_
+  */
+ static ssize_t tty_write(struct kiocb *iocb, struct iov_iter *from)
+ {
+-	return file_tty_write(iocb->ki_filp, iocb, from);
++	return file_tty_write(iocb, from);
+ }
+ 
+ ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
+@@ -1088,12 +1089,14 @@ ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
+ 
+ 	/*
+ 	 * We know the redirected tty is just another tty, we can
+-	 * call file_tty_write() directly with that file pointer.
++	 * call file_tty_write() directly with a kiocb for that file.
+ 	 */
+ 	if (p) {
++		struct kiocb riocb;
+ 		ssize_t res;
+ 
+-		res = file_tty_write(p, iocb, iter);
++		kiocb_clone(&riocb, iocb, p);
++		res = file_tty_write(&riocb, iter);
+ 		fput(p);
+ 		return res;
+ 	}
+diff --git a/include/linux/tty.h b/include/linux/tty.h
+index 833bb7b97ceb..3f95238aa0c4 100644
+--- a/include/linux/tty.h
++++ b/include/linux/tty.h
+@@ -320,9 +320,9 @@ enum tty_struct_flags {
+ 	TTY_LDISC_HALTED,
+ };
+ 
+-static inline bool tty_io_nonblock(struct tty_struct *tty, struct file *file)
++static inline bool tty_io_nonblock(struct tty_struct *tty, struct kiocb *iocb)
+ {
+-	return file->f_flags & O_NONBLOCK ||
++	return iocb->ki_filp->f_flags & O_NONBLOCK ||
+ 		test_bit(TTY_LDISC_CHANGING, &tty->flags);
+ }
+ 
+diff --git a/include/linux/tty_ldisc.h b/include/linux/tty_ldisc.h
+index d227a58e3e49..b037d2a4ed8e 100644
+--- a/include/linux/tty_ldisc.h
++++ b/include/linux/tty_ldisc.h
+@@ -89,8 +89,8 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
+  *
+  *	Optional.
+  *
+- * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct file *file, u8 *buf,
+- *		size_t nr)``
++ * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
++ *		size_t nr, void **cookie, unsigned long offset)``
+  *
+  *	This function is called when the user requests to read from the @tty.
+  *	The line discipline will return whatever characters it has buffered up
+@@ -100,7 +100,7 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
+  *
+  *	Optional: %EIO unless provided. Can sleep.
+  *
+- * @write: [TTY] ``ssize_t ()(struct tty_struct *tty, struct file *file,
++ * @write: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb,
+  *		 const u8 *buf, size_t nr)``
+  *
+  *	This function is called when the user requests to write to the @tty.
+@@ -237,9 +237,9 @@ struct tty_ldisc_ops {
+ 	int	(*open)(struct tty_struct *tty);
+ 	void	(*close)(struct tty_struct *tty);
+ 	void	(*flush_buffer)(struct tty_struct *tty);
+-	ssize_t	(*read)(struct tty_struct *tty, struct file *file, u8 *buf,
++	ssize_t	(*read)(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+ 			size_t nr, void **cookie, unsigned long offset);
+-	ssize_t	(*write)(struct tty_struct *tty, struct file *file,
++	ssize_t	(*write)(struct tty_struct *tty, struct kiocb *iocb,
+ 			 const u8 *buf, size_t nr);
+ 	int	(*ioctl)(struct tty_struct *tty, unsigned int cmd,
+ 			unsigned long arg);
+diff --git a/net/nfc/nci/uart.c b/net/nfc/nci/uart.c
+index aa20e8603f32..1a74303522c5 100644
+--- a/net/nfc/nci/uart.c
++++ b/net/nfc/nci/uart.c
+@@ -344,14 +344,14 @@ static int nci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
+ }
+ 
+ /* We don't provide read/write/poll interface for user space. */
+-static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct file *file,
++static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 				 u8 *buf, size_t nr, void **cookie,
+ 				 unsigned long offset)
+ {
+ 	return 0;
+ }
+ 
+-static ssize_t nci_uart_tty_write(struct tty_struct *tty, struct file *file,
++static ssize_t nci_uart_tty_write(struct tty_struct *tty, struct kiocb *iocb,
+ 				  const u8 *data, size_t count)
+ {
+ 	return 0;
 
->>
->> Should the shared buffer admission check move ahead of
->> update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
->> could the commit message be reworded so it doesn't make that claim?
-> Tariq, could you please TAL here and confirm this is really net material?
-> (i.e. real regression impacting users)
-> 
+-- 
+2.55.0
 
-It is not a regression, the unchecked subtraction is there since the
-shared buffer handling was added in a440030d8946 (v6.3). It is a user
-visible bug though, so I think net is the right tree.
-
-> Thanks,
-> 
-> Paolo
-
-pw-bot: cr
