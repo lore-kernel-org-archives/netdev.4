@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808662;
-	b=C3VJUPJohFsRMnrgCL0mJ6exw0SvAnE3AY8ThXQGMeBra4RQpWVAWyngIFN9x/V03hhW
-	 hDPp2J00QzagmXWUYPKX3f+XOlbjFR0qVuHT3jPhkum0O/YOZoW7Mb7qtLqnnb7RbHlzA
-	 WvzDZUOQ/91yrY19m/SDU3Wg81CCNhsHhGRJBRK6JmGXV5EfppnoUmo7y3bCifxHVlfJG
-	 GYz9EiCXJc5d29xfl8cScw8PtPQvWUtei0rfsD0b6W04Gbp8a1lWxKzZxEfpPhzchULWC
-	 TNQafnTRXkJO5zkgZHzlNVIUsj7XpVRTXPoaZYTcRO4m57Iy3LzPYEr2+zAxgc2lgzA==
+	t=1796808758;
+	b=K8M6LYpnl4TGhmT9jYB+Gch6+vyigXmHQT0QZ9K7DkxwO3SyNqy5xfyhSolWTANK4gY3
+	 nQAL0VK1jC9O9T/GI3FAZdxxPnlJ96a9Cz6a5ZRXYR8ehxSqk5lwbq4u+pgmtwIebSQQt
+	 VMlzWV8luoWDRipLkWaFBdp1OrowBoKhxgnxlHuxlefTiAuyZ0fYU7mPPTNASKq0BkxIw
+	 ct9Twp1/s1cYs78PDBWxka5bvLIAG/WWBRbQJIEiCi8XNhNHBVtax28A635IY0KGp+seF
+	 Lk7mwaLE/ySHcAyKuqvmdZRxbNO26Tg7iNEzYbhKBhRf/A83OyNHLMiD2k6V4Y8n4fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808662;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Reds8QMkkfMgD/Q46RhWZUGrtFDomuxdJHYQPMkwkLA=;
-	b=NYwVb52WZjCqR/NvUOiClZjEPFCx/EU7vJvZD/ZMS6Xiq9sFJQuQ8t3pTgMLX2gBBwH2
-	 J546AHqZe5rLj6fXQprpjmfoyzF6Vg0pXF+10S2dOnNSDv/S57HUsagS9e/Lmxmt/2A/J
-	 6ITgBE8hRw9lixZ/zSaMAYIwibmm55H/bt7tEqvRdL8gTSw+lRyXq5kCqBf6B601lItVT
-	 pDdMl5S3PU/O6nOY9m9onoaqKxhhnTXnsANnpUU8OuCrTOdR0VUM+rdaFW6L+WMZIB4sq
-	 XkZvhVLBjA249UgV4Y2vU0nr7R9xcEZG9YFA871l5/CQ80RH3p7naJMFR94KsUn2qkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=hFJZmqo35KIpihe/laEd1lJgK2b408PJfn6ZaU5PXRE=;
+	b=fiS/VAReAAL0WiUGG4VCNgIa425zA+ewBWtYGspuk1tI3hqiMZjD1pzR6NHuhFsk7Rkn
+	 2zPYO0E8S37WIB0wXWzT6R2AltfB8OhtOI8zJiN8vyIA1U663J4PJ/4trA5H/sPa/Eq9g
+	 SqZ36LAGIoXet1gF5fudImbQ1mHbVcIm/mqhJUfRvawB3au1pSZF1w9gTD6az7cGTdGVT
+	 DrSRKa4BgznaQhcA6tTdz/JItzPl4QdSTwliEjpgacUESGtYcipoipPTAbyANIryL+7Fs
+	 Sd2zbAyew7qEOPmC5RAacCf1Vm1hCldwXJuw7uRpW556Cwyq8n5bqAYxhpyZSYRP/SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EWGAypqU;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PVvFILTo;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8FD606A681;
-	Wed,  9 Dec 2026 09:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C8FD606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7545606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 09:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7545606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EWGAypqU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Re
-	ds8QMkkfMgD/Q46RhWZUGrtFDomuxdJHYQPMkwkLA=; b=EWGAypqUmvY9rmYL6x
-	Kq84nSXGacS8z43x2D/E5VWuZsooHPZZKw/g4f3N3viI4/8k7YGhrzsYJdkdUA/L
-	hiyLRxx738rqHQDHQqfU/cQymT+89NZERE4KDPhCq7crNujpDawDVqjEXiqSERCu
-	HYUV+DJvCQPdSH9eRG23zv7YM=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3H66mHxlrCy3ENg--.65268S5;
-	Wed, 09 Dec 2026 17:30:15 +0800 (CST)
-From: Feng Yang <yangfeng59949@163.com>
-To: john.fastabend@gmail.com,
-	jakub@cloudflare.com,
-	jiayuan.chen@linux.dev,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	cong.wang@bytedance.com,
-	ast@kernel.org
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH 3/3] selftests/bpf: Test empty UDP datagram through sockmap
-Date: Wed,  9 Dec 2026 17:30:13 +0800
-Message-Id: <20261209093013.813650-4-yangfeng59949@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209093013.813650-1-yangfeng59949@163.com>
-References: <20261209093013.813650-1-yangfeng59949@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PVvFILTo
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b85db0745eso786037a91.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 01:32:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796808757; x=1797413557; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hFJZmqo35KIpihe/laEd1lJgK2b408PJfn6ZaU5PXRE=;
+        b=PVvFILToaiODkHONE+V8UNddAFhnuzheKClkPC9SPDET1+XqbFLd86cPdVdLEn0/td
+         M0ZlSk42jss0EVoE7YJ1oeSy15uVIi1Xk4lNpQlIh8JH8JqUJVOlWSqT1iqV3C3v+KDo
+         Bt09P5E2d4ELBWr+RKJJ2weoBB7SvUST4palw4BSs9kYp1S/RyYLwl+n8mj2J1N8Qhpz
+         ymMTDHkZyMrKTlh84ZV2sbbxEx8+oEljg1N6iFCZNJfD6grm+Osn/VExk4dF5RTwrRe2
+         vq6Ei5oLGjwZyuXbnpVrrA6gj2btpebvZfOwg4a9sMtm6qWoKgRfa/FP7PmJVGws5+hg
+         kzSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796808757; x=1797413557;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hFJZmqo35KIpihe/laEd1lJgK2b408PJfn6ZaU5PXRE=;
+        b=zoI76VdOxZtMNkrDsSc8Vv350NTNS5tzHeo/EHxo6oFI8iN41wFnmfii31KaJWv1aF
+         oUH5/Uy78B+JW61yvVKZHDiFsyX69zTn7dpa2eqHyvdm4Y1NUCknmK8BNCHVmD0kepdE
+         fpvjqSzG4Qa3jyM3rr5GRYz7Y6yKIbpYHl07KC14L/JYybOk1iVj+a1ltbHLbm+iO9cS
+         C7LTUnAVyHy5U7jSCoTJnO6jn/iuxzatxwo5TsN3cVBhY791KSS/7w/yZ2Uq0mEiR6fG
+         VvdZeVt65GSte14qiQn/FjwYDnELy0x0qmD4GNV87OQSZ6ojpbejR6nY/ubpQi/JLxjs
+         yKLA==
+X-Forwarded-Encrypted: i=1; AL+hErHyWBPMnHm5vpDBzZX3uLIYLSAeEZ7pEq1Vr3ZQY+Jxayf+4hut7Y9WUT1D4L11mWxGLPUaV18=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpI72hWlgay0FmP8F8wqYuAk9ITdLXaWGpPyY0an8t7YzKcPcf
+	Zup9J3mZrQx9m/3czNdviGLa/Q9wMtRwODltJ2cb6C7+liVmaxw7Vji2Up59afMNc7J00k03UMG
+	SneNM0w==
+X-Received: from pjbdb14.prod.google.com ([2002:a17:90a:d64e:b0:3b0:9fec:fbb4])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4ac9:b0:3b5:dd3e:9299
+ with SMTP id 98e67ed59e1d1-3b86f319cf4mr1799332a91.10.1796808756998; Wed, 09
+ Dec 2026 01:32:36 -0800 (PST)
+Date: Wed, 9 Dec 2026 18:32:36 +0900
+In-Reply-To: <6745baa2-0d47-4301-8225-b4ea2b22ca46@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,199 +77,136 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H66mHxlrCy3ENg--.65268S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr1fXrWDAryfKryxWFWrAFb_yoWxWFy5pa
-	yvv3yjkF1xJr4YqwsYgF4xWr45Xr48A345KF47Wr15ArsIkFn3Wr4xKay5tFn3trZ7XF18
-	urnxuayrtrW5GFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jg5r7UUUUU=
-X-CM-SenderInfo: p1dqww5hqjkmqzuzqiywtou0bp/xtbCzwcSimsZH6d8dAAA3S
+Mime-Version: 1.0
+References: <20261209030745.2198852-1-kuniyu@google.com> <20261209030745.2198852-9-kuniyu@google.com>
+ <6745baa2-0d47-4301-8225-b4ea2b22ca46@redhat.com>
+Message-ID: <axkW3gp9IQBOgd3e@google.com>
+Subject: Re: [PATCH v3 net-next 08/10] tcp: Introduce Generic PLB.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>, 
+	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-From: Feng Yang <yangfeng@kylinos.cn>
+On Wed, 09 Dec 2026 09:24:52 +0100, Paolo Abeni wrote:
+> On 12/9/26 04:07, Kuniyuki Iwashima wrote:
+> > diff --git a/include/net/netns/ipv4.h b/include/net/netns/ipv4.h
+> > index 3efbc7f4b4f7..b225f30580f9 100644
+> > --- a/include/net/netns/ipv4.h
+> > +++ b/include/net/netns/ipv4.h
+> > @@ -83,7 +83,8 @@ struct netns_ipv4 {
+> >   	u8 sysctl_ip_early_demux;
+> >   	u8 sysctl_tcp_early_demux;
+> >   	u8 sysctl_tcp_l3mdev_accept;
+> > -	/* 3 bytes hole, try to pack */
+> > +	u8 sysctl_tcp_plb_loss_rehash_prob;
+> > +	/* 1 bytes hole, try to pack */
+> 
+> Minor question here: either the old or the new comment are wrong,
+> which one?
 
-Cover both ways an empty datagram reaches a sockmap UDP socket.
+The old one was wrong.
 
-Ingress, with a verdict program returning SK_PASS on the receiving
-socket: recv() must report it as a zero length read, with and without
-MSG_PEEK, and the socket must keep delivering the datagrams that follow
-instead of failing with EFAULT forever.
+---8<---
+$ pahole -C netns_ipv4 vmlinux_after
+struct netns_ipv4 {
+...
+	u8                         sysctl_tcp_plb_loss_rehash_prob; /*    38     1 */
 
-Egress, with a verdict program redirecting to a second socket: the
-redirect target must keep forwarding after the empty datagram, which
-used to stop it with EPIPE and SK_PSOCK_TX_ENABLED cleared.
+	/* XXX 1 byte hole, try to pack */
 
-Signed-off-by: Feng Yang <yangfeng@kylinos.cn>
----
- .../selftests/bpf/prog_tests/sockmap_basic.c  | 130 ++++++++++++++++++
- .../bpf/progs/test_sockmap_pass_prog.c        |   8 ++
- 2 files changed, 138 insertions(+)
+	int                        sysctl_tcp_reordering; /*    40     4 */
+---8<---
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-index 1fef6ec2ba7a..14fdf92d28ae 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-@@ -1325,6 +1325,132 @@ static void test_sockmap_multi_channels(int sotype)
- 	test_sockmap_pass_prog__destroy(skel);
- }
- 
-+static void test_sockmap_udp_empty_datagram(void)
-+{
-+	int map, err, sent, recvd, zero = 0, srv = -1, cli = -1;
-+	struct test_sockmap_pass_prog *skel = NULL;
-+	char buf[8] = "01234567", rcv[8];
-+
-+	skel = test_sockmap_pass_prog__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	err = create_pair(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK, &srv, &cli);
-+	if (!ASSERT_OK(err, "create_pair()"))
-+		goto end;
-+
-+	map = bpf_map__fd(skel->maps.sock_map_rx);
-+
-+	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_skb_verdict),
-+			      map, BPF_SK_SKB_STREAM_VERDICT, 0);
-+	if (!ASSERT_OK(err, "bpf_prog_attach verdict"))
-+		goto end;
-+
-+	err = bpf_map_update_elem(map, &zero, &srv, BPF_ANY);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(srv)"))
-+		goto end;
-+
-+	sent = xsend(cli, buf, sizeof(buf), 0);
-+	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(baseline)"))
-+		goto end;
-+
-+	recvd = recv_timeout(srv, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, sizeof(buf), "recv(baseline)") ||
-+	    !ASSERT_OK(memcmp(buf, rcv, recvd), "baseline data mismatch"))
-+		goto end;
-+
-+	sent = xsend(cli, buf, 0, 0);
-+	if (!ASSERT_EQ(sent, 0, "xsend(empty)"))
-+		goto end;
-+
-+	recvd = recv_timeout(srv, rcv, sizeof(rcv), MSG_PEEK, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, 0, "recv(empty datagram, MSG_PEEK)"))
-+		goto end;
-+
-+	recvd = recv_timeout(srv, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, 0, "recv(empty datagram)"))
-+		goto end;
-+
-+	sent = xsend(cli, buf, sizeof(buf), 0);
-+	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(data)"))
-+		goto end;
-+
-+	recvd = recv_timeout(srv, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, sizeof(buf), "recv(data after empty datagram)") ||
-+	    !ASSERT_OK(memcmp(buf, rcv, recvd), "data mismatch"))
-+		goto end;
-+end:
-+	if (srv >= 0)
-+		close(srv);
-+	if (cli >= 0)
-+		close(cli);
-+	test_sockmap_pass_prog__destroy(skel);
-+}
-+
-+static void test_sockmap_udp_empty_datagram_redir(void)
-+{
-+	int map, err, sent, recvd, zero = 0, one = 1;
-+	int c0 = -1, c1 = -1, p0 = -1, p1 = -1;
-+	struct test_sockmap_pass_prog *skel = NULL;
-+	char buf[8] = "01234567", rcv[8];
-+
-+	skel = test_sockmap_pass_prog__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	err = create_socket_pairs(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK,
-+				  &c0, &c1, &p0, &p1);
-+	if (!ASSERT_OK(err, "create_socket_pairs()"))
-+		goto end;
-+
-+	map = bpf_map__fd(skel->maps.sock_map_rx);
-+
-+	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_skb_verdict_egress),
-+			      map, BPF_SK_SKB_STREAM_VERDICT, 0);
-+	if (!ASSERT_OK(err, "bpf_prog_attach verdict"))
-+		goto end;
-+
-+	err = bpf_map_update_elem(map, &zero, &p0, BPF_ANY);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(p0)"))
-+		goto end;
-+
-+	err = bpf_map_update_elem(map, &one, &p1, BPF_ANY);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(p1)"))
-+		goto end;
-+
-+	sent = xsend(c0, buf, sizeof(buf), 0);
-+	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(baseline)"))
-+		goto end;
-+
-+	recvd = recv_timeout(c1, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, sizeof(buf), "recv(baseline via redirect)") ||
-+	    !ASSERT_OK(memcmp(buf, rcv, recvd), "baseline data mismatch"))
-+		goto end;
-+
-+	sent = xsend(c0, buf, 0, 0);
-+	if (!ASSERT_EQ(sent, 0, "xsend(empty)"))
-+		goto end;
-+
-+	sent = xsend(c0, buf, sizeof(buf), 0);
-+	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(data)"))
-+		goto end;
-+
-+	recvd = recv_timeout(c1, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, sizeof(buf), "recv on the redirect target") ||
-+	    !ASSERT_OK(memcmp(buf, rcv, recvd), "data mismatch"))
-+		goto end;
-+end:
-+	if (c0 >= 0)
-+		close(c0);
-+	if (c1 >= 0)
-+		close(c1);
-+	if (p0 >= 0)
-+		close(p0);
-+	if (p1 >= 0)
-+		close(p1);
-+	test_sockmap_pass_prog__destroy(skel);
-+}
-+
- /* A socket in a sockmap without a verdict program keeps its ingress data
-  * in sk_receive_queue: FIONREAD must account for it.
-  */
-@@ -1438,4 +1564,8 @@ void test_sockmap_basic(void)
- 		test_sockmap_multi_channels(SOCK_STREAM);
- 	if (test__start_subtest("sockmap udp multi channels"))
- 		test_sockmap_multi_channels(SOCK_DGRAM);
-+	if (test__start_subtest("sockmap udp empty datagram"))
-+		test_sockmap_udp_empty_datagram();
-+	if (test__start_subtest("sockmap udp empty datagram redir"))
-+		test_sockmap_udp_empty_datagram_redir();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c b/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c
-index ef9edca184ea..dd3cb7524e21 100644
---- a/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c
-+++ b/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c
-@@ -52,6 +52,14 @@ int prog_skb_verdict_ingress(struct __sk_buff *skb)
- 	return bpf_sk_redirect_map(skb, &sock_map_rx, one, BPF_F_INGRESS);
- }
- 
-+SEC("sk_skb/stream_verdict")
-+int prog_skb_verdict_egress(struct __sk_buff *skb)
-+{
-+	int one = 1;
-+
-+	return bpf_sk_redirect_map(skb, &sock_map_rx, one, 0);
-+}
-+
- SEC("sk_skb/stream_parser")
- int prog_skb_verdict_ingress_strp(struct __sk_buff *skb)
- {
--- 
-2.25.1
+> Also overall this adds 16 bytes to struct tcp_sock, am
+> I correct? could you please share pahole delta?
 
+Yes, but the alloc size does not change (2432).
+
+The only field added in the hot cacheline is plb_max_rate
+(/* End of Hot Path */ after __cacheline_group_end(tcp_sock_write_rx)),
+and the rest are added at the cold cacheline.
+
+---8<---
+$ diff -y --width=200 tcp_sock_before.txt tcp_sock_after.txt
+...
+	__u8                       __cacheline_group_end__tcp_sock_write_rx[0]; /*  1936     0 *   |		u64                        plb_max_rate;         /*  1936     8 */
+	u32                        dsack_dups;           /*  1936     4 */			   |		__u8                       __cacheline_group_end__tcp_sock_write_rx[0]; /*  1944     0 *
+	u32                        compressed_ack_rcv_nxt; /*  1940     4 */			   |		u32                        dsack_dups;           /*  1944     4 */
+	struct list_head           tsq_node;             /*  1944    16 */			   |		u32                        compressed_ack_rcv_nxt; /*  1948     4 */
+	struct tcp_rack            rack;                 /*  1960    24 */			   |		struct list_head           tsq_node;             /*  1952    16 */
+												   >		struct tcp_rack            rack;                 /*  1968    24 */
+
+	/* XXX last struct has 2 bytes of padding, 1 bit of padding */						/* XXX last struct has 2 bytes of padding, 1 bit of padding */
+
+	/* --- cacheline 31 boundary (1984 bytes) --- */					   |		/* --- cacheline 31 boundary (1984 bytes) was 8 bytes ago --- */
+	u8                         compressed_ack;       /*  1984     1 */			   |		u8                         compressed_ack;       /*  1992     1 */
+...
+
+	u8                         bpf_chg_cc_inprogress:1; /*  2337: 0  1 */			   |		u8                         bpf_sock_ops_cb_flags; /*  2344     1 */
+												   >		u8                         bpf_chg_cc_inprogress:1; /*  2345: 0  1 */
+
+	/* XXX 7 bits hole, try to pack */									/* XXX 7 bits hole, try to pack */
+
+	u16                        timeout_rehash;       /*  2338     2 */			   |		u16                        timeout_rehash;       /*  2346     2 */
+	u32                        rcv_ooopack;          /*  2340     4 */			   |		u8                         plb_consec_cong_rounds; /*  2348     1 */
+												   >		u8                         plb_loss_recoveries;  /*  2349     1 */
+												   >		u8                         plb_stale_hops;       /*  2350     1 */
+												   >
+												   >		/* XXX 1 byte hole, try to pack */
+												   >
+												   >		u32                        plb_pause_until;      /*  2352     4 */
+												   >		u32                        rcv_ooopack;          /*  2356     4 */
+...
+	/* size: 2432, cachelines: 38, members: 178 */						   |		/* size: 2432, cachelines: 38, members: 183 */
+	/* sum members: 2337, holes: 8, sum holes: 54 */					   |		/* sum members: 2352, holes: 9, sum holes: 55 */
+	/* sum bitfield members: 55 bits, bit holes: 5, sum bit holes: 17 bits */				/* sum bitfield members: 55 bits, bit holes: 5, sum bit holes: 17 bits */
+	/* padding: 32 */									   |		/* padding: 16 */
+	/* member types with holes: 3, total: 3, bit paddings: 1, total: 1 bit */				/* member types with holes: 3, total: 3, bit paddings: 1, total: 1 bit */
+	/* paddings: 1, sum paddings: 2 */									/* paddings: 1, sum paddings: 2 */
+	/* forced alignments: 2, forced holes: 2, sum forced holes: 36 */					/* forced alignments: 2, forced holes: 2, sum forced holes: 36 */
+};													};
+---8<---
+
+
+
+> 
+> > diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+> > index c1d2acb8b7b4..85abbf6d58b9 100644
+> > --- a/net/ipv4/tcp_ipv4.c
+> > +++ b/net/ipv4/tcp_ipv4.c
+> > @@ -3534,6 +3534,7 @@ static int __net_init tcp_sk_init(struct net *net)
+> >   	net->ipv4.sysctl_tcp_plb_suspend_rto_sec = 5;
+> >   	/* Default congestion threshold for PLB to mark a round is 50% */
+> >   	net->ipv4.sysctl_tcp_plb_cong_thresh = (1 << TCP_PLB_SCALE) / 2;
+> > +	net->ipv4.sysctl_tcp_plb_loss_rehash_prob = 128;
+> 
+> Meaning GPLB is enabled by default, right? could this be source of
+> regressions? Worth considering opt-in?
+
+I think users who could be affected by rehash should have turned
+off net.core.txrehash or SO_TXREHASH because that was the motivation
+of the knob/option.
+
+Initially, net.core.txrehash was only enabled on the server side
+by default, but since 2023 (c11204c78d69), it has been enabled on
+both sides by default.
+
+There is no regression report for more than 3 years, so I think
+it's unlikely that this change causes a new regression.
+
+Also, the heuristic is chosen to keep rehash churn to a minimum
+(evaluating every 5th loss recovery with quadratic deficit scaling,
+a low 1/8 floor after two rehashes, and stale-hop decay when all
+paths are equally congested) with no throughput or fairness
+regression even under uniformly saturated or healthy random-loss
+paths.
+
+Unlike ECN-based PLB, Generic PLB requires no network-side ECN
+deployment or specific CC, so enabling it by default lets general
+workloads (such as cloud VMs running CUBIC/BBR without manual
+sysctl tuning) benefit out of the box.  And that was actually
+the original motivation, cloud customers faced poor performance
+during data center link failures.
