@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789097;
-	b=2s82OW9Vf9ar3Cdw8Nl8IHRQqRwfbSP0j2jae5WhFcXFtxQRMYqo+T1xO0J5FcWFxlB2
-	 QcCZ/pMz9nFxvJf1jLmMXwud1yRU43uW0nWvP/9jbIpQpY1OXKaeIW9ruqa+U3Z5DDVvf
-	 3USrzle17MA2fQA3fn5EE1oGuV4kUyj7caF/+VqxOgqlTi1NLiOvBtzEpQxOpF3l4IBiz
-	 k9Xb4QdvIk8u93knxs2HMuhdtuW+zy9qV+cyYHcTjRE6XzLjV7wpZ+MiNe9zHba2wdMRe
-	 /uhFly9i8T2QskTSv5M3TkMsLg4Up3x/myaF7mQztCMjcAoAsSNyupNnPyRy6lxFsvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789097;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=B2E0189xEcbfXgzRCLhaZYA9wIZaRRXAQTycFncYLB8=;
-	b=DOSetu+Ixi/hhLVJzz7yuOlbhAQ+J+Xc+rNf+sfG+/bQBNQy0bZQmSpMCxXWMoIu0Hof
-	 mIiXpP9glVIpyjKAnBvQkpfEr5+MtBiY3s5c8lVldyUk1Nx//QOrRMQ4JiIOVU48q/h+i
-	 aZmsRu5ETumWoQc8QXRMCaV3EbFBbonJih+X5rq1XsHxZTz+7cULWgbYHQtShMWDwy0NP
-	 dHEzM+83mYn9S0+bdxW/iuBTPr7U8saNI0/BUJCiU/pGWkZAadh37aqqRIEidBvQ0Smzn
-	 GQY4dB7RGAtxVWAQV8qdjn6Hi6k8E85cofYG3ZVr6N+hWdTnEyvL7QDn2gkTr33h3/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5DYjBEz;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.104
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796789277;
+	b=eHllxmS6kdMqAbkOiL7OhNrPrflV3bWNINs5j71w0rwB93L8qhX/yi9ELtdZF0ZbmUgZ
+	 8bPaqD4lx/aFT39r68LsjRw/Am2D1Ni9+MgqzakBsot7bOZI8224iiwO4erGd2WU+PY8l
+	 sz8czDOw5blHz9G0YGSu+gIlhghFzZo7WuGVA5JyE9KbcKzMJdMxuKmc01spcn/xuMukA
+	 TDSD2IU1ET+hVEAx+hfdeSi6UW8uNm6P0X2mJZvhskdB3I1KH0vkfl8W3T99KprIVIOjC
+	 MXvzmPRoYlxvtPJADBIkP7xAxg/dCq3Jofrdna0+DDEQJV57PrLj33ANl/kxbhv5N6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789277;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=B0X47sSAy/lDDSWzEvcRUdKQ3auwyKn9j+wv/9j/J0g=;
+	b=TUpZRTvVunFJYKD6ugipTDAjNQ8fSoofxYSHS1m44fTzoNjYFLjHo6rPaxAsPYLSGLy3
+	 Vq6yjZO+CHuDwSUA8BMpfcIyy9fIBuXg5jzNeXfGxd2XC+JsH/SI8IdRp2jjpaXa4ksCF
+	 7xBkrSOnesPBHJRrLef90bqgNxtMJWEIJSl2/4pG1miUpKzgATD1mCSR6lwqq5sPRtnUa
+	 1mE47izkJZRo8q6uKwqIv/FbCkL8dGe5rk8vPAxrkn8IoSyRJVVDC0aZ7u4zzriZ1ChJt
+	 8vqbuPIoW5dqtbbLDLL4a5Rvn2nSPLefgYZ2bI3PlCZkl9DxRszWGa/VRlEoBaY4r1A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=in-advantage.com;
+	spf=pass smtp.mailfrom=in-advantage.com;
+	dkim=pass header.d=in-advantage.com header.i=@in-advantage.com header.a=rsa-sha256 header.s=selector2 header.b=WJLptV+x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.104
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020104.outbound.protection.outlook.com [52.101.46.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CEC606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 04:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CEC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341FA606A31D;
+	Wed,  9 Dec 2026 04:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 341FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=in-advantage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=in-advantage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5DYjBEz
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38753d0732aso164630eec.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 20:04:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796789096; x=1797393896; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B2E0189xEcbfXgzRCLhaZYA9wIZaRRXAQTycFncYLB8=;
-        b=W5DYjBEzUcaRUaImJ+mI3ty1SvFScNhaIzeZOhoJ0VAUG+xGwoDIy1MRDWuUxPt79H
-         HrHODdjs+JkPA92ejAtA7HejpGCR6fFDt/9oi6dn2CTT5t7367hoN/Ah9yTjtC0ZAVml
-         r7M7wq2r9LJ5wEpPN6VVH5FkZsEcpYCCJ2UyfVyYsWq5gyBX7qsYLFZYRfrOp8IdHN7l
-         /Xgu+9oF5NF6NlAb9rDRvzyP+FE+pFTHNiStu7kCapr+qbw8Xf1Ussbu/xIeIXViRKXY
-         BPAsRuIUFLY7+UY4IAqUteIgvEiZT1r5rghdGrUeL3Q8Zyv8FGjmVO8C3Ol14Jsu5XBn
-         DTmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789096; x=1797393896;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B2E0189xEcbfXgzRCLhaZYA9wIZaRRXAQTycFncYLB8=;
-        b=c+X6PuIDXSPlgPgs5OWtTmKD6L3FPE0nIdYeNIfd6g7aF0E2CFNv080jjXq3+eCqA3
-         vjsemRWy1uedGKC5+Sh7mDyzI4IImnbjAGLs608aQ6RMyqxle05GIaGLWhkp9Ctz3HIQ
-         xNnpgTBCF5KeYvP8kLEziv1niUgZMc9+Tg2CB1G8YxwUMeYxJeUMH1gdVMULPYNc9tpf
-         w1pNXCAniZYrxzHRsQya52gb6ZDEyJTZuLxyMWTWpHB3JNeJb815e7R/A/c3i3ytw/+q
-         0OE1Ao8Oqc2xTGbt5XWVu1XUWgmsIvbqpIokChr/2v79weuNV+zVWpRrbrqBx7kA9hcb
-         x11g==
-X-Forwarded-Encrypted: i=1; AL+hErHuKb5W+XHhbXHWTi/eCSd1Ey+Y3qrPB0CtUpX90w7c3bkV55OnaK5Zap8vmhuE6e6Epx3Y2bM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGshCvRH5xsW6P2PEuJO5Byi9X+HdN43hJmIzAfB4U6G2mRj+iP
-	FibgVyY1xrUsxS+h91sNwLN2b1TklAKKI8iHiTIvDW7y5NCzts59W8BF
-X-Gm-Gg: AZFdTZdUnvCiRjnTXlfdBz6heFHsZpjrjyGse08o6Rrp/+ef3GfRV40yLCW06XjZMTX
-	O7un6LDgvdDkHSfst0uzQGsx56Yywm4PUbcMlogtfjvaHoZjWAIhW3G2Y34myXy9Jvejc3Pk/LJ
-	7IR/lpAHP1tRMARVlju2E4hgNwf5/Kp1OronuGMF6WMzSvcNvXDgnE+q2gt3fqsa9mFU/9tiSP9
-	fC/84LzUrTidogBkwW3ymJF0ikjnap0p4p6+fk0nHCCzgZ4chygL1blNu2tGHrBaN3HsxNNGau1
-	saR6lJ9Vr1Q4RbCZwxLyYZupGOxzSxISrfTgXXr2Jq0Tvg4t2OFXBJ2/I2DRpmdLl+dZO1DdvT5
-	m0dTIFxEEvvvUInUHvw4Qh8YGNMG8Sv1qr1e+P/oYgIgzA95NQMkuoaiq96WFP2H5KxnAJBRd5n
-	eSGcDkHPlZHKCTSB51al3ePdsg845pW0KD8ddWAYFqoD5VLfGmD68Fs6nYukD2sqh2DWnNNkU+h
-	7T5c3jZRK6NenMa+ve+iaMjQbIpS8KlunsbKA8Zz0ChJlyXsNbyqgO9VjX39HBAz9/05hj4kdpX
-	kUOmmtJ25f8mpU44dAaQ+2hAycdaP5nIetnaXpLP00EvMPInrZ3gr2icRNWav6zWynGNiK/ZjBl
-	lVeQeXeekrGm8e3WJYm0d3JN5VMrRvTqMpL0vlouCrkyOwSGMdvGnfn640+OXSYRzs+t3goWFLI
-	8zz/s0NgGw6w==
-X-Received: by 2002:a05:7300:b905:b0:384:3123:a0cb with SMTP id 5a478bee46e88-389bc3af106mr2091206eec.27.1796789095631;
-        Tue, 08 Dec 2026 20:04:55 -0800 (PST)
-Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm2998169eec.4.2026.12.08.20.04.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 20:04:55 -0800 (PST)
-Message-ID: <a77799c6-49bb-485e-b66f-0382848f5261@gmail.com>
-Date: Tue, 8 Dec 2026 20:04:54 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=in-advantage.com header.i=@in-advantage.com header.a=rsa-sha256 header.s=selector2 header.b=WJLptV+x
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ajcdc7BsMUkjPVsOFlf4QEDU0/2G/ixx/DTh3Men0xtYKmV27zFfBrXLUXC59QeXPQa0athzeH4AufPx8CqgoGGmqQVNcmDDZ/EHt67FVXRu32m43yIS8bGDMncYJv4J4vHJ8UxI5RcK7MPY2ub691OncMXNKwVxihQePyJKwu9APsYbBsvcU9nqC0xDXOuy/jddYJJMtG70rJcYVaczgrONoNID/l1EXdr2xErjGPuy6uniOqs7jSbePClbiY/3Q4LaLwBn/8eGqUJ+e+0+XS79Gj6JgE4K4RZ2/BdJtFU92GUCMqKdMjcdzeQpvytP5lq4wjdLTHIWcqli/POd+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=B0X47sSAy/lDDSWzEvcRUdKQ3auwyKn9j+wv/9j/J0g=;
+ b=r6/MyuiYRTpNfHqATiPS10uFgux/m5WsB7+P0CdrWj92U6EasIlbivKpvmjlTeUks0XoIWmlrwDCwjAtq4DA6t8+Dppcvm49k1aZew9YguaV5Rk9qoDf0govJiCR71ypBhUvJsMemy8xfjUqONlqcZ8Tf81F4f30SQn1aMsM7BhT1JXctRnNbFRF2tsfoktFH6c+A5UrDVmEQEdVl/H4Wo+5nHwT1OYJkve2RuBFpoeZ+NUkiJ6kPGn8TT4izHySXvjcAA4H+boFuUZ4NO7jGpU8nXYaJvOfEXTuJMKhJGW8nBo6dSUAm8jhnlMBa+gLhozPWmw+H59NJbqqnPgz/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=in-advantage.com; dmarc=pass action=none
+ header.from=in-advantage.com; dkim=pass header.d=in-advantage.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=in-advantage.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=B0X47sSAy/lDDSWzEvcRUdKQ3auwyKn9j+wv/9j/J0g=;
+ b=WJLptV+xk2VG/3udqFZKFallCU7Zx/6fyHwqStQDE8tLwW7hJbK+V79SyYYM4SwtPK+NMU7jo9srqRNtXiXCn9qFxi67Y4oJNEYfZ5Q1UaTxAjPzALTh8FR9SqR3fNSYYJuEDOeoWVtWpu1K0RmnKdLvUWbs5VVnXdmbk61T0iGWEUYyEIsQ+i4zRxiFyFjfKTAJktzolqIAlbbbjxPru8Nmr/+ESGIGIXYCht+2HP9Z+gmSvB++WN7UtcfOpL3UMFg/p09UA3SDzJwGFn9JacmHieQgNiPiSkmjtXS8nKkLuzVV+DRpMQMM1jCmWdIqIlrMj2CKKp/y/13x/wDDAQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=in-advantage.com;
+Received: from CH0PR10MB5290.namprd10.prod.outlook.com (2603:10b6:610:dc::14)
+ by PH3PPF730141699.namprd10.prod.outlook.com (2603:10b6:518:1::7ab) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 04:07:52 +0000
+Received: from CH0PR10MB5290.namprd10.prod.outlook.com
+ ([fe80::fd87:b9a4:818d:5ef5]) by CH0PR10MB5290.namprd10.prod.outlook.com
+ ([fe80::fd87:b9a4:818d:5ef5%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 04:07:51 +0000
+Date: Tue, 8 Dec 2026 22:07:48 -0600
+From: Colin Foster <colin.foster@in-advantage.com>
+To: Jens Emil Schulz =?utf-8?Q?=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>
+Cc: Lee Jones <lee@kernel.org>, UNGLinuxDriver@microchip.com,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/5] mfd: ocelot: Support the LAN9645x switch family
+Message-ID: <axjUFHfkvVWa_Dcd@colin-ia-desktop>
+References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
+X-ClientProxiedBy: IA1P220CA0021.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:208:464::14) To CH0PR10MB5290.namprd10.prod.outlook.com
+ (2603:10b6:610:dc::14)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,83 +101,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
- for supported HW since 6.13
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
- Dominik Brodowski <linux@dominikbrodowski.net>, Arnd Bergmann
- <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>,
- linux-m68k@lists.linux-m68k.org, netdev@vger.kernel.org,
- Greg Ungerer <gerg@linux-m68k.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>
-References: <20261207212759.14162-1-enelsonmoore@gmail.com>
- <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org>
-Content-Language: en-US
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-In-Reply-To: <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR10MB5290:EE_|PH3PPF730141699:EE_
+X-MS-Office365-Filtering-Correlation-Id: 662e126b-b35b-447c-1b71-08df55a9fe4d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|11063799006|18002099003|22082099003|10067099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	b5hMmMwsaUhexfK15L7ssz55Up+Dz3StCQbk48uqmZz7epYnsxbpaIFdySBdgHhFoAE1NbXYbXPwkio98MjQ/7T0K1fHPqJArdqrF/qCSEWM0GHeG5GBdZ4cZ9uumfcHVwDSU9s8srFM5QVr124ea33SvKv0ykxNd42PxrT3jkJkxtqi18Z1FWcfxS8KKCwajQcW5fFYfJKRK8xGFekoyXeWn0Zr/bHIMQ6/LrO6dc1RsJegltux0o0lIHvDJY7mClE2oq+yFyPJ4TeWGc1pdN0B1mPonLZrzTt3J/scpzHE7VqNkyeCiyuLDji2Ca6p/5s/Y7WELmWvEBh+ipnDRpONpMcVRy+W6iiteH4F6Mw+or+qKNRaPxGmoVQ0HhT0g2ApwT7xTgY2+1DxAJfZXik1O7wpbEK0nRI8zCJ+J26c3CKWjXXEDm1PiK41MNR1tUbDEuJ89FyicYNPhv75xFqOUr4dbBxJye+QC0nO55nwXUElnqBAJDh7areNkcyq1mlSD4Q90EDge1ZGoxAwrB5dOHC47GtpryRzDRWAcUg3yqvmiV4JrGaXxhJp/oBAxd3y5HFDvQfbgDXcA9MskRaaHL/8WF/QDiUuUrM2ezvGHvmUYkB6C83KovuZClNEhglu12A631/x+SAUyPvpRdTN0S9kl4/2M9dayFoK4/Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR10MB5290.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TW9wc1RDWnAxOVFuK2liWUtwK3RvY1lzcDVKRDc3eXZ3Ym0yRGpsZVNKcEla?=
+ =?utf-8?B?VXVnYTQ3QSt6UUVtZGQvbmdHT0pWUGtaSjNYTytQRWlicUxPMjhXeHJDWEpJ?=
+ =?utf-8?B?cWdpKzdBQS9CNmFjbWZvUXV0K2VsSnZEQ2VncHA5L3ZDNk5ub0sxOFZrSUox?=
+ =?utf-8?B?cVFJM0ZaaHNnZUh2aHd1c294M1NJUy80dG0yOXdTYWtnSGdqN1VJNEk0ejdv?=
+ =?utf-8?B?L1NYU1gwVlJBd3JjWUJ3R0hqYW4veEg4OVpIT2ZQWW9XRzNZOUErYVNJYTJ6?=
+ =?utf-8?B?NVNDNnNrbTQxcXRaeTFObFlMY1ZTbGJZZkRNUVNzV0VVRUlwWUVmUVp5WlFE?=
+ =?utf-8?B?Q0RiNHozdklqMkNyZDVhYVNVVjNsNTNtdU1tQ1g1cVNDazRWY0NXbWNwb1VY?=
+ =?utf-8?B?b2dtN3NrQWVFYVA4T1RWa1U1WG4zY0VSTmV4akJaY1ZBbzg4UE9GdjgzOVpt?=
+ =?utf-8?B?OEk0WGpycEJnSlc0VjA1SlVvdzdOTEo3U0pMZEt6RDdqZGRYSTJqMkxNR01I?=
+ =?utf-8?B?WU5nRVVnMDZwQm5acmxOVkI0eXVDNVN4aVpEK1ArY1hoRStMamp2amdxR1V1?=
+ =?utf-8?B?d1F3blM4NEEybDQ4WDY0NGI5a0ZYN3B6N2c5WStiRE96WWRoYjIybElyZlVK?=
+ =?utf-8?B?K09KSy81SlZuMWNjN3BwVjc3WG96Unp3eERveDUxKzlqL2QzcERJQUVSWnNi?=
+ =?utf-8?B?cE14Z25hWGYzbVBHNmZ2anlwY3ZrcHhUSktac2tzVTVFNWxMbm82NUJ1VWFJ?=
+ =?utf-8?B?VVJORUtMMXYzWmkvM25sUHVjNnNOai85dndsUlRtK0hLcVMwbmhmeEt2aHFH?=
+ =?utf-8?B?QkVNTHN0TVBSUjYxUzhJVjhrYmV1dW96djRsRythSXViQ3cwVWhiVkI0Z3NH?=
+ =?utf-8?B?ZlZjQkxNM0hVWUQ0OGcyU01CQjdoSTBZSXJqenA3WTQ2OGMwNUM2bEY5N3FL?=
+ =?utf-8?B?SVRlTlhZdkpvNEFyeDYzL0Vlc2RpeGZEV3JzRU9DODZkRStiTWRlMmdlMXQx?=
+ =?utf-8?B?b3F5MzYyYUVhQnE3V2JySEp2KzlvK1c0K0ZHNTJZalV2ZGUzMUNNUUtuS0Ey?=
+ =?utf-8?B?ZllaSVh0T1NhdDVoV0VrT2FFQU9SRUlGWU9iTlphU2V0T1VUZlZpRHJlRS92?=
+ =?utf-8?B?Wkh3NU9mcUtOQm5seVJ4K2YrMHNrS2VMU0dFaGhkN1ltNlpSL3R5L2MrSHk0?=
+ =?utf-8?B?RGVPVDZobmV2OE9XSzdXUENocEZsdUFNYnZVblQ2MHd2RTE2Y2tWVGxZb1Vr?=
+ =?utf-8?B?SGtJd2RwekhlaWpHaUpSZHNaNlc0QzAzeUo5azMvUHlaejJlZVA3eTc1Zldt?=
+ =?utf-8?B?N3V1Sk9kWE5hQXBGck1HMnRTMG1EZlk0dm1aeHI3N2pYZUNyL3c1L1p1Mzdt?=
+ =?utf-8?B?bVBNeml2RkpEbk5GWXZCR3Q4bDVvR2NseXJGQ3V1NFpEcTQzWWtObnp6eE9p?=
+ =?utf-8?B?L0ZlOE5OVDhONlorU0ZQLzVkalJaRnRpaW9zNHROalhzRGk3T3lqd1RrRk5T?=
+ =?utf-8?B?MSt3VDJwMlJvd213U0xreG1ZdHkxVXl1eVByMk5LazI5VGhyakU3RTArSktk?=
+ =?utf-8?B?b3VVV3h4QnBXMmd5a0w4MWhKTGR4NldMdHNyTERoa0E5QUJ1WHNTR0piWTAw?=
+ =?utf-8?B?YSt2Mkhtd1BvM0g2SjE2bnVTM0dMaDB6WUhHMGhjeTJQYTVtTTV5NjJoaEdP?=
+ =?utf-8?B?N0RHQXFiOHJ3RGFaVSt4ZEVEdm81Tjg1eHc4dUVJS3orMjJyeWRwbGQ3MmJv?=
+ =?utf-8?B?Mld0SzA5N1JYYjZlWEZLNC90Tk13cVRrUUxkcndoWllZcmxMUGhBTWhxdDdH?=
+ =?utf-8?B?OEw4Q3FhTFJSVmlLT1pXaTFrY2pVd1BPVmVtek4zOE82TXNvcWExYWtLelpZ?=
+ =?utf-8?B?UmtET2dEcWR5TzY0RytFNG42aERGdlBscDd3QkJOQnJtWHRxQnVhNEF2NFl4?=
+ =?utf-8?B?V0xRb0JFZGNkQm04OElDc3h2bmJEeHlMTVQwMmp2c2NZT2tWNk5WdmNEbVoz?=
+ =?utf-8?B?NkNETHplSzZrZXplaXhVMlE3WWZVUDU3bGlDSWR4V1F1ZFdxOGM5UU9ZdFVn?=
+ =?utf-8?B?Rm5aK3E0eDZVckRlalBnWXVIY0JWcVZiRU03L3oxN09tdHNQOVJMVGNGdWpj?=
+ =?utf-8?B?Y3c3c0Vtc1l6a0N4NXZBbStOcllsNUF3QTVpZW9OR0g2YURibGtGNXdramhH?=
+ =?utf-8?B?M3MxQ0FLMGF1SUtsYkN3UDhPMU5KYjF4M0llWHU4Rm9rZjg3M0dsdUtOczhs?=
+ =?utf-8?B?RlE1dXFENjN6WnVJWDdsc1laMnhzbGlXT1NBb1RlemltVTlwTmJpN1g4VWk0?=
+ =?utf-8?B?NlVHTE5Ndndsb3VQWkNOSFp5Sm9FYjgwNjhHbkVqNDl1WU9lY1BhcTMrZmVY?=
+ =?utf-8?Q?VjTvcpq0wfATdwsg=3D?=
+X-OriginatorOrg: in-advantage.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 662e126b-b35b-447c-1b71-08df55a9fe4d
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR10MB5290.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 04:07:51.7534
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 48e842ca-fbd8-4633-a79d-0c955a7d3aae
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ru3hMi6AerZVTvOMaySREYurmqJcZEiBwjkTSaUU6IEiNjkBndX+3OS+q6WEptpVk2Y27bDjWc+ojVu4LYwgShHGtsJyTuG0iYMBAEdVzTs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF730141699
 
-Hi, Finn,
+Hi Jens,
 
-Thanks for your response.
-
-On 12/7/26 15:37, Finn Thain wrote:
+On Fri, Dec 04, 2026 at 01:02:35PM +0100, Jens Emil Schulz Østergaard wrote:
+> The Microchip LAN9645x is a family of ethernet switch chips without an
+> internal CPU. Like the VSC7512, the chips are controlled externally over
+> SPI, and the register targets of the chip are distributed as named
+> regmaps to child devices. This series extends the ocelot MFD driver to
+> the LAN9645x family, with the pin controller, the two MDIO controllers
+> and the switch as child devices, served by the existing pinctrl-ocelot,
+> mdio-mscc-miim and lan9645x DSA drivers.
 > 
-> On Mon, 7 Dec 2026, Ethan Nelson-Moore wrote:
-> 
->> The fact that no one has fixed this indicates that this hardware is not
->> being used anymore.
-> 
-> Apparently you can't build it, but that means little -- absent A LOT of
-> flawed assumptions:
-> 
-> 1) All users build mainline within 2 years.
 
-There only has to be one person doing so for this to be noticed.
+Sorry I haven't gotten to this sooner, but I wanted to say I plan to
+test this patch set on the 7512 board in the next day or two.
 
-Don't you think that the fact that no user of any of the nine board/CPU 
-combinations this driver supports has reported this in the past two 
-years suggests no one is using it?
-
-> 2) There is no stable branch that pre-dates the breakage.
-
-To me, the existence of a working stable branch provides an argument 
-*for* removing the driver: because kernel 6.12, where it was perhaps 
-still working, is supported through CIP until 2035, anyone who happens 
-to still be using it can just stick with 6.12.
-
-> 3) Users are unable to fix broken mainline code out-of-tree.
-
-I find it hard to believe that someone would do this without reporting 
-the bug, especially since the fix is quite straightforward.
-
-> 4) Mainline users replace hardware when the mainline driver breaks.
-
-In the case of hardware this old (note that newer ColdFire CPUs have 
-built-in Ethernet controllers), this assumption seems fairly reasonable.
-
-> 5) Mainline users will not resume using the hardware once the bug is
->     fixed.
-
-When embedded hardware of this age stops working with newer kernels, it 
-is often just replaced or left alone on an older kernel.
-
-I understand that arch/m68k is to some extent a retrocomputing 
-playground (an idea I empathize with). However, I think shedding some 
-dead weight can help it survive in an increasingly fast-paced kernel 
-development process. I'm not proposing that support for machines with 
-historical and sentimental value, like the Atari or Amiga, be removed. 
-The less unused code sticks around, the less code there is to adapt to 
-kernel changes (e.g. a potential future requirement that all drivers 
-support Device Tree).
-
-Would you be open to removing it, but restoring (and fixing) it if 
-someone complains? This process worked for two PCI Ethernet drivers that 
-had been thought to be unused but turned out to have users (and to be 
-working), fealnx and sundance.
-
-Have a nice day,
-Ethan
+Colin Foster
