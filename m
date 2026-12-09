@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796785668;
-	b=cXshU23a62sEWrWESWcZ53y5aqA+k/FgAIYuW0179giS8rb7eRjNqJVF8Lg8FV0SY3xB
-	 M+m7baKoTohlUl6M4/xak9YfvYMBny64scnb6HQ2QBdyJOGRLkW9uVPy9fsg92TbSajs5
-	 kUirMiyAj0WWEVuZnUaRIO2z945eOQUcxb2IuxIipUI51dU0ZvjzRKBWZO9AMKyK8JOiT
-	 xjraRb5JGzRaOImIzSLOhsJKLkaozEVcgoW6P/3gIHHybR3HXmf5g62x6pOM1tLiVZBjn
-	 tIZCypwtad8zY5P9jd5FDlUxB3mw16Yy9bKxTiiQ1tDP9BhV/rilhinimDkTmlEtPNA==
+	b=fckMuwNk62UnEcnW8HNZMw/j3rRBVlmqdA1K9j1pfRX8ZW3qQRlMW1gW46L6bZ/fzn9Z
+	 JhUB7vEnDnU1spfl5PlFOC2Gt/VGPk7r9Ktw/iM3Q6XpV7VrzpCUelR/BjJVXT8mQ8MEq
+	 aaZkVx7GDZbsd62Me/i3GGyflj+x8pXcaw6OTe2v7YKNDX06hauqbzDCaqCSrVskWqd5+
+	 4/PZKvsQdoFACdxWzFPnBfgNhPiN9lCUWhYOmIpE4b2Qz+eXo2tG1QrwlTBJZvd1fTuaQ
+	 EtD7sphqV7OItFBNswttQFkrpgUomQqS6gBaGpruI482lLciqu6Gmq2mjn24DjbcD7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796785668;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DQe6M9duWr8rtyBUvLAwlQONG+SKjUYts6Y6SfJvy6s=;
-	b=fRLKx0e+dS1HQ6pF7BH3xLYcFVsPTu1lTJp9GuP51MoX2Kpsej4yBQ+y8LpW9JOCBlfP
-	 qqx/5UtVzgDIGET+QUXTu0ySosMPm6KMqOK0PhnVQTGOHfTpJfT4zaTPNJhlXfFO+IkG4
-	 D/cPZb25qmL0ftGuMVS7cU5ASO27HKcQfkRck7obn/CEyaGNc3oEmDZ9ZfLvyrzv5Fqnt
-	 WMu0oLBB3HtlXXHaJ6U8EYLBUAlZtdDoqcd0nEMHYzfC3sPEYmf2DrEclFbr/yGYyGpw7
-	 FwOI/o7BqYq/OEByL8X4WeJPnfzMq/3325CbJ1npoeHxNfRBgninKc+zwxNJqslziLA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Oe+jBliJkreosbSn1p9G2nrISxdVwQUc6PA7jwLvyWk=;
+	b=PvIqp5TL4VdEp8km8t2jeB4EpzdJiW+sypO80RIHqcQgdFqXz2bBqGDuZfhaGOzt+WXF
+	 H4vBJ+DCZbdrBx6lHX6DR7iX/7BTfeU3ot4gUhX/w3RwS1QWyTsvjrlIVHyDn2F1dO0W4
+	 4tNhesizf3qNg8zxx8qWKL7YfiwPXrGllgMN8ZOj3YmqJHQ9EtmGsSkMFEstNehNgd5r1
+	 9lH9gQckICH3wfd+vPhjB92UAsDUrfx0XOFGly4jQhwHgtNNBo5ZgSBIrZ7VXuBZXELvq
+	 iy/ZjAeN7KVm0Dyrol1vL8sQpGUBxCuLqAUCdTcoXK6fnymrOkHF9TxuqDNeyWO/VxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ox9/w1VO";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Wf99/T9D";
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC6E606A334;
-	Wed,  9 Dec 2026 03:07:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804E5606A333
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804E5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ox9/w1VO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5C41F0092B;
-	Wed,  9 Dec 2026 03:07:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785668;
-	bh=DQe6M9duWr8rtyBUvLAwlQONG+SKjUYts6Y6SfJvy6s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ox9/w1VOoD44qE++950RsFEr7mXq3e7PYVfapn7SM7w60JZMPnfk0ql3wEZFt6EvA
-	 LB3HmlWf5nNDCWT9fqHm9mcjd0kA5Ve+ZCuNAx0rCjnMNErrCuRT/s2+wwS2OxWEsc
-	 ETTq4zu0/rTA4gjf7gX8VUkqQgDCsUXKdzlueG7d8T5eSnqYjIgs0WP3/rzSUdE1lv
-	 VHdAJO6hUJyCMMfBiSbSp5Dfr/6IIw+wkZHPMHfJLrXwEbf11ruIPJLMuzcC476qTx
-	 +gYCY3zhZ840abqT8J/3g0WKlqVtnZB2Q9mBoIHUVaUuEnOqwlzAXZ9gbeHggr3SSY
-	 25un1NWmW+csg==
-Subject: Re: [PATCH net v3 3/3] net: bridge: switchdev: clear the hwdom of a
- port that stops the offload
-From: netdev-bot+sashiko@kernel.org
-To: koralilgun@gmail.com
-Cc: jiri@resnulli.us, razor@blackwall.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, vladimir.oltean@nxp.com,
- ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, daniel.machon@microchip.com,
- bridge@lists.linux.dev, netdev@vger.kernel.org, koral.ilgun@adtran.com
-Date: Wed, 09 Dec 2026 03:07:47 +0000
-Message-ID: <179678566708.3148.10457000931529697207@kernel.org>
-In-Reply-To: <20261205024943.3657727-4-koralilgun@gmail.com>
-References: <20261205024943.3657727-4-koralilgun@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wf99/T9D
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b45655b428so400165a91.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:07:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796785668; x=1797390468; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Oe+jBliJkreosbSn1p9G2nrISxdVwQUc6PA7jwLvyWk=;
+        b=Wf99/T9DoLuSpy7ntGy/rolwULynHhZfNq3rDy6Yh3+EozPs5UNiEcSSt1u8n2ly5n
+         poe3Hkiq8g/RK/WpOiwVeZe5r+xo7091RXwfq0wlOHbaBVVwZ8aG9MPHYQpJqwDN0n8v
+         SKSugIeLXPLQ9HWIt7sTUvqHRp2aDRvm4MV1nGWmKTxM6K7xwurn1TP6MeUbwKk6ssQ7
+         5uX2610Ou0xBQ+LBs9ceFC8oBT2pkxINDgGW/8D5qMIJx/gWk3pkvjGjDkEkMW7mzH4T
+         sABxrc6oUvZMzLXvk7cpfHJFyeRE4EpY/royNL20Q7hmEAkLkE9JqcCdbM2WX8xdx08g
+         9RBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796785668; x=1797390468;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Oe+jBliJkreosbSn1p9G2nrISxdVwQUc6PA7jwLvyWk=;
+        b=pdY1KHVn/diyj9EJCgoNHo1WIH09Fy5i2zmxVu6STnzflZBSNSui5hrXm9imlpND7n
+         c65Uyf2jAlAh8eLcxSFeVhj5fiD8e3B0fqngP2lf15b3LJfWsg+LywK1yw2sWi8neA9Q
+         jLV0Ml+PDYIJ7G6NUrKXhHHQyqznvOm6aCTlHGwQ5+bcjHT75Y5oYHiQMQcdoVufX45f
+         VqAP+3gxnLpqvGTYO5Y/5vOzpqKRhibqslxt8xgVJw7XyLW6AwmpbdiaqqNHVMbGwcfs
+         /T4mHVazrw/LYl7tsP1rGElKCwwo9XxRmAQHFnzr57oi+QcJOaDG7JD8CbMjPWirLza7
+         lvWg==
+X-Forwarded-Encrypted: i=1; AL+hErEXX9zpY3FJMsmB5zyMLmZ9OzMJWtwfJmFXymRGGhc4e5XygrYQ1PmiZlK8ZxWyEiiAGkdIamk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWEPMOLApczPLPMrvQIVZ02oztII7Lkt04Mm4YvYwIkCKBMVwd
+	LCwyHeu0UYLLsK7F4FuFKpdOxjssIJQikxTh7lgGeyj8qVB802Ob5dE8BQOzvKgSf8nfkTDgKFD
+	KhUCVyA==
+X-Received: from pjbkl15.prod.google.com ([2002:a17:90b:498f:b0:3b3:f122:a04])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4acc:b0:3b4:1877:8d30
+ with SMTP id 98e67ed59e1d1-3b86f4f970cmr1904353a91.62.1796785667649; Tue, 08
+ Dec 2026 19:07:47 -0800 (PST)
+Date: Wed,  9 Dec 2026 12:07:15 +0900
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,166 +75,112 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209030745.2198852-1-kuniyu@google.com>
+Subject: [PATCH v3 net-next 00/10] tcp: Introduce Generic PLB.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Currently, PLB (Protective Load Balancing) relies on ECN signals
+and is only hooked into DCTCP.  However, ECN is often unavailable
+in cloud VM and virtualised network environments, and widely deployed
+congestion control algorithms such as CUBIC and BBR cannot benefit
+from PLB.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+This series introduces Generic PLB, a congestion-control-agnostic
+PLB mechanism triggered by a combination of packet loss and low
+delivery rate.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Generic PLB adds one per-netns sysctl knob:
 
-- [Medium] Clearing the hwdom in nbp_switchdev_del() opens a window where
-  the port has no hwdom but the switch still forwards in hardware.
-- [Low] The commit message names only DSA (LAG leave and
-  dsa_port_change_conduit()) and mlxsw (VXLAN) as drivers that unoffload…
+  net.ipv4.tcp_plb_loss_rehash_prob (default: 128, range: 0 - 255)
 
---
+Every 5th Fast Recovery, tcp_plb_check_rehash_loss() computes a
+rehash probability in [0, 255] from rate_prob and floor, and
+rehashes the flow via tcp_plb_rehash() if a random number in
+[0, 254] is smaller than the probability:
 
-net: bridge: switchdev: clear the hwdom of a port that stops the offload
+  prob = max(rate_prob, floor)
+  if (get_random_u32_below(255) < prob)
+      tcp_plb_rehash(sk);
 
-This commit clears the hwdom of a bridge port when its last switchdev
-offload stops while the port stays in the bridge. It also makes
-nbp_switchdev_hwdom_set() skip ports without a hwdom. It replaces
-nbp_switchdev_can_offload_tx_fwd() with nbp_switchdev_tx_fwd_hwdom(), and
-the forwarding path now reads p->hwdom once with READ_ONCE().
+See patch 8 for detailed test results.
 
-> A switchdev driver can stop the offload of a bridge port while the port
-> stays in the bridge. DSA does this when the last switch port leaves a
-> LAG that stays a bridge port.
+Overview:
+  Patch 1 - 2 : Trivial non-urgent fixes (found by Sashiko and triggered)
+  Patch 3 - 6 : Factor out common PLB code from ECN-PLB
+  Patch 7     : Lower tcp_plb_suspend_rto_sec default for both PLB
+  Patch 8     : Introduce Generic PLB
+  Patch 9     : Packetdrill tests
+  Patch 10    : Deflake ecmp_rehash.sh
 
-[ ... ]
 
-> mlxsw does the same to a VXLAN bridge port when the
-> last mlxsw port leaves the bridge.
+Changes:
+  v3:
+    * Patch 8
+      * Clear plb_stale_hops in tcp_rate_gen()
+      * Mention SO_TXREHASH in doc
+    * Patch 9
+      * Send new data before DSACK in tcp_plb_loss_tlp.pkt so
+         ack > tlp_high_seq in tcp_plb_loss_rate.pkt
 
-[ ... ]
+  v2: https://lore.kernel.org/netdev/20261207031505.1813000-1-kuniyu@google.com/
+    Patch 3:
+      * Update stale comment in tcp_plb_check_rehash()
+    Patch 4:
+      * Update doc, s/after an RTO/after an RTO triggers a rehash/
+    Patch 8:
+      * increment plb_stale_hops and decay max_rate only when cur_rate degrades
+      * Add more detailed explanation in doc
+    Patch 9:
+      * Add --ip_version=ipv6
 
-> When the last switch port leaves a LAG, the LAG now has no hwdom from
-> dsa_port_pre_lag_leave() until dsa_port_lag_leave(), while the switch
-> still forwards between the trunk and its other ports.
+  v1: https://lore.kernel.org/netdev/20261204085551.1518105-1-kuniyu@google.com/
 
-[Severity: Low]
-The change is in the bridge core. Does it also reach other switchdev
-drivers that unoffload a LAG which stays a bridge port?
 
-ocelot seems to reach the same state. In PRECHANGEUPPER,
-ocelot_netdevice_pre_lag_leave() unoffloads the bond:
+Kuniyuki Iwashima (10):
+  tcp: Return early when tcp_plb_check_rehash() does not rehash a flow.
+  tcp: Don't call get_random_u32_below(0) in
+    tcp_plb_update_state_upon_rto().
+  tcp: Move struct tcp_plb_state to struct tcp_sock.
+  tcp: Call tcp_plb_update_state_upon_rto() after rehash in
+    tcp_write_timeout().
+  tcp: Rename tcp_plb_check_rehash() to tcp_plb_check_rehash_ecn().
+  tcp: Factorise tcp_plb_rehash().
+  tcp: Lower tcp_plb_suspend_rto_sec default.
+  tcp: Introduce Generic PLB.
+  selftest: packetdrill: Add tests for Generic PLB.
+  selftest: net: Disable Generic PLB in ecmp_rehash.sh.
 
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_netdevice_pre_lag_leave() {
-    ...
-	ocelot_netdevice_pre_bridge_leave(dev, bond);
-    ...
-}
-
-That function calls switchdev_bridge_port_unoffload() with the bond as
-brport_dev. Later, in CHANGEUPPER, ocelot_netdevice_lag_leave() calls
-ocelot_netdevice_bridge_leave(). Until then ocelot keeps setting
-offload_fwd_mark, because ocelot->ports[src_port]->bridge is still set.
-
-lan966x does something similar on LAG leave in
-lan966x_port_prechangeupper(), while the LAG stays a bridge port:
-
-	switchdev_bridge_port_unoffload(brport_dev, port, NULL, NULL);
-
-Could the changelog mention ocelot and lan966x? That would cover both the
-leak fix and the new window in which the port has no hwdom.
-
-> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-> index 8de12d56452dc..52b51b8753f43 100644
-> --- a/net/bridge/br_switchdev.c
-> +++ b/net/bridge/br_switchdev.c
-
-[ ... ]
-
-> @@ -305,8 +330,10 @@ static void nbp_switchdev_del(struct net_bridge_port *p)
->  	if (p->offload_count)
->  		return;
->  
-> -	if (p->hwdom)
-> +	if (p->hwdom) {
->  		nbp_switchdev_hwdom_put(p);
-> +		WRITE_ONCE(p->hwdom, 0);
-> +	}
-
-[Severity: Medium]
-Clearing the hwdom here happens while the switch is still forwarding in
-hardware. Can that drop frames toward software-only bridge ports?
-
-In dsa_port_change_conduit(), the port is unoffloaded before dp->bridge
-is cleared:
-
-net/dsa/port.c:dsa_port_change_conduit() {
-    ...
-	if (bridge_dev) {
-		dsa_port_pre_bridge_leave(dp, bridge_dev);
-		dsa_port_bridge_leave(dp, bridge_dev);
-	}
-    ...
-}
-
-Between those two calls, dsa_default_offload_fwd_mark() still does this:
-
-	skb->offload_fwd_mark = !!(dp->bridge);
-
-So frames received on the port still arrive with offload_fwd_mark set.
-nbp_switchdev_frame_mark() now reads hwdom 0. It leaves src_hwdom at 0,
-the value left by the cb memset in br_handle_frame(). Then
-nbp_switchdev_allowed_egress() checks this:
-
-	return !test_bit(hwdom, &cb->fwd_hwdoms) &&
-		(!skb->offload_fwd_mark || cb->src_hwdom != hwdom);
-
-The check is false for every egress port with hwdom 0, such as veth, tap
-and plain NICs, so those frames are dropped. Ports of the same switch
-with hwdom N pass the check. They get a software copy of a frame that the
-hardware has already forwarded to them.
-
-The other direction is also affected. A frame from another port of the
-switch has src_hwdom N. Before this patch, such a frame was refused
-toward this port, because the port kept hwdom N. Now it is sent again in
-software through the port, while the hardware still forwards to it.
-
-This looks reachable from dsa_port_change_conduit() and from the LAG
-leave path. For bonding in xor/hash modes, the slave stays in
-usable_slaves until bond_update_slave_arr() runs after the unlink.
-
-The window covers the switchdev_bridge_port_unoffload() replays,
-dsa_flush_workqueue() and switchdev_deferred_process(), all under RTNL.
-Before this patch, the stale hwdom kept the filtering correct during this
-window.
-
-Would it work to treat src_hwdom == 0 as "not forwarded by hardware" in
-nbp_switchdev_allowed_egress()? Another option is to ignore
-offload_fwd_mark for an ingress port that has no hwdom.
-
-The commit message also says:
-
-  A frame from the trunk that the tagger marks with offload_fwd_mark, as
-  tag_dsa does, gets no src_hwdom: the bridge refuses it toward each port
-  without a hwdom
-
-Is that reachable for a bonding LAG leave? __bond_release_one()
-unregisters the rx_handler before the unlink:
-
-drivers/net/bonding/bond_main.c:__bond_release_one() {
-    ...
-	netdev_rx_handler_unregister(slave_dev);
-
-	if (BOND_MODE(bond) == BOND_MODE_8023AD)
-		bond_3ad_unbind_slave(slave);
-
-	bond_upper_dev_unlink(bond, slave);
-    ...
-}
-
-So no trunk frames seem to reach the bridge through the bond during the
-window. The ingress drops look reachable through dsa_port_change_conduit()
-instead, where br_handle_frame stays installed on the port.
+ Documentation/networking/ip-sysctl.rst        |  42 ++++-
+ .../net_cachelines/netns_ipv4_sysctl.rst      |   1 +
+ .../networking/net_cachelines/tcp_sock.rst    |   5 +
+ include/linux/tcp.h                           |   9 +
+ include/net/netns/ipv4.h                      |   3 +-
+ include/net/tcp.h                             |  21 +--
+ net/core/net_namespace.c                      |   2 +
+ net/ipv4/sysctl_net_ipv4.c                    |   7 +
+ net/ipv4/tcp.c                                |   6 +
+ net/ipv4/tcp_dctcp.c                          |  17 +-
+ net/ipv4/tcp_input.c                          |  17 ++
+ net/ipv4/tcp_ipv4.c                           |   3 +-
+ net/ipv4/tcp_plb.c                            | 143 +++++++++++----
+ net/ipv4/tcp_timer.c                          |   1 +
+ tools/testing/selftests/net/ecmp_rehash.sh    |   1 +
+ .../net/packetdrill/tcp_plb_loss_rate.pkt     |  84 +++++++++
+ .../packetdrill/tcp_plb_loss_rto_suspend.pkt  | 169 ++++++++++++++++++
+ .../net/packetdrill/tcp_plb_loss_tlp.pkt      | 112 ++++++++++++
+ 18 files changed, 573 insertions(+), 70 deletions(-)
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_plb_loss_rto_suspend.pkt
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.pkt
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205024943.3657727-1-koralilgun%40gmail.com
+2.56.1.987.g2ec0ab4260-goog
+
