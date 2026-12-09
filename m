@@ -1,86 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828971;
-	b=Lw1AJQdkh6aZb02SP8q9nmkWLPHmhjVqCzj11xQfvsTpUp2xWu8ZQl9pQtv1afQngLvL
-	 U/dauX3zttd2NXH9p4aNmXQps2OfiFh+KL+wBtoDWLzWHi9htKF5sgV70DLPrdRwpGGqJ
-	 +iDxPLDJTlboWovFxzTkZZp3IUO4YIz6psEjvJpP7rYCPIf3E+olGDwvkwzzoL1q3wPf7
-	 KovWxZxuhmhMZhnwTZvJrK1swDGvXpb4FVhExaXAv1ZCrQ/KyoN/U6WHqrmkLv4Ox/rfl
-	 Doprjp04JgpCTDoNgxXVZzKfBqxC1ZCE1C88PfIPSJta2FOceFs86nnrMvpyY8908kA==
+	t=1796829621;
+	b=eYTd3bZUw1fAm1wbcdkc9DCIsb3UYpr/P3dg0ymBwbKE3PRQHZmfkBlEH28gFrfLSR5V
+	 XuQkcpn6CuhoM6OORiF0LiOonqapHU5CvSB9wgVNYmRdgXYyEcMWu24xbzxsdwUg3Tvtl
+	 8493X5G70ST2RKk6T3g+0yNu1JS669+m03UrvoSrYQkkry7DS+7rZCEULTtemktU7dlwm
+	 3nrCeh9+n4vx4vxgvVSCH9XWT7z6iGaeXBibIjtR5mR7ct+j3KEoYJfAlqPII3JqLdWdG
+	 On8K2xB0AXyIp6edodYqdSXGf9cOlmc39IoZngY2DmeEBTHnBZmFdumLCmS+vIgtAtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829621;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TjKR1WAubhhRbrnM+uCIEcvv4rBFtivF4LkXEIn5WyM=;
-	b=JRW661XxX5eICco9Q97dyaYUMvZwQ1BE2qkYK+YzeJrk5mR1p6+4ktxAVPfXrbg9h6Q2
-	 LynSPf2oY8eFTSHV7Ajlt4lbzoOx4VFcGiLVRWJ3KD01i7FWm7xDhjw2JM74lKgnW+woO
-	 euQq5czmhff6aJuuiScpR59RJFaJMvku0wJKAha9KC3d1jiMQ90Ke7zvXRi3oeBRSIadO
-	 E/Yw8ELU8Fp9IDGqLrjADLS6FMsodJMIJhqGzAH/KrApJp5TWrYc8Bms0rSq/aTYjTN8G
-	 69R6uXzc/0yuT4D5Ac16g94TZfeMjtGJpDXEGIBkpgh55hYwI8b+qB+JyaED/lsg33w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MvzunbY8WEjIZxYemP1iTILkH3VRCoFMid2p1d/MJLQ=;
+	b=fACtu02YTLhk2lDIWo12ybwLU4LFMyVBNg/OTkJjeiDP01FjuQMscPObbEwXYc+EqyPG
+	 06K1LBAUtBBp0K3FNmHXNYID7CsBmDbFFxoe5OZ6jTUo+Ado8TN6yuwHTA6aaajBo1FTP
+	 +3crn71QFE1cFqnxRGvzXI9t0++OyZwhqlnSFkPdvryveA5jNQ+X1B7/lmdEuNMhgIFmJ
+	 aq9MN/IyH7sIhGughiSQMXkEjg8CbOBNx1bCL3rnHxqW6xwGqvlT/46P46GGdOsSvxJCh
+	 UXDVSkk1fQVa4TnKiqzhEBLacHcV1pJ4MZ1TPDpUFrDYC7b+4NxusLRQG8P835DZV7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XtIRI4D;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdEM0ZFE;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D783C606A33C
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 15:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D783C606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1E0606A32D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 15:20:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1E0606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XtIRI4D
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd69954c755so676449a12.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 07:09:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdEM0ZFE
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5545be0390so143411966b.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 07:20:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796828970; x=1797433770; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TjKR1WAubhhRbrnM+uCIEcvv4rBFtivF4LkXEIn5WyM=;
-        b=0XtIRI4DtR3hIzU1jqG1vB2deCVK768YqcWNDsPN1GJlXsgVJZczXbFjqqNmJsQ1mb
-         fTjIJYnW+TEwRDuiPf4RkaPa2JUebqb10uYM4rkVBQEBTCvFnkc+oka6BgoUR8cTGFJa
-         /oGilnHdlC8wu7DWcdNhwq0IyRlpSaV0dLcHQb1Uwx2X5LUig3UnY84qDJXjL5s9L069
-         IfpMu3QQlW/oBulSqHUxiCFnMJcgaAL0oQYTLl5klCfL4FjhUcioHtjzne2iYYXttKdT
-         QiYfP0sN9XUxSjlAnqjfozSqXV0jrsCYELjmSKX3miVvCFnhp2DTaXUDC8dbnpE32Dvs
-         2Pnw==
+        d=gmail.com; s=20260707; t=1796829620; x=1797434420; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MvzunbY8WEjIZxYemP1iTILkH3VRCoFMid2p1d/MJLQ=;
+        b=jdEM0ZFEzhJZAs8FRU1OTaizD+KMi5Y78WnOcnv3BcsNgeZipl+7hhrOV6PXl8JUUT
+         AN/V4lkb2yJKNf2etgOJvp0QXdZsTM/7q8TRr82w0/C3BpHWQ6o0BvwGuavfjrBXIWYE
+         hvX/gjKGuy+zmFGNOqplfSRyc1zyrN3yZKqdgeEs8VKf+yL+HYv6LbNJstDVwghfP3jR
+         s4i9aT06v/noGNa5Hvqdfrecwc7kbE+nLCkiSwJCWS1igdEn1govRN/B2YsgcSrmZ8xg
+         +2X5mSF3oFpPJaMjCyignW3/cgGtgMkStEqIEzzb2MqvEtEq+Gyj6Dz80W4wPqRhSip8
+         u8xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828970; x=1797433770;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796829620; x=1797434420;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TjKR1WAubhhRbrnM+uCIEcvv4rBFtivF4LkXEIn5WyM=;
-        b=mIKOswdBdd7ocSASxMMX+9mNFXHqsfDdHR2Ftm30HBb7ASijIfjchq7cjoc9dDDShL
-         2Igec/yOGKERXGrzutwnZRipi80qjM3CzGXDg4rrVqH87PsZdjq7ieGQldzrDnHyn9d7
-         /EL0TUawDis7g6zhxFXXQ8kXZe2V8YKjOauFH0Wu0yqO2v2HvipPbLVSn1e8vb5Iy11S
-         HKTVg4cp01kWI7fKh9r7ekpm+DRq8h/dOmXJfvQJnfRhKl0UO6elksI9seS4AgRIa5+0
-         Cv601UDt/WtEeDvnTR9gThAqD2CY1FFMN7s1hmOy9CVltU9epxyxr66jIWxyxv9TkmBB
-         zlRw==
-X-Gm-Message-State: APuU4Z8+NFEDUj/xASNmCaMg4X7cq1K8Kne3flfvuDyUBPbT45tzKIj7
-	Fo8PSeKf6zx8NTzMQ9WPQQo+NmztIvappdYGuJIOKHpuiD8Gi4/MLIo7
-X-Gm-Gg: AZFdTZdWYHk95U7x32+Il9yR9YRftMnOItXcNK8ww6TSvwYTYBuvjp6FK0iIGsh9B8U
-	TN6oJtiPWuLlDHGnHQhQUyRWYPv3xc7Krb16ypmNcNBVd0M+FTiXzBK98xtOxA467mEMnrh38YD
-	WHn/Fnd/IllZhz5jrTaL+cxbEUjxXRo60wLvm1X3IDBurG6Vlpw1hhW3mB+8m/wRVDS0y/QwWHc
-	omvHyHEM3O1m6fVc5ldmUwAg7TlWTr1PaBQiOC0Gl8ChMDheNPGupu5IvJNWwUp/Cvft7jsWQbD
-	26w/BqAG5b5GarsyWjSpmSsDAITrYl3Rqo0k6t8lh1mKpj7ONl0Go/aJTXEZXfx/fM25JJbKK96
-	JMPvgSKlzRIv093dzGZoOsMbbf65Nfnam1lKLT0PP8lGJXgTNQZlHGkbbSYn0nY6MRG2u6e45bM
-	b9VE6BclnIlrXMEM/3F9wlALl8HTM+PVq2c9tqVccfGRHpUKEQ7sJSbr4PtUg9+W81h1ZglIIAx
-	9mrwMjLOgnV+Ap4haJ+hinb7ig/2sagCyRjwRWlCPAoBvSpSBI7v01JvtXW2GZSInuQswPM67Aa
-	t9LDwms3AN5TP6f9f0tBSXyUnXmCi050HB2cXA4PDJPrEwGwkB4LrNmravVN1GCB3w==
-X-Received: by 2002:a05:6a21:7a4c:b0:41b:17ac:bdf3 with SMTP id adf61e73a8af0-41c5aff5ecbmr3298003637.30.1796828970017;
-        Wed, 09 Dec 2026 07:09:30 -0800 (PST)
-Received: from ?IPV6:2620:10d:c085:21c1::1205? ([2620:10d:c090:400::5:c753])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174734da3sm1655765a12.19.2026.12.09.07.09.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 07:09:29 -0800 (PST)
-Message-ID: <7c8aba64-6782-4c20-9221-30207102251b@gmail.com>
-Date: Wed, 9 Dec 2026 07:09:27 -0800
+        bh=MvzunbY8WEjIZxYemP1iTILkH3VRCoFMid2p1d/MJLQ=;
+        b=P2j/ANQXJTBcLoMyrw1Xq+a29GhWJscrjmhu+KoELfwHIDgPiBl9Anv9pF++C0Kjxg
+         tV++EyNm+93pQLhZYW8OAVHPmms54gpHvl1Zo0+ZY7A/Nqr75XirTX1w8AsnQPuPilzJ
+         ESzOD8SHua+RF7v9waoUpMNQ2cwWJpabm87+VI8NhFppu1n9kiNITy2j3Cl3pB7l9DE7
+         oa8u1gsC3p34dJlM7Hxo+0mHOpMygYhjKuAYYhFMMoaBOMy5joqKzxgZFtLHHkQau8CV
+         mVZTXzBzP6mrdxYGGs/p7JAtwu+Ba72bu06uAbsBhOwOLrFQgwYIsflrOFaM/MNzDD4X
+         E0BA==
+X-Gm-Message-State: AB4q+uG4eUvaNu6mb21FCCpGm8hLe6/mpzrUNUETgVpn3E5zUz81XvWM
+	7gFlLsKiVakBG/7jVx6QNSGib7iQx8Ejlmp1A5dHKXm8+HiZlMR46jeVvdayNbvZ
+X-Gm-Gg: AZFdTZdMx4Ipe7kSeJRVAuNYeBXxzeBW48WHlnhkng1OqBw2BlVekASEkLaYG9vNqOr
+	GVIMBbFLiK0qdvOWcOjcNkrYcLYxJH4O4JhZx05kJ5x/MC3HRZVoXyeOfetyQuSIiIDGF70csTe
+	PErkSZHqvcrsgU7ITO5Ix+cuc4tkIaAj6QbscieRQhfTEB0Oc4KM282wUzTG9G6jfwydo61qaOB
+	cS6p0cSd6w5YlogX/6TOqcyzXai5X5FErcaty3BS70dbV3jkMPin9yYMowyvkNRG/Yw3KUTzI9/
+	2/JHfBf+Qm35+8M46dITWkVRMi5OLhzd+FRjdP3ir23KkAny377xg90KT50k9EOq6OOS69UjOL+
+	egw+ygo5khztTSam4TBc01UqGfXYh6oVcvoiZslmlAnEJihE6qc6h5pTkikSuN1fkrrTL5eM2RX
+	QyCfIbS2A+LJGvGp6di7P+EzEU0ldaREDxfB46ylI1XyoYrnt2KwJ5t7ePiE0zaqWLjhTkyxBAT
+	vJmUvWYzZ5mgjsABnC0WNuhRkNM2uWMa9Sf/e2XC+zuJMrg7i2Tx2VBtTlTiPekT3D4mviH9n2f
+	Da+lfCT+chmQfYqInYMv97bc4g==
+X-Received: by 2002:a17:907:c387:b0:c52:4f3a:bb15 with SMTP id a640c23a62f3a-c55965f20a6mr245529366b.19.1796829619430;
+        Wed, 09 Dec 2026 07:20:19 -0800 (PST)
+Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm91119366b.87.2026.12.09.07.20.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:20:19 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	bcm-kernel-feedback-list@broadcom.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next 0/2] net: bcm4908_enet: fix filling the RX ring in open()
+Date: Wed,  9 Dec 2026 16:20:14 +0100
+Message-ID: <20261209152016.3293927-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,222 +100,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 03/11] selftests: drv-net: tc_flower_police:
- Test that rules do not leak
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
- <179676208488.3148.9980920961744635436@kernel.org>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <179676208488.3148.9980920961744635436@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+Two fixes for open() that the cover letter of the RX buffer series, now
+in net-next, said would follow [1].
+
+That series went to net-next, so these are sent there as well. Both
+bugs are old: the first goes back to when the driver was added, the
+second to its switch to build_skb().
+
+Patch 1 makes open() return the error when the RX ring cannot be filled,
+instead of going on and enabling the DMA with no descriptor ring set up.
+
+Patch 2 disables BH while open() fills the RX ring, because the buffers
+come from napi_alloc_frag().
+
+Tested on an Archer AX6000 with OpenWrt and Linux 6.18.55, with the LAN
+going through this driver, whose code differs from net-next with this
+series only in one tree-wide change and two test-only module
+parameters. With one of them making an RX buffer allocation in open()
+fail, each of 10 attempts to bring the interface up failed with ENOMEM
+and left no IRQ requested, and the attempt right after each of them,
+with that parameter off, brought the interface up with each IRQ
+requested once. 20 more down/up cycles brought it up every time, and
+TCP ran at 941 Mbit/s in each direction before and after. The kernel
+was built without lockdep, so for patch 2 this only shows that nothing
+regressed.
+
+[1] https://lore.kernel.org/netdev/20261202095611.156840-1-kudzo51@gmail.com/
+
+Kordian Chmielewski (2):
+  net: bcm4908_enet: fail open() when the RX ring cannot be filled
+  net: bcm4908_enet: disable BH while open() fills the RX ring
+
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 
-On 12/8/26 12:34 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] _scale_fill() runs `tc [-force] -batch <file>` through cmd()
->    without a timeout argument.
-> - [Medium] selftests: drv-net: police_no_leak() refill with force=True
->    masks leaks
-> - [Low] The commit message says the test targets two driver bugs: a
->    missing release on rule removal, and a missing release on a failed…
-> 
-> --
-> 
-> selftests: drv-net: tc_flower_police: Test that rules do not leak
-> 
-> This adds a police_no_leak test to tc_flower_police.py. The test fills the
-> device with skip_sw flower rules that carry a police action until the
-> device refuses one. It then flushes the rules and checks that the device
-> accepts the same number again.
-> 
->> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
->> index a87db0324b710..1a283e8d00870 100755
->> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
->> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> 
-> [ ... ]
-> 
->> +def _scale_fill(cfg, count, force=False):
->> +    with tempfile.NamedTemporaryFile("w") as tmp:
->> +        for i in range(count):
->> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
->> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
->> +                      f"{_police(100)}\n")
->> +        tmp.flush()
->> +        res = cmd(f"tc {'-force ' if force else ''}-batch {tmp.name}",
->> +                  fail=False)
-> 
-> [Severity: Medium]
-> 
-> Can this tc -batch run take longer than the default cmd() timeout?
-> 
-
-Already responded to this on v1.
-
-> No timeout is passed here, so cmd() uses the default from
-> tools/testing/selftests/net/lib/py/utils.py:
-> 
->      background=False, host=None, timeout=20, ksft_ready=None,
-> 
-> The batch has up to 1025 skip_sw flower filters with a police action, and
-> each one needs a synchronous driver offload. A device that takes more than
-> about 19.5 ms per offload would run past 20 seconds.
-> 
-> When that happens, cmd._process_terminate() does:
-> 
->      stdout, stderr = self.proc.communicate(timeout=timeout)
-> 
-> This raises subprocess.TimeoutExpired, but it does not kill the tc child.
-> The test then fails with a traceback, and tc -batch keeps adding rules in
-> the background while the deferred tc filter del and clsact qdisc cleanup
-> run.
-> 
-> Later in the series, police_no_leak is followed by other tests such as
-> link_baseline and police_rate. Could a leftover tc -force -batch add
-> filters into the clsact qdisc that the next test sets up?
-> 
-> The bulk flush and the deferred cleanup in police_no_leak() also use the
-> default timeout, and they remove up to 1024 offloaded filters:
-> 
->      cmd(f"tc filter del dev {cfg.ifname} ingress")
->      defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
-> 
-> Would a timeout scaled to the rule count work here? Other drv-net tests
-> already pass a larger timeout for long-running commands. This code is
-> still the same at the end of the series.
-> 
->> +    if res.ret and "Command failed" not in res.stderr:
->> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
->> +    return _count_filters(cfg)
-> 
-> [ ... ]
-> 
->> +def police_no_leak(cfg):
->> +    """
->> +    Fill the device with police rules, flush them, and check that it then
->> +    takes exactly as many rules again.
->> +    """
->> +    _setup_clsact(cfg)
->> +
->> +    limit = 1025
->> +    # Each rule uses its own address, starting with the second one
->> +    if _local_prefix(cfg).num_addresses <= limit:
->> +        raise KsftSkipEx(f"LOCAL_PREFIX_V6 too small, need {limit + 1} "
->> +                         "addresses")
->> +    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
->> +    if not _wait_police_freed():
->> +        raise KsftSkipEx("Police actions present before the test")
->> +    full = _scale_fill(cfg, limit)
-> 
-> [Severity: Low]
-> 
-> Does this test cover the failed install case that the commit message
-> describes?
-> 
-> The commit message says:
-> 
->    Drivers often reserve a policer or a classifier entry before they know
->    whether a rule can be installed. Missing the release on rule removal or on
->    a failed install leaks the entry, and the device eventually rejects valid
->    rules.
-> 
-> This first fill runs without -force, so tc -batch stops at the first error.
-> The only failed install is therefore rule full+1, and it fails because the
-> limiting resource has run out. That means the driver cannot have reserved
-> and then leaked a unit of the limiting resource.
-> 
-> Suppose the driver reserved a unit of some other resource and did not
-> release it when the install failed on the bottleneck. That resource held
-> at least full+1 units at that point. After the flush it still has at least
-> full units free, so the refill takes full rules again and this check
-> passes:
-> 
->      ksft_eq(refill, full, "Rules taken after the flush")
-> 
-> The refill's own failure at rule full+1 happens after the last measurement,
-> so it is never observed either.
-> 
-> The caveat "it only catches a leak in the bottleneck resource" does not
-> say that failed install leaks are never exercised. Could the commit message
-> say this, or could the test take a measurement after a failed install?
-> 
-> This code is still the same at the end of the series.
-> 
->> +    if not full:
->> +        raise KsftSkipEx("Rule not offloaded")
->> +    if full == limit:
->> +        raise KsftSkipEx(f"Device accepted all {limit} rules, cannot fill it")
->> +    ksft_pr(f"Device full after {full} rules")
->> +
->> +    cmd(f"tc filter del dev {cfg.ifname} ingress")
->> +    left = _count_filters(cfg)
->> +    if left:
->> +        raise KsftFailEx(f"{left} rules left after the flush")
->> +    if not _wait_police_freed():
->> +        raise KsftFailEx("Police actions still present after 5 s")
->> +    refill = _scale_fill(cfg, full + 1, force=True)
->> +    ksft_eq(refill, full, "Rules taken after the flush")
-> 
-> [Severity: Medium]
-> Does -force on the refill hide some of the leaks this test is meant to
-> catch?
-> 
-
-Possibly. Will addressed this in v3
-
-> The refill batch holds full + 1 rules, so -force only changes the
-> outcome when one of the first full rules fails. If rules 0 .. full - 1
-> all go in, tc -batch reaches the last rule in either mode, and refill
-> comes out as full or full + 1 whether or not the flag is set.
-> 
-> When an earlier rule fails, -force lets tc carry on. The extra rule at
-> index full can then take the bottleneck slot that the failed rule left
-> free.
-> 
-> Take a driver that uses the action index as the policer slot, where
-> classifier entries are the bottleneck. Assume the flush leaked the
-> policer behind action index 1:
-> 
-> - On the refill, rule 0 is rejected, and fl_change() drops the new
->    filter through __fl_put().
-> - __fl_put() only releases the police action later, from
->    fl_destroy_filter_work().
-> - The remaining rules therefore get action indices 2 .. full + 1, so
->    rules 1 .. full install full filters.
-> - _count_filters() returns full and the ksft_eq() check passes.
-> 
-> The same happens if the driver leaks the match entry for rule 0's
-> destination address while policers are the bottleneck. Rule 0 fails on
-> the stale key, and the extra rule fills the gap with an address the
-> first fill never used.
-> 
-> Without -force the batch stops at the first error. refill then comes
-> out below full and the leak is reported. A device that still accepts
-> rule full + 1 is caught either way.
-> 
-> Is -force needed here, for example to ride over transient failures on
-> some device? If not, could the refill run without it? Or could the test
-> check that the accepted rules are exactly handles 1 .. full?
-> 
-> This code is still the same at the end of the series.
-> 
-> [ ... ]
-> 
+base-commit: cfb957f319843eee290c167877e5ea7213de0680
+-- 
+2.56.1
 
