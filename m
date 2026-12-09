@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815539;
-	b=jXKUFiNXLjtdCC6gQ/F4E2vr5M74dbCAVr6uoOtCYCHLWw/Ahl9/jtQpjDXQsUvsO9iI
-	 6HgrGrSbqhWiRGBAIGTwc7LoUseM5FyMLNxqHyjRw6J64427p8glzelvw8VvDJpBs9Z1x
-	 KsUQXzKuKim4bDok81RpGXd6aocoVZAo5x2PS3BoEba0qZzuRIG3cpz/CbkEZG9WYoJZs
-	 vnnes+nbB3mxOdoue7QPauWhkfNJU1Up2xCbUZ/JEyPTatJPUvWdFedcVio+VNmDT15aH
-	 EMtWOy9H0kUVoHlt7s68ki8O+3x/lL05OLUm+4hsLA+gyZKEzOQQrYEb1VHn6PK/TrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815539;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
-	b=fIk6jayKhkkr1fhXyn4+9nvABc75KZZZe9iYC+6J1cO9tE7CMKm8TvEMhNlhRlCGMQDU
-	 8PHw88IZPEr4fGZnL1avEg/G26HdmvuGfy34QKG9voonL8PzCYMI8E3dvHnpQbtpV5w8z
-	 vjfAYtOZsn0qP91mQGtydGZ8sg736wbqA4l9UJYsF/XSktmqRrJ9CcR7ViX4yKUbUZ/GK
-	 PXiXWF2J5gTmKON6p55YFYYHoChYbUJNTOAVuG908s3si3UBoBxrCw19nqOFcUx9zLZyi
-	 1KWUL834vi+wesBeA+uOJW9MiLE9cPisNw6+oVYEV7H7Xip1kkyWif1jYyd5y/hiMzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796816021;
+	b=iDpGQ7/DhSGNviYJi8NrmreFZXQ1X+ARAlCdwhF8GVXPe48tKLSnpTi2WawITENJFjnr
+	 oYfd5pRN3jixfhuF39bOMzxY2yutP0CghZE7UqVY+npYYEQS2Q1EEG413YxqQhcFNHu7N
+	 2cfx8HRKzthgBo5bPmdERsUVuaJDyt0bES4vZMjmwR1jxJOT+QOgHyZLa/RPEVjAkddRJ
+	 PxXtM2jRtLWhDLJ0V3furls8xsU5jP58NFjkEJ2HDynRpL+xLB5Coh+EENaHB0Lud9pVO
+	 vkZreTRykrPtCGmYXRTjCGIEvnxj6r5U4inxsDhq4mzvy3poBMvkMWgjs1JfxJ8vz4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816021;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Ke+hWO6hj8UPW3SfFRH+2GKCh+cgvBEbRwoWvx1C+mQ=;
+	b=WBFVKuu7NZF2H+EuynRZo6Thb+4I+1NwIWk4rd2eHkqjuon4C0Q37IWfS6XbxIim3VP4
+	 yYX5OqnPIAY9dc0mOOs9f/lsiHi+QgoXzDw4/70WQTcnlBllMAOfzZDORCsT1PXgGCqgy
+	 B+y/PVHnddwpj8UqR0B4jhMZn2w17JsDoLJ83ex/75Jvp8+jUk4rpv4SyinSl9gKWzYpK
+	 XNTl0+OITjWcgB9JvpOefTWrkcsZCqMUcAGHN3DgN0euQrPIqA6Fi5HhF79DZ7yLU871O
+	 zseLsjsK7ftTRwh6ehEvXByHwAOE57Ri/bml1Re5Wt53WCFtsA9CE+dFh3cxTCYzpfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Bu0opYVp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.34
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011034.outbound.protection.outlook.com [40.107.208.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB21606A330
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB21606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D351606A684;
+	Wed,  9 Dec 2026 11:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D351606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e09aa5264so506619f8f.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 03:25:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796815537; x=1797420337; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
-        b=kVeuMUBTk8fmLKA0Eef+2E+36f8Wfx3gSU0IvnG+7dFO2LANWYRhOfqcL16oCCu5ns
-         qGYfaYTR4evOOqum4lyMgn7ENszYEwi7+TSKxa3TldineCzkjhwhUcAbJGNiZca9UJF8
-         OJTvd7poEfBstdhfWrV9ctE1OgplYKMDUkQPANmvAYeWiZCMvAVkGSuIzJOm7ft78S8O
-         JNDPp/KwF7cgVat/jUDsacUXHX4b2m/iTos3de7U2Yalvb1VDvQ/5aAHvH0dsGmGO6wC
-         qGyXDdlIClgop3MA33p/kef+5CbV2p6SeM8993F0ADtVPfJlf4M+p8duZ6s1B9vv2Lul
-         V8Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815537; x=1797420337;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
-        b=muiJnORlG3ZQRJl7EV1jxrl0UdPY657RYgR6FU0W4GpxDl5Um9UBWr2Y9+PN9mrW8M
-         ZjzeB5OcIEKgdiVmBCYi0UlQVla6ZQ6xQ9J2raddEsrZ4QDe54rbfX7M3qXqQ+JrVRrP
-         ESfflINrk1zcP9zaMmitYoan/p2tboQlQTKc+30rSiRzbGmZkQtnSTPhxEtmzPVpxne3
-         Yqup67wrPBcYjPyzLZbMTerAmtcXb7Tm8+hxtwQvbXpL6pfIwTRprLWEnXJQNdObojBr
-         IQ+eTOSgxJ5fQy2yx6YuE9YQEoQMlHNiojhx+BNdTcL6HyqADR73tXS/hjtSlAualBtc
-         I7tQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1Dear6V0gms0vxBD/syi1NDVTZ8d14YVX3VklcGNImg0CSdxxp+qZYFM44ZOTr/aH8B46BPM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VRRVX7ed1YmVncrVIGtULjuzu8RjfKgyODFGNYxYQr0TBi7Zt
-	mzpLfd6bC4DpWEH7W8ofILbvb9nenaGSlYR4BMda7Xe0tLcb4zIrUWm1BckC7+yq
-X-Gm-Gg: AZFdTZdWGuQboGsE2pAjwrMC4vq6hm1/yR3bTmFHAREAM4SRgNxoZ0P7gKxD3suORqZ
-	WN2ZlD6ltrODAmoVnJqWrVBsLvKgef4Z84fan9dyXsW6rVbDghnShPr+TIZit8gU/SUAHZGXbx8
-	0isaHhyus+85og1zXV5zyV5PKXL4rYwebdxAZfBv8OjJVKQAbLd3HeFR/BDP4bVMvG8WDXDDDHM
-	3N3knL5tnwNoj8Qi/C+LC/4jvvI9K70VxgtgT9QX6ogvDsBfhs4ohoZYof5g8tTXRa4uWhvsoMs
-	nHO3AXJ3LMLm6/u4jSGy2up70HUUVGApQuyl1XOsz+cmWptImlsP7YZa9cNHDUvPKH4a5fzavDI
-	0lABJcrA/CpzZycEnwf27gmSjXL9RjyiCk5R6s8urLSUnbKQ1goQ2r5Ai+4R4D3S2HW8JC+jrPL
-	QKeyYvQhP0fOWnqabnAVcCGjKURw2hbrUPJ6mSHKrl/loRhT8dpnfDU5Y1Z0E/J1TLyOyJC0xXx
-	P/h+F2ATB/hNMhc3UgSAXAKevOyb4QrGBVaI9u5DTHuVO2LdvfD8l0bMKUgprNZ3zGk3PIyKklV
-	2oK2NQzEqoxJbQE5LceNu6I4c4WqTJ+Fbx7Rqqdi5ho9dzCOrhf/aQ6q2DZzQEVC
-X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr46137895e9.22.1796815536984;
-        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm5448295f8f.21.2026.12.09.03.25.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:25:35 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
- size
-Message-ID: <20261209112535.1abd1229@pumpkin>
-In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-3-usama.arif@linux.dev>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Bu0opYVp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QtmKmwWLIuDUfC1XE0UMkxhAXObOCIyZbia20vjojrZs/GQM8sg7JkhUI9/eYKBDi+DL/aVqhyv5VjopmqXoFdA1TfGEhKK0I9ncEUT8gFaFeA/7x8YA/eElVJiZIQ7xDEybFuPI8koNX/tHUJyk4pWyIA1gVweGxDrllG25nXhoKeSDOCDXl6k6/X3Mj6b3szarG0JZsWTrkbWm8VQNF/PfX74zamxTeYVD/dTIagW4/V0m0Uxcxo26pviRq3v3tppTdN+TqkwFSioiv/CJqqE10t6c1k1Mt9SJAIqzGGgM4bI9eg3dkj9mmHOWM3bqwK/lzDzkpTAfhCvvKNmJSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ke+hWO6hj8UPW3SfFRH+2GKCh+cgvBEbRwoWvx1C+mQ=;
+ b=Riwb6Q1EWJX66TlBJRrTVVtfzhK7faaJeT/8YYZ+AFcFr9t6g/9l6sZ/bu9GZUERsw739vLOOxsiLy70GjVK0n42lxH2N3hwBZAFSXAL3n7QLlKKoBEJonSRaefnqTyfQDZQ+8T4PJGHpugot2Edz6V74F2EjBk5DSjKYb8BjgbP1R7U8jqiyuwqg7aqeV2kg7e6/xynrLdCyKgT8fqzwCoM6PbSHQrnu1Jbj8gQ3nmmZRIbapVNXDPm58ZE4OYP0XV6f2IbZJaRQo2aBrzgFpQ7C7++H3kDRlSMLMiIA4vDaafN3JzCwE5VhqQhrkeu9Rkp9nHYPb64uTIEUH/9jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ke+hWO6hj8UPW3SfFRH+2GKCh+cgvBEbRwoWvx1C+mQ=;
+ b=Bu0opYVpRYy/b3BvlYVvnFo7lHh6gGAtyh8EhGMS3aAZhHnNiq/9ngbee0auQ2IlUvsme4HajSPUXhIIRIsYWEgZSQgDO6AIxoFXpTjJN66/H6kXRMwdFQ5iDW9u/fj12ifqwmYOCgg2+5uyjN1h+hcrAfxq7nqzzJS5SH8Lkdp5KS/Af7b4n22J9AWOoexbJxlOafRUoOE/qDgD8Y1f/Cv3Y6ovHpxiPKVII6NItOdj4U+IvnzrLidFGlq+rKYYmsAp33tsq44ldkQ760nir87ONf5MxWpiYZ1buEgDJwo85hZtZmvj3bnCsaQCenVosSnuK0dVQvsuTX+1xl3iRA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by IA1PR12MB8287.namprd12.prod.outlook.com (2603:10b6:208:3f5::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 11:33:37 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 11:33:35 +0000
+Date: Wed, 9 Dec 2026 13:33:25 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Mathew Kastrama <mathewkastrama@gmail.com>
+Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	Shuah Khan <shuah@kernel.org>, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org, Leonard Lausen <leonard@lausen.nl>
+Subject: Re: [PATCH net 1/2] ipv6: Honor throw routes in fib6_lookup()
+Message-ID: <20261209113325.GA1525733@shredder>
+References: <20261207203438.433842-1-mathewkastrama@gmail.com>
+ <20261207203438.433842-2-mathewkastrama@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207203438.433842-2-mathewkastrama@gmail.com>
+X-ClientProxiedBy: TL2P290CA0002.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::12) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,196 +105,170 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA1PR12MB8287:EE_
+X-MS-Office365-Filtering-Correlation-Id: 408ff7fe-ba9e-4561-566d-08df55e842a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|5023799004|11063799006|4143699003|6133799003|18002099003|22082099003|3023799007|10067099003|56012099006|261026140227099003|261026121527099003|261009223027099003|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	zVCY4sNhWUC1ULoYqjwFvaRDN7jrUu9GpYXv5gd95A/E9LdVAiCzK6e6NsZOelcz0zhww65BrjHyfTJu2m9pHO2fRKAzg63SMoj5pugN5cIBdu+Cn6sTFOQvPoNb4qwL37fHjaYDym4uIPb6VLNx1FAYDAZWkrREDz3AUv53HPMPOkj73AWe1EgNlN81QUlnatF9LyaeiIue31LkfnXbIYJC9y+INLBetfvVqf7EpRe7+4nVrBZ1TyN1V2R8KiUFyANW35plLyqBbpEJDYuPypaWSFsFx3LxxrWbbTxtxi99kiFCPMYUluNmPeo4GUIRgLxA4aAfO6C1xkZvqQgzne+Kg7hTq7kexyZ+nXIMuD2lrkfBakH94Jjx2DdpRMp1Vsftmen3hQirZRKlq/tIcA2hjyaDxPCjVTRIMUgraNxmZNDB54pRvseP6VUteROh/1NJ7DbpDP8Ydm/83d/hQn4T2419NFexA3S38VnRu8fbPK0roaDe+jm9yMhF/IV++WohgZT6GAFoQyHiy5O1btyaeTj+xuGZEgvJVh5troYs9t8yeNvCky1aoeEG8DZDWlouTa3oueGFBUn6aUPp+pXnVc+DhiPqnku1Il9mWrqjXNM/Agcsnca8JbmGAYXJ14ietkmEFQ7YE00W+vw6jdYEYBwmg3F5H9Ssy58eMd8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(5023799004)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261009223027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?f9mL/eRS+9XXLx827OAzb8U+34PSObMi0cGrkZDsel3Nn9Fe6PYREgwzTP1H?=
+ =?us-ascii?Q?22J2XPZ3fCivigEbM0PTqiZFdzrVgqwwZSYF7GwX6ujaJfTnKtoLu5Gmn5ct?=
+ =?us-ascii?Q?iZyHNUqIw+04yiP4u5xCf3TbAzh6eO7lFJQLS7Eg8aPLGmeU9agoXhEGRTR1?=
+ =?us-ascii?Q?79RJRyRaLWnf/eGTAIdLN/X4CMTB5hW2np1RIaC+993cJsg6LFMxpVpHaeOZ?=
+ =?us-ascii?Q?w/BI5zyzQym/A8PCLmkAzr12RtS6aneRaTig6PzLaMLOqVqLD6p98MvgzW95?=
+ =?us-ascii?Q?UFh99xQEm91aF3fj+Nnk+ypQtGg7O9AO+R+s4yjxi9b20+TXJhh8unfNrVBy?=
+ =?us-ascii?Q?0Us0k05XCn5mSGxfxnOnWZD00/fVO29Z8eLAo+E22b2l4YVQBxb9Q76PWFdz?=
+ =?us-ascii?Q?2LkTLGbLuoWxjWa+WcCJ0AZeIoDvzQSx+rIWRNonOptIbON7ACmYxtx5QHpA?=
+ =?us-ascii?Q?NFFNxe+PZFg8f/z1q699IXb+rnuI8Y/LHS2DniIp3g3HbWYUFiAN1kPbD0Mi?=
+ =?us-ascii?Q?XRZXy3/Scl3C4eWvPtJ9IaYqu//PUsru6hdEtp+gZDfotsTYsi7UXr1hO7zs?=
+ =?us-ascii?Q?AAkVdUEZJUkbzUoBndqJkzcSG2DOjUDbpbob49Pr/2GhK12errZEUENlysth?=
+ =?us-ascii?Q?fq5OjR6lAqcRkcvplAuHJimFsAoDRM7KlsInRW2EJX3Q0DNRlU0dEon83tjL?=
+ =?us-ascii?Q?uhbK/V3degtzkSLl8Zc7jyl3jzr822P3l1u8K+jVVVve7JhqG79XfCMsJTt4?=
+ =?us-ascii?Q?H3vO+qzzIDMoyodac/wdDSExgTd36RIFHOtWNwVXfs3naZzV4xYJmxTbgEjR?=
+ =?us-ascii?Q?dk74ndKvidJtP4Gb/wzfhGzI4O3mOEp/gFBEPf/u/QvNjlmxL8kAbZtc7nu3?=
+ =?us-ascii?Q?TyvyA4e9+sU1OGhteFYfF/UldfyqREbPfjUPPiotQlQexmrZLs5Eqn+uqLJZ?=
+ =?us-ascii?Q?tZ1HqzupVcQ0X7MGMFZcevEk5IMEp7lLtJpBaNaoBJKPgXBoZ6HTCug9qgv3?=
+ =?us-ascii?Q?LJVYGkKFeyvvhnmzJB572xCADVrTiRtqHq1XoMQuAuG03G3hZOt1iuUCo6Sb?=
+ =?us-ascii?Q?W+FGpDZma+UrPbfEmLcQCmJiUINjewusCDyIKr9JRrZXQZfDzgZILZxNBbwF?=
+ =?us-ascii?Q?no6mqC+k180LPVxuOanyiFmG0+snrWjQe4ZqNRTdKMZLJgyjYdRtm6Sjd57N?=
+ =?us-ascii?Q?i+c95nLq1aTQZkXYGazjD1p6K9qVbK6jA851R41zFnACCIqAL4CU6VoQvYDU?=
+ =?us-ascii?Q?Ky7S093d38ZIfnHuduqVAeo7xNC0ehwbbvLeyMwPnFMspccalz0aVyF9veMT?=
+ =?us-ascii?Q?SsUTMNWIauaVBf8zJCO75vfoJwwa7fOkgEFBWeW0SJjAQY5lg0EL7slGxbsC?=
+ =?us-ascii?Q?NrR2Txo2cbJpFxLOAWmHG6UoaIXM0JQkm7KY6lRc2gxTfX3CT6BxAOIb0s+s?=
+ =?us-ascii?Q?7Tg7L+I2zkZxRuBzV7SYS7TMaLmQDwigoChzqSSBV8opWD0JHK0EPhMSewrf?=
+ =?us-ascii?Q?xWIXT6dK+qECSsfiE7Tnl6HmFMyu5M73dfPZEeb4gJPqGaAlWO0+0plx+6Kg?=
+ =?us-ascii?Q?Pt8+JdeYPEM3ogEkuehmqlcKa0fMNx8m3ahYug4A5m0pPBbbbx01qLAHpfPS?=
+ =?us-ascii?Q?2ofGFWKrt63+d9FFjjesnBdHapg130IXN4fIsHvL2BOqtfu2BLrw4tvOFseW?=
+ =?us-ascii?Q?4O0c4qpLMthnSNtlmo3qAgAsM4ORxyJwAJBk1DeznKFQlqSb?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 408ff7fe-ba9e-4561-566d-08df55e842a3
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:33:34.9949
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LxPjBeNIVG0f8VKSeCn5yF6MICqzENN/lrtZXD71/aFddtD0/Y+UiD0FxUxL6bQSAg8AcfAi2r9TlxJAKYy/TQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8287
 
-On Tue,  8 Dec 2026 14:23:33 -0800
-Usama Arif <usama.arif@linux.dev> wrote:
-
-> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
-> that doesn't fit makes seq_read_iter() free it and try again with twice
-> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
-> smaller buffer it forces that overflow until the buffer has grown to
-> PAGE_SIZE.
+On Mon, Dec 07, 2026 at 10:34:37PM +0200, Mathew Kastrama wrote:
+> When custom FIB rules are configured, fib6_lookup() performs the lookup
+> via fib6_rule_action_alt(), which takes any result of
+> fib6_table_lookup() other than fib6_null_entry as final. A throw route
+> is returned like other reject routes, with RTF_REJECT set and fib6_type
+> RTN_THROW, so the rule walk stops at the table holding the throw route
+> and the caller sees a reject result.
 > 
-> Let the opener set the size of the first buffer and have sysfs ask for
-> PAGE_SIZE, so that the default can shrink without every sysfs read on
-> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
-> seq_preallocate(), the buffer is still allocated by the first read or
-> seek, so sysfs files that are opened only for writing, or never read,
-> don't pay for it.
+> ip6_route_output() and IPv4 continue with the next rule instead: there
+> the throw route yields -EAGAIN (fib6_prop[] and fib_props[] for
+> RTN_THROW), which fib_rules_lookup() treats as "try the next rule".
 > 
-> Since the first allocation now uses m->size when it is set, clear it when
-> growing the buffer fails.  Otherwise the next read would retry the size
-> that just failed, even for a record that fits the default buffer, and
-> fail again where it used to start over at PAGE_SIZE.
-
-If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
-code can go away for readers.
-That would let a whole lot of 'slightly dubious' duplicated code
-be deleted.
-
-Once the buffer is allocated (by open for pre-alloc, or the first read
-otherwise) it isn't freed until close - so it doesn't really make much
-difference to the amount of kernel memory a user process can keep allocated.
-
-David
-
+> Since commit 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to
+> fib6_lookup") the nftables FIB expression uses fib6_lookup(), so a
+> reverse path filter such as
 > 
-> No functional change intended.
+>   fib saddr . mark . iif oif exists accept
 > 
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> drops IPv6 packets whose source address is covered by a throw route in
+> a table consulted by an earlier rule, while "ip -6 route get" and the
+> IPv4 equivalent resolve it through the next rule. Tailscale with an
+> exit node installs exactly this: a default route via tailscale0 plus
+> throw routes for local prefixes in table 52, looked up by rule 5270.
+> Replies from a local TUN or container subnet are then dropped by the
+> NixOS firewall, which uses the rule above.
+> 
+> Return -EAGAIN for throw routes, as for fib6_null_entry, so the lookup
+> continues with the next rule.
+> 
+> bpf_fib_lookup() calls fib6_lookup() too and, by code inspection,
+> returns BPF_FIB_LKUP_RET_NOT_FWDED for such destinations; this was
+> not tested.
+> 
+> The bug was analysed and the patch drafted with an AI coding assistant
+> (Claude, Anthropic); the submitter reviewed it.
+> 
+> Fixes: 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")
+> Link: https://github.com/projectcalico/calico/issues/14122
+> Signed-off-by: Mathew Kastrama <mathewkastrama@gmail.com>
 > ---
->  fs/seq_file.c            | 32 ++++++++++++++++++++------------
->  fs/sysfs/file.c          | 10 ++++++++++
->  include/linux/seq_file.h | 15 +++++++++++++++
->  3 files changed, 45 insertions(+), 12 deletions(-)
+>  net/ipv6/fib6_rules.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> diff --git a/fs/seq_file.c b/fs/seq_file.c
-> index a4644cdda7e646..f4acbb8f9f2d35 100644
-> --- a/fs/seq_file.c
-> +++ b/fs/seq_file.c
-> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
->  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
->  }
+> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+> index 7efb0515b..8055a9535 100644
+> --- a/net/ipv6/fib6_rules.c
+> +++ b/net/ipv6/fib6_rules.c
+> @@ -191,7 +191,8 @@ static int fib6_rule_action_alt(struct fib_rule *rule, struct flowi *flp,
 >  
-> +static char *seq_alloc_first_buf(struct seq_file *m)
-> +{
-> +	if (!m->size)
-> +		m->size = PAGE_SIZE;
-> +	m->buf = seq_buf_alloc(m->size);
-> +	return m->buf;
-> +}
-> +
->  /**
->   *	seq_open -	initialize sequential file
->   *	@file: file we initialize
-> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
->  	if (!offset)
->  		return 0;
->  
-> -	if (!m->buf) {
-> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
-> -		if (!m->buf)
-> -			return -ENOMEM;
-> -	}
-> +	if (!m->buf && !seq_alloc_first_buf(m))
-> +		return -ENOMEM;
->  	p = m->op->start(m, &m->index);
->  	while (p) {
->  		error = PTR_ERR(p);
-> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
->  	kvfree(m->buf);
->  	m->count = 0;
->  	m->buf = seq_buf_alloc(m->size <<= 1);
-> -	return !m->buf ? -ENOMEM : -EAGAIN;
-> +	if (!m->buf) {
-> +		m->size = 0;
-> +		return -ENOMEM;
-> +	}
-> +	return -EAGAIN;
->  }
->  
->  /**
-> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
->  	}
->  
->  	/* grab buffer if we didn't have one */
-> -	if (!m->buf) {
-> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
-> -		if (!m->buf)
-> -			goto Enomem;
-> -	}
-> +	if (!m->buf && !seq_alloc_first_buf(m))
-> +		goto Enomem;
->  	// something left in the buffer - copy it out first
->  	if (m->count) {
->  		n = copy_to_iter(m->buf + m->from, m->count, iter);
-> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
->  		kvfree(m->buf);
->  		m->count = 0;
->  		m->buf = seq_buf_alloc(m->size <<= 1);
-> -		if (!m->buf)
-> +		if (!m->buf) {
-> +			m->size = 0;
->  			goto Enomem;
-> +		}
->  		p = m->op->start(m, &m->index);
->  	}
->  	// EOF or an error
-> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
-> index 02b98c109bbd1b..52be3f93e02b40 100644
-> --- a/fs/sysfs/file.c
-> +++ b/fs/sysfs/file.c
-> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
->  	return 0;
->  }
->  
-> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
-> +{
-> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
-> +	return 0;
-> +}
-> +
->  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
->  				 size_t count, loff_t pos)
->  {
-> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
->  };
->  
->  static const struct kernfs_ops sysfs_file_kfops_ro = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  };
->  
-> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
->  };
->  
->  static const struct kernfs_ops sysfs_file_kfops_rw = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.write		= sysfs_kf_write,
->  };
-> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
->  };
->  
->  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.no_splice	= true,
->  };
-> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
->  };
->  
->  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.write		= sysfs_kf_write,
->  	.no_splice	= true,
-> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
-> index 834daff48b7da9..a74415e75214af 100644
-> --- a/include/linux/seq_file.h
-> +++ b/include/linux/seq_file.h
-> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
->  	}
->  }
->  
-> +/**
-> + * seq_set_initial_size - set the size of the first buffer
-> + * @m: the seq_file handle
-> + * @size: buffer size in bytes
-> + *
-> + * For ->show() methods that want at least @size bytes of buffer from the
-> + * start.  Call it from ->open().  The buffer is still allocated by the
-> + * first read or seek.  No effect once the buffer has been allocated.
-> + */
-> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
-> +{
-> +	if (!m->buf)
-> +		m->size = size;
-> +}
-> +
->  /**
->   * seq_setwidth - set padding width
->   * @m: the seq_file handle
+>  	oif = (int *)arg->lookup_data;
+>  	err = fib6_table_lookup(net, table, *oif, flp6, res, flags);
+> -	if (!err && res->f6i != net->ipv6.fib6_null_entry)
+> +	if (!err && res->f6i != net->ipv6.fib6_null_entry &&
+> +	    res->fib6_type != RTN_THROW)
+>  		err = fib6_rule_saddr(net, rule, flags, flp6,
+>  				      res->nh->fib_nh_dev);
+>  	else
 
+The ip-route man page says that throw routes can also be used without
+FIB rules:
+
+"Without policy routing it is equivalent to the absence of the route in
+the routing table"
+
+But fib6_lookup() doesn't work that way without FIB rules. It doesn't
+continue to the main table when hitting a throw route in the local
+table. It also returns the throw route itself instead of failing the
+lookup (-ESRCH, as with FIB rules) when hitting such a route in the main
+table.
+
+Please test [1], fold it into v2 and adjust the commit message
+accordingly. Please wait for the AI review before sending v2:
+
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203438.433842-1-mathewkastrama%40gmail.com
+
+pw-bot: cr
+
+[1]
+diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+--- a/net/ipv6/fib6_rules.c
++++ b/net/ipv6/fib6_rules.c
+@@ -85,9 +85,12 @@ int fib6_lookup(struct net *net, int oif, struct flowi6 *fl6,
+ 	} else {
+ 		err = fib6_table_lookup(net, net->ipv6.fib6_local_tbl, oif,
+ 					fl6, res, flags);
+-		if (err || res->f6i == net->ipv6.fib6_null_entry)
++		if (err || res->f6i == net->ipv6.fib6_null_entry ||
++		    res->fib6_type == RTN_THROW)
+ 			err = fib6_table_lookup(net, net->ipv6.fib6_main_tbl,
+ 						oif, fl6, res, flags);
++		if (!err && res->fib6_type == RTN_THROW)
++			err = -ESRCH;
+ 	}
+ 
+ 	return err;
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -376,6 +376,12 @@ struct dst_entry *fib6_rule_lookup(struct net *net, struct flowi6 *fl6,
+ int fib6_lookup(struct net *net, int oif, struct flowi6 *fl6,
+ 		struct fib6_result *res, int flags)
+ {
+-	return fib6_table_lookup(net, net->ipv6.fib6_main_tbl, oif, fl6,
+-				 res, flags);
++	int err;
++
++	err = fib6_table_lookup(net, net->ipv6.fib6_main_tbl, oif, fl6,
++				res, flags);
++	if (!err && res->fib6_type == RTN_THROW)
++		err = -ESRCH;
++
++	return err;
+ }
