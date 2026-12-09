@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787465;
-	b=GCBN1AWRYoTqaQBq9Pk2uKk5RptcpTAp0ewQ+ttrQ0mflRzhl3UfRmQMPBQOmBprTo2A
-	 RMGr6jn8ov5WDmKD3MIf7LHKXyflnLbOK+cJvlZALATTchJ4aX0nEwvPpri5Ulo4pB4bE
-	 tnjSbheuC8yBB20EY4lxlSgxZqCOk/D/fNDf1IS9VZE9IPaj9GjZjrpPYxQ6YV+7VFLgq
-	 HXAuXCwtPptI9SAJFxJMu1DY/PlqCNqbJhYIemhwhWxrmEXcCaFv3bTnCW4+0eI/L50KR
-	 linDFiz/yRzn20itl/FOriwKBBaSJd5ypCiPio50DNkDTq2oJ+D8yW7gCXDT78Opbow==
+	t=1796787530;
+	b=4UzJuLY/7woQFmWFtYAhWmYpQUMs+IkW89FhSWWkDV4LGBaBtLKU7IwHSVkb7AQKx1a3
+	 sqJHWtrLzn8A448JHHBu6uKvcQAyWx/wCtkfW/H1yEOyLx1HD1yeQQyQfSwcrAgiBzQSa
+	 IWISwvOLUqUX1NrUoDmYa9+Va2+CWVKNKKOsP+kn+o+8o+7XfUubDI9uFuoBA/d11peoU
+	 Nm1bRBFqQmc4XfnSutMjAOT1Mk65l4suRcPgirBV5wzrAEM86/4h0SQ73EL1JlaAHDAXn
+	 Ge1KL/LFgk87Y30wq9ZAzbyvyuBxSB/JIPZ2IG/C2orcZCQOY3/C2BftSLMdO2FcfUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787465;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787530;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=h+VMnfDvaSyrEKiKBVC2wxu6waK46cGwO5sCgzySHKc=;
-	b=YM/+Li41IEeVL1HqZaKtHT4GX04paCwshnJjCVl64nTVSsSC8A95wrz84Y5KyTQCNie0
-	 xd5odzKsnP5/sRRZ7nNSV6JyRJDmMqpK2Lf99Kjt9o41Vn2QnFUjqZHPjUM+Rn7sHl7S9
-	 qjC3RJmEVD2vdTHOlBi46xGzmCUooOepLmrw47wMwQQ8iy/PYxpivk/j99Xk+MLR9eJH7
-	 GS2brI5FTO0Is/ja4Ktc7iyP94DiMRjq9vQtQeKUN8d5oki8VOT5dOnX5OxmKqModBmRq
-	 F4mDgOeh/GCMrjokq09qM582eEUp4rkN7CLtY1bOrTLcZAw6d62yW1HmMoEnplj6/AA==
+	bh=dljGjqTGYfaxh1xdfHjccqWhOU/RmP8z46m+BLZkP5w=;
+	b=lFCW/YshvcqFxWzIsx7HaZ1Ga0m3mJ+X6CCxmlVZniu1q3TKltw0JVJ671MJSieSxxxj
+	 aVw5knGWKbmU6qME6ZYsQ2wAeUjvklhRHYJEU2OnlZmWgL8OAdqB1rvk7wPInehT9/HV3
+	 dU2mSlhKyRVXpkxM+i6NLjgV1Uxi+kyuZd92aFG+XyiZXiUMUcQqFhG+ZD/VW98VTnvSo
+	 9bheQAx5mE6hJvWTdpDKc0a5lp4tT273Stw1yq2PNGJTjlpr+09ZLtRmVMyGQ1/r9EI+s
+	 7LGCySPQ3+Q/14X6ci5V3MojUsNN8L/Y8ldIWA77bOv8eQ/XKy8GNILlxYNn5QYfgfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tsROUW5U;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CBB606A689
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:37:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CBB606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=SQwa0x1d;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C46B606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C46B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tsROUW5U
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5adf7eacdso931777c88.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:37:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=SQwa0x1d
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796787464; x=1797392264; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h+VMnfDvaSyrEKiKBVC2wxu6waK46cGwO5sCgzySHKc=;
-        b=tsROUW5UqA7FKfsjFFNVSBkasnMKv8uakSaYYi22334b4nRpwxssKgrtuVBnSu8HUF
-         Ggg4kTghyPF9OHt3FNqKA8Md4ZZ3/A2mDSRQwU+7ts4Rv68syrdzI3SHVSryaVPUC+FI
-         dZ09KU9G5J8/Y1/+UNWWYIYDxgZ5xpfj9ZCyNQgzqmssgRqpiV/0UpKMlZmgGLeuiDyS
-         vah2KNcEIjoU2APVse6jesX7nx+zuYZCmr++MUiDnGzf8W4iS04LHrENzrB6XY9aPUKw
-         eIe3SU48LgHqAtm0p5GN9TREU3Tpxtgx0oPKvNkkHbRxfh02AO6rIBxfkNUnKkGmFjtt
-         BCoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787464; x=1797392264;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h+VMnfDvaSyrEKiKBVC2wxu6waK46cGwO5sCgzySHKc=;
-        b=GWOfJe2fmYfvEqxaqcRq8MCFrDf0siihkCQuGpeaRIkVlfM/tJ+sC2FXKrUmTL9qXf
-         wx2KU3649dY2ZNOnAadilsGqyw5Us1x/XCql5q1iCpFQm+ToeGrCjysEafS2ycvUJ3Ie
-         j/nqZzDJExQJBSepPfkcONrbHKJgPzIGlwHqjh8MtztnrLukMmOcr67zwdSPVgwBOS0N
-         7ILwPbEkIwB+8YR9obXQzuL1WTMn0zhiCRDDrdb23tb/TRq9DeFyi+lvWCIXsgz90OJa
-         dr+rHGSm8eGYBmapT0Zipd5wu/wgtdaOuuA7YDt/CI/ebRkwU9s2r9dNLDCVpUhK40UZ
-         Xalg==
-X-Gm-Message-State: AB4q+uGGsydM0jXFss6IixgAXf8EVq93NpEsJVbWZZHdoYdntUpPp7Is
-	yMB8VHDrBdvibbsBo0yqhqGMNaNbps/xgqLB9vobPpPBQ9wXacqGFa8qGpTaMw==
-X-Gm-Gg: AZFdTZdAW0vCXmrQQKnoDL+xcmSEzxt6b2zb3GrHYmnyEtZJeyY60zbtPlFqzMSEvEq
-	Gskutts9v67rf8Gqvi9auzKfxE6mqjFM3stfr4GN5mnnEIr7mK2PhAOAXKhsbzIXyi8N2cwM+DY
-	NPc1aMsp9KSpUp8Tp+XNgIggOVZt7z22WUXU+DXk6VbccKP82C5XCQY7K9yOWJluIbCMRJBs/Wd
-	Kd9mtGW2Pz8P7Giob3SvluweJPUWMi34bd8Mnj4Zvk+2JaimfbuFGBdcVX1oKKoRIpnS0m6WGNA
-	gL0QcP5f4MVCE8I4K55MpxE1e8l3Fy8oaxaZsLbgJCy4/ofO8fn8fUD9Um5Far8qZK8xZYsAyrE
-	oGSFoIMOz1JgWITxDBz7M8zrgHujVseoqRsMUQDOdfeAq5qehRn5GZz7gQ8rUaj+MPB5an8ivDU
-	PLHqqso9mCR4jxhms0UeqF0lpg3a/dyGGaXgLBWqPxHSSoc0U1nUogA9/9qqgzungWXEDXH7EQB
-	ilhHGafVTBWUC2JQD5iXHtIssoQB+kkZaAEniKuQGcpLgQi0C0snnsCY24d5y5HBKXXoc6cDAvi
-	qZL99BErHbjO4Us2KROXYhFGqvTH0lm33Sg6GtMuxKNzTQm8WoywVXf5unF+fD1P9H2RiiAlWfu
-	BOTkgwzvv2LF5pX5wshJV3UO+HBQpeulkGtt616QFcbD23Q==
-X-Received: by 2002:a05:7300:b905:b0:387:6eb0:fc90 with SMTP id 5a478bee46e88-389bc344427mr2120391eec.16.1796787463604;
-        Tue, 08 Dec 2026 19:37:43 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm2956930eec.13.2026.12.08.19.37.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:37:43 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	David Ahern <dsahern@kernel.org>
-Subject: [PATCH iproute2 3/3] ip xfrm: bound the security context by the attribute's length
-Date: Tue,  8 Dec 2026 19:37:39 -0800
-Message-ID: <20261209033739.2472028-4-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
-References: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=SQwa0x1dXzVNlpnzN1ZgAWjG+dZo5YESWzIlvFB9xmLALa5Hares0rrgVoNayOWig4ewtRB85JzAu
+	 fvghlYEupKhR89EPk0IkJHWHbkZM6Sm78n/LwV3lL4XYBQBAtaW+4e8I7Qipgw6uplQzMofSJcMq4Q
+	 88qnpUgFR2l7aIsI=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b18cd3f06a-d2767;
+	Wed, 09 Dec 2026 11:38:40 +0800 (CST)
+X-RM-TRANSID:2ee96b18cd3f06a-d2767
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from debian.localdomain (unknown[223.104.148.195])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b18cd3e37a-46602;
+	Wed, 09 Dec 2026 11:38:40 +0800 (CST)
+X-RM-TRANSID:2ee66b18cd3e37a-46602
+From: caoping@cmss.chinamobile.com
+To: fmaurer@redhat.com,
+	kuba@kernel.org
+Cc: pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	caoping <caoping@cmss.chinamobile.com>
+Subject: [PATCH net] selftests: hsr: allow expected duplicates in the clean link tests
+Date: Tue,  8 Dec 2026 19:38:38 -0800
+Message-ID: <20261209033838.3628193-1-caoping@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,42 +72,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The security context printer prints ctx_len bytes after checking the
-payload only against the struct header, and the truncated branch prints
-the marker but reads on, so a crafted XFRMA_SEC_CTX with a large ctx_len
-prints memory past the attribute. A stock kernel sends a context that
-matches the payload.
+From: caoping <caoping@cmss.chinamobile.com>
 
-Check ctx_len against the payload, and stop in the truncated branch
-instead of printing on.
+test_clean() and test_cut_link() run a 400 packet ping at a 10ms
+interval, so the measurement spans four seconds.
 
-Fixes: 605005538700 ("ip: xfrm: limit the length of the security context name when printing")
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+The duplicate detection records seen sequence numbers in blocks selected
+by seq_nr >> HSR_SEQ_BLOCK_SHIFT (hsr_framereg.h). A block is stamped
+when it is created and is not refreshed while the block stays in use, so
+a block whose sequence range is not touched for HSR_ENTRY_FORGET_TIME
+(400ms, hsr_main.h) is dropped on the next lookup and its whole range
+counts as unseen again. Increasing sequence numbers keep creating new
+blocks, so over a four second run a frame that is retransmitted by HSR on
+the second path can land in a range whose block was already recycled and
+be delivered twice.
+
+The duplicate discard algorithm of IEC 62439-3 is allowed to accept an
+occasional duplicate, so this is expected behaviour and says nothing
+about link health.
+
+Both tests pass accepted_dups=0, so a single such frame makes them fail.
+The shorter pings in hsr_ping.sh and prp_ping.sh cover one second, never
+cross an expiry boundary, and do not fail.
+
+On the netdev CI the failure rate was 7 of 192 runs, all of them in these
+two tests: six on test_clean() (HSRv0 twice, HSRv1, PRP) and one on
+test_cut_link() with PRP. Running the test locally on a 7.4.0-rc5 based
+kernel failed 2 of 13 times, with one and two duplicate frames. The
+packet loss tests use accepted_dups=40 and never failed in the same 192
+runs.
+
+Use the same 40 frame margin as the packet loss tests. This was checked
+to still catch real faults: with both slave links of the source node
+forced down before the run, test_cut_link() fails with
+"Unexpected packet loss (100%)".
+
+Signed-off-by: Caoping <caoping@cmss.chinamobile.com>
 ---
- ip/ipxfrm.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ tools/testing/selftests/net/hsr/link_faults.sh | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
-index 193e3856..cce1bab7 100644
---- a/ip/ipxfrm.c
-+++ b/ip/ipxfrm.c
-@@ -981,10 +981,14 @@ static void xfrm_sec_ctx_print(FILE *fp, struct rtattr *attr)
+diff --git a/tools/testing/selftests/net/hsr/link_faults.sh b/tools/testing/selftests/net/hsr/link_faults.sh
+index be526281571c..90af82040314 100755
+--- a/tools/testing/selftests/net/hsr/link_faults.sh
++++ b/tools/testing/selftests/net/hsr/link_faults.sh
+@@ -214,7 +214,12 @@ test_clean()
+ 		return
+ 	fi
  
- 	fprintf(fp, "\tsecurity context ");
+-	check_ping "$node1" "100.64.0.2" 0
++	# check_ping() sends 400 frames at a 10ms interval. Sequence numbers
++	# advance fast enough to recycle detection blocks, and a frame that
++	# arrives after its block expired can be delivered twice. That is
++	# expected for HSR and PRP, so allow the same margin as the packet
++	# loss tests.
++	check_ping "$node1" "100.64.0.2" 40
  
--	if (RTA_PAYLOAD(attr) < sizeof(*sctx))
-+	sctx = RTA_DATA(attr);
-+	if (RTA_PAYLOAD(attr) < sizeof(*sctx) ||
-+	    sctx->ctx_len > RTA_PAYLOAD(attr) - sizeof(*sctx)) {
- 		fprintf(fp, "(ERROR truncated)");
-+		fprintf(fp, "%s", _SL_);
-+		return;
-+	}
- 
--	sctx = RTA_DATA(attr);
- 	fprintf(fp, "%.*s %s", sctx->ctx_len, (char *)(sctx + 1), _SL_);
+ 	log_test "${tname}"
  }
+@@ -254,7 +259,7 @@ test_cut_link()
+ 		log_info "Cutting link"
+ 		ip -net "$node1" link set vethB down
+ 	) &
+-	check_ping "$node1" "100.64.0.2" 0
++	check_ping "$node1" "100.64.0.2" 40
  
+ 	wait
+ 	log_test "${tname}"
+
+base-commit: 229a3df3965f65d673a40b89433518812091eee5
 -- 
-2.56.0
+2.47.3
+
+
 
