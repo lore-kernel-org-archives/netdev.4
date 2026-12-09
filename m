@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796840292;
-	b=d+u8eCn6eOUYhCsTbfQ1EcfBRziFYjb5HtrFm77uYN66JmIv6rDo0Ge5vspBzv2rW2RK
-	 KE+Lqabf3vHFAvFZzeXX9I/zrApzAZ68DeQ+lxW4hYX45jNfsw2r9KcC+zrBZHu5ZJpli
-	 RjvAmc6cwiUCdt57yF/jy6F4E2dpPSI8uF1EU2QtlPSuiU7aklhbHcp8r2ookaD6Ndlgw
-	 j6CR+wnint+CkWZFiQbCnho/GY2PYO8tm0T+VAZ7ygToBMDuEJUauDsSOqrEesn8pDzmz
-	 g9PLXfx9LBRqqMuMAJSOmvVcuDU+Cem6BSSVBc8z/wxgPbV56WPy9aT9nFWx+VbSJwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=gpta/uqnN4eiQq/3nuqUZkGpkG4f9QzBr8X/XjxweCg=;
-	b=ZzaIe3LtW17YNthhX4b8WgHdrkvFjzbpRJO9SFFc8+xI1MuLmpPa15ntlF8t8tHiWEyq
-	 EO90NuiOjzjlHw16WxAxHcApC2nXDQ0/ocbODHhPPgfrfKP9W3cHg+dQhBiAJ+NI+eUoK
-	 zxEnnAmKDVlAQouPsT0atCBR8Kyi4poA1rttqaKgFgt7oBUQ9o6k1a+2VTnoBv6NMuSay
-	 BWhbLXQyC2rWaEpNKeM/97pqM3izt0FehZ+Zajwwyr4SN0qIQby0QvQ1E4xa8Qv3BrOnD
-	 iCFIc38B/mhFR2XPPdDA7ooyGaNzSX4TKX3QYvEEwbArua5xvxdn4nlsUslQs5MV9xA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=W4+zs4Rs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796840471;
+	b=jsLw/QKo1DCMcawTI/dO8ZScBpSqaVqF/7hvuXFqxD1KsmxAG/f2jzQ8/DSQ19eAbnZW
+	 D8PWCe5S7qzlIcj0FgF0wcsCLwPkmzx/LHPFxdjgLG3RxiOO8YKfcd1rs+DbzVv0W7xwo
+	 KdHsb7/BkcfHnPm0H4zc5CsOIFRG+QlrGY1tCPp5K2rTGFFp7s2w+r2cSTohQTJdKnbXU
+	 RR8/asIUOjIXqnV+/ulDEKeyszwWii8WOYADm5jRspi4yMv4rWgdazW6YSbek98nBN859
+	 bdo4f1gQgZYd9QPJflxFwGHjuFzxQ65PZI3ItV1Q4NF31OelWbTOECQ6LCbTOGhAq+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840471;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=0tOTDULDtsfKR73IVfX+BQ083k8hCB00lB8ax4eIcyI=;
+	b=xhgd/WyE/LM6K1QY76b/b1FzlrMMgkru3ioOXDgVT6/GWXkAyjMBO1uS5Nky2rKVDNtZ
+	 0j0GYy0XJO0ZrMWuj2AeDd4+OF3PuZH1c2JRo42riKo1zqbczqEq4xZsEMG6FzcH0JLtn
+	 kpi2P8DVe8VRw7txa/X3VLMst9fEBQifUnUfa3kEs0yqq0YAs1aNX0rn1olwHD0pCnBZq
+	 LoD6BXhzLQdsCGH2E7bYJrwf+NK3ssCA2P0WwScolWGKcT+KNvc/Qg2UWKirSVkV4Nkej
+	 3hCLg7P0NWUHGFuIewKMIfIMyEO7O4lXyvboBqZihuw5lJCN7RL30EWAHTrKCE26h9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=DsNrXb+N;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559DE606A329
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 559DE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3633606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3633606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=W4+zs4Rs
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-490d838b425so613840fac.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:18:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796840291; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oasNK1Xk4eExzz/+A4zhT8GuDDllIKIomlKBuKbIneSTUo08q/xWhZCnVTG48f01nn
-         xOXY/kGndwY3lLvQLmONG67dN5dbBahD4OQQyuE2YSZMmO+/85O1V0sUxSFwjZAUR0hX
-         b0owM5qIbJWKZpy60ZyqaUegE7m/TTyKj7ziJ2djvmBIJKxKSusCRi2HNj1PL8mW+67s
-         +8pO8h8JBm13oy2AcyEs0fNcKPgoF+AmA6MEGelnapB4DK6LBBFt74KWlhf1YRxyd4ev
-         /kedMoz7fgXHaplQUlvZER3aBCNZKtcixtEtAb/0Zu8rM3XwoqwsFW9GzsVPhK27q4Th
-         IW/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=gpta/uqnN4eiQq/3nuqUZkGpkG4f9QzBr8X/XjxweCg=;
-        fh=9VBzvI4T/GKBQuGqQ5PDHDet/0PfS+0auuL8k2KajyQ=;
-        b=R1TprXU/vHsOB7w7+YNj18ZxZ9rErkaHMXIsjAW2oJ3mytSg2ok1OrQVm0r4OrtGfj
-         FGTkOG5BALrPrpW1MS5mFfE/2Y5k6SMGrtQIm0NyOcOB7wcum3tIkML6X62K/lpSVehY
-         9lQcFmaxCGFD9zCQTu/ktDmYWKlfxSz17+DYJXmTWSaRMDLejnqAEKNqqGsYRE7uNXUA
-         vzHbOd3BvbRmsNuSTX3pbc3ptdvbLP8YRpevPJj/7UnYGV1u3bMZiImiIWfasGyo53+l
-         OfZReRsjWBlU5fWDckzdGPV+/GLryP7DHF52YCBa/nrhKJG93r7yDiUubKGRlVJX36mU
-         3i9Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1796840291; x=1797445091; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gpta/uqnN4eiQq/3nuqUZkGpkG4f9QzBr8X/XjxweCg=;
-        b=W4+zs4Rsvgp+HZTKqzU+h8UGS+RI5nrFWEBeoZ9xlZBRW7wjpD/Gba6CXa5hKix7Uz
-         jJiRrUUyZ4p61rbad3hUY7SlX6AjhR76SYF0H7PY3P34oUxDdK5pL86D0vVb/rJiOpzw
-         ybBio2uX1DtIwDvwq+33hB1NyBekJ51dsLYsYMpXoTklga8eO8Pu0KMHmqDpcYA0ktjl
-         Ekhtf2nqxn0UPWHGbfrqwFysYbnjPJVL6jjF5mDrfhN719XNaln4OmXiFMQAfwzfOFUF
-         EghPVCw+zQoCcDmVojafr/0h/wRikIunTBDcOxdyVMIBlwQAtVEHwTSbqBvVZTnOqBpr
-         0O6A==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=DsNrXb+N
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso513766a91.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:21:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796840291; x=1797445091;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gpta/uqnN4eiQq/3nuqUZkGpkG4f9QzBr8X/XjxweCg=;
-        b=0vBtyA5/MKznbU0nsAfqdiifFoP8r8R1FodQh9JGKW0gqd2ksI6XRj4fpt4fKVLKLs
-         IV3mRsmmFnMjKG46KQaFnFvk8VUM6cUWe1/ZwA/876t3OfENBW8TkPjGYYLT4lMbzRdm
-         dfM+OW4+jPpq0CIjbq6lvM5hlkkw/aO6hTbvSrxJodp0Is1EGWC0KGdB8L4f9df3rYPf
-         j+4sPMeqHvdpeAqHiMYMskLijQh64C8H419f5QN4y0FXbA3h/OQOWzFga2LGn3vLCw0l
-         V4aeqQyrpFOxGOtxaKH01sIqYf5Z90WYcsaomTMc1w5NqamHZ8LWgrM/FPYpKe7hj6UR
-         +dXw==
-X-Forwarded-Encrypted: i=1; AL+hErF3+dNfImNDg33F0+xh58WkxOdDfXsmjy8sbfuC/PG7Gqn/ddAkg3Psprms2BNxrsCzhpt+89s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VI2AazQRGNTLYHfSVVZA/XcQwygWCWUipn2AEl4T0ufTKIogp
-	KYqEtCUxk1F2S6c0/xD4u2ieUMG6XUM5sQ8OtCXYVxi5v8cpSEC4T2FOE7fMCxhZZwd/rxeYVVd
-	wUuwrFBXLYQJsSsoLyQSZqGE03S99Jf2GNeOdQTQFfQI=
-X-Gm-Gg: AZFdTZfUwOQD5lws4x67wc2api3ZYdd0qFS6Bqa6ybSHuXXeI4W1iEyHS55V98kmbNV
-	6w+6u1nNU7GQPv1sX+HZStc2gOgt2J2nY9wNRpOta4kvWufxSh1iLNBkrsRIqbWvA6KtvoO62OO
-	oLexpoHyLVgZ7IFo16OuA2hMEQHzoRuVgU3Qbbp7LSNipPwP+ettn3ySu1X6KLjEqaEgm1hYRzm
-	DkUI1JlHXPzqTkVTDtjmLYskhlTA+ztYIJuzVNJRa8iATw5JnDCT2AwMfaUAE9dcepufVj4DL4z
-	7ZdjuBTtqUJpBa0rpAIldod64pZCRGJtfm2u3RL5s7YHD5fuAti7S7lMuY3U0zz4RLWYAFFQkC3
-	zatUSPGUg3Q517KRvaY595eLwmv5cnR0pb4JRY5i5RgSGqKXR3HhNKFg8ZHG14dXbATR5o6ZjmA
-	/mEy/D872HcOqsQmo/VIkQex19EJcJFAiJ2ZxJ7HNz3xdVVHFgpgsOBEttwojnKxXe9isCnPWxj
-	DvaKSMf8YuRckorqhvQoFhp775l+72ESg==
-X-Received: by 2002:a05:6808:191f:b0:4b5:5bfb:f25d with SMTP id
- 5614622812f47-57f93e68d8cmr2693358b6e.20.1796840291264; Wed, 09 Dec 2026
- 10:18:11 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 10:18:10 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 10:18:02 -0800
+        d=1e100.net; s=20260707; t=1796840470; x=1797445270;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0tOTDULDtsfKR73IVfX+BQ083k8hCB00lB8ax4eIcyI=;
+        b=aDfhUf/m2TgPvJf7Ks3NnaFSwbuW7y/T8Kqa1xqG+hWIAZQ7+vRSH9Z+thjwo3eBuy
+         6IwKaMj2eCDgu0MeGdEXvdotRRV6ee1xIeABaYf7638AchA7aSHUINIni8DVwEkbHcRH
+         JejnYalTUEtKudT47zIBJqOlntBc18VLkZvlybwuG6K1S9/FcO/UtPZKLP7VCX0nxINm
+         Bsk6B/7iyeftUffx9tExJqAbcVtbbp8OgpVtkrUzpA9F2uSYNU44IzfO4vqlr3Qzs48A
+         1WSccsKO81keXz9+WqyOhnoG6gTlAIIRZf3Y3qX862S6znFylGEq5yRMZJkFN9KDy38u
+         lvOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnXrI6aPjDlucaoPvKyjsAr9jCfrGm6CFg5fihIUxhaxGvlxhV+Se52cS0BYbh6i2UiHlSKxg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENOVFKna5+aLz+SiATE8uYVND5CP1rxywsSuxctIoMuPjQkoIB
+	glHFPnkHwgcWpGrELgS2ROzVzwqubYGYYXMTgn6OyvMpw2hEh1ARU8QG6fjX/0gdIzfy1sWwws7
+	pHqgHfyg23m5xz7uZ6RVhd5vwfkvjW2HNVHhIfOTF4Ucy/91mQOlFsuecJSgu5VCNZHo07NFJZp
+	WHf6+YiGC63pYe+xVBlTWuxGuH7v5olL5ZmV5Av9HDRejw9Xqa9OSgxn5L3Vp2TCkdaH5KHO279
+	C/Cio1VhK5S3HZM
+X-Gm-Gg: AZFdTZdZvkUHGod6RWHseb6cmsxV3F2e+MI+0qW3sUBOmCmPLe2Y5WqPTK6w1IocrcY
+	PXrESBulpCUe3MdzXJrkhkDuwkGgJFK/2lG/pI5krghGPM/jszolu/6mrQnxPQPOYqTl1i0QSQU
+	LKvRLcQ496puw7+LX3TfJlqqiHIuv2HcTTMARP4wLr00klbhFN/9f2mNI4XKTRvAnHoOsA9LENc
+	WfaomRJbWXAdVinW4IZcgld3NJCxksjGzNMnIMLi49HkXVrbBVZ3QFa7CccJMKW/OOvpoN0NMRv
+	3qSSwkHKzMY47SpP3QXM1tc9/VFu3l4B/V1dUl6O9qr4cXMrcx8bgpx7QiqrxwgeCm7l238nDf1
+	VFnBaq8cTKwpNZA1I9b5VGkSj4o5mc86MO/2ixBua+kMdHiVgEC/xNTamAv7f21ZeOZosY7M1Au
+	xgKJ1bEBpP36L1eZ+cI88PSXhyrUTrhOkABMODLDuO630=
+X-Received: by 2002:a17:90b:5410:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b86f6b8e26mr3952325a91.21.1796840469931;
+        Wed, 09 Dec 2026 10:21:09 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89d615b5csm106419a91.6.2026.12.09.10.21.09
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 09 Dec 2026 10:21:09 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e2a69fd42so18433881cf.3
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:21:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796840468; x=1797445268; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0tOTDULDtsfKR73IVfX+BQ083k8hCB00lB8ax4eIcyI=;
+        b=DsNrXb+NZv3Y+6Twaxkl7gnbYORhn/oN7XgVCeDVwNsrMD60pYCdsu5uHUdzj+pyqm
+         Gq85UnICs+V+5CMl12B5Aa1pdFDReBST0RlSyTHOMnW+8cCcwyOSNTuqudBe+jE8qYVj
+         MIR7Lai8ukbHu0EgYjabIZ9i2DkAIGpGTitw0=
+X-Forwarded-Encrypted: i=1; AL+hErEmyrbs1kn7pniMMjoVHojPn5TlK9t4okH5CMtdbV8mlYEi9Ps6aoj32mIaF3sgIXKaFfDj/N0=@vger.kernel.org
+X-Received: by 2002:a05:622a:1f1a:b0:55d:3201:308f with SMTP id d75a77b69052e-55e7d8cb409mr48634521cf.9.1796840468594;
+        Wed, 09 Dec 2026 10:21:08 -0800 (PST)
+X-Received: by 2002:a05:622a:1f1a:b0:55d:3201:308f with SMTP id d75a77b69052e-55e7d8cb409mr48634071cf.9.1796840468072;
+        Wed, 09 Dec 2026 10:21:08 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm26118681cf.1.2026.12.09.10.21.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 10:21:07 -0800 (PST)
+Message-ID: <73deb5ae-4254-4caf-8dd9-8adae8409a1f@broadcom.com>
+Date: Wed, 9 Dec 2026 10:21:04 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,38 +106,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 9 Dec 2026 10:17:57 -0800
-From: ryosuke@ikotaslabs.com
-In-Reply-To: <d7e3373f-6ac4-4b86-9c7d-c34c75cd1a47@rbox.co>
-References: <cover.1796693971.git.ryosuke@ikotaslabs.com> <d3c53e7f6bab7d0c42d2874da22d2a9bd1407bbf.1796693971.git.ryosuke@ikotaslabs.com>
- <d7e3373f-6ac4-4b86-9c7d-c34c75cd1a47@rbox.co>
-Date: Wed, 9 Dec 2026 10:18:10 -0800
-X-Gm-Features: Aa3M54rwnyeeLtfPyUEf2Qnj_GhiDWkJacKUAZn7pgITNsz5sgPu85GY5sOzMgA
-Message-ID: <CAN2NGG7PPMH_9K2K-MJtVmEee_dgCPFT9FA+PwMhrPHeM5nbUQ@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] vsock: clamp SIOCINQ count to INT_MAX
-To: mhal@rbox.co, sgarzare@redhat.com
-Cc: bobbyeshleman@meta.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] net: bcm4908_enet: disable BH while open()
+ fills the RX ring
+To: Kordian Chmielewski <kudzo51@gmail.com>, netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, bcm-kernel-feedback-list@broadcom.com,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-kernel@vger.kernel.org
+References: <20261209152016.3293927-1-kudzo51@gmail.com>
+ <20261209152016.3293927-3-kudzo51@gmail.com>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261209152016.3293927-3-kudzo51@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Hi Michal,
+On 12/9/26 07:20, Kordian Chmielewski wrote:
+> bcm4908_enet_dma_alloc_rx_buf() allocates the RX buffers with
+> napi_alloc_frag(), which takes them from a per-CPU cache meant for
+> softirq context. NAPI calls it that way, but open() fills the whole ring
+> through bcm4908_enet_dma_init() in process context with BH enabled, so
+> a softirq that allocates from the same cache on the same CPU can
+> interrupt an allocation. With lockdep, the lockdep_assert_in_softirq()
+> of local_lock_nested_bh() in __napi_alloc_frag_align() also warns about
+> such a call.
+> 
+> Disable BH around the loop that fills the ring, as
+> __netdev_alloc_frag_align() does when it calls the same allocator from
+> process context.
+ > > Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
+> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+> ---
+>   drivers/net/ethernet/broadcom/bcm4908_enet.c | 4 ++++
+>   1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+> index 21b228c197b1..10f0893fb1da 100644
+> --- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
+> +++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+> @@ -376,14 +376,18 @@ static int bcm4908_enet_dma_init(struct bcm4908_enet *enet)
+>   	int err;
+>   	int i;
+>   
+> +	/* napi_alloc_frag() must not be interrupted by a softirq */
+> +	local_bh_disable();
+>   	for (i = 0; i < rx_ring->length; i++) {
+>   		err = bcm4908_enet_dma_alloc_rx_buf(enet, i);
 
-> Hi, are you sure you're fixing the root cause? This seems related to [1]
-> which remains unfixed, as pointed out by Stefano [2].
-
-They are related in that vsock still allows buffer sizes above INT_MAX
-(up to U32_MAX on virtio), and the global cap question from [1]/[2] is
-still open.
-
-I'm not trying to fix [1] here, though; I see the SIOCINQ wrap as a
-separate bug at the ioctl boundary. Today a socket can queue over INT_MAX
-bytes with valid buffer settings, and writing that count to the userspace
-int narrows it to a negative value. A global cap of INT_MAX or less would
-prevent hitting this path, but clamping the output fixes SIOCINQ today
-without relying on transport or policy limits staying within INT_MAX.
-
-Thanks,
-Ryosuke
+Another option is pass a flag indicating whether we are calling this 
+function from bcm4908_enet_dma_init() or bcm4908_enet_poll_rx() and use 
+netdev_alloc_frag() in the first case and napi_alloc_frag() in the 
+second. This would make the BH disabled section narrower, too.
+-- 
+Florian
