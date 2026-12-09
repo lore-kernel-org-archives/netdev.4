@@ -1,105 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796818970;
-	b=lOhwQvNbc8JDjjHktar8PNzhKYbzRqdyE6psm1mxUHQ4lwB8cFbbh7uD9N6Jy4GxasEQ
-	 HRWdrRyKtVXcPS3Sp1ZWG55UZTfhniN7iqNkOLZEV6ZXntdSdgCeU36PivPNlkxcwQh1u
-	 ydFu3gJV40Sb13mwin5YJ92cueMZD+nIcyZKt0mViYMkxdmqrkzmUFoebmE5DnN5zvQz9
-	 IhjlrAeblHKsepSdMJ89op0LCH8u0b4Tp4dCkozmtD4219oDAaZIDHzA2u8+EqBCziLXs
-	 UO+HjKi9xg4pODa1TjSeYlIvU1PUYVIkoQfwy2o7m98XweEP3DmxYu7bW8oK0E4a3cQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818970;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vQN8BntcvHXbc2IfALGF5rrjTXRY6TkZTB46xUA5pig=;
-	b=y9QGaaB8xA3MBsmgDsbci/2ltkPIA81J+ur/cZqcj3+xSHR7hlPEA0DAIjVgIM65Y/IX
-	 iU/WknUqNSCRjt+kgJ4HZwQPbXeiAe8ozWO+Tsa7+lMtkzyaopqQZt38Zucf+5bf6FN6B
-	 OUq/bA1lirkUVCF/GSoC1JLltv41mEWRWSmcbW1L8VZ6lJVAa710ZZlNKwYkWYhQyiVEp
-	 tVCcQ+3bKj8lfkXBaQhiCRWk4lViHzryA7BmEa98Y8bXho/VMy8gs4xz9VzZf5tnrN6au
-	 6PuaNWDeqLtWtY7A50cJTjU64Fa+p9oH83yNaevclYavimr1Fn8YLNzVIPpO2LrPaBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=V86QWrSt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.49
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013049.outbound.protection.outlook.com [40.107.201.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796819015;
+	b=WxQ4W+es+9EEEVI49ZSTTbIICCu2IPEt9M8Hv+h+UDXUfpzF1z1ILA0Y22Nc827A5ICM
+	 4R2QD9/d96vYYYUchYcGv23spJURlkCgtceAULrKNeKj1lZnMMrVrNQv7e55wBbflikxW
+	 TVrxk3uIhMw3gooaBRPsJzZP9CSKJUmf/gmnvX7LTpg3IpD+xbeJ+rZYoQyLJJ4iycHdO
+	 7oCeRpr3zawSqnNIOQg0QSHjnNXqqfkKt+CfsSilo6CwOCLMzdZUKVRvpMK79Uw58cGiY
+	 49EMy/faHBwltYmYtp3RUpuG57jLrg2Z63zCe+5euwA2A1zph3nSm2j54HcTia2NeIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819015;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SKV2g+R6LAV+YVb5Iyr2+6Zg+tx8NwmI4PYjvxe92zQ=;
+	b=qGx5a1ckFVG22NA0KdZmquZBAI2QZQMkL1z7xql2hMOhP49YgPL2apNsU8Xb6SoB3Kkm
+	 0H3+RWKu2WlU4UESjMUBqDurTD42fT9I5dNJkp+bzBDUh9V3soglpseo2JAndcS8Yaa8/
+	 bMHQ3DPn3LLdjSEQpaJylEsb+Bd9QcB+3n6Pehi8ROr2qq+mvzDbyoS48qiNojdMt36Et
+	 NRNCcF3X4q670W1axozPgSGKr82wxZJDM+GHwb9V9IKvaXISHct8F2itCF+Sby+R8Exxl
+	 qJKlbKE0boa+i6aIonrqFLfNGm00NszCmPC1tmTUR1wDKPIIqPooQWO9cza3/mdZinA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da4KTQiJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CE606A31D;
-	Wed,  9 Dec 2026 12:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125B1606A32D;
+	Wed,  9 Dec 2026 12:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=V86QWrSt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ys+2bfGE4kFETsZqk+TorSIzFQsl2GxhUdhBJ0IMLvZpfBYgbrJBVL6acGIyQYSfZNpMZ9KKVDifnwMebxEal2S1hx8Erfmtu7/Kc6liEEPn9PlB8gJqxHcYnHOd7Vg9tERER6x6MRHaQ65Gfw5GuKW51yNQiwty6ycU3AQn5YPoU4vvQkVUtk2i1JjRb3KHijh3ukMHCtSTBwGCar1gvQmuF7N1jzJYWJrTJsQRiha8IPffutznyvFSr31Bjy8zzZzkC82lvzspQQikY4XhUeHO35sViD0ZHjOeqMr2EtX5nmOuQi5YzUTJCKKejwPdS2Fhm/PeYVPlHtlpkY+ERA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vQN8BntcvHXbc2IfALGF5rrjTXRY6TkZTB46xUA5pig=;
- b=aNTcWBLG42UmKZ6EB74nQsyjhf8TDcpg4Lt+obgwN3Ys6Nf95nO4WFhplL+uuXZ5Vz8v6QA9MKLdK7cJvNl62h+8j3kRJf2aOgNjGUJ3A210knfLO1xiQaB30B5F9Z0/1CnzaJmwSrw0Ju7GlWBGACd1YZBycmWdNWE3ZEmo4HstFjq7D2S2yEPN9/Az/JxLBn5AmfWMHMWT7gTl4K3rJ7fV8aU72rRRIS6zj1v5Q4WopDHxQu5u+lzgy7yqlaP9qwmLklaXPOPjrf4fjXoDjR5Ujf8Q3QNDtrRNM5yAtMiAa6cpDAbJeuyHRS9hWrN3mOaUMXyCUr7i1k7WMyr8LQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vQN8BntcvHXbc2IfALGF5rrjTXRY6TkZTB46xUA5pig=;
- b=V86QWrStXlyePY+7RTgY9CIFRzY01X1n/ZDSUKSsWq1pfBrjBhq59oXPGu+p3H7TYrDjK3BkMbIx0yalmuZO37MY8XMXernLWJ8YcAJWSqcy8bHqAAgz7w7+DPvL263Eo0WqIUwCx+J2npmQW3HcUAcj74MV5hELGPpdAv9hhOuzO/482yCo+5jRSImUiIig1W2L6wikhSnGbkJSdPT7aL+soApamWIQ/IaAaMnzrRoxa6icu+JMGxqu0BbqiBtTlFk5iNfOt0u1AQ/VlTzJD+4fPExkyIhRSGPiOnCNxy7T73MQacw74rn+8sNusC0D9r6VGE5m0N7H0XTh5wXZEw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22) by LV0PR12MB852390.namprd12.prod.outlook.com
- (2603:10b6:408:60d::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 12:22:14 +0000
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 12:22:14 +0000
-Message-ID: <713a87a8-7028-49a1-8aa9-010b6df35cf0@nvidia.com>
-Date: Wed, 9 Dec 2026 13:22:08 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
- provider uninstall
-To: Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>,
- Bobby Eshleman <bobbyeshleman@meta.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>,
- Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>,
- Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-References: <20261204231030.3815575-1-almasrymina@google.com>
- <20261204231030.3815575-6-almasrymina@google.com>
-Content-Language: en-US
-From: Dragos Tatulea <dtatulea@nvidia.com>
-In-Reply-To: <20261204231030.3815575-6-almasrymina@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR3P281CA0131.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:94::14) To CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da4KTQiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D151F00936;
+	Wed,  9 Dec 2026 12:23:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796819014;
+	bh=SKV2g+R6LAV+YVb5Iyr2+6Zg+tx8NwmI4PYjvxe92zQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Da4KTQiJ99wgFY7Y6UEsJT9m90dXAC31JvcxdPfqQK4tkMOOIeERe8MsR2ibtMGCn
+	 AfIUEhPpHHzMp59HnGQoTLMmVlOi98YGG6a7xrqrwexmHB6D4izPTHalW2klQOorAD
+	 9v0ohff0dHRovkKccXWU6DqCqSoH16/bsb42m6EX//BhxPJt6MsnOO8AUGXX4IPA8l
+	 BL2Fw4US9tHuebInCuYcpRPGVXoetvYPenzGHDK9Lo7IGCImVjeY05l9xYiAaaAQmC
+	 TSJeL8drl+6Im62ESFIcjwJyeg2HTYJOzEAEmHnkxSdjlX0JnPbnhtJLxqogBL7jnK
+	 YphDYhhNHQUIg==
+Subject: Re: [PATCH net v4 7/8] net/smc: skip the urgent byte when it is the
+ next unread byte
+From: netdev-bot+sashiko@kernel.org
+To: hexlabsecurity@proton.me
+Cc: alibuda@linux.alibaba.com, pabeni@redhat.com, davem@davemloft.net,
+ dust.li@linux.alibaba.com, kuba@kernel.org, sidraya@linux.ibm.com,
+ willemb@google.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
+ horms@kernel.org, ubraun@linux.ibm.com, netdev@vger.kernel.org,
+ raspl@linux.ibm.com, guwen@linux.alibaba.com,
+ guangguan.wang@linux.alibaba.com, tonylu@linux.alibaba.com,
+ linux-rdma@vger.kernel.org, wenjia@linux.ibm.com, hidayath@linux.ibm.com,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 12:23:33 +0000
+Message-ID: <179681901312.3148.15429016259643239910@kernel.org>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
+References: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,107 +68,221 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|LV0PR12MB852390:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1aa84aa2-716a-40d0-94a6-08df55ef0eb3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	6wN2ELFUwNWzH3BNuqeWKn8q+zi612sUWjag3zPUOB/fOb4/bsDnPxrKw+DHOZXzXdQ3OJvfFUt7AiYXteQzLjYAvKsriQbblk/gsekTd8g5qwwXaYTBMyINhr8Mq2NGlEYV5/AvprORwB17Cssntu9oF6U45Lx8e4p6izVn1/AK3zkpss8qtYcL3eu1aaqn2hozm9GZWxInbIbDOiNpif0xgTl4I4UXOEgx0wBlxNPoXCdWPBbP37DoFEPt2MhtnIhD7CRJzyxzIIjvYC9+PQi+vAtLu6ozqsD2roXHFxJbXA0cbinPIwvkpjL1AGgtc0x6a0DL+JbYsbPF6UjHcIN0eQbIAKQhYuJuMxTf5a1fDuAYc8AU9zYrO7TwPCPnyfFbQgPVs8Iz+jn2M2Uv/VRd2GO2zkEdY2HDkKZCbp74WA/3bE/LYugpxWPSr7acSoy6GOoeeOc3JPclGf5MStU09pE0G/eb5jaab/eQheaWzrzkFGcMamgjDKqRq6NGr8+/YDzc+TT9l+fvjTEMY+0fctxZFraw5JfRZ1793ibnw3cPuW0/pejz7/XpT0CyQV2VZwc7wc1A0RvG8WH1M2BUuujS6A2CK3hnAVw27lrXDHNmk54XPQmYCj9mboR2Jb7Vz+LzsiNpMgufwqIzgN78DaOVMSPqOfja/4rvhtk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NW5lSk9Vb1gvVUgrbHVvY1BsRCtVeDZnaG42T1d3SVdvL29lY3h5S20xKzZL?=
- =?utf-8?B?bUdtWkM4TVBJdU9iaFlWeWhGSWxQN2dkVW52SGxKbEY4N05BL3pRMG96b0hn?=
- =?utf-8?B?dEsxcHlrWWxPVTJQOFBWWmxCaDNJSTBOSXJna1FobjRJc3hEVytLdEtNMGtI?=
- =?utf-8?B?R0tCakM5UE51cG11M3hHd2tyWWhXaHJZY2Z3SFZRVDhWa05LYWpqNjZDY00w?=
- =?utf-8?B?bWJOZWk1bjl4bXE1V2JkcW1VRE4vMmNoaUx1ZUpTVEpzZ2FHYVdDc0RheWpT?=
- =?utf-8?B?NWFEQ0trNmJacDhMVDRHRlI1MFRoUjUxSkc2OTlzNEJidVQzSDQzVGM5U1p1?=
- =?utf-8?B?MlpLMm9GdUw4VGtDSHM0ZHFMbytNWUt4dG44Y3JPY2RBUWgzKzZKVHdHN2sy?=
- =?utf-8?B?cTR3b2FWVHU4Mmt3clNabWErY1FrWlNnZFhQdEVhbkZMdUk2dU5xcElBeFdH?=
- =?utf-8?B?by9uM1BDZHdDS2c3dENRQzJ0N2ZjdmhRVjRlZUVuZEk5NWJGK2E5dTcwdDNx?=
- =?utf-8?B?UmJyN2VJa0c2WjVzL21pajExd092WkhxRFJkdXRrZEpJaEU1SVZjVTVMZ25w?=
- =?utf-8?B?U2k3T3NzMGZnREo4TnNBR01EOEVCNTIwb0pwdjUzeXhKRWNWaituUk9JZThi?=
- =?utf-8?B?Y2VwNzVkelQxTzAzeGZyZkF0bUFaWjhNbEJtb2FkSkFUUDlPN25GNCtSRkRq?=
- =?utf-8?B?NmVxVDJKak1tQ1VZNWpWN0VFOC8zdXBEczhiclRaZmE4eUNiUlpab20zNUlG?=
- =?utf-8?B?Zjl5dUU5QkJTM2MvVEhWbnpTZFp0OThHZHVReVk2ZTZLN3l0TXNnU2RvNXBo?=
- =?utf-8?B?ZkhaaGpxTHRKUDJpL20zNVhUS05MZXBwSU51RXc4N1hvUnFOMGU3THdvR2gr?=
- =?utf-8?B?eTZuSWxHeDdjS29qemRZeU9Qd0dJN1h3M3NyVmtEdXVSeDNRUURVczFBSU45?=
- =?utf-8?B?QXpDZmwvQXRoTCtRT3pWSGJVUzRPVzdUL1FLanhaVlNEOExuT2RqNndqNzNk?=
- =?utf-8?B?aDA2YXF5Zk1zYXF6dE5MbDFVZVllKzQyV21qbGp0ZlZzUE55eTBMdmN6bVBD?=
- =?utf-8?B?VEI4dmFRaG84ZFhxcjJSVWNPMU53TzM1SWp6QldtL3JnbnhMblNhdkhBbE1P?=
- =?utf-8?B?cDduOTZ1UWdFdFhMcFhNZDRBSFFPWFZFWnczL1VyOHYyTzNObVhBVGNwRitD?=
- =?utf-8?B?ZDBwTXBUUWl6QXpyeTJGbGt4Z0ozeVU4QlllUG53YXZEaHhqVmFJUWlMclVW?=
- =?utf-8?B?MTNmS2xDTWxWYTRhNnp1Zk9jQjFMMmQ2cExsbkMvblhtMUNJY2FqdjVmeExW?=
- =?utf-8?B?cTFzQkZ6L1Z0ckY1UGF4Y1p3Ry9DanhDMEJXd1l6bmhOWHBxd0RvR3Npb0Zx?=
- =?utf-8?B?MWM2VkNKTHZqazIzRGlXeFZvNGx2bThYeE90eUNaY3hMdVhHRmtnaDVIWmVS?=
- =?utf-8?B?N1BINEM4R2NydFFqcXlMdy82MFJ4ekg3czE1cCtVZ0c5MmxjVGtwZFpzT0Fl?=
- =?utf-8?B?MTJLeVZVNTdpRkpWYVcvT1pqUzVVSXhXNGhJbytmWW5aTVZzZFpqY0JLS255?=
- =?utf-8?B?VCtkTGNzYVBGV01aTXdyU0lIMnZQd1BYK3FzcXZrR3JDRnhFRjFSdE1mVWdm?=
- =?utf-8?B?cU5xajcyeDNQanhwWTk3a1NFaG5lam9QZDFqcVRsZ2FNMUl6Y253VUF6OUor?=
- =?utf-8?B?OTRYb3kyRDlpKzcyNjgwNFVZOTVvV0FZUGx2K3hyMVlCenlscklUTFMxekF4?=
- =?utf-8?B?MkZWSVkvL0VJOXZ2R0JrQXcrbkIzd3ByZlJaeFdyUktoTWllTWJ6YzdxV3lP?=
- =?utf-8?B?NUtiMXY2ZUlCWXNyWiswYVo2YS9McmZVZm9NbHBiWHVIeU0xU1pjcC9rcnJN?=
- =?utf-8?B?d28rZEdqZC90S3B4dTUvRzZnc09JK3FhSjJIeldVbE5CM01TZzN2STI4TXJu?=
- =?utf-8?B?RGZLTmtSajlpMWlNbjBMd2ZsUmV1UzYrL3crc20rVlpnbHViUjZjWHR4eXU3?=
- =?utf-8?B?VzYwK1RxQVQwWTdBZXFrUG5Tc2VWTUZoWnU5aVhkNzlhZE1DVXE2eVBiSDJP?=
- =?utf-8?B?MkV5M1dLOU5rYkhTZTlYQ0EyWVQ5eTR5R0g5MUlUTUdrV2FCaUpKQThlUEho?=
- =?utf-8?B?YTc4S0h5V1ZBWHF0TFVvOTFBcUdqZm9kOHJyVVVVVUNnc3JOYWRwWFd4cXpZ?=
- =?utf-8?B?eXpmdUdEUzlzNld4aDE3WS9mTkd0VVF1WGlQbGdGd2poQ05BMDFYNG41SjB2?=
- =?utf-8?B?SFkzRW5TYTVGQ3RBVHgwK2cxZUhIZDlwQ2Y3ZUFrTFJWWFNKVWhVNXI2VDBZ?=
- =?utf-8?B?Y3BtSDhLK3RCOWJOcFZrRGZzMUZTTjB3VS8xb1lGb3JJOTZXTjdFQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1aa84aa2-716a-40d0-94a6-08df55ef0eb3
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:22:14.4185
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iDZV8DSIOg3+tHeJNFNdI+Ioaflp220Bd1XDTGKgOvL/l18ttwnpfmHokURBmheIcMyCXFK5g6qc404DJd4NOg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB852390
 
-On 05.12.26 00:10, Mina Almasry wrote:
-> netif_rxq_cleanup_unlease() currently discards the return value of
-> __netif_mp_close_rxq(), so memory providers cannot tell whether closing
-> a leased queue failed and hardware may still be using the page pool.
-> Tracking failed closes in a local variable in net_devmem_unbind_dmabuf()
-> is also insufficient once leased-queue uninstalls span multiple queues
-> or precede userspace socket close.
-> 
-> Pass a bool busy flag (!!err from __netif_mp_close_rxq()) through
-> memory_provider_ops->uninstall() and record failed closes in a new
-> binding->rxq_busy flag on struct net_devmem_dmabuf_binding. Both
-> mp_dmabuf_devmem_uninstall() and net_devmem_unbind_dmabuf() then defer
-> unmapping whenever any queue of the binding failed to close, leaving
-> cleanup to net_devmem_dev_unregister() or
-> __net_devmem_dmabuf_binding_free(). Existing io_uring/zcrx uninstall
-> behavior is left unchanged.
-> 
-Same comment about not seeing the forrest for the trees.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-> [...]
-> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
-> index bceb5f7740e2f..82eac3feefc94 100644
-> --- a/include/net/page_pool/memory_provider.h
-> +++ b/include/net/page_pool/memory_provider.h
-> @@ -26,7 +26,12 @@ struct memory_provider_ops {
->  	void (*destroy)(struct page_pool *pool);
->  	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
->  		       struct netdev_rx_queue *rxq);
-> -	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
-> +	/* Called under netdev_lock(rxq->dev) on device unregister or queue
-> +	 * unlease. If @busy is true, closing @rxq failed and hardware may
-> +	 * still be using the page pool.
-> +	 */
-> +	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
-> +			  bool busy);
-Why not add a netdev_assert_locked() instead in __netif_mp_uninstall_rxq()?
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-Thanks,
-Dragos
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] The fix can still be bypassed by a race, and the result is the
+  same sender stall the commit says it removes.
+- [Medium] net/smc: smc_rx_recv_urg() sets urg_rx_skip_pend on MSG_PEEK;
+  never cleared
+- [Low] The header comment for struct smc_connection::urg_rx_skip_pend in
+  net/smc/smc.h (lines 258-262) still says the flag means 'urgent oob…
+
+--
+
+net/smc: skip the urgent byte when it is the next unread byte
+
+This patch makes smc_rx_recv_urg() set urg_rx_skip_pend whenever the
+reader has not yet passed the urgent byte. That includes the case where
+the urgent byte is the next unread byte, and zero-length reads. It also
+calls smc_rx_update_consumer() for any length, so the skip is applied and
+the sender waiting for its urgent data to be consumed does not stall.
+
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index fd58d4cb65943..0b68f1031ac28 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+> @@ -345,12 +345,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
+>  	valid = conn->urg_state == SMC_URG_VALID;
+>  	if (valid) {
+>  		byte = conn->urg_rx_byte;
+> -		if (len > 0) {
+> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> -					   &conn->urg_curs) > 1)
+> -				conn->urg_rx_skip_pend = true;
+> -		}
+> +		/* The reader has not passed the urgent byte: have
+> +		 * smc_rx_update_consumer() skip it once it is the next
+> +		 * unread byte.
+> +		 */
+> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +				   &conn->urg_curs) > 0)
+> +			conn->urg_rx_skip_pend = true;
+
+[Severity: Medium]
+Can urg_rx_skip_pend now get stuck at true?
+
+With this change the flag is set for any diff > 0 and any len, and it
+is still set when MSG_PEEK is given. In the MSG_PEEK case urg_state
+stays SMC_URG_VALID and smc_rx_update_consumer() is not called, so the
+peek just leaves the flag behind. Before this patch that needed
+len > 0 and diff > 1. Now a zero-length peek, or a peek where the
+urgent byte is the next unread byte, also sets it.
+
+The only place that clears the flag is the non-inline diff == 1
+branch in smc_rx_update_consumer(). It is not cleared in the
+SOCK_URGINLINE branch, at diff == 0, or in the diff < -1 branch that
+moves urg_state to SMC_URG_READ. So if the reader gets past urg_curs
+without hitting diff == 1 in the non-inline path, the flag stays set
+for the life of the connection.
+
+A possible sequence with a Linux peer:
+
+1. The receiver sets SO_OOBINLINE. The peer does a one-byte
+   send(MSG_OOB). Because the socket is inline, bytes_to_rcv still
+   counts the byte.
+
+2. The receiver clears SO_OOBINLINE and calls
+   recv(MSG_OOB | MSG_PEEK). diff is 1, so urg_rx_skip_pend is set,
+   but smc_rx_update_consumer() is not called.
+
+3. A normal recv() of one byte moves cons to urg_curs. diff is now 0,
+   and nothing clears the flag. The sender sees its RMB space come
+   back, clears urg_tx_pend and keeps sending.
+
+4. Later reads see diff < -1 and set urg_state to SMC_URG_READ, with
+   urg_rx_skip_pend still true.
+
+A non-Linux peer that sends regular data right after the urgent byte
+looks like it can get there too. After a recv(MSG_OOB | MSG_PEEK), a
+normal read can go from diff > 1 straight to diff < -1.
+
+Once the flag is stuck, every smc_rx_update_consumer() call from
+smc_rx_recvmsg() and smc_rx_pipe_buf_release() takes
+local_bh_disable() and bh_lock_sock(). On the hot receive path it
+then contends with smc_cdc_msg_recv() on sk_lock.slock.
+
+smc_curs_sdiff() also only looks at the wrap difference as an s16.
+Once cons has wrapped the RMB 65536 more times than the stale
+urg_curs, the difference can be 1 again. With a 16 KiB RMB that is
+about 1 GiB of data. smc_rx_update_consumer() would then skip a
+regular data byte without adjusting bytes_to_rcv, and SIOCATMARK in
+smc_ioctl() would report a mark that is not there.
+
+Should the flag only be set when MSG_PEEK is not given, like the
+urg_state update right below it? And should smc_rx_update_consumer()
+also clear it once cons reaches or passes urg_curs, in both the inline
+and non-inline paths?
+
+[Severity: Low]
+This isn't a bug, but the comment for urg_rx_skip_pend in struct
+smc_connection in net/smc/smc.h still gives the old meaning:
+
+net/smc/smc.h:
+	bool			urg_rx_skip_pend;
+						/* indicate urgent oob data
+						 * read, but previous regular
+						 * data still pending
+						 */
+
+The condition is now > 0 instead of > 1, and the len > 0 gate is gone. So
+the flag is also set when no regular data sits in front of the urgent
+byte, and for zero-length reads. As before, it is also set under
+MSG_PEEK.
+
+Should that comment be updated to match the new comment here?
+
+>  		if (!(flags & MSG_PEEK))
+>  			WRITE_ONCE(conn->urg_state, SMC_URG_READ);
+>  	}
+
+[Severity: High]
+Can the stall from the commit message still happen if urg_state moves
+from SMC_URG_VALID to SMC_URG_NOTYET before recv(MSG_OOB) runs?
+
+The new urg_rx_skip_pend setter only runs inside if (valid). In
+smc_cdc_msg_recv_action(), a CDC with no new data but with
+urg_data_pending set overwrites the state. It does not check whether the
+previous urgent byte has been skipped yet:
+
+net/smc/smc_cdc.c:smc_cdc_msg_recv_action() {
+    ...
+	} else {
+		if (conn->local_rx_ctrl.prod_flags.write_blocked)
+			smc->sk.sk_data_ready(&smc->sk);
+		if (conn->local_rx_ctrl.prod_flags.urg_data_pending)
+			WRITE_ONCE(conn->urg_state, SMC_URG_NOTYET);
+	}
+    ...
+}
+
+On the sending side, smc_tx_sendmsg() sets the flag before it waits on
+urg_tx_pend. Nothing clears it when a MSG_DONTWAIT send returns -EAGAIN:
+
+net/smc/smc_tx.c:smc_tx_sendmsg() {
+    ...
+		if (msg->msg_flags & MSG_OOB)
+			conn->local_tx_ctrl.prod_flags.urg_data_pending = 1;
+
+		if (!atomic_read(&conn->sndbuf_space) || conn->urg_tx_pend) {
+			if (send_done)
+				return send_done;
+			rc = smc_tx_wait(smc, msg->msg_flags);
+    ...
+}
+
+Every later CDC from that side carries the flag, because
+smc_host_msg_to_cdc() and smcd_cdc_msg_send() copy
+local_tx_ctrl.prod_flags. One example is the consumer cursor update that
+smc_tx_consumer_update() sends when the sender reads data coming the
+other way.
+
+A possible sequence:
+
+1. The peer does a one-byte send(MSG_OOB). The receiver moves to
+   SMC_URG_VALID, and bytes_to_rcv does not count the byte.
+
+2. The peer calls send(MSG_OOB) again. urg_data_pending is set, and the
+   send blocks on urg_tx_pend or returns -EAGAIN.
+
+3. The peer reads our data and sends a consumer update CDC with an
+   unchanged prod cursor.
+
+4. smc_cdc_msg_recv_action() replaces SMC_URG_VALID with SMC_URG_NOTYET.
+
+5. Our recv(MSG_OOB) sees that urg_state is not SMC_URG_VALID in
+   smc_rx_recv_urg() and returns -EINVAL, so urg_rx_skip_pend is never
+   set.
+
+6. A normal recv() does not skip the byte either.
+   smc_rx_recvmsg_data_available() only skips when urg_state is
+   SMC_URG_VALID. smc_rx_update_consumer() only skips when urg_state is
+   SMC_URG_VALID or urg_rx_skip_pend is set.
+
+The urgent byte would then stay in front of local_tx_ctrl.cons for good.
+The peer's peer_rmbe_space never gets back to peer_rmbe_size, so this
+check in smc_cdc_msg_recv_action() never clears urg_tx_pend:
+
+	if (diff_cons && conn->urg_tx_pend &&
+	    atomic_read(&conn->peer_rmbe_space) == conn->peer_rmbe_size) {
+		/* urg data confirmed by peer, indicate we're ready for more */
+		conn->urg_tx_pend = false;
+
+The sender then stays in smc_tx_wait(), or keeps getting -EAGAIN.
+
+The same thing looks possible if regular data still sits in front of the
+urgent byte when the overwrite happens. The reader reads up to the byte
+and then stops.
+
+TCP handles a similar case in tcp_check_urg() by incrementing copied_seq
+past the old urgent byte when a new urgent pointer arrives.
+
+Would something similar be needed here? For example, the skip could be
+recorded when SMC_URG_VALID is replaced by SMC_URG_NOTYET, so that the
+stall this patch targets cannot come back through this path.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-b4-disp-7aa83bc6-v4-0-90de285008a0%40proton.me
