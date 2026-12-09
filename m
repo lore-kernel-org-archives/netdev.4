@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826732;
-	b=stEPbgLBq6bbTcemL+/+bKkHTXxWYweU7g/3mdbKQ6Fm18mlaq+hir9RxumGBzqYwDPU
-	 2r+Fc1CKmfHTeofOhN3uSl0nKAL9usrLKYQ3fDmVVbxVvHLkhtLcafnNR/0klVh0KVCCb
-	 GAlRmFgbFcFan96zV3wNKQeCoQfvTMSZAS5iYE8xzZXhFm4ihseca7VH6wMOpwhA4svrW
-	 qxXZodj/pH1m0dpGWSLcXoKHfw++yTTWgqkAWdGt18Z8d2k+Fimvjm8WuFNyulwnznwPd
-	 M3tVKvZFMMTsi4xQvFE+zY40XCwhNMcITsvbKPs5IpxDmGFUrnSs19SUI+oBzgomiEw==
+	t=1796826742;
+	b=C4Ig/q+V50adJWnjHgklH/2k8v9X9OvVFftk2mh9hJxqiJSKPUYA0gMhsa1t0pNWb6sb
+	 mQuWWjERwmz9RG0pyBdZnVrCPqzZS2mkVilTCcj7t/LYxrABqh+uRv8aGxU2/JQILkzrJ
+	 kU0qHxbfHOu7fkhSfPGbfMNXarPBEm33ZN0Y7IGqc6L46yeaykVoLh8hBBRijjDMPUOEU
+	 wKr8rlVR4cPost9Wy50mZg/C2bEyzMxhLWSqG1sVKVnzkBbaf+hCMOTh7k9cOsXxu/AX3
+	 6gdVTnXeIcHmbaxpvXHOcEC5tAzet3TfdTxRdHHJMtEuZ/3Upuv+CJjvOO66KSdkcGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826742;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=uXYkTGcFN1w8bDghad0aMYGWeXdFd43PVcIoTDHccZ8=;
-	b=uVk3CtPiagGHJYJ2Ln+NT0pir5pZ+J3cpBkLvw7RX/WjWU+p+kInJBIlhM8UQIe3l6+y
-	 ZvkY3dd44pynVjCqTENPr6Bsjsk6kp4/MrDLt7ODRKOyQu+VhpuQC0aDl0PdjVylBG54k
-	 Zj+N4o6CNQWCMmryEa02iejmAgqLVKCqBq6Hq9OwiPKTc6CpUltRiywJmATp/qOS7Y8RR
-	 UrvMKp2XH7bLNZZ2WGn5SRStLxjlyWo1LLpwRzylG5NxWsMsU5rn4+QzYuhXx5UWwx1fx
-	 OX6GsWukqI/3xY+MKEftLmVodXk65IKtjvcacOmA96zwZRU9ZICqDg/olkeK2UHqvkA==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=lyXaAzr3gkHF6LUr40XjsliYBRwnfpd+44sEhiS433Y=;
+	b=C50XX4qkFo3SjpoQM1H6MqHpyi3FGXMF/KPL2u8ZETT2A8FCDI8JitzpusOCYEtusSKP
+	 gxDRVp8ZPdouxjiD7uY10ekwktqOXB3QGiqjJFYs9+uR+pon12E1oGmSaWU0L/JiJOq3L
+	 Ky5KpC2mYRTR000ek77ZnJUqCAxiHBaxVbMdK94T5A3kTzktSpHBVycnIJThDdknUaKSS
+	 VcB05fxSlpM1Bj9eNfeR26gc2wAIDYQmYYwHllxF21CMci0C21MmqwIHkSpY2OXsb7GjF
+	 EhmQprmJnNvA8/s/ah+HxMtNpqRJgja7Ok+gFxzhRPPEJeE5M0T0lXEpNz1zzH9drGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cKuBU6P4;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J7sX18Nf;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2376606A680
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2376606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0AD606A680
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0AD606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cKuBU6P4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J7sX18Nf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796826731;
+	s=mimecast20190719; t=1796826742;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=uXYkTGcFN1w8bDghad0aMYGWeXdFd43PVcIoTDHccZ8=;
-	b=cKuBU6P46EfUlNmf/SolK+DL1Iuobb8PPMklhW7pc9KCDrFJgakhzx5Rpno6zCiB3ePI1b
-	iY+mZGnqwU01CboNjK3vAxh5B5AOIQPxnRGVw0TXUQn5X0y9CQaAYKLCClPfxbumP/HdxP
-	wmQC1WSOHIzHRJ0NeWU4soNHZQi3eX8=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lyXaAzr3gkHF6LUr40XjsliYBRwnfpd+44sEhiS433Y=;
+	b=J7sX18Nfggv/falbPOyMABU6znFJa5qr6ZLqXw2zk+J8rLNmZewoaOTXTMbu4vce0UafNa
+	rtjo4PVIoaiD35/0mgHOZ1bfkUaBR+vKDTiJvqLwCQt9j51ayESG7TIehaahfP95PPVV5J
+	gqPdXhs+l5XOJBHMvbUviEkfPnr2hsw=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-210-jYs_PZJgMAOmqAw06X5ugg-1; Wed,
- 9 Dec 2026 14:32:06 +0000
-X-MC-Unique: jYs_PZJgMAOmqAw06X5ugg-1
-X-Mimecast-MFC-AGG-ID: jYs_PZJgMAOmqAw06X5ugg_1796826723
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-13-p-QXKUq4MeaVObPvjWImZA-1; Wed,
+ 9 Dec 2026 14:32:15 +0000
+X-MC-Unique: p-QXKUq4MeaVObPvjWImZA-1
+X-Mimecast-MFC-AGG-ID: p-QXKUq4MeaVObPvjWImZA_1796826730
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 94B761851071;
-	Wed,  9 Dec 2026 14:32:02 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C721318FDFED;
+	Wed,  9 Dec 2026 14:32:09 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0548B1956068;
-	Wed,  9 Dec 2026 14:31:54 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EC6FA1956064;
+	Wed,  9 Dec 2026 14:32:02 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -88,9 +90,11 @@ Cc: Petr Oros <poros@redhat.com>,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
 	Ivan Vecera <ivecera@redhat.com>,
 	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v3 00/10] ice: port missing i40e fixes
-Date: Wed,  9 Dec 2026 15:31:40 +0100
-Message-ID: <20261209143152.1367868-1-poros@redhat.com>
+Subject: [PATCH net v3 01/10] ice: replay UDP tunnel ports after a core or global reset
+Date: Wed,  9 Dec 2026 15:31:41 +0100
+Message-ID: <20261209143152.1367868-2-poros@redhat.com>
+In-Reply-To: <20261209143152.1367868-1-poros@redhat.com>
+References: <20261209143152.1367868-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,93 +107,80 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-This series fixes bugs in ice that have been fixed in i40e, some of them
-years ago, but are still present in ice. They were found by going
-through the i40e history and checking each fix against the current ice
-code.
+A CORER, GLOBR or EMPR reloads the DDP package in ice_rebuild() and
+ice_init_pkg_hints() clears hw->tnl, so every offloaded VXLAN and GENEVE
+port is gone from both the boost TCAM and the driver table. The
+udp_tunnel_nic core is never told about it and still considers the ports
+programmed, so the Rx tunnel offloads silently stop working after the
+reset. With VXLAN port 4789 offloaded, 64 flows that differ only in the
+inner headers are spread over all six Rx queues of the test port by
+RSS, after a CORER they all land in a single queue, the same as without
+the port. Removing the port later trips the WARN_ON() in
+ice_destroy_tunnel() because its table entry is no longer valid:
 
-Patches 3, 6 and 8 have no i40e counterpart. They showed up while
-verifying the ports and are kept in the series. Patch 3 was found while
-testing patch 2. With the IRQ unwind fixed the netdev still could not be
-opened again after the failed ndo_open, so patch 2 alone does not make
-that error path recoverable. Patch 6 was found while building a
-reproducer for the i40e MAC filter overflow fixes. Those are not part of
-this series, because a full switch table on E810 leaves no room for the
-promiscuous rule either. Patch 8 was found while checking the i40e PF
-reset fixes. It is an ice regression of the poll loop timeout check,
-which i40e does correctly.
+  WARNING: ice_flex_pipe.c:524 at ice_udp_tunnel_unset_port+0x56/0x280 [ice]
+  ice 0000:04:00.3 enp4s0f3np3: Error removing UDP tunnel - -5
+  ice 0000:04:00.3 enp4s0f3np3: UDP tunnel port sync failed port 4789 type vxlan: -5
 
-Every patch was checked on E810 before and after the change. Patches 1,
-4, 5 and 6 have plain reproducers, which show UDP tunnel offload lost
-after CORER, an always empty default XPS map, VF tx_dropped stuck at
-zero and multicast filters silently not programmed. Patches 2, 3, 8, 9
-and 10 need conditions the test box does not hit on its own (a failing
-request_irq, a hung PFR, a WoL capable port, counters past 2^32) and
-were verified with fault injection. Patch 7 was verified by filling the
-switch table, with debug prints for the failure analysis.
+Call udp_tunnel_nic_reset_ntf() once the main VSI is rebuilt so the core
+programs the ports again. A PF reset keeps the package and the table, so
+it is left alone, and so is a PF that fell back to Safe Mode because the
+package reload failed.
 
-An LLM was used to go through the i40e history, to write the
-reproducers and fault injection hooks and to draft the patches and
-changelogs. All of it was reviewed, and every fix was tested on E810 as
-described above.
+Take rtnl_lock around the call, as i40e_rebuild() does. It keeps the
+udp_tunnel_nic state of the netdev from being freed by a concurrent
+unregistration, and kernels before commit 1ead7501094c ("udp_tunnel:
+remove rtnl_lock dependency") need it for the port table as well.
+The netdev is looked up only once RTNL is held, because it can be
+unregistered and released while the rebuild waits for the lock.
 
-Resending directly to netdev. The series went through review on
-intel-wired-lan and collected tags, but was never picked up.
+i40e fixed the same problem in commit 1f190d936948 ("i40e: Reprogram
+port offloads after reset").
 
-Changes since v2:
-- patch 1 takes rtnl_lock around udp_tunnel_nic_reset_ntf() and skips
-  the replay in Safe Mode, both came out of the Sashiko reviews of v2.
-  It looks the netdev up only once RTNL is held, since the netdev can
-  go away while the rebuild waits for the lock. Its commit message no
-  longer says that rtnl_lock is not needed
-- patch 1 changed code, so it does not carry the Reviewed-by and
-  Tested-by tags it had in v2
-- patch 3 uses a different name for the new error label, as Przemek
-  asked, and carries his Acked-by
-- patch 7 says in its commit message that a full send queue returns
-  -ENOSPC as well, no code change
-- rebased on net, the other patches did not change
+Fixes: a4e82a81f573 ("ice: Add support for tunnel offloads")
+Signed-off-by: Petr Oros <poros@redhat.com>
+---
+v3:
+- take rtnl_lock around udp_tunnel_nic_reset_ntf(). It protects the
+  udp_tunnel_nic state against a concurrent unregistration of the
+  netdev, and kernels before commit 1ead7501094c ("udp_tunnel: remove
+  rtnl_lock dependency") require it
+- look the netdev up only once RTNL is held, it can be unregistered
+  and released while the rebuild waits for the lock
+- skip the replay when the PF is in Safe Mode
+- commit message updated to match
+- dropped the Tested-by and Reviewed-by tags because the code changed
 
-The reviews of v2 also point at problems that are there without this
-series. They are not addressed here, see my replies in the v2 thread.
+v2: https://lore.kernel.org/all/20261207102028.1027184-2-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261002130752.2597259-2-poros@redhat.com/
+---
+ drivers/net/ethernet/intel/ice/ice_main.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Changes since v1:
-- repost to netdev, rebased on net, no code change
-- patch 7 has a second Fixes tag, for the ice_vsi_sync_fltr() part
-- Reviewed-by and Tested-by tags collected in the patches
-- Assisted-by tags dropped, the process documentation no longer asks
-  for them
-
-Link to v2:
-https://lore.kernel.org/all/20261207102028.1027184-1-poros@redhat.com/
-Link to v1:
-https://lore.kernel.org/all/20261002130752.2597259-1-poros@redhat.com/
-
-
-
-
-Petr Oros (10):
-  ice: replay UDP tunnel ports after a core or global reset
-  ice: fix IRQ freeing in ice_vsi_req_irq_msix() error path
-  ice: stop the LAN Tx queues when ice_vsi_open() fails
-  ice: restore the default XPS map after a netdev TC change
-  ice: report VF tx_dropped with tx_errors instead of tx_discards
-  ice: keep adding MAC filters after one that already exists
-  ice: take the switch rule AQ error from the response descriptor
-  ice: detect a PF reset that does not complete
-  ice: program multicast magic wake before tearing down the main VSI
-  ice: fix unsigned stat widths
-
- drivers/net/ethernet/intel/ice/ice.h        |  8 ++--
- drivers/net/ethernet/intel/ice/ice_common.c |  2 +-
- drivers/net/ethernet/intel/ice/ice_lib.c    |  6 +++
- drivers/net/ethernet/intel/ice/ice_main.c   | 44 +++++++++++++++------
- drivers/net/ethernet/intel/ice/ice_sriov.c  |  2 +-
- drivers/net/ethernet/intel/ice/ice_switch.c | 17 ++++++--
- 6 files changed, 58 insertions(+), 21 deletions(-)
-
-
-base-commit: 8a1263432522e04e3e56b2af6925cae8ab271566
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index 9644b25e793557..536251abb84e05 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -7802,6 +7802,19 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
+ 	if (vsi && vsi->netdev)
+ 		netif_device_attach(vsi->netdev);
+ 
++	if (vsi && reset_type != ICE_RESET_PFR && !ice_is_safe_mode(pf)) {
++		struct net_device *netdev;
++
++		/* The netdev can be unregistered while this waits for RTNL,
++		 * so look it up only once the lock is held.
++		 */
++		rtnl_lock();
++		netdev = vsi->netdev;
++		if (netdev)
++			udp_tunnel_nic_reset_ntf(netdev);
++		rtnl_unlock();
++	}
++
+ 	ice_update_pf_netdev_link(pf);
+ 
+ 	/* tell the firmware we are up */
 -- 
 2.56.1
 
