@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817704;
-	b=ASdFZHRkvVblLpEeIAhr1WyFcTO0PTXQL7fWge3rpS3XCim81eQHjXPNX+275TrzOeMn
-	 YWq4tcJ4aH3Bqs9SiBKsIR2YMx0Wd/NoStIujYV+5FL5CxIkXZBB8kjCFxMCs+kwE9Ax1
-	 AmVTWoVysudPxe3e+4LIrO9yWAFVtqshGr8HSSFdv4EIXWKiiqzgwJIDqegDaL3qtg8S2
-	 K39cRMkdBHgtXGPvA5VKo/pPyxEmDe6Wfv8A2h/DFvV7ZaS8O17GTVFFPwn8neSWdPNDq
-	 fffMv3CcG+3UMAcL9XJ3veCbfI4ddNz0ENz/AQ3Y39MWbTKjUhV1lCJwFiZdtVRUc3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817704;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L7HdAPzlGrv1wK/DlRQa4wA+PNG3XRD+u7nsey9Xkc0=;
-	b=e9xbmYxiNZqi+oeMzAlk0jBbjaPGnY7I6GXsItWmEIe+ia5beB08iJfYS99XnYZIKN9E
-	 7U96lCpLpgmFy68qInVhI5Km98RuxMcyRmkxBi9edhxQCllZfVxs51MrY+VDALQNQ4wWJ
-	 sAX4FszBWUuyFd6BGwU0Ww/RnKjY3dN2mYCC9ilaJz9/GM3Kw9QiDC9B583OW2fp8QMbI
-	 10mvkKb52+/HNawmTVREZYp7/S4lCpdw1xHAqFmgxy7QGocB5NDo5KkyfWUH9lLnInann
-	 weLu8AFyHfWOY+eGJEXkw6pifD5GvyxwRRcolmWJLTov4g0+66ZwUve/mdgNEyVNmug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiGaK6yS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796817819;
+	b=H2qIWG5+7T5Leu/wrVUw2An4ZqH0c0+hNgmr2S6jTYy2Eyqoy2hHLEjwGmJZD5qnpFCR
+	 wKdEPAOWaVlUJZ7SfJ2cSxaaMsOUDgZJajAlJa68WbQ/o0YxvcBAMIJYkXbc3tbz4ZqNg
+	 VhR/ouHGzihzbU/o2+g1LknAU1RzkpL9QW11KB9gXiBLAEPOV0eNP9nZB368+K9x+XdmS
+	 DWdUAysTehpC8xfBIbYZEARRrdQexzUpcqS15nlYp+lKffaektFIoM6Vsw73kQCBzUsQe
+	 umc8P2VU/TIPCujAZqC1veagXqzzv7ZVD8WifK2WGvat2Q4bgpwsdOlvA2rd9+7anAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817819;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PFjLTeY3cPUrWmkd5mXChisQrSwWGpdw2rZ3WyYcAEA=;
+	b=T67MISprwqhC/h5k+vPTsumZDYjQckMNRpmfWlCTKqLOag05Frfay2z2T5fCVW2W/8IE
+	 MPvqB83VgqtisvHL6LdjYyo6t25h2J++5MtfMq3NhSVafzebRzs1PCzC1l7YiW6yUpUdA
+	 0375fWDYeIF8bl1/2X7kib0H8XShqbTlbDx+i6egXB1RysRDlR6F0ey8G2+z2XUL21kDs
+	 afW2wuCp72dWvDlxi5b6VERJQi9UuwUrIZutG2qVmb6oQHkjtgY9gmA9+OPzJ8I955xx0
+	 p4ya6065sMcWuiGtRskGsPrZHlZZK7IGl6EEbXAOAUquwgN/K0yc5sE1rey4Ewvy2Rw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oox4vr3u;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75194606A685
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8743E606A334
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 12:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiGaK6yS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796817704;
-	b=p6WXXqsc/QTS4YdmAt6yGzX2jXuUtoZOCvKgZca4Ojdy4H7aMv+b9Apzi9auZmGgHvJK
-	 lykHbBXYK/rQNQzUh3GfoApNbGGJNdJWlzHsLe+Sr0wXFh9km6WWlYcCheh9iNUORn0FO
-	 SH6WiuzTh9sTKPsxtjKkzFaB4IwTu6mtucTKqyRMykpHUOiFocgtNcsw9FgP8xSMLYRk3
-	 nyYd/MVJrjK13OpBMoZR+r2ig1SkTgQcakphOikTru0a/q2P85FN+TFdMC5HSbgMTg56F
-	 K1fq8Ciy/ex6m/billC0tI9zQtTB7OKje3/j2YiXU+eTV1CuiEVNxGG2gB4mGJru3bg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796817704;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L7HdAPzlGrv1wK/DlRQa4wA+PNG3XRD+u7nsey9Xkc0=;
-	b=Q4obOrMf7aCg1MHJFvmXfI7cBY6HyJ117CqyOMMFT6OxqZfagKYz9ZXyhIObldn15nlD
-	 4BEgHBXA8K6OK2epp/4qG3xFGjSq46rFCqJVNngAG8jaoXkE27PiZEJ829kjZ/iblYxw9
-	 69qNE5MbbEWtvryvEUclQRuXQmvNDQzFzFK4IEovAQTMBT8EQEY8wmKKyx4OUYZJIxS3t
-	 ayggz+2UCIrZQc3l/zU5OVifVy+Swv8mZy2Mvbr4qIDkQ8kgdlEGBHdHzwcc9R++KIr6K
-	 O4w3Np224tRLmu1YzC59dd0i4CwjZ0eePRyCNc1Z8gfSZxQw2Hd7laU/C6osvfXT4rw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9335B1F00A12;
-	Wed,  9 Dec 2026 12:01:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oox4vr3u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 890731F00936;
+	Wed,  9 Dec 2026 12:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817704;
-	bh=L7HdAPzlGrv1wK/DlRQa4wA+PNG3XRD+u7nsey9Xkc0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fiGaK6ySk1/+UAMIP1bLFCB3VEebpHuAju/jJ/RPgNCn42kq7c4uvafRxkqjJAdlT
-	 yCd6G5VCRqwqLYIaGCrNN/Y6bKXTlcImiGRGpfhVry5qcILgWf+Nh3OXlERLWMq8N4
-	 d8vmdffCbG5exmg4kln82/Qw4pXdrnHKTbHrM2PPyNXtd7MHSivtvGBgaCV5650sRh
-	 +gfaW4O4kXaOglN0eiq2D6c7glnl9WEJgakY9gQ0xHuVdj/j8wgLSeQVKum0KHEjJ9
-	 iXSS0wrQ2vQBHTjEdEWaDRNyoi2qwG5T5iNTdzFe8xZ/dAfHfEaSoQIT7NjzutHbZO
-	 R5uQHzrZB/AkA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1610E518CD;
-	Wed,  9 Dec 2026 12:01:43 +0000 (UTC)
+	s=k20260515; t=1796817819;
+	bh=PFjLTeY3cPUrWmkd5mXChisQrSwWGpdw2rZ3WyYcAEA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Oox4vr3uuMYPP07MVZ+q9/IjhRO9CgC9Nm/Kh66T/tzphWE/n+6RIV9AvV4FW3mXB
+	 psZXMVVnI6AnCzRazNm5Ry3c/s0Pac25TgO73h2mjF+R0ymIn5cthFFfM5WBiSPa6k
+	 Bv04zEpPk8ANt2+NmRFt62ox/Z4xBk38XJF77/tsTZ700y/awtj7EijmAy8Sl4XYAD
+	 JIH1+syrxOamnvR1TaYKhxjveuCzuUSrjGfmQG2QaXYIay7jg2/JEoIUQ7NxgJIhet
+	 PiCgi7RVKkmaVbFBEmS25t9Hw8xPSaOdLtQ0qCoW/WAf4vlmKFd1rHEx9Jf0M5uMtZ
+	 Z6Om2u868rgog==
+Subject:
+ Re: [PATCH net v2 2/4] net: hix5hd2_gmac: linearize skb if too many frags
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, shenjian15@huawei.com, shaojijie@huawei.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, zhangfei.gao@linaro.org,
+ lidongpo@hisilicon.com
+Date: Wed, 09 Dec 2026 12:03:38 +0000
+Message-ID: <179681781806.3148.811112232413865383@kernel.org>
+In-Reply-To: <20261206110034.4094717-3-mmyangfl@gmail.com>
+References: <20261206110034.4094717-3-mmyangfl@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,217 +64,143 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-gro-tc-meta-v1-1-06e53a77c4ae@certik.com>
-X-B4-Tracking: v=1; b=H4sIAK1BGWsC/yWM0QrCMBAEf6XcswdNoWL9FfHhkqxtRBPJpSKU/
- ruJPs6wOxspcoDSudso4x00pFjBHDpyi8QZHHxlGvrhaIZ+4jknLo6fKMKjG/0Ec/JihOrjlXE
- Ln1/tQhGFrn+pq73DldZpMysKtlmiW5pSRF9SenDztO9fREOidZQAAAA=
-X-Change-ID: 20261209-gro-tc-meta-5c5d9e18da1a
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Tue, 08 Dec 2026 23:57:30 +0000
-Subject: [PATCH net] net: gro: preserve TC CT and MRU metadata
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, jhs@mojatatu.com, 
- jiri@resnulli.us
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796817325; l=6994;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=IhCl9EH7PiHp71Finz0lNWhTSBeT7Ep7cJCsW4mzH7k=;
- b=/CkpRG4xXufO+rN8kAYsPvGnfpqOuyTXq3EHt3PFAyU77l+sGP4HL0IB9S7YJeyyF/RX5kroW
- aE+VY0N46DqAzFir0QBRIHX55UdXEAXQLbV55A3nnr4EagX9xme5DbX
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-GRO and traffic control share skb->cb. The change that added
-qdisc_skb_cb.pkt_segs placed tc_skb_cb.mru at bytes 38-39, where GRO
-stores inner_network_offset. It also moved the post_ct bits into byte
-30, where GRO stores flow and checksum flags. The CT bits already
-overlapped GRO state before that change; it altered which GRO bits
-they alias.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-An encapsulated packet can leave GRO with a nonzero inner offset. If
-it reaches a root qdisc without a TC miniq reset, a mirred redirect
-can treat that offset as a fragment MRU while act_ct is registered.
-This drops encapsulated traffic. A burst can emit skb_warn_bad_offload
-and panic with panic_on_warn=1. A non-NAT CT chain miss can also copy
-a false DNAT bit into tc_skb_ext.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Move GRO's network offsets into the old proto/pad space, its flags to
-bytes 40-43, and proto to bytes 44-45. Reserve bytes 28-31 and 36-39
-for TC metadata. Keep the leading GRO union 16 bytes on 32-bit builds
-and assert the offsets at build time. GRO normal, held and elided paths
-then leave valid TC status, zone and MRU untouched, without adding
-stores at the stack handoff.
+- [High] The fix is incomplete: oversized skbs can still reach
+  hix5hd2_fill_sg_desc() and overflow the 18-entry sg_desc.frags[] array.
+- [Low] The commit message of "net: hix5hd2_gmac: linearize skb if too
+  many frags" understates the bug it fixes.
 
-Preserving byte 30 also preserves NAT result bits across a redirect
-through another device's GRO. A later non-NAT ct action must not
-inherit NAT history from that previous TC pass. Clear the SNAT and
-DNAT results at the start of each miniq pass, alongside post_ct and
-MRU, and when ct clear discards conntrack state. Keep NAT results
-set earlier in the same classifier pass, including across goto chains.
-Do not reset them at the GRO handoff: they can still be valid for a
-root qdisc before a new TC pass begins.
+--
 
-A RED qevent shared block can run ct outside a miniq pass. Reset
-post_ct and NAT results when that qevent starts classification, so
-NAT history from an earlier pass cannot enter its chain-miss extension.
-Keep MRU: CT defragmentation can set it before a BPF redirect reaches
-RED, and a later mirred action still needs it for fragmentation.
-Actions within that qevent pass can still set fresh CT metadata.
+net: hix5hd2_gmac: linearize skb if too many frags
 
-An unprivileged user with a user namespace can construct the veth and
-qdisc chain that triggers the packet loss when act_ct is registered.
-A reproducer is available on request.
+This adds an ndo_features_check callback to hix5hd2_gmac. The callback
+clears NETIF_F_SG when an skb has more than SG_MAX_SKB_FRAGS fragments,
+so the core linearizes the skb before transmit. The check is only built
+when MAX_SKB_FRAGS is larger than SG_MAX_SKB_FRAGS.
 
-Fixes: b2a38f6df9da ("net_sched: make room for (struct qdisc_skb_cb)->pkt_segs")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Tested in x86_64 KVM on base and patched kernels built from one
-config. GRO reproducer as an unprivileged user in a user namespace:
-base delivered 1 of 7 packets to the mirred target, patched all 7.
-With panic_on_warn=1 a patched burst emitted no skb_warn_bad_offload.
-Both kernels gave the same result for CT defrag, a BPF redirect to
-RED and a mark qevent with mirred (2,996 marks, 5,995 output
-packets), a CT flow through HTB, 110 selected TC TDC cases and nine
-RED TDC cases. RED cross-pass NAT exported a stale DNAT on base and
-none on the patched kernel. The patched kernel also passed same-pass
-NAT, NAT zone transition, ct clear, the ARP error path and an egress
-MRU fragmentation check. W=1 x86_64 and i386 builds of the touched
-objects passed.
+> Hardware supports at most SG_MAX_SKB_FRAGS fragments. Ask the core to
+> linearize it if there are too many fragments.
 
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
+[Severity: Low]
+This isn't a bug, but could the commit message say what actually goes
+wrong without the fix, and when it can happen?
 
- include/net/gro.h   | 32 +++++++++++++++++++-------------
- net/core/dev.c      |  2 ++
- net/core/gro.c      |  3 +++
- net/sched/act_ct.c  |  2 ++
- net/sched/cls_api.c |  4 ++++
- 5 files changed, 30 insertions(+), 13 deletions(-)
+Without this change, hix5hd2_fill_sg_desc() writes desc->frags[i] past the
+18-entry frags[] array in struct sg_desc:
 
-diff --git a/include/net/gro.h b/include/net/gro.h
-index 7a19d4486456..89e971d41d31 100644
---- a/include/net/gro.h
-+++ b/include/net/gro.h
-@@ -31,6 +31,8 @@ struct napi_gro_cb {
- 			/* jiffies when first packet was created/queued */
- 			unsigned long age;
- 		};
-+
-+		u8 prefix[16];
- 	};
- 
- 	/* This indicates where we are processing relative to skb->data. */
-@@ -42,10 +44,21 @@ struct napi_gro_cb {
- 	/* Number of segments aggregated. */
- 	u16	count;
- 
--	/* Used in ipv6_gro_receive() and foo-over-udp and esp-in-udp */
--	u16	proto;
-+	/* L3 offsets */
-+	union {
-+		struct {
-+			u16 network_offset;
-+			u16 inner_network_offset;
-+		};
-+		u16 network_offsets[2];
-+	};
- 
--	u16	pad;
-+	u32	pad0;
-+
-+	/* used to support CHECKSUM_COMPLETE for tunneling protocols */
-+	__wsum	csum;
-+
-+	u32	pad1;
- 
- /* Used in napi_gro_cb::free */
- #define NAPI_GRO_FREE             1
-@@ -84,17 +97,10 @@ struct napi_gro_cb {
- 		u8	is_flist:1;
- 	);
- 
--	/* used to support CHECKSUM_COMPLETE for tunneling protocols */
--	__wsum	csum;
-+	/* Used in ipv6_gro_receive() and foo-over-udp and esp-in-udp */
-+	u16	proto;
- 
--	/* L3 offsets */
--	union {
--		struct {
--			u16 network_offset;
--			u16 inner_network_offset;
--		};
--		u16 network_offsets[2];
--	};
-+	u16	pad;
- };
- 
- #define NAPI_GRO_CB(skb) ((struct napi_gro_cb *)(skb)->cb)
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c39a588d9c0a..e64dfc215ecb 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4629,6 +4629,8 @@ static int tc_run(struct tcx_entry *entry, struct sk_buff *skb,
- 
- 	tc_skb_cb(skb)->mru = 0;
- 	qdisc_skb_cb(skb)->post_ct = false;
-+	qdisc_skb_cb(skb)->post_ct_snat = false;
-+	qdisc_skb_cb(skb)->post_ct_dnat = false;
- 	tcf_set_drop_reason(skb, *drop_reason);
- 
- 	mini_qdisc_bstats_cpu_update(miniq, skb);
-diff --git a/net/core/gro.c b/net/core/gro.c
-index 1241b23d66ef..5dcb4f569d70 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -283,6 +283,9 @@ static void gro_complete(struct gro_node *gro, struct sk_buff *skb)
- 	int err = -ENOENT;
- 
- 	BUILD_BUG_ON(sizeof(struct napi_gro_cb) > sizeof(skb->cb));
-+	BUILD_BUG_ON(offsetof(struct napi_gro_cb, network_offsets) != 24);
-+	BUILD_BUG_ON(offsetof(struct napi_gro_cb, zeroed) != 40);
-+	BUILD_BUG_ON(offsetof(struct napi_gro_cb, proto) != 44);
- 
- 	if (NAPI_GRO_CB(skb)->count == 1) {
- 		skb_shinfo(skb)->gso_size = 0;
-diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
-index 7602733d7f6b..7ac4bb716534 100644
---- a/net/sched/act_ct.c
-+++ b/net/sched/act_ct.c
-@@ -1005,6 +1005,8 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
- 
- 	if (clear) {
- 		qdisc_skb_cb(skb)->post_ct = false;
-+		qdisc_skb_cb(skb)->post_ct_snat = false;
-+		qdisc_skb_cb(skb)->post_ct_dnat = false;
- 		ct = nf_ct_get(skb, &ctinfo);
- 		if (ct) {
- 			nf_reset_ct(skb);
-diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
-index bd0d635fe3fe..f02b39a38ce3 100644
---- a/net/sched/cls_api.c
-+++ b/net/sched/cls_api.c
-@@ -4098,6 +4098,10 @@ struct sk_buff *tcf_qevent_handle(struct tcf_qevent *qe, struct Qdisc *sch, stru
- 	if (!qe->info.block_index)
- 		return skb;
- 
-+	qdisc_skb_cb(skb)->post_ct = false;
-+	qdisc_skb_cb(skb)->post_ct_snat = false;
-+	qdisc_skb_cb(skb)->post_ct_dnat = false;
-+
- 	fl = rcu_dereference_bh(qe->filter_chain);
- 
- 	switch (tcf_classify_qdisc(skb, fl, &cl_res, false)) {
+    /* reserve one more frags for memory alignment */
+    struct frags_info frags[SG_MAX_SKB_FRAGS + 1];
+
+That overwrites the next TX descriptor in the coherent ring. For the last
+slot, it writes past the end of the dma_alloc_coherent() buffer.
+
+hix5hd2_get_desc_cmd() also ORs nr_frags into the command word without a
+mask:
+
+    cmd |= skb_shinfo(skb)->nr_frags << DESC_FRAGS_NUM_OFF;
+
+So nr_frags >= 32 also corrupts the DATA_LEN bits.
+
+This can only happen when CONFIG_MAX_SKB_FRAGS is set above its default
+of 17. The code shows this with the #if (MAX_SKB_FRAGS > SG_MAX_SKB_FRAGS)
+guard. Would it help stable backporters to have this in the changelog?
+
+> diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> index 46386a0954a29..4aa5cb559d384 100644
+> --- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> +++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> @@ -907,12 +907,25 @@ static void hix5hd2_net_timeout(struct net_device *dev, unsigned int txqueue)
+>  	schedule_work(&priv->tx_timeout_task);
+>  }
+>  
+> +static netdev_features_t
+> +hix5hd2_net_features_check(struct sk_buff *skb, struct net_device *dev,
+> +			   netdev_features_t features)
+> +{
+> +#if (MAX_SKB_FRAGS > SG_MAX_SKB_FRAGS)
+> +	if (skb_shinfo(skb)->nr_frags > SG_MAX_SKB_FRAGS)
+> +		features &= ~NETIF_F_SG;
+> +#endif
+
+[Severity: High]
+Is this enough to keep skbs with more than 18 frags away from
+hix5hd2_fill_sg_desc()?
+
+This check runs once, on the head skb, before segmentation. The driver
+has no TSO or checksum offload, so validate_xmit_skb() segments GSO skbs
+in software using the features computed here. The resulting segments are
+not checked again:
+
+net/core/dev.c:validate_xmit_skb() {
+    ...
+	features = netif_skb_features(skb);
+    ...
+	if (netif_needs_gso(skb, features)) {
+		...
+		segs = __skb_gso_segment(skb, features, true, max_segs);
+		...
+	} else {
+		if (skb_needs_linearize(skb, features) &&
+		    __skb_linearize(skb))
+			goto out_kfree_skb;
+    ...
+}
+
+skb_gro_receive() merges frags into NAPI_GRO_CB(p)->last up to
+MAX_SKB_FRAGS. On a forwarded GRO skb, that can be a frag_list member.
+The head can then have 17 or fewer frags while a frag_list member has
+more than 17.
+
+skb_segment() copies or clones those member frags into a segment, capped
+only at MAX_SKB_FRAGS. For SKB_GSO_FRAGLIST, skb_segment_list() passes the
+members through whole. Its skb_needs_linearize() call does nothing because
+NETIF_F_SG is still set.
+
+pktgen_xmit() also calls the driver directly and skips validate_xmit_skb()
+and ndo_features_check entirely:
+
+net/core/pktgen.c:pktgen_xmit() {
+    ...
+	ret = netdev_start_xmit(pkt_dev->skb, odev, txq, --burst > 0);
+    ...
+}
+
+In these cases, hix5hd2_net_xmit()->hix5hd2_fill_sg_desc() still runs the
+unbounded loop:
+
+	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+		...
+		desc->frags[i].addr = cpu_to_le32(addr);
+		desc->frags[i].size = cpu_to_le32(len);
+	}
+
+That loop writes past frags[SG_MAX_SKB_FRAGS + 1] into the next sg_desc,
+which the hardware may be processing. For the last ring slot, it writes
+past the end of the coherent allocation. hix5hd2_clean_sg_desc() later
+reads and unmaps the same out-of-range entries.
+
+Would it be more robust to enforce the limit in hix5hd2_net_xmit() as
+well? For example, skb_linearize() when nr_frags > SG_MAX_SKB_FRAGS, and
+drop the skb if that fails. Another option is to also clear NETIF_F_SG
+here for GSO skbs that carry a frag_list.
+
+> +
+> +	return features;
+> +}
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206110034.4094717-1-mmyangfl%40gmail.com
