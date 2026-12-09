@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805506;
-	b=gFJLNFxT/PClA//NB7K4+zxpDA2cuIcRdVMzFjGnrI8CcSQ4rRoKyBH9a4aXcBQrVeZT
-	 jOGMMMSoEDDcaAAJQvajV6YTED1W2bnVUcpW4oSYbZWUnuIxqrvqUTGBhpzNZw+b94YqX
-	 5/8njwaRvhyqquJledd/1cxBrnHKw95o9K5OaOVxseyouLI1Pel+AAoHCnIhn3L7SlVuI
-	 RPmL7ZDZ0sUD+CRlDZT6vOg5YISJ+Jhe3Vj2ZhJTjz9C/eCrSEyPjKJeBvddMOaijy714
-	 ptsl7z136k5NGaGqUcuE1B7PQ907Gqwdl44t1Vv2M9H5nh+vkaCPfLKTkJ6l4B7NS+w==
+	t=1796805636;
+	b=RUVGq7ODdejBZDEUZpAfRWa61iyBYxQm4NZgLJnoy1YX9VC3q0l5HotgOp+O1IdrHRq2
+	 HpIVs2cOulmlWbjByvgD2fD6RCSTvuUYngShr0ZLPnfF0jWV+i6CRZ34q2ru7zF3Z6k9r
+	 +DNC/06WCAHCcKHKqRRAv/5ccvY3PblomHrhTjPTOHYJSYexnRlOiqi3AxCNJBXQAT0mu
+	 mSUxjU/0mtzuy75akqBT1/wb69SG0G/mFjIoOlozQaFA84mqcNKsTpSP4c2BiMQ8XhjkY
+	 ojFjal2HQ9xfoXAsX6gr2yjzp7sZ1u67ydc7K14nKgwZFX+wMOi8bQu8fHf0VMzSPvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805636;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=prS3ClGUi0zAp3s3JiKqeCUOX5D1TusOl5iyzS9UZuQ=;
-	b=3ubT3qNFEW7PyydmbO79A91cPpZqMoKhwUFSOIZq4lfWJC/vpjY/KU1TP8e0AAEfe2um
-	 fXAI9QRTCQu/ljVLOK8jpGR/q66erPc9XiSjKBxkfYS2ywkiPQNpDyztFdARvO2Q+PGA9
-	 58uE/lEYFgBZOHrSwUabglonOpNRvGCDomu07pYJ3N2Lrwz6Tu3kuBC+2JZk66HUf70IF
-	 ohXyZ1rhE3q4hEHEkV1U1L53xp869P7ZPpkLcuY/ga4lPDC2jE9FZZpshW1xjUuEbWHce
-	 uOu0gb/slrIXgZScl4P2s46bf0WwWZ0pdip+Er7L+KE65aV4AWanF/lMZDidndVwwXA==
+	bh=4XV/3xIb9HrXLC4kRdiYFvu+R4L4MOYnDgHGBarUMAM=;
+	b=X6vmQxInBgx3XNf2hMWrmtJVkVEoX921fMZ44Cc5/SxgGx9dW1+C8ZNGIQ1MkWP2Kqm/
+	 R7YtzoTiiiqaNKhOEvg5SdTmnrfVyaDt4LfGAlHQYeNkQRB8r6MSCnlybHoJm1fPD7hr2
+	 QkebrbKobq9HFHDjcaSeBxBam0J0Bfm3lS32UXbPxDUGAX/nvfjlt2fx8z159ilirCI48
+	 ue/w4VrtwQklmKD64wcmQoMtAPkXhoCfc/qfEJKPKzN9HR2+1vNjL/udQashF/vuOXk7L
+	 JjljWexbYWHpd5eOU5FkyROndEnxfbd+VuxTn9lc7z0PqnLk63pwKj3Os/GM2rTTJnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzS3pfgS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMYiJ+zN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F552606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8579F606A680;
+	Wed,  9 Dec 2026 08:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzS3pfgS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E581F00A13;
-	Wed,  9 Dec 2026 08:38:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMYiJ+zN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744CD1F0092B;
+	Wed,  9 Dec 2026 08:40:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805506;
-	bh=prS3ClGUi0zAp3s3JiKqeCUOX5D1TusOl5iyzS9UZuQ=;
+	s=k20260515; t=1796805636;
+	bh=4XV/3xIb9HrXLC4kRdiYFvu+R4L4MOYnDgHGBarUMAM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fzS3pfgSFBhDzflBWAq5B6TMbmBav6Mc2d4+lzrdTaBp/Nq9S6OSDQjXtKe6MPyas
-	 WgFBSlmnhHxNtxErKXGhvOXZEgvNp2S3AxYarxQPfee3LXaAN8DrOGCVeuB2V/2rF2
-	 lBrr2yqv3Q9omRYMGk+oupk4eZ5ZSm2d602iuzXGuxhaRSrQqgcQIs6xhKd4Dwgbg+
-	 joNLIQ11EWZmb1AQ3FU0ciFnZEdTlg9gZxbbkATJEF3v2ut25aIvS3FaZhXQ2Ihcas
-	 w1PUapYC48tGoxvcsR+3qFM2VNThBXdLX9aOO/zRbAfWEyyFFnUnZn+ZHZyiHFztBD
-	 rCCoWPXDwIWVA==
-Subject: Re: [PATCH net] ip_tunnel: clear inner_protocol on decapsulation
+	b=ZMYiJ+zNoSPsF+K0CqZSRmMxsD3tkcNGdVUyJMdrLlKs0noIAUjpTwc7aRWWzlVjG
+	 EErRWOb9DIVQ5YjpXaKYDovxDE5QDsh6YGrFUaEItNCvG3zrdYX1jV1b+eE5xGFF26
+	 GhK1TGe8qdYKr7h9Q0nvVnIVkostZTc3MZquZ5CzzEFAlXT3NnvCjTPwb+hqb8H19t
+	 Glu4jDEV8R3MoQpTd4BPzMrb/xzRJnYKcvQfsZlddz3JjU+x+b/90VV7NVC/GcnAJd
+	 J4MXKxmGeR5mtFCIwFyzh8jWLylfnnyh/pMrA5GiYW/F7hf8EUAGgRxaVwVcL4QZwJ
+	 SXhtUyhj+g7xg==
+Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper header
+ and library
 From: netdev-bot+sashiko@kernel.org
-To: kyuwoncho18@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
- horms@kernel.org, i.maximets@ovn.org, ecree@solarflare.com,
- ecree.xilinx@gmail.com, julius@bairaktaris.de, netdev@vger.kernel.org
-Date: Wed, 09 Dec 2026 08:38:24 +0000
-Message-ID: <179680550482.3148.3977482052125443948@kernel.org>
-In-Reply-To: <179643988093.2222342.18243841781566981638@gmail.com>
-References: <179643988093.2222342.18243841781566981638@gmail.com>
-X-sashiko-severity: High
+To: mkl@pengutronix.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de,
+ linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
+Date: Wed, 09 Dec 2026 08:40:34 +0000
+Message-ID: <179680563498.3144.3916092785660013665@kernel.org>
+In-Reply-To: <20261207190025.3268261-3-mkl@pengutronix.de>
+References: <20261207190025.3268261-3-mkl@pengutronix.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,197 +75,83 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete.
-- [High] geneve: iptunnel_pull_offloads() wipes inner_protocol for GRO-
-  hint GSO
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but ovs_fragment()
-  in net/openvswitch/actions.c does not reject a negative network offset.
+- [Medium] The fixup "[mkl: use if_nametoindex() instead of
+  ioctl(SIOCGIFINDEX)]" left the failure check and the documented…
 
 --
 
-ip_tunnel: clear inner_protocol on decapsulation
+selftests: can: add J1939 test helper header and library
 
-This patch clears skb->inner_protocol in iptunnel_pull_offloads(). After
-decapsulation, inner header offsets left over from an earlier
-encapsulation should no longer be treated as valid. The aim is to stop
-skb_mpls_push() from keeping a stale inner_network_header, which later
-leads to an out-of-bounds memcpy() in prepare_frag().
+This commit adds code shared by the upcoming J1939 selftests: C helpers
+(j1939_helpers.c/h), the kselftest harness glue (j1939_tests.h), a vcan
+setup and runner library (j1939_lib.sh) and a small tool (j1939_gw) that
+sets up the CAN gateway rules. By default the CAN_RAW peer runs on its own
+vcan, and can-gw routes frames between that vcan and the J1939 one.
 
-Closes: https://lore.kernel.org/netdev/179638227378.3146.17732161383387547386@kernel.org/
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-2-2491693ccb8d@pengutronix.de
 
-> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-> index 5cccf4c0e6913..1cc0b26556c44 100644
-> --- a/include/net/ip_tunnels.h
-> +++ b/include/net/ip_tunnels.h
-> @@ -670,6 +670,7 @@ static inline int iptunnel_pull_offloads(struct sk_buff *skb)
->  	}
->  
->  	skb->encapsulation = 0;
-> +	skb->inner_protocol = 0;
->  	return 0;
->  }
+> diff --git a/tools/testing/selftests/net/can/j1939_tests.h b/tools/testing/selftests/net/can/j1939_tests.h
+> new file mode 100644
+> index 0000000000000..df8604d65fa2b
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/can/j1939_tests.h
 
-[Severity: High]
-Does this break the Geneve GRO-hint path? geneve_udp_encap_recv() calls
-iptunnel_pull_header(), which ends in iptunnel_pull_offloads(), and
-then immediately calls geneve_post_decap_hint(). For a GSO skb carrying
-a GRO hint option, geneve_post_decap_hint() turns the nested UDP tunnel
-state back on. It sets skb->encapsulation = 1, moves the transport
-header to gro_hint->nested_tp_offset, and sets SKB_GSO_UDP_TUNNEL or
-SKB_GSO_UDP_TUNNEL_CSUM in skb_shinfo(skb)->gso_type.
+[ ... ]
 
-It does not restore skb->inner_protocol, though. Before this patch
-that did not matter, because inner_protocol survived
-iptunnel_pull_offloads(). It was set at GRO completion, or kept from
-udp_tunnel_set_inner_protocol() on the nested transmit side.
-geneve_sk_gro_hint_off() already decodes the hinted inner ethertype
-into the local p, but nothing uses p to set inner_protocol.
+> +/*
+> + * FIXTURE_SETUP helper: resolve CANIF's ifindex into self->ifindex and abort
+> + * the test if it cannot be found. Used as a statement:
+> + * J1939_SETUP_IFINDEX(self);
+> + */
+> +#define J1939_SETUP_IFINDEX(self)					       \
+> +	do {								       \
+> +		(self)->ifindex = j1939_if_index();			       \
+> +		ASSERT_GE((self)->ifindex, 0)				       \
+> +			TH_LOG("failed to resolve ifindex for '%s': %d",       \
+> +			       CANIF, errno);				       \
+> +	} while (0)
 
-With this patch the skb goes from geneve_rx() to netif_rx() with
-encapsulation == 1, SKB_GSO_UDP_TUNNEL[_CSUM] set, inner_protocol_type
-== ENCAP_TYPE_ETHER and inner_protocol == 0. If it is then forwarded
-or bridged to another device:
+[Severity: Medium]
+Can this assert ever fire? After the "[mkl: use if_nametoindex() instead
+of ioctl(SIOCGIFINDEX)]" change, j1939_if_index() in j1939_helpers.c is
+just:
 
-1. Feature checks that look at inner_protocol, such as
-   vxlan_features_check(), see 0 and strip the tunnel GSO features.
-   That forces software GSO.
-
-2. skb_udp_tunnel_segment() takes protocol = skb->inner_protocol for
-   ENCAP_TYPE_ETHER, and __skb_udp_tunnel_segment() sets skb->protocol
-   to 0. skb_mac_gso_segment() then returns -EINVAL because
-   skb_network_protocol() finds no type, and the packet is dropped.
-
-3. If it is re-encapsulated into a Geneve device with GRO hints
-   enabled, proto_to_id(skb->inner_protocol) fails in
-   geneve_build_gro_hint_opt().
-
-This means nested UDP tunnel GSO traffic that is decapsulated on a
-Geneve device with IFLA_GENEVE_GRO_HINT and then forwarded looks like
-it would be dropped, where it was handled before.
-
-Should geneve_post_decap_hint() call skb_set_inner_protocol(skb, p)
-when it restores the nested encapsulation state? That would probably
-need to go in the same patch, or ahead of it, so this change doesn't
-regress GRO-hint users in between.
-
-[Severity: High]
-Is this enough to close the bug? The commit message says this "also
-covers the other tunnel decapsulation paths which share the helper".
-However, several decap paths don't call iptunnel_pull_offloads(). They
-only clear skb->encapsulation by hand.
-
-One example is the SRv6 decap in ipv6_srh_rcv():
-
-net/ipv6/exthdrs.c:ipv6_srh_rcv() {
-    ...
-			skb_reset_network_header(skb);
-			skb_reset_transport_header(skb);
-			skb->encapsulation = 0;
-			if (hdr->nexthdr == NEXTHDR_IPV4)
-				skb->protocol = htons(ETH_P_IP);
-			__skb_tunnel_rx(skb, skb->dev, net);
-
-			netif_rx(skb);
-    ...
+int j1939_if_index(void)
+{
+	return if_nametoindex(CANIF);
 }
 
-The same pattern appears in ipv6_rpl_srh_rcv() for RPL IPv6-in-IPv6. It
-also appears in bpf_lwt_seg6_action() for SEG6_LOCAL_ACTION_END_DT6 in
-net/core/filter.c.
+For an unknown name, if_nametoindex() returns 0 and sets errno to ENODEV.
+It never returns a negative value, so ASSERT_GE((self)->ifindex, 0)
+always passes.
 
-bpf_skb_adjust_room() with BPF_F_ADJ_ROOM_DECAP_* goes through
-bpf_skb_net_shrink()->bpf_skb_clear_encap(). That helper returns early
-when skb->encapsulation is already 0:
+Suppose CANIF does not resolve. For example, the binary might be run
+directly with a wrong or empty CANIF, because j1939_test_main() only
+rejects a NULL getenv(). Setup then goes on with ifindex 0. The failure
+shows up later as an ENODEV from bind(), connect() or sendto() in an
+unrelated assert, and the TH_LOG() message here is never printed.
 
-net/core/filter.c:bpf_skb_clear_encap() {
-	if (!skb->encapsulation)
-		return;
-    ...
-}
+The same patch already treats 0 as the failure value in other places,
+for example in open_raw_rcvbuf():
 
-That is exactly the state iptunnel_handle_offloads() leaves behind for
-non-GSO packets without CHECKSUM_PARTIAL.
+	if_raw = if_nametoindex(CANIF_RAW);
+	if (!if_raw) {
 
-The matching encap paths record inner headers and set inner_protocol.
-seg6_do_srh() calls iptunnel_handle_offloads() and then always calls
-skb_set_inner_protocol(skb, skb->protocol). bpf_skb_net_grow() does the
-same.
+j1939_gw.c main() does the same with !if_a || !if_b.
 
-Could the following sequence still hit the KASAN report from the commit
-message?
+The top comment in j1939_helpers.h also still describes the old contract:
 
-1. A nested SRv6 encap route encapsulates a packet whose network header
-   H1 is already IPv6+SRH wrapping H0. Afterwards inner_network_header
-   points at H1, inner_protocol is set, and encapsulation == 0.
+ * errno set where a system call failed. Helpers that return a file
+ * descriptor or an ifindex return -1 on failure.
 
-2. On the receiver, ipv6_srh_rcv() strips the outer header, then strips
-   H1 after another pass through netif_rx(). Nothing on this path clears
-   inner_protocol, including __skb_tunnel_rx()->skb_scrub_packet(). Now
-   skb->data is at H0, but inner_network_header still points at H1,
-   which is before skb->data.
+Would ASSERT_GT((self)->ifindex, 0), or mapping 0 to -1 in
+j1939_if_index(), fix this, along with an update to that comment?
 
-3. OVS push_mpls calls skb_mpls_push(), which keeps the stale offset:
+The macro is still unchanged at the end of the series. It is used by
+test_j1939_addr.c, test_j1939_base.c, test_j1939_multi.c,
+test_j1939_opts.c and test_j1939_wire.c.
 
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_protocol(skb, skb->protocol);
-	}
-
-4. ovs_fragment() sets network_header = inner_network_header.
-   prepare_frag() then passes the negative offset to memcpy() as an
-   unsigned length.
-
-With this patch, decap_and_validate() in seg6local goes through the helper
-and clears inner_protocol. ipv6_srh_rcv() and the BPF End.DT6 path don't.
-The same packet can therefore end up with different skb state depending
-on which path decapsulates it.
-
-The notes below the commit message mention only xfrm_output_one() in
-net/xfrm/xfrm_output.c. That site has the same "clear encapsulation only"
-pattern and is being handled in a separate pending series.
-
-Would it make sense to clear inner_protocol at all of these decap sites?
-Alternatively, the consumer (skb_mpls_push() or ovs_fragment()) could
-check that the inner offset is not before skb->data.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but ovs_fragment() in
-net/openvswitch/actions.c doesn't reject a negative network offset:
-
-net/openvswitch/actions.c:ovs_fragment() {
-    ...
-	if (eth_p_mpls(skb->protocol)) {
-		orig_network_offset = skb_network_offset(skb);
-		skb->network_header = skb->inner_network_header;
-	}
-
-	if (skb_network_offset(skb) > MAX_L2_LEN) {
-    ...
-}
-
-skb_network_offset() returns int, so this is a signed comparison and a
-negative offset passes the check. prepare_frag() then converts it to
-unsigned:
-
-net/openvswitch/actions.c:prepare_frag() {
-	unsigned int hlen = skb_network_offset(skb);
-    ...
-	memcpy(&data->l2_data, skb->data, hlen);
-
-	memset(IPCB(skb), 0, sizeof(struct inet_skb_parm));
-	skb_pull(skb, hlen);
-}
-
-With an offset of -2, hlen is 4294967294. That matches the "Read of size
-4294967294" in the KASAN report. The copy goes into the per-CPU
-u8 l2_data[MAX_L2_LEN] in struct ovs_frag_data.
-
-The SRv6, RPL, BPF and XFRM decap paths can still produce a negative
-offset after this patch. Would rejecting skb_network_offset(skb) < 0 here
-turn those cases into a drop instead of an out-of-bounds copy? Doing the
-bound check as unsigned would have the same effect.
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179643988093.2222342.18243841781566981638%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207190025.3268261-1-mkl%40pengutronix.de
