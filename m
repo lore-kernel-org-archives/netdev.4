@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799005;
-	b=Rrf49k72T+N1Gg/ZwP8X7YY0vExhOTC2xO4ZGlF9ASkpzeD3g9sTpuGmj+x747CRCN75
-	 jB2+htdgMBtvdrzoEQdv4iiICgVurfIP6O+APkrT8Gw56OWNKjjZ/j9Hsgc8he5SwWjwc
-	 Zj1NQFqqKlM5vm7KBO5DT96HZeJPcvKsEY1i8rX6DV+L6Z+K2Bc/mj34ZUblYxDRcZxCJ
-	 qQhHsQ/nA4jYVzB4hQq7ELGBm+9a6oRcblSrnLGcZi2WjXV7S7EYbAmBuaweXHLVcCMXB
-	 1UiFuI9qkLQ9T0OLq2sHGJMG9vF/R9nzEeu0Aq8/ehR2h0Tqo5hTSXXAcBhchE5MOhg==
+	t=1796799006;
+	b=5LgXSXNvadlSgZrMyDPRaHo94NiaAfdHAR4yMAWZIxf7+JTqma7RuciDD7g9YOGICQSC
+	 0MKD8kGz04c3NE7xoUcl4TG3HOxdqI1TFqGLfM3rtDmbOTPoZCfkq/sem3gd9ZAp41ScU
+	 CX4OU09HMocoru509t2NpUAemX/3RcwaGAISq1oFVdgv5WyLVy+OivzLMbsepQwDYH4iL
+	 GJPQU2hcLzRGIA2AMHfYCfUyKNO0c9JS8+f6uTImnGF+rQI4iSEZVKGduWYbaJOriX6h4
+	 GYru30YQVJxSWcQ1J4QT1otCug7TayWab9ia9LNoY3hWVEtZZiZXQIqmV46KIw3+Zug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799006;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bedME1cZPZz0QjjuTJ3NSAR+N2DCmhmDW8u/mdnIlz8=;
-	b=rpOUkgtPgeEwQYF+Dj4xHk2KdWlvyDX5atzeAM9BF/3qfIPabaKled3+GtKuQCe0dIei
-	 997s9/2EG50SZDM7WGjdFM5tmj0eZ0L6cUIM3kam79JsjGZ74I4BG/7f/gOXwfyX2aGAo
-	 QruvapL4VuFdp+qeykI3MlyVvIsFmAKuShgi9TEKTyUKRwfMUdxPHfuxGG7cbyCkQ7IXC
-	 uvZvavP0fOrNrov6bOS7qikZAYCG1fWxbnXM/XqzKrIxrdMRoHhR1/2i+vBruLEhOQJoJ
-	 xRvYdtnt5sqco6r3+asqm0goYGNGV8zNoxK/8svez7UlcH94q/D5OH1Ws15GOwOPX6w==
+	bh=5Bv8rd8AfdEZtDOW5klBzqryAn/ce/lhYW3eiqi6gRs=;
+	b=AHgGridRlY73lK7nTWDvLEwYAG2mbhrkL/OJNdhN+51H7hm636S1j/mef2pDX5fKqmih
+	 dmocuRaoRypAZazm1zw+VT3aTZ8OoUjUrBpS03uG596VKkpi9JwnCG7WrIjIijVtvBW7I
+	 76Emi1OYAaYIy64C4NncfwML7c07it4CkyBm0VuIiaPh28wubIe0YhYtSeye3aBRauL4h
+	 AXD+bT6dxRbmVDGrDyFfZg+mRWmGIaXwA55ehZGgU5FWcvrN6qReYfBoVxIkC8o+c2Mdr
+	 YQ/O9u+SaxGSTUNXl8Lv1kNlJPcmtudhBalYBF+ld7gFxjOvRT7ZOscTC7SV+ioVmqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VTi/sHxZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZ8bnV8L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E28606A335
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F90606A336
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 06:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTi/sHxZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BB781F0092B;
-	Wed,  9 Dec 2026 06:50:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZ8bnV8L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC2E1F00936;
+	Wed,  9 Dec 2026 06:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799005;
-	bh=bedME1cZPZz0QjjuTJ3NSAR+N2DCmhmDW8u/mdnIlz8=;
+	s=k20260515; t=1796799006;
+	bh=5Bv8rd8AfdEZtDOW5klBzqryAn/ce/lhYW3eiqi6gRs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VTi/sHxZDNZ+vy0kDHupCKu6nDgcfESnL2mOvzHKDSIFoUXo4pK5qmXJ4tao+pRZr
-	 JOuaA5a/m5KsR6QM0XDyTNsjQfPjLyXWj/O7oVLNhvFUhq/CjFMhzCLn+L7Ma0XvBx
-	 HyY/JyI88mX5ynCQwVCjrv52ssa5C02na7cwJVwohlOlSld58sMsifcZrFAjxnP7c5
-	 Xsrv1VRPTq2dcZin8XxK6wS4cGBnXNGT332o4gA2gcrT9ZEGvMiASCOW1nX9VHO3c3
-	 0kmq4yCMYOVn3RCCAnMw15gfpOe8cd8Xe07iUk0OR4aq5Wxaef6e6vgZ365ZowgrJk
-	 VTnzARd/iVVcw==
-Subject: Re: [PATCH net-next v10 03/14] net: ethernet: cortina: Drain free
- queue IRQ before resize
+	b=dZ8bnV8L/5Da8oTbgyShuzitI1A3yPz1qq3kj6g6ILNvUDtW19fr+uu7BrGbDWInw
+	 9k+Q+6bWPViJkypqweWqcy5G7RYZzOEN+w79dcCocRBo7xiQ2lpTGiFrVsjTdIe+DW
+	 9u1BqEBQ5iYIvuL1c8UUTcSfZ8Xx9MOT1ZjqqaOzXK+1IZMSowFkWTBsDpcq9Ks2Hf
+	 jJ6lu50cUU1Pscq4mMCk/8W44qWPEALsQRrJt8mQrMtXfGCzrRYwM+RaNnym8s3hC2
+	 59gaAFM/Fl7jXFf4WVISFqBfTeC0MCsdjCJnWjOHqa/8HvWGP/QtN3yYbK2V/yF8mT
+	 OJFxGMdOuCoiQ==
+Subject: Re: [PATCH net-next v10 04/14] net: ethernet: cortina: Normalize free
+ queue pointers on rebuild
 From: netdev-bot+sashiko@kernel.org
 To: linusw@kernel.org
 Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
  netdev@vger.kernel.org
-Date: Wed, 09 Dec 2026 06:50:03 +0000
-Message-ID: <179679900396.3148.15463659528150749706@kernel.org>
-In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-3-9edd2057429c@kernel.org>
-References: <20261205-gemini-ethernet-fixes-3-v10-3-9edd2057429c@kernel.org>
-X-sashiko-severity: Low
+Date: Wed, 09 Dec 2026 06:50:05 +0000
+Message-ID: <179679900518.3148.6577043370276737063@kernel.org>
+In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-4-9edd2057429c@kernel.org>
+References: <20261205-gemini-ethernet-fixes-3-v10-4-9edd2057429c@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,76 +65,217 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 1
 
-- [Low] The commit "net: ethernet: cortina: Drain free queue IRQ before
-  resize" fixes a use-after-free that users can trigger, but it has no…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new floor `new_order = max_t(unsigned int, new_order,
+  fls(rptr))` in geth_resize_freeq() pins the descriptor order to the…
+- [Low] The commit fixes a user-reachable out-of-bounds access but has no
+  Fixes: tag and no stable Cc.
+
+Pre-existing issues:
+- [High] This problem was not introduced by this patch, and the patch
+  does not claim to fix it.
+- [Medium] In this commit, geth_fill_freeq(geth, false) works in whole
+  pages (pn = (rptr >> fpp_order) & m_pn) and calls page_ref_add(page, 1…
 
 --
 
-net: ethernet: cortina: Drain free queue IRQ before resize
+net: ethernet: cortina: Normalize free queue pointers on rebuild
 
-This patch replaces the mask-only quiesce in geth_resize_freeq() with
-disable_irq()/enable_irq() on the port 1 Linux IRQ. That drains any
-threaded handler before the free queue ring and page metadata are freed.
-It also ignores the source on port 0 and clears freed queue state, so a
-later open can retry setup safely.
+This patch masks the software free queue page index to the active queue
+order. Before filling a rebuilt free queue, it sets the software write
+pointer from the retained hardware read pointer. It also floors the free
+queue order in geth_resize_freeq(), so the replacement ring can hold the
+retained hardware read pointer.
 
 > diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index 71436051039b2..6b9496fc3acd6 100644
+> index 6b9496fc3acd6..bd3afb1082a00 100644
 > --- a/drivers/net/ethernet/cortina/gemini.c
 > +++ b/drivers/net/ethernet/cortina/gemini.c
-
-[ ... ]
-
-> @@ -1120,13 +1137,8 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
->  	if (geth->freeq_ring && geth->freeq_order == new_order)
->  		return 0;
+> @@ -920,6 +920,7 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, bool refill)
 >  
-> -	spin_lock_irqsave(&geth->irq_lock, flags);
-> -
-> -	/* Disable the software queue IRQs */
-> -	en = readl(geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-> -	en &= ~SWFQ_EMPTY_INT_BIT;
-> -	writel(en, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-> -	spin_unlock_irqrestore(&geth->irq_lock, flags);
-> +	disable_irq(geth->port1->irq);
-> +	geth_set_freeq_irq(geth, false);
+>  	rw.bits32 = readl(geth->base + GLOBAL_SWFQ_RWPTR_REG);
+>  	pn = (refill ? rw.bits.wptr : rw.bits.rptr) >> fpp_order;
+> +	pn &= m_pn;
 
 [Severity: Low]
-Should this commit have a Fixes: tag and a stable Cc?
+Should this patch carry a Fixes: tag and a stable Cc?
 
-Before this patch, geth_resize_freeq() only cleared SWFQ_EMPTY_INT_BIT in
-GLOBAL_INTERRUPT_ENABLE_4_REG before it called geth_cleanup_freeq(). That
-does not stop a gemini_port_irq_thread() that has already been woken. That
-thread can still run geth_fill_freeq() on geth->freeq_pages[] and
-geth->freeq_ring, and then re-enable the source:
+Before this change, geth_fill_freeq() used the unmasked pn directly:
 
-gemini_port_irq_thread()
-    geth_fill_freeq(geth, true);
-    ...
-    irqmask |= readl(geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-    writel(irqmask, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
+	gpage = &geth->freeq_pages[pn];
+	page = gpage->page;
 
-Meanwhile geth_cleanup_freeq() kfree()s freeq_pages and calls
-dma_free_coherent() on the ring without taking freeq_lock. Users can reach
-this through gmac_open() or ethtool -G, since both call geth_resize_freeq()
-under RTNL.
+Say the free queue was larger before (for example rx_pending 4096 gives
+order 14) and the retained rptr is past the new page count. Then an
+ethtool -G followed by ifup reads freeq_pages[] out of bounds. It then
+calls page_ref_count() and page_ref_add() on a garbage struct page
+pointer:
 
-This mask-only quiesce sequence dates back to the original driver commit,
-so would something like this help stable backporters find the fix?
+gmac_set_ringparam()/gmac_open()
+  geth_resize_freeq()
+    geth_setup_freeq()
+      geth_fill_freeq()
+
+The unmasked index looks like it dates back to the original driver:
 
 Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
 
+No patch in the series has a Fixes: tag, so stable tooling won't pick
+this up. Could the commit message also tell backporters that the later
+"Separate RX buffer capacity from free queue size" patch is needed to
+make the new order floor practical?
+
+>  	epn = (rw.bits.rptr >> fpp_order) - 1;
+>  	epn &= m_pn;
 >  
->  	/* Drop the old queue */
->  	if (geth->freeq_ring)
 
 [ ... ]
+
+> @@ -991,6 +993,10 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
+>  		if (!geth_freeq_alloc_map_page(geth, pn))
+>  			goto err_freeq_alloc;
+>  
+> +	/* Match the software pointer to the retained hardware pointer. */
+> +	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
+> +	SET_WPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG, rptr & (len - 1));
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but
+do the per-port TX and RX queues have the same retained-pointer problem
+this patch fixes for the shared free queue?
+
+On the TX side, gmac_cleanup_txqs() only copies rptr into wptr and
+clears GMAC_SW_TX_QUEUE_BASE_REG. gmac_set_ringparam() can also shrink
+port->txq_order with no floor like the one added to geth_resize_freeq().
+
+On the next open, gmac_setup_txqs() takes over the retained rptr
+without masking it:
+
+	writel(port->txq_dma_base | port->txq_order,
+	       port->dma_base + GMAC_SW_TX_QUEUE_BASE_REG);
+	...
+		r = readw(rwptr_reg);
+		rwptr_reg += 2;
+		writew(r, rwptr_reg);
+		rwptr_reg += 2;
+		txq->cptr = r;
+
+gmac_start_xmit() then reads w = rw.bits.wptr and passes it to
+gmac_map_tx_bufs(). That function uses w before it applies w &= m:
+
+		if (frag == last_frag) {
+			word3 |= EOF_BIT;
+			txq->skb[w] = skb;
+		}
+		...
+		txd = txq->ring + w;
+
+TX_QUEUE_NUM is 1, so skb_tab has exactly 1 << txq_order entries.
+
+Take the default txq_order of 8, with rptr at 200 after traffic. The
+interface is brought down, "ethtool -G ethX tx 64" is run, and the
+interface is brought back up. Can this write txq->skb[200] in a 64-entry
+array, and write a descriptor past the coherent ring?
+
+gmac_clean_txq() also starts from the unmasked cptr.
+
+By analogy, the RX side looks similar, though this part is less certain.
+gmac_setup_rxq() programs a possibly smaller rxq_order and relies on a
+32-bit zero write:
+
+	writel(port->rxq_dma_base | port->rxq_order, &qhdr->word0);
+	writel(0, port->rxq_rwptr);
+
+The testing in this commit message found that this kind of write clears
+only wptr on the free queue.
+
+gmac_rx() then indexes port->rxq_ring + r with the raw r.
+gmac_cleanup_rxq() reads rxd[r] before masking and loops while (r != w)
+with an unmasked w.
+
+Could a retained hardware wptr outside the new ring make that loop
+endless, or let hardware DMA completions land past the ring?
+
+gmac_setup_txqs(), gmac_map_tx_bufs(), gmac_setup_rxq(), gmac_rx() and
+gmac_cleanup_rxq() are all unchanged later in the series.
+
+> +
+>  	filled = geth_fill_freeq(geth, false);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the first page leak
+when the retained rptr is not aligned to a page boundary in fragment
+units?
+
+geth_fill_freeq(geth, false) works in whole pages. It starts at
+pn = (rptr >> fpp_order) & m_pn and adds a full page of references for
+every page it posts:
+
+		/* Add one reference per fragment in the page */
+		page_ref_add(page, 1 << fpp_order);
+
+With fpp_order 1 and an odd rptr, the first page gets a reference for
+the fragment behind rptr. That fragment is never handed to hardware.
+
+geth_freeq_alloc_map_page() drops only one reference when it replaces
+the page. Does that leak the page and its DMA mapping on each such
+rebuild?
+
+This looks resolved later in the series by "Preserve in-flight free
+queue pages". There, geth_freeq_post_page() wraps each descriptor and
+takes one reference per posted fragment.
+
+>  	if (!filled)
+>  		goto err_freeq_alloc;
+
+[ ... ]
+
+> @@ -1132,6 +1139,10 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+>  	}
+>  
+>  	new_order = min(15, ilog2(new_size - 1) + 1);
+> +	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
+> +	if (rptr >= BIT(15))
+> +		return -EIO;
+> +	new_order = max_t(unsigned int, new_order, fls(rptr));
+
+[Severity: Medium]
+With this floor, geth_setup_freeq() still sizes the page allocation from
+the same order:
+
+	unsigned int pages = len >> fpp_order;
+	...
+	for (pn = 0; pn < pages; pn++)
+		if (!geth_freeq_alloc_map_page(geth, pn))
+			goto err_freeq_alloc;
+
+At order 15 that is about 64 MiB of GFP_ATOMIC page allocations. These
+systems often have 32-128 MiB of RAM.
+
+The free queue is shared, and a failed setup is retried against the same
+floor. After a ring change, can this leave both ports unable to open?
+
+Also, the rptr >= BIT(15) path returns -EIO without logging anything.
+Would a message there help with debugging, even though the order cap of
+15 makes it unlikely to be hit?
+
+The commit message documents this as an intermediate state. The later
+"Separate RX buffer capacity from free queue size" patch derives the page
+slots and fill budget from freeq_buf_order instead. That leaves only the
+descriptor ring at the floored order.
+
+>  	dev_dbg(geth->dev, "set shared queue to size %d order %d\n",
+>  		new_size, new_order);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c%40kernel.org
