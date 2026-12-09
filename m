@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790295;
-	b=152djCi76egsMPN/pKUhSIDCwwY1q667b3uGcknhwA8HpKw98nnRJ1cnAvKg3sShrwXc
-	 2a/GiYuMHWMySDKY0CbVErSrn9QaRMV654lc8xxWHdvtok6HnMJhpUrx+Q2vNj3zmq03W
-	 Y3tUDNceKNrklxvm0C3t4NaI7hiGcQFBCRVT2T78aOizCWVBDbkRbs+4VMWVYZ1bw7L5k
-	 KmkxN4caOKOHwDhfUfSYo50kXVb33UnMFtOI9g5YZ3G2Co0MrhcLYhynGSTWwwMLWETM8
-	 jbm7zLLkWNnjDGOUvBjL7skeZLbFgjYcGg2s3tdIq171MK2mYp9/ZzpxaqfqDAEFHrA==
+	t=1796790298;
+	b=3fEPsJPTwQqTTHNpkiX+plxqD2wy1Teuv4jNWQ5Qt1/i4KGfis9xo6GC2Ic7LIezMN9l
+	 Mosszph0rng9FzZJh5liJjemB250mmSX05gwZf0eGljZvH5bDwuJRccxWdOfjal5I3Ick
+	 bQdg0K4SVNILnKH3XFP0VrNzG1H3RnGZF0N0zHooBvv6kHFkFot4tEA9/mT+AnLk8SU+o
+	 fNsM3vanBwGEKfDxG078eVmHU9i/fgJp0Vlk5hX7SJURK3kOPpqh2N9sznjlcdSrL7uCF
+	 xN714BHmwlRuWDa1SpPYfTAiZiZV3MXED21Ikx5z4sqnz2kDn6eSMdSODOLEHcvmLdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=tbf0/3bKHEQ+E8vFavZrX4npQ84E+wzA2Kkwj7PWGFo=;
-	b=n222u4/ChsDYw5E8DfUvIbbqD8WNvUcyLGwuL+SFFct07C0fdk6vTrs2d9W7rd2ijf3x
-	 xPtHfBjmEEEVAiVRi+nOEHFDoVFb9/xzV/OUXtzsk3JTC7jryWXzsJcPKy6fQu4l0Zu+k
-	 /H5UXUeW6pTXYsF/G+RObAQ3rS/VkxwUCcpLBlPw6D/3SNnqqURssEoY+WA7qn9TTs+S/
-	 aAxrb04kjOfb3opdbIlDj71krFmzIeb5HKMl8xP/dpWF14DlI8ciwjMuObXUg+9HoBSwm
-	 SJLyfAdeS7WYsea80VRG2puU1bnxyWdkZrzfAN3sv1FKAHceut6FrN7eqXCDSFPsAww==
+	bh=DNqDi+lx3emTG9t0bQnzER7yy7y0hJSh7NtRqiD+Z1Q=;
+	b=TOQwGi6bg6/Tb1aIIy9ya0sjOhTqVnEYYoPMxU6n+3JzhfFnHxvAuPNLe3B+Mq3zOvu5
+	 7k9q1MsdniyOZ5SpYr2Gl2yTVTRwaZYBrqArwH9gxrgD9TVF4DNIfcDDsUYlYLpiCpaoA
+	 UwqpyiAJZEARVX+EX25W2m52MIKWDa8h4hoBx0zX4RpYTQbOpXbT4hOd6tQMdVfOISNnq
+	 ySNXJI/is/JnNzgBh0TUPK3zVZbzhGa4xQSS333KFqCScBfjV2ZtHo7rXRyqBoR14UAto
+	 mvXBPR2497cCpi8ePa5S1FMpwZ+Eg8Re9+ecrxOB7cDVJS8Q9lN/FoWoav68jNZ07CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oYvqXDNu;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WukUl/6V";
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F65F606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 04:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F65F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93739606A31D
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 04:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93739606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oYvqXDNu
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e009724a28so423218b3a.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 20:24:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WukUl/6V
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1535a5474so437689a12.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 20:24:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796790294; x=1797395094; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796790298; x=1797395098; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tbf0/3bKHEQ+E8vFavZrX4npQ84E+wzA2Kkwj7PWGFo=;
-        b=oYvqXDNui7x1HQwYJAYjRDIf4439Qj1d0ITZx8ApMOAiN1MD4FfLTj9T5seSsKrO/G
-         Dg99zs5ulrdRrUHUzqlFx5HbBRjcSq5AJijpW4DoVk5Up7qb7P4QoaIwvLKYZdWr3Awm
-         1LWQeBDIrbMeftZmZDg9jI190otaK/u7D0C6k1Nk5M3eDcuuDNUqMRRPsKJ7sR2Ss+mc
-         XZj2SUj+v7iLIvOfwQ3vLeN2EkRnLa+lChPplB4HMgwEvodl3EfslDz/EjANXmJZxWYo
-         aE1Xrby0bOLM0LpmaBD1RQh/r3+Oub6PU/pPIAIVTED5t7eCMsM0NqoRlSulESvVvh4P
-         8C/w==
+        bh=DNqDi+lx3emTG9t0bQnzER7yy7y0hJSh7NtRqiD+Z1Q=;
+        b=WukUl/6V/BGie4gxDp1ddXbDuW/RSCdI9efUDrO6jX3jVAv4r/7MYYBhalvMhmDbyw
+         Nol7QhSo0Ukgkly35iOngGDzqay1vbV9Nw1qGiLTplS7c0dC94Pg7yU0b33EtxDBcwrn
+         vhD/QnCfgiCjJWQRCMq2F6PFq6dGh1UFGHBQ5sycOE7rBBMiv/0s5JweLptttctX7t/5
+         ztWIoVyKNbPeSiipRxCUXEnc8vLaLPu5ttg6vQOhoMvpWsnqtzVETGURg9OeNLQyzrKl
+         IREEHS6uheysTOQU4VBdvkR/VD1wB1j3EGSuCuXh4BQiaSAiJZkowMdZ6IoxPiM9CLGq
+         aCdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796790294; x=1797395094;
+        d=1e100.net; s=20260707; t=1796790298; x=1797395098;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tbf0/3bKHEQ+E8vFavZrX4npQ84E+wzA2Kkwj7PWGFo=;
-        b=Z86QZQSOpFkK9xvFrVoHBT7Ubpx6QZ39jtpipFwGLKh0Ls+64Q/83Ee+GEaOu0d3Zf
-         3Fv0c9+2oicyDqFUDEPRiEcv/ttsfSso4XkZnJtv8TaTrPvGJ5UJEJcTWgXWysA4GGRA
-         lzVohskg35Ypxe13Ztp8/oF5pCtsy1oN2XlArgRoOci7FQJarYDP5KyN1kZMCUFjgKEs
-         Ez7Y0oaUNWH1XleLfmvH8PBXVeYPBikYczOPwU1E47T1bLW0SJ5cW6FHXGCHgsHhSI97
-         Q88lRFn5GRyyUqfSXM30WNcoU39u3WUSMsmeUTCYw8xtCnjn6djLQmMfTehmhFkjQkVV
-         PvPg==
-X-Forwarded-Encrypted: i=1; AL+hErE61YTp/2lsXiG9jigDvRWxNoePZny59OVsuMOhA5o4swbZW2MUtZHsUZMO3y/EtoGUM8fGZDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe7yl3czBKfkkp9m7edbvnTnAPDKLekxtVicELQmCDeCCI2L1o
-	l/NYleQvkXuC3Kq7Asse40alZK4hS1tM9TG6RiZFkhrJNmTxfpsPCoA3Rj5SBQRTXsW4+m3EC75
-	O2Dyel5Pk3hVLepBDGMmfMoV+rA==
-X-Received: from pfmy6.prod.google.com ([2002:aa7:8046:0:b0:8db:11e4:b73])
+        bh=DNqDi+lx3emTG9t0bQnzER7yy7y0hJSh7NtRqiD+Z1Q=;
+        b=APqO2NZyd7PanqU4+krcyLauq61QoubSIEF8KK/beWPWFw/CRKWU4DTH5TYkw5Pmw6
+         qg2wdmdxk+dwpjk7UmFZLyvKgCVpe+4gxq3YHoA2n08BcyRRDUFAmKAHVTjnGAc1zm31
+         /J2DY+A3H+wvo+c/g+EHPdN0wAdZyiFVtaRmNPSPuwCWuQhN36ECv/b9b3PXeq2xF8iO
+         DqMcqyfKQWThtBK6qnKkQVzgfH/yIJSNktFlnpuMbQ+TLFGKkeuAg+m2ckSN3qCg0pTu
+         qZZA/8Mb9YuYJmwC1/girI4LPBq4KQfz3F1eZZ8QC0D/gnlaBU+Ow12RRyPJbt3uKta/
+         iwVA==
+X-Forwarded-Encrypted: i=1; AL+hErH+dtWfwAWwCV4Rjw9yoYUd0qKBSHq5taORhAMoazDKMpCc43hHwffbfuzhYBXShAZZONvrwZ4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+te6hUL2IKSSXJ2Efbgom4mIgLSM6G1+z300JJXAEgoqT+ML4m
+	Klaa2lnaENVVgacm5Arxf+fPmpfVmOfr3bqgAPPnu9cRilFHMOzrQeQLsZ0nRx4Yc3I7gTA4MYT
+	ivkSego2kbf45rsnPUZfrqnutBg==
+X-Received: from pgfv32-n2.prod.google.com ([2002:a05:6a02:8760:20b0:ce1:403b:b757])
  (user=yuyanghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:2da2:b0:8e3:a9c5:4877 with SMTP id d2e1a72fcca58-8e50059bdfcmr2168661b3a.51.1796790294257;
- Tue, 08 Dec 2026 20:24:54 -0800 (PST)
-Date: Wed,  9 Dec 2026 13:24:44 +0900
+ 2002:a05:6a21:1f15:b0:41c:9c8a:d695 with SMTP id adf61e73a8af0-41c9c8adac6mr764962637.66.1796790297775;
+ Tue, 08 Dec 2026 20:24:57 -0800 (PST)
+Date: Wed,  9 Dec 2026 13:24:45 +0900
 In-Reply-To: <20261209042446.4109467-1-yuyanghuang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209042446.4109467-1-yuyanghuang@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209042446.4109467-2-yuyanghuang@google.com>
-Subject: [PATCH net-next v2 1/3] net: store the address length in struct netdev_hw_addr
+Message-ID: <20261209042446.4109467-3-yuyanghuang@google.com>
+Subject: [PATCH net-next v2 2/3] net: annotate in-place writes of
+ netdev_hw_addr fields
 From: Yuyang Huang <yuyanghuang@google.com>
 To: Yuyang Huang <yuyanghuang@google.com>
 Cc: "David S. Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -92,72 +93,116 @@ Cc: "David S. Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>
 	Stanislav Fomichev <sdf.kernel@gmail.com>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Readers of dev->mc use dev->addr_len to know how many bytes of
-ha->addr to print. But dev->addr_len can change while entries are on
-the list. tun, bonding and team flush dev->uc and dev->mc first, under
-the address list lock. qmi_wwan raw IP mode and the HDLC attach and
-detach paths change dev->addr_len without a flush. So even with the
-lock, an entry can be printed with a length it was not added with.
+ha->refcount and ha->global_use are changed in place, under the
+address list lock, on entries that readers can see. A later patch
+reads them without that lock.
 
-A later patch walks dev->mc under RCU without the lock. Then a flush
-is not enough either: a lockless reader can still walk the old entries
-after the flush and see the new dev->addr_len. Entries come from
-kzalloc() since commit 0c79efef1680 ("net: zero the tail of ha->addr
-when allocating address list entries"), so a wrong length shows zeros
-or bytes of an older address of the same device.
+Use WRITE_ONCE() for these in-place writes. Writes to entries that are
+not yet published, or to private snapshot entries, stay plain.
 
-Store the length in each entry. Set it when an entry is created. Also
-set it when a snapshot entry is refilled from the cache, because a
-snapshot entry can be moved back onto the real list. The new field
-fits in an existing hole, so the struct does not grow.
+i40e writes ha->refcount directly in netdev_hw_addr_refcnt() without
+the address list lock. That is an existing driver issue and is left
+for a separate patch.
 
-Calling synchronize_rcu() in the flush would only cover the drivers
-that flush, and it adds a grace period per device during batched
-unregister.
-
-No user of the field yet. It is used by a later patch.
+No functional change.
 
 Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
 ---
-v2: commit message only. Entries come from kzalloc(), so a wrong
-    length is not an infoleak; name the drivers that do not flush.
+ net/core/dev_addr_lists.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
- include/linux/netdevice.h | 1 +
- net/core/dev_addr_lists.c | 2 ++
- 2 files changed, 3 insertions(+)
-
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 694b6d29f680..50369a062fb1 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -244,6 +244,7 @@ struct netdev_hw_addr {
- #define NETDEV_HW_ADDR_T_UNICAST	3
- #define NETDEV_HW_ADDR_T_MULTICAST	4
- 	bool			global_use;
-+	unsigned char		addr_len;
- 	int			sync_cnt;
- 	int			refcount;
- 	int			synced;
 diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
-index 1a8e47244223..1c007acc4b51 100644
+index 1c007acc4b51..992e85a3acdc 100644
 --- a/net/core/dev_addr_lists.c
 +++ b/net/core/dev_addr_lists.c
-@@ -106,6 +106,7 @@ __hw_addr_create(const unsigned char *addr, int addr_len,
- 	if (!ha)
- 		return NULL;
- 	memcpy(ha->addr, addr, addr_len);
-+	ha->addr_len = addr_len;
- 	ha->type = addr_type;
- 	ha->refcount = 1;
- 	ha->global_use = global;
-@@ -581,6 +582,7 @@ int __hw_addr_list_snapshot(struct netdev_hw_addr_list *snap,
- 			list_del(&entry->list);
- 			__hw_addr_count_dec(cache);
- 			memcpy(entry->addr, ha->addr, addr_len);
-+			entry->addr_len = addr_len;
- 			entry->type = ha->type;
- 			entry->global_use = false;
- 			entry->synced = 0;
+@@ -147,7 +147,7 @@ static int __hw_addr_add_ex(struct netdev_hw_addr_list *list,
+ 				if (ha->global_use)
+ 					return 0;
+ 				else
+-					ha->global_use = true;
++					WRITE_ONCE(ha->global_use, true);
+ 			}
+ 			if (sync) {
+ 				if (ha->synced && sync_count)
+@@ -155,7 +155,7 @@ static int __hw_addr_add_ex(struct netdev_hw_addr_list *list,
+ 				else
+ 					ha->synced++;
+ 			}
+-			ha->refcount++;
++			WRITE_ONCE(ha->refcount, ha->refcount + 1);
+ 			return 0;
+ 		}
+ 	}
+@@ -192,12 +192,13 @@ static int __hw_addr_del_entry(struct netdev_hw_addr_list *list,
+ 		return -ENOENT;
+ 
+ 	if (global)
+-		ha->global_use = false;
++		WRITE_ONCE(ha->global_use, false);
+ 
+ 	if (sync)
+ 		ha->synced--;
+ 
+-	if (--ha->refcount)
++	WRITE_ONCE(ha->refcount, ha->refcount - 1);
++	if (ha->refcount)
+ 		return 0;
+ 
+ 	rb_erase(&ha->node, &list->tree);
+@@ -265,7 +266,7 @@ static int __hw_addr_sync_one(struct netdev_hw_addr_list *to_list,
+ 
+ 	if (!err) {
+ 		ha->sync_cnt++;
+-		ha->refcount++;
++		WRITE_ONCE(ha->refcount, ha->refcount + 1);
+ 	}
+ 
+ 	return 0;
+@@ -389,7 +390,7 @@ int __hw_addr_sync_dev(struct netdev_hw_addr_list *list,
+ 			return err;
+ 
+ 		ha->sync_cnt++;
+-		ha->refcount++;
++		WRITE_ONCE(ha->refcount, ha->refcount + 1);
+ 	}
+ 
+ 	return 0;
+@@ -433,7 +434,7 @@ int __hw_addr_ref_sync_dev(struct netdev_hw_addr_list *list,
+ 		if (unsync && unsync(dev, ha->addr, ref_cnt))
+ 			continue;
+ 
+-		ha->refcount = (ref_cnt << 1) + 1;
++		WRITE_ONCE(ha->refcount, (ref_cnt << 1) + 1);
+ 		ha->sync_cnt = ref_cnt;
+ 		__hw_addr_del_entry(list, ha, false, false);
+ 	}
+@@ -449,7 +450,7 @@ int __hw_addr_ref_sync_dev(struct netdev_hw_addr_list *list,
+ 		if (err)
+ 			return err;
+ 
+-		ha->refcount = ref_cnt << 1;
++		WRITE_ONCE(ha->refcount, ref_cnt << 1);
+ 		ha->sync_cnt = ref_cnt;
+ 	}
+ 
+@@ -486,7 +487,7 @@ void __hw_addr_ref_unsync_dev(struct netdev_hw_addr_list *list,
+ 		if (unsync && unsync(dev, ha->addr, ha->sync_cnt))
+ 			continue;
+ 
+-		ha->refcount -= ha->sync_cnt - 1;
++		WRITE_ONCE(ha->refcount, ha->refcount - (ha->sync_cnt - 1));
+ 		ha->sync_cnt = 0;
+ 		__hw_addr_del_entry(list, ha, false, false);
+ 	}
+@@ -662,7 +663,7 @@ void __hw_addr_list_reconcile(struct netdev_hw_addr_list *real_list,
+ 		}
+ 
+ 		real_ha->sync_cnt += delta;
+-		real_ha->refcount += delta;
++		WRITE_ONCE(real_ha->refcount, real_ha->refcount + delta);
+ 		if (!real_ha->refcount) {
+ 			rb_erase(&real_ha->node, &real_list->tree);
+ 			list_del_rcu(&real_ha->list);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
