@@ -1,70 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814216;
-	b=CYB/mgemWm8V8rwCapfPiydjJ1m2H3y3EquB6VF5kaeI1aAJY3V7fhdCf6324xyVZhwU
-	 RGSHeBsNCcDIHv1UC820Q5bjep9MXTeV/7TZSv8a1LTrhuiVH+kiHXfvMiOaoOdb+2dDP
-	 zQIXOfMt0QMvC5n6fYILZS7XYOCb7JP3krpWeW3ai4iGRzWrab0s5PsnFDpyWgTFaSTyl
-	 dm9FGSIz0y1x39IL5rvGtDX72ek86BXfL89wTzqPLYVKWtSHacPAgfB/0WcoZpGsoDRCW
-	 Ogx0otLRimWFFgNDY6Nh3W+Lao8UXuiDG+lq7OI8iEaCDas+QnNE7EWojrTuGW/Kx3g==
+	t=1796814222;
+	b=zdYTGlLHmEKmlgqVpaOcsk+O+HzIjfzWo5XrUc7d7+04GBPDngEeUlWlROgiMo3K3HJQ
+	 3WlP2s+TgbtvjJvvjUkIKXpjJC9GZ2tBwmSXxOUZTHNfCAbuYPH0CsiNb9aOc68kPbWRd
+	 UA+4//gadQWWOzygxEptjm2TG+TW//zVp1Vrabxim0iMxSSpJ96r81gDnxerJDCxmqcg9
+	 cIYo6Al31RZaOAehA/Zv95aKc1VBE6vp2TRFu1vLh3bBdYcR2W4eVtXC1ujEUhg5J40s+
+	 FHOFvIW6EpFhGP+30EnqVv8nFaLtO32/oGQPfoZ84b7rwbutZYG3TwoWaEziv4vRO3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814222;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=xCcqLrOWU1VHYXwI4EUGpe/6J0idrBoePxpkj89Fw9E=;
-	b=Yu8/UVMyjCEs8A595M64bUXsXaoVXqgXVfOfwJ3FdSgr/fTdrqQEHd3Aiz18GfpOX5Et
-	 7cgGSvGKfPXg5NRRQTTB6bFPoSTxFrbza5fxZ6j6Gmej4CJpgtsrkarn9qwGMFVZwhkT3
-	 tsMayHCbF/wgZZGnaMLpDrcaMTC9EnMyEMH19AMcdZh7j8ZiL6kKYCB9vDdujZF3K/CPY
-	 FjdvnbwfLqtnMLSALGT8/Hs9paijhj+7NsU07/DFuPvE6MzG/6x8uY8z1+TerFwfSMT33
-	 2OrAZzC7oxsBbNPza0OD+vB71A82lgxDcmqON6tNWkUAukRrGSarWXA42MoaiJxJl7w==
+	bh=WvOt7a2a2vGLz+DL5F5Gxm7SQ7PBuWarVAnzeqe/PH4=;
+	b=rnFed+HtPCrffc/ssCdpya9rv7TLXMhe0lx4viBnv4h7131BjnxiP2ZZW186as/CVq+b
+	 qlOPL7UaqUn5Lmr62QGBZnrsUPxY9yAIS7SELTTxeKlEqFPvfElNeMrX8Xy+MJL824zwB
+	 N5HF/zmCcZlewTQRKwR/8cwpd6o5UtMrsVhWwVTxNZS26s/V/48gncqJlyfURoqkdYXtg
+	 XTfKPgbil+MzBfavhIYfWVwlWIIsvEyAcmF9Aer73lU1CyEWLc48KTJNWIg5npqbhc7G+
+	 aXXjkOcsDD5NQgMwQ8COww8Vm7+a/pplI/pW0E4f93p70NNShackkq5/eCYT7qqXkAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SIbg1UFD;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=K1TBVOrL;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A41C606A33A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A41C606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAC8606A33A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 11:03:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAC8606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SIbg1UFD
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=K1TBVOrL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796814216;
+	s=mimecast20190719; t=1796814221;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xCcqLrOWU1VHYXwI4EUGpe/6J0idrBoePxpkj89Fw9E=;
-	b=SIbg1UFDNa2jbpwPzVtEDKckwQRBPOtTKUqNVcnQnDGdH77UR/GxWMwQBOIsM5ZrFA3O2y
-	JhnVhtiS1l+wh+qlNRqlgWYYsrKYZgDxi4dlUY6QjHNWj0YuwXS6d1Z+qAvjMV2uls0hut
-	imPLNGc9vLqnf7JX5keHZRmXXVfi1/g=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=WvOt7a2a2vGLz+DL5F5Gxm7SQ7PBuWarVAnzeqe/PH4=;
+	b=K1TBVOrLd6kuB8kAWVYy8DCbSNNXe3jgKDQ0suHEuOT7YCEM7zeURoV/G76IVEnjak0g4F
+	NMSSEkiIiZEJh++y4r+hA4p6CkHnfOwMdsKTjDZz1tWsV+wcgY7N98jhMGK9QugeYlnCLR
+	/b6XjtL23Pi/ycdkwlfTBsBA65wzkz8=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-368-_BcLBrloMeuY3aO5Lk8scQ-1; Wed,
- 9 Dec 2026 11:03:30 +0000
-X-MC-Unique: _BcLBrloMeuY3aO5Lk8scQ-1
-X-Mimecast-MFC-AGG-ID: _BcLBrloMeuY3aO5Lk8scQ_1796814207
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-669-1T78PAyePw2gQudgLDItIA-1; Wed,
+ 9 Dec 2026 11:03:36 +0000
+X-MC-Unique: 1T78PAyePw2gQudgLDItIA-1
+X-Mimecast-MFC-AGG-ID: 1T78PAyePw2gQudgLDItIA_1796814214
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E9C31967C41;
-	Wed,  9 Dec 2026 11:03:27 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B5BBA18009EB;
+	Wed,  9 Dec 2026 11:03:33 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7C08819560AB;
-	Wed,  9 Dec 2026 11:03:20 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id F1F4719560AB;
+	Wed,  9 Dec 2026 11:03:27 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
+To: przemyslaw.kitszel@intel.com
 Cc: netdev@vger.kernel.org,
 	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
 	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
@@ -76,25 +75,17 @@ Cc: netdev@vger.kernel.org,
 	hawk@kernel.org,
 	john.fastabend@gmail.com,
 	sdf@fomichev.me,
-	henry.w.tieman@intel.com,
-	anirudh.venkataramanan@intel.com,
 	michal.swiatkowski@linux.intel.com,
 	jbrandeb@kernel.org,
-	preethi.banala@intel.com,
-	kiran.patil@intel.com,
-	dan.nowlin@intel.com,
 	stephen@networkplumber.org,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	alexander.nowlin@intel.com,
-	aleksandr.loktionov@intel.com,
-	ivecera@redhat.com
-Subject: Re: [PATCH net v2 09/10] ice: program multicast magic wake before tearing down the main VSI
-Date: Wed,  9 Dec 2026 12:02:43 +0100
-Message-ID: <20261209110246.1130521-5-poros@redhat.com>
-In-Reply-To: <179676856564.3148.17705932843715031405@kernel.org>
-References: <20261207102028.1027184-10-poros@redhat.com> <179676856564.3148.17705932843715031405@kernel.org>
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v2 00/10] ice: port missing i40e fixes
+Date: Wed,  9 Dec 2026 12:02:44 +0100
+Message-ID: <20261209110246.1130521-6-poros@redhat.com>
+In-Reply-To: <fd5a7211-7fe1-4556-b15c-ac310e476a5c@intel.com>
+References: <20261207102028.1027184-1-poros@redhat.com> <fd5a7211-7fe1-4556-b15c-ac310e476a5c@intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,24 +98,18 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Tue, 08 Dec 2026 22:22:45 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> In its new position, ice_setup_mc_magic_wake() runs while the netdev is
-> still registered and before ice_deinit() sets ICE_DOWN. Can a later
-> ndo_set_mac_address call undo the WoL setup that was just sent?
+On Tue, 08 Dec 2026 15:58:06 +0100, Przemek Kitszel wrote:
+> thank you very much!
+> let us know if sashiko reports are strong enough to pursue next revision
+> or not
 
-[...]
+One of them is. Patch 1 has to take rtnl_lock around
+udp_tunnel_nic_reset_ntf(). utn->lock does not cover the lifetime of
+utn, and kernels before v6.17 still have the ASSERT_RTNL() in that
+function. I will send v3 with that, the Safe Mode check in the same
+place and the label rename in patch 3.
 
-> The commit message says the call is placed "as it was done before that
-> commit". Since ICE_DOWN is no longer set at this point, does something
-> else need to block MAC and WoL changes between here and ice_deinit()?
-
-Correct, the old code had ICE_DOWN set by then and the patch does not
-bring that back. I see the sequence on E810 with WoL forced on, for a
-bonding slave the write from ice_setup_mc_magic_wake() is followed by
-the one from the address restore. Without the patch nothing is
-programmed at all, so a bonding slave that gets its address restored on
-unregistration ends up no worse than today, and every other port gets
-the wake setup back. Blocking address changes for the rest of
-ice_remove() is a separate change, I will send it as a follow-up.
+The other reports of Medium severity and up describe problems that are
+there without the series. I replied to each of them and will send the
+fixes separately.
 
