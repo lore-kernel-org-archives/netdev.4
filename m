@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842882;
-	b=c5b0hz01TMwCcoclfdgaAy6CBo0c7l4c01E61d/bLBwCAl0k44ZYQl104841WgkJQLjq
-	 v0DWbPCosKsYxWZt9kOJEM9aPK3NqZsDFDxNrca95OIbwT5fUHB0TE5AqkvleEg2//Gbb
-	 JJ9FDn5RwMTCyQxMjD+XANVH4H1Rm4vhfB4ghPWxgzAONG2mZW4hbReIxkMtj3eZKsC86
-	 B9zw0x4RoFqaE8jtBZsqOzziQaZSgVat3iH2w1t80rkMR9cBUnzA1MEJdKlJSQtWP6t33
-	 GvUrljSoeHNtQZjfSIvAlCGHOe1sL+ESGppsX3flwNW26dMyv9r5+F8g0s50BbLAllA==
+	t=1796843479;
+	b=b7b1v3NkfStyaMvUfLF6Kt8nkiAlzcMMrAxcPvOE21p6ru9Xbi9gF0xOfZ+k8iT3+X9A
+	 57ESVgqICNytvuOmgptlTLTOgdXsd+g//vxUxivzl6iHqJqo0sql4YDeOD4VjDOV7mHrC
+	 DcbvvlU00Fbg2gGaS+e26BYFr1HlCX/gEspHFrIIwu96JXZ61iSBXoEY2msO+0Jc+iIy/
+	 XoqCS8PJVt9qtNmVBRcUdxyvRRCvV8s/rIG16p17EMP5aopI6PBMMf3Z27ResJw6y7t/e
+	 triMXYgET9ilfZKRXhHsa36MHYCS+eg71Ri/VoJcyg4F3dQwGP3QeAiRoyd2TUtHlrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842882;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ciaeTjCuYak6MFWASjXaiA6t/kjSVc+fF+DlUIVwPLA=;
-	b=z16rIL2wY09K7J9PQocyOl604Z/HTDCBM+DaBme18kQtxKVoAsqKBEIO5NSTSeHDUxP3
-	 791lVppIBzdsMAHsSGfY6BS1IWbQWu71Og0vjdFRuzi0P538N+dm3eEyv/+j7r5Td7TYZ
-	 OIEjBoKZzLHPVTBfI9Dj+Oc+mMxf9Yi/XgVNgAEVOeliwBuNfjoEnNZ6zCjJWTT/p4XCG
-	 879lTB2zFDOUu5L9vlXm51NW9g680JeE9hUzPfXQUcUoe5vr5uWURQRj4Nk3aDku5710y
-	 X019AaZo+y/iFe8oFnW70OdcPeUnHJEPjFbF5sMW0Z1qWu2dN5fPs/MwfJhZL+y08aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IkC6VeyH1tRyeq2mOkr1sdPoYYH0ncFbHFtYGL6ByMU=;
+	b=gjKquDi0VCGPaMtV6odmSCqsGaCRqzO2siEhKvtvvglWhkE42OCH6xQ9HIQBiKKcQb2Q
+	 5NeG3K9phx9ENKAaQPhDZYQg/u3Nd5QZQKsMdb/8HIljvQdZtt9dLdpwgclRsUVvG/uUx
+	 J9as739meRP0L8EQa3lh1aEd99ypkE06voafQE/su26IAyflnU72YD9VP3dLeLMIpjAd6
+	 FXrrush7UDOx86/KoAyJxoEk+XSVIYaCEHuL2IBOqcfwUDcWC9xE+Rk1bNR1ZRZ29XH72
+	 3o9V/nzYON9cJ7T5wt7N8U0GPmPSFsvNmHBc32iPlB2433qxbUGsP4hTzuSjeXXUBYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lF4z2BJM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z1HFDntq;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D87606A32E;
-	Wed,  9 Dec 2026 19:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F24606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 19:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F24606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lF4z2BJM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81FEC1F0092B;
-	Wed,  9 Dec 2026 19:01:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842882;
-	bh=ciaeTjCuYak6MFWASjXaiA6t/kjSVc+fF+DlUIVwPLA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lF4z2BJMjsIherfzCs4Q30skJzkDU+pyr6KEai0NSSmqiDxYuIxR87V2Vi8bsXnJW
-	 GdPDpYEvFRYHi5EDD4gDeKAKEdo7zETms8j55UvRDmMsODhL22M0LX2Gtfi1y17U6/
-	 0rLoa/ovJRvbps1I7Nx3GUSEKW3CsvMW0JcOPMN164yiUP4rAIWBsVQ6vUO2lLpTwk
-	 XRzZScUqB8Jk3POKuiMqHCvt+Xth9G+7TyaxV9vmcR65i87windcyme+3b4GC84aUH
-	 /MeVdrXBIsULQgYDV1OwRtpItSXx+jRiFIvruPb5FxUL7c07qwMa1VKFyfuOJ6xovZ
-	 2zrnfumXkEk1Q==
-Subject: Re: [PATCH net 1/2] net: fec: ptp: guard PPS enable and adjfine when
- PTP clock is disabled
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: wei.fang@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, frank.li@nxp.com,
- shenwei.wang@nxp.com, richardcochran@gmail.com, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 19:01:21 +0000
-Message-ID: <179684288104.3148.2757972105626924328@kernel.org>
-In-Reply-To: <20261207070110.2593457-2-shunsheng1218@gmail.com>
-References: <20261207070110.2593457-2-shunsheng1218@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z1HFDntq
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so2134587a12.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 11:11:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796843478; x=1797448278; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IkC6VeyH1tRyeq2mOkr1sdPoYYH0ncFbHFtYGL6ByMU=;
+        b=z1HFDntqinx6qlSaBGqzO15wyxvxwBLtJYavuC8ScEY9BRorGhTIpJumop6lD56IbH
+         io1rnREUJDO+0M8SsYl8hQe2j+pglA7GD18LMPasJPZ6HLr0OpBeGiE9kkhXiC5MM1WR
+         RjtTK9r7UHQ/4LQ9Zq47WIjb32+0gNko99DCyLQtrBilfVdXxt/cwBbPy8SbZ8FvGPYy
+         i6DCm69dRHFWPPUgrM0C6IDn8vqCWhGVp6S8w8NYMT6pz4DEMzlR6cMLS8dOFASIfnHg
+         Zh7Bb3SO14N/22GFgHk3WunQ7cMwRrMSnkim28GSAruRsYfQoXPt2VaJRiqJ8LmhU4gd
+         mCkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843478; x=1797448278;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IkC6VeyH1tRyeq2mOkr1sdPoYYH0ncFbHFtYGL6ByMU=;
+        b=IiuqN+ewLxIHatyYN40g6MqoLoKwgghNUXsPaG8IKT9eNvOpbSSsvqFIhAv/xZJWDm
+         3N4iSpf89tkCjWwCBHn1avy+iOep6ATj6P6V9EJpU5PETX3IYk/nyoAZSHSWWBPhxIxG
+         4GHt8ZJkQsDWwCcTfJimRg8zAxEa+Qd/9il5hekl7XC3BBgI/DMJt0aCO/zQDRYv25Ct
+         I9EjP3u11/ud7630JV0+J3x8500MpoK4GjCucGLCkb7mc/sLIzG3ORMHFFJo2+pJTgaT
+         SkkwM3g0jfDyCFyH1Lqcrcb0Nc89LtwjvJT9HNggxcd3+ucIcK0iw42hcUyNsbVMNkKT
+         YUiA==
+X-Gm-Message-State: AB4q+uEk8T/Ahwk+7lEy14UJQG9smzqa/qFVTPMBqRKEIYeOoIqiLpWH
+	/sEqMeNXor0fF7xHLO0dj903jZWfgdYvE33aM3wssfsRNhMZG4mEl3aJ
+X-Gm-Gg: AZFdTZcGLJ6DrSh3xm+yvZ507lgBJEUcE+N70pnxmQWktxLFRyeh0znsSYbGpRNDkJd
+	w1sCZqnlRztg1kfIDJLMEMDMRj20lyLN9DS1HWezbIlxUsdfgpC3myAocZT4rN+QHvPonA753Em
+	MiVrGUfkFtnrDDjq1sYqmGQF2nYy6eOJs7fj3OzhotI92c9j8kOfC4bVLFieorBkCibJ1/UHoQS
+	rJzLFcERhBRlcTYbH1A9EAKN82zcdMEM3c1vQDMGggyVgwZrjZcETs2/fBXuVdVWOH6cJlOIhWc
+	UJb7N02OSUuw0CtP6n0Kcg/SMFS2Kn/4ySwEC7izx3xv95gUqf3yEyb448KUQlu2F7nG8nF3Gd3
+	KY2MUvWT7gyKqWL1QwtYaX6SSGIe8cY8IkMkpCjxl/7YxffzB1K5y+QuEkSC+ChBUYhH5zhlbb+
+	BAs9GI1YNWCEc+wIqkFtAKkQezs1EbwVj6rO4yasnXV0yY6iUoSieLZTFfuxSFpH2nujZ9tVT8L
+	B44dUWQjDWNP15sTLmrUWj8aHaJMP6pLW0k7SXksRS7oLUnGIOB2jelzWH0u60MtdVhmZko5drM
+	A5NmZgg9ba4avpxxkdjBr6UD7gZoBqfYMKmGKmyEVlNKP3AnqKEdjHZyUg==
+X-Received: by 2002:a05:6402:4598:b0:6bd:817d:a840 with SMTP id 4fb4d7f45d1cf-6be65df1669mr2139056a12.22.1796843477763;
+        Wed, 09 Dec 2026 11:11:17 -0800 (PST)
+Received: from kordpc.lan ([2a13:e746:396c:c60c:2e0:4cff:fe68:4a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660a10sm949274a12.26.2026.12.09.11.11.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:11:17 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: netdev@vger.kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	=?utf-8?b?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	bcm-kernel-feedback-list@broadcom.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next 2/2] net: bcm4908_enet: disable BH while open() fills the RX ring
+Date: Wed,  9 Dec 2026 20:11:06 +0100
+Message-ID: <20261209191106.3446637-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <73deb5ae-4254-4caf-8dd9-8adae8409a1f@broadcom.com>
+References: <73deb5ae-4254-4caf-8dd9-8adae8409a1f@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,172 +104,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+> Another option is pass a flag indicating whether we are calling this
+> function from bcm4908_enet_dma_init() or bcm4908_enet_poll_rx() and use
+> netdev_alloc_frag() in the first case and napi_alloc_frag() in the
+> second. This would make the BH disabled section narrower, too.
 
-Critical: 0 · High: 2 · Medium: 1 · Low: 0
+Thanks, that is better. I'll do it that way in v2.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix leaves the fec_ptp_enable() PTP_CLK_REQ_PEROUT disable
-  path unguarded.
-- [High] The fep->perout_timer hrtimer can access PTP registers after the
-  interface is closed and the clocks are gated.
-- [Medium] The new PPS guard in fec_ptp_enable() returns -EOPNOTSUPP
-  whenever !fep->ptp_clk_on, for disable requests (on == 0) as well as…
-
---
-
-net: fec: ptp: guard PPS enable and adjfine when PTP clock is disabled
-
-This patch takes fep->ptp_clk_mutex and checks fep->ptp_clk_on in
-fec_ptp_adjfine() and in the PTP_CLK_REQ_PPS branch of fec_ptp_enable().
-The goal is to avoid PTP register access while the interface is down and
-the PTP/IPG clocks are gated. The commit message says this matches the
-guarding in fec_ptp_gettime(), fec_ptp_settime() and PTP_CLK_REQ_PEROUT.
-
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-> index 0574a1a187020..22a24c67c5607 100644
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-
-[ ... ]
-
-> @@ -533,9 +540,15 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  	int ret = 0;
->  
->  	if (rq->type == PTP_CLK_REQ_PPS) {
-> -		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
-> +		mutex_lock(&fep->ptp_clk_mutex);
-> +		if (!fep->ptp_clk_on) {
-> +			mutex_unlock(&fep->ptp_clk_mutex);
-> +			return -EOPNOTSUPP;
-> +		}
-
-[Severity: Medium]
-This check rejects on == 0 as well as on == 1. If PPS is disabled while
-the interface is down, can the next ifup turn it back on?
-
-On close, fec_stop() runs fec_ptp_save_state() and then
-fec_ptp_restore_state(). The restore turns PPS back on:
-
-fec_ptp_restore_state() {
-    ...
-	/* Restart PPS if needed */
-	if (fep->ptp_saved_state.pps_enable) {
-		/* Re-enable PPS */
-		fec_ptp_enable_pps(fep, 1);
-	}
-}
-
-So fep->pps_enable is 1 when fec_enet_clk_enable(ndev, false) clears
-ptp_clk_on. After that, a PTP_ENABLE_PPS(0) or a write of 0 to the sysfs
-pps_enable file returns -EOPNOTSUPP, and fep->pps_enable stays 1.
-
-On the next open, fec_restart()->fec_ptp_save_state() saves the stale
-value:
-
-	fep->ptp_saved_state.pps_enable = fep->pps_enable;
-
-fec_ptp_restore_state() then calls fec_ptp_enable_pps(fep, 1) again. The
-PPS output and the PTP_CLOCK_PPS events from fec_pps_interrupt() start
-again even though the user asked to disable them.
-
-Before this patch, the disable path did update fep->pps_enable, although
-it also touched MMIO.
-
-When the clock is off, could a disable request just clear
-fep->pps_enable without touching any registers? The controller reset on
-reopen clears the hardware anyway.
-
->  
-> +		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
->  		ret = fec_ptp_enable_pps(fep, on);
-> +		mutex_unlock(&fep->ptp_clk_mutex);
->  
->  		return ret;
->  	} else if (rq->type == PTP_CLK_REQ_PEROUT) {
-
-[Severity: High]
-The commit message says the new guards match PTP_CLK_REQ_PEROUT. Is the
-PEROUT disable path guarded, though?
-
-Only the on && reload_period sub-branch takes ptp_clk_mutex and checks
-ptp_clk_on. The else branch goes straight to the hardware:
-
-fec_ptp_enable() {
-    ...
-		} else {
-			fec_ptp_pps_disable(fep, fep->pps_channel);
-		}
-    ...
-}
-
-fec_ptp_pps_disable() {
-    ...
-	spin_lock_irqsave(&fep->tmreg_lock, flags);
-	fep->perout_enable = false;
-	writel(0, fep->hwp + FEC_TCSR(channel));
-    ...
-}
-
-ptp_perout_request() in drivers/ptp/ptp_chardev.c passes
-on = perout->period.sec || perout->period.nsec. A PTP_PEROUT_REQUEST or
-PTP_PEROUT_REQUEST2 with a zero period reaches this branch. So does a
-period under 2 ns, because it gives reload_period == 0. The caller only
-needs FMODE_WRITE on /dev/ptpN.
-
-After ifdown, fec_enet_close()->fec_enet_clk_enable(ndev, false) gates
-clk_ptp and clears ptp_clk_on. Runtime PM then gates clk_ipg and clk_ahb.
-
-Wouldn't this still write FEC_TCSR on unclocked hardware? That is the
-i.MX6SX/i.MX8MQ hang this patch is meant to fix.
-
-[Severity: High]
-Can fep->perout_timer also touch PTP registers after the clocks are
-gated?
-
-When the PEROUT start time is more than FEC_PTP_MAX_NSEC_COUNTER ahead,
-fec_ptp_enable() drops ptp_clk_mutex at the unlock label and then arms
-the timer:
-
-			if (delta > FEC_PTP_MAX_NSEC_COUNTER) {
-				timeout = ns_to_ktime(delta - NSEC_PER_SEC);
-				hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
-			} else {
-				return fec_ptp_pps_perout(fep);
-			}
-
-The close path does not cancel perout_timer or clear perout_enable. The
-timer is only cancelled in fec_ptp_pps_disable(), and in fec_ptp_stop()
-on remove.
-
-If the interface goes down before the timer expires, the timer callback
-does this:
-
-fec_ptp_pps_perout_handler()   (hrtimer, hardirq context)
-  fec_ptp_pps_perout()
-    timecounter_read()
-      fec_ptp_read()   /* readl/writel FEC_ATIME_CTRL, readl FEC_ATIME */
-    writel(compare_val, fep->hwp + FEC_TCCR(fep->pps_channel));
-    ...
-
-None of these calls check ptp_clk_on. Userspace picks the start time, so
-the timer can easily expire after autosuspend has gated clk_ipg.
-
-On the immediate path (delta <= FEC_PTP_MAX_NSEC_COUNTER),
-fec_ptp_pps_perout() also runs after ptp_clk_mutex has been released. The
-ptp_clk_on check therefore does not cover the register writes that
-follow.
-
-Should the PEROUT branch get the same guard, and should the timer be
-cancelled on close, before the commit message presents it as the model
-to match?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207070110.2593457-1-shunsheng1218%40gmail.com
+Kordian
