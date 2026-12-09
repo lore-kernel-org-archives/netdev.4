@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807084;
-	b=aJllunFe7dk/VN7Rrf7xa3ZFCmr0caplDT9ma3Crx/KX/Z1jlGMIxQmi90Lbv9x5ds1K
-	 7tXq4QfiBIpTt4eSwO/qflnsY7rKBhe+SuQ+Z+A7rrLN1PYzvHJDOBVpuLwP58nLSsc2P
-	 NmkY1nKKrNpoCl/5LOPlfL444vvtFGKleYvleio3p5jLnjGI/WEfFSvmCzqWKgud4tVyB
-	 fRNmewbLe0wHe6Sr/hmZGO54otDDa0W0p8pf+LrXwazriSD1A61r8vMOEdfsXwDgyMO66
-	 xqb7vWcHa7DBh4PBAXPNfnwqy+HlUh17xNwthLiR0o3a5ntCOB0GWHwmd8B5o8ndr6Q==
+	t=1796807288;
+	b=o/82jecanVN8OfFXBF8cJRzTIV6y9nEb7i5bSpVLIl1azjmzYJQRm5NsjKoYEunGuNhI
+	 l15V9K+NuEFrEvnymX+jSEHO+QTMjq592fnABsROebJEbFYxDZJOzq1vG6ZxKluiC9TQ+
+	 IbgsPjjhgfWEDNeiRM+MSw58SsfaJPoNSsDjwr4y/AdEu/6BJ0hB5yPg1ugtsxs/rVWU3
+	 amat86TxN4YSA2vrg226rG8F5nygUJghWnAKc09jKwVqOk8Ygp0bzi5XNeXQ+wmYr9b13
+	 k0S2aXim3wjhANCDwywuuW9h9todI7GMMTBWGJ8/1ozoeE7kEG6b2++/DNbiV9R/GsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807084;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fiqCSjiUsdTjsXjLgTO7xyW77KoPlWHx35LTIrEuRSk=;
-	b=yLsxDw2u2GHXqr72TLNQoDbj1CvgIcT/f+QXapj/R6a2WLufdq/ZfWLV0m7IJT8oWDC6
-	 XXFEAcSS6LpExuiCCJLBK7jPVi6WC2F2/QsBLqMjVSE05DBPeC2BVDRoCjB+xLGF6POP4
-	 JJ+sHYL8nFJVI5zW9uBzucZOBzQtdAR8zNGn6hHPPAZEswQ4TIfKJG+OWAO6LrvxB1TF3
-	 k/Ip681fcw3Ek5qBBRW7zrvj92NUvguuU+QepHVDscFq4/Y5YkWDWpGzWHsD8h/U37nEU
-	 pqGL99n3ojr3yo1SmaPL7JxsKJqwkHhCEyTJB0ltzvb027qya3xczxNHNgQN/WhuFaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807288;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=piNOQ8ZruVHaU7Y2Dfz6qMpYKzS3eRddwsjQfEcD1sQ=;
+	b=KD6M/80MFnINqXA0t7FI8qnnru/OKHu5cm/ndY9bFSkCae7PGRmGNMsQH6Xbxn/14pjD
+	 9pAfa++ptksapijPcuWoS3MCwLvpicZySn9/JQogcYM1wuHtw2ZUoJDy5gsqHBKrMSAMF
+	 1F4LKOo/2OqPrm9B3oZsWBJN8iaCI08SA6s99hYBGWSRX36aDCfK/Xc4aHsnjEQVTpXfX
+	 aCHAAS/8MhDV51QCsdwavVxJgpxJSTF9Zzbu1nEhOyaPqTXI0c9iMkmlFvJtwG5PuMUn9
+	 /4rfhvVfiijYRZUQaDfG2xLXf7MLKa3bXIDHPn/i2aJtR69uC18QFUNZeIISV6L3RVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzfgCmu+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B6C606A695;
-	Wed,  9 Dec 2026 09:04:44 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ef32r4KU;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F8A7606A31D;
+	Wed,  9 Dec 2026 09:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F8A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzfgCmu+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9791F00A04;
-	Wed,  9 Dec 2026 09:04:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807084;
-	bh=fiqCSjiUsdTjsXjLgTO7xyW77KoPlWHx35LTIrEuRSk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IzfgCmu+1/j3/OcaxxzYOrPSF1+/mgapk0jdl380SsLLorPOAWCR+c7wFiH1KW3r/
-	 DRHFUne7awqSMwiXtDGPNDGcT1523IBLsyA4vip8g8a3KAQN2WzJz2FFSZNxXygxtI
-	 Qh7waPxM8TSMm5GiYQ8R0wpGD12nHeaJM6iae8pSRXdTfuhrCAhy/FWfahWODoCq3R
-	 DSJ91jQM01I8Qa5iafs+Otd6ZVEgPNlqHyuRHPNPJayz2LyPO8lQPNrpDbb6YZHd6l
-	 s/wo7XjfP0q9+lIxFf4Cse1gczWM35riWAJOpgb4TrAR49rqHSzLatY7tVzALRx/bz
-	 giJwM2P+qTp6A==
-Subject: Re: [PATCH net-next v20 4/4] hinic3: Add ethtool pause param ops
-From: netdev-bot+sashiko@kernel.org
-To: gongfan1@huawei.com
-Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, andrew+netdev@lunn.ch, ioana.ciornei@nxp.com,
- maxime.chevallier@bootlin.com, mohsin.bashr@gmail.com,
- dimitri.daskalakis1@gmail.com, hramamurthy@google.com,
- larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- zhoushuai28@huawei.com, wulike1@huawei.com
-Date: Wed, 09 Dec 2026 09:04:42 +0000
-Message-ID: <179680708260.3148.14766864431670840290@kernel.org>
-In-Reply-To: <679cdc9272a748fafa4a7023247e9611a9e6ed3f.1796460256.git.gongfan1@huawei.com>
-References: <679cdc9272a748fafa4a7023247e9611a9e6ed3f.1796460256.git.gongfan1@huawei.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ef32r4KU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=ef32r4KUHff3RuvtuNfq5c5TfslGTCaISldpw30YSK/UNI+N6n7G+kXtqmy2f9sHWxOB5H6g01cby
+	 o4fy7moC6MwYlsNqWBuNDzfYv6Y/Zu/Kn5qBmG3OWgATYBnsQGllpn52iEWedFTLTNLOqSAKbj4hR5
+	 8uo36xdEDnnmbobQ=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b191a70af4-70d2d;
+	Wed, 09 Dec 2026 17:08:02 +0800 (CST)
+X-RM-TRANSID:2ee46b191a70af4-70d2d
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b191a6fd67-d94a0;
+	Wed, 09 Dec 2026 17:08:02 +0800 (CST)
+X-RM-TRANSID:2ee26b191a6fd67-d94a0
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v9] net/rds: check the loopback address directly
+Date: Wed,  9 Dec 2026 17:07:59 +0800
+Message-ID: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,190 +67,128 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+__rds_conn_create() decides whether a connection is loopback by calling
+rds_trans_get_preferred() with the destination address.  That runs from
+the rdma_cm handler path, where cma_ib_req_handler() already holds
+handler_mutex, so the check ends up locking the probe id's own
+handler_mutex, a different instance of the lock class that is already
+held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
+as recursive and circular locking, but neither is a real deadlock since
+the probe id is private.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+All the decision needs is whether the destination is a local address, so
+check that directly instead of probing every transport: compare against
+the loopback network for IPv4-mapped addresses, inet_addr_type() for
+IPv4 and ipv6_chk_addr() for IPv6.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This is the same answer rds_tcp_laddr_check() gives, without taking any
+transport lock in the rdma_cm handler context.
 
-- [Medium] hinic3_set_pauseparam() and hinic3_get_pauseparam() take pause
-  autoneg from the pause-config auto_neg byte returned by…
-- [Medium] hinic3_get_pauseparam() reports whatever rx_pause/tx_pause the
-  firmware returns for L2NIC_CMD_CFG_PAUSE_INFO GET on every successful…
-- [Low] hinic3_set_pauseparam() passes the result of
-  hinic3_get_pause_info()/hinic3_set_pause_info() straight back to the…
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Allison Henderson <achender@kernel.org>
+Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+v9:
+- describe the handler mutex accurately (the probe id has its own
+  instance of the same lock class; neither report is a real deadlock).
+- update the helper comment and the loopback check comment.
+- move the helper above the comment that documents __rds_conn_create().
+- use ipv4_is_loopback() instead of casting the address.
+---
+Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
+can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
+---
+ net/rds/connection.c | 49 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 7 deletions(-)
 
---
+diff --git a/net/rds/connection.c b/net/rds/connection.c
+index c752a8623..8ecd22cb7 100644
+--- a/net/rds/connection.c
++++ b/net/rds/connection.c
+@@ -35,6 +35,7 @@
+ #include <linux/slab.h>
+ #include <linux/export.h>
+ #include <net/ipv6.h>
++#include <net/route.h>
+ #include <net/inet6_hashtables.h>
+ #include <net/addrconf.h>
+ 
+@@ -161,6 +162,43 @@ static void __rds_conn_path_init(struct rds_connection *conn,
+ 	cp->cp_flags = 0;
+ }
+ 
++/*
++ * Check whether addr is a local address without going through the
++ * transports: this runs from the rdma_cm handler path, where asking a
++ * transport's ->laddr_check() would take the probe id's own
++ * handler_mutex, a different instance of the lock class that is
++ * already held, or take rds_trans_sem under it.
++ */
++static bool rds_conn_addr_is_local(struct net *net,
++				   const struct in6_addr *addr, int dev_if)
++{
++	bool ret = false;
++
++	if (ipv6_addr_v4mapped(addr)) {
++		if (ipv4_is_loopback(addr->s6_addr32[3]))
++			return true;
++		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
++	}
++
++	if (ipv6_addr_loopback(addr))
++		return true;
++
++#if IS_ENABLED(CONFIG_IPV6)
++	if (ipv6_mod_enabled()) {
++		struct net_device *dev = NULL;
++
++		rcu_read_lock();
++		if (dev_if)
++			dev = dev_get_by_index_rcu(net, dev_if);
++		if (!dev_if || dev)
++			ret = ipv6_chk_addr(net, addr, dev, 0);
++		rcu_read_unlock();
++	}
++#endif
++
++	return ret;
++}
++
+ /*
+  * There is only every one 'conn' for a given pair of addresses in the
+  * system at a time.  They contain messages to be retransmitted and so
+@@ -179,7 +217,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ {
+ 	struct rds_connection *conn, *parent = NULL;
+ 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
+-	struct rds_transport *loop_trans;
+ 	struct rds_conn_path *free_cp = NULL;
+ 	unsigned long flags;
+ 	int ret, i;
+@@ -245,13 +282,11 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ 	}
+ 
+ 	/*
+-	 * This is where a connection becomes loopback.  If *any* RDS sockets
+-	 * can bind to the destination address then we'd rather the messages
+-	 * flow through loopback rather than either transport.
++	 * This is where a connection becomes loopback.  If the destination
++	 * address is local then we'd rather the messages flow through
++	 * loopback rather than either transport.
+ 	 */
+-	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+-	if (loop_trans) {
+-		rds_trans_put(loop_trans);
++	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+ 		conn->c_loopback = 1;
+ 		if (trans->t_prefer_loopback) {
+ 			if (likely(is_outgoing)) {
 
-hinic3: Add ethtool pause param ops
 
-This commit adds .get_pauseparam and .set_pauseparam callbacks for the
-hinic3 PF, backed by the L2NIC_CMD_CFG_PAUSE_INFO firmware command. It
-replaces the pause_set flag with a cfg_mutex that protects the cached
-pause state. PFs now query the initial pause state in hinic3_sw_init().
-
-> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-> index 2d9caf859935e..edb662059e14e 100644
-> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-> @@ -825,6 +825,70 @@ static void hinic3_get_pause_stats(struct net_device *netdev,
->  	kfree(ps);
->  }
->  
-> +static void hinic3_get_pauseparam(struct net_device *netdev,
-> +				  struct ethtool_pauseparam *pause)
-> +{
-> +	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-> +	struct hinic3_nic_pause_config nic_pause = {};
-> +	int err;
-> +
-> +	err = hinic3_get_pause_info(nic_dev, &nic_pause);
-> +	if (!err) {
-> +		mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-> +		nic_dev->nic_cfg.nic_pause = nic_pause;
-> +		mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-> +		pause->autoneg  = !!nic_pause.auto_neg;
-> +		pause->rx_pause = nic_pause.rx_pause;
-> +		pause->tx_pause = nic_pause.tx_pause;
-
-[Severity: Medium]
-Can this report and cache rx/tx values that differ from the ones the last
-ethtool -A programmed?
-
-Each successful firmware GET goes straight to userspace. It also
-overwrites the cached configured state in nic_dev->nic_cfg.nic_pause.
-
-The older hinic driver for the same firmware family does not trust the
-firmware GET rx/tx values after an explicit set, or when pause autoneg is
-off:
-
-drivers/net/ethernet/huawei/hinic/hinic_ethtool.c:hinic_get_pauseparam() {
-    ...
-	if (!err) {
-		pause->autoneg = pause_info.auto_neg;
-		if (nic_cfg->pause_set || !pause_info.auto_neg) {
-			pause->rx_pause = nic_cfg->rx_pause;
-			pause->tx_pause = nic_cfg->tx_pause;
-    ...
-}
-
-That driver also pushes the cached values back to firmware on link up in
-hinic_refresh_nic_cfg(). This patch removes the hinic3 pause_set field
-(commented "Valid when pfc is disabled") and adds no matching logic.
-
-ethnl_set_pause() fills params from get_pauseparam() before it applies
-the user attributes. If hinic3 firmware behaves like its predecessor,
-would a partial change like "ethtool -A ethX rx off" write the tx value
-reported by firmware back to hardware, instead of the configured one?
-
-> +	} else {
-
-[ ... ]
-
-> +static int hinic3_set_pauseparam(struct net_device *netdev,
-> +				 struct ethtool_pauseparam *pause)
-> +{
-
-[ ... ]
-
-> +	err = hinic3_get_pause_info(nic_dev, &cur);
-> +	if (err) {
-> +		mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-> +		return err;
-> +	}
-> +	nic_pause.auto_neg = cur.auto_neg;
-> +	/* Pause autoneg is not user-configurable.  Reject an explicit
-> +	 * change instead of silently ignoring it.
-> +	 */
-> +	if (!!pause->autoneg != !!nic_pause.auto_neg) {
-> +		mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-> +		return -EOPNOTSUPP;
-> +	}
-
-[Severity: Medium]
-Should this check compare against the link autoneg state instead of the
-auto_neg byte in the pause config?
-
-The kernel-doc for struct ethtool_pauseparam in
-include/uapi/linux/ethtool.h says:
-
-  Drivers should reject a non-zero setting of @autoneg when
-  autoneogotiation is disabled (or not supported) for the link.
-
-hinic3_get_pauseparam() and this setter both use only the auto_neg value
-returned by L2NIC_CMD_CFG_PAUSE_INFO. hinic3_get_link_settings() takes
-link autoneg from a different firmware field:
-
-	link_settings->autoneg = port_info.autoneg_state == PORT_CFG_AN_ON ?
-				 AUTONEG_ENABLE : AUTONEG_DISABLE;
-
-Suppose firmware reports pause auto_neg=1 while autoneg_state is not
-PORT_CFG_AN_ON. Then ethtool -a shows pause autoneg on, this setter
-accepts autoneg on, and ethtool shows link autoneg off for the same port.
-
-The older hinic driver compares against the link state:
-
-drivers/net/ethernet/huawei/hinic/hinic_ethtool.c:hinic_set_pauseparam() {
-    ...
-	if (pause->autoneg != port_cap.autoneg_state)
-		return -EOPNOTSUPP;
-    ...
-}
-
-On link up, hinic_refresh_nic_cfg() also copies the link state into the
-pause byte:
-
-	if (nic_cfg->pause_set || !port_cap.autoneg_state) {
-		nic_cfg->auto_neg = port_cap.autoneg_state;
-		pause_info.auto_neg = nic_cfg->auto_neg;
-
-This suggests the firmware does not keep the two values in sync on its
-own.
-
-This setter writes cur.auto_neg back unchanged. How would pause autoneg
-follow a change of link autoneg?
-
-> +
-> +	err = hinic3_set_pause_info(nic_dev, &nic_pause);
-> +	if (err) {
-> +		netdev_err_once(netdev, "Failed to set pauseparam\n");
-> +	} else {
-> +		nic_dev->nic_cfg.nic_pause.auto_neg = nic_pause.auto_neg;
-> +		nic_dev->nic_cfg.nic_pause.rx_pause = nic_pause.rx_pause;
-> +		nic_dev->nic_cfg.nic_pause.tx_pause = nic_pause.tx_pause;
-> +	}
-> +	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-> +
-> +	return err;
-
-[Severity: Low]
-Does this return -EFAULT to userspace when the firmware fails?
-
-hinic3_set_pause_info() and hinic3_get_pause_info() both go through
-hinic3_cfg_hw_pause(). That function turns any mailbox error or non-zero
-firmware status into -EFAULT:
-
-	if (err || pause_info.msg_head.status) {
-		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
-		...
-		return -EFAULT;
-	}
-
-ethnl_set_pause() passes the value through unchanged. A mailbox timeout
-on ethtool -A would therefore show up as "Bad address". The early return
-in this function when hinic3_get_pause_info() fails has the same problem.
-
-Would -EIO, or passing the mailbox error through, fit better here?
-
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796460256.git.gongfan1%40huawei.com
