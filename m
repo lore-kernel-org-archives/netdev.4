@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826840;
-	b=CHEDx0gSnANVMVRGnQQhbvneA3/7t+IeUcfwb0a5nt0cw64HNozgCoCcSxSWE6/CaFkj
-	 ro0n6NE0QU4wX+94zJuPx+Qz31V3RVg6Y6gnuF6AHZ44jif67WrI2/TD5pS8zw16tlzgx
-	 fEcyaycOYX9+vGabyklOf4vSt4mBedWgg8CLa6I3p+8ui7x3AmnM5uCY0g9qyoApNZnhw
-	 UmPySoJisGPDc2tGSo6UXKHTNqqIISahKUWVqK0X7X/bl4WWwy/+b2VDy1WoZ+I7cqsH9
-	 nUd1etLywMpVTYqdihnmH2KOj9KaVUHVefgZBcRl4XrkH7Dg5iKoT0I8tHfPWV/Y2Mw==
+	t=1796826993;
+	b=h72E6zEU/PQ+723Ng+WCVO5JKSWTa7m21WZUm0fJWwZAe1Q2/qQwvaJSxIGmoqBwXRpX
+	 FlhMJZ3s1QpqMet9q77DKXZOA8fhYg8yUO+GLAoQQ08RFbOp/Nq3sgfS/By2l1GUG75IN
+	 ALE/HU7Fy9O48LOYH4UKzXkBUeXPHTsZABw3XrF0oDoWnmC6er2/RDNlHMGwfKjAEFl5M
+	 1Wlq7EaClAt5UIyzb2qvAVoZzE/exXoo1hlyU0jQ3HK8gpHGcGgmRt4nmOtM/kbpE6Q90
+	 9WmLlFVb6mZU0i8IJDhYugkkM3T6/qioPHmaQfKNp783198kNCLiYg/Cuw3D+oX3fIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lOtwVcptuLL7Z4zGSX0nuiTQn78TQE5m72PNiZ2I6iU=;
-	b=sSoG25+/MPGboIR4sg4cyz9OVbnlcMSnBGG/Ufw6EDdLGNDC6r2itaxzs0f/Mr3YsnIV
-	 fHLpvmkIOYDhmxeW+YJsGoWWPKrAuQVuYpQM46FH9Dn0epuoQmzHorCPvTORZZ7Ckkms1
-	 AX5RT8fCudZwzEgOb1/EjeRfZ2hyZHcCh0AEa5T8w9VrJ0FVbkBfhp+6QEmp88kNwIQgc
-	 SvubvkA+3hS3vvNqoN1j4OnOJcLYOpnpdWM2A5gZBJ8NxZT0AE1UMmSBRiN8bo8cvIAci
-	 Tu8uAMs6pR6qUoOA47NEb2E7OwxXKuntv3n3LxRa58KSL3YS0nUUE6KfbCkWkBcu4XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826993;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
+	b=w8z9KWHWmNNuCYe1nxf/W1MMhcnMuBzdoLZSRGbnMIhEEOuY5NWmncAshTO+OnkxkMsV
+	 DGAafIHXDPcIZx8MLevDQ+yGcNEONis5V8lD4xkeYf3oHsl+3BqWJaxAokcKtHxFTnS5k
+	 QDmURWP8LkoXxOC4FVZbhSecuhglatH2K0JDmOwpWdYuaI4UsRwpmq9KgeDG6uWTs4nPK
+	 +EVcRK2jUuZfOzmwsebnV5aaWTSsG3dhUkTebqE7+0hMwhzbGb2bSceO8cuMxIdD4Ei6T
+	 PnOVOHdrKbl/MhfvBASulIL/GvmTOXNTufOIwKib0sitJzZPaX52U6hRkLqWtjz7IHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=qRSCjj0S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Kskjal+F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011060.outbound.protection.outlook.com [52.101.70.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536F4606A31D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 14:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50396606A32F;
+	Wed,  9 Dec 2026 14:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50396606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=qRSCjj0S
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e292a53ff5so606089b3a.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 06:33:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796826838; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZmWbzKJqDZKgEeNlLst/Dd+MSRZq5YVuZ5AFP29m1HifPHovSEdlLLD0UPQHUEwdHr
-         Mv79Uc920U4syMzusotV5abJZZg4Q7pqBkcWK2gcDq/+t3M/uXCTTGX8+bmvuFBsQxTb
-         W6i3TQ4X8gPvqUlq0Qv/6yZI1m07nX3oYXeijIzIVyrQqDQP1C5ZycEfDdXM+32L2MPu
-         Zi067f0PQkxb0z6EeL9d4qpRxhtOhTE/WsB8XozY9eN1c3dXpriRebNVzLX+ovF8eQ0w
-         qM/WQaw4Y6CSssrBokVFa3oN5JMh3XfpqF/KFmX33JbrtP1zEkz2Axh44a1Pi2OZ5Yad
-         3YUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lOtwVcptuLL7Z4zGSX0nuiTQn78TQE5m72PNiZ2I6iU=;
-        fh=g04hWRia5zjZKDf9pi8C6QFBAKlqqVYCGv2WBKaCLoE=;
-        b=W0maaedG0Nmmj80UTWGeVYsewgvBauKLd2s/UySS7Cnrev00Ba84AEc9SCZoMR8Nqe
-         mhGpCzhtUcrgdcMQitaX2tIMz9EbnoiuFToz83NZhXGMriMfs6kTFX7iT35l/F+lwuU/
-         mjdYHWXqZXG2NQpC20sxgjsjWNmzl7eZJbPF11fkLfrpRs3CA+Po9Uzjl1iDZUa5h9y3
-         0OVvLX84FJkbaoYu5V1ntKLEK8jXbIaap1so+ISbmVDecmT9QhtJ6l3nffSmq0FytaGo
-         UlQ9xfymOQp6Q0buwJpCBz8LZXmUdV7dIWQM7CSXJz9ZPhYnXJZ7S+6fA/RpPRW3cOEl
-         UhfQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796826838; x=1797431638; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lOtwVcptuLL7Z4zGSX0nuiTQn78TQE5m72PNiZ2I6iU=;
-        b=qRSCjj0SKhui0V45r0LGvAk2SqPqJWwAITZZgwhbyQmNMP/aZyBGGJP36WAPQ0sgQC
-         tBqurwR19MPIUM4zCkvbvCPPiWDZOvohGjSAoXAp7ugIMTfGoLQzch19b3jeH+4z2pb0
-         Rb/Fh26ZqoxltvONTa74BHA8EetRNY7T0KIWQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826838; x=1797431638;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lOtwVcptuLL7Z4zGSX0nuiTQn78TQE5m72PNiZ2I6iU=;
-        b=yNh4JoioYyyQ0YiHZXdaCZ4uEF4yLzpghX4PcINuhOPKfgVakQuVSAmIhPZmcGi6it
-         K3gGu22vymdbptKeZapRWJlKUcRfjdRiAuk1iRG7Jps+Y6QgjoeJ4qEJnlVJOODdca7T
-         S44yok+TxyXR56WjB0PW4HjfhG4/S06PU/C9047jMJxIH1MGvhMAF28b/adKUOiz9dwG
-         avrLliAbm7SZqZ296bN09TombZ6aiE/pT6VgssRn/UeGzFd6plrkBHiw9PCV63y3JtnC
-         ljdXYuTIIEBI5xFkf+6fQO1HqNrh2vGW2nUbw0MrcTxQfFQaBQoA9uYztmh5MZTNSJY5
-         AJfA==
-X-Gm-Message-State: AB4q+uGF01NjUgOl2GT7shInMhWUq9D9VLRmqkZuYO11URqly5u9XMcv
-	2gXVHg7TkYKR3UZCvWlls4KyZh8IbvPaSgf660F66b1KajuKGY8CWviCVv8vmoh8PV6fvf9Xz4S
-	ikCtncaXl9dpkkAxJbdKC7fS102QStIFaBBCcutSF
-X-Gm-Gg: AZFdTZf02yfLpJ0JaG4QK5BZXK/aYWNd0TvxrsM0PTX+1XTnQfQo2ewNelPpCfRzZMB
-	rFTzd7DiQ/CJGBca6dwQiKXqmkqiJtv1GBH1xSoAPDgYSeydBX9ACBg/YDtW+vFiMwmK7x+/BQL
-	IXLRxz7J0VrIxrEWMlPu7uJ14eYrTO/wDdjM0DrbVi6Fi+f5ApTS4X3KLOvFfz1HhJBnCrwEttx
-	wQ7BWBNA6R6VBkM9ezIO7OeGieG5kwG1qN10M8ZnI38VJGG/D3czLo+04diRCW0xb0E6+Jv78Sd
-	4+M2werX/sKO0P+teDd3vnnMd27ihje4WthgVx3IZ+ba7sNIHQCa3aa77UkaiXu6jC900Wjozco
-	fEsyv5QbgLVN6M7l4ndn/US6FaZQBL8sEJnDl9HK2hKND/DANX1kGhL57XFUqkmE2vi7yqWqCOY
-	CGspiP87ybk3QfWzB/M9tEUtrgFdT2eoOKC4i8BQlZ294xAKaxGS6qURI14S2Qejxydd02rxXVI
-	nIBBvw=
-X-Received: by 2002:a05:6a00:17a7:b0:89e:ba55:119a with SMTP id
- d2e1a72fcca58-8e5003a0dc4mr3348086b3a.47.1796826838483; Wed, 09 Dec 2026
- 06:33:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Kskjal+F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TP172g0ajhnkX+GDd52N/K7GCwIFpu8FyYpRslCcV5gWZRQzGzAyNr2xArYCpR/71NTcNgFwQrsjG2f2/rH0KnBrImhQYZ4h8VmeaSdayH+Hd25f707R1yUtOIchazKZWfE1ScF7SP9SxHXNDcNyiI8WDOqJ+tDvZhlPH5kMybrqL5RwtGmSa3FpVZKjpxwhE74ftAaM6TW8WeEDv9umUvz9lL56LVy73tuG4aVxgcAUbyx7Oc/VHF6usDFuVaZmKf3gjsCXciWwhvKhpnUf97DayRQEkev7tl9W867OifnbSD0Pq5Ut7RUOWBQCU+WjgKNjfgsj6M3r/64UFZFbSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
+ b=uvLWlDY7WrYenhrziJO2H3XfPjoj3If48NI1USkec055TmI2QwjSt0kad8UfBrGZvTP+Y0sQClIKYwA9VThzFLQqb3GWLX0Ilo6tatVaeQtqoswOmxz1jlHY2HLGJ6KwW9/eIivwpNpURxurliauiaFWgnOgWS+minIeCr0ld4ZfE2ciZTyxlEbMM8j96VoupYmIczePEONdnnBgUTlWCs7ucdaZryzWEChX/Xlwf+j4GJtBjjyQxiVn4Bo+ckeCQJqlTBoyP+eOiKPxJHaifOMjOXLnkrlFoRam6K0gTwM2WZmck2LpVgNqr5HZRa+vuvY5eyjGosyFmjUFkq1GTQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
+ b=Kskjal+F9tiAeqxdvW1gCR+QiiFgcknHG0JHBoc4ciVTJo5HQ9aQ2JDN+BFYJe6OR8JhL/OGR/wUMsl/mKAIDO4y+dVIWOLLB2ZbpD38esf9ywAWSsYIZ5nf0BlM4FNhde6IS7f1heDE5ReMERporSoyjEx6Zulf7EFlIMJWpgzV4D394NP3Zb6aWP4G3VHU+6QYsDhF144E+96yiytDa4ckZv3iEsSrCghQDHuygjFBhoZftrxLTNpPzlVCcLcN3rfxqadHn58Xps5zYswG5mnh3sCBFvmz5s3Uyuf985SozpXHENvwZdJeGDhJBWn2kSpPwJFKjPpWGeL45ShZ5w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by DUYPR04MB12644.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 14:36:28 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 14:36:28 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Wei Fang <wei.fang@nxp.com>,
+	Clark Wang <xiaoning.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	LnxRevLi@nxp.com,
+	imx@lists.linux.dev,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the timer
+Date: Wed,  9 Dec 2026 16:36:15 +0200
+Message-ID: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AS4P192CA0016.EURP192.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5e1::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,411 +103,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CORE-YCVG.v3.r0.20261207115554-1@mojatatu.com> <axlJ8smRlaihn7Wt@chamomile>
-In-Reply-To: <axlJ8smRlaihn7Wt@chamomile>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Wed, 9 Dec 2026 09:33:45 -0500
-X-Gm-Features: Aa3M54rHNRfDuhhSHHnsGMfXDQo2kKGayK8JaHAFgE0PhSXjIhw2CTxvcmzeJG0
-Message-ID: <CAM0EoMnWynN8pjgOnmOrhJ--D=KepfwcEWT0ct2ZQ=2Tiby-NA@mail.gmail.com>
-Subject: Re: [PATCH net] net/sched: cls_api: unwind a failed indirect bind
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Eli Cohen <elic@nvidia.com>, 
-	Jiri Pirko <jiri@resnulli.us>, Victor Nogueira <victor@mojatatu.com>, 
-	Qihang <q.h.hack.winter@gmail.com>, sashiko-bot@kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DUYPR04MB12644:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5db3573c-754d-4aa4-b7e0-b6fbab9adde7
+request-id: fd64329c-152e-4a1a-c0b6-08df5601cf06
+X-MS-Office365-Filtering-Correlation-Id: fd64329c-152e-4a1a-c0b6-08df5601cf06
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|7416014|1800799024|56012099006|11063799006|6133799003|18002099003|10067099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	XerB8j9N9EEEjtfuts3GrIEtHYvfAB/hv5APF9hQSU79wkXgwE5xVedd+V2M0ee3ODl2jQzAhrO6I/cl2pOgWXXhpevYyzWVqb7h5lQyoQsVos3j088cF0KCjYwjOPJ0kfHnTI64A4WvBsG9iDIPszxbalf3oqLnMjX7jEtP1mk5hpra8s4gGw6G1J9eoemnck9xQ2Jhc2b+Bd+faKfSXDwEVLoY+oIRUV+UdouAnpupoR2Z46rt42AqZw8IdlIqM93GTqM+8diRDJIYqW8RanCjJN4sKBJlq0H5y7zQ8dA7RKvCtyRs+zeon2t3peMJSS2FFQExE55zijVy3hVJukHF8VeBbmER+eZE1jB3Ks6slHvFkajq69dkvObeau1QnqslPRx6IcpBhUCYkJptryrTSq1bMlQYdi3htvMxw2NCpx0t2Q3eT8KWKjDyCHxg+ScnlsJyL26vCAS81hyqwLASMSzP/oHGhqdvIeYXacM/Ih28IpJUo8FfmPI4T2PqJ6QElA1/pBaj7QHFdi++W2liLm8Y/d68P3yp/AFGZ3aFkauyh9FAfcaLD8LvWFvDm7N6HGJLabCZK6fEra+94G9CXZP4QJSkZ/49mPhEDw+pzPIoMYTwKOXcSKTp1fsoWeO7BdL1X3feaGvt1vuoEaVkXIscHzvb49sVJwWMsKg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(11063799006)(6133799003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iT7zVmgc7jxwgyN5u6z41HDtp2MOFpy6iK61scNtBFSfyCC4zMfPpRqHFSsC?=
+ =?us-ascii?Q?CXtuasS70LdPcN5KZVa+dnytO3gHu/DlwpOl8vj1c3K7C4/+952zIbxgCCTU?=
+ =?us-ascii?Q?leTkDrsdMXcykPVqPkd+azVFjeZHFmGKgHxGnn8tlRHtap5oc3b+5C4FinVg?=
+ =?us-ascii?Q?HTzAglJnF7OsyM7io6rAYX2e7uAemO0C87RPBb0zEDf3PkC7X1wYuXPcm4V9?=
+ =?us-ascii?Q?G32qMskt5zmjp7S4ULmlNGAfl3LSWxLOaiyytV6OOPiA2/0k9Dch61LuWn2y?=
+ =?us-ascii?Q?4kCSJtmFG5Xad3QcIacfDmkYcQ7YRc7qnjB5DBKrscjik40Go6Zt5kJ8Ck8r?=
+ =?us-ascii?Q?JS/h92IklkZCe/8uw1Tzud+8/DRkhyp7KPJygIG9AOox2My8fNOYEFI5RliY?=
+ =?us-ascii?Q?q+oMLslXweOnBzQmRSymvDiTcjRcVEhjAkRisrDY+qxpLpxSLmTR03vGliki?=
+ =?us-ascii?Q?hSOyCeyTiME5MWVLeSWleSL+E+khqIcWdxsDwpuTklVgnsvxXTvpACvFZFkP?=
+ =?us-ascii?Q?xJ3MH1+GLC6Zko6D1RKOJrypyv02rxUoPRxKQ9u/5aunLClAzea8JYTo9dIQ?=
+ =?us-ascii?Q?OQPepxyK812J1fU8mqU2q/z6hlYE3NhzLl4uv05VzWLYRU0bDceHDOssJxn7?=
+ =?us-ascii?Q?YAKMycnJhSaS/HOiONuqIU4ZI2N82nn8txAkk+d0LBu8bEu3IR4wCmA9rmAZ?=
+ =?us-ascii?Q?0/z7E6coBacU5JUjOJHsglDPOrW49JlKamn15XMyTI/t/QCwH8H9gu1QXQVl?=
+ =?us-ascii?Q?FWtBX3By9yME4qacJtTg8RCIGy76uvyCYinD52a+2EjU7KE2sTWGTFRNzDkC?=
+ =?us-ascii?Q?Hsq2e1TNsAwTc2Cuir0+ZqYunfdrAR3nKM1uYrc0bjf216YCAAkRDdElV3cT?=
+ =?us-ascii?Q?ZLFIAtZKK2IGkUafdBfJkPVH3RaGoXziyjPs2wrOK5hTKx+QfGfDjEVFFNpU?=
+ =?us-ascii?Q?PqFB5Dwj+hrveI1S3CJdCpuQhFAEsj9CmxwEgZEsRc7t0ZWsQWTjipo9bdZa?=
+ =?us-ascii?Q?tKt66wOsMCsPyzFJ/g7sh5sjBnmwKHOF7QGeeoaGciqonjquSpftzFPg4+Ys?=
+ =?us-ascii?Q?8PFIN0ChEIHzxzbNBzzNvo1dMq3Wz1wXfWvAIWh9LZnMHTtRS6J5/mLWZWd+?=
+ =?us-ascii?Q?S7FI2B0dV8uckQN85H+FuezjgxISB3R0QgoTraKx0dlaDUv1ME91vxo/ym1c?=
+ =?us-ascii?Q?ukANK5cXU6ulWf0Ixcr/VNB5PHW0aUPtsE9TSei1YdreE4XuifKTkKhmGNIi?=
+ =?us-ascii?Q?AasH/zZapBDFIINYtlFZIEMPcR91IxxUG4YNlG79PnqjoqHDM95bdKAKBCip?=
+ =?us-ascii?Q?kXSoXCcaNB2mqKwIqoRMKAyNi9jWzcMYj64Hxzj1bTBkR8uogfcD5pkQuJ9K?=
+ =?us-ascii?Q?FX5TTxRpoUaVWqmQpNe3QucuTWYkDk5tjw2QDN28VMYTzjl7nZ2HS0ftueOT?=
+ =?us-ascii?Q?05j0KToXRK8rAKht+un493lF4Ba6I9H6JBVnTMjvHL7m1XAdaOrj9Mql9KHD?=
+ =?us-ascii?Q?g0pqZps7oZPMrmOfJoLXf4FuFGFWNoupFsRtmDwMyiBdZ5iM++BAmGYkLq/L?=
+ =?us-ascii?Q?1+C4ndQHpko6PkjLLm6iyAbzWV1wZPyNUOFVc8XqfDOyNCjXT8CNaqHSsY3g?=
+ =?us-ascii?Q?tT6AFoByxwuRa6VKTZSyJTEAr/oMdPJKk14XbGf4bm2gI5JN1sKwq6cnEa3r?=
+ =?us-ascii?Q?szF5S6zMOieFNUg13fPEEsWKgZLnZ8LvZbI641WLpCtdthIw?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd64329c-152e-4a1a-c0b6-08df5601cf06
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:36:27.9695
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 86JrVYzJkmmrcFXke33mhTJL6fRRGXvXCx8ez4go8K13M9hCl6rjYntJLiTwq9GsMJcGjw8G7/JeUrNZo5Lj7g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUYPR04MB12644
 
-Hi Pablo,
+From: Clark Wang <xiaoning.wang@nxp.com>
 
-On Wed, Dec 9, 2026 at 7:30=E2=80=AFAM Pablo Neira Ayuso <pablo@netfilter.o=
-rg> wrote:
->
-> Hi Jamal,
->
-> On Wed, Dec 09, 2026 at 02:33:36AM -0500, Jamal Hadi Salim wrote:
-> > This is a followup of commit 1fac52da5942c ("net: flow_offload:
-> > consolidate indirect flow_block infrastructure") as reported by Sashiko=
-.
-> >
-> > The issue:
-> > When an indirect bind fails, tcf_block_bind()'s err_unroll frees the
-> > callbacks that the indirect provider created. flow_indr_block_cb_alloc(=
-)
-> > had linked each callback on flow_block_indr_list, but err_unroll leaves
-> > that link in place, so the next flow_indr_dev_unregister() walks the li=
-st
-> > and reads freed memory; the cleanup it then runs touches the same freed
-> > node.
->
-> It looks like a notifier to drivers is missing, so they can clean up
-> what they have internally allocated and registered on this error path.
->
-> Would it be possible to follow that path instead?
->
+After a warm reset, the NETC timer clears TMR_OFF, TMR_CNT and
+TMR_CUR_TIME, but the timer clock domain keeps an internal copy of
+TMR_OFF. When software re-enables the timer, TMR_CNT restarts from the
+value programmed by software, while TMR_CUR_TIME still tracks the stale
+offset until TMR_OFF is written again.
 
-The driver is already asked to clean up on that path: the failed bind
-frees each callback, dropping its per-bind state. The only thing left
-over is the core's own entry on the indirect list i.e following the
-unbind notifier wouldn't reach those callbacks. On a failed bind they
-never made it into the block's callback list, so the providers would
-just report they can't find them, and the unbind would then ask for
-filters that were never added. That's why I kept the unlink in the
-core for this fix. I can implement the provider-notified side as a
-separate net-next cleanup.
+netc_timer_init() writes TMR_OFF before reprogramming TMR_CNT, so the
+stale internal copy is not refreshed. This can bring the PTP clock back
+with an old offset on reinitialization paths such as resume.
 
-cheers,
-jamal
+Write 0 to TMR_OFF again after TMR_CNT has been programmed, so
+TMR_CUR_TIME follows the freshly initialized counter value.
 
-> > The failed bind also leaves the flow_indir_dev_info that
-> > flow_indr_dev_setup_offload() recorded on flow_indir_dev_list. A later
-> > indirect-provider registration replays it and splices into the freed
-> > block's cb_list.
-> >
-> > We observed the first on a KASAN kernel with an indirect provider:
-> > "BUG: KASAN: slab-use-after-free in flow_indr_dev_unregister", allocate=
-d
-> > from flow_indr_block_cb_alloc() and freed by tcf_block_bind()'s
-> > err_unroll.
-> >
-> > The Fix:
-> > Initialise both callback lists when the callback is allocated. On the
-> > failed bind, unlink the callback from flow_block_indr_list under
-> > flow_indr_block_lock unless a concurrent flow_indr_dev_unregister() has
-> > already claimed it; a claimed callback is left to that path, which owns
-> > the free, and every claimed callback pins the block with a reference
-> > until that path runs. The cleanup reads the handoff state under the
-> > block's callback lock. A callback that was never played back, either
-> > from a failed bind or from replaying an existing block when a provider
-> > registers, is unlinked from the block before it is freed. Remove the
-> > flow_indir_dev_info recorded for this bind, matched by the binding
-> > device, so no later registration replays it into a freed block. A
-> > callback records the bind's unlocked_driver_cb setting so the deferred
-> > unbind keeps lockeddevcnt balanced.
-> >
-> > Conditions to recreate the bug:
-> > - a shared block offloaded by a device with ndo_setup_tc(), plus a
-> >   classifier without ->reoffload on the same block;
-> > - bind a device without ndo_setup_tc() to that block; the bind fails in
-> >   tcf_block_bind() playback;
-> > - CONFIG_KASAN=3Dy, and a device that registers an indirect provider
-> >   (hardware, or a software provider built for testing);
-> > - removing the indirect provider then walks flow_block_indr_list and re=
-ads
-> >   the freed callback; re-registering one replays the stale record.
-> > - CAP_NET_ADMIN in the device's network namespace (unshare -Urn).
-> >
-> > Fixes: 1fac52da5942c ("net: flow_offload: consolidate indirect flow_blo=
-ck infrastructure")
-> > Fixes: 74fc4f828769c ("net: Fix offloading indirect devices dependency =
-on qdisc order creation")
-> > Reported-by: Qihang <q.h.hack.winter@gmail.com>
-> > Link: https://lore.kernel.org/netdev/20261013162949.25622-1-q.h.hack.wi=
-nter@gmail.com/
-> > Link: https://lore.kernel.org/netdev/20261018112955.61470-1-q.h.hack.wi=
-nter@gmail.com/
-> > Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
-> > Closes: https://sashiko.dev/#/patchset/20261018112955.61470-1-q.h.hack.=
-winter%40gmail.com
-> > Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-> > Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261018112=
-955.61470-1-q.h.hack.winter%40gmail.com
-> > Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-> > ---
-> > Note: this replaces the two earlier postings of this unwinding (Links a=
-bove)
-> > with the complete change, and folds in the stale-record cleanup from th=
-e
-> > companion posting of the same failed-bind path. Both halves are one fai=
-led-bind
-> > cleanup, so they ship as one patch; the diff is a full replacement, not=
- a delta
-> > on either earlier posting.
-> >
-> >  include/net/flow_offload.h |  6 ++++
-> >  net/core/flow_offload.c    | 63 ++++++++++++++++++++++++++++++++------
-> >  net/sched/cls_api.c        | 49 +++++++++++++++++++++++------
-> >  3 files changed, 98 insertions(+), 20 deletions(-)
-> >
-> > diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-> > index 70a02ee14308..f08a31cb8c19 100644
-> > --- a/include/net/flow_offload.h
-> > +++ b/include/net/flow_offload.h
-> > @@ -615,6 +615,9 @@ struct flow_block_indr {
-> >       void                            *data;
-> >       void                            *cb_priv;
-> >       void                            (*cleanup)(struct flow_block_cb *=
-block_cb);
-> > +     bool                            block_ref;
-> > +     bool                            unlocked;
-> > +     bool                            claimed;
-> >  };
-> >
-> >  struct flow_block_cb {
-> > @@ -626,6 +629,7 @@ struct flow_block_cb {
-> >       void                    (*release)(void *cb_priv);
-> >       struct flow_block_indr  indr;
-> >       unsigned int            refcnt;
-> > +     bool                    bound;
-> >  };
-> >
-> >  struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
-> > @@ -640,6 +644,8 @@ struct flow_block_cb *flow_indr_block_cb_alloc(flow=
-_setup_cb_t *cb,
-> >                                              void *indr_cb_priv,
-> >                                              void (*cleanup)(struct flo=
-w_block_cb *block_cb));
-> >  void flow_block_cb_free(struct flow_block_cb *block_cb);
-> > +bool flow_indr_block_cb_unlink(struct flow_block_cb *block_cb);
-> > +int flow_indr_dev_remove(void *data, struct net_device *dev, struct Qd=
-isc *sch);
-> >
-> >  struct flow_block_cb *flow_block_cb_lookup(struct flow_block *block,
-> >                                          flow_setup_cb_t *cb, void *cb_=
-ident);
-> > diff --git a/net/core/flow_offload.c b/net/core/flow_offload.c
-> > index 5071d7fe6ce2..bc838453e22e 100644
-> > --- a/net/core/flow_offload.c
-> > +++ b/net/core/flow_offload.c
-> > @@ -266,6 +266,9 @@ struct flow_block_cb *flow_block_cb_alloc(flow_setu=
-p_cb_t *cb,
-> >       if (!block_cb)
-> >               return ERR_PTR(-ENOMEM);
-> >
-> > +     INIT_LIST_HEAD(&block_cb->driver_list);
-> > +     INIT_LIST_HEAD(&block_cb->indr.list);
-> > +
-> >       block_cb->cb =3D cb;
-> >       block_cb->cb_ident =3D cb_ident;
-> >       block_cb->cb_priv =3D cb_priv;
-> > @@ -465,8 +468,10 @@ static void __flow_block_indr_cleanup(void (*relea=
-se)(void *cb_priv),
-> >
-> >       list_for_each_entry_safe(this, next, &flow_block_indr_list, indr.=
-list) {
-> >               if (this->release =3D=3D release &&
-> > -                 this->indr.cb_priv =3D=3D cb_priv)
-> > +                 this->indr.cb_priv =3D=3D cb_priv) {
-> >                       list_move(&this->indr.list, cleanup_list);
-> > +                     this->indr.claimed =3D true;
-> > +             }
-> >       }
-> >  }
-> >
-> > @@ -523,6 +528,7 @@ static void flow_block_indr_init(struct flow_block_=
-cb *flow_block,
-> >       flow_block->indr.dev =3D dev;
-> >       flow_block->indr.sch =3D sch;
-> >       flow_block->indr.cleanup =3D cleanup;
-> > +     flow_block->indr.unlocked =3D bo->unlocked_driver_cb;
-> >  }
-> >
-> >  struct flow_block_cb *flow_indr_block_cb_alloc(flow_setup_cb_t *cb,
-> > @@ -586,19 +592,56 @@ static int indir_dev_add(void *data, struct net_d=
-evice *dev, struct Qdisc *sch,
-> >       return 0;
-> >  }
-> >
-> > -static int indir_dev_remove(void *data)
-> > +static int indir_dev_remove(void *data, struct net_device *dev,
-> > +                         struct Qdisc *sch)
-> >  {
-> > -     struct flow_indir_dev_info *info;
-> > +     struct flow_indir_dev_info *cur;
-> >
-> > -     info =3D find_indir_dev(data);
-> > -     if (!info)
-> > -             return -ENOENT;
-> > +     /* A record is made once per block, by the first indirect binder;=
- match
-> > +      * dev and sch too, or a later binder's failure removes it.
-> > +      */
-> > +     list_for_each_entry(cur, &flow_indir_dev_list, list) {
-> > +             if (cur->data !=3D data || cur->dev !=3D dev || cur->sch =
-!=3D sch)
-> > +                     continue;
-> > +             list_del(&cur->list);
-> > +             kfree(cur);
-> > +             return 0;
-> > +     }
-> >
-> > -     list_del(&info->list);
-> > +     return -ENOENT;
-> > +}
-> >
-> > -     kfree(info);
-> > -     return 0;
-> > +/* Drop the record of a failed indirect bind so a later provider
-> > + * registration cannot replay it.
-> > + */
-> > +int flow_indr_dev_remove(void *data, struct net_device *dev, struct Qd=
-isc *sch)
-> > +{
-> > +     int err;
-> > +
-> > +     mutex_lock(&flow_indr_block_lock);
-> > +     err =3D indir_dev_remove(data, dev, sch);
-> > +     mutex_unlock(&flow_indr_block_lock);
-> > +
-> > +     return err;
-> > +}
-> > +EXPORT_SYMBOL(flow_indr_dev_remove);
-> > +
-> > +/* True when the caller still owns the callback; false once a concurre=
-nt
-> > + * unregister has claimed it and owns the free.
-> > + */
-> > +bool flow_indr_block_cb_unlink(struct flow_block_cb *block_cb)
-> > +{
-> > +     bool ours;
-> > +
-> > +     mutex_lock(&flow_indr_block_lock);
-> > +     ours =3D !block_cb->indr.claimed;
-> > +     if (ours)
-> > +             list_del_init(&block_cb->indr.list);
-> > +     mutex_unlock(&flow_indr_block_lock);
-> > +
-> > +     return ours;
-> >  }
-> > +EXPORT_SYMBOL(flow_indr_block_cb_unlink);
-> >
-> >  int flow_indr_dev_setup_offload(struct net_device *dev,      struct Qd=
-isc *sch,
-> >                               enum tc_setup_type type, void *data,
-> > @@ -614,7 +657,7 @@ int flow_indr_dev_setup_offload(struct net_device *=
-dev,   struct Qdisc *sch,
-> >               if (bo->command =3D=3D FLOW_BLOCK_BIND)
-> >                       indir_dev_add(data, dev, sch, type, cleanup, bo);
-> >               else if (bo->command =3D=3D FLOW_BLOCK_UNBIND)
-> > -                     indir_dev_remove(data);
-> > +                     indir_dev_remove(data, dev, sch);
-> >       }
-> >
-> >       list_for_each_entry(this, &flow_block_indr_dev_list, list) {
-> > diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
-> > index bd0d635fe3fe..205fcefa4a65 100644
-> > --- a/net/sched/cls_api.c
-> > +++ b/net/sched/cls_api.c
-> > @@ -808,6 +808,7 @@ static void tcf_block_offload_init(struct flow_bloc=
-k_offload *bo,
-> >
-> >  static void tcf_block_unbind(struct tcf_block *block,
-> >                            struct flow_block_offload *bo);
-> > +static void tcf_block_refcnt_put(struct tcf_block *block, bool rtnl_he=
-ld);
-> >
-> >  static void tc_block_indr_cleanup(struct flow_block_cb *block_cb)
-> >  {
-> > @@ -816,17 +817,33 @@ static void tc_block_indr_cleanup(struct flow_blo=
-ck_cb *block_cb)
-> >       struct Qdisc *sch =3D block_cb->indr.sch;
-> >       struct netlink_ext_ack extack =3D {};
-> >       struct flow_block_offload bo =3D {};
-> > +     bool put;
-> >
-> >       tcf_block_offload_init(&bo, dev, sch, FLOW_BLOCK_UNBIND,
-> >                              block_cb->indr.binder_type,
-> >                              &block->flow_block, tcf_block_shared(block=
-),
-> >                              &extack);
-> > +     bo.unlocked_driver_cb =3D block_cb->indr.unlocked;
-> > +
-> > +     /* bound and block_ref are written under cb_lock; read them there=
-. */
-> >       rtnl_lock();
-> >       down_write(&block->cb_lock);
-> > -     list_del(&block_cb->driver_list);
-> > -     list_move(&block_cb->list, &bo.cb_list);
-> > -     tcf_block_unbind(block, &bo);
-> > +     put =3D block_cb->indr.block_ref;
-> > +     if (!block_cb->bound) {
-> > +             /* Never played back (failed bind, or replayed from an ex=
-isting
-> > +              * block): no offload to unwind, but unlink it before fre=
-eing.
-> > +              */
-> > +             list_del_init(&block_cb->driver_list);
-> > +             list_del_init(&block_cb->list);
-> > +             flow_block_cb_free(block_cb);
-> > +     } else {
-> > +             list_del_init(&block_cb->driver_list);
-> > +             list_move(&block_cb->list, &bo.cb_list);
-> > +             tcf_block_unbind(block, &bo);
-> > +     }
-> >       up_write(&block->cb_lock);
-> > +     if (put)
-> > +             tcf_block_refcnt_put(block, true);
-> >       rtnl_unlock();
-> >  }
-> >
-> > @@ -897,8 +914,11 @@ static int tcf_block_offload_bind(struct tcf_block=
- *block, struct Qdisc *q,
-> >       return 0;
-> >
-> >  no_offload_dev_inc:
-> > -     if (tcf_block_offload_in_use(block))
-> > +     if (tcf_block_offload_in_use(block)) {
-> > +             if (!dev->netdev_ops->ndo_setup_tc)
-> > +                     flow_indr_dev_remove(block, dev, q);
-> >               goto err_unlock;
-> > +     }
-> >
-> >       err =3D 0;
-> >       block->nooffloaddevcnt++;
-> > @@ -1642,7 +1662,7 @@ static int tcf_block_bind(struct tcf_block *block=
-,
-> >                         struct flow_block_offload *bo)
-> >  {
-> >       struct flow_block_cb *block_cb, *next;
-> > -     int err, i =3D 0;
-> > +     int err;
-> >
-> >       lockdep_assert_held(&block->cb_lock);
-> >
-> > @@ -1653,10 +1673,10 @@ static int tcf_block_bind(struct tcf_block *blo=
-ck,
-> >                                                 bo->extack);
-> >               if (err)
-> >                       goto err_unroll;
-> > +             block_cb->bound =3D true;
-> > +             block_cb->indr.unlocked =3D bo->unlocked_driver_cb;
-> >               if (!bo->unlocked_driver_cb)
-> >                       block->lockeddevcnt++;
-> > -
-> > -             i++;
-> >       }
-> >       list_splice(&bo->cb_list, &block->flow_block.cb_list);
-> >
-> > @@ -1664,9 +1684,18 @@ static int tcf_block_bind(struct tcf_block *bloc=
-k,
-> >
-> >  err_unroll:
-> >       list_for_each_entry_safe(block_cb, next, &bo->cb_list, list) {
-> > -             list_del(&block_cb->driver_list);
-> > -             if (i-- > 0) {
-> > -                     list_del(&block_cb->list);
-> > +             /* Unlink first: a freed node must not stay a list neighb=
-our. */
-> > +             list_del_init(&block_cb->list);
-> > +             if (!flow_indr_block_cb_unlink(block_cb)) {
-> > +                     /* Claimed by a concurrent unregister, which owns=
- the
-> > +                      * free; pin the block until its cleanup runs.
-> > +                      */
-> > +                     refcount_inc(&block->refcnt);
-> > +                     block_cb->indr.block_ref =3D true;
-> > +                     continue;
-> > +             }
-> > +             list_del_init(&block_cb->driver_list);
-> > +             if (block_cb->bound) {
-> >                       tcf_block_playback_offloads(block, block_cb->cb,
-> >                                                   block_cb->cb_priv, fa=
-lse,
-> >                                                   tcf_block_offload_in_=
-use(block),
-> > --
-> > 2.43.0
-> >
+Fixes: 87a201d59963 ("ptp: netc: add NETC V4 Timer PTP driver support")
+Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ drivers/ptp/ptp_netc.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
+index 1a327a7..0cf34ec 100644
+--- a/drivers/ptp/ptp_netc.c
++++ b/drivers/ptp/ptp_netc.c
+@@ -787,6 +787,7 @@ static void netc_timer_init(struct netc_timer *priv)
+ 	ktime_get_real_ts64(&now);
+ 	ns = timespec64_to_ns(&now);
+ 	netc_timer_cnt_write(priv, ns);
++	netc_timer_offset_write(priv, 0);
+ 
+ 	/* Allow atomic writes to TCLK_PERIOD and TMR_ADD, An update to
+ 	 * TCLK_PERIOD does not take effect until TMR_ADD is written.
+-- 
+2.53.0
+
