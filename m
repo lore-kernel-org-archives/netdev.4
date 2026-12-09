@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774260;
-	b=Lhz3xjJ8CQG5Y5yH8KZ24XOS+AXWNVWwisQlfho9uVYBLyQpIMfxTIeQjPAOv/Vx9fYs
-	 TxqX/K4BdjHb9ElxeUzlGrivLkRYiZdeCIGrjjeKtUVxrGSW1/oDGr7pZgBZ3a5VHhUYL
-	 YKTnv0OVPT/2Gmp09NJfHMY+rM+lD/hcFg2NVc5cTyB9xIhG5aT2w3O9zt0LlVZp5Aefe
-	 ojNMqEL+vyownV9Jcs0LuX0rBqYhiIKtDna8qIP7WmwwbOlYUKdzDMDR8fEIS6877WCVO
-	 5fHa79RiuOJVsFy3zemjcjz6V7vVm3v9pqx54gL9ZKSUpS0DZn7Y2he66G9cTzmz4Jg==
+	t=1796774683;
+	b=orJxQw6RneJwZjCmW877IUjGIoWyNd/8GQcdkw8XQWDKyaXYmOqzp+re2fRMczcY+3EF
+	 jlSsxAtZb7hRy9gCGGW1jWGnoLLs3Beu5FylZrh478hRlBjxUoI4eY0q4WAO3mPE6UdKp
+	 odGk2CHHhzMBI/dvYKqSEmpEKcx4NREI9O4zbvMlcme3GRPKHrkjs0vkzVTIhTumrusQf
+	 zjn3gXdRzPbLdMMejqCkJf6feJsNShjFEr0cAy3dyS+TQS2J2saQOPJWHvB8+I3JgEp+7
+	 4KRgcWWgFooBeRAQs3pxhTt3U2CYrOhBOeIsKyul7+X+kbSnR6egxHhWsTf8dNbIe2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774260;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9X2ILfMobda+m6BYEe+5FhzakSDbXm5Q/ntKQBhrh1Y=;
-	b=CUNPuIY6Y8Tj64Z/LELDWfs1iOhZTf6n6XBV72rASsYmt6Jf78WKNZDf83AGhzrrW2z5
-	 IGRiX0AdKyM+mFhDOP7ll76xbn6yr8yxoOTLRgmVrWVP/ZJYChUCYvbYybKAqWSIKtDK7
-	 dkeEYi/5M5c8ZEmy1nvf8UMq9uAaaomNvcxWCEufzmXdWF1dq6tsdNTl+7RKOx+ZrxHoH
-	 coU3La6kP5UzD1H/zX6iyXS0edBS1hb/K/GLjdVV2XDqNwEyOf73atXH05Q5UEhqLLSiB
-	 Ivjr3PFMiACwavx9mYlw/Gq1+XznwSf9dy/kXz1yAb1xh/7b3Vntqq3JmRk+adhDRhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774683;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WB1k8Hcw3XDK3ADAuN13RjDz14Xp3DwuJG5usn3gDmE=;
+	b=GkY0VPFKZbthChIpszrGmBzVP1LKW/2jJ0eRfksf/C9eTtle/ocsOPLAzKC7bwfxAbUp
+	 ZbglVZ/TCTT7CRzPH6Sus5eCG710PNEsaqUgQxAtN+dec7/+aMDDI+WReQG+7VzCnvs1Q
+	 fBmybMaZhLACeEaJN9LBNOkpQgrtT09W/xcm4THyadoJ/DjT+zAyBigoEzg22FZtQyTE4
+	 zISPxhspdrHNRuHqdbTU5B5ZjYv6sm1MTrM7Sp/57MQOc03Ds071ePTzC3fmuMPfnkZvN
+	 aStVjNcVN/IyQLhY8cfwGrgMdiVy8cIVkAWovKh9UIomhXVc7wmCah+nPEDbcKkPCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3E9FRAv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0C7606A31D;
-	Tue,  8 Dec 2026 23:57:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B0C7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xb3Si-000000004S1-2HTI;
-	Tue, 08 Dec 2026 23:57:20 +0000
-Date: Tue, 8 Dec 2026 23:57:16 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: dormancygrace@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
-Message-ID: <axiZXDT3muhpVkrU@makrotopia.org>
-References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
- <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04E7606A32D;
+	Wed,  9 Dec 2026 00:04:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3E9FRAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F370C1F0092B;
+	Wed,  9 Dec 2026 00:04:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796774682;
+	bh=WB1k8Hcw3XDK3ADAuN13RjDz14Xp3DwuJG5usn3gDmE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=j3E9FRAvMRk2aLpGhJ8ohVHZHH2xzJ5eI3jgqARUM9yIFD9GcsOi5iZdkKxixr9I2
+	 7nrca+R/VnSU+A8cmoeo7pNPu3KkSPZ/U2D4dnVkYOU0PEUGl4RDl4jIaV4MeJxLtQ
+	 qPvPxcJwf7EfAbP+8/kTwILmK1k5io/r5ELMmk3jVO9/wSLvAFquaPn+V6UI+NIF9U
+	 iWfDJLufvy52o/XY83neiJBi0RU/mZLbeFP7fVJQWYRmuEE9JEAIdpoIxOGygLPV/7
+	 ltygCs/IdqSLV9B5X7ezuG70tXQjpATScM8WkJ4wGSjRqGY1vvS9sY79vRDnB1HWJd
+	 y77t46NfgKEzQ==
+Subject:
+ Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from becoming ID 0
+From: netdev-bot+sashiko@kernel.org
+To: kyuwon.cho@skku.edu
+Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, kalpan.jani@mpiricsoftware.com,
+ wpasupplicant.patchew@gmail.com, sashiko-bot@kernel.org,
+ netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, mptcp@lists.linux.dev
+Date: Wed, 09 Dec 2026 00:04:41 +0000
+Message-ID: <179677468152.3148.12515911186153492205@kernel.org>
+In-Reply-To: <179654229702.483753.14916978481562491065@skku.edu>
+References: <179654229702.483753.14916978481562491065@skku.edu>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,136 +65,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-see my comments inline below:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On Tue, Dec 08, 2026 at 08:33:26PM +0000, Gleb Pesin via B4 Relay wrote:
-> From: Gleb Pesin <dormancygrace@gmail.com>
-> 
-> The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
-> tuning values that depends on the SoC package, written partly to global
-> registers behind PHY address 1 and partly to each PHY.
-> 
-> Add a PHY driver for them. PHY package state makes sure the global
-> registers are written once; the sequence holds the MDIO bus lock across
-> page selection, restores the page on errors, and is only marked done
-> when every write succeeded so that a failed attempt can be retried. The
-> per-port part uses the phylib paged accessors. The package is taken
-> from the SoC information.
-> 
-> The tuning values come from the Ralink initialisation sequence used by
-> OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-> 
-> The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
-> have not been verified.
-> 
-> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
-> ---
->  MAINTAINERS                   |   1 +
->  drivers/net/phy/Kconfig       |  10 +++
->  drivers/net/phy/Makefile      |   1 +
->  drivers/net/phy/mt7620-ephy.c | 175 ++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 187 insertions(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index b6331b007ae7..be89e141c5c8 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17057,6 +17057,7 @@ F:	drivers/net/phy/mediatek/mtk-ge-soc.c
->  F:	drivers/net/phy/mediatek/mtk-phy-lib.c
->  F:	drivers/net/phy/mediatek/mtk-ge.c
->  F:	drivers/net/phy/mediatek/mtk.h
-> +F:	drivers/net/phy/mt7620-ephy.c
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The driver should be in drivers/net/phy/mediatek/
+- [Medium] The patch makes ADD_ADDR and RM_ADDR disagree on the ID of a
+  port-bearing endpoint.
 
-> diff --git a/drivers/net/phy/mt7620-ephy.c b/drivers/net/phy/mt7620-ephy.c
-> new file mode 100644
-> index 000000000000..a07d1b47bfda
-> --- /dev/null
-> +++ b/drivers/net/phy/mt7620-ephy.c
-> @@ -0,0 +1,175 @@
-> [...]
-> +struct mt7620_ephy_shared {
-> +	bool bga;
-> +	bool initialized;
+--
 
-Drop `initialized` and use `phy_package_init_once()` instead.
+mptcp: pm: keep port-specific endpoints from becoming ID 0
 
-> +static int mt7620_ephy_config_init(struct phy_device *phydev)
-> +{
-> +	static const u16 local[] = { 0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313 };
-> +	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-> +	int ret = 0;
-> +
-> +	/* Retry failed initialization; do not retune the other active PHYs
-> +	 * when one port is reattached or resumes from power down.
-> +	 */
-> +	phy_package_lock(phydev);
-> +	if (!shared->initialized) {
-> +		ret = mt7620_ephy_init_shared(phydev);
-> +		if (!ret)
-> +			shared->initialized = true;
-> +	}
-> +	phy_package_unlock(phydev);
+This patch makes the in-kernel path manager use port zero for MPC endpoint
+lookups. It also rewrites an endpoint's ID to 0 only when its port is zero.
+The aim is to stop the PM from creating a port-bearing ID 0 ADD_ADDR entry
+that the ID 0 removal path cannot match.
 
-Should be done with phy_package_init_once(phydev). Did you actually see
-the shared init failing, ie. are you sure the retry is actually needed?
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index f7396628490e3..0c16812c4d366 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
 
+[ ... ]
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return phy_write_paged(phydev, 0xa000, 16, local[phydev->mdio.addr]);
-> +}
-> +
-> +static const bool mt7620_ephy_bga = true;
-> +static const bool mt7620_ephy_qfn;
+> @@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+>  
+>  		/* Special case for ID0: set the correct ID */
+>  		endp_id = local.addr.id;
+> -		if (endp_id == msk->mpc_endpoint_id)
+> +		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
+>  			local.addr.id = 0;
 
-Remove those two.
+[Severity: Medium]
+With this port check, a port-bearing endpoint whose ID equals
+msk->mpc_endpoint_id is now announced with its real ID. Does the reverse
+mapping still agree with that?
 
-> +
-> +static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
-> +	{ .family = "Ralink", .soc_id = "mt7620a", .data = &mt7620_ephy_bga },
-> +	{ .family = "Ralink", .soc_id = "mt7620n", .data = &mt7620_ephy_qfn },
+mptcp_endp_get_local_id() only compares IDs:
 
-Keep it Simple:
-	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
-	{ .family = "Ralink", .soc_id = "mt7620n" },
+net/mptcp/pm_kernel.c:mptcp_endp_get_local_id() {
+	return msk->mpc_endpoint_id == addr->id ? 0 : addr->id;
+}
 
-> +{ }
-> +};
-> +
-> +static int mt7620_ephy_probe(struct phy_device *phydev)
-> +{
-> +	const struct soc_device_attribute *soc;
-> +	struct mt7620_ephy_shared *shared;
-> +	int ret;
-> +
-> +	/* The integrated MDIO bus uses the hardware's base address zero. */
-> +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
-> +		return -EINVAL;
-> +
-> +	soc = soc_device_match(mt7620_ephy_soc_match);
-> +	if (!soc)
-> +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-> +				     "MT7620 SoC identification unavailable\n");
-> +
-> +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
-> +				    sizeof(*shared));
-> +	if (ret)
-> +		return ret;
-> +
-> +	shared = phy_package_get_priv(phydev);
-> +	phy_package_lock(phydev);
-> +	shared->bga = *(const bool *)soc->data;
+The RM_ADDR and rm_subflow lists are built with this helper in
+mptcp_pm_remove_announced(), mptcp_nl_remove_subflow_and_signal_addr() and
+mptcp_pm_flush_addrs_and_subflows().
 
+The IDs can match because msk->mpc_endpoint_id is not reset on flush:
+
+- mptcp_pm_flush_addrs_and_subflows() refills id_avail_bitmap and clears
+  local_addr_used, but leaves mpc_endpoint_id unchanged.
+- MPTCP_PM_MPC_ENDPOINT_ACCOUNTED stays set, so mptcp_mpc_endpoint_setup()
+  does not run again.
+- mptcp_pm_nl_flush_addrs_doit() resets pernet->next_id to 1.
+
+Consider this sequence:
+
+1. The portless MPC endpoint IP1 has ID 1, so mpc_endpoint_id = 1.
+2. The endpoints are flushed. mpc_endpoint_id stays 1.
+3. A signal endpoint IP2 port P is added and gets ID 1, either reused or
+   set explicitly. In mptcp_nl_add_subflow_or_signal_addr(), mpc_addr.port
+   is now 0. As a result, mptcp_addresses_equal(addr, &mpc_addr,
+   addr->port) is false and mpc_endpoint_id is not updated.
+4. mptcp_pm_create_subflow_or_signal_addr() sends ADD_ADDR with ID 1,
+   because local.addr.port != 0.
+5. Endpoint 1 is deleted.
+
+In step 5, mptcp_pm_remove_announced() does:
+
+	list.ids[list.nr++] = mptcp_endp_get_local_id(msk, addr);
+
+This yields 0. mptcp_pm_announced_remove() matches on address plus port,
+so it still finds the anno entry, and RM_ADDR goes out with ID 0 instead
+of ID 1.
+
+Would the peer then keep remote ID 1 (IP2:P) and its subflow, and close
+subflows with remote_id 0 instead?
+
+Locally, mptcp_nl_remove_subflow_and_signal_addr() passes list.ids[0] = 0
+to mptcp_pm_rm_subflow(). Can that close the initial subflow (local_id 0)
+and leave the JOIN subflow on IP2:P (local_id 1) open?
+
+The flush path builds alist and slist with the same helper, so it looks
+like it behaves the same way.
+
+Before this patch, ADD_ADDR and RM_ADDR both used ID 0 in this sequence.
+
+Should mptcp_endp_get_local_id() apply the same port check? Alternatively,
+mpc_endpoint_id could be reset on flush, as
+mptcp_nl_remove_subflow_and_signal_addr() already does for a single
+delete:
+
+	if (msk->mpc_endpoint_id == entry->addr.id)
+		msk->mpc_endpoint_id = 0;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179654229702.483753.14916978481562491065%40skku.edu
