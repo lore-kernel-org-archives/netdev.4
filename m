@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840727;
-	b=uThIgwGIk0nTgE1xBtklga8ReoMTkIPM6LzkVX5byDH4pFIPAg9FcWDV2sKkurceMAbV
-	 +LDKsxJf4Zk4/ABz9iLGieWfOzta34l3g4w9VzPIzj3DN+VrmabXeMxHK2U8lbJSEur8r
-	 WaA3JEaOPW6UP0phxUwUEotMcEnaoLQE5lXf03Q00+5FNzBgGuAqTeQOmnYK8no93CFhT
-	 5mQXT92h8dqHC72l28ZTugVh8y+dLCnUMUcbNwuWSF4h9P84n22J54Bl1bntcP5e0hZS1
-	 8sATF1CSJhtVQdB9FJVCKZtXJ1RQBujOIDT2H8D4rIEioLcalX6nADPJDjjNQgS9lrA==
+	t=1796840962;
+	b=jSb6CI1FV1QvO0LBdjoeUvmwGcZROZWPy2yyYwIrbvG/iAlEMqokEf6np3lb3mWD6gE6
+	 R40U4Oxjuvj/iTM4aRODFY1olXpc/o1hFHhZg0Pr9cUfuUOfAOk3RVVtFkSVNAmE08Ukh
+	 hvgm+2mDRb2hRB8uSsjppqrfH9fIJBgQTT8fgjQpIVvLoDCS7aFj7Q1YVW6v7YhB7qtKo
+	 phWJ4rM7xcafxSXdu6LwG/e0GpSCQ7TsHnnTw+MzXnKigTYeS3hq8nmlUByl/0JB9nUAI
+	 0y96xd5jY8idafIBQ/XXsDuqac/HeuEVHLUW/l422zDzMLgzpBINTBLGf9tQU7sfmhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840727;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
-	b=WPGpYKQeGiAOL3zaP66vPQ7X9RsJnHYfWQu/OVtOB3D6xFACwooNFiS2LBXyVdb1xA2j
-	 2aDKJU3gHTsm82IavpacTaDkOYLcWL0vQ+wO912yf6PCNxBKIv0zB4qcslqDJ5Q/DuqnO
-	 2Y8ksdgousddRzaixOaTGetmCgfvh79XFU7l544OPoQKuH/IbuxMKpynWYKD8fXgwmerm
-	 HCJjrMG0DgqTyyEeCpSOSKSOq9evNCfMxgSWFtdY4tPkqrGn4K3zCQvbVL+lUQRvl7+JN
-	 6LcLRb0M3W85IwHGbZgbUMRE7XgbY77w2V35cLySxJxiIjpqjoWayeUg/K6brEXGSTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840962;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=FKF5EJt6ezJdrNKlaRQ2FkxvPGidd5BRXlBtlUF186E=;
+	b=qkSRy6gi8Sq1FwckAbYJu0mpHvtIahi45HAwFYNskKlAjdG+BGOjt0lJDSwCFbs6rlUd
+	 umOoE/gXD7HGk2NGrZD8ijIJ6Mix3rDrFdNElEZI4yfIV4QhFSNW2FiPvgJZgqJEtsahN
+	 QEaeNMx9yeUAVjrJufXNx3oZp5KSke698SSxp/D0EqoqYKbVkZfeJyIhSqFL3XnGEImSY
+	 oEzcq/yL2vfJgGNOo2reCuanAOADEUDYvfQ5VaQc6Gm1UHnsuUI2h/DkbIUH68tTQragQ
+	 lzwyjQi3RIyUahAS3qSzzuoehCUtmTPVBybxoh6Cm9QUe3l5sKbWfewI7p1NNEtEgyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YupB7HxI;
-	arc=none smtp.remote-ip=209.85.128.226
-Received: from mail-yw1-f226.google.com (mail-yw1-f226.google.com [209.85.128.226])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btlaRyku;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7700A606A31A
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7700A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CAD606A31A
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 18:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64CAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YupB7HxI
-Received: by mail-yw1-f226.google.com with SMTP id 00721157ae682-8b5e346b658so14310157b3.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:25:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796840726; x=1797445526;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
-        b=ZPA2orQrByhrQqwzUVewLrp4Rw9hY9Xmn0mrc2PETVHQCbeNv9IrAtNAXS+UEAKB9b
-         xJLDVaREYc9sngMNc5r/mqvJWhTPT9eNMKYj9PKQNk78raRC8Z7CJphmrr8H6zNZW/Rz
-         8NedML70SxCL4fAW6ICquiQtCn5tVknmtfBGl3kNuFa+KUM+vNoYCUnOzoH9Ru227DBu
-         E5bjdTArukPTL/bvTkq5F19nECcd7KEmMTZ+KwhemrVRjv4bTUMjxwj0BAWmm3bFS5ib
-         IKrmSx/KmDJmI8abPasHVuwwTprZyYZrgmpGLjqYoy6/pQmmE4OKvl9EVAj3rFBYCFvt
-         gzuQ==
-X-Gm-Message-State: APuU4Z8y8OScxfRqhLWRqlV40xGsR5rDjdDZcsrhu1Dey0DAioUNRrM2
-	w6utljyYjczyxrnyJMhUpJyy8PjZ3c7aB6PzXc9v0Mavka8Efk7BzQyBlCXycOif5eiE9yyP8O2
-	VJAzN79esKWxEn0JJuwSkCQYrQ4gZki69/f0a1sKF+rDFPmFo33NAeeuY623JBmhkC+l8SYRF29
-	1sEFITOmsvEl26ABG8OJ2b7lYBbnazcdBgcAAXb782FDFAEiouxVyEAfGViKX+NhNgw3NHtqZMJ
-	cGN5WIyRmraXbw8
-X-Gm-Gg: AZFdTZfvVjwcFCypJBK4ZUrw4IxjUCVDBbjkBmeqnxTbHFyP/vx7TJFWYnuckyk3w+v
-	4+b0whUCauOjnLtRtJDucOR4OX4iVCV4QRzgcojTqRd0EAjIU5gXFchQ5TD2TccwnIH8tB5A7WR
-	p7J8uE/uN00yrHwrkRdVAh1X//0N69n02OgE/HCh9QxfAzHuZHstjQ5hPLcmZMyyt5zPI4CxmiN
-	2SPoJi58KSMHJXcoaDODwUxbUOKktuHO2xN7KFagdhb7S3EjC8i2t6vX40sDMGhgVH3Z+CaCMf7
-	LmwOXE3/7IGEqbmecYRa8yQIkwevE4OpX2c7IQJ5HBThr9YwJBowW1Mz7C9dK7eaW13YXC9aQPC
-	U1bhjxg6lidYODxDvphHtpQfBeZP+VNuh1KKRvWjDcvftcJjMJZz+XuafINhwysiTJFNXGEPoNY
-	ZEAjlFvOU5o0YUKy7uTLpwgMYhvrEKKEYtwDggv+rtMhY=
-X-Received: by 2002:a05:690c:f91:b0:8b0:ac9e:14e8 with SMTP id 00721157ae682-8b7358b286amr22551807b3.7.1796840726459;
-        Wed, 09 Dec 2026 10:25:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
-        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b736693f52sm178207b3.39.2026.12.09.10.25.26
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 10:25:26 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2005ce21so252776185a.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:25:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btlaRyku
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38699cf08dfso1852615eec.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 10:29:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796840726; x=1797445526; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W3QH7EFqCiNnyYvHChwI3cr2TNvxWxpf0n8BTDtMgYY=;
-        b=YupB7HxIDsmuu3Kfl+AV6KC+MD5UOV/XQ9pyBHJVw/mDQ/pw+5mRmse6yuSf4g94FO
-         yarbkOflZAh2KW1ujXfIEWYYtG0TbeXA2hUX7gMcsx+9L1P0l3yaypYVaOhygvOVydcL
-         pZd9nOl9oQewS1SaZfICyLvwXth8svPOiWu4U=
-X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr639852185a.1.1796840725755;
-        Wed, 09 Dec 2026 10:25:25 -0800 (PST)
-X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr639847085a.1.1796840725272;
-        Wed, 09 Dec 2026 10:25:25 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4468542sm240166285a.37.2026.12.09.10.25.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:25:24 -0800 (PST)
-Message-ID: <be141b5c-cd67-4811-82ed-db16b90b1c41@broadcom.com>
-Date: Wed, 9 Dec 2026 10:25:21 -0800
+        d=gmail.com; s=20260707; t=1796840962; x=1797445762; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FKF5EJt6ezJdrNKlaRQ2FkxvPGidd5BRXlBtlUF186E=;
+        b=btlaRykuqqr1YhFyYA/0TGBt3QaTHHCfDdGXF/RAjEc6Ic24Qdsj8kyl5EDoyt/q87
+         9pBsOnC6IQ24zsapR76nyp9yESF2Vjnyxs6epP5EPlV95++y3p8p2/cWMg1QRCko5rH7
+         2p+IZgMeMownjBfpOIQuBL1yflwASfA2jwFKNHsNLjY3VeFWO8XZhDpNgCgf0PLFcy8N
+         +ZqEITY0CMtn4zspLDfByAOym9kZ4n4QiKFzXGQyeQayIfJUZQif/KqkUPwdSGh12PCj
+         vGOm1BwuPQLoy1bsJqXuPbpi8QyOSNDv8i7Rf4JG0Y11LqBnCaNbwV0nCd8SpV2mM9AG
+         UYTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796840962; x=1797445762;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FKF5EJt6ezJdrNKlaRQ2FkxvPGidd5BRXlBtlUF186E=;
+        b=bcibl+rKn1QyVdxPkpdzcPjbg5MYQAbu8jNA3PrVIJeA/RsTU0Io+p+Yet/T7pz7Bk
+         e7ojCYyZD/ivJDSjf/BXF1Vm9jAVQtoo+hk4bJ5lM1bWNJGgejFRhn0PuGiDug/r9Uyj
+         WbcMW40uvbO9ifvihZaiX4l6NQSWddZ/z0lptj/0A4Yijlhnhxaob90T65Mwm3SFJ5Zr
+         uSwOE9IUa4RYPC/bnQgYOO+BPZZ+XabEluTWcjqv7yEfmy9Q23pz+1TGngRwj577e2zy
+         WkIYHSEEFO6rvyLrIX/TaBDIOWLSM6JhsS+T9fiRXIysGuR4ivslozuEf6H6qV9IePlc
+         GKcw==
+X-Gm-Message-State: AB4q+uE1RYO60KPhcFSyVOTwFuOl90Q8WwbaVGs2cujBvsC0HnTzqSXU
+	JtnA+QraRjJJk+f2N88oMUPmwtJ7guvmuMuRTTgqOMLpK3etFx6LhsxaVwiCkA==
+X-Gm-Gg: AZFdTZccWBfspc0ej7K8GLL6G5pwqtjuqUY+nbVoYm+Ysk5J8qJOgHGqLDhvZXMUrbQ
+	BFnZgT0Wfq63iSuSYROJa8F/AiUsbcOJ1zpmI+V++LYht6bVnrdycjp0Q1BO7Q+ZVm7B8sp2lwK
+	Tle5JH7XeSe7Xmsn/zZexlD8idm6WTSgsr6P6LAueTIDdvdLUeO8xjqQqgXfxb0vvmd5Gbn5XXQ
+	bJzNqHJ1IWShOn9fD0Co1VemD/FTnp+WysM0Ld2xG8o1TgRjGiQRWH2YdrAIAJQwbHzBbFKtrA7
+	b6mjt4T8Xt3UcCXPqg9n6VmSHqns7Bva5KgnyV6y9S7Ig6qSByFBFvymUcSkyMrKqO6DK9zGVA5
+	IP18TzOsLq/ww+iki5X70/nRC5HUuqO+AwXFfw2ntk/eC9gKrWUwG6bI8WEfZxOfqCL0gKGLkpK
+	xKjfZggdYQOvTHwTyZBEGnC9a1sJd/gLd49PHQ72FBwLnJ90OBFToVS4emmIAGArCNzj5MB0j3L
+	1ZJe8YfSkWSfQu0zV1uCduVTkB9KFkggAnOmU4t774Md9EeBOzc2uxsrcGx2Uf7iwXYJm3PsEVS
+	Ffq/6b7Hv0lcNMdUFbfjCjf9pfRcpWiER/aBFYxBpJoTJp8+wLAysnW+a9AyZAmXKox5TrHnx7A
+	reM9OfRFVzoBXMI2PW/q49ThHJooRr0ID3ltzmyf+Xzhhhw==
+X-Received: by 2002:a05:7300:5610:b0:380:f112:3cc9 with SMTP id 5a478bee46e88-389bc4075a5mr3170333eec.38.1796840961407;
+        Wed, 09 Dec 2026 10:29:21 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm9480738eec.8.2026.12.09.10.29.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:29:20 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
+	David Ahern <dsahern@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	bridge@lists.linux.dev
+Subject: [PATCH iproute2-next v2] bridge: fdb: do not truncate the brport ifindex on flush
+Date: Wed,  9 Dec 2026 10:29:19 -0800
+Message-ID: <20261209182919.3045778-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,89 +97,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/4] net: dsa: b53: Get reset GPIO from device
- tree
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: netdev@vger.kernel.org, Jonas Gorski <jonas.gorski@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
- =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207221352.64396-1-wafgo01@gmail.com>
- <20261207221352.64396-3-wafgo01@gmail.com>
- <2e1563ab-3833-4fa9-9ae6-341829d9516f@broadcom.com>
- <20261209081407.26294-1-wafgo01@gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261209081407.26294-1-wafgo01@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Transfer-Encoding: 8bit
 
-On 12/9/26 00:14, Wadim Mueller wrote:
-> On 12/7/26 14:31, Florian Fainelli wrote:
->> This is a pre-existing thing, but the GPIO could presumably be on a
->> sleepable bus so we might need to convert this to
->> gpiod_set_value_cansleep().
-> 
-> Yes. The reset runs from b53_setup(), so sleeping is fine there. I will
-> use gpiod_set_value_cansleep() and msleep() in v2.
+bridge fdb flush keeps the brport ifindex in a short, so an ifindex
+above 32767 is not sent correctly. The kernel hands out ifindexes in
+increasing order, so a host that creates many interfaces gets there.
+With pa at ifindex 32768
 
-Thanks!
+  # ip link add br0 type bridge
+  # ip link add pa index 32768 master br0 type dummy
+  # ip link add pb index 100 master br0 type dummy
+  # bridge fdb add 02:00:00:00:00:0b dev pb master static
+  # bridge fdb flush dev br0 brport pa static
 
-> 
->> I was concerned this could introduce a regression on BCM47xx systems but
->> those set GPIOF_OUT_INIT_HIGH and using gpiod_toggle_active_low() does
->> what we would want.
-> 
-> Thanks for checking this.
-> 
->> Since this switch is likely on a MDIO bus, the MDIO core can already
->> claim a "reset-gpios" GPIO, can this conflict with your code here?
-> 
-> I think no. mdiobus_register_device() only gets the reset GPIO when
-> MDIO_DEVICE_FLAG_PHY is set. The switch is a plain mdio_device, so the
-> core does not touch it. mv88e6xxx also gets its "reset" GPIO in its own
-> probe. On my board /sys/kernel/debug/gpio shows only the b53 user.
+leaves the port out of the request and flushes every port, including
+pb; with 65636 it flushes pb instead of pa.
 
-Ah indeed, thanks for the reminder.
+Keep the ifindex unsigned, as ll_name_to_index() returns it, and send
+it whenever brport is given. Reject a value above INT_MAX, which only
+an "ifN" name can produce.
+
+Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+---
+v2: keep the declarations in reverse xmas tree order. Thank you,
+    Nikolay, for the review.
+
+Tested in a new netns per row, with one static entry on each of pa and
+pb, then "bridge fdb flush dev br0 brport pa static". Entries left:
+
+  ifindex of pa   before          after
+  32767           pb              pb
+  32768           none            pb
+  65536           pa pb (error)   pb
+  65636           pa              pb
+  2147483647      none            pb
+
+"brport if4294967295" flushed every port before and is refused now.
+
+ bridge/fdb.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/bridge/fdb.c b/bridge/fdb.c
+index 05f093b5..ef8f1535 100644
+--- a/bridge/fdb.c
++++ b/bridge/fdb.c
+@@ -758,8 +758,8 @@ static int fdb_flush(int argc, char **argv)
+ 	};
+ 	unsigned short ndm_state_mask = 0;
+ 	unsigned short ndm_flags_mask = 0;
+-	short vid = -1, brport_ifidx = -1;
+ 	char *d = NULL, *brport = NULL;
++	unsigned int brport_ifidx = 0;
+ 	unsigned short ndm_flags = 0;
+ 	unsigned short ndm_state = 0;
+ 	unsigned long src_vni = ~0;
+@@ -767,6 +767,7 @@ static int fdb_flush(int argc, char **argv)
+ 	unsigned long port = 0;
+ 	inet_prefix dst;
+ 	int dst_ok = 0;
++	short vid = -1;
+ 	__u32 nhid = 0;
+ 	char *endptr;
+ 
+@@ -894,7 +895,7 @@ static int fdb_flush(int argc, char **argv)
+ 
+ 	if (brport) {
+ 		brport_ifidx = ll_name_to_index(brport);
+-		if (brport_ifidx == 0) {
++		if (brport_ifidx == 0 || brport_ifidx > INT_MAX) {
+ 			fprintf(stderr, "Cannot find bridge port device \"%s\"\n",
+ 				brport);
+ 			return -1;
+@@ -912,7 +913,7 @@ static int fdb_flush(int argc, char **argv)
+ 
+ 	req.ndm.ndm_flags = ndm_flags;
+ 	req.ndm.ndm_state = ndm_state;
+-	if (brport_ifidx > -1)
++	if (brport)
+ 		addattr32(&req.n, sizeof(req), NDA_IFINDEX, brport_ifidx);
+ 	if (vid > -1)
+ 		addattr16(&req.n, sizeof(req), NDA_VLAN, vid);
 -- 
-Florian
+2.56.0
+
