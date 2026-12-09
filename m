@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801790;
-	b=ut7fRuEpH7nDIOmQJmc6lUdGl3lNg5epWC5XlU+vaf6HdbG3jNSVqzyd3oz+Gf1YNsIi
-	 BfaimRK/o/TO3yVn1vkSGdWBO5VQTrQr6UfwsPaRI1xOkKAD5jR97bsHwUhFFdi+4++iY
-	 tHO20+/wkJSqXmL9Hk4pBwfgHdz1ftlFbT3ZjEjGoDYIY5Yc/JhS9nhoAjlC7u9/YWQyp
-	 waQ8ZfhBb4VZ5guPNaUuwR08C+7NOSLZr4FqE9Od0IvPQ1NJTLQckUERCwny2NbTfk+WN
-	 aURa4AgPw5Karz8P6LJ9fgXfA5c2M5yKqs1NnrHmY5wIC8luXwdEFYsKcEGmO/sO8IQ==
+	t=1796801977;
+	b=ZvKWPvVvdSfD36Kubw7b5cda+Xays3ChgdlP2Dn1Bl+Rvu0sCxyur1S2RImfVukNP4At
+	 FP5lrJLz+w7RjEtRz9Gqo3L6vpFF25+yy1Pm0E9/uOMz5UoqDIu206hztbCVQp9QNq8SF
+	 AUYSma3cuIijThnAVxSNa9QK7uO+IKkHqHrNm+XEjSkXSiaUmyz0xmiBUEtI0zCZz/FTC
+	 6Nt6vf0UPVgihb20mA5gfh/rLt5pOeqLk/sjLCrdee9I8R1wJf/Npp7m4O8E05UGhV5c4
+	 HFuiWkK1KGKf2FbaybnQIHvN3+RJy8NJ0gjLmPecrafJXq7PmN3c04aOjxDj0M0J5aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801790;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=oQ5coNQ7ZS74NFQF0CKSP4HMC8xXn0Q5QgScR2tCGW8=;
-	b=I9w9XfkQrCkTu+UsW3Jh7kbFFUj2dZ5u2ZGzZyBiZYOx50XmGiwx1A+VkiJtAJPikuu5
-	 I3GYRmaN3lTml2cc1V6Ucew0F7cyeyWZmJWuFXZqgA4TniMH0mkBGYDQsw5dagbtfCJLm
-	 NAD6zvGVQV7dUCKSxAoQq0ok7LsVddFfpOAhQR11kYXWdv340c0kkRUQQmFUOoVfE6VaY
-	 ErSVy7khXU+X2JaAT2SFKZ6IUHePm69pLflnK1lh8da8h7mW4dJnNJfTPtvzaHeDSKj+c
-	 jzbjA3btLEjb9/4wLVJVX8XPdE7izKsDXGFKwGwbL6UCBxRTA1URcfw3GeBeCkuCIPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801977;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nPwWTAjs6Hyr3s8qe6XJXiDx7R3A8wSUUzdkBI461kA=;
+	b=u0Tg93ZFZbgfbR+Ywx4J9GDXKdNDH9NBAV0Br9x7HKwY7Q6BrJWobr04FA8rtqwSMLux
+	 Gyl9MxyfHg/44YJw1yTwInMbehQGRXCEkv5bUpjkuIneRwPADTxwOydG9WlWf7rNatsfv
+	 UVJdA50zGI6U29J0zRmpUEx5PZqmeZbvukOumaJEJMUDSXHLW2vmdLk1ISSPnOzncnpiF
+	 Fli8aJyVwA+tyuiIWHMV3qujR+d8GiBZkjzdeITnl9Ax69iNpMmXViXeyiqQcqGD0A6w+
+	 hQ2pRygEmIzHRMfEnu21q/INqptyhiIJfGLeoZjeDChfrUZ4E60oD01WGZe+IQKH+Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=AMb+QdNO;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rIyQnis4;
+	arc=none smtp.remote-ip=91.218.175.186
+Received: from mta0.migadu.com (out-186.mta0.migadu.com [91.218.175.186])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71969606A31D;
-	Wed,  9 Dec 2026 07:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71969606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A68606A339
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 07:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A68606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=AMb+QdNO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796801787;
-	bh=oQ5coNQ7ZS74NFQF0CKSP4HMC8xXn0Q5QgScR2tCGW8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AMb+QdNOYmswTDJkjbIWn+fpYtLiHOrtBZVqausULu/we3wDlGZcaasv1I9ep+Xg5
-	 pUSqeS3twoeM+WKUhphes0/k+/GtdHgurBsuK9ltN3WMKKy3XQ5ORK6vsY7uGgAL1n
-	 m3l0+HTub3thFH7F8RAolkoKEfs9bArIhbZcLFUdWfPKpcDJj89oZgNZkkDFYcfPig
-	 s3ePKqAloMnQmTsWCb3c6fpVVf0QEu7ZQ5H9jSHlP7TzRMz7rrOsJzYuukC4axACIo
-	 ZJqXMvetSfrgr4MaN6eGb6BxAxso3i+T4Gg1tT/iXpHjXl5auO9xnrYHzO3X6TRby3
-	 0GKhxbNWTFshA==
-Received: from [192.168.14.220] (unknown [159.196.139.42])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id EF8DD6062B;
-	Wed,  9 Dec 2026 15:36:26 +0800 (AWST)
-Message-ID: <82cfaaf03f8f43f204da96a8e1702803b5f1babb.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net] mctp i2c: initialise read bytes when no netdev is
- selected
-From: Matt Johnston <matt@codeconstruct.com.au>
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, Jeremy Kerr
-	 <jk@codeconstruct.com.au>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"	
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski	
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- 	linux-kernel@vger.kernel.org, Wolfram Sang <wsa@kernel.org>
-Date: Wed, 09 Dec 2026 15:36:26 +0800
-In-Reply-To: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
-References: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rIyQnis4
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sl2quLZISh5AmZNuxKgH8lQWaGhepYWUYZkEJfMgt+U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796801974; v=1; x=1797406774;
+ b=rIyQnis4trWgEMV3/M+vFUT80ylPobjdNAAP+XTMSnt2QQ2lijWwtm6JN+O1r6t9RcNjWgK2
+ ix6jNaqjkoGnyjs/iSBLF0YKWIWLvdjhbgts6S8YULN0dfV1Rs07/GJBE00K8l0Bx1AzesL9hcV
+ ASP5lRgQMwtI2DDNY27sOml0=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4b27f78ec0f5d158;
+	Wed, 09 Dec 2026 07:39:34 +0000
+X-Mizu-Trace-ID: 4b27f78ec0f5d158
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 09 Dec 2026 07:39:29 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: k.prabhakarr84@gmail.com
+CC: eperezma@redhat.com, jasowang@gmail.com, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mst@redhat.com, netdev@vger.kernel.org,
+ syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com,
+ virtualization@lists.linux.dev
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_vhost=5Ftask=3A_don=27t_wait_?=
+ =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
+In-Reply-To: <20261209062621.899997-1-K.Prabhakarr84@gmail.com>
+Message-ID: <7731AE53-4B9D-48DA-B969-C34EE5BD9393@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,67 +66,235 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, 2026-12-04 at 10:42 +0800, Eric Yun Lin Chiang wrote:
-> Commit 2a14e91b6d76 ("mctp i2c: initialise event handler read bytes")
-> made reads of an mctp-i2c address return 0xff, but only once a netdev
-> has been selected. Before that, mctp_i2c_slave_cb() returns early and
-> leaves *val unset, so the bus driver sends whatever it holds (an
-> uninitialised stack byte on i2c-aspeed and i2c-npcm7xx).
->=20
-> The slave is registered before any netdev is added. Two in-tree aspeed
-> device trees set mctp-controller only on mux child busses; there the
-> netdevs appear only once the mux has probed, and not at all if that
-> fails.
->=20
-> Set *val to 0xff for read events on that path too.
->=20
-> Fixes: f5b8abf9fc3d ("mctp i2c: MCTP I2C binding driver")
-> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+On 9 December 2026 06:26:21 GMT, Prabhakar Reddy K
+<k.prabhakarr84@gmail.com> wrote:
+>vhost_task_stop() currently waits for the worker thread to exit by calling
+>wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+>PF_USER_WORKER threads and call get_signal() when a signal or freeze
+>request is pending.
+>
+>This causes an indefinite hang in the following scenario:
+>1. A process holding a vhost_task worker (for example, KVM's
+>   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+>   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+>2. Another unfrozen process closes the last reference to the VM/device and
+>   calls vhost_task_stop().
+>3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+>   get_signal() immediately loops back into the freeze/stop trap without
+>   returning to vhost_task_fn().
+>4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+>   forever in D state.
+>
+>Fix this strictly in the signal_pending() slow path by adding
+>VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+>reference-counting struct vhost_task with refcount_t:
+>
+>- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+>  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+>  and freeing vtsk via vhost_task_put() only when the last reference is
+>  dropped.
+>- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+>  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+>  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+>- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+>  vhost_task_fn() re-acquires exit_mutex, clears
+>  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+>  fatal signal was received and STOP is not set, it marks
+>  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+>  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+>  reference via vhost_task_put(), and calls do_exit(0) without touching
+>  vtsk->data again.
+>- In vhost_task_stop(), while holding exit_mutex, check
+>  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+>  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+>  via vhost_task_put() after unlocking exit_mutex.
+>
+>Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+>and complete()/wait_for_completion() prevents a use-after-free if the
+>worker wakes from get_signal(), contends on exit_mutex, and exits while
+>vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+>!signal_pending() hot path remains completely untouched.
+>
+>Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+>Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+>Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+>Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+>---
+>Changes in v3:
+>- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+>  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+>  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+>  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+>- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+>  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+>  reproducer.
+>
+>Changes in v2:
+>- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+>  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+> 1 file changed, 50 insertions(+), 18 deletions(-)
+>
+>diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+>index 3717885a5..622de71af 100644
+>--- a/kernel/vhost_task.c
+>+++ b/kernel/vhost_task.c
+>@@ -4,6 +4,7 @@
+>  */
+> #include <linux/slab.h>
+> #include <linux/completion.h>
+>+#include <linux/refcount.h>
+> #include <linux/sched/task.h>
+> #include <linux/sched/vhost_task.h>
+> #include <linux/sched/signal.h>
+>@@ -11,6 +12,7 @@
+> enum vhost_task_flags {
+> 	VHOST_TASK_FLAGS_STOP,
+> 	VHOST_TASK_FLAGS_KILLED,
+>+	VHOST_TASK_FLAGS_IN_SIGNAL,
+> };
+> 
+> struct vhost_task {
+>@@ -20,10 +22,19 @@ struct vhost_task {
+> 	struct completion exited;
+> 	unsigned long flags;
+> 	struct task_struct *task;
+>-	/* serialize SIGKILL and vhost_task_stop calls */
+>+	/* serialize SIGKILL, IN_SIGNAL, and vhost_task_stop calls */
 
-Thanks, this looks right.
-Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
+???
 
-Cheers,
-Matt
+IN_SIGNAL isnt a call! its a state. e.g. serialize SIGKILL and
+stop, and guard IN_SIGNAL
 
-> ---
-> I came across this while reading the January read fix. I may be
-> missing a reason for the no-netdev path to stay as it is; if so, I am
-> happy to drop this.
->=20
-> Tested: a local KUnit test (UML, KASAN) that calls mctp_i2c_slave_cb()
-> with no netdev selected and *val preset to 0xa5: without this patch both
-> read events leave 0xa5, with it both return 0xff; write events are
-> unchanged. I can send the test if it is useful. Also built for ARM
-> (aspeed_g5_defconfig + MCTP_TRANSPORT_I2C, W=3D1 for drivers/net/mctp) an=
-d
-> booted on QEMU ast2600-evb with an mctp-i2c-controller node and no
-> mctp-controller bus: the device binds to mctp-i2c and no netdev appears,
-> which is the state this patch covers. Not tested on hardware.
->=20
-> This change was prepared with the help of an AI coding assistant
-> (Claude); I reviewed it and stand behind it.
->=20
->  drivers/net/mctp/mctp-i2c.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
-> index b02476d33..26e8ea7ff 100644
-> --- a/drivers/net/mctp/mctp-i2c.c
-> +++ b/drivers/net/mctp/mctp-i2c.c
-> @@ -238,8 +238,12 @@ static int mctp_i2c_slave_cb(struct i2c_client *clie=
-nt,
->  		dev_hold(midev->ndev);
->  	spin_unlock_irqrestore(&mcli->sel_lock, flags);
-> =20
-> -	if (!midev)
-> +	if (!midev) {
-> +		if (event =3D=3D I2C_SLAVE_READ_REQUESTED ||
-> +		    event =3D=3D I2C_SLAVE_READ_PROCESSED)
-> +			*val =3D 0xff;
->  		return 0;
-> +	}
-> =20
->  	switch (event) {
->  	case I2C_SLAVE_READ_REQUESTED:
+> 	struct mutex exit_mutex;
+>+	refcount_t refcnt;
+> };
+> 
+>+static void vhost_task_put(struct vhost_task *vtsk)
+>+{
+>+	if (refcount_dec_and_test(&vtsk->refcnt)) {
+>+		put_task_struct(vtsk->task);
+>+		kfree(vtsk);
+>+	}
+>+}
+>+
+> static int vhost_task_fn(void *data)
+> {
+> 	struct vhost_task *vtsk = data;
+>@@ -33,8 +44,33 @@ static int vhost_task_fn(void *data)
+> 
+> 		if (signal_pending(current)) {
+> 			struct ksignal ksig;
+>+			bool stopped, fatal;
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (!stopped)
+>+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (stopped)
+>+				break;
+> 
+>-			if (get_signal(&ksig))
+>+			fatal = get_signal(&ksig);
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (fatal && !stopped) {
+>+				/*
+>+				 * If a vhost_task_stop and SIGKILL race, we
+>+				 * can ignore the SIGKILL. When the vhost layer
+>+				 * has called vhost_task_stop it's already
+>+				 * stopped new work and flushed.
+>+				 */
+>+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+
+You would be wondering why that !stopped matters, its not just
+the old race comment any more. If stop already set STOP and
+returned, worker is already freed, so handle_sigkill must not
+run, or it touches freed data. The changelog says do_exit
+without touching data again, but the code does not say why.
+Can you put that in a comment, e.g.
+
+		/*
+		 * STOP wins over SIGKILL here, and it has to.
+		 * stop may already have returned and freed
+		 * the worker, so data must not be touched
+		 * after this point.
+		 */
+
+>+				vtsk->handle_sigkill(vtsk->data);
+>+			}
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (fatal || stopped)
+> 				break;
+> 		}
+> 
+>@@ -51,18 +87,8 @@ static int vhost_task_fn(void *data)
+> 			schedule();
+> 	}
+> 
+>-	mutex_lock(&vtsk->exit_mutex);
+>-	/*
+>-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+>-	 * When the vhost layer has called vhost_task_stop it's already stopped
+>-	 * new work and flushed.
+>-	 */
+>-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+>-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>-		vtsk->handle_sigkill(vtsk->data);
+>-	}
+>-	mutex_unlock(&vtsk->exit_mutex);
+> 	complete(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> 
+> 	do_exit(0);
+> }
+>@@ -88,20 +114,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+>  */
+> void vhost_task_stop(struct vhost_task *vtsk)
+> {
+>+	bool in_signal;
+>+
+> 	mutex_lock(&vtsk->exit_mutex);
+>+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>-		vhost_task_wake(vtsk);
+>+		if (!in_signal)
+>+			vhost_task_wake(vtsk);
+> 	}
+> 	mutex_unlock(&vtsk->exit_mutex);
+> 
+> 	/*
+> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+>-	 * freeing it below.
+>+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
+>+	 * stopped), in which case it will drop its ref and exit upon resuming.
+> 	 */
+>-	wait_for_completion(&vtsk->exited);
+>-	put_task_struct(vtsk->task);
+>-	kfree(vtsk);
+>+	if (!in_signal)
+>+		wait_for_completion(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> }
+> EXPORT_SYMBOL_GPL(vhost_task_stop);
+> 
+>@@ -136,6 +167,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+> 		return ERR_PTR(-ENOMEM);
+> 	init_completion(&vtsk->exited);
+> 	mutex_init(&vtsk->exit_mutex);
+>+	refcount_set(&vtsk->refcnt, 2);
+> 	vtsk->data = arg;
+> 	vtsk->fn = fn;
+> 	vtsk->handle_sigkill = handle_sigkill;
+>
+
+--- Thanks!
