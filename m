@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796785399;
-	b=P7pxGhWj1ig6lMT9G93DHdDv2ZHYN9TAgusU4LyH8dGV2gN/gk8wGYD3MXf3rFsnzQ6g
-	 KrOmWXX2/TvUjy/C+fSHYHutUvtdfRQssHjqjgHRHDnP/k8up26PepRtb7p5cGvo4zMgr
-	 PgqkO7YhFQk9y+ZMQZ+exrV5tlfCMF8UGM0ilN1cmmtcDFFVB+966xXENROYeggB9i9gh
-	 z9cIoSdYI//sUlcommBIu5yHeaihiSN7NZOyH8ypQ8V0DR2DevNDIO34TTGyCFMbs94Me
-	 3opFG6XkhSzxoUnL5X/XS9PoxRmH97ve6M9jPb/CD+Cv3E5NHLIdY3EcZFsRtJQ6tfw==
+	b=kjvEeHxuE6hebZS2dPlXv9s3elAaID20RiU+SPu4g9TKc0RbWAP1LDm2U2j09JppJdu1
+	 HWwreMYaf413/VdcHrbJ34evKDuBtpIeqhu6+4FdYl04TgU09D9wO7thr+hNlIqK2S7Xv
+	 zWzrNtG2gV24dvGbcFxiD94P18ViUV/Agw/4uv9/ef/Jhv8+wn7oBB3knUvk4yRJu5kTb
+	 NwcS43Qeew9Hqkad1/LsmyNk6zt50wn1ijvS/SLfPQfvqOBSDBX99BUSBzLbZt6Dx2fMN
+	 zShcEXi/PCaEzJ+aMCn76mshniwsOjnalu6wV93uD9i3pUeshaX4XP2YqSjVh2A0/eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796785399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pi6U9NjJgGBASIEYOcPP3oHrhKIxM+T3SE20EgJX6Dw=;
-	b=iHupO+ta88HSU+3roEoqu5Jzbv7EPzluhVsRnwj4WRZuc7HvSyu4XPMPAbgbu20KPaij
-	 V7zASm354JG49JFUI4l43HCGzJqDld3tIp+8MfyFMffAVSFTXeOWsKG0fGH5G8eBTwSoT
-	 FAj2wzy08hvqYL4zLJzvC5T6ERtuiTk4l5+yFi2j1te0JqtyJttGrTqsIZUFSUhrLbSmW
-	 Tf3LJIClrjVkZ/pH8hYHi//roO58JtKkpd4yjqXtf/hAVfMpuF5vgihVbVOg0Esu2yEKJ
-	 5Xl15/V3NuwsuX6OtoH72rKI6XoyRNpjbKoYUb1z0uThd3IdfGoQsRr4QOQrJaCndvg==
+	bh=HFuSRAH1MMrFXLynunZIpqbigxsntcuQsWkdSD5B66I=;
+	b=SptvkeCycORsdpkgJNpEj3Y5HIBTcuUsg8qxogs5LXbi74NwgsQtaKT8zEoMQr+lzKjw
+	 cZB7nNcdmlO6tE+S7wsKoqEoea8pGWXjnTBIL+xECtd3oAYvdRRw+QK3X62RjMHQKsmVy
+	 4EPwr7IOrkaTnd397RlTcOpQf1AGeZ9VQhwDMYvGCbZBILDNy31ANV3Vd4utn/eVQK+rH
+	 lZPYKZJUgprrfLMFI41Tm2NgVW1osop080mX6/8f2h95J/j0TOfhQu3X9Ib+ZsjsVvClB
+	 anw/88tY6I84hT4z29xQfPFbIZBGzx7H0KlcLqOfyIx5WxX2v4McNtu/c/QTz2F8u1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IqnIgBzd;
-	arc=none smtp.remote-ip=209.85.160.100
-Received: from mail-oa1-f100.google.com (mail-oa1-f100.google.com [209.85.160.100])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=W8AppagT;
+	arc=none smtp.remote-ip=74.125.82.225
+Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79535606A68F
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79535606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C27606A697
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 03:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52C27606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IqnIgBzd
-Received: by mail-oa1-f100.google.com with SMTP id 586e51a60fabf-4f5baa543baso50632fac.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:03:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=W8AppagT
+Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-33fb4680717so1002044eec.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 19:03:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796785397; x=1797390197; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1796785398; x=1797390198; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pi6U9NjJgGBASIEYOcPP3oHrhKIxM+T3SE20EgJX6Dw=;
-        b=IqnIgBzdUSUTOkF/ivB8LbG1ZSrdClVD7nuFFxgjurMgHL575/gvIHhUmbiYp2ep0Y
-         LT/br5Ntcnlj8qsRGl2RtTyOOvP0zwH44hp8NX+fx3rkHJPtS0mnJlIw/8vuCFs4uszR
-         Bt8xnmjommSP4R0roPYiKzzM5qm7FpaHYyohcHpp7gexKdXv8vgw9X31vKaI2XYbq31r
-         zHYKUVJRGd6ThdO8AyCXzCrrB2wN2H699r1DN2Xvl2Hg1KB90gG9wwaHie1WCG+wegi5
-         2sRlToGpFfd+KFRhjN2UhALnPQn9OenhJuavYVkL60LRgXuGFhQYSE/5DAtTeoog1kOg
-         OG2Q==
+        bh=HFuSRAH1MMrFXLynunZIpqbigxsntcuQsWkdSD5B66I=;
+        b=W8AppagTLPkoPEGXvP/cQm7wl1YRKE/nmj80qPCBQ3qN27sCNvhAuWP60ipj5uRI9I
+         z93nDt+ga9UZ1lPLq0eQ6EYhU/WiCb/arSs3VfrJla8aYwlojZLAwJNpAuAt7STAkej4
+         IQzUbVDL0TV+UpiPC8DVsLeYmMrSv3CO0YF9oJ07YF3z2ZUYDqA5F6CdQQb5++cSEvmh
+         0ij15q8N7q7ree3V6Kkrc9JjMWEeIGcyR71DWIwvKaGuKmdWMwa1fbyL59DhvXh0fda8
+         eY7lmEhCw9j8f39GJU48dOfsajUGpUZdKTrKG/HAg4rGjmSpOrkc/Ajzfi2qxZEOwCds
+         uzBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785397; x=1797390197;
+        d=1e100.net; s=20260707; t=1796785398; x=1797390198;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pi6U9NjJgGBASIEYOcPP3oHrhKIxM+T3SE20EgJX6Dw=;
-        b=nNk1HAvr4Wa6n9A48R54NzQXu9fjIAo+G/+vUoE2sj/ICHNN7qgELrpX5Y9ylNFzw5
-         6ojyMneF1JZtJrkrhd3d9XLfGERgHAZ835pVDWFduPGAjikbkdYJs6zQQ7nfZfG20m0Y
-         5z4lo01HKJP6KHKLEcBkyUMLmYvWMBJzy8pjsykyk6dlYYMczTzshELV8AkzzNwnLAuk
-         8Yj9++8Wa3ui5c81Kn6McIbkLDwYuRHJ32hkYnVgcy1PX8BxsGg7djYn1dQyGVCHOKis
-         XrYkdDOxxKWtSnzHoSQzg8WOf1UIi+xia24fDB4wQLDKnCTkBkr+hnXv1/0WUJNAeh90
-         9hsw==
-X-Gm-Message-State: AB4q+uHDZDB3CEzhs4hT5wsDrMugxkK8u6MOJsiHB9YIOgBkuz8WkNZj
-	6RwJtURLtSb7vcp9yZPTKxloswmbftfayed5xHof1vnSNaboiJGEdyw/UHWq81OvpZzYJvZ04u1
-	Ui1z5AxP/B6hzXxm7h/oxb40bnuJmkmIxdRuztIIOIqEjxIn/VN3G
-X-Gm-Gg: AZFdTZcRD9YOr8LsMky9wYq55wobxm7HgfyBghGwkeZdQYmky9irGWCHaStPvZFMcDM
-	jn+f6lea1Jn0GyzkoUIp6R1bcfbWbx8ICexKBvs6qxBb5hg4+RZIwzroCbH/kDOAs9iNqooi6JZ
-	BKFshtdomGOzAci9hY+P2etLCfYTPc8PtPHMDa2RhQLTe6hbWLsCFAQWk7g9RuxD7R3rCTwzJI+
-	k3fkbLC+FnYs4FU4EP7aqJTcYgkKmmcx3/mccK0HSYbMzGd60ejgiqKY1Uxm+tvUO0S/otspxGF
-	09pVuh4anAFFLEvXYAqQYSREu5MOBWejU3GYcoJZSAcNNUMcWbSwOQ2t4xtmKrQlD+paIKjaDzz
-	faTahm3kMAEkMX45w0Zw=
-X-Received: by 2002:a05:6870:142b:b0:4a8:ffd4:9a6c with SMTP id 586e51a60fabf-4f512fc9095mr831170fac.45.1796785397357;
-        Tue, 08 Dec 2026 19:03:17 -0800 (PST)
+        bh=HFuSRAH1MMrFXLynunZIpqbigxsntcuQsWkdSD5B66I=;
+        b=24tmW98jiKK8uQoxBE0niUyVEh9nVYme1/RNONygk4fGPj5KZbPqWGlluCElMrfsIy
+         5UsuFhCsIfA9eRWpqiztdsv9Z4P2raHFlShVYoEYfrHGaiZXyJuFD1dZ5Yx4Ayt+2oO7
+         wxdlff886F0h2fumqkzbkU3K+a3u/rpIiNumP3oxTTWWcVqDAW2XBJH2+a/GVlOW29CS
+         JRfJHlZuFarlIlKm1A+QjlDwkhp4exJRKDuAsTrjCCwLQnQ3LGC3diJ7B6WQu8m5FBKE
+         huzG6eNQoQWhCoQNPbVoALwiwS1ljf5eC3WbIVvosCzc6JNkE+VMXKveEOiP0FQQhtri
+         ER9g==
+X-Gm-Message-State: AB4q+uFTyV+f83Mfuk40KjE7NuCOVLb4gveAIIRuvUjw7/fzFtChZ9Fq
+	jv7YqY6hgjkmZSpfLBpBjxQgeK67jKZCf6AOy3syIxgZOknOMzzQuE5U6H3SunT6cTqZRq9sRy7
+	9kdDoFn9MOoBbg/iGgGxdFLTNrXZ87d7wQi+BvxumBTuzuzXxG4/Y
+X-Gm-Gg: AZFdTZerHBEcRVG+naig8xNFLtb5YlBfBL317KTxUkq+t4hs9xkLYGItINN4koJP8z8
+	1Z+ZygLxocmVjcgcDdR/DvAKkuyF4TQUfGNEYoXBWzJotAhhhHPlwgtUBclyNBBr9AKyl8x/G9i
+	HjIDBlIpCYXO+UGv8Bvzh8Zp3848togfuwbgWTQeAt9PzKHEshDSBpH6mXZm+Uqdjm12VH0WL9K
+	ieh2orF6n+nPGq85qScI3F/pzh6nNL5wmIxC1zo41kkqzK7BJ8i092NRw24yo2qbBqz3JinpS9R
+	Y/VXJcSJF+cVWwIvKugnSbGkr0Sro2DbUy8HF8rAGFSXw7suvV2mioWSemCX8Ewz6dSMC/tZG1Z
+	LOSVupXcns1929UPavZI=
+X-Received: by 2002:a05:693c:2201:10b0:386:8bd2:da2c with SMTP id 5a478bee46e88-389bc2086f8mr1306432eec.2.1796785398234;
+        Tue, 08 Dec 2026 19:03:18 -0800 (PST)
 Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
-        by smtp-relay.gmail.com with ESMTPS id 586e51a60fabf-4f4becb58e6sm8351fac.11.2026.12.08.19.03.16
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389beea5731sm148667eec.19.2026.12.08.19.03.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:03:17 -0800 (PST)
+        Tue, 08 Dec 2026 19:03:18 -0800 (PST)
 X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [10.17.2.234])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 57D2A40117;
-	Tue,  8 Dec 2026 20:03:16 -0700 (MST)
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 95ED540117;
+	Tue,  8 Dec 2026 20:03:17 -0700 (MST)
 Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 54B13DCE148; Tue,  8 Dec 2026 20:03:16 -0700 (MST)
+	id 93211DCE148; Tue,  8 Dec 2026 20:03:17 -0700 (MST)
 From: Rishikesh Jethwani <rjethwani@purestorage.com>
 To: netdev@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
@@ -101,14 +101,10 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	stable@vger.kernel.org,
-	Aviad Yehezkel <aviadye@mellanox.com>,
-	Ilya Lesokhin <ilyal@mellanox.com>,
-	Boris Pismenny <borisp@mellanox.com>
-Subject: [PATCH net v4 2/7] tls: device: don't let the NIC encrypt fallback output again
-Date: Tue,  8 Dec 2026 20:01:12 -0700
-Message-ID: <20261209030310.1207320-3-rjethwani@purestorage.com>
+	Rishikesh Jethwani <rjethwani@purestorage.com>
+Subject: [PATCH net v4 3/7] tls: device: remove the dead start marker bypass in TX fallback
+Date: Tue,  8 Dec 2026 20:01:13 -0700
+Message-ID: <20261209030310.1207320-4-rjethwani@purestorage.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209030310.1207320-1-rjethwani@purestorage.com>
 References: <20261209030310.1207320-1-rjethwani@purestorage.com>
@@ -123,81 +119,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Software fallback output still belongs to the offloaded socket. A
-driver that checks only the socket can therefore encrypt ciphertext
-again, exposing plaintext.
+Pre-offload skbs now bypass tls_sw_fallback() before record lookup,
+and TCP does not merge them with marked data across the start marker.
+Remove the unreachable bypass and its special case in fill_sg_in(),
+and warn if a negative sync_size, which only the start marker can
+produce, is ever seen again.
 
-Require skb_is_decrypted() in tls_is_skb_tx_device_offloaded().
-Fallback output then takes the ordinary TX path, as does data queued
-before TLS_TX was enabled. This relies on complete_skb() clearing
-skb->decrypted, which the previous patch ("tls: device: keep
-tls_sw_fallback() from encrypting its own output") added. Without it,
-fallback output stays marked and this check does not stop the second
-encryption.
+Keep the marker itself: record lookup and ACK cleanup still count it.
+No functional change.
 
-Bonding and cxgb4 queue selection use the same helper, so pure ACKs,
-pre-offload data and fallback output are now steered like other TCP
-traffic rather than pinned to the device crypto path. None of them
-needs device crypto. Update the helper's description in
-tls_set_device_offload() and tls-offload.rst to match.
-
-Found by manual inspection. On two mlx5 hosts with TLS 1.2 AES-GCM-128,
-the macvlan reroute test returned a mismatched echo without the fix
-and passed with it. The other drivers were checked by inspection only.
-
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
-Cc: stable@vger.kernel.org
 Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- Documentation/networking/tls-offload.rst | 4 ++++
- include/net/tls.h                        | 3 ++-
- net/tls/tls_device.c                     | 4 ++--
- 3 files changed, 8 insertions(+), 3 deletions(-)
+ net/tls/tls_device_fallback.c | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/networking/tls-offload.rst b/Documentation/networking/tls-offload.rst
-index cf0e599c06a1..1c4becb6d3ea 100644
---- a/Documentation/networking/tls-offload.rst
-+++ b/Documentation/networking/tls-offload.rst
-@@ -138,6 +138,10 @@ through the driver and which belong to the offloaded socket will be after
- the expected sequence number and will have kernel record information.
- In particular, already encrypted data may have been queued to the socket
- before installing the connection state in the kernel.
-+Such segments do not have ``skb->decrypted`` set, and
-+``tls_is_skb_tx_device_offloaded()`` returns false for them, as it does for
-+the output of the software fallback. Drivers must not apply TLS offload to
-+them.
+diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+index 42afbe7e60b5..c46851372258 100644
+--- a/net/tls/tls_device_fallback.c
++++ b/net/tls/tls_device_fallback.c
+@@ -231,14 +231,6 @@ static int fill_sg_in(struct scatterlist *sg_in,
+ 	spin_lock_irqsave(&ctx->lock, flags);
+ 	record = tls_get_record(ctx, tcp_seq, rcd_sn);
+ 	if (!record) {
+-		spin_unlock_irqrestore(&ctx->lock, flags);
+-		return -EINVAL;
+-	}
+-
+-	*sync_size = tcp_seq - tls_record_start_seq(record);
+-	if (*sync_size < 0) {
+-		int is_start_marker = tls_record_is_start_marker(record);
+-
+ 		spin_unlock_irqrestore(&ctx->lock, flags);
+ 		/* This should only occur if the relevant record was
+ 		 * already acked. In that case it should be ok
+@@ -250,8 +242,17 @@ static int fill_sg_in(struct scatterlist *sg_in,
+ 		 * on TCP to retransmit a packet that doesn't contain
+ 		 * already acked payload.
+ 		 */
+-		if (!is_start_marker)
+-			*sync_size = 0;
++		return -EINVAL;
++	}
++
++	*sync_size = tcp_seq - tls_record_start_seq(record);
++	if (*sync_size < 0) {
++		spin_unlock_irqrestore(&ctx->lock, flags);
++		/* Records are contiguous, so only the start marker can
++		 * begin after tcp_seq, and data from before it never
++		 * reaches fill_sg_in().
++		 */
++		DEBUG_NET_WARN_ON_ONCE(1);
+ 		return -EINVAL;
+ 	}
  
- RX
- --
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 0b001b8ab1c3..9998b5582091 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
+@@ -394,12 +395,9 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+ 	sg_init_table(sg_in, sg_in_max_elements);
+ 	sg_init_table(sg_out, ARRAY_SIZE(sg_out));
  
- 	return sk && sk_fullsock(sk) &&
- 	       (smp_load_acquire(&sk->sk_validate_xmit_skb) ==
--	       &tls_validate_xmit_skb);
-+	       &tls_validate_xmit_skb) &&
-+	       skb_is_decrypted(skb);
- #else
- 	return false;
- #endif
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index fa7170cd4fd1..65478b5089cc 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1198,8 +1198,8 @@ int tls_set_device_offload(struct sock *sk)
- 	up_read(&device_offload_lock);
+-	if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs)) {
+-		/* bypass packets before kernel TLS socket option was set */
+-		if (sync_size < 0 && payload_len <= -sync_size)
+-			nskb = skb_get(skb);
++	/* Drop the skb on record lookup or sg setup failure */
++	if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs))
+ 		goto put_sg;
+-	}
  
- 	/* following this assignment tls_is_skb_tx_device_offloaded
--	 * will return true and the context might be accessed
--	 * by the netdev's xmit function.
-+	 * will return true for skbs marked decrypted, and the context
-+	 * might be accessed by the netdev's xmit function.
- 	 */
- 	smp_store_release(&sk->sk_validate_xmit_skb, tls_validate_xmit_skb);
- 	dev_put(netdev);
+ 	nskb = tls_enc_skb(tls_ctx, sg_out, sg_in, skb, sync_size, rcd_sn);
+ 
 -- 
 2.50.1
 
