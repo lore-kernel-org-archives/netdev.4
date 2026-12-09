@@ -1,85 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796805799;
-	b=qAMREKeQ5CeVsAI1tHtnHmXz6iR7unqVTBr7vAEFnNfpo68I1rcTIM6Vf4sgcpnz3oqO
-	 7wdeQT0TqxGcOihZGMHZpABwtgWzYX0A3V5UWxQgMuW0eADRYgght38Vp5BNHoLZNPaho
-	 I7xaf3f1Fbuagze1zSG0ZhLXEy8VkyYEDLG2D/Mc3z82AEBJNg4EE8U8GgB6JKcrdbaue
-	 iUwfgKv3C3tEIu+kRLJQ294OL0bNEuoIfNt2f7qtPUWwU1FK4o6pDTN3CzhYJ+xuGkOd1
-	 nxOpaLFyBixyN4FBLVxaG+7ptkPeAd/RseAMHBOrJ3iJDiyFVsp6rkpUmjOH72MjuJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805799;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
-	b=O/mPE+243LsV7f/I7M2AQ8Q2qez/GDErAbCUNwH9LQXgbxp2owLweJP/3ZQNO/MwGz9x
-	 0sMJTvk698pb9oS03gOgg51yPjW3pA8V+G65Gks7x+iYM2ipFoZd20c1XRjp8FjAUHBII
-	 88k1/BHGYXmFe6gaQc4+iR2YlF1b7Ds/WRKlH+rk6oQ0XzYmLTLfFIo4SvfcZiXJadEiG
-	 uuActV7vdEGH7wokZsRp1t8Q0PoUfWaa6ODbltmo6dTeMSC/6gn+G73JFeVrWt1otDLPU
-	 5pEQUsvSzVEoGX5O9KFKfHcGKKrZV0kCV7+f5H5F1PVo/egCv4Kxy6R0+GUvfliAhEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fP5hg87r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796802836;
+	b=jIgemOScbqJTMG8CAuBB/YFvdGZk8VVkT2A8ANNIxv+TKByJ2GVLm9ArC88CUjDS4+g8
+	 xoZGn6BxD7VDUrDeNXGSP2iAw6xj2ZEHxLH2tg/kBiazrxlimwx26g/YnZZr6J2hesnKZ
+	 upUuojthq76P2YInGDjSGaAbLoTZhfwoVmR3SSl4wFUMk04IXOidqwC21d/I8L9aWVlaO
+	 uvVbtjp6qdgvpE+qTfOrprhuVL+d8bxHPPUqZdm7PnSklNsLOKehexeV8s+EOidODdTkU
+	 TkaEm6RiKh2b+wl0iyTrZo9vaS4dLmMnPJtnGp5xqih+zeGL/QLnn4jobmbGDPYElNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
+	 Message-ID:Date:Subject:From:To:Cc:Content-Type;
+	bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+	b=WrI5eT3K5VkTAxG+Bo30+KtnOv+XgBXpSdoKFZaER/sQWe4XWsk+AzqhTZFIGp5vhTzy
+	 Yu5xh0d6IA7g2ORfnWuPJPUwfgPBUYVrwPuokUdayY6GZIapRnt3m7pkZOymcSbjFR6JG
+	 6qLqISV12jn4r4rLXS1jGVVeOX3pQFrx0OqE0bTnPI/VF0k7b7KS4579mn+cbY7woaHob
+	 r6PnDMDaHpRoFREPhWUGQe6ooXSSNEc/TNhg+7xBdOtgVZwkETnv2PcHeQmJW0JYQ9UCF
+	 ffWb/xKEoASlApfvVPh3MfBdmkCbeXFMJWd7jUxNvgMUpXSNRewX0Y/h8035WP7n38g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aOz/1UFL";
+	arc=none smtp.remote-ip=209.85.160.70
+Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A01D606A31D;
-	Wed,  9 Dec 2026 08:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A01D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874C0606A32F
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 07:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874C0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fP5hg87r
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AEE262021D5;
-	Wed, 09 Dec 2026 09:43:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796805795;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
-	b=fP5hg87rKLoSQeWTmSIHyj35LL0euTnsDwnbkc+7sWVe69zxodAjY86OsD/PV/v3AiIB4K
-	IKaSjrpvX3awVi0D1rdgr6zjWAB155jiX5lTXZERUMqO+eZTH7fgb49UrhlxH/DWyAX5oC
-	28mmcZSlv//PsEyJwnSrnzndbjHtUlhxD2DkQ0NoBRQtgFH8F2p/Qnx3eJMRN69lJj/NkJ
-	08viWgxvWR1OlAeT1EwbV9oQRU1R5euD1pfmBqg7wiGHtuo57ZM9Ox+R/1cnAhxcncimyG
-	nDB+iJgki3DCN0v+klKYdlYyUxVrI88WndWkRY6mXC+Z1rAnWkVbJxbVksA+xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796805795;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
-	b=KiyBZpW8aTfEBGx4fl5P+KHbRXEG3a0C7C2BStRTY9tizY6sE2aJYrW1zngi5FYEQsQzNI
-	ppNLZK+XVy9xbCqcu9DErm81p3H/suD5uznXjI6tlHvNqw803S8aLgcuOhvJZyzkath+QV
-	mBKWRP6FUXN7Udi1k/+rPMs8eOrEmuxb2bITiv/XxN2O9oGBghyPHLFp5CexKOfTU7fF6E
-	R5Bdd8YtEIOJiPnNeLVayLjz3FOI06gIr0YMubw48uCAx6UYSyfLGQ+zXsZVvnOMOzKX4Y
-	utdZn+rRpMyIWDTK6Qmsr55hqyRBoZ0bU07LaJnLbbM2OOMQFonw6Ma4frDJMA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796805795; a=rsa-sha256;
-	cv=none;
-	b=gyRH3LBFfF2hSzJfxWI8DiKf7euoMK1IQtx+p2eHvCeYRL4sXIYleM7gJFJic+wpvlb0uT
-	umB558mnTTaLBKSIsSBhikKf3sO8gHA9VR0KEwDD433lktJLEd0S0kd4q+G6NtfgudNHAl
-	t+GQTYdWbSDb34oxMPFfKTXccmM9EfHZpM+BrKX4RwMxXMYF45H2g88NEWiz58FVBDpWTO
-	NoumcNjx05rVV+A0hYQxO45uemol3OdHP4tzkcYNDIH/7MnR/qtCKZmRDwQMO4e0UoTbt2
-	lzgdWotGxy5pq4CLkMBRyyY4HBbsiBndR2F7Klm94WpJE0Z3ly2L5TrtUVGaiQ==
-Date: Wed, 9 Dec 2026 09:43:15 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de, 
-	linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
-Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper
- header and library
-Message-ID: <20261209-easygoing-pig-of-performance-7e1479-mkl@pengutronix.de>
-References: <20261207190025.3268261-3-mkl@pengutronix.de>
- <179680563498.3144.3916092785660013665@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOz/1UFL
+Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-4c89a0f0972so291954fac.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 23:53:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796802835; x=1797407635; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+        b=aOz/1UFL3miNIdDxMSMD/bFXq9g0Ii5r61Zqg53l77hPWTH3KbqQFLOt8nkG/kw9I3
+         U7T4/CVeaMsyjFRsLfZ6rkqT/u4X39vQiQqQ77188VH1DdK7e/s3iNPftz6IM+rGtxRW
+         YGau1Xn95mAUHuaIV2z7tMYg/HvcBs539TTwZwkee/1EnoayIsID6/d6wXnisD3x+m6p
+         V9DoEVNE1LVHWxXYP1vwI0+W2TMTAV6QYPr7GshtoSzTn+XSJqwQzmtOQNLFmXNKTMWp
+         uYUAA4Rv3RG1CwTyvggUehpjO+m9uwiIujvEldGG4wYEmYihTQdM3PgTtq+SWVRTIsGd
+         tXKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802835; x=1797407635;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+        b=JlTRdHT18MkAPvUlZWvlHao12NDXaiNNJxwVbVn07pHWxU/yKb/OE6H0Zyc/wX7tDf
+         xpncnFHgVzubPOTDhm1LHwt4iTgNHciQUIuJcSUs0dSOPceWniaAooNXa52wRGNamJss
+         lXnV1LipUiy28MPjaTmjzlS1a05WO9LeAuAIGZlM4o1x2mNbWWJcnUtntaXALb7kb92k
+         Uvpv0OhX1O21NMKW0amb0C4cUgajRF9ljfiPFQ7bW/283mPknFDwXCeMI6ktP0Jperzx
+         9ADhnbFm4QVcPTzQLsA/ghGtZQvtRSPsbpqla9KM3+0iWuSou2aUVOWLXVM4pylMakyG
+         LiVg==
+X-Forwarded-Encrypted: i=1; AL+hErHBzKoX5xVDQfqk2QMD6A/BJLpMHWikGki1qxW+bi2dhj7pL4FlYYPoT7DRQrN8tfWqApaPRJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0MIL+8nbPAwDlFl5/beR7S8s5jt+M11OfoH48MbBHNa4zPtvz
+	4WSd3Vut3jnI5sXmFJbCuTuumHpUq2BLEjDeV87+dVNSgn5fRA5oSYAF1U47stLGEoVDq+9XKBV
+	76kg=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,47 +71,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="semkhpks3ptkn6bl"
-Content-Disposition: inline
-In-Reply-To: <179680563498.3144.3916092785660013665@kernel.org>
+X-Received: by 2002:a05:6870:b2ea:b0:49e:59ea:71f3 with SMTP id
+ 586e51a60fabf-4f514c65531mr1052991fac.40.1796802835254; Tue, 08 Dec 2026
+ 23:53:55 -0800 (PST)
+Message-ID: <autogen-java-8fd83f72-7f69-4fc7-939c-834f4481f127@google.com>
+Date: Wed, 09 Dec 2026 07:53:55 +0000
+Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
+ receive path
+From: Qican Ma <goonsomeway@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
+	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
+	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
+Hi,
 
---semkhpks3ptkn6bl
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper
- header and library
-MIME-Version: 1.0
+Thank you for the careful review. The re-queue window you describe is
+real, and the code facts are accurate: smc_cdc_msg_validate() neither
+checks conn->freed nor holds bh_lock_sock(&smc->sk), and
+smc_lgr_unregister_conn() runs after the cancel_work_sync() inside
+smc_conn_free(), so the connection remains discoverable throughout the
+cancel.
 
-On 09.12.2026 08:40:34, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+I would argue, however, that this is exactly the pre-existing deadlock
+pattern the commit message already disclaims, rather than a regression
+introduced by this patch:
 
-Will fix.
+" The pre-existing deadlock pattern in the remaining smc_conn_free()
+   callers is unchanged by this patch and deserves its own fix."
 
-pw-bot: cr
+In unpatched mainline, every smc_conn_free() caller (smc_close.c:159,
+smc_close.c:171, smc_close.c:454, af_smc.c:1020) runs cancel_work_sync()
+while holding lock_sock(), and a peer can re-queue abort_work through
+the failover validation path at any time while the connection is still
+registered. The resulting lock_sock()-vs-cancel_work_sync() deadlock
+exists identically with or without this patch; nothing in v5/v6 widens
+that window.
 
-Marc
+The scope of the cancel added in __smc_release() is narrower and
+specific: v4 moved smc_conn_free() ahead of the clcsock release, which
+removed the lock-drop window that previously allowed an *already
+queued* abort_work to make progress and complete before the cancel.
+Canceling first with the lock dropped restores that pre-v4 timing for
+work that was queued before release. It does not claim to close the
+re-queue race, which is a separate, older problem.
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+It is also worth noting that the suggested partial fixes do not fully
+close the window either: gating smc_cdc_msg_validate() on
+READ_ONCE(conn->freed) still leaves the small race between re-acquiring
+lock_sock() and conn->freed being set at the top of smc_conn_free(),
+during which a re-queued work can start and block on the lock. A
+complete fix requires structural changes - unregistering the connection
+from lgr->conns_all before canceling, and reworking the lookup lifetime
+so that in-flight handlers cannot reference a connection that is being
+torn down. That is precisely the direction of Mahanta Jambigi's
+net-next series ("net/smc: fix clcsock lifetime vs asynchronous
+paths"), and merging a partial version of it into this stable-targeted
+fix would both expand the patch beyond the minimal stable scope and
+collide with that work.
 
---semkhpks3ptkn6bl
-Content-Type: application/pgp-signature; name="signature.asc"
+If there is interest, I am happy to follow up with a separate patch
+for the re-queue/unregister ordering once the dust settles on the
+net-next lifetime rework, since that is where the durable fix belongs.
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxkUnwAKCRDMOmT6rpmt
-0qpVAQDMiloM+S8wWWvu6DQR1/GCaSRHta0gfE7g+3i+jtC4XgEAlBCaEtD6tj32
-fLfeJtBuOVNIhtORk6s8ojlKD4yN7Qk=
-=ON4E
------END PGP SIGNATURE-----
-
---semkhpks3ptkn6bl--
+Thanks,
+Qican Ma
