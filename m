@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793636;
-	b=VEx43LXNWsL6UzFaB8bnHMnrvjXN1w75FAiwytuSqPd3ZFEBfCD9Yg8ro9xjc3OuMVUH
-	 kYFBl6vVoKXl0VacUeWvC3Nkw41KkKOzY4f2vSmoBIU+OG9kWjhI1z4iuof7YFv4GnZzl
-	 QwvWuAQqNYCL3DuEwEPhaZCSUmAPBAL1eFMcuLreFLqhlyKnOftsBELIe/6vnguCag19/
-	 QA0zZ9CC6xAsTYbX1pXyN/cDkk69dOZVqBwYLVk2BatEfGRpmAX2gK8pogn4Jrjymu/Pc
-	 CiV1lHrnk9BJm+TdeiyLJlHdLOMIVPTLAF2+C/52ytxXDDcq/NqN/foft4zb7r+vSwg==
+	t=1796793637;
+	b=VCKq+AY+1hTG7FWHnuynTInifhqnsQtqu1ZgoFlD24HJwiTCDRWoVrugF6VLDBw/5ZpW
+	 +O/axbE1jIg9UGf0czByS6X47GWbhbRziBwBSACkNEx3bevcIXCarQeuy/kOzogmGyQDa
+	 m6rLoq9AyL+at2IljZs3PL5VvvhXd6wz8vAxD/SVs5ln2XS50mU3afkndQpAuz2I5zneD
+	 EOpnv9lbE6HUAilGCqKbLvJOhkFTv57buddMhJMmRwUW9CWOPj4ytR6XZDs+bpN7tflxM
+	 EaHKeAwSwzl3fWJYROYIefbMCzOGnYzuM4qPnc/bqBzAcMWG/v86h11zcoL2xP6yogg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793637;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=n8qyYUqvPc5zzM2Mezz2A15l7CZ7qIkUvvgG/PVwfQY=;
-	b=k0iHZAMJzX4otnEkds0AHjWv5B2Dmx+VnfZ7ORvMSauViuMLcpKYNCBrPDuaiH3g059S
-	 B+eXnUMq+4hqCQXyAazUo2HpNah84K6XUsjoY+OelArajTaF3KMvM4VmuPo2ZPOgd6gJp
-	 gZYF53vHBCQQbci9UH9pch5pduui98i3lP8Wr/TCiwDN9k6UIv0puG1YmIP6Tk+dkQEqk
-	 s90pWu/6Ch9PUteXNSP84ExfDPj19nfp0AygN+BSNGEoitc59whUiijHQ6n4Xm0c3pdiY
-	 Db+sf/ySyn1eIHJiZN0siwns0XTPsH05kXidWzhW4VTs+qHEQoWU/pWwwhXpyDjussQ==
+	bh=xNuLd5USMsBycA2XBzYTh3rObrue2oMxh73baT0I5os=;
+	b=QG1Bvq7DRrK1RqmX9CcX1KUgzHhZElcLvDdLVOe8TNY/ePMFVxqX9olArfIUca9fjW9L
+	 I/mvwBLe9NlpXlmgglhbJ0loOa9tuf5tcXAiwLsdInexUssltP36L3OXCwgcQpAOPc0pN
+	 WFVyO8rtlbKdsVI+Ed9QR+mpkoqWLdgyTiDiAGeW1uDDCcvjGMdKqlTY7n0Htd9qIcDYn
+	 L9AmjEfdKFUVnIKLwEuQqECF2Z7CdZ8Z9Ne/jN3wF4kTD7MjepK0iQgJsSz2/hz2ac/jm
+	 OC6Y0pJTFzhcZKLjeVLXUC7tRO78D4ioh5B+9VWtQBFwdkjgGuz5y+SUgb4fhvQyoag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly+V4wem;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hjdp9/cn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179BC606A33A;
-	Wed,  9 Dec 2026 05:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A342F606A31D;
+	Wed,  9 Dec 2026 05:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly+V4wem
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DCC1F0092B;
-	Wed,  9 Dec 2026 05:20:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjdp9/cn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C641F0092B;
+	Wed,  9 Dec 2026 05:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793635;
-	bh=n8qyYUqvPc5zzM2Mezz2A15l7CZ7qIkUvvgG/PVwfQY=;
+	s=k20260515; t=1796793637;
+	bh=xNuLd5USMsBycA2XBzYTh3rObrue2oMxh73baT0I5os=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ly+V4wemuiu0sEY/9c5OCYZ0qBFHOg0gKdeVAIjCgU9RY4iWF/yh7vrhGDyJYFrio
-	 7hyC2gjuCoqLj20QECIjSpdpyNP5QYJBmm6/p+qD1ajrrtji8eUT2aDDau46gl8Jqv
-	 w1zDxPxdVV0uhhIB+GEmqgsFkmzBEF4wNpogv2mVBUrxmy0tL8i0Uz91j8JmRxp+TE
-	 +oBLxkjX4Fv/zR2elAs9kFHq3RYDO3lywcGlaJflANQPbwlpxy7ogcMRRPIjQz1vNJ
-	 Pm0zRBQJtbVWB3wG1RpTBfp5KVkmF9JMfJ6znfl9RHDK9BqFdKkgHrEcW93ECMYuma
-	 RNaT0kUi7E2JA==
+	b=hjdp9/cnGiOFyULG7p38u1L9tbQLYR4zJ50oOkp5V8MhwxV76vXlseMe7+NGThT8e
+	 2wUtjSTwoXrXmPjrFjOmEG/lk5OlzKL86VoNbRYlpazRBexUN0ILDfof0oEj6Ps/zX
+	 J6WoHrXqL4MrSMb+HaFjJrLHFnkzrVz31Fwo9Vk29xDNOCBgjZvHPd7pu0/mWglyB8
+	 1QSBcuTJPmsS0rwalWPgUf/klqWlpFTV5aK3LdX68Xb73eavyyTjfQIhT1gYILkKEE
+	 aZ5fn8mngt4lhzrbA/wf479zTbEvleHb+W3WVtTw6Tg4kEJTKdjp97Ln7SrVdFH81f
+	 3Zcn5Z7BMLRBA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C993808236;
-	Wed,  9 Dec 2026 05:20:35 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A163808236;
+	Wed,  9 Dec 2026 05:20:37 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next V2] net/mlx5: E-Switch,
- Size FDB peer groups for asymmetric peers
+Subject: Re: [PATCH net-next v2] bonding: roll back fail_over_mac if enslave
+ fails
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679363439.1636849.89118044660763396.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:34 +0000
-References: <20261203210604.4092532-1-tariqt@nvidia.com>
-In-Reply-To: <20261203210604.4092532-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
- saeedm@nvidia.com, shayd@nvidia.com, udar@nvidia.com
+ <179679363589.1636849.5301367438590514860.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:35 +0000
+References: <20261203-bond_fail_over_mac-v2-1-6d6c32ca65e6@kylinos.cn>
+In-Reply-To: <20261203-bond_fail_over_mac-v2-1-6d6c32ca65e6@kylinos.cn>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 3 Dec 2026 23:06:04 +0200 you wrote:
-> From: Uri Dar <udar@nvidia.com>
+On Thu, 03 Dec 2026 14:04:04 +0800 you wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
 > 
-> The slow path FDB send-to-vport and peer-miss groups are sized from the
-> local eswitch total_vports, assuming every eswitch that may pair has the
-> same number of vports. Per-PF VF configuration (e.g. PF_NUM_OF_VF set
-> differently per port) breaks that assumption: the larger peer installs
-> rules sized by its own total_vports into the smaller peer's groups,
-> which cannot hold them, so pairing fails.
+> bond_enslave() can change bond->params.fail_over_mac as a side
+> effect: when the first slave cannot set its own MAC address and the
+> bond is in active-backup mode, fail_over_mac is forced to "active" so
+> bonding never writes the slave MAC. If enslave fails later, the
+> forced value stays behind, silently changing a user-configured
+> option after a failed operation and affecting subsequent failover
+> behaviour.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,V2] net/mlx5: E-Switch, Size FDB peer groups for asymmetric peers
-    https://git.kernel.org/netdev/net-next/c/e1ab594b82db
+  - [net-next,v2] bonding: roll back fail_over_mac if enslave fails
+    https://git.kernel.org/netdev/net-next/c/27384b7d3df6
 
 You are awesome, thank you!
 -- 
