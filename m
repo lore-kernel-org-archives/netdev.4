@@ -1,111 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804290;
-	b=IPh/e7J1po2Sz0OT9APBYd/pb+NC2pb4T/BL1ZcjuM+ZFmK66cOmuU4gGwn+w6cEoK4F
-	 /d4KguD6WaSGa4odq9x2FBUZKVf06OLgnvdTG9Doj6gL4J0dxdwny9eZVPyyba3yE6e0V
-	 uZZgmlVGT7W7nNG3srT5IaOhdn33opco9nC4S5uFnbfEum55uouXgcwTHpFNnCZLNAn58
-	 QcqUxeCtyX5PBUSz5rgZp+8RpXpRYv2MlpHKbk+9kRK85bsvqEoG9SWNKJf+xnDCXLpCY
-	 C/Oc/No2UbqkhyXT1NNnzd/qXJMvUdEojIZM29ddvH/nHeZets4O5yM6xkjtp0ipPyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804290;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=+o818iwVzGw9bxNz2GkO8BEkBPg9sFQQt01u2bdqzr4=;
-	b=mL+a2DDUZx6OUf82FuhbDWIoe2th2A8igKu33cem1w+0CMuQ7+S4fEnolFMj9rJ6f5h/
-	 ohjqbV4bDpCP8E1zewTQJT07vTJhGeuxj0mWlN0SzWecNHTYIG41w29j48DeG+vfNPo8G
-	 Ic0l/5AZY+W02drXegkfJsNr7W++3OOyjDPr5jrnJtRI0HF8pjV/KQzundvhRYdT4cUQB
-	 iRgJA010V2FjvHEQr4/o4DYsAro5Ljh4fLJsGDHuxmNyVVqN3cb98oPm4bCrxnRbMkCDx
-	 1y1z4ZWm/KthpCyD5BC0NxYqNaxKsR/8qkA6wrjTeK6Jw4uDB1xhgDPykD1AvhRbFhQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=QZE3iRzd;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796804448;
+	b=pk19F6eLnkiAGmn14mabu1RtwFZNZUK+HGXAHqe65wsM+NV2hFYQztfGXqiY03OqdVsT
+	 NraJGyaTYMqMqvsOMA7bFp8CDdRGinPh3TpK90KgsikR+9erapJerjhKcJBqkIdJA5OsL
+	 sDUMYzqejTNVLK/ADbQblhQhLTYH5X9m0qrBkRMbJ0v3znXu2t/SASboHYUr/MFbc2P5z
+	 RloulWCn2vhKAsmkb1BIMVaGyTCWKaPG9/AGAIkeFdk9EucFT6hUEVqU7sQsK1bSFViGL
+	 73iuh70vh1+rgwNCJCcxrNnHa1/++2XKUK4onIttCv6m+RGzP19zyTxSK3BfSL3GgxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=81LTY2qDMIceMxqTO6xiukditUkJFMaXVtoHh53Ners=;
+	b=N7iggjLeLjdpQcRB9kEkxj3lQoRlyy0IB3LsvPPKktY6jZXRoZAgdOD2I6c/NSgA3AvF
+	 RYyNmQJs7A4owIr5T7GNKRUbPZFES17Dwk2ISOdw5PvOZnOkIQqka95N+TV/+XE2gwc56
+	 3eS1mJIhiXS6KcdzkOlxuyYKSJgnUl+uIbNhjKWZ6kX3gDK2tAJK5YGFQgqwVJc3xFARh
+	 Lqut2jqT0yMVlvfg2jdxC4IpCeZDKG3CdlvzJidMJdJAvs84WLjpUzLqlvX5zxV0Uf8/O
+	 7XkRfPmYr+jzJGgM1h5BPG3bDEUsxdh02Arhjh81kKBVU7P5cEo1hE4XbzpAwyZduag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8omYoRS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A298606A32D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:18:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A298606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C9B606A335
+	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C9B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=QZE3iRzd
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id BD3193F85D
-	for <netdev@vger.kernel.org>; Wed,  9 Dec 2026 08:18:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796804287;
-	bh=+o818iwVzGw9bxNz2GkO8BEkBPg9sFQQt01u2bdqzr4=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:In-Reply-To;
-	b=QZE3iRzdPB3K8DI6KMSsT/nuviPMu8CMhqN17HrGvQKhPTZ4gvdJy8z+2qNJA8RIT
-	 QXYCgzDBzHwuKq4gRSxvIgdzx199R6SX/rR4Ol2pgyZRtNmvIe8UaK83EELzkWhHyp
-	 967ZU1vZDNyZ2FGEIySfgO4zXrnVj+kyHdwuUvp6xXgRcdilXbziu67AJUoX+OXIK/
-	 XjtVUqk6IaN/13Q+tNaE38bECEYwnoBsyee6jFqUxECPm3Mp40Ll4ezXKLFvPqB/rB
-	 5fe1febxPc72myoXrbPutHMGuxtFq7EOtu8wqFmVHpJ/wDtut8LEZJT24C43YwMHvM
-	 ODccWGMmCqrd4hU/jHABEIu3el7skbKsjV/FWaPxuiXbI3g6e3LNYCgm9qSiWkcIlW
-	 jR1omEk1NQu5gi0FBr2TgtGiKt4tkPAB5DD2mlmXZV4eIXTrB2PAkiWBgpdosHJUC1
-	 6vj88h8A7fP9dkieOqQjbdM0lxiD5fISHGVt7TOMWgD4szqkLzJiomQtAaqR5Jjguf
-	 +zyI4aZ4kt326tfSrU7mze5lMpXLNdFSbNJbjRcQNtSopnWRI3MczPcB2Tb9xt1cBV
-	 BINUcHt1SgWwvCSXIUzmuEGG2qnkSinsm8SdeJmaHWXjnuZ/uWOdiIoHNm+zVahin7
-	 DO4WgGOld9H4qPYdgauj7N2E=
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b539474efdso172786a91.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:18:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8omYoRS
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67da564d9f2so824918d50.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 00:20:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796804447; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VuSK+EvYSMaqzG6A8IxbbJNMO7WE8xE+T2thdTk7LVJTVbm9SNbHH+W05+D3fc91a2
+         UsePHGb6y2/zMDUsIcU9zy460QwGmrM822DYJ1B7+jNi2VqN5iS8lYNvB2yB3uTKpPLa
+         7egHpx9mnYP4Vmjx6HcC/MBryEMHE2T8F95jN4F0jY8hXzYO0+HbX0Rj07mjzdN5Euqr
+         zQbaPiVQBx08l6lG0XNQ0Jj3bSJd8LneoQtwr9xMrLlzfW2u6647Xs1E60bzuSzM5GJf
+         D3K/ZT9SbFEZ8hPitKSUphcUZo/egpujC2owD5NRegL1Z6ZZK5lbnoOsx3TZcv5yBd+W
+         8saw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=81LTY2qDMIceMxqTO6xiukditUkJFMaXVtoHh53Ners=;
+        fh=tqPHzp7bYxSMqFmeGZW7XglouZG1Ve3e0MbrgY8k37g=;
+        b=EuXvnqHwtn3qGeBgqH+FdWH0PNZ6Ob/zo6vQrea4rfy0Q/G9Q0A2Es5UOfxwvuHY7i
+         QqI8NwXancBb4W+2fYX1OgE76+gCSF8YmpnvC0Y1wkiTnY8lkBnXnJnB1HvO6euLABe1
+         OBFtFaeS1v1I8hE0D2OBEX4B+W928nLWr4uzUKT99R3NMw6gTUHOjvq08IxFWUxDQkxP
+         fyOcpj1O5yM3a11lXlE2PRCC2fXdUhG31pXt1Ve7eNL0SBl+Jhobs5JePCGUBATYDUiZ
+         t4sFdbIN3o9JtUmpud+UunVx0MtdoVC1fyKlYj5Gia0wRFony0sp3GJUTBZcCImIh9w5
+         zdHA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796804447; x=1797409247; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=81LTY2qDMIceMxqTO6xiukditUkJFMaXVtoHh53Ners=;
+        b=E8omYoRS5IN5oNSPIMz78/oLuL4tKeDDZdmfQqw5QXq762ev0DlNRFx1wUuE1Ra/Xq
+         NbtnFz/iJ4GJbVWhGtIHmB+jVyRjWUB+ma3QNPQGG9GhY1yz/hTUhafg1DMT43itlfUM
+         zg06oAeCvjDX8CAv6+OF1GupzJ99IWaS8c/fr+r3HAma8n+OFJ+R78WhTE7rC+nF6lRG
+         Cemu2ZSntp/gmcFto0qGw9S32clVj6uEWVx3fmckB4CihQTg0E+gyeLTYAvHae5hkkUH
+         OjjRA4qAGXeO92rF07TmRjkP0aVidE6kwKqax2D1OQzwWJy0q1K4lZ3HzkQEr9cH9YsI
+         Yvtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804286; x=1797409086;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+o818iwVzGw9bxNz2GkO8BEkBPg9sFQQt01u2bdqzr4=;
-        b=ilCxIfXeJ5zEwPVJr6WE46I2p7qjG9GVOlMyZ2iseiuSo3Lj4YQgX571lrjzM+ZiWT
-         Q3bXU60xobOYxFSlVOfdTX2aw8KqFOLgYS5HLmTebi9CnyKmdsObJH6O0f1FPAnSjBJt
-         IYjuHW5QMNmKTePtyk1ukAdkBhmsW1jCmv+cAUYAEbOMyEyuofzU0qraWXFp8ji+R5Qd
-         LtwJnElMERQfQ8ZcqguUsLEqPavlOSnU6Ul41pfVW2w4nEKxL1dhpXOOW36e02nKddx7
-         iJM2Faewym5WEHS2neDaE7pryfgVWRB3+GrwPMAXUhAbiE30oGdKJoa4xZYXcB4EqWdx
-         LvKg==
-X-Forwarded-Encrypted: i=1; AL+hErGxdvL8Aoq9T7FBfqu1brYBXdP9WyXvKfuzEzP4DciI6ApZhaZgOpjQXuNxEsrewOlZ0xlH8ys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8NnsVJHCKdV8MCUCI7oFv/MBVS4AjDpbsHG01NMUU09rBGUKv
-	91myrRJV9tL4hAyxFD4EfUE2cwPxBhCYnOpmyO3ey7APVwsE0l0sujM29zDelXxzHs1AexyyDjQ
-	xkS4MN3GwMNRGfk3OnWVKylaaYshiZEoBD9BbBrhlM4SEbYn9XaCuXDYjZTwYR55xewVk7ITFig
-	==
-X-Gm-Gg: AZFdTZfmweNHVl6UPVQjyg5T8M4P8KxYOU+AuprKngxY+C6emTj78hu9dNI/JD4W4Pq
-	6hiF2Yhql9qhK0mjTIvkXyUyhwxpg09+mzh41gn2yW8PkZ524KGzHcWufp8qBJg1Ofru7ZWoISh
-	AVn7nWUTeiLZ0WpY6X/4MgumuUgfEanx5/xL/k/ETGPMd3nWXBIF9Y94w0IcvLN9DLKIoebl0R4
-	vn0WkSclPyPcxRTsCuF2kalQ0WpFeq9fwIm6v/upol646FZ5mLFQBh2AoVwY4MQ4noaUSFqdkOP
-	XEpgNhD5LzTumyW0WW3D6XdjOudv4bR5kZfp3AS1H4NzQTmjLIzS6sa9OY6CnP15wZo8f/vE6be
-	hqcYr1/8/KfbyHSM6SIXiWQVnHsXiGfyX0vQnujyK4En5wyVT5t3egvVSD7pH6uier19Yr2CHXu
-	vikfg97GE74RvmlzGwkvrG/AX/gUUGpfDS0LLpHS4Cz7V3pb240tJ/8rgf9MrttqgxZ0PB2TZIV
-	rQgWkJz3dhU+laYNFqbY0K+4bXs2LlEEfByZVLbeJ5EbQesKjoI+QXTcdz2ZwVrfjY8flYTGlk=
-X-Received: by 2002:a17:90b:1dcf:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3b87f8e4a55mr1236711a91.1.1796804286254;
-        Wed, 09 Dec 2026 00:18:06 -0800 (PST)
-X-Received: by 2002:a17:90b:1dcf:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3b87f8e4a55mr1236680a91.1.1796804285952;
-        Wed, 09 Dec 2026 00:18:05 -0800 (PST)
-Received: from localhost (2001-b011-2008-63d2-a828-5e5d-46ef-345b.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:a828:5e5d:46ef:345b])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b87167ffc9sm1136614a91.1.2026.12.09.00.18.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:18:05 -0800 (PST)
-Date: Wed, 9 Dec 2026 16:18:03 +0800
-From: ChunAn Wu <an.wu@canonical.com>
-To: "Ruinskiy, Dima" <dima.ruinskiy@intel.com>
-Cc: pmenzel@molgen.mpg.de, anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH iwl-net v2] e1000e: add Dell Pro 14 systems to disable K1
- list
-Message-ID: <axkOu5fb0pSnve7K@an-XPS-15-9520>
-References: <20261209011831.445883-1-an.wu@canonical.com>
- <772a18fb-ba5f-4929-bf30-29f1d15218bb@intel.com>
+        d=1e100.net; s=20260707; t=1796804447; x=1797409247;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=81LTY2qDMIceMxqTO6xiukditUkJFMaXVtoHh53Ners=;
+        b=DAv+BioEDQvTANTyJHZjjWvP9VpXnbJhAtiuQnMvcLCFqZQwSjEup+BKS6IRdhYOBx
+         eLnb6QI0CK+HFa6yEme4B5a63vOm6pU0cd5Dv2FyNtwBjfBQpACC6Eo9kwMZ8dkohTod
+         XKP15mXZIcaSQSwaHw7oIWmMVDvkbeOn/RN5uVjbGn4Ah67BVynC+ZX0J8vtt4pLf4IC
+         16i03ZQtqY+W+1Vf1BxO5gjEoRoAW1rOXN6MXpBzJ4gE5i3ZPn7eek2gzrJYjyaPJYK4
+         0xR/zYJCPg5Unkbfg4aFw5tmoYlLujurakU3OKArW5Qh47rEBIV3Ga7DQl+aEtmI+mIT
+         gY7g==
+X-Forwarded-Encrypted: i=1; AL+hErFgewVP4Bjv3C5SsH/cP+GMsdZTNuNO1mlWTPoxI20GJcy+FxdexCHMJun36ipOBYKvRa/PNTk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9teWIffFRoNr+K5JBCbvZV8OtUz+wljOw8IEJSlWG16BLTjWSv
+	86G0R4idiXz4A+JbpZGr1X/HXOr8tRjmJ8+fO+0GX04jcw6jwiwHgHsjq/W3byBzCSd4oNpLX2n
+	q/1xO1oTEz7+dltuxxp/KZzTisdkf3oM=
+X-Gm-Gg: AZFdTZft+WnIwxqzjUph8jQXevrOHPpybnBsNnLDs2Nt3zgBeV4hFb53Cru0W3wlkf3
+	6EQsQfKcUfhI3oUHF6EMeR4MrusxyXNRy8x9aGGTB9Pc+bvVIk0aEzJnXA0evijmqOEhIyk1AIy
+	BN5FXspkGgMO5oBzbb1C+WalgL4xWjx3BykSu8xUv5NLkRxWBCnGpop2u5AJ3N2xPfjATJWa+No
+	MXTxGB/JgF6TG/HoeGbg0NDlR9/p9kmELjbS+PteTX4XDqUEq7N5MeJ2kZrwNAli3Gu/OYeYIH3
+	K53TZy8p+f5R1odJxNxsubYL+ctKn91hO1kdafJqJIll3mZ9Pv/Ke1AiGGQZVnjHPDHs47fd/gN
+	fGX18mUqUFZ76G5PC9bGfO1wCcccIrXmydYw/nz6zd9W9pBXNe9rgJWa34YeSr2Av6dgUOX4YoG
+	WWiWDW+9Zu+ypFnFK2F4fhfgTNEZ+06Ogf9e62E1+m5JsZ0JQ5SxDwHvnuv7CEeJ0D9N/RNtmD8
+	xN/bvvgyjXezDfUBuef+/zAM0R32g/zd+aISR8=
+X-Received: by 2002:a05:690e:13c7:b0:67d:c167:18da with SMTP id
+ 956f58d0204a3-6802dad938cmr1005291d50.21.1796804446911; Wed, 09 Dec 2026
+ 00:20:46 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 9 Dec 2026 00:20:46 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 9 Dec 2026 02:44:15 -0500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,29 +109,176 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <772a18fb-ba5f-4929-bf30-29f1d15218bb@intel.com>
+In-Reply-To: <axiZXDT3muhpVkrU@makrotopia.org>
+References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
+ <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com> <axiZXDT3muhpVkrU@makrotopia.org>
+From: Gleb Pesin <dormancygrace@gmail.com>
+Date: Wed, 9 Dec 2026 00:20:46 -0800
+X-Gm-Features: Aa3M54pQBnSbRTfXSeJqL4MknIvJ2fd10Mj-WiVM5T5lbzfAglhEOUNul03CN18
+Message-ID: <CAKb52UTEjL_7eb9R85dArtksyQvq1y5gp=TYShC-szSCZn1Tzg@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
+ embedded PHYs
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Qingfang Deng <dqfext@gmail.com>, SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	"Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	=?UTF-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>, 
+	Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 09:50:32AM +0200, Ruinskiy, Dima wrote:
-> On 09/12/2026 3:18, ChunAn Wu wrote:
-> > On the Dell Pro 5 14 P514270 (Nova Lake, I219-LM [8086:57b9], BIOS
-> > 0.1.23, kernel 7.3.0-9004-oem), the onboard Ethernet port does not get
-> > an IPv4 address by DHCP when the cable is plugged in after the system
-> > has booted. With the cable connected before boot, the port works. The
-> > vendor reports this on every attempt.
-> 
-> Nova Lake issue was traced to wrong settings and should be taken care of
-> through this 2-patch series (without needing to disable K1 completely):
-> https://patchwork.ozlabs.org/project/intel-wired-lan/list/?series=535519
-> 
-> Could you verify whether the patch series resolves the issue on your system?
-> 
-> Thanks!
-> --Dima
-Hi Dima
-    I will give it a try and get back to you ASAP.
-Really appreciate.
+Hi Daniel,
 
-BR
-    An
+> Did you actually see the shared init failing, ie. are you sure the
+> retry is actually needed?
+
+I found no shared-init failure in the WE826 logs and have no hardware
+case for retrying it. I've switched v2 to phy_package_init_once().
+The package lock covers the sequence and its return value, so a second
+port sees the same MDIO error if the first port fails partway through.
+
+I've also moved the driver under drivers/net/phy/mediatek/ and used
+match data only for the BGA variant, as you suggested.
+
+Thanks,
+Gleb
+
+
+On Tue, 08 Dec 2026 23:57:16 +0000, Daniel Golle <daniel@makrotopia.org> wrote:
+> Hi,
+>
+> see my comments inline below:
+>
+> On Tue, Dec 08, 2026 at 08:33:26PM +0000, Gleb Pesin via B4 Relay wrote:
+> > From: Gleb Pesin <dormancygrace@gmail.com>
+> >
+> > The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
+> > tuning values that depends on the SoC package, written partly to global
+> > registers behind PHY address 1 and partly to each PHY.
+> >
+> > Add a PHY driver for them. PHY package state makes sure the global
+> > registers are written once; the sequence holds the MDIO bus lock across
+> > page selection, restores the page on errors, and is only marked done
+> > when every write succeeded so that a failed attempt can be retried. The
+> > per-port part uses the phylib paged accessors. The package is taken
+> > from the SoC information.
+> >
+> > The tuning values come from the Ralink initialisation sequence used by
+> > OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
+> >
+> > The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
+> > have not been verified.
+> >
+> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> > ---
+> >  MAINTAINERS                   |   1 +
+> >  drivers/net/phy/Kconfig       |  10 +++
+> >  drivers/net/phy/Makefile      |   1 +
+> >  drivers/net/phy/mt7620-ephy.c | 175 ++++++++++++++++++++++++++++++++++++++++++
+> >  4 files changed, 187 insertions(+)
+> >
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index b6331b007ae7..be89e141c5c8 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -17057,6 +17057,7 @@ F:	drivers/net/phy/mediatek/mtk-ge-soc.c
+> >  F:	drivers/net/phy/mediatek/mtk-phy-lib.c
+> >  F:	drivers/net/phy/mediatek/mtk-ge.c
+> >  F:	drivers/net/phy/mediatek/mtk.h
+> > +F:	drivers/net/phy/mt7620-ephy.c
+>
+> The driver should be in drivers/net/phy/mediatek/
+>
+> > diff --git a/drivers/net/phy/mt7620-ephy.c b/drivers/net/phy/mt7620-ephy.c
+> > new file mode 100644
+> > index 000000000000..a07d1b47bfda
+> > --- /dev/null
+> > +++ b/drivers/net/phy/mt7620-ephy.c
+> > @@ -0,0 +1,175 @@
+> > [...]
+> > +struct mt7620_ephy_shared {
+> > +	bool bga;
+> > +	bool initialized;
+>
+> Drop `initialized` and use `phy_package_init_once()` instead.
+>
+> > +static int mt7620_ephy_config_init(struct phy_device *phydev)
+> > +{
+> > +	static const u16 local[] = { 0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313 };
+> > +	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
+> > +	int ret = 0;
+> > +
+> > +	/* Retry failed initialization; do not retune the other active PHYs
+> > +	 * when one port is reattached or resumes from power down.
+> > +	 */
+> > +	phy_package_lock(phydev);
+> > +	if (!shared->initialized) {
+> > +		ret = mt7620_ephy_init_shared(phydev);
+> > +		if (!ret)
+> > +			shared->initialized = true;
+> > +	}
+> > +	phy_package_unlock(phydev);
+>
+> Should be done with phy_package_init_once(phydev). Did you actually see
+> the shared init failing, ie. are you sure the retry is actually needed?
+>
+>
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	return phy_write_paged(phydev, 0xa000, 16, local[phydev->mdio.addr]);
+> > +}
+> > +
+> > +static const bool mt7620_ephy_bga = true;
+> > +static const bool mt7620_ephy_qfn;
+>
+> Remove those two.
+>
+> > +
+> > +static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
+> > +	{ .family = "Ralink", .soc_id = "mt7620a", .data = &mt7620_ephy_bga },
+> > +	{ .family = "Ralink", .soc_id = "mt7620n", .data = &mt7620_ephy_qfn },
+>
+> Keep it Simple:
+> 	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
+> 	{ .family = "Ralink", .soc_id = "mt7620n" },
+>
+> > +{ }
+> > +};
+> > +
+> > +static int mt7620_ephy_probe(struct phy_device *phydev)
+> > +{
+> > +	const struct soc_device_attribute *soc;
+> > +	struct mt7620_ephy_shared *shared;
+> > +	int ret;
+> > +
+> > +	/* The integrated MDIO bus uses the hardware's base address zero. */
+> > +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
+> > +		return -EINVAL;
+> > +
+> > +	soc = soc_device_match(mt7620_ephy_soc_match);
+> > +	if (!soc)
+> > +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
+> > +				     "MT7620 SoC identification unavailable\n");
+> > +
+> > +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
+> > +				    sizeof(*shared));
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	shared = phy_package_get_priv(phydev);
+> > +	phy_package_lock(phydev);
+> > +	shared->bga = *(const bool *)soc->data;
