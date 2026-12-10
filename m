@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911566;
-	b=o9OpADRjp73iXvNJtKGQHL7B8aubrztTssQb4vf885Ap/54609bEhXyhB/p982jUW4Aw
-	 RU7JTXgCUjX4mpHoC5ifhTa42145BCeZnP1nvAehY5u+9/aSRHRPi6LdKcfg5a3uUEZqr
-	 uAJuG4QYO5VO42a1hq/LaCrcPyeRega/Y24ZmisQ0n9LJmM7mV+2vNynWCih8BKcEBAfC
-	 NgjToEkBrqSbV+0Cli7LPhtikP/BmeN7qkgcOL5XqIUx7bpI6+bJMwcY+O1JZA/Gn7UMh
-	 Gcb9UbtM07o8H2KFX7huocZEs1iWJQuEkImViSwB+y4A7jpYH4bvlfBMv8hQbbn8qvg==
+	t=1796911766;
+	b=nO78tMKzArS0DcqkqVg+tZ2OP0q410guLCmdtXz0VYai+KVbOy+ZX07kybWuUsbdr4j+
+	 4FPMK0wuh9oKRAL9HqbdgTWp5z0pi87ulUttASgXZHC7wID6rF/xZJGZeoFwyyWDGnN7b
+	 bukKmQmdQkZAuJmHITE4+3+flepx30Q0i6+M6DL8a3KqPRGM7JwYy/G59H2chBr0skc0u
+	 c+EPQbhetxdtXeSttJJJ56v/sXs6LPnjBqqH4qHaueVJiE3H7DYrKhVRKSuRr2hVR634g
+	 cmHCUcQvqeuziUSwCl+RSYyWKAtcWDB2aTcBFQR6plLVtDDxma0/0neJkC8YdDOus4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911566;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RPwx9aUBh/VPexBj4aVpwHJYaZmYst1E1Vv2JwJkgcc=;
-	b=fDNClKkFdFjLSWHRazcCd0wp1zMyko+JLkCTkCgbyrEhl34Cy3LEwtI45mY9PQN8irXx
-	 eOjAOB3+7OWFGDn5Rr6W37tu/b9etBgyjGte9NF+1lQ2moEbEPOUNsKz3DJBJuQ4iPXFu
-	 VQEQ3VPMmyhDqB/tQaITwQOG/djL5DDIe+qXG9n85VZ2gyXSaTQbpMM+vgBzjotifZl9c
-	 +TvIAQ41ma8pZUc7b9Fubycksn6UXvXSd0B07nmuS9EsiEiWqfVrRXLbx3xdn1BwAk9XR
-	 4d6sEoWWPJ5v8Kx0kRuW2VfZTOKEeAryKlMUhwimqXK4FPP7cVP3m0qA/IMUfZicnUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911766;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=ZroJI0XjM3Lnj+cmIAtR7avNt3/0zDMuttu/w8mxlXm0I9Sdd2UieRRWHTgjvc+gbiFr
+	 6IG1MBl0VitPjD3bJ+zVHyNsPD3Td21KNPLdKX2JA8J6t7bP37dv5GlFCnv/DKS886YSb
+	 SiXwDtZEw9hjtAFqPdHQDuoDJoKCjzu2HUCXNeZj4jXom+4v5wQXVxNfs333dZLYqbB8Q
+	 F1RUv6y/KAlopveJCuNzLoaRb0K6jmyNWBxpTq/aTPhDOd6zog1EbnJroM0BOEr7Jdhq8
+	 5oaG5d9AovOoRbv/AsFT3HEMW0C6s/nAJnSZoqvDCX1ySg5bXpobN6R6e9TsTd0mMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TKLRXCtZ;
-	arc=none smtp.remote-ip=95.215.58.145
-Received: from mta1.migadu.com (out-145.mta1.migadu.com [95.215.58.145])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b18Vr4UV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCAE606A329
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCCAE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE74606A329;
+	Thu, 10 Dec 2026 14:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TKLRXCtZ
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SbFkouCs/OtwGBwCdI8vDIuUg8enVQ58iBsTUJYXLSs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796911562; v=1; x=1797516362;
- b=TKLRXCtZxX0qbGmXxjvxTwUBGT8AA+KIRqkM8u0enNDwHCX+TJLnh1spbGg/nAk8TXoXhBoK
- 2PqCvbbeOJ+aPwOcAYyEsfDFZl9pHDI7FG+FuvTWaGyN35yqjGLiIZs1dmTsHXZm+s8sZDqUYbC
- ehitXztUf8wzH3eB+/BfEmJo=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0858b47c8b779bfc;
-	Thu, 10 Dec 2026 14:06:02 +0000
-X-Mizu-Trace-ID: 0858b47c8b779bfc
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6b867455-4ae5-4b85-abe9-378f2715c381@linux.dev>
-Date: Thu, 10 Dec 2026 14:05:57 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b18Vr4UV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735E31F0092B;
+	Thu, 10 Dec 2026 14:09:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796911765;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b18Vr4UVC6Y9+apaAr6+XFGszpm32gnCl69njhzCOxc5DTLM54GJ/Q9RGOAesYyGA
+	 SjwJI+ZGwl3Bb81eBibC7wHPVAp8nUoj8RaHkkPpwRIXZ7EflcdfLhZuK/jjBnq12B
+	 z6L/gJLsPLbMg2v/yNYuBZ5pazxfTAC20yqYwZ75EFKHq4Q7zdGTHb/QQN/jja647Y
+	 2TqiGASbYmJak2m2/cB4QDeDUYmMTYW7YSwyKovsEOmlyssTTHu3Pgb+uOCJyWcXM+
+	 Swk0EYM+iec7Z1ywMsMkg8bTmJzo/CZrm0CcmJIKvR4+ExxoB4OIhOsd3wtgR6gPtA
+	 ZA1VVOKwp2aKg==
+From: netdev-bot+sinfo@kernel.org
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, Daniel Golle <daniel@makrotopia.org>,
+ Zhengping Zhang <zhengping.zhang@airoha.com>
+Subject: 
+ Re: [PATCH net-next v26 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Thu, 10 Dec 2026 14:09:23 +0000
+Message-ID: <179691176399.3307.15082558715906523796@kernel.org>
+In-Reply-To: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
+References: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,115 +76,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: phy: micrel: init PTP state before registering
- the PHC
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, netdev@vger.kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, richardcochran@gmail.com, stable@vger.kernel.org
-References: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 12:50, Yuanfu Xie wrote:
-> lan8841_probe() publishes the PTP clock with ptp_clock_register() before
-> initializing part of the state its callbacks use: ptp_priv->phydev, the
-> tx queue, ptp_lock and seconds_lock are only set up after the
-> registration returns. ptp_clock_register() makes /dev/ptpN available to
-> userspace before it returns, so a clock_gettime() or ioctl() arriving in
-> that window reaches lan8841_ptp_gettime64() while ptp_priv->phydev is
-> still NULL (ptp_priv comes from a devm_kzalloc in kszphy_probe()) and
-> ptp_lock is uninitialized.
-> 
-> Trace from a v7.3 KASAN test kernel with an unmodified micrel module,
-> probed on a virtual MDIO bus. A test module held the probe thread for
-> 2 s right after ptp_clock_register() with a kretprobe and called
-> clock_gettime() on the new /dev/ptp1 from userspace in that window:
-> 
->   BUG: KASAN: null-ptr-deref in phy_write_mmd+0x2b/0x80
->   Read of size 8 at addr 00000000000004c0 by task trigger/87
->   CPU: 1 UID: 0 PID: 87 Comm: trigger Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
->   Call Trace:
->    <TASK>
->    phy_write_mmd+0x2b/0x80
->    lan8841_ptp_gettime64+0x52/0x100 [micrel]
->    pc_clock_gettime+0x99/0xf0
->    __x64_sys_clock_gettime+0xda/0x160
->    do_syscall_64+0x116/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> phy_write_mmd() reads phydev->mdio.bus at offset 0x4c0 of a NULL
-> phydev. On a kernel without KASAN the same read is an ordinary
-> NULL-pointer dereference; only a KASAN kernel was run.
-> 
-> Move skb_queue_head_init(), the phydev assignment and the two lock
-> initializations before the ptp_clock_info copy and ptp_clock_register().
-> They need only ptp_priv and phydev, both ready at that point, and need
-> no unwinding on failure, so the error paths are unchanged.
-> 
-> The ioctl paths for PTP_EXTTS and PTP_PEROUT additionally read
-> ptp_priv->ptp_clock, which this patch does not touch; it is still
-> assigned only after ptp_clock_register() returns.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Fixes: cafc3662ee3fe29a0027e0a947e6c6493cccaf60 ("net: micrel: Add PHC support for lan8841")
+Hi!
 
-It has to be short format of hash, cafc3662ee3f
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->   drivers/net/phy/micrel.c | 12 ++++++------
->   1 file changed, 6 insertions(+), 6 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> micrel module built from an unmodified v7.3 source and probed on a
-> virtual MDIO bus answering the LAN8841 PHY ID.  A test module held the
-> probe thread for 2 s right after ptp_clock_register() with a kretprobe
-> and called clock_gettime() on the new /dev/ptp1 from userspace in that
-> window, producing the report above in 3/3 runs.  With this patch applied
-> the same test gave no report in 1/1 run and clock_gettime() returned
-> normally.  checkpatch --strict is clean.  The lan8841_probe() order is
-> the same on master b83b037f934ea2bc, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
-> index ac3a12d0e088..4954e702a186 100644
-> --- a/drivers/net/phy/micrel.c
-> +++ b/drivers/net/phy/micrel.c
-> @@ -6071,6 +6071,12 @@ static int lan8841_probe(struct phy_device *phydev)
->   		p->func = PTP_PF_NONE;
->   	}
->   
-> +	/* Initialize the SW */
-> +	skb_queue_head_init(&ptp_priv->tx_queue);
-> +	ptp_priv->phydev = phydev;
-> +	mutex_init(&ptp_priv->ptp_lock);
-> +	spin_lock_init(&ptp_priv->seconds_lock);
-> +
->   	ptp_priv->ptp_clock_info = lan8841_ptp_clock_info;
->   	ptp_priv->ptp_clock_info.pin_config = ptp_priv->pin_config;
->   	ptp_priv->ptp_clock = ptp_clock_register(&ptp_priv->ptp_clock_info,
-> @@ -6084,12 +6090,6 @@ static int lan8841_probe(struct phy_device *phydev)
->   	if (!ptp_priv->ptp_clock)
->   		return 0;
->   
-> -	/* Initialize the SW */
-> -	skb_queue_head_init(&ptp_priv->tx_queue);
-> -	ptp_priv->phydev = phydev;
-> -	mutex_init(&ptp_priv->ptp_lock);
-> -	spin_lock_init(&ptp_priv->seconds_lock);
-> -
->   	ptp_priv->mii_ts.rxtstamp = lan8841_rxtstamp;
->   	ptp_priv->mii_ts.txtstamp = lan8814_txtstamp;
->   	ptp_priv->mii_ts.hwtstamp_set = lan8841_hwtstamp_set;
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
