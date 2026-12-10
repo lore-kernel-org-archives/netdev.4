@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914694;
-	b=fGFVpNRMoUk3yWs/O/CjJkdXVO6gVW5hwxxaJroFOSfFziRdYzMnMOQ65vUIXsIQpa+c
-	 U1EXzphPUhq+1/Ai/PxKtrhgH4GnnYulQOYQJA3i9278IWxYhTI8yDF6hxZmlGJQsP+bI
-	 NbiYTYBCJLX1v6ndleCClO1X4L3PR32y3m5YMNEBiWtLeVkvFxA0MZuAZ2zLr66R/Tfh1
-	 i3Q2+wHNWTABNkAzdQ0goVkKFj+bAP+SjZHHXmjVTFJIl116TSx5rJYS+E0JlmPL8toir
-	 /QEXEg9h31SQZJwEhUmg4X4bVkKhCtLpXbBQVEzgH2DoqmhsvqPcludhBumVHFhewxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914694;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796914730;
+	b=Iqzp/gVMxn7V990XbnLxQkOD/P09Yg+swo7jBRvi4IFXOMssv2mQTYQUiaRsXieF0s8V
+	 sST3ade3JQfw03sU+4ey7qElXp420xYh/v624HLvAN0yN3foWXVjQxKX8nRv1NxdEqHhj
+	 uogrvyCv6W1WxdjUWjjdt0tH1vb7u26Ux12O/GFVWzHCZpGcKXSwbtxVk1qaC++xPox1e
+	 WmCBMSjmwGx7iJsADpTiddHg1/eBtMJ60uHcYckUt5gmtwwMOM0VQrPtDim1wVNfcYkJD
+	 xwBa4Ui0vce3gK55wr/ptxNeSGJGhVhgf0WcLmNEv8mT89Z0p5SaZInaPd2K8MF0s6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914730;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=UgPb0GBPpwtLSiu+T124wswvQ/933allOEIz9GruOkQ=;
-	b=ovp/VP0M7+Mss+qgToCB1o606vTNN23PagSHPRIpvAU7EyVKf7CzU0jT6yDkaiC7dl/n
-	 RMtUvUhlqWOnWY6FVfth5eAI9wm1BvSpgoOIffOeRt1PaPGj63Xg4c7YHfCMDH6ekamVr
-	 69iJ8xypGZwbWw52d6H2XL4TqeSnQmj4b0/+tKyqeWn6Kx9NIv2FonNN1qlAN0jQJjmCC
-	 zb2l415sPzDDp2ctyrJtfBdPrrPf7A4YUppU3e+ijjQrLnC6HL0cFVXFGKWuaywOJD7Hx
-	 l1aWrvFhJHOEuMBgwH8Rs8gdbr28TW82yDgnhKnX7rhGK45SCdBsbZDKNUC6snuwUzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FJ5eLqW29eWtkogf2bxN1JKlgalGEyjwg8oLBzTLojc=;
+	b=Ee3aJbjHCPINq4EX7TVMkrKsmh6y1BHvUJLTbmgNdmMUpoTypIl+/v0zsQn8eOb7hvZ0
+	 G3ABzPUsiZnWG/4rY0nSDc84RfSQf/HSAJhMBoMGvDd5Hxvfia02bSESumBN5ITGCUPQv
+	 +yzPSdaiK/yBWFMTjY8IJQ2iKQjrHwL1xOFNW+R9uncdnEEab1F7W+wE8WuSlghan5gqV
+	 /DudtuDSIXplPiFDVxFFjf7SxjA1qn5hOAmOktiluqY5d2MQtj/PZELJlngcZHksbOhat
+	 K9EDmYQfqp/7UmGROsBn2d+9ZTVTzwk6cUeDAv6k1bJQUnQDLSD8Qcy3VywVJtW1IXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wl5UrBPC;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w161y6kZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B540606A687
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B540606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113EE606A6BF
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113EE606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wl5UrBPC
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so18653765e9.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:58:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w161y6kZ
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso476590e87.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:58:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796914728; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lqzEeDC14bWwVHQvw9XsqVI852QK4jm1h+yMmQQa2FoNd7cdL3Q6MkEQgoplV9PiSY
+         STiiBlucV+DzE25AZdx+n2qZyTBfyTdvdSwNNF5sd5TgyIlNc1mfZGzsb0rmlEplZyNE
+         kR0ITm6Q7zaSUAsuG1EO5EYdEGt31Gxvgx8qyHYWctZ0o9elsF/Rs9TLj0VMCbMh/NAi
+         IWN7djq4TarrpSl9R8HkPFeZhFciSF8IdqKnq3UNkoxxHvZxWVBG1W2VJZb/xFMY6ERi
+         WrCF9TLBmeGZfUDZOQr0WOPc6G2lkarrjtUiGaiJ2MymhztszpIM52auPLuNx9RUTlWv
+         ySQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FJ5eLqW29eWtkogf2bxN1JKlgalGEyjwg8oLBzTLojc=;
+        fh=brmXnVQrK+4JxaoWI1/xlewfqazf7h/9ZxpmLHfqzog=;
+        b=f11kOH0RGk0bzx7XSuvlgzPJssqtFhZi7vDAe79OcegP5DXcQ/EuDiEkWQhGC4vivR
+         DV+9F8s5u6EVjZxgdsowDg8tf3q3NLFFEARr/17UE4HYan+vlQAdUy3llA03Vf+CcgsZ
+         qGQx+mp43lhsz5xugYhoGaRFQaId+F/jyU16ZsvfoMJlmUdPRRQeYFbC7EfOJPKnrMyR
+         R89hmRnBHjAzA4DuW1WC2tTIZXD482fwB7gBx5xZLMXj7wTaWW5PNfeqg84P7JSqmCAz
+         ra5R1h6t1yW3SlFC43XBtL/5A7eSc6HAamdahFmqJ+Xc5pjRhPM93RSPyir2hXlP1kbV
+         pqCA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914692; x=1797519492; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UgPb0GBPpwtLSiu+T124wswvQ/933allOEIz9GruOkQ=;
-        b=Wl5UrBPC2dTq048fxxq71p1ieb0oNQB7IZGGxN6N1WAHdb+HRFjRTA4ct3OS2+BxDF
-         oKA8pGrDlor2Ex4f0jJaCpjlcuKAZ+WgRaMiBZHG8CfhZshPtlxSdtHe9ymtfeyg6OPE
-         bH+Wn+f4KQBMbb4B8wOoJcU9wWTHNVb7YfIOzFxDkW2Gnup2NHtVxOTPfNjWgw9mY3vO
-         3FidbfF2T4LqAIMbqxt28EEPXiI0ozUWrW+OvKrkXOl7utIbnceyAcX+OrOCJEzONzFU
-         cP3ADvK2BglAdPhkmRp6UNU/QVr35xhTDaFC/DmWWG+A7DlV7bbS6rc1REWEGnup5jYz
-         WcEQ==
+        d=gmail.com; s=20260707; t=1796914728; x=1797519528; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FJ5eLqW29eWtkogf2bxN1JKlgalGEyjwg8oLBzTLojc=;
+        b=w161y6kZxW7mxyWp5cpWys03W/tgqi3z3KNJh8aEwSptHmUYMmgit1go52X9ee9N5b
+         rmffIMNZn/mjtTjDZuixEUkTstvgHncxjOeK9zjl8RzxaSZxA4NheGa/dwKLaVrN0f/t
+         fAQ6X7jEj/NaEjq51v6QfkqM4LwKIkyAnkLrN1lZ3/O9hYMiduLZ5UZYxNjFuWlFt6ii
+         dEM/E7ehpqwIVvPrSsp/iTr6iornb0r/pETqcwHXwQ7xfN8abj2yGnwtxb1xwUwF8Q9x
+         CKwkTKossBhT2w0nIweStkkeLEd3fZl1CrLDcFnxs+D3as+0b/NTO8fDwItYcsDoo48i
+         5I8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914692; x=1797519492;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UgPb0GBPpwtLSiu+T124wswvQ/933allOEIz9GruOkQ=;
-        b=aHJM+M039tvlHHtvO5Fc0uNYKLH3UsBcnDsXPumLsGg6Jd/C/78N65CoZcPLlEDLmP
-         4+xlZDXz4CToDDE+wicvR8NwBIh3tGMpp8qygGTB3dTXcGJb+OD7pTYAmwq2madnoxcT
-         1ardIDl3b3NPnbD1dJJab9ZZjQsyoSo89GprUS6Snp511Q87i53FqvQRmbqWu9mxaoJf
-         FTwCPmGMeF5+8hPfKRuz4LRQnL0mA0pbwevklMNsoWu8x0+cm9aVdHn/td2g1nHEO2IL
-         I0TXcWt/T2bZrxgOvUqKEP/y+kyPhsYcbM3UjI3+MN7Dg7IzvJMJDsnczvT9tJ3NPaTv
-         VrEg==
-X-Gm-Message-State: APuU4Z9uEKjbgOmDs7T3YmagvgYI1aqjmrHqyuRPPAwGacHb9bVMSPBu
-	4AaxezGbAU8aQVxZVLsgHvbk7RgPCrz9y9TI9zyxnMAmYTsKo1XHqnZVuPbB8zcO
-X-Gm-Gg: AZFdTZf7cQYkXGlCMvSIv+pTo6mZUEPkV8xCc+MQpnv56fSSHp9hH570QkoGMPO0jeD
-	jfQp49zQV7Rzc2vVwcfctDg6U/T0HVcNyOBL5AZdg5cK6TZ+g2gxPyj8BCd2sAnpWAqXjPXUFUe
-	Y74ZXwUyP8/WzeeCdGpAXpPlCafM0/wv9T77KaNyFm8BkbjEowGp5At1jLk7gNEOhGzfq0lb1lB
-	j1g2mnCSmHi17JqgPsDrQkb+lshpZfj9+J45WFRwxCZDjnKZlB3H/j7cRyLyOvctKKnXacrBL15
-	XpTgPeXdYoQt0hxErDIUTVv581UoaI2cMxkUGLxKTfEEowC8D+bSgXu5vx+mQdExZRmbnyfmCNQ
-	VApq0PY2TvkoCjPv0pZmZJRolVo8HJ/UaEU/2JOqOpiezP+WnfGxrxonWvZtxidQXU5Ex1i8wKQ
-	dOCg8J5wUNkiuBf2zZj9lUYVHEDmmMOhPUC1kmku12yqIilc/QwpazIZ5ojL8/rI1YlLaKLtJ4x
-	fLcBGuMOoV15GWKqnZQP1KyzuzX+HlyjC9CzZ4nR/dPU9Tw7PllGlBDNO/83UXOBtK5wAe8aZPG
-	J3CWMJVnfRCLxZwjr2wwN1xqsqlxR0tRil4SiZd+dHFUJp1YHwlDht2izWRI1QNi2rs+B1z3Ggj
-	DaouDBmj0cFQThvzjeJY6uz9EqIk=
-X-Received: by 2002:a05:600c:348f:b0:4bb:6a5a:7839 with SMTP id 5b1f17b1804b1-4bc0ed3be9fmr107085035e9.34.1796914691338;
-        Thu, 10 Dec 2026 06:58:11 -0800 (PST)
-Received: from fedora-tap.advaoptical.com ([82.166.23.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b1db1fesm75300355e9.0.2026.12.10.06.58.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:58:11 -0800 (PST)
-From: Sagi Maimon <maimon.sagi@gmail.com>
-To: netdev@vger.kernel.org
-Cc: vadim.fedorenko@linux.dev,
-	richardcochran@gmail.com,
-	jiri@resnulli.us,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sagi Maimon <maimon.sagi@gmail.com>
-Subject: [PATCH net-next v3] ptp: ocp: add support for the ADVA TimeCard X2
-Date: Thu, 10 Dec 2026 16:58:04 +0200
-Message-ID: <20261210145804.58126-1-maimon.sagi@gmail.com>
-X-Mailer: git-send-email 2.47.0
+        d=1e100.net; s=20260707; t=1796914728; x=1797519528;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FJ5eLqW29eWtkogf2bxN1JKlgalGEyjwg8oLBzTLojc=;
+        b=EJQCjZQtreYzDzQ4dQANo51CMIZD53ivq1qH4DRCs20mqjqbKOc3cWxUHlpxVsiuwf
+         kUnqtNGDKRNmEKsVVL/7byxgV0TN29uYYOxAzeRnWoPX52A23RuR4NRW9QbjyiCQW9p2
+         5vahrgIZok3S8K5RgIi57eckJoECW+IfRd6j3e1Mc38DBk9zYU0xrN474Ihy2pSnasnq
+         kq9tnXa86aZrjSj249MmMsKZQ1BdneuJyazDUyD8YXEi2hfFUz4OdSstxvmMbHsD2c8R
+         LkHS+4bumPeO8RFOiTs1yp9e7oKE3mEF9YfcyCDb9AduEBs9XkYsIftK1I/CXa2Vgv6C
+         Mv+Q==
+X-Gm-Message-State: AB4q+uERjNtJ1ZRXMtH3PTt/eaAdFFy3yXaKcA6NvkotCEyYHNKA+LOM
+	CISToF5OgfBRVua2hyFvixSuzG4e+i1Bxo1w1zz3smluty2bOYO/ckSDprzuN+2Gc8GY0d6sNkY
+	oLElUWbTIs58Q3M0M3+bDolR3+2efqNg=
+X-Gm-Gg: AZFdTZfRS6JArsKxMkP2G4zfqF0jidEfNVOvG5XUVFQx7svG1f5KOvog8rGQJn3Ci5T
+	anPE2+FSGXy496SxS8FHwirxY7PnrpnF70rPV6yVEBCLpvmlXWHNrUTsDDdMV1Es3uFXd/sggXD
+	LFGGF0c5h++6LTiWitQX+95onQjZeAdceE6+HoRoWxexXC7sh4Tlpf+zWFDth7QQSE1aGncWitJ
+	u/LcBFJgyajNMRnmGvTV/FTVBtGMZaGHADfjZ7TcRB/tH2Tg2YpXxl3iOAo44P9H1Q+X8Kemhgg
+	bKJlqRBL3sDEZr/u6CXQwxeDtdqTLGs287P4DUb5XMeDleT2xCGdD+8cfAYiRq2v3wi0ViWVP2N
+	ChDSvm0nYlttZJpS267jujq0YHpmUUW/+u0xwUZxJolMxEmAWRLA0qBNc38KGhPIwTWZjTxR6wc
+	MUvQ1ZjbW1BLrB
+X-Received: by 2002:a05:6512:6d3:b0:5c3:a142:baa2 with SMTP id
+ 2adb3069b0e04-5c3b4b31b16mr1561327e87.14.1796914727906; Thu, 10 Dec 2026
+ 06:58:47 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,601 +104,301 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203122416.425770-1-maimon.sagi@gmail.com> <179639014981.3146.9403418067907555460@kernel.org>
+In-Reply-To: <179639014981.3146.9403418067907555460@kernel.org>
+From: Sagi Maimon <maimon.sagi@gmail.com>
+Date: Thu, 10 Dec 2026 16:58:19 +0200
+X-Gm-Features: Aa3M54qoXY5GS9gIlRF9989nqNkMNAXJLfz0VJr4NOcutStZOxESxFyC-qDZsLY
+Message-ID: <CAMuE1bGHvTH4uMyDyFMsOGdDd=ysh2kwym4RgU6y0Y3cgrueng@mail.gmail.com>
+Subject: Re: [PATCH net-next v2] ptp: ocp: add support for the ADVA TimeCard X2
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, vadim.fedorenko@linux.dev, 
+	richardcochran@gmail.com, jiri@resnulli.us, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, willemb@google.com, corbet@lwn.net, 
+	skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The ADVA TimeCard X2 (PCI ID ad5a:0420) keeps the PPS timestamper, the
-I2C controller with the board EEPROMs and the TAP CPLD of the X1, and
-adds an NMEA serial port.  It has no signal generators or frequency
-counters, its firmware rather than the host keeps the clock's time of
-day on GNSS, its FPGA image is not updated from the host, and its two
-SMA connectors are internal to the card, out of the user's reach.
+On Fri, Dec 4, 2026 at 3:15=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 6
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The commit message says the new `!bp->spi_flash` check in
+>   ptp_ocp_devlink_flash_update() only matters for the X2: "The CPLD=E2=80=
+=A6
 
-Add a resource table for it on top of ptp_ocp_adva_board_init(), with:
+Thanks for the review. All seven points are addressed in v3, posted
+separately, except the NMEA baud rate (below).
 
- - no TOD block, since the firmware sets the time of day;
- - no SMA op, since there are no connectors to configure;
- - no SPI flash, since there is no FPGA image to write;
- - a reduced attribute group: serial number, GNSS sync and CPLD status;
- - has_cpld set, so the CPLD is identified and can be flashed through
-   devlink as on the X1.
- - osa_version set: the image version register follows the layout of
-   the card's OSA software instead of the X1's - bit 31 marks the
-   loader and bits 15:0 hold the build - and devlink reports it as
-   4.<build>, the fixed tag 4 marking the new board.
+For the Medium one, v3 corrects the commit message to say the check
+also covers existing boards whose SPI controller was skipped for lack
+of interrupt vectors, and uses the neutral extack "No FPGA flash to
+update".
 
-The X2 is the first board whose init path calls ptp_ocp_tod_init()
-without a TOD block, and the first without SMA ops or an SPI flash, so
-allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
-unconditionally; it now returns early when there is no TOD block.  When
-sma_op is unset, ptp_ocp_adva_board_init() sets up no PTP pins and no
-SMA state, probe registers the dpll device without pins, and the
-debugfs summary neither prints SMA lines nor decodes the PPS1 source:
-the X2 maps the gpio_reg window only for the CPLD I2C bus handshake.
+> - [Low] On the X2, the 0x70000 window is mapped into bp->pps_select so
+>   that adva_x1_bus_claim()/adva_x1_bus_release() can reach i2c_bus_ctrl.
+> - [Low] The commit message justifies the new NULL-TOD guard in
+>   ptp_ocp_tod_init() with "Every board so far has a TOD block, SMA=E2=80=
+=A6
+> - [Low] The X2 uses the shared static ptp_ocp_clock_info (`.n_ext_ts =3D
+>   6`, `.n_per_out =3D 5`), so PTP_CLOCK_GETCAPS on the X2 advertises five=
+=E2=80=A6
+> - [Low] Several comments still say the TAP CPLD is X1-only, although this
+>   patch sets `.has_cpld =3D true` for the X2: - `struct=E2=80=A6
+> - [Low] Documentation/ABI/testing/sysfs-timecard documents
+>   /sys/class/timecard/ocpN/cpld_status as "Only present on ADVA x1 TAP=E2=
+=80=A6
+> - [Low] ptp: ocp: ADVA TimeCard X2 logs 0 baud for PORT_NMEA in
+>   ptp_ocp_info()
+>
+> --
+>
+> ptp: ocp: add support for the ADVA TimeCard X2
+>
+> This adds a resource table for the ADVA TimeCard X2 (PCI ID ad5a:0420)
+> built on ptp_ocp_adva_board_init(). The board has no TOD block, no SMA op=
+,
+> no SPI flash and a reduced sysfs attribute set. The patch makes those
+> three optional and adds the OSA image version layout.
+>
+> > Every board so far has a TOD block, SMA connectors and an FPGA flash, s=
+o
+> > allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
+> > unconditionally; it now returns early when there is no TOD block.
+>
+> [Severity: Low]
+> Is this accurate for the Orolia ART card? ocp_art_resource[] has never
+> mapped OCP_MEM_RESOURCE(tod). Only ocp_fb_resource[], ocp_adva_resource[]
+> and ocp_adva_x1_resource[] do.
+>
+> The ART card was never affected, because ptp_ocp_art_board_init() does
+> not call ptp_ocp_tod_init(). Its only callers are ptp_ocp_fb_board_init()
+> and ptp_ocp_adva_board_init().
+>
+> Would it be more accurate to say that the X2 is the first board whose
+> init path calls ptp_ocp_tod_init() without a TOD block?
+>
 
-ptp_ocp_adva_board_init() also derives the signal and frequency
-capabilities from signals_nr and freq_in_nr instead of setting them
-unconditionally, and a board without signal generators registers its
-PTP clock with no periodic outputs, so the X2 advertises neither.
+>
+> [ ... ]
+>
 
-When there is no SPI flash, a devlink flash update without a component
-fails with -EOPNOTSUPP, rather than letting ptp_ocp_find_flash() walk
-the children of an invalid pointer derived from the NULL spi_flash.
-The same check covers existing boards whose probe was granted too few
-interrupt vectors to register the SPI controller, which crashed the
-same way.  The CPLD component is unaffected.  Boards that have a TOD
-block, SMA ops and an SPI flash behave as before.
+>
+> [Severity: Low]
+> This isn't a bug, but several comments still describe the TAP CPLD as
+> X1-only, even though the X2 now sets .has_cpld =3D true:
+>
+> struct ptp_ocp_adva_info:
+>         /* x1: TAP CPLD present */
+>
+> struct ptp_ocp:
+>         /* adva_x1 CPLD I2C (internal use only) */
+>         ...
+>         /* x1 TAP CPLD present */
+>
+> This patch changes the nearby gpio_reg i2c_bus_ctrl comment to adva_x1/x2=
+.
+> Should these comments be updated to match?
+>
+> [ ... ]
+>
 
-Update the documentation to match: the CPLD versions, the fw.cpld
-component and the cpld_status attribute now apply to the X2 as well, a
-flash update without a component is not supported there, and the fw
-version is 4.<build>.
+>
+> [ ... ]
+>
 
-The card also carries an AXI Ethernet MAC, which is added separately.
+>
+> [Severity: Low]
+> With this window stored in bp->pps_select, ptp_ocp_summary_show() only
+> checks that the pointer is non-NULL. It then decodes word 0 as the PPS1
+> source selector:
+>
+> ptp_ocp_summary_show() {
+>     ...
+>         if (bp->pps_select) {
+>                 val =3D ioread32(&bp->pps_select->gpio1);
+>                 src =3D &buf[80];
+>                 mac_src =3D "GNSS1";
+>                 if (val & 0x01) {
+>                         gpio_input_map(src, bp, sma_val, 0, NULL);
+>                         mac_src =3D src;
+>                 } else if (val & 0x02) {
+>                         src =3D "MAC";
+>                 } else if (val & 0x04) {
+>                         src =3D "GNSS1";
+>                 } else {
+>     ...
+> }
+>
+> Does gpio1 at offset 0 of the X2 window mean the same thing as on the
+> boards that place this block at 0x130000?
 
-Tested on an ADVA TimeCard X2 with FPGA image 136.1089: the card
-probes, devlink reports the board, firmware and CPLD versions, read
-from the EEPROMs and the CPLD, and phc2sys tracks its PTP clock.
+Word 0 is reserved as a PPS1 source select on the X2 too, but the
+current firmware ignores it and behaves as if MAC were selected. v3
+therefore decodes it only on boards with SMA ops.
 
-Assisted-by: LLM sparse
-Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
----
+>
+> The new sma_op check in gpio_input_map() covers the SMA case. The MAC and
+> GNSS1 cases still come from this register, though. If the layout is
+> different on the X2, the debugfs summary would report PPS1 routing that
+> the hardware does not have.
+>
+> [ ... ]
+>
 
-Notes:
-    The hardware test in the commit message was run on v1; the v2 and v3
-    changes are build-tested only (W=1). A retest on the X2 will follow.
-    
-    v3:
-     - Commit message: the NMEA port is new on the X2 (the X1 has none);
-       the X2 is the first board to reach ptp_ocp_tod_init() without a TOD
-       block (ART has none but never calls it); the missing-SPI-flash check
-       also covers existing boards whose SPI controller was skipped for
-       lack of interrupt vectors. (Sashiko)
-     - Use a neutral extack, "No FPGA flash to update", since it also
-       applies to boards that have a flash but did not register it.
-       (Sashiko)
-     - Register the PTP clock with no periodic outputs on boards without
-       signal generators. (Sashiko)
-     - Decode the PPS1 source in the debugfs summary only on boards with
-       SMA ops; the X2 maps the gpio_reg window only for the CPLD bus
-       handshake. (Sashiko)
-     - Update the stale X1-only CPLD comments and the cpld_status ABI
-       entry to cover the X2. (Sashiko)
-     - Rebased on net-next.
-    
-    v2: https://lore.kernel.org/netdev/20261203122416.425770-1-maimon.sagi@gmail.com/
-     - Keep fw_tag static: 4 for the X2, so devlink reports 4.<build>.
-       (Vadim)
-     - Advertise OCP_CAP_SIGNAL and OCP_CAP_FREQ only when the board has
-       signal generators and frequency inputs. (Vadim)
-     - Check sma_op once before the SMA loops, and move the dpll pin
-       registration into ptp_ocp_dpll_pins_register(). (Vadim)
-    
-    v1: https://lore.kernel.org/netdev/20261130143150.326311-1-maimon.sagi@gmail.com/
+>
+> [Severity: Medium]
+> The commit message says: "The CPLD component is unaffected, and all other
+> boards have all three and are unaffected."
+>
+> Is that true for existing boards that get few MSI vectors? Every existing
+> board registers spi_flash with .irq_vec =3D 9. ptp_ocp_allow_irq() skips
+> that resource when bp->n_irqs <=3D 9:
+>
+> ptp_ocp_allow_irq() {
+>         bool allow =3D !r->irq_vec || r->irq_vec < bp->n_irqs;
+>     ...
+> }
+>
+> ptp_ocp_probe() accepts as few as one vector through
+> pci_alloc_irq_vectors(pdev, 1, 17, PCI_IRQ_MSI | PCI_IRQ_MSIX). Its
+> comment says older FPGA firmware only returns 2 IRQs. On those boards
+> bp->spi_flash stays NULL.
+>
+> Before this patch, a devlink flash without a component then did:
+>
+> ptp_ocp_devlink_flash_update()
+>   ptp_ocp_find_flash()
+>     dev =3D &bp->spi_flash->dev;
+>     device_find_any_child(dev)
+>
+> This dereferences a pointer near NULL. The crash itself is older than thi=
+s
+> patch.
+>
+> So the hunk also fixes a NULL dereference on existing boards. Should the
+> commit message say so? Should it also carry a Fixes: tag, so that stable
+> picks up the fix?
+>
+> On those boards the extack text "FPGA image update not supported" is also
+> misleading. The update is supported there; the SPI controller was only
+> skipped because there were not enough IRQ vectors.
+>
 
- Documentation/ABI/testing/sysfs-timecard     |   4 +-
- Documentation/networking/devlink/ptp_ocp.rst |  30 ++-
- drivers/ptp/ptp_ocp.c                        | 264 +++++++++++++++----
- 3 files changed, 232 insertions(+), 66 deletions(-)
+>
+> [ ... ]
+>
 
-diff --git a/Documentation/ABI/testing/sysfs-timecard b/Documentation/ABI/testing/sysfs-timecard
-index a0b7172851d4..e33413f94c74 100644
---- a/Documentation/ABI/testing/sysfs-timecard
-+++ b/Documentation/ABI/testing/sysfs-timecard
-@@ -16,8 +16,8 @@ Date:		July 2026
- Contact:	Sagi Maimon <maimon.sagi@gmail.com>
- Description:	(RO, root only) The flags set in the status register of the
- 		TAP CPLD, space separated, or an empty line when none is
--		set.  Only present on ADVA x1 TAP boards (PCI ID
--		0xad5a:0x0410).
-+		set.  Only present on ADVA x1 and x2 TAP boards (PCI IDs
-+		0xad5a:0x0410 and 0xad5a:0x0420).
- 
- 		==========  ================================================
- 		done        the configuration flash holds a valid image and
-diff --git a/Documentation/networking/devlink/ptp_ocp.rst b/Documentation/networking/devlink/ptp_ocp.rst
-index f94b759d9cd6..d49740e30c90 100644
---- a/Documentation/networking/devlink/ptp_ocp.rst
-+++ b/Documentation/networking/devlink/ptp_ocp.rst
-@@ -21,15 +21,17 @@ The ``ptp_ocp`` driver reports the following versions
-    * - ``fw``
-      - running
-      - Version of the firmware running on the card.  Reported as ``loader``
--       instead when the card is running the firmware loader.
-+       instead when the card is running the firmware loader.  On ADVA
-+       TimeCard X2 boards it is ``4.<build>``, where ``<build>`` is the
-+       build number of the card's OSA software.
-    * - ``board.id``
-      - fixed
-      - Board identifier, read from the on-card EEPROM.
-    * - ``cpld.id``
-      - fixed
-      - Lattice device ID (IDCODE) of the TAP CPLD, formatted as ``0x%08x``.
--       Only present on ADVA TimeCard X1 boards, which are the only ones
--       carrying that CPLD.  Reading it claims the shared I2C bus and
-+       Only present on ADVA TimeCard X1 and X2 boards, which are the only
-+       ones carrying that CPLD.  Reading it claims the shared I2C bus and
-        reprograms the on-card mux, so the driver does that from its own
-        worker and reports the cached value here; the version is omitted
-        until that read has succeeded.  The read is made once per binding
-@@ -54,17 +56,19 @@ selected with the component name.
-      - Description
-    * - (none)
-      - The card's own flash, written through the SPI controller the driver
--       exposes.  The card runs the new image after its next reset.
-+       exposes.  The card runs the new image after its next reset.  Not
-+       supported on ADVA TimeCard X2 boards, whose FPGA image is not
-+       updated from the host; the request fails with ``EOPNOTSUPP``.
-    * - ``fw.cpld``
--     - The configuration flash of the TAP CPLD on ADVA TimeCard X1 boards,
--       programmed over I2C with the MachXO3 in-system programming commands
--       and activated with a REFRESH, so the new image runs immediately.
--       The image is the raw configuration bitstream.  The only check the
--       driver makes is that its length is a non-zero multiple of the
--       16-byte page size, so a container such as ``.jed`` has to be
--       converted first rather than passed through - one whose length
--       happens to be a multiple of 16 would be programmed as if it were
--       a bitstream.
-+     - The configuration flash of the TAP CPLD on ADVA TimeCard X1 and X2
-+       boards, programmed over I2C with the MachXO3 in-system programming
-+       commands and activated with a REFRESH, so the new image runs
-+       immediately.  The image is the raw configuration bitstream.  The
-+       only check the driver makes is that its length is a non-zero
-+       multiple of the 16-byte page size, so a container such as ``.jed``
-+       has to be converted first rather than passed through - one whose
-+       length happens to be a multiple of 16 would be programmed as if it
-+       were a bitstream.
- 
- Programming the CPLD claims the shared I2C bus for the whole cycle, so
- reads of the card's EEPROM block until it completes.  Progress is reported
-diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-index decc56892059..cd27be1c3a11 100644
---- a/drivers/ptp/ptp_ocp.c
-+++ b/drivers/ptp/ptp_ocp.c
-@@ -41,6 +41,7 @@
- #define PCI_VENDOR_ID_ADVA			0xad5a
- #define PCI_DEVICE_ID_ADVA_TIMECARD		0x0400
- #define PCI_DEVICE_ID_ADVA_TIMECARD_X1		0x0410
-+#define PCI_DEVICE_ID_ADVA_TIMECARD_X2		0x0420
- 
- static struct class timecard_class = {
- 	.name		= "timecard",
-@@ -81,7 +82,7 @@ struct ptp_ocp_servo_conf {
- /*
-  * Combined servo + board-variant parameters for ADVA boards.
-  * Embedded in the resource table .extra so a single ptp_ocp_adva_board_init()
-- * can handle both ADVA and ADVA-X1 without per-variant init functions.
-+ * can handle ADVA, ADVA-X1 and ADVA-X2 without per-variant init functions.
-  */
- struct ptp_ocp_adva_info {
- 	struct ptp_ocp_servo_conf	servo;
-@@ -90,8 +91,10 @@ struct ptp_ocp_adva_info {
- 	u8				signals_nr;
- 	u8				freq_in_nr;
- 	const struct ocp_attr_group	*attr_groups;
--	/* x1: TAP CPLD present */
-+	/* x1/x2: TAP CPLD present */
- 	bool				has_cpld;
-+	/* x2: image version in the OSA software format */
-+	bool				osa_version;
- };
- 
- #define OCP_CTRL_ENABLE		BIT(0)
-@@ -170,7 +173,7 @@ struct gpio_reg {
- 	u32	gpio1;
- 	u32	__pad0;
- 	u32	gpio2;
--	/* adva_x1: I2C bus ownership register; reserved on other variants */
-+	/* adva_x1/x2: I2C bus ownership register; reserved on other variants */
- 	u32	i2c_bus_ctrl;
- };
- 
-@@ -424,7 +427,7 @@ struct ptp_ocp {
- 	dpll_tracker tracker;
- 	int signals_nr;
- 	int freq_in_nr;
--	/* adva_x1 CPLD I2C (internal use only) */
-+	/* adva_x1/x2 CPLD I2C (internal use only) */
- 	/* serialises CPLD operations */
- 	struct mutex		cpld_lock;
- 	/* guards cpld_i2c_adap_nr against the bus notifier */
-@@ -445,7 +448,7 @@ struct ptp_ocp {
- 	bool			cpld_id_tried;
- 	/* failed ID read attempts so far; under cpld_lock */
- 	unsigned int		cpld_id_attempts;
--	/* x1 TAP CPLD present */
-+	/* x1/x2 TAP CPLD present */
- 	bool			has_cpld;
- 	/* EN_CFG_TP issued but not yet REFRESH'd */
- 	bool			cpld_in_config_mode;
-@@ -499,6 +502,7 @@ static const struct ocp_attr_group art_timecard_groups[];
- static const struct ocp_attr_group adva_timecard_groups[];
- 
- static const struct ocp_attr_group adva_timecard_x1_groups[];
-+static const struct ocp_attr_group adva_timecard_x2_groups[];
- 
- struct ptp_ocp_eeprom_map {
- 	u16	off;
-@@ -1319,12 +1323,91 @@ static struct ocp_resource ocp_adva_x1_resource[] = {
- 	{ }
- };
- 
-+static struct ocp_resource ocp_adva_x2_resource[] = {
-+	{
-+		OCP_MEM_RESOURCE(reg),
-+		.offset = 0x01000000, .size = 0x10000,
-+	},
-+	{
-+		OCP_MEM_RESOURCE(pps_to_clk),
-+		.offset = 0x01040000, .size = 0x10000,
-+	},
-+	{
-+		/*
-+		 * PPS timestamper.  X2 exposes no external timestampers, but
-+		 * this block is what raises the per-second interrupt behind
-+		 * PTP_ENABLE_PPS, so /dev/ppsN stays silent without it.
-+		 */
-+		OCP_EXT_RESOURCE(pps),
-+		.offset = 0x010C0000, .size = 0x10000, .irq_vec = 0,
-+		.extra = &(struct ptp_ocp_ext_info) {
-+			.index = 5,
-+			.irq_fcn = ptp_ocp_ts_irq,
-+			.enable = ptp_ocp_ts_enable,
-+		},
-+	},
-+	{
-+		OCP_MEM_RESOURCE(image),
-+		.offset = 0x00020000, .size = 0x1000,
-+	},
-+	{
-+		/*
-+		 * The gpio_reg block.  X2 has no SMA routing to configure, but
-+		 * the window's i2c_bus_ctrl word carries the MicroBlaze I2C
-+		 * bus-ownership handshake that CPLD access needs; see
-+		 * adva_x1_bus_claim().  The X2 FPGA places it at 0x70000
-+		 * rather than at 0x130000 as on the other ADVA boards.
-+		 */
-+		OCP_MEM_RESOURCE(pps_select),
-+		.offset = 0x00070000, .size = 0x1000,
-+	},
-+	{
-+		OCP_SERIAL_RESOURCE(port[PORT_NMEA]),
-+		.offset = 0x00190000 + 0x1000, .irq_vec = 10,
-+	},
-+	{
-+		OCP_I2C_RESOURCE(i2c_ctrl),
-+		.offset = 0x00150000, .size = 0x10000, .irq_vec = 7,
-+		.extra = &(struct ptp_ocp_i2c_info) {
-+			.name = "xiic-i2c",
-+			.fixed_rate = 50000000,
-+			.data_size = sizeof(struct xiic_i2c_platform_data),
-+			.data = &(struct xiic_i2c_platform_data) {
-+				.num_devices = 2,
-+				.devices = (struct i2c_board_info[]) {
-+					{ I2C_BOARD_INFO("24c02", 0x50) },
-+					{ I2C_BOARD_INFO("24mac402", 0x58),
-+					  .platform_data = "mac" },
-+				},
-+			},
-+		},
-+	},
-+	{
-+		.setup = ptp_ocp_adva_board_init,
-+		.extra = &(struct ptp_ocp_adva_info) {
-+			.servo = {
-+				.servo_offset_p = 0xc000,
-+				.servo_offset_i = 0x1000,
-+				.servo_drift_p = 0,
-+				.servo_drift_i = 0,
-+			},
-+			.signals_nr   = 0,
-+			.freq_in_nr   = 0,
-+			.attr_groups  = adva_timecard_x2_groups,
-+			.has_cpld     = true,
-+			.osa_version  = true,
-+		},
-+	},
-+	{ }
-+};
-+
- static const struct pci_device_id ptp_ocp_pcidev_id[] = {
- 	{ PCI_DEVICE_DATA(META, TIMECARD, &ocp_fb_resource) },
- 	{ PCI_DEVICE_DATA(CELESTICA, TIMECARD, &ocp_fb_resource) },
- 	{ PCI_DEVICE_DATA(OROLIA, ARTCARD, &ocp_art_resource) },
- 	{ PCI_DEVICE_DATA(ADVA, TIMECARD, &ocp_adva_resource) },
- 	{ PCI_DEVICE_DATA(ADVA, TIMECARD_X1, &ocp_adva_x1_resource) },
-+	{ PCI_DEVICE_DATA(ADVA, TIMECARD_X2, &ocp_adva_x2_resource) },
- 	{ }
- };
- MODULE_DEVICE_TABLE(pci, ptp_ocp_pcidev_id);
-@@ -1933,6 +2016,12 @@ ptp_ocp_tod_init(struct ptp_ocp *bp)
- {
- 	u32 ctrl, reg;
- 
-+	/* The X2 maps no TOD block: its firmware keeps the clock's time of
-+	 * day on GNSS.
-+	 */
-+	if (!bp->tod)
-+		return;
-+
- 	ctrl = ioread32(&bp->tod->ctrl);
- 	ctrl |= TOD_CTRL_PROTOCOL | TOD_CTRL_ENABLE;
- 	ctrl &= ~(TOD_CTRL_DISABLE_FMT_A | TOD_CTRL_DISABLE_FMT_B);
-@@ -2189,6 +2278,11 @@ ptp_ocp_devlink_flash_update(struct devlink *devlink,
- 		return err;
- 	}
- 
-+	if (!bp->spi_flash) {
-+		NL_SET_ERR_MSG_MOD(extack, "No FPGA flash to update");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	dev = ptp_ocp_find_flash(bp);
- 	if (!dev) {
- 		dev_err(&bp->pdev->dev, "Can't find Flash SPI adapter\n");
-@@ -3271,14 +3365,27 @@ ptp_ocp_adva_board_init(struct ptp_ocp *bp, struct ocp_resource *r)
- 	bp->freq_in_nr  = info->freq_in_nr;
- 
- 	version = ioread32(&bp->image->version);
--	/* if lower 16 bits are empty, this is the fw loader. */
--	if ((version & 0xffff) == 0) {
--		version = version >> 16;
--		bp->fw_loader = true;
-+	if (info->osa_version) {
-+		/* OSA: bit 31 loader, bits 23:16 release, bits 15:0 build */
-+		bp->fw_loader  = !!(version & BIT(31));
-+		bp->fw_tag     = 4;
-+		bp->fw_version = version & 0xffff;
-+	} else {
-+		/* if lower 16 bits are empty, this is the fw loader. */
-+		if ((version & 0xffff) == 0) {
-+			version = version >> 16;
-+			bp->fw_loader = true;
-+		}
-+		bp->fw_tag     = 3;
-+		bp->fw_version = version & 0xffff;
- 	}
--	bp->fw_tag     = 3;
--	bp->fw_version = version & 0xffff;
--	bp->fw_cap     = OCP_CAP_BASIC | OCP_CAP_SIGNAL | OCP_CAP_FREQ;
-+	bp->fw_cap     = OCP_CAP_BASIC;
-+	if (info->signals_nr)
-+		bp->fw_cap |= OCP_CAP_SIGNAL;
-+	else
-+		bp->ptp_info.n_per_out = 0;
-+	if (info->freq_in_nr)
-+		bp->fw_cap |= OCP_CAP_FREQ;
- 
- 	ptp_ocp_tod_init(bp);
- 	ptp_ocp_nmea_out_init(bp);
-@@ -3288,10 +3395,13 @@ ptp_ocp_adva_board_init(struct ptp_ocp *bp, struct ocp_resource *r)
- 	if (err)
- 		return err;
- 
--	err = ptp_ocp_set_pins(bp);
--	if (err)
--		return err;
--	ptp_ocp_sma_init(bp);
-+	/* boards without user-accessible SMA connectors have no sma_op */
-+	if (bp->sma_op) {
-+		err = ptp_ocp_set_pins(bp);
-+		if (err)
-+			return err;
-+		ptp_ocp_sma_init(bp);
-+	}
- 
- 	bp->has_cpld = info->has_cpld;
- 
-@@ -5180,12 +5290,37 @@ static const struct ocp_attr_group adva_timecard_x1_groups[] = {
- 	{ },
- };
- 
-+/*
-+ * X2 exposes the basic identity attributes plus the TAP CPLD status.  It
-+ * has no user-accessible SMA connectors, signal generators or frequency
-+ * inputs, so none of the SMA, signal or freq groups apply.
-+ */
-+static struct attribute *adva_timecard_x2_attrs[] = {
-+	&dev_attr_serialnum.attr,
-+	&dev_attr_gnss_sync.attr,
-+	&dev_attr_cpld_status.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group adva_timecard_x2_group = {
-+	.attrs = adva_timecard_x2_attrs,
-+};
-+
-+static const struct ocp_attr_group adva_timecard_x2_groups[] = {
-+	{ .cap = OCP_CAP_BASIC,	    .group = &adva_timecard_x2_group },
-+	{ .cap = OCP_CAP_BASIC,	    .group = &ptp_ocp_timecard_tty_group },
-+	{ },
-+};
-+
- static void
- gpio_input_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit,
- 	       const char *def)
- {
- 	int i;
- 
-+	if (!bp->sma_op)
-+		goto out;
-+
- 	for (i = 0; i < 4; i++) {
- 		if (bp->sma[i].mode != SMA_MODE_IN)
- 			continue;
-@@ -5194,6 +5329,7 @@ gpio_input_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit,
- 			return;
- 		}
- 	}
-+out:
- 	if (!def)
- 		def = "----";
- 	strcpy(buf, def);
-@@ -5206,6 +5342,9 @@ gpio_output_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit)
- 	int i;
- 
- 	strcpy(ans, "----");
-+	if (!bp->sma_op)
-+		return;
-+
- 	for (i = 0; i < 4; i++) {
- 		if (bp->sma[i].mode != SMA_MODE_OUT)
- 			continue;
-@@ -5316,21 +5455,23 @@ ptp_ocp_summary_show(struct seq_file *s, void *data)
- 		sma_val[1][1] = reg >> 16;
- 	}
- 
--	sma1_show(dev, NULL, buf);
--	seq_printf(s, "   sma1: %04x,%04x %s",
--		   sma_val[0][0], sma_val[0][1], buf);
-+	if (bp->sma_op) {
-+		sma1_show(dev, NULL, buf);
-+		seq_printf(s, "   sma1: %04x,%04x %s",
-+			   sma_val[0][0], sma_val[0][1], buf);
- 
--	sma2_show(dev, NULL, buf);
--	seq_printf(s, "   sma2: %04x,%04x %s",
--		   sma_val[1][0], sma_val[1][1], buf);
-+		sma2_show(dev, NULL, buf);
-+		seq_printf(s, "   sma2: %04x,%04x %s",
-+			   sma_val[1][0], sma_val[1][1], buf);
- 
--	sma3_show(dev, NULL, buf);
--	seq_printf(s, "   sma3: %04x,%04x %s",
--		   sma_val[2][0], sma_val[2][1], buf);
-+		sma3_show(dev, NULL, buf);
-+		seq_printf(s, "   sma3: %04x,%04x %s",
-+			   sma_val[2][0], sma_val[2][1], buf);
- 
--	sma4_show(dev, NULL, buf);
--	seq_printf(s, "   sma4: %04x,%04x %s",
--		   sma_val[3][0], sma_val[3][1], buf);
-+		sma4_show(dev, NULL, buf);
-+		seq_printf(s, "   sma4: %04x,%04x %s",
-+			   sma_val[3][0], sma_val[3][1], buf);
-+	}
- 
- 	if (bp->ts0) {
- 		ts_reg = bp->ts0->mem;
-@@ -5433,8 +5574,10 @@ ptp_ocp_summary_show(struct seq_file *s, void *data)
- 			   on ? " ON" : "OFF", val);
- 	}
- 
--	/* compute src for PPS1, used below. */
--	if (bp->pps_select) {
-+	/* compute src for PPS1, used below.  Boards without SMA ops (X2) map
-+	 * the gpio_reg window only for the CPLD I2C bus handshake.
-+	 */
-+	if (bp->pps_select && bp->sma_op) {
- 		val = ioread32(&bp->pps_select->gpio1);
- 		src = &buf[80];
- 		mac_src = "GNSS1";
-@@ -5952,12 +6095,48 @@ ptp_ocp_sync_work(struct work_struct *work)
- 	queue_delayed_work(system_power_efficient_wq, &bp->sync_work, HZ);
- }
- 
-+static int
-+ptp_ocp_dpll_pins_register(struct ptp_ocp *bp, u64 clkid)
-+{
-+	int err, i;
-+
-+	/* boards without user-accessible SMA connectors have no SMA pins */
-+	if (!bp->sma_op)
-+		return 0;
-+
-+	for (i = 0; i < OCP_SMA_NUM; i++) {
-+		bp->sma[i].dpll_pin = dpll_pin_get(clkid, i, THIS_MODULE,
-+						   &bp->sma[i].dpll_prop,
-+						   &bp->sma[i].tracker);
-+		if (IS_ERR(bp->sma[i].dpll_pin)) {
-+			err = PTR_ERR(bp->sma[i].dpll_pin);
-+			goto out;
-+		}
-+
-+		err = dpll_pin_register(bp->dpll, bp->sma[i].dpll_pin,
-+					&dpll_pins_ops, &bp->sma[i]);
-+		if (err) {
-+			dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
-+			goto out;
-+		}
-+	}
-+
-+	return 0;
-+out:
-+	while (i--) {
-+		dpll_pin_unregister(bp->dpll, bp->sma[i].dpll_pin,
-+				    &dpll_pins_ops, &bp->sma[i]);
-+		dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
-+	}
-+	return err;
-+}
-+
- static int
- ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct devlink *devlink;
- 	struct ptp_ocp *bp;
--	int err, i;
-+	int err;
- 	u64 clkid;
- 
- 	devlink = devlink_alloc(&ptp_ocp_devlink_ops, sizeof(*bp), &pdev->dev);
-@@ -6032,30 +6211,13 @@ ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (err)
- 		goto out_dpll_put;
- 
--	for (i = 0; i < OCP_SMA_NUM; i++) {
--		bp->sma[i].dpll_pin = dpll_pin_get(clkid, i, THIS_MODULE,
--						   &bp->sma[i].dpll_prop,
--						   &bp->sma[i].tracker);
--		if (IS_ERR(bp->sma[i].dpll_pin)) {
--			err = PTR_ERR(bp->sma[i].dpll_pin);
--			goto out_dpll;
--		}
--
--		err = dpll_pin_register(bp->dpll, bp->sma[i].dpll_pin, &dpll_pins_ops,
--					&bp->sma[i]);
--		if (err) {
--			dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
--			goto out_dpll;
--		}
--	}
-+	err = ptp_ocp_dpll_pins_register(bp, clkid);
-+	if (err)
-+		goto out_dpll;
- 	queue_delayed_work(system_power_efficient_wq, &bp->sync_work, HZ);
- 
- 	return 0;
- out_dpll:
--	while (i--) {
--		dpll_pin_unregister(bp->dpll, bp->sma[i].dpll_pin, &dpll_pins_ops, &bp->sma[i]);
--		dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
--	}
- 	/* dpll_device_register() takes a second reference and stores bp; only
- 	 * dpll_device_unregister() drops it.  Without this the device stays
- 	 * visible with a priv pointer into storage devlink_free() will release.
+>
+> [Severity: Low]
+> This only changes which sysfs groups are created. The X2 still uses the
+> shared ptp_ocp_clock_info:
+>
+> static const struct ptp_clock_info ptp_ocp_clock_info =3D {
+>         ...
+>         .n_ext_ts       =3D 6,
+>         .n_per_out      =3D 5,
+>         ...
+> };
+>
+> So PTP_CLOCK_GETCAPS on the X2 reports five periodic outputs and six
+> external timestamp channels. The X2 has no generators, no ts0-ts4 and no
+> SMA connectors.
+>
+> The commit message says "so the X2 advertises neither". Does that still
+> hold for userspace that queries the PHC?
+>
+> In ptp_ocp_enable(), PTP_CLK_REQ_PEROUT index 0 with a 1 s period returns
+> success but has no effect on the hardware:
+>
+>         case 0:
+>                 /* This is a request for 1PPS on an output SMA.
+>                  * Allow, but assume manual configuration.
+>                  */
+>                 if (on && (rq->perout.period.sec !=3D 1 ||
+>                            rq->perout.period.nsec !=3D 0))
+>                         return -EINVAL;
+>                 return 0;
+>
+> For indices 1-4, ptp_ocp_signal_from_perout()->ptp_ocp_signal_set()
+> stores bp->signal[gen] =3D *s before the request fails with -ENXIO. It fa=
+ils
+> because bp->signal_out[req] is NULL.
+>
+> Should the X2 advertise n_per_out and n_ext_ts values that match its
+> hardware?
+>
+> [ ... ]
+>
 
-base-commit: cfb957f319843eee290c167877e5ea7213de0680
--- 
-2.47.0
+>
+> [Severity: Low]
+> Documentation/ABI/testing/sysfs-timecard still describes cpld_status as:
+>
+>         Only present on ADVA x1 TAP boards (PCI ID
+>         0xad5a:0x0410).
+>
+> After this patch, cpld_status is also created on every X2 (0xad5a:0x0420)=
+.
+> Should that file be updated the same way as
+> Documentation/networking/devlink/ptp_ocp.rst?
+>
+> [ ... ]
+>
 
+>
+> [Severity: Low]
+> On the X2 this NMEA port is registered without an .extra baud rate,
+> and the table maps no nmea_out block either. ptp_ocp_register_serial()
+> only fills in port.baud from r->extra, so bp->port[PORT_NMEA].baud
+> stays 0.
+>
+> ptp_ocp_info() only replaces the NMEA baud when bp->nmea_out is
+> non-NULL. On the X2 that lookup is skipped, so ptp_ocp_serial_info()
+> logs the port as running at 0 baud on every probe:
+>
+>     NMEA: /dev/ttySN @      0
+>
+> This is cosmetic. serial8250_register_8250_port() does not use
+> port.baud, so the UART itself is fine. Still, the probe log is the
+> first place people look when a card misbehaves, and a 0 baud rate
+> there is misleading.
+>
+> What rate does the X2 NMEA UART run at? Could the resource carry it
+> in .extra, as other serial resources in this file do? Or should
+> ptp_ocp_serial_info() leave out the baud when it is not known?
+>
+
+The rate is configured by software at run time (typically 9600) and
+there is no NMEA generator block to read it back from, so the driver
+leaves it unset, as on the original TimeCard's NMEA port. The value is
+only printed at probe and does not affect the UART.
+
+
+
+> Separately, the commit message says the X2 keeps the NMEA serial port
+> of the X1. As far as I can see, ocp_adva_x1_resource[] registers
+> PORT_GNSS and PORT_MAC and no PORT_NMEA. Is the intent to say that
+> the NMEA port is new on the X2?
+
+Yes; v3 says so.
+
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261203122416.425770-1-maimon.sagi%40gmail.com
+
+pw-bot: cr
