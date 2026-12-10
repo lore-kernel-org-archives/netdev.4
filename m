@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868020;
-	b=IIkMXm/mcY3Ff9PDjxw7SMxmkaiPWiMgKP7gutalkI2hE++bpxJHeor3pugkBBmfMlSD
-	 vn9b+y7vdmgNaZUpRbGgSb/jqyohF7KUNcLZCkhKXrER4myI2iUdF8SpxPMCxgg4N+UKU
-	 JUD+NKXb1qLil9mMtVssXlq5/AgHP5zZY8PB1FPpgSisKLFkEoCQENkDrN2XVnVMQYu5k
-	 seiVmFTbbs20RYIzG5rkBVWiSlFDpMsPfyXpbhjbJ9R7yB+AZ14ksnOi44l0I/4F/I/uA
-	 8/N1nEleumSqqmcizEAgibji645nPP8URgVOYKQEnUK4hwpV8AEyZSPk9s/QciRq5hQ==
+	t=1796868015;
+	b=CciTdamKz0H9pqy/T9s11M9ybUFTEhO0AEwNJeoXXHa+9YyByMcvmBpnGvKsNz97bNix
+	 Q1imEZuqYsOqOlKxu4pp5eoeLs7kUur3+lqQ/h6RXjYLtMt73j54B2rNHET++8lt55smg
+	 JVqQOmB4jqhqOl/i2OU+ppU/cCoN+YyxcnAMma0cbtZYjaploVYW0UHIE4jrGUOTsAXYH
+	 t+oxIxhQoKcqzv9NcN2llQlFY80axKXfaTBpOluDcOnfdVto5nu5Fr7YQOULuet4uSvpj
+	 pfr0rHb0jarsuiJdkAzTrws+ufw4+tRSzOIBMYUe1DzOmFlmjWR42i2WIupyfaoBeMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868015;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=1vGUZlPQsoe8o2h8kLu5dBVzWzF6aIPy4wXYo0lb+Qs=;
-	b=vYtabEpOU6Kpocvt7/jIEod9d+Vcj2oHKKxFV3HmJhT/OZv7QDarMhSd0At08hC3kwqT
-	 MAYkkgDpJIqhRMbUOWI7IoVSxAkSldLAe7k6oa6INJow6xgLRU0VqdR499YMijZzAYMJx
-	 gaJqDThfk423Rei3fefwnuHg5oxRGZMMjJpoynEyRjSdMLBbvT3t6UZJqqgOLqBrc/Vrd
-	 9XtOTts8evp5qRU+FmBlQFudU6uhDhn6aupEMxHfBk0se4wdmFe9wmU+krvWMujXo4LU9
-	 s+CxLzQ+WmA2mDd+YTh24Ujw9s1cuwaC/aOBMFr97B3r+pVlb0ne5BGPLhNlhcjpM9A==
+	bh=Pu2evsOf9uyS6qE3z3js9xIPlPMFSOLeNbqrWLIQI0s=;
+	b=g7ifRtMGI+mGc0v9w9xtiFd6BYSZ/sVyDCMcJRCQo27uyu1sCto73lO0ejCP1t2IUXZa
+	 MluPOuO8ipMsbCV6jBUD87LI+lMd6tKSZvfyGBS4kxPwl1r05UPvjFRkQ0dp4jEueE/Sq
+	 6x8LXFil8BE1woJKL8kFNBJv0MBjutbmPpcfemIXVICcDYcyqbkBTYto6wZIQDAYrb3Se
+	 vP8a8vitSOFEiJTVoZJFRAdo12V02jUljqFibBXyst2CP9xC0JH2pB8T7+8/XMJWkrzod
+	 FsqIsn5sq1kwbUXwplTQ17D/jgAVfrZ5ZbI5D+eCiLczIYEjSV9+h03Rsgf6P3QYyvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQG3hqc5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGff4NDg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D75D606A33E;
-	Thu, 10 Dec 2026 02:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C80B0606A329;
+	Thu, 10 Dec 2026 02:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQG3hqc5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E141B1F00A13;
-	Thu, 10 Dec 2026 02:00:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGff4NDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669061F0092B;
+	Thu, 10 Dec 2026 02:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868019;
-	bh=1vGUZlPQsoe8o2h8kLu5dBVzWzF6aIPy4wXYo0lb+Qs=;
+	s=k20260515; t=1796868015;
+	bh=Pu2evsOf9uyS6qE3z3js9xIPlPMFSOLeNbqrWLIQI0s=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=OQG3hqc5z3Ew9Y79yFy3+xjZ01rAy4S09UhIwDMU7MhuYNUwhJoODUxQS+Jg3QXWo
-	 FsQglUV5c+zcLQ+ND180B5fVjNoHzetdWgNVYKpI4IubbalaZCffO/Dfq2q4KZjBm9
-	 vm44SeR7cv/Kw18PPMUnRtVYh2o74W4TV0I0QDbBxApnvflFj1VQ0PLGwPkDKX5xC1
-	 cpfFcDQkixVCruCOn+hzM9H7r6WYwg4iqeM1zw7P+7gsJFzNKp4Ab5kGGXb6dXemsZ
-	 Fvn/3GupxY+0LYjH62cYJuei6OAUe8nHbRlXewQZCL3B2kJEmi1whSgZTh3stu7Mvl
-	 gxsOfiAJS3ZlA==
+	b=ZGff4NDgG+7sASpWedu5p19tuIeTEdQRvsglGMeFNMwWQie+iHnJw1UdUvElO71oG
+	 KphASNztkBMzwbjzeCr51j1hiiZ1JrDoELzflYr5uxjI4vucJTDIqiSAVaVJT2qfjK
+	 zYzbJKPtwOyjmrS5DR1uGGzHCOYtV0hxT9NXPyTVd8N72LFXcdujG4VQpZqzWYGbCX
+	 CkascFMOfXyKO+zJivpKJiAAsD/NXP6Wc0bWDPMYK4e6CgISpB49k7a+oEMVfSJ46I
+	 GPJhc68uN92F6a5C8IwRV632OulsnTe1JIfmVnQn7JsEqTD47D3VR1mb66lZTh7K6u
+	 PQF+JjKWdKNOg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BA7380AA52;
-	Thu, 10 Dec 2026 02:00:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BC9380AA52;
+	Thu, 10 Dec 2026 02:00:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,47 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] sctp: use GFP_ATOMIC for ASCONF primitives
+Subject: Re: [PATCH net v2 0/2] ice: DPLL init fixes for E810 timing boards
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686801839.2759726.9716642147563167835.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:00:18 +0000
-References: <179634185399.673697.10672277502364413487@skku.edu>
-In-Reply-To: <179634185399.673697.10672277502364413487@skku.edu>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, micchie@sfc.wide.ad.jp, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org
+ <179686801389.2759726.8445099299365615030.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:00:13 +0000
+References: <20261202211046.3007751-1-poros@redhat.com>
+In-Reply-To: <20261202211046.3007751-1-poros@redhat.com>
+To: Petr Oros <poros@redhat.com>
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ arkadiusz.kubalewski@intel.com, alexander.nowlin@intel.com,
+ intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 14:10:37 +0900 you wrote:
-> The auto-ASCONF address work queue invokes sctp_primitive_ASCONF() from its
-> timer while holding the address work queue and socket spinlocks.  The
-> generated primitive wrapper passes GFP_KERNEL to sctp_do_sm(), so transmit
-> allocation can enter reclaim from softirq context:
+On Wed,  2 Dec 2026 22:10:43 +0100 you wrote:
+> Two fixes for E810-C timing boards the driver's static pin tables were
+> not written for, seen on a board whose netlist has no PCA9575 clock mux
+> and whose CGU reports more pins than the tables describe. The first
+> layout is a reference design of its own, Intel ships it as the
+> E810_C827_SyncE_SFP_SEC NVM configuration.
 > 
->   BUG: sleeping function called from invalid context at
->     include/linux/sched/mm.h:322
->   Call Trace:
->    <IRQ>
->    __alloc_skb (net/core/skbuff.c:705)
->    sctp_packet_transmit (net/sctp/output.c:604)
->    sctp_outq_flush (net/sctp/outqueue.c:1177 net/sctp/outqueue.c:1225)
->    sctp_do_sm (net/sctp/sm_sideeffect.c:1826 net/sctp/sm_sideeffect.c:1211)
->    sctp_primitive_ASCONF (net/sctp/primitive.c:198)
->    sctp_send_asconf_add_ip (net/sctp/socket.c:695)
->    sctp_addr_wq_timeout_handler (net/sctp/protocol.c:648)
+> Patch 1 keeps the DPLL registration alive when the PCA9575 clock mux is
+> missing. Today the lookup fails and the driver gives up on the whole
+> DPLL, so userspace loses both devices and every pin.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] sctp: use GFP_ATOMIC for ASCONF primitives
-    https://git.kernel.org/netdev/net/c/c6200c8035ef
+  - [net,v2,1/2] ice: fix DPLL registration on boards without the SMA clock mux
+    https://git.kernel.org/netdev/net/c/dae571a943d6
+  - [net,v2,2/2] ice: skip the SW pin description on boards with generic DPLL pins
+    https://git.kernel.org/netdev/net/c/5173a63cb747
 
 You are awesome, thank you!
 -- 
