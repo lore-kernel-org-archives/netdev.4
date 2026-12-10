@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927689;
-	b=kSaqDjF347RikC0NyIeokeklH7D6Mlsc9ha8SPWYjjG8rFgvyqYaR3unklm0OSlILh6G
-	 btSDL1TqxY4E21flPBxMEkLpi2lISuBgP7rAy2wYHrIHgHMK3j04OJavWFL39yd9P6Z/Z
-	 5MA/jCEqYD+o3WJYq56+aRP3u0AtA7aBZpIB4unNkvi+GXviXDZoRaFHBsv20V5UA5Onc
-	 XQDZZgz8Yc5+umE/xRC8yGLzxVg8QDhJAJKKn8dvlzKRi2iYexh4af8tE3Y0ny5KihYDy
-	 mceeKWjrRj+VKvW4CSZNHn62cyk3HSA54Y+MrvNnDno5lCJo3/aQXlrX0QN/uzx4zFQ==
+	t=1796927769;
+	b=26OOhvk18wDpNfEG3Odk1tgHcyf4TY2sc8mj8SR/GxuAkBYOiIYQtAjBSVo2puZl4i3m
+	 KCAw1a+dYkY1AcH+oX4pdXpPC/6ef2Hhz0w1oygIotbmxlXkIXs5h6y3XeTFEd4giJePs
+	 fJbrRq2ZMBaBs1t7SttUxO0z4C4BOxP1Hj5Sl3EknwC5JAnUgIkTE6Lv7wdSW5IaZCIUP
+	 zS/DV+LVzmEntgT/HC1mIZmeuuYDW6pXgZJIdDsrWK5yqnNvoRIex3DoBitxtMDqc1qst
+	 CVfx/LIqtQWw3D5Hx/ivCdKEG37CRL2TciLjbjg7naxsh63rtJTmk1mhrky1AcVRJnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927689;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=s1HnVeUrJsw2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=;
-	b=I/7DT72QOmQcCOTNTIoBc8jOQe7GLayhVf4VSDCONeOW6NLgNX/FnWhe9D9y2PhvsYzw
-	 cwC8a1ROQPaHO8bQK6lup5NUD7sJ/grUOMEG+oTSyG7vynCXaD1ilXQa/cgoMb1OIsHak
-	 tOCvMI3tkvwNKH5nioCnJWamh1mThMQ6M6WzzEJQc49QTnCV/CnKQ0vlkioyMDFHsf4z7
-	 g44n/2a5oiUo2BfM39RwLNwRMIRO7HKl7Wya8enEqvFKUSwFvYPQUUYDO5cTv3jDG4gDx
-	 eEFHZiOwW/7WI2PDmEfEHNsNcwybMHrnwz98c3jGOIEOTtWFaJ5A0TaPYdHF96i9n1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927769;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QT3HO3SQp+eQNS3PZy3VWF6+ccBE/q9meBFKKSC+ygw=;
+	b=R+3mMJpPyq3FQGt5eBi8Iwc5jxorGLRVFGnBtTEesUy2nxvRcPpqmEFkI9WL3qfZMHln
+	 zDMSpmheYvavL8b3Vt7qSp1oBKP3JfcQmD3skwc9L+ggXLNcOwJBkME0vD2SETVfgW1R9
+	 JnjgaLycQNFEOYiVOVirylVupobVNrdyO/4HIWHT5w39wqcnev0uewh13oyHAUqglE7sY
+	 UZrtCoV+qE64CRNJtKBIKcWO0W//2t5yjDesf4szjDSQwYENPaaUvIgp5szJUel8jhiVK
+	 YOC+iFfjwz3egcejO8gE8OSDrkirGJ/x27zQcDT2gRka9srrP/XTR9ZUuwnN/RbA2eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WF8sAK6V;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bxtaDVAv;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0A2606A31A;
-	Thu, 10 Dec 2026 18:34:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0A2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF43606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHo6O3312041;
-	Thu, 10 Dec 2026 10:34:24 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=s1HnVeUrJsw
-	2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=; b=kTDHMZd2BBcp8BdSaVpUT7MVK1b
-	+mQkupu27Ez3IPmYhLKx1qYvvEDViSu/mp2RY0cZJXKLUwzYrUz48mA2wEpwmeKb
-	vgdYKPi9/9WB/rEjx56QE87O6aPBOhqvq9mwArI/wshHWs6JR1s4eQIv8kLilSYv
-	KbSqdn2/+/HNfMU9Zd0mq7RGuCM5FCNtmhArD1SWcCoXzJm2AUvNAYTs1tLgjX/R
-	HR4BkdYcxGKekNOQGqj7Ba+Aue1HaRwBIjs6Ln862LExcW9bOYhde6AAliEFxN5Y
-	OgKZvI/CizvBTOB2kP9P/Mq7yGKDJXgVn12HCduBW5Gnn5zK2TWNDbpoErw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfsq53dmy-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 10 Dec 2026 10:34:24 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
- 2026 18:34:23 +0000
-Date: Thu, 10 Dec 2026 10:34:17 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <axrwqczsNnEiEUuK@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
- <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WF8sAK6V;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bxtaDVAv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796927767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QT3HO3SQp+eQNS3PZy3VWF6+ccBE/q9meBFKKSC+ygw=;
+	b=WF8sAK6VUqJq7HPtku5LCqKloafmn1t23PC+v2HrsKANc13EqkFKmBag+6mitQesGn61JR
+	dM+1CICpGkRLLoJ1SaiLLW3GlBHJND7TCFYhQ9ttwK/lsZ48pndXQy2eo3/UKtzrS/TXgp
+	tIn9p0INgRDm6CbTWg5F+63zMb7VeCw=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-576-2RmoAqx0Oca1YBuJgCHI-w-1; Thu, 10 Dec 2026 18:36:05 +0000
+X-MC-Unique: 2RmoAqx0Oca1YBuJgCHI-w-1
+X-Mimecast-MFC-AGG-ID: 2RmoAqx0Oca1YBuJgCHI-w_1796927765
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc2637e715so596645e9.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:36:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796927764; x=1797532564; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QT3HO3SQp+eQNS3PZy3VWF6+ccBE/q9meBFKKSC+ygw=;
+        b=bxtaDVAvgpEP7FMkrDzz3F52zCIS1W0ZI4P+RyeLAhSydGu889Fxyq8EdbBMOQiq7f
+         qNyM/9QEcqkqKtQXO0J2lWLIDPJ0yGqYl7fhaEhcLOi0Uxm399mNdZwyeQu3zdwkXGBM
+         +j/MRurM9OeDToufOSbOjMqUanpG/lec0ExIBLk4dx9F5Te0LOZ5Z0SuFRrY/k1tQ7CC
+         m6OIJ5UprwGO88NraPoJ2q8r3psTzcR0kz4RDYq803xzt8Yp9Jp92ZDhoo//yPrdnb41
+         HtxvaPHZTtkPldrzDWfIeAVFd35oTj3hmhsTjdtxX6xgx7phNoPUeP9wG+xoT0p1MmAI
+         MBMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927764; x=1797532564;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QT3HO3SQp+eQNS3PZy3VWF6+ccBE/q9meBFKKSC+ygw=;
+        b=eZLq84PzXLNIzoUq072epXo7gaYyotTMGXC4VscO9p1tWX4RcitUw0O4lhHbKTNQS0
+         wzZ11gRYT1rOm6kT8g2syU2F+zNnO+XuYig+BFLsul45RYVaX6rb+4HyijUkbqcpWtXV
+         mrpe+9ho6IEjgyJvWDIx3vUeMm/N9gd5dj1sBWLn7LZXg9z0uifBux8pXypi7BXMQM9/
+         lhGuhvXhH3vi4dooUgh4/rIywQSs8mYxKBqNCaH3CYzUZmnVic7hj/rdhG0SvP67txXB
+         eqV9MPxSJEvACJ5q7NyyquCoSCL9EaqzqW+O9wAmqzDCsE/6M/ljPsLGXmEW7Sutxhz5
+         gOKA==
+X-Forwarded-Encrypted: i=1; AL+hErF3xs6aqSZjJrh1N1cv6WbKx65AkklUV/8yOEh5vLa/rLkeSJYT7HXbfbbNJe9DMVbFndC4t2I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uqO9mT6Beq8d5ogWyxNnPdb9QO9/MBJPs2CfjhhSVfOxr8QyZ
+	wEH31hWyNa6X9iPpX3CaVZZmTxE6urrPoQ/ueuqxlsyfPXH7xT9PtD1OcUJqSbOtscp2lkCKup8
+	Vm41di7h66uQR14pDUcNU2uuP4Itm92kK6kwYEfdhI5I4lFBZZo+AasUTYA==
+X-Gm-Gg: AZFdTZcnioI5AJWfVb7Wltqa2BPbltGS0aJm/BiPZxCXPVYeZSBAVT3y8rFmHn2dv0s
+	C0OJa127gxf/UIqVK6Ax3Mm4/KYigqYS2qHt1e4Bv25tAR9ufkRvardXEn3dk43sTVaHQoTavgV
+	i92ATXaN+PlmcWQ7hwJ0peR0LFwxx5BYTQ5vaL/29eROSNeJMTOkd5Y4yxk9yCNnU0B/yUx0xp2
+	xddT7H/rOV1GNwD9kn5r+uu+cm+SWpHmlgaQlLPoGBiDW68KNX4Za6rleS6ZDPAaAyfNM1AV89t
+	S7uol4ycY4SFjzJzI1Rlj5mAkvmtce5Zl5EUf0jfd/spnwngO8maQqXutHiFRpYDSUf0nyKQKvH
+	ODEnmTsiNeeyrdMF33OKPwhFU3g8tUXgEQMB2Ae4ooVKeHkPPBOrtr6yvYxZG4ZWo9LFudEH82Y
+	V1CxUVyvZ+FiKHHkYjtlJ6Y4sIanFYs7+gZ6ezP9mkl351
+X-Received: by 2002:a05:600c:4688:b0:4bc:22df:90b4 with SMTP id 5b1f17b1804b1-4bc27a202c1mr4020285e9.20.1796927764641;
+        Thu, 10 Dec 2026 10:36:04 -0800 (PST)
+X-Received: by 2002:a05:600c:4688:b0:4bc:22df:90b4 with SMTP id 5b1f17b1804b1-4bc27a202c1mr4019945e9.20.1796927764222;
+        Thu, 10 Dec 2026 10:36:04 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27f4a35fsm3516795e9.12.2026.12.10.10.36.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 10:36:03 -0800 (PST)
+Message-ID: <750f5c3d-3d88-4d7b-bc47-6d506bf515af@redhat.com>
+Date: Thu, 10 Dec 2026 19:36:02 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,76 +112,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfX4/8qOO1iqZGX
- SK89SWBaNFXv4aJ0JQ7h4KnAyNxZTaZQw1CasHS1GjaWJNQyFYmdKzcZ8XiDVgodI0XNZqPwLhm
- wdAUpUplbdZkJ0EfYyW5Sl72vinYxMY=
-X-Proofpoint-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfXw0PWwHPYgfnt
- 3o+c7OI07RwGSI3sbgdNDX58Ip0uyxG9Y9VHlTrtFcC03mZPooJHdQhwC1ZaW1pNcNYYtNDBC53
- 2aNK5UjVjykKhFqTQVvyqdaG6FbyVFl24/bLEeBSKxXG8CnBF3KfyVszcuwB78JP5R5RqXpexEF
- JnjR30EycN1Fl2hwT33Fo5gP1fmZRU52bKrq2bSVjmpgynY6gI0C+xcaaQLYAbGTOdQfG5hH2Ea
- ar0bfTquZwFUazob4om5k2bBEBuz2hQ0qxDHVZi2QWLYD+seo3CO+fuQApWJxsc/Pb7Z7PcVnkv
- tS6eMc11Qq3kbBwP5rT/hs+uNBbxfyhYGIkeltNiXM4eblzxeo5ZJ/lbcfy5qfM9/VUGv72tuzh
- Wlial7FRvQuO3kJwP8/atb7dfx+oV7wwHd44gSudF9Hi/ICdG2u2ylOBc+lMGZICWGt72iWtpRl
- y4/myMpZsb6B3VChnLA==
-X-Authority-Analysis: v=2.4 cv=SZdi5fRu c=1 sm=1 tr=0 ts=6b1af0b0 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=uzMnLfzFRQa8NtwA5-oA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/4][pull request] Intel Wired LAN Driver Updates
+ 2026-12-02 (ice)
+To: Tony Nguyen <anthony.l.nguyen@intel.com>
+Cc: arkadiusz.kubalewski@intel.com, poros@redhat.com,
+ david.m.ertman@intel.com, marcin.szycik@intel.com,
+ przemyslaw.kitszel@intel.com, willemb@google.com, andrew+netdev@lunn.ch,
+ edumazet@kernel.org, davem@davemloft.net, kuba@kernel.org,
+ netdev@vger.kernel.org
+References: <20261203002248.348492-1-anthony.l.nguyen@intel.com>
+ <364202e0-0619-401b-8192-b77942e57164@redhat.com>
+ <6d250ff5-4144-402c-a1cc-88f62c6c1117@intel.com>
+ <27cafb44-9e81-460e-bfe7-346ebcd34858@redhat.com>
+ <ed7902c6-7015-4ee0-bb27-7963a927480e@intel.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <ed7902c6-7015-4ee0-bb27-7963a927480e@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 08:06:36PM +0100, Michal Luczaj wrote:
-> On 12/1/26 02:06, Bobby Eshleman wrote:
+On 12/10/26 18:33, Tony Nguyen wrote:
+> On 12/10/2026 2:59 AM, Paolo Abeni wrote:
+>> On 12/9/26 22:23, Tony Nguyen wrote:
+>>> Would you take patches 2-4 and we'll send the updated patch 1 at a later time?
+>> Ok. Please note that the above implies I will apply the patches (as opposed to
+>> pull them from the specified tag): hashes will be re-written.
 > 
-> >  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
-> >  {
-> > -	return vsock_net_mode_global(vsk);
-> > +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
-> >  }
+> Understood. Thanks Paolo.
 > 
-> > @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-> >  	struct virtio_vsock *vsock;
-> >  	bool seqpacket_allow;
-> >  
-> > -	if (!vsock_net_mode_global(vsk))
-> > +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
-> >  		return false;
-> 
-> I was comparing this with other transports and noticed
-> 
-> static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
-> 					u32 port)
-> {
-> 	return true;
-> }
-> 
-> static bool
-> vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-> {
-> 	return vsock_net_mode_global(vsk);
-> }
-> 
-> If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
-> seqpacket is not. Just checking, was this the intention?
-> 
-> thanks,
-> Michal
+> I noticed patch 3 wasn't picked up. 
 
-Hey Michal,
+Uhm?!? I did not pick patch 1/4, and apply the following 3:
 
-Totally thought I responded here but appears I did not, sorry for the
-delay.
+$ git remote show origin
+* remote origin
+   Fetch URL: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git
 
-Yes this is not right... both should return true. This should be a fix
-for the original host/loopback ns series... would you like to submit it
-or would you prefer that I do?
+$ git pull
+ From git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next
+    acf3ccff1b69..71a58f7ebc7c  main       -> origin/main
+Already up to date.
 
-Best,
-Bobby
+$ git log --oneline -4 6e77b9b10d84
+6e77b9b10d84 (builder/tmp_ice) Merge branch 'intel-wired-lan-driver-updates-2026-12-02-ice'
+321c503e81aa ice: remove excessive memory allocation in ice_create_lag_recipe()
+1fc71b79063a ice: translate FW to SW for max num TCs encoding
+95e826cdc975 ice: describe generic DPLL pins from firmware pin classification
+
+patch 3/4 should be: '1fc71b79063a ice: translate FW to SW for max num TCs encoding',
+right?
+
+/P
