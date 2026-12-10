@@ -1,85 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919492;
-	b=aIikDTSiekZnWWCwCrev5L6RcpX/Y+Hnx6vcZ1G6jkblgs+76GPssYztTq69frxPmDrr
-	 5DKzE3YvTncSBATOKVlStBtdURfjDdHNgiZC7eN9xgMCLfqf0B0TVdFff3REh60k+3vRI
-	 0hICKSLegkKAOGaT2nfKWsLjA0MIj0F1uQwxEeWHdCXRxdn4xi2n94spPF4EDdEOkbww0
-	 Zn0IUAMadlN4usGFyPQ0Ta7Q3cT2Q6FCxGd/9NZ3DyDxARc1h2IKEpva0Tkrr1YGUu2K9
-	 u8Rrrj42RvOqeUlT7+GKMPB8g4FrXlGs1sKPVEvdPG8o2z8wQI226OjGSqZgyXn8Fwg==
+	t=1796919612;
+	b=l0ulhT2GCGysnfN6XPJgJHeCa9e4QR710ef8tVshK5BPRQ89j8u5s39Ajy2M8WiYjy2K
+	 bfHtpU+fbjgmdzCkER32qGxu30t+joDb3GNK9vyZn40m0065Uyj8panjek3zS5wzRep94
+	 Ge1vmv5NVHpAVofLm4wcFzuGyluPc0mjqTOPSMPn7G77ctcpmC9zqQLueH1Jdnu5p0IVq
+	 Xenv/B/r+Q/GGzsdzuzBu0xO7uePWvJGPxvA7GJa8Yes7hWyCH7+ou2VkC9VRzaB19Zdh
+	 O2IQ/ZmUhnnWKTef+z8+OvGq2R92Uf9BsLZIaci9P8T13eIIkE44oJXOpp/GPUFeVOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919492;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=ecz0Y4M1u9Z4SuOo4WcTZ0wZZuZDOdFLuuIBbp8IhOY=;
-	b=di0WylKh7mdI9DReOvcQ1TITloRQcgcQgrwazMsMQOgEqTIhOKiM0e9bFMcBPeDVRpQP
-	 vIJv30m6i58PpOgUBC9d6pxg2LgsBgf3+f3rYUQW7T/ZI8u8hAWRJFyMvtDR2pUF51MKi
-	 lp11KHpOkNk2MLzdGMUjfIy0nwfS6tmO9N//CmBe3hZa2aggh1nu2iE78dO3Ao+J3ffDI
-	 rMMGIWL5ieoZtN3ljCXbrB2Id8ifRY3UVvJZZ30DTGXcRrq33S+HHh+rBpaBP4dBax9HJ
-	 2vAcnuCMOM35FECyTlzWH0zssW23L8rZ7l1Dxp9njJmtLkbup27qxgXmyTDfCRW2KoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919612;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BkgxRUgJKH2WE6sKHCkvQRs8yBbPJrBG1whZadU5aMQ=;
+	b=lNDZbSlhuhBPWU5hqsww8WyocHD5IohedoKpDwxHmnN1Nc1JCNgry0E3+N1AzgA2XBZI
+	 5gtaYPtsKCh74Lb2+5VhcXoR4MZG8bylN7TJ4Z88EMu7mehtb4RTVf5Vtl5XoSPoT4SGH
+	 ZXckPdR2ehHLGIt2yPeQPUHb0HSRl0XMWzQNvAGW9wmitHuRPCxcewPlVjf+DFYvXiHcQ
+	 rr0rxaQjbnGk/5o9wgGlkZxexA84Sj5gtqebZgal13cFfzajR4s+bwHTNbQtI5FW0jRtQ
+	 /Pa19mPt9Y1Ev2nO7nUxsVZOCyXpD1WGERxuJv6QZDlynOxjb2TvxR7PEzkz3HvnTDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=NPaYROHa;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=JgUcHTvo;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aTAfLnQX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b+G4ryvc;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91ED606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA84606A334
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA84606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=NPaYROHa;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=JgUcHTvo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1796919484;
- bh=ecz0Y4M1u9Z4SuOo4WcTZ0wZZuZDOdFLuuIBbp8IhOY=;
- b=NPaYROHaYAZosl0sO0VwbuZIFqJuAEYY+2sDEZgNJpYJUXX6E8T+SrOfEIiPoyTSvA10ACcjh
- T/WDDp4gPPLK3KLP7FX5tthNTJVoshkfLOieW4F84881RyXn8J/CGEIfdn3OgD0+0P7MPQ948Te
- Jgq76GD/WsHUyIZh2B2kjR8=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1796919484; bh=ecz0Y4M1u9Z4SuOo4WcTZ0wZZuZDOdFLuuIBbp8IhOY=;
- b=JgUcHTvoSMuzRGCpA2shwH80DH0V1xm7DzoRDcP7xh4h8LuS2zDW7s30c95ciz4dJkjafMPbO
- +82SltXRzmgRB1KHn+DOStaUgcW+sw2L9edmdDtDbL8ZCZrSkBjzt6AJI9xCjm2KTN1aiQ5Vd73
- hWyMAbz8ot/UIa9rkuMS7VA=
-CFBL-Feedback-ID: 6b1ad0bb743f1561de569db4:60dd39b87113c6d3cfc474e66068806c
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1ad0bb743f1561de569db4
-X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 121.127.44.73
-X-Forward-Email-Version: 2.19.50
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Aaron Conole <aconole@ovn.org>
-To: Minxi Hou via dev <ovs-dev@openvswitch.org>
-Cc: netdev@vger.kernel.org,  Minxi Hou <houminxi@gmail.com>,
-  aconole@redhat.com,  davem@davemloft.net,  dev@openvswitch.org,
-  echaudro@redhat.com,  edumazet@kernel.org,  horms@kernel.org,
-  i.maximets@ovn.org,  i.maximets@redhat.com,  jhs@mojatatu.com,
-  kuba@kernel.org,  linux-kselftest@vger.kernel.org,  matttbe@kernel.org,
-  netdev-bot+sashiko@kernel.org,  pabeni@redhat.com,  shuah@kernel.org,
-  stable@vger.kernel.org,  willemb@google.com
-Subject: Re: [ovs-dev] [PATCH net v7 3/3] selftests/net/openvswitch: check
- that a failed set keeps the features
-In-Reply-To: <20261127173039.ovs-features-v7-4-houminxi@gmail.com> (Minxi Hou
-	via dev's message of "Fri, 27 Nov 2026 12:43:15 -0500")
-References: <20261127173039.ovs-features-v7-1-houminxi@gmail.com>
-	<20261127173039.ovs-features-v7-4-houminxi@gmail.com>
-Date: Thu, 10 Dec 2026 11:18:00 -0500
-Message-ID: <87pkv99kjr.fsf@bytheb.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aTAfLnQX;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b+G4ryvc
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAFweqO2667640
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:20:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=BkgxRUgJKH2WE6sKHCkvQRs8yBbPJrBG1wh
+	ZadU5aMQ=; b=aTAfLnQXEsIwR8ccdk7JEqNs3Q6V3VpV/yvniXa+imrgzxlET6n
+	5h+zH0CjhOxk1axIQRMSjVge0ecr8g3KbYNTcFDCIxvPMKjUId9xG1hBGdHzEG9b
+	8UFBDhz/qTVG3QuFHAtzyCcIgG8Z4ul7m94lKhRo1WL0jd7dUm9RkDfS1KXdrKg/
+	BQTvH8HOdIZluywagkc4w4YPFSB7LmcTN7Vnq5aU2Zt7zwnE7oc3pNDHcFZkvUeF
+	etk51/mkiWkHhIxyXGxXwPrmkRWJ+MIGaw5epLzEx+zvLUUQRAeqGNa7wNwdEK8U
+	1Yl71OkXpGoznDmhDcE5ZSTOtsVOeEH0uaA==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s1h92-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:20:11 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db29d66e9eso7453137.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:20:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796919610; x=1797524410; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BkgxRUgJKH2WE6sKHCkvQRs8yBbPJrBG1whZadU5aMQ=;
+        b=b+G4ryvc7hT55tmt8Oo98qyOOvV7YKFZMkOa4SoejUVV+IRJl8bUgahpwluzk660bA
+         gn10xxoUvDqFX+U27YyulqsB75ba2G9DZLBdubbyELeOP7AlNKOGhw6dVfL1A+mrJS9n
+         GdytA0y/1Hja0YGRbU/OyFB9QOxXE5rMlDdX2VVMP7NOmH6lIfKuj/s+Ib4T3vmf1nYs
+         0XZ0HylQNI5kdH6bezcKRK9C9kEUNekqC5aQwmiQioiyr/tiicpF7smJYovqebYPFbl3
+         MD9UrBIVhf0/qhOPRLQaO0oXavDvUktWmssa9xghc2riePqD54+EdPFxJKXjft3e3/xm
+         lDDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919610; x=1797524410;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BkgxRUgJKH2WE6sKHCkvQRs8yBbPJrBG1whZadU5aMQ=;
+        b=gbw7G9Tc6ZIKMORbKTfv5xHX6mut/nhlt4BDO+XDDB6lDBPbqV7f7XL8PddIXKva8p
+         51a8ikGqgAxkiWNZ448V/Y4i1BKxpZRZb3PlFDZf06GNzD9Wv6pzLaHejABorBtDao0i
+         OE+YR3ERdhMYKpIJcbdoQ+ruoIT1DdeGaT5G6l8moQzsWlcxVrYzyymwp10sD89KhHFA
+         bQnGUliDOfL3OVEiWv//D2aEFb+I0mN+x/YDisXY6/ACno/ifSqBYJVVMiKDXyfm6/Jf
+         z2dZGhUzVoNgDudyaG1hkaS+UBxzkxWgwesKU0CwPdX4J7A9WCpzMoysZBgCzFjvSiI4
+         +eyA==
+X-Forwarded-Encrypted: i=1; AL+hErFFXZ9wn3t4Uf8Ufy+PTE1TexutkOrblFO/Eq3LPoKJt21njgl8gvucUyI/hPQrMylAQp8EUyU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtrtMH53YwQ/DzTmtSeyR2SW6Lw1vvMnJPPtC/EGvUiZTAssGW
+	U4bHH+HfKMvR6LYPDi2ty8JSo4bwirWf4PLRLRGpPx3wI9whZcMDtPENRyIOg/Faonn5txQjw1B
+	kBG2yn+jgDmDF+WEG45R4mkbX9ahye54KPErUw0Zlrg+pSEmyk3OM4oCM6k39rbTYt4uL/u5L
+X-Gm-Gg: AZFdTZdbvFCQVbKSxoegc+V+RKDudPhEwVOt/Gb2QFfLy9McQP8zat54cW+86rqGieW
+	S361tnOksvgejtz+uXycQAFt4elZMd3WBk168nBd5WfX98hOgwkx+5fAyOzXnGBAyGlvNmLM9w9
+	mli7TdwTuBx9CJeWvGqmN4yX5xia1UXmusI5Eo7u4XHHB2FZ/nn+lifGmobvg+cB/TmAQeeCMFa
+	30zhGrx+VcbCDIAmnLkENgzCbo3X961/go9f4DmfIIFYip5lES+7yqQ7SrTqPwHAgJWEYzWNswS
+	ts3omE1IswOmmDTw21HAFvdfoyFz+CEWeUzo6hMvIn+qE3rtOIofrZ3SqN7uu2DhReuIDb+uz6g
+	UUP7uMSddLgdKOYEo7Mv9q7DB0WLGGHp0/ORzNvL5+LvspLjSnI5QOYrVy0ZD4rzCREBS1veVa2
+	HRm7lCcF2833Md
+X-Received: by 2002:a05:6102:6f09:b0:7db:38e7:a6f2 with SMTP id ada2fe7eead31-7db48ae3123mr2903975137.1.1796919609776;
+        Thu, 10 Dec 2026 08:20:09 -0800 (PST)
+X-Received: by 2002:a05:6102:6f09:b0:7db:38e7:a6f2 with SMTP id ada2fe7eead31-7db48ae3123mr2903957137.1.1796919609226;
+        Thu, 10 Dec 2026 08:20:09 -0800 (PST)
+Received: from hu-yabdulra-ams.qualcomm.com ([212.136.9.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f151fsm14497640f8f.39.2026.12.10.08.20.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:20:08 -0800 (PST)
+From: Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>
+To: mani@kernel.org, davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+        pabeni@redhat.com, horms@kernel.org, willemb@google.com
+Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: [PATCH] net: qrtr: ns: Increase the maximum lookup count
+Date: Thu, 10 Dec 2026 17:20:07 +0100
+Message-ID: <20261210162007.2679571-1-youssef.abdulrahman@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,468 +118,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NCBTYWx0ZWRfXwelXlOtsrjnT
+ gmlBMhr2kxHJbXdjXMevZwPQqjX4KJlrDuwe4BBgvP0hE0vfXC+BbOiZzHpmU747owDlxO6d/dy
+ gIZ6u5ggsfUH5eJzAeemA2o3VU6m76+p8E86abdUxznOXh2xKSXTMoyl5C+EFiOigEVeqwm84Kw
+ QzNwYcM1mKKtXh/AyMT5TWlmU/y6Eb8tGbTD/fjK8yBly1m2ToboOqOE0mc5FzygXKLssqbc0KR
+ +uPqkuOFUgmX5gs5hBIOfrsBvkfe0R2+NyB5s8q1uXH6+dB9HPzT1nE7DgXh9xqNOG2J/LLtIUM
+ 7PMilSMf5hue/Pmiarnn7XFyBxBH4aC5Mq3sR1VosxfvuDjkuxk8+XjvIi4eRXICPhkViExtGGO
+ MP7D0VEFZ5zcy3ifwAUD/f35gscRFcm6wbIjSPggySz4Z+ry9sBBfHbI/dR2Srv83Fu2nLB90nD
+ pNanXciHCSgyBKTW+JA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NCBTYWx0ZWRfXwT523MNzftrV
+ KrYQSsyviSaWx3FBf7fzq6HFzBWcrES7qiwiCUJRuAi2kNQnW1kQ4sC/4h8bQKOpu3cbXotWM8t
+ kIvqK0gabSK2UT+73vHgF+Vc3lMe2eM=
+X-Proofpoint-ORIG-GUID: EsRRvi12wqYSVVTpbhV1xF2UtvD-qIWV
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1ad13b cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=lEZcicUrnMNybyKWiBAA:9 a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-GUID: EsRRvi12wqYSVVTpbhV1xF2UtvD-qIWV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1011 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100064
 
-Minxi Hou via dev <ovs-dev@openvswitch.org> writes:
+The current maximum lookups of 128 is not enough for large QAIC deployments
+that can have 384 concurrent lookups done by the userspace to look for the
+advertised services on each node. Increase the limit to 512.
 
-> Add a set-dp command to ovs-dpctl for the kernel's datapath SET command,
-> and two tests that use it.
->
-> The first test clears the features of a fresh datapath, sets the dispatch
-> bit with a valid pid list, and clears them again. It then sends a set that
-> would set that bit with an empty per-cpu-pids. The request has to fail
-> with EINVAL, and the datapath has to keep reporting the features it had,
-> which a kernel that records them before the change reads as 0x8 instead of
-> 0x0. A second request sends OVS_DP_CMD_NEW for that name from an outdated
-> client, which makes the kernel drop the features, and a further set has
-> to work.
+Fixes: 7fc1c937b6b3 ("net: qrtr: ns: Raise lookup limit to 128")
+Cc: stable@vger.kernel.org
+Signed-off-by: Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>
+---
+ net/qrtr/ns.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This is a narration of the exact test case step-by-step.  Just write:
+diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
+index 8209573221a5..3bac0e569612 100644
+--- a/net/qrtr/ns.c
++++ b/net/qrtr/ns.c
+@@ -78,7 +78,7 @@ struct qrtr_node {
+  */
+ #define QRTR_NS_MAX_NODES   512
+ #define QRTR_NS_MAX_SERVERS 256
+-#define QRTR_NS_MAX_LOOKUPS 128
++#define QRTR_NS_MAX_LOOKUPS 512
+ 
+ static u16 node_count;
+ 
+-- 
+2.43.0
 
-"The first test checks that a set with an empty per-cpu-pids is rejected
-with EINVAL and leaves the features untouched, and that an outdated
-client's OVS_DP_CMD_NEW still drops them while the datapath keeps
-accepting sets."
-
-> The second test covers the recirc bit. It sets that bit on a fresh datapath
-> and sends a set that would set the dispatch bit with an empty per-cpu-pids.
-> The rejected request has to leave the recirc bit in place. A kernel that
-> records the features first reads 0x8 there instead of 0x4. A datapath
-> holds that bit only when the tc skb extension is compiled in, so the test
-> prints the reason and skips when the kernel answers EOPNOTSUPP, and any
-> other failure of that request fails the test. CONFIG_NET_TC_SKB_EXT
-> depends on CONFIG_NET_CLS_ACT and both sit under CONFIG_NET_SCHED, so the
-> selftest config fragment selects all three.
-
-Same as above, maybe this can be shrunk as well like:
-
-"The second test repeats the rejected set with the recirc bit field,
-which must stay in place as well.  The kernel only accepts that bit when
-CONFIG_NET_TC_SKB_EXT is enabled, so the test skips on -EOPNOTSUPP and
-fails on any other error."
-
-Not sure that we need to worry about mentioning the CONFIG_ stuff.
-
-> The reference count itself is not visible from user space, so the steps
-> that use an outdated client only show that those paths run and that a
-> datapath keeps working across them.
->
-> set-dp sends the features it is given. When --features is left out it
-> sends the features the datapath reports, and it refuses to send the
-> request when the datapath reports none. A pid list that is not a list of
-> numbers is reported as such, and empty entries are dropped.
->
-
-The following 2 paragraphs are already explained in code.  Drop them.
-
-> A failing run deletes debug.log, and ovs_sbx sends a command's stdout into
-> that same file, so the tests report a failure reason on stderr. stderr
-> still reaches the test runner from inside ovs_sbx, and unlike a duplicated
-> stdout it is not a second handle on the runner's pipe. The daemons the
-> suite starts outlive the script, and one that inherits such a handle keeps
-> the pipe open after the script exits, which leaves the run hanging until
-> the harness times out.
->
-> Every step that can fail says why it did. A datapath that cannot be read
-> is reported as that rather than as a feature mismatch: ovs-dpctl prints a
-> missing datapath and exits 0, and it leaves the features line out when the
-> kernel does not report them, so the check reads both cases from the output.
-> ovs_add_dp() registers the cleanup command before it returns, which used to
-> make it return the status of that registration rather than the status of
-> the add-dp it ran; it now keeps that status and returns it, so a datapath
-> that was never created is reported as such.
->
-> Signed-off-by: Minxi Hou <houminxi@gmail.com>
-> ---
->
-> v7: two fixes from review and CI.
->
-> ovs_add_dp() ran add-dp and then registered the cleanup command, so the
-> function returned the status of that registration. A datapath that was
-> never created therefore surfaced as "the datapath features could not be
-> cleared". It now keeps add-dp's status and returns it, and both tests say
-> when the datapath was not created. Sashiko.
->
-> The prints added here used percent formatting, which ruff counts as new
-> errors in this file. They use f-strings now.
->
->  .../testing/selftests/net/openvswitch/config  |   3 +
->  .../selftests/net/openvswitch/openvswitch.sh  | 201 ++++++++++++++++++
->  .../selftests/net/openvswitch/ovs-dpctl.py    |  74 +++++++
->  3 files changed, 278 insertions(+)
->
-> diff --git a/tools/testing/selftests/net/openvswitch/config b/tools/testing/selftests/net/openvswitch/config
-> index 15685d242813..38fa1477b7cd 100644
-> --- a/tools/testing/selftests/net/openvswitch/config
-> +++ b/tools/testing/selftests/net/openvswitch/config
-> @@ -2,10 +2,13 @@ CONFIG_GENEVE=m
->  CONFIG_INET_DIAG=y
->  CONFIG_IP_SCTP=y
->  CONFIG_IPV6=y
-> +CONFIG_NET_CLS_ACT=y
->  CONFIG_NETFILTER=y
->  CONFIG_NETFILTER_ADVANCED=y
->  CONFIG_NET_IPGRE=m
->  CONFIG_NET_IPGRE_DEMUX=m
-> +CONFIG_NET_SCHED=y
-> +CONFIG_NET_TC_SKB_EXT=y
->  CONFIG_NF_CONNTRACK=m
->  CONFIG_NF_CONNTRACK_OVS=y
->  CONFIG_NF_CT_PROTO_SCTP=y
-> diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-> index 21444657a040..0006546f15b4 100755
-> --- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
-> +++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-> @@ -24,6 +24,8 @@ tests="
->  	nat_connect_v4				ip4-nat-xon: Basic ipv4 tcp connection via NAT
->  	nat_related_v4				ip4-nat-related: ICMP related matches work with SNAT
->  	netlink_checks				ovsnl: validate netlink attrs and settings
-> +	dp_features				ovsdp: failed set keeps bits
-> +	dp_features_recirc			ovsdp: recirc bit survives
->  	upcall_interfaces			ovs: test the upcall interfaces
->  	tunnel_metadata				ovs: test extraction of tunnel metadata
->  	drop_reason				drop: test drop reasons are emitted
-> @@ -115,11 +117,15 @@ ovs_sbx() {
->  }
->  
->  ovs_add_dp () {
-> +	local rc
-> +
->  	info "Adding DP/Bridge IF: sbx:$1 dp:$2 {$3, $4, $5}"
->  	sbxname="$1"
->  	shift
->  	ovs_sbx "$sbxname" python3 $ovs_base/ovs-dpctl.py add-dp $*
-> +	rc=$?
->  	on_exit "ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py del-dp $1;"
-> +	return $rc
-
-Technically, this could be its own commit from what I can tell, but
-maybe its okay in this case since we add some additional failure
-associated case.  The commit message buries this a bit behind a giant
-wall of text.  I think it's okay to say that we propagate it because the
-new tests actually care about the return value now, but you need to call
-that out.
-
->  }
->  
->  ovs_add_if () {
-> @@ -1409,6 +1415,201 @@ test_netlink_checks () {
->  	return 0
->  }
->  
-> +ovs_dp_features_set() {
-> +	python3 "$ovs_base"/ovs-dpctl.py set-dp "$@"
-> +}
-> +
-> +ovs_dp_features_check() {
-
-This feels like it can just be folded into ovs_dp_features_expect
-
-> +	local out
-> +
-> +	# A datapath that cannot be read and a datapath that reports other
-> +	# features are different faults, so they return different statuses.
-> +	# ovs-dpctl prints a missing datapath instead of failing, and it leaves
-> +	# the features line out when the kernel does not report them, so both
-> +	# have to be recognised in the output. It prints the value with %X, so
-> +	# convert before comparing.
-
-The above comment is not needed.
-
-> +	out=$(python3 "$ovs_base"/ovs-dpctl.py show "$1") || {
-> +		printf '# could not run ovs-dpctl show %s\n' "$1" >&2
-> +		return 2
-> +	}
-> +	case $out in
-> +	*"No DP found"*)
-> +		printf '# the datapath %s does not exist\n' "$1" >&2
-> +		return 2
-> +		;;
-> +	*"features: 0x"*) ;;
-> +	*)
-> +		printf '# the datapath %s reports no features\n' "$1" >&2
-> +		return 2
-> +		;;
-> +	esac
-
-Shouldn't the above be ovs_fail "...." calls?  Also, as far as I can
-tell, nothing cares about the return value being '2'.
-
-> +	printf '%s\n' "$out" |
-> +		grep -q "features: 0x$(printf '%X' "$2")\$"
-> +}
-> +
-> +# info() writes debug.log, and a failing run deletes that file, so a FAIL
-> +# would reach CI with no reason. ovs_sbx sends a command's stdout to that
-> +# file too, which is why this writes to stderr: it is the one stream that
-> +# still reaches the test runner from inside ovs_sbx. Do not duplicate stdout
-> +# for this. The suite spawns daemons that outlive the script, and a second
-> +# handle on the runner's pipe keeps it open after the script exits, which is
-> +# a run that never finishes.
-
-The above comment is also not needed.
-
-> +ovs_fail() {
-> +	printf '# %s\n' "$*" >&2
-> +	return 1
-> +}
-> +
-> +ovs_dp_features_expect() {
-> +	local rc
-> +
-> +	ovs_dp_features_check "$1" "$2"
-> +	rc=$?
-> +	if [ "$rc" -ne 0 ]; then
-> +		# The check already said why it could not answer; this adds the
-> +		# expectation that was not met.
-
-Snip this comment
-
-> +		ovs_fail "$3"
-> +		return 1
-> +	fi
-> +	return 0
-> +}
-> +
-> +# EOPNOTSUPP is not in the base errno list and its number differs by
-> +# architecture, so ask python instead of hard-coding one.
-> +ovs_errno() {
-> +	local n
-> +
-> +	n=$(python3 -c "import errno; print(errno.$1)" 2>/dev/null)
-> +	if [ -z "$n" ]; then
-> +		printf '# could not read errno.%s from python\n' "$1" >&2
-> +		return 1
-> +	fi
-> +	printf '%s\n' "$n"
-> +}
-> +
-> +# dp_features test
-> +# - a set with the dispatch bit and pids is accepted and reported back
-> +# - a set with an empty per-cpu-pids is rejected with EINVAL and leaves
-> +#   the features as they were
-> +# - an outdated new request drops the features, and sets work afterwards
-> +test_dp_features() {
-> +	local t="test_dp_features"
-> +	local dp="dpfeat0"
-> +
-> +	sbx_add "$t" || return $?
-> +	ovs_add_dp "$t" "$dp" ||
-> +	    { ovs_fail "the datapath was not created"; return 1; }
-> +
-> +	info "clear the datapath features"
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-> +	    { ovs_fail "the datapath features could not be cleared"; return 1; }
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-> +	    "features were not cleared" || return 1
-> +
-> +	# 8 is OVS_DP_F_DISPATCH_UPCALL_PER_CPU, the bit that makes the
-> +	# kernel read per-cpu-pids.
-> +	info "a set with the dispatch bit and pids is accepted"
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-> +	    --per-cpu-pids 1,2 ||
-> +	    { ovs_fail "the set with dispatch and pids failed"; return 1; }
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
-> +	    "the accepted set was not applied" || return 1
-> +
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-> +	    { ovs_fail "the features could not be cleared"; return 1; }
-> +
-> +	# ovs-dpctl sends the empty list as an attribute with no payload,
-> +	# which is what the kernel rejects.
-> +	info "a set with an empty per-cpu-pids is rejected"
-> +	einval=$(ovs_errno EINVAL) || return 1
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-> +	    --per-cpu-pids "" &> /dev/null
-> +	rc=$?
-> +	[ "$rc" -eq "$einval" ] || {
-> +		ovs_fail "the empty per-cpu-pids set failed with $rc"
-> +		return 1
-> +	}
-> +
-> +	info "the rejected set keeps the features it had"
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-> +	    "the rejected set changed the features" || return 1
-> +
-> +	# An outdated client that asks for an existing datapath again makes
-> +	# the kernel drop its features. The datapath keeps working.
-> +	info "an outdated new request drops the features"
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 ||
-> +	    { ovs_fail "the datapath rejected the dispatch bit"; return 1; }
-> +	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
-> +		ovs_fail "the outdated add request did not run"
-> +		return 1
-> +	}
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-> +	    "the outdated new request did not drop the features" || return 1
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 || {
-> +		ovs_fail "the datapath stopped accepting sets"
-> +		return 1
-> +	}
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
-> +	    "the reset datapath took no features" || return 1
-> +
-> +	return 0
-> +}
-> +
-> +# dp_features_recirc test
-> +# - a datapath that holds the recirc bit keeps it across a rejected set
-> +# - an outdated new request drops the features
-> +# - the bit needs CONFIG_NET_TC_SKB_EXT, so the test skips without it
-> +test_dp_features_recirc() {
-> +	local t="test_dp_features_recirc"
-> +	local dp="dpfeat1"
-> +
-> +	sbx_add "$t" || return $?
-> +	ovs_add_dp "$t" "$dp" ||
-> +	    { ovs_fail "the datapath was not created"; return 1; }
-> +
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-> +	    { ovs_fail "the datapath features could not be cleared"; return 1; }
-> +
-> +	# 4 is OVS_DP_F_TC_RECIRC_SHARING. The kernel takes the bit only when
-> +	# the tc skb extension is compiled in.
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 &> /dev/null
-> +	rc=$?
-> +	if [ "$rc" -ne 0 ]; then
-> +		eopnotsupp=$(ovs_errno EOPNOTSUPP) || return 1
-> +		if [ "$rc" -eq "$eopnotsupp" ]; then
-> +			# info() only writes debug.log, which CI does not keep.
-> +			printf '# no tc skb extension, skipping recirc\n' >&2
-> +			ovs_exit_sig
-> +			return "$ksft_skip"
-> +		fi
-> +		ovs_fail "the recirc set failed with $rc"
-> +		return 1
-> +	fi
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
-> +	    "the accepted recirc set was not applied" || return 1
-> +
-> +	info "the rejected set keeps the recirc bit"
-> +	einval=$(ovs_errno EINVAL) || return 1
-> +	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-> +	    --per-cpu-pids "" &> /dev/null
-> +	rc=$?
-> +	[ "$rc" -eq "$einval" ] || {
-> +		ovs_fail "the rejected set failed with $rc"
-> +		return 1
-> +	}
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
-> +	    "the rejected set dropped the recirc bit" || return 1
-> +
-> +	info "an outdated new request drops the features"
-> +	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
-> +		ovs_fail "the outdated add request did not run"
-> +		return 1
-> +	}
-> +	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-> +	    "the outdated new request did not drop the features" || return 1
-> +
-> +	return 0
-> +}
-> +
->  test_upcall_interfaces() {
->  	sbx_add "test_upcall_interfaces" || return 1
->  
-> diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-> index 1615843c225e..a65fd4e194e7 100644
-> --- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-> +++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-> @@ -2301,6 +2301,25 @@ class OvsDatapath(GenericNetlinkSocket):
->  
->          return reply
->  
-> +    def set(self, dpname, ifindex=0, features=None, per_cpu_pids=None):
-> +        """ Send OVS_DP_CMD_SET for a datapath. """
-> +        msg = OvsDatapath.dp_cmd_msg()
-> +        msg["cmd"] = OVS_DP_CMD_SET
-> +        msg["version"] = OVS_DATAPATH_VERSION
-> +        msg["reserved"] = 0
-> +        msg["dpifindex"] = ifindex
-> +        msg["attrs"].append(["OVS_DP_ATTR_NAME", dpname])
-> +        if features is not None:
-> +            msg["attrs"].append(["OVS_DP_ATTR_USER_FEATURES", features])
-> +        if per_cpu_pids is not None:
-> +            msg["attrs"].append(["OVS_DP_ATTR_PER_CPU_PIDS", per_cpu_pids])
-> +
-> +        reply = self.nlm_request(
-> +            msg, msg_type=self.prid, msg_flags=NLM_F_REQUEST | NLM_F_ACK
-> +        )
-> +
-> +        return reply[0]
-> +
->      def create(
->          self, dpname, shouldUpcall=False, versionStr=None, p=OvsPacket()
->      ):
-> @@ -2961,6 +2980,26 @@ def main(argv):
->      deldpcmd = subparsers.add_parser("del-dp")
->      deldpcmd.add_argument("deldp", help="Datapath Name")
->  
-> +    setdpcmd = subparsers.add_parser("set-dp")
-> +    setdpcmd.add_argument("setdp", help="Datapath Name")
-> +    setdpcmd.add_argument(
-> +        "-f",
-> +        "--features",
-> +        type=lambda x: int(x, 0),
-> +        default=None,
-> +        help="Datapath user features, defaults to the current value",
-> +    )
-> +    setdpcmd.add_argument(
-> +        "-p",
-> +        "--per-cpu-pids",
-> +        type=str,
-> +        default=None,
-> +        help=(
-> +            "Comma separated upcall pids; an empty string sends an empty "
-> +            "attribute"
-> +        ),
-> +    )
-> +
->      addifcmd = subparsers.add_parser("add-if")
->      addifcmd.add_argument("dpname", help="Datapath Name")
->      addifcmd.add_argument("addif", help="Interface name for adding")
-> @@ -3057,6 +3096,41 @@ def main(argv):
->              ovspk.upcall_handler(ovsflow)
->      elif hasattr(args, "deldp"):
->          ovsdp.destroy(args.deldp)
-> +    elif hasattr(args, "setdp"):
-> +        rep = ovsdp.info(args.setdp, 0)
-> +        if rep is None:
-> +            print(f"DP '{args.setdp}' not found.")
-> +            return 1
-> +        pids = None
-> +        if args.per_cpu_pids is not None:
-> +            # Empty entries are typos in a list the user did write, so drop
-> +            # them. An empty string leaves pids as [] and not None, which
-> +            # set() sends as an attribute with no payload. The kernel reads
-> +            # that attribute only when the same request also sets
-> +            # OVS_DP_F_DISPATCH_UPCALL_PER_CPU, and ovs_dp_set_upcall_portids()
-> +            # rejects it with EINVAL when its length is zero or not a multiple
-> +            # of four; the selftest sends the empty one and expects that.
-
-This comment seems overly verbose.
-
-> +            try:
-> +                pids = [int(x) for x in args.per_cpu_pids.split(",")
-> +                        if x != ""]
-> +            except ValueError:
-> +                print(f"invalid per-cpu-pids: {args.per_cpu_pids}")
-> +                return 1
-> +        features = args.features
-> +        if features is None:
-> +            features = rep.get_attr("OVS_DP_ATTR_USER_FEATURES")
-> +            if features is None:
-> +                print(f"DP '{args.setdp}' does not report its features")
-> +                return 1
-> +        try:
-> +            ovsdp.set(args.setdp, rep["dpifindex"], features, pids)
-> +        except NetlinkError as ne:
-> +            # args is (code, message) for the errors pyroute2 raises; anything
-> +            # else is still worth printing rather than raising IndexError here.
-> +            msg = ne.args[1] if len(ne.args) > 1 else str(ne)
-> +            print(f"set failed: {msg}")
-> +            return ne.code if ne.code > 0 else 1
-> +        print(f"DP '{args.setdp}' updated")
->      elif hasattr(args, "addif"):
->          rep = ovsdp.info(args.dpname, 0)
->          if rep is None:
