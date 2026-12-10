@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866949;
-	b=Gt0v2DMy/l7UT63we4jWOPnCPRpDyb9hjz6q4G1f+w/nT0rRslwpL+hZnRuxnzE7HCAT
-	 BoF+PmUg+mrN8Bb3mSq/Ugc/scdbJeiqIusODSeGdJXZe8zpr1rkjqZ4RPHppaHvFkK9j
-	 CjxUz3bbsg+TfXMWZHBbRiUEQCllDxMhCII+gJx60C3QHQMR9KaNuoajZm+5EfA7DQsOP
-	 9DzgOOyemZq3J9JuLCIMGXZ0S2JKR1WHD6zUI9LjoX38HXLO8c10wPSGwOis7jcQIRmnf
-	 CBXrvzKoR68hdnay2yfkh6LJFkPXAR6huKhWQFvEtCj8Nav3zCtk2nBc2naKki9bYvA==
+	t=1796867127;
+	b=l4jVekThhrIsx7uBGMY4yrSYH85YpU22rm+5Fsn4MTKRqUVmLXJwpIdlmn7NJVaL+eSI
+	 dvCmribGH2eiJ7tSZqt+IETk10SqvmSit7s30jIfsJenJp+ie4bi/Vfnt4WVFvcV0YAcd
+	 h4Lu1YPv+IWmIr/UOdhA6Jlsxtj4/kze+gQq+AYuYYGvkpm8vq2uXpxtIg5kOdZCKKY8d
+	 +MvwilU7f6NnxP86dZm3OX/B6C0Z3F3/BFF4PKyxWcVYSV5kEbWdDwBJejg/TbLGJv+rZ
+	 2joO0XhXYOOsjmq7VZKWdXcovk1brh2H4K/kqOXJpRuTnt/bDhOrWcTYYbuIrTMrMlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866949;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FwnngJlUPMka6cRY+Ao4eFxMK9BJ0RTHGqHaHKg3cp8=;
-	b=YmNbUMEyAb3EUHAqqqmaGmxme2ad1Y9sDt56x74jrRB/fIP8cXqZjhhYIdCRi5+e1/uw
-	 FWqBz25wzr9MoAfgUgSaVC15t7q/GGR97/fuAy4xA2Jxj+NBUvvW7M1f2nOenvZOjldH+
-	 QrBoqjKLxXY8HwngvX0WMP3rW6pJIu3i3/qJhimLgchCmCXosY6bxh6UrsDLzE+QyGkYf
-	 tWwfUU/wtuvKsdtqpd9aLLWjN3N6ipUJ2+c03q9QpQ5b3JXeYLzJlF1FUsfsw9+Swkuio
-	 xx9dQ3U63QqPgJSwkDw0i2VnFSjO6N+H0rRrYiH2kOEfo2VaiQEOPCQGgWltmPSxI+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867127;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DPJjx8Qrildz5yGICx8qN2lazc1a/xxiGJPMou3rexw=;
+	b=PUXq/sO0z0LBWmNLcxui66jnO1Heh6rByuKa6EUJssNbVy4sM/oaziklZK+5/a5ULzaa
+	 FpKojed0CnMaNZ2lts7h/KU7kvlCjBPNM5p2pcmM8DPH92EbxkWQTgJ7sDGnJkS5vnEga
+	 wrejvrJt15i7hijoqV0X5ncZDHC0CW6zqLl90cIyErA6x5EockTOBm6/asGHqiZ97XmBi
+	 Uy18nt2zf+cvjOMjNvVYEz3APkun26h8xKthcnIiy0BayqOJTz6rzEGmwcZS7SH0E7jSU
+	 1ihT5IMuAr/+ZZCfqXYufPgbZGmzsXl0zAPTE280G7uaef85dU0aiP2mOP1jGRnbk+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QAVCsri7;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 628E2606A329;
-	Thu, 10 Dec 2026 01:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628E2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="QF7C/vFW";
+	arc=none smtp.remote-ip=95.215.58.202
+Received: from mta1.migadu.com (out-202.mta1.migadu.com [95.215.58.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B9D606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B9D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QAVCsri7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=QAVCsri7zMU1P4nSd0h4tzuKJREFCS6uez0kIw/vGzI37kd0ngEc4noe6rW0uU9xMzlfwPglYG3pf
-	 pzGd8cYdqeTlzL6fQAWnH7txrrZCLWn4pyhKQWmg6pdjYl/iKQe2MlkaTzGhizrs/7q1yEpHy6w1Ui
-	 P7MRko4uvWiqVRE0=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b1a038091c-a194b;
-	Thu, 10 Dec 2026 09:42:26 +0800 (CST)
-X-RM-TRANSID:2ee66b1a038091c-a194b
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1a037d10a-6e5dc;
-	Thu, 10 Dec 2026 09:42:26 +0800 (CST)
-X-RM-TRANSID:2ee86b1a037d10a-6e5dc
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 4/4] cxgb4vf: use scnprintf() for fw_version
-Date: Thu, 10 Dec 2026 09:42:20 +0800
-Message-ID: <20261210014221.546-5-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
-References: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QF7C/vFW
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xmlnBL9Zwzu0VK2bsEJnOP5xxWGb0I0MYy0jCSoHOqE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796867124; v=1; x=1797471924;
+ b=QF7C/vFWYL86d4M6zYF5NzmvnfhmU0LmH6HiL9EC2xj4YsSfV3BX0tNvBIqwZ1OO2PP8Lqn4
+ sUxfocQuSg9rYwaViM5Jcm84S6dBVx1hqi1x3TPWLtst7eoY8LzEbVaILNcx2QOCvIq3QRC8ocl
+ n7v7LkN7U/PhSzI9/PhZbF+U=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 6318354513ad4296;
+	Thu, 10 Dec 2026 01:45:22 +0000
+X-Mizu-Trace-ID: 6318354513ad4296
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 09:45:09 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Yuyang Huang <yuyanghuang@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	David Ahern <dsahern@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next 1/2] net: do not skip addresses when the dumped
+ device is gone
+Message-ID: <axoEJdSqM3DQEAMe@fedora>
+References: <20261209072757.564319-1-yuyanghuang@google.com>
+ <20261209072757.564319-2-yuyanghuang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,60 +71,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209072757.564319-2-yuyanghuang@google.com>
 
-get_drvinfo() formats the firmware and TP revisions into
-drvinfo->fw_version, a fixed ETHTOOL_FWVERS_LEN (32) byte field of the
-ethtool_drvinfo UAPI structure.  The eight values are u8, so the format
-can produce up to 35 bytes.  snprintf() is bounded, but gcc reports it
-in a W=1 build and CONFIG_WERROR turns that into a build failure:
+On Wed, Dec 09, 2026 at 04:27:56PM +0900, Yuyang Huang wrote:
+> inet_dump_addr() and inet6_dump_addr() resume multi-part dumps from
+> ctx->ifindex and ctx->ip_idx, the entry index on that device. If a
+> round ends mid-device and that device is unregistered before the next
+> recvmsg(), for_each_netdev_dump() moves to the next device. Because
+> ctx->ip_idx is kept, the dump skips the first ip_idx entries of that
+> unrelated device. If that device has ip_idx entries or fewer, the dump
+> skips all of them.
+> 
+> This affects RTM_GETADDR and RTM_GETMULTICAST for IPv4 and IPv6, and
+> IPv6 RTM_GETANYCAST. The dump is flagged with NLM_F_DUMP_INTR except
+> for IPv6 RTM_GETMULTICAST and RTM_GETANYCAST, where the loss is silent.
+> 
+> When the loop reaches a device other than the one the dump stopped at,
+> reset ctx->ip_idx. This mirrors dev_mc_dump() in commit ebff14be20c3
+> ("net: add AF_PACKET multicast dumps").
+> 
+> Sashiko AI review found this pattern in the AF_PACKET multicast dump.
+> Code inspection then found it here. Reproduced in virtme-ng: device A
+> had 2000 IPv4 addresses. Deleting A after the first round of an
+> RTM_GETADDR dump made the next device return 0 of 3 addresses. With
+> IPv6 RTM_GETMULTICAST, it returned 0 of 2 groups without
+> NLM_F_DUMP_INTR. With this patch, all entries are returned.
+> 
+> Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
+> ---
+>  net/ipv4/devinet.c  | 7 +++++++
+>  net/ipv6/addrconf.c | 7 +++++++
+>  2 files changed, 14 insertions(+)
+> 
+> diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
+> index 1e9d988849c9..ab56ef5ee569 100644
+> --- a/net/ipv4/devinet.c
+> +++ b/net/ipv4/devinet.c
+> @@ -1933,6 +1933,7 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+>  		int ip_idx;
+>  	} *ctx = (void *)cb->ctx;
+>  	struct in_device *in_dev;
+> +	unsigned long s_ifindex;
+>  	struct net_device *dev;
+>  	int err = 0;
+>  
+> @@ -1960,7 +1961,13 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+>  
+>  	cb->seq = inet_base_seq(tgt_net);
+>  
+> +	s_ifindex = ctx->ifindex;
+>  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
+> +		/* The device the dump stopped at is gone, do not
+> +		 * skip entries of the next one.
+> +		 */
+> +		if (dev->ifindex != s_ifindex)
+> +			ctx->ip_idx = 0;
+>  		in_dev = __in_dev_get_rcu(dev);
+>  		if (!in_dev)
+>  			continue;
+> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+> index 0c4f0a0ad451..28870650f928 100644
+> --- a/net/ipv6/addrconf.c
+> +++ b/net/ipv6/addrconf.c
+> @@ -5500,6 +5500,7 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+>  		unsigned long ifindex;
+>  		int ip_idx;
+>  	} *ctx = (void *)cb->ctx;
+> +	unsigned long s_ifindex;
+>  	struct net_device *dev;
+>  	struct inet6_dev *idev;
+>  	int err = 0;
+> @@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+>  	}
+>  
+>  	cb->seq = inet6_base_seq(tgt_net);
+> +	s_ifindex = ctx->ifindex;
+>  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
+> +		/* The device the dump stopped at is gone, do not
+> +		 * skip entries of the next one.
+> +		 */
+> +		if (dev->ifindex != s_ifindex)
+> +			ctx->ip_idx = 0;
+>  		idev = __in6_dev_get(dev);
+>  		if (!idev)
+>  			continue;
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
+> 
 
-  cxgb4vf_main.c:1560:44: error: '%u' directive output may be truncated
-    writing between 1 and 3 bytes into a region of size between 0 and 14
-    [-Werror=format-truncation=]
-
-Use scnprintf(), which is not a compiler builtin, so the warning goes
-away and the call site states that a short string is acceptable.  The
-field is part of the UAPI and cannot grow, so a long version string is
-still cut, just as it is today.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- .../ethernet/chelsio/cxgb4vf/cxgb4vf_main.c   | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c b/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
-index 37b53cc64..784d7c0e6 100644
---- a/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
-@@ -1556,16 +1556,16 @@ static void cxgb4vf_get_drvinfo(struct net_device *dev,
- 	strscpy(drvinfo->driver, KBUILD_MODNAME, sizeof(drvinfo->driver));
- 	strscpy(drvinfo->bus_info, pci_name(to_pci_dev(dev->dev.parent)),
- 		sizeof(drvinfo->bus_info));
--	snprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
--		 "%u.%u.%u.%u, TP %u.%u.%u.%u",
--		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
--		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
--		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
--		 FW_HDR_FW_VER_BUILD_G(adapter->params.dev.fwrev),
--		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.tprev),
--		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.tprev),
--		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.tprev),
--		 FW_HDR_FW_VER_BUILD_G(adapter->params.dev.tprev));
-+	scnprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
-+		  "%u.%u.%u.%u, TP %u.%u.%u.%u",
-+		  FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
-+		  FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
-+		  FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
-+		  FW_HDR_FW_VER_BUILD_G(adapter->params.dev.fwrev),
-+		  FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.tprev),
-+		  FW_HDR_FW_VER_MINOR_G(adapter->params.dev.tprev),
-+		  FW_HDR_FW_VER_MICRO_G(adapter->params.dev.tprev),
-+		  FW_HDR_FW_VER_BUILD_G(adapter->params.dev.tprev));
- }
- 
- /*
-
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
