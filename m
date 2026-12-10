@@ -1,108 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897383;
-	b=XoX51+kstiScWvR+GyxqrylkkzKZiDwKKGP+bLPEyZWFYPvcB2/sFvPUsu0BYdMvqUFz
-	 rxEbaztU0FA6PH4h0EXX/pVdiixjLyOnIvva6Wxkf3d4aW5J/QglyQb1I/v3iKdCyhWaO
-	 cnBHEDcguUCnm3yxen0Xwk9yAg6gu/WJCpgckdVLmVL1Oukxd7n6BrD73JlVmUZHaXR59
-	 spI139hh3/5/0jef32vpxL9w5Kap0MNdiSjpZ+HsnvTxRS/vX0w3b4tMY4/FPrqZFyC7Z
-	 Ul5EVMhewanYtGzAf0gS0Czay3DR7toZZs57ZlWgnPIW8FRXpJH9kCEYHi6MW2H/qlA==
+	t=1796897473;
+	b=LbVtYPyokV0yr+rLjQyCS0llsjr1pBvWaIEIWsNcVrJ2RE3yLqtGMZWbakoZHq0kr6HN
+	 pgJ/dfQGGw6MTUG+o1SK7xRap9a/yNde+4KpO7+SG9ggbNfnbieAAZb4qANiGB6PEn82e
+	 305HL6HXU4T+FXP//wbirp0ghEeQEuo5IEeDEfE0uulQGvVq2fmijVcFuLxy47Rg9d/aJ
+	 +Z9yYz7Ctv7xbHYT1Cz7+QNQMqIPgs03eho6E3q6yN2zPdpIi9O9i5g98khEGz/Z34yqC
+	 gd0Hgcg7rqTo6zK/kJCGjUZiifViB3JeqCpR6hTyVoeXyxC1m6f7i2vm4MaxmV12M5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897383;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
-	b=k/zqs2rW/oTrVzFPHp1p+nQN0GDPvU/2GhAXx5UPdJQacCzUBC7+2XALqlXoiXTHa2bJ
-	 Km5EYGUPHed+MQr1Kir6F/fUONMDK5PA5H2rxtHzt7cDqxPgsA5WwVx7qD0alLWlFgxd3
-	 Svd6c8Kqj9XUpYnZJEK15KtzhPxWEkzEaKsJRnYPsxs/pCCPHNeGv5AGzpGFmOKgBKXsH
-	 km5DDO8Y2qnTNWluO8GwmaQYRpKS2JSJcuKXJAfFPVNo/AK5pBaTLsE9ZiUaZMcArLmtY
-	 jP7lQ/tGu8TKMYfgNXZWV5Erqo14maW3w+N6+nHouVt1udLceourkcx0Cwpu6Duy2lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897473;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nYcCAn3grHicV5sI88+gfsneBGPmU/6pIlhPfBrHMOM=;
+	b=qamdsX3J0WKYfJd3UV69yru8IWTvRCRe7ikkVuK4oQMisJAquQBHEnrrmtBAzEMWID5u
+	 QJwI8MTzIGv2cZAid+PfPbmzS8n64nkDfb5OEzy/NT0A1RaTMx484pc3Ahca0umW8QqFO
+	 y/p6IULLs4u/MT94RsDo5wMzr54qXL2bdHnhU7c02zknEANdtk4bDocKF5VLkO8uh5jcz
+	 vV3ZDd7IEJ/YXtQeCqmCh6rRSohgD99cvzt5XOPEjNvH4BvdG2UYDNe+/SA7vA68KfP4z
+	 yOcTDT8vt/GZtqeMTsO8QWul1+6G81TsmquUjWw+uNwqx3am5ntGb0YI9ctGKRORm7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WqiULrLd;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KhRWFdHH;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+TP+Jl4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1A9606A680
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:09:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1A9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4695606A335;
+	Thu, 10 Dec 2026 10:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WqiULrLd;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KhRWFdHH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796897381;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
-	b=WqiULrLd1DrjvX3GaVYtYHvN3jE4BIxX3iB6yEoB96Zk9Op+FvjPX0C03VKhoEWFLBmfJ7
-	3VuXBFdBBB/V0tJn+/Ag/ltDURFEgc9KF9HQeUQVZdBV9NS3nayOYvzuUzvLf3HjwJU+c4
-	rzG3vyoa5qinF7uujzX8yxS+PamzXHc=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-338-Qjf5qx2LOo2gQR1XPFvbdg-1; Thu, 10 Dec 2026 10:09:39 +0000
-X-MC-Unique: Qjf5qx2LOo2gQR1XPFvbdg-1
-X-Mimecast-MFC-AGG-ID: Qjf5qx2LOo2gQR1XPFvbdg_1796897378
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a589b28bddso337772f8f.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:09:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796897378; x=1797502178; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
-        b=KhRWFdHHQLci0l2H2s+VLJ2QM663d0Xzfg3+7zbRV4kAdFF/DbLbfK+S0ewGNCaFql
-         M90BajbqK0sPL/KVGPPNzLdnW6Vf6Ad1OaMnmRdNow3/jsnWHd3Pvzs6MzM8ONk1b+q6
-         REl0hZVRz9kmWpYe/Be/eaWJcMvYlGRQdWvL/Xb3tLStEONovlT9+cvpp60pGwNo1a3+
-         e+mT/56pXk2U5yjVoupalSTdZPjWI2yKgnJgyEiNy9/fj3zltT/i4G7QSHCPjbtcewlD
-         7z+DXzERRjQJF6zDxFsFZstOCT9h7K0BgWmnUOSGTaUmTwv+++Pyrz8BrSLXdB7wFwsJ
-         A9jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897378; x=1797502178;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
-        b=o8Ha5r49daZKYtGGaYhkhpzyfPKhzR/NS+uLm1k7AcLDcRF2FacvBVkMGTcuGwVZZX
-         3xMdUa3f/X7Ds3JeR5n6CopFjxORDn38JoHfclqtViM8Y72shkolxPwWVBlMHuazQdH4
-         tWJPtmThOcIRq5nmnZDVp+evvt8CqE6lX3NS81B2gsVuWGo8ltdDJH9Xgl0U+Rr2pJkI
-         QrIOohDX9AY8HuUcASB+bw/aAAK9e++F9LR6GoE97fkB2npeVXxdDo8xZVwAR94kdLmg
-         9Alig/4n/RX/bPagoPIXd+eZd9gUf223j/xk4tLqvIdSc/fsblxUeAzAOW5hmp1sF/kv
-         uAwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEWkf3OrlX3LEwgBOm4TLSI+v307v5jHyBEZw4XUh6JQ3YDX6km8gyIbwSD+oGG+bcOfsvjVY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKGuu0UPNLm0+wqecXF7S2Y8x2W5ikZPx0aLN+ow49bND7P0WI
-	64j9Mr22z79/THCGN0b2HrjpH2dcpq5rhUsZoFiAUCUzJPVznHH7/fLsxmkGsdkTvPgu4GgXNxn
-	w3uivwaNS3kKrTKZerjbwVl2TCV3SuWAfgprPR+HRNnnFeg23O/5bLCM+GA==
-X-Gm-Gg: AZFdTZccutscx9Jq/vjYlKIVPzFVzzf8soY/x6JLtBOJsUbJBd384zfKXlcvOe6Ab9P
-	UkvQ++84vHdIBzL9ie4HDz6Rxcts+UZepSNmksblbGxot7xhoGjXBFHDNQga3Rq+9qjRvvVWT2z
-	LYvPWmLmW5N8inO4ynWAB/zexRp+lKWVipB+ZPXU6oe2LXj1E2w1xUHFzbiUtQIrgxqZuLgkTFx
-	vltyxzwVgqWrQ8USjCnYWjZQiQJqBjt3gvIHczOUklBbGkIUDXPDWg8YHW2UFu84w9a1uCcdggF
-	EluIFzMnPaSYts4FwgLkN17L9bYtzBoMltiCUFj4MmQPBSiFgk6dE2a8A2uqLPRYtX9vIqEk+58
-	cJtKwYs1yGgrwaWdcvoRSxjXy+i9XKdKJ1ZQ6D6znh0tCYkTipJpIkzU+XG2iDTvx6ASLto79Fp
-	78i7S9odDwBzjQd2G4awhO+603Y69+lDcQZnPRAtIMwaCU
-X-Received: by 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr10140835f8f.31.1796897377919;
-        Thu, 10 Dec 2026 02:09:37 -0800 (PST)
-X-Received: by 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr10140782f8f.31.1796897377420;
-        Thu, 10 Dec 2026 02:09:37 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm11281311f8f.35.2026.12.10.02.09.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:09:36 -0800 (PST)
-Message-ID: <1e41dd9e-640a-46ec-ba14-b31c5fdee285@redhat.com>
-Date: Thu, 10 Dec 2026 11:09:35 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+TP+Jl4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23EF1F0092B;
+	Thu, 10 Dec 2026 10:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796897473;
+	bh=nYcCAn3grHicV5sI88+gfsneBGPmU/6pIlhPfBrHMOM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K+TP+Jl4rkIn96QO6terY7Nrt6gTED6SFSvV/ESgwDHxGCXFVWLmhtartKZq5Rap3
+	 TZVjr9pmKLrTYr+SOku4e7MzRHQ8OFPJOgg3Ro1+0cRNLsxoTra2mb9ocDr+NrSkrt
+	 EJGyFEhcrGj+AG5wDscjdQzReMCQBRK56bfpsM5s=
+Date: Thu, 10 Dec 2026 11:11:11 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org, jack@suse.cz, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, pablo@netfilter.org,
+	fw@strlen.de, phil@nwl.cc, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, hawk@kernel.org, linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, riel@surriel.com,
+	shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+Message-ID: <2026121025-yield-irritable-e7ea@gregkh>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261208222408.67218-4-usama.arif@linux.dev>
+ <20261210091812.3323044b@pumpkin>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,74 +65,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/3] selftests: net: test that RTM_GETLINK answers
- from the target netns
-To: Chris Bannister <kernel@cbannister.uk>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, netdev@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Kuniyuki Iwashima <kuniyu@google.com>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261129223628.2167924-1-kernel@cbannister.uk>
- <20261129223628.2167924-4-kernel@cbannister.uk>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261129223628.2167924-4-kernel@cbannister.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210091812.3323044b@pumpkin>
 
-On 11/29/26 23:36, Chris Bannister wrote:
-> Add a test for a property that RTM_GETLINK replies built under RTNL
-> lost in commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
-> rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"): a request by ifindex
-> is not answered with a device that has left the netns.
+On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
+> On Tue,  8 Dec 2026 14:23:34 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
 > 
-> The test does not need to win a race. It holds RTNL, queues the netns
-> move and the request behind it in that order, and goes on only when
-> it has seen each of them wait for the lock, so a kernel that looks
-> the device up before taking RTNL fails on every run.
+> > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
+> > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
+> > init_on_alloc, all of it gets zeroed.
 > 
-> A SIOCGIFCONF ioctl holds RTNL for the test: dev_ifconf() copies to
-> the user buffer under RTNL, and the buffer is a userfaultfd page,
-> so the ioctl sleeps there until the test resolves the fault. The test
-> then sends the RTM_SETLINK that moves a dummy device to another netns
-> under another ifindex, waits until that thread sleeps uninterruptibly,
-> sends the RTM_GETLINK and waits for it in the same way. Both are then
-> on the wait list of the RTNL mutex in this order, and the request has
-> done any lookup it does before taking RTNL. Once the fault is resolved
-> the device moves first, and the request must fail with -ENODEV. With
-> a lookup before RTNL it succeeds, and carries the ifindex the device
-> has in the other netns.
+> The sysfs code may well zero it as well.
 > 
-> The order relies on the mutex waking its waiters in the order in which
-> they slept, and on RTNL being the only place where the two requests
-> sleep uninterruptibly. If the request is nevertheless answered with
-> the device as it was before the move, the test is skipped.
+> >  Most seq files are far smaller:
+> > on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
+> > closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
+> > status and cgroup files, yet nearly all of them had a 64K buffer.
+> > 
+> > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
+> > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
+> > A record that doesn't fit grows the buffer by doubling, running ->show()
+> > again for each step, and a read() of a multi-record file returns about
+> > 4K at a time.  Both already happen with 4K pages, where nothing changes.
 > 
-> The test needs CONFIG_USERFAULTFD, which is added to the config,
-> and is skipped without it.
+> I don't think you can change that copy of PAGE_SIZE unless you also change
+> all of the other places that PAGE_SIZE is used in association with the
+> sysfs_code.
+> ISTR that sysfs_emit() relies on the same allocated buffer.
+> So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
+> can be changed.
 > 
-> Testing: on vanilla kernel.org builds in a VM with CONFIG_USERFAULTFD=y,
-> the test failed in each of 20 runs on that commit and on v7.4-rc4,
-> and passed in each of 20 runs on its parent and on
-> v7.4-rc4 with 1/3 and 2/3 applied. None of the 80 runs was skipped.
-> 
-> AI assistance: this test and this commit message were produced by AI
-> tools directed by the submitter: Claude Opus 5.5, Claude Fable 5.2 and
-> Claude Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and
-> gpt-6.2-astra via Codex. Claude Fable 5.2 designed the test.
-> The submitter read the test and follows its method, and has not run
-> it.
-> 
-> Signed-off-by: Chris Bannister <kernel@cbannister.uk>
-I'm sorry for the latency: the series was dropped from PW and risked
-falling off my radar.
+> Even after changing all the snprintf() to sysfs_emit() there are a small
+> number of files in drivers that need extra changes.
 
-The fixes LGTM, but we are trying to keep the net PR as small as
-possible this late in the release cycle: I'll defer the self-test
-to net-next. Please re-submit it after that the fixes land there
-(likely this Fri)
+Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
+implicitly.  Let's not change that unless there is a real problem here
+that this is causing, which I don't see happening here.
 
-/P
+thanks,
+
+greg k-h
