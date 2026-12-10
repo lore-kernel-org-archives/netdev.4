@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906109;
-	b=gS/n1s0T0hAeazCEViDaCha6ZvUR5Lgy8OMq4Bh6QhYDY9UR2E7mPEn3MFIhH4QFfcSg
-	 Kjb9GgORp8VEq7UN1BvadjLKLY9Z21e+uLLKBTXL3uay83mLztthDhLMikI6zQJDv58Pg
-	 SGyBFZ9zNhN0kc1tfr0JjZR5dYi/leGmZHWGPnuI/8tMWjeRm4t+f/CFRVHJKmAZ3H0gh
-	 bdTTGvzYdEt1UyW9RoEzI2XGHZM0zy9gA7FrPn/bMCv70Mu6A1RTaQwdcTYGDei2U01sT
-	 WfJjezeKllBB+MK9RRTrHV3K6vpzl+03B7SkiSVSzuXlNxB0kL5fJOU1Zxd/zPrxulA==
+	t=1796906112;
+	b=BIzFCjJToN8zZmeEy0mGt2jBPMtjUqSUpiTRma8HObYTkEe6bsuwbEAxRpR7aYWkuGUP
+	 KfglveNiWwBkhrHRN3bCRh4iptGyqolv7MeCftS0ZcTmNNvycRU33ydZ8V66ZqIex1Xlf
+	 NconXigWp4CxnzVIOf5hr9b6HutBPEompOyZJUdbzBcpFkRvm/p2L3k2Vlx8aFkfhESBL
+	 WSB9PGTMF9aUFRbuYcPZ+RAAgRgjHQASbDysMgMgKzBMg9UhCbtbF+ncCQ8gKjdtMG14G
+	 CzoMwSXAlOC6+xIHEv6ElLNNgDrgMD10ul1i9JVxhRK3k7NVvSScx5MQi6f21bIP7aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906112;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Z6jIBnKDHxSWx/YDVqupf13j+RVPxNl5BqgSmzAe4I=;
-	b=Eu0GBrmA4H8AoQriaRQiPmkkk7hnj9ZSNr+uvxLKXMZQCNcxmt7IQqlzQhdcrpm3M/cs
-	 REnggDxB/jnVV8f0C3cGChsuYvkwDsrzoSn+sOHr/KDgKHtaNulrmU3l/CFlmX3A+NmKK
-	 R24gUrkWNSBGpOrZHwj2i8NslvOCJdw/9ws7XBZEsjheRlInf4OFVTI3FlBjIT49pMVtg
-	 pwAnPHadJru3Jm8qs7uHsyXKwWoyDBruYnM0dN3fYSOk7cBNlAys8nh7acPCo2AWDN4lt
-	 2RLQ4Hkc8qqzZqHkGB8+IalOiIMj9xhw7N6b81246fMrZwQrKwrak67FRqNhcRiGFeg==
+	bh=RGOqof+UDo4EKwo+4uAIuq1O7o7YKsRKTWTH2DEUB6U=;
+	b=zTBkoPM2LVPnjPk5wOUbzbPy5crKh6V2UTGrAZQZFC62tRsX9vSqcRIlV/6KARcMMdvT
+	 zfrlVSLy8b3HBr7n7A9XMYRfpzJUshSH7fuel2yjkwsnY6SxUEBIrpfbnMxW+pF194ddB
+	 MLHMr8mqBKVmdWKdVDkZUXvx34HKiVqiAr801r3ndmR0cTZjS6gwGqaeDAyA384kcHNH2
+	 xg7SddJT9QEBiGoPHRsj6NLhEwAgll6Owq+qvOR1i79im23z80XhvDoCaiExCDX/CqhOr
+	 HFYgbRa1GlveJ3yPZ50KRnOBooi2X/t3y8a/YcRTj5vnDUxRrzj4B66Mnmlxhzi+OWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ih92nktH;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trwhSi9H;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55464606A690
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55464606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA7760A2614
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:35:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA7760A2614
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ih92nktH
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so422143f8f.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 04:35:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trwhSi9H
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso6664975e9.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 04:35:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906106; x=1797510906; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796906110; x=1797510910; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=1Z6jIBnKDHxSWx/YDVqupf13j+RVPxNl5BqgSmzAe4I=;
-        b=ih92nktH7jYIHSs+ceKi9P/GkgcUBzVEtDfD4qaNgyA1l9JJBESMWo8tr+tEauoaQy
-         dhu4NJZ5tzGVsdIqGu3imEQH4nFuoGOv5xHXx9QE90s4wHumz/D1IJf5aJ8w4PP/Dr2g
-         azFnFwwJS8YysxdwjcQ0ObkKwCHgKbtrCxikDPSadR1FCXQy0Al/F/Cw5juMV84jtkFV
-         2q+VygwCVkABp+FQVGidofeJPceLXkF5XMpeaDgiQT7FRhXBi99Eejlef0qtW2qDWY/+
-         nRtW8TFBPwg7eKbdONd86t1VoD68ct216FM8IWfQDAAefY0Ysmy0qphUJHzS0thcHZ3B
-         LGdQ==
+        bh=RGOqof+UDo4EKwo+4uAIuq1O7o7YKsRKTWTH2DEUB6U=;
+        b=trwhSi9HPE2CXuQaCfvVM3kF49e5TqhVw4oTtDlcQusrHej7Vj8b8L5ePc/E9YTF2m
+         i7pW1ATRIoT8FiYWwSvexQb9ZLfLcoT1SJ/0kDWJaDNnFHNp58wutW5qLtHbkFkdVs25
+         M8KI2GrNjlRCzNkeQpaYysDXwHGFSX4WI3/HFsVQdwZwh6ng2HNukOp+HhWov8i4i2Xs
+         kxINc+J917zXBSFjhgJWcM89LKrYLhWna4bT+jjksq2TjD4/lIVzxj6o/ZwB0pzoj6Oh
+         zIuzWyGgVb4H7YfsFw3To68MR9MqSurDmv0NXyhsS6nsR8c7zXmWGZVCiuJv7AAL+jgi
+         BeJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906106; x=1797510906;
+        d=1e100.net; s=20260707; t=1796906110; x=1797510910;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=1Z6jIBnKDHxSWx/YDVqupf13j+RVPxNl5BqgSmzAe4I=;
-        b=h+hnO3pwR84oxzXufLxz6cSsHUceBYQM+XnxbTT2WyslVChgnueMSXegVHe9fpheUS
-         QSI5+I4pGoCRDICDT9F08npql52fU6uoLw9YdRw55iK0aGaVCaQ/1XXXCatSpqYAgsIx
-         Cj/bGcBXt21P+WI+aiTR50LuwiJ7VgTcrbPdxtJbHL85EPd+oOxdFQaqbnNUV1x2NIdg
-         4Wg4JUJf4lGFeYTgbGKg+ljDv5NSbiCne9Vv9tNj4y+kJSxkgTDUhYICR6wgfotwvZx9
-         e+fO329tY7VxwyJz5Tz/j6CyqatY4zHVYXhR1MYM94Jaun+i6Okw6d5f7u1VB18J8n6S
-         PF/g==
-X-Forwarded-Encrypted: i=1; AL+hErHFzNdt8fA5TXZ1+cM8NdkJ3q4RoQVcdPzSL9ZJIi3mDU194cDaqgthCxaJKAC2Rt0rg4kfEAY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yV4UXr9B1ZFR+UvOQ7nrqw/Gh8rmrch7SVMwiosZ38cO879Yx
-	vttmOxnLpxoxkJrn+QcF7zvxmUVIKrE/bJQk9u01x50yhbdNaDMMIONX
-X-Gm-Gg: AZFdTZcVvii1OQyQhUmVxViDBjojYckk49uGn/deZXBfrXLXiOsEB1oi71qyHjltyMb
-	R/ii5uj/qrAJxEftRUofwqDks2dW/JxSTjyPHumLIrv10o/M0MS2IURbWmJ4daFeDLS654ah4Ad
-	6+Rfm9v21lVHEddgI9QUe514aDvbDe3z9nUYLGAtV1IJCh3UFzNRCtyduM/MhciIdo5/3sQpF7b
-	tMYcJFAlqgdXZ0jhMeUkCNFrm4BCe4LvthROG+p6wF+G0LlkjgCUOcexQOgmsorYPIpOAuGevrz
-	vVQOihLoSeMx9cxfTxfeOBfPgpWqA5+GsSFIqQGpHLAB8Hk836fNmrnPGqo0EDRNRUJ0s6n4k2P
-	WIsC67mhafAYeK2Ro8hESMZEF4dwEnE/J6NB5wHPF6QYPgiWrRcL65Rdl0WQhrhM2JRLFaJFgpl
-	O4qPQflfHs+GvJL8Ai+wBKXPSTbvUaFc8rUwINZMyO6A5gVXkWBpDxIjnJrBCMKkxVaqbkco/p3
-	4J7QsFnUBaXyshO4DfCpb4b6kYS3/oBjfUM9OirqW4/LEubHT7SNw3RjEkYlom3AcfJRNCkgidZ
-	Fo7hBmxJV4U7497OVpV8OiWlGhzIPJ3+tYH+yYcmdo8FJYchrXP7+DZ54265CQVx306E+xNMUiM
-	v7rTtA1SblVidvfvviBcbhVYlFm1tM4J/wg==
-X-Received: by 2002:a05:600c:1f8c:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bc0ed3e025mr110091455e9.32.1796906105386;
-        Thu, 10 Dec 2026 04:35:05 -0800 (PST)
+        bh=RGOqof+UDo4EKwo+4uAIuq1O7o7YKsRKTWTH2DEUB6U=;
+        b=ip4cqcTcdS/mIZnHqXLFLIMPCWeVo5el9EqcLAsBWxwzUuD5zF/Zp8skZyaRYbT9Oi
+         HbXvwzjy+PYkrCUhc1fTN54CUtXSRRqWZAzEYPLsjifnZhPMw3rQDZmQeTl4gTr5ITbl
+         LDsOJWWzbPEar0jW5LGQdz5A0y2HQ53bFAKu1SWMGNeW7lSnF/o6DTN0v5+b+GjblQgy
+         2XC61euUkc0+WkfEQYYjFJJ1gqAzfFjMgKFAJbyEGR/51E/iXn6M5aPReow6Cyaz35m0
+         olPeAADg68UGL4r7Jsxf0eUBw5KAee9PWz+Uj7pdRLe5MXHgLvUoS8QvnKKiy9i9jbRB
+         cUdA==
+X-Forwarded-Encrypted: i=1; AL+hErFl0AYr5DsR4FN0t3YIBpXq/B92f8ghoMy1sKMqjtznbBdiZmLyxKvTP4fpcncO+TMeNZGB0VQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/B7S+J42injFb9EfjkBL13YHTUw5/TbNLjHCAdORizKFdKulQ
+	kT9+0U+HFRc8Ke+iMwUFPXSnWJ3zjBF1W8f8bCmXVtQ5EJNkPg2vkR53
+X-Gm-Gg: AZFdTZfE0lXIZWx6w4jSPoEWHFo9BUe4F0zi14AvSJqnNYgAyWvAwPwjCIi4icmKkhJ
+	cXbv3XzLrKaq96X9FhqWCFb1HIhDdCz9LXe/ERiEQPFSO6U+Osr2b+QbHimKqnDw8JYACEeR295
+	rIYVDkOfe+mIKRCIH3HxqIQI73cneDN2eIU1Sf1QOoXojOwQxnPm6lwfV3qIgqYt6fTjX4WQgos
+	imxcflLF3uzJZABi2q4J2wOiN9pEIqBaZ2lwmOS06Z5RqRvhHEcg1DjaLfxl7GHKYVcNIjxWVjA
+	jOijHjpGJxVM26a0HmpbI4K9QEF9nXgQUl5bciJKDtWQ4Rjwzd8yJRgym9lO8fXcuaMnMGN6d5p
+	Ji8/zN7ZGLl9US9H9hfthNmy2Tsh1gZYdi6yEtcRmSZizuYwyCCP5O/eefIDUNsbobxoyIy+CT/
+	dX2mpEG6ikpo1vlprrLmhoQYtPk3u1SFYWwK1lVvb0EZpPBC9qLoNeaphWvimjrm6NpN/AugyWF
+	X8wLalwvOjhai7/h9he8Se5eLUa0ARmx4lCp/WLpr3Hxym3QGLsDpunL2hEHediRd5whrbCbIGI
+	mbuW+zK4U02IomdEf1g0fswqWTlg50bNLK6RirjUXyYt94QwijfzaWTxQaIIMauU9YXX+esEAXd
+	pMOInCy3LVuGY1vag809fIf6jgdhuHYrwklo=
+X-Received: by 2002:a05:600c:138d:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bc0ed34bf1mr110412915e9.14.1796906109181;
+        Thu, 10 Dec 2026 04:35:09 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.35.02
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.35.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:35:04 -0800 (PST)
+        Thu, 10 Dec 2026 04:35:08 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -111,9 +111,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH RESEND net-next v25 06/15] net: phylink: add capabilities helpers and track modified advertising
-Date: Thu, 10 Dec 2026 13:34:33 +0100
-Message-ID: <20261210123444.1105789-7-ansuelsmth@gmail.com>
+Subject: [PATCH RESEND net-next v25 08/15] net: phylink: support PCS provider release
+Date: Thu, 10 Dec 2026 13:34:35 +0100
+Message-ID: <20261210123444.1105789-9-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261210123444.1105789-1-ansuelsmth@gmail.com>
 References: <20261210123444.1105789-1-ansuelsmth@gmail.com>
@@ -128,1212 +128,1242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In preparation for PCS release and late attach, introduce helpers to
-recalculate capabilities when a PCS is removed or added and track which
-advertising modes the user has disabled.
+Add support for release of fwnode PCS from a PCS provider. Use a global
+blocking notifier chain and subscribe each phylink instance that uses
+internal PCS handling before populating its PCS list.
 
-To achieve this, add advertising and user_disabled_advertising masks to
-struct phylink. The advertising mask holds the full validated advertisement
-before applying the phylink user restrictions. The
-user_disabled_advertising mask records the modes the user has disabled.
+The PCS notifier emits FWNODE_PCS_PROVIDER_DEL after the provider is
+removed from the global provider list. Phylink detaches the provider's PCS
+synchronously and may call their operations during detach. Call
+fwnode_pcs_del_provider() with RTNL unlocked and keep the PCS and its
+hardware resources available until it returns.
 
-Without an attached PHY, phylink_update_user_disabled_advertising() uses
-the ethtool link settings request captured before interface-specific
-validation. It preserves restrictions for modes absent from the current
-full advertisement so they survive PCS removal and late attach.
-User-requested pause changes also update the Pause and Asym_Pause bits in
-the mask.
+Phylink uses fwnode_pcs_matches_provider() to check whether any PCS in its
+list belongs to the provider being released. If so, refresh the PCS list
+through fill_available_pcs() and detach PCS that are no longer available.
+If the refresh fails, remove the provider's PCS directly. Track additions
+and removals separately and wait for an RCU grace period after clearing
+the removed PCS pointers to phylink.
 
-phylink_update_capabilities() recalculates the supported modes and the full
-advertisement. For links without a PHY, it applies the user-disabled mask
-when updating link_config.advertising.
+When the list changes, rebuild supported_interfaces and recalculate the
+link capabilities. Defer these updates until initialization finishes if the
+notification arrives during phylink_create().
 
-phylink_create() initializes pl->advertising and link_config.advertising
-and uses phylink_update_capabilities() for initial validation.
+For optical SFPs, rebuild the usable interfaces from the module's
+original interface mask and retain its EEPROM limits when recalculating
+in-band capabilities. Clear stale supported modes and advertising if no
+modes remain usable. If the current interface becomes unavailable,
+retain supported modes for alternate interfaces. During major
+configuration, check that the selected interface is usable and that
+the selected PCS supports the requested in-band autonegotiation mode.
 
-phylink_update_mac_pause_capabilities() uses the same helper and keeps the
-user-disabled mask intact when updating the pause state.
+If the active PCS is removed, bring the link down if needed, stop in-band
+polling, disable the PCS as needed and clear the active PCS pointer. Set
+force_major_config when phylink is enabled so resolve can reconfigure the
+link even if the interface mode is unchanged or the PHY link is down in
+in-band mode. If an SFP link lost its PCS while the signal was down, force
+reconfiguration when the signal returns.
 
-Factor out the fixed-link, in-band, PHY and SFP capability calculations so
-they can be reused after the initial link configuration.
+Finally, trigger phylink resolve for an enabled instance after updating the
+PCS list and capabilities.
 
-For optical SFPs, keep the module's original interface and link-mode
-masks. Derive sfp_interfaces from the module mask and current phylink
-support. Validate a copy of sfp_support and pass the restricted mask to
-phylink_sfp_set_config(). Clear cached module capabilities if insertion
-fails. Apply the user-disabled mask during interface selection and clear
-it when the SFP module is removed.
+Serialize PCS list updates and teardown with provider notifications
+using pcs_list_mutex. Reuse the existing PCS ownership and state locking.
 
-For PHYs, validate the advertisement currently applied by phylib. During
-PHY bringup, complete EEE clock setup before committing the PHY-derived
-link state and restrict the initial PHY advertisement to the validated
-modes.
-
-Update phy_set_asym_pause() under the PHY mutex and apply the new pause
-settings to the advertisement saved by speed down so they are retained at
-speed up.
+Unregister the notifier during phylink teardown and on creation failure.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/phy/phy_device.c |   8 +-
- drivers/net/phy/phylink.c    | 785 +++++++++++++++++++++++------------
- 2 files changed, 535 insertions(+), 258 deletions(-)
+ drivers/net/pcs/pcs.c            |  31 ++
+ drivers/net/phy/phylink.c        | 637 +++++++++++++++++++++++++------
+ include/linux/pcs/pcs-provider.h |  12 +
+ include/linux/pcs/pcs.h          |  69 +++-
+ include/linux/phylink.h          |   2 +-
+ 5 files changed, 642 insertions(+), 109 deletions(-)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 60440b62e6c7..e544bdbc666e 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -3158,12 +3158,18 @@ void phy_set_asym_pause(struct phy_device *phydev, bool rx, bool tx)
- {
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(oldadv);
+diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+index 9300f482f650..bddb08adcbac 100644
+--- a/drivers/net/pcs/pcs.c
++++ b/drivers/net/pcs/pcs.c
+@@ -23,6 +23,19 @@ struct fwnode_pcs_provider {
  
-+	mutex_lock(&phydev->lock);
- 	linkmode_copy(oldadv, phydev->advertising);
- 	linkmode_set_pause(phydev->advertising, tx, rx);
- 
-+	/* Keep the new pause settings in the advertisement saved by speed down */
-+	if (!linkmode_empty(phydev->adv_old))
-+		linkmode_set_pause(phydev->adv_old, tx, rx);
+ static LIST_HEAD(fwnode_pcs_providers);
+ static DEFINE_MUTEX(fwnode_pcs_mutex);
++static BLOCKING_NOTIFIER_HEAD(fwnode_pcs_notify_list);
 +
- 	if (!linkmode_equal(oldadv, phydev->advertising) &&
- 	    phydev->autoneg)
--		phy_start_aneg(phydev);
-+		_phy_start_aneg(phydev);
-+	mutex_unlock(&phydev->lock);
- }
- EXPORT_SYMBOL(phy_set_asym_pause);
++int register_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return blocking_notifier_chain_register(&fwnode_pcs_notify_list, nb);
++}
++EXPORT_SYMBOL_GPL(register_fwnode_pcs_notifier);
++
++int unregister_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return blocking_notifier_chain_unregister(&fwnode_pcs_notify_list, nb);
++}
++EXPORT_SYMBOL_GPL(unregister_fwnode_pcs_notifier);
  
+ struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
+ 					    void *data)
+@@ -91,6 +104,11 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp)
+ 
+ 	mutex_unlock(&fwnode_pcs_mutex);
+ 
++	/* Signal phylink to release any PCS from this provider */
++	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
++				     FWNODE_PCS_PROVIDER_DEL,
++				     pp);
++
+ 	fwnode_pcs_free_provider(pp);
+ }
+ EXPORT_SYMBOL_GPL(fwnode_pcs_del_provider);
+@@ -220,6 +238,19 @@ struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode, unsigned
+ }
+ EXPORT_SYMBOL_GPL(fwnode_pcs_get);
+ 
++bool fwnode_pcs_matches_provider(struct fwnode_pcs_provider *provider,
++				 const struct phylink_pcs *pcs)
++{
++	bool matches;
++
++	mutex_lock(&fwnode_pcs_mutex);
++	matches = pcs->provider == provider;
++	mutex_unlock(&fwnode_pcs_mutex);
++
++	return matches;
++}
++EXPORT_SYMBOL_GPL(fwnode_pcs_matches_provider);
++
+ int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+ {
+ 	struct fwnode_reference_args out_args;
 diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 9c8affe65ae1..ffec9cfc9ce9 100644
+index ffec9cfc9ce9..62ada8befef3 100644
 --- a/drivers/net/phy/phylink.c
 +++ b/drivers/net/phy/phylink.c
-@@ -67,6 +67,8 @@ struct phylink {
- 	u8 link_port;			/* The current non-phy ethtool port */
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported);
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported_lpi);
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(advertising);
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(user_disabled_advertising);
+@@ -11,8 +11,10 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/lockdep.h>
+ #include <linux/netdevice.h>
++#include <linux/notifier.h>
+ #include <linux/of.h>
+ #include <linux/of_mdio.h>
++#include <linux/pcs/pcs.h>
+ #include <linux/phy.h>
+ #include <linux/phy_fixed.h>
+ #include <linux/phy_link_topology.h>
+@@ -41,6 +43,9 @@ enum {
+ 	PCS_STATE_DOWN = 0,
+ 	PCS_STATE_STARTING,
+ 	PCS_STATE_STARTED,
++	PCS_STATE_DETACHING,
++	PCS_STATE_INITIALIZING,
++	PCS_STATE_INIT_PENDING,
+ };
  
- 	/* The link configuration settings */
- 	struct phylink_link_state link_config;
-@@ -110,6 +112,7 @@ struct phylink {
+ /**
+@@ -75,6 +80,7 @@ struct phylink {
  
- 	struct sfp_bus *sfp_bus;
- 	bool sfp_may_have_phy;
-+	DECLARE_PHY_INTERFACE_MASK(sfp_module_interfaces);
- 	DECLARE_PHY_INTERFACE_MASK(sfp_interfaces);
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(sfp_support);
- 	u8 sfp_port;
-@@ -825,12 +828,310 @@ static void phylink_fill_fixedlink_supported(unsigned long *supported)
- 	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT, supported);
- }
+ 	/* List of available PCS */
+ 	struct list_head pcs_list;
++	struct notifier_block fwnode_pcs_nb;
  
-+static int phylink_parse_fixedlink_capabilities(struct phylink *pl,
-+						unsigned long *supported,
-+						struct phylink_link_state *config)
-+{
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(mask) = { 0, };
-+	const struct link_capabilities *c = NULL;
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(match);
-+	int ret;
-+
-+	lockdep_assert_held(&pl->state_mutex);
-+
-+	/* Prefer a Base-T match to preserve existing ethtool link modes. */
-+	linkmode_zero(supported);
-+	phylink_fill_fixedlink_supported(supported);
-+	linkmode_copy(config->advertising, supported);
-+	if (!__phylink_validate(pl, supported, config))
-+		c = phy_caps_lookup(config->speed, config->duplex,
-+				    supported, true);
-+
-+	if (!c) {
-+		/* The Base-T mask ends at 10G and can miss slower links
-+		 * whose PCS only allows modes such as 1000baseX. Retry
-+		 * with all modes and use the result only if validation
-+		 * leaves an exact speed and duplex match.
-+		 */
-+		linkmode_fill(supported);
-+		linkmode_copy(config->advertising, supported);
-+		ret = __phylink_validate(pl, supported, config);
-+		if (ret)
-+			return ret;
-+
-+		c = phy_caps_lookup(config->speed, config->duplex,
-+				    supported, true);
-+		if (!c)
-+			return -EINVAL;
-+	}
-+
-+	linkmode_and(match, supported, c->linkmodes);
-+
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_Pause_BIT, mask);
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT, mask);
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, mask);
-+	linkmode_and(supported, supported, mask);
-+
-+	phylink_set(supported, MII);
-+	linkmode_or(supported, supported, match);
-+	linkmode_or(config->lp_advertising, config->lp_advertising, match);
-+	linkmode_and(config->advertising, config->advertising,
-+		     supported);
-+
-+	return 0;
-+}
-+
-+static int phylink_parse_inband_capabilities(struct phylink *pl,
-+					     unsigned long *supported,
-+					     struct phylink_link_state *config)
-+{
-+	unsigned long caps;
-+
-+	lockdep_assert_held(&pl->state_mutex);
-+
-+	linkmode_zero(supported);
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_MII_BIT, supported);
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, supported);
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT, supported);
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_Pause_BIT, supported);
-+
-+	switch (config->interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_PSGMII:
-+	case PHY_INTERFACE_MODE_QSGMII:
-+	case PHY_INTERFACE_MODE_QUSGMII:
-+	case PHY_INTERFACE_MODE_RGMII:
-+	case PHY_INTERFACE_MODE_RGMII_ID:
-+	case PHY_INTERFACE_MODE_RGMII_RXID:
-+	case PHY_INTERFACE_MODE_RGMII_TXID:
-+	case PHY_INTERFACE_MODE_RTBI:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+	case PHY_INTERFACE_MODE_5GBASER:
-+	case PHY_INTERFACE_MODE_25GBASER:
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10G_QXGMII:
-+	case PHY_INTERFACE_MODE_10GKR:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+	case PHY_INTERFACE_MODE_XLGMII:
-+	case PHY_INTERFACE_MODE_50GBASER:
-+	case PHY_INTERFACE_MODE_LAUI:
-+	case PHY_INTERFACE_MODE_100GBASEP:
-+		caps = ~(MAC_SYM_PAUSE | MAC_ASYM_PAUSE);
-+		caps = phylink_get_capabilities(config->interface, caps,
-+						RATE_MATCH_NONE);
-+		phylink_caps_to_linkmodes(supported, caps);
-+		break;
-+
-+	default:
-+		phylink_err(pl,
-+			    "incorrect link mode %s for in-band status\n",
-+			    phy_modes(config->interface));
-+		return -EINVAL;
-+	}
-+
-+	/* A required PCS may become available after phylink is created. */
-+	if (test_bit(config->interface, pl->config->pcs_interfaces) &&
-+	    !test_bit(config->interface, pl->supported_interfaces))
-+		return -ENODEV;
-+
-+	linkmode_copy(config->advertising, supported);
-+
-+	if (__phylink_validate(pl, supported, config)) {
-+		phylink_err(pl,
-+			    "failed to validate link configuration for in-band status\n");
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+enum inband_type {
-+	INBAND_NONE,
-+	INBAND_CISCO_SGMII,
-+	INBAND_BASEX,
-+};
-+
-+static enum inband_type phylink_get_inband_type(phy_interface_t interface)
-+{
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_PSGMII:
-+	case PHY_INTERFACE_MODE_QSGMII:
-+	case PHY_INTERFACE_MODE_QUSGMII:
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10G_QXGMII:
-+		/* These protocols are designed for use with a PHY which
-+		 * communicates its negotiation result back to the MAC via
-+		 * inband communication. Note: there exist PHYs that run
-+		 * with SGMII but do not send the inband data.
-+		 */
-+		return INBAND_CISCO_SGMII;
-+
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		/* 1000base-X is designed for use media-side for Fibre
-+		 * connections, and thus the Autoneg bit needs to be
-+		 * taken into account. We also do this for 2500base-X
-+		 * as well, but drivers may not support this, so may
-+		 * need to override this.
-+		 */
-+		return INBAND_BASEX;
-+
-+	default:
-+		return INBAND_NONE;
-+	}
-+}
-+
-+static void phylink_sfp_update_capabilities(const unsigned long *interfaces,
-+					    unsigned long *supported,
-+					    struct phylink_link_state *config,
-+					    phy_interface_t interface)
-+{
-+	enum inband_type inband_type;
-+
-+	inband_type = phylink_get_inband_type(interface);
-+	if (inband_type == INBAND_NONE) {
-+		/*
-+		 * If this is the sole interface, and there is no inband
-+		 * support, clear the advertising mask and Autoneg bit in
-+		 * the support mask. Otherwise, just clear the Autoneg bit
-+		 * in the advertising mask.
-+		 */
-+		if (phy_interface_weight(interfaces) == 1) {
-+			linkmode_clear_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
-+					   supported);
-+			linkmode_zero(config->advertising);
-+		} else {
-+			linkmode_clear_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
-+					   config->advertising);
+ 	/*
+ 	 * What interface are supported by the current link.
+@@ -90,13 +96,15 @@ struct phylink {
+ 	struct timer_list link_poll;
+ 
+ 	struct mutex state_mutex;
++	/* Serialize PCS list updates with provider notifications */
++	struct mutex pcs_list_mutex;
+ 	/* Serialize updates to pl->phydev with phylink_resolve() */
+ 	struct mutex phydev_mutex;
+ 	struct phylink_link_state phy_state;
+ 	unsigned int phy_ib_mode;
+ 	struct work_struct resolve;
+ 	unsigned int pcs_neg_mode;
+-	unsigned int pcs_state;
++	unsigned int pcs_state; /* Protected by state_mutex after publication */
+ 
+ 	bool link_failed;
+ 	bool suspend_link_up;
+@@ -1071,12 +1079,14 @@ static int phylink_update_capabilities(struct phylink *pl,
+ 	}
+ 
+ 	/*
+-	 * Revalidate SFP modes before generic in-band capabilities, so module
+-	 * EEPROM limits are retained for in-band SFP configurations.
++	 * Revalidate SFP modes against the current MAC and PCS interfaces
++	 * before generic in-band capabilities to preserve the module's
++	 * EEPROM limits. Keep the module's original interface mask so a
++	 * later PCS addition can make an interface usable again.
+ 	 */
+-	if (pl->sfp_bus && state.interface != PHY_INTERFACE_MODE_NA &&
+-	    !phy_interface_empty(pl->sfp_module_interfaces)) {
++	if (pl->sfp_bus && !phy_interface_empty(pl->sfp_module_interfaces)) {
+ 		__ETHTOOL_DECLARE_LINK_MODE_MASK(active_supported);
++		phy_interface_t interface;
+ 
+ 		phy_interface_and(pl->sfp_interfaces, pl->sfp_module_interfaces,
+ 				  pl->supported_interfaces);
+@@ -1084,18 +1094,41 @@ static int phylink_update_capabilities(struct phylink *pl,
+ 		linkmode_copy(state.advertising, pl->sfp_support);
+ 		ret = __phylink_validate_mask(pl, NULL, supported, &state,
+ 					      pl->sfp_interfaces);
+-		if (ret)
++		if (ret) {
++			/* No SFP modes remain usable with the current interfaces */
++			phy_interface_zero(pl->sfp_interfaces);
+ 			goto clear;
+-
+-		phylink_sfp_update_capabilities(pl->sfp_interfaces, supported,
+-						&state, state.interface);
 +		}
-+	}
-+}
+ 
+ 		/*
+ 		 * Keep alternate modes available for interface selection, but
+ 		 * only advertise modes that the current interface can use.
+ 		 */
+-		linkmode_copy(active_supported, pl->sfp_support);
+-		ret = __phylink_validate(pl, active_supported, &state);
++		if (test_bit(state.interface, pl->sfp_interfaces)) {
++			linkmode_copy(active_supported, pl->sfp_support);
++			ret = __phylink_validate(pl, active_supported, &state);
++			if (ret)
++				__clear_bit(state.interface, pl->sfp_interfaces);
++		} else {
++			ret = -ENODEV;
++		}
 +
-+static int phylink_phy_update_capabilities(struct phylink *pl, struct phy_device *phy,
-+					   phy_interface_t interface)
-+{
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported);
-+	struct phylink_link_state config;
-+	int ret;
-+
-+	lockdep_assert_held(&pl->phydev_mutex);
-+	lockdep_assert_held(&phy->lock);
-+	lockdep_assert_held(&pl->state_mutex);
-+
-+	memset(&config, 0, sizeof(config));
-+	linkmode_copy(supported, phy->supported);
-+	/* Use the advertisement phylib is currently applying */
-+	linkmode_copy(config.advertising, phy->advertising);
-+	config.interface = interface;
-+
-+	ret = __phylink_validate_phy(pl, phy, supported, &config);
-+	if (ret) {
-+		phylink_warn(pl, "validation of %s with support %*pb and advertisement %*pb failed: %pe\n",
-+			     phy_modes(config.interface),
-+			     __ETHTOOL_LINK_MODE_MASK_NBITS, phy->supported,
-+			     __ETHTOOL_LINK_MODE_MASK_NBITS, config.advertising,
-+			     ERR_PTR(ret));
-+		return ret;
-+	}
-+
-+	linkmode_copy(pl->supported, supported);
-+	linkmode_copy(pl->link_config.advertising, config.advertising);
-+	linkmode_copy(pl->advertising, pl->link_config.advertising);
-+
-+	return 0;
-+}
-+
-+static int phylink_update_capabilities(struct phylink *pl,
-+				       struct phylink_link_state *config)
-+{
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported);
-+	struct phylink_link_state state = *config;
-+	int ret;
-+
-+	if (pl->phydev) {
-+		lockdep_assert_held(&pl->phydev_mutex);
-+		lockdep_assert_held(&pl->phydev->lock);
-+	}
-+	lockdep_assert_held(&pl->state_mutex);
-+
-+	if (pl->phydev) {
-+		ret = phylink_phy_update_capabilities(pl, pl->phydev,
-+						      pl->phy_state.interface);
-+		if (ret)
-+			goto clear;
-+		return 0;
-+	}
-+
-+	if (pl->cfg_link_an_mode == MLO_AN_FIXED) {
-+		ret = phylink_parse_fixedlink_capabilities(pl, supported,
-+							   &state);
-+		goto apply;
-+	}
-+
-+	/*
-+	 * Revalidate SFP modes before generic in-band capabilities, so module
-+	 * EEPROM limits are retained for in-band SFP configurations.
-+	 */
-+	if (pl->sfp_bus && state.interface != PHY_INTERFACE_MODE_NA &&
-+	    !phy_interface_empty(pl->sfp_module_interfaces)) {
-+		__ETHTOOL_DECLARE_LINK_MODE_MASK(active_supported);
-+
-+		phy_interface_and(pl->sfp_interfaces, pl->sfp_module_interfaces,
-+				  pl->supported_interfaces);
-+		linkmode_copy(supported, pl->sfp_support);
-+		linkmode_copy(state.advertising, pl->sfp_support);
-+		ret = __phylink_validate_mask(pl, NULL, supported, &state,
-+					      pl->sfp_interfaces);
-+		if (ret)
-+			goto clear;
++		interface = state.interface;
++		if (ret) {
++			/* A sole remaining interface determines Autoneg support. */
++			interface = find_first_bit(pl->sfp_interfaces,
++						   PHY_INTERFACE_MODE_MAX);
++			if (interface == PHY_INTERFACE_MODE_MAX)
++				goto clear;
++		}
 +
 +		phylink_sfp_update_capabilities(pl->sfp_interfaces, supported,
-+						&state, state.interface);
++						&state, interface);
++		if (ret) {
++			linkmode_copy(pl->supported, supported);
++			goto clear_advertising;
++		}
 +
-+		/*
-+		 * Keep alternate modes available for interface selection, but
-+		 * only advertise modes that the current interface can use.
-+		 */
-+		linkmode_copy(active_supported, pl->sfp_support);
-+		ret = __phylink_validate(pl, active_supported, &state);
-+		goto apply;
-+	}
-+
-+	if (pl->cfg_link_an_mode == MLO_AN_INBAND) {
-+		ret = phylink_parse_inband_capabilities(pl, supported, &state);
-+		goto apply;
-+	}
-+
-+	/* No media is attached yet. Recalculate the generic capabilities */
-+	linkmode_fill(supported);
-+	linkmode_copy(state.advertising, supported);
-+	ret = __phylink_validate(pl, supported, &state);
-+
-+apply:
-+	if (ret)
-+		goto clear;
-+
-+	linkmode_copy(pl->supported, supported);
-+	linkmode_copy(pl->advertising, state.advertising);
-+	linkmode_copy(config->lp_advertising, state.lp_advertising);
-+	/* Keep user-disabled modes out of the active advertisement */
-+	linkmode_andnot(config->advertising, pl->advertising,
-+			pl->user_disabled_advertising);
-+	return 0;
-+
-+clear:
-+	/* Keep user restrictions so they can be reapplied on recovery. */
-+	linkmode_zero(pl->supported);
-+	linkmode_zero(pl->advertising);
-+	linkmode_zero(config->advertising);
-+	return ret;
-+}
-+
- static int phylink_parse_fixedlink(struct phylink *pl,
- 				   const struct fwnode_handle *fwnode)
- {
--	__ETHTOOL_DECLARE_LINK_MODE_MASK(match) = { 0, };
--	__ETHTOOL_DECLARE_LINK_MODE_MASK(mask) = { 0, };
--	const struct link_capabilities *c;
- 	struct fwnode_handle *fixed_node;
- 	struct gpio_desc *desc;
- 	u32 speed;
-@@ -902,36 +1203,13 @@ static int phylink_parse_fixedlink(struct phylink *pl,
- 		phylink_warn(pl, "fixed link specifies half duplex for %dMbps link?\n",
- 			     pl->link_config.speed);
- 
--	linkmode_zero(pl->supported);
--	phylink_fill_fixedlink_supported(pl->supported);
--
--	linkmode_copy(pl->link_config.advertising, pl->supported);
--	phylink_validate(pl, pl->supported, &pl->link_config);
--
--	c = phy_caps_lookup(pl->link_config.speed, pl->link_config.duplex,
--			    pl->supported, true);
--	if (c)
--		linkmode_and(match, pl->supported, c->linkmodes);
--
--	linkmode_set_bit(ETHTOOL_LINK_MODE_Pause_BIT, mask);
--	linkmode_set_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT, mask);
--	linkmode_set_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, mask);
--	linkmode_and(pl->supported, pl->supported, mask);
--
--	phylink_set(pl->supported, MII);
--
--	if (c) {
--		linkmode_or(pl->supported, pl->supported, match);
--		linkmode_or(pl->link_config.lp_advertising,
--			    pl->link_config.lp_advertising, match);
--	} else {
-+	mutex_lock(&pl->state_mutex);
-+	ret = phylink_update_capabilities(pl, &pl->link_config);
-+	mutex_unlock(&pl->state_mutex);
-+	if (ret)
- 		phylink_warn(pl, "fixed link %s duplex %dMbps not recognised\n",
- 			     pl->link_config.duplex == DUPLEX_FULL ? "full" : "half",
- 			     pl->link_config.speed);
--	}
--
--	linkmode_and(pl->link_config.advertising, pl->link_config.advertising,
--		     pl->supported);
- 
- 	pl->link_config.link = 1;
- 	pl->link_config.an_complete = 1;
-@@ -944,7 +1222,7 @@ static int phylink_parse_mode(struct phylink *pl,
- {
- 	struct fwnode_handle *dn;
- 	const char *managed;
--	unsigned long caps;
-+	int ret;
- 
- 	if (pl->config->default_an_inband)
- 		pl->cfg_link_an_mode = MLO_AN_INBAND;
-@@ -966,54 +1244,11 @@ static int phylink_parse_mode(struct phylink *pl,
+ 		goto apply;
  	}
  
- 	if (pl->cfg_link_an_mode == MLO_AN_INBAND) {
--		linkmode_zero(pl->supported);
--		phylink_set(pl->supported, MII);
--		phylink_set(pl->supported, Autoneg);
--		phylink_set(pl->supported, Asym_Pause);
--		phylink_set(pl->supported, Pause);
--
--		switch (pl->link_config.interface) {
--		case PHY_INTERFACE_MODE_SGMII:
--		case PHY_INTERFACE_MODE_PSGMII:
--		case PHY_INTERFACE_MODE_QSGMII:
--		case PHY_INTERFACE_MODE_QUSGMII:
--		case PHY_INTERFACE_MODE_RGMII:
--		case PHY_INTERFACE_MODE_RGMII_ID:
--		case PHY_INTERFACE_MODE_RGMII_RXID:
--		case PHY_INTERFACE_MODE_RGMII_TXID:
--		case PHY_INTERFACE_MODE_RTBI:
--		case PHY_INTERFACE_MODE_1000BASEX:
--		case PHY_INTERFACE_MODE_2500BASEX:
--		case PHY_INTERFACE_MODE_5GBASER:
--		case PHY_INTERFACE_MODE_25GBASER:
--		case PHY_INTERFACE_MODE_USXGMII:
--		case PHY_INTERFACE_MODE_10G_QXGMII:
--		case PHY_INTERFACE_MODE_10GKR:
--		case PHY_INTERFACE_MODE_10GBASER:
--		case PHY_INTERFACE_MODE_XLGMII:
--		case PHY_INTERFACE_MODE_50GBASER:
--		case PHY_INTERFACE_MODE_LAUI:
--		case PHY_INTERFACE_MODE_100GBASEP:
--			caps = ~(MAC_SYM_PAUSE | MAC_ASYM_PAUSE);
--			caps = phylink_get_capabilities(pl->link_config.interface, caps,
--							RATE_MATCH_NONE);
--			phylink_caps_to_linkmodes(pl->supported, caps);
--			break;
--
--		default:
--			phylink_err(pl,
--				    "incorrect link mode %s for in-band status\n",
--				    phy_modes(pl->link_config.interface));
--			return -EINVAL;
--		}
--
--		linkmode_copy(pl->link_config.advertising, pl->supported);
--
--		if (phylink_validate(pl, pl->supported, &pl->link_config)) {
--			phylink_err(pl,
--				    "failed to validate link configuration for in-band status\n");
--			return -EINVAL;
--		}
-+		mutex_lock(&pl->state_mutex);
-+		ret = phylink_update_capabilities(pl, &pl->link_config);
-+		mutex_unlock(&pl->state_mutex);
-+		if (ret && ret != -ENODEV)
-+			return ret;
- 	}
- 
+@@ -1122,8 +1155,9 @@ static int phylink_update_capabilities(struct phylink *pl,
  	return 0;
-@@ -1201,43 +1436,6 @@ static void phylink_pcs_an_restart(struct phylink *pl)
- 		pl->pcs->ops->pcs_an_restart(pl->pcs);
+ 
+ clear:
+-	/* Keep user restrictions so they can be reapplied on recovery. */
+ 	linkmode_zero(pl->supported);
++clear_advertising:
++	/* Keep user restrictions so they can be reapplied on recovery. */
+ 	linkmode_zero(pl->advertising);
+ 	linkmode_zero(config->advertising);
+ 	return ret;
+@@ -1291,6 +1325,24 @@ static unsigned int phylink_pcs_inband_caps(struct phylink_pcs *pcs,
+ 	return 0;
  }
  
--enum inband_type {
--	INBAND_NONE,
--	INBAND_CISCO_SGMII,
--	INBAND_BASEX,
--};
++static bool phylink_inband_autoneg_valid(unsigned int caps,
++					 const unsigned long *adv)
++{
++	unsigned int mode;
++
++	/* If the PCS doesn't implement inband support, be permissive */
++	if (!caps)
++		return true;
++
++	if (linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, adv))
++		mode = LINK_INBAND_ENABLE;
++	else
++		mode = LINK_INBAND_DISABLE;
++
++	/* Check whether the PCS implements the required mode */
++	return caps & mode;
++}
++
+ static void phylink_pcs_pre_config(struct phylink_pcs *pcs,
+ 				   phy_interface_t interface)
+ {
+@@ -1641,6 +1693,19 @@ static void phylink_major_config(struct phylink *pl, bool restart,
+ 		return;
+ 	}
+ 
++	/* A replacement PCS may require a different autonegotiation mode */
++	if (!pl->phydev && !phy_interface_empty(pl->sfp_module_interfaces)) {
++		unsigned int caps = phylink_pcs_inband_caps(pcs, state->interface);
++
++		if (!test_bit(state->interface, pl->sfp_interfaces) ||
++		    !phylink_inband_autoneg_valid(caps, state->advertising)) {
++			phylink_err(pl, "incompatible SFP configuration for %s\n",
++				    phy_modes(state->interface));
++			pl->major_config_failed = true;
++			return;
++		}
++	}
++
+ 	pcs_changed = pl->pcs != pcs;
+ 
+ 	phylink_pcs_neg_mode(pl, pcs, state->interface, state->advertising);
+@@ -2037,6 +2102,12 @@ static void phylink_resolve(struct work_struct *w)
+ 		link_state.link = false;
+ 	} else if (pl->link_failed) {
+ 		link_state = pl->link_config;
++		/* A forced reconfiguration must use the current PHY interface
++		 * even while the PHY link is down.
++		 */
++		if (pl->force_major_config && phy &&
++		    pl->act_link_an_mode == MLO_AN_PHY)
++			link_state.interface = pl->phy_state.interface;
+ 		link_state.link = false;
+ 		retrigger = true;
+ 	} else if (pl->act_link_an_mode == MLO_AN_FIXED) {
+@@ -2099,8 +2170,12 @@ static void phylink_resolve(struct work_struct *w)
+ 	if (pl->act_link_an_mode != MLO_AN_FIXED)
+ 		phylink_apply_manual_flow(pl, &link_state);
+ 
+-	if ((mac_config && link_state.interface != pl->link_config.interface) ||
+-	    pl->force_major_config) {
++	if (phy && test_bit(link_state.interface, pl->config->pcs_interfaces) &&
++	    !test_bit(link_state.interface, pl->supported_interfaces)) {
++		/* Wait for the PHY to switch away from the missing PCS. */
++		link_state.link = false;
++	} else if ((mac_config && link_state.interface != pl->link_config.interface) ||
++		   pl->force_major_config) {
+ 		/* The interface has changed or a forced major configuration
+ 		 * was requested, so force the link down and then reconfigure.
+ 		 */
+@@ -2170,6 +2245,36 @@ static void phylink_fixed_poll(struct timer_list *t)
+ 
+ static const struct sfp_upstream_ops sfp_phylink_ops;
+ 
++static void phylink_update_sfp_mod_port(struct phylink *pl,
++					struct phy_port *port)
++{
++	DECLARE_PHY_INTERFACE_MASK(interfaces);
++	const struct sfp_module_caps *caps;
++
++	ASSERT_RTNL();
++
++	caps = sfp_get_module_caps(pl->sfp_bus);
++	phy_interface_and(interfaces, port->upstream_port->interfaces,
++			  caps->interfaces);
++	phy_caps_linkmode_filter_ifaces(port->supported, caps->link_modes,
++					interfaces);
++}
++
++static void phylink_update_sfp_cage_port(struct phylink *pl,
++					 struct phy_port *port)
++{
++	ASSERT_RTNL();
++	lockdep_assert_held(&pl->state_mutex);
++
++	phy_interface_and(port->interfaces, pl->supported_interfaces,
++			  phylink_sfp_interfaces);
++	linkmode_zero(port->supported);
++	phy_port_update_supported(port);
++
++	if (pl->mod_port)
++		phylink_update_sfp_mod_port(pl, pl->mod_port);
++}
++
+ static int phylink_create_sfp_cage_port(struct phylink *pl)
+ {
+ 	struct phy_port *port;
+@@ -2186,39 +2291,36 @@ static int phylink_create_sfp_cage_port(struct phylink *pl)
+ 	port->is_mii = true;
+ 	port->active = true;
+ 
+-	phy_interface_and(port->interfaces, pl->supported_interfaces,
+-			  phylink_sfp_interfaces);
+-	phy_port_update_supported(port);
 -
--static enum inband_type phylink_get_inband_type(phy_interface_t interface)
--{
--	switch (interface) {
--	case PHY_INTERFACE_MODE_SGMII:
--	case PHY_INTERFACE_MODE_PSGMII:
--	case PHY_INTERFACE_MODE_QSGMII:
--	case PHY_INTERFACE_MODE_QUSGMII:
--	case PHY_INTERFACE_MODE_USXGMII:
--	case PHY_INTERFACE_MODE_10G_QXGMII:
--		/* These protocols are designed for use with a PHY which
--		 * communicates its negotiation result back to the MAC via
--		 * inband communication. Note: there exist PHYs that run
--		 * with SGMII but do not send the inband data.
--		 */
--		return INBAND_CISCO_SGMII;
+ 	rtnl_lock();
++	mutex_lock(&pl->state_mutex);
++	phylink_update_sfp_cage_port(pl, port);
++	mutex_unlock(&pl->state_mutex);
+ 	ret = phy_link_topo_add_port(pl->netdev, port);
++	pl->sfp_cage_port = !ret ? port : NULL;
+ 	rtnl_unlock();
+ 	if (ret)
+ 		goto out_destroy_port;
+ 
+-	pl->sfp_cage_port = port;
 -
--	case PHY_INTERFACE_MODE_1000BASEX:
--	case PHY_INTERFACE_MODE_2500BASEX:
--		/* 1000base-X is designed for use media-side for Fibre
--		 * connections, and thus the Autoneg bit needs to be
--		 * taken into account. We also do this for 2500base-X
--		 * as well, but drivers may not support this, so may
--		 * need to override this.
--		 */
--		return INBAND_BASEX;
--
--	default:
--		return INBAND_NONE;
+ 	return 0;
+ 
+ out_destroy_port:
+ 	phy_port_destroy(port);
+-	pl->sfp_cage_port = NULL;
+ 	return ret;
+ }
+ 
+ static void phylink_destroy_sfp_cage_port(struct phylink *pl)
+ {
+-	if (pl->netdev && pl->sfp_cage_port) {
+-		/* The port may still be accessed under RTNL */
+-		rtnl_lock();
+-		phy_link_topo_del_port(pl->netdev, pl->sfp_cage_port);
+-		rtnl_unlock();
 -	}
++	struct phy_port *port = pl->sfp_cage_port;
+ 
+-	if (pl->sfp_cage_port)
+-		phy_port_destroy(pl->sfp_cage_port);
++	if (!port)
++		return;
+ 
++	rtnl_lock();
++	phy_link_topo_del_port(pl->netdev, port);
+ 	pl->sfp_cage_port = NULL;
++	rtnl_unlock();
++
++	phy_port_destroy(port);
+ }
+ 
+ static int phylink_register_sfp(struct phylink *pl,
+@@ -2321,32 +2423,6 @@ static bool phylink_add_pcs(struct phylink *pl, struct phylink_pcs *pcs)
+ 	return added;
+ }
+ 
+-static int phylink_fill_available_pcs(struct phylink *pl,
+-				      struct phylink_config *config)
+-{
+-	struct phylink_pcs **pcss;
+-	int i, ret;
+-
+-	if (!config->num_possible_pcs)
+-		return 0;
+-
+-	pcss = kzalloc_objs(*pcss, config->num_possible_pcs);
+-	if (!pcss)
+-		return -ENOMEM;
+-
+-	ret = config->fill_available_pcs(config, pcss, config->num_possible_pcs);
+-	if (ret < 0)
+-		goto out;
+-
+-	for (i = 0; i < config->num_possible_pcs; i++)
+-		phylink_add_pcs(pl, pcss[i]);
+-
+-out:
+-	kfree(pcss);
+-
+-	return ret;
 -}
 -
  /**
-  * phylink_pcs_neg_mode() - helper to determine PCS inband mode
-  * @pl: a pointer to a &struct phylink returned from phylink_create()
-@@ -2083,6 +2281,7 @@ int phylink_set_fixed_link(struct phylink *pl,
- 	adv = pl->link_config.advertising;
- 	linkmode_and(adv, pl->supported, c->linkmodes);
- 	linkmode_set_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, adv);
-+	linkmode_copy(pl->advertising, adv);
- 
- 	pl->link_config.speed = state->speed;
- 	pl->link_config.duplex = state->duplex;
-@@ -2152,10 +2351,12 @@ static int phylink_fill_available_pcs(struct phylink *pl,
   * phylink_update_pause_state() - Update the phylink pause frame configuration
   * @pl: a pointer to a &struct phylink instance
-  * @pause_state: bitmask indicating the new pause state
-+ * @user_config: whether the pause state was requested by the user
-  *
-  * Update the MAC pause frame (flow control) state for the phylink instance.
-  */
--static void phylink_update_pause_state(struct phylink *pl, int pause_state)
-+static void phylink_update_pause_state(struct phylink *pl, int pause_state,
-+				       bool user_config)
- {
- 	struct phylink_link_state *config = &pl->link_config;
- 	bool tx_pause = !!(pause_state & MLO_PAUSE_TX);
-@@ -2180,6 +2381,17 @@ static void phylink_update_pause_state(struct phylink *pl, int pause_state)
+@@ -2381,7 +2457,7 @@ static void phylink_update_pause_state(struct phylink *pl, int pause_state,
  	linkmode_set_pause(config->advertising, tx_pause,
  			   rx_pause);
  
-+	if (user_config && !pl->phydev) {
-+		unsigned long *disabled = pl->user_disabled_advertising;
-+
-+		linkmode_mod_bit(ETHTOOL_LINK_MODE_Pause_BIT, disabled,
-+				 !linkmode_test_bit(ETHTOOL_LINK_MODE_Pause_BIT,
-+						    config->advertising));
-+		linkmode_mod_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT, disabled,
-+				 !linkmode_test_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT,
-+						    config->advertising));
-+	}
-+
- 	manual_changed = (config->pause ^ pause_state) & MLO_PAUSE_AN ||
- 			 (!(pause_state & MLO_PAUSE_AN) &&
- 			   (config->pause ^ pause_state) & MLO_PAUSE_TXRX_MASK);
-@@ -2212,6 +2424,20 @@ static void phylink_update_pause_state(struct phylink *pl, int pause_state)
- 	}
+-	if (user_config && !pl->phydev) {
++	if (user_config) {
+ 		unsigned long *disabled = pl->user_disabled_advertising;
+ 
+ 		linkmode_mod_bit(ETHTOOL_LINK_MODE_Pause_BIT, disabled,
+@@ -2425,15 +2501,16 @@ static void phylink_update_pause_state(struct phylink *pl, int pause_state,
  }
  
-+static void phylink_update_user_disabled_advertising(struct phylink *pl,
-+						     const unsigned long *advertising)
+ static void phylink_update_user_disabled_advertising(struct phylink *pl,
++						     const unsigned long *available,
+ 						     const unsigned long *advertising)
+ {
+ 	lockdep_assert_held(&pl->state_mutex);
+ 
+-	/* Track omissions from the current interface's full advertisement and
+-	 * keep restrictions for other interfaces until explicitly re-enabled.
++	/* Track omissions from the currently available modes and keep
++	 * restrictions for unavailable modes until explicitly re-enabled.
+ 	 */
+ 	linkmode_or(pl->user_disabled_advertising,
+-		    pl->user_disabled_advertising, pl->advertising);
++		    pl->user_disabled_advertising, available);
+ 	linkmode_andnot(pl->user_disabled_advertising,
+ 			pl->user_disabled_advertising, advertising);
+ }
+@@ -2496,6 +2573,44 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
+ }
+ EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
+ 
++static void phylink_del_pcs(struct phylink *pl, struct phylink_pcs *pcs)
 +{
++	ASSERT_RTNL();
++
 +	lockdep_assert_held(&pl->state_mutex);
 +
-+	/* Track omissions from the current interface's full advertisement and
-+	 * keep restrictions for other interfaces until explicitly re-enabled.
++	/*
++	 * Check if we are removing the PCS currently
++	 * in use by this phylink instance. If this is the case,
++	 * tear down the link, force phylink resolve to reconfigure the
++	 * interface mode, disable the current PCS and set the
++	 * phylink PCS to NULL.
 +	 */
-+	linkmode_or(pl->user_disabled_advertising,
-+		    pl->user_disabled_advertising, pl->advertising);
-+	linkmode_andnot(pl->user_disabled_advertising,
-+			pl->user_disabled_advertising, advertising);
++	if (pl->pcs == pcs) {
++		/* MAC WoL suspend leaves the link up with carrier off. */
++		if (pl->old_link_state || pl->suspend_link_up) {
++			phylink_link_down(pl);
++			pl->old_link_state = false;
++			pl->suspend_link_up = false;
++		}
++		if (pl->cfg_link_an_mode == MLO_AN_INBAND)
++			timer_delete_sync(&pl->link_poll);
++
++		if (pl->pcs_state != PCS_STATE_DOWN)
++			phylink_pcs_disable(pl->pcs);
++
++		if (!pl->phylink_disable_state)
++			pl->force_major_config = true;
++
++		WRITE_ONCE(pl->pcs, NULL);
++	}
++
++	mutex_lock(&phylink_pcs_ownership_mutex);
++	rcu_assign_pointer(pcs->phylink, NULL);
++	list_del(&pcs->list);
++	mutex_unlock(&phylink_pcs_ownership_mutex);
 +}
 +
- /**
-  * phylink_update_mac_pause_capabilities() - Dynamically update MAC pause
-  * @pl: a pointer to a &struct phylink returned from phylink_create()
-@@ -2224,8 +2450,9 @@ static void phylink_update_pause_state(struct phylink *pl, int pause_state)
- void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac_pause)
+ static void phylink_parse_supported_interfaces(struct phylink *pl)
  {
- 	struct phylink_link_state *config = &pl->link_config;
+ 	struct phylink_pcs *pcs;
+@@ -2527,14 +2642,293 @@ static void phylink_parse_supported_interfaces(struct phylink *pl)
+ 				 pl->supported_interfaces,
+ 				 pcs_interfaces);
+ 	}
++
++	if (pl->sfp_cage_port)
++		phylink_update_sfp_cage_port(pl, pl->sfp_cage_port);
++}
++
++static void phylink_pcs_update_phy_capabilities(struct phylink *pl,
++						struct phy_device *phy)
++{
++	__ETHTOOL_DECLARE_LINK_MODE_MASK(advertising);
++	unsigned long *requested = phy->advertising;
++	bool changed;
++
++	lockdep_assert_held(&phy->lock);
++	lockdep_assert_held(&pl->state_mutex);
++
++	/* Record restrictions against the capabilities before this PCS change. */
++	if (!linkmode_empty(phy->adv_old))
++		requested = phy->adv_old;
++	phylink_update_user_disabled_advertising(pl, pl->supported, requested);
++
++	if (phy_on_sfp(phy))
++		phy_interface_and(phy->host_interfaces, phylink_sfp_interfaces,
++				  pl->supported_interfaces);
++
++	phylink_update_capabilities(pl, &pl->link_config);
++	linkmode_andnot(advertising, pl->supported, pl->user_disabled_advertising);
++
++	/* Keep any temporary speed restriction in place until speed-up. */
++	if (requested == phy->adv_old) {
++		linkmode_copy(phy->adv_old, advertising);
++		linkmode_and(advertising, advertising, phy->advertising);
++	}
++
++	changed = !linkmode_equal(phy->advertising, advertising);
++	linkmode_copy(phy->advertising, advertising);
++	linkmode_copy(pl->link_config.advertising, advertising);
++	linkmode_copy(pl->advertising, advertising);
++
++	if (phy->autoneg == AUTONEG_ENABLE && phy_is_started(phy) &&
++	    phy->state != PHY_CABLETEST &&
++	    (changed || !test_bit(phy->interface, pl->supported_interfaces))) {
++		phy->state = PHY_UP;
++		if (!phy->suspended && !phy->irq_suspended)
++			phy_trigger_machine(phy);
++	}
++}
++
++static bool phylink_pcs_changed(struct phylink *pl)
++{
++	struct phy_device *phy = pl->phydev;
++
++	ASSERT_RTNL();
++	lockdep_assert_held(&pl->state_mutex);
++
++	phylink_parse_supported_interfaces(pl);
++
++	/* Defer link mode updates until creation finishes */
++	if (pl->pcs_state == PCS_STATE_INITIALIZING ||
++	    pl->pcs_state == PCS_STATE_INIT_PENDING) {
++		pl->pcs_state = PCS_STATE_INIT_PENDING;
++		return false;
++	}
++
++	if (phy)
++		phylink_pcs_update_phy_capabilities(pl, phy);
++	else
++		phylink_update_capabilities(pl, &pl->link_config);
++
++	/* Skip forcing a major config if we are disabled */
++	if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state) &&
++	    (pl->force_major_config || pl->major_config_failed)) {
++		pl->force_major_config = true;
++		pl->link_failed = true;
++	}
++
++	return true;
++}
++
++static int phylink_update_pcs(struct phylink *pl, bool rescan)
++{
++	struct phylink_config *config = pl->config;
++	struct phy_device *phydev = NULL;
++	struct phylink_pcs *pcs, *tmp;
++	struct phylink_pcs **pcss;
++	unsigned int num_pcs, i;
++	bool removed = false;
++	bool added = false;
++	int ret;
++
++	lockdep_assert_held(&pl->pcs_list_mutex);
++
++	num_pcs = config->num_possible_pcs;
++	pcss = kzalloc_objs(*pcss, num_pcs);
++	if (!pcss)
++		return -ENOMEM;
++
++	ret = config->fill_available_pcs(config, pcss, num_pcs);
++	if (ret < 0) {
++		kfree(pcss);
++		return ret;
++	}
++
++	if (rescan) {
++		rtnl_lock();
++		mutex_lock(&pl->phydev_mutex);
++		phydev = pl->phydev;
++		if (phydev)
++			mutex_lock(&phydev->lock);
++	}
++	mutex_lock(&pl->state_mutex);
++
++	/* Detach unavailable PCS and clear retained PCS from the array */
++	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
++		bool keep = false;
++
++		for (i = 0; i < num_pcs; i++) {
++			if (pcss[i] != pcs)
++				continue;
++
++			pcss[i] = NULL;
++			keep = true;
++		}
++		if (keep)
++			continue;
++
++		phylink_del_pcs(pl, pcs);
++		removed = true;
++	}
++
++	/* Wait for readers that obtained phylink through a removed PCS */
++	if (removed)
++		phylink_pcs_rcu_wait(pl);
++
++	/* Attach the remaining PCS to this instance */
++	for (i = 0; i < num_pcs; i++)
++		if (phylink_add_pcs(pl, pcss[i]))
++			added = true;
++
++	if (rescan) {
++		ret = (added || removed) && phylink_pcs_changed(pl);
++	} else {
++		phylink_parse_supported_interfaces(pl);
++		phylink_update_capabilities(pl, &pl->link_config);
++	}
++
++	mutex_unlock(&pl->state_mutex);
++	if (rescan) {
++		if (phydev)
++			mutex_unlock(&phydev->lock);
++		mutex_unlock(&pl->phydev_mutex);
++		rtnl_unlock();
++	}
++
++	kfree(pcss);
++
++	return ret;
++}
++
++static bool phylink_has_provider_pcs(struct phylink *pl,
++				     struct fwnode_pcs_provider *provider)
++{
++	struct phylink_pcs *pcs;
++
++	lockdep_assert_held(&pl->state_mutex);
++
++	list_for_each_entry(pcs, &pl->pcs_list, list)
++		if (fwnode_pcs_matches_provider(provider, pcs))
++			return true;
++
++	return false;
++}
++
++/* Only used when refreshing the PCS list fails during provider removal */
++static bool phylink_remove_provider_pcs(struct phylink *pl,
++					struct fwnode_pcs_provider *provider)
++{
++	struct phylink_pcs *pcs, *tmp;
 +	struct phy_device *phydev;
- 	unsigned long old_pause;
--	int pause_state;
-+	int pause_state, ret;
- 
- 	ASSERT_RTNL();
- 
-@@ -2238,20 +2465,16 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
- 	if (old_pause == mac_pause)
- 		return;
- 
++	bool removed = false;
++	bool resolve = false;
++
++	lockdep_assert_held(&pl->pcs_list_mutex);
++
++	rtnl_lock();
 +	mutex_lock(&pl->phydev_mutex);
 +	phydev = pl->phydev;
 +	if (phydev)
 +		mutex_lock(&phydev->lock);
- 	mutex_lock(&pl->state_mutex);
- 
- 	pl->config->mac_capabilities &= ~(MAC_SYM_PAUSE | MAC_ASYM_PAUSE);
- 	pl->config->mac_capabilities |= mac_pause;
- 
--	phylink_set(pl->supported, Pause);
--	phylink_set(pl->supported, Asym_Pause);
--
--	if (pl->phydev)
--		linkmode_and(pl->supported, pl->supported, pl->phydev->supported);
--	else if (pl->sfp_bus)
--		linkmode_and(pl->supported, pl->supported, pl->sfp_support);
--
--	__phylink_validate(pl, pl->supported, config);
-+	ret = phylink_update_capabilities(pl, config);
- 
- 	pause_state = config->pause;
- 
-@@ -2263,8 +2486,13 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
- 	}
- 
- 	mutex_unlock(&pl->state_mutex);
++	mutex_lock(&pl->state_mutex);
++
++	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
++		if (!fwnode_pcs_matches_provider(provider, pcs))
++			continue;
++
++		phylink_del_pcs(pl, pcs);
++		removed = true;
++	}
++	if (removed) {
++		phylink_pcs_rcu_wait(pl);
++		resolve = phylink_pcs_changed(pl);
++	}
++	mutex_unlock(&pl->state_mutex);
 +	if (phydev)
 +		mutex_unlock(&phydev->lock);
 +	mutex_unlock(&pl->phydev_mutex);
- 
--	phylink_update_pause_state(pl, pause_state);
-+	/* Let phylib detect the change against the current PHY advertisement */
-+	if (!ret)
-+		phylink_update_pause_state(pl, pause_state, false);
- }
- EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
- 
-@@ -2429,9 +2657,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 
- 	mutex_lock(&pl->state_mutex);
- 	phylink_parse_supported_interfaces(pl);
--	linkmode_fill(pl->supported);
--	linkmode_copy(pl->link_config.advertising, pl->supported);
--	__phylink_validate(pl, pl->supported, &pl->link_config);
-+	phylink_update_capabilities(pl, &pl->link_config);
- 	mutex_unlock(&pl->state_mutex);
- 
- 	ret = phylink_parse_mode(pl, fwnode);
-@@ -2544,11 +2770,19 @@ static void phylink_phy_change(struct phy_device *phydev, bool up)
- static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 			       phy_interface_t interface)
- {
--	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported);
--	struct phylink_link_state config;
-+	bool tx_clk_stop;
- 	char *irq_str;
- 	int ret;
- 
-+	/* Finish clock setup before committing the PHY-derived link state */
-+	tx_clk_stop = phy_eee_tx_clock_stop_capable(phy) > 0;
-+	if (pl->mac_supports_eee_ops) {
-+		ret = phy_eee_rx_clock_stop(phy,
-+					    pl->config->eee_rx_clk_stop_enable);
-+		if (ret && ret != -EOPNOTSUPP)
-+			return ret;
++	rtnl_unlock();
++
++	return resolve;
++}
++
++static int pcs_provider_notify(struct notifier_block *self,
++			       unsigned long val, void *data)
++{
++	struct phylink *pl = container_of(self, struct phylink, fwnode_pcs_nb);
++	struct fwnode_pcs_provider *provider = data;
++	bool resolve;
++	bool skip;
++	int ret;
++
++	if (val != FWNODE_PCS_PROVIDER_DEL)
++		return NOTIFY_DONE;
++
++	mutex_lock(&pl->pcs_list_mutex);
++	mutex_lock(&pl->state_mutex);
++	skip = pl->pcs_state == PCS_STATE_DETACHING ||
++		 !phylink_has_provider_pcs(pl, provider);
++	mutex_unlock(&pl->state_mutex);
++
++	if (skip) {
++		mutex_unlock(&pl->pcs_list_mutex);
++		return NOTIFY_DONE;
 +	}
 +
- 	/*
- 	 * This is the new way of dealing with flow control for PHYs,
- 	 * as described by Timur Tabi in commit 529ed1275263 ("net: phy:
-@@ -2558,25 +2792,21 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 	 */
- 	phy_support_asym_pause(phy);
- 
-+	mutex_lock(&pl->phydev_mutex);
- 	mutex_lock(&phy->lock);
- 	mutex_lock(&pl->state_mutex);
--	memset(&config, 0, sizeof(config));
--	linkmode_copy(supported, phy->supported);
--	linkmode_copy(config.advertising, phy->advertising);
--	config.interface = interface;
- 
--	ret = __phylink_validate_phy(pl, phy, supported, &config);
--	mutex_unlock(&pl->state_mutex);
--	mutex_unlock(&phy->lock);
-+	ret = phylink_phy_update_capabilities(pl, phy, interface);
- 	if (ret) {
--		phylink_warn(pl, "validation of %s with support %*pb and advertisement %*pb failed: %pe\n",
--			     phy_modes(config.interface),
--			     __ETHTOOL_LINK_MODE_MASK_NBITS, phy->supported,
--			     __ETHTOOL_LINK_MODE_MASK_NBITS, config.advertising,
--			     ERR_PTR(ret));
-+		mutex_unlock(&pl->state_mutex);
-+		mutex_unlock(&phy->lock);
-+		mutex_unlock(&pl->phydev_mutex);
- 		return ret;
- 	}
- 
-+	/* Restrict the initial PHY advertisement to the validated modes */
-+	linkmode_copy(phy->advertising, pl->link_config.advertising);
++	ret = phylink_update_pcs(pl, true);
++	resolve = ret > 0;
++	if (ret < 0) {
++		phylink_warn(pl, "failed to refresh available PCS: %pe\n",
++			     ERR_PTR(ret));
++		/*
++		 * Handle case where a PCS refresh failed and we still have to make
++		 * sure to remove any PCS provided by the provider that is getting
++		 * removed. Signal to user and forcefully remove them.
++		 */
++		resolve = phylink_remove_provider_pcs(pl, provider);
++	}
++	mutex_unlock(&pl->pcs_list_mutex);
 +
++	if (resolve)
++		phylink_run_resolve(pl);
++
++	return ret > 0 ? NOTIFY_OK : NOTIFY_DONE;
++}
++
++static void phylink_pcs_finish_init(struct phylink *pl)
++{
++	struct phy_device *phy;
++
++	/* SFP module callbacks can run once the upstream is registered */
++	if (pl->sfp_bus)
++		rtnl_lock();
++	mutex_lock(&pl->phydev_mutex);
++	phy = pl->phydev;
++	if (phy)
++		mutex_lock(&phy->lock);
++	mutex_lock(&pl->state_mutex);
++
++	if (pl->pcs_state == PCS_STATE_INIT_PENDING)
++		phylink_update_capabilities(pl, &pl->link_config);
++	pl->pcs_state = PCS_STATE_DOWN;
++
++	mutex_unlock(&pl->state_mutex);
++	if (phy)
++		mutex_unlock(&phy->lock);
++	mutex_unlock(&pl->phydev_mutex);
++	if (pl->sfp_bus)
++		rtnl_unlock();
+ }
+ 
+ static void phylink_detach_pcss(struct phylink *pl)
+ {
+ 	struct phylink_pcs *pcs, *tmp;
+ 
++	mutex_lock(&pl->pcs_list_mutex);
+ 	mutex_lock(&pl->state_mutex);
+ 
++	pl->pcs_state = PCS_STATE_DETACHING;
++
+ 	mutex_lock(&phylink_pcs_ownership_mutex);
+ 	/* Remove every PCS from phylink PCS list */
+ 	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
+@@ -2555,6 +2949,11 @@ static void phylink_detach_pcss(struct phylink *pl)
+ 	phylink_pcs_rcu_wait(pl);
+ 
+ 	mutex_unlock(&pl->state_mutex);
++	mutex_unlock(&pl->pcs_list_mutex);
++
++	/* Unregister notifier for late PCS attach */
++	if (pl->fwnode_pcs_nb.notifier_call)
++		unregister_fwnode_pcs_notifier(&pl->fwnode_pcs_nb);
+ }
+ 
+ /**
+@@ -2610,6 +3009,7 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 
+ 	pl->pcs_rcu_state = get_completed_synchronize_rcu();
+ 	mutex_init(&pl->phydev_mutex);
++	mutex_init(&pl->pcs_list_mutex);
+ 	mutex_init(&pl->state_mutex);
+ 	INIT_WORK(&pl->resolve, phylink_resolve);
+ 	INIT_LIST_HEAD(&pl->pcs_list);
+@@ -2650,19 +3050,30 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	__set_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state);
+ 	timer_setup(&pl->link_poll, phylink_fixed_poll, 0);
+ 
+-	/* Fill the PCS list with available PCS from phylink config */
+-	ret = phylink_fill_available_pcs(pl, config);
+-	if (ret < 0)
+-		goto free_pl;
+-
+-	mutex_lock(&pl->state_mutex);
+-	phylink_parse_supported_interfaces(pl);
+-	phylink_update_capabilities(pl, &pl->link_config);
+-	mutex_unlock(&pl->state_mutex);
++	if (has_pcs_interfaces) {
++		/* Register the notifier before filling the PCS list */
++		pl->pcs_state = PCS_STATE_INITIALIZING;
++		pl->fwnode_pcs_nb.notifier_call = pcs_provider_notify;
++		register_fwnode_pcs_notifier(&pl->fwnode_pcs_nb);
++
++		mutex_lock(&pl->pcs_list_mutex);
++		ret = phylink_update_pcs(pl, false);
++		mutex_unlock(&pl->pcs_list_mutex);
++		if (ret < 0) {
++			phylink_err(pl, "failed to populate initial PCS list: %pe\n",
++				    ERR_PTR(ret));
++			goto unregister_pcs_notify;
++		}
++	} else {
++		mutex_lock(&pl->state_mutex);
++		phylink_parse_supported_interfaces(pl);
++		phylink_update_capabilities(pl, &pl->link_config);
++		mutex_unlock(&pl->state_mutex);
++	}
+ 
+ 	ret = phylink_parse_mode(pl, fwnode);
+ 	if (ret < 0)
+-		goto unlink_pcs_list;
++		goto unregister_pcs_notify;
+ 
+ 	if (pl->cfg_link_an_mode == MLO_AN_FIXED) {
+ 		ret = phylink_parse_fixedlink(pl, fwnode);
+@@ -2676,13 +3087,18 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	if (ret < 0)
+ 		goto release_link_gpio;
+ 
++	if (pl->fwnode_pcs_nb.notifier_call)
++		phylink_pcs_finish_init(pl);
++
+ 	return pl;
+ 
+ release_link_gpio:
+ 	if (pl->link_gpio)
+ 		gpiod_put(pl->link_gpio);
+-unlink_pcs_list:
++unregister_pcs_notify:
+ 	phylink_detach_pcss(pl);
++	/* previous PCS notifier might have queued a resolve, cancel it */
++	cancel_work_sync(&pl->resolve);
+ free_pl:
+ 	kfree(pl);
+ 	return ERR_PTR(ret);
+@@ -2706,6 +3122,7 @@ void phylink_destroy(struct phylink *pl)
+ 		gpiod_put(pl->link_gpio);
+ 
+ 	phylink_detach_pcss(pl);
++
+ 	cancel_work_sync(&pl->resolve);
+ 
+ 	kfree(pl);
+@@ -2806,6 +3223,8 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
+ 
+ 	/* Restrict the initial PHY advertisement to the validated modes */
+ 	linkmode_copy(phy->advertising, pl->link_config.advertising);
++	linkmode_andnot(pl->user_disabled_advertising, phy->supported,
++			phy->advertising);
+ 
  	phy->phylink = pl;
  	phy->phy_link_change = phylink_phy_change;
+@@ -3024,6 +3443,7 @@ void phylink_disconnect_phy(struct phylink *pl)
+ 		mutex_lock(&phy->lock);
+ 		mutex_lock(&pl->state_mutex);
+ 		pl->phydev = NULL;
++		linkmode_zero(pl->user_disabled_advertising);
+ 		pl->phy_enable_tx_lpi = false;
+ 		pl->mac_tx_clk_stop = false;
+ 		mutex_unlock(&pl->state_mutex);
+@@ -3116,7 +3536,9 @@ void phylink_start(struct phylink *pl)
+ 	if (pl->netdev)
+ 		netif_carrier_off(pl->netdev);
  
-@@ -2586,19 +2816,11 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 		     dev_name(&phy->mdio.dev), phy->drv->name, irq_str);
- 	kfree(irq_str);
++	mutex_lock(&pl->state_mutex);
+ 	pl->pcs_state = PCS_STATE_STARTING;
++	mutex_unlock(&pl->state_mutex);
  
--	mutex_lock(&pl->phydev_mutex);
--	mutex_lock(&phy->lock);
--	mutex_lock(&pl->state_mutex);
- 	pl->phy_state.interface = interface;
- 	pl->phy_state.pause = MLO_PAUSE_NONE;
- 	pl->phy_state.speed = SPEED_UNKNOWN;
- 	pl->phy_state.duplex = DUPLEX_UNKNOWN;
- 	pl->phy_state.rate_matching = RATE_MATCH_NONE;
--	linkmode_copy(pl->supported, supported);
--	linkmode_copy(pl->link_config.advertising, config.advertising);
+ 	/* Apply the link configuration to the MAC when starting. This allows
+ 	 * a fixed-link to start with the correct parameters, and also
+@@ -3128,7 +3550,9 @@ void phylink_start(struct phylink *pl)
+ 	 */
+ 	phylink_mac_initial_config(pl, true);
+ 
++	mutex_lock(&pl->state_mutex);
+ 	pl->pcs_state = PCS_STATE_STARTED;
++	mutex_unlock(&pl->state_mutex);
+ 
+ 	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_STOPPED);
+ 
+@@ -3193,9 +3617,10 @@ void phylink_stop(struct phylink *pl)
+ 	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_STOPPED);
+ 	timer_delete_sync(&pl->link_poll);
+ 
++	mutex_lock(&pl->state_mutex);
+ 	pl->pcs_state = PCS_STATE_DOWN;
 -
--	/* Restrict the phy advertisement according to the MAC support. */
--	linkmode_copy(phy->advertising, config.advertising);
+ 	phylink_pcs_disable(pl->pcs);
++	mutex_unlock(&pl->state_mutex);
+ }
+ EXPORT_SYMBOL_GPL(phylink_stop);
  
- 	/* If the MAC supports phylink managed EEE, restrict the EEE
- 	 * advertisement according to the MAC's LPI capabilities.
-@@ -2629,6 +2851,12 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 		phy_disable_eee(phy);
- 	}
+@@ -3381,6 +3806,7 @@ void phylink_resume(struct phylink *pl)
+ 			 */
+ 			mutex_lock(&pl->state_mutex);
+ 			phylink_link_down(pl);
++			pl->suspend_link_up = false;
+ 			mutex_unlock(&pl->state_mutex);
+ 		}
  
-+	if (pl->config->mac_managed_pm)
-+		phy->mac_managed_pm = true;
-+
-+	pl->mac_tx_clk_stop = tx_clk_stop;
-+	pl->phydev = phy;
-+
- 	mutex_unlock(&pl->state_mutex);
- 	mutex_unlock(&phy->lock);
- 	mutex_unlock(&pl->phydev_mutex);
-@@ -2639,37 +2867,6 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 		    __ETHTOOL_LINK_MODE_MASK_NBITS, pl->supported,
- 		    __ETHTOOL_LINK_MODE_MASK_NBITS, phy->advertising);
- 
--	if (pl->config->mac_managed_pm)
--		phy->mac_managed_pm = true;
--
--	/* Allow the MAC to stop its clock if the PHY has the capability */
--	pl->mac_tx_clk_stop = phy_eee_tx_clock_stop_capable(phy) > 0;
--
--	if (pl->mac_supports_eee_ops) {
--		/* Explicitly configure whether the PHY is allowed to stop it's
--		 * receive clock.
--		 */
--		ret = phy_eee_rx_clock_stop(phy,
--					    pl->config->eee_rx_clk_stop_enable);
--		if (ret == -EOPNOTSUPP)
--			ret = 0;
--	}
--
--	if (ret)
--		return ret;
--
--	/* Nothing below can fail, so the PHY can be recorded now. Doing it
--	 * here rather than above keeps a failed bringup from leaving
--	 * pl->phydev pointing at a PHY the caller is about to detach.
--	 */
--	mutex_lock(&pl->phydev_mutex);
--	mutex_lock(&phy->lock);
--	mutex_lock(&pl->state_mutex);
--	pl->phydev = phy;
--	mutex_unlock(&pl->state_mutex);
--	mutex_unlock(&phy->lock);
--	mutex_unlock(&pl->phydev_mutex);
--
- 	if (phy_interrupt_is_valid(phy))
- 		phy_request_interrupt(phy);
- 
-@@ -3405,6 +3602,17 @@ int phylink_ethtool_ksettings_get(struct phylink *pl,
- 	linkmode_copy(kset->link_modes.supported, pl->supported);
- 
- 	switch (pl->act_link_an_mode) {
-+	case MLO_AN_PHY:
-+		if (!pl->phydev) {
-+			/* Use the saved configuration before the MAC/PCS has
-+			 * been configured.
-+			 */
-+			mutex_lock(&pl->state_mutex);
-+			phylink_get_ksettings(&pl->link_config, kset);
-+			mutex_unlock(&pl->state_mutex);
-+		}
-+		break;
-+
- 	case MLO_AN_FIXED:
- 		/* We are using fixed settings. Report these as the
- 		 * current link settings - and note that these also
-@@ -3463,6 +3671,7 @@ static bool phylink_validate_pcs_inband_autoneg(struct phylink *pl,
- int phylink_ethtool_ksettings_set(struct phylink *pl,
- 				  const struct ethtool_link_ksettings *kset)
+@@ -3647,20 +4073,8 @@ static bool phylink_validate_pcs_inband_autoneg(struct phylink *pl,
+ 						phy_interface_t interface,
+ 						unsigned long *adv)
  {
-+	const unsigned long *advertising = kset->link_modes.advertising;
+-	unsigned int inband = phylink_inband_caps(pl, interface);
+-	unsigned int mask;
+-
+-	/* If the PCS doesn't implement inband support, be permissive. */
+-	if (!inband)
+-		return true;
+-
+-	if (linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, adv))
+-		mask = LINK_INBAND_ENABLE;
+-	else
+-		mask = LINK_INBAND_DISABLE;
+-
+-	/* Check whether the PCS implements the required mode */
+-	return !!(inband & mask);
++	return phylink_inband_autoneg_valid(phylink_inband_caps(pl, interface),
++					   adv);
+ }
+ 
+ /**
+@@ -3673,6 +4087,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ {
+ 	const unsigned long *advertising = kset->link_modes.advertising;
  	__ETHTOOL_DECLARE_LINK_MODE_MASK(support);
++	bool interface_changed, resolve = false;
  	const struct link_capabilities *c;
  	struct phylink_link_state config;
-@@ -3499,8 +3708,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
  
- 	config = pl->link_config;
- 	/* Mask out unsupported advertisements */
--	linkmode_and(config.advertising, kset->link_modes.advertising,
--		     pl->supported);
-+	linkmode_and(config.advertising, advertising, pl->supported);
- 
- 	/* FIXME: should we reject autoneg if phy/mac does not support it? */
- 	switch (kset->base.autoneg) {
-@@ -3599,6 +3807,25 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+@@ -3807,7 +4222,8 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
  		return -EINVAL;
  
  	mutex_lock(&pl->state_mutex);
-+	if (pl->sfp_bus && pl->link_config.interface != config.interface) {
-+		struct phylink_link_state state = config;
-+
-+		/* Cache the full advertisement of the new interface. */
-+		linkmode_copy(state.advertising, support);
-+		phylink_sfp_update_capabilities(pl->sfp_interfaces, support,
-+						&state, config.interface);
-+		linkmode_copy(pl->advertising, state.advertising);
-+	}
-+
-+	/* An unchanged mask can be inherited from the old interface. */
-+	if (!linkmode_equal(advertising, pl->link_config.advertising))
-+		phylink_update_user_disabled_advertising(pl, advertising);
-+
-+	/* Preserve the autoneg setting across interface changes. */
-+	linkmode_mod_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
-+			 pl->user_disabled_advertising,
-+			 kset->base.autoneg == AUTONEG_DISABLE);
-+
+-	if (pl->sfp_bus && pl->link_config.interface != config.interface) {
++	interface_changed = pl->link_config.interface != config.interface;
++	if (pl->sfp_bus && interface_changed) {
+ 		struct phylink_link_state state = config;
+ 
+ 		/* Cache the full advertisement of the new interface. */
+@@ -3819,7 +4235,8 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ 
+ 	/* An unchanged mask can be inherited from the old interface. */
+ 	if (!linkmode_equal(advertising, pl->link_config.advertising))
+-		phylink_update_user_disabled_advertising(pl, advertising);
++		phylink_update_user_disabled_advertising(pl, pl->advertising,
++							 advertising);
+ 
+ 	/* Preserve the autoneg setting across interface changes. */
+ 	linkmode_mod_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
+@@ -3829,19 +4246,20 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
  	pl->link_config.speed = config.speed;
  	pl->link_config.duplex = config.duplex;
  
-@@ -3612,6 +3839,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
- 		if (!test_bit(PHYLINK_DISABLE_STOPPED,
- 			      &pl->phylink_disable_state))
- 			phylink_major_config(pl, false, &config);
+-	if (pl->link_config.interface != config.interface) {
+-		/* The interface changed, e.g. 1000base-X <-> 2500base-X */
+-		/* We need to force the link down, then change the interface */
++	if (interface_changed)
++		pl->link_config.interface = config.interface;
 +
- 		pl->link_config.interface = config.interface;
- 		linkmode_copy(pl->link_config.advertising, config.advertising);
- 	} else if (!linkmode_equal(pl->link_config.advertising,
-@@ -3697,7 +3925,7 @@ int phylink_ethtool_set_pauseparam(struct phylink *pl,
- 	if (pause->tx_pause)
- 		pause_state |= MLO_PAUSE_TX;
- 
--	phylink_update_pause_state(pl, pause_state);
-+	phylink_update_pause_state(pl, pause_state, true);
- 
- 	return 0;
- }
-@@ -3909,7 +4137,6 @@ static int phylink_mii_read(struct phylink *pl, unsigned int phy_id,
- 			val = phylink_mii_emul_read(reg, &state);
++	if (interface_changed || pl->major_config_failed || pl->force_major_config) {
+ 		if (pl->old_link_state) {
+ 			phylink_link_down(pl);
+ 			pl->old_link_state = false;
  		}
- 		break;
+-		if (!test_bit(PHYLINK_DISABLE_STOPPED,
+-			      &pl->phylink_disable_state))
+-			phylink_major_config(pl, false, &config);
 -
- 	case MLO_AN_PHY:
- 		return -EOPNOTSUPP;
- 
-@@ -4082,27 +4309,54 @@ static void phylink_sfp_detach(void *upstream, struct sfp_bus *bus)
- }
- 
- static phy_interface_t phylink_choose_sfp_interface(struct phylink *pl,
--						    const unsigned long *intf)
-+						    const unsigned long *intf,
-+						    const unsigned long *supported,
-+						    const struct phylink_link_state *state)
- {
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(tmp_supported);
-+	struct phylink_link_state tmp_state;
- 	phy_interface_t interface;
- 	size_t i;
- 
--	interface = PHY_INTERFACE_MODE_NA;
--	for (i = 0; i < ARRAY_SIZE(phylink_sfp_interface_preference); i++)
--		if (test_bit(phylink_sfp_interface_preference[i], intf)) {
--			interface = phylink_sfp_interface_preference[i];
--			break;
--		}
-+	for (i = 0; i < ARRAY_SIZE(phylink_sfp_interface_preference); i++) {
-+		interface = phylink_sfp_interface_preference[i];
-+		if (!test_bit(interface, intf))
-+			continue;
- 
--	return interface;
-+		tmp_state = *state;
-+		tmp_state.interface = interface;
-+		linkmode_copy(tmp_supported, supported);
-+		if (phylink_validate(pl, tmp_supported, &tmp_state))
-+			continue;
-+
-+		/* Skip this preferred interface if user-disabled in advertising */
-+		linkmode_andnot(tmp_state.advertising, tmp_state.advertising,
-+				pl->user_disabled_advertising);
-+		if (!phylink_is_empty_linkmode(tmp_state.advertising))
-+			return interface;
-+	}
-+
-+	return PHY_INTERFACE_MODE_NA;
- }
- 
--static void phylink_sfp_set_config(struct phylink *pl, unsigned long *supported,
--				   struct phylink_link_state *state,
--				   bool changed)
-+static int phylink_sfp_set_config(struct phylink *pl, unsigned long *supported,
-+				  struct phylink_link_state *state,
-+				  bool changed)
- {
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(advertising);
- 	u8 mode = MLO_AN_INBAND;
- 
-+	linkmode_copy(advertising, state->advertising);
-+	if (!pl->phydev) {
-+		linkmode_andnot(advertising, advertising,
-+				pl->user_disabled_advertising);
-+		if (!phylink_validate_pcs_inband_autoneg(pl, state->interface,
-+							 advertising)) {
-+			phylink_err(pl, "autoneg setting not compatible with PCS\n");
-+			return -EINVAL;
+-		pl->link_config.interface = config.interface;
+ 		linkmode_copy(pl->link_config.advertising, config.advertising);
++		if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state)) {
++			pl->force_major_config = true;
++			pl->link_failed = true;
++			resolve = true;
 +		}
-+	}
-+
- 	phylink_dbg(pl, "requesting link mode %s/%s with support %*pb\n",
- 		    phylink_an_mode_str(mode), phy_modes(state->interface),
- 		    __ETHTOOL_LINK_MODE_MASK_NBITS, supported);
-@@ -4112,8 +4366,10 @@ static void phylink_sfp_set_config(struct phylink *pl, unsigned long *supported,
- 		changed = true;
+ 	} else if (!linkmode_equal(pl->link_config.advertising,
+ 				   config.advertising)) {
+ 		linkmode_copy(pl->link_config.advertising, config.advertising);
+@@ -3849,6 +4267,9 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
  	}
+ 	mutex_unlock(&pl->state_mutex);
  
--	if (!linkmode_equal(pl->link_config.advertising, state->advertising)) {
--		linkmode_copy(pl->link_config.advertising, state->advertising);
-+	linkmode_copy(pl->advertising, state->advertising);
++	if (resolve)
++		phylink_resolve(&pl->resolve);
 +
-+	if (!linkmode_equal(pl->link_config.advertising, advertising)) {
-+		linkmode_copy(pl->link_config.advertising, advertising);
- 		changed = true;
- 	}
- 
-@@ -4129,9 +4385,22 @@ static void phylink_sfp_set_config(struct phylink *pl, unsigned long *supported,
- 			     phy_modes(state->interface));
- 	}
- 
-+	pl->link_port = pl->sfp_port;
-+
- 	if (changed && !test_bit(PHYLINK_DISABLE_STOPPED,
- 				 &pl->phylink_disable_state))
- 		phylink_mac_initial_config(pl, false);
-+
-+	return 0;
-+}
-+
-+static void phylink_sfp_clear_capabilities(struct phylink *pl)
-+{
-+	lockdep_assert_held(&pl->state_mutex);
-+
-+	phy_interface_zero(pl->sfp_interfaces);
-+	phy_interface_zero(pl->sfp_module_interfaces);
-+	linkmode_zero(pl->sfp_support);
- }
- 
- static int phylink_sfp_config_phy(struct phylink *pl, struct phy_device *phy)
-@@ -4140,8 +4409,11 @@ static int phylink_sfp_config_phy(struct phylink *pl, struct phy_device *phy)
- 	struct phylink_link_state config;
- 	int ret;
- 
--	/* We're not using pl->sfp_interfaces, so clear it. */
--	phy_interface_zero(pl->sfp_interfaces);
-+	/* The PHY supplies the link capabilities, so clear the optical masks. */
-+	mutex_lock(&pl->state_mutex);
-+	phylink_sfp_clear_capabilities(pl);
-+	mutex_unlock(&pl->state_mutex);
-+
- 	linkmode_copy(support, phy->supported);
- 
- 	memset(&config, 0, sizeof(config));
-@@ -4178,56 +4450,55 @@ static int phylink_sfp_config_phy(struct phylink *pl, struct phy_device *phy)
- 		return ret;
- 	}
- 
--	pl->link_port = pl->sfp_port;
--
--	phylink_sfp_set_config(pl, support, &config, true);
--
--	return 0;
-+	return phylink_sfp_set_config(pl, support, &config, true);
- }
- 
- static int phylink_sfp_config_optical(struct phylink *pl)
- {
-+	__ETHTOOL_DECLARE_LINK_MODE_MASK(sfp_supported);
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(support);
-+	DECLARE_PHY_INTERFACE_MASK(interfaces);
-+	const struct sfp_module_caps *caps;
- 	struct phylink_link_state config;
--	enum inband_type inband_type;
- 	phy_interface_t interface;
- 	int ret;
- 
-+	caps = sfp_get_module_caps(pl->sfp_bus);
- 	phylink_dbg(pl, "optical SFP: interfaces=[mac=%*pbl, sfp=%*pbl]\n",
- 		    (int)PHY_INTERFACE_MODE_MAX,
- 		    pl->supported_interfaces,
- 		    (int)PHY_INTERFACE_MODE_MAX,
--		    pl->sfp_interfaces);
-+		    caps->interfaces);
- 
--	/* Find the union of the supported interfaces by the PCS/MAC and
--	 * the SFP module.
--	 */
--	phy_interface_and(pl->sfp_interfaces, pl->supported_interfaces,
--			  pl->sfp_interfaces);
--	if (phy_interface_empty(pl->sfp_interfaces)) {
-+	/* Find the interfaces supported by both the MAC/PCS and the module. */
-+	phy_interface_and(interfaces, pl->supported_interfaces,
-+			  caps->interfaces);
-+	if (phy_interface_empty(interfaces)) {
- 		phylink_err(pl, "unsupported SFP module: no common interface modes\n");
- 		return -EINVAL;
- 	}
- 
- 	memset(&config, 0, sizeof(config));
--	linkmode_copy(support, pl->sfp_support);
--	linkmode_copy(config.advertising, pl->sfp_support);
-+	linkmode_copy(support, caps->link_modes);
-+	linkmode_copy(sfp_supported, support);
-+	linkmode_copy(config.advertising, caps->link_modes);
- 	config.speed = SPEED_UNKNOWN;
- 	config.duplex = DUPLEX_UNKNOWN;
- 	config.pause = MLO_PAUSE_AN;
- 
--	/* For all the interfaces that are supported, reduce the sfp_support
-+	/*
-+	 * For all the interfaces that are supported, reduce the temporary
- 	 * mask to only those link modes that can be supported.
- 	 */
--	ret = phylink_validate_mask(pl, pl->sfp_support, &config,
--				    pl->sfp_interfaces);
-+	ret = phylink_validate_mask(pl, sfp_supported, &config, interfaces);
- 	if (ret) {
- 		phylink_err(pl, "unsupported SFP module: validation with support %*pb failed\n",
- 			    __ETHTOOL_LINK_MODE_MASK_NBITS, support);
- 		return ret;
- 	}
- 
--	interface = phylink_choose_sfp_interface(pl, pl->sfp_interfaces);
-+	interface = phylink_choose_sfp_interface(pl, interfaces, sfp_supported,
-+						 &config);
- 	if (interface == PHY_INTERFACE_MODE_NA) {
- 		phylink_err(pl, "failed to select SFP interface\n");
- 		return -EINVAL;
-@@ -4236,28 +4507,8 @@ static int phylink_sfp_config_optical(struct phylink *pl)
- 	phylink_dbg(pl, "optical SFP: chosen %s interface\n",
- 		    phy_modes(interface));
- 
--	inband_type = phylink_get_inband_type(interface);
--	if (inband_type == INBAND_NONE) {
--		/* If this is the sole interface, and there is no inband
--		 * support, clear the advertising mask and Autoneg bit in
--		 * the support mask. Otherwise, just clear the Autoneg bit
--		 * in the advertising mask.
--		 */
--		if (phy_interface_weight(pl->sfp_interfaces) == 1) {
--			linkmode_clear_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
--					   pl->sfp_support);
--			linkmode_zero(config.advertising);
--		} else {
--			linkmode_clear_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
--					   config.advertising);
--		}
--	}
--
--	if (!phylink_validate_pcs_inband_autoneg(pl, interface,
--						 config.advertising)) {
--		phylink_err(pl, "autoneg setting not compatible with PCS");
--		return -EINVAL;
--	}
-+	phylink_sfp_update_capabilities(interfaces, sfp_supported, &config,
-+					interface);
- 
- 	config.interface = interface;
- 
-@@ -4270,9 +4521,18 @@ static int phylink_sfp_config_optical(struct phylink *pl)
- 		return ret;
- 	}
- 
--	pl->link_port = pl->sfp_port;
-+	ret = phylink_sfp_set_config(pl, sfp_supported, &config, false);
-+	if (ret)
-+		return ret;
- 
--	phylink_sfp_set_config(pl, pl->sfp_support, &config, false);
-+	/* Only accepted modules get a removal callback. Publish the module
-+	 * capabilities once optical setup succeeds.
-+	 */
-+	mutex_lock(&pl->state_mutex);
-+	phy_interface_copy(pl->sfp_interfaces, interfaces);
-+	phy_interface_copy(pl->sfp_module_interfaces, caps->interfaces);
-+	linkmode_copy(pl->sfp_support, caps->link_modes);
-+	mutex_unlock(&pl->state_mutex);
- 
  	return 0;
  }
-@@ -4286,8 +4546,16 @@ static int phylink_sfp_module_insert(void *upstream,
- 	ASSERT_RTNL();
- 
- 	caps = sfp_get_module_caps(pl->sfp_bus);
--	phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
--	linkmode_copy(pl->sfp_support, caps->link_modes);
-+
-+	mutex_lock(&pl->state_mutex);
-+	phylink_sfp_clear_capabilities(pl);
-+	/* Start each module with a fresh advertisement. */
-+	linkmode_zero(pl->user_disabled_advertising);
-+	/* Keep interface selection available while waiting for PHY probing. */
-+	if (caps->may_have_phy)
-+		phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
-+	mutex_unlock(&pl->state_mutex);
-+
- 	pl->sfp_may_have_phy = caps->may_have_phy;
- 	pl->sfp_port = caps->port;
- 
-@@ -4302,7 +4570,11 @@ static void phylink_sfp_module_remove(void *upstream)
- {
- 	struct phylink *pl = upstream;
- 
--	phy_interface_zero(pl->sfp_interfaces);
-+	mutex_lock(&pl->state_mutex);
-+	phylink_sfp_clear_capabilities(pl);
-+	/* Advertisement restrictions apply to the module being removed */
-+	linkmode_zero(pl->user_disabled_advertising);
-+	mutex_unlock(&pl->state_mutex);
- }
+ EXPORT_SYMBOL_GPL(phylink_ethtool_ksettings_set);
+@@ -4579,8 +5000,6 @@ static void phylink_sfp_module_remove(void *upstream)
  
  static int phylink_add_sfp_mod_port(struct phylink *pl)
-@@ -4371,21 +4643,20 @@ static int phylink_sfp_module_start(void *upstream)
- 	if (ret)
- 		return ret;
+ {
+-	DECLARE_PHY_INTERFACE_MASK(interfaces);
+-	const struct sfp_module_caps *caps;
+ 	struct phy_port *port;
+ 	int ret = 0;
  
--	/* If the module may have a PHY but we didn't detect one we
--	 * need to configure the MAC here.
--	 */
-+	/* Configure the MAC for optical mode when PHY probing finds no PHY. */
- 	if (!pl->sfp_may_have_phy)
- 		return 0;
+@@ -4593,13 +5012,8 @@ static int phylink_add_sfp_mod_port(struct phylink *pl)
+ 		return -ENOMEM;
  
- 	ret = phylink_sfp_config_optical(pl);
--	if (ret)
--		goto del_mod_port;
+ 	port->active = true;
 -
--	return 0;
-+	if (!ret)
-+		return 0;
+-	caps = sfp_get_module_caps(pl->sfp_bus);
+-
+-	phy_interface_and(interfaces, pl->sfp_cage_port->interfaces,
+-			  caps->interfaces);
+-	phy_caps_linkmode_filter_ifaces(port->supported, caps->link_modes,
+-					interfaces);
++	port->upstream_port = pl->sfp_cage_port;
++	phylink_update_sfp_mod_port(pl, port);
  
--del_mod_port:
- 	phylink_del_sfp_mod_port(pl);
+ 	if (pl->netdev) {
+ 		ret = phy_link_topo_add_port(pl->netdev, port);
+@@ -4609,8 +5023,6 @@ static int phylink_add_sfp_mod_port(struct phylink *pl)
+ 		}
+ 	}
  
+-	port->upstream_port = pl->sfp_cage_port;
+-
+ 	pl->mod_port = port;
+ 
+ 	return 0;
+@@ -4686,7 +5098,18 @@ static void phylink_sfp_link_up(void *upstream)
+ 
+ 	ASSERT_RTNL();
+ 
+-	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_LINK);
 +	mutex_lock(&pl->state_mutex);
-+	phylink_sfp_clear_capabilities(pl);
++	/* The PCS may have been removed while the signal was lost */
++	if (pl->phylink_disable_state == BIT(PHYLINK_DISABLE_LINK) &&
++	    !pl->pcs && test_bit(pl->link_config.interface,
++				 pl->config->pcs_interfaces)) {
++		pl->force_major_config = true;
++		pl->link_failed = true;
++	}
++	clear_bit(PHYLINK_DISABLE_LINK, &pl->phylink_disable_state);
 +	mutex_unlock(&pl->state_mutex);
 +
- 	return ret;
++	phylink_run_resolve(pl);
  }
  
+ static int phylink_sfp_connect_phy(void *upstream, struct phy_device *phy)
+diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+index 0cd587209260..368c8bb1fd1a 100644
+--- a/include/linux/pcs/pcs-provider.h
++++ b/include/linux/pcs/pcs-provider.h
+@@ -47,6 +47,12 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
+ /**
+  * fwnode_pcs_del_provider - Removes a PCS provider
+  * @pp: PCS provider returned by fwnode_pcs_add_provider()
++ *
++ * Phylink detaches the provider's PCS instances synchronously and may call
++ * their operations during detach. Keep the PCS instances and the resources
++ * needed to access their hardware available until this function returns.
++ *
++ * Call without holding RTNL.
+  */
+ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
+ 
+@@ -64,6 +70,12 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
+  * On driver detach, release function is invoked on the devres data,
+  * then, devres data is freed.
+  *
++ * Register the provider after acquiring all resources its PCS operations
++ * need, so devres unregisters it before releasing those resources. Devres
++ * cleanup runs after the driver's remove callback. If remove needs to make
++ * the PCS hardware inaccessible, use fwnode_pcs_add_provider() and call
++ * fwnode_pcs_del_provider() before shutting down the hardware.
++ *
+  * Returns: A pointer to the registered PCS provider on success, or
+  * an ERR_PTR() encoded error code on failure.
+  */
+diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+index 2c21472247ea..67664b747842 100644
+--- a/include/linux/pcs/pcs.h
++++ b/include/linux/pcs/pcs.h
+@@ -2,10 +2,45 @@
+ #ifndef __LINUX_PCS_H
+ #define __LINUX_PCS_H
+ 
+-#include <cerrno>
++#include <linux/err.h>
+ #include <linux/phylink.h>
+ 
++enum fwnode_pcs_notify_event {
++	FWNODE_PCS_PROVIDER_DEL,
++};
++
++struct fwnode_pcs_provider;
++
+ #if IS_ENABLED(CONFIG_FWNODE_PCS)
++/**
++ * register_fwnode_pcs_notifier - Register a notifier block for fwnode
++ *				  PCS events
++ * @nb: pointer to the notifier block
++ *
++ * Registers a notifier block to the fwnode_pcs_notify_list blocking
++ * notifier chain. This allows phylink instance to subscribe for
++ * PCS provider events.
++ *
++ * Call without holding RTNL.
++ *
++ * Returns: 0 or a negative error.
++ */
++int register_fwnode_pcs_notifier(struct notifier_block *nb);
++
++/**
++ * unregister_fwnode_pcs_notifier - Unregister a notifier block for fwnode
++ *				    PCS events
++ * @nb: pointer to the notifier block
++ *
++ * Unregisters a notifier block to the fwnode_pcs_notify_list blocking
++ * notifier chain.
++ *
++ * Call without holding RTNL.
++ *
++ * Returns: 0 or a negative error.
++ */
++int unregister_fwnode_pcs_notifier(struct notifier_block *nb);
++
+ /**
+  * fwnode_pcs_get - Retrieves a PCS from a firmware node
+  * @fwnode: firmware node
+@@ -21,6 +56,22 @@
+ struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+ 				   unsigned int index);
+ 
++/**
++ * fwnode_pcs_matches_provider() - Check whether a PCS belongs to a provider
++ * @provider: PCS provider to check
++ * @pcs: PCS to check
++ *
++ * Check the provider recorded when the PCS was first looked up.
++ *
++ * This function is intended to be used when handling provider removal
++ * notifications, where the provider is already known and its PCS need to be
++ * identified among the PCS associated with a phylink instance.
++ *
++ * Returns: true if pcs belongs to provider, false otherwise.
++ */
++bool fwnode_pcs_matches_provider(struct fwnode_pcs_provider *provider,
++				 const struct phylink_pcs *pcs);
++
+ /**
+  * fwnode_phylink_pcs_count - Count PCS entries described in firmware node
+  * @fwnode: firmware node
+@@ -54,12 +105,28 @@ int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
+ 			     struct phylink_pcs **available_pcs,
+ 			     unsigned int num_pcs);
+ #else
++static inline int register_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline int unregister_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+ 						 unsigned int index)
+ {
+ 	return ERR_PTR(-ENOENT);
+ }
+ 
++static inline bool fwnode_pcs_matches_provider(struct fwnode_pcs_provider *provider,
++					       const struct phylink_pcs *pcs)
++{
++	return false;
++}
++
+ static inline int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+ {
+ 	return -ENOENT;
+diff --git a/include/linux/phylink.h b/include/linux/phylink.h
+index 76edc05ed743..adc2ad06f6a6 100644
+--- a/include/linux/phylink.h
++++ b/include/linux/phylink.h
+@@ -171,7 +171,7 @@ enum phylink_op_type {
+  *			Returns a negative errno on failure or a non-negative
+  *			value on success (not an entry count).
+  *			Called in a sleepable context with no guarantee
+- *			that RTNL is held.
++ *			that RTNL or state_mutex is held.
+  */
+ struct phylink_config {
+ 	struct device *dev;
 -- 
 2.55.0
 
