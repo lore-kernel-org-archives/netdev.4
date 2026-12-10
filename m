@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919196;
-	b=frS2Csm1WI/pf6vqUKCpXNvfH13QEVkiSmCCs6T0HQEXovEMV9M+teQSh0Y2rbitgtwt
-	 OTk2dZ2fb/rWszFE/ryEgSFQWqBTo5Vv/chUHf1KdwMen2GRs/ikhp9fhlbFCRcDvDg4+
-	 lz8eY4njHkEBvsGTJI3qshBiVbHAA/F+jWvE5X3AgY2YHvLoCuTfzKpQO2hwxcvTMZmvg
-	 a2HARKpo3Ljw0L2QtvxgSbPp+OgSO4K+r+C5LbOY1XODcUQGm8eRYwBWP2UKmfGmOLAv/
-	 GQsqj7mymL+tw1ojREuFgXTYaPjT7UbUcYwT1Yh1Y3tRJQNfEF6ThXZMmPfpfNq9efw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919196;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rPCuWl3Ad04Qu/X1Y46ZXJyGkqWzlwHmBYlDbvuLKFc=;
-	b=VS3IeMO7KQGor6JszjnajJW+UVoavj6p7esem+nIBL3fVZeh9nEDgeUrlY75dh9yuI9v
-	 W/vJrUjGpWMrz1dXE3I4lbAPXbe1PJMbo3hyQ1sOstYWZljy310XrBfrtdtKtzaiTAPat
-	 uUfngK95PmJ/Lya4zYIL5yHa833K1bdLKh8/+h7rijB5DCZ+lMbkKSXZh4XE/2FA5oJQM
-	 KjNyR6YyykTNR7n3H428J3FvgiNusNB3ERz11xIk6fPRJQNdmxSXTA/17x6jfzb70/BBw
-	 LTbIVNf7+GhMaN/XEB3JULgAUCmUccfy+WdC3I80xnXoKDgSan457tWP2ztOzjcWFNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi9KQ9OH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796919400;
+	b=18GYb2mSdXrog0jIX9IGiacP70K0yUwAkTLy8KLIC9yR58n4fyU1YV+sU61auUWhiNke
+	 jaMMm67KommOWcGJQmf2d5t6wGqwbKqoOQXRXUBABo0e1tG/LAHm5V/0a/kJ+p2oyFhUo
+	 zyvihAgK6zsgNHB5EZcvhYtpEj+lZOkVXZ/0t9IN6WI2Mv9HtYOdOld9yy9mvq4malQ7R
+	 LQja0NxcJSstVLR/9+DmctRrphBUjGRuJoFvdFuoCKhFW2ukm31kHp24sSLTEknCIcTIi
+	 GmMNow1wiU4T6FJ5GHeziseNJbN9hZezVweiw4qTsRhIsOcMxjtgOWdKE5BtdVjey7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+	b=d1n0SGeTo9d6SA7GwiuN6adFfewvYE2RCKbk0t8bin45+R/SGdICl26nB581+B2yZjmn
+	 3SbWeqMOAHk+BoyEGUa7ffgdoeT/+jl3lxrgB1BreSSW2eF9BXM8CydIE4u3j2OvoXhlA
+	 WNT6Xi+AcfIbwoxPd6pqDJjUGmGO8JgrSG2Vz5Gm7B8x9IyFQd8fyjXmrYGCjoE4KoOMB
+	 v71NPVLiRENBuAIbqnBmD+WNOd5pXVVFWh74za7k1ATeyBYMyfEoq+5zAp261Wh5RtxNl
+	 QE4JZ9MQwO+UWH1ait7wpGGnyByZOqzGVXl1BfeLMWbz+s5DMzHCWhR2jnkzVgho/6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8XBrn9z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60167606A32D;
-	Thu, 10 Dec 2026 16:13:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88900606A329
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88900606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi9KQ9OH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 739731F00936;
-	Thu, 10 Dec 2026 16:13:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919196;
-	bh=rPCuWl3Ad04Qu/X1Y46ZXJyGkqWzlwHmBYlDbvuLKFc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Xi9KQ9OHiqyVcb5cbsO1o5BoKocxxgOBsptTUxNZYl76m6fPn/pYyNEEUY/rl8HzT
-	 xmzVZedbYH46c6rVxFjmcGSZq+j+bUyc8cCI4FEFvJePYyiEn4QVab/hWSMz397wf0
-	 rPdl2YvsDjGlA5hekd8/r2dX4dmQ4oOfoB+k+HYgUFJgCzjJGC/GZcmkXnkLLymcsi
-	 3GadbxqFORi3D33JA7M2fJTjV/ejIN8d0ua9H3G/sq0Hb2H8NHznKm0Jomzozdh7Fo
-	 R9h7sU8pAhjnGe3jtaLCmq6Ne2vDhFpHyEOHnzpvE8nGhx08AdqApkoAx3Cs6PeF8b
-	 BVt9+vHL/u1MQ==
-Subject: Re: [PATCH net-next v2 3/4] ipv6: drop the per-CPU dst references of
- a nexthop after a grace period
-From: netdev-bot+sashiko@kernel.org
-To: ralf@mandelbit.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
- antonio@mandelbit.com, dahern@nvidia.com, andrea.mayer@uniroma2.it
-Date: Thu, 10 Dec 2026 16:13:15 +0000
-Message-ID: <179691919501.3148.12429746874602844270@kernel.org>
-In-Reply-To: <148608961b8496c7aff84b873a3f6018b95d6d16.1796746099.git.ralf@mandelbit.com>
-References: <148608961b8496c7aff84b873a3f6018b95d6d16.1796746099.git.ralf@mandelbit.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8XBrn9z
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so548378a91.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:16:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796919400; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ARB59oemHSDuDXTyzp5o/5fI1/NYBs3fKijXq0fEYSSov9mLYu+1Lm1ynpYPdNecv4
+         VubVWA0iUD/0ZXFPSqmrl+qC8+UgtT7eE1tzJbyx4PExQ+4OGDXEc+qPadeh0ti08gfL
+         iqmX0F0ibxOKmzwohJXAkr3LBErqeU0SGAmNMTUargA0V3SqSoFoHAUSDs2RBdFBr4zj
+         DAtj8d0fW4a6aRjRBfH5U1GYIhrrVsCzXfmKt/dm8wWDow84Z3HR8n2cMHhawDVQ2VMN
+         DQoPzgk1mY4sNHpZkzSB+NrqqRHdHBEOQFC8Rtb/+ZXOugwsAvJvsz1+AGodaGv9oIKr
+         rg8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+        fh=NxG1ZgsY2LAt/R1wE2Z6WEBq4mp3BRL603fkknGgP6s=;
+        b=hKCn8dh1tpv7vsbohac0DIZS9oP3rtAPf0QYD0QoHKMWN+ZeMaeeVgYW3rEsBQDbfi
+         EhUHgdIr81YxNru7FglaYeoIDPXeBZD6wwBvfl6zbG3KtK/+JhIX5TRB394v5Zdt3Rpi
+         20DSiPM5IQNVU7K7UzLs3NMbWJoLzSb94V9ALNUn90pdwr4MEcXQ/swFtQqUojUO+rjl
+         9LzRPw1TiRCZmYtJ8HGoh5WM42Q+vyERHNvO0lm0cKijZFABREF/gpC7k3XNlpa6Lfjs
+         bnF6hI3DPnTvniLH1CafSDfUz8LRpbcH01lQJc5Y7PER7d6HLbnZ7nHcVdV20tNu8PaM
+         TJSQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796919400; x=1797524200; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+        b=p8XBrn9zBpfEjkTV9kPuob6sDGA29/lpjzucwPh1XHajl2ZtL+ali3Mu7ZSWj4ndF0
+         byWM2XdsPL1FIxC/NV17bA2ntHcYN9CGeeVy+0QDFZiHfV7E5cUG/cpq54Gmb7WZbtze
+         FQV48EU403nZYqindT39HemiaFLeoxpBdMRs4PVQpa8ZKQb2pMxn0BBdDC/HW8sPJZxy
+         2OQfGxIEvwmgumzjPgMtetYRXl0BPA8kImGvug3RQe2gZVOYda980wsPymLuUwpgEVdr
+         buwwUUbTUx1pzNYNm6mwFGhaEi+T1YFGb/R46eXjsT7AtYsV/YBBPtGtd8hJVxet+ZcS
+         D72w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919400; x=1797524200;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RCDadvfYGvbHvsn+Ef1baqLY4EbqffYw9MxHJqHYd78=;
+        b=h3ZKJXJoXpLl4b0CLIH3CqwOGdkYavBJvWIsueEWGWyNNilDRhheGIg41Ow9o2CsW9
+         J/udsDUFsW1B2i3OnNMz3w6uCQaUHtlBj3kVy02/aYEs9kFHWuwH2HZWdK9PZBuKTlDJ
+         fDdzlNMQXpob3lB/k00o4CSip9zNKFXve2sbf3xJjtEBVFW8rrDB3ESPN50QjWiUN9d9
+         yBCAkE8P9lPko1JyB2l07kgoETrV9CYCcAQcS8SoeIHX2sYoJARD2MM35wbkr29LSe5i
+         B3JE297ek2VE+AQnijReXJC7VhLbwzOa3C9vQ9MS+o8HsZf2GLK1EAXclOirCrBuGRCT
+         BicQ==
+X-Forwarded-Encrypted: i=1; AL+hErFU9yYOMcr1Kmg8H2+pd8rFaGXB/a4P6eSq64vemJKt8KKwMBZgK2BkhZI4HS2GqJuBd6o8u0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFESBEZJe53KZNrW5v+4zCeZUvWsxJ42NaSXbMUGJGkqmKGCMsz
+	mxNLouauluM4K80msBGe9VyZrHLH9jO57JLWUqNp6mFUbBL35m8/31U1dEXVdWjKOeOOmXwyDUR
+	pihVRY+XEZHg3EorkAhzDcfzeTYKuB7U=
+X-Gm-Gg: AZFdTZdbc3BH20brhSRPSixrdzvLeXo5iPoNdfSdflC4IdIbWKI+8G9OpM2xOzG32y1
+	w2SyI9Vi84ToJBN+Pe6tBB7iUtmSOBlIOByLtd8LJAwfaf53P/p8XSD3SJNE6RlMSNeoCvQsdmj
+	GcDMzZ3Tji6+T/E1xXd//LfdTVJwnsS+fiFVYWyZVm3Z/i+V76h8zu22eji0NWTmiT/7ru04EnN
+	jaIg+2wisuI5JaD6KwQ/+zCUpbwZ1cLIT92JIukIrig/KALsi92xi3IB4W/aH9Elp9qYgIFXNlo
+	A1jvxUPEQUAPtz9w7Q/nP16NUKHNzcAXuPjPY27nZT8RQOsnlm/L6T16uP90u8maD57Pv4CzISx
+	6FFupvVb5qpCgSBcMMCBJ2f6IVrsBfK3HYTNM
+X-Received: by 2002:a17:90b:1c05:b0:3b3:cde6:d8c8 with SMTP id
+ 98e67ed59e1d1-3b86f3cb146mr7294529a91.46.1796919399795; Thu, 10 Dec 2026
+ 08:16:39 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,183 +103,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com> <179691860529.3307.1018969601873805501@kernel.org>
+In-Reply-To: <179691860529.3307.1018969601873805501@kernel.org>
+From: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+Date: Thu, 10 Dec 2026 17:16:28 +0100
+X-Gm-Features: Aa3M54pGjjn_AHdia_9tX2-B4VtpdS2G_m2getCJaxDSSGT0PVHMvaIdBc_RFz8
+Message-ID: <CAMUy8CQ+rewE5EY_wevTjChzy-8jmaXRRwP6EYp2+F9ntt6vDg@mail.gmail.com>
+Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
+ the CN9K refill
+To: netdev-bot+sinfo@kernel.org
+Cc: Sunil Goutham <sgoutham@marvell.com>, Geetha sowjanya <gakula@marvell.com>, 
+	Ratheesh Kannoth <rkannoth@marvell.com>, Subbaraya Sundeep <sbhatta@marvell.com>, 
+	Bharat Bhushan <bbhushan2@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	Suman Ghosh <sumang@marvell.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+This issue was found through manual code inspection while auditing
+AF_XDP zero-copy buffer handling across drivers (assisted by an LLM to
+cross-check the refill paths), and then verified with a userspace test
+harness running the extracted refill functions against a model of the
+NPA aura.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks,
+Pierpaolo
 
-- [High] The fix is incomplete: exception (RTF_CACHE) dsts still lose
-  their table reference immediately, on the same nexthop-group-replace…
-- [Medium] fib6_nh_release_dsts() now always defers the per-CPU slot
-  reference with call_rcu_hurry(rt6_dst_release_rcu), even when it is…
-- [Low] The commit fixes a use-after-free of per-CPU dsts in
-  fib6_nh_release_dsts() on nexthop group replace, but it has no Fixes:…
 
---
-
-ipv6: drop the per-CPU dst references of a nexthop after a grace period
-
-This patch changes fib6_nh_release_dsts() to drop the per-CPU slot
-references of a nexthop's dsts after an RCU grace period, using
-rt6_dst_release_deferred(), instead of right away. The goal is to keep a
-dst found by an RT6_LOOKUP_F_DST_NOREF lookup alive when the only other
-reference is an xfrm bundle child reference. dst_destroy() drops that
-child reference with dst_release_immediate().
-
-> Drop the slots' references after a grace period instead.
+Il giorno gio 10 dic 2026 alle ore 17:03 <netdev-bot+sinfo@kernel.org>
+ha scritto:
 >
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-
-[Severity: Low]
-This isn't a bug, but should this have a Fixes: tag? According to git
-blame, the immediate dst_release() after xchg(ppcpu_rt, NULL) comes from:
-
-8837cbbf8542 ("net: ipv6: add fib6_nh_release_dsts stub")
-
-That commit added the helper that nh_rt_cache_flush() in
-net/ipv4/nexthop.c calls on nexthop group replace.
-
-The later patch in the series says it dropped its own Fixes tag on
-purpose. This one gives no reason.
-
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 24271463a5aa4..286b867f4055e 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -3770,7 +3770,7 @@ void fib6_nh_release_dsts(struct fib6_nh *fib6_nh)
->  		pcpu_rt = xchg(ppcpu_rt, NULL);
->  		if (pcpu_rt) {
->  			dst_dev_put(&pcpu_rt->dst);
-> -			dst_release(&pcpu_rt->dst);
-> +			rt6_dst_release_deferred(pcpu_rt);
-
-[Severity: High]
-Does this fully close the window the commit message describes for the
-nexthop group replace case?
-
-Before it reaches this loop, fib6_nh_release_dsts() calls
-fib6_nh_flush_exceptions(). That ends up in rt6_remove_exception(),
-which still drops the exception table's reference with no grace period:
-
-net/ipv6/route.c:rt6_remove_exception() {
-    ...
-	dst_dev_put(&rt6_ex->rt6i->dst);
-
-	hlist_del_rcu(&rt6_ex->hlist);
-	dst_release(&rt6_ex->rt6i->dst);
-	kfree_rcu(rt6_ex, rcu);
-    ...
-}
-
-Exception (RTF_CACHE) dsts are also handed out without a reference.
-ip6_pol_route() finds them through rt6_find_cached_rt(), jumps to out,
-and skips ip6_hold_safe() when RT6_LOOKUP_F_DST_NOREF is set:
-
-net/ipv6/route.c:ip6_pol_route() {
-    ...
-	rt = rt6_find_cached_rt(&res, &fl6->daddr, &fl6->saddr);
-	if (rt) {
-		goto out;
-    ...
-out:
-	if (!(flags & RT6_LOOKUP_F_DST_NOREF))
-		ip6_hold_safe(net, &rt);
-    ...
-}
-
-An exception dst can also be the child of an xfrm bundle. In tunnel
-mode, xfrm_bundle_create() gets the outer route from
-xfrm_dst_lookup()->ip6_route_output(). That lookup can return the PMTU
-exception for the tunnel peer, and xfrm_bundle_create() stores it with
-xfrm_dst_set_child(xdst_prev, dst).
-
-If so, the same sequence still seems possible for an exception X:
-
-  a NOREF reader finds X in the exception table
-  rt6_remove_exception() drops the table reference (refcount 2 -> 1)
-  the bundle's dst_destroy_rcu, queued before the reader's RCU section
-    began, runs dst_destroy()->dst_release_immediate(child)
-  X goes to kmem_cache_free() while the reader is still using it
-
-The comment above rt6_dst_release_deferred() says a dst found without a
-reference must stay alive for RCU readers. rt6_remove_exception() does
-not follow that rule.
-
-Nexthop group replace is not the only way exceptions get removed. Route
-deletion and gc aging also remove them. So does eviction in
-rt6_exception_remove_oldest() when a new PMTU or redirect exception is
-inserted, and remote ICMPv6 Packet Too Big messages can drive that.
-
-The later patch in the series ("ipv6: keep a superseded pcpu dst working
-until its holders notice") only changes rt6_get_pcpu_route(). It does
-not touch rt6_remove_exception() either.
-
-Should rt6_remove_exception() also defer its dst_release() with
-rt6_dst_release_deferred()?
-
-[Severity: Medium]
-The deferral now happens every time, including when
-fib6_nh_release_dsts() is itself called from an RCU callback:
-
-  fib6_info_destroy_rcu()->fib6_nh_release()->fib6_nh_release_dsts()
-  nexthop_free_rcu()->nexthop_free_single()->fib6_nh_release()
-    ->fib6_nh_release_dsts()
-
-On those paths the fib6_nh has already been unreachable for a grace
-period, so the extra deferral protects no reader. It does add one more
-level of chained callbacks before dst_destroy_rcu.
-
-Could this let a per-CPU dst outlive its struct net during netns
-teardown?
-
-dst->ops is &net->ipv6.ip6_dst_ops. struct net is freed after a fixed
-number of rcu_barrier() calls:
-
-  the one in dev_change_net_namespace() for each migrated device
-  the one in netdev_run_todo()
-  the one in cleanup_net()
-  the next cleanup_net() round's barrier before net_complete_free()
-
-Here is one chain that used to fit inside those barriers. It needs a
-nexthop-object route on a migratable physical device with a PMTU
-exception, torn down by nexthop_net_exit_rtnl()->flush_all_nexthops():
-
-  rt6_remove_exception()
-    dst_release(exception)                [L0 dst_destroy_rcu]
-      ip6_dst_destroy()
-        fib6_info_release(from)           [L1 fib6_info_destroy_rcu]
-          nexthop_put()                   [L2 nexthop_free_rcu]
-            fib6_nh_release()
-              fib6_nh_release_dsts()
-                rt6_dst_release_deferred() [L3 rt6_dst_release_rcu, new]
-                  dst_release()           [L4 dst_destroy_rcu]
-
-Before this patch the chain ended with dst_destroy_rcu at L3, which the
-next cleanup_net() round's barrier waits for. With the extra level, L4
-can be queued after that barrier's callback.
-
-In that case net_complete_free() would free struct net first. dst_destroy()
-would then read dst->ops->destroy and dst->ops->kmem_cachep from freed
-memory.
-
-This assumes no other pernet exit handler adds an rcu_barrier() between
-these points. It also assumes callback invocation lags, for example with
-rcu_nocbs offloading. So the window is narrow.
-
-Would it be better to defer only from the process-context
-nh_rt_cache_flush() caller? fib6_nh_release() could then keep the direct
-dst_release() when it runs from an RCU callback.
-
->  		}
->  	}
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796746099.git.ralf%40mandelbit.com
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
