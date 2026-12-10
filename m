@@ -1,161 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934676;
-	b=RvH43jEYhSzDkHDNEhcEpfCh68HGVTmZZGvN6z2IwDQAuUJVfkBK5U6tgK5LJ8AHSFHI
-	 mxTF67DlgJivYUEOCRtY8cgqQ3axGdhrTUsirqu7TtKiI1ueBzZzzaJh8HDfxLsxkzb4v
-	 MgJGJVW5fxOaB6AlHLQshaQREgmql4J4CieDGy14mEEmHPxa56/h25289e4LcyJc/LX2S
-	 NhExp/6G1TVHCdbPxO9gL/RXMSdltdMQKUhxJcKH9EaxdbtMdH4CVkX069X48EjEs1q3v
-	 a6JIVmRaH4g+gR6TuCSM1ejkssUR3yTSnzO+8l3kWr2+BrKblJUtGP8JQx3jwlwMAIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934676;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796934744;
+	b=u4uGZCzkbcEGwykW8M4e58A9HT8cwc6StMqc8WoUhkG2t1MVHsQPLLDFL0cezlRqnZ92
+	 TD1rtRJ+Q+uoI0R9+6uMiHqOv7ygktPe6NozuNDbOLMgofz/iQWPXHplMAZnAq69bkZ6f
+	 wmo2ODlz/pDio32L7JhSr1EoAfIZ9S8hxAxoyL+douNKivQwZzT9f0tUsaYwybIY0k50n
+	 KdEmHIhKoY/Rw/vYxTc96UivIee9FmKBd9AgYkJovUeUWU7pq89pGzj9pXrSaknQbuE5G
+	 rPiiHF3HexPNDnCjGqI+1p3qNtA/8v/7XNnKiLgrdaV5OnDz4vSIs5vjtwdkipGuZ4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934744;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tSsi4fo3flD8N1D53Ai75h3LvEDAqty5S1nlqmutWXI=;
-	b=rGNKGXpP8+o+lATrpmJh1bTw6XfPjul2A45m3AQsILqDtNETbJek6tTCGwsVAnDvq2Tx
-	 i4Je21GPOVdVGX2RePA/a5hspL+f4TUrws78ZOAyVElog8nusn+qL/CMGLS9RrWXV0bDO
-	 qJgaNklxTH3NC2tfq8X1D7hlVYormbdrKFeYA4CWv3CfQmhozyJ1txWfQ5VLLRaLI/rXz
-	 YGzYE1Sut9kpuhsYDbcjO7pCQo3SrFMQT14FtdGNLMfQo2sNtkpLPs+Pe5KGGoEt+GqV+
-	 EeLVdh2IRtNHdASbyfNR/C8CEvBwAa9TXrZdYyo2D8M62ePCAcgi7AGAG6e2rzp333w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=OjwGP0zH;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pWQWpxHv+8GIv2RA75Ggpb6Ew4l7erndRaVjxp5NKuY=;
+	b=39m1JptBFxM/js8RgCNm+5fYbCmq/+yMl5nPPlDQinZVrIftltVjuGqMQzRf5SAznNL6
+	 lB2fJ/l6ircPmCSUhjuFKZzvNPUI6O9mWv0Oj1u1ztWfpZq12sZdWegvegQU8kvxI6wqy
+	 /3f/PweAcVs5dD2y7Mq1oavTRlD4rKXlXh2z/15LKRDeTKQj39StMSXjT5LoF1a/X8WQ4
+	 q45V0vVx/N2oq33zvSrkViInlP07L26xkj38w4j2oEozIQD76LuZMhIMoUY/IRnPCEbYf
+	 RSgPp8/bEeYpT5hcwZWxfkuBZACa9+zL+XbPkuSwymgeDt8E4LnJefRxsdCHa0s11dA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="X/6dZhtH";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A31B606A327
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A31B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03C3606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03C3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=OjwGP0zH
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso162466a12.3
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:31:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X/6dZhtH
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so479a12.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:32:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796934742; cv=none;
+        d=google.com; s=arc-20260327;
+        b=raOHvzGOcncoYX5lihBJXLQgULU183qBYJd9HXaWuI2n257gMo+VDNWhcdsGHxW4Qo
+         SkA+yr27Ivdcm6QfUzO0nf0RHe4CikER9VrCF1ZjLEz/K0kn8s1c1sf+iAsI49yV3cM+
+         EQvXN+sAhPFJQ8SK+Z12js87CRTGoN94NLw4AHOQqAHuIV9AQRjcSOS3MG7SZsOtrsdb
+         b5GmPz+MYZdqozvxKti5IGLU1TABmz+CHxjnFH6ssuArAWwba8mPIE3UMKBYEgTA/QJt
+         Xf7tyS5nRB8PpWv7ulUgnyG1XYsjWGNuTtTLifd1MjET67bxsD0vMqBr+noIIY8L6g+3
+         w/Yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pWQWpxHv+8GIv2RA75Ggpb6Ew4l7erndRaVjxp5NKuY=;
+        fh=yFCUxzMIvTkcpnw81la0sOxX9rTFivUFLVZSNrdmZ08=;
+        b=RKJaGo0m/RN1av9M5xijuY3eih3xTC1M/eC/8q+RG0L/VGqyiQYcyIdcuJb4aRurdI
+         oTlsxYMYcrGtj5495i3VJ1AH+mKxehxT8z56EPam5jW2mdgsOz9dW73cHAnLW3NNLsOD
+         WRDZ/h1UW+wkiIWGf7O0jqX/OrsJVIjTx7d15gMVxysaQEILzqJ36ZOO3zhnhjvR8fFu
+         tH5FTdfrvtLSM5/E9Kb4NHYOARI7KQs9ge9Q7pgnxeTW0md1By99U070EAq7fqqAOrig
+         N8u3p37GBCjVALJuzom7zhR0cKP22dZO4aYiosOcbxflHBYv1jSyChvlJkqT7Ryw1Ecc
+         IWnQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934675; x=1797539475; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tSsi4fo3flD8N1D53Ai75h3LvEDAqty5S1nlqmutWXI=;
-        b=OjwGP0zH3gc1DCEjYqGxEz+vzvxlzab09ao6mA/bwK+IVgzGpkteaKxLPZNbbhYksJ
-         A8j79dyt20TEFZGKx8dQpuH3i2NccufpJvdss5i/4qDFOjq2YA+716IiNwvU2ZGQG4C2
-         HBrE2K4Tu33kgE8pZoKtQOIa86uFOdFd320BT+Wrvjr59s8j5yt2h/sa/wnCd1puYfXT
-         3zZ7PCtgTNVyj5XL29t2F55Jtap8EPwk5vqXnQyEdGXC/HDeT1SsgKENGfZ64XbixmQR
-         PpJwzsXAv1qC/7KVXHr9OoEP7wEIG6vX5I3AJvQQ3fci3wde5p39e2NxhKnh1pf3PtvQ
-         CEZg==
+        d=google.com; s=20260707; t=1796934742; x=1797539542; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pWQWpxHv+8GIv2RA75Ggpb6Ew4l7erndRaVjxp5NKuY=;
+        b=X/6dZhtH0rta9lJGga6QkoBF8MuguhPpRunrz/l0C+8/pebgi1FRBdtP758C9gvjgX
+         caGCUkh6HfjQODsWlqvEnMxx0iUzDdsVOIm/9ZxYA9eDhQeG/4kc5SIX8OoNsOZT55dR
+         sb4kHk4fybJwGuZ3tMjv/7ZAdV5XvFKtQyZ+0wMxqYScLBrJeCALHOfpACV5AwZvCK2Y
+         /SnQDopKQ10A+NveS8g83HXvUECkelG+9EkD6D8vz5dfM+N7SGubYOE/uNPWt19xA5go
+         ri6wUZyTpju+nBj/6p8OV83juNwRO3yoojzYr4BLeA0sskjtkvqIoHjtaoPzcn5lYSie
+         9jTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934675; x=1797539475;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tSsi4fo3flD8N1D53Ai75h3LvEDAqty5S1nlqmutWXI=;
-        b=0TB84DCf5ef7GgSkaHARaqSuztTOFMtA3XCVCOdm7pkBT+iDew0rPPhcFJX04+3MdR
-         +k6pB69A96Dw7YwTp61dPveboVvUzw5CWJh4gpcb5ywLxWSDMLzi0wrcsJlhFvyCEmQf
-         5ui19dmD6GAU+EMHSiuZT90sV9vcu6AJKr1ZNz/BEvtLgi3db3E6hd4YEzR22eW5JuKt
-         jF1Oi0WWBNd2awBFE0DpHOG/8TXRcvcgzSsksoim7ltUuyduvbARAnEubBWHV4M11M7N
-         ErjZr1d/Y6BJdnXF558FZ4+MJw5ZP5ja3OtFomfLdkfShxOo4VPPznqxr900Ow3eA3Gv
-         dzOg==
-X-Gm-Message-State: AB4q+uEbEBx84Nt1epoqWq1RYBKn79+viIuM/JL0T7qRAjF7LI64iLO1
-	/57RAQrNcNxfQ9nqBBS/jYo9FbKluFSdvZKWlHZWeYl3blVz3L4T6GgMIXsC01olopgh3DAdZg0
-	oWM/VcL4=
-X-Gm-Gg: AZFdTZfSFOaJKeQfuXpbb/TZBlfYFiyinKxp8fZaAgs5+oNDh4bUFYV099gDvht6v8I
-	LD3fkxnJYW01FUcDvpww+jnmaEwFgZlQxJUlimaosv7Jn2TfaSK1GkEfScpKOVBNKL5+v8f122l
-	mfcIogu5DK8JDDQo6GRB8N38H9QE6SjO6zea7eynCzioZmDN8QMXseQl2K1AvCgEtyxK4Gs+fDL
-	epm7nJiGRMC3Mr55CtxV7yVFR7Vpfqo2JH7w6GZMrF2QjGFOamCurlTQJZMnDINCsv4Dacaxb8V
-	jV0Uj4W7Rn4ysb8Mop609WFu8RtFmO7yZd/hmXcQXaEvbDlqLk/+NI+cguq7tr7DXLVISbdnCwU
-	WICAaL5qX5ZYo2wBWI0mOCJBtPkozq7agmNF9ypgVgk0gUnEOE0LKr4bwEF0dZXw3yEhDXkElmj
-	TFo6U8dmGjJuqeHkYIyhNK5c9PqpZuPYZJPugn0w9gEVmlnyls9pQzW+H0KYvb5inbuCMYdD5Lu
-	cpVRSyJEh/zyGpRxGvuyF2T6MSaZ8kg7ZFNmFoe/E+ve8EPTEzKkWBBToIZVQCvJj6kZ/HsA9U7
-	mgyOsSLz/BtC7ldID/HIx858nGsuWFsQHentEtPigl6x1qs=
-X-Received: by 2002:a05:6402:2105:b0:6b8:ac39:bb7b with SMTP id 4fb4d7f45d1cf-6c16e0075e4mr297364a12.45.1796934674622;
-        Thu, 10 Dec 2026 12:31:14 -0800 (PST)
-Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.31.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:31:13 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	David Keogh <dkeogh@amazon.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Alasdair McWilliam <alasdair@mcwilliam.dev>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Breno Leitao <leitao@debian.org>,
-	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
-	Danielle Ratson <danieller@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kernel-team@cloudflare.com,
-	nh-open-source@amazon.com,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	"Remy D. Farley" <one-d-wide@protonmail.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Roulin <aroulin@nvidia.com>,
-	Anil Kaushik <anilkaushikwireless@gmail.com>,
-	Demos Ra <demosthenes.ra@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Joe Damato <joe@dama.to>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Li RongQing <lirongqing@baidu.com>,
-	Louis Scalbert <louis.scalbert@6wind.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Martin Karsten <mkarsten@uwaterloo.ca>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Song Liu <song@kernel.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Wang Zhan <wang.zhan@smartx.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zhou Qiuyue <n0ps1edzz@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jeff Layton <jlayton@kernel.org>,
-	Tianyi Gao <tianyi.gao@linux.dev>,
-	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 13/13] selftests: net: tx_extra_headroom: test that TCP is unchanged
-Date: Thu, 10 Dec 2026 20:30:16 +0000
-Message-ID: <fc1315d407e8a2c4534dbfb87d443386490bec52.1796916434.git.tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
-References: <cover.1796916434.git.tianyi@cloudflare.com>
+        d=1e100.net; s=20260707; t=1796934742; x=1797539542;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pWQWpxHv+8GIv2RA75Ggpb6Ew4l7erndRaVjxp5NKuY=;
+        b=JI3ZJBPWtk4EeM1FEKPjTD3Q04f87G9AWfeIOC9uLNUFSweI6wW1zGWtXMGZZR3bE/
+         R+ZoHN127DmGqptJpQ/uFwMLGm1O1eTmJvWyX0OsCQJFeYgbcMAWiQJUWWfuIU8MRkb2
+         XX9WuDnyHx3Ad/itJJwWeWnIKmQdYymi6MWMV0OwF0M2TJpCbbNMXI0hucQ3+lKJiUiw
+         dfraRduy5Imxyor+DTrPESAmnbBZ4ckZaajBqmfMaYipNCtKj6V0LvODRfHFx3oKcukt
+         wy2EX8wUFygD11H/yyqEXxQ/GBzSIeXFfrbvS1LlfljeOkTYtLFEo7NcXp8U09KtC6zE
+         9wyw==
+X-Gm-Message-State: AB4q+uH7I4TCH7vw0I7taNMH00Vo5Agwx1wq0ihvE80nQdJIh55STF0o
+	fJIkULN8oPAgOevDU0NJMwUZ0MVS8zS/JG/d2OeJ/kVNvJDBHVA6l/2NBgcYZZtGfFv8qRaz3kq
+	5+3Ai/AmeAsICZwAfcJ/Hb1p/vV9S/5QSxVWCOM4J
+X-Gm-Gg: AZFdTZeONDvVkEJaKRm5gKitBCkSlTYseiLpV9wXiL9l+UCuE6/X7SvPJcVrgQGyKlW
+	ZN4w/ePTLVbc94DZjYddATibYeqLjyCdhehWgVKkRDEWcvN0PDTVRBRI7KWuj/rn3bxPsR8cT34
+	wUL2cwHRrEqD13MBkAfT0N5fM12xLR54UgrXlRuWXOSw6yHlHPA6Qoe9qqZvg72Yj+QvIMfus7q
+	Yg2/65SJkdlVcZRriLRVkTLoE8K5Ify2QNk1+rVAajfkpjjLdSTFYEXMa41bkfohgOKBG84XkWd
+	aYAODI7gzhqFJ8ld9b02M5rV5GpNlvS8qSsVtgPsQ8/0+5NiuuF+IdIwJUckhpIhndzu/Z/UPQK
+	NvYZf26cStw/UjKIMp5yXm1ST0drHDeKMACNN5T6GX0K7s0NiyL87Ok+D/2iqJVh2ihcuuI9fcD
+	21CbJWr7RWT+USqkfouWi5P4kDNrzJZ/NQzrmsEelNFO9WSC6HFZx91WwguIXcxrrLiMF2/w==
+X-Received: by 2002:a05:6402:f:b0:6bc:c273:dbf7 with SMTP id
+ 4fb4d7f45d1cf-6c01419213bmr67009a12.33.1796934741779; Thu, 10 Dec 2026
+ 12:32:21 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -165,140 +104,218 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796769075.git.tavip@google.com> <ee3dde496ad3c06ff12c36d822a7f04dc3ee4c71.1796769075.git.tavip@google.com>
+In-Reply-To: <ee3dde496ad3c06ff12c36d822a7f04dc3ee4c71.1796769075.git.tavip@google.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 12:32:10 -0800
+X-Gm-Features: Aa3M54qgc_RcsI2C9YLj94bnspNgLALjgY-MI4LRj0Vmqsb0AOiP1q1l7Iccycs
+Message-ID: <CAHS8izM_2_0gLsy4k8p_7mKjzi3OGsteafL6TDr8a4k8mOa8cQ@mail.gmail.com>
+Subject: Re: [PATCH net v3 4/8] inet: frag: propagate unreadable flag during
+ fragment reassembly
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Narcisa Vasile <narcisav.kernel@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
+	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-TCP reserves MAX_TCP_HEADER of headroom when it allocates an skb, and
-tx_extra_headroom does not change that. ip_finish_output2() and
-ip6_finish_output2() check the headroom against LL_RESERVED_SPACE(),
-so a large tx_extra_headroom must not make them reallocate a TCP skb.
+On Tue, Dec 8, 2026 at 7:07=E2=80=AFPM Octavian Purdila <tavip@google.com> =
+wrote:
+>
+> When IP fragment reassembly combines fragments that land on different RX
+> queues (for example a readable first fragment followed by an unreadable
+> net_iov fragment from a devmem or io_uring zcrx queue), the reassembled
+> head skb keeps head->unreadable clear while chaining the unreadable
+> fragment onto head->frag_list. Subsequent callers that check
+> skb_frags_readable(head) before pulling or copying data -- notably
+> __pskb_pull_tail() -- then hit BUG_ON(skb_copy_bits()) when reaching the
+> unreadable frag_list member.
+>
+> Similarly, when inet_frag_reasm_prepare() wraps a first fragment that
+> already carries an unreadable frag_list into a freshly allocated clone
+> skb, clone->unreadable was left clear.
+>
+> Propagate fp->unreadable onto head->unreadable in
+> inet_frag_reasm_finish() when chaining fp onto head->frag_list (after
+> skb_try_coalesce() declines mismatched readability), and compute
+> clone->unreadable from clone's frag_list in inet_frag_reasm_prepare().
+> Unlike rejecting mixed-readability fragments outright, this preserves
+> fragmented datagrams for consumers such as io_uring zcrx that handle
+> readable and unreadable fragments individually.
+>
+> Because head->unreadable can now be set solely due to an unreadable
+> frag_list member while head's own frags[] hold readable pages (or vice
+> versa):
+>
+> - Recompute skb->unreadable via skb_recompute_unreadable() when
+>   frag_list is detached in ip_fraglist_init() and ip6_fraglist_init(),
+>   after trimming in ___pskb_trim(), and after carving in
+>   pskb_carve_inside_nonlinear(). Otherwise a stale skb->unreadable bit
+>   remains on a readable skb, causing spurious -EFAULT on trimmed or
+>   extracted datagrams or allowing skb_try_coalesce() to mix readable
+>   and unreadable frags.
+> - Update validate_xmit_unreadable_skb() to validate all shinfo->frags[]
+>   via skb_frag_net_iov() instead of unconditionally dereferencing
+>   frags[0], and walk unreadable frag_list members as well.
+>
+> This issue was found by code inspection while developing per-socket
+> devmem RX and reproduced and verified with the accompanying net_test
+> KUnit tests.
+>
+> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> Signed-off-by: Octavian Purdila <tavip@google.com>
+> ---
+>  include/linux/skbuff.h   | 21 +++++++++++++++++++++
+>  net/core/dev.c           | 40 +++++++++++++++++++++++++++++-----------
+>  net/core/skbuff.c        |  4 ++--
+>  net/ipv4/inet_fragment.c |  7 +++++++
+>  net/ipv4/ip_output.c     |  1 +
+>  net/ipv6/ip6_output.c    |  1 +
+>  6 files changed, 61 insertions(+), 13 deletions(-)
+>
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index cf6a8e64b4031..b7e0307a42c82 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -4241,6 +4241,27 @@ static inline void skb_frag_list_init(struct sk_bu=
+ff *skb)
+>  #define skb_walk_frags(skb, iter)      \
+>         for (iter =3D skb_shinfo(skb)->frag_list; iter; iter =3D iter->ne=
+xt)
+>
 
-Send a TCP SYN over IPv4 and over IPv6 and record its headroom at tcx
-egress of veth0. Then attach a program with a decl tag of 512 bytes,
-send another SYN and check that the headroom is the same.
+First, I think you're combining 2 unrelated fixes in 1 patch.
+skb_recompute_unreadable and its fixes (for skb->unreadable
+inconsistency) and the other for dev-xmit ok. Break them please.
 
-The test packet filter matches TCP as well as UDP, so UDP_TEST_PORT
-becomes TEST_PORT.
+> +static inline void skb_recompute_unreadable(struct sk_buff *skb)
+> +{
+> +       const struct skb_shared_info *shinfo;
+> +       const struct sk_buff *iter;
+> +       int i;
+> +
+> +       if (likely(skb_frags_readable(skb)))
+> +               return;
+> +
+> +       shinfo =3D skb_shinfo(skb);
+> +       for (i =3D 0; i < shinfo->nr_frags; i++)
+> +               if (skb_frag_is_net_iov(&shinfo->frags[i]))
 
-Suggested-by: David Keogh <dkeogh@amazon.com>
-Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
----
-v4:
-- New patch.
----
- .../selftests/net/tx_extra_headroom.bpf.c     |  9 +++--
- .../selftests/net/tx_extra_headroom.py        | 37 ++++++++++++++++++-
- 2 files changed, 41 insertions(+), 5 deletions(-)
+Lets stop using _is_net_iov as a readability check, especially with a
+patch series that adds some readable net-iovs on list. Use
+skb_frag_address_safe here. I think it should give the same info with
+no more negative perf, I think.
 
-diff --git a/tools/testing/selftests/net/tx_extra_headroom.bpf.c b/tools/testing/selftests/net/tx_extra_headroom.bpf.c
-index d04f4fad7de8..5860fffbdfaf 100644
---- a/tools/testing/selftests/net/tx_extra_headroom.bpf.c
-+++ b/tools/testing/selftests/net/tx_extra_headroom.bpf.c
-@@ -10,7 +10,7 @@
- #include <bpf/bpf_endian.h>
- #include <bpf/bpf_helpers.h>
- 
--#define UDP_TEST_PORT 9999
-+#define TEST_PORT 9999
- #define PUSH_LEN 20
- #define PUSH_LONG_LEN 102
- #define PUSH_MARK 0x1d
-@@ -49,23 +49,24 @@ static bool is_test_packet(struct __sk_buff *skb)
- 	if (skb->protocol == bpf_htons(ETH_P_IP)) {
- 		if (bpf_skb_load_bytes(skb, ETH_HLEN, &iph, sizeof(iph)))
- 			return false;
--		if (iph.protocol != IPPROTO_UDP)
-+		if (iph.protocol != IPPROTO_UDP && iph.protocol != IPPROTO_TCP)
- 			return false;
- 		off = ETH_HLEN + sizeof(iph);
- 	} else if (skb->protocol == bpf_htons(ETH_P_IPV6)) {
- 		if (bpf_skb_load_bytes(skb, ETH_HLEN, &ip6h, sizeof(ip6h)))
- 			return false;
--		if (ip6h.nexthdr != IPPROTO_UDP)
-+		if (ip6h.nexthdr != IPPROTO_UDP && ip6h.nexthdr != IPPROTO_TCP)
- 			return false;
- 		off = ETH_HLEN + sizeof(ip6h);
- 	} else {
- 		return false;
- 	}
- 
-+	/* TCP has the destination port at the same offset as UDP. */
- 	if (bpf_skb_load_bytes(skb, off, &udph, sizeof(udph)))
- 		return false;
- 
--	return udph.dest == bpf_htons(UDP_TEST_PORT);
-+	return udph.dest == bpf_htons(TEST_PORT);
- }
- 
- /* Attached at tcx ingress and at tcx egress. */
-diff --git a/tools/testing/selftests/net/tx_extra_headroom.py b/tools/testing/selftests/net/tx_extra_headroom.py
-index e0a54c7c881c..3b0399efcd3d 100755
---- a/tools/testing/selftests/net/tx_extra_headroom.py
-+++ b/tools/testing/selftests/net/tx_extra_headroom.py
-@@ -19,7 +19,7 @@ BPF_OBJ = Path(__file__).parent / "tx_extra_headroom.bpf.o"
- XDP_OBJ = Path(__file__).parent / "lib/xdp_dummy.bpf.o"
- XDP_HELPER = Path(__file__).parent / "lib/xdp_helper"
- PIN_DIR = Path("/sys/fs/bpf/tx_extra_headroom")
--PORT = 9999  # UDP_TEST_PORT in tx_extra_headroom.bpf.c
-+PORT = 9999  # TEST_PORT in tx_extra_headroom.bpf.c
- PUSH_LEN = 20  # PUSH_LEN in tx_extra_headroom.bpf.c
- PUSH_LONG_LEN = 102  # PUSH_LONG_LEN in tx_extra_headroom.bpf.c
- ETH_P_ALL = 0x0003
-@@ -112,6 +112,20 @@ def _send_udp6():
-         s.sendto(b"x", ("2001:db8::2", PORT))
- 
- 
-+def _send_tcp4():
-+    """Send one TCP SYN from veth0 to veth1."""
-+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-+        s.setblocking(False)
-+        s.connect_ex(("192.0.2.2", PORT))
-+
-+
-+def _send_tcp6():
-+    """Send one TCP SYN from veth0 to veth1 over IPv6."""
-+    with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
-+        s.setblocking(False)
-+        s.connect_ex(("2001:db8::2", PORT))
-+
-+
- def _csum(data):
-     """Return the Internet checksum of data."""
-     data += b"\0" * (len(data) % 2)
-@@ -388,6 +402,26 @@ def test_tag_max() -> None:
-     ksft_eq(bss_xdp["headroom"], bss["headroom"])
- 
- 
-+@ksft_variants([
-+    KsftNamedVariant("tcp4", _send_tcp4),
-+    KsftNamedVariant("tcp6", _send_tcp6),
-+])
-+def test_tcp(send) -> None:
-+    """Check that tx_extra_headroom does not change the headroom of TCP."""
-+    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-+        _setup_veth(peer_ns)
-+        map_id = _load_progs()
-+        _attach_tcx("veth0", "egress", "record")
-+        send()
-+        headroom = _read_bss(map_id)["headroom"]
-+        _attach_tcx("veth0", "egress", "tag_max")
-+        send()
-+        bss = _read_bss(map_id)
-+
-+    ksft_eq(bss["tx_extra_headroom"], TX_EXTRA_HEADROOM_MAX)
-+    ksft_eq(bss["headroom"], headroom)
-+
-+
- def test_veth_info() -> None:
-     """Check VETH_INFO_TX_EXTRA_HEADROOM on both devices of the pair."""
-     with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-@@ -475,6 +509,7 @@ def main() -> None:
-               test_push_peer_xdp,
-               test_push_two_progs,
-               test_tag_max,
-+              test_tcp,
-               test_veth_info,
-               test_veth_info_tag,
-               test_veth_info_forward,
--- 
-2.56.0
+> +                       return;
+> +
+> +       skb_walk_frags(skb, iter)
+> +               if (!skb_frags_readable(iter))
+> +                       return;
+> +
+> +       skb->unreadable =3D 0;
+> +}
+> +
+>
+>  int __skb_wait_for_more_packets(struct sock *sk, struct sk_buff_head *qu=
+eue,
+>                                 int *err, long *timeo_p,
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index 3202166848563..22990226848de 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -4168,12 +4168,36 @@ static struct sk_buff *sk_validate_xmit_skb(struc=
+t sk_buff *skb,
+>         return skb;
+>  }
+>
+> +static bool skb_devmem_xmit_dev_ok(const struct sk_buff *skb,
+> +                                  const struct net_device *dev)
+> +{
+> +       const struct skb_shared_info *shinfo =3D skb_shinfo(skb);
+> +       const struct sk_buff *iter;
+> +       int i;
+> +
+> +       for (i =3D 0; i < shinfo->nr_frags; i++) {
+> +               const struct net_iov *niov =3D
+> +                       skb_frag_net_iov(&shinfo->frags[i]);
+> +
+> +               if (niov && net_is_devmem_iov(niov) &&
+> +                   READ_ONCE(net_devmem_iov_binding(niov)->dev) !=3D dev=
+)
+> +                       return false;
+> +       }
+> +
+> +       if (unlikely(skb_has_frag_list(skb))) {
+> +               skb_walk_frags(skb, iter) {
+> +                       if (!skb_frags_readable(iter) &&
+> +                           !skb_devmem_xmit_dev_ok(iter, dev))
+> +                               return false;
+> +               }
+> +       }
+> +
+> +       return true;
+> +}
+> +
+>  static struct sk_buff *validate_xmit_unreadable_skb(struct sk_buff *skb,
+>                                                     struct net_device *de=
+v)
+>  {
+> -       struct skb_shared_info *shinfo;
+> -       struct net_iov *niov;
+> -
+>         if (likely(skb_frags_readable(skb) ||
+>                    dev->netmem_tx =3D=3D NETMEM_TX_NO_DMA))
+>                 goto out;
+> @@ -4181,14 +4205,8 @@ static struct sk_buff *validate_xmit_unreadable_sk=
+b(struct sk_buff *skb,
+>         if (dev->netmem_tx =3D=3D NETMEM_TX_NONE)
+>                 goto out_free;
+>
+> -       shinfo =3D skb_shinfo(skb);
+> -
+> -       if (shinfo->nr_frags > 0) {
+> -               niov =3D netmem_to_net_iov(skb_frag_netmem(&shinfo->frags=
+[0]));
+> -               if (net_is_devmem_iov(niov) &&
+> -                   READ_ONCE(net_devmem_iov_binding(niov)->dev) !=3D dev=
+)
+> -                       goto out_free;
+> -       }
+> +       if (!skb_devmem_xmit_dev_ok(skb, dev))
+> +               goto out_free;
+>
+>  out:
+>         return skb;
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..c854bfa850f35 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -2822,8 +2822,7 @@ int ___pskb_trim(struct sk_buff *skb, unsigned int =
+len)
+>                 skb->data_len  =3D 0;
+>                 skb_set_tail_pointer(skb, len);
+>         }
+> -       if (!skb_shinfo(skb)->nr_frags && !skb_has_frag_list(skb))
+> -               skb->unreadable =3D 0;
+> +       skb_recompute_unreadable(skb);
+>
 
+So everytime we do any of these skb modifying funcitons, we do a full
+skb list walk? Wow.
+
+Also, what if the skb is on the skb->frag_list of a 'parent' skb.
+Don't we need to go to the parent - and all the siblings - and make
+them unreadable too?
+
+I think we need something more efficient here. And before any of that
+is done. I'm not completely sure this is not a hallunication. Is this
+actually triggable with a real world scenario? The AI says it
+reproduced it via kunit tests, but that doesn't necesarrily mean a
+real world scenario is possible or likely, no?
