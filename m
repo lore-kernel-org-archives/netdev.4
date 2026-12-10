@@ -1,100 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796942739;
-	b=dRc1s5b23tQVfEv/y1F0zauMMA+45eFww/8eTOxxtLTkyoSlzzdFWLgfc7TNZNLWtzZ1
-	 YdpqcwpUDv8NZJuLDgR23b7kdKnj4LThNSmpB9hEpWWRbPIL+xRv8B2qju0lhBb+QeBWR
-	 zCGJ9XicVc+fkHb4QTG9cUeaSXnpcbUa0btvrvBh58Qa+bBE1HoamxJ1gpKNihjNVKKBG
-	 nAwlbk2DkpeSPSXAwR95c3EpUB+CIS5ejG0HTU/AO7Gl8yKDvUdW0nLnwtLolb+EBTNlz
-	 WHPhzPRmxcDi91O85B1pW6QBW/M+WVdPWHam1Q2xAG+kCXn3dXWsIloev2qfBviEhuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942739;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FUwaM3WwZP54Myy5cFyWvDD+C7x8o+Sw3zKMay09roE=;
-	b=bCVvL48zoR3qSQLdjiwsiNG1h9aaTwCBqohtk8Ux8uVMsg8lQgGNtrI2IBuwetc8T3hP
-	 aA/brhCU12NP/EQWpe7kxlJx3SIV4LtaBrrYPN5SFl+9V1Y790JvxFyIlx89irl8xbR4m
-	 ZRY8SfR4ZWkQCxdYuxJdYcR7XDXXEZU14rL1R8Lbj/b7YGs+KF323+106uI/KE2aO33lP
-	 CuexOFpnuYKgmqlNwELLtBQBr+KI3LSFGK3mN1BmdlsREZDU1ScWO8zeGS5nTPa4aUe02
-	 JvYs4AHKlo8Fckm6IHVqrGyqN8j0FISDF0eW9Cq5rJ40ZurZUxXXu/ktEyuXbZfJuHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aHrr0EvF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796942882;
+	b=TXNPzvpVr3N3smr4vK6Zng1qE4Bveltr260iC556DGHmJ1ylQ8qm6y+dXhlanKAzcsjv
+	 8834EnFW1BkmoNcqxB7fCeNLOuGrjKofS8Uv+gtYsa9IKWJFgl3hPLRN40UclxBhRvc/Z
+	 Q2xbFGPqwk7cI0YQNp/BR8TVZcgklFYhwpPnfxV9J9jpN71HThuefAi4ppP30ws0T2mfU
+	 yaBpVP56lV/+/M+aT1CCgk0UycHtHyYilZ/Hx/8A1rTlM7wMMcai6k5d3Uesj8FjeHaQQ
+	 lj8fSeDnqUCzwUkb30kGdBIcA54QqkEX+3rwtidX2amKij4wPD0Ec1IVEBf9ZPTl3Zw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942882;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uxiZSsVPfi1dvDzNvleQIvZ2MGci7jha+RNdCTP90mQ=;
+	b=ZN6/BBUroLqwtP+Gi+yFEzjmdTOanwt6kVuY9Lv1yYWBjN5Y0omSY54Jb+huINPW8xR2
+	 8d4qKz3lmakqSeRGZXPzc6GtRH6uLslD+wrKrUwxogpFHdeQTJ5vumK4eSvnQqpATcXFp
+	 2ybIiZoxTKCCavr1ruLSnpR+D6tSZOwYZHYgGNW8WDPo3V756L9gLyVu6h7oaAjKWpalq
+	 VnF0w3XvmPqJxPY5saHiH7J2s5Z8lkYWnBflnkeigVg382YjsJaFO+PCi9zr7/byW0mzI
+	 T5jcYOmRD7FcPAWoe5DWH8+TySpadOBe4a68Y6lUZJNOHOsdvSh1Uyv0HDiSQKqBl+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjGM5WR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E670E606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 22:45:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E670E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054DA606A31A;
+	Thu, 10 Dec 2026 22:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aHrr0EvF
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559930c761so52822766b.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:45:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796942737; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IXl7s6fe5tcljvBLNn0xXi8A6UFaUTnBPzuouOcV1/VC6eTz7b8sqWiGYFnW5JBHrh
-         K2pJiL9+bUozzAegv8k5xdRFlk6ttKbo/fnywDun0xlQmYEmA5gZ4U/qp4vP6PqM58Ov
-         yH848f1P/SvvvI68TlDxc/UD9JJIjEYiSLBac1lKXODymfMyFrYzl/ZsRwXSr5mELOM1
-         UJJdtyJAYAw5upSfBAsXH3/4VR/+qvQOLkBdHiXVOiJiIDwrU0LvU2v5ETuR0X38yAb1
-         p1al2JS5Xg+58yauMRA4Qz6trHTVM5ngTpRyWEsyUKaJ3uRdTD5pc24JxOkTrf5IB4LO
-         sB3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FUwaM3WwZP54Myy5cFyWvDD+C7x8o+Sw3zKMay09roE=;
-        fh=Qmot85ZGsfkuDLcvDH2+Mo865ZQ+MtnnXYK/NTCM1jM=;
-        b=CN9g+Ug7dG0x6JwI4gtxSyAtnBPiLczCAssLDRvh75aKP9P6/fnZg4sEY+0tIi9xvi
-         xZrmfJPLJr4NoLl1zuW+MNa2PimKle5f4trtDC5qDhFd0sDnQiy/l0wly+XNv8IlsYVM
-         X8lWPEU4IOBkWTnHqI0ndAgiCrNK5AlErZEtg1MGdjmgYHacz+UJlhfZir5jtNZJsOqm
-         zrcuiRHZoc4At4IOivgRsmeHvR6gLEFH3dNzvynJ/VtwTunYzXb887oS2C2EehUWRxN4
-         SHPZuo0jdGj4NPmuFBKcn5R658dCa/tKIq1dQT7Dl47vmGmX62WW1v6G5/nFqY2ldkcE
-         YkgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796942737; x=1797547537; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FUwaM3WwZP54Myy5cFyWvDD+C7x8o+Sw3zKMay09roE=;
-        b=aHrr0EvFvvk+K8NeYRoBGWGcO+xNiPNrUmYXghzvYIvq1vt1pVZSGRoc66ePJnhZC4
-         8d4Sbkq12THuCEZvlAazM2XQ6IEHEPCAMhCbB1z3FtFxoLYiYx6i/pRdYBXl6oUeTsPa
-         LVtdRdgWRYMWr270+5y49N4t6AUtD9XNCRg4vA3QO991JAlrmewEXJg6iViqBjGH0BwD
-         44MJUQho0nTjcVGFdLtAxY3mIp6bfGH3OjUCr6tqwFi98m1wM/AblZAttlBwPwhqRqre
-         rr6QwVBHsZRUdtF1pdEhU87t+rXFRPEij+tF1U66Wx60rOZJJGrVCMrjVvVi/M3Ovd6Z
-         Uxrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796942737; x=1797547537;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FUwaM3WwZP54Myy5cFyWvDD+C7x8o+Sw3zKMay09roE=;
-        b=RViKApt2XPbNRL0AAe6R4mJNMIHfsGFf+y3BfhI4Q5YNtY5s96RmZPnD/+q+lj2m64
-         0SuGB10JpDsPqGpYsB4pUATdUHa17A7iMf/Wt5h0IAeAvGlmrdPpP6myi9bscxSabKb5
-         +P7FXdzjGyYupQlyohIchnAaSN+9B7WHDqCBGpXk7y2VcgdgHPgjT4rkXau4qcosHlrb
-         +pEhP5DKF/wpJNg0C0Uf14fixgHYYkPY0Km5UhgSnLzFBPvYJ225DH50U247E4iF37Qb
-         QXbo57A6EEuZr/FM6c18U14GmH9BCo03h0r2XW0kNBmM4f1xH7h6ri5Vr//CCT8+vk3X
-         1lvA==
-X-Gm-Message-State: APuU4Z857Y9+yOHcFm8KLjw/Ja7FA2M6NiVBS50Lig7SedxfiVwOb0f+
-	lxDnPbkKEkD/UznuQDKMr03HXe4T0OMb5aOErkNeX31y4Ba6QB6/DFFs45kf20z+mpQM/5SzGpK
-	08R1JDizhtYbn5GzzSYzfZVer1Uz8POk=
-X-Gm-Gg: AZFdTZcm12U7tybhDSo+pYGKTI0uHzr8BP0YpizZDs+Y4iiJT73t1xxf7SGCZcOfQHd
-	/yh3EzYLKydI0Z49xsV5rthpRYKPXhVQ9qsfFPocoDhdUX0YvzXc508TLiHpWP3FT1icTWdiR0n
-	1IzO16r9SYo/wbItrF6X26zvWepFNUAxFd/6aiv2jsoGpyozqhf1bJD1WkNvuk8LtCXgPvv01uz
-	01YDaqAGed/0znvdxR+Vj2GSYwJw4mF2jAd0nDvoaYHWuLXvBPrF8GIHTs1E6SklA1tqsui70nJ
-	kuvAEkE/Kv5ryo/2hmhH82DkE4wLtZZ9ZgEXpFqm12fhZ+2QGXqp5fzInwn3uZJiSB6PoSDPbJu
-	SNvTfSpXHByeoPSAcgsvHoYXf0IheEu8Bei0VVjri9f0zvfAVB5MIckzy+43gksDgLsA2zCJURh
-	c2dsdKpz5qQwrnRy83brkt9Fnzl3LXOLfD79DKqpNyls/6
-X-Received: by 2002:a17:907:968e:b0:c51:ab6:1c73 with SMTP id
- a640c23a62f3a-c55d1146d24mr39644866b.23.1796942736983; Thu, 10 Dec 2026
- 14:45:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjGM5WR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D0B1F00936;
+	Thu, 10 Dec 2026 22:48:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796942881;
+	bh=uxiZSsVPfi1dvDzNvleQIvZ2MGci7jha+RNdCTP90mQ=;
+	h=From:To:Cc:Subject:Date;
+	b=SOjGM5WRdxyCiK3SeYSEbzCImpjJBNDAnAGIbYbMXawj3B7cqiB0/i5v7fcW++V3i
+	 x6ClG9K2PMU7wryIaDcpOI86yfB/GFnIfce99JHIc7yWXbHzOMgqDl2Y6YLgmVJe9x
+	 R6d0NWRBNqKAqktUMEe5NHyGSAByeh+z5qdWhyJhc9UxNwcEd0IizJn8nVn12sUGwQ
+	 WqWM9fwnKsr0HuNj30gBEMA4lzWplXSUNgXXKp8TwXBxnOxa1LYBCzssr//ZddxIqV
+	 U0fic58057wUPJh6Q32817DErRqqvVCRywzXRP8ro8XubVXJ1J/kOi1k/vicYla5N0
+	 946eqEgjHcAmQ==
+From: Hamza Mahfooz <hamza@kernel.org>
+To: netdev@vger.kernel.org
+Cc: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wei Hu <weh@microsoft.com>,
+	Konstantin Taranov <kotaranov@microsoft.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	linux-hyperv@vger.kernel.org,
+	Hamza Mahfooz <hamza@kernel.org>,
+	stable@vger.kernel.org,
+	Sashiko <netdev-bot+sashiko@kernel.org>
+Subject: [PATCH net] net: mana: use software GSO for skbs that the hardware can't segment
+Date: Thu, 10 Dec 2026 17:47:48 -0500
+Message-ID: <20261210224748.1299763-1-hamza@kernel.org>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,130 +71,143 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204185640.2332668-1-linmag7@gmail.com> <20261204185640.2332668-3-linmag7@gmail.com>
- <90b29929-496b-4dde-9a7a-434a882dbabc@redhat.com>
-In-Reply-To: <90b29929-496b-4dde-9a7a-434a882dbabc@redhat.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Thu, 10 Dec 2026 23:45:26 +0100
-X-Gm-Features: Aa3M54oAaH7_Lu7Lr7LwKWjt7vIVUywI6BSFK2GpOSs6oO1F4KStX5yXxpjCxds
-Message-ID: <CA+=Fv5SODhi91zByijhope41fO0Sk2v6YXOvncAw0CAuXpseSg@mail.gmail.com>
-Subject: Re: [PATCH net 2/6] tg3: gate reset work across device teardown
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, pavan.chebbi@broadcom.com, 
-	michael.chan@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, Matt Carlson <mcarlson@broadcom.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Paolo,
+__mana_start_xmit() hands every GSO skb to the hardware, but there are
+two kinds of GSO skb that it can't offload correctly:
 
-On Thu, Dec 10, 2026 at 3:17=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> On 12/4/26 19:54, Magnus Lindholm wrote:
-> > Reset producers can queue work after teardown has canceled it. The
-> > worker can then access suspended hardware or run after free_netdev().
-> >
-> > Close the scheduling gate before draining the work. Reopen it after a
-> > successful start or resume, and disable it permanently on removal and
-> > shutdown. A boolean accommodates repeated stops and failed starts. Skip
-> > self-cancellation on reset failure.
-> >
-> > A driver audit with Codex found the race. A modified BCM5718 kernel
-> > delayed watchdog work for three seconds. Close and PCI unbind each
-> > canceled a pending reset. An earlier diagnostic injected -EIO during
-> > reinitialization and exercised the worker's own close. The suspend and
-> > post-free outcomes are inferred.
-> >
-> > With all six patches on a BCM5718, ring_reconfig.py passed channels and
-> > skipped reconfig_tx_stall (no combined channels). Changing ring sizes
-> > resets the PHY on this 5717-class ASIC. The ringparam traffic check
-> > timed out at 1 RX / 31 TX with a nominal five-second startup window.
-> > Peer reachability took 8.7 seconds at that depth in a separate run. TCP
-> > then passed in both directions.
-> >
-> > Fixes: db2199737990 ("tg3: Schedule at most one tg3_reset_task run")
-> > Cc: Matt Carlson <mcarlson@broadcom.com>
-> > Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
-> > ---
-> >   drivers/net/ethernet/broadcom/tg3.c | 70 ++++++++++++++++++++++------=
--
-> >   drivers/net/ethernet/broadcom/tg3.h |  3 ++
-> >   2 files changed, 57 insertions(+), 16 deletions(-)
-> >
-> > diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet=
-/broadcom/tg3.c
-> > index 86ef8e438988..1cd7fc92aa96 100644
-> > --- a/drivers/net/ethernet/broadcom/tg3.c
-> > +++ b/drivers/net/ethernet/broadcom/tg3.c
-> > @@ -7237,17 +7237,52 @@ static int tg3_poll_work(struct tg3_napi *tnapi=
-, int work_done, int budget)
-> >
-> >   static inline void tg3_reset_task_schedule(struct tg3 *tp)
-> >   {
-> > -     if (!test_and_set_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags)=
-)
-> > +     guard(spinlock_irqsave)(&tp->reset_lock);
-> > +     if (tp->reset_enabled &&
-> > +         !test_and_set_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags)=
-)
-> >               schedule_delayed_work(&tp->reset_task, 0);
->
-> This will add a contended spinlock acquisition on each tg3_poll(),
-> that will cause visible performance regression.
->
+- An skb with a gso_size larger than the hardware's maximum payload
+  size. The hardware treats a WQE with an MSS of 0, or greater than
+  its 9K jumbo frame limit, as malformed and stops the SQ. The MSS
+  field is also only 14 bits wide, so a gso_size of 16384 is sent as
+  an MSS of 0.
 
-I instrumented this on the M3000's BCM5718 using INTx. Four
-bidirectional transfers produced 1,636 tg3_poll() calls and zero
-acquisitions of the reset-scheduling lock. Each of eight watchdog
-tests then recorded one acquisition when the reset was queued.
+- An skb that isn't IPv4 or IPv6 (according to skb->protocol), i.e. one
+  with an in-band VLAN tag or with an 802.1ad tag, which
+  validate_xmit_vlan() pushes into the packet because the driver only
+  offloads 802.1Q tag insertion. The xmit path treats anything that
+  isn't IPv4 as IPv6, so for an IPv4 packet it zeroes the IP ID and
+  computes the pseudo-header checksum from the wrong bytes, and in
+  either case it tells the hardware that the packet is neither IPv4
+  nor IPv6. The hardware drops the packet and reports
+  CQE_TX_INVALID_OOB.
 
-> >   }
-> >
-> > -static inline void tg3_reset_task_cancel(struct tg3 *tp)
-> > +static void tg3_reset_task_retry(struct tg3 *tp)
-> >   {
-> > -     if (test_and_clear_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags=
-))
-> > +     guard(spinlock_irqsave)(&tp->reset_lock);
-> > +     if (tp->reset_enabled)
-> > +             schedule_delayed_work(&tp->reset_task, 1);
-> > +}
-> > +
-> > +static void tg3_reset_task_cancel(struct tg3 *tp)
-> > +{
-> > +     ASSERT_RTNL();
-> > +     scoped_guard(spinlock_irqsave, &tp->reset_lock)
-> > +             tp->reset_enabled =3D false;
-> > +
-> > +     /* A failed reset closes the device from its own callback. */
-> > +     if (current_work() =3D=3D &tp->reset_task.work)
-> > +             cancel_delayed_work(&tp->reset_task);
-> > +     else
-> >               cancel_delayed_work_sync(&tp->reset_task);
-> > +
-> > +     guard(spinlock_irqsave)(&tp->reset_lock);
-> > +     tg3_flag_clear(tp, RESET_TASK_PENDING);
-> >       tg3_flag_clear(tp, TX_RECOVERY_PENDING);
->
-> Guard() usage id discouraged in networking code:
->
+Clear the GSO features for these skbs in mana_features_check(), so
+that the stack segments them in software. The MTU never exceeds the
+hardware limit, so it works as the gso_size limit, and skbs from the
+local stack never have a gso_size above it. Since, validate_xmit_vlan()
+runs after ndo_features_check(), check the protocol that the skb will
+have once a tag the device can't insert has been pushed.
 
-Agreed. I've switched to explicit spin_lock_irqsave() and
-spin_unlock_irqrestore() pairs. The lock keeps the gate check and
-work submission together so teardown cannot disable scheduling
-between them.
+mana_features_check() is only built when MAX_SKB_FRAGS is large enough
+for an skb to exceed the SGE limit, so build it unconditionally. Also
+make it call vlan_features_check(), since netif_skb_features() only
+calls dflt_features_check() for drivers without ndo_features_check().
 
-Thanks for taking the time to look at this patch series.
+Advertise this change to the PF with the new driver capability flag
+GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION.
 
-Magnus
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Fixes: b803d1fded40 ("net: mana: Add support for vlan tagging")
+Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+---
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 32 ++++++++++++++++---
+ include/net/mana/gdma.h                       |  8 ++++-
+ 2 files changed, 34 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a8..0a25539c1f372 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -597,11 +597,13 @@ netdev_tx_t mana_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+ 	return __mana_start_xmit(skb, ndev, false);
+ }
+ 
+-#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
+ static netdev_features_t mana_features_check(struct sk_buff *skb,
+ 					     struct net_device *ndev,
+ 					     netdev_features_t features)
+ {
++	__be16 proto;
++
++#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
+ 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
+ 		/* Exceeds HW SGE limit.
+ 		 * GSO case:
+@@ -612,10 +614,32 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
+ 		 */
+ 		features &= ~NETIF_F_GSO_MASK;
+ 	}
+-	return features;
+-}
+ #endif
+ 
++	if (skb_is_gso(skb)) {
++		/* The HW stops the SQ if the MSS is larger than its maximum
++		 * payload size. The MTU never exceeds that.
++		 */
++		if (skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
++			features &= ~NETIF_F_GSO_MASK;
++
++		/* __mana_start_xmit() can only segment IPv4 and IPv6 skbs.
++		 * validate_xmit_vlan() runs after this, and pushes a tag the
++		 * device can't insert into the packet.
++		 */
++		if (skb_vlan_tag_present(skb) &&
++		    !vlan_hw_offload_capable(features, skb->vlan_proto))
++			proto = skb->vlan_proto;
++		else
++			proto = skb->protocol;
++
++		if (proto != htons(ETH_P_IP) && proto != htons(ETH_P_IPV6))
++			features &= ~NETIF_F_GSO_MASK;
++	}
++
++	return vlan_features_check(skb, features);
++}
++
+ static void mana_get_stats64(struct net_device *ndev,
+ 			     struct rtnl_link_stats64 *st)
+ {
+@@ -1063,9 +1087,7 @@ static const struct net_device_ops mana_devops = {
+ 	.ndo_open		= mana_open,
+ 	.ndo_stop		= mana_close,
+ 	.ndo_select_queue	= mana_select_queue,
+-#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
+ 	.ndo_features_check	= mana_features_check,
+-#endif
+ 	.ndo_start_xmit		= mana_start_xmit,
+ 	.ndo_validate_addr	= eth_validate_addr,
+ 	.ndo_get_stats64	= mana_get_stats64,
+diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
+index 6191ddddc27f9..665401ee7e1e5 100644
+--- a/include/net/mana/gdma.h
++++ b/include/net/mana/gdma.h
+@@ -779,6 +779,11 @@ enum {
+ /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
+ #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
+ 
++/* Driver never posts an LSO WQE with an MSS of 0 or above the MTU, or for a
++ * packet that isn't IPv4/IPv6; it segments those skbs in software instead.
++ */
++#define GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION BIT_ULL(36)
++
+ /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
+  * and on the servicing and reset paths reached through
+  * mana_schedule_serv_work(). Transports that provide neither leave
+@@ -805,7 +810,8 @@ enum {
+ 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
+ 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
+ 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
+-	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
++	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
++	 GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION)
+ 
+ #define GDMA_DRV_CAP_FLAGS2 0
+ 
+-- 
+2.56.1
 
-Magnus
-
-> https://elixir.bootlin.com/linux/v7.4-rc2/source/Documentation/process/ma=
-intainer-netdev.rst#L463
->
-> and the above mixed usage is is IMHO quite ugly
->
-> /P
