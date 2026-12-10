@@ -1,67 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871891;
-	b=VqjlqsUFLdHhtitAOexIE487wuxKFKaGJdPFFApjXFk03JCBNlta8wHWJG9qUzdccVTM
-	 4d/FhK7bmj3jHd/FeS6Ifze1CJrWGM8f9VV03fRw1S8V+dS+skoohJ0ZKr/xDSoCXJvZR
-	 lzg505lS/P2KoEhz0JJnQ1omJPwmEsRCqlMLupndJoVCnL85n1yEpcabMUizJieIYbrdL
-	 iZAE8xu5zlaxCB5AgKt7pYgXXFhgQlE2NeP99ZZVeW3l5HbllpwWTEZ7Hwz3K36LiWoMM
-	 dBWjPHT5xZh9/M60Aax3Lvz325iy2CHZS3SffWqx5PBLQ8bIc1TZziNd7iqKMQf151Q==
+	t=1796872812;
+	b=rPLHVwO4lMYKehvhyUqeyeXOKK7uMkKb/yE6k4tVZPxtKNksa5pi/mSycn4kuVCFFkZI
+	 0aryn8z8QHxcLWPseaCZqEc5HrAeq1w6j+FT+NLsW/UIAod5TGTebBaSbVbPGoEvTLsBY
+	 lY7+4y2w/z2vBi+40cB3F63jOudICV3AeZ/tSuUrIZadkZTGQ1rOUJYEBbr1XCsUmMCJU
+	 h7gy9S2126sc/zhELHe9JtmQ9n2/a7XgdEQkN/kfZOUb2uwYswJkbTs91T2P1qL3Xc7hT
+	 FGED7P0IYKeM5CnUvbpVRmCt0i8Tije9q2zXF8yzbdign3MadLpNeEQxft+/92qjwww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871891;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=8FFFyWGWBBBbesHvv7EFn0KMXB5rB3J+TL+DWLkGLv0=;
-	b=hSkfj4wSW0r2VYeZMZsMcTGYcrmbh7yNedfeyNo/13jbOfsb1BMQXxcwf+1dXkh+FUEH
-	 ii7bpMn3Rp7RLB6+Q7LXtiQSLmOb7jPnYPWnToM3LI2ig5fRdXcFy7OF2Xstuuyl/oGqr
-	 LZBgCLGb7qjH8yTBkLMieIYuK92uX0itXijzuRFHMxZcNmInTlD1hBpl6WBr8Ydsl9Q++
-	 qBnEZPFNbetmP71uCLss9MdD1ZPXzTteFss4IBPttzSyjXM+7eiLiKsDCrw9SPXaZgKiE
-	 Og9wB+2Cvi7u/zRXwvlSWGdKCBIaAeNihzg8KoMeYuARgrQ+wdK21N1YqU2iRwj2xpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872812;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=MlidM0j2SzgeDpCrbQCJCM7ihiqNu0+jhFqryuDsB8I=;
+	b=0hjeH82/RNpK3nP2WSf39FMD66vwMS5vVC2VcXzYWHa55xDE7mXu19fP2gRWNXSiP6Qr
+	 UnYttl9/q58MUPGKHoSvuGJain3LphG6EviMqVXtOvJk1XWTvmYFI3/xVkuWamWZmbWx9
+	 3ozYhSMfjjz6A0M39D8QVRKvo2Z7h4JAOqb0lq0sqINKCFIN160q8IqbQDB6u3GnuK4Cr
+	 l645/IadrDidGZ0nHQYdgg90iYaQFCF898QAEZDL9wYZCjAEKT8aQyJpDzca2y3gNi8Hu
+	 rntar5zeggvFGEhh2f4qVIVpvHQivT7gr70FwVMvGlJsIIO9GgBMMTUcSkSi6A9P1OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=YnhEKwfu;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=HqRU5foa;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED558606A31D;
-	Thu, 10 Dec 2026 03:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED558606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CF5606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26CF5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=YnhEKwfu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796871887;
-	bh=8FFFyWGWBBBbesHvv7EFn0KMXB5rB3J+TL+DWLkGLv0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YnhEKwfurDd9WYGNF1DXhuneaauVZIQWRMSnctKbli/JFPifGA1j3I6cXcA1ExlrW
-	 plF16i+4zoU4ON2j+1R2hDlB+3YgJJsuQHaDThRtQznjaPFEJPuVFjmqeBtiOgqdHl
-	 8Dq6p37CRgc70Jhtvw1O4QT28usjElVsVrljcxux2/apIdZrbNhTiYoaeUxJj8zc3b
-	 OJeNP241AaN+5ybHqxrhFyLxPC+OcVINjF/9Bt8Wlc1eD8vhjMxlSCSMkv1uIJGK3S
-	 /3YfBPEGxMv7mBAv00Ih1EJrerh/0Lkh8VztlHVXli2ga9TEQ4C1lLrMtrENDdUczZ
-	 SGA0wjP+dFmDg==
-Received: from [192.168.12.105] (unknown [159.196.139.42])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 562D76029E;
-	Thu, 10 Dec 2026 11:04:46 +0800 (AWST)
-Message-ID: <90760d10a763b3223ba82f42ecf0c80f5a272d52.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net] net: mctp: Reject duplicate wildcard-peer binds
-From: Matt Johnston <matt@codeconstruct.com.au>
-To: Jeremy Kerr <jk@codeconstruct.com.au>, Andrew Stellman
-	 <bugs@stellman-greene.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski	 <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman	 <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:04:46 +0800
-In-Reply-To: <0a30ef2b2f3058175f7ae8300af91d6a773bed26.camel@codeconstruct.com.au>
-References: <20261202165000.49967-1-bugs@stellman-greene.com>
-	 <0a30ef2b2f3058175f7ae8300af91d6a773bed26.camel@codeconstruct.com.au>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=HqRU5foa
+Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9MDCLx1543742;
+	Wed, 9 Dec 2026 19:19:59 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=MlidM0j2SzgeDpCrbQCJCM7
+	ihiqNu0+jhFqryuDsB8I=; b=HqRU5foaD5Os+j1AAtGOd/U6tJGEUyrjq/gXsre
+	12mXIn4JgYi+1OyOl6adtYgcUUKdrq/IaBQob3uDH/CzQx00NApo1KlDt1wTUbG6
+	cp/6VzzWWSePFZO+M+ccWoAP3Uat8782kV1z/7FZsAXk6sW1DmGHJR0SrRT+IaWo
+	hmJ8oTkV0aTTs/GFmNjyVq+5lNd1TrFux4g/ARo4K/XUsBA0ZDVeMMiiH8n+0nHQ
+	/tW46GGgYj+Ct0uDLfFTZlDIjdhebGLZ0jHM9+0c2WfO1P+n2SpfAN3DAgXJXGK1
+	E1LNZTkdxGFnmRGk8yTdVSxwyWaYOOmEqrVWHjjQ+3AjjJQ==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jffk290xc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 19:19:59 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Wed, 9 Dec 2026 19:19:55 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Wed, 9 Dec 2026 19:19:55 -0800
+Received: from localhost.localdomain (unknown [10.28.36.165])
+	by maili.marvell.com (Postfix) with ESMTP id C078F3F7074;
+	Wed,  9 Dec 2026 19:19:52 -0800 (PST)
+From: Ratheesh Kannoth <rkannoth@marvell.com>
+To: <kuba@kernel.org>, <netdev@vger.kernel.org>, <rkannoth@marvell.com>
+CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+        <pabeni@redhat.com>, <sgoutham@marvell.com>
+Subject: [PATCH net] octeontx2-af: cn20k: fix X2 rule in X4 slot matching all traffic
+Date: Thu, 10 Dec 2026 08:49:41 +0530
+Message-ID: <20261210031941.1808953-1-rkannoth@marvell.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,88 +78,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAxMiBTYWx0ZWRfX00Kt0imq2Tni
+ VHMS+joJI1BG4k6KMZ8MBn507zjZOvJG0FdNbA7u4RWAP/TuaMIzqsi0pzkfzrd8a2Pd5OJ5Qcd
+ PsZmMltBhh+bqb3cFwFliEmcWPv7YxM=
+X-Proofpoint-ORIG-GUID: AlLHi1VoIM0lp2xjpdxdGvl0nfpNJuGB
+X-Proofpoint-GUID: AlLHi1VoIM0lp2xjpdxdGvl0nfpNJuGB
+X-Authority-Analysis: v=2.4 cv=feY4WEQF c=1 sm=1 tr=0 ts=6b1a1a5f cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=qit2iCtTFQkLgVSMPQTB:22 a=M5GUcnROAAAA:8 a=j260u6OCnpG53D1AbF8A:9
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAxMiBTYWx0ZWRfX/+RYJNIsqa1j
+ 53E+JrQCbusnY/mpF03nRqmVqzWYL3HTqRq4du7eua0A9CF7FHhzyYtfCBvniS6cMlgyjyrMMnv
+ Ts1eDdRiizcU5teheUY73P6lzxiz5eoGj8d52Rb7rBm8HFycfemCsDqzvsTONlFvem4FfET1SiM
+ l4XAECx55SkCfqUkJXjaTDnOu7kgXam7CNsVZd98cBsjmLMiRcWgMZL7HB+xdsGBLqVVr4zwyn0
+ /1aTZxnCeqmABBTSxdibXmAUatm1HWo+GuTON97NAz1Rf5AobR4m5e8RkDzvN2wurpAmPGa58B5
+ xo1epwydwpIN+0lRAM0e3oY+ivMwXNsqWDK/dnLC4pXkpxiYjA6uKUNlF8gXb47Pwyyq/RdokbJ
+ MbgM+HSVvcKBjkz6MEQxU2Uq9m/NQNk+QyqR9r61J6RRAdzgs171KGPgQXDjWru7k42xh9NN1Hg
+ 7S3Y37Xq/GO3+l4PHRA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-Hi Andrew,
+In dynamic profile, ntuple slots are X4 but an X2-sized rule is written
+into them with the key type ignored. This was applied to both banks, so
+bank 1 (KW4-KW7, all wildcard) could match on its own and steer every
+RX packet to the rule's action, ignoring channel and VLAN.
 
-On Fri, 2026-12-04 at 19:00 +0800, Jeremy Kerr wrote:
-> Hi Andrew,
->=20
-> > mctp_sk_hash() hashes an unconnected socket and one connected to
-> > MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
-> > matches both against any source EID. The duplicate check treats them
-> > as different peers, so a second bind() with the same net, local EID
-> > and type succeeds when only one socket is connected to ANY.
->=20
-> OK, good find. connect(MCTP_ADDR_ANY) is a bit odd, perhaps we should
-> disallow that entirely...
+Ignore the key type only in bank 0 and keep the X4 key type in
+bank 1.
 
-I'd be inclined to disallow it.=C2=A0It doesn't have any use, and wouldn't =
-have
-had reliable behaviour, as you've reported here.
+Fixes: 9000cada7aa9 ("octeontx2-af: npc: cn20k: Allocate MCAM entry for flow installation")
+Signed-off-by: Ratheesh Kannoth <rkannoth@marvell.com>
+---
+ drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Andrew would you be able to make that change instead?
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
+index 7a2a2e7335e0..6cd17ab68ee6 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
+@@ -1002,7 +1002,8 @@ static void npc_cn20k_config_kw_x2(struct rvu *rvu, struct npc_mcam *mcam,
+ 	 * req_kw_type will be x2, and kw_type will be x4.
+ 	 * So in the case ignore kw bits in mcam.
+ 	 */
+-	if (kw_type == NPC_MCAM_KEY_X4 && req_kw_type == NPC_MCAM_KEY_X2) {
++	if (kw_type == NPC_MCAM_KEY_X4 && req_kw_type == NPC_MCAM_KEY_X2 &&
++	    bank == 0) {
+ 		kw_type = 0;
+ 		kw_type_mask = 0;
+ 	}
+-- 
+2.43.0
 
-Cheers,
-Matt
-
->=20
-> > diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-> > index aa22c0860712..39e966996c54 100644
-> > --- a/net/mctp/af_mctp.c
-> > +++ b/net/mctp/af_mctp.c
-> > @@ -729,9 +729,8 @@ static int mctp_sk_hash(struct sock *sk)
-> > =C2=A0		struct mctp_sock *mex =3D
-> > =C2=A0			container_of(existing, struct mctp_sock, sk);
-> > =C2=A0
-> > -		bool same_peer =3D (mex->bind_peer_set && msk->bind_peer_set &&
-> > -				=C2=A0 mex->bind_peer_addr =3D=3D msk->bind_peer_addr) ||
-> > -				 (!mex->bind_peer_set && !msk->bind_peer_set);
-> > +		bool same_peer =3D (mex->bind_peer_set ? mex->bind_peer_addr :
-> > +				=C2=A0 MCTP_ADDR_ANY) =3D=3D remote;
->=20
-> I think the logic of the change is sound, but might benefit from
-> breaking it up so that we're not hiding the semantics of setting `remote`=
-.
->=20
-> How about something like:
->=20
->     mctp_eid_t ex_remote =3D mex->bind_peer_set ? mex->bind_peer_addr :
->                             MCTP_ADDR_ANY;
->=20
->     bool same_peer =3D ex_remote =3D=3D remote;
->=20
-> Which then might make more sense to drop same_peer entirely:
->=20
-> diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-> index 209a963112e3..145b8fb66f68 100644
-> --- a/net/mctp/af_mctp.c
-> +++ b/net/mctp/af_mctp.c
-> @@ -728,13 +728,13 @@ static int mctp_sk_hash(struct sock *sk)
->         sk_for_each(existing, &net->mctp.binds[hash]) {
->                 struct mctp_sock *mex =3D
->                         container_of(existing, struct mctp_sock, sk);
-> +               mctp_eid_t ex_remote =3D mex->bind_peer_set ?
-> +                       mex->bind_peer_addr : MCTP_ADDR_ANY;
-> =20
-> -               bool same_peer =3D (mex->bind_peer_set && msk->bind_peer_=
-set &&
-> -                                 mex->bind_peer_addr =3D=3D msk->bind_pe=
-er_addr) ||
-> -                                (!mex->bind_peer_set && !msk->bind_peer_=
-set);
-> =20
->                 if (mex->bind_type =3D=3D msk->bind_type &&
-> -                   mex->bind_local_addr =3D=3D msk->bind_local_addr && s=
-ame_peer &&
-> +                   mex->bind_local_addr =3D=3D msk->bind_local_addr &&
-> +                   remote =3D=3D ex_remote &&
->                     mex->bind_net =3D=3D msk->bind_net) {
->                         rc =3D -EADDRINUSE;
->                         goto out;
->=20
-> If that makes it any more clear?
->=20
-> Cheers,
->=20
->=20
-> Jeremy
