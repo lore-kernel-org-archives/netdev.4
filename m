@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796882291;
-	b=ObQE3kSZk9td/JlL0VabMlOmiP8ibRRGO6BAsvOEl4/qmdj3uuVlBBFzDircUe9xpQ+Q
-	 YgPBIl7FvPN9iJj91N9F8sEkgtEBgsnakr9zDYCZwK2aWw4Vfd0VosN2CrUVM+gqkrt1H
-	 RvXP8gWKXJBHaczrHcK1jdzoHXzqAaHVXnrN4oxAu9gS9sWb1GY2Caz7rvM0EKhTVYymJ
-	 Z0ZybSomSOUmhwbQKTeIahuHr1qs/Bg2QdQTUeag9pTr9SzbATMbnjN3DuyrJbtFqvKoB
-	 I/vEYGvqLBV37tPPylreK3XyKHf4QAj9b6dji2G10NxiS5/M2LyHaIG85FW3+s7OGpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882291;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uD2ZVO5M/obk1kkeZZHm0jbgpkRUZCnVAli6tS7qCpk=;
-	b=o49Sd9i6n7Y+LmlYs7P+0jxHdZE1/1dPaQFbVo8EndPZ5JzI1mF9fGZTCJpwlueqlxzS
-	 FDd4nN/WduKBo7qI9c/tJX1hJuRU0lvUm7bEPxgxmtOxy0ECFMvqew+SWIvBoJQUB5i74
-	 JkEEFkhkU0fwsqk1DPC7PLFWllN8owNTVrZlhYYWmku3Cw726ZVSsJ3relPoeNA4P6Jyn
-	 QW5fUNHd1RmQGNQXbMTQ42DZ6E9KrMZ9Tgn8XVw+ZqQq+X+8ZODXk/RdjjOz3KvO2MVRG
-	 zBFTK9bYr6u9uvJyLACzye+WjVo0B1yc5mG8QORmATf5G+qYVv+4SzHxqjAl6pYXtkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zn2KpFbV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796882553;
+	b=muUfNlO2enEcUtgaHZFpgRvAtdBInxRBTHcY4UnzK+HVz4SHaAaKlCPPUndZ6xy5DnAp
+	 YRVguZtDZeYIBnwX3hm924Jl+NE5JIFRcU3WT9p3og0mbXddtvgIF0owrTDWy0UycNm0O
+	 Ne4WTfz/zQ7+apS/ws0wBfqpBpzZurLErjKV/j0CsJ/lUoZAIGBxuiRk+3ifFQHBvCqLX
+	 laZXCLw878CGIT9QD1U16jrcSxmFEpR+C5BXos60+v/1PQwl3h3jMZpZZBNNu2XtEZ8K0
+	 hD2QJTkQZkxp/+pIAOxg7lj1nW4MeZN1rYtwyqlFYGMwvO7CKB4EEM/ela5rusPi4jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882553;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=E1UDZhqW3IquHCStJDI78Lu519ykz7IFuNnVHD62tDg=;
+	b=frO6K7Xtmf1GoxlLg7u6dNCLjk55XPp5kxkonTQFHWG3McwEnOvn2TXlvKlu04/TuZ/7
+	 oG6IOiOBkd5CUMfnbZOPp71D2yanIWS9kfrtAkqiFI/1jsX40OYbJZGAnv79cogYuEK87
+	 wDzT+DoL6Y0hfYqFw6agNvjcyNjdbBpOTWyAng3V3nOvNebmnb5LHKnwbQpGPrCuZj5/C
+	 uCj4A5gNxhUN9xlatbVCbFOpoqJ9pzgdLJ+j/ybkp15nGkXd0iALzHdQ3jj5oj13EUqNY
+	 cuNbKSioKWLVAn7vqSvOaWTcAR5Iarsj2f3Q4FNnwkaqHRfagBzxlIYO3e8S4yXydKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oGW6VX/j";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E2C606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 05:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04359606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zn2KpFbV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796882291;
-	b=Sjm4y77fxbnJbWXEsJ0i5OiJ1Ua4yoOwVQdG300AxdItW6gZx9QNzcdKfeLnenlxMwDH
-	 LGikw5lAQlOP1rfbML8TuvJNkUnaHw6e6x7LUk4aZOPwsPYFjTQYegNyb6fJJ+mzyswB7
-	 cu2Vl37ODiy/UCtzbmNBpLMaQC64kyYacRYDVqjkfnmqbfhXbPHhKUKs6ecNcT4gpb31F
-	 7yTz2+4rjMu/D5mucnXTipXOaBqDMVKhkn+ZREbtfw5P9DkxiU8ngHDxU8ANgdhY7AxY0
-	 y3Ooc/3+34xbVBQqKm7wCWlwejgkAqXDnLnqcHnw/cPMopEO0oeOcmqmUkyUWaLNrQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796882291;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uD2ZVO5M/obk1kkeZZHm0jbgpkRUZCnVAli6tS7qCpk=;
-	b=KkJyPeO+R3QKu+NoOccMusdBVocK77UsqBtmO9opG8PIWPYlYF1SyvB2m/pOj637KdZO
-	 kKOABJpDFH8yf8PhRS1aJ2RSvNWlyti68Xydb7VDAOhTCz2xQ7lQEmuJHINkWUFIKlwjX
-	 XHwwv2O25jqosiqBtAEs7yOUQNvsYoKA+ipYua/pnx+9AkzvtYTqwMQqERWAnkwMmoSdm
-	 6mZkhEOx/uqvUK2fpjZmPFyvDrYB96ZPoZsQ0DUvvPodyxJGfUIhE2AaWopLSh7Aq4x7I
-	 1yK7F6AWBfsvt5Xrje3n3mF/QO+WsrOmi2nuUSnO09UCG9skylK8npCOsiaWZ7WYUeg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC61B1F00936;
-	Thu, 10 Dec 2026 05:58:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGW6VX/j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD991F0092B;
+	Thu, 10 Dec 2026 06:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796882291;
-	bh=uD2ZVO5M/obk1kkeZZHm0jbgpkRUZCnVAli6tS7qCpk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Zn2KpFbVmuD+KMqivlT6O5uucSur33QuMIOfdv24b2eeYVFvVbYxLLDMdk4L3Gct7
-	 MN+4vjF+xetM2tbCTaTKTsyR/eh9LWDZP+bsjAJEgLOSFW5yLMbZUMwyvL3NaDozUc
-	 ZI0vvIgFOxpXqf7v9G5ifQUNLjJjkxQdG3VhjEe8Lxbgw5g7amTEfWaLSe8vmkE9dn
-	 YNpp452m/T1U780JgexKygHHScW16BT0TBGD0yBGAA4GnCqgY0Q8CMe7jjzR3lgXpB
-	 LOqUG1aVhQ5pDBNH5dNtT2/uiIhzPDdjVyHD9kdjsvHTgwf3u6eB4PxAJEscxyMTa6
-	 yAzYU6plT3gog==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 198B351DEE;
-	Thu, 10 Dec 2026 05:58:10 +0000 (UTC)
+	s=k20260515; t=1796882552;
+	bh=E1UDZhqW3IquHCStJDI78Lu519ykz7IFuNnVHD62tDg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=oGW6VX/j+NwKDeCRcSHmbWaNG8H2s3vv/95ulUXqxdvYUEOLJPQQKaj2MALFUFxCd
+	 0QQxvun1JI4sye+kSJ9PGm2nEiSNKlOLyXSrf9oJEK/xj5OzQxCVUaJhsrG75v/fbq
+	 Eix1r/3k2S1+CLyR4M2VbmXJ5Iv6HZ54h8hPrKr0FLCkTZLzlQuFf+djyr3gWa2/0j
+	 lOh2YT9pXZXh0mM1UJ8Tixrl2YXpVH1pj52yGmr+LKqBcAnWYtEuU2032IUtJV7g1B
+	 UU6nP5xDPuGiPJw9RpI3wsZLyb+bWuoMmO7iera+WT3B45NgPXLS4zZ/woBX+vKUfq
+	 ZwkCqLDYaX7qA==
+Subject:
+ Re: [PATCH net-next v2 2/2] net: bcmgenet: add support for NETIF_F_RXFCS
+From: netdev-bot+sashiko@kernel.org
+To: florian.fainelli@broadcom.com
+Cc: netdev@vger.kernel.org, opendmb@gmail.com, nb@tipi-net.de,
+ bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 10 Dec 2026 06:02:31 +0000
+Message-ID: <179688255176.3148.14129433101387896957@kernel.org>
+In-Reply-To: <20261207180003.1342136-3-florian.fainelli@broadcom.com>
+References: <20261207180003.1342136-3-florian.fainelli@broadcom.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,163 +63,131 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-sched-flower-indev-v2c-v2-1-8ca0f8d95d1d@certik.com>
-X-B4-Tracking: v=1; b=H4sIAHAkGmsC/yWMywrCMBBFf6XM2oF2ikH9FXGRx8RESiKZGoXSf
- zfR5TncezYQLpEFLsMGhWuUmFMDOgxgg053xugaA42kJppGFBvYoV/ymwvG5LhiJYvzWZnjSVl
- PeoZ2fhb28fMLXyHxCre/lJd5sF17ss+MFkZTdLKhK+Hk1pwX7B72/QudYQ3GnwAAAA==
-X-Change-ID: 20261210-sched-flower-indev-v2c-396b586cf2a3
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Wed, 09 Dec 2026 14:13:33 +0000
-Subject: [PATCH net v2] net/sched: protect indev name lookup with RCU
-To: netdev@vger.kernel.org
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
- horms@kernel.org, vladbu@mellanox.com, sbrivio@redhat.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796875376; l=5126;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=Gua8mb0wsnF0Hb+x05s7YS9dTwQsiTk2L2EtmJbmcsA=;
- b=CMZbOkfR1amQZKmdQK6Bd39rxd4RQi5jdNGCOF02M7537vctG6KTbftO8U6g2Ku4beqr2J1uP
- jE0uMNtOQDaCElWA/j+iXZayMQL6OOwYNV65qRwxNSLxdcJ6OCjFQVz
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Flower filter changes can run without RTNL. tcf_change_indev() calls
-__dev_get_by_name(), which walks the netdevice name hash without RCU.
-Concurrent alternate-name removal can free a hash node while the lookup
-still follows it. An unprivileged user can trigger this from a user and
-network namespace and crash the kernel with a general protection fault.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Flower chain template notifications can also run without RTNL. Their
-dump path calls fl_dump_key(), which uses __dev_get_by_index() and then
-copies the device name without RCU protection. Concurrent device
-unregistration can free a device while that path walks the index hash
-or copies its name. A concurrent rename can also change dev->name in
-place while the dump copies it, even when RCU keeps the device alive.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Look up the input device under RCU and copy its ifindex before leaving
-the read-side critical section. The fw and u32 callers can also use
-the RCU-protected lookup while they hold RTNL. In fl_dump_key(), look
-up the device by index under RCU, snapshot its name with
-netdev_copy_name() under the rename seqlock, and put that copy into the
-netlink message before leaving the read-side critical section. Export
-netdev_copy_name() so cls_flower also links when built as a module.
+- [Medium] With rx-fcs enabled, bcmgenet_desc_rx() counts the forwarded
+  4-byte FCS in the rx_bytes reported to userspace.
+- [Low] The commit message says "The open and resume paths re-apply the
+  current features and are not affected." That is not true of the…
 
-A reproducer is available on request.
+--
 
-Fixes: 92149190067d ("net: sched: flower: set unlocked flag for flower proto ops")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Protect the reverse lookup in fl_dump_key(), addressing Sashiko's
-  template-notification finding.
-- Snapshot the name with netdev_copy_name(), so a concurrent rename
-  cannot tear the dumped name.
-- Describe both unlocked paths and the rename race in the commit
-  message.
-- Export netdev_copy_name() for modular flower. net-next already has
-  the same export line from commit ef7b12deec78 ("tap: do not hold RTNL
-  in open(), release() and queue ioctls").
-- v1: https://lore.kernel.org/r/20261206-flower-indev2-v1-1-496d534e6161@certik.com
+net: bcmgenet: add support for NETIF_F_RXFCS
 
-Tested on net 39938b43216:
-- W=1 x86_64 builds of dev.o, cls_flower.o, cls_fw.o and cls_u32.o
-  had zero warnings on base and v2. With CONFIG_NET_CLS_FLOWER=m,
-  cls_flower.ko linked on x86_64 and i386 with zero W=1 warnings.
-  Strict source-diff checkpatch passed.
-- The original base race faulted twice in __dev_get_by_name(); final
-  v2 completed 60 seconds without a fault.
-- Template dump/device replacement ran 30 seconds on both kernels
-  without a fault. Rename stress completed 10,345 changes and 23,849
-  dumps on base, and 10,276 changes and 24,040 dumps on v2; neither
-  finite run observed a torn name.
-- Flower tdc: 4/4 passed on both. Both images booted and shut down in
-  KVM.
+This patch lets the Ethernet FCS be passed up to the stack through
+NETIF_F_RXFCS. It programs CMD_CRC_FWD and RBUF_SKIP_FCS from
+bcmgenet_set_features() and drops priv->crc_fwd_en and the FCS trim in
+bcmgenet_desc_rx(). An ndo_fix_features callback clears NETIF_F_RXCSUM
+while RXFCS is set and keeps RXFCS unchanged while the interface is running.
 
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
+> Frames already queued in the RX rings were written with the previous
+> setting and cannot be told apart from new ones, so ndo_fix_features
+> also pins NETIF_F_RXFCS to its current value while the interface is
+> running. Other feature changes are not affected. The request is kept in
+> the device's wanted features, and bcmgenet_close() calls
+> netdev_update_features() so that it takes effect once the interface is
+> down. Changing the feature while the interface is down only needs the
+> register update. The open and resume paths re-apply the current
+> features and are not affected.
 
- include/net/pkt_cls.h  | 10 +++++++---
- net/core/dev.c         |  1 +
- net/sched/cls_flower.c | 12 ++++++++++--
- 3 files changed, 18 insertions(+), 5 deletions(-)
+[Severity: Low]
+Is the statement "The open and resume paths re-apply the current features"
+accurate for the successful Wake-on-LAN resume path?
 
-diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
-index 9382405b2ba..03f8262d1b1 100644
---- a/include/net/pkt_cls.h
-+++ b/include/net/pkt_cls.h
-@@ -568,19 +568,23 @@ tcf_change_indev(struct net *net, struct nlattr *indev_tlv,
- {
- 	char indev[IFNAMSIZ];
- 	struct net_device *dev;
-+	int ifindex;
- 
- 	if (nla_strscpy(indev, indev_tlv, IFNAMSIZ) < 0) {
- 		NL_SET_ERR_MSG_ATTR(extack, indev_tlv,
- 				    "Interface name too long");
- 		return -EINVAL;
- 	}
--	dev = __dev_get_by_name(net, indev);
--	if (!dev) {
-+	rcu_read_lock();
-+	dev = dev_get_by_name_rcu(net, indev);
-+	ifindex = dev ? dev->ifindex : -ENODEV;
-+	rcu_read_unlock();
-+	if (ifindex < 0) {
- 		NL_SET_ERR_MSG_ATTR(extack, indev_tlv,
- 				    "Network device not found");
- 		return -ENODEV;
- 	}
--	return dev->ifindex;
-+	return ifindex;
- }
- 
- static inline bool
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 4697b8197b4..fc8b79d604c 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -1244,6 +1244,7 @@ void netdev_copy_name(struct net_device *dev, char *name)
- 		strscpy(name, dev->name, IFNAMSIZ);
- 	} while (read_seqretry(&netdev_rename_lock, seq));
- }
-+EXPORT_SYMBOL_GPL(netdev_copy_name);
- 
- /**
-  *	netdev_get_name - get a netdevice name, knowing its ifindex.
-diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-index 23eba4a00a9..7b5a14cbddf 100644
---- a/net/sched/cls_flower.c
-+++ b/net/sched/cls_flower.c
-@@ -3477,9 +3477,17 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
- {
- 	if (mask->meta.ingress_ifindex) {
- 		struct net_device *dev;
-+		char name[IFNAMSIZ];
-+		int err = 0;
- 
--		dev = __dev_get_by_index(net, key->meta.ingress_ifindex);
--		if (dev && nla_put_string(skb, TCA_FLOWER_INDEV, dev->name))
-+		rcu_read_lock();
-+		dev = dev_get_by_index_rcu(net, key->meta.ingress_ifindex);
-+		if (dev) {
-+			netdev_copy_name(dev, name);
-+			err = nla_put_string(skb, TCA_FLOWER_INDEV, name);
-+		}
-+		rcu_read_unlock();
-+		if (err)
- 			goto nla_put_failure;
- 	}
- 
+In bcmgenet_resume(), the fast path returns before
+bcmgenet_set_features(dev, dev->features) is called:
+
+drivers/net/ethernet/broadcom/genet/bcmgenet.c:bcmgenet_resume() {
+    ...
+		if (priv->tx_cbs && (reg & CMD_RX_EN)) {
+			/* Successfully exited WoL, just resume data flows */
+			...
+			enable_irq(priv->irq1);
+			return 0;
+		}
+    ...
+}
+
+On that path, CMD_CRC_FWD only ends up correct because of the check in
+bcmgenet_wol_power_up_cfg(). That check comes from the preceding commit,
+"net: bcmgenet: keep FCS forwarding when exiting Wake-on-LAN":
+
+	if (!(dev->features & NETIF_F_RXFCS))
+		reg &= ~CMD_CRC_FWD;
+
+RBUF_SKIP_FCS is not reprogrammed there; it keeps its value from before
+suspend. The preceding commit itself says "On a successful WoL exit
+bcmgenet_resume() does not re-apply the features".
+
+The hardware state ends up consistent. Could the commit message describe
+the resume behaviour accurately, and note that this patch depends on the
+preceding commit?
+
+> diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+> index 93a773d0ccf34..233c955861c4f 100644
+> --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+> +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+
+[ ... ]
+
+> @@ -2461,10 +2499,6 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+>  		skb_reserve(skb, GENET_RSB_PAD);
+>  		__skb_put(skb, len - GENET_RSB_PAD);
+>  
+> -		if (priv->crc_fwd_en) {
+> -			skb_trim(skb, skb->len - ETH_FCS_LEN);
+> -		}
+> -
+
+[Severity: Medium]
+With rx-fcs enabled, will rx_bytes now include the 4-byte FCS for every
+received frame?
+
+Further down in bcmgenet_desc_rx(), the counted length is taken straight
+from skb->len, which now still contains the forwarded FCS:
+
+		len = skb->len;
+		bytes_processed += len;
+		...
+		u64_stats_add(&stats->bytes, len);
+
+bcmgenet_get_stats64() adds the per-ring bytes into stats->rx_bytes. Both
+"ip -s link" and the STAT_RTNL(rx_bytes) entry in ethtool -S report that
+value.
+
+The kernel-doc for struct rtnl_link_stats64 in
+include/uapi/linux/if_link.h says:
+
+ * @rx_bytes: Number of good received bytes, corresponding to @rx_packets.
+ *
+ *   For IEEE 802.3 devices should count the length of Ethernet Frames
+ *   excluding the FCS.
+
+Other drivers correct for this. For example, e1000e does:
+
+	if (netdev->features & NETIF_F_RXFCS)
+		total_rx_bytes -= 4;
+
+ring->dim.bytes is inflated the same way through bytes_processed.
+
+Would subtracting ETH_FCS_LEN from the counted length when dev->features
+has NETIF_F_RXFCS keep rx_bytes consistent with the uAPI definition?
+
+>  		/* Set up checksum offload */
+>  		if (dev->features & NETIF_F_RXCSUM) {
+>  			rx_csum = (__force __be16)(status->rx_csum & 0xffff);
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207180003.1342136-1-florian.fainelli%40broadcom.com
