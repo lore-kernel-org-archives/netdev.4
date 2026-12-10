@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908771;
-	b=PUBGpyC/sAGCQ1NtqEKb3RPC7Ye4QC+Ne1No8bR8uKNvgWD5a47JO0bbvJ0uL0mcvmCu
-	 9JYVDbYNn2qRQx5ICB1SPIwEPVSH8u6lsXn/me5m1NwJEt4CT8xrd9SiQVErrZZ9leCZD
-	 77yOY6afVB6PZZC3v5W1A4TXJPe1Ud3rgkAylJkj5isjjfZKvj+KLuXWr3BJBQDyGH5+b
-	 eTxHWBpelH20e/yqzCYdWeydBwGlMFoSkx6kN1biBVuUuHZosl1ch+yGNd9mtgyd/s7nE
-	 rTPFHvI1dBdZu3tb73q38fhpYW42dmCiwbcm8oYXufYImgnx5LTGep6kRTNyXlL8qJQ==
+	t=1796908854;
+	b=yY1TNIKvUO1nvLFEUrzlhGV4qqS9SSPHTSDXsqbRBY+8to0HY0uyM9TYPIPLR6I9DD4b
+	 7Q3bpdrkFnbKvIxmDa7OS6RBFHF7Du1OzxtAdRAC+xYNzX9W9BURFTtB8Q5QWh7relV1M
+	 hPYRTmrsKuK91Y3e0iwhJ6Z4qAGOqrl622xv8nsfL5o4Rx9lkToFPUIMGFpiBOrO5+qf+
+	 B22YvlqjkpS9B4TeSB99V6e6KrlFWJWIdrSE1DUJqXSD3Jqaq56jK43/+pX7U4ToNJQYU
+	 PQcF8wW8c8pmqUxv7HtI1n4AHiTe/NrrqE1f3IEOwB7DQaMbFOkKgv8FbnhnbTRFO3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908771;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=haIDQIaJMxEwfipsVZ4karHtCW9RNxbkT8IW/U23Pg0=;
-	b=yL5sr15vu6ZfQoZrfLrnYPU1EJlIpxUHyekiEYyGu81C0PNDU72w7R9Cp3GKHP/KQW5x
-	 xsUpBIuRN30KjzV65mCkYb9+TGAvddP4JVeG0xGxO5jJKRbvkyt339n/1wYazdVQ8MHGU
-	 8h8kpmDGcHw/iBccWLHNI9Cmue+9nR+3aKQSqRc6mo638SGPovVXziEZtNCO3KCnVz88B
-	 60+Abgj77qufqYt4U/ESWZwpHBPS8bDRbiqzm9e9T3E1uRG6m/teaGOOVon29KT/e0LYr
-	 4aHfpsIjcV+//faRIPpGlZgqSX36yE0b7Z6soWQ7FeT4Xs8GeSwNtvCL0H1WBC+pnhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908854;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eDMeIGuZMd0vTHakhoBcZ2Uauv11CfWp4sCnKN7BH4k=;
+	b=Lt88Cvi6/c96wONub23TiwHiGuXFZj/FvjNOqIkiOJvGLMdjAXaImmHezbKF/Z4kmuh3
+	 GB6dTBxl3PTrpwJtJstGzrLRiuLoHZ22U37XuIcMmjZZC1S3FsSbylaUpGUJH1UGzOqLu
+	 NWRDYm8NRyVFRlbO++7rEvZ2LIXePHkonRxYCSeuvQ/UgXmeXqVK8Cq9ff7M8FA5OTuE8
+	 Yg/dc7tmFdQxVMR7YWEOcTG8/zir+3ljiejkbKJciG5iGICJgbBRPlFnadS7hsVBtTI7K
+	 A09OXb6dYUGeF+Ga9otUq1PAp+1cMpgW2IKkzYDO7BOF70YoRuj5AXUVhmf1wRqCjLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B++DXvyS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=KtBS2zOj;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32F8606A68A;
-	Thu, 10 Dec 2026 13:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8926D606A32D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 13:20:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8926D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B++DXvyS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6B31F00A1C;
-	Thu, 10 Dec 2026 13:19:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908770;
-	bh=haIDQIaJMxEwfipsVZ4karHtCW9RNxbkT8IW/U23Pg0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B++DXvySg3gKwkVyGhQEO/EfFEoZnhKDha1EhYvvM1D8GkGKUmZJJ6u34HjRii71+
-	 ty/BpZr3pJZ2f7faX2/2EMSDntGR73U8VKJkrehwfPVI4vRjxwZNB19UNdidyrGdcu
-	 zU5mq79BHstDpYoEvzSpX6p51oAhHnS63+b5pPamzcYyf8nT6s379b7SJJgu5bzg80
-	 p71HgnvPta9qR6ffHKcMWTeUzomHduIUzpN9UZ6DoGVBZw3wMRbbOw6dNeU3uXah8p
-	 YkBslRUpWeMTynhUx6L01/hrsUPj8QFzwcphU2VhPhPlEvjhgVe4Ic2Ftf9TiktsXo
-	 k7V7x/HUQwVBw==
-Subject:
- Re: [PATCH net 8/9] mptcp: stop resending data to a peer that fell back
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 13:19:29 +0000
-Message-ID: <179690876975.3148.14865925207520942706@kernel.org>
-In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org>
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=KtBS2zOj
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-85ac281604dso343688a34.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 05:20:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796908852; x=1797513652; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eDMeIGuZMd0vTHakhoBcZ2Uauv11CfWp4sCnKN7BH4k=;
+        b=KtBS2zOjaIzFj0zIAy04TZZmZzu/3/R0bTgEqu8LydQwOkV/zHtNDYoE7pgmX5MvqB
+         TqBb3t5eivqAfPrLEDKLYCxJcGhnpzxp7wIKu4zo1D1QUpJWzfNhfaTBbdSJi0f3U6Zn
+         7PSZcWLKIVaEuGWJ1DRs4+oo+sTLNYUglZYH1pP/WECXkVJ3r0y+kjBruQHCbJihNszS
+         GSLDBDhsqgCVS6Et3xY4NpHSn3mcSh5xVJawrslYUmaRhjvSbWwuI7t9unzSvwnE/b8k
+         4VUfVQIA81QkafjOaHDM2A/DS8O6psUYoDoCU6C294vi8XH0YZyOQQWhHLeluOMEa3GX
+         nUIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908852; x=1797513652;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eDMeIGuZMd0vTHakhoBcZ2Uauv11CfWp4sCnKN7BH4k=;
+        b=FNf5dC3g6Dx30uZuCvIN+seCnH9M1zUneW8QNpmICtbCHPZjBSftZ5+qx2VPoLJIzd
+         kWr0Bf/WeAnqowntmSOhHZ18P9mfn6qRkf0WsPltwGAERux+12NzEAamKSniP6REBnBb
+         Tylk/mUdNPrr110fR0EhVlu2dODXeh7ZY/d5JTd5P6GL3+N9x94Kt2lw3+FYwuooCkZP
+         OHSQwCOd+MeC0wIWcoMgAtHcEKMxh4wxnqSk+ZbjNo2+kCs3WEWvW+o/Xfp/lYEXu2HI
+         Fm9E5ESXhvA29DpVNQeboyk6JyfORW2sfzkeUiYMR/p9rIo5ykBw0xULs7Po7ykp2iQm
+         xomw==
+X-Forwarded-Encrypted: i=1; AL+hErFIW7PMd9xeCXYIwPc2ClgCd9sctaKGZxBReB745Vkq1aCteN7sblKKhkqTPNPwUpyDbT569ik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AVY9H3qU7UuGjlA6+b/p5I3/QTCR8w0gOJSbsWCZwXSy7/n6B
+	UjHEPF4+9Ky4Ectj/igfaCAE1NyCdimE/ertriMvmOqivq8hshAbnPUE7RV3FWjKOu8=
+X-Gm-Gg: AZFdTZcGZxIhlgdImt5S+LgtSqyvpBKypjk7BPosu5c3bmX2vye4BOuqVJY0AWX/Rja
+	Q5kLyDquk4n2ZSNKfRJo8hIvPDk56ie8I8jANX7eHgHmLCLQnZzIO8BwER89LwIrN6wlcSRBc6k
+	7On9hO3/gddGM902y9m7uAmusG8VJWmdy+qZu6NX82ILeOC2MsTIl1dEwlHk/LuPGjLzHmhDDxC
+	2NXrMPy/q+3WdknHNCXZ6uiniXxi9kEN2OdLnWFbXpnbTrpP8iNpwMFqUJwL+YRhAatVcg1/l8v
+	qf9+D/ns+TDsSMOt010sa3ApnEdW/CmpEGNjlEngeoRQDSmWFlPjfy/QiUFXtaQx5tGpdrZSc86
+	T2V63rlW6vSq71DGz+uCW2he+uNA/ftTxZCWkQe9kMomk2F/JCUz8Awi1TQBBw1ymS/7sUxBASB
+	R7AuzjUroIbcvkPiGrRZBruHs6i96mcid7o1ZQNuskW+akU72x3i6g0UUUkh8LaRHxcsQeP0D7t
+	kHrzo/zlfSmWYLZ68Cz2j44nZuIL/+KX2OSRhfh0DG8eVN0dSjIFkCl5ckSv3uhln2XvYlFJH52
+	6SxhWZCyjafiVqoxe+buqDsh22m/IiFB
+X-Received: by 2002:a05:6808:50ac:b0:577:28d8:2882 with SMTP id 5614622812f47-57f93ebeb7amr4976363b6e.48.1796908852392;
+        Thu, 10 Dec 2026 05:20:52 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c064da7esm4302799fac.9.2026.12.10.05.20.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 05:20:52 -0800 (PST)
+Message-ID: <9025bd05-1f54-4f6d-a1a4-561c947e8201@riscstar.com>
+Date: Thu, 10 Dec 2026 07:20:49 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,133 +92,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/9] firmware: qcom: pas: add qcom_pas_context_init()
+ for pre-allocated context
+To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+ Sumit Garg <sumit.garg@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
+ <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>, Mauro Carvalho Chehab
+ <mchehab@kernel.org>, Alex Elder <elder@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Jeff Johnson <jjohnson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+ netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+ ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org
+References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+ <20261209192451.2978605-2-mukesh.ojha@oss.qualcomm.com>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <20261209192451.2978605-2-mukesh.ojha@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 12/9/26 1:24 PM, Mukesh Ojha wrote:
+> Signed-off-by: Alex Elder<elder@riscstar.com>
 
-Low priority / nit picks for your consideration:
+https://lore.kernel.org/all/bbadc472-655f-442f-86fd-9d56ff84abfc@ieee.org/
 
-- [Low] In net/ipv4/tcp_input.c, tcp_reset() calls
-  mptcp_incoming_options() on an incoming RST and ignores the return…
+I wrote the wrong thing here.  Please change this to:
 
---
-
-mptcp: stop resending data to a peer that fell back
-
-This patch resets an MPTCP subflow with MPTCP_RST_EMIDDLEBOX when
-mptcp_sendmsg_frag() is about to queue more old data and only bare TCP ACKs
-have acknowledged the old data queued so far. It also clears
-old_data_pending on any MPTCP option, skips zero window probes while the
-subflow rtx queue is not empty, and drops the segment in
-mptcp_incoming_options() if the push triggered by its DATA_ACK resets the
-subflow.
-
-> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-> index 0c3a6aff74791..7274ece00bfd1 100644
-> --- a/net/mptcp/options.c
-> +++ b/net/mptcp/options.c
-
-[ ... ]
-
-> @@ -1350,6 +1350,10 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
->  		return true;
->  	}
->  
-> +	/* the push from ack_update_msk() can reset the subflow */
-> +	if (unlikely(sk->sk_state == TCP_CLOSE))
-> +		return false;
-> +
->  	mpext = skb_ext_add(skb, SKB_EXT_MPTCP);
->  	if (!mpext)
->  		return false;
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index fe56f9359a517..24c8c68ee664f 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> +	/* old data acked without MPTCP opts: the peer may have fallen back */
-> +	if (unlikely(before64(data_seq, msk->snd_nxt) &&
-> +		     subflow->old_data_pending &&
-> +		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
-> +		tcp_remove_empty_skb(ssk);
-> +		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
-> +		subflow->reset_transient = 0;
-> +		subflow->reset_reason = MPTCP_RST_EMIDDLEBOX;
-> +		mptcp_subflow_reset(ssk);
-> +		return -EAGAIN;
-> +	}
-
-[Severity: Low]
-
-Can this new reset be reached while an incoming RST is still being
-processed?
-
-tcp_reset() calls mptcp_incoming_options() and ignores the return value:
-
-net/ipv4/tcp_input.c:tcp_reset() {
-    ...
-	/* mptcp can't tell us to ignore reset pkts,
-	 * so just ignore the return value of mptcp_incoming_options().
-	 */
-	if (sk_is_mptcp(sk))
-		mptcp_incoming_options(sk, skb);
-    ...
-	case TCP_CLOSE:
-		return;
-    ...
-}
-
-If the RST carries a DSS with a DATA_ACK and msk->wnd_end is past
-msk->snd_nxt, the push seems able to reach this block:
-
-tcp_validate_incoming()
-  tcp_reset()
-    mptcp_incoming_options()
-      ack_update_msk()
-        __mptcp_check_push()
-          __mptcp_subflow_push_pending()
-            mptcp_sendmsg_frag()
-              mptcp_subflow_reset()
-
-This requires all of the following:
-
-- the next data to push is old data, for example data reinjected by
-  __mptcp_retransmit_pending_data()
-- old_data_pending is set
-- earlier bare ACKs have moved snd_una to or past old_data_end
-- the ack_seq of the RST itself is below old_data_end, so the new clearing
-  block at the top of mptcp_incoming_options() does not clear
-  old_data_pending first
-
-When that happens, MPTCP_RST_EMIDDLEBOX and 0 overwrite the reset_reason
-and reset_transient that the peer just sent in its MP_RST. Those are the
-values reported in subflow closed events.
-
-MPTCP_MIB_FALLBACKFAILED is also bumped even though no fallback was
-attempted. mptcp_send_active_reset_reason() then sends a RST in reply to
-the peer's RST.
-
-After that, tcp_reset() sees TCP_CLOSE and returns without calling
-tcp_done_with_error(sk, ECONNRESET).
-
-The new "return false" after the TCP_CLOSE check in
-mptcp_incoming_options() has no effect on this path, because tcp_reset()
-ignores the return value.
-
-Only a non-Linux or crafted peer can trigger this, because Linux never puts
-a DSS on a RST. The reset in mptcp_update_infinite_map() already allowed
-the same thing, and this patch adds a second way to get there.
-
-Later in the series this check becomes
-!test_bit(MPTCP_JOINED, &msk->flags) && after(snd_una, opt_ack_seq). The
-same trigger seems to remain there, because opt_ack_seq only advances when
-the ack_seq of the RST is newer.
-
-Should the push, or at least this reset, be skipped when
-mptcp_incoming_options() is called from tcp_reset()?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6%40kernel.org
+Reviewed-by: Alex Elder <elder@riscstar.com>
