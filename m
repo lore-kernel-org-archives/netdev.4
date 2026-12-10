@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895142;
-	b=bCZnqKblHVeQxAoLv1UEzshBT38+YEIOEX5J3QsWsLg2eHOb3RpcoPORYU2zCutn8X3A
-	 cTx0+XFvIMZpxFb9vVNJRcG1zcAc31u+W2cH9DCUoXTb1aL1S/vWmWO7RcZ5yYyPr3LDG
-	 GZUgY4XBNgkwpYxXqL3EgUB6Dtc4LhGJ6q02x11Pm/KRPrCU0DiLAs0ZWFMqPcvrHtDIO
-	 Io7HwCTYAhX1cICGzqhVY1GwA+/f1G0BWfaOoHxgDKuM2fQDSiq5CNz1T5oD0ULmIFEM8
-	 Y64SaL471bpbqONwGfWlPFIH5SIwM2q7kBalhCmtEdMULfMmO7hjFNdT7Zqt/XqBkfw==
+	t=1796895143;
+	b=WzJlwduJbNxXFbulCp3ePAC41Vmts1sGPAbANZD2rFTfYtcr8OB/pEkjNSTCKBaOonM0
+	 pI9aC7JyzqvYobsdmhLecWNImaSlSJWYpeTOASGFVQPBzHJfj4UDVoWX0SI98isyylaQq
+	 ZIc/gm4j7171ueR4bdF8ADw1n2HBbjpCzyq6tEEaTUcKHkA9PDi8odPtpafdSYdz7w9x3
+	 qRieG3AF3rae2V8jNaNY2BJWIKIE4xhq2wIWjLSjWDZKFFIBJFUHpW4lNFW2KD6LIuUjP
+	 HH5EJDz88+L4xC7cEY0cdbJxfwW9q0SuTS7oynlVeveY5CWU6lroNtE1s36HUM48dPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895143;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vSv8oglEuEvv5jFOUl4jFfnV06z3wnR7rzV4khbQeTM=;
-	b=Y6J7Q2uNqzhSgeNVcWh2S1DY/hQkUp9E+KNksD/73Q76bvekpvpNfPg8+PL1sPMF45aC
-	 hHZdL2J++zNh2c8VLLJSixsGDQA2ASPeAf1a8L8y5RCyMH3t9Bl03z8/+AHlO8BqcQbzx
-	 su0xwjpMwuMoo49Jg5GzabQ7w7uxQbg3iLgIfTxVP5H6YPAMiKZeZi+k1oFhUWJgFGmIe
-	 plfWr6/MFEPV6zqC5+GF5yzlFhr8hxfBuIkrQ3Bd91aen0QRZ6P0NiJE/pgstlISr5g/2
-	 Nf27Kk7Ub3ReApgNOMA3I8dRcfa6KvoZJYKrX6mMXEIQhKyVlMQor3WKbDBZwoqmBkQ==
+	bh=aVtIb64W69FttAHAHasE99ZwB9kF3j1DyDX3WFEgS58=;
+	b=UqCnyCb8joNZLY+187VMO/hQgmTxxmdl+F2DKAVNHT+ybNtrZl+JDSfQv5VLY+nfqP4o
+	 65mmGkNUeqc7991Zxkj1FKgdw8pLGTArPCLAwiwhyRM8AWlunHFv1NysoeIjjxr8QE4Ud
+	 JU9Yaf7tnXuw/mvqs8m0Vf0et2QD/anvayygv3MSl8thYDaNG7u9kiQZyVXDqmGNvM6wK
+	 gerLJqWDycigiYM7GLJoAIf9opiB2u5IAm8bbSppk8QG8ICxBGmkeFOsYi4fACo2kcAlu
+	 KXfNLsijpbu/5EJlclgSBBu2l8eSj1nv8O9IndctvU36RdJ48Mlcn9DPRF2VV1jYo0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=JWw+56j5;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e0onflv0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39E0606A6B4;
-	Thu, 10 Dec 2026 09:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D39E0606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E442160A3815;
+	Thu, 10 Dec 2026 09:32:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E442160A3815
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=JWw+56j5
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e0onflv0
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 89184205C77;
-	Thu, 10 Dec 2026 10:32:16 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8CAB1205C98;
+	Thu, 10 Dec 2026 10:32:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895136;
+	s=20260414; t=1796895139;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vSv8oglEuEvv5jFOUl4jFfnV06z3wnR7rzV4khbQeTM=;
-	b=JWw+56j5hdMhUYoc5OPuAHfF/hP36h/JnQgFd/fahrwZW+zKSUCm4RnZUTxuNLpYJp1LQD
-	lESKjJcl+MsDlWz6oRkgCKPvt6sZVmjlIVBnBhFDFcqZOzg3fJsEdEtMzRrTRF0D3F9I7l
-	cNdO/pYM7gaLN1zFB40q2RXzXog9vBrfYZrvTMfPgZnYOo1rqBShHA0VXlCzNBWkVSrt3c
-	vWdfzWDKalCn8CN5vWLlk8gTTQVK6jAwqgm73tLoX7eF1o1rbdb1GGE/3pMbvfi8tGqgdR
-	J64IqOR3hNQs3laRHNERa9irWlKVdSMZ01zMEc8Sbv+CYtwGt+luHmVq6j+2xQ==
+	bh=aVtIb64W69FttAHAHasE99ZwB9kF3j1DyDX3WFEgS58=;
+	b=e0onflv02zUcJ74Kqj9YOhL3eM6BAllfQW1Z/jg1AxKXQFUtf89JftP5b6N3K2hpJn1eEV
+	GJOBUvXW1ELL514iqu8E8uRo6OdxRCHsftbbgSPTo2cdDrxiFKvLLKVWXJJ6GvU2P2Es36
+	QRYkjDDRd9Nacn2ScnKT4Tdh8YF9FsJiqeKXeUvi7+xC6QL1yIJCmbGgLcZbIShFuHIcWP
+	XBCXTnGDqvY8tsCNmPPY7K+eOn/ifgfqEalDtspIMNxL+O2G4wun66mGAGTS909+bLdARB
+	0aLvdKojXFbg8AW06dl8k3Irnoq2Y+hflZtWGDp+2Z2onq2dlEvGRzkwNu36iQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895136;
+	s=20260414; t=1796895139;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vSv8oglEuEvv5jFOUl4jFfnV06z3wnR7rzV4khbQeTM=;
-	b=dXn0KS0fpgNbfrx0WZe51Sd253cb2B7yvLOqiwOZUNOoR4G/rNHm3QWkUPbxKfbX3jC2fi
-	jCBrcvUZaQgODaVshSxlEvYniOCNuBNFMBzaJQLW++JsYgT7WiwgcVo4P1h5Ci5DeZ5NHd
-	da1/jr4urn3CKIA4c0Fo1cvG3/zXl/yy1A2jwYZt8F6ZPaM8jDPbT0zQmK+HgodsLCu7oE
-	Kt3yAFYWhxK6mPg2dYgYOJq7Q1HMN4iilnjCQ7FB1sJ7Z1UqiCQdka6YRhAZNR+SVdrwMb
-	W2l4SaF6iEFL1utWikZsIiNtMJWhlWB4lk+99aSmRvj0zBroxhYFf1KP9uuKvg==
+	bh=aVtIb64W69FttAHAHasE99ZwB9kF3j1DyDX3WFEgS58=;
+	b=BkDAvybqTfhRdtAOo1t603JCMulcskeIEmCzrnfnyrBF0nDvpQviHtoQ9AcwdWPNS25x7t
+	ckeKJLAeF0GKezjWeFRl0g1lbyapM+8+YDZit0GdfFrYT1D18JiGAWqvu07AHAREfSWLVJ
+	Q8dQGt24x1r+HkTxI1cqXrRtMyJR1hD2z+wI05JKWJbntnxKtuyiLyNyMqHiwTpis86bhR
+	H9WCR8JS+Ed1PgsJUTCrZvoPRFDTZZu0TzNPVLvMBwoBcWPuHktpfyncFqjwQHZv4mwPvi
+	jKs/s/M5EnmkIMMHJJ51F9ibXoUhp39fxMfbNNAHD5BptjFWGHoxS9TaH1SVzQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895136; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895139; a=rsa-sha256;
 	cv=none;
-	b=KYHAxLM7o0IWZPUS3MWXgwNYlKAlVO6liJQXKSYi6+2gdXep+/dW97A+RSQSr2awNOIQFz
-	1aSrPqJYH1YpZAiSbKG9gj6UsAE2lif3orv+FNBfx9MFWmLD1j5fzNibmfqDrrwPU2+47A
-	eci91lUz0T+/L1ODWESyJDPNtMR7YSKiUG+5KEq9w6vFBzKslkOmD0nHMkAmtEH4tEaOkS
-	LXRWlixtIqV75kTPqfddMreN4DbqXfpQ/dxE7mg+H5GojkmRA15+cdDlv/Z5sHI3TZS85Y
-	kuE1sXgYYW3D7pwfq35WM5S8BcvlfrhvaQkndUMepXVXT6uU6tTa0JSGrSApFQ==
+	b=RNeuFSmjD2QejL4butJjZeCWGPZlYUhw4MHSdklVurardzFjZjY/Ir8BzgqNMcA6G0j1BP
+	W01B/FsXy3FN8rXCmRpg0yq8jOcX+ZiF8Wv3QL/b5lcjN/ab1wjHk20sW4y4Fo9ky2JyhE
+	OfZNhFXO5hNz4j0UpRDC2dw/MJhu3/ePe+i5WMsvhwasHl1eDwfmGRuj3dSWgJsl54Tt2U
+	Q72UsDum17eYHnb2EfYHDCmf4SznzHv+TG7d9vAdKStIt97WRv5CneLD9KyeXDe8SxeiAe
+	miHnJ6aHWWnvbYxkFukXoin9+IcsRhUAyOq8xirF/jNUsRQJKQQrzJVAeyT3yA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 15/33] can: isotp: add the frame transmission time to the CF broadcast gap
-Date: Thu, 10 Dec 2026 10:27:47 +0100
-Message-ID: <20261210093211.3771009-16-mkl@pengutronix.de>
+Subject: [PATCH net-next 30/33] can: isotp: rename checkpad functions returning bool values
+Date: Thu, 10 Dec 2026 10:28:02 +0100
+Message-ID: <20261210093211.3771009-31-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
 References: <20261210093211.3771009-1-mkl@pengutronix.de>
@@ -99,91 +99,102 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-With flow control the gap between the consecutive frames is the frame
-transmission time (N_As) plus the minimum separation time (N_Cs). N_Cs is
-the STmin value from the received FC or the value of the
-CAN_ISOTP_TX_STMIN socket option when the CAN_ISOTP_FORCE_TXSTMIN flag is
-set.
-
-In CAN_ISOTP_CF_BROADCAST mode there is no FC and the gap is set in
-isotp_sendmsg(). With the CAN_ISOTP_FORCE_TXSTMIN flag only the value of
-the CAN_ISOTP_TX_STMIN socket option is used and the frame transmission
-time is missing.
-
-Add the frame transmission time to the CF broadcast gap in both cases
-like in the flow control mode and document the gap in iso15765-2.rst.
-
-This aligns the CF gap of the CAN_ISOTP_CF_BROADCAST mode with the
-ISO 15765-2 behaviour and is no bug fix.
-
-Additionally fix the unit of the values of the CAN_ISOTP_TX_STMIN and
-CAN_ISOTP_RX_STMIN socket options in iso15765-2.rst. Both values are
-handled in nanoseconds by the implementation, as documented in isotp.h.
-As the uAPI header isotp.h has always documented the stmin values in
-nanoseconds, there is no Fixes tag for the documentation.
+The checkpad functions return true when failing. Rename the functions
+to reflect their functionality together with a conversion to bool
+return values.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-6-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-21-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- Documentation/networking/iso15765-2.rst | 9 ++++++---
- net/can/isotp.c                         | 8 ++++----
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ net/can/isotp.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/networking/iso15765-2.rst b/Documentation/networking/iso15765-2.rst
-index 37ebb2c417cb..badcd16c070b 100644
---- a/Documentation/networking/iso15765-2.rst
-+++ b/Documentation/networking/iso15765-2.rst
-@@ -199,7 +199,10 @@ where the ``can_isotp_options`` structure has the following contents:
-     specified alongside ``CAN_ISOTP_CF_BROADCAST``).
- 
-   * ``CAN_ISOTP_CF_BROADCAST``: use 1-to-N transmission without flow control
--    (cannot be specified alongside ``CAN_ISOTP_SF_BROADCAST``).
-+    (cannot be specified alongside ``CAN_ISOTP_SF_BROADCAST``). The gap
-+    between the consecutive frames is ``frame_txtime`` plus the value of the
-+    ``CAN_ISOTP_TX_STMIN`` socket option when the ``CAN_ISOTP_FORCE_TXSTMIN``
-+    flag is set.
-     NOTE: this is not covered by the ISO 15765-2 standard.
- 
-   * ``CAN_ISOTP_DYN_FC_PARMS``: enable dynamic update of flow control
-@@ -286,7 +289,7 @@ Transmission stmin
- ~~~~~~~~~~~~~~~~~~
- 
- The transmission minimum separation time (stmin) can be forced using the
--``CAN_ISOTP_TX_STMIN`` optname and providing an stmin value in microseconds as
-+``CAN_ISOTP_TX_STMIN`` optname and providing an stmin value in nanoseconds as
- a 32bit unsigned integer; this will overwrite the value sent by the receiver in
- flow control frames:
- 
-@@ -299,7 +302,7 @@ Reception stmin
- ~~~~~~~~~~~~~~~
- 
- The reception minimum separation time (stmin) can be forced using the
--``CAN_ISOTP_RX_STMIN`` optname and providing an stmin value in microseconds as
-+``CAN_ISOTP_RX_STMIN`` optname and providing an stmin value in nanoseconds as
- a 32bit unsigned integer; received Consecutive Frames (CF) which timestamps
- differ less than this value will be ignored:
- 
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index b81a795524e7..e10f4f7bf711 100644
+index b6b4e1cf0339..d9b9aaf78b01 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -1292,11 +1292,11 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 		isotp_create_fframe(cf, so, ae);
+@@ -404,8 +404,8 @@ static u8 padlen(u8 datalen)
+ 	return plen[datalen];
+ }
  
- 		if (isotp_bc_flags(so) == CAN_ISOTP_CF_BROADCAST) {
--			/* set timer for FC-less operation (STmin = 0) */
-+			/* set timer for FC-less operation (N_As + N_Cs) */
-+			so->tx_gap = ktime_set(0, so->frame_txtime);
- 			if (so->opt.flags & CAN_ISOTP_FORCE_TXSTMIN)
--				so->tx_gap = ktime_set(0, so->force_tx_stmin);
--			else
--				so->tx_gap = ktime_set(0, so->frame_txtime);
-+				so->tx_gap = ktime_add_ns(so->tx_gap,
-+							  so->force_tx_stmin);
+-/* check for length optimization and return 1/true when the check fails */
+-static int check_optimized(struct canfd_frame *cf, int start_index)
++/* check for length optimization and return true when the check fails */
++static bool chk_optimized_fail(struct canfd_frame *cf, int start_index)
+ {
+ 	/* for CAN_DL <= 8 the start_index is equal to the CAN_DL as the
+ 	 * padding would start at this point. E.g. if the padding would
+@@ -424,33 +424,34 @@ static int check_optimized(struct canfd_frame *cf, int start_index)
+ 	return (cf->len != padlen(start_index));
+ }
  
- 			/* disable wait for FCs due to activated block size */
- 			so->txfc.bs = 0;
+-/* check padding and return 1/true when the check fails */
+-static int check_pad(struct isotp_sock *so, struct canfd_frame *cf,
+-		     int start_index, u8 content)
++/* check padding and return true when the check fails */
++static bool chk_pad_fail(struct isotp_sock *so, struct canfd_frame *cf,
++			 int start_index, u8 content)
+ {
+ 	int i;
+ 
+ 	/* no RX_PADDING value => check length of optimized frame length */
+ 	if (!(so->opt.flags & CAN_ISOTP_RX_PADDING)) {
+ 		if (so->opt.flags & CAN_ISOTP_CHK_PAD_LEN)
+-			return check_optimized(cf, start_index);
++			return chk_optimized_fail(cf, start_index);
+ 
+ 		/* no rx padding content => ignore CAN_ISOTP_CHK_PAD_DATA */
+-		return 0;
++		return false;
+ 	}
+ 
+ 	/* check datalength of correctly padded CAN frame */
+ 	if ((so->opt.flags & CAN_ISOTP_CHK_PAD_LEN) &&
+ 	    cf->len != padlen(cf->len))
+-		return 1;
++		return true;
+ 
+ 	/* check padding content */
+ 	if (so->opt.flags & CAN_ISOTP_CHK_PAD_DATA) {
+ 		for (i = start_index; i < cf->len; i++)
+ 			if (cf->data[i] != content)
+-				return 1;
++				return true;
+ 	}
+-	return 0;
++
++	return false;
+ }
+ 
+ static void isotp_send_cframe(struct isotp_sock *so);
+@@ -485,7 +486,7 @@ static int isotp_rcv_fc(struct isotp_sock *so, struct canfd_frame *cf, int ae)
+ 
+ 	if ((cf->len < ae + FC_CONTENT_SZ) ||
+ 	    ((so->opt.flags & ISOTP_CHECK_PADDING) &&
+-	     check_pad(so, cf, ae + FC_CONTENT_SZ, so->opt.rxpad_content))) {
++	     chk_pad_fail(so, cf, ae + FC_CONTENT_SZ, so->opt.rxpad_content))) {
+ 		/* malformed PDU - report 'not a data message' */
+ 		sk->sk_err = EBADMSG;
+ 		if (!sock_flag(sk, SOCK_DEAD))
+@@ -575,7 +576,7 @@ static int isotp_rcv_sf(struct sock *sk, struct canfd_frame *cf, int pcilen,
+ 		return 1;
+ 
+ 	if ((so->opt.flags & ISOTP_CHECK_PADDING) &&
+-	    check_pad(so, cf, pcilen + len, so->opt.rxpad_content)) {
++	    chk_pad_fail(so, cf, pcilen + len, so->opt.rxpad_content)) {
+ 		/* malformed PDU - report 'not a data message' */
+ 		sk->sk_err = EBADMSG;
+ 		if (!sock_flag(sk, SOCK_DEAD))
+@@ -748,7 +749,7 @@ static int isotp_rcv_cf(struct sock *sk, struct canfd_frame *cf, int ae,
+ 		WRITE_ONCE(so->rx.state, ISOTP_IDLE);
+ 
+ 		if ((so->opt.flags & ISOTP_CHECK_PADDING) &&
+-		    check_pad(so, cf, i + 1, so->opt.rxpad_content)) {
++		    chk_pad_fail(so, cf, i + 1, so->opt.rxpad_content)) {
+ 			/* malformed PDU - report 'not a data message' */
+ 			sk->sk_err = EBADMSG;
+ 			if (!sock_flag(sk, SOCK_DEAD))
 -- 
 2.53.0
 
