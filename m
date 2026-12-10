@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921729;
-	b=gAK3duTkWJA7YkIXJplPRRCv6nr/WuY50bWCtkbUj8PFoXOGnVum6XB664S5/R4ZVv1j
-	 s0K1WytbkoZwrU0BQFFb3fb+rERUvp76ZZ1/19OI2akfAwvT5bJOKMA//5QlXZYu34rvT
-	 T2iE9KbsVf0snZpm2MyHSjMhsWeam3oFLgoRtfLnACdK+tMxbb9Z4TwcssY0ksCihJSNo
-	 HiPOq7A26MV5SiD1FR5dM7+07U1t9xnTyqYupsuseYNyCISwde65uijPPLFjrDJ+OzrK4
-	 fWraQspS17mdzGXS83wUZwbeapbc/udJILhi5byJAcfSM1ZeahO9jTOQoPgL/+JAuXg==
+	t=1796921734;
+	b=WTD9N/qPGOqrQrvH/kuKNH7S+uBLcwbRpeTkSM2NmSgxPWgdlURgTflqMHZio1XaT+5r
+	 jG3Hqw55dDVN+JI27CfqMVwCL++tCebFMX7YPMCPlxGQNMeotYA5muGxL3s9G0MIF2HBC
+	 IpBzhNSOLFsWAElEeQOYBuzMNM/WC8QX/pxB/0KlEDbe/t349LrSfki4/y8goZLFaIzJG
+	 CVSmg9pS8+FcA8SAJaRbb8azaiAG4YWCJ0GqOrCvkvjGXSegmTUw2MWhFNlqeTZAz2SOH
+	 JTNQ7yXBvfKrdDFDa5pFpjEPUqddqbF4+EnSuecs+v0J2Vx0AAzDiu2EOnYU0U8HiIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921729;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=XzltDd8BiLrnyzj1amOeC3hOotDJvt2XPyhDRv/XjGM=;
-	b=OUPq4zBaccK4HetUI+Yxs6su2eQ6PTgnFtG/F9Z7Dy9RUH3UvzGjl5a9y2xDYAlG1jQp
-	 wiX8ZY19D//aKAV4y/45TS1CUbtfg1n3Vv2ytThKHZei+5THolAVPHtpGSVo5jnUoOpaV
-	 R4ZFjTaaXHxUimytmeSbN59rroPjT6N6kw8cmr80TnJuyhj75UGSki716it2Z0lhSkGcz
-	 3MlB9+x2NtdR8/gurokS7ofX+eofYMl+F73geB1clCWvoRvXVjUbF7t6sRN+ED5U7CVhK
-	 pNpArMeiJNTP36fWeoziMkymJjro+SqajaMqyKL7xseQK0xbVwruhEtIJy60/VNSl2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921734;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=N559qP37dkUFnWdstvHCWGFew14YZlw4MQeVuQUoFPI=;
+	b=VsM42wJpMTTNIgjK5edFWCvWle6cdHBqapRfeFr0hAP7hnGaS5hnz8anSjxE/b1rFj8F
+	 kImsMvc7b8muSvM3ptIL46CUnrZ/vtSZ4qyouWBDc6YGsJ5Jb3ilSAMBJ0xVEixUq7cNX
+	 vEguIatKUQt+crlSIvGO1fvTEwMQd/Jo9J9BF/wVzczFPX2B6HqacBvxXsn3M3up7dBte
+	 CsjCBYP7vBT1wZJkHOApnNerE2A+sMjGz8IWDCFdz0GuyjlR6VxaXpH/yQp13CLXZlOLi
+	 jgA2X5OKmGZ6VfL5OvPYYR8TUPFIptdtI9JATbfv/p7lqFljLDMj+xYwHCUcjPhLsUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="wtslCI/7";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rddykLGI;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F0C606A32E;
-	Thu, 10 Dec 2026 16:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F0C606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24790606A325;
+	Thu, 10 Dec 2026 16:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24790606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wtslCI/7
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rddykLGI
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 66795C026E9;
-	Thu, 10 Dec 2026 16:55:40 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id D0B921A1A1C;
+	Thu, 10 Dec 2026 16:55:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C3C6060861;
-	Thu, 10 Dec 2026 16:55:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B36711ED0046;
-	Thu, 10 Dec 2026 17:55:16 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9E8DE60861;
+	Thu, 10 Dec 2026 16:55:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 720CC11ED1318;
+	Thu, 10 Dec 2026 17:55:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921723; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=XzltDd8BiLrnyzj1amOeC3hOotDJvt2XPyhDRv/XjGM=;
-	b=wtslCI/7bqbFqtnxmQcB7sXvbq750riTDMOpLx/6m5ZhU19WA6b1K5uQV2KWcBKGRIspzP
-	KbjKJYTKc6ZxGQmKPqEd+KBN37EkzdtQeYrucXma8q/zVRm8AbJHq9DPR6zntc590egWyd
-	kX9qsDhgrqjouQX7T0WZZIWCI1d04QHh5hR8hBJPO3FzNmDZ4p4zFz3JL3pVZ/4Ar8wyr1
-	Aa2IyPpruH/2aLQNE4VV8UiM2vj5Ag+nzP/oq1sk2ALU49heHq5/MNpENZ6LAlxKCGPAws
-	HxOYxnwRCku3lKg4UKUrtsnDomjt8zFst7Vuqzu/domKqSFuaTvnDJkTxu91xg==
+	t=1796921730; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=N559qP37dkUFnWdstvHCWGFew14YZlw4MQeVuQUoFPI=;
+	b=rddykLGIkIoKMFbocDXwd3sO9m7Sl16Mt4jlvh+pNGJaA7dci7qOS8LeBGKEmoXvwBWj0R
+	D9oiQzuREA26wMYUJvahydXNDyrrEzpFcOzpIqd/zAeWJuot7cZdE4n+RcixQeW6cZGQti
+	3xJRlefdQ9yUBDSWyRHRgdlseCiL/B59Bfif9qtaPN5ApPBivjqR7V3YBUlhHjWI9sY/in
+	WueCdvIAR+L8LBIY0qQAXtfRDU8LJ0JgSO0j9L0P/mywgZiXGnNBDAnplY0IuTXK8H7+gE
+	fVpBXQJywYM7F6VSo5cX14lpjMD05zg9304bFQJ3BZLrVkgbs6GtF4yII3JCeA==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Subject: [PATCH net-next 0/4] net: dsa: lan9303: add LED support
-Date: Thu, 10 Dec 2026 17:55:03 +0100
-Message-Id: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
+Date: Thu, 10 Dec 2026 17:55:05 +0100
+Subject: [PATCH net-next 2/4] leds: trigger: netdev: flush pending sw work
+ before calling hw_control_set()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,10 +66,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2YUkpcH6K+Ihti8aKatkUymU/
- ntjPQ7DzEqKnKB0aVbK+CZNb6lgTw0NzyAPcBorkzPOW2cNT0H61rQ8YVSOCGXOYG+6vvPRnaM
- H1fSTEdNybK8kKCxYCt3+Ruf7C0P5XWnbdjZjUoiCAAAA
-X-Change-ID: 20261210-lan9303-leds-feature-605956f28f6e
+Message-Id: <20261210-lan9303-leds-feature-v1-2-9919377d2b93@bootlin.com>
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
+In-Reply-To: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
 To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -86,65 +86,43 @@ Cc: Maxime Chevalier <maxime.chevallier@bootlin.com>,
  linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
  "Paul Louvel (Schneider Eletric)" <paul.louvel@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=2274;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=1146;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=dz8hGBEbc300XyezbjmEi57v+alBXAWPiNt8e3oyH/U=;
- b=ghHW3TgzPtDLL2PS/WmaYoGFVUhA26nMoEDYLVylr/qdZpA6PkgS8h4hjBPtp0h4YYSsxMc1N
- 1Mc8Wc4fCHmDbeGzetnNf1AYImOcqrs6L0sY4tSv0V8x/03nOOlUYVJ
+ bh=aZ6NDmAS6lWaqXr87aeKJHXHUa7etSL0zkc4HVYuS4Q=;
+ b=3gVsKprZQJlINNwLTfa/Z44wuXDnOVdbYafQFOcablOpkEbeSY+0+05eEfhg6H+IRYIzm8+vP
+ w4JSbvrr28EA0skr9Yj2f6+JgMXS9Ey2WMTWQHZBQ2PklFGhFny07zd
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Before an LED was offloaded to hardware, it might have controlled via
+software and scheduled a brigthness work.
+If a driver use the same bit for enabling hardware offload or gpio for
+software control, it might execute just after hw_control_set() has been
+called, and erase the setting.
 
-This series adds support for the external port LEDs on the LAN9303 and
-LAN9354 switches.
+Disable software blink and flush any remaining work before calling
+hw_control_set().
 
-Both devices have six LED pins, three per external port. The function
-of all pins is selected by a single LED_FUN field in the LED
-Configuration Register.
-Since a preset assigns a fixed function to each pin, an individual LED
-cannot be given an arbitrary hardware function. Pins enabled through
-LED_EN are driven as LEDs; the others remain available as GPIOs.
-
-The driver exposes the pins as LED class devices and implements the
-netdev trigger hardware offload.
-LED_FUN is shared, so the driver programs a preset only when that preset
-matches the functions requested for every LED currently offloaded to
-hardware. Otherwise it declines the offload and the trigger falls back
-to software control.
-
-The last patch is a cleanup.
-
-Signed-off-by: Paul Louvel (Schneider Eletric) <paul.louvel@bootlin.com>
+Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
 ---
-Paul Louvel (4):
-      dt-bindings: net: dsa: lan9303: document LED subnodes
-      leds: trigger: netdev: flush pending sw work before calling hw_control_set()
-      net: dsa: lan9303: add LED support
-      net: dsa: lan9303: move driver under microchip/
+ drivers/leds/trigger/ledtrig-netdev.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
- .../devicetree/bindings/net/dsa/smsc,lan9303.yaml  |  76 +++
- drivers/leds/trigger/ledtrig-netdev.c              |   2 +
- drivers/net/dsa/Kconfig                            |  29 +-
- drivers/net/dsa/Makefile                           |   3 -
- drivers/net/dsa/microchip/Makefile                 |   1 +
- drivers/net/dsa/microchip/lan9303/Kconfig          |  36 ++
- drivers/net/dsa/microchip/lan9303/Makefile         |   5 +
- .../net/dsa/{ => microchip/lan9303}/lan9303-core.c |  19 +-
- drivers/net/dsa/{ => microchip/lan9303}/lan9303.h  |   1 +
- .../net/dsa/{ => microchip/lan9303}/lan9303_i2c.c  |   0
- drivers/net/dsa/microchip/lan9303/lan9303_leds.c   | 544 +++++++++++++++++++++
- .../net/dsa/{ => microchip/lan9303}/lan9303_mdio.c |   0
- include/linux/dsa/lan9303.h                        |  23 +-
- 13 files changed, 705 insertions(+), 34 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261210-lan9303-leds-feature-605956f28f6e
+diff --git a/drivers/leds/trigger/ledtrig-netdev.c b/drivers/leds/trigger/ledtrig-netdev.c
+index 870b374fd9c4..21543303a715 100644
+--- a/drivers/leds/trigger/ledtrig-netdev.c
++++ b/drivers/leds/trigger/ledtrig-netdev.c
+@@ -88,6 +88,8 @@ static void set_baseline_state(struct led_netdev_data *trigger_data)
+ 
+ 	/* Already validated, hw control is possible with the requested mode */
+ 	if (trigger_data->hw_control) {
++		led_stop_software_blink(led_cdev);
++		flush_work(&led_cdev->set_brightness_work);
+ 		led_cdev->hw_control_set(led_cdev, trigger_data->mode);
+ 
+ 		return;
 
-Best regards,
---  
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+-- 
+2.56.1
 
