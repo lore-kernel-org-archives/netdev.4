@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866242;
-	b=uvesJu1PssQ2su2zRZUhbNguoq2AfR4q9qJaJ23Dyf9fBBEIdKW+xaiBrxAbSALwnbAd
-	 9PjG3Gv7zCUMuFa+iZxza+CEgv4y9kBO4feWCZlAK/hzRoVQH9dQHnV9JXRYpjj/mpwpw
-	 ig79t9F95/rHJeMz8dBsyQIor2W4rXuFxe7neBG2Rt51hCKPTMZ8W7E+kR9f1TrvBtXHJ
-	 txLTexJ9XLa6MwZcK1d097v3IwPiSYaw/Nju9duFaIHfLwaUqSu6c6okJOsBklgc0BVlb
-	 qFKcuCAjJ5YmwsTR0/U8CHFx/K3hUAYUOtq83o+7MRA8JgjywzVhP3CZdDkTSCL5STA==
+	t=1796866246;
+	b=ZJjxuJvl/nvY1KXK/Cak3JeMCNCKleNB4F2dUhUfSJm9ZDpcppq5CM/4An/QoPMU/E5I
+	 D94pGuHsUJocUMZYKq7+DwLa9+n9J/5iyyHg30P5SqQcURv1IlWvLAkUn2wY7EXm6APTn
+	 oY5FaFE0P6IYhXwjg8Fh8vVxNhYJhPpKvsoBzdAbkl6eMTukDSLEIRMdRuNF7MNZ3CvfX
+	 4+zEBTH03eUr79rOUrMJBUZWEe4ZczgkOrng5CrLX8K+mLYmJ+TFpHZgXmp2AT39dMc+b
+	 IbshWWrvlUFgA39lUxIyiSrwn1DoYyxP/P9rRbdh4ZhXbJV9pmqHN+JiRArOnA2IDyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866246;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=NBRxwcylunMpyXWedzNR0ii+wIvcpPvCMEpBNN/6Wyw=;
-	b=RURgSB0a/XPsVv+ZQcuKqumx9e3fKmmrp6M2yxPtS0Ph66wDsCTDAlbXAbbzirNSNGL7
-	 0z/HMUzYYBRdxtTCOva8v2klN5P4w4Vuf8LP7900iOvi8uhXFRH+EYw+Z8TKZEU0Ye2Ja
-	 C8l2KKeXn8RchwDzLRkR9J2Mbz4GxVJkHQb9ih8ebMiaYXGIXI57ZAP3ldVIGKI914QMI
-	 pCBQwQ0RBU5qC34Wwz3yb41c4HGS7EfdqR5X/PkfDY9LDMcHPMiTAVHnDxTwWa5JJ51B3
-	 7u/3Qs1G6voUdEO1W4xXV9dNkuef2l8yx7L+N3wLA6c4PD13DEUxUwW2bx7yQWDPAZQ==
+	bh=XUi9ekU8BHnLi4WglNVjwtgdRosz8xnkOzAoZ5uPN1w=;
+	b=yGq1IkxtBRBscdmQylEVkgH2ooEyqS4/hxJ2Uh1mdy3kZOuZQ4Gon5juPY3umpe/XgYu
+	 XhGYMXTslLUWDLYLNHxDZyBpGZ0q5Id5rTHerFufppKKWXilr5NHZbPxlhKyB2xbFPEiv
+	 k+rZU/nv8ISC0ZuOMqlSQTcieLg+sTXw1RGDtPS27UTxE2i3xx2Vs8/T1oPHmpOVkUma8
+	 ft5aYlJlqHQNuHMF0LSTOKIiAGl7qWF3udi6uuGPrdTb//076OkMLw36Skp49nV4YVYBz
+	 /6XarOcAcxkzLiOGSSmOEMuka6DDG1bmPHQ5zdsIPIo8WqwRbTFvHpDN57SFfcyG3Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YIMWLMHS;
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1wNCy8p;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C2C606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:30:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C2C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E3C606A323
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E3C606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YIMWLMHS
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-537548d4bc0so29395461cf.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:30:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1wNCy8p
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f33438950so287149485a.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:30:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796866241; x=1797471041; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796866244; x=1797471044; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NBRxwcylunMpyXWedzNR0ii+wIvcpPvCMEpBNN/6Wyw=;
-        b=YIMWLMHSuf/Z9ftCDSf24zsD0Nd6xsWBA7XfoTEihb/se5ETbsm705SOlOCZU0uMgg
-         xVQaemHiYDEMJbSQCDoR6g8KmtgGR/Yn/BB/QcpP2knVsswmKOKb9NYSGtVLMororcsk
-         x5QIqR2nOgcSk0nRcvYLNrJcKxvO1nr56bXjeVzb8iy+5C4bPGffn+XZVlyQo5hzjOTI
-         hJN2meynWF5ohxpQsWXwII78UfaTMtfb2WWNP7Hshc+5iu9ucaB8TdITuvr8U5iVh7Eb
-         TxUOTNCEUGywoqt2tq8y9+YinyWMdotAS7lJKMNjp1jTukeWUssHmYzI1BRDNrsA4SzJ
-         RTOA==
+        bh=XUi9ekU8BHnLi4WglNVjwtgdRosz8xnkOzAoZ5uPN1w=;
+        b=Z1wNCy8pPmIdQUNHMcKrmuS5TKDS8jiK+YIJOK0RgsEvpz4TIQhKNPnyMj/Fwna39O
+         clHoSxyj7AdJgeeNMVCZQO9Tej6+MMsUYqp8v3LdWpw28UrwMg66GU9kSHzcPQVHWWyH
+         VkhTN9OMdfxDX0HUpnoiuQE5D3xFoApyGmTbjLYNNY0XVLvIMrX/6wDoCBDEVIpZrZO0
+         r7wOA2Rf5YU1/3em2avzkTMGgTFTZNk15ggxEmkyyg0/HqPwDkBqom0nWVl8OCbPUW5D
+         phmRXgI3Ni7k+Dlot4BxcLakW4Wt7fX3WX8vsG667/M2ds1vKU/enp9GAEyji51kVczy
+         lmXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796866241; x=1797471041;
+        d=1e100.net; s=20260707; t=1796866244; x=1797471044;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NBRxwcylunMpyXWedzNR0ii+wIvcpPvCMEpBNN/6Wyw=;
-        b=Ki62L35I+78Y+pFgNNv2mFzvkoFbgYQvq1R7qdoSffzyuK5/Nz7vhej/7QFQYyc5m8
-         wBfwT1rTG0y1w0nypeldSZ1DPLYBjCCg+jzIhNutkB89lnMB2vm9Sv4rlD4UQ74uYHcN
-         cctwvfqPs2H7nQkm766XMrNcdZsNuEwOK1tCCZ5cLQSWP/tAXaYsCMn2bTrsUjbzYl/O
-         tEDEke2COMXhQypeP3BQX/to+tiURg88l/ZQnVlUOYhD3A0dch6qRZpEEnpuQeFskyP6
-         z205+JX9HgQVuz5u4zZOnEDBv1eE6JXVWl9JwGCo1mDRcXFVtfvn+lJ3fYVYRPehGmRc
-         4BQA==
-X-Forwarded-Encrypted: i=1; AL+hErHQA7DdokBGkU20tpjKh3ZJtvS8ef8eOrSOAv8dgtaDj8r3YYeLOtjRg22voCR/SFwx1tBD9wg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZW2uyedZjgbQ+VuiFx4wjRRxDRJGg3YaypAB8ECgAXL19+3OW
-	HeL1Bt5gzRz+PGw5AsTqYrUSGuqbN0Y84p2V1acuRxuhRvsVchQ+eXnwj6oSmtsUOiZoDmT6E52
-	JMv3pf/CB3A==
-X-Received: from qtog4.prod.google.com ([2002:ac8:4684:0:b0:55e:29c9:8a2f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:4c6:b0:538:10e7:da7f
- with SMTP id d75a77b69052e-55e7da59662mr69695841cf.46.1796866240607; Wed, 09
- Dec 2026 17:30:40 -0800 (PST)
-Date: Wed,  9 Dec 2026 20:30:06 -0500
-In-Reply-To: <20261201221556.251018-7-bharat@chelsio.com>
+        bh=XUi9ekU8BHnLi4WglNVjwtgdRosz8xnkOzAoZ5uPN1w=;
+        b=xD4RWRLBaH1aGp9Y4Zxr3sLXK+Ia4wongIlVQZz1mnhyAyINxeh5vUQo5LHE1fJmI3
+         F+RmjpYluINBxD7reCyUcFZkVCxOiIJQtx2DoWJNOn/YUxU2yfvcgj1RZWyhnL/55krY
+         ZhYWpoX9zW2uOJbRj6UFOCOindErp51s5S/KYBomSNcj7OphF1nXS5JHCI7UZO1PD2ux
+         hGWYgFyNuyua+I7IIpx5X3AnTeUco0V+bNja4wmHqCx7noki1HuBJ4bqgGhJGE0Pib9n
+         rm5oxgjuWurhSQNnSU2B7ywGviihZmBPGC7nmIauhZc6rF9FmZsOok2Epg82lf2MYJTA
+         fp9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHtIZAv+jTaycRQzApxvEP0ecrkjv5g/40dkJpRDorQ2kGQjl3i0NPdeaEoNFxKp/cN6pOGkeQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GD185xFjB8Wvh54xALEnenltR0uFQ1DIECyhJma/+y0hB9oNj
+	Hlq4gpCm+IdjnR9jd6Wyd1cZkAaOQH4xtvJoiO5SbOck9yUUPM4WEDhBXujpKSW8rh4T9cDvBvU
+	Xk+6q0mBI8Q==
+X-Received: from qkay18.prod.google.com ([2002:a05:620a:a092:b0:945:d798:e6f4])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2586:b0:949:5fee:afc6
+ with SMTP id af79cd13be357-94ac2ea257cmr828854885a.63.1796866243927; Wed, 09
+ Dec 2026 17:30:43 -0800 (PST)
+Date: Wed,  9 Dec 2026 20:30:41 -0500
+In-Reply-To: <20261201221556.251018-12-bharat@chelsio.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,10 +79,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261201221556.251018-7-bharat@chelsio.com>
+References: <20261201221556.251018-12-bharat@chelsio.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210013007.2815080-1-willemb@google.com>
-Subject: Re: [PATCH net-next v6 06/12] cxgb4: update PTP register access for T7
+Message-ID: <20261210013041.2821896-1-willemb@google.com>
+Subject: Re: [PATCH net-next v6 11/12] cxgb4: extend debugfs support for T7 adapters
 From: Willem de Bruijn <willemb@google.com>
 To: bharat@chelsio.com
 Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, davem@davemloft.net, 
@@ -93,342 +93,343 @@ Content-Type: text/plain; charset="UTF-8"
 This is an AI-generated review of your patch. The human sending this
 email has considered the AI review valid, or at least plausible.
 ---
---- Patch [6]: [PATCH net-next v6 06/12] cxgb4: update PTP register access for T7 ---
-commit 0a32f588d35f7b75e4196c2c0a48eb65225cde62
+--- Patch [11]: [PATCH net-next v6 11/12] cxgb4: extend debugfs support for T7 adapters ---
+commit c1cf32af52d56f84c8a190243ed56b56e401ef38
 Author: Potnuri Bharat Teja <bharat@chelsio.com>
 
-cxgb4: update PTP register access for T7
+cxgb4: extend debugfs support for T7 adapters
 
-This patch picks the T7 location of the Tx timestamp registers and the
-PTP clock sum register based on chip version. PTP register accesses and
-firmware PTP commands now use pi->lport. It also switches the Tx PTP
-classifier to ptp_classify_raw(), limits Tx timestamping to immediate
-work requests, and adds length checks on the receive side.
+This commit extends the cxgb4 debugfs support to T7. It adds a core_N
+directory per uP core for the CIM LA, CIM queue and devlog files, plus the
+T7 IBQ/OBQ and trace4..trace7 files. Each debugfs file now gets a struct
+t4_linux_debugfs_data (adapter, core and per file data) instead of an
+encoded adapter pointer, and the patch also changes the T7 trace RSS
+register selection and the L2T loopback port.
 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
-> index cbd06d9b95d4e..abc817525f0c6 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
-> @@ -54,17 +54,15 @@
->   * cxgb4_ptp_is_ptp_tx - determine whether TX packet is PTP or not
->   * @skb: skb of outgoing ptp request
->   *
-> + * Return: true if @skb is an untagged IPv4/UDP PTP event message, the only
-> + * kind whose looped back copy cxgb4_ptp_is_ptp_rx() recognises.
->   */
->  bool cxgb4_ptp_is_ptp_tx(struct sk_buff *skb)
->  {
-> -	struct udphdr *uh;
-> +	unsigned int ptp_class = ptp_classify_raw(skb);
->  
-> -	uh = udp_hdr(skb);
-> -	return skb->len >= PTP_MIN_LENGTH &&
-> -		skb->len <= PTP_IN_TRANSMIT_PACKET_MAXNUM &&
-> -		likely(skb->protocol == htons(ETH_P_IP)) &&
-> -		ip_hdr(skb)->protocol == IPPROTO_UDP &&
-> -		uh->dest == htons(PTP_EVENT_PORT);
-> +	return (ptp_class & (PTP_CLASS_PMASK | PTP_CLASS_VLAN)) ==
-> +	       PTP_CLASS_IPV4;
-
-[Severity: High]
-[Finding: main-1-2]
-[Sources: opus-5-5]
-Do the Tx and Rx classifiers really match? The kernel-doc above says
-cxgb4_ptp_is_ptp_tx() accepts only packets whose looped back copy
-cxgb4_ptp_is_ptp_rx() recognises, but there seem to be two gaps.
-
-ptp_classify_raw() only checks the UDP destination port (319).
-cxgb4_ptp_is_ptp_rx() also requires the source port:
-
-    return uh->dest == htons(PTP_EVENT_PORT) &&
-           uh->source == htons(PTP_EVENT_PORT);
-
-ptp_classify_raw() also looks only at skb data. An skb with a
-hardware-accelerated VLAN tag (skb_vlan_tag_present()) is therefore
-classified as PTP_CLASS_IPV4 without PTP_CLASS_VLAN. cxgb4_eth_xmit()
-then still inserts the tag on the wire:
-
-    if (skb_vlan_tag_present(skb)) {
-        q->vlan_ins++;
-        cntrl |= TXPKT_VLAN_VLD_F | TXPKT_VLAN_V(skb_vlan_tag_get(skb));
-
-If the looped back copy keeps the 802.1Q header in its data,
-cxgb4_ptp_is_ptp_rx() rejects it at the eth->h_proto != htons(ETH_P_IP)
-check.
-
-In both cases t4_ethrx_handler() never calls t4_tx_hststamp(), so
-adap->ptp_tx_skb is never released. After that, every later PTP event
-packet on any port of the adapter hits this check in cxgb4_eth_xmit():
-
-    if (adap->ptp_tx_skb)
-        goto out_free;
-
-The slot is only cleared again by cxgb4_ptp_stop() on PCI remove.
-
-Once hardware timestamping is enabled on a port, an unprivileged user
-can reach this state. They set SOF_TIMESTAMPING_TX_HARDWARE on a UDP
-socket and send a PTP-shaped payload to port 319 from an ephemeral
-source port.
-
-The source port mismatch existed before this patch. The commit message,
-though, says a failed transmit no longer leaves adap->ptp_tx_skb set and
-blocking later PTP packets. Should cxgb4_ptp_is_ptp_tx() also check the
-UDP source port and skb_vlan_tag_present(), so the two sides actually
-agree?
-
->  }
->  
->  bool is_ptp_enabled(struct sk_buff *skb, struct net_device *dev)
-
-[ ... ]
-
-> @@ -99,16 +110,23 @@ bool cxgb4_ptp_is_ptp_rx(struct sk_buff *skb)
->  void cxgb4_ptp_read_hwstamp(struct adapter *adapter, struct port_info *pi)
->  {
-
-[ ... ]
-
->  	skb_ts->hwtstamp = ns_to_ktime(tx_ts);
->  	skb_tstamp_tx(adapter->ptp_tx_skb, skb_ts);
->  	dev_kfree_skb_any(adapter->ptp_tx_skb);
-
-[Severity: High]
-[Finding: main-5-13]
-[Sources: opus-5-5]
-This is a pre-existing issue and was not introduced by this patch. Since
-cxgb4_ptp_read_hwstamp() and cxgb4_ptp_is_ptp_rx() are both being
-reworked, though: can two NAPI contexts free adapter->ptp_tx_skb at the
-same time?
-
-t4_tx_hststamp() checks the adapter-wide pointer without ptp_lock:
-
-    if (!is_t4(adapter->params.chip) && adapter->ptp_tx_skb) {
-        cxgb4_ptp_read_hwstamp(adapter, pi);
-
-cxgb4_ptp_read_hwstamp() then uses and frees the skb before it takes
-the lock to clear the pointer:
-
-    skb_tstamp_tx(adapter->ptp_tx_skb, skb_ts);
-    dev_kfree_skb_any(adapter->ptp_tx_skb);
-    spin_lock(&adapter->ptp_lock);
-    adapter->ptp_tx_skb = NULL;
-
-t4_ethrx_handler() runs per rx queue, and cxgb4_ptp_is_ptp_rx()
-recognises the loopback only by its UDP ports. Take this case: the real
-looped back copy is handled on port A. At the same moment, on another
-CPU, port B handles a frame from the network with sport == dport == 319.
-Port B has ptp_enable set with, for example, HWTSTAMP_FILTER_ALL, so the
-frame arrives as a plain CPL_RX_PKT. Both contexts can pass the unlocked
-check.
-
-Would the second context then use and free an skb that is already freed?
-Or, if the first one has already cleared the pointer, would it call
-skb_hwtstamps(NULL)?
-
-[ ... ]
-
-> @@ -179,11 +197,11 @@ int cxgb4_ptp_redirect_rx_packet(struct adapter *adapter, struct port_info *pi)
->  	c.op_to_portid = cpu_to_be32(FW_CMD_OP_V(FW_PTP_CMD) |
->  				     FW_CMD_REQUEST_F |
->  				     FW_CMD_WRITE_F |
-> -				     FW_PTP_CMD_PORTID_V(pi->port_id));
-> +				     FW_PTP_CMD_PORTID_V(pi->lport));
->  
->  	c.retval_len16 = cpu_to_be32(FW_CMD_LEN16_V(sizeof(c) / 16));
->  	c.u.init.sc = FW_PTP_SC_RDRX_TYPE;
-> -	c.u.init.txchan = pi->tx_chan;
-> +	c.u.init.txchan = pi->lport;
-
-[Severity: Medium]
-[Finding: main-1-1]
-[Sources: opus-5-5]
-Is pi->lport the right value for c.u.init.txchan? The firmware ABI header
-names this byte as a TX channel:
-
-    struct fw_ptp_init {
-        __u8   sc;
-        __u8   txchan;
-        ...
-
-On T7 the driver keeps the two values separate. t4_init_portinfo() does:
-
-    pi->tx_chan = t4_get_tp_port_chan(pi->adapter, port);
-    pi->lport = port;
-
-t4_get_tp_port_chan() returns the port index only up to T6:
-
-    if (CHELSIO_CHIP_VERSION(adap->params.chip) <= CHELSIO_T6)
-        return pidx;
-
-    return adap->params.tp.channel_map[pidx];
-
-On a T7 port whose channel_map entry differs from its index, the Rx
-redirect command would carry the port number where the header says a TX
-channel is expected.
-
-The commit message says this is intended ("as does the channel of the Rx
-redirect command") but gives no reason. If T7 firmware does expect the
-logical port here, could the commit message explain why, or could the
-field be renamed?
-
->  	c.u.init.absid = cpu_to_be16(receive_q->rspq.abs_id);
->  
->  	err = t4_wr_mbox(adapter, adapter->mbox, &c, sizeof(c), NULL);
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
-> index 71d9368106962..b33ded33a9f26 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
-> @@ -1529,13 +1529,18 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
->  #endif /* CHELSIO_TLS_DEVICE */
->  
->  	qidx = skb_get_queue_mapping(skb);
-> +	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
-> +
-> +	/* A PTP packet is timestamped only if it fits in an immediate work
-> +	 * request: the timestamp is read back through adap->ptp_tx_skb, which
-> +	 * the SGL path would orphan and keep mapped.
-> +	 */
-> +	if (ptp_enabled && (skb_is_gso(skb) || !is_eth_imm(skb, chip_ver)))
-> +		ptp_enabled = false;
+> Extend the debugfs support for T7 and its multiple uP cores.
 
 [Severity: Medium]
 [Finding: main-1-0]
 [Sources: opus-5-5]
-This isn't a bug, but this T7 patch also carries several fixes for T5/T6
-adapters already in the field, and none of them has a Fixes: tag:
+The commit message covers the per core CIM, devlog and queue files, the T7
+trace RSS registers and the L2T loopback change. Should it also describe
+the other functional changes in the diff? These are not mentioned:
 
-  - The PTP Tx slot is now claimed after the credit and cxgb4_map_skb()
-    checks. Before, NETDEV_TX_BUSY or a mapping failure left
-    adap->ptp_tx_skb set for good.
+  - a new T7 MPS TCAM read path and indirect MPS_T5_CLS_SRAM_H_A reads in
+    mps_tcam_show(), with iteration now bounded by
+    params.arch.mps_tcam_size
+  - new T7 "PM RX Cache Stats" in pm_stats_show()
+  - new trace4..trace7 files
+  - reworked edc/mc/hma files (MC_SPLIT_F gating of mc1, the T6 hma size
+    switched from EXT_MEM1_SIZE_G() to EXT_MEM_SIZE_G(), and
+    MA_HOST_MEMORY_BAR_A on T7)
+  - the tids label "EOTID" becoming "UOTID" on all chips, and HPFTID now
+    shown only on chips newer than T5
+  - the mbox owner string "unknown" becoming "FW Deferred"
+  - the T6 cim_la row count dropping by one, along with the "+1" comment
+  - mem_region_show() switching to u64 and a wider format
+  - a NULL adapter->clipt check in clip_tbl_show()
 
-  - PTP packets no longer take the SGL path. That path calls
-    skb_orphan(), so skb_tstamp_tx() found no socket.
+Several of these change the output on existing T4 to T6 adapters, not only
+on T7. The diff also has a lot of unrelated whitespace and declaration
+reordering. Could this be split into smaller patches?
 
-  - cxgb4_ptp_is_ptp_rx() now has bounds and protocol checks before it
-    parses received data.
-
-  - T5_PORT_REG() Tx timestamp reads and FW_PTP_CMD port IDs now use
-    lport instead of port_id. The two differ when params.portvec is
-    sparse.
-
-This patch also depends on T7-only symbols (T7_PORT_REG,
-T7_MAC_PORT_TX_TS_VAL_*, MAC_PTP_SUM_LO_A, CHELSIO_T7), so these fixes
-can't be backported on their own.
-
-Could they be split out as separate patches for net, with Fixes: tags?
-
-> +
->  	if (ptp_enabled) {
-> -		if (!(adap->ptp_tx_skb)) {
-> -			skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
-> -			adap->ptp_tx_skb = skb_get(skb);
-> -		} else {
-> +		if (adap->ptp_tx_skb)
->  			goto out_free;
-> -		}
->  		q = &adap->sge.ptptxq;
->  	} else {
->  		q = &adap->sge.ethtxq[qidx + pi->first_qset];
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
+> index 2fbd6438652ec..84e3ca467bd77 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
 
 [ ... ]
 
-> @@ -1581,6 +1585,12 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
->  		goto out_free;
+> @@ -791,6 +909,61 @@ static int pm_stats_show(struct seq_file *seq, void *v)
+>  		seq_printf(seq, "Rx latency    %10u  %20llu\n",
+>  			   rx_cnt[i], rx_cyc[i]);
 >  	}
->  
-> +	/* Claim the PTP Tx slot only once nothing can fail any more */
-> +	if (ptp_enabled) {
-> +		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
-> +		adap->ptp_tx_skb = skb_get(skb);
+> +
+> +	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
+> +		u32 stats[T7_PM_RX_CACHE_NSTATS];
+> +
+> +		t4_pmrx_cache_get_stats(adap, stats);
+> +
+> +		i = 0;
+> +		seq_puts(seq, "\n\nPM RX Cache Stats\n");
+
+[ ... ]
+
+> +		seq_printf(seq, "%-40s    %u\n", "Write Overflow Eviction",
+> +			   stats[i++]);
+> +		seq_printf(seq, "%-40s    %u\n", "Read Overflow Eviction",
+> +			   stats[i++]);
 > +	}
+>  	return 0;
+>  }
+
+[Severity: Low]
+[Finding: main-2-6]
+[Sources: opus-5-5]
+t4_pmrx_cache_get_stats() fills all T7_PM_RX_CACHE_NSTATS (27) entries:
+
+	for (i = 0, j = 0; i < T7_PM_RX_CACHE_NSTATS / 3; i++, j += 3) {
+
+but only 25 of them are printed here. Are stats[25] and stats[26] meant to
+be skipped? If they are reserved, a comment saying so would help.
+
+[ ... ]
+
+> @@ -1411,18 +1617,13 @@ static unsigned int xdigit2int(unsigned char c)
+>  static ssize_t mps_trc_write(struct file *file, const char __user *buf,
+>  			     size_t count, loff_t *pos)
+>  {
+> -	int i, enable, ret;
+> -	u32 *data, *mask;
+> -	struct trace_params tp;
+> -	const struct inode *ino;
+> -	unsigned int trcidx;
+> +	struct t4_linux_debugfs_data *d = file_inode(file)->i_private;
+> +	struct adapter *adap = d->adap;
+> +	unsigned int trcidx = d->data;
+>  	char *s, *p, *word, *end;
+> -	struct adapter *adap;
+> -	u32 j;
+> -
+> -	ino = file_inode(file);
+> -	trcidx = (uintptr_t)ino->i_private & 3;
+> -	adap = ino->i_private - trcidx;
+> +	struct trace_params tp;
+> +	u32 *data, *mask, j, reg;
+> +	int i, enable, ret;
+>  
+>  	/* Don't accept input more than 1K, can't be anything valid except lots
+>  	 * of whitespace.  Well, use less.
 
 [Severity: High]
-[Finding: main-5-12]
+[Finding: main-6-12]
 [Sources: opus-5-5]
-This isn't a bug introduced by this patch, but moving the claim down
-widens an existing window. Does the PTP path in cxgb4_eth_xmit() always
-run under adap->ptp_lock?
+This isn't a bug introduced by this patch, but since this function is
+being reworked: what happens on a zero-length write?
 
-t4_start_xmit() decides whether to take the lock from one call to
-is_ptp_enabled():
+mps_trc_write() only rejects count > 1024, and vfs_write() passes
+count == 0 through to ->write():
 
-    if (is_ptp_enabled(skb, dev)) {
-        struct adapter *adap = netdev2adap(dev);
-        netdev_tx_t ret;
+	if (count > 1024)
+		return -EFBIG;
+	p = s = kzalloc(count + 1, GFP_USER);
+	...
+	if (s[count - 1] == '\n')
+		s[count - 1] = '\0';
 
-        spin_lock(&adap->ptp_lock);
+With count == 0, doesn't this read s[-1], one byte before the kzalloc(1)
+object, and then write to it if that byte happens to be '\n'?
 
-cxgb4_eth_xmit() then calls it a second time:
+mbox_write() in the same file rejects !count. With trace4..trace7 added on
+T7, more files now reach this handler.
 
-    bool ptp_enabled = is_ptp_enabled(skb, dev);
+[ ... ]
 
-pi->ptp_enable is a plain bool, and cxgb_hwtstamp_set() writes it with
-no synchronisation against the transmit path. If the flag flips from
-false to true between the two reads, this skb takes the PTP path without
-ptp_lock. Meanwhile another CPU may be sending on adap->sge.ptptxq with
-the lock held.
-
-If that happens, both CPUs could see adap->ptp_tx_skb == NULL and write
-a WR at the same ptptxq pidx. Both would advance the ring and ring the
-doorbell at the same time. Both would also store skb_get() into
-adap->ptp_tx_skb, so one reference leaks.
-
-The claim now comes after reclaim_completed_tx(), calc_tx_flits() and
-cxgb4_map_skb(), so the gap between the NULL check and the claim is
-larger than before. Could is_ptp_enabled() be evaluated once and the
-result passed down to cxgb4_eth_xmit()?
-
-> +
->  	wr_mid = FW_WR_LEN16_V(DIV_ROUND_UP(flits, 2));
->  	if (unlikely(credits < ETHTXQ_STOP_THRES)) {
->  		/* After we're done injecting the Work Request for this
-> @@ -3509,7 +3519,15 @@ static noinline int t4_systim_to_hwstamp(struct adapter *adapter,
+> @@ -1755,8 +2005,19 @@ static int mps_tcam_show(struct seq_file *seq, void *v)
+>  			tcamx = t4_read_reg64(adap, MPS_CLS_TCAM_X_L(idx));
+>  		}
 >  
->  	data = skb->data + sizeof(*cpl);
->  	skb_pull(skb, 2 * sizeof(u64) + sizeof(struct cpl_rx_mps_pkt));
-> -	offset = ETH_HLEN + IPV4_HLEN(skb->data) + UDP_HLEN;
+> -		cls_lo = t4_read_reg(adap, MPS_CLS_SRAM_L(idx));
+> -		cls_hi = t4_read_reg(adap, MPS_CLS_SRAM_H(idx));
+> +		/* t7b changes MPS_T5_CLS_SRAM_H_A to indirect register */
+> +		if (is_t7(adap->params.chip)) {
+> +			u32 tmp_ctl = 0;
 > +
-> +	if (skb->len < ETH_HLEN)
-> +		return RX_PTP_PKT_ERR;
-> +
-> +	/* IEEE 802.3 PTP carries the PTP message right after the MAC header */
-> +	if (((struct ethhdr *)skb->data)->h_proto == htons(ETH_P_1588))
-> +		offset = ETH_HLEN;
-> +	else
-> +		offset = ETH_HLEN + IPV4_HLEN(skb->data) + UDP_HLEN;
+> +			tmp_ctl |= SRAMWRN_V(0) |
+> +				SRAMINDEX_V(idx & SRAMINDEX_M);
+> +			t4_write_reg(adap, MPS_T5_CLS_SRAM_H_A, tmp_ctl);
+> +			cls_lo = t4_read_reg(adap, MPS_T5_CLS_SRAM_L_A);
+> +			cls_hi = t4_read_reg(adap, MPS_T5_CLS_SRAM_H_A);
+> +		} else {
+> +			cls_lo = t4_read_reg(adap, MPS_CLS_SRAM_L(idx));
+> +			cls_hi = t4_read_reg(adap, MPS_CLS_SRAM_H(idx));
+> +		}
+
+[Severity: Low]
+[Finding: main-5-11]
+[Sources: opus-5-5]
+This SRAM read and the new T7 TCAM read above both select an index and
+then read data, with no lock held:
+
+	t4_write_reg(adap, MPS_CLS_TCAM_DATA2_CTL_A, ctl);
+	val = t4_read_reg(adap, MPS_CLS_TCAM0_RDATA1_REQ_ID1_A);
+
+What stops another reader from changing the index between the select
+write and the data reads?
+
+The seq_file mutex only serialises readers of one open file.
+cudbg_collect_tcam_index() in cudbg_lib.c uses the same registers and also
+takes no lock.
+
+Could a second reader of mps_tcam, or an ethtool dump, make this print one
+entry's MAC/mask together with another entry's VLD/PF/VF/port map?
+
+[ ... ]
+
+> @@ -3754,32 +4044,175 @@ DEFINE_SHOW_ATTRIBUTE(tp_stats);
+>  
+>  /* Add an array of Debug FS files.
+>   */
+> -void add_debugfs_files(struct adapter *adap,
+> -		       struct t4_debugfs_entry *files,
+> -		       unsigned int nfiles)
+> +static void create_debugfs_file_entry(struct t4_linux_debugfs_entry *f,
+> +				      const char *name,
+> +				      const struct file_operations *ops,
+> +				      umode_t mode, unsigned char data)
+>  {
+> -	int i;
+> +	f->name = name;
+> +	f->ops = ops;
+> +	f->mode = mode;
+> +	f->data = data;
+> +}
+
+[Severity: Low]
+[Finding: main-2-7]
+[Sources: opus-5-5]
+This isn't a bug, but the "Add an array of Debug FS files." comment now
+sits above create_debugfs_file_entry(), which only fills in a single
+entry.
+
+Also, t4_read_cim_ibq() and t4_read_cim_obq() are removed, but
+cudbg_read_cim_ibq() and cudbg_read_cim_obq() in cudbg_lib.c still have
+comments naming them:
+
+	/* t4_read_cim_ibq will return no. of read words or error */
+	/* t4_read_cim_obq will return no. of read words or error */
+
+[ ... ]
+
+> +static void add_debugfs_files_multicore(struct adapter *adap)
+> +{
+> +	static struct t4_linux_debugfs_entry common_files[] = {
+>  		{ "cim_la", &cim_la_fops, 0400, 0 },
+>  		{ "cim_pif_la", &cim_pif_la_fops, 0400, 0 },
+>  		{ "cim_ma_la", &cim_ma_la_fops, 0400, 0 },
+>  		{ "cim_qcfg", &cim_qcfg_fops, 0400, 0 },
+> -		{ "clk", &clk_fops, 0400, 0 },
+>  		{ "devlog", &devlog_fops, 0400, 0 },
+> +	};
+> +	static struct t4_linux_debugfs_entry t4_files[] = {
+> +		{ "ibq_tp0", &cim_ibq_fops, 0400, 0 },
+> +		{ "ibq_tp1", &cim_ibq_fops, 0400, 1 },
+> +		{ "ibq_ulp", &cim_ibq_fops, 0400, 2 },
+> +		{ "ibq_sge", &cim_ibq_fops, 0400, 3 },
+> +		{ "ibq_pcie", &cim_ibq_fops, 0400, 4 },
+> +		{ "ibq_ncsi", &cim_ibq_fops, 0400, 5 },
 
 [Severity: Medium]
-[Finding: main-1-4]
+[Finding: main-1-1]
 [Sources: opus-5-5]
-Does this handle frames that are neither ETH_P_1588 nor untagged IPv4?
-Only the MAC header length is checked, and the return value of
-skb_pull() is still unchecked. Every frame whose EtherType isn't
-ETH_P_1588 is parsed as untagged IPv4.
+On T4 to T6, qids 3 and 4 used to be exposed as ibq_sge0 and ibq_sge1. Is
+qid 4 really the PCIe queue on those chips? The non-T7 table in
+cim_qcfg_show() still names it SGE1:
 
-A frame of exactly ETH_HLEN bytes passes the new check, and IPV4_HLEN()
-then reads skb->data[14], one byte past skb->len.
+	static const char * const qname[] = {
+		"TP0", "TP1", "ULP", "SGE0", "SGE1", "NC-SI",
+		...
 
-Now take a VLAN-tagged L2 PTP frame (h_proto 0x8100) whose tag is still
-in the CPL_RX_MPS_PKT payload. Byte 14 is the high byte of the TCI, so
-VID bits 11:8 end up as the IHL, and offset can grow to 14 + 60 + 8.
-This check then rejects valid 60-64 byte Sync and Delay_Req frames:
+If so, ibq_pcie dumps the SGE1 inbound queue on T4 to T6. The same
+renaming is in t5_files.
 
-    if (skb->len < offset + OFF_PTP_SEQUENCE_ID + sizeof(short))
-        return RX_PTP_PKT_ERR;
+Separately, t4_setup_debugfs() now creates "mc0" on T4, where the old
+else branch created "mc":
 
-t4_rx_hststamp() then frees those frames and counts them as rx_drops.
-IPv6 frames with a non-zero traffic class nibble look like they are
-misparsed the same way.
+	case CHELSIO_T4:
+	case CHELSIO_T5:
+		val = t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A);
+		add_debugfs_mem(adap, "mc0", MEM_MC0,
+				EXT_MEM0_SIZE_G(val));
 
-cxgb_hwtstamp_set() still accepts HWTSTAMP_FILTER_PTP_V2_EVENT and
-programs it as PTP_TS_L2_L4. In this same patch, cxgb4_ptp_is_ptp_rx()
-checks h_proto == ETH_P_IP and ETH_HLEN + sizeof(struct iphdr) before it
-reads ihl. Should t4_systim_to_hwstamp() do the same before using
-IPV4_HLEN()?
+EXT_MEM_ENABLE_F and EXT_MEM0_ENABLE_F are the same bit, and
+MA_EXT_MEMORY_BAR_A and MA_EXT_MEMORY0_BAR_A are the same register, so
+only the file name changes.
 
->  	if (skb->len < offset + OFF_PTP_SEQUENCE_ID + sizeof(short))
->  		return RX_PTP_PKT_ERR;
->
+Are these renames on pre-T7 adapters intended? The commit message does
+not mention them.
+
+[ ... ]
+
+> +	default:
+> +		for (i = 0; i < adap->params.num_up_cores; i++) {
+> +			snprintf(name, sizeof(name), "core_%u", i);
+> +			adap->debugfs_multicore[i] =
+> +				debugfs_create_dir(name, adap->debugfs_root);
+> +
+> +			if (i == 0) {
+> +				add_debugfs_files(adap, adap->debugfs_multicore[i], i,
+> +						  t7_files, ARRAY_SIZE(t7_files));
+> +			}
+> +
+> +			add_debugfs_files(adap, adap->debugfs_multicore[i], i,
+> +					  common_files, ARRAY_SIZE(common_files));
+
+[Severity: Medium]
+[Finding: main-1-3]
+[Sources: opus-5-5]
+common_files includes cim_pif_la and cim_ma_la, so every core_N directory
+gets its own copy with coreid set to N. Do those files actually return
+per core data?
+
+cim_pif_la_open() and cim_ma_la_open() never read d->coreid:
+
+	t4_cim_read_pif_la(adap, (u32 *)p->data,
+			   (u32 *)p->data + 6 * CIM_PIFLA_SIZE, NULL, NULL);
+
+t4_cim_read_pif_la() and t4_cim_read_ma_la() only access the adapter
+global CIM_DEBUGCFG_A and LA data registers. That means every
+core_N/cim_pif_la shows the same data.
+
+Each copy also reaches the same unserialised sequence in
+t4_cim_read_pif_la():
+
+	cfg = t4_read_reg(adap, CIM_DEBUGCFG_A);
+	if (cfg & LADBGEN_F)
+		t4_write_reg(adap, CIM_DEBUGCFG_A, cfg ^ LADBGEN_F);
+	...
+	t4_write_reg(adap, CIM_DEBUGCFG_A, cfg);
+
+If two readers overlap, can the second one save cfg after the first has
+cleared LADBGEN_F, and then restore it with the LA left disabled?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/l2t.c b/drivers/net/ethernet/chelsio/cxgb4/l2t.c
+> index 426189d6c25a9..dab34913b15c9 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/l2t.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/l2t.c
+
+[ ... ]
+
+> @@ -425,7 +426,7 @@ struct l2t_entry *cxgb4_l2t_get(struct l2t_data *d, struct neighbour *neigh,
+>  	int hash = addr_hash(d, addr, addr_len, ifidx);
+>  
+>  	if (neigh->dev->flags & IFF_LOOPBACK)
+> -		lport = netdev2pinfo(physdev)->tx_chan + 4;
+> +		lport = netdev2pinfo(physdev)->lport + 4;
+>  	else
+>  		lport = netdev2pinfo(physdev)->lport;
+
+[Severity: Low]
+[Finding: main-1-2]
+[Sources: opus-5-5]
+This changes the L2T port programmed for loopback neighbours, which is a
+datapath change rather than a debugfs one. It only matters on T7, where
+the port init code in t4_hw.c sets the two fields differently:
+
+	pi->tx_chan = t4_get_tp_port_chan(pi->adapter, port);
+	pi->lport = port;
+
+The selftest loopback path in sge.c still uses the channel:
+
+	TXPKT_INTF_V(pi->tx_chan + 4);
+
+Does the hardware expect a channel based or a port based loopback number?
+As written, one of these two sites looks inconsistent on T7.
+
+Would this be better as a separate patch, next to the change that made
+tx_chan and lport diverge?
+
+[ ... ]
