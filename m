@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864610;
-	b=AbUmOZMUDa5sKjLfafewm50hm54Ztc2VdC9U2ChUQ+pw7aw5/d1h/MgY+wnure2lmg1G
-	 Op1DVQFJ6fNIY1K9ofTeKjvFhv3hyDQpAi1SbE8q2h9RHuJ6/41Polb11eo5LMNkGG3cw
-	 /4Mfxf+yumg0WKMBUy9LZ60nnBAWOWZBUOzGbPUBkv2kJiX5uoDVI0Ykz/Oml2wxcql81
-	 kYXDdA+E0YLUsHVORwEBD6nTAq/RZ6ZbVN+WnkwQDXI/+iwsTcGkeNcjTMYlReh/XCcUg
-	 dh12Qwez/mHVpCf9d7GtPXtk+IxOmYkAZ5uazGo3MhWLg16O+CRRKiWhWBV8Rj68dgA==
+	t=1796864676;
+	b=YB2kb2X20r4NEeeNhnaRtC3GQJV4FAeiYM61iUEeyb5Tqnp23sFu/thloLrxEBJIfL+X
+	 OHexx3UX+hh6vP5jZOfjiBHSgzscx/lGhk32ZReeMVPOOT/wNbwOZ0gNPuPko/Obh82KL
+	 fT8CnjyCxbFQBQRCsxYkYm6kNnHubNBr+Pue0NT9/UIXf2hL/H26RBoEYga/ON/fOVtL7
+	 qUiFKcE4ySVzjdvN0+sMTYGuiQ6eDujT9TmxqQWMoAhGjVFEzHibxVDIYaemCKg7WxBLx
+	 lcTbS7yVXjZUeo7w9MNJLjrxS0uVnpZsDckUTQ0NYLwHUjrC8986Du3kXNIpVtSN6Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864610;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
-	b=SY4o5STGoH/U0IJWlQMlrdqmrfuqrTQbwK5rSmFNQMMLnD7Q0K04WZ9TOoi6+NWI8vZP
-	 aTMNEwkjeXQWCOPf/HuiBnLK4W7BXSzKgL3Z416TbgpVtC5bswTLhOlhZc/30mg+rPBzh
-	 lVnEUcp1J6yp1aE31RnaClgx/Ed6eZf+UQJ1AXIHFxuXSeaJxDYtOsSrT4xZkxpcbNEv/
-	 KQXNL/XiCzaHsLv0DNtVq8rMJ50sVklJX6huFsOPUa+T7uzH3ElZp/QT47KA7ocdoEPxr
-	 E17IeStSaO5SDE3HjPM2r3IB1RMv4Yh279rZBKFeIYbsvwhMBDFWmSbVALMkkisqofw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864676;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iGnkto7ua/lzIuIOCxzHh5VdsZXcHaTSUQnfiYSQDr0=;
+	b=S0BagEtQXj4bEE8J0tzFynlFa3MejnVRZ8HEESN5tbpbOiyjNUzKs/Od0+T3F5jiKmvh
+	 i1plm27+lLB4BNAlyWivPS6iYtKZY/SRBdXx8Rri5jGoHs0PTIlRhDxcYlZ/bJ3EBn79y
+	 ofDYRzE1YdJbt60uTmFCoryTIVzduFFksuE384/pGL1U3yW0/TK87jDo68kmlgm2j3Nat
+	 GP3rCLBcaaq9aGY6IYAhinb+Snun4mQc35z5LrLvOlW25GEhxwmP+4/hwm/q/489UdBS8
+	 5wFt5KQafiKXyG/nKWMVbdiD79kFgO8eTxBmgwgZp9ixFjOIXx1KhMYo7kAUZ2KpHmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+IHQoSs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A340D606A31A;
-	Thu, 10 Dec 2026 01:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223E0606A31A;
+	Thu, 10 Dec 2026 01:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351351F0092B;
-	Thu, 10 Dec 2026 01:03:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+IHQoSs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46BC1F0092B;
+	Thu, 10 Dec 2026 01:04:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864610;
-	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LPebSP+xlSpXb7b3oCH5Puoeh2BDFmPwYVFtE06aadMa0jxH1t8SOzvNdRRB1+p7u
-	 IWjszWcig/CVoL+XMouPZEneg+ukVGYfjZ4jvFfBiIUoYc3Slkq1AlIc+CO9abTxM5
-	 Ds5xZaEFiLiAOJqC4+DF75azZAVvypUvHUbogDEfqgugx64+JawvVWLIAaj7QU0zoe
-	 Q9uutgcnOFoH6azMNXzxJjJA1UYlji50pX/uHlgcBF2lzOiDi4FzTcUxlVFNcUzT2H
-	 h1Ce8UX4jORfWxm59LAycVAAeCEz8a/Tnac+BBDFWv6Dhm4aS6DbLFz8Ozli0Vx+jo
-	 0+IEPaQEXkYMA==
-Date: Thu, 10 Dec 2026 08:43:04 +0800
-From: Jisheng Zhang <jszhang@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, sebastian.hesselbarth@gmail.com,
-	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for
- Synaptics SL2610 SoC
-Message-ID: <axn1mGhbUrqNuncx@xhacker>
-References: <20261204152836.31432-3-jszhang@kernel.org>
- <179648662180.3146.5110527824140503520@kernel.org>
+	s=k20260515; t=1796864675;
+	bh=iGnkto7ua/lzIuIOCxzHh5VdsZXcHaTSUQnfiYSQDr0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=b+IHQoSsia9OafPSLV6y11CL2d6MP3iiWsVZm4n45DfqcHtdRHI0kbEBJqMbZW0tF
+	 AIfax82uE2zOhQNWENUiysSHZUWGBpg/nBanblKC0jBj/f6rcAM8SkuVubyffe8JbF
+	 UfLOXuAoMKjhpk1FXPfJln3fssM05Q39tKl422k8/bsKRpWUiLeFHgAg4/vYLo2vrx
+	 aeWA07B2SEDHrFQvCObIRLGXfVnBMvFirDrprJ9l24YvcJy7nDoNvvyl/9tQui8Mwz
+	 NRIChpvwwB3PTfxtXOkJip1/j6Iy5/gfWSHBtJT5BwaibMHi3rL8Gv1se88uzjvKqi
+	 R8KwvYag+WX8g==
+Subject: Re: [PATCH net-next 1/2] net: stmmac: implement ndo_set_rx_mode_async
+ callback
+From: netdev-bot+sashiko@kernel.org
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, rmk+kernel@armlinux.org.uk,
+ jacob.e.keller@intel.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Date: Thu, 10 Dec 2026 01:04:34 +0000
+Message-ID: <179686467423.3148.4449783753922969804@kernel.org>
+In-Reply-To: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+References: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,163 +66,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179648662180.3146.5110527824140503520@kernel.org>
 
-On Sat, Dec 05, 2026 at 04:03:41PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 2
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
->   MDIO guard
-> - [Low] The new driver dwmac-syna.c adds a devicetree ABI that nothing in
->   the tree documents.
-> - [Low] The driver does more than the commit message and Kconfig help
->   describe, and the extra behaviour is not obvious.
-> 
-> --
-> 
-> net: stmmac: Add glue layer for Synaptics SL2610 SoC
-> 
-> This commit adds a dwmac glue driver for the DesignWare GMAC controllers
-> in the Synaptics SL2610 SoC. The driver gets a syscon regmap and a
-> per-MAC interface control register offset from the device tree. It uses
-> them to set the PHY interface and to select the master of the shared
-> MDIO bus.
-> 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> > new file mode 100644
-> > index 0000000000000..b2cb47c0d39e4
-> > --- /dev/null
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> 
-> [ ... ]
-> 
-> > +/* Only one MAC can provide the shared external MDIO bus. */
-> > +static unsigned long syna_mdio_claimed;
-> > +
-> > +static void syna_dwmac_release_mdio(void *data)
-> > +{
-> > +	clear_bit(0, &syna_mdio_claimed);
-> > +}
-> > +
-> > +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-> > +{
-> > +	if (!dwmac->plat->mdio_node ||
-> > +	    !of_device_is_available(dwmac->plat->mdio_node))
-> > +		return 0;
-> > +
-> > +	if (test_and_set_bit(0, &syna_mdio_claimed))
-> > +		return dev_err_probe(dwmac->dev, -EINVAL,
-> > +				     "Shared MDIO bus already claimed\n");
-> 
-> [Severity: Medium]
-> Does this guard cover the case where stmmac falls back to the legacy
-> MDIO bus?
-> 
-> devm_stmmac_probe_config_dt() calls stmmac_mdio_setup(). When the MAC
-> node has no mdio child, no phy-handle and no fixed-link, legacy_mdio is
-> set and plat->mdio_bus_data is allocated, but plat->mdio_node stays
-> NULL.
-> 
-> In that case both syna_dwmac_claim_mdio() and syna_dwmac_init() return
-> 0 early. syna_mdio_claimed is never set, and SYNA_MDIO_MASTER_SEL in
-> SYNA_TW_PORT_CTRL is never written. stmmac_mdio_register() only checks
-> plat->mdio_bus_data, though. It calls of_mdiobus_register() with a
-> NULL node, which registers and scans a live bus on that MAC.
-> 
-> Suppose MAC0 takes the legacy path. It scans the shared external MDIO
-> bus without claiming it. When MAC1 later probes with an available mdio
-> child, the claim succeeds and syna_dwmac_init() switches
-> SYNA_MDIO_MASTER_SEL to MAC1 underneath MAC0's registered bus. MAC0's
-> PHY accesses would then go out through the other MAC. If MAC1 takes
-> the legacy path instead, it scans the bus without selecting itself as
-> master at all.
-> 
-> If the legacy auto-probe isn't supported on SL2610, should the driver
-> clear plat->mdio_bus_data when there is no available mdio node? Or
-> should the claim and the master select key off plat->mdio_bus_data,
-> which is the condition stmmac_mdio_register() uses?
-> 
-> [Severity: Low]
-> The commit message only says this adds glue for the SL2610 GMACs. The
-> Kconfig help says "This configures the PHY interface through the system
-> controller." Could the changelog also describe the shared MDIO handling?
-> 
-> The two MACs appear to share one external MDIO bus. syna_dwmac_init()
-> picks the master by writing SYNA_MDIO_MASTER_SEL in SYNA_TW_PORT_CTRL,
-> and the value depends on which RGMIIx_CTRL offset the DT supplied.
-> 
-> syna_mdio_claimed is module-global. If a second MAC instance has an
-> available mdio child node, its whole probe fails here with -EINVAL. That
-> Ethernet port is then lost, not just its MDIO bus.
-> 
-> The syscon offset is only checked against SYNA_RGMII0_CTRL and
-> SYNA_RGMII1_CTRL on the MAC that owns the MDIO bus. On the other MAC,
-> syna_dwmac_set_phy_intf_sel() writes to whatever offset the DT provides,
-> with no check.
-> 
-> These rules decide how board DTs have to be written. Only one MAC may
-> carry an mdio child, and the other has to use a phy-handle into that
-> bus. Would it make sense to state them in the commit message, and to
-> explain there why the cross-instance global state is needed?
-> 
-> > +
-> > +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-> > +}
-> 
-> [ ... ]
-> 
-> > +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-> > +							     "syna,syscon", 1,
-> > +							     &dwmac->rgmii_ctl);
-> > +	if (IS_ERR(dwmac->regmap))
-> > +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-> > +				     "Failed to get syscon regmap\n");
-> 
-> [ ... ]
-> 
-> > +static const struct of_device_id syna_dwmac_match[] = {
-> > +	{ .compatible = "syna,sl2610-dwmac" },
-> > +	{ /* sentinel */ }
-> > +};
-> 
-> [Severity: Low]
-> This adds the "syna,sl2610-dwmac" compatible. syna_dwmac_probe() also
-> requires the "syna,syscon" property: a phandle plus one argument cell,
-> which is used as the RGMIIx_CTRL offset. Is there a devicetree binding
-> for these?
-> 
-> I couldn't find a schema for syna,sl2610-dwmac under
-> Documentation/devicetree/bindings/net/, and snps,dwmac.yaml doesn't list
-> it. The only sl2610 bindings in the tree seem to be syna,sl2610-uart and
-> syna,sl2610-spi.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This seems a false alarm, the binding is the first patch of this series
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Other issues should have been addressed in v6.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 
-> Without a binding, dtbs_check can't validate board DTs, and checkpatch
-> will warn about an undocumented compatible. Nothing states that the
-> syscon argument cell must be 0xa18 or 0xa3c, as syna_dwmac_init()
-> expects.
-> 
-> Should a binding patch be posted before or alongside this driver?
-> 
-> > +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-> 
-> [ ... ]
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204152836.31432-1-jszhang%40kernel.org
+- [Medium] Four stmmac ethtool self-tests now fail every time:
+  stmmac_test_hfilt, stmmac_test_pfilt, stmmac_test_mcfilt and…
+- [Low] The patch has a Fixes: 4218647d4556 tag, which marks it for
+  stable trees back to that commit.
+
+--
+
+net: stmmac: implement ndo_set_rx_mode_async callback
+
+The driver moves from ndo_set_rx_mode() to ndo_set_rx_mode_async(). The
+new callback runs in process context under RTNL, so it can block PHY RXC
+clock-stop while the MAC filter registers are written. The mac set_filter
+ops now take the uc/mc address list snapshots supplied by the core.
+
+> Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE support")
+
+[Severity: Low]
+Can this be backported to the trees the Fixes tag points at?
+
+The fix depends on the core ndo_set_rx_mode_async infrastructure:
+netif_rx_mode_run(), the address-list snapshot and reconcile code,
+netdev_work, and the netdev_hw_addr_list snapshots passed into
+set_filter. ndo_set_rx_mode_async is not in include/linux/netdevice.h at
+4218647d4556.
+
+There is no prerequisite note or stable annotation in the commit message.
+Stable trees could pick up a patch that won't build, and backporters get
+no hint that those trees need a different fix.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index b3524d46863da..3a00e4a01394f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+
+[ ... ]
+
+> @@ -7582,7 +7589,7 @@ static const struct net_device_ops stmmac_netdev_ops = {
+>  	.ndo_change_mtu = stmmac_change_mtu,
+>  	.ndo_fix_features = stmmac_fix_features,
+>  	.ndo_set_features = stmmac_set_features,
+> -	.ndo_set_rx_mode = stmmac_set_rx_mode,
+> +	.ndo_set_rx_mode_async = stmmac_set_rx_mode_async,
+
+[Severity: Medium]
+Does this break the filter tests in stmmac_selftests.c?
+
+With the async op set, __dev_set_rx_mode() in net/core/dev_addr_lists.c
+no longer calls the driver inline. It only queues the update:
+
+	if (ops->ndo_set_rx_mode_async || ops->ndo_change_rx_flags ||
+	    netdev_need_ops_lock(dev)) {
+		netif_rx_mode_queue(dev);
+		return;
+	}
+
+The queued work runs from netdev_work_proc(), which calls
+netdev_lock_ops_compat(dev). stmmac is not ops-locked, so that becomes
+rtnl_lock().
+
+For ETHTOOL_TEST, __dev_ethtool() sets need_rtnl because
+!netdev_need_ops_lock(dev) is true. It then holds RTNL for the whole of
+stmmac_selftest_run().
+
+stmmac_test_hfilt() then does:
+
+	ret = dev_mc_add(priv->dev, gd_addr);
+	if (ret)
+		return ret;
+
+	attr.dst = gd_addr;
+
+	/* Shall receive packet */
+	ret = __stmmac_test_loopback(priv, &attr);
+
+The hash entry won't be in hardware until RTNL is released after the test
+run. Won't the "Shall receive packet" loopback time out with -ETIMEDOUT
+and set ETH_TEST_FL_FAILED?
+
+The same pattern appears in stmmac_test_pfilt() and stmmac_test_mcfilt()
+after dev_uc_add(), and in stmmac_test_ucfilt() after dev_mc_add().
+Promiscuous mode can't mask this, because stmmac_filter_check() returns
+-EOPNOTSUPP when IFF_PROMISC is set.
+
+Before this patch, the legacy branch of __dev_set_rx_mode() called
+stmmac_set_rx_mode() inline, so the filter was programmed before
+dev_uc_add() or dev_mc_add() returned. The later patch in the series,
+"net: stmmac: keep RXC running while accessing VLAN registers", doesn't
+touch the selftests, so the regression is still there at the end of the
+series.
+
+Could the selftests sync the rx mode after dev_uc_add() and dev_mc_add(),
+or program the filter directly? netif_rx_mode_sync() does this, but it is
+currently declared only in net/core/dev.h.
+
+>  	.ndo_tx_timeout = stmmac_tx_timeout,
+>  	.ndo_eth_ioctl = stmmac_ioctl,
+>  	.ndo_get_stats64 = stmmac_get_stats64,
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b%40oss.qualcomm.com
