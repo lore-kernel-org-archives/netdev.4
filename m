@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908265;
-	b=BF1YAYCWrtr217B9YGzk6IYJVBmvd0V/fOhLWmNHv2G0HrXziqiYzZW496BWY9+1UIrM
-	 KgtUuYb9J4ga/ofs29JcpLFfUAvWtdK5buYlefgNzONnmn5A7yhsd1LVBh918iLZY7pA8
-	 6uNaq3sspNrSSBjyR3P3+oLyz7aBNungcO3KI5eHykxoSCiQtN5opiq9Y6A2vWW48AF+S
-	 4fcqOsZ5PSqYTbyDEFCHEPubvWyTa8FIAVWz71U678+/JPh/un9Obw8KoCcaLA8Oz6h7v
-	 Dt3bKz05fyuSO1KlBoRDVMHO6pDLU8THAJHeK5+nCMSo2tGqllgO6336qiQnCzpSp4A==
+	t=1796908731;
+	b=vlUzYerqeelIww4YFVrG5EHTCGG1NasOdKXO62yCSQPH7Q5ENlQsR6mbuN5GEJLyIyzS
+	 MN45TbFNIiXDh9mMREgta17kVgnAI1TbDI0FeMVGL2MVv4X4Dkq+8njMXwAvv4Zx0GDew
+	 Vox7qW9z4YJ7hLXDb6AT/Zg1AQf/RBigUaDvTROqYpFKuppJMqrw7cxpMQ20sN3p6wcas
+	 C17PLfcnOTgqlqNH0s8WYndq32OQmlbQ3flnLjqc0TS0ncWLk987mt8GFS4LNNSKGDx7Q
+	 ccgayCS8YKbFdgSQqDYPbA28Kow2Zp5nBOAfnNmDBql6g4P6fk5FNuvNV1d0X1Xia9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908265;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xV61ugOtqrs2sETfmrQO/W6IL3Ec4/WctUoNzQ0Rsyk=;
-	b=vnrn01dUKOiSRH4f7TSgtW2JNQ2t1yEDvfYrOJ6NpEdvpK9V2sVmZ5iSnYp6CpgTcMP9
-	 riXny3I7SJsn+gVvxAiZAcBqXQHZzOdgF83mBvFBUtQq8rn4XTDo324VWQO1/kka6xfdp
-	 ZRAPU6OralT8h+qWcW1mH6Gx1O0Hfeb1n6dTd2iQ7NKT/XClEhRfNaA9ACERq2PwfUBl+
-	 kkSMv8uf36c23y/XSCUd+ryfiP7EZsIP0JYw9LrwUDe2gDxLv/7Wmn9pH+Lkot+2+5JOn
-	 g2xEiB5hEQ3WDugq0WdIw6wUfbo/mzho77oLbUe7p0cIcpH9SVxYOoEIx+kgtvG/BOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908731;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lTAa3nI/3IXn1uZlH0jx/SKgItGyKvbkX8V20VXa0j8=;
+	b=uWtpYSW4S6EOrBVEX3i9jQk26TvwXeKTvGovrEnzT3nqNuyTMKaiC/kOCK24HwOlHyeu
+	 a+4VpBhtH7DYjxUj4YvuefEipDdXXvWNkmfOs7ZZzI65hCPI/demtx85VCttdp40WKK0I
+	 PFXCgfRC62lYktxJFmiE5APfLTvNHci6TYaaR2ShySrJemr5qmHVPNa7XtHG+2f5//kA8
+	 7i1xQFnqpv6s6IwYJLE+1qcfstpiPX8jOQKai8PS9aNwdsbqSsstzJYcyx4bosyf5TTbR
+	 9kf9ale3KKgyjEO8VIw848OwNvUi4bRCVc1Up5UBqsvhvgYJ0gjGVXf0M5C1jJwxD+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KqypTjrY;
-	arc=none smtp.remote-ip=95.215.58.153
-Received: from mta1.migadu.com (out-153.mta1.migadu.com [95.215.58.153])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsZOVWEP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AC4606A687
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 13:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03AC4606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBE4606A325;
+	Thu, 10 Dec 2026 13:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KqypTjrY
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SZrN+sGT+mDO2/Dxm4K/GYwNJq8fIpWpwkVK/Zp6dKs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796908263; v=1; x=1797513063;
- b=KqypTjrYdSmwsRCZN1YJJCgH/iOANY5AWuV9GKXnZYVUItNVfIU93MbjY3UnIqBB/7yxjkub
- M4XJiKZWWcRSql6EpjEMjRiP1w321rGxzidWF5TZNXukgbOx0OdjBKblpZlXFsx9+t2cTtTBUvO
- Ig0tVSlVYB8EHljJOr3iIljU=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ad28f2cf6ae34746;
-	Thu, 10 Dec 2026 13:11:02 +0000
-X-Mizu-Trace-ID: ad28f2cf6ae34746
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <96815dd4-0825-4d0f-a737-e1cee717e0d7@linux.dev>
-Date: Thu, 10 Dec 2026 13:10:59 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsZOVWEP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637EA1F00A06;
+	Thu, 10 Dec 2026 13:18:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908731;
+	bh=lTAa3nI/3IXn1uZlH0jx/SKgItGyKvbkX8V20VXa0j8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gsZOVWEPdVXexwpCQd6iKOCfwqfx2xOW/bci9lnXew5AIYLQ6ppwestsE/3vTglAm
+	 QiYElJ+n/Cqd46rA/+J77p7Oam9lCQ+UsnnhqIcUg8CPovfyyUjGw9hL/h5FLDk4QP
+	 7o1dxb8SAaNOu2PNyVJtd3zljJecx0/ki+KWcwXzWPu/jUauBfSA2TnDuq4zxxVePN
+	 jsnHGn11AN53seSwixqMU97SYWErRlnCVzCKmpKBNMvZaDCEorrxaleJxMpCgB8QGA
+	 dnVMxq43d2U9YPDfl6JmZeBLMlDoZr3HcGNMetQP/P9Jy4RksLW61lCb5Lby2PEGVy
+	 PVQjR8e0gjdbQ==
+Subject:
+ Re: [PATCH net-next 1/4] dt-bindings: net: dsa: brcm,b53: Add reset-gpios
+From: netdev-bot+sashiko@kernel.org
+To: wafgo01@gmail.com
+Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
+ jonas.gorski@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux@armlinux.org.uk, rafal@milecki.pl,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 13:18:49 +0000
+Message-ID: <179690872989.3148.9049230880662672274@kernel.org>
+In-Reply-To: <20261207221352.64396-2-wafgo01@gmail.com>
+References: <20261207221352.64396-2-wafgo01@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,83 +67,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC net-next 1/3] ptp: add shared-memory mmap for physical PHC
-To: Zxyan Zhu <zxyan0222@gmail.com>,
- Richard Cochran <richardcochran@gmail.com>, Thomas Gleixner
- <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- Jonathan Corbet <corbet@lwn.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Russell King <rmk+kernel@armlinux.org.uk>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Huacai Chen <chenhuacai@kernel.org>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
- <20261210123421.2340826-2-zxyan0222@gmail.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210123421.2340826-2-zxyan0222@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 12:34, Zxyan Zhu wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-[...]
+Low priority / nit picks for your consideration:
 
-> +static void ptp_mmap_refresh(struct ptp_mmap *m)
-> +{
-> +	struct system_device_crosststamp xtstamp = { };
-> +	struct phc_mmap_abi *abi = m->abi;
-> +	struct timespec64 ts;
-> +	u32 seq;
-> +	int ret;
-> +
-> +	if (!abi || !m->ptp->info->getcrosststamp)
-> +		return;
-> +
-> +	ret = m->ptp->info->getcrosststamp(m->ptp->info, &xtstamp);
-> +	if (ret) {
-> +		WRITE_ONCE(abi->clock_status, PHC_MMAP_STATUS_UNKNOWN);
-> +		return;
-> +	}
-> +
-> +	ts = ktime_to_timespec64(xtstamp.device);
-> +
-> +	/* seqlock write: even -> odd (update in progress) -> even */
-> +	seq = le32_to_cpu(READ_ONCE(abi->seq_count)) + 1;
+- [Low] This patch adds `reset-gpios` at the top level of
+  Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml (lines 75-77)…
 
-there is seqlock_t backed by any locking primitive, TAL on it
+--
 
-> +	WRITE_ONCE(abi->seq_count, cpu_to_le32(seq));
-> +	smp_wmb();	/* publish seq_count before the data below */
+dt-bindings: net: dsa: brcm,b53: Add reset-gpios
+
+This commit adds an optional reset-gpios property to the Broadcom B53 DSA
+switch binding. Some boards, such as the ASUS RT-AX56U with a BCM53134,
+connect the switch reset line to a SoC GPIO.
+
+> diff --git a/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml b/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml
+> index fbab3a1a8d3e1..4526c7e5bdca7 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml
+> @@ -72,6 +72,10 @@ properties:
+>        which contains phy control registers
+>      $ref: /schemas/types.yaml#/definitions/phandle
+>
+> +  reset-gpios:
+> +    description: GPIO to reset the switch
+> +    maxItems: 1
 > +
-> +	WRITE_ONCE(abi->counter_value, cpu_to_le64(xtstamp.sys_counter.cycles));
-> +	WRITE_ONCE(abi->time_sec, cpu_to_le64(ts.tv_sec));
-> +	WRITE_ONCE(abi->time_frac_sec,
-> +		   cpu_to_le64(mul_u64_u64_div_u64(ts.tv_nsec, 1ULL << 63,
-> +						   NSEC_PER_SEC) << 1));
-> +	WRITE_ONCE(abi->clock_status, PHC_MMAP_STATUS_SYNCHRONIZED);
-> +	smp_wmb();	/* publish the data before clearing seq_count */
-> +	WRITE_ONCE(abi->seq_count, cpu_to_le32(seq + 1));
-> +}
-> +
-> +static enum hrtimer_restart ptp_mmap_tick(struct hrtimer *t)
-> +{
-> +	struct ptp_mmap *m = container_of(t, struct ptp_mmap, timer);
-> +
-> +	ptp_mmap_refresh(m);
-> +	hrtimer_forward_now(t, ms_to_ktime(ptp_mmap_period_ms));
-> +
-> +	return HRTIMER_RESTART;
-> +}
-> +
+
+[Severity: Low]
+Should reset-gpios be limited to the discrete switch chips?
+
+The property is added at the top level, so every compatible accepts it.
+That includes the SoC-integrated SRAB/MMAP blocks:
+
+  brcm,cygnus-srab
+  brcm,bcm5301x-srab
+  brcm,omega-srab
+  brcm,nsp-srab
+  brcm,bcm63xx-switch
+
+These blocks sit inside the SoC and have no board-level reset pin. The
+commit message only describes a discrete switch wired to a SoC GPIO.
+
+The allOf section already separates the discrete parts (the
+spi-peripheral-props block) from the integrated ones (the nsp-srab
+block). Other DSA bindings use reset-gpios: false for their integrated
+variants, for example mediatek,mt7530.yaml for mediatek,mcm, and
+lantiq,gswip.yaml.
+
+Without a similar if/then block here, a DT that puts reset-gpios on a
+brcm,*-srab or brcm,bcm63xx-switch node will pass dt_binding_check. With
+the driver changes later in the series,
+b53_switch_get_reset_gpio()->devm_gpiod_get_optional() would then request
+and toggle that GPIO for any bus type.
+
+Could reset-gpios: false be added for the integrated compatibles?
+
+>  required:
+>    - compatible
+>    - reg
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207221352.64396-1-wafgo01%40gmail.com
