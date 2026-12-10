@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868012;
-	b=dp3z+xAl3Wah7PxUQzO/EpGTbbLPT4TQpaIABkRxlmIJ2vT/H4OYZoiYKDK881ikPdyX
-	 zbIByCcqo4xdXU00yTlJf/H5BJlr0EtDMIDT7zIWqTryYrxjAVKwSq8UNlVh7MSZhYq3W
-	 xwdH8seDJ/yAaxH8L9ReGOPKs6nWA0J8OUqZUREaaBEHHn3fIjTNGnb5P1Mc2p760PhhX
-	 iJYIRq5egEgaNjRTgHCqH4hIND2fh/PneqZRjWIlS/T2s6bR3jQ9S1nwf9d0thLVvZWTW
-	 oecgK3wfxJXHcc7N2A98UETxN3rKJcJPkuzKq8NjJz3SDFf2t8n+Ke/Yw4+EvlVWXIA==
+	t=1796868014;
+	b=sgAPTsW6fRFa+Un5QEoGvKPStE+HbsUgZXdKuFQMljkc59yEkQVbO1ZtZzatWHFYX56U
+	 CAWf6tA8303WdDRp3NSsaW+qpL2IeXLJo1r+zuQSt0xmsZAVnUcWvOZGxeIS2fydnO2uC
+	 oqwWAriSrqG00nQRYwyI2LrixNEJwJfEqEtm+WZW95gn6eL1shqqInPiMrEZC2PxiUScJ
+	 5zN6ldfvFy2v0lFVWP1+Puc0kOvRe1RgMPLMUMUnLYjSGuN0arH22JL0HNzfn/hCUHMXY
+	 W4sN5Tvh1QjhId6Lz4ZcSA0tltLYN4yCqyRb2K6Psewqf79lNQ9uO8xo9V5CvJPlF4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868014;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=pBGp0E1y1Y8u2o4All89tQxuj/yixHt+p3k8e/JlKy8=;
-	b=dgoCNkalFJEKOLUAh18ZMnNZvXH9DbQ7+UjSJDztO1ddoZH5CGFTRXE2poO1LX5swbDP
-	 YEsmVpmoaP6oZ61UiZUcrOXhrlzNDpkT03iCnulrRD7YC+kep77TfDDmNMBNToN0Fdbkf
-	 4oD+yPZ2yyZuM3QcAANSX7BGVGcuRJXYpm6R+yUT1gOdsdKTE5i5m9yemLkOBrm+KziCj
-	 d5AP9Q7+s5H48UieCB62PtoAIkVWIU96D7Drnm5SI7cmuHB+1iuFmZyivKw69ziYOURKt
-	 BdhnoJHUO60VfWt8HimNXWR8CpAdMXI1FAWe0s7PL+eaDw0hpnKBe8iIoY/FARBFFlQ==
+	bh=/STDntxc8otdrEBNwkxglfZCoFiAd/F5DX1WLxPqqMk=;
+	b=dyT32WBnifHTL05Tq3BxrZlGSUU/KOGYAD09FL13mJQoGd6J3LFICd59SxJ1J/Wg9WBs
+	 BdWDRpF8o56oz9znKJaKFTlryyxZ2j//dPPS2F/Z4L6pHb+0TYoFT6PqntbeDxOJwkECn
+	 CHnW0SHa1HWtJItEhpdrgd2UIHDs75919LQ6HRKssYZIfITfyofnMe5X8euK4BtnlHGAn
+	 7+Ygp171Z5FAaO8ho4gn3BHEQ/iPMmEvZv1lqhwkJAo5oPCvAbCODV5R1PVQP4LCkgXe2
+	 6xh+WcooxX7XDOWUlMlkAz/LikbagjtrCqOiOhO0Wyd3/a98mIQGXgcIGt9QSidzl1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lD7O51Eh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goHl+Di0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF507606A31A;
-	Thu, 10 Dec 2026 02:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47146606A32D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lD7O51Eh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671F51F0092B;
-	Thu, 10 Dec 2026 02:00:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goHl+Di0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0EF51F00A04;
+	Thu, 10 Dec 2026 02:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868012;
-	bh=pBGp0E1y1Y8u2o4All89tQxuj/yixHt+p3k8e/JlKy8=;
+	s=k20260515; t=1796868013;
+	bh=/STDntxc8otdrEBNwkxglfZCoFiAd/F5DX1WLxPqqMk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lD7O51EhMsRPPReO5m1yP6KlVU2K9NbtTiXDYIlADr9FIx4A2+bwqhsv3I2jUTyun
-	 amsJoIs4qA5MOX3zjcOwM05FBla4PIH3v132AQrQCyAcTbdY2vQk/N03q7LjLy+k+F
-	 Z1gaOC/6ZuLskwle7xlmy6V/avtctm7rLYjVKtITdzJmpwd6mgK66Khqdvz7/T8oM0
-	 KFdIMwKxxcE9zIw+ZEKmR5UNbeBU3ouduanIpYv+Cp5cJ0SA28w2GFZynpnXjgy2NM
-	 uiAl+iVY4dsU+ffEnlsVn9gQsF3mh3G967BCq4kToQWdicKFBQzyU5lvQb536RqflF
-	 0O/bqQC9hC6FQ==
+	b=goHl+Di0f8tp1uCj8hfqb5sZFblW9pmhkAfaUW6FRkMjB/zWBj+V8pdZDEw0k2QMc
+	 q/Oz+tF5t83NqVxl2zPgnM5DiN9WcigO+e5UxA5c6Gl2C89xAMdYWRZKDzsvk9zuVF
+	 WZsK1iapor5DAeb97EJTExpefdSJxNeJWLMEI/ibtzxJuKPXVkQZTJFxFp8d4v88ed
+	 c8tbiiMBdGkDy79g+V/aI5CNeWDoQW3423xIDhLfLrGQsd9Pq2ZOqx6jfc80gWcSvr
+	 Bw6FRPW3msih+OEkyGIWUeESEqF1SZZuMCd0aRKphC96v7LHQ2gu8Iu6VmVn9DR7ye
+	 dHhgoyW6OdB4w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B57380AA52;
-	Thu, 10 Dec 2026 02:00:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C55380AA52;
+	Thu, 10 Dec 2026 02:00:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ipv6: Do not insert a route whose nexthop device left
- the
- netns
+Subject: Re: [PATCH net v2] tipc: check the monitor record length before
+ reading
+ it
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686801084.2759726.15770301542955681466.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:00:10 +0000
-References: <20261207160121.679151-1-idosch@nvidia.com>
-In-Reply-To: <20261207160121.679151-1-idosch@nvidia.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
- dsahern@kernel.org, horms@kernel.org, kuniyu@google.com,
- ozgunkultekin@gmail.com, stable@vger.kernel.org
+ <179686801240.2759726.11944599064707913362.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:00:12 +0000
+References: <179636224074.1014632.10566081812466493344@gmail.com>
+In-Reply-To: <179636224074.1014632.10566081812466493344@gmail.com>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, ying.xue@windriver.com, netdev@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon,  7 Dec 2026 18:01:21 +0200 you wrote:
-> Since commit 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in
-> inet6_rtm_newroute()."), nothing prevents the nexthop device of a route
-> from being moved to another netns between the time the device is looked
-> up and the time the route is inserted into the FIB. If the route is
-> inserted after __dev_change_net_namespace() flushed the routes using the
-> device from the old netns, the route is left in the old netns pointing
-> to a device in another netns.
+On Fri,  4 Dec 2026 14:32:08 +0900 you wrote:
+> tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
+> record before it checks that dlen covers the record header. A node
+> whose monitor is not active sends its STATE messages without a record
+> (tipc_mon_prep() leaves dlen at 0), which is the normal case in a
+> cluster below the monitoring threshold, so the receiver reads these
+> fields past the end of every such message:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ipv6: Do not insert a route whose nexthop device left the netns
-    https://git.kernel.org/netdev/net/c/542ad8622023
+  - [net,v2] tipc: check the monitor record length before reading it
+    https://git.kernel.org/netdev/net/c/8fe5b963ebd5
 
 You are awesome, thank you!
 -- 
