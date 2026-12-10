@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796892221;
-	b=kBUxTDaeT9f9xHTk3C0QjlFMC1Fy5Mh8cs7bxJVbvmWfVN8V5tUGcvGIFM0QYW+j3aQT
-	 s7XDVnvQaIofBzIL6byty/Sjf9KUtcJk3ltIqNrR/ov+ri9wQIru+6ZWy513qyQswuKry
-	 pi4mj1xvCepYNoMmftvXYzXp7FQDMnDkSdMiK0wBzC+y40EVNGbpcznBFjCzjBf4HyCTL
-	 UwkCPx7d02Ig3mJ1wWBE/Lgp8Pv+6hleDQw1tmbUwh8mqiQgSt/C2En+ivSjJNNfG15jU
-	 JUVCDABbWstLETyejmqptvU4lvNYF3U0cUwIu2UNIGPn+UBaYnAfZMCzMDWF5wVjE9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AorMPAt9QaDcMa6FuNFx/LB0SjxyFwBdQFqk2obslU4=;
-	b=T3ZAiYX1KAYIDVyrK1PCj0SdZUM47f6sRC6AdUycHmFnXWrKrImu/0iTPYhHNC+EjOHs
-	 lOYypcYf1kRfg1rljQW3dbATJ0CqlwrVigKH1iMa4InHFHpLwiEqnDUWaS3I2kBJk2Z9a
-	 x5s33L4CENnZD/G80BRcrBusIJChq9HBJFMPJUMG9rKqmXKnuw5O32LtP8Ea3+eP08F8z
-	 F++eZ6aSrH6xkNJvdCHQVPZXksWz8MY80n09WSpeo2OO221zmYzVsf8grvedAlq8Je5wv
-	 tLYUL4iFeeI/zR05jgYDF73ysSXJazxbxLGgrCY0Sc84r57Cq2H2DksA+FMOyqCi97A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YcGINmO6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796892572;
+	b=Dk5zpDXk7j3OW2tku1JFrPcH/grIWYwATYVDYX8ArVPxZ2Bp+N3vqiJ1RtYLKVqxWFkP
+	 10gVMkrh8JoIHxjDIJ5/J1Ize7V3ME/RMk6R20a6mdW8RtOtNFelDrlH7hjR+MGeG8Nlg
+	 lMvat4+3o/byDyNY5x6qUqxq/lhwHj9iAvhVGF9s2qvZjZt6bpelObJXNC37uQpkN0pv7
+	 EzOlYQzUL8wOKNJWeICOwwmKQAW+tGpeFqikFbrDBxDC2VR3FK7iCv7CbLMToludGYLWC
+	 RLLCb2LR4vq0F04kZkfn8bI2vXntaoFzsQ1us/P8Ye1oQ09bMk8iRDva18twMGudJUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892572;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aBP896YIEBdBxIyFEIlYCb0duQjFyyqsCXBjcFLeZkY=;
+	b=dsgfs4RL8/frAORAxRy4XWUaMJejVT1DSixFUx2SUQbUIAF5N7b+3jdfO9/PxMcCdmAr
+	 k+tkQWrOnkb1Z9jRZjeXyDAWN8fxah/+9cSAEoXqpghgoJKsbaxjfmvycjEdNBDHHceC5
+	 AQsz1QGeqQ8QXMTCrZ2wP7nZfBbm5CJdCg0izk+Tab86pj2u4hcqbAOc3hWlulMCTs6kJ
+	 lhiz79X43qB1uWMcwMmH8L7g0a6LGZ05HeFPq+DOecU2YelNvulbz6SSlFhIrzECZMhp3
+	 vSgU4Nddj7yvahjoIEMlVpUROJWLBiO4CLMn1bJqxGSQBqsHkv069A/1Q0Oern3wU4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6lQlOXM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A45606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A45606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85A4606A31D;
+	Thu, 10 Dec 2026 08:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YcGINmO6
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so6081a12.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:43:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796892219; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SdgwoiGvJGpueZI1SNh5uAuY0r3LKGDU1Lv/2sHSCNNka4TKG5lFT4Pi0CsfiU3UeX
-         6/mYweCpLEYz9nvuZIxzCmHwr2CX3MQajlVwV5WCuBYwPamDaFxblEJ8USWamkqIGR4u
-         WQuEKIapVlRCv9EwUqm3qM6cZlEKtLrkf25VhMddsTw8RY8rtSttsfCOwOHKfcVBD6IX
-         nr/AVkfqyj6lHezwsUKaSBU48DkeA3vFNb/2JFRGIu+Qp/juOQIDGsC5GmvIsVAsduUo
-         3B0gdhfpVE3OSwLSV0jrCH+/4CF44JcsgLt0KSIvrD64C7gEbUVumjgcEvcJIU9taHkK
-         eurw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AorMPAt9QaDcMa6FuNFx/LB0SjxyFwBdQFqk2obslU4=;
-        fh=lBxokF0dRNcNy4sCnAVlH2D1mNkTVAF1JbpC8lC1BZs=;
-        b=BO5Qn4QBLc6TmIxrqa6N1tQpokfFQdgKWxao5UfpquVTW4N1cfeks/z/JdBKgPYFMv
-         3Y3ea6vzwinTOf5CCfJ7afReTJMeWh9B0cc1PAx1H6hM1K/8sHUqG3LsjXbou+jjn4Wf
-         Pzm+JZB8SGuwiwnToTEXoJtaHSVLGpb675TRc49RshXB6NJaUw76BEXUoCH+WuSpeZlR
-         ejvLHlchb+ztBsKVhG9sWw5mMJywJ7YUniVDtY7dq9Ukg8qqQv7YhVslg12PqaZ5ObWs
-         LwujTgR5u4V06mpbwugWywNowEzV6R466FzyEAsKmsrR3TX8x2ed/N6hAgUrunc4SZJJ
-         1XEA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796892219; x=1797497019; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AorMPAt9QaDcMa6FuNFx/LB0SjxyFwBdQFqk2obslU4=;
-        b=YcGINmO68v121HeVD7EDnM/Zt9tNFcoXqYj71Fn5orL/8qFgLykkRWKi00Rp5XvoWi
-         R8J8VbivnSha96BT2q3im/nPnAtCvbJb3QkocqLsAwh52wOZboXTzTFkpbsAzzTI17gJ
-         elsdIkWenu9Sq5DPJbZkJZJvuAHTrqtTdAQ4d7FvU1AIeZxZiICmXIfh1nhgRIIkMQR3
-         q5ToMNfUXHmb+1fH+7PhqXgdjLTnx2Yr5A3DHUGoNHesrF+uqUDpa6QHvHsb1QrRbipp
-         uo5eWr6PBZ7cxlHVLjcXg6FCVc3g92QikUxh4mLXpAvG5CCnBB8VdeZRYcRur2sczvhm
-         u7Dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796892219; x=1797497019;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AorMPAt9QaDcMa6FuNFx/LB0SjxyFwBdQFqk2obslU4=;
-        b=SbtBu/uE1WvD0aKSJm6bZHsNWP89dTvwGN+rlPlKbLweQgQ9N9dLd8P+lH8GqKNUAX
-         QnpAVjvkHgBXg/eMnikkUGB7o/CKg8TmlX5B7ZaMCTkZZ8/HSNhcgJB+k6aFoaoCG1PV
-         4qOojEflozOhHII89FB7KTIzlhhBuXJW3MHpRI+B2wcdq/3rEBb6UXy3PLljgb7ivavw
-         97XQSGzy8JNtSpbSpDe6+Kq/A59KWrFSQpwvcDcrEjTCLbUGkZdSgI4/1jbLVLBTNtP2
-         r9Zr87gmcGZHa1allPJSJBm/pcbjJgWwrmYszaj22znUcMX/GA861idzSgoLanpKnkra
-         43mA==
-X-Gm-Message-State: AB4q+uH3dPSlVDRpn4Yea6yG19lHFp06Khm7gJJcFcQcv+UAOOakjmZH
-	+YNUopsCcrOuz7JYeiJaeAr8BXfd6hBkaQKg9rtg+K/YWq2IYVY6taonozl5qlsJclanLSq9KAe
-	/cTPc3g+jdnNfLDHPrjKWEtAFJZY0CyKOA3Szsj7L6ULjoVjJ0p6e3uGvyMI=
-X-Gm-Gg: AZFdTZfmhAHF8Ie7DYb8HnbwYzm5RbC1VziwL3bcsBThbYDp7KKA02D6cFeWjM/hTXw
-	/sGeey7EAjUTp/RD0BncDEhZ4Ly0vZs0wThWWKZ2gJBArGN5ALkEyzMFSGsT+MGTc7LnT3N3urd
-	X4krmc/ycP7QMKZNCWaY2AfIiYnHY23B58EiVceiAfSZIRawCCkf2rseBNfRs8HUYkrvWwg3AQC
-	R+7Puzxvd7FvSzDhPPBEvo04it/nUSXHCVejWQyr5TAEbMVq+pthPeOaNlmv1pO4pwgN/0cyhll
-	83XWqm5L22zVuTYs+ZMOL6HteW/tPtBUGEeLmuUUvKXR2k7cK8VFCHi/NK5bjFcOKS+bL63IZOu
-	4naUNeS2G1cM9DcW7z7yXvtA7FCGKtnQ67hy3R/6jXBhQRibI0UUf+qQfalS4MkwSmpTQaJqbTA
-	95myOLv7jHqRzYYb2JVQM0ndE4Roaotdo7NyLmXQ==
-X-Received: by 2002:a05:6402:20d8:10b0:6bd:2ed4:d0f2 with SMTP id
- 4fb4d7f45d1cf-6c0122b5387mr21318a12.24.1796892218904; Thu, 10 Dec 2026
- 00:43:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6lQlOXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7C71F00936;
+	Thu, 10 Dec 2026 08:49:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892572;
+	bh=aBP896YIEBdBxIyFEIlYCb0duQjFyyqsCXBjcFLeZkY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P6lQlOXMIpQK8138Y9r0DjZd90V7CltvmoZmT1GE1OqHHGnO+uxWpJAjJ0vw5QukH
+	 33wQI8QZC/Q5qpAFPToTYRBcIh3eqijzZKlEjOrlD+TJMqIQxljO2xzwcljZZ5+gPD
+	 vqDBkQZ6kJR2DZvVi8ydRjf3l4TtGLbVzFrMj4n3OLbGqycNl5NzNefyXzOaIwQSr9
+	 L1sDoiQ23AVT+u2WTM/9923nXFuF/27t2+nwDJkCpYnacfqHmzZuPE17ldBQp5d/du
+	 oLaDV/0zhg3ywMYX9zO0Nq6i59DBriIqYsbD1eE3bOUMOe/HZk0g39CIs9jvOoWRPY
+	 7xtTQN1A29RUQ==
+Subject: Re: [PATCH net-next v2] net: mana: Add CQE polling as first level TX
+ timeout recovery
+From: netdev-bot+sashiko@kernel.org
+To: sahilchandna@linux.microsoft.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
+ ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, leitao@debian.org, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Date: Thu, 10 Dec 2026 08:49:31 +0000
+Message-ID: <179689257115.3148.14127556692665871284@kernel.org>
+In-Reply-To: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
+References: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,86 +67,268 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796769075.git.tavip@google.com> <cd72ed5131e75918d1c86c6deed85e7bbdf1de2f.1796769075.git.tavip@google.com>
- <axpc4ydPE1k/ezUA@gmail.com>
-In-Reply-To: <axpc4ydPE1k/ezUA@gmail.com>
-From: Octavian Purdila <tavip@google.com>
-Date: Thu, 10 Dec 2026 00:43:26 -0800
-X-Gm-Features: Aa3M54pxYjh_lHbHs2F9BQQsRCXkMz5MfvsyyWC6O36oee7fk78wQjPTyMNeCWg
-Message-ID: <CAGWr4cTpsBU81aVacNOHAYbkyXK0Z-PdBmKcNRuiQp1tOon9hg@mail.gmail.com>
-Subject: Re: [PATCH net v3 2/8] net: gro: reset unreadable and pp_recycle in napi_reuse_skb
-To: Narcisa Vasile <narcisav.kernel@gmail.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Mina Almasry <almasrymina@google.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
-	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
-	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 12:04=E2=80=AFAM Narcisa Vasile
-<narcisav.kernel@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] mana_tx_timeout() now indexes apc->tx_qp[txqueue] with the index
+  passed in by the watchdog and never checks it against apc->num_queues.
+- [Medium] The new first-level recovery in mana_tx_timeout() only
+  schedules NAPI on the stalled queue's TX CQ.
+- [Medium] net: mana: missing barrier in mana_tx_multi_queue_stalled()
+- [Low] The patch adds an early `if (!apc->port_is_up) return;` to
+  mana_tx_timeout().
+
+--
+
+net: mana: Add CQE polling as first level TX timeout recovery
+
+This patch changes mana_tx_timeout() so that a queue's first TX timeout
+schedules NAPI on that queue's TX CQ instead of queueing a port-level
+reset right away. A second timeout on the same queue within
+2 * watchdog_timeo, or more than one stalled queue, escalates to the
+existing detach/attach reset, and a tx_timeout_cqe_poll ethtool counter
+is added.
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..7c08a49ae9f49 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+
+[ ... ]
+
+> @@ -980,11 +1006,37 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+>  	if (test_bit(GC_IN_SERVICE, &gc->flags))
+>  		return;
+>  
+> -	/* Note: If there are pending queue reset work for this port(apc),
+> -	 * subsequent request queued up from here are ignored. This is because
+> -	 * we are using the same work instance per port(apc).
+> +	if (!apc->port_is_up)
+> +		return;
+
+[Severity: Low]
+This isn't a bug, but the commit message doesn't mention this new early
+return. Before this patch, every timeout that got past the
+tx_timeout_skip_reset and GC_IN_SERVICE checks queued queue_reset_work.
+
+Now any timeout reported while port_is_up is false is ignored. One example
+is mana_detach(), which clears port_is_up before the drain in
+mana_dealloc_queues(). That drain can wait up to 120 seconds while the
+device is still present:
+
+mana_detach() {
+    ...
+	apc->port_st_save = apc->port_is_up;
+	apc->port_is_up = false;
+    ...
+}
+
+The gate is probably needed to make the new apc->tx_qp[txqueue]
+dereference safe. Could the changelog mention this change in when the
+reset is queued?
+
+> +
+> +	tx_qp = apc->tx_qp[txqueue];
+> +	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
+> +	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
+
+[Severity: High]
+Can txqueue be >= apc->num_queues here?
+
+dev_watchdog() walks every queue up to dev->num_tx_queues and passes the
+index to ndo_tx_timeout. For mana, num_tx_queues comes from
+alloc_etherdev_mq(..., gc->max_num_queues_vport) in mana_probe_port().
+However, mana_create_txq() allocates apc->tx_qp with only
+apc->num_queues entries:
+
+	apc->tx_qp = kzalloc_objs(struct mana_tx_qp *, apc->num_queues);
+
+apc->num_queues defaults to min(max_num_queues_vport, MANA_DEF_NUM_QUEUES),
+and ethtool -L can lower it further. So on many VMs, indices past
+num_queues exist by default.
+
+One possible sequence:
+
+mana_detach()
+  netif_tx_disable()
+    stops all num_tx_queues queues and stamps their trans_start
+
+mana_attach()
+  apc->port_is_up = apc->port_st_save;
+  smp_wmb();
+  netif_device_attach()
+    sets __LINK_STATE_PRESENT, then wakes the queues one at a time
+
+Detach plus attach can take longer than watchdog_timeo, which is
+plausible in the reset path where the drain can wait up to 120 seconds.
+In that case dev_watchdog() on another CPU can find an unused queue
+(index >= num_queues) that is still stopped with a stale trans_start.
+The port_is_up check then passes, and apc->tx_qp[txqueue] reads past the
+end of the array.
+
+The code then reads and writes last_tx_timeout through that pointer. It
+also calls napi_schedule(&tx_qp->tx_cq.napi), which does a cmpxchg on
+n->state, adds the napi to the per-CPU poll list, and later calls
+n->poll.
+
+The old code never used txqueue to index a driver array, and
+mana_tx_multi_queue_stalled() only scans [0, apc->num_queues). Should
+mana_tx_timeout() return early, or escalate to the reset, when
+txqueue >= apc->num_queues?
+
+> +
+> +	/* If more than one queue is stalled or if particular queue has been
+> +	 * stalled again in less than 2 * timeout, progress to port level
+> +	 * reset recovery.
+> +	 */
+> +	if (mana_tx_multi_queue_stalled(netdev) ||
+> +	    (last && time_before_eq(jiffies, last +
+> +	     2 * netdev->watchdog_timeo))) {
+> +		/* Note: If there are pending queue reset work for this
+> +		 * port(apc), subsequent request queued up from here are
+> +		 * ignored. This is because we are using the same work
+> +		 * instance per port(apc).
+> +		 */
+> +		queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
+> +		return;
+> +	}
+> +
+> +	/* First time timeout, or the previous one was 2 * timeout ago: try
+> +	 * to recover by polling the TX CQ for completions before escalating to
+> +	 * a port level reset.
+>  	 */
+> -	queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
+> +	apc->eth_stats.tx_timeout_cqe_poll++;
+> +	netdev_info(netdev,
+> +		    "TX timeout on queue %u: polling TX CQ\n", txqueue);
+> +	napi_schedule(&tx_qp->tx_cq.napi);
+
+[Severity: Medium]
+If an EQ interrupt is lost and stays lost, can this path keep the port
+reset from ever running?
+
+The poll path is mana_poll()->mana_cq_handler(), and it re-arms only the
+CQ:
+
+	if (w < cq->budget) {
+		mana_gd_ring_cq(gdma_queue, SET_ARM_BIT);
+
+TX CQ i and RX CQ i share the parent EQ apc->eqs[i]. That EQ is re-armed
+only at the end of mana_gd_process_eq_events(), which runs only from
+mana_gd_intr(). As the commit message notes, the poll does not recover a
+lost MSI-X on the parent EQ. RX CQ i is then never serviced, and no
+watchdog notices.
+
+Escalation requires the same queue to time out again within
+2 * watchdog_timeo of its last timeout. dev_watchdog() only fires after a
+queue has been stopped for more than watchdog_timeo past its trans_start,
+so that wait uses up half of the 30 second window.
+
+The queue may need more than about 15 seconds to refill after the poll.
+That can happen with light TX traffic, or when TCP backs off because ACKs
+arrive on the dead RX queue. In that case the check fails,
+last_tx_timeout is overwritten, and the code polls again.
+
+This can repeat indefinitely while tx_timeout_cqe_poll keeps counting.
+Before this patch, the first timeout queued queue_reset_work, which
+recreated the EQs.
+
+Does this match the commit message, which says:
+
+    If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
+    of the previous one, or in case multiple queues are stalled, escalate to
+    existing port-level detach/attach reset as the CQE poll did not recover
+    the queue.
+
+[ ... ]
+
+> @@ -959,11 +959,37 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
+>  	return err;
+>  }
 >
-> On Wed, Dec 09, 2026 at 03:06:57AM +0000, Octavian Purdila wrote:
-> > Drivers using napi_get_frags() and napi_gro_frags() cache and reuse the
-> > fragmentless head sk_buff on napi->skb whenever incoming fragments merg=
-e
-> > into an existing GRO flow. napi_reuse_skb() resets per-packet metadata
-> > on the cached skb before the next napi_get_frags() call, but does not
-> > clear skb->unreadable or skb->pp_recycle. When an unreadable or
-> > page_pool-backed skb is cached and later reused for a readable or
-> > non-page_pool packet (for instance on a shared NAPI instance or a drive=
-r
-> > mixing readable and unreadable descriptors on the same NAPI), leaving
+> +static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
+> +{
+> +	struct mana_port_context *apc = netdev_priv(netdev);
+> +	bool queue_stalled = false;
+> +	struct netdev_queue *nq;
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < apc->num_queues; i++) {
+> +		nq = netdev_get_tx_queue(netdev, i);
+> +
+> +		if (!netif_xmit_stopped(nq) ||
+> +		    !time_after(jiffies, READ_ONCE(nq->trans_start) +
+> +					 netdev->watchdog_timeo))
+> +			continue;
+> +
+> +		if (queue_stalled)
+> +			return true;
+> +
+> +		queue_stalled = true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+>  {
+>  	struct mana_port_context *apc = netdev_priv(netdev);
+>  	struct mana_context *ac = apc->ac;
+>  	struct gdma_context *gc = ac->gdma_dev->gdma_context;
+> +	struct mana_tx_qp *tx_qp;
+> +	unsigned long last;
 >
+>  	/* Debug knob for bringup/qualification: when set, log the timeout and
+>  	 * skip the reset so the failing state is preserved for telemetry.
 
-Hi Narcisa,
+[Severity: Medium]
+Does this scan need the same barrier that dev_watchdog() uses before
+it reads trans_start?
 
-Thanks for the thorough review and the Reviewed-by tags across the series!
+netif_tx_stop_queue() stores trans_start first and then sets
+__QUEUE_STATE_DRV_XOFF after smp_mb__before_atomic(). dev_watchdog()
+pairs with that explicitly:
 
-> Are these scenarios currently reachable, or is this theoretical?
-> gve reuses napi->skb and can mix readable and unreadable buffers, but
-> as far as I can tell an unreadable napi->skb only got reused on the
-> header pull failure path. I think patch 1/8 already removes the only
-> way of hitting this issue?
->
+	if (!netif_xmit_stopped(txq))
+		continue;
 
-You're right about skb->unreadable specifically: once patch 1/8 closes
-the napi_frags_skb() header-pull failure path, no current in-tree driver
-passes an unreadable skb with a linear header through napi_gro_frags()
-into napi_reuse_skb().
+	/* Paired with WRITE_ONCE() + smp_mb...() in
+	 * netdev_tx_sent_queue() and netif_tx_stop_queue().
+	 */
+	smp_mb();
+	trans_start = READ_ONCE(txq->trans_start);
 
-However, the skb->head_frag / skb->pp_recycle part is reachable today
-via tun (IFF_NAPI_FRAGS) with generic XDP:
+mana_tx_multi_queue_stalled() reads nq->state through
+netif_xmit_stopped() and then reads nq->trans_start, with nothing
+between the two loads. On a weakly ordered CPU such as arm64, the
+trans_start load can complete before the state load. A queue that was
+just stopped can then be seen with the XOFF bit set and an old
+trans_start.
 
-  tun_get_user()
-    -> do_xdp_generic()
-      -> netif_skb_check_for_xdp()
-        -> skb_cow_data_for_xdp() / skb_pp_cow_data()
-           (allocates a system_page_pool head_frag=3D1, pp_recycle=3D1 skb)
-    -> tfile->napi.skb =3D skb
-    -> napi_gro_frags(&tfile->napi)
-      -> GRO_MERGED_FREE -> napi_reuse_skb()
+The other queues are not quiesced at this point.
+netif_freeze_queues() in dev_watchdog() only sets
+__QUEUE_STATE_FROZEN and then drops each _xmit_lock again.
+mana_xdp_tx() takes __netif_tx_lock() and calls __mana_start_xmit()
+without checking the frozen bit. __mana_start_xmit() can then call
+netif_tx_stop_queue() on its queue. So XDP_TX or XDP_REDIRECT traffic
+on another queue can stop that queue while this scan is running.
 
-Without rejecting skb->head_frag (and clearing pp_recycle),
-napi_reuse_skb() caches that system_page_pool head_frag skb on
-tfile->napi.skb, and subsequent tun_napi_alloc_frags() frames reuse it
-with regular netdev_alloc_frag() frags while pp_recycle remains set.
+If that happens, the newly stopped queue is counted as a second
+stalled queue. A single-queue stall then goes straight to the
+detach/attach reset instead of the CQE poll, which is exactly the
+reset this patch is trying to avoid.
 
-So patch 2/8 still belongs in net for that path, and keeping the
-one-line skb->unreadable =3D 0 reset next to skb->pp_recycle =3D 0 avoids
-splitting a trivial invariant fix into a separate net-next patch (happy
-to drop the 65249feb6b3d Fixes tag or split it out if maintainers prefer).
+Should there be an smp_rmb() between the two reads, or an smp_mb() to
+match dev_watchdog()?
 
-
-
-> If so, it probably doesn't need backporting, so maybe drop the Fixes
-> tags and target net-next instead for this one? Either way, the code
-> looks correct to me.
->
-> Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207054831.3262209-1-sahilchandna%40linux.microsoft.com
