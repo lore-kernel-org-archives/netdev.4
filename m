@@ -1,103 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921298;
-	b=cyub3vM856ST7p1/eC0Ez7AHf65UugUWlKPEzojrjQ+1FRn+d7H4pkzrsTMduVvHjsa2
-	 3mOpKonorl5MPF7pj1kgpJswJXPj3l1e210jvBwbDm+/uEfmX3d+EMOedfMywNYuo5uAf
-	 zFZHvwJHvChBewESwXlHPF/vv+UzvogkdbDArijrrfzd+qk5JMEdS1zFYzCE0Y+MJbL7G
-	 jIiCImqfCs3VoRVIceKVxjpxWIbhMl76AKuPcEA/OxArsx8jPJGoepu7p/ndJ/c1jhANl
-	 DovrTNZ+gzfYvc1N0GGQxu6O59XmqQa0TOQ1nHMWkvVRMf1HbxQSp4OKKaW0uyBTkKg==
+	t=1796921327;
+	b=pjt2XM/SaetspnAI9EMnT1unKG1eLvFvaQEKc+BHKuPbu/zpARodnS54oi/BQiXrbuI6
+	 0F2K+YujxwWaausg8uH0rjpBm96sOhhDJn+6NL+mjho4MvtUMI7iQtjWFH2rsfMwSpKb2
+	 Jbi8HGL0EXRA3vQYu9rvnqJ2zEozdjS50fLiuSFBLjCjo/stOI8f+vVc0X/Wo4JOosO2o
+	 j9WHcM7QF1aQ7D9NykOiFYjoMS6IHvIL2sSXIj4tToegv1WkgaebtnypH0ZdSmybcvQgg
+	 r6nSd60EOijbOFfM6WL+PjU4H5HmxK7ksWqf1M+qG8rhdALd2y/zkwGu6TQTKpJB6Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Try3d/tRcmcvHJhf7zKI2H9L/fJZLx5u0HQ4H/X+Vwo=;
-	b=ldwC6X6/Xuyc8XF7ujDuO++ZYYkY+Y920XbJZ5WgnOkfTfLXO7S1+1LcoaY6HighEvel
-	 M06QcTrMpjCboJgrnmaNyr8SDVqBE49LHRlQ+IUzNKkpogi7YMlZeXl58SXIvGtKZSK7i
-	 FH8ME8EW09Sdltvl5FCWvJebXhyAfDbIQvyZqcDourUmJ2hDQDPaM9haH9sAZU3ehN18h
-	 D6VyBQhX1/3X8eAHQ+LKh9PLzVtRcbglK0Zt8uV8Y8+ycWBnMlZCi33OVIBtypBvEtUmz
-	 /nrp9YLyR593biPtgTz17ejhzL8pzTcVIB2lx69ECUAxwIxfj1NBx4ow7m0OIVmwsTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921327;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=rL3jMPJjmP8tNPVcg6AXD81D4nAD2fih/IhxaeYmxEE=;
+	b=dJl450mmbZ7AqSPams3PfXVYXkUnbPf+znjMvjsA0PmNXoHRsJEOvwnIwECVOkpLrDVW
+	 JqpcL+bRv/G9Cym9IMg2/VMN5LQ7XWEIxk1yRKpVvuxZ1OoJHZqq94aBZKOL2TlN+YDMA
+	 Ai4/ZqOzaMauRfqEIbBYaXkwEYbj9SvXVQHKk0HfVVjVf3fI9msr5vxUCsUiERCMiC8U/
+	 AGdGYqEqNz62PBRHcd7lP75wQcqFKbJG1JtBo/d6DSIdKITv4OUi23kbAnFE00CtTery0
+	 LiWevVFuntORFcl8PIb9NVmjKRLB9uW2nEC2/ZCQMNqwf2o7L/2gfPIn+5d3b2qXDMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=Ltxvq4LB;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Phs0OBl0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gsUeTfov;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E804606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:48:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E804606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA0C60A2602
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA0C60A2602
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=Ltxvq4LB
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso329555e9.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:48:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Phs0OBl0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gsUeTfov
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADUeuw2509808
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:48:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=rL3jMPJjmP8tNPVcg6AXD81D
+	4nAD2fih/IhxaeYmxEE=; b=Phs0OBl0sT/yYNBa8vuPZ7pzma0iOOMOmL0a0LIB
+	CKH+HN3hZzluuHGVzn7pyfJMLVS3G9wXunaZgFQz4jKfWyskQvo3G0rM+S+prBUq
+	Yi7uehuSfAA0nBKdMcvXQsOPKcKgMWhHYz9WRmHOA1mTOxxmBVcLDU/4SLiuoFv3
+	n+fjz0XjTyVa2rCZXlUe1UvT/bn9h1TMkO42Bq5vbGru0wooG++kTJvAU5f9pgEt
+	Gam/qwr3uxgTd5Q7JgttwVW8VPBSE0IFLGNl5O5glSZctP71Vkj1RnQYYYaPDm6L
+	DXLp44yKqHTMOivZ7UnEQzGY3dM8kzkcNmXH7t4v4Hq/Rg==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw1eh1cr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:48:45 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55dbf67a45dso10386051cf.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:48:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796921295; x=1797526095; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1796921325; x=1797526125; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Try3d/tRcmcvHJhf7zKI2H9L/fJZLx5u0HQ4H/X+Vwo=;
-        b=Ltxvq4LBoqGGDTcHTS75osGvS2llGFOO2P1bBEAZ964e13G5PCkU9mnXOAWnKmdzcT
-         DbKvuPprh1XAX9283rQDJA4l1GR/MA3bGh+WNbkCpc7+pa4vav/0l4o3yIZ8Qa7PN8eI
-         XfH6HYExhh+J5yVvxuAMYmCwl3LrpEoj01fEJ9QJYvp0hea5/3MziYlZgDjntsS0ZVk7
-         MhTZb+SGCMNlU8PnTDCK50uMeI40BFdjLP9Cx1+umEC26FV9Mt3U/iFni+uU4YC9JcLp
-         GLVMZ/Dw5wPQBSzw6fYrg8cHrRgyPxYgD4ZSoximOiKFGazm6SbmSvvr+RgoHYKgk3tL
-         kAiQ==
+        bh=rL3jMPJjmP8tNPVcg6AXD81D4nAD2fih/IhxaeYmxEE=;
+        b=gsUeTfovPPAua5UCFtP5xnPbfAc+JIFswKEh7IRGfGSTQvhUaUQqa6Ve++XfXRAHmm
+         hs56sO3ppY+U+LYsD1IbhlECzydPj9jnvQz3xi3vDmr4XWyDBKPxRINTrl6GUBiwOjRg
+         61jx5Iya9ickq+XY3DusxxgSfW4zPNNstp94rPHNO3idLZJX2de8pIKO5AkUcrwll7Wb
+         2C7x1FL/MJ5SpnkJbI7gEvV2SUZQD3kYVH1Ot2Kh2aYih5Gwooy4L/dMxqQgc2u1WRjo
+         svO38PHGd4w8pf0JxnO0yZAS7JUNDSgsO9OlQ1AQudyFeXfsWB5Zt6PrLEEMM6n96t3x
+         JRBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921295; x=1797526095;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796921325; x=1797526125;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Try3d/tRcmcvHJhf7zKI2H9L/fJZLx5u0HQ4H/X+Vwo=;
-        b=O6I2G/EPFkKButAuD1JZoSttj2GpSt42i83GRT7mYbUD5feQcmtcG8wAwL6RkKPY5w
-         LfVUBjZnv8g/+19PH+qcyp9MeUcEZjpDO33O7vHPG1OSA6d+ilmqsMqIXvWdsRLN8sap
-         ZgXBf6WzoncXXobOh6IpXbzOAOwhix58RlGnyaT1nfGHKZAj3a4Ldu/i/fl4+8jaOBb6
-         5LUOtdxmeZqW+h2nwLOrART11VlJNTvOsc824i2FV68yqEWOe7RZnVgErfwhUKrOU53H
-         Cz/nSmPr1DTnOTekwJ91nUDSLbM29xFdwz/gjH+Oan46SWoVkrtpdccG81muHx3+WAoE
-         Fguw==
-X-Forwarded-Encrypted: i=1; AL+hErFej2Gkrqx6WlgAjtjhr7HKl+vWavsE+Fao1vOtgKR1RYrQCZ3N/lFIPEbXx55QGg9K4m+X7YA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9O1rPFngoDWHv4NvyMYBx4tEoTVHIBfxx6aJpv9u1fbnw2YtGW
-	8OgCxWSgA0Qlh2pVnghhnNHZ484+ExeHYSY5OEIwpLIg/FZ9DXqzwBpPlUAfxTXnnTY=
-X-Gm-Gg: AZFdTZdIyrZV1VzDtpajNhIEd9w2Caijmn3IByGQjpRiNbOkQLEHCIXcDZ+0XE8PvLY
-	MdKsM+8bGD8MLKyf8NBMnNNa8+m1T3Jr/le7+sW+zX1VidBjrqFvVpwfy3iyPmSVGTz1NNfGNr7
-	ueR7wRypU8ge7VfCYc1201M+Tt1rebafblq6ADPovv62NKgWD0LrCBJa9qeE2FFi0vhfMwRDzDY
-	RCHC2rjv3PfrozBknviIEer8Szycxl2aVTuO1Ue8k/I/hbAk5mlr+J4tmtq4vjnSHjtj5XRg7Bu
-	TYm7MWK6S5DTwD6Kr2xKxVeW9EKaDhcuuOZNDtsN7vy5OBSIOBBYnTA956157pXXGPq3cP5rGN2
-	zmzPQBbRyzKX8wUm4bAxL5JO2SL/0f8ymrA2/hZ4gvB214YSGRboeSSomlHKeMqZf1dQtRx7uci
-	E+Iv6Xr66s9VTkObQDhUu2L+AibyXdmhH8P8TMIwjit4r14p6iRY30hTA+ATHQ6QiptwPAQIj74
-	s40KgQPDF5ANZ6Ulr9lMu2ukzbYwf5nfigF5icCXYxM2gjZE4wacvRSlP/IomujEHO31FriRN94
-	xhTtxme/Kh5YIR5Fyu+YNRf0Kn4ndmQn/L+g/sd+PSq5XPzJ1VlHIuvXk/sCB7p5EGDARw==
-X-Received: by 2002:a05:600c:3b18:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bc0ed14a7emr132997715e9.9.1796921295367;
-        Thu, 10 Dec 2026 08:48:15 -0800 (PST)
-Received: from L9JK9NPFH9 ([2a09:bac6:37ad:ebe::178:127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc273244a2sm688345e9.15.2026.12.10.08.48.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 08:48:14 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: Naman Gulati <namangulati@google.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com,
-	kernel-team@cloudflare.com,
-	tianyi.gao@linux.dev
-Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
-Date: Thu, 10 Dec 2026 16:48:12 +0000
-Message-ID: <20261210164812.3232-1-tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210010619.2951903-1-namangulati@google.com>
-References: <20261210010619.2951903-1-namangulati@google.com>
+        bh=rL3jMPJjmP8tNPVcg6AXD81D4nAD2fih/IhxaeYmxEE=;
+        b=pKZ9RqRrT7cB6Rgzd8lk4eRZy/RNXKCbmq3FP8KsnwCjk0gCpxFldW/GkHESzgp+kp
+         StzxkXgUl+LeOqt3qqvAo0+cwUsU7CX4DuFz6ik+IVq1AxlMopqW7Gt/x5t7GTjvrwmf
+         kkzLx5/tdPTkUgeDR0hAzyL4aofrWX/Xfu/47bYBy45wV07AXbUmNqUvP56OhWrWrlTO
+         VmfEj0jOLnI7nq/OebtagIJaNvylKBvXY/IRYZQZNv1iy9KNDVppxqoXZTaE0EIrn0T4
+         0KWortVpJWDlcou6kSiTnACRR/Qt7Knf6DRTUmgc21rEE2vY3UMfuD1+Hy06TX+ItjED
+         c/Cg==
+X-Forwarded-Encrypted: i=1; AL+hErHLQf4O5IZQxi+OG+aFOtidL/7P3F/Ya96g80EEKJzbPO6YC+H89p5O0YMkwTk/AaePQi2zW3M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DzVqdTi1rdYHvjzuqY5irtx0lHF/BMHxMmYaMWqHKlqFtBn56
+	Cs4zIa4cdhkcTfTaVsDxXyPL998/d/bGe5kiG1zRuesCQ5iB8+lvD1OxYo3hQCVf4nXGRM6k+9W
+	Z1IAShUn2RdTwP0RvJwNznTmmrNY8VeNfc7RiFKAJNqfOZay4YCEi6JfR7Tk=
+X-Gm-Gg: AZFdTZcrRwUQe+vDwR8A/lxLZtELn5hQ8ujIxxOxKIaLgsqic5IDaUbe+C0Xw8o5Xij
+	3zt5HJpO0hrF7XfOELDRo+hzy6R5Kw5He5vxNDVe2Vg8m+01j5yuEM4XXmh7loYGe3MVb3mIx+Q
+	Ja4Ja4sP1zxXJXkv81400vMKtOGOikzrRHm7mwPw+SqBD/y1WPx5ASIcKneKD6tV2P6Lnieyn4P
+	cN+/qIgvJv2uKObepIPRReaBiS8JW1UV79pwweVDrjmqJyW7SGtbNZBZI4f8qzSEd4oJWgSMBEp
+	lEmDwKMsYT7KQbaZtgcyzRxg7zgHb+Bs9cS/5ittC7D+pW0hRYCmItJiDq8ISWW8hE9Lekq/47J
+	dK/ENx9k6vQCg3jJWS8Fvn9BFamj1Ha7+yyvq31PvMu4SmvuHo+Ugm74o3+lQMDo=
+X-Received: by 2002:a05:622a:511:b0:536:7085:1a7d with SMTP id d75a77b69052e-55e990fe6f0mr3742751cf.46.1796921324808;
+        Thu, 10 Dec 2026 08:48:44 -0800 (PST)
+X-Received: by 2002:a05:622a:511:b0:536:7085:1a7d with SMTP id d75a77b69052e-55e990fe6f0mr3742171cf.46.1796921324058;
+        Thu, 10 Dec 2026 08:48:44 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2706be58sm1717385e9.8.2026.12.10.08.48.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:48:43 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:48:42 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+        john.fastabend@gmail.com, sdf@fomichev.me, boon.leong.ong@intel.com,
+        netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        bpf@vger.kernel.org
+Subject: Re: [PATCH net] net: stmmac: reject XDP TX frames exceeding
+ descriptor limits
+Message-ID: <axrX6qQ3597kJ2fx@lore-desk>
+References: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
+ <179691515908.3148.17619541300451427670@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,52 +125,212 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xUl39xo3FUXBchab"
+Content-Disposition: inline
+In-Reply-To: <179691515908.3148.17619541300451427670@kernel.org>
+X-Authority-Analysis: v=2.4 cv=DLQacCNb c=1 sm=1 tr=0 ts=6b1ad7ed cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=9R54UkLUAAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=PJ5TU_-BjCZ0myKeJwgA:9 a=QEXdDO2ut3YA:10
+ a=AmTsJE-GJByBFe-M-dQA:9 a=dawVfQjAaf238kedN5IG:22 a=YTcpBFlVQWkNscrzJ_Dz:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX/CPuyOXNvSrN
+ L2dPi3Cdb+yJjPFm+mLKsVdSl6tkOCfCTgCFhdHWPBMASM0iXiPcG5ekly0mOtgrNjWdphnv/yF
+ q6AkK5aedZaFYxSB1THUA8BnvpBl5mQ=
+X-Proofpoint-ORIG-GUID: nNwOthfQGY5VzA5b3f26N3FbjtbZWhbE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX4ZdeHX+YhJmt
+ jaBJvXWDOuFiQY2SebMoCGwFR29GA+M8Uz67r1NDE6MW83Zj+dXAgOMiWiHQkhXy7aWp2lI8DPu
+ E6x4NL1ZM/F/C2dnlYS+MFESwouAB6xuOdlLJJUlY77euA0AD64N3GnaG+j64ZiR+//g9cKA3Um
+ VsrLDFAQ6OeybrTFTPR0VNh3nXb1mdVyihI5Asg7dQzWOYUnJEIW/FBFm5708DsAoLWHa3A0w/g
+ Im57ZKImjC85k53TBmiR7RCAXp0fuNpkwNov6R3zvO1hC9pr3a0/OWXx2siEmsIxkfM8cQmAyLE
+ bGHqBP/MTefH8L7WwZ7TbgzmakhMVieB0oPwqHA351gFtw2Zj2SdZNkvCr60iOLE9FBWp0IRAzY
+ C4UoN91MrF10WubNj4kA7GvSOd4KIlQO/1N5V8mgGefy5UgqklWLzzGJTJEhgwqtgfqrazdhCoP
+ n2639/l/KeP4l26jHeg==
+X-Proofpoint-GUID: nNwOthfQGY5VzA5b3f26N3FbjtbZWhbE
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100066
 
-On Thu, Dec 10, 2026 at 01:06:19AM +0000, Naman Gulati wrote:
-> Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+--xUl39xo3FUXBchab
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This does not apply to stable trees before v6.9. They lack d7db7775ea2e
-("net: veth: do not manipulate GRO when using XDP") and need a different
-fix.
+On Dec 10, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>=20
+> - [High] The patch fixes descriptor-length overflow in only one of
+>   stmmac's two XDP transmit paths.
+> - [Low] The new GMAC4/XGMAC check in stmmac_xdp_xmit_xdpf(),
+>   xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN (32767), can never=E2=
+=80=A6
 
-[ ... ]
+ack, I will fix the above issues in v2.
 
-> @@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_device *dev, int start, int end)
->  	if (priv->_xdp_prog) {
->  		veth_napi_del_range(dev, start, end);
->  		veth_disable_xdp_range(dev, start, end, false);
-> -	} else if (veth_gro_requested(dev)) {
-> +	} else if (veth_gro_enabled(dev)) {
->  		veth_napi_del_range(dev, start, end);
->  	}
->  }
+Regards,
+Lorenzo
 
-In net-next, 774a5a756d20 removed the last argument of
-veth_disable_xdp_range(). So this change conflicts when net is merged
-into net-next. The merged code should be:
+>=20
+> --
+>=20
+> net: stmmac: reject XDP TX frames exceeding descriptor limits
+>=20
+> This patch adds stmmac_xdp_max_buf_len(), which returns the largest buffer
+> length the current descriptor type and DMA mode allow. stmmac_xdp_xmit_xd=
+pf()
+> now drops any frame whose head or fragment exceeds that length, and rolls
+> back the descriptors it has already programmed. On GMAC4/XGMAC it also
+> rejects frames whose total length does not fit in the 15-bit TDES3
+> packet-size field.
+>=20
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index 39a65e9753ab9..7b30914702b68 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct s=
+tmmac_priv *priv,
+> >  	return plen > len ? plen - len : 0;
+> >  }
+> > =20
+> > +static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
+> > +{
+> > +	if (dwmac_is_xmac(priv->plat->core_type))
+> > +		return BUF_SIZE_16KiB;
+> > +
+> > +	if (!priv->plat->enh_desc)
+> > +		return BUF_SIZE_2KiB - 1;
+> > +
+> > +	return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4KiB
+> > +							 : BUF_SIZE_8KiB;
+> > +}
+>=20
+> [Severity: High]
+> Should this limit also apply to the AF_XDP zero-copy TX path?
+>=20
+> stmmac_xdp_xmit_zc() takes the length from the userspace descriptor. It
+> passes that length straight through as both the buffer1 length and the
+> total frame length:
+>=20
+> stmmac_xdp_xmit_zc() {
+>     ...
+> 		if (!xsk_tx_peek_desc(pool, &xdp_desc))
+> 			break;
+>     ...
+> 		stmmac_prepare_tx_desc(priv, tx_desc, 1, xdp_desc.len,
+> 				       false, priv->descriptor_mode, true, true,
+> 				       xdp_desc.len);
+>     ...
+> }
+>=20
+> Before that, the only length checks are the EST max_sdu check and the XSK
+> core's chunk_size validation. xdp_umem_reg() allows a chunk_size up to
+> PAGE_SIZE. stmmac_xdp_enable_pool() only enforces a minimum frame size.
+>=20
+> On normal descriptors in ring mode, a process with CAP_NET_RAW can bind a
+> zero-copy socket and post a TX descriptor with len between 2048 and 4096.
+> That length goes through:
+>=20
+> stmmac_xdp_xmit_zc()
+>   stmmac_prepare_tx_desc()
+>     ndesc_prepare_tx_desc()
+>       norm_set_tx_desc_len_on_ring()
+>=20
+> norm_set_tx_desc_len_on_ring() moves the excess into the buffer2 size.
+> However, this path never programs des3. ndesc_set_addr() only writes des2,
+> and ndesc_release_tx_desc() and enh_desc_release_tx_desc() only clear
+> des0/des1.
+>=20
+> Wouldn't the MAC then fetch buffer2 from address 0 or a stale address?
+> That is the same ring-mode problem the commit message describes for
+> redirected frames.
+>=20
+> In chain mode the length is masked instead. On normal descriptors, a
+> 2048-byte frame would become a zero-length buffer.
+>=20
+> Enhanced descriptors in ring mode and GMAC4/XGMAC also look affected when
+> PAGE_SIZE is larger than 4096 or 16368, for example on 64K-page kernels.
+>=20
+> The subject is "reject XDP TX frames exceeding descriptor limits". Is it
+> intended that the two XDP TX paths apply different limits to the same
+> descriptor fields?
+>=20
+> [ ... ]
+>=20
+> > @@ -5321,6 +5333,16 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_pr=
+iv *priv, int queue,
+> >  		return STMMAC_XDP_CONSUMED;
+> >  	}
+> > =20
+> > +	/* On GMAC4/XGMAC the total frame length is stored in the 15-bit
+> > +	 * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL).
+> > +	 * Checking each buffer individually is not enough because their sum
+> > +	 * can still overflow this field, for example for a multi-buffer frame
+> > +	 * received via XDP redirect.
+> > +	 */
+> > +	if (dwmac_is_xmac(priv->plat->core_type) &&
+> > +	    xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
+> > +		return STMMAC_XDP_CONSUMED;
+>=20
+> [Severity: Low]
+> Can this check ever be the one that rejects a frame?
+>=20
+> The comment cites "a multi-buffer frame received via XDP redirect". For
+> redirected frames, __xdp_enqueue() in kernel/bpf/devmap.c already does:
+>=20
+> 	err =3D xdp_ok_fwd_dev(dev, xdp_get_frame_len(xdpf));
+>=20
+> That limits the total length to the stmmac MTU plus 18 bytes. While XDP is
+> attached, the MTU is capped at ETH_DATA_LEN.
+>=20
+> A devmap egress program that runs later from bq_xmit_all() cannot grow the
+> frags either. bpf_xdp_frags_increase_tail() returns -EOPNOTSUPP because t=
+he
+> devmap rxq has frag_size =3D=3D 0.
+>=20
+> XDP_TX frames are always linear, because stmmac_rx() drops rx_not_ls fram=
+es
+> in XDP mode. The new len > max_buf_len check already limits the head to
+> BUF_SIZE_16KiB.
+>=20
+> Together these keep the total well below 32767. If the check is only
+> defensive, could the comment and the commit message say so? Both currently
+> describe it as closing an overflow that can happen today:
+>=20
+>   On GMAC4/XGMAC the total frame length is additionally encoded in the
+>   15-bit TDES3 packet-size field, which the per-buffer checks cannot boun=
+d.
+>=20
+> [ ... ]
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624%40oss.qualcomm.com
 
-	if (priv->_xdp_prog) {
-		veth_napi_del_range(dev, start, end);
-		veth_disable_xdp_range(dev, start, end);
-	} else if (veth_gro_enabled(dev)) {
-		veth_napi_del_range(dev, start, end);
-	}
+--xUl39xo3FUXBchab
+Content-Type: application/pgp-signature; name=signature.asc
 
-I will also send a fix for another race in veth_disable_xdp(). It has
-been on my list since Sashiko reported it [1]. The fix adds an else
-branch to the same veth_gro_requested() check that your patch changes.
+-----BEGIN PGP SIGNATURE-----
 
-I tested this patch on net at 08d0d57c8b4e with the syzbot reproducer,
-on a copy of veth.c built as a module under another name. I removed the
-reproducer's global fault injection settings (probability 100, times
-set to -1), so only the allocation selected through fail-nth fails.
-Without the patch, bringing veth0 down hangs in napi_disable_locked().
-With it, the reproducer hit the failed GRO enable in 3 of its 30
-iterations and finished without a warning.
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxrX6gAKCRA6cBh0uS2t
+rFXCAP4p4vZOueFmxv349g+G5qKhb1RpiOEQISzMwlQCs9sWhgEAqbvSm9rhRA0X
+V8+5ZgAPbHsrQhiIQ08aJUj3WMTNnQc=
+=wu89
+-----END PGP SIGNATURE-----
 
-Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
-Tested-by: Tianyi Gao <tianyi@cloudflare.com>
-
-[1] https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+--xUl39xo3FUXBchab--
