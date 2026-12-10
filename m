@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871612;
-	b=hMdm96rH5YowB3OXsu3vLgidn0cFZ7K/OXQfthwFNzOxdQlgNaRGZIgXoYM1CJLEr454
-	 lEtJQrZyAXSg7WF2YjNeYStYVMZZLZ7tXgGCcZ6r7FIwOi7JfvxpZl88n4DGSOOvYhpTF
-	 /IMpfvYg5Dci03230P9F5oMrBPhCLbf+PrPGYMIg3NV5MExdUXY9oaLdrNtmexmB7ELTv
-	 VgTM+5pdlYSdD9QjoTczdhPfpYtfEvpKuKWzy5qZ7uTtbKH/BvftJ8JQdeyVDhwPhK/yg
-	 J2pYpkUbQpQw0M9sfC6XZ+xB5A4iTmVVuqKfmlUM+YMVgsVmqXLOMQFpoAhMexJpD7w==
+	t=1796871891;
+	b=VqjlqsUFLdHhtitAOexIE487wuxKFKaGJdPFFApjXFk03JCBNlta8wHWJG9qUzdccVTM
+	 4d/FhK7bmj3jHd/FeS6Ifze1CJrWGM8f9VV03fRw1S8V+dS+skoohJ0ZKr/xDSoCXJvZR
+	 lzg505lS/P2KoEhz0JJnQ1omJPwmEsRCqlMLupndJoVCnL85n1yEpcabMUizJieIYbrdL
+	 iZAE8xu5zlaxCB5AgKt7pYgXXFhgQlE2NeP99ZZVeW3l5HbllpwWTEZ7Hwz3K36LiWoMM
+	 dBWjPHT5xZh9/M60Aax3Lvz325iy2CHZS3SffWqx5PBLQ8bIc1TZziNd7iqKMQf151Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871612;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=b1OXG3C1LV+hx7LvIxuklZtAyDv/N+TpPc7+k5wdsrE=;
-	b=J4HWT7UrvB8dXI+2nJ0qhoJLxBKVzPF54b9SeDxHw3RNNhc+EiAD6KrMAQmcI0Ax0W8N
-	 KejT+ISYxuKIc6ESCTkPW1zjKStzFrvVIfjvzrZnQ8+e9/lQ4DBPJ8xrcbfBeYhR9Kb3T
-	 Q6FNmoUHA4t/w8WcfkC1wikW2BkYaVcBOm+0iXHnC+P5SIAHRwITUN+ZqwL8kOLCfAsSf
-	 mi55RDdj+Ib90O2xgipPLMU/ffN6rpNKdg9/Rxan7axAlyOnlcbSKP5c6Dufd18Y68DyG
-	 yTChqvQfs79Y5pijmSJ2zudWHp7yCl45YOXV/K2ZGt8QKw5TDj51/RatHHHfrNYTTOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871891;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=8FFFyWGWBBBbesHvv7EFn0KMXB5rB3J+TL+DWLkGLv0=;
+	b=hSkfj4wSW0r2VYeZMZsMcTGYcrmbh7yNedfeyNo/13jbOfsb1BMQXxcwf+1dXkh+FUEH
+	 ii7bpMn3Rp7RLB6+Q7LXtiQSLmOb7jPnYPWnToM3LI2ig5fRdXcFy7OF2Xstuuyl/oGqr
+	 LZBgCLGb7qjH8yTBkLMieIYuK92uX0itXijzuRFHMxZcNmInTlD1hBpl6WBr8Ydsl9Q++
+	 qBnEZPFNbetmP71uCLss9MdD1ZPXzTteFss4IBPttzSyjXM+7eiLiKsDCrw9SPXaZgKiE
+	 Og9wB+2Cvi7u/zRXwvlSWGdKCBIaAeNihzg8KoMeYuARgrQ+wdK21N1YqU2iRwj2xpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYMvWhG+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=YnhEKwfu;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12CF606A329;
-	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED558606A31D;
+	Thu, 10 Dec 2026 03:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED558606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYMvWhG+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31831F00A17;
-	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871611;
-	bh=b1OXG3C1LV+hx7LvIxuklZtAyDv/N+TpPc7+k5wdsrE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NYMvWhG+LG6ITbv82bO35+knktH4T9khgIR5wVDVRPH/72RgzsBl+0RwWcEtAwgSB
-	 U+HhW/2i0armtYJS08je614eyBgtRh4DHv9Tvd/Nzs9DzwiTaF9058Akri/2ff8tvC
-	 Rva5OFqsbjN5+hAiETJ9YKmz1NQNl8FJtgV7E4shXc+w3gxrcjk4CZNQwUkvBC8tAO
-	 O65IBdJK9pO5Bz1Zo+73PB1LcFxJQDxicJJRDnNtqRMjTo5tbLRxvCmKbR8nWDhEz6
-	 7vqVZDdKDi+O4JzwRbB5u5xGZjL02F/cB+vv+64YoYI5wBpFoMPY9CfS7u1sNX7H18
-	 O6Ql/mH6RngNw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B58380AADC;
-	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=YnhEKwfu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796871887;
+	bh=8FFFyWGWBBBbesHvv7EFn0KMXB5rB3J+TL+DWLkGLv0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YnhEKwfurDd9WYGNF1DXhuneaauVZIQWRMSnctKbli/JFPifGA1j3I6cXcA1ExlrW
+	 plF16i+4zoU4ON2j+1R2hDlB+3YgJJsuQHaDThRtQznjaPFEJPuVFjmqeBtiOgqdHl
+	 8Dq6p37CRgc70Jhtvw1O4QT28usjElVsVrljcxux2/apIdZrbNhTiYoaeUxJj8zc3b
+	 OJeNP241AaN+5ybHqxrhFyLxPC+OcVINjF/9Bt8Wlc1eD8vhjMxlSCSMkv1uIJGK3S
+	 /3YfBPEGxMv7mBAv00Ih1EJrerh/0Lkh8VztlHVXli2ga9TEQ4C1lLrMtrENDdUczZ
+	 SGA0wjP+dFmDg==
+Received: from [192.168.12.105] (unknown [159.196.139.42])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 562D76029E;
+	Thu, 10 Dec 2026 11:04:46 +0800 (AWST)
+Message-ID: <90760d10a763b3223ba82f42ecf0c80f5a272d52.camel@codeconstruct.com.au>
+Subject: Re: [PATCH net] net: mctp: Reject duplicate wildcard-peer binds
+From: Matt Johnston <matt@codeconstruct.com.au>
+To: Jeremy Kerr <jk@codeconstruct.com.au>, Andrew Stellman
+	 <bugs@stellman-greene.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski	 <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman	 <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 11:04:46 +0800
+In-Reply-To: <0a30ef2b2f3058175f7ae8300af91d6a773bed26.camel@codeconstruct.com.au>
+References: <20261202165000.49967-1-bugs@stellman-greene.com>
+	 <0a30ef2b2f3058175f7ae8300af91d6a773bed26.camel@codeconstruct.com.au>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +71,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: pse-pd: pd692x0: Return
- FW_UPLOAD_ERR_RW_ERROR
- on I2C send failure
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179687161014.2786819.12844263831857885573.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 03:00:10 +0000
-References: <20261204211837.4039719-1-irogers@google.com>
-In-Reply-To: <20261204211837.4039719-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- elkin@google.com
 
-Hello:
+Hi Andrew,
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+On Fri, 2026-12-04 at 19:00 +0800, Jeremy Kerr wrote:
+> Hi Andrew,
+>=20
+> > mctp_sk_hash() hashes an unconnected socket and one connected to
+> > MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
+> > matches both against any source EID. The duplicate check treats them
+> > as different peers, so a second bind() with the same net, local EID
+> > and type succeeds when only one socket is connected to ANY.
+>=20
+> OK, good find. connect(MCTP_ADDR_ANY) is a bit odd, perhaps we should
+> disallow that entirely...
 
-On Fri,  4 Dec 2026 13:18:37 -0800 you wrote:
-> pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
-> but return the raw negative errno from i2c_master_send() on two error
-> paths (sending "RST" and sending 'P'), unlike the other I2C error paths
-> in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
-> 
-> Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
-> receives a valid enum fw_upload_err and reports "read-write-error"
-> instead of logging an invalid error code and reporting "unknown-error".
-> 
-> [...]
+I'd be inclined to disallow it.=C2=A0It doesn't have any use, and wouldn't =
+have
+had reliable behaviour, as you've reported here.
 
-Here is the summary with links:
-  - [net-next,v2] net: pse-pd: pd692x0: Return FW_UPLOAD_ERR_RW_ERROR on I2C send failure
-    https://git.kernel.org/netdev/net-next/c/96b92684c46c
+Andrew would you be able to make that change instead?
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Cheers,
+Matt
 
-
+>=20
+> > diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
+> > index aa22c0860712..39e966996c54 100644
+> > --- a/net/mctp/af_mctp.c
+> > +++ b/net/mctp/af_mctp.c
+> > @@ -729,9 +729,8 @@ static int mctp_sk_hash(struct sock *sk)
+> > =C2=A0		struct mctp_sock *mex =3D
+> > =C2=A0			container_of(existing, struct mctp_sock, sk);
+> > =C2=A0
+> > -		bool same_peer =3D (mex->bind_peer_set && msk->bind_peer_set &&
+> > -				=C2=A0 mex->bind_peer_addr =3D=3D msk->bind_peer_addr) ||
+> > -				 (!mex->bind_peer_set && !msk->bind_peer_set);
+> > +		bool same_peer =3D (mex->bind_peer_set ? mex->bind_peer_addr :
+> > +				=C2=A0 MCTP_ADDR_ANY) =3D=3D remote;
+>=20
+> I think the logic of the change is sound, but might benefit from
+> breaking it up so that we're not hiding the semantics of setting `remote`=
+.
+>=20
+> How about something like:
+>=20
+>     mctp_eid_t ex_remote =3D mex->bind_peer_set ? mex->bind_peer_addr :
+>                             MCTP_ADDR_ANY;
+>=20
+>     bool same_peer =3D ex_remote =3D=3D remote;
+>=20
+> Which then might make more sense to drop same_peer entirely:
+>=20
+> diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
+> index 209a963112e3..145b8fb66f68 100644
+> --- a/net/mctp/af_mctp.c
+> +++ b/net/mctp/af_mctp.c
+> @@ -728,13 +728,13 @@ static int mctp_sk_hash(struct sock *sk)
+>         sk_for_each(existing, &net->mctp.binds[hash]) {
+>                 struct mctp_sock *mex =3D
+>                         container_of(existing, struct mctp_sock, sk);
+> +               mctp_eid_t ex_remote =3D mex->bind_peer_set ?
+> +                       mex->bind_peer_addr : MCTP_ADDR_ANY;
+> =20
+> -               bool same_peer =3D (mex->bind_peer_set && msk->bind_peer_=
+set &&
+> -                                 mex->bind_peer_addr =3D=3D msk->bind_pe=
+er_addr) ||
+> -                                (!mex->bind_peer_set && !msk->bind_peer_=
+set);
+> =20
+>                 if (mex->bind_type =3D=3D msk->bind_type &&
+> -                   mex->bind_local_addr =3D=3D msk->bind_local_addr && s=
+ame_peer &&
+> +                   mex->bind_local_addr =3D=3D msk->bind_local_addr &&
+> +                   remote =3D=3D ex_remote &&
+>                     mex->bind_net =3D=3D msk->bind_net) {
+>                         rc =3D -EADDRINUSE;
+>                         goto out;
+>=20
+> If that makes it any more clear?
+>=20
+> Cheers,
+>=20
+>=20
+> Jeremy
