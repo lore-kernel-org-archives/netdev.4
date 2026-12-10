@@ -1,76 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928015;
-	b=04jBW4s2duA389RYulrN6WxbkC372Br1MwvPs1ocrD1nQqy0HHHm+C5sAzXuHqFHPxSl
-	 t1gu0i9OOvQHrddxLbxt7Gki7dvBDtl3le780SStfST4Ncp38C1VzArlXlHERSlLKIT+4
-	 yzLaA5TmNpEcO73HAj/UBx9wiVsU4PdqpwBHPDp5FZShviaFrhEpo0lI/GvMkZx65hc3Y
-	 viK753WAP+swS404wroZ9oeyXmr/GG0DSqu08T9sO7dEDk2bITg4KNwkpahmcH03ySBFb
-	 woi5Ug8gnrIRfet81V60YumLSrulewzbSZnQ7R8QCim5LoIMrqFz1V+MZZQZZy/rIPg==
+	t=1796928176;
+	b=3DNWoLi9S3vuGb+XGYCj/xBICfLf7yr7YVYT5Jp+dWmvn7ZFjEDhBHNgTiS4ZQuq0jmz
+	 8YeqjO9w2Brsmnuh92e9FDnsQXBEy7O/vcT8A2H6cxHZSwvfKGSwsVLOB6MSrVBKrph/D
+	 6u9+548C308OOxCQK9lauYHmdNzDNs6rivxyThF3vJ/koJbtDTEMXVyozNdkuHpYKkKfL
+	 7uKZ+qAI162HnDmclNZtfmng24QiKdtzbgeZX2vNXwwn3MlxbBxPMqNbJJid5l3fmIoiZ
+	 QC14Dc98uiexqV57rnfoyWfXUVpV874ucsucp+PTMjuha/uA1jlSJeFng0SWkC7Lflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928015;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oXkrzDSFQTf1S6ifFt5LrJRPzPVR8kE3ukIs4jvwPG4=;
-	b=QgJ9iPGmiZXFPBXjQi1kZG/YnqPN9j3hqnOVYNwb38vfF7zMhVOZSYOgaWq09qWGj2k+
-	 DXkm9ggXu1OCz7KSONL8MIU07H8mmxdGfpWvzvZ9hGNVjU3yWn9IjT+vWfvyItUqxM+CO
-	 ZE/TgR5355ZTPbQR1xIOsKr4wcr7ZDQJ83u+w1leWpgG48t0Sj8RMn8mwCRntb+/0bCrp
-	 D8UHZjjBZKp6Pj1jZEHS9G/oXAiTsvud6sb3aCZPILoXnt+5u6XwTotueb4/COo64khYQ
-	 1nJuyzgrLMHS2MuO0gJOZ4pBNWNY7J2W9n+1nhAydt1q+8z7aDW6gO1iHaSmIuGmdlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928176;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=v9mSLh3kfwkT/yynAUSN1GrLy7M0drHkds/rKDxUfS8=;
+	b=ioNRuDkC6ggu50/yaRnOfsOljrgPEwUZMYcWk+KwIrFyylddFh1nt3+c5hSicEc7RjwH
+	 oJ1id7LLz4Bo9P28W6tRgntzVMZAFrnof0m7mlxK/tN3zkaynGo3Q7B7qDiBFbGxqqDyP
+	 MoV4hflLtHFBJls27y8HmL5kB7ySQDhz2f545gh3sS7E8mKkx1hAHAIku8jSTC2exc0yU
+	 syRxLQ/L24fQ2JxkrLsUkeb4nXg7aaYqO8yuV7qe2g2L2cO+EEuuiC+rEgh8QN2sozAd7
+	 bBa/sSoHK+6aZ51sdQDK8ZdMv3p4NzoGldQMoITw62gGobaasAnE3Z4NQBHEIGQwEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eddnmR6H;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUHR+tCk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5BB606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5BB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B130606A31A;
+	Thu, 10 Dec 2026 18:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eddnmR6H
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921de759a01so2447416d6.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:40:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796928014; x=1797532814; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oXkrzDSFQTf1S6ifFt5LrJRPzPVR8kE3ukIs4jvwPG4=;
-        b=eddnmR6Hov0wQIsMeOyLU+6dFwXvPgQA19FnkVuBsuO+xVeFN9ineH6H5iFpOdxyqm
-         ZYOUG0oLa1LuaJ5q9XW0qjuBcewnxJhTBFSY5dctLcvGPXSXXKvu0tS0RomRbr7qjcOf
-         LTebgRTVd50kUu6uvkE4wE8QHHJkrlM0I2Km2htzhaKjfFcPzdulJu6L6yCpTbcicsFR
-         kmgvFOmZ2020zOtvV8sKKnPimOgf8lEBxgOrexjABgsc0uPnZcSy9ci2DgkC0q4xXs+f
-         ZaI62/cs+1vxccr1LlJk9uzJZpsTn5BltShgqzevA1/7gRoY8WLv5A1JBrXcUBk+3ISR
-         wBPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928014; x=1797532814;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oXkrzDSFQTf1S6ifFt5LrJRPzPVR8kE3ukIs4jvwPG4=;
-        b=qUL6nbo7eHPe5KKSSQvioik7Krw5cO8Iog7MYVmg+gSpm305FDmm4J5ezj2m9nus44
-         OB8yC8XmfasXC0sHlvFcHvwEFQdYYYFqxABxmVKqGZI0ryYTr+LqRgh1bD3QR2FsDudu
-         jl59XWmoo1YKyU5sw3b5+uGyG4v/EWex53ZTqAuXc3GlxSOFe8StINNG04d9uEhXyRTt
-         cqQB7AG99TQbpazZq2CaVcfKaUS8/4dH1CYXtQ/PKTDpxW+amxEK/Q3tbOsseFa5RoT9
-         SMgTboGFvt0SDLWdHsFdYh9qNslf0GcBE4cmnK93ujOq9w7Qaqn7PQ1pgjdpN7033b0h
-         oeVw==
-X-Forwarded-Encrypted: i=1; AL+hErEP2v2WATq3FOwQIMryCX2WZIt6K9Yzsoho86uzSQOuftK3oahe1l7/M+kqJzmWsgWJBSuOHF8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENL3colZtJDriDMIiaHIvRkeB8MZk1hJNM0M4p9MxyYQR+YZN2
-	SlGY91POzu0K1hLAiE1rYG2l3f/JPY89steLz+EZrGirbovxoxWw84YdddJalSRe04JrHehG4U5
-	KMUdeIoJz+w==
-X-Received: from qvoi3.prod.google.com ([2002:a0c:f943:0:b0:921:f124:1b49])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2623:b0:923:e1fb:9557
- with SMTP id 6a1803df08f44-923e1fbb2a3mr11101436d6.40.1796928013608; Thu, 10
- Dec 2026 10:40:13 -0800 (PST)
-Date: Thu, 10 Dec 2026 13:40:12 -0500
-In-Reply-To: <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUHR+tCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A106F1F0092B;
+	Thu, 10 Dec 2026 18:42:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928176;
+	bh=v9mSLh3kfwkT/yynAUSN1GrLy7M0drHkds/rKDxUfS8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XUHR+tCkXot/YFdgPfil5P1Ww6FsEgVE3+QzdSYh6V5zSQrlO6emjE/04FF7ZZiY2
+	 HSRtHbaMKw4eXQb/7bGfA2ncHflSDziQXIHrPMJBxcpbcf/RJg+Ih0gdTImDJzJgOc
+	 3O5iCoY7+lmLq1KOoWgd17i+NhvihUx6JkD0kpBHv0v4Sa5VeSZC2JGmU95PrUhvJB
+	 MHl/3K0DFI3faBPo7fKz1pRtsY6sj6BxDYpabtdlTAq0Sw2h0K7s9Uu/sqQk/7idk9
+	 jHlxC5j8xDu0BsL+Da9Z8E/xxBpE2YXGpcrh5bY+gKbGrX+SF8kzmHEgLFwx4xk06e
+	 fjGyRV9/XeOgw==
+Subject:
+ Re: [PATCH net v2 3/3] net/packet: reject oversized skb head allocations
+From: netdev-bot+sashiko@kernel.org
+To: zhaogongyi@bytedance.com
+Cc: netdev@vger.kernel.org, willemb@google.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ yanhaishuang@cmss.chinamobile.com, narcisav.kernel@gmail.com,
+ linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 18:42:55 +0000
+Message-ID: <179692817518.3148.17898212834002749448@kernel.org>
+In-Reply-To: <20261208064041.21819-4-zhaogongyi@bytedance.com>
+References: <20261208064041.21819-4-zhaogongyi@bytedance.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,150 +64,97 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <willemb.17b39b0157e48@google.com> <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
-Message-ID: <willemb.21ccac13286a6@google.com>
-Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
- and RZ/N2H SoCs
-From: Willem de Bruijn <willemb@google.com>
-To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>, Willem de Bruijn <willemb@google.com>
-Cc: "=?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?=" <clement.leger@linux.dev>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
-	Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-Lad, Prabhakar wrote:
-> Hi Willem,
->=20
-> On Thu, Dec 10, 2026 at 2:09=E2=80=AFAM Willem de Bruijn <willemb@google.=
-com> wrote:
-> >
-> > Prabhakar wrote:
-> > > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> > >
-> > > Hi all,
-> > >
-> > > The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from =
-the
-> > > RZ/N1 A5PSW, but with a different port topology, additional clock and
-> > > reset resources, and different tag control-data semantics.
-> > >
-> > > This series extends the existing A5PSW DSA driver to support the ETHS=
-W
-> > > variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
-> > > protocol for ETHSW, selects switch topology and tag protocol through
-> > > SoC match data, handles the ETHSW clock and reset resources, and appl=
-ies
-> > > a management-port frame-length workaround for an ETHSW hardware issue=
-.
-> > > The binding and Kconfig entries are updated to describe and enable th=
-e
-> > > new variants.
-> > >
-> > > v5->v6:
-> > > - Dropped the fixes patches which were part of v5 as they were posted
-> > >   separately (and now are merged)
-> > > - Patch #2 is newely added to fix module alias.
-> > > - In patch #3
-> > >   - Squashed the kconfig changes into this patch
-> > >   - Updated commit message to reflect the Kconfig changes
-> > > - In patch #4
-> > >   - Updated the comment to clarify the SWCTRL port speed selection
-> > >     mechanism
-> > > -In patch #6
-> > >   - Added reviewed-by tag
-> > > - In patch #11
-> > >   - Squashed patch #15 and #16 from v5 to limit the number of patches
-> > >   - Updated the commit message
-> > >   - Added reviewed-by tag
-> > > - In patch #13
-> > >   - Squashed patches #18, #19 and #20 from v5 to limit the number
-> > >     of patches
-> > >   - Updated the commit message
-> > >   - Dropped reviewed-by tag as patches were squashed and patch #20 wa=
-sn't
-> > >     reviewed
-> > > - In patch #14
-> > >   - Added comment about TX_ENA being kept set on RZ/T2H
-> > >     of patches
-> > >   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
-> > > - In patch #15
-> > >   - Squashed patches #21 and #24 to limit the number of patches in
-> > >     the series
-> > >   - Updated commit message
-> > >
-> > > v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhaka=
-r.mahadev-lad.rj@bp.renesas.com/
-> > > - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
-> > > - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
-> > > - Added RB tag from Rob for patch #5
-> > > - Updated patch #6
-> > >   - Replaced the patternProperties expression
-> > >   - Added maximum constraint for reg values
-> > >   - Updated commit subject and description
-> > > - Updated patch #7
-> > >   - Rebased the patch due to previous changes in the binding
-> > >   - Replaced the patternProperties expression for ethernet-ports
-> > >   - Set the maximum constraint for reg values on ethernet-ports
-> > >   - Restored the RB tag from Rob
-> > > - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
-> > >
-> > > v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhaka=
-r.mahadev-lad.rj@bp.renesas.com/
-> > > - Added new patch to DT binding to restrict to use only ethernet port=
-s
-> > > - Added restriction to validate the reg property in ethernet ports
-> > > - Restricted the reg property for ethernet-ports to maximum 3 for RZ/=
-T2H
-> > > - Added RB tag from Rob for the DT binding changes
-> > > - Added return value check for of_device_get_match_data()
-> > >
-> > > v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar=
-.mahadev-lad.rj@bp.renesas.com/
-> > > - Added new patch to restrict ports beyond port@4
-> > > - Added a restriction to disallow port@4 on T2H SoC
-> > > - Updated commit message for patch #5
-> > > - Fixed typo in commit message: swicth -> switch
-> > > - Marked of_data as const pointer to avoid build warning
-> > >
-> > > v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar=
-.mahadev-lad.rj@bp.renesas.com/
-> > > - Added RB tag
-> > > - Fixed review comments from Vladimir.
-> > > - Added info about the IP issue and the workaround
-> > >
-> > > v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.ma=
-hadev-lad.rj@bp.renesas.com/
-> > >
-> > > Cheers,
-> > > Prabhakar
-> >
-> > This fails to apply cleanly against current net-next in
-> > include/net/dsa.h:63.
-> >
-> > Please rebase onto latest net-next
-> > and repost as v7 (preserving the existing Reviewed-by tags and includin=
-g
-> > testing details per the netdev-bot+sinfo query).
-> >
-> I checked against the current public net-next tip (9bdf19a2c247,
-> "Merge branch 'seg6-add-end-x-psp-flavor-support-and-selftests'"), and
-> the v6 series currently applies cleanly there without conflicts in
-> include/net/dsa.h.
->=20
-> Please let me know if I'm missing something.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Good point. The conflict reported on patchwork was with other patches
-in the queue. Which may or may not be obsolete. I changed state back
-to New and will take a look.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The Fixes: tag and the commit message name the wrong root
+  cause, so stable trees older than v6.6 will not get this fix.
+
+--
+
+net/packet: reject oversized skb head allocations
+
+This commit adds a check in packet_alloc_skb() that rejects requests whose
+aligned linear head size, including skb_shared_info, exceeds
+KMALLOC_MAX_SIZE. Such requests fail with -EMSGSIZE before
+sock_alloc_send_pskb() is called. This avoids the warning from the
+pfmemalloc retry in kmalloc_reserve().
+
+> packet_alloc_skb() moves payload beyond the page-fragment capacity into
+> the linear head. If the resulting allocation exceeds KMALLOC_MAX_SIZE,
+> the retry in kmalloc_reserve() for pfmemalloc reserves can warn.
+
+[ ... ]
+
+> Fixes: ae6db08f8b56 ("net/packet: change packet_alloc_skb() to allow bigger paged allocations")
+> Suggested-by: Willem de Bruijn <willemb@google.com>
+> Cc: stable@vger.kernel.org
+
+[Severity: Medium]
+Is ae6db08f8b56 the only way to get an oversized linear head here?
+packet_alloc_skb() has an older branch that puts the whole payload into
+the head:
+
+net/packet/af_packet.c:packet_alloc_skb() {
+    ...
+	/* Under a page?  Don't bother with paged skb. */
+	if (prepad + len < PAGE_SIZE || !linear)
+		linear = len;
+    ...
+}
+
+This branch dates from bfd5f4a3d605 ("packet: Add GSO/csum offload
+support").
+
+In packet_snd(), linear is computed as:
+
+	linear = __virtio16_to_cpu(vio_le(), vnet_hdr.hdr_len);
+	linear = max(linear, min_t(int, len, hard_header_len));
+
+On a device with hard_header_len == 0, such as an IFF_TUN tun device,
+linear is 0 when the vnet header also has hdr_len == 0.
+__packet_snd_vnet_parse() only rejects hdr_len > len, and it raises hdr_len
+only when VIRTIO_NET_HDR_F_NEEDS_CSUM is set. So hdr_len == 0 is accepted.
+
+With a non-zero gso_type, packet_snd() skips the MTU check:
+
+	if (!vnet_hdr.gso_type &&
+	    (len > dev->mtu + reserve + VLAN_HLEN + extra_len))
+		goto out_unlock;
+
+That leaves len bounded only by the sendmsg iov size. The !linear branch
+then sets linear = len, so a head of prepad + len bytes is requested along
+this path:
+
+packet_snd()
+  packet_alloc_skb()
+    sock_alloc_send_pskb()
+      alloc_skb_with_frags()
+        kmalloc_reserve()
+
+The tree before ae6db08f8b56 has the same linear computation in
+packet_snd(), the same !linear branch, and the same pfmemalloc retry in
+kmalloc_reserve(). It looks like the warning can be triggered there too.
+
+The new SKB_HEAD_ALIGN() check comes after both assignments, so in mainline
+it covers both paths. However, ae6db08f8b56 was first released in v6.6 and
+it is the only Fixes: tag. Would stable backports then skip older trees
+such as 6.1, which stay exposed through the !linear path? Those trees would
+also need an adapted backport, because the ae6db08f8b56 context lines are
+missing there.
+
+Should the Fixes: tag also reference bfd5f4a3d605? Should the commit message
+also mention the linear == 0 case?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064041.21819-1-zhaogongyi%40bytedance.com
