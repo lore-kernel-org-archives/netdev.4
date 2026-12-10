@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918225;
-	b=IYaUUAVYN3A0uaunloP9ATAuQ74+1r/9bk6r8NMI73zW9uGMOH5iqomEkm9vd05BxR01
-	 gnriJZyc0gNse1RnB9djjMvaA6kKSBPKCpxmAqvrGPo5ssz/hJ5PzONZ2mdGYOvjWwYkN
-	 AGJtLiUJDEOLdRsuc9JToUo+uQ27ITMR9tjHWhMVl/z/QtB0vB1EFxYRJoRfoQmWq4S0v
-	 9DaTA305BZkgr5USTgoVv02V/8zAsJKFEw05inJbMkstuEPeTLoGpGO/hTBWXhvB24ntv
-	 20Cw18Ga6pnbL027IrM6zeVshbu5Wkpx4iy5zKzm0iMpZkL1lFYk2z3djfRXym82X+Q==
+	t=1796918233;
+	b=hNTiVZpAsPEx4YCnMDcR9+4uOQLIUIkgSYI/uDK5dlWpvLP0RGBcwoEiCBEJr7eao5gT
+	 WQPenNgYtDNIdXRiJwqxL2H4kGl01Kn/zxSWHJAFdLchoIDkiqm/EmckNeVTYOjnRxpbN
+	 NwN1fWS2yRcvy80ysr74d7NiAVvj8WvTynQb8mgCQhU/bubDn7S8zRArlnsBUgBEZStD4
+	 RBTwNztUTZDGE2I06CSZ4W85oNhXotX87kJfXt4954Eq8KQoTgqP7e6pU8PImGhES6G05
+	 jD7Riw7DheLmiHF/IOW4u086QjuRpCVOJu2cAut0Q9rFLekYozkoZWDPJwDyNioJcUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918233;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=H/G9Dh0mcmHUmB+lMPUKePWVQGalVjqopFxHxtcxOog=;
-	b=xGq5ZQPEhIEuaLMRVLMbVNmXYIB3aE4FP3atKQm0hHhsoLFg7fSMz6/QY1fgpqAHVUHZ
-	 5gJ1jjXuKKQXpcemjw5XW0A8B8Cxb1SfltMvnkmv9+QDGKuNt9Maxik3d7sx8RhAedqwr
-	 IMt38dgodSFt53zqiKPXQx/oYeEGBE7qe+H8rzFdl0+AIBbttGWuBwEyni+0FHJgN2WQG
-	 lhdLSoZFUyhRQoiiQqWmG789R5RQD6VS2ACVNmwscX4gsqx6lVhes3KlhN/ObDrIpJpfl
-	 4pTJO0YcVV8ou6DHUyBggCSi74fUG06sDRVDq+YTmjJVh8uusqt38D/xyHpZVGfNcjw==
+	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
+	b=O1kiuafFeYauIMenEK/riUfQRgNxJ9Ez3NEIfUHoIggpCnjlKb8Cr1vd87n7n6jFUALP
+	 mSv3PyPgj0xrih8lTL3vto+3Vrc3dqrojSLQd8aJ0r2N/8p4x5KWY3z4SIjzMcwqSuBqd
+	 Y46tnwqH9N6cd5Yx+EoWYcaYq1jCC+XVMSs/eZ+Abk6ayrnk/c/uE3I981UdGR+01A2ul
+	 x8CFmpPOlAWrE7pfE/z894TerRz4fJ1C+GjzbFO0Q8lNi19M1OHo0a3yp1uc8kdChERcK
+	 Zxu+DyC60J/lr15wxCRMMbw5F9lI3/zxS51biX5w8l06zwwGfGq+WcedXkN+65c9xdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bMQTNjIB;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5837606A325
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5837606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314F6606A687
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314F6606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bMQTNjIB
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 758124E4194F;
-	Thu, 10 Dec 2026 15:57:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id AFA04C026DF;
+	Thu, 10 Dec 2026 15:57:24 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4028660861;
-	Thu, 10 Dec 2026 15:57:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 55B9511ED130A;
-	Thu, 10 Dec 2026 16:56:50 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2394160861;
+	Thu, 10 Dec 2026 15:57:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DB4E11ED130C;
+	Thu, 10 Dec 2026 16:57:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796918217; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796918224; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=H/G9Dh0mcmHUmB+lMPUKePWVQGalVjqopFxHxtcxOog=;
-	b=bMQTNjIBKvZ237DdJoNlafG9cKveUlTGSZ+5fJgGaa/Z1Ka1x2WCi54Ltvv3SL91c5/MAY
-	WGt4OVF3omQiHQ85FVIYA46RaQc0C/Fg6xKd22UdSt91AM4dMdjv4ZFyIAAsNREk1UedrM
-	86be/4M9Ex2+VMMlE4DE24A4nzNfNB4+9d10aqB0WWipGo40U3R0AcBkO2k3hOUcQSjBhX
-	/uzi8AJI7xhIKwa/PzeTb4OlYDTMPqFyNTeZUDpZqLmYnmkSNQdAwWVSVWerRJYsAT7ksk
-	u1bTrA2JKxRGHIO2TbDKq1VCz8OXeR9IwaqJCR0p49NjKp0XmRS49hW1NEjF0w==
+	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
+	b=u5y5e4i3s86IJRRDviThZFIz1SMhjXN9E0liSlJ1fIF/Vin7V/NO+jqvdKSKslCwtKsFA3
+	YmslRpOs8OUXDB/nypinDrgJJsfrOPrrUf+QXW0QrHtaaOb67dBtaV+byGtLjOKot61BTx
+	qi/UJVOARzGNKoJ/ra7IhyRgNdAFadKLnenYN+u9u61hZNnsF+qvJAbWCtaCmmI78z/UCT
+	Z43yr9hSxA2A4c+1ctf9pe82AD/LK57tno3ekD1wJ1qnlim0s5Wsp8nMOCopyAmp6hL0jl
+	GyMLurXDbo0DT3XNLdZxl+YkJJmdUWMCftNhaEfJPOfYGOulnviJk3w2gygvIQ==
 From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -70,9 +70,9 @@ Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 1/2] selftests: drv-net: Move the link helpers to the hw library
-Date: Thu, 10 Dec 2026 16:56:28 +0100
-Message-ID: <20261210155631.149671-2-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for ethtool EEE
+Date: Thu, 10 Dec 2026 16:56:29 +0100
+Message-ID: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
 References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
@@ -88,350 +88,592 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-The EEE selftest reuse quite a lot of the ethtool link management
-helpers written for the pause test, some of them being non-trivial (the
-LP detection for example). Factor them out.
+Implement EEE kselftests to validate driver's EEE behaviour. It
+validates how they report their EEE settings, react to configuration,
+and that the HW negotiates and advertises EEE as expected and documented
+in 802.3 C78.
+
+No traffic tests are implemented, we only validate the ethtool behaviour
+and not that we actually enter LPI.
 
 Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
 ---
- .../drivers/net/hw/lib/py/__init__.py         |  10 +-
- .../selftests/drivers/net/hw/lib/py/link.py   | 143 ++++++++++++++++++
- .../testing/selftests/drivers/net/hw/pause.py | 127 +---------------
- 3 files changed, 156 insertions(+), 124 deletions(-)
- create mode 100644 tools/testing/selftests/drivers/net/hw/lib/py/link.py
+ .../testing/selftests/drivers/net/hw/Makefile |   1 +
+ tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
+ 2 files changed, 554 insertions(+)
+ create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
 
-diff --git a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
-index 4077f5f1a1be..3b8698854e42 100644
---- a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
-+++ b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
-@@ -34,6 +34,10 @@ try:
-     from drivers.net.lib.py import set_ethtool_feat
-     from drivers.net.lib.py import GenerateTraffic, Remote, Iperf3Runner
-     from drivers.net.lib.py import NetDrvEnv, NetDrvEpEnv, NetDrvContEnv
-+    from .link import controllable_lp, ethtool_ret, forced_link_settings, \
-+        onoff, peer_carrier_changes, require_controllable_lp, \
-+        require_link_autoneg, wait_for_aneg, wait_for_link, \
-+        wait_for_peer_link_change
- 
-     __all__ = ["NetNS", "NetNSEnter", "NetdevSimDev", "UserNetNS",
-                "EthtoolFamily", "NetdevFamily", "NetshaperFamily",
-@@ -50,7 +54,11 @@ try:
-                "ksft_ne", "ksft_not_in", "ksft_raises", "ksft_true", "ksft_gt",
-                "ksft_not_none", "ksft_not_none",
-                "NetDrvEnv", "NetDrvEpEnv", "NetDrvContEnv", "GenerateTraffic",
--               "Remote", "Iperf3Runner", "set_ethtool_feat"]
-+               "Remote", "Iperf3Runner", "set_ethtool_feat",
-+               "controllable_lp", "ethtool_ret", "forced_link_settings",
-+               "onoff", "peer_carrier_changes", "require_controllable_lp",
-+               "require_link_autoneg", "wait_for_aneg", "wait_for_link",
-+               "wait_for_peer_link_change"]
- except ModuleNotFoundError as e:
-     print("Failed importing `net` library from kernel sources")
-     print(str(e))
-diff --git a/tools/testing/selftests/drivers/net/hw/lib/py/link.py b/tools/testing/selftests/drivers/net/hw/lib/py/link.py
-new file mode 100644
-index 000000000000..367d5f520dab
+diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
+index 429cb545a4f0..dc777efed82d 100644
+--- a/tools/testing/selftests/drivers/net/hw/Makefile
++++ b/tools/testing/selftests/drivers/net/hw/Makefile
+@@ -23,6 +23,7 @@ TEST_PROGS = \
+ 	devlink_rate_cross_esw.py \
+ 	devlink_rate_tc_bw.py \
+ 	devmem.py \
++	eee.py \
+ 	ethtool.sh \
+ 	ethtool_extended_state.sh \
+ 	ethtool_mm.sh \
+diff --git a/tools/testing/selftests/drivers/net/hw/eee.py b/tools/testing/selftests/drivers/net/hw/eee.py
+new file mode 100755
+index 000000000000..4aad43b8ffb0
 --- /dev/null
-+++ b/tools/testing/selftests/drivers/net/hw/lib/py/link.py
-@@ -0,0 +1,143 @@
++++ b/tools/testing/selftests/drivers/net/hw/eee.py
+@@ -0,0 +1,553 @@
++#!/usr/bin/env python3
 +# SPDX-License-Identifier: GPL-2.0
 +
 +"""
-+Link and ethtool helpers for tests that reconfigure the link.
++Driver-related behavior tests for Energy Efficient Ethernet (EEE).
 +"""
 +
 +import errno
-+import json
-+import os
-+import time
 +
-+from net.lib.py import KsftSkipEx
-+from net.lib.py import cmd, ethtool, wait_file
-+
-+def onoff(val):
-+    """ Convert a bool to on/off """
-+    return "on" if val else "off"
-+
-+_strerrors = {os.strerror(e): e for e in errno.errorcode}
-+
-+def ethtool_ret(command, is_get=True, host=None):
-+    """ Execute an ethtool command, returns the return code and JSON content
-+
-+    :param command: the ethtool arguments
-+    :param is_get: Is the command a get or a set. Get commands return the loaded
-+                   JSON attributes
-+    :param host: The host on which to run the command on. None means local host.
-+    """
-+    json_flag = "--json" if is_get else ""
-+    cmd_res = cmd(f"ethtool {json_flag} {command}", host=host, fail=False)
-+
-+    if cmd_res.ret != 0:
-+        # ethtool returns 1 upon error, not the netlink errcode. Try to get it
-+        # by parsing the stderr output, which looks like :
-+        # "netlink error: Operation not supported"
-+        for line in cmd_res.stderr.splitlines():
-+            err = _strerrors.get(line.rsplit(": ", 1)[-1].strip())
-+            if err:
-+                return err, None
-+        return cmd_res.ret, None
-+
-+    # Not a get operation, we don't have any JSON output to parse
-+    if not is_get:
-+        return 0, None
-+
-+    return 0, json.loads(cmd_res.stdout)[0]
-+
-+def wait_for_link(cfg, timeout=15):
-+    """ Wait for the link to come up """
-+
-+    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=timeout)
-+
-+def wait_for_aneg(cfg, link_drop=False, timeout=15):
-+    """ Wait for a renegotiation to complete
-+
-+    :param link_drop: Set to true if the link HAS to flap.
-+    """
-+    try:
-+        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+                  lambda x: x.strip() == "0",
-+                  deadline=timeout if link_drop else 2)
-+    except TimeoutError:
-+        if link_drop:
-+            raise
-+
-+    wait_for_link(cfg, timeout)
-+
-+def peer_carrier_changes(cfg):
-+    """ Return the number of link state changes seen by the remote """
-+    return int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
-+                   host=cfg.remote).stdout)
-+
-+def wait_for_peer_link_change(cfg, before, timeout=5):
-+    """ Wait for the remote to see its link change
-+
-+    :param before: The remote's carrier_changes before the change was triggered
-+    :returns: True if the remote saw the link change
-+    """
-+    link_changed = False
-+    end = time.monotonic() + timeout
-+    while not link_changed and time.monotonic() < end:
-+        time.sleep(0.1)
-+        link_changed = peer_carrier_changes(cfg) > before
-+
-+    return link_changed
-+
-+def controllable_lp(cfg):
-+    """ Whether the remote interface is the link partner of the local one.
-+
-+    For low level ethtool tests, we need to have the remote directly connected
-+    to the local host (i.e. not through a switch).
-+
-+    This is tested by taking triggering a link renegotiation and checking the
-+    carrier_changes counter on the partner.
-+
-+    :returns: True if the remote is our link partner
-+    """
-+    controllable = getattr(cfg, "lp_controllable", None)
-+    if controllable is not None:
-+        return controllable
-+
-+    before = peer_carrier_changes(cfg)
-+
-+    ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
-+    if ret != 0:
-+        raise KsftSkipEx(f"ethtool -r {cfg.ifname} failed: {errno.errorcode.get(ret, ret)}")
-+
-+    wait_for_aneg(cfg, link_drop=True)
-+
-+    cfg.lp_controllable = wait_for_peer_link_change(cfg, before)
-+    return cfg.lp_controllable
-+
-+def require_controllable_lp(cfg):
-+    """ Skip if the remote isn't directly controllable, e.g. accessed through
-+        a switch
-+    """
-+    if not controllable_lp(cfg):
-+        raise KsftSkipEx(f"{cfg.remote_ifname} is not directly connected to {cfg.ifname}")
-+
-+def require_link_autoneg(cfg):
-+    """ Skip if local or remote device don't support link aneg """
-+    # Does local device support link aneg
-+    if not ethtool(f"{cfg.ifname}", json=True)[0]["supports-auto-negotiation"]:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't support link autoneg")
-+
-+    # Does remote device support link aneg
-+    if not ethtool(f"{cfg.remote_ifname}",
-+                   json=True, host=cfg.remote)[0]["supports-auto-negotiation"]:
-+        raise KsftSkipEx(f"Remote {cfg.remote_ifname} doesn't support link autoneg")
-+
-+def forced_link_settings(cfg):
-+    """ Returns a string to pass to ethtool -s with speed/duplex corresponding
-+        to the current settings.
-+
-+        Note that some devices don't return duplex info, so assume full duplex
-+        in that case.
-+    """
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+    if "speed" not in link:
-+        return ""
-+
-+    return f"speed {link['speed']} duplex {link.get('duplex', 'Full').lower()}"
-diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
-index 5d7518f33e83..63c1f87b4d67 100755
---- a/tools/testing/selftests/drivers/net/hw/pause.py
-+++ b/tools/testing/selftests/drivers/net/hw/pause.py
-@@ -6,15 +6,15 @@ Driver-related behavior tests for Pause-based Flow Control.
- """
- 
- import errno
--import json
--import os
--import time
- 
- from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
- from lib.py import NetDrvEpEnv
--from lib.py import cmd, defer, ethtool, ip, wait_file
++from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
++from lib.py import NetDrvEpEnv
 +from lib.py import cmd, defer, ethtool, ip
- from lib.py import ksft_disruptive, ksft_variants, ksft_run
- from lib.py import ksft_eq, ksft_exit, ksft_in, ksft_not_in, ksft_pr
-+from lib.py import controllable_lp, ethtool_ret, forced_link_settings, onoff
++from lib.py import ksft_disruptive, ksft_variants, ksft_run
++from lib.py import ksft_eq, ksft_exit, ksft_pr
++from lib.py import ethtool_ret, forced_link_settings, onoff
++from lib.py import peer_carrier_changes, wait_for_peer_link_change
 +from lib.py import require_controllable_lp, require_link_autoneg
 +from lib.py import wait_for_aneg, wait_for_link
- 
- # Linkmodes to Pause params :
- # Pause bit is set if rx == 1
-@@ -26,130 +26,11 @@ pauseparams_to_linkmodes = {
-         1: {"rx": 1, "tx": 1, "linkmodes": ["Pause"]}},
- }
- 
--def onoff(val):
--    """ Convert a bool to on/off """
--    return "on" if val else "off"
--
- pauseparams_variants = [
-     KsftNamedVariant(f"RX {onoff(p['rx'])} TX {onoff(p['tx'])}", p)
-     for by_tx in pauseparams_to_linkmodes.values() for p in by_tx.values()
- ]
- 
--_strerrors = {os.strerror(e): e for e in errno.errorcode}
--
--def ethtool_ret(command, is_get=True, host=None):
--    """ Execute an ethtool command, returns the return code and JSON content
--
--    :param command: the ethtool arguments
--    :param is_get: Is the command a get or a set. Get commands return the loaded
--                   JSON attributes
--    :param host: The host on which to run the command on. None means local host.
--    """
--    json_flag = "--json" if is_get else ""
--    cmd_res = cmd(f"ethtool {json_flag} {command}", host=host, fail=False)
--
--    if cmd_res.ret != 0:
--        # ethtool returns 1 upon error, not the netlink errcode. Try to get it
--        # by parsing the stderr output, which looks like :
--        # "netlink error: Operation not supported"
--        for line in cmd_res.stderr.splitlines():
--            err = _strerrors.get(line.rsplit(": ", 1)[-1].strip())
--            if err:
--                return err, None
--        return cmd_res.ret, None
--
--    # Not a get operation, we don't have any JSON output to parse
--    if not is_get:
--        return 0, None
--
--    return 0, json.loads(cmd_res.stdout)[0]
--
--def wait_for_link(cfg, timeout=15):
--    """ Wait for the link to come up """
--
--    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
--              lambda x: x.strip() == "1", deadline=timeout)
--
--def wait_for_aneg(cfg, link_drop=False, timeout=15):
--    """ Wait for a renegotiation to complete
--
--    :param link_drop: Set to true if the link HAS to flap.
--    """
--    try:
--        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
--                  lambda x: x.strip() == "0",
--                  deadline=timeout if link_drop else 2)
--    except TimeoutError:
--        if link_drop:
--            raise
--
--    wait_for_link(cfg, timeout)
--
--def controllable_lp(cfg):
--    """ Whether the remote interface is the link partner of the local one.
--
--    For low level ethtool tests, we need to have the remote directly connected
--    to the local host (i.e. not through a switch).
--
--    This is tested by taking triggering a link renegotiation and checking the
--    carrier_changes counter on the partner.
--
--    :returns: True if the remote is our link partner
--    """
--    controllable = getattr(cfg, "lp_controllable", None)
--    if controllable is not None:
--        return controllable
--
--    carrier_changes_cmd = f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes"
--    before = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
--
--    ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
--    if ret != 0:
--        raise KsftSkipEx(f"ethtool -r {cfg.ifname} failed: {errno.errorcode.get(ret, ret)}")
--
--    wait_for_aneg(cfg, link_drop=True)
--
--    link_changed = False
--    end = time.monotonic() + 5
--    while not link_changed and time.monotonic() < end:
--        time.sleep(0.1)
--        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
--        link_changed = after > before
--
--    cfg.lp_controllable = link_changed
--    return cfg.lp_controllable
--
--def require_controllable_lp(cfg):
--    """ Skip if the remote isn't directly controllable, e.g. accessed through
--        a switch
--    """
--    if not controllable_lp(cfg):
--        raise KsftSkipEx(f"{cfg.remote_ifname} is not directly connected to {cfg.ifname}")
--
--def require_link_autoneg(cfg):
--    """ Skip if local or remote device don't support link aneg """
--    # Does local device support link aneg
--    if not ethtool(f"{cfg.ifname}", json=True)[0]["supports-auto-negotiation"]:
--        raise KsftSkipEx(f"{cfg.ifname} doesn't support link autoneg")
--
--    # Does remote device support link aneg
--    if not ethtool(f"{cfg.remote_ifname}",
--                   json=True, host=cfg.remote)[0]["supports-auto-negotiation"]:
--        raise KsftSkipEx(f"Remote {cfg.remote_ifname} doesn't support link autoneg")
--
--def forced_link_settings(cfg):
--    """ Returns a string to pass to ethtool -s with speed/duplex corresponding
--        to the current settings.
--
--        Note that some devices don't return duplex info, so assume full duplex
--        in that case.
--    """
--    link = ethtool(f"{cfg.ifname}", json=True)[0]
--    if "speed" not in link:
--        return ""
--
--    return f"speed {link['speed']} duplex {link.get('duplex', 'Full').lower()}"
--
- def _ethtool_pause_use_to_linkmodes(use):
-     """ Convert the ethtool output for pause modes into pause linkmodes """
-     if use == "Symmetric":
++
++def _get_eee(ifname, host=None):
++    """ get eee : ethtool --show-eee """
++    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
++    if ret != 0:
++        return ret, None
++
++    status = data.get("status", "not supported")
++    return 0, {
++        "supported": set(data.get("supported-eee-link-modes", [])),
++        "advertised": set(data.get("advertised-eee-link-modes", [])),
++        "enabled": status in ("active", "inactive"),
++        "active": status == "active",
++        # ethtool only shows the tx timer when tx-lpi is enabled
++        "tx_lpi": "tx-lpi" in data,
++        "tx_timer": data.get("tx-lpi"),
++    }
++
++def _get_eee_lp_advertising(ifname, host=None):
++    """ Return the errcode and the EEE lp_advertised linkmodes, if any. """
++    ret, link = ethtool_ret(f"{ifname}", host=host)
++    if ret != 0:
++        raise KsftFailEx(f"ethtool {ifname} failed: {errno.errorcode.get(ret, ret)}")
++
++    if "link-partner-advertised-link-modes" not in link:
++        ksft_pr(f"Warning: {ifname} does not report the LP's advertising")
++        return errno.EOPNOTSUPP, None
++
++    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
++    if ret != 0:
++        return ret, None
++
++    return 0, set(data.get("link-partner-advertised-eee-link-modes", []))
++
++def get_local_eee_lp_advertising(cfg):
++    """ Return the errcode and the local EEE lp_advertised linkmodes, if any. """
++    return _get_eee_lp_advertising(cfg.ifname)
++
++def get_peer_eee_lp_advertising(cfg):
++    """ Return the errcode and the peer EEE lp_advertised linkmodes, if any. """
++    return _get_eee_lp_advertising(cfg.remote_ifname, host=cfg.remote)
++
++def get_local_eee(cfg):
++    """ get eee on the local device """
++    return _get_eee(cfg.ifname)
++
++def get_peer_eee(cfg):
++    """ get eee on peer """
++    return _get_eee(cfg.remote_ifname, host=cfg.remote)
++
++def set_local_eee(cfg, eee=None, tx_lpi=None, advertise=None):
++    """ set eee : ethtool --set-eee """
++    params = ""
++    if eee is not None:
++        params += f" eee {onoff(eee)}"
++    if tx_lpi is not None:
++        params += f" tx-lpi {onoff(tx_lpi)}"
++    if advertise is not None:
++        # The modes we don't want have to be turned off explicitly
++        _, cur = get_local_eee(cfg)
++        modes = sorted(cur["supported"] | advertise)
++        params += " advertise " + " ".join(f"{m} {onoff(m in advertise)}"
++                                           for m in modes)
++
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    ret, _ = ethtool_ret(f"--set-eee {cfg.ifname}{params}", is_get=False)
++    if ret not in (0, errno.EOPNOTSUPP, errno.EINVAL):
++        raise KsftFailEx(f"EEE set on {cfg.ifname} failed: {ret}")
++
++    return ret
++
++def set_peer_eee(cfg, eee):
++    """ set eee on peer : ethtool --set-eee """
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    ret, _ = ethtool_ret(f"--set-eee {cfg.remote_ifname} eee {onoff(eee)}",
++                         is_get=False, host=cfg.remote)
++    if ret != 0:
++        raise KsftSkipEx(f"Can't set eee {onoff(eee)} on peer: "
++                         f"{errno.errorcode.get(ret, ret)}")
++
++def wait_for_eee_aneg(cfg):
++    """ Wait for a renegotiation to complete, on both ends """
++    wait_for_aneg(cfg)
++
++    # An EEE change doesn't always renegotiate the link, so it's fine if the
++    # peer doesn't see a link change.
++    wait_for_peer_link_change(cfg, cfg.lp_carrier_changes)
++    wait_for_link(cfg)
++
++def eee_modes_in_use(cfg, modes):
++    """ Return the modes that match the current speed, on a full-duplex link """
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++    if "speed" not in link or link.get("duplex", "Full") != "Full":
++        return set()
++
++    return {m for m in modes
++            if m.endswith("/Full") and m.startswith(f"{link['speed']}base")}
++
++def require_eee_in_use(cfg, eee, peer):
++    """ Skip if both ends can't do EEE at the current link speed """
++    if not eee_modes_in_use(cfg, eee["supported"] & peer["supported"]):
++        raise KsftSkipEx("No common EEE mode at the current link speed")
++
++def check_local_eee_config(cfg, expected, note):
++    """ Check that the local EEE configuration is the passed one """
++    _, eee = get_local_eee(cfg)
++    for param in ("enabled", "tx_lpi", "tx_timer", "advertised"):
++        ksft_eq(eee[param], expected[param], f"{param}, {note}")
++
++def restore_local_eee(cfg, eee):
++    """ Restore the local EEE configuration """
++    if eee["advertised"]:
++        set_local_eee(cfg, eee=True, advertise=eee["advertised"])
++    set_local_eee(cfg, eee=eee["enabled"], tx_lpi=eee["tx_lpi"])
++    try:
++        wait_for_aneg(cfg)
++    except TimeoutError:
++        pass
++
++def restore_peer_eee(cfg, eee):
++    """ Restore the peer's EEE configuration """
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    cmd(f"ethtool --set-eee {cfg.remote_ifname} eee {onoff(eee)}",
++        host=cfg.remote, fail=False)
++    try:
++        wait_for_eee_aneg(cfg)
++    except TimeoutError:
++        pass
++
++def link_setup(cfg):
++    """ Local interface admin up, link aneg on, carrier on """
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++    if "auto-negotiation" not in link:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't report its link modes")
++
++    ip(f"link set {cfg.ifname} up")
++    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
++        ethtool(f"-s {cfg.ifname} autoneg on")
++        if "speed" in link and "duplex" in link:
++            defer(cmd, f"ethtool -s {cfg.ifname} autoneg off speed {link['speed']} "
++                       f"duplex {link['duplex'].lower()}")
++
++    wait_for_link(cfg)
++
++def peer_link_setup(cfg):
++    """ Remote interface admin up, link aneg on, carrier on """
++    link = ethtool(f"{cfg.remote_ifname}", json=True, host=cfg.remote)[0]
++    if "auto-negotiation" not in link:
++        raise KsftSkipEx(f"{cfg.remote_ifname} doesn't report its link modes")
++
++    ip(f"link set {cfg.remote_ifname} up", host=cfg.remote)
++    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
++        ethtool(f"-s {cfg.remote_ifname} autoneg on", host=cfg.remote)
++        if "speed" in link and "duplex" in link:
++            defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg off "
++                       f"speed {link['speed']} duplex {link['duplex'].lower()}",
++                       host=cfg.remote)
++
++    wait_for_link(cfg)
++
++def eee_setup(cfg):
++    """ The starting conditions every test counts on, restored on exit:
++        - local device supports EEE
++        - local port admin up, link autoneg on if supported
++        - carrier on
++
++    Returns the local EEE parameters
++    """
++    ret, eee = get_local_eee(cfg)
++    if ret == errno.EOPNOTSUPP:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't allow getting EEE")
++    if ret != 0:
++        raise KsftFailEx(f"EEE get on {cfg.ifname} failed: {ret}")
++    if not eee["supported"]:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't support EEE")
++
++    defer(restore_local_eee, cfg, eee)
++    link_setup(cfg)
++
++    return eee
++
++def eee_peer_setup(cfg):
++    """ For the tests that need the link partner, restored on exit:
++        - peer is directly connected, link autoneg on both ends
++        - peer supports EEE, and has it enabled
++
++    Returns the peer's EEE parameters
++    """
++    peer_link_setup(cfg)
++    require_controllable_lp(cfg)
++    require_link_autoneg(cfg)
++
++    ret, peer = get_peer_eee(cfg)
++    if ret != 0 or not peer["supported"]:
++        raise KsftSkipEx(f"Remote {cfg.remote_ifname} doesn't support EEE")
++
++    defer(restore_peer_eee, cfg, peer["enabled"])
++    if not peer["enabled"]:
++        set_peer_eee(cfg, True)
++        wait_for_eee_aneg(cfg)
++        _, peer = get_peer_eee(cfg)
++
++    return peer
++
++def eee_test_supported(cfg):
++    """ Validate that the supported EEE modes are consistent.
++
++    The supported EEE modes are a subset of the supported linkmodes.
++
++    Failing this test can happen if the MAC driver fills the supported EEE
++    modes on its own, with the wrong linkmodes.
++    """
++
++    eee = eee_setup(cfg)
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++
++    ksft_eq(eee["supported"] - set(link.get("supported-link-modes", [])), set(),
++            "unsupported linkmodes in supported EEE modes")
++
++def eee_test_advertised(cfg):
++    """ Validate that the advertised EEE modes are consistent.
++
++    The local device can only advertise EEE for the modes it supports.
++
++    Failing this test can happen if the MAC driver fills the advertised EEE
++    modes on its own, with the wrong linkmodes.
++    """
++
++    eee = eee_setup(cfg)
++
++    ksft_eq(eee["advertised"] - eee["supported"], set(),
++            "unsupported EEE modes in advertised EEE modes")
++
++def eee_test_active(cfg):
++    """ Validate that the EEE status matches what both ends advertise.
++
++    EEE is reported as active only when it's enabled, and when both the local
++    device and the peer advertise it for the speed the link runs at.
++
++    Failing this test can happen if the MAC driver reports EEE as active
++    without looking at the negotiation result.
++    """
++
++    eee = eee_setup(cfg)
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++
++    ret, lp_adv = get_local_eee_lp_advertising(cfg)
++    if ret != 0:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
++
++    common = eee["advertised"] & lp_adv
++    active = eee["enabled"] and link.get("auto-negotiation") and \
++             eee_modes_in_use(cfg, common)
++    ksft_eq(eee["active"], bool(active), "EEE active")
++
++@ksft_variants([
++    KsftNamedVariant("eee off tx-lpi off", {"eee": False, "tx_lpi": False}),
++    KsftNamedVariant("eee off tx-lpi on", {"eee": False, "tx_lpi": True}),
++    KsftNamedVariant("eee on tx-lpi off", {"eee": True, "tx_lpi": False}),
++    KsftNamedVariant("eee on tx-lpi on", {"eee": True, "tx_lpi": True}),
++])
++@ksft_disruptive
++def eee_test_set_param(cfg, settings):
++    """ Validate that the 'eee' and 'tx-lpi' parameters can be configured
++        independently.
++
++    'eee' controls whether we advertise EEE to the link partner, while 'tx-lpi'
++    controls whether the MAC asserts LPI on its TX path once EEE is negotiated.
++
++    Both are the user intent : we must read back what was configured, even if
++    EEE doesn't end up being active on the link.
++
++    phylib and phylink keep track of these parameters. MAC drivers are expected
++    to call phy_ethtool_set_eee() or phylink_ethtool_set_eee() in their
++    .set_eee() ops, and to only enable LPI when told to, through
++    phydev->enable_tx_lpi or phylink's .mac_enable_tx_lpi().
++
++    Failing this test can happen if :
++     - The MAC driver keeps its own copy of the EEE configuration
++     - The MAC driver reports the negotiated EEE status in .get_eee() instead
++       of the configured parameters
++     - The MAC driver uses the same control bit for both 'eee' and 'tx-lpi'
++    """
++
++    before = eee_setup(cfg)
++
++    # Set 'eee', then 'tx-lpi'
++    if set_local_eee(cfg, eee=settings["eee"]) != 0:
++        raise KsftSkipEx(f"eee {onoff(settings['eee'])} not supported")
++    wait_for_aneg(cfg)
++
++    if set_local_eee(cfg, tx_lpi=settings["tx_lpi"]) != 0:
++        raise KsftSkipEx(f"tx-lpi {onoff(settings['tx_lpi'])} not supported")
++    wait_for_aneg(cfg)
++
++    # We must read back what we configured
++    _, eee = get_local_eee(cfg)
++    ksft_eq(eee["enabled"], settings["eee"], "eee")
++    ksft_eq(eee["tx_lpi"], settings["tx_lpi"], "tx-lpi")
++
++    # The other parameters must not change
++    if eee["tx_lpi"] and before["tx_lpi"]:
++        ksft_eq(eee["tx_timer"], before["tx_timer"], "tx-timer")
++    if before["advertised"]:
++        ksft_eq(eee["advertised"], before["advertised"],
++                "advertised EEE modes")
++
++    # EEE can't be active when disabled
++    if not settings["eee"]:
++        ksft_eq(eee["active"], False, "EEE active")
++
++    # Setting the same parameters again must work, and change nothing
++    ksft_eq(set_local_eee(cfg, eee=settings["eee"], tx_lpi=settings["tx_lpi"]), 0)
++    check_local_eee_config(cfg, eee, "same params set again")
++
++def check_eee_advertising(cfg):
++    """ Check that each end sees the EEE modes the other one advertises """
++    _, local = get_local_eee(cfg)
++    _, peer = get_peer_eee(cfg)
++    adv = local["advertised"]
++
++    # check lp_adv on remote
++    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
++    if ret == 0:
++        ksft_eq(lp_adv - adv, set(),
++                "EEE modes seen by the LP, not advertised")
++        ksft_eq((adv & peer["supported"]) - lp_adv, set(),
++                "EEE modes advertised, not seen by the LP")
++
++    # check lp_adv if available
++    if not peer["advertised"]:
++        ksft_pr(f"Warning: {cfg.remote_ifname} does not report its EEE advertising")
++        return
++
++    ret, lp_adv = get_local_eee_lp_advertising(cfg)
++    if ret == 0:
++        ksft_eq(lp_adv & local["supported"],
++                peer["advertised"] & local["supported"],
++                "link partner advertised EEE modes")
++
++@ksft_disruptive
++def eee_test_advertise(cfg):
++    """ Validate that the peer sees the EEE modes advertised by the local
++        device, and vice versa.
++
++    We advertise one EEE mode at a time. The LP must report that mode, and no
++    other, in its lp_advertised modes. On our side, lp_advertised must show
++    what the LP advertises.
++
++    Failing this test can happen if :
++     - The driver ignores the requested modes, and advertises all it supports
++     - There's a bug in the PHY driver's configuration of the advertised EEE
++       modes.
++    """
++
++    eee = eee_setup(cfg)
++    eee_peer_setup(cfg)
++
++    for mode in eee["supported"]:
++        # Advertise that EEE mode only
++        ksft_eq(set_local_eee(cfg, eee=True, advertise={mode}), 0)
++        wait_for_eee_aneg(cfg)
++
++        _, cur = get_local_eee(cfg)
++        ksft_eq(cur["advertised"], {mode}, "advertised EEE modes")
++        check_eee_advertising(cfg)
++
++@ksft_disruptive
++def eee_test_advertise_disabled(cfg):
++    """ Validate that we don't advertise EEE when it's disabled.
++
++    This runs with 'eee off', or as-is on devices that don't support EEE at
++    all. In both cases the LP must not see any EEE mode from us.
++
++    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
++    EEE is disabled, which is also the case when the MAC driver never called
++    phy_support_eee().
++
++    Failing this test likely means that the PHY keeps advertising EEE on its
++    own, either because nothing clears its advertisement, or because the PHY
++    driver uses the wrong register for it.
++    """
++
++    ret, eee = get_local_eee(cfg)
++    has_eee = ret == 0 and bool(eee["supported"])
++    if has_eee:
++        eee_setup(cfg)
++    else:
++        link_setup(cfg)
++    eee_peer_setup(cfg)
++
++    # Disable EEE, if we have it
++    if has_eee:
++        ksft_eq(set_local_eee(cfg, eee=False), 0)
++        wait_for_eee_aneg(cfg)
++
++    # check lp_adv on remote
++    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
++    if ret != 0:
++        raise KsftSkipEx("Remote device doesn't report the LP's advertising")
++    ksft_eq(lp_adv, set(), "EEE modes seen by the LP")
++
++@ksft_disruptive
++def eee_test_autoneg_resolution(cfg):
++    """ Validate that the EEE status follows what the LP advertises.
++
++    EEE can't work without negociation, so when the peer stops advertising it,
++    EEE can't be active on our side anymore, and it must be active again once
++    the peer re-enables it.
++    In the meantime, the local device must save the user intent and must not
++    change.
++
++    phylib re-evaluates the EEE status every time the link comes up, and tells
++    the MAC whether to use LPI through phydev->enable_tx_lpi, or through
++    phylink's .mac_enable_tx_lpi() and .mac_disable_tx_lpi().
++
++    Failing this test can happen if :
++     - The MAC driver only sets EEE up once, e.g. at open time
++     - The MAC driver overwrites the user configuration with the negotiation
++       result
++    """
++
++    eee = eee_setup(cfg)
++    peer = eee_peer_setup(cfg)
++    require_eee_in_use(cfg, eee, peer)
++
++    # Enable EEE and advertise all the supported EEE modes
++    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
++        raise KsftSkipEx("eee on tx-lpi on not supported")
++    wait_for_eee_aneg(cfg)
++
++    _, config = get_local_eee(cfg)
++    ksft_eq(config["active"], True, "EEE active")
++
++    # Disable EEE on the LP
++    set_peer_eee(cfg, False)
++    wait_for_eee_aneg(cfg)
++
++    # EEE isn't active anymore, and our configuration is still the same
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], False, "EEE active, LP eee off")
++    ret, lp_adv = get_local_eee_lp_advertising(cfg)
++    if ret == 0:
++        ksft_eq(lp_adv, set(), "link partner advertised EEE modes")
++    check_local_eee_config(cfg, config, "LP eee off")
++
++    # Re-enable EEE on the LP
++    set_peer_eee(cfg, True)
++    wait_for_eee_aneg(cfg)
++
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], True, "EEE active, LP eee on")
++
++@ksft_disruptive
++def eee_test_forced_link(cfg):
++    """ Validate that EEE isn't active when the link isn't negotiated.
++
++    The EEE abilities are exchanged during the link autonegotiation (802.3
++    Clause 78.3). With link autoneg off we don't know what the LP supports, so
++    EEE can't be active, even if both ends are configured for it. Our
++    configuration is the user intent and must not change, and EEE must be
++    active again when link autoneg is re-enabled.
++
++    Failing this test can happen if :
++     - The EEE status isn't re-evaluated when the link comes up without autoneg
++     - The EEE status relies on what the LP advertised before autoneg was
++       disabled
++    """
++
++    eee = eee_setup(cfg)
++    peer = eee_peer_setup(cfg)
++    require_eee_in_use(cfg, eee, peer)
++
++    # Enable EEE and advertise all the supported EEE modes
++    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
++        raise KsftSkipEx("eee on tx-lpi on not supported")
++    wait_for_eee_aneg(cfg)
++
++    _, config = get_local_eee(cfg)
++    ksft_eq(config["active"], True, "EEE active")
++
++    # Disable link autoneg, at the speed and duplex the link runs at
++    forced = forced_link_settings(cfg)
++    if not forced:
++        raise KsftSkipEx("Can't tell what to force the link at")
++
++    ret, _ = ethtool_ret(f"-s {cfg.remote_ifname} autoneg off {forced}",
++                         is_get=False, host=cfg.remote)
++    if ret != 0:
++        raise KsftSkipEx(f"Can't force the peer's link at {forced}")
++    remote_restore = defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg on",
++                           host=cfg.remote)
++
++    ret, _ = ethtool_ret(f"-s {cfg.ifname} autoneg off {forced}",
++                         is_get=False)
++    if ret != 0:
++        raise KsftSkipEx(f"Can't force the link at {forced}")
++    local_restore = defer(cmd, f"ethtool -s {cfg.ifname} autoneg on")
++
++    try:
++        wait_for_aneg(cfg)
++    except TimeoutError as e:
++        raise KsftSkipEx(f"No link when forced at {forced}") from e
++
++    # EEE isn't active anymore, and our configuration is still the same
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], False, "EEE active, link autoneg off")
++    check_local_eee_config(cfg, config, "link autoneg off")
++
++    # Re-enable autoneg
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    remote_restore.exec()
++    local_restore.exec()
++    wait_for_eee_aneg(cfg)
++
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], True, "EEE active, link autoneg on")
++
++def main():
++    """ Entry point """
++    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
++        ksft_run([eee_test_supported,
++                  eee_test_advertised,
++                  eee_test_active,
++                  eee_test_set_param,
++                  eee_test_advertise,
++                  eee_test_advertise_disabled,
++                  eee_test_autoneg_resolution,
++                  eee_test_forced_link,
++                  ],
++                 args=(cfg, ))
++    ksft_exit()
++
++if __name__ == "__main__":
++    main()
 -- 
 2.56.1
 
