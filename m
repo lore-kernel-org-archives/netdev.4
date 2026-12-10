@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796869979;
-	b=qZBM0s1pc9uKFYeHr5eLmSlV+WyMeaGJ/d6zClO1ebTscDWwrBMx21s+OwfX2iSMlEKT
-	 uC2UUZ3YMGypgeAxl7+TZLwuw6X0k9BvfryjyhwHUmnMAhA1ZV1++fne5DSbFtq1DTqc2
-	 2Pn6IIAvYG4ZoPe/BqWAsi98sUj2bfmjdyNPhfrO2J78Dkc/3HewcgpBiBpoVmoDvv+Wl
-	 SsqM/AB3adgeDf1K3dAVb0RcLzw+9b8AXMugCyRs83bVTchi2Pa/gIIhxBPGEBftGiQy5
-	 WGZ2cpWTG4Z1w6/UJ7PBOkBB0CyRf5R6E1kV1uKkYpNTE10OMVDK983r7qHuoK0LDTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869979;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UOOUTi4RtmWhACF9/U3A07mYNRJSwxmnVkpnzW1oss8=;
-	b=SJrQX2AvJ5uDzE1fRuw3/QvyRwYwKCRPSdahGhRenrmp9RPk9Yqu8bVT1P14ta07QY7/
-	 YlwG0I/MeTPWAYyA91G71JSD6hiCbQ0P2EnvHT4LeG/UrFH519g5zQcTTEFK0v7m5M8Cb
-	 hZq6josvQQ6ZPLf5vt0qnhK/HZXGzqhSqRPj++2NX5DPqqFu2rm6SzBK+IhWqJuP/HBsF
-	 qaTMjXe1N7D800wlaXldt4swFn/RKo+3yoUhTVRvyeB79fKtgcJHRMH0zEw8gP3YK+tpO
-	 wn99qYIXOLGnKN0H1m7zCz18vtFJBE77YN7HMuH4M+NvcPI2gbUGBYpmC2Di+Qist5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASvMhgUv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796870556;
+	b=e5RhgCeOstCCghTRHeiqaX3eI+lAjLCWTNFmXYyC8i2wXDNwexnTYXmc7uYMRgB8j47K
+	 8pj7nZqDvW/4DX5yHdAEkKzGhTG3MYKgNDuYO2WGYaifpY1+UAXTAv+0kAXOagaeRHmQI
+	 781uSnutg6I12+mDpa0ROdvdYp/Tv+Q1jDvrLA0QNv1ZwTNkqGbn5oauKb3U9SdtGi+tn
+	 97ev+DzOVMd9EUPIN7Fet1vfmASgVDXxy2h39gw1IvqHUZR/ryD4utnXSUuiokqpQz9mC
+	 LpInSoHQQ8/OnS4ohaQuWPHiUsdpl9KX0XHNAm2kIiTQ0pFHRGUwapxe8TdlDYbsOnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870556;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oqwZ2l81qL/om/hjN12DlpnzI4cI92vHdN4/ksjYdf4=;
+	b=x7udk9dD5V9yCQBgULziwsb2WUVZhGON2k9Hz0/EhI2L70DJ4U/Klox8M4jRx9sTMYa3
+	 k9jg4aqDHDslHYLwhp0ks1sbsSSl5DSDC0iZcDwYQTWLTWTLnb5gO+eIdL1Xr0lDGZnd8
+	 /bQ7752c3Fvqesphrk8QLzSN7y99Mmpyx0jyQqxj1elE+G1vMSY5+KtyTQMoXVZJyyJD7
+	 lIZD2EqQO+qZkRqK+7i7ZOekdBwNZ+Bnx2D3imV/F8aHuKVnpiGTVMOf1lhBigGPXMkvn
+	 WbaKmN5HJHdztKkkGNJp0l6oMvNgtMy4tFQTA1KSyWbA7wXwHowykW0Oh1qVhpn3xhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FItN3Yc7;
+	arc=none smtp.remote-ip=95.215.58.36
+Received: from mta1.migadu.com (out-36.mta1.migadu.com [95.215.58.36])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519AF606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 519AF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6961A606A32E
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:42:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6961A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASvMhgUv
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso91879e87.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 18:32:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796869977; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e/yzXCYGyLFe67mjstyAQoVIiE16/8qxNALQmXF+ZJqmRiEQpuYJCwsUo8az6cS4xf
-         ruJbxvad5D2pboGB37qyGwU0zOWpGDVDWPlt0L5Q2k0AGzp+qustT8HdWCCymeFUeLHH
-         /+IfDPjhVkI/D4wuIv+//dobvJTxFC0kcLtDNE71DDmoSwHwJCX3c35EtF1Ntyr/YHAT
-         CkrpgEhJ2lOAXMDiwqYiClxAMWjDcAQGsZ4p8/8lzCcQfm0C7hpCX00lCi5+3WCSwvj2
-         QAG62p3zPX/VU1fQL/rWk8WmCX4zKaHestWTweAbCdLVnj4QkrD/2ele9UuGMpxMCFOW
-         BYJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UOOUTi4RtmWhACF9/U3A07mYNRJSwxmnVkpnzW1oss8=;
-        fh=5wZCyh2AUXzjtimDrdeluOhn4Ldc1+eVpFUlZW8Si7I=;
-        b=hStd7RwU4blhL7fSmGfnk5XAunvTcqqBOqJe04oWY2Pk3NFgCsKyrkOuFslfqNKPn+
-         FUxVMT4x+6ABEkBD3DlQsLe08vlDmAFGqoAhCAPQd0oA2EjMuyMq8PG0kMzsMdFsbMl5
-         5pp/1ASxRbdAvGy21YokhetbvZgJ4kGE0NOHyVduUGseRfwNrRbVvd8AVfOmbHy4p9X+
-         Z4lTILHhuoNvshLbxKGbCs+ZyIOjikrOBM7aPo/8bJGcu/3yJWdCz7URwHDG9grvPMMJ
-         Tia2C+XsB9l0vyuiLNw6RzFhDHl11ioTWFeithjW7VVRYsdkxBsplAT/rrE+m+iP/9Bx
-         M77g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869977; x=1797474777; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UOOUTi4RtmWhACF9/U3A07mYNRJSwxmnVkpnzW1oss8=;
-        b=ASvMhgUvxw6vOgdT3Ei50pxKAjZ1pjD42Whlf6T8QqMrFhOF5MO058lwMrzDw+V0hg
-         DymUMTpk4c4OO1mUTIHJwHc5ew33/6tCNun5FDktPlWoSBqpUi2KxQcBBn39p6T5wzP+
-         s9gC6yLuqv/Z7Ugci3zTdX9NcEU/XE0GgqgYJ1i7P2WEDkie5nqGRwZQZvu+fVYQtEYF
-         fspXaHPrKnvN76OCUvE42o8uMJeqJS3niz7BnAh/cyNYkaaFHIkHc0SzEoLzwqRaniGq
-         lkLe+J26Fqpx4yEHpKrE/EuY6xZ72KbSfFmn4eiHXmH+9gKSd8EZWEPrV8aEIDFzCk4I
-         wlDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869977; x=1797474777;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UOOUTi4RtmWhACF9/U3A07mYNRJSwxmnVkpnzW1oss8=;
-        b=1QKuqv7jfqP4mdMt7whifryTggIA8071Vy4Yiu4VcJEHxEUm50zSv3H95huhdszxsw
-         ReOX2i5OFQszAFdnYfirjSBp5Dt0Nqf0HRuR7+y5iZPV4yQd3/ag8jTHchItlnbi9pGU
-         BNeyk0PfHtuX8IbXAFN73Jt5UYvdqvh43C+JSbAQuMpNgW3p8BqKoB8+4N6VinLdTeSp
-         F7l+BEcoE3ly+MQzvnRSKLWYnVvNeUt/dwZkM70xCjofNBGl9lRzikaq2xDmPbVGWjhz
-         qkE3kRisGzwr11D0gd8OgCNmU9agi22ise0ipSK1h6DTniiRZgwmNI+RhzebMVhVuuBC
-         Ye9w==
-X-Forwarded-Encrypted: i=1; AL+hErHRsjYRWp7BypucKuEzyfwBC/4ih+wBcjJL2fdIhPuxrAPa9IC6p+ThHB+s5Fi0TxL0d50LvLg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8Nc5gCY49z0rsY3mqVzlUaJXPelUVShXBct9I1eBn5bXTLkEU
-	9jF8LAtoSElhOCyigRK32xl8+Os5+zQ4yJ/MeD5D4lW3fBl9nVuKqM1bwcAigFTY4+6KBS/cY34
-	3mqrvC5PQf/Ho2DBXwn3W6BvnTLQ066aVqund6vA=
-X-Gm-Gg: AZFdTZct08we+VQk820jiuBibSNxvLZUsLopFlFSZUh6CgqwzaLbDAD93XW/t/5fDwm
-	XqaZppoWZHe/6L4cN/XxdcCSpcpJsI0SfmrrtyyFGK76vRFqsiLF5bvjnxs5nld/xa9P0EUiCau
-	PQRKtzdXkM6U4oRHwb5IkAjFpO7mLQxqHM92PxjIDhQuVtj1a9QNG9znfQkqkjh2HTSsRRixUI6
-	17htWema21dSunAVgS0r4o3EXKyHO5BLgwn8Qha175LFcqWwpGK6kTDAu9aR/H+Ij5mvSET36uA
-	/UY9/gD3JpnCabqlCGkEyWLkcUCA8+3P5xk89tJ8JS7wt2iqQBbR+SsNswcurj5ciQQ9UmXhHAO
-	cB59oSPa31E5iP5gZFTkqB1oGihsr02qCBWw69wnpXF561tLwDcESmFxLmKU=
-X-Received: by 2002:a05:6512:12d1:b0:5c3:3b2f:9b2c with SMTP id
- 2adb3069b0e04-5c3b4bbdfe6mr1260588e87.33.1796869977294; Wed, 09 Dec 2026
- 18:32:57 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FItN3Yc7
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=isJIGpKx+3CZENdYhZZnMRIdurg9R7T5x35GfQGLwVQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796870553; v=1; x=1797475353;
+ b=FItN3Yc7AjeBbLWjU7fhjSW4ewTTSJceWXRjuW+FxRboHjeoYTON8BSPK5RFiNDOtKDWypW1
+ 1/7B1kPQJye5+x3g2nfbDyg5nz1nL2w86oW6ZPrYZ4fYcOpX9Tf3oj/M6FHKSjkQ0Fv10nijtu6
+ 591nTlG5CTyRrw6wXr/TDLQs=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id e6b7b78bce793ebc;
+	Thu, 10 Dec 2026 02:42:33 +0000
+X-Mizu-Trace-ID: e6b7b78bce793ebc
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 10:42:24 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Mariano Baragiola <mbaragiola@linux.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	shuah@kernel.org
+Subject: Re: [PATCH net v2] selftests: net: hsr: reject duplicate ping replies
+Message-ID: <axoRkCuz5zOkg0X0@fedora>
+References: <CAEEjyQDMPn9F5sWsGYWPaOkE42vZ7VhVVfUjquRRC4J9XZEE0Q@mail.gmail.com>
+ <20261209183644.2085488-1-mbaragiola@linux.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,85 +66,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210010713.56011-1-rlaguswns901@gmail.com> <c0aba6a32b407d0447cb80b4c17220b5b45a6a2f.camel@codeconstruct.com.au>
-In-Reply-To: <c0aba6a32b407d0447cb80b4c17220b5b45a6a2f.camel@codeconstruct.com.au>
-From: =?UTF-8?B?6rmA7ZiE7KSA?= <rlaguswns901@gmail.com>
-Date: Thu, 10 Dec 2026 11:32:45 +0900
-X-Gm-Features: Aa3M54osWhMgyaC_K-Rjw84hHHXWT8rr0L9naDpwcTvVLXHlHfCzbhFCTn3Gx7k
-Message-ID: <CABuxg+hjG1EQVWkRWrhFUMPupcc9mMwLK1G+p2CNXpeWxgoKHg@mail.gmail.com>
-Subject: Re: [PATCH net] net: mctp: propagate local route creation errors
-To: Jeremy Kerr <jk@codeconstruct.com.au>
-Cc: matt@codeconstruct.com.au, netdev@vger.kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209183644.2085488-1-mbaragiola@linux.com>
 
-Hi Jeremy,
+Hi Mariano,
+On Wed, Dec 09, 2026 at 03:36:44PM -0300, Mariano Baragiola wrote:
+> The output normalizer in do_ping_long() discards ping's duplicate
+> counter. A summary with ten replies, one or more duplicates, and no
+> loss can therefore pass even though the test says that it rejects
+> duplicates.
+> 
+> Gemini 4 Neon in Antigravity CLI found the bug during code review.
+> Confirm it with a live veth pair and netem, without changing the kernel:
+> 
+>   ip netns add a; ip netns add b
+>   trap 'ip netns del a; ip netns del b' EXIT
+>   ip link add va netns a type veth peer name vb netns b
+>   ip -n a addr add 192.0.2.1/24 dev va
+>   ip -n b addr add 192.0.2.2/24 dev vb
+>   ip -n a link set va up; ip -n b link set vb up
+>   ip netns exec b tc qdisc add dev vb root netem duplicate 100%
+>   cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
+>   do_ping_long a 192.0.2.2
+> 
+> iputils reported 10 received replies and 9 duplicates. The unpatched
+> helper returned success. Reject a positive duplicate counter separately
+> for both iputils and BusyBox formats. Keep the existing normalizer for
+> other ping summary differences, and include one more field so an
+> explicit zero duplicate count remains valid.
+> 
+> The same live reproducer failed as expected after the change. A clean
+> veth run passed. Live BusyBox duplicate and clean cases behaved as
+> expected. Eighteen format fixtures passed. hsr_ping.sh, prp_ping.sh, and
+> hsr_redbox.sh passed against the host kernel; hsr_prp_redbox.sh skipped
+> because that kernel lacks PRP RedBox interlink support.
+> 
+> Fixes: 40b90bf60ce1 ("test: hsr: Extract version agnostic information from ping command output")
 
-> Have you confirmed whether it is safe to publish the route before
-> assigning the address to the device? Will this create a window where an
-> incoming message may be received, but cannot be replied-to?
+This issue exists before 40b90bf60ce1, right?
 
-Thanks for catching it.
-Yes, there is a window. The receive path can see the route before the
-EID is installed, so a reply may use the null source EID when adding
-the first address.
-In v2, I'll allocate the route first and publish it after installing
-the address. I'll rerun the allocation-failure test.
+Did you hit this issue during testing, or is it only theoretical?
+If it does not occur in practice, we could drop the Fixes tag and target it
+to net-next.
 
-2026=EB=85=84 12=EC=9B=94 10=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 10:39,=
- Jeremy Kerr <jk@codeconstruct.com.au>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1=
-:
->
-> Hi Hyunjun,
->
-> > RTM_NEWADDR can report success and leave an EID without a local route
-> > when route allocation fails. Create the route before publishing the
-> > address and propagate errors other than -EEXIST.
-> >
-> > QEMU fault injection confirmed that RTM_NEWADDR now returns -ENOMEM
-> > and leaves both the address and route dumps empty.
-> >
-> > Fixes: 889b7da23abf ("mctp: Add initial routing framework")
-> > Signed-off-by: Hyunjun Kim <rlaguswns901@gmail.com>
-> > ---
-> >  net/mctp/device.c | 7 ++++++-
-> >  1 file changed, 6 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/net/mctp/device.c b/net/mctp/device.c
-> > index 9f76ff092..c55ba5a3e 100644
-> > --- a/net/mctp/device.c
-> > +++ b/net/mctp/device.c
-> > @@ -229,6 +229,12 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, s=
-truct nlmsghdr *nlh,
-> >       memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
-> >       tmp_addrs[mdev->num_addrs] =3D addr->s_addr;
-> >
-> > +     rc =3D mctp_route_add_local(mdev, addr->s_addr);
-> > +     if (rc && rc !=3D -EEXIST) {
-> > +             kfree(tmp_addrs);
-> > +             return rc;
-> > +     }
-> > +
-> >       /* Lock to write */
-> >       spin_lock_irqsave(&mdev->addrs_lock, flags);
-> >       mdev->num_addrs++;
-> > @@ -238,7 +244,6 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, st=
-ruct nlmsghdr *nlh,
-> >       kfree(tmp_addrs);
-> >
-> >       mctp_addr_notify(mdev, addr->s_addr, RTM_NEWADDR, skb, nlh);
-> > -     mctp_route_add_local(mdev, addr->s_addr);
-> >
-> >       return 0;
-> >  }
->
-> Have you confirmed whether it is safe to publish the route before
-> assigning the address to the device? Will this create a window where an
-> incoming message may be received, but cannot be replied-to?
->
-> Cheers,
->
->
-> Jeremy
+BTW, when you send the new version, please do not make it reply to the old
+thread.
+
+Thanks
+Hangbin
+
+> Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
+> ---
+> Changes in v2:
+> - Rebase onto the current net tree.
+> - Resend without transport line wrapping; no code changes.
+> 
+>  tools/testing/selftests/net/hsr/hsr_common.sh | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
+> index 1dc882ac1c7..9c94597b0ac 100644
+> --- a/tools/testing/selftests/net/hsr/hsr_common.sh
+> +++ b/tools/testing/selftests/net/hsr/hsr_common.sh
+> @@ -50,9 +50,10 @@ do_ping_long()
+>  		return 1
+>  	fi
+>  
+> -	VAL="$(echo $OUT | cut -d' ' -f1-8)"
+> +	VAL="$(echo $OUT | cut -d' ' -f1-9)"
+>  	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
+> -	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
+> +	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
+> +	   [[ "${OUT}" =~ [[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?, ]]
+>  	then
+>  		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
+>  		echo "Expect to send and receive 10 packets and no duplicates."
+> -- 
+> 2.52.1
+> 
