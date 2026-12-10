@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861414;
-	b=4lfkWCGDluDy+N+mI0QgzQqV9DJ7SNtZC0x1ikEFlTTNS3XuaZUkgbHL54vphe0fskdr
-	 Xw8XXC9Lvc53maCVgGyzgVX0yFbcHQs7e6eb7LHir/LQjk+mLIhgTQr+UKtOtarfvN/XM
-	 yjEBpm2gJkLa8IybLXzI5uRmmb2wVmh110o/if7wOntdslTjovudJiYnUZNN1DgQU9/d/
-	 pgXPUb/8EB3i1jLHUB06w5KnI5137/TCbrkfir6mJAhuqvFLwEQKyi0OGg0HsmcGIPCFt
-	 TUKa1k9O9nCFmnSv9YHscHUUCh1Q1k4slqaXKDe5+xtyY/h4SSjPdjJAeRNk7YqMDGQ==
+	t=1796861412;
+	b=KPVe8B/u1PJjaZ3yhH/ScXPzoLljsSEnsBEPWBIBiMOsPJXDkNPTlk8Jj056B0j4/9Vl
+	 MXaRp9kXkQFio8UvfAiYpxD67sFyrV44e1bQtNfARAem8n45RpvKWMuHIwutRGy+DZ/Am
+	 GgIP/wpunhMpNU1XDQku8m55PTcCjm7Jv7JM227ZyyOy6K6Eku3olsWT1ahHGXflh233v
+	 v9DNF7gtunpZvrg7ek9oeoGBCQWD+fQ5KkuH0Vvgg6nULKTjQIGhmFUDyEfcQ3pX5d4DF
+	 VbNeG0/kwEy40o/4SBen0gmjHJ7WaFiWN5Nm2N/1qcTtUwVIeHVrhpPL6T+5aP0Zz4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861412;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Tm4FMVGoieyutK1ZOY5M8+g5YiOF3IZw6Z+EFsro224=;
-	b=SNPTG97NuHUV5SRRUHpcb+s1Sy5BlRTTIzQ7qgQXbNmJLDc3JPMJc2Gmu8DRc6yfl4Tc
-	 a/uaW6Yg34OTKFFqSoF7cFjTsAgeZZfnKSorl5fi7/jDVhtoOpMHEOv2VamHu8KFRG6G2
-	 RP7ZeDGBqwH4oxC0G5lJIUhLLqwdKlcNynjZvr8PUu+uXb0KYNeLw72r4OwwWUIfF6Yf4
-	 3uLdo6tNnqqFOaM4jjc6fsMhdxTQB2sl4gtZ+BBHN6QFjjbjSdz0D8D3jxj7y04rAqqMZ
-	 ghNHr7WC1n3W4Qd8nzAG/YKtAuYsLNkcs0pR81JwtilOVZRm0afTPr9hb0LPjK4R5oA==
+	bh=Qoj1JWDq7p07qbhJhKmzrNhr2hIISJ5Ftuia/EYwYwU=;
+	b=EKjxb/9URFFrsAjJMpYlcgP98sjgdpSeHLiYCHCiwzqS1Ci7rbJbnbBUH7pJ2YPAFvFR
+	 yUfRFFz0eTTXgcTQOdjptVHWoKnSduryetuaeCK90zfQoSlvRw0dFWZpcP3aNM9Rw/Kd1
+	 GnfPfx6uepAKxt4hco0oGSKCvpf72LRRSnAS8neH1lpOtQcQcPrq8vyKgeUPJxqQB5Z4+
+	 Jl7NFXUPgoK7OkDtfI8jfq9ntX45YcMxygAe8XN4bXb3SDv1wQLdSNt08cX/4uH2p+Xs+
+	 bFLjY15TV0hBfdjNtezv3wNCRxeml185qNUhIvQocv5KZ9jVViJQNYSfXtq9+i8aBew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io971ThB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLJGxWMM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FDA606A31A;
-	Thu, 10 Dec 2026 00:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A7D606A325;
+	Thu, 10 Dec 2026 00:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io971ThB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E039E1F0092B;
-	Thu, 10 Dec 2026 00:10:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLJGxWMM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6333E1F00936;
+	Thu, 10 Dec 2026 00:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861413;
-	bh=Tm4FMVGoieyutK1ZOY5M8+g5YiOF3IZw6Z+EFsro224=;
+	s=k20260515; t=1796861412;
+	bh=Qoj1JWDq7p07qbhJhKmzrNhr2hIISJ5Ftuia/EYwYwU=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=io971ThBLzJ4oSDYCBbmFOUImT8Byz7wxziLuT78AOFasCLYrmCY0yCOffz0FQg4D
-	 BJzTJRboxk0Ddxnr6bcvwoD5mV8doBqrwseOe9bX+1ZE+6CSHObaxQ8iga4wbH+iOu
-	 V1KOTX0Y19bT6/CaeSUdeAgNe0VWokxYHrGNooqQ4pXORK/evBiKo8tBtTAGZx423f
-	 H7FZjb3WP1Oi/dtvLN+xWPeMocXZOytViUb2h+5z8a1TDWrfxhf+aedM/2xU4gM6D5
-	 ilUFfcQ73aV94rCVwNlrM9EHmkougl1B5NMFqvZXPNJHSqtztYXwk8qfJlywSfC/hT
-	 1tIL+Cta7+MwQ==
+	b=lLJGxWMM/TbdDEbE64t70Dla/nEHk2LcvZcjZrtNX9+QVhPuKYNwtLHDcYOnm7on/
+	 TirzvD1BkhE7+ndV/jiHLTkASrM38sIXDg1ZYAFtW2xUTfhjOkoHaRD1XlEP+wLzJu
+	 PSBOUD/7WW8cvTfbLP2Ro4USvnQrVRXhFuXVT+WAGEu7f+ezucW0Yh9tR7ghI0nlT9
+	 Nd4BPkWUbuTvoisxEW8r5Rd58npIGQ6FedE2H6Uc26MKyL+p3J33AnfzgS4D2xoj96
+	 TaLoLKahPuDIEfS7gyPYYgCgsNtQaIsq3Gznj91eViEV+2nnQXwFtGk2rPBmvYpHDO
+	 W5yevhHY+M1tA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C8B380AA52;
-	Thu, 10 Dec 2026 00:10:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59D47380AA52;
+	Thu, 10 Dec 2026 00:10:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4] dibs: loopback: reset the client id when the owner
- unregisters a DMB
+Subject: Re: [PATCH net] net: hso: fix use-after-free after failed tty open
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686141240.2709786.17229127593845706544.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 00:10:12 +0000
-References: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
-In-Reply-To: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
-To: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: wintera@linux.ibm.com, dust.li@linux.alibaba.com, pabeni@redhat.com,
- davem@davemloft.net, alibuda@linux.alibaba.com, sidraya@linux.ibm.com,
- edumazet@kernel.org, kuba@kernel.org, mjambigi@linux.ibm.com,
- linux-rdma@vger.kernel.org, tonylu@linux.alibaba.com, hidayath@linux.ibm.com,
- julianr@linux.ibm.com, linux-s390@vger.kernel.org, guwen@linux.alibaba.com,
- linux-kernel@vger.kernel.org, wenjia@linux.ibm.com, netdev@vger.kernel.org,
- horms@kernel.org
+ <179686141089.2709786.15729330091676493517.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 00:10:10 +0000
+References: <20261201101336.164922-1-mail@ynnk.dev>
+In-Reply-To: <20261201101336.164922-1-mail@ynnk.dev>
+To: =?utf-8?q?Yannick_M=C3=BCller_=3Cmail=40ynnk=2Edev=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, johan@kernel.org,
+ linux-usb@vger.kernel.org, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 03 Dec 2026 00:53:12 -0500 you wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
+On Tue,  1 Dec 2026 11:13:36 +0100 you wrote:
+> hso_serial_open() takes a reference to the serial device only if the
+> first open succeeds. The tty core, however, calls the cleanup()
+> operation after a failed open as well, and hso_serial_cleanup() drops a
+> reference whenever the driver data of the tty is set, which
+> hso_serial_open() does before it tries to start the device.
 > 
-> dibs_lo_unregister_dmb() resets the DMB's dmb_clientid_arr[] entry only
-> on the last put. If an attacher still holds the DMB, as when an SMC link
-> group is freed while a peer is still attached, the entry stays set after
-> the attacher's dibs_lo_detach_dmb() frees the DMB.
-> dibs_unregister_client() then warns at rmmod smc and returns -EBUSY,
-> which smc_ism_exit() ignores: smc stays in clients[] and dibs->subs[],
-> and a later dibs_dev_add() or dibs_dev_del() (rmmod dibs, ISM hotplug)
-> calls into the unloaded module.
+> A first open that fails to start the device therefore drops the
+> reference taken at probe. The serial device is freed while its tty
+> device and its serial_table[] entry are still registered, and the next
+> open or the disconnect uses the freed memory.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v4] dibs: loopback: reset the client id when the owner unregisters a DMB
-    https://git.kernel.org/netdev/net-next/c/88c283c15750
+  - [net] net: hso: fix use-after-free after failed tty open
+    https://git.kernel.org/netdev/net-next/c/cad3772a6816
 
 You are awesome, thank you!
 -- 
