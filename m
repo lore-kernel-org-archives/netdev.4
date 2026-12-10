@@ -1,107 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864880;
-	b=gA2AopUsXmoKr3+ZBu+TbnOffEys+M7SOxLcs67kx6jFKDSPdYQ1tBxATQanWfK+lvsx
-	 Fq5Y+zuthbvy+gQTsyu88fqjMdRIaMC4FLBZZgKxPyBKKvO3eFpeopafWlgBVDVoK8OsC
-	 52RiM75ddkh5AxEI/uYxe01qYmNVa+lU7o4veaox8xnOz93HWioF7ME/CYAz6hZbRpphM
-	 pmr33uJE8Xzo7Sq4CxhQqzh01VStahX/I8/OyAP3/X6y7ajWE8Wa6i+gxEnGBcIP1huIT
-	 Ofr+EpOeGSHGeFF+5gsK+SP9M+fY511hlmt14Qacl5t9IcoJFb1rDC6FxV0i0QeVidw==
+	t=1796864901;
+	b=Z0z+Etx3KwtfRdEq3l1a6ubEnZlcCy7rq5jJLFLnI/YaQoFNRFzW3CoPDBcaMFqs6tIF
+	 C7rZMh9pzLwK4caWQ9YTuI2H+Pv+CZS7Ay4LOq25AjgYHPThVsdl/G43U+hlsAck91oED
+	 86PG53ja0yyG0GTZ3hy397rwWZ6zPNuEoVE0BvPHD+EDIoAn2+JyTlaqgevd8w3NJwFkD
+	 td7EbWhf9/R9hK0lnfsI828dhYNUcTPZF30RVaZKfckC9hX6VrMYwGA2y05o1iVvkp+sk
+	 uXHU2w2ZxJdBBN0baAZJCuDNnI8dmmzJIpJ84vx61/1jWsub52W1Kbhvi8Frrb6wHbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864901;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HTKLb0sYLVMpI8fjMwNp8wytlUTr55tgqtd/p+07slQ=;
-	b=w92Y+W9lu1+Ie4sbGtm+bPYzl8ZZ5oVasAElo8F6R5AOozbuWcNYOlMu0kkN/2r0ezHz
-	 n007Wol6ddAOgcWpbCo8LTQjVdLRAgHakmnKKlL82SexJ3qyWTcp2ChP6zy2D3aH9eMOM
-	 z8mrac5Jq9VyP7BnVmnU06MKKs37mAbBepFtHgLiA/hxnM12v6FvpnXDUkTsOKL/pJOqk
-	 2iN1ZvqNM4YTufKbN7ZVg7Hn8yOyo1IY2ucnoMSce6ObEBAjXj07ZEvSZrrdU/LwNDrzv
-	 jeHp1TJL9Q/FqqCdSmWgpG7lBkGa4QUWgpGtJDW4vN/Phzv7fkPeKWIfv+xacWM4/1A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fD9e4DCw89zEFdI/+2dCD3rzO3cofbOvAgLLF1LiwsY=;
+	b=GqRY0JL9b89eqiGH8aZwYPW2Uhc6gvDzqAJh298tCC1JhjapEODhqSxW2d12hWZP1Xcd
+	 yBKBbZ6Idi4JIVN2bSKGLl6NA9sEMrDOexMVCvRoxVxT9gYmwGbJcaAvFwiMMdcsxyR3y
+	 W6GE/jP64RuIfHZ/Hdxa+ot2n9ht/L4olexty6iEhKqfkmYwJQzay5vj/q/xWoAEw75sA
+	 hlBuwRkQ1fjbRqhqoCG5z7LB6MK9FdVElB+W4Oz4dR4FNJujAAnfqxAHJnw5qdxHQ76ow
+	 a6mWWQy+hR8+sCAGecbXOagv4nugBbfQvO5HNhT3ae6qYpbPrIWzeWvbcoUNrRbTsPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Y9/+Rnoc";
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjLC0g8u;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6105E606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6105E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19470606A323
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19470606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9/+Rnoc
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389abda70cbso2101178eec.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:08:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjLC0g8u
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso3148033eec.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:08:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796864879; x=1797469679; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HTKLb0sYLVMpI8fjMwNp8wytlUTr55tgqtd/p+07slQ=;
-        b=Y9/+RnoctiP5E0OHBU5wZzrG4+TvMcjg5Xm5OC/Mu13VA52YFGJ1Vm7wbmBIuH+TL3
-         2n+SmChFBTDlX/Z63Mgiqfr8tfDU3sIe8hmmoPk2ESf16+9dB3Saw6LgndzGOsXHeAmQ
-         mO7NT0C1W8Z2WcfIRKu0P0ZDDiby+OWbmTeXcsUH6vC+Iwe+qPY4/S43WEdklos8bWMr
-         pXLBLpwGAHDBfrBH6O1tqyKVrGWNqodI5rz6PFJfVt7lH8ErKiCpFYYvPh5wpT4SqDty
-         vzj0vayujQJ3UWoM6Q5Nm3TSK6xLRPhLuTMumYIQt/ILe0+rrlNZEsQYNuI6pIwgn8FB
-         s/+Q==
+        d=gmail.com; s=20260707; t=1796864900; x=1797469700; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fD9e4DCw89zEFdI/+2dCD3rzO3cofbOvAgLLF1LiwsY=;
+        b=kjLC0g8ueJY41M2Y+Z3FBtt+4gqDhvZ8eLOYVkzprma3O8kSW16ZorfGoTZQ5IseJS
+         N5ElYHt1GIMlFz/f43uEBzUAOBcV9A9N65ou1B4NNuhwKH0Ui3blHb44Xr0c/0Rlrn3Z
+         9sNObtzm2FCdDlaHM2pBbeNfaBwAVka2uWXSK2HOC+Af9oPVlf55UKrV12tIW4GpcGfk
+         72vWUdx1n5sIwsKhbuBAzua2QrtWCHuts0j//L+baUnHBJLHI89piIttGQaKhZg4CLpi
+         1DrmomVbmqXC+aAXAXGf23UgyXYhTROs9O4sD6L1RNbNIm9lSyMo73OTb2ZOr2CrUjdx
+         qjrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796864879; x=1797469679;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HTKLb0sYLVMpI8fjMwNp8wytlUTr55tgqtd/p+07slQ=;
-        b=g264NdjJJdT/MbrISucRnNGgGxZeK4ySbbS/Fm3qeyGU2A6X+d6ChkiMnd3rjuS/fE
-         VTnH5B7cDC0b2qjLBuXcTdnkigB+P9xMbe2UVAL+G7EQE24RaMjyjq9w/VBXh8+TMCPo
-         F/6nZ/pFKdC/hE3kkZaNcDcHVyhObiLObVY6FA7NUbz6iDdf8VlktMsV7yCeL2ntB1i+
-         2LIR3X5rM5IiYdZdT1aNH3SVg7sRdqvBAuu/y4WIwPULjBXFOKuxt60/ZhPEz3MaIAqE
-         c5/UoTcb6QMJ5XwM0P3nTWGQyfvkpJiX75hGbv5CJYviXF+mAGOneOgklJCnwcpf25P+
-         lSXA==
-X-Forwarded-Encrypted: i=1; AL+hErEM4juLoews08oauosgLIjVs5UGQR5iTv0FZxvVVnuvfQ4YeOBrLZMeSq1FVQs9ONJXCfsIbow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7YEGEayQl8c809ko6Nrlh56bhYNzddJPP3YzgTCInZ4ulKN8e
-	ijeZd1nmfYRnviK1dt7kDoulBzmkAF2cfJCOOLN+13rjjMWkS6wL6Vhk
-X-Gm-Gg: AZFdTZcXn2zc3pQkjTle5HkE4UzL2JgKMVpz5PjcB45dQkzqiKLdD4QK3gs05TcH4FM
-	gJK8EZ7z1qMYL34ITX5sGTe7nMop72vQ4+f/BVQm/ah//2iW7kNq1KPTJCUGO2xUfjZ4gxnqP/j
-	H/BcvyTKwmT/nSzEDpBQvKwZqtULORW/wVk9bjwkDaRc6xRoRD0ge93e6E2WZY/zETdGA64qTc0
-	ItbcS8a9eSdwfGT/rWOiYKyAt91JTmK9O7x+i1Yq6p7xrp0t6nccjq7I44C8G4RwVIAChnlleUJ
-	vM9Ka1avgmL66drrHHmACCHiaorkb0/Mkmx9hPDR9IAfsbC+HEVrYKiAkLcqsomQEtC9/SDT9Cb
-	5kh0KBnppf0o5otVGZEIkBKHfXQzHlAGQdZ++bUTOHTd3GfFuUedhX+EOaAA9oNROePeiZuf+cC
-	951BdEOgAwUBQMKJmlpqYHmocl1HHgHIQ/jX+5lK2llRWZaV1VBwyiJzV5983WSdelirBog+P0z
-	MyTaaTS3etrjN+R083/JjSF7Lq4+E94V8Ww33tcl32I7Nd0c1Ou8ihw5hH6QnUoSvH9PyFWDN9e
-	hz5/7r1Pnfr3QoDFOmf37UmHpVXaIv6YqHrlgiHI4jLX8qlwe6KMT93Lhx6Ft0KjVdOpO4HZfpU
-	D
-X-Received: by 2002:a05:7300:e9cb:10b0:387:43db:4d9 with SMTP id 5a478bee46e88-389bc5d2e1amr4334086eec.16.1796864879505;
-        Wed, 09 Dec 2026 17:07:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796864900; x=1797469700;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fD9e4DCw89zEFdI/+2dCD3rzO3cofbOvAgLLF1LiwsY=;
+        b=0b5dKRzi12N32VHzgt+Xre6ztX2dBROjbFrK+4zgAuChKsUj2D/PXXbnQ/SVzadqie
+         liCpoJha2va6a0wvMsVqiThQnlgs6uGckfgKVYfZoF9r9WnP3BP00HHKyYvBUt6umF/9
+         D0HVsuFCDeCFb7oMT7bYvQLzd9oDJXWzQCHAF59OSbMYX1ChH7mOmpt5WfDOWnZrTEZJ
+         q3TKW7r3CaKng7s8eLxuye3cAFP+lwcZwBobMWTFLPY3ZLAnKwhjbKwrVlCAZnDvJSaN
+         wvp+t4+laxk13vzSnWqX6ODxl9JdcD26WzjWIm4kogHRJWLYzAiUWiKZpP2ATEuA0ki8
+         OnMg==
+X-Forwarded-Encrypted: i=1; AL+hErHdey1d4+FotcWxXYiWUL2u9gra0HraC2A0ACbAwPktPQVt4chGjAbw6e8N3kNBynWIkbCbWb4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQk1BsYAtNF6Gr0auUcZBZnJOP94hIXwLWPUvdre6X3rKZ8zPg
+	T8TQE2qAAzmcTGBjcZ47k+z6gq9zVObiGLMw5glYT3hIbzvMOYGXRTZE
+X-Gm-Gg: AZFdTZeuzMolALe0k5E9gcaaOmxjwnfPMfhjUdP+314Cn6cmrXnwgwFaxw76eqPTKru
+	uqP66bN9w63MABLzgQ5rnWp6vaFd5S0EUe8Ryc9OaJy9UqlZ5dmXQzOPQbysXJwjTPuAv6M30c0
+	yFQU3YDIUKwWfaGQvmywMC5EM0EFz7xh69Fyg6Ptx83ySAjPo2T2Fw9+HjR0BOwAxtSBzJK3O1E
+	5nWJ5UZJ+gOFusph7y3PGYat+BylGHA+5hRrQB25ZubPlXxecnMj4W7gzcOl1rW2BhSjLnQ9Vkx
+	fbTyENWuVK13s6WB7EtQ988kooabpszzar7ywwC1TdZFkIse46Lc4LIezSUkbvT0Ihk+A2AhxsV
+	+vJKMK4VUIJX2vpOXtfqsNxanCj9lh3BwZ4WahEzX9uTV6mSVTP5+ZsC6Msibds8xtu39M/VhUw
+	8GbKbozQw4L8syrs3ta5QaetUhRgdSPSwRi3s+lSUBK7UjPLBWLcN5QPB6wUZhZVP0LN+cho5Bp
+	0C8hzp9q+9KgRupnnPOxrxaMYN6Ur4r8uZVd7Qvt972jIc1TQIjBFx4o8Vom3TjH0taIvtKTW2f
+	N5m7mHK6nhebaU77c+I7ldh8QIeqoUFfihrFqgP3nH3XGDmM0ex6XcyYADh8eYcIOtrP320AE11
+	zcA==
+X-Received: by 2002:a05:7301:348f:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-389bc5d9c59mr4492688eec.31.1796864900087;
+        Wed, 09 Dec 2026 17:08:20 -0800 (PST)
 Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24cbcsm13827350eec.5.2026.12.09.17.07.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23c2fsm13693822eec.7.2026.12.09.17.08.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:07:59 -0800 (PST)
+        Wed, 09 Dec 2026 17:08:19 -0800 (PST)
 From: Koral Ilgun <koralilgun@gmail.com>
-To: koralilgun@gmail.com
-Cc: jiri@resnulli.us,
-	razor@blackwall.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	vladimir.oltean@nxp.com,
-	ioana.ciornei@nxp.com,
-	andrew+netdev@lunn.ch,
-	daniel.machon@microchip.com,
+To: Jiri Pirko <jiri@resnulli.us>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	bridge@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v3 3/3] net: bridge: switchdev: clear the hwdom of a port that stops the offload
-Date: Wed,  9 Dec 2026 17:07:57 -0800
-Message-ID: <20261210010757.1596077-1-koralilgun@gmail.com>
+	netdev@vger.kernel.org,
+	Koral Ilgun <koral.ilgun@adtran.com>
+Subject: [PATCH net v4 0/4] net: bridge: switchdev: fix the hwdom state of a port that stops the offload
+Date: Wed,  9 Dec 2026 17:08:11 -0800
+Message-ID: <20261210010815.1596371-1-koralilgun@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179678566708.3148.10457000931529697207@kernel.org>
-References: <20261205024943.3657727-1-koralilgun@gmail.com> <20261205024943.3657727-4-koralilgun@gmail.com> <179678566708.3148.10457000931529697207@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,47 +112,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:07:47AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> The change is in the bridge core. Does it also reach other switchdev
-> drivers that unoffload a LAG which stays a bridge port?
+From: Koral Ilgun <koral.ilgun@adtran.com>
 
-Yes. v4 names ocelot_netdevice_pre_lag_leave() and
-dpaa2_switch_port_prechangeupper(), which unoffload a LAG that stays a
-bridge port, and says that ocelot has the same LAG leave window until
-ocelot_netdevice_lag_leave().
+When the last offload of a bridge port stops while the port stays in the
+bridge, the bridge keeps the hwdom of the port. Patch 4 clears it, as v1
+to v3 did. Patch 3 keeps offload_count at 0 after -EBUSY, a case that
+patch 4 makes reachable for a port that stays in the bridge. Patches 1
+and 2 make rocker fail a bridge join, and ocelot a LAG bridge join,
+whose offload fails, so the count patch does not make the WARN_ON() in
+nbp_switchdev_del() reachable on them. A read of the other callers of
+switchdev_bridge_port_offload() found that, for a port that br_add_if()
+adds, each one passes the error on, or names a device that is not a
+bridge port (prestera for a LAG, icssg for each port). Where DSA drops
+an error, it does not unoffload later.
 
-> lan966x does something similar on LAG leave in
-> lan966x_port_prechangeupper(), while the LAG stays a bridge port:
-> 	switchdev_bridge_port_unoffload(brport_dev, port, NULL, NULL);
+Patch 2 also fixes the end of the ocelot LAG loop on success: today,
+when a LAG joins a bridge, only its first port joins, and the second
+port that leaves the LAG hits the WARN_ON() in nbp_switchdev_del().
+Other faults in the ocelot LAG notifiers, for example a LAG that leaves
+the bridge is not unoffloaded, go to net as a separate ocelot series
+after this one, because they need patch 2.
 
-Here brport_dev is the port itself, because the port event calls
-lan966x_port_prechangeupper(dev, dev, ptr). The port is not a bridge
-port while it is in the LAG, so the bridge ignores the call, and the
-unoffload never reaches the LAG. That is a separate lan966x fault, so
-v4 does not name lan966x here.
+For rocker, a flag in struct ofdpa_port that skips the unoffload after
+a failed offload would be smaller. But the port would then stay in the
+bridge without a hwdom, as on net/main. A failed join matches DSA and
+mlxsw. Only a bridge master gets the error back, because
+ofdpa_port_ovs_changed() sets bridge_dev before the calls that can fail
+and has no clean undo.
 
-> Clearing the hwdom here happens while the switch is still forwarding in
-> hardware. Can that drop frames toward software-only bridge ports?
+Daniel Machon reported that the fault reproduces on lan969x and that
+v1 clears it, while he prepares a LAG series for sparx5/lan969x:
+https://lore.kernel.org/netdev/20261202123828.3dcba7xv7hah56yz@DEN-DL-M70577.microsemi.net/
 
-Yes, for one RTNL operation, and the changelog describes that window in
-both directions. v4 keeps the code.
+lan966x never unoffloads a LAG bridge port, because
+lan966x_port_prechangeupper() unoffloads the lower port. That fix also
+goes to net as a separate series.
 
-> Would it work to treat src_hwdom == 0 as "not forwarded by hardware" in
-> nbp_switchdev_allowed_egress()? Another option is to ignore
-> offload_fwd_mark for an ingress port that has no hwdom.
+Test: net/main 8a1263432522 plus a local change with empty LAG ops in
+dsa_loop, x86_64 in QEMU (TCG), dsa_loop with tag protocol none, and a
+QEMU rocker device with one port, cabled to a virtio NIC. A local knob
+made nbp_switchdev_hwdom_set() return -EBUSY as with all hwdoms busy,
+and a local trace printed offload_count and the hwdom. The tests ran on
+net/main, on patch 3 alone, on patch 4 alone, and after each patch of
+the series: the rocker test and a test with a frame that the knob marks
+in three boots for each kernel, the other dsa_loop tests in one boot;
+each commit message gives its results. The ocelot patch is only
+compile-tested; no ocelot hardware was available. W=1 builds of
+net/bridge/, drivers/net/ethernet/rocker/ and drivers/net/ethernet/mscc/
+with allmodconfig, allyesconfig and an x86_64_defconfig-based config
+show no warnings on net/main and after each patch, and neither does
+sparse (C=2) on the four changed files with the x86_64_defconfig-based
+config.
 
-Both are the same test. It would stop the refusals in the window, but
-not the duplicates, and it would make duplicates on adin1110, icssm,
-qtnfmac and icssg, which mark frames from ports that have no hwdom. v4
-says that in the changelog. The stale hwdom does keep the filter right
-for the RTNL operation of the leave, but after it the stale hwdom is the
-fault that this patch fixes.
+Not tested: ocelot hardware, so also the ocelot patch; a frame that
+a switch marked with offload_fwd_mark, so also the LAG leave window and
+the dsa_port_change_conduit() window; a port with TX forwarding offload
+(mv88e6xxx, tag_8021q); a real -EBUSY (the knob replaces a full
+busy_hwdoms); a failure of the first ofdpa_port_vlan_del() or of
+ofdpa_port_vlan_add() in the rocker join; rocker with OVS; an offload
+from a second switch; dsa_port_change_conduit(); mlxsw and the other
+drivers that call switchdev_bridge_port_unoffload(); team; bridge VLAN
+filtering; the error path of br_switchdev_port_offload(); an unoffload
+while frames go through the bridge; the kernel selftests; lockdep,
+KASAN and KCSAN.
 
-> Is that reachable for a bonding LAG leave? __bond_release_one()
-> unregisters the rx_handler before the unlink:
+Stable: patch 1 applies to v5.15 and later, and patch 2 to v5.14 and
+later (git apply --check on the release tags). Patch 2 fixes a commit
+from v5.12, so v5.12 and v5.13 need a backport of it. Patches 3 and 4 do
+not apply before v7.2. Both have context from f76ae12b6ba3 ("net:
+bridge: use atomic ops to read/change p->flags (III)"), so older trees
+need a backport that adapts that context.
 
-No, you are right: no frame from the trunk reaches the bridge through
-the bond in the window. v4 fixes that sentence.
+Claude Code (Anthropic) drafted this cover letter under my direction,
+and I reviewed it.
 
-Claude Code (Anthropic) drafted this reply under my direction, and I
-reviewed it.
+v4:
+- patch 1: names the count patch by its content, because patch 2 is new
+- new patch 2: ocelot passes the error of a LAG bridge join on, and
+  joins each port of the LAG (Sashiko, Medium, on v3 2/3)
+- patch 3: names rocker and ocelot, and states the read of the other
+  callers (Sashiko, Medium, on v3 2/3)
+- patch 4: names ocelot and dpaa2-switch; corrects the receive side of
+  the LAG leave window for bonding (Sashiko, on v3 3/3); says why a
+  src_hwdom of 0 is not taken as "not forwarded in hardware"
+- not named in patch 4: lan966x (Sashiko, Low, on v3 3/3), because its
+  unoffload does not reach the LAG; separate fix
+- rebased on net/main 8a1263432522
+v3: https://lore.kernel.org/netdev/20261205024943.3657727-1-koralilgun@gmail.com/
+
+v3:
+- new patch 1: rocker fails the bridge join when the offload fails,
+  undoes its join state, and ignores an STP state while the port is not
+  bridged (Sashiko, Medium, on v2 1/2)
+- patch 2: the rocker paragraph names patch 1
+- not taken: Sashiko's Low point on v2 2/2, not to match a src_hwdom of
+  0 in nbp_switchdev_allowed_egress(). adin1110, icssm, qtnfmac and
+  icssg mark frames from ports without a hwdom, and the match of hwdom 0
+  stops their duplicates.
+- new test: the rocker join with the knob
+- rebased on net/main e9d78fc6741a
+v2: https://lore.kernel.org/netdev/20261203002451.517879-1-koralilgun@gmail.com/
+
+v2:
+- new patch 1: count an offload only after its hwdom is set
+- patch 2: describe the receive side of the LAG leave window and the
+  window in dsa_port_change_conduit(); read the hwdom once with
+  READ_ONCE() in nbp_switchdev_frame_mark() and
+  nbp_switchdev_allowed_egress(); name the mlxsw cases; add the tests
+  of the self match and of frames through the bridge
+- rebased on net/main c1c39137dcc3
+v1: https://lore.kernel.org/netdev/20261124011639.990261-1-koralilgun@gmail.com/
+
+Koral Ilgun (4):
+  rocker: fail the bridge join when the offload fails
+  net: mscc: ocelot: fix the error check of the bridged LAG join
+  net: bridge: switchdev: count an offload only after its hwdom is set
+  net: bridge: switchdev: clear the hwdom of a port that stops the
+    offload
+
+ drivers/net/ethernet/mscc/ocelot_net.c     |  4 +-
+ drivers/net/ethernet/rocker/rocker_main.c  |  8 ++-
+ drivers/net/ethernet/rocker/rocker_ofdpa.c | 24 +++++++-
+ net/bridge/br_switchdev.c                  | 70 +++++++++++++++-------
+ 4 files changed, 79 insertions(+), 27 deletions(-)
+
+
+base-commit: 8a1263432522e04e3e56b2af6925cae8ab271566
+-- 
+2.43.0
+
