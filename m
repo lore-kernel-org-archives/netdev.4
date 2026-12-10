@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921741;
-	b=JR7TjaaZy+Rk10+/YmFFWxxYh8kBRp999E2HdymWzFIxnoRmWvSp20Idx5DKSlV/49o4
-	 ZuWUtrpkzgV6P+VT1ST42/MGhCg0xw7lEXTL8KHJ7OrGj9hM74tXjrnanRCAlwv/1x16o
-	 smT7oC25S7XRgFn8ksgI/eptmhDjzRO/y/YX+R8sMXS84FS1+4oMwpPf5lxN2rPcsNVcq
-	 zARhVDriJAb8yPyJNK7QJES/LGm18ezp9k6rBRv2V1i66zdmCMj/3b52I4M2/WhHiHViN
-	 CWdoyIc9GSzvoQzBW2+cNZ3w/rONM9kJ50W9bM4KtorOobANJdc2rAj2MOcD/HD07ug==
+	t=1796921938;
+	b=RJNd8F0tb8vBZQmRnmJJyWOOJk6Sdo4x28oCFTxXWY7t5hJ3E8/se0EBD5Ag2agldYaz
+	 jlpuq3QwZ2EahhdxzI7FW4eao2afVhb3gpvoZMtutrrZcDxfgzY9n1DKrdUD6uj9xl+5s
+	 Zz7TZ6uWCdtpt2GD9OW3gGu7S2vBhvRxGmEGE/OPvWFYOOdr+xWXr45fRu4aQWmbY75x2
+	 gkljpkttlcJizg6itQ2SL0fH81D3XTj2CCun0v8QEG2uFMdp7ORssyEFkIPD8EoZldMC2
+	 E6dF+LzqK0K9/biUqEOlBl76pwM48ZX4KAy8xLhm1KRN4QxkqJDrHJaMwe/W/v4RyHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921741;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=QoTQlGcC1w4WuUSF+BTA7HbdXrlvQnWJaThi/YmyaL7Zn0ZKLIEeDLDQo4Y9g1FnMW7P
-	 honnMncHSOeYXh7C8LlXni4vOZhz+MKPsF4uyoKyCU5nDhCMapSbuFsCHPJq/+Vtmo5Rs
-	 TuGF/BupLoBmhDpDsH1QVq0HRm+RKBiMzZdU4eALlkaELWLTROe7o6CNj+QmxDwzWZMVQ
-	 2QJsEM/gcM15HLNAGbaET1n2+CIaGIj6Dj4ZJyGX8Xe1qdkRWH+KN6cs0Qf6Vwa8rE1Dq
-	 WH9r/iiu5UoxGWOIEtoZN4Zled+S9YYVYXpgnsXLQsSUTqAbZHpLWN6AYydi08lAdlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921938;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=kvVbitHu1wXyFbhyn5jBY6AeeKusnws/ORNBfW91OE0=;
+	b=MtvoG3Xe1eK1hnFnzSaOLL2eMo+cV26WTYH8sx9EvXcMn7a+5XpszqMhwjoUJAVF148p
+	 NHy2vC5qsvHJMR1kamKp4tD560PIKQ97T8jvOZr5iTNr8cE3tLxTmeS6OZzHF/s/n8gfp
+	 ASAFDtIg2wM4orSSndYCVfP2Wl8ffhDIe3AdxAEBfR1TCUqGJiGgG7MXyrQANnb6VzUoQ
+	 WRvq1BqvrsTOCDcqJ+bn69NqgyV+a9K82hB5f8N0HN+zQf0BfjWWYn/8E1xOxZvLhqgn9
+	 ehJ8jS9AxnPQUHlstzNhnY7bShYEga128BWJe2Rb6kLTyJetbvwAUTtN3roHBKFEp+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDFpZUke;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6662606A6B5
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6662606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCD5606A335;
+	Thu, 10 Dec 2026 16:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8CF931A1A1D;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61F5D60861;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 412BE11ED0046;
-	Thu, 10 Dec 2026 17:55:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=QCS36L4rWEz/OTnq3cXiQwRJyCscSbUo8dDXv8Ad0sLe2IZYJezBgGulkzR28OaCtZ0cpl
-	Q6oCDupMu/73AcoskPZE9N3Vhql9IYXldL1eQDJ4IP7J/KRch3wY+lCtlFHuEP7s4mzBLp
-	R2Kh3R07fepQWHdy0QP6B5YrVWMUoyw8n+sRQRLxNCRuCHt7Qojl/aIX3TJ0kTvjsAsmjo
-	Ournr9sHN9cUZ+2y9lxls0Ou6zfZ3nOEueFjxnREWiLqeyISceQCm3KFBY5wNxuKPctftn
-	LENbHKmX5dyS7Mi9W1Ul2+IZzNlS0fFZuKeBS9u8wnzWESfMCf1vI+yqkxEiQA==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Thu, 10 Dec 2026 17:55:07 +0100
-Subject: [PATCH net-next 4/4] net: dsa: lan9303: move driver under
- microchip/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDFpZUke
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A59201F0092B;
+	Thu, 10 Dec 2026 16:58:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921937;
+	bh=kvVbitHu1wXyFbhyn5jBY6AeeKusnws/ORNBfW91OE0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hDFpZUkeQcknkV4dHgDKRnhOKpPaVWXthcXhf7L8jEFB+kXxctIHI51h8GYAY7Vq2
+	 MlyLjdDrY/oXgAm8vBwDEhq+oauoslp8Ywy6+M7Qln60EF/5PXm28DlVwdNsHqAcz8
+	 cuR9vJACx/gKgCjF+YX/kRVzYbrPS9VEs9+GuMAYtHGtI9Y4R67UXeroBF5zGXmTtT
+	 fpaH1gFj8NzVEgXk7Ziellw+B8l2WYprioNddXxCBTbsLwQVHEZOc+ckdoHlkGIKVm
+	 IQcn8BnOWg49vJjbgo1D3E0ATwBFO7ODhYT1g4uhOaKdRmQWR4VoRNA4PD9aldqoea
+	 GQetz0IhU5CHA==
+Message-ID: <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
+Date: Thu, 10 Dec 2026 17:58:43 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,226 +51,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lan9303-leds-feature-v1-4-9919377d2b93@bootlin.com>
-References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com
-Cc: Maxime Chevalier <maxime.chevallier@bootlin.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Pascal Eberhard <pascal.eberhard@se.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
- "Paul Louvel (Schneider Eletric)" <paul.louvel@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=7654;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=2Dte8E+VkfY35qL/VsLLfj4r1HxMg1JoGYR20ihDiDo=;
- b=bXYe4QMbTZGm+11euETQeZ1Rs3k5rQcdPezx0+ch/LP9lOctmz1bMiLQgvB0pV72WUBIDMq51
- nK1kc+IDEakAsAMzXoSNYrcDeCUu4G3zxkmCxF0JFRSbdqCoPJd7vyX
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+Content-Language: fr
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Todd Freed <toddfreed@meta.com>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+ <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+ <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+ <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The LAN9303 driver is spread over several files in drivers/net/dsa/ next
-to unrelated drivers.  Move it below drivers/net/dsa/microchip/ with the
-other Microchip switches so its Kconfig, Makefile and sources stay
-together.
+Hi Alex,
 
-No functional change.
++cc: Todd
 
-Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
----
- drivers/net/dsa/Kconfig                            | 38 ++--------------------
- drivers/net/dsa/Makefile                           |  4 ---
- drivers/net/dsa/microchip/Makefile                 |  1 +
- drivers/net/dsa/microchip/lan9303/Kconfig          | 36 ++++++++++++++++++++
- drivers/net/dsa/microchip/lan9303/Makefile         |  5 +++
- .../net/dsa/{ => microchip/lan9303}/lan9303-core.c |  0
- drivers/net/dsa/{ => microchip/lan9303}/lan9303.h  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_i2c.c  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_leds.c |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_mdio.c |  0
- include/linux/dsa/lan9303.h                        |  5 ++-
- 11 files changed, 48 insertions(+), 41 deletions(-)
+On 10/12/2026 16:54, Alexandre Cassen wrote:
+> Hello Matt,
+> 
+> On 12/10/26 10:03, Matthieu Baerts wrote:
+>> ============================== 8< ==============================
+>> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower
+>> skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
+>> + tc filter show dev veth1 ingress pref 1
+>> filter protocol ip flower chain 0
+>> filter protocol ip flower chain 0 handle 0x65
+>>    eth_type ipv4
+>>    ip_proto udp
+>>    dst_port 2152
+>>    skip_hw
+>>    not_in_hw
+>>          action order 1: gact action drop
+>>           random type none pass val 0
+>>           index 1 ref 1 bind 1
+>> ============================== 8< ==============================
+>>
+>> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
+>> matching "gtpu_teid 256/0xf00"
+> 
+> I think the test skips because the CI kernel does not have Todd's
+> patchset, while the CI tc has it. PSP v4 is in changes-requested, and
+> all the CI branches with my v4 were built without it, up to net-
+> next-2026-12-10--09-00.
 
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index 8f041254367c..a6f698a07dbd 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -82,6 +82,8 @@ config NET_DSA_MV88E6060
- 
- source "drivers/net/dsa/microchip/Kconfig"
- 
-+source "drivers/net/dsa/microchip/lan9303/Kconfig"
-+
- source "drivers/net/dsa/microchip/lan9645x/Kconfig"
- 
- source "drivers/net/dsa/motorcomm/Kconfig"
-@@ -122,42 +124,6 @@ config NET_DSA_KS8995
- 	  driver which supersedes it. This option will be removed in a future
- 	  kernel release.
- 
--config NET_DSA_SMSC_LAN9303
--	tristate
--	select NET_DSA_TAG_LAN9303
--	select REGMAP
--	imply SMSC_PHY
--	help
--	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
--	  switch chips.
--
--config NET_DSA_SMSC_LAN9303_LEDS
--	bool "LED support for Microchip LAN9303/LAN9354"
--	default y
--	depends on NET_DSA_SMSC_LAN9303
--	depends on LEDS_CLASS=y
--	help
--	  This enables support for the LEDs connected to the Microchip
--	  LAN9303/LAN9354 switch.
--
--config NET_DSA_SMSC_LAN9303_I2C
--	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
--	depends on I2C
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	select NET_DSA_SMSC_LAN9303
--	select REGMAP_I2C
--	help
--	  Enable access functions if the SMSC/Microchip LAN9303 is configured
--	  for I2C managed mode.
--
--config NET_DSA_SMSC_LAN9303_MDIO
--	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
--	select NET_DSA_SMSC_LAN9303
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	help
--	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
--	  for MDIO managed mode.
--
- config NET_DSA_VITESSE_VSC73XX
- 	tristate
- 	select NET_DSA_TAG_VSC73XX_8021Q
-diff --git a/drivers/net/dsa/Makefile b/drivers/net/dsa/Makefile
-index 763ae3fa47bd..55a87c7399c1 100644
---- a/drivers/net/dsa/Makefile
-+++ b/drivers/net/dsa/Makefile
-@@ -8,10 +8,6 @@ obj-$(CONFIG_NET_DSA_MT7530_MMIO) += mt7530-mmio.o
- obj-$(CONFIG_NET_DSA_MT7628) += mt7628.o
- obj-$(CONFIG_NET_DSA_MV88E6060) += mv88e6060.o
- obj-$(CONFIG_NET_DSA_RZN1_A5PSW) += rzn1_a5psw.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX) += vitesse-vsc73xx-core.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_PLATFORM) += vitesse-vsc73xx-platform.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_SPI) += vitesse-vsc73xx-spi.o
-diff --git a/drivers/net/dsa/microchip/Makefile b/drivers/net/dsa/microchip/Makefile
-index e75f17888f75..20e08f7dae1c 100644
---- a/drivers/net/dsa/microchip/Makefile
-+++ b/drivers/net/dsa/microchip/Makefile
-@@ -13,3 +13,4 @@ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ9477_I2C)	+= ksz9477_i2c.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ_SPI)		+= ksz_spi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ8863_SMI)	+= ksz8863_smi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_LAN9645X)	+= lan9645x/
-+obj-y						+= lan9303/
-diff --git a/drivers/net/dsa/microchip/lan9303/Kconfig b/drivers/net/dsa/microchip/lan9303/Kconfig
-new file mode 100644
-index 000000000000..445ca5a9e6d0
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Kconfig
-@@ -0,0 +1,36 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config NET_DSA_SMSC_LAN9303
-+	tristate
-+	select NET_DSA_TAG_LAN9303
-+	select REGMAP
-+	imply SMSC_PHY
-+	help
-+	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
-+	  switch chips.
-+
-+config NET_DSA_SMSC_LAN9303_LEDS
-+	bool "LED support for Microchip LAN9303/LAN9354"
-+	default y
-+	depends on NET_DSA_SMSC_LAN9303
-+	depends on LEDS_CLASS=y
-+	help
-+	  This enables support for the LEDs connected to the Microchip
-+	  LAN9303/LAN9354 switch.
-+
-+config NET_DSA_SMSC_LAN9303_I2C
-+	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
-+	depends on I2C
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	select NET_DSA_SMSC_LAN9303
-+	select REGMAP_I2C
-+	help
-+	  Enable access functions if the SMSC/Microchip LAN9303 is configured
-+	  for I2C managed mode.
-+
-+config NET_DSA_SMSC_LAN9303_MDIO
-+	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
-+	select NET_DSA_SMSC_LAN9303
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	help
-+	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
-+	  for MDIO managed mode.
-diff --git a/drivers/net/dsa/microchip/lan9303/Makefile b/drivers/net/dsa/microchip/lan9303/Makefile
-new file mode 100644
-index 000000000000..570f556b4fad
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Makefile
-@@ -0,0 +1,5 @@
-+# SPDX-License-Identifier: GPL-2.0
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
-diff --git a/drivers/net/dsa/lan9303-core.c b/drivers/net/dsa/microchip/lan9303/lan9303-core.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303-core.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303-core.c
-diff --git a/drivers/net/dsa/lan9303.h b/drivers/net/dsa/microchip/lan9303/lan9303.h
-similarity index 100%
-rename from drivers/net/dsa/lan9303.h
-rename to drivers/net/dsa/microchip/lan9303/lan9303.h
-diff --git a/drivers/net/dsa/lan9303_i2c.c b/drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_i2c.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-diff --git a/drivers/net/dsa/lan9303_leds.c b/drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_leds.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-diff --git a/drivers/net/dsa/lan9303_mdio.c b/drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_mdio.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-diff --git a/include/linux/dsa/lan9303.h b/include/linux/dsa/lan9303.h
-index 2152bfecbfba..3a01485960e9 100644
---- a/include/linux/dsa/lan9303.h
-+++ b/include/linux/dsa/lan9303.h
-@@ -1,4 +1,7 @@
--/* Included by drivers/net/dsa/lan9303.h and net/dsa/tag_lan9303.c */
-+/*
-+ * Included by drivers/net/dsa/microchip/lan9303/lan9303.h and
-+ * net/dsa/tag_lan9303.c
-+ */
- #include <linux/leds.h>
- #include <linux/if_ether.h>
- 
+Indeed, thank you for having checked! Probably best to have one
+conflicting series at a time.
 
--- 
-2.56.1
+I just switched IPRoute2 to your version without Todd's one. Let's
+re-add your patches to the test branches:
 
+pw-bot: new
+
+Cheers,
+Matt
