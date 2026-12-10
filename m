@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861411;
-	b=ijPXleN5072U9BSxFQ05GQaP8RPPClDz8fdb0tQQ4/iUjUw7RtcUEl/phnIHT9cJsydm
-	 1vtn7UYLSgaqGoik26MHGzlglQ4stj0ERnHCcHa6ZIDvvuKRJnAUCU91saX/JLl1wygh0
-	 ob0A1dooVfqFYjYjl2gBYVhUqVTjP7B7IZmdxCvVvRNrtKtdjGaSseXoNPYQ598rhoQx9
-	 jSBEeFtZcr+8jUYVKeefzfPLTa4KxcLb3lQcx838ObRe2v1cKIrCYEcZeYWyVSUMZ8dg0
-	 AV1vUh7ZEd3RICTeWStvZBCIuoiUV/GvO/46DbaLwZXLqtkkBDYAKKBOgrjigLe6Rmw==
+	t=1796861414;
+	b=4lfkWCGDluDy+N+mI0QgzQqV9DJ7SNtZC0x1ikEFlTTNS3XuaZUkgbHL54vphe0fskdr
+	 Xw8XXC9Lvc53maCVgGyzgVX0yFbcHQs7e6eb7LHir/LQjk+mLIhgTQr+UKtOtarfvN/XM
+	 yjEBpm2gJkLa8IybLXzI5uRmmb2wVmh110o/if7wOntdslTjovudJiYnUZNN1DgQU9/d/
+	 pgXPUb/8EB3i1jLHUB06w5KnI5137/TCbrkfir6mJAhuqvFLwEQKyi0OGg0HsmcGIPCFt
+	 TUKa1k9O9nCFmnSv9YHscHUUCh1Q1k4slqaXKDe5+xtyY/h4SSjPdjJAeRNk7YqMDGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861414;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=v30zXRvdECXQCRFtQc6Yb/NZ+hRCdEjTu+okkW01V1A=;
-	b=B1TMuHMpOTbK90kU+/50zJIL6/ZEbPGAxa+UQNmhG5kT3HsZGWxp1H4ACqPX0nYD+vi9
-	 7CLNURH/RWIvebXJy+rHMBQsry9lwIA7SNBs8KZ4LJN7yKugHVHnfnEIJMLtdmaX4a6n8
-	 MAgWjnIyFHbpR/qZAR/xU4/p4eiTL+oIxczyn70JFZi0nsoIlPC2SGE3duyJ0ZKbrxlvZ
-	 wHososFzMEfjIbJADbZFPsCApRESKGsGZfzM/aCtFhozf4TAO5bbEaxEAH1luf2YrxL3E
-	 5EtvuEg5f1fDGFf8Yvkc6wRufV9eiSKlR+xsGXEPNhUYTgpEnR2g1lVF6Yirj+zmVSA==
+	bh=Tm4FMVGoieyutK1ZOY5M8+g5YiOF3IZw6Z+EFsro224=;
+	b=SNPTG97NuHUV5SRRUHpcb+s1Sy5BlRTTIzQ7qgQXbNmJLDc3JPMJc2Gmu8DRc6yfl4Tc
+	 a/uaW6Yg34OTKFFqSoF7cFjTsAgeZZfnKSorl5fi7/jDVhtoOpMHEOv2VamHu8KFRG6G2
+	 RP7ZeDGBqwH4oxC0G5lJIUhLLqwdKlcNynjZvr8PUu+uXb0KYNeLw72r4OwwWUIfF6Yf4
+	 3uLdo6tNnqqFOaM4jjc6fsMhdxTQB2sl4gtZ+BBHN6QFjjbjSdz0D8D3jxj7y04rAqqMZ
+	 ghNHr7WC1n3W4Qd8nzAG/YKtAuYsLNkcs0pR81JwtilOVZRm0afTPr9hb0LPjK4R5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A42AdMQ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io971ThB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D92606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FDA606A31A;
+	Thu, 10 Dec 2026 00:10:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A42AdMQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFC81F00936;
-	Thu, 10 Dec 2026 00:10:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io971ThB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E039E1F0092B;
+	Thu, 10 Dec 2026 00:10:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861410;
-	bh=v30zXRvdECXQCRFtQc6Yb/NZ+hRCdEjTu+okkW01V1A=;
+	s=k20260515; t=1796861413;
+	bh=Tm4FMVGoieyutK1ZOY5M8+g5YiOF3IZw6Z+EFsro224=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=A42AdMQ5O7SKMautHWJQw4/2Aj/3S3sSEYaOV8EH3AAUcoAGQ97P4kcqGfyH0nUy2
-	 zQyO8ZIA6ppFJJ05KeKle8EmbF8ij/gyxrZNw2IcCat5cMIK+6FHh1jn/Kyh4RSUuB
-	 Ncr8k1Y0OUNPuj730co3vonLz19ZxYk3rUUd8MPuZY8TRkvbbCEXzTupjVG37YIFB1
-	 O40y/yBGM0Qw9yQSKDXZbQuQP7/emrleYbOBsRGfWZkv1/J8KXszJB1wk7DiYEHxt/
-	 cFMLsGNYtESchVXtiThN/qcgREAspQMyEh5qn88Cyp0PTbEzPoO+1Eo6wVJqybLS+i
-	 Y0Pt3F0/Ixjrw==
+	b=io971ThBLzJ4oSDYCBbmFOUImT8Byz7wxziLuT78AOFasCLYrmCY0yCOffz0FQg4D
+	 BJzTJRboxk0Ddxnr6bcvwoD5mV8doBqrwseOe9bX+1ZE+6CSHObaxQ8iga4wbH+iOu
+	 V1KOTX0Y19bT6/CaeSUdeAgNe0VWokxYHrGNooqQ4pXORK/evBiKo8tBtTAGZx423f
+	 H7FZjb3WP1Oi/dtvLN+xWPeMocXZOytViUb2h+5z8a1TDWrfxhf+aedM/2xU4gM6D5
+	 ilUFfcQ73aV94rCVwNlrM9EHmkougl1B5NMFqvZXPNJHSqtztYXwk8qfJlywSfC/hT
+	 1tIL+Cta7+MwQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B84380AA52;
-	Thu, 10 Dec 2026 00:10:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C8B380AA52;
+	Thu, 10 Dec 2026 00:10:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v1] page_pool: mark net_iov unlikely in
- __page_pool_page_can_be_recycled()
+Subject: Re: [PATCH net v4] dibs: loopback: reset the client id when the owner
+ unregisters a DMB
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686140940.2709786.14575546202650703533.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 00:10:09 +0000
-References: <20261204211115.3013261-1-almasrymina@google.com>
-In-Reply-To: <20261204211115.3013261-1-almasrymina@google.com>
-To: Mina Almasry <almasrymina@google.com>
-Cc: netdev@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
+ <179686141240.2709786.17229127593845706544.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 00:10:12 +0000
+References: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
+In-Reply-To: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
+To: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: wintera@linux.ibm.com, dust.li@linux.alibaba.com, pabeni@redhat.com,
+ davem@davemloft.net, alibuda@linux.alibaba.com, sidraya@linux.ibm.com,
+ edumazet@kernel.org, kuba@kernel.org, mjambigi@linux.ibm.com,
+ linux-rdma@vger.kernel.org, tonylu@linux.alibaba.com, hidayath@linux.ibm.com,
+ julianr@linux.ibm.com, linux-s390@vger.kernel.org, guwen@linux.alibaba.com,
+ linux-kernel@vger.kernel.org, wenjia@linux.ibm.com, netdev@vger.kernel.org,
+ horms@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 21:11:15 +0000 you wrote:
-> In __page_pool_page_can_be_recycled(), checking
-> netmem_is_net_iov(netmem) without branch hints causes the compiler to
-> emit taken branches on the common struct page recycling fast path
-> (refcnt == 1 and !page_is_pfmemalloc(page)), throttling the CPU
-> front-end in page_pool_put_unrefed_netmem(). Calling netmem_to_page()
-> twice also obscures that net_iov has already been ruled out.
+On Thu, 03 Dec 2026 00:53:12 -0500 you wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+> 
+> dibs_lo_unregister_dmb() resets the DMB's dmb_clientid_arr[] entry only
+> on the last put. If an attacher still holds the DMB, as when an SMC link
+> group is freed while a peer is still attached, the entry stays set after
+> the attacher's dibs_lo_detach_dmb() frees the DMB.
+> dibs_unregister_client() then warns at rmmod smc and returns -EBUSY,
+> which smc_ism_exit() ignores: smc stays in clients[] and dibs->subs[],
+> and a later dibs_dev_add() or dibs_dev_del() (rmmod dibs, ISM hotplug)
+> calls into the unloaded module.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v1] page_pool: mark net_iov unlikely in __page_pool_page_can_be_recycled()
-    https://git.kernel.org/netdev/net-next/c/d9d7d3c134c8
+  - [net,v4] dibs: loopback: reset the client id when the owner unregisters a DMB
+    https://git.kernel.org/netdev/net-next/c/88c283c15750
 
 You are awesome, thank you!
 -- 
