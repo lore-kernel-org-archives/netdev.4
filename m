@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866746;
-	b=oMzCa+QJGeiBGUBiLxajcKbzivPmOHzRyTNlQeCs0FjJdhrYr0FDCLb2TdphmSNLyopL
-	 SZQVuf1NDMfbFxkXHdndRGEnf6guRTJXhJIK1oC7eGdDtB/QMB1a5556cBmuGBX+FPd7o
-	 sLOflLORyFuYquHZT9AdHUZDVX406TSNfrlFaMevFKnLNX1YViITbFfzHkesJOb1ZTIgc
-	 MhYBLtQwhxDvGgVMaex3WTyTFfDHzEuL88lHBeJIT3PMVqp4R5CczlNzeE32KH/J8sSby
-	 K8VWDu2cLSmaldOB9WUR2V+ApkXWMmowdJa1QqWP+O0g5ZBV1n+8Qkr74M2WCRHiodg==
+	t=1796866751;
+	b=TKvAE9MznG6jZd+5RrcBMcyOXmpWjj1Fd+uIYsLKBXf69HlB/6RvFR0+SZYyj2Z7q7Ea
+	 pxLxOfKcrsLHQ0Ko0GjJZNUdfowvNWAgQXqLXnsMOm5mkScx9RW77jJE8FriYtOGDH0kX
+	 wksxSm7QB9TKNjizaygqOGUZ3vlpTD7ldesSa6l9zqucgvz41+hPkIeVaHlCkt4uOMkhz
+	 EjCeB6f/gTdNPC120/QPpWfxCjatxWG1BMjDTUv5eG7TANwt28zvDEIXJr4RxX2FZtfOh
+	 cVNhzU50uYITqc9GcSgffcz3YTDHGs+ZVZfY2VgIFz1N8BY08AUTlMHmVrFUzdo3E8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866746;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=21tLdZBIN/YB/GctyHHLcI6618cRkousPH3YLlMjVUI=;
-	b=KDZQyebQRuSF1Ymx+nXl44KTQLc01DX8tYdYGSjBgq2PKmlC+XU3ZmF3PYmG2vnGkcBP
-	 06a0nCuolFWSCplYVGlVO17FpvDbP9TUrg/uUvdTgqM7M3Xc1Ww11oIqsqLCxO0LJRTdz
-	 IwEn0Hh7PMQ4F+Ngg+EAcJ+xSMb9MFQPC1O2SloKgEhtkd5nIEx2d6SGvLiXFZoFyAWl2
-	 c+4+QFyumxil75QoTUgsFQIKHneO02IGyRysf1SfDuQwFzUhnzMJSbnRD17tl5+qYaUDo
-	 kMXCgwB583SXveO+SmtaPy01EEFBnfu5qSP2GGdSMrZ/6L/Xma0R3OK17X71eWjYxBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866751;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=j6PLnUugnZ4ruhIm2WBtdMLOi5zjcIGLiBel+IG+9FY=;
+	b=owhYYRp1PYQ6KOoVFWUGt/ck70KV6cLvD5J4M4SsizRiXRunYqGkL0jLxNhVd+dEOfQA
+	 Mll1aPKxjyjE46oPThqJTt0Gb4RS11GwoLYYNcTcbAx4JM0KL2gh5R6j2yUmK8TbwCX73
+	 ZDZi1ekKf4BHeFAE/aAL24g2IyV1zGpiD38fTbi+rQ8R5gqJb4LY4zoey90vlpyXQl1Rs
+	 RRVZUrxxzu9SnpnP5fkEkdh+sEOnUkr3Ogal4F90c1QoY1aogMazVz0A95IQ+uJx1RC3l
+	 beuPQ3qkfQvVVpWKGswcoy/7uw8HtCn15kGOu2w60/Sx68WwsA5JQkFRb9l+woxj8EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=RNc7l2Yk;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Srd+8kCm;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5A6606A32E;
-	Thu, 10 Dec 2026 01:39:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5A6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DE5606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:39:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2DE5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=RNc7l2Yk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=21tLdZBIN/YB/GctyHHLcI6618cRkousPH3YLlMjVUI=; b=RNc7l2YkKwwwV8jdFJCem5WqzJ
-	AQEKCbRlit2TaG5Bjzs8KKHhTkQHhEjGzJKuaLaUTo67DEAtu+8mY7w3n1Q1f3Fz+Ri4SID+v6264
-	Smi4UnLk+Ajzgtiq6YvSVqDzMcbuy0NCt7FORyrd8aRS34IPiAzhr7o826pjDGTPaOVg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xbT7R-004Ff7-JW; Thu, 10 Dec 2026 02:38:49 +0100
-Date: Thu, 10 Dec 2026 02:38:49 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, kernel@collabora.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 01/23] net: phy: Add .validate_aneg driver
- callback
-Message-ID: <e9032af3-b422-4851-acee-2e126fa14193@lunn.ch>
-References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
- <20261209-as21xxx-gen2-v1-1-f38c790f65bb@collabora.com>
- <31618470-0721-491a-a407-81678f3935f2@lunn.ch>
- <77673913-cf17-484b-ad36-90538e69725b@collabora.com>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Srd+8kCm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796866748;
+	bh=j6PLnUugnZ4ruhIm2WBtdMLOi5zjcIGLiBel+IG+9FY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Srd+8kCm4ZpYqmb1s7aky2f/BvgkrXsXwq4BBpCIU05NjxHwj2IVHF0gcnvBJPNnm
+	 4qltHryLcHszI+2tF/hWE2BeMbR9JCieBCi0jIavndwyx7q9bs9+Dcd3ORWpovswIY
+	 1FFZHFHP8qzSYNxracmin6YWDiRETAIkSKl/bRT9Dyb+3XiuvdmbJXPOPTZu9vLcAW
+	 TyHewOQt0dCN+TJdQStwKNT5MWDBGRknQachaozooSvnoRP+bDUMIKnSQAcJvNL75I
+	 NvTSkM5ML539Byrarjv5hotlAt5jrXqFaXO94KYEm7WBx/wJm/f56A3F9rHtx5D73B
+	 VL2Pb0Jwm+xmw==
+Received: from [192.168.72.161] (210-10-213-150.per.static-ipl.aapt.com.au [210.10.213.150])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 81CB36017F;
+	Thu, 10 Dec 2026 09:39:07 +0800 (AWST)
+Message-ID: <c0aba6a32b407d0447cb80b4c17220b5b45a6a2f.camel@codeconstruct.com.au>
+Subject: Re: [PATCH net] net: mctp: propagate local route creation errors
+From: Jeremy Kerr <jk@codeconstruct.com.au>
+To: Hyunjun Kim <rlaguswns901@gmail.com>, matt@codeconstruct.com.au
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Date: Thu, 10 Dec 2026 09:39:06 +0800
+In-Reply-To: <20261210010713.56011-1-rlaguswns901@gmail.com>
+References: <20261210010713.56011-1-rlaguswns901@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,42 +67,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <77673913-cf17-484b-ad36-90538e69725b@collabora.com>
 
-> > -EOPNOTSUPP. User space is passing a perfectly valid request, so
-> > -EINVAL would be wrong. It is that this PHY cannot support it which is
-> > the problem.
-> 
-> Thanks for pointing this out.
-> 
-> I actually implemented it as you suggested initially:
-> 
->     $ ethtool -s eth1 advertise 0x800000000000
->     netlink error: link settings update failed
->     netlink error: Not supported
-> 
-> Then I wondered whether users might interpret this message as 'advertise' not
-> being supported at all, so I switched to:
-> 
->     $ ethtool -s eth1 advertise 0x800000000000
->     netlink error: link settings update failed
->     netlink error: Invalid argument
-> 
-> which seemed to better indicate that only the argument was being rejected.
-> 
-> Your explanation makes it clear now that -EOPNOTSUPP is the right choice here,
-> so I'll fix this in the next revision.
+Hi Hyunjun,
 
-This is where having extack would be useful.
+> RTM_NEWADDR can report success and leave an EID without a local route
+> when route allocation fails. Create the route before publishing the
+> address and propagate errors other than -EEXIST.
+>=20
+> QEMU fault injection confirmed that RTM_NEWADDR now returns -ENOMEM
+> and leaves both the address and route dumps empty.
+>=20
+> Fixes: 889b7da23abf ("mctp: Add initial routing framework")
+> Signed-off-by: Hyunjun Kim <rlaguswns901@gmail.com>
+> ---
+> =C2=A0net/mctp/device.c | 7 ++++++-
+> =C2=A01 file changed, 6 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/net/mctp/device.c b/net/mctp/device.c
+> index 9f76ff092..c55ba5a3e 100644
+> --- a/net/mctp/device.c
+> +++ b/net/mctp/device.c
+> @@ -229,6 +229,12 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, str=
+uct nlmsghdr *nlh,
+> =C2=A0	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
+> =C2=A0	tmp_addrs[mdev->num_addrs] =3D addr->s_addr;
+> =C2=A0
+> +	rc =3D mctp_route_add_local(mdev, addr->s_addr);
+> +	if (rc && rc !=3D -EEXIST) {
+> +		kfree(tmp_addrs);
+> +		return rc;
+> +	}
+> +
+> =C2=A0	/* Lock to write */
+> =C2=A0	spin_lock_irqsave(&mdev->addrs_lock, flags);
+> =C2=A0	mdev->num_addrs++;
+> @@ -238,7 +244,6 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, stru=
+ct nlmsghdr *nlh,
+> =C2=A0	kfree(tmp_addrs);
+> =C2=A0
+> =C2=A0	mctp_addr_notify(mdev, addr->s_addr, RTM_NEWADDR, skb, nlh);
+> -	mctp_route_add_local(mdev, addr->s_addr);
+> =C2=A0
+> =C2=A0	return 0;
+> =C2=A0}
 
-There are however a lot of instances of set_link_ksettings(), so
-adding another parameter is going to be quite invasive.
+Have you confirmed whether it is safe to publish the route before
+assigning the address to the device? Will this create a window where an
+incoming message may be received, but cannot be replied-to?
 
-I wounder if it could be added to struct ethtool_link_ksettings. The k
-is there to differentiate from ethtool_link_settings, which is passed
-over the IOCTL interface. With the k it means it is kernel internal,
-so it should be possible to extend it without issue.
+Cheers,
 
-   Andrew
+
+Jeremy
