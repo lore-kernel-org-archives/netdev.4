@@ -1,103 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922065;
-	b=gKaYX+GEXLVBrcT0hCs8Qnn8f3r91PtlTkwcY+9cdu4U0BPF9SpbD2rbQtpbqVrjC0It
-	 f++WvfeTkb0UtsPPWH8Jx+7JV699gI99jGILQBoKzvbgzPm/GqjCK7t6NmlhzQ6ZGUQk9
-	 K6zcSfHny/6zp3psH3pe4ausDb1foosCVRUHqdrHwAcDvHeD4gFA4fevxq1H5qB0/hHnr
-	 3Wgz64sZAStH48/n8sYR5TP1uv6dzytaCr0HHBS1SkrX6YYO3jHaD1xLBJgslXWs9EPfc
-	 X2s16zHT14gNgpOh7rf6ccHTUWmMH5Y+Hs8aeWNWugndE5lKY2Bm8Q2CqMqZ7Irc0/Q==
+	t=1796922171;
+	b=nqSxQnuWDhAtKC5USo8sTZQ+InHLtRWgRPxupzz4LH5n9Eucxx64zHMA3gpV6ZK2rOHV
+	 swANujPDkCCw+pgQL7wh05Ux4/pqmCdmZH9s2JdDhFT4lpQ8HwaqyVLUlAh8zB7HBGdAO
+	 8uKiIDTirdNI5DU9IyKxvRVbpKA5qdQN/mgkNduJYUJ5ERhYNqIvuZYtcokQ5CgvPEurE
+	 dOJ9uTOILmTKnT4L1xXgxhm5OpAPKbysX6tg7mmcL45Bvz8eOsFQClwKPdUN6c6t/UEmp
+	 aknWKUJ1UJCQn2I98efHbbFIbD9S0nHThrmiLGfFMmK+qDsj7WUhDJ+iyk4VxwGxpEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922171;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3a2SnGHUWhVEvVzxy8kz/RKXoVVTI9DYypbBjL3QRRg=;
-	b=nNhUkDIgaQ75TuwGxqutnZRcv2HfoOuEy2MZ6qKTDhiqq+56vM43wk+CMBznhNYP36Ep
-	 K4PZn5bnKVdBfGP/EwpHJ9+yAk6fdOTAuOLz3dL5fbG8DPe6Dv1rRo6rA2lByoaqh6dXh
-	 dNQvApZRcLl4eA/qVOZSpoqfthL8ILZyC0s1Vk+m6xqWnc0OvzS7Nu0P3cCBUK0cTt2xI
-	 XGOGg33qS4QV/eqKwuxC7M64UN7ChaMrCciKJ80/l9leUhZRGxwyamiRF105Nr5a2FgpA
-	 pTTLsJ7HL1MSM8C8sx2WfZLqgEMlPP8NKSzltwAalODyz3SFyMJobxA6n3ZFITNAeMw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Reply-To:Subject:To:References:From:
+	 Content-Language:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZPvYE3NicjfNMPeJ+U7pVQqXEixs03Lp7NkQ3BGGJ7U=;
+	b=HtMD//HyKYfoGoZSdGk6T62op8brs3NV4omQNTJIWquFPPYYDMIqB12bjJL/jxghzeu/
+	 PQ4qm1o8uuutjNmGDr/gK0h8yHcnqtCcQJ2EAqU5teAUSw6dePvAXZex2SG5ntR429Hvt
+	 MLAYRz7I0M5oM8aLFKsssQxkzC7OYcJwecxGHqE3tWxIBNJJd4oLmI2Z0KemENTqFPR92
+	 PKB1BY4jnkQ0o+KHQ9zTTK3ZFjrRCVzl0Zrvs24Xx3X15EsFxuTkkvsTbIqi+806HL/Is
+	 0A7hZGR96qbMVDcEoW0z8WCnNutsZ0xgxV3XAs+q8kqS9Zf8FuHt0QKYFypbMzw4iPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=QezoPeEn;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=eJmDq0cD;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5B5606A680
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5B5606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D38606A327
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D38606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=QezoPeEn
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so264285e9.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:01:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=eJmDq0cD
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-49d611f6938so141762f8f.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:02:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796922064; x=1797526864; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3a2SnGHUWhVEvVzxy8kz/RKXoVVTI9DYypbBjL3QRRg=;
-        b=QezoPeEnawx8QQjmpIy9wsreOQr7nvAYlQqSbemO8tUtruh1H6kAwJoGqRrMD/OXkH
-         0v5rWP6OqmWWExQ2UpVxOisV81efHAbBLdxS1cDFJpOsB/FrB4xZKVrPGK+5a/qHyX4B
-         XB1LJ84/ai3MIQljBntMtjhvre//D1Oy3lcBpPhxqdrBpRM5ClnzGa46xPcdY9jF/pf5
-         Wxr59IqdKHvX3poaQoTsV8TuMBOLszSpOJGl9P2Cn6uVmJylC/ZZTmbGK2aQFkF6kzei
-         pGTTp21gNYyBQL8MiuMdcdFpu2UXlGCYUg+HiWSQehNhOdCh+wJ4GfJeDwPIMJ/GwNUX
-         abPg==
+        d=6wind.com; s=google; t=1796922169; x=1797526969; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZPvYE3NicjfNMPeJ+U7pVQqXEixs03Lp7NkQ3BGGJ7U=;
+        b=eJmDq0cDc/aj12R3td0OSimyheAz3O98qsu+5Ne6u2FAbTbHTj56MYx3DQSzUfPlTw
+         s0w9quMaWX3NPUW5eZXT9ctpmr5ZMbVGTUqf1ZKkapM6Sd4rjmxTNIbkOy1UXUMLXX9O
+         PomjtxPGujH++uLzYKR0m/jmvNUNqRpnbbmqjMcIQeZwgHcSqvrKHJK35G/gpb/JKqkg
+         NHY0Onor1NK5F4DnXv9117oTY1atPpgw3E0iPr+0mMh4LEqRw+y9gWspj2U4+EptQv1F
+         PmEYgJiwcLtxhkdRjTAfLot9PgGofm7zG0qsUQvi9mNAsT+qYL6ZPhTv+6E2QsMVqK68
+         YvRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922064; x=1797526864;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3a2SnGHUWhVEvVzxy8kz/RKXoVVTI9DYypbBjL3QRRg=;
-        b=xFZukiyljqXjJnAIEbtQ3d8tl4JRBs/gd5fmWv8vyCQRkGFqJyGIoEnjMVC0/4eJa+
-         BiqcK0uvjqepTb8IcZs3ObU1dFcaAMmdKloXfGjr2KqrJfNZBWmcNKP+OaPN8SMkuc3W
-         1bpaP8ulQR0BdxStg7cQaSWSYa3mDwSo0255b7frtazEWJFnzXFh539DAm4zy9BTNYId
-         1otGQzpbckvv6ms4NMBIWrjkP6UUJF2Zn9NNbGg7XWNTzCbI0/weJaMFcfkLlXxCKLlq
-         yGzOt85muu2XX1b+UAGDW28ozMIkKDsstCWu2uuCTB/0Fq5bbQZygaByJ4wJkj3XQWY4
-         0ZjA==
-X-Forwarded-Encrypted: i=1; AL+hErG71o8RdNwPL0VkBFXKK5ucY+7m2GkQlgxrRfm6xzzjuQF0spmsyeLGwwLmg5F8D8Il86nLuvw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8X0+HWuEHik0n9Tcq42hao8rZNxh9q/SBX0xPMBd9ZaTbtHJjL
-	H5teqowETcIR7lakhw1Hxt9lKqLk4VI9OoxzBZrbz8f2e3oHUQ8aZ6fhTdyTFDzEvyQ=
-X-Gm-Gg: AZFdTZcykaHxGUpZTxLpu3sNwmyiTzyOp4xoxn8zpcZJ86X/Dvff6fSkYCp389lFnFn
-	JQUnlPlht29myQsDa9OoWqGMTPuBO98uFpP/wRx6qvhpOvhDRPMQy+gKCLq8k5iYWKjQwzv2O5N
-	CANFA+lu6zCrmWWIA971mjhHB+QhAhR84xnL+lIu1KhOULk/tMHPBYTvnNZHMY7mF22vMsximIa
-	31geSRWKoWuab4AojtUv2NgpRy/V5e/2ufnfU9mIchdJFV6VckSJzgYrLURHYubCwe8HYdPKUKt
-	IV0wy+9wvMUANGPm4Yb+e3IrHb6Z+r931vswGQrNAUvTFUNXQ6fQlwtCZVWrMke5Ii1TXtg2ebC
-	TA74yneTsHhEZh3I0jW6TVw8lGe5m1kJlQa6RBwsTV49MbQqbKwfxfa8WwAy/8whdO2pl45pBmq
-	lOLOqBDPb4iRjBKaKIbiA7kED5LAP19FKh6jVQz0nhLH3pHR+w0gKM0UK7SrA1SYqJyPCDGQbVX
-	hVgWKYzjVagQsXwQOcyRmADR8vK9tuz8W+V7a7437hu0ReByng8QrxMXY9ZblFymZTTQzsHAsBO
-	3+dJs/CnyioWYQ6lre0HeehHf+WHnsaCy1gWQjFdBO6G1B0=
-X-Received: by 2002:a05:600c:1da2:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bc277f0b4dmr575665e9.0.1796922063710;
-        Thu, 10 Dec 2026 09:01:03 -0800 (PST)
-Received: from L9JK9NPFH9 ([2a09:bac6:37ad:26c8::3dd:4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm13827405f8f.21.2026.12.10.09.01.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 09:01:03 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: Naman Gulati <namangulati@google.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com,
-	kernel-team@cloudflare.com,
-	tianyi.gao@linux.dev
-Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
-Date: Thu, 10 Dec 2026 17:00:59 +0000
-Message-ID: <20261210170059.7170-1-tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210164812.3232-1-tianyi@cloudflare.com>
-References: <20261210010619.2951903-1-namangulati@google.com> <20261210164812.3232-1-tianyi@cloudflare.com>
+        d=1e100.net; s=20260707; t=1796922169; x=1797526969;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZPvYE3NicjfNMPeJ+U7pVQqXEixs03Lp7NkQ3BGGJ7U=;
+        b=vK+dtlL1LoELxFmSxmZ6E8I9CCKZCahk3xAccLSUf492QbbhvuEbDJSxxo4L7aIaqY
+         4xbqLnsDrram6mTia4PLdtqRq9aRacmkJdhvSKeJRDjxsAAH8vkYQ2yfm2EG35Uug3qw
+         I1tRIWQhtm+uH6rU8JWDKu1koU7IfSNAnsMsTLZ8ON9cfF7iL1/a+JSFbT3CVUWjj6Zw
+         DzcF1FOzIgo/982F12YT/Ze/AlUdXxPZOMNRtcEhSGMDZrEoPGqmDSrwY49K+mGhRJ10
+         hR7AHmdZddTngxyiVF0HV8TjhF5b8FGxGUI9N8qzlHY74kvdjU38L3X5ihg0MYnD66kK
+         b+iA==
+X-Gm-Message-State: AB4q+uEjxNKTyg7QkDmpc+r1OxwsXhEI9LlHm55YEo6FKcrlcqWNz9nc
+	Rw6YfHQ3aRHWtDRzeFJJ5SjMuy8vdu5BkUV1lcT9GB1wcJUzvAApQq/NwK88v8RCI2gnL2QlnK7
+	QZcfRniI=
+X-Gm-Gg: AZFdTZdb0oLQLE9YpRZY6nfr2w3NEDCL1VDqdOPMtIxZj2UxgDj9DxgJHJH7OCZGGQ9
+	n+0uBurQi2TIGcKhlhTVpHyVFFqOtEIoThglT//C0KYAsNW0i7Wbkkz1Kqn59QCZwOTbmi0e/NM
+	Uyide569yIZivmfwmSblPzWFVJhSMOT91Se9Kye50OrtlXFQ3DXSjXZ2YO6240EoEDVsglUp5oY
+	7YI4AI1qlLmrsTC9DrM9HsFBU+LGlRv0KFILxaaXU35xy9CTY4FcGGUwV//K66/L2/BOtDj8g96
+	qtLVJiuSzlnTkxA8PNerPiPZY67iA6OsEsH4XmwyFtd7iSg4Sco7tZzJg0T3gQMd5Z+SSCfKc8K
+	KUnMmVrrvtNXjbGt2ycoU4Vflg8jemlxunzpRHqitKwrIUlK4BOZbijGrX2zR3udJb+0zg8M5ll
+	NQc1n6amfaIoVrjE3vekkZivePQ8906OJw/fd7pJb4qECUp3PkPe3TmqQmAD/X0mMR3gRlUDeJI
+	9Qd4P2QCbNrYbt5ddWyQM6XWvXHQrSZC8O+AeNKt8f7z8hGyTXIidrK0gn4Tr9UzhhqC2o1kr4H
+	m52LqJQtvuKVlKaj4cH/PSlRFlM4Nr7gl1OylVpM7tKmaGY8U6UxWAJn9blf4Hti/2R0ObQnOpZ
+	Wtj9pyQ==
+X-Received: by 2002:a05:6000:386:b0:48c:698b:502c with SMTP id ffacd0b85a97d-4e0f446afedmr8405414f8f.1.1796922169097;
+        Thu, 10 Dec 2026 09:02:49 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1993sm13866175f8f.41.2026.12.10.09.02.48
+        for <netdev@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 09:02:48 -0800 (PST)
+Message-ID: <a5234667-75b4-4fae-b368-f78ef320a609@6wind.com>
+Date: Thu, 10 Dec 2026 18:02:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,15 +94,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH net-next 1/2] selftests: fib_nexthops: Reduce torture
+ tests run time
+To: netdev@vger.kernel.org
+References: <20261210114219.2103883-1-idosch@nvidia.com>
+ <20261210114219.2103883-2-idosch@nvidia.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <20261210114219.2103883-2-idosch@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 04:48:12PM +0000, Tianyi Gao wrote:
-> This does not apply to stable trees before v6.9. They lack d7db7775ea2e
-> ("net: veth: do not manipulate GRO when using XDP") and need a different
-> fix.
+Le 10/12/2026 à 12:42, Ido Schimmel a écrit :> The four torture tests run for
+300 seconds each, yet they do not
+> reliably reproduce the bugs they were added for. The control path loops
+> spawn an 'ip' process per command, so they only perform a few dozen
+> operations per second, and since the loops run concurrently most group
+> replacements fail because nexthop 100 was just deleted.
+> 
+> Instead, use a single 'ip' process in batch mode that replaces the group
+> twice and then deletes and re-adds one of its members. The second
+> replacement is needed since IPv4 only performs multipath selection when
+> the replaced group has more than one member. This increases the rate of
+> these operations to thousands per second and allows reducing the run
+> time of each test to 5 seconds.
+> 
+> Tested in a VM with 4 vCPUs (as in the netdev CI) by reintroducing the
+> bugs fixed by the following commits and counting the runs that crashed
+> the kernel. Both fixes are in common code, so it is enough for one
+> address family to reliably reproduce each bug.
+> 
+> 1. commit 90f33bffa382 ("nexthops: don't modify published nexthop groups")
+> 2. commit 563f23b00253 ("nexthop: Fix division by zero while replacing a resilient group")
+> 
+>   Bug  Test   Before (300s)   After (5s)
+>   1    IPv4   10/10           23/23
+>   1    IPv6   10/10           23/23
+>   2    IPv4    0/8            40/40
+>   2    IPv6    3/7            35/39
+> 
+> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
 
-Sorry, this is wrong. d7db7775ea2e is in 6.6.y, 6.1.y and 5.15.y as
-8c1901e75ccc, d343a618bc3c and f85c87a80328. This patch applies cleanly
-to 6.6.y. On 6.1.y and 5.15.y it conflicts only in the xdp_features
-code from v6.3, and dropping those changes is enough.
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
