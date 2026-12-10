@@ -1,69 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901194;
-	b=Jf/uqTOcqDytNluHdquYDVh8uzdvUJvTduq15O5xridyOVHIy6dfBkMjHiKJqoGIr2si
-	 h0BqrjIuBxw2rJYI22F/cd7PiN9MomtJttXBc3xFL7tJFcJHKNrzHmY6enYlXj2/fea/T
-	 v/mJNnX3me2s61t4mHMYlzVJk6rhARsCLedUYWFLE5l8J/GqhZa01CKauwQuwI1BoScmh
-	 AdMRDx+7MondJkXDy7BLTqSR2FHvxdMFUBq80H+arG6avOPp/UbToNS6UGKPSRkrw+9la
-	 zXUbRFwOAUY8LM18BStKzy+rqWqoIMG3g2O+D/cZyUwYzmfby3G5Jh+bmPsYfQ551TA==
+	t=1796901271;
+	b=YHobV7YvX1xsJmXiCdse7VZtmmP/F4t4JbvlOeEOJ0pu97cFWMLPemujPCNboHKEe3w5
+	 KnfYADnbYmLkGBcEXDDmjqscLzKd+iZxNa8GW3qYDlt6oxH/XH1oVvgvbZ8+XIQ+tvSP0
+	 fzmHHw6T5Z0W7vY52n7x/oV93xF9AAgdeXsELLSD5ffYplgqd2QaEpG2H7wskvULkQDFA
+	 eDeqmqvDPqHZq6YUu6NPQVW1mXxFOepSRm/Qx6nWgdzwbwwkpETEh1nVjz/ceknYSjpOB
+	 frNBTOe02ICiIkj3X6A0n5LLRcgV1zXwMoLzLL+J7zVT4C1Y5CgJJ3QVuelnSzOEXpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901194;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=C0lrIX//TY5cNcy0/iOlqrUUsDl74LJNr3FksmxWyHnAAoAT7cRVbMBbpQw8XGhX65dp
-	 grPmpfyAolSQctEP62f7jf/nmudQavbqa5XO7dJs/7IjX/T1RrtOOfDsXd/RnwrPoNTO+
-	 UdEuD9J/MJH5vmPLwp+mmv5vjUbkWNuOatwVSxZlubGDe7lr20aaQCG6JXYPUhTsVX3Ti
-	 QoTmpPwcKxqFTR8IsuvwSaOIAX9cVaFQJsI3YCMSk19fVzHX0kWJeGBSXYBUy3BsXcC+M
-	 B9F9oJ5Bu3TPBZzqI40nZsUOM8YV4NdqTZ4w/98APi1rYbF5SYFJE82Vi122xfNWsMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901271;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0V6Hi25VoOm4wNW1l7iyEM3h3SPdAu/kHe3gBJQ1WTQ=;
+	b=kJGkCdC16UXitRm+1xKEblrx7ToYGFBE2SmJ7xDmhXAOrHLbOfpL4/AY0FQtXp/jefBu
+	 hVqMiAhB4gatcm8w3L39dDRfmFWegmgcPLKbrXMmcpMMm+oUJkx69ZHy7XhDPqwsfMLYA
+	 pN54zgH+6sG5R7FQz9PwPvRbPbDM3e+Zw/JKbEuw71qTVzQvMo3h2N0H5QDrGflr9SKaW
+	 FwaLMKzkTmZUn4ze5jphA0j/O5YMYJ58Lm/c+pEs68Zh5W0yNzXpjwRSyCQv1zZcSyYob
+	 VtDmvD/YZ5Faf3AAOuToRtFazYbpnfxHl6H2Z2aq17gyCgjppls8DC5Ie+dWFvgKBWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYAx5mdS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YoVK86TK;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68AB0606A32E;
-	Thu, 10 Dec 2026 11:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2929E606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2929E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYAx5mdS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1360E1F00936;
-	Thu, 10 Dec 2026 11:13:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901194;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eYAx5mdSbdJJMwkTXXFnlLbdS5qotBFBxDAtY9/XGTqbZqcfel2fa06dw4uTpcgtq
-	 P9azk3H16UTqsm7E+krwztcFgLKzEffMfzAUaZPvyMLqnXoK+nkt9LDZAb9i75NoLa
-	 MOapCYCOtnx+zSRQllmzAi5PVLTRXwZuYOd7y4+/pOurv0HAQzqRklGoW3A8cCtdj6
-	 SmCNazsdTF0RJI3d1i3TOj2L7ZtWEg7zk7p5Hd6vAp1oeCD13bHbZ64KRVvRl3/HSs
-	 RxsipR3EJ9kWXxnAur1TUfnhzhLxqM/AWYEi5BNJ8NqP0ypyF1t6N3LVZkszEYmenR
-	 GHPLq0UT8EyOA==
-From: netdev-bot+sinfo@kernel.org
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH net-next v2 0/2] net: stmmac: preliminary RXC gating fixes
-Date: Thu, 10 Dec 2026 11:13:12 +0000
-Message-ID: <179690119259.3307.4563272471165147975@kernel.org>
-In-Reply-To:
- <20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com>
-References:
- <20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YoVK86TK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796901272; x=1828437272;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=0V6Hi25VoOm4wNW1l7iyEM3h3SPdAu/kHe3gBJQ1WTQ=;
+  b=YoVK86TKXi5efU4VDEh8kzfybrAwK++8/pt/85kFEynJfMdsdalKdqXM
+   7P5c72bh7fgDaroTaLr7SH/NVlyEDFhyNbLAxljHjZuDjJpAgnXAwV9Zy
+   dUD8pHpvTnr+XGvHc5hofNqu5t+I0CXLB7OcsFj1FbybSm1as65dSO50B
+   BZIZIIUj03+hY/bQwfWIMZGytR7JtyZmKVebiOQhDxQBo+wCzwPFBAaMl
+   y7zVDTmoTtYQuyQXq5n/q+eG1y6MkzlHsbL4imTxLpBNIaYEFpqfC6AqT
+   +gTPtH/cmJ9ytswKm03e0FVqKKkGyD4ADFSQZ9TpBGtZB0rgFiylULDtm
+   Q==;
+X-CSE-ConnectionGUID: 5vocbPYsTKOKRXza8yRIGw==
+X-CSE-MsgGUID: v+qqE5kzQLW3oYWH1i0VqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5795514"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5795514"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:14:31 -0800
+X-CSE-ConnectionGUID: yQWcVIKiRCS0t4UTJlZ+Ow==
+X-CSE-MsgGUID: 7I0ZJ/f9SAWLaF1UuWWpgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15360487"
+Received: from enterprise.igk.intel.com ([10.102.20.175])
+  by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 03:14:29 -0800
+From: Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org,
+	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>
+Subject: [PATCH iwl-net 0/2] ice, i40e: fix info leaks of uninitialized stack memory to VFs
+Date: Thu, 10 Dec 2026 12:14:08 +0100
+Message-ID: <20261210111410.213138-1-martyna.szapar-mudlaw@linux.intel.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,30 +77,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+Both ice and i40e build struct virtchnl_pf_event on the stack and send the
+whole structure to VFs over the mailbox without fully initializing it,
+disclosing uninitialized PF kernel stack memory to (possibly untrusted)
+VFs:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+- On reset notification (ice_notify_vf_reset(), ice_vc_notify_reset(),
+  i40e_vc_notify_reset(), i40e_vc_notify_vf_reset()) only the event and
+  severity fields are set, leaking the 8-byte event_data union.
+- On link state notification in i40e (i40e_vc_notify_vf_link_state(),
+  i40e_ndo_set_vf_link_state()) only link_speed and link_status are set,
+  leaking the trailing pad bytes of link_event/link_event_adv.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Fix it by zero-initializing the structure in all affected places.
+The ice link state path already zero-initializes the structure and is
+not affected.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Martyna Szapar-Mudlaw (2):
+  ice: fix info leak of uninitialized stack memory to VFs on reset
+  i40e: fix info leak of uninitialized stack memory to VFs
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+ drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 8 ++++----
+ drivers/net/ethernet/intel/ice/ice_vf_lib.c        | 2 +-
+ drivers/net/ethernet/intel/ice/virt/virtchnl.c     | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.47.0
+
