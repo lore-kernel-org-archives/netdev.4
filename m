@@ -1,70 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864500;
-	b=c5wsmtbMgvzv5ZsyFQ//TbVIWSwpCeVbCoHUYf6137q7aqxTBcZnyR94cnukOxXBM/w3
-	 +Hsmun7Mw22lEfo6ajypoeW9vdDKNk0QHYZ0qnfm/4nJxs8T9O65mFOglILxX39n4DE+8
-	 Z23APxJj0wd8+m8tzJ1qefY7gg1BgsUZPXU9q6JigyEqeRV8s1v+qJMmS1vL+PuDkaC0a
-	 P7gedYmzebDd2RPo3SmfBs/yvu8wW0Bmdt+y+AaOEAC1mn4RATj/8RkxclX7IMXo0Acyh
-	 DSpSSyTxoSoHZWGy6SjzZ8hgnJuKlDLcMAclyqJqSAtumH5vAAb7nm4X+TqZbdZu4SQ==
+	t=1796864610;
+	b=AbUmOZMUDa5sKjLfafewm50hm54Ztc2VdC9U2ChUQ+pw7aw5/d1h/MgY+wnure2lmg1G
+	 Op1DVQFJ6fNIY1K9ofTeKjvFhv3hyDQpAi1SbE8q2h9RHuJ6/41Polb11eo5LMNkGG3cw
+	 /4Mfxf+yumg0WKMBUy9LZ60nnBAWOWZBUOzGbPUBkv2kJiX5uoDVI0Ykz/Oml2wxcql81
+	 kYXDdA+E0YLUsHVORwEBD6nTAq/RZ6ZbVN+WnkwQDXI/+iwsTcGkeNcjTMYlReh/XCcUg
+	 dh12Qwez/mHVpCf9d7GtPXtk+IxOmYkAZ5uazGo3MhWLg16O+CRRKiWhWBV8Rj68dgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ba60G6mpb+0Qj4V2+71tCKj4I2r8EmXBkvSFggjMF6w=;
-	b=SccCeSns2GOQschLGvIr8/TirWYBeIqrV2hj/dGp/1awvH032PN/o3LCr7S849f9NX+t
-	 KZ4UfTCfvKSx4OxFlY35gf+QRiIxXk07TWFthXs3rSFfXrgdu4Ii7ZZhnz+nOgd6avAm/
-	 TBGvVLFCQev3sRguXK19FRKymFAZfz4GvZpmythFxDMrx/gxrKDaQ7PlmJxsYXc+vkyz2
-	 /jAVTVLUG+n9IKhgL1Wg6uqVHo5NNUEE9sEj4bmS1ETWZEDsQ99XXuSGzC/MxAdLHlnHy
-	 Wo0bNMhMhdPuW/OAxyaRxnY3tLF84yj9dq4Nv+XbR3wCKImMqHn8NOUijMv+p+XE3Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864610;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
+	b=SY4o5STGoH/U0IJWlQMlrdqmrfuqrTQbwK5rSmFNQMMLnD7Q0K04WZ9TOoi6+NWI8vZP
+	 aTMNEwkjeXQWCOPf/HuiBnLK4W7BXSzKgL3Z416TbgpVtC5bswTLhOlhZc/30mg+rPBzh
+	 lVnEUcp1J6yp1aE31RnaClgx/Ed6eZf+UQJ1AXIHFxuXSeaJxDYtOsSrT4xZkxpcbNEv/
+	 KQXNL/XiCzaHsLv0DNtVq8rMJ50sVklJX6huFsOPUa+T7uzH3ElZp/QT47KA7ocdoEPxr
+	 E17IeStSaO5SDE3HjPM2r3IB1RMv4Yh279rZBKFeIYbsvwhMBDFWmSbVALMkkisqofw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83xQBBK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2590606A31A;
-	Thu, 10 Dec 2026 01:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A340D606A31A;
+	Thu, 10 Dec 2026 01:03:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X83xQBBK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48551F00A11;
-	Thu, 10 Dec 2026 01:01:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351351F0092B;
+	Thu, 10 Dec 2026 01:03:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864500;
-	bh=ba60G6mpb+0Qj4V2+71tCKj4I2r8EmXBkvSFggjMF6w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X83xQBBK9um7rTLvVdUcIQXVDfeIVQ0Ltw5RoZgVYwgacLZ0elCDP4W2RJKXPiTPK
-	 UEFvFtQiZGo8Jx+tVn5VuTXrIBEHS+/Uqy/6LGUieiQNvVHwCa40dCDciMVWtxjcv6
-	 wTPw3IpTrirw74EjF+aGOsaF8kZWoV1gqzEsKXSzNJP+XtfWG7cTKN0KJamVlbx80U
-	 UaNrl1062CshFNaBM8Tp4LO48oYoOZolRrPDuQxz1Ysn4zcyLNFDw1hIAlLq6c+yLO
-	 z71NtAtqCk5yHDmhXYfRySZkQYG+yDavTE1O/eqNk6+I2EZCBermC9RsxFsAuucPpj
-	 OKXJkGWu+oQig==
+	s=k20260515; t=1796864610;
+	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LPebSP+xlSpXb7b3oCH5Puoeh2BDFmPwYVFtE06aadMa0jxH1t8SOzvNdRRB1+p7u
+	 IWjszWcig/CVoL+XMouPZEneg+ukVGYfjZ4jvFfBiIUoYc3Slkq1AlIc+CO9abTxM5
+	 Ds5xZaEFiLiAOJqC4+DF75azZAVvypUvHUbogDEfqgugx64+JawvVWLIAaj7QU0zoe
+	 Q9uutgcnOFoH6azMNXzxJjJA1UYlji50pX/uHlgcBF2lzOiDi4FzTcUxlVFNcUzT2H
+	 h1Ce8UX4jORfWxm59LAycVAAeCEz8a/Tnac+BBDFWv6Dhm4aS6DbLFz8Ozli0Vx+jo
+	 0+IEPaQEXkYMA==
+Date: Thu, 10 Dec 2026 08:43:04 +0800
 From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: [PATCH net-next v6 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Thu, 10 Dec 2026 08:41:05 +0800
-Message-ID: <20261210004105.7311-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210004105.7311-1-jszhang@kernel.org>
-References: <20261210004105.7311-1-jszhang@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, sebastian.hesselbarth@gmail.com,
+	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, richard.genoud@bootlin.com
+Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for
+ Synaptics SL2610 SoC
+Message-ID: <axn1mGhbUrqNuncx@xhacker>
+References: <20261204152836.31432-3-jszhang@kernel.org>
+ <179648662180.3146.5110527824140503520@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,254 +65,163 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179648662180.3146.5110527824140503520@kernel.org>
 
-Add a glue driver for the DesignWare-based GMAC controllers in the
-Synaptics SL2610 SoC. Configure the PHY interface mode and the routing
-of the shared MDC/MDIO signals through the system controller.
+On Sat, Dec 05, 2026 at 04:03:41PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
+>   MDIO guard
+> - [Low] The new driver dwmac-syna.c adds a devicetree ABI that nothing in
+>   the tree documents.
+> - [Low] The driver does more than the commit message and Kconfig help
+>   describe, and the extra behaviour is not obvious.
+> 
+> --
+> 
+> net: stmmac: Add glue layer for Synaptics SL2610 SoC
+> 
+> This commit adds a dwmac glue driver for the DesignWare GMAC controllers
+> in the Synaptics SL2610 SoC. The driver gets a syscon regmap and a
+> per-MAC interface control register offset from the device tree. It uses
+> them to set the PHY interface and to select the master of the shared
+> MDIO bus.
+> 
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> > new file mode 100644
+> > index 0000000000000..b2cb47c0d39e4
+> > --- /dev/null
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> 
+> [ ... ]
+> 
+> > +/* Only one MAC can provide the shared external MDIO bus. */
+> > +static unsigned long syna_mdio_claimed;
+> > +
+> > +static void syna_dwmac_release_mdio(void *data)
+> > +{
+> > +	clear_bit(0, &syna_mdio_claimed);
+> > +}
+> > +
+> > +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
+> > +{
+> > +	if (!dwmac->plat->mdio_node ||
+> > +	    !of_device_is_available(dwmac->plat->mdio_node))
+> > +		return 0;
+> > +
+> > +	if (test_and_set_bit(0, &syna_mdio_claimed))
+> > +		return dev_err_probe(dwmac->dev, -EINVAL,
+> > +				     "Shared MDIO bus already claimed\n");
+> 
+> [Severity: Medium]
+> Does this guard cover the case where stmmac falls back to the legacy
+> MDIO bus?
+> 
+> devm_stmmac_probe_config_dt() calls stmmac_mdio_setup(). When the MAC
+> node has no mdio child, no phy-handle and no fixed-link, legacy_mdio is
+> set and plat->mdio_bus_data is allocated, but plat->mdio_node stays
+> NULL.
+> 
+> In that case both syna_dwmac_claim_mdio() and syna_dwmac_init() return
+> 0 early. syna_mdio_claimed is never set, and SYNA_MDIO_MASTER_SEL in
+> SYNA_TW_PORT_CTRL is never written. stmmac_mdio_register() only checks
+> plat->mdio_bus_data, though. It calls of_mdiobus_register() with a
+> NULL node, which registers and scans a live bus on that MAC.
+> 
+> Suppose MAC0 takes the legacy path. It scans the shared external MDIO
+> bus without claiming it. When MAC1 later probes with an available mdio
+> child, the claim succeeds and syna_dwmac_init() switches
+> SYNA_MDIO_MASTER_SEL to MAC1 underneath MAC0's registered bus. MAC0's
+> PHY accesses would then go out through the other MAC. If MAC1 takes
+> the legacy path instead, it scans the bus without selecting itself as
+> master at all.
+> 
+> If the legacy auto-probe isn't supported on SL2610, should the driver
+> clear plat->mdio_bus_data when there is no available mdio node? Or
+> should the claim and the master select key off plat->mdio_bus_data,
+> which is the condition stmmac_mdio_register() uses?
+> 
+> [Severity: Low]
+> The commit message only says this adds glue for the SL2610 GMACs. The
+> Kconfig help says "This configures the PHY interface through the system
+> controller." Could the changelog also describe the shared MDIO handling?
+> 
+> The two MACs appear to share one external MDIO bus. syna_dwmac_init()
+> picks the master by writing SYNA_MDIO_MASTER_SEL in SYNA_TW_PORT_CTRL,
+> and the value depends on which RGMIIx_CTRL offset the DT supplied.
+> 
+> syna_mdio_claimed is module-global. If a second MAC instance has an
+> available mdio child node, its whole probe fails here with -EINVAL. That
+> Ethernet port is then lost, not just its MDIO bus.
+> 
+> The syscon offset is only checked against SYNA_RGMII0_CTRL and
+> SYNA_RGMII1_CTRL on the MAC that owns the MDIO bus. On the other MAC,
+> syna_dwmac_set_phy_intf_sel() writes to whatever offset the DT provides,
+> with no check.
+> 
+> These rules decide how board DTs have to be written. Only one MAC may
+> carry an mdio child, and the other has to use a phy-handle into that
+> bus. Would it make sense to state them in the commit message, and to
+> explain there why the cross-instance global state is needed?
+> 
+> > +
+> > +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
+> > +}
+> 
+> [ ... ]
+> 
+> > +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
+> > +							     "syna,syscon", 1,
+> > +							     &dwmac->rgmii_ctl);
+> > +	if (IS_ERR(dwmac->regmap))
+> > +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
+> > +				     "Failed to get syscon regmap\n");
+> 
+> [ ... ]
+> 
+> > +static const struct of_device_id syna_dwmac_match[] = {
+> > +	{ .compatible = "syna,sl2610-dwmac" },
+> > +	{ /* sentinel */ }
+> > +};
+> 
+> [Severity: Low]
+> This adds the "syna,sl2610-dwmac" compatible. syna_dwmac_probe() also
+> requires the "syna,syscon" property: a phandle plus one argument cell,
+> which is used as the RGMIIx_CTRL offset. Is there a devicetree binding
+> for these?
+> 
+> I couldn't find a schema for syna,sl2610-dwmac under
+> Documentation/devicetree/bindings/net/, and snps,dwmac.yaml doesn't list
+> it. The only sl2610 bindings in the tree seem to be syna,sl2610-uart and
+> syna,sl2610-spi.
 
-The two MACs have separate MDIO controllers but share one external MDIO
-bus. Require an explicit, enabled MDIO child node on the MAC providing
-that bus and disable the legacy MDIO auto-probe path. Describe all PHYs
-under that child; the other MAC references its PHY through phy-handle
-and omits or disables its MDIO child. Either MAC can provide the bus,
-including on boards using only one MAC.
+This seems a false alarm, the binding is the first patch of this series
 
-Validate the Ethernet interface control offset for every MAC during
-probe. This offset also identifies the hardware instance used to select
-the MDIO controller, independently of DT aliases. Only the bus provider
-programs the shared routing selector, including when its init callback
-runs on resume.
+Other issues should have been addressed in v6.
 
-Reserve the shared bus with an atomic driver-wide claim because the MACs
-probe independently but control the same routing selector. Reject a
-second provider with -EINVAL to prevent it from redirecting the bus away
-from the first. This rejects the second MAC's probe as an invalid DT
-configuration. Release the claim on probe failure or driver removal,
-after any registered MDIO bus has been removed
-
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
----
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 169 ++++++++++++++++++
- 3 files changed, 184 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..c3346b686999 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,20 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
- 
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface and selects the controller for
-+	  the shared external MDIO bus through the system controller. Only
-+	  one MAC may have an enabled MDIO child node; the other MAC uses
-+	  phy-handle to reference PHYs on that bus.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..29ab6286b1a6
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,169 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	u32 mdio_sel;
-+	struct device *dev;
-+};
-+
-+/* Only one MAC can provide the shared external MDIO bus. */
-+static unsigned long syna_mdio_claimed;
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	clear_bit(0, &syna_mdio_claimed);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	if (!dwmac->plat->mdio_bus_data)
-+		return 0;
-+
-+	if (test_and_set_bit(0, &syna_mdio_claimed))
-+		return dev_err_probe(dwmac->dev, -EINVAL,
-+				     "Shared MDIO bus already claimed\n");
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_bus_data)
-+		return 0;
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, dwmac->mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	/* Require an explicit, enabled MDIO child; do not scan a legacy bus. */
-+	if (!of_device_is_available(plat->mdio_node)) {
-+		devm_kfree(&pdev->dev, plat->mdio_bus_data);
-+		plat->mdio_bus_data = NULL;
-+	}
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		dwmac->mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		dwmac->mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(&pdev->dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
--- 
-2.55.0
-
+> 
+> Without a binding, dtbs_check can't validate board DTs, and checkpatch
+> will warn about an undocumented compatible. Nothing states that the
+> syscon argument cell must be 0xa18 or 0xa3c, as syna_dwmac_init()
+> expects.
+> 
+> Should a binding patch be posted before or alongside this driver?
+> 
+> > +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
+> 
+> [ ... ]
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204152836.31432-1-jszhang%40kernel.org
