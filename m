@@ -1,121 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937973;
-	b=HPQwhuvRZCn6Oi1HmyDDV1nro1RtWm4UW3ih7DiWZIoXenZbk5LYu6kadKGRjxmhKd0I
-	 UV+D+Psq1bqCGApi/XK2xILGofJSIQCUzn3vVsPmKfoQOkyUlUwMsejDxKzQPqLRekodK
-	 TmG17E9pJewOztizJ3tIoYiU8YhwuiJVUXHqA097w/x8p3Oo3vu5sLwxNIv/yjjYDvEQx
-	 kvgbhjq8P4B9ggm87PWocbwQ/l9kQR1swoJd5DFao2uQCnGI+9OgbEPGbskyDDBhLZGdw
-	 4gsFNLijk5DXdvSTa7E6Eclyryj74wm8ogIWpOlx9m4Xn+NwK3B5eT8Pb/hDGOJZfXw==
+	t=1796937979;
+	b=LvQ7FznSQqjho5sE6W/7fQ0BHoKO7qQFm7eWEPzR89g80RdKyNB7QPc/qjcYFfopZrSx
+	 I+dC0HgfJ0nHXLiRHMUxe8SCbAkT7AoNm36klOxNUmbP9j8HOKk6xomLWG8DOrhWrZY13
+	 BIRqOA/OOx1g5MWI5pOGrTa5WN+QNW3fo8B7quhGuBn59IFXBF/ERDIG6196cSCaz5FGs
+	 x2dd0DXOSDosMD+MDf3l5vFaBydXYOoE1eLD90IKCaTs+gSgAc8YcZ4A7HLWLSCKB7Czo
+	 kWNhLhC9jGBM4J84eczOvPIE1LBr80hT2n59bDDuK0Ai2TrnZOwXVkX6X2QANnULuxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937979;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=FrJZIWq5/YSd9JSFgmyEjzGVyJIjGqEa8envjiya56M=;
-	b=WRnPpBVreDqeRv/yXzanFWwlSGd1O6yuzBTc1Hgcomh/l8DidDb0RBVs6kYXx4g9pjVn
-	 rlwWh8IK8PNeEvnnkigaWtsPNl5SAHuQH6MqrEBlpWJ4c5ZNF/Smp0DJblLYPuSonReXL
-	 qIidtJWXXzRFvSnWlsjt0E1FkIjCu9rfK0RyHV0+O+SX/BOG/uYi/Lk9EFP3VOgJm80CK
-	 P/OhCys981bh8gJRcuWSF/rVpKTFY99CcjOwbiVYnLxugmVdDgyQa2d0QJDaDmPnBJks6
-	 U4xzVSP57UsfTLJFG444NgFZ1zEpBdhiy/Z5aEW7ghKP2eXthFjtgMjgW45d3jpSJ4w==
+	bh=tlZiGrTksABE418C2VFB1IcYsm5FV2Ha7PkZWGLRyJw=;
+	b=on9YLkwib6NaLIsXbQr2eb5l0CSokeMj6wDalooOAY2evOchcUpJGMMkcFa6wMw3AhZv
+	 bnXBxmxVM8rcrCJxxdd9alStwiPPDxJZOlqSUcHpwb06cUdwF11zFdT7lxsDfKgzJ3dOl
+	 OswwpJV4enYblfIGlv1bMwSbjUxKZOuKDvw2vZAkMun3l+P1a3YLKxMvLKd80rb0Xxr2y
+	 8VibmfvpGBnD1WAGBg4KMhljd1ago/v3yTgapERv1/Fvckje2QjpWDCXXWNyKG3LARo3X
+	 S6y8vMrCSHuMtwT+esNl78dgtwALUmBSwEj68vK2pXVpJ8rjQFiJIBzPMIZ3BeGsIJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=FZeuEvYa;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=gcLMH32y;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YyiT6rhx;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=WtDz+44O;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17725606A680;
-	Thu, 10 Dec 2026 21:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17725606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E75E60A263D;
+	Thu, 10 Dec 2026 21:26:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E75E60A263D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=FZeuEvYa;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=gcLMH32y
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YyiT6rhx;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=WtDz+44O
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937961; bh=FrJZIWq5/YSd9JSFgmyEjzG
-	VyJIjGqEa8envjiya56M=; b=FZeuEvYaao1pLxO7nhqpUyzXbfspxE6yWkui3URb++g+G7Oabm
-	+jiMGcUOIA3N3KXFgG03oH3gYuMlfB3sFPAg==;
+	h=To:Message-Id:Subject:Date:From; t=1796937972; bh=tlZiGrTksABE418C2VFB1Ic
+	Ysm5FV2Ha7PkZWGLRyJw=; b=YyiT6rhxyBBOb/NMT+ASsGwxS8ux5xSwFTBLL9of/Uvu+ISoI7
+	OAJanLd+0jfn5bLLQ09ticIxtg95pktyHDDw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937961; bh=FrJZIWq5/YSd9JSFgmyEjzG
-	VyJIjGqEa8envjiya56M=; b=gcLMH32yfxGU0ZBLFNbJjiqa0x/343YReEWwaQj2ga4X9DWlKC
-	sWCxZ0tHUe0QYMqAx0CAIQ2i+2sit6/KetLb5DdPO2pgK7oumOem8CABqpSYmMK4UnfWULgJJ8D
-	2WhfQK84bzIxAY/Uh3Y1oqFgrwjri+Z+m7rJnwwYI7uJls9M5sbZ5mc0us1VeTXfqt1yS38u8X6
-	eLfKRchUNqLcytJphnqmC5xE9K80zByjl0eduBQZcS6OL5R0A0KtafHiig8clob6V528rGC2b2D
-	4aRaWj6QM6foNZl1XJiCKek+FzycaUuj/2OQ0knK3zPj5EilJ3GunTIqkn/nt9Zi51w==;
-Message-Instance: m=1; h=sha256:2yHG7n0ZUbUdWafCfW0Z74/OqyEXHA8ZrNwhuRSG
-	zK4=:LNC8l7Z8DNF7BUuZPZFZU0/98Y5NWr+dw6ifXBleXBc=;
-DKIM2-Signature: i=1; m=1; t=1796937961; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796937972; bh=tlZiGrTksABE418C2VFB1Ic
+	Ysm5FV2Ha7PkZWGLRyJw=; b=WtDz+44OSbmsOHpwG/AsQTBA4cAh7jh4P0CFtKMh5mjvhBJ4c2
+	EjIXzejHjSrbeXNrJk7k3/ec2VZxUEwoUj8CFkEw4QTCevBJy4a+TbUYmrlHr6tBGRT4WYi91OB
+	JW35c1aTeR7ZlbeGyNM2wrXRn5oIr5u1KAOXeFnIYZkKGeWhY3Sx1kVmzYdJc43NtXTEdI2SN9a
+	Dto6szsL6GQigtbPhxZCJr9Su8IUZksopnlsoELgZ7LuDD9TLHt9BYRgDCb7sqy3I+a7CdYW0z1
+	55HpQdecY8YOOpLYdVESZZimcollZTM+frWr3xShVPGWVsJIu7LeIEXYJFvsorTMutw==;
+Message-Instance: m=1; h=sha256:9qOqZLqPBFhh6htMgHI2/eCSbGrQnqz55E5ZlgKX
+	ovg=:yeeQmCjADpayxP0+rciXeHt7LFVzKOAokb56nhGvl4I=;
+DKIM2-Signature: i=1; m=1; t=1796937972; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
 	QGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,
 	PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0
 	QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtv
 	bnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVs
 	Lm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRk
-	ZXZAbHVubi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29t
-	Pg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5l
-	bC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2
-	Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=
-	v2-ed25519-20261206:ed25519-sha256:FnGWEtz2au4pLfEs4fgY1Kn6bWwEm3TAnK7gwgGw
-	YKN/G0Zj99v6LEHIZAa5cMxG8xIotfUOXqFwg2KOa0P5AA==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:j6yjCe+40iacqewq9bgaQ0MaRfAXiMzJdWKc3E/6fa/d52VI
-	bOS0JC2Qug91KXoAKBzF8Dl9dQYAfaLOXXfczKtHwv/cl1R+QGX26ZotM/VJQNSZWnZEnEX5
-	3D5aDpOemfVJhsJKgyco49I+KnDmF96El9XiYznKkqEr5msvi13YPrtkBTigFKgykPr94vWt
-	WfaptRuY/lJDkxaQIlviiz5vK8HC7lmAlcnXl33LMntOjxJkRsvb+7wVaxuNdzz12wVThpa4
-	V+nRN9XINSGlWCc6BMeiQdSzno/Y7Nj1NxoAmTdtBY1sPifcVhCmYjKCUX28J+WyVP04vAOr
-	m7BhEA==;
+	ZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJu
+	ZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdl
+	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2
+	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:E21FlIej5AdFDdW+
+	dKbKDCi2/4siVpypjAvNC3psIZuZOEBRtXx+uT/Vqc2ZVjvLefvz51aFa96HjdJyWsCUBQ==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAAAsZJjc=|v2-rsa-20261206:rsa-sha256:ezrcmAD36JeiLzy/NS2b4w+MnjCH
+	xMMuoVkM8libkyWNXNTsTR+tU0aRR219neBFgprYg7y1TuJJciv13jVYo+IBipwdHDdpKfpZ
+	FPJY5d3rxo10BNVN5Ejqy6c7j4QAaC3tyoPTEeTEx6Rcuxni9mb9eBj9Rv6zuXXOuemUBDoI
+	6qB1rIiJzsza5IQLd0qpTa6kk3gt9oWA3OxrU5gV+ybXoxaCiE0caHR7rBobNfG6mtkD1EgC
+	Cgddq33MsaTaHh+Jb2UGcSZ2OhLvBHl3zffin20OLsbG2S4/GRy1cYbU0lwm/GA8QTc/vzDW
+	7AFBhKJvTqLobyvnPVY4Ut2obg==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Fri, 11 Dec 2026 00:25:55 +0300
-Subject: [PATCH v2 01/14] net: ipa: add IPA v2.x version definitions
+Date: Fri, 11 Dec 2026 00:26:04 +0300
+Subject: [PATCH v2 10/14] net: ipa: add support for IPA v2 microcontroller
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -127,7 +126,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom-ipa2-support-v2-1-262afa3b27bc@mainlining.org>
+Message-Id: <20261211-qcom-ipa2-support-v2-10-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 In-Reply-To: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -143,184 +142,450 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
  Sireesh Kodali <sireeshkodali1@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=7356;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=17584;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=LNC8l7Z8DNF7BUuZPZFZU0/98Y5NWr+dw6ifXBleXBc=;
- b=f8FO6FJleI5sTLFoEtyIL5Vhophkr5BP9sjlfHFyseq3hY8O6OK1EWWx3UiTKSFUaY8WLlDYS
- hj/Ztm3ASyPAHHYVCbDHnidy03Jh3ZqaMbg/xLxWCSX1zSVAFoN4JiM
+ bh=yeeQmCjADpayxP0+rciXeHt7LFVzKOAokb56nhGvl4I=;
+ b=jNUTe7c+nbp28ilGhMG84F2JJveLZyiOcclFp/S60rNA+OitZdV1aBdf4VGPLKpywDV5kd8AS
+ wI0FsUufXYlAuJOk5ZaBDnll9e0gDcz07GrtF24dFgR2K8WVq7jF797
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x hardware uses BAM rather than GSI as its DMA transport, and its
-IPA-resident table entries and command fields are 32 bits wide, unlike
-the 64-bit GSI hardware that follows.
+IPA v2.x uses the same AP/microcontroller shared memory block as v3.x.
+The v2 layout has no high 32 bits of the command parameter, but has an
+extra reserved field after event_param, so response through event_param
+sit four bytes lower than in v3 while first_error_address onward are at
+the same offsets; the reserved fields are placed differently.  Add a v2
+arm to the ipa_uc_mem_area union and access members through the
+UC_FIELD() macro, which selects the arm matching the IPA version.
 
-Add IPA_VERSION_2_0, IPA_VERSION_2_5 and IPA_VERSION_2_6L to enum
-ipa_version, together with predicate macros to tell the two apart.
-Extend struct ipa with the table and rule bookkeeping the v2.x table
-setup will need: separate filter and route tables (including IPv6 filter
-tables), per-IP-version uplink filter rule sets, a downlink match-all
-rule, a WAN route rule, a system header table and processing context,
-and a zeroed system window. Document the new struct ipa members with
-kernel-doc.
+Also signal QMI readiness from the microcontroller response handler.
+With IPA v2.x the modem does not send a DRIVER_INIT_COMPLETE request,
+so the uC INIT_COMPLETED response is the only source of uc_ready;
+without the signal the QMI handshake never completes and the netdev
+never comes up.  The response handler changes apply to all versions:
+accept an INIT_COMPLETED response even when no SSR "before powerup"
+event armed a proxy power reference (the modem can boot and load the
+uC before the driver probes), and ignore duplicate responses once the
+uC is loaded.  A INIT_COMPLETED that arrived before the interrupt was
+enabled is recovered by ipa_uc_check_ready(), called from ipa_setup()
+before the QMI setup so the INIT_DRIVER request sees the up-to-date
+uc_loaded flag; it delegates to the same response handler.  A uC that
+is already loaded is not reloaded on modem SSR (the INIT_DRIVER request
+skips the uC load), so ipa_uc_power() does not take the proxy power
+reference in that case - nothing would drop it.
+
+This adds the first IPA IRQ-thread -> QMI edge.  On IPA v2.x the UC
+response handler is the only source of uc_ready, so quiesce the
+microcontroller interrupts (mask them and synchronize_irq()) at the
+start of ipa_remove(), before the modem is stopped: a response
+interrupt landing later would reach released QMI handles, or restart
+the netdev after ipa_remove() has stopped it, leaving it pointing at
+the freed IPA structure.  Quiescing before the stop closes that window
+as well: an in-flight handler's ipa_modem_start() cannot get past its
+state check while the modem is still running, and synchronize_irq()
+waits for any handler already running.  ipa_uc_deconfig() later
+tolerates the interrupts already being masked.
+
+Document the two layouts in the kernel-doc for the union, and note in
+ipa_qmi_ready() that the handshake flags are updated from several
+contexts without a lock.
 
 Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/ipa.h         | 75 +++++++++++++++++++++++++++++++++++++++++++
- drivers/net/ipa/ipa_version.h | 15 +++++++++
- 2 files changed, 90 insertions(+)
+ drivers/net/ipa/ipa_interrupt.c |  14 ++++
+ drivers/net/ipa/ipa_interrupt.h |  11 +++
+ drivers/net/ipa/ipa_main.c      |  21 +++++
+ drivers/net/ipa/ipa_qmi.c       |  12 +++
+ drivers/net/ipa/ipa_uc.c        | 173 ++++++++++++++++++++++++++--------------
+ drivers/net/ipa/ipa_uc.h        |  11 +++
+ 6 files changed, 183 insertions(+), 59 deletions(-)
 
-diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
-index 7ef10a4ff35e..2cdba687dcb1 100644
---- a/drivers/net/ipa/ipa.h
-+++ b/drivers/net/ipa/ipa.h
-@@ -33,6 +33,40 @@ struct ipa_smp2p;
-  * @power:		IPA power information
-  * @table_addr:		DMA address of filter/route table content
-  * @table_virt:		Virtual address of filter/route table content
-+ * @filter_table_addr:	DMA address of IPA v2.x IPv4 filter table content
-+ * @filter_table_virt:	Virtual address of IPA v2.x IPv4 filter table content
-+ * @filter_table_size:	Size (bytes) of IPA v2.x IPv4 filter table content
-+ * @filter_table_addr_v6:	DMA address of IPA v2.x IPv6 filter table content
-+ * @filter_table_virt_v6:	Virtual address of IPA v2.x IPv6 filter table content
-+ * @filter_table_size_v6:	Size (bytes) of IPA v2.x IPv6 filter table content
-+ * @ap_filter_rule_addr:	DMA address of the AP's match-all filter rule
-+ * @ap_filter_rule_virt:	Virtual address of the AP's match-all filter rule
-+ * @modem_flt_rule_virt:	Filter rule sets installed for the AP's uplink
-+ *				pipe, indexed by IP version
-+ * @modem_flt_rule_addr:	DMA addresses of the filter rule sets, indexed
-+ *				by IP version
-+ * @modem_flt_rule_size:	Sizes (bytes) of the filter rule sets, indexed
-+ *				by IP version
-+ * @dl_flt_rule_virt:	Virtual address of the match-all rule for the
-+ *			modem's TX pipe
-+ * @dl_flt_rule_addr:	DMA address of the match-all rule for the modem's
-+ *			TX pipe
-+ * @dl_flt_rule_size:	Size (bytes) of the match-all rule for the modem's
-+ *			TX pipe
-+ * @wan_route_rule_addr:	DMA address of the route rule that delivers
-+ *				downlink traffic to the AP WAN pipe
-+ * @wan_route_rule_virt:	Virtual address of the route rule that delivers
-+ *				downlink traffic to the AP WAN pipe
-+ * @proc_ctx_virt:		Virtual address of the processing context for
-+ *				the QMAP mux
-+ * @proc_ctx_addr:		DMA address of the processing context for the
-+ *				QMAP mux
-+ * @proc_ctx_size:		Size (bytes) of the QMAP processing context
-+ * @route_table_addr:	DMA address of IPA v2.x route table content
-+ * @route_table_virt:	Virtual address of IPA v2.x route table content
-+ * @route_table_size:	Size (bytes) of IPA v2.x route table content
-+ * @ap_route_rule_addr:	DMA address of the AP's match-all route rule
-+ * @ap_route_rule_virt:	Virtual address of the AP's match-all route rule
-  * @route_count:	Total number of entries in a routing table
-  * @modem_route_count:	Number of modem entries in a routing table
-  * @filter_count:	Maximum number of entries in a filter table
-@@ -54,6 +88,11 @@ struct ipa_smp2p;
-  * @zero_addr:		DMA address of preallocated zero-filled memory
-  * @zero_virt:		Virtual address of preallocated zero-filled memory
-  * @zero_size:		Size (bytes) of preallocated zero-filled memory
-+ * @system_hdr_addr:	DMA address of the IPA v2.x system header table
-+ * @system_hdr_virt:	Virtual address of the IPA v2.x system header table
-+ * @system_hdr_size:	Size (bytes) of the IPA v2.x system header table
-+ * @system_window_page:	Page for the zeroed window mapped at the IPA v2.x
-+ *			system table range
-  * @endpoint_count:	Number of defined bits in most bitmaps below
-  * @available_count:	Number of defined bits in the available bitmap
-  * @defined:		Bitmap of endpoints defined in config data
-@@ -82,6 +121,34 @@ struct ipa {
+diff --git a/drivers/net/ipa/ipa_interrupt.c b/drivers/net/ipa/ipa_interrupt.c
+index 766b094eb069..7a2d94367ec6 100644
+--- a/drivers/net/ipa/ipa_interrupt.c
++++ b/drivers/net/ipa/ipa_interrupt.c
+@@ -177,6 +177,20 @@ void ipa_interrupt_disable(struct ipa *ipa, enum ipa_irq_id ipa_irq)
+ 	ipa_interrupt_enabled_update(ipa);
+ }
  
- 	dma_addr_t table_addr;
- 	__le64 *table_virt;
-+	/* Separate filter/route table content used on IPA v2.x */
-+	dma_addr_t filter_table_addr;
-+	void *filter_table_virt;
-+	size_t filter_table_size;
-+	dma_addr_t filter_table_addr_v6;
-+	void *filter_table_virt_v6;
-+	size_t filter_table_size_v6;
-+	dma_addr_t ap_filter_rule_addr;
-+	void *ap_filter_rule_virt;
-+	/* Rule sets installed for the AP's uplink pipe, indexed by IP version */
-+	void *modem_flt_rule_virt[2];
-+	dma_addr_t modem_flt_rule_addr[2];
-+	size_t modem_flt_rule_size[2];
-+	/* Match-all rule set for the modem's TX (downlink to AP) pipe */
-+	void *dl_flt_rule_virt;
-+	dma_addr_t dl_flt_rule_addr;
-+	size_t dl_flt_rule_size;
-+	dma_addr_t wan_route_rule_addr;
-+	void *wan_route_rule_virt;
-+	/* Processing context for the QMAP mux */
-+	void *proc_ctx_virt;
-+	dma_addr_t proc_ctx_addr;
-+	size_t proc_ctx_size;
-+	dma_addr_t route_table_addr;
-+	void *route_table_virt;
-+	size_t route_table_size;
-+	dma_addr_t ap_route_rule_addr;
-+	void *ap_route_rule_virt;
- 	u32 route_count;
- 	u32 modem_route_count;
- 	u32 filter_count;
-@@ -110,6 +177,14 @@ struct ipa {
- 	void *zero_virt;
- 	size_t zero_size;
++/* Mask the microcontroller interrupts and wait for any in-flight handler
++ * to complete.  The UC response handler signals the QMI layer (on v2.x
++ * the only source of uc_ready), so callers tearing down QMI state must
++ * quiesce the UC interrupts first: masking alone is not enough, because
++ * an already-running ipa_isr_thread() cached the enabled mask at entry
++ * and can still dispatch a UC interrupt.
++ */
++void ipa_interrupt_uc_quiesce(struct ipa *ipa)
++{
++	ipa_interrupt_disable(ipa, IPA_IRQ_UC_1);
++	ipa_interrupt_disable(ipa, IPA_IRQ_UC_0);
++	synchronize_irq(ipa->interrupt->irq);
++}
++
+ void ipa_interrupt_irq_disable(struct ipa *ipa)
+ {
+ 	disable_irq(ipa->interrupt->irq);
+diff --git a/drivers/net/ipa/ipa_interrupt.h b/drivers/net/ipa/ipa_interrupt.h
+index d11c4af14fa2..9ffb6da6001e 100644
+--- a/drivers/net/ipa/ipa_interrupt.h
++++ b/drivers/net/ipa/ipa_interrupt.h
+@@ -61,6 +61,17 @@ void ipa_interrupt_enable(struct ipa *ipa, enum ipa_irq_id ipa_irq);
+  */
+ void ipa_interrupt_disable(struct ipa *ipa, enum ipa_irq_id ipa_irq);
  
-+	/* System (DRAM) header table used by IPA v2.x */
-+	dma_addr_t system_hdr_addr;
-+	void *system_hdr_virt;
-+	size_t system_hdr_size;
++/**
++ * ipa_interrupt_uc_quiesce() - Quiesce the microcontroller interrupts
++ * @ipa:	IPA pointer
++ *
++ * Masks the two microcontroller interrupt types and waits for any
++ * in-flight IPA IRQ handler to complete.  The UC response handler
++ * signals the QMI layer, so this must be called before tearing down
++ * the QMI handles.
++ */
++void ipa_interrupt_uc_quiesce(struct ipa *ipa);
 +
-+	/* Zeroed window mapped at the v2.x system table range */
-+	struct page *system_window_page;
+ /**
+  * ipa_interrupt_irq_enable() - Enable IPA interrupts
+  * @ipa:	IPA pointer
+diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+index 334d49457d21..1e97e07dd436 100644
+--- a/drivers/net/ipa/ipa_main.c
++++ b/drivers/net/ipa/ipa_main.c
+@@ -147,6 +147,14 @@ int ipa_setup(struct ipa *ipa)
+ 
+ 	ipa_endpoint_default_route_set(ipa, exception_endpoint->endpoint_id);
+ 
++	/* The uC may have signalled INIT_COMPLETED before we enabled the
++	 * interrupt; recover that so the QMI handshake can complete.  Do
++	 * this before the QMI setup: the service lookup there can
++	 * immediately trigger the INIT_DRIVER request, which must see
++	 * the up-to-date uc_loaded flag.
++	 */
++	ipa_uc_check_ready(ipa);
 +
- 	/* Bitmaps indicating endpoint state */
- 	u32 endpoint_count;
- 	u32 available_count;
-diff --git a/drivers/net/ipa/ipa_version.h b/drivers/net/ipa/ipa_version.h
-index c157c72a5bad..b89210b6c2bb 100644
---- a/drivers/net/ipa/ipa_version.h
-+++ b/drivers/net/ipa/ipa_version.h
-@@ -10,6 +10,9 @@
+ 	/* We're all set.  Now prepare for communication with the modem */
+ 	ret = ipa_qmi_setup(ipa);
+ 	if (ret)
+@@ -964,6 +972,19 @@ static void ipa_remove(struct platform_device *pdev)
+ 	if (WARN_ON(ret < 0))
+ 		goto out_power_put;
+ 
++	/* Quiesce the microcontroller interrupts before stopping the modem:
++	 * on v2.x the UC response handler is the only source of uc_ready, and
++	 * a response interrupt landing later would reach the released QMI
++	 * handles - or restart the netdev after ipa_modem_stop() below,
++	 * leaving it pointing at the freed IPA structure.  Masking alone is
++	 * not enough (an already-running ipa_isr_thread() can still dispatch
++	 * a UC interrupt), so quiesce also waits for in-flight handlers;
++	 * with the modem still running, a racing ipa_modem_start() cannot
++	 * get past its state check.  ipa_uc_deconfig() runs later and
++	 * tolerates the interrupts already being masked.
++	 */
++	ipa_interrupt_uc_quiesce(ipa);
++
+ 	if (ipa->setup_complete) {
+ 		ret = ipa_modem_stop(ipa);
+ 		/* If starting or stopping is in progress, try once more */
+diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+index 3a28c0cf691d..3408047beba2 100644
+--- a/drivers/net/ipa/ipa_qmi.c
++++ b/drivers/net/ipa/ipa_qmi.c
+@@ -135,6 +135,18 @@ static void ipa_qmi_indication(struct ipa_qmi *ipa_qmi)
+  * with the AP sending the modem an INIT_DRIVER request.  Within
+  * that request, the uc_loaded flag will be zero (false) for an
+  * initial boot, non-zero (true) for a subsequent (SSR) boot.
++ *
++ * Concurrency: the handshake flags are plain bools updated from
++ * several contexts without a lock - the QMI handle workqueues (the
++ * server callbacks and init_driver_work), probe (ipa_uc_check_ready())
++ * and the IPA UC interrupt thread (ipa_qmi_signal_uc_loaded()).  The
++ * handshake is one-shot and the flag transitions are effectively
++ * set-or-clear-once, so a racing update can at worst defer operation
++ * until the next modem event or send the INIT_COMPLETE indication
++ * twice.  Fully serializing ipa_qmi_ready() would require holding a
++ * lock across ipa_modem_start() and the data-format negotiation,
++ * which the QMI workqueues can also reach; the flags are deliberately
++ * left unsynchronized.
+  */
+ static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
+ {
+diff --git a/drivers/net/ipa/ipa_uc.c b/drivers/net/ipa/ipa_uc.c
+index dc7e92f2a4fb..e6dfbb1a1def 100644
+--- a/drivers/net/ipa/ipa_uc.c
++++ b/drivers/net/ipa/ipa_uc.c
+@@ -42,51 +42,71 @@
+ #define IPA_SEND_DELAY		100	/* microseconds */
  
  /**
-  * enum ipa_version
-+ * @IPA_VERSION_2_0:	IPA version 2.0
-+ * @IPA_VERSION_2_5:	IPA version 2.5
-+ * @IPA_VERSION_2_6L:	IPA version 2.6L
-  * @IPA_VERSION_3_0:	IPA version 3.0/GSI version 1.0
-  * @IPA_VERSION_3_1:	IPA version 3.1/GSI version 1.0
-  * @IPA_VERSION_3_5:	IPA version 3.5/GSI version 1.2
-@@ -29,8 +32,14 @@
+- * struct ipa_uc_mem_area - AP/microcontroller shared memory area
+- * @command:		command code (AP->microcontroller)
+- * @reserved0:		reserved bytes; avoid reading or writing
+- * @command_param:	low 32 bits of command parameter (AP->microcontroller)
+- * @command_param_hi:	high 32 bits of command parameter (AP->microcontroller)
+- *
+- * @response:		response code (microcontroller->AP)
+- * @reserved1:		reserved bytes; avoid reading or writing
+- * @response_param:	response parameter (microcontroller->AP)
+- *
+- * @event:		event code (microcontroller->AP)
+- * @reserved2:		reserved bytes; avoid reading or writing
+- * @event_param:	event parameter (microcontroller->AP)
+- *
+- * @first_error_address: address of first error-source on SNOC
+- * @hw_state:		state of hardware (including error type information)
+- * @warning_counter:	counter of non-fatal hardware errors
+- * @reserved3:		reserved bytes; avoid reading or writing
+- * @interface_version:	hardware-reported interface version
+- * @reserved4:		reserved bytes; avoid reading or writing
++ * union ipa_uc_mem_area - AP/microcontroller shared memory area
++ * @v2:		IPA v2.x layout; no command_param_hi, so response,
++ *		response_param, event and event_param sit four bytes lower
++ *		than in the v3 layout
++ * @v3:		IPA v3.x layout
   *
-  * Defines the version of IPA (and GSI) hardware present on the platform.
-  * Please update ipa_version_string() whenever a new version is added.
+  * A shared memory area at the base of IPA resident memory is used for
+  * communication with the microcontroller.  The region is 128 bytes in
+  * size, but only the first 40 bytes (structured this way) are used.
 + *
-+ * IPA v2.x hardware uses BAM rather than GSI as its DMA transport, and its
-+ * IPA-resident table entries and command fields are 32 bits wide.
++ * The v2.x layout has no high 32 bits of command parameter, and
++ * instead has an extra reserved field after event_param: response
++ * through event_param therefore sit four bytes lower than in the
++ * v3.x layout, while first_error_address onward are at the same
++ * offsets in both arms.  The reserved fields are placed differently
++ * in each arm.  Access members only through the UC_FIELD() macro,
++ * which selects the arm matching the IPA version; reserved bytes
++ * must not be read or written.
   */
- enum ipa_version {
-+	IPA_VERSION_2_0,
-+	IPA_VERSION_2_5,
-+	IPA_VERSION_2_6L,
- 	IPA_VERSION_3_0,
- 	IPA_VERSION_3_1,
- 	IPA_VERSION_3_5,
-@@ -49,6 +58,12 @@ enum ipa_version {
- 	IPA_VERSION_COUNT,			/* Last; not a version */
+-struct ipa_uc_mem_area {
+-	u8 command;		/* enum ipa_uc_command */
+-	u8 reserved0[3];
+-	__le32 command_param;
+-	__le32 command_param_hi;
+-	u8 response;		/* enum ipa_uc_response */
+-	u8 reserved1[3];
+-	__le32 response_param;
+-	u8 event;		/* enum ipa_uc_event */
+-	u8 reserved2[3];
+-
+-	__le32 event_param;
+-	__le32 first_error_address;
+-	u8 hw_state;
+-	u8 warning_counter;
+-	__le16 reserved3;
+-	__le16 interface_version;
+-	__le16 reserved4;
++union ipa_uc_mem_area {
++	struct {
++		u8 command;		/* enum ipa_uc_command */
++		u8 reserved0[3];
++		__le32 command_param;
++		u8 response;		/* enum ipa_uc_response */
++		u8 reserved1[3];
++		__le32 response_param;
++		u8 event;		/* enum ipa_uc_event */
++		u8 reserved2[3];
++
++		__le32 event_param;
++		__le32 reserved3;
++		__le32 first_error_address;
++		u8 hw_state;
++		u8 warning_counter;
++		__le16 reserved4;
++		__le16 interface_version;
++		__le16 reserved5;
++	} v2;
++	struct {
++		u8 command;		/* enum ipa_uc_command */
++		u8 reserved0[3];
++		__le32 command_param;
++		__le32 command_param_hi;
++		u8 response;		/* enum ipa_uc_response */
++		u8 reserved1[3];
++		__le32 response_param;
++		u8 event;		/* enum ipa_uc_event */
++		u8 reserved2[3];
++
++		__le32 event_param;
++		__le32 first_error_address;
++		u8 hw_state;
++		u8 warning_counter;
++		__le16 reserved3;
++		__le16 interface_version;
++		__le16 reserved4;
++	} v3;
  };
  
-+/* IPA v2.x uses BAM; v3.0+ uses GSI as its DMA transport */
-+#define IPA_HAS_GSI(version)		((version) > IPA_VERSION_2_6L)
++#define UC_FIELD(_ipa, _field)					\
++	(*(((_ipa)->version >= IPA_VERSION_3_0) ?		\
++	   &(ipa_uc_shared(_ipa)->v3._field) :			\
++	   &(ipa_uc_shared(_ipa)->v2._field)))
 +
-+/* IPA v2.x hardware is 32-bit; v3.0+ is 64-bit */
-+#define IPA_IS_64BIT(version)		((version) > IPA_VERSION_2_6L)
+ /** enum ipa_uc_command - commands from the AP to the microcontroller */
+ enum ipa_uc_command {
+ 	IPA_UC_COMMAND_NO_OP		= 0x0,
+@@ -117,7 +137,7 @@ enum ipa_uc_event {
+ 	IPA_UC_EVENT_LOG_INFO		= 0x2,
+ };
+ 
+-static struct ipa_uc_mem_area *ipa_uc_shared(struct ipa *ipa)
++static union ipa_uc_mem_area *ipa_uc_shared(struct ipa *ipa)
+ {
+ 	const struct ipa_mem *mem = ipa_mem_find(ipa, IPA_MEM_UC_SHARED);
+ 	u32 offset = ipa->mem_offset + mem->offset;
+@@ -128,22 +148,22 @@ static struct ipa_uc_mem_area *ipa_uc_shared(struct ipa *ipa)
+ /* Microcontroller event IPA interrupt handler */
+ static void ipa_uc_event_handler(struct ipa *ipa)
+ {
+-	struct ipa_uc_mem_area *shared = ipa_uc_shared(ipa);
+ 	struct device *dev = ipa->dev;
++	u32 event = UC_FIELD(ipa, event);
+ 
+-	if (shared->event == IPA_UC_EVENT_ERROR)
++	if (event == IPA_UC_EVENT_ERROR)
+ 		dev_err(dev, "microcontroller error event\n");
+-	else if (shared->event != IPA_UC_EVENT_LOG_INFO)
++	else if (event != IPA_UC_EVENT_LOG_INFO)
+ 		dev_err(dev, "unsupported microcontroller event %u\n",
+-			shared->event);
++			event);
+ 	/* The LOG_INFO event can be safely ignored */
+ }
+ 
+ /* Microcontroller response IPA interrupt handler */
+ static void ipa_uc_response_hdlr(struct ipa *ipa)
+ {
+-	struct ipa_uc_mem_area *shared = ipa_uc_shared(ipa);
+ 	struct device *dev = ipa->dev;
++	u32 response = UC_FIELD(ipa, response);
+ 
+ 	/* An INIT_COMPLETED response message is sent to the AP by the
+ 	 * microcontroller when it is operational.  Other than this, the AP
+@@ -153,20 +173,30 @@ static void ipa_uc_response_hdlr(struct ipa *ipa)
+ 	 * We can drop the power reference taken in ipa_uc_power() once we
+ 	 * know the microcontroller has finished its initialization.
+ 	 */
+-	switch (shared->response) {
++	switch (response) {
+ 	case IPA_UC_RESPONSE_INIT_COMPLETED:
+-		if (ipa->uc_powered) {
+-			ipa->uc_loaded = true;
+-			ipa_power_retention(ipa, true);
++		if (ipa->uc_loaded)
++			break;
++		/* The modem can boot (and load the microcontroller) before
++		 * this driver probes, in which case no SSR "before powerup"
++		 * event has set uc_powered.  The uC-ready signal is what
++		 * completes the IPA QMI handshake on v2.x, so accept it
++		 * regardless, and only drop the power reference if we
++		 * actually took one.
++		 */
++		if (!ipa->uc_powered)
++			dev_dbg(dev, "uC ready before modem powerup event\n");
++		else
+ 			(void)pm_runtime_put_autosuspend(dev);
+-			ipa->uc_powered = false;
+-		} else {
+-			dev_warn(dev, "unexpected init_completed response\n");
+-		}
++		ipa->uc_powered = false;
++		ipa->uc_loaded = true;
++		ipa_power_retention(ipa, true);
++		dev_dbg(dev, "microcontroller ready; signalling QMI\n");
++		ipa_qmi_signal_uc_loaded(ipa);
+ 		break;
+ 	default:
+ 		dev_warn(dev, "unsupported microcontroller response %u\n",
+-			 shared->response);
++			 response);
+ 		break;
+ 	}
+ }
+@@ -189,6 +219,22 @@ void ipa_uc_config(struct ipa *ipa)
+ 	ipa_interrupt_enable(ipa, IPA_IRQ_UC_1);
+ }
+ 
++/* Pick up a uC INIT_COMPLETED response that arrived before this driver
++ * enabled its interrupt (for example, the modem booted long before ipa.ko
++ * was loaded).  The response stays in the shared area until the AP writes
++ * a new command, so it can be recovered here.
++ */
++void ipa_uc_check_ready(struct ipa *ipa)
++{
++	if (UC_FIELD(ipa, response) != IPA_UC_RESPONSE_INIT_COMPLETED)
++		return;
 +
- /* Execution environment IDs */
- enum gsi_ee_id {
- 	GSI_EE_AP		= 0x0,
++	/* Run the normal response handler, which deals with the power
++	 * reference, the uc_loaded flag and signalling the QMI layer.
++	 */
++	ipa_uc_response_hdlr(ipa);
++}
++
+ /* Inverse of ipa_uc_config() */
+ void ipa_uc_deconfig(struct ipa *ipa)
+ {
+@@ -214,6 +260,15 @@ void ipa_uc_power(struct ipa *ipa)
+ 
+ 	if (already)
+ 		return;
++
++	/* If the microcontroller is already loaded, the INIT_DRIVER
++	 * request will tell the modem to skip the uC load, so no
++	 * INIT_COMPLETED response - and thus no drop of this reference -
++	 * will follow; don't take one.
++	 */
++	if (ipa->uc_loaded)
++		return;
++
+ 	already = true;		/* Only do this on first boot */
+ 
+ 	/* This power reference dropped in ipa_uc_response_hdlr() above */
+@@ -229,16 +284,16 @@ void ipa_uc_power(struct ipa *ipa)
+ /* Send a command to the microcontroller */
+ static void send_uc_command(struct ipa *ipa, u32 command, u32 command_param)
+ {
+-	struct ipa_uc_mem_area *shared = ipa_uc_shared(ipa);
+ 	const struct reg *reg;
+ 	u32 val;
+ 
+ 	/* Fill in the command data */
+-	shared->command = command;
+-	shared->command_param = cpu_to_le32(command_param);
+-	shared->command_param_hi = 0;
+-	shared->response = 0;
+-	shared->response_param = 0;
++	UC_FIELD(ipa, command) = command;
++	UC_FIELD(ipa, command_param) = cpu_to_le32(command_param);
++	if (ipa->version >= IPA_VERSION_3_0)
++		ipa_uc_shared(ipa)->v3.command_param_hi = 0;
++	UC_FIELD(ipa, response) = 0;
++	UC_FIELD(ipa, response_param) = 0;
+ 
+ 	/* Use an interrupt to tell the microcontroller the command is ready */
+ 	reg = ipa_reg(ipa, IPA_IRQ_UC);
+diff --git a/drivers/net/ipa/ipa_uc.h b/drivers/net/ipa/ipa_uc.h
+index 12997ecf5faa..5d0c875be7c2 100644
+--- a/drivers/net/ipa/ipa_uc.h
++++ b/drivers/net/ipa/ipa_uc.h
+@@ -41,6 +41,17 @@ void ipa_uc_deconfig(struct ipa *ipa);
+  */
+ void ipa_uc_power(struct ipa *ipa);
+ 
++/**
++ * ipa_uc_check_ready() - Recover a missed uC INIT_COMPLETED response
++ * @ipa:	IPA pointer
++ *
++ * If the modem (and its IPA microcontroller) started before this driver
++ * registered its interrupt handler, the INIT_COMPLETED response from the
++ * microcontroller can be missed.  The response remains readable in the
++ * microcontroller shared area, so look for it there.
++ */
++void ipa_uc_check_ready(struct ipa *ipa);
++
+ /**
+  * ipa_uc_panic_notifier()
+  * @ipa:	IPA pointer
 
 -- 
 2.56.1
