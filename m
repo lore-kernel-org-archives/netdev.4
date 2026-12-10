@@ -1,106 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928209;
-	b=AzVVvz59a1IGkeCmYjCUZc5KlNGu2GwhL1dxtIyr4ZfVhhxH/T1dz5qv0Dp2/n8E1V++
-	 fjg+5+k4732ndj20Bgqb9WLWqbByKCJ9NJa+moT0v51TrFsgcEPrKRwl/1JkwanU6z+zN
-	 tl9gRCb6648ZTW+Zo31NXVHA2Bl7O6WR6rOQx1+JGaEVCRPiE7P4ByzdUVc5Icw6mT5GW
-	 WwIGEBf8a8h8bKJEatRzh5vZZSf4LXVQDvOaxE/pMgpoAsKV9oTpkkiQ6rq0imswmZHfQ
-	 jP4gBG0HgmD69mz1jBqIC9qSEI8gZjU4ujgbGumpmqzUf7Ri3m9/Gtl+7fjUdRx88vA==
+	t=1796928412;
+	b=OAJ/pdD55ONSO3vkMa+nh7PR4aDGL3+lUT1u1UoIvFASbKbfv8BbDNBtO/FBPHZJJ8Sm
+	 oCXevHf7ABm+WHFlWwgP2mw7u3ZdNNpSBtc+oTnx3fXSqoDzLdAeNowu9ihL9iZd1tTDk
+	 TnwQ1vK+mNlwi5sywr/cL/+vZ3m99RUqZNG6We16A7kDDL8dpxh0j89Ays7A2XMGYCJDQ
+	 0Jlp+118qd7Vl5qF4dvAUfubolCg9nQhDZZH6IA++j2Y1OBKr+0Box7YS6UPR415wT+Tz
+	 ED1UWijin6gEr+3/O7V69/CO/6yN89JiGK6vtHaemvlDLcGce+iKDX20I39cmqyxseA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928412;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=1DrmUXEmZUVPmaQ+GrVKTLAMyCeiHlaCY+YozOssupU=;
-	b=meA8spbQS8c+95MB6x7uYnrhnZY6H+7giBSp8xvGe85K3USTiN1a8XmFOk/dCN1qHwbM
-	 p9QQIampJbCEudUf+oHscECyl1LsWRwYVbffWUmesohijOOUrAcy7MgQYoXCvX5IlhUsS
-	 oVqHBXxZa2l2KuvSur+aHXWHBViTRxIwyufS70ONP/kzy7v0u2eEmwjH4bH2XknxggfLq
-	 seTPR/1PJGgsJ/IFj84R9TsuG+JOqzdKr5a0F6Cm4JccEjItnoJ6YtpGsOkLgXUnsHO8b
-	 txtuXVWq4zzQHbztO/ARqNYNVchddakJG6Uh+XA/GlObaehO15JxefUqteugoLjsW3A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=KOuocXtAXmqQvM8FW1LI22D7zBu6ZlyjggUnOML9zt4=;
+	b=ie3ELCrQYa3yGLj2DS7aOkNtilsrvKQHrgrRHldNQFF5tCdclT43reGhOwpYzWXsrtT0
+	 /1iysPgL33K+gQ/jNq+Hr2tHkk99bjxUylD/FQHq1XYbMA+IR+Hu4M6qcDWZaiph6+6VN
+	 17SUo9j6p7Lnet1akUcBnCAsl0ZVYW0TXmAYvcFJx8O3gZpj9BLuoD2J2nPoDgUv7OUbF
+	 LHXYmBpCN661QhQfH7osbIpZ/W91wlEjgru8E2d57Q1uLaGKo9+KSWFI/O4T8vXLPHS0d
+	 vJwLUhFl76kMzRcxg431cizP2AyxaC5ZOz1zbBH+KHA1irGNTWpH6fUZZWm0v2rp15A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=RnX6EFjF;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J38vadfN;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F33F606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F33F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6076A606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6076A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=RnX6EFjF
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so51635a12.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:43:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J38vadfN
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92109408212so2105546d6.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:46:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796928206; x=1797533006; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:user-agent:references
-         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1DrmUXEmZUVPmaQ+GrVKTLAMyCeiHlaCY+YozOssupU=;
-        b=RnX6EFjF8Pux6d3RJ9GnnfcQ6DfT0Fqk3sTKONVGxeuMfH9sSofs/fAHEGMEuJ0fPV
-         WB09Ub2Pky6PB+Im8I9fZlAqEWfSQQHBnZJBljP64cYuah2Ia4XkL1mPLWk9EwcLfJy7
-         oHeNT8M713GSfdAAtiClSbfrRLtew+9H0DHAJvpya0vH6/3RdoYHiEGo/Di4Ot0JMHBV
-         mhkEv9ki/VLjjbyxLZoad8bUA/QgiKFjoqMNjkYI0o1PiU8TMJYSCOF2Br58g5Xba5W+
-         38Xk7QLtMlm8cKeFRhvBffCorfol3o/IJPFPt1mbSfJm2/2zDkKTGzQjPalyWn/6Ymi0
-         Nixw==
+        d=google.com; s=20260707; t=1796928411; x=1797533211; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KOuocXtAXmqQvM8FW1LI22D7zBu6ZlyjggUnOML9zt4=;
+        b=J38vadfN/jKu/DxamqHfBBpV3phrXWbCKFjE5xNEr7440uULVsvkCDwxsBPT9bQvGz
+         Z7cRCpC+qB/vdWYvUNJ5VMOTIBUs8MGCsul+CKUxyj+L5ovQd4tbJvBNYcJGagKRBv+h
+         tD8+HSltF09GjUj7NUDFGUNUrgTKY4p3d/gZnrXG33/MzSJHpdQuCDbKEVsqdpf2TdFJ
+         Q0FHzViWi5J/tzH7iMEEcSWPEKdeOdLRCGSVwSo7hQf8pvRfyGGdUZqBYusmxKE8ZfMs
+         vX4B9hCZiPpPts6m7n6hlrTWE18mljgZCO4rc5ZsFDOeEy53p7faiDQoWXawXBVujA8O
+         8qmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928206; x=1797533006;
-        h=content-type:mime-version:message-id:date:user-agent:references
-         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1DrmUXEmZUVPmaQ+GrVKTLAMyCeiHlaCY+YozOssupU=;
-        b=aK/OkEHkd8nAmPtv9QjWp2pp1Y6b2Np6GaMJSOuC0QrLru2hi54qnlJTrk48NU44NU
-         YBdSSozUV+M9Q5AKeEg0xSFDhbpIlgHHDyLX5/ziw/WZr8iD5G35aotGKEPy8KBPI61j
-         5Wd0BL1tvpAgn9E26eETzlI/J3nhn4URUJEHdPgdv8rL38OVCzcjH8DJvKwm0JiOtnNO
-         L5i6ixBUnfsG9Om0Bgv0I4rOTuHjqTAPFyB5bOQ5Pz342cuL2SbQnPN/ZyQDOp1GTM69
-         a8mLVg0H/Qo30Rlj67Fa44LfnOvp9xxKNiJhvRZOy6JYdVtQsFq1qrDDbahZ736IJ7fc
-         3Wuw==
-X-Forwarded-Encrypted: i=1; AL+hErGGCYJdN0nhInoZ8+ow6S4iRkmbOxDN5g4QeDcnq6qYAV2ZJ91P8xkR5q/hfdNnpfMN1SO1vP8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiRlKQTkQqwL1EtXS6CoB9UxBkSLnZwhQWSqE4SAF0nScD5k0+
-	dZlj/Wp+HeLb/JVEzCtMXOXTIaGhrB+GJ7nJUvKBo9H0q02e+JOs9cB4+aKoVorybVA=
-X-Gm-Gg: AZFdTZfKvZJWuGh0n/mchJUAK4T/393Grke1edyVnIv/6RhWtN8zTdp0Zad4CQRP5jX
-	BBhDEaHmhSkXUyifCyTXkjigTA+quaF+axIY0F1sgrTO9sVCLDgWJKYs9a8ZOsHa2btO7AU4DAo
-	AtSQwVqwa970XogKWM8JrLp2slms0oK3uFEi/Fxdx4bpQbVdrRBAI/dh/Lolnx7oEVHCZJDIAgJ
-	/MRxLg3T3xccd950ZrA34xe9AKpry8jmmqMxiY1y9vXExAWiFldpSQAwEEY8k5WLbQi9u0MeKbM
-	vGxj/tK+7nI5yjr2UBNp3RWijSI/dy/e3OOFVhvNE3i3G7XI3pFnUHkdY1RJUVTdF51pQSB//FQ
-	/1TJCyGXiG6ZYsEJO3t+DaiVtbJp0Hbb7BvxxaYcY6lboYLWckhe1xj8AOxLgdxvL09WGxARkyQ
-	7tLtr7W4wY+kdSgI93dgxZ3MTEFLyFLbS65FroLhNBxeNIM+Jo53HJ4tLLFR8SpVvPoNi1yOznz
-	Gp0KrtFsCFqJzHfr86FHoffFEZT4Snn3qSWNr8g6De7TNJTMAaToy1/TgJhLWjqzKFi7ZcTXATK
-	4VcF10ENOA185CKXzcBi
-X-Received: by 2002:aa7:d14a:0:b0:6bd:69a:6290 with SMTP id 4fb4d7f45d1cf-6c16c7bcc20mr142048a12.33.1796928206446;
-        Thu, 10 Dec 2026 10:43:26 -0800 (PST)
-Received: from cloudflare.com ([2a09:bac6:506a:2432::39b:cd])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046ae47sm89607a12.16.2026.12.10.10.43.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:43:26 -0800 (PST)
-From: Jakub Sitnicki <jakub@cloudflare.com>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: bpf@vger.kernel.org,  "David S. Miller" <davem@davemloft.net>,  Eric
- Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo
- Abeni <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon
- Horman <horms@kernel.org>,  Alexei Starovoitov <ast@kernel.org>,  Daniel
- Borkmann <daniel@iogearbox.net>,  Andrii Nakryiko <andrii@kernel.org>,
-  Eduard Zingerman <eddyz87@gmail.com>,  Kumar Kartikeya Dwivedi
- <memxor@gmail.com>,  Martin KaFai Lau <martin.lau@linux.dev>,  Song Liu
- <song@kernel.org>,  Yonghong Song <yonghong.song@linux.dev>,  Jiri Olsa
- <jolsa@kernel.org>,  Emil Tsalapatis <emil@etsalapatis.com>,  Ihor
- Solodrai <ihor.solodrai@linux.dev>,  Shuah Khan <shuah@kernel.org>,
-  Sechang Lim <rhkrqnwk98@gmail.com>,  Michal Luczaj <mhal@rbox.co>,
-  Mattia Meleleo <mattia.meleleo@coralogix.com>,  Kuniyuki Iwashima
- <kuniyu@google.com>,  linux-kernel@vger.kernel.org,
-  netdev@vger.kernel.org,  linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev> (Jiayuan Chen's
-	message of "Wed, 9 Dec 2026 17:44:59 +0800")
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
-User-Agent: mu4e 1.14.1; emacs 30.2
-Date: Thu, 10 Dec 2026 19:43:24 +0100
-Message-ID: <87ld5xugc3.fsf@cloudflare.com>
+        d=1e100.net; s=20260707; t=1796928411; x=1797533211;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KOuocXtAXmqQvM8FW1LI22D7zBu6ZlyjggUnOML9zt4=;
+        b=l/6Gj0/5A1rZXuV9YRMRYsQwBn2L1pj+KJ90MFnv7Iu3BZzNclE/VGmq9n7Bt5HjIx
+         hK9NnDWizKPpKF5+1bVhXXxeG15Y9yTfwp1KMxE4RO+Jhf8rOKqcNNwWEMXrBqWy1lyd
+         MCcSpGytUZLxPX+7E3/4A7BvL0kZb/H9uU4+uTHsIXwJ9kwFIWnNly8DNq6yWQOx1wqr
+         PG030UGFu4c27yxnYoDsczsp/kCrX4nAB/nCIix5U8Bt/Gg7dNQy7J5W2Xy/xddrIwGN
+         DWorHKrzCpHvn81aS0pCS0e6sLSx5TKNI2zBDmdiRspgeumMNMBJLqLRfWV1uDPLV6uh
+         RoOA==
+X-Forwarded-Encrypted: i=1; AL+hErFi3ewGH6E5Z6n7ostJ9mPb3QyEQ9IGR0vG7d0q9p34Di4XBCTX8hWuAehFihbYirdeHwWjzuk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvJ6Gsml22Gn88hJ53W9/XsIMN7VB1K1C90NcFAxjY687GbNvJ
+	UFT9sOaKnsrlhYDIkFWJB/wAucuL6Zicoe4VOWAJGq6r5/mmG8cSUgBMUqu9aSSyhUsSJbaX416
+	mt8GA6HrlcA==
+X-Received: from qvuj16.prod.google.com ([2002:a05:6214:330:b0:91e:9e07:831])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2386:b0:921:d305:b4ec
+ with SMTP id 6a1803df08f44-923c36d438fmr118218046d6.51.1796928410939; Thu, 10
+ Dec 2026 10:46:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:46:50 -0500
+In-Reply-To: <20261210093209.jxCw-8NH@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,35 +77,41 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+References: <20261203-hsr_ptp-v14-2-1511ffd4c362@linutronix.de>
+ <179640694996.3146.70057174470778615@kernel.org> <20261207111744.6dw8MZfO@linutronix.de>
+ <willemb.34904d089207c@google.com> <20261210093209.jxCw-8NH@linutronix.de>
+Message-ID: <willemb.1346d36c8ced@google.com>
+Subject: Re: [PATCH net-next v14 2/8] hsr: Use skb_clone() while adding the
+ HSR header
+From: Willem de Bruijn <willemb@google.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, j-rameshbabu@ti.com, 
+	andrew+netdev@lunn.ch, danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net, 
+	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com, pabeni@redhat.com, 
+	praneeth@ti.com, pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, 
+	vigneshr@ti.com, willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com, 
+	edumazet@kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 09, 2026 at 05:44 PM +08, Jiayuan Chen wrote:
-> The stream parser of sockmap keeps producing bugs, and the fixes for
-> them keep uncovering new ones [1]. A verdict prog works without a parser.
->
-> Mark BPF_STREAM_PARSER as BROKEN, so it can't be enabled anymore.
-> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
-> as it does today on a kernel built without the option. The rest of
-> sockmap is not affected.
->
-> The code is left in place and will be removed in bpf-next.
->
-> There is no Fixes tag on purpose. This does not need to be backported,
-> older kernels can keep the parser as it is.
->
-> In selftests, remove sockmap_strp, which only tests the parser, and the
-> parser cases of sockmap_basic, sockmap_listen and test_sockmap. The
-> redirect tests of sockmap_listen and test_maps keep running with the
-> verdict prog only.
->
-> [1] https://lore.kernel.org/bpf/DNATQZRSALHZ.3VEYGIOVIMDFN@gmail.com/
->
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
-> v1 -> v2: Fix CI failure.
-> ---
+Sebastian Andrzej Siewior wrote:
+> On 2026-12-09 19:30:34 [-0500], Willem de Bruijn wrote:
+> > Any ordinary, unprivileged UDP/TCP/raw socket sending
+> > non-PTP traffic over hsr0 can enable SO_TIMESTAMPING with
+> > SOF_TIMESTAMPING_TX_HARDWARE
+> > 
+> > Since this path already owns a private skb_shared_info after
+> > skb_cow_head(), clear the timestamp bits whenever the clone has no owner:
+> > 
+> >         if (!skb->sk)
+> >                 skb_shinfo(skb)->tx_flags &= ~SKBTX_ANY_TSTAMP;
+> 
+> I see. I kept this as-is. Later in the series the cloned skb gets a
+> socket assigned. At that point I added a removal of the timestamp bits
+> if the socket is missing.
 
-That's definitely fine by me.
+If this is only an issue in the middle of this series, not at the end,
+then it is a less serious concern.
 
-Acked-by: Jakub Sitnicki <jakub@cloudflare.com>
+Still, when respinning, preferable to not have this broken at any
+bisection point.
