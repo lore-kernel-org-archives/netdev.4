@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873891;
-	b=OflMui+UEnnob7kGo5NpQ+IEyhU4IV7lhD/mUvjwjtaR/SpHYn0nNBphuHfWI057+sMr
-	 K1HZQ9YwiEjqcdbcVjdg4i78YFK74M1KACZ/dK00ma/I6nNIcq8VbtXMVpxOP6s/8qPJ8
-	 EaQCSJlQndeKY7Y5MjHnH891BqTiKvsqlrhp9OT9UovDZcfTfAXd0yI+wkO5zjz3pFLIW
-	 xcO0IUQM0dQjNxnfN/O1jg3h7mRKLqMg+Y7VTQEbWzWa7sPB1oC6bT8HUOi2cXRT+BbjW
-	 ttpjr9SEFG4mkuNexCkiyfFALRzKF7W25+mRMBTVX1t0y1zZmdgs9Pvqe/XQrr6XQag==
+	t=1796873892;
+	b=vigkUczC8xNndTlVwvXTr/8+nH6I6i6eQ6B8exxFO/uOHnNkLXLUmvgfZnUjjyuwLhO4
+	 hFcaIt9oSyTvEtPqiXWGbLH/VUSqNnIGFfsUsA0ZPrRib9YWfT8PUIRS8LbUyW9IcDGJH
+	 1a7Nx5BoKy2jzM7BA0XGqfflxaDm1xTPkYpcJkGtedCl3iNxNpOqoe2cjLAhMWBNWwZ47
+	 AL6Tvm1GnBiNkHCtGEmMhiNTKkstoWa4Z/CynR090vLcGcvk2anjc/7zr+2lBe+CMFnf/
+	 p6u8S3YfaHfMCFHDnr7oYBliLFOdwD01BKRNm+/+pxd0F98Qat94rh3WSwJTS4/6Rkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873892;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rj9NYojnJhD0PxTSuAOT3yfUy5Uqblmsdrh5Y037APg=;
-	b=Dz0xucEiIAU+RyHCnAkcVc9++RlT9qr+etuNkda+K93I4HPHQBkw0y2BEO1Q6LHGrhyJ
-	 biUnUlz4keaXlRISn2bEXP84Svrun6+ue5d+MUz+GOkEEgYhcQTDXdQMsLjM0TGa0YNgb
-	 tMzjJa9r6Dn9gaKhVIC7ageB+Y49yeRUTi+GM2/ZCQMkE3bx+Wr4OjtDakps/koZlDPcS
-	 EVlJEZhPZnQNdWwMrfBk+miiMP5r2o9E2R9GgzlKgwK3qkgrpqTjXjj7apMJHfNLbCtBA
-	 7FQQ0SMkfK6WHw0Qct1w9P+bIBiCYNqIkmgM2x8534KTIH3q7jyz7Fq7VmCOgNJVkCg==
+	bh=ge5m9Y0bKdTDebi+qB9AptxeT73lK1hoz5iJJicUKR0=;
+	b=rceWzPiP2CiufjbI7aDoIxPMjhRSaDG9Ht4Ntx7RrkQXOSSZVzaPhiwJvj6AaUnJyraZ
+	 CG5ULPZ5MOLXcR1dHyu3gcp5ihrv7HqxxkgJubyouSw0Ca1wYs65Wliqhb63Mu1fD3d9q
+	 c16UFkPhoJSDfYCphgq1KBJfw+5h5NLdXEZgzqE2LJUiiF2lSPmc1pJl+WtgkQH3UNrP6
+	 nffM/lyq+anyNy3yZJqhLL17ixhQ8RD6AhEKHot3vm/+7WhgH2MGI6awX5pdbM77vKe7p
+	 OD1ZtraGWOD69Vf1jrfpr32Mu7kiCnorcqOSRFSmpMSWrMua7FKKsDyJ/fqTSB70gmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh4fULMv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qiqdyr7d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D834606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B96606A32D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh4fULMv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA301F00936;
-	Thu, 10 Dec 2026 03:38:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qiqdyr7d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DBC21F0092B;
+	Thu, 10 Dec 2026 03:38:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796873890;
-	bh=rj9NYojnJhD0PxTSuAOT3yfUy5Uqblmsdrh5Y037APg=;
+	s=k20260515; t=1796873892;
+	bh=ge5m9Y0bKdTDebi+qB9AptxeT73lK1hoz5iJJicUKR0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Eh4fULMvQlI7z79xGMSQR0xjpVVaCGed4eOfRcVUAWJ7dd0KvfVVt/jnzCtBa6H9x
-	 n8XNRJbvUbujrgslF9JIiIYDKgPvap9RTGKV/FbRnajT972NlEpEc8Mik8ggCJ45uj
-	 uV2/csiSRWSs9OERtZ6FAFVcS8UTdhMTNIt3/mn2jcuX8Z2mMjbOig4T8lmodqBcYj
-	 vcld4iWVnhOD9ig5tPAAfWugYc12AU+sjtlSsgoFmmtpH2J0HP0JEg4tUxeL0h0Lq3
-	 Pl2mN3TdQnzn4X0baQb79+VajhoSUrpuOnFsIJD6KaaKRqrWIL9Tri03K4NxC9aKgX
-	 UmEDeVOGqc2DQ==
-Subject: Re: [PATCH net-next 2/3] net: stmmac: xgmac: collect TX timestamps in
- the timestamp interrupt handler
+	b=Qiqdyr7dbXndj4Ro2lM0aAhLOixePd/ySTiMrECc07XwD8dD7kyRyKHOtr7Fx4f9H
+	 mt3jNoaI6dSDODk29dIqAqF7jSQYV4jCAC3CIDqXMmkNYN4fM7Qgjd49SJUMJf0rHA
+	 SbLppFhSF6hZ4PNJBT4uI2SGCFwqfU6TrbRVedB8cxU5Qmk0px/DT0tjiy5+auO+6e
+	 mae/6OO1d7InVYTOwqIKzjIaicuS+hDvSPsyJOkJakf8AZaNdxr16FXTJipvSnddOe
+	 muCZx50qQqPPxzN70ZzA3adJxRd14hrJeXONjD05vAFlGkgcaI8qOdXZnwxtkbv8At
+	 YzYWh1ANG/qHA==
+Subject: Re: [PATCH net-next 3/3] net: stmmac: xgmac: enable the timestamp
+ interrupt for external timestamps
 From: netdev-bot+sashiko@kernel.org
 To: jjc@jclark.com
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  muhammad.nazim.amirul.nazle.asmade@altera.com, rohan.g.thomas@altera.com,
  netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Thu, 10 Dec 2026 03:38:09 +0000
-Message-ID: <179687388934.3148.6963013045124008222@kernel.org>
-In-Reply-To: <be42fb213842b0e3dab92cfefb8a3a238c559ead.1796744156.git.jjc@jclark.com>
-References: <be42fb213842b0e3dab92cfefb8a3a238c559ead.1796744156.git.jjc@jclark.com>
+Date: Thu, 10 Dec 2026 03:38:10 +0000
+Message-ID: <179687389093.3148.8654486438985964993@kernel.org>
+In-Reply-To: <48d549481bd38de9be4cf9f5f05ede6274ba8d2b.1796744156.git.jjc@jclark.com>
+References: <48d549481bd38de9be4cf9f5f05ede6274ba8d2b.1796744156.git.jjc@jclark.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,243 +79,259 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In dwxgmac2_timestamp_status()
-  (drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c), when the…
-- [Medium] This patch adds a second caller of
-  dwxgmac2_timestamp_status(): dwxgmac2_take_tx_timestamp(), on TX…
-- [Medium] net: stmmac: stale TX timestamps remain in hw->tx_ts across
-  teardown paths
-- [Low] Two new comments overstate what ts_status_lock covers.
+- [Medium] After a hardware re-init, nothing restores XGMAC_TSIE.
+- [Medium] Enabling TSIE in stmmac_enable() races with an in-progress
+  smtg_crosststamp() (dwmac-socfpga).
+- [Low] The commit fixes a user-visible bug but has no Fixes: tag and
+  does not say whether it targets net or net-next.
+- [Low] Nothing clears XGMAC_TSIE when the interface is closed with an
+  EXTTS channel still enabled.
+- [Low] In stmmac_enable(PTP_CLK_REQ_EXTTS, on=1), the result of `ret =
+  readl_poll_timeout(ptpaddr + PTP_ACR, ..., !(acr_value &…
+- [Low] Clearing TSIE in stmmac_enable(off) does not synchronize with a
+  timestamp ISR that is already running.
 
 --
 
-net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt handler
+net: stmmac: xgmac: enable the timestamp interrupt for external timestamps
 
-With this patch, the XGMAC timestamp interrupt handler reads a waiting TX
-timestamp from the MAC and puts it in a 16-entry kfifo, so the interrupt no
-longer stays asserted. On TX completion, the TX path takes the held
-timestamps in capture order and reads the MAC itself only when none is held.
-A new ts_status_lock serialises the status register reads and protects the
-queue.
+On XGMAC cores, this patch has stmmac_enable() set XGMAC_TSIE in
+XGMAC_INT_EN when an external timestamp channel is enabled, and clear it
+when the channel is disabled. It also moves the aux_ts_lock unlock so the
+lock now covers the FIFO clear poll and the interrupt mask update.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index 08aead9989414..d5bdc66376568 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-
-[ ... ]
-
-> @@ -1159,6 +1165,11 @@ static int dwxgmac3_rxp_config(void __iomem *ioaddr,
->  	return ret;
->  }
->  
-> +/* A read of the timestamp status register clears the timestamp interrupt
-> + * status, so the interrupt handler and the TX path both read it here, with
-> + * ts_status_lock held. smtg_crosststamp() reads it only while the interrupt is
-> + * disabled.
-> + */
+> On an XGMAC core, external timestamp events are not delivered after
+> being enabled with the PTP_EXTTS_REQUEST ioctl.
 
 [Severity: Low]
+This fixes a user visible bug, but the commit has no Fixes: tag. It also
+doesn't say whether it is meant for net or net-next. Should one be added?
 
-Are these comments accurate? In common.h, the comment on ts_status_lock says
-it "serialises the reads of the timestamp status register". This comment
-says smtg_crosststamp() "reads it only while the interrupt is disabled".
+On XGMAC, stmmac_ptp_register() advertises n_ext_ts from
+dma_cap.aux_snapshot_n, and PTP_EXTTS_REQUEST returns success. Even so, no
+events were ever delivered.
 
-smtg_crosststamp() in dwmac-socfpga.c reads XGMAC_TIMESTAMP_STATUS without
-taking ts_status_lock:
+This patch depends on an earlier patch in the series, "net: stmmac:
+xgmac: collect TX timestamps in the timestamp interrupt handler". That
+patch's message says enabling TSIE without it causes an interrupt storm
+while ptp4l is transmitting. The two earlier patches in the series have no
+Fixes: tag or backport notes either.
 
-	ret = readl_poll_timeout(priv->ioaddr + XGMAC_INT_STATUS, v,
-				 (v & XGMAC_INT_TSIS), 100, 10000);
-    ...
-	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK,
-				 readl(ioaddr + XGMAC_TIMESTAMP_STATUS));
+Could the dependency be stated, so a stable backport doesn't take this
+patch on its own?
 
-A disabled interrupt only keeps the IRQ reader out. The TX path reader,
-dwxgmac2_take_tx_timestamp()->dwxgmac2_timestamp_status(), reads this
-clear-on-read register whether or not TSIE is set. A TX completion during
-PTP_SYS_OFFSET_PRECISE can therefore clear TSIS before smtg_crosststamp()
-sees it, and smtg_crosststamp() then fails with -ETIMEDOUT.
-
-That race already existed, because the old dwxgmac2_get_mac_tx_timestamp()
-polled XGMAC_TIMESTAMP_STATUS in the same way. The new comments, however,
-describe a locking guarantee that the code does not provide.
-
-Could the two comments be reworded to match what ts_status_lock actually
-covers?
-
->  static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
->  {
->  	struct mac_device_info *hw = priv->hw;
-> @@ -1170,6 +1181,18 @@ static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
->  
->  	status = readl(ioaddr + XGMAC_TIMESTAMP_STATUS);
->  
-> +	/* A waiting TX timestamp holds the interrupt asserted until it is read:
-> +	 * read it and keep it for the TX path.
-> +	 */
-> +	if (status & XGMAC_TXTSC) {
-> +		ts = readl(ioaddr + XGMAC_TXTIMESTAMP_NSEC) & XGMAC_TXTSSTSLO;
-> +		ts += readl(ioaddr + XGMAC_TXTIMESTAMP_SEC) * 1000000000ULL;
-> +
-> +		if (kfifo_is_full(&hw->tx_ts))
-> +			kfifo_skip(&hw->tx_ts);
-> +		kfifo_put(&hw->tx_ts, ts);
-
-[Severity: Medium]
-The only place hw->tx_ts is emptied is dwxgmac2_core_init(), which runs
-from stmmac_hw_setup() on open and resume. The queue carries no packet
-identity, so the TX path depends on each held entry being taken by
-exactly one completing timestamped packet. Can entries be orphaned by
-paths that drop in-flight packets, or stop taking timestamps, without
-going through stmmac_hw_setup()?
-
-A few candidates:
-
-- stmmac_xdp_set_prog() calls stmmac_xdp_release(), which frees the
-  pending TX buffers with free_dma_desc_resources(), and then
-  stmmac_xdp_open(), which restarts the DMA without calling
-  stmmac_core_init().
-
-- stmmac_xdp_enable_pool() and stmmac_xdp_disable_pool() call
-  stmmac_disable_tx_queue(), which frees the queue's pending
-  descriptors with __free_dma_tx_desc_resources().
-
-- stmmac_tx_err() stops the TX DMA and frees the pending skbs with
-  dma_free_tx_skbufs().
-
-- stmmac_hwtstamp_set() with HWTSTAMP_TX_OFF clears priv->hwts_tx_en
-  while timestamped frames can still be in flight. Their captures are
-  still moved into hw->tx_ts by dwxgmac2_timestamp_status(), but
-  stmmac_get_tx_hwtstamp() and stmmac_xsk_fill_timestamp() return early
-  when priv->hwts_tx_en is clear and never take them.
-
-- stmmac_xsk_request_timestamp() sets TTSE without checking
-  priv->hwts_tx_en, so with AF_XDP TX metadata and hardware TX
-  timestamping off, every requested frame leaves an entry behind.
-
-In each case the leftover entries sit at the head of hw->tx_ts, and
-dwxgmac2_take_tx_timestamp() hands them to the next timestamped
-packets. From then on every TX timestamp is attached to the wrong
-packet, with no error reported, until the interface is closed and
-reopened. ptp4l and SO_TIMESTAMPING users would see consistently
-shifted timestamps rather than missing ones.
-
-Should hw->tx_ts also be reset on these paths, for example wherever the
-TX descriptors are freed and when priv->hwts_tx_en changes? And should
-the XSK request path check priv->hwts_tx_en before setting TTSE?
-
-[Severity: Medium]
-
-When hw->tx_ts is full, this drops the oldest held timestamp. Can that
-attach timestamps to the wrong packets?
-
-For each timestamped packet that completes, the consumer takes the entry at
-the head of the queue, so it depends on a strict in-order 1:1 pairing:
-
-stmmac_get_tx_hwtstamp()
-  stmmac_get_mac_tx_timestamp()
-    dwxgmac2_get_mac_tx_timestamp()
-      dwxgmac2_take_tx_timestamp()
-        kfifo_get(&hw->tx_ts, ts)
-
-The later patch in the series sets XGMAC_TSIE in stmmac_enable() while an
-EXTTS channel is on. After that, the interrupt handler moves every capture
-into the 16-entry queue straight away.
-
-Suppose 20 timestamped frames P1..P20 are sent before stmmac_tx_clean()
-runs. Captures T1..T4 are discarded and P1..P16 get T5..T20. P17..P20 find
-the queue empty, busy-poll for 10ms each in softirq, and return -EBUSY.
-
-The wrong values reach SO_TIMESTAMPING users, ptp4l and XSK tx metadata
-with no error reported.
-
-Before this patch, the MAC's own TX timestamp FIFO kept the oldest entries
-and dropped new captures, since TXTSSTSM is never set. Overflow then gave
-either correct timestamps or missing ones.
-
-Would it be better to drop the new capture when the queue is full, as the
-hardware does?
-
-> +	}
-> +
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
+> index 062fd26eded57..0b8b65c42324c 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
 
 [ ... ]
 
-> @@ -1212,21 +1236,38 @@ void dwxgmac2_timestamp_interrupt(struct stmmac_priv *priv)
-
-[ ... ]
-
-> -static int dwxgmac2_get_mac_tx_timestamp(struct mac_device_info *hw, u64 *ts)
-> +/* Take the oldest TX timestamp. Read the MAC only when none is held, to keep
-> + * them in the order they were captured.
-> + */
-> +static bool dwxgmac2_take_tx_timestamp(struct stmmac_priv *priv, u64 *ts)
->  {
-> -	void __iomem *ioaddr = hw->pcsr;
-> -	u32 value;
-> +	struct mac_device_info *hw = priv->hw;
-> +	unsigned long flags;
-> +	bool found;
+> @@ -229,14 +230,22 @@ static int stmmac_enable(struct ptp_clock_info *ptp,
+>  		} else {
+>  			priv->plat->flags &= ~STMMAC_FLAG_EXT_SNAPSHOT_EN;
+>  		}
 > +
-> +	spin_lock_irqsave(&hw->ts_status_lock, flags);
-> +	if (kfifo_is_empty(&hw->tx_ts))
-> +		dwxgmac2_timestamp_status(priv);
+>  		netdev_dbg(priv->dev, "Auxiliary Snapshot %d %s.\n",
+>  			   rq->extts.index, on ? "enabled" : "disabled");
+>  		writel(acr_value, ptpaddr + PTP_ACR);
+> -		mutex_unlock(&priv->aux_ts_lock);
+>  		/* wait for auxts fifo clear to finish */
+>  		ret = readl_poll_timeout(ptpaddr + PTP_ACR, acr_value,
+>  					 !(acr_value & PTP_ACR_ATSFC),
+>  					 10, 10000);
+> +		/* On XGMAC a TX timestamp also asserts the timestamp interrupt,
+> +		 * so enable it only while an external timestamp channel is
+> +		 * enabled.
+> +		 */
+> +		if (priv->plat->core_type == DWMAC_CORE_XGMAC)
+> +			stmmac_mac_irq_modify(priv, on ? 0 : XGMAC_TSIE,
+> +					      on ? XGMAC_TSIE : 0);
 
 [Severity: Medium]
+Is TSIE restored when the hardware is re-initialized? This
+read-modify-write is the only place XGMAC_TSIE gets set.
 
-This adds a caller of dwxgmac2_timestamp_status() on TX completion, and the
-call is not gated on XGMAC_TSIE. When STMMAC_FLAG_EXT_SNAPSHOT_EN is set,
-the helper also drains the auxiliary snapshot FIFO:
+On resume, stmmac_resume()->stmmac_hw_setup() resets the DMA (SWR) and
+then calls stmmac_core_init(), which overwrites the interrupt enable
+register:
 
-dwxgmac2_timestamp_status() {
+drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c:dwxgmac2_core_init() {
     ...
-	if (!(priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) ||
-	    !priv->ptp_clock)
-		return;
-    ...
-	acr = readl(priv->ptpaddr + PTP_ACR);
-    ...
-		stmmac_get_ptptime(priv, priv->ptpaddr, &ts);
+	writel(XGMAC_INT_DEFAULT_EN, ioaddr + XGMAC_INT_EN);
     ...
 }
 
-Two paths write that state: stmmac_enable() for PTP_CLK_REQ_EXTTS, and
-smtg_crosststamp() in dwmac-socfpga.c. Both serialise on priv->aux_ts_lock.
-This path holds only ts_status_lock, and it can't take the mutex from
-softirq.
+XGMAC_INT_DEFAULT_EN is only XGMAC_LPIIE | XGMAC_PMTIE. The PTP clock
+stays registered and STMMAC_FLAG_EXT_SNAPSHOT_EN stays set, so userspace
+still sees the EXTTS channel as enabled.
 
-Can it race with a cross-timestamp like this?
+For PTP, stmmac_resume() only calls stmmac_init_ptp_clk_freq(),
+stmmac_init_timestamping() and stmmac_setup_est(). None of them check the
+flag.
 
-CPU0 (TX completion)
-dwxgmac2_take_tx_timestamp()
-  dwxgmac2_timestamp_status()
-    status = readl(ioaddr + XGMAC_TIMESTAMP_STATUS);  /* ATSNS > 0 */
-    STMMAC_FLAG_EXT_SNAPSHOT_EN check passes
+dwxgmac2_timestamp_interrupt() only handles events when the bit is set:
 
-CPU1
-stmmac_enable(EXTTS off)
-  clears STMMAC_FLAG_EXT_SNAPSHOT_EN and PTP_ACR
-smtg_crosststamp()
-  sees the flag clear, sets ATSEN0, clears the FIFO, toggles GPO0
+	if (readl(ioaddr + XGMAC_INT_EN) & XGMAC_TSIE)
+		dwxgmac2_timestamp_status(priv);
 
-CPU0
-    acr = readl(priv->ptpaddr + PTP_ACR);  /* sees ATSEN0 */
-    stmmac_get_ptptime()   /* pops the cross-timestamp's snapshot */
-    ptp_clock_event()      /* spurious EXTTS event for channel 0 */
+Wouldn't an enabled EXTTS channel then silently stop delivering events
+after suspend/resume? That is the symptom this commit sets out to fix.
 
-smtg_crosststamp() then reads ATSNS as 0, never updates *device, and still
-returns success.
+There is also a related pre-existing issue that affects all cores. The SWR
+is expected to clear PTP_ACR as well, and nothing restores the channel
+there either.
 
-Also, the flag is changed with non-atomic |= and &= under aux_ts_lock, but
-read here without READ_ONCE().
+Would it work to re-apply the EXTTS state (ACR channel and TSIE) after
+stmmac_hw_setup()? Another option is for dwxgmac2_core_init() to set TSIE
+based on STMMAC_FLAG_EXT_SNAPSHOT_EN.
 
-The same lockless pattern is in the series' IRQ path and in the GMAC4
-timestamp_interrupt(). This patch adds another context that follows it.
+[Severity: Medium]
+Can enabling TSIE here race with a smtg_crosststamp() in dwmac-socfpga.c
+that is already running?
 
-> +	found = kfifo_get(&hw->tx_ts, ts);
-> +	spin_unlock_irqrestore(&hw->ts_status_lock, flags);
+The comment above dwxgmac2_timestamp_status() says "smtg_crosststamp()
+reads it only while the interrupt is disabled". Nothing enforces that.
+smtg_crosststamp() checks the flag without holding aux_ts_lock. It also
+drops aux_ts_lock before it triggers and polls for the snapshot:
 
-[ ... ]
+drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c:smtg_crosststamp() {
+	if (priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN)
+		return -EBUSY;
+
+	mutex_lock(&priv->aux_ts_lock);
+    ...
+	/* Release the mutex */
+	mutex_unlock(&priv->aux_ts_lock);
+    ...
+	ret = readl_poll_timeout(priv->ioaddr + XGMAC_INT_STATUS, v,
+				 (v & XGMAC_INT_TSIS), 100, 10000);
+    ...
+}
+
+PTP_SYS_OFFSET_PRECISE calls the crosststamp without any PTP core lock,
+and PTP_EXTTS_REQUEST only holds pincfg_mux. The two ioctls can therefore
+run at the same time.
+
+The -EBUSY check in stmmac_enable() never sees the internal channel,
+because the mask is cleared before it is tested:
+
+	acr_value &= ~PTP_ACR_MASK;
+
+	if (on) {
+		if (FIELD_GET(PTP_ACR_MASK, acr_value)) {
+
+So this sequence looks possible:
+
+CPU1: smtg_crosststamp()
+    mutex_unlock(&priv->aux_ts_lock);
+
+CPU2: stmmac_enable(EXTTS, on=1)
+    sets STMMAC_FLAG_EXT_SNAPSHOT_EN
+    writes PTP_ACR_ATSEN(index) | PTP_ACR_ATSFC
+    sets XGMAC_TSIE
+
+CPU1: smtg_crosststamp()
+    toggles GPO0
+    polls XGMAC_INT_STATUS for XGMAC_INT_TSIS
+
+CPU2: dwxgmac2_timestamp_interrupt()
+    dwxgmac2_timestamp_status()
+        reads XGMAC_TIMESTAMP_STATUS, which clears TSIS
+        drains the snapshot FIFO
+
+On socfpga, int_snapshot_num is AUX_SNAPSHOT0. With extts index 0, the
+snapshot triggered by GPO0 lands on the same channel.
+
+The crosststamp poll can then time out with -ETIMEDOUT. The internal
+snapshot is also reported to userspace as a PTP_CLOCK_EXTTS event.
+
+The crosststamp pops the same FIFO through stmmac_get_ptptime() under
+read_lock(ptp_lock). That doesn't exclude the interrupt handler's
+read_lock, so a sec/nsec pair could be split between the two readers.
+
+Before this patch TSIE was never enabled on XGMAC, so the interrupt
+handler side of this race is new.
+
+[Severity: Low]
+Should TSIE be unmasked if the readl_poll_timeout() above failed?
+
+ret isn't checked before stmmac_mac_irq_modify(). If the ATSFC clear
+never completes, stmmac_enable() returns -ETIMEDOUT but leaves things
+enabled. ATSEN stays set, the FIFO flush is unconfirmed,
+STMMAC_FLAG_EXT_SNAPSHOT_EN stays set, and now TSIE is unmasked too.
+
+Userspace sees the request as failed and has no reason to disable it.
+Meanwhile the interrupt handler can report stale FIFO entries as EXTTS
+events.
+
+The flag and ATSEN leftovers were already there before this patch.
+Unmasking the interrupt after a failed sequence is new.
+
+Could TSIE be enabled only when ret is 0? Ideally the ACR and flag changes
+would also be rolled back on timeout.
+
+[Severity: Low]
+What clears XGMAC_TSIE if the interface is closed while an EXTTS channel
+is still enabled?
+
+__stmmac_release() calls stmmac_free_irq(), and later
+stmmac_release_ptp()->ptp_clock_unregister(). ptp_disable_all_events()
+only disables EXTTS channels that are routed through pins:
+
+drivers/ptp/ptp_chardev.c:ptp_disable_all_events() {
+    ...
+	for (i = 0; i < info->n_pins; i++)
+		if (info->pin_config[i].func == PTP_PF_EXTTS)
+			ptp_disable_pinfunc(info, info->pin_config[i].func,
+					    info->pin_config[i].chan);
+    ...
+}
+
+stmmac_ptp_clock_ops has .n_pins = 0, so stmmac_enable(EXTTS, 0) is never
+called during teardown. TSIE, ATSEN and STMMAC_FLAG_EXT_SNAPSHOT_EN all
+stay set. Each external edge then latches TSIS, and no handler is left to
+read XGMAC_TIMESTAMP_STATUS.
+
+The MAC IRQ is requested with IRQF_SHARED. If the line is actually shared
+with another active device, could this cause a spurious interrupt storm
+and get the line disabled?
+
+On a dedicated line nothing visible happens. GMAC4 already behaves this
+way, because GMAC_INT_DEFAULT_ENABLE includes GMAC_INT_TSIE.
+
+> +		mutex_unlock(&priv->aux_ts_lock);
+
+[Severity: Low]
+When on is 0, is clearing TSIE synchronized with a timestamp interrupt
+that is already running?
+
+dwxgmac2_irq_modify() only takes hw->irq_ctrl_lock. The interrupt handler
+checks the bit under hw->ts_status_lock instead:
+
+drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c:dwxgmac2_timestamp_interrupt() {
+    ...
+	spin_lock_irqsave(&priv->hw->ts_status_lock, flags);
+	if (readl(ioaddr + XGMAC_INT_EN) & XGMAC_TSIE)
+		dwxgmac2_timestamp_status(priv);
+	spin_unlock_irqrestore(&priv->hw->ts_status_lock, flags);
+}
+
+There is no synchronize_irq() either. A handler that saw TSIE set just
+before the clear can still read XGMAC_TIMESTAMP_STATUS after
+stmmac_enable() has released aux_ts_lock and returned.
+
+Meanwhile, a smtg_crosststamp() that was waiting on aux_ts_lock can
+program ACR, toggle GPO0 and poll TSIS. The handler's late status read can
+then clear the TSIS that smtg_crosststamp() is waiting for, and
+PTP_SYS_OFFSET_PRECISE fails with -ETIMEDOUT.
+
+The window is small. Still, TSIE is used as a gate, and the code that
+writes it and the code that checks it don't share a lock.
+
+>  		break;
+>  	}
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796744156.git.jjc%40jclark.com
