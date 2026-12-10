@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936083;
-	b=RA4AbO75okQozjN3nmcTu1XslHsTDF81RZZ+p5LC1V+S5RIvczD5rzrAEEaPcj4CMz1K
-	 0nnSJoxEe5A1fQ96ltP/8f4DuJY/lSq/gKqiB1xQclPCxT4sbxYDm5HfX8ce6AIIoSsNs
-	 qBi1iNSPbNG7bUIWuQTbfu7723+tiu5we0q/auszAj8TVBXOdLkjQhddC/C5O6B0qBALA
-	 DeOyOLNYhwymccL0yR7vhnvC/y7Yc9uMc4PVYkudRT44Gb615EQoPwEWj09PBM7uQeYAR
-	 bT6rH1hNcxC3Omh7SyZC4Qm0hhGbg5/KgApoFBOOJtmAJERDZNk7dgNOdopPfQAvJRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936083;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=5tTZVMU39HV+DgzkTHrSmBPKB37suH6AuugiPio7rJM=;
-	b=a3u1TyCc/3wvd8T3C66R1sb/ZRrESbqvkvFm8zYAx+eg1/6+A4q86PBvvfU7gVY5zXZc
-	 gHr7Z1HfGuTyHNXNAmJIhuDUY0BXK60cvm2z38X1xHYHRnimnCYQ7XqZn0p6LC+pXrCQL
-	 wB8etJmaH0hDutUJVA7Pntemk7SkrohYP5WE9Tvnyu2VdZCO5ws5TEehjg9S3chlBT9us
-	 nq+5+IZPqeql7ktWQ6aY3jKcVqQHddJZ8NEI9w80CyAtXTjr4dQpS5Vg4MF8TokCtsReY
-	 vT48Loyy4+12Pq/6aJ9KMzV3dvEffQs1AmrbLYW6+TOX/8TfPxOsx30xkY8ISQrxfJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="B/bkTTXP";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796936118;
+	b=p7sENbxx6YmZQUBjEpyBNmDDcSdfDxpRGTC9/nyGDp25Twq/K31qUV2wjcio3Mw2MIiS
+	 +cHFbNwvxj9BwNxKo65QCuajhjjcOEtozqLx2ZGVeJUiXYFH8fxZHl954VFn5oSz4/F7A
+	 uChhHucCcGr0UuCJCa24qnRmQZt1+1MdDTq6yCfvZ9ZHjdi07qdwwPM/f1iXq74f/K/Hi
+	 /kWdkzi6jb3VSHCtqaHUX93fOR7n1q77MJu6WDZnKPlZfA/cwsygYKVeE1j/ao/O/3+k6
+	 NYRT83m72m5xxp4KRuLMYJKcwUNwCZJSEN9xfHoKI7jKSgL8Naj81aC9YyIEW7LoB3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936118;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JiE7RnmSW+E1fv+OvHpGWenhT23LbGjiWzKWJISvXZc=;
+	b=hGQNLNmaz1QwI71NgO7q7tyHz1+uAIHHRA9h0tcU24yvsxk2BzRUcfK3po0zxc3n97MO
+	 sK21d5U+lUtxrMvxfRJEhrJGHC6C2+7spwR9k3LLHj9GmPieAHChcwGdFKiKUaWmfIKZI
+	 yPCNGcF7oP/3sXuMsdw50B+NDnBZSDDyIiHr+ZjQ0QtIBgwtajq/q7IZ/PfjP1qMPJo7z
+	 pytN6h0MTk1CTQCIZnLpg1VIfxQW0dwMUh2eINRWxFwWUCYSGRd12A5IXFdXZrdINoTa6
+	 h4qG9OqMK1oMMrlwYsG4Hc20V0GMnCgJDOwdkW8CuPhJTbWe8mm5GHZZdcd+hbnoEfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kaTbLToy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC454606A33A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:54:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC454606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491FF606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491FF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B/bkTTXP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796936081;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5tTZVMU39HV+DgzkTHrSmBPKB37suH6AuugiPio7rJM=;
-	b=B/bkTTXPElryPg59KOnRzipynlgCFUusqQbp3ddJqYbIGLdorAl+qvTU0ruRNuLecYvr+n
-	TnTWLrZPUZSNZKV29nweCDOV7zsY5G9ebM1M4MBhs4XRt0IdO1Kv/uuJUkC4zZ5suGrRTc
-	b1Zg4U2pcTkkFUgMb5RxkS5FSfwm8vY=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-167-eHq5-JqbMbWmV3ZgsUrcMA-1; Thu,
- 10 Dec 2026 20:54:35 +0000
-X-MC-Unique: eHq5-JqbMbWmV3ZgsUrcMA-1
-X-Mimecast-MFC-AGG-ID: eHq5-JqbMbWmV3ZgsUrcMA_1796936074
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4D9B0195604B;
-	Thu, 10 Dec 2026 20:54:33 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7AA8C1956086;
-	Thu, 10 Dec 2026 20:54:32 +0000 (UTC)
-Date: Thu, 10 Dec 2026 15:54:31 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] vhost, vduse: honor IOCB_NOWAIT
-Message-ID: <20261210205431.GB401640@shajnocz.csb>
-References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kaTbLToy
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so3320a12.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:55:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796936117; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VW090FI0znkteFXtJygpOlA2O8bc/extBSPxq/JK9uyx6U/vfl6ywEtDrvE21uXf2Z
+         q5lIWwIPnodwVUJw/yZVAonj+KaukZcWpfmC40Vfy3+b3aPybhgiWFyIsdHHby7GhCM1
+         wUq4+ilOdZCTZvjbj6iUe9MSr/qE8Wpt7HVrW0vzs9F2VRNoFZNaQO+3kp2Kw3A9kxu6
+         r15SxXHpEGNa4Qse2QbT8yw1WUxNTkCYiy73SlIl140Qir4CmF1jH2LLEBAmVLFYBulY
+         VxtnvOFDOptBBEPrhjbWta/bJWcoeVqVNIhF4YYekqpvRpSahqvT0QM9QmmyHJY7y3z8
+         OMKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JiE7RnmSW+E1fv+OvHpGWenhT23LbGjiWzKWJISvXZc=;
+        fh=yFCUxzMIvTkcpnw81la0sOxX9rTFivUFLVZSNrdmZ08=;
+        b=IlScT6CCJL8N0Q3r68vA/OlUMJ0G7uu8aXT6mkUYkB4DF024w+Vp1xc3kLeRz0NGbl
+         DgRm0QZKNIFzQDqp5ZlfxxTQC9hJ/AvFgeX227c0YTgjgXv0h552mayorwHUnEukJUOI
+         mvzOwqpSWBkEN7gl/SwxsjrFHslFss7j+36FevvZAdoMKCVunz8QvB1ZFS8xPmqfuAy2
+         Po20//oIrDJzjjxar1KsJ7Qz1d3DkN8RUCuv0Bqn0WBrnevuRkrpYQ2aDokX3cdfzNtP
+         gFgFTDsQK2x/Dwm2Zh5+LqtOoewgXKMJlYDoW1d/rOQnalorMjmbJLpN/7VVK2fYIG0q
+         p+EA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796936117; x=1797540917; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JiE7RnmSW+E1fv+OvHpGWenhT23LbGjiWzKWJISvXZc=;
+        b=kaTbLToyI4HcIqSyem106PUygRns/nIYOTgtqJzZEAHsfBdL2YtsEUxWHGmWevkjNI
+         uZjLEhhFOwH4cfw7VVRzOM5IJxOGDvWQeXkZZr3McNSUX+9pjGo8FHk2+IBGjjhmUnL3
+         WV+hKODuIvsbzgas0XoDpXZYeuJegErGJ8cmUQj9dXFXc5COTQciwanadVZY1LNdoA/9
+         cxM71uqVww0CYxkZp7xtyzFfz2NgEtqlcGQAWUOVSkkHIOULbwEFXW0FsmzEPupA180r
+         C7+IaIeK3+LTqyJTFMRODPCRQTiDboQQTGhQydxK1h9JGbi8eqO1OkCU/0XA2juj+PBv
+         VCAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796936117; x=1797540917;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JiE7RnmSW+E1fv+OvHpGWenhT23LbGjiWzKWJISvXZc=;
+        b=rpWw0ioz7Qz4aVbBGWlmS3uofUx58+TDdZNJrG3jxQWjzodUZ0lT2mpbqrgG0YPP+x
+         tn4/rBbgsJkRVv259CMAQdIXr9zigSEJ8eblZVeg+AX+fd+grwQX/RilO8IlzAVoWMyD
+         JFzuLG/CVDLC164zsPNCLFtvKykvzOUHrjt+1H7uq89maUHdTuelv7KOMGNW//dBvtGk
+         vFI3U1gKHF52plunCT3rDcovSthb5fdhCLoQjfONutA534swuQA6xvNNK2d1WYFw+9lT
+         UbJiZhEOaUePKu+TLJnNcMEUrztOKb1HU5I30yhpXoMjSDeiqRp9HvevX3SfBEI/QgTV
+         kWDw==
+X-Gm-Message-State: AB4q+uF+DV4ObupYXVXuf6xf1bg1shzmN2JiwyVUC+4mBEIdScdMM04p
+	zMYjcs39SOBBSZjqxHVCYG46a1mPr5eGKIOQHaq1xEwckb7QLRrvao1xjtgEf0uShdoDsOVsfjm
+	yCQkue5wT1nSjZLbfrqWyNt+6cndEpw0WqCsVyiW7r8L+BUVmqJ9SftBd
+X-Gm-Gg: AZFdTZeSor1grNypSJkHVMx7HQiOuq/YAQBSZSWDdH6pgIXP7lt5ccjZ+TXC2x9v+b3
+	3Caj1XbYYoNkS8fI9PuDdJeBTeXZyzXClNxaHukNnWX/LgtrJIcMhfb0Lpm7GdWbD4p/hvORtxX
+	Bh7yoluCUdWLcbXaeLOa/H2m9rJStKvisPDhOAl2y5DZImzcU692isJ46mq/a9O4tFXUY3w1PUn
+	BuSH0t/O4/OWKRILtGQUNUQRXTf8msJ6oZ42sT848Y7izzG1M9VjEZ+wPFeAxjfV5z+XoZNmzKL
+	7B/SYo7DX/YwzebRHgTzhhksqV+BXudJSf++SAXJC0b5nMPYsf+MRUo/X+XFHu+fS8jbjNM3M78
+	IjjDYqDTToKOzOGk/5APMUksjJm5DaQfYdKph3m+udcezZQMebsAvADz5r0LIrgTK7Fw/KBP8xg
+	GbJKZ1qfRgVgSyCTJNno6OuUeX+NGYVvsu/nFNWjg/BJoVO0+33Vz3WftegrSivQzp2RLWLQ==
+X-Received: by 2002:aa7:d805:0:b0:6bc:c257:ea5d with SMTP id
+ 4fb4d7f45d1cf-6c0122b7395mr67465a12.26.1796936116332; Thu, 10 Dec 2026
+ 12:55:16 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,60 +104,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+References: <cover.1796769075.git.tavip@google.com> <008e670824d66680217e1954ac972706457b4a90.1796769075.git.tavip@google.com>
+In-Reply-To: <008e670824d66680217e1954ac972706457b4a90.1796769075.git.tavip@google.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 12:55:04 -0800
+X-Gm-Features: Aa3M54rkutxuACz8Sh9xdQhr_YxWdsNiYqfG1c0n-JUWXYh-0omuRaOvOZy3vjk
+Message-ID: <CAHS8izOh0wim1w8Q+rUgcRxp=ko01VqQs8uzOFmepwOmAUeSNA@mail.gmail.com>
+Subject: Re: [PATCH net v3 7/8] net: kunit: test unreadable net_iov GRO handling
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Narcisa Vasile <narcisav.kernel@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
+	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 11:35:48AM -0700, Jens Axboe wrote:
-> Hi,
-> 
-> vhost-net and vhost-vsock IOTLB message reads and vduse request reads
-> only look at O_NONBLOCK when deciding whether to wait. Treat
-> IOCB_NOWAIT the same way and set FMODE_NOWAIT on the device files, so
-> RWF_NOWAIT works and io_uring can attempt these reads inline rather
-> than handing each one to io-wq.
-> 
-> FMODE_NOWAIT covers writes as well. Patch 1 fixes poll never reporting
-> the vhost IOTLB file as writable, which on its own keeps an io_uring
-> write to it from ever completing. Patch 2 lets an IOTLB message write
-> be done without waiting for the device and vq locks, and patches 3 and
-> 4 then honor IOCB_NOWAIT for both directions. A vduse write doesn't
-> wait for anything as it is.
-> 
-> Signed-off-by: Jens Axboe <axboe@kernel.dk>
-> ---
-> Changes in v2:
-> - New patch 1: report EPOLLOUT for the vhost IOTLB file
-> - New patch 2: IOTLB message writes can be done with trylocks
-> - vhost-net, vhost-vsock: honor IOCB_NOWAIT for writes too, rather than
->   have an IOCB_NOWAIT write wait for the device and vq locks (Sashiko)
-> - Link to v1: https://patch.msgid.link/20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk
-> 
-> ---
-> Jens Axboe (5):
->       vhost: report the IOTLB file as writable in poll
->       vhost: let an IOTLB message write be done without waiting
->       vhost-net: honor IOCB_NOWAIT for IOTLB messages
->       vhost/vsock: honor IOCB_NOWAIT for IOTLB messages
->       vduse: honor IOCB_NOWAIT when reading requests
-> 
->  drivers/vdpa/vdpa_user/vduse_dev.c |  4 +++-
->  drivers/vhost/net.c                |  6 ++++--
->  drivers/vhost/vdpa.c               |  2 +-
->  drivers/vhost/vhost.c              | 42 +++++++++++++++++++++++++++++++-------
->  drivers/vhost/vhost.h              |  2 +-
->  drivers/vhost/vsock.c              |  6 ++++--
->  6 files changed, 48 insertions(+), 14 deletions(-)
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261207-nowait-vhost-4c67e8aae842
-> 
-> Best regards,
-> --  
-> Jens Axboe
-> 
-> 
+On Tue, Dec 8, 2026 at 7:07=E2=80=AFPM Octavian Purdila <tavip@google.com> =
+wrote:
+>
+> Add KUnit regression tests in net_test covering unreadable net_iov skb
+> handling in GRO:
+>
+> - napi_frags_skb() header-pull failure frees the skb cleanly without
+>   crashing, caching a dirty skb, or leaking net_iov references.
+> - napi_reuse_skb() returns the same cached skb with unreadable and
+>   pp_recycle cleared for non-page_pool heads, and immediately recycles
+>   skbs whose linear head is backed by a page_pool page instead of
+>   reusing them.
+> - skb_gro_receive() and skb_gro_receive_list() reject merging skbs with
+>   mismatched readability even when both carry pp_recycle.
+>
+> Export skb_gro_receive() and skb_gro_receive_list() under
+> EXPORT_SYMBOL_IF_KUNIT() so the tests build cleanly when
+> CONFIG_NET_TEST=3Dm.
+>
+> Signed-off-by: Octavian Purdila <tavip@google.com>
 
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Acked-by: Mina Almasry <almasrymina@google.com>
 
+
+--=20
+Thanks,
+Mina
