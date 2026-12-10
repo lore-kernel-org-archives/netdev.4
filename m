@@ -1,76 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867195;
-	b=UL9yBIaH/rtkeY1UlyLb0pwJ8bfcxW4+X4j6yUjYwS545DrmADl/B5wI9OHLBttXCLfa
-	 5amBASO41C5vKLRcdPdIknsCqQZ/34Sea1JBjaBh8WVorulBz/CP4gRLXLjflOCSk1vUR
-	 x8goHLzwP+sgmsce6KXywGWMH/qUDj6rr76Y5KcGJjtzYWQSBeBhAMNjqGqpbHbXP5R0+
-	 L6fE4Qd1a5GR3a60QXg7AqQkXAYORXvUMoaDsr1BM8TKqYGxyHzZHXkjnQnWNNyxTbFV9
-	 qOtUZyus4TvqE/E3M57uGiUIH6aSdmOi/cZyDaMq0WaVGbrc4hiuydHLQ8/dAxS/IuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xOLcOVODYf+8sWWkw64IrAyJzSWLSakuFV63QJpbDLo=;
-	b=PtIU06d2JeeV4wYIUqXhDdS350wFA1Ur7ZhvBM0fbHboC+Dyk5ygyyGoeOicwLha9UDR
-	 sKtwcvuFXjpWfoN32YNo+PAObxfqB34rTxQ6v3ZR7Rb9MgwWhxhH81ZhywNXKaa6FINEc
-	 yMbSnTfo3lvlirwEG2u59c37s87pEcuEpy+1GjBAJmYD/3ptLR6b97hWJkPvbrZmdkdCU
-	 N+7HCSALrsZGzy6KwLJvsVoKGBhhazPaPAgCLvboQyA7kCHsKSSZljkbhLTeo9+KEOykS
-	 4BLrCKjZRlGpGCKAoVjytaBKVX48vlDUqwjMwyRlfCx5/5hw8BeS8q6U5PZkjcFW82A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LoHnRWbt;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.92
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796867267;
+	b=MDrG+LMpF4+XlXOZgd0G9t47XanS8qYsmuiEAr/o1hyyi4OoQ2pe/c2LtAVU/RU1kxyl
+	 Dgyuqz4lHSglaIiiD+dFVtPBs50FU4PhGKVgSEWG6SnW6cVQ9Jb4QlZEN7KLzl22fITUq
+	 yikXn+4lasWCDCOBe3OIV5tNrpLpKdHczh3Uw7qo9HDcrZ5vpweMtqGM7ZcdItnb2mLcN
+	 u4F4mWRa1RqVx5pdprh0vqvKs3noVZv/5tnkezCjEFRcxkzrvECVLiFQCGhAF0Lz7nk5d
+	 1YWW2T/tZHr0wTRYyQ6CN+OQd9zGtp/HemAzxKquQxELcXKoZExRlQcy9rIYhATTg6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867267;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tGPPQ7DkemnsByq9BYXFcmiJVjt74WUMKtyAcVuK+uQ=;
+	b=yuHBqRLAnIvGrylXF2Mct/VH4TyeCkVFH1Td/9GewPYTH2o87ifpNbKRtcJRN3RlyW7k
+	 KONocF4LYo+PfMRdEfxrZvpVP2nEs1BvE2vue1M0m7+vwPAJFAe4XlQ0d8NBvIRLVrViY
+	 hd4774EjfvxFR6HYu3Tcap6aOSH6pofVsiE0/1sVQfhI04mpzTfozr4pA8z00l+5jZqFB
+	 0123bJsHNt6vAXcsKE0yV7GcmLT2bn4glxbVpCQSwRMLToGhoVlvj8KEJhEm2llzAvKbc
+	 OKP7XFJ0sJ9TmCw19unGhpChyG295cGv63G759ulPtcysskUkT1mhrK/HjCdnW9Ltqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mengguyi.com;
+	spf=pass smtp.mailfrom=mengguyi.com;
+	dkim=pass header.d=mengguyi.com header.i=@mengguyi.com header.a=rsa-sha256 header.s=selector1 header.b=Qnl8bm6s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.92
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022092.outbound.protection.outlook.com [40.107.75.92])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA4F606A323
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA4F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37E2606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mengguyi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mengguyi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LoHnRWbt
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dd972129so31973276d6.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796867194; x=1797471994; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xOLcOVODYf+8sWWkw64IrAyJzSWLSakuFV63QJpbDLo=;
-        b=LoHnRWbtL0ZChxYQkxHcu+74aZz60JeMESXhyemM6FdDnCqArWz4x9SHzx1I2hIarf
-         MxEm9v/cETz83nmfvg8ZvMRJ25fNolUzTIUHmLxkXDKo5qfbWLnbFva66YzpK1duZgQx
-         am7Lbe7WpcnOKWcIC0wDByZcdiEFdavrEEtqi4hr2B3WlW88kp6xc/maBOf5GGmDnNMe
-         nIgWII11O3+Io/TVbmtAWsIleIxSxQue34RPLPXIhpORCb3RPc7CDI1NeXOzzolprC+P
-         XxJIWe5guEw7371ld9oWXOyXpPyvgRDrcnItvWfRow3PjuObTDFIqjyxbfzuGhIQC3TR
-         cERQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867194; x=1797471994;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xOLcOVODYf+8sWWkw64IrAyJzSWLSakuFV63QJpbDLo=;
-        b=htJS3eE+/QJRH8wk9BqoyRgjBuUiGvgZWl1dBidmMzhHlEYhntlZltPcGn3qmY3iJO
-         EzVtCQHoE8wCjuNk3/2W0XAtTkKHrXbipfbosMjQCK1yDUPwebMAfkcsoJlx6cvLjFXH
-         1onid/kLibvX3wGAeVRZCO85nGqg4cj5/2bbVBlIOaEUM9jnGxhH92GoBmJ/u+hWvNeS
-         Jjwmb3WHGvAWzwqz+Jam+gPfduiV4kTe5MAsJgpCLv2Qb9d9ExF4HxBaiPFtHoIpwJ3h
-         QXwxHMaATXpdyYcPOTDBJGX8bFB51kPa9vgceYCZEu+8qNPiFrzB9IlYkt4h8NdG7bs8
-         6Ksg==
-X-Forwarded-Encrypted: i=1; AL+hErElekreeNoypJZJJio91J5PkHlOF1KQVy8PxdsY4HEXygGQj5jQtlvtOVSRM3kYG/w4EZuLWNc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHI3ccTiuoNKk9WyW7955J6KnQmsGhI+tdj6qT1zKn0pD8/fdQU
-	ZrvHH7xjs4sbt6tLO3LfaWI8RlkXCUa7M9wUa96M/7YCnDVd9r8QZdtG1Hwhfd2+AWV2BopRYzX
-	muCSj7Bo/Ew==
-X-Received: from qvoa4.prod.google.com ([2002:a0c:e904:0:b0:923:cff2:9c1b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4a85:b0:921:a6be:8f56
- with SMTP id 6a1803df08f44-923c36e905dmr69897136d6.57.1796867193457; Wed, 09
- Dec 2026 17:46:33 -0800 (PST)
-Date: Wed, 09 Dec 2026 20:46:32 -0500
-In-Reply-To: <axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+	dkim=pass (2048-bit key, unprotected) header.d=mengguyi.com header.i=@mengguyi.com header.a=rsa-sha256 header.s=selector1 header.b=Qnl8bm6s
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l569R5oco3PtD426KHwPLMNBAsI0bT5HnR8igwhpMM7n2u/v8z+OU/dHuOKy1AWneDXZNFJ33N2R6xvElvvs/2gu94maYOghYrFqORa2OqUM6pIQXgVGjbkYieYM5P4qMsl0QmAlJ8iF59HnWpByIE1eGp4CJ3SDbrFr3Io/KIIUk3OQgBjafftCoSKquN31I28Rl+9gQgcwM5S8oTNkgGa0v7qvb6sBwfXMkbV7OJ2TlQf1nXbEFIyEHvRWuA9U0E5aw2USYJyINopviU/SFbX9eEb2BgrhwDhBE6EhekjAgBm4joxQmB4U0jXDupeNT3mjfE6uITasmSqu0W0+lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tGPPQ7DkemnsByq9BYXFcmiJVjt74WUMKtyAcVuK+uQ=;
+ b=DpdOl9YGHdSk+X0xnel/1nRBCXIvYWABHJzBdUKtNBb/3Rs3a1FiKkqKL2jqVn1uVwesjzmjr5bjUcOZUoaJSNptO2EUNzeC9WBApkoL1I5QiaDPpyWaJUiZ2HEczlzcPSeYUNWTGHZyW2p8g1bo6yvjNovANUqcE6ozqhOFShvlP6k+j7r3wUD0WQn5pGXOJNQ2j/1sBRWpoWZHhkbh1Q+UF+UfQnNJXK1w6dVnU8/OoDIM3E8DoAy5Qey50r+V/x2zIkzr0XlDy9+w8aNqbNnbtvHfTU/qIHwNs3QO+Ip70RvJbuyOcwiUACtpKFls0+gZezk5qXrd5j7hkocGTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mengguyi.com; dmarc=pass action=none header.from=mengguyi.com;
+ dkim=pass header.d=mengguyi.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mengguyi.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tGPPQ7DkemnsByq9BYXFcmiJVjt74WUMKtyAcVuK+uQ=;
+ b=Qnl8bm6syLKPRb7JY5wbEKEYkilR7DB9Kj2FUIlArXVb5P5q05Zeq+ZMh/S5/0b8HBa3uo/wMaqm3oY67i0BUv3dXFAodnbZRgT/pBSNY9+uYSHec+sFMDVSdT+yAe6B2saxgGhjqTIriVtZwrrIOpGk+UWh2TdxHCRc8dNXp5C+wfs0xydYxeSxgi+e9m0b0taNnjft4iwwcN8Ww4/2IhYS40qlhLtl4RvkqdQPut823vOBMEfWh2pgDZfwF3OrWy4LUhHWJxkVxOynUh21nhRhQdKiKXlnE3tjS724DvHUtnhaCJZJpuPCzbu/8yvI0DF3+oiG0XU2F5iMFlvxKA==
+Received: from KU2PPFE2091EF50.apcprd03.prod.outlook.com (2603:1096:d18::42f)
+ by TYZPR03MB8462.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 01:47:42 +0000
+Received: from KU2PPFE2091EF50.apcprd03.prod.outlook.com
+ ([fe80::d24a:51c9:d301:db9]) by KU2PPFE2091EF50.apcprd03.prod.outlook.com
+ ([fe80::d24a:51c9:d301:db9%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 01:47:42 +0000
+From: Meng Guyi <i@mengguyi.com>
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+CC: "saeedm@nvidia.com" <saeedm@nvidia.com>, "tariqt@nvidia.com"
+	<tariqt@nvidia.com>, "mbloch@nvidia.com" <mbloch@nvidia.com>,
+	"leonro@nvidia.com" <leonro@nvidia.com>, "regressions@lists.linux.dev"
+	<regressions@lists.linux.dev>
+Subject: [REGRESSION] net/mlx5e: ConnectX-4 Lx rejects a switchdev TC DROP
+ rule
+Thread-Topic: [REGRESSION] net/mlx5e: ConnectX-4 Lx rejects a switchdev TC
+ DROP rule
+Thread-Index: AQHdiEeGA/VifXfvI06U3sPboSPjTA==
+Date: Thu, 10 Dec 2026 01:47:42 +0000
+Message-ID:
+ <KU2PPFE2091EF506ED187E09C4215D8C2FADF542@KU2PPFE2091EF50.apcprd03.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ =?gb2312?B?TVNJUF9MYWJlbF9kZWZhNDE3MC0wZDE5LTAwMDUtMDAwNC1iYzg4NzE0MzQ1?=
+ =?gb2312?B?ZDJfRW5hYmxlZD1UcnVlO01TSVBfTGFiZWxfZGVmYTQxNzAtMGQxOS0wMDA1?=
+ =?gb2312?B?LTAwMDQtYmM4ODcxNDM0NWQyX1NpdGVJZD01YjEzY2Q1OC03MWQ5LTQ2OTMt?=
+ =?gb2312?B?YTEyYi0zYWViMWQ0NDVhMzI7TVNJUF9MYWJlbF9kZWZhNDE3MC0wZDE5LTAw?=
+ =?gb2312?B?MDUtMDAwNC1iYzg4NzE0MzQ1ZDJfU2V0RGF0ZT0yMDI2LTEyLTEwVDAxOjQ3?=
+ =?gb2312?B?OjQxLjc4Mlo7TVNJUF9MYWJlbF9kZWZhNDE3MC0wZDE5LTAwMDUtMDAwNC1i?=
+ =?gb2312?B?Yzg4NzE0MzQ1ZDJfTmFtZT3L+dPQ1LG5pCiyu8rcz97Wxik7TVNJUF9MYWJl?=
+ =?gb2312?B?bF9kZWZhNDE3MC0wZDE5LTAwMDUtMDAwNC1iYzg4NzE0MzQ1ZDJfQ29udGVu?=
+ =?gb2312?B?dEJpdHM9MTtNU0lQX0xhYmVsX2RlZmE0MTcwLTBkMTktMDAwNS0wMDA0LWJj?=
+ =?gb2312?B?ODg3MTQzNDVkMl9NZXRob2Q9U3RhbmRhcmQ7?=
+x-ms-traffictypediagnostic: KU2PPFE2091EF50:EE_|TYZPR03MB8462:EE_
+x-ms-publictraffictype: Email
+client-request-id: f0cf9606-6147-4878-b56b-18e5b169cc8b
+request-id: 876ac5b6-59d5-4449-a79b-08df565f9469
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|41320700013|1800799024|366016|376014|34036016|5023799004|11063799006|6133799003|3023799007|18002099003|10067099003|261028144727099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|261009223027099003|261022075727099003|261022105027099003;
+x-microsoft-antispam-message-info:
+ MF2X12z5dNCthKeNEOIebOguWYCs1+ms7wmAi7oZWpz6a5u2EE2tIwMsQ+enwK8MeaDKDqWvdqmYeKrKR9NXJAc1P2FHa3zDT+mUPKKdVewI7V9hpdycpwZjs2QtYA2Pm51WQGbddFpVu8yOokHDbUBx0egHGHxXSbk0iezoByxTVGCgzHJWuuDnJ4EKPm27UwEJqFo+2XMUJLSQbKlQhLA0hNVPVx82861yd9DKm8low90M7Ephdxr9g9NLtynC/HUjYyiqQ45B1ZItgy/wgVx3tICOTz/Q9yZrx6lZoi0RGJMtC2c1bqHy6pRr0qY03I0u84iEj8pdAk6bBgvalMUHmPVl+SOmd+S25K7AwrJPFPi+h55KGIVFLKMkfXZSctMX6d5CSeD7hWEBwJq1LOCnIHpROdMOT1JS4pArvNl4NEG4pivoGx+Jbn8P1as7yetQc2b61IregTWmHM0BRnZVsn9u770bWvX4xvSFi2jzfke+13tO8O4aqQ2SEPNz/d49NHZARKklJXeSec1YoLwe6kMY5J7PnVfODFaQRUaVAVjURrVpERJ7EybjpaGAFuFj8iXmxcivTFInkVzymw5RUaK+XhE2m3pp05m5eaB4zPho8RGLwb8qU9Yma448mXdj1tq/dxwcdfPjFbZmrlvLe/Ifv0PzyqyWcNJomb4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(1800799024)(366016)(376014)(34036016)(5023799004)(11063799006)(6133799003)(3023799007)(18002099003)(10067099003)(261028144727099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(261009223027099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?eEszQm9MVXJySUVwUkdDZHZSQlphcjVyMHdTVTQxWjRCUTI0WVlsT1ZBb2xM?=
+ =?gb2312?B?aXo0ODBSZDRnM0swdzJ5a2NSNzd5RTFRaGZVdnNZb0s3a2QrQ1JMZER1YVlW?=
+ =?gb2312?B?bDNTaW4rVjRlQmkvcW5WMlR2MU9aRysxaFdzejRYaTFvRFdpZUVpVnNBYmtH?=
+ =?gb2312?B?aFloT1NuVkN4WFJlb3huMk5QbGhuK3JuZ3U4VEZPRzdDTmpqVU1acDk5N2Y5?=
+ =?gb2312?B?c0ZGRjRXZlpyM3JXSjhyODNkZXdZTHlyVUJnL2hneXJHYk9za1U5VUUzUmVq?=
+ =?gb2312?B?TCtMaUxwVHBsbkREaHAzK1NpNnMwYzRWNUxFRzVkV0xnL0FjQ0tCeU9WalVq?=
+ =?gb2312?B?a2FlWlRpNjRKS1p6c3BCSmVoMG1xRlpJcldhcGZ3NnFKVXJ1MldxL1grYTdY?=
+ =?gb2312?B?STdwVzgxR25CWEtZbmUvYmhoWDczcUR5TzFoZG5xcHdtcmF2dW1UZ2ovanhz?=
+ =?gb2312?B?Yk5QQlh5TlVQbXFQMXNWYUQ5NEtvVXlMaWk2ZGYrNlNleERRNnJBT0M2WkRs?=
+ =?gb2312?B?bzlOZzlWanBGUU1SQWF0eTZycDROMlF0OGJyUmlMTUFKTndRL3BYZTVKUER4?=
+ =?gb2312?B?bkpQT3I1RVQ1aHhMMFJFKzR3NzNlQ2wvOTdnSkdzL0xkZzh4WG5sd3lDTzUz?=
+ =?gb2312?B?dHlrcWkvVHpJWXhlSFpBS0lUQjRRaytJQldRcEI4Y3Z5aW5OdVR5T0Vndy9D?=
+ =?gb2312?B?V2ZQQ0plTmFXakYvWUtmNnJscjBBcDJXTnpudFlUSk15K2pINUhHQkhYSmxP?=
+ =?gb2312?B?L01JMUw5cVFRVThEVHhUangvbTlHMEZsNTI0KzZwNnZJdW94Vkgwd1pIRUFF?=
+ =?gb2312?B?WVlJaHgrbkxzTjVZclg4V1Nzbit6aTZpeHRCdlhlbGZXdzI4Y3ZHWG5XUmUz?=
+ =?gb2312?B?MkpFUjQvY1BQK1FDbnNGeGRxQzJzSW9zd0c4UzJzbm5zc2RNMkkySytkaXJX?=
+ =?gb2312?B?ZzhwNk1xVzJKbUJaV0RGUC9jSXlkRFlrRHIwUFJWbXBYOEhydk41Vms3a0Mz?=
+ =?gb2312?B?VExUYnpGNllBTnp4ckRJZHg4YVIzeng1SmZjV3BMZzZEeEdSeEFVWnRYWElJ?=
+ =?gb2312?B?TzQ3enNKTzZmcDZjbEZ0aHd1QmtRMWVaeGpoTjZoU2lUTmJkYUxlNHlIU1Jr?=
+ =?gb2312?B?U1dXb3lnT3NJTGhIQU02RDd0VGI4N2tETGc4UjhRempvNHV3ck9vc1c4Ykti?=
+ =?gb2312?B?aXZnOWhhZVRwUkFiLzJCTmtmRXh6YjB4UVlHQ1NnQWluWlhQRmlNRTVSck05?=
+ =?gb2312?B?SnpWczhaNTE1K1JKS1dNVVJtSzIvYlh1cm0xaW1ZSG9zOFp1QVpGclB1UHFD?=
+ =?gb2312?B?NDdZaFFhL3NhNUtDVDdwWGtsVmRxcHdQSXVyaXZOQ2J6bWt3NVEwd29yZTFZ?=
+ =?gb2312?B?L3hjdFdLZy9DWUdOeFhHeXJEK25nUWVscXE5RW9lbW10d29JRitoK2tKOCtz?=
+ =?gb2312?B?bkFOTVdSY0pXTlZ3d1VrZFpHU3V0VkNNRGxvQUU2RGdZY08xVDlZZWJyakVQ?=
+ =?gb2312?B?L0t4NzN5eWxITE0vMlhNTnBTRFl3U0hnZ0wrS2tzNFFGMlN6UXpGbEtDbGZZ?=
+ =?gb2312?B?QjZxVVhRUG95NWY3amhiV1NRWkRKKzNzazI5TUpuaGc0bWpwNkFJVVZkT0hL?=
+ =?gb2312?B?ejEvMzRQWTBpNVErZ0tZSWdiemgrRzFVT2xLZHcvM0VOdUdWUjZ1T1R0aFRz?=
+ =?gb2312?B?OWRRRE9ZZll4SmpjZndOZXVPbzhBNE80WEhpMXcyaUNhbjRtSXZwLzNjRWxu?=
+ =?gb2312?B?VllYWmU0dmN0THdtVW9SYSt3SXdabzU2amhaVUhnR2RqdmhQQTFWZEN0SjFu?=
+ =?gb2312?B?VDg1UU1sWDZNZWhtdEU2b3hkQmRhTjg0RGZ2SXRWR0JJTVlqSWN5eU1KM0xI?=
+ =?gb2312?B?VG9sTVV2WkVaM04zTXAzK2RyQ1JqcGwxdld0NTQrRHBqL1RNNWdsK1FPWVRK?=
+ =?gb2312?B?Q2tPc0xmOHVreUVGU0xQSmtKeEwrWk9NWVd1b0s3NVlydS81MzZJVU54MkZu?=
+ =?gb2312?B?WUJ6MnphUWpiU2haZXRmYzJqYUhRYkwvRVNSNXFUL2h5SExRRkdFbGFtSUJa?=
+ =?gb2312?B?bnR0eHM2Q3Z0MUc4UXM2MTFPNmwvUVlvcldrWVBGcHlUYXZkTXpPS0xWdHZX?=
+ =?gb2312?B?eWpxYyt4ZlZXMURKazZZVjkyWGR4ZWl0KzhBbHY5YVY5NHBibGtQdVE5Qmtj?=
+ =?gb2312?B?OFB6ZFJvR0xGT1drTjVEWGhyMVljRmMyNHUvL1diRDk2dXZ4V1VadVFoUkp1?=
+ =?gb2312?Q?Sqv6YbtWWVhTyOHJbYoJnYQLFPMFj6WLR6p8Fok9ik=3D?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,316 +160,60 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
- <179633972649.3146.6197822221634880833@kernel.org> <axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-Message-ID: <willemb.26f7b5c35a3c1@google.com>
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
-From: Willem de Bruijn <willemb@google.com>
-To: Hamza Mahfooz <hamza@kernel.org>, netdev-bot+sashiko@kernel.org
-Cc: hamzamahfooz@linux.microsoft.com, netdev@vger.kernel.org, 
-	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com, 
-	kotaranov@microsoft.com, willemb@google.com, horms@kernel.org, 
-	linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-OriginatorOrg: mengguyi.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KU2PPFE2091EF50.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 876ac5b6-59d5-4449-a79b-08df565f9469
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:47:42.1190
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5b13cd58-71d9-4693-a12b-3aeb1d445a32
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: y2Rt7JZqBEjEIZEnvgbv9PPzS/mNeNLMXN9l2hG8pPK2NEzOndJznOlQp0jgZKV7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8462
 
-Hamza Mahfooz wrote:
-> On Thu, Dec 03, 2026 at 11:15:26PM +0000, netdev-bot+sashiko@kernel.org w=
-rote:
-> > Thank you for your contribution! Sashiko AI review found 4 potential
-> > issue(s) to consider.
-> >=20
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 3 =C2=B7 Low: 1
-> >=20
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >=20
-> > - [Medium] USO is advertised to the stack without checking whether the =
-PF
-> >   supports it.
-> > - [Medium] The GSO branch of __mana_start_xmit() decides IPv4 vs IPv6
-> >   from skb->protocol alone (mana_en.c:438-441).
-> > - [Medium] gso_size is not range-checked for USO skbs.
-> > - [Low] UDP GSO skbs are now counted in the per-queue
-> >   tso_packets/tso_bytes (or tso_inner_*) counters in __mana_start_xmit(=
-)=E2=80=A6
-> >=20
-> > --
-> >=20
-> > I found four possible regressions in this patch: three questions about =
-the transmit path and feature advertising, plus one naming note about the T=
-SO statistics. They are inline below.
-> >=20
-> > net: mana: add UDP segmentation offload support
-> >=20
-> > This patch advertises NETIF_F_GSO_UDP_L4 on MANA ports. For SKB_GSO_UDP=
-_L4
-> > skbs, __mana_start_xmit() now sets comp_udp_csum and seeds the UDP
-> > pseudo-header checksum instead of the TCP one. It also adds the
-> > driver capability bit GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to
-> > GDMA_DRV_CAP_FLAGS1, which is sent to the PF.
-> >=20
-> > > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/=
-net/ethernet/microsoft/mana/mana_en.c
-> > > index 95bf153c3e1a8..b8c21e26a2aeb 100644
-> > > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > > @@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb=
-, struct net_device *ndev,
-> > >  		ipv6 =3D true;
-> > > =20
-> > >  	if (skb_is_gso(skb)) {
-> > > +		bool is_uso =3D skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
-> > > +		u8 l4_proto =3D is_uso ? IPPROTO_UDP : IPPROTO_TCP;
-> > > +		__sum16 *l4_check;
-> > >  		int num_sge;
-> > > =20
-> > >  		gso_hs =3D mana_get_gso_hs(skb);
-> >=20
-> > [Severity: Low]
-> > This isn't a bug, but UDP GSO skbs now go through the existing stats
-> > block just below this in __mana_start_xmit():
-> >=20
-> > 	} else {
-> > 		tx_stats->tso_packets++;
-> > 		tx_stats->tso_bytes +=3D skb->len - gso_hs;
-> > 	}
-> >=20
-> > These counters appear in ethtool -S as tx_N_tso_packets and
-> > tx_N_tso_bytes (and the tso_inner_* variants). USO traffic is now count=
-ed
-> > under TSO-named counters and can't be told apart from TSO.
-> >=20
-> > mlx5 counts SKB_GSO_UDP_L4 under tso_packets too, so this is mostly a
-> > naming question. Is this the intended accounting?
-> >=20
->=20
-> Yup, this is as intended.
->=20
-> > > @@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *sk=
-b, struct net_device *ndev,
-> > >  		pkg.tx_oob.s_oob.is_outer_ipv6 =3D ipv6;
-> > > =20
-> > >  		pkg.tx_oob.s_oob.comp_iphdr_csum =3D 1;
-> > > -		pkg.tx_oob.s_oob.comp_tcp_csum =3D 1;
-> > > +		if (is_uso) {
-> > > +			pkg.tx_oob.s_oob.comp_udp_csum =3D 1;
-> > > +			l4_check =3D &udp_hdr(skb)->check;
-> > > +		} else {
-> > > +			pkg.tx_oob.s_oob.comp_tcp_csum =3D 1;
-> > > +			l4_check =3D &tcp_hdr(skb)->check;
-> > > +		}
-> > >  		pkg.tx_oob.s_oob.trans_off =3D skb_transport_offset(skb);
-> > > =20
-> > >  		pkg.wqe_req.client_data_unit =3D skb_shinfo(skb)->gso_size;
-> >=20
-> > [Severity: Medium]
-> > Is gso_size range-checked anywhere for USO skbs before it goes into the
-> > WQE?
-> >=20
-> > mana_gd_write_client_oob() copies client_data_unit into a 14-bit field:
-> >=20
-> > include/net/mana/gdma.h:struct gdma_wqe {
-> > 	...
-> > 			u32 client_data_unit	:14;
-> > 	...
-> > }
-> >=20
-> > A gso_size above 16383 is silently truncated, and 16384 is encoded as
-> > an MSS of 0.
-> >=20
-> > Locally generated UDP GSO is limited by the path MTU in udp_send_skb().
-> > Forwarded or redirected GSO skbs can carry a gso_size up to 65535. This
-> > covers bridge, macvlan, tc redirect, and tap or AF_PACKET with
-> > virtio_net_hdr. Before this patch those skbs were segmented in software=
-,
-> > which kept the datagram boundaries.
-> >=20
->=20
-> This is actually an existing issue, since TSO has the same problem.
-> The hardware treats an MSS of 0 (or > 9k jumbo frame limit), as a
-> malformed WQE and stops the SQ. So, I think this should be fixed in it's
-> own patch directed at the net tree.
-
-Please post and land the prerequisite net fix for skb->protocol and
-gso_size first before merging USO into net-next, since enabling
-NETIF_F_GSO_UDP_L4 ahead of it introduces new regressions for UDP GSO
-traffic that currently works via software GSO=20
-
-pw-bot: cr
-
-> > At the low end, UDP_SEGMENT accepts any value up to USHRT_MAX. An
-> > unprivileged user can call setsockopt(UDP_SEGMENT, 1) and send a few
-> > bytes, which gives client_data_unit =3D 1. Until now an unprivileged us=
-er
-> > could reach the LSO engine only through TCP, where TCP_MIN_SND_MSS appl=
-ies.
-> >=20
-> > mana_features_check() only looks at nr_frags. It is also only built whe=
-n
-> > MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES:
-> >=20
-> > 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
-> > 		...
-> > 		features &=3D ~NETIF_F_GSO_MASK;
-> > 	}
-> >=20
-> > The driver can't show what the hardware does with a truncated or very
-> > small MSS. i40e, ice and idpf clear GSO in ndo_features_check for MSS
-> > values their hardware can't handle.
-> >=20
->=20
-> The low end is fine actually. Since, MANA has no minimum MSS. I tested
-> with gso_size set to 1 and 8 with 128 segments, over IPv4 and IPv6
-> and on two hardware generations, and every datagram arrived with the
-> right length and a valid checksum. UDP_MAX_SEGMENTS also limits a USO
-> skb to 128 segments. TCP with a small MSS already puts far more
-> segments than that into one WQE, and an unprivileged user can already
-> send 128 small datagrams one at a time.
->=20
-> > Should mana also fall back to software GSO when gso_size is outside the
-> > range the hardware accepts?
-> >=20
-> > > @@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *s=
-kb, struct net_device *ndev,
-> > >  		if (ipv4) {
-> > >  			ip_hdr(skb)->tot_len =3D 0;
-> > >  			ip_hdr(skb)->check =3D 0;
-> > > -			tcp_hdr(skb)->check =3D
-> > > -				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-> > > -						   ip_hdr(skb)->daddr, 0,
-> > > -						   IPPROTO_TCP, 0);
-> > > +			*l4_check =3D ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-> > > +						       ip_hdr(skb)->daddr, 0,
-> > > +						       l4_proto, 0);
-> > >  		} else {
-> > >  			ipv6_hdr(skb)->payload_len =3D 0;
-> > > -			tcp_hdr(skb)->check =3D
-> > > -				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-> > > -						 &ipv6_hdr(skb)->daddr, 0,
-> > > -						 IPPROTO_TCP, 0);
-> > > +			*l4_check =3D ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-> > > +						     &ipv6_hdr(skb)->daddr, 0,
-> > > +						     l4_proto, 0);
-> > >  		}
-> >=20
-> > [Severity: Medium]
-> > What happens here for a UDP GSO skb whose skb->protocol is neither
-> > ETH_P_IP nor ETH_P_IPV6?
-> >=20
-> > Earlier in __mana_start_xmit(), ipv4 and ipv6 are set from skb->protoco=
-l
-> > only:
-> >=20
-> > 	if (skb->protocol =3D=3D htons(ETH_P_IP))
-> > 		ipv4 =3D true;
-> > 	else if (skb->protocol =3D=3D htons(ETH_P_IPV6))
-> > 		ipv6 =3D true;
-> >=20
-> > NETIF_F_GSO_UDP_L4 also ends up in vlan_features, but
-> > NETIF_F_HW_VLAN_STAG_TX isn't advertised. For an 802.1ad VLAN on top of
-> > mana, the path looks like:
-> >=20
-> >   __netif_skb_features()
-> >     keeps GSO_UDP_L4 via vlan_features
-> >     harmonize_features() sees ETH_P_IP via skb_network_protocol()
-> >   validate_xmit_vlan()
-> >     vlan_hw_offload_capable(features, ETH_P_8021AD) is false
-> >     __vlan_hwaccel_push_inside()
-> >       skb->protocol =3D ETH_P_8021AD
-> >=20
-> > The unsegmented GSO skb then reaches mana. In-band 802.1Q tagged GSO sk=
-bs
-> > forwarded through a bridge take a similar path.
-> >=20
-> > Both ipv4 and ipv6 are then false, so is_outer_ipv4 and is_outer_ipv6
-> > are 0. This else arm then runs on an IPv4/UDP header:
-> >=20
-> > - payload_len =3D 0 overwrites the IPv4 ID field.
-> > - csum_ipv6_magic() reads saddr and daddr from network offsets 8..39.
-> >   mana_fix_skb_head() only guarantees gso_hs bytes, which here is
-> >   network + 20 + 8 =3D 28. Up to 12 bytes past the headers (tailroom or
-> >   skb_shared_info in the head) are folded into the UDP checksum seed.
-> >=20
-> > TSO already had this misclassification, but its 40-byte IPv4+TCP header
-> > covered the read. Before this patch these UDP GSO skbs were segmented i=
-n
-> > software.
-> >=20
-> > The non-GSO path handles this case: mana_checksum_info() returns 0 and
-> > the code falls back to skb_checksum_help().
-> >=20
-> > Should the GSO path also fall back to software GSO when skb->protocol
-> > isn't IPv4 or IPv6, for example from ndo_features_check?
-> >=20
->=20
-> Yup, TSO has the same problem, so this will go in the same
-> aforementioned fix.
->=20
-> > [ ... ]
-> >=20
-> > > @@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context =
-*ac, int port_idx,
-> > >  	ndev->hw_features =3D NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_C=
-SUM;
-> > >  	ndev->hw_features |=3D NETIF_F_RXCSUM;
-> > >  	ndev->hw_features |=3D NETIF_F_TSO | NETIF_F_TSO6;
-> > > +	ndev->hw_features |=3D NETIF_F_GSO_UDP_L4;
-> > >  	ndev->hw_features |=3D NETIF_F_RXHASH;
-> > >  	ndev->features =3D ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
-> > >  			 NETIF_F_HW_VLAN_CTAG_RX;
-> >=20
-> > [Severity: Medium]
-> > Should this be gated on the PF reporting USO support?
-> >=20
-> > mana_gd_verify_vf_version() now sends
-> > GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to the PF in
-> > GDMA_DRV_CAP_FLAGS1. However, mana_probe_port() sets NETIF_F_GSO_UDP_L4
-> > for every port whatever the PF replies. No matching PF capability bit i=
-s
-> > defined, and gc->pf_cap_flags1 isn't checked.
-> >=20
-> > Other optional data path features in this driver check the PF side. DIM
-> > does this:
-> >=20
-> > 	if (gc->pf_cap_flags1 & GDMA_PF_CAP_FLAG_1_DYN_INTERRUPT_MODERATION) {
-> > 		cq_spec.req_cq_moderation =3D true;
-> >=20
-> > CQE8 coalescing does this:
-> >=20
-> > 	gc->cqe8_coalescing_sup =3D !!(resp.pf_cap_flags1 &
-> > 				     MANA_PF_FLAG_1_CQE_8_COALESCING_SUPPORTED);
-> >=20
-> > HWC_TIMEOUT_RECONFIG is also only used when the PF echoes the driver bi=
-t
-> > back.
-> >=20
-> > Take a host or PF that doesn't know bit 35, or doesn't enable UDP LSO f=
-or
-> > the vPort. The driver would still post SKB_GSO_UDP_L4 WQEs with
-> > comp_udp_csum =3D 1 and client_data_unit =3D gso_size. USO is on by def=
-ault,
-> > so every UDP_SEGMENT sender would be affected.
-> >=20
-> > Can older hosts handle these WQEs? If not, should NETIF_F_GSO_UDP_L4 on=
-ly
-> > be advertised when the PF reports support?
-> >=20
->=20
-> Yes, they can (so no gating is needed here).
->=20
-> Hamza
->=20
-> > --=20
-> > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/pat=
-chset/20261130231409.2567518-1-hamzamahfooz%40linux.microsoft.com
-
-
+SGksCgpBIHNvdXJjZS1NQUMgQVJQIGRyb3AgcnVsZSBvbiBhIENvbm5lY3RYLTQgTHggc3dpdGNo
+ZGV2IHVwbGluayBpbnN0YWxscwppbiBoYXJkd2FyZSBvbiBEZWJpYW4gNi4xLjE5NC4gT24gYSBQ
+cm94bW94IFZFIDkuMy4xIGhvc3QgcnVubmluZwprZXJuZWwgNy4wLjE0LTMyLXB2ZSwgdGhlIGFk
+ZCByZXR1cm5zIEVPUE5PVFNVUFAuIFRoZSBydWxlIGhhcyBubyBWTEFOCm1hdGNoIG9yIFZMQU4g
+YWN0aW9uLiBUaGlzIGFmZmVjdHMgYSBWRiBMQUcgc2V0dXAgd2l0aCBhIGZpeGVkIFZMQU4gcGVy
+IFZGLgoKSGFyZHdhcmU6IGR1YWwtcG9ydCBNVDI3NzEwLCBQQ0kgMTViMzoxMDE1LCBzdWJzeXN0
+ZW0gMTViMzowMTAyLApQU0lEIE1UXzAwMDAwMDA0MTQsIGZpcm13YXJlIDE0LjMyLjEwMTAgdGhy
+b3VnaG91dC4KClRoZSBtaW5pbWFsIGNvbXBhcmlzb24gdXNlZCB0aGUgc2FtZSBzcGFyZSBwaHlz
+aWNhbCBwb3J0LCB3aXRoIHplcm8KVkZzIGFuZCBubyBib25kIG9yIE9WUyBvbiB0aGF0IHBvcnQu
+IERlYmlhbiBjb250cm9sbGVkIHRoYXQgcGh5c2ljYWwKZnVuY3Rpb24gdGhyb3VnaCBQQ0kgcGFz
+c3Rocm91Z2guIFByb3htb3ggY29udHJvbGxlZCBpdCBvbiBiYXJlIG1ldGFsLgpUaGUgY29tbWFu
+ZCBiZWxvdyByZXByb2R1Y2VkIHRoZSBkaWZmZXJlbmNlIGV2ZW4gd2l0aCB0aGUgcG9ydCBkb3du
+LgoKT24gYW4gaWRsZSB0ZXN0IFBGLCB3aXRoIG5vIGV4aXN0aW5nIGNsc2FjdCwgc2V0IFBDSSB0
+byB0aGUgUEYncwpkZXZsaW5rIFBDSSBhZGRyZXNzIChpbmNsdWRpbmcgZG9tYWluKSwgSUYgdG8g
+aXRzIHBoeXNpY2FsIHVwbGluaywKYW5kIE1BQyB0byB0aGUgdXBsaW5rJ3MgcGVybWFuZW50IE1B
+Qy4gVGhlIG9ic2VydmVkIHNlcXVlbmNlIHdhczoKCiAgZGV2bGluayBkZXYgZXN3aXRjaCBzZXQg
+cGNpLyRQQ0kgbW9kZSBzd2l0Y2hkZXYKICBldGh0b29sIC1LICIkSUYiIGh3LXRjLW9mZmxvYWQg
+b24KICB0YyBxZGlzYyBhZGQgZGV2ICIkSUYiIGNsc2FjdAogIHRjIGZpbHRlciBhZGQgZGV2ICIk
+SUYiIGluZ3Jlc3MgY2hhaW4gMCBwcm90b2NvbCBhcnAgcHJlZiAxIFwKICAgICAgaGFuZGxlIDEg
+Zmxvd2VyIHNraXBfc3cgc3JjX21hYyAiJE1BQyIgYWN0aW9uIGRyb3AKICB0YyAtcyAtZCBmaWx0
+ZXIgc2hvdyBkZXYgIiRJRiIgaW5ncmVzcyBjaGFpbiAwIHByZWYgMQoKT24gNi4xLjE5NCB0aGUg
+cnVsZSBzaG93cyAic2tpcF9zdyIgYW5kICJpbl9odyBpbl9od19jb3VudCAxIi4KT24gNy4wLjE0
+LTMyLXB2ZSB0aGUgYWRkIHJldHVybnMgIlJUTkVUTElOSyBhbnN3ZXJzOiBPcGVyYXRpb24gbm90
+CnN1cHBvcnRlZCIgYW5kIHRoZSBydWxlIGR1bXAgaXMgZW1wdHkuIFJlcGVhdGluZyB0aGUgbGF0
+dGVyIHdpdGggdGhlCmxpbmsgdXAgYW5kIGlubGluZS1tb2RlIG5ldHdvcmsgYWxzbyBmYWlsZWQu
+IEJvdGgga2VybmVscyBhY2NlcHRlZAp0aGUgc3dpdGNoZGV2IG1vZGUgY2hhbmdlIGFuZCBody10
+Yy1vZmZsb2FkIHNldHRpbmcuCgpTZXBhcmF0ZWx5LCBhIGJhcmUtbWV0YWwgRGViaWFuIDYuMS4x
+NzYgYm9vdCBkZW1vbnN0cmF0ZWQgdGhlIHByYWN0aWNhbAp1c2UgY2FzZSBvbiB0aGlzIGNhcmQu
+IFdpdGggMTYgVkZzIHBlciBQRiwgbmV0d29yayBpbmxpbmUgbW9kZSwgYW5kIGEKdHdvLXBvcnQg
+ODAyLjNhZCBib25kLCBWTEFOIDEwMCBwdXNoL3JlZGlyZWN0IGFuZCBwb3AvcmVkaXJlY3Qgc3Rh
+eWVkCmluX2h3LiBFYWNoIHJ1bGUncyBoYXJkd2FyZSBwYWNrZXQgY291bnQgcm9zZSBmcm9tIDAg
+dG8gNDgsIHdpdGggemVybwpzb2Z0d2FyZSBwYWNrZXRzLiBUcmFmZmljIHBhc3NlZCB3aXRoIGJv
+dGggcG9ydHMgYW5kIHdpdGggZWl0aGVyIHBvcnQKYWxvbmUgYWZ0ZXIgY29udmVyZ2VuY2UuCgpJ
+IHN1c3BlY3QgNjMzYWQ0YjI5YzIxICgibmV0L21seDVlOiBSZW1vdmUgcmVkdW5kYW50IGNvZGUg
+Zm9yIGhhbmRsaW5nCnZsYW4gYWN0aW9ucyIpLiBJdCByZW1vdmVkIHRoZSBwZXItdnBvcnQgVkxB
+TiBmYWxsYmFjayBhbmQgaW50cm9kdWNlZAphIFZMQU4gY2FwYWJpbGl0eSBjaGVjayBpbiBtbHg1
+X2Vzd2l0Y2hfYWRkX29mZmxvYWRlZF9ydWxlKCkgYmVmb3JlIHRoZQpyZXF1ZXN0ZWQgYWN0aW9u
+cyBhcmUgZXhhbWluZWQuIENvdWxkIHRoYXQgY2hlY2sgYWxzbyBiZSByZWplY3RpbmcgdGhlCnBs
+YWluIERST1A/IElzIHJlc3RvcmluZyBwbGFpbiBydWxlIGFkbWlzc2lvbiBzZXBhcmF0ZWx5IGZy
+b20gZml4ZWQKcGVyLXZwb3J0IFZMQU4gaGFuZGxpbmcgdGhlIHJpZ2h0IGRpcmVjdGlvbj8KCkFu
+IEFJIGNvZGluZyBhc3Npc3RhbnQgaGVscGVkIGF1dG9tYXRlIHRoZSB0ZXN0cy4gVGhlc2Ugb2Jz
+ZXJ2YXRpb25zCmFyZSBmcm9tIGRpc3RyaWJ1dGlvbiBrZXJuZWxzLiBJIGhhdmUgbm90IGJpc2Vj
+dGVkIHRoZSBmYWlsdXJlIG9yIGNvbmZpcm1lZAppdCBvbiBhbiB1bm1vZGlmaWVkIGN1cnJlbnQg
+dXBzdHJlYW0ga2VybmVsLgoKVGhhbmtzLApNZW5nIEd1eWk=
