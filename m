@@ -1,108 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901023;
-	b=lRosW5ZNhOF2Bd4INZfbFD0t9X6DGsnxkNjFnC8NQZ2X9U0qCKQY/v96iKkTkkmegN+2
-	 EBmrpqG+frD2GeYtTxAScl/dn5PmTpDMejLnvfOVOUku6et+BfwCFTsqqZYXDmmo640i7
-	 nwdw5ljLny2e+0t057FGiI/OanPSq3DQ1onUJPJav0sJVdCa7TSBVBn0GU41e7n8HhINV
-	 lN+hskNsciWqRJCYOb+1/UmEtxWgdfBO2Rg+uM/E4JPGxua7uAZ233uIZlOXWUZ/TYhgA
-	 DCKi8SBt2bkbyywgr6PhJnazhJVmDvWe+CacKBek5hiCa5X1k+AHd4iZ4C7V3iP2ltg==
+	t=1796901024;
+	b=2v/d/d9qvmBQA+yp0EHONxMIIugMzRm3oAKFPq8jprHGR9cBbppffOKpOLrXNOQrgRvJ
+	 lmY4r1RxyDkE9yR2dk03jm6owvjgtPU5nhxqsavy40wEaXtzDeTrZ/rdJDDnsagFuY5cH
+	 h18ZwrNzg1c5lyJ3piDirahELmpeAymBKuKaTKpfOOxZqbk2b83vaiEd+DAl6VHK26uTc
+	 TuUmFkWtlhU4GOJMr47yQzR4EGiytImeO7Ckx7kAF24yxis+Sg8g88CGOiNVGmnvGiUzd
+	 T0RJrMeF9lliob0Z6s1yPelUp/gfyQu1yMLhntIjEVHo3bnBI7Vwaf5qgEiPpc1WUAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901024;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=skhwC36CJQ4KiTG7XBbnHwijNPHeKsXIOGd4HZ8G4As=;
-	b=OrO5bjoe3eLifisSDmj62M1/DiSpXHWFl9R6XEgRR/HVN+33tCAqThHt3Sl+CeoiMf8i
-	 Zp532Ox7iD1BFXZbSeedNqonlSX8hPZNZ+QOyCudf5gHq6GTPRbTryEdV9nnSV8Q41Cho
-	 5mU56mFpGUbAhzbmN9XOc4CtnORYN0gdQcnjtjqT3c/aieVuIHnssPqpdmn/SuB8Rr1Sm
-	 E8bK5tevWluvZzDPkHngmgUxMfVuJJj5+YlA4COUxk6AkrK7cLoUfCDg51DzIalOGx1z2
-	 y4wAv47VmuLIsK3LonBNcS9xeFLG94kNba3LHjaPJPtmZvGWB0VemQSg3Kg3R/sodig==
+	bh=9mnoI5M3LTPAfvccRikG2Ki2UG+5dfojDXBan35jn0M=;
+	b=lR+wVZ3bS8Lz1jlUlgNTxnoFfg5DksVj6LbpetQSsbs1n+MkR7Tt7oGmqIIUxCNKSiBI
+	 gKJAsdyomWal1LidZL5TCJwpv7BYukXUvTWlE2c1h/14nf4vhbjz4KU8/TSuuaN4+l5ae
+	 3tCt33Pih55GMJ0PyUrB6+3X7WC3jlT1Vp8Uah3l6iXoCbPJe5Q4L3kjwX/PX0qvKPv0O
+	 ZA/AUrv5bdtr0tO59x1Cz3IHae9aU4lv/vpCVr/sS1peEW/tGirURvxUztUpDIRPEs4f1
+	 7zj3IwMXPux5RCrXl80HEMdchFBNKs03P/49e3/JeftRXbeRcIsNU6d03fT0gqr/Xmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OaJSifUf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YUPiFc26;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BabX7J0h;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HYs5dfuR;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C84C606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C84C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D2B606A331
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D2B606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OaJSifUf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YUPiFc26
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9ZAv03562597
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:10:21 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BabX7J0h;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HYs5dfuR
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8CCho513623
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:10:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=skhwC36CJQ4KiTG7XBbnHw
-	ijNPHeKsXIOGd4HZ8G4As=; b=OaJSifUfeSky+Qz9bvJKJWp+jFLGm2QkDbz9WO
-	oEFxd7kASO8lQzeMFFw1dBPBsyz5Az3ViP5AH4ZubxZ2kgobcLkkNOQPM6mU3O1v
-	o4hEKg96jZyjq+S4iV6VWYbcRpmCUXnj276bvoOnV3LTrcWP1QKorNyKi8PjXNeM
-	2R7deGe4P8ujVI9GezniEMWzdF83awbROErgqfA/PVvGWrTo/VINaEirLLKquUos
-	lcDVcjeEVkCYiaq89yrbdgYEA1qNc7nGAioQADscynM1YNCQ4XvuRwFQo897J93I
-	Xwz0DVXNWRiCYMtgFXsWgCQUl5rM5AZ1x+yS3Jc+uffZEklQ==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfdbpu2b4-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9mnoI5M3LTPAfvccRikG2Ki2UG+5dfojDXBan35jn0M=; b=BabX7J0hq3vh3wxi
+	aO8pJ2Hb1xZdd6yD6AoojqZtntgEMHqP4Hu0a2lKDj3Gm81wJ30A9rXoGCBbpKeu
+	fUr8SI9VrKElvpATgwGsT2b6hX8T0O+JzVTiz4iU+niMCwUraldfO3W0OfQqPuPH
+	wWfcMCOiDVCJ4BGK/sMFI0sGAGPxXt2CquCgEJ0Kc/BjxMZyNdmsuJdbDsYjyGjv
+	rplkMFP/rM4L580dAtNWmgVIBDnmRNjFMCzhEp+7e+wSpi06WIkyR39STPORO0MX
+	sfmCD9T1II24sbpidzwOEJ7/iVVUje9gJ+/Axd875Ub/lDFnj4au0qAlps/mDASv
+	qH8CRw==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k3f53-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:10:21 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99e09f506e8so84805241.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:10:21 -0800 (PST)
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:10:22 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-9907539aff7so334484241.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:10:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796901020; x=1797505820; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=skhwC36CJQ4KiTG7XBbnHwijNPHeKsXIOGd4HZ8G4As=;
-        b=YUPiFc26wQVNfoMofQrcS8bIiwkA/N/vMWRmE0Kz5NbVVNMxOaoXYU2zC1bnzp0TLE
-         a8O45FsEp+T54GeUzmzcF46uZc56pMwZ+Cc1Ke0QlbpWJMIBDGtcXa0E3ae+SOP4C+vL
-         HgSGBlHqkWOpe9SIAxpk8ysc/VQqhVdKxE0vEklfqYbgYPr2hia67szyUBBBmU4JTYQX
-         tC8J0fumi+BHLyvXb9zp+XyRrUAS2HyBjeQfUMfmtcNhUx10ScKgctwty3L40oi+UlWN
-         56WCWzJLdEEG47br/Mm4XJdZ46sXn87GEasRkC4gctAqOA1bvp42fAQA0DdLZE/B/6j3
-         uU/Q==
+        d=oss.qualcomm.com; s=google; t=1796901022; x=1797505822; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9mnoI5M3LTPAfvccRikG2Ki2UG+5dfojDXBan35jn0M=;
+        b=HYs5dfuRPjCGgutd1LRLz1khXNDZEWoe16CTGKvi0FKeaAst+vvZ/FgGwPphdM4K6a
+         tdPuBUkx95qdefiJOCPtJAqGv0yv7e4dahMbQ+H/EJGaYbofAucm5mEWwDrdd4hoByPA
+         j7yFyzyvxn2VDfOqgCYias7SVxEaGIAJqVzaCfZjbJuSeQw40Kfljwg9FXYDiuLG1cL2
+         Npl1n3DZzBPNXeoDyWzjlURNgw//FaaE0Bpwp4J6pP+mALRtSjsJci3JToe1UrSQ23qL
+         6yo/gu0LaYBIzGw+EmGrdA+IWSBNI6uzsX14qNpg+y1ogzK59px+/ul3aiY8Ka+dJkKl
+         Xg+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901020; x=1797505820;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=skhwC36CJQ4KiTG7XBbnHwijNPHeKsXIOGd4HZ8G4As=;
-        b=Ajlh9P7F0YI5aonUL+q5xMCYTO7JSGsEfXsJt/Q19Ssgll4VpFJqZv8VT405bKKyh0
-         sydp3Bf7+TjKHI5CbVURf9zwJv1JA5K4nQqn4JUV4e2gOEgzEidt7s35fjBZ4TRo2LgR
-         LNRy2suLUVUmhB5NQL4MsqfEnS4W9l+YxxiYdFM6R1+WuVfqN4d7WV2senOF8Xk6JJV2
-         WnL9ISNBrRdHNaJbAF5CSrA/daPKqYDHP2Xrlzo6/nv+eQ7kgcqe/d3POlupyO1z2Jda
-         Fn3xY+dDvLsbdAE/0+sCdDhetP66FU0Vn848I9Z/Udjy8jRxGyKwohPt8kT6PLZWi2Q0
-         o8Og==
-X-Gm-Message-State: AB4q+uGgURZZxn2hwRdCJcCwfhP1+S2klxafZteMtLOV4Q5dfUz+hZ3g
-	3srWxAUARSne3eyXISRgPufaGZN7iO4ERVYkHsf8OkLEtHJOMK3i+uKbmMDcdd4kCImOsuigXEV
-	GnOjT1qKvUG+uwoneyS7em/Ji58At/2kSI/AGt/0sUwMH4KBCr2WgdjKBHX8=
-X-Gm-Gg: AZFdTZeAuEm4JNbYq3C+KcPh9E122VrGElLFoevLkyBAJJtWQKdSsw8tKYklIOHxeuZ
-	swxYg/kusS2Fay4Tczy9t+7QOf4Vqwn1+PpHTtZcj+qYIUMP2acFbIleJILw7B6vnmoP0VAqB1F
-	cbRR6FkFyekkuZ34j+ZVK2GAYZj7i47DHF3+O3E7qQiSB9uZinZor0w+Y36qX6k9FBdviGyjnde
-	QWbrdnIMm+KgoSZFMAOjDpsvDPmJO1BnryWUZVNdUM3LqZVe8nn2NuYOfXqnYqmTtPvnYWZD24m
-	XPIk3K4GB+UQrirsO8sYxM8yXX0IWHzCVNJGhRl+RS7AHw4l9nWNVJHlG56M3t1tT3U2FAumP/W
-	HE2lleo96JfFHt312NHv5jlrUeusAokBh0eC3BdxTVJEhrGSZKotdd3t0DqZS92M=
-X-Received: by 2002:a05:6102:688c:b0:7db:1501:fac3 with SMTP id ada2fe7eead31-7db48f21fcbmr2562999137.27.1796901020002;
-        Thu, 10 Dec 2026 03:10:20 -0800 (PST)
-X-Received: by 2002:a05:6102:688c:b0:7db:1501:fac3 with SMTP id ada2fe7eead31-7db48f21fcbmr2562970137.27.1796901019488;
-        Thu, 10 Dec 2026 03:10:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796901022; x=1797505822;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9mnoI5M3LTPAfvccRikG2Ki2UG+5dfojDXBan35jn0M=;
+        b=kBG0Izj+zMg0F9VxK+FnSaGpbkr+VA00UzzkDdtr0AeJG48fjvSD0oxwbiFcK/Yg4D
+         p8Dapk2RlwtU4SQ1dijuJKvk9L/y34+Q4bZXItQ6HpA+R7FWAhnZQv6VYlw4DUswTXXl
+         Eb5zJsTFj+F4eStoDsUzNhJExSMnB7WPmIx27PKVcfJJwYq2XovhU9ScAaYx1FE3Jwu9
+         JOwTAzaThKmOnFPwP9+QEkgCrqImJOzwAYWf9FM/pcnGg0CXrPTTJqtI+tf5HzeJ9fyW
+         wVWQZVZuzz9WD1PalfAWjOq5s1Zof9tsVTQ1WPS0GVX3xTmqxN335WzsTMCNiKnCE791
+         767w==
+X-Gm-Message-State: AB4q+uHz5TWobK9frQUa6sSTiUHvVSOzAJvtfsymOg1vRxmSkUyOn8R4
+	+V8V8UjDDUStr+24BtS0cOvhdYkCsgaIKuYhoG5BUiINQNyNbWlZh/yJMLho0kEh1pywtsAuGee
+	96CQcqUZxO66TzbMDNqO6fX2iN92yMwhJ0/QMqn335g+9FWvBQS2bCHMXPDk=
+X-Gm-Gg: AZFdTZeiaz+w7VctLGTqeoHuwZ0vEJlqyYtd+hOz/pFkXCQ26sVqAnoDeQdryOqkXmb
+	ShAbuRV70NLKOJXJRjUhkqlZWlfZ02p7vaCOW7uDSTsCzREMnoitEwKPA0uz8YjnIsQfp4PH0lL
+	QxjMQVS9j9QilKflqhXDpTAEYb1sLIqjKap7jz9c8/yve8KKlazgV3KOrb7lcPzOxmnGjNZxR5R
+	XSjqxY0pVKWQxneXZZhoqDe3CgP+JzzcnOX5ON5QBm9fcqW8CJZLtMpO0B833B0OntHTRnL9+CB
+	CNsJTp0SSnsncjzR9GMO8EtdBA4jJyVkz8ZhATN673qfof5jFvDNTY2utYLIea+18uJdyCjWkaK
+	IWS3qrqcAwelHVqeEiqS5fZe/3POawK2U2kzieNo74Sm0+Y3gwnheIR2SnFlPy9o=
+X-Received: by 2002:a05:6102:e08:b0:7cc:2cef:b330 with SMTP id ada2fe7eead31-7db48e6a231mr3264454137.12.1796901021846;
+        Thu, 10 Dec 2026 03:10:21 -0800 (PST)
+X-Received: by 2002:a05:6102:e08:b0:7cc:2cef:b330 with SMTP id ada2fe7eead31-7db48e6a231mr3264420137.12.1796901021152;
+        Thu, 10 Dec 2026 03:10:21 -0800 (PST)
 Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671715sm11397219f8f.27.2026.12.10.03.10.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e19cd08d38sm5638235f8f.51.2026.12.10.03.10.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:10:18 -0800 (PST)
+        Thu, 10 Dec 2026 03:10:20 -0800 (PST)
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Subject: [PATCH net-next v2 0/2] net: stmmac: preliminary RXC gating fixes
-Date: Thu, 10 Dec 2026 12:10:01 +0100
-Message-Id: <20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:10:02 +0100
+Subject: [PATCH net-next v2 1/2] net: stmmac: implement
+ ndo_set_rx_mode_async callback
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,11 +116,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XNQQ6DIBBA0auQWTsGqaJ11Xs0LnCKlVTAAjU0x
- rs38QJd/+T9HaIORkfo2Q5BbyYa76BnomBAs3JPjeYBPQPBhawEbzEmaxVhyIS0eHrhZDKuHGm
- SDfHxIttOQsFgDXoy+ZTv4HRCp3OCoWAwm5h8+J7LrTr7X32rkONV6aauu6at+HjzMZbvj1rIW
- 1uStzAcx/EDs8aws88AAAA=
-X-Change-ID: 20261207-stmmac-rxc-clock-fix-p0-cf65c0b36786
+Message-Id: <20261210-stmmac-rxc-clock-fix-p0-v2-1-eded2a70d723@oss.qualcomm.com>
+References: <20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com>
+In-Reply-To: <20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
         Andrew Lunn <andrew+netdev@lunn.ch>,
         "David S. Miller" <davem@davemloft.net>,
@@ -137,67 +137,531 @@ Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
         linux-sunxi@lists.linux.dev,
         Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfX/uTh08OZ4dkz
- jfkpSByg6K+AtCNhL/iGvOoNH7B0kYqkXmtFLXJ56T7edDaZhvogAaYvxEj1rXLvW9grmAdFJf/
- eendQHr16qJOUtEU/iiWlBxawfanwuo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfXzDsTOUFaP4Yt
- qT6GXj76VvHzTzPBLyUDIfEfjBsbaTi4cF86fwVnA3fYxLoULSqrRPaUD6YvTXRGvIoYfGKtCS4
- EoYt6qviqUJvF7vo3/g90VOQIpRlm+sdevdcw+x7OgTfm3kLKMKHwvRfWIpXmcPIb3weZvmbk74
- qj5UhcCQgxk4KJr56jCDqVpDNbnypn2kR2xok7u5ZcW2TiNRXoM14o0/s4N2TokvZO+UYZ3BWEe
- tgr3Rwm+P+H5+GzYIcXRZwGYWl/MOI0YPavl3gCg2VQtIZCR0Nbcib6NV7X9zzoFx09Cw4SEe/T
- pWvcaMzK2FqTtiDykzLERrGC3KkdDbCLtLHc+sfeFlh10F5AKPajocnncONZnGMnweP9+1+YePN
- tFJZwco6CuV4dYzzD/0L40vO4afCZe3TBvu850wmGHc/nEdKfTcqE0o1Ivghdp8064lWert44yW
- wL3GGtEEyckbohpYQZg==
-X-Proofpoint-ORIG-GUID: UX8DCJUY8K-Evnb53ze5T0FxI4tFAEPK
-X-Authority-Analysis: v=2.4 cv=ZYKIpcVA c=1 sm=1 tr=0 ts=6b1a889d cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+X-Proofpoint-GUID: Cl_C4Jgj0rF82qjaUzVou5rvC6mWfS5u
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfX/d33ycCyIKYw
+ FpDHlhcMa2voijkz4PrlSg4D3Pmj0wAFMj3mcaspCXr3BQFdFy/lBIAk3worpPvDShLrCPBhfhq
+ z9X7XDh1BR9xRuwqLVguTHFfVCwNulQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfXxJIw/fDGJCBk
+ 6aYhRHmEqPQ4ttHZ5ngqe2XYHUoVKhaI+MmNBYud43eNQagHYZZChXMcW3y31NiJ0+jOWFbOvO1
+ q1yTgJYDK2L4Yb/voqZBbPXuP5KBKuIC3C9SYoQMhJzFejkd99/xJ3Nt2MOBoqxMw2r2DMKtoKr
+ DulpXIpewxSz+/DMYW6EIjpr/vTR0mXQb84tLP4bThQWUmuOhFxtaMD7n+Oio1cwF//6Y6xvyLl
+ 8NPuIfBXS2V6zuka1faT7IuZMPVcYXMNr4TrDpSANFYCAwoclr0BlyK7y+7B2E57eNmqeKU/5Bj
+ TJI6FCx5xn6dyuJU3uKYhEgxw6MGGS1mhqgOjPFsOX7J/A1Q+Fzx6BWN4p9rM/qu9lxBw+aPwDY
+ +Ra89Ng3Co5iBzcj8ECb+PVEqoQkJaIrwraBHarASOooDKPzZQLdOgKKGBFe0SVeH+575w7LpDm
+ DeZE1r93iEWt0GAtuFQ==
+X-Proofpoint-ORIG-GUID: Cl_C4Jgj0rF82qjaUzVou5rvC6mWfS5u
+X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b1a889e cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=GSZ_aaFr9CW_KNNNJI0A:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-GUID: UX8DCJUY8K-Evnb53ze5T0FxI4tFAEPK
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=fL76LdA0acUbUrz1VLcA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
- impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100044
 
-This is a preliminary series to fix MAC/DMA registers configuration
-while RXC clock is gated. Please note EST and PTP configurations
-are not fixed yet.
+The DesignWare MAC requires the receive clock to be running when the MAC
+address and multicast hash filter registers are written. When EEE LPI is
+active the PHY may stop RXC, and a filter update issued while RXC is
+stopped can be lost, leaving the hardware filter out of sync with the
+software address lists.
 
+ndo_set_rx_mode() is called in atomic context under netif_addr_lock_bh(),
+while phylink_rx_clk_stop_block() requires RTNL and may sleep (MDIO
+access), so the RXC clock-stop cannot be blocked around those register
+writes. This also addresses the FIXME in stmmac_set_rx_mode(), which this
+patch removes.
+
+Switch the driver to ndo_set_rx_mode_async(), which runs in process
+context under RTNL. The callback blocks PHY RXC clock-stop while it
+programs the filter. The async callback runs without netif_addr_lock
+held, so pass the unicast/multicast snapshots supplied by the core
+through the mac set_filter op instead of walking the live dev->uc/dev->mc
+lists.
+
+Keep stmmac_set_rx_mode() for the direct change_mtu() and resume()
+callers; it now takes netif_addr_lock_bh() while programming the filter
+and blocks RXC clock-stop around it too.
+
+The selftests change the MAC filter lists while holding RTNL (ethtool -t),
+so the deferred rx-mode work cannot run before the loopback check and the
+filter tests time out. Flush the pending update with netif_rx_mode_sync()
+after each address list or promiscuity change, so the hardware filter is
+up to date before the loopback checks and before the next test runs.
+Export netif_rx_mode_sync() so the stmmac module can call it.
+
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 ---
-Changes in v2:
-- Fix rx filter selftests, including syncing rx_mode after the
-  promiscuity change in the flow control test
-- Drop Fixes tags: net-next preparatory work, not intended for stable
-- Link to v1: https://lore.kernel.org/r/20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com
-
----
-Lorenzo Bianconi (2):
-      net: stmmac: implement ndo_set_rx_mode_async callback
-      net: stmmac: keep RXC running while accessing VLAN registers
-
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 15 ++--
- .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   | 16 +++--
- .../net/ethernet/stmicro/stmmac/dwmac100_core.c    | 10 +--
- drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  | 15 ++--
- .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 15 ++--
- drivers/net/ethernet/stmicro/stmmac/hwif.h         |  4 +-
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 79 +++++++++++-----------
- .../net/ethernet/stmicro/stmmac/stmmac_selftests.c | 11 +++
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 15 +++++----
+ .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   | 16 ++++++----
+ .../net/ethernet/stmicro/stmmac/dwmac100_core.c    | 10 +++---
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  | 15 +++++----
+ .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 15 +++++----
+ drivers/net/ethernet/stmicro/stmmac/hwif.h         |  4 ++-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 37 ++++++++++++----------
+ .../net/ethernet/stmicro/stmmac/stmmac_selftests.c | 11 +++++++
  include/linux/netdevice.h                          |  1 +
  net/core/dev.h                                     |  1 -
  net/core/dev_addr_lists.c                          |  1 +
- 11 files changed, 98 insertions(+), 70 deletions(-)
----
-base-commit: 74dc3c3189899f71375c338de32aa49bcdafb264
-change-id: 20261207-stmmac-rxc-clock-fix-p0-cf65c0b36786
+ 11 files changed, 79 insertions(+), 47 deletions(-)
 
-Best regards,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index fdd0f53b4123..e1cd070914f0 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -725,13 +725,16 @@ static int sun8i_dwmac_rx_ipc_enable(struct mac_device_info *hw)
+ }
+ 
+ static void sun8i_dwmac_set_filter(struct mac_device_info *hw,
+-				   struct net_device *dev)
++				   struct net_device *dev,
++				   struct netdev_hw_addr_list *uc,
++				   struct netdev_hw_addr_list *mc)
+ {
+ 	void __iomem *ioaddr = hw->pcsr;
+ 	u32 v;
+ 	int i = 1;
+ 	struct netdev_hw_addr *ha;
+-	int macaddrs = netdev_uc_count(dev) + netdev_mc_count(dev) + 1;
++	int macaddrs = netdev_hw_addr_list_count(uc) +
++		       netdev_hw_addr_list_count(mc) + 1;
+ 
+ 	v = 0;
+ 
+@@ -740,14 +743,14 @@ static void sun8i_dwmac_set_filter(struct mac_device_info *hw,
+ 	} else if (dev->flags & IFF_ALLMULTI) {
+ 		v |= EMAC_FRM_FLT_MULTICAST;
+ 	} else if (macaddrs <= hw->unicast_filter_entries) {
+-		if (!netdev_mc_empty(dev)) {
+-			netdev_for_each_mc_addr(ha, dev) {
++		if (!netdev_hw_addr_list_empty(mc)) {
++			netdev_hw_addr_list_for_each(ha, mc) {
+ 				sun8i_dwmac_set_umac_addr(hw, ha->addr, i);
+ 				i++;
+ 			}
+ 		}
+-		if (!netdev_uc_empty(dev)) {
+-			netdev_for_each_uc_addr(ha, dev) {
++		if (!netdev_hw_addr_list_empty(uc)) {
++			netdev_hw_addr_list_for_each(ha, uc) {
+ 				sun8i_dwmac_set_umac_addr(hw, ha->addr, i);
+ 				i++;
+ 			}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
+index 66337cfd9824..1630f1072e55 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
+@@ -147,7 +147,9 @@ static void dwmac1000_set_mchash(void __iomem *ioaddr, u32 *mcfilterbits,
+ }
+ 
+ static void dwmac1000_set_filter(struct mac_device_info *hw,
+-				 struct net_device *dev)
++				 struct net_device *dev,
++				 struct netdev_hw_addr_list *uc,
++				 struct netdev_hw_addr_list *mc)
+ {
+ 	void __iomem *ioaddr = (void __iomem *)dev->base_addr;
+ 	unsigned int value = 0;
+@@ -156,7 +158,7 @@ static void dwmac1000_set_filter(struct mac_device_info *hw,
+ 	int mcbitslog2 = hw->mcast_bits_log2;
+ 
+ 	pr_debug("%s: # mcasts %d, # unicast %d\n", __func__,
+-		 netdev_mc_count(dev), netdev_uc_count(dev));
++		 netdev_hw_addr_list_count(mc), netdev_hw_addr_list_count(uc));
+ 
+ 	memset(mc_filter, 0, sizeof(mc_filter));
+ 
+@@ -164,16 +166,16 @@ static void dwmac1000_set_filter(struct mac_device_info *hw,
+ 		value = GMAC_FRAME_FILTER_PR | GMAC_FRAME_FILTER_PCF;
+ 	} else if (dev->flags & IFF_ALLMULTI) {
+ 		value = GMAC_FRAME_FILTER_PM;	/* pass all multi */
+-	} else if (!netdev_mc_empty(dev) && (mcbitslog2 == 0)) {
++	} else if (!netdev_hw_addr_list_empty(mc) && (mcbitslog2 == 0)) {
+ 		/* Fall back to all multicast if we've no filter */
+ 		value = GMAC_FRAME_FILTER_PM;
+-	} else if (!netdev_mc_empty(dev)) {
++	} else if (!netdev_hw_addr_list_empty(mc)) {
+ 		struct netdev_hw_addr *ha;
+ 
+ 		/* Hash filter for multicast */
+ 		value = GMAC_FRAME_FILTER_HMC;
+ 
+-		netdev_for_each_mc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, mc) {
+ 			/* The upper n bits of the calculated CRC are used to
+ 			 * index the contents of the hash table. The number of
+ 			 * bits used depends on the hardware configuration
+@@ -194,7 +196,7 @@ static void dwmac1000_set_filter(struct mac_device_info *hw,
+ 	dwmac1000_set_mchash(ioaddr, mc_filter, mcbitslog2);
+ 
+ 	/* Handle multiple unicast addresses (perfect filtering) */
+-	if (netdev_uc_count(dev) + 1 > perfect_addr_number)
++	if (netdev_hw_addr_list_count(uc) + 1 > perfect_addr_number)
+ 		/* Switch to promiscuous mode if more than unicast
+ 		 * addresses are requested than supported by hardware.
+ 		 */
+@@ -203,7 +205,7 @@ static void dwmac1000_set_filter(struct mac_device_info *hw,
+ 		int reg = 1;
+ 		struct netdev_hw_addr *ha;
+ 
+-		netdev_for_each_uc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, uc) {
+ 			stmmac_set_mac_addr(ioaddr, ha->addr,
+ 					    GMAC_ADDR_HIGH(reg),
+ 					    GMAC_ADDR_LOW(reg));
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac100_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac100_core.c
+index 94d24d355d95..450f83083796 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac100_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac100_core.c
+@@ -76,7 +76,9 @@ static void dwmac100_get_umac_addr(struct mac_device_info *hw,
+ }
+ 
+ static void dwmac100_set_filter(struct mac_device_info *hw,
+-				struct net_device *dev)
++				struct net_device *dev,
++				struct netdev_hw_addr_list *uc,
++				struct netdev_hw_addr_list *mc)
+ {
+ 	void __iomem *ioaddr = (void __iomem *)dev->base_addr;
+ 	u32 value = readl(ioaddr + MAC_CONTROL);
+@@ -85,13 +87,13 @@ static void dwmac100_set_filter(struct mac_device_info *hw,
+ 		value |= MAC_CONTROL_PR;
+ 		value &= ~(MAC_CONTROL_PM | MAC_CONTROL_IF | MAC_CONTROL_HO |
+ 			   MAC_CONTROL_HP);
+-	} else if ((netdev_mc_count(dev) > HASH_TABLE_SIZE)
++	} else if ((netdev_hw_addr_list_count(mc) > HASH_TABLE_SIZE)
+ 		   || (dev->flags & IFF_ALLMULTI)) {
+ 		value |= MAC_CONTROL_PM;
+ 		value &= ~(MAC_CONTROL_PR | MAC_CONTROL_IF | MAC_CONTROL_HO);
+ 		writel(0xffffffff, ioaddr + MAC_HASH_HIGH);
+ 		writel(0xffffffff, ioaddr + MAC_HASH_LOW);
+-	} else if (netdev_mc_empty(dev)) {	/* no multicast */
++	} else if (netdev_hw_addr_list_empty(mc)) {	/* no multicast */
+ 		value &= ~(MAC_CONTROL_PM | MAC_CONTROL_PR | MAC_CONTROL_IF |
+ 			   MAC_CONTROL_HO | MAC_CONTROL_HP);
+ 	} else {
+@@ -106,7 +108,7 @@ static void dwmac100_set_filter(struct mac_device_info *hw,
+ 			   MAC_CONTROL_IF | MAC_CONTROL_HO);
+ 
+ 		memset(mc_filter, 0, sizeof(mc_filter));
+-		netdev_for_each_mc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, mc) {
+ 			/* The upper 6 bits of the calculated CRC are used to
+ 			 * index the contents of the hash table
+ 			 */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+index efbe2ec4c213..263d6da15c00 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+@@ -504,7 +504,9 @@ static void dwmac4_set_eee_timer(struct mac_device_info *hw, int ls, int tw)
+ }
+ 
+ static void dwmac4_set_filter(struct mac_device_info *hw,
+-			      struct net_device *dev)
++			      struct net_device *dev,
++			      struct netdev_hw_addr_list *uc,
++			      struct netdev_hw_addr_list *mc)
+ {
+ 	void __iomem *ioaddr = (void __iomem *)dev->base_addr;
+ 	int numhashregs = (hw->multicast_filter_bins >> 5);
+@@ -536,18 +538,19 @@ static void dwmac4_set_filter(struct mac_device_info *hw,
+ 		}
+ 
+ 	} else if ((dev->flags & IFF_ALLMULTI) ||
+-		   (netdev_mc_count(dev) > hw->multicast_filter_bins)) {
++		   netdev_hw_addr_list_count(mc) > hw->multicast_filter_bins) {
+ 		/* Pass all multi */
+ 		value |= GMAC_PACKET_FILTER_PM;
+ 		/* Set all the bits of the HASH tab */
+ 		memset(mc_filter, 0xff, sizeof(mc_filter));
+-	} else if (!netdev_mc_empty(dev) && (dev->flags & IFF_MULTICAST)) {
++	} else if (!netdev_hw_addr_list_empty(mc) &&
++		   (dev->flags & IFF_MULTICAST)) {
+ 		struct netdev_hw_addr *ha;
+ 
+ 		/* Hash filter for multicast */
+ 		value |= GMAC_PACKET_FILTER_HMC;
+ 
+-		netdev_for_each_mc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, mc) {
+ 			/* The upper n bits of the calculated CRC are used to
+ 			 * index the contents of the hash table. The number of
+ 			 * bits used depends on the hardware configuration
+@@ -569,13 +572,13 @@ static void dwmac4_set_filter(struct mac_device_info *hw,
+ 	value |= GMAC_PACKET_FILTER_HPF;
+ 
+ 	/* Handle multiple unicast addresses */
+-	if (netdev_uc_count(dev) + 1 > hw->unicast_filter_entries) {
++	if (netdev_hw_addr_list_count(uc) + 1 > hw->unicast_filter_entries) {
+ 		value |= GMAC_PACKET_FILTER_PR;
+ 	} else {
+ 		struct netdev_hw_addr *ha;
+ 		int reg = 1;
+ 
+-		netdev_for_each_uc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, uc) {
+ 			dwmac4_set_umac_addr(hw, ha->addr, reg);
+ 			reg++;
+ 		}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index d5bcbd6dfadf..5527d825a299 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -498,7 +498,9 @@ static void dwxgmac2_set_mchash(void __iomem *ioaddr, u32 *mcfilterbits,
+ }
+ 
+ static void dwxgmac2_set_filter(struct mac_device_info *hw,
+-				struct net_device *dev)
++				struct net_device *dev,
++				struct netdev_hw_addr_list *uc,
++				struct netdev_hw_addr_list *mc)
+ {
+ 	void __iomem *ioaddr = (void __iomem *)dev->base_addr;
+ 	u32 value = readl(ioaddr + XGMAC_PACKET_FILTER);
+@@ -515,17 +517,18 @@ static void dwxgmac2_set_filter(struct mac_device_info *hw,
+ 		value |= XGMAC_FILTER_PR;
+ 		value |= XGMAC_FILTER_PCF;
+ 	} else if ((dev->flags & IFF_ALLMULTI) ||
+-		   (netdev_mc_count(dev) > hw->multicast_filter_bins)) {
++		   netdev_hw_addr_list_count(mc) > hw->multicast_filter_bins) {
+ 		value |= XGMAC_FILTER_PM;
+ 
+ 		for (i = 0; i < XGMAC_MAX_HASH_TABLE; i++)
+ 			writel(~0x0, ioaddr + XGMAC_HASH_TABLE(i));
+-	} else if (!netdev_mc_empty(dev) && (dev->flags & IFF_MULTICAST)) {
++	} else if (!netdev_hw_addr_list_empty(mc) &&
++		   (dev->flags & IFF_MULTICAST)) {
+ 		struct netdev_hw_addr *ha;
+ 
+ 		value |= XGMAC_FILTER_HMC;
+ 
+-		netdev_for_each_mc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, mc) {
+ 			u32 nr = (bitrev32(~crc32_le(~0, ha->addr, 6)) >>
+ 					(32 - mcbitslog2));
+ 			mc_filter[nr >> 5] |= (1 << (nr & 0x1F));
+@@ -535,13 +538,13 @@ static void dwxgmac2_set_filter(struct mac_device_info *hw,
+ 	dwxgmac2_set_mchash(ioaddr, mc_filter, mcbitslog2);
+ 
+ 	/* Handle multiple unicast addresses */
+-	if (netdev_uc_count(dev) + 1 > hw->unicast_filter_entries) {
++	if (netdev_hw_addr_list_count(uc) + 1 > hw->unicast_filter_entries) {
+ 		value |= XGMAC_FILTER_PR;
+ 	} else {
+ 		struct netdev_hw_addr *ha;
+ 		int reg = 1;
+ 
+-		netdev_for_each_uc_addr(ha, dev) {
++		netdev_hw_addr_list_for_each(ha, uc) {
+ 			dwxgmac2_set_umac_addr(hw, ha->addr, reg);
+ 			reg++;
+ 		}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index 6895ae21f918..ee139725dac2 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -355,7 +355,9 @@ struct stmmac_ops {
+ 	int (*host_mtl_irq_status)(struct stmmac_priv *priv,
+ 				   struct mac_device_info *hw, u32 chan);
+ 	/* Multicast filter setting */
+-	void (*set_filter)(struct mac_device_info *hw, struct net_device *dev);
++	void (*set_filter)(struct mac_device_info *hw, struct net_device *dev,
++			   struct netdev_hw_addr_list *uc,
++			   struct netdev_hw_addr_list *mc);
+ 	/* Flow control setting */
+ 	void (*flow_ctrl)(struct mac_device_info *hw, unsigned int duplex,
+ 			  unsigned int fc, unsigned int pause_time, u8 tx_cnt);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 15a3fa41879c..e9eda9235b24 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -6329,23 +6329,30 @@ static void stmmac_tx_timeout(struct net_device *dev, unsigned int txqueue)
+ 	stmmac_global_err(priv);
+ }
+ 
+-/**
+- *  stmmac_set_rx_mode - entry point for multicast addressing
+- *  @dev : pointer to the device structure
+- *  Description:
+- *  This function is a driver entry point which gets called by the kernel
+- *  whenever multicast addresses must be enabled/disabled.
+- *  Return value:
+- *  void.
+- *
+- *  FIXME: This may need RXC to be running, but it may be called with BH
+- *  disabled, which means we can't call phylink_rx_clk_stop*().
+- */
++static int stmmac_set_rx_mode_async(struct net_device *dev,
++				    struct netdev_hw_addr_list *uc,
++				    struct netdev_hw_addr_list *mc)
++{
++	struct stmmac_priv *priv = netdev_priv(dev);
++
++	phylink_rx_clk_stop_block(priv->phylink);
++	stmmac_set_filter(priv, priv->hw, dev, uc, mc);
++	phylink_rx_clk_stop_unblock(priv->phylink);
++
++	return 0;
++}
++
+ static void stmmac_set_rx_mode(struct net_device *dev)
+ {
+ 	struct stmmac_priv *priv = netdev_priv(dev);
+ 
+-	stmmac_set_filter(priv, priv->hw, dev);
++	phylink_rx_clk_stop_block(priv->phylink);
++
++	netif_addr_lock_bh(dev);
++	stmmac_set_filter(priv, priv->hw, dev, &dev->uc, &dev->mc);
++	netif_addr_unlock_bh(dev);
++
++	phylink_rx_clk_stop_unblock(priv->phylink);
+ }
+ 
+ /**
+@@ -7585,7 +7592,7 @@ static const struct net_device_ops stmmac_netdev_ops = {
+ 	.ndo_change_mtu = stmmac_change_mtu,
+ 	.ndo_fix_features = stmmac_fix_features,
+ 	.ndo_set_features = stmmac_set_features,
+-	.ndo_set_rx_mode = stmmac_set_rx_mode,
++	.ndo_set_rx_mode_async = stmmac_set_rx_mode_async,
+ 	.ndo_tx_timeout = stmmac_tx_timeout,
+ 	.ndo_eth_ioctl = stmmac_ioctl,
+ 	.ndo_get_stats64 = stmmac_get_stats64,
+@@ -8678,9 +8685,7 @@ int stmmac_resume(struct device *dev)
+ 
+ init_coalesce:
+ 	stmmac_init_coalesce(priv);
+-	phylink_rx_clk_stop_block(priv->phylink);
+ 	stmmac_set_rx_mode(ndev);
+-	phylink_rx_clk_stop_unblock(priv->phylink);
+ 
+ 	stmmac_vlan_restore(priv);
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+index df696e2c1528..975dd90746c3 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+@@ -621,6 +621,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
+ 	if (ret)
+ 		return ret;
+ 
++	netif_rx_mode_sync(priv->dev);
+ 	attr.dst = gd_addr;
+ 
+ 	/* Shall receive packet */
+@@ -636,6 +637,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
+ 
+ cleanup:
+ 	dev_mc_del(priv->dev, gd_addr);
++	netif_rx_mode_sync(priv->dev);
+ 	return ret;
+ }
+ 
+@@ -665,6 +667,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
+ 	if (ret)
+ 		return ret;
+ 
++	netif_rx_mode_sync(priv->dev);
+ 	attr.dst = gd_addr;
+ 
+ 	/* Shall receive packet */
+@@ -680,6 +683,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
+ 
+ cleanup:
+ 	dev_uc_del(priv->dev, gd_addr);
++	netif_rx_mode_sync(priv->dev);
+ 	return ret;
+ }
+ 
+@@ -711,6 +715,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
+ 	if (ret)
+ 		return ret;
+ 
++	netif_rx_mode_sync(priv->dev);
+ 	attr.dst = uc_addr;
+ 
+ 	/* Shall receive packet */
+@@ -726,6 +731,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
+ 
+ cleanup:
+ 	dev_uc_del(priv->dev, uc_addr);
++	netif_rx_mode_sync(priv->dev);
+ 	return ret;
+ }
+ 
+@@ -757,6 +763,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
+ 	if (ret)
+ 		return ret;
+ 
++	netif_rx_mode_sync(priv->dev);
+ 	attr.dst = mc_addr;
+ 
+ 	/* Shall receive packet */
+@@ -772,6 +779,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
+ 
+ cleanup:
+ 	dev_mc_del(priv->dev, mc_addr);
++	netif_rx_mode_sync(priv->dev);
+ 	return ret;
+ }
+ 
+@@ -848,6 +856,8 @@ static int stmmac_test_flowctrl(struct stmmac_priv *priv)
+ 	if (ret)
+ 		goto cleanup;
+ 
++	netif_rx_mode_sync(priv->dev);
++
+ 	for (i = 0; i < pkt_count; i++) {
+ 		struct stmmac_packet_attrs attr = { };
+ 
+@@ -886,6 +896,7 @@ static int stmmac_test_flowctrl(struct stmmac_priv *priv)
+ cleanup:
+ 	dev_mc_del(priv->dev, paddr);
+ 	dev_set_promiscuity(priv->dev, -1);
++	netif_rx_mode_sync(priv->dev);
+ 	stmmac_sft_remove_pack(&tpriv->pt);
+ 	kfree(tpriv);
+ 	return ret;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 694b6d29f680..506a048931a9 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -5233,6 +5233,7 @@ static inline void __dev_mc_unsync(struct net_device *dev,
+ 
+ /* Functions used for secondary unicast and multicast support */
+ void dev_set_rx_mode(struct net_device *dev);
++void netif_rx_mode_sync(struct net_device *dev);
+ void netif_rx_mode_schedule_retry(struct net_device *dev);
+ int netif_set_promiscuity(struct net_device *dev, int inc);
+ int dev_set_promiscuity(struct net_device *dev, int inc);
+diff --git a/net/core/dev.h b/net/core/dev.h
+index 4e9e8cd15697..eda16e148396 100644
+--- a/net/core/dev.h
++++ b/net/core/dev.h
+@@ -177,7 +177,6 @@ void __dev_set_rx_mode(struct net_device *dev);
+ int __dev_set_promiscuity(struct net_device *dev, int inc, bool notify);
+ void netif_rx_mode_init(struct net_device *dev);
+ void netif_rx_mode_run(struct net_device *dev);
+-void netif_rx_mode_sync(struct net_device *dev);
+ void netif_rx_mode_cancel_retry(struct net_device *dev);
+ 
+ /* Events for the async netdev work, tracked in netdev->work_core_pending. */
+diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
+index 1a8e47244223..e8fe494b830e 100644
+--- a/net/core/dev_addr_lists.c
++++ b/net/core/dev_addr_lists.c
+@@ -1642,3 +1642,4 @@ void netif_rx_mode_sync(struct net_device *dev)
+ 	if (__netdev_work_core_cancel(dev, NETDEV_WORK_RX_MODE))
+ 		netif_rx_mode_run(dev);
+ }
++EXPORT_SYMBOL_GPL(netif_rx_mode_sync);
+
 -- 
-Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+2.56.1
 
