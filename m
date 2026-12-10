@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935030;
-	b=TmQ6vVzfn5gti2cCX7csLG+eUrbznFrtiU1od7g0y+63rBTFijz/O9VmCf6gsvJ9enda
-	 AOXPE4vlG8D5pvgzFq0caIstCwCxWBXYXC8Vnble7mAF0aPTJkUfz6THxv/VHvRvCeLmR
-	 Jn/rziiuaqGSTNrbKowe8+dXY/PM49L5dqUSuxYpyD6WKfpypR5t1vEMj1rPghxFwAFhL
-	 zbDweTDO+ON0Eum7T9EIluqTMZmc+cZtsgkfb6ryso+ZOZQ8LNrFR4vl12Sg9Rk6U0hcb
-	 C2ZjXvH7Yb2Vq+U8yh6Fs19zSdJcC78ZIDEK+HYSvWX3TvKDEKbxNc5u6z9zbJvdHbQ==
+	t=1796935038;
+	b=qjr1BbIgdlzv3x7oz1yRDYxAjKbMpQ2WZ6oX2ENKBgf6JIuHkgElsynNX/Sm14JwsFy8
+	 0FamrWSayPwUrVfHDPIzzRKpMw5wiEZnL4QQd90JBoPwIyq2yk/ME5h7G0bugQACSrPSZ
+	 OrQUzWMZvfmIlbNB3L0cy/A78X5mCH2j1TVP+Hps0Iq3Uvll9Ow6WW/iWnXv892H1Iryt
+	 3WiezAP7O81iY4ErLpeG1eNPXXkwuhyvfszKaeua1Z7azJakR9lf8uGzIGTGr+fayWJyO
+	 FU3hcANNutHJ2VTPtPkD8pAiMOaHdQyYBr5rkTxklUO8BYwhQ5jzKWgu2hHrHCgFT6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935038;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
-	b=NPwh/tPfs8BE0ZxEPENZ1D/9t/cYzbojpMz6SBoTOsXFy44IPwlE04CG8s5lYAZjqdi/
-	 U5/397xbWHC4li2/KdReA3xXusbpFZLS1OXSt4Z5PZAwUBF6WmINpUch3xHhobK9kg6hA
-	 7EyAiPUD6/jIxEw1VVHLvFo+gGIFwwBfhbMKRx+PVGbHpcHLMJ+WNDIJG6miSn7Cta/aA
-	 XlxMuEtrnwaoHwsJQ7qbS3RRCpizWuIZbmT2jmYNKMa7XIbNqGoEJeSmInOU7XttFpBIB
-	 r3atfnD71Si2NKX+n3zfiwANxNT13Xh7IJBZu0U+Xuh3iGhnYeZrkn2w894S3M8y+NA==
+	bh=NIo/0M21Yt5IiIa7R36ZamD7YXfai8R/82tJ/flgGrk=;
+	b=5YDPljQOBszGdOVDmc34IUm82ndNJjfkytBO5xpvIDNnHMiFsH/lUtiZT96eAZLPjTBk
+	 7z7oNxuUFn6MAbUjTI5BOAxr5zCVYJqQ9RGswLFu8uwZv94mP2HEymfP/p+VD48Iw27ge
+	 1N7wGjlewG65GwMV7tN09qpx9hNUhEL9tkjdHJuT1xVwPQHlkz79DOhEF9sg6yaGb5qgz
+	 lSkhlJIEKiQB9gLEEsDnH+69ZalRpgJ4xUMc7BKWk2UdyNUDrYztjrL8ca+3uleMXTcId
+	 mTF4Sxt4VCfHOzO+RSvqO6obh5qm5pEgqWPUkCZwm/+7m0dT6krkyNbsb39XqhX1vsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l2/qmGIU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z9Sk6/bx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF30606A33C;
-	Thu, 10 Dec 2026 20:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421EA606A6AF;
+	Thu, 10 Dec 2026 20:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2/qmGIU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA751F0092B;
-	Thu, 10 Dec 2026 20:37:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9Sk6/bx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019CE1F00A13;
+	Thu, 10 Dec 2026 20:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935030;
-	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	s=k20260515; t=1796935037;
+	bh=NIo/0M21Yt5IiIa7R36ZamD7YXfai8R/82tJ/flgGrk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l2/qmGIUt1owaKE7+AacCmb/S09J3bAEdjF0BKlU8dBRPM8+re5c6Ut3hDmajbYgU
-	 m9RnPcDqPvGoj3feAjr+pKiGBf2h/f7P37oQu95I/eST/1WCfON0odjTlHCF11OUxg
-	 7/+BZIBEuUPFlpYSclwQBrpPFKZltmCOq9yuVJKr17AC4VmZVdUCLj6mg/H0MVpOXD
-	 c3Je9Lhx0Wt+3ihE5GzyHYoOr4sY8VVS9vN1WIkWQdyzl6sfFN0lxjE8Y35g2UBRQy
-	 rT2Q6uQPPm3LyW7T/A5u2Al2yu7S9+QRT0uBIue/DFfi+d5QW5ha7G1qR6JPisUcBA
-	 Xl4k9EaJJNdjw==
-Subject: Re: [PATCH net-next V5 2/7] net/mlx5e: psp: Handle HW-decapsulated RX
- PSP packets
+	b=Z9Sk6/bxuBzXR4OR90z8E7QNjObM8SauUuuSVChK8Ko2pqz0D7l9VK+8GSPMJYSmX
+	 94ZleSB48kzSdELjdIK41baffUCplUiSmfkV8HrV6P/SqlLa/rsCE+Q8heUAFyZNQt
+	 5z3d/TT3SdCnijS32U2+cxvWbrnZGTNgF7A5/rtVCydUMuBrpvqo9xJB8/DAZoLCvA
+	 ByF2sp62VpRoGLK87+0ILE7wdNKzch+aNTMuoicPIeI2hWjH/MiNFBlq6mUAlHGCYD
+	 nnvO/yIWU4lVw+4W01Jv/3353D7hkdODzxpG2rddATf5Edgq0Km7iHq4qec3nkzu2j
+	 VcBwVLeieWGbw==
+Subject: Re: [PATCH net-next V5 5/7] selftests: drv-net: psp: Extract shared
+ helpers into psp_lib.py
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
-Date: Thu, 10 Dec 2026 20:37:08 +0000
-Message-ID: <179693502833.3148.10168524686462070675@kernel.org>
-In-Reply-To: <20261207203614.1309090-3-tariqt@nvidia.com>
-References: <20261207203614.1309090-3-tariqt@nvidia.com>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 20:37:15 +0000
+Message-ID: <179693503551.3148.14189358281466008519@kernel.org>
+In-Reply-To: <20261207203614.1309090-6-tariqt@nvidia.com>
+References: <20261207203614.1309090-6-tariqt@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -71,125 +71,164 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] This patch adds a consumer for a new CQE contract in
-  mlx5e_psp_offload_handle_rx_skb() (psp_rxtx.c), helpers in psp_rxtx.h,…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Medium] In mlx5e_handle_csum() (en_rx.c), a non-decapsulated PSP
-  packet (proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP) is counted twice.
+- [Medium] The refactor in tools/testing/selftests/drivers/net/psp.py is
+  incomplete.
+- [Low] The commit message says the 'logic for requiring a psp version'
+  was put into the shared psp_lib.py.
+- [Low] The docstring of `_establish_psp_conn()` in
+  tools/testing/selftests/drivers/net/psp.py (line 487) still says…
 
 --
 
-net/mlx5e: psp: Handle HW-decapsulated RX PSP packets
+selftests: drv-net: psp: Extract shared helpers into psp_lib.py
 
-This commit adds a new flow tag proto value for PSP packets that the
-hardware has decapsulated, along with helpers that read the PSP version
-from the flow tag and the SPI from cqe->ft_metadata.
-mlx5e_psp_offload_handle_rx_skb() builds the PSP skb extension from the
-CQE for decapsulated packets, and falls back to psp_dev_rcv() for all
-other packets. mlx5e_handle_csum() now lets decapsulated PSP packets use
-CHECKSUM_COMPLETE.
+This patch moves init_psp_dev(), make_lo_conn() and a require_version()
+helper out of psp.py into a new psp_lib.py, so a second PSP test file can
+share them. psp.py now imports the helpers, and psp_lib.py is added to
+TEST_FILES.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-> index 348fd7a962615..58143f1c48620 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-> @@ -118,12 +118,28 @@ bool mlx5e_psp_offload_handle_rx_skb(struct net_device *netdev, struct sk_buff *
->  {
->  	struct mlx5e_priv *priv = netdev_priv(netdev);
->  	u16 dev_id = priv->psp->psd->id;
-> -	bool strip_icv = true;
-> -	u8 generation = 0;
-> +	struct psp_skb_ext *pse;
-> +
-> +	if (likely(mlx5e_psp_is_decap(cqe))) {
+> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+> index 67577f722b3b8..da0e697e08cb5 100755
+> --- a/tools/testing/selftests/drivers/net/psp.py
+> +++ b/tools/testing/selftests/drivers/net/psp.py
+> @@ -11,7 +11,7 @@ import struct
+>  import termios
+>  import time
+>  
+> -from contextlib import contextmanager
+> +from psp_lib import init_psp_dev, make_lo_conn, require_version
 
-[Severity: Low]
-Can mlx5e_psp_is_decap() return true at this point in the series?
+[Severity: Medium]
+Do some call sites in psp.py still use the old underscore names? After
+this patch only init_psp_dev and make_lo_conn are bound. The block between
+assoc_twice() and data_send_bad_key() does not seem to have been converted.
 
-At this commit the only PSP flow tag producer is
-accel_psp_fs_rx_decrypt_ft_create() in psp.c, and it only emits the old
-proto value:
+These functions still call _init_psp_dev(cfg):
 
-    spec->flow_context.flow_tag = FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK, MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
+  _data_basic_send()
+  rekey_rx_incomplete()
+  rekey_tx_incomplete()
+  rekey_rx_version_mismatch()
+  rekey_tx_version_mismatch()
+  rekey_rx_basic()
+  rekey_tx_basic()
+  rekey_both_sides()
 
-Nothing sets MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP or the version bits yet,
-and nothing copies the SPI into reg_b/ft_metadata. Until then this branch
-is never taken, so the likely() hint is backwards. The relaxed check in
-mlx5e_handle_csum() also has no effect yet.
+rekey_rx_incomplete() and rekey_tx_incomplete() also still use
+_make_lo_conn():
 
-It looks like the later commit "net/mlx5e: psp: Decapsulate RX PSP
-packets in HW" fills this gap. It adds the decap rules that set
-PROTO_PSP_DECAP with the version, attaches the
-MLX5_REFORMAT_TYPE_REMOVE_PSP_TRANSPORT reformat, and copies the SPI into
-METADATA_REG_B. So the new code stays unused until then rather than doing
-anything wrong.
+def rekey_rx_incomplete(cfg):
+    ...
+    _init_psp_dev(cfg)
 
-Would it help to say in the commit message that the producer side comes
-in a later patch?
+    with _make_lo_conn() as s:
 
-> +		/* UDP + PSP headers and PSP trailer were removed by HW.
-> +		 * Construct the PSP extension from CQE metadata.
-> +		 */
-> +		pse = skb_ext_add(skb, SKB_EXT_PSP);
-> +		if (unlikely(!pse))
-> +			goto drop;
-> +
-> +		pse->spi = mlx5e_psp_get_spi(cqe);
-> +		pse->version = mlx5e_psp_get_version(cqe);
-> +		pse->dev_id = dev_id;
-> +		pse->generation = 0;
-> +		goto success;
-> +	}
+With the local definitions removed, won't each of these tests raise
+NameError on its first line?
+
+data_basic_send, rekey_rx_basic, rekey_tx_basic and rekey_both_sides are
+listed explicitly in main():
+
+    cases = [data_basic_send, data_mss_adjust,
+             rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
+
+The other rekey_* tests are picked up through the rekey_ case prefix. So
+every variant of these tests would fail on any PSP-capable device.
+
+This also seems to contradict the commit message:
+
+    No functional change for psp.py.
+
+The same stale references are still there at the end of the series, after
+"selftests: drv-net: Add PSP HW GRO conformance tests". No later patch in
+the series seems to fix this.
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 1586cb2404c01..6362a4e352232 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> @@ -1405,10 +1405,10 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
->  		skb->ip_summed = CHECKSUM_COMPLETE;
->  		skb->csum = csum_unfold((__force __sum16)cqe->check_sum);
+> @@ -203,34 +192,13 @@ def _get_stat(cfg, key):
+>  # Test case boiler plate
+>  #
 >  
-> -		if (unlikely(mlx5e_psp_is_rx_flow(cqe))) {
-> -			/* TBD: PSP csum complete corrections for now chose csum_unnecessary path */
-> +		/* PSP headers stripped in SW so CQE csum no longer applies. */
-> +		if (unlikely(mlx5e_psp_is_rx_flow(cqe) &&
-> +			     !mlx5e_psp_is_decap(cqe)))
->  			goto csum_unnecessary;
+> -def _init_psp_dev(cfg, use_psp_ifindex=False):
+> -    if not hasattr(cfg, 'psp_dev_id'):
 
-[Severity: Medium]
-This issue is pre-existing and was not introduced by this patch, but are
-non-decapsulated PSP packets counted twice in the per-RQ checksum stats?
+[ ... ]
 
-Just above this hunk, mlx5e_handle_csum() does:
+[Severity: Low]
+This isn't a bug, but the docstring of _establish_psp_conn() in psp.py
+still names the removed helper:
 
-    stats->csum_complete++;
-    skb->ip_summed = CHECKSUM_COMPLETE;
+def _establish_psp_conn(cfg, version, ipver=None):
+    """Establish a PSP connection and return after key exchange
 
-Then, for a packet tagged MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, the goto lands
-in csum_unnecessary. That path increments csum_unnecessary or
-csum_unnecessary_inner, or falls through to csum_none. The packet ends up
-as CHECKSUM_UNNECESSARY or CHECKSUM_NONE but also stays counted in
-csum_complete.
+    Requires _init_psp_dev() to have been called first.
+    """
 
-The baseline code had the same ordering. This patch narrows the condition,
-so decapsulated packets are no longer affected. Non-decapsulated PSP
-packets are still counted twice.
+Should this now say init_psp_dev()? It is unchanged at the end of the
+series.
 
-Should the csum_complete increment move below this check, or be undone
-before the goto?
+[ ... ]
 
->  
->  		if (test_bit(MLX5E_RQ_STATE_CSUM_FULL, &rq->state))
->  			return; /* CQE csum covers all received bytes */
+> diff --git a/tools/testing/selftests/drivers/net/psp_lib.py b/tools/testing/selftests/drivers/net/psp_lib.py
+> new file mode 100644
+> index 0000000000000..9e31047963e41
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/psp_lib.py
+> @@ -0,0 +1,70 @@
+
+[ ... ]
+
+> +def require_version(cfg, version):
+> +    """Skip unless the device supports a PSP version.
+> +
+> +    Version 0 is required by the spec, so it never skips.  Before
+> +    skipping, check that the kernel rejects the unsupported version
+> +    properly - this is the only coverage that path gets.
+> +    """
+
+[Severity: Low]
+The commit message says the logic for requiring a psp version moves into
+the shared lib. However, psp.py imports require_version and never calls
+it. Was the plan to convert the existing copies in psp.py?
+
+psp.py still has three local versions of this logic, and they behave
+differently.
+
+_require_version() is kept. It only skips, without the EOPNOTSUPP check.
+rekey_rx_version_mismatch() and rekey_tx_version_mismatch() still use it.
+
+_establish_psp_conn() keeps an inline copy that matches the new
+require_version():
+
+    if version:
+        name = cfg.pspnl.consts["version"].entries_by_val[version].name
+        if name not in cfg.psp_info['psp-versions-cap']:
+            with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+                with ksft_raises(NlError) as cm:
+    ...
+
+_data_basic_send_netkit_psp_assoc() keeps another inline copy that only
+skips.
+
+_establish_psp_conn() still exercises the EOPNOTSUPP path. Is "this is
+the only coverage that path gets" in the docstring above accurate?
+
+pylint or ruff may also flag the unused require_version import. At the
+end of the series psp.py still does not call require_version(). Only
+psp_gro.py calls it.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
