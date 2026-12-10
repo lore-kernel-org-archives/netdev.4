@@ -1,91 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895143;
-	b=J2Rg4pONTu3kWvQUkhrakrxV+3hLEuXi3SftdDtGTPaDGnYAi2UzNr9uXi19JBbNZXRf
-	 wxGO8zNrPKZj0bct6ASAFOLF6cCbuW/z6cwZTK4B8rXw1MlFX6uXHQ+RhSHDf9TJHdeez
-	 i5Ng4YRcvJ/vHsibUQIaezjrsUFeIq8LxS9Z2PhL6v3sQWLEOn6U7FZajW6g4LPABkRWW
-	 BPIOf2tu9HGQ+7kJ6SKJv6XKb0kVR0SIuJ4g3pvHnCLzIImWB9fUZh2YpPd/0yAMZjlwb
-	 wSiRoaMmnwbJWcq5sojKpYGjcGLI7vQqTSn6KXQiXbMTBtSThV1Hn4j8+QBkhZXh4JA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895143;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796895191;
+	b=5AE2owXihMfBfIY5wwif1gnI/wpATcU9HO5XDcpbdpXQ5gO202FMqVYraRy+iJKGH1un
+	 gv+30+QAtIa87GnfVLsaZpWdETBmEM93zUitVoNqs2hLTacqgd0DVgDVcWXR+wQUEmzg+
+	 BSqORl12GLQONPw9XuyI0X2lCfaHl6fmdk+RqCTud0R5X3WTRbT+wUVHm1RVUkvXcg/hE
+	 XhgsRZy6v3n+zJ84Lo3lcijEkmk47P5AOxhRy322cg+2bRzCfjzp9wEMDjJV35HCphW7D
+	 3J5PWOUkRtIhtanBHvZyNRtZMAdOOkA+KI7nslSWnOqoQf5RKmtlg9JRbaYqIs7BlsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895191;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cZZbo5CaNItJh/lPrEnU5ZUaRpwB2TEC/C+fwjYKECQ=;
-	b=qD9vtDrmWw8JMmNKNMEny5H0viKg8SDM3TFw8Ngtk13GMGDuBU6ZBACNLDRFmbl1sIGT
-	 aHUxi0NSyoUrkL8m/VolM30J4RGghOM7uFx3TVSCEbI2bvIJ3RNYM9FTmIt9pbcO1sTOi
-	 CJLt6X8RkyHHXIF6VS7A8da5MQgnFHa3lCH97FZ/8WY4wSiEmbPe8BMfX6EqcmESMXJbP
-	 4SV6U36AAGmpQjoEX9uGcI6uiwLxGd/n99B+n5+KW1rTFIU4P8DU/r9MeLFJfBAIVV1jx
-	 Ick9HNnm9qfCOTWltt5BzRb4lN6jMdtOfJEYvzcUsOCorkfyN2zFhDMBfcDcelalYAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cg6YiJr8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	bh=Y7cKL5zKlm69HysfGwNDjOYUdxk6HEuXGlcbS+YI/5E=;
+	b=UBR9Th9ScvVDW0+1ck7srYdxCu7SptvYOMQznCkA6rDo0hUKPOdUk3aFeGjA8R6yfj77
+	 conoQywL8ywi4TMd7LXSYeU2jX9L6rTsX+PEiTQN3kDISJUMDpmARX81wsJV5J0NKGc+j
+	 6UbhFl0zAxadfH6cRo+z84Ek3SeaO99C4/G5KX6Rt2A0cqSAl9qjczWeInMiuDPbeRquP
+	 3Q9cO3dnkEkan3pNd9GMVY39HnURBwPMdGFxlZxrwRFNxwNUYqw90HW4gG2szJS80P6Ik
+	 BFq6uZPxUKobwjoA7EdwhzG6QLLf0ewEP+zmYVDDtGeU8uV0zYuES9rSVSom9ePLKEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gNQb877T;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JzTG+eUm;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0077560A381A;
-	Thu, 10 Dec 2026 09:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0077560A381A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0AE606A330
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:33:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D0AE606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cg6YiJr8
-Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id F0645205C91;
-	Thu, 10 Dec 2026 10:32:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895140;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gNQb877T;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JzTG+eUm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796895190;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cZZbo5CaNItJh/lPrEnU5ZUaRpwB2TEC/C+fwjYKECQ=;
-	b=Cg6YiJr81v3QWi7Rq8qrBvaXVAGq5oaiwzjiMVk34npGG0KylPRtVnsto/fE9Ppu1EGq8I
-	to7h+SMexTR6SH2jD3YTq0aqJKBt3dg05AZcUEB1r+pzl1BGogt9fqEhIyNDmAk6mQdVFG
-	XSkfprQRbbojdUhcta1GUdtAwMxSOJoi6+jGA99rlwglX4GUzk+tPUYoxYs9wpsMV9puqY
-	DkXs5tsM0kTLGUu7ykguFqHLCPcm/sxjqRHI0fbs7SunNYbiHy7VNF0VUiAm+OoLFPhPlV
-	i5GuJMhMNy1RwpWQuIWA7ePdwc1Iym1sKWJPX1P9bPVHo5IsTf652jGlTT5LQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895140;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cZZbo5CaNItJh/lPrEnU5ZUaRpwB2TEC/C+fwjYKECQ=;
-	b=emGNQNY0f9k1brWCR78qXvog58/cpcyb2PsxWgooK3KbevUwrAzil62fnhclFtU0ULb3Xi
-	UOIRYmlIYTGopzAdZatnGiWSpMK/ptkjLN6OLxCzWYRTGO/CBYnv5BPkEK2GiieftChEpl
-	WTCryGGGZP50YLt+sVgwNcBHr4AFATASlD/qmBIpNHMUxOeZ9B9QOMIU1WlJnwqLM5e3xH
-	/VIIjygrzNjDMPQgzAyrzVmANNd2oJFC8Ve+6KG5goObH1VWvs46o3QwFxGLoyY56JsXKY
-	oFa/D1TscHRIr0ua5XTNj6nF6wJanadHKZ5Nf7oiIw0z8Sd8rdAnB5z6cV/sHg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895140; a=rsa-sha256;
-	cv=none;
-	b=cYJ8S6E6XV/O5pU4RjcnRy2vis/Qfvhl6O+Q/p9jr5M3S95fGm1L/iclqEPPrv23xL2wpE
-	4tEKsKSUjGBOqBy7JBKnfZL9vrkzo+zo0rGef3+t2MLGw3eqYQLYsL8pgyFpWXHiVUeQOm
-	CbZg93f8WEoyGOPgq1B0vsRrz9DCD7Y9yBXKmaLozcpBT3ehwC77R2PPoDQPeXKhNLFEBU
-	3WqwxbmzYNM/DwHVD7XUFZbE0OqjlI4CKGkrGFibpnDYkOm1Ei5UyCVKWzD1KSGKVilBBw
-	xpdd88AYTk4+bSgdLHX5U20zUFS/8LixZaE12l7vSKjSxSacGFnqdKsFg62xVw==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	socketcan@hartkopp.net,
-	kernel@pengutronix.de,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 32/33] can: isotp: rename pointer in isotp_rcv() prototype
-Date: Thu, 10 Dec 2026 10:28:04 +0100
-Message-ID: <20261210093211.3771009-33-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
-References: <20261210093211.3771009-1-mkl@pengutronix.de>
+	bh=Y7cKL5zKlm69HysfGwNDjOYUdxk6HEuXGlcbS+YI/5E=;
+	b=gNQb877TKqz1oFtPlZyFxx5Ol7UtfXWzsx7lHtmQCyhitx0y/zDetGNH6ZFWBZmgx+Uc0K
+	Fa8aQrCu3922YY78sXuKPxw0C+1coedYdcDObrrad9dI1GLtPXOBbqAresEyTd1MFuCsV8
+	imvKlQrr706H0weJCWgt55bD5aof+h0=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-382-WBfbl6vPOIGX5n2jVg_YPA-1; Thu, 10 Dec 2026 09:33:08 +0000
+X-MC-Unique: WBfbl6vPOIGX5n2jVg_YPA-1
+X-Mimecast-MFC-AGG-ID: WBfbl6vPOIGX5n2jVg_YPA_1796895187
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4d16be33341so311600f8f.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:33:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796895187; x=1797499987; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y7cKL5zKlm69HysfGwNDjOYUdxk6HEuXGlcbS+YI/5E=;
+        b=JzTG+eUmIMQuSShV/deONr4scqCLs65xprt+VIbu/fRm9WNVN7U/yM7Ga9nfDVXM3y
+         PWs4Ddl1kRQORoAWa9BzaI/CX1JcIFTgUJ66S4kuD1IUIj546YjmrGoVxxO+HDSyDH7w
+         vIGbYHlLNg8FqQAIPogY/Xd0yFSVlY9SK13oQ+qenjHD1QmYRPZVa79ZDnu5GER+w3Yd
+         CtSqWPFj+1OeOE8vPMoxN/In+JdDmBTbNpvRSt79InFOHaTRsCI/J60IKBT2vbjFArup
+         FnSkeX+DczLstH3x4I76kevN4gdu3lH3JBNynGnOSLK+xf3JnKW5JfZXbwsP86xLSm9Y
+         ykew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796895187; x=1797499987;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y7cKL5zKlm69HysfGwNDjOYUdxk6HEuXGlcbS+YI/5E=;
+        b=pMt8DrL44JaeU/k43XmxPusi+CTNwxpfO25n/JrPUhufOjGFUF1FGubHQWhlsbca1e
+         sW258LtnpFRHRjvLe2zealIyWzn9M51ngpvKfLKz0cadpVTuIoYXs0jA5vvCFRzeQ1xA
+         icXhU86HKE6Tj1zpp6KsoW0JTFQgAYJMlOZ0TWKgN+s5UN92xYsesj0ic4ElcpobJ1f5
+         SDM++vZE8COhQ9uZ2LyvoD6icq6ehgl23xPHBvt9gDUTxZzKRJvzZuwU5rpGFltG+xnN
+         mjoVOnCZzyBLLr4sZ3rY/ptbkuTsV1qyTxl1ThbWSjJ9V8W4zvHKHdgHWMECs4C0cWns
+         tUng==
+X-Forwarded-Encrypted: i=1; AL+hErFTgSO/3wJjVuum7VOpWEAu0FyWUcpBr+H9HyXNAwIGCCDdqNBAy1L9/EgFSyvpcxt/O4534rk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xFDfEkd+aSDrNxvAxIl6IO0otfb2/gLXNzO81BoGnN5ugJ6eL
+	yNwqfYBW0eWCl+hAoQIJXQD74Z8jHe2bg4AV0GHKuptGQFymsTaqkc9b6shaMp+jfq54o++Uem0
+	MON9wTzcytIME+/z0maFqoF8Z2ZXneneDnBDJK5gd1Z3cZGx0SxBHZhUlVQ==
+X-Gm-Gg: AZFdTZdxbnuWvKRiviFn5dB6SE5DXdtTm3wttP3KobPrGtthIQePBbiNfF1bcjuOv8/
+	O1nb6DTUYhfHpx8T/4oadAgW+QE2bA5QEP6J/6xdri9QegTLm6VXQgnZrhumq7PcgTiMKQKmeJK
+	tzcv0fczXGNt3o3Bx+6l1kfVo86bHw12vtDZ8eqi0ZJLWVNqoVjsUQgX8SEG9trSg45/h15MfNJ
+	989FbaKvgbm/AorfGJqtUzi+2+Cez2oW2RecYczEWoNuEnoiZKpVHg4Rs28fVcjP7Il24EMSrnF
+	gqNSUyMwVFK1omM+V6W7blPC20bV17dIYMuRRzXjYwip2tgA02cy2n4MGYTsRicl5scm3D1MH70
+	jiQGagbkrJxjuI+tuVtuPjeLlPuGBlCKIUZZX9rvNt8FdZVYaDa+uqfq36Q61dY4/hg2mTGaLpe
+	BXVHhkdUjm2KJ60hhg/9UaNnCy/hjPLao0GqFVVAgACwpe
+X-Received: by 2002:a05:600c:a316:b0:4bb:e402:33ae with SMTP id 5b1f17b1804b1-4bc0ed34c5dmr77480875e9.16.1796895186546;
+        Thu, 10 Dec 2026 01:33:06 -0800 (PST)
+X-Received: by 2002:a05:600c:a316:b0:4bb:e402:33ae with SMTP id 5b1f17b1804b1-4bc0ed34c5dmr77480335e9.16.1796895185996;
+        Thu, 10 Dec 2026 01:33:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc20f09aa8sm10911255e9.4.2026.12.10.01.33.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 01:33:05 -0800 (PST)
+Message-ID: <5ef6a06e-cd2c-4190-b2a5-2413539d8b38@redhat.com>
+Date: Thu, 10 Dec 2026 10:33:04 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,35 +112,211 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] net: veth: null-ptr-deref / rtnl_lock deadlock in
+ napi_disable() after failed veth_set_features()
+To: yy d <dangyuyan0427@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
+ netdev@vger.kernel.org
+Cc: aisec@cuc.edu.cn, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org
+References: <CADCevRbDr_WvspUkiwNUHOdumffa56w3iBuu8N0gKDDzfedytw@mail.gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CADCevRbDr_WvspUkiwNUHOdumffa56w3iBuu8N0gKDDzfedytw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Oliver Hartkopp <socketcan@hartkopp.net>
+On 12/10/26 04:21, yy d wrote:
+> Hi netdev maintainers,
+> 
+> While fuzzing linux-next (next-20261204, commit 29beb21c21ad), we found
+> a reproducible bug in drivers/net/veth.c where a failed GRO enable
+> (veth_set_features() returning -ENOMEM) leaves dev->wanted_features and
+> dev->features out of sync, causing a NULL pointer dereference GPF in
+> napi_disable() on linux-next and a permanent rtnl_lock deadlock on
+> mainline v7.4-rc6 when the interface is subsequently brought down.
+> 
+> === Summary ===
+> 
+> 1. On a fresh UP veth device (GRO initially off), enabling NETIF_F_GRO
+>     via SIOCETHTOOL (ETHTOOL_SGRO) calls:
+>       __netdev_update_features()
+>         -> veth_set_features()
+>           -> veth_napi_enable()
+>             -> veth_napi_enable_range()
+>               -> veth_create_page_pool()
+>                 -> page_pool_create_percpu()
+> 
+> 2. If page_pool_create_percpu() fails with -ENOMEM, veth_set_features()
+>     returns -ENOMEM. __netdev_update_features() logs:
+>       "set_features() failed (-12); wanted ..., left ..."
+>     and returns without updating dev->features. As a result:
+>       - (dev->features & NETIF_F_GRO)        == 0 (NAPI is NOT enabled)
+>       - (dev->wanted_features & NETIF_F_GRO) == 1 (stale wanted flag)
+> 
+> 3. When the veth device is later closed (ip link set <dev> down or
+>     cleanup_net), veth_close() checks veth_gro_requested(dev):
+> 
+>       static bool veth_gro_requested(const struct net_device *dev)
+>       {
+>           return !!(dev->wanted_features & NETIF_F_GRO);
+>       }
+> 
+>     Because dev->wanted_features still has NETIF_F_GRO set, veth_close()
+>     erroneously calls veth_napi_del(dev) -> veth_napi_del_range() ->
+>     napi_disable(&rq->xdp_napi) on a NAPI instance that was never enabled:
+> 
+>     - On linux-next (next-20261204), netif_napi_add_config() is called
+>       after veth_create_page_pool(), so rq->xdp_napi.dev is still NULL.
+>       napi_disable() -> netdev_lock(NULL) immediately crashes with a
+>       KASAN null-ptr-deref GPF.
+>     - On mainline v7.4-rc6 (and on linux-next if GRO had previously been
+>       enabled and disabled once on that device), rq->xdp_napi.dev is
+>       non-NULL while NAPI_STATE_SCHED | NAPI_STATE_DISABLE remain set, so
+>       napi_disable() spins forever while holding rtnl_lock(), deadlocking
+>       the networking stack.
+> 
+>     Other callers of veth_gro_requested() (veth_enable_xdp(),
+>     veth_disable_xdp(), veth_disable_range_safe(),
+>     veth_enable_range_safe(), veth_set_xdp_features()) suffer from the
+>     same state mismatch after a failed veth_set_features().
+> 
+> === Crash Log (linux-next: 7.4.0-rc5-next-20261204) ===
+> 
+> [   51.698403][ T9572] vqa_7a: set_features() failed (-12); wanted
+> 0x0000612e4fdd49e9, left 0x0000612e4fdd09e9
+> [   51.815100][ T9584] Oops: general protection fault, probably for
+> non-canonical address 0xdffffc00000001ce: 0000 [#1] SMP KASAN NOPTI
+> [   51.817331][ T9584] KASAN: null-ptr-deref in range
+> [0x0000000000000e70-0x0000000000000e77]
+> [   51.818862][ T9584] CPU: 3 UID: 0 PID: 9584 Comm: ip Not tainted
+> 7.4.0-rc5-next-20261204 #1 PREEMPT(full)
+> [   51.820625][ T9584] Hardware name: QEMU Standard PC (i440FX + PIIX,
+> 1996), BIOS 1.15.0-1 04/01/2014
+> [   51.822281][ T9584] RIP: 0010:__mutex_lock+0x124/0x1dd0
+> [   51.824986][ T9584] RSP: 0018:ffa000001362ec20 EFLAGS: 00010202
+> [   51.824986][ T9584] RAX: dffffc0000000000 RBX: 0000000000000000
+> RCX: 0000000000000001
+> [   51.824986][ T9584] RDX: 00000000000001ce RSI: 0000000000000000
+> RDI: 0000000000000e70
+> [   51.824986][ T9584] RBP: ffa000001362ed90 R08: ffffffff8904e16b
+> R09: 0000000000000000
+> [   51.824986][ T9584] R10: ffa000001362eda8 R11: 0000000000000000
+> R12: 0000000000000000
+> [   51.824986][ T9584] R13: dffffc0000000000 R14: ff1100002e6fa000
+> R15: 0000000000000e18
+> [   51.824986][ T9584] Call Trace:
+> [   51.824986][ T9584]  <TASK>
+> [   51.824986][ T9584]  napi_disable+0x3b/0x80
+> [   51.824986][ T9584]  veth_napi_del_range+0xd0/0x8b0
+> [   51.824986][ T9584]  veth_close+0x147/0x200
+> [   51.824986][ T9584]  __dev_close_many+0x34b/0x720
+> [   51.824986][ T9584]  __dev_change_flags+0x301/0x860
+> [   51.824986][ T9584]  netif_change_flags+0x8e/0x170
+> [   51.824986][ T9584]  do_setlink.constprop.0+0xac0/0x4060
+> [   51.824986][ T9584]  </TASK>
+> 
+> === Minimal Reproducer ===
+> 
+> With CONFIG_FAILSLAB=y and CONFIG_FAULT_INJECTION_DEBUG_FS=y:
+> 
+> 1. Helper program (veth_gro_repro.c):
+> 
+> #include <errno.h>
+> #include <fcntl.h>
+> #include <linux/ethtool.h>
+> #include <linux/sockios.h>
+> #include <net/if.h>
+> #include <stdio.h>
+> #include <stdlib.h>
+> #include <string.h>
+> #include <sys/ioctl.h>
+> #include <sys/socket.h>
+> #include <unistd.h>
+> 
+> int main(int argc, char **argv)
+> {
+> struct ethtool_value val = { .cmd = ETHTOOL_SGRO, .data = 1 };
+> struct ifreq ifr = {};
+> int s, ffd, nth;
+> char buf[32];
+> 
+> if (argc < 3)
+> return 1;
+> nth = atoi(argv[2]);
+> 
+> s = socket(AF_INET, SOCK_DGRAM, 0);
+> if (s < 0)
+> return 1;
+> strncpy(ifr.ifr_name, argv[1], IFNAMSIZ - 1);
+> ifr.ifr_data = (char *)&val;
+> 
+> ffd = open("/proc/self/fail-nth", O_WRONLY);
+> if (ffd >= 0) {
+> int n = snprintf(buf, sizeof(buf), "%d\n", nth);
+> (void)write(ffd, buf, n);
+> }
+> ioctl(s, SIOCETHTOOL, &ifr);
+> if (ffd >= 0) {
+> (void)write(ffd, "0\n", 2);
+> close(ffd);
+> }
+> close(s);
+> return 0;
+> }
+> 
+> 2. Steps to reproduce (100% deterministic):
+> 
+>    mount -t debugfs none /sys/kernel/debug 2>/dev/null || true
+>    echo 0 > /sys/kernel/debug/failslab/ignore-gfp-wait
+>    echo 0 > /sys/kernel/debug/failslab/cache-filter
+> 
+>    for nth in 5 6 7 8 9 10 11 12; do
+>        ip link add "vqa_${nth}a" type veth peer name "vqa_${nth}b"
+>        ip link set "vqa_${nth}a" up
+>        ip link set "vqa_${nth}b" up
+>        dmesg -C
+>        ./veth_gro_repro "vqa_${nth}a" "$nth"
+>        if dmesg | grep -q "set_features() failed"; then
+>            # Triggers instant NULL-ptr-deref GPF on linux-next,
+>            # or permanent rtnl_lock deadlock in napi_disable() on v7.4-rc6:
+>            ip link set "vqa_${nth}a" down
+>            break
+>        fi
+>        ip link del "vqa_${nth}a"
+>    done
+> 
+> === Possible Fix ===
+> 
+> Since commit d7db7775ea2e ("net: veth: do not manipulate GRO when using
+> XDP"), XDP attachment/detachment no longer modifies NETIF_F_GRO in
+> dev->features. Checking dev->features instead of dev->wanted_features
+> in veth_gro_requested() (or renaming it to veth_gro_enabled()) ensures
+> veth only tears down or assumes GRO NAPI when NETIF_F_GRO actually took
+> effect (when the device is down, veth_set_features() returns 0 so
+> __netdev_update_features() still updates dev->features before
+> veth_open()):
+> 
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index XXXXXXX..XXXXXXX 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -1168,7 +1168,7 @@ static void veth_napi_del(struct net_device *dev)
+> 
+>   static bool veth_gro_requested(const struct net_device *dev)
+>   {
+> - return !!(dev->wanted_features & NETIF_F_GRO);
+> + return !!(dev->features & NETIF_F_GRO);
+>   }
+> 
+> Please let us know if you would like a formal patch submitted against
+> net.git, or any additional testing/information.
+It looks like this has been already reported by syzkaller:
 
-Preparation for CAN XL support where a 'data' pointer is commonly used.
+https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GAE@google.com/
 
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-23-9048c0f3919d@hartkopp.net
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
- net/can/isotp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please send the proposed patch formally.
 
-diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 06ff3a32f703..0dddc39f3ac2 100644
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -778,9 +778,9 @@ static void isotp_rcv_cf(struct sock *sk, struct canfd_frame *cf, int ae,
- 	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
- }
- 
--static void isotp_rcv(struct sk_buff *skb, void *data)
-+static void isotp_rcv(struct sk_buff *skb, void *skdata)
- {
--	struct sock *sk = (struct sock *)data;
-+	struct sock *sk = (struct sock *)skdata;
- 	struct isotp_sock *so = isotp_sk(sk);
- 	struct canfd_frame *cf;
- 	int ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
--- 
-2.53.0
+Thanks,
 
+Paolo
