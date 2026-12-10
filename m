@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938426;
-	b=mTUIfPWUWBGHywbdb1Lp49IV9Z+OtGI5NAPKLQzSNuM3LCtPSqcHOaD4u3fuV8rdjYf/
-	 Kc01yowExzdPIkO1D5Fa3RqGS9rgML919K5EbSmNngOVaoCB4CxUCSFx61M+b+1f06fwO
-	 EjP5G1y5gKVYkHl48YECwDL/6LyTxL2CFHcrofONVYOhvOR69Zflg4/38P2KeUaFg7yQd
-	 LwKx3nsMxN4xVxOx8tBoskFGftpjf9C5dDo0vS+3asbmdHiRPDxmUf5HHnSjo6N7/cQ/N
-	 jb3g3qJrThLjZ6Hs4kIswHhc4AiP6tAegN1F+nHkffQalo4X3yD/SCO2BpepbMvVR9w==
+	t=1796938522;
+	b=uVazV5FQ6uH+1uiHGrcwt32kjQLXG1wjDKpklc16fmdZS4xSEiKX6PYsda4oOtkPCp45
+	 KJh2EvFYOkTfw1JI9y+HhGIP3dmCOtpNL3EJPzKoXxeHrvTOgk6zcqWAlM3QojxEO9r8Q
+	 IvG/djIZEMxrflbfA1/nDE1POYi3eyBsrnuJ2c4SVJOuyKXZyFyqrple22T+UG3H6bn+5
+	 CIglTChRlxgUda6fVmb/gGxkp9VyFru9l8h6TACu+wcyD2/fhQBooVwA85Z2ClxeakNTt
+	 cFg+OEg9PBQ9vKVlrxKMI3UAzNE5vrSGr8YcqRUqx+hLbN+WYoqUz07XEIXRPHfENhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938426;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938522;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vxtxBNUx0G8CgraH0YUgM07xYEZpGImlBCfrxiWybpw=;
-	b=Y6YfIAbKVNqxTZ8iFCz8+QZ1eV8kt9Vlq5zGCLbJdnOVty96ccH4zQ0DZHxhdXu6VYdK
-	 8oNb4jCU9Tsaz26pkaSdPHA4QY57DeZVZw+Bd7aLCc6d4YA7Z4wk+fA/q19K35UNy51lw
-	 TFBo7Wel/jw8ujTzIhQUhJrtWDBQN7cumE2VS5AHhiNCgqRy7vhkZF7QUhu5USfbCXwfZ
-	 zRQ6PePODAwYCHZkyMP3jnCvPCYoQLQ5datTRH2K24PYnvN3OK5T61DGx53aqOmZheGCL
-	 6y+gFy4i1l0FbDluObMfWHMmGY2cwgk6EMABg1DCEB/N6rPdp1KUJj44OdgkZMFREnA==
+	bh=FwcdNk4F/GabWOIQrkWGSxCMJi3DEsnRAEOksatWaNc=;
+	b=f/IvgBL5A3UVcQTHkWrIBS/D01OfFEKMmYdWZo+jHP38BocmfHZetHbIaN//EqH5sBm5
+	 ABWYFkINFOWEK/8k73jeLwk6gk4X8yQgYRmAeaw+DeuVgSD1RJUhv92qzBPpIJaKlJ5/g
+	 LUYV0vyqf+5Bc3ZuufV03LcLVMmu+6noN/sVjk71b7DuNJHMrdD3wpoO1h8VEP3g9suu9
+	 7fAw/Wt6SO6Rk69oSryA83Iq9C3h/GynF2SZCYmUeDoccY33UJfRSy+x8UWfKqMVmLUxw
+	 Tmle3Ll1qIBPg02vJfCqo/skpe2vSEBoy3vqKTuKkNv3ypGC6na8iYvSc1wuX6FtTZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jupvabG0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="U0t/CLCz";
+	arc=none smtp.remote-ip=79.135.106.104
+Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0546606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3782B606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3782B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jupvabG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD8B1F00A12
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:33:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938426;
-	bh=vxtxBNUx0G8CgraH0YUgM07xYEZpGImlBCfrxiWybpw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jupvabG0WjrbKi0mq2+lDj6SeWFN+J4OzYluLw/7N4oOb13dWgRnwln4Opdu/UgPy
-	 j2pGYfXRY6lZoaFBs/DpPfV/y9cJZlucXJb5YkfZu5SCHWmfRVEQTMEY+703Ew9+Qk
-	 USVdxyQ3q97g1oQHLVZbKOCJsE1aFv+8z+FCN0pmQCwkqpQvQduiXXEbHw0P8te9wO
-	 zjL2VAhiCbHdYwBOyd2XLE4puB0xNLDWfqZZFzkxU+uKSmdBdm4+ozQYLWPuYpM+ad
-	 DbkjYacyDnAFI2vrEDzmP+a20jO6YjfUUwY0QFKkCrxslpkZ7dDXZI+w1348bfK96P
-	 HM41JPHOLBHhA==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b01c2f2aa1so2472381fa.3
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 13:33:46 -0800 (PST)
-X-Gm-Message-State: AB4q+uHoTfxJZon4OPAzHt0r/7jxdms0fs+pcKrcb3rpg0TGWnK0B8kP
-	RJFP63BmUBVBLqPGNVYAya3Dx+KrB/+zeAvbBtKSXxibi8eoOlBqKmTa9vDDtKi0PpoRfcWCezX
-	+CE4AJhsVZS5eKwcnGjKafX+nJYizyJ8=
-X-Received: by 2002:a05:6512:2354:b0:5c3:a253:222e with SMTP id
- 2adb3069b0e04-5c505532e7cmr123785e87.33.1796938425235; Thu, 10 Dec 2026
- 13:33:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=U0t/CLCz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796938520; x=1797197720;
+	bh=FwcdNk4F/GabWOIQrkWGSxCMJi3DEsnRAEOksatWaNc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=U0t/CLCzoXZWlsqXfLwtFQAZa7NNaIdAy+4GrhWs2/qIb+4rWd5DskpUtrYklxOnf
+	 yIwK8X2Xwl9zgfjS0sLflrLxiGLvdgag7Uk/O4Z8dG69et1DBH2bMAEYvMCOzZ2oCe
+	 C9EVixnKP8YUF8eURV7hbGYOOd+nL/mRknutlGbWS34UC9QYnEF0NOns7bfWWxxbt3
+	 Iz0sk58dSbiYAoCaRqyrk/pjqKF9Ei4wAInVDP0/s9s2P4n+xwwk9MIJW9E4LXesAo
+	 nRA7Zv4rsOtYlLsTxwfmsr2dIN+g3BPVFFgaV7Cyu3UzkDiOOSzupuaILhfcGKiEdv
+	 awrgHYeoR8zlg==
+Date: Thu, 10 Dec 2026 21:35:16 +0000
+To: netdev-bot+sinfo@kernel.org
+From: James Sawyer <jamessawyer@protonmail.com>
+Cc: James Sawyer <james@jamessawyer.co.uk>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, Julian Anastasov <ja@ssi.bg>, lvs-devel@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates for local routes
+Message-ID: <HEGiRrsgoh9hA4oVXtnTmBVrw_RvEsSSA6H6UbNyAkfBD0F1qbx-1xQfPrtsCe16ctVfvUL0AQhMJkIuB3MBt61HeGNUoWWAMD0QjtuDT9M=@protonmail.com>
+In-Reply-To: <179691392273.3307.8255468227847552367@kernel.org>
+References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk> <179691392273.3307.8255468227847552367@kernel.org>
+Feedback-ID: 659972:user:proton
+X-Pm-Message-ID: 30dc23c1a13db820f4a029eca010775303405e02
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,38 +64,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c@kernel.org>
-In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 22:33:32 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnEAs4e4k-wExtDjEkZLvB7ARS2UmSObWe6K_m_A9iwBA@mail.gmail.com>
-X-Gm-Features: Aa3M54pYAB99YYmqPpPyvIUuCJ1nvACT571tLXkLZxvY12OgnTAYaxHzIomooUg
-Message-ID: <CAD++jLnEAs4e4k-wExtDjEkZLvB7ARS2UmSObWe6K_m_A9iwBA@mail.gmail.com>
-Subject: Re: [PATCH net-next v10 00/14] net: ethernet: cortina: Fix Gemini RX
- buffer management
-To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, Willem de Bruijn <willemb@google.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
-	Myeonghun Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 5, 2026 at 10:46=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
+Manual code inspection with AI assistance, then a runtime test.
 
-> The Gemini ethernet uses a custom software free queue shared by both
-> ports. Its page metadata, DMA mappings and fragment references are not
-> managed consistently as pages move through the free queue and RX queues.
+I was reading the ICMP error handlers with one question in mind: what
+state can an error change when nothing about it is authenticated?
+ipv4_update_pmtu() and ip6_update_pmtu() look up the route for the
+destination quoted inside the error and apply the MTU to it. Nothing
+stops that route from being local, so an error that quotes 127.0.0.1 as
+its inner destination lands on the host's own loopback route.
 
-I have replied to Sashikos comments on the patches and I think these are
-good to go.
+On stock Ubuntu 7.0.0-48, in two network namespaces over a veth, one
+forged frag-needed with mtu 600 quoting 127.0.0.1 gave
+"ip route get 127.0.0.1" an mtu 600 exception for 600 s. New loopback
+TCP connections then used an MSS of 548. The table in the cover letter
+repeats the test on net-next with and without the series.
 
-If the problem is that the long patch series stress out the network maintai=
-ners,
-I can resort to simply sending one patch at a time and then send the next
-once the previous is merged. Does this help?
+I'll put this in the commit messages if there is a v1 proper. It's the
+kind of digging I enjoy, so I'm happy to run any other cases reviewers
+would like to see.
 
-Yours,
-Linus Walleij
+Thanks,
+James
+
+
+
+
+Sent from ProtonMail, encrypted email based in Switzerland.
+
+On Thursday, 10 December 2026 at 2:45 PM, netdev-bot+sinfo@kernel.org <netd=
+ev-bot+sinfo@kernel.org> wrote:
+
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+> 
