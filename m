@@ -1,100 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796934120;
-	b=phh2cBoAa7Fphzb9kiaHxyJwgysdlxlyRs1kUI4mk9DqsjDBTtqRUhCqygzv7MflITkn
-	 tyJztplQjwLJQwLz/IOjSZYQJhcJF8KOqulckjN07KgZ6eLvJ6WaWYZvm+KCjSkIJvJI3
-	 P+FbM1qwQDcLXDoUi6ho6hTvu+MRIkDjR2iHdjBQHDtEmwfwQgPmhaYEc8tI5H2sI5i7s
-	 wElch3SvqAPIPqlGp9RnqZkOLoTbmljFeZJMvD2S+e/xb7fBF6cj4P+3ASD579zCBbLnK
-	 yOjKXDii0upTd34Z4HKG2IWtmUsPO/WWz5JfQjVYfxK2GPTo3a5jUn1veNyOjrAUKvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LvQ01nmGT6jIdzWDuZZIfvz0BQl2ZzLdNiVHCMgSPGc=;
-	b=ZRWfIQkHQvqAEpk2iHVVSSRPbvaJIgNvXECrkEI35Fapo7sAvg6qtjy0jRmGMe2Qeqao
-	 i2JOpEXpScN/DwjyWq1lbS2s96ExTJjMHBzKnvGx/MlfcfFZbSzBtccWZCaYU0gMDEDMV
-	 6C32BHuoXXulanamPhqHhDmz8jVvQftoxXtyb2/RGns7XgDj3KYW1oWEvffanPzmZpyph
-	 IscRdbXPTYJtJ329eAauH9iyn/GfX9J5zdA/xNJUrICquJ2o3GfAFIHFykPXoX9ILWWzk
-	 LApI/3aKokXYGbfjmNsO/8ASVNxDTlzFE4KoV2xgzMZ0V//HnuM8DhTWWHrAbxdj0fw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k8D2KsaY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796934254;
+	b=IUORUlIW7VGdPqJFTMNddGdOv6eae7iJtW2BkjIUDW9BPOJO+b99Oort0eXkNbjZNqHu
+	 DEREQC2gaTCQeY6AkBuWwzbp4wIDlIse8XS555/AZfpNjurRaQBGnzGqVwCXJ2lWBxgeh
+	 pfBV/Q+tkBDiIST8gevf1BytLH9QlWpXPhngC31rQnQIfQsVIUbRS10IS2sIhUkq6eGCE
+	 8L4kZd5lNSWU3yr+TUJKWADNfrqDk+LTzV3o1I3IpsRG5p8dAM8AF2GOwuDRz+FbwEeJE
+	 C0cad3A/GLn1Xf+Zp/y1VfHsiItI8fk0FGmAPQbWnt9EKwn7AiA5CEv/EkvyihrhPWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934254;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=xNau6CZ5OxDn7G/EU0r0FcJa0rMb8JEertZKiVqwzYs=;
+	b=CVvHr8hZns8CMgnovrCPKhn5zAhE+9Gg1qmCRJc1ezaffWGJQboeWQto4lmK6J3Syms2
+	 coNTzKl5iIOcrHyFhazjlHXpI7BUrZnTvnxfS0swGM70IDgt1lDheRfD+hrh5FS3lNDbI
+	 ep1kPtS3rH7561ZK1bSn2UAGMkuSNNoqsgCTlbPlDXtbAI6b3+9DFkEUd+qFg7OOBcTrP
+	 /mWpXhg/qRM1+31YkA7iY5UtmVa4NcD7/a7ueh1seMN6AYCEZ8HynsOZG/TiOPkbEBmaN
+	 7N+cnhBmAiAq/x37W39irdmuVwd3mNV9yr0ULftOJr+KwrLotXMnu1/jFV+a7g/Pt6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=59XYBWkZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="i/xT94Bm";
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F86D606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:21:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F86D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6060C606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6060C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k8D2KsaY
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so350a12.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:21:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796934118; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DzliSHIgWpEIS53SXl9EbLCDOfg3lLbKGLWzuPNED7ZgnH46oxijPbLzcLkSqOXCyl
-         sQidPGKii5fadFZczta1LWqBwfrMXRb505KH0nofRDfrOSorTfVhFqvolkdTZINj6Uey
-         bOPj6pwA9o5o8s0P0WBrDK4H2fbkK2X9TL6qqM+DcJV1IZBt+nKfAw7qryTLOZl9Kstn
-         O2RNcCDyI5g4y3Q8SOYxQj8jaXQyx7Sl35FTjNc1zIcftx6T+3I78Rh9fBAN8/3+Hi6L
-         pdfg3ERO0oCUSiRm8RYC1c56mKQ5jxPIefvwPIJbdl267pf/SetaHpuKXdwi7jMc/ZmL
-         vefg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LvQ01nmGT6jIdzWDuZZIfvz0BQl2ZzLdNiVHCMgSPGc=;
-        fh=yFCUxzMIvTkcpnw81la0sOxX9rTFivUFLVZSNrdmZ08=;
-        b=gvb5GIWClroLeAi3rb3B2X3b8Tjs44J/FbEB7uQ+xBD+X47Kz82RwBiQHeCVBQRdK/
-         APLtemoLl6toZG41lMKxxNt2mhujw6EmhQyVP5kFyUS1GcfIeeUmA5fgzNrde/4pp3jl
-         DdxXlzg94XisOtC+4QQERSPI/BXHeN7biH3PlKynWJD/6bD5kCFZUGOycos2ce2uf7kZ
-         5txGwTePhJBaxOiAofVcZTPoZVpO6MG6zzVaTEbKjqFsJxC1IYbqlqkbOn4/fQUh0tyN
-         FhrLIKiUZi0N3jilhYMg7fmFQ1Fk3MPilByDyZ6I7JjENPXZzattZ7cHIWBmEnFMn60j
-         0yKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796934118; x=1797538918; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LvQ01nmGT6jIdzWDuZZIfvz0BQl2ZzLdNiVHCMgSPGc=;
-        b=k8D2KsaYx4oHr46R02T8Geyce6PJE4svqV6mINLWzedcSIQjcEoBiVLTropZVKmFPa
-         aVkN6XleR0W/q6BctDXcDYW18tijo2yGDpj8gunlhSTlx2nVszr20ZWVuwEDA0Is4JQE
-         zp8y0HG9iYeK55UN3chsYUlKMhit+XpL+AhQpRrQZzl48AK4jk6OkNpY4uGlN4LbFCUL
-         ev5cNYqWQ4qtvL46RfC8J1aBkxxAvJgBdwSM3PH3THaL9OGzyLSaZK4sbj7GNvHcF2OR
-         55lmQvnPqmUS4Vrj/qDzVOQpfROZqlMTh61drvs02F45Zdfyn8FrvJIYGy3tztNQllqp
-         ipjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934118; x=1797538918;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LvQ01nmGT6jIdzWDuZZIfvz0BQl2ZzLdNiVHCMgSPGc=;
-        b=gfElOTouh7NFmV+zSxKGBeyDbVpMIY6jLwSoBdsGRGOtLhDNMa1k3vt9SgjbNxx8c0
-         mPc+KO6FjVf0E24xjMDof2x5W44gaA8UoqOrGWkGOp0W//hRbK93BcPbRDQXbktf+kTp
-         xzfchjAlJ0yAc70vJW2i8jK4Nb9OxpiI9HgHiwhbELctVWaR7iJMx4K+hR+LZBOz/YWC
-         ONYTDckZPWFbKvPBkhjOP23tvHTYcAR9FgIL5aNPDPRaa71TmGi8vQCAgyhyviSwpFHr
-         gxp3E2Wv5gRfazgdMTdqqD7hrYkbNxHrspXyBeG8CYARuQiIbUwKMxqD6gc0bHveTOol
-         0F0A==
-X-Gm-Message-State: AB4q+uHsE6jVLr8DyBpwVxI+kY9tZugF6XWkbyAvWCI5ULlkt7XSpjco
-	6hUT7S3QJOboDy3cQeZ009AFOn6iEoHhiYYTvd6tHBjJA43Ie3dqbJ6sFGw6bculsXYsjXYqhiy
-	2RqndUiXoLkBLe9ofDYLeBvInHzGScpgvcK7YYL+d
-X-Gm-Gg: AZFdTZdfmv0p9c1O/h60fxxfsvQch5t8gjxTvUvYTjBqQW5u1ot6hZdIk2fMPZKIMT3
-	qR+V4qcTOX6ByIPlzslqJlneb7vdqe1RJXK7VMgKP3b51lFGEVs8qcMZynN/JLcpdHpSwupWlWM
-	P3hePNLreXNYVxxWb9ydxDLcfeQfiCUvIs85T5ANj60ht14U8QZl00KYEBDMaRXfhHJIUS4YvLm
-	GDV43iaQPN53QaraAw64/c9YgvLXWLe+cD7GHdz1sdCryveB74kPFu0MpIYB9AT8zVSzmt4OrRe
-	CM0zrHPOHAFiHdTOUswomxaw832DK95it73KbZAsuNobZFoPS/x7k+99SKVzX1iKmVsi/InA392
-	v/Yvwwa0ZXzE9RYLaCQXRexKEzWjdXMiOlrFK5YnDGVhZW3ZX5I51yEvUnaWSleFHDZI1mZ4xLR
-	Ivs/XpzbjIzMMYWqXSiCXu2iFkLFaShbKAL4qfCe40aDP5UhCiYXO0bFrevr13VDSj0jQX4A==
-X-Received: by 2002:a05:6402:1d53:b0:6b9:de8f:cb86 with SMTP id
- 4fb4d7f45d1cf-6c17719bb2bmr11705a12.16.1796934117593; Thu, 10 Dec 2026
- 12:21:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=59XYBWkZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i/xT94Bm
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id BF42B1D002F5
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:24:12 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 15:24:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796934251;
+	 x=1797020651; bh=xNau6CZ5OxDn7G/EU0r0FcJa0rMb8JEertZKiVqwzYs=; b=
+	59XYBWkZ8LjgRPW6NEvO1yUzIM66nMtl35z9cA6WX4AUIMNrOes/nlaKEeITkKK1
+	hdFver7fzTinLdfqPmldtGzsqrMl1EBTC/UfeK7UTqKVbW+HDoVJ7m4w21fwb6rK
+	3fqckmgcqN4CLB0dRACO7v/F1gBvlZZEtD/vdp4qhpd2fwp85gCDgj5250sVWKc8
+	fl8e1ow5oMQqU+PCAi8kiHlMd3luJdt0KQk3W2MXlZsh4XDprbIpterFP3zRlfuz
+	yvpdLvfEY3PzmS9uHM3YQJNnJ/K6SqQ1Vc1VEz7Q6b/CDT5J9OAbATBufvuDeT0h
+	QN3XD0+cm5Czf61MMBAa6w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796934251; x=
+	1797020651; bh=xNau6CZ5OxDn7G/EU0r0FcJa0rMb8JEertZKiVqwzYs=; b=i
+	/xT94BmilklD+kVT3LR+GAQiFxPSep7mRQ7BQNH4FFaY4vwHyAuui3CH2IpXMWAx
+	1Y+4BJZymqlvdd01kJ7LRoTkLo5juZgz+kxspDbw44dda6DNkStN/xH6i5nHUipr
+	s8RjQJIvbFgczPlpG2Nq3yculEWXt9J/C+VmwZtVTjCxzfYy6R2JtiU/gozrPr+k
+	hCszPxBfJN+WISx3eD0S+84OS9I3zFKCUqy5QJ6VAYk031cOL/cMSPe5n9GKjkcM
+	uG5V9qNsGyaY2Z2ndTna7LFvHGp5DfcK61ojoMJ7mlKC+jkKO2NDVDECBnGybyEW
+	LbpKSGKK9Coxw2oVrCmhw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796934251; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:1qKNbftyr0FGXNtBZ5/YEPCKCl5P1m3+2XP1s2mL3nDAsiX
+	n+TdqtZdHsiYECXd579kAxRBT4rnbnOKQV4OkVpG8pKGuke0beoMhYinxjLUayQG
+	OmIlNikedJaMouWTI7XEZMZm+ZJTVoQU7lqT3oOkYZ1TOpwPoABNRSPr2NiYkD9j
+	57dTzNZMaS54MTqTPtZ8aqCNSD+hRF54HJIN5oQ1Eg9UYZkFQfUei8ETI2TU8PaJ
+	xv5+w1FKFcr8RqDIX2jqkNKD6Lc4ainnAYVrPgUYmVtVchsEk6uvryk/OVo1mDvW
+	PIzK/VTsWrcR4X4k7qzcQIr67099xX+vnqSjq6Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:AnSk6ucKFK5Jg/50lx/CEv61ho1hRvSNJwSdyckDuag=:6FbyuWkSqYteDfF4PHr3ODcp523h/iWkr13Sp2Keg0g=;
+X-ME-Sender: <xms:agoba4YyqfLdCqGzhlsTQc9FlDDJEsCU4ty6ojXakpOreSVwTo8aQw>
+    <xme:agoba9z7K6SVeIYpLhgH16wjXHi3UDRBCYErUmiln-4WBexWvE2gZbrNWZjGPqe5h
+    icptax4uYT_Wxnocgp-6NfZxEoKooXkIXiW_wFaziP47mJuXGACRXW6>
+X-ME-Received: <xmr:agoba5GEmA4SLvg9V0lq6RFOHRJNKA2PAyB_qex2gRAD86EHonyvZ6aMeYYjJQut3M-NE3BXd5trfoJbWwj9g5g0A2PaKKM>
+X-ME-Proxy-Cause: dmFkZTGLnMFkUxZCdHyJqQVFqnjwtyIR6CYEDtaKh8m6sSrD6fR7ajJD0Xg/O5cBGBFU0f
+    pRzjLKGWp9tY5hdHNm0fqSq+Ohj9zGYQt6uLH20NVIIYgd6+yXKze5xiIiLeFRm5ycoxk1
+    IvOABiNmrCwSfwMhMejgP2xP0mXgGufX8D643jBZSMO4/OiTKIL22q1fYvnXaQfve0xidt
+    krGD36q7wHovJ131YSYREpM2jQXuy6xGqcrtGELHCHnRnZUGxsQFbTpp3FYve52vA6pYxj
+    rcmaozD1Bfyv/6cRRmvbdt3AmQWHBTuJAbV9WvqPXwY6xwkQAdiH9jZCV84A0PEW3Bwpb6
+    sZsjlhJesteRMolDn2jIzkB3O24K6FO2sa3JXm0CtyzeA5tjaePwV/vJd6qhX9QcesiLY6
+    F1+bzjAGx6wWtNIr/xTCeXp/I6wbPa9RQmZjoNlEaKciypD7leQrzC9Pp9GPhhiowdbPJq
+    g+P0f/QyCpNHv9/ETqwdlAPvAK5WtODIqrUQ8z498pr3fQV+zrPC0+Ig+03/nPDW86K2+T
+    jkUMmC/96NQB4XVZnwr4Hr7EM/qjrmsMko2DLKJY6OdHrDTphYEWkck0qa8mQP6M2rdRS2
+    3GkjRoux1io+qphc+V4F7f+yYvsWZjfFfZPuyuq00zoLK0yek1B5xd05VliQ
+X-ME-Proxy: <xmx:agoba9zbHU34WFHKGfDTZ2hy4XhWyt-1mgoJwsBSq_8q-8rjrBp3Yw>
+    <xmx:agoba8NJObQIEANIPvBu7tzPqsAmFpIG4y_w7He0txgQBLcb83_Yjg>
+    <xmx:agobazYNGIKoYfmIYN0zYJ_hJXuRq5CmkJyLyQX8JgnJZWckEYsedQ>
+    <xmx:agobazCUx2I__ncFZdQRP2AAwySYfQQgie55ByNjViquATKmGIWEAA>
+    <xmx:awoba7a26wMdadzu3Um-ptlA5HmFnR1ckJOPg-zLZnlMgPU8s3x7MWNq>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 15:24:09 -0500 (EST)
+Date: Thu, 10 Dec 2026 21:24:07 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Claudiu Beznea <claudiu.beznea@kernel.org>
+Cc: paul@pbarker.dev, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com,
+	sergei.shtylyov@cogentembedded.com, mitsuhiro.kimura.kc@renesas.com,
+	claudiu.beznea@tuxon.dev, netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before
+ freeing the rings
+Message-ID: <20261210202407.GA2981378@ragnatech.se>
+References: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,86 +131,135 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796769075.git.tavip@google.com> <bae034d4eebf2238ad162f11b6a3a2f8afd8618c.1796769075.git.tavip@google.com>
-In-Reply-To: <bae034d4eebf2238ad162f11b6a3a2f8afd8618c.1796769075.git.tavip@google.com>
-From: Mina Almasry <almasrymina@google.com>
-Date: Thu, 10 Dec 2026 12:21:45 -0800
-X-Gm-Features: Aa3M54rsNOmZx1Urla_RXMj70iXdvgpuL3PVnx1XUwDen8JQcI0hAzQy2pXU3mE
-Message-ID: <CAHS8izO69373w4yb07+KBAq9_wo1XufzGYkz9zmVzDQ-o2HTPQ@mail.gmail.com>
-Subject: Re: [PATCH net v3 3/8] net: gro: do not merge skbs with mismatched readability
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Narcisa Vasile <narcisav.kernel@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
-	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
-	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
 
-On Tue, Dec 8, 2026 at 7:07=E2=80=AFPM Octavian Purdila <tavip@google.com> =
-wrote:
->
-> skb_gro_receive() checks p->pp_recycle !=3D skb->pp_recycle before mergin=
-g
-> fragments or chaining skbs onto frag_list, but does not check whether
-> skb_frags_readable(p) matches skb_frags_readable(skb). Likewise,
-> skb_gro_receive_list() chains incoming skbs onto p's frag_list without
-> checking readability parity.
->
-> If readable and unreadable page_pool-backed segments of the same flow
-> enter GRO together (for example via gro_cells_receive() or a driver
-> sharing a NAPI instance across queues), GRO can splice unreadable
-> net_iov fragments directly into a readable head skb (leaving
-> p->unreadable clear while p holds net_iov frags) or chain an unreadable
-> skb onto a readable head's frag_list. Subsequent CPU reads or
-> linearization of the merged skb then dereference NULL page pointers.
->
-> Reject GRO merges in skb_gro_receive() and skb_gro_receive_list() when
-> skb_frags_readable(p) !=3D skb_frags_readable(skb), matching the existing
-> pp_recycle mismatch handling so callers flush the held flow in order.
->
-> This issue was identified during review of the unreadable net_iov fix
-> series and verified with the accompanying net_test KUnit tests.
->
-> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-> Suggested-by: Mina Almasry <almasrymina@google.com>
-> Signed-off-by: Octavian Purdila <tavip@google.com>
-> Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+Hi Claudiu,
+
+Thanks for your work, and nice catch and persistence producing this ;-)
+
+On 2026-12-08 12:53:19 +0200, Claudiu Beznea wrote:
+> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+> 
+> Testing suspend to RAM on RZ/G3S with an SSH connection active led to a
+> crash once (see the stack trace above). The crash was later reproduced
+> by running suspend/resume in a loop with an iperf3 server running and
+> an SSH connection active; it took ~2 hours of testing to reproduce it.
+> 
+> ravb_suspend() calls ravb_close() directly, without going through
+> dev_close(), so the qdisc stays active while the device is closed.
+> 
+> ravb_close() stops the TX queues at the beginning, but ravb_poll()
+> unconditionally wakes up the TX queue it serves through
+> netif_wake_subqueue(). If a NAPI poll runs after the queues were stopped
+> but before napi_disable(), the queue is woken up again. A packet sent
+> afterwards (e.g. a TCP ACK from the delayed ACK timer) then reaches
+> ravb_start_xmit() after ravb_ring_free() has freed the TX rings, leading
+> to a NULL pointer dereference on priv->tx_skb[q]:
+> 
+> Call trace:
+>  ravb_start_xmit+0xb4/0x7b4 (P)
+>  dev_hard_start_xmit+0x90/0x140
+>  sch_direct_xmit+0xe8/0x31c
+>  __dev_queue_xmit+0x414/0xe34
+>  ip_finish_output2+0x430/0x574
+>  __ip_finish_output+0xac/0x184
+>  ip_finish_output+0x34/0x120
+>  ip_output+0x6c/0x108
+>  __ip_queue_xmit+0x168/0x41c
+>  ip_queue_xmit+0x14/0x20
+>  __tcp_transmit_skb+0x540/0xe34
+>  __tcp_send_ack.part.0+0xe0/0x174
+>  tcp_send_ack+0x28/0x38
+>  tcp_delack_timer_handler+0x9c/0x108
+>  tcp_delack_timer+0x14c/0x198
+>  call_timer_fn.constprop.0+0x24/0x80
+>  expire_timers+0xa0/0xd8
+>  run_timer_base+0x124/0x144
+>  run_timer_softirq+0x1c/0x44
+>  handle_softirqs+0x144/0x2c0
+>  __do_softirq+0x14/0x20
+>  ____do_softirq+0x10/0x1c
+>  call_on_irq_stack+0x30/0x48
+>  do_softirq_own_stack+0x1c/0x28
+>  __irq_exit_rcu+0xa8/0x118
+>  irq_exit_rcu+0x10/0x1c
+>  el1_interrupt+0x40/0x60
+>  el1h_64_irq_handler+0x18/0x24
+>  el1h_64_irq+0x78/0x7c
+>  console_flush_one_record+0x2cc/0x390 (P)
+>  console_unlock+0x7c/0x150
+>  vprintk_emit+0x210/0x2a4
+>  dev_printk_emit+0x90/0xbc
+>  __dev_printk+0x3c/0x88
+>  _dev_info+0x60/0x88
+>  dpm_run_callback.constprop.0+0x64/0x134
+>  device_suspend+0x148/0x464
+>  dpm_suspend+0x160/0x280
+>  dpm_suspend_start+0x74/0x7c
+>  suspend_devices_and_enter+0x70/0x764
+>  pm_suspend+0x1f8/0x2c4
+>  state_store+0x8c/0x110
+>  kobj_attr_store+0x18/0x2c
+>  sysfs_kf_write+0x7c/0x94
+>  kernfs_fop_write_iter+0x134/0x1cc
+>  vfs_write+0x358/0x414
+>  ksys_write+0x68/0xfc
+>  __arm64_sys_write+0x18/0x24
+>  invoke_syscall+0x54/0x10c
+>  el0_svc_common.constprop.0+0xc0/0xe0
+>  do_el0_svc+0x1c/0x28
+>  el0_svc+0x30/0x198
+>  el0t_64_sync_handler+0xa0/0xe4
+>  el0t_64_sync+0x198/0x19c
+>  Code: f945b2c0 1ac20869 1b028d29 1ad30921 (f821781a)
+>  ---[ end trace 0000000000000000 ]---
+>  Kernel panic - not syncing: Oops: Fatal exception in interrupt
+>  Kernel Offset: disabled
+>  CPU features: 0x0,80000000,00800050,02300a02,0800e21b
+>  Memory Limit: none
+>  ---[ end Kernel panic - not syncing: Oops: Fatal exception in interrupt ]---
+> 
+> The TX timeout work cannot restart the queues in this window, as it
+> requires rtnl_lock(), which is held by all callers of ravb_close().
+> 
+> Call netif_tx_disable() after NAPI is disabled and the TX timeout work is
+> cancelled, so that the TX queues are stopped synchronously with any
+> in-flight transmission and cannot be woken up anymore before the rings are
+> freed.
+> 
+> The fix was tested by running suspend/resume in a loop for ~17 hours,
+> with an iperf3 server running and an SSH connection active.
+> 
+> Fixes: c156633f1353 ("Renesas Ethernet AVB driver proper")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+
 > ---
->  net/core/gro.c | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/net/core/gro.c b/net/core/gro.c
-> index 9cbd79e99a61e..88e76c2c0d4d2 100644
-> --- a/net/core/gro.c
-> +++ b/net/core/gro.c
-> @@ -109,6 +109,9 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff=
- *skb)
->         if (p->pp_recycle !=3D skb->pp_recycle)
->                 return -ETOOMANYREFS;
->
-> +       if (skb_frags_readable(p) !=3D skb_frags_readable(skb))
-> +               return -ETOOMANYREFS;
+>  drivers/net/ethernet/renesas/ravb_main.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8..89ee2baf145c 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -2386,6 +2386,8 @@ static int ravb_close(struct net_device *ndev)
+>  		napi_disable(&priv->napi[RAVB_NC]);
+>  	napi_disable(&priv->napi[RAVB_BE]);
+>  
+> +	netif_tx_disable(ndev);
 > +
+>  	/* Free all the skb's in the RX queue and the DMA buffers. */
+>  	ravb_ring_free(ndev, RAVB_BE);
+>  	if (info->nc_queues)
+> -- 
+> 2.43.0
+> 
 
-This check is probably not good enough to guard against this bit:
-
-```
-    } else if (skb->head_frag) {
-        ...
-        skb_frag_fill_page_desc(frag, page, first_offset, first_size);
-        memcpy(frag + 1, skbinfo->frags, sizeof(*frag) * skbinfo->nr_frags)=
-;
-```
-
-We need todo something to avoid hitting that issue too, right?
-Pre-existing I guess? But since you're fixing the mixing...
-
---=20
-Thanks,
-Mina
+-- 
+Kind Regards,
+Niklas Söderlund
