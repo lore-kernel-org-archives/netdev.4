@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897826;
-	b=uuQByqveypOJN3kKv0vMBi1ByUpOVzYWQqbOTuW8j/Owf79k8kGssI/5Dm9s6jMaBLLb
-	 0bpW5f+tRl7N0lweVk6ublTyWS6HiIE2fe0iaEMfCVT2iHOo/5c2XFWjx83S1PSbO7xZr
-	 t4jKgyzWgwPJYjUGxmH0k479ccaNlLAg7pEpyv3OnG0fr/uKRcsdv4+yxBRV5nIeRNyB/
-	 GveNviWtoAKYRgdfLHL4P9xEpMTskSiVfcw4PJQFSig0axuO8tEPntGtZ1nZtEvQA1lEV
-	 EybNukv2fnAkWVtP1ruoJH00WNZbo2+V2UkqE6h1Uxf/Qb+KIcVO9leppjVRk9hoEyA==
+	t=1796897833;
+	b=gmt+ATdaTUT7yLAhU7uaiOkDL+C79/m7n5PM7KAxBvIKjK3s7aTkANm1yzynKZJN4oAT
+	 Gza7kGk/CsOGAnEt48s9/smI6MB17JEYEbKkcd4zIvnc6hZ1xTZk8TVKupI35L3olQ0Zb
+	 /tw0Q+PM14aN896V99hQbbxJqUM35NFyJObUglzcvffHb2P2aPZN6Lw6g+LPdl5T9NsiQ
+	 4+Y/Gti7paSkzyDcCEUqROIHCMsubMAcEr6wykb4hZePSKobdi8/Qlodp9ZOOXseXXJ93
+	 nGMLqr7jgrlmoljNdpnqCUrF8HxhGlMOO1tTi6f8PWTJDNcyZLYvTk367W3S2H1q0Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897826;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ieS9O6fSs357iZ1jxeLUfgoc3g3uR6nh8CHVUm1ejXg=;
-	b=zJXfyjuRK/t7wHqnA03IosO6FKQHmoPwhZyek47MrC3xRX1EXFqy/3jp6wQi1fqggKuw
-	 VXGoUdD/bv8fQQFEd1SNaHvXxUWK/MGLL4GMM4EP1UMhF7mrnibLl4wrUAt1zTwAGt2Ba
-	 GUXV/08v8YQ64hj52ci0dyuy9G3Bbt9KdOeBC+yF9DBl4buXI6mgij3YM1OmUBm/hqa+i
-	 s//ggT3cQkpcZXIwDcOi9z2DwdycxGZxiRC/nGghGbrj+CzrRG2gw+8CHK/83pE+4eUxt
-	 IOUbo6zh5pw+n0FhDbQu21fwE3Bg+FVIdACvsWEQR9yU04Yzu1cUTLcND7cgayUP/bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ugrLHlpOCI/EpkMnRojhlRbFVxK3m3kj3y0RD4OMh4U=;
+	b=X2wle9xuIaGx1bUU/Vtw5YOqCXxGsTc0spJwter2sWAoEGDViYKOhnH6+n4l2giuDFJn
+	 twyYLmVNtKY014Wzl02m00ejJk4jMfc3mnFrOE85yCsGEtYSSdak6yfw1kD981yW8ttrd
+	 jfXap9DNfjkMTuR63BGI0mbVpVmrntePZETA0FzHOSJ78jBL9wxm822IslMRc8yXaRKLA
+	 v/jXuC4vMaJwe8elf2Vtm/pHYuFEH8+CvXGKVjAVGv47bVTzi1SSuxsR0Ug9urUO3hNM6
+	 J3niz8L1fiB78hPFb5fRTFy0v/mTItNG62yScMwfbRd8/1vhutMT8z1msa1ov0wz+8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s5dYSCCm;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjLEWoRI;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDC1606A684
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDC1606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08C0606A684
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08C0606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s5dYSCCm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 234234E418FB;
-	Thu, 10 Dec 2026 10:17:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E3475604ED;
-	Thu, 10 Dec 2026 10:17:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 842FA11ED1B57;
-	Thu, 10 Dec 2026 11:16:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796897822; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ieS9O6fSs357iZ1jxeLUfgoc3g3uR6nh8CHVUm1ejXg=;
-	b=s5dYSCCmfSSM4J9U5ioy9EtBlFFLKiOKeivn45PKM8Jl+by2jLoMvbem1L57VvDBJQUzvN
-	bEGoYk/t1QyvPrjgjLQ8AlrXYztEKfm7l61esvZIRV5LdUXUg+bbXfm11KEIT8zZe9CnaF
-	HbmNV1d4O4zRuZRcVUtALcpUQ1gNPZl0VwWtiyDZ/dDf22r06lg7vLP2cGuUUqPhSJLjMK
-	3upHYPEA/WxK0HhoRUfcszQytQCd8uiy7ppruUTK/QbbVwdb93aoPQl4JIpFh0IrWcOAIb
-	uKeoyRFZ80M7GQzkYzsNsJTuhsuTl2U24W1++JKRtpn0vTTvZjqO0Vdyxg+hsQ==
-Message-ID: <e6586ba2-dd3e-4167-a6ef-ebc803209685@bootlin.com>
-Date: Thu, 10 Dec 2026 11:16:58 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjLEWoRI
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso610127eec.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:17:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796897832; x=1797502632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ugrLHlpOCI/EpkMnRojhlRbFVxK3m3kj3y0RD4OMh4U=;
+        b=fjLEWoRIfyoNXQVNmm0HMosylmgDZZ/tV3agSmJ+uGt2XlZMH1/J7SzPfN9j01s679
+         8TDSRBHMJujCWRSufyUNhsC4PTtM92cw98zXJkcpJWBN+tLOMilPk/Ow8abpvOB+92e3
+         HiyisI/2mbNBw3dL6wTu0lbhrN4Bwg0YoGeGaA3CMvljusYdCjgtg+4h4KmHwKyx29dU
+         cZ20uAZIv7M/DCW73fx3XA8p3+az/CNkBfENebNWvrdsirk5yCB/fXUpVT1SUwY5FF6a
+         oft56DxyQ1HA6N9IrJINOuMz/c4v6t8A4FRh00NxY0p+TszaU4RZ8ZFXfhBIhydwxel7
+         xTAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897832; x=1797502632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ugrLHlpOCI/EpkMnRojhlRbFVxK3m3kj3y0RD4OMh4U=;
+        b=nRYVGfpP3Rr5YnHhJ4Mdit0winjPo0IhnYZKycbK19UAn6SHCpfPPbt+SkWzI9pR1q
+         51mB2qbyauqJ94WYnv9RI33zG64eg0SirLtTEmKFf+tVLhH0+VBbPCS880mf+z5XZhHD
+         8bxEqgDr0R1kB3E40CNJI65RRQYIOGbY7JHGtjT7X+tR78wokmuSXwv4ifdWYNy5HWAJ
+         lHY2dUVTjs6kCdP/2Pd0rBS7mMlQfLHeFWmkmXku+DHUI+o3lzrikvgXxpnTXtv1EwQz
+         A6x0Zv1BmjaUk252L+CuzZLXxJqat2yq9LzaeMVGXQI38XJc0FXzrhZdwbFbDkxe1Knb
+         k2bA==
+X-Gm-Message-State: AB4q+uHk0n+TX56X18uMJr/WhxwkNaXjhtDAbkWYU5PiR8CeEeOREbCi
+	PN1B75DVXeiNprZ4QjVxOKZg0qINBl2KIigR00M6+0rlX2XnyDc/peN0Tn8CsdH0q1JXDw==
+X-Gm-Gg: AZFdTZf/qP0h2ySSWQNVzisrOxZsVD/PEz5cs1GVm1/xgjnqXZTZDbD6jMpKPfhgMyN
+	6IJmF61ym+vULWFI1Lb4zG7ItQkJGGj4mZS6i5nklZCM1Ad+jrF2af4kST78c4eWB0zf6eGP6mT
+	nN5bDRPgtTMSw+r5NfmoGvb9aquN1Dq/4jGEVK8Q7/OiIJjj1WnGhJv6BzmZaX+OX0plcUY6VTn
+	SJvYxarsj83Rfim0Szm8ljZD+iwqB+s+qS6V+lDuEMqbBBtxU/DxSCZYVGXx4kzH4+yRROskLSN
+	XBcLpVKoQAi0u6g4VMZTgefRBZYcv/VSi+AIBV8xS5hjiJcRYAqthpmHUd5poyBIjwv4febtMBJ
+	YGjMFxSCEh7+Zq6QZZgsGJEN/4VVdnbUtPxluRMFSOXtN0ttsOHRww7t+d44YpVw0HLME69OZkp
+	wUHlUDeqogP04W/5jpOq7Ade+TLUZe3zJyZjfHAfa77FViB0PqddSJtWFgODRdsC7vqDu/pMKMi
+	uGf0LULgypQN0tcP1r412yzecaEiFVld/8dJ7wy8JBKEDuwhX9sRaZgVV26FtTAcQJpFhp88uIG
+	us6c+FxC+houj2Yn2SFY3WPkC1zr9udnjRtkBmG5o+MHbwh7Q6b8QK3kXve+SBPMphpYjAu6NHX
+	TvqkZ6jlvTg==
+X-Received: by 2002:a05:693c:2a0a:b0:387:1743:6bb7 with SMTP id 5a478bee46e88-389bc40a3bamr5878216eec.41.1796897831734;
+        Thu, 10 Dec 2026 02:17:11 -0800 (PST)
+Received: from mariano-dell.taild6b28d.ts.net ([190.246.206.79])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b06bsm19113280eec.12.2026.12.10.02.17.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:17:11 -0800 (PST)
+Sender: Mariano Baragiola <mariano.ignacio.baragiola@gmail.com>
+From: Mariano Baragiola <mbaragiola@linux.com>
+To: netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	hangbin.liu@linux.dev
+Subject: [PATCH net-next v3] selftests: net: hsr: reject duplicate ping replies
+Date: Thu, 10 Dec 2026 07:17:06 -0300
+Message-ID: <20261210101706.2637760-1-mbaragiola@linux.com>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,126 +103,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
-To: netdev-bot+sashiko@kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-References: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
- <179686506930.3148.9071867293891350714@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179686506930.3148.9071867293891350714@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+The output normalizer in do_ping_long() discards ping's duplicate
+counter. A summary with ten replies, one or more duplicates, and no
+loss can therefore pass even though the test says that it rejects
+duplicates.
 
+Gemini 4 Neon in Antigravity CLI found the issue during code review. It
+was not observed during a normal HSR test run. Reproduce it by using
+netem to duplicate replies on a live veth pair, without changing the
+kernel:
 
-On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
->    uses devm_regulator_bulk_get_enable() for the "vdd" (3.3V logic) and…
-> - [Low] net: pse-pd: tps23881: missing direct linux/regulator/consumer.h
->    include
-> 
-> --
-> 
-> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
-> 
-> This commit adds devm-managed enabling of the vdd and vpwr supplies in
-> tps23881_i2c_probe(). It also moves the 50ms post-reset delay out of the
-> reset GPIO branch, so the delay now also applies after the supplies are
-> powered up.
-> 
->> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
->> index 8348545dc7ad0..be65bdf7b5467 100644
->> --- a/drivers/net/pse-pd/tps23881.c
->> +++ b/drivers/net/pse-pd/tps23881.c
-> 
-> [ ... ]
-> 
->> @@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->>   	if (!priv)
->>   		return -ENOMEM;
->>   
->> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
->> +					     regulators);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret,
->> +				     "Failed to enable regulators\n");
->> +
->>   	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
->>   	if (IS_ERR(reset))
->>   		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
->> @@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->>   		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
->>   		usleep_range(5, 10);
->>   		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
-> 
-> [Severity: Low]
-> This adds the first regulator consumer API call to tps23881.c, but
-> the file does not include linux/regulator/consumer.h. It only builds
-> today through a transitive chain: linux/pse-pd/pse.h includes
-> linux/regulator/driver.h, which in turn includes consumer.h.
+  ip netns add a; ip netns add b
+  trap 'ip netns del a; ip netns del b' EXIT
+  ip link add va netns a type veth peer name vb netns b
+  ip -n a addr add 192.0.2.1/24 dev va
+  ip -n b addr add 192.0.2.2/24 dev vb
+  ip -n a link set va up; ip -n b link set vb up
+  ip netns exec b tc qdisc add dev vb root netem duplicate 100%
+  cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
+  do_ping_long a 192.0.2.2
 
-Ok I will update it in the next version.
+iputils reported 10 received replies and 9 duplicates. The unpatched
+helper returned success. Reject a positive duplicate counter separately
+for both iputils and BusyBox formats. Keep the existing normalizer for
+other ping summary differences, and include one more field so an
+explicit zero duplicate count remains valid.
 
-> [Severity: Medium]
-> Because this uses devm_regulator_bulk_get_enable(), devres will now turn
-> off vpwr and then vdd on driver unbind and on every probe failure after
-> this point. Is the chip put into a defined state before that happens?
-> 
-> The reset GPIO is requested after the regulators and de-asserted here.
-> Nothing asserts it again before teardown, so the devres release order
-> would be roughly:
-> 
->    pse_controller_unregister()
->    reset GPIO put (line keeps its last, de-asserted value)
->    regulator_bulk_disable()   (vpwr off, then vdd off)
-> 
-> pse_controller_unregister() in pse_core.c only disables the IRQ, cancels
-> ntf_work, flushes the power domains and frees the kfifo. It does not power
-> down the PIs through the chip either.
-> 
-> Could this leave the host driving the active-low RESET input high after
-> VDD has been removed, and back-power the chip through its I/O pins? Could
-> VPWR also be cut while the port registers still show ports powering their
-> PDs?
-> 
-> This path runs on unbind. It also runs on any probe error after the
-> regulators are enabled: -EPROBE_DEFER on the reset GPIO, a wrong DEVID, a
-> tps23881_flash_sram_fw() failure, safe mode (FWREV 0xFF), a
-> devm_pse_controller_register() failure, or a tps23881_setup_irq()
-> failure. It only affects boards whose DT describes real switchable
-> vdd/vpwr supplies. DTs without these properties get dummy regulators.
-> 
-> Would it make sense to register a devm action right after the reset GPIO
-> is acquired? The action would assert reset, and ideally also turn the
-> ports off. Devres runs in reverse order, so it would run before the GPIO
-> is released and before the supplies are disabled.
+The same live reproducer failed as expected after the change. A clean
+veth run passed. Live BusyBox duplicate and clean cases behaved as
+expected. Eighteen format fixtures passed. hsr_ping.sh, prp_ping.sh, and
+hsr_redbox.sh passed against the host kernel; hsr_prp_redbox.sh skipped
+because that kernel lacks PRP RedBox interlink support.
 
-I have already replied that the RESET input is fail safe in last version 
-but well, I can implement this devm action anyway to force the port to 
-be turned off.
+Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
+---
+Changes in v3:
+- Target net-next and drop the Fixes tag because the issue was found in
+  review and was not observed during a normal HSR test run.
+- State that the live reproducer deliberately injects duplicate packets.
+- Move the duplicate pattern to a local variable to keep lines short.
+- Start a new thread as requested.
 
+ tools/testing/selftests/net/hsr/hsr_common.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
+index 1dc882ac1c7..dcffc40b43d 100644
+--- a/tools/testing/selftests/net/hsr/hsr_common.sh
++++ b/tools/testing/selftests/net/hsr/hsr_common.sh
+@@ -37,6 +37,7 @@ do_ping_long()
+ 	local netns="$1"
+ 	local connect_addr="$2"
+ 	local ping_args="-q -c 10 -i 0.1"
++	local dup_re='[[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?,'
+ 
+ 	if is_v6 "${connect_addr}"; then
+ 		$ipv6 || return 0
+@@ -50,9 +51,10 @@ do_ping_long()
+ 		return 1
+ 	fi
+ 
+-	VAL="$(echo $OUT | cut -d' ' -f1-8)"
++	VAL="$(echo $OUT | cut -d' ' -f1-9)"
+ 	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
+-	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
++	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
++	   [[ "${OUT}" =~ ${dup_re} ]]
+ 	then
+ 		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
+ 		echo "Expect to send and receive 10 packets and no duplicates."
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+2.52.1
 
