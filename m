@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918371;
-	b=O5PikfJJ6yuKMyLtPXn/eSdHkdJFZ+Lm/H2aZWXqyyFDXptfpJQiHoBXCVtOJYmr2+Pz
-	 hl3iCP1DabgleqzJ9KhyyOaCGax5tQBUmnNSxNjQNHZOzzo7QPBi9hxIz+l0nEftqKrKu
-	 4UTfBpEqiCJTsTN34idLOdk5W1qJTKx2mU6M+qIvt0TQoIm+Hhr6boXR/UFEzQJVB0hcY
-	 ze/gxziy8Fw/5yt7BScIpqxd2lbdkwW2cAIcoOEHNAXNtLVcSUIBCLytFyp2HTMdepQoc
-	 FWV5GxCEYt7p1w5LRez1jIT+tuEG3X0MvTJTVVUU1NWj1BcYjM5P14aSALjmAEO62tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918371;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=BKAO8U6quV+qQkc03LB4pcQTxYBTeXVXM5NIJJIipXg=;
-	b=4GowV3vV2QHwRx9G6+cf8D14lLaXv3LqPrhiLmVp2njKwNfISSxq0+tNAJLpZGH4j8w4
-	 5aTOHGB6R/nOmFaAH6mpPF4Q0B0CmDbzCk1USFuBGLdJ+w/7Bz5B2AC0l6GiZtR8Fu2im
-	 DpieZmKDHABi48BY+tFHsi578sJzUDTUlF4xdGIQJ+yz3b9kcoz/KVexLgHKqzW8W/yRq
-	 Vgj21YyU7OlC7FnoqLVYlhTJi8rt2inLtcgy1fBoUw6roY/vpzcfkvPtHEhptNdeX3N75
-	 9M+oN70FHa8I3Psq97HRXpF5cbYwAXo39HGhDn2OVUGoMnK7BGZ/mut4kCW70oIJDjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A78nN4o9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FU6FaJ9Z;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796918407;
+	b=ol3BKVv7A1NEEAKUL6+Y4hI9xDrsIwN0hvRp3Lf0ZwLC4zxd+Arhmbrhklx1+/0K3E4T
+	 uhGuJBAnCcjHsakAUfInw3wA5WsJXTpezfqRb6+2ZtfL0BkEVn0EZlHty009hu0pSSdbe
+	 ROP9SMgzb3GD2KgAef8mib6k2ww76s6VwWkEMlUoxNzvOD8MuMmjV3O6qcocjojfxiOpB
+	 2enN4cNFm0Dh6xE/38yTymRUJzuqay+qqn88A7UhMaLNs1ebnuK1bqaI6np5yEVz4y/gt
+	 pWx6JKVQmvPzhep6l+4/ywjUWgbvCnWzPJYnFjOt2qNfDaI1j9Qra3g9NoxI90rDOzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918407;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NqWznMOq3rYJWYMOZsmQWNKOwFqCanZA2vhNZ0TwV8M=;
+	b=kdeDls24pfleJARhYpGbklTBpVn+q8Q9Flz3NsQU5i0Q8tdZtiKscdullIMTtOhKSlhv
+	 Eo+koK3yZcY2uty3R3bH1+eHUXRN+yZXjvgEUy4g1bqqNsLESaSmwJNKqmrvw1zb9usFx
+	 f3ssi77GLkqvfcY9iLrJ+zxcIKb+SRUYwJBUkga1yTqq8lbNjY9Yg/HQV+CnCCVEweCyl
+	 sZLoRw185Z11FmkDKOs1SG/3OMQvkxKbzRgKOMk+4WXFKzowuv3wCHf4fNejCPLTRzAri
+	 ZmdgHBrk2r+Qb9JytENTVMW3NN5w7Js5Tx9swVDvqGcrCeWYqgEoaTOsDsZKJbbI8bQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nu6Cz5kc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCE2606A339;
+	Thu, 10 Dec 2026 16:00:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nu6Cz5kc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796918407;
+	b=ycN/B4u+c1I8AMC2plI0bC2FUHpU2WGUwLGTXxueWo7mfwNP59KNneeUh4+HWbw7uo7i
+	 cvkTZVl/WArZUs2W2T8lwEX5gIGcFnmbV1ahhQyQRZa/fPHyyeI3cA7JgoS7sQUcI3frd
+	 J9BxK9FJL4S66ahbX++PopPjksZ0bb43g5CjWZR6pqUs36ZJyvT5BfUn0WYywR6L4mv14
+	 stRvMxZRDK6nxVMLu+lranp8UHeSYaUyQ2e+K6cGmmoXfl2mb+32asgE7ypifYu/BH7aR
+	 Z1fCKen7Rbpa/4VLqgPrhbRmmZeBlr4A2sZepVo1YX9TSaJTVQD1d6O1kMUAGNX0ELQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796918407;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NqWznMOq3rYJWYMOZsmQWNKOwFqCanZA2vhNZ0TwV8M=;
+	b=VlIdtBucjT/yzqmV5tgFKoNbJeGqJ77LEuWwuHk3LUweuurG7RIw7M2k8oAYFSrJLzgX
+	 oJD/ALvEg6VMbhmChuzgKitLc/dxG7zC6uKljfdejkX7kHeAr02LDOaeYnL6zt9CycbXl
+	 WpA1fwJIUyLB4gc9WOw7XdQV+KXIhUDbh1RFjz08F3FKDqF8Grjs6LAplprtKfPlG4fjO
+	 YpCNk8gpH1UOLg9po4d8+PK7daqk50CCeRDSqIS8if2yezMkJr+KgrtesjviefCXEcTLN
+	 qefX3S4cpIPRvBQUPZ1ubUx83Kj+3iiduy7txGq1hNDiLd27kdndUfx4/CZgt2raf1g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5434606A327
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5434606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A78nN4o9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FU6FaJ9Z
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADInYS3177849
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:59:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=BKAO8U6quV+qQkc03LB4pc
-	QTxYBTeXVXM5NIJJIipXg=; b=A78nN4o9+8C4kAsQW+TGeGHlnBoU1Dpaqq8Q2R
-	Mu3+/u4nW7EkFaphOXf/C49aJSqKjnNRXZLFi+4CRXAzMISQ7xuDnAG9yG4ybmI3
-	+pzABX69g7NAlsfPhNIjaE1WDveiIl4jyhjgLw/BLWugQqNGBDAmzr5Fypk/yMSB
-	olZPPcoggk6rHgKLaJeXJardgWtGks5uz14WCXA5cEKk2iwIEJa5BWr56sVWFRbT
-	K+reUcmvER91M5m4zL5HYNNC9Mlba2eN1OvC+Bbmbw0MIvlEdR5a4rf7omj8Tzt9
-	U/2Dk5E/X1Z6tIch68yICyJGEk+QeA7dIfDLG1dawhPrxdVg==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqk8j060-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:59:29 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d8f1605f88so6396137.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 07:59:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796918369; x=1797523169; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=BKAO8U6quV+qQkc03LB4pcQTxYBTeXVXM5NIJJIipXg=;
-        b=FU6FaJ9ZpgP9zQEzj3auX3fe9/Kp+p0RHhru9aNU0i1txVnnHk7QyPe5jkUopjS08x
-         mp5jD73BLWx9I/pP1yDCvlI0FmhcWzjapIJ4VlWNdRwXZ3rU1nAi5BJL8YNbEB45r1MT
-         U+UjgmVEbCSvRewnJaE09tVWBdpdiaD9WSxDf3hoRIjZyheWe9IMxLd15eDz/VJ9QPP1
-         rCZkncaBhlEtmKmaAfWEJ8NiwL9RdNREOFfc2bPL++M9UkfnKtITucLkdbSN2GnZqcB/
-         ZXYhuTuz7Aqcm5CWHdGF8MaZv946htCMfGcIHGMIRB3R+VrJkMLQxk1bSUfvSulVLMK7
-         zcwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918369; x=1797523169;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BKAO8U6quV+qQkc03LB4pcQTxYBTeXVXM5NIJJIipXg=;
-        b=ZFHXDUZJOrXtUernLcyvwtrkFwiC8VHDDlwHJrQABihtCDXGpt66jznNRL3NhQTFs9
-         +kSZJ0DbpXQpcbB2/X8fN1oKewQb1Fj51V+R68uVRBC0w8YAWofiWMG9Bfhh5rqcc5Yi
-         mMNA1E9MJWQTrage8eT4OlEWnLs9HejylBIyhMG599TXfuIODzL1Aq+YIsJSGYMkjp4u
-         UZVBFaewmwNR6J2kixmunmkjXqdMAU/SvZzC3QSYlQX32J7HxSKPtw4QbPSobN4kxNHJ
-         jGkHFG2KdwuLQWWPS3kpSbFCqw273YwoDV1fXzn4mTRBra1tdDPDCykOfcj9PqHTdAiR
-         wyyA==
-X-Gm-Message-State: AB4q+uG2MXG/mKLHUi7JeBAyiQAjDShgTF0fXEjI2aJ3loUVM9cRQajv
-	vbZv41XzArPJd/Uyv9oIvrEASEyX8fa7bCv/wCGkNqJXRSyMcsyUsMaWJRZRMjj15abd+AmWIsS
-	l0mdCjyU16tOk7VJdswnzPFcK7Y0GkeFaMQJj1w0gHlUZ4HVkW7tGcF7DVPE=
-X-Gm-Gg: AZFdTZegM2hdZXZgocX3tuCBA8yUj0QWQ2n5Cvn5kyazdpEb2PKz+aymfJKw1nXr8ss
-	gxSgqVrZikMYUZ1HI2m1tC0i76R/HNcSjUR4yur8CR0SUyNA632mmw9O4J1iq0MLENvP/i+4pFV
-	3A/D90xfDBLbg9daI5aytT5Aok/M7sx9sqlHkIXhrZo7e5W7bGqlX/UyXA9dM3+7p1NS7uxNixu
-	ro+1y5hfHjsiU/ELYyE2lTdkGo21o3uMvKExpzbx50qHAAjSCcrhKePsbubO6jr0D3WFHV+vz4s
-	oJtz6eRB7mBddexPBIfJNtSFvnFpBCUrf8qNUSJBX+FX3PHA193/Nu3nFFHJYZEfa5/NEeIEdSm
-	EewKwZ7nNbvQ/dfJESXG45s14uG4CV+uSOfLnPdNnEc2bvWpBK7bdqRO6V0mz1BbgX4m1u5mrV/
-	AQs1QRmmZuuzPbvB/GajF0H4VA2gV7Mkb2dVJ8odv1aUcdEhbQETlFqFuIN4dPgMorxIxkOKGxp
-	fc=
-X-Received: by 2002:a05:6102:50a6:b0:7db:af8:66dd with SMTP id ada2fe7eead31-7db48ee08dcmr3793450137.18.1796918368812;
-        Thu, 10 Dec 2026 07:59:28 -0800 (PST)
-X-Received: by 2002:a05:6102:50a6:b0:7db:af8:66dd with SMTP id ada2fe7eead31-7db48ee08dcmr3793403137.18.1796918368146;
-        Thu, 10 Dec 2026 07:59:28 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm13860478f8f.49.2026.12.10.07.59.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:59:27 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 16:59:19 +0100
-Subject: [PATCH v3] net: wwan: core: don't expose ports before their driver
- is ready
+	by smtp.kernel.org (Postfix) with ESMTPS id 5073C1F00A14;
+	Thu, 10 Dec 2026 16:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918407;
+	bh=NqWznMOq3rYJWYMOZsmQWNKOwFqCanZA2vhNZ0TwV8M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Nu6Cz5kcA4GiM03diMXhJJpvZmL/fkGv80XtOq4gv0G9Xn0hmnz6YUO5QGitUYh9b
+	 0/nhLjI6UFwJxgUNGmEc+YYMUho9fL2Y/qU0TZfupXTo9HW4stZg3X2TDgWJVUttpG
+	 8I84snvnY1C7WURMzm0h9W2tZh5VHJnje3eA7IjkqCjctcAyFFwj6aZUDplyZLcLw8
+	 7V3G/6TG/6uPC6iJkVxloZAmYqbB4sOpGtdrrxqXM54bhQh9gqoNfalF4eo/RDX3YH
+	 5pFQY1PT2DzxUlWnagAMo+4z61wgEtrVySvfuNV84h7kVDvITZsZLPC59YWC3X80pq
+	 KfP6tVRETwgaw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CF6EB52172;
+	Thu, 10 Dec 2026 16:00:05 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 16:00:07 +0000
+Subject: [PATCH RFC net-next v3 3/3] net: ethernet: mtk_eth_soc: report
+ MT7620 CPU GDM1 statistics
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,638 +84,287 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNQQ6CMBAF0KuQri1piwi48h7GRRkGqRGKLRQJ4
- e62uDFRN5P85M/7C7FoFFpyjBZi0CmrdOdDsosINLK7IlWVz0QwceCCZXSaZEd7bQZqUFYzRUh
- LnhQsTQog/qs3WKvnJp4v72zH8oYwBCY0GmUHbeZt0vHQ+687TjkFwcocgPFc1CdtbfwY5R102
- 8b+kDDixCdTfDPCM7kAlLxOWbrPfjDrur4A7LdtjQ4BAAA=
-X-Change-ID: 20261207-wwan-port-ready-ec5b1390539c
-To: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
-        Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-        Liu Haijun <haijun.liu@mediatek.com>,
-        Ricardo Martinez <ricardo.martinez@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: netdev@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        linux-usb@vger.kernel.org, stable@vger.kernel.org,
-        Sashiko AI <sashiko-bot@kernel.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
+Message-Id: <20261210-mt7620-ethernet-rfc-20261208-v3-3-f9325975190a@gmail.com>
+References: <20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com>
+In-Reply-To: <20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com>
+To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Authority-Analysis: v=2.4 cv=UO1Ijyfy c=1 sm=1 tr=0 ts=6b1acc62 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=c92rfblmAAAA:8
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
- a=stkexhm8AAAA:8 a=J1Y8HTJGAAAA:8 a=20KFwNOVAAAA:8 a=j8Cu_9a8AAAA:8
- a=QyXUC8HyAAAA:8 a=mpaa-ttXAAAA:8 a=ag1SF4gXAAAA:8 a=QX4gbG5DAAAA:8
- a=JfrnYn6hAAAA:8 a=ebHFLVwqAknS1pEt190A:9 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22 a=GvGzcOZaWPEFPQC_NcjD:22 a=FO4_E8m0qiDe52t0p3_H:22
- a=pIW3pCRaVxJDc-hWtpF8:22 a=y1Q9-5lHfBjTkpIzbSAN:22 a=A2jcf3dkIZPIRbEE90CI:22
- a=Yupwre4RP9_Eg_Bd0iYG:22 a=AbAUZ8qAyYyZVLSsDulk:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-GUID: i-VHaQkOlTCYPfnpiJ5DvRrgpsomMe6l
-X-Proofpoint-ORIG-GUID: i-VHaQkOlTCYPfnpiJ5DvRrgpsomMe6l
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX4InOoebBbvCb
- TOeHungBv2IehIbgPGCgQEekGJ79KPunbWRzIqSs1wo+fqxRrFMalvG+rebFKLEcVH+URsy5dNS
- ER/r8Ods2oLl2KMASTKsoAL2UMk89OBNrxWLs+RBZMVRi86gxA6+SkzNXtcgAMYfQZhhXNK4Wiz
- hZmtE6W7BhEeK7nwWEX3QV3ZuVrP54LEQTqF8VWQD44cznz5ILSnd7TBaSjKN9iTRkWC6qdcVxo
- RNph6o4deiZFzAj8ZEHI+Ks1o+4rJQX4hyfgROaqwZV9JUqLyofKLM6C9x3Mmn7xBblbNm97adx
- 1t5d0/bUQ8J/yZV5vrrXu3Ok0g0eb6W4bk0clOaVIxenvUa4cY2ESI/zj1wB5xnLT032aaPVvhL
- GFSlt5CV4/g6Elg3Rvf2wtsaP/WyBFv/O9JIM5/kqTyDCG6hOdH/fDf2VdR/b2M3GNGq1mi1Yab
- 42t/HsbbFV0xSeDKoeQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX/bos5xb57cUv
- Mh5I36J6haIsd+u3PhZVG8l6adhWdS4HhzRL6day3/K+iqOEmHD3p1QQ4FdGienAR3gkvP/cmCj
- L7VF9q5qZGcegmRndFxJiEY9qYZdz+Q=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0 adultscore=0
- spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100063
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796918404; l=9551;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=524BDz8qj27WFU7COYCzToO+4kKQUaXLopgt8SzrLhs=;
+ b=KTioBVC5gduQQxE4dJDRkGjl/8jOvQgEHENcdTc4Y0Q5bp6pptGyDzBJQYHASwU/+msJZykCx
+ MUolOB6ELBRDeVBycMmXJFNtDdn6q/Ff3S+LZ05mXXg77yvfULig4E5
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Since it was added, wwan_create_port() registers the port device, so the
-port can be opened and started before the function returns. Port drivers
-only store the returned port pointer after that, and their RX and TX
-completion paths read it from that field. A port opened in this window
-can complete a transfer while the field is still NULL, e.g. in
-mhi_wwan_ctrl:
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-CPU 0                               CPU 1
-=====                               =====
-mhi_wwan_ctrl_probe()
-  port = wwan_create_port();
-                                    open()
-                                    write() -> mhi_wwan_ctrl_tx()
-                                    mhi_ul_xfer_cb()
-                                      port = mhiwwan->wwan_port;
-                                      wwan_port_txon(port); // NULL deref
-  mhiwwan->wwan_port = port;
+Read the CPU GDM1 clear-on-read counters while the conduit is up.
+Accumulate the 32-bit samples in the existing 64-bit hardware stats.
+Drain the counters after stopping PDMA and before a forced reset.
+Readers use the cached totals, including while the interface is down.
 
-All in-tree callers follow the same pattern: mhi_wwan_ctrl and cdc-wdm in
-their TX completion and RX paths, rpmsg_wwan_ctrl, iosm and t7xx in their
-RX paths, and wwan_hwsim in its NMEA emulator.
+Report good frames and FCS errors through the ethtool MAC group. Add
+receive errors, collisions and aborts to the standard link statistics
+while keeping their software traffic and watchdog counts.
+Expose the IP/TCP/UDP checksum error count as a driver statistic.
 
-Split port creation into wwan_alloc_port() and wwan_register_port(), with
-wwan_release_port() to release a port that failed to register, so that
-drivers can store the port pointer before the port can be opened.
-Convert all port drivers.
+The good-byte counter does not specify IEEE data-and-padding octets.
+The flow-control counter does not distinguish PAUSE from other control
+frames in the register description. Leave those counters unexported.
 
-wwan_create_port() is kept as a wrapper around wwan_alloc_port() and
-wwan_register_port() to ease stable backporting.
-
-t7xx RX is gated only by usage_cnt, so also pair the usage_cnt update in
-the port start with an acquire in the RX path, for the RX path to see
-the stored port pointer.
-
-Fixes: 9a44c1cc6388 ("net: Add a WWAN subsystem")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko AI <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-417e8399-9176-44af-a374-208edd94f882
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_20121101.pdf
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-Changes in v3:
-- Split port creation into alloc and register steps instead of adding
-  wwan_port_set_ready() (Sashiko)
-- iosm: register the port only once it is stored in ipc_imem->ipc_port[]
-- t7xx: order the usage_cnt update against the port pointer in the RX
-  path (Sashiko)
-- Link to v2: https://patch.msgid.link/20261209-wwan-port-ready-v2-1-82cea1f50547@oss.qualcomm.com
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 112 ++++++++++++++++++++++++----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |   1 +
+ 2 files changed, 97 insertions(+), 16 deletions(-)
 
-Changes in v2:
-- iosm: mark the port ready only once it is stored in
-  ipc_imem->ipc_port[], which the RX path reads it from (Sashiko)
-- Link to v1: https://patch.msgid.link/20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com
-
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Sergey Ryazanov <ryazanov.s.a@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-To: Andrew Lunn <andrew+netdev@lunn.ch>
-To: "David S. Miller" <davem@davemloft.net>
-To: Eric Dumazet <edumazet@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-To: Stephan Gerhold <stephan@gerhold.net>
-To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-To: Liu Haijun <haijun.liu@mediatek.com>
-To: Ricardo Martinez <ricardo.martinez@linux.intel.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Matthias Brugger <matthias.bgg@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: netdev@vger.kernel.org
-Cc: linux-remoteproc@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
----
- drivers/net/wwan/iosm/iosm_ipc_imem.c  |  8 +++-
- drivers/net/wwan/iosm/iosm_ipc_port.c  | 23 +++++++++--
- drivers/net/wwan/iosm/iosm_ipc_port.h  | 17 +++++++--
- drivers/net/wwan/mhi_wwan_ctrl.c       | 12 +++++-
- drivers/net/wwan/rpmsg_wwan_ctrl.c     | 11 +++++-
- drivers/net/wwan/t7xx/t7xx_port_wwan.c | 36 ++++++++++++-----
- drivers/net/wwan/wwan_core.c           | 70 ++++++++++++++++++++++------------
- drivers/net/wwan/wwan_hwsim.c          |  8 +++-
- drivers/usb/class/cdc-wdm.c            | 23 +++++++----
- include/linux/wwan.h                   | 47 +++++++++++++++++++++++
- 10 files changed, 201 insertions(+), 54 deletions(-)
-
-diff --git a/drivers/net/wwan/iosm/iosm_ipc_imem.c b/drivers/net/wwan/iosm/iosm_ipc_imem.c
-index 998493b730b0..af36f4b4a054 100644
---- a/drivers/net/wwan/iosm/iosm_ipc_imem.c
-+++ b/drivers/net/wwan/iosm/iosm_ipc_imem.c
-@@ -608,11 +608,15 @@ static void ipc_imem_run_state_worker(struct work_struct *instance)
- 				continue;
- 			}
- 			if (chnl_cfg_port.wwan_port_type != WWAN_PORT_UNKNOWN) {
-+				struct iosm_cdev *port;
-+
- 				ipc_imem_channel_init(ipc_imem, IPC_CTYPE_CTRL,
- 						      chnl_cfg_port,
- 						      IRQ_MOD_OFF);
--				ipc_imem->ipc_port[ctrl_chl_idx] =
--					ipc_port_init(ipc_imem, chnl_cfg_port);
-+				port = ipc_port_init(ipc_imem, chnl_cfg_port);
-+				ipc_imem->ipc_port[ctrl_chl_idx] = port;
-+				if (port && ipc_port_register(port))
-+					ipc_imem->ipc_port[ctrl_chl_idx] = NULL;
- 			}
- 		}
- 		ctrl_chl_idx++;
-diff --git a/drivers/net/wwan/iosm/iosm_ipc_port.c b/drivers/net/wwan/iosm/iosm_ipc_port.c
-index 021349a78884..43016a72d84c 100644
---- a/drivers/net/wwan/iosm/iosm_ipc_port.c
-+++ b/drivers/net/wwan/iosm/iosm_ipc_port.c
-@@ -62,13 +62,30 @@ struct iosm_cdev *ipc_port_init(struct iosm_imem *ipc_imem,
- 	ipc_port->chl_id = chl_id;
- 	ipc_port->ipc_imem = ipc_imem;
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 68892130b5b8..cc275c8a706a 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -1164,15 +1164,21 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
+ 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
+ 	struct mtk_eth *eth = mac->hw;
  
--	ipc_port->iosm_port = wwan_create_port(ipc_port->dev, port_type,
--					       &ipc_wwan_ctrl_ops, NULL,
--					       ipc_port);
-+	ipc_port->iosm_port = wwan_alloc_port(ipc_port->dev, port_type,
-+					      &ipc_wwan_ctrl_ops, NULL,
-+					      ipc_port);
-+	if (IS_ERR(ipc_port->iosm_port)) {
-+		kfree(ipc_port);
-+		return NULL;
-+	}
- 
- 	return ipc_port;
- }
- 
-+int ipc_port_register(struct iosm_cdev *ipc_port)
-+{
-+	int ret;
-+
-+	ret = wwan_register_port(ipc_port->iosm_port);
-+	if (ret) {
-+		wwan_release_port(ipc_port->iosm_port);
-+		kfree(ipc_port);
-+	}
-+
-+	return ret;
-+}
-+
- /* Port deinit func */
- void ipc_port_deinit(struct iosm_cdev *port[])
- {
-diff --git a/drivers/net/wwan/iosm/iosm_ipc_port.h b/drivers/net/wwan/iosm/iosm_ipc_port.h
-index d33c52aebf66..4ade8a662c8a 100644
---- a/drivers/net/wwan/iosm/iosm_ipc_port.h
-+++ b/drivers/net/wwan/iosm/iosm_ipc_port.h
-@@ -31,16 +31,27 @@ struct iosm_cdev {
- };
- 
- /**
-- * ipc_port_init - Allocate IPC port & register to wwan subsystem for AT/MBIM
-- *		   communication.
-+ * ipc_port_init - Allocate IPC port for AT/MBIM communication.
-  * @ipc_imem:		Pointer to iosm_imem structure
-  * @ipc_port_cfg:	IPC Port Config
-  *
-- * Returns: 0 on success & NULL on failure
-+ * The port must then be registered with ipc_port_register().
-+ *
-+ * Returns: Pointer to the IPC port on success & NULL on failure
-  */
- struct iosm_cdev *ipc_port_init(struct iosm_imem *ipc_imem,
- 				struct ipc_chnl_cfg ipc_port_cfg);
- 
-+/**
-+ * ipc_port_register - Register IPC port to wwan subsystem.
-+ * @ipc_port:	Pointer to the IPC port allocated with ipc_port_init()
-+ *
-+ * The IPC port is freed on failure.
-+ *
-+ * Returns: 0 on success & negative error code on failure
-+ */
-+int ipc_port_register(struct iosm_cdev *ipc_port);
-+
- /**
-  * ipc_port_deinit - Free IPC port & unregister port with wwan subsystem.
-  * @ipc_port:	Array of pointer to the ipc port data-struct
-diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
-index 387ab1bb0c41..f7d7404a3c0c 100644
---- a/drivers/net/wwan/mhi_wwan_ctrl.c
-+++ b/drivers/net/wwan/mhi_wwan_ctrl.c
-@@ -345,6 +345,7 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
- 	struct mhi_controller *cntrl = mhi_dev->mhi_cntrl;
- 	struct mhi_wwan_dev *mhiwwan;
- 	struct wwan_port *port;
-+	int ret;
- 
- 	mhiwwan = kzalloc_obj(*mhiwwan);
- 	if (!mhiwwan)
-@@ -365,8 +366,8 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
- 	dev_set_drvdata(&mhi_dev->dev, mhiwwan);
- 
- 	/* Register as a wwan port, id->driver_data contains wwan port type */
--	port = wwan_create_port(&cntrl->mhi_dev->dev, id->driver_data,
--				&wwan_pops, NULL, mhiwwan);
-+	port = wwan_alloc_port(&cntrl->mhi_dev->dev, id->driver_data,
-+			       &wwan_pops, NULL, mhiwwan);
- 	if (IS_ERR(port)) {
- 		kfree(mhiwwan);
- 		return PTR_ERR(port);
-@@ -374,6 +375,13 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
- 
- 	mhiwwan->wwan_port = port;
- 
-+	ret = wwan_register_port(port);
-+	if (ret) {
-+		wwan_release_port(port);
-+		kfree(mhiwwan);
-+		return ret;
-+	}
-+
- 	return 0;
- };
- 
-diff --git a/drivers/net/wwan/rpmsg_wwan_ctrl.c b/drivers/net/wwan/rpmsg_wwan_ctrl.c
-index cadc02fd13a4..e4f0e2c01d93 100644
---- a/drivers/net/wwan/rpmsg_wwan_ctrl.c
-+++ b/drivers/net/wwan/rpmsg_wwan_ctrl.c
-@@ -114,6 +114,7 @@ static int rpmsg_wwan_ctrl_probe(struct rpmsg_device *rpdev)
- 	struct rpmsg_wwan_dev *rpwwan;
- 	struct wwan_port *port;
- 	struct device *parent;
-+	int ret;
- 
- 	parent = rpmsg_wwan_find_parent(&rpdev->dev);
- 	if (!parent)
-@@ -127,13 +128,19 @@ static int rpmsg_wwan_ctrl_probe(struct rpmsg_device *rpdev)
- 	dev_set_drvdata(&rpdev->dev, rpwwan);
- 
- 	/* Register as a wwan port, id.driver_data contains wwan port type */
--	port = wwan_create_port(parent, rpdev->id.driver_data,
--				&rpmsg_wwan_pops, NULL, rpwwan);
-+	port = wwan_alloc_port(parent, rpdev->id.driver_data,
-+			       &rpmsg_wwan_pops, NULL, rpwwan);
- 	if (IS_ERR(port))
- 		return PTR_ERR(port);
- 
- 	rpwwan->wwan_port = port;
- 
-+	ret = wwan_register_port(port);
-+	if (ret) {
-+		wwan_release_port(port);
-+		return ret;
-+	}
-+
- 	return 0;
- };
- 
-diff --git a/drivers/net/wwan/t7xx/t7xx_port_wwan.c b/drivers/net/wwan/t7xx/t7xx_port_wwan.c
-index d2529df7592a..9cb84c58acf8 100644
---- a/drivers/net/wwan/t7xx/t7xx_port_wwan.c
-+++ b/drivers/net/wwan/t7xx/t7xx_port_wwan.c
-@@ -42,7 +42,8 @@ static int t7xx_port_wwan_start(struct wwan_port *port)
- 	if (atomic_read(&port_mtk->usage_cnt))
- 		return -EBUSY;
- 
--	atomic_inc(&port_mtk->usage_cnt);
-+	/* Pairs with the acquire in t7xx_port_wwan_recv_skb() */
-+	atomic_set_release(&port_mtk->usage_cnt, 1);
- 	return 0;
- }
- 
-@@ -155,16 +156,31 @@ static void t7xx_port_wwan_create(struct t7xx_port *port)
- 	const struct t7xx_port_conf *port_conf = port->port_conf;
- 	unsigned int header_len = sizeof(struct ccci_header), mtu;
- 	struct wwan_port_caps caps;
-+	struct wwan_port *wwan_port;
- 
--	if (!port->wwan.wwan_port) {
--		mtu = t7xx_get_port_mtu(port);
--		caps.frag_len = mtu - header_len;
--		caps.headroom_len = header_len;
--		port->wwan.wwan_port = wwan_create_port(port->dev, port_conf->port_type,
--							&wwan_ops, &caps, port);
--		if (IS_ERR(port->wwan.wwan_port))
--			dev_err(port->dev, "Unable to create WWAN port %s", port_conf->name);
-+	if (port->wwan.wwan_port)
-+		return;
-+
-+	mtu = t7xx_get_port_mtu(port);
-+	caps.frag_len = mtu - header_len;
-+	caps.headroom_len = header_len;
-+	wwan_port = wwan_alloc_port(port->dev, port_conf->port_type,
-+				    &wwan_ops, &caps, port);
-+	if (IS_ERR(wwan_port))
-+		goto err;
-+
-+	port->wwan.wwan_port = wwan_port;
-+
-+	if (wwan_register_port(wwan_port)) {
-+		port->wwan.wwan_port = NULL;
-+		wwan_release_port(wwan_port);
-+		goto err;
- 	}
-+
-+	return;
-+
-+err:
-+	dev_err(port->dev, "Unable to create WWAN port %s", port_conf->name);
- }
- 
- static int t7xx_port_wwan_init(struct t7xx_port *port)
-@@ -192,7 +208,7 @@ static void t7xx_port_wwan_uninit(struct t7xx_port *port)
- 
- static int t7xx_port_wwan_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
- {
--	if (!atomic_read(&port->usage_cnt) || !port->chan_enable) {
-+	if (!atomic_read_acquire(&port->usage_cnt) || !port->chan_enable) {
- 		const struct t7xx_port_conf *port_conf = port->port_conf;
- 
- 		dev_kfree_skb_any(skb);
-diff --git a/drivers/net/wwan/wwan_core.c b/drivers/net/wwan/wwan_core.c
-index 7097b58dafde..75efa2ac5478 100644
---- a/drivers/net/wwan/wwan_core.c
-+++ b/drivers/net/wwan/wwan_core.c
-@@ -227,7 +227,7 @@ EXPORT_SYMBOL_GPL(wwan_put_debugfs_dir);
- /* This function allocates and registers a new WWAN device OR if a WWAN device
-  * already exist for the given parent, it gets a reference and return it.
-  * This function is not exported (for now), it is called indirectly via
-- * wwan_create_port().
-+ * wwan_alloc_port().
-  */
- static struct wwan_device *wwan_create_dev(struct device *parent)
- {
-@@ -621,15 +621,14 @@ static void wwan_port_unregister_gnss(struct wwan_port *port)
- }
- #endif
- 
--struct wwan_port *wwan_create_port(struct device *parent,
--				   enum wwan_port_type type,
--				   const struct wwan_port_ops *ops,
--				   struct wwan_port_caps *caps,
--				   void *drvdata)
-+struct wwan_port *wwan_alloc_port(struct device *parent,
-+				  enum wwan_port_type type,
-+				  const struct wwan_port_ops *ops,
-+				  struct wwan_port_caps *caps,
-+				  void *drvdata)
- {
- 	struct wwan_device *wwandev;
- 	struct wwan_port *port;
--	int err;
- 
- 	if (type > WWAN_PORT_MAX || !ops)
- 		return ERR_PTR(-EINVAL);
-@@ -643,8 +642,8 @@ struct wwan_port *wwan_create_port(struct device *parent,
- 
- 	port = kzalloc_obj(*port);
- 	if (!port) {
--		err = -ENOMEM;
--		goto error_wwandev_remove;
-+		wwan_remove_dev(wwandev);
-+		return ERR_PTR(-ENOMEM);
- 	}
- 
- 	port->type = type;
-@@ -664,22 +663,50 @@ struct wwan_port *wwan_create_port(struct device *parent,
- 	dev_set_drvdata(&port->dev, drvdata);
- 	device_initialize(&port->dev);
- 
-+	return port;
-+}
-+EXPORT_SYMBOL_GPL(wwan_alloc_port);
-+
-+int wwan_register_port(struct wwan_port *port)
-+{
- 	if (port->type == WWAN_PORT_NMEA)
--		err = wwan_port_register_gnss(port);
--	else
--		err = wwan_port_register_wwan(port);
-+		return wwan_port_register_gnss(port);
- 
--	if (err)
--		goto error_put_device;
-+	return wwan_port_register_wwan(port);
-+}
-+EXPORT_SYMBOL_GPL(wwan_register_port);
- 
--	return port;
-+void wwan_release_port(struct wwan_port *port)
-+{
-+	struct wwan_device *wwandev = to_wwan_dev(port->dev.parent);
- 
--error_put_device:
- 	put_device(&port->dev);
--error_wwandev_remove:
-+
-+	/* Release related wwan device */
- 	wwan_remove_dev(wwandev);
-+}
-+EXPORT_SYMBOL_GPL(wwan_release_port);
- 
--	return ERR_PTR(err);
-+struct wwan_port *wwan_create_port(struct device *parent,
-+				   enum wwan_port_type type,
-+				   const struct wwan_port_ops *ops,
-+				   struct wwan_port_caps *caps,
-+				   void *drvdata)
-+{
-+	struct wwan_port *port;
-+	int err;
-+
-+	port = wwan_alloc_port(parent, type, ops, caps, drvdata);
-+	if (IS_ERR(port))
-+		return port;
-+
-+	err = wwan_register_port(port);
-+	if (err) {
-+		wwan_release_port(port);
-+		return ERR_PTR(err);
-+	}
-+
-+	return port;
- }
- EXPORT_SYMBOL_GPL(wwan_create_port);
- 
-@@ -716,8 +743,6 @@ static void wwan_port_drop_dtr_rts(struct wwan_port *port, bool hupcl_only)
- 
- void wwan_remove_port(struct wwan_port *port)
- {
--	struct wwan_device *wwandev = to_wwan_dev(port->dev.parent);
+-	/* MT7620 uses a different MIB layout. The conduit keeps software
+-	 * netdev counters.
+-	 */
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
+-		return;
 -
- 	mutex_lock(&port->ops_lock);
- 	if (port->start_count) {
- 		wwan_port_drop_dtr_rts(port, false);
-@@ -735,10 +760,7 @@ void wwan_remove_port(struct wwan_port *port)
- 	else
- 		wwan_port_unregister_wwan(port);
+ 	u64_stats_update_begin(&hw_stats->syncp);
  
--	put_device(&port->dev);
--
--	/* Release related wwan device */
--	wwan_remove_dev(wwandev);
-+	wwan_release_port(port);
- }
- EXPORT_SYMBOL_GPL(wwan_remove_port);
- 
-diff --git a/drivers/net/wwan/wwan_hwsim.c b/drivers/net/wwan/wwan_hwsim.c
-index 34eea3edc824..af24795cf0b9 100644
---- a/drivers/net/wwan/wwan_hwsim.c
-+++ b/drivers/net/wwan/wwan_hwsim.c
-@@ -327,12 +327,16 @@ static struct wwan_hwsim_port *wwan_hwsim_port_new(struct wwan_hwsim_dev *dev,
- 	port->id = dev->port_idx++;
- 	spin_unlock(&dev->ports_lock);
- 
--	port->wwan = wwan_create_port(&dev->dev, type, ops, NULL, port);
-+	port->wwan = wwan_alloc_port(&dev->dev, type, ops, NULL, port);
- 	if (IS_ERR(port->wwan)) {
- 		err = PTR_ERR(port->wwan);
- 		goto err_free_port;
- 	}
- 
-+	err = wwan_register_port(port->wwan);
-+	if (err)
-+		goto err_free_wwan_port;
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		u32 base = eth->soc->reg_map->gdm1_cnt;
 +
- 	INIT_WORK(&port->del_work, wwan_hwsim_port_del_work);
++		hw_stats->tx_packets += mtk_r32(eth, base + 0x04);
++		hw_stats->tx_skip += mtk_r32(eth, base + 0x08);
++		hw_stats->tx_collisions += mtk_r32(eth, base + 0x0c);
++		hw_stats->rx_packets += mtk_r32(eth, base + 0x24);
++		hw_stats->rx_overflow += mtk_r32(eth, base + 0x28);
++		hw_stats->rx_fcs_errors += mtk_r32(eth, base + 0x2c);
++		hw_stats->rx_short_errors += mtk_r32(eth, base + 0x30);
++		hw_stats->rx_long_errors += mtk_r32(eth, base + 0x34);
++		hw_stats->rx_checksum_errors += mtk_r32(eth, base + 0x38);
++	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
+ 		hw_stats->tx_packets += mtk_r32(mac->hw, MT7628_SDM_TPCNT);
+ 		hw_stats->tx_bytes += mtk_r32(mac->hw, MT7628_SDM_TBCNT);
+ 		hw_stats->rx_packets += mtk_r32(mac->hw, MT7628_SDM_RPCNT);
+@@ -1247,6 +1253,24 @@ static void mtk_stats_update(struct mtk_eth *eth)
+ 	}
+ }
  
- 	snprintf(name, sizeof(name), "port%u", port->id);
-@@ -342,6 +346,8 @@ static struct wwan_hwsim_port *wwan_hwsim_port_new(struct wwan_hwsim_dev *dev,
++static void mt7620_stats_read(struct mtk_eth *eth)
++{
++	struct mtk_mac *mac = eth->mac[0];
++
++	spin_lock_bh(&mac->hw_stats->stats_lock);
++	mtk_stats_update_mac(mac);
++	spin_unlock_bh(&mac->hw_stats->stats_lock);
++}
++
++static void mt7620_stats_poll(struct work_struct *work)
++{
++	struct mtk_eth *eth = container_of(to_delayed_work(work), struct mtk_eth,
++					   mt7620_stats_work);
++
++	mt7620_stats_read(eth);
++	schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++}
++
+ static void mtk_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *storage)
+ {
+@@ -1255,7 +1279,22 @@ static void mtk_get_stats64(struct net_device *dev,
+ 	unsigned int start;
  
- 	return port;
- 
-+err_free_wwan_port:
-+	wwan_release_port(port->wwan);
- err_free_port:
- 	kfree(port);
- 
-diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
-index 1745d9f51a1c..be40d0884d2d 100644
---- a/drivers/usb/class/cdc-wdm.c
-+++ b/drivers/usb/class/cdc-wdm.c
-@@ -937,15 +937,24 @@ static void wdm_wwan_init(struct wdm_device *desc)
+ 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		u64 checksum_errors;
++
+ 		dev_get_tstats64(dev, storage);
++		do {
++			start = u64_stats_fetch_begin(&hw_stats->syncp);
++			checksum_errors = hw_stats->rx_checksum_errors;
++			storage->collisions = hw_stats->tx_collisions;
++			storage->tx_aborted_errors = hw_stats->tx_skip;
++			storage->rx_over_errors = hw_stats->rx_overflow;
++			storage->rx_crc_errors = hw_stats->rx_fcs_errors;
++			storage->rx_length_errors = hw_stats->rx_short_errors +
++						    hw_stats->rx_long_errors;
++		} while (u64_stats_fetch_retry(&hw_stats->syncp, start));
++		storage->tx_errors += storage->tx_aborted_errors;
++		storage->rx_errors += checksum_errors + storage->rx_over_errors +
++				      storage->rx_crc_errors + storage->rx_length_errors;
  		return;
  	}
  
--	port = wwan_create_port(&intf->dev, desc->wwanp_type, &wdm_wwan_port_ops,
--				NULL, desc);
--	if (IS_ERR(port)) {
--		dev_err(&intf->dev, "%s: Unable to create WWAN port\n",
--			dev_name(intf->usb_dev));
--		return;
--	}
-+	port = wwan_alloc_port(&intf->dev, desc->wwanp_type, &wdm_wwan_port_ops,
-+			       NULL, desc);
-+	if (IS_ERR(port))
-+		goto err;
+@@ -3809,8 +3848,12 @@ static int mtk_open(struct net_device *dev)
+ 	phylink_start(mac->phylink);
+ 	netif_tx_start_all_queues(dev);
  
- 	desc->wwanp = port;
-+
-+	if (wwan_register_port(port)) {
-+		desc->wwanp = NULL;
-+		wwan_release_port(port);
-+		goto err;
+-	if (mtk_is_netsys_v2_or_greater(eth) ||
+-	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++		return 0;
 +	}
 +
-+	return;
++	if (mtk_is_netsys_v2_or_greater(eth))
+ 		return 0;
+ 
+ 	if (mtk_uses_dsa(dev) && !eth->prog) {
+@@ -3865,7 +3908,10 @@ static bool mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
+ 		break;
+ 	}
+ 	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
+-		int err = mt7620_reset_fe(eth);
++		int err;
 +
-+err:
-+	dev_err(&intf->dev, "%s: Unable to create WWAN port\n",
-+		dev_name(intf->usb_dev));
++		mt7620_stats_read(eth);
++		err = mt7620_reset_fe(eth);
+ 
+ 		if (err) {
+ 			dev_err(eth->dev, "failed to reset busy PDMA: %d\n", err);
+@@ -3898,6 +3944,9 @@ static int mtk_stop(struct net_device *dev)
+ 	if (!refcount_dec_and_test(&eth->dma_refcnt))
+ 		return 0;
+ 
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++		cancel_delayed_work_sync(&eth->mt7620_stats_work);
++
+ 	for (i = 0; i < MTK_MAX_DEVS; i++)
+ 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
+ 
+@@ -3911,8 +3960,11 @@ static int mtk_stop(struct net_device *dev)
+ 
+ 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA))
+ 		mtk_stop_dma(eth, eth->soc->reg_map->qdma.glo_cfg);
+-	if (mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg))
++	if (mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg)) {
++		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++			mt7620_stats_read(eth);
+ 		mtk_dma_free(eth);
++	}
+ 
+ 	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
+ 		mtk_ppe_stop(eth->ppe[i]);
+@@ -4756,7 +4808,7 @@ static void mtk_get_drvinfo(struct net_device *dev,
+ 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
+ 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
+ 	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
+-			0 : ARRAY_SIZE(mtk_ethtool_stats);
++			1 : ARRAY_SIZE(mtk_ethtool_stats);
  }
  
- static void wdm_wwan_deinit(struct wdm_device *desc)
-diff --git a/include/linux/wwan.h b/include/linux/wwan.h
-index 23a8a8ee473d..60ba6f6c4081 100644
---- a/include/linux/wwan.h
-+++ b/include/linux/wwan.h
-@@ -116,6 +116,53 @@ struct wwan_port *wwan_create_port(struct device *parent,
- 				   struct wwan_port_caps *caps,
- 				   void *drvdata);
+ static u32 mtk_get_msglevel(struct net_device *dev)
+@@ -4791,8 +4843,11 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 	int i;
  
-+/**
-+ * wwan_alloc_port - Allocate a new WWAN port
-+ * @parent: Device to use as parent and shared by all WWAN ports
-+ * @type: WWAN port type
-+ * @ops: WWAN port operations
-+ * @caps: WWAN port capabilities
-+ * @drvdata: Pointer to caller driver data
-+ *
-+ * Allocate a new WWAN port and attach it to the right virtual WWAN device,
-+ * based on the parent pointer. The port is not exposed to user until it is
-+ * registered with wwan_register_port().
-+ *
-+ * drvdata will be placed in the WWAN port device driver data and can be
-+ * retrieved with wwan_port_get_drvdata().
-+ *
-+ * This function must be balanced with a call to wwan_release_port(), or to
-+ * wwan_remove_port() once the port is registered.
-+ *
-+ * Returns: a valid pointer to wwan_port on success or PTR_ERR on failure
-+ */
-+struct wwan_port *wwan_alloc_port(struct device *parent,
-+				  enum wwan_port_type type,
-+				  const struct wwan_port_ops *ops,
-+				  struct wwan_port_caps *caps,
-+				  void *drvdata);
+-	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		if (stringset == ETH_SS_STATS)
++			ethtool_puts(&data, "rx_checksum_errors");
+ 		return;
++	}
+ 
+ 	switch (stringset) {
+ 	case ETH_SS_STATS: {
+@@ -4812,7 +4867,7 @@ static int mtk_get_sset_count(struct net_device *dev, int sset)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 
+ 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
+-		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
++		return sset == ETH_SS_STATS ? 1 : -EOPNOTSUPP;
+ 
+ 	switch (sset) {
+ 	case ETH_SS_STATS: {
+@@ -4852,9 +4907,13 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
+ 	unsigned int start;
+ 	int i;
+ 
+-	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
+-	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		do {
++			start = u64_stats_fetch_begin(&hwstats->syncp);
++			data[0] = hwstats->rx_checksum_errors;
++		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
+ 		return;
++	}
+ 
+ 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
+ 		return;
+@@ -4982,7 +5041,27 @@ static u16 mtk_select_queue(struct net_device *dev, struct sk_buff *skb,
+ 	return queue;
+ }
+ 
++static void mtk_get_eth_mac_stats(struct net_device *dev,
++				  struct ethtool_eth_mac_stats *stats)
++{
++	struct mtk_mac *mac = netdev_priv(dev);
++	struct mtk_hw_stats *hw = mac->hw_stats;
++	unsigned int start;
 +
-+/**
-+ * wwan_register_port - Register a WWAN port
-+ * @port: WWAN port allocated with wwan_alloc_port()
-+ *
-+ * Register the port and expose it to user as a character device, or as a
-+ * GNSS device for NMEA ports.
-+ *
-+ * On failure, the port must be released with wwan_release_port().
-+ *
-+ * Returns: 0 on success or a negative error code on failure
-+ */
-+int wwan_register_port(struct wwan_port *port);
++	if (!MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ||
++	    stats->src == ETHTOOL_MAC_STATS_SRC_PMAC)
++		return;
 +
-+/**
-+ * wwan_release_port - Release a WWAN port
-+ * @port: WWAN port allocated with wwan_alloc_port()
-+ *
-+ * Release a port that is not registered.
-+ */
-+void wwan_release_port(struct wwan_port *port);
++	do {
++		start = u64_stats_fetch_begin(&hw->syncp);
++		stats->FramesTransmittedOK = hw->tx_packets;
++		stats->FramesReceivedOK = hw->rx_packets;
++		stats->FrameCheckSequenceErrors = hw->rx_fcs_errors;
++	} while (u64_stats_fetch_retry(&hw->syncp, start));
++}
 +
- /**
-  * wwan_remove_port - Remove a WWAN port
-  * @port: WWAN port to remove
+ static const struct ethtool_ops mtk_ethtool_ops = {
++	.get_eth_mac_stats	= mtk_get_eth_mac_stats,
+ 	.get_link_ksettings	= mtk_get_link_ksettings,
+ 	.set_link_ksettings	= mtk_set_link_ksettings,
+ 	.get_drvinfo		= mtk_get_drvinfo,
+@@ -5374,6 +5453,7 @@ static int mtk_probe(struct platform_device *pdev)
+ 	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
+ 	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);
+ 	INIT_DELAYED_WORK(&eth->reset.monitor_work, mtk_hw_reset_monitor_work);
++	INIT_DELAYED_WORK(&eth->mt7620_stats_work, mt7620_stats_poll);
+ 
+ 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
+ 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+index ec1dfea10905..8b2c4b824c80 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+@@ -1328,6 +1328,7 @@ struct mtk_eth {
+ 	struct clk			*clks[MTK_CLK_MAX];
+ 	struct reset_control		*rst_fe;
+ 	bool				fe_reset_pending;
++	struct delayed_work		mt7620_stats_work;
+ 
+ 	struct mii_bus			*mii_bus;
+ 	unsigned int			mdc_divider;
 
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-wwan-port-ready-ec5b1390539c
+-- 
+2.53.0
 
-Best regards,
---  
-Loic Poulain <loic.poulain@oss.qualcomm.com>
 
