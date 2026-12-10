@@ -1,59 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905238;
-	b=hxqWvkqffqWENmF0qM9F2x7VA9fPB+qSnYQuZI1VgMd7myn/OfAFG7NN5F7f+qJqQt9k
-	 nCvn5nAV42cmlbDVuaS0CAU3OoBO+qSQdU85ySfFSpaP15bHmbNLl/qJuw250Te4Aemlh
-	 kk6pc/cvKGhrwOESac78gW6beLlVQuxfP2CEsJZsRkX67d5+OIaTwcNomKm/g9A6B0dmq
-	 Hd0c9CIoJPa5XI8152NNHzQtqw1fj8WCk+xs3DXjq9GioPhfJzieN36RCuGwlNspyB1s4
-	 cSxrFh9cMy12+qFnlwKSGH2aJ9Gfn8gK3pbyp3tz3xHMn0lm/mnEq5v7aSA/XwUGvbg==
+	t=1796905564;
+	b=O23E9O2u2rcZ5t2/kTTBbD31iS3W3gDS9Yw5zlNSTnraXqWBUmEYpR63ikrZIsVxauYB
+	 rJxzAydbmtJdjyz9uDeK+dPjDN529GCy8RhirWUTPlZsx9BbV7SQeOw2DrygtjXo2VceO
+	 dzzFC3tPNOkZum1C6IGR85X5OfZGVgQ7YIhOQJBhPXs/dODIjxuMcPOKZLz8eOo0ZpSzW
+	 haylOFRf/D+QjdcZQDh08tS5MkK+i6Ynb0cH54sWSQOE217Vo6p7NCw1hhTa0rY0eNGy5
+	 vfsJzFHOBWvQKwGAqMtnjBAI28tDSxNsBgcox7/o8OrI1KlFPusovfEasaEaRqupShQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905238;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fqLZSJEZJhq3d6hNEW0XkKZiELhBg0EvtbeAaiWYeyA=;
-	b=iiJlMG7UVjwcnFaqdloVm6LpH4FTE1bQ/rw3EfAyAcsC8V764it775I3sWd79jagbqdn
-	 6VxDNLRgP6Ve2FMu0P4MRdDlFT53rgSWRlDFopP09e/mcyD8KB939KgNRyY8lB45Dcjp+
-	 5HcCNdL7hrPyQWpmal4RwHKw26VhXEtj48bKAzCkwqVaIJgX6KX1ScvxXtSgEJA/E23n+
-	 ZgJ5RS3SRqvOXXr1o4weLNbGXCisbe5wIQUjKPQELBkazMzSAOBNEbrPftsXDOTSwAhHK
-	 WbZPuSZ2VFMsTUvfK5yqxLnDDhVA+OSjLKmFuPPxApGTyhwdjK5tve8OkXRRRmt/7ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905564;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
+	b=AXJxYZcoLhPD6EGCJJdhhx/oMLc7VaKhgctZuD/E8cyhBH6cCOa3ppcTTmOca1QPq9MH
+	 qn4QAArPC437WgDhOrj5gyL3SrVrWgd3Qo6BvZARz2naiZK2k5K9tee9fKuWH25dvA3Kk
+	 qUWH8bbkVfQIvW7lqIUOVPKO0ImpWNKkZvSuSvyNXB8BJMUdZubValgNhWYmOGnIG+2He
+	 oLSV6ep2OJTVfY+czTXd7r/BVxt7Z9I8AQ8tpag2N672ldL+jEbs6+JuyPoZKjWj7iZ3Y
+	 7IrRlJQ6xF2ay03YhZK5obl/aRX3xdbwyjWhnzN2vx9rnBq7BY6tsIijB0Ep1lYhBxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPXZ4+J3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvAP2HRK;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16591606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A2F606A32D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:26:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A2F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPXZ4+J3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6AF1F0092B;
-	Thu, 10 Dec 2026 12:20:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905237;
-	bh=fqLZSJEZJhq3d6hNEW0XkKZiELhBg0EvtbeAaiWYeyA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bPXZ4+J3cp72CjBo966JUYT2YsF1/oDwoS2KkOqMKsSlqywqkW4r7tHuizW98bkW5
-	 J0zQXa9wjHedLUwKkV1vEX+Ula8rNLQEb7s4G1JHQ+xV4iB2gZQUBhGgKbu/4NS54K
-	 8uKa0ZYtkBVXRWOAULN7htvZ3zFcnXippwzLWChL31G8uZZOlykwqmuuyP6ROiEzfo
-	 DqVa1nQZy2LPjpeSPTEvo3ZUdeQ4yuN4+cMynK3Yarh/YX5+VN1QqyeO623L2fDBFp
-	 NXcPjYOTXMH/Sd2rmtjZfUz/48CrVYxkIrrDB4RUPfxX7yi70HFKnsSg9EYgzHrLrZ
-	 aBd3GLunBMAYA==
-Subject:
- Re: [PATCH net] net: phylink: prevent PCS polling from restarting during stop
-From: netdev-bot+sashiko@kernel.org
-To: ansuelsmth@gmail.com
-Cc: linux@armlinux.org.uk, andrew@lunn.ch, hkallweit1@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- vladimir.oltean@nxp.com, rmk+kernel@armlinux.org.uk, netdev@vger.kernel.org
-Date: Thu, 10 Dec 2026 12:20:36 +0000
-Message-ID: <179690523666.3148.12526836071630595156@kernel.org>
-In-Reply-To: <20261208121657.154180-1-ansuelsmth@gmail.com>
-References: <20261208121657.154180-1-ansuelsmth@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvAP2HRK
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1170952f8f.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 04:26:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796905562; x=1797510362; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
+        b=cvAP2HRK/53NHCA3Flx5Ba3X4P1RBVrXwlH7D4/ea+9UQJovS2wKTzXphdax0FeL5b
+         8kfbbSse5G5Da/BtDH9mftFEIQCikovzuac+T4tTNm/s+KOXOqmxinJVc2aS/JtgnnAC
+         cE3KpboFFr2lkhqmUaZ2q9mseeVKXHkPDqNQFmJA7GR3EF26l8P9zmn/sinU/0wkXUo2
+         hsKJ/UOb3h5hcEOjQ7x0a03B4JV4tP9GEeRbzjIip9h7okyTiiTI4nvJKn5mst9D13NN
+         kqN1f5S3HQkuzCS/zcIM5uMoqVJU1alTWj+j3TdY8S4a5YvtQSXt1/SMd2SOa1zcD42q
+         XgqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905562; x=1797510362;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GCO+MznbENnFDNWwk+p/SYqx6jgbsGCR6+fOm1PCNRQ=;
+        b=wOiWbCqUOCPwfQoLV7ZwC3jNCiX1Ejy/3yhL//uSh24mVnMrhkQZ2yOBz4W7jFMscX
+         V+SpMC+yW27Og9f9i3J52dizUSgnlmbTrFks7sJwMhs6uoNzzV5AF/76T+5C4SLsSpdX
+         rDZqmaN7uq0V8FcjyR+vnTDIhQTZ+kUxFZ2KQd5yfAek/6kwyMWXROI5EoGQE/NCHFSD
+         6tMi6tanf75sW7Uu0rX2dYbyRAkGn7DWSFtEJi9YnhK/Si/HqCqLW1fE2e8JEwHOP1/k
+         gTbStwhbCLX6zfoINUTtj9f7rWyDylKlEkFPXl2WTxi7+mL6BO2PuAlv/c2Hklc0dq+j
+         lZtg==
+X-Forwarded-Encrypted: i=1; AL+hErGjClgqLEXQzpV6lM2bnLsnTaLaULKadSa+eqEb0cM6ViyH729Zl8/ifYtu9eB161EhS2itawA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMvspr1MeJ/Tx2vS+uuWu1gurJ5HRhSlhL1U7pWKYMs04gRnQN
+	M5SIJmATgogBIy0+mW7X72LxhHWSD9a8ECoCaiZZs6ZA1U9/yoi4Zx0b
+X-Gm-Gg: AZFdTZfxKni+CEQjAA7zvrNShqxaqVspEJVXAX3tpFYMxJjkihYeSMlfcrLbhGCa214
+	pt0RcaFt4LJ3jO3lktX6q5R8xI3C4boaQP+KzjsNsEGyKSyY49JLGTHfQiwA/2ytNhkXuLD1KXG
+	UqaBpAKQB+u+b1YcAg5ubj0KEzoaXuAOyQgKYjZ82KWM+kcyLO3/FxpHDBe5a0himqnuUY3D3Pr
+	FxoYlvSq/ol6a5tnihUs12bcSGd+8KRWpigWTZUcze/yyyudnmumcyJ6lidJrs6y6DzdGgEyTCe
+	l2S2L8ysXoIINSwG6bXxfI8vg4a81/wqxHo5iwGEJJZ9+4izP6GjFTkYWTmLZ6sFe9hyPdubJoD
+	kCt6ICeRQAf35xLXq0keCmWWTLZLKztmLHxIWSyIGNK0/ovodDpIyE8nWuSksrGznY0phhW2XK/
+	VvUzDUqbQNMjFJbEGMClxkE1hShK4dqGIdnKmYmxCp0PO6KlJbKXzP0PxF8Hkkj5GUqZSVSm6eB
+	/U8oOlPy9COND/GMR7loRD811Zpkfk0IW9dSpK5U8S/FS2+kxThKXNCHXnrI/QPUzBg86T9BEEw
+	dF/giHx0TjjS0tLQQTFvJpr1c/xzbSMJ5Y5y3navwVKUrMT628koEsaXVHLUDHm7IsISoC3lFKK
+	Vdj5/Gipa/OA=
+X-Received: by 2002:a05:6000:200f:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4e045f4b285mr10145783f8f.29.1796905561808;
+        Thu, 10 Dec 2026 04:26:01 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028a4800csm14029098f8f.31.2026.12.10.04.26.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:26:00 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:25:59 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Horatiu Vultur
+ <horatiu.vultur@microchip.com>, Richard Cochran <richardcochran@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: phy: micrel: avoid 32-bit truncation in
+ lan8841_rxtstamp()
+Message-ID: <20261210122559.6b314ad5@pumpkin>
+In-Reply-To: <tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
+References: <20261208160845.4ecfb8d9@pumpkin>
+	<tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,152 +106,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Thu, 10 Dec 2026 19:24:16 +0800
+Jingyi Sun <1045704958@qq.com> wrote:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+> Hi David,
+> 
+> On Tue, 8 Dec 2026 16:08:45 +0000, David Laight wrote:
+> > On Tue,  8 Dec 2026 20:24:43 +0800
+> > Jingyi Sun <1045704958@qq.com> wrote:  
+> > > Observed on QEMU ARM32 by invoking lan8841_rxtstamp() on a PTPv2 L2
+> > > frame: ptp_priv->seconds = 0x100000004 with ts_header >> 30 == 1
+> > > produced tv_sec = 5 instead of 4294967301, and ptp_priv->seconds = 0
+> > > with ts_header >> 30 == 3 produced tv_sec = 4294967295 instead of -1.  
+> >
+> > What date had you got the system time set to?
+> > I think it has to be some time after 2100 :-)
+> >
+> > Hopefully no one will be running that code at all well before then.  
+> 
+> Good catch -- I did not hit this with a real post-2106 wall clock. This
+> was found by a research static analysis scan for 32-bit ~(GENMASK(...))
+> truncation on 64-bit values, and reproduced in QEMU ARM32 by injecting
+> test values into lan8841_rxtstamp().
+> 
+> That said, the second case does not require a post-2106 date: if the
+> hardware LTC is still at 0 seconds (e.g. before userspace sets the PTP
+> clock) and a frame arrives with ts_header >> 30 == 3, the wrap-around
+> adjustment subtracts 4 to ts.tv_sec == -4, and ~(GENMASK(1, 0)) clears
+> the upper 32 bits, turning -1 into 0xffffffff. Switching to
+> GENMASK_ULL(1, 0) fixes both with a one-line change.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The code ought to be setting the hardware PTP clock and saving the
+associated 'full seconds' value before trying to make sense of a
+returned value.
 
-- [High] The patch moves timer_delete_sync(&pl->link_poll) in
-  phylink_stop() to after phylink_run_resolve_and_disable(pl,…
+Given some other constants in that code, just using ~3ull might actually
+be clearer and safer.
+To grok that code you have to mentally convert all the GENMASK values
+to their numeric equivalents - which (to me) is a waste of time.
 
---
+I didn't look at what the code that reads/writes the PTP clock value
+actually does, but ioread/write (read in particular) can be horribly
+slow on some hardware - and it seemed to be accessing phy registers
+which are even worse.
 
-net: phylink: prevent PCS polling from restarting during stop
+David
 
-This patch clears force_major_config under state_mutex in phylink_stop().
-It also moves timer_delete_sync(&pl->link_poll) to after
-phylink_run_resolve_and_disable(). The aim is to stop a resolve pass
-during stop from re-arming link_poll after the timer has been deleted.
+> 
+> Thanks,
+> Jingyi
+> 
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index e885da1c28311..f58b669159da9 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-> @@ -2703,13 +2703,18 @@ void phylink_stop(struct phylink *pl)
->  		sfp_upstream_stop(pl->sfp_bus);
->  	if (pl->phydev)
->  		phy_stop(pl->phydev);
-> -	timer_delete_sync(&pl->link_poll);
->  	if (pl->link_irq) {
->  		free_irq(pl->link_irq, pl);
->  		pl->link_irq = 0;
->  	}
->  
-> +	/* Synchronize with any major config already in progress */
-> +	mutex_lock(&pl->state_mutex);
-> +	pl->force_major_config = false;
-> +	mutex_unlock(&pl->state_mutex);
-> +
->  	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_STOPPED);
-> +	timer_delete_sync(&pl->link_poll);
-
-[Severity: High]
-With this ordering, link_poll is still live while the STOPPED bit is set
-and pl->resolve is queued and flushed. Can the timer callback leave a
-resolve queued after phylink_stop() returns?
-
-phylink_fixed_poll() re-arms itself and then calls phylink_run_resolve().
-That function checks the disable state without any lock:
-
-drivers/net/phy/phylink.c:phylink_fixed_poll() {
-	...
-	mod_timer(t, jiffies + HZ);
-
-	phylink_run_resolve(pl);
-}
-
-drivers/net/phy/phylink.c:phylink_run_resolve() {
-	if (!pl->phylink_disable_state)
-		queue_work(system_power_efficient_wq, &pl->resolve);
-}
-
-One possible interleaving:
-
-CPU B (phylink_fixed_poll)        CPU A (phylink_stop)
-reads phylink_disable_state == 0
-                                  set_bit(PHYLINK_DISABLE_STOPPED)
-                                  queue_work(&pl->resolve)
-                                  resolve starts, PENDING cleared
-queue_work(&pl->resolve)
-  (re-queued)
-                                  flush_work() returns
-                                  timer_delete_sync(&pl->link_poll)
-
-Nothing flushes or cancels that second resolve item before phylink_stop()
-returns. Before this patch the timer was deleted ahead of the set_bit and
-flush, so the timer could not create this stray item.
-
-The stray resolve does no harm while force_major_config stays false.
-However, phylink_replay_link_end() has no STOPPED check:
-
-drivers/net/phy/phylink.c:phylink_replay_link_end() {
-	...
-	pl->force_major_config = true;
-	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_REPLAY);
-	flush_work(&pl->resolve);
-}
-
-sja1105_static_config_reload() calls phylink_replay_link_end() on every
-available port with dp->pl. That includes ports that are administratively
-down and already stopped.
-
-Here phylink_enable_and_run_resolve() queues nothing because STOPPED is
-still set. The flush_work() then runs the stray item with
-force_major_config set. The disabled branch of phylink_resolve() does not
-skip the forced major config:
-
-	if ((mac_config && link_state.interface != pl->link_config.interface) ||
-	    pl->force_major_config) {
-		...
-		phylink_major_config(pl, false, &link_state);
-
-phylink_major_config() then issues mac_prepare/mac_config/pcs_config on
-the stopped MAC. It ends in phylink_pcs_poll_start():
-
-	if (pl->pcs && pl->pcs->poll && pl->cfg_link_an_mode == MLO_AN_INBAND)
-		mod_timer(&pl->link_poll, jiffies + HZ);
-
-That re-arms link_poll on a stopped instance for an in-band PCS with
-pcs->poll set (xpcs, lynx and mtk-lynxi set it). From then on,
-phylink_fixed_poll() re-arms itself every second.
-
-If the port is never started again, phylink_destroy() only cancels the
-work before freeing:
-
-	cancel_work_sync(&pl->resolve);
-	kfree(pl);
-
-Would link_poll then fire on freed memory?
-
-That is the outcome the commit message describes as fixed:
-
-    Delete link_poll after disabling resolve so the worker cannot re-arm
-    it after deletion.
-
-Other phylink_run_resolve() callers race the same unlocked check, for
-example phylink_link_changed() from MAC/PCS interrupts.
-
-Some possible options:
-
-- flush or cancel pl->resolve again after timer_delete_sync() in
-  phylink_stop()
-- have phylink_replay_link_end() or phylink_resolve() skip the major
-  config while PHYLINK_DISABLE_STOPPED is set
-- call timer_shutdown_sync(&pl->link_poll) in phylink_destroy() before
-  kfree(pl)
-
->  
->  	pl->pcs_state = PCS_STATE_DOWN;
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208121657.154180-1-ansuelsmth%40gmail.com
