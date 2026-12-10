@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864684;
-	b=UEn2SYSf9NKfiqj5A9Xw5h+fv1UqZ0XTw3yXI0OnDDdERpN3BwhkeVkg3hDXVqJMNAkh
-	 atXvRn6Nrbj3dB9T3HxOUzeC7jCod5mQF3F05iYM1wyo/q38unwz2ZIgw4ItYtPbbWPbZ
-	 LXGqHn06kwReiNnx/+GDBjvrpy4oGbMnFj71bB88gJzeZT2fldzIT49zHz01A+Mr6n8L/
-	 ut9ibSFl6K2Jk4GYsxwL2n78UC2GYDD5Nug76nRXvLvfN6Dh318Hd1GB0dPlrTAK5Hiax
-	 nFeNFeE3pf2NM25WECQrV3QCfZ8APqz+5RO7yhT697R+7H7bmGl7K0JRZa50YvZCPIg==
+	t=1796864786;
+	b=MWtI3Bh0kbNiKbh2rzBRlTDT1sJzlI9u3AmZT9aHIx87B8dwcbEkyRAbnDTCKDiWwhFi
+	 tFs28EdeNZDP7Lvp44mRd4WLOi4s//HGWrXi2E4q2DTqfkcrQVq5PDCBuGiJc8JBRlJcg
+	 lYOJDKSTaO5xbHskF2TrMLqiypXSjEJmD4vGpvYGmumAfzh2TdKePeFkbLs5VClNwZTaz
+	 HGGn3KF8dV+9vyL19qlkTA+TwXv313ivEA85f0QhJZLvqLWqVNRQzF+uO0CbnmaUPA7a9
+	 7fS73sZITZIyaoewGkg9DovDS0nt7eWEao246bd871NZ0PjCBhAH9fnQxrbCd8+xS2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864684;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qU2FZAs7jNmhjwhloAeK9+qwk2/XUUpJoQb1sK3i8/4=;
-	b=lbyMvnvRq0yCIB6ZF7cgHadiT6KWFrRvg0TV+c4vKckVtOIKReEuBb7z0yPqccJsYRsV
-	 P2b0z7xNhgA8hjaZubu0+qG/IRgh90TwPy9zmdBmEqjOUi2/suKqHlIdEfcGQLQDpJ+xH
-	 lbYyzKjetLbOp7GeXquH35K9E0UqyjFKf8ZjR79U+gbeZNegCv83mFyfhHSIZ8dRaXUzT
-	 53M/P9C27+ddfei3odOCwrUqOLDc/sWocWFMawmvFPjRdvL8HDmJTFg06aBNTQc6g3Ksp
-	 hu2KpC9bLMhJQv8xlJ7AIE44U93px1juEXTHJkUDnbOyU0B19ajuHHdbJBmpXoxzKQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864786;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=s1PE3/OqFhPILDgzLZU4WSmsxOcanGTRWQg1XKxWfyQ=;
+	b=Ne1q991kwT6PsgZgA9/K0vMZ16+9kZAMF7IBdMzgS23dlmHkChfmXjNwYAyngeo7k7pm
+	 949vmjrFn2q/fEcnh4IKOHassJWxiuYyOFuid8H0WQwIhgAtZcd44o6bNHmJBZttJoACN
+	 9oq/AlMxVcietCQfyo5OCNvH1tiIXQ67VkIDP/CuA1KJuKGixocawll8FCO94Leyy6b/K
+	 KcWEAWwASLS19uF15bXsiZ+W/A6KsvpdTbLx0TkUEBxmwle6UQ5wApTuqmPCvwdXIC1ts
+	 w50ugQe6XQw34LVbR025Pa1Hpm/LuKWb0KxUpYgMQtau59jOq7tB720db9nyT9z43Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkzbUK0G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ms2uM/kJ";
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2560A606A331;
-	Thu, 10 Dec 2026 01:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC052606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC052606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkzbUK0G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0FF01F00A12;
-	Thu, 10 Dec 2026 01:04:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864684;
-	bh=qU2FZAs7jNmhjwhloAeK9+qwk2/XUUpJoQb1sK3i8/4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GkzbUK0G7vSp8MP1Kd/9ZAgiPeSTQIhkp2F0THS53lBxx1roqg+8g84TrWXKsiQsT
-	 lQnlNC867ilx36ZnEIU7dVI3j54helkPdpsb64JzSAiBK1SJ5MQnLSB3qEaoH8Jb9H
-	 Zamroxk0LVqTa0op+GHal+9mtvOarO5mUmSTSv8kcLh/uhfQkkPwpRC2Txzm0B5ZSQ
-	 Z+WBSfW12aZkUq97lQUpLYP9AeAE9hBbBvWruP8U1PfP114yRnE3B0MG2pvvUCHQ8s
-	 QczGuGKzKaVtfhT4iXYh+SM4QpWmhyL1Fq3w8MxbaYemEVv5Hag46T8Oy5q7JQfopo
-	 o5cZaBy2Y36FQ==
-Subject: Re: [PATCH net-next v11 3/5] net: phy: stop postponing PHY interrupts
- when phy_suspend() fails
-From: netdev-bot+sashiko@kernel.org
-To: iav@iav.lv
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
- lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
- niklas.soderlund@ragnatech.se, paul@pbarker.dev,
- florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
- shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 01:04:42 +0000
-Message-ID: <179686468219.3148.2414302734350991211@kernel.org>
-In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-3-599e85d37092@iav.lv>
-References: <20261207-b4-phylib-mac-pm-irq-v3-v11-3-599e85d37092@iav.lv>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ms2uM/kJ
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2373e9b4so14292085a.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:06:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796864785; x=1797469585; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s1PE3/OqFhPILDgzLZU4WSmsxOcanGTRWQg1XKxWfyQ=;
+        b=ms2uM/kJa/5gKIQzIwd2akluPyc4xTQif0qXeAewVEt9Vpa8YdolfxdTtxEaWT/K2y
+         a9cpr5HJlFt4nJKknFD+26uKNo4TCklsOuQAZdL4nCf1W2duzGQP7e0IE6XK6qeBF+KL
+         +O2n+Yxep+Nq3+t3VeVbE/nVoUVNkSQKHwNWvYpupAoXJfCWsA1GW+WDjYPImXJoNSFS
+         F5iwaM3YIEzycx0jLyXlk5JPs6SGCzrPZ2kTq+lFuSDgsWNBoSoIAv+zFqGEUrY+9Ghl
+         9TOu5cFTD3SyILVYDlrUzyywZBVgxrP7m4zQsHYEN7REI/ySgrsTxl13j7LMz4QpXPX0
+         g4Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796864785; x=1797469585;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s1PE3/OqFhPILDgzLZU4WSmsxOcanGTRWQg1XKxWfyQ=;
+        b=EM3NQf8MsQHhLj2pfgXwb2x+dRn9r8qiGzImkCi7KEi5bsX0ZhtavrsS3jddb0Xk48
+         gpgSdkKW3/X6C4nSlg6Zh577ZePT3/oG92nvyyPHUm356eTP0SfLazIUNnwkrU9ItEbl
+         wJiDdlkNvovdCk9+DMuyXMUOsN99IDDrrX7pOLqywCbDKDa7OCUKazejP9ZXmeKq4Dqv
+         9cFTAn8Watql4/NrxvPQI4QkqRzdqaK7aWcMBJ3Uu5IpwaEo+xLtHlTBU8Zhlg4YsHV2
+         FzwlWw4929EB4arvWs/9F0VICSGl2YB1N88c7nvhUmVd650XhN8DkV7bmWLTUOWsGE5I
+         kyyQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHqOXzyAmBvU5iwmEfI8DuHAdumxtdphpU1v6LcJl/a6dvUatwJ0ciquqxAipn3bDsiB5WlHM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yr3584YMCrTRZVIE2c0QO3rtuUox94bCUcW2zxVsC2Ub5Zvvb
+	rHS1fSV5hsji3JXcqFqzIbx7RiAQIuQ7CvOyQ+NVB6trxuzWlbj1ahqxfVbDSZSwyztGGypR4Ac
+	Mddn4RxfmxH3vRMZ4CFikQLQeuA==
+X-Received: from qkbbs7.prod.google.com ([2002:a05:620a:4707:b0:93f:37c1:8e79])
+ (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:294d:b0:94a:a844:53dc with SMTP id af79cd13be357-94ac2ef884cmr859194085a.29.1796864784454;
+ Wed, 09 Dec 2026 17:06:24 -0800 (PST)
+Date: Thu, 10 Dec 2026 01:06:19 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,102 +75,153 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210010619.2951903-1-namangulati@google.com>
+Subject: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
+From: Naman Gulati <namangulati@google.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Naman Gulati <namangulati@google.com>, 
+	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
+of dev->features & NETIF_F_GRO. It originally inspected wanted_features
+in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+because attaching an XDP program used to force NETIF_F_GRO into
+dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
+when using XDP") removed that manipulation, and per the documentation
+dev->wanted_features should never be referenced in drivers.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device,
+ethtool sets NETIF_F_GRO in dev->wanted_features before calling
+__netdev_update_features() and leaves it set even if ndo_set_features
+fails and the napi was never enabled, yet still causing
+veth_gro_requested() to return true.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Subsequent paths that use veth_gro_requested() to infer whether GRO NAPI
+is active then operate on uninitialized or deleted NAPI state:
 
-- [Medium] The new error path in mdio_bus_phy_suspend()
-  (drivers/net/phy/phy_device.c, the `if (ret)` branch after `ret =…
+- veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
+  a NAPI instance that was never enabled. On error rollback,
+  netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
+  napi_disable_locked() loops forever in usleep_range() while holding
+  rtnl_lock() and netdev_lock().
 
---
+- veth_enable_xdp() sees napi_already_on == true, skips NAPI setup, and
+  publishes an uninitialized rq->napi pointer.
 
-net: phy: stop postponing PHY interrupts when phy_suspend() fails
+- veth_disable_xdp(), veth_enable_range_safe(),
+  veth_disable_range_safe(), and veth_set_xdp_features() similarly
+  become inconsistent with the active NAPI state.
 
-This patch changes mdio_bus_phy_suspend() so that a phy_suspend() failure
-is handled. On failure it undoes the interrupt postponing and restarts the
-state machine, since the PM core will not call the resume callback. It also
-sets suspended_by_mdio_bus only after phy_suspend() succeeds.
+Check dev->features & NETIF_F_GRO instead and rename
+veth_gro_requested() to veth_gro_enabled() for clarity.
 
-> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-> index a608910a2eb62..ca9b7bc4e06a9 100644
-> --- a/drivers/net/phy/phy_device.c
-> +++ b/drivers/net/phy/phy_device.c
+To properly guard the code against future bugs, will attempt a broader
+follow-up cleanup on net-next in veth to not infer napi registration by
+NETIF_F_GRO alone.
 
-[ ... ]
+Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GAE@google.com/
+Signed-off-by: Naman Gulati <namangulati@google.com>
+---
+ drivers/net/veth.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-> @@ -385,9 +386,20 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
->  	if (!mdio_bus_phy_may_suspend(phydev))
->  		return 0;
->  
-> +	ret = phy_suspend(phydev);
-> +	if (ret) {
-> +		/* The PM core skips the resume callback of a device whose
-> +		 * suspend callback failed.
-> +		 */
-> +		mdio_bus_phy_resume_irq(phydev);
-> +		if (phy_uses_state_machine(phydev))
-> +			phy_start_machine(phydev);
-> +		return ret;
-> +	}
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index faa837acea7b7..5e6260e66fda6 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -1124,9 +1124,9 @@ static void veth_napi_del(struct net_device *dev)
+ 	veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
+ }
+ 
+-static bool veth_gro_requested(const struct net_device *dev)
++static bool veth_gro_enabled(const struct net_device *dev)
+ {
+-	return !!(dev->wanted_features & NETIF_F_GRO);
++	return !!(dev->features & NETIF_F_GRO);
+ }
+ 
+ static int veth_enable_xdp_range(struct net_device *dev, int start, int end,
+@@ -1190,7 +1190,7 @@ static void veth_disable_xdp_range(struct net_device *dev, int start, int end,
+ 
+ static int veth_enable_xdp(struct net_device *dev)
+ {
+-	bool napi_already_on = veth_gro_requested(dev) && (dev->flags & IFF_UP);
++	bool napi_already_on = veth_gro_enabled(dev) && (dev->flags & IFF_UP);
+ 	struct veth_priv *priv = netdev_priv(dev);
+ 	int err, i;
+ 
+@@ -1224,7 +1224,7 @@ static void veth_disable_xdp(struct net_device *dev)
+ 	for (i = 0; i < dev->real_num_rx_queues; i++)
+ 		rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
+ 
+-	if (!netif_running(dev) || !veth_gro_requested(dev))
++	if (!netif_running(dev) || !veth_gro_enabled(dev))
+ 		veth_napi_del(dev);
+ 
+ 	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
+@@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_device *dev, int start, int end)
+ 	if (priv->_xdp_prog) {
+ 		veth_napi_del_range(dev, start, end);
+ 		veth_disable_xdp_range(dev, start, end, false);
+-	} else if (veth_gro_requested(dev)) {
++	} else if (veth_gro_enabled(dev)) {
+ 		veth_napi_del_range(dev, start, end);
+ 	}
+ }
+@@ -1295,7 +1295,7 @@ static int veth_enable_range_safe(struct net_device *dev, int start, int end)
+ 			veth_disable_xdp_range(dev, start, end, true);
+ 			return err;
+ 		}
+-	} else if (veth_gro_requested(dev)) {
++	} else if (veth_gro_enabled(dev)) {
+ 		return veth_napi_enable_range(dev, start, end);
+ 	}
+ 	return 0;
+@@ -1313,7 +1313,7 @@ static void veth_set_xdp_features(struct net_device *dev)
+ 				     NETDEV_XDP_ACT_REDIRECT |
+ 				     NETDEV_XDP_ACT_RX_SG;
+ 
+-		if (priv_peer->_xdp_prog || veth_gro_requested(peer))
++		if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
+ 			val |= NETDEV_XDP_ACT_NDO_XMIT |
+ 			       NETDEV_XDP_ACT_NDO_XMIT_SG;
+ 		xdp_set_features_flag(dev, val);
+@@ -1416,7 +1416,7 @@ static int veth_open(struct net_device *dev)
+ 		err = veth_enable_xdp(dev);
+ 		if (err)
+ 			return err;
+-	} else if (veth_gro_requested(dev)) {
++	} else if (veth_gro_enabled(dev)) {
+ 		err = veth_napi_enable(dev);
+ 		if (err)
+ 			return err;
+@@ -1444,7 +1444,7 @@ static int veth_close(struct net_device *dev)
+ 
+ 	if (priv->_xdp_prog)
+ 		veth_disable_xdp(dev);
+-	else if (veth_gro_requested(dev))
++	else if (veth_gro_enabled(dev))
+ 		veth_napi_del(dev);
+ 
+ 	return 0;
+@@ -1644,7 +1644,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 
+ 	if (old_prog) {
+ 		if (!prog) {
+-			if (peer && !veth_gro_requested(dev))
++			if (peer && !veth_gro_enabled(dev))
+ 				xdp_features_clear_redirect_target(peer);
+ 
+ 			if (dev->flags & IFF_UP)
 
-[Severity: Medium]
-This failure path restores phylib's software state. Does it also need to
-undo hardware changes that the driver's ->suspend() made before it failed?
-
-Since mdio_bus_phy_resume() will not run, nothing here calls
-phy_init_hw(), which re-runs config_intr, or __phy_resume(), which calls
-drv->resume.
-
-Take dp83867 as an example:
-
-drivers/net/phy/dp83867.c:dp83867_suspend() {
-	/* Disable PHY Interrupts */
-	if (phy_interrupt_is_valid(phydev)) {
-		phydev->interrupts = PHY_INTERRUPT_DISABLED;
-		dp83867_config_intr(phydev);
-	}
-
-	return genphy_suspend(phydev);
-}
-
-dp83867_config_intr() writes MICR = 0, which masks every PHY interrupt
-source. genphy_suspend() then does:
-
-	return phy_set_bits(phydev, MII_BMCR, BMCR_PDOWN);
-
-Suppose that MDIO read-modify-write fails. Then phy_suspend() returns the
-error, and the new branch unmasks the host IRQ and restarts the state
-machine in interrupt mode. The PHY's own interrupt mask stays all-off, and
-phydev->interrupts stays PHY_INTERRUPT_DISABLED.
-
-Would link up/down events then be lost after the first state machine pass,
-until an ifdown/ifup calls phy_start()->__phy_resume()->dp83867_resume()?
-
-Before this patch the PHY was also unusable after a failed suspend, so
-this is not a new breakage. The -EBUSY WoL return from phy_suspend()
-happens before drv->suspend runs, and this change fully handles it. The
-gap is only for drivers whose ->suspend() changes several registers and
-fails partway through.
-
-Would it make sense for this branch to also reinitialize the PHY, for
-example through phy_init_hw() and phy_resume(), or should drivers be
-expected to roll back their own partial changes on failure?
-
-> +
->  	phydev->suspended_by_mdio_bus = 1;
->  
-> -	return phy_suspend(phydev);
-> +	return 0;
->  }
-
+base-commit: 39938b43216c6b673630304413616042d6cced3f
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092%40iav.lv
+2.56.1.987.g2ec0ab4260-goog
+
