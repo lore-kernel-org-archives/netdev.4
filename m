@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884101;
-	b=mmu3bGAROhTbtkQq4SSbOhNBcoAUSBQ+XqVk3pSoIuxWNvmclVJun5+APmEPJ2x8jUcS
-	 Z4Yn/GA8jQR1EhYO+5Fcf/sqh2LyLg0DUkTYSsy5/c/W0AEp469MqEFCmHa0xa9d3KsqO
-	 ETxAgqe3mw8aTlZJF7lpTxsZQytjBT772YguZJ8jKbCvlPKQuUTKC+APBC2ZeQ+ejojFL
-	 ZWJNG9h2wkOuiIWKNg5oUr97Ax6CPX4WB0/PYMUnudNCF0c3Nb2zegPksl0U+AM1fpd+n
-	 2R8asQmYxEaZOOv8eTMhKhwdn+tsR7nzfgrjvVDXk1lyRNT1+jklukymFR1VoPSwGJg==
+	t=1796884106;
+	b=zlWfcXn1egYHN6bi1UCANNASgj+T3pX+mpT5AzaffY9IQBRk20O/zD9MnSflD4XzH5kb
+	 fcmJU5NdjHrIEdgK4dg4g/TQScqV7NpMQEfQsPCCZfLA/+d2R+ICfY1V3xhecz7tSg38G
+	 lmTP+ZHr/8e0+DcF99YI5i4bXHWszVpQR+wm7RFr3iCfFi6FK6L9hOQCBuQvKDFQ2Oc4X
+	 ldbd29AkfjRLpRitep5JCXiWswAazivEDKFjLvRv8tRYh4C3Z4Vs9HbYmFpVXyFV3Z1NU
+	 OE7gKuJjQi74NbweX/B7frQ7yYJItWP5igG8ndmvcDWzF1i1G4eEXw+5LLR81Oq69AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884106;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=QZzmK/JC/7h11V3r0hWUy/zb1BoJ2xhvdapz6J8sMak=;
-	b=gPfOC1h/gs89uVV9nGD0WkMsk/VcYRJpbN3s4VOgjKPXoa/w8+tU2foLUVQW1ea26BC7
-	 ypZv3fiHNzwQXUk8VzUb7rh9hLZVDD2LzGzgJfQVtN57fznwjpcI97W0mU4QxTWyUmkka
-	 rreDJ3LK4qH/tH3New4HiVD9p619xjWv8S3GSVpCR0dtnT1ZthVWZIObKChLcLhnG8BA4
-	 P+Fg6DyXYsIZqTwlN7opEPAdiktQB90FOIwzhEnSRz3/3ZuTH+PEPWsSUkcuDrxfKcYwu
-	 Q3ut1tEiecr6ODhzvUPT3ccQsbh923MrvC0QfNNlwoJXL/clmBVfoGwFgNoq89bxw6Q==
+	bh=xAGwFGxW++AgNCfSM01ckpTWOzomSm2A5862SRPSVv4=;
+	b=0Avz5JnLtnEDblgSxMNAhHIGCCTfdUcf5cDe3eWoLUVKd0wRDX/XrZNXCwSePlBAdZqO
+	 kL8Z/PaPBKuqggNvCyoq4nVt2OMjttQTcbKQdWEyUgvI5EiEXL1tTbwqEdj8RUZmkba2W
+	 BFnOIsPLjPUoSBOLh+o+hQGvX5e1k+Wg2oJzCPL51P6guh1Lhe9sEsmr6fQljqVvI4nUN
+	 lZQHO9V6pPGPO61wwIcVJEN5UGTK3HvBproQUFCspcKSbFzUVpurQIOHJuoFeiKXvNPRi
+	 bxogdMwfgcYvhcdY6QF5n6uc2khIy5ZEhD6uu5fu3x522ulD2NURy1qL8PZnrEbEHHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=1g4.org;
 	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b="E3/2GMUv";
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=Y+EMJqKJ;
+	arc=none smtp.remote-ip=185.70.43.97
+Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC6F606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBC6F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41CE606A31A;
+	Thu, 10 Dec 2026 06:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F41CE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=E3/2GMUv
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=Y+EMJqKJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796884098; x=1797143298;
-	bh=QZzmK/JC/7h11V3r0hWUy/zb1BoJ2xhvdapz6J8sMak=;
+	s=protonmail; t=1796884103; x=1797143303;
+	bh=xAGwFGxW++AgNCfSM01ckpTWOzomSm2A5862SRPSVv4=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=E3/2GMUvYdXXx4tXuLWQVVtncKnJpMiy+6extcFa6b7VF9CFywL5ijqrAmWFbphQU
-	 jfCLU/Jv4dbeuren9N/O3wT8eLyR1PKQR5oi10mcnTcmuc66VIxJtJhHiDXJ5y65OI
-	 k7Qn65MwQHEe/By+TwNqZPD5PZzhRoUvIij9pG0xGL68/3LoUBmIs/I9UBLzDFxHlx
-	 Vo7/YhRM3Nq6dyPPDY1nRHTbeSrk+qJd4MqtYSFL/1Ya3zcGl1TWUPEQ+3KZJSbS+Y
-	 VQvFCCtKKkAHnVWuTffJ+7D0zhNB8SOQl8cOaHTjc4X8NHDWiuM/NRZB45RbG1Tb3Y
-	 xjSl2/uJle+ng==
-Date: Thu, 10 Dec 2026 06:28:12 +0000
+	b=Y+EMJqKJ6/QFFCA02aJ8v9Ue8sXUD3d9GGk52WRUUXnEPfkzHw7xVHyx//hvpMFyr
+	 OYrlRFqYNG5Aso7e/cmC6/a1c2ybhE9zXNjLDwV934WRZApmL0vNckrs4T2YQJ8K8k
+	 vGIv7c9nl9Iay5Zf6lm1+LwckbPKXL3TfiZfUtiD1PKt8UoEdWf7MjTeHEilcAkmYN
+	 EbfIYNPo+fEgiPZJOCrTMe6TrqrUkH5w2NqeXMb71fKx6xgadHKPPBB51d3UtOj6kq
+	 qKXD1FHH63NRjw6Lua41b+6J0KN9+vcSTXiEdCZZwFqEy96zdGuCIa/wyDHGJc7J4L
+	 Z0COnK0hnzyVQ==
+Date: Thu, 10 Dec 2026 06:28:17 +0000
 To: netdev@vger.kernel.org
 From: Paul Moses <p@1g4.org>
 Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, fw@strlen.de, daniel@iogearbox.net, bpf@vger.kernel.org
-Subject: [PATCH net 1/2] tcp: reset congestion-control state when the route selects a new CA
-Message-ID: <c583fcda07822f6e409c30747cda78289ac48ea0.1796812457.git.p@1g4.org>
+Subject: [PATCH net 2/2] tcp: clear inherited congestion-control state for a cloned child
+Message-ID: <049c3f562da4c96fc919ce3d738927a260222402.1796812457.git.p@1g4.org>
 In-Reply-To: <cover.1796812457.git.p@1g4.org>
 References: <cover.1796812457.git.p@1g4.org>
 Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: f0a0e380ef821528b039c681079e872269265def
+X-Pm-Message-ID: 62d956dcf70dba21b833a76cc7d53fd277142bb0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,15 +67,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-tcp_ca_dst_init() drops the reference to the old CA and installs the
-route's CA without calling the old release callback or clearing
-icsk_ca_priv. If icsk_ca_initialized is set, tcp_init_transfer()
-skips initialization of the new CA. When the route selects CDG,
-tcp_cdg_release() can then free a pointer CDG never allocated.
+tcp_create_openreq_child() copies icsk_ca_priv and icsk_ca_initialized
+from the listener. tcp_ca_openreq_child() can select a different CA
+for the child without clearing either field. If the child uses CDG,
+tcp_cdg_init() allocates a new gradients array but leaves the copied
+tail index in place. That index can be outside the new array.
 
-Run tcp_cleanup_congestion_control() and clear icsk_ca_priv before
-installing different ops. If the route selects the current ops, drop
-only the extra reference and keep the socket's state.
+Reset icsk_ca_initialized on the child. When the route or listener
+supplies the CA, clear icsk_ca_priv before tcp_set_ca_state().
+tcp_assign_congestion_control() already clears it on the default path.
 
 Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
 Reported-by: Alexei Starovoitov <ast@kernel.org>
@@ -83,31 +83,32 @@ Link: https://lore.kernel.org/netdev/DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com/
 Cc: stable@vger.kernel.org
 Signed-off-by: Paul Moses <p@1g4.org>
 ---
- net/ipv4/tcp_output.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ net/ipv4/tcp_minisocks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 043838d99640..fd78a35edb85 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -4159,9 +4159,15 @@ static void tcp_ca_dst_init(struct sock *sk, const s=
-truct dst_entry *dst)
- =09rcu_read_lock();
- =09ca =3D tcp_ca_find_key(ca_key);
- =09if (likely(ca && bpf_try_module_get(ca, ca->owner))) {
--=09=09bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
-+=09=09if (ca =3D=3D icsk->icsk_ca_ops) {
-+=09=09=09bpf_module_put(ca, ca->owner);
-+=09=09} else {
-+=09=09=09tcp_cleanup_congestion_control(sk);
-+=09=09=09memset(icsk->icsk_ca_priv, 0,
-+=09=09=09       sizeof(icsk->icsk_ca_priv));
-+=09=09=09WRITE_ONCE(icsk->icsk_ca_ops, ca);
-+=09=09}
- =09=09icsk->icsk_ca_dst_locked =3D tcp_ca_dst_locked(dst);
--=09=09WRITE_ONCE(icsk->icsk_ca_ops, ca);
- =09}
- =09rcu_read_unlock();
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index 934012cdac27..04abd57f345d 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -500,6 +500,8 @@ void tcp_ca_openreq_child(struct sock *sk, const struct=
+ dst_entry *dst)
+ =09u32 ca_key =3D dst_metric(dst, RTAX_CC_ALGO);
+ =09bool ca_got_dst =3D false;
+=20
++=09icsk->icsk_ca_initialized =3D 0;
++
+ =09if (ca_key !=3D TCP_CA_UNSPEC) {
+ =09=09const struct tcp_congestion_ops *ca;
+=20
+@@ -518,6 +520,8 @@ void tcp_ca_openreq_child(struct sock *sk, const struct=
+ dst_entry *dst)
+ =09    (!icsk->icsk_ca_setsockopt ||
+ =09     !bpf_try_module_get(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner)))
+ =09=09tcp_assign_congestion_control(sk);
++=09else
++=09=09memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
+=20
+ =09tcp_set_ca_state(sk, TCP_CA_Open);
  }
 --=20
 2.56.0.lol.gf7de81456940
