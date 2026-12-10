@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911845;
-	b=QoUfm23W/afOTFA8Q5kQ5XcdCSWhu+O7B6wGd4pG1UDEiS5DZWcKmBVFBLnJyjn2gbaQ
-	 ghs5M/w6PLPYzo3ZtYrQRqBQF8HWek8hq6pwi7p9h8Ky25TWVlIM7uEBo7Ot7lwU72kko
-	 cZbKGeAZWHugRyRm/V/jQcc7k9+5pYu7o0O9cZl1XPQaKYRNXmoBsExuHkMJ4k8Wmfycs
-	 nlcGu0Q19ZX0gWBE64JrRvEBTuVw3d9mdlQyXsrwtUzdbks1ZpzCgtka5dL38UAHRYq9q
-	 zv9u1svS1XjoICoVyxjqdWPMIu5YySbWXPoR4crFR0vPrM+3NsdAjRxPoFiLCuRrEJg==
+	t=1796911847;
+	b=RJ8ue8LEROaEFeyPh0flpqJ/Chlx/I4E3iPqXZUte7ywKU2ZoIJFlVyVFgGqUBChpFdS
+	 GD1a9VVpLXd+TYFrxoc2QVvh1P13sNybypsDhZRrfMwkOjQiOPrefWW1IiA+PgiZATo6+
+	 gB+G2FOANlJAjqeYsSNR2RR5YEdIiCiHj6ZVe1EGzzsb/vcp7QYOpX0EkhXdmEBKsly9/
+	 6rZYQFgh1FK+qCdAmH1m/JVNv7Ua6kUR+YC36kZcqmFyvFkfJuKwP5nzrgzAeqH2NqTcH
+	 CiehBhzgvylraUNpTD9aWekBiSl40sRkpZvfTCDrF4fUB/17JOUGjIHr89OQrJZ4JDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911847;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=/EC1FWGn+G2h0uKbxUTV8E3TH28x/5y3CksQOcRVWJs=;
-	b=qmhNXQJI5oKOkogYbjVVxqAeFoDo4DIQ7akfPAms2ZrJFtbM69SjbdKKWOc7kPN3jant
-	 YXp0wS+tZ8TvlnoyM3Ygz/wur5ZVzyDfmO/3vhlOw4Ee+h5mHREqa99h8QJrzRmHXQ5mO
-	 o1v2S6AxSQBM3qLaPBIqS4dNcMxatyumwtFWwWjSsrT5ctCb87+v33b08gB5FO1VekDAi
-	 j97p7O4d4Aqx4s/jq6VTMl6lomMjfTSf3/3rIczG06VUNUCXeDh1AnqPuxSqcTDWDyncX
-	 jKxJVnZNiKyqoCBodq4ujzHH2mDoNQ/A6KTqh3mJFo/6OasmsAmzYP6XF7qRQUdi53A==
+	bh=CJJOVKpy6XBaXOuqnqDJu81SWuhL2h9qN5HE+sXgt74=;
+	b=LtR5VhcCvQ7NQvt+YY/KhHWDAoiaaUitIHARuMPg4y3XRYh+R5lXIzuPbdUypucV+4ju
+	 EKERncbk0LVVALaPAzywmpy4GG/laRWKVXH/jRfoDi8bXkHZbQU0Q4CuonlmSTQivT1BO
+	 wRlWEXLaJNp4j+snTQUnyFGCJbpFmuufsiHkiOi3/VYB9xaoI+W1dE4nphoO83WR5Tdw3
+	 zp9pV3mdjaklnY8Dtkjq48k3j/3lLs1F8SnwUDUExjRepXAyvlVMDStI856lYGOJvOrUF
+	 BKUeC5q7GqBicdGK1Ri99AFzazQF6v+OChNXAQ0FAkxDSGp6oTyIxudD4dgoN/BZ+EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=rILw5qwt;
-	arc=none smtp.remote-ip=195.10.208.52
-Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DIWfTvz1;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E179606A32F;
-	Thu, 10 Dec 2026 14:10:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E179606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5D0606A69E;
+	Thu, 10 Dec 2026 14:10:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5D0606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=rILw5qwt
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DIWfTvz1
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jlZNr2WMKzLm2g;
-	Thu, 10 Dec 2026 15:10:36 +0100 (CET)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jlZNs2PWTz5vlT;
+	Thu, 10 Dec 2026 15:10:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796911836;
+	s=MBO0001; t=1796911837;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/EC1FWGn+G2h0uKbxUTV8E3TH28x/5y3CksQOcRVWJs=;
-	b=rILw5qwtz5BF+Vi9OXNBkg8ZlALDcTRpVdw6Qj/SEBKGeA2zjI0RGHYFLfvcn1fu7+XPIk
-	94j8KDUNb036MynlEtF6I044M9gDZyKAKWoEw5yEsvulWZ2+NrauLkJ6LxFSJnua83+glg
-	K3+PDfx5cIRuVzIycqSw37cdKtDewsodf2Y/vz/cxCCp4EKdsjm/Bdn286nkf3xeOMsPVn
-	XdZ6yUngWUHXyitUwKLo4fCU4AolqFsR34g9C4LwlfVy7JeaMdK352mLfw94pEbLwC9cZc
-	pZGN3V0nNjkfvGSIStbsmxJeYZcPdTgRbVMqb2MJku/po6pjf0PzLyty+isXYg==
+	bh=CJJOVKpy6XBaXOuqnqDJu81SWuhL2h9qN5HE+sXgt74=;
+	b=DIWfTvz1JhP2Eq2zhZw+4KlGo7Vu4cDrx9iidRjtbAzGsSXIdI5AaPNQlOWREXg/JvwfVY
+	uuIIbW3eRBcBWbKBxcoKen38BKiws8wbad5aIEEcULo43c0MP+GGQLcJ0OhqvATB/CRNh2
+	w8CAfuFNfFZ0G9T5qDmO2YWkgCiMktMcIKFTAW6vfXqagWYnZe3kgAmF0KS64ZJnN8xaBs
+	Yojc8V84EvCg5+hopbIeHuc0GmLE7Gq4snzQa2WFQf1e48W2GMzqNkGjZzFkv24TlJ4Otx
+	PzYKaZWN+08REByoxmuPSZpo1G8Ttxd7XgHJbG31VKFLJnuCYcH58EbqIPYTkA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -65,9 +65,9 @@ Cc: Sabrina Dubroca <sd@queasysnail.net>,
 	Ralf Lici <ralf@mandelbit.com>,
 	stable@vger.kernel.org,
 	Antonio Quartulli <antonio@openvpn.net>
-Subject: [PATCH net 2/4] ovpn: validate sockets before attaching peer transports
-Date: Thu, 10 Dec 2026 15:10:25 +0100
-Message-ID: <20261210141027.1691668-3-antonio@mandelbit.com>
+Subject: [PATCH net 3/4] ovpn: reject UDP remotes incompatible with socket family
+Date: Thu, 10 Dec 2026 15:10:26 +0100
+Message-ID: <20261210141027.1691668-4-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210141027.1691668-1-antonio@mandelbit.com>
 References: <20261210141027.1691668-1-antonio@mandelbit.com>
@@ -81,138 +81,74 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlZNr2WMKzLm2g
+X-Rspamd-Queue-Id: 4jlZNs2PWTz5vlT
 
 From: Ralf Lici <ralf@mandelbit.com>
 
-ovpn accepts a userspace-provided socket and attaches transport-specific
-state to it. The current checks use sk_protocol to select the UDP or TCP
-attach path, but sk_protocol alone does not identify the socket layout.
-For example, a raw socket can have sk_protocol set to IPPROTO_UDP while
-its storage is not a struct udp_sock. Passing such a socket to the UDP
-attach path would make ovpn read and write udp_sock fields on the wrong
-object, potentially accessing memory beyond the actual socket storage.
+ovpn accepts a userspace-provided socket and a peer remote endpoint
+through netlink. For UDP peers, the remote endpoint family selects the
+transmit path used later by ovpn_udp_output.
 
-Reject sockets unless they are real UDP datagram or TCP stream sockets
-before attaching them to ovpn in the peer creation path. This lets
-netlink report a clear error before calling the socket attach helper.
+Accepting an IPv6 remote on an AF_INET socket is unsafe. On TX,
+ovpn_udp6_output() hands the socket to ip6_dst_lookup_flow(), which
+dereferences inet6_sk(sk), e.g. to read srcprefs in
+ip6_route_output_flags() when no local address is set. inet6_sk() is
+NULL for AF_INET sockets, therefore the first packet sent to such a
+peer triggers a NULL pointer dereference.
 
-Also switch ovpn_socket_new to sk_is_tcp and sk_is_udp, matching the
-netlink validation performed before the helper is called. This does not
-change the accepted socket types, but makes the helper's assumptions
-explicit.
+When a remote is configured through peer new or peer set, reject it if
+the socket cannot send to it: an IPv6 remote on a non-AF_INET6 socket,
+or an IPv4 remote on an IPv6-only socket. This gives userspace a clear
+extack instead of installing a peer that cannot work.
 
-Fixes: f6226ae7a0cd ("ovpn: introduce the ovpn_socket object")
+The socket remains owned by userspace after it is attached to ovpn, so
+this only covers the socket state visible while the netlink request is
+handled. The transmit path still has to re-check socket/remote
+compatibility before sending.
+
 Fixes: 1d36a36f6d53 ("ovpn: implement peer add/get/dump/delete via netlink")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
 ---
- drivers/net/ovpn/netlink.c | 15 +++++++++++++--
- drivers/net/ovpn/socket.c  | 16 +++++++++-------
- 2 files changed, 22 insertions(+), 9 deletions(-)
+ drivers/net/ovpn/netlink.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/drivers/net/ovpn/netlink.c b/drivers/net/ovpn/netlink.c
-index 5432bc2eb8e8..1af7e0e624ba 100644
+index 1af7e0e624ba..0dfafcdb025b 100644
 --- a/drivers/net/ovpn/netlink.c
 +++ b/drivers/net/ovpn/netlink.c
-@@ -448,10 +448,21 @@ int ovpn_nl_peer_new_doit(struct sk_buff *skb, struct genl_info *info)
- 		goto peer_release;
- 	}
- 
-+	/* sk_protocol is not enough to determine if this is a real UDP or TCP
-+	 * socket
-+	 */
-+	if (!sk_is_udp(sock->sk) && !sk_is_tcp(sock->sk)) {
-+		NL_SET_ERR_MSG_FMT_MOD(info->extack,
-+				       "socket is not TCP or UDP");
-+		sockfd_put(sock);
-+		ret = -EOPNOTSUPP;
-+		goto peer_release;
-+	}
-+
- 	/* Only when using UDP as transport protocol the remote endpoint
- 	 * can be configured so that ovpn knows where to send packets to.
- 	 */
--	if (sock->sk->sk_protocol == IPPROTO_UDP &&
-+	if (sk_is_udp(sock->sk) &&
- 	    !attrs[OVPN_A_PEER_REMOTE_IPV4] &&
- 	    !attrs[OVPN_A_PEER_REMOTE_IPV6]) {
- 		NL_SET_ERR_MSG_FMT_MOD(info->extack,
-@@ -465,7 +476,7 @@ int ovpn_nl_peer_new_doit(struct sk_buff *skb, struct genl_info *info)
- 	 * will just send bytes over it, without the need to specify a
- 	 * destination.
- 	 */
--	if (sock->sk->sk_protocol == IPPROTO_TCP &&
-+	if (sk_is_tcp(sock->sk) &&
- 	    (attrs[OVPN_A_PEER_REMOTE_IPV4] ||
- 	     attrs[OVPN_A_PEER_REMOTE_IPV6])) {
- 		NL_SET_ERR_MSG_FMT_MOD(info->extack,
-diff --git a/drivers/net/ovpn/socket.c b/drivers/net/ovpn/socket.c
-index 6cbeb2caaeec..4765f4063b71 100644
---- a/drivers/net/ovpn/socket.c
-+++ b/drivers/net/ovpn/socket.c
-@@ -126,13 +126,15 @@ static int ovpn_socket_attach(struct ovpn_socket *ovpn_sock,
- 
- /**
-  * ovpn_socket_new - create a new socket and initialize it
-- * @sock: the kernel socket to embed
-+ * @sock: the kernel socket to embed; must be a real UDP or TCP socket
-  * @peer: the peer reachable via this socket
-  *
-  * Return: an openvpn socket on success or a negative error code otherwise
-  */
- struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
+@@ -319,6 +319,7 @@ static int ovpn_nl_peer_modify(struct ovpn_peer *peer, struct genl_info *info,
+ 			       struct nlattr **attrs)
  {
-+	const bool tcp = sk_is_tcp(sock->sk);
-+	const bool udp = sk_is_udp(sock->sk);
- 	struct ovpn_socket *ovpn_sock;
- 	struct sock *sk = sock->sk;
- 	int ret;
-@@ -142,7 +144,7 @@ struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
- 	/* a TCP socket can only be owned by a single peer, therefore there
- 	 * can't be any other user
- 	 */
--	if (sk->sk_protocol == IPPROTO_TCP && sk->sk_user_data) {
-+	if (tcp && sk->sk_user_data) {
- 		ovpn_sock = ERR_PTR(-EBUSY);
- 		goto sock_release;
- 	}
-@@ -150,7 +152,7 @@ struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
- 	/* a UDP socket can be shared across multiple peers, but we must make
- 	 * sure it is not owned by something else
- 	 */
--	if (sk->sk_protocol == IPPROTO_UDP) {
-+	if (udp) {
- 		u8 type = READ_ONCE(udp_sk(sk)->encap_type);
+ 	struct sockaddr_storage ss = {};
++	struct ovpn_socket *sock;
+ 	void *local_ip = NULL;
+ 	u32 interv, timeout;
+ 	bool rehash = false;
+@@ -327,6 +328,22 @@ static int ovpn_nl_peer_modify(struct ovpn_peer *peer, struct genl_info *info,
+ 	spin_lock_bh(&peer->lock);
  
- 		/* socket owned by other encapsulation module */
-@@ -212,11 +214,11 @@ struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
- 	/* TCP sockets are per-peer, therefore they are linked to their unique
- 	 * peer
- 	 */
--	if (sk->sk_protocol == IPPROTO_TCP) {
-+	if (tcp) {
- 		INIT_WORK(&ovpn_sock->tcp_tx_work, ovpn_tcp_tx_work);
- 		ovpn_sock->peer = peer;
- 		ovpn_peer_hold(peer);
--	} else if (sk->sk_protocol == IPPROTO_UDP) {
-+	} else if (udp) {
- 		/* in UDP we only link the ovpn instance since the socket is
- 		 * shared among multiple peers
- 		 */
-@@ -237,9 +239,9 @@ struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
- 
- 	ret = ovpn_socket_attach(ovpn_sock, sock, peer);
- 	if (ret < 0) {
--		if (sk->sk_protocol == IPPROTO_TCP)
-+		if (tcp)
- 			ovpn_peer_put(peer);
--		else if (sk->sk_protocol == IPPROTO_UDP)
-+		else if (udp)
- 			netdev_put(peer->ovpn->dev, &ovpn_sock->dev_tracker);
- 
- 		sock_put(sk);
+ 	if (ovpn_nl_attr_sockaddr_remote(attrs, &ss)) {
++		/* The socket is owned by userspace: make sure it can reach the
++		 * remote. An IPv6 remote on a socket without IPv6 state would
++		 * crash the TX path in ip6_dst_lookup_flow.
++		 */
++		sock = rcu_dereference_bh(peer->sock);
++		if (sock && ((ss.ss_family == AF_INET6 &&
++			      sock->sk->sk_family != AF_INET6) ||
++			     (ss.ss_family == AF_INET &&
++			      sock->sk->sk_family == AF_INET6 &&
++			      ipv6_only_sock(sock->sk)))) {
++			NL_SET_ERR_MSG_MOD(info->extack,
++					   "remote address family not supported by socket");
++			ret = -EAFNOSUPPORT;
++			goto err_unlock;
++		}
++
+ 		/* we carry the local IP in a generic container.
+ 		 * ovpn_peer_reset_sockaddr() will properly interpret it
+ 		 * based on ss.ss_family
 -- 
 2.56.1
 
