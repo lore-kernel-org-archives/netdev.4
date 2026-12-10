@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884926;
-	b=daVH74IoJ/flVQWmhpZiYC+GsUavmkW92dzalIzyZWe2JDugmZIeT+B989gszys85zff
-	 D2V41rz9V9CuXDb5/7WCwXKmqKZagshIISM5wBt5Z65hXUTSNjUriRPULqTxvpclwMS1B
-	 05+Q3IxSVtzZo+eDb1sJ4wSo5lpgfRx4b2M/0aNkX65LXhW2w9mxJX36/0s9kiCBWOHrv
-	 9ffcoBfNNk1Bxyo5gWayH4ILPtBcIZENLA/3MTPS7w9TSYID4s4TE0FiNVLcAjQIO4m10
-	 E1bhUR+lUP0PEq9O6aZikNpqiSLXJ62XmXcePDxT764jhImFQMcpAqQtLlil/9yVQJQ==
+	t=1796885027;
+	b=YwNDf0oCeOSUQMHt46J4o5hDZgJEn5sEvTMraDw0YScbVbbISh0mwVUbT3ncEp4q6eAi
+	 kisrdyw/8n+vKu1lXb3qNbEn+hwQhzW5we5Xn2FyYTCoxhsXyzTxKKZpS+/F+cq7benur
+	 5+98R0xvfFQ37MxZXmrwyPPmfM+KWfJWT4iQrgHKVsxUBriMAczztyqhsf9HKJRB/yZBj
+	 /3W7nWMKdrg2YFRGIKMg1U6seklcRJa3SB+Vk3ZUWwehCT/G1cKqQxkF+wrzDd40aiYwl
+	 4kz5x9/9u/lut2hrHcErTCOl5RS8jmL+Qc/NJxS97SMLg/h84CuTg+92q+Cxpf249mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884926;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Subject:Date:From:To:Cc:References:In-Reply-To;
-	bh=Z1kanaHLW4GJNl8fgoRqbVK9HRWAvTfnqiV8wKADKkM=;
-	b=2uc7O2I724o8CrjiVj7eMDw0q5ITpABZbWx3AAbDxeH+qsf8uPP/sVpiminOXzeFcNl0
-	 tjs6Lk03v3JSkhAvnvemRzAndNNa3K3+Xs9SHlR70olkxkxZGK6PnAdG3MWnr4VjHh+KU
-	 X3xORx2izJdEtOlLutZRImRYZ5g71PR88MvQ4NNP6eZaDlb1tFkC1+lrF+6W4pLFZ4C6d
-	 SEUTWksMe1NKt300QyBmeV/1G4wGOuMTiNXjVLR8aFr3lhVzv6ydkXPujUDmpkXUSK/sY
-	 +DU9Hb+LcvmQgDnM3Lbz1Lf+g+H2ltC/1Df/tEdRmhOLZa9AmV6hOSroeG/pyzT0oXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885027;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HgxSEq7OANVSz8LSDcX6Edont7u0K/GoigW4YwvFvG0=;
+	b=AdLjNBl4BrWJkm+WBHfBBUGYz2yy3S1wpkMVAD1B2Gw39hu0/tTVx782sGcp7Orep8rA
+	 qLJsbK0b/C6Juc/fnJXpuWoVWrfu57H/fJ/xn1xyqBZeBUsHDWZY5muCVYe54CyunDpPb
+	 GDshHfVEQvzsLUodipjta5lsangyF3SUCdMIYhboxtKX2E72RDCoTbMxKsBGW0pHSsqOD
+	 qPwNp+vw/Obi3ttEb09n5VMH8PIBkm+he7Rn8+nRe5OVA+i1ipiG1tAX2xhov8gPfrsb8
+	 RedhNml/WRSeMh7NEGdMosmX5cwrrUi9csgspLk39v4lLvbFcm54itJPfw7FK/3CQMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="k/FSINU6";
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyC1+j7E;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA09606A31A;
-	Thu, 10 Dec 2026 06:42:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA09606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE97D606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE97D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=k/FSINU6
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796884922; h=Message-ID:Subject:Date:From:To;
-	bh=Z1kanaHLW4GJNl8fgoRqbVK9HRWAvTfnqiV8wKADKkM=;
-	b=k/FSINU6uXGX7jA0/6VJ4R77WRiBfV0OAu/JzW7FkGMPZf653s6MX5IXSIqgQNl5/wTTNgvhQb1ahvSehsm5siBHSfwUJneaufiMaixyYSd5jNITTdMH6AbeWWGL29wS+OKzLWaPX/KgEqNCpIoMgln/ApCytpYKZvwWwSpG2/k=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R801e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=xuanzhuo@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGviUQs_1796884921;
-Received: from localhost(mailfrom:xuanzhuo@linux.alibaba.com fp:SMTPD_---0XGviUQs_1796884921 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 14:42:01 +0800
-Message-ID: <1796884904.186545-2-xuanzhuo@linux.alibaba.com>
-Subject: Re: [PATCH v2] eea: do not credit TX completions without a matching descriptor
-Date: Thu, 10 Dec 2026 14:41:44 +0800
-From: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-To: guohongyu <guohongyu@cmss.chinamobile.com>
-Cc: guwen@linux.alibaba.com,
- lulie@linux.alibaba.com,
- 13057616121@163.com,
- Hongyu Guo <guohongyu@cmss.chinamobile.com>,
- stable@vger.kernel.org,
- netdev@vger.kernel.org
-References: <20261207030832.363137-1-guohongyu@cmss.chinamobile.com>
-In-Reply-To: <20261207030832.363137-1-guohongyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyC1+j7E
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so334200f8f.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 22:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796885025; x=1797489825; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HgxSEq7OANVSz8LSDcX6Edont7u0K/GoigW4YwvFvG0=;
+        b=zyC1+j7Ee6jz9mR7DhJ/QUoMLk9RvdyxVb7Dc+1xQIx7FJvV63DflrUCPMGghjUjiO
+         8jgXFqjk3/yykSaOeiwZaeE45hz+YSnqNfPndtLR3vw6gbICjumZ/aurQ2OYAvrVQegf
+         VHJ7Hr6oLvDanaN/sDftYADE6QjHk2mwMjuuoNpDNou/kLeEBk6GTiVPt0sfwDJTymw0
+         A71t05LpB+XMYLoATejLRuWbe9Ei4YVGsw84vvvt92NU2sxExXTnNQT0SYaa14gkbwkb
+         9XEoqK9MdodNVvnz+kLfyBpHT/TwHw0e3h6OYtB7mRaiPn7BGc1Y6NT0G4m0xjKGjgxi
+         YRhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796885025; x=1797489825;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HgxSEq7OANVSz8LSDcX6Edont7u0K/GoigW4YwvFvG0=;
+        b=W9TI0DNbyx3mf5MTIyIEL1udqM9qWEs3MYJSLDdf1MAaCts5gXmvT+X5Lo1YvmUX90
+         RKrln7k+vzKrd0tBdgB5wQ6zux750r3xuKLvqG6OS9vyKPBFdgDlyf8O/B9uCzodPlJm
+         TTf+gqN+svmtxLOEvvtZlioToBHyfybPsotIc49GhO9pd35ImmiyEeP5iNTu/P+tsXlT
+         qkYMLupF4ItsTV46o5S6/vctsXmZsHC9RWZsxleoBYu6tD2loKXpdrm1xNzD8IGcqfz+
+         IkwXmDn0HW/MrDbwi5Q4ChaspIMYF3auuUmjaSvaoFwld1hevXSjBTPBc5bXMGnyTX2O
+         0zpg==
+X-Forwarded-Encrypted: i=1; AL+hErFplImx3gN3RVR0SiuLs0CZLakFZZZvyHeMF3cHT+Ia0iS//kt3mkTZ85M9r/cStWbgtK8kO3s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbl2+inBiTGWzJn7tOrw5ajy/mALFaQbPRSTg7Ka5/kLPuFFpQ
+	YTPk0ZhaVs4J/U2CjXR/9F5R7IpdiOgPqv2whDaMEjKK3g2n8v3S+p1u
+X-Gm-Gg: AZFdTZdcgsqr/BE8pI5J3W5/At/n7XEhGpAwupueB2wBM+Ws9i8fe1SlsKzzvThcqOf
+	3AI0lp6pP8O6/elIkmp1hKBhWsEDLn/RU/HRSmNPanuQ5tgP9RrEHBf2wTFnhCz16w1nkhtPBEZ
+	QG81Fovj3GV9hOeb8wwPNUwEE6OogVHoW830wot6hjbXoAxPU1GhL020taHhN5UMt10SSJM3JO7
+	1N6zF6avKYPDdiZTvk/rvL3E3E8Jgkv+h+vRmbtAKrBlSDvPORM4uYYOGKtizVJ94R9pOoPjO3i
+	A0GHDOIETn4WWUds92PWdbQ09DA2MnWjQtagPXu1Kj+XxL8qnMFar3nKcPeBYIoTxOPIUGkugWx
+	H8jIaCQ8gpJZWpPux27QEFHB/AFHiKOCn29Mploea6cMFiMS8tgrBn/iqDHLlo8WTahJijrU4dz
+	NMz+ynXUfeKeYTp5HieNCs8QqYV1eoWi+RgLnVREKN6clldLTI2PkI7vd0F0kSopxBTRAitM64k
+	6kb5k7L/oGe50z5ipyuHRt6G0zBQTFAIEn56TG4f8cjhr5RzH7yikspg0p6jXCHjq9J4i6CqLbp
+	A9P6YR3uUzU0ZFHGnfYAQoSziTqaHNZUsBmuMN64HF8hSSHBL5SMnEsBbg9AyEKa6A9Ob9FzIZb
+	PUw==
+X-Received: by 2002:adf:e00f:0:20b0:4d0:3569:6982 with SMTP id ffacd0b85a97d-4e1ba55c18bmr1899092f8f.21.1796885025111;
+        Wed, 09 Dec 2026 22:43:45 -0800 (PST)
+Received: from localhost.localdomain ([2a00:23c4:a702:d301:437b:4096:be3d:538])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e22346a2e3sm1851701f8f.13.2026.12.09.22.43.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 22:43:44 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+To: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>,
+	netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Biju Das <biju.das.au@gmail.com>
+Subject: [PATCH net-next] dt-bindings: net: renesas,rzv2h-gbeth: Document RZ/T2N SoC
+Date: Thu, 10 Dec 2026 06:43:26 +0000
+Message-ID: <20261210064339.8476-1-biju.das.au@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,222 +107,44 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon,  7 Dec 2026 11:08:32 +0800, guohongyu <guohongyu@cmss.chinamobile.com> wrote:
-> From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
->
-> eea_clean_tx() credits num_free for every completion it takes off the
-> CQ, even when it maps to no in-flight descriptor: an id outside the
-> ring, or a meta whose data is NULL. num_free is the only transmit
-> throttle, so a device that emits such completions inflates the credit
-> count past the free descriptors: the queue never stops, the free-meta
-> list runs dry, and __eea_tx_desc_fill() dereferences the NULL returned
-> by eea_tx_meta_get().
->
-> Advance the CQ without crediting the ring for such completions, and
-> fail eea_tx_desc_fill() when no free meta is available, unmapping a
-> fragment whose descriptor was never taken.
->
-> Fixes: aef5055e9764 ("eea: implement packet transmit logic")
-> Cc: stable@vger.kernel.org
-> Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-> Cc: Wen Gu <guwen@linux.alibaba.com>
-> Cc: Philo Lu <lulie@linux.alibaba.com>
-> Signed-off-by: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Thanks for your attention. This issue is on the hardware error path, and the
-scenario you described could indeed occur. However, after skipping it, do we
-still need to check for the case where meta allocation fails?
+Document the Gigabit Ethernet (GBETH) IP found on the Renesas RZ/T2N
+(R9A07G076) SoC. It is based on the Synopsys DesignWare MAC (version
+5.20) and is the same as the one found on the RZ/T2H (R9A09G077) SoC, so
+use "renesas,r9a09g077-gbeth" as a fallback compatible.
 
-Thanks.
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+---
+ .../devicetree/bindings/net/renesas,rzv2h-gbeth.yaml         | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml b/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml
+index 1c084aafa8f7..aea2d72e5256 100644
+--- a/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml
++++ b/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml
+@@ -14,6 +14,7 @@ select:
+     compatible:
+       contains:
+         enum:
++          - renesas,r9a07g076-gbeth
+           - renesas,r9a09g047-gbeth
+           - renesas,r9a09g056-gbeth
+           - renesas,r9a09g057-gbeth
+@@ -40,7 +41,9 @@ properties:
+           - const: renesas,r9a09g077-gbeth # RZ/T2H
+           - const: snps,dwmac-5.20
+       - items:
+-          - const: renesas,r9a09g087-gbeth # RZ/N2H
++          - enum:
++              - renesas,r9a07g076-gbeth # RZ/T2N
++              - renesas,r9a09g087-gbeth # RZ/N2H
+           - const: renesas,r9a09g077-gbeth
+           - const: snps,dwmac-5.20
+ 
+-- 
+2.43.0
 
-> ---
-> Changes since v1 (https://lore.kernel.org/netdev/20261204062855.344139-1-guohongyu@cmss.chinamobile.com/):
->
-> - eea_tx_desc_fill() now unmaps a fragment when it fails to take a
->   descriptor for it. In v1 that mapping was leaked.
-> - The commit message no longer claims protection against replayed
->   completions whose id was reused by a newer packet. The CQE carries
->   no generation number, so eea_clean_tx() cannot distinguish such a
->   replay from the new packet's own completion.
-> - eea_ering_cq_ack_desc() now calls eea_ering_cq_skip_desc() instead
->   of duplicating the CQ advance.
->
->  drivers/net/ethernet/alibaba/eea/eea_ring.c | 12 ++++-
->  drivers/net/ethernet/alibaba/eea/eea_ring.h |  1 +
->  drivers/net/ethernet/alibaba/eea/eea_tx.c   | 59 ++++++++++++++++++---
->  3 files changed, 63 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.c b/drivers/net/ethernet/alibaba/eea/eea_ring.c
-> index fac7d4647ecb..d5b104df9928 100644
-> --- a/drivers/net/ethernet/alibaba/eea/eea_ring.c
-> +++ b/drivers/net/ethernet/alibaba/eea/eea_ring.c
-> @@ -107,8 +107,10 @@ void eea_ering_sq_cancel(struct eea_ring *ering)
->  	ering->sq.shadow_num = 0;
->  }
->
-> -/* cq api */
-> -void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
-> +/* Advance the CQ for num completions without returning those
-> + * descriptor credits.
-> + */
-> +void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num)
->  {
->  	struct eea_ring_cq *cq = &ering->cq;
->
-> @@ -119,6 +121,12 @@ void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
->  		cq->head -= ering->num;
->  		cq->phase ^= EEA_RING_DESC_F_CQ_PHASE;
->  	}
-> +}
-> +
-> +/* cq api */
-> +void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num)
-> +{
-> +	eea_ering_cq_skip_desc(ering, num);
->
->  	ering->num_free += num;
->  }
-> diff --git a/drivers/net/ethernet/alibaba/eea/eea_ring.h b/drivers/net/ethernet/alibaba/eea/eea_ring.h
-> index a7ce465943a5..6e43d0179f6d 100644
-> --- a/drivers/net/ethernet/alibaba/eea/eea_ring.h
-> +++ b/drivers/net/ethernet/alibaba/eea/eea_ring.h
-> @@ -93,6 +93,7 @@ void eea_ering_sq_commit_desc(struct eea_ring *ering);
->  void eea_ering_sq_cancel(struct eea_ring *ering);
->
->  void eea_ering_cq_ack_desc(struct eea_ring *ering, u32 num);
-> +void eea_ering_cq_skip_desc(struct eea_ring *ering, u32 num);
->
->  void eea_ering_irq_active(struct eea_ring *ering, struct eea_ring *tx_ering);
->  void *eea_ering_cq_get_desc(const struct eea_ring *ering);
-> diff --git a/drivers/net/ethernet/alibaba/eea/eea_tx.c b/drivers/net/ethernet/alibaba/eea/eea_tx.c
-> index c9292bca1a8b..e00c53457649 100644
-> --- a/drivers/net/ethernet/alibaba/eea/eea_tx.c
-> +++ b/drivers/net/ethernet/alibaba/eea/eea_tx.c
-> @@ -117,7 +117,7 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
->  			if (net_ratelimit())
->  				netdev_err(tx->enet->netdev, "tx invalid id %d\n",
->  					   id);
-> -			eea_ering_cq_ack_desc(tx->ering, 1);
-> +			eea_ering_cq_skip_desc(tx->ering, 1);
->  			continue;
->  		}
->
-> @@ -127,15 +127,19 @@ static int eea_clean_tx(struct eea_net_tx *tx, int budget)
->  			eea_tx_meta_put_and_unmap(tx, meta);
->  			eea_meta_free_xmit(tx, meta, budget, desc, &stats);
->  			desc_n = meta->num;
-> +			eea_ering_cq_ack_desc(tx->ering, desc_n);
->  		} else {
->  			if (net_ratelimit())
->  				netdev_err(tx->enet->netdev,
->  					   "tx meta->data is null. id %d num: %d\n",
->  					   meta->id, meta->num);
-> -			desc_n = 1;
-> +			/* Completion without a matching in-flight descriptor.
-> +			 * Drop it: do not return descriptor credits to the
-> +			 * ring, otherwise num_free grows past the number of
-> +			 * free descriptors and the queue never stops.
-> +			 */
-> +			eea_ering_cq_skip_desc(tx->ering, 1);
->  		}
-> -
-> -		eea_ering_cq_ack_desc(tx->ering, desc_n);
->  	}
->
->  	if (stats.packets) {
-> @@ -214,6 +218,8 @@ static struct eea_tx_meta *__eea_tx_desc_fill(struct eea_net_tx *tx,
->  	struct eea_tx_desc *desc;
->
->  	meta = eea_tx_meta_get(tx);
-> +	if (!meta)
-> +		return NULL;
->
->  	desc = eea_ering_sq_alloc_desc(tx->ering, meta->id, last, flags);
->  	desc->addr = cpu_to_le64(addr);
-> @@ -261,6 +267,16 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
->
->  	meta = __eea_tx_desc_fill(tx, head_meta, addr, len, length,
->  				  last, data, flags, true);
-> +	if (!meta) {
-> +		/* The head buffer is unmapped by the caller's error path.
-> +		 * A fragment was mapped by eea_tx_add_skb_frag() and no
-> +		 * meta is linked for it, so unmap it before failing.
-> +		 */
-> +		if (head_meta)
-> +			dma_unmap_page(tx->dma_dev, addr, length,
-> +				       DMA_TO_DEVICE);
-> +		return NULL;
-> +	}
->
->  	if (length > USHRT_MAX) {
->  		if (!head_meta)
-> @@ -269,8 +285,24 @@ static struct eea_tx_meta *eea_tx_desc_fill(struct eea_net_tx *tx,
->  		addr += USHRT_MAX;
->  		len = length - USHRT_MAX;
->
-> -		__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
-> -				   NULL, 0, false);
-> +		if (!__eea_tx_desc_fill(tx, head_meta, addr, len, 0, is_last,
-> +					NULL, 0, false)) {
-> +			/* Drop the descriptor taken for the first half of
-> +			 * the buffer. For a chained fragment unmap its
-> +			 * mapping here; for a head buffer the caller
-> +			 * unmaps addr on its error path.
-> +			 */
-> +			if (head_meta != meta) {
-> +				head_meta->next = meta->next;
-> +				--head_meta->num;
-> +				dma_unmap_page(tx->dma_dev, meta->dma_addr,
-> +					       meta->dma_len, DMA_TO_DEVICE);
-> +			}
-> +			meta->data = NULL;
-> +			meta->next = tx->free;
-> +			tx->free = meta;
-> +			return NULL;
-> +		}
->  	}
->
->  	return meta;
-> @@ -287,7 +319,8 @@ static int eea_tx_add_skb_frag(struct eea_net_tx *tx,
->  	if (unlikely(dma_mapping_error(tx->dma_dev, addr)))
->  		return -ENOMEM;
->
-> -	eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0);
-> +	if (!eea_tx_desc_fill(tx, head_meta, addr, len, is_last, NULL, 0))
-> +		return -ENOMEM;
->
->  	return 0;
->  }
-> @@ -332,6 +365,10 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
->  	flags = skb->ip_summed == CHECKSUM_PARTIAL ? EEA_DESC_F_DO_CSUM : 0;
->
->  	meta = eea_tx_desc_fill(tx, NULL, addr, len, last, skb, flags);
-> +	if (!meta) {
-> +		err = -ENOMEM;
-> +		goto err_unmap;
-> +	}
->  	meta->unmap_single = !!hlen;
->
->  	err = eea_fill_desc_from_skb(skb, meta->desc);
-> @@ -360,6 +397,14 @@ static int eea_tx_post_skb(struct eea_net_tx *tx, struct sk_buff *skb)
->  	eea_tx_meta_put_and_unmap(tx, meta);
->  	meta->data = NULL;
->  	return err;
-> +
-> +err_unmap:
-> +	eea_ering_sq_cancel(tx->ering);
-> +	if (hlen)
-> +		dma_unmap_single(tx->dma_dev, addr, len, DMA_TO_DEVICE);
-> +	else
-> +		dma_unmap_page(tx->dma_dev, addr, len, DMA_TO_DEVICE);
-> +	return err;
->  }
->
->  static void eea_tx_kick(struct eea_net_tx *tx)
-> --
-> 2.43.0
->
->
->
