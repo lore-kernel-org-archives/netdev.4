@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862214;
-	b=GeHbmPB/FCSKPTtVURbuhVRAaDQsGnzmRr+RsFaJ3dCkDJoYwdvFfeyCU36sYa+PgNsi
-	 GDfl6DzlaFcz/D/szaoa/GZfI+1smqULOEGw+8Rdc/7EIg/buZSAk+xlH/snp/B+Wo8d6
-	 KxoQa+V7dgPg4eN7w8L0y0KmA8TDIBklYJmg6UdD+Zrles1AiB4z5phSJkR3gmmpAlJsx
-	 lj7uC+zKyuYn1CtGns4N3um72F1bYTY1SqYhC0XiCClCWVz9kdoDi2Xe4K/jXBfkEIMTA
-	 2GP+eb/9PG+jYvr6Av1K7rA5y9wzCO1ah1ByFF7NYlfU+0LXsHAfot6bXt16AkS4JWA==
+	t=1796862222;
+	b=AtySwb668BJfWKDAMMo9SxDutmo/4ygJ6EoT9/qGWbSFUUviR0ABHIXLYEkWup6rAgu6
+	 CqGs/4bqf7RcyTBVzUfL+t0uJ0FhzHgEv2/aKbbAcGJotvSE3F28LFPNrDeGKxDpKy6CR
+	 1gT8DKulc4LthwQgT25DBytKFNPqpPn57NvmhimWLpPZCZoyibNR1RCahsABRD6TmFSUV
+	 jtq6yw2ajiK2b6+Rm1gfpeLn+AlE24dP87NFwqO34if3hBpk6uB5nlQFM9pNqpd5e5mK4
+	 h2kVX/i1k0fHlYz0uOaJU14tk4cmEppMHrl0xBsvUEvVfYiz9yR+k9hDTGDCOQ9Ociw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862214;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+e8aJYTHW0fpuSZagsOF+H8G5CI6A3n4+iH3h6bF2iQ=;
-	b=zC+9Dn4srDpDW/W4AmruMj8F0dxDZ5XKamW/Ar1HkKow7QM7xntZOKG3fz30vSt9N0ke
-	 uucIW8qlKoZEK8EAra7RAOFujz6xsHbisSmsIu0rFnxHr5yrTMS5J6sDWim7kf6pCtDdv
-	 0+lh5s/SQCARKVA5Q26KM0b3PLBNUkG6H+N9/QkcapySwaYgF1QO8b7ATRE5ha5lM0y4q
-	 dtfnAZfkxl/dBahxjScsX0CP0/rTPHXnDc2o1lE5qrlpdAY/InFYpxomvId135HGFf9Ns
-	 er4Rdhj0EIVeV0fFltpoFdY9Qok21uHUFoVkmugGbT3tMuH2cJJzEbGCYfcxodedBKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862222;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lPYRS5a2Yn2m4hmDuJPUpV84v/vKatHMv8u1KIm9X6I=;
+	b=f4l8UEUL46gCBbK1wMtsNLrpJCm8oeitibcxaURnn43YCUFj4cAv/XZyVd5+oM05QbU6
+	 FGSzjNWLc7lB6J6yBSKA8Y599Z543o7Hryq5u0VzHCMsv6G47srt31aNjeu2lnvCEizK8
+	 ga5bN+EAkAyX7BSoQw5hiVh4z129tuwfnnFHe6NnP1sVddnpIjFlwcdHK7oioBKlbXft4
+	 sQKrbcGfAJO/6gsKpyAdwnKk7WVa9oT/x4Z0xVOO7U9FvI24J3dLnxycgH0yitrRhkWil
+	 EvBiIEbChzFjkB3h+leDyLD7P9OKR56oQs+L6KhDh2PSrlTrJRI97/vEQyChCZY4d1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZJ+Qj1zP;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKw+FN2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 582BD606A31A;
-	Thu, 10 Dec 2026 00:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 582BD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A32606A31A;
+	Thu, 10 Dec 2026 00:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZJ+Qj1zP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796862211;
-	bh=nj7MPFbtiDSSVjciH67o3Kt7IhEf2bkNHGpbDk6n1fE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZJ+Qj1zP38w8GpHaNRPala+iAjBMAloxbpVZlc99VBD3ptULoehG7q0hQV/rns0Uh
-	 2JfJ9p2S7zMvipbvNRoY7kJtJIlMle1+DDxjpReO0vDhumFxvZJH4BHGoaTf4qV+GU
-	 kU/Ho4EVLET6eHC+/xlzf7HPGQnvg8io505qEFuYU6GaZUcDclaMhzaUqaY6qIT1Bw
-	 KwA2qkwqZvaarMayPxPwugrV3No31EdViM98h/WB1RU3MR4uFggZX+MJYv0xikBOw6
-	 P+xqgeV+X7RRONAT1ZrhnKxSwMx7Xm2lf8xfeAXl905Wjd6rLmN3PIjE6C4GT5rLzx
-	 pF1QoqNyDmcRg==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0BADB17E05BD;
-	Thu, 10 Dec 2026 01:23:31 +0100 (CET)
-Message-ID: <889182e4-5bc7-469a-be9c-6c31a0f74022@collabora.com>
-Date: Thu, 10 Dec 2026 02:23:30 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKw+FN2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AEF91F00936;
+	Thu, 10 Dec 2026 00:23:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862222;
+	bh=lPYRS5a2Yn2m4hmDuJPUpV84v/vKatHMv8u1KIm9X6I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KmKw+FN2YSbFNDkhZbNxTqszHleVNjpRgfq/c8h0m+VkR6rhYOtBIAhcgWXS4UjJD
+	 1yal84eLA9kwMAUybMvbMugiMnCgwgqUCA18p0SF9jyoIJ7C216gVltvQli0n+VF0/
+	 0XP+50OrTsR82/8sHDJY1P/Vmln5zIQslWUd1XXHlSJwI6NtO+TMttpROWoaOSYwBJ
+	 0r1S288uuV9iaaca1m3PP3KWd/Fk2mYIUJ2z3EL2VJ9U8/KiggeMEW6S538r8Ufhw8
+	 1Vu6QsZjjGfn9UfTMiLLykJzmy1QOKKv6fF+PEF0UNGp2ERgcFn3q/7QwHZwrfu5Xn
+	 A+f3r1Ycs+Frg==
+Subject: Re: [PATCH net v3] net: qrtr: smd: hold packets that arrive before
+ probe has finished
+From: netdev-bot+sashiko@kernel.org
+To: gabin278@gmail.com
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
+ netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Date: Thu, 10 Dec 2026 00:23:41 +0000
+Message-ID: <179686222103.3148.17843392689302248869@kernel.org>
+In-Reply-To: <20261206002248.1636316-1-gabin278@gmail.com>
+References: <20261206002248.1636316-1-gabin278@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,46 +63,222 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 02/23] net: phy: as21xxx: Reject unsupported
- autoneg advertisements
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, kernel@collabora.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
- <20261209-as21xxx-gen2-v1-2-f38c790f65bb@collabora.com>
- <f7c7ac82-a27e-458b-983f-b0357dd5532e@lunn.ch>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <f7c7ac82-a27e-458b-983f-b0357dd5532e@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/10/26 12:38 AM, Andrew Lunn wrote:
->> +	/* Slower speeds dropped from phydev->supported by the host, e.g. by
->> +	 * phylink due to interface limitations, are still advertised on the
->> +	 * wire, which cannot be prevented here.
->> +	 */
->> +	linkmode_and(required, required, phydev->supported);
-> 
-> Let me check i understand. If the MAC can do 100Mbs and 1G, but not
-> 10Mbps, it does not matter, the PHY is going to advertise 10M, and
-> potentially the link is going to negotiate 10Mbps.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-That would be the expected behavior, yes.
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
 
-> Maybe we want read_status() to look for this FUBAR state and actually
-> report the link is down? That is probably better than reporting it up,
-> but no traffic flowing.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Indeed, will do.
+- [Medium] qcom_smd_qrtr_post_held() (net/qrtr/smd.c:155-161) is new.
+- [Medium] The drain loop in qcom_smd_qrtr_post_held()
+  (net/qrtr/smd.c:155) is `while ((skb = qcom_smd_qrtr_next_held(rpdev,…
 
-Thanks,
-Cristian
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  qcom_smd_qrtr_remove() (net/qrtr/smd.c:238-245) calls…
+
+--
+
+net: qrtr: smd: hold packets that arrive before probe has finished
+
+This patch keeps packets that arrive before qcom_smd_qrtr_probe() has set
+the driver data in a devres-managed skb queue. Probe drains that queue into
+qrtr_endpoint_post() once the endpoint is registered, and sets the driver
+data only when the queue is empty. The drain retries -ENOMEM with
+msleep().
+
+> diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
+> index 8b30b8275a2d9..6645dc0dc462f 100644
+> --- a/net/qrtr/smd.c
+> +++ b/net/qrtr/smd.c
+
+[ ... ]
+
+> @@ -36,6 +67,122 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+
+[ ... ]
+
+> +static struct sk_buff *qcom_smd_qrtr_next_held(struct rpmsg_device *rpdev,
+> +					       struct qrtr_smd_dev *qdev)
+> +{
+> +	struct sk_buff_head *held;
+> +	struct sk_buff *skb = NULL;
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&qrtr_smd_held_lock, flags);
+> +
+> +	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
+> +	if (held)
+> +		skb = __skb_dequeue(held);
+> +	if (!skb)
+> +		dev_set_drvdata(&rpdev->dev, qdev);
+> +
+> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
+> +
+> +	return skb;
+> +}
+
+[ ... ]
+
+> +static void qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
+> +				    struct qrtr_smd_dev *qdev,
+> +				    unsigned int *posted, unsigned int *dropped,
+> +				    int *last_err)
+> +{
+> +	struct sk_buff *skb;
+> +	int tries, rc;
+> +
+> +	while ((skb = qcom_smd_qrtr_next_held(rpdev, qdev))) {
+> +		for (tries = 1; ; tries++) {
+> +			rc = qrtr_endpoint_post(&qdev->ep, skb->data, skb->len);
+
+[Severity: Medium]
+Could this call trigger a lockdep "inconsistent lock state" report?
+
+Before this patch, SMD and GLINK called qrtr_endpoint_post() only from
+their hardirq handlers (qcom_smd_edge_intr(), qcom_glink_smem_intr(),
+qcom_glink_rpm_intr()). Here it runs in probe, in process context with
+interrupts enabled.
+
+If a held packet is a QRTR_TYPE_RESUME_TX and a tx flow already exists for
+its key, qrtr_tx_resume() takes the flow lock without disabling interrupts:
+
+net/qrtr/af_qrtr.c:qrtr_tx_resume() {
+    ...
+	flow = xa_load(&node->qrtr_tx_flow, key);
+	if (flow) {
+		spin_lock(&flow->resume_tx.lock);
+		flow->pending = 0;
+		spin_unlock(&flow->resume_tx.lock);
+    ...
+}
+
+Every flow waitqueue is initialized by the single init_waitqueue_head()
+call in qrtr_tx_wait(), so all flows share one lockdep class. The rx
+callbacks of other SMD/GLINK nodes take that class in hardirq context.
+This path would now take it with hardirqs on.
+
+The flow can already exist at this point:
+
+- qrtr_endpoint_register() schedules qrtr_hello_work() right away.
+- After the held HELLO and NEW_SERVER packets are posted,
+  qrtr_node_assign() makes the node reachable.
+- A local DATA send can then create a flow in qrtr_tx_wait() and set
+  confirm_rx.
+
+A RESUME_TX from the remote that arrives while this loop is still
+draining, for example during the msleep() retries, would be held and then
+posted from here.
+
+I could not find a real deadlock on the same lock instance. The node's own
+rx callback only holds packets while drvdata is NULL, so it never reaches
+qrtr_tx_resume() during this window. Lockdep would still disable itself
+after the report.
+
+qrtr-tun already has the same class mismatch, because
+qrtr_tun_write_iter() posts from process context. This patch makes it
+reachable with SMD/GLINK alone.
+
+> +			if (rc != -ENOMEM || tries == QRTR_SMD_POST_TRIES)
+> +				break;
+> +			msleep(QRTR_SMD_POST_RETRY_MS);
+> +		}
+
+[Severity: Medium]
+Is there anything that bounds how long this while loop runs?
+
+qcom_smd_qrtr_next_held() sets drvdata only when __skb_dequeue() returns
+NULL. Until then, qcom_smd_qrtr_callback() sees NULL drvdata, and
+qcom_smd_qrtr_hold() appends each new packet to the queue this loop is
+draining. QRTR_SMD_MAX_HELD limits the length of the queue, but not the
+number of iterations here.
+
+qrtr_endpoint_register() schedules qrtr_hello_work() with no delay, so the
+remote gets our HELLO near the start of the drain and can start normal
+traffic. That makes this comment less reliable for the whole drain:
+
+    Before it gets our HELLO the remote sends only a few packets
+
+One iteration is usually short. With -ENOMEM retries, though, a single
+packet can take up to 9 x msleep(10). A remote sending about 11 packets per
+second would then be enough to keep the queue from ever being empty.
+
+Probe holds the device lock the whole time, so unbind and rebind are
+blocked as well. Before this patch, probe always returned right after it
+registered the endpoint and set drvdata.
+
+> +
+> +		if (rc) {
+> +			*last_err = rc;
+> +			kfree_skb(skb);
+> +			(*dropped)++;
+> +		} else {
+> +			consume_skb(skb);
+> +			(*posted)++;
+> +		}
+> +	}
+> +}
+> +
+> +/* from smd to qrtr */
+> +static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+> +				  void *data, int len, void *priv, u32 addr)
+> +{
+> +	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
+> +
+> +	if (!qdev)
+> +		return qcom_smd_qrtr_hold(rpdev, data, len);
+> +
+> +	return qcom_smd_qrtr_post(qdev, data, len);
+> +}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the new hold/publish scheme
+serializes drvdata against this callback only on the probe side. Remove
+still does this:
+
+net/qrtr/smd.c:qcom_smd_qrtr_remove() {
+	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
+
+	qrtr_endpoint_unregister(&qdev->ep);
+
+	dev_set_drvdata(&rpdev->dev, NULL);
+}
+
+rpmsg_dev_remove() destroys the endpoint only after remove() returns:
+
+drivers/rpmsg/rpmsg_core.c:rpmsg_dev_remove() {
+    ...
+	if (rpdrv->remove)
+		rpdrv->remove(rpdev);
+
+	if (rpdev->ept)
+		rpmsg_destroy_ept(rpdev->ept);
+}
+
+So the rx callback stays live for the whole of remove(). Suppose a packet
+arrives between qrtr_endpoint_unregister() and dev_set_drvdata(NULL). This
+callback then reads non-NULL drvdata without a lock and goes straight to
+qcom_smd_qrtr_post().
+
+qrtr_endpoint_unregister() ends with:
+
+	qrtr_node_release(node);
+	ep->node = NULL;
+
+Can qrtr_endpoint_post() then use a freed qrtr_node in hardirq context? It
+might also pass a NULL node to qrtr_node_assign(), which inserts NULL into
+qrtr_nodes and then dereferences node->nid.
+
+The cover notes mention this ordering problem in qcom_smd_qrtr_remove()
+and say a separate fix will follow.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206002248.1636316-1-gabin278%40gmail.com
