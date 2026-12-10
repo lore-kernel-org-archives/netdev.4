@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906991;
-	b=oW8TP+8QlgiMZYdZsO8YiaUUdM5Aekd/h1wY4TRVIwArjcUqYgWZmMb4PcuMJYCotdyN
-	 o24wz8MQpCTgCs4J+TBI1z+okWguYsW/qn8vYtYW65LmZ64u9CmTgHA5qlYS64vBhh9WB
-	 cA95KCqphAVc5H/PKE2wtNevIXsayBrsqZq2RfnVh24D25BGriwqJiLwuDa0wu9q1B45v
-	 i8C9gEmDeFDhapslGvf+552U+7VE8N4eas9m5z4XLCM5VECTBuj38RqdAnJE5zffNPMUo
-	 cHgLa1ZWcs1Us/RNIuWt0iW8wZ1d2caxQsc5JRKNTOlrbu3CaZwdjAN/7vYrRNaURdw==
+	t=1796907026;
+	b=Ywy1CijRsJEbtUr2GYWJkbCPi3QMgjaaeupFLMq9GeZjrz3+s9oSCGV/S6fhf7E+Ar61
+	 mH0EbCFxltenIiVuGjJoUJ7vtOYX6iazHyiTdHksQ/b7Eql5LY3kh+EYdX1Rc7Zo/T4fo
+	 mNF9eGYHxcW1dgGsRb7/BHCrqtK/NqVWcCXaxn67zDBIqqO4XlLVsWvFk4v/fRQHSPPuM
+	 VcdVmU0LmiUcVfmKq+xRxDoLsmzoe1iDNnRP+0DHlLo1S5AWdtywyz4k24nlq+PruHU9U
+	 5uLhwoi1ONnXDk3JX0AVK+2vOBJyvkG6orV1pFWqdGjPrXI70PXjB/UYRT7uO1v33fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907026;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=pVMuH2YL+No4AdVH01hvErkn0/wVKxognAqHdqMaOCQ=;
-	b=Kq5P6PSncUPpNe2bZnsRKmnv0kgIAbuC08m2AlDDGLdUAgXeIBPYzNNxnDaceRfAmAhk
-	 ll0MV63sRzUjavemVP4KzAp8FFgNNlbxeUTxPsN96l+d/t8daajLn8y43EFsRZQOJMlap
-	 6jqTDsbH79ilqaptYc401MP7N+Noe7X/4hVmzIMk+hdFu9CqtzwgkrJ8P143mHFn6uFcQ
-	 QJVqBZ9eYzU/B+qSE7S9LJBKzy0YS408NWpGVhiJ6Svy2NyhgjzXcMpZBAQJgQWIsB2xA
-	 BAB4QF0++93jm6nFbqrwXaDev5/2YNa/Tr88NjKyePnl+ypxihvLm+tf9CqafIUUlvQ==
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=bfSjSSMHene8LcgY19iG+/bNQS2opFF79EF7kuQ69qU=;
+	b=jFZEhw9ydYjNVRH+gygsfipgEcUUoNgXygoIdX55NG6kdLsTqkz1sgFohcqga0hp0dbz
+	 oPZO78yOsxElViVCZgPLJtUvdlpQFoGr9f0jD61kDI/3njFkKeXCbdoLQi5TOd+1WOwwu
+	 TnZWG2Vii7MWKj3KUVKZbjlieZyp4P156gOCTqS29am+/y9K4RFrPsS8X8M5a/P9VzbDT
+	 xYr5ljOC5of2AMLGpJCweyREI8zLS17M9TP23jxzUmK24GU/AeFMKe+idnflWc0LrkIK2
+	 cpeeRGXJT9x6NB9dVumCgVmpIRgPQE0h9Ats+b30iZwagfInVvgRnVNvQeHM2O6tkIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=B9dbI3yf;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ehBp4+5U;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8189606A31D;
-	Thu, 10 Dec 2026 12:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8189606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8338C606A31D;
+	Thu, 10 Dec 2026 12:50:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8338C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=B9dbI3yf
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076b93ed;
-	Thu, 10 Dec 2026 20:49:46 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: rkannoth@marvell.com
-Cc: sgoutham@marvell.com,
-	gakula@marvell.com,
-	sbhatta@marvell.com,
-	bbhushan2@marvell.com,
-	andrew+netdev@lunn.ch,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ehBp4+5U
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076bd88c;
+	Thu, 10 Dec 2026 20:50:20 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: netdev@vger.kernel.org
+Cc: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] octeontx2-pf: Fix potential SQ buffer leaks on allocation failure
-Date: Thu, 10 Dec 2026 20:49:45 +0800
-Message-ID: <20261210124945.180584-1-liguangshuo@mail.sdu.edu.cn>
+	richardcochran@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: phy: micrel: init PTP state before registering the PHC
+Date: Thu, 10 Dec 2026 20:50:18 +0800
+Message-ID: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axZKcF28vTqIr31m@rkannoth-OptiPlex-7090>
-References: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn> <axZKcF28vTqIr31m@rkannoth-OptiPlex-7090>
-Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,30 +61,109 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26000aa9c03a1kunm53c89c33937a0
+X-HM-Tid: 0aa2600130e203a1kunm6eea7d719380b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGRlNVh8ZHRpPSkoeGkhJS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRodVh0fGElISUhMTh1MQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=B9dbI3yfJMe0IZiqRb5pmpkszqSmzQc6VbDCdAWc1Id1SSWPotFJeRNT8PqcoeRufeRsNTiOE0mj/iKX5cSrJWybAYGKWNqlT/jYBLtFD0gR2GsTXkHe6j8MS9wg2zN4Etnm5/OpYri1reOoaPrco12raAXnghp8zPdExO2u2kY=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=pVMuH2YL+No4AdVH01hvErkn0/wVKxognAqHdqMaOCQ=;
+	b=ehBp4+5U1pFkIa+Ipr6FCVR0hbCMfvjAtvHWBAdoL+6lamqYsEt8FUK46whq+MbtQZwE4MzbU+tbWouIWZW4FdmG0qfh0t7CkZxvp/asvUEssHyF5ulGid0pml1bhi5BC01Ij/AhgmKK5nFl4Z7okXCE/gSeRrjsdy1B4FlayMo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=bfSjSSMHene8LcgY19iG+/bNQS2opFF79EF7kuQ69qU=;
 	h=date:mime-version:subject:message-id:from;
 
-Hi Ratheesh,
+lan8841_probe() publishes the PTP clock with ptp_clock_register() before
+initializing part of the state its callbacks use: ptp_priv->phydev, the
+tx queue, ptp_lock and seconds_lock are only set up after the
+registration returns. ptp_clock_register() makes /dev/ptpN available to
+userspace before it returns, so a clock_gettime() or ioctl() arriving in
+that window reaches lan8841_ptp_gettime64() while ptp_priv->phydev is
+still NULL (ptp_priv comes from a devm_kzalloc in kszphy_probe()) and
+ptp_lock is uninitialized.
 
-> We need to handle this at "fail:" label, right ? (for allocated ones).
+Trace from a v7.3 KASAN test kernel with an unmodified micrel module,
+probed on a virtual MDIO bus. A test module held the probe thread for
+2 s right after ptp_clock_register() with a kretprobe and called
+clock_gettime() on the new /dev/ptp1 from userspace in that window:
 
-The two allocation failures in the SQB loop jump to err_mem, so
-moving the cleanup to fail alone would miss them. The existing jumps
-to fail are all before that loop.
+ BUG: KASAN: null-ptr-deref in phy_write_mmd+0x2b/0x80
+ Read of size 8 at addr 00000000000004c0 by task trigger/87
+ CPU: 1 UID: 0 PID: 87 Comm: trigger Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  phy_write_mmd+0x2b/0x80
+  lan8841_ptp_gettime64+0x52/0x100 [micrel]
+  pc_clock_gettime+0x99/0xf0
+  __x64_sys_clock_gettime+0xda/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Do you mean to send the allocation failures through a common unwind
-path, freeing only the SQBs and arrays allocated so far before the
-pool teardown? If so, I'll rework it that way for v2.
+phy_write_mmd() reads phydev->mdio.bus at offset 0x4c0 of a NULL
+phydev. On a kernel without KASAN the same read is an ordinary
+NULL-pointer dereference; only a KASAN kernel was run.
 
-Sorry, I don't have OcteonTX2 hardware to test this on.
+Move skb_queue_head_init(), the phydev assignment and the two lock
+initializations before the ptp_clock_info copy and ptp_clock_register().
+They need only ptp_priv and phydev, both ready at that point, and need
+no unwinding on failure, so the error paths are unchanged.
 
-Thanks,
-Guangshuo
+The ioctl paths for PTP_EXTTS and PTP_PEROUT additionally read
+ptp_priv->ptp_clock, which this patch does not touch; it is still
+assigned only after ptp_clock_register() returns.
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Fixes: cafc3662ee3fe29a0027e0a947e6c6493cccaf60 ("net: micrel: Add PHC support for lan8841")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/phy/micrel.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+micrel module built from an unmodified v7.3 source and probed on a
+virtual MDIO bus answering the LAN8841 PHY ID.  A test module held the
+probe thread for 2 s right after ptp_clock_register() with a kretprobe
+and called clock_gettime() on the new /dev/ptp1 from userspace in that
+window, producing the report above in 3/3 runs.  With this patch applied
+the same test gave no report in 1/1 run and clock_gettime() returned
+normally.  checkpatch --strict is clean.  The lan8841_probe() order is
+the same on master b83b037f934ea2bc, where the patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
+index ac3a12d0e088..4954e702a186 100644
+--- a/drivers/net/phy/micrel.c
++++ b/drivers/net/phy/micrel.c
+@@ -6071,6 +6071,12 @@ static int lan8841_probe(struct phy_device *phydev)
+ 		p->func = PTP_PF_NONE;
+ 	}
+ 
++	/* Initialize the SW */
++	skb_queue_head_init(&ptp_priv->tx_queue);
++	ptp_priv->phydev = phydev;
++	mutex_init(&ptp_priv->ptp_lock);
++	spin_lock_init(&ptp_priv->seconds_lock);
++
+ 	ptp_priv->ptp_clock_info = lan8841_ptp_clock_info;
+ 	ptp_priv->ptp_clock_info.pin_config = ptp_priv->pin_config;
+ 	ptp_priv->ptp_clock = ptp_clock_register(&ptp_priv->ptp_clock_info,
+@@ -6084,12 +6090,6 @@ static int lan8841_probe(struct phy_device *phydev)
+ 	if (!ptp_priv->ptp_clock)
+ 		return 0;
+ 
+-	/* Initialize the SW */
+-	skb_queue_head_init(&ptp_priv->tx_queue);
+-	ptp_priv->phydev = phydev;
+-	mutex_init(&ptp_priv->ptp_lock);
+-	spin_lock_init(&ptp_priv->seconds_lock);
+-
+ 	ptp_priv->mii_ts.rxtstamp = lan8841_rxtstamp;
+ 	ptp_priv->mii_ts.txtstamp = lan8814_txtstamp;
+ 	ptp_priv->mii_ts.hwtstamp_set = lan8841_hwtstamp_set;
+-- 
+2.43.0
+
