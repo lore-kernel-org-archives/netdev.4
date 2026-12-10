@@ -1,169 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796893596;
-	b=4HFVijGZrTsjP7xnKM1SiCEhRmLH2deyBiU24QZjjpPzroTkGdKgB1KD91MCL2UpFfIZ
-	 c9uNfRANaRLzMQdgdNlwWJoK5WKsK1iGCsFf7d43zzYTkj4LTx4iYDjBoaHESpqKcLFHL
-	 jUyjyGojVKZvZGYaTWkjmS6qYwQv1bmw3icU98ZNJ6aEvcOlbLYxMVkAo85ni9cO4RDzG
-	 V1RoUZY3VowSS9JRHbjXQsdxx8DNiTeVvFtGu3mM5NemWt1hMu5uRs2O7YUm5HFqWLHxB
-	 eUrrT+1PUuxWEK1X8y3EnUFBOzWFFA/ghxdEzSAuCU7fL5yCxEB1TpPsvJDtgcschyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893596;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=seAOraWGNtsjW9WziIWOZ5gP9ThdFcUiYWGdqZyx6Ro=;
-	b=04SuL+ax6jUzaPnT1+1b3jz10Xq/rr2hWWOqTDHL74y1GYwCAzxgWtyxh6XZm6ZyYMao
-	 ahqXLPT/LLxKZJH3/aUcPSpvlg5aBa1pGZiXvYDtTppicCtPM+trvsW38IPHULk3NBU7D
-	 +OuP70xOIniBU1I6wdVttm92+jpcbQbfs7V9t5p8t6NsP81vfTRN15Z0sefMPbPPVr0Jh
-	 4yfGimC5XSmkU4YfjsItiC00h6NqgBO+b5wYimIWq/gNA6A972DdeFGQAbG07WJSObv9t
-	 CWXyw+O8ZunkELx/zIHyLPqs7fAKjwS6BuPWRDGHarFcZMJklWIAZRQWUD8oTaw2MPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fMXX29LV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.4
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010004.outbound.protection.outlook.com [52.103.2.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.59
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796893888;
+	b=elayG4C0SA6Bn3IA9XRNyE+Q+WpEuJIMPZweohVAKQpPa7kw7rgLGPD9bxQ4brMfWCxZ
+	 6XCQejssh5QE2ZVtgvvK9ffgpmPwhDesPL5hBJDP3XYTwhxLjD1j7enszE+L7a2Gc+Ffj
+	 /1+lKwtvVQt67VVmTCqt8YMIeGyqTkw7e2whw12+8gBssDFPILCFoZXahNtmeHwfLVQj+
+	 OTzEIKAjb+HdtUeOu5GN1OkoqGiUsZuQ6jJ2SLXwCrp2JUFKVoGXZGf/jPTSUuqfwXs9D
+	 t9JudjfsM3imy+OVjxZI9n6Mucq6Ov77ydKEHHLmT0An0PuR/6zu10sH0zh6UEnsbuw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893888;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dMlkLJV1mhNFFsMOjHNz5BzfMvvOX3i1E+GZCeJEoyo=;
+	b=EtprvA5+KQkfnuxVM0QwvSG5CjdHmbHoj0ze4pktNQ/WSmOfYDxKx7B83MHAO2xdcSl4
+	 a1P41Xy1MKg6TwaWuzIVXQkKK0g82V58MUAQiAK0ApYmPl/QuAy7l/+vpo6U21NInQ64t
+	 pPmBcTSdBJS7ozUWjEhVZac3igW7NkcQkKnFuy8Z6stPqPZFrflhbvud6N13B1C893LIe
+	 VAICj81L6UUNR1gFVjSkQUCzYHlxJkqreuqcOXXkhpPwspal24W9p6Ogxb117ScMHJbV9
+	 rP0xFB+y3mbkE/0UtO/MgZgkp5h5DTgJODtkd78SKQdYRvJMlrUFhfukQUQtbrqr5Jg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KRK1hLpS;
+	arc=none smtp.remote-ip=95.215.58.59
+Received: from mta1.migadu.com (out-59.mta1.migadu.com [95.215.58.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1A0606A31A;
-	Thu, 10 Dec 2026 09:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B1A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FB7606A323
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FB7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fMXX29LV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lWZMvwZwjYevXMa0wnYIi1aNr9Fj0Yz1E3a3yMU47wA2R/lYNvZ/HQ2Qxo84jlHQh4Amk1s0T4pvZXBlV2TdAaRf8t+q/vJ82vg4QQ7pjqip6lJKppc46zeYq27969AN1TZalcfm+x15m7A5iVf1feXDVOip2YxYhpl8PD+pQ6oIDiZpyW9hFPib64IE8x8CbQWNO/DVFdi+slhlctdPDInqg6t/kbqnB0NQHgvGzVHZIw5KpTOg8sUHaDigvfoTfo/Y70+jt09wF/e1gNf+4yxe6hALtqDYMx4U1vnnNLRIlSvq/xXs0BWZITnRXb/pTwCCISR56GOSEiPCl/xEDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=seAOraWGNtsjW9WziIWOZ5gP9ThdFcUiYWGdqZyx6Ro=;
- b=da/k9bc6wUNqfHd0Z2Hpaop/fEU3HfrHGin98TAIPjMzf2dxqHEr3buovVbR8QBby4CXOcRf0PVGBv+y8RbJZzLA4J6mggRdgqFL5v2GXwwuGeb3x/1RZoxn2rLhQXBX7KiGn4eAgsfd5+OudDNYzSpsFuVshLlfXXd5YJI3vhCzA/tUWJUU2vkobEOotXAizwMVPzYRZPwBJpb+RpVMYQZ8ANe8V58p7ouABK88FX1Pc3N7t65796Q1FJAen6XoXOeICLcqSyYjSlweqBwMu2FSFiwspg6ACCwUFjs27lvkUFr2oHhlGvj6sZXkg1C4OrKRA1nm+6qMpfDJnIuYWA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=seAOraWGNtsjW9WziIWOZ5gP9ThdFcUiYWGdqZyx6Ro=;
- b=fMXX29LVE1mBCetTBLddVkwU/0Yvg8FHfnGes4bft3royT6M5Xu8HzOAk8F3tE7N9x/C1TgXwJUSnz865Uyji08m8QZa7fjZ4HuyzW3qkMTYPET1jYOr1m0hITRJhtHmX4nKz+/tsxK3QyB1DzfQZbxhn2s/eoL1RMUgB+LF27f8iP8m1WYwPF5U1Gcv0TS6ToPNuPu0oa7xRHlv++M1ag3ix92et70zPRhyzjsZhT8d9/MHqOOnHqPFhLH5QQANvX4MkHDVUEQThNaTQcfiYMbGhToTOXjRlg16kWmqhQt0CzJKBTu5fI32kLH9qZjMtP7YiqTrmc6Fc59VAi5SMg==
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
- LV8PR20MB6958.namprd20.prod.outlook.com (2603:10b6:408:20b::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 09:06:34 +0000
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 09:06:34 +0000
-From: lite luna <NicoleBarnes6102@outlook.com>
-To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, Eric Dumazet
-	<edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, Heiner
- Kallweit <hkallweit1@gmail.com>, Andrew Lunn <andrew@lunn.ch>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Icenowy
- Zheng <uwu@icenowy.me>, Russell King <linux@armlinux.org.uk>
-Subject: Re: [PATCH net] net: phy: avoid synchronous request_module() from
- async probe context
-Thread-Topic: [PATCH net] net: phy: avoid synchronous request_module() from
- async probe context
-Thread-Index: AQHdiGpgJk6R64zsp0SHVSse9RX6UrdV+g9J
-Date: Thu, 10 Dec 2026 09:06:34 +0000
-Message-ID:
- <DM5PR20MB2134D1E44F3B86B1D7F8005CD2542@DM5PR20MB2134.namprd20.prod.outlook.com>
-References:
- <DM5PR20MB2134A252A54520D0D7EC7A77D2542@DM5PR20MB2134.namprd20.prod.outlook.com>
-In-Reply-To:
- <DM5PR20MB2134A252A54520D0D7EC7A77D2542@DM5PR20MB2134.namprd20.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|LV8PR20MB6958:EE_
-x-ms-office365-filtering-correlation-id: 63b9a01a-187c-4a73-7d59-08df569ce37d
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|22091999003|19101099003|15030799006|15080799012|24121999003|8060799015|8062599012|31061999003|19110799012|6140399003|261005200801699003|3412199025|4302099013|440099028|102099032|40105399003|10035399007|260806224601699006|26121999007|11120399003|3430499035|1602099012;
-x-microsoft-antispam-message-info:
- =?gb2312?B?TkRlYkkzWnNsM1drQ0RFYlBKMkFMdloyeHZaOC91ZHlNNUxRR20xaHRBVndS?=
- =?gb2312?B?a0l1ZmZoSVhGSlZ6bktPNURlOUFuMmFsRjEzWnl2MGxXLzdtc1ZWcHVVbmlp?=
- =?gb2312?B?OGxaVjZFUWgxOEJ4TE1ZWHZkUlpQRHFtbjQ3QWJNZVUxWTZyQUc5UW90bHg5?=
- =?gb2312?B?bWtZYUxMMGQ0amJhMWxzbmNSQXo3cW5qcWt3ZSszd2Q5UVJQZ2R3bHVxeVlD?=
- =?gb2312?B?YmZoZ2o4MjkwaSthNk5LOUJ2Y2xFa3JDb0l5RVkxWjY3VzVYV0hXZm5QQ1JS?=
- =?gb2312?B?Mzd0VFUrRktKS1gzZTFOSU5FSEtmUk5ickx4ME4rb2VDZmxBNG5UbTZ3bVpD?=
- =?gb2312?B?N3kzVVBKK0RubXJhOUFHcmdrM3RVaisrMFZuTWpJRzJmOUNMdTA2OVp4Zzg1?=
- =?gb2312?B?OFJkUCtNb0NXQXZOeEUyeDlwZmRtSVI1QllPQm9mengvc3BaTExUdlkzZWZU?=
- =?gb2312?B?VTBpWTZNM1EwRmdJd3ZrM2lPamVyeGJTaUZXQ2xWTzRzUTJMc3IrY2U1cW5h?=
- =?gb2312?B?QzhNZXArRjI3emtLUlhYOUt3Mm5ET3RYaW5vMXVzc095TGcwOEV3eDFJbVR5?=
- =?gb2312?B?UFhKK1RwYThlUVpTM1ZYYVRsUFhuN04rZS9lWjlFOVpCOUtsOWJQWUlPNDBm?=
- =?gb2312?B?UVNLemw4RS9OMExUYTAyUHNWcTV6UlFGQmpPSTBzd0drcHBvMktmYTBLcmRT?=
- =?gb2312?B?bkhHbzlGSjNYc1hqMDBQd3hja3J2VFZnOFNNcUwvT2s5SG00U253MitObzNz?=
- =?gb2312?B?UzFYcGI5dW5ubGpJMFRTTUVnU1pQSWczSGl4RG1kOHJVNWN4OGtDZU5LZzdO?=
- =?gb2312?B?Rmx5bUFtRXl4YTRRbzVlU0xIY0lERG93cjBESGI2QlZidkNES01IeDRwSW5p?=
- =?gb2312?B?K3FsYWEwL2JYNkQ5SVpWdjVZa1NRRVExdy90V1ViSkVKbVdzcDNFbzVEQmU2?=
- =?gb2312?B?QzZNK09PVmVheU1xdzFQZk1kRHc0VFlaSTJoZnVLWmJnN2g2dllaeU5lRHlv?=
- =?gb2312?B?T3BWaG9ENjR6ZlBjQmRYcVF0Vm5RbHZjR1hCQjEyU2tkVE5GYTVuOFNKbml5?=
- =?gb2312?B?blZ4OGZLZ2lqanlCcmZqT0E4WVdKYm9NT0VyYUJLTkRqMWIwZHpHZmJ0OHNa?=
- =?gb2312?B?TlMrYXo5UFJZcTh1U0xyd1hyamtrSlAvQjhVQ2syR01kMUNDZm1hbWw1YTZn?=
- =?gb2312?B?ZWFFb1hYYmVoNXdhejBSWHdNUit3eTVQY1hpbzAxeWFCTFQ5MEtRWEQ0eXN3?=
- =?gb2312?B?eGhMWll2Ty9MSmQ4KzNKbmF4WFd0ZVZtWThaTjhvWFBiZWpCM2ZhbUJFbDM2?=
- =?gb2312?B?QXRjRTlISFY0ZkF2YkxOK21iQmxuZVNScWFxWTVXT0F1MHY1eitTZWtsT1Vz?=
- =?gb2312?B?dy93UVJFdXMvc3JFM05DczJYWXB5NVpreGhpV2x5UlZuNThucDdGWGtJaG9s?=
- =?gb2312?B?SWpkZGlPYmRjMWNyRTgyakZJTVU5bFhBZTVuaTBLYWEvWXVHZXVxV1g1Rmkz?=
- =?gb2312?B?UzlobmNqQ0dlajUzaXhkc3c4NGgyUGkyQ0hTYm5Bc00xajJGRTNhOHozcEVR?=
- =?gb2312?B?a3BQWjJZSWppQW9obFY4K0dJSEo1amhtQWxURDFiTnpqTGVzaTlPM0pnMzA1?=
- =?gb2312?B?ZFNlK2FRSjdoQUxhVGIvWWJQS2wza3c9PQ==?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?MFZUVkpkRkNuWnZvREJPN01td3RUdmNoM0lpV0wySXcrcVVMMlpXdGVLeTM5?=
- =?gb2312?B?WDdyTXorUFFTU2paRmlzMEorQk8wQTdIM2tpaDVQUjV0dEVxVkpUOXFZcDVp?=
- =?gb2312?B?TDVwZisxaE5UcmJjVWJaQlhOTVhTVUMxUGJidStlamZVdkNjOFVTclFZVndB?=
- =?gb2312?B?L2xpWDQ2SnI3VWVQdUoyZm9pTnBubjJYRXl6ZEVVUHdlbHR1S24veWMwUjVt?=
- =?gb2312?B?RXphWHJNRlJPVVhTdS9OTmNXMlFBa0Nxdmx1Y1BFMFhiWTRhTEE4bnhlRDJs?=
- =?gb2312?B?N2VMQ0xWRk4xemVTeTROa1laMXQvQ1VzaERLZDZqV3lQbHhnOFg4d1hxcTU0?=
- =?gb2312?B?aE1VUmNPWU43ZGRvN2Vxb0RxUXZxc0xZZXdhUWRhSEVDQ3lHa1d2amkyazJV?=
- =?gb2312?B?WVg3ZEZuUmJNSGZjNS84WTNKUWs3eS9selZaOFNJMFNZOVFRQlJ3ZEpBalpF?=
- =?gb2312?B?RGNGQTRDRy9iM0tSRm96ay95Ti9xcTZmWWJYSVhTU0NHTk9sZGM2S3lteE1W?=
- =?gb2312?B?ZUE0bzNqR3daeEJ2ME9vT2hWZkJ6dGV0NzI0bU1ITUl1NTdqb1lkcHlNb21n?=
- =?gb2312?B?Rjc0VEsxenhpdnNmcGp2TjJqeWp4ZWpxZDhSY0VqY0lmUUxNcUVSNWxZVzFx?=
- =?gb2312?B?VWMvbUxsMHlOZ05RdCtmWEJwOE13bE5TSUF6ZWt6aVVYeXp4RmdZaUFXait4?=
- =?gb2312?B?MU5rQ0M1Z3lIa2lXKzgzUjFRbjdLN0crUUFEaTFETDZGbGQxRkpRWDVlUCt4?=
- =?gb2312?B?ZjVobmdwL3ZNT09mK3BuRm5xVFRGUm84RlRQTEk4VnZWT2JPc3hiby9YZlQ2?=
- =?gb2312?B?T3U1N09HTU1lcnpVOVg4K3lzU1J6R2ZtYjVRNlBFa2RtTlRib3VXR2NCVC9w?=
- =?gb2312?B?OHczMmFHRlBNaG5kSFNncUZhKzBRZjVxblN6NC9ZRi8yK24zaGcrQVorYm4r?=
- =?gb2312?B?NXVXR29XT1pONGl2Nk9SS0VsaFF6b0dMWFFKSkEzK0VSMTQ3M0FiYXZTQ0lW?=
- =?gb2312?B?b1RGOVI5cjhJUWlYaDBtNk4zRFVyV1pFSkY3QmFFcVljdDAxNG1OamlLREF1?=
- =?gb2312?B?OU5VakE3WEdRYTB5dm5WRUFEM1UrNmZXc1QxQllIRTU0WU9lU3E4Zk1OOW83?=
- =?gb2312?B?a3ZaV2N6TGwvTGF4YWlUYnZLei9mTHBwQjhES25wY1RDSVJpVGUzelV0b0ll?=
- =?gb2312?B?dDNpNkN4ZnBTR1E5MG43QXJ4OWFHNVFPL2YrTGdKKzQ4WHR2a1EvYXZ3dSs5?=
- =?gb2312?B?bmdHd24xb3JaUmQ2MWVCRm5yUW5LTVhhZEpnSnlLYnV6UmJRZ2h3R0EyMlpt?=
- =?gb2312?B?aUdRenppQWJ6N0xjNUF1Um5KNGF0SkRZV0xiTUZLMFZvZXl4VksyYTlwRW5j?=
- =?gb2312?B?QURyN2ZGQi9OaU5YY3NQbGRIeE5zdE55eHNySDF2OEd5cW9wSlZHbFBEMzZl?=
- =?gb2312?B?a0hwdUFjaWJXb2tLQXhNcnNiSENqRmNQYld4OEVsYksvRGEwd09DQUVCaFFW?=
- =?gb2312?B?dk5OSlFvaTJGejNScjJTZjVGNmdyNUZlWmlPZzBQaldtVXkzbG54Nm1neGpa?=
- =?gb2312?B?NXFJZXBINjJuK2RrRlZwYVVYU1FkZzduYVNLUjJWUk5Tb0k1bGs5amVFY2ZU?=
- =?gb2312?B?cWVXd05uNTdBTWEybDQvbjVSSzk0MmFrYXFlZFkrTDh4QTNyNjhKR2hJYlhC?=
- =?gb2312?B?SGlha0dXUnB0d1BuRU5SY2swUjlidXIvVE5RMzh6SjdzS0VQM3VjdHFVTDJy?=
- =?gb2312?B?bUxENXd2ZHE2c3NIMXNsR3F5V3pROGdBc3dOVE1qdzA4T0doWXV0UmY2b3F0?=
- =?gb2312?B?SWkzUDA3dFBlSWJaTW9XcVlmNUZyaWVBczRCU09qeE5OMnNSMW5BOENPYmtK?=
- =?gb2312?Q?3gxYspwFAdNh9?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KRK1hLpS
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=q1U5gg8hDc4i4r2XolgIcoOVLCfWxakhJp7+K/w8z5c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796893885; v=1; x=1797498685;
+ b=KRK1hLpSyIqGMVIMOOEYSKsKWsESvCb/CT8+j3FXxF128O0EusjeQdaHfxXu9brljLu6Z7K7
+ vK/e3cpt+6MJee/j8yeWmhhwMaTgrYlG/jOzwp+1+rTulocFbU3hKPmERoty2J1rx+C94zm2k9A
+ 3fh0sGCIJrq8bTEOIxVzfe98=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1f4005929033d45e;
+	Thu, 10 Dec 2026 09:11:25 +0000
+X-Mizu-Trace-ID: 1f4005929033d45e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2fcb37af-732f-4480-9409-5c1a2c9990bc@linux.dev>
+Date: Thu, 10 Dec 2026 10:11:20 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -173,21 +58,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63b9a01a-187c-4a73-7d59-08df569ce37d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:06:34.0911
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR20MB6958
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 2/3] net: pcs: rzn1-miic: Add resets to rzn1
+ info structure
+To: khendry@reliablecontrols.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261209-miic-reset-consumer-v2-0-6fb77b895200@reliablecontrols.com>
+ <20261209-miic-reset-consumer-v2-2-6fb77b895200@reliablecontrols.com>
+Content-Language: en-US
+From: Clement Leger <clement.leger@linux.dev>
+In-Reply-To: <20261209-miic-reset-consumer-v2-2-6fb77b895200@reliablecontrols.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-SGkgYWxsLAoKSSBub3RpY2VkIEhhbnMgWmhhbmcgYWxyZWFkeSBwb3N0ZWQgYW4gZWFybGllciB2
-MiBhZGRyZXNzaW5nIHRoaXMgcGh5bGliCmFzeW5jIHJlcXVlc3RfbW9kdWxlKCkgaXNzdWUgWzFd
-LiBQbGVhc2UgZHJvcCB0aGlzIHBhdGNoIHRvIGF2b2lkCmR1cGxpY2F0aW5nIHRoYXQgd29yay4K
-ClsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9yLzIwMjYxMTI1MDgwOTM5LjE3NjA5Ni0xLTE4
-MjU1MTE3MTU5QDE2My5jb20KClNvcnJ5IGZvciB0aGUgbm9pc2UuCgpSZWdhcmRzLApsdW5hIGxp
-dGUK
+
+
+On 12/9/26 18:50, Kyle Hendry via B4 Relay wrote:
+> From: Kyle Hendry <khendry@reliablecontrols.com>
+> 
+> Update the rzn1 info structure to include the resets the driver needs to
+> deassert. Allow miic_reset_control_init() to succeed on rz/n1 if there
+> are no resets in the dtb.
+> 
+> Signed-off-by: Kyle Hendry <khendry@reliablecontrols.com>
+> ---
+>   drivers/net/pcs/pcs-rzn1-miic.c | 20 +++++++++++++++++---
+>   1 file changed, 17 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/pcs/pcs-rzn1-miic.c b/drivers/net/pcs/pcs-rzn1-miic.c
+> index 682a73cf5a87..af9c6f2a48d8 100644
+> --- a/drivers/net/pcs/pcs-rzn1-miic.c
+> +++ b/drivers/net/pcs/pcs-rzn1-miic.c
+> @@ -128,6 +128,11 @@ static const char * const index_to_string[] = {
+>   	"CONV5",
+>   };
+>   
+> +static const char * const rzn1_reset_ids[] = {
+> +	"tsrst",
+> +	"crst",
+> +};
+> +
+>   static struct modctrl_match rzt2h_modctrl_match_table[] = {
+>   	{0x0, {ETHSS_GMAC0_PORT, ETHSS_ETHSW_PORT0, ETHSS_ETHSW_PORT1,
+>   	       ETHSS_ETHSW_PORT2, ETHSS_GMAC1_PORT}},
+> @@ -226,6 +231,7 @@ enum miic_type {
+>    * @sw_mode_mask: Switch mode mask
+>    * @reset_ids: Reset names array
+>    * @reset_count: Number of entries in the reset_ids array
+> + * @reset_required: Whether failure to get resets node is critical
+>    * @init_unlock_lock_regs: Flag to indicate if registers need to be unlocked
+>    *  before access.
+>    * @miic_write: Function pointer to write a value to a MIIC register
+> @@ -244,6 +250,7 @@ struct miic_of_data {
+>   	u8 sw_mode_mask;
+>   	const char * const *reset_ids;
+>   	u8 reset_count;
+> +	bool reset_required;
+>   	bool init_unlock_lock_regs;
+>   	void (*miic_write)(struct miic *miic, int offset, u32 value);
+>   	enum miic_type type;
+> @@ -766,9 +773,12 @@ static int miic_reset_control_init(struct miic *miic)
+>   
+>   	ret = devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
+>   						    miic->rsts);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret,
+> -				     "failed to get bulk reset lines\n");
+> +	if (ret) {
+> +		if (of_data->reset_required)
+> +			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
+> +		else
+> +			return 0;
+
+Hi Kyle,
+
+I think this can lead to some errors if reset is optional but reset 
+controller wasn't probed yet (ie ret == -EPROBE_DEFER). If so, while 
+resets would be provided in the DT the MIIC won't be reset. I think the 
+"else" arm should probably check for ret != -EPROBE_DEFER or something 
+similar.
+
+Thanks,
+
+Clément
+
+> +	}
+ >   >   	ret = reset_control_bulk_deassert(of_data->reset_count, 
+miic->rsts);
+>   	if (ret)
+> @@ -855,6 +865,9 @@ static struct miic_of_data rzn1_miic_of_data = {
+>   	.miic_port_start = 1,
+>   	.miic_port_last = 5,
+>   	.sw_mode_mask = GENMASK(4, 0),
+> +	.reset_ids = rzn1_reset_ids,
+> +	.reset_count = ARRAY_SIZE(rzn1_reset_ids),
+> +	.reset_required = false,
+>   	.init_unlock_lock_regs = true,
+>   	.miic_write = miic_reg_writel_unlocked,
+>   	.type = MIIC_TYPE_RZN1,
+> @@ -873,6 +886,7 @@ static struct miic_of_data rzt2h_miic_of_data = {
+>   	.sw_mode_mask = GENMASK(2, 0),
+>   	.reset_ids = rzt2h_reset_ids,
+>   	.reset_count = ARRAY_SIZE(rzt2h_reset_ids),
+> +	.reset_required = true,
+>   	.miic_write = miic_reg_writel_locked,
+>   	.type = MIIC_TYPE_RZT2H,
+>   };
+> 
+
