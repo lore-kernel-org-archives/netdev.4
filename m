@@ -1,86 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925783;
-	b=F2rdYCKJesRIp/4MdJoQ/Lnee56MIJyysiOu8t6fZU7IxJNBvUqe1kgfRYBb3RyMuf+h
-	 sZ4/mzjGeUu/BAb8mO5nzVPEPlGgItwn9oAfkE8ilFkxZvrNxSjSH0//zxgM3bxWqKDEI
-	 2NcVjyjhKy21zVALZMpsoL+SNaZ6/JkH1CIiSFBAP9qHrcxmJiSImM+x7qW+Lv3OLb7Qi
-	 5hGKYOk+f5y172oKOvnLPx8cbQL7O6vwfaN5fdLZMttQ/+9UeLDePheVzOP7xN/zYxqQ9
-	 R2JoZ0luMT2NcEYYy/a3HPAeVps7S6VzmGIs/Waq4VEJz2FTrl6ji0Tm1uhMjsv6K3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925783;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=NM0z48rugQked3iqPxvV92s8LPjt2/RDtCNwsibD50I=;
-	b=bmjjbg7y+ActTdP7wYRVwmJYs9PDXdp8agYGFk5h6lquK7aRMgGeOAaUf8IgpUw4oEay
-	 MTIPsN35XWqVxuPrnZr2gs6H9dFs5kNUHXfVN9wdeLgxbP/xfDJIVcjhHJTgAlULGvwro
-	 YRvUZKBHCfzartm9NyeW7kC+h9bAPiG5Gd+n1O0Dtne9RkwHH1dgdjzITtldII4klgFgz
-	 8jEiSs6glFao4a9MBOYt88Zu5rxlMcJT+c2ABYvJm1il9DCO4x633fvQyz6vqjXRY8cxs
-	 wG4nhA0oudtZVaXZUx5sxkTL68MGMayiFmwc5qoQPYPW/NWiY6/xbXEZah4zD3NCYWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fQXBLQ5L;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796926009;
+	b=pjDzDEbDKWtQslKqC+rGiKpbYxNTAOW2p/oZh7oz9hqhK6GW2d6u9BmMQQHPNG89kyku
+	 f/uNPgz4AsqYwkWXc04RiaP0GjOYYru2OJxAVZ86By50RAFNA4Ct2gAanPHUL3m+k1iAO
+	 KNjO3izJwY0YZs6P5JSF0D5vdyZVEAFShD2RAvLKgyiOVbaRCwfLKXo70aui/d3tBwWt1
+	 IHzZa/fY8K32Q55xgO1zxEQ0hezpklX/hI4tWD20P0euCaXi9/O8FmbLkpwa/trGyzpRl
+	 jf4BjL1NdcWzMy3DW4eqJmt7n155niVvT18BDN1AqW9TDILOGV9uDCM1o1xSHAlMB8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926009;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=P8b/YOfCO8Iik0yhP5m/xQ3TMCEIQmWkVrsEMwU/IwI=;
+	b=EKEXuNFLvlWDZWsWus8m7RCts2O32CpPUctK3F5nzJVdMDlUpv3N5QTDrQdgWTnxqSiv
+	 QMkOKONpfzb6XLjjdjzXwHPerUNATkogdK9cpmio8yL8BiweNIdCbaInK+tnsAUA8BM9S
+	 OshI+v5UJgisQm/efWapVEMUcvZixdB+ort70uZuNebmnhqbfcDM7rYhK+PWS9aUlRXgY
+	 qv2jWMftTeZ+1DvGl5MoaeBh7fuvci+3dDjfM8LpwCVCf8PLlGi2TD3Xx0RnSZam5NPGi
+	 +WpTnCHEsSiVml2C3xtdfy8QQGjywqnKYvcB0hSrQcFcyaCKAHVQe50UV1Gxg7c/PYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=on1Djmym;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.27
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012027.outbound.protection.outlook.com [40.93.195.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31B1606A31A;
-	Thu, 10 Dec 2026 18:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31B1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229F1606A32D;
+	Thu, 10 Dec 2026 18:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229F1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fQXBLQ5L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796925783; x=1828461783;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=NM0z48rugQked3iqPxvV92s8LPjt2/RDtCNwsibD50I=;
-  b=fQXBLQ5LJh0yZ/5enGUssD2ijaqHuWZRISZrTp0UfDc7rpqhWulBzm4I
-   Jzysm+j3R2zg1ol2B32r2eZkL2iIPit4jJs4T9Jz97YRiw5Lbuw6T6pQy
-   etbP7PlR/es12fWDyiq45Ru2w17YUd0GZtB4GpzFqIZFY3aOkBkHkGtId
-   y3i+iMR91CI3JRxJmBI9sA+PIoE2lDOvPFVHjJmU+bfoeGQgDJOVI+reb
-   96l6q6dSnJe6YsQxsnakhlF6gNZL9CSALzxw//xaYJHYl/w7cq6BfK8OP
-   V7EQ51jl+gnQ3vW8mp92juIkttEVkuh2a9Vy6BVAK43Aj3NAtkSN+HxzB
-   Q==;
-X-CSE-ConnectionGUID: XtvrI3IYRTe1k4V5dbz6rA==
-X-CSE-MsgGUID: /6+MsspATVucsD2gO30ZZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5978599"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5978599"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:03:02 -0800
-X-CSE-ConnectionGUID: /9M0xJAHSo6hwcer2/UqiA==
-X-CSE-MsgGUID: RNbJ20F4SjGaknYKHM/Zbg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="16056733"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 10 Dec 2026 10:02:58 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbiTo-000000006rl-0GzQ;
-	Thu, 10 Dec 2026 18:02:56 +0000
-Date: Fri, 11 Dec 2026 02:02:50 +0800
-From: kernel test robot <lkp@intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Sunil Goutham <sgoutham@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=on1Djmym
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JqpvSGxsyZs/RP5XkVdNzkf7WqTwiuutq4JcRU6NswhfYylMymCTDF2sUBfgXf9fPXeUoOyTm7v29QRXptJ3Nuy0Cb42a48/zMUg9OFmiWvjpEI5/IjS2EI2uA55Zjv/N4mPlZk9o2TLI8uVbAwGagc7ksqLv6bbYSRlQSZEx95khPtI7R76YxBE6+NqOM5Z+H6L/y/10JXFKv+cvX2nfcBBEcFhDYFoJHTTYdXe+4Tb4vRQoaU0cyLXIyCS7fwcuXfdTCpWgE2/ruv6cMEiodkZn+TboJwDBUZoyNJ8YQ0G8zk9jo39eNnn3MrlKCt3HnD5dacqi5YLJhI+klzPmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=P8b/YOfCO8Iik0yhP5m/xQ3TMCEIQmWkVrsEMwU/IwI=;
+ b=v2e2/dZoB1Puza+g/bi/Wbt+2O1GsHshNPVoJS5VT0hrIYXdXS5z7V7Wk/Fo7to+AKzmPGUXmWHTk7OXiQBh/GlltF0Mw/6R5iYmXEi4EJf5xfQbV7yGBKtFpp8mqgajwkFnWSN5xhcX8c2fqA0YlTOk0ECY0L0CPadwS8jPpNNpjiqdn1eX/fyWhvod8zTuRa6gKax55Q9pTNJt6LMNzvx7N7BiA16hUiWs4Jepz6dX3Uod5Cu4sjTyYW0nioSO5AlCLttQF62KnOr5xW2H6NleKeqz1i8oSSXP5X3cjShDm5elE68DrLKXZJYVmo1WzsAdrQ69RmAggMDiN91/zw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=P8b/YOfCO8Iik0yhP5m/xQ3TMCEIQmWkVrsEMwU/IwI=;
+ b=on1Djmym6whvBeJy4IuWZp6H9Dx8I2Fj/UK4XvAaoF+241h3/4E5uCp/ZGs9s41Rk8j8x9ZSDRUmxZRs984CntpsTu+3LPuO2ncjwiJWHxWqHgzsL0pTZCyszrIw+S+AFrty3+YTYCC9dHS6+2K7k6tUs5nIfDMazfXeQndZBH4B6iL7vDjHQwvgyxrFXUj/YTx9LCbohgLoKjGltzsyAtnZIWdzM3iz3/qps+dei2Tr47mBhA+eeNfOm7gPIqDXKjwjD4a7pCAJuOib1+u2kYfJWtTQR3df7ySZ+ooLNCSnkgmpMMlTddnNhgEPvjUn8SPuovRpp6/yxxOldEbiog==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LY0PR12MB250945.namprd12.prod.outlook.com (2603:10b6:404:214::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 18:06:46 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 18:06:46 +0000
+Date: Thu, 10 Dec 2026 20:06:36 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: liamsmith827 <liamsmith827@grapheneos.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] octeontx2-pf: create the workqueue before
- register_netdev()
-Message-ID: <20261211015639.cRj9AqTU-lkp@intel.com>
-References: <5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF@stu.pku.edu.cn>
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Ahern <dsahern@kernel.org>, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Liam Smith <liamsmith827@proton.me>
+Subject: Re: [PATCH net-next 1/2] ipv4: add net.ipv4.fib_output_require_lookup
+Message-ID: <20261210180636.GA2338134@shredder>
+References: <20261209233331.76979-1-liamsmith827@grapheneos.org>
+ <20261209233331.76979-2-liamsmith827@grapheneos.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209233331.76979-2-liamsmith827@grapheneos.org>
+X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::12) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,83 +104,204 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF@stu.pku.edu.cn>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LY0PR12MB250945:EE_
+X-MS-Office365-Filtering-Correlation-Id: 47edd4d5-d701-4b27-2560-08df56e85a41
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|23010399003|1800799024|376014|4143699003|11063799006|261009223027099003|261021121427099003|261021135927099003|3023799007|22082099003|18002099003|261102130727099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261022075727099003|261022113327099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	7W+7r+el34c+ij8qrlOIwCrjBvxU7eNxqErSeQ1Yk8tj8sUHsyhaRcdy+LTzBE0hVV7mQE5bjw/EIb7pD9b+L8matyBFvP+ht9r93/o1cSHuhk4uezHi/HPYqHoJs9Uu/m3YytxXANesu+HBa7PVsObLLB8MTKjuf8h4GoR6FiDfTmm/EFTwzG3zqlO2+C9wLRatqWtF4mD/06ECJZzRduA1Ucp2osRc/hDjw0OA1vL6V/GnsWyUsAljc7hAaYl8HyHgCgyxBiS228DcQzTtr/LI4ibMUWd2OXhUwz1qaoEWF/A1gAYOMKmPt+H+//xmKFCGv+eor1USIMnIegdIQlhrc5S4SKfQUutnpcY2xPv9hP9mZnsfFisEi7rhXWZ7NcBDaVNiBxBqExG9AcJbWKdAjjqyfMJazQvALvnG5XPJM25VewNr+RnZmf7lSntA/fRrL+nP4kZ8YfCA2zBjJuvc3PsS6X4VsUsUXHYslxhsWye1YTSxkQb3mH0zmtOgTfcl0954G0edn8d0cEYh7NEIu1L0qGZcNzY3Xrf8I49/PSakzpwvK6F9PcSWnPJqi/ocUs+59Wwl5hc+AgWKRQJHS7eAwRMNJzpUdF6kMqPQK4E6XF+Uv2IYAWpVAuyy11sMikPXugdCd3VkdcCUvqiA2BFCh8f4P1c2di2A/U0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(1800799024)(376014)(4143699003)(11063799006)(261009223027099003)(261021121427099003)(261021135927099003)(3023799007)(22082099003)(18002099003)(261102130727099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022075727099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iUBOrpKRGR7c34dEPgf1Pa+VFHAMAdGd651DvH6XZ5CRzkgV4O5ikTq3Py0T?=
+ =?us-ascii?Q?sP+H1LSbksY9ISyY9Fy2Mo7+Arpg7P60eD2M4j4TAPGFu0/nbKkjgt3Q3vpt?=
+ =?us-ascii?Q?Cwff93xL7qjBvacwNSPU3PTeBimK162PkxLS336GlNFky5gluCXEW4MwW9oH?=
+ =?us-ascii?Q?gOGCbDab0JKQIxUpq6IL6erkdH8QmBNEP9BnXkX0t2jBr2q6pOShlCm3wBXx?=
+ =?us-ascii?Q?0tWq5gx7TEn2pFil5G/v6gpL+Ovo4bIYEU5Xx+YY2EQETMF56Uw6ilcDVowM?=
+ =?us-ascii?Q?TXelNik2YLrExbyv058Z16O3Xt6DY6bnRfW+JmSwUOUHg/eOWlzrPtejlfzf?=
+ =?us-ascii?Q?DwKygYZog298JhyMP6kCc7Vh1ZjkoWe7zS4Z4tjiAV36RUEU2Ziw6gU59hxU?=
+ =?us-ascii?Q?eyA/8JbmNyjiScZFnhVdocl0RGW6eHwnuhdR74xl0PyXZxMRqf0y6xk3WsG+?=
+ =?us-ascii?Q?o7Auc2fUHatdjXcRkvYxw+mHvbxiVgKSeEY7qgNC/Jl/XF0D0VqjMW9Rhcmk?=
+ =?us-ascii?Q?QM963c1kS/aFumGi8mtdOJIssrC7bwpLi5btz36bMzht3UP4QyFjHwayeGYG?=
+ =?us-ascii?Q?npWNYnnDnI/sta2AzvSTCCIyCI+tZVeJs07rUR7SQF8efwjIYtSGFJ7pKIi2?=
+ =?us-ascii?Q?bmZw6/u+6xtd3JTUiqZ76P8bl4nyA90gLXbRX8m4zuKsZKy73sQf43SV3WqA?=
+ =?us-ascii?Q?6UxohxemDZxE93lwoSrw/eBOa8cAhvqlc3mBZ/DEG+jtu144AZqWLa1D2Fba?=
+ =?us-ascii?Q?u3be+jrelRg/0NqVAEVrPvPS6dbGvXWUlFGjvaRV+xXhceQNiUYO19Qb1lwq?=
+ =?us-ascii?Q?ojEGMpbNvpRD+tHQK+IDNRQL7oZVJQMsqRdU35A/VsAwJzvwjPA3P3znBpWu?=
+ =?us-ascii?Q?LkxABFlx1fjOkQsvWd/jVMGaw0LxePRVHu+JF0dBPdL+eGFu2e9+u8v6oYhS?=
+ =?us-ascii?Q?lLsaoQVCMaa8055p0o1cQBK1YP6fSgpa0ztw/qj3rfhHjCnzqNqDkpH4WyP4?=
+ =?us-ascii?Q?GGaNMq29dv64umiruP+4pb+yeoryRNqmtuUBw5C/c6v3ecuteALHvFAxFOV8?=
+ =?us-ascii?Q?VEMcqsFRPCC/9FZbRUCmbl5rVHbVVgoHoPlXmAsCCt0ZFKKk7l/dPM+0YWci?=
+ =?us-ascii?Q?BnGC2lhvzo/k8vFcbbIenXeVXlEJPGRC1qET3VUdosGDntJ08QZHROYho0Eu?=
+ =?us-ascii?Q?Ltbccr4Cx2PI0F/0MfpLWuKr8a53USszNnnWbl17CWLRHzNmLTVTqhV/GYGg?=
+ =?us-ascii?Q?gvp3r2Kaanm+w05o1ce7xFDneERNEmKGKmUfrIbNTnAPF1lpySvUT4EZuuuZ?=
+ =?us-ascii?Q?SbWp+ffw4rS6xinst8cqfbEoDNWwlezbcE3p9WJejiGw8wZakZDSxsC9tSgw?=
+ =?us-ascii?Q?2srenxc/GNRPZyJG82J8K6MQ/Lgi+JjWTOQtuGJWjEOiyzAFUcZzY4yeeDrV?=
+ =?us-ascii?Q?vgLzTwCe//XW9zs9nFo1Ykfz8IQ9xvtANtodK5wf7N9fKRhhL0fyy0pn4RIP?=
+ =?us-ascii?Q?0jTEwXp1hH0a3u/GK80hGhapolJraCkyGVacEvzTxdyrucfDDIoR85391q6v?=
+ =?us-ascii?Q?7wR3BsARuNp/MDtTq5JqiNARHca6PKioh0MCjOvc0qsTtBbKtXJT0atu1hv6?=
+ =?us-ascii?Q?NdRIxxf7XilqObH5COR59hWHmuUsSQIpxTPXx3C7oEktyXgxai+KKVSc3XWO?=
+ =?us-ascii?Q?KcjsxsozQdXl+eIMzFJEOkHevDnRRV5KVeK7er2CS45mQck8?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 47edd4d5-d701-4b27-2560-08df56e85a41
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 18:06:45.9197
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qalJd7e30gBFEVWyQuHuRbPcswly4w94v0Cbg7LYk7SBnvLhkA1XKqoWdstdaDOxazJJP9SY+lfNuySotueBDg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB250945
 
-Hi Yuanfu,
+On Wed, Dec 09, 2026 at 11:33:30PM +0000, liamsmith827 wrote:
+> diff --git a/include/net/netns/ipv4.h b/include/net/netns/ipv4.h
+> index 3efbc7f4b4f7..84937ed066d4 100644
+> --- a/include/net/netns/ipv4.h
+> +++ b/include/net/netns/ipv4.h
+> @@ -175,6 +175,8 @@ struct netns_ipv4 {
+>  
+>  	u8 sysctl_nexthop_compat_mode;
+>  
+> +	u8 sysctl_fib_output_require_lookup;
+> +
 
-kernel test robot noticed the following build warnings:
+There is a hole after fib_offload_disabled, in the cache line with
+rules_ops, fib_main and fib_has_custom_rules that fib_lookup() already
+reads. Please put it there and move the net_cachelines entry
+accordingly.
 
-[auto build test WARNING on net/main]
+>  	u8 sysctl_fwmark_reflect;
+>  	u8 sysctl_tcp_fwmark_accept;
+>  	u8 sysctl_tcp_mtu_probing;
+> diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+> index 02f043e67b71..fcea627000c0 100644
+> --- a/net/ipv4/route.c
+> +++ b/net/ipv4/route.c
+> @@ -2772,6 +2772,10 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+>  	unsigned int flags = 0;
+>  	struct rtable *rth;
+>  	int err;
+> +	bool require_lookup = false;
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Yuanfu-Xie/octeontx2-pf-create-the-workqueue-before-register_netdev/20261208-224700
-base:   net/main
-patch link:    https://lore.kernel.org/r/5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF%40stu.pku.edu.cn
-patch subject: [PATCH net] octeontx2-pf: create the workqueue before register_netdev()
-config: alpha-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211015639.cRj9AqTU-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211015639.cRj9AqTU-lkp@intel.com/reproduce)
+Nit: reverse xmas tree ordering
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211015639.cRj9AqTU-lkp@intel.com/
+https://docs.kernel.org/next/process/maintainer-netdev.html#local-variable-ordering-reverse-xmas-tree-rcs
 
-All warnings (new ones prefixed by >>):
+> +
+> +	if (ipv4_is_multicast(fl4->daddr) || ipv4_is_lbcast(fl4->daddr))
+> +		require_lookup = READ_ONCE(net->ipv4.sysctl_fib_output_require_lookup);
 
-   drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c: In function 'otx2_probe':
->> drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:3423:1: warning: label 'err_unreg_netdev' defined but not used [-Wunused-label]
-    3423 | err_unreg_netdev:
-         | ^~~~~~~~~~~~~~~~
+The new sysctl only needs to be read in a few multicast and limited
+broadcast cases. No need to add these checks in the unicast path.
+Please try something like [1].
 
+Note that with it the saddr case is handled as if the oif was specified,
+so it also checks that the device is up and exempts IGMP. Please adjust
+the documentation and the commit message accordingly.
 
-vim +/err_unreg_netdev +3423 drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
+[...]
 
-8e67558177f8f5 Hariprasad Kelam     2022-02-09  3407  
-ab6dddd2a669a0 Subbaraya Sundeep    2023-05-13  3408  	otx2_qos_init(pf, qos_txqs);
-ab6dddd2a669a0 Subbaraya Sundeep    2023-05-13  3409  
-165475779ba1d4 Sunil Goutham        2020-01-27  3410  	return 0;
-165475779ba1d4 Sunil Goutham        2020-01-27  3411  
-ca57d1c56f4015 Arnd Bergmann        2025-02-19  3412  #ifdef CONFIG_DCB
-efabce29015189 Suman Ghosh          2025-02-13  3413  err_free_zc_bmap:
-efabce29015189 Suman Ghosh          2025-02-13  3414  	bitmap_free(pf->af_xdp_zc_qidx);
-ca57d1c56f4015 Arnd Bergmann        2025-02-19  3415  #endif
-efabce29015189 Suman Ghosh          2025-02-13  3416  err_sriov_cleannup:
-efabce29015189 Suman Ghosh          2025-02-13  3417  	otx2_sriov_vfcfg_cleanup(pf);
-b1dc20407b5920 Hariprasad Kelam     2021-06-11  3418  err_pf_sriov_init:
-943f3b8bfbf297 Hariprasad Kelam     2026-02-06  3419  	otx2_unregister_dl(pf);
-b1dc20407b5920 Hariprasad Kelam     2021-06-11  3420  	otx2_shutdown_tc(pf);
-1d4d9e42c2406b Naveen Mamindlapalli 2021-03-18  3421  err_mcam_flow_del:
-1d4d9e42c2406b Naveen Mamindlapalli 2021-03-18  3422  	otx2_mcam_flow_del(pf);
-e99b7c84fd574d Sunil Goutham        2020-03-25 @3423  err_unreg_netdev:
-e99b7c84fd574d Sunil Goutham        2020-03-25  3424  	unregister_netdev(netdev);
-d0bb818e772f8f Yuanfu Xie           2026-12-08  3425  err_destroy_wq:
-d0bb818e772f8f Yuanfu Xie           2026-12-08  3426  	destroy_workqueue(pf->otx2_wq);
-fe079ab05d49ff Bharat Bhushan       2024-12-04  3427  err_ipsec_clean:
-fe079ab05d49ff Bharat Bhushan       2024-12-04  3428  	cn10k_ipsec_clean(pf);
-af7d23f9d96a3e Yang Yingliang       2022-10-10  3429  err_mcs_free:
-af7d23f9d96a3e Yang Yingliang       2022-10-10  3430  	cn10k_mcs_free(pf);
-f0a1913f8a6f94 Subbaraya Sundeep    2020-11-15  3431  err_del_mcam_entries:
-f0a1913f8a6f94 Subbaraya Sundeep    2020-11-15  3432  	otx2_mcam_flow_del(pf);
-c9c12d339d9336 Aleksey Makarov      2020-08-24  3433  err_ptp_destroy:
-c9c12d339d9336 Aleksey Makarov      2020-08-24  3434  	otx2_ptp_destroy(pf);
-05fcc9e08955b7 Sunil Goutham        2020-01-27  3435  err_detach_rsrc:
-ef6c8da71eaffe Geetha sowjanya      2021-09-01  3436  	if (pf->hw.lmt_info)
-ef6c8da71eaffe Geetha sowjanya      2021-09-01  3437  		free_percpu(pf->hw.lmt_info);
-5c0512072f6517 Geetha sowjanya      2021-06-29  3438  	if (test_bit(CN10K_LMTST, &pf->hw.cap_flag))
-5c0512072f6517 Geetha sowjanya      2021-06-29  3439  		qmem_free(pf->dev, pf->dync_lmt);
-05fcc9e08955b7 Sunil Goutham        2020-01-27  3440  	otx2_detach_resources(&pf->mbox);
-5a6d7c9daef392 Sunil Goutham        2020-01-27  3441  	otx2_disable_mbox_intr(pf);
-5a6d7c9daef392 Sunil Goutham        2020-01-27  3442  	otx2_pfaf_mbox_destroy(pf);
-5a6d7c9daef392 Sunil Goutham        2020-01-27  3443  	pci_free_irq_vectors(hw->pdev);
-165475779ba1d4 Sunil Goutham        2020-01-27  3444  err_free_netdev:
-165475779ba1d4 Sunil Goutham        2020-01-27  3445  	pci_set_drvdata(pdev, NULL);
-165475779ba1d4 Sunil Goutham        2020-01-27  3446  	free_netdev(netdev);
-165475779ba1d4 Sunil Goutham        2020-01-27  3447  	return err;
-165475779ba1d4 Sunil Goutham        2020-01-27  3448  }
-165475779ba1d4 Sunil Goutham        2020-01-27  3449  
+> diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
+> index fb0f3124836d..9963ca748fab 100644
+> --- a/net/ipv4/sysctl_net_ipv4.c
+> +++ b/net/ipv4/sysctl_net_ipv4.c
+> @@ -1657,6 +1657,15 @@ static const struct ctl_table ipv4_net_table[] = {
+>  		.extra1		= SYSCTL_ONE_THOUSAND,
+>  		.extra2		= &tcp_rto_max_max,
+>  	},
+> +	{
+> +		.procname	= "fib_output_require_lookup",
+> +		.data		= &init_net.ipv4.sysctl_fib_output_require_lookup,
+> +		.maxlen		= sizeof(u8),
+> +		.mode		= 0644,
+> +		.proc_handler	= proc_dou8vec_minmax,
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Need to flush the routing cache like the forwarding sysctl, otherwise
+sockets that already cached a dst entry can keep bypassing the routing
+layer.
+
+Please wait for the AI feedback before sending v2:
+
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209233331.76979-1-liamsmith827%40grapheneos.org
+
+pw-bot: cr
+
+> +		.extra1		= SYSCTL_ZERO,
+> +		.extra2		= SYSCTL_ONE,
+> +	},
+>  };
+>  
+>  static const struct ctl_table *ipv4_net_table_dup(struct net *net)
+> -- 
+> 2.47.3
+> 
+
+[1]
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index 02f043e67b71..ecccde2fdcc8 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -2763,6 +2763,11 @@ struct rtable *ip_route_output_key_hash(struct net *net, struct flowi4 *fl4,
+ }
+ EXPORT_SYMBOL_GPL(ip_route_output_key_hash);
+ 
++static bool ip_route_output_require_lookup(const struct net *net)
++{
++	return READ_ONCE(net->ipv4.sysctl_fib_output_require_lookup);
++}
++
+ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 					    struct fib_result *res,
+ 					    const struct sk_buff *skb)
+@@ -2814,7 +2819,8 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 			 */
+ 
+ 			fl4->flowi4_oif = dev_out->ifindex;
+-			goto make_route;
++			if (!ip_route_output_require_lookup(net))
++				goto make_route;
+ 		}
+ 
+ 		if (!(fl4->flowi4_flags & FLOWI_FLAG_ANYSRC)) {
+@@ -2842,7 +2848,9 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 			if (!fl4->saddr)
+ 				fl4->saddr = inet_select_addr(dev_out, 0,
+ 							      RT_SCOPE_LINK);
+-			goto make_route;
++			if (fl4->flowi4_proto == IPPROTO_IGMP ||
++			    !ip_route_output_require_lookup(net))
++				goto make_route;
+ 		}
+ 		if (!fl4->saddr) {
+ 			if (ipv4_is_multicast(fl4->daddr))
+@@ -2870,7 +2878,8 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 		res->fi = NULL;
+ 		res->table = NULL;
+ 		if (fl4->flowi4_oif &&
+-		    (ipv4_is_multicast(fl4->daddr) ||
++		    ((ipv4_is_multicast(fl4->daddr) &&
++		      !ip_route_output_require_lookup(net)) ||
+ 		     (!fl4->flowi4_l3mdev && err == -ESRCH))) {
+ 			/* When oif is specified, fib_lookup() is called
+ 			 * primarily to determine if the destination is
+@@ -2879,10 +2888,11 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 			 * (blackhole, prohibit, unreachable), or if there's a
+ 			 * routing lookup miss.
+ 			 *
+-			 * Multicast is sent regardless of restriction or miss.
+-			 * Non-vrf unicast honors restrictions but allows
+-			 * oif-bound sends even when oif has no routes. In both
+-			 * cases the destination is assumed on-link.
++			 * Unless fib_output_require_lookup is set, multicast is
++			 * sent regardless of restriction or miss. Other non-vrf
++			 * traffic honors restrictions but allows oif-bound sends
++			 * even when oif has no routes. In both cases the
++			 * destination is assumed on-link.
+ 			 */
+ 			if (fl4->saddr == 0)
+ 				fl4->saddr = inet_select_addr(dev_out, 0,
