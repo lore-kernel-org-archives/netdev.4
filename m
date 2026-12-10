@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944889;
-	b=rFV8tdyTF3cTpjbZmIvLifa/lhu63ewX2eiCY34d0IWbhYr3vm7KBqXGRfnR4GhdD8oI
-	 e95O7aOcspgZMq+o/TZXz7XPhTwd0z8MzaQFAL6xcqXv0A0kQA4LrBQYPJy5FeBMvZIcE
-	 JboZQ2En6HzSWODnemkC6mkt4/mXuHkD7ipU4MWA7ITroh62s+2Mlsuq3lzGzMm7Fex5w
-	 lzrps7tdhMrI5pITk7MlQAN+jCxUVNhTbwcFiNAlNFKFjLZqYLdxxchVG7DMk1BDIYEMY
-	 QYi9sP9PLV8bo4NcR3h4IgGPLizwkV28TrpNf0cU6fzFpb2y+e1iXCt5xKOQTkedIRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944889;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796945126;
+	b=dNdc43xivXRkdDd1J6/sk0sxRnyThx8LCNPNnry2CzL05+Jv+KaALXlebNZlvOwmxhKJ
+	 NiMTYw01v2QhR8UGHs724fwewMr6TbXeZm7wNO7lQ51N/hIDFFbzospNCnzh0AsL14XZu
+	 nyozr4kzxA2+kLb1bYrTlUOecA7NM4cfJe9cZHgfwOamgxTvs5DNnZckq5D4nuIqTQwF3
+	 X/GsfVDM+rf0pkFJ/4plgT+CRnxGuMEs8QQ2bU7wtE4vyP2TMWT1qu8p/rfCdvE7JrEuF
+	 li5b1Ts4+Yl3xJPY6K+4+k4IqKwCnIb2voiUaY6sbRauUeaxadboTgacytyYlZeh7lA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4oRI4kdL/HdkC/Myiz7GcfPjDjUMCW7Ut0CBZVWLQVo=;
-	b=jnMnGrXPg8BGMbPs43eZgMiPTVO1/P/iMUizS+zBsT/7nj9wkQYGYmYkeernaxaCSC9P
-	 TWSrqSGmH1cKbLT4Gx6IfZNBqByl+0zZf81uJCp8HyULaTTnQPGcKMhcdMUTD5dZUCQUR
-	 fHdRfogWwkLhUrb0YqZu9CvQpahzTenhTVyGWCPzFsGXyRgZoJCd6r3ZsPGOHTcCOvc5G
-	 0+Ok+qwBKMpzb1MUqC4Pc5sY8NRVXis64QM0TWn5QWYMaw29UBe6ggVQJZoUXtYJU6Nxc
-	 yoKYQvy2kKLFTgmHN2mKdygwXpoBvlEX+nAimOUH0B0gosRSgIHQc9FVxced96kpdAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGjlID7D;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
+	b=LOpamGnLXuMthUib9xM9JticX6n49RxGIKIh7JlFcoM4munYeV5DMTfxPXvtG6z44iA5
+	 MT+WZOdlh7pHXbimum9Tb2t/sQpKQ6UnU2mLLFYQ6WmqmNvCzXRx0cHkEF6di7PdyOjCS
+	 zel4Wkuzv0xZzpbG39GO2942ufVKXB1VeSFsSYKOceJOoS51aNYnKb2EQ4vPfRcSGSnRo
+	 L37vNtgR0Xyqg9YpYUWEv/yHYDfq+isTpNVN34DNjWMZKBN0X6zpB4a8EibMc/bFSHzJR
+	 9oZuyY9h5e6CY0D3GKRa/AXLGOjloaIRtr+UP+NWDupXpyZemvjnkCDPrv+ny1rg9rQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=JUzxM4uA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 419A6606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 23:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 419A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E2C606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 23:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGjlID7D
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49d611f6938so19241f8f.3
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:21:29 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=JUzxM4uA
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso27478b3a.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:25:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796945125; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JXVgAcAny2w+NXTLJMp88EiPi6yRvKu+wOH9QUFmh13MgXvZlm/5o1OhMjmAKQCCOQ
+         +D/9REf6EQO5VFQhX6m3btGGAwldIcrIu7pwh8CO+4907APx7kQnQA2G7czH/MUKqDo1
+         q/WULlP3RLYSMofaIh8gsBBmx4wa+PqQr/fvgDM7lLjmg0zZYK/4+PrwP9JxoyJO5OG/
+         2f7jwTQOw1HujGUS4LYy9ILYklgqKGoSHnzKzPWOgDm/ab6DjJXPGCbl8nwKNVW4gS1Z
+         8dcRh6fN+2/geR2H94WxmQ7vOfrGpUPma08ipCXaAPqy8VNuptvIr0NE2pjA9MgA8qV/
+         uRbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
+        fh=xSXfmwE5hXJT+ti7PXaSgb366FJOpd1mnxmcHbMXHRo=;
+        b=KfZfXDvkz5EFc4+Rqs08ax4UBGlfkZxmn8zUzu1tLvHAjagYr8aCMXMXctzJ2DSJW4
+         SLgGFWvGXQCmsPRm4GvZgbwS36uUh8/lzlqtn+M+iUDm25qM1gsGYoav++5TSer87Mvj
+         U+wQfU/XQzf+KTUU7hXlghgwMqu4q7fNJLBAKB74uh25W2dL3feDrpHyYFd2Zxb6pind
+         Dv8lKQqyZcdWgWYYvh5UXpmCuUXuKOvjGOpzDcZY8t/XzXwKwFa98Ixm4Vy26dMqP6zP
+         HKGjKM0ZERElA0kYuNTdraOusSzfMuVl/2lznT7GKawMEpmuu5yGDndmqISaVzSytOgz
+         lSww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796944888; x=1797549688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4oRI4kdL/HdkC/Myiz7GcfPjDjUMCW7Ut0CBZVWLQVo=;
-        b=xGjlID7DA3GwMA5j6eO+bF0BzADs1NItchsxC3zB2H6SkAPQR5z0UsfyRsrz5Av36r
-         vrh32YVtboFeDVcH4gbWpcPFtgedq3wQWMLvTt92mn3+6+Igm9WgGCuH6HfGyoNGhZ2m
-         vdn5SCbyZ2pvaWiF2kpH+g0csnBKPMLeMIi9D/046iOi8LAqVKunJbMxgX4U8rZUTv0N
-         FNJsUJgX/cJQgQ3g5wF70K6OhLaMcpIzP28AC4ly7JbOM0gBoY2vfRiDgrg5GHvPZG8A
-         gUh2cJaJTNRIMzbmAUflE282A0DFqH20cIKBLqV29oFDHUWBYDXFFbTIdHdqHzRBARJF
-         so0A==
+        d=mojatatu.com; s=google; t=1796945125; x=1797549925; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
+        b=JUzxM4uAFbNKs9vIVcEM1V98hl1ZoCadaz9tKvcYEKJPqoGTdBE5PK2sfKJsTWojKr
+         RkuXKP/+IxWYv9uzbstkl4RWiLWf1Gy99yWjiNdwC0hRVVimnHrlR0q7gTW1h5zWtw6q
+         PGkQ9DjMrPeMlN7FlFgwYzBfsYgjICeFG26L0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796944888; x=1797549688;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4oRI4kdL/HdkC/Myiz7GcfPjDjUMCW7Ut0CBZVWLQVo=;
-        b=pLacJIJdJ1xgeePYLu+h8/TDPskVNiiBQxzJ1QtJpciJsMOV5gdvyFnT6M8rsas9Da
-         1XEux9c5jzBkY37Rq6xA6K0qo688U5dKjR/DFSuxK8wehvz2KJkXbUxf/B4s6Ntvh5Sf
-         h65foMzJG5ngADg76Odnc8yz5wHJerWKa2rFVGEEFtr636Udbh0Q1lcFfE7PVbxkI/IJ
-         B1LUU39MGJP9N3PnYkShoaIyjKHlk3Yy6zfOH+5xbeFY2I5H8LtMcSV2glzIJN/1W/9X
-         bHqJvfVAqRuYgbFSPve26OZBRweN15znEQ9oqk5L5F/5pwvh9XSEgb3njmE+QFBA5ISv
-         DC9w==
-X-Gm-Message-State: AB4q+uH1GXAupKrcsTzSSs/vTK2LV3XDTtBxNbs7mePcqj0PuM6UvbCF
-	2zxZF+rlgAGTlV9VpP8ocW7K9yoUDEh+U5k3fiiwvV+9l11p42G9BUWu
-X-Gm-Gg: AZFdTZfJIHVftUiAo6swByfPlhHF+mL/VmMktvpWZK2PXaWbQlLf4lHkwfm3uHvTfja
-	WuobMLwA8e+0neKHVQThcjoV0UZIWNtac9AueZjkP0RGFHk2HR2MZ8FuwOcotivtyqKHV7ofljm
-	BL5xlOGkghA4nAQxkUlfJPG4I1ifVqzq1Y0w3Xzo+q7crZYR4sSUIx9O0mPmYeg3PEpHmXx9CKc
-	InaxGnCrhdRv+BLnArfKOF7aBCaEkCCVsgMhDLHOsefyndAR5S9mpy4uiaMO5NUNVLzvNOQTseJ
-	D54r0fmDCJus7jFxbFpsGWwhPRf0iMBPvLg/STp6vTSMdZZUGVymID1VenzqHptAzI/XYawfCJL
-	df8COnZgD+6yPxD55+dDjWa5pCbF7p9MznX9O4ysuj13RHft41kxLSFn9sZkx990TsUwSz/u3uH
-	b4wa8mJySY3er15Ki5geDNoPX5ilYCt8fKTVVtaX1O4dPh8+iOWLK8rk7X5G0cARbISj7hmwSvB
-	+w19i6DVZo9R1D5HWRcIe9q6o1DcY2pc2OARaHkXpuHqI3FpqINok8rw6v0Ji7imtxRw3G2UaLi
-	MZTIdW1HFX3JYEdi3MHLLbDjYzFPU2ioTVVn5fIU4XIPziTiOj5Pv5Hc4nMS0cEFPfVkk83swCc
-	AHCif5gPMsFR/HbNsgX9rh3R/bgUdyz7/kbjsk5EmFYwGZr8s9tMIaVz1ik+zcHGvdv/CAzennM
-	dikkQ8ld0T++jiBesNxG0cL8lz1ZE90E8WanC2X5H3vc+HbXs=
-X-Received: by 2002:a05:6000:2dc3:b0:48d:f4e6:7b2 with SMTP id ffacd0b85a97d-4e33da1787bmr1234863f8f.3.1796944887607;
-        Thu, 10 Dec 2026 15:21:27 -0800 (PST)
-Received: from ?IPV6:2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc? (dynamic-2a02-3100-67b0-d2fc-6cff-2223-0f7a-b1bc.310.pool.telefonica.de. [2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm1474336f8f.51.2026.12.10.15.21.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 15:21:26 -0800 (PST)
-Message-ID: <f3b8a801-6ee2-42a4-8cf2-e06ceda6a3f4@gmail.com>
-Date: Fri, 11 Dec 2026 00:21:25 +0100
+        d=1e100.net; s=20260707; t=1796945125; x=1797549925;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
+        b=IZuEBl0w1Htny1kIU1sbfzLMzbJeVOAN1sORohaua8v/uvr6sdZd+QyaM1HWojguX6
+         +wBZOm6GX9CipPHunwiITHzj1XSG6J5lWWBNCRa2cqAmmZknGRvT9p30eqE9SulEewlJ
+         7tPJvYIydaw1e46XlRkGJwoc+ndxW7WCj9NQxeFlRoNL5awpwU+5BkTs1JP+7jh9fKnF
+         xBwIoaVIXgoeIIm4h+V6eCsOuFPcucwEwv3gJlC/lbSXk12SPnqKmtmDjfV/KTYQ5VPD
+         RKjNE3lfCjr8RvpIJG0+gNXZP/vlvCuLYqQWrMt3O37reoI9zEaLfkt5yHjzHmHj/UVY
+         vlHA==
+X-Gm-Message-State: AB4q+uFGhmuaT00fhOLp2LGmWK/HzTvXfiDy5G38h5jugppNDkpPGvM/
+	dtg2RayoOEPmDSYL3OPPuRdtrkpropGlN5hW/xxsl5ISIpgfHfkG4QN++uf1E9HPKLonjsaSqvc
+	E28qZXrXeLnSjdQw9C3ldK1xiUN6aQDaTnEjp2i6l
+X-Gm-Gg: AZFdTZfkRNYkdSPgAzmTDG1RX2VusvGJtFOnXiTGodVDiJAlKsleDGM+9+6XmZJ0YYm
+	6ZUxjRf4um1ZQeloZeYsMiBfzu8T9M0aG3sGuj1+IofqDAVuOCOvjN3P1k+aoOXjXinKpKYJdU5
+	u8p2QghRrL4QRL3FeD22/LxlRGv05X9C9V07UHnrNWIZ60w8c1+akCAHTZrZQR6FiK//OWjlZ9/
+	ZP5Qwin7RHExPGm/pfAVDb0A//sQPuhWc2IZSTXZtuxtuW54orxJ9Z7iNyvASeEvP+GjHORVd2/
+	0+l6ScGM68e0LAxP9ZV8NBsTZRx1n139D+v1whqX3Bt1174TH9Q2dNGfFqYnyKwzMVJFbMyokoL
+	8cPQHz1JG78Zri+secwgkOlLSr8JGd8m9Nwr4/vMm49SSntizLurUG0xVNvXXryVrJNpcPaRyJB
+	F05pyo4YH15Fc86zy93ptBgKFh/Jf4aCI83B20SKWjRqLrfrCLtxK8MowM8Hi5oUtF1x/rA8YVD
+	wxoBEA=
+X-Received: by 2002:a05:6a00:f8e:b0:8e0:9bf5:186b with SMTP id
+ d2e1a72fcca58-8e7c903ec6bmr814237b3a.56.1796945124659; Thu, 10 Dec 2026
+ 15:25:24 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,69 +102,154 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v11 3/3] selftests: net: hsr: verify segmentation and
- ordered forwarding
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- willemb@google.com, shuah@kernel.org, kees@kernel.org,
- petr.wozniak@gmail.com, qingfang.deng@linux.dev, fmaurer@redhat.com,
- luka.gejak@linux.dev, bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com,
- skhawaja@google.com, liuhangbin@gmail.com, stable@vger.kernel.org,
- sdf.kernel@gmail.com, lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-References: <20261207213652.1989-4-xiexinet@gmail.com>
- <179693874679.3148.16785131524602559735@kernel.org>
-Content-Language: en-GB
-From: Xin Xie <xiexinet@gmail.com>
-Autocrypt: addr=xiexinet@gmail.com; keydata=
- xsDNBGpiHugBDADJ5KuJaOYfUx7TGbRw0UE1km4dLnJomCSNtgq2T9BqgZ6TRPEy37soAmW3
- XxCPvhfL6CPLldzy6O6EkUD7/8zlbQP1DM6gUIQUyKxxkb8uR+oCogDKjsxt0QPycP/dR9fk
- SL4qKReprnkOOcGeLahLHzofVdn46mc5igCBsAA/PPSpo1GqsfGk+zYV97rSVa8zhnSXsqZ/
- 9DbUfQynZKVqYN4tm1B30JE5SEWDCko95Qw9fAORX2W356MOQJGr05z9qMSy7CkF7bAUkziG
- d6ZSPsGEsel5jYByP8ZvwQ2A8kdKpRy8+zQCaC+vEotTH7Fs7SIzE/Z5mEVIi1xQqEzN1rqG
- BW7KgzRDWjw8lKsoBbxv20nfhUzuZLan2HzUJ+LxZ18Os4zkWg9sxHgMi+AGqn/+0ppbDcOH
- 9Jm072/xA7O1MCXLgr4FOP+4PJH1vcqU+0EZVz7KCjrwkdz+l5Ojso2FLXq2MGoqWGShIsDV
- bF1JYpgm4spdPbnISkidUC0AEQEAAc0cWGluIFhpZSA8eGlleGluZXRAZ21haWwuY29tPsLB
- DQQTAQgANxYhBAHOahKZFnMu2n/CxrTrSufyPi3LBQJqYh7oBQkFo5qAAhsDBAsJCAcFFQgJ
- CgsFFgIDAQAACgkQtOtK5/I+LctmngwAlmrGPWnWxDW6PSJeR9SM0faqwuY33TWAE35nshm/
- EEkBgpVVhG4z4Cdy7L+6TG6NHVDnvl+IHLyyOZlL3LQPQIpiKVgo6jHmm9TF6mK+Vo3nsXAA
- uSJYu9iY9Aywmy2JVQ15ttQ0NfcoZ0sV14bT7pSr9zXB6D8p3XA4AQI6IBeLvj993Z1+tPyC
- 6BJ+2aWWLBx7xGpFo3X8dhjS/Lm8QoietKbI+ACefKKCDNiM2KG53P76wdXJp52u4dqP6eFc
- +Qv35QefnALoPkOGQEdd1qvUycyZhuaCj8h0AxDu7bL3G/IM8G2K8qsbSJuui8zCSZ9b/QZf
- H7u1nevPOgxyWC1Pep/TbRZ62ktn8lrmWA8PZjuaJJQGjahuK1GgTQZNG+7DB7NwjLr6aXIm
- JirtT4FeR+IUovvL/ll+VHzpGpFbgXz4GTsWsikQkT1huFSB8MRLlWMXdAKblL96L754j8Z5
- p/YV26YTppXI56uJ3XyOwZSrfrK1pfqNIp2Yr9vUzsDNBGpiHukBDACePM1YZ1FvAiFay/2v
- KVDNpuazmpVb1CBFy+rqM9HcuHe+5CuxLd4RI4hb0qmjlm5Vi5M8+AuNB/wi/f8oDuhJwlMn
- v9L0lfgpRRdShnB26hnt2wWwWFgOU3BwymSruxhEYq+eIjjxCAo6yW7Qm+ArZ+riETMI67sy
- ZyLx6o4yRiWxOrh1nhwV/f6PIOl+Iv4yLAG3eFXpU7/EZpim610bKMwcXEpiRkf3NjiflIha
- adoKHV0LCiVNrU7r8TICjjnugpl1tXAR2RlaRcSxmvOzrXY2O/xBLpwPr5erbdk8RCaxUzS0
- kK0hw+/On3Sr4Z4gtLl2xtDkjRh3KQ9ZqMPrFD/5XOs842ueNivwIyAf2kQJjKfJGWc771EM
- 0ZWo1r1AthbuM+IeN5QM74rMJxaf5WyDX3ZeqBA55fCJGJ3zrp7Tqeoq8DYufiNkppE9S71z
- Cvxva2f8mUWTlTUf8s33sRD7C87XpT0whKpn1I9/nJB9Kb0dKyRCdcsT4o1ynxUAEQEAAcLA
- /AQYAQgAJhYhBAHOahKZFnMu2n/CxrTrSufyPi3LBQJqYh7pBQkFo5qAAhsMAAoJELTrSufy
- Pi3L/iwL/3aoCeq19Pog3fqisRyEZeX8pXw2GYlrJWYoM0mQ1USaTpdsMwCXaoFMoSBqid0F
- VPrqlH4bSIEEAzVmFPX0NjGhREDMrQ9eR5S9yqSpBvX+hz+xgpt4NOPhbVQmV+9f4lX9TJT7
- GOO3EX2eeokg6ZAISycCAx7srXuc8oyRTJtnUQziH9GXrEeon88LHf1QHg0Z0sL/c7DfDqvW
- 9924M4ngQAZ8RgCBGZocoWuXCemSPkfQVLt5DzycSgSQODhbNSEmr+jb1V9Svf9D9k0CQfEY
- cB3uwOHWb6Z/yaEARbGZPSPn89YjXBncQTpgSvUM578b5x3pKi6PjZB/hwtUsRgrWGWoIwRi
- +ZmcHnCzsuo6uuNYX8VvmWqYsVajykjnpjdCGmU89QUsVmrtnDPBrfr8VVJcZPnCJhE595Pk
- LO29Oj0au9kr7kMW5Q+fBeHj5zz6VggAaRRU74/sgtwLODBWESPZ9LqUUdB5L/XbrSq2VDlD
- sNySbH3veZ/55EtlXA==
-In-Reply-To: <179693874679.3148.16785131524602559735@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <QDISC-BA27.v17.r0.20261210000809@mojatatu.com>
+ <QDISC-BA27.v17.r0.20261210000809-4@mojatatu.com> <87mrqds57o.fsf@toke.dk>
+ <CAM0EoMm==_rOm5paOknxj-XRU9uHXrAs090wpDW_GiUGCwiyXA@mail.gmail.com> <87ik10syma.fsf@toke.dk>
+In-Reply-To: <87ik10syma.fsf@toke.dk>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Thu, 10 Dec 2026 18:25:11 -0500
+X-Gm-Features: Aa3M54oppJolWYFwTfiWGfec5HWzDeiLpeBHGcEFbJp2FSeWc9hn-m24OYAk9u8
+Message-ID: <CAM0EoMnhXay8tPUVuBvqw9p+xq3X6D-DWD9Nn_5z=ud6yUwxsg@mail.gmail.com>
+Subject: Re: [PATCH net-next v17 4/4] net/sched: cake: resolve the flow only
+ after the split is admitted
+To: =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>, 
+	Stephen Hemminger <stephen@networkplumber.org>, 
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>, cake@lists.bufferbloat.net, 
+	Victor Nogueira <victor@mojatatu.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
+	Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 10/12/2026 22:39, netdev-bot+sashiko@kernel.org wrote:
-> Is the order that verify_udp(..., input_order=True) checks here
-> guaranteed by anything other than timing?
+On Thu, Dec 10, 2026 at 2:51=E2=80=AFPM Toke H=C3=B8iland-J=C3=B8rgensen <t=
+oke@toke.dk> wrote:
+>
+> Jamal Hadi Salim <jhs@mojatatu.com> writes:
+>
+> > On Thu, Dec 10, 2026 at 7:14=E2=80=AFAM Toke H=C3=B8iland-J=C3=B8rgense=
+n <toke@toke.dk> wrote:
+> >>
+> >> Jamal Hadi Salim <jhs@mojatatu.com> writes:
+> >>
+> >> > The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
+> >> > ancestors by the headers replicated per segment without passing thei=
+r
+> >> > enqueue guard, so refuse such a split here.
+> >> >
+> >> > To make the refusal leave no state behind, segment before the flow i=
+s
+> >> > resolved: split cake_hash() into
+> >> > a side-effect-free key extraction (still on the original skb) and a
+> >> > resolution that runs only on admission.  This also stops a failed
+> >> > skb_gso_segment() from leaving the set-associative table updated for=
+ a
+> >> > packet that was dropped.
+> >> >
+> >> > A split an ancestor cannot absorb is refused, because
+> >> > qdisc_tree_reduce_backlog() would grow it without its enqueue guard
+> >> > seeing the sum.  The list is deferred to free so the tail segment's
+> >> > sock_wfree() never runs under the qdisc lock.
+> >> >
+> >> > Found by our review of an earlier revision of this series, and refin=
+ed by
+> >> > Sashiko's reviews of the split path.
+> >> >
+> >> > Some context: tag every deferred segment with QDISC_DROP_OVERLIMIT -=
+-
+> >> > skb_gso_segment() keeps the control block at cb offset 32, aliasing =
+the
+> >> > qdisc drop reason into every segment, so tagging only the head left =
+the
+> >> > rest with a headroom-sized value. Read the flow mode once with READ_=
+ONCE()
+> >> > so a concurrent cake_mq reconfiguration cannot extract and resolve i=
+n
+> >> > different modes.
+> >> >
+> >> > The reconciliation's length is signed, so the segment-sum subtractio=
+n
+> >> > cannot be mistaken for growth.
+> >> >
+> >> > Conditions to recreate the bug:
+> >> >   # Attach a held tun fd with TUNSETIFF(IFF_TUN | IFF_NO_PI |
+> >> >   # IFF_BACKPRESSURE) and never read it, so the tx queue stays stopp=
+ed and
+> >> >   # the packets park in the root qdisc, then:
+> >> >   ip link set tun0 txqueuelen 32 up
+> >> >   ip addr add 10.99.0.1/24 dev tun0
+> >> >   # a stab overhead of 1048468 accounts each 92-byte packet at 10485=
+60
+> >> >   # bytes.  4095 queued packets are already above QDISC_MAX_BACKLOG,=
+ so the
+> >> >   # enqueue guard drops the GSO skb before the split is tried; 4094
+> >> >   # packets leave 2162655 bytes below U32_MAX, and the split reserve=
+s
+> >> >   # 2 * max(segment sum, original length), so only a segment sum abo=
+ve
+> >> >   # 1081327 reaches the check and cake drops the whole list.  A 6500=
+0-byte
+> >> >   # UDP_SEGMENT payload with a 1400-byte segment size sums to 66316 =
+bytes
+> >> >   # and passes.  Setup needs CAP_NET_ADMIN in a user namespace of it=
+s own
+> >> >   # (unshare -Urn); the payload itself does not.
+> >> >   tc qdisc add dev tun0 root handle 1: stab overhead 1048468 \
+> >> >       cake split-gso memlimit 512Mb
+> >> >   # Fill the queue to the window with 4094 92-byte frames (1048560
+> >> >   # accounted bytes each) and then send the split:
+> >> >   python3 -c 'import socket
+> >> > s =3D socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+> >> > s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 33554432)
+> >> > for _ in range(4094):
+> >> >     s.sendto(b"A" * 64, ("10.99.0.2", 9))'
+> >> >   # The stab clamps qdisc_pkt_len() for the original to 1 MiB, so th=
+e
+> >> >   # split reserves 2 * max(segment sum, original length) =3D 2 * 104=
+8576 =3D
+> >> >   # 2097152 bytes, leaving 65503 of the 2162655 below U32_MAX.  The
+> >> >   # example above (65000-byte payload, 66316 accounted bytes) is adm=
+itted
+> >> >   # by that slack.  A refusal needs a segment sum above 1081327 byte=
+s.
+> >> >   # The clause is a defensive bound, not a proven one: the shape tha=
+t can
+> >> >   # reach it is an encapsulated trusted TSO with a small inner MSS, =
+where
+> >> >   # the initializer replicates outer and inner headers on every
+> >> > segment.
+> >>
+> >> I tried parsing this multiple times, and failed. So:
+> >>
+> >> > +             reserve =3D 2 * max_t(u64, slen, len);
+> >>
+> >> Why the 2* ?
+> >
+> > is for a "duplicating parent" -  ex: netem clones and reinjects the
+> > skb before the original slen is charged, so the ancestors can have two
+> > copies of the split queued at once and the check needs room for both.
+>
+> Erm, but the clone get enqueued on its own and will be subject to the
+> same check, no? So why can't we just check for the one copy here, and by
+> the time the second one comes around, that same check will trip and the
+> clone will be dropped, no? With this it sounds like you're trying to
+> preserve some kind of "clones always travels together" kind of
+> semantics? Or am I missing something else here?
 
-> Is one second enough for the cutoff phase?
+I think you may be right since the path is serialized by the qdisc
+lock. Note, this was not something any of the sashikos made me do -
+just my own paranoia around v15, and they havent complained so far.
+"travelling together" was not a good choice of words because my target
+was atomicity because the room check reads then books, so two parallel
+entries can both read the same value and both pass. But.. that doesnt
+seem possible considering the qdisc lock.
+I will run some experiments but wont do pw-bot: cr yet, let me wait
+for the sashikos to see what else they find (this is 30+ files of
+changes so there's a lot of corner cases they seem to find)
+If they dont find anything and my experiments do agree with you I will
+still send v18.
 
-Both are timing margins in the test, not kernel behaviour. I have not
-seen either fail, and the test passes on the netdev CI in the normal
-and in the debug build. 
-
--- 
-Xin
+cheers,
+jamal
+> -Toke
