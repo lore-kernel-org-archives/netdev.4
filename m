@@ -1,73 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895137;
-	b=4/4Zxkz/3HiTHhHGY90hXVlfJ0uWgfr5ClUAoKuCa9kYapDex54kXJmmWneORgx5J8qC
-	 GuTJHfBl9XAMAP4Fe9lWPrqv3SWPERUK5sTaMdX96wYWouU8GUjymi3Cwx8r5xN24r24y
-	 4Ai0BuWpXeFWhLzwbN/KhUbMzptttjAHv2OU2CQ5P87lWcsKo7VckTQ8DklLXURAoL+eQ
-	 PPrsfL7jfL8T2bHJIgJ6lPRg6tpY27eJsSgBKm7We+K1yEXYj0QZT5//Umdw/BkZ+ndWc
-	 jTJAdaT5wCmtt9icDSlDHy7wDdgqzFtOywTOcwvFWU2pdus/q8hvkzA3uXeBSKSnzaQ==
+	t=1796895139;
+	b=DDZlNIHsC9zaMzyE5PfENZdXBtFsInnbC6AuAKq23zPcIFfztr7q4nKThSWeJIuejgiu
+	 6OavnBZcl6VBx9p+3kxbUzHB9ewc6A/Zkm/q+xdCSg3VyQ2dFyikh21qp2HwK4S3hIsCy
+	 Wo8Z2xm+rmcvgDyUclnDdGBTsXIUqw29aTflS/NmCrUDEtlTYPixCBXaQQJUoh2b/nGe0
+	 tfk5jHfVK5l5AnRn/r2cbugfkaK/NnyPKAGIJ/pfxqCjorxlu0Tvz5DfucisvODqwXggJ
+	 iimeGtbSAUDi/4/I4BRJmkbyAKMr1vRveu9bwGcNFTkcigeTsIzpOkbgPDy/goakBKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895139;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=z5VvXRqvhqyPuADsqzaq3EujBTTzH7VXul5+3tzSa60=;
-	b=qweIMvIsNs59h+NusGVihEAkIlfbVOrtHz/3Eg4e8/Ti6b7PoMq/C6iN5CfTBKrU/LiB
-	 /orjLKw7Z73wWTTgtefG5grgG06JUY5ZOw6Q0TXTmqOQmcr2uaCPcyrOD7z7gdpIVLct8
-	 XbRO5aexKJmd3atdbsjjxmMhRrmxdrSfU2rHDB0AaRx2clu4V+ezqrdjebWgoPALln4NS
-	 3+7gPbH89opyQWINut0+M7E1uQWBbMVrAHd/+j5BTNUKFnwtnZl1rY5wU/3me7jMV6hSl
-	 7RUdQncDUfrfEdoHbu3dF1WM+Zd4i42JeT8mK2Qntr4K9P/CVZHu9qVrhO186dw6F7A==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
+	b=1Ze2L1D6dbZqU4Zy1SEK7ayfdkKz19Ymx6pTzZ6oouHxY7sEsck8ihGoRGUJNZqqhgY5
+	 D+632PjxpMFUzgR9QZD3g8OtMMu9kHEr9PTAKkSTkcLj9rP0KFWPMYjo4CXBFQR/BFmxB
+	 4CYZWjpc0X0QHqRfrpGN/ee+RZccW2xUCZrPWqsOV7JvKyORznsNPlOd4e6gCnzSBTxQ4
+	 KBdA83rm76RdgVY2qMH0xmtJAcbmgl+V8agPerPfNMdJnm9s5tlF71WltAVn0ka41V9hI
+	 t68Mk6B4BsKO5K5gqw3gGkwpzt5qgOjKdo9icmFi/uVA1+6Ky0E0aCnCHNg8ciNf3UA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="UJi/uJIT";
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=V1xGq7p2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1407606A31A;
-	Thu, 10 Dec 2026 09:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1407606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DB0606A68C;
+	Thu, 10 Dec 2026 09:32:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DB0606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UJi/uJIT
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=V1xGq7p2
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 43974200207;
-	Thu, 10 Dec 2026 10:32:13 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A835205C68;
+	Thu, 10 Dec 2026 10:32:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895133;
+	s=20260414; t=1796895135;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=z5VvXRqvhqyPuADsqzaq3EujBTTzH7VXul5+3tzSa60=;
-	b=UJi/uJITwzmM+C0DeB5ifRH1HnA2lOeaQJUQyobZOXrJt7W+Y669cjV8rPdscqRPSNcbuv
-	175aFGxq81aieERD3c6SApvewptlni0AewdTGq4L34TV7pLD64fNE87im0ZOaejk5IFfED
-	Cp9HB9LrDodwhHXrg2nI84B9E0xl1dheXgPu19suamhO0MU5Qw/nlNrzKvVRZkVmVBe5G+
-	NLk3RRD2hSMgqu5gXMHszz4+g9w9A5EMOrETlUSNwXMqJBxwX/CQc8gybX7k/mr1OnKOg0
-	jdmcevBcV66/bMzdSKtZAB3rQ+hwTle9IRqmcPpNmFD53bqct55vlFh6Ul94Dg==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
+	b=V1xGq7p2rKjp8XjUZaAtLOCeS7uDHofCzrVpPDIzTWXEbhKgHIh4rNtQYvS5TE5oaPxt5E
+	iaCXE+5mpZZZn9jS4TlGwx3USEJl2HHBiEgOz5X9sdaHiDj960L73riCMCBOHJmu6KFoRM
+	lJ38hd+KWMSl0nqu5FAD3Z2lMCMaKHtJQibvDPmPN8giqhRTHgg+vlNTqAwNIw7I6slSl6
+	SD2t+s8U1FObw/pPFFSfbP8ebcC+9NFJND4+TyeQPx16LlH/ujbGJ9u+PHqUkkOA3YdFY7
+	/SMq1fn3GdzjYaGp+M6vkVHCeP1awOrxCuJSpaC+bOx2/kpIw0fn24coCmx1XA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895133;
+	s=20260414; t=1796895135;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=z5VvXRqvhqyPuADsqzaq3EujBTTzH7VXul5+3tzSa60=;
-	b=VFsZS7mERftPjqScnGwKKSKKdAIMrnGuIVdcapl9BirxPX+Ht2w48lPFU2WLMkDCDbM9C4
-	nzfkIa4StC8W31yZPQK/WSIk4ijN/akdBXt5WIJRXAZdbxUf8TyW+9sciKh6yf8l6/lRit
-	xS77GCKnEx4qsgSBFv/+0thbC0wOTcf9/qPTa+Ju1AetjqBBi6FMrL39DrmjpDZv7ZUSuA
-	IqbMyhDcpZkPzTiUzJTUu2KkLgVNrpvRlDk4Yaw3L1c7vFfl7f78JkCCUxd4nTWbxWYoeT
-	vTKUa1gshegUmQEN3EZxteikaQXPpAXA9wolLp/6qqkkHbNVi5muJZsVXBAwsA==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
+	b=bkRGyVE/OQrl70mRzzLDFZMblOMLj1d8ZqBv9nWatPUVRvb0og0uOZeU4FZQm4hQSWD7Ec
+	NJg5LqqTDClpCEE7MMpjr6phuY4HiYGYT0ibutcYiWXyZDhKwdBdZGPlztFWZvnSR2Uogz
+	8QIWFhESR+0Z/xm0GTScGGbVu5kW/V4S+4HWQrIHBkFp32hSae+5s7mEAlAdSpeg6B9Rlx
+	j8A9Na5LZZ7j7CIaP0UIFv6IzaM4OttwKOHpo8+R+VQoeDpE/Mx5+Fg5gK4VqkUZIi8Md+
+	/wjEUHHrOiV3Y3cYerJZiciA63ZcuIFwliZbVsIof41yIozXg0A2L9RHqvlWeA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895133; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895135; a=rsa-sha256;
 	cv=none;
-	b=OfPD9Lyn5rYWNxmbo8W7ZhpN/kA0b4SLUUW7WHFQDD+TeeQzKZfuUgpnfwCndgp13jc+uC
-	UEm9t3uK1kpgmUTRyxyMM08nDTXpbsZKqYk84wknb7WBLTOWl+uiz/w+5xUrXLufsC+Vbd
-	uQHVkuISw2VX9LVDsjtQ9BYzogA6mobBi3BTBRDlOK5OW63zEQAmdWIQ4aknhMI4p/mBcL
-	yWkyiyZGPRPmnxw1yEf/i7TOlgFY2r6VepNJIF8+4mKLHeX59/i2lDcme3Fmt342QL+Dug
-	GnIQz6NF8cOKpIOQdaQZeRhk2NIf9nH7b00UBMjZ2FDZjKaZhAMRMubiPuSUxg==
+	b=H6U5cu4qYE/KWKVJV5sTylKV6KqVdRKu0VQuE8nxxvl6YkLeI4nIFbOUr6DyHQcPZkE1kX
+	dZZ69ZSqZn9JVISYNrebPBRtbi5PUrq44pne/hs8V6WzunE6jXzM7ZY0XQqvOoc70dhYyU
+	2O/TlmL7MMzou4I2bgwEBSJzO/wxCPAnDdqag/6e2nNW1ixvg0EYgD2biuJm25QRoaq/vt
+	jgKV9VM/QiP6k+i3AducntCV0Jkimqsh1MwPTk629QTYAphsgDTrKMgfNc7rDRJzcpMkbl
+	QdJ9xRG9FciUnGHsNlVbluIPISpBj9d1n2d75/I+F7Kzum0ttdmaLculxEDnKQ==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -75,11 +78,15 @@ Cc: davem@davemloft.net,
 	linux-can@vger.kernel.org,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
-	kernel@pengutronix.de
-Subject: [PATCH net-next 0/33] pull-request: can-next 2026-12-10
-Date: Thu, 10 Dec 2026 10:27:32 +0100
-Message-ID: <20261210093211.3771009-1-mkl@pengutronix.de>
+	kernel@pengutronix.de,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net-next 09/33] selftests: can: check SO_J1939_PROMISC receive effect
+Date: Thu, 10 Dec 2026 10:27:41 +0100
+Message-ID: <20261210093211.3771009-10-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
+References: <20261210093211.3771009-1-mkl@pengutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,116 +98,190 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello netdev-team,
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 
-this is a pull request of 33 patches for net-next/main.
+Add a test that SO_J1939_PROMISC changes what the RX path delivers. The
+existing coverage only round-trips the flag through set/getsockopt, so a
+kernel that stores the flag but never acts on it still passes.
 
-The first 9 patches are by Oleksij Rempel and add self tests for the
-CAN J1939 protocol.
+The test uses one probe per filter. One probe goes to a different
+address from the bound one. The other has a different PGN. The test
+sends the probes three times: before the flag is set, while the flag is
+set, and after the flag is cleared. The probes must arrive only while
+the flag is set. After the flag is cleared, the test also sends a frame
+for the bound address and PGN. That frame must arrive.
 
-The remaining 24 patches are by Oliver Hartkopp, target the CAN ISO_TP
-protocol, and bring memcg accounting, fixes and cleanups.
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-9-2491693ccb8d@pengutronix.de
+[mkl: switch to static_assert()]
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ .../selftests/net/can/test_j1939_opts.c       | 138 +++++++++++++++++-
+ 1 file changed, 136 insertions(+), 2 deletions(-)
 
-regards,
-Marc
+diff --git a/tools/testing/selftests/net/can/test_j1939_opts.c b/tools/testing/selftests/net/can/test_j1939_opts.c
+index bba057db9746..4493304f34c5 100644
+--- a/tools/testing/selftests/net/can/test_j1939_opts.c
++++ b/tools/testing/selftests/net/can/test_j1939_opts.c
+@@ -6,8 +6,9 @@
+  * and addressing: the SO_J1939_FILTER PGN whitelist, the SO_J1939_SEND_PRIO
+  * send priority seen in the CAN id (via a CAN_RAW peer, including the kernel's
+  * default), unconnected sendto(2), a wrong-family bind rejection,
+- * SO_J1939_ERRQUEUE TX-completion notifications, and set/getsockopt
+- * round-trips of SO_J1939_SEND_PRIO, SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
++ * SO_J1939_ERRQUEUE TX-completion notifications, the SO_J1939_PROMISC receive
++ * effect, and set/getsockopt round-trips of SO_J1939_SEND_PRIO,
++ * SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
+  *
+  * Run by test_j1939_opts.sh, see j1939_tests.h.
+  */
+@@ -18,6 +19,10 @@
+ /* arbitrary addresses */
+ #define SA_TX			0x80
+ #define SA_RX			0x90
++#define SA_OTHER		0x50	/* neither SA_TX nor SA_RX */
++static_assert(SA_OTHER != SA_TX && SA_OTHER != SA_RX &&
++	      SA_OTHER <= J1939_MAX_UNICAST_ADDR,
++	      "SA_OTHER must be a third unicast address");
+ static_assert(SA_TX != SA_RX && SA_TX <= J1939_MAX_UNICAST_ADDR &&
+ 	      SA_RX <= J1939_MAX_UNICAST_ADDR,
+ 	      "SA_TX and SA_RX must be two different unicast addresses");
+@@ -167,6 +172,135 @@ TEST_F(j1939_opts, filter_pgn)
+ 		TH_LOG("rx got another frame or an error after PGN_A");
+ }
+ 
++/*
++ * rx binds to (PROMISC_BOUND_DA, PROMISC_BOUND_PGN). Without SO_J1939_PROMISC
++ * it must not get the probes below. Each probe differs from the binding only
++ * in the address or only in the PGN, so each filter is tested on its own.
++ */
++#define PROMISC_BOUND_DA	SA_RX
++#define PROMISC_BOUND_PGN	PGN_A
++#define PROMISC_OTHER_DA	SA_OTHER
++#define PROMISC_OTHER_PGN	PGN_B
++static_assert((PROMISC_OTHER_DA != PROMISC_BOUND_DA) &&
++	      (PROMISC_OTHER_PGN != PROMISC_BOUND_PGN),
++	      "each probe must differ from the binding");
++static_assert(J1939_IS_PDU1(PROMISC_BOUND_PGN) &&
++	      PROMISC_BOUND_DA <= J1939_MAX_UNICAST_ADDR,
++	      "the binding must be a unicast address and a PDU1 PGN");
++static_assert(J1939_IS_PDU1(PROMISC_OTHER_PGN) &&
++	      PROMISC_OTHER_DA <= J1939_MAX_UNICAST_ADDR,
++	      "the probes must use a unicast address and a PDU1 PGN");
++
++enum { PROBE_OTHER_PGN, PROBE_OTHER_DA, PROBE_NUM };
++
++static const struct {
++	uint8_t da;
++	pgn_t pgn;
++} promisc_probes[] = {
++	[PROBE_OTHER_PGN] = { PROMISC_BOUND_DA, PROMISC_OTHER_PGN },
++	[PROBE_OTHER_DA] = { PROMISC_OTHER_DA, PROMISC_BOUND_PGN },
++};
++
++static_assert(ARRAY_SIZE(promisc_probes) == PROBE_NUM,
++	      "promisc_probes needs one row per probe");
++
++/*
++ * Send every probe from tx and check that rx gets none of them. Keep
++ * sending after a probe arrives, so each filter is checked on its own.
++ * Return false if rx gets a probe or reports an error. Also return false
++ * at once if a probe cannot be sent.
++ */
++static bool no_probe_received_ok(FIXTURE_DATA(j1939_opts) *self,
++				 const uint8_t *buf, size_t len)
++{
++	bool ok = true;
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
++		if (!j1939_sendto_ok(self->tx, buf, len, self->ifindex,
++				     J1939_NO_NAME, promisc_probes[i].da,
++				     promisc_probes[i].pgn)) {
++			fprintf(stderr, "# sendto probe %zu failed: %d\n", i,
++				errno);
++			return false;
++		}
++		if (!recv_none_ok(self->rx)) {
++			fprintf(stderr, "# rx got probe %zu or an error\n", i);
++			ok = false;
++		}
++	}
++	return ok;
++}
++
++/* SO_J1939_PROMISC delivers frames that do not match the bound (addr, pgn). */
++TEST_F(j1939_opts, promisc_receive)
++{
++	const pgn_t bound_pgn = PROMISC_BOUND_PGN;
++	struct sockaddr_can match_src = {};
++	uint8_t match_buf[CAN_MAX_DLEN];
++	uint8_t tx_buf[CAN_MAX_DLEN];
++	size_t i;
++
++	fill_pattern(tx_buf, sizeof(tx_buf));
++	memcpy(match_buf, tx_buf, sizeof(match_buf));
++	match_buf[0] ^= UINT8_MAX;
++
++	self->rx = j1939_open(self->ifindex, PROMISC_BOUND_DA,
++			      PROMISC_BOUND_PGN);
++	ASSERT_GE(self->rx, 0);
++	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
++	ASSERT_GE(self->tx, 0);
++
++	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
++		TH_LOG("probe check without promisc failed");
++
++	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 1))
++		TH_LOG("setting SO_J1939_PROMISC failed: %d", errno);
++
++	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
++		struct sockaddr_can src = {};
++		bool got;
++
++		ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
++					    self->ifindex, J1939_NO_NAME,
++					    promisc_probes[i].da,
++					    promisc_probes[i].pgn))
++			TH_LOG("sendto probe %zu failed: %d", i, errno);
++		got = recvfrom_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
++					 J1939_RECV_TIMEOUT_MS, &src);
++		EXPECT_TRUE(got)
++			TH_LOG("probe %zu not received despite promisc", i);
++		if (!got)
++			continue;
++
++		/* the probes carry the same payload, so check which one came */
++		EXPECT_EQ(src.can_addr.j1939.pgn, promisc_probes[i].pgn)
++			TH_LOG("probe %zu came with PGN 0x%05x", i,
++			       src.can_addr.j1939.pgn);
++	}
++
++	/* with promisc cleared, the bound (addr, pgn) filters again */
++	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 0))
++		TH_LOG("clearing SO_J1939_PROMISC failed: %d", errno);
++	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
++		TH_LOG("probe check after clearing promisc failed");
++
++	/*
++	 * Send a frame for the bound address and PGN. It must still
++	 * arrive. A socket that receives nothing would pass the probe
++	 * check after clearing, too. The frame has its own payload, so a
++	 * late probe cannot be mistaken for it.
++	 */
++	ASSERT_TRUE(j1939_sendto_ok(self->tx, match_buf, sizeof(match_buf),
++				    self->ifindex, J1939_NO_NAME,
++				    PROMISC_BOUND_DA, PROMISC_BOUND_PGN))
++		TH_LOG("sendto of the matching frame failed: %d", errno);
++	ASSERT_TRUE(recvfrom_verify_ok(self->rx, match_buf, sizeof(match_buf),
++				       J1939_RECV_TIMEOUT_MS, &match_src))
++		TH_LOG("no matching frame after promisc was cleared");
++	EXPECT_EQ(match_src.can_addr.j1939.pgn, bound_pgn);
++}
++
+ /* Without SO_J1939_SEND_PRIO the kernel's default priority is used. */
+ TEST_F(j1939_opts, send_prio_default)
+ {
+-- 
+2.53.0
 
-The following changes since commit 32f501970f1d0449b2f30e037de77afc8adc0689:
-
-  Merge branch 'net-ethernet-ti-am65-cpts-add-ptp_sys_offset_precise-support' (2026-12-08 15:18:11 +0100)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git tags/linux-can-next-for-7.5-20261210
-
-for you to fetch changes up to 06462e38bdea32192e8d1404421b5db1e62ef07a:
-
-  Merge patch series "can: memcg accounting, CAN_ISOTP fixes and cleanups" (2026-12-10 08:35:11 +0100)
-
-----------------------------------------------------------------
-linux-can-next-for-7.5-20261210
-
-----------------------------------------------------------------
-Marc Kleine-Budde (2):
-      Merge patch series "selftests: can: add J1939 socket and transport tests"
-      Merge patch series "can: memcg accounting, CAN_ISOTP fixes and cleanups"
-
-Oleksij Rempel (9):
-      selftests: can: install net/lib.sh with the CAN tests
-      selftests: can: add J1939 test helper header and library
-      selftests: can: add J1939 base functional tests
-      selftests: can: add J1939 socket option and metadata tests
-      selftests: can: add J1939 addressing and concurrency tests
-      selftests: can: add J1939 wire-format tests against CAN_RAW
-      selftests: can: add J1939 TP/ETP multi-frame tests against CAN_RAW
-      selftests: can: cover J1939 transport abort and timeout paths
-      selftests: can: check SO_J1939_PROMISC receive effect
-
-Oliver Hartkopp (24):
-      can: raw: read socket options under conf_lock in raw_getsockopt()
-      can: isotp: read socket options under conf_lock in isotp_getsockopt()
-      can: enable memcg accounting for user triggered allocations
-      can: isotp: do not send FC.OVFLW in listen mode
-      can: isotp: check the CAN_ISOTP_OPTS values before applying them
-      can: isotp: add the frame transmission time to the CF broadcast gap
-      can: isotp: limit the frame transmission time to the N_As/N_Ar timeout
-      can: isotp: add N_As timeout monitoring for SF/FF/CF
-      can: isotp: add N_Ar timeout monitoring for FC
-      can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
-      can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
-      can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-      can: isotp: drop frames without N_PCI
-      can: isotp: drop FF frames with invalid length extension
-      can: isotp: check the minimum FF_DL
-      can: isotp: check the data length of the last CF
-      can: isotp: drop inline keyword, let the compiler decide
-      can: isotp: rename rx_lock as it has become state machine lock
-      can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
-      can: isotp: rename variable for the required content length
-      can: isotp: rename checkpad functions returning bool values
-      can: isotp: change return type of functions to void
-      can: isotp: rename pointer in isotp_rcv() prototype
-      can: isotp: introduce CAN_ISOTP_MIN_TX_DL
-
- Documentation/networking/iso15765-2.rst            |  37 +-
- MAINTAINERS                                        |   1 +
- include/uapi/linux/can/isotp.h                     |  23 +-
- net/can/af_can.c                                   |  12 +-
- net/can/bcm.c                                      |  10 +-
- net/can/isotp.c                                    | 486 ++++++-----
- net/can/j1939/main.c                               |   2 +-
- net/can/j1939/socket.c                             |  12 +-
- net/can/raw.c                                      |  78 +-
- tools/testing/selftests/net/can/.gitignore         |   6 +
- tools/testing/selftests/net/can/Makefile           |  26 +-
- tools/testing/selftests/net/can/config             |   3 +
- tools/testing/selftests/net/can/j1939_gw.c         | 130 +++
- tools/testing/selftests/net/can/j1939_helpers.c    | 583 +++++++++++++
- tools/testing/selftests/net/can/j1939_helpers.h    | 327 +++++++
- tools/testing/selftests/net/can/j1939_lib.sh       | 171 ++++
- tools/testing/selftests/net/can/j1939_tests.h      |  99 +++
- tools/testing/selftests/net/can/test_j1939_addr.c  | 233 +++++
- tools/testing/selftests/net/can/test_j1939_addr.sh |   4 +
- tools/testing/selftests/net/can/test_j1939_base.c  | 241 ++++++
- tools/testing/selftests/net/can/test_j1939_base.sh |   7 +
- tools/testing/selftests/net/can/test_j1939_multi.c | 964 +++++++++++++++++++++
- .../testing/selftests/net/can/test_j1939_multi.sh  |   4 +
- tools/testing/selftests/net/can/test_j1939_opts.c  | 437 ++++++++++
- tools/testing/selftests/net/can/test_j1939_opts.sh |   4 +
- tools/testing/selftests/net/can/test_j1939_wire.c  | 202 +++++
- tools/testing/selftests/net/can/test_j1939_wire.sh |   4 +
- 27 files changed, 3832 insertions(+), 274 deletions(-)
- create mode 100644 tools/testing/selftests/net/can/j1939_gw.c
- create mode 100644 tools/testing/selftests/net/can/j1939_helpers.c
- create mode 100644 tools/testing/selftests/net/can/j1939_helpers.h
- create mode 100644 tools/testing/selftests/net/can/j1939_lib.sh
- create mode 100644 tools/testing/selftests/net/can/j1939_tests.h
- create mode 100644 tools/testing/selftests/net/can/test_j1939_addr.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_addr.sh
- create mode 100644 tools/testing/selftests/net/can/test_j1939_base.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_base.sh
- create mode 100644 tools/testing/selftests/net/can/test_j1939_multi.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_multi.sh
- create mode 100644 tools/testing/selftests/net/can/test_j1939_opts.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_opts.sh
- create mode 100644 tools/testing/selftests/net/can/test_j1939_wire.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_wire.sh
