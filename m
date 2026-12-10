@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903716;
-	b=PRfNy+VydQvvMHQZXTeU7sOKGo+0zYNJaEo37Kirgtx8TOTlBbTBYtknV9K23uSkCbsY
-	 UvSnxP3cN6vL/nvrAE/XJFuZrOmTsqf8w+HJ8YRDNdzRvdrUdNmbAyxhvZHPbrQVTW7h6
-	 NlJvqeIJXKNJq34iLMVM/dTz/uPqVes01m7uExKMnFhVMhHvxA/omcU8b1aJ1yHUdk7nE
-	 iRrjQUT1K869rt0hQPXjAkc6G7MVGzNn1+dsHMNDVKTBGXKAw2hSLv3RNaiOQ+KO90fDX
-	 QL9ltx/Xwm+btNBr9oBXwMWTfwPL7ODQUeURWjtQgSyCmw6GXrFEkPdzy3DUPEcLSHA==
+	t=1796903718;
+	b=Wd2KLYEepQEDhxBvbkw+V/ksBtXsqZ4jMXqcQ6syPCRA/j7P9K/zqPZZV9KB1pWihwJW
+	 sDt/E8J1XuBRoNGsLtxoQ8FrkV9uRCArliaHNDTxb+bFUY0732hNYQkkYfz9f2qG9cyKP
+	 jPtllYCZHSKwX1sNkS4mK+ns/wkO496AIwZtnB2h8Qc0TflsiNpC20qz6rZQbmSBjy9kc
+	 YgLbUqG6bBtPNF3iii78uvsLOj9+8E2pwJBWiJl2++uIKcZvp28eVj+sks2A91yG7+SFD
+	 qR+ancGQevxQHAmWdwhd0cRAgEcOJ1ALI+LDxcHT7BJFN1hkndDhKK3KgxlmG5+TskA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903718;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=a5PRgijYxzt9ojguE19WrCppzuEgy/zY9zDgk9ZJDIg=;
-	b=K+MeYFenD8ioOFLgwafLfnYjPW7leenGiIlkLzzKRt7b3iTqqQre1CD0Y27xoV8tBIJz
-	 zzaXgmRB28P8B9CWsHPhcEXefzwnB/8Ai4vnThdRVzXnIPa9I7xDhvHuegffQRstoa6yF
-	 jznwrOJ/ZKb4AF/NtkGWzp8NRvfKdBxJP7vOUriY1/tGWMYB1DRdGlQeQyp1+pNP6kJOE
-	 FIGY58/+T8RJ8oRxD2RxmgNr7m96CcaqcZ9kKzttsHd+kI7tLq3Crz+eV1pc5KRECQDYU
-	 P15EAwvhN4EoctnwgmFhGuGU2t0IlKGLmOtJack+n4sTWp7eGk38e2PBMp/A76egCxQ==
+	bh=Y6T7og3QfTOfwaqSjJ5PQdMJYzoZtwJDNl9L+dmtWy4=;
+	b=uhfc8jGelPjC0/3/n880CiX2MCeujnp80cAfsipPwOMdXuVLylfGWDV38ImZHnLirxbz
+	 tYBfgFlFuy+rjni3vXa9PWw3gkOJL3RMps1a1XY6Bom3mmIoXhYh1ozt7MbaeEj1v/vHW
+	 lVWZTP9ejr89WlzbEdKJR+jdgrKHyhlo4Rt9FdeDu7xE4fBdgeVjb6OOoLJGcSWiBI0r8
+	 Kz/8ClJ9ClaFJ7u6bKm9GzZ5u7IJ2bFgJUGHBWsIsES3AlfrK9hm3yt78zaQgCFqStQKA
+	 cETDdcuUxDIfTPVdmLOWpv6oURdYdmzuzviKf5QRimxeBcmU5hfrriM4PQNcHg/x6fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUa18Uvv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwtZeRvk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6848B606A31D;
-	Thu, 10 Dec 2026 11:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D10606A325;
+	Thu, 10 Dec 2026 11:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUa18Uvv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB2E1F0092B;
-	Thu, 10 Dec 2026 11:55:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwtZeRvk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273BC1F00936;
+	Thu, 10 Dec 2026 11:55:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903715;
-	bh=a5PRgijYxzt9ojguE19WrCppzuEgy/zY9zDgk9ZJDIg=;
+	s=k20260515; t=1796903718;
+	bh=Y6T7og3QfTOfwaqSjJ5PQdMJYzoZtwJDNl9L+dmtWy4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=GUa18UvvjUkm568bDrpQMleR5U9zUm81MsFxwH79CjqjIdbBYTdkasGOHeVzsZSqw
-	 LS0La52GRJyrLdIeriV6czlSSDfzj3c/OnRBwAOAIgJFcHjfSp7ErmIFArp7cmaB7M
-	 BGA5slEHAfKw/IOu9zXnhT9C/h2kjLGHM0+RvZNNBseYJKt0aEA2CSmO3tv024woK4
-	 dvXQ7dqu3yrRsVp9UPxQ1hqJdZZt4S3lGH0oh1xe1otyyAr7ezKZSSWXf1oEtmhqaK
-	 Z8IcmmN+wK63RHL6220JNJ+TOpX5BA/7gt/NzfZnDPfHq/FhjkYKidVtSC6CW+KgcZ
-	 p+YIEdjAGG4vw==
+	b=LwtZeRvkf2YOHCek0BkqP7j7QUBpDR7cfp0/AqnvZ50fa5RvY/21CpaOw5dnhrl8k
+	 9OWX8R14xiZGq4W8eWL1daej56OsRQIaZY7Qif5WfmcTYewQYcwPJe93ycKX0sgf2G
+	 6JOUgKNh/Qob4CWgxDIY496Io7E1eSsaefi0modehYlPxu+bvAZH+eKTS2VQvxXH1Q
+	 hXOOTBzJzUk0TBwwklHFKgJT8dTR+53vLP5TStFqsrRTiNvQA7TMnyHLaAtFuiFp/W
+	 WucKXo1iYpJ84j23KFfnL0CC2igsWE74TsTDcJ5NNwttMu/0dEaQJNFeMesl17Mh4m
+	 HvU434X7J+TsA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C693811966;
-	Thu, 10 Dec 2026 11:55:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA333811966;
+	Thu, 10 Dec 2026 11:55:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] net: ethernet: replace GPLv2 license headers with
- SPDX-License-Identifier
+Subject: Re: [PATCH net] net: mana: Handle CPU-less NUMA nodes when assigning
+ IRQ
+ affinity
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179690371431.3049574.9823131710781017639.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 11:55:14 +0000
-References: <20261206222830.341855-1-enelsonmoore@gmail.com>
-In-Reply-To: <20261206222830.341855-1-enelsonmoore@gmail.com>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: pabeni@redhat.com, phucduc.bui@gmail.com, liyouhong@kylinos.cn,
- Frank.Li@nxp.com, andrew@lunn.ch, bigeasy@linutronix.de, kuba@kernel.org,
- rosenp@gmail.com, marex@nabladev.com, bhelgaas@google.com,
- o-takashi@sakamocchi.jp, dakr@kernel.org, u.kleine-koenig@baylibre.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com,
+ <179690371674.3049574.4888947113890167700.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 11:55:16 +0000
+References: <20261202030600.416477-1-thnkslprpt@gmail.com>
+In-Reply-To: <20261202030600.416477-1-thnkslprpt@gmail.com>
+To: Avi Weiss <thnkslprpt@gmail.com>
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
- marcin.s.wojtas@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, vz@mleia.com,
- horms@kernel.org
+ kuba@kernel.org, pabeni@redhat.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Paolo Abeni <pabeni@redhat.com>:
 
-On Sun,  6 Dec 2026 14:27:49 -0800 you wrote:
-> Many Ethernet-related files in contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to remove the file path from the
-> header of one file, which is bad form, and fix a small formatting issue.
+On Wed,  2 Dec 2026 05:06:00 +0200 you wrote:
+> mana_irq_setup_numa_aware() uses the device NUMA node as the starting
+> point for for_each_numa_hop_mask(). The scheduler only builds hop
+> masks for nodes containing CPUs. If the device is associated with
+> a memory-only node, the first mask is NULL, so the loop assigns no
+> IRQ affinities and the function still returns success.
 > 
-> These changes were largely scripted.
+> For such a node, use numa_nearest_node() to select the closest node
+> with CPUs before iterating the hop masks. Leave CPU-bearing nodes,
+> NUMA_NO_NODE, and invalid node values on their existing paths.
 > 
 > [...]
 
 Here is the summary with links:
-  - net: ethernet: replace GPLv2 license headers with SPDX-License-Identifier
-    https://git.kernel.org/netdev/net-next/c/5985a2e69cba
+  - [net] net: mana: Handle CPU-less NUMA nodes when assigning IRQ affinity
+    https://git.kernel.org/netdev/net-next/c/74dc3c318989
 
 You are awesome, thank you!
 -- 
