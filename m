@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895139;
-	b=NBDWXmpv1OagvjlDDnyB/PwP6sKC0zE3KIxLnXLckjEsBCSvNIja5Pgl4xlj2d4MNdat
-	 dwrkLHgMDw3ayLPxsrQ6F3O20gbLPxIWlW7wL6fktswZ9+uDse+1o+2Jzbb17kRQFqixC
-	 bSNKmocg+8JkI6Un08LdGrkZrNG5JDO5ou3fKfLmmnxGHrfffFzzvMxyImp4qeyFBIZT4
-	 HnuZZRGeud4nHlZtzuunQsTFFdmIVN8coGbo0jPzFejD4H35lHCjxUJGPkAwGZCPihozW
-	 9wT4xOGiJ28GzMrogz1L+kv8V3YNFPdfflJvmWEG8JagNHrKaGWPqRiGOZznoHEvIvw==
+	t=1796895142;
+	b=cFNpOGxYR9YpFbOAj7XeLcOu690axXV8F2825NPPnxU0y7FebYA7598wVy32gwIG66OX
+	 J7si1EXbpVW/3HDNWi9rvLPpOUCVHuRUzFD0KRHoxRjakbuirkPyZeIMqmnhzfXPy53rO
+	 lp/fniNttWkOEwi7YrzH8IqDw6UGmxvMFtwjo+/T3NZe4kw96oaYCtSIhT43hX95U77ED
+	 SU7+ZFqatM/ob7wRVfI7wprVNp4pijw6UbTdCBTONIDCEfFm1q5vziKeSeVkfkEwahbkg
+	 xBORbvVCwgTctBU6nHuuqrdKU/GiO+EzaQD6UXeLmaeYBtNNAnDTjTj4Z23pR5P5KjQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895142;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lBfOqCWLcROJO5EATN2q+7T1SWnXQ5QLHx+aHT09K4g=;
-	b=V6CUL9qgvfJQ5ev2UOfCbifvCty9YuebSk0S/QPHNPe4JmA8hQHw6I+cwciigS11SDsD
-	 l2X+nsiORD8LysPE9qJq0yUlbAuJ0LeuwgffJtym20jShVcTP/Vk9OxNH2bT/l7TOT5EI
-	 lFJpFdyeI9M/lKp0mbd+BkMxdIhO2scKJSl/lgYC5pKnFYmjeSP2x2gKXUDVSNcUGzVhZ
-	 7bygbFG/6aY1PF1mgexHM+JVwJYvZt8kmpHoy6/QKTV3wtoKTvKhKzOXxPlGhZd4Ecysd
-	 Sv3at1U6/CpxDCLTkpmsXZIG9X2FvRemkFoFEP/xOzJxcEvShOWOwNWtNOsnWRd1zJA==
+	bh=eeVWaNKwswZPSUmiRFJctDEBS7icuRVo61u+DNjq/Ow=;
+	b=0LDJ2uiCo6AdpIoJBjEYAw9sp/h5Wwi7RUdxQHf3NZTfZEdzrlr4gfXY3L32fSI7izdu
+	 tR2SBFrNrbdfYaSjN8WYj/Myou1Wbucj2Rqmfq9rDreRW41vN8vuTj4A4q0pjUgOtrdaG
+	 z9bHbRvPwgjO41Ncl6bgaJ1CTOrY/3U76yXOr+Ui7hGGrfrGdw22GlyasxZR5uPuDOti3
+	 LmaUxB/g+fw/GuyDA3AMilEAM40m0opGYhniFDGyERzZfFI9Ce4Pv9iXgVWIxxW6P2eNn
+	 yrFuReddYEMoB43F2WlawSPzjn+Ai7Bd3giEPO32QZWLXIkjvcF4jLYGYb3vrtPNZdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gmL3+VAF;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="P0DrE/3d";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9690D606A68A;
-	Thu, 10 Dec 2026 09:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9690D606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D03160A2606;
+	Thu, 10 Dec 2026 09:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D03160A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gmL3+VAF
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=P0DrE/3d
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5B2A0205C62;
-	Thu, 10 Dec 2026 10:32:14 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 63A4C205C72;
+	Thu, 10 Dec 2026 10:32:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895134;
+	s=20260414; t=1796895137;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lBfOqCWLcROJO5EATN2q+7T1SWnXQ5QLHx+aHT09K4g=;
-	b=gmL3+VAF6pctd0kBznL4vEY06rh2xDWGv/zt2Z6b97QDUQgFByuDtp6DGveiMmIDEFD47s
-	pztlew42zffqNQy1vN2qSe1B72SGJYBxo6JSKPHYJV1ZvUrjaTSgjtcVce4sOafAJ3/qVa
-	roySjs0j0LycdlVbsenIEdJEmOKJUmS8GIXMu2oiAnIeYZv8NSnOKbdVV7o6/9Ct5i1Kq2
-	JQU3DlhHdGBKVRxOhETzVlX6YS46ugsxsXCLeeXtdCHlOsQbUxLgNPAgKRwbeWW/S0598f
-	twNds1d1JmbEGLRcV6Q6xVxiZFael5yzXwe+/rwM3+lZUv9suQH8ZqXpR4A0AA==
+	bh=eeVWaNKwswZPSUmiRFJctDEBS7icuRVo61u+DNjq/Ow=;
+	b=P0DrE/3d74PlhdBBzeYBnaoRJY66IoqS3Sz418vMiM5b7yqczLUKRpVzvWXkAiELDGOtpf
+	TMzQ3u5POIzSvbQUrxpr7c3u9sf0vpsVw2fyJMHKYUrPhO12oDSfyjqMSQNUmzf+Hbxp00
+	GdEPLsCipGECmCClvmASRwVu4EnE293BV4t/q219dSASXzMg/zmNRoQqmg+M6SoTFIODOX
+	7d2Eg5nJINHap/JTzUE8EUBk0vCASVtKV9Th6yOYW/hfBWE/eO/Hfk8fghTly1aNBb0Hxs
+	g0oY0uXmi9kn/TRlrI+a/TGWJLmzs6AMDbdILCJW3dM80T1h71HIHCic1+k15Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895134;
+	s=20260414; t=1796895137;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lBfOqCWLcROJO5EATN2q+7T1SWnXQ5QLHx+aHT09K4g=;
-	b=IG6C2mliMGmw4/P8BmKtq3EO364WZ2d4bEmxticq2e1YQK+ybnHpJdw1lThXQD406+0oBt
-	jm4TEhEQG5TlO6PKdyqWTaqO5oN+9FWua3lb8gbteSqDFBstvB3AEGLHK7sgXMVQ7fiGc3
-	PQngwZvCOPmSUn0iZmtjB/9nYcmwkXSV+APXfUgSffEVafs3W3U3bGtWBeL1a+pp8fRVoH
-	xJfR6vveKQpnNjdD7sQmlOtP6mnj1vNo0XJxYYcSON9+2KIbgrYiul/PTiWSFTtJ3H+HGZ
-	N4oXS6pIxUaNG/k7xL8V1sBFU2oDaDxd1tFQgy/gdaGmgYj2vn+SAIToCfgszA==
+	bh=eeVWaNKwswZPSUmiRFJctDEBS7icuRVo61u+DNjq/Ow=;
+	b=eGLUhgqN6cUF/nwFmbOqc9Y+dbRkzJ2u8/OhOLjia0Y1p0Mo5tMl/NHMT83bNCdVDxWJCq
+	zbDO/S0GZnfndLT0DlLlzI07Tb6bBIJfKCO7xeDSJIKPtaC1nsGYEX5OcNWai9hskgqseE
+	jKg+pM5v3UqM0+1ZGXWuoD8f7b/Np5FbE/W22Bvn6vqNI320u4Lw4lNjBZrSHZF1HxO68+
+	pRC0TJqcbXh6QOeIBZnMhnX6tLnmeP+2bDGcl00i1r0bkoin3DvQe5LJozCT+8bsse/iGq
+	EGsaYnBCEDBCkBw6Jz9/rpJt/vJ7j1q36+14BAXT8jkZA7osgo50ZM6Lz9178A==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895134; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895137; a=rsa-sha256;
 	cv=none;
-	b=A/9SeRbdgr+49DGxjn8riDTfb9apXOJGORzF/3lBd3RIvcRkN66KHd3Sdk+5RYniiG/p3O
-	4XlKd3MiK4HAsuznBoTBbZBxPnI2VDjYvYT8q9ZHAVDppHf2QvC5exGuppSmA1b47teklx
-	rxfIQpWnppHXzzFai5wecYVGnuxvtCn87Wyaj6BOjQnulcSVgzZu5/bHP96bwXje2MddV4
-	wvA/RnYcahaJPHV3XspJn4MPRfB0MgxCBNoNh3clcFwZwhmqWR4nNEERwfaQivFD9wjj9C
-	mZsb5sfIu9XkPTigLcqopNMeuV4fGZvyzvGlGD/wCI2Gk8WlBQ5/Dw8WsNjmkg==
+	b=HyV8Y1+5Ut7mdY3RnrdM1xbVTgBe03p5hgQVpZCU+1kyn1UJLUsRV9LVgKtMltqJs5ZBp3
+	QXBkdDMimyKrx3NX7zukNGDNxbgDARpTFOEdwJbzo/siDXFz84dCMe/XheELq7Z3XAJqPe
+	jQ2ATaiuh8BoL7n6A724iws5EEeHRSxOt7UjPULExqWif83iemzISiIjSrfvaG2T+CZZex
+	OhCqiv6QlPp8/k1kuRjDQRRXjS6DeFoIfhTwID5sE7/U4mxFFuIIF7eiVbn/QZXu1D/WLq
+	4uIOWDttYj6f0d0DkO5c9DJfw1qtWNSdIzC0A1LPRtKOxpn56XQnExwxMobYrw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,11 +79,10 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 05/33] selftests: can: add J1939 addressing and concurrency tests
-Date: Thu, 10 Dec 2026 10:27:37 +0100
-Message-ID: <20261210093211.3771009-6-mkl@pengutronix.de>
+Subject: [PATCH net-next 19/33] can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
+Date: Thu, 10 Dec 2026 10:27:51 +0100
+Message-ID: <20261210093211.3771009-20-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
 References: <20261210093211.3771009-1-mkl@pengutronix.de>
@@ -98,299 +97,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-Add a selftest for J1939 NAME binding and source addresses: a socket
-bound to a NAME reads it back with getsockname(), and a socket bound to
-a source address sends frames with that address in the CAN id. A stress
-test runs several TP sessions at the same time, each with its own
-payload.
+The tx_flags of struct can_isotp_ll_options are set into the flags of
+the created CAN FD frames. For CAN CC they have to be zero but for CAN
+FD any value was accepted and copied into the CAN FD frames, including
+CANFD_ESI and undefined flags.
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-5-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
+CANFD_FDF is set by the kernel for compatibility reasons, as existing
+applications only provide CANFD_BRS (or no flags) for CAN FD. A
+read-modify-write of the socket options, e.g. to switch from CAN FD to
+CAN CC with the tx_flags from getsockopt(), is no use case for CAN_ISOTP
+sockets: the written options have to match the selected mtu.
+
+Document the accepted tx_flags in isotp.h and iso15765-2.rst. Remove the
+remark that the tx_flags become obsolete when the BRS flag is fixed by
+the CAN driver configuration, as the bit rate switch is always selected
+per CAN FD frame. Use the term CAN CC for CAN_MTU frames in isotp.h.
+
+This is an intentional tightening of the uAPI and no bug fix: accept
+CANFD_BRS and the CANFD_FDF marker (which is set by the CAN core anyway)
+and reject other tx_flags with -EINVAL. CAN FD frames with CANFD_ESI
+can still be sent with CAN_RAW sockets, e.g. for testing purposes.
+
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-10-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- tools/testing/selftests/net/can/.gitignore    |   1 +
- tools/testing/selftests/net/can/Makefile      |   1 +
- .../selftests/net/can/test_j1939_addr.c       | 233 ++++++++++++++++++
- .../selftests/net/can/test_j1939_addr.sh      |   4 +
- 4 files changed, 239 insertions(+)
- create mode 100644 tools/testing/selftests/net/can/test_j1939_addr.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_addr.sh
+ Documentation/networking/iso15765-2.rst | 6 +++++-
+ include/uapi/linux/can/isotp.h          | 9 ++++-----
+ net/can/isotp.c                         | 9 +++++++++
+ 3 files changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/net/can/.gitignore b/tools/testing/selftests/net/can/.gitignore
-index 75c078a2492e..1a6e89cdceb4 100644
---- a/tools/testing/selftests/net/can/.gitignore
-+++ b/tools/testing/selftests/net/can/.gitignore
-@@ -1,5 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
- j1939_gw
-+test_j1939_addr
- test_j1939_base
- test_j1939_opts
- test_raw_filter
-diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
-index 964830ccfb13..604394a69818 100644
---- a/tools/testing/selftests/net/can/Makefile
-+++ b/tools/testing/selftests/net/can/Makefile
-@@ -7,6 +7,7 @@ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/tools/include $(KHDR_I
- LOCAL_HDRS := j1939_helpers.h j1939_tests.h ../../clock-helpers.h
+diff --git a/Documentation/networking/iso15765-2.rst b/Documentation/networking/iso15765-2.rst
+index 1ab84754880c..7a0adbcc0969 100644
+--- a/Documentation/networking/iso15765-2.rst
++++ b/Documentation/networking/iso15765-2.rst
+@@ -288,7 +288,11 @@ where the ``can_isotp_ll_options`` structure has the following contents:
+   traffic (i.e.: ``mtu = CANFD_MTU``).
  
- TEST_PROGS := \
-+	test_j1939_addr.sh \
- 	test_j1939_base.sh \
- 	test_j1939_opts.sh \
- 	test_raw_filter.sh \
-diff --git a/tools/testing/selftests/net/can/test_j1939_addr.c b/tools/testing/selftests/net/can/test_j1939_addr.c
-new file mode 100644
-index 000000000000..b73e4b59fbe5
---- /dev/null
-+++ b/tools/testing/selftests/net/can/test_j1939_addr.c
-@@ -0,0 +1,233 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
-+/*
-+ * J1939 addressing and concurrency selftests.
-+ *
-+ * Cover binding a NAME and reading it back, and the bound source address in
-+ * the CAN id. Also run many concurrent transport sessions.
-+ *
-+ * Run by test_j1939_addr.sh, see j1939_tests.h.
-+ */
-+#include <errno.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <unistd.h>
-+#include <sys/wait.h>
+ * ``tx_flags``: flags set into ``struct canfd_frame.flags`` at frame creation.
+-  Only applies to CAN FD traffic (i.e.: ``mtu = CANFD_MTU``).
++  Only applies to CAN FD traffic (i.e.: ``mtu = CANFD_MTU``) and has to be
++  ``0`` for classical CAN frames. Only the ``CANFD_BRS`` flag (and the
++  ``CANFD_FDF`` marker) can be set, other flags are rejected with ``-EINVAL``.
++  The ``CANFD_FDF`` marker is always added for CAN FD traffic, so that
++  ``getsockopt()`` returns the flags of the created CAN FD frames.
+ 
+ Transmission stmin
+ ~~~~~~~~~~~~~~~~~~
+diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
+index a2e5aa6f9e82..7f9fb59bad71 100644
+--- a/include/uapi/linux/can/isotp.h
++++ b/include/uapi/linux/can/isotp.h
+@@ -109,7 +109,7 @@ struct can_isotp_ll_options {
+ 
+ 	__u8  mtu;		/* generated & accepted CAN frame type	*/
+ 				/* __u8 value :				*/
+-				/* CAN_MTU   (16) -> standard CAN 2.0	*/
++				/* CAN_MTU   (16) -> CAN CC frame	*/
+ 				/* CANFD_MTU (72) -> CAN FD frame	*/
+ 
+ 	__u8  tx_dl;		/* tx link layer data length in bytes	*/
+@@ -117,10 +117,9 @@ struct can_isotp_ll_options {
+ 				/* __u8 value : 8,12,16,20,24,32,48,64	*/
+ 				/* => rx path supports all LL_DL values */
+ 
+-	__u8  tx_flags;		/* set into struct canfd_frame.flags	*/
+-				/* at frame creation: e.g. CANFD_BRS	*/
+-				/* Obsolete when the BRS flag is fixed	*/
+-				/* by the CAN netdriver configuration	*/
++	__u8  tx_flags;		/* set into canfd_frame.flags at frame	*/
++				/* creation: CANFD_FDF and (optionally)	*/
++				/* CANFD_BRS are allowed in CAN FD mode	*/
+ };
+ 
+ /* flags for isotp behaviour */
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 523f0412ce48..4352cf3e7e0b 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1820,8 +1820,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
+ 		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+ 			return -EINVAL;
+ 
++		/* allow only CANFD_FDF and CANFD_BRS for CAN FD frames */
++		if (ll->mtu == CANFD_MTU &&
++		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
++			return -EINVAL;
 +
-+#include "j1939_tests.h"
+ 		memcpy(&so->ll, ll, sizeof(*ll));
+ 
++		/* compat: CAN FD frames are always marked with CANFD_FDF */
++		if (so->ll.mtu == CANFD_MTU)
++			so->ll.tx_flags |= CANFD_FDF;
 +
-+/* fixed unicast addresses, arbitrary */
-+#define SA_TX			0x80
-+#define SA_RX			0x90
-+
-+/* stress session i sends from SA_STRESS_TX + i to SA_STRESS_RX + i */
-+#define SA_STRESS_TX		0x40
-+#define SA_STRESS_RX		0x20
-+
-+/* NAME, arbitrary */
-+#define NAME_TX			0x00000000c0ffee01ULL
-+
-+/* PGN, arbitrary */
-+#define PGN_TEST		0x0ab00
-+static_assert(J1939_IS_PDU1(PGN_TEST), "PGN_TEST must be PDU1");
-+
-+/* stress run, arbitrary tuning */
-+#define STRESS_N		8
-+#define STRESS_SIZE		128	/* a TP size */
-+static_assert(STRESS_SIZE > J1939_SF_MAX_SIZE, "STRESS_SIZE must need TP");
-+static_assert(STRESS_SIZE <= J1939_TP_MAX_SIZE, "STRESS_SIZE must fit TP");
-+/* the stress addresses lie below the fixed ones, which differ */
-+static_assert(SA_STRESS_RX + STRESS_N <= SA_STRESS_TX &&
-+	      SA_STRESS_TX + STRESS_N <= SA_TX &&
-+	      SA_STRESS_TX + STRESS_N <= SA_RX && SA_TX != SA_RX,
-+	      "test addresses overlap");
-+static_assert((SA_TX <= J1939_MAX_UNICAST_ADDR) &&
-+	      (SA_RX <= J1939_MAX_UNICAST_ADDR),
-+	      "the fixed addresses must be unicast");
-+
-+/* ends of a pipe(2) fd pair */
-+enum { PIPE_RD, PIPE_WR, PIPE_NUM };
-+
-+static int j1939_open_name(int ifindex, name_t name, uint8_t sa, pgn_t pgn)
-+{
-+	return j1939_open_flags(ifindex, name, sa, pgn, J1939_OPEN_NONE);
-+}
-+
-+/*
-+ * One TP transfer from sa_tx to sa_rx. The payload depends on sa_tx, so a
-+ * receiver that gets the data of another session fails. After the setup, write
-+ * one byte to ready, close it and wait until the parent closes go, so that all
-+ * sessions start together.
-+ * Returns the exit status of the child process.
-+ */
-+static int stress_child(int ifindex, uint8_t sa_tx, uint8_t sa_rx, int ready,
-+			int go)
-+{
-+	uint8_t tx_buf[STRESS_SIZE];
-+	struct sockaddr_can src;
-+	int rc = EXIT_FAILURE;
-+	bool setup, signalled;
-+	char c = 0;	/* the sync byte, any value */
-+	int tx, rx;
-+	size_t i;
-+
-+	fill_pattern(tx_buf, sizeof(tx_buf));
-+	for (i = 0; i < sizeof(tx_buf); i++)
-+		tx_buf[i] ^= sa_tx;
-+
-+	rx = j1939_open(ifindex, sa_rx, PGN_TEST);
-+	tx = j1939_open(ifindex, sa_tx, J1939_NO_PGN);
-+	setup = rx >= 0 && tx >= 0;
-+	if (setup)
-+		setup = j1939_connect_ok(tx, ifindex, sa_rx, PGN_TEST);
-+
-+	/*
-+	 * Signal even after a setup error, and close ready at once: then the
-+	 * parent gets EOF, not a hang, if a child dies before its write.
-+	 */
-+	signalled = write_all_ok(ready, &c, sizeof(c));
-+	close(ready);
-+
-+	if (!signalled)
-+		goto out;
-+	/* read() returns 0 at EOF, when the parent closes go */
-+	if (read(go, &c, sizeof(c)) != 0)
-+		goto out;
-+	if (!setup)
-+		goto out;
-+
-+	if (!send_all_ok(tx, tx_buf, sizeof(tx_buf)))
-+		goto out;
-+
-+	if (recvfrom_verify_ok(rx, tx_buf, sizeof(tx_buf),
-+			       J1939_RECV_TIMEOUT_MS, &src) &&
-+	    src.can_addr.j1939.addr == sa_tx)
-+		rc = EXIT_SUCCESS;
-+out:
-+	if (rx >= 0)
-+		close(rx);
-+	if (tx >= 0)
-+		close(tx);
-+	return rc;
-+}
-+
-+FIXTURE(j1939_addr)
-+{
-+	int ifindex;
-+	int tx;
-+	int raw;
-+};
-+
-+FIXTURE_SETUP(j1939_addr)
-+{
-+	self->tx = -1;
-+	self->raw = -1;
-+
-+	J1939_SETUP_IFINDEX(self);
-+}
-+
-+FIXTURE_TEARDOWN(j1939_addr)
-+{
-+	if (self->tx >= 0)
-+		close(self->tx);
-+	if (self->raw >= 0)
-+		close(self->raw);
-+}
-+
-+/* Bind with a NAME and read it back with getsockname(2). */
-+TEST_F(j1939_addr, name_bind_getsockname)
-+{
-+	struct sockaddr_can addr = {};
-+	socklen_t len = sizeof(addr);
-+
-+	self->tx = j1939_open_name(self->ifindex, NAME_TX, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0)
-+		TH_LOG("bind with NAME failed: %d", errno);
-+
-+	ASSERT_EQ(getsockname(self->tx, (struct sockaddr *)&addr, &len), 0);
-+	EXPECT_EQ(addr.can_addr.j1939.name, NAME_TX);
-+	EXPECT_EQ(addr.can_addr.j1939.addr, SA_TX);
-+}
-+
-+/* The bound source address is used as source address on the wire. */
-+TEST_F(j1939_addr, source_sa_on_wire)
-+{
-+	uint8_t buf[CAN_MAX_DLEN] = {};
-+	struct can_frame frame;
-+
-+	self->raw = open_raw();
-+	ASSERT_GE(self->raw, 0);
-+
-+	/* static source address: no address claim needed to transmit */
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+	ASSERT_TRUE(j1939_connect_ok(self->tx, self->ifindex, SA_RX, PGN_TEST));
-+
-+	ASSERT_TRUE(send_all_ok(self->tx, buf, sizeof(buf)));
-+
-+	ASSERT_TRUE(recv_frame_ok(self->raw, &frame, J1939_RECV_TIMEOUT_MS));
-+	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-+		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-+		       frame.can_id);
-+	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_TX)
-+		TH_LOG("source address on wire is 0x%02x, expected 0x%02x",
-+		       j1939_id_sa(frame.can_id), SA_TX);
-+}
-+
-+/* Many concurrent transport-protocol sessions run without corruption. */
-+TEST_F(j1939_addr, stress_concurrent_sessions)
-+{
-+	pid_t pids[STRESS_N];
-+	int ready[PIPE_NUM];
-+	int go[PIPE_NUM];
-+	int failed = 0;
-+	int i, n;
-+	char c;
-+
-+	ASSERT_EQ(pipe(ready), 0);
-+	ASSERT_EQ(pipe(go), 0);
-+
-+	for (n = 0; n < STRESS_N; n++) {
-+		pids[n] = fork();
-+		if (pids[n] < 0)
-+			break;
-+		if (pids[n] == 0) {
-+			close(ready[PIPE_RD]);
-+			close(go[PIPE_WR]);
-+			_exit(stress_child(self->ifindex, SA_STRESS_TX + n,
-+					   SA_STRESS_RX + n, ready[PIPE_WR],
-+					   go[PIPE_RD]));
-+		}
-+	}
-+
-+	close(ready[PIPE_WR]);
-+	close(go[PIPE_RD]);
-+
-+	/* wait until all children are set up, then start them */
-+	for (i = 0; i < n; i++) {
-+		if (!read_all_ok(ready[PIPE_RD], &c, sizeof(c)))
-+			break;
-+	}
-+	close(ready[PIPE_RD]);
-+	close(go[PIPE_WR]);
-+
-+	for (i = 0; i < n; i++) {
-+		int status;
-+
-+		if (waitpid(pids[i], &status, 0) < 0) {
-+			failed++;
-+			continue;
-+		}
-+		if (!WIFEXITED(status) || WEXITSTATUS(status) != EXIT_SUCCESS)
-+			failed++;
-+	}
-+
-+	ASSERT_EQ(n, STRESS_N)
-+		TH_LOG("fork failed after %d of %d children", n, STRESS_N);
-+	EXPECT_EQ(failed, 0)
-+		TH_LOG("%d of %d concurrent sessions failed", failed, STRESS_N);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
-+}
-diff --git a/tools/testing/selftests/net/can/test_j1939_addr.sh b/tools/testing/selftests/net/can/test_j1939_addr.sh
-new file mode 100755
-index 000000000000..61f65365ec56
---- /dev/null
-+++ b/tools/testing/selftests/net/can/test_j1939_addr.sh
-@@ -0,0 +1,4 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+source "$(dirname "$0")/j1939_lib.sh"
+ 		/* set ll_dl for tx path to similar place as for rx */
+ 		so->tx.ll_dl = ll->tx_dl;
+ 		break;
 -- 
 2.53.0
 
