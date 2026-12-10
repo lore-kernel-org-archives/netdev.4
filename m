@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897328;
-	b=i4GkdqPE5szldmjS86rncI3CQ31wS/GFkzqsCzpy4i4wbmjpUeY4xdJ16ryEUdjmkjoG
-	 C+lh47W+tGPxfZQYMxJhmTPtA6307+lRqmrNzeGeVKeHkhGM5d674L+L+EYpzn6ARhn4A
-	 AaiIBnGF3gKtpaZyzYpC2BKxBuf+XvTzMfRljjlijqhVdE3YMC8lf42PLdquLF581f6Bi
-	 vxQLmjRo4vN0fCdtrJ2AtREPTSE3h439mc5rMKmIgm49/Y2fKNytnSyVTHq9NTmgPCJY3
-	 7apGr8wkXuKwDjaGmoM5jUMLToBPwfvfqFXjQifgXxAgqjp/fS5CAsSI6BzOHVo85Uw==
+	t=1796897330;
+	b=v/Y1YpG84hRBKWRwUSmJB7ubQsU9xt95B5IEhoVLVCCjT7pYjPzEcNNM265ifsPogj5f
+	 3HlTBofLZimwG2qWidnbS+KF/iH5//96DYt7ZVHo4F6x2pYridj4dtCdFALUsS820VeYZ
+	 SUfCXb0ecRMGRzOZt64nIwfcrZN1k3PrkYAir/PExwv2hd8Xh/+ixkQ25E+Xzv5tonwHG
+	 Ae/84e6MgZq8U/cP06Z66HDFF0LT27qBH22GKlhakkUd4kdZeDUz7jut7T4FiXLwk4vwt
+	 PBDesbisWoclzYlvbhd+XcYxkCKDtPjexAPKjrgk63iNTLMNPq7DCODxycAwvfnzPeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897328;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+WoYYZGEgLROoKKMxurbkvYMv3RzfEei0RzI/pk+LaQ=;
-	b=BnyeZ8Wf0q7UwncjB4wxow44eafMeCw7KD5/HT6q7KWUFbEHTgi+iAjRiHkjFNV0iEN7
-	 FlexpLY/Yn7nUxVt1G9VbfK0WfcGiGrGlCMBNWOmSiIr6wreoml4MqgG/7xgPLdOIEBEM
-	 8U57lH5N0KS7AIGNY7Mqt9tyXLWjfE7e/RWE8tA1fstWF+N5g81R25hvnlzYkPEZi1R0+
-	 ZMBG/7jkezcNuMMx5Colib5MblOmfb7rtD9d9tADl6ZO3im8wAn4hNlzhTWbc6L63QXWy
-	 gq/PFKQfvfjD9izIL1hPJrpe6edlumdyEmqSH4v+1kJz8YNjHezxPif039/nnn9QLwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897330;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HJ8jwt8tYfJY+PXCyrl+GnnUBwE30GOLiJpClXiEHP4=;
+	b=WsWsvOj1eNk4dtnu9FJgdp4nMenDpC0MyP4dtaT6YnxvQPWjKbx+m2+q7qwv2JwOyUt5
+	 /Bi0LmF2WSdIhfNMlMoW3nu1Nadkm6aYEpP+JN/4+og+kF64sUe5rC13yQHMkJ79Fu0fS
+	 CW8p95eUdfXZebHmo5Ov4NXB1tsmNgHYjgnoFs6xWqQzGHvqAWfNpIo+gkKIlvG36gtGV
+	 beIawrYm5jlWOS7kTMeruGY1DNiNWDkoBd0IUjEJiOoEe2uG4z8sr3lFd3vId1x0qYPJd
+	 76aUrTcx1lKYCHOy94kdnU6D5RlX/pbdW+nf+meRy9cxru7yirlT6MOsoZ8hODi3MjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXl2bv+U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0jXICQk;
+	arc=none smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C308A606A6A6;
-	Thu, 10 Dec 2026 10:08:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087C3606A6BA
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:08:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 087C3606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXl2bv+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1461F0092B;
-	Thu, 10 Dec 2026 10:08:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897328;
-	bh=+WoYYZGEgLROoKKMxurbkvYMv3RzfEei0RzI/pk+LaQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hXl2bv+UO+bLjph4bQBM6Ob45gLAa+F9EbrfMEutigNsWsil05hBIOZGVEhPkENPY
-	 NriBByki1jhNNAVyEVDrCJD1G8qSPhnNI085fe69SFEMJtvRRFDB9Bz6l3BNEE6D0H
-	 gHl+r17PscW/Ge2qxFMCx/3Y+2+k+nLY3rK9zDA2lLoMr6ZFMWJ+9lDoOVC0xWqZ0B
-	 YbqHGcklvuTEoPH2nMJjucwwl0BuvDMeK03PLXY3SMvAKbZQq6zwFhvUYnRn62nOXg
-	 UGdPjNPhn3XuRHFpTp4PizmjCINQIUmMIR2LwVIY3IUByn14sOUDTBRRr0DeErW3nH
-	 3+tZAW3t+ovPg==
-Subject: Re: [PATCH net-next v11 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
- ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 10:08:47 +0000
-Message-ID: <179689732708.3148.2299114981460369238@kernel.org>
-In-Reply-To: <20261207-b4-cs7542-ethernet-v11-1-caef8eda49a3@gmail.com>
-References: <20261207-b4-cs7542-ethernet-v11-1-caef8eda49a3@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0jXICQk
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b32daac9d7so6851117b3.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:08:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796897329; x=1797502129; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HJ8jwt8tYfJY+PXCyrl+GnnUBwE30GOLiJpClXiEHP4=;
+        b=O0jXICQkFs+YMl49DQzeIv9aG/xVBni+2UxYLWfV7ZSTZX/9jIKmVMxtBMJXAZZu6v
+         03boaO1CsDLwI6Zu8AjqpDv9JwSnCQYbDzzjdMmE4vJPvmIRcQ7bosjRSzKDTyulufzK
+         z1tjrCsulb1ZRRxdI9MWgK/bEIzM3RYMs0TLLR4STpNbRMK9JCattx/l/YvGud2JYtil
+         sI2WhIYUo4Msz4pTfYhPVXZruNQiHhjueVJQp2q+8qG1anjt9pmaNkFjja5nss6+IPtH
+         2OC1sWNeRfNOiu8moCyzqDmBRt6zCTtlKs3yu3QSBJ0GoG5NlQhHq/cWRUQSNsQw6R0p
+         o8rQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897329; x=1797502129;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HJ8jwt8tYfJY+PXCyrl+GnnUBwE30GOLiJpClXiEHP4=;
+        b=ewMM4kidonI2xfQaOsFppDidt2iV81OntuAnTP6Q283k2Tv7C5C42ym2ssYWgxB/Zx
+         dO0ax599+MpcLf/G/cdq6W4/6HI9GTzBJNK1NmM0vbOh2bg9LmMEuxY5OJ1kUTp7fOPm
+         d5IFYmlEGyH7bW4zRTT+w0x6q5jL1VAY2K2v9pZLPJC0NZ0T5m15Rtfn4AYLwb5/QGRs
+         GE5bdUHgRIfe7mAlSf1xS74lKh9jgvXEXuSN31hHcpMFSchywjTWps6OZYUZFGcOr9zT
+         c01jsF/5DQoUqZU42JTLR8P0SRwTCp/l2Y2VLf9ZOuIXtFRWdhRUFbylhq48I2AjXes5
+         CByQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOE2gQ952BWSbLsw6Gf2KgWYsuTl0G+3pIVsMr1bxkUSMHsWQrKOHCKSZoZd2XfZFCG1DCzgs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AO4JQ1jj7iwF4SLc/zKw/8uHqzKNmFGmzg6wxgR5faXRo2Swn
+	9stbUnhqMmQ9j4PNppqPA03nH7hmJDLopuQWcz9uw5zh0dQEkSMRZk3m
+X-Gm-Gg: AZFdTZf11F/tN+8A486m6DyuqmnbF0qdqEiqOcBPXJIcqTxmTtHjarXhT593v8CX++7
+	ANmu+Z+vcNTQiPgi6acxLxiehPBfGKkwkgCmnEoXqN1gynPP5u7sQF/00Pasa8b7igK3PzGZSdY
+	EOEZY4CQUaQw96R3ut4/zcSjDQUkBQDrKoCcDjrToFUWBXWJoklNS5ryePCE5dl+oHdlWJYsxQ1
+	bBAbQDTHaeIksvXqCh4Jg+cM+LKtzyjethVLm+Szxoyvrg6OTRuJT+G3yAFunTMSzqfPgZOoDC2
+	beyB4pCcnsmlwk012UXCOrrogEM3v8YIjFaDx6Unwr9mEn3L2CNi/99FFNTDsPupGQumtXgzzB6
+	dSKxXfQzsEF7tHRjGQalyrUhZf94b4MaQXDD0tdJ9hEY6rbaG0b8QLmWRfs9K3rb4vdZ6d9IBI4
+	KJabF29m0hyRIOGGlKKZbipxi88Py3Sh2v60gka4BN3KGFUZdzoImbCJzYVPgXUHe8rovO9cy2b
+	RGhXoD8cK/Q74D5Ee6+/g2+MnQJDsFyHy97tVZgOIMoL+neVOSDQmvC1ZfaltsDuIPRm051+ZWq
+	CHUZVAn64Sy5z7OBbGQAhahgTvRiK7P4gTM9CSlitc00uokyF3E3kg==
+X-Received: by 2002:a05:690c:7103:b0:8b0:d9c9:3fc2 with SMTP id 00721157ae682-8b74866f1bfmr11047867b3.10.1796897329013;
+        Thu, 10 Dec 2026 02:08:49 -0800 (PST)
+Received: from VPN-158-165.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736690bdfsm22316727b3.23.2026.12.10.02.08.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 02:08:47 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Yongjian Wang <echoowall@gmail.com>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	netdev-bot+sashiko@kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] ipv6: ignore IPv4 routes cached in IPv6 sockets
+Date: Thu, 10 Dec 2026 05:08:36 -0500
+Message-ID: <20261210100836.37009-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179677487965.3148.1981771929950526847@kernel.org>
+References: <179677487965.3148.1981771929950526847@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,120 +110,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+v2 moves the fix to the IPv4 ICMP handlers and no longer touches
+inet6_sk_dst_check(), so this issue does not apply anymore:
+https://lore.kernel.org/netdev/20261210092521.16999-1-juanagusnicco@gmail.com/
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The binding example in
-  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
-- [Low] The binding mixes driver and board policy into the hardware ABI,
-  and the commit message claims more than the schema enforces.
-
---
-
-dt-bindings: net: Add Cortina CS7542 network engine
-
-This commit adds a YAML binding for the Cortina CS7542 network engine. It
-describes seven register windows, three GMAC receive interrupts, seven reset
-lines from a global reset provider, a global syscon phandle, a reserved
-queue-manager memory region, and up to three ethernet-port child nodes.
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> new file mode 100644
-> index 0000000000000..c5ba9b30e2154
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> @@ -0,0 +1,162 @@
-
-[ ... ]
-
-> +  memory-region:
-> +    maxItems: 1
-> +    description: |
-> +      Reserved no-map DDR region used by the packet queue manager. Initial
-> +      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
-
-[Severity: Low]
-Should this text be in the binding? The sentence "Initial support uses the
-upper 64 MiB of the 512 MiB DDR layout at 0x1c000000" describes what the
-driver supports today and the DDR layout of one board. It does not describe
-the hardware.
-
-Documentation/devicetree/bindings/writing-bindings.rst says:
-
-  - DON'T refer to Linux or "device driver" in bindings. Bindings should be
-    based on what the hardware has, not what an OS and driver currently support.
-
-The top-level description has similar notes about software usage:
-
-  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
-  using PIO does not consume that DMA block.
-
-Separately, the commit message says:
-
-  Require exclusive ownership of the
-  seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
-
-The schema only constrains the properties of this node. A DT where another
-node also uses CS7542_RESET_DMA, or overlaps the "dma" reg window, still
-passes dt_binding_check. The exclusivity is stated only in prose.
-
-Could the commit message be reworded so it does not imply that the schema
-enforces this?
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-
-[ ... ]
-
-> +        cortina,global-syscon = <&global>;
-> +        resets = <&global CS7542_RESET_NI>,
-> +                 <&global CS7542_RESET_FE>,
-> +                 <&global CS7542_RESET_TM>,
-> +                 <&global CS7542_RESET_SCH>,
-> +                 <&global CS7542_RESET_QM>,
-> +                 <&global CS7542_RESET_DMA>,
-> +                 <&global CS7542_RESET_NI_XRAM>;
-
-[Severity: Medium]
-Where does dt-bindings/reset/cortina,cs7542-reset.h come from? It is not in
-the tree at this commit. The only Cortina header in include/dt-bindings/reset/
-is cortina,gemini-reset.h. A tree-wide grep for CS7542_RESET or cs7542-reset
-matches only this YAML file, and no later patch in the series adds the
-header.
-
-Without the header, cpp stops at the missing include when dt_binding_check
-preprocesses the example, so make dt_binding_check fails for this schema.
-Even if the include line were removed, the undefined CS7542_RESET_* tokens
-would still reach dtc and fail to parse.
-
-There is a related gap. The binding requires cortina,global-syscon and seven
-resets, all pointing at a CS7542 global syscon/reset provider. No binding for
-that provider exists in the series. That leaves its #reset-cells and the
-meaning of the reset index values used here undefined.
-
-The commit message says the resets come "from the global provider" but does
-not name a prerequisite. The MAINTAINERS patch in the series says only "The
-shared global reset provider is maintained separately".
-
-The driver added later in the series, "net: cortina: Add CS7542 CPU network
-datapath", uses reg, reset and interrupt names that match this binding. The
-missing header and the missing provider binding are what remain.
-
-Could the reset header and provider binding be added to this series, or the
-dependency be named, so this binding can be applied and checked on its own?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3%40gmail.com
+pw-bot: cr
