@@ -1,96 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889128;
-	b=OPg/BCTMSA2pihjLZjkATJLfIBX58aodRf3o5uqtZ2JofVh8+XD7vOgcLShITBQX4ul7
-	 Rsq34oQZMe37O4VDK1XT9o3E9a+n2f6Ajb8z2zlmmvw5VWqeJ3m5g3SWasLfBpR7cE1as
-	 8b0hxCKIbSc5tmRK9UICq1pWp84vSad/EIySNfcoe6mLo/8VYZSnCcakCotGfl2D9X5rR
-	 b2aQEe/HvHaZzcjnukbNpc8tcKJ8USReW5aUa9MRZIlgMpl7+RN9g51Z8LHtmH95x4nva
-	 hLZMCbSb9HZszCDRd7D67nZCgUk1aVKt2VNU3eZEeIoocvBOKd1ruL/W3JcELHzOy7A==
+	t=1796889159;
+	b=CQIariXPYrHQwvvDIX7ZNBI1NiEnx6hp1BEYlH8jscG7/9p419MkkMbiZcUTHZGMsxc9
+	 CZVrX2LzntcVcAG4jcC6L3brwIF2uKv2fRlDHHy4/WpvlScl4btxPCXc79pOxOcYjdLio
+	 QyGQ3+d1ou3F0QcaO+8bT0ObLeVmSxyJogLxAJUcwVLkIvV388nF5zwMKPUMQrqCybkhW
+	 o7aIud6meEDzzJQHJK8i/iHC1HaJwsNbAKqHVd6ozEOGB+vV8rI5xWL/203rutPvxf803
+	 dPPA8+QC7xiWB+eQzOMxOkxjY5V022PL02/2OjagtvN4+aN4f3bKHf1VJzY/SoOLMAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0BRUnvdj/UGPgfMu8oIAvMZD4MmXAi7iNw/9XphMKuE=;
-	b=aQSoRv/bE2oF0vujWucXZo6xRPV2bjfkkhVyefpoE3+UdKtsOoQO8zu9Lxcw+mLKx/0F
-	 CuxXzbsDHl8YOAxwHrLf9Vu3PrWJIB0fL4W54ZOe8RmKgfIHYOKyTku4Iztutt6zOwyw8
-	 lhQZfvCNnbuGQIsaqv/EjGEMeDDgAX/pa97AsHqUeKGqFxueQYa0geaAWz7/OKeyIegfT
-	 uEgPD0f9X0wmaqGqAuutTdz8TP1ZAGHkniCbAD33FQ82ztbKAP2VQyYMxLsJuJ2SoV9CM
-	 6TEtTDme/j7DYHMKEfwZBH5X24wvPqHbz7SZ2XdXEmj04Adw1wCiPPsKi/3aI8KygYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889159;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JerFymzzPEKIvSFCz2h7YO/CnL+TCZIYQF7Un2KmIv0=;
+	b=KcFa6vDWwe4UqX+ReEZKq3WGWyYubvtxHz+VcvHnIfAsEDYZ62/EEt0GK4oo1MuOl6cQ
+	 t5jLgGCtmA51n8ZTIIjNrNWT0tAVPmnVGhOu+g1PRZI2saBpAz2Aj0RzzCtkyD+szRjzL
+	 pyyMoPPaV3Lrpk/mcBRkqsCV9tOptvRlZkNY6ng7iDYOAdM6NZ3snevXp3XpKeUMP5gwr
+	 or++qKTYaB4Miuxkvz4qrTQfYupNN7yr/rYDqdVAyfypEU3zkzRT0ak1xYBGsk1HOCSiV
+	 QYlNPXD22imSGYwsRUteqlQ99Oa48zG1RTuFWjwclcWAJFcdEgUySV6jjcfFKlkGGCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yoyc3nHj;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gyb9BjnC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BAB606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 07:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BAB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D4D606A31A;
+	Thu, 10 Dec 2026 07:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yoyc3nHj
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4c685c751so3423497b3.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 23:52:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796889127; x=1797493927; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0BRUnvdj/UGPgfMu8oIAvMZD4MmXAi7iNw/9XphMKuE=;
-        b=yoyc3nHj1MM3cFdZVclVq+RX9o779JCNd0zJRvpfV5G/rmemAe/MYx4lJtLz12ZYCQ
-         nfVXcWziowvScmO8i1e9bi+MEt3ANVFPskZjKIypuDtyLHnkCujao4oWQHpC81XI9iGD
-         aqQMGZtGqDCMdRN7B7wFq4GCXTzLoPISsBa8IE502IDFv9cQZWgBUexsS61BOhahpjMK
-         PF/SPcvxn1Q1CaJB2fJC2WqzuzO3FMko/aFlpQ7yK+lZmesOJPuuiXlZWz/DrtxJXwUR
-         1ZIQ9JrWFV2gA1Xd+8rRrJ+HDT33HaTAbFT6rKSvsQ9l7OT9+4E9joJMbn+zIvPKzhCh
-         7pww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796889127; x=1797493927;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0BRUnvdj/UGPgfMu8oIAvMZD4MmXAi7iNw/9XphMKuE=;
-        b=bwYcNV26bkPKTlUq9XRS1LJBRqBC5yvINLgP71WjO9QhC3UxU7g1FTRt/p+NdtF0Cy
-         FB2a/tK7G9cI2A3+vxQ8SIJSKGMevuZPZS8qg/+xr+Fd4fDDydO+l2eK9VmubKfSLPsI
-         g07l4saE3WKb0f5+cg/OuUJK77lhNAMC9XQAFJAvu5U990ag0L1MuH2wOC8BA5TEAA70
-         vqh27EpQU/+udzqLPLpjsLUkNjL06BiLBE2fZsVR1Ocd7qx11u4ovkp8upkoDPGa4XUx
-         6HTTVoLCjsM+JiTky1vW2zZgtm4xHGiR9KPKytl7S2Qvv1a7MBwiSDIIxhPTFNDL9IrW
-         EnMw==
-X-Gm-Message-State: APuU4Z+Pm673ab/05HacWfiEm5RppIbG/v+VRZf9NGyRkLVZBypcGWoB
-	iLfjZ3YNTPj5gUt6oRjznxemOPKsCn1yzy0xafOWsWDghE5Mv7GeXOeD
-X-Gm-Gg: AZFdTZdR1pSkR/8vxVXlvRzGfxnldxgrgLed7stJRMFN7CmkRjazVLtwhMd519ElDw+
-	qaqlK/KK9M1+0sewPv3rGiz9GeJhbRszBCM81RQAoLE/U6MYUlpvFnaSLHUvxK9PEmcc/tkoFOI
-	lRm+hFucRhnUEL03t+C4Iz+KWw5XREaXY/pD+6J4TYUcbAldNbwZaOLhNtmLMsMm8iX5gGALiKi
-	+pRRW49fyHpaxW1YA9wUappCBVQ9Ck6k00cyfR5whrjmsRxGmRYvYLrZpy8Cvgbr75FaeR9wn+4
-	50Ynv4MGicf0AEmxF4fR9ekh5PMJaMXX1Lr2WARISRqPtc5OciG3D7PniVBPz8AdVqh0AjPjguo
-	tfcc9WI0Z3ITjNW9MkXUGMwn5eDrqa29hcPPk5/t3L4DlAAqv9YmLAPFDtLMbBKUexoakPL8A2T
-	bwurOTUKqQCc1FLWpiDsE5ALFgMrzRIt3uybQM4Oefbl+9OCFbMo6dpMyDFBTSBjhnAQaaXbN9t
-	LycO/6j6fMrP3ArhKC359Io6NECl1ME0XKENzLSgw9wchplSEOEyannTzsBIuPa3yOpT1rcSfed
-	7RXlHQzdnQuVg2ld11fEQRZEav0L2w/16+g7QXHzX4DlA58d9v3KQg==
-X-Received: by 2002:a05:690c:f8b:b0:8b4:e6b0:920b with SMTP id 00721157ae682-8b7358e4ff7mr23871117b3.6.1796889126954;
-        Wed, 09 Dec 2026 23:52:06 -0800 (PST)
-Received: from VPN-158-165.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364eb5fbsm21237717b3.6.2026.12.09.23.52.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 23:52:05 -0800 (PST)
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-To: edumazet@kernel.org,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Subject: [PATCH net v4] tcp_metrics: use SipHash to fix remote infoleak of client addresses
-Date: Thu, 10 Dec 2026 02:52:01 -0500
-Message-ID: <20261210075201.78370-1-juanagusnicco@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gyb9BjnC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE481F0092B;
+	Thu, 10 Dec 2026 07:52:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796889159;
+	bh=JerFymzzPEKIvSFCz2h7YO/CnL+TCZIYQF7Un2KmIv0=;
+	h=From:To:Cc:Subject:Date;
+	b=Gyb9BjnCjQI5oaxt+ljGj8/Or8ydEbl0LFJ+0Sah5CBxLz+VXYkiRbP0TkJCvQqsM
+	 4q2/TrfnSLUdti+fv2Q8wbd7e09thG75/mJf8/d9y+brmLE/8hThV8GtviDpHBMu2H
+	 vBkW7+W8UhF0PaWmdgzn5Ue7f18saxZcFHU0QmRXVyQcnD+MDWAOsnU4gTB2DHd406
+	 Yzpuu6cdCNyapoi+5zUfJAt0Jq/OLWbL6UjLHRy2iZatUTxNplVKB4FFIDTNQ+FjL1
+	 UyAtL7zs4eBujk0ilRHLJvi+0jLvm95B+f3IjTJrcno4TgfVgOhwXZttsYiQahXzs7
+	 sdIHM2/wSUY6g==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	intel-wired-lan@lists.osuosl.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Michal Kubiak <michal.kubiak@intel.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+Date: Thu, 10 Dec 2026 08:52:22 +0100
+Message-ID: <20261210075229.2611142-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,265 +90,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tcp_metrics bucket is derived from a fold of the peer address.
-For IPv4 the fold is ipv4_addr_hash(), which returns the address
-unchanged. For IPv6 it is ipv6_addr_hash(), which XORs the four
-32-bit words of the address. net_hash_mix() is only XORed in after
-that fold, so two addresses of either family with the same fold share
-a bucket in every netns.
+A packet that AF_XDP receives in zero-copy mode over several buffers
+keeps its shared info, the fragment list and its count, in the UMEM,
+which userspace can write while the kernel uses it. A rewritten list
+or count makes the kernel read and write out of bounds.
 
-A remote attacker with an IPv6 /64 can thus compute, without knowing
-net_hash_mix(), addresses that collide with a chosen IPv4 or IPv6 address:
+Patch 4 moves the shared info into the buffer pool. Patch 1 makes
+libeth count XSk XDP_TX buffers one by one, as it read the shared info
+at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
+a tailroom that single-buffer pools do not reserve. The generic one
+sized the skb head from the frame size, and i40e, igb, igc and ixgbe
+read past the data.
 
-  w3 = w2 ^ p0 ^ p1 ^ target    /* p0, p1: prefix, w2: free */
+Sashiko found the issues [1], Clément the one of patch 2 earlier [2].
+Patch 3 was reproduced on igb in QEMU.
 
-A bucket holds six entries and the seventh insert replaces the oldest.
-tcp_init_metrics() seeds the initial RTO from the cached RTT, so the
-attacker can tell whether an entry it planted was evicted.
+v7 was tested on igb and veth in QEMU with KASAN and kmemleak. The
+AF_XDP selftests give the same results as on net/main, and the patch 3
+reproducer faults without that patch and passes with it. v2 was also
+tested on virtio-net and on mlx5 hardware. None covers multi-buffer
+zero copy, XDP_TX on idpf or the generic skb builder, so i40e, ice,
+idpf and gve are only build-tested, patch 1 included. Intel folks,
+could you run your multi-buffer zero-copy and XDP_TX tests on them?
 
-This primitive can observe whether two folds share a bucket. Each answer
-rules out values of net_hash_mix(), the only unknown, and since XOR and
-multiply is not a PRF a few hundred answers recover it. The attacker can
-then fill every bucket and observe evictions, each leaking 14 bits of
-the client's address. Intersecting multiple observations from 3-5 hosts
-recovers the full addresses.
+Also found and not touched here: libeth may send only the first
+buffers of a multi-buffer XDP_TX or .ndo_xdp_xmit frame when the XDPSQ
+fills up, and drops the rest. The head stays on the ring without its
+last descriptor. Patch 1 fixes the count of such a frame for XSk
+XDP_TX, but for the other two the head still counts the whole frame.
 
-Remote net_hash_mix() recovery followed by remote bucket eviction
-observation was tested under different levels of legitimate traffic and
-with the attacker machine and victim server being in different
-continents:
+libeth can also leave the frags flag on the head of an XSk XDP_TX frame
+when a bulk flush fails partway, and free that head later with
+whatever fragment list the pool holds by then. That predates this
+series, and the libeth folks will fix it separately.
 
- legit      attacker    evictions         false or
- conn/s     conn/s      detected          misclassified
- -----      ------      ---------         -------------
- 1          944         214 / 214         0
- 10         927         2146 / 2165       0
- 100        864         22356 / 23576     0
- 999        1239        167213 / 286754   0
- 2974       1412        118665 / 809618   0
+Changes in v7:
+- Patch 4: do not reset the fragment count on free. With the shared
+  info in the pool, a late free of a libeth XDP_TX head would write
+  the count of the packet the pool builds next. The first fragment of
+  a packet sets it (Sashiko)
+- Add Jason's reviews, rebase on net
 
-Note that while the attacker must send about 10 times as many
-connections to capture all evictions, these cause negligible load on the
-victim server. Observing connections made by a specific address does not
-need net_hash_mix() recovery and costs about 1 conn/s.
+Changes in v6:
+- Patch 4: keep the tailroom of multi-buffer pools and the UMEM
+  headroom limit, and say that a backport needs only patch 1. Handing
+  the whole chunk to the device moves to net-next (Dragos)
+- Patches 2 and 3: drop the sentence about the last patch
+- Patch 3: give a reproducer without tail growth, as v6 no longer
+  lets the tail grow to the end of a chunk
+- Add Dragos's acks, rebase on net
 
-Fix this by hashing the address with SipHash and a random key, as commit
-2ee66e948717 ("inetpeer: randomize RB-tree node comparison using SipHash")
-did for inet_peer. net_hash_mix() is fed into the SipHash input, as
-inet_ehashfn() feeds it into its seed, so each netns gets its own bucket
-map. hash_32() is kept to reduce the result to the table size.
+Changes in v5:
+- Same code as v3, with the messages and tags of v4
+- Drop v4 patch 1, which made libeth count completed XDP_TX buffers
+  up. With an exact count, a partly sent non-XSk XDP_TX frame can
+  bring the in-flight count of idpf to 0 too early, and idpf then
+  completes XDP_TX buffers as XSk xmit frames. An idpf XDPSQ shared
+  with XSk xmit needs a wider idpf and libeth fix (Sashiko)
+- Patch 1: keep the old sign, as acked on v3
+- Rebase on net
 
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
----
-v4:
-    - update subject, shorten and reword changelog.
-v3: https://lore.kernel.org/all/20261120211711.75786-1-juanagusnicco@gmail.com/
-    - add testing numbers to changelog (Eric)
-    - fix patch formatting issues (Eric)
-    - feed net_hash_mix() into the SipHash input instead of XORing it
-      in afterwards to protect from potential local attacks (Sashiko)
-v2: https://lore.kernel.org/netdev/20261117041029.80543-1-juanagusnicco@gmail.com/
-    - use siphash_1u32() for IPv4, a4.vif is always zero in tcp_metrics
-      (Kuniyuki)
-    - call tcpm_addr_hash() once after the address family branches
-    - changelog: explain more clearly why net_hash_mix() and addresses
-      are recoverable
-v1: https://lore.kernel.org/netdev/20261112064624.15245-1-juanagusnicco@gmail.com/
+Changes in v4:
+- New patch 1: count completed XDP_TX buffers up in libeth. v2 left
+  it for a separate fix, but patch 2 depends on it (Sashiko)
+- Patch 2: count up after patch 1, and describe a frame cut short by
+  a full XDPSQ (Sashiko)
+- Patch 3: give the worst case, the whole shared info (Sashiko)
+- Patch 5: state what a forged shared info allows, and the privilege
+  it needs (Sashiko)
+- Add Maciej's reviews, rebase on net
 
-Reproducer: github.com/agusnicco/tcp-side-channel
+Changes in v3:
+- Patch 2: describe the 2K chunk case and its impact (Sashiko)
+- Patch 4: give the shared info of the pool its own cache lines after
+  the data path members (Maciej)
+- Patch 4: say that backports need patches 1 to 3 (Sashiko)
+- Add Olek's acks, rebase on net
 
-I was asked not to share reproducers in public. The one linked above is
-the same that was already on v3. I have a version that can push to 10k
-conn/s, is more effective, is invisible to HTTP level logs, and keeps
-the 0% false positive rate (flagging evictions that never happened or
-flagging evictions caused by itself as foreign). I can share that one on
-request.
+Changes in v2:
+- New patches 2 and 3 (Sashiko, Clément)
+- Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
+  (Sashiko)
+- Drop the selftest patch, it goes to net-next (Maciej)
 
-The patch was tested on a QEMU guest. Addresses built to share a
-fold no longer share a bucket, in either netns. Entries are still
-found when a peer reconnects and by "ip tcp_metrics show/delete".
+v6: https://lore.kernel.org/netdev/20261209065904.1420738-1-bjorn@kernel.org/
+v5: https://lore.kernel.org/netdev/20261207103558.3530745-1-bjorn@kernel.org/
+v4: https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.org/
+v3: https://lore.kernel.org/netdev/20261203095647.3448925-1-bjorn@kernel.org/
+v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.org/
+v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.org/
 
-The patch cherry-picks cleanly to all stable branches.
+[1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@kernel.org/
+[2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
 
-I discovered this bug during an LLM-based code review.
+Björn Töpel (4):
+  libeth: xsk: Count each XDP_TX buffer on its own
+  xdp: Size zero-copy skbs from the data, not the frame size
+  intel: Copy the exact length of XSk packets to skbs
+  xsk: Keep the shared info of zero-copy buffers in kernel memory
 
- net/ipv4/tcp_metrics.c | 49 ++++++++++++++++++++++++++----------------
- 1 file changed, 30 insertions(+), 19 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
+ drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
+ include/net/libeth/tx.h                      |  8 ++--
+ include/net/libeth/xdp.h                     |  9 ++++-
+ include/net/libeth/xsk.h                     |  6 ++-
+ include/net/xdp.h                            | 13 +++++++
+ include/net/xdp_sock_drv.h                   |  8 ++--
+ include/net/xsk_buff_pool.h                  |  2 +
+ net/core/xdp.c                               | 40 ++++++++++++++------
+ net/xdp/xsk_buff_pool.c                      | 13 ++++++-
+ 12 files changed, 80 insertions(+), 31 deletions(-)
 
-diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
-index ae551546422f..fc976f61217d 100644
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -8,6 +8,7 @@
- #include <linux/init.h>
- #include <linux/tcp.h>
- #include <linux/hash.h>
-+#include <linux/siphash.h>
- #include <linux/tcp_metrics.h>
- #include <linux/vmalloc.h>
- 
-@@ -95,6 +96,25 @@ static unsigned int		tcp_metrics_hash_log __read_mostly;
- static DEFINE_SPINLOCK(tcp_metrics_lock);
- static DEFINE_SEQLOCK(fastopen_seqlock);
- 
-+static siphash_aligned_key_t tcpm_hash_key __read_mostly;
-+
-+static u32 tcpm_addr_hash(const struct inetpeer_addr *a, const struct net *net)
-+{
-+	u32 mix = net_hash_mix(net);
-+
-+	net_get_random_once(&tcpm_hash_key, sizeof(tcpm_hash_key));
-+
-+	if (a->family == AF_INET)
-+		return siphash_2u32((__force u32)a->a4.addr, mix,
-+				    &tcpm_hash_key);
-+
-+	return siphash_3u64(((u64)(__force u32)a->a6.s6_addr32[1] << 32) |
-+			    (__force u32)a->a6.s6_addr32[0],
-+			    ((u64)(__force u32)a->a6.s6_addr32[3] << 32) |
-+			    (__force u32)a->a6.s6_addr32[2],
-+			    mix, &tcpm_hash_key);
-+}
-+
- static void tcpm_suck_dst(struct tcp_metrics_block *tm,
- 			  const struct dst_entry *dst,
- 			  bool fastopen_clear)
-@@ -270,13 +290,11 @@ static struct tcp_metrics_block *__tcp_get_metrics_req(struct request_sock *req,
- 	case AF_INET:
- 		inetpeer_set_addr_v4(&saddr, inet_rsk(req)->ir_loc_addr);
- 		inetpeer_set_addr_v4(&daddr, inet_rsk(req)->ir_rmt_addr);
--		hash = ipv4_addr_hash(inet_rsk(req)->ir_rmt_addr);
- 		break;
- #if IS_ENABLED(CONFIG_IPV6)
- 	case AF_INET6:
- 		inetpeer_set_addr_v6(&saddr, &inet_rsk(req)->ir_v6_loc_addr);
- 		inetpeer_set_addr_v6(&daddr, &inet_rsk(req)->ir_v6_rmt_addr);
--		hash = ipv6_addr_hash(&inet_rsk(req)->ir_v6_rmt_addr);
- 		break;
- #endif
- 	default:
-@@ -284,7 +302,7 @@ static struct tcp_metrics_block *__tcp_get_metrics_req(struct request_sock *req,
- 	}
- 
- 	net = sock_net(req_to_sk(req));
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 
- 	for (tm = rcu_dereference(tcp_metrics_hash[hash].chain); tm;
-@@ -310,18 +328,15 @@ static struct tcp_metrics_block *tcp_get_metrics(struct sock *sk,
- 	if (sk->sk_family == AF_INET) {
- 		inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
- 		inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
--		hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
- 	}
- #if IS_ENABLED(CONFIG_IPV6)
- 	else if (sk->sk_family == AF_INET6) {
- 		if (ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
- 			inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
- 			inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
--			hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
- 		} else {
- 			inetpeer_set_addr_v6(&saddr, &sk->sk_v6_rcv_saddr);
- 			inetpeer_set_addr_v6(&daddr, &sk->sk_v6_daddr);
--			hash = ipv6_addr_hash(&sk->sk_v6_daddr);
- 		}
- 	}
- #endif
-@@ -329,7 +344,7 @@ static struct tcp_metrics_block *tcp_get_metrics(struct sock *sk,
- 		return NULL;
- 
- 	net = sock_net(sk);
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 
- 	tm = __tcp_get_metrics(&saddr, &daddr, net, hash);
-@@ -811,15 +826,13 @@ static int tcp_metrics_nl_dump(struct sk_buff *skb,
- }
- 
- static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
--			   unsigned int *hash, int optional, int v4, int v6)
-+			   int optional, int v4, int v6)
- {
- 	struct nlattr *a;
- 
- 	a = info->attrs[v4];
- 	if (a) {
- 		inetpeer_set_addr_v4(addr, nla_get_in_addr(a));
--		if (hash)
--			*hash = ipv4_addr_hash(inetpeer_get_addr_v4(addr));
- 		return 0;
- 	}
- 	a = info->attrs[v6];
-@@ -828,24 +841,22 @@ static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
- 
- 		in6 = nla_get_in6_addr(a);
- 		inetpeer_set_addr_v6(addr, &in6);
--		if (hash)
--			*hash = ipv6_addr_hash(inetpeer_get_addr_v6(addr));
- 		return 0;
- 	}
- 	return optional ? 1 : -EAFNOSUPPORT;
- }
- 
- static int parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
--			 unsigned int *hash, int optional)
-+			 int optional)
- {
--	return __parse_nl_addr(info, addr, hash, optional,
-+	return __parse_nl_addr(info, addr, optional,
- 			       TCP_METRICS_ATTR_ADDR_IPV4,
- 			       TCP_METRICS_ATTR_ADDR_IPV6);
- }
- 
- static int parse_nl_saddr(struct genl_info *info, struct inetpeer_addr *addr)
- {
--	return __parse_nl_addr(info, addr, NULL, 0,
-+	return __parse_nl_addr(info, addr, 0,
- 			       TCP_METRICS_ATTR_SADDR_IPV4,
- 			       TCP_METRICS_ATTR_SADDR_IPV6);
- }
-@@ -861,7 +872,7 @@ static int tcp_metrics_nl_cmd_get(struct sk_buff *skb, struct genl_info *info)
- 	int ret;
- 	bool src = true;
- 
--	ret = parse_nl_addr(info, &daddr, &hash, 0);
-+	ret = parse_nl_addr(info, &daddr, 0);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -878,7 +889,7 @@ static int tcp_metrics_nl_cmd_get(struct sk_buff *skb, struct genl_info *info)
- 	if (!reply)
- 		goto nla_put_failure;
- 
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 	ret = -ESRCH;
- 	rcu_read_lock();
-@@ -947,7 +958,7 @@ static int tcp_metrics_nl_cmd_del(struct sk_buff *skb, struct genl_info *info)
- 	int ret;
- 	bool src = true, found = false;
- 
--	ret = parse_nl_addr(info, &daddr, &hash, 1);
-+	ret = parse_nl_addr(info, &daddr, 1);
- 	if (ret < 0)
- 		return ret;
- 	if (ret > 0) {
-@@ -958,7 +969,7 @@ static int tcp_metrics_nl_cmd_del(struct sk_buff *skb, struct genl_info *info)
- 	if (ret < 0)
- 		src = false;
- 
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 	hb = tcp_metrics_hash + hash;
- 	pp = &hb->chain;
+
+base-commit: f19082084d60cac532a1be84a9a1d95fadc5416f
 -- 
-2.53.0
+2.56.1
 
