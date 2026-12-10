@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864821;
-	b=r5XjkVaeZzAc1n7NWlxaDtg8bXDgxKgQCXF0D2CdhIPuNYPCDS3g0l5fvuOHp7yEkJL0
-	 pY+7gnzeWLM4Az4HKEouDQymF8qpFlJzW+nhMZAsJLyMFnrJOLKd8Sn5VF7xkrIwdWnC7
-	 PtKAZjaMOEV41V8xdqTjrlkYcni0ySYpjKX/Y5Ld+zaIr24yiK8ymeqvtH88x6uHkhqII
-	 kvbhU6vlg0nxITx/l1eRDxC/8VFy/Vdzsd0q/DHsEvpsZC/PejvGrfHFnPsWMIrwP/Sx2
-	 hS5PDnP/nSosmS/v2MlQMMbB+vq5xHSZG2p8fgAS2HWFMxbBZGrKmRoBGllRxOaJbBQ==
+	t=1796864841;
+	b=C+FAoNrwbwW7xgBq20CkES4g5CHjiOrBaFSsL2UJ4pp8eASIj8Bp60MXoGv2wdZfU6Ak
+	 EYlfD+zQbcoTNIFxfmu20ECeqV4G6M6zov5enWgxK3lKOFRFh8sKx7Hn7dH5mcwVBAp59
+	 LeCp+zyXozjONv9DjUhfQbDffIPqH541J1042i0yfaC+eA7WMHPZ+8G+z54aufHl0cYCs
+	 cpQ4OHU/L+d30f+HpZ7hnKE+17cge67OoO2kmlonOJ8tCut/bglmJwHRR5y+L5U6Y0TYq
+	 dHT0LO5duWP+GlzKT/ffD5J5XjHUkKyOHm2AMkKPRkxWO85DmJK/mr1uEyDfNGLN0+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864821;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ckmIr0W07JWCllgmNo5b4JO4RwsgRhMmutQ3vsohCwQ=;
-	b=Y3q5iiLj5t575CsuVU58dOwqkXPwTeVUqz6OZBJ+D3ANtQVp1vpmpUZgfPoJ2ZvAHJ5H
-	 4RuDpHumf1dVCXPFjte27rZKHZy6WRp6M/Wnh5/wSjUJCAFhLPi9S/THDR3mRfVObYlvn
-	 YF4lIH7ICgVTL4dxTmLv/joal1LKzWqG4UG5iVQKr6P8cVWuV01ry9XFRUd0IeM3CBjis
-	 62uuY7xe6aYnV01/n7zD4X7Shlu4qINrYiL5KzUtcbqziBXhb455yFkJpE7mrB52mFpKg
-	 qKwxI4D+HpGAUh5be4DQkpGiI9IDz0tpq7968NBkR8rnAtY4UcWEyZVA7o4XsMG8xsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lAfUve4YAiqHUiNuVF2e3O/oKcCbPw7E+WW8huiZCpk=;
+	b=Evy79A+ZjyfmlAULk14apJfOqLxD67XHZUycJn0EtGS98BIHfRjkIeZ0ZrUldz/ZA80g
+	 6V8FBl/hhLMZSm3MCwB51eY7W8TvsVzKO3tR8dIBUzOEC08R7NWzZi9brhRme8o9UORx8
+	 foUkRmkeHBcrOGvTxjVIaXRUnrdyKjGsPClIIUze4Ss5/+ZOAxznTBz2/bsOdOh+tHn8Y
+	 ZHWI5cZjhwFHbGuk5lEJ1Fh1R3EXyoBNiDLyBiFHzjJ+XuoTbCMf/anS3mHU6ADEXf5qD
+	 lova8pWCZ6DavqnjT99Ek5KsvbGzul1465cKlTOBkP0ZFQLezEFESVDHJGvN9y3F+Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="t0N/OiQj";
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bDJTEeLj;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC741606A31A;
-	Thu, 10 Dec 2026 01:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC741606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF184606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF184606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=t0N/OiQj
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796864817; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=ckmIr0W07JWCllgmNo5b4JO4RwsgRhMmutQ3vsohCwQ=;
-	b=t0N/OiQjOkVS5u4phCv3oWsq/F1dVSZfs/Ji4j6pUMPqtpK2Oo0/sMbQGWIhPu/1pIFVzK6alcESyX/Nyj6S9NWE2ugTRMwXJnh4T7oE5eRnl+AtRYEKuHpCNftP32d/mrc/3eZU+/Jn53LW6CAmEFlXSCdtBOOB1IRM9DLJD4E=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R491e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGuvTYw_1796864816;
-Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGuvTYw_1796864816 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 09:06:56 +0800
-Date: Thu, 10 Dec 2026 09:06:56 +0800
-From: Dust Li <dust.li@linux.alibaba.com>
-To: shyckless@gmail.com, mjambigi@linux.ibm.com, sidraya@linux.ibm.com,
-	alibuda@linux.alibaba.com
-Cc: linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, pabeni@redhat.com,
-	kuba@kernel.org, guwen@linux.alibaba.com, netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org, willemb@google.com, vulab@iscas.ac.cn,
-	edumazet@kernel.org, horms@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3] net/smc: deregister the MR when SG mapping fails
-Message-ID: <axn7MBYv4Nu0V5ww@linux.alibaba.com>
-Reply-To: dust.li@linux.alibaba.com
-References: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bDJTEeLj
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce16b3e3f93so53187a12.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:07:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796864840; x=1797469640; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lAfUve4YAiqHUiNuVF2e3O/oKcCbPw7E+WW8huiZCpk=;
+        b=bDJTEeLjCHN9DZIfLttHFkWHt24g6bKu5nDVBScWsuTny7ExSmtADYh3LImhLNBqW0
+         gYS4Muan0X/0SWP0ANbIGXKCHTnqI1FMwJuJV9pAo2TNQF+TObW0sdZvwQw1usSlFWEt
+         8VMKX+O+1VSmRQanvRpUcLK2E2+f1VLs2vM8GGOHQbuBzrQX3Mk4EN9zfCT/cYbFnYlG
+         ZmEOuSoMnZv0EJgqp/+voZJglOOiPLvSekrxqywDR9I3VC8glUGw5dkapCR7n2fnU7Aj
+         4vukg//zdORH5rZqwyIMU/vHGl0XY7+Tvc2KKKVnCEFLjABtPXDLdzT9mXmXxVhIGKbG
+         J+/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796864840; x=1797469640;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lAfUve4YAiqHUiNuVF2e3O/oKcCbPw7E+WW8huiZCpk=;
+        b=bQFe5aaK76d7W2cDvjbR6yvSNrcCVNwteIQGIwtKhxnaaqcSJtX07NeIqouBtOl96f
+         6jEQ1tvae5uTac3bxFkyu1Yq9lXnInKVtP3TRmH3hJuWnYQPjHPZSMNJZV6qDEUdM6p7
+         i1xKm2Du/v3NpYLdjU/UDLmpgljovc8dROf+uXxCU1asRlDsHYzxmX/XP1i8x5fleon8
+         l+vqZPfNLa8a3d+FmQab5tRjNo+tdirdHiRY/sDewTD0VadjyYQeMU0SnuPuzrD7TStz
+         7u4fJEySK72gW5Qrefh24/IhXVk/Z8c/UzzlfRKORgpZw/aCPgHoWpEFJ4LaqFVwjur/
+         TCaw==
+X-Gm-Message-State: APuU4Z9VghtgeDgZrAcwH9cU3Vzm3b4ydD3LHc7tHg4wAp4zh1OsSTPu
+	gutAXLGfas0YPQ9Ag1NscKG5NeTJyDjlLHUNB/c5ZVTLO5DEPaOVTNZx
+X-Gm-Gg: AZFdTZebN5wuU7ifC+4hCBAA1Wn0zb484ySzmNiSzjIj0dAheNOf4IdLHPQl2X1Z+jA
+	AHIMJlYVBCbffv+BT7fz4wvRqtVXjlBbLBwNohdj19pO0gPuStDs6s5TDEYLoNt8zKjd1x9gj9Y
+	oEsUmUX730qXDufMu29XYdiAQPMW56a9D74HiU+wx1kbuAu1ed2WyEUgOYl6S+zOXst3QwBzi76
+	ObsUr1OsYiA3KELzfK068S2wdM+ns5LU8dkbo/G9OtA6Hb8OwBZBc+DmvUF+He3pQvN57Y/K/cQ
+	UPxCq87bRKniasqc0qCD5lhjb7ZKO3agqJaNpj55Gwv4VP/VAmj1h6YSwTZ+c4Zt2KdU5qzo+Yx
+	m1FS/9OYzfxh0hi+Ovp99TkOEuhMrCewPQ0jm19dE32RP37eRNqhXDeZCEbdcKMquTw6G7PIu9/
+	2UJdIS70w4TLaJzRG8hBstteOZKdXL/pedEv6SZKD0UfptlK3xAcwRi/KPl7R4cUS5L+9ON/wHz
+	NVV6NnSd7ZohWbsKaRWkp8R+Zqua9lL0dWWT7DwfN33pezi8iWlno8zc1V+FvDIeBaPsDS9Kgxf
+	5N6HAH4hnHpvnGKo/vbUWXkgWc+7mOvS37uvctyD
+X-Received: by 2002:a05:6a21:66c7:b0:3e2:a07b:f383 with SMTP id adf61e73a8af0-41c5c9a698bmr4068119637.70.1796864839949;
+        Wed, 09 Dec 2026 17:07:19 -0800 (PST)
+Received: from hjkim.. ([114.29.144.232])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce173b7feedsm2434691a12.3.2026.12.09.17.07.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:07:19 -0800 (PST)
+From: Hyunjun Kim <rlaguswns901@gmail.com>
+To: jk@codeconstruct.com.au,
+	matt@codeconstruct.com.au
+Cc: netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net] net: mctp: propagate local route creation errors
+Date: Thu, 10 Dec 2026 01:07:13 +0000
+Message-ID: <20261210010713.56011-1-rlaguswns901@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,41 +98,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-09 15:23:56, Suyuan Wang via B4 Relay wrote:
->From: Wentao Liang <vulab@iscas.ac.cn>
->
->When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
->smc_ib_get_memory_region() returns -EINVAL with the memory region
->still allocated and its pointer left in buf_slot->mr[link_idx].
->The caller only undoes the DMA mapping and frees the SG table, and
->because buf_desc->is_map_ib[] is set only after this function
->succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
->MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
->
->The stale pointer is also harmful: a retry takes the "already done"
->shortcut and treats a memory region that was never mapped as valid.
->
->Have smc_ib_map_mr_sg() check for a full mapping itself and return 0
->or -EINVAL, as smc_ib_buf_map_sg() does for the DMA mapping, and
->deregister the memory region and clear the slot in
->smc_ib_get_memory_region() when it fails.
->
->Found by code inspection. It has not been seen triggered.
->
->[Suyuan: let smc_ib_map_mr_sg() check for a full mapping, as Dust
->suggested]
->
->Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
->Cc: stable@vger.kernel.org
->Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
->Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+RTM_NEWADDR can report success and leave an EID without a local route
+when route allocation fails. Create the route before publishing the
+address and propagate errors other than -EEXIST.
 
-Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+QEMU fault injection confirmed that RTM_NEWADDR now returns -ENOMEM
+and leaves both the address and route dumps empty.
 
-Best regards,
-Dust
+Fixes: 889b7da23abf ("mctp: Add initial routing framework")
+Signed-off-by: Hyunjun Kim <rlaguswns901@gmail.com>
+---
+ net/mctp/device.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/net/mctp/device.c b/net/mctp/device.c
+index 9f76ff092..c55ba5a3e 100644
+--- a/net/mctp/device.c
++++ b/net/mctp/device.c
+@@ -229,6 +229,12 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
+ 	tmp_addrs[mdev->num_addrs] = addr->s_addr;
+ 
++	rc = mctp_route_add_local(mdev, addr->s_addr);
++	if (rc && rc != -EEXIST) {
++		kfree(tmp_addrs);
++		return rc;
++	}
++
+ 	/* Lock to write */
+ 	spin_lock_irqsave(&mdev->addrs_lock, flags);
+ 	mdev->num_addrs++;
+@@ -238,7 +244,6 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	kfree(tmp_addrs);
+ 
+ 	mctp_addr_notify(mdev, addr->s_addr, RTM_NEWADDR, skb, nlh);
+-	mctp_route_add_local(mdev, addr->s_addr);
+ 
+ 	return 0;
+ }
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+-- 
+2.43.0
 
