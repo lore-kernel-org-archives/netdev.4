@@ -1,53 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922258;
-	b=Jcn+2d9s3GShsbaebzzBOfsyDb1eOjojHcFx7/GQfiTrC8XnbbVhVoyZzWDTaElRe8nn
-	 ICGSZ+KxEz4LHDNFkpZiepAoyb3LAQWilsqFoeW8uxTtbJ2rQ+GmjolmIZZiePAt1dh/V
-	 DLnXnhA0QdGuhFBrFN6RmO8LLRDq0dkJfGjr05cX0zRoxQHM4sYdZSKEBrIpLbgNbLcJL
-	 4bB+vI41VOuhJTdY2iSw2pqbPPGyWD5zIC2BuaO4aXsNorQENhdOzDkn2O7smf57/b08H
-	 uMhTjNBTMsbf0aOqB5jxUXdMsgAlL/5x7kpoBp+yj2qrvw26RHEFtqh5LdC4NDKqo4w==
+	t=1796922351;
+	b=eHmjzeIV53mbl2UppbEfLp61kWsLyvOTkH3O2J1lHxG8By3y7SmQbXugXqKMScupVwGG
+	 JbeFuGQeuR0gNjiQOyFckpIJ3Zhhah9sz0UwDYYR3p5kQORMj/96x9CfY2xRdvmPqvacp
+	 XHBP9jpzEKAy2LBeqwzm8DLY2i/mZFoYMINNTGNvp/m7HMGmkccgIDzQdERPQ00JcamFC
+	 HBIAl/eQYg2IoKNfnU0X3RlxSSaMckIiY+kP2L4km2RemfjloFiQmu5W99P07u3SqX/5Y
+	 3XiYRRv/amYmFLw9tIfuI/1Ch6s+jdbC+5VJJCXq3DKDu4IBl5+OLOuqxG8b+8Ia6xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922258;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
-	 References:Cc:In-Reply-To:To:X-Mailer:X-Proofpoint-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-JNJ;
-	bh=o2O3mA6kDzwQL8po57eaJcVzBT+CywLtDI5LHfnKmQU=;
-	b=Iz5solARMJxcMyLAz1F8e/ZpxXF/NW5RJgf8i6T0WD+YY/z+rIsytkw1Zut1Ajo6my51
-	 U6gPGO6Clj4em4X6DtDYJ1jWB76xgGbMgMo6GsTMe8rMknIlEGw0lxOzMPKj4fIdIDsTX
-	 /U4onfP1CNR3MFYFQP4L2JtUftpVzOBZFqBSh4TRC3KjWZqFRQrjDT9FIi9Vz5WokfXrl
-	 HzdZ/u/tLh6iBOO1BYI7gu5BFJyH76vVb1niYHNO/EkwdVfb8HVY2slBjOJ4kbJRGTXZQ
-	 OfwGlhfrNFtMg8lszo2o5eX5zGnLLcsPSzWNeT+LjjsCoSY+VBl8M4/tKRkkI0ooE8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rVrg54TZtE4oeDG0/uvE2VjM14wejuTrJ2w6VJJL6PQ=;
+	b=NocAY6n8F7X/Ysfa8OgshUbuUqgjSbvSE3iL5PO6XR4lmeW7xD4IepmZOvRKtuGSqFY3
+	 aKSu+TUrSznknHxgrV2lB0OQ8FFJpA9RFnRZHpowxcFVjVELVpEpEnfDJc0Pk0O3xAEAp
+	 qgdraZBynhwon/IQlkvun9L9hTrHbaYkl7WAkEVv8sC2m63FsTCY+PZwQOxCZgMcD5ota
+	 me3VFRhgVmNV8TIgW6zk9+L/2FXVYvTbNKEgFq34pf7b8wLHpzYPqolW4IhGB0v2GXPCe
+	 5TxzpasgiGc5cA8qk8ZCQ+yY51lSiSlF7RXGL9QSv8AgQpHowddVEcQjKCCJ0WVztHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=damex.org;
-	spf=pass smtp.mailfrom=damex.org;
-	dkim=pass header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=XVRot4QK;
-	arc=none smtp.remote-ip=57.103.91.132
-Received: from outbound.ci.icloud.com (ci-2003a-snip4-1.eps.apple.com [57.103.91.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=iYir0eVg;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8749A606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:04:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8749A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=damex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damex.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B711D606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B711D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=XVRot4QK
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPS id 984FF1801789;
-	Thu, 10 Dec 2026 17:04:12 +0000 (UTC)
-X-ICL-RepId: 01a260e9-9ce7-7d84-ab1b-8058872a0e01
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=damex.org; s=sig1; t=1796922256; x=1828458256; bh=o2O3mA6kDzwQL8po57eaJcVzBT+CywLtDI5LHfnKmQU=; h=Content-Type:From:Mime-Version:Subject:Date:Message-Id:To:x-icloud-hme; b=XVRot4QKhMrFGiIFlTt6xfCPnIY9Kc5dUDBJ0dyR1wunFulNQ0ORP4GpY6kZshpFiVVLRgn12M6+0n+a+L9C3+m4sdnRIAQkzkC9pjCMHt480GONNPq3/5BYP32i9O+w/S0kKh3deXGqyRjCE1DJnWcyEIGLXPQI//s/ZEeXx47EELEBX+IKKSATotBMLyXtAGth+ffxYJq1TV2ZYDSxpnoOlZACrfpf0HpW+YlMTmJi9LbtHDVTRs9Fo09f/m7Xwjp2sn299Z9rbzDXJIEDWu32UeU4iOVHgt/Hwlgi3CGSc5TPGPQkk1gegnl04NE+bPV0cVLy1WArW1SxC5asGA==
-mail-alias-created-date: 1762459955661
-Received: from smtpclient.apple (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPSA id 940D61800E2A;
-	Thu, 10 Dec 2026 17:04:11 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Roman Kuzmitskii <roman@damex.org>
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=iYir0eVg
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48df4f7ccf4so141954f8f.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:05:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796922349; x=1797527149; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rVrg54TZtE4oeDG0/uvE2VjM14wejuTrJ2w6VJJL6PQ=;
+        b=iYir0eVgBwIaexK62y/55XHAHvIA5i+MWgnywQrin1IPXywVADX32zV5/mznxKIl1u
+         jKop6SoXC1QHRiNDK2b9Rfr04nblxsAQ45eGBX4BqjkZ5rsVyXVFj72Cln+CzZmx9GJM
+         OOIZ43QQekftIyO7VMGdifma4xaNdd2d3LcwxB6WeHuR/pYocGeLMtI2NTbDSu41oDYO
+         kSOFoH8QKHXK0Ogpu2S5UHaT7iDc9CTFiuTtJrjWclOeY0TL+uTnc8YYrvEXs0NQtYld
+         8AvMnq9Pjv+WnPMxHg+qBY7u272aZMoSoSDysC8zkCpS7qnfZiHYVt6X79xIc5XrOxmR
+         GDRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922349; x=1797527149;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rVrg54TZtE4oeDG0/uvE2VjM14wejuTrJ2w6VJJL6PQ=;
+        b=sZF5AqHvWcAxOaVfaoq2iHF7bYVgB1h4RwqU/ZFTC2/rtLVbWKXjFkaOKNlBht5rXL
+         vh7h0PhH/9OAC+s/3lLmZoN8iG3O5BYQ4dSO2UpNt3w8sj4nOvoxZqK7kmtcx3VuLOaM
+         mo7gxv5Zzl4y+mE2zS+OF0ig9/KbnsuoQaWd3vNHU+yjQF0RvdJ0KkINelpUxCFN33wm
+         QSbSRgyyQLRn5e1Y7KSVjlB5Av0GIgQN+ZY3poIRXF/GOxlZL08NOqMT45sIYtkki+WH
+         wDmEqG31wxvlUwN5fGAfw39uXiSpW3PNs+ZYlGQ/XvmfB4ewpIrxV4IhU80C8ZxHntz0
+         O+OA==
+X-Forwarded-Encrypted: i=1; AL+hErFShhGo3qRNraCv+2YtxpWG1PUpXwl++QzFoy6PCajKLie39MqNm7V4ADMH15DmIQsixmr9FmM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF18mb/LalVlm/CsXlOsjC25TfNloe4P7NyrUN3PTvNorCDLyHn
+	65FmBdACADlLWYlPrOZSkOt9M7gQ2FsR5f63tdeRucIXzPnFO3RGeHuiwLrDjF2DnnM=
+X-Gm-Gg: AZFdTZfrBIq4Zkguvsish1YfQ9zJGo0NQpTmP5USeb3jYgEq9cVtqQwmYxrPGtyR0Yk
+	spvjwcVrVT1g+akSvrqqJGNj6Xe9KSYagMm4io++Ee5VI6tEvC1tfqaeyGaftpRj6gTDM07b+Rc
+	yY6iIcj7Nnte3R6NwlXKARD156rP3HJGUFDDgXS80S/9+OglzD08BvnrNd42B+ozK4Bzy2gzeiH
+	LH3G70nkNnLaK/mjw5aN79rvYrmjImTtpRwdDZYUwmU4zsEE4QsCDHCT/lnljY/w2N9ND0Y4Tf9
+	VKodmDuwjRa4NLN2F/cBpN8F/bzCH0oxfMhIeWO6HcUL19vDOz+RfFcW1RsMS1i4wkewScONihc
+	w2ITCnzN+ptcd42I/oqIgWwX8x5iTpA5h/SlkLOtT8tlozQSW6TDoeFqFE8oZLgPMYMsaaWzhDu
+	7Zm3fpXrHvY88zploanKz/S61XEKm4cJl9d3Z3JeueH98p5C46IpNdDQgs3tcfFxS0MhzMVNG5l
+	2Ew9NYUc5rMTqiSMUGlUnM6o7sFoCC8D2iSWng+7exqq1+25ylmFH3btzsIsZKfYYFfCyVijOjm
+	y+40msGHLE8LCfE9e3oDvrlWTY/wAZaQgvqwudgLygPXoChvs0CHzjQiI7fLsijO11KxEkq6Dzo
+	6a4W3MbUJe+tS5msU6AA3jVMbNxo=
+X-Received: by 2002:a05:6000:5c9:b0:4c8:1a8:1fb4 with SMTP id ffacd0b85a97d-4e0f779e538mr9857693f8f.4.1796922349125;
+        Thu, 10 Dec 2026 09:05:49 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02e188fb7sm14374756f8f.42.2026.12.10.09.05.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 09:05:48 -0800 (PST)
+Message-ID: <2097e653-d843-4e54-ae32-e1fcb838b44e@6wind.com>
+Date: Thu, 10 Dec 2026 18:05:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,137 +92,39 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert between mW and uA
-Date: Fri, 11 Dec 2026 00:03:57 +0700
-Message-Id: <0654487A-D8CC-4CCF-A018-104BD84E6D3E@damex.org>
-References: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
-Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, maxime.chevallier@bootlin.com,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org
-In-Reply-To: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-GUID: DOf31jHtCTADmpn3Ch_C40JgInhf09nL
-X-Authority-Info-Out: v=2.4 cv=G/WJgNk5 c=1 sm=1 tr=0 ts=6b1adb8f
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=_Rz6fQ0WGzhFMRq6gyht:22
- a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8 a=Hr6m9Eq17M1ek7nxyT0A:9 a=QEXdDO2ut3YA:10
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-ORIG-GUID: DOf31jHtCTADmpn3Ch_C40JgInhf09nL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2OCBTYWx0ZWRfX8D69QSqswLzC
- 7TcNd4JWJTwhXeyBsGELqSb6Yk+NqlYVzfmexlc8hxUXTpl1TMsf+J2EBmVNHLls17IeGL7bNxS
- LWzLIrWRo+OM5Uhi49IGJ/mUIWM/vML3Z5wKUaPpblK4m2o3zqD2v1mYBaC2+CiJRhfBim9yCuN
- 7EZkIeXMpBIbgqAsm9FXNNTI636adtBveZsE7pFNu4uy3wvp6N8bC3ZszDBQcUberTMz0QrkE9g
- axoLBjd6ldV1hhNW6dq1jEPIOoTeI5/pTd2ViM4wbjDY6X6PvHDh3/utrAbdKU7c1icSY284fKS
- TJuHJmIeQ+9PPsoBCEtO3CQ5PL8vhqWy/2R/tW13N/Bq+hoDOLUPyCDmP5qHXQ=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2OCBTYWx0ZWRfXzwqw3We/udVr
- d0TYc7mR5fFNjm0neGnkukowKNXZuSJDJmnNVCbycSx99UrCprbfVRu324qqYO567aZe1V6iMRA
- 6l2FOxlGs7vGZcDR9DHl8r84yy1IgmE=
-X-JNJ: AAAAAAABRRz/C/Ii8OOaoghF8FEgKnG8p30/aZyN1EAJ8VjSPzITrQ5A8+Z3Bvk9UkhtXZ
- 2QJ9GarC4ds8Hrxk6zbuyiRbklyBplgfwD9V/lxEBGxNo5B215PPYmnp67ta+AJdtOf6c5
- 5mXYWlosXRe+rvBOXzi+pQ8rbYxG8BiZ5Np6hRuPWybSztT4HEJKKnaNEATvJqfcJ/CMp6
- hGZVhd7c1/vK1bfl0cUTiyhh1050FZrw6UHGSNBVYT4a7al0bo6qlvKqZB7qazlDzAWrwv
- Y3CEhS8YEKJFPTeQf6MhGnKaZiqmAtX9DrNuwsswnglLFTvcA1IHaK7alPf0x0FOsNZX71
- Llk5+4ynuMd4zveYnYj9VDO2kNmHTjL6e4bue4TS/319AIoi4FdF/01WF5DMvUkfvmQGtM
- kpUF+sNRbTbTN0k9mQ1tG8JQLf+EIibOQccE9aATLLFdU8W1DZebVIVUKAwiFkAbncOQgY
- xkRBykMK2/ZLTYaIgYZKH5WtlHmOKJvvrTQkRfcpVfr24B/hDq3QB986USogTkl0T1ejNV
- xCkzyol3PD+3wke8xzJAIgQvGftVf1uefdVtcXbVQzVS+wlJfhMm/pzUzInvNnWwW6sqyE
- xOrRFdTHShYTNDjHGjAc5pTnvyNaiSP3MZGoG1Wrpu4Ti9kdakfmvqTj63tQ+KBg1Q085J
- 9+TbCtTdChEN7qI3N6gIRZeO038JcRCeQqHOtKnsDwT0ybV6fePo0i08DvobURvkWt4wJP
- kd8lPsH1xRQs8Hjj+9xqLB2waWSj8q+XSVLNRoQIPFImoAGP4Fh/MpzHzVVX3HFBePBx1w
- ABtcyNJ7IUS+YwYOfg6eQEt6px/kXEzhEVS1dslszqx0a3X1cFI3wohEnsHcAvOUZVAbim
- 2YfXP90WnR7jj0PdYeREXYIKwNY6grQk9MGf1YZ+cqeBqi0cSgqPHhuE+EttLGYiaPXIE8
- 4wdpokG/rZ/LwfREY9oFFu42ZXElokLrdBjNrQJkJGlIovV7mB9PeqvzNC40gjeKOZ2ZrK
- /+qq8GOSU50cj+KrL2PySCgAbGkEY7XcLmCY4IU9i5L0+GcTILVG4vVi/4xnfmQVP+S5WY
- PYYbd8NP6IWM90ZM52a2euwPYDNo5xOr1Ko8pT4ylWH6WclD1nxxHOVi/6i+jzuAYo1Ppf
- Mr3rVyY3z0bDNA2JWs1mzH/exS+w8sXUrVxbbq5SuScSrtUpkEj/GK4yYL6t4IH2xW+xFH
- 4n6hClDW1saHO4cohgb9Dvrm7ZuzfbgVgl2nTuvnGMBH9cLwYSkJHNsYqR+oV+h1Y/Vb+5
- qUdexE3lkIogcJUeLet5aTZiGpZFX+dN5vY93OkkelXev5jexc0OPhWT7hydcZ0QcSb416
- fsX2Tl3gw1dmpTLV34lQ99fseX2ucFxU1ufje600EzK6Ni1lKNJMGevUpYStwPgcqotQ5q
- LnIxy2YpY9HuaSvwLPuKbI4htBdTfzOEHXw/S4Q7aut7CR1dW7C3PsuA==
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH net-next 2/2] selftests: fib_nexthops: Reduce FDB ageing
+ test run time
+To: Ido Schimmel <idosch@nvidia.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, willemb@google.com, dsahern@kernel.org,
+ horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org
+References: <20261210114219.2103883-1-idosch@nvidia.com>
+ <20261210114219.2103883-3-idosch@nvidia.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <20261210114219.2103883-3-idosch@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Le 10/12/2026 à 12:42, Ido Schimmel a écrit :> The FDB ageing test cases bring
+the VXLAN device up and set its ageing
+> time to 1 second using a single command. The ageing time is changed
+> before the device is opened, so the ageing timer is only armed by
+> vxlan_open() with a 10 seconds interval and each test case waits about
+> 10 seconds for the FDB entry to age out.
+> 
+> Instead, set the ageing time after bringing the device up and adding the
+> FDB entry. vxlan_changelink() then runs the ageing timer immediately and
+> the timer is rearmed according to the expiration time of the FDB entry.
+> 
+> This reduces the run time of the two test cases from 21.5 seconds to 3.5
+> seconds. Verified that they still fail with commit 7308ef8b4a67 ("vxlan:
+> Stop rejecting dynamic FDB entries with a nexthop ID") reverted.
+> 
+> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
 
-Many devices can function at 44v or lower
-
-There are also 24v devices
-
-> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wrote=
-:
->=20
-> =EF=BB=BF
->=20
->> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found more severe
->> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
->> you want to address the nit picks below when you respin.
->> Low priority / nit picks for your consideration:
->> - [Low] The commit message names helpers that are not in the patch.
->> - [Low] Baseline decision: false positive, resolved later in the series.
->> Pre-existing issues:
->> - [Medium] Baseline decision: false (pre-existing, speculative, not
->>   introduced by this patch).
->> --
->> net: pse-pd: Add helpers to convert between mW and uA
->> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
->> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
->> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
->> pse_ethtool_set_pw_limit() now use these helpers.
->>> The conversion between power in mW and current in uA for a given
->>> voltage in uV is done several times in the PSE core and drivers.
->> [Severity: Low]
->> This isn't a bug, but this patch only converts pse_core.c.
->> The driver sites in si3474_pi_get_actual_pw() and
->> tps23881_pi_get_actual_pw() are converted by later patches in this
->> series:
->>   net: pse-pd: si3474: Use new mW/uA conversion helpers
->>   net: pse-pd: tps23881: Use new mW/uA conversion helpers
->> By the end of the series no open-coded conversion is left in
->> drivers/net/pse-pd/. Would it help to say in the commit message that the
->> drivers are converted in follow-up patches?
->>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
->>> conversion code.
->> [Severity: Low]
->> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
->> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems=
-
->> to still use the names from before the v2 "Rename helpers" change. Could
->> it be updated to match?
->=20
-> Yes will fix it.
->=20
->>> -    tmp_64 =3D pw_limit;
->>> -    tmp_64 *=3D 1000000000ull;
->>> -    /* uA =3D mW * 1000000000 / uV */
->>> -    uA =3D DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
->>> +    uA =3D pse_mW_to_uA(pw_limit, ret);
->> [Severity: Medium]
->> This is a pre-existing issue, and this patch didn't introduce it. Can the=
-
->> result of pse_mW_to_uA() overflow the int uA here?
->> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
->> rejected above are 0 and negative values. If the voltage is non-zero but
->> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
->> and the truncated value can be negative.
->> For example, tps23881_pi_get_voltage() reports voltage in steps of
->> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
->> range.
->=20
-> The voltage can't be lower than 44V according to the standard. If it's low=
-er than that it shouldn't be able to function properly.
-> I will add a check on the voltage read by the pi_get_voltage ops in the co=
-re to prevent such overflow case. I thinks this a theoretical bug.
->=20
-> Regards,
-> --
-> K=C3=B6ry Maincent, Bootlin
-> Embedded Linux and kernel engineering
-> https://bootlin.com
->=20
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
