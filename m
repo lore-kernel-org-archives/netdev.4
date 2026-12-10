@@ -1,63 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904917;
-	b=ttbsMSCL2t0jQxjymEfFZqLQtLPlyKBdDjC6NKiPRVhjy1VSEVPW/j09Ct6eJMHEzhN1
-	 02SSK9Gau2v3pLWKh2IxDe1M8yGbhJOO4bOvA0SOYX3ANK9f79Y1W6ZK1wjIoLgwM/Ves
-	 a/inho4RrbHIlrmdOKG0y9+dcswkEZ4aQ4fV3rBU5V2olv7WxKC7fV/K8/zF4JCVQf910
-	 IUUhszPHsw4AY0NsdBK08EH4Jio/fZb49CoxuzSQkG+8eNeQQcxxuklRWzWYivo+a8SzK
-	 YuwTtjhdOzEbL/FORGsxk+ipgh4JXA+7TvkgwXn4RvM8J9vTP18hH9sLDl+zpeHPJnw==
+	t=1796905068;
+	b=A5bgCdPjFZrdarSm540QeeP0IQ7aba16ZevzCLdhpGimyfovaTE3X0xhOYJ77+7Oyujg
+	 c4vyafxCrKbnHqja+ucyACltf345Sc8CzZPf5NG8oLS04xiTEf62k6WUkX4ZYIupNYFYZ
+	 wrh7QDHC/e+f+5e/AtTSOOzh6bl5ECNszoMzMbnguNnSKj0vNfMjIig7V8y3R1gyWODZf
+	 oTF+HzOXKNUOiYj9qQt5AV27Xk0d61UwcPg9aawf61TlBaw+AGDfZnv0zL27HBs0atsk8
+	 IA2L6NeI5Pra3oPEeJd5XIcKVM1n4RXMnHHrFWGtm4g31I/ouKudOfgGe2BLDBWi+MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904917;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=y5WvJQoLDoPj8IxO7NzP2F346ox5KQNq9ZBNISf8rYM=;
-	b=xPQRgiYUFZrNogwE4MSGAWLrxUqL2PdloEWHjULd3KXVW4wPtoVtuZfsy6kHecPvQf8N
-	 edkjC73+6qhk0nPEXzJKiJqIHZzk6Rg00avrFI4piId595YB2hMxBwwBZTIOG5ar1E1Er
-	 d9j6JH9YppcRdmydMLyMl+qKSNhEvlLktEmBsOy4cR/cu05jw1bICS6NfW7ZDIrqSspup
-	 RxaB5v8DlaTwsIBRHw/p7uLlZ9XyTfOAWOf/3PIbP6NlPgSXDfe7s4CGMwxNE3RbpydJR
-	 nAVvYJCOgI8I1GreY7hAxIfpbdaLtH267B17iLXgAtq3/jDupjPH8IdB9P7L889EdDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905068;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
+	 From:To:X-Mailer:References:In-Reply-To;
+	bh=RCO7avjff7FX/FGNq3U+paPvwHEldKG2Gx+daI0ksIE=;
+	b=k+AX1e9sdeP6cCk28tihS6BT+2G3IbdxlY2CrX3BTjQW8eu6dmYcb/w3iqhWp//an9R0
+	 kaWpR/eYLfOFwQ3NvJcDHQNcOBBPPL+In7dMB3KmjrrxFGgjBQwTs4w6N1Un4tQHseGH0
+	 4Sl5fG2/UP8Eocj714kr+GmZHS2g+soZPWpyLbad8mohl0xobz5R7v1omRIV32YG5Jwaw
+	 dMDmmI/P7o8RpLQ9Os/gT1tfhdy6BSGU1TJFaPz0Ef30xJ4N6KD9QGatWhB5YyErwFVit
+	 oQ75nWHG7gL1P1JbSW3MqkzCoUU4DBnGz59MWgXxOIFJRcU33S7XfMEqckTIy7E49Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuDnWtu3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="w3nZVEe/";
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DE7606A691;
-	Thu, 10 Dec 2026 12:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C01B606A334
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C01B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuDnWtu3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1661F00A1B;
-	Thu, 10 Dec 2026 12:15:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904917;
-	bh=y5WvJQoLDoPj8IxO7NzP2F346ox5KQNq9ZBNISf8rYM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SuDnWtu3ZkI4R6f4zg9siSMEFsz1v6rWAOnQJNeloHH4cpSMVuNjj3zlQuOux0LS6
-	 gYInr/ClkKsN1f23V+ZBoH1GabxBLsQOWm60+yv8Pgb7Ccg7ebiK0vTHn2lVYxf14N
-	 IpWZ7oAjl4vtGMnsXiyClAQlfn1BRHM/l1M+P1LF2kJpxhJwGvvgbPiT1UmF9jHCDe
-	 fjttGHZt0+5vO/crf1t3uzRqq5E3UhzXgWuSLdS+DATKUc7uCxVEJps7p7cQ6k/gd6
-	 OyX0CE9QOO9zqDruKaYuiRzEqqc78Dn4dJt3EJwMpF+xecRFzUpmE7cx6G7Hmm9mDB
-	 OhT2tdM//2wNg==
-Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
- mailbox messages
-From: netdev-bot+sashiko@kernel.org
-To: gilroyscott1970@gmail.com
-Cc: netdev@vger.kernel.org, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- pawlik.dan@gmail.com, zhengping.zhang@airoha.com
-Date: Thu, 10 Dec 2026 12:15:16 +0000
-Message-ID: <179690491627.3148.8857666894910096017@kernel.org>
-In-Reply-To: <20261207120955.88611-4-gilroyscott1970@gmail.com>
-References: <20261207120955.88611-4-gilroyscott1970@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=w3nZVEe/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796905076; x=1828441076;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   subject:cc:from:to:references:in-reply-to;
+  bh=+b9PpTy+TRsEY+lgoid/IoCPIiadjm8B1p1FgNaooBo=;
+  b=w3nZVEe/lIHn88nepNvPinunzxAiXp+gPgdYS1VvCF2/zWwQLGh7405P
+   +rzio4grjaqT4Ym86XUCEQE7GFZIkc/6SjNr3npakcN8B/puE1Ie1zn0g
+   YQIiiGGkkz5cnwk2WbxiCeAHVAPQJIFyg8imr1YZ4msYcoMJg6V434y92
+   9auHeTsJTge/EdUKCXxLu/ZRr/A4xv6i3GwnwnopopXIj1Mu87FVGLM8R
+   H96OS+HyYubxysgekuXUWbmHJI2qABaIaogCOvXLQ5M6TcYQL4r2aGDUh
+   krK/soSspWT8yK/ZL9s0tRZA+3eGJBgNmiW1vS9eVEhNKb7xp5oDBjr9M
+   g==;
+X-CSE-ConnectionGUID: 0oOBYvU5QDulTDNIwxJd3g==
+X-CSE-MsgGUID: dOx7oPxVTaiD9WIjssX4bQ==
+X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
+   d="scan'208";a="67728461"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 05:17:55 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Thu, 10 Dec 2026 05:17:46 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 05:17:45 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,159 +71,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Dec 2026 13:17:44 +0100
+Message-ID: <DNH1OMORGL5Y.2C12MY5620WJE@microchip.com>
+Subject: Re: [PATCH net-next 1/9] net: microchip: vcap: fix rule move for
+ rules of coprime size
+CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <willemb@google.com>,
+	<linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
+X-Mailer: aerc 0.21.0
+References: <20261207-sparx5-l3-fib-tracking-v1-1-bb83dbbff918@microchip.com> <179687331790.3148.8022734801643793277@kernel.org>
+In-Reply-To: <179687331790.3148.8022734801643793277@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Thu Dec 10, 2026 at 4:28 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] After this patch, the shared VCAP API relies on the hardware
+>   MOVE command (VCAP_UPDATE_CTRL UPDATE_CMD MOVE_UP/MOVE_DOWN) to=E2=80=
+=A6
+> - [Low] vcap_insert_rule() gains behaviour changes that the commit
+>   message does not describe.
+> - [Low] No kunit test reaches the new front-insert branch of
+>   vcap_insert_rule() any more: `addr =3D admin->last_valid_addr + 1` at=
+=E2=80=A6
+>
+> --
+>
+> net: microchip: vcap: fix rule move for rules of coprime size
+>
+> This commit changes VCAP rule insertion and deletion so that all rules
+> below the insertion or deletion point move as one block. The block moves
+> by an offset that is a multiple of the LCM of the rule sizes in it.
+>
+> On delete, only the addresses of the removed rule are initialized, before
+> the move. The patch relies on the hardware move to disable the source
+> rules. The kunit tests are updated to the new offsets and addresses.
+>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+[...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+>> -	/* Do the actual move operation */
+>> +	/* Apply move to HW. Move operations disable the rules they move, as
+>> +	 * VCAP_UPDATE_CTRL documents, so the vacated positions need no init.
+>> +	 */
+>>  	vcap_move_rules(ri, &move);
+>
+> [Severity: Medium]
+> Is it safe for the shared VCAP API to rely on the hardware move to
+> invalidate every source address it vacates?
 
-- [Medium] The patch only fixes the mailbox addressing when the device
-  tree declares the optional "dma" reserved-memory pool.
-- [Low] The patch fixes a user-visible bug on real hardware: on W1700K +
-  MT7996, WLAN_FUNC_GET_WAIT_NPU_VERSION reads back 0.0 and mt76 does…
-- [Low] airoha_npu_probe() allocates a coherent mailbox buffer for every
-  one of the NPU_NUM_CORES (8) cores.
+Yes. The old code was unnecessary. The VCAP_UPDATE_CTRL register
+description is the same on sparx5, lan969x and lan966x:
 
---
+  "Move operations automatically disable rules when moved; so it is OK
+   when source and destination ranges overlap."
 
-net: airoha: npu: use coherent memory for mailbox messages
+A source address that the move does not overwrite is left disabled by
+the move itself, so no stale copy stays active. This holds for every
+current client, lan966x included. In your insert example, addresses
+22-23 are source addresses of the move and are disabled by it.
 
-The mailbox buffer passed to the NPU is now a coherent buffer allocated per
-core at probe time. The old code made a streaming mapping of the caller's
-kzalloc() buffer, which could bounce through swiotlb outside the NPU's
-addressable window. A new __airoha_npu_send_msg() takes an optional reply
-buffer, so only GET callers and airoha_npu_ppe_stats_setup() copy the
-response back.
 
-Link: https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.com
-Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
-
-> On W1700K + MT7996 this makes
-> WLAN_FUNC_GET_WAIT_NPU_VERSION read back 0.0 and mt76 does not bind
-> NPU offload.
-
-[Severity: Low]
-This fixes a user-visible failure on real hardware. Should it carry a Fixes:
-tag?
-
-git blame on the baseline shows that the streaming dma_map_single() and
-dma_unmap_single() of the caller's buffer in airoha_npu_send_msg() come from
-commit 23290c7bc190 ("net: airoha: Introduce Airoha NPU support"). Commit
-6f884eb87a79 only changed the direction to DMA_BIDIRECTIONAL.
-
-The fix only fully works once the optional "dma" pool from earlier in this
-series is in place:
-
-  dt-bindings: net: airoha: npu: add DMA pool memory region
-  net: airoha: npu: attach a coherent pool in the NPU window
-
-Could the commit message mention that dependency for backporters?
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-> index 00f4e30550c3e..93bd22377565f 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-
-[ ... ]
-
-> @@ -161,23 +167,32 @@ struct wlan_mbox_data {
-
-[ ... ]
-
-> +	/*
-> +	 * The NPU only reaches DRAM at 0x80000000-0xbfffffff; a streaming
-> +	 * mapping of the caller buffer may bounce through swiotlb outside
-> +	 * that window. Use the probe-time coherent buffer, which comes from
-> +	 * the NPU DMA pool when one is declared.
-> +	 */
-> +	spin_lock_bh(&core->lock);
->  
-> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
-> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
-> +	memcpy(core->buf, data, len);
-> +
-> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, core->addr);
-
-[Severity: Medium]
-The comment says the buffer comes from the NPU DMA pool "when one is
-declared". What happens when no pool is declared?
-
-If memory-region-names has no "dma" entry, airoha_npu_reserve_mem_region()
-returns without attaching a pool:
-
-	if (of_property_match_string(dev->of_node, "memory-region-names",
-				     "dma") < 0)
-		return 0;
-
-The binding makes the "dma" entry optional, and the binding example does not
-declare it. There are also no in-tree DTS users of airoha,en7581-npu or
-airoha,an7583-npu, so no existing DT has the pool.
-
-Without a pool, the dmam_alloc_coherent() calls in airoha_npu_probe() fall
-through to the generic allocator. The only limit is
-dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32)), which allows addresses up
-to 0xffffffff.
-
-core->addr is then written into REG_CR_MBQ0_CTRL(0) without any check
-against 0x80000000-0xbfffffff. If it lands at or above 0xc0000000, would the
-NPU read commands from, and write replies into, an aliased address in the
-low 1 GiB?
-
-That is the failure described in the commit message, and it could also
-corrupt unrelated memory. It would now hit every mailbox message, including
-the PPE foe_commit path.
-
-Whether the generic allocator returns such an address depends on page
-placement. The old swiotlb path had the same problem, so this is no worse
-than before, but the patch does not close the gap either.
-
-Could probe check core->addr through core->addr + AIROHA_NPU_MBOX_SIZE
-against the NPU window and fail or warn? Another option is to require the
-"dma" pool on SoCs with this limit.
-
-[ ... ]
-
-> @@ -801,6 +824,15 @@ static int airoha_npu_probe(struct platform_device *pdev)
->  	if (err)
->  		return err;
->  
-> +	for (i = 0; i < ARRAY_SIZE(npu->cores); i++) {
-> +		struct airoha_npu_core *core = &npu->cores[i];
-> +
-> +		core->buf = dmam_alloc_coherent(dev, AIROHA_NPU_MBOX_SIZE,
-> +						&core->addr, GFP_KERNEL);
-> +		if (!core->buf)
-> +			return -ENOMEM;
-> +	}
-
-[Severity: Low]
-This allocates a coherent buffer for each of the NPU_NUM_CORES (8) cores.
-__airoha_npu_send_msg() only ever uses core 0:
-
-	struct airoha_npu_core *core = &npu->cores[0]; /* FIXME: core */
-
-Are the other seven buffers needed?
-
-__dma_alloc_from_coherent() hands out whole pages, so each 256-byte request
-takes at least one page from the "dma" reserved pool. That is 8 pages where
-1 would do: 32 KiB with 4K pages, or 512 KiB with 64K pages.
-
-When a device pool is attached, dma_alloc_from_dev_coherent() does not fall
-back to the generic allocator if the pool is exhausted. The unused buffers
-therefore come out of a pool that has no fallback, and they give probe one
-more way to fail with -ENOMEM.
-
->  	err = airoha_npu_run_firmware(dev, base, &res);
->  	if (err)
->  		return err;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120955.88611-1-gilroyscott1970%40gmail.com
