@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885394;
-	b=OehcIQ9WJjWZwAN3PKxhwXRWnQq5T9er9j3a5TnKuPqcZKWs2QebyLo4dtWFFvUrwclc
-	 5KNK0uR5p2fCQt+xCLACpBcgS+CKCffqf/w6tts49v/1WEshX/GsLAWuuvf/6pR/+G8iz
-	 YucfKa/cv1WXjrzeaAbeR5MTeMFZek2BcYxHeqD77CfgYDy/VBfTtiO6/PQwk3kAntWqd
-	 cvA0fHKgsy9jJFEWiThL5BiPZE241CaSCr06InyrC7VaCSh4a2olxjFFfRSKJxp/k3fgL
-	 VbShWXfFqC+05c5Av1MDYHassTtXfWBZv7JPTubiStHn32iiAu7nCQ36c27Cc8C+imw==
+	t=1796885572;
+	b=Cp6xtBNehnyBIF1EJf/OAidKrY74Jb/vvKGUWhgACwoSzFCX1+HSyBIcPqqompdyZwK6
+	 BkCPc/Ljof460mxNxvWA4pu3vVmY67O5Zd7A19HFepfOmr21r+/2ErH7eS3duoHDlMFQw
+	 OJaMvlnVyj1eMq5bLylAQgRPfQk35oTAWwcsnfqHWue8SDfOV/x//1ywRSn6HL0HBqJAD
+	 lrrgXWt2bG+r05Rqk28CFSjwq6TlzTS0surg2s6FvNAACinYHtlrIT01hONeGMX2FuHBQ
+	 GGAbR7kOWik5/5ihtrLYFTi6FWjmqDZIi9+FDEgkWQbBjPqRVZG9/nObaYmG15sWZ2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885394;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z67c7Cv4cj8oxXPClWopcl39ZiI7j2YswC/DyNF+OCI=;
-	b=wz4jZZeORZjKs+Rb9tt+HuyoYMbG4hrevG5NMmaQvmr8P7pVIDlBiPTL5TLTjGLwma6w
-	 GcWIp7uYGeUfekOx/ZvxRbf88+uHk0cuWcV09xRH3yjP3Sr5x7D/prHDdaq04Fp/KhTfv
-	 yjnRhj6hkCRb1sIdYuBBmcbVJi+YaqDD24gQkoZGqArfPQiDaLmK8cE4f6FqNfID4Di1x
-	 mCom+eZGQArDUQTS13wlHBevRsJtWJrfYrwwNSg8BtEXX5BGwPvh8W8khP9u4+IAmDQsD
-	 LRMv6gtTP4YXzIl0vfrWDzFSC8E/1IsxOGwpP1AxvAlWhXY+X5HGJ07ZCnnR4BnLOQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885572;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=keeE7FYbOoTXr6te6aYrCNJ5CbYBJ4oRr4qSu01Aujc=;
+	b=GUSi0M/TniBuUdIgpnSAj2lqOwQQSi15Qfo368aMkuO16WYdH5/PEm2kE+fk14+u/YYo
+	 4Q4WXSlR1cRWN+3gwo/Cc9zAespy75uOH7ntSLntPchnCZwFf2AaZNOohMoeo8eKkNJdS
+	 gY8upuOZjPeojmusJ6u9WIjmf0kwytzQUOOltxyF3iBZ5DiQyS3BJNCox0Z0mEV09V/6B
+	 qmbYDjegq5wCAGqcYHPJjnsSj59YjWniwjJN7m0o+3pOqkd+lKmG6tHwBhzUnQLt6OQrh
+	 TjiUgZvU/chTR24SU7YvZgr1rgEL9ZCPQfcNOiWhn2/YFSS3zmmHyoYl/dedkWrewFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmKgepw6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=my6j1rex;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA61606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7967C606A325
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7967C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmKgepw6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0EB1F00936;
-	Thu, 10 Dec 2026 06:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796885394;
-	bh=Z67c7Cv4cj8oxXPClWopcl39ZiI7j2YswC/DyNF+OCI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nmKgepw6ohaeJfT/e/lKHcV0wNcjHLReD0hAAyWDVVRxQZvtbLMtXJEEvAV86HfdL
-	 Lt2+0HXCej3D9zx3XTmrWV/5VNqSrLbWxNiKFGaxXLWaosijc6j34cV8zfveCL8T7z
-	 ZmleIWWQVdgIfBh1uLlOGkYOHQCKadOCLAzVw4WEc1VHklEqIqy6ZcpKWCpm1KPuYV
-	 t/lE/bIOVSLvUu5za2lAbxIsmynVC+jAHEE2dhAPS+iE2xs6AohQqQBj2WJtj9swGa
-	 7dPqN4p6rjCm8kjOmGc6YSpk2uQvQK8UINqKR3lEVy6l/S9IH4clBAduw928fHHnUr
-	 JQtoGT7x5bDEg==
-Subject: Re: [PATCH net v7] net: bgmac: fix RX frame length check
-From: netdev-bot+sashiko@kernel.org
-To: rosenp@gmail.com
-Cc: rafal@milecki.pl, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, nbd@openwrt.org,
- horms@kernel.org, florian.fainelli@broadcom.com,
- bcm-kernel-feedback-list@broadcom.com, zajec5@gmail.com,
- netdev@vger.kernel.org
-Date: Thu, 10 Dec 2026 06:49:53 +0000
-Message-ID: <179688539308.3148.4550214294199140342@kernel.org>
-In-Reply-To: <20261207034712.944868-1-rosenp@gmail.com>
-References: <20261207034712.944868-1-rosenp@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=my6j1rex
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA5T3Ds4142040;
+	Thu, 10 Dec 2026 06:52:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=keeE7F
+	YbOoTXr6te6aYrCNJ5CbYBJ4oRr4qSu01Aujc=; b=my6j1rexVF2cX3y6mLUqyg
+	j4OZw9H2zAOMDkztZSwCYS0cvxIsle2C3lFkd+cIEA9uuZbm0vBH2dRnNXDvNJ8/
+	B1YCyLuGb0huWSY6Krgl7zBqcRv1m/EaTUBDLVOIC0Qkmi6H8sopDjPdc8z2lSQt
+	+I6zZev6jRh9y7qvXYUB6RjGOy8owJD7dSciFb18QMqFp+WHtytCRbfLUAu+nWr/
+	dD4z7qJjlBoFrLzUyl0y0WR6UBb+kniLDQpaBySyMJf5OBIWnFyBXEBQr5uUp//M
+	7dHL+qq5Z/dhrLjzdFQmDz2hrsut1B0oudJMZV3nV562wpU82lFSzfu1dVBwAhng
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab47v4g-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 06:52:36 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA22asY1052802;
+	Thu, 10 Dec 2026 06:52:35 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6cq2b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 06:52:35 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA6qXHN17040062
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 06:52:33 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0B3105805C;
+	Thu, 10 Dec 2026 06:52:33 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4596358054;
+	Thu, 10 Dec 2026 06:52:23 +0000 (GMT)
+Received: from [9.43.115.185] (unknown [9.43.115.185])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 06:52:22 +0000 (GMT)
+Message-ID: <c2727c2f-3b2d-437e-9017-30a58f874404@linux.ibm.com>
+Date: Thu, 10 Dec 2026 12:22:21 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,359 +86,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 8 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 5 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] net: bgmac: unaligned 32-bit RX header access faults on ARM64
-- [Medium] New RX stall in bgmac_dma_rx_read()
-  (drivers/net/ethernet/broadcom/bgmac.c).
-- [Medium] In bgmac_dma_rx_read(), two paths drop a slot on its own and
-  leave ring->rx_skip unchanged.
-- [Medium] The new header-polling protocol in bgmac_dma_rx_read() breaks
-  DMA API buffer ownership.
-- [Medium] The patch turns the in-buffer RX header into a completion
-  indicator: bgmac_dma_rx_read() polls it until it is no longer…
-- [Medium] The 'give the engine a moment' wait in bgmac_dma_rx_read()
-  cannot work on non-coherent MIPS, including the BCM47xx 74K parts…
-- [Low] The subject 'net: bgmac: fix RX frame length check' describes far
-  less than the patch does.
-- [Low] bgmac_dma_rx_read() now busy-waits with udelay(1) up to
-  BGMAC_RX_HDR_WAIT_US (10) times per slot, inside NAPI softirq context.
-
---
-
-net: bgmac: fix RX frame length check
-
-This patch puts lower and upper bounds on the RX length check in
-bgmac_dma_rx_read(). It also checks the RX header error flags, skips
-continuation buffers of multi-descriptor frames, and polls the RX header
-for a short time when it is still poisoned. It also maps RX buffers
-DMA_BIDIRECTIONAL, programs UMAC_MAX_FRAME_LEN to the RX buffer size,
-lowers max_mtu to 1514 and removes bgmac_change_mtu().
-
-> net: bgmac: fix RX frame length check
-
-[Severity: Low]
-This isn't a bug, but the subject covers much less than the patch does.
-Besides the length check, the patch also:
-
-  - maps every RX buffer DMA_BIDIRECTIONAL on every platform
-  - reprograms UMAC_MAX_FRAME_LEN in bgmac_chip_init() for all variants
-  - lowers max_mtu in bgmac_enet_probe() from 1532 to 1514, so an MTU of
-    1520 that used to be accepted is now rejected
-  - removes bgmac_change_mtu(), so MTU changes now reach dev->mtu
-  - adds a busy-wait of up to 10 us per slot in NAPI
-  - changes how ring slots are held and consumed
-
-The three Fixes: tags send this to stable. At about 150 added and 36
-removed lines it is over the 100 line limit in
-Documentation/process/stable-kernel-rules.rst. The commit message also
-says BCM5301x/NSP and multi-descriptor frames were not tested.
-
-Could this be split into the length bounds check, the DMA direction
-change, the MAC limit and MTU change, and the multi-descriptor handling?
-Then the panic fix could be backported on its own.
-
-> diff --git a/drivers/net/ethernet/broadcom/bgmac.c b/drivers/net/ethernet/broadcom/bgmac.c
-> index 9ef7307edd41e..b85c605c91af6 100644
-> --- a/drivers/net/ethernet/broadcom/bgmac.c
-> +++ b/drivers/net/ethernet/broadcom/bgmac.c
-
-[ ... ]
-
-> @@ -407,11 +407,41 @@ static void bgmac_dma_rx_poison_buf(struct device *dma_dev,
-
-[ ... ]
-
-> +/* Read the length (low half) and flags (high half) of the RX header at
-> + * once, the engine may be writing the header while it is read.
-> + */
-> +static u32 bgmac_dma_rx_read_header(struct device *dma_dev,
-> +				    struct bgmac_slot_info *slot)
-> +{
-> +	__le32 *hdr = slot->buf + BGMAC_RX_BUF_OFFSET;
-> +
-> +	dma_sync_single_for_cpu(dma_dev, slot->dma_addr,
-> +				sizeof(struct bgmac_rx_header),
-> +				BGMAC_RX_DMA_DIR);
-> +	return le32_to_cpu(READ_ONCE(*hdr));
-> +}
-
-[Severity: High]
-Is the RX header always 4-byte aligned here?
-
-On arm64 NET_IP_ALIGN is 0 and NET_SKB_PAD is 64, so
-BGMAC_RX_BUF_OFFSET works out to 64 + 0 - 30 = 34. netdev_alloc_frag()
-hands out SKB_DATA_ALIGN()ed fragments, so slot->buf +
-BGMAC_RX_BUF_OFFSET is always 2 mod 4 there.
-
-The old __le16 accesses to rx->len and rx->flags were naturally
-aligned. The new __le32 accesses are not: the cast in
-bgmac_dma_rx_read_header() and the WRITE_ONCE() poison stores in
-bgmac_dma_rx_skb_for_slot() and bgmac_dma_rx_poison_buf().
-
-bgmac-platform covers NS2, and CONFIG_BGMAC_PLATFORM is enabled in the
-arm64 defconfig. On BCM47xx MIPS and the 32 bit ARM parts NET_IP_ALIGN
-is 2, so the offset comes out 4-byte aligned there. That may be why
-this did not show up in testing.
-
-With CONFIG_LTO=y, arm64 turns a 4 byte READ_ONCE() into a
-load-acquire:
-
-arch/arm64/include/asm/rwonce.h:__READ_ONCE() {
-	case 4:
-		asm volatile(__LOAD_RCPC(, %w0, %1) ...
-}
-
-ldar/ldapr on a misaligned address takes an alignment fault. Wouldn't
-the first received packet then crash the kernel from bgmac_poll()?
-
-Without LTO this is a plain ldr, which works. CONFIG_UBSAN_ALIGNMENT
-would still warn on every buffer refill and every received packet.
-
-The plain unaligned load is also not single-copy atomic on ARMv8.0
-cores such as the Cortex-A57 in NS2. That defeats the reason given for
-reading len and flags as one word. Two examples of a torn read:
-
-  - A new len with the stale 0xbeef flags gives a BGMAC_RXF_DC_MASK
-    count of 14. The slot is dropped as errored, and rx_skip recycles
-    the next 14 slots, which may hold good frames.
-  - The stale 0xdead len with real flags that have BGMAC_RXF_OVERSIZE
-    set makes bgmac_rx_cont_descs() return 36.
-
-How do you want to read the header on arm64 so that the access is
-aligned and len and flags still come from the same write by the
-engine?
-
-[Severity: Medium]
-Can the retry loop in bgmac_dma_rx_read() see a late header write on
-non-coherent MIPS, such as the BCM47xx 74K parts this was tested on?
-
-This helper only calls dma_sync_single_for_cpu() before each read. On
-MIPS that does nothing unless cpu_needs_post_dma_flush() is true:
-
-arch/mips/mm/dma-noncoherent.c:arch_sync_dma_for_cpu() {
-	if (cpu_needs_post_dma_flush())
-		dma_sync_phys(paddr, size, dir, false);
-}
-
-cpu_needs_post_dma_flush() is false for 74K. The first READ_ONCE() loads
-the line into the D-cache. Every later read then hits the clean cached
-poison, because the device's write to memory is not snooped.
-
-If so, the wait loop always spins the full 10 us, still sees
-BGMAC_RX_POISON, and takes the done <= BGMAC_RX_MAX_DESCS break.
-bgmac_poll() has already acked the interrupt, so the frame and everything
-behind it wait for an unrelated RX or TX interrupt.
-
-Does each re-read need a dma_sync_single_for_device() and
-dma_sync_single_for_cpu() pair? Calling sync_for_cpu over and over
-without giving the buffer back to the device doesn't look like a valid
-way to poll under the DMA API.
-
-[ ... ]
-
-> @@ -429,11 +459,71 @@ static int bgmac_dma_rx_read(struct bgmac *bgmac, struct bgmac_dma_ring *ring,
->  	while (ring->start != end_slot) {
-
-[ ... ]
-
-> +		/* Get info from the header. Some chips complete a slot
-> +		 * before its header is written, give the engine a moment.
-> +		 */
-> +		hdr = bgmac_dma_rx_read_header(dma_dev, slot);
-> +		while (hdr == BGMAC_RX_POISON && i++ < BGMAC_RX_HDR_WAIT_US) {
-> +			udelay(1);
-> +			hdr = bgmac_dma_rx_read_header(dma_dev, slot);
-> +		}
-> +
-> +		if (hdr == BGMAC_RX_POISON) {
-> +			u32 done = (end_slot + BGMAC_RX_RING_SLOTS - ring->start) %
-> +				   BGMAC_RX_RING_SLOTS;
-> +
-> +			dma_sync_single_for_device(dma_dev, dma_addr,
-> +						   sizeof(struct bgmac_rx_header),
-> +						   BGMAC_RX_DMA_DIR);
-
-[Severity: Medium]
-Does this sync hand the buffer back while the device may still be writing
-the header into it?
-
-The comment below says "the header may still be written". Up to this
-point, bgmac_dma_rx_read_header() has called dma_sync_single_for_cpu() in
-a loop while the device was expected to write the buffer.
-
-With swiotlb bounce buffering (for example swiotlb=force, or NS2 with
-buffers outside the DMA mask), a DMA_BIDIRECTIONAL sync for device copies
-the CPU's copy back over the bounce buffer:
-
-kernel/dma/swiotlb.c:__swiotlb_sync_single_for_device() {
-	if (dir == DMA_TO_DEVICE || dir == DMA_BIDIRECTIONAL)
-		swiotlb_bounce(dev, tlb_addr, size, DMA_TO_DEVICE, pool);
-	...
-}
-
-Suppose the device writes the real len and flags between the last
-sync_for_cpu and this sync_for_device. Wouldn't the header then be
-overwritten with the poison? The old DMA_FROM_DEVICE mapping copied
-nothing here.
-
-The slot would then read as poisoned on every later poll. RX would stall
-until more than BGMAC_RX_MAX_DESCS slots complete, and then the slot
-would be force-dropped without setting rx_skip.
-
-Under swiotlb the CPU also reads a memcpy'd copy, so the single 32 bit
-read does not prevent seeing a half-written header there.
-
-> +
-> +			/* The header is written when the frame ends, after
-> +			 * the slot of a frame spanning several descriptors is
-> +			 * completed, and the end of the frame raises another
-> +			 * RX interrupt. Wait for it, unless more slots have
-> +			 * been completed than one frame can use. Keep the
-> +			 * buffer mapped either way, the header may still be
-> +			 * written.
-> +			 */
-> +			if (done <= BGMAC_RX_MAX_DESCS)
-> +				break;
-
-[Severity: Medium]
-Can this break leave RX stalled?
-
-bgmac_poll() acks every interrupt before it reads the ring:
-
-bgmac_poll() {
-	/* Ack */
-	bgmac_write(bgmac, BGMAC_INT_STATUS, ~0);
-	...
-	handled += bgmac_dma_rx_read(bgmac, &bgmac->rx_ring[0], weight);
-	...
-	if (handled < weight) {
-		napi_complete_done(napi, handled);
-		bgmac_chip_intrs_on(bgmac);
-	}
-}
-
-A header that reaches host memory later does not raise an interrupt.
-After the break, NAPI completes and nothing polls again until a new
-interrupt arrives.
-
-Take a single-descriptor frame whose header lands after the 10 us wait
-(the "Some chips complete a slot before its header is written" case).
-The argument that the end of the frame raises another RX interrupt does
-not apply to it. That frame and every completed frame behind it wait for
-some unrelated RX or TX interrupt, which may never come on a quiet link.
-
-Now take a header that is never written. Each later poll re-reads the
-same slot, spins another 10 us and breaks again, until more than
-BGMAC_RX_MAX_DESCS slots are outstanding. That macro is
-1 + DIV_ROUND_UP(65535 - 1536, 1566) = 42, so up to 41 valid frames can
-be held back. The old code dropped the slot and moved on.
-
-The commit message says:
-
-  If the header of a slot is never written, the frames behind it wait for
-  the next RX interrupt, where the driver used to drop the slot and parse
-  the next one.
-
-Is that accurate, given that the slot is only dropped once more than 42
-slots have completed?
-
-> +
-> +			if (net_ratelimit())
-> +				netdev_err(bgmac->net_dev, "Found poisoned packet at slot %d, DMA issue!\n",
-> +					   ring->start);
-> +			bgmac->net_dev->stats.rx_errors++;
-> +			goto next;
-> +		}
-
-[Severity: Low]
-Does the NAPI weight limit the time spent in this loop?
-
-Each slot whose header stays poisoned costs up to BGMAC_RX_HDR_WAIT_US
-iterations of udelay(1) in softirq context. When done is greater than
-BGMAC_RX_MAX_DESCS, the slot is dropped through goto next and handled is
-not incremented. The handled >= weight exit therefore never fires for
-these slots.
-
-A run of such slots could spin for about (511 - 42) * 10 us, roughly
-4.7 ms, with BH disabled in a single poll. On non-coherent BCM47xx every
-one of them takes the full 10 us.
-
-> +
-> +		len = lower_16_bits(hdr);
-> +		flags = upper_16_bits(hdr);
-
-[Severity: Medium]
-Is a dma_rmb() needed between seeing a non-poisoned header and reading
-the frame data?
-
-The header now acts as the completion indicator, because the status
-pointer can run ahead of it.
-
-On DMA-coherent platforms such as NSP and NS2, dma_sync_single_for_cpu()
-and dma_unmap_single() do no cache maintenance and issue no barrier. The
-only ordering between this header load and the later loads in
-build_skb(), eth_type_trans() and GRO is the control dependency on
-hdr == BGMAC_RX_POISON. On ARM that does not order one load against
-another.
-
-Documentation/memory-barriers.txt uses dma_rmb() after checking a
-device-written ownership word and before reading the data it guards.
-Without it, could the CPU read stale frame data here?
-
-> +
-> +		/* After the RX ring has run full, the engine completes a slot
-> +		 * with a length of 0 and leaves the flags unwritten. Drop that
-> +		 * slot alone.
-> +		 */
-> +		if (!len) {
-> +			bgmac_dma_rx_poison_buf(dma_dev, slot);
-> +			bgmac->net_dev->stats.rx_over_errors++;
-> +			bgmac->net_dev->stats.rx_errors++;
-> +			goto next;
-> +		}
-> +
-> +		/* Do not parse the rest of the frame as frames */
-> +		ring->rx_skip = bgmac_rx_cont_descs(len, flags);
-
-[Severity: Medium]
-What happens to continuation buffers when a slot is dropped through the
-!len path, or through the forced poisoned drop above?
-
-Both paths goto next without setting ring->rx_skip. It is only set here,
-from a decoded header with a non-zero length.
-
-bgmac_dma_rx_enable() sets BGMAC_DMA_RX_OVERFLOW_CONT and
-CMD_RX_ERR_DISC is cleared, so a remote sender can still make a frame
-continue into a second descriptor. If either dropped slot was the head of
-such a frame, the next slot is a continuation buffer. Its first 4 bytes
-come from the sender's frame and are parsed as len and flags.
-
-A value like len = 1536 and flags = 0 passes the length bounds, sets no
-BGMAC_RXF_ERR bits and gives a descriptor count of zero. About 1532
-bytes of the continuation buffer are then delivered. Only the first 4
-bytes are re-poisoned, so most of that data is stale netdev_alloc_frag()
-memory or part of an earlier frame.
-
-The commit message says this is what the patch closes ("the stale memory
-in the rest of that buffer is passed up the stack"). It also reports
-hundreds of len 0 slots per second under a flood.
-
-Can the engine report len 0, or leave the header unwritten, on the first
-descriptor of a frame that continued? The commit message says no
-multi-descriptor frame was sent during testing.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207034712.944868-1-rosenp%40gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v9 03/13] powerpc/pseries: Add hcall numbers for
+ multi-queue virtual ethernet
+To: Mingming Cao <mmc@linux.ibm.com>, netdev@vger.kernel.org
+Cc: mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+        ritesh.list@gmail.com, sshegde@linux.ibm.com, nnac123@linux.ibm.com,
+        andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org,
+        horms@kernel.org, davemarq@linux.ibm.com, haren@linux.ibm.com,
+        ricklind@linux.ibm.com, bjking1@linux.ibm.com, shaik.abdulla1@ibm.com,
+        willemb@google.com
+References: <20261201190216.62407-1-mmc@linux.ibm.com>
+ <20261201190216.62407-4-mmc@linux.ibm.com>
+Content-Language: en-US
+From: Madhavan Srinivasan <maddy@linux.ibm.com>
+In-Reply-To: <20261201190216.62407-4-mmc@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyNSBTYWx0ZWRfXwPD7n6856eKb
+ UUSyly3fh+cP5RPFFS7DqMGUYUbUnWIqvWUztYlxh9CeGpW6NagRxcgdnvqqDHmdbQ614mCmZBR
+ J1cXeKI66ujcFVfcvZjLJaAN7rZ/pg0yolI7e+o8rSngKXbS3jX7Oyag20L0keTkZwlsrryw3/G
+ H8+qnxt/Z6JnXoZAwljzdlM+Ip1fyNjbZWyJeufSL+Ri3kzCNpl61sL8p0dG20usTdb9LB/NwXN
+ DIi628TZis4h5MwfAHd2PBjPP7b5L8UHtFQ9+XuxLW1y61ohhCIgd+qnI5ByvBw64jnf/nF6gOl
+ BMKiq+0Q5YkeX4QCVPBY/uFFlxV8CjCx9eo6RkLqO7VLn4No6MpA/60SlpaUALLVPqlzP81HvZV
+ uf/8iGUnnGWhR6EOtxsRUxBD1V4SuJXhjg6AtqBmFhDkkBmKBR+wUB4DaWkC9r8Vio17lu4uPE0
+ 3h9Jl5Dl+Qke3PeYTsw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyNSBTYWx0ZWRfX9fgysi+DNf6D
+ tX576NYJ+CdHPTO/tchwbeWUnE4L9+WNJVL9aK77gWeuOE2Fb9UlK3d26/M3NToK4W5FiozBMfl
+ PL4CMWxPgaaK6Y5X2n4l7OAY5d6tMm8=
+X-Proofpoint-GUID: r8lwPYIxg7tVpmklsro0vAhO8WEz0uWe
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1a4c34 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=jKdkmWsFaND6q9GBLkkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: a3dARDCxsAshc0yQDexjRji4a3bFtMVN
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100025
+
+
+On 12/2/26 12:32 AM, Mingming Cao wrote:
+> Power11 firmware can give a virtual ethernet adapter several RX
+> queues. Add the PAPR 11.20.00 hcall numbers to register a queue, add
+> buffers to it and free it: H_REG_LOGICAL_LAN_QUEUE (0x49C),
+> H_ADD_LOGICAL_LAN_BUFFERS_QUEUE (0x4A0) and H_FREE_LOGICAL_LAN_QUEUE
+> (0x4A8). ibmveth uses the first two later in this series; it frees
+> every queue with one H_FREE_LOGICAL_LAN, so the third only completes
+> the set.
+>
+> Raise MAX_HCALL_OPCODE so hvCall_inst counts them. KVM's
+> enabled_hcalls bitmap keeps its size, and KVM implements none of
+> them, so KVM_CAP_PPC_ENABLE_HCALL still rejects them. The
+> tools/perf powerpc-hcalls names will follow separately.
+>
+> Signed-off-by: Mingming Cao <mmc@linux.ibm.com>
+Referenced the document for the HCALL numbers and seems to be fine.
+But have a follow up patch to document these hcalls in papr_hcalls.rst
+
+Acked-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+> ---
+>   arch/powerpc/include/asm/hvcall.h | 5 ++++-
+>   1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/powerpc/include/asm/hvcall.h b/arch/powerpc/include/asm/hvcall.h
+> index dff90a7d7f70..3b3cc9ed20be 100644
+> --- a/arch/powerpc/include/asm/hvcall.h
+> +++ b/arch/powerpc/include/asm/hvcall.h
+> @@ -362,7 +362,10 @@
+>   #define H_GUEST_DELETE		0x488
+>   #define H_PKS_WRAP_OBJECT	0x490
+>   #define H_PKS_UNWRAP_OBJECT	0x494
+> -#define MAX_HCALL_OPCODE	H_PKS_UNWRAP_OBJECT
+> +#define H_REG_LOGICAL_LAN_QUEUE	0x49C
+> +#define H_ADD_LOGICAL_LAN_BUFFERS_QUEUE	0x4A0
+> +#define H_FREE_LOGICAL_LAN_QUEUE	0x4A8
+> +#define MAX_HCALL_OPCODE	H_FREE_LOGICAL_LAN_QUEUE
+>   
+>   /* Scope args for H_SCM_UNBIND_ALL */
+>   #define H_UNBIND_SCOPE_ALL (0x1)
