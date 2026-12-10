@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906278;
-	b=CYBWp0AmzO04+SOCAf9ByVuy63seAkLy1gtFdnxAjf+R/wFkJzNP8F1Fgn5B+yBzQuno
-	 D8DAXnHniXgJpP3ALYQzYCEh9y0MzqDGTNdjdSvjbd8JQ7llfDCNRt7Uq5Ka6I0cQSL7+
-	 Uf3Tlt06VgUWnex2/Wdl5FNGRx/+puHt+hyQoUfR0g0JNAEARFDyIkla/gc7NtAGjGm+v
-	 KT8Q41a6wTzlX+MbZ1chYWD7qK/ZfQC1OXvWJCrV1K5pVA07su9rWQROytIjtJjKkDp2V
-	 FVnPYTsIR8IJSUlVErYbrSWmAw3sDbnEay/Ctx27nUXXBpRt2IRF7dNrU3Uz2FAbtGg==
+	t=1796906279;
+	b=ysk2xf6tpdLy5Pjsq6o/oGJ99MvvzTb7zJjlCxx1SvbbTgQPhfiqgmaBALvlix0bibH9
+	 batBHGDLBrn2HOC7z4rkPZAtUm8ctUpAUoIdeysRiYWiWfUf5r9+UV43Q8sdFOnQeUc9r
+	 Q/UagyBxd3G1bb/+Ih8jeRhvv0IDQm7Ue7hbyPzl6EKp4710FDsNUjJi9jSIsjxr/b5g3
+	 KCNh83Xd67tb5p6HKbgJGiPTBNZ2sGRWE2nCtiX41NXlaKN67KFRIWV1QPjroYfLW/TWm
+	 82Ll76GQbz212PJ/xgBJc1ZQqfpi5yRsO7/4RbjUFhOaZA77bCU+ZQdXxO+J0Y6rzlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906279;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OkiygIlGih1P3KJdjaIUG3YnogHHO7vS8DhXbBIxcZY=;
-	b=sR15s7T0+sEPiLgCFk3fUMpATvNhLTWwUZvEfoCWmRUmqWY7txrag9hx9n3dIQsNKc9o
-	 SJDdyRZ2v7LRE5/35tbFnakEvt7G3l4Qx9St3KlDM31NHuQLLsgwdk1MByuecM8Ke2PTp
-	 IQGksTYjxruZBp1PEyLmAJoxl9suIzcoTyfiBK5BCunQGehGWG1YXWJNHqJQxop66rTI/
-	 zlMi/WM/0oJsoxXn0gM7WQXfOO/uPM9kfhw1YcgaN8vZd5byoUJ+ShytWECrf+y7pfj8u
-	 1j54Qws2pXL4uMnER2e0mWGutYobPHkZ0y45FGuF9RtRD+y2Qj/cacRqHlWzD2NgKkA==
+	bh=7zKskR/dwlD3svJRgM5ew6fdFU36ZCb3X1hKFWazPNE=;
+	b=hUqM/Pe7bpKzC9QGemfdsPId4wIeOkMskuKrJMLvzAWykYiER66nOsMv38zlkZnYEbw3
+	 eDcvIEMr2FsK93OfGi9DATOlgCjeyZYnVbgDFe7pq683lErHxIk6itTlfnfsuPc41wX44
+	 AUqEw8HN9wQZ0HNVrCnJrZVj98OBZlkbvYZjaIYQwykbBdUD6yhwRub469MCRQnSmSRvl
+	 wRzLUv47ieXEYCJWLV9NWKpUmrYPwDDcNLFhkyYdXTqVb/gEjadZva99EtI+Xcnm9y9Uh
+	 w92ai2nX+Ew2lQJgqQUD5u1TrCUm6pDaQ7ZT7blUQYz0xavAZ0v3M4i7loCB9Ma+78w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dp7mkTe+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPRiETlx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC2E606A32E
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3A8606A32D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dp7mkTe+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E05D1F00936;
-	Thu, 10 Dec 2026 12:37:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPRiETlx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F2C1F00A06;
+	Thu, 10 Dec 2026 12:37:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906278;
-	bh=OkiygIlGih1P3KJdjaIUG3YnogHHO7vS8DhXbBIxcZY=;
+	s=k20260515; t=1796906279;
+	bh=7zKskR/dwlD3svJRgM5ew6fdFU36ZCb3X1hKFWazPNE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Dp7mkTe+EAwph1PJ8FKeq/CMnv5Glg9pZMMjcmbR25YSFhb06vw7AQjgUB1HnftBP
-	 FQD23goP8ck/Vsm0z5nPmUCKXUfE89bEyLMSVR7WjT9BILrd6JNhjCAbhowNa+e2uh
-	 5HagPhDMpvhbVavj+6kqFCaPzYTSewGTZH0i644MKrgIZwdaG1Cd9gWJG/mHUpt3Kl
-	 mAzFTTHAGwVNYbVEqO3iU8hzuBps7ASv9JOrwvJW4Z8SSK5Z6B39yTvUVzeGD+EVnZ
-	 GUNs1U3Dc9NdZs9FJuS2EXNvLMuu5IRusWl2+x+wTJheCrjQxwIpox+c81yHnWi/HH
-	 JHresJx+DToEQ==
-Subject: Re: [PATCH net v8 3/8] ptp: ocp: preserve auxiliary SMA routes on
- DPLL changes
+	b=YPRiETlxm4ePheiaWRXUFwS0zK7HxjWdlanEx0NfIURZ/Cn7ZQsQ3hXQ/EhaIDVyT
+	 0y5VbX5z7aq7avjvbZGCUCTM8JxHHwi3hRyIc7F9HpSD/pQPpYn4qYs1+0IOu74bbC
+	 6vSOLO4Zra2wRFkgC762EMO7jNmhzC8OIb74mIDxJBLE6lDONmg3OllN+u4V4UUfUP
+	 uvgatB+7t7nsEzgv8iC+7n6FosCAkuxw8EEw18/iaQLMlr3jJN3mViUwTNUnzlPiIs
+	 u+rndi+HP2gU4D9N+6S3rbOJr6fj2h9Edos1bxqV8LSOZ2RdxlLhulPOG49DVi0gEk
+	 7fiaieTVol5ng==
+Subject: Re: [PATCH net v8 4/8] ptp: ocp: report nominal frequency for SMA
+ input routes
 From: netdev-bot+sashiko@kernel.org
 To: ahmadexp@gmail.com
 Cc: netdev@vger.kernel.org, richardcochran@gmail.com, horms@kernel.org,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  vadim.fedorenko@linux.dev, andrew+netdev@lunn.ch, jonathan.lemon@gmail.com
-Date: Thu, 10 Dec 2026 12:37:57 +0000
-Message-ID: <179690627761.3148.16151947643961891178@kernel.org>
-In-Reply-To: <20261208003241.28083-4-ahmadexp@gmail.com>
-References: <20261208003241.28083-4-ahmadexp@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 12:37:58 +0000
+Message-ID: <179690627880.3148.1288691732638997639@kernel.org>
+In-Reply-To: <20261208003241.28083-5-ahmadexp@gmail.com>
+References: <20261208003241.28083-5-ahmadexp@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,184 +64,188 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] At this commit, ptp_ocp_dpll_frequency_set() writes a combined
-  input selector (tbl[i].value | aux), for example IRIG|TS1 = 0x14.
-- [Low] The commit message says the change was "validated with a modeled
-  PPS1 and TS1 input" and that "The host test checks that an IRIG…
-- [Low] The new NL_SET_ERR_MSG(extack, "10 MHz cannot coexist with the
-  current SMA routes") in ptp_ocp_dpll_frequency_set() never reaches…
-
-Pre-existing issues:
-- [Medium] Two selector-table entries walked by
-  ptp_ocp_dpll_frequency_set() declare the wrong nominal frequency.
+- [Low] The commit message understates what the patch changes.
+- [Low] The patch changes sysfs output without saying so.
+- [Low] ptp_ocp_dpll_frequency_set() now skips the zero-encoded "10Mhz"
+  input entry on SMA2-4 (`if (!tbl[i].value &&…
 
 --
 
-ptp: ocp: preserve auxiliary SMA routes on DPLL changes
+ptp: ocp: report nominal frequency for SMA input routes
 
-This commit changes ptp_ocp_dpll_frequency_set() so that, for input SMAs,
-routes without a nominal frequency (timestamp and frequency-counter routes)
-are kept when a DPLL frequency request replaces the selector. A 10 MHz
-request on boards that encode 10 MHz as an empty selector is rejected with
--EBUSY when such auxiliary routes are active.
+This patch changes ptp_ocp_dpll_frequency_get() so that it masks the
+enable bit and reports a common nominal frequency for input selectors
+that feed several destinations. In both sysfs and DPLL, the zero-selector
+input default now applies only to SMA1, and only when the board's input
+table defines a zero entry. DPLL requests for the zero-encoded input on
+other connectors are rejected.
 
-> The interaction was identified in the routing paths and validated
-> with a modeled PPS1 and TS1 input. The host test checks that an IRIG
-> frequency change preserves TS1 and that an incompatible 10 MHz
-> request leaves the input unchanged.
-
-[Severity: Low]
-Where does this host test live? This patch does not add a test, and
-neither does any other patch in the series. There is nothing new under
-tools/ or Documentation/. Hardware testing is not mentioned either.
-
-Can the PPS1+TS1 scenario actually be reached through the DPLL netlink
-path at this commit? With PPS1|TS1 (0x05) programmed,
-ptp_ocp_dpll_frequency_get() does an exact match:
-
-	for (i = 0; tbl[i].name; i++)
-		if (val == tbl[i].value) {
-
-That match finds nothing, so the getter returns -EINVAL. dpll_pin_freq_set()
-then aborts before ptp_ocp_dpll_frequency_set() is ever called:
-
-	if (ret) {
-		NL_SET_ERR_MSG(extack, "unable to get old frequency value");
-		return ret;
-	}
-
-It looks like the test called the driver callback directly and skipped
-the core's pre-check. The scenario only works end-to-end after the later
-patch "ptp: ocp: report nominal frequency for SMA input routes".
-
-This patch carries a Fixes: tag. Could the commit message be more precise
-about what was validated?
+Link: https://patchwork.kernel.org/comment/27445092/
+Link: https://github.com/Time-Appliances-Project/Time-Card/blob/9a07846d71704971d05a3ffb37ce7bfade15d9c8/FPGA/Open-Source/Ips/SmaSelector/Readme.md#1-context-overview
 
 > diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-> index 8f385f177e97b..df29175877a1d 100644
+> index df29175877a1d..7b88469b08dc6 100644
 > --- a/drivers/ptp/ptp_ocp.c
 > +++ b/drivers/ptp/ptp_ocp.c
+> @@ -3377,9 +3377,15 @@ sma_parse_inputs(const struct ocp_selector * const tbl[], const char *buf,
+>  	return ret;
+>  }
+>  
+> +static bool
+> +ptp_ocp_sma_has_default_input(const struct ocp_selector *tbl, int sma_nr)
+> +{
+> +	return sma_nr == 1 && ptp_ocp_select_name_from_val(tbl, 0);
+> +}
+> +
 
 [ ... ]
 
-> @@ -5906,7 +5907,27 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
->  	for (i = 0; tbl[i].name; i++) {
->  		if (tbl[i].frequency != frequency)
->  			continue;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Two of
-the selector table entries walked by this loop declare the wrong nominal
-frequency:
-
-drivers/ptp/ptp_ocp.c:ptp_ocp_art_sma_in[] {
-	{ .name = "10Mhz",	.value = 0x0008,  .frequency = 1000000 },
-}
-
-drivers/ptp/ptp_ocp.c:ptp_ocp_sma_out[] {
-	{ .name = "DCF",	.value = 0x0020,  .frequency = 77000 },
-}
-
-Should these be 10000000 and 77500? As written, neither route can be
-selected through the DPLL frequency op. The ART 10 MHz route also reads
-back with the wrong frequency.
-
-Both entries are corrected later in the series by "ptp: ocp: correct the
-DCF output frequency" and "ptp: ocp: correct the ART 10 MHz input selector
-frequency".
-
-> -		err = ptp_ocp_sma_store_val(bp, tbl[i].value, sma->mode,
+> @@ -3391,8 +3397,12 @@ ptp_ocp_sma_show(struct ptp_ocp *bp, int sma_nr, char *buf,
+>  	val = ptp_ocp_sma_get(bp, sma_nr) & SMA_SELECT_MASK;
+>  
+>  	if (sma->mode == SMA_MODE_IN) {
+> +		int default_in_val;
 > +
-> +		if (sma->mode == SMA_MODE_IN) {
-> +			val = bp->sma_op->get(bp, sma_nr + 1) & SMA_SELECT_MASK;
-> +			if (sma->disabled)
-> +				val = 0;
-> +
-> +			for (j = 0; tbl[j].name; j++) {
-> +				if (!tbl[j].frequency && (val & tbl[j].value))
-> +					aux |= tbl[j].value;
-> +			}
-> +
-> +			/* Some boards encode 10 MHz as an empty selector. */
-> +			if (!tbl[i].value && aux) {
-> +				NL_SET_ERR_MSG(extack,
-> +					       "10 MHz cannot coexist with the current SMA routes");
-> +				err = -EBUSY;
-> +				goto unlock;
-> +			}
+>  		if (sma->disabled)
+>  			val = SMA_DISABLE;
+> +		default_in_val =
+> +			ptp_ocp_sma_has_default_input(tbl[0], sma_nr) ? 0 : -1;
+>  		len = ptp_ocp_show_inputs(tbl[0], val, buf, default_in_val);
 
 [Severity: Low]
-Does this message ever reach userspace? When frequency_set returns
-non-zero, dpll_pin_freq_set() in drivers/dpll/dpll_netlink.c overwrites
-the extack:
+The commit message says:
 
-	if (ret) {
-		NL_SET_ERR_MSG_FMT(extack,
-				   "frequency set failed for dpll_id:%u",
-				   dpll->id);
-		return ret;
+  Use the same zero-selector default as sysfs: SMA1 only, and only
+  if the board's input table defines a zero selector.
+
+Doesn't this also change what sysfs prints? Before this patch,
+sma1_show() always passed default_in_val=0, and ptp_ocp_show_inputs()
+did:
+
+	if (!val && def_val >= 0) {
+		name = ptp_ocp_select_name_from_val(tbl, def_val);
+		count += sysfs_emit_at(buf, count, "%s ", name);
 	}
 
-NL_SET_ERR_MSG_FMT() always points extack->_msg at its own buffer. The
-user only sees EBUSY with the generic core text. This is still true at
-the end of the series, because dpll_netlink.c is not changed.
+Some input tables have no 0x0000 entry (ptp_ocp_adva_x1_sma_in,
+ptp_ocp_art_sma_in). For those, name was NULL and the sma1 file read
+"IN: (null)". The new table check in ptp_ocp_sma_has_default_input()
+makes those boards print "IN:" instead.
 
-> +		}
+On ADVA X1 this happens when SMA1 is fixed_fcn, because
+ptp_ocp_sma_fb_get() then returns (sma_nr - 1) & 1, which is 0. It also
+happens when the SMA1 input register reads back 0.
+
+Could the commit message mention this sysfs output change, instead of
+suggesting that sysfs already worked this way?
+
+>  	} else {
+>  		len = ptp_ocp_show_output(tbl[1], val, buf, default_out_val);
+
+[ ... ]
+
+> @@ -5909,6 +5919,10 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
+>  			continue;
+>  
+>  		if (sma->mode == SMA_MODE_IN) {
+> +			if (!tbl[i].value &&
+> +			    !ptp_ocp_sma_has_default_input(tbl, sma_nr + 1))
+> +				continue;
 > +
-> +		err = ptp_ocp_sma_store_val(bp, tbl[i].value | aux, sma->mode,
->  					    sma_nr + 1);
 
-[Severity: Medium]
-Can the paired getter decode the value this now writes? At this commit,
-ptp_ocp_dpll_frequency_get() still compares the raw register value by
-exact equality:
+[Severity: Low]
+On SMA2-4, a 10 MHz request now takes this continue. No other input
+entry has frequency 10000000, so the loop ends and the function returns
+its initial err = -EINVAL without an extack message.
 
-	val = bp->sma_op->get(bp, sma_nr + 1);
-	...
-	for (i = 0; tbl[i].name; i++)
-		if (val == tbl[i].value) {
+Should this path set an extack message, as the -EBUSY branch just below
+does? Every SMA pin still advertises DPLL_PIN_FREQUENCY_10MHZ through
+ptp_ocp_sma_freq. So dpll_pin_is_freq_supported() passes the request to
+the driver, and userspace gets a bare EINVAL for a frequency the pin
+advertises.
 
-A combined selector such as IRIG|TS1 (0x14) matches no entry, so the
-getter returns -EINVAL.
+The rejection matches the cited FPGA documentation (10 MHz input only on
+SMA1). The sysfs setter, though, still follows the old rule.
+ptp_ocp_sma_store()->sma_parse_inputs() accepts "IN: 10Mhz" on SMA2-4 and
+programs selector 0 | SMA_ENABLE, and available_sma_inputs still lists
+10Mhz.
 
-dpll_pin_freq_set() calls frequency_get before frequency_set and aborts
-on error:
+A route set that way shows up as an empty "IN:" in sysfs. The new check
+in ptp_ocp_dpll_frequency_get() then reports it as frequency 0, which
+matches no advertised range:
 
-	ret = ops->frequency_get(pin, dpll_pin_on_dpll_priv(dpll, pin), dpll,
-				 dpll_priv(dpll), &old_freq, extack);
-	if (ret) {
-		NL_SET_ERR_MSG(extack, "unable to get old frequency value");
-		return ret;
+	if (!val && mode == SMA_MODE_IN &&
+	    !ptp_ocp_sma_has_default_input(tbl, sma_nr + 1)) {
+		*frequency = 0;
+		return 0;
 	}
 
-One way to hit this:
+Should the sysfs path also reject the zero-encoded input on SMA2-4, so
+that both interfaces enforce the same rule?
 
-1. On a fixed_dir board, route TS1 on an input through sysfs. That is
-   0x04, which reads back as 0 Hz.
-2. Request 10 kHz through DPLL. This stores 0x14.
+>  			val = bp->sma_op->get(bp, sma_nr + 1) & SMA_SELECT_MASK;
+>  			if (sma->disabled)
+>  				val = 0;
+> @@ -5945,21 +5959,53 @@ static int ptp_ocp_dpll_frequency_get(const struct dpll_pin *pin,
+>  	struct ptp_ocp_sma_connector *sma = pin_priv;
+>  	struct ptp_ocp *bp = dpll_priv;
+>  	const struct ocp_selector *tbl;
+> +	enum ptp_ocp_sma_mode mode;
+>  	int sma_nr = (sma - bp->sma);
+>  	u32 val;
+>  	int i;
+>  
+>  	mutex_lock(&bp->sma_lock);
+> -	val = bp->sma_op->get(bp, sma_nr + 1);
+> -	tbl = bp->sma_op->tbl[sma->mode];
+> +	mode = sma->mode;
+> +	val = bp->sma_op->get(bp, sma_nr + 1) & SMA_SELECT_MASK;
 
-After that, pin-get and dump fail with -EINVAL for that pin. The change
-notification is not sent. Later frequency sets fail with "unable to get
-old frequency value".
+[Severity: Low]
+The subject limits this change to "SMA input routes", and the commit
+message says:
 
-The later patch "ptp: ocp: report nominal frequency for SMA input routes"
-fixes this. It masks with SMA_SELECT_MASK and decodes composite input
-selectors in ptp_ocp_dpll_frequency_get(). Could that patch be ordered
-before this one, or squashed into it, so the series stays bisectable?
+  Do not
+  change the meaning of output or explicitly encoded ART selectors.
 
->  		break;
->  	}
+Is that accurate? This mask runs before any direction check, so it
+applies to output pins as well.
+
+Some boards can change SMA direction (FB, ADVA and ADVA X1 with
+!fixed_dir). On those, ptp_ocp_sma_store_val() sets the enable bit for
+both directions:
+
+	if (!sma->fixed_dir)
+		val |= SMA_ENABLE;		/* add enable bit */
+
+ptp_ocp_sma_fb_get() then returns the raw field with bit 15 still set:
+
+	return (ioread32(gpio) >> shift) & 0xffff;
+
+No table entry contains bit 15. So on these boards the old exact match
+returned -EINVAL for every enabled input and output pin.
+
+That error goes up through dpll_msg_add_pin_freq().
+dpll_nl_pin_get_dumpit() stops the whole pin dump on any error other
+than -ENODEV. dpll_pin_freq_set() fails with "unable to get old frequency
+value".
+
+With this patch, output pins on these boards report a frequency instead
+of failing. Could the commit message describe this output-side change
+and the pin get, dump and set failures it fixes?
+
+> +	if (mode == SMA_MODE_IN && sma->disabled)
+> +		val = SMA_DISABLE;
+> +	tbl = bp->sma_op->tbl[mode];
+>  	mutex_unlock(&bp->sma_lock);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208003241.28083-1-ahmadexp%40gmail.com
