@@ -1,118 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928792;
-	b=WIak71bc0fMicFO2V5Kpdk6sADzLtdefjRmPJ8dIlLBYvu/oGB6PjTGTfHnPybqNhG5M
-	 GamMHftuq2H/RTkED7UzmFEI70AluYULNwyOahpjC7Pv6OUCpGBUJzM0rIKdgHF5YI291
-	 Y3z03kx32n5IZVaq3VuclZB9nztagKgZ8Ia+LmJHTPEuYzeAygsf99YvEBbPZlt32oUuG
-	 E0vBDGBHVff1hAn9gWc/2dWapZk/rVxNiG1xHGOmLqYv//d/JGke3xllRsTGApIjpQLQj
-	 nG3YZOYgO3l7POu/oFm+bypLyqfSfWctzNTj7aUlT1tj2QReFmsLf4whOZHLEXvw01g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928792;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b4ZSbuPmq+JAFca8pkk1IU4UNpM33we75teIF+hz3zg=;
-	b=SIzYbPwS0fPlrgkfovJ1u9OKbJJWfqzgcoCa0JY9mxWjOtQNmg80DB/E1bEE5tUOBk+j
-	 o4xUWpeD03saGbrSC8O0FFf6jY5BCK89goLjQP8HNAMViz/Fauz5n8WmowITcQuX/jp+U
-	 OdGoxX84+PEbpPndm6Jgx2xnBLKRdZk3Y7/O+e/J+DsbAxsda0+aryq7myxq2VL7r2Xej
-	 eKpJfoQthv/qGcoxEvhyZS2oUOfJz8teaZZn4hL7QS7OxbgDmmLTVrcpAL7vZPCrPg7GN
-	 5Ziev4N8B25aGuo94dloMAOlxR/tAycApz79+rbcr9kvXrNx6gcAwwJawcMn5qmJyAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAPRz7t1;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796928992;
+	b=5Doy/YkFiREqsRNdKqCTI2awzrnvmJ5VJSmax74skwCkvj3LStNglUCFXCVx901RDdK6
+	 cXDfI8sxeSnM98VJ+V/66jmbL2C6tJ33MGpv7s3bE/16PzGnYZ6OgVpgyAVwRgaHHh9Ew
+	 RVsVnZzN6+QdC2ZesCJ1QprBEyrPPuvo1Spr5RrtazP33PnfkeWr7NQRMzHWdwvZAi3pk
+	 ETcZpt5DIsEpLSlXdPjtW4DGRM1E2fs3++caeVnN+Db0yOTJOvcinB7M2LYS0r7lUOUE5
+	 nQ+Fkj2Ls1H3e7wbkbVVDZ65pMewjImUKDH4HKLTLt2pFTISGfYI8aubBm6qRfTQrBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928992;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DKZNO7w9muX0qX6upQVlOdOSLyLxjBrL/x/8HPYH6ts=;
+	b=QyF8GT5g9UCdcRB/I65H/G/+7U3imNRc+j6bxZpGkza5MovTUY6gkwpOZLRrc3ggV0rQ
+	 mazkNrDPet6OyjG6uibER3cYX22VoBCiTM9C6lwhXsyO61uRGIlgTUwF1UjsX+BwHq9kp
+	 aFe0yNyhsAvnmZ6cwe7s7XZeXuCS+2bhn/zAQQKXJZ/BkMaBJq/yPe14OWvkNrGj8ntyh
+	 jlJ70UR6nK5n4clrAldjxUHm/wHxwNAeJ/TmqqmBeZzO77S3wR11OvAspYiRmGwaHZCRZ
+	 JXc0n4OaE0ivEvWHCI9mzxMWWHrCfWK6b5xDOpoYH8zMkEJi+NdO5d9dDtu+xOQwUoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM4ZacHr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EAAD606A31A;
+	Thu, 10 Dec 2026 18:56:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM4ZacHr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796928991;
+	b=N50aCInZxcaj94a3SG9K4Tz9U+wqD1xghUZ5Q9H0vJWWuIoMvytpTK9miF8kanfN692k
+	 bb12KpOag0teu3j3OnVyg1Cj0NYxtWS4ZJcfKZjfllQIKJepDIL1OPf+eRMF/rQRlnwvz
+	 a8pqKVIPUVqzjb5br8ujBrPnAk8QadIHGYKGeM02G0VOnH6vbwowW5h9PYbPBckYV9exv
+	 JdibYGwiNTAQj9QBPx0RKCt6xSuq1FQyHcRIcsjJ+Q65Xr5sJDIxVkXiX0cAxxsaeGVj5
+	 XzZvnBDJuLWSV9WWq/BJIZifun425aylHOqkmL0SgAeaSyLQJAkP0x3cEsqOK3P5nfQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796928991;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DKZNO7w9muX0qX6upQVlOdOSLyLxjBrL/x/8HPYH6ts=;
+	b=nQetZ+pLs3FzlJPj1iW+vnT1Y+4LoUumqX2WJs8w8VkrTd1zinjJmbrLhDbl7gc42h13
+	 7vnGI20J66pYlGh6GqGOc6ZbhhTqg5Oer0xcBR/8Ll8JXuQU/sIgVuQkKjQNLhRnhZOau
+	 8qzrZrWIWGjacX/7DedU3iYV2EnigK+HAff2rzZ9FxQNMtRfWSx5t4w4shX7OJZzftztJ
+	 7k+PkwDsHGhq253pOZrejWzTBuKCPNKajulHYS2NB7tDeYKuLCwMh/lIjJQxBDqJNskwg
+	 dmFin9tn3UqQdljo/smY2JSvJNc7f28PGDqeSpMi3v6EDdLygdmQAnGh9yooY8UC9iQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE95D606A33A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE95D606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAPRz7t1
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so43153f8f.3
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:53:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796928789; x=1797533589; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b4ZSbuPmq+JAFca8pkk1IU4UNpM33we75teIF+hz3zg=;
-        b=NAPRz7t1wCDVm5jvORxU9OIXZULx+R65d1SSQ/UbL6eCAmXSzInGTFG5Tm5WFFnwtI
-         oUZwgh5PVCcaoHGYoBmxP+b/ZCdx45RwlPvT39nt4H3AFJxyVqo8dddoUtdpUWmJRMXx
-         XCKVrf0e24f/6YInoh27XDF1PQpkTbNPGIHS81C3BLk8SMSz6c+6NayfuKB0DQUEvWQ6
-         nbbnlVH3XwYzD2pz4qMRqZ6w5sdjWeU9K0fxVNnhyadYJzi5vqG7VLPl8iqpdZOfZHPN
-         KZ1cKD3I7IF7ZiPFeaKi+k9Sr1LtDnyXcUCdLm2L3ZwCL0cHob92fFemwhHnSvSrBq+N
-         /QJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928789; x=1797533589;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b4ZSbuPmq+JAFca8pkk1IU4UNpM33we75teIF+hz3zg=;
-        b=pNN9L9UgtRTZ7Pyr8IzDSGUOZuSUsQZUoc1mNRfOr7g0b55mlB+arBtmJtZ4JH+oxd
-         6ylTFvCc2xyVmxOz6xqPqYM1APQOWXcFrqmEONPI0HoDLpIc1hA6utvyhduVptFISvH6
-         WgYzGqfG4FmNabkCVf9MwyoA228SXSeD4fXSyfF3HhihBCAa90zRDXkqLsGIJPYIbDkP
-         YGpnLf6HoyMIkdnW9NXITHwYJvBByiylt0fbhj+lf6wopjze4OhM4Pb9qSobd2yDrbHi
-         0wN7XN/eMwEErUAHfLQNESvds8oPV95Ev7EoSwAT85m92KmBlzVbCWjyoccuFwvbJ171
-         T44Q==
-X-Forwarded-Encrypted: i=1; AL+hErG3ailiplTbPbDP6RGMAT+OOAw2cjOVEyck/So7jutt2tRTdA6XjeALd7fGZQOhigJ9EL2vVks=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8c5TaDPuwdp0Rm+kF9COehMBxBOldQsyyxalwr3sTdUDnGGcSj
-	dmAI4xsIp02lxDU2bttLdKRDSB2f3XwykoT5Q3eY2W+z1827jgiZbzY/
-X-Gm-Gg: AZFdTZfDv6QLVlLyS6fySxgi85v2Su6kGPTT7K6uyUaKX1LOORVtrbEofHwHUfeV/Af
-	8KmgP5jGjYhS4Wj2tEWfMux35cqe+Dj2L5JUE5a4niRKxr+Yhb1g9rFSgGZOjVLZ1naKsnL8CKw
-	AbAGyePxRlXDakIdMCWN2sCAtSVp1jxO2dNt3UaDrdDYwO1ww13BD3wY2xK+LOPfT3IkGEriFTN
-	cqbuOuIZNkuoqjmsHJZBEj6YEF37DhWaYVXVO0t6uNqDrsRWAmGfefFo0064tKw93guKObCx8uc
-	y+p6Rk5008umEe3BNM274OXR7rkE5G8reVWj8PS9FvTZBBY4WIB1D+4pZWsYINzP0HKDMY/RaW5
-	nx5Q+qQvZLLpnbZCTQu0qso2cIP7E1lUDmW6G3VnPKIMgfphA4woX8AdS+wMmBW2dber+GTZOCg
-	CXZstMN6msbOWPYtnLm2uox04SpfS2wBGfkXWa26gMS79VGIAB1hFDT9XKh+HNDnnn6yU37n0r5
-	mPu1FgdghJ0Zh0N4z2cuFDErnMUFASF1eoFcQdycM4BZaJJMje5B7XIdJsCxSyBp2sDgEbyMFJ5
-	5k15EO98gPJ94WOrGQq/CJKYkG48CWCPscxu7CYTlhmRQG61JzBpf8I+
-X-Received: by 2002:a05:600c:5565:b0:4bc:200a:b664 with SMTP id 5b1f17b1804b1-4bc279c5cd4mr3478685e9.2.1796928788942;
-        Thu, 10 Dec 2026 10:53:08 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:58ac:63c1:646f:5db9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c66sm3641265e9.3.2026.12.10.10.53.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:53:08 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/2] vsock: Add an experimental BPF loader for the host
-Date: Thu, 10 Dec 2026 19:52:54 +0100
-Message-ID: <20261210185254.555018-3-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210185254.555018-1-stjepan.poljak@gmail.com>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B1D261F0092B;
+	Thu, 10 Dec 2026 18:56:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928991;
+	bh=DKZNO7w9muX0qX6upQVlOdOSLyLxjBrL/x/8HPYH6ts=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jM4ZacHrrJBalHDpEBoDXL+b3/cM49qTvhaqihOWK/qZpK47V5ivYPh08tha9tWFx
+	 J2GmMbqFkGaVl2Jw2vyQsKFcKBoTm+VgGJYiFg0RYnrpcc1dCkBj+hwwqjTokIiRQ/
+	 BLQ8xQqyPCqYhPS8VsppkvfU2pkRdYtz/tYvbozRONHw/YJ/1o5g51D5H/66JGWA8g
+	 KcSV1Rr8mO4GmXSgjUGHrJOLH3hGqV331kQJqR/g+2wPmd0FH4JtF6ebbHNd9QAlnD
+	 2ubTWFSQO+7kMagNcnjO+ihPOtOWPuqD4Zr99J68G3Sl7lZXgn8ieUhYz8n8rWg8/L
+	 oCMgcTmwuPQXQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 11A425227A;
+	Thu, 10 Dec 2026 18:56:30 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -122,499 +79,623 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-tls-rxlist-rmem-v4-1-444a3b8aec19@certik.com>
+X-B4-Tracking: v=1; b=H4sIAOjvGmsC/yWMywrCMBBFf6XM2oG0PhB/RVxM0omNpInMpFIo/
+ XcTXZ7DvWcDZQmscOs2EP4EDTlVOB06cBOlJ2MYK8Nghks/9AZLVJQ1Bi0oM89IZ+/IHq/ek4H
+ 6egv7sP6Kd0hc4PGXutgXu9JabWZJGa1QclNTymksOUdsHvb9Cw7fPSCYAAAA
+X-Change-ID: 20261210-tls-rxlist-rmem-a5fcab38ffa0
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Thu, 10 Dec 2026 18:29:56 +0000
+Subject: [PATCH net v4] tls: charge decrypted records held on rx_list to
+ the socket
+To: netdev@vger.kernel.org
+Cc: John Fastabend <john.fastabend@gmail.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, Vakul Garg <vakul.garg@nxp.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+ security@kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796927464; l=20770;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=BkmOtut4BWe5zR7VkJa0aUQG9KEY415BxUg99bBRP/M=;
+ b=SoLjK3732+y/Dwm/vb6p6C+Xy/j8e6dgYNIQzIQyjXhym9pZQt5m9dBAEpLzI7cjHho4dqY0a
+ gy6TE2fAVhAAYD/5PLd/Yjj/L9woGBDkql1cjj7hXmG5m3amLq/rUEw
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Let the host load BPF programs into this kernel and read their ring
-buffers, to trace the guest from the host with no agent or other
-process in it. At boot, after the late initcalls, so that fentry and
-fexit programs can get their BPF trampolines, and only if the command
-line has bpf_loader.enable=1, a kernel thread connects to the host on
-vsock port 191, or the reserved port bpf_loader.port gives. The host
-sends requests over the connection and the thread answers each in turn:
-a request is a bpf() command, run with kern_sys_bpf() as the kernel's
-own light skeleton loaders do, with the buffers it points to carried
-after the attr, or asks for a ring buffer's physical pages, which the
-host then reads by itself, or closes an fd a bpf() command gave, to
-detach and free what the host loaded. Kernel threads share their file
-table, so the loader keeps track of the fds the host's commands
-created, and closes, or gives the pages of, only those; it holds a
-reference to each ring buffer the host reads until it closes the map's
-fd. The protocol is in include/uapi/linux/vsock_bpf.h.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Tested with Hearth, a Rust VMM whose virtio-vsock device is the host
-end of the connection: it loaded tp_btf, fentry and fexit programs and
-printed what they wrote to their ring buffers.
+MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
+their encrypted TCP skbs. The cleartext skbs have no socket owner, so
+the memory they hold is not charged to the socket, the TCP memory
+counters or the reader's memcg. A single peek with a large length keeps
+decrypting and pinning records while TCP reopens the window for more,
+which can drive a global OOM that kills processes in other cgroups.
 
-Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Charge a newly decrypted skb to the socket when it is retained on
+rx_list. Reject a normal receive reservation if that skb's truesize
+would cross sk_rcvbuf, even if sk_rmem_schedule() could charge more.
+Force one charge for the already decrypted record on failure, then
+stop decrypting. No normal rx_list charge crosses sk_rcvbuf, and only
+one record can be force-charged before repeated peeks stop. A blocking
+MSG_PEEK or MSG_PEEK | MSG_WAITALL can return short at this
+bound while encrypted input remains queued. Later peeks retry the
+reservation, so they can progress once memory becomes available or
+the receive buffer grows; consuming rx_list also clears the forced
+marker.
+
+If forcing that record would take the signed sk_rmem_alloc counter
+past INT_MAX, leave it as the one unowned retained exception. Retry
+charging an unowned list head or tail before any further marked peek
+and stop while it cannot be charged. The marked-peek reservation also
+checks INT_MAX, so the socket counter never wraps from this charge path.
+
+Synchronous readers that consume full records do not retain the
+cleartext skb. With async crypto, normally reserved records can be
+queued briefly before the same call drains them. Stop and drain when
+charged rx_list memory reaches sk_rcvbuf, so a blocking reader does
+not wait for a record that cannot arrive. If a non-peek async record
+cannot be reserved, drain it without forcing and resume the read;
+charge it only if an error leaves it on rx_list. Account bytes copied
+before that retry so a later async error cannot hide them from the
+caller. Reclaim any unused speculative receive reservation on exit.
+
+A failed transient reservation stops decryption immediately, so only
+the newest list tail can be unowned at reader exit. Charge at most that
+one tail if an async error leaves it retained.
+
+Clear the forced marker when splice or read_sock frees the last list
+record, so a later partially retained record starts with fresh state.
+
+tls_sw_splice_read() and tls_sw_read_sock() can also put a newly
+decrypted record back at the head of rx_list after a partial read, so
+charge those insertions too. An skb that was charged when it was first
+retained keeps that charge when it is dequeued and requeued, and is not
+charged again.
+
+Send a TCP window update when charged rx_list memory is released.
+Without this, a reader can drain a peeked list and wait for a zero-window
+probe before the sender resumes. Export __tcp_cleanup_rbuf() for modular
+TLS so it can send this ACK without receive-queue dequeue bookkeeping.
+
+Export sk_forced_mem_schedule() so TLS built as a module can use it,
+and add splice and window-update selftests for retained records. The
+window test drains only retained list bytes with a bounded read, then
+checks the sender's advertised window before decrypting another record.
+
+Fixes: 692d7b5d1f91 ("tls: Fix recvmsg() to be able to peek across multiple records")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- .../admin-guide/kernel-parameters.txt         |  16 +
- include/uapi/linux/vsock_bpf.h                |  78 +++++
- net/vmw_vsock/Kconfig                         |  11 +
- net/vmw_vsock/Makefile                        |   1 +
- net/vmw_vsock/bpf_loader.c                    | 308 ++++++++++++++++++
- 5 files changed, 414 insertions(+)
- create mode 100644 include/uapi/linux/vsock_bpf.h
- create mode 100644 net/vmw_vsock/bpf_loader.c
+Changes in v4:
+- Address Sashiko's receive-buffer finding: reject a normal rx_list
+  charge that would cross sk_rcvbuf, allowing at most one forced record.
+- Guard the signed receive counter at INT_MAX; keep an unchargeable
+  record marked and retry either list end before another peek decrypts.
+- Address Sashiko's persistent-peek finding: recheck capacity and
+  reserve before decrypting after a forced peek; reclaim unused reserve.
+- Address Sashiko's async-reader finding: drain rx_list when its charge
+  reaches sk_rcvbuf instead of waiting for another encrypted record.
+- Address Sashiko's async-retry finding: fold decrypted bytes into
+  copied before retrying, so a later error preserves the first count.
+- Adapt peek_window_update to drain only retained bytes under a receive
+  timeout and check the advertised window before decrypting more data.
+- v3: https://lore.kernel.org/r/20261207-ktls-peek-v3b-v3-1-f66fecf64a8d@certik.com
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd9..9b1973d3bb55 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -673,6 +673,22 @@ Kernel parameters
+Changes in v3:
+- Address the AI review forwarded by Paolo Abeni: bound forced charges
+  across peeks, reopen the TCP window after freeing charged records,
+  and continue async non-peek reads after transient records drain.
+- Export __tcp_cleanup_rbuf() for modular TLS, charge at most the newest
+  unowned tail on async error, and clear the forced marker when splice
+  or read_sock empties the list.
+- Add the peek_window_update selftest.
+
+Changes in v2:
+- Also charge the records that tls_sw_splice_read() and
+  tls_sw_read_sock() put back at the head of rx_list. v1 charged only
+  the recvmsg insertions.
+- Don't charge an skb again when it is requeued with its charge.
+- Add a splice_requeue_rmem test to tools/testing/selftests/net/tls.c.
+
+v2: https://lore.kernel.org/r/20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com
+v1: https://lore.kernel.org/r/20261127-ktls-peek-v1-1-244836f9f89e@certik.com
+
+Tested: net/main a4aecf38d4ea, x86_64 UML with KASAN and memcg.
+- CONFIG_TLS=y and CONFIG_TLS=m built W=1 without new warnings; the
+  module passed modpost, loaded, and passed peek_window_update.
+- The built-in TLS selftest suite passed 991/991, including splice and
+  window cases. No KASAN, BUG or WARNING report occurred.
+- One peek over 2048 one-byte TLS 1.3 records left sk_rmem_alloc at
+  10354688 on v3 and 266277 on v4, with sk_rcvbuf=262144; stock
+  reported 0. With 2 bytes of receive-buffer room, the next record
+  left sk_rmem_alloc=11118 against sk_rcvbuf=6064; the overrun was
+  5054 bytes versus a measured 5056-byte record charge. A repeated
+  peek left both the byte count and charge unchanged.
+- After a zero-window peek, reading only the 81920 retained bytes
+  reopened a 58368-byte sender window in 0 ms.
+- A blocked peek advanced from 147456 to 524288 bytes after SO_RCVBUF
+  increased. A 64 MiB peek/read transfer preserved all data.
+- A root guest set SO_RCVBUFFORCE to report sk_rcvbuf=2147483646;
+  repeated peeks reached 15846752 bytes of sk_rmem_alloc,
+  which stayed positive.
+
+Not covered: the selected UML TLS AEAD was synchronous, so the async
+non-peek path was reviewed from code but not exercised. TLS device
+offload, the in-kernel tls_sw_read_sock() caller and a dedicated
+tcp_mem[2] limit run were not exercised. The 2 GiB counter edge was
+not reachable in the 768 MiB UML guest; its arithmetic was reviewed
+from code.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ include/net/tls.h                 |   1 +
+ net/ipv4/tcp.c                    |   2 +
+ net/tls/tls_sw.c                  | 147 +++++++++++++++++++++++++++---
+ tools/testing/selftests/net/tls.c | 100 ++++++++++++++++++++
+ 4 files changed, 237 insertions(+), 13 deletions(-)
+
+diff --git a/include/net/tls.h b/include/net/tls.h
+index 0b001b8ab1..c89d5a89f0 100644
+--- a/include/net/tls.h
++++ b/include/net/tls.h
+@@ -138,6 +138,7 @@ struct tls_sw_context_rx {
+ 	u8 async_capable:1;
+ 	u8 zc_capable:1;
+ 	u8 reader_contended:1;
++	u8 rx_list_forced:1;
+ 	bool key_update_pending;
+ 	u8 empty_run;
  
- 			See Documentation/bpf/signing.rst
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d..c970a22913 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -925,6 +925,7 @@ void sk_forced_mem_schedule(struct sock *sk, int size)
  
-+	bpf_loader.enable=
-+			[NET] With CONFIG_VSOCK_BPF_LOADER, set to 1 to let
-+			the host load BPF programs into this kernel: at boot,
-+			a kernel thread connects to the host over vsock and
-+			runs the bpf() commands it sends. The host then runs
-+			code in this kernel, so enable it only for a host you
-+			trust.
-+			Default: 0
-+			See include/uapi/linux/vsock_bpf.h
-+
-+	bpf_loader.port=
-+			[NET] The host's vsock port bpf_loader.enable=1
-+			connects to, from 1 to 1023, a range only a privileged
-+			process can bind with vhost-vsock.
-+			Default: 191
-+
- 	bttv.card=	[HW,V4L] bttv (bt848 + bt878 based grabber cards)
- 	bttv.radio=	Most important insmod options are available as
- 			kernel args too.
-diff --git a/include/uapi/linux/vsock_bpf.h b/include/uapi/linux/vsock_bpf.h
-new file mode 100644
-index 000000000000..f0dd87ef824b
---- /dev/null
-+++ b/include/uapi/linux/vsock_bpf.h
-@@ -0,0 +1,78 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+#ifndef _UAPI_LINUX_VSOCK_BPF_H
-+#define _UAPI_LINUX_VSOCK_BPF_H
-+
-+/*
-+ * The vsock BPF loader: the host loads BPF programs into the guest's
-+ * kernel, and reads their ring buffers straight from guest memory.
-+ *
-+ * At boot, the guest kernel connects to the host on VSOCK_BPF_PORT, or
-+ * the port its command line gives, if it enables the loader there. The
-+ * host sends requests and the guest answers each in turn, each message
-+ * a __le32 length and then a struct vsock_bpf_req from the host, or a
-+ * struct vsock_bpf_reply from the guest. The host ends the exchange by
-+ * closing the connection; what it loaded stays loaded, unless it closed
-+ * the fds bpf() gave it.
-+ */
-+
-+#include <linux/types.h>
-+
-+#define VSOCK_BPF_PORT		191
-+
-+/*
-+ * The largest request the guest takes. The loader reads a request whole,
-+ * with MSG_WAITALL, which vsock refuses for a read as large as the
-+ * socket's receive buffer, 256 KiB by default: keep it below that.
-+ */
-+#define VSOCK_BPF_REQ_SIZE	65536
-+
-+/* Run one bpf() command, as the guest kernel itself would. */
-+#define VSOCK_BPF_OP_BPF	1
-+/*
-+ * Get the physical pages of a BPF_MAP_TYPE_RINGBUF map whose fd the
-+ * host's commands created. They stay the map's until the host closes its
-+ * fd, and the host stops reading and writing them before it does.
-+ */
-+#define VSOCK_BPF_OP_RINGBUF	2
-+/*
-+ * Close an fd the host's commands created, which detaches a link and
-+ * frees what nothing else holds. The host stops reading a ring buffer
-+ * before it closes its map's fd.
-+ */
-+#define VSOCK_BPF_OP_CLOSE	3
-+
-+/*
-+ * A buffer an OP_BPF attr points to: its address is put into the attr at
-+ * attr_off, a multiple of 8 within the attr, as a __u64.
-+ */
-+struct vsock_bpf_buf {
-+	__le32 attr_off;
-+	__le32 len;
-+};
-+
-+struct vsock_bpf_req {
-+	__le32 op;
-+	/* OP_BPF: the bpf() command. OP_RINGBUF, OP_CLOSE: the fd. */
-+	__le32 arg;
-+	/*
-+	 * OP_BPF: data has nr_bufs struct vsock_bpf_buf, then attr_size
-+	 * bytes of the union bpf_attr, then the buffers, in order. As with
-+	 * bpf(), the attr may be shorter than the guest's, and longer if
-+	 * the rest is zero.
-+	 */
-+	__le32 attr_size;
-+	__le32 nr_bufs;
-+	__u8 data[];
-+};
-+
-+struct vsock_bpf_reply {
-+	/* What bpf() returned: a new fd, say, or a negative errno. */
-+	__le64 ret;
-+	/*
-+	 * OP_RINGBUF: ret addresses, of the consumer position page, the
-+	 * producer position page and the data pages, in order.
-+	 */
-+	__le64 addrs[];
-+};
-+
-+#endif /* _UAPI_LINUX_VSOCK_BPF_H */
-diff --git a/net/vmw_vsock/Kconfig b/net/vmw_vsock/Kconfig
-index 8e803c4828c4..98d2192e90d5 100644
---- a/net/vmw_vsock/Kconfig
-+++ b/net/vmw_vsock/Kconfig
-@@ -26,6 +26,17 @@ config VSOCKETS_DIAG
+ 	sk_memory_allocated_add(sk, amt);
+ }
++EXPORT_SYMBOL_GPL(sk_forced_mem_schedule);
  
- 	  Enable this module so userspace applications can query open sockets.
+ struct sk_buff *tcp_stream_alloc_skb(struct sock *sk, gfp_t gfp,
+ 				     bool force_schedule)
+@@ -1615,6 +1616,7 @@ void __tcp_cleanup_rbuf(struct sock *sk, int copied)
+ 		tcp_send_ack(sk);
+ 	}
+ }
++EXPORT_SYMBOL_GPL(__tcp_cleanup_rbuf);
  
-+config VSOCK_BPF_LOADER
-+	bool "Let the host load BPF programs over vsock (EXPERIMENTAL)"
-+	depends on VSOCKETS=y && BPF_SYSCALL
-+	help
-+	  At boot, connect to the host on vsock port 191 and run the bpf()
-+	  commands it sends, to let the host trace this kernel: it reads
-+	  the ring buffers of the programs it loads straight from memory.
-+	  It is off unless the kernel command line has bpf_loader.enable=1.
-+	  The host runs code in this kernel, so say N unless you trust
-+	  it. The protocol is experimental.
-+
- config VSOCKETS_LOOPBACK
- 	tristate "Virtual Sockets loopback transport"
- 	depends on VSOCKETS
-diff --git a/net/vmw_vsock/Makefile b/net/vmw_vsock/Makefile
-index 5da74c4a9f1d..d39f68e92b43 100644
---- a/net/vmw_vsock/Makefile
-+++ b/net/vmw_vsock/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_VIRTIO_VSOCKETS) += vmw_vsock_virtio_transport.o
- obj-$(CONFIG_VIRTIO_VSOCKETS_COMMON) += vmw_vsock_virtio_transport_common.o
- obj-$(CONFIG_HYPERV_VSOCKETS) += hv_sock.o
- obj-$(CONFIG_VSOCKETS_LOOPBACK) += vsock_loopback.o
-+obj-$(CONFIG_VSOCK_BPF_LOADER) += bpf_loader.o
+ void tcp_cleanup_rbuf(struct sock *sk, int copied)
+ {
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index 5f02d03a2d..37fbc99074 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -1668,7 +1668,7 @@ static void tls_rx_rec_done(struct tls_sw_context_rx *ctx)
+  * true. Further, the records are removed from the rx_list if it is not a peek
+  * case and the record has been consumed completely.
+  */
+-static int process_rx_list(struct tls_sw_context_rx *ctx,
++static int process_rx_list(struct sock *sk, struct tls_sw_context_rx *ctx,
+ 			   struct msghdr *msg,
+ 			   u8 *control,
+ 			   size_t skip,
+@@ -1679,6 +1679,7 @@ static int process_rx_list(struct tls_sw_context_rx *ctx,
+ 	struct sk_buff *skb = skb_peek(&ctx->rx_list);
+ 	struct tls_msg *tlm;
+ 	ssize_t copied = 0;
++	bool freed = false;
+ 	int err;
  
- vsock-y += af_vsock.o af_vsock_tap.o vsock_addr.o
- vsock-$(CONFIG_BPF_SYSCALL) += vsock_bpf.o
-diff --git a/net/vmw_vsock/bpf_loader.c b/net/vmw_vsock/bpf_loader.c
-new file mode 100644
-index 000000000000..3985b186b207
---- /dev/null
-+++ b/net/vmw_vsock/bpf_loader.c
-@@ -0,0 +1,308 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * vsock BPF loader: lets the host load BPF programs into this kernel, to
-+ * trace it from outside, and read their ring buffers straight from
-+ * memory. At boot, a kernel thread connects to the host and runs the
-+ * bpf() commands it is sent through kern_sys_bpf(), as the kernel's own
-+ * light skeleton loaders do; see include/uapi/linux/vsock_bpf.h.
-+ *
-+ * It is off unless the kernel command line says bpf_loader.enable=1;
-+ * bpf_loader.port chooses another port in the reserved range, which,
-+ * with vhost-vsock, only a privileged process on the host can listen on.
-+ *
-+ * The fds bpf() returns are the kernel thread's, and the host passes
-+ * them back in later commands, and closes them when it is done. What it
-+ * does not close stays loaded. Kernel threads share their file table, so
-+ * the loader keeps track of the fds its commands created, and closes, or
-+ * gives the pages of, only those. It does not check the fds the host
-+ * names inside a bpf() attr.
-+ */
-+
-+#include <linux/bpf.h>
-+#include <linux/delay.h>
-+#include <linux/fdtable.h>
-+#include <linux/kthread.h>
-+#include <linux/moduleparam.h>
-+#include <linux/net.h>
-+#include <linux/overflow.h>
-+#include <linux/slab.h>
-+#include <linux/vm_sockets.h>
-+#include <linux/vsock_bpf.h>
-+#include <linux/xarray.h>
-+#include <net/af_vsock.h>
-+#include <net/net_namespace.h>
-+
-+/* From kernel/bpf/syscall.c; see tools/lib/bpf/skel_internal.h. */
-+int kern_sys_bpf(int cmd, union bpf_attr *attr, unsigned int size);
-+
-+static bool vsock_bpf_enable;
-+module_param_named(enable, vsock_bpf_enable, bool, 0444);
-+MODULE_PARM_DESC(enable, "Connect to the host at boot (default: no)");
-+
-+static uint vsock_bpf_port = VSOCK_BPF_PORT;
-+module_param_named(port, vsock_bpf_port, uint, 0444);
-+MODULE_PARM_DESC(port, "The host's port, 1 to 1023 (default: 191)");
-+
-+/* The host may not be listening yet: try for a few seconds. */
-+#define CONNECT_TRIES		50
-+#define CONNECT_DELAY_MS	100
-+
-+/*
-+ * The fds the host's commands created, each holding xa_mk_value(0), or,
-+ * for a ring buffer whose pages the host reads, its map, with a
-+ * reference that keeps the pages until the host closes the fd.
-+ */
-+static DEFINE_XARRAY(vsock_bpf_fds);
-+
-+static int vsock_bpf_recv(struct socket *sock, void *buf, size_t len)
+ 	while (skip && skb) {
+@@ -1737,6 +1738,7 @@ static int process_rx_list(struct tls_sw_context_rx *ctx,
+ 
+ 		if (!is_peek) {
+ 			__skb_unlink(skb, &ctx->rx_list);
++			freed |= !!skb->sk;
+ 			consume_skb(skb);
+ 		}
+ 
+@@ -1745,6 +1747,8 @@ static int process_rx_list(struct tls_sw_context_rx *ctx,
+ 	err = 0;
+ 
+ out:
++	if (freed)
++		__tcp_cleanup_rbuf(sk, 1);
+ 	return copied ? : err;
+ more:
+ 	if (more)
+@@ -1840,6 +1844,68 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
+ 	release_sock(sk);
+ }
+ 
++static bool tls_rx_list_charge(struct sock *sk, struct tls_sw_context_rx *ctx,
++			       struct sk_buff *skb, bool retain)
 +{
-+	struct kvec iov = { buf, len };
-+	struct msghdr msg = {};
-+	int ret = kernel_recvmsg(sock, &msg, &iov, 1, len, MSG_WAITALL);
++	unsigned int rmem, rcvbuf, size;
++	bool failed, overflow;
 +
-+	return ret == len ? 0 : ret < 0 ? ret : -EPIPE;
-+}
++	if (skb->sk)
++		return false;
 +
-+static int vsock_bpf_send(struct socket *sock, void *buf, size_t len)
-+{
-+	struct kvec iov = { buf, len };
-+	struct msghdr msg = {};
-+	int ret = kernel_sendmsg(sock, &msg, &iov, 1, len);
-+
-+	return ret == len ? 0 : ret < 0 ? ret : -EPIPE;
-+}
-+
-+/*
-+ * Runs the bpf() command, with the buffers that follow the attr in the
-+ * request, whose addresses go into the attr where the request says.
-+ */
-+static long vsock_bpf_run(struct vsock_bpf_req *req, unsigned int len)
-+{
-+	struct vsock_bpf_buf *bufs = (struct vsock_bpf_buf *)req->data;
-+	u32 attr_size = le32_to_cpu(req->attr_size);
-+	u32 nr_bufs = le32_to_cpu(req->nr_bufs);
-+	u8 *end = (u8 *)req + len, *attr_in, *buf;
-+	union bpf_attr attr = {};
-+	u32 i;
-+
-+	if (size_add(array_size(nr_bufs, sizeof(*bufs)), attr_size) >
-+	    end - req->data)
-+		return -EINVAL;
-+	/* The attr follows the descriptors, and the buffers follow it. */
-+	attr_in = (u8 *)&bufs[nr_bufs];
-+	buf = attr_in + attr_size;
-+
-+	/* As with bpf(), fields this kernel does not have must be unset. */
-+	if (attr_size > sizeof(attr) &&
-+	    memchr_inv(attr_in + sizeof(attr), 0, attr_size - sizeof(attr)))
-+		return -E2BIG;
-+	memcpy(&attr, attr_in, min_t(u32, attr_size, sizeof(attr)));
-+
-+	for (i = 0; i < nr_bufs; i++) {
-+		u32 off = le32_to_cpu(bufs[i].attr_off);
-+		u32 buf_len = le32_to_cpu(bufs[i].len);
-+		u64 addr = (unsigned long)buf;
-+
-+		if (off % sizeof(addr) || (u64)off + sizeof(addr) > attr_size ||
-+		    buf_len > end - buf)
-+			return -EINVAL;
-+		if (off + sizeof(addr) > sizeof(attr))
-+			return -E2BIG;
-+		memcpy((u8 *)&attr + off, &addr, sizeof(addr));
-+		buf += buf_len;
++	rmem = atomic_read(&sk->sk_rmem_alloc);
++	rcvbuf = READ_ONCE(sk->sk_rcvbuf);
++	size = skb->truesize;
++	overflow = size > INT_MAX || rmem > INT_MAX - size;
++	failed = overflow || rmem >= rcvbuf || size > rcvbuf - rmem ||
++		 !sk_rmem_schedule(sk, skb, size);
++	if (failed) {
++		if (retain) {
++			ctx->rx_list_forced = 1;
++			if (overflow)
++				return true;
++			sk_forced_mem_schedule(sk, size);
++		} else {
++			return true;
++		}
 +	}
-+	return kern_sys_bpf(le32_to_cpu(req->arg), &attr, sizeof(attr));
++	skb_set_owner_r(skb, sk);
++	return failed;
 +}
 +
-+/* Keeps track of the fd a bpf() command created, if it did. */
-+static long vsock_bpf_own(u32 cmd, long fd)
++static bool tls_rx_list_add(struct sock *sk, struct tls_sw_context_rx *ctx,
++			    struct sk_buff *skb, bool head, bool retain)
 +{
-+	int err;
++	bool failed = tls_rx_list_charge(sk, ctx, skb, retain);
 +
-+	switch (cmd) {
-+	case BPF_MAP_CREATE:
-+	case BPF_MAP_GET_FD_BY_ID:
-+	case BPF_PROG_LOAD:
-+	case BPF_BTF_LOAD:
-+	case BPF_LINK_CREATE:
-+	case BPF_RAW_TRACEPOINT_OPEN:
-+		break;
-+	default:
-+		return fd;
-+	}
-+	if (fd < 0)
-+		return fd;
-+	err = xa_err(xa_store(&vsock_bpf_fds, fd, xa_mk_value(0), GFP_KERNEL));
-+	if (err) {
-+		close_fd(fd);
-+		return err;
-+	}
-+	return fd;
++	if (head)
++		__skb_queue_head(&ctx->rx_list, skb);
++	else
++		__skb_queue_tail(&ctx->rx_list, skb);
++
++	return failed;
 +}
 +
-+/*
-+ * Gives the physical addresses of a ring buffer's pages, in the order of
-+ * its mmap(), in a reply of its own, as long as they need. The map
-+ * reference is kept, so that the pages stay while the host reads them,
-+ * until it closes the map's fd.
-+ */
-+static long vsock_bpf_ringbuf(int fd, struct vsock_bpf_reply **replyp,
-+			      u32 *reply_len)
++static void tls_rx_list_charge_tail(struct sock *sk, struct tls_sw_context_rx *ctx)
 +{
-+	struct vsock_bpf_reply *reply = NULL;
-+	struct page **pages = NULL;
-+	struct bpf_map *map;
-+	void *old;
-+	int i, n;
++	struct sk_buff *skb = skb_peek_tail(&ctx->rx_list);
 +
-+	if (!xa_load(&vsock_bpf_fds, fd))
-+		return -EBADF;
-+	map = bpf_map_get(fd);
-+	if (IS_ERR(map))
-+		return PTR_ERR(map);
-+	/* A map that gives its pages has a fixed number of them. */
-+	n = bpf_map_get_pages(map, NULL, 0);
-+	if (n < 0)
-+		goto err;
-+	pages = kvmalloc_array(n, sizeof(*pages), GFP_KERNEL);
-+	reply = kvmalloc(struct_size(reply, addrs, n), GFP_KERNEL);
-+	if (!pages || !reply) {
-+		n = -ENOMEM;
-+		goto err;
-+	}
-+	bpf_map_get_pages(map, pages, n);
-+	old = xa_store(&vsock_bpf_fds, fd, map, GFP_KERNEL);
-+	if (xa_is_err(old)) {
-+		n = xa_err(old);
-+		goto err;
-+	}
-+	/* Asked again: keep one reference. */
-+	if (old && !xa_is_value(old))
-+		bpf_map_put(old);
-+
-+	for (i = 0; i < n; i++)
-+		reply->addrs[i] = cpu_to_le64(page_to_phys(pages[i]));
-+	kvfree(pages);
-+	*replyp = reply;
-+	*reply_len = struct_size(reply, addrs, n);
-+	return n;
-+err:
-+	kvfree(reply);
-+	kvfree(pages);
-+	bpf_map_put(map);
-+	return n;
++	if (skb && !skb->sk)
++		tls_rx_list_charge(sk, ctx, skb, true);
 +}
 +
-+/*
-+ * Closes an fd the host's commands created, and drops the reference kept
-+ * on a ring buffer's map. No other: the kernel threads share their file
-+ * table.
-+ */
-+static long vsock_bpf_close(int fd)
++static void tls_rx_list_free(struct sock *sk, struct tls_sw_context_rx *ctx,
++			     struct sk_buff *skb)
 +{
-+	void *entry = xa_erase(&vsock_bpf_fds, fd);
++	bool charged = !!skb->sk;
 +
-+	if (!entry)
-+		return -EBADF;
-+	if (!xa_is_value(entry))
-+		bpf_map_put(entry);
-+	return close_fd(fd);
++	consume_skb(skb);
++	if (charged)
++		__tcp_cleanup_rbuf(sk, 1);
++	if (skb_queue_empty(&ctx->rx_list))
++		ctx->rx_list_forced = 0;
 +}
 +
-+static void vsock_bpf_serve(struct socket *sock, struct vsock_bpf_req *req)
+ int tls_sw_recvmsg(struct sock *sk,
+ 		   struct msghdr *msg,
+ 		   size_t len,
+@@ -1861,6 +1927,7 @@ int tls_sw_recvmsg(struct sock *sk,
+ 	bool is_peek = flags & MSG_PEEK;
+ 	bool rx_more = false;
+ 	bool released = true;
++	bool async_retry = false;
+ 	bool zc_capable;
+ 
+ 	if (unlikely(flags & MSG_ERRQUEUE))
+@@ -1876,12 +1943,15 @@ int tls_sw_recvmsg(struct sock *sk,
+ 		goto end;
+ 
+ 	/* Process pending decrypted records. It must be non-zero-copy */
+-	err = process_rx_list(ctx, msg, &control, 0, len, is_peek, &rx_more);
++	err = process_rx_list(sk, ctx, msg, &control, 0, len, is_peek,
++			      &rx_more);
+ 	if (err < 0)
+ 		goto end;
+ 
+ 	/* process_rx_list() will set @control if it processed any records */
+ 	copied = err;
++	if (skb_queue_empty(&ctx->rx_list))
++		ctx->rx_list_forced = 0;
+ 	if (len <= copied || rx_more ||
+ 	    (control && control != TLS_RECORD_TYPE_DATA))
+ 		goto end;
+@@ -1891,6 +1961,7 @@ int tls_sw_recvmsg(struct sock *sk,
+ 
+ 	zc_capable = !is_kvec && !is_peek && ctx->zc_capable;
+ 	decrypted = 0;
++recv_again:
+ 	while (len && (decrypted + copied < target || tls_strp_msg_ready(ctx))) {
+ 		struct tls_decrypt_arg darg;
+ 		int to_decrypt, chunk;
+@@ -1904,6 +1975,32 @@ int tls_sw_recvmsg(struct sock *sk,
+ 
+ 		rxm = strp_msg(tls_strp_msg(ctx));
+ 		tlm = tls_msg(tls_strp_msg(ctx));
++		if (is_peek && ctx->rx_list_forced) {
++			struct sk_buff *head = skb_peek(&ctx->rx_list);
++			struct sk_buff *tail = skb_peek_tail(&ctx->rx_list);
++			unsigned int reserve, rmem;
++
++			if (head && !head->sk) {
++				tls_rx_list_charge(sk, ctx, head, true);
++				if (!head->sk)
++					goto recv_end;
++			}
++			if (tail && !tail->sk) {
++				tls_rx_list_charge(sk, ctx, tail, true);
++				if (!tail->sk)
++					goto recv_end;
++			}
++
++			reserve = max_t(unsigned int, tls_strp_msg(ctx)->truesize,
++					SKB_TRUESIZE(0) + PAGE_SIZE +
++					PAGE_ALIGN(rxm->full_len));
++			rmem = atomic_read(&sk->sk_rmem_alloc);
++
++			if (rmem >= (unsigned int)READ_ONCE(sk->sk_rcvbuf) ||
++			    reserve > INT_MAX || rmem > INT_MAX - reserve ||
++			    !__sk_rmem_schedule(sk, reserve, false))
++				goto recv_end;
++		}
+ 
+ 		to_decrypt = rxm->full_len - prot->overhead_size;
+ 
+@@ -1937,7 +2034,7 @@ int tls_sw_recvmsg(struct sock *sk,
+ 			DEBUG_NET_WARN_ON_ONCE(darg.zc);
+ 			tls_rx_rec_done(ctx);
+ put_on_rx_list_err:
+-			__skb_queue_tail(&ctx->rx_list, darg.skb);
++			tls_rx_list_add(sk, ctx, darg.skb, false, true);
+ 			goto recv_end;
+ 		}
+ 
+@@ -1967,7 +2064,16 @@ int tls_sw_recvmsg(struct sock *sk,
+ put_on_rx_list:
+ 				decrypted += chunk;
+ 				len -= chunk;
+-				__skb_queue_tail(&ctx->rx_list, skb);
++				if (tls_rx_list_add(sk, ctx, skb, false,
++						    !async || is_peek)) {
++					async_retry = async && !is_peek;
++					goto recv_end;
++				}
++				if (atomic_read(&sk->sk_rmem_alloc) >=
++				    READ_ONCE(sk->sk_rcvbuf)) {
++					async_retry = async && !is_peek;
++					goto recv_end;
++				}
+ 				if (unlikely(control != TLS_RECORD_TYPE_DATA))
+ 					break;
+ 				continue;
+@@ -2021,19 +2127,34 @@ int tls_sw_recvmsg(struct sock *sk,
+ 
+ 		/* Drain records from the rx_list & copy if required */
+ 		if (is_peek)
+-			err = process_rx_list(ctx, msg, &control, copied + peeked,
++			err = process_rx_list(sk, ctx, msg, &control,
++					      copied + peeked,
+ 					      decrypted - peeked, is_peek, NULL);
+ 		else
+-			err = process_rx_list(ctx, msg, &control, 0,
++			err = process_rx_list(sk, ctx, msg, &control, 0,
+ 					      async_copy_bytes, is_peek, NULL);
+ 
+ 		/* we could have copied less than we wanted, and possibly nothing */
+ 		decrypted += max(err, 0) - async_copy_bytes;
++		if (async_retry && err >= 0 && len &&
++		    decrypted + copied < target &&
++		    skb_queue_empty(&ctx->rx_list)) {
++			copied += decrypted;
++			decrypted = 0;
++			async_retry = false;
++			async = false;
++			async_copy_bytes = 0;
++			goto recv_again;
++		}
+ 	}
+ 
+ 	copied += decrypted;
+ 
+ end:
++	sk_mem_reclaim(sk);
++	tls_rx_list_charge_tail(sk, ctx);
++	if (skb_queue_empty(&ctx->rx_list))
++		ctx->rx_list_forced = 0;
+ 	tls_rx_reader_unlock(sk, ctx);
+ 	return copied ? : err;
+ }
+@@ -2098,7 +2219,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 		if (rxm->full_len)
+ 			break;
+ 
+-		consume_skb(skb);
++		tls_rx_list_free(sk, ctx, skb);
+ 	}
+ 
+ 	chunk = min_t(unsigned int, rxm->full_len, len);
+@@ -2112,14 +2233,14 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 		goto splice_requeue;
+ 	}
+ 
+-	consume_skb(skb);
++	tls_rx_list_free(sk, ctx, skb);
+ 
+ splice_read_end:
+ 	tls_rx_reader_unlock(sk, ctx);
+ 	return copied ? : err;
+ 
+ splice_requeue:
+-	__skb_queue_head(&ctx->rx_list, skb);
++	tls_rx_list_add(sk, ctx, skb, true, true);
+ 	goto splice_read_end;
+ }
+ 
+@@ -2196,7 +2317,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
+ 		 * here instead.
+ 		 */
+ 		if (rxm->full_len == 0) {
+-			consume_skb(skb);
++			tls_rx_list_free(sk, ctx, skb);
+ 			continue;
+ 		}
+ 
+@@ -2210,9 +2331,9 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
+ 		if (used < rxm->full_len) {
+ 			rxm->offset += used;
+ 			rxm->full_len -= used;
+-			__skb_queue_head(&ctx->rx_list, skb);
++			tls_rx_list_add(sk, ctx, skb, true, true);
+ 		} else {
+-			consume_skb(skb);
++			tls_rx_list_free(sk, ctx, skb);
+ 		}
+ 	}
+ 
+@@ -2221,7 +2342,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
+ 	return copied ? : err;
+ 
+ read_sock_requeue:
+-	__skb_queue_head(&ctx->rx_list, skb);
++	tls_rx_list_add(sk, ctx, skb, true, true);
+ 	goto read_sock_end;
+ }
+ 
+diff --git a/tools/testing/selftests/net/tls.c b/tools/testing/selftests/net/tls.c
+index 59e403b5f1..6891514188 100644
+--- a/tools/testing/selftests/net/tls.c
++++ b/tools/testing/selftests/net/tls.c
+@@ -14,6 +14,7 @@
+ #include <linux/tls.h>
+ #include <linux/tcp.h>
+ #include <linux/socket.h>
++#include <linux/sock_diag.h>
+ 
+ #include <sys/epoll.h>
+ #include <sys/types.h>
+@@ -109,6 +110,15 @@ static void memrnd(void *s, size_t n)
+ 		*byte++ = rand();
+ }
+ 
++static __u32 get_rmem(struct __test_metadata *_metadata, int fd)
 +{
-+	struct vsock_bpf_reply ret_only, *reply;
-+	__le32 len;
-+	u32 n, reply_len;
-+	long ret;
-+	int err;
++	__u32 meminfo[SK_MEMINFO_VARS] = {};
++	socklen_t len = sizeof(meminfo);
 +
-+	/* Until the host closes the connection, or sends garbage. */
-+	while (!vsock_bpf_recv(sock, &len, sizeof(len))) {
-+		n = le32_to_cpu(len);
-+		if (n < sizeof(*req) || n > VSOCK_BPF_REQ_SIZE ||
-+		    vsock_bpf_recv(sock, req, n))
-+			return;
-+
-+		/* Only OP_RINGBUF replies with more than ret. */
-+		reply = &ret_only;
-+		reply_len = sizeof(*reply);
-+		if (le32_to_cpu(req->op) == VSOCK_BPF_OP_BPF)
-+			ret = vsock_bpf_own(le32_to_cpu(req->arg),
-+					    vsock_bpf_run(req, n));
-+		else if (le32_to_cpu(req->op) == VSOCK_BPF_OP_RINGBUF)
-+			ret = vsock_bpf_ringbuf(le32_to_cpu(req->arg), &reply,
-+						&reply_len);
-+		else if (le32_to_cpu(req->op) == VSOCK_BPF_OP_CLOSE)
-+			ret = vsock_bpf_close(le32_to_cpu(req->arg));
-+		else
-+			ret = -EOPNOTSUPP;
-+		reply->ret = cpu_to_le64(ret);
-+
-+		len = cpu_to_le32(reply_len);
-+		err = vsock_bpf_send(sock, &len, sizeof(len)) ?:
-+		      vsock_bpf_send(sock, reply, reply_len);
-+		if (reply != &ret_only)
-+			kvfree(reply);
-+		if (err)
-+			return;
-+	}
++	EXPECT_EQ(getsockopt(fd, SOL_SOCKET, SO_MEMINFO, meminfo, &len), 0);
++	return meminfo[SK_MEMINFO_RMEM_ALLOC];
 +}
 +
-+static int vsock_bpf_thread(void *unused)
+ static void ulp_sock_pair(struct __test_metadata *_metadata,
+ 			  int *fd, int *cfd, bool *notls)
+ {
+@@ -889,6 +899,96 @@ TEST_F(tls, splice_to_pipe)
+ 	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
+ }
+ 
++TEST_F(tls, splice_requeue_rmem)
 +{
-+	struct sockaddr_vm addr = {
-+		.svm_family = AF_VSOCK,
-+		.svm_cid = VMADDR_CID_HOST,
-+		.svm_port = vsock_bpf_port,
-+	};
-+	struct vsock_bpf_req *req;
-+	struct socket *sock;
-+	int i, err = 0;
++	__u32 rmem_before, rmem_first, rmem_second;
++	int send_len = TLS_PAYLOAD_MAX_LEN;
++	char mem_send[TLS_PAYLOAD_MAX_LEN];
++	char mem_recv[TLS_PAYLOAD_MAX_LEN];
++	int p[2];
 +
-+	/* Nothing does DMA from it: it may be anywhere. */
-+	req = kvmalloc(VSOCK_BPF_REQ_SIZE, GFP_KERNEL);
-+	if (!req)
-+		goto out;
++	if (self->notls)
++		SKIP(return, "no TLS support");
 +
-+	for (i = 0; i < CONNECT_TRIES; i++) {
-+		err = sock_create_kern(&init_net, AF_VSOCK, SOCK_STREAM, 0, &sock);
-+		if (err)
-+			goto out;
-+		err = kernel_connect(sock, (struct sockaddr_unsized *)&addr,
-+				     sizeof(addr), 0);
-+		if (!err)
++	memrnd(mem_send, sizeof(mem_send));
++	ASSERT_GE(pipe(p), 0);
++	rmem_before = get_rmem(_metadata, self->cfd);
++
++	ASSERT_EQ(send(self->fd, mem_send, send_len, 0), send_len);
++	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
++	ASSERT_EQ(read(p[0], mem_recv, 1), 1);
++	rmem_first = get_rmem(_metadata, self->cfd);
++	EXPECT_GE(rmem_first, rmem_before + send_len);
++
++	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
++	ASSERT_EQ(read(p[0], mem_recv + 1, 1), 1);
++	rmem_second = get_rmem(_metadata, self->cfd);
++	TH_LOG("rmem before=%u first=%u second=%u",
++	       rmem_before, rmem_first, rmem_second);
++	EXPECT_EQ(rmem_second, rmem_first);
++
++	ASSERT_EQ(recv(self->cfd, mem_recv + 2, send_len - 2, MSG_WAITALL),
++		  send_len - 2);
++	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
++	EXPECT_EQ(get_rmem(_metadata, self->cfd), rmem_before);
++
++	close(p[0]);
++	close(p[1]);
++}
++
++TEST_F(tls, peek_window_update)
++{
++	char send_buf[TLS_PAYLOAD_MAX_LEN] = {};
++	char peek_buf[512 * 1024];
++	struct tcp_info info = {};
++	struct timeval tv = { .tv_usec = 250000 };
++	__u32 rmem_before, rmem_after;
++	socklen_t info_len;
++	ssize_t peeked = 0;
++	int rcvbuf = 147456;
++	int i;
++
++	if (self->notls)
++		SKIP(return, "no TLS support");
++
++	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_RCVBUF,
++			     &rcvbuf, sizeof(rcvbuf)), 0);
++	for (i = 0; i < 32; i++)
++		ASSERT_EQ(send(self->fd, send_buf, sizeof(send_buf), 0),
++			  sizeof(send_buf));
++
++	for (i = 0; i < 5000; i++) {
++		peeked = recv(self->cfd, peek_buf, sizeof(peek_buf) - 1,
++			      MSG_PEEK | MSG_DONTWAIT);
++		info_len = sizeof(info);
++		ASSERT_EQ(getsockopt(self->fd, IPPROTO_TCP, TCP_INFO,
++				     &info, &info_len), 0);
++		if (!info.tcpi_snd_wnd && info.tcpi_backoff >= 2)
 +			break;
-+		sock_release(sock);
-+		msleep(CONNECT_DELAY_MS);
++		usleep(1000);
 +	}
-+	if (err) {
-+		pr_info("vsock-bpf: no loader on the host's port %u (%d)\n",
-+			vsock_bpf_port, err);
-+		goto out;
++	ASSERT_LT(i, 5000);
++	ASSERT_GT(peeked, 0);
++	rmem_before = get_rmem(_metadata, self->cfd);
++	ASSERT_GE(rmem_before, sizeof(send_buf));
++	ASSERT_GT(info.tcpi_notsent_bytes, 0);
++	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_RCVTIMEO,
++			     &tv, sizeof(tv)), 0);
++	ASSERT_EQ(recv(self->cfd, peek_buf, peeked, MSG_WAITALL), peeked);
++	rmem_after = get_rmem(_metadata, self->cfd);
++	for (i = 0; i < 250; i++) {
++		info_len = sizeof(info);
++		ASSERT_EQ(getsockopt(self->fd, IPPROTO_TCP, TCP_INFO,
++				     &info, &info_len), 0);
++		if (info.tcpi_snd_wnd)
++			break;
++		usleep(1000);
 +	}
-+
-+	vsock_bpf_serve(sock, req);
-+	sock_release(sock);
-+out:
-+	kvfree(req);
-+	return 0;
++	TH_LOG("peeked=%zd rmem before=%u after=%u sender window=%u wait=%d ms",
++	       peeked, rmem_before, rmem_after, info.tcpi_snd_wnd, i);
++	EXPECT_LT(i, 250);
 +}
 +
-+/*
-+ * After the late initcalls: fentry and fexit programs attach through a
-+ * BPF trampoline, and the x86 JIT sizes trampolines in a page it
-+ * allocates in a late initcall.
-+ */
-+static int __init vsock_bpf_init(void)
-+{
-+	if (!vsock_bpf_enable)
-+		return 0;
-+	if (!vsock_bpf_port || vsock_bpf_port > LAST_RESERVED_PORT) {
-+		pr_err("vsock-bpf: port %u is not in 1..%u\n", vsock_bpf_port,
-+		       LAST_RESERVED_PORT);
-+		return -EINVAL;
-+	}
-+	return PTR_ERR_OR_ZERO(kthread_run(vsock_bpf_thread, NULL, "vsock-bpf"));
-+}
-+late_initcall_sync(vsock_bpf_init);
+ /* The socket's O_NONBLOCK governs the record wait, as on a plain TCP
+  * socket, even without SPLICE_F_NONBLOCK.
+  */
 -- 
-2.53.0
+2.43.0
+
 
