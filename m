@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938747;
-	b=DJ6TwpdR0T3GiJG9MxkQfeqeT0xHWF7FYvvj1wx6CCb9ausvm2VvRKnHZJgHGimXxl47
-	 zWsktfSXac1oKUBZEoBSiBKqFCztWdoUqiyzr+IKWqxWMcUbv/swiwdpHcPF9DmhvvByP
-	 mZowDKNWp5NcP5l9+eAsg0FdazwqJzFN+RdJh/UrPSIarMcDr1nkkaU1dwi+HnsTYkNrS
-	 qZ/E1N+yf6TidAQZGQlMmMnmCxRpNsKS2Uc/dlXIzxqOqQvkOvkbp3CqlmnjEqyedg0NF
-	 skTOtHt6pkeUZBST/3mWLbAFms98OU2f6bLoH4/gDzsS87BqeyJmWPkSzYsnECTdQeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938747;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1HxIRvIxMojgMNbEn/Eqcm9Og4X9HYWcbOo+K+oxr78=;
-	b=p8w/Vm8QK/BKb1Tlt2vDVoKuwr0AZICn/wQXuD9xtCny13De+C7j44fpTPKvyffEHYFq
-	 OXfuhoSIKO/pNnx87GJon+bCPlIJS3HVgzxt3eVpqtoUdx2qoPqd8MgdDmj1XqJDFYp2P
-	 ubv5Pga8vLIBXaRqYZZz4VncRjJd+scB2pTBDNZ5xNHdKHC9SzTZvhLKf5zwHIuZ5tSZs
-	 p86GK2RFCfv0QJr0Uj1X94/rqccl1zqNN2FITsqw3q5Y0XZwWBawjmHyQlt44BOsdeQ/d
-	 tfuuBsvBccyYB/yHnixx0LKUTI/wAaDQpvVwPy9IjwHJhfj0PdgUwlWoE8jXt7fNBbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tucc/RHt";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796938913;
+	b=zkOMk7iT2fsz6UkmoxOmTZ1+b8bWdw2z/BXCnS/DOikc0fBqQ35VGjlDQeR4WvnAkpUX
+	 C+oc3mkWG7YvjlFCEEspfL46trhcHTRM7B731x9zCJI5xBdyGdVkPdVneHY2hiG7wB47z
+	 LebrYm6BSPJyB6C1phv7xRv273fu4hqPAwiOt0lBoG5Ctwqu3Fb+OXi0EialTgs+LGW0g
+	 CP/7oy7n/j4wizQBRTmINO9Tnss+/c6EzZj5EhKQzJXxy7GJYeyGN9sLPlNfUKcqUT2bE
+	 WoNTDmeq/MviFGSJqtObo598oYFy7Hhe0MW8bB6h1kQNUtCUg1Lk7rs7L2EheKW49+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938913;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
+	b=0TbIzbYvmqgzXQvg/wGiC21M2O0xd/5dl8ikuSdYr/kXQWpex/5eUu5QN7uI+ClJaAbk
+	 JbNX83mBKaD8VV1w4PZpta+tKZHF/mwQWYCLwy0wGtfrfCvkGOP2G6eqhWH5krbaXco3f
+	 LegyQdmSt/NxqDd7hrwCm2EboM+wN1yp6yowC9U+rJhyHuCgSEU2qPOjApiSK5V5Dyvgo
+	 2VIAEKl6XifVIdqQjyu16iFWrfWDDm6im/D1DvsGfkVlqWZvr3Sm0z62gVxMmarYzw9EC
+	 YYRHAdJmKVxF83oVL5MXW7ENj6yXgfMW8vqd4khHegBgz+I/uV7KHNz0uAX0m9IsEow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZgygkWbR;
+	arc=fail smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9030606A68C;
-	Thu, 10 Dec 2026 21:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4551606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4551606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tucc/RHt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EFC1F00A06;
-	Thu, 10 Dec 2026 21:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938746;
-	bh=1HxIRvIxMojgMNbEn/Eqcm9Og4X9HYWcbOo+K+oxr78=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tucc/RHtCNI2q5D0ScfZ1Ls4xPrfMf5HjBVg9HoDJ66DG5KwTT+hk6pt6/anDXBut
-	 g6bzCJnXzuPfhKtXG5akMxC4YYJf7omGjpRZ51vUIbWeOtC1q226fY087kYuwsp4xp
-	 ETNmAaDznc6kuqWx/y1oBTzO2qqrugWHvWY00v5rfqun3VrnVxWyR+5ELk1L+ZLQ/j
-	 2y2PyVD5TAAhiPeS1kEGZkfP1ywHJNZETSQCl/LHmVx3og8ODIbVJKu42VV4DXUody
-	 g5JIqHGqJ5/8eBh3uJmYL+Pv3pFpVkXwXdlgH3GseM/MgyVjY96cEXcxlHpe+VsMrS
-	 PgsLYmieECzJA==
-Subject: Re: [PATCH net v11 2/3] net: hsr: detect transmit recursion
-From: netdev-bot+sashiko@kernel.org
-To: xiexinet@gmail.com
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
- qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
- bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
- liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
- lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-Date: Thu, 10 Dec 2026 21:39:04 +0000
-Message-ID: <179693874458.3148.13482043038921596155@kernel.org>
-In-Reply-To: <20261207213652.1989-3-xiexinet@gmail.com>
-References: <20261207213652.1989-3-xiexinet@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZgygkWbR
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b869ea8224so3707a12.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 13:41:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796938911; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i89SZT+KWcvI4IMfaiuNLFJq4uZBiFL0xOArs8ejeubE/WOvY+43Ha9A0UAtOY7Btm
+         Pf0AWTbo5U3q7hQHgL4IKbwGP/ToYpzpu5B/nv2I0s1ynzqVsdLPK+yPW8DVlOp5bsco
+         2QZ/PPQe3/V7V8k8NcVeZspOcBxbXK/AOOi8i0LBXgPArROVzwKrVipJeBF8DNzFJqNk
+         +hITXW/nceBEQ6zUO8Ta6gMPfvdvyhU3l96FoYZrjkV7oJiBWjlXMXmm0ELhL0osC9+o
+         j4UkEKCuHt36GXG6whEM9NJba8Y3r3nvwZbHvL91PNdD7fTH8OCZk8R0rzTgcEtqCsUS
+         NrRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
+        fh=yHDbjWRd1DBRrVSkD0J63nNibGPiwGxs1zecMdDE5cE=;
+        b=UhwZSD+rdu9qJiL/nxgotqoYMoqvPpa9oETEOn2m8qF83dXeAEZQwjD52gTKvoWTAp
+         WGcifEMG23bMjxTqT1ZrKCKf8n6cqkDtvQBhVfiETyHhOJBPxUPmfm2iE1eJNx3sPzCn
+         iW9X6i+HivUivBokVKtTTZsC0/RyhgEiUxlyvNWbH20nbxQ3scWH0eFch3HT8h7oSwHY
+         50NHmGqU8dPXi9GBGxiGOyQzEA/tUUUALvUD8+VQV33J1R6i75XzAN+NBfVWakpRzi/8
+         kH/swyn1JWT485ETgsj5nRFheD50zMu3WCmc9aDOcz1v7Y5cXVaucdCCykWK6nSfMbjB
+         7N5w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796938911; x=1797543711; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
+        b=ZgygkWbRBoqcP7U7V8zook+XOB7HFJEZvrXgXD8LDhfv815n5K6OflbVrhtc0u5eUL
+         13Vtn+tQEPAjP5wXPfUaweYhyPwdqDgE5C7G7QY71jZJzZGYGJM0+AJcJAQf6Rk/LKLS
+         E1l2Ol5lX3e7TNZ0aO1vdOV/c3u4W0wk9hxMiC83jmy8JyvsvcxWO69B2nD8nTaQcn7P
+         IB39F6AQUj7AtPBGYZdG3Qcbj9Akqu9c9fvTJcW9ILPcQtX0pktmfvD8PmpAdvLd+2f8
+         9YcZ2aeLXzQ/Pto3MVR1WVPNVZgk/jjDN+mjxahPEnhEaeBZvPhzxqsaaL81aJ9vGHeD
+         AYpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938911; x=1797543711;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
+        b=IPjd0n9pBm3+MXXYDWE7Yl9sNhWo+ULCdm0/fKx/8c5r3P5yBZl5qcp2crv+Ofr32F
+         WQ5/hJqLTVIK+KNvCgi4pUE5CIohIbpS2mVstXJh938vZYeSTBetkAfE706L1EFjyqYI
+         NRFiPwUjaCOBkRNSrMPHE5TAl932INmsITL1YTNU4ea4sn6epYhht/92/ucWHACjU/Kj
+         UuhRQ0TPci8ES0CcRb5Wc6WCe6AgW/hSIo7OVus2wTv2aBJSm3GDdq32qtf6jKMZeZoZ
+         M3yomr3+IAh3O7bHqnWfK1HLiCrz1CoAiMt5kKskZLwOw+sj/tf27HdLpqf+hb0/0OFV
+         PzrA==
+X-Gm-Message-State: AB4q+uHbm+VfoEH+oeurBIwsq9s7a285q7thRwCTQwUMUzgj/QlwU03r
+	GaaLULu3IPDbJc5lxs2sfKKBjYHB2gBTfCmI6rrF7KnA8eM9CKQeRTKgaIMACvLfkN0RCDjKcT7
+	iAmpb0KnqBOAkMM5rOyBXyO7/KVtJbgq/5c8t0KxO
+X-Gm-Gg: AZFdTZev3p9FaJ1/gayH3d7RHxbARjzX3CLZnooIE/fneNfOxeGAnqtal+Uy1Cp7HHz
+	FcTGJzetBxdLG4XECmFHDdi8vzg6ZtLSie1XyGEPoHqPBwAeZana3hhxt9VZof6qzYWnEFdHyUk
+	5Jd7RoEfFCU5DsI5W0nnPva1klwAZnXquFBMwkOlDU6+pUPH0cvh8AxSrKwcW/IWOrQ1A84OHLa
+	n6RXcOIYknffdYyPSwoOxb6bpoCC3mDJzk2wT1GcMGh2EzIgPdLwfbn+SJEgwKnrC714A8hxWXS
+	9liMf1gRxW/aV/VMDzzp7//2XDjDN/sGC2/so1vXrHa44N3frhCJ9Mku7rhRqAh+1XnBBqGQ/RP
+	yUpwCJeFZZEaZdutWWQ2qZ3tx/8rUcJlyTZINXvbMTAdsZ4ResoZpuH2EVX9mIVZiwVfBJ354NU
+	BkPJkZJzSOl1z9MXzpnv5WR/B7V1H88zIhAnMzAOfsdGBOEvur4dXEE6cv35muLqXyeVvR3A==
+X-Received: by 2002:a05:6402:2387:b0:6a6:7385:3eac with SMTP id
+ 4fb4d7f45d1cf-6c17baaf704mr11391a12.11.1796938910576; Thu, 10 Dec 2026
+ 13:41:50 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,197 +103,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261204231030.3815575-1-almasrymina@google.com>
+ <20261204231030.3815575-4-almasrymina@google.com> <db7a3eec-eba4-4d51-9eb9-94433a27bc2e@nvidia.com>
+In-Reply-To: <db7a3eec-eba4-4d51-9eb9-94433a27bc2e@nvidia.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 13:41:39 -0800
+X-Gm-Features: Aa3M54oabIsS9GgUQbXah7XcrdKCt-EBjBMzuDe0GxjRSInyhG95DeJOrdZgDoc
+Message-ID: <CAHS8izNkQVLAY5rvYJogdZJr=8sx5xC-69Br7ad09TVS-JT6iQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v5 3/6] net: devmem: resolve leased RX queues to
+ physical device on bind
+To: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
+	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
+	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Wed, Dec 9, 2026 at 11:38 AM Dragos Tatulea <dtatulea@nvidia.com> wrote:
+>
+> Could this patch be split in smaller parts?
 
-Low priority / nit picks for your consideration:
+Sorry I don't see how to do it. Most of the patch is adding the 1
+helper and integrating it. I don't see how to split the helper and/or
+not hit the -Wunused-function warning. Do you have a concrete
+suggestion?
 
-- [Low] Concern: hsr_seqnr_lock() acquires seqnr_lock conditionally and
-  hsr_seqnr_unlock() releases it, with no __cond_acquires/__releases…
+But I can slim down the diff here per your comments below.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the new per-
-  CPU/per-task mark does not cover it: hsr->seqnr_lock is still held…
-- [Medium] This problem wasn't introduced by this patch, but: in
-  send_prp_supervision_frame() (net/hsr/hsr_device.c), *interval is…
+> > +                   net_devmem_dmabuf_binding_unmap(binding);
+> > +                   WRITE_ONCE(binding->dev, NULL);
+> > +           }
+> >     }
+> This is a big diff. If you'd use if (!READ_ONCE(...)) goto out it would slim things down.
 
---
+Good call, will switch to `if (!READ_ONCE(binding->dev)) goto out;` in v6.
 
-net: hsr: detect transmit recursion
+> > +           *phys_bitmap_out = rxq_bitmap;
+> > +           return 0;
+> > +   }
+> > +
+> Could this loop be folded in the code below? It would yield simpler
+> code. Also in the caller (no need for a check when freeing phys_bitmap).
 
-This patch replaces the spin_lock_bh(&hsr->seqnr_lock) sections in master
-TX, interlink input and both supervision senders with hsr_seqnr_lock() and
-hsr_seqnr_unlock(). These helpers mark the locked section in a per-CPU byte
-in struct netdev_xmit (per task on PREEMPT_RT), and a frame that reaches
-such a section while the mark is set is dropped and counted on its entry
-device. This addresses the syzbot recursive locking report for an HSR
-device stacked through a bridge onto a second HSR master.
-
-Closes: https://syzkaller.appspot.com/bug?extid=fbf74291c3b7e753b481
-
-> diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
-> index 2521a72280aca..a3c53ef0fc7c1 100644
-> --- a/net/hsr/hsr_device.c
-> +++ b/net/hsr/hsr_device.c
-
-[ ... ]
-
-> @@ -396,7 +399,10 @@ static void send_prp_supervision_frame(struct hsr_port *master,
->  	set_hsr_stag_HSR_ver(hsr_stag, (hsr->prot_version ? 1 : 0));
->  
->  	/* From HSRv1 on we have separate supervision sequence numbers. */
-> -	spin_lock_bh(&hsr->seqnr_lock);
-> +	if (!hsr_seqnr_lock(hsr)) {
-> +		hsr_drop_nested(skb, master);
-> +		return;
-> +	}
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can hsr_announce() arm the
-PRP announce timer with an uninitialized interval?
-
-In send_prp_supervision_frame(), *interval is only written after
-hsr_init_skb() succeeds:
-
-net/hsr/hsr_device.c:send_prp_supervision_frame() {
-    ...
-	skb = hsr_init_skb(master, extra);
-	if (!skb) {
-		netdev_warn_once(master->dev, "PRP: Could not send supervision frame\n");
-		return;
-	}
-
-	*interval = msecs_to_jiffies(HSR_LIFE_CHECK_INTERVAL);
-    ...
-}
-
-hsr_announce() then uses its local unconditionally:
-
-net/hsr/hsr_device.c:hsr_announce() {
-	unsigned long interval;
-    ...
-	hsr->proto_ops->send_sv_frame(master, &interval, master->dev->dev_addr);
-
-	if (is_admin_up(master->dev))
-		mod_timer(&hsr->announce_timer, jiffies + interval);
-    ...
-}
-
-If the GFP_ATOMIC allocation fails, the timer expiry comes from stack
-garbage, so supervision frames could go out at an arbitrary time or
-effectively stop. send_hsr_supervision_frame() sets *interval before the
-allocation and is not affected.
-
-The new early return after hsr_seqnr_lock() fails comes after *interval
-is assigned, so it doesn't add another case.
-
-[ ... ]
-
-> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index de820b8e21005..2860fb7fcc2ec 100644
-> --- a/net/hsr/hsr_forward.c
-> +++ b/net/hsr/hsr_forward.c
-> @@ -798,6 +798,64 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
-
-[ ... ]
-
-> +/* Returns false, without the lock, when called from inside the section. */
-> +bool hsr_seqnr_lock(struct hsr_priv *hsr)
-> +{
-> +	u8 *busy;
-> +
-> +	local_bh_disable();
-> +	busy = hsr_xmit_busy();
-> +	if (unlikely(*busy)) {
-> +		local_bh_enable();
-> +		return false;
-> +	}
-> +	*busy = 1;
-> +	spin_lock(&hsr->seqnr_lock);
-> +	return true;
-> +}
-
-[Severity: High]
-This is a pre-existing issue, but does the per-CPU mark cover an ABBA
-between seqnr_lock and a port's qdisc root_lock across two CPUs?
-
-hsr->seqnr_lock is still held across dev_queue_xmit() to the ports, and
-the busy byte only reflects the local CPU (or the current task on
-PREEMPT_RT).
-
-Take hsr1 whose slave is a bridge br0, as in the syzbot report. br0 has
-ports Z and W, and Z has a classful qdisc (prio, for example) with a
-filter doing "mirred egress redirect dev hsr1":
-
-CPU0
-hsr_dev_xmit(hsr1)
-  hsr_forward_input()
-    hsr_forward_frame()
-      hsr_seqnr_lock()                <- takes hsr1->seqnr_lock
-      hsr_forward_skb()
-        dev_queue_xmit(br0)
-          br_dev_xmit()
-            dev_queue_xmit(Z)
-              __dev_xmit_skb()
-                spin_lock(root_lock)  <- waits for CPU1
-
-CPU1 (frame received on W and bridged to Z)
-__dev_xmit_skb()
-  spin_lock(root_lock)                <- held across dev_qdisc_enqueue()
-  dev_qdisc_enqueue()
-    classifier
-      tcf_mirred_forward()
-        tcf_dev_queue_xmit(skb, dev_queue_xmit)
-          hsr_dev_xmit(hsr1)
-            hsr_seqnr_lock()
-              spin_lock(&hsr->seqnr_lock)  <- waits for CPU0
-
-The busy byte on CPU1 is 0, so hsr_seqnr_lock() goes straight to
-spin_lock(). Would both CPUs then spin forever with BH disabled?
-
-A similar case seems possible on one CPU when the classful filter sits
-directly on an HSR slave and the sender is LAN B to LAN A ring
-forwarding, which takes neither the lock nor the mark. The redirected
-frame would reach the same slave qdisc again while its root_lock is still
-held.
-
-The baseline hsr_dev_xmit() also held spin_lock_bh(&hsr->seqnr_lock)
-across hsr_forward_skb(), so this predates the patch. However, the commit
-message says:
-
-  When the frame comes back into the same device, for example through a
-  tc redirect from a port's egress to the master, the same lock is taken
-  again and the CPU deadlocks.
-
-Is that example fixed only for clsact/tcx egress hooks, which run before
-the qdisc lock is taken, and not for a classful qdisc filter? There is no
-q->owner qdisc recursion guard in this tree, and act_mirred's loop
-detection only tracks mirred target devices.
-
-> +
-> +void hsr_seqnr_unlock(struct hsr_priv *hsr)
-> +{
-> +	spin_unlock(&hsr->seqnr_lock);
-> +	*hsr_xmit_busy() = 0;
-> +	local_bh_enable();
-> +}
-
-[Severity: Low]
-This isn't a bug, but hsr_seqnr_lock() takes seqnr_lock conditionally and
-hsr_seqnr_unlock() releases it, and neither has a lock context annotation.
-
-The runtime locking looks balanced, including the skb_put_padto() failure
-paths. Nothing warns today either: sparse lock-context annotations expand
-to nothing in this tree, and net/hsr does not opt into Clang context
-analysis.
-
-Would it be worth adding __cond_acquires(true, &hsr->seqnr_lock) and
-__releases(&hsr->seqnr_lock) to these helpers, in case net/hsr opts in
-later?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207213652.1989-1-xiexinet%40gmail.com
+Folding the two loops is awkward because the non-leasee and leasee
+paths check opposite conditions on rxq->lease (non-leasee rejects any
+leased-out queue and returns without locking or allocating; leasee
+requires every queue to be leased to the same phys_dev, then acquires
+netdev_lock_if_alive(phys_dev) and builds the physical bitmap.
