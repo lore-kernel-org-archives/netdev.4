@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862637;
-	b=OE8cYfuXAGdl5ysh38/pNTxTTRH9pgCpOOoU+AH/p/45jzrNUPXw7EVCBWlbnfSGbo75
-	 M/hMuZ1/gCxLhTWdmKD3leME406KBt4M8LHkwDmRmHDJ5dbyTmFNeh3Qch9FgjeVzk7X/
-	 WIGbeIZOoU7ZCyFSa8aRjjqU4/u45k/wcrqqOAnPpWL8L69zD2GpF5duV86K78WI54tSm
-	 /N0G+BgVxbMKdvANpfmR2UuvyG/WBHcldaNhaiJZftxONXps4iYKn3kcai1I15b0gZk4V
-	 VSd/hobg0RYmblwgjtpHLctfmxNu0/TasLASAh0ziXZDjeEYZaBSAIZ60tTCTycVZSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WpWK4u3nJsUWjh9RG102Ckofudk0hlIkb1cNUcw+an8=;
-	b=cS5W4khJqXODq9/nWa3x/k6y8zKaBiAfxZ22ORB8ZkxrnOkUeP0FcchaBlpQQDaHxj7z
-	 VL4habP4soTWrSa9bj/ASUXpKYNTxgxlRq5QIxJC1aOobc63Xevgr/uEMhp0d8xbNvFcT
-	 JwmSX1s9kVl8u0oevJKF1F5Ywj5juCgsXmBhPKI54VkbkzAqDpaSnrk6sX1aaeoEkiKu9
-	 4iS7IbJDOlGYzevhz61AUWxTGIRhQVNEbL6X0c5R2+oiWB+J+ONy/7qOy8Er/qZegsuLK
-	 aNS0Lh4D48c4k29gj3adDv/Snuo34z+B+0/igm0OCdxc706Ht8E5nz+QZaeINrK8xZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i1nVE7GZ;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796862688;
+	b=TeUL5gqmiDJ90/4n4Uf3K3HY+GxEshqe7DRVZ6Id8EkAfVTv0bf6zONvq7pIRxlusksG
+	 MrQCxJivuYtVuGtxct+B9v1OL7rvGdugR0ZjZ3yrBqMZwHlfmWc7542AJbalPXlFaIvAX
+	 Wv0pf8I7Jxz4YcD16SEzw77M0V0Ueyb6dc9N9+8oMVBDru8pfLtzEoCN7QW8u7u8/7wVJ
+	 2w9gkCNepoIBHklc5ZjJ1ulctpRgBshm1jBo5NfhomSEjnfIauzPL2eHnyWEhU52bJHiL
+	 lLJ5rcBFEDWq1TJT3RBnavbZDb8mSbhBEA5Fr+Dh5FmI6IIi+s8JiiFPx/5d7t4ESzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862688;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Z+9HXBEQXece4P+zNvGttscYt5GtQoJ445wVK6l5puE=;
+	b=kbFD5Xg487GNGUeRTASK7dl4Di3ZhORsNUhycNb+W/fqL0bxqhQc5ekHSZRieLFLFpxd
+	 gH3fi0mnDFgNaWrYkZ9mZvMZK+qvGRUu3dV79U1WOSQ8RwTiwHJL6336oaqAACzFcXsyC
+	 YEu1yho6p1iRb+J2wEkmjfs1XW2v1H1dZTr5hvhjZ/AiInSKl3jD8wrFoqjg7L6859zTn
+	 uQ8X5oPLZp0SYTPbuuFKCa69eoXNIo5JP6kMHVDhdge6nvZ7/e9sw73O98s/IgqEHSbmV
+	 2bhJG9W2SLrWS2HuuCLOEhb++FPnLkd9RjoXxuiB8/p1vrRRoGN2ZEHqQpafy1YMQ+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abQbHFmO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77821606A330;
+	Thu, 10 Dec 2026 00:31:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abQbHFmO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796862688;
+	b=erCDqZQ0wWzNwD4S0tb8cHkfOdCG3PdAPW2kQkc5TqW+eODjeg0AbPZ7qIcf/Uupz05y
+	 b5xOvZ6QIxOAMf84NegnljIrIsNiNp3Bulv7pZkWncZoVv9whPTr1TxddesAVkCpBGunj
+	 oKT0q1lSmLgoVL2EJNxrRstyfqCVyrrzguTrDpPxof+efIIQraV8B70olk35FQk4A0vq5
+	 lkHzHy7Pzhv2cWSikOcVu+uJgwiKxl/ngbNFAoSl1E05Yp5VR0B7P01ing05aU7APVjj4
+	 +Lten/f8Hyhyo5rpF334IqCYB6WoQw6wqX8TXEIAHi2DR4xMEGtf1G2dJwQB4sB3EkQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796862688;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Z+9HXBEQXece4P+zNvGttscYt5GtQoJ445wVK6l5puE=;
+	b=H2u6JchWZ7JN+uRcApXEhjdp9Cr2xI1UWBGRqQbZLDZlpWZbDymf5CallaTCR7rCOriU
+	 YXYx0XEsMYVE5/hl3TwfojWVB7RnbbxK7nt+4kWigJ7bJKXlPztmZA4Q/eT5acKcUYv0/
+	 eVi7LGJCHiyHhRbZIzZauNbDTQ7pySYDaU23sospyNTuUo90QMREW56Vfl4ZRHc03vEKY
+	 Ylq5/YPEhbZt6G5zt2wwOm7XlaoFAha+gT0RvzWCs+HsS825j/eM7q/NrBvbeLs58JNB0
+	 ydopmMh6PmQA7ZTPERsjMwD3sDWO1Bkh21MKx4dnRABmTvpHJu0GooUhsRsBUxZGU9A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1BE606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B1BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i1nVE7GZ
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94960131b4eso320736085a.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 16:30:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796862636; x=1797467436; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WpWK4u3nJsUWjh9RG102Ckofudk0hlIkb1cNUcw+an8=;
-        b=i1nVE7GZCEqy8ZZ9u27N4JlJkz2m5rI/qB4wtbQSCjzGjA708+XsdyQLR1aaLNJISu
-         ZrXSxoaGyEl8z2AQ7H+TyS2OYsb+d7qTjS+wm/eWUWpPEGCgxjGez1BOdRaI19GnXv1e
-         uiCGtC7Kyc1/62BbU2fOaGEhqAJ6VjFNFW5KjWp8nHolyEZ34EIENxU7tM1pH62kNPGQ
-         wGvv9fuEKm0MaGnrFsf/XsyMzSDj6PV9CQ+R3jcTSaUeLLCPqbuyYbcr1TLYr6D3u4vO
-         IZDgZvgJN/X2i196J53U2PB461LbdRKXKg00B51Wa8V+w3jJDXqddKQk5rAToLIkP6qk
-         l5WQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862636; x=1797467436;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WpWK4u3nJsUWjh9RG102Ckofudk0hlIkb1cNUcw+an8=;
-        b=Dw5drsdB/7t4jc66FspjeJ+ws6k/NOpkkeGZf9DdEMO6v3oXT7I2tsNQ1ITu/wiVqw
-         slPFNDSrsQ1u7pqX6HWexeyfwncEU8XM5tgWPLZXKEYe9a/1mfGRxKRFsdY931dmCtNA
-         TBkm3FzdIZSuSl0V9Ded0NUH31ZVpbYfZaRvOspTAv9/RSQyQ2CF+AoWzkiVroiz+jKv
-         wMhm/G9gCErW5PXP2i9xCNrF13V1nVQJz+IkoZI3owELq3nKGK4nFLP70NbbZiXUBmeS
-         jesAQ27iVkPM89RhcxrHDY9YGvJPfkMSs1uvATTHeqAxFojakzlMvnSBxIzEOSsIyBsz
-         GcxQ==
-X-Gm-Message-State: APuU4Z+06V8Ay/wiDBfKyZeOVSMTiZdqdX7YqP8F1bzCiY8avWCpwld8
-	ONKuItoSPgenzjZGofBrmEEQR/VYH8ifvmDzQ3GGYaA5V1zk3oV0WebpSDn6x8pUgxv0Gc12izG
-	f0HfXFfsxyQ==
-X-Received: from qkhb20.prod.google.com ([2002:a05:620a:4f4:b0:93f:6448:7e42])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1b87:b0:947:6585:aedd
- with SMTP id af79cd13be357-94ac2ca8e85mr842959585a.6.1796862635761; Wed, 09
- Dec 2026 16:30:35 -0800 (PST)
-Date: Wed, 09 Dec 2026 19:30:34 -0500
-In-Reply-To: <20261207111744.6dw8MZfO@linutronix.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id C54DF1F00A04;
+	Thu, 10 Dec 2026 00:31:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862688;
+	bh=Z+9HXBEQXece4P+zNvGttscYt5GtQoJ445wVK6l5puE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=abQbHFmO6l60DgNizmfNW6/N4Kprw0/odwdLZ1vM/+3I6MySe9i+cgOYejwNo4ona
+	 9jjuVI1xFLZSeNGqpdPVKQQ1QVhlzqN/41TL/zMW42q7J6X6WBIaNBhXkXpQR6rxir
+	 sgxJ+/6BJIt2VXHJ4c1rQOMPSqNn+4fhwIfbXYfacfeC7gqPEYIrf83EbwAcQXOhmE
+	 OezuM48fg2ZXgSBgpWb3nnBokgOXocEiG47W7akpVkjBRAjqZBv6aF6W7pCtCxITIW
+	 vI56O2Ro9yVUZq2YxE7aiyqaygkeqCBAwoT/PjiwcCFakyfKaNkzFbOyVF4R/Avn7g
+	 X9wGmuozT3Vww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 35E9651CA0;
+	Thu, 10 Dec 2026 00:31:27 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Wed, 09 Dec 2026 18:31:24 -0600
+Subject: [PATCH net v2] net: dsa: sja1105: Limit the bridge ageing time to
+ the MAXAGE range
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,128 +82,87 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203-hsr_ptp-v14-2-1511ffd4c362@linutronix.de>
- <179640694996.3146.70057174470778615@kernel.org> <20261207111744.6dw8MZfO@linutronix.de>
-Message-ID: <willemb.34904d089207c@google.com>
-Subject: Re: [PATCH net-next v14 2/8] hsr: Use skb_clone() while adding the
- HSR header
-From: Willem de Bruijn <willemb@google.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch, 
-	danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com, 
-	kuba@kernel.org, neelima@ti.com, pabeni@redhat.com, praneeth@ti.com, 
-	pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com, 
-	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com, 
-	edumazet@kernel.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <20261209-kbug-l1930-v2-1-ff14145280ce@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIANzyGWsC/22NzQ6CMBCEX4Xs2Zpu+Ql68j0MhxYWWCXFtNBoS
+ N/dglePM/nmmw08OSYP12wDR4E9zzYFdcqgHbUdSHCXMiipKlSyEk+zDmLCSy5FUedY67owlda
+ QBi9HPb8P2R0sLdD8Sr+aB7XLrtmxkf0yu89xGfCA/9kDChSlUUSlxF6q9sbTxHZmf6ZuhSbG+
+ AVqvJlRvgAAAA==
+X-Change-ID: 20261206-kbug-l1930-48318a84b6aa
+To: Vladimir Oltean <olteanv@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796862686; l=2062;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=wn0NDaBA/87vGKPVrJPUNtY5A6USoISWODa4fCbrAUk=;
+ b=zfqW/5ontb3W/4cQ4fAVuN9juwRhNuB5yUMjlY+mlhwoyIyX/L+9PwixDSpN0a09sIjFR30NH
+ nQKvKPUhF+0AkPgJfcu80rAQGqKC8EQKefwcDUnPGTgvH2/zeB/1iuo
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Sebastian Andrzej Siewior wrote:
-> On 2026-12-04 17:55:49 [+0000], netdev-bot+sashiko@kernel.org wrote:
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 (1) =C2=B7 Low: 1
-> >=20
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> >=20
-> > - [Medium] hsr: hsr_create_tagged_frame() retains TX timestamp flags on
-> >   unowned clones
-> =E2=80=A6
-> > Pre-existing issues:
-> > - [Medium] This problem wasn't introduced by this patch, but
-> >   hsr_create_tagged_frame() returns a bare skb_clone() in two places=E2=
-=80=A6
-> >=20
-> =E2=80=A6
-> > [Severity: Medium]
-> > Before this patch, __pskb_copy() went through skb_copy_header(), which
-> > only carries over the gso fields of skb_shared_info. The software
-> > tagged frames handed to the slaves therefore never had any SKBTX_* bits
-> > set. With skb_clone() that changes.
-> >=20
-> > __skb_clone() sets n->sk to NULL. Since frame->skb_std is still alive,
-> =E2=80=A6
-> > "hsr: Assign a socket for cloned skbs" later in the series only calls
-> > skb_set_owner_w() when frame->req_tx_port !=3D HSR_PT_NONE.
-> =E2=80=A6
-> > This path already owns a private skb_shared_info after skb_cow_head().
-> > Would it make sense to clear SKBTX_ANY_TSTAMP there when the clone has
-> > no socket?
->=20
-> Only packets from the user ask for a timestamp and that gets filled.
-> There shouldn't be any timestamp requests without a socket aat the end.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Any ordinary, unprivileged UDP/TCP/raw socket sending
-non-PTP traffic over hsr0 can enable SO_TIMESTAMPING with
-SOF_TIMESTAMPING_TX_HARDWARE
+sja1105_set_ageing_time() stores the ageing time in units of 10 ms in
+the 15-bit MAXAGE field, but the driver does not set an ageing time
+limit, so the DSA core accepts any value. An ageing time above 327.67
+s triggers a WARN in __pack() and is truncated to a much shorter one,
+or to zero, while the request succeeds.
 
-Since this path already owns a private skb_shared_info after
-skb_cow_head(), clear the timestamp bits whenever the clone has no owner:
+Set ageing_time_max so that the core rejects such values with -ERANGE.
+Values that no longer fit the unsigned int millisecond value passed by
+dsa_port_ageing_time() still wrap before the check, which is a
+separate issue in the core.
 
-        if (!skb->sk)
-                skb_shinfo(skb)->tx_flags &=3D ~SKBTX_ANY_TSTAMP;
-=20
-> > Also, the commit message says skb_shared_info is shared via skb_clone()
-> > and skb_cow_head(). On this path pskb_expand_head() makes a private
-> > copy of it instead. Could that sentence be reworded?
->=20
-> It is fine, it is just a detail of what will happen later. The bottom
-> line that this information remains and is not reset.
->=20
-> > [Severity: Medium]
-> > This isn't a bug introduced by this patch, but the clone returned here
-> > still shares its head with frame->skb_std and with the clone made for t=
-he
-> > other port. The same applies to skb_clone(frame->skb_hsr) above. Is tha=
-t
-> > safe, given what hsr_xmit() writes into the header afterwards?
-> >=20
-> > When frame->port_rcv is the master, hsr_xmit() does:
-> >=20
-> > net/hsr/hsr_forward.c:hsr_xmit() {
-> >     ...
-> > 	if (frame->port_rcv->type =3D=3D HSR_PT_MASTER) {
-> > 		hsr_addr_subst_dest(frame->node_src, skb, port);
-> > 		...
-> > 		ether_addr_copy(eth_hdr(skb)->h_source, port->dev->dev_addr);
-> > 	}
-> >     ...
-> > }
-> >=20
-> > hsr_addr_subst_dest() rewrites h_dest for only one of the ports:
-> >=20
-> > net/hsr/hsr_framereg.c:hsr_addr_subst_dest() {
-> >     ...
-> > 	if (port->type !=3D node_dst->addr_B_port)
-> > 		return;
-> >=20
-> > 	if (is_valid_ether_addr(node_dst->macaddress_B))
-> > 		ether_addr_copy(eth_hdr(skb)->h_dest, node_dst->macaddress_B);
-> > }
-> >=20
-> > The h_source writes look harmless, because hsr_dev_finalize() gives bot=
-h
-> > slaves the same MAC address. The h_dest substitution is per port, thoug=
-h.
-> >=20
-> > Take a slave with NETIF_F_HW_HSR_TAG_INS but without NETIF_F_HW_HSR_DUP=
-,
-> > and a unicast destination node with a valid macaddress_B on SLAVE_B. Co=
-uld
-> > port A's frame, still queued, go out with port B's macaddress_B as its
-> > destination? Taps that share the head would also see the rewritten
-> > addresses.
-> >=20
-> > The comment above hsr_create_tagged_frame() says "Otherwise, create a
-> > private frame especially tagged for 'port'", but only the non-offloaded
-> > path provides that. Should these clones also get a private header befor=
-e
-> > they are returned?
->=20
-> Does it mean it needs a skb_cow_head() for the "frame->skb_hsr" case in
-> hsr_create_tagged_frame()? The other case does it so the header part,
-> that is modified, should not be shared.
->=20
-> Sebastian
+Found by a static analysis tool.
+
+Fixes: 8456721dd4ec ("net: dsa: sja1105: Add support for configuring address ageing time")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+Changes in v2:
+- Reword the commit message: the limit does not cover values that wrap in dsa_port_ageing_time() (Sashiko review)
+- v1: https://lore.kernel.org/all/20261206-kbug-l1930-v1-1-5b2ee501f02c@illinois.edu/
+
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/net/dsa/sja1105/sja1105_main.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/net/dsa/sja1105/sja1105_main.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/dsa/sja1105/sja1105_main.c b/drivers/net/dsa/sja1105/sja1105_main.c
+index 06be555b0835..a99a43fc57fb 100644
+--- a/drivers/net/dsa/sja1105/sja1105_main.c
++++ b/drivers/net/dsa/sja1105/sja1105_main.c
+@@ -3100,6 +3100,9 @@ static int sja1105_setup(struct dsa_switch *ds)
+ 	ds->mtu_enforcement_ingress = true;
+ 	ds->assisted_learning_on_cpu_port = true;
+ 
++	/* MAXAGE is a 15-bit field in units of 10 ms */
++	ds->ageing_time_max = 0x7fff * 10;
++
+ 	return 0;
+ 
+ out_devlink_teardown:
+
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20261206-kbug-l1930-48318a84b6aa
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
 
