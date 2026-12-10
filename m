@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911321;
-	b=qBwILVepb84WIBLr2hLUtTtn7POIzAPLuBGEfJdn9UpfAIjlTRb3CnId2QPs+lxAhiRx
-	 0O01MdQpdXl1+S9CXjQcPARkxhNA1HDd1fLvUgaV/p1xg4AxPZF9CSY1nIhkZxnDwBpJC
-	 mOhCp2PVWBqA4XVRGnYpTjtjlLTWAl82AmpQZYmrXFAYyVZMunPRz1G4clK2P2imWOmfw
-	 5+6b2ojmTU+Uem72Sq1TknGmO4Hn4yR/zEMlSqGecIL5grSsQy5KNAs1t+RpbYkDAqCPg
-	 ZyD3qsr4s9ArsshI5DG6DkgvrQ+uCyk605k/9aQwA+QWuOhOhUTf0KXU/nezR3P2/VA==
+	t=1796911389;
+	b=ERcUDazWzF5K5NyGocQLIGm/LGDHyTdwU2vbqQ5me0xw/qHUnruMScMRjVA2aoLfHyPG
+	 Z6j+UpZHpo/mv/7wnx5vyIRMHoFjlr9fWIsw7I15fgTzZjOD+kjeZmVidO/TPlhugxg82
+	 ubmHpeRssH/8BLz4q3nzQ/dyANZhf68HWRhl95uqdnOVY47iJ98/grRzbKBzkeKue/s9B
+	 ufZWNSD5qLHo9VmQvHj9hurMiXfBBCM8s0SHlwVLKMuvb/pT3QRtCcvW7F08UoTLMv9KM
+	 46qthuAxOUz59mwce6ZoBQ93GPg+rIIXGqokRzBCsc/aM/hyjSJ6/JwKeDI0TPbvrBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911321;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KSR7Vl9vg0hM1g8vweD5Q3ZmBxK+aWFwCgnodN5VD2E=;
-	b=SyD4lso7d9/dxgSWTYAWDSqnhMzIlofGKhpdW70uSr/HYrIJ2oAjALDnH1JxPkIS+FM2
-	 IjzmCgboxLudQdngSFvpdDEUSbCQSEPFySiPlhc9iOMSM4Hp02U//sRZkN9ZnbR4c3DWu
-	 DG4uk9/qOgWQyX+VAVZuBHwgOg/BcJLKpmNxbIZfTGy0iF8/PCnZoRcfuKMBcOxOP63ny
-	 e65Bp3dQZS15hViUkX8MzQ1ntmJe248a+3j86Aov5HydFHJGrKjSJcRhvFpt8pgEHcQID
-	 GvtEmTfsfIElYDUN937MSfsrOe4geUyGAX6wfJw/zDnEC6OshgcD2I8OptTD3QE3FzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/T6L6PAmrdOKv4MHr/01qs2pasSCw0raU+CVQp8K5XA=;
+	b=wcbb1gfpbSo/7kEr+FWmUPkTMwQQ7CDUPnfjE1hEgI/09sbqEhoRtgmddlQXvoF2ACMW
+	 spRM41LhHLwDPQImA4i4o4S4nBIYXDUw9RG/XGHB2IG+GU9TPA62E1fltYrdX9MWSpSFK
+	 jYFF+yaJEIkEaiuQOTMAoPH7rNzOEk/LuyD5/+6IuPxEABYsfSgiH3hu5oVanHhubQVDU
+	 QdiBoqLs2EPEzWnXTYcHtj+oMUAZvimL3nzE/TmkVkLvrQmhmCGQGDTReSX7uqEVBJY32
+	 JxUJ21Wtt+/BeMarhNhRpIu1jXgcR6XZ7fgDTSsdp21uCFi1mepZXEjv57BxP0a+ZXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XdNySDME;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=JvK4k1kl;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB87A606A329
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB87A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0061606A327
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0061606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XdNySDME
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=JvK4k1kl
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so18966315e9.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:03:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796911321; x=1828447321;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=KSR7Vl9vg0hM1g8vweD5Q3ZmBxK+aWFwCgnodN5VD2E=;
-  b=XdNySDME8NHCfP7xDH+COI6FbhlN9NLriHHSa/M6WVfpcr1SbNu74TbI
-   5jfT3FAkKeqrXYB+vHgQDadYo1psHc4+sgfVtIQChIWFyxuqFO1vGkQmV
-   3OjajcOsjjZlCTGpdhkeRud0DAu3AviA5mGJ5Bq3v78XKnNzI55tyVEJy
-   G5S5S0L7Y3eB7lAgIPWw6mj1qqSSwEeYbTQfTet35cSOp/EYRZAVhrQlY
-   LkewOV7mvC6n6QEZCMo8yc2Xp694CgmpmDOVt4fnfR0UMjpIsbEhYvIev
-   1Rl41+MskoivWX7MD6msD+mX59QjWscSuLyTnQi7vuIO+CXgZHMFOjaMm
-   A==;
-X-CSE-ConnectionGUID: Qfz8Va7PTEuU2K1vr6jhBg==
-X-CSE-MsgGUID: RMYzj8T5SSWYiRIEAk1x2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5923933"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5923933"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:02:00 -0800
-X-CSE-ConnectionGUID: gRzZnISJTfK3/mxCX8pSAg==
-X-CSE-MsgGUID: ypmICg8FQouRSeEKtruMcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17545335"
-Received: from mszapar-mobl1.ger.corp.intel.com (HELO [10.246.17.83]) ([10.246.17.83])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:01:58 -0800
-Message-ID: <be122714-75ca-4adf-8f17-f918b54200fe@linux.intel.com>
-Date: Thu, 10 Dec 2026 15:01:27 +0100
+        d=cloudflare.com; s=google09082023; t=1796911387; x=1797516187; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/T6L6PAmrdOKv4MHr/01qs2pasSCw0raU+CVQp8K5XA=;
+        b=JvK4k1klqPGZJurxjsuIr1X4DVYXfx/gKqdpyydTnkK0Uv26KhjYc/DpCbmxzktJ3y
+         FIKUMq6TGzY0L9NbYSDkxvOj1YMozlnZ+Ul8xnbIt1U9GJim9vg8plyBRkr0KSYmiMLs
+         8eaw4kTWqWm55dgJBIP1wymS+894ZGiNbeMSdpBWDZHLlJMjn/NifU9Vqbc3zJbIxWRm
+         Ri2EqJGp9QyTYERd0Sn+He0irsK2On0ZkRmTkQdKHquBpI7dh+SkEySeUKeHJSUjLC4R
+         3otNON6asbfz3Vd5dtUXdGTf/9+2R02m7brDVDnT5yCJH1fO51zmZ32aYm+Z0eLy0aWR
+         zb9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796911387; x=1797516187;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/T6L6PAmrdOKv4MHr/01qs2pasSCw0raU+CVQp8K5XA=;
+        b=DflGhIhOsVDQu+YbghAr9nRC6CYgmx41qiocOtCZIGEYyEH5i8OkSKaGcWGFk3tTSU
+         41YFSfGBYu0LpV8BRHDOPdVJo6BCbVnDYZSLVq1iBYdopp5/3tzY/MK33NiTVLYvBvwA
+         hDz9RCWYCwH+N3hy61Cln48gLoZ1f5HRzC3NaF+aev37MuzXWgSylsI50BgsWEvWvNqe
+         Juv4LEgiWTlBrMuAmtsOvDp4EcCie4h+pRtF16q/SUxEnm9GaPFFmVCA40IV2i0PnGrt
+         GlIKdkTAFTNLFSIs4U/L6Z/nEV/XuUJIufBqvFGX2qG+1iAr07n/TAYq/kWCTuO/JJLI
+         NZSQ==
+X-Forwarded-Encrypted: i=1; AL+hErH74928PfNksnbItKQXM3EKDI/UgUEI4num41j+VrL5aYDZk/mmH+rHTJwj656XG7Jaf0D3AD8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cDPvD8MSNdfkM6xQs/40sigmUGls+lbfyKGEqx8eMwqN+xkY1
+	K6KDjEkdUw1c25AXOAqPlWbzguG3KIIN/qiG9PVcISQHciBtYGNXXPEuu+ynbCXGdOc=
+X-Gm-Gg: AZFdTZcUC3d6cAkdugJWjQLBBw+2wy6VhSy4gbBBwngqhKiTzky1HrIRdauSq8g03cf
+	codFNckr5BFrDUyPBRZnwtxZAmf/or53pa/tLf62gCBrTohlfkdpVN06l1FC+aMlRDvbP4Q74mR
+	IH4QAYqwnKWs4jXre6yWVDs7WhniR956pjk21GpgB1Cd3trKufkuJ0saWW2Ya80x7ntcRegRHIg
+	jrbWkiOD++CjwvNhZImZJguOghPCkfjckPInT7K/VX54iff6cEygHX0TvIwiSn2kszFxJ1b4vRS
+	twMh2R52FHMrn9eSVIDqkNoZ+a2c3xnEuceUWOe2w1+3GD9Xn2gHab1BCyhpRgPcvQvZCmBtxgh
+	CPm0N2gORCiL9Yi5IVt4UoKsMmsexb+FwBrEmERexkjY5DNa64ABjpBkKYUcpByhTXx5qyGZqpN
+	XX3Z411CMVqAJrESTgr2Lb0WQ/XBPwapnlrjFboxHPNR3tn6LyGU3TeZrUbFYk+ifRGkaeYhzdU
+	SmITsP9E3Y8861j9a2hC93BbymxpZI4n3/X+RP8dyvmYBd2LDX/vLnqDKTLKlgStA/19g6rgvva
+	kmmq7WFMHkmjD+FRFbttu12dg23ORgygW617GdhgCxfP+a1Q
+X-Received: by 2002:a05:600c:5486:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bc0ed0cd3amr109561295e9.6.1796911387015;
+        Thu, 10 Dec 2026 06:03:07 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:ebe::178:127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5af2sm10730402f8f.18.2026.12.10.06.03.05
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 06:03:06 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: syzbot <syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com>
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	syzkaller-bugs@googlegroups.com,
+	Naman Gulati <namangulati@google.com>,
+	kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev
+Subject: Re: [syzbot] [net?] general protection fault in napi_disable
+Date: Thu, 10 Dec 2026 14:03:03 +0000
+Message-ID: <20261210140303.90833-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <6b19f674.032c4f57.1554a0.0007.GAE@google.com>
+References: <6b19f674.032c4f57.1554a0.0007.GAE@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,55 +107,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net 0/2] ice, i40e: fix info leaks of uninitialized
- stack memory to VFs
-To: netdev-bot+sinfo@kernel.org
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-References: <20261210111410.213138-1-martyna.szapar-mudlaw@linux.intel.com>
- <179690142934.3307.13704501275293132204@kernel.org>
-Content-Language: en-US
-From: "Szapar-Mudlaw, Martyna" <martyna.szapar-mudlaw@linux.intel.com>
-In-Reply-To: <179690142934.3307.13704501275293132204@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-HI,
+Hi,
 
-It was found during an internal code review and confirmed by code
-inspection: struct virtchnl_pf_event is allocated on the stack, only
-some of its fields are written, and then the whole sizeof(pfe)
-structure is sent to the VF over the mailbox.
-It was not hit in production and there are no kernel messages or
-crashes associated with it. The only effect is that stale PF stack
-bytes are copied into the message received by the VF: the 8-byte
-event_data union on reset events (ice and i40e) and the 3 trailing pad
-bytes of link_event/link_event_adv on i40e link events.
+On Wed, Dec 09, 2026 at 04:46:44PM -0800, syzbot wrote:
+> The issue was bisected by AI to candidate commits (most relevant first):
+>
+> commit 774a5a756d204000fb574f6b3c6064cad8ad787c
+> Author: Tianyi Gao <tianyi@cloudflare.com>
+> Date:   Sun Nov 15 19:35:27 2026 +0000
+>
+>     veth: refactor NAPI enable paths
 
-Thanks,
-Martyna
+774a5a756d20 turned a hang in napi_disable() into this oops. I will
+review Naman Gulati's fix [1] now. With GRO on, veth_disable_xdp() has
+another problem: an XDP program that is still running can see a NULL
+rxq->dev. I will post a fix for that too [2][3].
 
-On 12/10/2026 12:17 PM, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.>
->   - Whether the issue was actually triggered, or is only theoretical
->     (e.g. found by LLM and not proven at runtime). If it was triggered
->     please include the symptoms, like the stack trace or kernel messages.
-> 
->   - What hardware the change was tested on. For driver fixes please
->     mention the device (and if relevant firmware version) used for
->     testing, or say that the change was not tested on real hardware.
-> 
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-
+[1] https://lore.kernel.org/all/20261210010619.2951903-1-namangulati@google.com/
+[2] https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+[3] https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
