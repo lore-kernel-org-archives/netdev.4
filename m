@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.189.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.189.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931543;
-	b=ueDjci+Z/aoeX6DCG46vTBQV5+f5LcMLwRuH+CbzjxEol+Hkc39qC+0AVf4Y3bahqFM9
-	 n1Dyv86ZM7kuO81uBQiMXY781OG25BymyigBJMLL0ZtK536a9dj66gUVTKkc0yHdLaYjZ
-	 LHLUjB92dFZoy5mLOMYP8lVVROqotkhiK1rkRH0l5EeUd6RuC5t9i3IORftwHUtyVQkeh
-	 RRUAKjgoX/i8b8Fv3310XNXTdAOyLJNGBWyEkNlsS13VvpcYN8gCWw81InZVMXEzcsFuo
-	 EfT++vkNHGmvdirK8qGy6HYvMFxKQZIcSofen//2t1VgyojsNKYn4b7Q1PEZHKRW62A==
+	t=1796931542;
+	b=5D03rCGIsrGCc8+KF8LWAJ05iuRstPdHMq67SmxhlveMGsDDh5WxdxZtzqOCxy8Ev95S
+	 RNotzGPEVfVvhM+hUVBOXiNJpvxhgX+hmODS97CN0AAIddp5mJ2z27QH+E0fr+DsQtK4x
+	 5mBN1HYw6kxI7zbDE63X6M7Ocid2IWOKWtzc6IIL2KIsU72xSVbt5G5XuFv7/HNkylFRm
+	 hOhA0EaPI05SezY0Qj+R3Bbtyk3GZ3jgVC8z+i27/3iYFq0YeoBmuUloREsq2TFbP6OmV
+	 L5+3jEqabNBASPqGwvx7I+Qnr0jEbImY9PU8gPxsJK9rr3flP580DSJJK8aHbUzpgKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931542;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
-	bh=6jfjnNO81VzthzPFXEbOiFRSDE6FQGc+7k9R69jocJ4=;
-	b=ZXWh7wEbxlF5Jr0uEDrjNaq2LEwxsaXpG4Zft2GbluM02tQi2zGhwmJYzziAUxRPy7cT
-	 xID9QFrhhF36cqKDaUD6MJ11Rc/ItICS2IlQWzVGwoafaWrFHFEeyrPUV1JvrSfh20JXR
-	 9FfdA/I5bX4AlFLAW8Ys82/zWbZfS4mMElgSuGTWZ2gl1Gji/hElIG6Os0XJtY3LknNym
-	 W9R2i+O/a1Mh3Dz6Hi3UtKQuFr9igL3co9TLIgN5xCFSawurd80JzKaW6VYGKe4rt8u5b
-	 EE9UFcaSMb6SatpyC7hHIzbrKt6n625zRt8n0m2qA/iQCZk6QH8OLiNln7TeXPZsSyw==
+	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
+	bh=t9yfV0c/mV3NlFKvJRvyIKSXhEaW4IkDYPDxDpMIoq0=;
+	b=Fuy8FPi0keVInqHFKhYDW3QIvbjhHaSAqfmFAiDre/0WYT0IdqYstHG0stoaLSZL1dSn
+	 asbN+CYqFuWO0bpDTIMVEHiVcssE4ypleuFjSr06d2RpQqDyCsxim2e8TH/R8eDXcAId8
+	 AZ2d1Hv+r+as+c0mSLQ8CLxh4ImMyA8klds4n+736XItIzRmXax9VMTwWqRckk2RMT6zL
+	 IeccqEzPh/lVnNuT+E8uKE7m2oG6cp3+5amrqwVccC/tRSjbx8NY/gMrsWgt6JtrRG92r
+	 n6dCr0+D11l4WMOPWA3fxylzqtS3c/u57Mrwg0XNJyIcgxns1EKbHZlr/RehcR8oChg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tk154.de;
 	spf=pass smtp.mailfrom=tk154.de;
-	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=MiY8F0rI;
-	arc=none smtp.remote-ip=85.220.189.106
-Received: from smtp10.goneo.de (smtp10.goneo.de [85.220.189.106])
+	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b="m/Kpb5Py";
+	arc=none smtp.remote-ip=85.220.189.104
+Received: from smtp9.goneo.de (smtp9.goneo.de [85.220.189.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54459606A6B4;
-	Thu, 10 Dec 2026 19:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54459606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339CE606A31D;
+	Thu, 10 Dec 2026 19:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 339CE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tk154.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tk154.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=MiY8F0rI
-Received: from hub2.goneo.de (hub2.goneo.de [85.220.129.53])
+	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=m/Kpb5Py
+Received: from hub2.goneo.de (hub2.goneo.de [IPv6:2001:1640:5::8:53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by smtp10.goneo.de (Postfix) with ESMTPS id E18952404B5;
+	by smtp9.goneo.de (Postfix) with ESMTPS id 4E00724089B;
 	Thu, 10 Dec 2026 20:38:55 +0100 (CET)
 Received: from hub2.goneo.de (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by hub2.goneo.de (Postfix) with ESMTPS id 12E4F2401EA;
-	Thu, 10 Dec 2026 20:38:54 +0100 (CET)
+	by hub2.goneo.de (Postfix) with ESMTPS id 89A882400ED;
+	Thu, 10 Dec 2026 20:38:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tk154.de; s=DKIM001;
-	t=1796931534;
+	t=1796931533;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6jfjnNO81VzthzPFXEbOiFRSDE6FQGc+7k9R69jocJ4=;
-	b=MiY8F0rIQaFTvrtgNB8hDSGhJ5zndRopslkq3jApBjPHZkd8C7T1tMbJ6aT5NRhYaIzboB
-	DCvVdvByfa54l4LG0zjvWeA85R/CBChXwR70IepeUrdj81sPVYm5+ybhyVyLZn69urOXV7
-	kGMS4AxHydiFjIzUbyB4s7Ck+8pXCqKvWTTpap5U4avyorfqxDFcOr7q+tN9ttQT02Clfj
-	rAlQ15Plfke4SD+UKd6sD6dIbe4jIzP1wHEadkBT+Yro8fjzNZRngR+PrG6Avc5tm02BOC
-	rwDoAbwhKI9CCEiDSXIPelVPXGW3MXuU6XCGEf4bzOQQxpmHpWsNjXyBTkI0ig==
+	bh=t9yfV0c/mV3NlFKvJRvyIKSXhEaW4IkDYPDxDpMIoq0=;
+	b=m/Kpb5PyJtCIGU85I9vcHrk74flEnGzCe3A6poNjUeLc4kDZ4eIbOgBRZMVvMngePN4hcF
+	7KequzBKjByj5MzVwD983Y7OZnOAhRF0wiYVv575O9+UoCCtdY3R83tJu1BPfyHrVEwUIn
+	iP4JRISl10H5w0OyQKXrWS8BaSfMSH7pKXMImIUy31SPK58qwP/tOd/ZKwQzhh2ilKxEUQ
+	QFhhkVDavHimC56YtwYyy1gGZyLt9kNM+XMT1yXa/Kn1BTaGTpkmB/Ab2tyB3siy3lghqb
+	1zRzXbL8580sq0G7+Qisr2QtlJc3qNUlBJ7FeTpjV/7d06D8Rp+ZNaE7P64dag==
 Received: from CASE (unknown [195.37.88.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by hub2.goneo.de (Postfix) with ESMTPSA id 860E1240065;
+	by hub2.goneo.de (Postfix) with ESMTPSA id 0B5CD240118;
 	Thu, 10 Dec 2026 20:38:53 +0100 (CET)
 From: Til Kaiser <mail@tk154.de>
 To: netdev@vger.kernel.org
@@ -86,9 +86,9 @@ Cc: Luo Jie <jie.luo@oss.qualcomm.com>,
 	devicetree@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Til Kaiser <mail@tk154.de>
-Subject: [PATCH net-next v3 6/8] net: ethernet: qualcomm: ppe: Add IPQ5332 scheduler resource configuration
-Date: Thu, 10 Dec 2026 20:38:21 +0100
-Message-ID: <20261210193823.1419650-7-mail@tk154.de>
+Subject: [PATCH net-next v3 5/8] net: ethernet: qualcomm: ppe: Add IPQ5332 QM configuration
+Date: Thu, 10 Dec 2026 20:38:20 +0100
+Message-ID: <20261210193823.1419650-6-mail@tk154.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210193823.1419650-1-mail@tk154.de>
 References: <20261210193823.1419650-1-mail@tk154.de>
@@ -101,90 +101,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-UID: dd159f
-X-Rspamd-UID: d7c35f
+X-Rspamd-UID: 49c246
+X-Rspamd-UID: 68ab8a
 
-The PPE scheduler resources are assigned per port, with the reserved
-pool stored at the end of the table. IPQ5332 needs entries for the CPU
-port and two Ethernet ports, followed by the reserved pool at index 3.
-
-Add an IPQ5332 resource table and select it through the PPE type dispatch.
-Retain the driver’s CPU and reserved queue partition: CPU unicast queues
-0–63 and multicast queues 256–271. Use the IPQ5332 queue, flow, and DRR
-ranges for ports 1 and 2.
+IPQ5332 uses a smaller QM buffer pool than IPQ9574. Assign 500 buffers
+to group0 and configure unicast and multicast queue ceilings of 300 and
+50 buffers, respectively, with a resume offset of 18.
 
 Signed-off-by: Til Kaiser <mail@tk154.de>
 ---
- .../net/ethernet/qualcomm/ppe/ppe_config.c    | 51 +++++++++++++++++++
- 1 file changed, 51 insertions(+)
+ .../net/ethernet/qualcomm/ppe/ppe_config.c    | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-index 4bc6eab376fd..4fe129e51a47 100644
+index 1b69c94e095e..4bc6eab376fd 100644
 --- a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
 +++ b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-@@ -1231,6 +1231,53 @@ static const struct ppe_port_schedule_resource ipq5424_ppe_scheduler_res[] = {
+@@ -376,6 +376,33 @@ static const struct ppe_qm_queue_config ipq5424_ppe_qm_queue_config[] = {
  	},
  };
  
-+static const struct ppe_port_schedule_resource ipq5332_ppe_scheduler_res[] = {
-+	{	.ucastq_start	= 0,
-+		.ucastq_end	= 63,
-+		.mcastq_start	= 256,
-+		.mcastq_end	= 271,
-+		.flow_id_start	= 0,
-+		.flow_id_end	= 0,
-+		.l0node_start	= 0,
-+		.l0node_end	= 7,
-+		.l1node_start	= 0,
-+		.l1node_end	= 0,
++/* IPQ5332 QM group0 buffer limit. */
++static const int ipq5332_ppe_qm_group_config = 500;
++
++/* IPQ5332 unicast and multicast queue thresholds. */
++static const struct ppe_qm_queue_config ipq5332_ppe_qm_queue_config[] = {
++	{
++		/* QM settings for unicast queues 0 to 255. */
++		.queue_start	= 0,
++		.queue_end	= 255,
++		.prealloc_buf	= 0,
++		.ceil		= 300,
++		.weight		= 7,
++		.resume_offset	= 18,
++		.dynamic	= true,
 +	},
-+	{	.ucastq_start	= 144,
-+		.ucastq_end	= 159,
-+		.mcastq_start	= 272,
-+		.mcastq_end	= 275,
-+		.flow_id_start	= 36,
-+		.flow_id_end	= 39,
-+		.l0node_start	= 48,
-+		.l0node_end	= 63,
-+		.l1node_start	= 8,
-+		.l1node_end	= 11,
-+	},
-+	{	.ucastq_start	= 160,
-+		.ucastq_end	= 175,
-+		.mcastq_start	= 276,
-+		.mcastq_end	= 279,
-+		.flow_id_start	= 40,
-+		.flow_id_end	= 43,
-+		.l0node_start	= 64,
-+		.l0node_end	= 79,
-+		.l1node_start	= 12,
-+		.l1node_end	= 15,
-+	},
-+	{	.ucastq_start	= 64,
-+		.ucastq_end	= 143,
-+		.mcastq_start	= 0,
-+		.mcastq_end	= 0,
-+		.flow_id_start	= 1,
-+		.flow_id_end	= 35,
-+		.l0node_start	= 8,
-+		.l0node_end	= 47,
-+		.l1node_start	= 1,
-+		.l1node_end	= 7,
++	{
++		/* QM settings for multicast queues 256 to 299. */
++		.queue_start	= 256,
++		.queue_end	= 299,
++		.prealloc_buf	= 0,
++		.ceil		= 50,
++		.weight		= 0,
++		.resume_offset	= 18,
++		.dynamic	= false,
 +	},
 +};
 +
- /* Set the PPE queue level scheduler configuration. */
- static int ppe_scheduler_l0_queue_map_set(struct ppe_device *ppe_dev,
- 					  int node_id, int port,
-@@ -1481,6 +1528,10 @@ int ppe_port_resource_get(struct ppe_device *ppe_dev, int port,
- 		scheduler_res = ipq5424_ppe_scheduler_res;
- 		scheduler_res_len = ARRAY_SIZE(ipq5424_ppe_scheduler_res);
+ /* PPE scheduler configuration for BM includes multiple entries. Each entry
+  * indicates the primary port to be assigned the buffers for the ingress or
+  * to release the buffers for the egress. Backup port ID will be used when
+@@ -1899,6 +1926,11 @@ static int ppe_config_qm(struct ppe_device *ppe_dev)
+ 		queue_cfg = ipq5424_ppe_qm_queue_config;
+ 		queue_cfg_count = ARRAY_SIZE(ipq5424_ppe_qm_queue_config);
  		break;
 +	case IPQ5332_PPE:
-+		scheduler_res = ipq5332_ppe_scheduler_res;
-+		scheduler_res_len = ARRAY_SIZE(ipq5332_ppe_scheduler_res);
++		group_buffer_cfg = ipq5332_ppe_qm_group_config;
++		queue_cfg = ipq5332_ppe_qm_queue_config;
++		queue_cfg_count = ARRAY_SIZE(ipq5332_ppe_qm_queue_config);
 +		break;
  	default:
  		dev_err(ppe_dev->dev, "Invalid PPE type %d\n", ppe_dev->type);
