@@ -1,71 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913029;
-	b=fJXCmc1/RBFjjTXUtantVnbe5vPQlqojaNuFaj8/vTKHSwe+lBH8qEBnWeahMHob6GvB
-	 ULL+3eIkk1rdNQNjezXDsS5Z0hkb/J/476S+c131aIM/b+ZyXCdeSBQ6jS0PuBCY795aw
-	 scDTKcJfQ77XtZG/vNYsUtV60O2i0DfwRvE6VJIzF9jpdXuy4R8jRP9Av1in25OWEMehf
-	 wnmo2UPFYhz6Td2+hqYpBDI9NjaAR2c+4aBGKPntlx6RYEc40aRgE3qlW6xJz8XFqlQ//
-	 7z47CYbxITpTW+qtUCGYs5xsekg16IZEYZM86tHA8z8twIUQO08S/58dCXhU/wy1lfw==
+	t=1796913020;
+	b=VbTsgBT00EwYcXrAPqju6gFQxzQYIHbIyQi/Z2Z+WU1hWXZOnI/M8/9pqSe0J+LAMBDK
+	 q/2BkVuxflIRWwoHAhjS6n1bh+WyxmDeVkUo2u7GlNG3C4jdBSEopn4Y2h2lP7ZOyVd54
+	 iOR08ss14bFMmv7xHpwTZU2TVfCIJHWonjmddGHX6a09Y6RZaVxqr4XlptwYBiS5yRUS3
+	 4gTPp+ufFTDOXz1Mr2VCvR0fIRo/Gi7dnjSJgaVOsmLLtO6+aKcX90P5uXBImAzkMjbqG
+	 DKeepwDrKthwwVP1kjmXJf+dZDJqZiDO2iv9kjAq7tvQRzyrK5d2dHbRgjMrM0g7xWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913029;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=RlZzFyjlSXEnmAsjRdI9j/8r7MiA3rxsNLNMvwhx74Q=;
-	b=XDQz8VgIUY5SwAcke4NEmaTaiIMpEccY8/eNU4x/SP7NLAW5IyKNgKyC9DqSpwo/xLtr
-	 ZePRPbcPi7K4u7NS290/uK2JdP5Ym0edo/AnUCEpDm/lfmd6vzR6CRHbTuy0wdqKGSzM6
-	 KR33XyS6mxLrQUEQge+Q0T31WMnWsLzBtOy/EJUCqO9I7hLKaBcQqjfshIySrn/jI2s5l
-	 3P+lKYZXF7YBsQwadigtEHenrPQtkIBVzp7xXAA3JYjh2j+qyeoAGog0gpfQuGnCDWDtA
-	 hUlwhDhBNcju0/n51RDGGiSMFGTjGgV8+JtVBmF8SGq7BbIs/xVQeze73kIWqsJm+ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913020;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=TpV8xv4iBB41slMxubaI5xcsrAP+DAeiKuuiBgLnGUc=;
+	b=L3+PKmy7LWlwwPI6u+lu9TTnotV8OSo0ukaikgALuFor9UYvVlCq24on9n8zNbsFJhtL
+	 fAh7RxznzlHvRk2iJtaK602EoZl9HtRZi33xE/2cLajd59Mf+5yQpKQLnJ16OIjiGR/P5
+	 F7CeLhPrLXzCv/NWuxe/S3nuTb53zeTW43YxEHa9Z8yMQZTzGL3j3Bol2Fm1XeBiePzVa
+	 th+dC9rpumAId2AAFz/0D4+gP/Sh/fiHZ5PqJnwKqqb5G0vnPOzqHd8tK50XiVD/iB4tj
+	 4Um6cstzrDOUElunAd8Q65xd7h0p5BrJDht0iPsbuFF39MO/78Jqwd6Qq/BBy4us6Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=cJXrQZHs;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjmkEUbf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD549606A32D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD549606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFB6606A325;
+	Thu, 10 Dec 2026 14:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=cJXrQZHs
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jlZqZ13zkzMm5G;
-	Thu, 10 Dec 2026 15:30:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796913019;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=RlZzFyjlSXEnmAsjRdI9j/8r7MiA3rxsNLNMvwhx74Q=;
-	b=cJXrQZHsFKDHl2mFvTw30BBWsCzGmff3rXdhpJhKYdsBnqJdbPHmCNK/8UG+TOD+Yqk3jg
-	+xCLxLk7VN6rmQxhEhFq7qC1THUZbCZIOs2t8NBZp9/qQRZoKDVLqohs4Sx6mhRuNSZhRP
-	Lw3YORACyD1dsWww2So5lrx7CflNFAORUWvAJ+UG/9sShswzaB+eLcvRqhFX7D+q+3Y8I5
-	CltvDa84m8F1PD5ZJERhZgD8KmZOSsEFpWh0kzrXdtGUqEVq7cqmLpwmhPyI9b0bSoZrUh
-	9gKgpsS3oWPtGbKxhBr+3MtNR+kT6rhUl3h+Q7K4pSVALR2X77by1pjqtRUtsw==
-From: Qing Ming <a0yami@mailbox.org>
-To: dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	alex.aring@gmail.com,
-	netdev@vger.kernel.org,
-	a0yami@mailbox.org
-Subject: [PATCH net] ipv6: rpl: fix stale IP6CB offsets after in-place SRH rebase
-Date: Thu, 10 Dec 2026 22:29:59 +0800
-Message-Id: <20261210142959.254926-1-a0yami@mailbox.org>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjmkEUbf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE9661F0092B;
+	Thu, 10 Dec 2026 14:30:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796913019;
+	bh=TpV8xv4iBB41slMxubaI5xcsrAP+DAeiKuuiBgLnGUc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=DjmkEUbf8mCCuiRPfvS5o9JqnIr44gdZ4QllWlPKKrMbFxPX1YpsU++6PraXZyErY
+	 m8mlf7DFRiaEYwKM4ddq1gzhAk2JzEQE3Jn7Hh5sZ4K3NET8aa8D7Te9/ahjQXfO+m
+	 QjrJnJ+oRPFRS1KNztH0LNXwjQiNTFp7lTvp5suzj7q0W3uPTjgF3hvjwj8EC5qDlq
+	 AggyFAP4AIBal7vPmkSXb1tQQQ2zEAZGNgQgMWaZL+n243nhCxubLXWMUFCA6DjROP
+	 L2S0RrGDyFcnxdUDDk6k55UU0LL3y2YCOdf65eJWlNLOhyQNC+j6JdNfZe3UnDOdgh
+	 Qaem62JziuzDw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C1B3808236;
+	Thu, 10 Dec 2026 14:30:19 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,75 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 9cabae847318d0e43d8
-X-MBO-RS-META: xyo3a98uhuwt5i6xpaczg4omgtsxtbp1
+Subject: Re: [PATCH net] mctp i2c: initialise read bytes when no netdev is
+ selected
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179691301845.3157572.7569470567390268144.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 14:30:18 +0000
+References: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
+In-Reply-To: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-ipv6_rpl_srh_rcv() rebuilds the packet in place to reinject it towards
-the next segment, but the layout-relative IP6CB offsets (nhoff, srcrt,
-dst0, dst1) are left describing the pre-rebase layout written by the
-earlier hop-by-hop and destopt handlers.  Delivery then resumes at the
-stale offsets: ip6_protocol_deliver_rcu() reads
-skb_network_header(skb)[nhoff] one byte past the skb head when the
-hop-by-hop header is long enough, and xfrm6_transport_finish() writes
-the same stale byte on transport-mode xfrm completion.
+Hello:
 
-With rpl_seg_enabled, send hop-by-hop + destopt + RPL SRH
-(segments_left=2) so the swapped destination lands on a VRF device's
-local address and the IFF_LOOPBACK self-heal, which re-walks the
-compressed header and fixes up nhoff, is bypassed.  KASAN reports:
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-  [   49.046030] BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu+0x10b1/0x11c0
-  [   49.050097] Read of size 1 at addr ffff8880072ecc08 by task send_rpl_kasan/196
-  [   49.054671] CPU: 0 UID: 0 PID: 196 Comm: send_rpl_kasan Not tainted 7.4.0-rc6-00040-g07aa4b02beee #1 PREEMPT(full)
-  [   49.054697] Call Trace:
-  ...
-  [   49.054814]  ip6_protocol_deliver_rcu+0x10b1/0x11c0
-  ...
-  [   49.054882]  ip6_input_finish+0x193/0x390
-  [   49.054893]  ip6_input+0xd2/0x1f0
-  ...
-  [   49.054972]  ipv6_rthdr_rcv+0x2616/0x4530
-  [   49.055099]  ip6_protocol_deliver_rcu+0xb82/0x11c0
-  [   49.055146]  ip6_input_finish+0x193/0x390
-  [   49.055159]  ip6_input+0xd2/0x1f0
-  ...
+On Fri,  4 Dec 2026 10:42:10 +0800 you wrote:
+> Commit 2a14e91b6d76 ("mctp i2c: initialise event handler read bytes")
+> made reads of an mctp-i2c address return 0xff, but only once a netdev
+> has been selected. Before that, mctp_i2c_slave_cb() returns early and
+> leaves *val unset, so the bus driver sends whatever it holds (an
+> uninitialised stack byte on i2c-aspeed and i2c-npcm7xx).
+> 
+> The slave is registered before any netdev is added. Two in-tree aspeed
+> device trees set mctp-controller only on mux child busses; there the
+> netdevs appear only once the mux has probed, and not at all if that
+> fails.
+> 
+> [...]
 
-The doubled ip6_input frames are the reinjection: the outer walk runs
-the RPL rebase and dst_input() brings the packet back in.  The read
-lands 8 bytes past the 1024-byte skb head (kmalloc-1k).
+Here is the summary with links:
+  - [net] mctp i2c: initialise read bytes when no netdev is selected
+    https://git.kernel.org/netdev/net-next/c/71a58f7ebc7c
 
-Recompute the layout-relative IP6CB offsets once the compressed header
-is in place, the same way the segments_left == 0 path already updates
-them.
-
-Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qing Ming <a0yami@mailbox.org>
----
- net/ipv6/exthdrs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index 843f78d2c6c0..ad82514dd139 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -602,6 +602,14 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
- 	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
- 
-+	/* the rebase changed the header layout; recompute the IP6CB offsets */
-+	chdr = (struct ipv6_rpl_sr_hdr *)skb_transport_header(skb);
-+	opt->nhoff = (&chdr->nexthdr) - skb_network_header(skb);
-+	opt->srcrt = skb_network_header_len(skb);
-+	opt->lastopt = opt->srcrt;
-+	opt->dst0 = 0;
-+	opt->dst1 = 0;
-+
- 	ipv6_hdr(skb)->daddr = addr;
- 	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
- 	skb_postpush_rcsum(skb, ipv6_hdr(skb),
-
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
+You are awesome, thank you!
 -- 
-2.34.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
