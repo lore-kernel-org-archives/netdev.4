@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890288;
-	b=kAbRGyaiBrDQP3c9yyYwDn3JsPVAlBOxTw/epZwm5qLxaLhqCYjbbVVxeAOv6bHnkCCw
-	 npR0bwW8ZYCboYBy2bDcjUDsQU8rWF9r/8ZdMRS51hTzDPa/a6Ks2BUHnWrM6M4U4kxyR
-	 HGwPjUcpHSWutnfLvec+7lWY7lAlq7NM6BWEgRnmHAzlnO0hKKVdkEbSySIJUOCUr2Fv3
-	 vjZDNcBd5yi7jWYbNCfeijai5HtVYeYt8Rayb828zPIX1/2SGFnHJjPKiPw4Z7m6UOyW3
-	 irVD+iohNxVh59zkTm9ouxHfpsMED5uPDRUlQ9OoBUOPygErOxs250EZhWVY8xfvA3w==
+	t=1796890290;
+	b=ZcxHiPUHIQI17Jj/SFzPPNB2QR4uSR9K2eF+oeIB8gtiv/ILof9nf2g5zazR9EKX72po
+	 TTPTT+OETOT6j58iQ2KoM0+mJNcbabrVhvaN96mX2mPdaEpjhdipfJty4tp8T3RT+xWeD
+	 bODs0gPtj0M1OwosKMu5KdQfwJrIHlRXdPhyq/8nPX4tdLcYmKmHzywmZ3hLcqicEpvVy
+	 GVzqc4RLIE0B9KoMkQ/U2/8wSOagcBJSjpwlxKdz7eUpwBRZieP+TkA9hOJtqYrxLymZs
+	 dHeNhFeeTkjgWNhSqmuX2QVMXQpReVZESs+OLUFNIKbJjuXJAwq1W+rwOqqNovJtL3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5hjiAOLb7/ar3SQw/1xGpaP2LibkPFBN2bzllJmpTms=;
-	b=oQt+FoGSt8VRoHoDc39Oc3DElZ9JKK2rPWRCZuSfKe2Z6zOJhunVYosWq8CQvuD5lghw
-	 VE8BBkb7CA5ydaelJfuQxLLPdBHKCtyaH1NvJV3u7xqev50wKvFE9PkOUFQ0HnPrfzqtn
-	 v4qe+96Akw+/VQf3J7F+5mJvFdaOewpm5b1bq2Qne9WKOWZk3+bB3SlvMil7EVpL6LSQs
-	 +IG8UTbCGpIBEC8G/6QCR+CNItmRQ6SR5Ds7gLIjOLAX7A/tLviGxEPzZQpefEsm3mV1x
-	 EbyuCq1rSHRCupOgs4VrQ57NsZJHmqgSK7R1mhmVvkhA3P93pDHM0ykdpPVb5ci9+ig==
+	bh=41Q5dmSNxqQEQPwXjL9vxhe4l+6D0Xf1ahiSVjbhpb0=;
+	b=uDyaJL2DelW1u723BV1nTTeHOuvsaPq2iiopGy8tFxUWMdaKficTBWfEbVjr8ZJl8CGq
+	 FqrTth8qKi76TVaxHgsq1hSsSZyTmFDlM+Ec59T0Eib7QGobDbBnK6x1+FG1HiWoIT4o+
+	 Pa7ys/xEFplmBhBjIGL9ffykoinyp7aq0t8FxcAkZg9lISDGvCmP+ziOLcbNLnxJe+kUW
+	 NZ81jj+0AuBVajV1jQOSNUyHRJUZhTHRKWkiRogc4dD/VveUmyjsKsL3Y8edTaLM28Q1F
+	 oWYv3VYMsusGWKtp7t8VO7MwMxK9hUbeO9P1JFOxai9Ls2xIOPcO+Wn2frVfNjd47Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=hlN9uv6m;
-	arc=none smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=qB448RjC;
+	arc=none smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B04606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B04606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E107B606A330
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:11:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E107B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=hlN9uv6m
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99bf7b97f12so419168241.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:11:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=qB448RjC
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f02c224215so489482e0c.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:11:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796890287; x=1797495087; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1796890289; x=1797495089; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5hjiAOLb7/ar3SQw/1xGpaP2LibkPFBN2bzllJmpTms=;
-        b=hlN9uv6mogs32eS8oX0N/jsNRUMQl0i1UUWnlXqOreMKyl0MSXr6QaZKugq6Hm0syL
-         vG2+shzovo8suK88gEQLXYXLsEspGazuMEjyp1Td6Lq9g6VEA83qJvfzTGA21L1Jn3YQ
-         Ctq6ej5QrvVNct+k1t4GvoUCA4B4OnghP5+kI=
+        bh=41Q5dmSNxqQEQPwXjL9vxhe4l+6D0Xf1ahiSVjbhpb0=;
+        b=qB448RjC/h+x0jHq+JR4ktLJ6+kPQfh1jLdcC7Cpj1EzexpoFCGF/+Ogt7c7LMZfLl
+         dHsB/xPOlCBu2a7UHR7j9Bq/YBUDAHGJZmuhuLhEs+qUviBVcwGN8BnLOEUFTmlMm/oj
+         AuACNA2pJ12IAEnANMbcz3qnEBhAZ/AV2Xqzw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890287; x=1797495087;
+        d=1e100.net; s=20260707; t=1796890289; x=1797495089;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5hjiAOLb7/ar3SQw/1xGpaP2LibkPFBN2bzllJmpTms=;
-        b=tSvguBXtJMeKNpg5n/IMbCR/g4gJqaxk3a1ypQjie/wMkLIpP2nB17QfWJiVo15BLD
-         BMmy5VLQ3GeUf6kC6aqJfqGE1Vw8JBU/5cZFR25gAh6RkQJm0Clc7n+SA5qWXQ8HzWD5
-         gDEb8opZBG1KuEW0XNjm0kR7AWvTvRPZnSLijzJhEuu49dIu9BwrPSj/rhM1nzp9SIqI
-         VlTR1fAcY0XBBoCgtA1B5a28QLjTitG0j67TVI+0oe3UGfuiJOLYYRnQnMyBPkWn5hqu
-         4kxhG2FQDCe5MexsxwehP/YmiRTArBiRbyc7fB6bPjKHoflShEpqTR5/1Wh7lR1T7zHc
-         4QuQ==
-X-Gm-Message-State: AB4q+uEaAtFBjW1f4JaOv6NOWwT5aDXdAe8yVEkab9iUkjgO61+taSOh
-	wttjJOkJ5yVo0WMCrJBA44flXaMEaduzejerHuM7lXLli3gAxPryatr4hIwlh6BsLfaLFZYFdQ6
-	7eSMH3w==
-X-Gm-Gg: AZFdTZd8qTCHE5ZLK1vDk5X4IQ6KB4RbfEBoGoU++EZsKgyk06aG6wTJT6DUS4CZP+G
-	C2WiDXJ1Pir+iatFI9pQnhhZ/c7I+WwPey6z+1dQohD9GSJgB/ZmhdxQoaCO6/QOSXyZ7UZWhev
-	c5ws1jjFolWqGyPq8Nd0AuEKmfo5F/sB5keZxoKpMmHefYeG3FCTF/INyPaOF8O4LcJ/61UpfDB
-	vkLHgn/eOvhTsNEdHJFibhjR7CkJrAtBXw5Mp8LATmNHdZyXRk2pGNjzSyAPVH9ZYauksNqTV9l
-	d7s3LoIaR+tYc4wgw8qG1rAzRAwcJ1eASIUFZaBNKcLNpZNicqCnUv9b94sTsw5/LFlGX0pw8uw
-	cttX8cUP7gLK396SW8MB0FSOfLiihqNzi4DvJOc6qUiEZoVUVhsXaoOeC415FtKLIfMnSXAweDO
-	ijhnrmIq2HhKhcqoX3WPcKkjX0Tou7U6LFGZ335UhTcpvY3yaC7hb7EbvGaV741XHhUdvOSYl4e
-	fCmYNesmTNuPVfm2ncllRkQsqW0LtGL0v4ey/GCXfNlClyapnmGyB1Gd8yJzTlQOqe7sz2btIh6
-	mPs+Udh1YEUTk9hCBVwzXORuUo5oqhzZusU3TqTJbdYxEtlw0uHeFiivUg39+ZG51i9INfmU0SY
-	J6cdQR1KmsE8XXYQ0IN7lHkV5vhv+PP2gWv6d+Jr3TeSx+bgw7+uKuqw0HK6PYxnVctnh9dzKln
-	aInyB19MFVlL3cSxSkYf6wxaothvfXdIGcTH25MNLTRtjzMQy8jCJ268girVQJr/4=
-X-Received: by 2002:a05:6123:552:10b0:5f0:2b3a:3882 with SMTP id 71dfb90a1353d-5f05c0dc0e9mr727626e0c.3.1796890287332;
-        Thu, 10 Dec 2026 00:11:27 -0800 (PST)
+        bh=41Q5dmSNxqQEQPwXjL9vxhe4l+6D0Xf1ahiSVjbhpb0=;
+        b=fBNtbDDvK6FrFSU8XCbwzwfroXfFPiIcEBCG+L5ORuC38G+pddR7KjYq1vRn9yW1ay
+         FBnLMJjK0ndcCDhJEzvMt7wAvW+thl46qaGkj2VgrgzFb4dDh/2xPx1PrVGHLOhA8WGS
+         UMre9Mi4upywY2wo8E17p8IeCUD1BflJDyzC/unIZBFAPqlJgELFDp91y9ELau43ADrU
+         GcqHMZNtdWhKJGqkz/J2C1CqknuUmSYLEfS1sVFjU7ld6GYMZPkSRPrH81EFqEunmVg/
+         k1mvRhqP/zrDG1tJ669IrhRESGLPy9vxW7jYuudvzPfvjPSWi6LTAuhcK9LB3dlcxB5/
+         0zug==
+X-Gm-Message-State: AB4q+uGuamQi6KS76If+m/kCzZ2BBo8CIRT/Aopy+qoKdD1HGans6Brj
+	3en/fGZ5HH9pbePmipq8xXCHUVmmVf5CW3mcS3Thd0HL+MA6D/Nod8bPZLaKIsse2V7KIoHFCJE
+	6KW0x1A==
+X-Gm-Gg: AZFdTZfdXHr9uJoX9fnYrYvWcEfpSA9jP6zwLJoF7iDjJKFCX1KfuPwkPvyH69t1MRp
+	eFBgI5AIszPUnHAsfvf812W8u63LpmGZowI4KQvKvmQ4DgbMeRlR9XW21lgYAAuBROzjTiZjxir
+	uxsXX7Ee65lssVgLRYVRsmgPQxlzFvtLgXs5vEpbH2Ig4LGrUP7mQIwgIfL7n5NzfdwQQfhlRQl
+	Gu6ffkJSiKjhff1ZYgRnB03gpKMXfx/TH2DrUJZqea+Nejl1vQNYxVgRKB6mp461ioTZyL1g7Yh
+	BDFHHLnDjW4+MPRnlkMMt+0TuHj4LeI5PWb1LnPZPUMhLATKTq5LrogCc6soD//jR5y+N+j9yse
+	YuZd3yqG2tsR7O1A32Z4CdBK/TK3o2L/N8ZnAlCZ5Gz6juYFUNUym+kiy6eYdqFQvQBzLzOraY9
+	uZXABRh6Y5RbKUdUS99680FkEbOMcwTfrStUlYw7zbijx2M72px3S0Yl1cPYPYSWHsXF/h433tc
+	FhfEdWl+gP72MIRS6fgLxOMltz6194jZ3238qTphidO3bRRDJGd8dlk4Bkm9oZo1SIvqaiHn2hz
+	Ht4T2Z+l694xamQHTllQRNxR8VYK9ChuUJzSrQbQ4UvB6f6HkQBr4Y9mL3lT/ODhdW8kB8WCJap
+	6r9HOxncgAk3cox20U2OdkY6B4AVocNxLVYf4uwF7l/YmLvCbEKVfsXmxO+D27mlJ2gnC1hlwnh
+	JBoqGno/I+RWau2fvrgXikQTn6A/fQk5qyihqbOIYCopGU2RboYZb6m8an+aT72/s=
+X-Received: by 2002:a05:6122:10c6:b0:5f0:4284:c9f2 with SMTP id 71dfb90a1353d-5f05c1d2e03mr662713e0c.20.1796890288797;
+        Thu, 10 Dec 2026 00:11:28 -0800 (PST)
 Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05304addfsm1762188e0c.8.2026.12.10.00.11.25
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05304addfsm1762188e0c.8.2026.12.10.00.11.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:11:26 -0800 (PST)
+        Thu, 10 Dec 2026 00:11:27 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -89,9 +89,9 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	horms@kernel.org,
 	shawnq1@163.com,
 	victor@mojatatu.com
-Subject: [PATCH net-next 1/8] net/sched: validate the size table before a qdisc change
-Date: Thu, 10 Dec 2026 03:10:56 -0500
-Message-ID: <SER-FAOP.v1.r0.20261209135118-1@mojatatu.com>
+Subject: [PATCH net-next 2/8] net/sched: unbind class filters only after a successful delete
+Date: Thu, 10 Dec 2026 03:10:57 -0500
+Message-ID: <SER-FAOP.v1.r0.20261209135118-2@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
 References: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
@@ -110,61 +110,86 @@ Reported by shaos <shawnq1@163.com> with a reproducer, which was verified
 in our test environment.
 
 The issue:
-qdisc_change() runs the qdisc's ->change() callback and only then parses
-TCA_STAB. A request that carries both valid options and a malformed size
-table therefore returns -EINVAL after the change was committed, so the
-caller sees a failed change that took effect. qdisc_create() already
-validates the size table before ->init(); the change path did not.
+__tc_ctl_tclass() runs the reverse-binding walk after tclass_del_notify()
+without checking whether the class was deleted. When the delete fails
+because a filter still references the class, the binding is cleared
+anyway: the filter keeps its configuration but no longer pins the class,
+and an identical delete retry then succeeds.
 
 The Fix:
-Parse and validate TCA_STAB before calling ->change(), and drop the new
-table when the callback rejects the request.
+Report the deletion through an out-parameter and run the walk only when
+the class was actually deleted. tclass_del_notify() can also fail while
+sending the notification after a successful delete, so its return value
+alone does not answer the question.
 
 Conditions to recreate the bug:
-Add a netem qdisc with a 20 ms delay, then change it to 100 ms in one
-RTM_NEWQDISC request that also carries an empty TCA_STAB. The request
-fails with -EINVAL, but a dump still reports the 100 ms delay. Needs
-CAP_NET_ADMIN in the qdisc's network namespace; unshare -Urn is enough
-and no traffic is required.
+Add an HTB qdisc, a class 1:1 under it, and a basic filter attached to
+that class's own filter block (parent 1:1) with classid 1:1; a filter
+attached at the qdisc root is not reached by the reverse-binding walk,
+which only visits class blocks. The first RTM_DELTCLASS of the class
+fails with -EBUSY and the class and filter stay. Repeat the identical
+delete: it now succeeds and removes the class that the filter still
+referenced when the first request failed. Needs CAP_NET_ADMIN in the
+qdisc's network namespace; unshare -Urn is enough.
 
-Fixes: 175f9c1bba9b ("net_sched: Add size table for qdiscs")
+Fixes: 07d79fc7d94e ("net_sched: add reverse binding for tc class")
 Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144817.66648-1-shawnq1@163.com/
+Link: https://lore.kernel.org/netdev/20261022144827.67604-1-shawnq1@163.com/
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
- net/sched/sch_api.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ net/sched/sch_api.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index f36c41224bcc..ed2679d35107 100644
+index ed2679d35107..e08d3a896564 100644
 --- a/net/sched/sch_api.c
 +++ b/net/sched/sch_api.c
-@@ -1462,9 +1462,6 @@ static int qdisc_change(struct Qdisc *sch, struct nlattr **tca,
- 			NL_SET_ERR_MSG(extack, "Change of blocks is not supported");
- 			return -EOPNOTSUPP;
- 		}
--		err = sch->ops->change(sch, tca[TCA_OPTIONS], extack);
--		if (err)
--			return err;
- 	}
+@@ -2138,12 +2138,14 @@ static int tclass_del_notify(struct net *net,
+ 			     const struct Qdisc_class_ops *cops,
+ 			     struct sk_buff *oskb, struct nlmsghdr *n,
+ 			     struct Qdisc *q, unsigned long cl,
+-			     struct netlink_ext_ack *extack)
++			     struct netlink_ext_ack *extack, bool *deleted)
+ {
+ 	u32 portid = oskb ? NETLINK_CB(oskb).portid : 0;
+ 	struct sk_buff *skb = NULL;
+ 	int err = 0;
  
- 	if (tca[TCA_STAB]) {
-@@ -1473,6 +1470,14 @@ static int qdisc_change(struct Qdisc *sch, struct nlattr **tca,
- 			return PTR_ERR(stab);
- 	}
- 
-+	if (tca[TCA_OPTIONS]) {
-+		err = sch->ops->change(sch, tca[TCA_OPTIONS], extack);
-+		if (err) {
-+			qdisc_put_stab(stab);
-+			return err;
-+		}
-+	}
++	*deleted = false;
 +
- 	ostab = rtnl_dereference(sch->stab);
- 	rcu_assign_pointer(sch->stab, stab);
- 	qdisc_put_stab(ostab);
+ 	if (!cops->delete)
+ 		return -EOPNOTSUPP;
+ 
+@@ -2165,6 +2167,7 @@ static int tclass_del_notify(struct net *net,
+ 		kfree_skb(skb);
+ 		return err;
+ 	}
++	*deleted = true;
+ 
+ 	err = rtnetlink_maybe_send(skb, net, portid, RTNLGRP_TC,
+ 				   n->nlmsg_flags & NLM_F_ECHO);
+@@ -2347,11 +2350,16 @@ static int __tc_ctl_tclass(struct sk_buff *skb, struct nlmsghdr *n,
+ 			if (n->nlmsg_flags & NLM_F_EXCL)
+ 				goto out;
+ 			break;
+-		case RTM_DELTCLASS:
+-			err = tclass_del_notify(net, cops, skb, n, q, cl, extack);
+-			/* Unbind the class with flilters with 0 */
+-			tc_bind_tclass(q, portid, clid, 0);
++		case RTM_DELTCLASS: {
++			bool deleted;
++
++			err = tclass_del_notify(net, cops, skb, n, q, cl,
++						extack, &deleted);
++			/* Unbind the filters only once the class is gone */
++			if (deleted)
++				tc_bind_tclass(q, portid, clid, 0);
+ 			goto out;
++		}
+ 		case RTM_GETTCLASS:
+ 			err = tclass_get_notify(net, skb, n, q, cl, extack);
+ 			goto out;
 -- 
 2.43.0
 
