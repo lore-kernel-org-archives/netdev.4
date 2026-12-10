@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920024;
-	b=cVmcRApFuu9BneYdN/ZYNRARW8ybTXrfOrMIiew1rLPT/Ps9QeZdUNdrMy6aEwDK/U1n
-	 torRCQB6aUmgsD45ihBkbh+va4AOW34FHGS/XSXffnxewhm5BM690okkQaMANGcsNFcED
-	 37unKIJcmzqHSml/tfu51bI4vha4z8yBwtsci8r71qfBLN9tU/sIYNlyeeiQ9L1RBzZE8
-	 yyHtOPRQs6WZgGbGX5RsU2bXlw/tQbpvn1hGu4sQJ1DIKodMVT+ng3isEVhRUzHWVrSff
-	 haJg5IbojMdD3z3/2W//N51KWGSM85fTWCxHrqZ+AKcJtvC/exY9l/Ui5MzGMfzeJ5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920024;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=jiUZxFnM8LEQPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=;
-	b=IWMGiS6nHQNDOpNb7RxnLX4SCXJsOwhEHsuun8Qty90JUrwjOKgM0U60LvOCFTbFMP18
-	 nv4G5sU3iwax1z8gq9uG2/c2rapRHnNooKz/1VXgd13VDb3zHUei8+hIxgI4lBPUrxQOv
-	 eCNGf2F3oEt5QdA1yFLTBtITrM/gzNn1mTTbaOZr2c2WufDgiTEifFTWuHwsuRf1bvJC9
-	 vph+JBder74Kj4ivAOxElkagzSjw2LkIJhyl6EgJsxwaQPauPN+Ap26XVCGN5Byv6v6uu
-	 mEVWtG/VSrk42P5YJXpiZ4+abvC8c2rGz9PNTZ/2E+rN24wPwK+d0sHgq/Ujb2KUweA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796920031;
+	b=jLB9ZdZ+fdI9ivUJAXr2WrwkH3QhZhuLkDnbgprBA3n1bk4BoDt5PkHRgWn9p/Mdk8hE
+	 7dnCezjLRwy8dcNhkUdF088UF3UlteeUGOgTCtKtRLp0SYpW1kg0n223H4hkdJg2ZEfym
+	 Ut982CEHI8J3I1RgD+u6p1VttAp+4wlIaI1kUPgzOdowEivsslB0IVbFYYAR4kQELLt3S
+	 4U0AJfddow7+/8UwAeWjVcOIpc2KAvck4U7bPTZspAt9//B+r19Qu52PLsQe6ArC3qjfJ
+	 qXR44JNs6gA0FxIHWgVL4RLuEWWGVD3Xkl1TJiQUXhw2tENYl2nZ5LvIWjJsMgYh0tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920031;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8qOmLFZobr5xAGEyb469LccOXoToGHcPU4fxhv1P4io=;
+	b=zFbdULSo+1DIF5E/DoKlfuIgskIBaNNnBwM2K6e8RgkZfxKKyiUfv7EPoW5f/GTN6FR3
+	 GlD7dsoC+NZRnN7leMS49cPDNAAczSE54NZVdSGzSQcHid4yZ1JYZvJBGwpKp33Pjx08S
+	 u6Sis2t/D+9t7N5MY9D6oGsOHCKqe284UXVMB1KYHnBZ/ZY2QczCctOLr9WE7kn2mdECP
+	 cTtzoL8mOz0+j9xrScWdLJt+tR/eNQORNNWVOO4TOPM6vFa8a3VQYU7hmUP9bpqbHJFYa
+	 15TFp3Miq90mEBLBEAWPMUx/jVlRpMuJbHRUEYvG6frqnuFpUVDgYz4MrSF+pIIAABg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfRbZMfD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2F606A31D;
+	Thu, 10 Dec 2026 16:27:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfRbZMfD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796920030;
+	b=0g3kz//ODDGgBaZ4rOcN3+5QYeWSj4lhLdx4JkNWfgQPsQwITTSFn+Fn3KtkA2VozS9n
+	 SdzByGbUq+h8vQ2CbMMEo8kfmlclUePj51pmtoGEGHJkqSrDynuc+FOdfcVGoo8osnwbl
+	 rILLWurWAJQowCPn9g4o9aleVv//zFFuSkEFO/Fr/BKz5pwVCOoNIxehdUBw0LDmOD1Jf
+	 oeEXqmyzWlWH8jZkjbDGdnGkzGDhaVJubI5CLz+ZaANhngISPDnu4BV3zAJbAAOGz8elL
+	 O/Ny05MkCuy3SuaWrPrW9eoaUcbKK3EzrmFRZQzrD6jYROFV55TYwooGtyIdGLy+RZw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796920030;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8qOmLFZobr5xAGEyb469LccOXoToGHcPU4fxhv1P4io=;
+	b=Mdn/UShG6cwsTuTlVoeSFv7p7kS/0dNU9wWDTARaZR9874VXLMIi3KZcR3hqCwUBzgtp
+	 rWUFWtWUvUd0T/fSnN2JGZjmOsZvl4TPJQhEqZPhi0nYuPb8oO8z+86N7aqe2w5NB8Acr
+	 BuAuET2ouprXt8htxVjcjM0tmhWhLqVYLdtz26iAx0IRQmnu0qX2h3NGqsaGgzbifEAfb
+	 7vziOx6UxjGbi/6ffb3+qw69ElRZcsA+UOGCywJkJHubGYMlcFVkIy5T9o1Ja1Vj498EM
+	 a4PWhyjALrwF47iF/wcK/jlMVvlE15QUhR0H5RHlETNs+dUnpxywzbyCOolJxB/CkfQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDCA606A335;
-	Thu, 10 Dec 2026 16:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDCA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BA47KIo1029316;
-	Thu, 10 Dec 2026 08:26:38 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=jiUZxFnM8LE
-	QPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=; b=XCxZJ6+212RbI4aubWLPdEryevo
-	l/PlIdKkp5D7MqYa/d9PR+htnTDpeNXdgOeJMB4pscx/JZX+cxH1cirmktLkeEVW
-	Kv6jlLgNbAtnwQjb+fPB3WRphZDPOwyOedQDyn1ouC6ZZ2TFZCZSyrVc4RnNAfGQ
-	/pfQjCfK4seb6z182BNvt9TdKzR/wSCQQz5QZDx8fQ9mH0vVWxYhv79cGG2ghenv
-	KA65njs9wD7SR8CkKBJ15qNRUK8zja+7BsmLS/Lw7rU2TziA+JdSHfonqDDThz6T
-	rTPUM17+i8/+JmWSNOH+u4Cugaknx0AAoG8s16MtVqUN8RuCFEooTMNI9aw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jfm25kske-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 10 Dec 2026 08:26:38 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
- 2026 16:26:36 +0000
-Date: Thu, 10 Dec 2026 08:26:35 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        "Jonathan
- Corbet" <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Stefan
- Hajnoczi" <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        "Jason Wang" <jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <axrSu45rw7zXe2Ki@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <axrBxx5qezmgXHSH@sgarzare-redhat>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1ADF11F0092B;
+	Thu, 10 Dec 2026 16:27:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796920030;
+	bh=8qOmLFZobr5xAGEyb469LccOXoToGHcPU4fxhv1P4io=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jfRbZMfDDJAEejpIraiDOE2fMDy3lpdPZfyoQQ8R4b1wo3TljUekIM3KMUIvwxPag
+	 dc9CHU+w9OoY8TMtT49Eq+/f0EX690B4areOr+NVLk8T2UL0T5aLMEbWMWxu8TVMz2
+	 yW552tc4mSGnRO1VHpbbtf1+ZfpfQzmLmHJmYwwpqrMAW3ZoZ/24UBcAuR6Fa069Qi
+	 vHQk4pJnrB2E2LrwCo0coWqXo4y3qtyvsT2dLG0PLKtkAGZzR5vmXPcnClmFYuRoDy
+	 vNUEacWkQr2+/nVFvTE1Fc0RgvojLPWxZvH8t02M2KJ2WX6HSqHMB+n2gDiVte6XeU
+	 mfUGw5ArvTz6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 92F315219F;
+	Thu, 10 Dec 2026 16:27:09 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 16:27:07 +0000
+Subject: [PATCH RFC net-next v2 1/8] net: phy: add a driver for the MT7620
+ embedded PHYs
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,161 +83,292 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <axrBxx5qezmgXHSH@sgarzare-redhat>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX+SPwHiJJfyCY
- Ikl7WLu62DPWhcXvf9IdG7e7k9PSjcfH2mHOYJEA+m/XQOZzLuVtaBi96gEKSn0imqj3i8y/dri
- P38aS+AfEj887kpadxyWUYLWfeRB6P9egglSL+nntuFilKAB1V6N7i6kJiRNNCotc6gzLbYDSYk
- 4N73vfLjVMZsdTLGYQh6Gqoeat14Qi+GPbRvulOsRdoT3RFfYvXBDXjMnN25DwCYSDjFso8XzjW
- y5zCqAmQ6T4Y9aceE5+MBRinvr5FKgf5qRXMwGGEaLT1/iidyh8/cEUQMDizXS92nvR3MUuAThV
- tg7hd6L4X6RjLnkxOXBH0z5/tKqWeeH/WfO0o9e7T40Hj+jJCubd6W9WAbGB2RI+IPH9rFw2xG5
- AxzTuvNIftMpJIPToPJ4v7Q5fK+aewQVwHv5tSc82ieHWwyVu1zEkWU2bCFjI0ohdXV5HqnLU7S
- RI1Pb/D3apLaAA9v+WA==
-X-Proofpoint-ORIG-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
-X-Authority-Analysis: v=2.4 cv=WN3qzXsR c=1 sm=1 tr=0 ts=6b1ad2be cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=VabnemYjAAAA:8 a=obkYGYCa9eBnJMKJB6kA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXy+Ppha6jUaUQ
- vSQLSB2Hm9J7uL2On3rUmcFun1bLno4YXilrLTBtzNKhjr2GZOjmACIUZigfXVWOZBiOTDu6XjI
- rINR7T6hSPlNlkZNe9zIW38Fx0F205E=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-mt7620-dsa-rfc-draft-20261208-v2-1-18fc0c79bd05@gmail.com>
+References: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
+In-Reply-To: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+ SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920027; l=7878;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=1Ohy2jJNYehl5tLO+hQ0H1GJ/fITuIENOysfJxFiG8U=;
+ b=l1hl/oxLX7yvXUHahVPLgcwK8NPpFbpqCbz4ksaKNBl4g0YKcEjk6G+wrqB5+1V2rY6DoAtjZ
+ CMAdG9mW3gICCbFRo8nolNlPusSCMR04LE29l6/hyRtGrp+pBvLQadj
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 04:21:49PM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:06:52PM -0800, Bobby Eshleman wrote:
-> > Namespaces let a host isolate a VM's vsock traffic to a specific
-> > namespace, but in a guest vsock traffic cannot be isolated to a
-> > namespace. The vsock device is hardcoded to global mode and can't be
-> > moved into a local-mode namespace.
-> > 
-> > Introduce a vsock generic netlink family with VSOCK_CMD_DEV_NETNS_SET,
-> > which moves the device to the namespace given by the netns-fd or
-> > netns-pid attribute, as rtnetlink and devlink do, or to the namespace
-> > the request was sent from if neither is given.
-> > 
-> > VSOCK_CMD_DEV_NETNS_GET reads the assignment back, reporting the
-> > namespace as an nsid relative to the caller. VSOCK_CMD_DEV_NETNS_SET
-> > replies the same way for the namespace the device was moved to.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace. A
-> > privileged user wishing to "unassign" the device can move it to the
-> > init_net, which is hardcoded to global mode (so no unassign call is
-> > necessary).
-> > 
-> > Connected sockets that can no longer reach the device after a move are
-> > reset with ECONNRESET, so as to prevent reachability from the previous
-> > and now disallowed namespace. They are reset the same way as when the
-> > device is removed (see virtio_vsock_reset_sock()), which keeps the
-> > semantics simple: the old namespace sees the move as an unplug.
-> > 
-> > Device netns assignment is rejected when it would cause a CID collision
-> > (e.g., moving a g2h device with CID 10 into a namespace with a nested
-> > H2G VM with CID 10). On namespace destruction, the netdev approach
-> > cannot be emulated. A netdev's IP addresses are removed before it
-> > returns to init_net, which makes an address collision impossible, but
-> > the vsock device keeps its CID. Instead, namespace destruction is
-> > deferred until the device has moved. Again, CAP_NET_ADMIN in the init
-> > user namespace is required for the assignment.
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-[...]
+The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
+tuning values that depends on the SoC package, written partly to global
+registers behind PHY address 1 and partly to each PHY.
 
-> > 
-> > static void __exit vsock_exit(void)
-> > {
-> > +	genl_unregister_family(&vsock_nl_family);
-> > 	misc_deregister(&vsock_device);
-> > 	sock_unregister(AF_VSOCK);
-> > 	proto_unregister(&vsock_proto);
-> > 	unregister_pernet_subsys(&vsock_pernet_ops);
-> > +
-> > +	put_net_track(rcu_dereference_protected(vsock_g2h_net, true),
-> > +		      &vsock_g2h_net_tracker);
-> > }
-> > 
-> > const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
-> > @@ -3247,13 +3657,18 @@ EXPORT_SYMBOL_GPL(vsock_core_register);
-> > 
-> > void vsock_core_unregister(const struct vsock_transport *t)
-> > {
-> > +	netns_tracker old_tracker;
-> > +	struct net *old = NULL;
-> > +
-> > 	mutex_lock(&vsock_register_mutex);
-> > 
-> > 	if (transport_h2g == t)
-> > 		transport_h2g = NULL;
-> > 
-> > -	if (transport_g2h == t)
-> > +	if (transport_g2h == t) {
-> > 		transport_g2h = NULL;
-> > +		old = vsock_g2h_net_swap(&init_net, &old_tracker);
-> 
-> IIUC here the device goes back to init_net without the has_remote_cid()
-> check that vsock_g2h_net_assign() does. If, while the device was in a local
-> netns, a vhost guest in a global netns took the device's CID
-> (vhost_vsock_set_cid() allows it, since the g2h CID is not visible from
-> there), after reloading the virtio transport we end up with the same
-> collision that assign refuses with EADDRINUSE. Is that acceptable as a
-> corner case (maybe worth a comment/doc note), or should we handle it
-> somehow?
+Use phy_package_init_once() to program the global registers once per
+package. Hold the MDIO bus lock across page selection and restoration.
+Serialize the sequence with the package lock so every port sees the
+result, including an MDIO error. Use phylib paged accessors for the
+per-port tuning and identify the package from the SoC information.
 
-This can happen and unfortunately I think we just have to accept it. The
-same collision already exists if we do an unregister, start the
-vhost-vsock/VM with the colliding CID, and then register again, all
-without namespaces, and I'm not sure how to resolve it perfectly. Don't
-love the idea of blocking registration and yielding possibly unexpected
-privilege to /dev/vhost-vsock... though I guess if users already have
-the power to introduce CID collision bugs its maybe not any worse to let
-those users block g2h registration.
+The tuning values come from the Ralink initialisation sequence used by
+OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
 
-I can definitely add a comment/doc note in the resend. And maybe worth
-exploring a fix for both scenarios in the future (if possible)?
+The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
+have not been verified.
 
-> 
-> > +	}
-> > 
-> > 	if (transport_dgram == t)
-> > 		transport_dgram = NULL;
-> > @@ -3262,6 +3677,10 @@ void vsock_core_unregister(const struct vsock_transport *t)
-> > 		transport_local = NULL;
-> > 
-> > 	mutex_unlock(&vsock_register_mutex);
-> > +
-> > +	/* The device is gone, so release the namespace it was holding. */
-> > +	if (old)
-> > +		vsock_g2h_net_release(old, &old_tracker);
-> > }
-> > EXPORT_SYMBOL_GPL(vsock_core_unregister);
-> > 
-> 
-> Note: the following nits were flagged by an LLM-based review, please
-> double check:
-> 
-> - After this patch vhost_vsock_set_cid() calls __vsock_find_cid(), so
->   the only remaining user of vsock_find_cid() seems to be vsock_bind()
->   in af_vsock.c. If so, the EXPORT_SYMBOL_GPL() and the declaration in
->   include/net/af_vsock.h can be dropped and the function made static.
-> - #include <linux/mutex.h> is added to include/net/af_vsock.h, but
->   nothing in the header seems to use a mutex (vsock_cid_lock()/unlock()
->   are plain function declarations). Is it still needed, or a leftover
->   from an earlier version?
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ MAINTAINERS                            |   1 +
+ drivers/net/phy/mediatek/Kconfig       |  10 ++
+ drivers/net/phy/mediatek/Makefile      |   1 +
+ drivers/net/phy/mediatek/mt7620-ephy.c | 171 +++++++++++++++++++++++++++++++++
+ 4 files changed, 183 insertions(+)
 
-Both legit, will fix.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b6331b007ae7..c139a1100dee 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17052,6 +17052,7 @@ M:	Qingfang Deng <dqfext@gmail.com>
+ M:	SkyLake Huang <SkyLake.Huang@mediatek.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	drivers/net/phy/mediatek/mt7620-ephy.c
+ F:	drivers/net/phy/mediatek/mtk-2p5ge.c
+ F:	drivers/net/phy/mediatek/mtk-ge-soc.c
+ F:	drivers/net/phy/mediatek/mtk-phy-lib.c
+diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
+index 3b9cf82c0cb2..5bec73ec6491 100644
+--- a/drivers/net/phy/mediatek/Kconfig
++++ b/drivers/net/phy/mediatek/Kconfig
+@@ -21,6 +21,16 @@ config MEDIATEK_GE_PHY
+ 	  common operations with MediaTek SoC built-in Gigabit
+ 	  Ethernet PHYs.
+ 
++config MT7620_EPHY
++	tristate "MediaTek MT7620 Fast Ethernet PHYs"
++	depends on SOC_MT7620 || COMPILE_TEST
++	select PHY_PACKAGE
++	help
++	  Support for the five integrated Fast Ethernet PHYs in MT7620.
++	  The driver configures shared analog registers and per-port tuning,
++	  selected by the SoC package reported by the MT7620 SoC information
++	  driver.
++
+ config MEDIATEK_FE_SOC_PHY
+ 	tristate "MediaTek SoC Fast Ethernet PHYs"
+ 	depends on SOC_MT7620 || COMPILE_TEST
+diff --git a/drivers/net/phy/mediatek/Makefile b/drivers/net/phy/mediatek/Makefile
+index 6f9cacf7f906..4980f085ab9c 100644
+--- a/drivers/net/phy/mediatek/Makefile
++++ b/drivers/net/phy/mediatek/Makefile
+@@ -3,4 +3,5 @@ obj-$(CONFIG_MEDIATEK_2P5GE_PHY)	+= mtk-2p5ge.o
+ obj-$(CONFIG_MEDIATEK_FE_SOC_PHY)	+= mtk-fe-soc.o
+ obj-$(CONFIG_MEDIATEK_GE_PHY)		+= mtk-ge.o
+ obj-$(CONFIG_MEDIATEK_GE_SOC_PHY)	+= mtk-ge-soc.o
++obj-$(CONFIG_MT7620_EPHY)		+= mt7620-ephy.o
+ obj-$(CONFIG_MTK_NET_PHYLIB)		+= mtk-phy-lib.o
+diff --git a/drivers/net/phy/mediatek/mt7620-ephy.c b/drivers/net/phy/mediatek/mt7620-ephy.c
+new file mode 100644
+index 000000000000..c7f6aea86640
+--- /dev/null
++++ b/drivers/net/phy/mediatek/mt7620-ephy.c
+@@ -0,0 +1,171 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT7620 integrated Fast Ethernet PHYs.
++ * Tuning values from the Ralink initialization sequence used by OpenWrt
++ * gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
++ */
++#include <linux/module.h>
++#include <linux/phy.h>
++#include <linux/sys_soc.h>
++
++#include "../phylib.h"
++
++#define MT7620_PHY_ID		0x03a29400
++#define MT7620_PHY_PAGE		0x1f
++
++struct mt7620_ephy_shared {
++	bool bga;
++	int init_err;
++};
++
++static const struct {
++	u16 page;
++	u8 reg;
++	u16 bga;
++	u16 qfn;
++} mt7620_ephy_tuning[] = {
++	{ 0x4000, 17, 0x7444, 0x7444 },
++	{ 0x4000, 19, 0x0114, 0x0117 },
++	{ 0x4000, 22, 0x10cf, 0x10cf },
++	{ 0x4000, 25, 0x6212, 0x6212 },
++	{ 0x4000, 26, 0x0777, 0x0777 },
++	{ 0x4000, 29, 0x4000, 0x4000 },
++	{ 0x4000, 28, 0xc077, 0xc077 },
++	{ 0x4000, 24, 0x0000, 0x0000 },
++	{ 0x3000, 17, 0x4838, 0x4838 },
++	{ 0x2000, 21, 0x0515, 0x0517 },
++	{ 0x2000, 22, 0x0053, 0x0fd2 },
++	{ 0x2000, 23, 0x00bf, 0x00bf },
++	{ 0x2000, 24, 0x0aaf, 0x0aab },
++	{ 0x2000, 25, 0x0fad, 0x00ae },
++	{ 0x2000, 26, 0x0fc1, 0x0fff },
++	{ 0x1000, 17, 0xe7f8, 0xe7f8 },
++};
++
++static const u16 mt7620_ephy_local[] = {
++	0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313,
++};
++
++static int mt7620_ephy_read_page(struct phy_device *phydev)
++{
++	return __phy_read(phydev, MT7620_PHY_PAGE);
++}
++
++static int mt7620_ephy_write_page(struct phy_device *phydev, int page)
++{
++	return __phy_write(phydev, MT7620_PHY_PAGE, page);
++}
++
++static int mt7620_ephy_init_shared(struct phy_device *phydev)
++{
++	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
++	int i, oldpage, ret, restore;
++
++	/* Global analog registers are accessed through PHY address 1. Keep
++	 * the bus locked across page selection, tuning and page restoration.
++	 */
++	phy_lock_mdio_bus(phydev);
++	oldpage = __phy_package_read(phydev, 1, MT7620_PHY_PAGE);
++	if (oldpage < 0) {
++		ret = oldpage;
++		goto unlock;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(mt7620_ephy_tuning); i++) {
++		ret = __phy_package_write(phydev, 1, MT7620_PHY_PAGE,
++					  mt7620_ephy_tuning[i].page);
++		if (ret)
++			break;
++		ret = __phy_package_write(phydev, 1, mt7620_ephy_tuning[i].reg,
++					  shared->bga ? mt7620_ephy_tuning[i].bga :
++					  mt7620_ephy_tuning[i].qfn);
++		if (ret)
++			break;
++	}
++
++	restore = __phy_package_write(phydev, 1, MT7620_PHY_PAGE, oldpage);
++	if (!ret)
++		ret = restore;
++unlock:
++	phy_unlock_mdio_bus(phydev);
++	return ret;
++}
++
++static int mt7620_ephy_config_init(struct phy_device *phydev)
++{
++	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
++	int addr = phydev->mdio.addr;
++	int ret;
++
++	if (addr >= ARRAY_SIZE(mt7620_ephy_local))
++		return -EINVAL;
++
++	/* All ports must see the result of the one shared tuning sequence. */
++	phy_package_lock(phydev);
++	if (phy_package_init_once(phydev))
++		shared->init_err = mt7620_ephy_init_shared(phydev);
++	ret = shared->init_err;
++	phy_package_unlock(phydev);
++	if (ret)
++		return ret;
++
++	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
++	if (ret)
++		return ret;
++
++	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
++}
++
++static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
++	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
++	{ .family = "Ralink", .soc_id = "mt7620n" },
++	{ }
++};
++
++static int mt7620_ephy_probe(struct phy_device *phydev)
++{
++	const struct soc_device_attribute *soc;
++	struct mt7620_ephy_shared *shared;
++	int ret;
++
++	soc = soc_device_match(mt7620_ephy_soc_match);
++	if (!soc)
++		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
++				     "MT7620 SoC identification unavailable\n");
++
++	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
++				    sizeof(*shared));
++	if (ret)
++		return ret;
++
++	shared = phy_package_get_priv(phydev);
++	phy_package_lock(phydev);
++	shared->bga = !!soc->data;
++	phy_package_unlock(phydev);
++
++	return 0;
++}
++
++static struct phy_driver mt7620_ephy_drivers[] = {
++	{
++		PHY_ID_MATCH_MODEL(MT7620_PHY_ID),
++		.name		= "MediaTek MT7620 PHY",
++		.flags		= PHY_IS_INTERNAL,
++		.probe		= mt7620_ephy_probe,
++		.config_init	= mt7620_ephy_config_init,
++		.read_page	= mt7620_ephy_read_page,
++		.write_page	= mt7620_ephy_write_page,
++		.suspend	= genphy_suspend,
++		.resume		= genphy_resume,
++	},
++};
++module_phy_driver(mt7620_ephy_drivers);
++
++static const struct mdio_device_id mt7620_ephy_tbl[] = {
++	{ PHY_ID_MATCH_MODEL(MT7620_PHY_ID) },
++	{ }
++};
++MODULE_DEVICE_TABLE(mdio, mt7620_ephy_tbl);
++
++MODULE_DESCRIPTION("MediaTek MT7620 Fast Ethernet PHY driver");
++MODULE_LICENSE("GPL");
 
-> 
-> Thanks,
-> Stefano
+-- 
+2.53.0
 
-Thanks!
 
--Bobby
