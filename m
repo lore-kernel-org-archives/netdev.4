@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796874972;
-	b=CNJ5SdIL1v9qqes6Eof/6n2k33OuT9NP8l/m8IILtcVDnKkUtlY4uZ0zanaJK5/6mu2i
-	 xRvyNKH5aNHouv9bayPjSuoKQjjSzT6pTE/iyvSugXXwor7u1/UTEMP7YuHctRxxzAn/g
-	 6f/d6N6Qx6KNOqAnq3R/ZoFacxV4isxQSTBE8aKIaX7/ma6z5Tg46qDKEmzDwL9Jh3hr6
-	 b5ewddQ76D0yMQQJsppcQLwbS0Jckh8ydICiNA5//luZYWGPtGWor3wkR1XBXRq6nAZtB
-	 33GasVhjP7/tiRu3kOH09CbIV/QzTdZ182TMAh1sbBgikjYUNM+vEyh+rV8GIrHdlmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874972;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RxOdxq6LftnQlDgnsEKv0upSbgtVR8OEh2NXVx6ytKY=;
-	b=oYwggffur+3JUtOShILly7XcTH1mJ5L8wlHNi5aAP1U9e5WgaIXJWQJgn3afjzZD+0nB
-	 YK9w61P+Ba8d2MKuwmKgkjKDnqtOjjtmex6u5W3Dl013xODDkK/NVRysUmohuIfACNbJ3
-	 obBuxPkPycT5tEKz9CqpBsGD9bLbgEUZ+NLXZL+6CnjTqwjzuVf43fjum27O2PHt8WGbS
-	 sj3XmDg/M1J4xSWLhKRdagyzaOuct1gSOGzFjFRN3TQToCU/bVotfz6wcDroLrtwwClTB
-	 x9RjwkBu/q7X0TJZt09TJfNvs2IvGg8UaOy8XtHblyrEh29wuA6iXXhHZz2UQ+rVmeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbiyaxWA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796875027;
+	b=lI0lJPUi45IhSRXbpjemck4TB2Fo+GINAT7aN739syJ+ecnpNXQ59gz2S+ifz/nulsuM
+	 rXHFLXPIvQKc1FYe3bPzFOGsGuv3mYwrGzwEwy2ZMikH/O26ylhlx+DzdG5Vqw/12deqk
+	 SnrFqqNSQYCEAu8HObYJF0NCi3jTLWO6ArG/yewc6jH36qPZs9dGZa+BW1I7DBUqkzuNo
+	 IasYhmvS34TfS/FVJZC46SFAXxce9IrgCRNQBJKqRWr5k+tng2KmKs2FyS9ywEWdHiDF1
+	 9+8msAGN6gBkrOHM/+iDh93qJP+rgXj0sQCTo1g1ts0xIClXU6Ww8vaGFx//GmLrtSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875027;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=y1SWrDUdBfOBX6M/NlLftefVDtr7WbUpqkxDLoZR9t0=;
+	b=n9bjPfffz51g1KBwbzX8g6IP5O2/5Qwo2PqXnI33K3c60uSdZjLLOQvd7DBvmqskQ77M
+	 UWf3EoLeAYX0X29Vp995U7Lpd4RwDpCLyj1owTsZyWL3deBb6iMS+Z7UF11N0F9wfiMOS
+	 l7ZluKpIzt990H0BK+wWQLvhDWAwserliH2eR3blZ0l0k0x0WtZUnXnj9PZGo5cgxLfDr
+	 SruDxURcpjjD00m6Y/Jmj9fh8fQLRiQCQT9Z79kNtjgU1OBQO5hmSsdaK66FIK109gUCt
+	 Ee8DAg/GqUcM5538bkOX90zwMXQoQnhAPy4iifZMkSXR3DC6pYHFUvQpXoMiOHrSF4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C7Yjdxw/";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB7A606A329
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44470606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbiyaxWA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796874971;
-	b=b5xdfx6zHNhAg0g4OhpDkZWYnQpcqtDpht5hOn3rH02StafGL+aAOBC/SNEcy5Fa7Czm
-	 Wifr1UdL+XPL2YLy8SdphMhkNKT9aMEQxxe6a36AnvJhpmGoiZNHG7RGzsgF/4SZMkoTH
-	 GZVONruhRzYu7T+XcMoh1boEYd4O9ORpFQK3KC0RHucRMkn3CrHg3f/z9RahU028ZUJQR
-	 Hy8k2cvXROyfKmOUyqhWyzD66B2LeVr4cJSALdmE+yhVNLTvgJ8pkH9YqkGU6Rd3QDzxb
-	 /4PugtIw1hlJSrERpVjZAxqcXDuWfcJdMHpu9IaXVv2NZAZZpumNXvWk5zxIYsM1/rw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796874971;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RxOdxq6LftnQlDgnsEKv0upSbgtVR8OEh2NXVx6ytKY=;
-	b=kcwEEKDqTgFNS/M/1vj3FhCH0hjRI+fjNg8s1bolBGw22Q1hPvGJsZjo08Tk2C4Ctx4s
-	 XH65/77MZbBn+tqwdN+Crfmy6DrglRKiWHLJwCQA3M1iI3zcJmfCyh9NfO/AlPKpLl0vx
-	 6gu0CTUuCibRszEbWHO7O7Th0kcqQMsgXaOpKkdFfhHkld23SCF8t+HikWOjPyrI265Ca
-	 2O7ehxsNWJEfWENjRhGs647UnJRtA0MwplMvuCNAtkbJhu/KTjGVezbxNswpVIH4+5yJL
-	 6wYgtCmjvh+aCvwy5i+xHHQaN57+ea829N5Y6y95Qvvw/r0sawTNRXqvAJoOxXp6FaQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2D2FC1F0092B;
-	Thu, 10 Dec 2026 03:56:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7Yjdxw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748D11F0092B;
+	Thu, 10 Dec 2026 03:57:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796874971;
-	bh=RxOdxq6LftnQlDgnsEKv0upSbgtVR8OEh2NXVx6ytKY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XbiyaxWAvvcQqPuYOdhi3hvTxm/kD+otTSOHEa6QnpCn2pIw9CER2w9yGP2bfpXGx
-	 WktYxZ4gX8Ege64Vsw4+3ltRjAZjgWAdgrUWHo3HT98DeLcPnC3x+ktyMiJ8l/YIwR
-	 yGJg579Y6O05BZjcul3cSRfkPKx38FWKYQXBiaiG1E6sqo5RNDDwEvibEe42L7hRH4
-	 mRYrUzkX/N8+N5DpE3xVNmTUJ0rKQhh8ZR1FXKG9GwIkjcwIokKmDSuJCdQXLGY4DN
-	 BM4tkPdlO7FhNuEzHLDFXoRXSxUxf6ZjoaUhAWPbP8mtUPX62OKCslArPN+/vR3eN9
-	 oI05RP54pM5OA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E1EB51D70;
-	Thu, 10 Dec 2026 03:56:10 +0000 (UTC)
+	s=k20260515; t=1796875027;
+	bh=y1SWrDUdBfOBX6M/NlLftefVDtr7WbUpqkxDLoZR9t0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=C7Yjdxw/JDcXV1m35VCB83UnGwkyl0xrsZ5gde+XDV7eLwEEDH0c/Hn1dUN8OodUx
+	 WFAPEKwR24AgWf+rsaQFjM51ltZryMS8WqWll8ZwSVcCF6jsAYxkBu0jaYxXP3Xv+A
+	 jIkBH0yCVJxaNdvYSPrLl/2q7WeNUnee+RB7xMB2WTiIYrDFT24fdMkfnJFuLxCrqc
+	 eBHi6vGBks+0hkMSj4YAAWjZH4qcSDP6i4VmFKjJSJtRN/6H+zqeniUm64TJjulO6g
+	 /SL9BOz8Hrsw2WdkqRxIChZAGJlW5XKPu4qJ4//RwYHlNfpJxgtkyU6lpYol+A9pBi
+	 KQGoIEM8BLRmA==
+Subject: Re: [PATCH net v2] iavf: restore queues after failed VF reset
+From: netdev-bot+sashiko@kernel.org
+To: cldlss@gmail.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 10 Dec 2026 03:57:06 +0000
+Message-ID: <179687502603.3148.7255382222846048902@kernel.org>
+In-Reply-To: <179655097810.61544.14647861531102693295.iavf-v2@gmail.com>
+References: <179655097810.61544.14647861531102693295.iavf-v2@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,216 +63,494 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com>
-X-B4-Tracking: v=1; b=H4sIAN0QGmsC/yWMSwrDMAwFrxK0rsARaRa9SunCH6VWKXaw3BAIu
- XvtdjnDe3OAchFWuA0HFN5EJacGdBnAR5uejBIaAxmaRxoNqo8csNq1SMaNPF7DFGierDOLg3Z
- bCy+y/5J3SFzh8Zf6cS/2tcf6zFlldMUmH7tSTqHm/Mbu4Ty/C17h6ZkAAAA=
-X-Change-ID: 20261210-sched-taprio-v2c-5d4d264ab0fb
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Wed, 09 Dec 2026 14:04:44 +0000
-Subject: [PATCH net v2] net/sched: taprio: check the usable txtime window
-To: netdev@vger.kernel.org
-Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us, 
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
- vedang.patel@intel.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796870365; l=7657;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=EUcTRpjuK/5ciD/ZUvnk92GMJsXRoouUY4Bpua2zDQg=;
- b=AoVzxcXyIQ1YQyW82KlRzKF4s6e8Wh/Q7NkujJBCFWFZA0R/Whu+RAGIR1W4lDT0QYoowPUlY
- LVUM3Rxu7NJBoHKzHmJO60xB4NDhWvlOuFxLmL/XnZ7oirSFKle6JVn
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-In txtime-assist mode, find_entry_to_transmit() compares a packet's
-transmission time with the configured entry interval. A cycle can end
-an entry earlier, leaving a window shorter than the packet. The
-function still selects that entry, and get_packet_txtime() retries
-one cycle at a time while holding the qdisc lock. It never finds a
-window that fits.
+Critical: 0 · High: 0 · Medium: 2 (5) · Low: 1 (1)
 
-The search also considers an entry starting exactly at the cycle end,
-even though the schedule restarts at its first entry there. Stop the
-search at the cycle boundary and compare against the usable window.
-A packet that fits no active entry takes the existing drop path.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-A link speed change can make the search and retry loop disagree if
-they compute the packet duration separately. Pass one duration from
-the caller so both checks use the same value.
+- [Medium] iavf: rearming acked MAC filters in iavf_reinit_mac_filters()
+  hits PF limit
+- [Medium] iavf: iavf_finish_config() starts queues with config AQ flags
+  pending
+- [Low] The new trigger in iavf_watchdog_step() has no backoff, no
+  attempt limit and no rate limiting.
 
-When a future admin schedule replaces an oper schedule, the search
-can use a time before the admin base. A negative signed remainder then
-puts the apparent cycle end one cycle late, allowing a packet into an
-entry whose real window is too short. Normalize the remainder and
-start searching the admin schedule no earlier than its base time.
+Pre-existing issues:
+- [Medium] The reset error path in iavf_reset_step()
+  (drivers/net/ethernet/intel/iavf/iavf_main.c) still frees the traffic…
+- [Medium] The automatic recovery restores only queues and the
+  primary/UC/MC MAC filters.
+- [Medium] iavf registers iavf_set_rx_mode() as ndo_set_rx_mode_async.
+- [Medium] iavf_reset_step() leaks DMA descriptor memory when it fails
+  after allocating rings.
+- [Medium] Every recovery through iavf_disable_vf() -> watchdog
+  COMM_FAILED -> STARTUP -> iavf_init_config_adapter() leaks the RSS…
+- [Low] iavf_request_traffic_irqs() skips unused q_vectors (no tx or rx
+  ring), and this patch adds the same skip to its unwind.
 
-An unprivileged user can trigger the lockup in a user and network
-namespace with one packet. A peer can trigger it by eliciting a large
-reply when the host has such a schedule configured.
+--
 
-A reproducer is available on request.
+iavf: restore queues after failed VF reset
 
-Fixes: 4cfd5779bd6e ("taprio: Add support for txtime-assist mode")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Pass one packet duration into the search, addressing Sashiko's
-  speed-change finding.
-- Normalize the cycle remainder and clamp an oper-to-admin search to
-  the admin base, addressing Sashiko's future-base finding.
-- Remove the stale search comment. Raw gate-duration accounting is a
-  separate reporting and max-SDU issue; enqueue checks the clipped
-  window.
-- v1: https://lore.kernel.org/r/20261205-sched-taprio2-v1-1-09c11317bcad@certik.com
+This patch moves the ndo_open queue-start sequence into
+iavf_start_queues(). iavf_finish_config() now calls it when a registered
+VF reaches __IAVF_DOWN while the netdev still has IFF_UP set. It also adds
+iavf_reinit_mac_filters() to reconcile the primary and UC/MC filters, adds
+a watchdog retry for idle DOWN interfaces, and serializes the resume reset
+with finish-config.
 
-Tested on net 39938b43216:
-- In the future-admin-base case, base sent one 6,250-byte UDP packet
-  with no qdisc drop; v2 dropped it.
-- The original 1,400-byte reproducer timed out on base; v2 sent the
-  packet and exited normally.
-- A 45-second speed stress completed with 51,746 changes on base and
-  51,103 on v2; neither run hit the race.
-- taprio.json: 12 pass, 0 fail, 2 dependency skips on both sides.
-- W=1 sch_taprio.o built on x86_64 and i386 with zero warnings on
-  both sides. The v2 bzImage booted in KVM. Strict checkpatch reported
-  0 errors, 0 warnings and 0 checks.
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> index 4de3ea8525b3f..47be929c019fe 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
 
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
+[ ... ]
 
- net/sched/sch_taprio.c | 35 +++++++++++++++++------------------
- 1 file changed, 17 insertions(+), 18 deletions(-)
+> @@ -558,6 +559,9 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
+>  free_queue_irqs:
+>  	while (vector) {
+>  		vector--;
+> +		if (!adapter->q_vectors[vector].tx.ring &&
+> +		    !adapter->q_vectors[vector].rx.ring)
+> +			continue;
+>  		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
+>  		free_irq(irq_num, &adapter->q_vectors[vector]);
+>  	}
 
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 4f69ef3d8..50edeaa3c 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -228,13 +228,15 @@ static void switch_schedules(struct taprio_sched *q,
- }
- 
- /* Get how much time has been already elapsed in the current cycle. */
--static s32 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
-+static s64 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
- {
- 	ktime_t time_since_sched_start;
--	s32 time_elapsed;
-+	s64 time_elapsed;
- 
- 	time_since_sched_start = ktime_sub(time, sched->base_time);
--	div_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
-+	div64_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
-+	if (time_elapsed < 0)
-+		time_elapsed += sched->cycle_time;
- 
- 	return time_elapsed;
- }
-@@ -244,7 +246,7 @@ static ktime_t get_interval_end_time(struct sched_gate_list *sched,
- 				     struct sched_entry *entry,
- 				     ktime_t intv_start)
- {
--	s32 cycle_elapsed = get_cycle_time_elapsed(sched, intv_start);
-+	s64 cycle_elapsed = get_cycle_time_elapsed(sched, intv_start);
- 	ktime_t intv_end, cycle_ext_end, cycle_end;
- 
- 	cycle_end = ktime_add_ns(intv_start, sched->cycle_time - cycle_elapsed);
-@@ -323,10 +325,6 @@ static void taprio_update_queue_max_sdu(struct taprio_sched *q,
- 	}
- }
- 
--/* Returns the entry corresponding to next available interval. If
-- * validate_interval is set, it only validates whether the timestamp occurs
-- * when the gate corresponding to the skb's traffic class is open.
-- */
- static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 						  struct Qdisc *sch,
- 						  struct sched_gate_list *sched,
-@@ -334,19 +332,18 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 						  ktime_t time,
- 						  ktime_t *interval_start,
- 						  ktime_t *interval_end,
-+						  ktime_t packet_transmit_time,
- 						  bool validate_interval)
- {
--	ktime_t curr_intv_start, curr_intv_end, cycle_end, packet_transmit_time;
-+	ktime_t curr_intv_start, curr_intv_end, cycle_end;
- 	ktime_t earliest_txtime = KTIME_MAX, txtime, cycle, transmit_end_time;
- 	struct sched_entry *entry = NULL, *entry_found = NULL;
--	struct taprio_sched *q = qdisc_priv(sch);
- 	struct net_device *dev = qdisc_dev(sch);
- 	bool entry_available = false;
--	s32 cycle_elapsed;
-+	s64 cycle_elapsed;
- 	int tc, n;
- 
- 	tc = netdev_get_prio_tc_map(dev, skb->priority);
--	packet_transmit_time = length_to_duration(q, qdisc_pkt_len(skb));
- 
- 	*interval_start = 0;
- 	*interval_end = 0;
-@@ -364,11 +361,11 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 		curr_intv_end = get_interval_end_time(sched, admin, entry,
- 						      curr_intv_start);
- 
--		if (ktime_after(curr_intv_start, cycle_end))
-+		if (!ktime_before(curr_intv_start, cycle_end))
- 			break;
- 
- 		if (!(entry->gate_mask & BIT(tc)) ||
--		    packet_transmit_time > entry->interval)
-+		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
- 			continue;
- 
- 		txtime = entry->next_txtime;
-@@ -416,7 +413,8 @@ static bool is_valid_interval(struct sk_buff *skb, struct Qdisc *sch)
- 	admin = rcu_dereference(q->admin_sched);
- 
- 	entry = find_entry_to_transmit(skb, sch, sched, admin, skb->tstamp,
--				       &interval_start, &interval_end, true);
-+				       &interval_start, &interval_end,
-+				       length_to_duration(q, qdisc_pkt_len(skb)), true);
- 	rcu_read_unlock();
- 
- 	return entry;
-@@ -491,7 +489,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 	rcu_read_lock();
- 	admin = rcu_dereference(q->admin_sched);
- 	sched = rcu_dereference(q->oper_sched);
--	if (admin && ktime_after(minimum_time, admin->base_time))
-+	if (admin && !ktime_before(minimum_time, admin->base_time))
- 		switch_schedules(q, &admin, &sched);
- 
- 	/* Until the schedule starts, all the queues are open */
-@@ -509,7 +507,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 		entry = find_entry_to_transmit(skb, sch, sched, admin,
- 					       minimum_time,
- 					       &interval_start, &interval_end,
--					       false);
-+					       packet_transmit_time, false);
- 		if (!entry) {
- 			txtime = 0;
- 			goto done;
-@@ -520,8 +518,9 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
- 		txtime = max_t(ktime_t, txtime, interval_start);
- 
- 		if (admin && admin != sched &&
--		    ktime_after(txtime, admin->base_time)) {
-+		    !ktime_before(txtime, admin->base_time)) {
- 			sched = admin;
-+			minimum_time = max_t(ktime_t, minimum_time, admin->base_time);
- 			sched_changed = true;
- 			continue;
- 		}
+[Severity: Low]
+This isn't a bug introduced by this patch, but this unwind now skips
+unused q_vectors, while iavf_free_traffic_irqs() still frees every vector
+without that check:
+
+iavf_free_traffic_irqs() {
+	...
+	for (vector = 0; vector < q_vectors; vector++) {
+		q_vector = &adapter->q_vectors[vector];
+		netif_napi_set_irq_locked(&q_vector->napi, -1);
+		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
+		free_irq(irq_num, q_vector);
+	}
+}
+
+iavf_set_interrupt_capability() caps v_budget, and
+iavf_map_rings_to_vectors() assigns rings round-robin. Together they seem
+to give every vector a ring today, so this looks latent. If an unused
+vector ever existed, the normal close or reset teardown would call
+free_irq() on an IRQ that was never requested.
+
+Should the request side and the free side agree on which vectors were
+requested?
+
+> @@ -1311,6 +1315,74 @@ static void iavf_clear_mac_filters(struct iavf_adapter *adapter)
+>  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+>  }
+>  
+> +/* Reconcile the current address set without losing pending PF updates. */
+> +static int iavf_reinit_mac_filters(struct iavf_adapter *adapter)
+> +{
+
+[Severity: Medium]
+This is a pre-existing issue, but the automatic recovery rebuilds only the
+primary and UC/MC MAC filters. Before the watchdog reinitializes the VF,
+iavf_disable_vf() deletes the VLAN and cloud filter state:
+
+iavf_disable_vf() {
+	...
+	list_for_each_entry_safe(fv, fvtmp, &adapter->vlan_filter_list, list) {
+		list_del(&fv->list);
+		kfree(fv);
+	}
+	adapter->num_vlan_filters = 0;
+	...
+	list_for_each_entry_safe(cf, cftmp, &adapter->cloud_filter_list, list) {
+		list_del(&cf->list);
+		kfree(cf);
+		adapter->num_cloud_filters--;
+	}
+	...
+}
+
+iavf_init_config_adapter() then resets the ring sizes:
+
+	adapter->tx_desc_count = IAVF_DEFAULT_TXD;
+	adapter->rx_desc_count = IAVF_DEFAULT_RXD;
+
+Neither iavf_reinit_mac_filters() nor iavf_start_queues() restores this
+state. After recovery, VLAN subinterfaces and ADQ cloud filters stop
+working. The ring size set with ethtool -G in the reproduction also goes
+back to the default. The earlier manual down/up recovery lost the same
+state.
+
+Is it intended that carrier comes back with this configuration missing?
+
+> +
+> +	netdev_assert_locked(netdev);
+
+[ ... ]
+
+> +	if (!iavf_add_filter(adapter, adapter->hw.mac.addr)) {
+> +		err = -ENOMEM;
+> +		goto out;
+> +	}
+> +	err = __hw_addr_sync_dev(&netdev->uc, netdev, iavf_addr_sync,
+> +				 iavf_addr_unsync);
+> +	if (err)
+> +		goto out;
+> +	err = __hw_addr_sync_dev(&netdev->mc, netdev, iavf_addr_sync,
+> +				 iavf_addr_unsync);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but this new site treats a
+failed sync as fatal. The existing ndo_set_rx_mode_async handler ignores
+the same error:
+
+iavf_set_rx_mode() {
+	...
+	__hw_addr_sync_dev(uc, netdev, iavf_addr_sync, iavf_addr_unsync);
+	__hw_addr_sync_dev(mc, netdev, iavf_addr_sync, iavf_addr_unsync);
+	...
+	return 0;
+}
+
+netif_rx_mode_run() in net/core/dev_addr_lists.c calls
+netif_rx_mode_schedule_retry() only when ndo_set_rx_mode_async returns
+non-zero. If iavf_addr_sync() fails with -ENOMEM from the GFP_ATOMIC
+allocation in iavf_add_filter(), the address stays unsynced until the
+address lists change again.
+
+Should iavf_set_rx_mode() return the __hw_addr_sync_dev() errors so the
+core retry runs, and so both sync sites handle this failure the same way?
+
+[ ... ]
+
+> @@ -2027,33 +2101,45 @@ static void iavf_finish_config(struct work_struct *work)
+
+[ ... ]
+
+> +		} else if ((netdev->flags & IFF_UP) && netif_device_present(netdev) &&
+> +			   adapter->current_op == VIRTCHNL_OP_UNKNOWN &&
+> +			   !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
+> +					       IAVF_FLAG_RESET_PENDING |
+> +					       IAVF_FLAG_RESET_NEEDED)) &&
+> +			   !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
+> +			/* The netdev kept IFF_UP while the VF was down. */
+> +			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
+> +			err = iavf_start_queues(adapter, true);
+> +			if (err)
+> +				netdev_err(netdev, "Failed to restart queues after VF reinitialization: %d\n",
+> +					   err);
+>  		}
+
+[Severity: Medium]
+The recovery branch checks current_op and the reset and comms flags.
+It does not check whether IAVF_FLAG_AQ_GET_CONFIG or
+IAVF_FLAG_AQ_EXTENDED_CAPS is still pending in aq_required. Can
+finish_config start the queues before the post-reset configuration has
+been negotiated?
+
+There seem to be two ways to get here.
+
+If iavf_reset_step() runs while the adapter is __IAVF_DOWN and the
+netdev still has IFF_UP, running is false. With
+IAVF_FLAG_REINIT_MSIX_NEEDED or IAVF_FLAG_REINIT_ITR_NEEDED set,
+iavf_reinit_interrupt_scheme() reaches iavf_set_interrupt_capability(),
+which queues finish_config. iavf_reset_step() then sets GET_CONFIG,
+MAP_VECTORS and the extended caps flags. It also deletes the primary
+MAC filter because VIRTCHNL_OP_GET_VF_RESOURCES is expected to re-add
+it. It clears IAVF_FLAG_RESET_PENDING and current_op and returns to
+__IAVF_DOWN.
+
+Once the netdev lock is released, finish_config can run before the
+watchdog sends GET_CONFIG. iavf_reinit_mac_filters() and the
+iavf_add_filter() call in iavf_start_queues() then re-add the old
+hw.mac.addr. Suppose the PF has changed the MAC. The GET_VF_RESOURCES
+completion in iavf_virtchnl_completion() adds a filter for the new
+address. It then rewrites the stale entry to the same new address
+because was_mac_changed is true. mac_filter_list ends up with two
+primary entries for one MAC. The existing running path in
+iavf_reset_step() does not re-add hw.mac.addr before GET_VF_RESOURCES
+completes, so this is specific to the new branch.
+
+The second way does not need the REINIT flags. The GET_VF_RESOURCES or
+GET_OFFLOAD_VLAN_V2_CAPS completion calls iavf_schedule_finish_config()
+and clears current_op while IAVF_FLAG_AQ_GET_SUPPORTED_RXDIDS and
+IAVF_FLAG_AQ_GET_PTP_CAPS are still set. finish_config then calls
+iavf_configure(), and iavf_configure_rx() picks adapter->rxdid and
+rx_rings[i].rxdid through iavf_select_rx_desc_format(). That choice
+uses the old supp_rxdids and ptp.hw_caps. Nothing reruns
+iavf_configure_rx() when those messages complete. As a result,
+iavf_configure_queues() sends the new PTP Rx timestamp setting with
+the old rxdid, and iavf_clean_rx_irq() parses descriptors in the old
+format.
+
+Should the recovery branch also require GET_CONFIG and the extended
+caps flags to be clear? The new watchdog retry in iavf_watchdog_step()
+would then schedule finish_config again once negotiation is done.
+
+[Severity: Medium]
+This is a pre-existing issue, but each recovery cycle that reaches this
+point seems to leak the RSS buffers. The path is:
+
+iavf_disable_vf() -> watchdog __IAVF_COMM_FAILED -> __IAVF_STARTUP ->
+iavf_init_config_adapter()
+
+iavf_init_config_adapter() overwrites the old pointers:
+
+	adapter->rss_key = kzalloc(adapter->rss_key_size, GFP_KERNEL);
+	adapter->rss_lut = kzalloc(adapter->rss_lut_size, GFP_KERNEL);
+
+iavf_disable_vf() never calls iavf_free_rss(). It is called only from the
+register_netdevice() failure path in iavf_finish_config(), the
+iavf_init_config_adapter() err_mem path and iavf_remove().
+
+Does this leak rss_key and rss_lut on every disable/reinit cycle?
+
+[ ... ]
+
+> @@ -2974,6 +3060,11 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
+>  	case __IAVF_RESETTING:
+>  		return 2000;
+>  	case __IAVF_DOWN:
+> +		/* Retry recovery, including a restart skipped before resume attach. */
+> +		if (netif_running(adapter->netdev) && !adapter->current_op &&
+> +		    !adapter->aq_required)
+> +			iavf_schedule_finish_config(adapter);
+> +		fallthrough;
+
+[Severity: Low]
+Is there any limit or backoff on this retry? Once aq_required drains, the
+watchdog returns 2000. finish_config is then queued about every 2 seconds
+for as long as the interface is DOWN with IFF_UP set.
+
+iavf_finish_config() takes rtnl_lock() and the netdev lock and resets the
+real queue counts before it checks IFF_UP, netif_device_present() or the
+reset/comms flags.
+
+iavf_start_queues(adapter, true) can keep failing, for example on repeated
+ring allocation or request_irq() failures, or on GFP_ATOMIC failures in
+iavf_add_filter(). In that case each attempt:
+
+- sets add = true and add_handled = false on every kept filter in
+  iavf_reinit_mac_filters() and re-arms IAVF_FLAG_AQ_ADD_MAC_FILTER and
+  IAVF_FLAG_AQ_DEL_MAC_FILTER, so the full MAC set is replayed to the PF
+- allocates the Tx/Rx descriptor rings and requests the traffic IRQs,
+  then frees them again, all under RTNL
+- prints the netdev_err() in iavf_finish_config() without rate limiting,
+  along with the dev_err()/dev_info() lines from the helpers
+
+adapter->wq is ordered, so a finish_config item waiting on RTNL also
+delays the watchdog, adminq_task and reset_task queued behind it.
+
+Could this retry be bounded or slowed down, similar to the IAVF_AQ_MAX_ERR
+handling in __IAVF_INIT_FAILED, with the error message rate limited? The
+commit message says the watchdog is used to retry, but it does not say
+that the retry is unbounded.
+
+[ ... ]
+
+> @@ -4518,7 +4589,7 @@ static int iavf_open(struct net_device *netdev)
+>  	/* clear any pending interrupts, may auto mask */
+>  	err = iavf_request_traffic_irqs(adapter, netdev->name);
+>  	if (err)
+> -		goto err_req_irq;
+> +		goto err_setup_rx;
+>  
+>  	spin_lock_bh(&adapter->mac_vlan_list_lock);
+>  	iavf_add_filter(adapter, adapter->hw.mac.addr);
+> @@ -4534,9 +4605,6 @@ static int iavf_open(struct net_device *netdev)
+>  
+>  	return 0;
+>  
+> -err_req_irq:
+> -	iavf_down(adapter);
+> -	iavf_free_traffic_irqs(adapter);
+>  err_setup_rx:
+>  	iavf_free_all_rx_resources(adapter);
+>  err_setup_tx:
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the same double free still
+exists in iavf_reset_step(). When the adapter was running and
+IAVF_FLAG_REINIT_MSIX_NEEDED or IAVF_FLAG_REINIT_ITR_NEEDED is set,
+iavf_reinit_interrupt_scheme() has already freed the traffic IRQs:
+
+	if (running)
+		iavf_free_traffic_irqs(adapter);
+
+Several later failures then jump to reset_err:
+
+- iavf_request_misc_irq() inside the reinit
+- iavf_init_rss()
+- iavf_setup_all_tx_resources()
+- iavf_setup_all_rx_resources()
+- iavf_request_traffic_irqs(), which has already unwound its own partial
+  requests
+
+The reset_err path is:
+
+reset_err:
+	if (running) {
+		set_bit(__IAVF_VSI_DOWN, adapter->vsi.state);
+		iavf_free_traffic_irqs(adapter);
+	}
+	iavf_disable_vf(adapter);
+
+Doesn't iavf_free_traffic_irqs() then call free_irq() on every q_vector a
+second time, with a "Trying to free already-free IRQ" warning for each
+vector?
+
+If iavf_request_misc_irq() fails inside the reinit, it also calls
+free_irq() on the misc vector it failed to request, and iavf_disable_vf()
+then frees that vector again.
+
+[Severity: Medium]
+This is a pre-existing issue, but the reset_err path in iavf_reset_step()
+also appears to leak ring descriptor memory. Suppose running is true,
+iavf_setup_all_tx_resources() succeeds, and then
+iavf_setup_all_rx_resources() or iavf_request_traffic_irqs() fails.
+reset_err then calls iavf_disable_vf() while the state is still
+__IAVF_RESETTING. iavf_disable_vf() frees the rings only when the state
+is __IAVF_RUNNING:
+
+	if (adapter->state == __IAVF_RUNNING) {
+		...
+		iavf_free_all_tx_resources(adapter);
+		iavf_free_all_rx_resources(adapter);
+	}
+
+It then reaches iavf_free_interrupt_scheme() -> iavf_free_queues(), which
+calls kfree() on adapter->tx_rings and adapter->rx_rings without freeing
+each ring's descriptor DMA memory or buffer arrays. When one ring fails
+partway through, the rings the setup helpers already allocated are not
+freed on this path either.
+
+Does this leak the coherent DMA descriptor memory each time this failure
+happens?
+
+[ ... ]
+
+> @@ -1311,6 +1315,74 @@ static void iavf_clear_mac_filters(struct iavf_adapter *adapter)
+>  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+>  }
+>  
+> +/* Reconcile the current address set without losing pending PF updates. */
+> +static int iavf_reinit_mac_filters(struct iavf_adapter *adapter)
+> +{
+> +	struct net_device *netdev = adapter->netdev;
+> +	struct iavf_mac_filter *f, *ftmp;
+> +	struct netdev_hw_addr *ha;
+> +	int err;
+> +
+> +	netdev_assert_locked(netdev);
+> +
+> +	netif_addr_lock_bh(netdev);
+> +	spin_lock_bh(&adapter->mac_vlan_list_lock);
+> +	__dev_uc_unsync(netdev, NULL);
+> +	__dev_mc_unsync(netdev, NULL);
+> +
+> +	/* Classify existing entries before any allocation can fail. */
+> +	list_for_each_entry(f, &adapter->mac_filter_list, list)
+> +		f->remove = !ether_addr_equal(f->macaddr, adapter->hw.mac.addr);
+> +	netdev_for_each_uc_addr(ha, netdev) {
+> +		f = iavf_find_filter(adapter, ha->addr);
+> +		if (f)
+> +			f->remove = false;
+> +	}
+> +	netdev_for_each_mc_addr(ha, netdev) {
+> +		f = iavf_find_filter(adapter, ha->addr);
+> +		if (f)
+> +			f->remove = false;
+> +	}
+> +	list_for_each_entry_safe(f, ftmp, &adapter->mac_filter_list, list) {
+> +		if (!f->remove) {
+> +			/* A previous ADD may have failed before reaching the PF. */
+> +			f->add = true;
+> +			f->add_handled = false;
+> +		} else if (f->add && f->is_new_mac && !f->add_handled) {
+> +			/* This stale address was never submitted to the PF. */
+> +			list_del(&f->list);
+> +			kfree(f);
+> +		} else {
+> +			/* Keep the DEL record, but do not replay a stale ADD. */
+> +			f->add = false;
+> +		}
+> +	}
+> +
+> +	if (!iavf_add_filter(adapter, adapter->hw.mac.addr)) {
+> +		err = -ENOMEM;
+> +		goto out;
+> +	}
+> +	err = __hw_addr_sync_dev(&netdev->uc, netdev, iavf_addr_sync,
+> +				 iavf_addr_unsync);
+> +	if (err)
+> +		goto out;
+> +	err = __hw_addr_sync_dev(&netdev->mc, netdev, iavf_addr_sync,
+> +				 iavf_addr_unsync);
+> +
+> +out:
+> +	/* Communication failure may have cleared the pending AQ requests. */
+> +	list_for_each_entry(f, &adapter->mac_filter_list, list) {
+> +		if (f->add)
+> +			adapter->aq_required |= IAVF_FLAG_AQ_ADD_MAC_FILTER;
+> +		if (f->remove)
+> +			adapter->aq_required |= IAVF_FLAG_AQ_DEL_MAC_FILTER;
+> +	}
+> +	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+> +	netif_addr_unlock_bh(netdev);
+> +
+> +	return err;
+> +}
+> +
+>  /**
+>   * iavf_clear_cloud_filters - Remove cloud filters not sent to PF yet and
+>   * mark other to be removed.
+
+[Severity: Medium]
+Does this replay filters the PF has already acknowledged? Every entry
+that survives the classification gets add = true and add_handled =
+false. That includes entries where iavf_mac_add_ok() has already set
+add_handled and cleared is_new_mac.
+
+This matters when iavf_start_queues() fails after this point, for
+example on ring allocation or request_irq(). The watchdog then
+processes IAVF_FLAG_AQ_ADD_MAC_FILTER while the adapter stays in
+__IAVF_DOWN, and the PF installs and acknowledges the filters. The
+next finish_config retry re-arms all of them again, together with any
+newly synced UC/MC addresses.
+
+On an untrusted ice VF, ice_vc_handle_mac_addr_msg() checks the limit
+before it skips addresses that are already installed:
+
+	if (set && !ice_is_vf_trusted(vf) &&
+	    (vf->num_mac + al->num_elements) > ICE_MAX_MACADDR_PER_VF) {
+		...
+		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
+		goto handle_mac_exit;
+	}
+
+ICE_MAX_MACADDR_PER_VF is 18, so with ten or more filters the PF
+rejects the whole replayed batch. iavf_mac_add_reject() then frees
+every filter that still has is_new_mac set:
+
+	if (f->is_new_mac) {
+		list_del(&f->list);
+		kfree(f);
+	}
+
+The netdev uc/mc entries for those addresses remain synced, so nothing
+adds them back until the address lists change again.
+
+Would it be enough to re-arm only entries the PF has not acknowledged,
+that is f->add || !f->add_handled? That still covers the case the
+comment describes, where iavf_send_pf_msg() failed locally after add
+was cleared but before add_handled was set.
+
 -- 
-2.43.0
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179655097810.61544.14647861531102693295.iavf-v2%40gmail.com
