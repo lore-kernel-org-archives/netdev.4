@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932061;
-	b=JhSYl1X1m0o+hONFQvywoPPH1OiLC2Ypwm3BuqUUMVIGF0KYg0SkFS1AxUmU6sDrQbq/
-	 Vd03gGe0FIpLBGRStSIe/iIQ56TmTgm5MjtZDFzj9KPu7Dg/q91tNszbvJVK8a6PPfPwi
-	 qCvXUoFaM8fs4+Fc8QgMZhDiSaOtFIgE61P9lotSyJ7vpMdqgaTwRwK/34UEnOMRgitat
-	 Cxibn57yNyzhDT1k7tNzUtnajR8YrqYy2EYToz++QFf23os+MIgClY7ivABJQ3eXFaeya
-	 5a1gof5q1Zh3bnqVjdoEirCXX+ad+2IOmlvGSKGtM5AIP6xwC2V8NkTP5+o4UqvgAlA==
+	t=1796932063;
+	b=aHsyyoEH8cSmGwx794m2IsQb6J4FJI9oSh+JThycd6l2N7DFuSsNW8Ebxtd9kRB3/B/L
+	 BBo8M79VEMPhl8Hs5dAob702TwJ/Gjxj0P5+Mp2La7wPW+moMJXc3ws4X9bm9lcitNf2j
+	 QYGHBVMcvJ4fJh8zy4ruZS+YnXBUDGzYtg66GcIiQ/jEG3Ozv3HsmYweZXNL55FcHOS4G
+	 7rNFCtwsLWG51JqkvivUTqRUdmi2XkcP00B5PTiZgEpN3EHcQ7RNNFs9pdWelfa2wdPNv
+	 bKxU5nynhrT/R9P99B8v8E14JjnoenUiFOOo65hW+o61HrRldtjfcFdMpdmLuS+OWFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932063;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2jmTu97D5t8iMjtjfCVEA3U+qEglIzvjz4pzVxMhnM4=;
-	b=Kgk4fOAINUUUW4bmRcdyspcWi7EJzeNtalswQeWcoOFh1ixAksq3v/b35dMwKnFgsfWY
-	 HtMpP2suiW6ma2WjcdjDMJuA3X/Hr3B819RUHspoj3XmLByyxOfFO2fBXiEawpispSAql
-	 mVm7Nz2ZMFN+WBN25yb35kzlkJs6o/n45MzUY0vylNbfWnqtXFE+MYc3Q+uGVy29eEBjH
-	 7SB9y2sot6svRFW9tyYGwGZZtCluRcYonoezW9zpxsSq8y47VLS5hjEkby3l8YlaHh1Wf
-	 tPqlB4s52Tt4TjiP1v5OiQjvG81ry7+vx+dywajH1m3X4OiGuATwEmTzWOA5blh5pbA==
+	bh=FkG/0/vnIzQGKu2m4ee0A+0k8wrUpWjtrSO+IazGL0A=;
+	b=E9Sphw52wc6ZAL3vGDMCF4fLf9JMBQs3ZqkCHF7CnooFjt0uGxXakQu/fgbnfkg+0+sP
+	 cb/pmUBGRVuWiieckdkXY35DuoG3AXMXxaYoHRT7NLTOpULGNXLBmD753bLmYaBNQQ2a7
+	 h6W5+MwlpGXPgL1fBKuUtj2xMGO6pIZXvCXhX83wehtw9QGvxSNVTQLYdhGafZyfa78jZ
+	 nj92woG/YeaDlVi7LXgjEX4vl+aySHvH3tg0+xjgjLWKTW6edVWOAOo4glwnJdkeJgSCL
+	 VPoJ64rKLeG/orqS25EM5+CFXZVKxVaSUp3jvPwaQg4UQK9FBNo2aEDxUBwtugWnqKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upi0LNpG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/aSssrX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F2A606A33F
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12AF0606A330
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upi0LNpG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99CF1F0092B;
-	Thu, 10 Dec 2026 19:47:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/aSssrX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FD7B1F0092B;
+	Thu, 10 Dec 2026 19:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932061;
-	bh=2jmTu97D5t8iMjtjfCVEA3U+qEglIzvjz4pzVxMhnM4=;
+	s=k20260515; t=1796932062;
+	bh=FkG/0/vnIzQGKu2m4ee0A+0k8wrUpWjtrSO+IazGL0A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Upi0LNpGi6Y0/KrzC+PkBw4uAseHBiLu2oy1lp0IZ9QAPem0sxHET9v6FlEuprryc
-	 TNIbBBkjj5i17x/gQb4ETYTV9lQw5+UboMxzmeAYbxdWf8BHZCO2Rev6N1LW6R4ymd
-	 Bxg+aV+o2Cg19ld7armKPegRvffdflHnrqjpZeMTEWN3PnarnHFK3HHXQarhN2NYi6
-	 4EefahUYRxcQjgEXlhzOMYetJusQWdVPCmYsEffDdH9gEdMTrOcLphEY1CV0jXKyG+
-	 GID00japw4UZvds/mYT3W1y8TFGuBS7U+zdbCMvm5rHtJk+JT1MqBj43QlIzpHH1JK
-	 iZLghSSdB77wA==
-Subject: Re: [PATCH net-next v3 4/5] net: phy: broadcom: Restore PTP
- timestamping config on PHY init
+	b=A/aSssrXS+tQaN2trQKpFUPcYrZjMSn3HEy8nhTJCAXpKVOY0asqrbfUu+VFLImmT
+	 kiwUOge4O5RrdbQioPom+q2zkMumo+/u90caJR/GknaOLdKlL8K9gM/7OwUXYJP+4Z
+	 VB/EpaIM5JLgnzEakX0pBM1M+pBFkcn7Oymomm4ts4PUVI4dXZ5UWgT+5WHDPjLN9d
+	 4mu2cRXZ3P460p0uipXr/XEoN0t3MkRjMo3wqiLMQcX2sTfL2fyFoRlHS9RbHZNkDC
+	 ZsjlQFa0+szvM/BxQFqeCGzCxfLd1kgN/tfHVfChG6wDTkGZmWqTzRnZOZFoKMYrqo
+	 rrIF/H+XdqQvA==
+Subject: Re: [PATCH net-next v3 5/5] net: phy: broadcom: Recover BCM54210E
+ from aborted cable tests
 From: netdev-bot+sashiko@kernel.org
 To: florian.fainelli@broadcom.com
 Cc: netdev@vger.kernel.org, nb@tipi-net.de,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, nb@tipi-net.de,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
  michael@walle.cc
-Date: Thu, 10 Dec 2026 19:47:40 +0000
-Message-ID: <179693206044.3148.10928766594460034692@kernel.org>
-In-Reply-To: <20261207194640.1454021-5-florian.fainelli@broadcom.com>
-References: <20261207194640.1454021-5-florian.fainelli@broadcom.com>
-X-sashiko-severity: High
+Date: Thu, 10 Dec 2026 19:47:41 +0000
+Message-ID: <179693206177.3148.642148591086461828@kernel.org>
+In-Reply-To: <20261207194640.1454021-6-florian.fainelli@broadcom.com>
+References: <20261207194640.1454021-6-florian.fainelli@broadcom.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 3 · Low: 1
+Critical: 0 · High: 0 · Medium: 4 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,240 +77,334 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: phy: broadcom: OOB priv->ptp deref via
-  bcm_ptp_restore_hwtstamp()
-- [Medium] bcm_ptp_restore_hwtstamp() rewrites only TX_EVENT_MODE,
-  RX_EVENT_MODE, SLICE_CTRL and TX_TS_CAPTURE.
-- [Medium] bcm_ptp_restore_hwtstamp() reads priv->hwts_rx and
-  priv->tx_type and, through bcm_ptp_hwtstamp_program(), writes…
-- [Medium] net: phy: broadcom: bcm_ptp_restore_hwtstamp() fails to purge
-  priv->tx_queue
-- [Low] The commit message presents this patch as groundwork for the
-  upcoming BCM54210E cable-test recovery.
+- [Medium] BCM54210E: the new soft reset is not serialized against the
+  PTP clock.
+- [Medium] BCM54210E: the new soft reset does not save or restore the
+  1588 NCO frequency and time.
+- [Medium] net: phy: broadcom: unlocked bcm54210e_cable_test_reset() via
+  phy_mii_ioctl()
+- [Medium] net: phy: broadcom: cable test abort reset wipes PTP EXTTS and
+  PEROUT config
+- [Low] BCM54210E: LED brightness set through the LED class can be lost
+  after an aborted cable test.
 
 --
 
-net: phy: broadcom: Restore PTP timestamping config on PHY init
+net: phy: broadcom: Recover BCM54210E from aborted cable tests
 
-This patch moves the hardware timestamping register programming out of
-bcm_ptp_hwtstamp_set() into a new helper, bcm_ptp_hwtstamp_program(). It
-also adds bcm_ptp_restore_hwtstamp(), which re-applies the cached
-configuration and is called from bcm54xx_ptp_config_init(). After a PHY
-reset, this rewrites TX_EVENT_MODE, RX_EVENT_MODE, SLICE_CTRL and
-TX_TS_CAPTURE.
+This patch adds a five second timeout to the BCM54xx cable test status
+polling. When a cable test on a BCM54210E is aborted, the PHY is now
+soft-reset from bcm54xx_config_init() while it is still in PHY_CABLETEST.
+Before the reset, the clear-on-read statistics are flushed, and the LED
+control and WoL registers are saved and restored around it.
 
-> Split the register programming out of bcm_ptp_hwtstamp_set() and re-apply
-> it from bcm54xx_ptp_config_init() when a configuration is active. This is
-> needed by the upcoming BCM54210E cable test recovery, which resets the PHY.
-
-[Severity: Low]
-Doesn't this already happen in the current tree on suspend/resume, before
-any cable test recovery is added?
-
-bcm54xx_suspend() only calls bcm54xx_ptp_stop() -> bcm_ptp_stop(). That
-cancels the aux worker and the pin functions, but priv->hwts_rx and
-priv->tx_type keep their values. bcm54xx_resume() then does this:
-
-drivers/net/phy/broadcom.c:bcm54xx_resume() {
-    ...
-	if (phydev->dev_flags & PHY_BRCM_IDDQ_SUSPEND) {
-		ret = genphy_soft_reset(phydev);
-    ...
-}
-
-and then calls bcm54xx_config_init(). Before this patch, that path only
-reached bcm_ptp_config_init(), which never rewrites TX_EVENT_MODE,
-RX_EVENT_MODE, SLICE_CTRL or TX_TS_CAPTURE.
-
-bcmgenet, bcm_sf2 and bcmasp all set PHY_BRCM_IDDQ_SUSPEND. bcmgenet resume
-goes through phy_resume() -> bcm54xx_resume(). So on bcmgenet with a
-BCM54210E-class PHY, bcm_ptp_hwtstamp_get() would report timestamping as
-enabled after resume while the hardware is back at its defaults.
-
-The new restore runs from every config_init, so this patch also fixes the
-resume case. Could the commit message mention resume and add a Fixes: tag
-so the fix can go to net and stable?
-
-> diff --git a/drivers/net/phy/bcm-phy-ptp.c b/drivers/net/phy/bcm-phy-ptp.c
-> index 443917c9d1bc3..7e2005e6e067d 100644
-> --- a/drivers/net/phy/bcm-phy-ptp.c
-> +++ b/drivers/net/phy/bcm-phy-ptp.c
+> diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
+> index ea581fc4dbce7..6e6aebffee5ca 100644
+> --- a/drivers/net/phy/broadcom.c
+> +++ b/drivers/net/phy/broadcom.c
 
 [ ... ]
 
-> @@ -880,6 +893,18 @@ void bcm_ptp_stop(struct bcm_ptp_private *priv)
+> @@ -465,10 +469,83 @@ static int bcm54811_config_init(struct phy_device *phydev)
+>  	return bcm5481x_set_brrmode(phydev, priv->brr_mode);
 >  }
->  EXPORT_SYMBOL_GPL(bcm_ptp_stop);
 >  
-> +/* Re-apply the timestamping configuration after the PHY was reset, the
-> + * cached state in @priv is otherwise out of sync with the hardware.
+> +/* Reset the PHY to stop an ECD run that did not complete, the engine cannot be
+> + * stopped otherwise. This is best effort: the caller goes on to re-initialize
+> + * the PHY regardless, so failures are only logged and never skip config_init().
+> + *
+> + * Called from the cable test abort path with phydev->lock held.
 > + */
-> +void bcm_ptp_restore_hwtstamp(struct bcm_ptp_private *priv)
+> +static void bcm54210e_cable_test_reset(struct phy_device *phydev)
 > +{
-> +	if (!priv->hwts_rx && priv->tx_type == HWTSTAMP_TX_OFF)
-> +		return;
-> +
-> +	bcm_ptp_hwtstamp_program(priv);
-> +}
 
 [Severity: Medium]
-bcm_ptp_hwtstamp_set() still does skb_queue_purge(&priv->tx_queue)
-after reprogramming the engine, but bcm_ptp_restore_hwtstamp() does
-not. bcm_ptp_stop() does not purge the queue either. What happens to
-TX skbs that bcm_ptp_txtstamp() queued before the reset?
+The comment says this runs with phydev->lock held. However,
+bcm54xx_config_init() decides to reset based only on phydev->state, and
+not every phy_init_hw() caller holds that lock.
 
-Once the PHY has been reset, its TX capture FIFO no longer holds
-anything for those frames, so bcm_ptp_get_tstamp() keeps returning
-false. bcm_ptp_do_aux_work() then returns 1, and the aux worker polls
-INTR_STATUS over MDIO every jiffy.
+phy_start_cable_test() sets phydev->state = PHY_CABLETEST and then drops
+phydev->lock while the test runs. During that window, a SIOCSMIIREG
+write of BMCR_RESET to the PHY's address goes through:
 
-Timed-out entries are only expired from bcm_ptp_match_tstamp(), which
-only runs once a new capture arrives. Both the polling and the missing
-TX timestamp for userspace therefore last until the next timestamped
-PTP event frame goes out.
-
-bcm_ptp_match_tstamp() also matches only on seq_id and msgtype, without
-looking at BCM_SKB_CB(skb)->timeout. A post-reset capture with the same
-pair would be delivered to the stale pre-reset skb.
-
-The resume path with PHY_BRCM_IDDQ_SUSPEND now goes through this
-restore as well. Should bcm_ptp_restore_hwtstamp() purge priv->tx_queue
-the way bcm_ptp_hwtstamp_set() does? Or should whoever resets the PHY
-flush it beforehand?
-
-[Severity: Medium]
-Is this restore complete for the reset path it is meant to prepare for?
-The comment says the cached state in priv is brought back in sync, but
-only TX_EVENT_MODE, RX_EVENT_MODE, SLICE_CTRL and TX_TS_CAPTURE are
-rewritten. priv->nse_ctrl, priv->pin_active, the running pin_work and the
-SYNC_OUT_0..2 registers are not.
-
-The later commit "net: phy: broadcom: Recover BCM54210E from aborted cable
-tests" adds bcm54210e_cable_test_reset(). It calls genphy_soft_reset()
-from bcm54xx_config_init() when phydev->state == PHY_CABLETEST, without
-calling bcm_ptp_stop() first:
-
-phy_abort_cable_test()
+phy_mii_ioctl()
   phy_init_hw()
     bcm54xx_config_init()
       bcm54210e_cable_test_reset()
-        genphy_soft_reset()
-      bcm54xx_ptp_config_init()
-        bcm_ptp_config_init()
-        bcm_ptp_restore_hwtstamp()
 
-bcm_ptp_config_init() then unconditionally does:
+This path holds only RTNL and the netdev instance lock, not
+phydev->lock. If the state machine hits the timeout or a status read
+error at the same time, phy_abort_cable_test() runs the same function
+from phy_state_machine(). That path holds phydev->lock only, so the two
+callers do not exclude each other.
 
-	bcm_phy_write_exp(phydev, NSE_CTRL, NSE_GMODE_EN | NSE_INIT);
+Both then call bcm_phy_update_stats_shadow(). bcm_phy_get_stat() does
+shadow[i] += val on the u64 counters outside any lock shared by the
+two callers. Increments can be lost, and on 32-bit the stores can tear.
 
-That clears NSE_SYNC1_FRAMESYNC, NSE_CAPTURE_EN and NSE_ONESHOT_EN in
-hardware, while priv->nse_ctrl and priv->pin_active still say EXTTS or
-PEROUT is active.
+The save/reset/restore of BCM54XX_TOP_MISC_LED_CTL, BCM54XX_WOL_MAIN_CTL
+and wol_regs[] can also interleave. One side may save post-reset
+defaults, then reset again after the other side restored the real
+values. That wipes the WoL filters and the LED routing.
 
-For PEROUT, SYNC_OUT_0..2 are written only in bcm_ptp_perout_locked() and
-are not cached. bcm_ptp_perout_work() would keep re-arming one-shots with
-the reset-default period and pulse width until userspace disables and
-re-enables the output.
+Triggering this needs CAP_NET_ADMIN and a MAC driver that routes the
+ioctl to phy_mii_ioctl(). phy_mii_ioctl() calling phy_init_hw() without
+phydev->lock is not new, but this function now relies on that lock.
+How is it meant to be serialized against the abort path in
+phy_state_machine()? Would it be more robust to trigger the reset from
+the abort path explicitly, rather than inferring it from phydev->state
+inside config_init()?
 
-For EXTTS, bcm_ptp_extts_work() would keep polling INTR_STATUS with
-capture disabled. Events would stop until some later call to
-bcm_ptp_framesync_restore() with priv->nse_ctrl.
+[ ... ]
 
-Should the pin state be restored here too, with bcm_ptp_config_init()
-using priv->nse_ctrl? Or should the cable test reset call bcm_ptp_stop()
-first?
+> +	/* Preserve the programmed wake filters and interrupt routing. The LED
+> +	 * routing is preserved regardless of Wake-on-LAN being enabled.
+> +	 */
+> +	led_ctl = bcm_phy_read_exp(phydev, BCM54XX_TOP_MISC_LED_CTL);
 
-> +EXPORT_SYMBOL_GPL(bcm_ptp_restore_hwtstamp);
+[Severity: Low]
+Only BCM54XX_TOP_MISC_LED_CTL is saved and restored here. Can an LED
+brightness set through the LED class be lost after an aborted cable test?
+
+The BCM54210E entry uses bcm_phy_led_brightness_set(), which writes the LED
+source selectors into the shadow registers:
+
+drivers/net/phy/bcm-phy-lib.c:bcm_phy_led_brightness_set() {
+    ...
+	reg = index >= 2 ? BCM54XX_SHD_LEDS2 : BCM54XX_SHD_LEDS1;
+    ...
+	return bcm_phy_write_shadow(phydev, reg, ret);
+}
+
+After the reset, bcm54xx_config_init() rewrites BCM54XX_SHD_LEDS1 only when
+!phy_on_sfp(phydev). It never rewrites BCM54XX_SHD_LEDS2.
+
+Suppose the BMCR reset puts these selectors back to their defaults. Would
+LEDs 2/3 (or 0/1 on an SFP PHY) then stop matching the brightness userspace
+set, while led_cdev still reports the old value?
+
+Before this patch, the abort path through phy_init_hw() did not reset the
+PHY, so these settings survived. Whether the reset clears the shadow LED
+selectors depends on the hardware.
+
 > +
->  void bcm_ptp_config_init(struct phy_device *phydev)
->  {
->  	/* init network sync engine */
-> diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-> index 586b1e51ccd11..ea581fc4dbce7 100644
-> --- a/drivers/net/phy/broadcom.c
-> +++ b/drivers/net/phy/broadcom.c
-> @@ -374,8 +374,10 @@ static void bcm54xx_ptp_config_init(struct phy_device *phydev)
->  {
->  	struct bcm54xx_phy_priv *priv = phydev->priv;
->  
-> -	if (priv->ptp)
-> +	if (priv->ptp) {
->  		bcm_ptp_config_init(phydev);
-> +		bcm_ptp_restore_hwtstamp(priv->ptp);
-> +	}
->  }
+> +	wol_ctl = bcm_phy_read_exp(phydev, BCM54XX_WOL_MAIN_CTL);
 
-[Severity: High]
-Can priv->ptp be trusted here for every PHY that reaches
-bcm54xx_ptp_config_init()?
+[ ... ]
 
-The BCM54616S entry in broadcom_drivers[] pairs
-.probe = bcm54616s_probe with .config_init = bcm54xx_config_init.
-bcm54616s_probe() stores a struct bcm54616s_phy_priv in phydev->priv,
-and that struct only holds a single bool, mode_1000bx_en.
-bcm54xx_config_init() calls bcm54xx_ptp_config_init() unconditionally.
-That function casts phydev->priv to struct bcm54xx_phy_priv and reads
-priv->ptp at offset sizeof(u64 *), past the end of the allocation.
-
-The out-of-bounds read itself is older than this patch. Until now,
-though, the value was only compared against NULL. A non-NULL value only
-led to bcm_ptp_config_init(), which takes the phydev and never touches
-the bogus pointer.
-
-With this change the same value is passed to
-bcm_ptp_restore_hwtstamp(). That function dereferences priv->hwts_rx
-and priv->tx_type, and through bcm_ptp_hwtstamp_program() it also
-dereferences priv->phydev. Whenever the bytes after the 1-byte
-allocation are not zero, for instance with slab red zoning enabled,
-phy_init_hw() on a BCM54616S ends up following a wild pointer.
-
-Should bcm54616s_probe() allocate a struct bcm54xx_phy_priv, with
-mode_1000bx_en moved into it? Or should the PTP hooks in
-bcm54xx_config_init() be limited to PHYs probed through
-bcm54xx_phy_probe()? The type confusion probably deserves its own fix
-with a Fixes: tag, ahead of this patch.
+> +	ret = genphy_soft_reset(phydev);
 
 [Severity: Medium]
-What keeps bcm_ptp_restore_hwtstamp() from running at the same time as
-bcm_ptp_hwtstamp_set()? Both read priv->hwts_rx and priv->tx_type and
-write the same registers through bcm_ptp_hwtstamp_program().
+Is this reset serialized against the PTP clock operations on a BCM54210E
+that has a PHC registered?
 
-bcm_ptp_hwtstamp_set() runs under RTNL only, since phy_hwtstamp_set() has
-ASSERT_RTNL(). It takes neither phydev->lock nor priv->mutex.
+This path holds only phydev->lock:
 
-This new call can be reached from config_init without RTNL:
+phy_state_machine() or phy_stop()
+  phy_abort_cable_test()
+    phy_init_hw()
+      bcm54xx_config_init()
+        bcm54210e_cable_test_reset()
+          genphy_soft_reset()
 
-phy_state_machine()
-  _phy_state_machine()
-    phy_abort_cable_test()
-      phy_init_hw()          <- phydev->lock only
+genphy_soft_reset() sets BMCR_RESET and then polls in phy_poll_reset().
+Afterwards, config_init() rewrites the NSE/TIME_SYNC block through
+bcm54xx_ptp_config_init()->bcm_ptp_config_init().
 
-bcmgenet_irq_task()
-  phy_init_hw()              <- no lock
+The PTP callbacks in drivers/net/phy/bcm-phy-ptp.c take only
+priv->ptp->mutex. These are bcm_ptp_gettimex(), bcm_ptp_settime(),
+bcm_ptp_adjtime(), bcm_ptp_adjfine(), bcm_ptp_enable(), and
+bcm_ptp_get_tstamp() in the aux worker. For example:
 
-It can also be reached from resume through mdio_bus_phy_resume() and
-bcm54xx_resume().
+drivers/net/phy/bcm-phy-ptp.c:bcm_ptp_gettimex() {
+    ...
+	mutex_lock(&priv->mutex);
+	err = bcm_ptp_framesync_ts(priv->phydev, sts, ts, priv->nse_ctrl);
+	mutex_unlock(&priv->mutex);
+    ...
+}
 
-Could this interleaving happen?
+bcm_ptp_framesync_ts() writes NSE_CTRL, triggers a framesync, polls
+INTR_STATUS and reads HB_REG_0..3.
 
-CPU0 (restore)                     CPU1 (SIOCSHWTSTAMP, rx NONE, tx OFF)
-bcm_ptp_hwtstamp_program()
-  ctrl = SLICE_RX_EN | SLICE_TX_EN
-                                   priv->hwts_rx = false
-                                   priv->tx_type = HWTSTAMP_TX_OFF
-                                   SLICE_CTRL = 0
-                                   ptp_cancel_worker_sync()
-                                   skb_queue_purge()
-  SLICE_CTRL = RX_EN | TX_EN
-  TX_TS_CAPTURE = TX_TS_CAP_EN
+The reset path neither takes priv->ptp->mutex nor calls bcm_ptp_stop().
+Can a userspace PHC call, such as phc2sys reading /dev/ptpN, interleave
+with the reset? If so, it could return a bogus timestamp, fail with
+-ETIMEDOUT, or lose a settime/adjfine.
 
-The hardware would then insert 64-bit RX timestamps into PTP event frames.
-bcm_ptp_rxtstamp() returns early when !priv->hwts_rx, so the inserted
-bytes are never stripped before the frames reach userspace.
+The unlocked NSE writes in bcm_ptp_config_init() were already there before
+this patch, but the full PHY reset makes the window much larger. How much a
+BMCR reset disturbs the 1588 block depends on the hardware.
 
-Before this patch, config_init did not read this state or touch these
-registers. Do both callers of bcm_ptp_hwtstamp_program() need a shared
-lock?
+[Severity: Medium]
+Are the 1588 NCO frequency and time preserved across this reset?
+
+Only LED_CTL and the WoL registers are saved here. After the reset, the
+only PTP re-initialization is:
+
+drivers/net/phy/broadcom.c:bcm54xx_ptp_config_init() {
+    ...
+	if (priv->ptp) {
+		bcm_ptp_config_init(phydev);
+		bcm_ptp_restore_hwtstamp(priv->ptp);
+	}
+}
+
+bcm_ptp_config_init() writes NSE_CTRL, TIME_SYNC, DPLL_SELECT,
+TIMECODE_CTRL, SHADOW_CTRL and SYNC_IN_DIVIDER. bcm_ptp_restore_hwtstamp()
+only reprograms the hwtstamp config.
+
+The NCO frequency (NCO_FREQ_LSB/MSB, written by bcm_ptp_adjfine()) and the
+NCO time (NCO_TIME_0/1/2, written by bcm_ptp_settime_locked() and the
+adjtime path) are in the same expansion register space. Nothing in
+config_init() rewrites them. bcm_ptp_adjfine() also keeps no software copy
+of the frequency:
+
+drivers/net/phy/bcm-phy-ptp.c:bcm_ptp_adjfine() {
+    ...
+	bcm_phy_write_exp(priv->phydev, NCO_FREQ_LSB, freq);
+	bcm_phy_write_exp(priv->phydev, NCO_FREQ_MSB, freq >> 16);
+    ...
+}
+
+Saving LED_CTL and the WoL registers assumes the reset clears expansion
+registers. If it does, would an aborted cable test quietly put the PHC back
+to nominal frequency and reset its time of day, with nothing telling
+ptp4l or phc2sys? Before this patch, the abort path did not reset the PHY,
+so these values survived.
+
+The commit message says:
+
+    The PTP timestamping configuration is re-applied by config_init().
+
+That covers the hwtstamp settings, but not the frequency and time of the
+clock itself. Should the NCO state be saved and restored as well?
+
+> +	if (ret < 0) {
+> +		phydev_err(phydev, "Failed to reset PHY after cable test: %d\n",
+> +			   ret);
+> +		return;
+> +	}
+
+[ ... ]
+
+> @@ -465,10 +469,83 @@ static int bcm54811_config_init(struct phy_device *phydev)
+>  	return bcm5481x_set_brrmode(phydev, priv->brr_mode);
+>  }
+>  
+> +/* Reset the PHY to stop an ECD run that did not complete, the engine cannot be
+> + * stopped otherwise. This is best effort: the caller goes on to re-initialize
+> + * the PHY regardless, so failures are only logged and never skip config_init().
+> + *
+> + * Called from the cable test abort path with phydev->lock held.
+> + */
+> +static void bcm54210e_cable_test_reset(struct phy_device *phydev)
+> +{
+> +	static const u16 wol_regs[] = {
+> +		BCM54XX_WOL_MPD_DATA1(0), BCM54XX_WOL_MPD_DATA1(1),
+> +		BCM54XX_WOL_MPD_DATA1(2), BCM54XX_WOL_MPD_DATA2(0),
+> +		BCM54XX_WOL_MPD_DATA2(1), BCM54XX_WOL_MPD_DATA2(2),
+> +		BCM54XX_WOL_MASK(0), BCM54XX_WOL_MASK(1), BCM54XX_WOL_MASK(2),
+> +		BCM54XX_WOL_INT_MASK,
+> +	};
+> +	struct bcm54xx_phy_priv *priv = phydev->priv;
+> +	u16 wol_values[ARRAY_SIZE(wol_regs)];
+> +	bool restore_wol = false;
+> +	int wol_ctl, led_ctl, ret;
+> +	unsigned int i;
+> +
+> +	/* The statistics are clear-on-read, do not lose what was counted
+> +	 * since the last read.
+> +	 */
+> +	bcm_phy_update_stats_shadow(phydev, priv->stats);
+> +
+> +	/* Preserve the programmed wake filters and interrupt routing. The LED
+> +	 * routing is preserved regardless of Wake-on-LAN being enabled.
+> +	 */
+> +	led_ctl = bcm_phy_read_exp(phydev, BCM54XX_TOP_MISC_LED_CTL);
+> +
+> +	wol_ctl = bcm_phy_read_exp(phydev, BCM54XX_WOL_MAIN_CTL);
+> +	if (wol_ctl >= 0 && (wol_ctl & BCM54XX_WOL_EN)) {
+> +		restore_wol = true;
+> +		for (i = 0; i < ARRAY_SIZE(wol_regs); i++) {
+> +			ret = bcm_phy_read_exp(phydev, wol_regs[i]);
+> +			if (ret < 0) {
+> +				restore_wol = false;
+> +				break;
+> +			}
+> +
+> +			wol_values[i] = ret;
+> +		}
+> +	}
+> +
+> +	ret = genphy_soft_reset(phydev);
+> +	if (ret < 0) {
+> +		phydev_err(phydev, "Failed to reset PHY after cable test: %d\n",
+> +			   ret);
+> +		return;
+> +	}
+> +
+> +	if (led_ctl >= 0)
+> +		bcm_phy_write_exp(phydev, BCM54XX_TOP_MISC_LED_CTL, led_ctl);
+> +
+> +	if (!restore_wol)
+> +		return;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(wol_regs); i++)
+> +		bcm_phy_write_exp(phydev, wol_regs[i], wol_values[i]);
+> +
+> +	bcm_phy_write_exp(phydev, BCM54XX_WOL_MAIN_CTL,
+> +			  wol_ctl & ~BCM54XX_WOL_RST);
+> +}
+> +
+>  static int bcm54xx_config_init(struct phy_device *phydev)
+>  {
+>  	int reg, err, val;
+>  
+> +	/* phylib reinitializes the PHY before leaving PHY_CABLETEST on an
+> +	 * abort. Reset the ECD engine before the defaults, including auto
+> +	 * power-down, are applied below.
+> +	 */
+> +	if (phy_id_compare_model(phydev->drv->phy_id, PHY_ID_BCM54210E) &&
+> +	    phydev->state == PHY_CABLETEST)
+> +		bcm54210e_cable_test_reset(phydev);
+> +
+>  	reg = phy_read(phydev, MII_BCM54XX_ECR);
+>  	if (reg < 0)
+>  		return reg;
+
+[Severity: Medium]
+Does an aborted cable test leave active PTP pin functions broken in
+hardware while the driver still thinks they are running?
+
+After genphy_soft_reset(), the only PTP re-initialization is
+bcm54xx_ptp_config_init(), which calls bcm_ptp_config_init() and
+bcm_ptp_restore_hwtstamp(). Unlike bcm54xx_suspend(), nothing calls
+bcm54xx_ptp_stop(). priv->pin_active, priv->nse_ctrl and the pin_work
+worker are therefore left as they were.
+
+For PEROUT, bcm_ptp_perout_locked() programs the period and pulse width
+into SYNC_OUT_0, SYNC_OUT_1 and SYNC_OUT_2 only once, when the output
+is enabled. bcm_ptp_perout_work() then only updates SYNOUT_TS_0..2,
+SHADOW_LOAD and NSE_CTRL. If the BMCR reset puts the SYNC_OUT registers
+back to defaults, nothing rewrites them. The periodic output then no
+longer matches what userspace configured, while pin_work keeps
+rescheduling itself.
+
+For EXTTS, bcm_ptp_extts_locked() sets NSE_SYNC1_FRAMESYNC and
+NSE_CAPTURE_EN in priv->nse_ctrl and writes it to the hardware once.
+bcm_ptp_extts_work() only polls INTR_STATUS. bcm_ptp_config_init()
+writes NSE_CTRL = NSE_GMODE_EN | NSE_INIT unconditionally. Capture
+then stays off until userspace disables and re-enables the pin.
+
+The NSE_CTRL overwrite was already reachable through phy_init_hw() on
+the abort path before this patch. The full reset adds the loss of the
+SYNC_OUT programming. As with the rest of the 1588 block, how much the
+BMCR reset actually clears depends on the hardware.
+
+Should the reset path stop the PTP pins with bcm54xx_ptp_stop(), so
+software and hardware agree? Or should it save the active pin
+configuration and reprogram it afterwards?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207194640.1454021-1-florian.fainelli%40broadcom.com
