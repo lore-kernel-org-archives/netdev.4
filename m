@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888365;
-	b=NTohlZ5s7fvTSFNn5paKomgxbMTTn+ZiWxDzMg4/XqvfCKa+epHL5LZpCeRTLI3L8iMY
-	 xHhvzIq0qoCKKr3Na8nHnqBmd62oBaJ2an0cQvsagPX6brw0x6WsazVRNBvVoMC8kwilh
-	 EDHbpvg+X0+JObVjuf38NxQFI0d0M3b3qD4Ii7ja74upxRpq0cRGBcGNw0TRMQAqZWZfu
-	 /lza+m2qWXP1tDA86dJf76g2JEAQOdMY4zoK6n8PSEeKE+MggqSXW9xPCRAlODcGHC66m
-	 458FDANmHxqb2l44eYxB0v+sdUV0oiRvGDqOKUzRLkwSfHP9zFJJ3c5BLycA/hcWreQ==
+	t=1796888371;
+	b=zDiw9cqrMf3EfIcXKFDTCbYXzWpXJoHCd5ZX2pa7/R9OLi3fVtgKA7TYrc6a9cGFqnMk
+	 B4WhzsQv2m2HsrSCo0xdzw130xG5truaU7gqKTvKmIhrQWMlqlxfC4ygpsFvaYyyDSV2a
+	 DWiMfibbSN98oyEnNWqOsvRBO8R9/87PBohwq++63clhtrco8KFhsC+cKxe23O8P1lHQS
+	 3q1Syea3ijwkf8z0veY+dLZ+gScAdbHbUcjQLuM4ipbhEVsLasku3/DfFSLKt1jv9+aiB
+	 OJmibslQ2v3j5Ii/R000ZAQ2tEVWssu6ygk6L81ioCLk6d98Sx+zlXcobKFZwV2lmug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888365;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
-	 Message-ID:Date:Subject:From:To:Cc:Content-Type;
-	bh=yQB09YYhLcd8gvbzCEvAoe13unH0fOYr1e6gLNsGYMg=;
-	b=pukUv0ZpOzEKZw/4r7BpC15RTOqzbKqwhb/3MJ9yc1usaiVT8I1uItudjKPEb8Xg7LdV
-	 O5HR+RuHSCKZaRbsPJKZT/2ZM4ZbTtvEtdO4fjGUKRX7SQZEceQMjig7AJfGJnaijHP8w
-	 Nx+gZLBkPAmeS03e7YzeZf2rRJy3ay66LKusl5QRXabyNMmic07RYpu/359hiNEKJioZ2
-	 MWb2lBLYD3QdXdLptRlyrQfiFhWORTaBKvH281quIoFNfgCq8+d6MuvcMqw9cptIIZIxI
-	 gKDPiYZ4cUQPDSkdahikL/OpJE2iUTmALfc7KXyms7oeGd+rC6oTuhsv8Gww/Y8CYLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888371;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lPUabu5zGTFdxiEjEFOe54osGaaN29fURCUJMctLbVs=;
+	b=3Msg2ItsXLjiHj/gPWaOSWPkmaRi397Z2aY3JKeJ4BQT3QRJTYF0Ge2z6WszGkrM2ae8
+	 tmQTM02L3fUZgEQFgxc9XvsQfMNOvvkkV7IP9FRAsf9C2Qy3Z8U8n8BSxTQBSdAKzhTu3
+	 aS9cd1encuzjEq3wswT18jJmjRf00+Ct81t7T+t4iQEgvOdzvZVPsdekahsD/Su3+hxdL
+	 4wUhSfJ34Ej16fSktPUtqgilRhBU/DM0HpfnUsjIp0tykZlWakNm9FVI3PPG++6MCR/h/
+	 DfeEw+Lusg7V5BT1w1hKL9rfCniOuSEgepIqDEBY+hyEW2kgJOEwdaBqFvbuyV5S75g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGtd9gp9;
-	arc=none smtp.remote-ip=74.125.224.71
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ca3zWkLz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE6C606A685
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 07:39:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE6C606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43088606A325;
+	Thu, 10 Dec 2026 07:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGtd9gp9
-Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67dabc6d5dfso3047914d50.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 23:39:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796888364; x=1797493164; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:date:message-id:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yQB09YYhLcd8gvbzCEvAoe13unH0fOYr1e6gLNsGYMg=;
-        b=CGtd9gp9ljF7ZdRz8SL/taAra4oCFApkJMsjY3WXvf0uXUuuKrpCDcVEckl5+mk7Jd
-         /V6nljyGXyMawlWp41NRZrVLL8SzZdnrjbiDxmWofjfG5yYwlotsk9OHc7Pqk+Yt7Yyy
-         eft0Wd+n0daol87D5X8d8rPWWOrPKMTXSFz+ZtgGbO58ogpYFob9mqZC6eS5Of1ZQm0a
-         xrsBJxP0tTnxk+MDajZylBxHxUgK0turlxTrULcdLdY6SmTg0CiYorNFbUHs1jAHSUs1
-         Rhr71Bo8Toy1rr3q87Gtm6y/DjMRcq3U4h/cztBocti9D8QRpM9l+QT9WpU6WLB5UsHN
-         C1GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796888364; x=1797493164;
-        h=content-type:cc:to:from:subject:date:message-id:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yQB09YYhLcd8gvbzCEvAoe13unH0fOYr1e6gLNsGYMg=;
-        b=gf6IxxCqt+TfkEInxqcOHc5oq4/Px6KdEovsOQ2FRlB4YizNXM9oSLbwqaNVH5FB1U
-         KbAh26uQT3vebqPjxljkAkx8my9ab2+u4ND+QGh8pdFqFr7wLlZC307XEIxHdB08tIJ8
-         IgcU1o27V760nLnzNQDkr6vh0C7oJ02sJ6aTBsu1PGGqTBWeMZz/rIPnahPYZ7iJg5o8
-         d+JXszGgHUpzb4AWWmZxmJIEYzOg3e8YNThYtJFny2SFNXFFt2bZoEpnS0WU2IW23/UI
-         x2StT9LM1/ydM1u8Pti1gJPIGYxKHTfN6QZe4S9jzQLpUj66Q1IO9bnwJhnAqVHCeaoU
-         P6Jw==
-X-Forwarded-Encrypted: i=1; AL+hErHul0VKDb4SBdgIY+gRnU7wpas/LvP1b0G7n/3vjbCqhbbQXWKceZu14j/LmS+JrRiZ9tQfEnk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XMUA20yJxFEQ4viUFoNt4MwAeB1dRxsNw0mHf+BRe7JTuxxoQ
-	7GkWYJ+AuV++yAa/p5JMJVlxqc3B8idEYM1ZGGsUeefC3kx3jxd1xQERdITPc1DzP+CuEbpyiCB
-	zAng=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ca3zWkLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D801F0092B;
+	Thu, 10 Dec 2026 07:39:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796888370;
+	bh=lPUabu5zGTFdxiEjEFOe54osGaaN29fURCUJMctLbVs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ca3zWkLz12GReFBz/Djmwylp+dW4NphvNDSNrHBX80wwyrUnigDdky5h55IvgtH8K
+	 4El4fHMY/NUqBnA/is4NhAZIb3pLgE8dJK6Me7t5Sn6sVU60fvE5Q85S+rzmPY0MOE
+	 LUeWQlRCa1qaYQ3Vo0B9p/XX7m5ICuraYCFjGV+Qw9nTHkCnr+qxxxx59YkyQRPge6
+	 MG7wV/x4qsTGeKxPDE+hJNuCPpjBvZ5TqLUQKgMdTvD/tZHQAuTsbni7efb6HFqNqU
+	 PSuSloL+Q+5ebwLpLrBs2WwFuSOOAkrVNHuXwcTrCcPC2Wteo3ZnL983Q7CbFiGE2K
+	 Yn5tYq88GnoDw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de,
+ michal.kubiak@intel.com, dtatulea@nvidia.com
+Subject: Re: [PATCH net v6 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <179685541005.3148.1714060539827476595@kernel.org>
+References: <20261209065904.1420738-5-bjorn@kernel.org>
+ <179685541005.3148.1714060539827476595@kernel.org>
+Date: Thu, 10 Dec 2026 08:39:27 +0100
+Message-ID: <87a4mdwpn4.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,51 +70,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:690e:4386:b0:67f:f79a:18ea with SMTP id
- 956f58d0204a3-6802dafa1fbmr1548597d50.23.1796888363596; Wed, 09 Dec 2026
- 23:39:23 -0800 (PST)
-Message-ID: <autogen-java-a0178cb8-759b-430e-98bd-40ed633132a2@google.com>
-Date: Thu, 10 Dec 2026 07:39:23 +0000
-Subject: Re: [PATCH net v5] net/smc: serialize clcsock release against CDC
- receive path
-From: Qican Ma <goonsomeway@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
-	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
-	guwen@linux.alibaba.com, willemb@google.com, linux-rdma@vger.kernel.org, 
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Another day, another broken path!=20
 
-Both High findings are overtaken by events in v6, which is already on
-the list:
+netdev-bot+sashiko@kernel.org writes:
 
-1. cancel_work_sync() on a never-initialized abort_work: fixed in v6
-    exactly along the lines suggested here. INIT_WORK() of abort_work
-    moved from smc_conn_create() to smc_sk_init(), next to the other
-    conn work items, so it is initialized for every socket regardless
-    of whether a connection is ever created. This covers plain close(),
-    listen sockets and the smc_close_non_accepted() path.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] This patch makes every XSk buffer resolve
+>   xdp_get_shared_info_from_buff() to one skb_shared_info per pool=E2=80=A6
+>
+> --
+>
+> xsk: Keep the shared info of zero-copy buffers in kernel memory
+>
+> The skb_shared_info of zero-copy XSk buffers used to live in the UMEM
+> tailroom, which userspace can write. This commit moves it into a single
+> sinfo embedded in the xsk_buff_pool. Every XSk buffer now carries a new
+> XDP_FLAGS_SINFO_EXT flag, and for those buffers
+> xdp_get_shared_info_from_buff() returns rxq->ext_sinfo.
+>
+>> diff --git a/include/net/xdp.h b/include/net/xdp.h
+>> index 07231adfb5f82..d0269a995b16e 100644
+>> --- a/include/net/xdp.h
+>> +++ b/include/net/xdp.h
+>
+> [ ... ]
+>
+>> @@ -81,6 +85,12 @@ enum xdp_buff_flags {
+>>  	 * XDP program is not attached.
+>>  	 */
+>>  	XDP_FLAGS_FRAGS_UNREADABLE	=3D BIT(2),
+>> +	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
+>> +	 * the frame, as userspace may write the frame. The pool builds one
+>> +	 * such buffer at a time, so a consumer that uses the shared info
+>> +	 * later must copy what it needs.
+>> +	 */
+>> +	XDP_FLAGS_SINFO_EXT		=3D BIT(3),
+>>  };
+>>=20=20
+>>  struct xdp_buff {
+>> @@ -189,6 +199,9 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char=
+ *hard_start,
+>>  static inline struct skb_shared_info *
+>>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>>  {
+>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+>> +
+>>  	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
+>>  }
+>
+> [Severity: Medium]
+> Does the "one multi-buffer packet at a time" premise hold for libeth XSk
+> XDP_TX? In one path a head buffer seems to keep XDP_FLAGS_HAS_FRAGS after
+> its packet is done. It is then freed later, while the pool is building a
+> different packet.
 
-2. Re-queue of abort_work after the lock-dropped cancel: this is the
-    same pre-existing deadlock pattern analyzed in detail in my reply
-    on the v6 thread. In unpatched mainline every smc_conn_free() caller
-    runs cancel_work_sync() under lock_sock() while the connection is
-    still registered, so the re-queue window exists identically with or
-    without this patch; the commit message explicitly scopes it out as
-    deserving its own fix. The lock-dropped cancel here only restores
-    the pre-v4 timing for work already queued before release.
+Thanks. There are two issues here. The old libeth handoff bug belongs in
+a separate net fix. I will not address that in this series.
 
-    The disable_work_sync() idea is interesting and would indeed close
-    the re-queue window for the __smc_release() path specifically, but
-    it does nothing for the remaining smc_conn_free() callers, so it
-    belongs with the structural follow-up (unregister ordering and
-    lookup lifetime) rather than this minimal stable-targeted fix.
-    That structural direction overlaps with Mahanta Jambigi's net-next
-    series, and I would rather build on it once it lands.
+What 4/4 needs to address is the new write to another packet's fragment
+count.
 
-The v6 thread has the full analysis; happy to continue there.
+Packet A arrives on a zero-copy RX queue and the XDP program returns
+XDP_TX. If libeth fails partway through handing A's buffers to TX, A's
+head can keep HAS_FRAGS. By the time TX frees A, RX may already be
+building packet B in the same pool:
 
-Thanks,
-Qican Ma
+    RX builds B: 1000-byte head, one 500-byte fragment
+
+    TX frees A:
+        if A.HAS_FRAGS:
+            free(pool.rx_frag_list)  # Old bug: this can be B's list
+            sinfo(A).nr_frags =3D 0    # With 4/4, this clears B's count!
+            clear A.HAS_FRAGS
+
+The fragment list was already per pool before v6, so libeth could free
+the wrong list without this series.
+
+The count is different! Before v6, the reset only touched A's own
+metadata. With 4/4, B can end up with zero fragments but 500 fragment
+bytes. On XDP_PASS, the skb can then report 1500 bytes with only the
+1000-byte head attached.
+
+Delete the nr_frags reset in 4/4 and keep clearing HAS_FRAGS. Readers
+don't use the count once the flag is clear, and the first fragment
+initializes it again. That removes the new write and lets the two fixes
+land independently.
+
+I will do a v7 where the only change is the clearing of nr_frags.
+
+
+Bj=C3=B6rn
+
