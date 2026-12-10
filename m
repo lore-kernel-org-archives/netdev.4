@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906938;
-	b=CHvLCwkH/b7kTVwlfj+0caCQoP4kV/4QG91jJEZP6zfyrzKAQzyklcQwFPfbcDAmuri9
-	 ca5z5sBs6szAZxb9pHB41TqE1X5dJLh9gi0V1suW4aIR/7RmMZpaYWbXV81xeQ+DHal6F
-	 ayc4AJMOU+sNbJ65TvgbiXum66AFq3t092fvwCTRnIizbtIb8k3rFN9a1l4nI8YFVNar0
-	 4A4x4tkEPFwv6oPBx/HDn+JAJ7PQkWwsnT5mMx4S/4A79LFuSOTfiCKVDVbpaIphxUdHi
-	 ybYqO8th+q11sD8pgJVvcbXt2x1lKu0LncCUdcO6Cuh5TJXZCKPD59hCfvjyUU7id6Q==
+	t=1796906939;
+	b=nlepHZoWalNpZs/8/zXjToljjbIlm3L8nudjpuswHmD71w7CdVsWPMXMeuMRQX4KwjIr
+	 ZZunRQTpPSisushCXzIAwIcvA5ZytMbWA0p/n57cy+hrz4yb7XR3pj04JFyzOWjh7gx2x
+	 4DSxPdrNCOSmT3KYtIMw+XUOrbwmfS7oWl7RniK8PY5OmVuADYSEssf0hp7pyKd8S2u2Y
+	 MR8I8Us5+ROQuYL3atT1DBVyJseP38dI7SWVhmRwXHuyHsRtrSMDl3BMhg3cfQ31PZmge
+	 EbqR2ubMX097FNEN4SuxkJqABZ0xXYy7VTSkvutyotFmmAlG2INyW2D+lPRMEhoZXUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906938;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bz7s4UHALis8fhMogAt90/5Ug9F/7scpmuEUZeEDIL4=;
-	b=sCSAsaAXEDQJ7yEyM8+mKoG9jjO+rXWa5Qs5tYs4Kh4fYnoXexzynntU0+upka+QxZfx
-	 aJKXZOQht+Eq5ihzy2bYexkk4jTvAY01NLToL2b7qtfSAOQ2It28NJVPMr8OnuGdy64Wc
-	 UfBvyMNInMvXh+G+mIz2l2e8A5Hkb5TC6SRO4FI6jBRG99FCz9iHwpJN/SRMzMxXAAUYm
-	 Q0bmNwYcn8tKPDOckzz5qmeXDdxYKeVPOazmn1pla2oeriATjfhovrSjMSKe845N0GsRp
-	 JGf07XEZM167v2ZYRAOKCuIwguHqEV+sWwUl3OTdQusNmhw8avKFM2EdvzYo0Vff5yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906939;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=J+FhWBwwdbX8xw1ZEB3ZDXPPRDgFSUk4F1n5vpphfhU=;
+	b=kX2uKzKtzh5yrXMkCYHFO9q6Bab85LXBvQrnUm4MBiJmoQniP/9ZvXHbCgPWBUMNiCXJ
+	 f9kbUF0KFuYdaufs5T5jEWEm1fJEWl0asw0R4RE1VOfQGCTFA5X29E256g3QH2cFOsd0F
+	 Irla2EWQVuO1jcZBbkVdSWSv07ruesNXlwD5meYy+2HYDPtzOx2F4MY4AIOq6z31y9H10
+	 Lr5dYYVI2kp+hYOK0Qd1GJnfoRpA4kFXax+3HaaI6Qt7/+raLl49VpmGXkSpzrO0r5wdh
+	 L/YCLXUhuDBcMXI7SRELL0RnxIVLMXxNo8umKpAHjBTxMnB+FZtFvP273Y3bRWc7iNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31GZkPj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IOUg0bpW;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35C3606A31A;
-	Thu, 10 Dec 2026 12:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098F0606A325;
+	Thu, 10 Dec 2026 12:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 098F0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31GZkPj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08B21F0092B;
-	Thu, 10 Dec 2026 12:48:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906938;
-	bh=bz7s4UHALis8fhMogAt90/5Ug9F/7scpmuEUZeEDIL4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d31GZkPjsxBGsd5qkYQdcFFKubkSwqQKESkydQ7Ojk7qJh12fUz5P+x0ws06i4wgZ
-	 jURntRf8AnUF9bFfY6+1A8L/P9CFjjuvNKuRJefFwMNl7B9RBz1S9YZyT7EFumePho
-	 tEZyPOS1g9xMDsEtLa9bFRaKN8cxqWAnLtB5GnO6V+UuUbIvtzDnbnK0YI/m72Yw5e
-	 /hWe2EQGj0bffIEhdQDg0KPP6yLcEmyX7LNoUQEQ78LeScerbb5YRG3vGwEtLdsFwS
-	 z9vlKGWrRd49U9SjTmhakp8fQvLEX378O+zYXjjRnsAl1+Qz29ETkPmjxkakeBaB2R
-	 cURtFWGAqh8rA==
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-To: netdev@vger.kernel.org
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
-	Florent Carli <fcarli@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Simon Schippers <simon.schippers@tu-dortmund.de>,
-	Willem de Bruijn <willemb@google.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IOUg0bpW
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076b627e;
+	Thu, 10 Dec 2026 20:48:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
-	bpf@vger.kernel.org,
-	Marek Kroemeke <mkroemeke@cloudflare.com>,
-	Matt Fleming <matt@readmodwrite.com>,
-	kernel-team@cloudflare.com
-Subject: Re: [PATCH net v2 0/2] veth: fix lost NAPI wakeup with threaded NAPI
-Date: Thu, 10 Dec 2026 13:48:52 +0100
-Message-ID: <20261210124852.1344464-1-hawk@kernel.org>
+	Hariprasad Kelam <hkelam@marvell.com>,
+	Naveen Mamindlapalli <naveenm@marvell.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] octeontx2-vf: init QoS state before register_netdev
+Date: Thu, 10 Dec 2026 20:48:42 +0800
+Message-ID: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209135831.191149-1-hawk@kernel.org>
-References: <20261209135831.191149-1-hawk@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,36 +65,71 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25fffd0f503a1kunm4aaf5b06936b9
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGh5DVh4aSRpMQktNHU4fGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=IOUg0bpWun8hem/zUtFuFO/JQTw72FoVHWBVZ83D5crE9Hul8Ozkf0hv87Sb2UM6t4BKSNomFevQgVg2I8ZBRHmoDek15HYaMPYHG7JluCPDFxVzpi39AG7iucG9dIG3OWBywOoRmpt0dAYdCkGqwOQwLOTUymvh03zkdjdBZNA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=J+FhWBwwdbX8xw1ZEB3ZDXPPRDgFSUk4F1n5vpphfhU=;
+	h=date:mime-version:subject:message-id:from;
 
-On 09/12/2026 14.58, Jesper Dangaard Brouer wrote:
-> Patch 1 is the fix: smp_wmb() in __veth_xdp_flush().
+otx2vf_probe() calls register_netdev() before otx2_qos_init(), so the
+VF netdevice is visible to upper layers while pfvf->qos.qos_tree is an
+uninitialized list head and pfvf->qos.qos_lock is an uninitialized
+mutex. TC HTB offload on such a device reaches otx2_qos_alloc_root(),
+which does list_add_tail() on the NULL tree head. On kernels with
+CONFIG_DEBUG_LIST this is a list_add corruption report followed by a
+kernel BUG; without CONFIG_DEBUG_LIST the NULL head leads to a NULL
+pointer write in __list_add().
 
-FYI: netdev/contest cannot apply this series, because it conflicts with
-Florent's pending net patch:
+Found by a static analysis of probe() ordering in network drivers.
 
-  [PATCH net v2] veth: disable preemption between the NAPI mark and its wake-up
-  https://lore.kernel.org/all/20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com/
+Move otx2_qos_init() to just before register_netdev(), so QoS state is
+ready before the device can be configured.
 
-Both patches change the same lines in __veth_xdp_flush(). They fix
-different bugs and do not depend on each other, so I am fine with
-either order. If Florent's patch goes in first, the resolved function
-after this series is:
+Fixes: 5e6808b4c68d ("octeontx2-pf: Add support for HTB offload")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-static void __veth_xdp_flush(struct veth_rq *rq)
-{
-	/* Write ptr_ring before reading rx_notify_masked */
-	smp_mb();
-	/* Once napi_schedule_prep() has marked the NAPI, the other producers
-	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
-	 * preemptible: with threaded NAPI, a preemption here would hold the
-	 * wake-up back for all of them.
-	 */
-	preempt_disable_nested();
-	if (!READ_ONCE(rq->rx_notify_masked))
-		veth_napi_schedule(rq);
-	preempt_enable_nested();
-}
+Tested on Linux 7.3.0 built with KASAN and LOCKDEP. A reproducer issuing
+the same ndo_setup_tc() call as HTB offload (TC_HTB_CREATE) on the
+freshly registered VF netdevice hit the list_add corruption / BUG in 3
+of 3 in-window runs on the unmodified driver; a 4th run missed the
+widened test window and produced no target report. With this patch
+applied, the same trigger produced no target report and ndo_setup_tc()
+returned 0 in 1 of 2 runs; the other run showed an unrelated KASAN
+report in otx2_qos_txschq_alloc() caused by the test stub's forged
+mailbox reply. On current torvalds/master (07aa4b02beee) I only
+verified that the patch applies and passes checkpatch; no boot test.
 
-I can send a rebased v3 once one of them is applied, if that helps.
+An automated reproducer is available and can be provided privately.
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+index abc1a3974930..1c2f0d397883 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+@@ -740,6 +740,8 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (err)
+ 		goto err_ipsec_clean;
+ 
++	otx2_qos_init(vf, qos_txqs);
++
+ 	err = register_netdev(netdev);
+ 	if (err) {
+ 		dev_err(dev, "Failed to register netdevice\n");
+@@ -774,7 +776,6 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 			goto err_free_zc_bmap;
+ 	}
+ #endif
+-	otx2_qos_init(vf, qos_txqs);
+ 
+ 	return 0;
+ 
+-- 
+2.43.0
 
---Jesper
