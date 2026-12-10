@@ -1,77 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902312;
-	b=27V+bsTr8DnkYfgGzvYmNOYkUa+tqziJAksK4DSEYKT50RRJzEgDSgh864s8fP3yPNze
-	 phU3CZrqcMhc7KYqheZ7yrV1g4QcNQs+/WuUhuTqj/qz3jSUQYdp3K9rj/IJyaW/mPnEC
-	 PqnN/M6raGPjRDc0oq6UJkJjpXGre8DWCqR7pXdiQam0BP5f9ripitr10EA1wmDZZFNJs
-	 z5cB4IEQESw3a34Zdsx9S6sjLQKTnGB+bwYo/whhZNXibSmBD6n0YjBXQmN38A0ztGBTM
-	 l2JpowvpWWtB6axOcUizKMskOluSJoJcM7GzmWas0JuXP5oTZ3b1elnzAKIx9Xhm+mw==
+	t=1796902371;
+	b=oap069YuVZaJ5qJx/3dcvu0TyoR2OouA6amnivVG8Lnuh8Wd3y6N0+eCy4Knuuz+mIPA
+	 A/TjcH/OHVEjxq5zCy41c5YF8yRTGSqt9rWrC4leUqepcGrlEPUST5z7Ia+Nv1QXomyyC
+	 SiNnfdlj/dRrBr5ADM0q9Dnxv7BWTFzhNyZbTZLF6dT/t+AZ8KXUn/Nm0IMuvSXatbHQI
+	 uX+LQmFZyrAfsIiH7mBFnMB7+Ik8FZIVXQtikLaoBzumY2KPs4Z2oS2jBYuneofcgtEYd
+	 2Zf8d8PCOgTCHAfuRVuGK4StDOE5wZwgJ9YLcxq9OA17ZpgyAb4y8CmncP1ZezvyVAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902312;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1tyo3PeEn0gwJSSkGYeKOrFtZ7hVWl5Fd8mRndpG9Kk=;
-	b=IN/Lnr0EZ3+oPTCh24lqq8vlHkfoE1Z/jpJ9yQNQPfyd+a2J0KEMpJp5O4bqvWL0GIbg
-	 3ZlQg0PZa/6tjFIl4K8YH/llSLv7p0irHxxp801acZUwbsb7hYPeu4kq/ViYB8Mp6DZn3
-	 ppj7JYt+tGPYJUSyzI58MEjbMHvfMCqwIpf2cHrhPx0NLWIYcpdnE44U769rKbI3mkK0j
-	 3X933RxF6cclJvLNA66k/i9TI+HBUzF68c8hmGKtDIQ9WG7DWSC4csjU8zf6ecgVAQD8V
-	 jCAu5mnNO7eltCo4Z/GHmoLvDj75mjEnO5DyQGEJXqmBh9K1tRziKhtrLRRN1UU74pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902371;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 From:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+	b=x6A3/vXsoFhPg9lEnJUPnbOdqi+ZJiRPEKkFyq1nyVLFFrK5Pvobl6LF6rLh2o4OofJS
+	 YzVW6NdcW6Xs7a3II2M0dU47N7Kt8gwMQyvW+/tpR9kzwLKjVEdgm8QJI3gOnsH0UGi2T
+	 gGsYQ80ZSUzeNp7NpTNeQfb7Kw7tH5XBCG1CV8i7969t8cvIc4Vf4GA5uSc8OmHEyrClw
+	 htJLT8VBxzvg+4l3ermCqJXjyk/0huZ0GPpShBRo70YO04GJOgCsAEpnw87MQt41GopiF
+	 MMo+bDjTz23zxKYoKhPgTudhkIE0iclXKp/XCE6LKyZY3RRYvV2DQ0AE8Y5FKYeKUBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zIN+rc3N;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmrBwqg9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLENaczX;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2FE606A31D;
-	Thu, 10 Dec 2026 11:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2FE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3598606A323
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3598606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zIN+rc3N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796902312; x=1828438312;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=UHn0eHszWoSGgVRLqr4dT0uYEzbv/Z//TS2Aflp1fJA=;
-  b=zIN+rc3NNM94ql+5Ny1YODSDB7vrQPj7xg+/prNaHDFMNn5FvA60325L
-   4fD+Qhi80XGKifqjXgJc7pzqxJK8o45Q5pxm4CLW0x3MmfhXJ5qOtR57h
-   9jmxcJpMP1M9vl5ndKSXm8XA0lnYOjm5BfyLkWROicJL2TMUh1fLa7P0U
-   m8D1NRtDsMPamkEqeEKtGtotaB+f3fobdGCK5O9v/Pnj3ZxkOeKrhlfm/
-   mqKuj+Qa7qckNQ72m4FBOzeoCaeRqVbqwFazYpoRZ1cU5KSiYIbWfKZKz
-   b10Cj5XpEVssWROePTnsCB3uz1tGDqYiNse50G6lQUzgOQWDxccU2ysul
-   g==;
-X-CSE-ConnectionGUID: GmuxehKrTBSVv3SMarStxA==
-X-CSE-MsgGUID: ZJzb4a1lR7SkiyBIrmfZzw==
-X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
-   d="scan'208";a="67925017"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:31:51 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 04:31:50 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 04:31:48 -0700
-Date: Thu, 10 Dec 2026 12:31:48 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-CC: Steve Glendinning <steve.glendinning@shawell.net>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] net: smsc9420: init spinlocks before
- register_netdev()
-Message-ID: <20261210113148.tbdpce4wkjndan3i@DEN-DL-M70577>
-References: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmrBwqg9;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLENaczX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796902370;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+	b=hmrBwqg9L7MN3qaMFRJq0v+BauimtafbGSZkttdAo563MNHGKoGy/sVLPlwsYcaF+Y9tSo
+	ODQfeIfbNWPPhs1sNhQUXCPC48jKp5PwETl5ivNHSvBvT47Nbi1tL7oERTX1JVVILskD8g
+	0xHhd9pvJpYzsLd7SvqpIK65nPxVl6o=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-554-etEWnVwBMu-TiZCJ0xaBJQ-1; Thu, 10 Dec 2026 11:32:48 +0000
+X-MC-Unique: etEWnVwBMu-TiZCJ0xaBJQ-1
+X-Mimecast-MFC-AGG-ID: etEWnVwBMu-TiZCJ0xaBJQ_1796902367
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48fbcf023dcso320268f8f.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 03:32:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796902367; x=1797507167; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+        b=dLENaczXDgCmykK4a45YBtN3DgvNUuuPoZlmtC/tAQltwO+UqafLgJ3IxQGAJmYaC5
+         uSb+dMXt05z3ScGqX/TdV+yz5vBKOBhFS4vGsP7zDCy2jt+mLSGG8QdK1zRTCGy7iU8F
+         ydbuFes+9MqfbmL9GRXGcGunu9y1Fw+HBkRhXvUUL+HZSi5IuxUAIayF+JFz92pvhttH
+         6cFSQK/+2OF7J/ugluA3srKQL99IQG/pZ8deCDntN7hs1dckNO86Wu1xwOWZzYBFGK9n
+         okkK7gDOixH0xO/FWlwiKmkN+ECNYKciarEEw3AW5O3RruKJ7nNzrOREixFzRp1iuX31
+         HQhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796902367; x=1797507167;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Oufvx+hNAVjQmR1Bnnl7vVi+EDHjPLOIyveX48zPJRM=;
+        b=BxCgTvjjfJYk2WPQdbNBQQWngNyKicktq+807eJA7WD1+YB47r22QLs1OfXp6bEXFV
+         Iqk2YdApDH5Ogv9hjRAphlvpX/u/oOlorEtMR+vjyS5VPaL5Da4vIisU97y+7MJ+AkwA
+         XZ/gCg+3k68ZgiobXr127wVcm9Tr9rB7A6xQAMcg82/SjDVQTiHjbBZq0pO/tof+VlTS
+         z2jO8JwW6ugwZZeyMRyouVX4oAIwVP72qe33T0xHpcpFjddo+cr8vrIY4zw/Fc46S7q1
+         JG16CDdSjNbnvmvZ01iWnYXK1/izODNIlgJZLE/4qxFYSs2SHBQN2dTJsEY+dcOw7ojs
+         bREw==
+X-Forwarded-Encrypted: i=1; AL+hErGj6wDiNv/6GK1sXAebuUJKRhmhfYjNKouCY73jxw9hW6x3OdDKRPvFlqfHPq2MM/iiMS3l8cA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ayu8fv0QwqiXn3iYPiUMS6YnlwpvnUjSD+XMn5+/DUlQfgN7T
+	DUPNB0/8+GzARL/6kIGASOal+a+rjAzJyBvrmlBH+2P8ddGLMxBfbl+TGYrlmkAe3zC6Zg/QCWl
+	StY54cipPd9k/wnCgCCzwVc059F/o5JHmR9oJML0s5NtBcBirSGZMmihj1pLqbQh6NQ==
+X-Gm-Gg: AZFdTZd1xfnSTbk/H+pKaYF+VpF+RCF1yXw7m2zzAPbgXKPP1FN/L4qcCMlZVgMGuRy
+	nvZwZecyGwqwuqnq2ClDILe7ptvbLZ+CNczVT3MWkhJLJX/qDO+JyJB9cwAaUo4Y8oXBWLzbgKw
+	JfAe/OPi2GClySkdjiRnJs7qcPrXFo3F8CC7nhIe086Ke0OYA0/emiBDyCHKy+XOT4XWQd4cD81
+	WUaj+xlWfHX2EBCK7HuPoha0uQic6+w1Gk3tSIx/MLpXj1An/hX/3iGCsxbHOJCLL8GEzMnkShj
+	8GEomhngrJGOadO7eKX6gFjcHOyj1Vq6/vpVdujL8/yyl4MzNdqD5TUcKOPg0kTJ9fZpUaoFS0i
+	72qOx6nYOBo3lNlKZg9AxAmv2casI7AVYH0HVjMZgP3jHb9PCow/EssrHKB8HIXYhn0AdkXYSMC
+	xWxyB4s89abuL1lems40HSL+v9tn/X0srehju8ny7uFWlc
+X-Received: by 2002:a05:600d:8:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc1bddf790mr25076665e9.11.1796902366930;
+        Thu, 10 Dec 2026 03:32:46 -0800 (PST)
+X-Received: by 2002:a05:600d:8:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc1bddf790mr25076315e9.11.1796902366487;
+        Thu, 10 Dec 2026 03:32:46 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0a96bsm44099445e9.5.2026.12.10.03.32.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:32:45 -0800 (PST)
+Message-ID: <bde750ac-a8cf-452f-9b20-7c918b3f6b90@redhat.com>
+Date: Thu, 10 Dec 2026 12:32:44 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,60 +111,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] bluetooth 2026-12-07
+From: Paolo Abeni <pabeni@redhat.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: davem@davemloft.net, kuba@kernel.org, linux-bluetooth@vger.kernel.org,
+ netdev@vger.kernel.org
+References: <20261207195347.2245531-1-luiz.dentz@gmail.com>
+ <7fc63004-e227-49cc-934e-30aa728e1590@redhat.com>
+ <CABBYNZKGqrkua8r-xogACNNGCMPpa4OUzNLxt-YjiARnt5VQhw@mail.gmail.com>
+ <bd017487-bc0c-4dba-a3ff-0742c05a304e@redhat.com>
+Content-Language: en-US
+In-Reply-To: <bd017487-bc0c-4dba-a3ff-0742c05a304e@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> smsc9420_probe() calls register_netdev() before it initializes
-> pd->int_lock and pd->phy_lock.  register_netdev() releases RTNL
-> before it returns, so at that point the interface is visible to user
-> space and smsc9420_open() can run on another CPU while probe() has not
-> reached the two spin_lock_init() calls yet.  smsc9420_open() takes
-> pd->int_lock right away, so it then takes a lock that is still all
-> zeroes.
+On 12/9/26 08:51, Paolo Abeni wrote:
+> On 12/8/26 16:20, Luiz Augusto von Dentz wrote:
+>> On Tue, Dec 8, 2026 at 3:33 AM Paolo Abeni <pabeni@redhat.com> wrote:
+>>> Also this is quite large for rc7, is there anything that could be
+>>> postponed to net-next? i.e. lowpan issues present from day 1 and
+>>> triggered at device removal time could be candidates for that.
+>>
+>> Yeah, well I included every patch with a Fixes tag. We could drop some
+>> or skip them and include them in the net-next branch, which I should
+>> be sending next.
 > 
-> With CONFIG_PROVE_LOCKING this is reported, and lockdep disables
-> itself:
-> 
-> INFO: trying to register non-static key.
-> The code is fine but needs lockdep annotation, or maybe
-> you didn't initialize this object before use?
-> turning off the locking correctness validator.
-> Call Trace:
->  <TASK>
->  register_lock_class+0x6ae/0x7a0
->  __lock_acquire+0xa1/0x1c40
->  lock_acquire+0x187/0x2f0
->  _raw_spin_lock_irqsave+0x40/0x60
->  smsc9420_open+0xc8/0xe60 [smsc9420]
->  __dev_open+0x231/0x460
->  __dev_change_flags+0x2e9/0x390
->  netif_change_flags+0x5e/0xc0
->  dev_change_flags+0x64/0x110
->  devinet_ioctl+0x959/0xbe0
->  __x64_sys_ioctl+0xc6/0x110
->  do_syscall_64+0x116/0x5f0
->  entry_SYSCALL_64_after_hwframe+0x77/0x7f
->  </TASK>
-> 
-> Without the lock debugging options a zeroed spinlock acts as unlocked;
-> that configuration was not tested.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> The report was reproduced in a QEMU guest on v7.3 with lockdep: the
-> driver was bound to a spare PCI device whose BAR and register page
-> were faked by a test module, the probing CPU was held for 1 s after
-> register_netdev() returned with a kretprobe, and SIOCSIFFLAGS was
-> issued for the new interface from a second CPU as root.  Without the
-> hold the window is just pci_set_drvdata() and the two spin_lock_init()
-> calls; a tight SIOCSIFFLAGS loop on a second CPU hit it 3 times in
-> 2620 rebinds (counted on this debug kernel; the initial bind of each
-> run is not included).  It was not observed on real hardware.
-> Reproducer available on request.
-> 
-> Move both spin_lock_init() calls ahead of register_netdev().
-> 
-> Fixes: 2cb377283f34 ("smsc9420: SMSC LAN9420 10/100 PCI ethernet adapter")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> I think it would be helpful it you could. If you can do that soon we
+> should still be able to hit tomorrow net PR.
 
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+I see you moved some fixes into:
+
+https://lore.kernel.org/netdev/20261207195347.2245531-1-luiz.dentz@gmail.com/
+
+I guess a new iteration of this one is needed, right?
+
+Thanks,
+
+Paolo
+
+
+
