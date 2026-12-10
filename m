@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869519;
-	b=dpyRhoRWx5Ykr17Cb6LdnvF1q3l5HL5XW0RBU9K+sKINOReFR6NrBoDw8VoLn/BsoJLb
-	 1JH08QeW3qPBfj2ufXy8FTaTHxxKJsaehfXblySsQ9R0m+VEKNymwk3pbEt7EqrdbD/1B
-	 k1nvmFU+Ju/mGZy5xvCQsloGHLSNdYDOPKyPpAuGd1ORU4125lfTEiTCWJAcFjJazfCvr
-	 POb4IvwS2KHbP4hjF3dCqax5vlGXddK/noj0kRx5eu20I+XA9hnQx4Ij/m7CDujLWYwa5
-	 CpB1c8/uInsNs5wCNoguXzMCsA0RmdFFrLRQKnewnCnQqMkSEhlgf6RtD2wZnQ5DalA==
+	t=1796869523;
+	b=oRQginKgVbyjvqKeAqCJVS7VAg34qkAzC1AVnQ7JORAnwwCwMsCSchmmGSecKc5D4owR
+	 sRc5MDajaXg2gsl4H1F/EViaYylsHc0swHXxLXgmYB1/6OA5PVVPRl2tCA0Vygu+ft+eW
+	 k0yXMHapo406ouJLbNQqlP9h+QSaWD9EprC5FrQqs03ZOVi9+QhOKxDdA6RHji1yYmgjB
+	 KqBYM0c2lsBpQp/7L7wLgkS9Hbb537OPEeLVfIfn5HNmfEPyY8SDfUGVB9SxFmgND1/pH
+	 FkiCOY6zYT0fzy1Q/WOWZJMsvPPD4UZrSByI0yVySL4TE0bDMQnMKg6bLkvwc7GwL3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869523;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/D0rPDz9FPyiPWBqJYTjKld/zt9DYdrIIqMR/fwQxBk=;
-	b=v1zunFitDBzeEev4jrj1Yk7PM3i4n1G4ORjtVhRvN6dEyjW2hfgBLndOr8qzRA5+qBf+
-	 dWimtdj2hFT3Eh921x7RVL4olZEBu/Y85O+qVXYN3Ct2Y+5DVz2XqpFORvqZPbBiHHtEe
-	 G0nKcXEt6i3XNqIxyEtT+ghWx/RpinNBV3LyEEhNUmdIYH1oydBViYZHAlO01NJ8ggcR+
-	 sny/T49F1XgBZFSmvwxuYt0e9bgIX3+u3MPmqY0k/enQVT+WLDfOB/AbLv5aajWEhQg4v
-	 rrYK5JN6oX1SrnEY2hGcXIaqmFyFpCqc/WYV6GRZAeNGuGRPNQu1W0Qi2KmV+YxymMw==
+	bh=PZWUFKY3bI9tRzVy6dzpHIOmxujwtcb/bX6z3sxfs24=;
+	b=xEW+IrjtSCXqjKKcf2BL720+Dxds/tlfylpg4S6pzQR8ayBeIVlQceAdDkpP+0rWEEmb
+	 levhNJ6Qcm955vzbyrBxoaA7SzIJvZHiCDs9U1+aAMW3zU8I2OKI8DAnOeCjCR+Ckk9hb
+	 3XjjZyPOpnkuV9YS/kJReA2Cr9pSFPBcmyZbuMxmq75T8Y18ViAvZG8YrbRG2Jk1CoFMw
+	 KgyaTxeP03KKRoGC4f4skeuwWUr6s3ic4nieGQskol9z87YoMc/+4FSQW4A3d8s0CaIn/
+	 BgN75+Inn0lhxy6NdimCwrxyl6FzV09KjeiB3/p6kOieybsT8dZ3euus1PD/9qvXMdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtlqnzVe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6pRvCK2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A8A606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C202C606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtlqnzVe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AFE1F00936;
-	Thu, 10 Dec 2026 02:25:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6pRvCK2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253A11F00936;
+	Thu, 10 Dec 2026 02:25:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869518;
-	bh=/D0rPDz9FPyiPWBqJYTjKld/zt9DYdrIIqMR/fwQxBk=;
+	s=k20260515; t=1796869523;
+	bh=PZWUFKY3bI9tRzVy6dzpHIOmxujwtcb/bX6z3sxfs24=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PtlqnzVeU0eGtKtMhxyBoIe/2Zj+OkfVf/ZhI7Hc848SLYGgkClC9ZRdMMa/kvHUy
-	 imCps2mWYrVog2QKAlJtM14ChVWP6FcLY9nKizUCXBKHM8t4VuKNxb3BNwFP0L31ss
-	 8FoLGBYXrlWVmazYlGiOVBU36tmV+zr8sAF+fWqHdn+hFVfEmwVqJMHIHsbTA9yl3q
-	 rUVJicq15YDn3bbolziRH1HcLKS4fPmyy45R+VyyJTzdJfyO4XXyjYV46b2JaW/QO2
-	 3lSP7cYOxcEUxLOVpwUnoXjz5wUmyeLU/rUutcCtppc4ECpLnHBZ+GXBtNnBQLpQHK
-	 6qh23FJadsxwg==
-Subject:
- Re: [PATCH net-next v2] netdevsim: add debugfs knobs to fail net-shaper ops
+	b=Z6pRvCK27+Bs9tgbH+l97R5v1QDDUJo+PdsNRSeZno34m6iRYG6LRh6qCihW5JOTM
+	 N3e1LaoGIVr8HxPgtwhJxwpfWWHHsdtd4mTCllUEM/q7TmxslxD8Oghxl2Ur53CC5W
+	 hmYokyu/Z/MwQiBMbMnuawWtTYlgvlYi/hrRacPvpWgPTtunw/fWbpJAxSqu39LQIo
+	 0L5R76d+Ed/IUCA1D/Fr5iVX8Bx+EyeRiaH5d3mlM094nXV14eZHGrczwpk+8knX5P
+	 k0snO1vIZvqszor+b5tWrBpdp3sB2fCmS3WpcL/o1eAwuQGoXh3eLyta68YWg/kWmP
+	 mnbvA4afFwP4w==
+Subject: Re: [PATCH net-next v2] net: qualcomm: rmnet: wait for RCU grace
+ period before relinking endpoint
 From: netdev-bot+sashiko@kernel.org
-To: chenguang.zhao@linux.dev
-Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- netdev@vger.kernel.org, zhaochenguang@kylinos.cn
-Date: Thu, 10 Dec 2026 02:25:17 +0000
-Message-ID: <179686951767.3148.9460371893455684572@kernel.org>
-In-Reply-To: <20261207082349.1017115-1-chenguang.zhao@linux.dev>
-References: <20261207082349.1017115-1-chenguang.zhao@linux.dev>
+To: 18983559317@163.com
+Cc: subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org
+Date: Thu, 10 Dec 2026 02:25:22 +0000
+Message-ID: <179686952268.3148.16284832476043913256@kernel.org>
+In-Reply-To: <20261208022214.15031-1-18983559317@163.com>
+References: <20261208022214.15031-1-18983559317@163.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,132 +76,120 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new selftest driver_node_delete_failure_keeps_node
-  (tools/testing/selftests/drivers/net/shaper.py) treats a partly…
+- [Medium] The commit message describes reader-visible defects that this
+  data structure cannot produce, and the patch carries a Fixes: tag that…
+- [Low] rmnet_changelink() now calls a plain synchronize_rcu() while
+  holding the RTNL mutex.
 
 --
 
-netdevsim: add debugfs knobs to fail net-shaper ops
+net: qualcomm: rmnet: wait for RCU grace period before relinking endpoint
 
-This adds three per-PF debugfs bools to netdevsim: fail_shaper_set,
-fail_shaper_del and fail_shaper_group. Each one makes the matching
-net-shaper driver op return -EINVAL. It also adds four tests to
-drivers/net/shaper.py that drive these failure paths and check the
-resulting hierarchy.
+This patch adds a synchronize_rcu() call to rmnet_changelink(). The call
+sits between removing the endpoint from its old muxed_ep[] bucket and
+adding it back to the new one. The stated goal is to keep concurrent
+rmnet_get_endpoint() readers from following the relinked node into the
+new bucket.
 
-> diff --git a/tools/testing/selftests/drivers/net/shaper.py b/tools/testing/selftests/drivers/net/shaper.py
-> index a53316726f694..ac5ee9e3783df 100755
-> --- a/tools/testing/selftests/drivers/net/shaper.py
-> +++ b/tools/testing/selftests/drivers/net/shaper.py
-
-[ ... ]
-
-> @@ -1338,6 +1399,233 @@ def dup_leaves(cfg, nl_shaper) -> None:
+> Re-inserting a live RCU list node in place violates RCU traversal rules:
+> concurrent readers in rmnet_get_endpoint() walking the old bucket via
+> hlist_for_each_entry_rcu() can follow the overwritten ep->hlnode.next
+> pointer into the new bucket and miss subsequent endpoints in the old
+> bucket, as well as observe the updated ep->mux_id while still traversing
+> the old bucket.
 
 [ ... ]
 
-> +def driver_node_delete_failure_keeps_node(cfg, nl_shaper) -> None:
-> +    r"""A driver node-delete failure keeps the node after its leaves move.
-> +
-> +        netdev                 netdev
-> +          |                    /    \
-> +          N      del N fails  Q      N
-> +          |
-> +          Q
-> +
-> +    net_shaper_nl_delete_doit() runs net_shaper_pre_del_node() before
-> +    ops->delete. That reparent is already committed when the driver
-> +    delete fails, and __net_shaper_delete() does not roll it back.
-> +    """
-
-[ ... ]
-
-> +    _arm_shaper_fail(knob)
-> +    with ksft_raises(NlError) as cm:
-> +        nl_shaper.delete({'ifindex': cfg.ifindex,
-> +                          'handle': {'scope': 'node', 'id': node_id}})
-> +    _check_shaper_inject_error(cm)
-> +
-> +    shaper = nl_shaper.get({'ifindex': cfg.ifindex,
-> +                            'handle': {'scope': 'queue', 'id': 0}})
-> +    ksft_eq(shaper, {'ifindex': cfg.ifindex,
-> +                     'parent': {'scope': 'netdev'},
-> +                     'handle': {'scope': 'queue', 'id': 0},
-> +                     'weight': 1})
-> +    shaper = nl_shaper.get({'ifindex': cfg.ifindex,
-> +                            'handle': {'scope': 'node', 'id': node_id}})
-> +    ksft_eq(shaper, {'ifindex': cfg.ifindex,
-> +                     'handle': {'scope': 'node', 'id': node_id},
-> +                     'parent': {'scope': 'netdev'},
-> +                     'metric': 'bps',
-> +                     'bw-max': 10000})
+> Fixes: 23790ef12082 ("net: qualcomm: rmnet: Allow to configure flags for existing devices")
 
 [Severity: Medium]
-Should the selftest treat this state as the expected result? In the core,
-it looks partly committed and internally inconsistent:
+Can this sequence happen, given how muxed_ep[] is filled?
 
-net_shaper_nl_delete_doit()
-  net_shaper_pre_del_node()
-    __net_shaper_group(update_node = false)   <- Q committed under netdev
-  __net_shaper_delete()
-    ops->delete() -> nsim_shaper_del() returns -EINVAL
+port->muxed_ep[] is indexed directly by mux_id. Duplicate IDs are
+rejected under RTNL, both when the device is created and in changelink:
 
-net/shaper/shaper.c:__net_shaper_delete() {
+drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:rmnet_vnd_newlink() {
     ...
-	ret = ops->delete(binding, &handle, extack);
-	if (ret < 0)
-		return ret;
-
-	xa_erase(&hierarchy->shapers, net_shaper_handle_to_index(&handle));
+	if (rmnet_get_endpoint(port, id)) {
+		NL_SET_ERR_MSG_MOD(extack, "MUX ID already exists");
+		return -EBUSY;
+	}
     ...
 }
 
-Nothing on the pre-delete path decrements N->leaves, because it assumes N
-is about to be erased. Only net_shaper_nl_group_doit() fixes up old
-parents, through its --tmp->leaves loop.
+drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:rmnet_changelink() {
+    ...
+			if (rmnet_get_endpoint(port, mux_id)) {
+				NL_SET_ERR_MSG_MOD(extack,
+						   "MUX ID already exists");
+				return -EINVAL;
+			}
+    ...
+}
 
-So after the failed delete, N stays in the hierarchy with no children but
-with leaves == 1. Normally the core never keeps a childless node, because
-__net_shaper_delete() removes the parent on !--shaper->leaves.
+So each bucket holds at most one endpoint, and the destination bucket is
+always empty when the move happens. That means:
 
-The stale counter also carries forward. net_shaper_parse_info() copies the
-stored shaper (*shaper = *old). Grouping a queue back into N by id would
-then give N->leaves == 2, and deleting that queue only drops it to 1. N
-would never be removed automatically. The leaves-based cleanup in
-net_shaper_set_real_num_tx_queues() would miss it too.
+- The old bucket has no later endpoints that a reader could miss.
 
-The retry at the end of this test re-enters net_shaper_pre_del_node()
-with shaper->leaves == 1, so this early return is skipped:
+- hlist_add_head_rcu() sets ep->hlnode.next to the first entry of the
+  empty bucket, which is NULL. That is the value it already had, so a
+  reader still on the old bucket stops at NULL and never walks into the
+  new bucket.
 
-	if (!shaper->leaves)
-		return 0;
+- A reader that sees the new mux_id fails this check in
+  rmnet_get_endpoint() and returns NULL:
 
-The xa_for_each() loop then finds no children. __net_shaper_group() then
-calls ops->group() with leaves_count == 0. netdevsim accepts that, but
-would a real driver?
+	hlist_for_each_entry_rcu(ep, &port->muxed_ep[mux_id], hlnode,
+				 lockdep_rtnl_is_held()) {
+		if (READ_ONCE(ep->mux_id) == mux_id)
+			return ep;
+	}
 
-The test only compares netlink-visible fields, so it cannot see the stale
-leaves counter. Suppose the core is later changed to make node delete
-atomic, either by deferring the reparent until ops->delete succeeds or by
-rolling it back. This test would then start failing.
+  That is the same result it gets once hlist_del_init_rcu() has
+  completed. A reader that sees the old mux_id gets an ordinary stale RCU
+  result, with or without this patch.
 
-The accounting gap in net/shaper/shaper.c looks older than this patch.
-Would it be better to describe this as a core issue rather than the
-expected contract? That applies both here and in the commit message:
+- Readers of the new bucket can only find ep after the
+  rcu_assign_pointer() inside hlist_add_head_rcu(). That store is ordered
+  after WRITE_ONCE(ep->mux_id).
 
-  "A node delete has already reparented its leaves by then, so the
-  leaves move and the node stays."
+If the added grace period changes nothing a reader can observe, could the
+commit message describe the change as hardening against re-adding a live
+RCU node, and not as a concrete bug? As written, the Fixes: tag would
+send it to stable kernels as a bug fix.
 
-> +
-> +    # Clearing the knob lets a retry remove the node the failed delete left.
-> +    _write_shaper_fail_knob(knob, False)
-> +    nl_shaper.delete({'ifindex': cfg.ifindex,
-> +                      'handle': {'scope': 'node', 'id': node_id}})
-> +    nl_shaper.delete({'ifindex': cfg.ifindex,
-> +                      'handle': {'scope': 'queue', 'id': 0}})
-> +    ksft_eq(_dump_shapers(cfg, nl_shaper), baseline)
+> diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+> index 5453bcafc14d0..cb3c7c6346cd8 100644
+> --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+> +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+> @@ -336,6 +336,7 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
+>  			}
+>  
+>  			hlist_del_init_rcu(&ep->hlnode);
+> +			synchronize_rcu();
 
-[ ... ]
+[Severity: Low]
+rmnet_changelink() runs with RTNL held. With this call, every MUX ID
+change holds RTNL for a full normal grace period.
+
+If the grace period stays, would synchronize_net() be a better fit here?
+
+net/core/dev.c:synchronize_net() {
+	might_sleep();
+	if (from_cleanup_net() || rtnl_is_locked())
+		synchronize_rcu_expedited();
+	else
+		synchronize_rcu();
+}
+
+It waits for the same RX-path readers (__rmnet_map_ingress_handler() and
+rmnet_map_command(), both through rmnet_get_endpoint()). The difference
+is that it uses an expedited grace period when RTNL is held.
+
+>  			WRITE_ONCE(ep->mux_id, mux_id);
+>  			hlist_add_head_rcu(&ep->hlnode,
+>  					   &port->muxed_ep[mux_id]);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207082349.1017115-1-chenguang.zhao%40linux.dev
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208022214.15031-1-18983559317%40163.com
