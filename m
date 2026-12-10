@@ -1,157 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.92
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796867267;
-	b=MDrG+LMpF4+XlXOZgd0G9t47XanS8qYsmuiEAr/o1hyyi4OoQ2pe/c2LtAVU/RU1kxyl
-	 Dgyuqz4lHSglaIiiD+dFVtPBs50FU4PhGKVgSEWG6SnW6cVQ9Jb4QlZEN7KLzl22fITUq
-	 yikXn+4lasWCDCOBe3OIV5tNrpLpKdHczh3Uw7qo9HDcrZ5vpweMtqGM7ZcdItnb2mLcN
-	 u4F4mWRa1RqVx5pdprh0vqvKs3noVZv/5tnkezCjEFRcxkzrvECVLiFQCGhAF0Lz7nk5d
-	 1YWW2T/tZHr0wTRYyQ6CN+OQd9zGtp/HemAzxKquQxELcXKoZExRlQcy9rIYhATTg6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867267;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tGPPQ7DkemnsByq9BYXFcmiJVjt74WUMKtyAcVuK+uQ=;
-	b=yuHBqRLAnIvGrylXF2Mct/VH4TyeCkVFH1Td/9GewPYTH2o87ifpNbKRtcJRN3RlyW7k
-	 KONocF4LYo+PfMRdEfxrZvpVP2nEs1BvE2vue1M0m7+vwPAJFAe4XlQ0d8NBvIRLVrViY
-	 hd4774EjfvxFR6HYu3Tcap6aOSH6pofVsiE0/1sVQfhI04mpzTfozr4pA8z00l+5jZqFB
-	 0123bJsHNt6vAXcsKE0yV7GcmLT2bn4glxbVpCQSwRMLToGhoVlvj8KEJhEm2llzAvKbc
-	 OKP7XFJ0sJ9TmCw19unGhpChyG295cGv63G759ulPtcysskUkT1mhrK/HjCdnW9Ltqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mengguyi.com;
-	spf=pass smtp.mailfrom=mengguyi.com;
-	dkim=pass header.d=mengguyi.com header.i=@mengguyi.com header.a=rsa-sha256 header.s=selector1 header.b=Qnl8bm6s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.92
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022092.outbound.protection.outlook.com [40.107.75.92])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796867369;
+	b=xUTltZYE4oVHoOXMwqVqduo8CED2YZRd8JquDxvvMjPspQISKFPCSScmbHtDCneVTwBL
+	 pfPMnqTdHFH01koRuH70hH4CAoKd5fG/DnwhWMxISrfyNCLGDqB62NtleGdn3z/a09E5J
+	 c18RdC/dTJRWmVZb/q76tJPaahIaCkaa4xoJKGtXkVt4WjB58/RunMJ3dMZ68EB7a1ZVg
+	 4+bCYi5WJeik3YCz3nNlqigWWDU0z0xQKuzI5QlkU24c000wMIq2/hBkppAg8z4Y6kiEP
+	 zS1fIBzim0Hwmw7UQNPHpGdV+T5iKE3K1L93KebY12Y6zCfHxsVsshgQzCAbtc1/SSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867369;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Y3EiOybXrPjJiND1QNwJiCtKEQgw0xnOz9isJ5HKc5M=;
+	b=BsdT63Mzj7WdP+pIEdAHpaHaGUhT7i8sIhLHEGC6WKlUUjq7DnLaR0q9XuG2iCwTtHAo
+	 d/F8Cafg6Ciq8LChanqdh1Vu7I0WM7LNhbG6zhQrriHMV+I/S8rd1JhNEa6xNjTvBLAyG
+	 ZRyQA4zWQ2A/orclUuo3vEff4vZuWNFkvwfqC1GaVeCapwqn0/BUa98Ua4/2UMan6pVWH
+	 cZfTgz9aNPUfQbQ3kyakaUMUXfLNLxv/aZuTv6AMWwkxX6cWc/ZjT3mZV8iWjbyH+zFOZ
+	 m0KjseGNfFw3IrFNnx8FNG7hcm62YTr3DE8kPcQjTh6Fy/0Wg8KVjOVpjF/B58dRoMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U2RM9bjn;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37E2606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mengguyi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mengguyi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F83606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F83606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mengguyi.com header.i=@mengguyi.com header.a=rsa-sha256 header.s=selector1 header.b=Qnl8bm6s
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l569R5oco3PtD426KHwPLMNBAsI0bT5HnR8igwhpMM7n2u/v8z+OU/dHuOKy1AWneDXZNFJ33N2R6xvElvvs/2gu94maYOghYrFqORa2OqUM6pIQXgVGjbkYieYM5P4qMsl0QmAlJ8iF59HnWpByIE1eGp4CJ3SDbrFr3Io/KIIUk3OQgBjafftCoSKquN31I28Rl+9gQgcwM5S8oTNkgGa0v7qvb6sBwfXMkbV7OJ2TlQf1nXbEFIyEHvRWuA9U0E5aw2USYJyINopviU/SFbX9eEb2BgrhwDhBE6EhekjAgBm4joxQmB4U0jXDupeNT3mjfE6uITasmSqu0W0+lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tGPPQ7DkemnsByq9BYXFcmiJVjt74WUMKtyAcVuK+uQ=;
- b=DpdOl9YGHdSk+X0xnel/1nRBCXIvYWABHJzBdUKtNBb/3Rs3a1FiKkqKL2jqVn1uVwesjzmjr5bjUcOZUoaJSNptO2EUNzeC9WBApkoL1I5QiaDPpyWaJUiZ2HEczlzcPSeYUNWTGHZyW2p8g1bo6yvjNovANUqcE6ozqhOFShvlP6k+j7r3wUD0WQn5pGXOJNQ2j/1sBRWpoWZHhkbh1Q+UF+UfQnNJXK1w6dVnU8/OoDIM3E8DoAy5Qey50r+V/x2zIkzr0XlDy9+w8aNqbNnbtvHfTU/qIHwNs3QO+Ip70RvJbuyOcwiUACtpKFls0+gZezk5qXrd5j7hkocGTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mengguyi.com; dmarc=pass action=none header.from=mengguyi.com;
- dkim=pass header.d=mengguyi.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mengguyi.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tGPPQ7DkemnsByq9BYXFcmiJVjt74WUMKtyAcVuK+uQ=;
- b=Qnl8bm6syLKPRb7JY5wbEKEYkilR7DB9Kj2FUIlArXVb5P5q05Zeq+ZMh/S5/0b8HBa3uo/wMaqm3oY67i0BUv3dXFAodnbZRgT/pBSNY9+uYSHec+sFMDVSdT+yAe6B2saxgGhjqTIriVtZwrrIOpGk+UWh2TdxHCRc8dNXp5C+wfs0xydYxeSxgi+e9m0b0taNnjft4iwwcN8Ww4/2IhYS40qlhLtl4RvkqdQPut823vOBMEfWh2pgDZfwF3OrWy4LUhHWJxkVxOynUh21nhRhQdKiKXlnE3tjS724DvHUtnhaCJZJpuPCzbu/8yvI0DF3+oiG0XU2F5iMFlvxKA==
-Received: from KU2PPFE2091EF50.apcprd03.prod.outlook.com (2603:1096:d18::42f)
- by TYZPR03MB8462.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 01:47:42 +0000
-Received: from KU2PPFE2091EF50.apcprd03.prod.outlook.com
- ([fe80::d24a:51c9:d301:db9]) by KU2PPFE2091EF50.apcprd03.prod.outlook.com
- ([fe80::d24a:51c9:d301:db9%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 01:47:42 +0000
-From: Meng Guyi <i@mengguyi.com>
-To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-CC: "saeedm@nvidia.com" <saeedm@nvidia.com>, "tariqt@nvidia.com"
-	<tariqt@nvidia.com>, "mbloch@nvidia.com" <mbloch@nvidia.com>,
-	"leonro@nvidia.com" <leonro@nvidia.com>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: [REGRESSION] net/mlx5e: ConnectX-4 Lx rejects a switchdev TC DROP
- rule
-Thread-Topic: [REGRESSION] net/mlx5e: ConnectX-4 Lx rejects a switchdev TC
- DROP rule
-Thread-Index: AQHdiEeGA/VifXfvI06U3sPboSPjTA==
-Date: Thu, 10 Dec 2026 01:47:42 +0000
-Message-ID:
- <KU2PPFE2091EF506ED187E09C4215D8C2FADF542@KU2PPFE2091EF50.apcprd03.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- =?gb2312?B?TVNJUF9MYWJlbF9kZWZhNDE3MC0wZDE5LTAwMDUtMDAwNC1iYzg4NzE0MzQ1?=
- =?gb2312?B?ZDJfRW5hYmxlZD1UcnVlO01TSVBfTGFiZWxfZGVmYTQxNzAtMGQxOS0wMDA1?=
- =?gb2312?B?LTAwMDQtYmM4ODcxNDM0NWQyX1NpdGVJZD01YjEzY2Q1OC03MWQ5LTQ2OTMt?=
- =?gb2312?B?YTEyYi0zYWViMWQ0NDVhMzI7TVNJUF9MYWJlbF9kZWZhNDE3MC0wZDE5LTAw?=
- =?gb2312?B?MDUtMDAwNC1iYzg4NzE0MzQ1ZDJfU2V0RGF0ZT0yMDI2LTEyLTEwVDAxOjQ3?=
- =?gb2312?B?OjQxLjc4Mlo7TVNJUF9MYWJlbF9kZWZhNDE3MC0wZDE5LTAwMDUtMDAwNC1i?=
- =?gb2312?B?Yzg4NzE0MzQ1ZDJfTmFtZT3L+dPQ1LG5pCiyu8rcz97Wxik7TVNJUF9MYWJl?=
- =?gb2312?B?bF9kZWZhNDE3MC0wZDE5LTAwMDUtMDAwNC1iYzg4NzE0MzQ1ZDJfQ29udGVu?=
- =?gb2312?B?dEJpdHM9MTtNU0lQX0xhYmVsX2RlZmE0MTcwLTBkMTktMDAwNS0wMDA0LWJj?=
- =?gb2312?B?ODg3MTQzNDVkMl9NZXRob2Q9U3RhbmRhcmQ7?=
-x-ms-traffictypediagnostic: KU2PPFE2091EF50:EE_|TYZPR03MB8462:EE_
-x-ms-publictraffictype: Email
-client-request-id: f0cf9606-6147-4878-b56b-18e5b169cc8b
-request-id: 876ac5b6-59d5-4449-a79b-08df565f9469
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|41320700013|1800799024|366016|376014|34036016|5023799004|11063799006|6133799003|3023799007|18002099003|10067099003|261028144727099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|261009223027099003|261022075727099003|261022105027099003;
-x-microsoft-antispam-message-info:
- MF2X12z5dNCthKeNEOIebOguWYCs1+ms7wmAi7oZWpz6a5u2EE2tIwMsQ+enwK8MeaDKDqWvdqmYeKrKR9NXJAc1P2FHa3zDT+mUPKKdVewI7V9hpdycpwZjs2QtYA2Pm51WQGbddFpVu8yOokHDbUBx0egHGHxXSbk0iezoByxTVGCgzHJWuuDnJ4EKPm27UwEJqFo+2XMUJLSQbKlQhLA0hNVPVx82861yd9DKm8low90M7Ephdxr9g9NLtynC/HUjYyiqQ45B1ZItgy/wgVx3tICOTz/Q9yZrx6lZoi0RGJMtC2c1bqHy6pRr0qY03I0u84iEj8pdAk6bBgvalMUHmPVl+SOmd+S25K7AwrJPFPi+h55KGIVFLKMkfXZSctMX6d5CSeD7hWEBwJq1LOCnIHpROdMOT1JS4pArvNl4NEG4pivoGx+Jbn8P1as7yetQc2b61IregTWmHM0BRnZVsn9u770bWvX4xvSFi2jzfke+13tO8O4aqQ2SEPNz/d49NHZARKklJXeSec1YoLwe6kMY5J7PnVfODFaQRUaVAVjURrVpERJ7EybjpaGAFuFj8iXmxcivTFInkVzymw5RUaK+XhE2m3pp05m5eaB4zPho8RGLwb8qU9Yma448mXdj1tq/dxwcdfPjFbZmrlvLe/Ifv0PzyqyWcNJomb4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(1800799024)(366016)(376014)(34036016)(5023799004)(11063799006)(6133799003)(3023799007)(18002099003)(10067099003)(261028144727099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(261009223027099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?eEszQm9MVXJySUVwUkdDZHZSQlphcjVyMHdTVTQxWjRCUTI0WVlsT1ZBb2xM?=
- =?gb2312?B?aXo0ODBSZDRnM0swdzJ5a2NSNzd5RTFRaGZVdnNZb0s3a2QrQ1JMZER1YVlW?=
- =?gb2312?B?bDNTaW4rVjRlQmkvcW5WMlR2MU9aRysxaFdzejRYaTFvRFdpZUVpVnNBYmtH?=
- =?gb2312?B?aFloT1NuVkN4WFJlb3huMk5QbGhuK3JuZ3U4VEZPRzdDTmpqVU1acDk5N2Y5?=
- =?gb2312?B?c0ZGRjRXZlpyM3JXSjhyODNkZXdZTHlyVUJnL2hneXJHYk9za1U5VUUzUmVq?=
- =?gb2312?B?TCtMaUxwVHBsbkREaHAzK1NpNnMwYzRWNUxFRzVkV0xnL0FjQ0tCeU9WalVq?=
- =?gb2312?B?a2FlWlRpNjRKS1p6c3BCSmVoMG1xRlpJcldhcGZ3NnFKVXJ1MldxL1grYTdY?=
- =?gb2312?B?STdwVzgxR25CWEtZbmUvYmhoWDczcUR5TzFoZG5xcHdtcmF2dW1UZ2ovanhz?=
- =?gb2312?B?Yk5QQlh5TlVQbXFQMXNWYUQ5NEtvVXlMaWk2ZGYrNlNleERRNnJBT0M2WkRs?=
- =?gb2312?B?bzlOZzlWanBGUU1SQWF0eTZycDROMlF0OGJyUmlMTUFKTndRL3BYZTVKUER4?=
- =?gb2312?B?bkpQT3I1RVQ1aHhMMFJFKzR3NzNlQ2wvOTdnSkdzL0xkZzh4WG5sd3lDTzUz?=
- =?gb2312?B?dHlrcWkvVHpJWXhlSFpBS0lUQjRRaytJQldRcEI4Y3Z5aW5OdVR5T0Vndy9D?=
- =?gb2312?B?V2ZQQ0plTmFXakYvWUtmNnJscjBBcDJXTnpudFlUSk15K2pINUhHQkhYSmxP?=
- =?gb2312?B?L01JMUw5cVFRVThEVHhUangvbTlHMEZsNTI0KzZwNnZJdW94Vkgwd1pIRUFF?=
- =?gb2312?B?WVlJaHgrbkxzTjVZclg4V1Nzbit6aTZpeHRCdlhlbGZXdzI4Y3ZHWG5XUmUz?=
- =?gb2312?B?MkpFUjQvY1BQK1FDbnNGeGRxQzJzSW9zd0c4UzJzbm5zc2RNMkkySytkaXJX?=
- =?gb2312?B?ZzhwNk1xVzJKbUJaV0RGUC9jSXlkRFlrRHIwUFJWbXBYOEhydk41Vms3a0Mz?=
- =?gb2312?B?VExUYnpGNllBTnp4ckRJZHg4YVIzeng1SmZjV3BMZzZEeEdSeEFVWnRYWElJ?=
- =?gb2312?B?TzQ3enNKTzZmcDZjbEZ0aHd1QmtRMWVaeGpoTjZoU2lUTmJkYUxlNHlIU1Jr?=
- =?gb2312?B?U1dXb3lnT3NJTGhIQU02RDd0VGI4N2tETGc4UjhRempvNHV3ck9vc1c4Ykti?=
- =?gb2312?B?aXZnOWhhZVRwUkFiLzJCTmtmRXh6YjB4UVlHQ1NnQWluWlhQRmlNRTVSck05?=
- =?gb2312?B?SnpWczhaNTE1K1JKS1dNVVJtSzIvYlh1cm0xaW1ZSG9zOFp1QVpGclB1UHFD?=
- =?gb2312?B?NDdZaFFhL3NhNUtDVDdwWGtsVmRxcHdQSXVyaXZOQ2J6bWt3NVEwd29yZTFZ?=
- =?gb2312?B?L3hjdFdLZy9DWUdOeFhHeXJEK25nUWVscXE5RW9lbW10d29JRitoK2tKOCtz?=
- =?gb2312?B?bkFOTVdSY0pXTlZ3d1VrZFpHU3V0VkNNRGxvQUU2RGdZY08xVDlZZWJyakVQ?=
- =?gb2312?B?L0t4NzN5eWxITE0vMlhNTnBTRFl3U0hnZ0wrS2tzNFFGMlN6UXpGbEtDbGZZ?=
- =?gb2312?B?QjZxVVhRUG95NWY3amhiV1NRWkRKKzNzazI5TUpuaGc0bWpwNkFJVVZkT0hL?=
- =?gb2312?B?ejEvMzRQWTBpNVErZ0tZSWdiemgrRzFVT2xLZHcvM0VOdUdWUjZ1T1R0aFRz?=
- =?gb2312?B?OWRRRE9ZZll4SmpjZndOZXVPbzhBNE80WEhpMXcyaUNhbjRtSXZwLzNjRWxu?=
- =?gb2312?B?VllYWmU0dmN0THdtVW9SYSt3SXdabzU2amhaVUhnR2RqdmhQQTFWZEN0SjFu?=
- =?gb2312?B?VDg1UU1sWDZNZWhtdEU2b3hkQmRhTjg0RGZ2SXRWR0JJTVlqSWN5eU1KM0xI?=
- =?gb2312?B?VG9sTVV2WkVaM04zTXAzK2RyQ1JqcGwxdld0NTQrRHBqL1RNNWdsK1FPWVRK?=
- =?gb2312?B?Q2tPc0xmOHVreUVGU0xQSmtKeEwrWk9NWVd1b0s3NVlydS81MzZJVU54MkZu?=
- =?gb2312?B?WUJ6MnphUWpiU2haZXRmYzJqYUhRYkwvRVNSNXFUL2h5SExRRkdFbGFtSUJa?=
- =?gb2312?B?bnR0eHM2Q3Z0MUc4UXM2MTFPNmwvUVlvcldrWVBGcHlUYXZkTXpPS0xWdHZX?=
- =?gb2312?B?eWpxYyt4ZlZXMURKazZZVjkyWGR4ZWl0KzhBbHY5YVY5NHBibGtQdVE5Qmtj?=
- =?gb2312?B?OFB6ZFJvR0xGT1drTjVEWGhyMVljRmMyNHUvL1diRDk2dXZ4V1VadVFoUkp1?=
- =?gb2312?Q?Sqv6YbtWWVhTyOHJbYoJnYQLFPMFj6WLR6p8Fok9ik=3D?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U2RM9bjn
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9210ad74fdeso27401526d6.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:49:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796867367; x=1797472167; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y3EiOybXrPjJiND1QNwJiCtKEQgw0xnOz9isJ5HKc5M=;
+        b=U2RM9bjnZLI2Zi7IM9ot+o4nq/y5R94VOIfF8LQEM/scXUoiHn55EL1woKiB74wQE/
+         l97lo9KbuuUhe7v9rBn18b7P+VNFYQ1Xwr7pojSZRWOu1F6ecZPxd6ZYlEludtxzBI/b
+         rGyLZf7Eur9/jGukktdEdJ6j5ibHerUndHsSMq0H6pZSrcuz4wNJ8hFWc/ZcQ8hP2ov2
+         EsAUwJB4ksn3HVYaI1LU5NOhwBVaiTwUNfRO5YxOtRDaR+g+4EYgMiylQq+WzdiPA1L8
+         XgGtfEcJk/km+TO1LwJcW/tt/rxbkha+0f/LXquI/YcQX+B6KKq3pqORd8hogy+BjGoz
+         8+jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796867367; x=1797472167;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y3EiOybXrPjJiND1QNwJiCtKEQgw0xnOz9isJ5HKc5M=;
+        b=VEFSRJH8OwEJOlu8vkSpcaoDTBFAXtP8ZW1cunzy4z0+4n1cFtNeoLy2EGIeuoU8go
+         k57/tvRvlugeKnpDCyK+5fWIoen10LIR3LjhYc4iVp286+QUiPR2fwca2KptoXBdYvy3
+         UVlS9cxsKtFzJscjpEInM5hJdW6FoYHR0qRhCOvSFh+LxlQHJp+hVRkP6395z46ZUZ49
+         mcOlbdWbQhRI4EbqDKs6xWWjLltHvEUXTswJj0BK2T4hD+KP7lzLNhBViqPOwGTSzJ5J
+         WNapTZDbttnHD47GXmBBeSB4qllF73EAEmu3YQ4RdTAyJFnXXsC7CDvs8kiwQdnNPlL1
+         Sl8A==
+X-Forwarded-Encrypted: i=1; AL+hErHnWLytFJAUGORB4xxWEytg7J3iCVPWITTRyscH9ScalKjCIgdTpNr1zLZlEk4MLLWmbXXQfUU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1z3rpfrx1PyLygYSFy6tja+Kc71rOXwk2r/tlVgkV3aW9cIT2
+	SnYTOsz9M8Y7wBs6XgkNEcpSA1AmT9ix92XvwHCWmWen9ITjCfIIHkbyRr7mePtacz+5KwdGsYH
+	lwUQze0dFEw==
+X-Received: from qvob17.prod.google.com ([2002:a0c:e891:0:b0:921:d7e9:de10])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5295:b0:921:332b:a4e9
+ with SMTP id 6a1803df08f44-923c3707d68mr76511366d6.37.1796867366943; Wed, 09
+ Dec 2026 17:49:26 -0800 (PST)
+Date: Wed, 09 Dec 2026 20:49:26 -0500
+In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -160,60 +77,131 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: mengguyi.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KU2PPFE2091EF50.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 876ac5b6-59d5-4449-a79b-08df565f9469
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:47:42.1190
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5b13cd58-71d9-4693-a12b-3aeb1d445a32
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: y2Rt7JZqBEjEIZEnvgbv9PPzS/mNeNLMXN9l2hG8pPK2NEzOndJznOlQp0jgZKV7
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8462
+Mime-Version: 1.0
+References: <20261202002317.3140591-1-antonio@mandelbit.com>
+Message-ID: <willemb.1696b1dceaabe@google.com>
+Subject: Re: [PATCH net v7 0/7] igb: fix runtime PM resume issues
+From: Willem de Bruijn <willemb@google.com>
+To: Antonio Quartulli <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Janis Edvarts Lacis <janislacis06@gmail.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Joe Damato <joe@dama.to>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-SGksCgpBIHNvdXJjZS1NQUMgQVJQIGRyb3AgcnVsZSBvbiBhIENvbm5lY3RYLTQgTHggc3dpdGNo
-ZGV2IHVwbGluayBpbnN0YWxscwppbiBoYXJkd2FyZSBvbiBEZWJpYW4gNi4xLjE5NC4gT24gYSBQ
-cm94bW94IFZFIDkuMy4xIGhvc3QgcnVubmluZwprZXJuZWwgNy4wLjE0LTMyLXB2ZSwgdGhlIGFk
-ZCByZXR1cm5zIEVPUE5PVFNVUFAuIFRoZSBydWxlIGhhcyBubyBWTEFOCm1hdGNoIG9yIFZMQU4g
-YWN0aW9uLiBUaGlzIGFmZmVjdHMgYSBWRiBMQUcgc2V0dXAgd2l0aCBhIGZpeGVkIFZMQU4gcGVy
-IFZGLgoKSGFyZHdhcmU6IGR1YWwtcG9ydCBNVDI3NzEwLCBQQ0kgMTViMzoxMDE1LCBzdWJzeXN0
-ZW0gMTViMzowMTAyLApQU0lEIE1UXzAwMDAwMDA0MTQsIGZpcm13YXJlIDE0LjMyLjEwMTAgdGhy
-b3VnaG91dC4KClRoZSBtaW5pbWFsIGNvbXBhcmlzb24gdXNlZCB0aGUgc2FtZSBzcGFyZSBwaHlz
-aWNhbCBwb3J0LCB3aXRoIHplcm8KVkZzIGFuZCBubyBib25kIG9yIE9WUyBvbiB0aGF0IHBvcnQu
-IERlYmlhbiBjb250cm9sbGVkIHRoYXQgcGh5c2ljYWwKZnVuY3Rpb24gdGhyb3VnaCBQQ0kgcGFz
-c3Rocm91Z2guIFByb3htb3ggY29udHJvbGxlZCBpdCBvbiBiYXJlIG1ldGFsLgpUaGUgY29tbWFu
-ZCBiZWxvdyByZXByb2R1Y2VkIHRoZSBkaWZmZXJlbmNlIGV2ZW4gd2l0aCB0aGUgcG9ydCBkb3du
-LgoKT24gYW4gaWRsZSB0ZXN0IFBGLCB3aXRoIG5vIGV4aXN0aW5nIGNsc2FjdCwgc2V0IFBDSSB0
-byB0aGUgUEYncwpkZXZsaW5rIFBDSSBhZGRyZXNzIChpbmNsdWRpbmcgZG9tYWluKSwgSUYgdG8g
-aXRzIHBoeXNpY2FsIHVwbGluaywKYW5kIE1BQyB0byB0aGUgdXBsaW5rJ3MgcGVybWFuZW50IE1B
-Qy4gVGhlIG9ic2VydmVkIHNlcXVlbmNlIHdhczoKCiAgZGV2bGluayBkZXYgZXN3aXRjaCBzZXQg
-cGNpLyRQQ0kgbW9kZSBzd2l0Y2hkZXYKICBldGh0b29sIC1LICIkSUYiIGh3LXRjLW9mZmxvYWQg
-b24KICB0YyBxZGlzYyBhZGQgZGV2ICIkSUYiIGNsc2FjdAogIHRjIGZpbHRlciBhZGQgZGV2ICIk
-SUYiIGluZ3Jlc3MgY2hhaW4gMCBwcm90b2NvbCBhcnAgcHJlZiAxIFwKICAgICAgaGFuZGxlIDEg
-Zmxvd2VyIHNraXBfc3cgc3JjX21hYyAiJE1BQyIgYWN0aW9uIGRyb3AKICB0YyAtcyAtZCBmaWx0
-ZXIgc2hvdyBkZXYgIiRJRiIgaW5ncmVzcyBjaGFpbiAwIHByZWYgMQoKT24gNi4xLjE5NCB0aGUg
-cnVsZSBzaG93cyAic2tpcF9zdyIgYW5kICJpbl9odyBpbl9od19jb3VudCAxIi4KT24gNy4wLjE0
-LTMyLXB2ZSB0aGUgYWRkIHJldHVybnMgIlJUTkVUTElOSyBhbnN3ZXJzOiBPcGVyYXRpb24gbm90
-CnN1cHBvcnRlZCIgYW5kIHRoZSBydWxlIGR1bXAgaXMgZW1wdHkuIFJlcGVhdGluZyB0aGUgbGF0
-dGVyIHdpdGggdGhlCmxpbmsgdXAgYW5kIGlubGluZS1tb2RlIG5ldHdvcmsgYWxzbyBmYWlsZWQu
-IEJvdGgga2VybmVscyBhY2NlcHRlZAp0aGUgc3dpdGNoZGV2IG1vZGUgY2hhbmdlIGFuZCBody10
-Yy1vZmZsb2FkIHNldHRpbmcuCgpTZXBhcmF0ZWx5LCBhIGJhcmUtbWV0YWwgRGViaWFuIDYuMS4x
-NzYgYm9vdCBkZW1vbnN0cmF0ZWQgdGhlIHByYWN0aWNhbAp1c2UgY2FzZSBvbiB0aGlzIGNhcmQu
-IFdpdGggMTYgVkZzIHBlciBQRiwgbmV0d29yayBpbmxpbmUgbW9kZSwgYW5kIGEKdHdvLXBvcnQg
-ODAyLjNhZCBib25kLCBWTEFOIDEwMCBwdXNoL3JlZGlyZWN0IGFuZCBwb3AvcmVkaXJlY3Qgc3Rh
-eWVkCmluX2h3LiBFYWNoIHJ1bGUncyBoYXJkd2FyZSBwYWNrZXQgY291bnQgcm9zZSBmcm9tIDAg
-dG8gNDgsIHdpdGggemVybwpzb2Z0d2FyZSBwYWNrZXRzLiBUcmFmZmljIHBhc3NlZCB3aXRoIGJv
-dGggcG9ydHMgYW5kIHdpdGggZWl0aGVyIHBvcnQKYWxvbmUgYWZ0ZXIgY29udmVyZ2VuY2UuCgpJ
-IHN1c3BlY3QgNjMzYWQ0YjI5YzIxICgibmV0L21seDVlOiBSZW1vdmUgcmVkdW5kYW50IGNvZGUg
-Zm9yIGhhbmRsaW5nCnZsYW4gYWN0aW9ucyIpLiBJdCByZW1vdmVkIHRoZSBwZXItdnBvcnQgVkxB
-TiBmYWxsYmFjayBhbmQgaW50cm9kdWNlZAphIFZMQU4gY2FwYWJpbGl0eSBjaGVjayBpbiBtbHg1
-X2Vzd2l0Y2hfYWRkX29mZmxvYWRlZF9ydWxlKCkgYmVmb3JlIHRoZQpyZXF1ZXN0ZWQgYWN0aW9u
-cyBhcmUgZXhhbWluZWQuIENvdWxkIHRoYXQgY2hlY2sgYWxzbyBiZSByZWplY3RpbmcgdGhlCnBs
-YWluIERST1A/IElzIHJlc3RvcmluZyBwbGFpbiBydWxlIGFkbWlzc2lvbiBzZXBhcmF0ZWx5IGZy
-b20gZml4ZWQKcGVyLXZwb3J0IFZMQU4gaGFuZGxpbmcgdGhlIHJpZ2h0IGRpcmVjdGlvbj8KCkFu
-IEFJIGNvZGluZyBhc3Npc3RhbnQgaGVscGVkIGF1dG9tYXRlIHRoZSB0ZXN0cy4gVGhlc2Ugb2Jz
-ZXJ2YXRpb25zCmFyZSBmcm9tIGRpc3RyaWJ1dGlvbiBrZXJuZWxzLiBJIGhhdmUgbm90IGJpc2Vj
-dGVkIHRoZSBmYWlsdXJlIG9yIGNvbmZpcm1lZAppdCBvbiBhbiB1bm1vZGlmaWVkIGN1cnJlbnQg
-dXBzdHJlYW0ga2VybmVsLgoKVGhhbmtzLApNZW5nIEd1eWk=
+Antonio Quartulli wrote:
+> igb can be runtime suspended when the link goes down (with
+> power/control set to auto). The suspend can deadlock with an RTNL holder
+> resuming the device, e.g. ethtool (patch 1). Resuming calls functions
+> that need RTNL without holding it (patches 3 and 5), XDP and XSK changes
+> race with a resume or follow a failed one (patch 6), and devices that
+> can't signal a wake-up are suspended anyway, so their port stays down
+> when the link comes back (patch 7).
+> 
+> Patch 2 fixes the XSK pool disable path when the device has fewer rings
+> than the stack has queues (a single Tx queue with VFs on 82576, or none
+> while runtime suspended); patch 4 keeps such queues while they still
+> have a zero-copy pool, so that it can still be disabled.
+> 
+> Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
+> runtime suspend, to make the open fail on resume, and to force MSI with
+> a single queue on resume. Before/after this version: ethtool during a
+> runtime suspend hangs with RTNL held / completes, and the suspend is
+> retried; closing a zero-copy AF_XDP socket after a failed resume hangs
+> in napi_disable() with RTNL held / completes, then removing the XDP
+> program works. The runtime suspend tests ran without patch 7, as QEMU's
+> 82576 can't signal PME. Not tested: real hardware and PME wake-up, a
+> real system sleep, PCI error recovery. Not run under KASAN.
+> 
+> Pre-existing issues left for a follow-up: in the XSK queue disable and
+> enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
+> vector, a failed buffer reallocation leaves the queue half torn down, Rx
+> wakeups fail on a queue without a Tx ring, and the XSK state isn't
+> handled during PCI error recovery; a failed igb_open() at the end of
+> igb_xdp_setup() leaves the NAPIs disabled; system resume rebuilds the
+> rings without RTNL; and an XDP program is checked against the buffer
+> size of rings that haven't been configured yet. igc has the same resume
+> issues (see the notes) and also takes RTNL when runtime suspending; its
+> fixes will be sent separately.
+> 
+> Changes in v7:
+> - patch 6: only update the software state on a detached device, and only
+>   check the Rx buffer size when adding or replacing an XDP program, as
+>   removing one failed after a resume with the interface down (Sashiko)
+> - patch 7: comments (Sashiko)
+> 
+> Changes in v6:
+> - new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
+> - patch 2: the message and comment name the runtime suspended case
+>   (Sashiko)
+> - patch 3: the work item resumes the device first (Sashiko)
+> - patch 4: only zero-copy pools keep a queue (Sashiko)
+> - patch 5: don't cancel the work item in __igb_shutdown() anymore
+> - patch 6: handle a failed resume (Sashiko)
+> - added Janis's Reviewed-by to the unchanged patches 2 and 7
+> 
+> Changes in v5:
+> - new patch 3: keep the stack's Rx queues that still have an XSK pool
+>   (Janis)
+> - patch 4: cancel the work item before a suspend (Sashiko)
+> - new patch 5: resume the device before changing XDP or XSK settings
+>   (Sashiko)
+> - patch 6: check pci_dev_run_wake() when scheduling the suspend
+>   (Sashiko)
+> 
+> Changes in v4:
+> - patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
+>   tear down the Rx ring and skip only the Tx part (Sashiko); subject
+>   changed from "don't disable rings ..." to "don't touch rings ..."
+> 
+> Changes in v3:
+> - new patch 1
+> - patch 2: set the real queue counts on system sleep resume and from a
+>   work item on runtime resume, and drop packets for queues the device
+>   doesn't have until then (Janis, Sashiko)
+> - patch 3 (now 4): link the NAPIs from the same work item
+> 
+> Changes in v2:
+> - patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
+>   only skipping them on resume (Sashiko)
+> - mention the tested hardware in the commit messages
+> 
+> v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
+> v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
+> v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
+> v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
+> v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
+> v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
+> 
+> Antonio Quartulli (7):
+>   igb: don't wait for RTNL when runtime suspending
+>   igb: don't touch rings that don't exist when disabling an XSK pool
+>   igb: fix RTNL assertion when resuming from runtime suspend
+>   igb: keep the stack's Rx queues that still have an XSK pool
+>   igb: link queues to NAPIs under RTNL after runtime resume
+>   igb: resume the device before changing XDP or XSK settings
+>   igb: only allow runtime PM if the device can wake up
+> 
+>  drivers/net/ethernet/intel/igb/igb.h      |   2 +
+>  drivers/net/ethernet/intel/igb/igb_main.c | 185 ++++++++++++++++++----
+>  drivers/net/ethernet/intel/igb/igb_xsk.c  |  42 +++--
+>  3 files changed, 187 insertions(+), 42 deletions(-)
+> 
+> -- 
+> 2.56.1
+> 
+
+Please review the sashiko findings.
+
+Also conflicts, so needs to be respun anyway.
+
+pw-bot: cr
+
