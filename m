@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886818;
-	b=OmHYsDJBKeea5eu54KAYFcWhhvM6CGXPE6if3AC55vF2gWLbxhIZsVv6CmsMM7SYFhJ1
-	 zfWGY6FXltjZtT+E1in1T541FBN1j4EIqAAoddoKb+L8jfdxDk2ZpfP2CbNUwcGD/BsXn
-	 wx2wmkUr0qsk2rTKAaEx6DGo20M7v6aMydu2MCA7JXtJXbSOxOJerkdyn2d4oL1kU1JrH
-	 WDUn3hlL4U8ysz9nSost2ovQ3m+GZeYa+7BOWQnm8Jbbp0mADm3gFGNRfgZe90roCw9Ab
-	 d69etsJNQhMIfqieACHGBZODHKLVZyG7uGyzIxbNJXInss4jS0oZn1/AeKBw+IQ9nvA==
+	t=1796887462;
+	b=368K17ub9QX4GYOsIrXitV+k73WKLVWACmBWA2MnNQaZQUehqM7xiSym/rmUkRu+LXP0
+	 CI632cD1lEMKGViogeJlTtu8jrBCmLNoN7QD5NaG36sSUKeLflGCpfMhWyRkl0Hsk4f7U
+	 eWX2lzYo2+yMMNGSkAfyOx9CXSTqlwX8nrLYJLjA1TDslQsFB+cfkn73zhDT3mhIB/jNS
+	 4uTxqN123pyieSwqAYTzY9mZdxRunGv1B/pn0SkLrenuWJ/hpkP+asHCk8NZ1o6v9VQzR
+	 Q/R5/fwZGDreRpu82vmJa2iP3hwTYKxbWV3Im1YVAKU8nz5BNdANyK1y6B5TubMfsEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886818;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wqEtDv69IiwvX0d9aFCv0gH5zhVkeBBj+RcYbv8nloA=;
-	b=dGdsUmg757fcA5aN535ymZjwVY3/ZdNH31Bhhndi9V5L8yRBE4Ld2nwCbteLZe+OmfPW
-	 rKvuL/Mke82fKTIgrN7kPmjuUMXvLhpnhBNYfYaEkNU26cKj4GCsEZ4B4ZVDlzp0cbylX
-	 gYbkztxX62/emSJD8+qJ7kDX+MJzU76rmHJKCGWt7FnWtyKEcWU/76QNGfJh8VtsJn6pP
-	 VS9taBiHeQkm24DdztGMw9G/9yDtSsMu1fFUzlLbSfIY9KRp/gB/rdIq7tg0u2IeUb7xT
-	 MHDNvwquMjxecgUpXXQs7RZDv+Wo540wzHKTzxUZ7WwBGADn1f181A4Lc1TEMPHTxww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887462;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=FtkjRznL6InIjDdX/NuQ4gC3hrarGkPeuSWSpjOgD/A=;
+	b=ljDM+CrzydOLF3/m9yFSOhbH2YlsxStvmjuiw6XIl7XR+Z+OyoGkFB3jl30x5dudKmJW
+	 bRNFSyYR2f2YUN74blagodXYvJLhQGg9UuhHTwGlGV6i/JHx3WfBwHQ9ZUoF5xEVDrtKB
+	 ceZgjC/h1G9ROm9tOT4g7DvgWh3X3xIWXA4lPyOK3OaaEuMoCegdSlrLyF4Wm57dc/xXs
+	 UQqhCfBeMzcQD57mCNhFDsMjoUUDX1DuzZFWUYpAuVTyg2H04O9Cp0Tsl8iYCv+T9vszA
+	 suAYk7e+d2rRwatSNZS1jb/it8DVMr02iXgLAXnWvNVCmAIPg0IqADC6qfZwo466U4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dxfJxlRJ;
-	arc=none smtp.remote-ip=91.218.175.146
-Received: from mta0.migadu.com (out-146.mta0.migadu.com [91.218.175.146])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mE56e44F;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C27606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 07:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C27606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6780606A31A;
+	Thu, 10 Dec 2026 07:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6780606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dxfJxlRJ
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aUVhcPnmaG6i9y2PLXMfiS5VJ/t5dlGnBfLw3rARmHM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796886815; v=1; x=1797491615;
- b=dxfJxlRJCbSN1S0vfEVf01uQLzgPpIXBHi/HqLd8OOdaTNUXIUXEj/QHCi8FffdswltLAv7K
- FkElura3O7b78m4Vh5//KnMLrlk0bOzZWtVdvjWZ7ap77G57FaXAX0kaKK/LR1jvcSa0qIoX7U4
- krxK/jq40ukFf+taUWDBQLdQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 883129ede1c6bbff;
-	Thu, 10 Dec 2026 07:13:35 +0000
-X-Mizu-Trace-ID: 883129ede1c6bbff
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f3874f21-e582-4abf-90a8-856c64147e45@linux.dev>
-Date: Thu, 10 Dec 2026 15:13:27 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mE56e44F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796887462; x=1828423462;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Fzwi8kSUHT0Hg8EdfdjtFN76vKDS2tf4nSFOQrYLhMA=;
+  b=mE56e44FngeoxKXexHSbyVuSbTCIrBQadANN5UXxfFhtJKIbQjEsPl08
+   3xsyxu7ehdCHhLWsmRtiFgf3m0YjuOpy5ukstcpEZb08r6Oz0wQabG3j1
+   rGqmRtVTis/yG+LigXzbsxRrT2ANhHnDtCGYSXMGV2Jkmg/nPdzlMe8hM
+   uW8pZbXt8SI1kkasT/DVuUfowwa2eUlIF4HeD66XXiAQ2OT3+XRoZEu4g
+   3XaQ0SIp79RLdIL5f6sa+JpjyhOoEVTIF+bHE9p7J9xhAOPd1ZNakioAi
+   YcKg14G6ETktys3ETlLSgXml/2dWTlqAeLuxJ3yMsF4XdIv61tbWt/fLP
+   g==;
+X-CSE-ConnectionGUID: zAR9AfHISt+D9JGrpOaT6Q==
+X-CSE-MsgGUID: QsBdIngESKugKt/kojrg6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="91898"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="91898"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 23:24:21 -0800
+X-CSE-ConnectionGUID: R6+1lXCZThKXHtKZgeGPLQ==
+X-CSE-MsgGUID: N+yZPmaqSO6TTaLlelssAA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17258034"
+Received: from p16nuc01ptl.png.intel.com ([10.107.254.77])
+  by fmviesa011.fm.intel.com with ESMTP; 09 Dec 2026 23:24:18 -0800
+From: KhaiWenTan <khai.wen.tan@linux.intel.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Gerhard Engleder <gerhard@engleder-embedded.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Song Yoong Siang <yoong.siang.song@intel.com>,
+	Looi Hong Aun <hong.aun.looi@intel.com>,
+	KhaiWenTan <khai.wen.tan@intel.com>
+Subject: [PATCH net v2 0/2] net: use common hardware timestamp resolution for AF_PACKET
+Date: Thu, 10 Dec 2026 15:23:12 +0800
+Message-Id: <20261210072314.3450417-1-khai.wen.tan@linux.intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,133 +90,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] tcp: make tcp_timewait_state_process() drop
- monitor friendly
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
-References: <20261208105508.315881-1-jiayuan.chen@linux.dev>
- <179681388265.3148.8748584531483119769@kernel.org>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <179681388265.3148.8748584531483119769@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since commit 97dc7cd92ac6 ("ptp: Support late timestamp determination"),
+skb_shared_hwtstamps may hold the driver's netdev_data cookie instead of
+a time value, to be resolved later via .ndo_get_tstamp(). Only the
+socket timestamping path in net/socket.c did this resolution; mmap'ed
+AF_PACKET sockets read the raw value. With igc, which uses
+.ndo_get_tstamp() since commit 069b142f5819 ("igc: Add support for PTP
+.getcyclesx64()"), tcpdump showed wrong receive timestamps, and a kernel
+pointer was exposed to userspace through the ring.
 
+Patch 1 factors the resolution logic out of net/socket.c into a common
+helper, skb_get_hwtstamp(). The helper returns 0 when the device
+cannot be found.
 
-On 12/9/26 6:58 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The fix is incomplete for RSTs that kill a timewait socket.
-> 
-> --
-> 
-> tcp: make tcp_timewait_state_process() drop monitor friendly
-> 
-> This patch sets *drop_reason to SKB_CONSUMED in
-> tcp_timewait_state_process() in two cases: when a FIN moves a FIN_WAIT2
-> timewait socket into TIME_WAIT, and when an RST kills a FIN_WAIT2 timewait
-> socket. As a result, sk_skb_reason_drop() calls trace_consume_skb() for
-> these packets instead of reporting them as NOT_SPECIFIED drops.
-> 
->> diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
->> index 934012cdac276..9def69562231d 100644
->> --- a/net/ipv4/tcp_minisocks.c
->> +++ b/net/ipv4/tcp_minisocks.c
->> @@ -143,8 +143,10 @@ tcp_timewait_state_process(struct inet_timewait_sock *tw, struct sk_buff *skb,
->>  			return tcp_timewait_check_oow_rate_limit(
->>  				tw, skb, LINUX_MIB_TCPACKSKIPPEDFINWAIT2);
->>  
->> -		if (th->rst)
->> +		if (th->rst) {
->> +			*drop_reason = SKB_CONSUMED;
->>  			goto kill;
->> +		}
-> 
-> [Severity: Medium]
-> Does this cover every RST that kills a timewait socket? The assignment is
+Patch 2 fixes tpacket_get_timestamp(), which reported the raw netdev_data
+as the hardware timestamp for drivers using .ndo_get_tstamp(). It now
+resolves the timestamp with skb_get_hwtstamp() helper.
 
+Changes in v2:
+- Take Kohei's skb_get_hwtstamp() helper from
+  https://lore.kernel.org/all/20260429091632.26509-2-kohei@enjuk.jp/
+  (Vinicius)
+- Replace get_timestamp() with skb_get_hwtstamp(). (Willem)
+- Pass sk_tsflags and derive the cycles flag inside the helper. (Willem)
+- Return 0 instead of the stored netdev_data if the device lookup
+  fails, to avoid leaking a kernel pointer. (Vinicius)
+- Drop the redundant *if_index = 0; callers already initialize it.
+  (Gerhard)
+- Use skb_get_hwtstamp() in tpacket_get_timestamp() and fall back to
+  the software timestamp if no hardware timestamp is available. (Vinicius)
 
+v1 at:
+https://lore.kernel.org/all/20261111053728.2611070-1-khai.wen.tan@linux.intel.com/
 
-This is intentional. As the commit message says, only the two common
-ways to close a connection are handled.
+Kohei Enju (1):
+  net: introduce helper to resolve hardware timestamps from skb
 
-The case here is an RST that arrives after the FIN:
+Vinicius Costa Gomes (1):
+  af_packet: Fix wrong timestamps in tcpdump
 
-client                    server
-close()
-  FIN  ------------------->
-       <------------------- ACK
-       <------------------- FIN   client enters TIME_WAIT
-  ACK  ------------------->
-       <------------------- RST
+ include/linux/skbuff.h | 12 ++++++++++++
+ net/core/skbuff.c      | 29 +++++++++++++++++++++++++++++
+ net/packet/af_packet.c | 14 +++++++++-----
+ net/socket.c           | 30 ++----------------------------
+ 4 files changed, 52 insertions(+), 33 deletions(-)
 
-This is not common. The server has already sent its FIN, so it normally
-has no reason to send an RST after that.
-
-With a Linux server, it needs shutdown(SHUT_WR), then close() with
-unread data, and close() has to run before the last ACK arrives.
-Otherwise the socket is already in TCP_CLOSE and __tcp_close() does not
-send an RST:
-
-      /* If socket has been already reset (e.g. in tcp_reset()) - kill it. */
-      if (sk->sk_state == TCP_CLOSE)
-          goto adjudge_to_death;
-
-
-
-
-> made only on the FIN_WAIT2 jump to kill:. The kill: label itself is inside
-> the real TIME_WAIT branch of tcp_timewait_state_process():
-> 
-> 	if (!paws_reject &&
-> 	    (TCP_SKB_CB(skb)->seq == rcv_nxt &&
-> 	     (TCP_SKB_CB(skb)->seq == TCP_SKB_CB(skb)->end_seq || th->rst))) {
-> 		...
-> 		if (th->rst) {
-> 			...
-> 			if (!READ_ONCE(twsk_net(tw)->ipv4.sysctl_tcp_rfc1337)) {
-> kill:
-> 				inet_twsk_deschedule_put(tw);
-> 				return TCP_TW_SUCCESS;
-> 			}
-> 
-> Consider an in-window RST that reaches a socket already in the TIME_WAIT
-> substate, with no PAWS reject, no PSP drop and the default
-> sysctl_tcp_rfc1337 == 0. Control falls straight into kill: and
-> *drop_reason is never set.
-> 
-> tcp_v4_rcv() then gets to discard_it and does:
-> 
-> 	SKB_DR_OR(drop_reason, NOT_SPECIFIED);
-> 	sk_skb_reason_drop(sk, skb, drop_reason);
-> 
-> so this RST is still reported through kfree_skb with reason
-> NOT_SPECIFIED. tcp_v6_rcv() does the same.
-> 
-> The header comment of the function treats this as a normal close:
-> 
->  * * When TIME-WAIT socket receives RST, it means that another end
->  *   finally closed and we are allowed to kill TIME-WAIT too.
-> 
-> Could the assignment go right after the kill: label instead, so that one
-> line covers both the FIN_WAIT2 and the TIME_WAIT RST paths?
-> 
->>  
->>  		if (th->syn && !before(TCP_SKB_CB(skb)->seq, rcv_nxt))
->>  			return TCP_TW_RST;
-> 
-> [ ... ]
-> 
+-- 
+2.34.1
 
