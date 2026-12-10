@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944183;
-	b=aIxGdzYhN6dIglAKJXQtgRs16WCTOaXEiTma52fhGFsXNzCV0hPVs21r1tG46QrDxmnM
-	 396HcD6wDuK61V6V4vO85LZh+UN3ihbKlY5mqS/vO7abeaIoazqPmrxQe4NLvdkpUDNgv
-	 qSJiwtnIT8t8DC1aePqKE9jE3f3aEYGhKNJlGpBWjrijZsX2QD3In322JPNMn4Wpt7o4e
-	 XlUkvdEO8ptb/7P6Or357MuVMWFZphe6zlxYo6ftGWh5fgez7FDNIWCLNurf22MMGuGAx
-	 gRTltuYBRTzMm5++UcX2n1r/ljWFYznANgAjCIcYU/UWfPjGcCFhgWTLVmGEYJ/2t7g==
+	t=1796944189;
+	b=04H/E02F8LrfNhTd7Teeu26O3MZxq8jT8vfXcwzTzGJuCO3DqVkQR1V1k4tvj4U1Ysvs
+	 5m33wmPYRbjkQ4AflIl8rzj2/b2DlHAcvrlMrNG8imKMQzY+CIPpLpZ8HPo3BnDfMhfeG
+	 w1nPWaR5DaF0AQ2tsJm6ByDP4q0jYjSd1QPNItNZ1CpMi8URIaUxLj3E61B5HWcDNPcpp
+	 CO8VwDUPRcG+92aUzoT6usCiuNyf+i4N5Q328m+qPQIgbxuICiHN58tj72HY9LstgDc3y
+	 kco4b93xqkBz066utD63NsNANTrrQxQNtA4qFFtgw/r9BIKLAcqYHX9WEzrA/gQyYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944189;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Gx/axhFMe/OwItBEka29D8R0YeN4Z22qoAdtFEuPSlc=;
-	b=Sl+SI+PiAdHbMypxfpvcBjvDZi7QWAJZ417tncufjGIHnXKX+IeJWvQsFAncS4MJASpd
-	 DBk1i77HYIdFq7o9gAMKZIZKf+NOni89+k0c3tUeyjrHq+cS6G9C7o8tUR36JUoNm52Dt
-	 zkBpG1SsUGHxS7fh4HvoisSawlJYc1U/SxulbrStIBw+IS7svuC73Kti3Bsq3yYK4DW+l
-	 XsvoBg6nvEXzaFTdAPuHaN3P+GOUL+BwGlUouxGq5K7YRBr1DH0W3oGcnBV2j4v41VvGy
-	 UmVlCgAfsJHwyHZ9lWJevhRQuMZwQRXYE+/1feLjn+c+4XuezJd+4w1CFbr9r98elUQ==
+	bh=8mhUOdBmBn3ZACMf2+fn7Wmnj0qDJplf5unzPyMCxXg=;
+	b=P4KHAxWh/l69I7e3il0PXdMqUimK08RyIGLWpMSXWsiU6hEOe9tJYjNYZJyuQ5GEiFBA
+	 Lzm7tBUMgBUNSFjgZBYlUQHnoZ/6IeAjHXdVDBQqOuYlHBIyum0ZGFqS9zr6+SPZOj85u
+	 htLWbtWjhXBQifxz/EzbqZ/kqBtzq86NEpuhbj88ckx+w3E6/iebnIQasOZDTx1qzD3Qk
+	 YgZsKjfCzdhtaNo5buTtYyR7AoY/mG4NsnUhg+dArj9aUi+IzUZB0VYtn+Ri9zuK9rDrW
+	 NcaaZGJPrlUdLA1qITUnBuGL/iUGhNGE598eHAMVJTasQ/Qas+XzAFisopjsGEIkB9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpqyvqRy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+inaeEt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE51606A327;
-	Thu, 10 Dec 2026 23:09:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A11606A339;
+	Thu, 10 Dec 2026 23:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpqyvqRy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714BB1F0092B;
-	Thu, 10 Dec 2026 23:09:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+inaeEt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C75F1F0092B;
+	Thu, 10 Dec 2026 23:09:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944182;
-	bh=Gx/axhFMe/OwItBEka29D8R0YeN4Z22qoAdtFEuPSlc=;
+	s=k20260515; t=1796944188;
+	bh=8mhUOdBmBn3ZACMf2+fn7Wmnj0qDJplf5unzPyMCxXg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SpqyvqRyGrl6eWiZXV3o9YWStVQhtPUsSyAbUlaUw9TWVFseSijmm1Wo9SA35kR71
-	 DYYPH8AzhTx/56Ploq0G+j1yySbunYeFds0LGUwiKGf6uKl94jcwauZtLP4CCcCnhD
-	 Z5uQ55obLqo4I7gg9to/BP4EOZwpDp+Nz2jN5h9xz4LBR0JdhpgZ0tXVC4MAC2kRXj
-	 K1iv4zGCQzwmr314aAp6j7HR8llKjPYYHUngN1KK6zhidqD+xbMeymUt8Qr1Mi/42O
-	 iRLiJI9M1bSTnEAicrBA9JAwzQQGGYjrAsqd/oIspiJcBQZPpsfpLzfsf2Mhv2TZbu
-	 5rVeb4FBHsKtw==
-Subject: Re: [PATCH net v2 4/8] inet: frag: propagate unreadable flag during
- fragment reassembly
+	b=O+inaeEtO9LA2yV1ETLnkT9ooyZpdPym4uKPfhwB2rtcWnlSU/tgoyb3sE59z1Xjk
+	 3dIl6pW/Ex7MCMo4EkX0QyV7P8M8KIlcCl3haaI5iH/UejMvJjek5s6Gg1c3PMilz4
+	 gYwHxUO6ITNwjE0ZYepR8RqBUwtNZN/XbJ0BFBL+Lj6uyEBrQSXGvorlDlt5BUn/mj
+	 XoZ6PVqHJrtNPqzX5gBZVprtsBkqlzifKyRag3KpONThTQX3vEdzUOAmWGI4ahN2IT
+	 ivxVG7swapmZdW6eMq5IsetcxH3JzYVDbEHGR3WCnbdCBqqJ33uWe4ohfFB+YehyJY
+	 MTVodAmUKCL3w==
+Subject: Re: [PATCH net v2 8/8] net: kunit: test unreadable net_iov defrag and
+ skb helpers
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  jakub@cloudflare.com, jiayuan.chen@linux.dev, sd@queasysnail.net,
  ilias.apalodimas@linaro.org, hawk@kernel.org, herbert@gondor.apana.org.au,
  ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:09:40 +0000
-Message-ID: <179694418097.3148.5600854632891493722@kernel.org>
-In-Reply-To: <fa7f6e2bdd27a01981bcb64eb192c489822e02a5.1796673102.git.tavip@google.com>
-References: <fa7f6e2bdd27a01981bcb64eb192c489822e02a5.1796673102.git.tavip@google.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 23:09:46 +0000
+Message-ID: <179694418674.3148.7903674298165881241@kernel.org>
+In-Reply-To: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
+References: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,208 +68,131 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch widens what skb->unreadable means, but only one
-  consumer was updated to match.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is still
-  reachable after it.
+- [Low] The commit message says "All tests verify balanced page_pool and
+  devmem binding reference counts", but…
+- [Low] Two of the new regression tests check that head->unreadable was
+  propagated using only non-fatal KUNIT_EXPECT_* macros, then call…
 
 --
 
-inet: frag: propagate unreadable flag during fragment reassembly
+net: kunit: test unreadable net_iov defrag and skb helpers
 
-This patch makes reassembly copy fp->unreadable onto head->unreadable when
-it chains an unreadable fragment onto head's frag_list. It also copies the
-flag onto the wrapper clone in inet_frag_reasm_prepare(). Finally, it
-updates validate_xmit_unreadable_skb() to handle a head whose own frags are
-readable while the unreadable net_iovs sit in the frag_list.
+This adds KUnit tests to net_test that cover IPv4 fragment reassembly
+with mixed and uniformly unreadable net_iov fragments. They also cover
+skb_to_sgvec() and skb_send_sock_locked() over unreadable ranges, and
+strparser handling of unreadable skbs.
 
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> index f330d0a398233..0614d616569d0 100644
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index eca578dcfa90d..9540134f3f4c1 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
 
 [ ... ]
 
-> @@ -710,6 +711,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
->  				head->data_len += fp->len;
->  				head->len += fp->len;
->  				head->truesize += fp->truesize;
-> +				head->unreadable |= fp->unreadable;
->  
->  				*nextp = fp;
->  				nextp = &fp->next;
+> +static void netmem_unreadable_test_ip_defrag(struct kunit *test)
+> +{
+> +	static const struct net_device_ops dummy_ops = {};
+> +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
+> +	struct sk_buff *frag1, *frag2, *child, *res;
+> +	struct net_device *tx_dev;
+> +	struct page *page;
+> +	bool again = false;
+> +	u8 buf[16];
+> +
+> +	/* 1. Readable page_pool first fragment + unreadable net_iov second
+> +	 * fragment: reassembly must succeed, keep the unreadable fragment on
+> +	 * frag_list rather than coalescing into head->frags[], propagate
+> +	 * head->unreadable, refuse pskb_may_pull()/skb_copy_bits(), and
+> +	 * validate frag_list devmem bindings in validate_xmit_skb_list().
+> +	 */
+> +	page = page_pool_dev_alloc_pages(env->pool);
+> +	KUNIT_ASSERT_NOT_NULL(test, page);
 
-[Severity: Medium]
-Does this change what skb->unreadable means in a way that other users of
-the flag don't expect?
+[Severity: Low]
+The commit message says:
 
-Suppose the first fragment is readable and a later fragment is a net_iov.
-skb_try_coalesce() refuses to merge them, so fp is chained onto the
-frag_list. Head then has unreadable=1, but every entry in head's own
-frags[] is a struct page frag.
+    All tests verify balanced page_pool and devmem binding reference counts,
 
-Before this patch, a set bit meant the skb's own frags were net_iovs. Only
-validate_xmit_unreadable_skb() has been updated for the new meaning.
+Does that hold for this page? Its pp_ref_count is never recorded or
+compared after reassembly, the validate_xmit_skb_list() drop, or the
+frees.
 
-tcp_recvmsg_locked() chooses the dmabuf path from the head's flag alone:
+The only check at the end of the test is netmem_unreadable_env_check().
+It looks at the net_iov and binding counts only:
 
-net/ipv4/tcp.c:tcp_recvmsg_locked() {
-    ...
-				err = tcp_recvmsg_dmabuf(sk, skb, offset, msg,
-							 used);
-    ...
-}
+	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->niov.desc.pp_ref_count),
+			2L);
+	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->binding.ref.data->count),
+			env->base_ref);
 
-tcp_recvmsg_dmabuf() relies on the old meaning:
+The page_pool_destroy() in the env cleanup only defers and warns about
+pages still in flight. It does not fail the test case.
 
-net/ipv4/tcp.c:tcp_recvmsg_dmabuf() {
-    ...
-			/* !skb_frags_readable() should indicate that ALL the
-			 * frags in this skb are dmabuf net_iovs. We're checking
-			 * for that flag above, but also check individual frags
-			 * here. If the tcp stack is not setting
-			 * skb_frags_readable() correctly, we still don't want
-			 * to crash here.
-			 */
-			if (!skb_frag_net_iov(frag)) {
-				net_err_ratelimited("Found non-dmabuf skb with net_iov");
-				err = -ENODEV;
-				goto out;
-			}
-    ...
-}
+A leak or double put of this page could happen through skb_morph() in
+inet_frag_reasm_prepare(), the frag_list chaining in
+inet_frag_reasm_finish(), or the drop in validate_xmit_skb_list(). In
+each case the test would still pass.
 
-A remote sender controls how its datagrams are fragmented. Can it now send
-a MSG_SOCK_DEVMEM reader into this error path, so the reader gets -ENODEV
-and the kernel logs a message meant to flag a stack bug?
+Could the test save a base pp_ref_count for the page after allocation and
+compare it after consume_skb(), as other tests in net_test.c already do
+with base_pp_ref? The alternative is to narrow the claim in the commit
+message.
 
-__pskb_pull_tail() also gives up as soon as the flag is set:
+> +	frag1 = alloc_ipv4_frag_skb(0x4242, IP_MF);
+> +	frag2 = alloc_ipv4_frag_skb(0x4242, 16 >> 3);
 
-net/core/skbuff.c:__pskb_pull_tail() {
-    ...
-	if (!skb_frags_readable(skb))
-		return NULL;
-    ...
-}
+[ ... ]
 
-Pulls that stayed inside head's own readable page frags used to succeed.
-One example is an L4 header in the first fragment's page frags, on drivers
-that keep only the Ethernet and IP headers in the linear area. Would those
-datagrams now be dropped at pskb_may_pull()?
+> +	res = run_ipv4_defrag_pair(test, 0x4242, frag1, frag2);
+> +	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
+> +	KUNIT_EXPECT_TRUE(test, skb_has_frag_list(res));
+> +	KUNIT_EXPECT_EQ(test, res->len, sizeof(struct iphdr) + 32);
+> +	KUNIT_EXPECT_FALSE(test, pskb_may_pull(res, res->len));
 
-That would conflict with this part of the commit message:
+[Severity: Low]
+Suppose the head->unreadable propagation that this test checks regresses.
+Would this pskb_may_pull() then hit BUG() instead of failing cleanly in
+KUnit?
 
-    Unlike rejecting mixed-readability fragments outright, this preserves
-    fragmented datagrams for consumers such as io_uring zcrx that handle
-    readable and unreadable fragments individually.
+The readability check above is a non-fatal KUNIT_EXPECT_FALSE(). At this
+point res has 20 linear bytes, a readable page_pool frag, and the
+unreadable net_iov skb on frag_list. The only thing that makes
+pskb_may_pull() safe is this line in inet_frag_reasm_finish():
 
-skb_try_coalesce() enforces its no-mixing rule only through the flag:
+    head->unreadable |= fp->unreadable;
 
-net/core/skbuff.c:skb_try_coalesce() {
-    ...
-	/* All frags in an skb must either all be struct page-backed or all
-	 * belong to the same memory provider instance; do not coalesce skbs
-	 * that would mix them.
-	 */
-	if (skb_frags_readable(from) != skb_frags_readable(to))
-		return false;
-    ...
-}
+If that flag stayed clear, __pskb_pull_tail() would pass its
+skb_frags_readable() check and reach:
 
-___pskb_trim() clears the flag only when both frags and frag_list are gone:
+    BUG_ON(skb_copy_bits(skb, skb_headlen(skb),
+                         skb_tail_pointer(skb), delta));
 
-net/core/skbuff.c:___pskb_trim() {
-    ...
-	if (!skb_shinfo(skb)->nr_frags && !skb_has_frag_list(skb))
-		skb->unreadable = 0;
-    ...
-}
+skb_copy_bits() returns -EFAULT when it reaches the unreadable frag_list
+child.
 
-A trim can drop the unreadable frag_list but keep the page frags, for
-example sk_filter_trim_cap() called from tcp_filter() with a socket filter
-attached. The result is an skb holding only page frags with unreadable=1.
+Case 2 follows the same pattern and relies on skb_morph() copying
+unreadable through __copy_skb_header().
 
-Could tcp_try_coalesce() or tcp_add_backlog() then merge that skb into a
-real devmem skb? That would mix page and net_iov frags in one skb, and a
-later tcp_recvmsg_dmabuf() on that socket would fail.
+dummy_strp_rcv() calls it with no guard at all:
 
-The kernel-doc for skb_frags_readable() also no longer matches:
+    ctx->rcv_pull_ok = pskb_may_pull(skb, skb->len);
 
-    /* Return true if frags in this skb are readable by the host. */
+Its only protection is head->unreadable |= skb->unreadable in
+__strp_recv(). This runs inside strp_data_ready() with BH disabled and
+bh_lock_sock() held. A BUG there would leave the socket spinlock held,
+and the strp_done()->lock_sock() call in cleanup would then hang.
 
-Should these users and comments get the same audit that
-validate_xmit_unreadable_skb() got? Or could the reassembly side take a
-different approach so the flag keeps its old meaning?
+The propagation is present in the current tree, so nothing fails today.
+Would KUNIT_ASSERT_FALSE(), or an explicit skb_frags_readable() check
+before each pskb_may_pull(), be safer in these places?
 
-[Severity: High]
-This isn't a bug introduced by this patch, but it is still reachable after
-it. The IPv4 and IPv6 refragmentation slow paths never check
-skb_frags_readable(), and they BUG when skb_copy_bits() fails:
-
-net/ipv4/ip_output.c:ip_frag_next() {
-    ...
-	if (skb_copy_bits(skb, state->ptr, skb_transport_header(skb2), len))
-		BUG();
-    ...
-}
-
-net/ipv6/ip6_output.c:ip6_frag_next() {
-    ...
-	BUG_ON(skb_copy_bits(skb, state->ptr, skb_transport_header(frag),
-			     len));
-    ...
-}
-
-For an unreadable skb, skb_copy_bits() copies the linear part, then reaches
-"if (!skb_frags_readable(skb)) goto fault;" and returns -EFAULT.
-
-Take an unreadable skb from a devmem or io_uring zcrx RX queue that is
-being forwarded. It has either been reassembled by conntrack, OVS/act_ct
-or br_netfilter defrag, or it is an unfragmented datagram with DF clear
-that exceeds the egress MTU. Can it reach the BUG through this path?
-
-ip_forward()
-  ip_output()
-    __ip_finish_output()
-      ip_fragment()
-        ip_do_fragment()
-          slow_path
-            ip_frag_next()
-
-For a reassembled skb, ip_do_fragment() skips the frag_list fast path
-whenever the geometry check fails:
-
-	if (first_len - hlen > mtu ||
-	    ((first_len - hlen) & 7) ||
-	    ip_is_fragment(iph) ||
-	    skb_cloned(skb) ||
-	    skb_headroom(skb) < ll_rs)
-		goto slow_path;
-
-That happens, for example, with a smaller egress MTU, or when the skb is
-cloned because a packet tap is active. validate_xmit_unreadable_skb() runs
-later, at dev_queue_xmit time, so it does not cover this path.
-
-This patch fixes reassembled skbs for callers that check
-skb_frags_readable(head), such as __pskb_pull_tail(). ip_frag_next() and
-ip6_frag_next() never check the flag, and nothing later in the series
-changes ip_output.c or ip6_output.c.
-
-Should these refragmentation paths reject or drop unreadable skbs instead
-of calling BUG()?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796673102.git.tavip%40google.com
