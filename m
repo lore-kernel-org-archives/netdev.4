@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906664;
-	b=NBJimJL+RlFiv5iETMUzx+bujX5MXu49rRR+sJdXrIdviTD08h69gpJUt5KLewME0NP3
-	 QSv9PK3sn0TN9DYjCKGIDu1jbtpPyXWw5iA+dpMNNG/pUjgEw1CazHT70PThUsTek+cOA
-	 MARSPB0aM9Znp+tsq6ma2vb7icD+sNIL1E6T+zgeLKVTqesrDWroschMnYQ+Hv1tLr1uk
-	 ke8LbOW6JGTnh4khsyEn0L7JB1bffBtzmeOLEE/ShLpCCi5jIy9B46nDwmUvrbg8hz4q5
-	 48cq+xqt6t/gXUpNRZXiCtquI7I7zeKpNAX0/UytdA6DlFqihHphRsJVjnHoA/5LczA==
+	t=1796906771;
+	b=T2CtXIFKhaxHpz1LAsq83AiFR7pyjeufDceWJCd0691u+PUt0is1a3KI3vdLv+XW3sLD
+	 KttUgTPMTeHb7VBz4l0tmKWe1TavBJaANerpMqUJ396Zpkwkbm2/IzDsm1GEGjVyL+kc0
+	 90u7qOl8sZ4rOwq2j+vQt5HnO02+Z9NO1Fc2UY7ndOrd7tL/H9r9CDnzIN78I+f5suv9u
+	 AeIppSBEyAy6ZcHAGweZq86anJP8ck50l6Kh6iRXGPOjbSkBGuNqS5y/f4Nf3nPz7yZRZ
+	 7a3QjpHV81pOPpeYb10lAGiLc+IjUtXlBPewtoLxFjkeyBGjXkNiu/0JIiXzYY2k8GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906771;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
 	 DKIM-Signature;
-	bh=I49CeinRHXUKtYQTSwVGHvzcpEzKbIzJBml2Dqz5avE=;
-	b=PDYLPYquMQi9wX0xG4lX30oWVtVGXSuGZHb+HywTSKwDY58R2DHhvoODL9BJeJG/ZKGp
-	 eQbIFRXzl5izoAg8gOx+p66IREhi76uL5cEHDVyUWubx2M+8y4t10JBOrtEtCtHfRlS0l
-	 YeL+Hs1Q3DZJa+vaRofR2qbAhN0ZicEIEZXRNj/nrgpHt3w7C9v69CuidP+BXDeqpvW7M
-	 0v8ocRq14l6dIi9fc/zKhIugI3KVdqE82lxqh8fYmD2fZIJrItMeLqB1fa2knqOau9bJQ
-	 Hf8j664wOb5FX/tIHqCdQpe6XeElgCsNyuMhofsOB8+gf+sa6rDlJodidVWrNMvSNyQ==
+	bh=Eg7sNRv2Ry1CGYMrbcTTSifuT5UcnZTWXcfszRk5cd4=;
+	b=hVzBNRKzb9eEjOzcwmMJHtNExtPanNDvYSYhORWKItdYHPNWZCAljrvUQkwCzeGidlKV
+	 hbat1OR3RFRxqG0qV20n6RwiBSHGQfhqbIrTXc2s1qWkMEVq5X3OFE6lvaK35RPW5TcJ3
+	 15cDMy3Cq5GVTFtV0t62teJJYTPMpBHHyWRysU2kH/KkUZJNBWhwM9RrZPoQv5bKtv/mr
+	 +YHlJz5Gw2vh0FWPntk9VFfFkEm+VQjEQO0KMu5sbHU5Rr0bdA9ckW70pqXMMxgurVgIX
+	 PujNlaZDsj079Bu+zEe9k5hnIL0nD9SQVkcdO2dHK/yMi0IWtjA6dqxgJg8GC15Vtdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Yaqz5cor;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="ZvFO/YZg";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37517606A31A;
-	Thu, 10 Dec 2026 12:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37517606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4280606A31D;
+	Thu, 10 Dec 2026 12:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4280606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Yaqz5cor
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZvFO/YZg
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70769afd5;
-	Thu, 10 Dec 2026 20:44:19 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a6992;
+	Thu, 10 Dec 2026 20:46:06 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 To: netdev-bot+sinfo@kernel.org
-Cc: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
+Cc: boon.khai.ng@altera.com,
 	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
+	michal.simek@amd.com,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] iavf: Fix potential QoS capabilities leak on removal
-Date: Thu, 10 Dec 2026 20:44:18 +0800
-Message-ID: <20261210124418.150360-1-liguangshuo@mail.sdu.edu.cn>
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net 0/2] net: Keep MDIO resources until netdev removal completes
+Date: Thu, 10 Dec 2026 20:46:05 +0800
+Message-ID: <20261210124605.151740-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179457981690.2168702.12614327056128514312@kernel.org>
-References: <20261113-4e14e563a1-net-iavf@mail.sdu.edu.cn> <179457981690.2168702.12614327056128514312@kernel.org>
+In-Reply-To: <179492685179.3291.7664135046736995469@kernel.org>
+References: <20261117-571e631490-net-0@mail.sdu.edu.cn> <179492685179.3291.7664135046736995469@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -66,21 +66,21 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ffbac9603a1kunm9073c214932d1
+X-HM-Tid: 0aa25ffd519b03a1kunm81904ac993476
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0hJVktMT0oYTh4fT0hIGlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQx9LVklJHRhDHRlISU9NHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
 	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=Yaqz5cordwmGUtgLdiZO7dY7v8jvd4p/0wGFc0HhTvcutARiNw3/HYEt/zsFClH2jYvWBn+KJlt1l1cWkt6sw9jpxdX8sgiyoBxdrSxREI8CaruJXJwZhZbhBSuEtA5g/jYHQKCOV6FhUHHrMfvQhId7vauNMaIAemPLbouS0x0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=I49CeinRHXUKtYQTSwVGHvzcpEzKbIzJBml2Dqz5avE=;
+	b=ZvFO/YZggv1X5rn87zzfcdsHQ+wZz3txrYY+EozrMkCb0FXFwtkM4GF1s+Qt0/JSq83yOeQe+MYwidZff094D6MjcYTOVpZiaDSEPaLXh3KtMCCgCmF7xcf/ChYodydw4cBFI4HEZ0NlfpXNiBxgxOO0hVPI6BehPEJWz3mCYlM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=Eg7sNRv2Ry1CGYMrbcTTSifuT5UcnZTWXcfszRk5cd4=;
 	h=date:mime-version:subject:message-id:from;
 
 Hi,
 
-Sorry, I don't have access to an iavf setup, so I haven't tested this
-patch on hardware.
+Sorry, I don't have the Altera or EmacLite hardware here. I haven't
+tested either patch on a board.
 
 Thanks,
 Guangshuo
