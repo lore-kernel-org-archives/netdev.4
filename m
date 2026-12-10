@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890300;
-	b=pqnqoaVau88JBBZqHPYhOECV000Wa49iUC0+sZUDVuRcrgtxfxXW1Jh3JVduqKjPyRKA
-	 4XhlasIjQDc/QtzDBpJcD/5ZglnZNNlWTDaqr4Q03hcu70HXIfwozBgG9nV1oxSw/KfEi
-	 y/onYh1rSggOwlCsfU2NWzzmomfeJveYffFh8RCw/C90vnQX6fy7UpSM88WgC7NyNUsKC
-	 4/cbq5J2r3U1tNT9GYrS40p5+4xP2H8eV+6Yj5Ui+ya1F1srCx6JbiMwUlygTgKCXjrQI
-	 RGvPqxB9rzArpt+gco7VNYvofjX9nKxlWMP8wdNkOQ6j44tEMHXTSsNMOywCAZXfgNw==
+	t=1796890368;
+	b=fHIsnggQg5laySXS1pZWJ9vg3Mh/Vy3zb40zCRXwiRx32gMWBuWoZ4GzAbt1cdwyMl6F
+	 JJheqezgf13mfPZufFYs4NohDp5xCEE1Gy5EfEjC1ZOyEkvDbKrsWKxgtn30kymqAgp+T
+	 avuIWMzZWHHeZZVfFNhW/wBOSJrqdhNkSE/F6NbXOv+OGaA6P06DMnEHyjR19ZQiMrYsU
+	 JPbwLGmeYSO8yKqzumSc9yKAUwae4Z4PmAP7lZ+91qneAlMGvUbqXUmWnlIESLjkZRle5
+	 zY+5Yvn0+twyr7cOzMokNi3fVzwJdT22oL21nPKbyhKbEazGULL68d5UG7cIIpxonCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890368;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
-	b=GPOmR2K7+0P/yTPO9Lqttxte56mZJLf9GsyqQW/iKKtTwy1PXdbiAHCCjRg3GZtvL3Rx
-	 HQoRXXhLJ/QiHDXTMh9He2P7F83ozeVLdNFt/h/rdSHis4ky7FfgYaiqaeR8mlGZJwzAC
-	 Fv/xt05xvsjQct89k5rZJ3+dIIlhVeAmpLPmEuJW2fmH/Hi0db0qpCcABCIA9g2pDdtAp
-	 dUgW77U4hU0raYkIememMyA1jydakwf31QkGgTunfiB7aR5RFWsxRMy6KTgmNpjPVFyxy
-	 HeXhJJPKRVbGo1sex8OSQ/24kB4DPVcVztxlpb4a1d0vEeahbj/VNdyD0W/MXjyoozA==
+	bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
+	b=UNVsYdra/8b8Oa0tVjUUd9TXf2/nMSVUqqcl9gky99kKx/uXg18OdVMiySbOAVkouHGn
+	 CSxUOvHj0lVMe0Ha6EMrREKgvxUm+ML4+gRhs6GScoErl+WibfCKwWfmECTaRRlgZrNG+
+	 hw3F821AZ43RPiNT4ud6lvRMg27IzOFNDk9xVwfDxpG1HADJizcz95KVmO/4j1Z3Kto2g
+	 hpWggzhfkmQ2Z5D6kezkIwiBJZsYmzITmFGYyvJnIIn7ENb4ruNzexLe+YXKwtCFvAiiE
+	 /7H8DKQzYUl8mblMkVxb4k1UPkAa0ILyJCgU5WdG/ElUxRzVGBp7ce+vRq1WfZspMgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="el/4CRZd";
-	arc=none smtp.remote-ip=209.85.222.42
-Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzhsfZja;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92344606A33E
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92344606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C830606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C830606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=el/4CRZd
-Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-9905d61449cso516900241.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:11:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzhsfZja
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4efdc8c20so1936827b3.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796890299; x=1797495099; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
-        b=el/4CRZdr7sfeQlGv8p8SwiuUcKH/T+PihziglOlfUi3wDlKUMZtNKMRgexob/CNOg
-         lfIfckwyGpb75oBmjnmQ4IeYHwqIlv6vJu4vvc4yyBqrTTIO4yGQ8hvNkw6vBD64Dv6r
-         3C2sSj1QlbpN7bORutZEvMa/fuY7chDw581MY=
+        d=gmail.com; s=20260707; t=1796890367; x=1797495167; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
+        b=jzhsfZjaX8w4y/8QPtEP+wAXGfI7AnyeUCYgaV7e3tXu2X9/p77OgMvNzLdbmFo/9i
+         E0aG5uMxePlPrsU9O+epihWbcHMuQO0SV7hFblIkBAMeWaAatl71OBKcWGpcCdQnQklW
+         YHBbHCYxc4yEFpV22ByXPKGD7IiVdikasHXivhHy18HXIewzh2kVy91YXONK7iLB2PYe
+         fQbNoJBzAvTVqAWE+PuPFahw+El8OQcl6lgqO74w9CcxJB+UbWeotufauz9U6XBQSLgM
+         IlacL04A4NoKFqBANmlCNP/WSFkG+we/EjNyhe9cMM1iN6VjRSdOlgFxjcJYzTLFsCrJ
+         xTtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890299; x=1797495099;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
-        b=Ir58ZKmourElKmeFRl+yB26Lpk35MoR6FRpLcW8Yu/Nu5eOSAwNrC0DR20XtAoyE7u
-         //Ujr1oS+EZ/Ou/WMIQZ9d6FqiM3VhHnRZXjoNILTTlQu5Jv2lxve3VFrQ8yoIHTL4Ww
-         CgeNBho4ROrpp1Fc6sK34jFeIebeeR2bvkVPuQf+b3BNfuVSxOaOXlecSL4Wfw3bkjMb
-         /kqGjiJlf6iij/UxQKihGyxlnEGotfu+U5h+jm96lRhh1TzZ+f7T/YWsHhiA5gQVOl+a
-         H74vWxKGRomUZOnOfqaz2MSIGZSqVzZF5klJeIx3fcbe3gdPQr09QpzXsmAuxJdyUS20
-         58lw==
-X-Gm-Message-State: AB4q+uH15WZNI55gnwiNlJacmgi4F2EKMoE1sNx/pUbQ9cY/e1/c6vrS
-	PD8viPxlmJCk+d4wwd2tLasE1hypqTNjBmdZrJbodv4g/x5lUzFPPAdsWV8TnHnbp9bn7mWBCh+
-	y9NKU9A==
-X-Gm-Gg: AZFdTZe/XgfifKg0iYZzfb5jsE0J8b7b3dGslEG68VMIJiUfNF9c46qMiyGLPzsZjIF
-	FJP7Y5/kNHkbKSsJ7272/37CrduSm3WuK9+YZbYAZTKw3RI4b0eO7Luy4NEC3JK3HNacEYJYatB
-	sCN5qPVklf1G2a3SbNDqR9Sk74S/6q2i4Ik5TOvm6yqAlzOvQJQg5Uw5ICxVMZs/jBtT0tG3p/R
-	oL0ufUdsS+7XYIuE6TYTvR1BzvgTK7tQ4M9a+2A0K+9eaBhRYQn6Ek/vVnX9lceuTX8DB8omNwu
-	PPub+t5bLk/ByJHOmWuZDS5fb3ejG9R6QL/Nc4fzAn3bzMg4EKwtRAodHC8blzChEAHReFsbxol
-	U+JQdPipwQDL9O8wfXMspm9o+RaHS4VYK4xnc0tATJKXfBU17jBmqMzjYlTTB7UMVaUlXh64WD0
-	+RJBRV3OKGloPF9glycopmLYaAFU4U0jGcnHuU5n5svL5MRgqu8jnNSmrEKgwEHo0fmQNDiCNjB
-	DXwVN5ga3vm4WhjJpo4RDlXNxDtSvGUZuba8Qczz6v8+HzurexR8VhJEs8vkosqgK7Jzs3IDtRA
-	egIF9lokjAq8XPESnpjO29/qeGp97jWbu4FB3zT979qEHh2J/y6hbnM69S1+CRwp5iMwCfeW70h
-	rXR4/E8X3GXIDt535x7w3XsEBgxwqwCFdzpU8m+6ym1h7pgeaOtwazb37vxlnxRsdv3gN+VRUUJ
-	97oSnhDSquv5ZwYJEkTpy16rjyi0+da36LWj9HCHsFUcsYIw11dGBOuIFF7vx3WaI=
-X-Received: by 2002:a05:6123:132:b0:5f0:3894:f59d with SMTP id 71dfb90a1353d-5f0532f21e9mr2381185e0c.21.1796890299504;
-        Thu, 10 Dec 2026 00:11:39 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05304addfsm1762188e0c.8.2026.12.10.00.11.37
+        d=1e100.net; s=20260707; t=1796890367; x=1797495167;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
+        b=FMQUG53Z9CXEnJEEBuXtlFyHFw4p3EYYnqyGVvurMGwdanMdZt0Q2NPv7gOtNBO6Ly
+         wrdPMLVk3qtJZ1ilww2KEa4Pmk8uVkfGAfsYJMZI4fICQV0tFH7YMV/x9GdTgBLLm9d/
+         HSPaefGUiL1lv9At3acRtIwqPZtGINicVeTJftVG60JDgeQ+iRDTS08heovc7ty7uz9S
+         rA2GGIwyz23JdMnxEhfQt/7kzjfz9DAETaMdrj73cDhsB/6RSOg64G2ivhk5NTtPkQzd
+         nhTXQOYsilxms7aAnfQPbV7PagW8B0l161HGmTqasC0k68/liSdNa+MfzuEsZhH0az7w
+         +qHg==
+X-Forwarded-Encrypted: i=1; AL+hErGiMEM+KB20+URflIhppDWBFtcREkvo89xAI9gmDxmWYr/IAfxvtNU8g9iELMUPu0BHCwvpbPs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B4+4hcyCsZyeXFru4/4GtN//drM06efPOs432oZmCC+Qow5vV
+	/4dpSLv5mlOt0BqSMEwmgvuo4+wdg/2SPtbqgBX2r9qmnaVJlgNCIrp0
+X-Gm-Gg: AZFdTZc0Z8cSwTEBkWyNjx8eK4Nx4bu43oL7yBoZhfflONdg8JWnhxHH5cfq+bgaWsf
+	PSZBXXDk3XBeWc0eJ4VfeyRHhZWxGUHA2OtkykZlDKoYwaStlEGtugbZ3Z02T/jwX9BFSjlYUvv
+	Gvg5heJXd/adF2bzNlf3v6G3IW/hm8BRi0Knrdy5UQRwgKrYCDMtOg5kTCLGjXdFpVsrvUCyFlR
+	57Pz/c8L+XfAl1MO+qA9EvvOOrFqMqkciP/yDPDeL/IoTvW04IAZGZ2ntGIQOf5/W9hh6XbhUnL
+	ykI+luoM31hbOFelNhE6id95p83BWrUgIzPjgroDMzkLDUB/+Tl0ZfvbFumyhOvx+pN5T6ufQA2
+	88oXMENCzywCQZB3Fs/wRhWmdD6IsETmMOlXYtdEqq+ol0Ov87V5SM9ty+YWXHvIkPTNwS8l94Z
+	2pOyza974k37b0LFRtdxzwn9kBv/zeC545Hr3LSD5zyIi6VjcOT9zZldTZbXgrPkDEyhmmhy0Hl
+	hsUVvhSnMN84syd/pLf4wLVISnP7IcsIfmjrb8hF+876rjufHkedn7QQKMuYiIoo9uWuGN4zFao
+	Nbv8wVWHgD1yO2PlD8MfeTkhxXDwBF1tktzgJ8ifkhG76Gfc2TiTFF2RXzveSoRiqIEt7PXFZSy
+	TTAqOiro7Gmw4azVOQfH5yJvtRe8thQIlV0tqREUvZUEP/kVwPm4mJTtZ5OUtLKxp4r2eHXvDs5
+	lMFxe5C2z/CZMpayXsNToCtXNy+GidGFAGqU1A+22eBSAW8uDZipW1oA10GqT0/BcReqBKb1fV9
+	Rp0H7KGnnxEom1KpngOJ3kp3t78D5wLbktWJg==
+X-Received: by 2002:a05:690c:6991:b0:8b3:90df:3952 with SMTP id 00721157ae682-8b735af2540mr22984027b3.30.1796890367215;
+        Thu, 10 Dec 2026 00:12:47 -0800 (PST)
+Received: from tokyo ([2601:c2:b00:663::c746])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73664d889sm21281797b3.8.2026.12.10.00.12.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:11:38 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	jiri@resnulli.us,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	victor@mojatatu.com
-Subject: [PATCH net-next 8/8] selftests: tc-testing: cover failed changes that must not commit
-Date: Thu, 10 Dec 2026 03:11:03 -0500
-Message-ID: <SER-FAOP.v1.r0.20261209135118-8@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
-References: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
+        Thu, 10 Dec 2026 00:12:46 -0800 (PST)
+From: Atharva Vartak <atharva.a.vartak@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Atharva Vartak <atharva.a.vartak@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
+Date: Thu, 10 Dec 2026 03:12:07 -0500
+Message-ID: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,145 +108,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add cases for the fq, fq-pie, htb and fw change paths. Each sends a
-request that the kernel must reject and asserts that the live state is
-unchanged: an out-of-range bucket log, an immutable flow count, a class
-delete that is still referenced by a filter, and a failed fw add that
-must not install its mask. They fail on an unpatched kernel and pass with
-the series' fixes.
+When ESP encryption completes asynchronously, esp_output_done()
+calls xfrm_dev_resume() which accesses skb->dev to pick a TX
+queue and transmit.  No reference is held on the device while the
+packet waits in the crypto layer, so if the device is unregistered
+and freed before the crypto completion fires, xfrm_dev_resume()
+uses a freed net_device.
 
-The remaining members need a raw netlink request rather than a tc
-command (a malformed size table, a gred vq count that iproute2 rejects,
-and a frame-pre-emption max-sdu that older iproute2 does not expose), so
-they are covered by the series' reproducers.
+This is reachable from an unprivileged user+net namespace using
+software ESP states with asynchronous crypto (cryptd).  No offload
+hardware is involved.
 
-Conditions to recreate the bug:
-Run the new cases against an unpatched kernel: 9c28 and 244e report the
-limit changed after the rejected request, 08bb reports the retry
-succeeding, and the fw case reports the mask installed. Each case needs
-CAP_NET_ADMIN in a network namespace (unshare -Urn is enough); no
-traffic is required.
+Fix this by taking a device reference with dev_hold() in
+validate_xmit_xfrm() before calling the offload xmit that may go
+async, and releasing it with dev_put() in xfrm_dev_resume() once
+the device is no longer needed.  On synchronous completion or
+error in validate_xmit_xfrm(), the reference is released
+immediately.  On the error path in esp_output_done() (both IPv4
+and IPv6) that frees the skb without calling xfrm_dev_resume(),
+the reference is released before kfree_skb().  When
+xfrm_dev_resume() re-queues the packet to xfrm_backlog because
+the TX queue is busy, the reference is kept until the backlog
+retry successfully transmits.
 
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+The receive side already handles this correctly: xfrm_input()
+takes dev_hold() before the async decrypt call.
+
+Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
+Fixes: 95bff4b580e7 ("xfrm: Allow to use the layer2 IPsec GSO codepath for software crypto.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
 ---
- .../tc-testing/tc-tests/filters/fw.json       | 23 +++++++++++++++++++
- .../tc-testing/tc-tests/qdiscs/fq.json        | 15 ++++++++++++
- .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 15 ++++++++++++
- .../tc-testing/tc-tests/qdiscs/htb.json       | 18 +++++++++++++++
- 4 files changed, 71 insertions(+)
+ net/ipv4/esp4.c        | 1 +
+ net/ipv6/esp6.c        | 1 +
+ net/xfrm/xfrm_device.c | 8 ++++++++
+ 3 files changed, 10 insertions(+)
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-index a9b071e1354b..f96ae95f9d72 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-@@ -1392,5 +1392,28 @@
-         "teardown": [
-             "$TC qdisc del dev $DEV1 parent root drr"
-         ]
-+    },
-+    {
-+        "id": "a1f7",
-+        "name": "Failed fw add with a mask must not install the mask",
-+        "category": [
-+            "filter",
-+            "fw"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 handle 1: root prio",
-+            "$TC filter add dev $DEV1 parent 1: protocol ip prio 1 fw"
-+        ],
-+        "cmdUnderTest": "sh -c '$TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 5/0xff fw indev nonexist0; $TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 6 fw classid 1:2'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 parent 1:",
-+        "matchPattern": "handle 0x6 classid 1:2",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 handle 1: root"
-+        ]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-index 24faf4e12dfa..9850915e8034 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-@@ -399,5 +399,20 @@
-         "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
-         "matchCount": "1",
-         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
-+    },
-+    {
-+        "id": "9c28",
-+        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
-+        "category": ["qdisc", "fq"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-index 229fe1bf4a90..74462ee71603 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-@@ -40,5 +40,20 @@
-         "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 1p",
-         "matchCount": "1",
-         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
-+    },
-+    {
-+        "id": "244e",
-+        "name": "Change FQ-PIE with an invalid flow count keeps the limit unchanged",
-+        "category": ["qdisc", "fq_pie"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-index cab745f9a83c..aadbb1a00add 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-@@ -257,5 +257,23 @@
-         "matchCount": "0",
-         "teardown": [
-         ]
-+    },
-+
-+    {
-+        "id": "08bb",
-+        "name": "Failed deletion of a class referenced by a class-block filter keeps the class",
-+        "category": ["qdisc", "htb"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root htb",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 htb rate 1mbit",
-+            "$TC filter add dev $DUMMY parent 1:1 protocol ip basic classid 1:1"
-+        ],
-+        "cmdUnderTest": "sh -c '$TC class del dev $DUMMY classid 1:1; $TC class del dev $DUMMY classid 1:1'",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC class show dev $DUMMY",
-+        "matchPattern": "class htb 1:1",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
+diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
+index ae701561d9f1..e3b1dc584b1f 100644
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -229,6 +229,7 @@ static void esp_output_done(void *data, int err)
+ 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
+ 		if (err) {
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
++			dev_put(skb->dev);
+ 			kfree_skb(skb);
+ 			return;
+ 		}
+diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
+index d654f0f44238..ea31eed136a2 100644
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -266,6 +266,7 @@ static void esp_output_done(void *data, int err)
+ 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
+ 		if (err) {
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
++			dev_put(skb->dev);
+ 			kfree_skb(skb);
+ 			return;
+ 		}
+diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+index f153bf695b9d..bc33fdba7561 100644
+--- a/net/xfrm/xfrm_device.c
++++ b/net/xfrm/xfrm_device.c
+@@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+ 
+ 		xo->flags |= XFRM_DEV_RESUME;
+ 
++		dev_hold(dev);
+ 		err = x->type_offload->xmit(x, skb, esp_features);
+ 		if (err) {
+ 			if (err == -EINPROGRESS)
+ 				return ERR_PTR(-EINPROGRESS);
+ 
++			dev_put(dev);
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
+ 			kfree_skb(skb);
+ 			return NULL;
+ 		}
++		dev_put(dev);
+ 
+ 		skb_push(skb, skb->data - skb_mac_header(skb));
+ 
+@@ -203,10 +206,13 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+ 
+ 		xfrm_outer_mode_prep(x, skb2);
+ 
++		dev_hold(dev);
+ 		err = x->type_offload->xmit(x, skb2, esp_features);
+ 		if (!err) {
++			dev_put(dev);
+ 			skb2->next = nskb;
+ 		} else if (err != -EINPROGRESS) {
++			dev_put(dev);
+ 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
+ 			skb2->next = nskb;
+ 			kfree_skb_list(skb2);
+@@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
+ 		skb_queue_tail(&sd->xfrm_backlog, skb);
+ 		raise_softirq_irqoff(NET_TX_SOFTIRQ);
+ 		local_irq_restore(flags);
++	} else {
++		dev_put(dev);
+ 	}
+ 	rcu_read_unlock();
+ }
 -- 
-2.43.0
+2.56.1
 
