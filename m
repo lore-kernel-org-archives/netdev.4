@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936999;
-	b=u5Ll3buCfXLH80aUlZjthtWl9wYFW+9Ae7M5VLbIQAq8c1ltplKKjxNqmDYzo9ln0c4V
-	 mbFfdiDzOaWZKfD6Ls0gY9PfhLo+qe2hM0o6zWajOYlM5ePXWzotOMqHneUSZaGIKZCop
-	 U0NDueBeNaavV7Q7erq7O9OZoKqNIbBNiLi0+Ml+iAdlDzrQEWYD09/GYd3SZCMsrD2Hr
-	 RuM+MPllgFnDOubiREDvMWP/EcrYdz9wxKM/2ms5FWmSgt9suQGsF7WLpCUg/Zyz+bA+i
-	 7+fnOEVOUe1WX7miCt9YAbB9/5cc2wQbylAxLANOF/o5S3TCb4oWUFHGW2ObeykdBWA==
+	t=1796937001;
+	b=DRqYEqjrLB1Oid0GSP4kUUQVUH6CRYYy5kLmIVSutJlmwtrjQZ5e4DH8JMGP1oxZF8Co
+	 Xi+XPSnUwvtraBRzQCS94jC/XUyCngXJz42NgYrpIszVy5TJ1D5aULM9cqiLBwNzG/oJr
+	 PmScaXvRp4T7BVDpGaYHXgHEZKyQGHMHxC3OF5CiueMiZOZttoP0fgsHWfwEtpzB9B5Ob
+	 uYSAre9zs1YZhfjKSM1Bds5p8tF8bTPFJiQDjsAytJzo5XO33q4gfJDBIy8h3cYJ2D8zS
+	 exZ9tE7haTplEjEZVXXtqqSjQE3j5HXBmlE2zvHKPms8Lgj3NlLwDgnxlqEN8kjiE5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937001;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nH6eKiorgNWF6YT3sYQezo+7D5DjZ16X7mzh5raTcco=;
-	b=jVgyS/Cm+1gDHmXgsDr8FB3QUNRvssE4tVMJy5kg/v1EzpBAwBI9dWmRUxT/yZp+SZjb
-	 TEtwXG+lLssshXjokvDN9MVd5UO+NnTvsiwvHKMFDTm7E4gsx1MSVVFF6hsxxuOAXVDRI
-	 PKs7ffUIr7kLel3CmANAJR3jMi8rEQTM5rmVRZUwv1BanqJPNMUHNVlwzuF6WtciBIagR
-	 li+8Ar6ZDqoiv4F+iiVvlLlApf3PUycNkpp6N0Aw99g25MwyNer0f2Rvo0MB5iyWKV3PM
-	 3C/zeaVXHjP/OSuU89cIaIyVwG1IAHfriBP7a7e+iI+zm4wWFUMjhh6htEHhmnuysOA==
+	bh=QV1AmtxGORHuoGFuh48XFLog2zBCLfEbGGf0/uTjY5g=;
+	b=JvBIFZXNk2s2B+1D09RuMEryDcNeYZTGjKVov0W6kfRab1Fx45NIuiS1A0sPgBuDD+/q
+	 cVL+koj37HHoZEhorC2Evi8+c/jXYxTdFPziNzdcPtejd++Lk+2gSx+97BsyP0R9CPqt5
+	 cj/032dPTdE/ARCZvGQLLdJUELlQUNl6IsTAIcfTIhS9mChSOrql7sVhljYQFg1srW4mt
+	 f390hhsoPzsRlUUC+91MU2EP/mJNdl0Eb6WAFSjDlqzEHvgg89MgbP0o5fcGuOnxxsbY5
+	 TX3ZSADvjg5XVMgzE1X2BrW9NDHIQArh3KaoJtswhnoNztLYiPRoXkVahiw5HEQifbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcaHSdmC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEFVGqz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C70606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E72606A335
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcaHSdmC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC3A1F0092B;
-	Thu, 10 Dec 2026 21:09:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEFVGqz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB591F0092B;
+	Thu, 10 Dec 2026 21:09:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936999;
-	bh=nH6eKiorgNWF6YT3sYQezo+7D5DjZ16X7mzh5raTcco=;
+	s=k20260515; t=1796937000;
+	bh=QV1AmtxGORHuoGFuh48XFLog2zBCLfEbGGf0/uTjY5g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GcaHSdmCzKbBFPF+ygNIxDuzdJ9e1kiAYiGJkWwLdSLEcfHvhIIAqrLInyrBFrIvI
-	 BEctahXCDV2QVje6UvHl2Ewen3BNd/iIbMOiFHPlRCvKRK4sWnyKEuZa+z7Sht+Mnq
-	 C8U64d045CJ1ztGzzoCjmGEgExxFXjbg78G5Nj7I9KnhDn9Uv+Ya7bHXDvoApt0ZVU
-	 m9Lx7AAFJXogvT/XdO7DvqDFUx96PCQZmTGwxn0vCFkNV+bSHRs9D1apEugcX93qVW
-	 Vj3cpoykFNEzwhxZoxDlvhvPG0t6NIDnRQSgL3a0wcmIcanV0HAmf22fPZfL7MGx4k
-	 j/S+7GtVsmFKw==
-Subject: Re: [PATCH v3 net-next 03/10] tcp: Move struct tcp_plb_state to
- struct tcp_sock.
+	b=jlEFVGqzY/j7EWH2WkyIjqg4ZY3KxOEs2xzmqyqinUzMJKdq7q5j926d9V7Hm1ziV
+	 2q53sA7Hrqlj7MrIq2AEFhZy8vJOe0gkZWDSD61Lh+7gDesWIIEGLmfqP2VrPeYy8e
+	 xkVJzJb5L9x7JCt8GMModqcVPjlus5iegfxZxp/nJaYklY3LpknX8gExclDVVrzqud
+	 bj60Y0+R50R9glC1nR39nY6B00bVJ//CaZn9ZoflPICxkOLWYL/X4UhhnqKZFFdij1
+	 ZZrVlCYEl8otVtnab39AuVgr2TpZvjqfkpDmUVQwknYyFMuDibhtvLbuMChQCAdqS6
+	 gi95s4uWZBtgQ==
+Subject: Re: [PATCH v3 net-next 04/10] tcp: Call
+ tcp_plb_update_state_upon_rto() after rehash in tcp_write_timeout().
 From: netdev-bot+sashiko@kernel.org
 To: kuniyu@google.com
 Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
-Date: Thu, 10 Dec 2026 21:09:58 +0000
-Message-ID: <179693699828.3148.6019644205506629806@kernel.org>
-In-Reply-To: <20261209030745.2198852-4-kuniyu@google.com>
-References: <20261209030745.2198852-4-kuniyu@google.com>
+Date: Thu, 10 Dec 2026 21:09:59 +0000
+Message-ID: <179693699957.3148.10222408968054797807@kernel.org>
+In-Reply-To: <20261209030745.2198852-5-kuniyu@google.com>
+References: <20261209030745.2198852-5-kuniyu@google.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,73 +70,73 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message's layout rationale does not match the layout
-  the patch produces.
+- [Low] The patch rewords only half of the tcp_plb_suspend_rto_sec entry
+  in Documentation/networking/ip-sysctl.rst.
 
 --
 
-tcp: Move struct tcp_plb_state to struct tcp_sock.
+tcp: Call tcp_plb_update_state_upon_rto() after rehash in tcp_write_timeout().
 
-This patch moves the PLB per-connection state out of DCTCP's private
-congestion control area and puts it directly in struct tcp_sock, as
-plb_consec_cong_rounds and plb_pause_until. The tcp_plb_*() helpers now
-take only the socket. dctcp_init() no longer clears plb_pause_until, and
-tcp_disconnect() resets both fields.
+This moves tcp_plb_update_state_upon_rto() out of dctcp_cwnd_event()
+(CA_EVENT_LOSS) and calls it in tcp_write_timeout(), right after
+__sk_rethink_txhash_reset_dst() succeeds. PLB is now paused only when an
+RTO actually rehashes the flow. The ip-sysctl documentation for
+tcp_plb_suspend_rto_sec is reworded to match.
 
-> struct tcp_plb_state is 5 bytes and moving it to tcp_sock
-> creates a hole after the struct without __packed.
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..55e7c723d1e66 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -1410,11 +1410,11 @@ tcp_plb_rehash_rounds - INTEGER
 >
-> Let's inline consec_cong_rounds and pause_until to tcp_sock.
-
-[ ... ]
-
-> diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-> index 3d6eb6c8681dc..3f275ac8e512b 100644
-> --- a/include/linux/tcp.h
-> +++ b/include/linux/tcp.h
-> @@ -506,6 +506,10 @@ struct tcp_sock {
->  
->  	u16 timeout_rehash;	/* Timeout-triggered rehash attempts */
->  
-> +	/* State for PLB (Protective Load Balancing) for a single TCP connection. */
-> +	u8	plb_consec_cong_rounds; /* consecutive congested rounds */
-> +	u32	plb_pause_until; /* jiffies32 when PLB can resume rerouting */
-> +
->  	u32 rcv_ooopack; /* Received out-of-order packets, for tcpinfo */
->  
->  /* TCP-specific MTU probe information. */
+>  tcp_plb_suspend_rto_sec - INTEGER
+>  	Time, in seconds, to suspend PLB in event of an RTO. In order to avoid
+>  	^^^^
 
 [Severity: Low]
-Does the layout rationale in the commit message match what this hunk
-produces?
+This isn't a bug, but the first sentence of this entry still says PLB is
+suspended "in event of an RTO". The sentence reworded below says it only
+happens "after an RTO triggers a rehash".
 
-The removed struct tcp_plb_state is not __packed, so sizeof() is 8, not
-5. Only 5 bytes are payload.
+After this patch, the suspension only happens inside the rehash branch
+of tcp_write_timeout():
 
-With CONFIG_BPF=y, the fields just before the new ones already fill a
-whole 4-byte word after linger2:
+net/ipv4/tcp_timer.c:tcp_write_timeout() {
+    ...
+	if (__sk_rethink_txhash_reset_dst(sk)) {
+		tcp_plb_update_state_upon_rto(sk);
+    ...
+}
 
-	int			linger2;
-	u8	bpf_sock_ops_cb_flags;
-	u8	bpf_chg_cc_inprogress:1;
-	u16 timeout_rehash;
+__sk_rethink_txhash_reset_dst() depends on sk_rethink_txhash(). That
+requires sk->sk_txhash to be non-zero and sk->sk_txrehash to be
+SOCK_TXREHASH_ENABLED.
 
-That means plb_consec_cong_rounds starts a new word, and 3 bytes of
-padding come before plb_pause_until. An embedded struct tcp_plb_state at
-this offset would have left the same hole.
+So some RTOs no longer suspend PLB:
 
-With CONFIG_BPF=n, inlining does save 4 bytes compared with embedding.
-The later "tcp: Introduce Generic PLB" patch also puts
-plb_loss_recoveries and plb_stale_hops into 2 of those padding bytes,
-leaving a 1-byte hole. So the layout at the end of the series looks
-reasonable.
+  - RTOs with txrehash disabled
+  - zero-window RTOs in tcp_retransmit_timer(), which never call
+    tcp_write_timeout()
+  - tcp_fastopen_synack_timer() timeouts
+  - RTOs where tcp_write_timeout() returns 1 early
 
-The commit message also doesn't say that the state moves out of
-icsk_ca_priv into struct tcp_sock. As a result, every TCP socket grows by
-8 bytes ahead of rcv_ooopack, whatever congestion control it uses.
+Could the first sentence be updated too, so both sentences in this entry
+describe the same condition? The first sentence is also still unchanged
+at the end of the series.
 
-Could the commit message be updated to give the real struct size, and to
-mention the struct tcp_sock growth?
+>
+> -	having PLB repath onto a connectivity "black hole", after an RTO a TCP
+> -	connection suspends PLB repathing for a random duration between 1x and
+> -	2x of this parameter. Randomness is added to avoid concurrent rehashing
+> -	of multiple TCP connections. This should be set corresponding to the
+> -	amount of time it takes to repair a failed link.
+> +	having PLB repath onto a connectivity "black hole", after an RTO triggers
+> +	a rehash, a TCP connection suspends PLB repathing for a random duration
+> +	between 1x and 2x of this parameter. Randomness is added to avoid
+> +	concurrent rehashing of multiple TCP connections. This should be set
+> +	corresponding to the amount of time it takes to repair a failed link.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209030745.2198852-1-kuniyu%40google.com
