@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869824;
-	b=sbAr6ZwQTpTkkxPRR2XUnTv/QjPqoJnVnQjuBT/F0tGjD36cZ5XYdS/vi1y7Fu7p3Bfo
-	 QBxRGGSM6rJBkM+WwjteTyY7VGswJ/AZUzs8iQ/wfsteqe3UYKKAMBSlvWI7+dYVmOcqo
-	 hUmx+Wzd9IvxOxUkqkBAjhaq1s5om8lxZDLiOBn/B4M7VlhrR4+E3ysSoTUuH/M+C04Pi
-	 Mg5cYQ7z12fKTErw+x52XEdN5LDxgaIm+aF4lO85oSsSt9DzLk3fdlz3t4UxZZw3+uyIz
-	 qUtcxpQyQg/PCcNMyM34f6XzwOda5a1xXeemw7DvIJaeNBZdLFzyAYK00V5ZCK0ecrg==
+	t=1796869826;
+	b=DHdbWhRZEMqwz7BhUIjMnLVF/ai2Q8/lghKGweV9dNaYsLV8z+LSZyxa/Kykv8pzqUQf
+	 ypxNNn0mv2BGhLoE6Pqn/LDiz8CAKsR5/it91GRvRZud9mqU0kbaVbtgLg2DnieQR6A6S
+	 sL8nlxBWJYMceaqUqaczbmRZE8pe5S0mQGufDu+wRv89ZGwiKp7Jc0iKq31nxjMm0fJnu
+	 7njo1u4bz2KFfHLax/xIvPr66+ClHtwjtB5KHufDnEq9FeRbJwTJJyQI03ulv60iBw1DP
+	 CbHrnZV8oGx3EVQTnhAUV0ZqjKgLrEHOMHXxHxi+9Wddlvialz6SQ4bgIyvt5CDQuew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869826;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=i3Dlv8yOhFx/1MbeUIwZ6GApVimAX+sdXYK8KXYuuW8=;
-	b=izK7VQSJxfE0WzH17xRPOnxT72ORpmmj6mA6vOhOFccaiQp/CbgbfuE5RUvEbL7Og/9/
-	 hcFlY4Powg4IxZBxV3rpvgCQneranojLIkA7fzB1iHX5l0qxU7mcTDgPIPnqkA9MMQ8JK
-	 V0XGJ2JCPp2430Lx5DlNJn8asd6XrAuCCT9+XpkYZ/6UYYKLyCOqLQ0Pir4ckODsNIk9s
-	 DzMM8Ug7mz8CO0sl5sjrdJfdmqbrGq/GAeuuRhimbc8GFolgFro0TMmPV1NDtT95EjZaa
-	 +Uw3g6Is2geaLqIFloMTsVyxSv3SkVN0kgyrAWa/h+zS9uotpvj77+tjmBQ3MAtLDWA==
+	bh=OYe8tZ5wFfDj5l+pvb2mBYmoD8kq9E+vHpmx16o+3k8=;
+	b=CO6ICiLh8BkoujoBP8jcEUUhOs+/GZKIUKRE7yMQJjAkr7qFsFwloqp0ZZOWkGTg/NvC
+	 c+EtElnb/a7bFhz/+gADwGyuTr3RWe7WlFcgiTPaOsOkb7GOf0VDg7UekD2DN+MiIBFOC
+	 5RRHu0EXCbOSjeAhdYum57NZFwLaDLn2tZLcxdBeXnc1C3NaNXQf7Y6U1G4BqjaCQuG4u
+	 XVQI5URuAZqUFnF/oYV03yOYXEgU8QKhf0d9ZHAvhCiWjwJ5+fua5aj8LUe6Oyt54DiQX
+	 eKlVkdTatRgHea+J7bMtqD6H051jSl2RX/zcmtTopTtvZZZTWkWkf0ZmmazOjrfaXvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0YeYaJj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYMTnjoY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88458606A691
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2994606A69B;
+	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0YeYaJj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BB31F00A12;
-	Thu, 10 Dec 2026 02:30:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYMTnjoY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07B61F0092B;
+	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869824;
-	bh=i3Dlv8yOhFx/1MbeUIwZ6GApVimAX+sdXYK8KXYuuW8=;
+	s=k20260515; t=1796869825;
+	bh=OYe8tZ5wFfDj5l+pvb2mBYmoD8kq9E+vHpmx16o+3k8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=e0YeYaJj2h9p9shoaWwfnJRjS6kozMiDAL/wo9d7yEWbcs1pMhA2AEvvD9ojGmdfa
-	 sOt1D9cie1S0Xlkmqynhl9jRA2xSUDagnX52X6ue/Zm7TYNm81mrp0MsRiP+y0hLR2
-	 X20/VwqPO10ZEo/TPxWHhOBlq832UbVWPqfTnK/CXxRKaSW1DlIFT0Zv/tcwDbOT6K
-	 KDv6r6ajE85eAFagZFX4hRHAI9vPZysLbYnax7zQ/zRC3yj93nC3KChra2WuWEpj9U
-	 C6LWEt+Z0fiwkktAzLdDEluN9cD9yP6T5gnxKi+nhrSrp0JQtxs9rKXF6tSKwGGQeZ
-	 dhmv/BViex4+A==
+	b=BYMTnjoYsj4up/aa/2Yxy8Kwa36UFz33gMjo6tItqaNaq8coWYG9CwaDj9nMugVEA
+	 SuW9TjaXiQp6k6sMcdpeL9hpk/2+JJ9u3Xns4s8kKBbWDZnvKe8awRSd6/yAAU5DNe
+	 pGEGHRBxu2Q2JNFIQ4FOfugbJ6OOdFLSDj2mawh+xnmEkYO78MUP5HQQWgV1bILKwS
+	 /hjLeN+m8mupPsc2yQNLVYBOQebeC9OvL+r/UIhlwwWUnggAcIKSJKD1GboCx0Sj0W
+	 eY9peSOdA6OoggjxqR74xLldcp6kmcqOzqYMitJRGDAV3X25KKjD/uplNY9ZA7fv8L
+	 FrY5a/p/mBxKQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA2A380AA5D;
-	Thu, 10 Dec 2026 02:30:24 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BAE380AA5D;
+	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v1 net] tcp: Don't call fl6_update_dst() for non-NULL dst
- in
- inet6_csk_route_req().
+Subject: Re: [PATCH net-next v10 0/2] net: phy: dap8211r: add LED control
+ support
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686982264.2773679.181380779848065739.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:22 +0000
-References: <20261206235925.1399136-1-kuniyu@google.com>
-In-Reply-To: <20261206235925.1399136-1-kuniyu@google.com>
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- kuni1840@gmail.com, netdev@vger.kernel.org
+ <179686982415.2773679.4519638066241304779.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:24 +0000
+References: <20261205091933.3244976-1-a.shimko.dev@gmail.com>
+In-Reply-To: <20261205091933.3244976-1-a.shimko.dev@gmail.com>
+To: Artem Shimko <a.shimko.dev@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ netdev@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon,  7 Dec 2026 08:59:21 +0900 you wrote:
-> When Source Routing option is set, fl6_update_dst() overwrites
-> fl6->daddr with the next hop address and returns the original
-> final destination address.
+On Sat,  5 Dec 2026 12:19:29 +0300 you wrote:
+> Hello,
 > 
-> ip6_dst_lookup_flow() receives the final daddr and restores
-> fl6->daddr.
+> This series adds support for LEDs on the DAP8211R
+> Gigabit Ethernet PHY.
+> 
+> The first patch fixes mistakes in function comments about locking mdio.
+> The second patch introduces a small helper to write extended
+> registers, since the LED registers are accessed indirectly via
+> EXT_ADD/EXT_DATA and implements the four LED callbacks
+> required by the PHY library.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v1,net] tcp: Don't call fl6_update_dst() for non-NULL dst in inet6_csk_route_req().
-    https://git.kernel.org/netdev/net-next/c/b7b90487e6b4
+  - [net-next,v10,1/2] net: phy: dap8211r: fix kernel-doc comments for extended register helpers
+    https://git.kernel.org/netdev/net-next/c/84cac9e99f40
+  - [net-next,v10,2/2] net: phy: dap8211r: add PHY LED control support
+    https://git.kernel.org/netdev/net-next/c/770a908bb160
 
 You are awesome, thank you!
 -- 
