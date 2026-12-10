@@ -1,52 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922479;
-	b=ykEJQKYkyB2DlfmRz9TjrX0gDk9en7B8TdvRd+5OqX9sVPJR++Jf4MWXBrhqXpqj7iXr
-	 D4af9YON9r0jvp1dqxQVi0FBFRFc8qUeAKW/KDxx0w0oGC7pMcAB4Y0qWUoe/7qBJ3ZuY
-	 3ZMvKwZyeP8SICd6GcFk/YG8Eb8RvrknnhbcDcIcVGUOTpPHl5W1Tij/1cPtUHT3op4P7
-	 M/9g0hucl1ewudIYsR2CjMVQeQHVZwWnpItk3fRl6N1s9htPM6FoFl6vy6rudI9gnaz+R
-	 VaUxjm/aF/uRazWXjYNFRxSAKS7H+e7AlU7J9lSQSIW8XId7RCqWHab5w9hgfgoq0wg==
+	t=1796922485;
+	b=Udl+kXXp7W887Paz38elSMYg0cHZBy6QcHJ4UJdPX8ZCgY0Wiyqzr/FZWaSxgIWCL6DF
+	 iV5iPdKGmjspJn40gjj4liLgsPgI0Jd38le3r36F5pQ3CR1UHvvhrucUvQQprg8qDi7/d
+	 kp/jIozpTthqEbCCGsityGTNEEx6NJHidlW6s6CkHl/Njn5ajcIS1J4aOlCr3TFvwD+eq
+	 8+KXSroKi1h0DuVPeMAPKy37leWgwf9Kd4DFZoxuNpALUe0Jg9JTsmUDtmivN/8D68j2+
+	 cqJl3Gt9S7NBFcW/lI8IB+TAOcn64M1DE95BcVMYkhvcQxBjjrTO3KgMCmbC+cQXbkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922479;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rRGsKlJvnoH4Zi7NlZ3uU8SVY7kUFXYtYzsQSMEhN/w=;
-	b=xsa9JXMbT7WwlX6vHnqIhTnxZ+zJowz+TXDhghwJ6MSsulyer+GdtnDRZ56Ws+Z2B5de
-	 N4L62FyVfsnPQUBHwglY49ELzwejise1eAgxw01QW7OVHO5D9XnDzBGkg+V3HtyAmYrIU
-	 dKPzSNM/tk4fachPBvLaJDhHjDEmlddwDh4Y3/s/NztjOJChbCs7SJsEY8MGY0Zx06KAP
-	 S1okh/50ykmGi1xt2bQV+HKD53cA3eethiAlnayAzweVuIwIz60VN3NCg9FaYUI587r48
-	 aJu0fbaMSeV4OzIgTZmZthVvt61NgVeINTYynHZGj33cm3ySRBUErf67ppKGlP/ZaKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922485;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=o0hpHyf1FDW+G21vv+q0P/F82cRF/Ay2hst5fgrlWPA=;
+	b=egqnr4B6dEGItcB+EBe6x2TlvXW083WQu2pk+sNWxzayhP+gk3nWLQcNDvzvutp21Yu6
+	 wloskaFta/DOZ/3HFH8Chb9xrFwXj048wVb0RGvJGzFOQeoh5YEg0YZmDltg11pIgMXZs
+	 /pUkSuFqXAB/gDFmhclDIOYD3UQZGUQJV6pbUhuytn8mTfcPIZxezgKJNPk5kTyUWF5Iy
+	 tx2Wyb39bFhnsnSo8cP4/KjNcZAYga9dlWqugXlQgBjgEksgrQvEekqcmP5AeG9Ti4I6Z
+	 Md2b4NRzbEoxR8H0pt5vdzZi2F7TVl4aXfk0nWP47Ihg7FBbVxkAgyuECRduCwPECeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=jxhBKV2K;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzq6s0jk;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344D1606A31A;
-	Thu, 10 Dec 2026 17:07:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD699606A329
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD699606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=jxhBKV2K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796922475; bh=+Af80/AkjbQ7XexlE8cOEgYpFiDxkvQeUamOE+JyWSo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jxhBKV2Kkx5mCdahNcP6uktXEDWG2ta9tGtoMcQQvEKZODWzgcPv9wcU1iVvSsHM5
-	 am3/hGeVPi0ZljxwY0TQ/ChGZ3Usr5i9FgEhCpQu7XHfdJyftwvp+wKa5OuCgTJq22
-	 8z362Ljk8UTqvoM1wjmucyjryH1hl+9hcqsdGoRfCU/mPsiW7E6cy9yu0A8enrZ6b/
-	 mwcSK8cfwfggP/rmrQ93tekWaLwFFKfZ2KUnNS0i4VY5baAMv0ftWArV0g6aE+dJaE
-	 A4VvuhmYIg2qoh34V1SRGKWDqx7Nz9+Em/hJjdVcn+1/b8GHpcPyqZ5duAH32q5RyW
-	 5/HHjJlCnpkzw==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id A9C8744C0E30;
-	Thu, 10 Dec 2026 18:07:53 +0100 (CET)
-Message-ID: <a7d503b6-4c54-48e2-b3f8-79da6341fa30@corp.free.fr>
-Date: Thu, 10 Dec 2026 18:07:53 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzq6s0jk
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d60183f9so163634c88.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:08:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796922484; x=1797527284; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o0hpHyf1FDW+G21vv+q0P/F82cRF/Ay2hst5fgrlWPA=;
+        b=dzq6s0jk7DdVYxeU/JGz6jORjFYV8q9iF6+uWikQlXkaglPwtrl6jeiw2gcppPBiRA
+         hePvCDthpugMSStMopmFjlaM2+ECBCYDW3ELjzv0rM+g6yGRi+qu1EOFITzt5of0lhmB
+         LU8hKVA7dFMLLDmZxGvXiR47mlUZaA6Cfejn4Zg4A9LB9tBp8/4XK1HA+wFK/I/HBSFW
+         7rLfl8SMsMuvXntpcsXyOvJHISWP00m3WWj68t399KXn1iklFkfoFGx2vY6U1n/mo1aq
+         KUMaXFNsOAXWqgSZZJvoGwSzVEEwP94HjdhUkymrskkF1sEnBw9nb5l01vzQxETdBtLK
+         CLZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922484; x=1797527284;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o0hpHyf1FDW+G21vv+q0P/F82cRF/Ay2hst5fgrlWPA=;
+        b=vaIR2MhSaCncdki/XV0CR1ENcJLij8Sg601KN7sfsuEvBDqEEWp0KTsEeim31JjDhk
+         fxGhTvyb1+sTe+kNq25W+1ZEEwncLISj/OXzB2IL4QfLaP9PDSxAcIbRUYm7Sl9COFI8
+         OL1H1KgidJgyqHaRfl4kKuZKBXd5jUaJlVPxXKML77HG+EcdE/djlaj68vKUU+uiZhxd
+         lClV33+J/wVsKVBKeM+6FitrY54EyVb9fszkdMnl0MTFwwa9uQnCIZgqrkE7f7IDLT7a
+         R5K/KC0vTAq/1gKCKQVQ1mVPGQB921Jd0BlKBPBiLyRKd0CvjKL2qU7McZGjMmwmM7jw
+         Kvew==
+X-Gm-Message-State: AB4q+uFRWKJfM8LWlMbDZC2pOZEWyWpgEYaps6HqkiBMqqOKEGYOOyL6
+	K4OrFosg2FiON8Vphc74EsViVRFQRM01eGDcY2KN5Eca5t08JoPiXWVAKIRB1h2gdK4=
+X-Gm-Gg: AZFdTZcye5h5xjHI1HiePygJqUr4UVEXYBNsIcAK03v+M9JN+Up/33LIlrJMfD5IJd7
+	fE7e7V5/VJTeLAxuyIiS4u70HIuY+V8D3LjFMueCDI74JDKcY2Wr/JGSR2xgq0YYUGHeiTx08gZ
+	gS1TERQNsmpT+FPLvAUp+NzxbLxYdL/WdurKy+yv8ip4jLt3JPvCMDemeQ2F7wdflIYvTB1PyB4
+	q5Xm/r7DDvHPRMirIuONLt2VGCfgP/X9xFRJ7rqT4seF8UqG0RZ5UWXgGRaq/FNF9fnTDMBS7Ud
+	BANQ6NBg00SDvMlvXIG8f8YhMUd7TG6DUXlisPak/UI4aPGR5UkiIoTq3w15j6x505tuiNB1F36
+	GmyoHuNVPqFqdj88XpkzSdTWNu+TrdvtYjrieBVH9nYq7tb9IzcWpEICXeyvqpHBUS1VUqUp9hm
+	uvCmq956PdBoQJAoaepARsnnStZ9N8FZJpf/DjpBpH3ptuCfG8te7dZ+Pv6Q649crASPz8xRbWP
+	pW2EEmB8o4QnBbIynH47cgiyy7osz3xQ2/SJUf8Qhhycc2JrcwoRX/de8YN8Bz8x67CUJNRhOSV
+	oujjQW3JizQL8xvtzjklQ4LYkFZYcO+AZb61e6JZO/JSa88exwUZmCRVekUsGIMpG2HFsCuUILZ
+	BYTN/BNp5VkIir9Ji5a1BTGua7DhqB4k4DyCnkXGZ4A3LVS5bZQAAivK0+dUdRzbG+qlwESUB0/
+	0h1bC4MQ6Hhc+kYCtC3VWYLi/oBxNIWW/rD4ZQHUg=
+X-Received: by 2002:a05:693c:26c3:b0:386:240c:19dd with SMTP id 5a478bee46e88-389bc32f03emr5859883eec.9.1796922483748;
+        Thu, 10 Dec 2026 09:08:03 -0800 (PST)
+Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm19996419eec.25.2026.12.10.09.08.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 09:08:02 -0800 (PST)
+From: Ahmad Byagowi <ahmadexp@gmail.com>
+To: netdev@vger.kernel.org
+Cc: richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	jiri@resnulli.us,
+	arkadiusz.kubalewski@intel.com
+Subject: [PATCH net v9 1/8] ptp: ocp: serialize SMA routing across sysfs, PTP and DPLL
+Date: Thu, 10 Dec 2026 09:07:51 -0800
+Message-ID: <20261210170758.5783-2-ahmadexp@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210170758.5783-1-ahmadexp@gmail.com>
+References: <20261210170758.5783-1-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,86 +106,194 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
- queue steering
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Todd Freed <toddfreed@meta.com>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
- <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
- <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
- <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
- <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Matt,
+Connector direction, enable state and routing are shared by sysfs,
+PTP pin verification and DPLL. Individual register writes are
+protected by the MMIO spinlock, but that does not serialize a route
+change or a sysfs or DPLL reader's view of direction and registers.
 
-FYI: I will submit a v5 on monday or tuesday since Sashiko is starting 
-hitting me...
+Use a mutex in those SMA accessors and keep the spinlock inside the
+register accessors. Initialize the mutex before resources can use
+it and destroy it after the DPLL, sysfs and PTP callbacks have
+been removed. The debugfs summary is not a whole-card snapshot.
 
-+
-Alex
+Code review identified the locking gap. The missing SMA mutex
+destruction was identified in the review forwarded by Simon Horman.
+An out-of-tree host test uses the driver callbacks, controlled sysfs
+and DPLL interleaving and modeled registers. No card was tested.
 
+Fixes: 09eeb3aecc6c ("ptp_ocp: implement DPLL ops")
+Link: https://patchwork.kernel.org/comment/27445092/
+Link: https://patchwork.kernel.org/comment/27445189/
+Link: https://patchwork.kernel.org/comment/27456767/
+Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
+---
+ drivers/ptp/ptp_ocp.c | 65 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 48 insertions(+), 17 deletions(-)
 
-On 12/10/26 17:58, Matthieu Baerts wrote:
-> Hi Alex,
-> 
-> +cc: Todd
-> 
-> On 10/12/2026 16:54, Alexandre Cassen wrote:
->> Hello Matt,
->>
->> On 12/10/26 10:03, Matthieu Baerts wrote:
->>> ============================== 8< ==============================
->>> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower
->>> skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
->>> + tc filter show dev veth1 ingress pref 1
->>> filter protocol ip flower chain 0
->>> filter protocol ip flower chain 0 handle 0x65
->>>     eth_type ipv4
->>>     ip_proto udp
->>>     dst_port 2152
->>>     skip_hw
->>>     not_in_hw
->>>           action order 1: gact action drop
->>>            random type none pass val 0
->>>            index 1 ref 1 bind 1
->>> ============================== 8< ==============================
->>>
->>> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
->>> matching "gtpu_teid 256/0xf00"
->>
->> I think the test skips because the CI kernel does not have Todd's
->> patchset, while the CI tc has it. PSP v4 is in changes-requested, and
->> all the CI branches with my v4 were built without it, up to net-
->> next-2026-12-10--09-00.
-> 
-> Indeed, thank you for having checked! Probably best to have one
-> conflicting series at a time.
-> 
-> I just switched IPRoute2 to your version without Todd's one. Let's
-> re-add your patches to the test branches:
-> 
-> pw-bot: new
-> 
-> Cheers,
-> Matt
-
+diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
+index 625a85b2dc7e5..c5eaa014190c8 100644
+--- a/drivers/ptp/ptp_ocp.c
++++ b/drivers/ptp/ptp_ocp.c
+@@ -417,6 +417,7 @@ struct ptp_ocp {
+ 	u32			ts_window_adjust;
+ 	u64			fw_cap;
+ 	struct ptp_ocp_signal	signal[OCP_SIGNAL_NUM];
++	struct mutex		sma_lock; /* SMA routing and connector state */
+ 	struct ptp_ocp_sma_connector sma[OCP_SMA_NUM];
+ 	const struct ocp_sma_op *sma_op;
+ 	struct dpll_device *dpll;
+@@ -3382,18 +3383,23 @@ ptp_ocp_sma_show(struct ptp_ocp *bp, int sma_nr, char *buf,
+ {
+ 	struct ptp_ocp_sma_connector *sma = &bp->sma[sma_nr - 1];
+ 	const struct ocp_selector * const *tbl;
++	ssize_t len;
+ 	u32 val;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	tbl = bp->sma_op->tbl;
+ 	val = ptp_ocp_sma_get(bp, sma_nr) & SMA_SELECT_MASK;
+ 
+ 	if (sma->mode == SMA_MODE_IN) {
+ 		if (sma->disabled)
+ 			val = SMA_DISABLE;
+-		return ptp_ocp_show_inputs(tbl[0], val, buf, default_in_val);
++		len = ptp_ocp_show_inputs(tbl[0], val, buf, default_in_val);
++	} else {
++		len = ptp_ocp_show_output(tbl[1], val, buf, default_out_val);
+ 	}
++	mutex_unlock(&bp->sma_lock);
+ 
+-	return ptp_ocp_show_output(tbl[1], val, buf, default_out_val);
++	return len;
+ }
+ 
+ static ssize_t
+@@ -3433,6 +3439,7 @@ ptp_ocp_sma_store_val(struct ptp_ocp *bp, int val, enum ptp_ocp_sma_mode mode, i
+ {
+ 	struct ptp_ocp_sma_connector *sma = &bp->sma[sma_nr - 1];
+ 
++	lockdep_assert_held(&bp->sma_lock);
+ 	if (sma->fixed_dir && (mode != sma->mode || val & SMA_DISABLE))
+ 		return -EOPNOTSUPP;
+ 
+@@ -3473,11 +3480,13 @@ ptp_ocp_sma_store(struct ptp_ocp *bp, const char *buf, int sma_nr)
+ 	enum ptp_ocp_sma_mode mode;
+ 	int val;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	mode = sma->mode;
+ 	val = sma_parse_inputs(bp->sma_op->tbl, buf, &mode);
+-	if (val < 0)
+-		return val;
+-	return ptp_ocp_sma_store_val(bp, val, mode, sma_nr);
++	if (val >= 0)
++		val = ptp_ocp_sma_store_val(bp, val, mode, sma_nr);
++	mutex_unlock(&bp->sma_lock);
++	return val;
+ }
+ 
+ static ssize_t
+@@ -5788,6 +5797,7 @@ ptp_ocp_detach(struct ptp_ocp *bp)
+ 		clk_hw_unregister_fixed_rate(bp->i2c_clk);
+ 	if (bp->n_irqs)
+ 		pci_free_irq_vectors(bp->pdev);
++	mutex_destroy(&bp->sma_lock);
+ 	mutex_destroy(&bp->cpld_lock);
+ 	device_unregister(&bp->dev);
+ }
+@@ -5838,10 +5848,13 @@ static int ptp_ocp_dpll_direction_get(const struct dpll_pin *pin,
+ 				      struct netlink_ext_ack *extack)
+ {
+ 	struct ptp_ocp_sma_connector *sma = pin_priv;
++	struct ptp_ocp *bp = priv;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	*direction = sma->mode == SMA_MODE_IN ?
+ 				  DPLL_PIN_DIRECTION_INPUT :
+ 				  DPLL_PIN_DIRECTION_OUTPUT;
++	mutex_unlock(&bp->sma_lock);
+ 	return 0;
+ }
+ 
+@@ -5856,12 +5869,18 @@ static int ptp_ocp_dpll_direction_set(const struct dpll_pin *pin,
+ 	struct ptp_ocp *bp = dpll_priv;
+ 	enum ptp_ocp_sma_mode mode;
+ 	int sma_nr = (sma - bp->sma);
++	int err;
+ 
+-	if (sma->fixed_dir)
+-		return -EOPNOTSUPP;
+-	mode = direction == DPLL_PIN_DIRECTION_INPUT ?
+-			    SMA_MODE_IN : SMA_MODE_OUT;
+-	return ptp_ocp_sma_store_val(bp, 0, mode, sma_nr + 1);
++	mutex_lock(&bp->sma_lock);
++	if (sma->fixed_dir) {
++		err = -EOPNOTSUPP;
++	} else {
++		mode = direction == DPLL_PIN_DIRECTION_INPUT ?
++				    SMA_MODE_IN : SMA_MODE_OUT;
++		err = ptp_ocp_sma_store_val(bp, 0, mode, sma_nr + 1);
++	}
++	mutex_unlock(&bp->sma_lock);
++	return err;
+ }
+ 
+ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
+@@ -5874,16 +5893,25 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
+ 	struct ptp_ocp *bp = dpll_priv;
+ 	const struct ocp_selector *tbl;
+ 	int sma_nr = (sma - bp->sma);
++	int err = -EINVAL;
+ 	int i;
+ 
+-	if (sma->fixed_fcn)
+-		return -EOPNOTSUPP;
++	mutex_lock(&bp->sma_lock);
++	if (sma->fixed_fcn) {
++		err = -EOPNOTSUPP;
++		goto unlock;
++	}
+ 
+ 	tbl = bp->sma_op->tbl[sma->mode];
+-	for (i = 0; tbl[i].name; i++)
+-		if (tbl[i].frequency == frequency)
+-			return ptp_ocp_sma_store_val(bp, i, sma->mode, sma_nr + 1);
+-	return -EINVAL;
++	for (i = 0; tbl[i].name; i++) {
++		if (tbl[i].frequency != frequency)
++			continue;
++		err = ptp_ocp_sma_store_val(bp, i, sma->mode, sma_nr + 1);
++		break;
++	}
++unlock:
++	mutex_unlock(&bp->sma_lock);
++	return err;
+ }
+ 
+ static int ptp_ocp_dpll_frequency_get(const struct dpll_pin *pin,
+@@ -5899,8 +5927,10 @@ static int ptp_ocp_dpll_frequency_get(const struct dpll_pin *pin,
+ 	u32 val;
+ 	int i;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	val = bp->sma_op->get(bp, sma_nr + 1);
+ 	tbl = bp->sma_op->tbl[sma->mode];
++	mutex_unlock(&bp->sma_lock);
+ 	for (i = 0; tbl[i].name; i++)
+ 		if (val == tbl[i].value) {
+ 			*frequency = tbl[i].frequency;
+@@ -5977,10 +6007,11 @@ ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto out_disable;
+ 
+ 	/* Before the first error path that calls ptp_ocp_detach(), so
+-	 * mutex_destroy() runs on an initialised mutex, and before
++	 * mutex_destroy() runs on initialised mutexes, and before
+ 	 * ptp_ocp_register_resources(), so this sentinel cannot overwrite an
+ 	 * adapter number the i2c notifier stores during registration.
+ 	 */
++	mutex_init(&bp->sma_lock);
+ 	mutex_init(&bp->cpld_lock);
+ 	spin_lock_init(&bp->cpld_adap_lock);
+ 	bp->cpld_i2c_adap_nr = -1;
