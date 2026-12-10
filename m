@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897713;
-	b=tuBCAwyclMj8Rxi0iLiZixi+8qYE1A9jO5L5zaT4fME+JyHes5YONJyjXjJWypM/BMeN
-	 VPpbpbK5mWPTw11mbdKvfUyqtwm1R/1iblqI146YCEBm4oCxQ9UZBVbhSGRT1HJJGPDiD
-	 7u7+bOZ3mTZ1cPPqUF41d/hApTf0lEoBuWLUBkDJd6A5+j+f15ZibyBxrrpAPxrTvE7+6
-	 21cFnZEU2FoE5Y4bEI/x8CB0dPV7Y0cqMEBDWWpjtKS/pi7ZX643S3lO7g3Qsz72skoQ4
-	 xApP6z4TCt52BQHP05VYbgmOCv2DBsg5ndXJWh14Qi2ixeiggjpygnYRmmsCwaWaFUQ==
+	t=1796897804;
+	b=v5BBlUa/EPIl92EDlB4DjebTdv4smDkIumawuRx/O24XIpcS8/5VtKEsvI4eIdkPRE93
+	 orYYBVs/yzgE7a2lvOVTPdtaVM/rFI9FFP0jmu72hR+Tuy57ugGCQp7THn8JnA7CMrKqg
+	 Nps4+Jb/Izlm0KrPBcnR6nQMz6MFYWR+jJ4D7nFF06eOIH5aAuqSF0gdHkM6gP3EX+KqM
+	 SmZ79JZWZw3RuQLk8aUuTf2FK6SYjnw3TIjdBIERJMvZkNognBvkPWdT2Kgw2W9oAVNkQ
+	 Zm5kQRYd+1emOPVRsw36s/kAjDbfzrjzRDRXZuT5w8L/ak8y9mFbLTF4Fba/7HgfL7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897713;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897804;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9RTUeBa5KgaJzKiOULP00pRJsMa0vWBCt1LOPUWLjsk=;
-	b=eiYSlMpegfCssX2fBnir4rMlaIcJYnWF1x3p45Vvl+ZfeQsuoJBMDzQwnnw4lZMi5REy
-	 2JUBJfhgyvDzMzn9eVmG4hUHT8Pux9Vx3+59Dz4aFm8HY43X0juDhdrenYOAUGhank3g1
-	 fD/+pODxOLSNgvMZatRAA6hi5yiAxhq5u/5V9oCVTh/6XRxVhc+3QXJmN+r+v24JkkhUm
-	 Q875MP7iupHkM3r3W8rkXsagkMJdQeHwCrSz8F97oHLTiev5qEzk+nmKjArAE7x4uzchj
-	 DwgcdFsyHx/b4NEHEmyrzB0z1MPCqBgculELv+1hMG7oJJeKDlhzvJA/n5hqz1SHPWA==
+	bh=bTDlygWF+MXtno5I6eMnAIoPYeVaC9u+wzz5q+rzOQY=;
+	b=mxEb3LEffaBkf67VhC2F7EES70XrEVV5T1LhLN1gO4cmvaDA3ztBCy8nBLigbgiYfWLv
+	 jUY3VwRtWuTh6Jgu73igsKH4oOvtJiZoCwiJwQipRhHZUG6j8BeRyGldngs/wvWZT5qjU
+	 Oz20zEtLIpnoYYryexO5TOKTXIiLEv/KS1Len8Psgapat1NwNkMb+EASBR1fYxQaWMZWr
+	 Bz1liiJL0vsyyTaezBkkYJHcxQ1jt+RFbWjzJyx5wpmGBkWuqjArd06ONAVULCUctwIU0
+	 yqmVMCTjaIuSxt5o6LkURZ5vTceTud7lfyHw2wXpIQcWAdVtJWf2G8UmW4m0mTVdP6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NTu2WLuN;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xzj6Vlh7;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9814D606A697
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9814D606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28470606A698
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28470606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NTu2WLuN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xzj6Vlh7
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f1a4443407so10245585ad.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:16:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796897711; x=1828433711;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=9RTUeBa5KgaJzKiOULP00pRJsMa0vWBCt1LOPUWLjsk=;
-  b=NTu2WLuN2PbIE7C/8Q4Gn3MJYhEsVYCzCtnSa1t3555rbgUtEgC4mbaY
-   uaTarHDk8q961RJTEk4JJSZC5LqmaKhqi44z6TaKOvkhLVw0qQIiPr27c
-   HOZEivQGLVHvdJ4CevDJZjwU3Gl2AalUcSZb53ZRqn4dsK7QfgPMiIghU
-   K6EIa8pi6Jr8h8eGKFIA8COnddQoK2736s6MYjQpyRMOwDcj5JiOUPzKn
-   yoTl9gp1b0wpM1BQ0Cu4J8ely85gdcsVJXOE6xkaZ2xMuP+lV/pTh8q4f
-   xTkzvn7HjY8oJKpPqFEH6980kyjajII4FPcUwUPEQdQYeZ7qrbUOFCLpx
-   Q==;
-X-CSE-ConnectionGUID: d5Wb3IKoQmW1kIKNrIBdxQ==
-X-CSE-MsgGUID: 5aWe1IKrTIK4pOdZz6++Dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5799491"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5799491"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:15:10 -0800
-X-CSE-ConnectionGUID: 3zdU8QspRYi2XUbQ6ISHMQ==
-X-CSE-MsgGUID: EEVWW9JnQ1uwdyOFbyg0CA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15571658"
-Received: from os-delivery.igk.intel.com ([10.123.220.24])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:15:08 -0800
-From: Karen Ostrowska <karen.ostrowska@intel.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com
-Subject: [PATCH iwl-net] ice: restore AQ-based Rx LLDP rule after reset
-Date: Thu, 10 Dec 2026 11:15:00 +0100
-Message-ID: <20261210101501.1314320-1-karen.ostrowska@intel.com>
-X-Mailer: git-send-email 2.50.1
+        d=gmail.com; s=20260707; t=1796897802; x=1797502602; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bTDlygWF+MXtno5I6eMnAIoPYeVaC9u+wzz5q+rzOQY=;
+        b=xzj6Vlh7ghOUBe7EQ+cAmdxeJkdG/f3ZhybZKd6QRhdZTIp0LB0b6ITKu+YZpMFrFh
+         MDBGUD5XCD1xIeijWStvY3ZrJ49lLCypG3L8XWjta+0B+yancUJWfS59XUoJk5WnagEt
+         QVJ9nMtJDQ1UnxuvBoausYOECqEy23L7UGopBJML4VOMIWmagW9n7y3G8eBRRzH6Lxl6
+         ksQbWO3S6yKbviOenvdF/F3fmu6qXse2D9S1vQ4mw77vbpCisPwzcoeiFbrWykui9cNt
+         jg1LJoPOmdlZfx5Kn6yjz1SCUM+8X7xbx/v0LWQCjlpfBnhXp9BMG/Bk5xT9N5rqHgwW
+         YxeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897802; x=1797502602;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bTDlygWF+MXtno5I6eMnAIoPYeVaC9u+wzz5q+rzOQY=;
+        b=UHd022a8+r04AleJl4cW63V5JrwzbdMjAAFJS5lpXI8qpvF4po0MZ/zmTg8QJE2FMn
+         Ahx3ZC1lH8+dzc8Lvt9HU/OJTImA9wDLl8hHN6gVFSIuPuG5BTrU42RKhyRssLbsoHRy
+         dT3/8XCLq8KTvhVz4JXzdadeEP+alhUNsKvXOsV9dHtqN3NSCBlfFrx3aP7MvcJ4TRJH
+         /f7nJtwBpMH7TFnidDZObUyW3nwtEzhN9xYk2fBujqPbPBW8iQ22Y8sWt4txVI7JGDDC
+         Cj5njbaNuKvJrqm4zghL+6Ap/6wEQ+X45+hECZGhOljQWtkOjwZtETJlt1b4lPAJVvBn
+         B7Ng==
+X-Gm-Message-State: AB4q+uH6iYjZkf3T6j1JHP+bIp2NQWmKQVkpaEr+am0K98EMBA1VwlJg
+	sbOT/zeqXY3cEv7WDWAzenvkP9PRjz3RrtObXTf8+Hwt4kwIyLOHqAn9R64/y7iL
+X-Gm-Gg: AZFdTZcR1eeerDbCbikTET9mjy/mZ3T4Q7DF/BxmiM71qx/dkNEjx+pvWKk6GSE5Tqh
+	wzny+QDzOQvdurALcLmgk4JcbBQMkP8PMiYrMsN4qR0bK9jPJ/fKM07UEgvfRbadqnp8947nziM
+	gYq86J1Sn+8H1C08Pdu8BH1uyT6m7qgVqsOeAh42jefWWJbu6ki7J2hMVO2K2lg7cLq/fU9epkz
+	ZjN4Bwdqk2oqUxc4QCkBZ5NH/cbWB8LdcIwvCX+XHMLLK3Kby5k4xfdItX9ie5uR2eOfGAuX5s7
+	fVMr6sxkssk0wwihfYvfwghPWg+B9N+h5DAeSfqrSH1rVIk/4EakY6ZaWq0XUs3bGNbI1dMmoXD
+	FXCaL0sayMp1KMNWgc3Kat0GsbkWq5zKFJ5+gq2ooTNjQwlMMeer4bHA7+7A48Tmp8Xgx3N+InN
+	DOiW6bT3Om+6vqTRaflz1jnv8qb7KIzSra3XTvYmlxHIJmF7F8o3eMd5i2xqFhVsjAdEfRRKo6G
+	rEcI1l+sPtaOznyoJcwHbN9WZZwUZqjm4tYR/5OnvGAlg2nYz4+8r4j5e/u6+M5URLTggRqk/4d
+	de/zz+62BGUqibjwBDZYEoeLgwZXHSaKmr1Eh2tN
+X-Received: by 2002:a17:903:38c4:b0:2e9:5714:608b with SMTP id d9443c01a7336-2f42c587a55mr60340855ad.34.1796897802284;
+        Thu, 10 Dec 2026 02:16:42 -0800 (PST)
+Received: from hjkim.. ([114.29.144.232])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3347a3sm36586825ad.1.2026.12.10.02.16.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:16:41 -0800 (PST)
+From: Hyunjun Kim <rlaguswns901@gmail.com>
+To: netdev@vger.kernel.org
+Cc: jk@codeconstruct.com.au,
+	matt@codeconstruct.com.au,
+	Hyunjun Kim <rlaguswns901@gmail.com>
+Subject: [PATCH net v2] net: mctp: propagate local route creation errors
+Date: Thu, 10 Dec 2026 10:16:17 +0000
+Message-ID: <20261210101617.40182-1-rlaguswns901@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,144 +95,178 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Rx LLDP rule added via the LLDP filter control AQ command (used when
-the generic filter cannot be added) is not part of the switch filter
-replay, so it is lost on any reset handled by ice_rebuild(). Until the
-driver is reloaded, LLDP frames are no longer delivered to the host (SW
-DCBX, host LLDP agents), and removing the rule on driver unload or when
-the FW LLDP agent is enabled fails:
+RTM_NEWADDR can return success and leave an EID without a local route
+if route allocation fails. Prepare the route before installing the
+address and publish it afterward.
 
-  ice 0000:b1:00.0: Failed to remove Rx LLDP rule on VSI 12 error: -5
+Found during a Codex-assisted code review and reproduced in QEMU using
+a test-only hook to inject -ENOMEM during local route allocation.
+Codex also assisted with implementation and validation.
 
-ICE_FLAG_LLDP_AQ_FLTR cannot tell whether a VSI has such a rule, as it
-is PF-wide and may be set by a VF VSI. Track it per VSI instead, use it
-to pick the removal method, and re-add the rule on the PF VSI after it
-is rebuilt, under RTNL as the DCB rebuild does. VF VSIs need no restore
-after a PF reset: their rule follows the VF's LLDP MAC filters, which are
-re-added by the VF, so only clear their bit. A single VF reset keeps the
-HW VSI and the rule, so remove the rule there before the VF re-adds it.
+With the fix, RTM_NEWADDR returned -ENOMEM and left the address and
+route tables unchanged. A normal MCTP request/reply also passed in QEMU.
 
-The bit is only changed when the AQ command succeeds, so a failed delete
-on a VF VSI is retried on the next VF reset. On the PF VSI the bit is
-cleared after a reset, which drops the rule, and set again only if the
-rule is re-added; this is skipped while the FW LLDP agent is running.
-The bit is also cleared after the PF reset done on devlink reinit. On
-VF VSIs it is only changed under the VF's cfg_lock.
-
-Fixes: 34295a3696fb ("ice: implement new LLDP filter command")
-Fixes: 4d5a1c4e6d49 ("ice: do not add LLDP-specific filter if not necessary")
-Signed-off-by: Karen Ostrowska <karen.ostrowska@intel.com>
+Fixes: 889b7da23abf ("mctp: Add initial routing framework")
+Signed-off-by: Hyunjun Kim <rlaguswns901@gmail.com>
 ---
- drivers/net/ethernet/intel/ice/devlink/devlink.c |  2 ++
- drivers/net/ethernet/intel/ice/ice.h             |  1 +
- drivers/net/ethernet/intel/ice/ice_lib.c         | 14 +++++++++++---
- drivers/net/ethernet/intel/ice/ice_main.c        |  7 +++++++
- drivers/net/ethernet/intel/ice/ice_vf_lib.c      |  7 +++++++
- 5 files changed, 28 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 72d8d1e5ed09..bbf8acb47a41 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -462,6 +462,8 @@ static void ice_devlink_reinit_down(struct ice_pf *pf)
- 	ice_deinit_pf(pf);
- 	ice_deinit_hw(&pf->hw);
- 	ice_deinit_dev(pf);
-+	/* The PFR in ice_deinit_dev() dropped the AQ-based Rx LLDP rule */
-+	clear_bit(ICE_VSI_RX_LLDP_AQ, ice_get_main_vsi(pf)->state);
+Changes in v2:
+- Prepare and validate the route before installing the EID.
+- Publish the route after installing the EID so it is available as a
+  source address when the receive path can see the new route.
+
+ include/net/mctp.h |  4 +++-
+ net/mctp/device.c  | 11 ++++++++++-
+ net/mctp/route.c   | 46 ++++++++++++++++++++++++++++++----------------
+ 3 files changed, 43 insertions(+), 18 deletions(-)
+
+diff --git a/include/net/mctp.h b/include/net/mctp.h
+index d8bf90741..604462ceb 100644
+--- a/include/net/mctp.h
++++ b/include/net/mctp.h
+@@ -304,7 +304,9 @@ struct mctp_sk_key *mctp_alloc_local_tag(struct mctp_sock *msk,
+ /* routing <--> device interface */
+ unsigned int mctp_default_net(struct net *net);
+ int mctp_default_net_set(struct net *net, unsigned int index);
+-int mctp_route_add_local(struct mctp_dev *mdev, mctp_eid_t addr);
++int mctp_route_prepare_local(struct mctp_dev *mdev, mctp_eid_t addr,
++			     struct mctp_route **rtp);
++void mctp_route_publish(struct net *net, struct mctp_route *rt);
+ int mctp_route_remove_local(struct mctp_dev *mdev, mctp_eid_t addr);
+ void mctp_route_remove_dev(struct mctp_dev *mdev);
+ 
+diff --git a/net/mctp/device.c b/net/mctp/device.c
+index 9f76ff092..d73b66207 100644
+--- a/net/mctp/device.c
++++ b/net/mctp/device.c
+@@ -185,6 +185,7 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+ {
+ 	struct net *net = sock_net(skb->sk);
+ 	struct nlattr *tb[IFA_MAX + 1];
++	struct mctp_route *rt = NULL;
+ 	struct net_device *dev;
+ 	struct mctp_addr *addr;
+ 	struct mctp_dev *mdev;
+@@ -229,16 +230,24 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
+ 	tmp_addrs[mdev->num_addrs] = addr->s_addr;
+ 
++	rc = mctp_route_prepare_local(mdev, addr->s_addr, &rt);
++	if (rc && rc != -EEXIST) {
++		kfree(tmp_addrs);
++		return rc;
++	}
++
+ 	/* Lock to write */
+ 	spin_lock_irqsave(&mdev->addrs_lock, flags);
+ 	mdev->num_addrs++;
+ 	swap(mdev->addrs, tmp_addrs);
+ 	spin_unlock_irqrestore(&mdev->addrs_lock, flags);
+ 
++	if (rt)
++		mctp_route_publish(net, rt);
++
+ 	kfree(tmp_addrs);
+ 
+ 	mctp_addr_notify(mdev, addr->s_addr, RTM_NEWADDR, skb, nlh);
+-	mctp_route_add_local(mdev, addr->s_addr);
+ 
+ 	return 0;
  }
+diff --git a/net/mctp/route.c b/net/mctp/route.c
+index 96fd75ea7..7d07ab68a 100644
+--- a/net/mctp/route.c
++++ b/net/mctp/route.c
+@@ -1207,19 +1207,12 @@ int mctp_local_output(struct sock *sk, struct mctp_dst *dst,
  
- /**
-diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index ac52437dd55e..cc5c52e7a744 100644
---- a/drivers/net/ethernet/intel/ice/ice.h
-+++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -322,6 +322,7 @@ enum ice_vsi_state {
- 	ICE_VSI_MMAC_FLTR_CHANGED,
- 	ICE_VSI_PROMISC_CHANGED,
- 	ICE_VSI_REBUILD_PENDING,
-+	ICE_VSI_RX_LLDP_AQ,		/* Rx LLDP rule installed via AQ */
- 	ICE_VSI_STATE_NBITS		/* must be last */
- };
+ /* route management */
  
-diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
-index 024d93c64aa9..1240f3af40bd 100644
---- a/drivers/net/ethernet/intel/ice/ice_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_lib.c
-@@ -2176,7 +2176,14 @@ void ice_vsi_cfg_sw_lldp(struct ice_vsi *vsi, bool tx, bool create)
- 		status = eth_fltr(vsi, ETH_P_LLDP, ICE_FLTR_TX,
- 				  ICE_DROP_PACKET);
- 	} else {
--		if (!test_bit(ICE_FLAG_LLDP_AQ_FLTR, pf->flags)) {
-+		bool use_aq;
+-/* mctp_route_add(): Add the provided route, previously allocated via
+- * mctp_route_alloc(). On success, takes ownership of @rt, which includes a
+- * hold on rt->dev for usage in the route table. On failure a caller will want
+- * to mctp_route_release().
+- *
+- * We expect that the caller has set rt->type, rt->dst_type, rt->min, rt->max,
+- * rt->mtu and either rt->dev (with a reference held appropriately) or
+- * rt->gateway. Other fields will be populated.
+- */
+-static int mctp_route_add(struct net *net, struct mctp_route *rt)
++static int mctp_route_validate(struct net *net, struct mctp_route *rt)
+ {
+ 	struct mctp_route *ert;
+ 
++	ASSERT_RTNL();
 +
-+		if (create)
-+			use_aq = test_bit(ICE_FLAG_LLDP_AQ_FLTR, pf->flags);
-+		else
-+			use_aq = test_bit(ICE_VSI_RX_LLDP_AQ, vsi->state);
-+
-+		if (!use_aq) {
- 			status = eth_fltr(vsi, ETH_P_LLDP, ICE_FLTR_RX,
- 					  ICE_FWD_TO_VSI);
- 			if (!status || !create)
-@@ -2188,9 +2195,10 @@ void ice_vsi_cfg_sw_lldp(struct ice_vsi *vsi, bool tx, bool create)
- 		}
- 
- 		status = ice_lldp_fltr_add_remove(&pf->hw, vsi, create);
--		if (!status)
-+		if (!status) {
- 			set_bit(ICE_FLAG_LLDP_AQ_FLTR, pf->flags);
--
-+			assign_bit(ICE_VSI_RX_LLDP_AQ, vsi->state, create);
-+		}
- 	}
- 
- report:
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 154d24bbf850..73f2cc912505 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -7789,6 +7789,13 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
- 		goto err_vsi_rebuild;
- 	}
- 
-+	/* The AQ-based Rx LLDP rule is not covered by switch filter replay */
-+	rtnl_lock();
-+	if (vsi && test_and_clear_bit(ICE_VSI_RX_LLDP_AQ, vsi->state) &&
-+	    !test_bit(ICE_FLAG_FW_LLDP_AGENT, pf->flags))
-+		ice_vsi_cfg_sw_lldp(vsi, false, true);
-+	rtnl_unlock();
-+
- 	if (reset_type == ICE_RESET_PFR) {
- 		err = ice_rebuild_channels(pf);
- 		if (err) {
-diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib.c b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
-index b91eec0adf51..2be3a38d89fb 100644
---- a/drivers/net/ethernet/intel/ice/ice_vf_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
-@@ -268,6 +268,10 @@ static int ice_vf_reconfig_vsi(struct ice_vf *vf)
- 
- 	vsi->flags = ICE_VSI_FLAG_NO_INIT;
- 
-+	/* The HW VSI is kept, and with it the AQ-based Rx LLDP rule */
-+	if (test_bit(ICE_VSI_RX_LLDP_AQ, vsi->state))
-+		ice_vsi_cfg_sw_lldp(vsi, false, false);
-+
- 	ice_vsi_decfg(vsi);
- 	ice_fltr_remove_all(vsi);
- 
-@@ -299,6 +303,9 @@ static int ice_vf_rebuild_vsi(struct ice_vf *vf)
- 	if (WARN_ON(!vsi))
+ 	if (!mctp_address_unicast(rt->min) || !mctp_address_unicast(rt->max))
  		return -EINVAL;
  
-+	/* The PF reset dropped the AQ-based Rx LLDP rule */
-+	clear_bit(ICE_VSI_RX_LLDP_AQ, vsi->state);
+@@ -1240,8 +1233,6 @@ static int mctp_route_add(struct net *net, struct mctp_route *rt)
+ 		return -EINVAL;
+ 	}
+ 
+-	ASSERT_RTNL();
+-
+ 	/* Prevent duplicate identical routes. */
+ 	list_for_each_entry(ert, &net->mctp.routes, list) {
+ 		if (mctp_rt_compare_exact(rt, ert)) {
+@@ -1249,8 +1240,26 @@ static int mctp_route_add(struct net *net, struct mctp_route *rt)
+ 		}
+ 	}
+ 
++	return 0;
++}
 +
- 	if (ice_vsi_rebuild(vsi, ICE_VSI_FLAG_INIT)) {
- 		dev_err(ice_pf_to_dev(pf), "failed to rebuild VF %d VSI\n",
- 			vf->vf_id);
++/* Take ownership of a route validated in the same RTNL critical section. */
++void mctp_route_publish(struct net *net, struct mctp_route *rt)
++{
++	ASSERT_RTNL();
+ 	list_add_rcu(&rt->list, &net->mctp.routes);
++}
+ 
++/* On failure, the caller retains ownership of the route. */
++static int mctp_route_add(struct net *net, struct mctp_route *rt)
++{
++	int rc;
++
++	rc = mctp_route_validate(net, rt);
++	if (rc)
++		return rc;
++
++	mctp_route_publish(net, rt);
+ 	return 0;
+ }
+ 
+@@ -1284,7 +1293,9 @@ static int mctp_route_remove(struct net *net, unsigned int netid,
+ 	return dropped ? 0 : -ENOENT;
+ }
+ 
+-int mctp_route_add_local(struct mctp_dev *mdev, mctp_eid_t addr)
++/* On success, return an unpublished route to be published under RTNL. */
++int mctp_route_prepare_local(struct mctp_dev *mdev, mctp_eid_t addr,
++			     struct mctp_route **rtp)
+ {
+ 	struct mctp_route *rt;
+ 	int rc;
+@@ -1301,11 +1312,14 @@ int mctp_route_add_local(struct mctp_dev *mdev, mctp_eid_t addr)
+ 
+ 	mctp_dev_hold(rt->dev);
+ 
+-	rc = mctp_route_add(dev_net(mdev->dev), rt);
+-	if (rc)
++	rc = mctp_route_validate(dev_net(mdev->dev), rt);
++	if (rc) {
+ 		mctp_route_release(rt);
++		return rc;
++	}
+ 
+-	return rc;
++	*rtp = rt;
++	return 0;
+ }
+ 
+ int mctp_route_remove_local(struct mctp_dev *mdev, mctp_eid_t addr)
 
-base-commit: 7ad4176ddca210b59bed4534a05e3b6aff6728ce
+base-commit: 57aa721e12cd829037ac5390f882fca0082d87d0
 -- 
-2.50.1
+2.43.0
 
