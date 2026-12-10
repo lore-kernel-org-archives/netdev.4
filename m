@@ -1,67 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868353;
-	b=4lTHJBtD0OBrJ6IulFWn7l4AODHI/Et6xt9VjGn0Uvl/8VZSgHrrQFLJ/V3LOXwP/x6H
-	 w10UGQgO6emR/TagFafX/LWounmpEqRg6JprCM0Kei50YoM3FEp28mRPgBB5QyZ7sZhZb
-	 SsSGKhjldXT+5Y3a2LaCTQGYxcQot5+idtW8winqEfMHtXm+FzIJ5lxzIhfur5EMd+At4
-	 Os1QYfaErPhn8j7jRYui7jLDGzzNisfcTG2uQJz+kcMlqn5K1POHhemwCN1jfH42Orc0h
-	 D9TeaeY0/9Quht47632sHFlnQgf0m40NwL9VCLSMS+cgCKRO1M7D5x+BsCyAyIc+s2g==
+	t=1796868420;
+	b=jnEhUSN4qs3fnTS0dKOqpqbgWB9FuTmjFVMnma+iSKBIQ1+U1LyHYrVJj1IrGCoC2tMs
+	 fVnI6nrFGpZ+uUmswnh1orpZyLmJa+Wv28js1txCgWpj/nvfxT+IYjrvnUpT3DnkMldol
+	 bv6yYd4bWqxkKMtE4IsJwYMJdh2JxnFkWFthO4bEghCLfALGP+KOmwXF6z09xyK/Y+AOr
+	 awCBsej8icWBuk7is5tKiYe8MjKJnh/CD9yLWIWbqdh2U45M68u6D0djf2lpKsgf4YHVk
+	 EU5/OfANTKS+NpcJ5mRdA/lUftnFWxJ9C48xj7pSXoSO8e+GIWAEsPsap0O88DB4RIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868353;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bn/ZaCSKVh7LO+2K5qEdEvR0hEerZLJ/egIKIi3nQdw=;
-	b=T7Bpm9mpR4wYozdWu5WJTtF2KsZn3sNlwHFmM8ZafOs8YToLkX4EQeTfJ0CvqWBEdL5E
-	 xQhXsRavAbYzMM7IOhSxw2qWqZZhKsVfu59Skwx6l3fG2M69BdW/jxtncMkYVGVB050Iz
-	 oL3PZtzITjlmfaPH8+8TOYkOBCCdRhlkeOupcM1otLtmr0zIAgqOpuqS8Dje/Jp9VXfq8
-	 2YOuS5W2WvF3NgZUzUhc82yc9YXZe/siHoHqCtrteuOuSQT+Lf7kvoaPtam9r+PV7elr/
-	 v73LcATCZrbXTxcuSvaAu7LptBTXQ6Eb63ApvQ56GWCQdO6dPjnaYcA4t2YoalFZ5/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868420;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=kY5qMM6UlycZ0W5v26fzRwxQfpxHxvqenZW6hWAFHIg=;
+	b=0NlMQgnu3y+DQcsvdKAMxOjkiTQdSBFqtwV9XidwXzLDyN9V/1blUGZTikxbM12KEmU0
+	 0qf0OQY+in2I64cabp006IWVxjl6+70/1Za8lU1rOzIgfQDlnZYocJEiB3xMOhTqPrRdx
+	 77QXGQXqI6fMnbnOHwLaunojRLQ+CHWXgJMfaPV3KlzENub+TuLBkBxLw61bz11R13faw
+	 nPwKJ0nHbsxZygUJJSk5iu7vzdoiKIiLUfHUEQP3nJDzTyuSDvHiSMvaEgRo9960uoK3N
+	 WUxjwdHL2g5ND4CEJTCQej6jZMrUF7CHlBaXzC4etyNiJkKgiWIbVo4OUNOB3Vvinyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUbc+wy9;
-	arc=none smtp.remote-ip=91.218.175.26
-Received: from mta0.migadu.com (out-26.mta0.migadu.com [91.218.175.26])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PagUP6Ah;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB51606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:05:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB51606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EFA606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:06:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3EFA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUbc+wy9
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vG9Ftt76RZKpTdGCKEDDuZf6R1u4ZyulfG1l4Gg1NkM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796868349; v=1; x=1797473149;
- b=uUbc+wy9OSvXo09+TIS4wQhdchlzJwT0QXRZlpqSvphb89lmn4M53f/m9xHT55hrwPy2waht
- 7XjB5W9bVjhFrktaQYCDRHovouvIyYHokLcSPWrRhQcg6ugedYSEPU+Ne84SVU9CQlMkZWWRHBL
- m0cAiCIfHMBUfzT8IXofIHDY=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 41257967eda10627;
-	Thu, 10 Dec 2026 02:05:49 +0000
-X-Mizu-Trace-ID: 41257967eda10627
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 10:05:39 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Yuyang Huang <yuyanghuang@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	David Ahern <dsahern@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next 2/2] selftests: net: test address dumps when a
- device goes away
-Message-ID: <axoI8y8kjEuwTJIT@fedora>
-References: <20261209072757.564319-1-yuyanghuang@google.com>
- <20261209072757.564319-3-yuyanghuang@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PagUP6Ah
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dd642509so34380476d6.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 18:06:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796868419; x=1797473219; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kY5qMM6UlycZ0W5v26fzRwxQfpxHxvqenZW6hWAFHIg=;
+        b=PagUP6Ahryjz6oDhgtDRWREmDJRBxf/oRQ+KG4NK2/UCOP/lKAiVV3sZ5QX5UyTKBY
+         IQ9mjsm9rPAkNEynX9qV4gpu2H65uKBZ9ivCUGX6NUhjlWRX3Zcq17X9dQ2I9blCYW1E
+         /nCI9Yu9/61BAI+oFvDq1OcsxfUEog/aDTdTygWpzoZFbYdxUo2EDEJF9ywGWv/wGIDs
+         mgFJG1hCvKVmhdELKqOj84W00Tl1njbn56DcaLb3dHtv/0kXYBe1NoWSuahP5Ipt5uLE
+         MIHvkf9UQWgTGBAf0oN5P++fiqM2XE8FTnCKuEWGX/VKPWBxe0gRkpPzfegkB4AaYUBp
+         cbnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796868419; x=1797473219;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kY5qMM6UlycZ0W5v26fzRwxQfpxHxvqenZW6hWAFHIg=;
+        b=PCW9RWJLwPFlBGqbbADiTcmgajCxM65v3R2fPdEuRTz9z58zJ6tvZPDf/1vrTS443T
+         lWwg0d1NXnemapD5udPCTUA4vBJQdwr0CpmtgRsOdEtae0uvkF9gab4unTzKzGkHXp1F
+         6G5n0xtv/8GHWbZJYZtPyBaDhpMS8u6gVNlv/eqNpDrKwzLm/Z/yzUivANIQunK7NAod
+         uyuCnhKVrrpBaXpv4WDvhhvpqm4iKuj5BWMrJHQQ0fKmrYvAVlS7WOVrMS5WxYN+H2cy
+         PMBOVA2XWQeE0LPMKrUpaVjEWDICF35xu2ltoBbnwYSg80gQ/I+uBPm7GLKyR385tWEC
+         0/4w==
+X-Gm-Message-State: AB4q+uFGfOW7+BeCKFQIpIOU3k0HPU4eGQ8drShA9jvVq6buA0QTKnw1
+	wvkYo3XsWkc0YWOop2p5HizhFpsslw93sazGXi5h1Dj9LAm9PgRxAXpocflMN3sq3gekYBG8qHh
+	FGWjjiwK3yA==
+X-Received: from qvbml2.prod.google.com ([2002:a05:6214:5842:b0:921:d55d:e3d3])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:500f:b0:921:daed:584c
+ with SMTP id 6a1803df08f44-923c37054e8mr73335796d6.42.1796868418580; Wed, 09
+ Dec 2026 18:06:58 -0800 (PST)
+Date: Wed, 09 Dec 2026 21:06:57 -0500
+In-Reply-To: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,142 +76,49 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209072757.564319-3-yuyanghuang@google.com>
+Mime-Version: 1.0
+References: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
+Message-ID: <willemb.3a3f136230480@google.com>
+Subject: Re: [PATCH net-next v3 0/2] bonding: reseed the ARP monitor when it starts
+From: Willem de Bruijn <willemb@google.com>
+To: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>, 
+	Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jiri Bohac <jbohac@suse.cz>, Eric Dumazet <edumazet@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
+	Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
+	Ramses de Norre <ramses@well-founded.dev>
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 09, 2026 at 04:27:57PM +0900, Yuyang Huang wrote:
-> Put 1000 addresses on dummy1 so an RTM_GETADDR dump takes more than
-> two rounds. Delete dummy1 between two recv() calls on a raw netlink
-> socket, while the dump is still in dummy1. Check that the address of
-> dummy2 is still returned. Test both IPv4 and IPv6.
+Ramses de Norre via B4 Relay wrote:
+> The ARP monitor timestamps are seeded at enslave time. When the monitor
+> starts later, those seeds can be stale and the first monitor run takes
+> the UP slaves down. This is the follow-up announced in the v5 cover
+> letter of the last_rx series. It targets net-next because it builds on
+> that series.
 > 
-> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
+> Patch 1 reseeds the slaves when the monitor starts. Patch 2 adds a
+> selftest that fails without it.
+> 
+> Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
+> 
+> Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
 > ---
->  tools/testing/selftests/net/rtnetlink.py | 83 ++++++++++++++++++++++++
->  1 file changed, 83 insertions(+)
+> Changes in v3:
+> - Patch 1: require netif_running() for a fresh seed (Sashiko).
+> - Shorten comments and commit messages.
+> - Link to v2: https://patch.msgid.link/20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e@well-founded.dev
 > 
-> diff --git a/tools/testing/selftests/net/rtnetlink.py b/tools/testing/selftests/net/rtnetlink.py
-> index 5534ade056a5..0228057bcbee 100755
-> --- a/tools/testing/selftests/net/rtnetlink.py
-> +++ b/tools/testing/selftests/net/rtnetlink.py
-> @@ -1,8 +1,10 @@
->  #!/usr/bin/env python3
->  # SPDX-License-Identifier: GPL-2.0
->  
-> +import os
->  import socket
->  import struct
-> +import tempfile
->  import time
->  from lib.py import bkg, ip, ksft_exit, ksft_run, ksft_eq, ksft_ge, ksft_true, KsftSkipEx
->  from lib.py import ksft_in, ksft_not_in, ksft_not_none
-> @@ -18,6 +20,12 @@ ETH_TEST_MULTICAST = bytes.fromhex(ETH_TEST_MULTICAST_STR.replace(':', ''))
->  ETH_PEER_MULTICAST_STR = '01:00:5e:02:02:02'
->  ETH_PEER_MULTICAST = bytes.fromhex(ETH_PEER_MULTICAST_STR.replace(':', ''))
->  
-> +NLMSG_ERROR = 2
-> +NLMSG_DONE = 3
-> +RTM_GETADDR = 22
-> +NLM_F_REQUEST = 0x1
-> +NLM_F_DUMP = 0x300
-> +
->  
->  def _users_for(rtnl: RtnlAddrFamily, family: int, grp: bytes, ifindex: int):
->      """Return mc-users for grp on ifindex, or 0 if absent."""
-> @@ -173,6 +181,80 @@ def dump_mcaddr_l2_check() -> None:
->                      "target-netnsid did not dump the peer device")
->  
->  
-> +def _dump_addr_ifindexes(family: int, after_round) -> list[int]:
-> +    """
-> +    RTM_GETADDR dump on a raw socket, so that after_round() runs between
-> +    two rounds. Return the ifindex of each address.
-> +    """
-> +
-> +    ifindexes = []
-> +    with socket.socket(socket.AF_NETLINK, socket.SOCK_RAW,
-> +                       socket.NETLINK_ROUTE) as sock:
-> +        sock.send(struct.pack("=LHHLLB3xI", 16 + 8, RTM_GETADDR,
-> +                              NLM_F_REQUEST | NLM_F_DUMP, 1, 0, family, 0))
-> +        while True:
-> +            buf = sock.recv(65536)
-> +            off = 0
-> +            while off < len(buf):
-> +                length, msg_type = struct.unpack_from("=LH", buf, off)
-> +                if msg_type in (NLMSG_DONE, NLMSG_ERROR):
-> +                    err = struct.unpack_from("=i", buf, off + 16)[0]
-> +                    if err < 0:
-> +                        raise OSError(-err, os.strerror(-err))
-> +                    return ifindexes
-> +                # ifa_index of the ifaddrmsg after the 16 byte nlmsghdr
-> +                ifindexes.append(struct.unpack_from("=I", buf, off + 20)[0])
-> +                off += (length + 3) & ~3
-> +            after_round(ifindexes[-1])
-> +
-> +
-> +def _addr_dump_unregister(family: int, addrs: list[str], addr2: str) -> None:
-> +    with NetNS() as ns, NetNSEnter(str(ns)):
-> +        ip("link add name dummy1 type dummy")
-> +        ip("link add name dummy2 type dummy")
-> +        idx1 = socket.if_nametoindex("dummy1")
-> +        idx2 = socket.if_nametoindex("dummy2")
-> +        with tempfile.NamedTemporaryFile("w", encoding="utf-8") as f:
-> +            f.writelines(f"addr add {addr} dev dummy1\n" for addr in addrs)
-> +            f.flush()
-> +            ip(f"-batch {f.name}")
-> +        ip(f"addr add {addr2} dev dummy2")
-> +
-> +        deleted = False
-> +
-> +        def del_dummy1(last_ifindex):
-> +            nonlocal deleted
-> +            # The next round is queued before recv() returns, so dummy1
-> +            # needs more addresses than the first two rounds can hold.
-> +            if last_ifindex == idx1 and not deleted:
-> +                ip("link del dummy1")
-> +                deleted = True
-> +
-> +        ifindexes = _dump_addr_ifindexes(family, del_dummy1)
-> +        ksft_true(deleted, "dump did not stop in dummy1")
-> +        ksft_eq(ifindexes.count(idx2), 1, "dump skipped the dummy2 address")
-> +
-> +
-> +def dump_addr_unregister_check() -> None:
-> +    """
-> +    Delete the device an IPv4 address dump stopped in. The dump must still
-> +    return the address of the next device.
-> +    """
-> +
-> +    addrs = [f"10.1.{i // 256}.{i % 256}/32" for i in range(1000)]
-> +    _addr_dump_unregister(socket.AF_INET, addrs, "10.2.0.1/24")
-> +
-> +
-> +def dump_addr6_unregister_check() -> None:
-> +    """
-> +    Delete the device an IPv6 address dump stopped in. The dump must still
-> +    return the address of the next device.
-> +    """
-> +
-> +    addrs = [f"2001:db8:1::{i:x}/128 nodad" for i in range(1000)]
-> +    _addr_dump_unregister(socket.AF_INET6, addrs, "2001:db8:2::1/64 nodad")
-> +
-> +
->  def ipv4_devconf_notify() -> None:
->      """
->      Configure an interface and set ipv4-devconf values through netlink
-> @@ -493,6 +575,7 @@ def ipv6_verify_inter_scope_addr_order() -> None:
->  
->  def main() -> None:
->      ksft_run([dump_mcaddr_check, dump_mcaddr6_check, dump_mcaddr_l2_check,
-> +              dump_addr_unregister_check, dump_addr6_unregister_check,
->                ipv4_devconf_notify,
->                ipv6_route_del_reason_expired,
->                ipv6_route_del_reason_ra_withdrawn,
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
+> Changes in v2:
+> - Patch 1: only give a fresh seed to a slave that is UP and has
+>   carrier, only move the others back (Sashiko).
+> - Patch 2: use net/lib.sh (Hangbin).
+> - Link to v1: https://patch.msgid.link/20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev
 
-Tested-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+This fails to apply cleanly against current net-next in
+drivers/net/bonding/bond_main.c:1896. Please rebase onto
+latest net-next and repost as v4 (preserving Hangbin's Reviewed-by).
+
+pw-bot: cr
