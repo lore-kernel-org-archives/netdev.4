@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866208;
-	b=Inj6ryeheejINv90UE5CidfhGDP/J4oVgzGflE1l6jbiU2UpyiiNf8xU7Y2KjaW1ogw5
-	 e/D/VSlJgqKjBZOr0PxciYfLQkLlNzVoRoPp0cPYIiI+8kSTIYccjbx7ClyA49iODuuQC
-	 5LAFYzdZD+YWXJtfjswLKpcE/2Yn1mlobn//eFd8C33ER3TAUSf8/wovQjrKtwi96qYcK
-	 9eT7SQe2GEB+cNSDIe1Wawmy5xHCAj5ojndMv1G7KKhbNnNEB/2YsK0mSg+o8XjC2FbW9
-	 9fFP85RzzLLhUX3Ksfred+xGOa7XBsMPlV9ghy2k4nJH7jp+PJLfMbRt2o1SqrSuyWg==
+	t=1796866242;
+	b=uvesJu1PssQ2su2zRZUhbNguoq2AfR4q9qJaJ23Dyf9fBBEIdKW+xaiBrxAbSALwnbAd
+	 9PjG3Gv7zCUMuFa+iZxza+CEgv4y9kBO4feWCZlAK/hzRoVQH9dQHnV9JXRYpjj/mpwpw
+	 ig79t9F95/rHJeMz8dBsyQIor2W4rXuFxe7neBG2Rt51hCKPTMZ8W7E+kR9f1TrvBtXHJ
+	 txLTexJ9XLa6MwZcK1d097v3IwPiSYaw/Nju9duFaIHfLwaUqSu6c6okJOsBklgc0BVlb
+	 qFKcuCAjJ5YmwsTR0/U8CHFx/K3hUAYUOtq83o+7MRA8JgjywzVhP3CZdDkTSCL5STA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Xmo3O2r1QgaPvUXwWXcC0xscbXciNAOQys48nCxpQAw=;
-	b=qYKpUIbY2GPV222WMObf3qyfmyqOkdjRMM8cEiu2Wl8NKaobCMmKgCgPUIvuxGdHB0sf
-	 mvjyup5U6qpTlia2OdhhB80cMHaXIo+RInuyQzhPkEHKhCii1e8952wYB8n4Q4apLGzEu
-	 FNriSzSJ6/A+1UJWPQ3OvA7YDpa5vEd+SHp363er7eQ5Ts5/KpL8kj5b8XSBouYeeVEEr
-	 DUmH986sr9dP65fzwVTVmToj3euMmeTwS2vV7qfpPOsgBbOUME+vgMVY2uOPXeERCMArK
-	 R5Ij5Cf0PA7FMGC1FcZqhKPLj/ApUySnRRP8cjEdzcI0Ue6NCQKF71fgEOs3o0bJZEw==
+	bh=NBRxwcylunMpyXWedzNR0ii+wIvcpPvCMEpBNN/6Wyw=;
+	b=RURgSB0a/XPsVv+ZQcuKqumx9e3fKmmrp6M2yxPtS0Ph66wDsCTDAlbXAbbzirNSNGL7
+	 0z/HMUzYYBRdxtTCOva8v2klN5P4w4Vuf8LP7900iOvi8uhXFRH+EYw+Z8TKZEU0Ye2Ja
+	 C8l2KKeXn8RchwDzLRkR9J2Mbz4GxVJkHQb9ih8ebMiaYXGIXI57ZAP3ldVIGKI914QMI
+	 pCBQwQ0RBU5qC34Wwz3yb41c4HGS7EfdqR5X/PkfDY9LDMcHPMiTAVHnDxTwWa5JJ51B3
+	 7u/3Qs1G6voUdEO1W4xXV9dNkuef2l8yx7L+N3wLA6c4PD13DEUxUwW2bx7yQWDPAZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+CuHWLz;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YIMWLMHS;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4C7606A687
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4C7606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C2C606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C2C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+CuHWLz
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d3e7ba879so33931591cf.2
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:30:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YIMWLMHS
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-537548d4bc0so29395461cf.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:30:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796866207; x=1797471007; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796866241; x=1797471041; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Xmo3O2r1QgaPvUXwWXcC0xscbXciNAOQys48nCxpQAw=;
-        b=M+CuHWLz3OrtHjsxmFPDeN5h+96V3A9Dgss38w+QB95A836+NcXQgqiiJUn708A7W7
-         Db/LhqM+rn7jxhS5SstZnWBD7GXouKRWXGJam9lrD8Q5aEHfv0j2NWbkJhm+LWR2tLgP
-         Kelwby/Z15Zm4543kPdVQNt7tk4XfA92nZkd7bSpc/4ETXBrlA5fj3TQoJzojXvSotSc
-         uivlPvW13ie5LC6/vee/AEWIzC5Nm4fzyXJJvJFlP5yeynlEzkITDnfbqT5qadyQFHBQ
-         VYOtN3v9plMpqci6E/Oeguo+vY/d7X5kqg92t3MvhZcmf3NmYS4OIcQ/MQOMIIuZNWbL
-         h7NA==
+        bh=NBRxwcylunMpyXWedzNR0ii+wIvcpPvCMEpBNN/6Wyw=;
+        b=YIMWLMHSuf/Z9ftCDSf24zsD0Nd6xsWBA7XfoTEihb/se5ETbsm705SOlOCZU0uMgg
+         xVQaemHiYDEMJbSQCDoR6g8KmtgGR/Yn/BB/QcpP2knVsswmKOKb9NYSGtVLMororcsk
+         x5QIqR2nOgcSk0nRcvYLNrJcKxvO1nr56bXjeVzb8iy+5C4bPGffn+XZVlyQo5hzjOTI
+         hJN2meynWF5ohxpQsWXwII78UfaTMtfb2WWNP7Hshc+5iu9ucaB8TdITuvr8U5iVh7Eb
+         TxUOTNCEUGywoqt2tq8y9+YinyWMdotAS7lJKMNjp1jTukeWUssHmYzI1BRDNrsA4SzJ
+         RTOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796866207; x=1797471007;
+        d=1e100.net; s=20260707; t=1796866241; x=1797471041;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xmo3O2r1QgaPvUXwWXcC0xscbXciNAOQys48nCxpQAw=;
-        b=VAhEnANmNl2lVtBUx2+2Yn6CYJkaLjJoD5qKRgDjhstxtUmPknp4aFfFRgzR4Y2EXi
-         i5ic/Z2fNZlx2uuH1hPJpD6NrxEUwO/mZnOU9wGwguT5DKMreOrjtuXSETdDOGk35fot
-         +Ry3KnQ1SWY7Nrorm4nG3bWXjqBJ/g8b3P8DRKM0MP+ChIY1FPFvL98SP5GpMTy76/KH
-         7uVPXyxG+d4J/OiJnoukCnyg8zq4+484j7WUQ1wr2l4PSWEpWKIGiiZbRkZtbNcyWPIr
-         Uk5j2JlFHjbmvEJEJnsmMnR1s1XBtWIXrdOXNN841QaxO6NMCc6/+ATuMJ0RRD6Zu32R
-         UyUg==
-X-Forwarded-Encrypted: i=1; AL+hErEd4qqqKWuQ5l1P4JkldQPwERfR93kRT/Qtltyv5JoGZmQ4gqvSMFFdDAOUmZqheOtdwZvkB4g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z807/kzdax/o4ON/5ytZCJqGEe734KNTdaU9fdfRZQO44K5WypD
-	0ms/oGOtTxIonp3gkSsBBg1G5Hkn1LO3v6LncDUtksWTfKdRxAqcEB5Il6eQteJKVybRyYyoMbz
-	NWZ8ad0j3lQ==
-X-Received: from qtf17-n1.prod.google.com ([2002:a05:622a:6811:10b0:538:3ddf:cf7f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:5e10:b0:536:7bde:d29e
- with SMTP id d75a77b69052e-55e7da5f562mr64624221cf.35.1796866206468; Wed, 09
- Dec 2026 17:30:06 -0800 (PST)
-Date: Wed,  9 Dec 2026 20:30:01 -0500
-In-Reply-To: <20261201221556.251018-5-bharat@chelsio.com>
+        bh=NBRxwcylunMpyXWedzNR0ii+wIvcpPvCMEpBNN/6Wyw=;
+        b=Ki62L35I+78Y+pFgNNv2mFzvkoFbgYQvq1R7qdoSffzyuK5/Nz7vhej/7QFQYyc5m8
+         wBfwT1rTG0y1w0nypeldSZ1DPLYBjCCg+jzIhNutkB89lnMB2vm9Sv4rlD4UQ74uYHcN
+         cctwvfqPs2H7nQkm766XMrNcdZsNuEwOK1tCCZ5cLQSWP/tAXaYsCMn2bTrsUjbzYl/O
+         tEDEke2COMXhQypeP3BQX/to+tiURg88l/ZQnVlUOYhD3A0dch6qRZpEEnpuQeFskyP6
+         z205+JX9HgQVuz5u4zZOnEDBv1eE6JXVWl9JwGCo1mDRcXFVtfvn+lJ3fYVYRPehGmRc
+         4BQA==
+X-Forwarded-Encrypted: i=1; AL+hErHQA7DdokBGkU20tpjKh3ZJtvS8ef8eOrSOAv8dgtaDj8r3YYeLOtjRg22voCR/SFwx1tBD9wg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZW2uyedZjgbQ+VuiFx4wjRRxDRJGg3YaypAB8ECgAXL19+3OW
+	HeL1Bt5gzRz+PGw5AsTqYrUSGuqbN0Y84p2V1acuRxuhRvsVchQ+eXnwj6oSmtsUOiZoDmT6E52
+	JMv3pf/CB3A==
+X-Received: from qtog4.prod.google.com ([2002:ac8:4684:0:b0:55e:29c9:8a2f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:4c6:b0:538:10e7:da7f
+ with SMTP id d75a77b69052e-55e7da59662mr69695841cf.46.1796866240607; Wed, 09
+ Dec 2026 17:30:40 -0800 (PST)
+Date: Wed,  9 Dec 2026 20:30:06 -0500
+In-Reply-To: <20261201221556.251018-7-bharat@chelsio.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,11 +79,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261201221556.251018-5-bharat@chelsio.com>
+References: <20261201221556.251018-7-bharat@chelsio.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210013002.2813905-1-willemb@google.com>
-Subject: Re: [PATCH net-next v6 04/12] cxgb4: move PCI device management into
- cxgb4_pci.c and rework driver helpers
+Message-ID: <20261210013007.2815080-1-willemb@google.com>
+Subject: Re: [PATCH net-next v6 06/12] cxgb4: update PTP register access for T7
 From: Willem de Bruijn <willemb@google.com>
 To: bharat@chelsio.com
 Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, davem@davemloft.net, 
@@ -94,477 +93,342 @@ Content-Type: text/plain; charset="UTF-8"
 This is an AI-generated review of your patch. The human sending this
 email has considered the AI review valid, or at least plausible.
 ---
---- Patch [4]: [PATCH net-next v6 04/12] cxgb4: move PCI device management into cxgb4_pci.c and rework driver helpers ---
-commit 978f6e45f5678597dd0044580f82c773a499d253
+--- Patch [6]: [PATCH net-next v6 06/12] cxgb4: update PTP register access for T7 ---
+commit 0a32f588d35f7b75e4196c2c0a48eb65225cde62
 Author: Potnuri Bharat Teja <bharat@chelsio.com>
 
-cxgb4: move PCI device management into cxgb4_pci.c and rework driver helpers
+cxgb4: update PTP register access for T7
 
-This patch moves the PCI bus glue (ID table, probe/remove/shutdown and
-the EEH handlers) from cxgb4_main.c into a new cxgb4_pci.c. It splits
-init_one() into cxgb4_pci_init_one() and cxgb4_adap_probe(). It also
-reworks several helpers (workqueue wrappers, MSI/MSI-X helpers,
-channel-to-netdev lookup, HMA page size, SGE doorbell addresses) and
-lists two fixes.
+This patch picks the T7 location of the Tx timestamp registers and the
+PTP clock sum register based on chip version. PTP register accesses and
+firmware PTP commands now use pi->lport. It also switches the Tx PTP
+classifier to ptp_classify_raw(), limits Tx timestamping to immediate
+work requests, and adds length checks on the receive side.
 
-> Fixed while moving the code:
->
->   - CXGB4_DEV_ENABLED is now set in cxgb4_pci_resource_init()
->     immediately after pci_enable_device() and cleared where the VF
->     management PF disables the device again.  Previously the flag was
->     set late in probe, so an early probe failure left the device
->     enabled.
->   - free_some_resources() passed adapter->pf to t4_fw_bye() where the
->     mailbox number is wanted.
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
+> index cbd06d9b95d4e..abc817525f0c6 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
+> @@ -54,17 +54,15 @@
+>   * cxgb4_ptp_is_ptp_tx - determine whether TX packet is PTP or not
+>   * @skb: skb of outgoing ptp request
+>   *
+> + * Return: true if @skb is an untagged IPv4/UDP PTP event message, the only
+> + * kind whose looped back copy cxgb4_ptp_is_ptp_rx() recognises.
+>   */
+>  bool cxgb4_ptp_is_ptp_tx(struct sk_buff *skb)
+>  {
+> -	struct udphdr *uh;
+> +	unsigned int ptp_class = ptp_classify_raw(skb);
+>  
+> -	uh = udp_hdr(skb);
+> -	return skb->len >= PTP_MIN_LENGTH &&
+> -		skb->len <= PTP_IN_TRANSMIT_PACKET_MAXNUM &&
+> -		likely(skb->protocol == htons(ETH_P_IP)) &&
+> -		ip_hdr(skb)->protocol == IPPROTO_UDP &&
+> -		uh->dest == htons(PTP_EVENT_PORT);
+> +	return (ptp_class & (PTP_CLASS_PMASK | PTP_CLASS_VLAN)) ==
+> +	       PTP_CLASS_IPV4;
 
-[Severity: Medium]
+[Severity: High]
 [Finding: main-1-2]
 [Sources: opus-5-5]
-Did the old code actually have these two bugs?
+Do the Tx and Rx classifiers really match? The kernel-doc above says
+cxgb4_ptp_is_ptp_tx() accepts only packets whose looped back copy
+cxgb4_ptp_is_ptp_rx() recognises, but there seem to be two gaps.
 
-In the old init_one(), every failure after pci_enable_device() fell
-through to:
+ptp_classify_raw() only checks the UDP destination port (319).
+cxgb4_ptp_is_ptp_rx() also requires the source port:
 
- out_disable_device:
-	pci_disable_device(pdev);
+    return uh->dest == htons(PTP_EVENT_PORT) &&
+           uh->source == htons(PTP_EVENT_PORT);
 
-That path never checked CXGB4_DEV_ENABLED. The flag was only checked in
-remove_one(), which runs after a successful probe.
+ptp_classify_raw() also looks only at skb data. An skb with a
+hardware-accelerated VLAN tag (skb_vlan_tag_present()) is therefore
+classified as PTP_CLASS_IPV4 without PTP_CLASS_VLAN. cxgb4_eth_xmit()
+then still inserts the tag on the wire:
 
-For the second item, both the old init_one() and the new
-cxgb4_pci_chip_init() set:
+    if (skb_vlan_tag_present(skb)) {
+        q->vlan_ins++;
+        cntrl |= TXPKT_VLAN_VLD_F | TXPKT_VLAN_V(skb_vlan_tag_get(skb));
 
-	adap->mbox = func;
-	adap->pf = func;
+If the looped back copy keeps the 802.1Q header in its data,
+cxgb4_ptp_is_ptp_rx() rejects it at the eth->h_proto != htons(ETH_P_IP)
+check.
 
-So t4_fw_bye(adapter, adapter->pf) and t4_fw_bye(adapter, adapter->mbox)
-are the same call.
+In both cases t4_ethrx_handler() never calls t4_tx_hststamp(), so
+adap->ptp_tx_skb is never released. After that, every later PTP event
+packet on any port of the adapter hits this check in cxgb4_eth_xmit():
 
-Could these be dropped from the "Fixed" list or reworded, so nobody
-goes looking for Fixes: targets that don't exist?
+    if (adap->ptp_tx_skb)
+        goto out_free;
 
-> No functional change is intended for T4/T5/T6 beyond the fixes listed
-> above.
+The slot is only cleared again by cxgb4_ptp_stop() on PCI remove.
 
-[Severity: Medium]
-[Finding: main-1-5]
-[Sources: opus-5-5]
-The commit message doesn't list several other behaviour changes in the
-diff:
+Once hardware timestamping is enabled on a port, an unprivileged user
+can reach this state. They set SOF_TIMESTAMPING_TX_HARDWARE on a UDP
+socket and send a PTP-shaped payload to port 319 from an ephemeral
+source port.
 
-  - t4_sge_alloc_rxq(): the free list minimum changes from
-    fl_starve_thres - 1 + 2 * 8 to fl_starve_thres + 2 * 8.
-  - cxgb4_ring_tx_db(): the leading wmb() is removed from the T4 /
-    no-BAR2 doorbell path.
-  - A new EXPORT_SYMBOL(cxgb_encap_offload_supported) is added, but
-    nothing outside the module uses it.
-  - New guards in detach_ulds() (list_empty()/list_del_init()), in
-    bar2_address() (NULL bar2) and in free_msix_info() (NULLing the
-    pointers).
-  - pci_is_bridge() early returns in probe, remove, shutdown and
-    sriov_configure.
-  - print_adapter_info() switches from is_offload() to is_uld().
-  - The DCB paths change from adap->port[adap->chan_map[port]] to
-    cxgb4_port_chan_to_netdev(). chan_map[] is memset to 0xff, so the
-    old code could index adap->port[0xff] for an unregistered port.
-    This looks like a real out-of-bounds fix.
-  - The "Device %d is not supported" probe message is dropped.
+The source port mismatch existed before this patch. The commit message,
+though, says a failed transmit no longer leaves adap->ptp_tx_skb set and
+blocking later PTP packets. Should cxgb4_ptp_is_ptp_tx() also check the
+UDP source port and skb_vlan_tag_present(), so the two sides actually
+agree?
 
-Could the real fixes (the DCB lookup, and possibly the free list
-sizing) be split out with Fixes: tags? The rest could then be listed in
-the message or moved to separate patches.
-
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> index cc03973fe9884..2d26050d39837 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-
-[ ... ]
-
-> @@ -333,6 +311,39 @@ void t4_os_portmod_changed(struct adapter *adap, int port_id)
->  	pi->link_cfg.redo_l1cfg = netif_running(dev);
 >  }
 >  
-> +void cxgb4_work_queue(struct workqueue_struct *workq, struct work_struct *work)
-> +{
-> +	if (!workq)
-> +		return;
-> +
-> +	queue_work(workq, work);
-> +}
-> +
-> +void cxgb4_work_cancel(struct workqueue_struct *workq, struct work_struct *work)
-> +{
-> +	cancel_work_sync(work);
-> +}
-> +
-> +static void cxgb4_workqueues_destroy(struct adapter *adap)
-> +{
-> +	struct workqueue_struct *workq = adap->workq;
-> +
-> +	if (workq) {
-> +		WRITE_ONCE(adap->workq, NULL);
-> +		flush_workqueue(workq);
-> +		destroy_workqueue(workq);
-> +	}
-> +}
+>  bool is_ptp_enabled(struct sk_buff *skb, struct net_device *dev)
+
+[ ... ]
+
+> @@ -99,16 +110,23 @@ bool cxgb4_ptp_is_ptp_rx(struct sk_buff *skb)
+>  void cxgb4_ptp_read_hwstamp(struct adapter *adapter, struct port_info *pi)
+>  {
+
+[ ... ]
+
+>  	skb_ts->hwtstamp = ns_to_ktime(tx_ts);
+>  	skb_tstamp_tx(adapter->ptp_tx_skb, skb_ts);
+>  	dev_kfree_skb_any(adapter->ptp_tx_skb);
 
 [Severity: High]
-[Finding: main-5-17]
+[Finding: main-5-13]
 [Sources: opus-5-5]
-The commit message says "adap->workq is cleared before the workqueue
-is destroyed, and work is no longer queued once it is gone". What
-stops a producer that has already loaded the old pointer with
-READ_ONCE() from calling queue_work() after destroy_workqueue() has
-started?
+This is a pre-existing issue and was not introduced by this patch. Since
+cxgb4_ptp_read_hwstamp() and cxgb4_ptp_is_ptp_rx() are both being
+reworked, though: can two NAPI contexts free adapter->ptp_tx_skb at the
+same time?
 
-cxgb4_adap_remove() calls cxgb4_workqueues_destroy() before
-detach_ulds() and before interrupts are disabled. So t4_db_full(),
-t4_db_dropped(), t4_fatal_err() and ULD-driven
-cxgb4_queue_tid_release() can still run:
+t4_tx_hststamp() checks the adapter-wide pointer without ptp_lock:
 
-CPU1 (interrupt)                    CPU2 (cxgb4_adap_remove)
-t4_db_full()
-  workq = READ_ONCE(adap->workq)
-                                    WRITE_ONCE(adap->workq, NULL)
-                                    flush_workqueue(workq)
-                                    destroy_workqueue(workq)
-  cxgb4_work_queue(workq, ...)
-    queue_work(workq, ...)
+    if (!is_t4(adapter->params.chip) && adapter->ptp_tx_skb) {
+        cxgb4_ptp_read_hwstamp(adapter, pi);
 
-If queue_work() lands while the workqueue is draining or being
-destroyed, __queue_work() warns and returns. By then the work's PENDING
-bit is already set.
+cxgb4_ptp_read_hwstamp() then uses and frees the skb before it takes
+the lock to clear the pointer:
 
-Can the later cxgb_down()->cxgb4_work_cancel()->cancel_work_sync() on
-that work then spin indefinitely? And if destroy_workqueue() has
-already finished, is this a use-after-free of the workqueue?
+    skb_tstamp_tx(adapter->ptp_tx_skb, skb_ts);
+    dev_kfree_skb_any(adapter->ptp_tx_skb);
+    spin_lock(&adapter->ptp_lock);
+    adapter->ptp_tx_skb = NULL;
 
-Producers that see NULL drop their work silently. In
-cxgb4_queue_tid_release(), tid_release_task_busy has already been set
-to true, so are later TID releases chained and never processed?
+t4_ethrx_handler() runs per rx queue, and cxgb4_ptp_is_ptp_rx()
+recognises the loopback only by its UDP ports. Take this case: the real
+looped back copy is handled on port A. At the same moment, on another
+CPU, port B handles a frame from the network with sport == dport == 319.
+Port B has ptp_enable set with, for example, HWTSTAMP_FILTER_ALL, so the
+frame arrives as a plain CPL_RX_PKT. Both contexts can pass the unlocked
+check.
+
+Would the second context then use and free an skb that is already freed?
+Or, if the first one has already cleared the pointer, would it call
+skb_hwtstamps(NULL)?
 
 [ ... ]
 
-> @@ -2779,10 +2805,13 @@ static int cxgb_up(struct adapter *adap)
->  		if (err)
->  			goto irq_err_free_nd_msix;
->  	} else {
-> +		unsigned long flags = 0;
-> +
-> +		if (!cxgb4_pci_msix_enabled(adap) && !cxgb4_pci_msi_enabled(adap))
-> +			flags = IRQF_SHARED;
-> +
->  		err = request_irq(adap->pdev->irq, t4_intr_handler(adap),
-> -				  (adap->flags & CXGB4_USING_MSI) ? 0
-> -								  : IRQF_SHARED,
-> -				  adap->port[0]->name, adap);
-> +				  flags, adap->port[0]->name, adap);
-
-[Severity: Low]
-[Finding: main-1-4]
-[Sources: opus-5-5]
-This doesn't change behaviour today, but the conversion looks
-incomplete. The commit message says the helpers "replace direct tests
-of CXGB4_USING_MSI/CXGB4_USING_MSIX".
-
-cxgb_up() still branches on adap->flags & CXGB4_USING_MSIX just above,
-then uses the pdev-state helpers here. Roughly 31 flag tests remain
-across cxgb4_main.c, cxgb4_uld.c, cxgb4_tc_mqprio.c, sge.c and cxgb4.h.
-
-Remove and shutdown were converted to cxgb4_is_primary_pf(), but
-cxgb4_pci_eeh_reset_prepare() and cxgb4_pci_eeh_reset_done() still do:
-
-	if (adapter->pf != 4)
-		return;
-
-Should those use cxgb4_is_primary_pf() as well, so there is only one
-source of truth for the primary PF?
-
-[ ... ]
-
-> @@ -4097,16 +4103,38 @@ static int adap_config_hma(struct adapter *adapter)
->  	}
->  	adapter->hma.flags |= HMA_DMA_MAPPED_FLAG;
+> @@ -179,11 +197,11 @@ int cxgb4_ptp_redirect_rx_packet(struct adapter *adapter, struct port_info *pi)
+>  	c.op_to_portid = cpu_to_be32(FW_CMD_OP_V(FW_PTP_CMD) |
+>  				     FW_CMD_REQUEST_F |
+>  				     FW_CMD_WRITE_F |
+> -				     FW_PTP_CMD_PORTID_V(pi->port_id));
+> +				     FW_PTP_CMD_PORTID_V(pi->lport));
 >  
-> -	adapter->hma.phy_addr = kzalloc_objs(dma_addr_t, sgt->nents);
-> -	if (unlikely(!adapter->hma.phy_addr))
-> +	best_page_size = HMA_MAX_PAGE_SIZE;
-> +	for_each_sg(sgl, iter, sgt->nents, i) {
-> +		if (!is_power_of_2(sg_dma_len(iter))) {
-> +			best_page_size = min_t(size_t, page_size << page_order,
-> +					       HMA_MAX_PAGE_SIZE);
-> +			break;
-> +		}
-> +
-> +		if (sg_dma_len(iter) < best_page_size)
-> +			best_page_size = sg_dma_len(iter);
-> +	}
-
-[ ... ]
-
-> +	k = 0;
->  	for_each_sg(sgl, iter, sgt->nents, i) {
-> -		newpage = sg_page(iter);
-> -		adapter->hma.phy_addr[i] = sg_dma_address(iter);
-> +		u32 npages = sg_dma_len(iter) / best_page_size;
-> +
-> +		for (j = 0; j < npages; j++)
-> +			adapter->hma.phy_addr[k++] =
-> +				sg_dma_address(iter) + (j * best_page_size);
->  	}
-
-[Severity: Medium]
-[Finding: main-1-6]
-[Sources: opus-5-5]
-best_page_size comes only from segment lengths. Is sg_dma_address(iter)
-guaranteed to be aligned to best_page_size?
-
-Some dma_map_sg() implementations place each chunk separately and then
-merge IOVA-contiguous neighbours. powerpc's TCE iommu_map_sg() is one.
-They can return a segment with a power-of-two length whose start is
-only aligned to the original chunk size.
-
-Firmware would then get FW_HMA_CMD_ADDR_SIZE_V(best_page_size >> 12)
-for addresses that are not aligned to that size. If the adapter uses
-the low address bits as the in-page offset, could it DMA outside the
-HMA buffers?
-
-Would an IS_ALIGNED(sg_dma_address(iter), best_page_size) check in the
-first loop be needed?
-
-[ ... ]
-
-> @@ -5401,6 +5425,14 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
->  	t4_init_sge_params(adap);
->  	adap->flags |= CXGB4_FW_OK;
->  	t4_init_tp_params(adap, true);
-> +
-> +	/* Configure SGE_STAT_CFG_A to read WC stats.  This must be done
-> +	 * after any FW-initiated chip reset above, which clears it.
-> +	 */
-> +	if (!is_t4(adap->params.chip))
-> +		t4_write_reg(adap, SGE_STAT_CFG_A, STATSOURCE_T5_V(7) |
-> +			     (is_t5(adap->params.chip) ? STATMODE_V(0) :
-> +			      T6_STATMODE_V(0)));
->  	return 0;
-
-[Severity: Low]
-[Finding: main-1-3]
-[Sources: opus-5-5]
-The commit message says "SGE_STAT_CFG is programmed at the end of
-adap_init0(), after any firmware initiated chip reset, which clears
-it."
-
-The old init_one() already wrote SGE_STAT_CFG_A after
-adap_init0(adapter, 0) returned, so on probe the write already came
-after any reset.
-
-The change that matters seems to be that cxgb4_pci_eeh_reset_done(),
-which calls adap_init0(adapter, 1), now reprograms the register when it
-previously did not. Could the commit message describe that instead?
-
-[ ... ]
-
-> -	/* See what interrupts we'll be using */
-> -	if (msi > 1 && enable_msix(adapter) == 0)
-> -		adapter->flags |= CXGB4_USING_MSIX;
-> -	else if (msi > 0 && pci_enable_msi(pdev) == 0) {
-> -		adapter->flags |= CXGB4_USING_MSI;
-> -		if (msi > 1)
-> -			free_msix_info(adapter);
-> -	}
-> -
-> -	/* check for PCI Express bandwidth capabiltites */
-> -	pcie_print_link_status(pdev);
-> -
-> -	cxgb4_init_mps_ref_entries(adapter);
-> -
->  	err = init_rss(adapter);
->  	if (err)
->  		goto out_free_dev;
->  
-> +	/* See what interrupts we'll be using */
-> +	if (msi < 2 || enable_msix(adapter)) {
-> +		if (msi > 0 && !pci_enable_msi(adapter->pdev))
-> +			adapter->flags |= CXGB4_USING_MSI;
-> +	}
-> +
->  	err = setup_non_data_intr(adapter);
-
-[ ... ]
-
-> - out_free_dev:
-> +out_free_dev:
-> +	free_msix_info(adapter);
->  	t4_free_sge_resources(adapter);
->  	free_some_resources(adapter);
-> -	if (adapter->flags & CXGB4_USING_MSIX)
-> -		free_msix_info(adapter);
-
-[Severity: High]
-[Finding: main-3-11]
-[Sources: opus-5-5]
-free_msix_info() now frees adap->msix_bmap.msix_bmap and sets it to
-NULL before t4_free_sge_resources() runs. t4_free_sge_resources() does:
-
-	if (adap->sge.nd_msix_idx >= 0)
-		cxgb4_free_msix_idx_in_bmap(adap, adap->sge.nd_msix_idx);
-
-and cxgb4_free_msix_idx_in_bmap() does
-__clear_bit(msix_idx, bmap->msix_bmap). Can this write through a NULL
-bitmap?
-
-With MSI-X, setup_non_data_intr() sets nd_msix_idx >= 0. A later
-failure in setup_fw_sge_queues() (t4_sge_alloc_rxq() -ENOMEM, a
-firmware mailbox error, or no free MSI-X index) that jumps to
-out_free_dev would hit this. The old code called free_msix_info()
-after t4_free_sge_resources(), so that path was safe.
-
-init_rss() also now runs before enable_msix(). If init_rss() fails, we
-reach out_free_dev with no bitmap allocated and nd_msix_idx still 0
-from devm_kzalloc(), so the same NULL write happens.
-
-Should free_msix_info() go back after t4_free_sge_resources() in this
-unwind path?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
-> new file mode 100644
-> index 0000000000000..be33099ced0a4
-> --- /dev/null
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
-
-[ ... ]
-
-> +	/*
-> +	 * If we're not the MASTER Physical Function, there's not much more
-> +	 * we need to do.
-> +	 */
-> +	if (!cxgb4_is_primary_pf(adap)) {
-> +		/* We must be a PCIe SR-IOV Virtual Function.  We won't be
-> +		 * doing any DMA, but we will be offering VF Management
-> +		 * services ...
-> +		 */
-
-[Severity: Low]
-[Finding: main-2-10]
-[Sources: opus-5-5]
-This isn't a bug, but the comment looks inaccurate. The ID table only
-matches the PF4 and PF0-3 physical functions; VFs use other IDs and
-the cxgb4vf driver. "MASTER" is also a separate concept
-(CXGB4_MASTER_PF, set in adap_init0() from the t4_fw_hello() result).
-
-Should this say non-primary PF instead?
-
-The moved comment in cxgb4_adap_shutdown() also still refers to
-functions that no longer exist:
-
-	/* As with remove_one() above (see extended comment), we only want do
-	 * do cleanup on PCI Devices which went all the way through init_one()
-
-[ ... ]
-
-> +static int cxgb4_pci_init_one(struct pci_dev *pdev,
-> +			      const struct pci_device_id *ent)
-> +{
-> +	struct adapter *adap;
-> +	int ret;
-> +
-> +	if (pci_is_bridge(pdev))
-> +		return 0;
-
-[Severity: Medium]
-[Finding: main-3-14]
-[Sources: opus-5-5]
-When this returns 0, the driver stays bound with drvdata set to NULL.
-cxgb4_pci_eeh still wires up .reset_prepare and .reset_done, and
-cxgb4_pci_eeh_reset_prepare() does:
-
-	struct adapter *adapter = pci_get_drvdata(pdev);
-	int i;
-
-	if (adapter->pf != 4)
-		return;
-
-cxgb4_pci_eeh_reset_done() does the same, and neither has a NULL check.
-Could a function reset on such a device, for example through the sysfs
-reset attribute (pci_reset_function()->pci_dev_save_and_disable()->
-reset_prepare()), dereference NULL here?
-
-Should probe return -ENODEV for bridges, or should these handlers check
-for a NULL adapter?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
-> index 4fe6c10d50e08..492cd35ce9d2b 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
-
-[ ... ]
-
-> @@ -734,14 +733,14 @@ static inline int is_eth_imm(const struct sk_buff *skb, unsigned int chip_ver)
->  	if (skb->encapsulation && skb_shinfo(skb)->gso_size &&
->  	    chip_ver > CHELSIO_T5) {
->  		hdrlen = sizeof(struct cpl_tx_tnl_lso);
-> -		hdrlen += sizeof(struct cpl_tx_pkt_core);
->  	} else if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
->  		return 0;
->  	} else {
->  		hdrlen = skb_shinfo(skb)->gso_size ?
->  			 sizeof(struct cpl_tx_pkt_lso_core) : 0;
-> -		hdrlen += sizeof(struct cpl_tx_pkt);
->  	}
-> +
-> +	hdrlen += sizeof(struct cpl_tx_pkt);
->  	if (skb->len <= MAX_IMM_TX_PKT_LEN - hdrlen)
->  		return hdrlen;
->  	return 0;
+>  	c.retval_len16 = cpu_to_be32(FW_CMD_LEN16_V(sizeof(c) / 16));
+>  	c.u.init.sc = FW_PTP_SC_RDRX_TYPE;
+> -	c.u.init.txchan = pi->tx_chan;
+> +	c.u.init.txchan = pi->lport;
 
 [Severity: Medium]
 [Finding: main-1-1]
 [Sources: opus-5-5]
-For T6+ encapsulated GSO, this changes the added size from struct
-cpl_tx_pkt_core to struct cpl_tx_pkt, which is 16 bytes larger.
+Is pi->lport the right value for c.u.init.txchan? The firmware ABI header
+names this byte as a TX channel:
 
-calc_tx_flits() uses the return value directly, as
-DIV_ROUND_UP(skb->len + hdrlen, 8). The work request therefore grows by
-2 flits and the immediate-data threshold drops by 16 bytes.
+    struct fw_ptp_init {
+        __u8   sc;
+        __u8   txchan;
+        ...
 
-If the old value really was short by the WR header, this is a TX work
-request sizing fix. Could it be split out with a Fixes: tag, since the
-commit message says "No functional change is intended for T4/T5/T6"?
+On T7 the driver keeps the two values separate. t4_init_portinfo() does:
+
+    pi->tx_chan = t4_get_tp_port_chan(pi->adapter, port);
+    pi->lport = port;
+
+t4_get_tp_port_chan() returns the port index only up to T6:
+
+    if (CHELSIO_CHIP_VERSION(adap->params.chip) <= CHELSIO_T6)
+        return pidx;
+
+    return adap->params.tp.channel_map[pidx];
+
+On a T7 port whose channel_map entry differs from its index, the Rx
+redirect command would carry the port number where the header says a TX
+channel is expected.
+
+The commit message says this is intended ("as does the channel of the Rx
+redirect command") but gives no reason. If T7 firmware does expect the
+logical port here, could the commit message explain why, or could the
+field be renamed?
+
+>  	c.u.init.absid = cpu_to_be16(receive_q->rspq.abs_id);
+>  
+>  	err = t4_wr_mbox(adapter, adapter->mbox, &c, sizeof(c), NULL);
 
 [ ... ]
 
-> +#if defined(ARCH_HAS_IOREMAP_WC)
->  /* This function copies 64 byte coalesced work request to
->   * memory mapped BAR2 space. For coalesced WR SGE fetches
->   * data from the FIFO instead of from Host.
-
-[ ... ]
-
-> +#if !defined(ARCH_HAS_IOREMAP_WC)
-> +		writel(val | QID_V(q->bar2_qid), q->bar2_addr + SGE_UDB_KDOORBELL);
-> +#else
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+> index 71d9368106962..b33ded33a9f26 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+> @@ -1529,13 +1529,18 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
+>  #endif /* CHELSIO_TLS_DEVICE */
+>  
+>  	qidx = skb_get_queue_mapping(skb);
+> +	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
+> +
+> +	/* A PTP packet is timestamped only if it fits in an immediate work
+> +	 * request: the timestamp is read back through adap->ptp_tx_skb, which
+> +	 * the SGL path would orphan and keep mapped.
+> +	 */
+> +	if (ptp_enabled && (skb_is_gso(skb) || !is_eth_imm(skb, chip_ver)))
+> +		ptp_enabled = false;
 
 [Severity: Medium]
 [Finding: main-1-0]
 [Sources: opus-5-5]
-Is ARCH_HAS_IOREMAP_WC defined anywhere? These two guards are its only
-uses in the tree.
+This isn't a bug, but this T7 patch also carries several fixes for T5/T6
+adapters already in the field, and none of them has a Fixes: tag:
 
-If it is never defined, cxgb_pio_copy() and the SGE_UDB_WCDOORBELL
-path are compiled out on every architecture, x86 included. Every T5/T6
-TX doorbell then becomes the plain SGE_UDB_KDOORBELL writel().
+  - The PTP Tx slot is now claimed after the credit and cxgb4_map_skb()
+    checks. Before, NETDEV_TX_BUSY or a mapping failure left
+    adap->ptp_tx_skb set for good.
 
-The rest of the driver still assumes write combining is in use:
+  - PTP packets no longer take the SGL path. That path calls
+    skb_orphan(), so skb_tstamp_tx() found no socket.
 
-  - cxgb4_pci_chip_init() maps BAR2 with ioremap_wc() and fails probe
-    on the write-coalescing qpp check.
-  - adap_init0() programs SGE_STAT_CFG to read WC stats.
+  - cxgb4_ptp_is_ptp_rx() now has bounds and protocol checks before it
+    parses received data.
 
-As a result, the wc_success counter can never increase. Was this
-intended, given "No functional change is intended for T4/T5/T6"?
+  - T5_PORT_REG() Tx timestamp reads and FW_PTP_CMD port IDs now use
+    lport instead of port_id. The two differ when params.portvec is
+    sparse.
+
+This patch also depends on T7-only symbols (T7_PORT_REG,
+T7_MAC_PORT_TX_TS_VAL_*, MAC_PTP_SUM_LO_A, CHELSIO_T7), so these fixes
+can't be backported on their own.
+
+Could they be split out as separate patches for net, with Fixes: tags?
+
+> +
+>  	if (ptp_enabled) {
+> -		if (!(adap->ptp_tx_skb)) {
+> -			skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
+> -			adap->ptp_tx_skb = skb_get(skb);
+> -		} else {
+> +		if (adap->ptp_tx_skb)
+>  			goto out_free;
+> -		}
+>  		q = &adap->sge.ptptxq;
+>  	} else {
+>  		q = &adap->sge.ethtxq[qidx + pi->first_qset];
+
+[ ... ]
+
+> @@ -1581,6 +1585,12 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
+>  		goto out_free;
+>  	}
+>  
+> +	/* Claim the PTP Tx slot only once nothing can fail any more */
+> +	if (ptp_enabled) {
+> +		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
+> +		adap->ptp_tx_skb = skb_get(skb);
+> +	}
+
+[Severity: High]
+[Finding: main-5-12]
+[Sources: opus-5-5]
+This isn't a bug introduced by this patch, but moving the claim down
+widens an existing window. Does the PTP path in cxgb4_eth_xmit() always
+run under adap->ptp_lock?
+
+t4_start_xmit() decides whether to take the lock from one call to
+is_ptp_enabled():
+
+    if (is_ptp_enabled(skb, dev)) {
+        struct adapter *adap = netdev2adap(dev);
+        netdev_tx_t ret;
+
+        spin_lock(&adap->ptp_lock);
+
+cxgb4_eth_xmit() then calls it a second time:
+
+    bool ptp_enabled = is_ptp_enabled(skb, dev);
+
+pi->ptp_enable is a plain bool, and cxgb_hwtstamp_set() writes it with
+no synchronisation against the transmit path. If the flag flips from
+false to true between the two reads, this skb takes the PTP path without
+ptp_lock. Meanwhile another CPU may be sending on adap->sge.ptptxq with
+the lock held.
+
+If that happens, both CPUs could see adap->ptp_tx_skb == NULL and write
+a WR at the same ptptxq pidx. Both would advance the ring and ring the
+doorbell at the same time. Both would also store skb_get() into
+adap->ptp_tx_skb, so one reference leaks.
+
+The claim now comes after reclaim_completed_tx(), calc_tx_flits() and
+cxgb4_map_skb(), so the gap between the NULL check and the claim is
+larger than before. Could is_ptp_enabled() be evaluated once and the
+result passed down to cxgb4_eth_xmit()?
+
+> +
+>  	wr_mid = FW_WR_LEN16_V(DIV_ROUND_UP(flits, 2));
+>  	if (unlikely(credits < ETHTXQ_STOP_THRES)) {
+>  		/* After we're done injecting the Work Request for this
+> @@ -3509,7 +3519,15 @@ static noinline int t4_systim_to_hwstamp(struct adapter *adapter,
+>  
+>  	data = skb->data + sizeof(*cpl);
+>  	skb_pull(skb, 2 * sizeof(u64) + sizeof(struct cpl_rx_mps_pkt));
+> -	offset = ETH_HLEN + IPV4_HLEN(skb->data) + UDP_HLEN;
+> +
+> +	if (skb->len < ETH_HLEN)
+> +		return RX_PTP_PKT_ERR;
+> +
+> +	/* IEEE 802.3 PTP carries the PTP message right after the MAC header */
+> +	if (((struct ethhdr *)skb->data)->h_proto == htons(ETH_P_1588))
+> +		offset = ETH_HLEN;
+> +	else
+> +		offset = ETH_HLEN + IPV4_HLEN(skb->data) + UDP_HLEN;
+
+[Severity: Medium]
+[Finding: main-1-4]
+[Sources: opus-5-5]
+Does this handle frames that are neither ETH_P_1588 nor untagged IPv4?
+Only the MAC header length is checked, and the return value of
+skb_pull() is still unchecked. Every frame whose EtherType isn't
+ETH_P_1588 is parsed as untagged IPv4.
+
+A frame of exactly ETH_HLEN bytes passes the new check, and IPV4_HLEN()
+then reads skb->data[14], one byte past skb->len.
+
+Now take a VLAN-tagged L2 PTP frame (h_proto 0x8100) whose tag is still
+in the CPL_RX_MPS_PKT payload. Byte 14 is the high byte of the TCI, so
+VID bits 11:8 end up as the IHL, and offset can grow to 14 + 60 + 8.
+This check then rejects valid 60-64 byte Sync and Delay_Req frames:
+
+    if (skb->len < offset + OFF_PTP_SEQUENCE_ID + sizeof(short))
+        return RX_PTP_PKT_ERR;
+
+t4_rx_hststamp() then frees those frames and counts them as rx_drops.
+IPv6 frames with a non-zero traffic class nibble look like they are
+misparsed the same way.
+
+cxgb_hwtstamp_set() still accepts HWTSTAMP_FILTER_PTP_V2_EVENT and
+programs it as PTP_TS_L2_L4. In this same patch, cxgb4_ptp_is_ptp_rx()
+checks h_proto == ETH_P_IP and ETH_HLEN + sizeof(struct iphdr) before it
+reads ihl. Should t4_systim_to_hwstamp() do the same before using
+IPV4_HLEN()?
+
+>  	if (skb->len < offset + OFF_PTP_SEQUENCE_ID + sizeof(short))
+>  		return RX_PTP_PKT_ERR;
+>
