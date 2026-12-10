@@ -1,107 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936671;
-	b=IYZizfbGVA8tREfB8pvCX8NFsT2DqXGyvNcWJHeItWX6Z1OAMiuHEENLx843KOWbkQlc
-	 1ZV6Cl8ima4kDlsLfvEUC9gtcLYQZB10IC6x5Qa965t1izAK5msxvg6zLykOTl1lrkbEe
-	 lJoyJjvCx+8k2m4/jNV+ZNoY06Q6DEVrxK91Ic7l8gbmUabvnd/9fYDvje9eESgUJPLlA
-	 Rw33Bj7FLw2zqCcA3Y0O3SHoFblAm9a4cpSNZ4acLG0U0qk/ZcAZIlVwVborGT54n0AVP
-	 ZHvYhNBxPRuXRmYCjjOY8GluR/1wTr6RKg51N5g1jVjXvNIG3td/5EkEs/BFUBqTKxA==
+	t=1796936785;
+	b=2p0UbzTGuVImX/9IvVubvfQB6XPVxw2tg+6WX9NDdCW/yLHTKzpN2JEkxrLuT2a0mB6d
+	 Y+0BAGFVy+QKVVfeMz8jOoMGT67Kli9FevkpdWvK1qI3Lg1H+pzD0g1qpe0pzqSPa2YBE
+	 mBXX36jG5tNLtpFAjCJrhHOuwPy3mqWKjWcEr929vBrQgmE/awDQxDdk8FLb8Uw2n53vF
+	 lV4bUH6VQgSE2oJURA5U9DlRGxoI+pjOgG/dLNj7cxxJyg4bWtHU/c+74ooeE6FqkwPWY
+	 AutMgfwXEUojDJACtL6WKxYQjmLiz2WWsSyoxX7MZ9Pco2wNjzruCCbvzIXUTqq16rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936671;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=p6rvZHtLQLfNyhriPBmD17NYiziqUe79xX57WmLmFNI=;
-	b=L2kMT0aE2xg1qtEv/6/Js2h8LF4Mv3DqXrbLhAE4qP4CAXJqitKcUeYzKpfl0Dc9l7A5
-	 5SLJW6LOZzfQk+mapzmLmkimcS1y7CVPeVcTMdrHO10MHuqLQ+dgHPK1kKI4ew6UgLmFS
-	 TterCmC1O+b6p6ysctxs/P75zMHd6FCvACQ4FrklLMvNAV62TjReo/JOH2jqJpZJDUhmX
-	 zB5DS+UqXbuhcc5gToj4gniU6m0GcImuxN27DcA1suMZ1XRQWIHYk01iOH+7byhqIZ/F7
-	 iGUY2ZQukj0Sq08c3eoAEDM7iUd4TP1YGj/SBlfI+ZIgUdUKEeeecGuXvpPukJMYk4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936785;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=qykg064T6F8fOce9MPWzREViQjna/r5D8AhgZ4iD70E=;
+	b=sr4yb6O5wnJjpHd6lFlZFnenunbkV258Mqb3+s/kq5TKCdcdhJ/Urq1xDmu7Y7AIPjWY
+	 UKMgNFCFoMwoeNAIypIsXP1TvGtFJWcI8/Im0V3GARWh0qTJiNgJHsiUNTOO7T0tAXp19
+	 t2C6SSWx7NZ5g7Vv7ddKtPJz6xro5TZBosM7D+IkISTm7XUtdVmO5BxCFBxDzggSH9qJP
+	 rB3ePKkjqRtesjcFF/CuR4zvev2wcJfFf5xKUsBROrFNTLm9NtM0YwJ5as7dn7gaBf1y6
+	 VwROr4OIqnpfHiwco1Yp8v1vfXFhZhsEhkiddTFcSc3jjO5clk7mX7XAVO8cIv5m89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHZgUo70;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1crgnkaO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ul+mcE78;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54468606A686
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54468606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E518B606A6B9
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:06:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E518B606A6B9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHZgUo70
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0414c1062so774725ad.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 13:04:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796936671; x=1797541471; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p6rvZHtLQLfNyhriPBmD17NYiziqUe79xX57WmLmFNI=;
-        b=HHZgUo70yKIznAdf3qA6tI6+YH4lyDx7Rmv7vB6iXIuAGp7xX41w4fhGs6a4G3mR8g
-         byA0HFhXn1Al5Ybfj+TOoSMWPLtTDjS+FmDRNOBvsh+WtejhXSgl0o715Aubnhzfrytl
-         Q4Ka2ySTqN3dTGo0ovp+fPzJfO/n8JWIYdY95esTWMD1trrgr/ILQJ68Gx3y5lBoTU8Q
-         JiYFS/s8zEdsScqYkFiop4u8A3UigzKsBEjRqCAHPS7+6H0zGrYRMedu3xNQ03E8yCBD
-         ah3bCRc5vYNUSsO0drqksvzYklrX4IJtcNrbDr5Gu85k8/w7BEOeNAQKJ/1Sw2+AwNq5
-         Phrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796936671; x=1797541471;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p6rvZHtLQLfNyhriPBmD17NYiziqUe79xX57WmLmFNI=;
-        b=yajDL8qLZr5hGbMdeXXNdjUd5DPmOkuxVF0cQx3GqqmYZ5+rEd8Brz314bfxZT+7cs
-         mk6Z4clCK0FePVsh3mvvakKDUWGssiJXMehhiSzO+vGXZjTST+TMQmmEKXHcCeFmwmF/
-         QS4kV8JKHT2wTNIGqOjNxEKd6NuMYwnXAJ1DTCsSKgnSXU3EsuFNwP74UPTySDs3J60w
-         znnYdot35ler63wAEPzqtHSLbA2cCoJGWcVqe6bNy6d56uePktG+grwJaWBtCdjahrgd
-         RoZjoeSxCZMfMRu1l6FNSCEJA4OdSBe16z21nCXb9KRoRA0LCfN6K1j91ngSAjhyVVwE
-         oxmg==
-X-Forwarded-Encrypted: i=1; AL+hErENdZFWH23NCwPLOFQa9xOZ8w5uFLa5iE0CSaqffzniK9ZPzlstopGXOX2du1e6RjKCrib0+9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf4sNelTZiS15lbZzFu3hpTYSOqgdvR0zXoeR4rf+ND49Dgb22
-	ObgMPJuYmKRQuJ7WTUcMvuRtvYthFTGCO3XukQpWH9ZeG6NxbWe3xP3o
-X-Gm-Gg: AZFdTZerfj6WssXuzzNqhdTWKb0Uquocd4YTO1Ua5Ckyxp+sBfbuTOqGVeKKkGGMgQh
-	f9voCXKp0IizZUt0RKoXQRXGtGNanRTeyvXinNifbNJkwy2+y6wdE7dhBSEPyy4ethzOkTWeZbF
-	1/cXBJh5TMstMPBFoHdfyskAvUomFZRVT1Zq+Cvv/Gwua8VmVfcaP3BIb2eXAdrweJS4cxeNy0b
-	sDa2nvUWuNTT12xrHOR2wt4hv0yxi9hIMuf0LVBa47YD8vFADoBIY4CPv3d5DBicoGX8hgE4OPZ
-	BAQrNXn/5glIisjs8Z2V6pL8L5L3cKPxwfypTfHgG9eGnx/OE61C95QioMp4rNnLYo7/oU1CM7o
-	30WwAlThPgcfk8eftVTiXquEf0ZhS/DxQoHD7Zsfcr8BK9+A5esTOualFt7tDMlq9sTnp6uKX++
-	VJ+vXIwEO+RyE56ma1ai/QTMpQOEeiVbfWjZrElZLae/gQl8czLPGzKm6kaQzwQnHzyomxD1ZBC
-	1hPJD9Oiab1EaGBpzQu7iDkS4kmcHtO0NqfeyEWyZdlyHQ4+N220G+ygmlJqRPvOWaavGuxne+v
-	sWEHG8jJy30nsUK3ekFYdmF8GybNcSr+Zw==
-X-Received: by 2002:a17:90b:3944:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b8ba7f3345mr201851a91.23.1796936670628;
-        Thu, 10 Dec 2026 13:04:30 -0800 (PST)
-Received: from localhost ([2a03:2880:7ff:5::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e8087bad14sm53226b3a.48.2026.12.10.13.04.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:04:30 -0800 (PST)
-From: Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>
-Cc: Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
-Subject: [PATCH net] net/mlx5e: Hold netdev instance lock for XDP features on profile change
-Date: Thu, 10 Dec 2026 13:04:29 -0800
-Message-ID: <20261210210429.3191091-1-dimitri.daskalakis1@gmail.com>
-X-Mailer: git-send-email 2.52.1
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1crgnkaO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ul+mcE78
+Date: Thu, 10 Dec 2026 22:06:10 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796936771;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qykg064T6F8fOce9MPWzREViQjna/r5D8AhgZ4iD70E=;
+	b=1crgnkaOijBJu/8dI9lU0KG/z7XyENZaMnG4iOSdY+VF37yNr9td3nC6qxUUuj9MMUW4gT
+	0EJ3htjCTy6srTor6vQzph4EsYIcwH8cGgki5s5py3QosWtFw+yRlYyFxVLqw61WhITwLQ
+	MSHuDCsX/FE1ehS9qBlfepznlHcXJw2M06PTGBoHVjD1/px16jAyVitsM2WcOygZUKPZcd
+	1CFR7H/fDxewBdS+uBUtRuOgfyv2cKYJSZ149/u85oYHsD5KYWlUo5AYlcbG6v9hi5CzbL
+	R9EuQduCSzydrp6H600aVgwc1FPZO9ZTuZic+i2oGyplnblwa7kJ9owJ/9rrIQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796936771;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qykg064T6F8fOce9MPWzREViQjna/r5D8AhgZ4iD70E=;
+	b=ul+mcE78VmPwisnToUytFiPIwzinuu1J89SAvXrFCyO7TnIJ4PFOs6RlmnAmNZRJUcwjBF
+	DMd/aTahH1NGBtBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
+	j-rameshbabu@ti.com, andrew+netdev@lunn.ch, danishanwar@ti.com,
+	d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com,
+	kuba@kernel.org, neelima@ti.com, pabeni@redhat.com, praneeth@ti.com,
+	pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org,
+	vigneshr@ti.com, willemdebruijn.kernel@gmail.com,
+	daniel.machon@microchip.com, edumazet@kernel.org
+Subject: Re: [PATCH net-next v14 2/8] hsr: Use skb_clone() while adding the
+ HSR header
+Message-ID: <20261210210610.c7NCcmIn@linutronix.de>
+References: <20261203-hsr_ptp-v14-2-1511ffd4c362@linutronix.de>
+ <179640694996.3146.70057174470778615@kernel.org>
+ <20261207111744.6dw8MZfO@linutronix.de>
+ <willemb.34904d089207c@google.com>
+ <20261210093209.jxCw-8NH@linutronix.de>
+ <willemb.1346d36c8ced@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,105 +82,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <willemb.1346d36c8ced@google.com>
 
-From: Dimitri Daskalakis <daskald@meta.com>
+On 2026-12-10 13:46:50 [-0500], Willem de Bruijn wrote:
+> Sebastian Andrzej Siewior wrote:
+> > On 2026-12-09 19:30:34 [-0500], Willem de Bruijn wrote:
+> > > Any ordinary, unprivileged UDP/TCP/raw socket sending
+> > > non-PTP traffic over hsr0 can enable SO_TIMESTAMPING with
+> > > SOF_TIMESTAMPING_TX_HARDWARE
+> > > 
+> > > Since this path already owns a private skb_shared_info after
+> > > skb_cow_head(), clear the timestamp bits whenever the clone has no owner:
+> > > 
+> > >         if (!skb->sk)
+> > >                 skb_shinfo(skb)->tx_flags &= ~SKBTX_ANY_TSTAMP;
+> > 
+> > I see. I kept this as-is. Later in the series the cloned skb gets a
+> > socket assigned. At that point I added a removal of the timestamp bits
+> > if the socket is missing.
+> 
+> If this is only an issue in the middle of this series, not at the end,
+> then it is a less serious concern.
+> 
+> Still, when respinning, preferable to not have this broken at any
+> bisection point.
 
-Switching the eswitch between legacy and switchdev re-inits the
-registered uplink netdev, and mlx5e_nic_init() and
-mlx5e_build_rep_params() update its XDP features holding only RTNL.
-xdp_set_features_flag_locked() requires the instance lock, so lockdep
-warns whenever the features change across the switch.
+I don't understand why this is an issue rather than lost optimisation. I
+may miss something. The packet is time-stamped as requested and the
+time stamp is later dropped because the socket is missing.
 
-Take the instance lock inside RTNL, as mlx5e_attach_netdev() does right
-after profile init.
+Then I didn't include it here right away because I would have to fold
+and resolve the conflicts in the middle of the series. To avoid this, I
+decided to address this while the socket is added.
+If you consider this needs-to-be done here (because it is broken and not
+lost optimisation) then I can of course do so.
 
-This was verified on a host with a ConnectX-7 and lockdep enabled.
-With an XDP program attached, legacy -> switchdev -> legacy:
-  before: WARNING: ./include/net/netdev_lock.h:17 at xdp_set_features_flag_locked+0x65/0x70
-  after:  no warnings
-
-Fixes: 8f7b00307bf1 ("net/mlx5e: Convert mlx5 netdevs to instance locking")
-Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
----
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 13 +++++++++----
- drivers/net/ethernet/mellanox/mlx5/core/en_rep.c  | 13 +++++++++----
- 2 files changed, 18 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 227695dfa51d..30f1eaba06a1 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -6047,7 +6047,7 @@ void mlx5e_destroy_q_counters(struct mlx5e_priv *priv)
- static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
- 			  struct net_device *netdev)
- {
--	const bool take_rtnl = netdev->reg_state == NETREG_REGISTERED;
-+	const bool need_lock = netdev->reg_state == NETREG_REGISTERED;
- 	struct mlx5e_priv *priv = netdev_priv(netdev);
- 	struct mlx5e_flow_steering *fs;
- 	int err;
-@@ -6080,16 +6080,21 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
- 	mlx5e_health_create_reporters(priv);
- 
- 	/* If netdev is already registered (e.g. move from uplink to nic profile),
--	 * RTNL lock must be held before triggering netdev notifiers.
-+	 * RTNL and the netdev instance lock must be held before triggering
-+	 * netdev notifiers.
- 	 */
--	if (take_rtnl)
-+	if (need_lock) {
- 		rtnl_lock();
-+		netdev_lock(netdev);
-+	}
- 
- 	/* update XDP supported features */
- 	mlx5e_set_xdp_feature(priv);
- 
--	if (take_rtnl)
-+	if (need_lock) {
-+		netdev_unlock(netdev);
- 		rtnl_unlock();
-+	}
- 
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-index ca5da48626f6..a7c5678fd70d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-@@ -847,7 +847,7 @@ static int mlx5e_rep_max_nch_limit(struct mlx5_core_dev *mdev)
- 
- static void mlx5e_build_rep_params(struct net_device *netdev)
- {
--	const bool take_rtnl = netdev->reg_state == NETREG_REGISTERED;
-+	const bool need_lock = netdev->reg_state == NETREG_REGISTERED;
- 	struct mlx5e_priv *priv = netdev_priv(netdev);
- 	struct mlx5e_rep_priv *rpriv = priv->ppriv;
- 	struct mlx5_eswitch_rep *rep = rpriv->rep;
-@@ -872,14 +872,19 @@ static void mlx5e_build_rep_params(struct net_device *netdev)
- 		params->log_rq_mtu_frames = MLX5E_REP_PARAMS_DEF_LOG_RQ_SIZE;
- 
- 	/* If netdev is already registered (e.g. move from nic profile to uplink,
--	 * RTNL lock must be held before triggering netdev notifiers.
-+	 * RTNL and the netdev instance lock must be held before triggering
-+	 * netdev notifiers.
- 	 */
--	if (take_rtnl)
-+	if (need_lock) {
- 		rtnl_lock();
-+		netdev_lock(netdev);
-+	}
- 	/* update XDP supported features */
- 	mlx5e_set_xdp_feature(priv);
--	if (take_rtnl)
-+	if (need_lock) {
-+		netdev_unlock(netdev);
- 		rtnl_unlock();
-+	}
- 
- 	/* CQ moderation params */
- 	params->rx_dim_enabled = MLX5_CAP_GEN(mdev, cq_moderation);
--- 
-2.52.1
-
+Sebastian
