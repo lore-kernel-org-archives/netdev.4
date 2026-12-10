@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922494;
-	b=tdNAyHQRdiqDhJg1hpWlvcr/25bgwG1EN94pxiSILsulEmFEulSn162KgSP5rwBMuHVy
-	 0y0IM2YZ38QOT+U+2ugLS1K/PXal6AqdE74+8xyA0kzDoSrJM47edryuC0g4uLCiS+lE7
-	 pW9WMgZzgVJfIDTY6EXagO3wttYroqgT6v0PH5Po2V8D0jeWZowedruV3U9jfX0uC0Emm
-	 7we93mWR8rQf+UkECcyzHPHDDSi78oW6Gc6kv7wr8xwjb4kjc1hsoTdn4EEZ0QQ7Eol5W
-	 QS4yYZl6VbSOMODU0O8Jn/SIZBevIEIZLx2WeX93YrVVDKFu16zXs4Z12a5LatGdGeQ==
+	t=1796922497;
+	b=Y9fOqbST576Cn3vb08ZbeNOTiry3ExI+usErocsQSeezuvETF48oLSAf3ZQw8vbtyzuI
+	 d7ClVO/Qd8Rg4QDolblD3SxsOcF0+xD+MRGVzJww2VRFqUMMO1LSyGHNatgeIkkpH2hGf
+	 +ejJl9fHTSOyNF4/MDSF/MFwYrMBBLqS8dYGdx3fpSR0A7nKiT+OXxHCkBpwoK0KQsUY8
+	 EnfGUFkKTJ9CIqNvubhuLoAqqi3qzCxcrd2Tbirgc/qDkBwQhXqEg0TwTxG3tYvdzlzNF
+	 MOmYrXexgmluwhD/w8VY4rAEAsJrnCMhpKtovyd1gDwJ7y4UppoSGwqW0I02mvWvhpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OLaLmgB1naYU4OLK/0irO1vnkODOT56SnjV9sr/3TDM=;
-	b=EKaiTiYKpRFXIQCD1hpd5bQm0+mKkUFIeqIFJJMQCXsyFZ2h4dWCr4lA3N63P910zZVe
-	 8Wgia2q1/wq61uegsRBNeJxx7UY/hktzv1QntssbkbPGmO2mSqx/wRuejceQFqsAf+TP6
-	 fzuHbnZcEFd/0VKOTebPUyTRkNo1c57phcmqdqAT/u7vavYM8+7YtJ4Cv3wBbMyYdIIth
-	 aMtg5yjrEafyzm2RSZ89IG/sbnG5+WZ8e+T6JT63m+Kc80xO5oXFBLOLaktx2Dbc46hZ5
-	 weSJwrgIxhKTSmr9hL5Q/h/rRkN8vU6+sHke6xzkY2GNYczTXnvaYYsFvcbN6Y5Afbw==
+	bh=X/rmvBKzNjBoOj+hOqEGFZorMNMfy0UyyeFh5WbSMc4=;
+	b=fUznBKhD+lS4O0Hiy+uOBHMxoBZu+6xpPqJCj02Xv/0cbjnXmIZ3lmpyyEUrGpQlFwDO
+	 LihqzFKgQiVcDDEBa57X5+kTVOWtDF5yBOqCqzGMA02Z7yEIyC4kWXfxpdak72nVCMfP1
+	 4iqqNsG+HcwqqYZJHnBosEQEyKS/8Sm0XtVFjdB7AE/XsuG8tRMBYwskTLeRbQVDoyAd+
+	 Eg8nYyvOa6ls4Gnt+Vzvj8gKualW6sQlyjoTxOYN8OI9jQG5BfdzndrdiXJGE2MsWQhhH
+	 sOXS5lWl+YE8FVkGU7e7C7Ur8s/3Y/IkD7NTZgOQyc++9BlipUPNl58VapsHKFkfmOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVSiO0Yv;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKNW2VBo;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81760606A32E
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81760606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D64F7606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D64F7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVSiO0Yv
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3874cf7625cso1026913eec.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:08:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKNW2VBo
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38692f62b22so4534407eec.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:08:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796922494; x=1797527294; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796922496; x=1797527296; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OLaLmgB1naYU4OLK/0irO1vnkODOT56SnjV9sr/3TDM=;
-        b=rVSiO0YvzJIfthEHw1gXNw1Bi/HYFOO6VXMLPlrl1qPvQTXBIGXbPnFQxZfdsvKV9+
-         83xcdEzVLCjd4sWJtjLe4WvkKllzQ/divtIP3ZLq+5BVqbxo8aZacg9kb9IhGEhHOysQ
-         svabeNvZEDuNtI5krM3cVf71Og9xGFw6aJx/r/Wa7ZvMSs6fGufspuwE8oX9lu3BY7pA
-         2159NqiJSKGUiwk+rQrsOFFilcMHk/vy+jQl2/1V4Kn7XfGpwX6bubeX+Krlv7CREgBr
-         vh0J07AIsWteJpTaRBgBMShV5PpVqhQ0w92IdQQt0hmYgLMPK8v+ieltg67SDCA6SphP
-         HMyQ==
+        bh=X/rmvBKzNjBoOj+hOqEGFZorMNMfy0UyyeFh5WbSMc4=;
+        b=PKNW2VBozU7BFeRnuydhuRfbRsGL1GPbTUKEf2D9XJhduoOgJ+t6/Yl5kg7ygCWnSn
+         W+HomVY5VoRk2x5k3UwUtXqgtumbBkyfv9rHKYHvREckTM+93uu0At3vPE0pl4ONCFtc
+         HbTxXjJIX1c0iEvJ59ivz1ERJ92aXO8xL9nvIzNM60tLb3+jb9Is6uwo7KldedNH/ZAx
+         I63GcNr9IV7s7LW1AhYMIPQ/LmyuGBZCJJ2CyW8huYD4p89F5SWKIDZd/4qJXjp5c0AX
+         S45XS04cnvoCPgh+3nzj7XdvrEEsufSrjQEAW7WmCIx6qP3bz+iykfRMrJ9Jn3WQkTDQ
+         Mwaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922494; x=1797527294;
+        d=1e100.net; s=20260707; t=1796922496; x=1797527296;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OLaLmgB1naYU4OLK/0irO1vnkODOT56SnjV9sr/3TDM=;
-        b=mDOgipMnOmIoPZw9DZXfz5RRG2cj0WxPFFuz/l89MrRwE4EJHE0kV+AN03orKIgXGG
-         7GuDLrgnJl+5A9bMVh4IPtvzAl97rXRonEPwXsnGYDZgR/UMOSeEPHsKnad5xoP7+BmI
-         rrqWRQhSlDZKVHUSJgSjlQi/FFr08gbyiet2aEsx++NcP46OWPLupexy8CFjnHrTysbN
-         I/e2uWkGRrBG+7YQu9LbWEQ0DtphF11Ij8mCEmYQd0YE3P/HvSxM6KwKQPVikHZccAdN
-         cwUaJCt/oxIATAYuhi6mPhGSUWaKNnvMs/onafOfKYbPLZ13ABLBwUEixzLKqvZ1lw0O
-         7L0g==
-X-Gm-Message-State: AB4q+uFWT/emxpGvQ3qE9a7sLF1xJb7vX7dsPC17Azvjsa08bP3dcHJn
-	6ckNyA+wLczCl7dMpL8JfxTIaHt3ppQ2VMY6YQvigEJtVR5ZsgcwZEQJiyMfv+cfT84=
-X-Gm-Gg: AZFdTZcKSyuFyc0Rs2bXjA2ugh+sM8Tza3zR4GCl7aVNDvcBF+r9IGzqN1EChi6FmHe
-	0/gNOVJdaUZdW8KDUAHDFwk0kg9LPGHT9zv8OUSqb7aDFNJ1UBZJDF0thmVtf4sqdHP01mJATyf
-	CcjIHui1UZl/3FWfcCfQ25bfiB0DkmvpxYAaiGol/MOKSodeRFwo/rJmAv5XYZEE0w2nJJhKoL0
-	CZC8efUrBOxs0d/uJQXjbnu03Qn06UqWwfJ/4mWSuq8KN7BiXrAk9WkF4Uj24u1HUjlmKXzHHni
-	jshVZoRL0d/gRDPsjDqA5J1sgIGyJMFz2U9xiXWzkGctyyqMZe24C32U8HdBM17zj/ZwtRfiq8C
-	Pb0TfAS+vQSLJhGOmgamxVzYV3johE9/zDUUXoxY0RTOeBiAo/JUXIHIqjF1314Jgj/kx3M7OPx
-	EBTUSd37E62CKgHOVSVZPOpdXU6dNfY7ROjC+ft9lcdPc9OC708pnBrGa8z2mFd3S09lgfs+kkf
-	cAGtWbYclseLC5IJWjIzwo3UItyWx7pwttS465I7HruJv6VcHBmH2Ckd4nmb81e/fG/kKFE8dEH
-	NI5TVYAKpHkcqLLSIDwVBAuieFogXKYHjJnE6IKvY0B/B6Snnldjq76QcYJVIU234CEJO1hh1Rd
-	FrzL4vqrJzmKytXvuznKiZsEtRmnBDiC+aeWMYVGjcCcS/arkY7+3EB7E465c0kIg7ufiQ7+zl0
-	NFZe0jOyupiI5Vmk8XLeA=
-X-Received: by 2002:a05:7300:a59a:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-389bc54ff26mr7755061eec.13.1796922493605;
-        Thu, 10 Dec 2026 09:08:13 -0800 (PST)
+        bh=X/rmvBKzNjBoOj+hOqEGFZorMNMfy0UyyeFh5WbSMc4=;
+        b=06gObtAmeLiKSrbNNXSHi5uDkoWwNva6mZ9d/q4ONplcxMGt5swO8hY/wVOrM8ILVd
+         4ZHUFuer7bhaZfQdC9Z3LAT/iKS1iiBiOMuB2Oy8Q7tEzSxGMo5VZlwM8e11dtHaHSE/
+         wQQiMH2+w7s7wnAI/B/BuLnbfMSFAvHW+B/PwALJ737EbAECkdy1kfi+4OHpMS0TstVq
+         6JBAF6zQMcA70ukcRSSb17xQpWYYz9doT+pBx2V36VgX5kNtvqiNz+KSb/VjvyuEpt1q
+         NDWIEztftcTQecSOPV8JOV5vmkgkWoDwy8lR6O+aP0WqKCjHIoYZgb2fQ8NdSatwDZFR
+         s5BA==
+X-Gm-Message-State: AB4q+uEXfYcnjPaa+MZoBumpbwULGYqhJIvHRdbXPCkUeEH7fV6gR9Ra
+	BT5v2WbC3v7Ji5K+Ong++yI0LpAro8hjDWwJoE05mI6A0igZ7cLQORpsTwgSSDtvA8g=
+X-Gm-Gg: AZFdTZeZnMkoL0JcXg40ZqgJNlDRhnba5zWWaoH+/l4m9LuANJDRf6Yp+qbaGHaSW2W
+	srwlw8LJK6gqV4JK+p7XFQgwGHIrvuHidK+fGu1U/idfpJXrk2vYq5nao3EbGGsHWpAprPxzsxH
+	KMz6hPdBEoSoizXXpYdhZLpuDmS5mFEk1Gw7dJaoafOvJ7nT8bso9JSTu009v98h3RWv/evJo9A
+	3ITEjG+n2XSdo9UQQ1Y9h6daWjr/GpF0jlyBrFkrXR+3sUJo3ZgdyzfxfyWGQvbrO2D1FXjwzHv
+	04BgxOe/gRCrS8Z/yO0pwgNKu5Dgam12yne5oqQUDKfHKTng8LyS2JZpNLIMZFuOE1nBfWxGUnG
+	vUDmeGz22nOQ2NfxBVXbKhOD6h2s15nBNdF8+483CfWfLSON8hfBw2iTXgtLdXjqeJbACpxXiW3
+	cmaH7bfriRRhBqcVz4bSYoyVyJSVjZxQZAR9IMZKesRpXYM8PB6n1hGNGknyrLKeAZ6KTsNCsA3
+	k3dc3Wkk5a583QeU5IFQdaCZrFfGiyVL/oJByOe9CqHgnH8xA1A4WQngqxntqzW+xg3cyN9kSwR
+	45H7BXKxglS+ZKLobLqtDt9RbwRqmFAyjxXYRcVaJY/dOovkApAMiATZnvmTOuerhLUcSuQRH/u
+	cG3Rv9iI8lmv76WZkbfZRVibzu+D6NsmxEo60s/iWGarZp6xGV2/h0Etr1o7EoDBtrajOqqRNSS
+	nL/6ljDt6JlbU5fJJD1A==
+X-Received: by 2002:a05:693c:41cc:10b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-389bc4fc8cemr6033405eec.10.1796922495763;
+        Thu, 10 Dec 2026 09:08:15 -0800 (PST)
 Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm19996419eec.25.2026.12.10.09.08.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm19996419eec.25.2026.12.10.09.08.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 09:08:12 -0800 (PST)
+        Thu, 10 Dec 2026 09:08:14 -0800 (PST)
 From: Ahmad Byagowi <ahmadexp@gmail.com>
 To: netdev@vger.kernel.org
 Cc: richardcochran@gmail.com,
@@ -89,10 +89,11 @@ Cc: richardcochran@gmail.com,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	jonathan.lemon@gmail.com
-Subject: [PATCH net v9 5/8] ptp: ocp: recover SMA direction from both enable bits on bind
-Date: Thu, 10 Dec 2026 09:07:55 -0800
-Message-ID: <20261210170758.5783-6-ahmadexp@gmail.com>
+	jiri@resnulli.us,
+	arkadiusz.kubalewski@intel.com
+Subject: [PATCH net v9 6/8] ptp: ocp: correct the DCF output frequency
+Date: Thu, 10 Dec 2026 09:07:56 -0800
+Message-ID: <20261210170758.5783-7-ahmadexp@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210170758.5783-1-ahmadexp@gmail.com>
 References: <20261210170758.5783-1-ahmadexp@gmail.com>
@@ -107,54 +108,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An IN: None request clears the input register. On bind, interpreting
-a clear input enable bit as an enabled output (SMA1/SMA2) loses the
-disabled state that is already represented by the register pair.
+The output table uses 77000 Hz for DCF, while the input table and DPLL
+capability list use 77500 Hz. An output request for the advertised
+frequency fails and reads report an unsupported nominal frequency.
 
-For configurable FB and ADVA connectors, use both enable bits. An
-enabled input or output selects the corresponding direction. If
-both are clear, report the disabled connector as IN: None. Keep
-the existing per-connector default if both bits are set, and leave
-fixed-direction hardware unchanged. Probe does not rewrite the mux.
+Use 77500 Hz for the DCF output selector.
 
-Fixes: b2c4f0ac53f3 ("ptp: ocp: Add ability to disable input selectors.")
-Link: https://lore.kernel.org/r/179579808276.3135.5382400825629748441@kernel.org
-Reviewed-by: Simon Horman <horms@kernel.org>
+Fixes: 09eeb3aecc6c ("ptp_ocp: implement DPLL ops")
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
 Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 ---
- drivers/ptp/ptp_ocp.c | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ drivers/ptp/ptp_ocp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-index 0fcfbb5864179..12b0bd35a19eb 100644
+index 12b0bd35a19eb..df4cb5e90c536 100644
 --- a/drivers/ptp/ptp_ocp.c
 +++ b/drivers/ptp/ptp_ocp.c
-@@ -2926,13 +2926,22 @@ ptp_ocp_sma_fb_init(struct ptp_ocp *bp)
- 		for (i = 0; i < OCP_SMA_NUM; i++)
- 			bp->sma[i].fixed_dir = true;
- 	} else {
--		reg = ioread32(&bp->sma_map1->gpio1);
--		bp->sma[0].mode = reg & BIT(15) ? SMA_MODE_IN : SMA_MODE_OUT;
--		bp->sma[1].mode = reg & BIT(31) ? SMA_MODE_IN : SMA_MODE_OUT;
-+		u32 inputs[] = { ioread32(&bp->sma_map1->gpio1),
-+				 ioread32(&bp->sma_map2->gpio1) };
-+		u32 outputs[] = { reg, ioread32(&bp->sma_map1->gpio2) };
- 
--		reg = ioread32(&bp->sma_map1->gpio2);
--		bp->sma[2].mode = reg & BIT(15) ? SMA_MODE_OUT : SMA_MODE_IN;
--		bp->sma[3].mode = reg & BIT(31) ? SMA_MODE_OUT : SMA_MODE_IN;
-+		for (i = 0; i < OCP_SMA_NUM; i++) {
-+			u32 mask = SMA_ENABLE << (16 * (i & 1));
-+			bool input = inputs[i / 2] & mask;
-+			bool output = outputs[i / 2] & mask;
-+
-+			bp->sma[i].disabled = !input && !output;
-+			/* If both are active, retain the default. */
-+			if (!output)
-+				bp->sma[i].mode = SMA_MODE_IN;
-+			else if (!input)
-+				bp->sma[i].mode = SMA_MODE_OUT;
-+		}
- 	}
- }
- 
+@@ -1374,7 +1374,7 @@ static const struct ocp_selector ptp_ocp_sma_out[] = {
+ 	{ .name = "GNSS1",	.value = 0x0004,  .frequency = 1 },
+ 	{ .name = "GNSS2",	.value = 0x0008,  .frequency = 1 },
+ 	{ .name = "IRIG",	.value = 0x0010,  .frequency = 10000 },
+-	{ .name = "DCF",	.value = 0x0020,  .frequency = 77000 },
++	{ .name = "DCF",	.value = 0x0020,  .frequency = 77500 },
+ 	{ .name = "GEN1",	.value = 0x0040 },
+ 	{ .name = "GEN2",	.value = 0x0080 },
+ 	{ .name = "GEN3",	.value = 0x0100 },
