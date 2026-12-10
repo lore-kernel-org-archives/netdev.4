@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906252;
-	b=zJIkOkoB7FkJnGjncm8Vv5YgpxVCQVCbWxijcv+e91W/N3p6S3Zw1//68A2bmiAV6DQB
-	 eHzs0lmxYJ/gCrDjO/4TxcvYXcYDa4A0M6hTlt2UBnwf8mJ4TrBtlB9fu/Lveq9bZKNNh
-	 JouStXL7um2r8Y9dUPkWtzEtVGPnkbixFltFrxV2Q/VjL4V9v03zaCYQXkQOGUvDetxJW
-	 eh4SnOfsaE19b4cfAxTS1nUHEO6vouA1+TNKipczdviDhSc9Ji9O+0o0VichAH1hHMYbg
-	 89u+Gv41Ci3B9ZXF5D8040uyKlh0L8b907brl3eIs7dFbIY0di5xs34l0f4bxDE+d3A==
+	t=1796906278;
+	b=v6JjZQQ/5CxNS5OJ7F2ErjrPIwGAg6oMeSHde0ypOmfocsAdd//OV0x0hNz5CMZUTHS6
+	 Tu3XUvyy7T+DWe1WNAzDAS0muwh0oqNA5/BVzA3F0WRsEy+VafyVg6vFEw0eZBYHXKZy4
+	 lHmjY1KpSf0EzMqYaITtPDLyF6Al1cf7yr4NM9gkuqhKIqAp3smx5JgmBYdp+mIw7bt89
+	 WGI16PK/HQLi731/N6n5zH5JeumvejW7X12A/K/QP6dU2O8VRnR1/Y+4l+XE/P5U/QqHi
+	 vbTn47y0i8/QCq86W6CvR1DOuAAQuFCEHUgfvjToQ+IwBS1WDEtUR/Sl/LC3fV+ocmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906278;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=H7+tmRsly+t9/3rDbBBWBERILMIVmVJONN2PKyaXqCI=;
-	b=jX0Xkn7G5VQmCrUjVdo3GSypvlZFWyzUgfcSBnA8KNy23T7iCFrzHi7vyDqoeNtl1+i9
-	 I6IYQcxOL+QV7rM3tGGCoRnLVit+cM6S8YVKoOHy2t/19Fmz/FebsB7GGcFcxFxmcV+4j
-	 bsmPPManMiMooFNddgUSqER+ZqAfxbUzxU5XGWaobwjOZIcR6HTM/SaAaq6arl0J0Krft
-	 df6GJv3uJauZ1uXCDLku1rrEwXjVr4ObiQlJ7FC+r1dGa+y5MzrtIiZXBE4cItNaywu/Q
-	 bn2FDMsh8HxI75Kw8jJioDx2t99Fyys3JR8v9CAfIbYW52rCHPEVEUt57rePd/49lMA==
+	bh=LMW8cK1cl9yFrJzKtk9Y+DEEs2fxCma3R9vHCmIchdA=;
+	b=2vRIcm2vGUT252K2OiYEoSnjAJLZ/P74hyOHDjJxQN7UCWadUZIxysywnv6cfjKaMswq
+	 1dpBXpEA5w5AexnWsEGrJM+xQ6aVZ7z9MW1pa3ODQoEyQ9I5spYcGqcgSUQmSzJuAAyZP
+	 hPoYkmWnO51fCupEm8KveAe96WcfloG22ZaeuqnvTooxJ6TLN4MmpokTC9Wub9zc6bWiO
+	 rbYPNJHI5yRn5knL9y64fu8xPfESWfEn1+FpUWC3IPXLE3CxdgHSF+NmtGrndiA8nXJqO
+	 0IIjtLy58cpOqrAtDZIuJB52eWrIHpLnhbodhZSCWsBXkgU6BhJS4tB/OctMbkXR7bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnlBsRA6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRZ3Udo0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E49606A31A;
-	Thu, 10 Dec 2026 12:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B50606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnlBsRA6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C951F0092B;
-	Thu, 10 Dec 2026 12:37:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRZ3Udo0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDBBD1F0092B;
+	Thu, 10 Dec 2026 12:37:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906252;
-	bh=H7+tmRsly+t9/3rDbBBWBERILMIVmVJONN2PKyaXqCI=;
+	s=k20260515; t=1796906277;
+	bh=LMW8cK1cl9yFrJzKtk9Y+DEEs2fxCma3R9vHCmIchdA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VnlBsRA6d1wu8dd6wMsb1RdluU/GfpUXPcaId1INZgxhpshIEINHRLY1j7tuatD3j
-	 5LBbZos5PXKlqwbuM35pOrWlwEInYWWd1S+CExFgWVYPq5gbuyYWnq50b4KtGbvI4X
-	 aC+5yq/Meju7wkMYvUHP2XVpN/8lykgK7T14w8a8OaclSLcK2fYaCsioPOstmmUudl
-	 F+4hdmfm5BN15X/WZxOUVtvHOhHCVZEdYSyZClfiDbrnP0qYCkln7UHKNCXfkcn/9c
-	 BNeeQqIQKogMwXRYX0uix+k6WNibsPqZIXzf8iMM2E9FkulpWBzr9HVP3VM+h7tYBT
-	 0nIyLMcYxfeRA==
-Subject: Re: [PATCH] net: qrtr: tun: honor IOCB_NOWAIT on read
+	b=XRZ3Udo0l7HHGVtIJHcj1oaO72uAimUbw5UFrAxUqBgvBAH1Pp6EaimhOuZO2tf5Z
+	 pS9b8+8NMl1zQ7Hj9RoegCGt5/muYARVAwgxAq50ynUAgRcvEf2i7XzI8IufSdyLlw
+	 whhSxVwlg1Ulc5L90SXiGZQLbziegcG9q4NcuAGECDzeJWJ4L2KCetTB/D02JPvI2O
+	 3RWYbLRW5sAigkFW8Xd6euHmal3XnClTIPzsSo5ITWUEhoIFeTNqHZKymIKJivy0VG
+	 LnFbc7vaX6j/7jGtkW2UTCTOV/GxFoq/6JgL5iZ0BdXqbjLZMMLjiS57JKJXRdINiB
+	 P3BZWJSGBkbKQ==
+Subject: Re: [PATCH net v8 1/8] ptp: ocp: serialize SMA routing across sysfs,
+ PTP and DPLL
 From: netdev-bot+sashiko@kernel.org
-To: axboe@kernel.dk
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
-Date: Thu, 10 Dec 2026 12:37:31 +0000
-Message-ID: <179690625141.3148.968764633799709319@kernel.org>
-In-Reply-To: <20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk>
-References: <20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk>
-X-sashiko-severity: Medium
+To: ahmadexp@gmail.com
+Cc: netdev@vger.kernel.org, richardcochran@gmail.com, horms@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ vadim.fedorenko@linux.dev, andrew+netdev@lunn.ch, jonathan.lemon@gmail.com
+Date: Thu, 10 Dec 2026 12:37:56 +0000
+Message-ID: <179690627648.3148.2517495408415922625@kernel.org>
+In-Reply-To: <20261208003241.28083-2-ahmadexp@gmail.com>
+References: <20261208003241.28083-2-ahmadexp@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,101 +64,99 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In net/qrtr/tun.c, qrtr_tun_open() now sets FMODE_NOWAIT on
-  the whole qrtr-tun file (line 46).
+- [Low] The patch adds bp->sma_lock with the comment "serializes routing
+  and connector state".
 
 --
 
-net: qrtr: tun: honor IOCB_NOWAIT on read
+ptp: ocp: serialize SMA routing across sysfs, PTP and DPLL
 
-The patch makes qrtr_tun_read_iter() return -EAGAIN when IOCB_NOWAIT is
-set, the same way it already does for O_NONBLOCK. It also sets
-FMODE_NOWAIT on the qrtr-tun file in qrtr_tun_open(), so that io_uring can
-try reads inline.
+This commit adds a sma_lock mutex to struct ptp_ocp. The mutex is taken
+around the SMA show and store accessors used by sysfs, PTP pin
+verification and the DPLL pin callbacks. It is initialized early in
+probe and destroyed in ptp_ocp_detach().
 
-> diff --git a/net/qrtr/tun.c b/net/qrtr/tun.c
-> index 9726db31fc7ef..b4e3b1f824bd2 100644
-> --- a/net/qrtr/tun.c
-> +++ b/net/qrtr/tun.c
-> @@ -43,6 +43,7 @@ static int qrtr_tun_open(struct inode *inode, struct file *filp)
->  	tun->ep.xmit = qrtr_tun_send;
->  
->  	filp->private_data = tun;
-> +	filp->f_mode |= FMODE_NOWAIT;
+Link: https://patchwork.kernel.org/comment/27445092/
+Link: https://patchwork.kernel.org/comment/27445189/
 
-[Severity: Medium]
+> diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
+> index 625a85b2dc7e5..d5b5e85ddf31b 100644
+> --- a/drivers/ptp/ptp_ocp.c
+> +++ b/drivers/ptp/ptp_ocp.c
+> @@ -417,6 +417,7 @@ struct ptp_ocp {
+>  	u32			ts_window_adjust;
+>  	u64			fw_cap;
+>  	struct ptp_ocp_signal	signal[OCP_SIGNAL_NUM];
+> +	struct mutex		sma_lock; /* serializes routing and connector state */
 
-FMODE_NOWAIT applies to the whole file, so it covers writes as well as
-reads. Only the read path was changed to honour IOCB_NOWAIT. Can writes
-now block while IOCB_NOWAIT is set?
+[Severity: Low]
+The commit message says the old spinlock did not serialize "a reader's
+view of direction and registers". Should the debugfs summary reader be
+covered by this lock as well?
 
-qrtr_tun_write_iter() does not check IOCB_NOWAIT and always does a
-GFP_KERNEL allocation:
+ptp_ocp_summary_show() reads the raw SMA routing registers into
+sma_val[][] without taking sma_lock:
 
-net/qrtr/tun.c:qrtr_tun_write_iter() {
+drivers/ptp/ptp_ocp.c:ptp_ocp_summary_show() {
     ...
-	if (len > KMALLOC_MAX_SIZE)
-		return -ENOMEM;
+	if (bp->sma_map1) {
+		u32 reg;
 
-	kbuf = kzalloc(len, GFP_KERNEL);
-	if (!kbuf)
-		return -ENOMEM;
+		reg = ioread32(&bp->sma_map1->gpio1);
+		sma_val[0][0] = reg & 0xffff;
+		sma_val[1][0] = reg >> 16;
+    ...
+	sma1_show(dev, NULL, buf);
+	seq_printf(s, "   sma1: %04x,%04x %s",
+		   sma_val[0][0], sma_val[0][1], buf);
     ...
 }
 
-len is only capped at KMALLOC_MAX_SIZE, so this can be a high-order
-allocation that sleeps in direct reclaim or compaction.
+Each smaN_show() call reaches ptp_ocp_sma_show(), which takes and drops
+sma_lock for one connector only. After that, gpio_input_map() and
+gpio_output_map() decode the earlier sma_val[][] snapshot against
+bp->sma[i].mode, again without the lock:
 
-Before this patch, io_file_supports_nowait(req, EPOLLOUT) in io_write()
-fell back to vfs_poll() for this file. qrtr_tun_poll() never reports
-EPOLLOUT, so every io_uring write went to io-wq. pwritev2() with
-RWF_NOWAIT was also rejected with -EOPNOTSUPP in kiocb_set_rw_flags():
+drivers/ptp/ptp_ocp.c:gpio_input_map() {
+    ...
+	for (i = 0; i < 4; i++) {
+		if (bp->sma[i].mode != SMA_MODE_IN)
+			continue;
+    ...
+}
 
-	if (flags & RWF_NOWAIT) {
-		if (!(ki->ki_filp->f_mode & FMODE_NOWAIT))
-			return -EOPNOTSUPP;
-	}
+A sysfs smaN store, PTP pin verification, ptp_ocp_dpll_direction_set()
+or ptp_ocp_dpll_frequency_set() can run between the ioread32() calls and
+the decode. Under sma_lock, it can flip sma->mode and rewrite the routing
+registers.
 
-With FMODE_NOWAIT set, the write path now looks like this:
+Could the summary then print stale raw register values next to the new
+direction and route text? Could the TS1-4, IRIG, DCF and MAC PPS source
+lines also be decoded from stale register bits using the new direction?
 
-io_write()
-  io_file_supports_nowait()   <- true via REQ_F_SUPPORT_NOWAIT
-  kiocb->ki_flags |= IOCB_NOWAIT
-  qrtr_tun_write_iter()
-    kzalloc(len, GFP_KERNEL)  <- can sleep
+The four connectors are also never read as one consistent snapshot. This
+appears to still be the case at the end of the series.
 
-That runs inline in the submitting task or the SQPOLL thread. RWF_NOWAIT
-writes are also accepted now, even though they can still block.
+This only affects the root-only debugfs summary output. ptp_ocp_detach()
+removes debugfs before mutex_destroy(&bp->sma_lock), so there is no
+lifetime issue.
 
-Documentation/filesystems/iomap/design.rst says NOWAIT paths "need to
-avoid blocking memory allocations". drivers/net/tun.c and
-drivers/thunderbolt/stream.c both check IOCB_NOWAIT in their write_iter
-handlers.
+Would it make sense to hold sma_lock across the raw register reads, the
+four per-connector decodes and the gpio_input_map()/gpio_output_map()
+calls? One option is an internal show helper that expects the caller to
+hold the lock.
 
-The commit message only covers reads ("honor IOCB_NOWAIT on read", "so
-io_uring can attempt reads inline"). It does not mention the change on
-the write side.
-
-Should qrtr_tun_write_iter() also honour IOCB_NOWAIT? It could use
-GFP_NOWAIT, or return -EAGAIN when the allocation would block. If blocking
-writes are acceptable here, could the commit message say so?
-
->  
->  	ret = qrtr_endpoint_register(&tun->ep, QRTR_EP_NID_AUTO);
->  	if (ret)
+>  	struct ptp_ocp_sma_connector sma[OCP_SMA_NUM];
+>  	const struct ocp_sma_op *sma_op;
+>  	struct dpll_device *dpll;
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-nowait-qrtr-v1-1-47f9704c33a2%40kernel.dk
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208003241.28083-1-ahmadexp%40gmail.com
