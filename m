@@ -1,61 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906925;
-	b=sbn7ZBANevBij13mYOl195v4NERLLK3BrDajb4QzrjPyrF/M93vPKAkJvy0/qUl7pZU0
-	 bS+Z0ysHZDjO15Q1/IWQMQngZHd8i04diecqUb3N7cK7HZLiD842Xkwi6+lZtzDGhumBX
-	 VSev0408QaK2osn8oyBAOkxJnqXDiO+JrrUBUCN4i7gvPIvyHsOrN8koKjYwTO4uZbgkL
-	 rZkpgklcF4vcFzWTa1xC+FM9oi7Jjy6ekEGV5t7J7YwyG/3NZSUUuiSKLfNwb3opoUnVy
-	 1lOvNrIkntAxcfxL+h3aCRWxq7WNDXFE3TOTT/Fe1z6Nl0jQssFkCpjcsi3FwnNxLAQ==
+	t=1796906938;
+	b=CHvLCwkH/b7kTVwlfj+0caCQoP4kV/4QG91jJEZP6zfyrzKAQzyklcQwFPfbcDAmuri9
+	 ca5z5sBs6szAZxb9pHB41TqE1X5dJLh9gi0V1suW4aIR/7RmMZpaYWbXV81xeQ+DHal6F
+	 ayc4AJMOU+sNbJ65TvgbiXum66AFq3t092fvwCTRnIizbtIb8k3rFN9a1l4nI8YFVNar0
+	 4A4x4tkEPFwv6oPBx/HDn+JAJ7PQkWwsnT5mMx4S/4A79LFuSOTfiCKVDVbpaIphxUdHi
+	 ybYqO8th+q11sD8pgJVvcbXt2x1lKu0LncCUdcO6Cuh5TJXZCKPD59hCfvjyUU7id6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906925;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=tFQ2xMQcrlsc87IZZ/QT10+WzflqiRFCRib4GIcJKso=;
-	b=QemwSuKYjp6QZ5wa9B93UkXhOkfLEqO8lOhxQZcrv334WHlUqSfl1Lq4djF8VWgbZzcJ
-	 t0CVn04S78zLSZLuAT0PO9foqLT8+j8eRDc42KtBK8MMHrDf1XImEuUZm/r46422s5Xzp
-	 HgEXqDbf4AmtzTGHlax84RP662fbaoMN7w0qLTmPWDPHOCz+Thpn5VkeD2PVH0+bQLujD
-	 q1E5cLmisOVO0tLMjNMIUw9MJJtT1kn4RUwswur80YHHj4CYWG1qwyyCMd7wG+23kyx8h
-	 T1mvOfInryNBx/RbEkrIVscbtSGsl73+sfBnIifaXo5fsAZxWD52prLwcopBPqGLqsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906938;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bz7s4UHALis8fhMogAt90/5Ug9F/7scpmuEUZeEDIL4=;
+	b=sCSAsaAXEDQJ7yEyM8+mKoG9jjO+rXWa5Qs5tYs4Kh4fYnoXexzynntU0+upka+QxZfx
+	 aJKXZOQht+Eq5ihzy2bYexkk4jTvAY01NLToL2b7qtfSAOQ2It28NJVPMr8OnuGdy64Wc
+	 UfBvyMNInMvXh+G+mIz2l2e8A5Hkb5TC6SRO4FI6jBRG99FCz9iHwpJN/SRMzMxXAAUYm
+	 Q0bmNwYcn8tKPDOckzz5qmeXDdxYKeVPOazmn1pla2oeriATjfhovrSjMSKe845N0GsRp
+	 JGf07XEZM167v2ZYRAOKCuIwguHqEV+sWwUl3OTdQusNmhw8avKFM2EdvzYo0Vff5yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=MtZ0HeaH;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31GZkPj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95108606A31A;
-	Thu, 10 Dec 2026 12:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95108606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35C3606A31A;
+	Thu, 10 Dec 2026 12:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=MtZ0HeaH
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076b4139;
-	Thu, 10 Dec 2026 20:48:40 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: netdev-bot+sinfo@kernel.org
-Cc: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] igb: Fix potential I2C adapter leak on probe failure
-Date: Thu, 10 Dec 2026 20:48:39 +0800
-Message-ID: <20261210124839.180177-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31GZkPj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08B21F0092B;
+	Thu, 10 Dec 2026 12:48:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906938;
+	bh=bz7s4UHALis8fhMogAt90/5Ug9F/7scpmuEUZeEDIL4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=d31GZkPjsxBGsd5qkYQdcFFKubkSwqQKESkydQ7Ojk7qJh12fUz5P+x0ws06i4wgZ
+	 jURntRf8AnUF9bFfY6+1A8L/P9CFjjuvNKuRJefFwMNl7B9RBz1S9YZyT7EFumePho
+	 tEZyPOS1g9xMDsEtLa9bFRaKN8cxqWAnLtB5GnO6V+UuUbIvtzDnbnK0YI/m72Yw5e
+	 /hWe2EQGj0bffIEhdQDg0KPP6yLcEmyX7LNoUQEQ78LeScerbb5YRG3vGwEtLdsFwS
+	 z9vlKGWrRd49U9SjTmhakp8fQvLEX378O+zYXjjRnsAl1+Qz29ETkPmjxkakeBaB2R
+	 cURtFWGAqh8rA==
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+To: netdev@vger.kernel.org
+Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
+	Florent Carli <fcarli@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Simon Schippers <simon.schippers@tu-dortmund.de>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	bpf@vger.kernel.org,
+	Marek Kroemeke <mkroemeke@cloudflare.com>,
+	Matt Fleming <matt@readmodwrite.com>,
+	kernel-team@cloudflare.com
+Subject: Re: [PATCH net v2 0/2] veth: fix lost NAPI wakeup with threaded NAPI
+Date: Thu, 10 Dec 2026 13:48:52 +0100
+Message-ID: <20261210124852.1344464-1-hawk@kernel.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179483892696.3291.3267390747514422182@kernel.org>
-References: <20261116-c29ba55625-net-igb@mail.sdu.edu.cn> <179483892696.3291.3267390747514422182@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
+In-Reply-To: <20261209135831.191149-1-hawk@kernel.org>
+References: <20261209135831.191149-1-hawk@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,21 +76,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fffa86603a1kunm6b784e2693689
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE1JVh5MGR5NSUNKHh4ZSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=MtZ0HeaH+uLCWT1rQzH9/CLYyauyskcOqU2G6f0DPJmPl1O0TSFYwo3aPwaAzxhai23oItV4D1KB/4+BYBpWGRvMZpsjpmMkON9YyahxDVXCLMWAwjebEVpN1BxebB9zaPI9qWzAd582tpeYBVQJVJFCWENZZpZgnN14uo1h/Do=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=tFQ2xMQcrlsc87IZZ/QT10+WzflqiRFCRib4GIcJKso=;
-	h=date:mime-version:subject:message-id:from;
 
-Hi,
+On 09/12/2026 14.58, Jesper Dangaard Brouer wrote:
+> Patch 1 is the fix: smp_wmb() in __veth_xdp_flush().
 
-Sorry, I don't have access to an igb adapter, so I haven't tested this
-patch on hardware.
+FYI: netdev/contest cannot apply this series, because it conflicts with
+Florent's pending net patch:
 
-Thanks,
-Guangshuo
+  [PATCH net v2] veth: disable preemption between the NAPI mark and its wake-up
+  https://lore.kernel.org/all/20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com/
+
+Both patches change the same lines in __veth_xdp_flush(). They fix
+different bugs and do not depend on each other, so I am fine with
+either order. If Florent's patch goes in first, the resolved function
+after this series is:
+
+static void __veth_xdp_flush(struct veth_rq *rq)
+{
+	/* Write ptr_ring before reading rx_notify_masked */
+	smp_mb();
+	/* Once napi_schedule_prep() has marked the NAPI, the other producers
+	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
+	 * preemptible: with threaded NAPI, a preemption here would hold the
+	 * wake-up back for all of them.
+	 */
+	preempt_disable_nested();
+	if (!READ_ONCE(rq->rx_notify_masked))
+		veth_napi_schedule(rq);
+	preempt_enable_nested();
+}
+
+I can send a rebased v3 once one of them is applied, if that helps.
+
+--Jesper
