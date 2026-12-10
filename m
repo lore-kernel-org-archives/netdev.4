@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941337;
-	b=JtWnx2KGDxwW6/63WoeZd50yr+w6OzGJ2TDGbSCemx4SGaQ1r4L9rntvwStaJcwNVxQo
-	 H5iUETcC5aDDwj/00gXxJvReh1sPnF+EMjUXRYrEDQqs4LexLy8aLWlu2K6UDaJkPAp5y
-	 3IBv8nF+R7c6InvrQj14JiFIAg2i8rcgxJt+h+eaSvMyt0nG3vtSam5pAtmcyuH1OemPB
-	 0kz7hmyq7EHBHXOIzPXPQW5VvbdVFW13acR8yRa6kexb43VaUsHPfp4k6yPPGvEN4cQ0R
-	 U4FT5H3J9/0roIsO/F30hcUYi2dWMRpk3jog7Ii+6ttE4c0y7s7nnXl76aOSzeKMQ+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941337;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=8SmLKLgOcOsCVpoXafk26KBF/ll/vuaUPFX+1o9hnqw=;
-	b=Op0Q7evoEpekGXNIfyTO30Uxq3WysciyrWtTBG3ThS5aq9wRoRVgpuzMsrzEAUbJdqYZ
-	 Bc1cOsvICq2VrwbgToBU/KEFsyF5//aqvraCX4h1SAdpfCrHZQrDVq8nBX1arPeiN+v11
-	 9j0IIIE+CY9x8OaGt2oIFX0K2R9K0t/OVNI6Ou83Pw/3rCJ/cdU0jHWwTQfIRbJAFXq/w
-	 ggftQ6b+BTKGmUEJJhWv1RViRDUapsQ0cBiLKzB4gJgo3itqKWncBrT+AIUaEOdODQ5t1
-	 FfxUAobKRrbqdy9ABRfU9xce1zreDxnIzdvWDAQ9sbfWVqQvMfdXyenWjD+cZqgdWWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BBe6O8lk;
-	arc=none smtp.remote-ip=74.125.82.226
-Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796941735;
+	b=P9r1m4QmdYsa2V80N8ZCnIQ5IXqYwgUVtQYUyd6Wq345DJwOZVKWsnvM3rz4ejNrmEpu
+	 u2MSlctpLdBo9yLFd8foar69yHqiFrwfRn9W607Bwrtj4pLzvJZY7w8xvYgDaRiFuR9Bu
+	 wGVHY3m2YWZ142osFClr/O+ddjd61AwldwE5Ey/QMrzUNsdc8etSlzWJIJt3NLwf8nPTe
+	 bldNyhBniEtrYo5d0FZyXuY4i0xzlz6m+XQGq2Wo9ezePCKX3HUFyMrPrUGy+hJFnEgWd
+	 Qj/tkzjOwVnFZejWmCfKJuLoNWThjC4CxKIvDO/MV/0Z6zvzt3wKSN7tRmcrs7q5B3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qt3uDDbHNG+FaXJ8EpMt5OC3as06X8e24jD9/LhnDIE=;
+	b=y7sFCcEprEfhbbCBRBRTYaFqGJv2KFajJnJ8gj85GW7Yh6eYkyqq23nxJCb49p80sYTx
+	 qhgDeTAK3+gVFjR5Tg+veJKYol28Lghm9RX2K0lgXJXCCE92pSMEyPc0o1noKjvHBXhml
+	 4rrhNrlLg8idYM8ubA0YKMYaTD44ZHSLI5lb89G4BzH5WXSD/bmcy6LaA5cOCqBBQlhkI
+	 /VNBIEyTk0edJxTiIFxDcNTNmjZzCL5W+KmKwnrqiNBlH3RXS1YKJr2A9vrZP2zoL7R0X
+	 fXR577kDQ37ufJquVh98QN2lbQsM875n762NpSRyPMuUAriHKAIWdfXLh7IFEH06POQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9a8EXUA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B3B606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 22:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B3B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87763606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 22:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87763606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BBe6O8lk
-Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3874cf7625cso263873eec.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:22:16 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796941336; x=1797546136;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=8SmLKLgOcOsCVpoXafk26KBF/ll/vuaUPFX+1o9hnqw=;
-        b=Qxmj5tVbTtXjkyoVgFQtTGmTqz/ZyhL14S3mJZ9Cl3LN2CofPg8oTGZfXJCpnsORi6
-         FAtAA7HfZT10xytBlvYU9OrMVrfasTP9qbbp2wa55dbRJuE8fs6jBli1E1HtaCZH6yO3
-         HbNBS6yt3wqGJxCzjfCpfENFIkActp9cmNGM4VK07F9Y2xLpkh1msFIWCWWSc4NTXWLV
-         ujzxY2+VN2XkKRsroQgjH0fv9mm67NHwxfvnlu//8edj/xZnBENLOYv67lX6vUFZ+ZF9
-         WpAZ0NkopkkwtNBiUIzyfQ3eYvNnZ6g5V7cWq/it2FlxEIlvV5j5wMJH9rhvwIGOkOCS
-         6J5g==
-X-Gm-Message-State: AB4q+uHbshvt8gNkaX9q9XsPaXQH3OTl2VWi//N3gZtu7OlFfU/+Sxss
-	pwVm60iwtAPpoKQBMcTNcvv5eRwtflwGKWCE40uOHjDlQvW15kQIL4xA8QgXkB7rlZkq+dzEsO1
-	rI7pDblITq12t3TAyS/5dfchqZPIzqsV0nUFZ2tyPnlmgzIA8+Fqw/BtQ7Dujw2dixPhacA9kxX
-	CZeYK0TsEaE4LvetKrnY/WKbFiVr6ufHRoq52S9nL5MvKcW+sS0TVmoCNkaFfBiFCwm4tN+ZOJF
-	yz5WtgLRTOMg99p
-X-Gm-Gg: AZFdTZcfCX2GJaM/e34g103va4/Lg9M3wecSLZfdWb9m0lJUGhcYjaBd28oxdgm8FHx
-	FEHALcZHKFHd5+QAXY87Wq04UJjgbTL6J4um5VH1t22u9OD/9N1ZjgdwHttVBYsrSZIFznHnJ3u
-	uuWyYz1blZRj6UMJnkoV1RXIX3u2n5qxc+qvt+eee9OHm5bPo10nrdTa+NnnzZrSj6VQe2ql9AQ
-	olrREDBdHzSA1Q0Cyw8lhrpPPAxLFUJOAnoeVYMNy65+jhyCmh8VK1tllnOw7J9+5bZ4nQNiiwg
-	8qkNRcrTEerZZ2Tx7iEDYG3nUq5BAg9slptg8RzUqyP/Naz4SlofWkwB7NxGl+o5gXl/za8m4Ig
-	rUWtMDejE8zabU6f/Pm14CoDeTkNEH4m4Y/D5/vxPViMMMqZZgr/Ad47n4ifgMovQ3eQ/YL/IIx
-	KgFL2AIojInvj5ev4yJkj6sD4exRQHlQipRoa40sr5+9k=
-X-Received: by 2002:a05:7300:2214:b0:385:1e1c:9ab5 with SMTP id 5a478bee46e88-389e3629931mr506008eec.20.1796941335427;
-        Thu, 10 Dec 2026 14:22:15 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389e466a734sm32541eec.4.2026.12.10.14.22.15
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:22:15 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53639e47be2so3889441cf.3
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:22:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9a8EXUA
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5578d07096so11791766b.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:28:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796941734; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bhc55DUzYaGtKowicCAUkn3LnTkCSkKnQEIhYMOAOXH0sULJ6YrVBAiC6ouyqZMK0Q
+         qy2pWENl91pLBzvYOl8Uurfky+Mt/v7plYHnVUJH8p8l1Rv0HgYzMaE7ZvnKbhC7ZDdb
+         HE9yMISRQugHyBa/4v6uC/EkEtyBpRy/tliSbFO7CY3NMjovvTvSSATmfIxTMveNxCcZ
+         iu1eky5rqpeEWpiqrvZM0XA+dH+EY6faOLQQggqKiAbU35IqKZNtAqepeN5/+rFUMJNI
+         JXGQh4qd78fE0J1xbbciSqOAWsUbQiSK26TXLixXg2UN72/gP9Vt6GirzIgWZ2qR/aOP
+         Z/CQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qt3uDDbHNG+FaXJ8EpMt5OC3as06X8e24jD9/LhnDIE=;
+        fh=3fJpA+Pk8Q+t1Ch0a2ZXl7bM6pm3HXO+2q/n6pWOu5s=;
+        b=TuTUJ0bFKpNiXvJykihWCPews+KwhmWp49KEc00qNovk+LTO/7KJq7+EKzxFqrCO6+
+         ZvJ6Ay5/7XTYXU4HGvZztnw/0eyHOJl8Wt1xB7LTk5EltI1Fwr3wd9mEJAy/C1DrGfEF
+         HJr+InySWXrQnqS5P3VO9+gQ0J5Ak2/HfuqZ/M/LS+yAIfQZp96AtZATbR7PSY27WbeJ
+         kH530/62EuW4nnrwanFX+PpegcM6rKYAlfI0m2pSrDOGfrCgzdoGcRFCnhMWNHlooDgY
+         zyXPY3DqNNvryjEiPr07O6qKFNUELejiFpVIRu5DmaGvm2UcmcRmT4tPyxWpjDBB050t
+         2R+A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796941334; x=1797546134; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796941734; x=1797546534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qt3uDDbHNG+FaXJ8EpMt5OC3as06X8e24jD9/LhnDIE=;
+        b=i9a8EXUA1draTUV5stET6f7fg3o6SXFVf+/FFJI+SrbCvjGSmmSMDfdKnpzKxsEyj6
+         alg20vpUXdPDKYUS+kDLIJR6eDsHQ8RJeQo0Zo9Tgq1IQYRk42lYT5zW6/iDYPUdASyx
+         Nw6H8VTcLRC4kdsco2/uaF8AuuCwusGofn+MINj/SpMuGk4eFkPydCvvHp7XFYoObgbL
+         TuHPDSgbiSJQHcLaoMZlwEfCoFEYX2jjwS1P4YOvwp0V3M3NCsgZ5parCEG5Vvh1KvvA
+         D3G/7Js23nd5+nyas7Xf8nGaTXmuJvNPj3TdrVr0Vb7l2c7wHeKeL9GOVXCqvS9H9Lwl
+         75Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796941734; x=1797546534;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8SmLKLgOcOsCVpoXafk26KBF/ll/vuaUPFX+1o9hnqw=;
-        b=BBe6O8lkEr2Y56mxKsIe0R31rqOu4L/yD+3BUoCX7VjC1zOsSPS9im0B1OtA+hKrLh
-         f4M4r9lRqL52fOmCX+dsm6Q9z9WsR5S3MTW1CgHnvQmr5hZS405K/L0m+gHnfhyHNdLW
-         LX48+kJAcYBIQdM7IfI9VBrDIDnI6la0kkE7A=
-X-Received: by 2002:a05:620a:3190:b0:94a:6de0:5f9c with SMTP id af79cd13be357-94ae6eb2509mr73992185a.80.1796941334106;
-        Thu, 10 Dec 2026 14:22:14 -0800 (PST)
-X-Received: by 2002:a05:620a:3190:b0:94a:6de0:5f9c with SMTP id af79cd13be357-94ae6eb2509mr73987985a.80.1796941333544;
-        Thu, 10 Dec 2026 14:22:13 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae50f2e3csm69469885a.38.2026.12.10.14.22.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:22:13 -0800 (PST)
-Message-ID: <578481be-17ee-4e2b-a392-d4d1e825eab7@broadcom.com>
-Date: Thu, 10 Dec 2026 14:22:11 -0800
+        bh=qt3uDDbHNG+FaXJ8EpMt5OC3as06X8e24jD9/LhnDIE=;
+        b=LiEHBlyICnWp17bplpgmO9C5ysHj80Svakw4CdeLtTxYob/nnsvT0l8ylEm/y5rbG6
+         zl6tD0PAE9RssqmeErxadOn/Ec5pn+iOK6sMcUMFkb1lWtdTUHy/XE2eQTuoeoTGD3y2
+         rV8eYxo7vRmwHT8Sx82TIZJIudh4Qh5ax9PVz53FaPaz6RmSb92zbrwmlH1JjjggcOhe
+         BCCugVFUgHb0kVAZJHRzVs6vzQ4NrbZxaz3UF0hRuq4gPzAt4Ocx2v9DtGRaDCybKL4W
+         9/YItUAbSuSwfOHU3I2cCIktBclSQrsBHMgUl5M3H3/hD8IasC8mnKdDHFkVg6tc8Qzh
+         9KEQ==
+X-Gm-Message-State: AB4q+uHO2NyjAbnW99tU5MH+FVDITa7MmWdCB2bnU++LPrRjBWv59Mfv
+	2yFT9K6rR3wErfgesoFTntRiGXITKRyyre1UPEB/EYJPjjZnCFB+Yk5OPfqfylxztp5uQ3ZIKG7
+	coShY+g//mw1TWdys5HMIfLbx1+Gj48k=
+X-Gm-Gg: AZFdTZewYOduCHiqatdX7G1Hycp9OS+KK7OnIEdmzO3hxp1WYB9+rQh2lbo/WdkjIUe
+	Qk+3jvSKAfLNLIukU22Zf3yJl/XVfeEvfRtWI5kXi7CeoeI7nJu3LMQ4IUBF+aVkGwZ6XlivVLZ
+	zdbo6KT/yPaSnabVAZjw0j4Wm5Utxh3Og6txGOBWwrPGgdi7HKPyqUiVNbxkd2maWP+WdtFrYOF
+	vgpNLgylBBt2MUMKWlg9hR3MYB4TdvnXu8Htp2bqV8pioDf4pgR6bc6FAOXs4PnjZNweCtv2ZR5
+	eQ6/izicI6c8RDC79VNlMMTmnOpl1zS0NQEb1aAQYfePmmaE8N/TxRWL81wnGaKCSMnXJrW00Kz
+	XkhmuGyNUq5+WwDKjz3RTKMf3AjTtF/S0ieOjy0fnyoc3ewkpUxl2aMyC2kJTlL9sVVls8Htx5O
+	2KNkJXhajimVp9FFUnIqhlY48=
+X-Received: by 2002:a17:907:3e0f:b0:c55:47e4:6873 with SMTP id
+ a640c23a62f3a-c55d2ba88edmr22394266b.13.1796941733631; Thu, 10 Dec 2026
+ 14:28:53 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,113 +104,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 0/2] net: bcmgenet: Support for NETIF_F_RXFCS
-To: Nicolai Buchwitz <nb@tipi-net.de>
-Cc: netdev@vger.kernel.org, Doug Berger <opendmb@gmail.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-References: <20261210181657.923745-1-florian.fainelli@broadcom.com>
- <96948d879c66a40fb44fdec50be13c2c@tipi-net.de>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <96948d879c66a40fb44fdec50be13c2c@tipi-net.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+References: <20261204185640.2332668-1-linmag7@gmail.com> <20261204185640.2332668-2-linmag7@gmail.com>
+ <3dc7cdea-5cf8-44a9-80ab-f3b27d5f0568@redhat.com>
+In-Reply-To: <3dc7cdea-5cf8-44a9-80ab-f3b27d5f0568@redhat.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Thu, 10 Dec 2026 23:28:42 +0100
+X-Gm-Features: Aa3M54oEa6y_HNvVJNWzV65sfb-QJogEzMVetGiFrcdraapqxNBk0BLwjLhVyPk
+Message-ID: <CA+=Fv5RpMngdH=viExFGEOWt+DAOYjaO5NUYog9w8RKWrEeuWg@mail.gmail.com>
+Subject: Re: [PATCH net 1/6] tg3: defer reset work when RTNL is busy
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, pavan.chebbi@broadcom.com, 
+	michael.chan@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, 
+	Prashant Sreedharan <prashant@broadcom.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/10/26 14:04, Nicolai Buchwitz wrote:
-> Hi Florian
-> 
-> On 10.12.2026 19:16, Florian Fainelli wrote:
->> This patch series adds support for passing the FCS up the networking
->> stack which is a feature that the GENET controller has always had but we
->> did not wire it up to NETIF_F_RXFCS.
->>
->> To simplify the implementation, we mandate that the interface be
->> administratively brought down in order to toggle the 'rx-fcs' ethtool
->> feature bit. Doing this live would require draining the entire RX path.
->>
->> This was tested on a GENETv5 board using a BCM972610DV reference board
->> using runtime tests as well as across Suspend-to-DRAM (S3) to ensure FCS
->> on/off survives properly.
->>
->> Changes in v3:
->> - Patch 1: unchanged
->> - Patch 2:
->>   - do not account for the forwarded FCS in rx_bytes and in the DIM byte
->>     count, since rx_bytes excludes the FCS (Sashiko)
->>   - reword the commit message to describe the successful Wake-on-LAN
->>     resume path accurately and note the dependency on patch 1 (Sashiko)
-> 
->> [...]
-> 
->> v2: <lore link to v2 here>
-> 
-> Placeholder still in here.
-> 
->> [...]
-> 
-> v3 looks identical to v2? Did you send a version with uncommited changes?
+Hi Paolo,
 
-The changes are/were committed but I forgot to refresh the patches, my 
-bad. I will sent a v3 in 24hrs with essentially this diff:
+On Thu, Dec 10, 2026 at 1:44=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
+te:
+>
+> On 12/4/26 19:54, Magnus Lindholm wrote:
+> > Close and suspend cancel reset work under RTNL. If the worker waits for
+> > RTNL, the caller cannot finish canceling it. Use delayed work and retry
+> > one jiffy later when rtnl_trylock() fails.
+> >
+> > A driver audit with Codex identified the lock cycle. The reproducer
+> > queued the worker under RTNL and canceled it before releasing RTNL. On =
+a
+> > BCM5718 the worker deferred and cancellation finished in ten trials. In
+> > a separate trial, releasing RTNL let the worker reset the port. The
+> > deadlock in the original code was inferred from the locking order.
+> >
+> > With all six patches on a BCM5718, ring_reconfig.py passed channels and
+> > skipped reconfig_tx_stall (no combined channels). Changing ring sizes
+> > resets the PHY on this 5717-class ASIC. The ringparam traffic check
+> > timed out at 1 RX / 31 TX with a nominal five-second startup window.
+> > Peer reachability took 8.7 seconds at that depth in a separate run. TCP
+> > then passed in both directions.
+> >
+> > Fixes: db84bf43ef23 ("tg3: tg3_reset_task() needs to use rtnl_lock to s=
+ynchronize")
+> > Cc: Prashant Sreedharan <prashant@broadcom.com>
+> > Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
+> > ---
+> >   drivers/net/ethernet/broadcom/tg3.c | 16 ++++++++++------
+> >   drivers/net/ethernet/broadcom/tg3.h |  2 +-
+> >   2 files changed, 11 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet=
+/broadcom/tg3.c
+> > index 95827df4cf6a..86ef8e438988 100644
+> > --- a/drivers/net/ethernet/broadcom/tg3.c
+> > +++ b/drivers/net/ethernet/broadcom/tg3.c
+> > @@ -7238,13 +7238,13 @@ static int tg3_poll_work(struct tg3_napi *tnapi=
+, int work_done, int budget)
+> >   static inline void tg3_reset_task_schedule(struct tg3 *tp)
+> >   {
+> >       if (!test_and_set_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags)=
+)
+> > -             schedule_work(&tp->reset_task);
+> > +             schedule_delayed_work(&tp->reset_task, 0);
+> >   }
+> >
+> >   static inline void tg3_reset_task_cancel(struct tg3 *tp)
+> >   {
+> >       if (test_and_clear_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags=
+))
+> > -             cancel_work_sync(&tp->reset_task);
+> > +             cancel_delayed_work_sync(&tp->reset_task);
+> >       tg3_flag_clear(tp, TX_RECOVERY_PENDING);
+> >   }
+> >
+> > @@ -11262,10 +11262,14 @@ static int tg3_restart_hw(struct tg3 *tp, boo=
+l reset_phy)
+> >
+> >   static void tg3_reset_task(struct work_struct *work)
+> >   {
+> > -     struct tg3 *tp =3D container_of(work, struct tg3, reset_task);
+> > +     struct tg3 *tp =3D container_of(work, struct tg3, reset_task.work=
+);
+> >       int err;
+> >
+> > -     rtnl_lock();
+> > +     /* Close and suspend can cancel this work while holding RTNL. */
+> > +     if (!rtnl_trylock()) {
+> > +             schedule_delayed_work(&tp->reset_task, 1);
+>
+> Trylock on rtnl should be avoid.
+>
 
-diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c 
-b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 233c955861c4..f83ac694a7e7 100644
---- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-+++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -2508,7 +2508,12 @@ static unsigned int bcmgenet_desc_rx(struct 
-bcmgenet_rx_ring *ring,
-                         }
-                 }
+Thanks, I reworked the reset worker and device control paths to use
+netdev_lock() and dropped the rtnl_trylock() retry. The worker takes
+RTNL only if a failed reset requires it to close the interface.
 
-+               /* Do not account for the FCS in the statistics when it is
-+                * forwarded, rx_bytes excludes it.
-+                */
-                 len = skb->len;
-+               if (dev->features & NETIF_F_RXFCS)
-+                       len -= ETH_FCS_LEN;
-                 bytes_processed += len;
+On the M3000's BCM5718, the worker completed a watchdog reset in
+370 ms while another task held RTNL. Close and unbind also passed
+with the reset either pending or already running.
 
-                 /*Finish setting up the received SKB and send it to the 
-kernel*/
+Thanks,
+Magnus
 
--- 
-Florian
+> I *think* that moving all the device control path under netdev_lock(),
+> comprising the reset_task(), would allow for safe cancel in tg3_stop()
+> by releasing and re-acquiring the netdev_lock around the cancel operation=
+.
+>
+> /P
