@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869830;
-	b=VOwqs4rYn/E92iJjHNAA61DcW8m+5gdBPsr1iBXNRj151D4PsFsh2/fNg00B9SoXd2oD
-	 MbC7SMrppRSjyYoy0QheSrHL3oE6urVakyxAOw7MWK53mUdd4FwLa8lPeJO148lEHey+n
-	 rRxt+umWpdBur9jmf5I4uWUAYaOWtWGy9BDZg719iCuZaE+rk+Z47sXlvOySRw6VZATKZ
-	 eAg3WenQmt1o+e5m3BCg2N6wheZ58mmalHQpyHYP2jI/EQW1c0P49nTPELDpt1DFb1rYa
-	 Ov7sldqMJ6hyG+zNTU+OjFjhCZYOZogUY2DkM4t17qonPz5b1qDy9Nn7VIpgJA4u6Wg==
+	t=1796869832;
+	b=YmmijjRzuWpPgUkWD5Eq2u49AQCFaiYMQBl+xfkS235LEsw9kv3DyMqfBiWVbmw2+2l5
+	 x7YJ5EoBOCTodxqSTRVkE5zY+k/bfY/yBxO93T3OHHOibzaoBZSjnWmmGEawnv0KT4iPl
+	 RfDObvDkge/2pMdCQrfIWQySMung4cEySxpQPDsw8ejF3iMLNYJQQ8iqneTRsnS9xEKEA
+	 +WnldNjvstrhs4ShF2iULYJaJzpETEfOuChoAwmz5mCsyVkkamGxMmiC762OG7oGBYCHv
+	 qCFhH++ig+1/mhr98CASLCtObPtNtYMTt8KIzJYbmSkXKMx+vyNfZlQ5eXX1ADTrPXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869832;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
-	b=X/9SSmhVTp0YEo11dPdf1365sl9FGJjyv9GiOo3tmRndb9S9uJyXcIDNMq/mv4Jx//cp
-	 8nxAO5q97MwhJN5odjWJPBvuBV231zvJkPdJbESU8TdjKB9s9/jUhcvwdgrg4zXcbqlZo
-	 tjGdRwhcVZ14rp6EbqX8OcRjDUHcNkGUxLBCe7tEx8uHc0GTq2xitcEzIenLAO8tf7Ot2
-	 f1dgZeXQRGChi8L7E/WSF7BAVjsMLl9rtQHqj0uzw73A0KUZ07gzek0XVqFqO5FbPSjz8
-	 Br8YDgRRtEPmP39oh114POvlyRTmzGj5CfQNIk+8MH1ERe2bwjQNc9aEe+Z+kCCVFCA==
+	bh=fv2vY4muuXzaqRLUJ6gFIyFB+SGvNVMhO6lFMKY12pY=;
+	b=TVLoNIXgwDFPwh5JZOfHEInPE6dai4/Xoc2r+ojI83DwO7pABl0lCyo5J5BWqgtJF+oF
+	 H6bZmssK0RLGgHDFIDofZLOGP6jMJSYZybl8mlSLEzfSZBusvVuswA2Mm7PwUUxO0J5Lb
+	 3VDx17Ec4V2+cpovt56ZQWFf0e1fR6CXEx04Kj3NtNmfMU4lc1k5etY3F8xJyZxODD813
+	 jQx7Na2tnWXHetgVWtIkZEz+PGSThIeZ+zI1btKUFgn69qOieB+kN19CF2E4p0O2iFSDz
+	 e1R9dt6ObC0upbMXih2uOGjlWOxyBhJAgnykt/bJj7qpLI9PnMXCM8/d40nDdqQ2zcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3Zt1mFK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961FE606A33A;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0A2606A6B1
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2874F1F00A10;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3Zt1mFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25941F00A10;
+	Thu, 10 Dec 2026 02:30:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869830;
-	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
+	s=k20260515; t=1796869831;
+	bh=fv2vY4muuXzaqRLUJ6gFIyFB+SGvNVMhO6lFMKY12pY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cV2OyiH++/rKVPeUgWg/yTDtXpCXhiwDfaqWsxld2oClH1aKHErd9h+D6WEjmFmQN
-	 DvdN7Njd1MKq7ocPJqA4trKNXHp2xHYgq7S3qJZMMKtAqaW7FPPOmxo2z0ModK4kmv
-	 bpM9Yh8TqMKbr/XHGjDvwNV3c3Hg0e4dR708S5XaEqNZOJ7ULAiR5ogd0bTo/tVZXR
-	 HBtUKXqC2hfOCug+BSYOEngBA99SmZZGrWTzGKaEnlPZ6K9Gr29/vqc2kwFeC8/29Z
-	 /+/JJrrLF1WeQFxov1ynRRG2+28uMg8OBybtKYl7dZbIzqbk3YWVnHs2qQt1jqGazn
-	 ekyFEh/NmNgTw==
+	b=G3Zt1mFKU63cWui4vtcNR4Z1fLeYeJMl3URk4eK/yQOGxKg3QyhTREXe9npumCq+m
+	 O8NhRLSyr2QYj+kIWq2A0M+epPpOyPIkqm73DnAtCKHKFMZLOhfHXip1SiU/WOhm8l
+	 y2cTuYfDh+hRGSThvf6v3fZzhIaq6mdd1jC9ZOLVX2gT8ovLaNZQNiLcFpJDOHNRFd
+	 +Mer+Pw8UqguEba2qhv6EZ6LZX+phG3sgFywk96iqqRjNGNjdlUPXxfqRnxz9IwfCF
+	 0K4W6lcmOAK5dtEhQNYTD18wDZbqoiVi/zG2Mmd6HBIfl9q9tea1zd8ARo/ZzTqUwB
+	 NUGZ3ZfHAKJ3A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CC64380AA5D;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B18380AA5D;
+	Thu, 10 Dec 2026 02:30:31 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] eth: funeth: Include FEC stats in
- fun_free_stats_area()
- DMA free size
+Subject: Re: [PATCH net-next v2] net: use RCU_INIT_POINTER() to clear
+ sk->sk_wq in
+ sock_orphan()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686982866.2773679.17105959830360551984.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:28 +0000
-References: <20261203170126.408134-1-irogers@google.com>
-In-Reply-To: <20261203170126.408134-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: dmichail@fungible.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- daniel.machon@microchip.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
+ <179686983015.2773679.14720572258045041431.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:30 +0000
+References: <20261204054709.1889367-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261204054709.1889367-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org,
+ syzbot+c2e012bd497ee37068b0@syzkaller.appspotmail.com,
+ syzkaller-bugs@googlegroups.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 09:01:26 -0800 you wrote:
-> fun_init_stats_area() allocates coherent DMA memory for
-> (PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
-> 64-bit counters (632 bytes), whereas fun_free_stats_area() omits
-> PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
-> triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
-> 
-> Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
-> to unsigned int to avoid cross-enum arithmetic) and use it in both
-> fun_init_stats_area() and fun_free_stats_area().
+On Fri,  4 Dec 2026 05:47:09 +0000 you wrote:
+> sk->sk_wq is an RCU pointer: sock_graft() sets it with
+> rcu_assign_pointer() and readers such as unix_write_space() load it with
+> rcu_dereference(), possibly while the socket is being closed. When an
+> AF_UNIX socket is closed while its peer frees skbs charged to it,
+> sock_orphan() clears the pointer with a plain store and KCSAN reports
+> (found by syzbot):
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] eth: funeth: Include FEC stats in fun_free_stats_area() DMA free size
-    https://git.kernel.org/netdev/net-next/c/00ca5ba5d50e
+  - [net-next,v2] net: use RCU_INIT_POINTER() to clear sk->sk_wq in sock_orphan()
+    https://git.kernel.org/netdev/net-next/c/bb83216a2ba4
 
 You are awesome, thank you!
 -- 
