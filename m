@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893171;
-	b=ciaIEZOrk1GJSY4YrlyUFEoP3iI/u2uCd6jex1XrF3YwSF7Rhzp+ebE5/U94tTBGC9h/
-	 BsW4swQhdOpncW5Mp+ZAp6IsK293nsn5h8K8AQ40Xjzq9e10P39p0xvINb32r6XYm04YA
-	 CubWShKf4GTW/NxSu8PGIRLVL1bG+w1v0fghs/LX4tgBU/VB7jJTAwNpU4Myi3tkcBsyK
-	 WvCTA2taX8igH4+ujIiJvVCcxL95h5P1HJ33nKWeI2wgAjQNAVArEs/sQg7UL9bb88Vxy
-	 wA6B/6gSkLkW7sjUD3ZxTHEWPECHNDNNd3Mh5C9fgPgIroyLjDeDmsNJarwK0QdNHsQ==
+	t=1796893173;
+	b=xQfCgjUomsAoYe7PBm7uJgupzfueMtjtVDtenRL810+Il5LU6qtlYLNdTCO1gGndAlkB
+	 RB0LuUb+8j9dzY4kWPgpT14Ns/TH2Xb9E56h2jMtkYaOeP9vRj8TYIfkLLLtUTqCyb48y
+	 +Dyu+ETppb1GUH7aaVivqoeteg3SsuT/o5GqFBoURHvwJqP/tLrBUV0PAoWJ1I8evtjvg
+	 iMINxuoopEmgSZu0r5hm7n97YRNaaVTXQA1YZZUhlBO/KRUUPsKhkFpV5+yaE6E8C1g/H
+	 u9y1/mQg91/5Wdqt9pS+5+mwUq1TgeNL8BpdSs2yP55qhTMH67+L1bQdj1AE4cuvnhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IkrwpGeYkTyWxMrp0P/IGE86t557qIvDqHNIE2JlZ3E=;
-	b=we370Wqog9xIoi/rie39phE3AFt10Kji5xZVuz5baWareii9N0oKjrnNJdpn1whsRG6X
-	 Ie+UWCSXfX0oI/CeutbDs79Im0NWIvfRLZNuu4QQO+BaR/nf98AVsgIGsUheIzHXGGotI
-	 oVuDYdJ86Xpzfsal3RINylzftaQRRMiSi56vnBRxhPkfFKgfsiP6CpVQ6tEY8gBppjMfr
-	 W7RbnPwScivMw0QJVyROVLhsZNUg0mANZw7IREl0pFtzkgFQGjnsUDVsttlEKkd3HNCHB
-	 ZKXasj6nwtb3LnV6L4Xq5BhTWD7Bi0ylANcYvMhHt+/3QLs6plxUHzvSclSxT7OD0QQ==
+	bh=tpYX6AWaGEMZbVR9CZw2imL3mmQK7/X/25L4vQa9hUw=;
+	b=qwBFW5h62AnpjK259YljlX7foTOH8EfyX3mfbUKYNDo1mwdL1/Xanwiwpr31n5JY0cPn
+	 fjPvbE52LCtZHL5+F4TUhpyTZSfq6s+iNkA7XPEONA2j3f5g/1Cq7eJUZ8MqjXQpEhJcu
+	 3z4fry3vIW//f2jMh8lwNl7dlEkMOMKjtLd19xVQ43cyzPGAo8jh6fOq/wNDSKHRCaD80
+	 tSZWF0il0pgzIJd3OzATYJtvR2VzQKNMKYRf41gaNArAr8GOsqWwS3l/vmGtngReoH07z
+	 hl3ZTLE6R/z8gEjWxmLt1lJ422IOBCkawYWiqABEGqvHMJsa2OzmanzD0ga5LBbNeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=YEXv2LuW;
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=qerv+qcK;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCEE606A6A3
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DCEE606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB09606A6BC
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEB09606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=YEXv2LuW
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f03b268ea7so159369e0c.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:59:30 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=qerv+qcK
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f03b268ea7so159378e0c.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:59:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796893170; x=1797497970; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1796893172; x=1797497972; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IkrwpGeYkTyWxMrp0P/IGE86t557qIvDqHNIE2JlZ3E=;
-        b=YEXv2LuWkrs6fKuaBBUjYTd8r96as4E1MEcZX0EoaCwCcJ/v9Gh2QhaTa3cGSLmX5x
-         a4oqQVbqBkTYrZjDu2FB3eu0aQogHWu34TBvlRx5yWA4eBhaHkKxD/hRUeTLPh6+16ka
-         ph99s1xamgovYX9zHxqborPkIPbcSVpLlw7kI=
+        bh=tpYX6AWaGEMZbVR9CZw2imL3mmQK7/X/25L4vQa9hUw=;
+        b=qerv+qcKz0oBZwCYXwiD/m+VDZmLxXDr1Wyp+AXQBel4EpUoOGaWJs6GD0zWWgR3Bu
+         X877Zr5Oa4do5vbLJG7J+BOnFE+DHVG8u6Aq0qC6Oeq5DuwWoMumC92fxaMX2xIjMA8M
+         k2O3RG+st9/bM3KcnL7bdz72NC30wfWF0tYuo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796893170; x=1797497970;
+        d=1e100.net; s=20260707; t=1796893172; x=1797497972;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IkrwpGeYkTyWxMrp0P/IGE86t557qIvDqHNIE2JlZ3E=;
-        b=nNnMuulwA+Duv6XDhcif610AwCQllXvaWLV7uGXS/h+uRaCUXpRUM1YhoICTw9K2au
-         tjbfOLLEvwyjpvbulrR4Y8FVzywdvJm+8OMYI1sFpv//Q9jE9cwVyWRQA/gBn0Or52Tm
-         g1nraMNylMVdWc0Mmoqp/haCGqAuMorhWTJaCg2bbThZ4f4Xste3qn4DYBu85D0zjTJO
-         r1Z9R+GZHBgqjKYnOyVGtl7sXr4wXv8goyeORx9IdDF0n47sVCA2Ykk3UoNjZGE7tpbq
-         mZEoK6Tkc1dtgBT8uhJ36lAtOdnsyf75rhInf28/+6s4U4AZKw0O1D4R6DogqZGfbRjd
-         4Zvw==
-X-Gm-Message-State: AB4q+uFdcEaOTCWwd3gEuqjRKqizKuB8z+ir54JvaeaMN8ade9G8EDxX
-	uG748lFZfw0/QqS0MOx5FSUMR3LQnmO1WmmotieRMMvYkluCCr97ZT8tWVgYfQrTfGoP1gTvg5u
-	3Q+jX1g==
-X-Gm-Gg: AZFdTZcmqaUCIgFRvPzRaH887RsX02iGwbh8X8Ndod4TbZ3yRO0oc4ZwR/FH/L6ot9+
-	XDHotbMBCjb+lGYMWovT/iEmD7mLvRKRU0LzHKgrC6uazoRosG3+D4XnykzvwzkURcK6XUDBUAw
-	X07EeO26b5n6Z2BiAW001zGJFtiIA8SWpPSkWkR4oaDSAqQiLs4Spae9xBRHk7nzZ2AtOXMPCXD
-	dbHEk/1qNXVkjthyhbfp6y47Jt5ghW7EDDV/rZiWKrvcyPJV61Qfy9ug8DWLwmDVY9C/XNztm3f
-	kb4zxXkzjt3W/KF3OysFLUfa5apQF/9LyX/nTVgtKylKTY7RSBGa4Nr+OdpHz/DNkQNzPyauEn+
-	Gz3BRoOE65piEnR/EZajMrR3R1Ich6E8UoTh82Yn11ngsRY5RxL6ZWeTniJATJcd9Ste+Yq7VP8
-	X4MbSGqP1468gWnJbUO5Qrxxtoey7bHj63zBuPYip5PPjQQxeH4hNmJrvCFOGdGmvThs+1JM6Aq
-	nJwFBytMXjqBi0cX+/+iww9Seu/plW5cV29jkjJxdia73PSt24Cy3QLkoy4jtJzBYN167mkEX5d
-	7gkfGi9F7Bv1MCbD7n0fC9xGqROGEh6sWi0N8gbhBpdNRtLi+5zlHZ5/YLOopYhBbZR9PRyhP/H
-	hYmLRKQiW+9YyNNg//fPqaxy8AepXHdAO7MnKe0UnLjm6HZzinYVi8svA466BgBijV5Qc0p8y3f
-	1QBz4YxFeXMRCif/QWbXCdDMMWgUZ8xOWTly7NI8x2qZ6gUNzPzbjFpolw6B5Aags=
-X-Received: by 2002:a05:6122:c9f:b0:5ea:c9ab:bd86 with SMTP id 71dfb90a1353d-5f05334cae3mr2353857e0c.21.1796893169669;
-        Thu, 10 Dec 2026 00:59:29 -0800 (PST)
+        bh=tpYX6AWaGEMZbVR9CZw2imL3mmQK7/X/25L4vQa9hUw=;
+        b=RjZ7n6pRKmIiIFvvR022Nyf5LplXNM/NKZc+u85UN/t93Hv7NYuxFtZVc1M9IDRnZb
+         /yj0c4m2glHjn3PZ/aErNh6S0VS+8Wc5EYwm4RttL4kqZoJ3Qx77dmSYtsNitnkZOUZi
+         J8/gvuLojoApV5cyjoUZ+riEIBKI+kOBhB1GzDPwlSqdTEzPDSf007vzCoTuApq7Crxf
+         mqT50Lv1wOwR68B0md253Y86TxA99Fvk6CsxyE46wCasLktoiijiMMD1zD+63YB/Uf+e
+         vPH9zy2UxxgaAdQdR1AJ3DdHhCv4TIGDi6vIB4AozuE9oMRbHg0Ena9yA6hnXRtRG9CE
+         tYcw==
+X-Gm-Message-State: AB4q+uHpLCvGpp5viBPrfrKUIVjUxnSClU7z/XnUASU4UUTG9wCCbEI0
+	kbKhdJbUgVAEBKKmW/WDs4LsrWB4wSuV5adZgW1udPOHFUTeVa2K62OKDn9wUmatnXdQRshIR+M
+	WoksP4w==
+X-Gm-Gg: AZFdTZeNwr1d/pimXwIYaBzsCTxXWuXQ4wNo7qBfAONZPrFo7TsCIqliU/WcsmRM1Ga
+	4nnpXTNOL00lLndF7u1eRLXm8r+3dbOG+y2145GgZrcCknc9jDCc7PJLiFAFQQXUKkwD2z54l5v
+	G1itDuMP49VNZR21xiP8Kb9+Hu7fB/NK4H+WGWj7ouPOLzHl5kuno0Xdhqfjkiv+3cNHlirKUHZ
+	qVZ9ffcNMmbpr5D6+QcBr2PXh4D+gV44fyW5FtrmhHg1TIFfr1ElWBjKv1B1YNssySXjxVO73Ww
+	Im2Yh7pjvYj6tZqshMDceei5x39DOhK9N5fDMj4MYZea8ZlYxrL0MndJKcTGJb4toZDL/htlJ6S
+	5AW04e4tHLh0n+q06p6/ixqRsOI8UrbsYW+O3rP7rcRiWR+FYLJKkbvjmbQ5myaW2mmgx9OEry6
+	ISIRBMf2yaRHDuXpVizH+lrBYOazXjPDuw0jInfy/KbW0wr4K1MREIxSQ7JRf1IWfTir/QOBrcV
+	ZhlI/2A6sRvnNhhqQU8Sxx+XyD3Zg9SayookjAO0EDZbaoF1WEvNzEz/Pekr7oE8R9d99przLmg
+	gwsBtJMjKFlGMBToksWzV3/nEZKKucw7RyongT4tHbQh6dC8dm4ptH8/jlsvRdq9tngeid4F/hE
+	jK3HqWfPNxJsgLjmTZTAilhRhGP1r5tuONvpLZLuEimnAc0BG17UQCDw0HWrvyOsUQjfnSYAi1U
+	fEroADFdvSg7fFxVEAhJa5EFxluqH9nmPLcsvqDHbIIWPFRhcs77FcqRWHCaF8E5I=
+X-Received: by 2002:a05:6122:1821:b0:5f0:48d3:8024 with SMTP id 71dfb90a1353d-5f0532de598mr2569626e0c.11.1796893171696;
+        Thu, 10 Dec 2026 00:59:31 -0800 (PST)
 Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f052e28b27sm1837441e0c.0.2026.12.10.00.59.27
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f052e28b27sm1837441e0c.0.2026.12.10.00.59.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:59:28 -0800 (PST)
+        Thu, 10 Dec 2026 00:59:30 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -88,10 +88,12 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	willemb@google.com,
 	horms@kernel.org,
 	shawnq1@163.com,
-	victor@mojatatu.com
-Subject: [PATCH net-next 3/8 repost1] net/sched: cls_fw: publish the head only after the filter is added
-Date: Thu, 10 Dec 2026 03:58:38 -0500
-Message-ID: <SER-FAOP.v1.r1.20261210035509-3@mojatatu.com>
+	victor@mojatatu.com,
+	ycheng@google.com,
+	ncardwell@google.com
+Subject: [PATCH net-next 4/8 repost1] net/sched: sch_fq: validate a change before committing it
+Date: Thu, 10 Dec 2026 03:58:39 -0500
+Message-ID: <SER-FAOP.v1.r1.20261210035509-4@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <SER-FAOP.v1.r1.20261210035509@mojatatu.com>
 References: <SER-FAOP.v1.r1.20261210035509@mojatatu.com>
@@ -110,117 +112,260 @@ Reported by shaos <shawnq1@163.com> with a reproducer, which was verified
 in our test environment.
 
 The issue:
-fw_change() allocates the fw_head and publishes it through tp->root
-before the new filter is built and validated. When the add then fails
-(tcf_exts_validate, or an ingress device that cannot be resolved), the
-head stays live. Its existence alone switches fw_classify() from the
-legacy skb->mark classification to the hash lookup, so every optionless
-fw filter on the same tcf_proto stops classifying traffic. If the request
-carried a mask, the mask stays as well and later default-mask adds are
-rejected.
+fq_change() writes each option as it parses it and only rejects a bad
+value where that option is handled, so a request that carries valid limits
+together with an invalid bucket-log value returns -EINVAL after the limits
+were already stored.
 
 The Fix:
-Build and validate the filter against the local head, link it, and
-publish the head only once the add succeeded. Pass the head to
-fw_set_parms() so it no longer reads the not-yet-published tp->root.
+Validate every attribute first, resize the flow table next (it can still
+fail), and only then commit the new values.
 
 Conditions to recreate the bug:
-Create an optionless legacy fw filter under a prio qdisc and send marked
-traffic that it classifies, then add a new-style fw filter whose only
-attribute is a nonexistent ingress device. The add fails with -ENODEV and
-the same traffic is no longer classified. When the failed request also
-carries a non-default mask, a later default-mask add is rejected with
--EINVAL and repeating the stray mask succeeds. Needs CAP_NET_ADMIN in the
-qdisc's network namespace; unshare -Urn is enough.
+Add an fq qdisc on a device, then change it with
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+  tc qdisc change dev lo root fq limit 5555 flow_limit 6666 buckets 1
+
+The request fails with -EINVAL, but a dump still reports limit 5555p and
+flow_limit 6666p. Needs CAP_NET_ADMIN in the qdisc's network namespace;
+unshare -Urn is enough and no traffic is required.
+
+Fixes: afe4fd062416 ("pkt_sched: fq: Fair Queue packet scheduler")
 Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144749.64372-1-shawnq1@163.com/
+Link: https://lore.kernel.org/netdev/20261022144802.65536-1-shawnq1@163.com/
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
- net/sched/cls_fw.c | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ net/sched/sch_fq.c | 138 ++++++++++++++++++++++-----------------------
+ 1 file changed, 69 insertions(+), 69 deletions(-)
 
-diff --git a/net/sched/cls_fw.c b/net/sched/cls_fw.c
-index 3ca0598560c4..d169eb7508bd 100644
---- a/net/sched/cls_fw.c
-+++ b/net/sched/cls_fw.c
-@@ -203,12 +203,11 @@ static const struct nla_policy fw_policy[TCA_FW_MAX + 1] = {
- };
+diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
+index a282812c192e..f30d56e7455a 100644
+--- a/net/sched/sch_fq.c
++++ b/net/sched/sch_fq.c
+@@ -1068,7 +1068,7 @@ static void fq_prio2band_decompress_crumb(const u8 *in, u8 *out)
+ }
  
- static int fw_set_parms(struct net *net, struct tcf_proto *tp,
--			struct fw_filter *f, struct nlattr **tb,
--			struct nlattr **tca, unsigned long base,
--			bool new_filter, u32 flags,
-+			struct fw_head *head, struct fw_filter *f,
-+			struct nlattr **tb, struct nlattr **tca,
-+			unsigned long base, bool new_filter, u32 flags,
- 			struct netlink_ext_ack *extack)
+ static int fq_load_weights(struct fq_sched_data *q,
+-			   const struct nlattr *attr,
++			   const struct nlattr *attr, bool apply,
+ 			   struct netlink_ext_ack *extack)
  {
--	struct fw_head *head = rtnl_dereference(tp->root);
- 	u32 mask;
- 	int err;
- 
-@@ -252,6 +251,7 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
- 	struct fw_filter *f = *arg;
- 	struct nlattr *opt = tca[TCA_OPTIONS];
- 	struct nlattr *tb[TCA_FW_MAX + 1];
-+	bool new_head = false;
- 	int err;
- 
- 	if (!opt) {
-@@ -294,7 +294,7 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
- 			return err;
+ 	s32 *weights = nla_data(attr);
+@@ -1081,13 +1081,14 @@ static int fq_load_weights(struct fq_sched_data *q,
+ 			return -EINVAL;
  		}
- 
--		err = fw_set_parms(net, tp, fnew, tb, tca, base, false,
-+		err = fw_set_parms(net, tp, head, fnew, tb, tca, base, false,
- 				   flags, extack);
- 		if (err < 0) {
- 			tcf_exts_destroy(&fnew->exts);
-@@ -330,13 +330,15 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
- 		if (!head)
- 			return -ENOBUFS;
- 		head->mask = mask;
--
--		rcu_assign_pointer(tp->root, head);
-+		new_head = true;
  	}
- 
- 	f = kzalloc_obj(struct fw_filter, GFP_KERNEL_ACCOUNT);
--	if (f == NULL)
-+	if (!f) {
-+		if (new_head)
-+			kfree(head);
- 		return -ENOBUFS;
-+	}
- 
- 	err = tcf_exts_init(&f->exts, net, TCA_FW_ACT, TCA_FW_POLICE);
- 	if (err < 0)
-@@ -344,17 +346,21 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
- 	f->id = handle;
- 	f->tp = tp;
- 
--	err = fw_set_parms(net, tp, f, tb, tca, base, true, flags, extack);
-+	err = fw_set_parms(net, tp, head, f, tb, tca, base, true, flags, extack);
- 	if (err < 0)
- 		goto errout;
- 
- 	RCU_INIT_POINTER(f->next, head->ht[fw_hash(handle)]);
- 	rcu_assign_pointer(head->ht[fw_hash(handle)], f);
-+	if (new_head)
-+		rcu_assign_pointer(tp->root, head);
- 
- 	*arg = f;
+-	for (i = 0; i < FQ_BANDS; i++)
+-		WRITE_ONCE(q->band_flows[i].quantum, weights[i]);
++	if (apply)
++		for (i = 0; i < FQ_BANDS; i++)
++			WRITE_ONCE(q->band_flows[i].quantum, weights[i]);
  	return 0;
+ }
  
- errout:
-+	if (new_head)
-+		kfree(head);
- 	tcf_exts_destroy(&f->exts);
- 	kfree(f);
- 	return err;
+ static int fq_load_priomap(struct fq_sched_data *q,
+-			   const struct nlattr *attr,
++			   const struct nlattr *attr, bool apply,
+ 			   struct netlink_ext_ack *extack)
+ {
+ 	const struct tc_prio_qopt *map = nla_data(attr);
+@@ -1104,7 +1105,8 @@ static int fq_load_priomap(struct fq_sched_data *q,
+ 			return -EINVAL;
+ 		}
+ 	}
+-	fq_prio2band_compress_crumb(map->priomap, q->prio2band);
++	if (apply)
++		fq_prio2band_compress_crumb(map->priomap, q->prio2band);
+ 	return 0;
+ }
+ 
+@@ -1122,41 +1124,75 @@ static int fq_change(struct Qdisc *sch, struct nlattr *opt,
+ 	if (err < 0)
+ 		return err;
+ 
+-	sch_tree_lock(sch);
+-
+ 	fq_log = q->fq_trees_log;
+ 
++	/* Validate every attribute before committing any of them. */
+ 	if (tb[TCA_FQ_BUCKETS_LOG]) {
+ 		u32 nval = nla_get_u32(tb[TCA_FQ_BUCKETS_LOG]);
+ 
+-		if (nval >= 1 && nval <= ilog2(256*1024))
+-			fq_log = nval;
+-		else
+-			err = -EINVAL;
++		if (nval < 1 || nval > ilog2(256 * 1024)) {
++			NL_SET_ERR_MSG_MOD(extack, "BUCKETS_LOG outside [1..ilog2(256K)]");
++			return -EINVAL;
++		}
++		fq_log = nval;
+ 	}
++	if (tb[TCA_FQ_RATE_ENABLE]) {
++		u32 enable = nla_get_u32(tb[TCA_FQ_RATE_ENABLE]);
++
++		if (enable > 1) {
++			NL_SET_ERR_MSG_MOD(extack, "RATE_ENABLE must be 0 or 1");
++			return -EINVAL;
++		}
++	}
++	if (tb[TCA_FQ_PRIOMAP]) {
++		err = fq_load_priomap(q, tb[TCA_FQ_PRIOMAP], false, extack);
++		if (err)
++			return err;
++	}
++	if (tb[TCA_FQ_WEIGHTS]) {
++		err = fq_load_weights(q, tb[TCA_FQ_WEIGHTS], false, extack);
++		if (err)
++			return err;
++	}
++	if (tb[TCA_FQ_OFFLOAD_HORIZON]) {
++		u64 offload_horizon = (u64)NSEC_PER_USEC *
++				      nla_get_u32(tb[TCA_FQ_OFFLOAD_HORIZON]);
++
++		if (offload_horizon && !qdisc_dev(sch)->pacing_offload) {
++			NL_SET_ERR_MSG_MOD(extack, "device pacing offload is disabled");
++			return -EINVAL;
++		}
++		if (offload_horizon >
++		    qdisc_dev(sch)->max_pacing_offload_horizon) {
++			NL_SET_ERR_MSG_MOD(extack, "invalid offload_horizon");
++			return -EINVAL;
++		}
++	}
++	if (tb[TCA_FQ_FLOW_DEFAULT_RATE])
++		pr_warn_ratelimited("sch_fq: defrate %u ignored.\n",
++				    nla_get_u32(tb[TCA_FQ_FLOW_DEFAULT_RATE]));
++
++	err = fq_resize(sch, fq_log);
++	if (err)
++		return err;
++
++	sch_tree_lock(sch);
++
+ 	if (tb[TCA_FQ_PLIMIT])
+ 		WRITE_ONCE(sch->limit,
+ 			   nla_get_u32(tb[TCA_FQ_PLIMIT]));
+-
+ 	if (tb[TCA_FQ_FLOW_PLIMIT])
+ 		WRITE_ONCE(q->flow_plimit,
+ 			   nla_get_u32(tb[TCA_FQ_FLOW_PLIMIT]));
+-
+ 	if (tb[TCA_FQ_QUANTUM]) {
+ 		u32 quantum = clamp_t(u32, nla_get_u32(tb[TCA_FQ_QUANTUM]),
+ 				     256, 1 << 20);
+ 
+ 		WRITE_ONCE(q->quantum, quantum);
+ 	}
+-
+ 	if (tb[TCA_FQ_INITIAL_QUANTUM])
+ 		WRITE_ONCE(q->initial_quantum,
+ 			   nla_get_u32(tb[TCA_FQ_INITIAL_QUANTUM]));
+-
+-	if (tb[TCA_FQ_FLOW_DEFAULT_RATE])
+-		pr_warn_ratelimited("sch_fq: defrate %u ignored.\n",
+-				    nla_get_u32(tb[TCA_FQ_FLOW_DEFAULT_RATE]));
+-
+ 	if (tb[TCA_FQ_FLOW_MAX_RATE]) {
+ 		u32 rate = nla_get_u32(tb[TCA_FQ_FLOW_MAX_RATE]);
+ 
+@@ -1166,73 +1202,37 @@ static int fq_change(struct Qdisc *sch, struct nlattr *opt,
+ 	if (tb[TCA_FQ_LOW_RATE_THRESHOLD])
+ 		WRITE_ONCE(q->low_rate_threshold,
+ 			   nla_get_u32(tb[TCA_FQ_LOW_RATE_THRESHOLD]));
+-
+-	if (tb[TCA_FQ_RATE_ENABLE]) {
+-		u32 enable = nla_get_u32(tb[TCA_FQ_RATE_ENABLE]);
+-
+-		if (enable <= 1)
+-			WRITE_ONCE(q->rate_enable,
+-				   enable);
+-		else
+-			err = -EINVAL;
+-	}
+-
+-	if (tb[TCA_FQ_FLOW_REFILL_DELAY]) {
+-		u32 usecs_delay = nla_get_u32(tb[TCA_FQ_FLOW_REFILL_DELAY]) ;
+-
++	if (tb[TCA_FQ_RATE_ENABLE])
++		WRITE_ONCE(q->rate_enable,
++			   nla_get_u32(tb[TCA_FQ_RATE_ENABLE]));
++	if (tb[TCA_FQ_FLOW_REFILL_DELAY])
+ 		WRITE_ONCE(q->flow_refill_delay,
+-			   usecs_to_jiffies(usecs_delay));
+-	}
+-
+-	if (!err && tb[TCA_FQ_PRIOMAP])
+-		err = fq_load_priomap(q, tb[TCA_FQ_PRIOMAP], extack);
+-
+-	if (!err && tb[TCA_FQ_WEIGHTS])
+-		err = fq_load_weights(q, tb[TCA_FQ_WEIGHTS], extack);
+-
++			   usecs_to_jiffies(nla_get_u32(tb[TCA_FQ_FLOW_REFILL_DELAY])));
++	if (tb[TCA_FQ_PRIOMAP])
++		fq_load_priomap(q, tb[TCA_FQ_PRIOMAP], true, NULL);
++	if (tb[TCA_FQ_WEIGHTS])
++		fq_load_weights(q, tb[TCA_FQ_WEIGHTS], true, NULL);
+ 	if (tb[TCA_FQ_ORPHAN_MASK])
+ 		WRITE_ONCE(q->orphan_mask,
+ 			   nla_get_u32(tb[TCA_FQ_ORPHAN_MASK]));
+-
+ 	if (tb[TCA_FQ_CE_THRESHOLD])
+ 		WRITE_ONCE(q->ce_threshold,
+ 			   (u64)NSEC_PER_USEC *
+ 			   nla_get_u32(tb[TCA_FQ_CE_THRESHOLD]));
+-
+ 	if (tb[TCA_FQ_TIMER_SLACK])
+ 		WRITE_ONCE(q->timer_slack,
+ 			   nla_get_u32(tb[TCA_FQ_TIMER_SLACK]));
+-
+ 	if (tb[TCA_FQ_HORIZON])
+ 		WRITE_ONCE(q->horizon,
+ 			   (u64)NSEC_PER_USEC *
+ 			   nla_get_u32(tb[TCA_FQ_HORIZON]));
+-
+ 	if (tb[TCA_FQ_HORIZON_DROP])
+ 		WRITE_ONCE(q->horizon_drop,
+ 			   nla_get_u8(tb[TCA_FQ_HORIZON_DROP]));
+-
+-	if (tb[TCA_FQ_OFFLOAD_HORIZON]) {
+-		u64 offload_horizon = (u64)NSEC_PER_USEC *
+-				      nla_get_u32(tb[TCA_FQ_OFFLOAD_HORIZON]);
+-
+-		if (offload_horizon && !qdisc_dev(sch)->pacing_offload) {
+-			NL_SET_ERR_MSG_MOD(extack, "device pacing offload is disabled");
+-			err = -EINVAL;
+-		} else if (offload_horizon >
+-			   qdisc_dev(sch)->max_pacing_offload_horizon) {
+-			NL_SET_ERR_MSG_MOD(extack, "invalid offload_horizon");
+-			err = -EINVAL;
+-		} else {
+-			WRITE_ONCE(q->offload_horizon, offload_horizon);
+-		}
+-	}
+-	if (!err) {
+-
+-		sch_tree_unlock(sch);
+-		err = fq_resize(sch, fq_log);
+-		sch_tree_lock(sch);
+-	}
++	if (tb[TCA_FQ_OFFLOAD_HORIZON])
++		WRITE_ONCE(q->offload_horizon,
++			   (u64)NSEC_PER_USEC *
++			   nla_get_u32(tb[TCA_FQ_OFFLOAD_HORIZON]));
+ 
+ 	while (sch->q.qlen > sch->limit) {
+ 		struct sk_buff *skb = qdisc_dequeue_internal(sch, false);
+@@ -1247,7 +1247,7 @@ static int fq_change(struct Qdisc *sch, struct nlattr *opt,
+ 	qdisc_tree_reduce_backlog(sch, dropped_pkts, dropped_bytes);
+ 
+ 	sch_tree_unlock(sch);
+-	return err;
++	return 0;
+ }
+ 
+ static void fq_destroy(struct Qdisc *sch)
 -- 
 2.43.0
 
