@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911295;
-	b=Lw4V9sRbS54FUCoMLbmJcb13UCFvjJ0F3eOQyvR0HkDf57/Krd9kJ4q0YC58ete3pLif
-	 q48rIQJf2S398c0CHD42TZZ+JvLrDK/a75XKIXRJpGeHg9+rmDSHIz/M/jlh6nxWdNxLn
-	 Ztvh0bKzHSJTabbrS6agz/2BNDL6IrQtAC5eDiqjWJ6ImjBpaMHxfjkcEyOWwjtjssGec
-	 8KTZ6j7rXFvvxxzV6wUtKWMdH499ChSRygO9cH6fNYRo7HsMlUJ7T14Ack7kqceYOXDk/
-	 x8QA684SkO/CRPEIUS4Q/t6R4BZ0m29k4BS8ecGWXvtrNhqPTeJS75xJDdsnoe2+TMA==
+	t=1796911300;
+	b=PFSOfTkxdjzPqtLQgeIYUyX2EZDYo9ba+v1vp2wUqtW8jUvvwDDil+ATQGesbVCdTLGq
+	 NQY+WCPbKbElqfHO50L7bS2NGJ9nWyk6D4pUFeRBSLOc7kcfQopEjFI9HF2U7VRHiozKA
+	 aZYNCRvP4lb5XJmZinSY4lJ8iCnBWOxmjgDTTwbKCLFwhYEp+aq38BGvs/EeeKTmZAflT
+	 +fz0iYyQaBPVmDmz7/aJdt63OcQUOODCkmpZCwV+j3MsJD1MPLx5UlQOeutGRYKBepoIY
+	 t4t0F9RUGWyJalZfzf/PmPtCtdcVK0HwkjagHdMoYlZ6Re+9+Rw5pSM1kLSWPAWC9tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911300;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=fTdS/tWzKPAzXTNaIzFmNHAmqvImHOsxHkhKPna+lMQ=;
-	b=YdY76qWav/gZ3XMKbRE4BRdGCSTrKCBlKRF4oY2uFTIEnta/zuLFZq6qo67hEOb6aMHv
-	 GhYXBMTQxqZ2oGSkuHsypI5VqIr4V4kLb1NwEbpcL9PNIdKur+7RM5xDApTyVfZIm63VB
-	 aVXu6Z7i7ZIjlb0yx9mv9GaIzM7Z5/VrK2PDfXS5fT+1E3Wv3ravnq76GcMw5OvSNbBpS
-	 OqThO79/8sN0R0+SFMovkcWmhf0rRQlm2XDlIIXKWMTatQlpL7zwlobvfb7E6y3/PW8u+
-	 Ns2vZ3OhSmHiucTSd+xF99QXgBjsBv9RZOdbPL6oT14vPTQ5GQnThQ86D0agymk8URg==
+	bh=x73yzMLrVf0bdon0SKC2x/oVz8OvzLWX25NhhFMw+W4=;
+	b=QczlyPRkY2vJSV8o7LrTtRnAZ9NOmNxB6zKViYfPY1WA68GwOuX6Y6qJHgasYonfOcPj
+	 jo762VE1VnN9l5vlVbdjZGBC3PSmwsA8b20H2G4pRiC4HuA5uwQBqHEqFRVFV97bjmIBz
+	 vQn6T+u5Zd94yYzLtUUzRRdjx3rE4QzeKO06lTi9MruDJTRBO/upQzA386iae+XBqGN9a
+	 lPB/kNweedkltaT57VHH7kroNbkMk3eOMoIqNnYk5mnJAwOsngo3x9Ro+jDzDytBAdGLO
+	 Ohdxp/LFoHn1kYEh684GTnhddYfuViRJq8DLYnHWTJV+NSobiSrRYlLED3k6iO2LH2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0WZdq+rL;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZoMrLlYQ;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CD1606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CD1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E6A606A331
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:01:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E6A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0WZdq+rL
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZoMrLlYQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796911303; x=1828447303;
+  t=1796911300; x=1828447300;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=4I0U45ZlNEV/hIhRbW8vu3cchZlnWrUrl9EqJhaA0T0=;
-  b=0WZdq+rLdk4SQ5rFFtvuFYN96GMH/rt/i+7oilPheQ2DzewNo+L3dbAK
-   1UP3ocnQwqCdgBQJODCD1DBQe8IjQhJmh5+M5YzEYNXsm42+CfjcxLvFk
-   HfBMTwDejTiW6IiiSNL4EFxW7bRueQUNP/Xegve2oteAN/YnGAHUhKWSf
-   /zy/0C8rHvIG1ulWJ7z7Uc15uv6lClKOiy13DBfAfaT8HWqL37g8yTicA
-   ZoBvX2sbUy2NKYUtWWBWAVpln9hJ/goyz5XIFldkasra8LFz/Ws9/R7uh
-   DuWBczFpW5c+NXRYcimAodJXWedQq3pbjOjpLkYY+FzPp5VHlME4DTvSF
-   g==;
-X-CSE-ConnectionGUID: +YQNIlH7Sp2MAI/CKloAZw==
-X-CSE-MsgGUID: Akhps6WISS+0EKyoGpLL7w==
+  bh=Z164sbnTsPPAlcFFmhz2SRkTPBUPlmlafADkFRuiVm4=;
+  b=ZoMrLlYQ5y8qlVeXjcMEFUGo6qGNrwYhQrjLZnyqjjz9C9f4mYLWf3hk
+   IOwmBOLh6kMKsC5eNlQlLPp/jnUInLFOrqoNEoLDD4Iu1fuCEkdEZipgk
+   GRXZIAUy7SXCE9YPcJwT5w6dIWaCD0Br61yLohfkD5ZxoiE0pABfBRt8+
+   I8r/T2y4tehmhuQQrl+Erqip9Fy9yBW4jwxN+Ityju4jC/dn7/Ui2H7tI
+   gRtz8/EIUsDKZN4Q7sO8gOGoxUHDe0JkVH1ysdSTaQA92aKLFNUiv4Hp8
+   P120hELwDzTblLRDo/Qyo6vJhJin71flg6BTGVgDWQSYeVwtOgCp/olCv
+   w==;
+X-CSE-ConnectionGUID: bWpOQCFIRrGCMkpFoW9QjA==
+X-CSE-MsgGUID: qhaTbYF8TCWv6l6aGSx4YA==
 X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
-   d="scan'208";a="67931339"
+   d="scan'208";a="78694571"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:01:43 -0700
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:01:39 -0700
 Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
  chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 07:01:33 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 07:01:39 -0700
 Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
  (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 07:01:31 -0700
+ Transport; Thu, 10 Dec 2026 07:01:36 -0700
 From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
-Date: Thu, 10 Dec 2026 15:00:57 +0100
-Subject: [PATCH net-next v2 03/10] net: microchip: vcap: index rule ids
- with an xarray
+Date: Thu, 10 Dec 2026 15:00:59 +0100
+Subject: [PATCH net-next v2 05/10] net: microchip: vcap: make vcap
+ actionset decoding type_id aware
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,7 +78,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210-sparx5-l3-fib-tracking-v2-3-a267d9b3606a@microchip.com>
+Message-ID: <20261210-sparx5-l3-fib-tracking-v2-5-a267d9b3606a@microchip.com>
 References: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com>
 In-Reply-To: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com>
 To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
@@ -92,405 +92,72 @@ CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
 	<jensemil.schulzostergaard@microchip.com>
 X-Mailer: b4 0.15-dev
 
-vcap_alloc_rule() picks a rule id by probing ids from 1 and walking the
-rule lists of every VCAP instance for each probe, so one allocation is
-quadratic in the number of installed rules. Every lookup by id walks the
-same lists.
+When reading a rule back from hardware, decoding has to identify which
+actionset the rule was written as. The existing logic was only aware of
+the actionset subword length, which cannot distinguish actionsets that
+share a subword length but differ in their type_id field. The LPM VCAP
+actionset model added in the preceding patch introduces this case:
+ARP_PTR (type_id 0) and ARP_ENTRY (type_id 2) both occupy one subword
+and differ only by type_id.
 
-The id is picked in one vcap lock section and the rule is put on its list
-in another, in vcap_add_rule(). Only listed rules are checked, so two
-allocations in between get the same id. All current callers hold RTNL, so
-this does not happen today. The sparx5 LPM rules that follow are
-allocated from a workqueue without RTNL.
+Decode the type_id field from the action stream with the field
+iterator, at the offset the actionset model gives it, as the keyset
+verification already does for the key stream, and compare it with the
+type_id of the actionset.
 
-Keep the rule ids in an xarray in struct vcap_control. vcap_alloc_rule()
-reserves the id with xa_alloc(), or xa_insert() for an id given by the
-caller, and the slot holds the caller's rule as a tagged pointer.
-vcap_insert_rule() stores the installed copy in the slot, and lookups
-skip tagged entries, so they only find installed rules. The API copies
-rules, so the caller's rule, the installed copy and decoded copies share
-an id. vcap_free_rule() releases the slot with xa_cmpxchg(), only when it
-frees the rule that the slot holds.
-
-xa_alloc() returns the lowest free id, so the assigned ids are unchanged.
-They are capped at INT_MAX, as vcap_lookup_rule_by_cookie() returns an id
-as an int. An id given by the caller that is in use now fails with
--EEXIST instead of -EINVAL.
-
-Add a kunit test of the id lifecycle.
+The check also applies to the existing actionsets with a type field,
+IS0 CLASSIFICATION and CLASS_REDUCED on sparx5 and lan969x, and IS1 S1
+on lan966x. Encoding always writes the TYPE field of an actionset, in
+vcap_add_type_actionfield(), so a rule read back carries the type_id it
+was written with.
 
 Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 ---
-Changes in v2:
-- New patch.
----
- .../ethernet/microchip/lan966x/lan966x_vcap_impl.c |   2 +
- .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   |   2 +
- drivers/net/ethernet/microchip/vcap/vcap_api.c     | 121 +++++++++++++--------
- drivers/net/ethernet/microchip/vcap/vcap_api.h     |   2 +
- .../microchip/vcap/vcap_api_debugfs_kunit.c        |   1 +
- .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |  60 ++++++++++
- 6 files changed, 142 insertions(+), 46 deletions(-)
+ drivers/net/ethernet/microchip/vcap/vcap_api.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-index c0bd831a32a8..12335de70fea 100644
---- a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-@@ -721,6 +721,7 @@ int lan966x_vcap_init(struct lan966x *lan966x)
- 
- 	INIT_LIST_HEAD(&ctrl->list);
- 	mutex_init(&ctrl->lock);
-+	xa_init_flags(&ctrl->rules, XA_FLAGS_ALLOC1);
- 	for (int i = 0; i < ARRAY_SIZE(lan966x_vcap_inst_cfg); ++i) {
- 		cfg = &lan966x_vcap_inst_cfg[i];
- 
-@@ -781,5 +782,6 @@ void lan966x_vcap_deinit(struct lan966x *lan966x)
- 	}
- 
- 	mutex_destroy(&ctrl->lock);
-+	xa_destroy(&ctrl->rules);
- 	kfree(ctrl);
- }
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-index b2e76bec8edb..f9f2ec8e4b09 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-@@ -2059,6 +2059,7 @@ int sparx5_vcap_init(struct sparx5 *sparx5)
- 
- 	INIT_LIST_HEAD(&ctrl->list);
- 	mutex_init(&ctrl->lock);
-+	xa_init_flags(&ctrl->rules, XA_FLAGS_ALLOC1);
- 	for (idx = 0; idx < ARRAY_SIZE(sparx5_vcap_inst_cfg); ++idx) {
- 		cfg = &consts->vcaps_cfg[idx];
- 		admin = sparx5_vcap_admin_alloc(sparx5, ctrl, cfg);
-@@ -2099,5 +2100,6 @@ void sparx5_vcap_deinit(struct sparx5 *sparx5)
- 		sparx5_vcap_admin_free(admin);
- 	}
- 	mutex_destroy(&ctrl->lock);
-+	xa_destroy(&ctrl->rules);
- 	kfree(ctrl);
- }
 diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-index 6563bd7187ab..0df468d1223b 100644
+index 0df468d1223b..a72d787ae3c8 100644
 --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
 +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-@@ -922,18 +922,16 @@ int vcap_set_rule_set_actionset(struct vcap_rule *rule,
- }
- EXPORT_SYMBOL_GPL(vcap_set_rule_set_actionset);
- 
--/* Check if a rule with this id exists */
--static bool vcap_rule_exists(struct vcap_control *vctrl, u32 id)
--{
--	struct vcap_rule_internal *ri;
--	struct vcap_admin *admin;
-+#define VCAP_RULE_RESERVED 1
- 
--	/* Look for the rule id in all vcaps */
--	list_for_each_entry(admin, &vctrl->list, list)
--		list_for_each_entry(ri, &admin->rules, list)
--			if (ri->data.id == id)
--				return true;
--	return false;
-+static struct vcap_rule_internal *vcap_rule_load(struct vcap_control *vctrl,
-+						 u32 id)
-+{
-+	void *entry = xa_load(&vctrl->rules, id);
-+
-+	if (xa_pointer_tag(entry) == VCAP_RULE_RESERVED)
-+		return NULL;
-+	return entry;
+@@ -1324,9 +1324,7 @@ static void vcap_rule_alloc_keyfield(struct vcap_rule_internal *ri,
+ 	list_add_tail(&field->ctrl.list, &ri->data.keyfields);
  }
  
- void vcap_lock(struct vcap_admin *admin)
-@@ -951,17 +949,12 @@ static struct vcap_rule_internal *
- vcap_get_locked_rule(struct vcap_control *vctrl, u32 id)
+-/* Read key data from a VCAP address and discover if there is a rule keyset
+- * here
+- */
++/* Check the type_id in an action stream against an actionset */
+ static bool
+ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
+ 				   enum vcap_type vt,
+@@ -1334,8 +1332,11 @@ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
+ 				   enum vcap_actionfield_set actionset)
  {
- 	struct vcap_rule_internal *ri;
--	struct vcap_admin *admin;
+ 	const struct vcap_typegroup *tgt;
++	const struct vcap_field *typefld;
+ 	const struct vcap_field *fields;
++	struct vcap_stream_iter iter;
+ 	const struct vcap_set *info;
++	u8 value = 0;
  
--	/* Look for the rule id in all vcaps */
--	list_for_each_entry(admin, &vctrl->list, list) {
--		vcap_lock(admin);
--		list_for_each_entry(ri, &admin->rules, list)
--			if (ri->data.id == id)
--				return ri;
--		vcap_unlock(admin);
--	}
--	return NULL;
-+	mutex_lock(&vctrl->lock);
-+	ri = vcap_rule_load(vctrl, id);
-+	if (!ri)
-+		mutex_unlock(&vctrl->lock);
-+	return ri;
+ 	if (vcap_actionfield_count(vctrl, vt, actionset) == 0)
+ 		return false;
+@@ -1358,8 +1359,12 @@ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
+ 	if (!fields)
+ 		return false;
+ 
+-	/* Later this will be expanded with a check of the type id */
+-	return true;
++	typefld = &fields[VCAP_AF_TYPE];
++	vcap_iter_init(&iter, vctrl->vcaps[vt].act_width, tgt,
++		       typefld->offset);
++	vcap_decode_field(actionstream, &iter, typefld->width, &value);
++
++	return value == info->type_id;
  }
  
- /* Find a rule id with a provided cookie */
-@@ -2094,21 +2087,6 @@ static u32 vcap_next_rule_addr(u32 addr, struct vcap_rule_internal *ri)
- 	return ((addr - ri->size) /  ri->size) * ri->size;
- }
- 
--/* Assign a unique rule id and autogenerate one if id == 0 */
--static u32 vcap_set_rule_id(struct vcap_rule_internal *ri)
--{
--	if (ri->data.id != 0)
--		return ri->data.id;
--
--	for (u32 next_id = 1; next_id < ~0; ++next_id) {
--		if (!vcap_rule_exists(ri->vctrl, next_id)) {
--			ri->data.id = next_id;
--			break;
--		}
--	}
--	return ri->data.id;
--}
--
- static void vcap_move_from_block(u32 base_addr,
- 				 struct vcap_rule_internal *block_first,
- 				 struct vcap_rule_internal *block_last,
-@@ -2153,6 +2131,24 @@ static int vcap_find_move_block_lcm(struct vcap_admin *admin,
- 	return block_lcm;
- }
- 
-+/* The rule id was reserved against the caller's rule in vcap_alloc_rule().
-+ * Move the id to the installed copy so that id lookups resolve to the rule
-+ * that actually lives in the list.
-+ */
-+static int vcap_install_rule_id(struct vcap_rule_internal *ri,
-+				struct vcap_rule_internal *duprule)
-+{
-+	int err;
-+
-+	err = xa_err(xa_store(&ri->vctrl->rules, ri->data.id, duprule,
-+			      GFP_KERNEL));
-+	if (err) {
-+		list_del(&duprule->list);
-+		vcap_free_rule(&duprule->data);
-+	}
-+	return err;
-+}
-+
- static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 			    struct vcap_rule_move *move)
- {
-@@ -2162,6 +2158,7 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 	struct vcap_admin *admin = ri->admin;
- 	int block_lcm;
- 	u32 addr;
-+	int err;
- 
- 	ri->sort_key = vcap_sort_key(sw_count, ri->size, ri->data.user,
- 				     ri->data.priority);
-@@ -2183,7 +2180,6 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 			return -ENOSPC;
- 
- 		ri->addr = vcap_next_rule_addr(admin->last_used_addr, ri);
--		admin->last_used_addr = ri->addr;
- 
- 		/* Add a copy of the rule to the VCAP list */
- 		duprule = vcap_dup_rule(ri, ri->state == VCAP_RS_DISABLED);
-@@ -2191,6 +2187,11 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 			return PTR_ERR(duprule);
- 
- 		list_add_tail(&duprule->list, &admin->rules);
-+
-+		err = vcap_install_rule_id(ri, duprule);
-+		if (err)
-+			return err;
-+		admin->last_used_addr = ri->addr;
- 		return 0;
- 	}
- 
-@@ -2221,6 +2222,10 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 		return -ENOSPC;
- 	}
- 
-+	err = vcap_install_rule_id(ri, duprule);
-+	if (err)
-+		return err;
-+
- 	/* Apply move to SW */
- 	vcap_move_rules_sw(admin, duprule, move);
- 	admin->last_used_addr =
-@@ -2399,12 +2404,6 @@ struct vcap_rule *vcap_alloc_rule(struct vcap_control *vctrl,
- 		return ERR_PTR(-EINVAL);
- 
- 	vcap_lock(admin);
--	/* Check if a rule with this id already exists */
--	if (vcap_rule_exists(vctrl, id)) {
--		err = -EINVAL;
--		goto out_unlock;
--	}
--
- 	/* Check if there is room for the rule in the block(s) of the VCAP */
- 	maxsize = vctrl->vcaps[admin->vtype].sw_count; /* worst case rule size */
- 	if (vcap_rule_space(admin, maxsize)) {
-@@ -2432,9 +2431,26 @@ struct vcap_rule *vcap_alloc_rule(struct vcap_control *vctrl,
- 	ri->admin = admin; /* refer to the vcap instance */
- 	ri->vctrl = vctrl; /* refer to the client */
- 
--	if (vcap_set_rule_id(ri) == 0) {
--		err = -EINVAL;
--		goto out_free;
-+	/* Reserve the rule id in the control wide index. The slot holds this
-+	 * rule as a tagged pointer until vcap_add_rule() stores the installed
-+	 * copy in it (see vcap_insert_rule()). Id lookups skip tagged entries,
-+	 * so they only ever find installed rules.
-+	 */
-+	if (id == 0) {
-+		err = xa_alloc(&vctrl->rules, &id,
-+			       xa_tag_pointer(ri, VCAP_RULE_RESERVED),
-+			       XA_LIMIT(1, INT_MAX), GFP_KERNEL);
-+		if (err < 0)
-+			goto out_free;
-+		ri->data.id = id;
-+	} else {
-+		err = xa_insert(&vctrl->rules, id,
-+				xa_tag_pointer(ri, VCAP_RULE_RESERVED),
-+				GFP_KERNEL);
-+		if (err == -EBUSY)
-+			err = -EEXIST;
-+		if (err)
-+			goto out_free;
- 	}
- 
- 	vcap_unlock(admin);
-@@ -2456,6 +2472,19 @@ void vcap_free_rule(struct vcap_rule *rule)
- 	struct vcap_client_actionfield *caf, *next_caf;
- 	struct vcap_client_keyfield *ckf, *next_ckf;
- 
-+	/* A rule id is shared by the caller's rule, the copy installed in the
-+	 * list and any decoded copy from vcap_get_rule(), but the index slot
-+	 * holds only one of them: the caller's rule as a tagged pointer until
-+	 * it is added, then the installed copy. Release the id only when
-+	 * freeing the rule that the slot holds, so freeing the other copies is
-+	 * a no-op.
-+	 */
-+	if (ri->vctrl) {
-+		xa_cmpxchg(&ri->vctrl->rules, ri->data.id,
-+			   xa_tag_pointer(ri, VCAP_RULE_RESERVED), NULL, 0);
-+		xa_cmpxchg(&ri->vctrl->rules, ri->data.id, ri, NULL, 0);
-+	}
-+
- 	/* Deallocate the list of keys and actions */
- 	list_for_each_entry_safe(ckf, next_ckf, &ri->data.keyfields, ctrl.list) {
- 		list_del(&ckf->ctrl.list);
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.h b/drivers/net/ethernet/microchip/vcap/vcap_api.h
-index 05b4b02e59ef..0685652d2878 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api.h
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api.h
-@@ -9,6 +9,7 @@
- #include <linux/types.h>
- #include <linux/list.h>
- #include <linux/netdevice.h>
-+#include <linux/xarray.h>
- 
- /* Use the generated API model */
- #include "vcap_ag_api.h"
-@@ -276,6 +277,7 @@ struct vcap_control {
- 	const struct vcap_statistics *stats; /* client supplied vcap stats */
- 	struct list_head list; /* list of vcap instances */
- 	struct mutex lock; /* serialize access to all vcap instances */
-+	struct xarray rules; /* rule id -> struct vcap_rule_internal lookup */
- };
- 
- #endif /* __VCAP_API__ */
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
-index ac2a3b8c4f32..526dbed68915 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
-@@ -244,6 +244,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
- 	/* Initialize the shared objects */
- 	INIT_LIST_HEAD(&test_vctrl.list);
- 	mutex_init(&test_vctrl.lock);
-+	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
- 	INIT_LIST_HEAD(&admin->list);
- 	INIT_LIST_HEAD(&admin->rules);
- 	INIT_LIST_HEAD(&admin->enabled);
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-index 675289001a00..4e833577ddee 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-@@ -234,6 +234,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
- 	/* Initialize the shared objects */
- 	INIT_LIST_HEAD(&test_vctrl.list);
- 	mutex_init(&test_vctrl.lock);
-+	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
- 	INIT_LIST_HEAD(&admin->list);
- 	INIT_LIST_HEAD(&admin->rules);
- 	INIT_LIST_HEAD(&admin->enabled);
-@@ -1690,6 +1691,64 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
- 	vcap_del_rule(&test_vctrl, &test_netdev, 200);
- }
- 
-+static void vcap_api_rule_id_test(struct kunit *test)
-+{
-+	static u32 keydata[32] = {};
-+	static u32 mskdata[32] = {};
-+	static u32 actdata[32] = {};
-+
-+	struct vcap_admin admin = {
-+		.vtype = VCAP_TYPE_IS0,
-+		.first_cid = 10000,
-+		.last_cid = 19999,
-+		.lookups = 4,
-+		.last_valid_addr = 3071,
-+		.first_valid_addr = 0,
-+		.last_used_addr = 3072,
-+		.cache = {
-+			.keystream = keydata,
-+			.maskstream = mskdata,
-+			.actionstream = actdata,
-+		},
-+	};
-+	struct vcap_rule *rule, *copy;
-+
-+	vcap_test_api_init(&admin);
-+
-+	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
-+			       10, 100);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
-+	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
-+	KUNIT_EXPECT_EQ(test, -ENOENT,
-+			PTR_ERR(vcap_get_rule(&test_vctrl, 100)));
-+	KUNIT_EXPECT_EQ(test, -EEXIST,
-+			PTR_ERR(vcap_alloc_rule(&test_vctrl, &test_netdev,
-+						10000, VCAP_USER_QOS, 10,
-+						100)));
-+	vcap_free_rule(rule);
-+
-+	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
-+			       10, 100);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
-+	vcap_free_rule(rule);
-+	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
-+
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 10, 100, 12,
-+				  3060);
-+	KUNIT_EXPECT_NOT_NULL(test, vcap_rule_load(&test_vctrl, 100));
-+
-+	copy = vcap_get_rule(&test_vctrl, 100);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(copy));
-+	KUNIT_EXPECT_EQ(test, 100, copy->id);
-+	vcap_free_rule(copy);
-+	KUNIT_EXPECT_NOT_NULL(test, vcap_rule_load(&test_vctrl, 100));
-+
-+	KUNIT_EXPECT_EQ(test, 0, vcap_del_rule(&test_vctrl, &test_netdev, 100));
-+	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
-+	KUNIT_EXPECT_EQ(test, -ENOENT,
-+			vcap_del_rule(&test_vctrl, &test_netdev, 100));
-+}
-+
- static void vcap_api_rule_remove_at_end_test(struct kunit *test)
- {
- 	/* Data used by VCAP Library callback */
-@@ -2288,6 +2347,7 @@ static struct kunit_suite vcap_api_rule_remove_test_suite = {
- static struct kunit_case vcap_api_rule_insert_test_cases[] = {
- 	KUNIT_CASE(vcap_api_rule_insert_in_order_test),
- 	KUNIT_CASE(vcap_api_rule_insert_reverse_order_test),
-+	KUNIT_CASE(vcap_api_rule_id_test),
- 	{}
- };
- 
+ /* Find the subword width of the action typegroup that matches the stream data
 
 -- 
 2.52.0
