@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796945126;
-	b=dNdc43xivXRkdDd1J6/sk0sxRnyThx8LCNPNnry2CzL05+Jv+KaALXlebNZlvOwmxhKJ
-	 NiMTYw01v2QhR8UGHs724fwewMr6TbXeZm7wNO7lQ51N/hIDFFbzospNCnzh0AsL14XZu
-	 nyozr4kzxA2+kLb1bYrTlUOecA7NM4cfJe9cZHgfwOamgxTvs5DNnZckq5D4nuIqTQwF3
-	 X/GsfVDM+rf0pkFJ/4plgT+CRnxGuMEs8QQ2bU7wtE4vyP2TMWT1qu8p/rfCdvE7JrEuF
-	 li5b1Ts4+Yl3xJPY6K+4+k4IqKwCnIb2voiUaY6sbRauUeaxadboTgacytyYlZeh7lA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
-	b=LOpamGnLXuMthUib9xM9JticX6n49RxGIKIh7JlFcoM4munYeV5DMTfxPXvtG6z44iA5
-	 MT+WZOdlh7pHXbimum9Tb2t/sQpKQ6UnU2mLLFYQ6WmqmNvCzXRx0cHkEF6di7PdyOjCS
-	 zel4Wkuzv0xZzpbG39GO2942ufVKXB1VeSFsSYKOceJOoS51aNYnKb2EQ4vPfRcSGSnRo
-	 L37vNtgR0Xyqg9YpYUWEv/yHYDfq+isTpNVN34DNjWMZKBN0X6zpB4a8EibMc/bFSHzJR
-	 9oZuyY9h5e6CY0D3GKRa/AXLGOjloaIRtr+UP+NWDupXpyZemvjnkCDPrv+ny1rg9rQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=JUzxM4uA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796946001;
+	b=FMl/XvvS6ZNXXoWY2YWk/uzcViONP4itHqW5qePVEj2T/5JaqVYabzWI/a2L1FnvJrw9
+	 t681pivFpoJoDSnmSb3JuCQ5ckjYlUm8o/ps5JYvRfBgGXrAaUsAGqhp4z/Yd2JwMwhRT
+	 javqtOZqpN+op4+9Vt3pF+DxFzWTzbUt7YUPTWaFGfJt0VUdeWNgPIi58rfRakxT4ezPQ
+	 lCb30rwLOn/zqy6MJDrs7kt2609+izWt8FAXlHMI8H7l8jBl9fULRcZlEFBIp/JcoKt4l
+	 jJdQlLqtaT1oAQgIpfPkcEFJoUdijoJi2Peu05Y/f+3Z3vzxdU2Q0uXYNWM++31OncQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946001;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=N1ER4aL0gSr2ddwIqT84j8Xml1WNVVPnfNFFKCbdikw=;
+	b=uOYPTkhgZATjmE/qnzVOFp+EAkN/Ub4d7FGyRAD0qOxMkQ/rOGxwadFpGA+dsjmDjTLQ
+	 43bMHPwFI5jFUF1kyfVW213uTd5lsE1O6QWlv0DR03NNaqQE6jNGpONd8bIGPHi8FQTdP
+	 6OaQBw61cpXKKfpW0OUOZXBsEDAWugf4iTepULmAZ5L4oiinvZQYQTcjRFnLgS7j41+c5
+	 st040xe1RUgUA7naINtRDkArvAup0HWz3pwgmnFqcRHcmLGvlcFh7CIYPzG/Phu+cVSxh
+	 8DdIIfMdBIKIroala2VnCHMwhqvNbr0NRbpbxDPffRukH6IKbX992E2CMM+71L0SEng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEv2JkuR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E2C606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 23:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94553606A33B;
+	Thu, 10 Dec 2026 23:40:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=JUzxM4uA
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso27478b3a.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:25:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796945125; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JXVgAcAny2w+NXTLJMp88EiPi6yRvKu+wOH9QUFmh13MgXvZlm/5o1OhMjmAKQCCOQ
-         +D/9REf6EQO5VFQhX6m3btGGAwldIcrIu7pwh8CO+4907APx7kQnQA2G7czH/MUKqDo1
-         q/WULlP3RLYSMofaIh8gsBBmx4wa+PqQr/fvgDM7lLjmg0zZYK/4+PrwP9JxoyJO5OG/
-         2f7jwTQOw1HujGUS4LYy9ILYklgqKGoSHnzKzPWOgDm/ab6DjJXPGCbl8nwKNVW4gS1Z
-         8dcRh6fN+2/geR2H94WxmQ7vOfrGpUPma08ipCXaAPqy8VNuptvIr0NE2pjA9MgA8qV/
-         uRbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
-        fh=xSXfmwE5hXJT+ti7PXaSgb366FJOpd1mnxmcHbMXHRo=;
-        b=KfZfXDvkz5EFc4+Rqs08ax4UBGlfkZxmn8zUzu1tLvHAjagYr8aCMXMXctzJ2DSJW4
-         SLgGFWvGXQCmsPRm4GvZgbwS36uUh8/lzlqtn+M+iUDm25qM1gsGYoav++5TSer87Mvj
-         U+wQfU/XQzf+KTUU7hXlghgwMqu4q7fNJLBAKB74uh25W2dL3feDrpHyYFd2Zxb6pind
-         Dv8lKQqyZcdWgWYYvh5UXpmCuUXuKOvjGOpzDcZY8t/XzXwKwFa98Ixm4Vy26dMqP6zP
-         HKGjKM0ZERElA0kYuNTdraOusSzfMuVl/2lznT7GKawMEpmuu5yGDndmqISaVzSytOgz
-         lSww==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796945125; x=1797549925; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
-        b=JUzxM4uAFbNKs9vIVcEM1V98hl1ZoCadaz9tKvcYEKJPqoGTdBE5PK2sfKJsTWojKr
-         RkuXKP/+IxWYv9uzbstkl4RWiLWf1Gy99yWjiNdwC0hRVVimnHrlR0q7gTW1h5zWtw6q
-         PGkQ9DjMrPeMlN7FlFgwYzBfsYgjICeFG26L0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796945125; x=1797549925;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EWSyMuLG3kGtZsXK7XNzFO4qXZjazGHDIVDsaAMs3Ew=;
-        b=IZuEBl0w1Htny1kIU1sbfzLMzbJeVOAN1sORohaua8v/uvr6sdZd+QyaM1HWojguX6
-         +wBZOm6GX9CipPHunwiITHzj1XSG6J5lWWBNCRa2cqAmmZknGRvT9p30eqE9SulEewlJ
-         7tPJvYIydaw1e46XlRkGJwoc+ndxW7WCj9NQxeFlRoNL5awpwU+5BkTs1JP+7jh9fKnF
-         xBwIoaVIXgoeIIm4h+V6eCsOuFPcucwEwv3gJlC/lbSXk12SPnqKmtmDjfV/KTYQ5VPD
-         RKjNE3lfCjr8RvpIJG0+gNXZP/vlvCuLYqQWrMt3O37reoI9zEaLfkt5yHjzHmHj/UVY
-         vlHA==
-X-Gm-Message-State: AB4q+uFGhmuaT00fhOLp2LGmWK/HzTvXfiDy5G38h5jugppNDkpPGvM/
-	dtg2RayoOEPmDSYL3OPPuRdtrkpropGlN5hW/xxsl5ISIpgfHfkG4QN++uf1E9HPKLonjsaSqvc
-	E28qZXrXeLnSjdQw9C3ldK1xiUN6aQDaTnEjp2i6l
-X-Gm-Gg: AZFdTZfkRNYkdSPgAzmTDG1RX2VusvGJtFOnXiTGodVDiJAlKsleDGM+9+6XmZJ0YYm
-	6ZUxjRf4um1ZQeloZeYsMiBfzu8T9M0aG3sGuj1+IofqDAVuOCOvjN3P1k+aoOXjXinKpKYJdU5
-	u8p2QghRrL4QRL3FeD22/LxlRGv05X9C9V07UHnrNWIZ60w8c1+akCAHTZrZQR6FiK//OWjlZ9/
-	ZP5Qwin7RHExPGm/pfAVDb0A//sQPuhWc2IZSTXZtuxtuW54orxJ9Z7iNyvASeEvP+GjHORVd2/
-	0+l6ScGM68e0LAxP9ZV8NBsTZRx1n139D+v1whqX3Bt1174TH9Q2dNGfFqYnyKwzMVJFbMyokoL
-	8cPQHz1JG78Zri+secwgkOlLSr8JGd8m9Nwr4/vMm49SSntizLurUG0xVNvXXryVrJNpcPaRyJB
-	F05pyo4YH15Fc86zy93ptBgKFh/Jf4aCI83B20SKWjRqLrfrCLtxK8MowM8Hi5oUtF1x/rA8YVD
-	wxoBEA=
-X-Received: by 2002:a05:6a00:f8e:b0:8e0:9bf5:186b with SMTP id
- d2e1a72fcca58-8e7c903ec6bmr814237b3a.56.1796945124659; Thu, 10 Dec 2026
- 15:25:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEv2JkuR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20651F00A12;
+	Thu, 10 Dec 2026 23:39:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946001;
+	bh=N1ER4aL0gSr2ddwIqT84j8Xml1WNVVPnfNFFKCbdikw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=eEv2JkuRrv3MpUCal/nimQRRJ+qQPk59FplwOjQRiMnd6EAmwezLeqOCrITivgTzY
+	 nwP1ZPOe9RezL7ZFEdXHmJrzUgQ7x1hWPmrYP8K3PfqT+8KFuu+EIZ4mSLzv6wq566
+	 3UKjzswfMRnBOHeHXhAyyI5bwvRPFMrPMd6RlYNsA+6lq/aao11Snpixo1FD2L/pP6
+	 z3na+LziirT/3AzOkp3SxISGkI8T29SRau5UhlsZW8Ntq2nAT6H4oA7DTzpuoN6lGf
+	 tk1kuplbfZRfKsGpVP1PWZGgwanlpjbZ5dDns9RH1IhmS+e1iNcLYQMJnp3O2c7mDO
+	 75OqI7ghlwWbw==
+Subject: Re: [PATCH net-next v21 07/15] net: dsa: realtek: rtl8365mb: add VLAN
+ 4k/IVL for family D
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Thu, 10 Dec 2026 23:39:59 +0000
+Message-ID: <179694599930.3148.10428569946915709675@kernel.org>
+In-Reply-To: <176f28e4-c7a2-44b3-ac53-f0085eb29597@yahoo.com>
+References: <176f28e4-c7a2-44b3-ac53-f0085eb29597@yahoo.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,154 +67,213 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-BA27.v17.r0.20261210000809@mojatatu.com>
- <QDISC-BA27.v17.r0.20261210000809-4@mojatatu.com> <87mrqds57o.fsf@toke.dk>
- <CAM0EoMm==_rOm5paOknxj-XRU9uHXrAs090wpDW_GiUGCwiyXA@mail.gmail.com> <87ik10syma.fsf@toke.dk>
-In-Reply-To: <87ik10syma.fsf@toke.dk>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 10 Dec 2026 18:25:11 -0500
-X-Gm-Features: Aa3M54oppJolWYFwTfiWGfec5HWzDeiLpeBHGcEFbJp2FSeWc9hn-m24OYAk9u8
-Message-ID: <CAM0EoMnhXay8tPUVuBvqw9p+xq3X6D-DWD9Nn_5z=ud6yUwxsg@mail.gmail.com>
-Subject: Re: [PATCH net-next v17 4/4] net/sched: cake: resolve the flow only
- after the split is admitted
-To: =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>, 
-	Stephen Hemminger <stephen@networkplumber.org>, 
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>, cake@lists.bufferbloat.net, 
-	Victor Nogueira <victor@mojatatu.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 2:51=E2=80=AFPM Toke H=C3=B8iland-J=C3=B8rgensen <t=
-oke@toke.dk> wrote:
->
-> Jamal Hadi Salim <jhs@mojatatu.com> writes:
->
-> > On Thu, Dec 10, 2026 at 7:14=E2=80=AFAM Toke H=C3=B8iland-J=C3=B8rgense=
-n <toke@toke.dk> wrote:
-> >>
-> >> Jamal Hadi Salim <jhs@mojatatu.com> writes:
-> >>
-> >> > The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
-> >> > ancestors by the headers replicated per segment without passing thei=
-r
-> >> > enqueue guard, so refuse such a split here.
-> >> >
-> >> > To make the refusal leave no state behind, segment before the flow i=
-s
-> >> > resolved: split cake_hash() into
-> >> > a side-effect-free key extraction (still on the original skb) and a
-> >> > resolution that runs only on admission.  This also stops a failed
-> >> > skb_gso_segment() from leaving the set-associative table updated for=
- a
-> >> > packet that was dropped.
-> >> >
-> >> > A split an ancestor cannot absorb is refused, because
-> >> > qdisc_tree_reduce_backlog() would grow it without its enqueue guard
-> >> > seeing the sum.  The list is deferred to free so the tail segment's
-> >> > sock_wfree() never runs under the qdisc lock.
-> >> >
-> >> > Found by our review of an earlier revision of this series, and refin=
-ed by
-> >> > Sashiko's reviews of the split path.
-> >> >
-> >> > Some context: tag every deferred segment with QDISC_DROP_OVERLIMIT -=
--
-> >> > skb_gso_segment() keeps the control block at cb offset 32, aliasing =
-the
-> >> > qdisc drop reason into every segment, so tagging only the head left =
-the
-> >> > rest with a headroom-sized value. Read the flow mode once with READ_=
-ONCE()
-> >> > so a concurrent cake_mq reconfiguration cannot extract and resolve i=
-n
-> >> > different modes.
-> >> >
-> >> > The reconciliation's length is signed, so the segment-sum subtractio=
-n
-> >> > cannot be mistaken for growth.
-> >> >
-> >> > Conditions to recreate the bug:
-> >> >   # Attach a held tun fd with TUNSETIFF(IFF_TUN | IFF_NO_PI |
-> >> >   # IFF_BACKPRESSURE) and never read it, so the tx queue stays stopp=
-ed and
-> >> >   # the packets park in the root qdisc, then:
-> >> >   ip link set tun0 txqueuelen 32 up
-> >> >   ip addr add 10.99.0.1/24 dev tun0
-> >> >   # a stab overhead of 1048468 accounts each 92-byte packet at 10485=
-60
-> >> >   # bytes.  4095 queued packets are already above QDISC_MAX_BACKLOG,=
- so the
-> >> >   # enqueue guard drops the GSO skb before the split is tried; 4094
-> >> >   # packets leave 2162655 bytes below U32_MAX, and the split reserve=
-s
-> >> >   # 2 * max(segment sum, original length), so only a segment sum abo=
-ve
-> >> >   # 1081327 reaches the check and cake drops the whole list.  A 6500=
-0-byte
-> >> >   # UDP_SEGMENT payload with a 1400-byte segment size sums to 66316 =
-bytes
-> >> >   # and passes.  Setup needs CAP_NET_ADMIN in a user namespace of it=
-s own
-> >> >   # (unshare -Urn); the payload itself does not.
-> >> >   tc qdisc add dev tun0 root handle 1: stab overhead 1048468 \
-> >> >       cake split-gso memlimit 512Mb
-> >> >   # Fill the queue to the window with 4094 92-byte frames (1048560
-> >> >   # accounted bytes each) and then send the split:
-> >> >   python3 -c 'import socket
-> >> > s =3D socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-> >> > s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 33554432)
-> >> > for _ in range(4094):
-> >> >     s.sendto(b"A" * 64, ("10.99.0.2", 9))'
-> >> >   # The stab clamps qdisc_pkt_len() for the original to 1 MiB, so th=
-e
-> >> >   # split reserves 2 * max(segment sum, original length) =3D 2 * 104=
-8576 =3D
-> >> >   # 2097152 bytes, leaving 65503 of the 2162655 below U32_MAX.  The
-> >> >   # example above (65000-byte payload, 66316 accounted bytes) is adm=
-itted
-> >> >   # by that slack.  A refusal needs a segment sum above 1081327 byte=
-s.
-> >> >   # The clause is a defensive bound, not a proven one: the shape tha=
-t can
-> >> >   # reach it is an encapsulated trusted TSO with a small inner MSS, =
-where
-> >> >   # the initializer replicates outer and inner headers on every
-> >> > segment.
-> >>
-> >> I tried parsing this multiple times, and failed. So:
-> >>
-> >> > +             reserve =3D 2 * max_t(u64, slen, len);
-> >>
-> >> Why the 2* ?
-> >
-> > is for a "duplicating parent" -  ex: netem clones and reinjects the
-> > skb before the original slen is charged, so the ancestors can have two
-> > copies of the split queued at once and the check needs room for both.
->
-> Erm, but the clone get enqueued on its own and will be subject to the
-> same check, no? So why can't we just check for the one copy here, and by
-> the time the second one comes around, that same check will trip and the
-> clone will be dropped, no? With this it sounds like you're trying to
-> preserve some kind of "clones always travels together" kind of
-> semantics? Or am I missing something else here?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I think you may be right since the path is serialized by the qdisc
-lock. Note, this was not something any of the sashikos made me do -
-just my own paranoia around v15, and they havent complained so far.
-"travelling together" was not a good choice of words because my target
-was atomicity because the room check reads then books, so two parallel
-entries can both read the same value and both pass. But.. that doesnt
-seem possible considering the qdisc lock.
-I will run some experiments but wont do pw-bot: cr yet, let me wait
-for the sashikos to see what else they find (this is 30+ files of
-changes so there's a lot of corner cases they seem to find)
-If they dont find anything and my experiments do agree with you I will
-still send v18.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-cheers,
-jamal
-> -Toke
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] net: dsa: realtek: missing cond_resched() in
+  rtl8365mb_d_vlan_4k_set_ivl()
+- [Low] rtl8365mb_d_vlan_4k_set_ivl() in
+  drivers/net/dsa/realtek/rtl8365mb_vlan.c ignores L2 flush failures.
+- [Low] In rtl8365mb_port_vlan_filtering()
+  (drivers/net/dsa/realtek/rtl8365mb_main.c), the patch adds a new…
+
+--
+
+net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+
+This adds a two-word 4K VLAN entry pack/unpack for family D. It also
+makes IVL_EN follow a switch-wide policy based on VLAN filtering, using
+a bitmap of VIDs in use so a toggle only rewrites active entries. After
+a successful switch-wide IVL_EN change, dynamically learned L2 entries
+are flushed on every user port.
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index 2e35452d379f8..61ab324732847 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> @@ -2333,8 +2333,21 @@ static int rtl8365mb_port_vlan_filtering(struct dsa_switch *ds, int port,
+>  	if (ret)
+>  		goto undo_set_framefilter;
+>  
+> +	if (rtl8365mb_is_d(priv)) {
+> +		mutex_lock(&priv->vlan_lock);
+> +		ret = rtl8365mb_d_vlan_4k_refresh_ivl(ds, port, vlan_filtering);
+> +		mutex_unlock(&priv->vlan_lock);
+> +		if (ret)
+> +			goto undo_egress_mode;
+> +	}
+> +
+>  	return ret;
+>  
+> +undo_egress_mode:
+> +	/* The previous state was the opposite of the new one, see below */
+> +	(void)rtl8365mb_port_set_vlan_egress_mode(priv, port,
+> +		vlan_filtering ? RTL8365MB_VLAN_EGRESS_MODE_REAL_KEEP :
+> +				 RTL8365MB_VLAN_EGRESS_MODE_ORIGINAL);
+
+[Severity: Medium]
+Can this loop keep a CPU busy for a long time when many VLANs are
+configured?
+
+vlan_4k_used can have up to 4094 bits set, for example with a trunk
+port carrying VIDs 1-4094. Each iteration calls fi->vlan_4k_read() and
+may call fi->vlan_4k_write(). Both go through rtl8365mb_table_query()
+over the management bus.
+
+The commit message measures about 5 s to read all 4094 entries on an
+RTL8367S-VB. With a full bitmap, one toggle would spend about that long
+on the reads alone, and about as long again on the writes. If the last
+VID fails, the rollback loop below walks the same VIDs a second time.
+
+On the Realtek SMI interface nothing in this path sleeps:
+
+- realtek_smi_read_reg() and realtek_smi_write_reg() bit-bang the
+  GPIOs with ndelay() under spin_lock_irqsave().
+- rtl8365mb_table_poll_busy() returns after the first register read,
+  without reaching usleep_range(), when the table is already idle.
+- Taking the uncontended map_lock mutex does not reschedule.
+
+With CONFIG_PREEMPT_NONE, a single vlan_filtering toggle could hold a
+CPU for 10 s or more. That is long enough to trigger RCU stall or soft
+lockup warnings.
+
+Only rtnl_lock and priv->vlan_lock are held here, and both are
+sleepable. Would a cond_resched() in both the update loop and the
+rollback loop be acceptable?
+
+[Severity: Low]
+This isn't a bug, but the "see below" comment points at the existing
+comment under undo_transparent in rtl8365mb_port_vlan_filtering(), and
+the two comments now disagree:
+
+	 * VLAN_INGRESS and VLAN_EGRESS_TRANSPARENT states are directly derived
+	 * from vlan_filtering. That way, we can simply undo it without
+	 * checking the current HW state as we do with VLAN_EGRESS_MODE.
+
+That comment says VLAN_EGRESS_MODE is undone by checking the hardware
+state. The new undo_egress_mode path does not read anything back. It
+assumes the previous mode was the opposite of vlan_filtering.
+
+The rollback itself looks fine, since DSA only calls this op on a real
+transition. Could the comment under undo_transparent be updated so it
+matches the new code?
+
+The commit message also doesn't mention this new rollback step, even
+though it is in code shared with family C. Would a short note there
+help?
+
+>  undo_set_framefilter:
+>  	if (prev_accepted_frame != accepted_frame)
+>  		rtl8365mb_vlan_port_set_framefilter(priv, port,
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> index 566c6bc1449af..897a13b56b674 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+
+[ ... ]
+
+> @@ -277,6 +325,161 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+>  				     data, ARRAY_SIZE(data));
+>  }
+>  
+
+[ ... ]
+
+> +static int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
+> +{
+
+[ ... ]
+
+> +	/* Dynamic entries were learned with the previous IVL/SVL key and must
+> +	 * be discarded. Static entries are intentionally kept: their key is
+> +	 * derived from the VID, so VID 0 stays in SVL/FID 1 and a non-zero VID
+> +	 * stays in IVL.
+> +	 */
+> +	dsa_switch_for_each_user_port(dp, ds)
+> +		rtl83xx_port_fast_age(ds, dp->index);
+> +
+> +	return 0;
+
+[Severity: Low]
+What happens here if the L2 flush fails? rtl83xx_port_fast_age() returns
+void and only logs the l2_flush() error:
+
+drivers/net/dsa/realtek/rtl83xx.c:rtl83xx_port_fast_age() {
+    ...
+	ret = priv->ops->l2_flush(priv, port, 0);
+	mutex_unlock(&priv->l2_lock);
+	if (ret)
+		dev_err(priv->dev, "failed to fast age on port %d: %d\n", port,
+			ret);
+}
+
+The flush can fail on a regmap write error or when the busy-bit poll
+times out. Either way, rtl8365mb_d_vlan_4k_set_ivl() still returns 0,
+and rtl8365mb_d_vlan_4k_refresh_ivl() then sets vlan_4k_ivl and
+vlan_4k_ivl_valid.
+
+Any later call with the same want_ivl returns early here:
+
+	if (priv->vlan_4k_ivl_valid && want_ivl == priv->vlan_4k_ivl)
+		return 0;
+
+So the switch-wide flush is never retried. Dynamic entries learned
+under the old SVL/IVL key can stay in the LUT, which the commit message
+says should not happen:
+
+    Such entries must not occupy LUT slots or become visible again
+    after a later toggle.
+
+Should the flush error be passed back to the caller? Another option is
+to leave vlan_4k_ivl_valid false when a flush fails, so the next
+filtering operation tries again.
+
+A later patch in the series, "net: dsa: realtek: rtl8365mb: make L2/LUT
+access work on family D", adds another rtl83xx_port_fast_age() call per
+bridged port in rtl8365mb_port_vlan_filtering(). That call also ignores
+errors.
+
+> +
+> +rollback:
+> +	if (!can_rollback)
+> +		return ret;
+
+[ ... ]
+
+> +/* Must be called with &priv->vlan_lock held. */
+> +int rtl8365mb_d_vlan_4k_refresh_ivl(struct dsa_switch *ds, int port,
+> +				    bool filtering)
+> +{
+> +	struct realtek_priv *priv = ds->priv;
+> +	bool want_ivl = rtl8365mb_d_want_ivl(ds, port, filtering);
+> +	int ret;
+> +
+> +	/* Avoid a full scan only when the cached hardware state is reliable. */
+> +	if (priv->vlan_4k_ivl_valid && want_ivl == priv->vlan_4k_ivl)
+> +		return 0;
+> +
+> +	ret = rtl8365mb_d_vlan_4k_set_ivl(ds, want_ivl);
+> +	if (!ret) {
+> +		priv->vlan_4k_ivl = want_ivl;
+> +		priv->vlan_4k_ivl_valid = true;
+> +	}
+> +
+> +	return ret;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/7e21a9eb-14f5-40b1-ab9b-c88434d294e9%40yahoo.com
