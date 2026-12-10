@@ -1,66 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867519;
-	b=GWek0YABebwQ/+/L6yEpAEEgoR0sKOpyL+LGeNu/ZN5vM32P3Vy+DHlKyCPWpxhmUOXQ
-	 evQJEsCxX/SUFOhRbtEnowZsacBTolvNWDQPqPv6GbfEun3k62gL34SqRAI1XzqmLy2cW
-	 V6irekkiU24CZrgcgXhOp8zRScPRB622goJcDn5245fnvJpRt58zJ1+fYVTixGKt3Cys/
-	 NDSORbkjk43r52LCsDUm0hIUTjRtdwF4Ybcz21IRDxS4/DAPwjPET3Qh8hJ95qn2VmGdJ
-	 MB2hy4gIdjFAhv13PiYUOTrLRol1JmEO+D51Hq+J13PMMCo//Mqe30s71lkyFEv8+ww==
+	t=1796868009;
+	b=woQDiXTlmd9XM4IRAeaI57FN/KWvF4E2uoSaQpd94awNGpvh5vSCiEPRcu6jygh+iM4U
+	 qMGyOg8iiB6FPGmlFajQRWaaGciszpSdeAmLNbmBEGCfVdKAcHceqlBGskxVBQRBxRzNB
+	 RwLP0LiwD39qXe21fdxfMW18COaVCL8zMzOL3DVxoLidDUa7MCXhbgOe0dd1Oyltl+DmC
+	 sCrl7Wtzi40Mo19JB1IAgtVomVJZMmIFiQKuFN0WvDwLyInSNSkfQWF3PCkl4i8WS6Zuq
+	 Ulqb8u/00weI91cgdDOf38fvtv6Semov7DwBc+iGxqF5l+xVbjYLzjFBVdU8jrWgP7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867519;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=hCpevniyaiXTpJuSR4yTUR6NngmNQkazlJd1KycZJ/4=;
-	b=PvcWM9JdBOG5GktIl+rTW5ZYU3ry4NcXeh2YXJY1xUUdIZUtMgHL6kXfPOtqJ/d44oIO
-	 mzXFQGyWJN1omln6miMEFOhWa7onjTo74ConjcTibUBp1Y2+/9hto3csD3LU6K5dRndXL
-	 Zotv4FDx46q8PZaf842upX2cB9BX2Y8dNbFmAzWM0lZbxW7z8NXBdr5WUQYfFXskUqop2
-	 s92iQRUvr8rZOOtRSNNN+pzSHdWcskheWnJUyh+4Tzpz0gH4OtRNGH8mi1prgyZr4EZ3j
-	 6kkLhaxI2oaBk920P2qOM3nn/1escxNT5N9UEmm/7UDfI72E1REk+jY/dS5X76JcHPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868009;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=pP4Je//AV4OK+s0GbiQr3Z7jxaRUL4EWKs1eL1VaWbk=;
+	b=BVielgYVZ513BN/1u15VnlmaLqSCiTIwg7/fiwwqPmw8tx7iV7VeLTq48xVzY3+a6KsP
+	 jbVK+aRKYQPh8r1X5OtOopArwkX/I0bcEpa4b9eQV3rQzzDcTVCWrIgfIAxjS94c3t2rx
+	 s2dPXrWm2rEmoVVdZtcHOWQtk0UDmt2MV9K0qDQ4EQQNr3/bIsBY7broAqLYb0CMacWn8
+	 cBLdbH5EAuwnBGBc00KF5AMSn2TFOpQ5vck8TlSUjTjLv8kSI9E5tv45eoiTBrhRGwV3x
+	 tR17YGN9WDJzZWCZlYDNbEt7KjkwoMfQ78fVNvJ1RLT3iAH8hmjCle2xg3K86TKc6Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=cxon6YL3;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eaq2kXhn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913E5606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3723606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=cxon6YL3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796867516;
-	bh=hCpevniyaiXTpJuSR4yTUR6NngmNQkazlJd1KycZJ/4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cxon6YL3FwLJ82Xlpq0fy6zLT/rN8d4bVa5QjBLPLMgue7YZq6Ii4XqTRVuN8d0YA
-	 NkSwZU79w4DhK2vJmXbCWzfqKYPXT/7wGfFkLUGeYnAZt8Bkbl3i+OzDvW5CeQdwyP
-	 RZax4/TgQwJnmTSQ0Nfr5iBttANbhulXYCQRvJS/h25CFrzihhogMt2qyr7SXbBakg
-	 RqVAEHdWDuTWjKxn5WCE519nIxcpCcZqvTgr83aWvWyz/N1YqKrJ/kWHnpUISpqnmu
-	 Nka4D18bnnxtYB6GlI8Xvt1Qa6p6JGPePEagVazN64jtExr4czaQvJnsV2Kwfvkm8u
-	 ubagVmAMSRpgg==
-Received: from [192.168.72.161] (210-10-213-150.per.static-ipl.aapt.com.au [210.10.213.150])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 2A5FF6017F;
-	Thu, 10 Dec 2026 09:51:56 +0800 (AWST)
-Message-ID: <1e6c1a70d6a2c5a88defc6ad676d123f5f0ad146.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net] net: mctp: handle TAG2 ioctls in compat mode
-From: Jeremy Kerr <jk@codeconstruct.com.au>
-To: Hyunjun Kim <hyunjun@mangoboost.io>, Matt Johnston
-	 <matt@codeconstruct.com.au>, netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski	 <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn	 <willemb@google.com>, Simon Horman
- <horms@kernel.org>
-Date: Thu, 10 Dec 2026 09:51:55 +0800
-In-Reply-To: <20261209072519.75748-1-hyunjun@mangoboost.io>
-References: <20261209072519.75748-1-hyunjun@mangoboost.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eaq2kXhn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6403B1F00936;
+	Thu, 10 Dec 2026 02:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796868009;
+	bh=pP4Je//AV4OK+s0GbiQr3Z7jxaRUL4EWKs1eL1VaWbk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Eaq2kXhnCOHfq6nuvd+Y1VsTIRsQ5iWmPmCc1Xs5tZh4lbLHAUGy/NAibb8SaAwHC
+	 BfYz2oTQw+CwREK3Qsff38KEynbjZHgYoykZlLn62aLzFhEx1GMDCV4NVWZuKRRGRe
+	 WciSr+5wwtk80dowMqmO18Abf668KSCtadOK1lu+wR6Hw++nnYQp+NdXdpjZM14Zk9
+	 BL7O9NVaLvsg3dEspN9vXufjv8vP9QYwPmcKpsL0gSdnW4beYXF2338/gSpQeTqbKh
+	 uyCE5GKdRvS3SMWdTyBHqW3PzhfCEkG9LVqoq2+uYnxj60Zaja7k+q6hHDd2kRM3Z3
+	 iIutAdLhvgc8w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AB9380AA52;
+	Thu, 10 Dec 2026 02:00:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,25 +53,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] tipc: fix memory leak on error path in
+ tipc_mcast_xmit()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179686800790.2759726.8405249024489167071.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:00:07 +0000
+References: <20261207031024.18775-1-tung.quang.nguyen@est.tech>
+In-Reply-To: <20261207031024.18775-1-tung.quang.nguyen@est.tech>
+To: Tung Nguyen <tung.quang.nguyen@est.tech>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
+ tipc-discussion@lists.sourceforge.net, willemb@google.com,
+ haoxiang_li2024@163.com
 
-Hi Hyunjun,
+Hello:
 
-> The native ioctl handler supports the TAG2 allocation and release
-> commands, but the compat handler only forwards the original commands.
-> This leaves 32-bit applications unable to use TAG2 ioctls on a 64-bit
-> kernel.
->
-> Forward both TAG2 commands through the existing compat pointer
-> conversion and ioctl handler.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Looks good, thanks.
+On Mon,  7 Dec 2026 10:10:16 +0700 you wrote:
+> If tipc_mcast_send_sync() fails to send a SYN message,
+> tipc_mcast_xmit() returns without freeing the SKBs in the
+> local queue.
+> 
+> This issue was found through code inspection.
+> 
+> Fix this by freeing the local queue before returning from
+> tipc_mcast_xmit().
+> 
+> [...]
 
-Reviewed-by: Jeremy Kerr <jk@codeconstruct.com.au>
+Here is the summary with links:
+  - [net,v2] tipc: fix memory leak on error path in tipc_mcast_xmit()
+    https://git.kernel.org/netdev/net/c/79356be1f0a4
 
-Mainly out of curiosity: do you have an actual environment using the compat
-interface for MCTP?
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Cheers,
 
-
-Jeremy
