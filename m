@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932259;
-	b=1rWfqdjDDrNrad62Agi41rTSraWHQTtLrB+ZS1zEEoVtWFMO2d/M/ytcmkEnvkxP4y1L
-	 ybYmujQJ88L+GlsnHLn0X73tHPZJ541Wgho8H4jNwdm3LCA9IXsj4g3I5OHpjOp6fJeC6
-	 osHjkfDvUMmJzG+t0ciR+mVvJEMy+fDn+/Gt+D4UWh+FABukDIiObRMKb88oHKTZmwtfV
-	 mTAZv5sBnjVZkJaq6LpMeDtgDo4RrPOcmr8Qmiqg7ykmc4pyY90yV9kY4j5Kv3pe1tqyN
-	 vNjmhSX2Z6au8zXOXp9+lYiPA9FoxTbY55XdLIWi/Tx9LXv8sHxiGslgdgQ+StXjXiQ==
+	t=1796932290;
+	b=MzCnMh+cY2wePkyHS0kg7VepzEmK2VDFe++dN9tcWgiL7NOR6vT8boBnpIdE4tivlMZi
+	 /knqdkXllUnqqSjqGVVzY4gWlG5feunKFmp28QIDXHwhdTD3wt3cgQC9q78nYEvqpgW9z
+	 sy1P2W74hXI9ZFULkNJPuZNkFkjrC9W67BaGpw+CQrTMK/NPNUJ6AGO3N27PJKLOsu9q4
+	 5MA1wliwod1p1BfHCfVWM1Twn3ww7S5KRDXlJcff4nI1q9/xWVwoTPw0/slz9PF1TCbr5
+	 5KKhd/UqJIpVGK4FgWspdCZgmtP4mnwIePGW9HlhINcuQnHI8Ejq3vmumUpnD28NAqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932259;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VBtKFZ9gQ1K06cqsUHPamLtYpckwOc4QQ97JbtOo3MI=;
-	b=d8YwiR6JES2mePNL2uIAgXripwWOTLut8Dl28hPLbuqpyxepUfey2Ok0Dkeum38k5yj+
-	 RNrO20IbmGLvF9TQX0kqqQPnb5h/ElJYiFGPylHTNulx0tGrsAzAYEHZ3KepFOY4rdiGe
-	 zgq+yDamAL0ihS/vTAQUQJEFg3k/relFewtdTrth6UmiPnCy3FLh0tWmdsoVQGL6hzkbt
-	 DGSVAXuK1gcAG1aS9VSUn0rO35hOSm87mMUhU/Q0y88KvvdpI+jCWhXKBaN5yvc8ZOc4i
-	 ZWI21BJR5iZvtiCTw/Lvndy3/KXb5fqrkpZGK+JIMEqrW//7KzRQcoWzNBIja+GuU3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932290;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:X-Clacks-Overhead:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jV4dfFHyj1IuGZCEl5cls8H9YCN+VWnUGwJfGQ2TJXc=;
+	b=BUMrTjURguj7Jh9G9KUVLtMz7fES5ANnsdAYUNfjcLGRxGeN7jyy27h0khVaoZE7IwT5
+	 +XeCKsGiH6/S1qjwxJjJBtalKcZKuqW5C9V2aDKNdKWR7IxJz5NM9SnG8KJPkVpHIG8SN
+	 GfLjRinvVdE8NnrrOHhaZV7FcHzGHBcRc+3BUfQPQ4bZZcSp2/oJV9f+B2sOFm/Gbyfwz
+	 4o8gVco7gIu60DXHCaJHe06I/NQyOeTv5eyjlkZC6CQVHPxO8pbcs39E9j9TmKU1vaEcG
+	 je0dB+BytOyNH0hHvpipX2vgSK7VfQM9VpQQ2r+xXwMhqkBpoIrzrGfBltgJdzEUgWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaAda2JC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=HUi9oxzs;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABC1606A32F
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:50:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8F7606A680
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8F7606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaAda2JC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0670F1F00936;
-	Thu, 10 Dec 2026 19:50:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932259;
-	bh=VBtKFZ9gQ1K06cqsUHPamLtYpckwOc4QQ97JbtOo3MI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jaAda2JCMdKa15yCQbJLzcOJUKrkNiKSHto59nDl9EtK7DXSW2jY27/skjn9FefhC
-	 3w+1ydDPBZACrFts5Iqr0DlQmqgEEPInRzGD1fv7CoOO3FdutGZIk8U0qf29j4l4Fo
-	 qiBfpFYSdThaRscTpoOTTetnS0DGtUFFHHG+3Ar+Tmagj+JVL2bFH9G7Q8eu/agnJk
-	 JwPz2XbAf7TiIYmoO8+HCVIYU6igOHwZDfzPiTZs5dZpbXFeFw92O4WL6U+EDCPWQW
-	 mbHOopD3DY9s5JTntI14oTIRlHBNoNERYCuqzPsK/msxGQsnbgqJ6L89dQ+N15xV3t
-	 T5qZmDJS9UrXA==
-Subject: Re: [PATCH net-next v5 4/5] net: phy: microchip_t1s: fix collision
- detection for LAN867X Rev.D0
-From: netdev-bot+sashiko@kernel.org
-To: parthiban.veerasooran@microchip.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org, UNGLinuxDriver@microchip.com
-Date: Thu, 10 Dec 2026 19:50:58 +0000
-Message-ID: <179693225853.3148.17129914143239912710@kernel.org>
-In-Reply-To: <20261207074817.735437-5-parthiban.veerasooran@microchip.com>
-References: <20261207074817.735437-5-parthiban.veerasooran@microchip.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=HUi9oxzs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1796932286; bh=Ny1+oSC7XtZ32eAEtbfDpZzkZHUpOqtJhMyIFjGeSUY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=HUi9oxzsOCV4c54RDizB4k/GFRHJRlyo30uZbkSXcfFEgTVKHjKkxlR6k4TvAqDQJ
+	 4Ask3sbXJ+zA6Ef/E+fCDYo0qvaERu5wyTYk83Hepz93EgM+vRl/fncQQ0Q4i7JqFH
+	 +tdorNWid6VGJeq/r8h52VmkJcUCXieX5LV1UDllSZVZ0R8N0qI35IG6SORDFRiDfn
+	 H6pSmhsA902PTyQsA18GBLAuHeYJVLiAihVtk+o2Eqyggx0nQCXqxsKLSDcyrB/pke
+	 uYeh3nWsBSXErgCQZtMZpW0KlGousQyx28nLfbCnkrzc7fSJzc9WwXq59F1gc/9/RN
+	 WO6U12PLipzDw==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>, Stephen
+ Hemminger <stephen@networkplumber.org>, Vinicius Costa Gomes
+ <vinicius.gomes@intel.com>, cake@lists.bufferbloat.net, Victor Nogueira
+ <victor@mojatatu.com>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+ Sashiko
+ <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net-next v17 4/4] net/sched: cake: resolve the flow only
+ after the split is admitted
+In-Reply-To: <CAM0EoMm==_rOm5paOknxj-XRU9uHXrAs090wpDW_GiUGCwiyXA@mail.gmail.com>
+References: <QDISC-BA27.v17.r0.20261210000809@mojatatu.com>
+ <QDISC-BA27.v17.r0.20261210000809-4@mojatatu.com> <87mrqds57o.fsf@toke.dk>
+ <CAM0EoMm==_rOm5paOknxj-XRU9uHXrAs090wpDW_GiUGCwiyXA@mail.gmail.com>
+Date: Thu, 10 Dec 2026 20:51:25 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <87ik10syma.fsf@toke.dk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,232 +71,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Jamal Hadi Salim <jhs@mojatatu.com> writes:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+> On Thu, Dec 10, 2026 at 7:14=E2=80=AFAM Toke H=C3=B8iland-J=C3=B8rgensen =
+<toke@toke.dk> wrote:
+>>
+>> Jamal Hadi Salim <jhs@mojatatu.com> writes:
+>>
+>> > The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
+>> > ancestors by the headers replicated per segment without passing their
+>> > enqueue guard, so refuse such a split here.
+>> >
+>> > To make the refusal leave no state behind, segment before the flow is
+>> > resolved: split cake_hash() into
+>> > a side-effect-free key extraction (still on the original skb) and a
+>> > resolution that runs only on admission.  This also stops a failed
+>> > skb_gso_segment() from leaving the set-associative table updated for a
+>> > packet that was dropped.
+>> >
+>> > A split an ancestor cannot absorb is refused, because
+>> > qdisc_tree_reduce_backlog() would grow it without its enqueue guard
+>> > seeing the sum.  The list is deferred to free so the tail segment's
+>> > sock_wfree() never runs under the qdisc lock.
+>> >
+>> > Found by our review of an earlier revision of this series, and refined=
+ by
+>> > Sashiko's reviews of the split path.
+>> >
+>> > Some context: tag every deferred segment with QDISC_DROP_OVERLIMIT --
+>> > skb_gso_segment() keeps the control block at cb offset 32, aliasing the
+>> > qdisc drop reason into every segment, so tagging only the head left the
+>> > rest with a headroom-sized value. Read the flow mode once with READ_ON=
+CE()
+>> > so a concurrent cake_mq reconfiguration cannot extract and resolve in
+>> > different modes.
+>> >
+>> > The reconciliation's length is signed, so the segment-sum subtraction
+>> > cannot be mistaken for growth.
+>> >
+>> > Conditions to recreate the bug:
+>> >   # Attach a held tun fd with TUNSETIFF(IFF_TUN | IFF_NO_PI |
+>> >   # IFF_BACKPRESSURE) and never read it, so the tx queue stays stopped=
+ and
+>> >   # the packets park in the root qdisc, then:
+>> >   ip link set tun0 txqueuelen 32 up
+>> >   ip addr add 10.99.0.1/24 dev tun0
+>> >   # a stab overhead of 1048468 accounts each 92-byte packet at 1048560
+>> >   # bytes.  4095 queued packets are already above QDISC_MAX_BACKLOG, s=
+o the
+>> >   # enqueue guard drops the GSO skb before the split is tried; 4094
+>> >   # packets leave 2162655 bytes below U32_MAX, and the split reserves
+>> >   # 2 * max(segment sum, original length), so only a segment sum above
+>> >   # 1081327 reaches the check and cake drops the whole list.  A 65000-=
+byte
+>> >   # UDP_SEGMENT payload with a 1400-byte segment size sums to 66316 by=
+tes
+>> >   # and passes.  Setup needs CAP_NET_ADMIN in a user namespace of its =
+own
+>> >   # (unshare -Urn); the payload itself does not.
+>> >   tc qdisc add dev tun0 root handle 1: stab overhead 1048468 \
+>> >       cake split-gso memlimit 512Mb
+>> >   # Fill the queue to the window with 4094 92-byte frames (1048560
+>> >   # accounted bytes each) and then send the split:
+>> >   python3 -c 'import socket
+>> > s =3D socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+>> > s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 33554432)
+>> > for _ in range(4094):
+>> >     s.sendto(b"A" * 64, ("10.99.0.2", 9))'
+>> >   # The stab clamps qdisc_pkt_len() for the original to 1 MiB, so the
+>> >   # split reserves 2 * max(segment sum, original length) =3D 2 * 10485=
+76 =3D
+>> >   # 2097152 bytes, leaving 65503 of the 2162655 below U32_MAX.  The
+>> >   # example above (65000-byte payload, 66316 accounted bytes) is admit=
+ted
+>> >   # by that slack.  A refusal needs a segment sum above 1081327 bytes.
+>> >   # The clause is a defensive bound, not a proven one: the shape that =
+can
+>> >   # reach it is an encapsulated trusted TSO with a small inner MSS, wh=
+ere
+>> >   # the initializer replicates outer and inner headers on every
+>> > segment.
+>>
+>> I tried parsing this multiple times, and failed. So:
+>>
+>> > +             reserve =3D 2 * max_t(u64, slen, len);
+>>
+>> Why the 2* ?
+>
+> is for a "duplicating parent" -  ex: netem clones and reinjects the
+> skb before the original slen is charged, so the ancestors can have two
+> copies of the split queued at once and the check needs room for both.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Erm, but the clone get enqueued on its own and will be subject to the
+same check, no? So why can't we just check for the one copy here, and by
+the time the second one comes around, that same check will trip and the
+clone will be dropped, no? With this it sounds like you're trying to
+preserve some kind of "clones always travels together" kind of
+semantics? Or am I missing something else here?
 
-- [Medium] After this patch, Rev.D0 can run in IRQ mode, and phylib then
-  stops polling it.
-- [Low] The subject says "fix collision detection for LAN867X Rev.D0",
-  but the patch also makes two behaviour changes that have nothing to do…
-- [Low] After this patch, two places in microchip_t1s.c give different
-  collision policies for the state where PLCA is enabled, no BEACON is…
-- [Low] lan867x_revd0_config_intr() changes only bit 13
-  (LINK_STS_CHANGED) of IMSK1, using read-modify-write…
-
---
-
-net: phy: microchip_t1s: fix collision detection for LAN867X Rev.D0
-
-This patch sets the CCMFC field in COL_DET_CTRL0 to the OA default and
-forces CDEN on in lan867x_revd0_config_init(). It stops software CDEN
-toggling for Rev.D0, and forces the semaphore link source when the PHY
-can fall back to CSMA/CD. It also adds IRQ-driven link status handling
-for Rev.D0, plus PHY_POLL_CABLE_TEST.
-
-> net: phy: microchip_t1s: fix collision detection for LAN867X Rev.D0
-
-[Severity: Low]
-
-The subject describes a collision detection fix. The patch also makes two
-behaviour changes that are not about collisions.
-
-First, it moves Rev.D0 from forced phylib polling to IRQ-driven link
-handling. That covers lan867x_revd0_config_intr(),
-lan867x_revd0_handle_interrupt(), and PHY_POLL_CABLE_TEST, which is only
-needed because of that move.
-
-Second, it changes carrier reporting when PLCA is enabled and PRSCTL1
-fallback is on. lan867x_revd0_update_link_selection() now forces the link
-up instead of following PLCA_Status. That partly reverses what
-07f5765f26c3 set up.
-
-> Fixes: 07f5765f26c3 ("net: phy: microchip_t1s: configure link status control for LAN867x Rev.D0")
-
-The Rev.D0 collision behaviour looks like it comes from e7e756779afa. That
-commit wired Rev.D0 to lan86xx_plca_set_cfg(), which turned CDEN off when
-PLCA was enabled through ethtool. Rev.D0 had no read_status or IRQ path to
-turn it back on.
-
-The body never names that defect. It refers instead to "the delay a
-software-driven CDEN toggle had on older revisions".
-
-Should the Fixes: tag point at e7e756779afa? Also, would stable backports
-be easier if the IRQ mode and link selection changes were split into
-separate patches?
-
-> diff --git a/drivers/net/phy/microchip_t1s.c b/drivers/net/phy/microchip_t1s.c
-> index e0ec8b8f69670..0e1031850b329 100644
-> --- a/drivers/net/phy/microchip_t1s.c
-> +++ b/drivers/net/phy/microchip_t1s.c
-
-[ ... ]
-
-> @@ -545,7 +577,7 @@ static int lan86xx_plca_set_cfg(struct phy_device *phydev,
->  	 * (not -1, which means "don't change").
->  	 */
->  	if (phydev->phy_id == PHY_ID_LAN867X_REVD0 && plca_cfg->enabled != -1) {
-> -		ret = lan867x_revd0_link_active_selection(phydev,
-> +		ret = lan867x_revd0_update_link_selection(phydev,
->  							  plca_cfg->enabled);
->  		if (ret)
->  			return ret;
-
-[Severity: Medium]
-
-Rev.D0 now has .config_intr and .handle_interrupt. When an IRQ is
-described, phylib no longer polls it.
-
-This call rewrites LAN867X_REG_LINK_STATUS_CTRL. It can switch the link
-source between the semaphore (forced up) and PLCA_Status, which can change
-the BMSR link state without any event on the wire.
-
-Does anything kick the phylib state machine after this change?
-phy_ethtool_set_plca_cfg() only calls the driver and then unlocks:
-
-drivers/net/phy/phy.c:phy_ethtool_set_plca_cfg() {
-    ...
-	ret = phydev->drv->set_plca_cfg(phydev, plca_cfg);
-
-out_drv:
-	kfree(curr_plca_cfg);
-	mutex_unlock(&phydev->lock);
-    ...
-}
-
-lan86xx_plca_set_cfg() doesn't call phy_trigger_machine() either.
-
-Here is an example. With PLCA enabled, fallback disabled and no BEACON,
-the link source is PLCA_Status and the link is down. Running
-"ethtool --set-plca-cfg ... enable off" switches the source to the
-semaphore, so the hardware link goes up.
-
-If the PHY doesn't latch STS1.LINK_STS_CHANGED when software changes the
-link source, would phylib keep reporting carrier down until some unrelated
-hardware event arrives?
-
-Before this patch, Rev.D0 had no .config_intr, so phy_probe() forced
-PHY_POLL and the change showed up within one poll interval.
-PHY_POLL_CABLE_TEST keeps cable test polling working, but it doesn't seem
-to cover this case.
-
-[ ... ]
-
-> @@ -582,6 +620,21 @@ static int lan867x_revd0_config_init(struct phy_device *phydev)
->  			return ret;
->  	}
->  
-> +	/* AN1699: Configure CCMFC (Collision Counting and MAC Forwarding
-> +	 * Control) to OA default (0x1) so that the hardware autonomously gates
-> +	 * collision forwarding to the MAC based on the live PLCA_Status:
-> +	 * collisions are neither counted nor forwarded when PLCA_Status is OK,
-> +	 * and are counted/forwarded when not OK. This eliminates the need for
-> +	 * software-driven CDEN toggling. CDEN defaults to enabled on Rev.D0
-> +	 * and remains enabled.
-> +	 */
-> +	ret = phy_modify_mmd(phydev, MDIO_MMD_VEND2, LAN86XX_REG_COL_DET_CTRL0,
-> +			     COL_DET_CTRL0_CCMFC_MASK |
-> +			     COL_DET_CTRL0_ENABLE_BIT_MASK,
-> +			     COL_DET_CTRL0_CCMFC_OA_DEFAULT | COL_DET_ENABLE);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-
-Does this match the rule documented above lan86xx_update_cden() for this
-state: PLCA enabled, no BEACON, and PRSCTL1 fallback disabled?
-
-drivers/net/phy/microchip_t1s.c:
- * A missing BEACON (pst == 0) only means the device is running CSMA/CD if
- * autonomous fallback is enabled (PRSCTL1 bit 10); if fallback is disabled,
- * the device stays pinned to PLCA mode regardless of BEACON presence,
- * so collision detection must remain disabled.
- ...
-	 * PLCA enabled + no BEACON + no fallback -> CDEN disabled
-
-This hunk forces CDEN to 1. The CCMFC comment says collisions are
-counted/forwarded whenever PLCA_Status is not OK, with no dependence on
-fallback.
-
-lan86xx_plca_set_cfg() now also returns early for Rev.D0, so the
-fallback-aware lan86xx_update_cden() no longer runs for it.
-
-lan867x_revd0_update_link_selection() in the same patch treats fallback
-disabled as a distinct pinned-to-PLCA state, but collision forwarding does
-not make that distinction.
-
-Is either the CCMFC description or the generic CDEN rule wrong for Rev.D0?
-If the generic rule does apply to Rev.D0 silicon, would Rev.D0 now forward
-collisions to the MAC in the pinned-PLCA, no-BEACON state?
-
-[ ... ]
-
-> @@ -714,6 +767,48 @@ static irqreturn_t lan86xx_handle_interrupt(struct phy_device *phydev)
->  	return ret_irq;
->  }
->  
-> +static int lan867x_revd0_config_intr(struct phy_device *phydev)
-> +{
-> +	u16 mask = LAN86XX_STS1_LINK_STS_CHANGED;
-> +	int sts1, ret;
-> +
-> +	if (phydev->interrupts == PHY_INTERRUPT_ENABLED) {
-> +		/* Read to clear any pending status before enabling. */
-> +		sts1 = lan86xx_read_clear_sts1(phydev);
-> +		if (sts1 < 0)
-> +			return sts1;
-> +
-> +		return lan86xx_set_intr_mask(phydev, mask, true);
-> +	}
-
-[ ... ]
-
-> +static irqreturn_t lan867x_revd0_handle_interrupt(struct phy_device *phydev)
-> +{
-> +	irqreturn_t ret_irq = IRQ_NONE;
-> +	int sts1;
-> +
-> +	sts1 = lan86xx_read_clear_sts1(phydev);
-> +	if (sts1 < 0) {
-> +		phy_error(phydev);
-> +		return IRQ_NONE;
-> +	}
-> +
-> +	if (sts1 & LAN86XX_STS1_LINK_STS_CHANGED) {
-> +		phy_trigger_machine(phydev);
-> +		ret_irq = IRQ_HANDLED;
-> +	}
-> +
-> +	return ret_irq;
-> +}
-
-[Severity: Low]
-
-lan86xx_set_intr_mask() does a read-modify-write on IMSK1. So
-lan867x_revd0_config_intr() changes only bit 13 (LINK_STS_CHANGED), and
-every other IMSK1 source keeps whatever value the register already holds.
-The disable path also masks only bit 13.
-
-lan867x_revd0_handle_interrupt() then reads STS1, which clears all latched
-bits, but it returns IRQ_NONE unless LINK_STS_CHANGED is set.
-
-Suppose another STS1 source is left unmasked by the reset default or by an
-earlier boot stage. Would each such event raise the PHY IRQ, have its
-status silently dropped, and be counted as unhandled?
-
-Enough of those events could make the spurious interrupt detection disable
-the line. That would also stop LINK_STS_CHANGED delivery.
-
-The commit message says CDEN is set explicitly to cope with prior state
-such as kexec. Should IMSK1 also be written with a known value here?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207074817.735437-1-parthiban.veerasooran%40microchip.com
+-Toke
