@@ -1,67 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905068;
-	b=A5bgCdPjFZrdarSm540QeeP0IQ7aba16ZevzCLdhpGimyfovaTE3X0xhOYJ77+7Oyujg
-	 c4vyafxCrKbnHqja+ucyACltf345Sc8CzZPf5NG8oLS04xiTEf62k6WUkX4ZYIupNYFYZ
-	 wrh7QDHC/e+f+5e/AtTSOOzh6bl5ECNszoMzMbnguNnSKj0vNfMjIig7V8y3R1gyWODZf
-	 oTF+HzOXKNUOiYj9qQt5AV27Xk0d61UwcPg9aawf61TlBaw+AGDfZnv0zL27HBs0atsk8
-	 IA2L6NeI5Pra3oPEeJd5XIcKVM1n4RXMnHHrFWGtm4g31I/ouKudOfgGe2BLDBWi+MQ==
+	t=1796905238;
+	b=hxqWvkqffqWENmF0qM9F2x7VA9fPB+qSnYQuZI1VgMd7myn/OfAFG7NN5F7f+qJqQt9k
+	 nCvn5nAV42cmlbDVuaS0CAU3OoBO+qSQdU85ySfFSpaP15bHmbNLl/qJuw250Te4Aemlh
+	 kk6pc/cvKGhrwOESac78gW6beLlVQuxfP2CEsJZsRkX67d5+OIaTwcNomKm/g9A6B0dmq
+	 Hd0c9CIoJPa5XI8152NNHzQtqw1fj8WCk+xs3DXjq9GioPhfJzieN36RCuGwlNspyB1s4
+	 cSxrFh9cMy12+qFnlwKSGH2aJ9Gfn8gK3pbyp3tz3xHMn0lm/mnEq5v7aSA/XwUGvbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905068;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=RCO7avjff7FX/FGNq3U+paPvwHEldKG2Gx+daI0ksIE=;
-	b=k+AX1e9sdeP6cCk28tihS6BT+2G3IbdxlY2CrX3BTjQW8eu6dmYcb/w3iqhWp//an9R0
-	 kaWpR/eYLfOFwQ3NvJcDHQNcOBBPPL+In7dMB3KmjrrxFGgjBQwTs4w6N1Un4tQHseGH0
-	 4Sl5fG2/UP8Eocj714kr+GmZHS2g+soZPWpyLbad8mohl0xobz5R7v1omRIV32YG5Jwaw
-	 dMDmmI/P7o8RpLQ9Os/gT1tfhdy6BSGU1TJFaPz0Ef30xJ4N6KD9QGatWhB5YyErwFVit
-	 oQ75nWHG7gL1P1JbSW3MqkzCoUU4DBnGz59MWgXxOIFJRcU33S7XfMEqckTIy7E49Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905238;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=fqLZSJEZJhq3d6hNEW0XkKZiELhBg0EvtbeAaiWYeyA=;
+	b=iiJlMG7UVjwcnFaqdloVm6LpH4FTE1bQ/rw3EfAyAcsC8V764it775I3sWd79jagbqdn
+	 6VxDNLRgP6Ve2FMu0P4MRdDlFT53rgSWRlDFopP09e/mcyD8KB939KgNRyY8lB45Dcjp+
+	 5HcCNdL7hrPyQWpmal4RwHKw26VhXEtj48bKAzCkwqVaIJgX6KX1ScvxXtSgEJA/E23n+
+	 ZgJ5RS3SRqvOXXr1o4weLNbGXCisbe5wIQUjKPQELBkazMzSAOBNEbrPftsXDOTSwAhHK
+	 WbZPuSZ2VFMsTUvfK5yqxLnDDhVA+OSjLKmFuPPxApGTyhwdjK5tve8OkXRRRmt/7ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="w3nZVEe/";
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPXZ4+J3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C01B606A334
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C01B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16591606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=w3nZVEe/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796905076; x=1828441076;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   subject:cc:from:to:references:in-reply-to;
-  bh=+b9PpTy+TRsEY+lgoid/IoCPIiadjm8B1p1FgNaooBo=;
-  b=w3nZVEe/lIHn88nepNvPinunzxAiXp+gPgdYS1VvCF2/zWwQLGh7405P
-   +rzio4grjaqT4Ym86XUCEQE7GFZIkc/6SjNr3npakcN8B/puE1Ie1zn0g
-   YQIiiGGkkz5cnwk2WbxiCeAHVAPQJIFyg8imr1YZ4msYcoMJg6V434y92
-   9auHeTsJTge/EdUKCXxLu/ZRr/A4xv6i3GwnwnopopXIj1Mu87FVGLM8R
-   H96OS+HyYubxysgekuXUWbmHJI2qABaIaogCOvXLQ5M6TcYQL4r2aGDUh
-   krK/soSspWT8yK/ZL9s0tRZA+3eGJBgNmiW1vS9eVEhNKb7xp5oDBjr9M
-   g==;
-X-CSE-ConnectionGUID: 0oOBYvU5QDulTDNIwxJd3g==
-X-CSE-MsgGUID: dOx7oPxVTaiD9WIjssX4bQ==
-X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
-   d="scan'208";a="67728461"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 05:17:55 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 10 Dec 2026 05:17:46 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 05:17:45 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPXZ4+J3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6AF1F0092B;
+	Thu, 10 Dec 2026 12:20:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796905237;
+	bh=fqLZSJEZJhq3d6hNEW0XkKZiELhBg0EvtbeAaiWYeyA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bPXZ4+J3cp72CjBo966JUYT2YsF1/oDwoS2KkOqMKsSlqywqkW4r7tHuizW98bkW5
+	 J0zQXa9wjHedLUwKkV1vEX+Ula8rNLQEb7s4G1JHQ+xV4iB2gZQUBhGgKbu/4NS54K
+	 8uKa0ZYtkBVXRWOAULN7htvZ3zFcnXippwzLWChL31G8uZZOlykwqmuuyP6ROiEzfo
+	 DqVa1nQZy2LPjpeSPTEvo3ZUdeQ4yuN4+cMynK3Yarh/YX5+VN1QqyeO623L2fDBFp
+	 NXcPjYOTXMH/Sd2rmtjZfUz/48CrVYxkIrrDB4RUPfxX7yi70HFKnsSg9EYgzHrLrZ
+	 aBd3GLunBMAYA==
+Subject:
+ Re: [PATCH net] net: phylink: prevent PCS polling from restarting during stop
+From: netdev-bot+sashiko@kernel.org
+To: ansuelsmth@gmail.com
+Cc: linux@armlinux.org.uk, andrew@lunn.ch, hkallweit1@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ vladimir.oltean@nxp.com, rmk+kernel@armlinux.org.uk, netdev@vger.kernel.org
+Date: Thu, 10 Dec 2026 12:20:36 +0000
+Message-ID: <179690523666.3148.12526836071630595156@kernel.org>
+In-Reply-To: <20261208121657.154180-1-ansuelsmth@gmail.com>
+References: <20261208121657.154180-1-ansuelsmth@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,81 +63,152 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 10 Dec 2026 13:17:44 +0100
-Message-ID: <DNH1OMORGL5Y.2C12MY5620WJE@microchip.com>
-Subject: Re: [PATCH net-next 1/9] net: microchip: vcap: fix rule move for
- rules of coprime size
-CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>,
-	<linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261207-sparx5-l3-fib-tracking-v1-1-bb83dbbff918@microchip.com> <179687331790.3148.8022734801643793277@kernel.org>
-In-Reply-To: <179687331790.3148.8022734801643793277@kernel.org>
 
-On Thu Dec 10, 2026 at 4:28 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] After this patch, the shared VCAP API relies on the hardware
->   MOVE command (VCAP_UPDATE_CTRL UPDATE_CMD MOVE_UP/MOVE_DOWN) to=E2=80=
-=A6
-> - [Low] vcap_insert_rule() gains behaviour changes that the commit
->   message does not describe.
-> - [Low] No kunit test reaches the new front-insert branch of
->   vcap_insert_rule() any more: `addr =3D admin->last_valid_addr + 1` at=
-=E2=80=A6
->
-> --
->
-> net: microchip: vcap: fix rule move for rules of coprime size
->
-> This commit changes VCAP rule insertion and deletion so that all rules
-> below the insertion or deletion point move as one block. The block moves
-> by an offset that is a multiple of the LCM of the rule sizes in it.
->
-> On delete, only the addresses of the removed rule are initialized, before
-> the move. The patch relies on the hardware move to disable the source
-> rules. The kunit tests are updated to the new offsets and addresses.
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-[...]
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
->> -	/* Do the actual move operation */
->> +	/* Apply move to HW. Move operations disable the rules they move, as
->> +	 * VCAP_UPDATE_CTRL documents, so the vacated positions need no init.
->> +	 */
->>  	vcap_move_rules(ri, &move);
->
-> [Severity: Medium]
-> Is it safe for the shared VCAP API to rely on the hardware move to
-> invalidate every source address it vacates?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Yes. The old code was unnecessary. The VCAP_UPDATE_CTRL register
-description is the same on sparx5, lan969x and lan966x:
+- [High] The patch moves timer_delete_sync(&pl->link_poll) in
+  phylink_stop() to after phylink_run_resolve_and_disable(pl,…
 
-  "Move operations automatically disable rules when moved; so it is OK
-   when source and destination ranges overlap."
+--
 
-A source address that the move does not overwrite is left disabled by
-the move itself, so no stale copy stays active. This holds for every
-current client, lan966x included. In your insert example, addresses
-22-23 are source addresses of the move and are disabled by it.
+net: phylink: prevent PCS polling from restarting during stop
 
+This patch clears force_major_config under state_mutex in phylink_stop().
+It also moves timer_delete_sync(&pl->link_poll) to after
+phylink_run_resolve_and_disable(). The aim is to stop a resolve pass
+during stop from re-arming link_poll after the timer has been deleted.
 
+> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+> index e885da1c28311..f58b669159da9 100644
+> --- a/drivers/net/phy/phylink.c
+> +++ b/drivers/net/phy/phylink.c
+> @@ -2703,13 +2703,18 @@ void phylink_stop(struct phylink *pl)
+>  		sfp_upstream_stop(pl->sfp_bus);
+>  	if (pl->phydev)
+>  		phy_stop(pl->phydev);
+> -	timer_delete_sync(&pl->link_poll);
+>  	if (pl->link_irq) {
+>  		free_irq(pl->link_irq, pl);
+>  		pl->link_irq = 0;
+>  	}
+>  
+> +	/* Synchronize with any major config already in progress */
+> +	mutex_lock(&pl->state_mutex);
+> +	pl->force_major_config = false;
+> +	mutex_unlock(&pl->state_mutex);
+> +
+>  	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_STOPPED);
+> +	timer_delete_sync(&pl->link_poll);
+
+[Severity: High]
+With this ordering, link_poll is still live while the STOPPED bit is set
+and pl->resolve is queued and flushed. Can the timer callback leave a
+resolve queued after phylink_stop() returns?
+
+phylink_fixed_poll() re-arms itself and then calls phylink_run_resolve().
+That function checks the disable state without any lock:
+
+drivers/net/phy/phylink.c:phylink_fixed_poll() {
+	...
+	mod_timer(t, jiffies + HZ);
+
+	phylink_run_resolve(pl);
+}
+
+drivers/net/phy/phylink.c:phylink_run_resolve() {
+	if (!pl->phylink_disable_state)
+		queue_work(system_power_efficient_wq, &pl->resolve);
+}
+
+One possible interleaving:
+
+CPU B (phylink_fixed_poll)        CPU A (phylink_stop)
+reads phylink_disable_state == 0
+                                  set_bit(PHYLINK_DISABLE_STOPPED)
+                                  queue_work(&pl->resolve)
+                                  resolve starts, PENDING cleared
+queue_work(&pl->resolve)
+  (re-queued)
+                                  flush_work() returns
+                                  timer_delete_sync(&pl->link_poll)
+
+Nothing flushes or cancels that second resolve item before phylink_stop()
+returns. Before this patch the timer was deleted ahead of the set_bit and
+flush, so the timer could not create this stray item.
+
+The stray resolve does no harm while force_major_config stays false.
+However, phylink_replay_link_end() has no STOPPED check:
+
+drivers/net/phy/phylink.c:phylink_replay_link_end() {
+	...
+	pl->force_major_config = true;
+	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_REPLAY);
+	flush_work(&pl->resolve);
+}
+
+sja1105_static_config_reload() calls phylink_replay_link_end() on every
+available port with dp->pl. That includes ports that are administratively
+down and already stopped.
+
+Here phylink_enable_and_run_resolve() queues nothing because STOPPED is
+still set. The flush_work() then runs the stray item with
+force_major_config set. The disabled branch of phylink_resolve() does not
+skip the forced major config:
+
+	if ((mac_config && link_state.interface != pl->link_config.interface) ||
+	    pl->force_major_config) {
+		...
+		phylink_major_config(pl, false, &link_state);
+
+phylink_major_config() then issues mac_prepare/mac_config/pcs_config on
+the stopped MAC. It ends in phylink_pcs_poll_start():
+
+	if (pl->pcs && pl->pcs->poll && pl->cfg_link_an_mode == MLO_AN_INBAND)
+		mod_timer(&pl->link_poll, jiffies + HZ);
+
+That re-arms link_poll on a stopped instance for an in-band PCS with
+pcs->poll set (xpcs, lynx and mtk-lynxi set it). From then on,
+phylink_fixed_poll() re-arms itself every second.
+
+If the port is never started again, phylink_destroy() only cancels the
+work before freeing:
+
+	cancel_work_sync(&pl->resolve);
+	kfree(pl);
+
+Would link_poll then fire on freed memory?
+
+That is the outcome the commit message describes as fixed:
+
+    Delete link_poll after disabling resolve so the worker cannot re-arm
+    it after deletion.
+
+Other phylink_run_resolve() callers race the same unlocked check, for
+example phylink_link_changed() from MAC/PCS interrupts.
+
+Some possible options:
+
+- flush or cancel pl->resolve again after timer_delete_sync() in
+  phylink_stop()
+- have phylink_replay_link_end() or phylink_resolve() skip the major
+  config while PHYLINK_DISABLE_STOPPED is set
+- call timer_shutdown_sync(&pl->link_poll) in phylink_destroy() before
+  kfree(pl)
+
+>  
+>  	pl->pcs_state = PCS_STATE_DOWN;
+>  
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208121657.154180-1-ansuelsmth%40gmail.com
