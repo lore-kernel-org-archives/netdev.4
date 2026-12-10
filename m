@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908768;
-	b=dF/PlKmkNU/LT/Y31nSXzha+aYWnz/YfHGasbtJ0lC/nSq+/sfSaCmushlWGnb9Ldzc4
-	 gWB5zmkklEq/+iF6FPOVd/qPs3l3WCxOUPt/e8dKD53SYeqjy8zNWHFs1ZjUS4FxoLCZp
-	 bAeGqTQxc8akKRtdMmb4fxoPUg2PSeS4WEdbkYwTv3sgeezIPc/jw+6Q1am8v1Il696Ac
-	 MdA7BFYwqIzgJgeD2NEFno86tODgp9osk1yFMTnmfWspFtVUmsHQgOV9qucK96u428QZe
-	 JZpcrmOlJ0ZfHtC5yickDi3WseChEKJcCIhVzbcLQToI7gqoJUPUfQbTzKwaxx0oN+g==
+	t=1796908771;
+	b=PUBGpyC/sAGCQ1NtqEKb3RPC7Ye4QC+Ne1No8bR8uKNvgWD5a47JO0bbvJ0uL0mcvmCu
+	 9JYVDbYNn2qRQx5ICB1SPIwEPVSH8u6lsXn/me5m1NwJEt4CT8xrd9SiQVErrZZ9leCZD
+	 77yOY6afVB6PZZC3v5W1A4TXJPe1Ud3rgkAylJkj5isjjfZKvj+KLuXWr3BJBQDyGH5+b
+	 eTxHWBpelH20e/yqzCYdWeydBwGlMFoSkx6kN1biBVuUuHZosl1ch+yGNd9mtgyd/s7nE
+	 rTPFHvI1dBdZu3tb73q38fhpYW42dmCiwbcm8oYXufYImgnx5LTGep6kRTNyXlL8qJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908771;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mMOX3Ociaa72zmMtoHoP/TwHWDpL1q20ebbAZAthehU=;
-	b=zc3XqmyXdjuAO9FhRHjI3lrfv+cJbxbNaryqbHZVu4lgaOr2dAXTO1Srp5UNQMYBPiwT
-	 c7lZQwa4H9P7VU8Qk2whgSES44mqo5Ym0sI0N8oB1IR9AaxhsnKQlQxEPRE8t/dcfGPRP
-	 dGdrFn6ilZLvzX0i6PZy7tR4RNvG7doZ+6pcBhm+PcA3s2XqwtGw/m+iTgNrHScLj4mVC
-	 P9H7zdAfT69urMpOx6cx/riOq2n5aVwFGdLvMvbDYLUrzmAZ0JTt0LJOycXZ13FsSamfC
-	 87ktVCryAtU8rnAM7sVTWud+BqLEJY8Q8+zvasAo83nUTlGmVOmkqjTL1eHOyhTu1Cg==
+	bh=haIDQIaJMxEwfipsVZ4karHtCW9RNxbkT8IW/U23Pg0=;
+	b=yL5sr15vu6ZfQoZrfLrnYPU1EJlIpxUHyekiEYyGu81C0PNDU72w7R9Cp3GKHP/KQW5x
+	 xsUpBIuRN30KjzV65mCkYb9+TGAvddP4JVeG0xGxO5jJKRbvkyt339n/1wYazdVQ8MHGU
+	 8h8kpmDGcHw/iBccWLHNI9Cmue+9nR+3aKQSqRc6mo638SGPovVXziEZtNCO3KCnVz88B
+	 60+Abgj77qufqYt4U/ESWZwpHBPS8bDRbiqzm9e9T3E1uRG6m/teaGOOVon29KT/e0LYr
+	 4aHfpsIjcV+//faRIPpGlZgqSX36yE0b7Z6soWQ7FeT4Xs8GeSwNtvCL0H1WBC+pnhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xyu3AOTD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B++DXvyS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5134D606A330;
-	Thu, 10 Dec 2026 13:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32F8606A68A;
+	Thu, 10 Dec 2026 13:19:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xyu3AOTD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861951F00A04;
-	Thu, 10 Dec 2026 13:19:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B++DXvyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6B31F00A1C;
+	Thu, 10 Dec 2026 13:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908768;
-	bh=mMOX3Ociaa72zmMtoHoP/TwHWDpL1q20ebbAZAthehU=;
+	s=k20260515; t=1796908770;
+	bh=haIDQIaJMxEwfipsVZ4karHtCW9RNxbkT8IW/U23Pg0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Xyu3AOTDTg8H5gNPgXR5zHXQz3XxA2vKB4PgUHKuosBgi2MauJvYFZq6gx147IaBg
-	 qiDiqJ3On31SYl3enAg7Wpf5ah82MlmxZOAS3LJFrh5VEgOL4t5GdNAHe3VetrJoLe
-	 CuBGgxie823X/suT3yH+XFip/ffRvpzPEKId/v0HfYoXyVXZlPYLMFXi3+09gL9Gji
-	 SGMj2Dl4fK91sVTw5hDOnPo7ZuNJmPLKHfRQsafwVpvsn/U7v7K3UHY4xqKy69D+l8
-	 HiKrtxi0ZSwp8oAR8oMlPorKQ0qXhtf5DbSkhyB5NPaOSwnI4gocStS7DUuurjw6IA
-	 CMDQzbZ9F+fMQ==
-Subject: Re: [PATCH net 6/9] mptcp: send the infinite map in a single segment
+	b=B++DXvySg3gKwkVyGhQEO/EfFEoZnhKDha1EhYvvM1D8GkGKUmZJJ6u34HjRii71+
+	 ty/BpZr3pJZ2f7faX2/2EMSDntGR73U8VKJkrehwfPVI4vRjxwZNB19UNdidyrGdcu
+	 zU5mq79BHstDpYoEvzSpX6p51oAhHnS63+b5pPamzcYyf8nT6s379b7SJJgu5bzg80
+	 p71HgnvPta9qR6ffHKcMWTeUzomHduIUzpN9UZ6DoGVBZw3wMRbbOw6dNeU3uXah8p
+	 YkBslRUpWeMTynhUx6L01/hrsUPj8QFzwcphU2VhPhPlEvjhgVe4Ic2Ftf9TiktsXo
+	 k7V7x/HUQwVBw==
+Subject:
+ Re: [PATCH net 8/9] mptcp: stop resending data to a peer that fell back
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
  stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 13:19:27 +0000
-Message-ID: <179690876711.3148.7396720927289144879@kernel.org>
-In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-6-60e7d20d3bb6@kernel.org>
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-6-60e7d20d3bb6@kernel.org>
-X-sashiko-severity: High
+Date: Thu, 10 Dec 2026 13:19:29 +0000
+Message-ID: <179690876975.3148.14865925207520942706@kernel.org>
+In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,121 +65,132 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch caps the infinite-mapping skb at `info->mss_now` in
-  mptcp_sendmsg_frag() (net/mptcp/protocol.c).
+- [Low] In net/ipv4/tcp_input.c, tcp_reset() calls
+  mptcp_incoming_options() on an incoming RST and ignores the return…
 
 --
 
-mptcp: send the infinite map in a single segment
+mptcp: stop resending data to a peer that fell back
 
-After an MP_FAIL with a single subflow, the skb that carries the infinite
-mapping can be larger than one MSS. Once the fallback happens, its segments
-carry a DSS option whose space is not reserved, so they exceed the MTU and
-the transfer stalls. This patch limits the skb carrying the infinite mapping
-in mptcp_sendmsg_frag() to one MSS, as computed before the fallback.
+This patch resets an MPTCP subflow with MPTCP_RST_EMIDDLEBOX when
+mptcp_sendmsg_frag() is about to queue more old data and only bare TCP ACKs
+have acknowledged the old data queued so far. It also clears
+old_data_pending on any MPTCP option, skips zero window probes while the
+subflow rtx queue is not empty, and drops the segment in
+mptcp_incoming_options() if the push triggered by its DATA_ACK resets the
+subflow.
 
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index 0c3a6aff74791..7274ece00bfd1 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
+
+[ ... ]
+
+> @@ -1350,6 +1350,10 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
+>  		return true;
+>  	}
+>  
+> +	/* the push from ack_update_msk() can reset the subflow */
+> +	if (unlikely(sk->sk_state == TCP_CLOSE))
+> +		return false;
+> +
+>  	mpext = skb_ext_add(skb, SKB_EXT_MPTCP);
+>  	if (!mpext)
+>  		return false;
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 79fcebefcea53..c93b3858216e9 100644
+> index fe56f9359a517..24c8c68ee664f 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-> @@ -1426,6 +1426,12 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
->  	info->mss_now = tcp_send_mss(ssk, &info->size_goal, info->flags);
->  	copy = info->size_goal;
->  
-> +	/* After the fallback, the MSS no longer includes the DSS option of the
-> +	 * infinite mapping: send it in a single segment.
-> +	 */
-> +	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map))
-> +		copy = info->mss_now;
-> +
 
-[Severity: High]
-This cap only works if info->mss_now still reserves room for the DSS option,
-which means the msk must not have fallen back yet. Is that guaranteed when
-send_infinite_map is set?
+[ ... ]
 
-mptcp_pm_mp_fail_received() sets the flag but does not fall back the msk:
+> +	/* old data acked without MPTCP opts: the peer may have fallen back */
+> +	if (unlikely(before64(data_seq, msk->snd_nxt) &&
+> +		     subflow->old_data_pending &&
+> +		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
+> +		tcp_remove_empty_skb(ssk);
+> +		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
+> +		subflow->reset_transient = 0;
+> +		subflow->reset_reason = MPTCP_RST_EMIDDLEBOX;
+> +		mptcp_subflow_reset(ssk);
+> +		return -EAGAIN;
+> +	}
 
-net/mptcp/pm.c:mptcp_pm_mp_fail_received() {
+[Severity: Low]
+
+Can this new reset be reached while an incoming RST is still being
+processed?
+
+tcp_reset() calls mptcp_incoming_options() and ignores the return value:
+
+net/ipv4/tcp_input.c:tcp_reset() {
     ...
-	if (!subflow->fail_tout) {
-		...
-		subflow->send_mp_fail = 1;
-		subflow->send_infinite_map = 1;
-		tcp_send_ack(sk);
+	/* mptcp can't tell us to ignore reset pkts,
+	 * so just ignore the return value of mptcp_incoming_options().
+	 */
+	if (sk_is_mptcp(sk))
+		mptcp_incoming_options(sk, skb);
     ...
-}
-
-The flag is only cleared in mptcp_update_infinite_map(). The msk can fall
-back by another path before this subflow queues new data. One such path is
-the DSSFALLBACK call in subflow_check_data_avail(), for a MAPPING_NODSS,
-MAPPING_INVALID, or MAPPING_BAD_CSUM mapping with valid_csum_seen == 0:
-
-net/mptcp/subflow.c:subflow_check_data_avail() {
-    ...
-	if (!mptcp_try_fallback(ssk, MPTCP_MIB_DSSFALLBACK)) {
+	case TCP_CLOSE:
+		return;
     ...
 }
 
-On the next send, tcp_send_mss() ends up calling
-mptcp_established_options() with skb == NULL. That returns 0, so no DSS
-space is reserved:
+If the RST carries a DSS with a DATA_ACK and msk->wnd_end is past
+msk->snd_nxt, the push seems able to reach this block:
 
-net/mptcp/options.c:mptcp_established_options() {
-    ...
-	if (unlikely(__mptcp_check_fallback(msk) && !mptcp_check_infinite_map(skb)))
-		return 0;
-    ...
-}
+tcp_validate_incoming()
+  tcp_reset()
+    mptcp_incoming_options()
+      ack_update_msk()
+        __mptcp_check_push()
+          __mptcp_subflow_push_pending()
+            mptcp_sendmsg_frag()
+              mptcp_subflow_reset()
 
-The new code then fills the skb up to this post-fallback MSS. At the out:
-label, mptcp_update_infinite_map() sets mpext->infinite_map = 1.
-__mptcp_try_fallback() returns true right away for an msk that has already
-fallen back, so nothing resets the subflow:
+This requires all of the following:
 
-net/mptcp/protocol.c:__mptcp_try_fallback() {
-	...
-	if (__mptcp_check_fallback(msk))
-		return true;
-	...
-}
+- the next data to push is old data, for example data reinjected by
+  __mptcp_retransmit_pending_data()
+- old_data_pending is set
+- earlier bare ACKs have moved snd_una to or past old_data_end
+- the ack_seq of the RST itself is below old_data_end, so the new clearing
+  block at the top of mptcp_incoming_options() does not clear
+  old_data_pending first
 
-At transmit, mptcp_established_options() does not skip this skb, because
-mptcp_check_infinite_map(skb) is true. A DSS option is written on a segment
-that already holds a full MSS of payload.
+When that happens, MPTCP_RST_EMIDDLEBOX and 0 overwrite the reset_reason
+and reset_transient that the peer just sent in its MP_RST. Those are the
+values reported in subflow closed events.
 
-Doesn't that produce the same oversized segment that the commit sets out to
-fix? With DF set, the IP layer drops it, and retransmissions keep the same
-size, so the connection stalls in the same IpFragFails / OutOfWindowIcmps
-way.
+MPTCP_MIB_FALLBACKFAILED is also bumped even though no fallback was
+attempted. mptcp_send_active_reset_reason() then sends a RST in reply to
+the peer's RST.
 
-The triggering inputs come from the network: an MP_FAIL from the peer,
-followed by DSS-less or corrupted data from the peer or a middlebox.
+After that, tcp_reset() sees TCP_CLOSE and returns without calling
+tcp_done_with_error(sk, ECONNRESET).
 
-Before this patch the same state was reachable with a larger GSO skb. Since
-this is the fix for that symptom, though, it seems worth covering here. The
-later commits in the series do not appear to change it: send_infinite_map
-is still only cleared in mptcp_update_infinite_map(), and
-__mptcp_try_fallback() still returns true early.
+The new "return false" after the TCP_CLOSE check in
+mptcp_incoming_options() has no effect on this path, because tcp_reset()
+ignores the return value.
 
-Would it make sense to clear or skip send_infinite_map when the msk has
-already fallen back, so the peer falls back on NODSS? Another option is to
-keep reserving the DSS space while an infinite mapping is pending.
+Only a non-Linux or crafted peer can trigger this, because Linux never puts
+a DSS on a RST. The reset in mptcp_update_infinite_map() already allowed
+the same thing, and this patch adds a second way to get there.
 
->  	skb = tcp_write_queue_tail(ssk);
->  	if (skb && copy > skb->len) {
->  		/* Limit the write to the size available in the
+Later in the series this check becomes
+!test_bit(MPTCP_JOINED, &msk->flags) && after(snd_una, opt_ack_seq). The
+same trigger seems to remain there, because opt_ack_seq only advances when
+the ack_seq of the RST is newer.
+
+Should the push, or at least this reset, be skipped when
+mptcp_incoming_options() is called from tcp_reset()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6%40kernel.org
