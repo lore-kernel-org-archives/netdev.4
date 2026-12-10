@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904094;
-	b=ZM6U6+PycvzN4daIuZ8udrza/NKQpspeSyAxemrgCHaxWyWrcHgvrR/IgUv388fZNlj2
-	 evsvKE27xIWBgaD1pBapHNM2iob8K4/Z3qObswrT9FSzKDaI2KVfuIxF+GWZDOjFCRs3A
-	 T0jYxsmtnfCWx+I+DJ3RoLANozzmcouKLgjIJr+DA6xFRqwb1hu6qHOaLqXxiTMkPhJ3k
-	 XJVnTY3e9DikjXq4mQLVN75UImFGo/d7aZK4JBRkBNUu1kECNnq8yJiPq0lgZkl1m3B/q
-	 7a/7KrZtonOcNOVn2euITrpRcCu/HmXL5yw563LXp/wb1QjT7V6P7/B8nShFNrFUPXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904094;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=23TzQjEUw1837mN5t3vihyhTmfEMzeK5AUFy7gE4U90=;
-	b=Qsk2fd535wEWR8vlaBXVchdNoE+oEHlRsUOFZrsKI2pI4nPnGJC+dC3N9/3Bk7Y+DhdB
-	 9e7T6TEH0Jz1w9f+ykoSrwiQoHRuNitNeTEVT5SvVkJxm/Xa9UNhRhSqUBmiYroMM0guJ
-	 tl6f1Kcekw4A9T25ZEHXj24z0Uoi0WMadgcTsTljIfQOOHef3A+HTqX5PLVossosGqSKx
-	 W6nfTs1P3Baj5vk8+9NgFxvJN/qOBOshxXhJ9QIvBLxizAlodSR8V15b8flVFyixcLjie
-	 T3Uuc+jIzRWDFfOsJBP7o7IVylnZEuupV19JKXiiuc5YJwOUazwp+mxdBEQLOVv1S8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RRwhE8xH;
-	arc=none smtp.remote-ip=109.224.244.30
-Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796904120;
+	b=UT8dV0FYYzOBXGJemOe/oGHv9BJjxJHUj5BxFNcj3KPaeRHFtIOVdqU4GoEa4S5ZzkyE
+	 rR2iwOk56clAX2o6G7LozyM6kQU79ezMhH2uVdMrSWRTfuAT0cNbll0fNG7ZRW8rNEqQ9
+	 WOG1ArE7J5lUMzBIY5OyyZ8ojCL1M4aaQPBeVNQk0L4N9uCVv2SQs4H7JZXkxpTjM3dM3
+	 FBdbwf1RzNKPxb2OMJvc925rAxhEI2FJbzxGU3lyvopAh71+EihKqtVdKlus+H+6waL3z
+	 sTFqfTpMuIfZdcoyp3RCx8/O77xosCgcE52k1kBqbaZmE+0i5H7BFesTaFz7cYIcPCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904120;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9wtox+DzM/6mLNsoATOBQzl0yk8zKwKboXPdAyeDjp0=;
+	b=Pnr8lpu6klYZ94HYuHipHF+4tjd4tzoVlu81zv7HFNxhU8NyoFssqncLrUqNjo3O9cSS
+	 /HP4dOnLZQLw1XSV8ckWCRiydbcAs4jdAxY6TTpIe1SvXoc3wkwFPGl0yIfKDa6tqG4NT
+	 j2AJ1cBg5YFiT0XxyaQ1xqebOrikAAjymch28Tms6KfdNY+rNRSa6NBmm+bpHRqQNzF0k
+	 UeqVmgoxyZ74yDnTHm6xA+uMX1CjTPD4Ql7sadv3Zr0mJQNjDyNZXm3xq9J3t6W0YNy6U
+	 W8TtdpFZRPLZMg1E/d/yacbArMG0/Ae6ZuRdZqUkzizKr4y+SNW23ns10UZNLSWDyNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsHMeDLH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2AE606A31A;
+	Thu, 10 Dec 2026 12:02:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsHMeDLH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796904119;
+	b=01qbwc8yioDv47RWYLJ5unsLiAOI7T9naAcwpPIsGmE38l3X1FvQml7kApB27ONFf7mm
+	 ADXevXXxYoI+NDFEMblepFS4TE/QF2tTjSU7soWoJ1FRBSmy90ctZ+S7TpIECrXiV69KH
+	 CNB0G4F36x7FphDDV0yepUmAFiMQvf1ZJSwZXhzn+XRKXTKvg9h4TOBN/7vA5FnHEL+09
+	 IB+Y1+hUU6UF7/D5dKOExyixffI7DTMywwP1RnyPfcsnY/vV8WFVKzPEn/f+bbyeUQl1D
+	 +PJImzvVCCuxLNzVzj5tTMUISwzZGex0tEoGykxXSbJojaj9HYQnd2dGWyEiThK0GEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796904119;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9wtox+DzM/6mLNsoATOBQzl0yk8zKwKboXPdAyeDjp0=;
+	b=xvahzno4uAsXDr7gEheGuxOMQnclmgh74xlFf+N0ELMzR280uQ5/ubLHN87z2V/UMIxj
+	 X0J8kg1D9maAEoNTLrBA/BexXaStxnhFUR5iSp/xbMWOtBhO1JDgHrF9b6o8wvyr5FGSL
+	 f7R+c5XAYBcflrl4jh6qGq6SvDt7/Ru9rwQGPrjF21xn3Tnq4sP9ioFNqlVYoANx0nGlk
+	 UWt1UEG4SfMAaw+BHgOtLoY3bVVKzGYGgMl65S7v2sAlYk9gATxygWqZxGPslzlrFwd+u
+	 FOfU4zDE6IXpOvnxlnYvvFAuw6wIrH3aRCqVoXgP7hLVs8ELbmB2pFs0kIy9rbfEnTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF049606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF049606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RRwhE8xH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796904091; x=1797163291;
-	bh=23TzQjEUw1837mN5t3vihyhTmfEMzeK5AUFy7gE4U90=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=RRwhE8xHze92prh1yOwkls6zzIlwBLdwP79En/JCGnFHFbsqu9jbD8qbV3+Bys/Tg
-	 UbAo0s3GWurzdmSlcYa9dif1KWJnQzmUXxG9HXkbqsBwX9FCfl5PnCEycMQoDrHyh8
-	 7iRmctOaLW21gaBTY4oAu7YQibSo4zu/0GNQNfKsHkP2paeHMVbKstsnpM9KwvHW41
-	 piWJR3JmRySSnok19cf9/268Kuf5fgDz6vb5o3fjZsrRgU9wcZd32AwOjJWdta5uRV
-	 NjjDKGpY1kzwSmuyK4z7d3jwp4N0lOoxKlM6PREoyCgAfgYzkGFC4RAFfjC3+u/lvl
-	 s+9i6MCPPX4mQ==
-Date: Thu, 10 Dec 2026 12:01:23 +0000
-To: Julian Anastasov <ja@ssi.bg>
-From: James Sawyer <jamessawyer@protonmail.com>
-Cc: James Sawyer <james@jamessawyer.co.uk>, Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded packets
-Message-ID: <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com>
-In-Reply-To: <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg>
-References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk> <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg> <8g_Jtu0ubvhDWkTcIl9BgNqNHqE5X7RQv7uxPwbzoX4LXbyK_ir2Z7YA0_cQAz8IdbGqGAKn9g4xv9a2oTMt8TxD7TFZwBzSnF-9gymKOcc=@protonmail.com> <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg>
-Feedback-ID: 659972:user:proton
-X-Pm-Message-ID: 7ebf1fb7efc80fdf348ed1411501eb88c9142a25
+	by smtp.kernel.org (Postfix) with ESMTPS id 5A5D51F0092B;
+	Thu, 10 Dec 2026 12:01:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904119;
+	bh=9wtox+DzM/6mLNsoATOBQzl0yk8zKwKboXPdAyeDjp0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JsHMeDLH8tHHqkXz6V0NnXyxYhPHZWNZZgwqG+yzC/9iAYQHMha/PW2b3tILcnkXB
+	 bSLACNG4MnrY3gduUagYSy4P2GBsqGPme/UVOl1q0j1Of1QrCXLUSgtVHcI9OyKkyL
+	 Vt/Qjjr8VSK383ViL2BrHSvgX+kv5YFVO46nsEOJ74JGRoGG0AC/ffvvP4/ECohPPk
+	 NkNUpVr/DF4Y4VyYLGd8b1XQjO6hdr01vWF1bZ9BEmJb3Qzsbpmg7q2/fFAASGsJ1S
+	 SXdYrsZnhweO/JEjHGGwtO+zTIfmQjK4P8n5mDVYg7OcLewW1NXLnRAyvzY9dy2S3N
+	 JfMRo/Qln2KNQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B107151FD5;
+	Thu, 10 Dec 2026 12:01:58 +0000 (UTC)
+From: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>
+Subject: [PATCH net-next v4 0/2] bonding: reseed the ARP monitor when it
+ starts
+Date: Thu, 10 Dec 2026 14:01:50 +0200
+Message-Id: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,161 +84,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33Nwa7CIBAF0F8xrB1TBl4VV/6HeYvCDIox1EBFX
+ 0z//WHduKgub2buuQ+ROQXOYrt4iMQl5NDHGvRyIdyxiweGQDULbLCV2EiwfaQQD9ClCyTOzAQ
+ OtVvbH2+MV6IWL4l9uE/oXkQeIPJ9EL+vS77aE7vhaT5/jyEPffqb9oucGt+mioQGzEaT7pQx0
+ tndjc9n8P01EtOKuEw7Bd8lNSthlYi1cdgpayV/kNS71M5KqkreGtla1yBhOyON4/gPhAKA/Ws
+ BAAA=
+X-Change-ID: 20261201-bonding-arp-reseed-c24c7b5f99f3
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Jiri Bohac <jbohac@suse.cz>, 
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
+ Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
+ Ramses de Norre <ramses@well-founded.dev>, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796904117; l=2003;
+ i=ramses@well-founded.dev; s=20260817; h=from:subject:message-id;
+ bh=H6AFFsfZAO/ArTHrk36rTA0Ymf2aNxin4xrIsngkKV4=;
+ b=evzKMZ37lsgPix+gKFNUp8dGpEwvNdCW6lWHBEPjD6MIUEwlS2NwJxQVCIe+DcVpntnWVpxTi
+ k+M/zzLs3PjC/mMzlogD2y1+uhsukvsBXh1aMAvC//iwTULm0mk+1+p
+X-Developer-Key: i=ramses@well-founded.dev; a=ed25519;
+ pk=1vBXHBVeJBMaC+2Zuonl0QQhEgGIQHERyF5RZNnrCmw=
+X-Endpoint-Received: by B4 Relay for ramses@well-founded.dev/20260817 with
+ auth_id=957
+X-Original-From: Ramses de Norre <ramses@well-founded.dev>
+Reply-To: ramses@well-founded.dev
 
-Hi Julian,
+The ARP monitor timestamps are seeded at enslave time. When the monitor
+starts later, those seeds can be stale and the first monitor run takes
+the UP slaves down. This is the follow-up announced in the v5 cover
+letter of the last_rx series. It targets net-next because it builds on
+that series.
 
-Thanks. Taking your points in order:
+Patch 1 reseeds the slaves when the monitor starts. Patch 2 adds a
+selftest that fails without it.
 
-ip_vs_in_icmp(): agreed on the AF_INET check. One concern about relaying
-ip_dst_mtu_maybe_forward() there. This ICMP comes from a router on the
-tunnel path and has already matched a connection, so its MTU is the real
-one. Once the director stops enforcing the learned PMTU, this relay is the
-only way the client learns it. Relaying the route or device MTU would leave
-the client sending packets that the router keeps dropping. I would relay th=
-e
-reported value, bounded by the forwarding MTU:
+Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
 
-=09if (dest) {
-=09=09if (dest->af !=3D AF_INET)
-=09=09=09goto ignore_tunnel;
-=09=09dest_dst =3D rcu_dereference(dest->dest_dst);
-=09=09if (dest_dst)
-=09=09=09mtu =3D min(mtu, ip_dst_mtu_maybe_forward(dest_dst->dst_cache,
-=09=09=09=09=09=09=09=09true));
-=09}
+Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
+---
+Changes in v4:
+- Rebase onto net-next (Willem).
+- Patch 2: pick up Hangbin's Reviewed-by.
+- Link to v3: https://patch.msgid.link/20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev
 
-with the reported value clamped to min_pmtu, as ipv4_update_pmtu() does.
-That ignores an exception created by an unrelated forged ICMP but keeps the
-value this router reported. Does that work for you?
+Changes in v3:
+- Patch 1: require netif_running() for a fresh seed (Sashiko).
+- Shorten comments and commit messages.
+- Link to v2: https://patch.msgid.link/20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e@well-founded.dev
 
-xfrm: agreed. __ip_vs_get_out_rt() only uses ip_route_output_key(), so the
-forwarding MTU is fine there. __ip_vs_get_out_rt_v6() can return an xfrm
-dst, so in tunnel mode it would use dst_mtu() when dst->xfrm is set.
+Changes in v2:
+- Patch 1: only give a fresh seed to a slave that is UP and has
+  carrier, only move the others back (Sashiko).
+- Patch 2: use net/lib.sh (Hangbin).
+- Link to v1: https://patch.msgid.link/20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev
 
-The forwarded flag: this works for IPv4, because ip_skb_dst_mtu() checks
-IPSKB_FORWARDED. For IPv6 I don't think it does. ip6_skb_dst_mtu() returns
-dst_mtu() for an skb without a socket and does not look at IP6SKB_FORWARDED=
-.
-With ignore_df set, ip6_fragment() then fragments above the learned PMTU
-instead of failing with "too big". So on IPv6 the director would still
-fragment.
+---
+Ramses de Norre (2):
+      bonding: reseed the ARP monitor when it starts
+      selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
 
-I checked how plain ip6_forward() behaves, in network namespaces on
-net-next: client -> router -> server, all links MTU 1500. 1400-byte
-packets went through (3/3). Then one ICMPv6 Packet Too Big (mtu 1280) was
-sent from the client side to the router, quoting a UDP packet from the
-router to the server. The router created an exception for the server
-("expires 598sec mtu 1280"). The next 1400-byte packet was not forwarded:
-the router answered "Packet too big: mtu=3D1280" (Ip6FragFails 1,
-Icmp6OutPktTooBigs 1), and the client then kept its later packets to
-1280 itself. So the ip6_forward() check passes, but ip6_fragment() fails
-the packet against dst_mtu() on output.
+ drivers/net/bonding/bond_main.c                    |  83 +++++++++---
+ drivers/net/bonding/bond_options.c                 |   6 +-
+ include/net/bonding.h                              |   1 +
+ .../testing/selftests/drivers/net/bonding/Makefile |   1 +
+ .../drivers/net/bonding/bond_arp_monitor_start.sh  | 145 +++++++++++++++++++++
+ 5 files changed, 214 insertions(+), 22 deletions(-)
+---
+base-commit: 5985a2e69cba41183cdcf35cc7f5295bd8a4300e
+change-id: 20261201-bonding-arp-reseed-c24c7b5f99f3
 
-So for IPv6 a forged PTB already changes what a plain router forwards. To
-match ip6_forward(), IPVS NAT/DR would have to send PTB rather than
-fragment. Doing better than that needs a change in the IPv6 output path
-for forwarded packets, which would be a separate netdev patch. For v2 I
-would make IPv6 behave like ip6_forward(): no ignore_df for forwarded
-IPv6 in NAT/DR, so the client gets the same PTB a router would send. Is
-that acceptable, or would you rather keep IPv6 as it is in this series?
-
-rp_filter: understood. It only helps DR/NAT with real servers on internal
-subnets, and it could tell an attacker which subnets are internal. I'll
-leave it out of this series.
-
-Plan for v2: forwarding MTU plus the forwarded flag for NAT/DR; the
-forwarding MTU for IPv4 tunnels and for IPv6 tunnels without xfrm; and the
-ip_vs_in_icmp() change above. IPv6 egress depends on the test.
-
-Regards,
-James
+Best regards,
+--  
+Ramses de Norre <ramses@well-founded.dev>
 
 
-
-
-Sent from ProtonMail, encrypted email based in Switzerland.
-
-On Wednesday, 9 December 2026 at 9:13 PM, Julian Anastasov <ja@ssi.bg> wrot=
-e:
-
->=20
-> =09Hi James,
->=20
-> On Wed, 9 Dec 2026, James Sawyer wrote:
->=20
-> > Hello Julian,
-> >
-> > Thanks for the review. I checked the Sashiko points against net-next an=
-d
-> > agree they are valid, so v1 should not be applied as it is:
-> >
-> > - ip_vs_in_icmp(): it records the router-reported MTU with
-> >   ipv4_update_pmtu() (ip_vs_core.c:1938) and reads it back with dst_mtu=
-()
-> >   (:1948) to relay a correct Fragmentation Needed to the client. The
-> >   forwarding MTU would relay the device MTU instead. And because
-> >   mixed-family destinations are allowed (mixed_address_family_dests),
-> >   dst_cache can hold an rt6_info there, which ip_dst_mtu_maybe_forward(=
-)
-> >   would read as an rtable. I'll drop this hunk.
->=20
-> =09We can still ensure the connection uses IPv4 destination:
->=20
-> =09if (dest) {
-> =09=09if (dest->af !=3D AF_INET)
-> =09=09=09goto ignore_tunnel;
-> =09=09mtu =3D ip_dst_mtu_maybe_forward(, true);
-> =09}
->=20
-> =09This should be the common case.
->=20
-> > - Egress: every transmitter sets skb->ignore_df without marking the skb
-> >   as forwarded, so output still uses the learned PMTU. v1 moves the
-> >   rejection into fragmentation by the director, which is wrong for IPv6
-> >   and for DF IPv4, and costs CPU for GSO traffic.
-> > - Tunnel and IPsec routes: the learned PMTU there is real (the outer
-> >   header is ours), and ip6_dst_mtu_maybe_forward() would also skip the
-> >   xfrm-adjusted RTAX_MTU, as you noted for xfrm_mtu().
->=20
-> =09Under CONFIG_XFRM we can check for dst->xfrm to decide if
-> to use dst_mtu when we have a xfrm route or ip6_dst_mtu_maybe_forward()
-> if not. This is for __ip_vs_get_out_rt_v6() and matters only for
-> IP_VS_RT_MODE_TUNNEL.
->=20
-> =09For __ip_vs_get_out_rt() we do not use xfrm, so
-> ip_dst_mtu_maybe_forward() should work. Note that the function variant
-> depends on the dest address family, so we can work on IPv6 packet while
-> accessing dst for AF_INET in __ip_vs_get_out_rt(). And the mixed-family
-> is only for TUNNEL modes.
->=20
-> > Proposed v2 shape, for your opinion before I respin:
-> >   a) keep ip_vs_in_icmp() and the tunnel paths on dst_mtu();
-> >   b) for NAT and DR only, use the forwarding MTU for the check AND mark
-> >      the skb forwarded (IPSKB_FORWARDED / IP6SKB_FORWARDED) so egress u=
-ses
-> >      the same MTU: no fragmentation by the director, and a real PMTU
-> >      problem is reported by the next router to the client.
->=20
-> =09Yep, we should set the flag, so that correct mtu is selected.
->=20
-> > Alternatively, your rp_filter remark may be the better place: validate
-> > that an ICMP error arrived on the interface we would use to reach the
-> > quoted destination before creating the exception. That decision depends
-> > only on routing, not on socket lookup, so it does not reopen the
-> > side channel that 4c3499f79f8c and ac76cab50e89 closed. It would cover
-> > IPVS and ip_forward() together. I'm happy to take that to netdev as an
-> > RFC with Ido Cc'd if you think it is the right direction.
->=20
-> =09The rp_filter check can help for IPVS DR and NAT if the real
-> servers are on internal subnet, not for TUNNEL mode with peer
-> reachable via external interface. You can try it, except if we open the
-> door the attackers to learn the internal subnets.
->=20
-> Regards
->=20
-> --
-> Julian Anastasov <ja@ssi.bg>
->=20
-> 
