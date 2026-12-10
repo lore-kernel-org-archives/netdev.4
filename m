@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891404;
-	b=whWDsHxDqyjpgKxMdZiw8vDqUXrm0NBCVNevbvkIB4KLWgDw1BEy5VwSVS1p/TSjljq2
-	 Z79+WFmXHy0tCh6H3/tTmEFmBpZ+EIt6vox/v23i/o8HWpm1PvH0Cek7+ujLDpAygG4Pt
-	 cqn7G+r/nMdg64RUPz5tr4vfDZ5JbYEQDO2DQqglpD3E2FRUAMlyrD/M9Hk2/u2lO+H4a
-	 0uTRxydhgZPo9vbB/kZ/QCpP9Hfrf8vptEnuxMysup8B9OZvZeAo89v8CBRRq+9vbwz4B
-	 AtUOvIi3ZL4jIsvISPEf0ELCm04hqjDpaMkIk29thrLYDBu7dJ2BZjTMQoy7I6lWUaQ==
+	t=1796891517;
+	b=UPvxYE6B9pCJFotFulWapOvynGoz9XuFz4bVEeT+gaGEyQOMWCVN1EyB+fPR2yjOJa/r
+	 0TkQU7vFXYZh1H191nXwQ41Ume50BmBg1Uk4G01VEvRJGx98zvplBg/V4T6yuYmlc3R7l
+	 Q0Z5LwHhIO0LLD8G+JRSkcMxlEAfs7rpPQrbSGq+9frqoQwJryI4JkuPYLeNcHypGqGC3
+	 YmhOYrzMYilS3FBiaJhFTz+1EaGUi/5PLbBnOKWNyBz3WiqYCw7JiBuPBY+IOdW3d8IVz
+	 Prfu6CEmMzRnU6poco0UaGPOYRNhNZKgX2D+vi1hAXZriFdWUDu9R3VxWtjrmfREjkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891404;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IooHCqQO0JX0TU8ltFXUiGH4nUV4TnAkT0YiS2486cE=;
-	b=OXNKAOlmOYT5Fb0D4fo2ATGf2+z3Ysdvon9C2EAeJiBb0WvQ1pitWmmaMcCW7Ggv9m//
-	 QQmKXwYNHm1K5sVxXBaP/DYs9tY8AUlfU6gUwxXQ7ynTNDxdvQEJP6Qj59HwNojOPfDiL
-	 7kuvLLNuJPRgjgd7Yu9T9n+TUqRWBvtSqUOfaebHJfgeZWVqCnWKHn1itJJblg6d4Q+Ls
-	 4Uwxl7HuLeo/Ae/ZOyB5R7hZElD3k4Og+lT93JIT+LIPz99U7VfEoMX8ySreo2lKHziKQ
-	 nLGgkul+XFq7ATKaqhWRWKepUNL8zyrRZUXyOhoFbiyofb0HE0t5oFOK8p6l6M2aljg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891517;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=tkSqe8FBnvHp2FOyYV1rAWyBQ97git3Pr8ZiyHqnJaY=;
+	b=bv6U9/CYOUKBh+XzZq8p6jQRx8XTZIQdrea24C5YacBM2qJlxQti2G1e0L6sPRv/yEyQ
+	 6wbrBxVxDsjKdESnXUFL0OPhmhl4FlR+IzTvLeae6PX7iV2HRQzBFmXK1/ri2p9VcY4OO
+	 vcotNGj8fruE8XgzyW9v/1ZntFhPa3z6X/kcc97zRxkuD8jYmGAKiK33royJOu3DSGXaN
+	 lIgF9Sus5FOcA2evKdxlVAWmF+arrv9+e3icgswbpO50C19laZhCFCja7cS4qz94yhN0s
+	 gszq1CZ54ga/hx6rdUjJ7slh1bb0sVF5D0LvLde60k1+9QcqQlErjwrOdB5G6ZWMkOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WwJ4Ihe4;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="ufGJHD/I";
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C39606A329
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:30:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C39606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD3D606A31A;
+	Thu, 10 Dec 2026 08:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD3D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WwJ4Ihe4
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so678127a12.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:30:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796891404; x=1797496204; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IooHCqQO0JX0TU8ltFXUiGH4nUV4TnAkT0YiS2486cE=;
-        b=WwJ4Ihe42tu10UURclwDJE5uWLeAAam7rB5jm/8i3AmWOVWtRJ0obonuWF9gKQyuFy
-         QU1cIBWqa3Z8R3e+HS5xzWC2Tl/0T3+YnhFHV7TeTNZS6ETiNbtPnY4qYcsbAp5XmP0P
-         Y7OoTsiqpg1nW8kszUz8x8zQHtSvBKahk0YYppFqL/noT91LJyQoIXkcTVomii6p1+gu
-         jNkefnc2gRSFOOX1wmawdef8zmRh+05d9Jbyckb73GKGWkZj0hV88DXWZee8R5JigmSE
-         83yc0NqGHAR0JfWuHHRw1YEKnKcfH7RBI63ay6aGF/0FhGjTrcNJH9IwZiRXtnJf9P8A
-         mAog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891404; x=1797496204;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IooHCqQO0JX0TU8ltFXUiGH4nUV4TnAkT0YiS2486cE=;
-        b=Lbg0HYgXGCWZ6cjtKqeHzWlecMM+ouOiKYtFUNwfR2Z+3pIn6tj6ueOZjf8jmS3wyQ
-         coFkIYo3oidqKTSq3yqQoPldO3gGizBeRCCG+ZhHjiRY5xTFqO3YQTXjGXeDUBnr47Dx
-         ZkHeVr6/N1GbT+I+B4N7NmBWj1LSt4N39xRCTSl6hzYGcoli3hR3C4uryU6q20rVNybW
-         mZOfLP9InHVmY+8i5X5M4R5Wts56uB+Lx/VzcEM9EOpbpjPv8lPB0mzsEafAQesXXkSL
-         uFDnRRPyBjtEISK4dvy5M+0GTQ3SPtLViBOOQCxV3W2bk1uS07AYFrtIuPbKmujHBl/P
-         GFSw==
-X-Forwarded-Encrypted: i=1; AL+hErGbrCxoIhDYaGRehnKNa6Ul6Iv7Vy8YQxlkl/y0G5HoSQErca3I04EUPKiV6gAKf1q63ByxPhE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7EP0ZrY7NBX/CLjcR16/tougGAVoIPJJAtZqxjJ3k6nDIpMOi
-	fVa4IIKYzigG4jTVkV6clWMmkuwdaFZkoZM3Tb7juflGwu+JY8W/alsu
-X-Gm-Gg: AZFdTZeUeb5hXedgnW9kaLdvkpa8LWLFgoQGFJ0BM26BcDdYO/vIiy695zmi5WrHwfh
-	J1poMH6Ruiyk4n8giBROJnnnJbj+C/TRtTLluPCixqlqxhgdpyeMXaDvzaS3gHaqfLhPFLR57qo
-	R+rpLN7crLIyMqZ+zqlqquJBhAhtHXyDG5vNmJ437XzksemFiu8X9bgGumezGMmQT44ksRFJWG2
-	sRP4zlwkPKMRRA2IK1MPSq0PpRX3hkQXWvFKS4tTS7f+SWH9P6sxg88bQG3sSlZbEibwrrldxQ7
-	Wsa0B1+kgrRx9WZ5eJTMkNbmgxN96hG2fFu1QoZHO1vrxNGJWJq+DgScBIDz+Eqyb7t2psaZUjS
-	eGSHhtV+adZQBEu3qmVjlIwEr2/eEW4mAlvkhNz7vfZRSDInSnzaU9ffk3yl/wD+3bxSfz5irq5
-	KoGRqPo0wNxzPkAwb8qIyoUsNiv59Xfl8eBad543H5MflnhxQ2nQjUi6dJuFq+7b3qUNVGsc6h2
-	M8bPA2D1vF4qL95URaXk90us19TgbE9YnRRgYQpsU0rRaAhJ4aEjGs6rVq1PgRs6QQMAOp5S46Q
-	OgBGyuQqYi0ejLVbWLvUzDlH1k/kdgLsiiyq//Bu0QCu+ZmVr7K0aA4=
-X-Received: by 2002:a17:90a:ac9:b0:3b5:a3:4423 with SMTP id 98e67ed59e1d1-3b86f6db0f8mr3738788a91.28.1796891403360;
-        Thu, 10 Dec 2026 00:30:03 -0800 (PST)
-Received: from [127.0.0.1] ([219.152.236.32])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a0200cb6sm2353592a91.1.2026.12.10.00.30.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:30:03 -0800 (PST)
-From: zhuorao yang <alex000young@gmail.com>
-To: willemb@google.com
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
-Subject: [PATCH net v3] net: ipv4: reject invalid fragment ranges
-Date: Thu, 10 Dec 2026 08:29:08 +0000
-Message-ID: <0f3c6a488ce748599cf2724ac1d3d3e7@kernelpatch.local>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ufGJHD/I
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jlQsz5fCQzKnyh;
+	Thu, 10 Dec 2026 09:31:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796891511;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tkSqe8FBnvHp2FOyYV1rAWyBQ97git3Pr8ZiyHqnJaY=;
+	b=ufGJHD/Ixyw0RhGdAHBDUrhTwZVhn3qmAA7WAoLLpzUQJIq+tsY+RHWN33tdGI95jmvFFj
+	TOxz9c40RRlEdxhuU404rvcyJJ1XhmF9Jkb3JuRallPdod7UpS6WOL0fwt2i0hemEUbcub
+	5Z2nkVzVNY9xOXHFBg4ngBesgLkjlPUMQHro0m9/HXJShJDixNXyvrXAJ0dfwYGlytTFls
+	X/eS3rmtwWSCFTpXSk+0wVMWEexEnxctKWlB4kH0Bi3u1Zoldl4S1sVL48KwLxQ86bszz9
+	LwyYWHwSerRcEXsvEvEKzLABOFVYqKI5Y9nOWi7ttWWbWjqpuzt1vo/NvsYyHg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com
+Subject: Re: [PATCH net-next v2 1/2] ipv6: stamp the default route node with a fresh serial on link failure
+Date: Thu, 10 Dec 2026 09:31:43 +0100
+Message-ID: <20261210083143.85872-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179687483346.3148.17680599486416040956@kernel.org>
+References: <6b9d3777898764fe065d87be4aeb42e89dcd4b32.1796737684.git.ralf@mandelbit.com> <179687483346.3148.17680599486416040956@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,85 +82,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlQsz5fCQzKnyh
 
-From e4e7d000e505b69fb3da4aa69bdd54fc579793b9 Mon Sep 17 00:00:00 2001
-From: zhuorao yang <alex000young@gmail.com>
-Date: Thu, 10 Dec 2026 15:55:58 +0800
-Subject: [PATCH net v3] net: ipv4: reject invalid fragment ranges
+On Thu, 10 Dec 2026 03:53:53 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Does taking tb6_lock and allocating a new serial on every call turn
+> these error paths into a contention point?
+>
 
-inet_frag_queue_insert() assumes offset is smaller than end when it
-inserts a fragment into the interval tree. nf_ct_frag6_queue() can
-violate that assumption for an unclipped IPv6 skb.
+As on v1 [1]: the section under tb6_lock is a single node update, and
+netlink routes do not carry RTF_DEFAULT (in practice only RA default
+routes do), so this takes an RA default route over a tunnel and a peer
+keeping its error count up. Skipping the update for a dst that is
+already older than its node's serial needs the per-dst serials of the
+follow-up series, where I'll add it.
 
-The shared helper now rejects end <=3D offset before insertion. However,
-pskb_trim_rcsum() does not fail when an skb holds less data than the
-claimed fragment range, so a short skb can still be queued while its
-metadata describes bytes that are not present.
+[1] https://lore.kernel.org/netdev/20261206102204.190695-1-ralf@mandelbit.com/
 
-Validate the fragment range and the length remaining after pulling the
-fragment header before adding the skb to the defrag queue.
-
-Fixes: c23f35d19db3 ("net: IP defrag: encapsulate rbtree defrag code into cal=
-lable functions")
-Signed-off-by: zhuorao yang <alex000young@gmail.com>
----
-Changes in v3:
-- Rebase onto the current net branch at f19082084d60.
-- No functional change from v2.
-- Link to v2: https://lore.kernel.org/all/a418afbc8b6a4cf38a39297bd2bec529@ke=
-rnelpatch.local/
-- Link to v1: https://lore.kernel.org/all/20261201031146.56825-1-alex000young=
-@gmail.com/
-
- net/ipv4/inet_fragment.c                | 3 +++
- net/ipv6/netfilter/nf_conntrack_reasm.c | 9 +++++++++
- 2 files changed, 12 insertions(+)
-
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index f330d0a39823..9f3b632f5753 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -444,6 +444,9 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, str=
-uct sk_buff *skb,
- {
- 	struct sk_buff *last =3D q->fragments_tail;
-=20
-+	if (end <=3D offset)
-+		return IPFRAG_OVERLAP;
-+
- 	/* The reassembled skb keeps the first fragment's secpath. */
- 	if (last && !secpath_equal(last, skb))
- 		return IPFRAG_MIXED_SECPATH;
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_=
-conntrack_reasm.c
-index f25ff2a12a82..cc8680154900 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -188,6 +188,11 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, stru=
-ct sk_buff *skb,
- 	end =3D offset + (payload_len -
- 			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
-=20
-+	if (end <=3D offset) {
-+		pr_debug("invalid fragment range.\n");
-+		return -EINVAL;
-+	}
-+
- 	if ((unsigned int)end > IPV6_MAXPLEN) {
- 		pr_debug("offset is too large.\n");
- 		return -EINVAL;
-@@ -244,6 +249,10 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, stru=
-ct sk_buff *skb,
- 		pr_debug("queue: message is too short.\n");
- 		goto err;
- 	}
-+	if (skb->len < end - offset) {
-+		pr_debug("queue: fragment data is too short.\n");
-+		goto err;
-+	}
- 	if (pskb_trim_rcsum(skb, end - offset)) {
- 		pr_debug("Can't trim\n");
- 		goto err;
---=20
-2.56.0
-
+-- 
+Ralf Lici
+Mandelbit Srl
