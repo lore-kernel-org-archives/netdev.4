@@ -1,61 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917215;
-	b=XvhOdEqYwItF3mS5BL3st3nz4CDsCHXRnER4Ic91Ht1P0f4P4QrXnV8lEvkn39QEYgZD
-	 5skrp2pfP3WL22SuThPg1+KPuybQ1pIho7XSiyf378zSu+6oyL2k2TgROMKkT70l1kFWc
-	 1xBjBOKdznQ1iMwB/bKMbnB9xDDp1gFICC2Y2i8D6pYHgyNJpO8wcHa5lnfD9bvB4kJnS
-	 MpPq9RhBfkUX8GXdS/oTrcObPcQFCkB29r2h4B+gCkfjklzw1NI6c5aHcmQLu37gR0vBW
-	 1RU4hXPyk4zF5r5KXjFacQrByv1PJ8HoE3mmxJafCftLZRJC8X2taetl0TYvepIZQwQ==
+	t=1796918111;
+	b=ZEHLyW45dG94ZcsNQDX3IByhtg2FKgXfU9KV7y9ZEe/PHnPRdI5xoM63ee2G7QgxOihP
+	 Sluq+wj9q1WI/XeSFUcNXvNhTFvY/ZS6reM1eIKUCCQWr61XUZ1P0aWPDwKF07iGV/mfY
+	 oysbc9RMoJe8LPtKDA8h6AuyDosqGcUpitx2XeOuIlMei4eTBLOov3nf3da264K9viXh3
+	 c9w1ToqafUvLy52lqld+B2V6aQ7IV1AZIvqqz4e23mi2KOpR1HRXUsKZiBhfO7WLSd7Py
+	 KewQ68jrvKmsXVL1ClDTQMOXhdT6OmMv/WpHUREnYmGiaSM0ulF47VNfuk4uKqJRzMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917215;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ggoHSLejfLKvy3SDiHurk6qbQyLdOjjNsU+6Rs57gII=;
-	b=H3lougFCdKTlyyl4DAaqWbEcRJmOukSw0jKxf8Bsc/bc+qVbTK+K+ghI8hSSg60yBXE6
-	 tG6pceiKr4Lpu7X2IvB5uM+cb6HHIyyVww/B4jmt/t6gzmlH7PIfBif2q20T3H5W3FuvP
-	 pfepaJJvGquaUglOXfMaX723r23KLAQsX+YMoANsPbmdGpDh12RfsJyEMhX5j+Y5mBFXQ
-	 4YeBUJERRzbEibbxqh9w2cpRzmjRSkOebmimAHG34mYbjfOZpmEGJRkwIklHN/JcsLZ57
-	 dwsDwbNJkOEBaM7p/6OYQilNz9pTz41eSzuNva4L3WaR3zUkoGEmutzVkQ8RUO/CMtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918111;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FQIpZgFtxBhrB74lINu/w9g2E28n68A/gZAgzg45B9U=;
+	b=tYVax9x7YiGBdWd+8jBao2/HxHf9GdtXVaC2o5iHNjFeTkjjt6x2j98RgMhmTolDgQlj
+	 CnXkoojV1+dsTDWHeycxC61vEI8j+Gu3p9RkJBlzPKxbNNPu9vhAX2w/R4ogGc4/fd3Tb
+	 nZX1aQCjBnZDwlXF/dXTzMAz3xOb1kevYYuw61jllO7OMxM97Sw6c0TwNAAAaToEI2GAt
+	 Xghf24UVHPTLRN6e4eZFjqYJ7maTnk/PUUNjTOwiMOaQAKEmk2NSwB81rZbX8SQLvztS3
+	 zjn44yFQs/7IFAu/k7dTe32M61Ozz3LB57fkulq7bR98puz3ZFAd5ZTuq1rnEFUtzFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bQVK/xJq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=M6jiC65X;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702DB60A260F;
-	Thu, 10 Dec 2026 15:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE31606A31D;
+	Thu, 10 Dec 2026 15:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CE31606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQVK/xJq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF6D1F00A04;
-	Thu, 10 Dec 2026 15:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917215;
-	bh=ggoHSLejfLKvy3SDiHurk6qbQyLdOjjNsU+6Rs57gII=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bQVK/xJqahiPyGpUr9HMy+rv651XFj5k+af0n3YNcBCAfKq78bmsNOQhL4WR2YnDE
-	 Ev2C0dVdBdUfHV4LGkHekhrksaDsEFi0VpQmrtWZpTe6tkkI7M+1ntPyMtpq8IrVC5
-	 FzRiiFBVZjlVe/opQ9Um1HYLyPSkhkHI/5hhHVEG9ZyfyxsVyQeZglQ0O1pXrinomD
-	 C5cZaZXDN+uj/kGCztjM+rMLjle4zOq2aX+xxrj1UjjjoQ43GLVwi75A0/OcOgNmZh
-	 zpx9uc+CXnT64p86zBeYPPg39ydTO3ymYeoKAggUG/vUoCQy9sicyQJT73yna+EwUu
-	 BdMBIQ2Agdc6Q==
-Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
- mtk_add_mac() fails
-From: netdev-bot+sashiko@kernel.org
-To: alexguo1023@gmail.com
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Thu, 10 Dec 2026 15:40:13 +0000
-Message-ID: <179691721395.3148.2873725317237593294@kernel.org>
-In-Reply-To: <179665778498.1183099.8246812044237467973@gmail.com>
-References: <179665778498.1183099.8246812044237467973@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=M6jiC65X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796918102; bh=C/RQ09cHtRsSzY7BqrmPa76+1s5wlphRg/iR4mJY9nY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=M6jiC65XINtDEKDGOBGHvR8x9Erh87H+WMHBoPek2Mg09hCaPTfUt63jC0D7Lx5/Q
+	 6IRPuAFs8Ay4Y5PFPGiTPClgeQBKh0m0d5DsWlvKsQCwHW0a/Y/tqHKBhpQInzV0Qj
+	 nQtA/KvL4G+oT1yTy4aY7sfHc17UtYVyhIixNiH78hITQf3I4RAJhFHVs1FBgpvMKe
+	 47qW3z6tz8s6pNRF65Hl4G6fkINc5RMIV1Xscn+9XMq1Gs+Jf0VVhQJCEcK588RpG7
+	 8vFmSs46z3zl8ECC55vO/ylh18BrwKasjItSCBkld3OrywiZCSBQXxgFyKoPruGmBc
+	 sBhz2l9yf8EAw==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 5279B44C0278;
+	Thu, 10 Dec 2026 16:55:00 +0100 (CET)
+Message-ID: <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
+Date: Thu, 10 Dec 2026 16:54:59 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,156 +56,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+ <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+ <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hello Matt,
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 0
+On 12/10/26 10:03, Matthieu Baerts wrote:
+> ============================== 8< ==============================
+> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
+> + tc filter show dev veth1 ingress pref 1
+> filter protocol ip flower chain 0
+> filter protocol ip flower chain 0 handle 0x65
+>    eth_type ipv4
+>    ip_proto udp
+>    dst_port 2152
+>    skip_hw
+>    not_in_hw
+>          action order 1: gact action drop
+>           random type none pass val 0
+>           index 1 ref 1 bind 1
+> ============================== 8< ==============================
+> 
+> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
+> matching "gtpu_teid 256/0xf00"
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I think the test skips because the CI kernel does not have Todd's 
+patchset, while the CI tc has it. PSP v4 is in changes-requested, and 
+all the CI branches with my v4 were built without it, up to 
+net-next-2026-12-10--09-00.
 
-- [High] The patch now frees the net_devices of earlier MACs when a later
-  mtk_add_mac() fails, for example on nvmem -EPROBE_DEFER.
-- [High] The patch only unregisters the per-MAC netdevice notifiers when
-  mtk_add_mac() fails.
+Here is a repo with both sets of iproute2 patches, conflicts resolved:
 
---
+Just created a repo with both sets of iproute2 patches with conflicts 
+resolved:
 
-net: ethernet: mtk_eth_soc: Free netdevs when mtk_add_mac() fails
+https://github.com/acassen/iproute2-next/tree/flower-gtpu-teid-v2-psp
 
-This commit makes the -EPROBE_DEFER exit in mtk_add_mac() go through the
-free_netdev label and clears eth->netdev[id] and eth->mac[id] there. It
-also changes mtk_probe() to jump to err_unreg_netdev when mtk_add_mac()
-fails. As a result, MACs added earlier have their notifiers unregistered
-and their net_devices freed.
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 6c8b039fad415..cfe75cfce5536 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+my patches alone are here:
 
-[ ... ]
+https://lore.kernel.org/netdev/20261209160948.275391-1-acassen@corp.free.fr/
 
-> @@ -5294,7 +5296,7 @@ static int mtk_probe(struct platform_device *pdev)
->  		err = mtk_add_mac(eth, mac_np);
->  		if (err) {
->  			of_node_put(mac_np);
-> -			goto err_deinit_hw;
-> +			goto err_unreg_netdev;
->  		}
->  	}
+Tell me if I can do something else.
 
-[Severity: High]
-Can the phylink instances of the earlier MACs still use their net_devices
-after this path frees them?
-
-Each successful mtk_add_mac() creates a phylink that points into the
-net_device private area:
-
-mtk_add_mac()
-    phylink = phylink_create(&mac->phylink_config,
-                             of_fwnode_handle(mac->of_node),
-                             phy_mode, mac_ops);
-
-phylink_create() stores pl->config = config and
-pl->netdev = to_net_dev(config->dev). If the MAC node has an sfp phandle,
-phylink_register_sfp()->sfp_bus_add_upstream() also registers pl as the
-SFP bus upstream.
-
-I couldn't find a phylink_destroy() call anywhere under
-drivers/net/ethernet/mediatek/. Before this patch, the earlier net_devices
-were leaked on this path, so the stale pl still pointed at valid memory.
-
-Now take the case where MAC A is added and MAC B gets -EPROBE_DEFER from
-of_get_ethdev_address():
-
-mtk_probe()
-  goto err_unreg_netdev
-    mtk_unreg_dev()          /* only unregisters the notifier */
-    mtk_free_dev()
-      free_netdev(MAC A)     /* phylink_config freed, pl still live */
-
-If the SFP cage binds after this, sfp_register_socket()->sfp_register_bus()
-calls the upstream link_down and attach ops on the stale pl. Then
-phylink_sfp_attach() does:
-
-    pl->netdev->sfp_bus = bus;
-
-That write lands in the freed net_device. If the cage is already
-registered, the SFP state machine callbacks run asynchronously and would
-also read pl->config and pl->netdev.
-
-The commit message says the later cleanup steps on this path are no-ops,
-but it doesn't mention phylink. Should each MAC's phylink be destroyed
-with phylink_destroy(mac->phylink) before free_netdev()? That could go in
-mtk_free_dev() or in the mtk_add_mac() unwind.
-
-[ ... ]
-
-> @@ -5397,7 +5399,6 @@ static int mtk_probe(struct platform_device *pdev)
->  	mtk_mdio_cleanup(eth);
->  err_free_dev:
->  	mtk_free_dev(eth);
-> -err_deinit_hw:
->  	mtk_hw_deinit(eth);
->  err_wed_exit:
->  	mtk_wed_exit();
-
-[Severity: High]
-The commit message says the netdevice notifiers of earlier MACs are never
-unregistered, even though their private area gets freed. Is the same
-problem still reachable from the other gotos to err_free_dev in
-mtk_probe()?
-
-On MTK_QDMA SoCs, every MAC added by the loop has already done:
-
-mtk_add_mac()
-    register_netdevice_notifier(&mac->device_notifier);
-
-These later failures jump straight to err_free_dev and skip
-mtk_unreg_dev():
-
-mtk_probe() {
-    ...
-		err = devm_request_irq(eth->dev, eth->irq[MTK_FE_IRQ_TX],
-				       mtk_handle_irq_tx, 0,
-				       dev_name(eth->dev), eth);
-		if (err)
-			goto err_free_dev;
-    ...
-	if (err)
-		goto err_free_dev;
-
-	/* No MT7628/88 support yet */
-	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-		err = mtk_mdio_init(eth);
-		if (err)
-			goto err_free_dev;
-	}
-    ...
-}
-
-mtk_free_dev() then calls free_netdev() on each net_device while its
-notifier_block is still on netdev_chain. The only
-unregister_netdevice_notifier() call is in mtk_unreg_dev().
-
-mtk_mdio_init() can return -EPROBE_DEFER from of_mdiobus_register(), for
-example when a PHY reset GPIO or a reset controller isn't ready yet. So
-this also looks reachable on an ordinary probe deferral. The next netdev
-event or register_netdevice_notifier() call, including the one on
-re-probe, would walk through the freed notifier_block.
-
-mtk_unreg_dev() already skips unregister_netdev() for netdevs that are not
-registered. Could these error paths also go through notifier
-unregistration?
-
-The mtk_mdio_init() failure case would need a label that skips
-mtk_mdio_cleanup(), because mii_bus is allocated but not registered at
-that point.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179665778498.1183099.8246812044237467973%40gmail.com
+Alex
