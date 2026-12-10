@@ -1,102 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862953;
-	b=Lu0pQdskXiCzhkxNm9gnTj5wRbgR8NYxJFdqd4x+mFJnh13EiCdJ2lyx/Owl5xuQtBDl
-	 HtykNobk5qEwHtYpzTIAdq3SMb/S3ZhYcGCUhDNtDGy+om9MR+pWvp2gUf7h/vxRdLItA
-	 9VaZYPxuhntiA16dFW2FKmBvGzDbpX8KiJTZ3t7xhgeX+kR54053EXcQoB+TuuQGrcp+z
-	 MBTnAaq+qnK+hhnnQSSSU4OIGd2MXCnyBQtn3mbYK8KQ3hs6Ag8jl6vECLfN8ubCiIVoS
-	 76RhhBgnJndhWpvCyQGOmSGYpP5Z3XJ72Daze3vqt8ltfKpMqqm6l2QdRRAHKSfrdCQ==
+	t=1796863024;
+	b=XHUPqpZw6e0L4WWKcYR4S4EOrQ8iBB1ZvYcPp1qfCejVOWNvuRZwrYCAuocmuFbQ3STT
+	 ZU3mzMXlaem3/0XLWhAOLsgBzhqZNzgF4drvi/w0uw9aKpeZ3dlYeZQgEsl9BC6C0l5GF
+	 FoRPPCskGzqDyz2y9OKIGltIGLLsFNotA25+RFPmVpLlWJWGBHKEFIwnBAf2tLjJhM7LN
+	 OYPQW3nE1vTsr28iVCq1mg9VbFfYC0lVtLw/IzFYtldl7fKbF6G3g6tFiLqTgW5qwZi/t
+	 rkbRtC/tmBrdAJ3WQg6aUKo/nyL4swR2Uq4k1tJlSUY6HCuqMUPbzXQOxhHf0gVlW/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m7h8Nxln7PaEFp5ulyFB4dIUw2sHkVTSmt9ARyvUcis=;
-	b=jeopTQaPiC6KXOQyIB8D70skFNL6fvMo6oHNspKuaHQpFyOfs/ZviDq72Bb5ThMsW8vg
-	 bSem37kXCTpJ4tw0+0ohE3bPW+O5obaDtbA7Ie87595/dxUNPRxj2QyrpUZjfchSkc9gz
-	 WCTTZEJCIbmKUbH4JarKzlM31zkSN7hxmpbZL0qNSzKeR47kWPglFOuMePoBCj0FGTb4t
-	 UHxcUtmynvRiCBmhhsOg/Y9O0EKSRqRYKv5et9+Yc1lxkqnYDARuk0bB1bebXwDgA26zV
-	 OqgYtBEmq0eEP/WYg2phcPSKpVVZUdLH+rdIdKBL70g1Wv1LMQwjk6xp0ICbUg2iA2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863024;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=wCcMxbdQKFqPDLnPQxsFWC4/pSrmiSuTeHJj8urvW+s=;
+	b=tH37Ob4GP1faA4d0shL++TrBSmLFlAma4uy8+9p6HsTT3MLjYCRAYJpk/GgeqhW2bUex
+	 Lqf2VTDGYSPRHg5fKynVJCmXbcQJwrWAayWbRotCUXdQ18T+1v7bne6EcZU2JX7oxRa7R
+	 Emo8RN2VTOrm8v6xnrMAFXAVlQ6kuAnBPfbZ1wxUqDWvN4ZG3e/f5Feljq89yz4ys+ZSq
+	 0irzvssw6mbKm+oMoFws8BxEBdhzuyxHBfouJtMmibppL6oMeVSxS8R7ZogsOlJh5hQaQ
+	 rBpVRjvYCw2jy4+xxNDEZ09mNYsPHtpfka9il6RjyNfq2T49dB1pcumYN5ri5ZQluag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LgKk8nPd;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YOtFWJaK;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144BB606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144BB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E189606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E189606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LgKk8nPd
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0481b35c9so11339395ad.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 16:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796862951; x=1797467751; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m7h8Nxln7PaEFp5ulyFB4dIUw2sHkVTSmt9ARyvUcis=;
-        b=LgKk8nPdESMgQAzikAmWp8/vR0cqlq87jCLmPW8Q1IKQeZ+6oHCFUQTD3Qb2u2R+GF
-         OV+z+Enl1PaYnHoeiH3Aj3uU24OqPja2Px6Q1+LGjkXBPuvBc3tctXazi0sma5R/65zg
-         fnshGCNlSb1/QR7qQjyJj3R6dhk/6jK1VYvuUCfHCeunFGUcWybIuCrbm+p+40wNosj5
-         LfWv+dUSM6n0uYJ23MwuuSP3+PSh600mZ8+mGNq7ayh2IDA+HopAFCeBWQQxX9ZQyy+s
-         QO5iGYVuSFX1Y/aFDANmabm96/MKapvGKg42SiWZENY8dQM/k3lHZtttgGNqNkkZFQBY
-         v9fw==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YOtFWJaK
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so929273b3a.1
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 16:37:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862951; x=1797467751;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m7h8Nxln7PaEFp5ulyFB4dIUw2sHkVTSmt9ARyvUcis=;
-        b=urBODvwwckjml0EQikTIJ0MrsSbmodJE4xs9pvCoouSXizmKv1w1/fBnxY6To9EACc
-         +LG4gqicv2fto9aXsLaFBpmKvHTxCDZiN0m8RO6BIf49vNbk6tNogIw8vKsWJdZRKhY+
-         koEzk41T9S+bXroR4apcHNqc+7r7AsM2t8yW+DXTEXhox+z2xFYv6jIjlPW1ONELXcfv
-         Xg1h/BkMPXPE9ZTG7T5nuIRiUGeTSCZkm3uNadTkbgPGsiGzpeRu9lHtgCcqAyDb/3vB
-         6EPaIDbKBw+sbbbxAeTofsQL9q+WuSe+sPmCAfjA4oosCo7Vvb5G4X2UUcsirCizsau7
-         UIBg==
-X-Gm-Message-State: AB4q+uFy6jf6jssMqr5OER1FTzYYKwUK3cQorYDQuB35yKP4VSMUixB4
-	cSygXDStfzjvISgHd6ORcAhtKmReHSgN8T+gA31bTRMeYjcFWY/j44RC5jxhgSuGoNRhqbHrta/
-	gxbymlCg=
-X-Gm-Gg: AZFdTZcyOV99ltnNDlwLhMyx7lI6GG+Vpn7ETJVP21tuHUgRTCOaYuGwTOnH9pOrxOP
-	RYs8uaadmPo85plNf9tQCjfpBC1NRLNlrOSsAWcTxWRDX7Kw2e7k50ABxCwXhPx2FfZ7KR7jCrv
-	KfCJI4KFFNfisy248VCwmtK9qu+X38HK/uwao02TaO2R3W6A5koPA/nQq4mZ/AD3gZYKJ0FQvXd
-	zjuIWBzhvVnBcu+rBf36pB/QzQUTARRh5uMWiYnMwCQNZAaPXcGaelaqsMWbKsjzwvrlj/H8xNn
-	kb/JnqLWZBQwfd4nYJSp7aD3KJ9m5Rqurr0YUdtpOs8nqtiijUb29GYIiWocSYbQU9x01w/VQrl
-	nhW4I/FR8SETky/7/OFuSfKcME8XRIVy08q1KTS2ExkRgr2S/se4ALowos3vQRKjMfkVa7/013A
-	FUosiWgX2IvRvw9Pmqym0xDIKz2jslWZ+W6DBTF9e5s3kMLkenhrmdkNCYMV2Nuqvh1vpNvgJIc
-	E7aIE0t99BrOF4WiBChou/CwjzRelCYfvIkSbVaet9pX3oHzvd0kZZR5VjQKpvmHFmxz1eOQMw7
-	3eILMfW6rcFK+TWD9MA+iVkpzqlPiQE3YFE+OCGd3Uns
-X-Received: by 2002:a17:902:f543:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f42c56b0afmr39831695ad.59.1796862951310;
-        Wed, 09 Dec 2026 16:35:51 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:71::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5872sm26550495ad.25.2026.12.09.16.35.50
+        d=1e100.net; s=20260707; t=1796863023; x=1797467823;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wCcMxbdQKFqPDLnPQxsFWC4/pSrmiSuTeHJj8urvW+s=;
+        b=Fhzu8qOWyNIa+q/InEdEnAEJ15+x4YeCiETN7UwB7LJtOqHool7srM23PsdgGeezQK
+         CD7OfbVK+IEYsOWAGqQ6gZaPXgECdzd3gOgMRyUHM13CMx1t30USd88pgtVAzps+v0ms
+         D08jZp6+mVous0UsdI82H6OmaFhtyNqPh6mPqIakZhmGpguTLNOP73JPNiWfovsWF/lc
+         3+QYzVBYJuGaNLqW5wM8ItvkYj2TWtuZ1XG7UphkEkEpGJ0Jbtj7HGpfL4Ajs1hXA4D/
+         T7WIXFQlSQMqfSIpKbEI0wxmg1iUZGvGIINqrau5Sok/t2ZR7JXAvAOwL5c65g16iXOs
+         k/5g==
+X-Gm-Message-State: AB4q+uENxzMpbenG8QKEh/LIh5hUpWFcQp8r1OnTiHIJbcJvR2TaRMQa
+	apouOgbAW0X8OQxBXVg/tvfNVKQWzLcPJJRsh7oUAAcvqzxls+2XHirKxxM7EB/ntYp4JyHc402
+	UkdNj8eitCEfml2gyO8JFRVYu09BGx7ZUeYIpz4LPmGAyYu0so8GSi8XiNoKhXlUiIGYxCtfzx0
+	r/xB8sIYUxZ4N04tlJ/4kZ9SuwHod7XfncbPVq0DL2PWIZ7vwVfcT8rDGx5WOCo8nk55lQObnqp
+	HQpxeHkAIA=
+X-Gm-Gg: AZFdTZdmBNPbL8isd6SXUtoA4HG6epV+CqkQwKkNA5KdHogFZNnZtV9syEo5hC+nBCJ
+	QaRUHYR9dxmIS3erQ7fDlXUw8yOaGJVguEt14rk+1Mz5cYByrGmVJbddSOUHdH2G7iaYiMEVpsZ
+	NYKYkGieegUGKsFiGro9BaprCA7qV6+CpES8sn1ma/gr607WGWtsrRLGwmLl97sYbeHMp3akKPJ
+	7Z7Dq7xfix6EHvQDeFGnD0jw73vo5h1z21irH1YXn3B9qsfI7F5wX81DYsRdAKHgted7lqktSum
+	j5ltp5R8AJ57hYAHgIoAIPwA1SN4jDVhucOWMx8HoIBkXvEA4d844YCPKF5lLZJoZ7nwIaP+s1Z
+	hkjZNnRwieD0iu+D6KF01m/b1nxvkaKfVvhRcUe2Mh5ATIaWF/5IaO1oZDqk=
+X-Received: by 2002:a17:90b:56cd:b0:3b7:e5f4:2321 with SMTP id 98e67ed59e1d1-3b86f2f23b8mr4586052a91.19.1796863023155;
+        Wed, 09 Dec 2026 16:37:03 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8a04b66c6sm353950a91.4.2026.12.09.16.37.02
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 09 Dec 2026 16:37:03 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so2668103eec.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 16:37:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796863021; x=1797467821; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wCcMxbdQKFqPDLnPQxsFWC4/pSrmiSuTeHJj8urvW+s=;
+        b=YOtFWJaKJRsNx5UuR60npzkCP1zmyRN5z2b83ImpCjVx8vCwqccW2k5J5NAhIUlvYI
+         MKNhFSDvsT7JdhZQC+uGQQGJjiiOlthB4HcTtmzl8apa6dcsjrv0df53/YJznzP87Jq9
+         5AQbOzIJMo2QDYUzofi/1E3ZFbUO6RZ7lmX/Y=
+X-Received: by 2002:a05:7301:1446:b0:384:6487:b155 with SMTP id 5a478bee46e88-389bc37b382mr4330771eec.29.1796863021267;
+        Wed, 09 Dec 2026 16:37:01 -0800 (PST)
+X-Received: by 2002:a05:7301:1446:b0:384:6487:b155 with SMTP id 5a478bee46e88-389bc37b382mr4330752eec.29.1796863020610;
+        Wed, 09 Dec 2026 16:37:00 -0800 (PST)
+Received: from lvnvda3289.lvn.broadcom.net ([192.19.161.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm13042708eec.21.2026.12.09.16.36.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:35:50 -0800 (PST)
-From: Joe Damato <joe@dama.to>
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Breno Leitao <leitao@debian.org>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mohsin Bashir <hmohsin@meta.com>,
-	linux-kselftest@vger.kernel.org,
-	Joe Damato <joe@dama.to>
-Subject: [PATCH net-next v2 2/2] selftests: drv-net: netpoll_basic: check traffic still flows after netpoll
-Date: Wed,  9 Dec 2026 16:35:37 -0800
-Message-ID: <20261210003539.3106602-3-joe@dama.to>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261210003539.3106602-1-joe@dama.to>
-References: <20261210003539.3106602-1-joe@dama.to>
+        Wed, 09 Dec 2026 16:37:00 -0800 (PST)
+From: Michael Chan <michael.chan@broadcom.com>
+To: davem@davemloft.net
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	pavan.chebbi@broadcom.com,
+	andrew.gospodarek@broadcom.com
+Subject: [PATCH net-next v6 00/10] bnxt_en: Ring accounting fixes
+Date: Wed,  9 Dec 2026 16:35:42 -0800
+Message-ID: <20261210003552.3501459-1-michael.chan@broadcom.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,110 +110,104 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
-masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
-timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
-so the device stops receiving and its TX queue times out.
+The main purpose of this patchset is to fix ring accounting bugs
+specifically when FW is unable to reserve all the rings requested
+by the driver or when there are not enough MSI-X vectors.  This
+issue was first reported by Sashiko when reviewing the driver
+patches to support kTLS (patch #3 of 15):
 
-After the netconsole messages are sent, delete the netconsole target,
-wait longer than the usual TX watchdog timeout, then check that the
-device still receives traffic and that no TX queue timed out.
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260810051358.1244418-7-michael.chan@broadcom.com
 
-Signed-off-by: Joe Damato <joe@dama.to>
----
- .../selftests/drivers/net/netpoll_basic.py    | 46 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
+kTLS support requires the new MPC rings, so the patches touch
+the existing ring reservation logic and exposed the issues to
+Sashiko.  The issues are real but only likely to be hit with a
+large number of VFs, stressing the ring resources to the limit.
+These issues were not found in the lab or by users, so Jakub
+suggested splitting these out and posting them to net-next.
 
-diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-index 331cdf46edca..f6bdb5453646 100755
---- a/tools/testing/selftests/drivers/net/netpoll_basic.py
-+++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-@@ -12,11 +12,14 @@
-  sending netpoll messages (via netconsole) to trigger the poll.
- 
-  In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
-- so, the test passes, otherwise it will be skipped. This test is very dependent on
-- the driver and environment, given we are trying to trigger a tricky scenario.
-+ it was not, the test reports XFAIL. If it was, the test checks that the
-+ device still receives traffic and that no TX queue timed out once netpoll is
-+ idle. This test is very dependent on the driver and environment, given we are
-+ trying to trigger a tricky scenario.
- """
- 
- import errno
-+import glob
- import logging
- import os
- import random
-@@ -31,6 +34,7 @@ from lib.py import (
-     defer,
-     ethtool,
-     GenerateTraffic,
-+    ip,
-     ksft_exit,
-     ksft_pr,
-     ksft_run,
-@@ -62,6 +66,10 @@ MAPS: dict[str, int] = {}
- BPF_THREAD: Optional[threading.Thread] = None
- # Time bpftrace will be running in parallel.
- BPFTRACE_TIMEOUT: int = 10
-+# Longer than the 5 s TX watchdog timeout most drivers use
-+TX_WATCHDOG_WAIT: int = 6
-+# Minimum packets received once netpoll is idle
-+MIN_RX_PKTS: int = 1000
- 
- 
- def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
-@@ -330,6 +338,37 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
-         time.sleep(0.4)
- 
- 
-+def tx_timeout_count(ifname: str) -> int:
-+    """Sum the TX timeout counters of all TX queues"""
-+    count = 0
-+    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
-+        with open(path, "r", encoding="utf-8") as file:
-+            count += int(file.read())
-+    return count
-+
-+
-+def rx_packet_count(ifname: str) -> int:
-+    """Read the RX packet counter of the interface"""
-+    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
-+
-+
-+def check_traffic_flows(cfg: NetDrvEpEnv, ifname: str, tx_timeouts: int) -> None:
-+    """
-+    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
-+    masked after such a poll stops receiving once netpoll is idle, and its
-+    TX queue times out.
-+    """
-+    time.sleep(TX_WATCHDOG_WAIT)
-+    start = rx_packet_count(ifname)
-+    time.sleep(1)
-+    cfg.wait_hw_stats_settle()
-+    rx_pkts = rx_packet_count(ifname) - start
-+    if rx_pkts < MIN_RX_PKTS:
-+        raise KsftFailEx(f"Received {rx_pkts} packets after netpoll")
-+    if tx_timeout_count(ifname) != tx_timeouts:
-+        raise KsftFailEx("TX timeout after netpoll")
-+
-+
- def configure_network(ifname: str) -> None:
-     """Configure ring size and queue numbers"""
- 
-@@ -364,7 +403,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
- 
-     try:
-         traffic = GenerateTraffic(cfg)
-+        tx_timeouts = tx_timeout_count(ifname)
-         do_netpoll_flush_monitored(cfg, ifname, target_name)
-+        netcons_delete_target(target_name)
-+        check_traffic_flows(cfg, ifname, tx_timeouts)
-     finally:
-         if traffic:
-             traffic.stop()
+The patchset includes some refactoring and some related fixes
+in this code path.  The driver will now scale down the rings
+properly when FW is unable to reserve all the rings requested
+by the driver or when there are not enough MSI-X vectors.  The
+default RSS context is also reset if the RX rings have been
+reduced if needed.  Note that additional RSS contexts and
+n-tuple filters have similar problems if the RX rings are
+reduced and the fixes are deferred to a future patchset.
+
+Patch #7 is new and removes support for the obsolete NITRO A0,
+to make the fixes in patch #9 and #10 simpler.
+
+Patch #8 is new in v4 to refactor 2 helpers.
+
+Patch #10 is new in v5 to separate the MSI-X logic to a separate
+patch after this commit landed that modified the dynamic MSI-X
+logic:
+
+af449230bd8d ("bnxt_en: Don't keep MSI-X vectors added before FW reserves them")
+
+Patch #1 is new in v6 to address the high Sashiko issue:
+
+https://lore.kernel.org/netdev/179548624915.3135.3359343024461356242@kernel.org
+
+The patches were tested on 5750X and 5760X chips using production FW
+version 237.x.x.x.
+
+v6:
+Added a new patch #1 to address the lockless read of bp->irq_tbl in
+bnxt_ulp_start().
+Keep the existing behavior of returning -ENOSPC when dynamic MSI-X
+vectors cannot grow.
+
+v5:
+Added a new patch #10 to handle MSI-X separately.
+Fixed 2 Sashiko reported issues in patch #2 and #9 (fixed in #10)
+
+https://lore.kernel.org/netdev/20261120012921.2537903-1-michael.chan@broadcom.com/
+
+v4:
+Improved patch #2 to fix a possible NULL bp->irq_tbl issue reported
+by Sashiko.
+Added a new patch #8 to fix the ring trimming issue in patch #9
+reported by Sashiko.
+
+https://lore.kernel.org/netdev/20261016064427.496944-1-michael.chan@broadcom.com/
+
+v3:
+Split from the original -net patchset (patchs 1 to 6)
+Updated to address some more Sashiko comments.
+Added the new patch #7 to remove NITRO A0.
+
+https://lore.kernel.org/netdev/20261012220827.340998-1-michael.chan@broadcom.com/
+
+v2:
+Updated to address some Sashiko comments.
+
+https://lore.kernel.org/netdev/20260928041712.3467803-1-michael.chan@broadcom.com/
+
+v1:
+https://lore.kernel.org/netdev/20260831024342.2161156-1-michael.chan@broadcom.com/
+
+Michael Chan (10):
+  bnxt_en: Fix lockless read of bp->irq_tbl in bnxt_ulp_start()
+  bnxt_en: Clear bp->total_irqs when disabling IRQs
+  bnxt_en: Fix bnxt_reinit_features() when irq_re_init is true
+  bnxt_en: Refactor RSS table check logic
+  bnxt_en: Refactor IRQs required logic
+  bnxt_en: Reinit IRQ when configuring LRO/GRO/HDS
+  bnxt_en: Remove support for the old NITRO A0 chip
+  bnxt_en: Refactor bnxt_num_cp_to_tx()/bnxt_num_tx_to_cp() helpers
+  bnxt_en: Fix ring accounting/validation when rings are constrained by
+    FW
+  bnxt_en: Fix ring accounting/validation when IRQs are constrained
+
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c     | 547 +++++++++---------
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h     |  20 +-
+ .../net/ethernet/broadcom/bnxt/bnxt_ethtool.c |  22 +-
+ drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c |  26 +-
+ 4 files changed, 316 insertions(+), 299 deletions(-)
+
 -- 
-2.53.1-Meta
+2.51.0
 
