@@ -1,104 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895013;
-	b=q0e+R19PE9M98jr4coOWzSxvIxzVptRADpc/qzbRUb7lzzLTM1pVlFQVjpRG7leXAnjL
-	 Epcyl7MFZvpCL5BUEhhZZChOacVSPpQTwt9TC1y+McXaAbjEQXYqASWFbRFrD1YA11+Xo
-	 cPAAD6SRtajKqo/k9KTpJdXU0MEHqh4kLW3a2Zp+oejfVKYHldBevly+bfQG7l9OuweIE
-	 fAE+/sYfgRqP+Z0tKY+kUMpg8PWQRgp3/uLFC4wGOvIHRnPzvqO3GqrfFIaPH+wGy0B9p
-	 INnFksG4Ks3pZfoCQqXc+VXuxPy7T1Ux+AA6kXIeBcLgLH4A+ZYdUTej1MPdOhyMyfA==
+	t=1796895047;
+	b=fIOmyL2z05DklKOCgqhYpWhH5jA0FGnKNsPtCfOTF0PnoyopGkr+zTf689ote8yuGqaO
+	 XqLks8YQzlepirSWhfL6+/gO/pEePA4z5DPxbJltYEV674IQ53sOfJtGzoMp8seCFnSno
+	 MUbHTjLfU4V2Lz4qioHPwRedZxA85o+91aPl+12Y6F2IZt8M5C2ROKQcIXCFspOvMdjJC
+	 2weRrNmSppujbl0ZhbIClZ4S3PaCTqRUl1e8/Czk7y6t7N2kSERpPZaRKDdQ8rd4Xk6Xl
+	 l3wOfcTcSnIF8figO/XyyyonkUTLc+5KsGqOEULM/lJIFDrTVSXd7f2e0zk85WWI0FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
-	b=E26vjioRH2tzvOjBq07o5AHlBVfwSd9UiZHr+ZHzCktbRup0rcKvXEyCLeWJFSTaPPcn
-	 V11DSxArMBe5IUo+6DDqBi82O8shHvassTpkVCCyTTEgLRb2k4BlKpXc34wmrVrM1yTQB
-	 g3zSUyUznbhWHBy3JAfsi7kxX45YOm5HCghZTx+ku3Zgibj7xOuxm0z5XrN7a4sugyGYJ
-	 IWGe/dFvqlTzNB9AKumhKeZfzx4ZQfj901vUgE8ftVwCSqdHCjwkjvlN6w+Gf3AAV3faB
-	 zW0vfePZ/D74XOiN6LgK0xm7m85FSOhAhWVExO34O5fRMxpgAeTxUvUxz7UUekj7xzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895047;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hFC14e/39j4E52R7Bhz6IE8lADW8WIHQXIwN79vMpvM=;
+	b=MEQQfUksQfb2Km4JMdGgUaGZN0+7o0b60mgJX8eqmQfvUfx49B/yJ1LqL3Um1uVKEu7N
+	 k5h6vo8tHGMFLFozersBr+Exx8uBVii6v/KMPJUJyYc6XWLu/y0oWGsKzNqY7nFMg7XS/
+	 4U3F+oCaY4tOUkbgCRXGyiEBoEML7HCWHCDLyUszjdvFvvJvSDnJUSVoCZigvwaAr9ubn
+	 RQcpKn848eqMVE9BgVXp6DoAqM45eSs+7SmqRAXeZmoEGoCSc3Lx0XBkCY6b3ik7UfXx9
+	 5NsSuQoDw2oiejUzJSmji8BKpiQtt2h8eVMtzI9RcGiGWYwj0CjsrIEX9VWGmWz/1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAd3LDP9;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NuYf/YLF";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85874606A330
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85874606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA32606A686;
+	Thu, 10 Dec 2026 09:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAd3LDP9
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1114415f8f.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:30:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796895011; x=1797499811; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
-        b=qAd3LDP9QQ1O2t7355H8eC5Y5egY5qKcgQ4eAo+qL57ljQYvq7aXBTpcwKefa/LPTD
-         KTlioP5LjUphNftZsw2EkYcAA2FZfoic2/BXs598qBh9V51Ew/TutNtp0abSOpZcC1Qf
-         iwMfWPppeq4N3z+x42df8ERzaDx0c8j5+GpOiqtf2s91p0q4D4klGbw1ECBBMqw6ja5l
-         /IkyWJ8ZZ8Zi46PIPo+0eWZa99yW5kQ2sujOSs/1hdLlxnRTXUE731yGyApBJzWXwU5x
-         aNcRgXjf0ov42dyy+bI+uJtb6PEZcflff1wxEBn7wMnel38goZ+Y8V6QCuNruXP1R7/A
-         Yqrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796895011; x=1797499811;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
-        b=pGX3rUPtD6+tyXqnG4CwfdT+g7X/qlcdDZElL4iNY+boV+QuhIklrITEMMPeoT3H8D
-         Pj0vIFIsdAI7tM0BEVadWsEeOq7yD2ThDSRcKEvABluG6IDtzAkTme2IVQ/jadwO3EgQ
-         kpA7NbNCqgN28QPG7/f/BpUtxX/EPQhA/xit1nF8COAXcx3b7/V/NNJY6Y3q6u7SZ29P
-         hXpiySnoCU3/N8hJITZkYewj4J8Xk/Xvd1od+ZwIP9jzDfh+pi/LDjRgH2L5SmfUmAjq
-         mU6X5wHaDnPMRnTazD7IK8TlA1X7v9jTDF+FJ1uzTwUSfQ9t0xakGUWf8QmpsJH2Ws2i
-         j9Ww==
-X-Forwarded-Encrypted: i=1; AL+hErG1LnasupINtPAdIR4BlvBy0BKKoj0t3Oz2e+Xa7W4JkmLPmEVEuiInOtWH9tlsx3K1LWbX99Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHENCrQQMd14FzOhqSe0Y87YgMB2o8NwXanl/XpacjUY0AXbqdR
-	Utx7KldJGkxTtUVE57l4zMtHBm1KR6glJHUOs8yHJE3wg42Y6keNz3sk
-X-Gm-Gg: AZFdTZdeb7v5/CWVf2iJ+EuTWHj0XRoDPNIWuq0lZwfcgE0DC0rl4eP0xRx1DufbmMl
-	2wsF8orGx6L1n0yk1WU4+dHVcyNrIYH9HS4eq5sinXjUsftc76qKhH7/tMiQqUZcTpGhPiO8/FD
-	ZtpF1G4/PbPNYpG9wgteH9/ItHSsduYmFUQ/RhgvaHtMSElyo6ha4A2+x8c/PaJ04pJdFlkq6vS
-	g+uwx5/C838axpX8iVNs/ye4supuTMBHAsQeK4aO6fH73PhdIgd07o8rCRMVl/8n6wuUqHbyopc
-	cywWH0v8C/pSrtkbbZ2TW86SZEAdEDdM/heIOBCzFVBU7kQ5MRhld/VguIJa/yVGCqafyGCtZxr
-	F9RPrBu2ZEPwRK3AKjgO1yp5zF082iKQKYIMV4HQlQSGCxUNZjG3O+N4ULmtIANkldS206Dwu+7
-	A9j4YxBe58pKdmtfgoor/RRKLY0b97mpIafsYM7j5B23ZWGs7S4sR+wKSKqBGvUNLE8ZkKOcsDk
-	WPeFHD+PllSuQtWy3W+Zo1FKpIGhr6v7qmSzZ8efgsJIoJgoymSo0hQ5kriM+6YcFpOiHVkhix0
-	GAJ15XueiyyPwPodREtqMAV3CYzoFpk8c5B/o5AiRJkdfoT3/FNFUYAsEz+U5keZpw==
-X-Received: by 2002:a05:6000:4509:b0:4dd:f692:abfa with SMTP id ffacd0b85a97d-4e03fc98d1dmr6506491f8f.7.1796895010732;
-        Thu, 10 Dec 2026 01:30:10 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm6626168f8f.15.2026.12.10.01.30.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:30:10 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:30:08 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
- size
-Message-ID: <20261210093008.759315d3@pumpkin>
-In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-3-usama.arif@linux.dev>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuYf/YLF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59EB31F0092B;
+	Thu, 10 Dec 2026 09:30:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895047;
+	bh=hFC14e/39j4E52R7Bhz6IE8lADW8WIHQXIwN79vMpvM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NuYf/YLF2swB1tijJpxykOAcrwHbXChPs0uBPcOTrM0E4PaOYSrwf+RtjpggB5WB1
+	 d0vVYIzJCCUKsRD24DT7BNLPOdy9r4dDVH0Cx9JN8TFA9oDO4HdMg179iPjjrISZn0
+	 cXbmU4SzpMjYC1+iiIamLUe4Ss9Q58CYnO5Yxln57VMr3MN2UXwRLC1ysH7EHiFrF2
+	 njZC/Q2hK9FZyd7FuGUz7VYkgM6FAq7uyiLBPCgpaM25qebTnbTHra4Aei/twDpvlw
+	 H0N9rE+KxOgUoYettHlT4bl/LZLlOEt37OmJsrTAxnf29xk77r0D+KGbDSfUQtbF4x
+	 9UOdeE7iPhcAg==
+Subject: Re: [PATCH net-next V3 6/7] net: enetc: add i.MX952 ENETC support
+From: netdev-bot+sashiko@kernel.org
+To: xiaoning.wang@oss.nxp.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, daniel.baluta@oss.nxp.com,
+ frieder.schrempf@kontron.de, wei.fang@nxp.com, robh@kernel.org,
+ claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ xiaoning.wang@nxp.com
+Date: Thu, 10 Dec 2026 09:30:45 +0000
+Message-ID: <179689504590.3148.564488611751627459@kernel.org>
+In-Reply-To: <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
+References: <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,201 +66,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Tue,  8 Dec 2026 14:23:33 -0800
-Usama Arif <usama.arif@linux.dev> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
-> that doesn't fit makes seq_read_iter() free it and try again with twice
-> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
-> smaller buffer it forces that overflow until the buffer has grown to
-> PAGE_SIZE.
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
 
-seq_printf() could try to allocate a larger buffer before calling
-vsnprintf() if there is unlikely to be enough space for the output.
-I'd guess that most seq_printf() output less than 80 chars, so maybe 100?
-Or make seq_printf() be a #define with a loop so that the real function
-can return -EAGAIN to request a retry of the write having allocated
-a larger buffer.
-Clearly the allocate can't sleep so you still need the outer retry as
-a fallback, but it will work most of the time.
-You might need a list of buffers - yes I know the code is complicated
-already.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 
-> Let the opener set the size of the first buffer and have sysfs ask for
-> PAGE_SIZE, so that the default can shrink without every sysfs read on
-> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
-> seq_preallocate(), the buffer is still allocated by the first read or
-> seek, so sysfs files that are opened only for writing, or never read,
-> don't pay for it.
-> 
-> Since the first allocation now uses m->size when it is set, clear it when
-> growing the buffer fails.  Otherwise the next read would retry the size
-> that just failed, even for a record that fits the default buffer, and
-> fail again where it used to start over at PAGE_SIZE.
+- [Medium] Coalescing values lose 1 us on every get/set round trip on
+  ENETC v4.6 (i.MX952).
 
-Aren't all reads of the same device likely to be the same length?
+Pre-existing issues:
+- [Medium] (Baseline decision: discard; pre-existing, medium severity.)
+  If the VF's mailbox query for the IP minor revision fails…
 
-David
+--
 
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> ---
->  fs/seq_file.c            | 32 ++++++++++++++++++++------------
->  fs/sysfs/file.c          | 10 ++++++++++
->  include/linux/seq_file.h | 15 +++++++++++++++
->  3 files changed, 45 insertions(+), 12 deletions(-)
-> 
-> diff --git a/fs/seq_file.c b/fs/seq_file.c
-> index a4644cdda7e646..f4acbb8f9f2d35 100644
-> --- a/fs/seq_file.c
-> +++ b/fs/seq_file.c
-> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
->  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
->  }
->  
-> +static char *seq_alloc_first_buf(struct seq_file *m)
-> +{
-> +	if (!m->size)
-> +		m->size = PAGE_SIZE;
-> +	m->buf = seq_buf_alloc(m->size);
-> +	return m->buf;
-> +}
-> +
->  /**
->   *	seq_open -	initialize sequential file
->   *	@file: file we initialize
-> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
->  	if (!offset)
->  		return 0;
->  
-> -	if (!m->buf) {
-> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
-> -		if (!m->buf)
-> -			return -ENOMEM;
-> -	}
-> +	if (!m->buf && !seq_alloc_first_buf(m))
-> +		return -ENOMEM;
->  	p = m->op->start(m, &m->index);
->  	while (p) {
->  		error = PTR_ERR(p);
-> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
->  	kvfree(m->buf);
->  	m->count = 0;
->  	m->buf = seq_buf_alloc(m->size <<= 1);
-> -	return !m->buf ? -ENOMEM : -EAGAIN;
-> +	if (!m->buf) {
-> +		m->size = 0;
-> +		return -ENOMEM;
-> +	}
-> +	return -EAGAIN;
->  }
->  
->  /**
-> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
->  	}
->  
->  	/* grab buffer if we didn't have one */
-> -	if (!m->buf) {
-> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
-> -		if (!m->buf)
-> -			goto Enomem;
-> -	}
-> +	if (!m->buf && !seq_alloc_first_buf(m))
-> +		goto Enomem;
->  	// something left in the buffer - copy it out first
->  	if (m->count) {
->  		n = copy_to_iter(m->buf + m->from, m->count, iter);
-> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
->  		kvfree(m->buf);
->  		m->count = 0;
->  		m->buf = seq_buf_alloc(m->size <<= 1);
-> -		if (!m->buf)
-> +		if (!m->buf) {
-> +			m->size = 0;
->  			goto Enomem;
-> +		}
->  		p = m->op->start(m, &m->index);
->  	}
->  	// EOF or an error
-> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
-> index 02b98c109bbd1b..52be3f93e02b40 100644
-> --- a/fs/sysfs/file.c
-> +++ b/fs/sysfs/file.c
-> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
->  	return 0;
->  }
->  
-> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
-> +{
-> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
-> +	return 0;
-> +}
-> +
->  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
->  				 size_t count, loff_t pos)
->  {
-> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
+net: enetc: add i.MX952 ENETC support
+
+This commit adds ENETC v4.6 (i.MX952) PF and VF driver data entries to
+enetc_info, using a 133 MHz system clock. It also extends
+enetc_get_phc_index_by_pdev() so that v4.6 finds the PTP timer at devfn 0.1.
+
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
+> index e3aa117d323d5..d0cfe30005e26 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+
+[ ... ]
+
+> @@ -3896,6 +3911,14 @@ static const struct enetc_platform_info enetc_info[] = {
+>  	  .dev_id = NXP_ENETC_VF_DEV_ID,
+>  	  .data = &enetc4_s32n79_vf_data,
+>  	},
+> +	{ .revision = ENETC_REV_4_6,
+> +	  .dev_id = NXP_ENETC_PF_DEV_ID,
+> +	  .data = &enetc4_6_pf_data,
+> +	},
+> +	{ .revision = ENETC_REV_4_6,
+> +	  .dev_id = NXP_ENETC_VF_DEV_ID,
+> +	  .data = &enetc4_6_vf_data,
+> +	},
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch. The VF
+can only reach this entry when the mailbox revision query succeeds.
+
+In enetc_vf_get_revision(), enetc_vf_get_ip_minor_revision() can fail. For
+example, the PF may not answer ENETC_MSG_GET_IP_MN, or dma_alloc_coherent()
+may fail. In that case the code falls back to:
+
+	si->revision = ENETC_REV_4_1;
+
+On i.MX952 that matches enetc4_vf_data (333 MHz) instead of enetc4_6_vf_data
+(133 MHz). Would the ICTT coalescing thresholds then be 2.5x longer than
+requested? Would enetc_get_phc_index_by_pdev() also look for the timer at
+PCI_DEVFN(24, 0) instead of PCI_DEVFN(0, 1)?
+
+The fallback comes from commit 72037f953a34 ("net: enetc: add VF-PF
+messaging support for IP minor revision query"). Before this patch it was
+the only way an i.MX952 VF could probe at all.
+
+A VF can't tell v4.6 from v4.1 without the PF's answer, since
+pdev->revision only carries the major version. Fixing this would probably
+mean changing the fallback design rather than this patch.
+
 >  };
 >  
->  static const struct kernfs_ops sysfs_file_kfops_ro = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  };
->  
-> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
->  };
->  
->  static const struct kernfs_ops sysfs_file_kfops_rw = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.write		= sysfs_kf_write,
->  };
-> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
->  };
->  
->  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.no_splice	= true,
->  };
-> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
->  };
->  
->  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.write		= sysfs_kf_write,
->  	.no_splice	= true,
-> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
-> index 834daff48b7da9..a74415e75214af 100644
-> --- a/include/linux/seq_file.h
-> +++ b/include/linux/seq_file.h
-> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
->  	}
->  }
->  
-> +/**
-> + * seq_set_initial_size - set the size of the first buffer
-> + * @m: the seq_file handle
-> + * @size: buffer size in bytes
-> + *
-> + * For ->show() methods that want at least @size bytes of buffer from the
-> + * start.  Call it from ->open().  The buffer is still allocated by the
-> + * first read or seek.  No effect once the buffer has been allocated.
-> + */
-> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
-> +{
-> +	if (!m->buf)
-> +		m->size = size;
-> +}
-> +
->  /**
->   * seq_setwidth - set padding width
->   * @m: the seq_file handle
+>  int enetc_get_driver_data(struct enetc_si *si)
 
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc_hw.h b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+> index 8e6a9d366d404..38c4ae69009e0 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
+
+[ ... ]
+
+> @@ -1049,6 +1050,7 @@ struct enetc_cbd {
+>  	u8 status_flags;
+>  };
+>  
+> +#define ENETC_CLK_133M		133333333ULL
+
+[Severity: Medium]
+Do the coalescing values survive a get/set round trip with this clock?
+ENETC_CLK_133M is not a whole number of MHz, and both conversion helpers
+truncate:
+
+static inline u32 enetc_cycles_to_usecs(u32 cycles, u64 clk_freq)
+{
+	return (u32)div_u64(cycles * 1000000ULL, clk_freq);
+}
+
+static inline u32 enetc_usecs_to_cycles(u32 usecs, u64 clk_freq)
+{
+	return (u32)div_u64(usecs * clk_freq, 1000000ULL);
+}
+
+gcd(133333333, 1000000) is 1, so usecs * clk_freq / 1000000 is never an
+integer for 1 <= usecs < 1000000. Converting back therefore always gives
+usecs - 1.
+
+For the default TX coalescing, enetc_init_si_rings_params() does:
+
+	priv->tx_ictt = enetc_usecs_to_cycles(600, priv->sysclk_freq);
+
+That gives 79999 cycles, and enetc_get_coalesce() then reports 599 us. Any
+value set with "ethtool -C <dev> tx-usecs N" also reads back as N - 1.
+
+__ethnl_set_coalesce() calls get_coalesce() first and then passes the whole
+struct to set_coalesce(). So if only rx-usecs is changed,
+enetc_set_coalesce() sees tx_coalesce_usecs = 599 and computes
+tx_ictt = 79866, which reaches this check:
+
+	changed = (ic_mode != priv->ic_mode) || (priv->tx_ictt != tx_ictt);
+
+Wouldn't changed be true here? That would restart a running interface
+through enetc_stop()/enetc_start() and store a TX threshold that is 1 us
+lower on every call. A manually set rx_ictt would drift the same way.
+
+The existing 333/400/500 MHz constants are whole MHz and convert exactly.
+Would using 133000000 fix this? Rounding in enetc_cycles_to_usecs() (for
+example with DIV_ROUND_CLOSEST or DIV_ROUND_UP) should also work.
+
+>  #define ENETC_CLK_333M		333000000ULL
+>  #define ENETC_CLK_400M		400000000ULL
+>  #define ENETC_CLK_500M		500000000ULL
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207092735.3028324-1-xiaoning.wang%40oss.nxp.com
