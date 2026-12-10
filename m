@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869832;
-	b=YmmijjRzuWpPgUkWD5Eq2u49AQCFaiYMQBl+xfkS235LEsw9kv3DyMqfBiWVbmw2+2l5
-	 x7YJ5EoBOCTodxqSTRVkE5zY+k/bfY/yBxO93T3OHHOibzaoBZSjnWmmGEawnv0KT4iPl
-	 RfDObvDkge/2pMdCQrfIWQySMung4cEySxpQPDsw8ejF3iMLNYJQQ8iqneTRsnS9xEKEA
-	 +WnldNjvstrhs4ShF2iULYJaJzpETEfOuChoAwmz5mCsyVkkamGxMmiC762OG7oGBYCHv
-	 qCFhH++ig+1/mhr98CASLCtObPtNtYMTt8KIzJYbmSkXKMx+vyNfZlQ5eXX1ADTrPXQ==
+	t=1796869829;
+	b=b1eEbzYHHL6CBscw1CkxcmQoo//iJsWdn/F9Omwo6nyEdxSCi19oEwBDZB+0rK89Imx/
+	 fx+TwYu2+oJOaQA9bYSvtSc7jGEGtY+xibIRI+fltCDaTaSWUAuDTjWcJLZhAKfjg8Yyc
+	 aLqXP1XICmJrUG4zhZ6eZ1jiqbyNdi7ejw+jAV79Lth5V8Wychulben+LhvtCi3bvraP4
+	 NlMdO6AvZ6rQW6edMFNLrIw7pciwvAvxRjm/EGL0RZLW2EQ4D7ykderuTRaMzpzD31Hql
+	 FFnlkMFSYx8csEP5gk41TcupCgz4eBQkhQKZsJSvnA2QhO3Djk77Z9vx4twq4/QJzlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869829;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=fv2vY4muuXzaqRLUJ6gFIyFB+SGvNVMhO6lFMKY12pY=;
-	b=TVLoNIXgwDFPwh5JZOfHEInPE6dai4/Xoc2r+ojI83DwO7pABl0lCyo5J5BWqgtJF+oF
-	 H6bZmssK0RLGgHDFIDofZLOGP6jMJSYZybl8mlSLEzfSZBusvVuswA2Mm7PwUUxO0J5Lb
-	 3VDx17Ec4V2+cpovt56ZQWFf0e1fR6CXEx04Kj3NtNmfMU4lc1k5etY3F8xJyZxODD813
-	 jQx7Na2tnWXHetgVWtIkZEz+PGSThIeZ+zI1btKUFgn69qOieB+kN19CF2E4p0O2iFSDz
-	 e1R9dt6ObC0upbMXih2uOGjlWOxyBhJAgnykt/bJj7qpLI9PnMXCM8/d40nDdqQ2zcA==
+	bh=FxA4eN46D68AAJ2EwrwPST2PojMSste1yjCyd9CR/1o=;
+	b=5eoWbn8UDse1iYlUfUMqE+3vrwy7ywj55vDwDXUn1ulDVB6yP7mag25dZibO5rv0eKVv
+	 ToadIAKzqUqMlmPmDaWUatxcFLTRMYK9AGc1VcEWSo9MwNiKG+yPyt2ZbiPlPhH8uORaD
+	 oMvP2icy8l42RmkWT3r1+KfXq88bIkAtq+/rG1nV93Ksndk+ReuSgFqNOkT+fuH1X5D4W
+	 6Srg595IwrwvnZ0jq8WgA2b/m9L+Onj1Z63z96wEgsZGJ7DNB1B1cjVsP6Vw2sohZn6NQ
+	 bIfHkssm214KyWerDSkUlKO6QX+Lep4uLIuTjTGSjq6jpJgcxT3wMpTes/usJteV3aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3Zt1mFK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJhq5rzY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0A2606A6B1
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F220560A262B;
+	Thu, 10 Dec 2026 02:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3Zt1mFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25941F00A10;
-	Thu, 10 Dec 2026 02:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJhq5rzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A279A1F00A22;
+	Thu, 10 Dec 2026 02:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869831;
-	bh=fv2vY4muuXzaqRLUJ6gFIyFB+SGvNVMhO6lFMKY12pY=;
+	s=k20260515; t=1796869828;
+	bh=FxA4eN46D68AAJ2EwrwPST2PojMSste1yjCyd9CR/1o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=G3Zt1mFKU63cWui4vtcNR4Z1fLeYeJMl3URk4eK/yQOGxKg3QyhTREXe9npumCq+m
-	 O8NhRLSyr2QYj+kIWq2A0M+epPpOyPIkqm73DnAtCKHKFMZLOhfHXip1SiU/WOhm8l
-	 y2cTuYfDh+hRGSThvf6v3fZzhIaq6mdd1jC9ZOLVX2gT8ovLaNZQNiLcFpJDOHNRFd
-	 +Mer+Pw8UqguEba2qhv6EZ6LZX+phG3sgFywk96iqqRjNGNjdlUPXxfqRnxz9IwfCF
-	 0K4W6lcmOAK5dtEhQNYTD18wDZbqoiVi/zG2Mmd6HBIfl9q9tea1zd8ARo/ZzTqUwB
-	 NUGZ3ZfHAKJ3A==
+	b=WJhq5rzYEQd49hDv+F5OfSHCZnT6TbkCBzbH6ehHSlMT6rmQ07Yf5RNLCHYRpLfAS
+	 yHsNSIwHJVpFO8TIXLpu2eRtI+UsBk9Qykzo8vxVoCeL8oga+gdPb9bNjchB4zXGW8
+	 8JZqpjbPdSwgmFiBFuCDQtel4GO/YHmUu9gaJZJ7PYJ7CM33IQH/VRoCbzEXGBFhAk
+	 OkHlBnaN9uU3XOwBqt2ObmPS+iLxwulDPYRQIzof5+t9SV21YTwKK6wIuXWWjiuESU
+	 CmwU91VZ7YRTc+tjDsqXMgpj9mQE9+29NHp6+q93+y5wXUL4WnQkDWKur/GEbxGBBU
+	 KzfoIM+RmPkBQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B18380AA5D;
-	Thu, 10 Dec 2026 02:30:31 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D01380AA5D;
+	Thu, 10 Dec 2026 02:30:28 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: use RCU_INIT_POINTER() to clear
- sk->sk_wq in
- sock_orphan()
+Subject: Re: [PATCH net] sfc: siena: use reset_work in
+ efx_siena_sriov_reset_vf_work()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686983015.2773679.14720572258045041431.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:30 +0000
-References: <20261204054709.1889367-1-zhangjiayi1014@gmail.com>
-In-Reply-To: <20261204054709.1889367-1-zhangjiayi1014@gmail.com>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- netdev@vger.kernel.org,
- syzbot+c2e012bd497ee37068b0@syzkaller.appspotmail.com,
- syzkaller-bugs@googlegroups.com
+ <179686982714.2773679.7764530277145467683.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:27 +0000
+References: <20261204031110.1758569-1-zihengw03@163.com>
+In-Reply-To: <20261204031110.1758569-1-zihengw03@163.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: alex.austin@amd.com, andy.moreton@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-net-drivers@amd.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 05:47:09 +0000 you wrote:
-> sk->sk_wq is an RCU pointer: sock_graft() sets it with
-> rcu_assign_pointer() and readers such as unix_write_space() load it with
-> rcu_dereference(), possibly while the socket is being closed. When an
-> AF_UNIX socket is closed while its peer frees skbs charged to it,
-> sock_orphan() clears the pointer with a plain store and KCSAN reports
-> (found by syzbot):
+On Fri,  4 Dec 2026 11:11:10 +0800 you wrote:
+> efx_siena_sriov_reset_vf_work() is initialized on vf->reset_work via
+> INIT_WORK(&vf->reset_work, efx_siena_sriov_reset_vf_work), but computes
+> vf using container_of(work, struct siena_vf, req) instead.
+> 
+> When the work item runs, container_of() computes a mis-offset struct
+> siena_vf pointer, causing vf->efx to read an unrelated field instead of
+> the real struct efx_nic pointer and triggering an invalid pointer
+> dereference and kernel oops in efx_siena_alloc_buffer().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] net: use RCU_INIT_POINTER() to clear sk->sk_wq in sock_orphan()
-    https://git.kernel.org/netdev/net-next/c/bb83216a2ba4
+  - [net] sfc: siena: use reset_work in efx_siena_sriov_reset_vf_work()
+    https://git.kernel.org/netdev/net-next/c/d2018cc95ec1
 
 You are awesome, thank you!
 -- 
