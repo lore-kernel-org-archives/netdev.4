@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895141;
-	b=08GwcLvxX378tYLrKei8PuAxVe3gBUiZyDRjWe7VCy6oaIpr9WBtWs1LyOoya7xVbzm7
-	 Gkx3yzKZpfzOAob3583Fcz/StJJPZaEhiYnosCJaXb1vFB55FFVfGXecimrdwBxMdh3hO
-	 84NIiuetfdwFD1hXOzRN6hP6UCNWMYbfeqZoDrUdthtNR6s8FOBc8LDautuNOeA7Hq4dC
-	 ioe0RIVHwlc/42m6Fk4wOZTf2pAHGGYpHv0c5e3aUbKdVRkVFDy0E0GuxSoa4ospYORfv
-	 2dezlOCsbBrmtzQV5me1Er/ds3CS778WpPPkl/WKIF16ht1/u/uIXSs80x+a1cUBhBg==
+	t=1796895139;
+	b=NBDWXmpv1OagvjlDDnyB/PwP6sKC0zE3KIxLnXLckjEsBCSvNIja5Pgl4xlj2d4MNdat
+	 dwrkLHgMDw3ayLPxsrQ6F3O20gbLPxIWlW7wL6fktswZ9+uDse+1o+2Jzbb17kRQFqixC
+	 bSNKmocg+8JkI6Un08LdGrkZrNG5JDO5ou3fKfLmmnxGHrfffFzzvMxyImp4qeyFBIZT4
+	 HnuZZRGeud4nHlZtzuunQsTFFdmIVN8coGbo0jPzFejD4H35lHCjxUJGPkAwGZCPihozW
+	 9wT4xOGiJ28GzMrogz1L+kv8V3YNFPdfflJvmWEG8JagNHrKaGWPqRiGOZznoHEvIvw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895139;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kiJHUeLUSMfR0SaQl0hKgsp+PxVaLqrqUwqZQDhP2y0=;
-	b=mCZiF7nPwFovPJ8ZZWQz1Dz9mrwpzvSi9nn3qdfHpOM1E91FyUtknVVnpsLw0z/go63U
-	 6dx/cKx1AIWe1QTZrzXXG2odc+cBtWsqXL4zNJHGUImjysAxGlhWK55hkIUQSkmPR0M6M
-	 CUD6IBeuXyQLRpVHHGRLYH4lDKdG1H/+SHhh4RBSVZCkEtKteJoMREJXgiouxvHWXmG7U
-	 IIFB0R1UqxYnF/Q3LDnJ2hdEXdEtJ3DFkb4fSTbzKw4UDrU4kOTXDnOHbvlMCSpAOf+it
-	 CxY7OgOswCVBVjkb++iG5kJB3S2Zths5uNeKh2Pk4iyJcrn6rIbToX8+q/O/yKBZchA==
+	bh=lBfOqCWLcROJO5EATN2q+7T1SWnXQ5QLHx+aHT09K4g=;
+	b=V6CUL9qgvfJQ5ev2UOfCbifvCty9YuebSk0S/QPHNPe4JmA8hQHw6I+cwciigS11SDsD
+	 l2X+nsiORD8LysPE9qJq0yUlbAuJ0LeuwgffJtym20jShVcTP/Vk9OxNH2bT/l7TOT5EI
+	 lFJpFdyeI9M/lKp0mbd+BkMxdIhO2scKJSl/lgYC5pKnFYmjeSP2x2gKXUDVSNcUGzVhZ
+	 7bygbFG/6aY1PF1mgexHM+JVwJYvZt8kmpHoy6/QKTV3wtoKTvKhKzOXxPlGhZd4Ecysd
+	 Sv3at1U6/CpxDCLTkpmsXZIG9X2FvRemkFoFEP/xOzJxcEvShOWOwNWtNOsnWRd1zJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=d6ru1IQx;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gmL3+VAF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3D1606A689;
-	Thu, 10 Dec 2026 09:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C3D1606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9690D606A68A;
+	Thu, 10 Dec 2026 09:32:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9690D606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=d6ru1IQx
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gmL3+VAF
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C3A66205C74;
-	Thu, 10 Dec 2026 10:32:17 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5B2A0205C62;
+	Thu, 10 Dec 2026 10:32:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895137;
+	s=20260414; t=1796895134;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kiJHUeLUSMfR0SaQl0hKgsp+PxVaLqrqUwqZQDhP2y0=;
-	b=d6ru1IQx5wHklFa3xkK2CuLajtgwmqyozMS6Sy9ZzDdR5LH6HP0TMJB3ionIEkEIJgmTaO
-	ArnC2kbRVpQ2jw78F4jJ6RtzNM4qjh3Q+jb4DEkdxm3DVQMvlaeYSUuVTX8a8MqrTPkG2c
-	avixZu5Vg6LgmEFBI0IDj/V0Xk960HNbCgAVcEgW9CeOUTOrAtQEYCAhPUbzLBuyqgzG1T
-	nKful2pev+N82/XaELvGZvpEAeSyz85cpas9rqSDXr0D7Yzcujw2HHSOvuILfAYa1+qNF4
-	2SesqNPtet091PUhCcCgGCr3NJyQg+AwVN1teNLGAxuYexex/mUNG6WwahFf0w==
+	bh=lBfOqCWLcROJO5EATN2q+7T1SWnXQ5QLHx+aHT09K4g=;
+	b=gmL3+VAF6pctd0kBznL4vEY06rh2xDWGv/zt2Z6b97QDUQgFByuDtp6DGveiMmIDEFD47s
+	pztlew42zffqNQy1vN2qSe1B72SGJYBxo6JSKPHYJV1ZvUrjaTSgjtcVce4sOafAJ3/qVa
+	roySjs0j0LycdlVbsenIEdJEmOKJUmS8GIXMu2oiAnIeYZv8NSnOKbdVV7o6/9Ct5i1Kq2
+	JQU3DlhHdGBKVRxOhETzVlX6YS46ugsxsXCLeeXtdCHlOsQbUxLgNPAgKRwbeWW/S0598f
+	twNds1d1JmbEGLRcV6Q6xVxiZFael5yzXwe+/rwM3+lZUv9suQH8ZqXpR4A0AA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895137;
+	s=20260414; t=1796895134;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kiJHUeLUSMfR0SaQl0hKgsp+PxVaLqrqUwqZQDhP2y0=;
-	b=EjpKJZIV5QbuvXkyBrciiKArlfMNE64PquBUW/RCSKFc6adzUWkUgV1knDEowVWD0Z52f0
-	qcube2cnwHFl9IkSvvHljlQK2MhjQ15YmHKTFjU+TUjd/NBcRRLu7QcPbEspLJkuMAtuY0
-	tJM397QOt4LDXMHOlVUfiM/xet5Pb1PEP8cdtiBUVjBjWQY0wedEiv6Ao8BztxzEbwhZ5M
-	C5vhpWeNpozWMZKiPV6MLZCpFDOiq3hxWfQPf6EqiDjDjOZbWL1azG2Y8iMom4NR4AKIJK
-	69lDBEezjKMqNnbuoqyaBcOBIOenbM/7fG/xXCr47Umgd16xbynf81DXb9cB+w==
+	bh=lBfOqCWLcROJO5EATN2q+7T1SWnXQ5QLHx+aHT09K4g=;
+	b=IG6C2mliMGmw4/P8BmKtq3EO364WZ2d4bEmxticq2e1YQK+ybnHpJdw1lThXQD406+0oBt
+	jm4TEhEQG5TlO6PKdyqWTaqO5oN+9FWua3lb8gbteSqDFBstvB3AEGLHK7sgXMVQ7fiGc3
+	PQngwZvCOPmSUn0iZmtjB/9nYcmwkXSV+APXfUgSffEVafs3W3U3bGtWBeL1a+pp8fRVoH
+	xJfR6vveKQpnNjdD7sQmlOtP6mnj1vNo0XJxYYcSON9+2KIbgrYiul/PTiWSFTtJ3H+HGZ
+	N4oXS6pIxUaNG/k7xL8V1sBFU2oDaDxd1tFQgy/gdaGmgYj2vn+SAIToCfgszA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895137; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895134; a=rsa-sha256;
 	cv=none;
-	b=JGHfBwRM38GgHTOEY7LiH6QLY5to6sdvYTs/+Y2YPrvqxpHIbEW/R34Glb6gHm7PHX9Eb6
-	EMNwASeTJ+Ctltg53ruwF5bCnttuWSr7MpdyUnMCMAELohpFiR7/rRtEb9QrFRRg+qNNzK
-	1qpqxQUVZ/LFwoMn6Uc7ougnr8jJyHpyIdrgKUKFKF4FuiD8L754v12RdXJjU3yg+O9Mi1
-	hyWXPPbaFsR4yqMQzKvqJFq8uKAbRBx2tZAzoLAaIxk8oJUiXkThafU8m57DereNBrdIZL
-	At7I7EHRaOh5B3M2YTX5p/g+8bH+KVMcSc0mpJmuIOOf/2iPrhlHk6eheo14og==
+	b=A/9SeRbdgr+49DGxjn8riDTfb9apXOJGORzF/3lBd3RIvcRkN66KHd3Sdk+5RYniiG/p3O
+	4XlKd3MiK4HAsuznBoTBbZBxPnI2VDjYvYT8q9ZHAVDppHf2QvC5exGuppSmA1b47teklx
+	rxfIQpWnppHXzzFai5wecYVGnuxvtCn87Wyaj6BOjQnulcSVgzZu5/bHP96bwXje2MddV4
+	wvA/RnYcahaJPHV3XspJn4MPRfB0MgxCBNoNh3clcFwZwhmqWR4nNEERwfaQivFD9wjj9C
+	mZsb5sfIu9XkPTigLcqopNMeuV4fGZvyzvGlGD/wCI2Gk8WlBQ5/Dw8WsNjmkg==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,10 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 21/33] can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-Date: Thu, 10 Dec 2026 10:27:53 +0100
-Message-ID: <20261210093211.3771009-22-mkl@pengutronix.de>
+Subject: [PATCH net-next 05/33] selftests: can: add J1939 addressing and concurrency tests
+Date: Thu, 10 Dec 2026 10:27:37 +0100
+Message-ID: <20261210093211.3771009-6-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
 References: <20261210093211.3771009-1-mkl@pengutronix.de>
@@ -97,47 +98,299 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Oliver Hartkopp <socketcan@hartkopp.net>
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 
-CAN_ISOTP_CHK_PAD_DATA checks the padding bytes of received frames
-against the rxpad_content, which is only defined together with
-CAN_ISOTP_RX_PADDING. iso15765-2.rst documents that CAN_ISOTP_CHK_PAD_DATA
-is ignored when CAN_ISOTP_RX_PADDING is not specified.
+Add a selftest for J1939 NAME binding and source addresses: a socket
+bound to a NAME reads it back with getsockname(), and a socket bound to
+a source address sends frames with that address in the CAN id. A stress
+test runs several TP sessions at the same time, each with its own
+payload.
 
-Together with CAN_ISOTP_CHK_PAD_LEN the flag is ignored as documented and
-only the optimized frame length is checked. But when
-CAN_ISOTP_CHK_PAD_DATA is set without CAN_ISOTP_RX_PADDING and without
-CAN_ISOTP_CHK_PAD_LEN, check_pad() does not ignore the flag but rejects
-every received frame: SFs and the last CF of a PDU are dropped with
-EBADMSG and every FC aborts the transmission with EBADMSG.
-
-Ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING in this case
-as well, as documented. As this flag combination has never been able to
-receive any PDU, no working setup depends on the old behaviour.
-Therefore the patch has no Fixes tag.
-
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-12-9048c0f3919d@hartkopp.net
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-5-2491693ccb8d@pengutronix.de
+[mkl: switch to static_assert()]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/isotp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/net/can/.gitignore    |   1 +
+ tools/testing/selftests/net/can/Makefile      |   1 +
+ .../selftests/net/can/test_j1939_addr.c       | 233 ++++++++++++++++++
+ .../selftests/net/can/test_j1939_addr.sh      |   4 +
+ 4 files changed, 239 insertions(+)
+ create mode 100644 tools/testing/selftests/net/can/test_j1939_addr.c
+ create mode 100755 tools/testing/selftests/net/can/test_j1939_addr.sh
 
-diff --git a/net/can/isotp.c b/net/can/isotp.c
-index f7bb3e54d28c..fffd33935f83 100644
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -435,8 +435,8 @@ static int check_pad(struct isotp_sock *so, struct canfd_frame *cf,
- 		if (so->opt.flags & CAN_ISOTP_CHK_PAD_LEN)
- 			return check_optimized(cf, start_index);
+diff --git a/tools/testing/selftests/net/can/.gitignore b/tools/testing/selftests/net/can/.gitignore
+index 75c078a2492e..1a6e89cdceb4 100644
+--- a/tools/testing/selftests/net/can/.gitignore
++++ b/tools/testing/selftests/net/can/.gitignore
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ j1939_gw
++test_j1939_addr
+ test_j1939_base
+ test_j1939_opts
+ test_raw_filter
+diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
+index 964830ccfb13..604394a69818 100644
+--- a/tools/testing/selftests/net/can/Makefile
++++ b/tools/testing/selftests/net/can/Makefile
+@@ -7,6 +7,7 @@ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/tools/include $(KHDR_I
+ LOCAL_HDRS := j1939_helpers.h j1939_tests.h ../../clock-helpers.h
  
--		/* no valid test against empty value => ignore frame */
--		return 1;
-+		/* no rx padding content => ignore CAN_ISOTP_CHK_PAD_DATA */
-+		return 0;
- 	}
- 
- 	/* check datalength of correctly padded CAN frame */
+ TEST_PROGS := \
++	test_j1939_addr.sh \
+ 	test_j1939_base.sh \
+ 	test_j1939_opts.sh \
+ 	test_raw_filter.sh \
+diff --git a/tools/testing/selftests/net/can/test_j1939_addr.c b/tools/testing/selftests/net/can/test_j1939_addr.c
+new file mode 100644
+index 000000000000..b73e4b59fbe5
+--- /dev/null
++++ b/tools/testing/selftests/net/can/test_j1939_addr.c
+@@ -0,0 +1,233 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
++/*
++ * J1939 addressing and concurrency selftests.
++ *
++ * Cover binding a NAME and reading it back, and the bound source address in
++ * the CAN id. Also run many concurrent transport sessions.
++ *
++ * Run by test_j1939_addr.sh, see j1939_tests.h.
++ */
++#include <errno.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++#include <sys/wait.h>
++
++#include "j1939_tests.h"
++
++/* fixed unicast addresses, arbitrary */
++#define SA_TX			0x80
++#define SA_RX			0x90
++
++/* stress session i sends from SA_STRESS_TX + i to SA_STRESS_RX + i */
++#define SA_STRESS_TX		0x40
++#define SA_STRESS_RX		0x20
++
++/* NAME, arbitrary */
++#define NAME_TX			0x00000000c0ffee01ULL
++
++/* PGN, arbitrary */
++#define PGN_TEST		0x0ab00
++static_assert(J1939_IS_PDU1(PGN_TEST), "PGN_TEST must be PDU1");
++
++/* stress run, arbitrary tuning */
++#define STRESS_N		8
++#define STRESS_SIZE		128	/* a TP size */
++static_assert(STRESS_SIZE > J1939_SF_MAX_SIZE, "STRESS_SIZE must need TP");
++static_assert(STRESS_SIZE <= J1939_TP_MAX_SIZE, "STRESS_SIZE must fit TP");
++/* the stress addresses lie below the fixed ones, which differ */
++static_assert(SA_STRESS_RX + STRESS_N <= SA_STRESS_TX &&
++	      SA_STRESS_TX + STRESS_N <= SA_TX &&
++	      SA_STRESS_TX + STRESS_N <= SA_RX && SA_TX != SA_RX,
++	      "test addresses overlap");
++static_assert((SA_TX <= J1939_MAX_UNICAST_ADDR) &&
++	      (SA_RX <= J1939_MAX_UNICAST_ADDR),
++	      "the fixed addresses must be unicast");
++
++/* ends of a pipe(2) fd pair */
++enum { PIPE_RD, PIPE_WR, PIPE_NUM };
++
++static int j1939_open_name(int ifindex, name_t name, uint8_t sa, pgn_t pgn)
++{
++	return j1939_open_flags(ifindex, name, sa, pgn, J1939_OPEN_NONE);
++}
++
++/*
++ * One TP transfer from sa_tx to sa_rx. The payload depends on sa_tx, so a
++ * receiver that gets the data of another session fails. After the setup, write
++ * one byte to ready, close it and wait until the parent closes go, so that all
++ * sessions start together.
++ * Returns the exit status of the child process.
++ */
++static int stress_child(int ifindex, uint8_t sa_tx, uint8_t sa_rx, int ready,
++			int go)
++{
++	uint8_t tx_buf[STRESS_SIZE];
++	struct sockaddr_can src;
++	int rc = EXIT_FAILURE;
++	bool setup, signalled;
++	char c = 0;	/* the sync byte, any value */
++	int tx, rx;
++	size_t i;
++
++	fill_pattern(tx_buf, sizeof(tx_buf));
++	for (i = 0; i < sizeof(tx_buf); i++)
++		tx_buf[i] ^= sa_tx;
++
++	rx = j1939_open(ifindex, sa_rx, PGN_TEST);
++	tx = j1939_open(ifindex, sa_tx, J1939_NO_PGN);
++	setup = rx >= 0 && tx >= 0;
++	if (setup)
++		setup = j1939_connect_ok(tx, ifindex, sa_rx, PGN_TEST);
++
++	/*
++	 * Signal even after a setup error, and close ready at once: then the
++	 * parent gets EOF, not a hang, if a child dies before its write.
++	 */
++	signalled = write_all_ok(ready, &c, sizeof(c));
++	close(ready);
++
++	if (!signalled)
++		goto out;
++	/* read() returns 0 at EOF, when the parent closes go */
++	if (read(go, &c, sizeof(c)) != 0)
++		goto out;
++	if (!setup)
++		goto out;
++
++	if (!send_all_ok(tx, tx_buf, sizeof(tx_buf)))
++		goto out;
++
++	if (recvfrom_verify_ok(rx, tx_buf, sizeof(tx_buf),
++			       J1939_RECV_TIMEOUT_MS, &src) &&
++	    src.can_addr.j1939.addr == sa_tx)
++		rc = EXIT_SUCCESS;
++out:
++	if (rx >= 0)
++		close(rx);
++	if (tx >= 0)
++		close(tx);
++	return rc;
++}
++
++FIXTURE(j1939_addr)
++{
++	int ifindex;
++	int tx;
++	int raw;
++};
++
++FIXTURE_SETUP(j1939_addr)
++{
++	self->tx = -1;
++	self->raw = -1;
++
++	J1939_SETUP_IFINDEX(self);
++}
++
++FIXTURE_TEARDOWN(j1939_addr)
++{
++	if (self->tx >= 0)
++		close(self->tx);
++	if (self->raw >= 0)
++		close(self->raw);
++}
++
++/* Bind with a NAME and read it back with getsockname(2). */
++TEST_F(j1939_addr, name_bind_getsockname)
++{
++	struct sockaddr_can addr = {};
++	socklen_t len = sizeof(addr);
++
++	self->tx = j1939_open_name(self->ifindex, NAME_TX, SA_TX, J1939_NO_PGN);
++	ASSERT_GE(self->tx, 0)
++		TH_LOG("bind with NAME failed: %d", errno);
++
++	ASSERT_EQ(getsockname(self->tx, (struct sockaddr *)&addr, &len), 0);
++	EXPECT_EQ(addr.can_addr.j1939.name, NAME_TX);
++	EXPECT_EQ(addr.can_addr.j1939.addr, SA_TX);
++}
++
++/* The bound source address is used as source address on the wire. */
++TEST_F(j1939_addr, source_sa_on_wire)
++{
++	uint8_t buf[CAN_MAX_DLEN] = {};
++	struct can_frame frame;
++
++	self->raw = open_raw();
++	ASSERT_GE(self->raw, 0);
++
++	/* static source address: no address claim needed to transmit */
++	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
++	ASSERT_GE(self->tx, 0);
++	ASSERT_TRUE(j1939_connect_ok(self->tx, self->ifindex, SA_RX, PGN_TEST));
++
++	ASSERT_TRUE(send_all_ok(self->tx, buf, sizeof(buf)));
++
++	ASSERT_TRUE(recv_frame_ok(self->raw, &frame, J1939_RECV_TIMEOUT_MS));
++	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
++		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
++		       frame.can_id);
++	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_TX)
++		TH_LOG("source address on wire is 0x%02x, expected 0x%02x",
++		       j1939_id_sa(frame.can_id), SA_TX);
++}
++
++/* Many concurrent transport-protocol sessions run without corruption. */
++TEST_F(j1939_addr, stress_concurrent_sessions)
++{
++	pid_t pids[STRESS_N];
++	int ready[PIPE_NUM];
++	int go[PIPE_NUM];
++	int failed = 0;
++	int i, n;
++	char c;
++
++	ASSERT_EQ(pipe(ready), 0);
++	ASSERT_EQ(pipe(go), 0);
++
++	for (n = 0; n < STRESS_N; n++) {
++		pids[n] = fork();
++		if (pids[n] < 0)
++			break;
++		if (pids[n] == 0) {
++			close(ready[PIPE_RD]);
++			close(go[PIPE_WR]);
++			_exit(stress_child(self->ifindex, SA_STRESS_TX + n,
++					   SA_STRESS_RX + n, ready[PIPE_WR],
++					   go[PIPE_RD]));
++		}
++	}
++
++	close(ready[PIPE_WR]);
++	close(go[PIPE_RD]);
++
++	/* wait until all children are set up, then start them */
++	for (i = 0; i < n; i++) {
++		if (!read_all_ok(ready[PIPE_RD], &c, sizeof(c)))
++			break;
++	}
++	close(ready[PIPE_RD]);
++	close(go[PIPE_WR]);
++
++	for (i = 0; i < n; i++) {
++		int status;
++
++		if (waitpid(pids[i], &status, 0) < 0) {
++			failed++;
++			continue;
++		}
++		if (!WIFEXITED(status) || WEXITSTATUS(status) != EXIT_SUCCESS)
++			failed++;
++	}
++
++	ASSERT_EQ(n, STRESS_N)
++		TH_LOG("fork failed after %d of %d children", n, STRESS_N);
++	EXPECT_EQ(failed, 0)
++		TH_LOG("%d of %d concurrent sessions failed", failed, STRESS_N);
++}
++
++int main(int argc, char **argv)
++{
++	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
++}
+diff --git a/tools/testing/selftests/net/can/test_j1939_addr.sh b/tools/testing/selftests/net/can/test_j1939_addr.sh
+new file mode 100755
+index 000000000000..61f65365ec56
+--- /dev/null
++++ b/tools/testing/selftests/net/can/test_j1939_addr.sh
+@@ -0,0 +1,4 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++
++source "$(dirname "$0")/j1939_lib.sh"
 -- 
 2.53.0
 
