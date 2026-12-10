@@ -1,108 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912242;
-	b=K0rroHRu46K1kxX7MTs4Lql5EcRahU6hbuX3vaZCPp/vLTjLdvrfBV9kQOCysut0vHWb
-	 dXl5YFXpN4YmRtAN97baCA+752NmiJqxYJrWXeDdr1gzTPYfJlWnMCYUGwf7XQVU/pqM3
-	 SadQUoFU/yo9T791TYqmPjQL3vvOhyUdB/qzlc3tTFz0a/pu6yMI5Z6Fzw+5HoELAm7dc
-	 BehFxjhZdS5Gq+231ougMk5/W1rbE3tSSYklRS7piK4IABDuZP12TKlW+lnVz4bKXNJ3z
-	 9mgiCbXLN5lVQqiEVIEUGFbfmP21BQoY8SdKRZKIt8MNyTec8cCpUIYZgdrNCNTyvcw==
+	t=1796912375;
+	b=quweGkORRiLtOJ7LZwhbx3mORMYCM2r8B1oR8t7ZS3YXRPzofq4LsaB8qJwhB4Hvxw5Z
+	 oISYF0rCYBHdBY4Jf40cLTUqdpILz7KKDeJNo3VXbL+JYK+WMjZriGVqkGfjEuXBKbBjy
+	 aw06ZB6sLlzNLM7+6RxXCSZGqCRoUmYkCuYp8IpJ450vvle9NBH5nXTLNzjqpHAFnh4RR
+	 ztCN18bejX3hwEOedwzbYitXCXewh5u2hiETdrMWoOlIxvcP7TSk6ICkuGuTpGeox8VPm
+	 NB7jhSxG5PCSyGLwWkCHozzp04mmprtIrepV/960uE4zb5a+EFoX7VJ4VVBy3DZEIxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912242;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eDgdbDJRkYV1VwKWeVCnW0IxXvAnpLZFMr+8eE+PLZ0=;
-	b=J4yQplFP+CM2uWehmdDsf8MKL4QsWxNvN/YR6gMBlk6g+rsEgcrUsILHcJXKDdcO01qr
-	 qG071tQEvzeonm6y6kL8H23rDibrjuTyLBk1FqgtfPI/dwCuOU3j2WiMcK/32DXr5B93N
-	 n3ogOLIzWgMeqa/xAR5MEaLkxslLy2mTEUXq9HPmUhRTjsOWOj3DVQz1899S0DmTIL8Ny
-	 2ylsLJrvD/+tHX2eGJku1ZYkEoBaF9MbgEnC4Au+bUzuhVOhCa/+g8N0LUmxY0wufho/p
-	 aiBDrjBU+jIy+hFTzD8BBuiBrMRSZyxbSzCf2z8Qov1NsBEMLoSDyzGTjtuTNaPq7Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912375;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:To:Cc;
+	bh=42ujWoYdRDFModTmuRAbaPVzCdy2qet3BfsYdZQ7i/8=;
+	b=0bE0dUTkIrfl3LF8SYm74PQVdo9SKoHehgHpT6OzdweZMwCvbhaOWPb2jXTmUY7h0kZe
+	 PvZTDoU44OyoYeRoUWrMZHils2Ak2vsP0DrALVV/QDIZLkj0av31A99k47wY3pBdhm9jE
+	 8BaG7r++uq1UrsY5l5dMXQA3Px3UmGYZNnj4kDFWhXWIgzPC+dILji3yACu3HTavEi65K
+	 7KkuVvjfmqPCsaMNK1G3TvIcdIkL/gnCcnBvaaSbDs4UD50FEhzwWRs72XINrczcmRbZA
+	 MrdstlpBSKzbJKF2Y68Lj/iKpGMJ6fNxmx5znM2m38glq7PDBbVoTOSPHxdY+HVbkSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FwrVfUBj;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cCYlSIJH;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C41oq1kp;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB96606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8EE606A327
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 14:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B8EE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FwrVfUBj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cCYlSIJH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796912240;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eDgdbDJRkYV1VwKWeVCnW0IxXvAnpLZFMr+8eE+PLZ0=;
-	b=FwrVfUBjo8fis0An+Y750Mp4DOOxznc2O3+jT5TtU7ZOGBtg+HxIwRKioP7p8WLdCs87/D
-	O/sc/q1TLkec1iB6la+0IAW3He35ssexfW5I4ytZz5T6kJvhuM0zffpiDvbB79O8KEJYUC
-	rY0S2Zq1snDK3WuZgB9FAmoJIpa7M1A=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-690-OXxN-UMGNVqtXWkS5TRmZw-1; Thu, 10 Dec 2026 14:17:18 +0000
-X-MC-Unique: OXxN-UMGNVqtXWkS5TRmZw-1
-X-Mimecast-MFC-AGG-ID: OXxN-UMGNVqtXWkS5TRmZw_1796912238
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48df02b91f9so644069f8f.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:17:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C41oq1kp
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so631073a12.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 06:19:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796912237; x=1797517037; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eDgdbDJRkYV1VwKWeVCnW0IxXvAnpLZFMr+8eE+PLZ0=;
-        b=cCYlSIJHBlzad1ofeqOhxfJ/aA7lbeycZdRqGw4cLKNOuVfNG3pHgV6btw3Abxgc2q
-         1Jf2Y/r5oJfCbEmKK97JWwvHrV3dMD/S+O4tj5YG4z+sQQKLYUcg/CzcGYwy7CaXD6cT
-         xtGkvpcGsqDkem/ImPfWwa/+AfLKmUV7pPrrNVhS64gppXxsSALvL7KTbO0gw4kS+1Bj
-         ax8hirdk4c946fNNoIRP076aMA702BqzTz+HI8X/ED6uLAGP9hhIVEbeGYonUJnWUZfM
-         TF/Zh1BaO9qNAzQwqolaJveVeJihFt39nCDgyxZMsW1yhJQSCNF+6qEKF3SU066bW7eG
-         TZ9g==
+        d=gmail.com; s=20260707; t=1796912375; x=1797517175; darn=vger.kernel.org;
+        h=cc:to:mime-version:content-transfer-encoding:content-type
+         :references:in-reply-to:message-id:subject:date:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=42ujWoYdRDFModTmuRAbaPVzCdy2qet3BfsYdZQ7i/8=;
+        b=C41oq1kpISoqjmNBAD6zfztPjml9GesV1j/ZV+TyXcZ2h8rzBvMQe1bABz/qaRYjE0
+         /uW528hkNuebxXCrCkVfLB4gcC99izKbKM2nZm2SYsDFKDa4gNLwlHGCwH35oypSnBUB
+         oAbNy0RAR1t0XuSUUqDyjH4I4gv25krFQgWw19J53tGS1G7pPkHQ5SpSvUC1T9FWAj/C
+         Pdn98VTt5toUjhOSXf9Ejz6sY25m3V8STpdG2iBtMkaH7wcRmZ6RT52UYB4aZsF68hRs
+         gIQnEoA9cswfzSzp8MjD7ki9rRhJz8TAR8ZK38M4PsQsFIIdFhrmeg8aWs598uUOGRUT
+         a65g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912237; x=1797517037;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eDgdbDJRkYV1VwKWeVCnW0IxXvAnpLZFMr+8eE+PLZ0=;
-        b=1iEQ4JSBmQnMSwhvR976illWkFU6o1kkHiHHyxYhKGqDA7H0k6kOuuY9TRQxnS0/ux
-         dbo+l5T233ywnCDpy7d2ccza9r9YhROYZQXpuksU4yqbvkxyHT84KWz1PZdyGR3K+pQv
-         W909+PRcOZMDbQoWmg2Qra63j70VunloPwG/BfHHIbpMNW0T/KCyJskSiCagC+b+0oW3
-         0BiUAVl17e1KJFPTTR0ZUEKz6UVWGo0CZiAINNI9UdwzuvvMwZmQW8EZWR/Jtb02MVoy
-         5H6Z7ihlEs6er0+zC++MIRdVFUSzpnUx1mIp6Do+hEK+5hflANeLJfo17S4jX82RCFZH
-         41jw==
-X-Forwarded-Encrypted: i=1; AL+hErGrHNbM+UefjWfoJvnO9lS0qfAHnR9DW2SP9Bf0O/oP3RJ2y25bfmOEjeiKjzmM8tJsKRYdMOo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+N+Xhk3T1ufrgxH4DlD/Urp6jYTV9l/Hk59PYqRA3Nr+WVk4/y
-	tobPBIwTyuLx6TIcX/KcbMYp8HCj9V+E1SID/dd7t1cNM1BqtBC9tMEw0zSaSxS/pCukejrnS2E
-	Vrg42zuykHbin6yXlrUg+3XrA32MrNQEtUCrwe2AArZJetYFGZuaApnb+xg==
-X-Gm-Gg: AZFdTZewv5rAoKvPMSYktwUxQEx9XxRUFhl9isUuTW/WtQqRehJGH5rU09sGXoDzqMz
-	vdjAsz7jmJ4lsFI5OvimrV4hWU3+W3CM8pJvRpHk3B1xlG72RmCEJeEG1KDTuDYlXqIkwKohVs/
-	QsBZlV+R73DIDmRptrNrYsc6RUSWIsuwEdh2N7N2dyXJX8hX8nyNBnZZF0kvrcAtJz+goB71LBk
-	/6PkVo4l5KERRb1UcnY/flhZaAoxZbGqFUXYLTVUXi3cr5d96s6ZGgTLC+DYMAQISMWKsn+dJe/
-	oI2mwZnEJjWrGr7zUFBVlxWZ9Bl1jyPBWm5G81fA0XHK3DNCWygeX5SplRFnv3p+ZYjW0wFhEue
-	denhDlGDYgfkI8wU/sFWvhdK9ZDHVwzikG3ZIyOm0E3NxaT+Jz4HYxXnUSjuIytaRXucqmOk+xE
-	JecX+y+PLpRQnJyUCnaEKE2SxK3j4znhH/SatPLNaUIPkX
-X-Received: by 2002:a05:600c:1988:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bc19d60831mr54252495e9.6.1796912237422;
-        Thu, 10 Dec 2026 06:17:17 -0800 (PST)
-X-Received: by 2002:a05:600c:1988:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bc19d60831mr54252085e9.6.1796912237003;
-        Thu, 10 Dec 2026 06:17:17 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ad3975asm45998325e9.3.2026.12.10.06.17.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:17:16 -0800 (PST)
-Message-ID: <90b29929-496b-4dde-9a7a-434a882dbabc@redhat.com>
-Date: Thu, 10 Dec 2026 15:17:14 +0100
+        d=1e100.net; s=20260707; t=1796912375; x=1797517175;
+        h=cc:to:mime-version:content-transfer-encoding:content-type
+         :references:in-reply-to:message-id:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=42ujWoYdRDFModTmuRAbaPVzCdy2qet3BfsYdZQ7i/8=;
+        b=feRP5G8TGZUfPag74XipGaFejwQ12e6vgL292l/8Uh3OnjAoennNLYDYgLPv21Oqjy
+         cxmYPabNFYcJs/9JRIbOUtV4TC8BinCP1ZhZiVWdUr3kTzvIucA6KPkNTpSng0HLyyK2
+         iTglkNGWO5rUHmv8xi9ktMpPgjxA08UXBkt6Y7l2q1fHo7/z0hzUNjtMPM+D1lOEyplT
+         ywsKxZ/re1gJ+vxd27ndl5hR3DyADkrlx1dWFv0RmtI97PPz2Hsry/U2E3yKLar+vWw0
+         MLvf9+3T3lO/+OynR6YXXgoXOX8n/MbYX+DLTHHijuNiDn52iL4wDo70Rdqrvu2rJrIg
+         8mbg==
+X-Forwarded-Encrypted: i=1; AL+hErGiJ561pHZuapIKh9AJCu1vEuSnbr8pp3khbVsZyupV0Z0JsrHEM0TY1DZv4GQmYovCsjE0dJA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYnhVmd1tMOUyNcCA4pqs301BXqJmPZQR3rvNGzzcr2AOm5fzW
+	9kVhANYV7jtWH3q3r8yHv+f/NZVzZetWrXUo7yMngVaXQ3hoDqlNcyq5
+X-Gm-Gg: AZFdTZdor8cun1HXcqDsnsamv22cAw1jZR4jbRd2k/xobeQ+8RYRatTiTsiL31ku8O+
+	3MQ3TzfaZmAj2/edV+lrBO4QnuslKCMeZ9mQvfUtGo6A1w7t4AqLzM11+xZ2JcoZOWOpY3uoVJx
+	7BkYdH1nhkT7IMSnUkcDw2UczdZT0bUWaGJoq4gjENkuRYB7rLV3wknMZbQkgALfiMSb5AY+oNd
+	e8G8X9o3zpiyCsJhsETzgZDzAEuFStpFl9uclji0ww18299ajs1HLgwb28UjlvrH2dCjYMYn7xe
+	LPRW7B2CCDzsysk4ByWOviimVLK3be8yhzsMubE6GIG35KsByfA1NS0FMzQZvQJTW3pcwDHSQo3
+	G6VyC9A0lVqrWaUd6eMQlJ9eEFfKnB8dJ8efPMdwHxyLSjXAhriQJhFGU1j8HbNMb4vkdpKYxOU
+	B5gfIbj43l/HOfUG1HJg/vs5MtQcQTBJ64DgV41qAYgN4mIU8ReEbL6HuIdy6ydQ6eZXOHrQ+Iu
+	L3CvDsRBUl+fXl6qLk+nrI2bHU93hmfd+BfunhPUYzkK2gRw7EpomipewDi8L9CdQff2tiqiuvd
+	u6g5eIpzb379637tWes4m/uErxnrq0ql4gXWvKx0zN+3
+X-Received: by 2002:a17:90b:4c0f:b0:3ac:9176:e836 with SMTP id 98e67ed59e1d1-3b86f308c22mr6848321a91.21.1796912374662;
+        Thu, 10 Dec 2026 06:19:34 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174719609sm3629811a12.16.2026.12.10.06.19.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:19:34 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+Date: Thu, 10 Dec 2026 23:00:53 +0900
+Subject: Re: [PATCH net] ip_tunnel: clear inner_protocol on decapsulation
+Message-ID: <179691125356.2317279.2129787103248758828@gmail.com>
+In-Reply-To: <179680550482.3148.3977482052125443948@kernel.org>
+References: <179643988093.2222342.18243841781566981638@gmail.com>
+ <179680550482.3148.3977482052125443948@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,98 +97,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 2/6] tg3: gate reset work across device teardown
-To: Magnus Lindholm <linmag7@gmail.com>, netdev@vger.kernel.org
-Cc: pavan.chebbi@broadcom.com, michael.chan@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, Matt Carlson <mcarlson@broadcom.com>
-References: <20261204185640.2332668-1-linmag7@gmail.com>
- <20261204185640.2332668-3-linmag7@gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261204185640.2332668-3-linmag7@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+To: netdev-bot+sashiko@kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
+ Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
+ Edward Cree <ecree.xilinx@gmail.com>,
+ Julius Bairaktaris <julius@bairaktaris.de>, netdev@vger.kernel.org
 
-On 12/4/26 19:54, Magnus Lindholm wrote:
-> Reset producers can queue work after teardown has canceled it. The
-> worker can then access suspended hardware or run after free_netdev().
-> 
-> Close the scheduling gate before draining the work. Reopen it after a
-> successful start or resume, and disable it permanently on removal and
-> shutdown. A boolean accommodates repeated stops and failed starts. Skip
-> self-cancellation on reset failure.
-> 
-> A driver audit with Codex found the race. A modified BCM5718 kernel
-> delayed watchdog work for three seconds. Close and PCI unbind each
-> canceled a pending reset. An earlier diagnostic injected -EIO during
-> reinitialization and exercised the worker's own close. The suspend and
-> post-free outcomes are inferred.
-> 
-> With all six patches on a BCM5718, ring_reconfig.py passed channels and
-> skipped reconfig_tx_stall (no combined channels). Changing ring sizes
-> resets the PHY on this 5717-class ASIC. The ringparam traffic check
-> timed out at 1 RX / 31 TX with a nominal five-second startup window.
-> Peer reachability took 8.7 seconds at that depth in a separate run. TCP
-> then passed in both directions.
-> 
-> Fixes: db2199737990 ("tg3: Schedule at most one tg3_reset_task run")
-> Cc: Matt Carlson <mcarlson@broadcom.com>
-> Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
-> ---
->   drivers/net/ethernet/broadcom/tg3.c | 70 ++++++++++++++++++++++-------
->   drivers/net/ethernet/broadcom/tg3.h |  3 ++
->   2 files changed, 57 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-> index 86ef8e438988..1cd7fc92aa96 100644
-> --- a/drivers/net/ethernet/broadcom/tg3.c
-> +++ b/drivers/net/ethernet/broadcom/tg3.c
-> @@ -7237,17 +7237,52 @@ static int tg3_poll_work(struct tg3_napi *tnapi, int work_done, int budget)
->   
->   static inline void tg3_reset_task_schedule(struct tg3 *tp)
->   {
-> -	if (!test_and_set_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags))
-> +	guard(spinlock_irqsave)(&tp->reset_lock);
-> +	if (tp->reset_enabled &&
-> +	    !test_and_set_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags))
->   		schedule_delayed_work(&tp->reset_task, 0);
+On Wed, 09 Dec 2026 08:38:24 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Does this break the Geneve GRO-hint path? geneve_udp_encap_recv() calls
+> iptunnel_pull_header(), which ends in iptunnel_pull_offloads(), and
+> then immediately calls geneve_post_decap_hint().
 
-This will add a contended spinlock acquisition on each tg3_poll(),
-that will cause visible performance regression.
+Yes. geneve_post_decap_hint() turns tunnel GSO back on but relies on the
+inner_protocol set at GRO completion (or by the nested sender), and this
+patch zeroes it right before. A forwarded nested-tunnel GSO packet that
+needs software GSO would then be dropped, so v1 regresses GRO-hint users.
 
->   }
->   
-> -static inline void tg3_reset_task_cancel(struct tg3 *tp)
-> +static void tg3_reset_task_retry(struct tg3 *tp)
->   {
-> -	if (test_and_clear_bit(TG3_FLAG_RESET_TASK_PENDING, tp->tg3_flags))
-> +	guard(spinlock_irqsave)(&tp->reset_lock);
-> +	if (tp->reset_enabled)
-> +		schedule_delayed_work(&tp->reset_task, 1);
-> +}
-> +
-> +static void tg3_reset_task_cancel(struct tg3 *tp)
-> +{
-> +	ASSERT_RTNL();
-> +	scoped_guard(spinlock_irqsave, &tp->reset_lock)
-> +		tp->reset_enabled = false;
-> +
-> +	/* A failed reset closes the device from its own callback. */
-> +	if (current_work() == &tp->reset_task.work)
-> +		cancel_delayed_work(&tp->reset_task);
-> +	else
->   		cancel_delayed_work_sync(&tp->reset_task);
-> +
-> +	guard(spinlock_irqsave)(&tp->reset_lock);
-> +	tg3_flag_clear(tp, RESET_TASK_PENDING);
->   	tg3_flag_clear(tp, TX_RECOVERY_PENDING);
+> [Severity: High]
+> Is this enough to close the bug? The commit message says this "also
+> covers the other tunnel decapsulation paths which share the helper".
+> However, several decap paths don't call iptunnel_pull_offloads(). They
+> only clear skb->encapsulation by hand.
 
-Guard() usage id discouraged in networking code:
+Right. ipv6_srh_rcv(), ipv6_rpl_srh_rcv(), the BPF End.DT6 action and
+the bpf_skb_adjust_room() decap all leave inner_protocol behind, and so
+does xfrm. Clearing it at every decap site does not scale; the next
+decap path would bring the bug back.
 
-https://elixir.bootlin.com/linux/v7.4-rc2/source/Documentation/process/maintainer-netdev.rst#L463
+> [Severity: High]
+> This isn't a bug introduced by this patch, but ovs_fragment() in
+> net/openvswitch/actions.c doesn't reject a negative network offset:
 
-and the above mixed usage is is IMHO quite ugly
+Pre-existing, and already proposed by Lin Jiapeng:
+https://lore.kernel.org/all/20261126083218.55429-1-ljp1205831794@gmail.com/
+Jiri asked for the source to be fixed instead, which Lin's v2 does in
+skb_mpls_pop():
+https://lore.kernel.org/all/20261204070712.82311-1-ljp1205831794@gmail.com/
+Ilya made the same point on my MPLS patch:
+https://lore.kernel.org/all/8842a086-aa7f-4d2a-936b-59dc35724d5c@ovn.org/
+So no check in ovs_fragment() from me.
 
-/P
+Given the above, I'd drop this patch and fix it where the MPLS inner
+record is written instead:
+
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6800,7 +6800,7 @@ int skb_mpls_push(struct sk_buff *skb, __be32 mpls_lse, __be16 mpls_proto,
+-	if (!skb->inner_protocol) {
++	if (!skb->inner_protocol || !eth_p_mpls(skb->protocol)) {
+ 		skb_set_inner_network_header(skb, skb_network_offset(skb));
+ 		skb_set_inner_protocol(skb, skb->protocol);
+ 	}
+
+Since cbe7e76d94f5 ("openvswitch: Fix GSO with multiple MPLS label."),
+inner_protocol != 0 has served as a proxy for "a label is already
+pushed", so that a second push keeps the first push's record. Every
+stale source so far (mpls_forward(), nested IPIP, and the SRv6, RPL,
+BPF and xfrm decap paths above) reaches skb_mpls_push() with a non-MPLS
+skb->protocol and a leftover inner_protocol, and each one breaks that
+proxy. skb_mpls_push() already refuses encapsulated skbs, so with a
+non-MPLS protocol there is no label stack whose record could be worth
+keeping. A received MPLS packet with inner_protocol == 0 behaves as
+today, and the excess POP_MPLS case, where skb->protocol stays MPLS, is
+what Lin's v2 handles. With only this line on net, the nested IPIP
+reproducer no longer triggers.
+
+Ilya, Jiri: you both preferred fixing the code that leaves the bad
+offset behind over guarding where it is used. Is this acceptable to
+you? I see it as the producer of the MPLS inner record deciding whether
+a record already exists, rather than a check at a point of use: it
+writes the right offset regardless of what an earlier layer left, and
+outside skb->encapsulation only MPLS reads these fields. If you would
+rather keep the fixes at each decap site, I'll do that instead.
+
+pw-bot: cr
