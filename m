@@ -1,105 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934452;
-	b=21oSPHt3Ts6LnJbyf/SrEFBhgW0n7UTvoxqPpc22ft1AG+7grZBEaYpCWvGBO2KOejqY
-	 YBK/ig1gIVathETGtdG4MfE5Lp6GdgX8aPDgqCj6CVkclEA2XH7uxj1SueRgOC0zzwJiD
-	 4PJNpug5N+WgJ7VjZfpS7K1uxcD7sntFdOQrYspEyQOEx7QkygW9q3xrKBvyLzVDVi30M
-	 wW0urxQKsgD53aPaGOFpOgt299TPCfyAIpToVJ6rgzgjbf3pv4S5A5FzZg1CIgXLa3zDW
-	 H/JWHnxOZFZt0i68aeY8/vZd8fsrvG9RaiPk82PCAEwWzsdOjrMgGDlrG8DmR3MRy8w==
+	t=1796934626;
+	b=p9KjZilnjMTmVGdZnVMJwFhkG2b6gPZeFVXJZaOHKt0mtHKinmYLGPbTO6tKaptPlW/l
+	 qaMewyb1P3VmYhk8j0IaNflDoU5aNsTEtQv9thTFhUTNQDaECkode982koHFtp4qpxSRh
+	 oHrvrqB5VzjPde9nJV5EXxO70BkYkTLBMLWtVRSb90SmURVyuqFuBTrEnLXvdgVoW1qLk
+	 FMkaK0a2eUIyeGK/KrHc+JvY4RAsj7T3AgB+gz6B1CspzTIdfaw/vlu9s3HqPDpavyMpc
+	 vKG7K8N+6VS6D2UHl4SS5rjB26bdRL61gwNBHCoNXlAcJG5wJKVFuNpDJqbtx9XDrYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934452;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
-	 In-Reply-To;
-	bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
-	b=PmwNWpsyL5xZBWhFe9V1LTvDudIvifOCYX4WjEGZKjYyZlEUEx4d73ByGQ918r2MyYC7
-	 QMBQmWqxqdQZS08I1+fVr5KwQjRl04gTDTOeObDli/2BKf99j+xSoUEE47rM8Exl+PS0q
-	 RHLzp8uYP5ODTKWe+bOy+lmWhGoIUjnpqNW9JR26jr7m7nXwV3DqPn+O5qZyedZDQi7fL
-	 1iSegVXFCEywBMxnOUZIJmRVbC1ObSbwKzaudkZBIDBgj2Jf6iCcxHPbOu0oFyu0ZLjFa
-	 DVEe9HJ5OV18vaFDm7FaI7CSDPqOMHYT/UxkhtjvgHZ62Su4aId2DoVV+4Mn/MdkZCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934626;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IDf3paQaiGOujKlj5fDggXGqGvSP+Xj1ZQMxoyfp1rs=;
+	b=eENy9DJm8BPFAhJCEkke8KTH9hhvMgF/q/rQ2CvX358UMOcdJn36M7DIVwxww6noGVtA
+	 yiEN96L7JbnviHe6r1DAzmk077uYdMP2tjIrn9bZSYFH/cL4lI+57flcSaJgv2DHLeZ1b
+	 AHo+Eb0/7XrJIqDpj21x8Z2jVh16Y69d+CICFv0C2R5Qc6uxpSzGtc0gqN2nEAWFGawBO
+	 KteeLul8bDfAMsIQ0UJkuN2WgCOvmLn7BjqnoeAOaoO0EXqIHk5DpQ0WbNqHePG7FX9AH
+	 5snj+yq48bUKSBzugj7apT95ANZej0yrbVGArHYzIeYgx7/GVjyETIAQk+AC0GaXRhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Ls/rYvp5";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ndhilkrr;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=ad5YjxG9;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D985C606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D985C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E1F606A325
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E1F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ls/rYvp5;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ndhilkrr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796934450;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
-	b=Ls/rYvp5xTUhrMRrntFKNWq8zvFP368Jnnp8Lb8qGm0mQkR/DoGKvfveT3hrPXo2NC75gR
-	AyiZBnWIY1tZYzp9SEhSWyEoUgGyE79vhhDRUl0ySLugTCyvWdKeLvBUCdjihf6YrnzLb2
-	XXgUIFgTPSUyWKM9Y6yqgacshsdKFx8=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-169-q98FBfrwM96niv8Nl-syfA-1; Thu, 10 Dec 2026 20:27:28 +0000
-X-MC-Unique: q98FBfrwM96niv8Nl-syfA-1
-X-Mimecast-MFC-AGG-ID: q98FBfrwM96niv8Nl-syfA_1796934448
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc1a133e70so9319705e9.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:27:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=ad5YjxG9
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so151125a12.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:30:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796934447; x=1797539247; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
-        b=ndhilkrr9YIlCtPh3PFzNCYbTnkHamsy+K+yH/rAb28EDPE6SnU4cnc6Kg6BJn+3to
-         exxODrJ4CzEC0I7D/lFDvWjnErR7KHA9Yj2soHgxHqTnM3V+eqKLEEJNWAHgCTdf+/qn
-         3oO0t+eGwBApaFGk6xTOsrEadDthh0daWY+jSUZ2kG0QdkUO9sRP1yQzmizkEmxpKn8t
-         SzY5bVpNW21LL1fS41R6nrjGIfTEbwPhUpI9/ZFmUBijI1mpTU3CmYBA0fk0KNWDAJfR
-         bCYWM4ijm63XrtEiqY5oevGrHCnydKyOvx6SrlaVlOx7vd2c19Ps4xBawJMngxzxlG2p
-         VqSQ==
+        d=cloudflare.com; s=google09082023; t=1796934624; x=1797539424; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IDf3paQaiGOujKlj5fDggXGqGvSP+Xj1ZQMxoyfp1rs=;
+        b=ad5YjxG9ehoz7pIVyb6KPcq24yMmQcUQF7lEO1Nr4D5k90QEQbWXdaWeQjGpz7JM/N
+         d9sw2XoA2SEGrEWX6Srxykwk1ifVBEQa6EPJXi11kQCrpc3Gm+h0ntgNDx9BbmA9tWHj
+         k5hsAdde1i5Ru4X6DGSi9wBxwz+2VooLEGqEcqm38J+szmlk/hyjCyBxdDv1fkjyp52i
+         jNhn4TfdAiqbG3skpVDet+lPvQTNM7YEqmJ4hN9kkuk8McYWBu9H2ihgxK+RfsaybbVH
+         AVqrBu3GrNG3iysrhVrbsBM49YfzahrVD6xY1XZJl0Rs6cAnGBY3BRQlmapb+6ZzyPu0
+         hgMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934447; x=1797539247;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
-        b=j950oiPy6w9leUMU+/f4Dw/QsDhRADKtWk+/LtPUr0Hmulo3SiuIFyZzO/Jod1MRJ8
-         82Vs3xQ+Gj8qktiK0kPpfdjGX7o47ijAZvehqi+Xx8L7aGFmpzWl9Y1IRZkkrdH15e5K
-         i1+uw0w6LvUorS7AF1aiqCSHtWaxTi9m1wISON0UjbD5ZUNTIXmAuKNZ7QjfsKEFQ9qz
-         8YjHazPimfpwBUB9RkWu0Th7cV7nQuwMIPIvriR2zC8rY3tEUlZ2sZS2iIrpEpBgkR61
-         o2twUxUJs+ZDRJIBaPUJOJqV+yq2Jnl8+ISk+pX5s4FKEKexxrFs2+CoZhNSOWoczIoQ
-         g3MQ==
-X-Forwarded-Encrypted: i=1; AL+hErHv+mMj6YdvMby9Lk/Wi0XSbw4/r6dZb6cGRr4lbgzTLDLGUCROuCumPiqNddDjoy9HLN1unI4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p1GwZ32dsyMXuMFCdtooueosQSnXm+CZ4cptRcHnkhI5AJ8uH
-	sWtszqiv2g28zHgagysjVF5rDH5p5Jrj1FCGnSINM52Df76eI/3Ua0Et9iYgtyx1LdkAzoED7gG
-	hD4Gq4ALYMgw2lwlK833kRin3BOuuFF/+Sprw3/kojukbdrNwKTunXJR+jCJcKABdXg==
-X-Gm-Gg: AZFdTZfSsgkIRm01HCKWSq7GFJPN02Qpoey3/C7+UqvjoFPx4sPfzNNrDSQfuW2WYqF
-	guoaltGp/QaxiHXdZIC7POjI31C9F9LNAQvS+D49g/jqWSfhnkfO8ZExXg5rMEhNmEe61Lnpfok
-	JBG9uVrD5p1lkoCnA1ev8RTpub3/e7ZitJd6DMqNZIftJmUx+0NXcjxn5M7Q07gi45jW31dqvOb
-	HvvU2RrIuBjr5ihP028ULtwUvRqnJOAgq9Fn0zjYR/r7sFgOsOfZNp7GvgKsGkRCQVxfOjCeEVf
-	96mzrdLjDodg1G9AC+sr9WYTDoaON7omH3cemdGCCZCr/n/c6FlLHBjR7Ekavs0pqwYt8haB4FH
-	7vOZ7Q0vV/c9ibyfUvj2sEhX1CPbLnTK8X73Y4TfVhPpC3D9TpQv9XIJMJ48wyBOtYUalpw+LSu
-	QfmKOa3Yutb8nBdBRlHUp28k0aMEFDxJM=
-X-Received: by 2002:a05:600c:c089:b0:4bc:2614:89bb with SMTP id 5b1f17b1804b1-4bc286eaebbmr3378375e9.17.1796934447636;
-        Thu, 10 Dec 2026 12:27:27 -0800 (PST)
-X-Received: by 2002:a05:600c:c089:b0:4bc:2614:89bb with SMTP id 5b1f17b1804b1-4bc286eaebbmr3378065e9.17.1796934447297;
-        Thu, 10 Dec 2026 12:27:27 -0800 (PST)
-Received: from localhost (p200300cc9f174ae238c68dc9ccaa50ae.dip0.t-ipconnect.de. [2003:cc:9f17:4ae2:38c6:8dc9:ccaa:50ae])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28897d8asm3233315e9.10.2026.12.10.12.27.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 12:27:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796934624; x=1797539424;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IDf3paQaiGOujKlj5fDggXGqGvSP+Xj1ZQMxoyfp1rs=;
+        b=lYNkD7xC0z1WX6K1JjYXyR2TOwn7gbntp3r7PfvTOmE0kJdf6Bt/6kDC1S7253+Spc
+         rwZ8FWDpOBfwbLjedRwy0ZO6XcTD8wi0ds0qtJ+0fo8tGtP53AqtlmDA0H7T6nSF3TuI
+         FaveBtjgSAA7oL6g9qkuhf+qqqpEI3T9icEkjh9aOJIaOK9iaELNfcE82UcU2lYlw45k
+         V9hWGWE7LjIKSseQiV+rr1dKF+xCZk8WR08xJwaJr5NpnPVvaLzK6+52bIpSoeXsBJCB
+         WGr/gs2UWVXyVKRyyF268deOp5L2kMs0BTczQUvoCPr4ujlqnXpkVULuNLJgSZH2/Tgr
+         rbdw==
+X-Gm-Message-State: AB4q+uH3xrrYd35bzlUmnI82qSObnhHmfnQGXI2xwBxWA095w6BzX+RF
+	78FpG3W/R8mAlg2bVKJbKCAErXO/PWsZP+OrFWpCrm/zibmbO+QkFjWC4hUlzBc6NfGRf91sFMR
+	zqa6IFLQ=
+X-Gm-Gg: AZFdTZfJZ/b1TD8beBr/xjOBOXaKRG21fFZ3WqcUo7m09/pld3RTgVaILgVcgKIoccH
+	0GKKVmKggxSztXBUIOQy16hWtJEZf+bTKHA6ADcxVyRlHNU6qsrki6PIluBovh2qtCFmm1oc+DI
+	/iQw+MHamTa0FEJeyyJs+I77rkJKjs5pFu597TJ2OBPJOc9XtlBbVVOCYMx2jMnZOvntMZopLFG
+	50xhnPGds6aogJA2S+YTklH3PnmQHWJMXC2ubBl/AUZCOJwKreaQVtO104GeieG7x2u43q01aFy
+	ccSykxKRK+6BbSPQIK+kemfLaFxXqpNztCObDp+Pr96/2GKh2qWRH1Ji2nNQFKrY5akyyzCXm3t
+	uald0YiBkfNWkWbBXtLyZx0z0SW586gcf2+tL/CdKKZGttDSGLw08VEicOWoMyYlIMywwZgry7K
+	uBGuIK8CR0OYJzDLeXgvaKXz57czlxOZqI5WJWirLitjp5B6RoMB/tku0ApNRU2YS91JrqapKOl
+	K0YD/p91p0azgLcS7RKtgLiBylwjwHOlAVE3MeD6x/rGJkJATN9SyqXB5MxbPibEixYW98mlCCm
+	VZrAjRVFqzphlDG/cbuqa+G7850xghKm7+JqlL5zGE2V/sA=
+X-Received: by 2002:a05:6402:2113:b0:6bc:ab23:9484 with SMTP id 4fb4d7f45d1cf-6c16d35eb2emr319877a12.23.1796934624098;
+        Thu, 10 Dec 2026 12:30:24 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 12:30:22 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	David Keogh <dkeogh@amazon.com>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Nimrod Oren <noren@nvidia.com>,
+	Alasdair McWilliam <alasdair@mcwilliam.dev>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Breno Leitao <leitao@debian.org>,
+	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Danielle Ratson <danieller@nvidia.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	bpf@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kernel-team@cloudflare.com,
+	nh-open-source@amazon.com,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	"Remy D. Farley" <one-d-wide@protonmail.com>,
+	Amery Hung <ameryhung@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Roulin <aroulin@nvidia.com>,
+	Anil Kaushik <anilkaushikwireless@gmail.com>,
+	Demos Ra <demosthenes.ra@gmail.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Joe Damato <joe@dama.to>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Li RongQing <lirongqing@baidu.com>,
+	Louis Scalbert <louis.scalbert@6wind.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Martin Karsten <mkarsten@uwaterloo.ca>,
+	Matt Bobrowski <mattbobrowski@google.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Song Liu <song@kernel.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Wang Zhan <wang.zhan@smartx.com>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zhou Qiuyue <n0ps1edzz@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jeff Layton <jlayton@kernel.org>,
+	Tianyi Gao <tianyi.gao@linux.dev>,
+	Tianyi Gao <tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 00/13] net: extra TX headroom for local egress
+Date: Thu, 10 Dec 2026 20:30:03 +0000
+Message-ID: <cover.1796916434.git.tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,144 +160,220 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 21:27:25 +0100
-Message-Id: <DNHC3JWN8X4D.IM017E0JYIB3@redhat.com>
-Subject: Re: [PATCH net] selftests: hsr: allow expected duplicates in the
- clean link tests
-From: "Felix Maurer" <fmaurer@redhat.com>
-To: <caoping@cmss.chinamobile.com>, <fmaurer@redhat.com>, <kuba@kernel.org>
-Cc: <pabeni@redhat.com>, <shuah@kernel.org>, <netdev@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261209033838.3628193-1-caoping@cmss.chinamobile.com>
-In-Reply-To: <20261209033838.3628193-1-caoping@cmss.chinamobile.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Caoping,
+This is v4 of the extra TX headroom for local egress series that David
+Keogh posted as an RFC [1]. The changelog is at the end.
 
-Thanks for sending this patch. I have seen occasional duplicates in
-these tests recently, especially on architectures other than x86 because
-the whole thing is timing related. I'm not sure that your fix is the
-right thing to do, though; please see my comments inline.
+Note: patch 3 depends on commit f564749b3b26 ("net: record XDP programs
+propagated to lower devices"), which is only in net-next. Patches 6-8
+change tcx, the verifier, libbpf and the BPF selftests. An Ack from the
+BPF maintainers on them would be appreciated.
 
-On Wed Dec 9, 2026 at 4:38 AM CET, caoping wrote:
-> From: caoping <caoping@cmss.chinamobile.com>
->
-> test_clean() and test_cut_link() run a 400 packet ping at a 10ms
-> interval, so the measurement spans four seconds.
->
-> The duplicate detection records seen sequence numbers in blocks selected
-> by seq_nr >> HSR_SEQ_BLOCK_SHIFT (hsr_framereg.h). A block is stamped
-> when it is created and is not refreshed while the block stays in use, so
-> a block whose sequence range is not touched for HSR_ENTRY_FORGET_TIME
-> (400ms, hsr_main.h) is dropped on the next lookup and its whole range
-> counts as unseen again.
+Locally generated UDP, raw and AF_PACKET packets, and AF_XDP packets in
+copy mode, get only the headroom that needed_headroom asks for. If an
+XDP or TC program needs more, the skb is reallocated or copied for every
+packet. This happens in three cases:
 
-No, this is not the reason for the observed duplicates. The range in the
-block is touched all the time during the test. The problem is that the
-with the packet pacing in the test (1 packet every 10ms) the timestamp
-of a block (64 sequence numbers) expires while there are still sequence
-numbers for this block arriving. All sequence numbers of a block only
-arrive after 64 * 10ms =3D 640ms.
+- An XDP program on a veth peer needs XDP_PACKET_HEADROOM (256 bytes).
+  The peer copies the packet.
+- A program at TC egress adds headers. The skb is reallocated.
+- A namespace sends through a veth pair, and a program at TC egress of
+  another device, such as the host uplink, adds headers. The skb is
+  reallocated on that device.
 
-When we're close to the expiry time of the block and if one duplicate
-arrives / is processed before the block expires and the other one after
-the block expired (leading to a new block), both duplicates are
-accepted.
+(patches 1-2, from David Keogh) This series adds tx_extra_headroom to
+struct net_device. It is reserved only where a locally generated skb is
+allocated. (patch 13) A test checks that TCP gets the same headroom as
+before.
 
-Apparently such timing occurs more frequently on some architectures than
-on others.
+Each case sets the headroom in its own way, to keep the new UAPI
+minimal:
 
-> Increasing sequence numbers keep creating new
-> blocks, so over a four second run a frame that is retransmitted by HSR on
-> the second path can land in a range whose block was already recycled and
-> be delivered twice.
+- (patches 3-5) The kernel sets xdp_headroom of a veth or netkit
+  device when XDP is attached to its peer. New skbs on the device then
+  reserve enough headroom for XDP_PACKET_HEADROOM.
+- (patches 6-9) Add a BTF decl tag "tx_extra_headroom:<bytes>" as
+  UAPI. A tcx egress program declares it, and the verifier reads it at
+  load. libbpf gets a __tx_extra_headroom() macro for it.
+- (patches 10-12) Add a VETH_INFO_TX_EXTRA_HEADROOM UAPI for headers
+  that another device pushes, such as the host uplink. It is like
+  IFLA_NETKIT_HEADROOM for netkit [5]. The CNI plugin sets it at veth
+  creation, as Cilium does with netkit [6].
 
-This is also not correct. The test doesn't touch a sufficient number of
-blocks to start recycling them. The issue is the expiration of the
-block.
+tx_extra_headroom is the sum of the tcx tags and the veth attribute,
+limited to 512 bytes. The XDP case has its own field, xdp_headroom. Both
+fields are a byte in units of 4 bytes. At each allocation, the skb
+reserves tx_extra_headroom, plus the part of XDP_PACKET_HEADROOM that
+needed_headroom does not cover, at most 512 bytes in total. So a program
+at TC egress can push a header, and XDP on the peer still has
+XDP_PACKET_HEADROOM in front of it. If a bridge or openvswitch changes
+needed_headroom later, the next allocation uses the new value.
 
-> The duplicate discard algorithm of IEC 62439-3 is allowed to accept an
-> occasional duplicate, so this is expected behaviour and says nothing
-> about link health.
+For all three cases, one option is to raise needed_headroom instead.
+This causes a regression for TCP and forwarding, because
+needed_headroom is also the minimum that ip_finish_output2() and
+ip_forward() require. tx_extra_headroom does not change the headroom of
+TCP packets.
 
-I think that under perfect conditions we should be careful to accept too
-many duplicates. I agree that some may be okay but always accepting 10%
-duplicates doesn't sound optimal to me.
+Performance:
 
-I have two other ideas: 1) we could just send at a faster pace (e.g.,
-5ms) which would make the block expiry not an issue anymore because all
-sequence numbers of a block arrive in less than the ENTRY_FORGET_TIME;
-or 2) try a pace so that the ENTRY_FORGET_TIME isn't a multiple of the
-pace.
+All tests run on a Xeon E5-2640 v4 with a ConnectX-4 Lx NIC, with v2
+of this series on net-next at d6816d9a93b6. v3 and v4 were not
+measured again. Details of the artifacts are in [7].
 
-What's your thought on that?
+The first table shows the regression when needed_headroom is raised
+to 256 on both devices of a veth pair. XDP runs on the namespace side:
 
-> Both tests pass accepted_dups=3D0, so a single such frame makes them fail=
-.
-> The shorter pings in hsr_ping.sh and prp_ping.sh cover one second, never
-> cross an expiry boundary, and do not fail.
->
-> On the netdev CI the failure rate was 7 of 192 runs, all of them in these
-> two tests: six on test_clean() (HSRv0 twice, HSRv1, PRP) and one on
-> test_cut_link() with PRP. Running the test locally on a 7.4.0-rc5 based
-> kernel failed 2 of 13 times, with one and two duplicate frames. The
-> packet loss tests use accepted_dups=3D40 and never failed in the same 192
-> runs.
->
-> Use the same 40 frame margin as the packet loss tests. This was checked
-> to still catch real faults: with both slave links of the source node
-> forced down before the run, test_cut_link() fails with
-> "Unexpected packet loss (100%)".
+test                                 net-next       needed_headroom 256
+netns sends TCP to host              32.1 Gbit/s    30.8 Gbit/s
+host forwards 1400B UDP into netns   0.583 Mpps     0.366 Mpps
 
-This is testing a very different property. Just because 100% packet loss
-on both links is found by the test, it's not automatically good for
-testing the behavior in regards to accepted duplicates.
+The second table shows the gain from the extra headroom in all three
+cases, with 1400-byte UDP payloads. All numbers come from one kernel
+with v2 applied, with the extra headroom off and on. Between two
+kernels, the code layout alone changed the rate by up to 13%.
+Off uses a benchmark-only patch for the XDP case [7], the push program
+without its decl tag, and a veth pair without
+VETH_INFO_TX_EXTRA_HEADROOM:
 
-> Signed-off-by: Caoping <caoping@cmss.chinamobile.com>
-> ---
->  tools/testing/selftests/net/hsr/link_faults.sh | 9 +++++++--
->  1 file changed, 7 insertions(+), 2 deletions(-)
->
-> diff --git a/tools/testing/selftests/net/hsr/link_faults.sh b/tools/testi=
-ng/selftests/net/hsr/link_faults.sh
-> index be526281571c..90af82040314 100755
-> --- a/tools/testing/selftests/net/hsr/link_faults.sh
-> +++ b/tools/testing/selftests/net/hsr/link_faults.sh
-> @@ -214,7 +214,12 @@ test_clean()
->  		return
->  	fi
->
-> -	check_ping "$node1" "100.64.0.2" 0
-> +	# check_ping() sends 400 frames at a 10ms interval. Sequence numbers
-> +	# advance fast enough to recycle detection blocks, and a frame that
-> +	# arrives after its block expired can be delivered twice. That is
-> +	# expected for HSR and PRP, so allow the same margin as the packet
-> +	# loss tests.
-> +	check_ping "$node1" "100.64.0.2" 40
+test                                          off          on
+host to netns, generic XDP_PASS in netns      0.237 Mpps   0.283 Mpps
+host to netns, generic XDP_DROP in netns      0.386 Mpps   0.465 Mpps
+host to netns, 20-byte push at TC egress      0.385 Mpps   0.468 Mpps
+netns to uplink, 20-byte push on the uplink   0.190 Mpps   0.219 Mpps
 
-The comment is inaccurate (see above). But in any case: please do not
-add description of implementation details far apart from the
-implementation. This comment is almost guaranteed to go out of sync with
-the test implementation.
+Out of scope:
 
-Thanks,
-   Felix
+- Auto-tuning for the second and third cases [8].
+- Backlinking the originating netdev to set tx_extra_headroom for the
+  third case [9].
+- Native XDP on veth. veth_convert_skb_to_xdp_buff() still copies
+  these packets, so xdp_headroom only makes their head larger until
+  the copy. On arm64 with an MTU of 1500, this moves IPv4 UDP payloads
+  of 1414 to 1472 bytes from kmalloc-2048 to kmalloc-4096. A follow-up
+  veth patch removes the copy for XDP_PASS and XDP_DROP, and so would
+  Slawomir Stepien and Maciej Fijalkowski's generic skb XDP handling
+  for veth RFC [10].
+
+Changes:
+
+v4:
+- Keep the XDP case in its own field, xdp_headroom, and compute it at
+  each allocation (Willem).
+- Make tx_extra_headroom and xdp_headroom a byte in units of 4 bytes
+  (Willem).
+- tcx adds the tags to tx_extra_headroom and subtracts the value it
+  added before, instead of recalculating it (Willem).
+- veth writes VETH_INFO_TX_EXTRA_HEADROOM to tx_extra_headroom, so
+  10/13 no longer adds ndo_get_tx_extra_headroom or changes core code
+  (Willem).
+- Explain in 2/13 why AF_XDP and AF_PACKET with PACKET_QDISC_BYPASS
+  still reserve the extra headroom.
+- Add a __tx_extra_headroom() macro to libbpf, as for the "arg:" tags.
+- Parse the options of xdp_helper with getopt() (Willem).
+- Add a test that TCP is unchanged (David).
+- Test that VETH_INFO_TX_EXTRA_HEADROOM leaves room for a push on
+  another device after forwarding.
+
+v3 [2]:
+- Mount bpffs on /sys/fs/bpf in tx_extra_headroom.py if needed.
+  NIPA's VMs boot without it (Paolo).
+- Mention in 3/11 and in the documentation that native XDP on veth
+  still copies locally generated packets (Sashiko).
+- Document which packets get tx_extra_headroom, and the -EEXIST
+  failure for two decl tags (Sashiko).
+- Bind in copy mode with xdp_helper -t (Sashiko).
+- Add the maximum of tx-extra-headroom to rt-link.yaml (Sashiko).
+- Check the value set at veth creation at tcx ingress of the peer
+  (Sashiko).
+
+v2 [3]:
+- Drop "configurable" from the series title and rework the cover
+  letter.
+- Drop IFLA_TX_EXTRA_HEADROOM (Willem, Stephen).
+- Set tx_extra_headroom on veth XDP attach (Stephen), from the BPF decl
+  tag "tx_extra_headroom:<bytes>" on tcx attach (Dragos, Willem,
+  Stephen), and with VETH_INFO_TX_EXTRA_HEADROOM at veth creation.
+- Turn the LL_ALLOC_SPACE() and LL_ALLOC_SPACE_EX() macros into static
+  inline functions (Willem).
+- Test the veth attribute with YNL only (Jakub).
+
+v1 [4]:
+- Add the veth XDP case and the needed_headroom regression data to the
+  cover letter.
+- Remove LL_RESERVED_SPACE_EXTRA(), which has no user.
+- Replace the RFC data-path selftests with a test of a push at TC
+  egress.
+- Add tests of generic XDP on a veth peer and of setting both ends of
+  a veth pair.
+
+RFC: [1]
+
+[1] https://lore.kernel.org/all/20261015235335.4162993-1-dkeogh@amazon.com/
+[2] https://lore.kernel.org/all/20261124175824.60470-1-tianyi@cloudflare.com/
+[3] https://lore.kernel.org/all/20261119013830.36935-1-tianyi@cloudflare.com/
+[4] https://lore.kernel.org/all/cover.1794020868.git.tianyi@cloudflare.com/
+[5] https://git.kernel.org/torvalds/c/b9ed315d3c4c
+[6] https://github.com/cilium/cilium/blob/4a5cd2a20e31/pkg/datapath/connector/netkit.go#L63-L67
+[7] https://github.com/tgao-cf/tx-extra-headroom-bench/tree/main
+[8] https://lore.kernel.org/all/20261108214356.95406-1-tianyi@cloudflare.com/
+[9] https://lore.kernel.org/all/20261110201250.95225-1-tianyi@cloudflare.com/
+[10] https://lore.kernel.org/all/20261110101941.1059662-1-sst@poczta.fm/
+---
+The iproute2 patch for VETH_INFO_TX_EXTRA_HEADROOM will be posted after
+this series is accepted.
+
+David Keogh (2):
+  net: add tx_extra_headroom and netdev_get_alloc_headroom()
+  net: reserve extra TX headroom for local egress
+
+Tianyi Gao (11):
+  net: set xdp_headroom of the peer on XDP attach
+  selftests: net: add an option to send a frame in xdp_helper
+  selftests: net: add test for XDP headroom on a veth or netkit peer
+  bpf, tcx: Set tx_extra_headroom from a decl tag on egress programs
+  libbpf: Add __tx_extra_headroom() macro
+  selftests/bpf: Test the tx_extra_headroom decl tag
+  selftests: net: tx_extra_headroom: test a push at TC egress
+  veth: add VETH_INFO_TX_EXTRA_HEADROOM
+  netlink: specs: rt-link: add veth attributes
+  selftests: net: tx_extra_headroom: test the veth attribute
+  selftests: net: tx_extra_headroom: test that TCP is unchanged
+
+ Documentation/netlink/specs/rt-link.yaml      |  16 +
+ .../networking/net_cachelines/net_device.rst  |   2 +
+ Documentation/networking/netdevices.rst       |  62 +++
+ drivers/net/veth.c                            |  38 ++
+ include/linux/bpf.h                           |   1 +
+ include/linux/netdevice.h                     |  49 +-
+ include/net/tcx.h                             |   1 +
+ include/uapi/linux/veth.h                     |   5 +-
+ kernel/bpf/tcx.c                              |  27 +
+ kernel/bpf/verifier.c                         |  34 ++
+ net/core/dev.c                                |  20 +
+ net/ipv4/ip_output.c                          |   2 +-
+ net/ipv4/raw.c                                |   2 +-
+ net/ipv6/ip6_output.c                         |   2 +-
+ net/ipv6/raw.c                                |   2 +-
+ net/packet/af_packet.c                        |   7 +-
+ net/xdp/xsk.c                                 |   6 +-
+ tools/lib/bpf/bpf_helpers.h                   |   2 +
+ tools/net/ynl/Makefile.deps                   |   3 +-
+ .../selftests/bpf/prog_tests/verifier.c       |   2 +
+ .../bpf/progs/verifier_tx_extra_headroom.c    |  40 ++
+ tools/testing/selftests/net/Makefile          |   1 +
+ tools/testing/selftests/net/lib/xdp_helper.c  | 104 +++-
+ .../selftests/net/tx_extra_headroom.bpf.c     | 146 +++++
+ .../selftests/net/tx_extra_headroom.py        | 521 ++++++++++++++++++
+ 25 files changed, 1070 insertions(+), 25 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/verifier_tx_extra_headroom.c
+ create mode 100644 tools/testing/selftests/net/tx_extra_headroom.bpf.c
+ create mode 100755 tools/testing/selftests/net/tx_extra_headroom.py
 
 
->  	log_test "${tname}"
->  }
-> @@ -254,7 +259,7 @@ test_cut_link()
->  		log_info "Cutting link"
->  		ip -net "$node1" link set vethB down
->  	) &
-> -	check_ping "$node1" "100.64.0.2" 0
-> +	check_ping "$node1" "100.64.0.2" 40
->
->  	wait
->  	log_test "${tname}"
->
-> base-commit: 229a3df3965f65d673a40b89433518812091eee5
-
+base-commit: b297340771f71d758b5106dddfdcf7e19a21e6a0
+-- 
+2.56.0
 
