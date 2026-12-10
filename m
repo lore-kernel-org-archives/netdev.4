@@ -1,72 +1,150 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906386;
-	b=gg9O0psklHhjGcwNCsIyO+rz22ZJcqoN9dz1uwTBi5Ho2Wf5eKwL2wnqS24QeaX7XQ58
-	 TdmT1cXuQJm6yiTDYSs3xBBVIgbXroeva82GPuK4DGC9ypFLJ283LuFNlu6J5Dcvpe1a1
-	 48BDN0pOrIcSPeyGh8lnsEMLPcZEHyGNAMHz5Oh/tI8MMxsQdgoqDriqFpOTXvmyjB/GQ
-	 Im7T4dVu/kNxwwbYhuT+FN7nn3q8yFl7qr/JCm4rdzWou3OSHWoTsv91Qmnbs3PxRiXMk
-	 NdBSGTZlubjD9ldXlWV1So3olgcGtvkbcl5b4M/HMA3FErXUBhMST95YUk5bZvs+9CA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906386;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=XO4C6Y+l1H4f2HDY1jMXU4ar+9Bd/M4KKk3JspGuhJo=;
-	b=iK93FVNComchlDlu0Zl0s2Qef+7oYmazhWH9yz6MfsDakOaW8q+Gutza58S0MqHojpyy
-	 U9RAfHIs7mCEMZ9zfu98B3xdKLchqD9VtEC9Lj2FvNVPEhC4BX5hgZqxrsWPBHDGXVuLr
-	 rt5CypVkB2mmUoPbGf5EcM2a28Kv9Exc3LsUfiLp0ZZ/GUaGoD4tZf07TUUZCw9T6zI4G
-	 ZhMymD+FeriQTOsHiL5zt1J6M4CRxz4mS6/ISb2ijO7IF4WR4B1dIdfhHxq2l/x0J6X1m
-	 hYd6m4LUAhs09HhD2dWs/eEe2Py8e+RlAd2y4hQJJj8RznHq4lYJy/GU70NfWJHinoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFfJzufe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796906575;
+	b=uEztm/hmk7iDvFTRQ+yqpTC1ZwVTpPpsFCNQ/pjCs477ZG3n2yJ9WXiU6K1KXxjPmOyt
+	 LO5/GZj5IGuzGjP0hOY8gfzKbgF7YqxJ8ldwCCf2KZOo6n1ii41UFfDOYMSOJKNZGGvDh
+	 KyMFk81j6TLnvy90uEpfVZyeF/avCKfz9qiBt54PxrF3uLN9przl3ltomX/j5z1+fpS32
+	 Nm/QFpiLLubIF89nWrTC68vBJnRqgRXyQox4bQLukZxxK4+pZgoDQDCOAhRESviWbWI7R
+	 WKCGG1erYIkjj8oVy/BfHcLKgFd813/ypjdK3rd+NwaRbeI+Nh+YwutXpy2/tEVDt5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906575;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gYyYc7Krlj++AEtS+CoTTLbWF96JSmTgQ3lVydtorlg=;
+	b=mbwkEvyveXJOR3VTIuQVB9UVh1dtsWDhfi0dBaLvwgCQWMdBvKhIlFyn0Cp/8n2h5RhK
+	 z+VD1I+P9Qp3H6+Cr9IS8kx5i4erIGgM1x96InQCP25r8+YKflvW402gO0vZn39UOK7AX
+	 u51N7A8lV/WLAyHZZD55hTTL3c0Nv5/WKIcizgwtgXf0g9HLHH0yqZeaPHQ1sIkCjHuIC
+	 IWECIOgEWFBzZpB8sx/zoGdxYVHG5djo4CoIefjLdg1JD1p6rzby+QEWQv9unbGjkPKaA
+	 2ZI8UeeyXX1KLVo4SAFBzY0AjXLqgiHLK5Z2M6p0wnfoV76/9X7izbiAuui4qqajHMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hydroquebec.com;
+	spf=pass smtp.mailfrom=hydroquebec.com;
+	dkim=pass header.d=hydroquebec.com header.i=@hydroquebec.com header.a=rsa-sha256 header.s=selector2 header.b=ExN5JgT+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.3
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11010003.outbound.protection.outlook.com [52.101.191.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF16C606A68D;
-	Thu, 10 Dec 2026 12:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB232606A331;
+	Thu, 10 Dec 2026 12:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB232606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hydroquebec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hydroquebec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFfJzufe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B22F21F00A04;
-	Thu, 10 Dec 2026 12:39:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906386;
-	bh=XO4C6Y+l1H4f2HDY1jMXU4ar+9Bd/M4KKk3JspGuhJo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nFfJzufeDP/se5GD3BJezDeAikDDumpdIbXASPrM2rRFEfmEOzkYILA733LE06I5Y
-	 ELmLQ23qC/h0OYbKLpkmh80+Ln0riKlocaIM3oC09EzYrQAMzwS8lXG/VckiOHPb3H
-	 r3Dy5qK3gI+j7U15L/rE7p5kQMAcNY0RpS58DxuV4qxzUMyM2VBDgHZrke0jVTP64E
-	 pIwVN2ZH/UJ4+OwM6/Yv4OzkLxZvnBxlX3g0wbliQdklWxXWTxPccjjvRrRhtVnNMn
-	 i+p3DfO2Wn6p0Vqub710vgzxncrvKTpz6u+WcwTH4gKtayhAxCR/IYKr879LsIkt/m
-	 JwhezHKKeFfWw==
-Date: Thu, 10 Dec 2026 13:39:36 +0100
-From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, 
-	Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
-	Gregory Clement <gregory.clement@bootlin.com>, Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Christophe Leroy <christophe.leroy@csgroup.eu>, Herve Codina <herve.codina@bootlin.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
-	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
-	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
-	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
-	Aleksei Sviridkin <f@lex.la>
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-Message-ID: <axqVb6gEUMpzE13C@solitude>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
- <axk2gdWw1w_WudUN@solitude>
- <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
- <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hydroquebec.com header.i=@hydroquebec.com header.a=rsa-sha256 header.s=selector2 header.b=ExN5JgT+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=US1pI0xyAeUM9UenuNwEjw8yncIzozZo5YxEu9l56bmVq7I6gx42NWYJGNALUTaPvUHdVDF85LnWgddBFUdktSNPeEq2XyAPyoIVaoHzZ+7lGNYdlJ1z0FozjMO0433HzXd91Id691B96pv9qMlDkfRHXlcRLq1JYrQWIBzpvEtvtTeRe/PdcQ0aGchidcA1tV9LbH2xv4iz+/1aNOPYxUKfNRpn88LalrpwpZAU/0exQ6XxhH+I5pzpGLLrYTdf3ipF5UAldPC/yNk+SUAHttjoUzfJKYYJPKbXDNJ67gu3YnTMdvTedYq8fY8dpIrhMXthTbQuMhmrLXezZoQ9yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gYyYc7Krlj++AEtS+CoTTLbWF96JSmTgQ3lVydtorlg=;
+ b=ppROfJ2TMM8l/9AJGs8jfyR4S+RCH4ogBr2tuEwG9XJ8RWT0NuyBb+q2RGmgUtdNMQezo/MyDxVWmzkMpzDvCvE+kbVF37VouZktwJaZU+oeS7um+l0WVRQAOk2Fmxae9Z1XeDPcizzzy86b712kQ3005qtUE+wR4dLsGo/FcVAUN7xkQ4ueqKz3mBck7HJehGVZv+A+/jS7u5W9Qf2VKo5b1OuLVEqcW/Nteq7E8s3At73BlPuoXAqIFN5qG/IRY2/iyABZdP1imSs+YzFlLxn+S+wu2VWvtJ771apVgL6cl5IP0wW2Am0siiyN9ZRATKHY7QRTPxwigRSaiuAswg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=hydroquebec.com; dmarc=pass action=none
+ header.from=hydroquebec.com; dkim=pass header.d=hydroquebec.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hydroquebec.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gYyYc7Krlj++AEtS+CoTTLbWF96JSmTgQ3lVydtorlg=;
+ b=ExN5JgT++UEi0Sm7Ydj+SUaHlVvuyj7ze5Egp5cD3GF04gJulaGXfPJW2QwuFLb9ONMlPx/x1e5OT9Ka50M2xe1cWAe12vS3tA1BlHESYCFyeu6H5RPPDRtnmZcNdCenWN8DqM/zQvLK4CojFXEi6Gg6+WKsBZ96qfgxm2XvQi9QF35NmcqyE3Q5vPhYZgzqIU1CuGz6Bq8QtAVvtnHWdPL8yor83hOYf6BrWI3FGIfYTjsBDc9KSK18qk2hwvKW+/wZ7PdE032KihBr+89yyTfZT0ya77Ch9y50OyYZE3IIgs0SYFCtdzGQGr1KcRRSKxbjVwD/VNgr9GP7MaLO1g==
+Received: from YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:18d::8) by YT5PR01MB918623.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:19b::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
+ 2026 12:42:51 +0000
+Received: from YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::aae3:5d66:3923:ae40]) by YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::aae3:5d66:3923:ae40%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 12:42:51 +0000
+From: =?iso-8859-1?Q?Choini=E8re=2C_Vincent?=
+	<choiniere.vincent@hydroquebec.com>
+To: Paolo Abeni <pabeni@redhat.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>
+CC: "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Simon Horman
+	<horms@kernel.org>, Matt Fleming <mfleming@cloudflare.com>, Aleksandr
+ Loktionov <aleksandr.loktionov@intel.com>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
+Thread-Topic: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
+Thread-Index: AQHdg3DYQ7oK/RtgD0S1Gr+BfavCeLdV/CYAgABCx94=
+Date: Thu, 10 Dec 2026 12:42:51 +0000
+Message-ID:
+ <YT4PR01MB647290A0A231806FD736A8296AE3542@YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM>
+References: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
+ <147621eb-ac7b-4e70-9063-5858b6df3516@redhat.com>
+In-Reply-To: <147621eb-ac7b-4e70-9063-5858b6df3516@redhat.com>
+Accept-Language: fr-CA, en-US
+Content-Language: fr-CA
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_74ec6976-0d4f-4459-9ebb-a5d0bc53b1ce_Enabled=True;MSIP_Label_74ec6976-0d4f-4459-9ebb-a5d0bc53b1ce_SiteId=f40a10f0-50ee-4880-9a37-6e1dd4ac2ff3;MSIP_Label_74ec6976-0d4f-4459-9ebb-a5d0bc53b1ce_SetDate=2026-12-10T12:42:12.891Z;MSIP_Label_74ec6976-0d4f-4459-9ebb-a5d0bc53b1ce_Name=Public;MSIP_Label_74ec6976-0d4f-4459-9ebb-a5d0bc53b1ce_ContentBits=1;MSIP_Label_74ec6976-0d4f-4459-9ebb-a5d0bc53b1ce_Method=Privileged;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=hydroquebec.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: YT4PR01MB647290:EE_|YT5PR01MB918623:EE_
+x-ms-office365-filtering-correlation-id: 411ad3b2-252e-446f-695c-08df56bb1a67
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261021123027099003|261102123227099003|261026121527099003|261022075727099003|4143699003|11063799006|56012099006|5023799004|6133799003;
+x-microsoft-antispam-message-info:
+ RAMnrz426CklnMCCDTTZ1GXe8vMz99F6gMgoCpzDhKgAvO7eTIW4LOVUh4YvghtNWxveZePjuT/KqLcGSu3kW0iAUPmycDwK4tnpVDBULkQ2W/fwiqTLa7CFfyW4XEfUtPEUj8zTdbaKRSGXvcTIF1JrEXIG23gecpuZwM5gABTQkr17z29/BdYMZmPpo2rB5L/6vrXz3Yi0YGR5F4GVmVs/Tl4YmeGCqVXtOKZmiX2J2hgaShQGeSMUPTGlCmvh4xiEz9nya5T180JH2X0RF9kXfANnmwDvcKlLMcxnC3rkmIDwjeBH9UERSqRvV5CwVK55igAwllvzJdmcNawvlABiWwf/R9c8Z/Z1p2g8OjOeYNrGi8fRxwMQIqF1kwWyDamLorwugvWyRwMCQKrOvPNq3ng/NFDuf+ThN5MynufO5k+siTPd9UjQanDLF3q3+ZpOA2YgmoR/WTD+nV7hGRhXLDLni56TPFWGpPKpMxwKCKvnNH87OjXIhT1X6lv1hKZdzzvJL0dP3T/7M1ADDKoR4SdXQ8+ydXu+gN12+duR7qfl5WRzhd4HtSUnzVOyNGcLFnBj2z5ucKUKjLw3bFYOaqIA9ww91HSwnLf3T9w+fbX3VwXNOyEw4p8oTQZ8FIcDxoaIAbVwEgWOFg+nNi6hNuD0oI8YlAmBgSEX6KbL85VajzX1KhCnsQwkSQlsYY0jMib3FfDZJplWoTpgHj9pJ3LAK+DesQeIJSoDuvg=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026121527099003)(261022075727099003)(4143699003)(11063799006)(56012099006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?NKG7uPv3O27UQB72Cqa4MXZA1d1s+9JvC+DQ+ezghcK/oDnDyCVf6Yh3VM?=
+ =?iso-8859-1?Q?KMXrgOrMDlDNnd1OmtBj6dc/1ijBftr/8ANZH3jYoL2dP/V76IviYcKBSI?=
+ =?iso-8859-1?Q?cNgUtC6gQs57qVWvlHlZ2nooM4/0HjlZYdCu4h2TDMUDRdjSxxHK6hYc9/?=
+ =?iso-8859-1?Q?UmnKJxgjYq3iR/+6lys78hoqrTn7iaEUeuHP6j82PdB1ib0V1o9HyBh0WC?=
+ =?iso-8859-1?Q?Q/i2SG3/H16EjGudaFEbB0noDBuk9adxlpVrJ9BzcAb36aJu2GjhDhtjvd?=
+ =?iso-8859-1?Q?bDHiiudrI+JXy3sZIC5No3+sS6nr0HS4Przrum7YoZDhAnUMDz/9qk3TNg?=
+ =?iso-8859-1?Q?GRIlXZgq3hJWTipoq1X2x2fCngpUeHwI8Hrk0p93NzOBWKnwWzC9BSHuD+?=
+ =?iso-8859-1?Q?fSHK9P08TnCk8cZqubgj6u5mBUBiWPhlhlZPYX4iCBPkMoBBD6A0nYnmYt?=
+ =?iso-8859-1?Q?pn8SzTNyjGblgMgVy3SmCKNc1yLAZh3GVAh02/ITRgX/bTevAuA9Fu6swm?=
+ =?iso-8859-1?Q?PMASiDwL6ZohFqjAGl3mMZr5nLSVD94zju3x6MRtYKevK/tcoPS+YtsrP9?=
+ =?iso-8859-1?Q?fi2lSaFBPNItsCRvixo6udyg8kWmaStckTlSfNoR+04gRzWu1e9mgSYXGF?=
+ =?iso-8859-1?Q?f4aZvFqTvfveyN62tYBJxt1wFgQAHRLww80D9oybBFIocorwmY4g9n+DFJ?=
+ =?iso-8859-1?Q?GV8BlxrWDepwDptcW228CoW08q5h/pb/WLvu8m0kWOY48qZU89QbJI5+8A?=
+ =?iso-8859-1?Q?xQu7cn4c+dzfxJtwNoqZpoZk0AwiTc4tyKu8z6D/Jw7CVTcq7yIvB6wSaB?=
+ =?iso-8859-1?Q?Th1rrcjvppCQOdOlbTLpBI5Cp4g/ult9ZeEGcbP0mrOTeprQ3sMZ4SVkFx?=
+ =?iso-8859-1?Q?DcS3GfvSwyr856WWu5Uxaj8nfaXWtVuAkI+GrOXO6GyJ24WEvIdbt+WBDp?=
+ =?iso-8859-1?Q?cDC2oqi+pT6NgZvQIHSrw54qXU507BbX11i+4lylFLNT6fGi7fDgz9nnY7?=
+ =?iso-8859-1?Q?P5QdaqVIOmg3n0P9+FwmXRwBVYCJoOfItE4EU5v5NqLWwww2Btvhr6n7Wm?=
+ =?iso-8859-1?Q?BW1JzvYnRs+mpBQnMQ/N7FdL6oxblhcCjSHeQsHshaCjp7lkio5pEpOIcx?=
+ =?iso-8859-1?Q?pS4sxHnp95LDChThPd1smfBTzwcRSDJ/MCDE9qrdymVdCqu+N2bYYhunXD?=
+ =?iso-8859-1?Q?OYQXoJBB+s3RIW5vgOu1rPpXE3SvS8VBATRpYQRjRAfo/Nhp43fzWaSLIu?=
+ =?iso-8859-1?Q?gfmH8zgG3YkEkx3yO3MpCEMwcfq3YE9cm/X4gbAQgEOy0gnjVRCTCzlZVk?=
+ =?iso-8859-1?Q?MPewDqU19jRtvGWCe6VA93ShBdvVa684o4xNVMr6GlDLu1/bChDdbIBAGI?=
+ =?iso-8859-1?Q?Gx5dwNVTu3QWYp3O4UvlyWMWbivI3pUs+J0ph8ynvRIlSc9FzcbVrYaFUC?=
+ =?iso-8859-1?Q?TBt/0cAEgGP53HTSV4TeVYABqPLriSiPXB6DjKeAopr1KKr6V4/0g8QmE6?=
+ =?iso-8859-1?Q?4jlOHyYgzcvVQ/ehJX+PFQG0E7d/r+0gl2XCvbRge4biebigmRHK6oeEx1?=
+ =?iso-8859-1?Q?fq/U4ddRnca8MBHmrwZeFfbeE9+dI3QQIsJoOYq9BcIT5zF86dn1tEoGwk?=
+ =?iso-8859-1?Q?nQF3k7nwxF+nmjK+nhwKOoQwC/z4cyO5/+5g5NlPkIEBxTl8uC2AN9GN11?=
+ =?iso-8859-1?Q?+/ndQAFteqLDvxh3EnLLrWKl6wYkRWSl3wlkXx7trblPEEVcVjUecp9XKf?=
+ =?iso-8859-1?Q?lQfP+rnxaM0JCBkA6xWslm0qccEPbqlmvIV/gNwH4Q+qaDnzTOocYSir6K?=
+ =?iso-8859-1?Q?f6spDvbICgpRYDqitRaGg1pW+UK8APmwdfg8FcbVTe2jbwKTbr24?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,125 +154,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+X-OriginatorOrg: hydroquebec.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: YT4PR01MB647290.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 411ad3b2-252e-446f-695c-08df56bb1a67
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 12:42:51.1167
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: f40a10f0-50ee-4880-9a37-6e1dd4ac2ff3
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 20dx4Jr3jJVo6lhsxjlzUmtNoCXMQVq57nCRe3bu40hyMJ9DsjXq6WWIrsrBlgXh548CL78+01Y6wWCi6UkD8P3vUB34e5QKTEAqB0wHPYgjE0pjxAt2QOdfwuwiprfE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT5PR01MB918623
 
-On Thu, Dec 10, 2026 at 09:02:37AM +0100, Maxime Chevallier wrote:
-> Hi folks,
-> 
-> On 12/10/26 00:06, Andrew Lunn wrote:
-> > On Wed, Dec 09, 2026 at 12:14:14PM +0100, Marek Behún wrote:
-> >> Hi Maxime, thank you! This looks very good. One question below.
-> >>
-> >> On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
-> >>
-> >> ...
-> >>
-> >>> +	wan_mux: mii-mux {
-> >>> +		compatible = "mii-mux-auto";
-> >>> +		#address-cells = <1>;
-> >>> +		#size-cells = <0>;
-> >>> +
-> >>> +		port@0 {
-> >>> +			reg = <0>;
-> >>> +			sfp = <&sfp>;
-> >>> +			takes-precedence;
-> >>> +		};
-> >>
-> >> SFP port takes precedence unconditionally on Omnia revisions < 32.
-> >> On 32+, it takes precedence by default, but this behavior can be
-> >> changed. I am thinking what would be the most practical solution here
-> >> after PHY mux supports changing the port from userspace:
-> >>
-> >> - keep the `takes-precedence` property in the device-tree, and on boards
-> >>   revision 32+:
-> >>   - remove the property
-> >>   - add descriptions to the GPIO pins that configure the precedence
-> >>
-> >> - add custom `mii-mux-turris-omnia` driver that takes care of the
-> >>   revision on Turris Omnia
-> 
-> What's the GPIO behaviour on newer revisions ? Do you directly select
-> the mux output ?
-> 
-> If so, there's a GPIO mux coming up in the next series.
-
-...
-
-> Turris Omnia (old one):
-> -----------------------
-> 
->       +-------
->       |      |
->       v /---SFP
-> MAC - MUX
->         \--- PHY - RJ45
-
-Maxime, I am confident that your board is revision 32+,
-I remember I specifically sent you such board in order for
-you to be able to play with this.
-
-Turris Omnia (rev 32+):
-
-    +----------+
-    |          |
-    v          |
-   MCU--+      |
-        |      |
-	v /---SFP
-  MAC - MUX
-          \---PHY - RJ45
-
-
-So MUX is not controlled directly by MOD_DEF0 pin from SFP cage,
-rather the MOD_DEF0 signal goes to MCU and MUX is controlled
-by another signal from MCU.
-
-By default, the MCU just forwards the MOD_DEF0 signal to MUX,
-for backwards compatibility, but this behavior can be changed.
-
-If you have the turris-omnia-mcu module loaded, and the gpiochip
-registered by that module starts GPIOs at index 512
-(you can check this with
-  cat /sys/class/gpio/gpiochip512/label
- it should say
-  Turris Omnia MCU GPIOs
-)
-then you can use GPIO 54 of this gpiochip (gpio 566 system-wide)
-to control the MUX:
-- GPIO 54 in input mode: default behavior (SFP cage takes precedenc)
-- GPIO 54 in output high mode: MUX muxes to PHY
-- GPIO 54 in output low mode: MUX muxes to SFP cage
-  
-You can also use the `omnia-mcutool` utility to control this.
-First check the revision of the board:
-  omnia-mcutool -v
-If it says `PERIPH_MCU` under `Features`,
-or `*-rev32` under `Board firmware type`, you have such a board.
-
-Use
-  omnia-mcutool -h
-and look for section
-  `WAN port / SFP cage control options (use may interfere with kernel driver):`
-
-Examples:
-
-  $ omnia-mcutool --wan-status
-  WAN SerDes mux endpoint:          SFP cage (automatically follows SFP module presence)
-  SFP cage module detected:         yes
-
-  $ omnia-mcutool --get-wan-mode
-  auto
-
-  $ omnia-mcutool --wan-mode=phy
-  WAN SerDes mux switched to WAN ethernet port
-
-  $ omnia-mcutool --wan-mode=sfp
-  WAN SerDes mux switched to SFP cage
-
-  $ omnia-mcutool --wan-mode=auto
-  WAN SerDes mux configured to follow SFP module presence
-
-Marek
+On Thu, Dec 10, 2026, Paolo Abeni wrote:=0A=
+> Do I read correctly that you need OoT kernel changes to actually=0A=
+> trigger the bug? If so this is net-next material without the stable=0A=
+> tag.=0A=
+=0A=
+=0A=
+You're right that the kernel used in the original incident included=0A=
+a local scheduler patch, but I was able to reproduce the bug without it.=0A=
+=0A=
+I retested on Ubuntu 7.0.0-44-realtime, rebuilt with KASAN and lockdep=0A=
+enabled, without any local patches or delay hooks.=0A=
+=0A=
+After an ice TX timeout, KASAN reported a slab-use-after-free in=0A=
+devlink_fmsg_dump_skb(), called by the tx_hang reporter.=0A=
+=0A=
+Thanks,=0A=
+Vincent=
