@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896812;
-	b=V22uU2qvOe9cEglXW97upmJgCt5uikpvo/VHGemETVxA5JOmcHPvU2iDUjTLtmhnB8+b
-	 uccPdHRsl2+mw2P3jWdUmly9pHbjSHCdT3gYP4EzO6RADhQhwBZ0oKl489fwyDWhPtMLH
-	 ljta8w40smbx3BmoW1LUEx78mfXwfoQgn1PvoreDhpx953wYZH+ruyQ2hv4pH5aPYPzJ3
-	 DEOntzHatPGhM8aU5iGmg/At+svcuzDJlYqf3IYHzBKI1I2YSW0Q9DgVxTrNUaF1MgYpl
-	 Hiq3Sxj8l0IbB9IVQnRvGdrRrEFYT0NRdokeOC/pKhaeJ4lLc/BqUEydWzmkmzrp0iA==
+	t=1796896824;
+	b=5LOHk+OG45PwWR4tQ0t73ERSb+EGnSlbLkp2dhWI6y5cHkaNzRtHHNaqc04SbcbqKQWr
+	 6gW1fv1wqUJVm3mq6GnBUEJcYQCIrByggCN9lgUHWMa1sSNdaPI4sIybhwjk5/oZoftel
+	 aWvKJO92v3z0+JpOq6KPs70dRl5QBtZnGHl36bn2khCUrq8OGGAsM25ABMtwKRVvJ/6M+
+	 Lbf7SN1V1ypgW2gvWI7aqL3luo5MNYPQx4gs6TwGFJvbkr6o5fLoEziv1YJ5n+1BWfcEY
+	 5R3dCLnxpsDVzs7TL/L0amg92GNzZaf6HJPW1+bj5NG8L1TAXvELqvIz7awDq1ukrAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896812;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status;
-	bh=8E+1tarePwCL9UgRnYAH9yzOlcc9fiGoyt4LNdxpozc=;
-	b=sdRBmsmptiqst9NkyG77f0NlYkrEnW+03Q+QHvmJgQedsYbrCLJR1qKrLFyVfXV0OIxn
-	 roXxgmyB0nexbr5uAauygo2UBOzyeg39E/RIN02HQARKAnEHT/vQhReVlqtZHXWguD7Vj
-	 llY2hVzpM6bLDsHk32sMjOHHA70cnduNCd7FLDBE949/Lk1heYbwTml/o8JX/0slF6x1m
-	 oztMF6J4CGaBgdEB+sUMDSEeiAoi5SgT8qbJ88cttBH7d8Y41r7ng6lVvgeFHvn9uKnQw
-	 Aww5ITfZQhNirQUS/GKGSaQdZqC6+8EbpNpNUq0in4O8QXUKxheGcuNlL9f0sLemc4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896824;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=95T+fr7Dg61wzAtLykbbXK+dJYFuPHuuKSLZFxoCL5w=;
+	b=b/z3CcYIbtCILWeEN0p/BhwHoxX9CdciijdbCs8GF5/lgrODfdOyhwSVdy9DYhqIVxAX
+	 Q23XtPL8JXS10jPpQtAOJFOSAMRpIfw9IANh8JNlT7Ogbi8huPDLypwpN5KR5EoU1vNM/
+	 Icl66yCwb4jltYMHO3uAfSw9Xhz0f4oIIFGsM2MhQVcdLQ2SsS/GwATQBZX9QqXC5PT2Y
+	 MDQJoHPgiREewvtsWTWLLuaZIaEvPH7/As9lOOAWNvhOp5qnb6qCXJiQD7biYVz2fSdvF
+	 TqgfmeWUz4SppRcD3OYPbz0GscRDre0k5evu0m2HWRFA0vIDhNox5WPgm1t56SXt4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jmu.edu.cn;
-	spf=pass smtp.mailfrom=jmu.edu.cn;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4WoQQie;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE68A606A329;
-	Thu, 10 Dec 2026 10:00:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE68A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
-Received: from Vostro-3710.lan (unknown [IPV6:240e:3bc:2e87:7d50:d6f3:9330:c5d5:9c1])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 707265bec;
-	Thu, 10 Dec 2026 18:00:05 +0800 (GMT+08:00)
-From: Chukun Pan <amadeus@jmu.edu.cn>
-To: SkyLake Huang <SkyLake.Huang@mediatek.com>
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Qingfang Deng <dqfext@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Chukun Pan <amadeus@jmu.edu.cn>
-Subject: [PATCH net] net: phy: mtk-2p5ge: silent LED error in no pinctrl
-Date: Thu, 10 Dec 2026 18:00:00 +0800
-Message-Id: <20261210100000.332060-1-amadeus@jmu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCBB606A338;
+	Thu, 10 Dec 2026 10:00:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4WoQQie
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E216E1F00A04;
+	Thu, 10 Dec 2026 10:00:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896823;
+	bh=95T+fr7Dg61wzAtLykbbXK+dJYFuPHuuKSLZFxoCL5w=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=h4WoQQieALSlRTeTBvxY2DoCXGKTN/Z7uv6mpfD2ibHoyLfnlowDLCbHMx1ovF6hr
+	 MbVax9ipiPS8hsScr6IkjDgr2kZskJMhSDmKR8JdqLwfLtBU+PVFzoeV6u7ghbTaPh
+	 7OqgUvFQ933Ji/oJ+PcWumznqj7PLTwzocaU9uAOn0xrtKfKdJHqbe8mlcxQ4qSM4Y
+	 8jGSHFrncOtSi26nsfQp3TtbzOOsYRQnrgLma0ZBAcWACBJDCiNdZzSji7zc+7Zuwo
+	 ahfy3ldnd8x26HkHv6fC+i3Afrn/zmbhmvkr/imQeWA1CGdW9fk/vyg+LINMuxPigu
+	 AP6gwMtBqcm6A==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD3380DBFD;
+	Thu, 10 Dec 2026 10:00:23 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,35 +54,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25f6552c603a2kunm8c84bf597ba09
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGENCVklJTxhOQ01JSU9MSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUgZGEFJHkNMQUwfTktBH00dSEFCSEhLQRhOH05BQh
-	hKWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0NMVUpLS1VLWQY+
+Subject: Re: [PATCH net 1/3] netfilter: nfnetlink_queue: drain cleanup work on
+ netns exit
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179689682245.2982641.2895700638608478472.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 10:00:22 +0000
+References: <20261208204759.2493808-2-pablo@netfilter.org>
+In-Reply-To: <20261208204759.2493808-2-pablo@netfilter.org>
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
+ netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
 
-Some devices do not connect the LED to the PHY, therefore the
-LED's pinctrl does not exist. Ignore error logs in such cases.
+Hello:
 
-Fixes: 26948c243041 ("net: phy: mediatek: add driver for built-in 2.5G ethernet PHY on MT7988")
-Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
----
- drivers/net/phy/mediatek/mtk-2p5ge.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This series was applied to netdev/net.git (main)
+by Pablo Neira Ayuso <pablo@netfilter.org>:
 
-diff --git a/drivers/net/phy/mediatek/mtk-2p5ge.c b/drivers/net/phy/mediatek/mtk-2p5ge.c
-index d1fb94406857..75f854a2ac81 100644
---- a/drivers/net/phy/mediatek/mtk-2p5ge.c
-+++ b/drivers/net/phy/mediatek/mtk-2p5ge.c
-@@ -362,7 +362,7 @@ static int mt798x_2p5ge_phy_probe(struct phy_device *phydev)
- 
- 	/* Switch pinctrl after setting polarity to avoid bogus blinking */
- 	pinctrl = devm_pinctrl_get_select(&phydev->mdio.dev, "i2p5gbe-led");
--	if (IS_ERR(pinctrl))
-+	if (IS_ERR(pinctrl) && PTR_ERR(pinctrl) != -ENODEV)
- 		dev_err(&phydev->mdio.dev, "Fail to set LED pins!\n");
- 
- 	priv = devm_kzalloc_obj(&phydev->mdio.dev, struct mtk_socphy_priv);
+On Tue,  8 Dec 2026 21:47:57 +0100 you wrote:
+> From: Junyoung Jang <graypanda.inzag@gmail.com>
+> 
+> NETLINK_URELEASE unlinks an NFQUEUE instance and schedules its
+> destruction through queue_rcu_work(). The RCU callback queues
+> instance_destroy_work() on nfq_cleanup_wq. Queued entries retain
+> entry->state.net, but nf_queue_entry_get_refs() pins only their
+> sockets and network devices.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,1/3] netfilter: nfnetlink_queue: drain cleanup work on netns exit
+    https://git.kernel.org/netdev/net/c/60c6d3f41fd2
+  - [net,2/3] netfilter: nf_conntrack_reasm: Implement limits on extension header parsing
+    https://git.kernel.org/netdev/net/c/1901011103a1
+  - [net,3/3] netfilter: nf_conntrack_reasm: do not set transport header to fragment header
+    https://git.kernel.org/netdev/net/c/e048a66805d8
+
+You are awesome, thank you!
 -- 
-2.34.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
