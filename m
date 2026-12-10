@@ -1,109 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890068;
-	b=Y0Zq1uhrDzvshKmSFrCGDWs0Is78MlNOdBOamXG6m1k3UUEaApEYgH9p5MvrEUUFwW5A
-	 Kbgin0MV0ZJY56XttF5aExINA9t43ayA3HA8eJ9pHM9utaxKayBy2hVi/dh+BQzxhoKMD
-	 aDmij3vFn/lzyJnHfsi845J16KQvu1Sy2aFNPtmj6mYEGK1LgUWrGbrny98Rsl6BRT1PV
-	 SCSlJf/uNgd7gupdakm8b5N2UToT9b68+BiE3Ba/2cyoPYDMlPsYV+7vY93GFgF/XvFOG
-	 fenNtu14hLfZsfrerGcr0cT7S7rZFMIO5zdF8+oFoq6tl3z7j9mTaAt+bwiIu09WE/w==
+	t=1796890081;
+	b=1CJXFQzcaE41956WTbCVhGFx/IPrsSgpm4bnGibO3Ymhyj6BUAsKdIuU++ChSwkRYrxY
+	 zbY5ARHbsAJhPFX5oBiXy/Ly+gP4MBJcPWNVd8v/mXsDbxvZWlUN0f05sOqQXSj3qJtA1
+	 l+NRAyutyihT9olLaCavCUkc1G7mi91F/nIjryaCBfCYixxGQgIOZXqbiYAt8KjxFTd8O
+	 lihJZ3ubGIQvlXix48+O3U5Rg0KVCIM05r5SLYvaWVN4BELUXNh/XSWtFUBcd6EXDWNun
+	 Nkd2aNmVt8yjEeWX5iXV2CZWlT18mi8NxyvAIdzH/+E84zT4KKooWLyXfIwEv4oZsmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890068;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qxILVc2eQM0fEIjQFmGWnh2G9wscKbyn81xQgE71RB8=;
-	b=JrqI0zrUKlb3HrgsuO8P7cSYinTgKtDQJeyByEsraB/+YYJylQAzY7knowUf2v+EDSe0
-	 QX2K2oCHWndkcoGC9IQx0W/psFm0NTzo7X/zLYx142TcLQ/6N8rETPTYUtpW15q0vo5TU
-	 gmOw2tLah0Pm68vlzbhIGx2FieYzee/D9jaaO9sn+MRsI0sZBhRio1NnHiIaBCQl4+VXf
-	 wq3kuBUr5Ch9UFbBpZbm+I1rPLyZBsmKB88iGjYYwPdW9NB/Gu4//aZ7f+Rojg92n8+Zp
-	 hVGfOSTBffi8v3gbGH2KX40b/88lWXMIXeGNKsKOKpUlomUC/Kcbncvk90zr+ro9GRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890081;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Nil4ebsJ8rOCVQRxOGx+ErPPVRf47eICiQH8QDr6cQY=;
+	b=BkxFytRFL5v0mrBa5TjiSiSUGw4+v+ymI18gpdd+802YJKd/d4U5JFONhNQAsVEEzH2v
+	 IwnCKLIIHRv2xRcLRc+CLEQLRTz7jcssm5xGh+98JYvN2Izu/w3qT+hAAAkh2BrEigfnb
+	 8LlKcdA2rSMvdpcIZFGXm0hPBkbdQGRjeM2D/NGZpQlGCIxAvhGdmlmeMWwIzwaDu52Rh
+	 NUVHz5JSzW/2vz+fFomTb5kf91ftjCDrh1tZbtuFrPgimGwDHVmb3tCdzEvBrn7RF/g/v
+	 4NJCw5Lv7L+3azUSW0M8n0cDrlZORIEm/BK/BRzS5x616Lj8wwQ3s8NhRiwMtckNTxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mlcuoy5r;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mixqU/c4";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D26606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D26606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9F0606A31A;
+	Thu, 10 Dec 2026 08:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9F0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mlcuoy5r
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33fb4680717so892841eec.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:07:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890067; x=1797494867; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qxILVc2eQM0fEIjQFmGWnh2G9wscKbyn81xQgE71RB8=;
-        b=Mlcuoy5rzLTGiLg0VV/JqNP60M5Q2hGqqYDtGSMGuDNd86W0JthZInC/BG9B+0Nuwv
-         e+pbNOLRDKKWcDp9eMoQ/IpHROt9Vjl3s/8J9oO2Anpg6ww7PWYVWQ7+iC2qUkqgf99l
-         4v03ChW6OUjqBEIwWK5w+HMjh2jmuLp9NDdus7EIaw+T8sg6o/JCy1WA1HjkY07m7zvB
-         B9t8jgSlh+LlIIOkhrsuyAcyTGuPTFBIYRo9YIBP/vH04xO6DSME3xslV2dE2yhaRAxW
-         PAsa1sLGmWgWcXgXIuoiS9yoc+avdD8BjHCnBhInZdDTJ6GLKD3I4KVSZCPjbrS7rtr6
-         fFDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890067; x=1797494867;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qxILVc2eQM0fEIjQFmGWnh2G9wscKbyn81xQgE71RB8=;
-        b=JlMTPsTNca2axeE/aF9IxL7gcJdYLOKuSgsMrmFgXsJX4qgfXJN1axKxPDv5jgoVN1
-         ShB0KKrDDU9rUOc8KtCg2MLtrcFpBfjw8PmB54g8dsF3ADUnGCXl9+mb1f0wrvGiMU9R
-         sAcd4eeUEdI6/hDfy53xCZt5Tg6ZP+HPpcfFDGolF+UlsjKDQatsBFaRYCoayi/4VnBP
-         cziK0X3X7l9bTRLRuZW8W1hoemrM66dZkpWR7E/RYgSAJbRY10tyfamQ5GZtKSFkIee/
-         B8HEncJ4/6xMADmZaIJgrIU03XZlBlyxUgw9WpETMcqZ96fJGTTR4a1VAoo/8aONblgM
-         XBIw==
-X-Gm-Message-State: AB4q+uGGELJ1eUOnexR72JJBbp8B02za795SdlZqS20CaDUFb3V8XVOl
-	LcLA1pjeZ/WwQRrnLs7bGC+zmAqJhCbN26PNlLRpaFObeGVZmDkca6Tc
-X-Gm-Gg: AZFdTZe5mUP6grEAOCcy4Zq8hej7j86h6chsS5APaRcPuwQol0Vim6V579zNdXF5tQ3
-	nWJNx2HoEEcJqB846YA3kGxYJpzoi2yYCGeE0TlcRUwBnyBwO2UY2qf53FMyO0yY/2bP6QEVrBN
-	ckqnzIBlBLjCeuJ8gGZBdId6zxL7ZQZtTnBKY2yVg/iKgebrqsWFVSOfLXye5/MkWnDhLp2wpLU
-	G1Ji8NygrfWPCLyMBefiVse9hiSg0hm3LBeJMENjqjtCjecpVH9YhBDX92D/3mixZHHe+2OvWyg
-	PG6oZRq5dfPFgPdgFDmilcxtIsxvAvzOG12kSWfv0FS+3NNblZlgef3bBu+JzvQSYoQxFLL+uvz
-	zs3rHPYnx1PX23zgZ5YoTt0sO5KNCnwpcFIUeVz4GBUKtqeuHxhkVJTfc631kB2p/WnK6oo6mKY
-	zVC5XmS5GIq7OorSkBQ5hgzg2uMC1npT3nb5SNggvB0vfzn2cqxSi+twbcuAMc9/Wf9p88XuN+f
-	Afv5MjaeBPy9kKIv3WpEN2UevES08rbz6vIgfnfTbbdyiMzJmHBZCsKT4DosY/LR7qtwHVAdZVd
-	n0nvEJ525TnAvK44+hOFAE2Oi6p7a44hzrAGKNWWSXVw/Yc6qmg=
-X-Received: by 2002:a05:693c:40d9:b0:386:e392:5031 with SMTP id 5a478bee46e88-389bc344728mr5826863eec.14.1796890066697;
-        Thu, 10 Dec 2026 00:07:46 -0800 (PST)
-Received: from gmail.com ([2a03:2880:9ff:6a::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23c2fsm17637799eec.7.2026.12.10.00.07.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:07:46 -0800 (PST)
-Date: Thu, 10 Dec 2026 00:07:44 -0800
-From: Narcisa Vasile <narcisav.kernel@gmail.com>
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Mina Almasry <almasrymina@google.com>,
-	Narcisa Vasile <narcisav.kernel@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Kaiyuan Zhang <kaiyuanz@google.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v3 7/8] net: kunit: test unreadable net_iov GRO
- handling
-Message-ID: <axpd0OnDTQTbFnul@gmail.com>
-References: <cover.1796769075.git.tavip@google.com>
- <008e670824d66680217e1954ac972706457b4a90.1796769075.git.tavip@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mixqU/c4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ni
+	l4ebsJ8rOCVQRxOGx+ErPPVRf47eICiQH8QDr6cQY=; b=mixqU/c4s55j2kL0XE
+	zQxE+amYX3hwd8SEqxP5HHurqhHgIqfEFGfZJ9//OvBVPzQWd/iaojeicnp9Z9m7
+	bP+6jbvGHH3JmWSmM+esmquwv9XL9AwkLNNIdB41zG1Jhyot1viyVWIYCsAYJhBD
+	GDEbNC7wM+v/dZMhkgjjyk9kw=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgB39UC1XRprNEd5LA--.29974S3;
+	Thu, 10 Dec 2026 16:07:20 +0800 (CST)
+From: Feng Yang <yangfeng59949@163.com>
+To: john.fastabend@gmail.com,
+	jakub@cloudflare.com,
+	jiayuan.chen@linux.dev,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	cong.wang@bytedance.com,
+	ast@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH v2 1/3] bpf, sockmap: Do not stop forwarding on a skb without data
+Date: Thu, 10 Dec 2026 16:07:15 +0800
+Message-Id: <20261210080717.714793-2-yangfeng59949@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210080717.714793-1-yangfeng59949@163.com>
+References: <20261210080717.714793-1-yangfeng59949@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,31 +72,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <008e670824d66680217e1954ac972706457b4a90.1796769075.git.tavip@google.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgB39UC1XRprNEd5LA--.29974S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4fuw4xuFyfuw4rXF43KFg_yoW5JF4DpF
+	Z0yaykCF4DJrWjqws3tFWfJryY9w18JayUCryYy34Syan8Kry3Gr98K3WjvF15try8Ka4j
+	qr4DGayjyFnxG3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5GYdUUUUU=
+X-CM-SenderInfo: p1dqww5hqjkmqzuzqiywtou0bp/xtbC8hjmX2saXbjFFgAA3U
 
-On Wed, Dec 09, 2026 at 03:07:02AM +0000, Octavian Purdila wrote:
-> Add KUnit regression tests in net_test covering unreadable net_iov skb
-> handling in GRO:
-> 
-> - napi_frags_skb() header-pull failure frees the skb cleanly without
->   crashing, caching a dirty skb, or leaking net_iov references.
-> - napi_reuse_skb() returns the same cached skb with unreadable and
->   pp_recycle cleared for non-page_pool heads, and immediately recycles
->   skbs whose linear head is backed by a page_pool page instead of
->   reusing them.
-> - skb_gro_receive() and skb_gro_receive_list() reject merging skbs with
->   mismatched readability even when both carry pp_recycle.
-> 
-> Export skb_gro_receive() and skb_gro_receive_list() under
-> EXPORT_SYMBOL_IF_KUNIT() so the tests build cleanly when
-> CONFIG_NET_TEST=m.
-> 
-> Signed-off-by: Octavian Purdila <tavip@google.com>
-> ---
->  net/core/gro.c      |   3 +
->  net/core/net_test.c | 368 +++++++++++++++++++++++++++++++++++++++++++-
->  2 files changed, 370 insertions(+), 1 deletion(-)
+From: Feng Yang <yangfeng@kylinos.cn>
 
-Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+sk_psock_backlog() treats every non positive return from
+sk_psock_handle_skb() other than -EAGAIN as a hard error: it reports it
+on the socket and clears SK_PSOCK_TX_ENABLED, after which the psock
+drops everything until the socket is taken out of the map.
+
+A skb that carries no data returns zero from both directions and lands
+in that error path:
+
+  - egress: skb_send_sock() -> __skb_send_sock() walks the head, the
+    frags and the frag_list, but with len == 0 the first loop is skipped
+    and "if (!len) goto out" returns orig_len - len == 0 without ever
+    calling sendmsg();
+
+  - ingress: sk_psock_skb_ingress_enqueue() queues the message and
+    returns copied == len == 0.
+
+For UDP a single empty datagram is enough to trigger this. The verdict
+program passes or redirects a zero length skb, sk_psock_skb_redirect()
+queues it on the target's ingress_skb, and the target's psock is then
+stopped with sk_err set to EPIPE, which the application also sees on its
+next recvmsg(). With SK_PSOCK_TX_ENABLED cleared, sk_psock_verdict_apply()
+and sk_psock_skb_redirect() drop every later datagram, so one empty
+datagram from any peer ends the redirection for good.
+
+Treat a skb without data as fully processed and move on to the next one.
+Nothing is sent for it, which is what __skb_send_sock() already does, it
+has no way to emit a zero length sendmsg. Skip the egress send as well,
+so that an empty datagram cannot sit at the head of ingress_skb spinning
+on -EAGAIN while the target send buffer is full.
+
+Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
+Signed-off-by: Feng Yang <yangfeng@kylinos.cn>
+---
+ net/core/skmsg.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 4089901a9581..bb90e873d2bd 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -651,6 +651,8 @@ static int sk_psock_handle_skb(struct sk_psock *psock, struct sk_buff *skb,
+ 			       u32 off, u32 len, bool ingress)
+ {
+ 	if (!ingress) {
++		if (!len)
++			return 0;
+ 		if (!sock_writeable(psock->sk))
+ 			return -EAGAIN;
+ 		return skb_send_sock(psock->sk, skb, off, len);
+@@ -732,6 +734,8 @@ static void sk_psock_backlog(struct work_struct *work)
+ 						schedule_delayed_work(&psock->work, 1);
+ 					goto end;
+ 				}
++				if (!ret && !len)
++					break;
+ 				/* Hard errors break pipe and stop xmit. */
+ 				sk_psock_report_error(psock, ret ? -ret : EPIPE);
+ 				sk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);
+-- 
+2.25.1
+
