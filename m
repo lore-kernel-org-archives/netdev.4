@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796865973;
-	b=kMPybss2sSlq9H1sblo2UVY9qt4eY2ifD45sNLJI8vmUa+8B/QehZgQp2pA1SfNZvxuG
-	 +9Df3cnK0V5JPnq51bRh6GWPICHhERevn6za+YhyIb5NGlBASmVSlHBs1D8iQprxWJWSs
-	 N1HENLiBq8uak51OzlrOhrJIiTzlT6MQZsorccc4X6zg0M4K99z2BE7ZTs2zRe7JipxT6
-	 9Ma/6DQjzHVBpkuJoLDvBttqyNmyH5uVIkkqLXRcowIaWFtldt+3h765kz15YAhiASZG4
-	 QXFmIjXXvh5dFZebgtkUjWw1/91ar0y0jwTA/zNd+3lcTRDVwxwwxORCr18qHYGpWsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865973;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796866208;
+	b=Inj6ryeheejINv90UE5CidfhGDP/J4oVgzGflE1l6jbiU2UpyiiNf8xU7Y2KjaW1ogw5
+	 e/D/VSlJgqKjBZOr0PxciYfLQkLlNzVoRoPp0cPYIiI+8kSTIYccjbx7ClyA49iODuuQC
+	 5LAFYzdZD+YWXJtfjswLKpcE/2Yn1mlobn//eFd8C33ER3TAUSf8/wovQjrKtwi96qYcK
+	 9eT7SQe2GEB+cNSDIe1Wawmy5xHCAj5ojndMv1G7KKhbNnNEB/2YsK0mSg+o8XjC2FbW9
+	 9fFP85RzzLLhUX3Ksfred+xGOa7XBsMPlV9ghy2k4nJH7jp+PJLfMbRt2o1SqrSuyWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866208;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HaGMgBnvth6N6oiVcywxLH1R5ipbtPo5LP08LJDuDNg=;
-	b=e+oD2JpFaQZOuELNJ7U5t/UeaxNbS2p2a7/O5t/xX50mUIsoIaYOJJjty/tDkjUFLTwA
-	 fVDd4naKW0t3wcrrfT+LnGa6K1PqUuupZD/KL/YonFqulPRcE9IJ9VnzueuCGWDzW0S8H
-	 RHdgAjTODb+e7xcdUpV6FY+NoMjJuySD5D8Wjqb7KYKzDm3IOk8glq66uhxZ3kJue5Aik
-	 CSkCDVlF+VwrCYMEdhfB9AKk5l0JX2jv6Bd9B2cEt1KVrmN7pYRMip2fwOZbQIW3b91ql
-	 CyH9uwFp9ZI0pW+I2RPGQwnFR4iH7K30ztlh814pKs5y4MFzwSC+T8bQ93lqUzesKdg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aje0+c9b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Xmo3O2r1QgaPvUXwWXcC0xscbXciNAOQys48nCxpQAw=;
+	b=qYKpUIbY2GPV222WMObf3qyfmyqOkdjRMM8cEiu2Wl8NKaobCMmKgCgPUIvuxGdHB0sf
+	 mvjyup5U6qpTlia2OdhhB80cMHaXIo+RInuyQzhPkEHKhCii1e8952wYB8n4Q4apLGzEu
+	 FNriSzSJ6/A+1UJWPQ3OvA7YDpa5vEd+SHp363er7eQ5Ts5/KpL8kj5b8XSBouYeeVEEr
+	 DUmH986sr9dP65fzwVTVmToj3euMmeTwS2vV7qfpPOsgBbOUME+vgMVY2uOPXeERCMArK
+	 R5Ij5Cf0PA7FMGC1FcZqhKPLj/ApUySnRRP8cjEdzcI0Ue6NCQKF71fgEOs3o0bJZEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+CuHWLz;
+	arc=none smtp.remote-ip=209.85.160.200
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DF6606A327
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29DF6606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4C7606A687
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4C7606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aje0+c9b
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso1665140e87.3
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:26:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796865971; cv=none;
-        d=google.com; s=arc-20260327;
-        b=de3xuKTj3SKlb2riYktlHl5tE+Ay13lzyPQnU/suKl+XX9WichgqWgKuGXQHoasuLL
-         3hzJflj7CS1+HUz5LptHd19tZzH2/JxbU1L0BvQ5RtAchyg8D4ogJ8j/A+upWwF2LLs+
-         k0QjuJDalBFlO3IF4elWLnARS4aE9ZWQec2C9TG7Jtlr1afJ9s4DBf1vQhmD0LQyjedY
-         fQ6TDpRh8mzrvGpBHCdVAwnQqBVAyjsuMhB/kHrm+WFN5MD+XdZ1oi6dYTmHS6oC1ccl
-         kzdhFE7hNyeTFhn6zfsH3k9qdw40qwnatij0ynRRXAFH8rWaJR9T3H6NkF5bTmFpO80F
-         5HoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HaGMgBnvth6N6oiVcywxLH1R5ipbtPo5LP08LJDuDNg=;
-        fh=uC1V69HWV1ptk4V060vEkwJdwhkfIk97ONzsvpNI/8w=;
-        b=c3OgLsQRs+oEyMX0JTn+EEEGtzcYcsWl9aWOId9+DABFXtnfalId21BM4xrKccK2MY
-         Xe0dw7oM9Z+Kwd0g5ZbTCN35+kFB990+BDftZFGgMgniQVYT8MR/Ph13kmv+tZTmHgsC
-         5RKQyam8WWo81LfXfQKtlCoXIDqtUuKL/+8GLTaLjpzAiUp4rMZHaH8ExqjUjQljUbUp
-         YQoOLGDQTLN3WeKnIElHZhos/igYL0+7J4ONH/pgj8ZstBJr9PeHW3PscyzwKGks3gP1
-         A+wk4KdWchv4sNq8ifyV+g+EPeA0o6sSpoTBZjNJ8DBLFOdnueEWdtcv9iwOaao6dnGb
-         elAw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M+CuHWLz
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d3e7ba879so33931591cf.2
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 17:30:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796865971; x=1797470771; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HaGMgBnvth6N6oiVcywxLH1R5ipbtPo5LP08LJDuDNg=;
-        b=aje0+c9bao9bkgZbPTUwT5RUhWswSJUNmw8p8I3o312ba5anFlK2aaiGL61ekdHF9P
-         TK5N3eflMrRR6UvzPrDvQpWg2Jy945cxr+GrFGBKB7/fgQxB68GtPQwEeyloTIL6HdII
-         xUO3DE3RaJL62EPfBeEzBc2e1K7y4MnP8kDqvQ1SX1yRK5o6lZCgeGG0cRICybb3Bi4K
-         /PiPxjuYauEEsWwkBgrKli32OGmXQt3FA/jRK8bBfieoDCyp45oEpCd2cchXcWkmnAIT
-         2jsb4UWyx1PVQ+WMzGbEx4F3KsN5iK8GIXu1PADnhWJ4xYAzFvj41cl8eqR4zIxvD2Kz
-         Vd0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796865971; x=1797470771;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796866207; x=1797471007; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HaGMgBnvth6N6oiVcywxLH1R5ipbtPo5LP08LJDuDNg=;
-        b=B4rRLFm+zF1qk0sGBoC3XZzDi3QU+2zJ274py+xbDlf2KkTXdzQq1UjYZmPx4wogdy
-         /Kw3UZN4ldgthZmqTjf6VtF81aYUV/iCNux2O0kjfn4uXke0zjP6GM6K9sHaBsS9pEfN
-         gzysVf6TaLsJHai7iaPCDc7/m4xSConHEQDUQ75nel/Ck2Wj/l/QDNcNUMoJewh2fgHl
-         mH6eWPvAX7uXHsySlQ35WXYDFGKIC8NEplWriYaK+Ns3UKPhwrLtaD4MY/tmR5DbmvAo
-         VzoX/7Awk5ObM/Tlu098MMLmCEukpNHlqF15nCPwLQvJkc7A6IflPefGRNGMCS17C8tR
-         ad1w==
-X-Forwarded-Encrypted: i=1; AL+hErFxuRdnDdXsqWf+FjFA/nzZW1DkzoJCm6Sp9ITqYyN7nkEyG7xztBNVxX1p9dLsAexW+uJDD0w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH69vy9WrmQa5IqECBB5ws8GxNaje08mo9wEEGwmIk11SpgcS9M
-	/j/yA5HdxuZYCj+7y4K51bpI/ug7+sDyyukJGnnEswZvJZTPA//NoixBek/XxucGGYsXtG7EGC1
-	0j7YXNiyAC7MSlt6hOX52z3PZHJaQFQI=
-X-Gm-Gg: AZFdTZcipb96tcJZlTVXIxgUcKHwQtoJbibT6LEiTvJZGCyuAcLypOu6d6NG76S6iv1
-	kowAp6zadLnOCd6dE8hBa5u1P+eryrsFlM65yP5IRjwwjnSv3vU9UpfpHqkM/LOs9nYloqO+KbH
-	agegcuyxAb5JfYOsA18rfJIpTsUURccfsh+Wq2ZuJ+rMcBK8DIYWmRkV9LA8boMLXiF9RYK6P2R
-	TitmZ87+hbCA1+BNu+FW46Qi1msJCcvJKjjJXERgzfY3zwBhiio4wmoeOOMmFjjhocM4ar5QNU0
-	dKLC0lDdsXwB9SHj28rK+MxDsgU4WGXZnJQi3MBkUpmsfKOKYuGyirLfO1GazvBs200W1c57gc8
-	kdm171Z8xKG/CZ3yjg0Ns3h+ez9Ujqj+RgACl6g==
-X-Received: by 2002:a05:6512:3e16:b0:5c3:b245:7ac9 with SMTP id
- 2adb3069b0e04-5c3b4a6ce89mr1188619e87.3.1796865971042; Wed, 09 Dec 2026
- 17:26:11 -0800 (PST)
+        bh=Xmo3O2r1QgaPvUXwWXcC0xscbXciNAOQys48nCxpQAw=;
+        b=M+CuHWLz3OrtHjsxmFPDeN5h+96V3A9Dgss38w+QB95A836+NcXQgqiiJUn708A7W7
+         Db/LhqM+rn7jxhS5SstZnWBD7GXouKRWXGJam9lrD8Q5aEHfv0j2NWbkJhm+LWR2tLgP
+         Kelwby/Z15Zm4543kPdVQNt7tk4XfA92nZkd7bSpc/4ETXBrlA5fj3TQoJzojXvSotSc
+         uivlPvW13ie5LC6/vee/AEWIzC5Nm4fzyXJJvJFlP5yeynlEzkITDnfbqT5qadyQFHBQ
+         VYOtN3v9plMpqci6E/Oeguo+vY/d7X5kqg92t3MvhZcmf3NmYS4OIcQ/MQOMIIuZNWbL
+         h7NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796866207; x=1797471007;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xmo3O2r1QgaPvUXwWXcC0xscbXciNAOQys48nCxpQAw=;
+        b=VAhEnANmNl2lVtBUx2+2Yn6CYJkaLjJoD5qKRgDjhstxtUmPknp4aFfFRgzR4Y2EXi
+         i5ic/Z2fNZlx2uuH1hPJpD6NrxEUwO/mZnOU9wGwguT5DKMreOrjtuXSETdDOGk35fot
+         +Ry3KnQ1SWY7Nrorm4nG3bWXjqBJ/g8b3P8DRKM0MP+ChIY1FPFvL98SP5GpMTy76/KH
+         7uVPXyxG+d4J/OiJnoukCnyg8zq4+484j7WUQ1wr2l4PSWEpWKIGiiZbRkZtbNcyWPIr
+         Uk5j2JlFHjbmvEJEJnsmMnR1s1XBtWIXrdOXNN841QaxO6NMCc6/+ATuMJ0RRD6Zu32R
+         UyUg==
+X-Forwarded-Encrypted: i=1; AL+hErEd4qqqKWuQ5l1P4JkldQPwERfR93kRT/Qtltyv5JoGZmQ4gqvSMFFdDAOUmZqheOtdwZvkB4g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z807/kzdax/o4ON/5ytZCJqGEe734KNTdaU9fdfRZQO44K5WypD
+	0ms/oGOtTxIonp3gkSsBBg1G5Hkn1LO3v6LncDUtksWTfKdRxAqcEB5Il6eQteJKVybRyYyoMbz
+	NWZ8ad0j3lQ==
+X-Received: from qtf17-n1.prod.google.com ([2002:a05:622a:6811:10b0:538:3ddf:cf7f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:5e10:b0:536:7bde:d29e
+ with SMTP id d75a77b69052e-55e7da5f562mr64624221cf.35.1796866206468; Wed, 09
+ Dec 2026 17:30:06 -0800 (PST)
+Date: Wed,  9 Dec 2026 20:30:01 -0500
+In-Reply-To: <20261201221556.251018-5-bharat@chelsio.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,51 +78,493 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261210010713.56011-1-rlaguswns901@gmail.com> <179686511874.3307.10508664770656305072@kernel.org>
-In-Reply-To: <179686511874.3307.10508664770656305072@kernel.org>
-From: =?UTF-8?B?6rmA7ZiE7KSA?= <rlaguswns901@gmail.com>
-Date: Thu, 10 Dec 2026 10:25:59 +0900
-X-Gm-Features: Aa3M54qhiwsLaBkhWhS1aN2WMgdpbdm2QOVtoU59kjef_Rdxf9a0gf0n0nAFbDE
-Message-ID: <CABuxg+gKwcVT-L5p5D4+exmhRS5+eN1b_VejcegRNpU_rzshCA@mail.gmail.com>
-Subject: Re: [PATCH net] net: mctp: propagate local route creation errors
-To: netdev-bot+sinfo@kernel.org
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org
+Mime-Version: 1.0
+References: <20261201221556.251018-5-bharat@chelsio.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210013002.2813905-1-willemb@google.com>
+Subject: Re: [PATCH net-next v6 04/12] cxgb4: move PCI device management into
+ cxgb4_pci.c and rework driver helpers
+From: Willem de Bruijn <willemb@google.com>
+To: bharat@chelsio.com
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, davem@davemloft.net, 
+	kuba@kernel.org, edumazet@google.com, pabeni@redhat.com, 
+	andrew+netdev@lunn.ch, harshitha.vr@chelsio.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-HI
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+---
+--- Patch [4]: [PATCH net-next v6 04/12] cxgb4: move PCI device management into cxgb4_pci.c and rework driver helpers ---
+commit 978f6e45f5678597dd0044580f82c773a499d253
+Author: Potnuri Bharat Teja <bharat@chelsio.com>
 
-I found the issue with help from an LLM during a code review.
-I verified that mctp_rtm_newaddr() ignored the return value of
-mctp_route_add_local(),
-then reproduced the issue in QEMU by injecting -ENOMEM during local
-route allocation.
+cxgb4: move PCI device management into cxgb4_pci.c and rework driver helpers
 
-Thanks,
-HyunJun Kim
+This patch moves the PCI bus glue (ID table, probe/remove/shutdown and
+the EEH handlers) from cxgb4_main.c into a new cxgb4_pci.c. It splits
+init_one() into cxgb4_pci_init_one() and cxgb4_adap_probe(). It also
+reworks several helpers (workqueue wrappers, MSI/MSI-X helpers,
+channel-to-netdev lookup, HMA page size, SGE doorbell addresses) and
+lists two fixes.
 
+> Fixed while moving the code:
+>
+>   - CXGB4_DEV_ENABLED is now set in cxgb4_pci_resource_init()
+>     immediately after pci_enable_device() and cleared where the VF
+>     management PF disables the device again.  Previously the flag was
+>     set late in probe, so an early probe failure left the device
+>     enabled.
+>   - free_some_resources() passed adapter->pf to t4_fw_bye() where the
+>     mailbox number is wanted.
 
-2026=EB=85=84 12=EC=9B=94 10=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 10:12,=
- <netdev-bot+sinfo@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+[Severity: Medium]
+[Finding: main-1-2]
+[Sources: opus-5-5]
+Did the old code actually have these two bugs?
+
+In the old init_one(), every failure after pci_enable_device() fell
+through to:
+
+ out_disable_device:
+	pci_disable_device(pdev);
+
+That path never checked CXGB4_DEV_ENABLED. The flag was only checked in
+remove_one(), which runs after a successful probe.
+
+For the second item, both the old init_one() and the new
+cxgb4_pci_chip_init() set:
+
+	adap->mbox = func;
+	adap->pf = func;
+
+So t4_fw_bye(adapter, adapter->pf) and t4_fw_bye(adapter, adapter->mbox)
+are the same call.
+
+Could these be dropped from the "Fixed" list or reworded, so nobody
+goes looking for Fixes: targets that don't exist?
+
+> No functional change is intended for T4/T5/T6 beyond the fixes listed
+> above.
+
+[Severity: Medium]
+[Finding: main-1-5]
+[Sources: opus-5-5]
+The commit message doesn't list several other behaviour changes in the
+diff:
+
+  - t4_sge_alloc_rxq(): the free list minimum changes from
+    fl_starve_thres - 1 + 2 * 8 to fl_starve_thres + 2 * 8.
+  - cxgb4_ring_tx_db(): the leading wmb() is removed from the T4 /
+    no-BAR2 doorbell path.
+  - A new EXPORT_SYMBOL(cxgb_encap_offload_supported) is added, but
+    nothing outside the module uses it.
+  - New guards in detach_ulds() (list_empty()/list_del_init()), in
+    bar2_address() (NULL bar2) and in free_msix_info() (NULLing the
+    pointers).
+  - pci_is_bridge() early returns in probe, remove, shutdown and
+    sriov_configure.
+  - print_adapter_info() switches from is_offload() to is_uld().
+  - The DCB paths change from adap->port[adap->chan_map[port]] to
+    cxgb4_port_chan_to_netdev(). chan_map[] is memset to 0xff, so the
+    old code could index adap->port[0xff] for an unregistered port.
+    This looks like a real out-of-bounds fix.
+  - The "Device %d is not supported" probe message is dropped.
+
+Could the real fixes (the DCB lookup, and possibly the free list
+sizing) be split out with Fixes: tags? The rest could then be listed in
+the message or moved to separate patches.
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+> index cc03973fe9884..2d26050d39837 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+
+[ ... ]
+
+> @@ -333,6 +311,39 @@ void t4_os_portmod_changed(struct adapter *adap, int port_id)
+>  	pi->link_cfg.redo_l1cfg = netif_running(dev);
+>  }
+>  
+> +void cxgb4_work_queue(struct workqueue_struct *workq, struct work_struct *work)
+> +{
+> +	if (!workq)
+> +		return;
+> +
+> +	queue_work(workq, work);
+> +}
+> +
+> +void cxgb4_work_cancel(struct workqueue_struct *workq, struct work_struct *work)
+> +{
+> +	cancel_work_sync(work);
+> +}
+> +
+> +static void cxgb4_workqueues_destroy(struct adapter *adap)
+> +{
+> +	struct workqueue_struct *workq = adap->workq;
+> +
+> +	if (workq) {
+> +		WRITE_ONCE(adap->workq, NULL);
+> +		flush_workqueue(workq);
+> +		destroy_workqueue(workq);
+> +	}
+> +}
+
+[Severity: High]
+[Finding: main-5-17]
+[Sources: opus-5-5]
+The commit message says "adap->workq is cleared before the workqueue
+is destroyed, and work is no longer queued once it is gone". What
+stops a producer that has already loaded the old pointer with
+READ_ONCE() from calling queue_work() after destroy_workqueue() has
+started?
+
+cxgb4_adap_remove() calls cxgb4_workqueues_destroy() before
+detach_ulds() and before interrupts are disabled. So t4_db_full(),
+t4_db_dropped(), t4_fatal_err() and ULD-driven
+cxgb4_queue_tid_release() can still run:
+
+CPU1 (interrupt)                    CPU2 (cxgb4_adap_remove)
+t4_db_full()
+  workq = READ_ONCE(adap->workq)
+                                    WRITE_ONCE(adap->workq, NULL)
+                                    flush_workqueue(workq)
+                                    destroy_workqueue(workq)
+  cxgb4_work_queue(workq, ...)
+    queue_work(workq, ...)
+
+If queue_work() lands while the workqueue is draining or being
+destroyed, __queue_work() warns and returns. By then the work's PENDING
+bit is already set.
+
+Can the later cxgb_down()->cxgb4_work_cancel()->cancel_work_sync() on
+that work then spin indefinitely? And if destroy_workqueue() has
+already finished, is this a use-after-free of the workqueue?
+
+Producers that see NULL drop their work silently. In
+cxgb4_queue_tid_release(), tid_release_task_busy has already been set
+to true, so are later TID releases chained and never processed?
+
+[ ... ]
+
+> @@ -2779,10 +2805,13 @@ static int cxgb_up(struct adapter *adap)
+>  		if (err)
+>  			goto irq_err_free_nd_msix;
+>  	} else {
+> +		unsigned long flags = 0;
+> +
+> +		if (!cxgb4_pci_msix_enabled(adap) && !cxgb4_pci_msi_enabled(adap))
+> +			flags = IRQF_SHARED;
+> +
+>  		err = request_irq(adap->pdev->irq, t4_intr_handler(adap),
+> -				  (adap->flags & CXGB4_USING_MSI) ? 0
+> -								  : IRQF_SHARED,
+> -				  adap->port[0]->name, adap);
+> +				  flags, adap->port[0]->name, adap);
+
+[Severity: Low]
+[Finding: main-1-4]
+[Sources: opus-5-5]
+This doesn't change behaviour today, but the conversion looks
+incomplete. The commit message says the helpers "replace direct tests
+of CXGB4_USING_MSI/CXGB4_USING_MSIX".
+
+cxgb_up() still branches on adap->flags & CXGB4_USING_MSIX just above,
+then uses the pdev-state helpers here. Roughly 31 flag tests remain
+across cxgb4_main.c, cxgb4_uld.c, cxgb4_tc_mqprio.c, sge.c and cxgb4.h.
+
+Remove and shutdown were converted to cxgb4_is_primary_pf(), but
+cxgb4_pci_eeh_reset_prepare() and cxgb4_pci_eeh_reset_done() still do:
+
+	if (adapter->pf != 4)
+		return;
+
+Should those use cxgb4_is_primary_pf() as well, so there is only one
+source of truth for the primary PF?
+
+[ ... ]
+
+> @@ -4097,16 +4103,38 @@ static int adap_config_hma(struct adapter *adapter)
+>  	}
+>  	adapter->hma.flags |= HMA_DMA_MAPPED_FLAG;
+>  
+> -	adapter->hma.phy_addr = kzalloc_objs(dma_addr_t, sgt->nents);
+> -	if (unlikely(!adapter->hma.phy_addr))
+> +	best_page_size = HMA_MAX_PAGE_SIZE;
+> +	for_each_sg(sgl, iter, sgt->nents, i) {
+> +		if (!is_power_of_2(sg_dma_len(iter))) {
+> +			best_page_size = min_t(size_t, page_size << page_order,
+> +					       HMA_MAX_PAGE_SIZE);
+> +			break;
+> +		}
+> +
+> +		if (sg_dma_len(iter) < best_page_size)
+> +			best_page_size = sg_dma_len(iter);
+> +	}
+
+[ ... ]
+
+> +	k = 0;
+>  	for_each_sg(sgl, iter, sgt->nents, i) {
+> -		newpage = sg_page(iter);
+> -		adapter->hma.phy_addr[i] = sg_dma_address(iter);
+> +		u32 npages = sg_dma_len(iter) / best_page_size;
+> +
+> +		for (j = 0; j < npages; j++)
+> +			adapter->hma.phy_addr[k++] =
+> +				sg_dma_address(iter) + (j * best_page_size);
+>  	}
+
+[Severity: Medium]
+[Finding: main-1-6]
+[Sources: opus-5-5]
+best_page_size comes only from segment lengths. Is sg_dma_address(iter)
+guaranteed to be aligned to best_page_size?
+
+Some dma_map_sg() implementations place each chunk separately and then
+merge IOVA-contiguous neighbours. powerpc's TCE iommu_map_sg() is one.
+They can return a segment with a power-of-two length whose start is
+only aligned to the original chunk size.
+
+Firmware would then get FW_HMA_CMD_ADDR_SIZE_V(best_page_size >> 12)
+for addresses that are not aligned to that size. If the adapter uses
+the low address bits as the in-page offset, could it DMA outside the
+HMA buffers?
+
+Would an IS_ALIGNED(sg_dma_address(iter), best_page_size) check in the
+first loop be needed?
+
+[ ... ]
+
+> @@ -5401,6 +5425,14 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
+>  	t4_init_sge_params(adap);
+>  	adap->flags |= CXGB4_FW_OK;
+>  	t4_init_tp_params(adap, true);
+> +
+> +	/* Configure SGE_STAT_CFG_A to read WC stats.  This must be done
+> +	 * after any FW-initiated chip reset above, which clears it.
+> +	 */
+> +	if (!is_t4(adap->params.chip))
+> +		t4_write_reg(adap, SGE_STAT_CFG_A, STATSOURCE_T5_V(7) |
+> +			     (is_t5(adap->params.chip) ? STATMODE_V(0) :
+> +			      T6_STATMODE_V(0)));
+>  	return 0;
+
+[Severity: Low]
+[Finding: main-1-3]
+[Sources: opus-5-5]
+The commit message says "SGE_STAT_CFG is programmed at the end of
+adap_init0(), after any firmware initiated chip reset, which clears
+it."
+
+The old init_one() already wrote SGE_STAT_CFG_A after
+adap_init0(adapter, 0) returned, so on probe the write already came
+after any reset.
+
+The change that matters seems to be that cxgb4_pci_eeh_reset_done(),
+which calls adap_init0(adapter, 1), now reprograms the register when it
+previously did not. Could the commit message describe that instead?
+
+[ ... ]
+
+> -	/* See what interrupts we'll be using */
+> -	if (msi > 1 && enable_msix(adapter) == 0)
+> -		adapter->flags |= CXGB4_USING_MSIX;
+> -	else if (msi > 0 && pci_enable_msi(pdev) == 0) {
+> -		adapter->flags |= CXGB4_USING_MSI;
+> -		if (msi > 1)
+> -			free_msix_info(adapter);
+> -	}
+> -
+> -	/* check for PCI Express bandwidth capabiltites */
+> -	pcie_print_link_status(pdev);
+> -
+> -	cxgb4_init_mps_ref_entries(adapter);
+> -
+>  	err = init_rss(adapter);
+>  	if (err)
+>  		goto out_free_dev;
+>  
+> +	/* See what interrupts we'll be using */
+> +	if (msi < 2 || enable_msix(adapter)) {
+> +		if (msi > 0 && !pci_enable_msi(adapter->pdev))
+> +			adapter->flags |= CXGB4_USING_MSI;
+> +	}
+> +
+>  	err = setup_non_data_intr(adapter);
+
+[ ... ]
+
+> - out_free_dev:
+> +out_free_dev:
+> +	free_msix_info(adapter);
+>  	t4_free_sge_resources(adapter);
+>  	free_some_resources(adapter);
+> -	if (adapter->flags & CXGB4_USING_MSIX)
+> -		free_msix_info(adapter);
+
+[Severity: High]
+[Finding: main-3-11]
+[Sources: opus-5-5]
+free_msix_info() now frees adap->msix_bmap.msix_bmap and sets it to
+NULL before t4_free_sge_resources() runs. t4_free_sge_resources() does:
+
+	if (adap->sge.nd_msix_idx >= 0)
+		cxgb4_free_msix_idx_in_bmap(adap, adap->sge.nd_msix_idx);
+
+and cxgb4_free_msix_idx_in_bmap() does
+__clear_bit(msix_idx, bmap->msix_bmap). Can this write through a NULL
+bitmap?
+
+With MSI-X, setup_non_data_intr() sets nd_msix_idx >= 0. A later
+failure in setup_fw_sge_queues() (t4_sge_alloc_rxq() -ENOMEM, a
+firmware mailbox error, or no free MSI-X index) that jumps to
+out_free_dev would hit this. The old code called free_msix_info()
+after t4_free_sge_resources(), so that path was safe.
+
+init_rss() also now runs before enable_msix(). If init_rss() fails, we
+reach out_free_dev with no bitmap allocated and nd_msix_idx still 0
+from devm_kzalloc(), so the same NULL write happens.
+
+Should free_msix_info() go back after t4_free_sge_resources() in this
+unwind path?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+> new file mode 100644
+> index 0000000000000..be33099ced0a4
+> --- /dev/null
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+
+[ ... ]
+
+> +	/*
+> +	 * If we're not the MASTER Physical Function, there's not much more
+> +	 * we need to do.
+> +	 */
+> +	if (!cxgb4_is_primary_pf(adap)) {
+> +		/* We must be a PCIe SR-IOV Virtual Function.  We won't be
+> +		 * doing any DMA, but we will be offering VF Management
+> +		 * services ...
+> +		 */
+
+[Severity: Low]
+[Finding: main-2-10]
+[Sources: opus-5-5]
+This isn't a bug, but the comment looks inaccurate. The ID table only
+matches the PF4 and PF0-3 physical functions; VFs use other IDs and
+the cxgb4vf driver. "MASTER" is also a separate concept
+(CXGB4_MASTER_PF, set in adap_init0() from the t4_fw_hello() result).
+
+Should this say non-primary PF instead?
+
+The moved comment in cxgb4_adap_shutdown() also still refers to
+functions that no longer exist:
+
+	/* As with remove_one() above (see extended comment), we only want do
+	 * do cleanup on PCI Devices which went all the way through init_one()
+
+[ ... ]
+
+> +static int cxgb4_pci_init_one(struct pci_dev *pdev,
+> +			      const struct pci_device_id *ent)
+> +{
+> +	struct adapter *adap;
+> +	int ret;
+> +
+> +	if (pci_is_bridge(pdev))
+> +		return 0;
+
+[Severity: Medium]
+[Finding: main-3-14]
+[Sources: opus-5-5]
+When this returns 0, the driver stays bound with drvdata set to NULL.
+cxgb4_pci_eeh still wires up .reset_prepare and .reset_done, and
+cxgb4_pci_eeh_reset_prepare() does:
+
+	struct adapter *adapter = pci_get_drvdata(pdev);
+	int i;
+
+	if (adapter->pf != 4)
+		return;
+
+cxgb4_pci_eeh_reset_done() does the same, and neither has a NULL check.
+Could a function reset on such a device, for example through the sysfs
+reset attribute (pci_reset_function()->pci_dev_save_and_disable()->
+reset_prepare()), dereference NULL here?
+
+Should probe return -ENODEV for bridges, or should these handlers check
+for a NULL adapter?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+> index 4fe6c10d50e08..492cd35ce9d2b 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+
+[ ... ]
+
+> @@ -734,14 +733,14 @@ static inline int is_eth_imm(const struct sk_buff *skb, unsigned int chip_ver)
+>  	if (skb->encapsulation && skb_shinfo(skb)->gso_size &&
+>  	    chip_ver > CHELSIO_T5) {
+>  		hdrlen = sizeof(struct cpl_tx_tnl_lso);
+> -		hdrlen += sizeof(struct cpl_tx_pkt_core);
+>  	} else if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
+>  		return 0;
+>  	} else {
+>  		hdrlen = skb_shinfo(skb)->gso_size ?
+>  			 sizeof(struct cpl_tx_pkt_lso_core) : 0;
+> -		hdrlen += sizeof(struct cpl_tx_pkt);
+>  	}
+> +
+> +	hdrlen += sizeof(struct cpl_tx_pkt);
+>  	if (skb->len <= MAX_IMM_TX_PKT_LEN - hdrlen)
+>  		return hdrlen;
+>  	return 0;
+
+[Severity: Medium]
+[Finding: main-1-1]
+[Sources: opus-5-5]
+For T6+ encapsulated GSO, this changes the added size from struct
+cpl_tx_pkt_core to struct cpl_tx_pkt, which is 16 bytes larger.
+
+calc_tx_flits() uses the return value directly, as
+DIV_ROUND_UP(skb->len + hdrlen, 8). The work request therefore grows by
+2 flits and the immediate-data threshold drops by 16 bytes.
+
+If the old value really was short by the WR header, this is a TX work
+request sizing fix. Could it be split out with a Fixes: tag, since the
+commit message says "No functional change is intended for T4/T5/T6"?
+
+[ ... ]
+
+> +#if defined(ARCH_HAS_IOREMAP_WC)
+>  /* This function copies 64 byte coalesced work request to
+>   * memory mapped BAR2 space. For coalesced WR SGE fetches
+>   * data from the FIFO instead of from Host.
+
+[ ... ]
+
+> +#if !defined(ARCH_HAS_IOREMAP_WC)
+> +		writel(val | QID_V(q->bar2_qid), q->bar2_addr + SGE_UDB_KDOORBELL);
+> +#else
+
+[Severity: Medium]
+[Finding: main-1-0]
+[Sources: opus-5-5]
+Is ARCH_HAS_IOREMAP_WC defined anywhere? These two guards are its only
+uses in the tree.
+
+If it is never defined, cxgb_pio_copy() and the SGE_UDB_WCDOORBELL
+path are compiled out on every architecture, x86 included. Every T5/T6
+TX doorbell then becomes the plain SGE_UDB_KDOORBELL writel().
+
+The rest of the driver still assumes write combining is in use:
+
+  - cxgb4_pci_chip_init() maps BAR2 with ioremap_wc() and fails probe
+    on the write-coalescing qpp check.
+  - adap_init0() programs SGE_STAT_CFG to read WC stats.
+
+As a result, the wc_success counter can never increase. Was this
+intended, given "No functional change is intended for T4/T5/T6"?
