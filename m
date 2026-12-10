@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944181;
-	b=kDDT1huPwa7cuinGyTRCje3KNIJWc1f7hEpEfaTod/z3AAVoyzoDoscOqpFuncRyTuAD
-	 +LY4c1RGE+KAjnFgxBA6WScoulKAQWAB6IRu80daqB52bI/LdBaafzVnxEvkwmJbi82dh
-	 uuatqS6DVeT4ZoszrQKGYzPUfFEr/bGdE9pkMIL4cjS8oMuRqNfxSKee5HY9Kmhtq8MyB
-	 39NdRqfOH4oD7Tk3yC6/3GqHWGvon7BSI50IbteoCwN1WHETGsACtFmQVB5hYtTxLorsn
-	 9v1pLOn5MIqwn/+mYN5Zd5SbLYFEZGuyTd4vMOB1BDJ/UZbjh7TWbtXvF1OIyAxhhxQ==
+	t=1796944185;
+	b=GSjekCBuOPGZtHVcFk8bd8H9hLRaoFUITAaadLnoCP5Jjw9MrVOWrm1Q53Su3F78m6eb
+	 bQ2UVPj7Yk6WbZia23F+dE7bLAdP6xAkOPx9SuIc+lKgWqXrDI/EABtjX2PunUsy7QZ8a
+	 2rBa8yi+Jsn7JbbzY8X8XFnqBcUQm0LlOdoFmRTb/NPzx8xCvSIZTrhRTIIhDTkxH+axW
+	 r7vq5vwZDk8J+QocNiRHw1oebCc6lrWy4/9x72EMwUZ475zpF3L1vzfUK5kQ7aOxnBAkE
+	 fjIY7jr3INpdIpfQ0pdz5QroMWIvVEW2PIbHVSIf7lwbyTlnCDx62fMsxL9edD7hv5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944185;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2ulUe0KhX8VZYgw6e3YfQ50F8ZRNumFDTaRS8JYkROU=;
-	b=xW28+N1zqF5mw/PCEjILGdvWoWBl53kUTacYa/0L0Lal1Gb4mTDwfBgJ1+YA/hgTUuym
-	 00Jvbjd9QK+p9jyN7H9TQ34E2I+zSop6eTOGS6IZbOb2yWppgL/mOYbGw9DPuLUMKL5Lj
-	 ei11yy2jhA4KYUoP7grPsKxABlQVJE1k6WzvOIVUWyS3HrMQik9lJAuP5v4+LqTr6cyNR
-	 XK5OQxB++NOZ1nF4R4JGieOWyK5CChK3WnQvj1T+gsuCGYLfR5xmp0/LCishBlWjgM5WF
-	 Mc8z0pUPKSjZOnkb4oOSuRuahS+gn4obM4hFHIkA3ndDtk35a5+GqPBmEcQorFAvweg==
+	bh=3W8GXIySvo0xMTqTj/ssEFaanVBzzRJ1WMz8+/iZekU=;
+	b=A3x+aqm4+zDApFExDvChhZ7YlIz7IrBwu/JZR4qRYmRWkczWiN7Xgut3R2cgaAcZmCIK
+	 1mJyHxvmAWqfx7AEi/iQTMFhlp5tr/vYQd4mzGqhMF+0NsI354ch5bmOl0+8sSOt3ZSsE
+	 B6bGE2nlR5cvbnUNk9+vjmo0yk4fePKxlXg37oPywtFJy1hUFDQ05L7FcfI6InLW5NL5V
+	 u3yr2NBOBBBlLDwC5bfSFOYgPzW7PuQlw7KGcGgqZQWQYEN2TOI5k9vjuzaQs979136fE
+	 Pgmk3cNzIhI3QdnC8p4xEu+Nia/kyzUemWspIM4SAwHOttdHuB+QiBqmiri8EXsUCHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr4mspah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CHNeL/hE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2564A606A31A;
-	Thu, 10 Dec 2026 23:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F47A606A325;
+	Thu, 10 Dec 2026 23:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr4mspah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A624F1F00A04;
-	Thu, 10 Dec 2026 23:09:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHNeL/hE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643471F0092B;
+	Thu, 10 Dec 2026 23:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944180;
-	bh=2ulUe0KhX8VZYgw6e3YfQ50F8ZRNumFDTaRS8JYkROU=;
+	s=k20260515; t=1796944184;
+	bh=3W8GXIySvo0xMTqTj/ssEFaanVBzzRJ1WMz8+/iZekU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nr4mspahMw8HiMB9ZvZLpgIiRXNDFMt/+PEDhYGszB6T0jW4KR41LlzFTV1XGPIjx
-	 r60BsCLa7VBrVoOREuO0G5DOX/H473XEX3MuWvR1Zd6VNLSTRcxAd1UMEpECXar+/z
-	 qzZSSCm5Yengpj6LuoCp2FfTv+tACESY6yc4d2pLIe1rhdWfsrwDcxeJEH8KxAjizn
-	 3qYjVlwPR9QCiiOOf/3fX8M905YMWjNMKud1ArOj2bewMUNrUNIpKl/Jjf4DrAJzEp
-	 z2EqA/61RfrXtWGg3jhyGYL3a7XGRBy2As73Z8/voeouRh46YWTLljXmlCwuyXc0nF
-	 c58JxVfXhvvYw==
-Subject: Re: [PATCH net v2 2/8] net: gro: reset unreadable and pp_recycle in
- napi_reuse_skb
+	b=CHNeL/hE73WN3gfzFt7wdSCqlou5ZwxznwUahdVD49O7veBnRL2xQgHoPM3+dteGg
+	 X++05wU7u6DFtOyT8fMEjT1At9e2/bkIEaF2L5AZOjEN7M3UCcuLzJFfLTcCBljwA7
+	 GRjquP4OXPZoQOciWvZE37rc6RDuUW7hBZVpAWjRwY5q6l18k9vrRgmn/dDf6LjTeZ
+	 YfuoWoFXutdA/7I4wQ/81ZjUrQ6PqlGcNa07wzZESuXgtBYl+xloHHJkeu0s0Bcden
+	 3s3qNh+t8+CUOgecnn6PfhmHmH2zmq7HR/mfYr7cwjAnpk4wjORTjFGP4FCBHcV+As
+	 B8k/G43BYeILA==
+Subject:
+ Re: [PATCH net v2 5/8] net: skbuff, skmsg, strparser: reject unreadable frags
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  jakub@cloudflare.com, jiayuan.chen@linux.dev, sd@queasysnail.net,
  ilias.apalodimas@linaro.org, hawk@kernel.org, herbert@gondor.apana.org.au,
  ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:09:39 +0000
-Message-ID: <179694417918.3148.14078522572484044804@kernel.org>
-In-Reply-To: <85955fcda28a7cbb8082cde1fc34b73c9ef0c95e.1796673102.git.tavip@google.com>
-References: <85955fcda28a7cbb8082cde1fc34b73c9ef0c95e.1796673102.git.tavip@google.com>
+Date: Thu, 10 Dec 2026 23:09:42 +0000
+Message-ID: <179694418293.3148.438133568979305428@kernel.org>
+In-Reply-To: <3f5c2ab345245e8036dbd071a25c675b940356ca.1796673102.git.tavip@google.com>
+References: <3f5c2ab345245e8036dbd071a25c675b940356ca.1796673102.git.tavip@google.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,142 +74,133 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message overstates how reachable the unreadable half
-  of the fix is, and the Fixes: 65249feb6b3d tag makes the patch a…
-- [Low] net: gro: napi_reuse_skb() guard can simply reject skb->head_frag
+- [Low] The commit message describes the pre-patch sockmap impact as
+  "BPF_SK_SKB_VERDICT redirect panics in skb_splice_from_iter()" and…
+- [Low] The patch adds two comments describing a return-code contract
+  that __skb_to_sgvec() does not fully follow.
 
 --
 
-net: gro: reset unreadable and pp_recycle in napi_reuse_skb
+net: skbuff, skmsg, strparser: reject unreadable frags
 
-This commit clears skb->unreadable and skb->pp_recycle in napi_reuse_skb()
-so a cached napi->skb does not pass stale flags on to the next packet. It
-also frees, instead of reusing, an skb whose linear head is a page_pool
-page. That keeps the head from later being freed through the buddy
-allocator.
+This patch makes __skb_to_sgvec() and __skb_send_sock() return -EFAULT
+when the requested range touches unreadable net_iov frags. It also makes
+sk_psock_skb_ingress_enqueue() propagate hard errors instead of
+linearizing. strp_recv() now aborts on pskb_pull() failures for
+unreadable skbs and propagates the unreadable flag across frag_list
+appends.
 
-> When an unreadable or
-> page_pool-backed skb is cached and later reused for a readable or
-> non-page_pool packet (for instance on a shared NAPI instance or a driver
-> mixing readable and unreadable descriptors on the same NAPI), leaving
-> those flags set leaks stale state onto subsequent packets, corrupting
-> readability checks and causing skb_gro_receive() to refuse GRO merges
-> due to mismatched flags.
-
-[ ... ]
-
-> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> - kTLS TLS_RX calls skb_to_sgvec() via tls_decrypt_sg().
+> - BPF_SK_SKB_VERDICT redirect panics in skb_splice_from_iter() via
+>   __skb_send_sock().
+> - BPF_SK_SKB_STREAM_PARSER hits skb_to_sgvec() and livelocks in
+>   sk_psock_backlog(), which retries skb_linearize() on any negative
+>   return.
 
 [Severity: Low]
-Can an in-tree driver actually reach napi_reuse_skb() with
-skb->unreadable set?
+Does this list leave out the more direct ingress crash?
 
-After the preceding commit "net: gro: free skb on napi_frags_skb() header
-pull failure", net/core/gro.c has only one call site for napi_reuse_skb():
+An unreadable net_iov skb can take the sockmap ingress path (__SK_PASS,
+or a redirect with BPF_F_INGRESS). If its frags fit within
+MAX_MSG_FRAGS, the old __skb_to_sgvec() did not fail. It stored a NULL
+page and returned a positive count:
 
-napi_frags_finish()
-    case GRO_MERGED_FREE:
-        if (NAPI_GRO_CB(skb)->free == NAPI_GRO_FREE_STOLEN_HEAD)
-            napi_skb_free_stolen_head(skb);
-        else
-            napi_reuse_skb(napi, skb);
+    sg_set_page(&sg[elt], skb_frag_page(frag), copy,
+                skb_frag_off(frag) + offset - start);
 
-NAPI_GRO_FREE is only set in the headlen <= offset branch of
-skb_gro_receive(). That branch runs after GRO has parsed the Ethernet, IP
-and TCP headers from the linear area of napi->skb:
+because skb_frag_page() returns NULL for net_iov frags.
 
-skb_gro_receive()
-    skbinfo->nr_frags = 0;
-    ...
-    NAPI_GRO_CB(skb)->free = NAPI_GRO_FREE;
+The resulting path looks like this:
 
-So to get here with unreadable set, a driver would need readable headers
-in the linear area of napi->skb plus net_iov frags attached to it.
+tcp_read_skb()
+  sk_psock_verdict_apply(__SK_PASS)
+    sk_psock_skb_ingress_self()
+      sk_psock_skb_ingress_enqueue()
+        skb_to_sgvec()         <- NULL page stored in msg->sg
+        sk_psock_queue_msg()
 
-gve DQO is the only napi_get_frags() user that adds netmem frags. Its
-header-split path copies the header into a separate skb via
-gve_rx_copy_data()->napi_alloc_skb(). That skb goes through
-napi_gro_receive(), not napi_gro_frags():
+recvmsg()
+  __sk_msg_recvmsg()
+    page = sg_page(sge);
+    copy = copy_page_to_iter(page, sge->offset, copy, iter);  <- NULL
 
-gve_rx_complete_skb()
-    if (rx->ctx.skb_head == napi->skb)
-        napi_gro_frags(napi);
-    else
-        napi_gro_receive(napi, rx->ctx.skb_head);
+The stream parser livelock only happens when skb_to_sgvec() returns
+-EMSGSIZE. A message that fits takes this NULL page path instead.
 
-Its unsplit net_iov path puts the frag on napi->skb with no readable
-header. In that case skb_gro_reset_offset() skips frag0 because
-skb_frag_page() returns NULL. The Ethernet header pull in napi_frags_skb()
-then fails, and the skb is freed with kfree_skb() rather than reused.
+The code change fixes this case, since __skb_to_sgvec() now returns
+-EFAULT. Could the commit message also say that the ingress recvmsg()
+path can oops, and not only the egress redirect? That would help stable
+backporters and security triage for this Fixes: tagged change.
 
-The only concrete pp_recycle case is tun IFF_NAPI_FRAGS with generic XDP
-replacing tfile->napi.skb. That case is handled by the new consume_skb()
-branch, not by the resets.
-
-If no in-tree path triggers it, should the commit message say that the
-skb->unreadable = 0 reset is hardening for future devmem RX work? Should
-the Fixes: 65249feb6b3d tag stay, given that it makes the patch a stable
-candidate? If there is an in-tree path, could the message name it instead
-of the "shared NAPI instance" and "mixing readable and unreadable
-descriptors" examples?
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..0399b93509d3c 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
 
 [ ... ]
 
-> diff --git a/net/core/gro.c b/net/core/gro.c
-> --- a/net/core/gro.c
-> +++ b/net/core/gro.c
-> @@ -681,7 +681,10 @@ static void napi_reuse_skb(struct napi_struct *napi, struct sk_buff *skb)
->  {
->  	struct skb_shared_info *shinfo;
+> @@ -5399,6 +5437,9 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
+>  		end = start + skb_frag_size(&skb_shinfo(skb)->frags[i]);
+>  		if ((copy = end - offset) > 0) {
+>  			skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
+> +
+> +			if (unlikely(!skb_frags_readable(skb)))
+> +				return -EFAULT;
+>  			if (unlikely(elt && sg_is_last(&sg[elt - 1])))
+>  				return -EMSGSIZE;
 >  
-> -	if (unlikely(skb->pfmemalloc)) {
-> +	if (unlikely(skb->pfmemalloc ||
-> +		     (IS_ENABLED(CONFIG_PAGE_POOL) && skb->pp_recycle &&
-> +		      skb->head_frag &&
-> +		      page_pool_page_is_pp(virt_to_head_page(skb->head))))) {
->  		consume_skb(skb);
->  		return;
->  	}
+> @@ -5453,8 +5494,8 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
+>   *
+>   *	Fill the specified scatter-gather list with mappings/pointers into a
+>   *	region of the buffer space attached to a socket buffer. Returns either
+> - *	the number of scatterlist items used, or -EMSGSIZE if the contents
+> - *	could not fit.
+> + *	the number of scatterlist items used, -EMSGSIZE if the contents
+> + *	could not fit, or -EFAULT if the range touches unreadable fragments.
+>   */
 
 [Severity: Low]
-Does this guard need all four conditions? Would checking
-skb->head_frag on its own be enough?
+Does __skb_to_sgvec() fully follow the contract documented here?
 
-napi_get_frags() allocates napi->skb with napi_alloc_skb(napi,
-GRO_MAX_HEAD). GRO_MAX_HEAD_PAD is folded into SKB_SMALL_HEAD_SIZE, so
-that request always takes the small-head kmalloc path, and the
-resulting skb has head_frag == 0. napi_get_frags_check() already
-asserts this:
+The new readability check is only in the frags[] loop. In the
+skb_walk_frags() loop, the sg_is_last() test still runs before the
+recursive call, and only that call would see frag_iter->unreadable:
 
-napi_get_frags_check()
-    skb = napi_get_frags(napi);
-    WARN_ON_ONCE(skb && skb->head_frag);
+    skb_walk_frags(skb, frag_iter) {
+        ...
+        if ((copy = end - offset) > 0) {
+            if (unlikely(elt && sg_is_last(&sg[elt - 1])))
+                return -EMSGSIZE;
+            ...
+            ret = __skb_to_sgvec(frag_iter, sg+elt, offset - start,
+                                 copy, recursion_level + 1);
 
-skb_free_head() only reaches skb_pp_recycle() when skb->head_frag is
-set. So any skb whose linear head is a page_pool page must have
-head_frag == 1.
+So if the sg table is already full when an unreadable frag_list member
+comes up, the caller gets -EMSGSIZE, not -EFAULT.
 
-That means an skb that reaches napi_reuse_skb() with head_frag set has
-had its head replaced after napi_get_frags() handed it out. The tun
-IFF_NAPI_FRAGS generic XDP case in the commit message is one example.
-Would something like this cover the page_pool case just as well?
+The recursion_level >= 24 path also returns -EMSGSIZE whatever the
+readability. The new list also leaves out -EINVAL, which the trailing
+"if (unlikely(len))" path still returns.
 
-    if (unlikely(skb->pfmemalloc || skb->head_frag)) {
+The new comment in sk_psock_skb_ingress_enqueue() repeats this
+contract, and that function branches on the error code. On -EMSGSIZE,
+the only thing that keeps it from calling skb_linearize() is the check
+on the head skb:
 
-It would also catch a head replaced with a non-page_pool page frag.
-The current check still puts such an skb back on napi->skb, even
-though napi_get_frags_check() expects that never to happen.
+    if (!skb_frags_readable(skb))
+        return -EFAULT;
 
-It also drops the virt_to_head_page() and page_pool_page_is_pp()
-lookup and the IS_ENABLED(CONFIG_PAGE_POOL) test. What is left is a
-test of two adjacent bits in the same byte of struct sk_buff. That
-matters a little on drivers like mlx4 or gve, which mark napi->skb
-for recycling. On those drivers every GRO merge currently evaluates
-pp_recycle before short-circuiting on head_frag.
+This depends on head->unreadable covering every unreadable frag_list
+member. If that ever fails, skb_linearize()->__pskb_pull_tail() would
+reach BUG_ON(skb_copy_bits(...)) on the unreadable frag_list member.
 
-Is there a napi_get_frags() user that intentionally leaves a page frag
-head on napi->skb and relies on it being reused? If not, the simpler
-check seems preferable.
+GRO, IP defrag and strp_recv() (with this patch) appear to keep that
+invariant, so this looks like a documentation and robustness gap rather
+than a runtime bug today.
+
+Would it make sense to check frag_iter readability before the
+sg_is_last() test in the frag_list loop? The other option is to soften
+both comments so they match the implementation.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796673102.git.tavip%40google.com
