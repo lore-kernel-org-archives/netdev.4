@@ -1,63 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944189;
-	b=04H/E02F8LrfNhTd7Teeu26O3MZxq8jT8vfXcwzTzGJuCO3DqVkQR1V1k4tvj4U1Ysvs
-	 5m33wmPYRbjkQ4AflIl8rzj2/b2DlHAcvrlMrNG8imKMQzY+CIPpLpZ8HPo3BnDfMhfeG
-	 w1nPWaR5DaF0AQ2tsJm6ByDP4q0jYjSd1QPNItNZ1CpMi8URIaUxLj3E61B5HWcDNPcpp
-	 CO8VwDUPRcG+92aUzoT6usCiuNyf+i4N5Q328m+qPQIgbxuICiHN58tj72HY9LstgDc3y
-	 kco4b93xqkBz066utD63NsNANTrrQxQNtA4qFFtgw/r9BIKLAcqYHX9WEzrA/gQyYUg==
+	t=1796944373;
+	b=nxgi5wViEUYXpkR2851Ks7sITjeAHZfJoeqPJEODEmWhbxi/s0Yj3D9XUXVDQqfDkbn5
+	 lt4v9Qv9Ij4xQE0qU/ZezJ+c4OYMG7m8pB9nuG/uI2+7g1270aI531fU9MeF76kVtENru
+	 QzqhTkPwmrGuZWZYtv9dejMZAAP9jVor4DzZxYOQWqm8u9LM1nYPn/TTB929R/Vrqleo4
+	 3hNft+hOGbr2uFrWNfylM4m9Z+uUauecQv0191oR4HvInAATyEuLQ8ieIF1cmj6eWnsXF
+	 IhEySBwj9ZLslPYgdGgNuciF2IZRNBK8z6t8ihQv6L49by7/PVbMuAXZ5tuVprXNBqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944189;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8mhUOdBmBn3ZACMf2+fn7Wmnj0qDJplf5unzPyMCxXg=;
-	b=P4KHAxWh/l69I7e3il0PXdMqUimK08RyIGLWpMSXWsiU6hEOe9tJYjNYZJyuQ5GEiFBA
-	 Lzm7tBUMgBUNSFjgZBYlUQHnoZ/6IeAjHXdVDBQqOuYlHBIyum0ZGFqS9zr6+SPZOj85u
-	 htLWbtWjhXBQifxz/EzbqZ/kqBtzq86NEpuhbj88ckx+w3E6/iebnIQasOZDTx1qzD3Qk
-	 YgZsKjfCzdhtaNo5buTtYyR7AoY/mG4NsnUhg+dArj9aUi+IzUZB0VYtn+Ri9zuK9rDrW
-	 NcaaZGJPrlUdLA1qITUnBuGL/iUGhNGE598eHAMVJTasQ/Qas+XzAFisopjsGEIkB9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JzjG0rfS3QUQN/oCbPc7//iXz2RmxHjSObZAwmLfso4=;
+	b=ioGEin3DvL8pAvlIl5zRG+6BS8HQ3QV3DfZM9J1ujRtHpA1AZeeOH/grhf+iQdhlsKcx
+	 5ERu4Lh6mE6MPOncpMofJQd5q7nD05QbAbztmO9UxrmEdvQDx564zd3eY/0w1GcWKImf/
+	 4m7JFCaiJB3fk6s0JFrvXSKyPC4Eea6UjWn+zl30IiZ6y7YlQlUOQyH4GvuDre8sGyrcf
+	 bYeUyVGojJ66U4+c9e9Jd6lYoliNPj/yRWrJX+woLCCFRtiudk9jHSLWXyPQdKBI6kSrO
+	 TvTeVfS5eV9bQWTsIkFjzc+57VFbpmKk07wP9OS409zPb9JHt8ua/zfWsdLs1SMmCRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+inaeEt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lgn2HUqW;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A11606A339;
-	Thu, 10 Dec 2026 23:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1775A606A327
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 23:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1775A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+inaeEt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C75F1F0092B;
-	Thu, 10 Dec 2026 23:09:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944188;
-	bh=8mhUOdBmBn3ZACMf2+fn7Wmnj0qDJplf5unzPyMCxXg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O+inaeEtO9LA2yV1ETLnkT9ooyZpdPym4uKPfhwB2rtcWnlSU/tgoyb3sE59z1Xjk
-	 3dIl6pW/Ex7MCMo4EkX0QyV7P8M8KIlcCl3haaI5iH/UejMvJjek5s6Gg1c3PMilz4
-	 gYwHxUO6ITNwjE0ZYepR8RqBUwtNZN/XbJ0BFBL+Lj6uyEBrQSXGvorlDlt5BUn/mj
-	 XoZ6PVqHJrtNPqzX5gBZVprtsBkqlzifKyRag3KpONThTQX3vEdzUOAmWGI4ahN2IT
-	 ivxVG7swapmZdW6eMq5IsetcxH3JzYVDbEHGR3WCnbdCBqqJ33uWe4ohfFB+YehyJY
-	 MTVodAmUKCL3w==
-Subject: Re: [PATCH net v2 8/8] net: kunit: test unreadable net_iov defrag and
- skb helpers
-From: netdev-bot+sashiko@kernel.org
-To: tavip@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- almasrymina@google.com, sdf@fomichev.me, kaiyuanz@google.com,
- dsahern@kernel.org, idosch@nvidia.com, john.fastabend@gmail.com,
- jakub@cloudflare.com, jiayuan.chen@linux.dev, sd@queasysnail.net,
- ilias.apalodimas@linaro.org, hawk@kernel.org, herbert@gondor.apana.org.au,
- ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:09:46 +0000
-Message-ID: <179694418674.3148.7903674298165881241@kernel.org>
-In-Reply-To: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
-References: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lgn2HUqW
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4dd794ecbbbso16898f8f.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:12:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796944371; x=1797549171; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JzjG0rfS3QUQN/oCbPc7//iXz2RmxHjSObZAwmLfso4=;
+        b=Lgn2HUqWWbYro1zv86vDtV4+5C8yopfipVXfhSDupCrwSCfKuF+7KbqcYhqveem7OW
+         Ttg6hFUMHBhzM+s2b+Dyl3s51FPBVbjmRLq+b07WZBaWM4SmMAfxRn/M5L/KY5V1XhVM
+         xgZofBQgxlqzlR6u+QsRJiNJjYd4YPbg9cL+YdP45oOdsIrsU/WDPC1020ROp4R5GlAJ
+         Zg9ugUZFFjERUEmziWc9hMMCDSt1NgjG5rOyqeb+ZJqwF4/SgKAtg/r+wjYeEf4wjaGD
+         Zcdi3tBs0anXF9kPZyDk8r6OVmrFuglRKR+bN0o+OYHLBAF8+++gzRHtTM1YUPYDtZGb
+         6ZNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796944371; x=1797549171;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JzjG0rfS3QUQN/oCbPc7//iXz2RmxHjSObZAwmLfso4=;
+        b=KSSkSDry3D8tw5fYGq/pg8yIuwqC4gjVsyaQbNNx8AfN/SG9pvP5/8frNSjRW8qCxf
+         MaDOm29johufnu10HUKzjAxfhWVh8PwxAtrBKOrMe4KfqfMusTrtsYcQAg6sx24QdVGp
+         6jpIKm+1UooEfpOp3yvpC6ucm2smizrHQ9fLFHwkCUkKMvuwVJeO8PquITbHm8XO9Txb
+         v33Hanm1vT+QLbaDdH6uoahfvUMSv0INl4X0gdF+GOhuAP+TeYJlhNpkazWOJinSTsV3
+         ucsrs6wBuP47C+638XkzpIyf/Pbaa8Q6zlqtQIypKdROViF9Q4d7UMVbGROjSI3I4Pt5
+         /BDQ==
+X-Gm-Message-State: AB4q+uFXb9ckWE3aTXvZPNGDrTGTqx3y4tTJQ+4dHWX1UzG1c1K11nFv
+	XxHfIvMY+hLvj5AX05zRiseotKATvvyTduHEbH7p4kt3tUKRv+94hf+L+diCinMXVmc=
+X-Gm-Gg: AZFdTZe7G0FqLhyCSXZlU4zz+3AgzH2X3v+NtoebWPMDAJ7JczdE7N2mhpasZeVBLe2
+	iBoeL+DM1dEtd0pHrx8ssh2Pn5CXM2adpvHkNzRx5pic1Kcgayqvurk6h3Ql2UyvgaJxGpdJkC6
+	s7a7vV0R9/nQ9zXGhe05AgratWc93gVkAXKbDlYJI26guOu+uTDY8vOotWZwjSVrCAmxoK7kpNI
+	2CLOJesMzKeNUOmDMWOlwYQs8Tp6nPHBYbpLRoosg9WX4sMvawK71CcTXpJoTmhI157FUDiIfvg
+	YAt+Ra82yD7jp1Jl3bcYCls9NIZvVEIZe21wP1InY8vqgZkfrnkjZVYigR7goQEI8HPl2BfStKA
+	losCp2ruLPzMMA0eItVdzrVPpkZ1zUrNSIcMll6uEJgiyyDnpD3cEkORPf+1K+R+FsRpCjsNYn5
+	KAjMoprVRJtgenkRvBDSsiils/rSjF8q3IV175jdbEEeFzgShqjuP6LVz6DIFWa8t7RqBEBxm7i
+	xf3BI36LSNHkdhPbMawxNtfRjaqeJbO/LRNE1JrcMRk/s2WAc7mU/1LoQxmT/whPEaefH+QTz1D
+	KeDikVY/cdO/ZTzPeYlo8viCtCCPxzRBqrX9cvqxREM0y3rPEDy3WyampEfeCagdTLydxWZjHFc
+	m54EBaHZTUUG54kxZx1N0XD3ZQ+1wzjyP2aIVLnUIKPHoX/qSDFy2DK7MLUhJfDY53lHAZHM+pB
+	84WtGYDtg5w5Kt4lIAaPL48HMt4Jzfo3c6csilTNEPms+gOmcOKlL/hYVf8nQysJJ0tCVdGA==
+X-Received: by 2002:adf:e19e:0:b0:4d3:f708:1af9 with SMTP id ffacd0b85a97d-4e336e1ecb7mr1244832f8f.0.1796944371374;
+        Thu, 10 Dec 2026 15:12:51 -0800 (PST)
+Received: from ?IPV6:2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc? (dynamic-2a02-3100-67b0-d2fc-6cff-2223-0f7a-b1bc.310.pool.telefonica.de. [2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342817050sm1448452f8f.44.2026.12.10.15.12.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:12:50 -0800 (PST)
+Message-ID: <babcfcc2-d354-46ea-8719-03cc1237b95f@gmail.com>
+Date: Fri, 11 Dec 2026 00:12:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,132 +92,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v11 1/3] net: hsr: segment GSO before per-frame
+ forwarding
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, shuah@kernel.org, kees@kernel.org,
+ petr.wozniak@gmail.com, qingfang.deng@linux.dev, fmaurer@redhat.com,
+ luka.gejak@linux.dev, bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com,
+ skhawaja@google.com, liuhangbin@gmail.com, stable@vger.kernel.org,
+ sdf.kernel@gmail.com, lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+References: <20261207213652.1989-2-xiexinet@gmail.com>
+ <179693874249.3148.8660209847134149057@kernel.org>
+Content-Language: en-GB
+From: Xin Xie <xiexinet@gmail.com>
+Autocrypt: addr=xiexinet@gmail.com; keydata=
+ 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
+ sNySbH3veZ/55EtlXA==
+In-Reply-To: <179693874249.3148.8660209847134149057@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 10/12/2026 22:39, netdev-bot+sashiko@kernel.org wrote:
+> Is this RX cost for locally received TCP on these ports intended?
 
-Low priority / nit picks for your consideration:
+Yes. Up to v10 the series turned GRO off on the ports. v11 dropped
+that patch, so this entry is what keeps forwarding per frame whatever
+the ports are set to. For that reason it does not look at the port
+type or at the port's features.
 
-- [Low] The commit message says "All tests verify balanced page_pool and
-  devmem binding reference counts", but…
-- [Low] Two of the new regression tests check that head->unreadable was
-  propagated using only non-fatal KUNIT_EXPECT_* macros, then call…
+> The second case is HSR slaves with NETIF_F_HW_HSR_TAG_RM. In-tree these
+> are icssg_prueth and xrs700x. Both also set NETIF_F_HW_HSR_FWD, so
+> hsr_drop_frame() takes this branch:
 
---
+On icssg the four HSR bits are separate hw_features and off by
+default, and ndo_fix_features only ties DUP and TAG_INS together. So
+tag removal can be on while forwarding offload is off. hsr_drop_frame()
+then does not stop the frame, and without the segmentation
+hsr_forward_do() would give the whole de-tagged aggregate to the other
+ring port, where hsr_create_tagged_frame() puts one software tag on it
+when tag insertion is not offloaded. It is not a sensible
+configuration, but the kernel accepts it.
 
-net: kunit: test unreadable net_iov defrag and skb helpers
+The cost is real: plain TCP received on LAN A/B is segmented again
+after GRO. That is traffic from a SAN on a PRP LAN, and local receive
+on ports that remove the HSR tag in hardware. I have not measured it.
+The commit message only names the cost of the hw_features change; I
+will add this one if there is another version.
 
-This adds KUnit tests to net_test that cover IPv4 fragment reassembly
-with mixed and uniformly unreadable net_iov fragments. They also cover
-skb_to_sgvec() and skb_send_sock_locked() over unreadable ranges, and
-strparser handling of unreadable skbs.
+> Could the out_drop path in hsr_forward_skb() be changed
+> to count the same way?
 
-> diff --git a/net/core/net_test.c b/net/core/net_test.c
-> index eca578dcfa90d..9540134f3f4c1 100644
-> --- a/net/core/net_test.c
-> +++ b/net/core/net_test.c
-
-[ ... ]
-
-> +static void netmem_unreadable_test_ip_defrag(struct kunit *test)
-> +{
-> +	static const struct net_device_ops dummy_ops = {};
-> +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-> +	struct sk_buff *frag1, *frag2, *child, *res;
-> +	struct net_device *tx_dev;
-> +	struct page *page;
-> +	bool again = false;
-> +	u8 buf[16];
-> +
-> +	/* 1. Readable page_pool first fragment + unreadable net_iov second
-> +	 * fragment: reassembly must succeed, keep the unreadable fragment on
-> +	 * frag_list rather than coalescing into head->frags[], propagate
-> +	 * head->unreadable, refuse pskb_may_pull()/skb_copy_bits(), and
-> +	 * validate frag_list devmem bindings in validate_xmit_skb_list().
-> +	 */
-> +	page = page_pool_dev_alloc_pages(env->pool);
-> +	KUNIT_ASSERT_NOT_NULL(test, page);
-
-[Severity: Low]
-The commit message says:
-
-    All tests verify balanced page_pool and devmem binding reference counts,
-
-Does that hold for this page? Its pp_ref_count is never recorded or
-compared after reassembly, the validate_xmit_skb_list() drop, or the
-frees.
-
-The only check at the end of the test is netmem_unreadable_env_check().
-It looks at the net_iov and binding counts only:
-
-	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->niov.desc.pp_ref_count),
-			2L);
-	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->binding.ref.data->count),
-			env->base_ref);
-
-The page_pool_destroy() in the env cleanup only defers and warns about
-pages still in flight. It does not fail the test case.
-
-A leak or double put of this page could happen through skb_morph() in
-inet_frag_reasm_prepare(), the frag_list chaining in
-inet_frag_reasm_finish(), or the drop in validate_xmit_skb_list(). In
-each case the test would still pass.
-
-Could the test save a base pp_ref_count for the page after allocation and
-compare it after consume_skb(), as other tests in net_test.c already do
-with base_pp_ref? The alternative is to narrow the claim in the commit
-message.
-
-> +	frag1 = alloc_ipv4_frag_skb(0x4242, IP_MF);
-> +	frag2 = alloc_ipv4_frag_skb(0x4242, 16 >> 3);
-
-[ ... ]
-
-> +	res = run_ipv4_defrag_pair(test, 0x4242, frag1, frag2);
-> +	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
-> +	KUNIT_EXPECT_TRUE(test, skb_has_frag_list(res));
-> +	KUNIT_EXPECT_EQ(test, res->len, sizeof(struct iphdr) + 32);
-> +	KUNIT_EXPECT_FALSE(test, pskb_may_pull(res, res->len));
-
-[Severity: Low]
-Suppose the head->unreadable propagation that this test checks regresses.
-Would this pskb_may_pull() then hit BUG() instead of failing cleanly in
-KUnit?
-
-The readability check above is a non-fatal KUNIT_EXPECT_FALSE(). At this
-point res has 20 linear bytes, a readable page_pool frag, and the
-unreadable net_iov skb on frag_list. The only thing that makes
-pskb_may_pull() safe is this line in inet_frag_reasm_finish():
-
-    head->unreadable |= fp->unreadable;
-
-If that flag stayed clear, __pskb_pull_tail() would pass its
-skb_frags_readable() check and reach:
-
-    BUG_ON(skb_copy_bits(skb, skb_headlen(skb),
-                         skb_tail_pointer(skb), delta));
-
-skb_copy_bits() returns -EFAULT when it reaches the unreadable frag_list
-child.
-
-Case 2 follows the same pattern and relies on skb_morph() copying
-unreadable through __copy_skb_header().
-
-dummy_strp_rcv() calls it with no guard at all:
-
-    ctx->rcv_pull_ok = pskb_may_pull(skb, skb->len);
-
-Its only protection is head->unreadable |= skb->unreadable in
-__strp_recv(). This runs inside strp_data_ready() with BH disabled and
-bh_lock_sock() held. A BUG there would leave the socket spinlock held,
-and the strp_done()->lock_sock() call in cleanup would then hang.
-
-The propagation is present in the current tree, so nothing fails today.
-Would KUNIT_ASSERT_FALSE(), or an explicit skb_frags_readable() check
-before each pskb_may_pull(), be safer in these places?
-
-[ ... ]
+That counter is older code and I did not want to change it in a fix.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796673102.git.tavip%40google.com
+Xin
