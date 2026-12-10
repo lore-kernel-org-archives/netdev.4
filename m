@@ -1,59 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886152;
-	b=DsUmHycXJPluoExgKqV5ga104fCmZxsMUXHV+57S9maGHyHX9wK5nMcRZvgjhBmHTuSK
-	 nnj2bA3sJ93YF8uTPFl5WsUcezLfbjdWAdiq9JZvLJMejbMIz59seTCo/DXfRF7IIM+TJ
-	 eko1UgTITeD8jJ44gNgXenSCVWlhgHcFyS8JCkkH6hgUFjqFmko/ln7VTnKQNcomdvm7C
-	 rwo7/nCjmJN5DzBs4HDqMDCJk+Q6Tt3Bre/4shFaTlDKI8nc0hOEvEuwaCLt6/ImAdAx9
-	 66qSSjOj95wL2PydUGi3nVh39XEzhKL+H41f3GTSUY/1VRffo8H1OU2p7CydIP6BZiQ==
+	t=1796886631;
+	b=FL62DmjyJB4x0/fiQlscbAl9AH0meEnJYocJEskUCN/ZgY0PuJD7hez+gNJJRM1S+85L
+	 xaiZPMNaqk/gBuDDMWCj0VChK9V74t1YY4gqlH9kH/7K06+T5HJoOkFAfFMp+EF6/srFb
+	 XBs2vdsN6Qz6p6BNWH2rOmoPC5/443kpdAkmfgrD0e/ZT7eL+gIntIBiEsMfDuml64PCE
+	 2WzagDQGLbabelyu2hIvCOObMi7BudXCIJySbfHpT1jJztD8GKJ+wEmmcNVzLbBNn8SEh
+	 wlRyrgRkKRySHmevbfYsasMmKUrDXoE+jsL+hVwYBKsYrCiC1RXQU+wItNx+kvV1kqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886152;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yax8s58EMI+asfDwQ7JhwVBcNE95uF+NFEf9PUAvFVI=;
-	b=pSuKkpPZpYRhRaIOdAyfYHh9VjEuk+QtTII4u2QbJR3FgFWZs8liN/1h9j4DkLC0ONKs
-	 JylRNE6g4cEFYhr8YWpPA1h0C9aepqd/N9uTA3WHDBEx6IENm7v5my8iWsPkfU6BEwpOI
-	 5oX8rZDkoDRke0LUZnOSucpYdoMWKbIVAeIvzHphhDgyqXuJ/b7xii8teDQnXILwrddBv
-	 etwy/oKbz1XMZ6NJIYurX9S+yoQx4uOmIdIF48Ds0qgR0ZaMemtIWuXa0fozVpGDynpis
-	 qzS19FdEO+Y26rdTodsyRkGMFzw/TEmqUR2b3TWfhbJpCVGI0im+Cj8JMV1NOJHBQQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796886631;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=rA/9ZW6tYf8CFX0u7qXOPgtYlzJw+l/Kq4b69ounW8s=;
+	b=gPwQGHVKFU+db/PZYZq8G3Y979jZSRMppsIflZCa5ZQyILMBTNchMp978fZtzSjdBE+m
+	 qox1XIfWVIz0TTWvogTkiSz/acNX4hxwq/ic9V20C740NviJhsKC9x4OyqzaeWm3wi0qL
+	 3F4k94zC+Bts8vR8tx63b3nJBvEWeinAwv8gVoOGP7ZqX6utUBE6ciQ2QqY4SI8HDEPOL
+	 vgqQCmn8CWQTSiqObMmKrZ7YKbe3FJneqEEO9sxO7sVdvT2A14lqxXRWQKxLOyUvGVzen
+	 psNnRaZMG8TFvLFULcXcOckRIpG1udYLDgEMbTgd0SlzuAg9xXEE+SUFbSJolNnl32Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HY8+Q9te;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4SeqJfm;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5F8606A33F;
-	Thu, 10 Dec 2026 07:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0110B606A338
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 07:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0110B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HY8+Q9te
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 549251F0092B;
-	Thu, 10 Dec 2026 07:02:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886151;
-	bh=yax8s58EMI+asfDwQ7JhwVBcNE95uF+NFEf9PUAvFVI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HY8+Q9te9xzLVsRgzXqoPY1fX4PKEbPjP1a/6VywG5uZ3v6Byz4feygXTX11p4tVz
-	 SAmHUMPPMRNPlJRCNW3XCur5OOiEFyiwLDH+6kWPlMulBK1oNh64IYxT5w1xHycKIs
-	 sdOL14RRacOnxAJDj6/Q6YGG83rivc3BnUGHtAtDqZZussh4SolQnYf7RzKJBmOgsj
-	 ZHWHAhAaR1KYPEiBwJRB90pDgkGR0jVH0V9KUeYr9zGBhkmfwClzxmI0ov1udGpJxu
-	 rG79KMwt4jUiYg/ApkjDB78hzlzj/uXNa4sRl0wV//2dwJT0rnlATO8AeWSEUPIuV2
-	 OZkk/LN3n/rrQ==
-Subject: Re: [PATCH net] net: qla3xxx: init workqueue and timer before
- register_netdev()
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: GR-Linux-NIC-Dev@marvell.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 07:02:30 +0000
-Message-ID: <179688615088.3148.4630534709931180308@kernel.org>
-In-Reply-To: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
-References: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4SeqJfm
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso863166a12.0
+        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 23:10:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796886630; x=1797491430; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rA/9ZW6tYf8CFX0u7qXOPgtYlzJw+l/Kq4b69ounW8s=;
+        b=s4SeqJfm66SKxAK5cLuhPEZKE0msEkOHtb/vfBv6oyzc5S6lmlgEIQw1NNFjO6eDlV
+         D+RcjE9iJ2US4gU79bn76sxZIQu7QUE60xslxKXtThYmeoym4hHtS4Je1H21bhnY9LA1
+         S+682rKP/+H0Wb9p2vAl4m/uxlYarHfs3vC4pryXXemkrLhM+TX7QnLhVHV0QcUXB9FS
+         4WYZKBAtinWUpTG0lDdjryem/LlV4t876gTW94hxky1lcm/6fTkJFUzhKv3QU5KcBVJR
+         DuZALi78W2P6VRSySbfePMqQ1M29xi6BA3mYWeZfSOWQa1ObfESpyR5HVimQc4TsCYcP
+         7Tvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796886630; x=1797491430;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rA/9ZW6tYf8CFX0u7qXOPgtYlzJw+l/Kq4b69ounW8s=;
+        b=rPOnw83RALboYfy+7K2zREsss3he2zBabeK3tloJZ1HlO+7X9V7clkjQzXLcT5y1/5
+         47rAZuw7TrbtCQNWukgvyiyROChLIDSDtcURBHul3xBOkczESEh+NG8iKgxp3O3TE7EL
+         16t9tHsWBHzRipc3n5aUUjoGL16CkpBqSTYHPKubiAQC3gJfZPW4g2UI+ijUZobvxshI
+         tpTa+raSIyQpQoPhSt2rwdvJsDJZrriNqg4BcgfS8oBpv7oV4mz7HT5d+fJP68mOZzLN
+         MpN/Q4JLun/OvB0cI7W366SaBw3Twg+tefzRxZLyC4ctAZ35tzn+zVQQSMHYfcMPaTwt
+         hT/w==
+X-Gm-Message-State: APuU4Z9ubxv11XF/en+I6Zhl/zH8Q4L008+Lm3Xwlxi29bpYINqmdGH8
+	NnH3kr+zwdWreMo08kiGmaRr20nwvZFLAYxq0KHIlZXT2XifPLTPfCJO
+X-Gm-Gg: AZFdTZcbyJELs2OHYCl3wFuLvlABS3ReE4gDA+5dQ3fLt+Pz+kRfRVjGpgMYx6XZ88t
+	oZMfBXAEMHLYpFqbaU/LN4lLtgqWueFDEaNsALpjr0/jHZzibKB8/AF5FUBxbQ6G1kM++2o1JKo
+	ZyNREVBBvOIKJK2x/KjML4wrEhk3d6cyBtWQ0vy7AEr0e95sBfOZBnfpNsIwStGL1edEWGw7bNG
+	cGdKZGVRKknTCOsaycS9Z3cqhGOe/W24RAeeN0ZAQgmIj6rHhEXZB8OneQIMNEWptiIAdqIqGax
+	WviZBSc+DEn0vcw+eoxJUB8NY8PAzetIgaKhb4yJZEtkSArmBEudy4h7zK0Z4WUR3ApNVL2e6Lc
+	//2KLwj2xUKV2Ok7/qbMe1Tr4wq93dMPazpkwBtKFUIo5NAs4PktDWmc+Maj8Yk6G3IBs4Y0QQM
+	Acj0dek73Jts6Ga03/ZcNCRY0hPpBn1poA/fbZtmoN+nVvI4wnYAs2XNcPEynRIh2aYcChhJdnM
+	QiLBzK7hUU2r2eAgA+1LAHruXp+Db60Bt5qbhyDbyd4Ih8ZHApnOQ4q6twcD9xbpXjwWboKK6d0
+	OIyzmlh8sw4Wq2PsfxZOHP6tsb8ieDi/kcrAJDnH/688ItpGXBmShwmOvRTJigZL+qF7sbiiaer
+	+VAzI0FhfBuP4QKCTahi1DLrZi80Y81ti8CbM0CHaXwJXSEQmZ13QMYY=
+X-Received: by 2002:a05:6a21:e01a:b0:414:2b47:9f88 with SMTP id adf61e73a8af0-41c5c7b695amr5340898637.27.1796886630188;
+        Wed, 09 Dec 2026 23:10:30 -0800 (PST)
+Received: from [169.254.3.1] ([143.248.188.96])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b59sm2952878a12.14.2026.12.09.23.10.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 23:10:29 -0800 (PST)
+From: SeungJong Ha <engineer.jjhama@gmail.com>
+Subject: [PATCH net-next v6 0/2] rust: net: phy: pass &Device to callbacks
+ without exclusive access
+Date: Thu, 10 Dec 2026 16:10:20 +0900
+Message-Id: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,158 +92,160 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAFxQGmsC/4XPSW7DMAwF0KsEWleFZkVd9R5FFhroWG08QHING
+ 4HvHtld1EhhdEmQfPy8owwpQkZvpztKMMYcu7YU6uWEfG3bK+AYSo0YYYpSSjBMPe7rGaeMGzs
+ 7uHX+CwIOwUtjDIfKWVSW+wRVnDb4A7Uw4BamAV1+OvnbfYIfVnedrWMeujRvGUa6bfx3bqSYY
+ E4Y994QKcG8Xxsbb6++a7YjI9sz4pBhhaHGihCUPDvlnhm+Z/QhwwsjgJ651Vwpq58ZsWOYOmT
+ EmkZVxlLinNR/npK/DCPHaWRhgrDeaqc00GrPLMvyADuNH8z0AQAA
+X-Change-ID: 20261110-exp-phy-rs-maybelocked-ddc59993efba
+To: FUJITA Tomonori <fujita.tomonori@gmail.com>, 
+ Trevor Gross <tmgross@umich.edu>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, SeungJong Ha <engineer.jjhama@gmail.com>
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+The Rust PHY abstraction gives every driver callback a `&mut Device` and
+says that PHYLIB holds `phy_device->lock`, but phy_suspend() calls
+`suspend` without it, also right after the state machine drops the
+lock, and read_mmd and write_mmd run with the MDIO bus lock held
+instead. This was found while auditing the SAFETY comments of Rust
+abstractions against their C callers, and confirmed with Clang's
+context analysis [1].
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+As FUJITA suggested on v3, the series uses `&Device` and `&mut Device`
+for this instead of new context types. Patch 1 makes `&mut Device` mean
+exclusive access to the state that `phy_device->lock` protects, fits the
+method receivers to that, and documents when the `&mut Device` callbacks
+run without the lock. Patch 2 passes a `&Device` to suspend, read_mmd
+and write_mmd. The generated code of ax88796b_rust and qt2025 does not
+change.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The audit, the patches and their changelogs were done with an AI coding
+assistant (Claude Code, Claude Opus 5.5) and reviewed line by line by
+me. Compile-tested only.
 
-- [Medium] ql3xxx_probe() in drivers/net/ethernet/qlogic/qla3xxx.c still
-  calls netif_carrier_off(ndev) and netif_stop_queue(ndev) (lines…
+[1] https://docs.kernel.org/dev-tools/context-analysis.html
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  link_state_work is never cancelled anywhere in…
+---
+Changes in v6:
+- Change read() and write() back to `&mut self`, since C45 access goes
+  through `phy_device->drv`, which `match_phy_device` cannot rely on
+  (FUJITA, netdev AI review, Sashiko)
+  https://lore.kernel.org/r/20261210.143843.900962606479825664.tomo@flapping.org
+- Name genphy_suspend() as the method that deadlocks in `read_mmd` and
+  `write_mmd`, and say that `mdio.dev` is valid in the SAFETY comments of
+  the `&Device` callbacks (netdev AI review)
+  https://lore.kernel.org/r/179683164889.3148.6648887731312234838@kernel.org
+- Retitle patch 1, since genphy_suspend() is now the only method it
+  moves to `&self`
+- Link to v5: https://lore.kernel.org/r/20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f@gmail.com
 
---
+Changes in v5:
+- Add that `phy_device->drv` points to a valid `phy_driver` to the
+  `&mut Device` invariant, the from_raw_mut() safety requirements and
+  the SAFETY comments of its callers, and refer to it from read_paged()
+  (FUJITA)
+  https://lore.kernel.org/r/20261130.184633.1152374256389299845.tomo@flapping.org
+- Say that `Device` methods taking the MDIO bus lock deadlock in
+  `read_mmd` and `write_mmd`, instead of naming read() and write()
+  (FUJITA, netdev AI review)
+  https://lore.kernel.org/r/20261130.185431.878720321458571811.tomo@flapping.org
+- Link to v4: https://lore.kernel.org/r/20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com
 
-net: qla3xxx: init workqueue and timer before register_netdev()
+Changes in v4:
+- Use `&Device` and `&mut Device` instead of the `Locked` and
+  `MaybeLocked` context types (FUJITA)
+- Keep `read_mmd`, `write_mmd` and `match_phy_device`. Pass `&Device` to
+  `read_mmd` and `write_mmd`, and document that read() and write()
+  deadlock there (FUJITA)
+- Make read(), write() and genphy_suspend() take `&self`.
+  `match_phy_device` can access registers as C implementations do,
+  while read_paged() stays `&mut self`
+- Make the getters of the state that `phy_device->lock` protects take
+  `&mut self`
+- Name the fields that `phy_device->lock` protects in the `Device`
+  documentation
+- Say that the phy_mii_ioctl() path is outside the guarantee (Andrew,
+  FUJITA)
+- Link to v3: https://lore.kernel.org/r/20261117-exp-phy-rs-maybelocked-v3-0-4e183a7366a7@gmail.com
 
-This patch moves the creation of qdev->workqueue, the three delayed works
-and qdev->adapter_timer ahead of register_netdev() in ql3xxx_probe(). The
-goal is to stop a concurrent ndo_open() from reaching a NULL workqueue. The
-workqueue is now named after the PCI device and is destroyed if
-register_netdev() fails.
+Changes in v3:
+- Give `suspend` the `MaybeLocked` context, and make `genphy_suspend()`
+  available in both contexts (netdev AI review)
+- Move `soft_reset` and `genphy_soft_reset()` back to `Locked`, since
+  `genphy_soft_reset()` in `MaybeLocked` could race with lock holders
+  in `suspend`, and document phy_mii_ioctl() as an existing PHYLIB race
+  instead (netdev AI review)
+- Drop `match_phy_device` as well (netdev AI review)
+- Fix the `get_features`, `soft_reset`, `read_status` and `resume`
+  SAFETY comments, and name the context at each `from_raw()` call
+- List the exceptions in the `Locked` documentation, including MAC
+  drivers that call phy_init_hw() or phy_read_status() directly
+- Link to v2: https://lore.kernel.org/r/20261115-exp-phy-rs-maybelocked-v2-0-8fa7897a0352@gmail.com
 
-> diff --git a/drivers/net/ethernet/qlogic/qla3xxx.c b/drivers/net/ethernet/qlogic/qla3xxx.c
-> index 1466ec85de247..3d59e0962cf23 100644
-> --- a/drivers/net/ethernet/qlogic/qla3xxx.c
-> +++ b/drivers/net/ethernet/qlogic/qla3xxx.c
+Changes in v2:
+- Keep `&mut self` on the moved methods, so that `match_phy_device` does
+  not gain register access (netdev AI review)
+- Give only `soft_reset` the `MaybeLocked` context
+- Drop `read_mmd` and `write_mmd` instead of leaving them `Locked`
+- Document how PHYLIB calls the `Locked` callbacks, and fix the
+  `from_raw()`, `phy_id()` and `genphy_soft_reset()` SAFETY comments
+- Link to v1: https://lore.kernel.org/r/20261110-exp-phy-rs-maybelocked-v1-0-3023cc9055e9@gmail.com
 
-[ ... ]
+To: FUJITA Tomonori <fujita.tomonori@gmail.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Willem de Bruijn <willemb@google.com>
+To: Simon Horman <horms@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+To: Andrew Lunn <andrew@lunn.ch>
+To: Heiner Kallweit <hkallweit1@gmail.com>
+To: Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org
+Cc: rust-for-linux@vger.kernel.org
 
-> @@ -3869,6 +3862,17 @@ static int ql3xxx_probe(struct pci_dev *pdev,
->  	timer_setup(&qdev->adapter_timer, ql3xxx_timer, 0);
->  	qdev->adapter_timer.expires = jiffies + HZ * 2;	/* two second delay */
->  
-> +	err = register_netdev(ndev);
-> +	if (err) {
-> +		pr_err("%s: cannot register net device\n", pci_name(pdev));
-> +		goto err_out_destroy_workqueue;
-> +	}
-> +
-> +	/* we're going to reset, so assume we have no link for now */
-> +
-> +	netif_carrier_off(ndev);
-> +	netif_stop_queue(ndev);
+---
+SeungJong Ha (2):
+      rust: net: phy: make &mut Device mean exclusive access
+      rust: net: phy: pass &Device to suspend, read_mmd and write_mmd
 
-[Severity: Medium]
-Should netif_carrier_off() and netif_stop_queue() also move ahead of
-register_netdev()?
+ drivers/net/phy/ax88796b_rust.rs |   4 +-
+ rust/kernel/net/phy.rs           | 170 ++++++++++++++++++++++-----------------
+ 2 files changed, 100 insertions(+), 74 deletions(-)
+---
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+change-id: 20261110-exp-phy-rs-maybelocked-ddc59993efba
 
-The commit message says ndo_open() can run on another CPU while the rest
-of probe() is still pending. If that happens here, the open path can bring
-the link up before probe() reaches these two calls:
+Best regards,
+--  
+SeungJong Ha <engineer.jjhama@gmail.com>
 
-ql3xxx_open()
-  ql_adapter_up()
-    mod_timer(&qdev->adapter_timer, jiffies + HZ * 1);
-
-ql3xxx_timer()
-  queue_delayed_work(qdev->workqueue, &qdev->link_state_work, 0);
-
-ql_link_state_machine_work()   /* case LS_DOWN, curr_link_state == LS_UP */
-  ql_finish_auto_neg()
-    qdev->port_link_state = LS_UP;
-    netif_start_queue(qdev->ndev);
-    netif_carrier_on(qdev->ndev);
-
-When probe() resumes, it turns the carrier off and stops the queue again.
-
-ql_finish_auto_neg() is the only place in the driver that calls
-netif_carrier_on() and netif_start_queue(), and it runs only on the
-LS_DOWN to LS_UP transition. Once port_link_state is LS_UP, the LS_UP case
-of ql_link_state_machine_work() can only move back to LS_DOWN:
-
-	case LS_UP:
-		if (curr_link_state == LS_DOWN) {
-			netif_info(qdev, link, qdev->ndev, "Link is down\n");
-			qdev->port_link_state = LS_DOWN;
-		}
-		if (ql_link_down_detect(qdev))
-			qdev->port_link_state = LS_DOWN;
-		break;
-
-Could the interface then stay carrier-off with TX stopped while the PHY
-link is up, until the link flaps or the interface is taken down and up?
-
-ql_adapter_initialize() already calls netif_carrier_off() on every open.
-netif_carrier_off() also handles NETREG_UNINITIALIZED by only setting
-__LINK_STATE_NOCARRIER. Given that, would it work to call both of these
-before register_netdev(), alongside the workqueue and timer setup?
-
-> +
->  	if (!cards_found) {
->  		pr_alert("%s\n", DRV_STRING);
->  		pr_alert("Driver name: %s, Version: %s\n",
-> @@ -3879,6 +3883,8 @@ static int ql3xxx_probe(struct pci_dev *pdev,
->  	cards_found++;
->  	return 0;
->  
-> +err_out_destroy_workqueue:
-> +	destroy_workqueue(qdev->workqueue);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but since this patch touches
-the workqueue and timer lifetime, here is a related teardown problem.
-
-link_state_work is never cancelled anywhere in qla3xxx.c, and
-ql_link_state_machine_work() re-arms adapter_timer on every path:
-
-	/* Restart timer on 2 second interval. */
-	mod_timer(&qdev->adapter_timer, jiffies + HZ * 1);
-
-Suppose ql3xxx_timer() has just queued link_state_work and ql3xxx_close()
-then runs:
-
-ql_adapter_down()
-  timer_delete_sync(&qdev->adapter_timer);   /* timer not pending */
-
-ql_link_state_machine_work()
-  mod_timer(&qdev->adapter_timer, ...);      /* re-armed after close */
-
-Can the timer and the work then keep re-arming each other every second on
-a down adapter?
-
-On unbind or rmmod, ql3xxx_remove() does this:
-
-	unregister_netdev(ndev);
-	ql_disable_interrupts(qdev);
-	if (qdev->workqueue) {
-		cancel_delayed_work(&qdev->reset_work);
-		cancel_delayed_work(&qdev->tx_timeout_work);
-		destroy_workqueue(qdev->workqueue);
-		qdev->workqueue = NULL;
-	}
-	...
-	free_netdev(ndev);
-
-It never cancels link_state_work and never calls timer_shutdown_sync() on
-adapter_timer. The drain in destroy_workqueue() can also run
-link_state_work once more, which re-arms the timer.
-
-Can ql3xxx_timer() then fire after free_netdev()? It would read the freed
-qdev and pass a NULL or stale qdev->workqueue to queue_delayed_work().
-
->  err_out_iounmap:
->  	iounmap(qdev->mem_map_registers);
->  err_out_free_ndev:
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B%40stu.pku.edu.cn
