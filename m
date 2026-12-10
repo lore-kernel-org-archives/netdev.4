@@ -1,81 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918233;
-	b=hNTiVZpAsPEx4YCnMDcR9+4uOQLIUIkgSYI/uDK5dlWpvLP0RGBcwoEiCBEJr7eao5gT
-	 WQPenNgYtDNIdXRiJwqxL2H4kGl01Kn/zxSWHJAFdLchoIDkiqm/EmckNeVTYOjnRxpbN
-	 NwN1fWS2yRcvy80ysr74d7NiAVvj8WvTynQb8mgCQhU/bubDn7S8zRArlnsBUgBEZStD4
-	 RBTwNztUTZDGE2I06CSZ4W85oNhXotX87kJfXt4954Eq8KQoTgqP7e6pU8PImGhES6G05
-	 jD7Riw7DheLmiHF/IOW4u086QjuRpCVOJu2cAut0Q9rFLekYozkoZWDPJwDyNioJcUA==
+	t=1796918371;
+	b=O5PikfJJ6yuKMyLtPXn/eSdHkdJFZ+Lm/H2aZWXqyyFDXptfpJQiHoBXCVtOJYmr2+Pz
+	 hl3iCP1DabgleqzJ9KhyyOaCGax5tQBUmnNSxNjQNHZOzzo7QPBi9hxIz+l0nEftqKrKu
+	 4UTfBpEqiCJTsTN34idLOdk5W1qJTKx2mU6M+qIvt0TQoIm+Hhr6boXR/UFEzQJVB0hcY
+	 ze/gxziy8Fw/5yt7BScIpqxd2lbdkwW2cAIcoOEHNAXNtLVcSUIBCLytFyp2HTMdepQoc
+	 FWV5GxCEYt7p1w5LRez1jIT+tuEG3X0MvTJTVVUU1NWj1BcYjM5P14aSALjmAEO62tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918233;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
-	b=O1kiuafFeYauIMenEK/riUfQRgNxJ9Ez3NEIfUHoIggpCnjlKb8Cr1vd87n7n6jFUALP
-	 mSv3PyPgj0xrih8lTL3vto+3Vrc3dqrojSLQd8aJ0r2N/8p4x5KWY3z4SIjzMcwqSuBqd
-	 Y46tnwqH9N6cd5Yx+EoWYcaYq1jCC+XVMSs/eZ+Abk6ayrnk/c/uE3I981UdGR+01A2ul
-	 x8CFmpPOlAWrE7pfE/z894TerRz4fJ1C+GjzbFO0Q8lNi19M1OHo0a3yp1uc8kdChERcK
-	 Zxu+DyC60J/lr15wxCRMMbw5F9lI3/zxS51biX5w8l06zwwGfGq+WcedXkN+65c9xdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918371;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BKAO8U6quV+qQkc03LB4pcQTxYBTeXVXM5NIJJIipXg=;
+	b=4GowV3vV2QHwRx9G6+cf8D14lLaXv3LqPrhiLmVp2njKwNfISSxq0+tNAJLpZGH4j8w4
+	 5aTOHGB6R/nOmFaAH6mpPF4Q0B0CmDbzCk1USFuBGLdJ+w/7Bz5B2AC0l6GiZtR8Fu2im
+	 DpieZmKDHABi48BY+tFHsi578sJzUDTUlF4xdGIQJ+yz3b9kcoz/KVexLgHKqzW8W/yRq
+	 Vgj21YyU7OlC7FnoqLVYlhTJi8rt2inLtcgy1fBoUw6roY/vpzcfkvPtHEhptNdeX3N75
+	 9M+oN70FHa8I3Psq97HRXpF5cbYwAXo39HGhDn2OVUGoMnK7BGZ/mut4kCW70oIJDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A78nN4o9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FU6FaJ9Z;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314F6606A687
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314F6606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5434606A327
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5434606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id AFA04C026DF;
-	Thu, 10 Dec 2026 15:57:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2394160861;
-	Thu, 10 Dec 2026 15:57:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DB4E11ED130C;
-	Thu, 10 Dec 2026 16:57:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796918224; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
-	b=u5y5e4i3s86IJRRDviThZFIz1SMhjXN9E0liSlJ1fIF/Vin7V/NO+jqvdKSKslCwtKsFA3
-	YmslRpOs8OUXDB/nypinDrgJJsfrOPrrUf+QXW0QrHtaaOb67dBtaV+byGtLjOKot61BTx
-	qi/UJVOARzGNKoJ/ra7IhyRgNdAFadKLnenYN+u9u61hZNnsF+qvJAbWCtaCmmI78z/UCT
-	Z43yr9hSxA2A4c+1ctf9pe82AD/LK57tno3ekD1wJ1qnlim0s5Wsp8nMOCopyAmp6hL0jl
-	GyMLurXDbo0DT3XNLdZxl+YkJJmdUWMCftNhaEfJPOfYGOulnviJk3w2gygvIQ==
-From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	davem@davemloft.net,
-	Willem de Bruijn <willemb@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	thomas.petazzoni@bootlin.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for ethtool EEE
-Date: Thu, 10 Dec 2026 16:56:29 +0100
-Message-ID: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A78nN4o9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FU6FaJ9Z
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADInYS3177849
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:59:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=BKAO8U6quV+qQkc03LB4pc
+	QTxYBTeXVXM5NIJJIipXg=; b=A78nN4o9+8C4kAsQW+TGeGHlnBoU1Dpaqq8Q2R
+	Mu3+/u4nW7EkFaphOXf/C49aJSqKjnNRXZLFi+4CRXAzMISQ7xuDnAG9yG4ybmI3
+	+pzABX69g7NAlsfPhNIjaE1WDveiIl4jyhjgLw/BLWugQqNGBDAmzr5Fypk/yMSB
+	olZPPcoggk6rHgKLaJeXJardgWtGks5uz14WCXA5cEKk2iwIEJa5BWr56sVWFRbT
+	K+reUcmvER91M5m4zL5HYNNC9Mlba2eN1OvC+Bbmbw0MIvlEdR5a4rf7omj8Tzt9
+	U/2Dk5E/X1Z6tIch68yICyJGEk+QeA7dIfDLG1dawhPrxdVg==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqk8j060-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:59:29 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d8f1605f88so6396137.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 07:59:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796918369; x=1797523169; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BKAO8U6quV+qQkc03LB4pcQTxYBTeXVXM5NIJJIipXg=;
+        b=FU6FaJ9ZpgP9zQEzj3auX3fe9/Kp+p0RHhru9aNU0i1txVnnHk7QyPe5jkUopjS08x
+         mp5jD73BLWx9I/pP1yDCvlI0FmhcWzjapIJ4VlWNdRwXZ3rU1nAi5BJL8YNbEB45r1MT
+         U+UjgmVEbCSvRewnJaE09tVWBdpdiaD9WSxDf3hoRIjZyheWe9IMxLd15eDz/VJ9QPP1
+         rCZkncaBhlEtmKmaAfWEJ8NiwL9RdNREOFfc2bPL++M9UkfnKtITucLkdbSN2GnZqcB/
+         ZXYhuTuz7Aqcm5CWHdGF8MaZv946htCMfGcIHGMIRB3R+VrJkMLQxk1bSUfvSulVLMK7
+         zcwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796918369; x=1797523169;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BKAO8U6quV+qQkc03LB4pcQTxYBTeXVXM5NIJJIipXg=;
+        b=ZFHXDUZJOrXtUernLcyvwtrkFwiC8VHDDlwHJrQABihtCDXGpt66jznNRL3NhQTFs9
+         +kSZJ0DbpXQpcbB2/X8fN1oKewQb1Fj51V+R68uVRBC0w8YAWofiWMG9Bfhh5rqcc5Yi
+         mMNA1E9MJWQTrage8eT4OlEWnLs9HejylBIyhMG599TXfuIODzL1Aq+YIsJSGYMkjp4u
+         UZVBFaewmwNR6J2kixmunmkjXqdMAU/SvZzC3QSYlQX32J7HxSKPtw4QbPSobN4kxNHJ
+         jGkHFG2KdwuLQWWPS3kpSbFCqw273YwoDV1fXzn4mTRBra1tdDPDCykOfcj9PqHTdAiR
+         wyyA==
+X-Gm-Message-State: AB4q+uG2MXG/mKLHUi7JeBAyiQAjDShgTF0fXEjI2aJ3loUVM9cRQajv
+	vbZv41XzArPJd/Uyv9oIvrEASEyX8fa7bCv/wCGkNqJXRSyMcsyUsMaWJRZRMjj15abd+AmWIsS
+	l0mdCjyU16tOk7VJdswnzPFcK7Y0GkeFaMQJj1w0gHlUZ4HVkW7tGcF7DVPE=
+X-Gm-Gg: AZFdTZegM2hdZXZgocX3tuCBA8yUj0QWQ2n5Cvn5kyazdpEb2PKz+aymfJKw1nXr8ss
+	gxSgqVrZikMYUZ1HI2m1tC0i76R/HNcSjUR4yur8CR0SUyNA632mmw9O4J1iq0MLENvP/i+4pFV
+	3A/D90xfDBLbg9daI5aytT5Aok/M7sx9sqlHkIXhrZo7e5W7bGqlX/UyXA9dM3+7p1NS7uxNixu
+	ro+1y5hfHjsiU/ELYyE2lTdkGo21o3uMvKExpzbx50qHAAjSCcrhKePsbubO6jr0D3WFHV+vz4s
+	oJtz6eRB7mBddexPBIfJNtSFvnFpBCUrf8qNUSJBX+FX3PHA193/Nu3nFFHJYZEfa5/NEeIEdSm
+	EewKwZ7nNbvQ/dfJESXG45s14uG4CV+uSOfLnPdNnEc2bvWpBK7bdqRO6V0mz1BbgX4m1u5mrV/
+	AQs1QRmmZuuzPbvB/GajF0H4VA2gV7Mkb2dVJ8odv1aUcdEhbQETlFqFuIN4dPgMorxIxkOKGxp
+	fc=
+X-Received: by 2002:a05:6102:50a6:b0:7db:af8:66dd with SMTP id ada2fe7eead31-7db48ee08dcmr3793450137.18.1796918368812;
+        Thu, 10 Dec 2026 07:59:28 -0800 (PST)
+X-Received: by 2002:a05:6102:50a6:b0:7db:af8:66dd with SMTP id ada2fe7eead31-7db48ee08dcmr3793403137.18.1796918368146;
+        Thu, 10 Dec 2026 07:59:28 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm13860478f8f.49.2026.12.10.07.59.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:59:27 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 16:59:19 +0100
+Subject: [PATCH v3] net: wwan: core: don't expose ports before their driver
+ is ready
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,595 +114,639 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNQQ6CMBAF0KuQri1piwi48h7GRRkGqRGKLRQJ4
+ e62uDFRN5P85M/7C7FoFFpyjBZi0CmrdOdDsosINLK7IlWVz0QwceCCZXSaZEd7bQZqUFYzRUh
+ LnhQsTQog/qs3WKvnJp4v72zH8oYwBCY0GmUHbeZt0vHQ+687TjkFwcocgPFc1CdtbfwY5R102
+ 8b+kDDixCdTfDPCM7kAlLxOWbrPfjDrur4A7LdtjQ4BAAA=
+X-Change-ID: 20261207-wwan-port-ready-ec5b1390539c
+To: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
+        Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+        Liu Haijun <haijun.liu@mediatek.com>,
+        Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: netdev@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+        linux-usb@vger.kernel.org, stable@vger.kernel.org,
+        Sashiko AI <sashiko-bot@kernel.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Authority-Analysis: v=2.4 cv=UO1Ijyfy c=1 sm=1 tr=0 ts=6b1acc62 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=c92rfblmAAAA:8
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=stkexhm8AAAA:8 a=J1Y8HTJGAAAA:8 a=20KFwNOVAAAA:8 a=j8Cu_9a8AAAA:8
+ a=QyXUC8HyAAAA:8 a=mpaa-ttXAAAA:8 a=ag1SF4gXAAAA:8 a=QX4gbG5DAAAA:8
+ a=JfrnYn6hAAAA:8 a=ebHFLVwqAknS1pEt190A:9 a=QEXdDO2ut3YA:10
+ a=-aSRE8QhW-JAV6biHavz:22 a=GvGzcOZaWPEFPQC_NcjD:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=pIW3pCRaVxJDc-hWtpF8:22 a=y1Q9-5lHfBjTkpIzbSAN:22 a=A2jcf3dkIZPIRbEE90CI:22
+ a=Yupwre4RP9_Eg_Bd0iYG:22 a=AbAUZ8qAyYyZVLSsDulk:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-GUID: i-VHaQkOlTCYPfnpiJ5DvRrgpsomMe6l
+X-Proofpoint-ORIG-GUID: i-VHaQkOlTCYPfnpiJ5DvRrgpsomMe6l
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX4InOoebBbvCb
+ TOeHungBv2IehIbgPGCgQEekGJ79KPunbWRzIqSs1wo+fqxRrFMalvG+rebFKLEcVH+URsy5dNS
+ ER/r8Ods2oLl2KMASTKsoAL2UMk89OBNrxWLs+RBZMVRi86gxA6+SkzNXtcgAMYfQZhhXNK4Wiz
+ hZmtE6W7BhEeK7nwWEX3QV3ZuVrP54LEQTqF8VWQD44cznz5ILSnd7TBaSjKN9iTRkWC6qdcVxo
+ RNph6o4deiZFzAj8ZEHI+Ks1o+4rJQX4hyfgROaqwZV9JUqLyofKLM6C9x3Mmn7xBblbNm97adx
+ 1t5d0/bUQ8J/yZV5vrrXu3Ok0g0eb6W4bk0clOaVIxenvUa4cY2ESI/zj1wB5xnLT032aaPVvhL
+ GFSlt5CV4/g6Elg3Rvf2wtsaP/WyBFv/O9JIM5/kqTyDCG6hOdH/fDf2VdR/b2M3GNGq1mi1Yab
+ 42t/HsbbFV0xSeDKoeQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX/bos5xb57cUv
+ Mh5I36J6haIsd+u3PhZVG8l6adhWdS4HhzRL6day3/K+iqOEmHD3p1QQ4FdGienAR3gkvP/cmCj
+ L7VF9q5qZGcegmRndFxJiEY9qYZdz+Q=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0 adultscore=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100063
 
-Implement EEE kselftests to validate driver's EEE behaviour. It
-validates how they report their EEE settings, react to configuration,
-and that the HW negotiates and advertises EEE as expected and documented
-in 802.3 C78.
+Since it was added, wwan_create_port() registers the port device, so the
+port can be opened and started before the function returns. Port drivers
+only store the returned port pointer after that, and their RX and TX
+completion paths read it from that field. A port opened in this window
+can complete a transfer while the field is still NULL, e.g. in
+mhi_wwan_ctrl:
 
-No traffic tests are implemented, we only validate the ethtool behaviour
-and not that we actually enter LPI.
+CPU 0                               CPU 1
+=====                               =====
+mhi_wwan_ctrl_probe()
+  port = wwan_create_port();
+                                    open()
+                                    write() -> mhi_wwan_ctrl_tx()
+                                    mhi_ul_xfer_cb()
+                                      port = mhiwwan->wwan_port;
+                                      wwan_port_txon(port); // NULL deref
+  mhiwwan->wwan_port = port;
 
-Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+All in-tree callers follow the same pattern: mhi_wwan_ctrl and cdc-wdm in
+their TX completion and RX paths, rpmsg_wwan_ctrl, iosm and t7xx in their
+RX paths, and wwan_hwsim in its NMEA emulator.
+
+Split port creation into wwan_alloc_port() and wwan_register_port(), with
+wwan_release_port() to release a port that failed to register, so that
+drivers can store the port pointer before the port can be opened.
+Convert all port drivers.
+
+wwan_create_port() is kept as a wrapper around wwan_alloc_port() and
+wwan_register_port() to ease stable backporting.
+
+t7xx RX is gated only by usage_cnt, so also pair the usage_cnt update in
+the port start with an acquire in the RX path, for the RX path to see
+the stored port pointer.
+
+Fixes: 9a44c1cc6388 ("net: Add a WWAN subsystem")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-417e8399-9176-44af-a374-208edd94f882
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- .../testing/selftests/drivers/net/hw/Makefile |   1 +
- tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
- 2 files changed, 554 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
+Changes in v3:
+- Split port creation into alloc and register steps instead of adding
+  wwan_port_set_ready() (Sashiko)
+- iosm: register the port only once it is stored in ipc_imem->ipc_port[]
+- t7xx: order the usage_cnt update against the port pointer in the RX
+  path (Sashiko)
+- Link to v2: https://patch.msgid.link/20261209-wwan-port-ready-v2-1-82cea1f50547@oss.qualcomm.com
 
-diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
-index 429cb545a4f0..dc777efed82d 100644
---- a/tools/testing/selftests/drivers/net/hw/Makefile
-+++ b/tools/testing/selftests/drivers/net/hw/Makefile
-@@ -23,6 +23,7 @@ TEST_PROGS = \
- 	devlink_rate_cross_esw.py \
- 	devlink_rate_tc_bw.py \
- 	devmem.py \
-+	eee.py \
- 	ethtool.sh \
- 	ethtool_extended_state.sh \
- 	ethtool_mm.sh \
-diff --git a/tools/testing/selftests/drivers/net/hw/eee.py b/tools/testing/selftests/drivers/net/hw/eee.py
-new file mode 100755
-index 000000000000..4aad43b8ffb0
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/hw/eee.py
-@@ -0,0 +1,553 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+Driver-related behavior tests for Energy Efficient Ethernet (EEE).
-+"""
-+
-+import errno
-+
-+from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
-+from lib.py import NetDrvEpEnv
-+from lib.py import cmd, defer, ethtool, ip
-+from lib.py import ksft_disruptive, ksft_variants, ksft_run
-+from lib.py import ksft_eq, ksft_exit, ksft_pr
-+from lib.py import ethtool_ret, forced_link_settings, onoff
-+from lib.py import peer_carrier_changes, wait_for_peer_link_change
-+from lib.py import require_controllable_lp, require_link_autoneg
-+from lib.py import wait_for_aneg, wait_for_link
-+
-+def _get_eee(ifname, host=None):
-+    """ get eee : ethtool --show-eee """
-+    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
-+    if ret != 0:
-+        return ret, None
-+
-+    status = data.get("status", "not supported")
-+    return 0, {
-+        "supported": set(data.get("supported-eee-link-modes", [])),
-+        "advertised": set(data.get("advertised-eee-link-modes", [])),
-+        "enabled": status in ("active", "inactive"),
-+        "active": status == "active",
-+        # ethtool only shows the tx timer when tx-lpi is enabled
-+        "tx_lpi": "tx-lpi" in data,
-+        "tx_timer": data.get("tx-lpi"),
-+    }
-+
-+def _get_eee_lp_advertising(ifname, host=None):
-+    """ Return the errcode and the EEE lp_advertised linkmodes, if any. """
-+    ret, link = ethtool_ret(f"{ifname}", host=host)
-+    if ret != 0:
-+        raise KsftFailEx(f"ethtool {ifname} failed: {errno.errorcode.get(ret, ret)}")
-+
-+    if "link-partner-advertised-link-modes" not in link:
-+        ksft_pr(f"Warning: {ifname} does not report the LP's advertising")
-+        return errno.EOPNOTSUPP, None
-+
-+    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
-+    if ret != 0:
-+        return ret, None
-+
-+    return 0, set(data.get("link-partner-advertised-eee-link-modes", []))
-+
-+def get_local_eee_lp_advertising(cfg):
-+    """ Return the errcode and the local EEE lp_advertised linkmodes, if any. """
-+    return _get_eee_lp_advertising(cfg.ifname)
-+
-+def get_peer_eee_lp_advertising(cfg):
-+    """ Return the errcode and the peer EEE lp_advertised linkmodes, if any. """
-+    return _get_eee_lp_advertising(cfg.remote_ifname, host=cfg.remote)
-+
-+def get_local_eee(cfg):
-+    """ get eee on the local device """
-+    return _get_eee(cfg.ifname)
-+
-+def get_peer_eee(cfg):
-+    """ get eee on peer """
-+    return _get_eee(cfg.remote_ifname, host=cfg.remote)
-+
-+def set_local_eee(cfg, eee=None, tx_lpi=None, advertise=None):
-+    """ set eee : ethtool --set-eee """
-+    params = ""
-+    if eee is not None:
-+        params += f" eee {onoff(eee)}"
-+    if tx_lpi is not None:
-+        params += f" tx-lpi {onoff(tx_lpi)}"
-+    if advertise is not None:
-+        # The modes we don't want have to be turned off explicitly
-+        _, cur = get_local_eee(cfg)
-+        modes = sorted(cur["supported"] | advertise)
-+        params += " advertise " + " ".join(f"{m} {onoff(m in advertise)}"
-+                                           for m in modes)
-+
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    ret, _ = ethtool_ret(f"--set-eee {cfg.ifname}{params}", is_get=False)
-+    if ret not in (0, errno.EOPNOTSUPP, errno.EINVAL):
-+        raise KsftFailEx(f"EEE set on {cfg.ifname} failed: {ret}")
-+
-+    return ret
-+
-+def set_peer_eee(cfg, eee):
-+    """ set eee on peer : ethtool --set-eee """
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    ret, _ = ethtool_ret(f"--set-eee {cfg.remote_ifname} eee {onoff(eee)}",
-+                         is_get=False, host=cfg.remote)
-+    if ret != 0:
-+        raise KsftSkipEx(f"Can't set eee {onoff(eee)} on peer: "
-+                         f"{errno.errorcode.get(ret, ret)}")
-+
-+def wait_for_eee_aneg(cfg):
-+    """ Wait for a renegotiation to complete, on both ends """
-+    wait_for_aneg(cfg)
-+
-+    # An EEE change doesn't always renegotiate the link, so it's fine if the
-+    # peer doesn't see a link change.
-+    wait_for_peer_link_change(cfg, cfg.lp_carrier_changes)
-+    wait_for_link(cfg)
-+
-+def eee_modes_in_use(cfg, modes):
-+    """ Return the modes that match the current speed, on a full-duplex link """
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+    if "speed" not in link or link.get("duplex", "Full") != "Full":
-+        return set()
-+
-+    return {m for m in modes
-+            if m.endswith("/Full") and m.startswith(f"{link['speed']}base")}
-+
-+def require_eee_in_use(cfg, eee, peer):
-+    """ Skip if both ends can't do EEE at the current link speed """
-+    if not eee_modes_in_use(cfg, eee["supported"] & peer["supported"]):
-+        raise KsftSkipEx("No common EEE mode at the current link speed")
-+
-+def check_local_eee_config(cfg, expected, note):
-+    """ Check that the local EEE configuration is the passed one """
-+    _, eee = get_local_eee(cfg)
-+    for param in ("enabled", "tx_lpi", "tx_timer", "advertised"):
-+        ksft_eq(eee[param], expected[param], f"{param}, {note}")
-+
-+def restore_local_eee(cfg, eee):
-+    """ Restore the local EEE configuration """
-+    if eee["advertised"]:
-+        set_local_eee(cfg, eee=True, advertise=eee["advertised"])
-+    set_local_eee(cfg, eee=eee["enabled"], tx_lpi=eee["tx_lpi"])
-+    try:
-+        wait_for_aneg(cfg)
-+    except TimeoutError:
-+        pass
-+
-+def restore_peer_eee(cfg, eee):
-+    """ Restore the peer's EEE configuration """
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    cmd(f"ethtool --set-eee {cfg.remote_ifname} eee {onoff(eee)}",
-+        host=cfg.remote, fail=False)
-+    try:
-+        wait_for_eee_aneg(cfg)
-+    except TimeoutError:
-+        pass
-+
-+def link_setup(cfg):
-+    """ Local interface admin up, link aneg on, carrier on """
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+    if "auto-negotiation" not in link:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't report its link modes")
-+
-+    ip(f"link set {cfg.ifname} up")
-+    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
-+        ethtool(f"-s {cfg.ifname} autoneg on")
-+        if "speed" in link and "duplex" in link:
-+            defer(cmd, f"ethtool -s {cfg.ifname} autoneg off speed {link['speed']} "
-+                       f"duplex {link['duplex'].lower()}")
-+
-+    wait_for_link(cfg)
-+
-+def peer_link_setup(cfg):
-+    """ Remote interface admin up, link aneg on, carrier on """
-+    link = ethtool(f"{cfg.remote_ifname}", json=True, host=cfg.remote)[0]
-+    if "auto-negotiation" not in link:
-+        raise KsftSkipEx(f"{cfg.remote_ifname} doesn't report its link modes")
-+
-+    ip(f"link set {cfg.remote_ifname} up", host=cfg.remote)
-+    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
-+        ethtool(f"-s {cfg.remote_ifname} autoneg on", host=cfg.remote)
-+        if "speed" in link and "duplex" in link:
-+            defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg off "
-+                       f"speed {link['speed']} duplex {link['duplex'].lower()}",
-+                       host=cfg.remote)
-+
-+    wait_for_link(cfg)
-+
-+def eee_setup(cfg):
-+    """ The starting conditions every test counts on, restored on exit:
-+        - local device supports EEE
-+        - local port admin up, link autoneg on if supported
-+        - carrier on
-+
-+    Returns the local EEE parameters
-+    """
-+    ret, eee = get_local_eee(cfg)
-+    if ret == errno.EOPNOTSUPP:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't allow getting EEE")
-+    if ret != 0:
-+        raise KsftFailEx(f"EEE get on {cfg.ifname} failed: {ret}")
-+    if not eee["supported"]:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't support EEE")
-+
-+    defer(restore_local_eee, cfg, eee)
-+    link_setup(cfg)
-+
-+    return eee
-+
-+def eee_peer_setup(cfg):
-+    """ For the tests that need the link partner, restored on exit:
-+        - peer is directly connected, link autoneg on both ends
-+        - peer supports EEE, and has it enabled
-+
-+    Returns the peer's EEE parameters
-+    """
-+    peer_link_setup(cfg)
-+    require_controllable_lp(cfg)
-+    require_link_autoneg(cfg)
-+
-+    ret, peer = get_peer_eee(cfg)
-+    if ret != 0 or not peer["supported"]:
-+        raise KsftSkipEx(f"Remote {cfg.remote_ifname} doesn't support EEE")
-+
-+    defer(restore_peer_eee, cfg, peer["enabled"])
-+    if not peer["enabled"]:
-+        set_peer_eee(cfg, True)
-+        wait_for_eee_aneg(cfg)
-+        _, peer = get_peer_eee(cfg)
-+
-+    return peer
-+
-+def eee_test_supported(cfg):
-+    """ Validate that the supported EEE modes are consistent.
-+
-+    The supported EEE modes are a subset of the supported linkmodes.
-+
-+    Failing this test can happen if the MAC driver fills the supported EEE
-+    modes on its own, with the wrong linkmodes.
-+    """
-+
-+    eee = eee_setup(cfg)
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+
-+    ksft_eq(eee["supported"] - set(link.get("supported-link-modes", [])), set(),
-+            "unsupported linkmodes in supported EEE modes")
-+
-+def eee_test_advertised(cfg):
-+    """ Validate that the advertised EEE modes are consistent.
-+
-+    The local device can only advertise EEE for the modes it supports.
-+
-+    Failing this test can happen if the MAC driver fills the advertised EEE
-+    modes on its own, with the wrong linkmodes.
-+    """
-+
-+    eee = eee_setup(cfg)
-+
-+    ksft_eq(eee["advertised"] - eee["supported"], set(),
-+            "unsupported EEE modes in advertised EEE modes")
-+
-+def eee_test_active(cfg):
-+    """ Validate that the EEE status matches what both ends advertise.
-+
-+    EEE is reported as active only when it's enabled, and when both the local
-+    device and the peer advertise it for the speed the link runs at.
-+
-+    Failing this test can happen if the MAC driver reports EEE as active
-+    without looking at the negotiation result.
-+    """
-+
-+    eee = eee_setup(cfg)
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+
-+    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-+    if ret != 0:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
-+
-+    common = eee["advertised"] & lp_adv
-+    active = eee["enabled"] and link.get("auto-negotiation") and \
-+             eee_modes_in_use(cfg, common)
-+    ksft_eq(eee["active"], bool(active), "EEE active")
-+
-+@ksft_variants([
-+    KsftNamedVariant("eee off tx-lpi off", {"eee": False, "tx_lpi": False}),
-+    KsftNamedVariant("eee off tx-lpi on", {"eee": False, "tx_lpi": True}),
-+    KsftNamedVariant("eee on tx-lpi off", {"eee": True, "tx_lpi": False}),
-+    KsftNamedVariant("eee on tx-lpi on", {"eee": True, "tx_lpi": True}),
-+])
-+@ksft_disruptive
-+def eee_test_set_param(cfg, settings):
-+    """ Validate that the 'eee' and 'tx-lpi' parameters can be configured
-+        independently.
-+
-+    'eee' controls whether we advertise EEE to the link partner, while 'tx-lpi'
-+    controls whether the MAC asserts LPI on its TX path once EEE is negotiated.
-+
-+    Both are the user intent : we must read back what was configured, even if
-+    EEE doesn't end up being active on the link.
-+
-+    phylib and phylink keep track of these parameters. MAC drivers are expected
-+    to call phy_ethtool_set_eee() or phylink_ethtool_set_eee() in their
-+    .set_eee() ops, and to only enable LPI when told to, through
-+    phydev->enable_tx_lpi or phylink's .mac_enable_tx_lpi().
-+
-+    Failing this test can happen if :
-+     - The MAC driver keeps its own copy of the EEE configuration
-+     - The MAC driver reports the negotiated EEE status in .get_eee() instead
-+       of the configured parameters
-+     - The MAC driver uses the same control bit for both 'eee' and 'tx-lpi'
-+    """
-+
-+    before = eee_setup(cfg)
-+
-+    # Set 'eee', then 'tx-lpi'
-+    if set_local_eee(cfg, eee=settings["eee"]) != 0:
-+        raise KsftSkipEx(f"eee {onoff(settings['eee'])} not supported")
-+    wait_for_aneg(cfg)
-+
-+    if set_local_eee(cfg, tx_lpi=settings["tx_lpi"]) != 0:
-+        raise KsftSkipEx(f"tx-lpi {onoff(settings['tx_lpi'])} not supported")
-+    wait_for_aneg(cfg)
-+
-+    # We must read back what we configured
-+    _, eee = get_local_eee(cfg)
-+    ksft_eq(eee["enabled"], settings["eee"], "eee")
-+    ksft_eq(eee["tx_lpi"], settings["tx_lpi"], "tx-lpi")
-+
-+    # The other parameters must not change
-+    if eee["tx_lpi"] and before["tx_lpi"]:
-+        ksft_eq(eee["tx_timer"], before["tx_timer"], "tx-timer")
-+    if before["advertised"]:
-+        ksft_eq(eee["advertised"], before["advertised"],
-+                "advertised EEE modes")
-+
-+    # EEE can't be active when disabled
-+    if not settings["eee"]:
-+        ksft_eq(eee["active"], False, "EEE active")
-+
-+    # Setting the same parameters again must work, and change nothing
-+    ksft_eq(set_local_eee(cfg, eee=settings["eee"], tx_lpi=settings["tx_lpi"]), 0)
-+    check_local_eee_config(cfg, eee, "same params set again")
-+
-+def check_eee_advertising(cfg):
-+    """ Check that each end sees the EEE modes the other one advertises """
-+    _, local = get_local_eee(cfg)
-+    _, peer = get_peer_eee(cfg)
-+    adv = local["advertised"]
-+
-+    # check lp_adv on remote
-+    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
-+    if ret == 0:
-+        ksft_eq(lp_adv - adv, set(),
-+                "EEE modes seen by the LP, not advertised")
-+        ksft_eq((adv & peer["supported"]) - lp_adv, set(),
-+                "EEE modes advertised, not seen by the LP")
-+
-+    # check lp_adv if available
-+    if not peer["advertised"]:
-+        ksft_pr(f"Warning: {cfg.remote_ifname} does not report its EEE advertising")
-+        return
-+
-+    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-+    if ret == 0:
-+        ksft_eq(lp_adv & local["supported"],
-+                peer["advertised"] & local["supported"],
-+                "link partner advertised EEE modes")
-+
-+@ksft_disruptive
-+def eee_test_advertise(cfg):
-+    """ Validate that the peer sees the EEE modes advertised by the local
-+        device, and vice versa.
-+
-+    We advertise one EEE mode at a time. The LP must report that mode, and no
-+    other, in its lp_advertised modes. On our side, lp_advertised must show
-+    what the LP advertises.
-+
-+    Failing this test can happen if :
-+     - The driver ignores the requested modes, and advertises all it supports
-+     - There's a bug in the PHY driver's configuration of the advertised EEE
-+       modes.
-+    """
-+
-+    eee = eee_setup(cfg)
-+    eee_peer_setup(cfg)
-+
-+    for mode in eee["supported"]:
-+        # Advertise that EEE mode only
-+        ksft_eq(set_local_eee(cfg, eee=True, advertise={mode}), 0)
-+        wait_for_eee_aneg(cfg)
-+
-+        _, cur = get_local_eee(cfg)
-+        ksft_eq(cur["advertised"], {mode}, "advertised EEE modes")
-+        check_eee_advertising(cfg)
-+
-+@ksft_disruptive
-+def eee_test_advertise_disabled(cfg):
-+    """ Validate that we don't advertise EEE when it's disabled.
-+
-+    This runs with 'eee off', or as-is on devices that don't support EEE at
-+    all. In both cases the LP must not see any EEE mode from us.
-+
-+    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
-+    EEE is disabled, which is also the case when the MAC driver never called
-+    phy_support_eee().
-+
-+    Failing this test likely means that the PHY keeps advertising EEE on its
-+    own, either because nothing clears its advertisement, or because the PHY
-+    driver uses the wrong register for it.
-+    """
-+
-+    ret, eee = get_local_eee(cfg)
-+    has_eee = ret == 0 and bool(eee["supported"])
-+    if has_eee:
-+        eee_setup(cfg)
-+    else:
-+        link_setup(cfg)
-+    eee_peer_setup(cfg)
-+
-+    # Disable EEE, if we have it
-+    if has_eee:
-+        ksft_eq(set_local_eee(cfg, eee=False), 0)
-+        wait_for_eee_aneg(cfg)
-+
-+    # check lp_adv on remote
-+    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
-+    if ret != 0:
-+        raise KsftSkipEx("Remote device doesn't report the LP's advertising")
-+    ksft_eq(lp_adv, set(), "EEE modes seen by the LP")
-+
-+@ksft_disruptive
-+def eee_test_autoneg_resolution(cfg):
-+    """ Validate that the EEE status follows what the LP advertises.
-+
-+    EEE can't work without negociation, so when the peer stops advertising it,
-+    EEE can't be active on our side anymore, and it must be active again once
-+    the peer re-enables it.
-+    In the meantime, the local device must save the user intent and must not
-+    change.
-+
-+    phylib re-evaluates the EEE status every time the link comes up, and tells
-+    the MAC whether to use LPI through phydev->enable_tx_lpi, or through
-+    phylink's .mac_enable_tx_lpi() and .mac_disable_tx_lpi().
-+
-+    Failing this test can happen if :
-+     - The MAC driver only sets EEE up once, e.g. at open time
-+     - The MAC driver overwrites the user configuration with the negotiation
-+       result
-+    """
-+
-+    eee = eee_setup(cfg)
-+    peer = eee_peer_setup(cfg)
-+    require_eee_in_use(cfg, eee, peer)
-+
-+    # Enable EEE and advertise all the supported EEE modes
-+    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
-+        raise KsftSkipEx("eee on tx-lpi on not supported")
-+    wait_for_eee_aneg(cfg)
-+
-+    _, config = get_local_eee(cfg)
-+    ksft_eq(config["active"], True, "EEE active")
-+
-+    # Disable EEE on the LP
-+    set_peer_eee(cfg, False)
-+    wait_for_eee_aneg(cfg)
-+
-+    # EEE isn't active anymore, and our configuration is still the same
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], False, "EEE active, LP eee off")
-+    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-+    if ret == 0:
-+        ksft_eq(lp_adv, set(), "link partner advertised EEE modes")
-+    check_local_eee_config(cfg, config, "LP eee off")
-+
-+    # Re-enable EEE on the LP
-+    set_peer_eee(cfg, True)
-+    wait_for_eee_aneg(cfg)
-+
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], True, "EEE active, LP eee on")
-+
-+@ksft_disruptive
-+def eee_test_forced_link(cfg):
-+    """ Validate that EEE isn't active when the link isn't negotiated.
-+
-+    The EEE abilities are exchanged during the link autonegotiation (802.3
-+    Clause 78.3). With link autoneg off we don't know what the LP supports, so
-+    EEE can't be active, even if both ends are configured for it. Our
-+    configuration is the user intent and must not change, and EEE must be
-+    active again when link autoneg is re-enabled.
-+
-+    Failing this test can happen if :
-+     - The EEE status isn't re-evaluated when the link comes up without autoneg
-+     - The EEE status relies on what the LP advertised before autoneg was
-+       disabled
-+    """
-+
-+    eee = eee_setup(cfg)
-+    peer = eee_peer_setup(cfg)
-+    require_eee_in_use(cfg, eee, peer)
-+
-+    # Enable EEE and advertise all the supported EEE modes
-+    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
-+        raise KsftSkipEx("eee on tx-lpi on not supported")
-+    wait_for_eee_aneg(cfg)
-+
-+    _, config = get_local_eee(cfg)
-+    ksft_eq(config["active"], True, "EEE active")
-+
-+    # Disable link autoneg, at the speed and duplex the link runs at
-+    forced = forced_link_settings(cfg)
-+    if not forced:
-+        raise KsftSkipEx("Can't tell what to force the link at")
-+
-+    ret, _ = ethtool_ret(f"-s {cfg.remote_ifname} autoneg off {forced}",
-+                         is_get=False, host=cfg.remote)
-+    if ret != 0:
-+        raise KsftSkipEx(f"Can't force the peer's link at {forced}")
-+    remote_restore = defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg on",
-+                           host=cfg.remote)
-+
-+    ret, _ = ethtool_ret(f"-s {cfg.ifname} autoneg off {forced}",
-+                         is_get=False)
-+    if ret != 0:
-+        raise KsftSkipEx(f"Can't force the link at {forced}")
-+    local_restore = defer(cmd, f"ethtool -s {cfg.ifname} autoneg on")
-+
-+    try:
-+        wait_for_aneg(cfg)
-+    except TimeoutError as e:
-+        raise KsftSkipEx(f"No link when forced at {forced}") from e
-+
-+    # EEE isn't active anymore, and our configuration is still the same
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], False, "EEE active, link autoneg off")
-+    check_local_eee_config(cfg, config, "link autoneg off")
-+
-+    # Re-enable autoneg
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    remote_restore.exec()
-+    local_restore.exec()
-+    wait_for_eee_aneg(cfg)
-+
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], True, "EEE active, link autoneg on")
-+
-+def main():
-+    """ Entry point """
-+    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
-+        ksft_run([eee_test_supported,
-+                  eee_test_advertised,
-+                  eee_test_active,
-+                  eee_test_set_param,
-+                  eee_test_advertise,
-+                  eee_test_advertise_disabled,
-+                  eee_test_autoneg_resolution,
-+                  eee_test_forced_link,
-+                  ],
-+                 args=(cfg, ))
-+    ksft_exit()
-+
-+if __name__ == "__main__":
-+    main()
--- 
-2.56.1
+Changes in v2:
+- iosm: mark the port ready only once it is stored in
+  ipc_imem->ipc_port[], which the RX path reads it from (Sashiko)
+- Link to v1: https://patch.msgid.link/20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com
+
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Sergey Ryazanov <ryazanov.s.a@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Stephan Gerhold <stephan@gerhold.net>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+To: Liu Haijun <haijun.liu@mediatek.com>
+To: Ricardo Martinez <ricardo.martinez@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Matthias Brugger <matthias.bgg@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: netdev@vger.kernel.org
+Cc: linux-remoteproc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+---
+ drivers/net/wwan/iosm/iosm_ipc_imem.c  |  8 +++-
+ drivers/net/wwan/iosm/iosm_ipc_port.c  | 23 +++++++++--
+ drivers/net/wwan/iosm/iosm_ipc_port.h  | 17 +++++++--
+ drivers/net/wwan/mhi_wwan_ctrl.c       | 12 +++++-
+ drivers/net/wwan/rpmsg_wwan_ctrl.c     | 11 +++++-
+ drivers/net/wwan/t7xx/t7xx_port_wwan.c | 36 ++++++++++++-----
+ drivers/net/wwan/wwan_core.c           | 70 ++++++++++++++++++++++------------
+ drivers/net/wwan/wwan_hwsim.c          |  8 +++-
+ drivers/usb/class/cdc-wdm.c            | 23 +++++++----
+ include/linux/wwan.h                   | 47 +++++++++++++++++++++++
+ 10 files changed, 201 insertions(+), 54 deletions(-)
+
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_imem.c b/drivers/net/wwan/iosm/iosm_ipc_imem.c
+index 998493b730b0..af36f4b4a054 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_imem.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_imem.c
+@@ -608,11 +608,15 @@ static void ipc_imem_run_state_worker(struct work_struct *instance)
+ 				continue;
+ 			}
+ 			if (chnl_cfg_port.wwan_port_type != WWAN_PORT_UNKNOWN) {
++				struct iosm_cdev *port;
++
+ 				ipc_imem_channel_init(ipc_imem, IPC_CTYPE_CTRL,
+ 						      chnl_cfg_port,
+ 						      IRQ_MOD_OFF);
+-				ipc_imem->ipc_port[ctrl_chl_idx] =
+-					ipc_port_init(ipc_imem, chnl_cfg_port);
++				port = ipc_port_init(ipc_imem, chnl_cfg_port);
++				ipc_imem->ipc_port[ctrl_chl_idx] = port;
++				if (port && ipc_port_register(port))
++					ipc_imem->ipc_port[ctrl_chl_idx] = NULL;
+ 			}
+ 		}
+ 		ctrl_chl_idx++;
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_port.c b/drivers/net/wwan/iosm/iosm_ipc_port.c
+index 021349a78884..43016a72d84c 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_port.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_port.c
+@@ -62,13 +62,30 @@ struct iosm_cdev *ipc_port_init(struct iosm_imem *ipc_imem,
+ 	ipc_port->chl_id = chl_id;
+ 	ipc_port->ipc_imem = ipc_imem;
+ 
+-	ipc_port->iosm_port = wwan_create_port(ipc_port->dev, port_type,
+-					       &ipc_wwan_ctrl_ops, NULL,
+-					       ipc_port);
++	ipc_port->iosm_port = wwan_alloc_port(ipc_port->dev, port_type,
++					      &ipc_wwan_ctrl_ops, NULL,
++					      ipc_port);
++	if (IS_ERR(ipc_port->iosm_port)) {
++		kfree(ipc_port);
++		return NULL;
++	}
+ 
+ 	return ipc_port;
+ }
+ 
++int ipc_port_register(struct iosm_cdev *ipc_port)
++{
++	int ret;
++
++	ret = wwan_register_port(ipc_port->iosm_port);
++	if (ret) {
++		wwan_release_port(ipc_port->iosm_port);
++		kfree(ipc_port);
++	}
++
++	return ret;
++}
++
+ /* Port deinit func */
+ void ipc_port_deinit(struct iosm_cdev *port[])
+ {
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_port.h b/drivers/net/wwan/iosm/iosm_ipc_port.h
+index d33c52aebf66..4ade8a662c8a 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_port.h
++++ b/drivers/net/wwan/iosm/iosm_ipc_port.h
+@@ -31,16 +31,27 @@ struct iosm_cdev {
+ };
+ 
+ /**
+- * ipc_port_init - Allocate IPC port & register to wwan subsystem for AT/MBIM
+- *		   communication.
++ * ipc_port_init - Allocate IPC port for AT/MBIM communication.
+  * @ipc_imem:		Pointer to iosm_imem structure
+  * @ipc_port_cfg:	IPC Port Config
+  *
+- * Returns: 0 on success & NULL on failure
++ * The port must then be registered with ipc_port_register().
++ *
++ * Returns: Pointer to the IPC port on success & NULL on failure
+  */
+ struct iosm_cdev *ipc_port_init(struct iosm_imem *ipc_imem,
+ 				struct ipc_chnl_cfg ipc_port_cfg);
+ 
++/**
++ * ipc_port_register - Register IPC port to wwan subsystem.
++ * @ipc_port:	Pointer to the IPC port allocated with ipc_port_init()
++ *
++ * The IPC port is freed on failure.
++ *
++ * Returns: 0 on success & negative error code on failure
++ */
++int ipc_port_register(struct iosm_cdev *ipc_port);
++
+ /**
+  * ipc_port_deinit - Free IPC port & unregister port with wwan subsystem.
+  * @ipc_port:	Array of pointer to the ipc port data-struct
+diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
+index 387ab1bb0c41..f7d7404a3c0c 100644
+--- a/drivers/net/wwan/mhi_wwan_ctrl.c
++++ b/drivers/net/wwan/mhi_wwan_ctrl.c
+@@ -345,6 +345,7 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
+ 	struct mhi_controller *cntrl = mhi_dev->mhi_cntrl;
+ 	struct mhi_wwan_dev *mhiwwan;
+ 	struct wwan_port *port;
++	int ret;
+ 
+ 	mhiwwan = kzalloc_obj(*mhiwwan);
+ 	if (!mhiwwan)
+@@ -365,8 +366,8 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
+ 	dev_set_drvdata(&mhi_dev->dev, mhiwwan);
+ 
+ 	/* Register as a wwan port, id->driver_data contains wwan port type */
+-	port = wwan_create_port(&cntrl->mhi_dev->dev, id->driver_data,
+-				&wwan_pops, NULL, mhiwwan);
++	port = wwan_alloc_port(&cntrl->mhi_dev->dev, id->driver_data,
++			       &wwan_pops, NULL, mhiwwan);
+ 	if (IS_ERR(port)) {
+ 		kfree(mhiwwan);
+ 		return PTR_ERR(port);
+@@ -374,6 +375,13 @@ static int mhi_wwan_ctrl_probe(struct mhi_device *mhi_dev,
+ 
+ 	mhiwwan->wwan_port = port;
+ 
++	ret = wwan_register_port(port);
++	if (ret) {
++		wwan_release_port(port);
++		kfree(mhiwwan);
++		return ret;
++	}
++
+ 	return 0;
+ };
+ 
+diff --git a/drivers/net/wwan/rpmsg_wwan_ctrl.c b/drivers/net/wwan/rpmsg_wwan_ctrl.c
+index cadc02fd13a4..e4f0e2c01d93 100644
+--- a/drivers/net/wwan/rpmsg_wwan_ctrl.c
++++ b/drivers/net/wwan/rpmsg_wwan_ctrl.c
+@@ -114,6 +114,7 @@ static int rpmsg_wwan_ctrl_probe(struct rpmsg_device *rpdev)
+ 	struct rpmsg_wwan_dev *rpwwan;
+ 	struct wwan_port *port;
+ 	struct device *parent;
++	int ret;
+ 
+ 	parent = rpmsg_wwan_find_parent(&rpdev->dev);
+ 	if (!parent)
+@@ -127,13 +128,19 @@ static int rpmsg_wwan_ctrl_probe(struct rpmsg_device *rpdev)
+ 	dev_set_drvdata(&rpdev->dev, rpwwan);
+ 
+ 	/* Register as a wwan port, id.driver_data contains wwan port type */
+-	port = wwan_create_port(parent, rpdev->id.driver_data,
+-				&rpmsg_wwan_pops, NULL, rpwwan);
++	port = wwan_alloc_port(parent, rpdev->id.driver_data,
++			       &rpmsg_wwan_pops, NULL, rpwwan);
+ 	if (IS_ERR(port))
+ 		return PTR_ERR(port);
+ 
+ 	rpwwan->wwan_port = port;
+ 
++	ret = wwan_register_port(port);
++	if (ret) {
++		wwan_release_port(port);
++		return ret;
++	}
++
+ 	return 0;
+ };
+ 
+diff --git a/drivers/net/wwan/t7xx/t7xx_port_wwan.c b/drivers/net/wwan/t7xx/t7xx_port_wwan.c
+index d2529df7592a..9cb84c58acf8 100644
+--- a/drivers/net/wwan/t7xx/t7xx_port_wwan.c
++++ b/drivers/net/wwan/t7xx/t7xx_port_wwan.c
+@@ -42,7 +42,8 @@ static int t7xx_port_wwan_start(struct wwan_port *port)
+ 	if (atomic_read(&port_mtk->usage_cnt))
+ 		return -EBUSY;
+ 
+-	atomic_inc(&port_mtk->usage_cnt);
++	/* Pairs with the acquire in t7xx_port_wwan_recv_skb() */
++	atomic_set_release(&port_mtk->usage_cnt, 1);
+ 	return 0;
+ }
+ 
+@@ -155,16 +156,31 @@ static void t7xx_port_wwan_create(struct t7xx_port *port)
+ 	const struct t7xx_port_conf *port_conf = port->port_conf;
+ 	unsigned int header_len = sizeof(struct ccci_header), mtu;
+ 	struct wwan_port_caps caps;
++	struct wwan_port *wwan_port;
+ 
+-	if (!port->wwan.wwan_port) {
+-		mtu = t7xx_get_port_mtu(port);
+-		caps.frag_len = mtu - header_len;
+-		caps.headroom_len = header_len;
+-		port->wwan.wwan_port = wwan_create_port(port->dev, port_conf->port_type,
+-							&wwan_ops, &caps, port);
+-		if (IS_ERR(port->wwan.wwan_port))
+-			dev_err(port->dev, "Unable to create WWAN port %s", port_conf->name);
++	if (port->wwan.wwan_port)
++		return;
++
++	mtu = t7xx_get_port_mtu(port);
++	caps.frag_len = mtu - header_len;
++	caps.headroom_len = header_len;
++	wwan_port = wwan_alloc_port(port->dev, port_conf->port_type,
++				    &wwan_ops, &caps, port);
++	if (IS_ERR(wwan_port))
++		goto err;
++
++	port->wwan.wwan_port = wwan_port;
++
++	if (wwan_register_port(wwan_port)) {
++		port->wwan.wwan_port = NULL;
++		wwan_release_port(wwan_port);
++		goto err;
+ 	}
++
++	return;
++
++err:
++	dev_err(port->dev, "Unable to create WWAN port %s", port_conf->name);
+ }
+ 
+ static int t7xx_port_wwan_init(struct t7xx_port *port)
+@@ -192,7 +208,7 @@ static void t7xx_port_wwan_uninit(struct t7xx_port *port)
+ 
+ static int t7xx_port_wwan_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
+ {
+-	if (!atomic_read(&port->usage_cnt) || !port->chan_enable) {
++	if (!atomic_read_acquire(&port->usage_cnt) || !port->chan_enable) {
+ 		const struct t7xx_port_conf *port_conf = port->port_conf;
+ 
+ 		dev_kfree_skb_any(skb);
+diff --git a/drivers/net/wwan/wwan_core.c b/drivers/net/wwan/wwan_core.c
+index 7097b58dafde..75efa2ac5478 100644
+--- a/drivers/net/wwan/wwan_core.c
++++ b/drivers/net/wwan/wwan_core.c
+@@ -227,7 +227,7 @@ EXPORT_SYMBOL_GPL(wwan_put_debugfs_dir);
+ /* This function allocates and registers a new WWAN device OR if a WWAN device
+  * already exist for the given parent, it gets a reference and return it.
+  * This function is not exported (for now), it is called indirectly via
+- * wwan_create_port().
++ * wwan_alloc_port().
+  */
+ static struct wwan_device *wwan_create_dev(struct device *parent)
+ {
+@@ -621,15 +621,14 @@ static void wwan_port_unregister_gnss(struct wwan_port *port)
+ }
+ #endif
+ 
+-struct wwan_port *wwan_create_port(struct device *parent,
+-				   enum wwan_port_type type,
+-				   const struct wwan_port_ops *ops,
+-				   struct wwan_port_caps *caps,
+-				   void *drvdata)
++struct wwan_port *wwan_alloc_port(struct device *parent,
++				  enum wwan_port_type type,
++				  const struct wwan_port_ops *ops,
++				  struct wwan_port_caps *caps,
++				  void *drvdata)
+ {
+ 	struct wwan_device *wwandev;
+ 	struct wwan_port *port;
+-	int err;
+ 
+ 	if (type > WWAN_PORT_MAX || !ops)
+ 		return ERR_PTR(-EINVAL);
+@@ -643,8 +642,8 @@ struct wwan_port *wwan_create_port(struct device *parent,
+ 
+ 	port = kzalloc_obj(*port);
+ 	if (!port) {
+-		err = -ENOMEM;
+-		goto error_wwandev_remove;
++		wwan_remove_dev(wwandev);
++		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+ 	port->type = type;
+@@ -664,22 +663,50 @@ struct wwan_port *wwan_create_port(struct device *parent,
+ 	dev_set_drvdata(&port->dev, drvdata);
+ 	device_initialize(&port->dev);
+ 
++	return port;
++}
++EXPORT_SYMBOL_GPL(wwan_alloc_port);
++
++int wwan_register_port(struct wwan_port *port)
++{
+ 	if (port->type == WWAN_PORT_NMEA)
+-		err = wwan_port_register_gnss(port);
+-	else
+-		err = wwan_port_register_wwan(port);
++		return wwan_port_register_gnss(port);
+ 
+-	if (err)
+-		goto error_put_device;
++	return wwan_port_register_wwan(port);
++}
++EXPORT_SYMBOL_GPL(wwan_register_port);
+ 
+-	return port;
++void wwan_release_port(struct wwan_port *port)
++{
++	struct wwan_device *wwandev = to_wwan_dev(port->dev.parent);
+ 
+-error_put_device:
+ 	put_device(&port->dev);
+-error_wwandev_remove:
++
++	/* Release related wwan device */
+ 	wwan_remove_dev(wwandev);
++}
++EXPORT_SYMBOL_GPL(wwan_release_port);
+ 
+-	return ERR_PTR(err);
++struct wwan_port *wwan_create_port(struct device *parent,
++				   enum wwan_port_type type,
++				   const struct wwan_port_ops *ops,
++				   struct wwan_port_caps *caps,
++				   void *drvdata)
++{
++	struct wwan_port *port;
++	int err;
++
++	port = wwan_alloc_port(parent, type, ops, caps, drvdata);
++	if (IS_ERR(port))
++		return port;
++
++	err = wwan_register_port(port);
++	if (err) {
++		wwan_release_port(port);
++		return ERR_PTR(err);
++	}
++
++	return port;
+ }
+ EXPORT_SYMBOL_GPL(wwan_create_port);
+ 
+@@ -716,8 +743,6 @@ static void wwan_port_drop_dtr_rts(struct wwan_port *port, bool hupcl_only)
+ 
+ void wwan_remove_port(struct wwan_port *port)
+ {
+-	struct wwan_device *wwandev = to_wwan_dev(port->dev.parent);
+-
+ 	mutex_lock(&port->ops_lock);
+ 	if (port->start_count) {
+ 		wwan_port_drop_dtr_rts(port, false);
+@@ -735,10 +760,7 @@ void wwan_remove_port(struct wwan_port *port)
+ 	else
+ 		wwan_port_unregister_wwan(port);
+ 
+-	put_device(&port->dev);
+-
+-	/* Release related wwan device */
+-	wwan_remove_dev(wwandev);
++	wwan_release_port(port);
+ }
+ EXPORT_SYMBOL_GPL(wwan_remove_port);
+ 
+diff --git a/drivers/net/wwan/wwan_hwsim.c b/drivers/net/wwan/wwan_hwsim.c
+index 34eea3edc824..af24795cf0b9 100644
+--- a/drivers/net/wwan/wwan_hwsim.c
++++ b/drivers/net/wwan/wwan_hwsim.c
+@@ -327,12 +327,16 @@ static struct wwan_hwsim_port *wwan_hwsim_port_new(struct wwan_hwsim_dev *dev,
+ 	port->id = dev->port_idx++;
+ 	spin_unlock(&dev->ports_lock);
+ 
+-	port->wwan = wwan_create_port(&dev->dev, type, ops, NULL, port);
++	port->wwan = wwan_alloc_port(&dev->dev, type, ops, NULL, port);
+ 	if (IS_ERR(port->wwan)) {
+ 		err = PTR_ERR(port->wwan);
+ 		goto err_free_port;
+ 	}
+ 
++	err = wwan_register_port(port->wwan);
++	if (err)
++		goto err_free_wwan_port;
++
+ 	INIT_WORK(&port->del_work, wwan_hwsim_port_del_work);
+ 
+ 	snprintf(name, sizeof(name), "port%u", port->id);
+@@ -342,6 +346,8 @@ static struct wwan_hwsim_port *wwan_hwsim_port_new(struct wwan_hwsim_dev *dev,
+ 
+ 	return port;
+ 
++err_free_wwan_port:
++	wwan_release_port(port->wwan);
+ err_free_port:
+ 	kfree(port);
+ 
+diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
+index 1745d9f51a1c..be40d0884d2d 100644
+--- a/drivers/usb/class/cdc-wdm.c
++++ b/drivers/usb/class/cdc-wdm.c
+@@ -937,15 +937,24 @@ static void wdm_wwan_init(struct wdm_device *desc)
+ 		return;
+ 	}
+ 
+-	port = wwan_create_port(&intf->dev, desc->wwanp_type, &wdm_wwan_port_ops,
+-				NULL, desc);
+-	if (IS_ERR(port)) {
+-		dev_err(&intf->dev, "%s: Unable to create WWAN port\n",
+-			dev_name(intf->usb_dev));
+-		return;
+-	}
++	port = wwan_alloc_port(&intf->dev, desc->wwanp_type, &wdm_wwan_port_ops,
++			       NULL, desc);
++	if (IS_ERR(port))
++		goto err;
+ 
+ 	desc->wwanp = port;
++
++	if (wwan_register_port(port)) {
++		desc->wwanp = NULL;
++		wwan_release_port(port);
++		goto err;
++	}
++
++	return;
++
++err:
++	dev_err(&intf->dev, "%s: Unable to create WWAN port\n",
++		dev_name(intf->usb_dev));
+ }
+ 
+ static void wdm_wwan_deinit(struct wdm_device *desc)
+diff --git a/include/linux/wwan.h b/include/linux/wwan.h
+index 23a8a8ee473d..60ba6f6c4081 100644
+--- a/include/linux/wwan.h
++++ b/include/linux/wwan.h
+@@ -116,6 +116,53 @@ struct wwan_port *wwan_create_port(struct device *parent,
+ 				   struct wwan_port_caps *caps,
+ 				   void *drvdata);
+ 
++/**
++ * wwan_alloc_port - Allocate a new WWAN port
++ * @parent: Device to use as parent and shared by all WWAN ports
++ * @type: WWAN port type
++ * @ops: WWAN port operations
++ * @caps: WWAN port capabilities
++ * @drvdata: Pointer to caller driver data
++ *
++ * Allocate a new WWAN port and attach it to the right virtual WWAN device,
++ * based on the parent pointer. The port is not exposed to user until it is
++ * registered with wwan_register_port().
++ *
++ * drvdata will be placed in the WWAN port device driver data and can be
++ * retrieved with wwan_port_get_drvdata().
++ *
++ * This function must be balanced with a call to wwan_release_port(), or to
++ * wwan_remove_port() once the port is registered.
++ *
++ * Returns: a valid pointer to wwan_port on success or PTR_ERR on failure
++ */
++struct wwan_port *wwan_alloc_port(struct device *parent,
++				  enum wwan_port_type type,
++				  const struct wwan_port_ops *ops,
++				  struct wwan_port_caps *caps,
++				  void *drvdata);
++
++/**
++ * wwan_register_port - Register a WWAN port
++ * @port: WWAN port allocated with wwan_alloc_port()
++ *
++ * Register the port and expose it to user as a character device, or as a
++ * GNSS device for NMEA ports.
++ *
++ * On failure, the port must be released with wwan_release_port().
++ *
++ * Returns: 0 on success or a negative error code on failure
++ */
++int wwan_register_port(struct wwan_port *port);
++
++/**
++ * wwan_release_port - Release a WWAN port
++ * @port: WWAN port allocated with wwan_alloc_port()
++ *
++ * Release a port that is not registered.
++ */
++void wwan_release_port(struct wwan_port *port);
++
+ /**
+  * wwan_remove_port - Remove a WWAN port
+  * @port: WWAN port to remove
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-wwan-port-ready-ec5b1390539c
+
+Best regards,
+--  
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
