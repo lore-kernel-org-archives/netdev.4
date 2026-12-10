@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796869543;
-	b=B745WSJ2/KHiwKb/lMsejN2ZJ54s492tjohJeRmGnr2+Dl84qpICpKO8b0iOH1S2vopf
-	 JR8SnJLBdtTk9gRuifuJalnqLu/rm3Gh5MLoUHuAKB4Ocf9DMhwc39RudaEQO5ezRc0HU
-	 +zvgE9cLSnj5waWYmfPrqBgimlfiI36rqQNU9UpSbYlhDhEEK8k32OQubCMkQI3dByu/w
-	 +k7CDLk06oPpk7sUQeucXaKCERKzXI9U1MMkPt/3n2+KT3Yzhv/JJI9XThF4H85LvFpjW
-	 KYDf/BCoMhxx/su6CT1U3gSIrXjnu7fxLz3Cbdd3jXM8Pw8a1n65ycdqXtKb8FyJZ7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869543;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OnAgQFByg9qe+Oz3dhDmAnIg1sSle7frZjs9OoY7IiI=;
-	b=nWG04PVNWJccKm9cVK7b/EbKEgbbNXqBJ/avYlpvNa2UBJih+VxO3xmDsWBHYjB6xw2X
-	 +qsRM0wmr4TyVhPNT7SZhCuafek05m8Bp/7NAszv19silo3hmj7ENXUB31Sb1v7ZvAJrN
-	 MoEVzmEyk7XTZf1WXHktRD7OK37uyKqBh8MvDxNjF7rFq/P9v9AnixLYRpkVVlzHPrCM8
-	 92zggR7c05/qAlfjWvzJvLaok5hdkO+FItc1Zw4l/sg2zDLA/EHF9b/ore9vK5uPK7LUI
-	 joMd0eNqS/UwTrvQe9nWy31EsqHL1/t8wIvmZXbjblHgBmjAdE0cPsdF+90ohD8BtXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mangoboost.io;
-	spf=pass smtp.mailfrom=mangoboost.io;
-	dkim=pass header.d=mangoboost.io header.i=@mangoboost.io header.a=rsa-sha256 header.s=google header.b=itW68DEz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796869716;
+	b=lX48bwIQp22fYrkQfPsrGzWnJ+WpUsMhkihKOoDTkQKVpAWdO5VUEqbzmemMpxwjxSpM
+	 9+CfJVjWPc18xWzI6yzn/jHNXWkrh1ybWJ+E3hWuqd9VMfdero5XfCDc6i2CjjLxNAynh
+	 WouOOAT+twVMWISkM48LWQ6P8WEzG5NVWMSH33iYuu3GEoe4nx9zkz2RcY7EfTacodVmp
+	 QKsUQ17Q7P2A6okHXSj5w/mtv9i1ckNV2zLyNmol7uoUgxPslVLt32dUnC9Or1dT8CX82
+	 gi3JJ19+xBRjQ5R+/bt7ZO65OTHbAlVhV0CE+L2e/7iOdofgwknwuXRqmVCzzFnr25A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869716;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=966zKulb2+KxUfiQWXvH77dlH+Yf8+fIpGUNCF50pt0=;
+	b=U0BBh+Wx+gn9VECpJK2uhG/nrzynevWwUNuIVWx1Zsf/L2wVB1Mrq4t7AL5BDnuUjZRm
+	 kyQ3TLSSbohvk27g2A7MfHUaxcdSe0eQ2ypwQNLddAAp8N1nTMA22tg4r21ty0zgO574t
+	 ETdB93BllQJ0SqVtBKZrcx3LJ/EDeExKo8rEFKUYR7jzXg8GRuybBWgaTAc06IFofzJoi
+	 BrylCRMT/GUj0Q2L/XvMGokmDlzbjO8TLRPzugzLbfmUycyv81J0Wk85BYVkyJfTH8s/6
+	 IjbZKQViH9xwXJ5tKzWGFTMXjlFZhT804mCbksoJv2hVKWtLzuQSG3crBIoz1IOHvqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODD0nOUW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC81606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC81606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mangoboost.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mangoboost.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C160F606A339
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mangoboost.io header.i=@mangoboost.io header.a=rsa-sha256 header.s=google header.b=itW68DEz
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-862bb0a189aso540693a34.1
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 18:25:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796869542; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H+PkMoMRaj5v5SfoyQiCHGrFhMHtlzPOkrYvw7oMlg0bp7mip/YbwsV4wiiRuF5EYm
-         /FlMSn3rBa4GtdxIy1XsCktJi4dvVqcI6iJWlNDqd5Y19S53sfwKhPyKQ9wMvi9ulPB3
-         Yb7ZI7WKISbhV5G/WtkoIRMSkzIF5XVp615XU9gyMj/7Yq2PGTC7JNE9rloP2qy0kDxV
-         Ufc5yftXWkK+5ndtuD/sjXpRECUQImRguD3qvccYBOPESypEg+hmB2lr4F7OqykmFMiB
-         fseJXGZ9QxKk4G+JWLIakLg00An4mAOlMZ1nt8aTEMnsnl3w+6snsNiKT+YZf80BHFOd
-         Ovkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OnAgQFByg9qe+Oz3dhDmAnIg1sSle7frZjs9OoY7IiI=;
-        fh=cEnDzFXnLHRvdCX2uNwGlX6jtfeXHnCaXeEL7PBcBiY=;
-        b=mJ2EZLdztTujBolT0uCQpGVv8/FWBgPk75vJlLcSPiwKwzoN4JqJzfWSzqFSxA6Gai
-         nIynBM9yY5jrg9x1nBoXHJk1UEDcmjRvkiZ27Q53hviHzySeG/Bh8+eSmtBC0NUpHJG5
-         RUSdTAxlIwmEAIWm0ZXP+7UHekGhFjKnLUvT6yf1SP1BX5cCrwXT7yUE9OimJOWsVcYd
-         8ccDTColEDfYRhsJuYiqc9+s35nEHIU/3ITfUrdFZSKX9z0a7pSHvQZw+zlQ3r9olZid
-         WnoP1Ciu2BcZYPEx/7kNlgLux1ldP17KI7/W+Zfy79zhnq7h0Z0Sog/RwAS+acbrFwEl
-         fDcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mangoboost.io; s=google; t=1796869542; x=1797474342; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OnAgQFByg9qe+Oz3dhDmAnIg1sSle7frZjs9OoY7IiI=;
-        b=itW68DEzDnYjIaHowI+nDOQCFZexH8vV5frYWpdX06seseVkel/30E9EmHVCu+aR1U
-         RGdooK7G4c6xOEln3h4/eGOwvPjmYTZ2sJxkvAzDQLxnMuMkfPK962gdpks/ueRP5Eot
-         T+4oExYYqv7jmnAIQ/i8wkQYmaRgdPbYfepE49uL0CjMuvEda1flL1uHHNPIMLye1TPm
-         oc6OaRlXJviFVPINO+u7oopI0SuT4SYcA0ROZs8vrnhIANbikdFkGVuRi3puMXZ4R68H
-         7AxVC/AT9DCt1xIfDrNkqgNz6Xrob8bHujU/T0J4bFeHm86aWZitAcHeldaLuUhJAZ0n
-         sJ6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869542; x=1797474342;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OnAgQFByg9qe+Oz3dhDmAnIg1sSle7frZjs9OoY7IiI=;
-        b=HpeFnadp6PINFMgxPSloJDcP2l+i9KODpfN+3KiyWxnDQvV7hqPGMpqM1QQIT/DFd+
-         Nw3IAhegVDoKOXb02YwCCfe1o/dDZiJfixv/L83h2wvVejRJ8uJ60ccSk+EjhjSzWkDb
-         PQtk4BO+od5nqO5zxRZRRuVUrq9Z6RfkbO9a+bbibtsFehJBdbRKwCBb7UzSJXAXW3N5
-         YoEsQXNiKk0Cc4gneugV4OIHQJGUt6O6rjL/Z9edxb2phvvbi1esfJoDHgu3mKF1/mOX
-         OyGavdgWNXA1KHpTgr7ymDxKn0JL0ZeLAOi2//2kqVgDMW/DXaaNfbn6/5XnpXCWYYOQ
-         MiAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHh/fMmcupSqq8UxA0VS2eSWLnkgXGt4SmDWwrUtNrODHmZzaQoa/Jt9JbsDc7mDW9qNfkKCPs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87/GMEoG7ldknWsA+k5PM1zkw11vrPbdPGnIxSfF945JxX9y7m
-	r4/OnMFTF4uZPlA1RSJJGvyHbog4IzWCphIeSWqCiu25lAVNlRku30ILejH0534XBvQSHss36UE
-	rdfMxyo8sLjlEwl+N3BdK4JB+0nFDB85mlRtmW7f2Cg==
-X-Gm-Gg: AZFdTZdRSNSR5vAqtpY+mjDVc43hxfitIZDTOOad/XBPHasH+XzROc86tUtUQwpag4W
-	wFVbr+gQKUoweIFPAnm0de3IykjegXr2Z3Bax9PLLhpvVWG6/VLQDpCwWPMw3shmN/8rK43Sbcc
-	p7e7Z7GcBrBMfGR0zFb0NN7k32LjAWOBh/i3Z25ba3mSAR1RUEREDcczRBKKgZ8DY7dGPGFim6C
-	Yh4b8SFjuqP0U2ubmkd6QfXgoBKxeKj53giT/rfDrPJ/b+p5+667VD/GKzpUgc4LmWjryVu+MB8
-	f6DeMHlCPqzo4l5rwH7cyIFLIW3kMEBkwBdnBUDa09hJBp/zJt3T+K/0IyoXqVLN/GhAopuvbpF
-	P7HqWolC5SmuRo9p6v+O6RKt+jEZpOwbWPSd+WA==
-X-Received: by 2002:a05:6830:4428:b0:862:c9ab:687a with SMTP id
- 46e09a7af769-8643be5012bmr3873986a34.0.1796869542124; Wed, 09 Dec 2026
- 18:25:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODD0nOUW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE481F00A10;
+	Thu, 10 Dec 2026 02:28:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796869716;
+	bh=966zKulb2+KxUfiQWXvH77dlH+Yf8+fIpGUNCF50pt0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ODD0nOUWdLu25cEy+qgwyk4qyI/l/RlxFxlJDIfTHxcXFjHsy+f1V0wuxCkn2LvHG
+	 L4e2SsBh8gG0+05OliOKvcB5Die0yCkOO5MsTBJmpbBp/YKVikFnkxSyrZvIH9J8PQ
+	 +/kGAfspvWmMZb4iZatYCR5PbpMqBFJUs4QIF4g1DdqmqtM24i9pY7Ubclk6JLiLC+
+	 b7YxfFopiFVXV/koW6R1ufzij7zl4yAy2Qs/GESZ8qPn5EtDwgTvxW0/xj82tHnrYm
+	 0pZggGSMncbUf3X/J/dZW7aOy2jj2E9YYkXYpBKvZh/HLaNAlO3m2/oSTQvE4vAHm2
+	 XPwFDZtp1TIXg==
+Subject: Re: [PATCH net] openvswitch: unlink GSO segments before freeing them
+From: netdev-bot+sashiko@kernel.org
+To: ljp1205831794@gmail.com
+Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, steffen.klassert@secunet.com,
+ netdev@vger.kernel.org, dev@openvswitch.org, jiapenglin@tencent.com,
+ corvus@tencent.com
+Date: Thu, 10 Dec 2026 02:28:35 +0000
+Message-ID: <179686971511.3148.17326825099949116690@kernel.org>
+In-Reply-To: <20261208022724.7530-1-ljp1205831794@gmail.com>
+References: <20261208022724.7530-1-ljp1205831794@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,53 +64,178 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209072519.75748-1-hyunjun@mangoboost.io> <1e6c1a70d6a2c5a88defc6ad676d123f5f0ad146.camel@codeconstruct.com.au>
-In-Reply-To: <1e6c1a70d6a2c5a88defc6ad676d123f5f0ad146.camel@codeconstruct.com.au>
-From: =?UTF-8?B?SHl1bmp1biBLaW0o6rmA7ZiE7KSAKQ==?= <hyunjun.kim@mangoboost.io>
-Date: Thu, 10 Dec 2026 11:25:30 +0900
-X-Gm-Features: Aa3M54r1vL9rQBgI-X67GRwMFDR15SqtLCTjJypI6rZISr8czOivz8xxtpzw4Pw
-Message-ID: <CADpwsX6Nz0spfEnH0uGqquNdi=KiW2r=L2=8RD7d8gexZXnwmg@mail.gmail.com>
-Subject: Re: [PATCH net] net: mctp: handle TAG2 ioctls in compat mode
-To: Jeremy Kerr <jk@codeconstruct.com.au>
-Cc: Matt Johnston <matt@codeconstruct.com.au>, netdev@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Jeremy,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-No, I don't have an actual setup using the compat interface for MCTP.
-I mainly use MCTP on OpenBMC. This patch was mostly practice for
-contributing to the Linux kernel.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-Thanks,
-Hyunjun Kim <hyunjun@mangoboost.io>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-2026=EB=85=84 12=EC=9B=94 10=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 10:51,=
- Jeremy Kerr <jk@codeconstruct.com.au>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1=
-:
->
-> Hi Hyunjun,
->
-> > The native ioctl handler supports the TAG2 allocation and release
-> > commands, but the compat handler only forwards the original commands.
-> > This leaves 32-bit applications unable to use TAG2 ioctls on a 64-bit
-> > kernel.
-> >
-> > Forward both TAG2 commands through the existing compat pointer
-> > conversion and ioctl handler.
->
-> Looks good, thanks.
->
-> Reviewed-by: Jeremy Kerr <jk@codeconstruct.com.au>
->
-> Mainly out of curiosity: do you have an actual environment using the comp=
-at
-> interface for MCTP?
->
-> Cheers,
->
->
-> Jeremy
+- [High] The patch stops the use-after-free, but every OVS action that
+  runs after the userspace action now silently loses all segments except…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same
+  assumption in queue_gso_packets() (that the original skb survives…
+
+--
+
+openvswitch: unlink GSO segments before freeing them
+
+The patch clears the ->next link on each segment in the release loop of
+queue_gso_packets() before freeing it. For fraglist GSO,
+skb_segment_list() returns the original head linked to its segments. The
+unpatched loop left the surviving head pointing at freed segments, and a
+later output action then walked that list.
+
+> diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+> index b2a0b09fd4a56..bcff6ac0f2f5e 100644
+> --- a/net/openvswitch/datapath.c
+> +++ b/net/openvswitch/datapath.c
+> @@ -403,6 +403,7 @@ static int queue_gso_packets(struct datapath *dp, struct sk_buff *skb,
+>  
+>  	/* Free all of the segments. */
+>  	skb_list_walk_safe(segs, skb, nskb) {
+> +		skb_mark_not_on_list(skb);
+>  		if (err)
+>  			kfree_skb(skb);
+>  		else
+
+[Severity: High]
+This stops the use-after-free. Does the original skb still carry the
+whole packet once this loop has run, though?
+
+For fraglist GSO, __skb_gso_segment() reaches skb_segment_list() through
+__udp_gso_segment()->__udp_gso_segment_list(). That function turns the
+caller's skb into the first segment in place:
+
+net/core/skbuff.c:skb_segment_list() {
+    ...
+	skb_shinfo(skb)->frag_list = NULL;
+    ...
+	skb->data_len = skb->data_len - delta_len;
+	skb->len = skb->len - delta_len;
+
+	skb_gso_reset(skb);
+    ...
+	skb_get(skb);
+
+	return skb;
+}
+
+The UDP length and IP header of the head are also rewritten for a single
+segment by udp_set_len_short() and __udpv4_gso_segment_list_csum().
+
+do_execute_actions() keeps using the same skb after the upcall and
+ignores the return value:
+
+net/openvswitch/actions.c:do_execute_actions() {
+    ...
+		case OVS_ACTION_ATTR_USERSPACE:
+			output_userspace(dp, skb, key, a, attr,
+						     len, OVS_CB(skb)->cutlen);
+			OVS_CB(skb)->cutlen = U32_MAX;
+    ...
+}
+
+With this patch the head is unlinked, and segments 2..N are freed. Those
+segments hold the rest of the original payload.
+
+Would a later OVS_ACTION_ATTR_OUTPUT then forward a non-GSO packet that
+holds only the first segment's payload? The rest would be dropped with
+no counter or error.
+
+The test result in the commit message seems to show this:
+
+    the patched kernel delivered all 17 segment
+    upcalls and two output heads without a KASAN report.
+
+Only two output heads went out for 17 segments. Before fraglist GSO,
+skb_segment() left the original skb intact, so the output action sent
+the full packet.
+
+The other caller, validate_xmit_skb(), consumes the original on success,
+frees it on error, and never reuses it:
+
+net/core/dev.c:validate_xmit_skb() {
+    ...
+		segs = __skb_gso_segment(skb, features, true, max_segs);
+		if (IS_ERR(segs)) {
+			goto out_kfree_skb;
+		} else if (segs) {
+			consume_skb(skb);
+			skb = segs;
+		}
+    ...
+}
+
+Should queue_gso_packets() keep the original intact instead? It could
+segment a clone or copy, or avoid in-place fraglist segmentation on this
+path. That would replace the approach in this patch rather than extend
+it.
+
+The commit message also says the original head is "left detached for
+later actions". Should it say that the head has been cut down to the
+first segment?
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+same assumption also fails on the error path at the top of
+queue_gso_packets(), and this patch leaves that path unchanged:
+
+net/openvswitch/datapath.c:queue_gso_packets() {
+    ...
+	segs = __skb_gso_segment(skb, NETIF_F_SG, false, 0);
+	if (IS_ERR(segs))
+		return PTR_ERR(segs);
+    ...
+}
+
+skb_segment_list() clears frag_list before its per-member loop. A
+GFP_ATOMIC operation can fail inside that loop: skb_clone() of a shared
+member, skb_unclone(), skb_cow_head() or __skb_linearize(). In that case
+it frees the members and returns an error:
+
+err_linearize:
+	kfree_skb_list(skb->next);
+	skb->next = NULL;
+	return ERR_PTR(-ENOMEM);
+
+The head's len and data_len are only adjusted after the loop. gso_size
+and gso_type (SKB_GSO_FRAGLIST | SKB_GSO_UDP_L4) stay set.
+
+The skb now has data_len covering freed data and frag_list set to NULL.
+do_execute_actions() still runs later actions on it.
+
+A second segmentation attempt can come from another userspace action. It
+can also come from output to a device without NETIF_F_GSO_FRAGLIST,
+through validate_xmit_skb(). Can __udp_gso_segment() then dereference a
+NULL frag_list here?
+
+net/ipv4/udp_offload.c:__udp_gso_segment() {
+    ...
+		if (skb_gso_fraglist_ok(gso_skb, features, sizeof(*uh),
+					is_ipv6 ? htons(ETH_P_IPV6) :
+						  htons(ETH_P_IP)) &&
+		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
+    ...
+}
+
+skb_gso_fraglist_ok() only checks fields that skb_segment_list() left
+unchanged, so it passes again, just as it did the first time.
+
+Now suppose the output device does advertise GSO_FRAGLIST, as veth does.
+skb_gso_ok() would return true because frag_list is NULL. The skb would
+then be sent with data_len > 0 and no data behind it. Could that later
+hit BUG() in __pskb_pull_tail() or skb_copy_bits()?
+
+Segmenting a clone instead of the live skb, as suggested above, would
+also close this path.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208022724.7530-1-ljp1205831794%40gmail.com
