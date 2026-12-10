@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897058;
-	b=HlDa1+Kuh3VaePTRNATy5iEB1wzkzNGypp93GT2Ca0hO1MfzCaB9NxRBkwwMpx4H74t4
-	 kybMAZMA8eV93no2q6oySbTxJwLie6iB8313p5oEQkpRRXnLkH53QwTKqjFgWKzynjf3R
-	 0ayvZ7qORP44UL+klSUhWhVlwWd/5Q7qqsfvnur2pH77CSaAQ9fT6D9WEFB1RA7wMUiqK
-	 asuSgtAA6dscWCybKsI2LBPnkZzTqJLiBjnXnLaQVEsk6X/fY3caahuDFWPRfQAbXAoPN
-	 1+FibAAqyb139n999AJlZeJfKbXOI2QYNHwQzMkX0Vx8tdZFO3gRqCGiCvACVuvY0Kg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897058;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Z1vWlEtVAr2KvPsRCLwhvm+i8K0jbgg1+8/gxDcWNjE=;
-	b=jZTseIVa5LHH+HgGzWgrORSqgIlN5ZXPNXtcvhP7oaiH93wpxz7igbPqwRFVphmipz3E
-	 3BcEtRWkAuwBtwan+RU0OqTu9ZvrIGPavAiaeebqbcoKW1quAYM74JFoTTCXjzXhznLjX
-	 9rM7kz+CsFcUSEcV+eJnI1B+ftyrs44PSoVutYsRj1lT9I6KD4Dg799IN0yli7yevJ32i
-	 Qr313d4XXvPsb7DUO2kkHN3nt6b2O0xKW9r+rEV6aPl8Y8VjqJMrCqedrt9VpXPBc9nhB
-	 EYu7lkYM5IxHOW9aCct3XVt85wWhNDksXp2iMspEvxhx7QMD3Mv5GbbsEKTkTPcaCVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MM7z3iSm;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=n1uQQpSg;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796897155;
+	b=PxWfW4kHS1/lTtEuiWk8ZnCY/8yMwYtlVMng1iqmTMQY2CdnKO1WAbF1F8/lzrIpc4Ub
+	 RSXa3sFRRcQXsFOM8Pc+vSvx5OZb0pr0CHwCiL7KTDG0pGb2oQ0xaRdHUkE1BXPCK6Hz0
+	 Rg9HJ1nJq/S/ZCOClZC3j05twRZ0+EW2E590jobqJa5/JdDjl1RqqsMUPwAqOgz/LRzyk
+	 /nPHrNBWTmilNBedqsx+WGoYA/WCtv4Z71HVdOP6WsXGug7kXTJSINXs7tO/+7PsuzqWj
+	 l1OK6oPHPAM3g8QwnytjcTGt7I4Y0xAkEEGZYXPbmWh5qfQqLG25GVkqCFjJMmE4psg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+	b=439IHZdjxoKc87MWA76GOCP1hBzQSZ34q2procUWMcO5IlKZdKxeceH0R6S/+Y/Vzz8e
+	 1NgXIDIBHJ/qQQp2MYAtYeQPSpUAvE63FHSz7+6SKqWpmXm9v8MYn+C4G+MZ4n/Ym/Qgt
+	 1rR+7TI6dRh1x9oxY+Xb+vIgx8k3P/NkbuqlKdpVHx5+F+Ey9GVNudRGxAOlLbWj+t3Fp
+	 bLfwC2BVJhrG59rqB3iJMP+XwnChT/cAZs2HF89GUF7bfSk1/B4mBpa1xSN/B2GuEyn0F
+	 aL4WOgmw3JAEVk779p1hJq+vim4ckJTFpcpslU/+3j0CR8bnaIb4ShxN7WMF51+cXiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7QIOw9t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58931606A6B5
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58931606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0367606A6AA
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0367606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MM7z3iSm;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=n1uQQpSg
-Date: Thu, 10 Dec 2026 11:04:10 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796897052;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z1vWlEtVAr2KvPsRCLwhvm+i8K0jbgg1+8/gxDcWNjE=;
-	b=MM7z3iSm+WkQQLuP2W9FbLQQAHRUAxADTRbSLTozHmhKK3ibOTgF7w7BzSqAZdH6zm2D4s
-	TeUhZt1g7hKYW4Gms9XeXC8KzDsBE5R93fVXy0GbquxhpGNkNGSzGEtv6jQxIccg5O6hlp
-	hRbSOWAWTnNqc1TtGva1UGXRTd+OMi1gGGpdyufVnbb1mBykyBvm81nTNgYQZZIcqMlpd2
-	p494lj0s77b0T5rlXDojBcg6mYsc2swMC064P5fkya9VgaiOdbqyGGMkgt8vfV00ZeT2Ja
-	7YeUhoGJvpOmwoGYnmqHnxjO3/K1c81HLBYOnAuCepylxsvwVpTUiYTMLp44zw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796897052;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z1vWlEtVAr2KvPsRCLwhvm+i8K0jbgg1+8/gxDcWNjE=;
-	b=n1uQQpSg6JlAzq9hFV+WXDAhCE31caT1ocqwXvKmbFYztz+cXrKA7PTjeofUehIb54tgYr
-	g83MzHZwVDLVkEBg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
-	j-rameshbabu@ti.com, andrew+netdev@lunn.ch, danishanwar@ti.com,
-	d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com,
-	kuba@kernel.org, neelima@ti.com, pabeni@redhat.com, praneeth@ti.com,
-	pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org,
-	vigneshr@ti.com, willemdebruijn.kernel@gmail.com,
-	daniel.machon@microchip.com, edumazet@kernel.org
-Subject: Re: [PATCH net-next v14 3/8] hsr: Add a magic header for sending PTP
- packets
-Message-ID: <20261210100410.or8S8YfI@linutronix.de>
-References: <20261203-hsr_ptp-v14-3-1511ffd4c362@linutronix.de>
- <179640695177.3146.2663103305771169996@kernel.org>
- <20261207105356.cuR1hV9V@linutronix.de>
- <willemb.442884ccd09@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7QIOw9t
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so1553038f8f.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:05:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796897153; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fuRBPxZE8KjkDd356LcwMshLfb6XbM84BsqMoFWA2pdfV+xS2zibys2YgBdzClfBcm
+         sMVWCm8uP+ahTLu0vTv+idSmrvHik/xsyjSYeVW4g3G1ZbYkTMcZF7P4QAfecIueHA3c
+         Wl7BFJmk6JnDzJ8j1dCNk6O40d537ZqtpZXz6v72r2w/S+ZW8Xz7ZUxVBjTKUGNGxKnk
+         GV32V7jNAxcjtvZyF+ERlLa/QPwJmMGG25dXCx46UDvrBu/N/qhxBjUIty/JhMVLTb/B
+         vnZ6pSY/bsy6CSGAVlh3kzapUzd7Ixk0Twyhuxy5S8TERCgaN3RTwFr5nUFYDdEn3HhI
+         VNhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+        fh=X9BU3SsLoq0ctDDgX3jHxzuY8BDD+n5LySf551wb8GE=;
+        b=V6Qrmg4k3UcSsvLdG8R0+D8zAbYkigPo0B5sAewpajgA6H93P5+4rbkFo7lUNjNNm7
+         qnaouL9tBpDWS0NDtN89/tyf72BdboC22r1vlGEobkfGCUx+4QjB0RrPe/o0P4jO7+Pz
+         lWdm2JwPkAxYtA9Kr74NqrvXof62mAAebmw0TZU/908pa4oV/DFHlc2fq+3x/QM/R6sT
+         1R/SbfuTErzJHuE1gvS9IYyMQcmp4bJL26tlNmgAxH3Dzh6NIkA05361QsbvaFGlIC28
+         ZDTRrTz/kjcGLv5E2Uf4SN/J1Ce1PSqdV5EoER/TzqJmtU9axyU9/BTJTxfLd/XxPkYA
+         VYgQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796897153; x=1797501953; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+        b=G7QIOw9tALmKNMuKJHxt9OQ3b+GOdkH52ASHHF0m9iEmq+hXzfWkj1gdY68ImukpqU
+         da7TA9/h5TARa5tAv/gzVhDxbhN0cS4icn8kq1KIPZ6CUxy9OKHshNl33LIsov7ERNr7
+         aJwm+2uu0BU3dtaXvMTGzV7JDU/Afdkc6VigNRtKpksqyVqUm8i7o3nfKCj1BvZjL41w
+         sB+zh6MdlUb8lhnxAQ4rCO6b/RnlSrpGHJBVKCwd/9SGK3ZZkiJEWQ7zWDap1q5NpXRr
+         B4j1DGkL8cMI7b68fNab6oCO+wHTOtvfyekHxC4x9X1sxtvNGSSVhFM05TzrgForAZ5z
+         4d4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897153; x=1797501953;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+        b=xkoY5MlnVdioGAwUklmtG3jW4CIA/KWcaDBMrGnM7cMxU66My5BHSAaU4X3Czptqvl
+         JipWPmDOZpY8XzkQPz41KOatl0oh0ARr88J52JS7Z/GTkGe8do4jrsSkMiQBXrkFjoh7
+         +tLPbCJOXU/YwRwpT6G5PfKWf5GlMrODypCHTGC/gjKOtvw5JblunEkZnye/CWQDPC3P
+         cVI9FcNXmZ4wZj3O8BYWlAFs3zo14d+ay3J+2x8uGrBQ1wsfUOM9Odi4zsrPn7D+R6ZR
+         B7sxCcfJQJtFVtTm9lV5tVzLylCCJx3dh4JvSgwoF554rYsvubutccU/0QCUMNnI6d3K
+         59bg==
+X-Forwarded-Encrypted: i=1; AL+hErGHGffwLprwx2ne83vQHXpJDgBtopKTHAcYFybUHJgKKZ6Mk8EaTYMYqQ8a0zEf7MIzdtTM8e0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4a1X5dRIEosrtzObqV8cAEYxtVZayDBA6pLtda8G/VgzmxZot
+	nUBjhFvKzwaSF8q+aosUjrqjxZ+nOIlUY/Y9nNteJjO5qelH0tAkjrlB6WIDxjGMHM5f3RRP0qI
+	+5dlBX3ULCZj8TemPfM+q6+4jnOlnceg=
+X-Gm-Gg: AZFdTZd1d5E5/aTsd18+xSRW+aqUHfuGB3u6dKEmWsZN7hGs6ucLF39N4VWyHWwnuCS
+	a0J2jnAZJqCcYmuTG6nNb7fgpd3ZPVfLWnsI8P8b+ffVhEJiTpF3hMNQdSpiioMV9EWBb5Q5Wd5
+	gHO05SM1UkgVNw6J5gg+gXWk73wVllmNimva1NwPkBQIvaDZhi+X+1mTgx6PttwueoaNHn0HNqh
+	EuY3qhRFSN1jwyvvsxgvET2z6ZaRRveIvbukcn/gQ4TSK+t4sGqtgKEw5asDmT1OyveqJjElpWL
+	LFDFPVfob0/OjsHJb2ZTOLqwIuwR4F+81yYsfBoORcG5kdpwDl2DFjYKAnXA6tBFJVtwnoDDRNt
+	QlbtDo0H8SQcQ2CU1sA048uX6bFmtBQauM0xDTGpFGZ2oGm/66GG//18aYaIRE77qLW8uW9oSsQ
+	81sqZiuNDSbAqbu68xKCJ6LlLfaknPOdimyaMrIE8dCirX+xdT9es6YJOUPLyIvRGeEqCBqMAjN
+	WiZQ7VHy+LWLpehPIVp
+X-Received: by 2002:a05:6000:1789:b0:4a4:39bb:970d with SMTP id
+ ffacd0b85a97d-4e040bf6df5mr9322200f8f.2.1796897152824; Thu, 10 Dec 2026
+ 02:05:52 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,72 +106,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <willemb.17b39b0157e48@google.com>
+In-Reply-To: <willemb.17b39b0157e48@google.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Thu, 10 Dec 2026 10:05:26 +0000
+X-Gm-Features: Aa3M54pQRQtxKX1dm7F85TYiyZU8RAFtkHuFBAB8sNJUzK-Hq6OyuEhvEeQAOKg
+Message-ID: <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
+Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
+ and RZ/N2H SoCs
+To: Willem de Bruijn <willemb@google.com>
+Cc: =?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?= <clement.leger@linux.dev>, 
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
+	Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <willemb.442884ccd09@google.com>
 
-On 2026-12-09 19:34:21 [-0500], Willem de Bruijn wrote:
-=E2=80=A6
-> > The frames come from the user with no checksum set.
->=20
-> An AF_PACKET SOCK_RAW socket with PACKET_VNET_HDR sets
-> skb->ip_summed =3D CHECKSUM_PARTIAL.
-> =20
-> > > [Severity: Medium]
-> > > hsr_dev_setup() advertises NETIF_F_GSO_MASK and NETIF_F_HW_CSUM on the
-> > > HSR master, and hsr_features_recompute() keeps them. As a result,
-> > > validate_xmit_skb() passes CHECKSUM_PARTIAL and SKB_GSO_DODGY skbs to
-> > > hsr_dev_xmit() untouched. An AF_PACKET sender using PACKET_VNET_HDR c=
-an
-> > > set csum_start to 20, and skb_partial_csum_set() puts transport_header
-> > > at the same spot.
-> > >=20
-> > =E2=80=A6
-> > > Is there any reason a PTP frame sent this way should carry checksum or
-> > > GSO offload state? If not, could hsr_ptp_parse_header() reject
-> > > skb->ip_summed =3D=3D CHECKSUM_PARTIAL and skb_is_gso(skb), and reset
-> > > transport_header after the pull?
-> >=20
-> > The packet comes from the user. There should be no GSO set.
->=20
-> AF_PACKET + PACKET_VNET_HDR
-> with VIRTIO_NET_HDR_F_NEEDS_CSUM (csum_start =3D 20) and
-> VIRTIO_NET_HDR_GSO_TCPV4 / UDP_L4 sets CHECKSUM_PARTIAL
+Hi Willem,
 
-If I get this right, I do skb_pull_rcsum() and reject GSO packets.
+On Thu, Dec 10, 2026 at 2:09=E2=80=AFAM Willem de Bruijn <willemb@google.co=
+m> wrote:
+>
+> Prabhakar wrote:
+> > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> >
+> > Hi all,
+> >
+> > The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from th=
+e
+> > RZ/N1 A5PSW, but with a different port topology, additional clock and
+> > reset resources, and different tag control-data semantics.
+> >
+> > This series extends the existing A5PSW DSA driver to support the ETHSW
+> > variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
+> > protocol for ETHSW, selects switch topology and tag protocol through
+> > SoC match data, handles the ETHSW clock and reset resources, and applie=
+s
+> > a management-port frame-length workaround for an ETHSW hardware issue.
+> > The binding and Kconfig entries are updated to describe and enable the
+> > new variants.
+> >
+> > v5->v6:
+> > - Dropped the fixes patches which were part of v5 as they were posted
+> >   separately (and now are merged)
+> > - Patch #2 is newely added to fix module alias.
+> > - In patch #3
+> >   - Squashed the kconfig changes into this patch
+> >   - Updated commit message to reflect the Kconfig changes
+> > - In patch #4
+> >   - Updated the comment to clarify the SWCTRL port speed selection
+> >     mechanism
+> > -In patch #6
+> >   - Added reviewed-by tag
+> > - In patch #11
+> >   - Squashed patch #15 and #16 from v5 to limit the number of patches
+> >   - Updated the commit message
+> >   - Added reviewed-by tag
+> > - In patch #13
+> >   - Squashed patches #18, #19 and #20 from v5 to limit the number
+> >     of patches
+> >   - Updated the commit message
+> >   - Dropped reviewed-by tag as patches were squashed and patch #20 wasn=
+'t
+> >     reviewed
+> > - In patch #14
+> >   - Added comment about TX_ENA being kept set on RZ/T2H
+> >     of patches
+> >   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
+> > - In patch #15
+> >   - Squashed patches #21 and #24 to limit the number of patches in
+> >     the series
+> >   - Updated commit message
+> >
+> > v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.=
+mahadev-lad.rj@bp.renesas.com/
+> > - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
+> > - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
+> > - Added RB tag from Rob for patch #5
+> > - Updated patch #6
+> >   - Replaced the patternProperties expression
+> >   - Added maximum constraint for reg values
+> >   - Updated commit subject and description
+> > - Updated patch #7
+> >   - Rebased the patch due to previous changes in the binding
+> >   - Replaced the patternProperties expression for ethernet-ports
+> >   - Set the maximum constraint for reg values on ethernet-ports
+> >   - Restored the RB tag from Rob
+> > - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
+> >
+> > v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhakar.=
+mahadev-lad.rj@bp.renesas.com/
+> > - Added new patch to DT binding to restrict to use only ethernet ports
+> > - Added restriction to validate the reg property in ethernet ports
+> > - Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2=
+H
+> > - Added RB tag from Rob for the DT binding changes
+> > - Added return value check for of_device_get_match_data()
+> >
+> > v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar.m=
+ahadev-lad.rj@bp.renesas.com/
+> > - Added new patch to restrict ports beyond port@4
+> > - Added a restriction to disallow port@4 on T2H SoC
+> > - Updated commit message for patch #5
+> > - Fixed typo in commit message: swicth -> switch
+> > - Marked of_data as const pointer to avoid build warning
+> >
+> > v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar.m=
+ahadev-lad.rj@bp.renesas.com/
+> > - Added RB tag
+> > - Fixed review comments from Vladimir.
+> > - Added info about the IP issue and the workaround
+> >
+> > v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.maha=
+dev-lad.rj@bp.renesas.com/
+> >
+> > Cheers,
+> > Prabhakar
+>
+> This fails to apply cleanly against current net-next in
+> include/net/dsa.h:63.
+>
+> Please rebase onto latest net-next
+> and repost as v7 (preserving the existing Reviewed-by tags and including
+> testing details per the netdev-bot+sinfo query).
+>
+I checked against the current public net-next tip (9bdf19a2c247,
+"Merge branch 'seg6-add-end-x-psp-flavor-support-and-selftests'"), and
+the v6 series currently applies cleanly there without conflicts in
+include/net/dsa.h.
 
->=20
-> > > [Severity: Medium]
-> > > This patch makes struct hsr_inline_header part of the UAPI. Should
-> > > hsr_ptp_parse_header() be stricter about the values it accepts?
-> > >=20
-> > > The pad fields are rejected when they are non-zero, but has_hsr_header
-> > > is read as:
-> > >=20
-> > >     *has_hsr_header =3D !!hsr_inline_hdr->has_hsr_header;
-> > >=20
-> > > so any value from 1 to 255 means "has header". Could values above 1 be
-> > > rejected, so this byte can still carry flags later?
-> >=20
-> > It is a bool. So if 1=E2=80=A6255 is true then so be it.
->=20
-> Not for a new permanent kernel UAPI. Disallow > 1 to preserve those
-> values for later.
->=20
-> Also
->=20
-> `hsr_inline_hdr->eth_type` is never checked against htons(ETH_P_1588).
-> When userspace sets sll_protocol =3D htons(ETH_P_1588), af_packet sets
-> skb->protocol directly without calling parse_protocol, allowing
-> uninitialized/garbage eth_type values to pass silently despite the
-> stated contract.
->=20
-> `hsr->prot_version =3D=3D PRP_V1` is not rejected.
->=20
-> Etcetera. Don't trust userspace. Syzkaller will generate all kinds of
-> awful packets and open follow-up bugs.
+Please let me know if I'm missing something.
 
-Okay, added.
-
-Sebastian
+Cheers,
+Prabhakar
