@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902060;
-	b=ztn5ioQ2KyjHQoe7xjZj6JfgvO8zCd62XCbMQDLft+s4/UL/n64h9pzbvl8pjgqTr03i
-	 hSvil+TKGxuAqTd+06Zt0Whwqz9KFFT7Kfb0siJlhYWQifFiYzhiuEbHruF97Z8HQLx7I
-	 9Px63nMwGT5TKjSE8Q4hru6yPAlsER+1auUeOHlF/y7JDKBex49mGyhcvyJEnwrOnqgk/
-	 uzOpbvnaIt3YA/6NRE6XaRcA+szq7cxTP129L6veEuI8Y8f6qE62B844XGNijK3Hu78Zx
-	 Voi7Dk1y4OhrgD0iEr1oyiJAj6330N3OE2rUGyL9RYSWvj4BCC5meF1kqFxzmTLhrgQ==
+	t=1796902058;
+	b=hYolRHTVhygC5+EL8AXIaPiOtOoHapB0O3zUxc4U8jMzBgL8qlncseJZTRaLUmyjM+49
+	 W/L9hrJPE8NX0jvS1Payj7hGzdbuWUohlkk6KyoUcBEWQS/YHYx8f9x/EX6xUO2bJCWmc
+	 haE6T0o+06pgOZVafM0aYXT6mGJjoHalWXqJ3eYKZUvEv/77I8qJQmjsfzvyfAaCoKTzH
+	 LRVkVfDnsnq7z3EW6k0vmFJ8TZeLRqvnhTZoZ4c1KDUsACX9RM/deZyJuGV0uy7wqqQ2A
+	 UZQcPu5IFnIKk6eGHZiFBoxLS2uBc6OsPBjJpVU5CyePjT1QlVo2TaPYDjNDJmBwVXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902058;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TxSFGvzroXMP1yCKj5gXKh91OPMqff9Hzouu/ZStk84=;
-	b=5eYRKBbRLqlJl8ipSB+D7EGGNUkXU86IBB2mzY/2nAFepBA4Z0wzB3nyBO4H+nWy41lC
-	 ZHCfZeYotvSyRl+E5qZriVS/U/UaC24xsJ+uZwUNpDhYV644W7j734GYQ1dVjr4ORg/Cy
-	 gAPixXISmqiQwCwpSQ3hmk+neopWTSKTjiJPBIOxEqOqk/V49qrKwDwnZcJWDNsjECmB9
-	 fnnPkqB2SpiRt6FzqgPZWkKCDMvw3SxUt9m2uQzF+sJHPDsM6w14WFpzfJp8p0AuuQECm
-	 gKNcXQWQd/tYhxOCYuYb7a9IJM1fWqygv0vhZOPyjDaxZmSOr27HvzqDLOG8bxvL5gQ==
+	bh=G7i0V517kHkT+BWpRJX7YFUkWeqV+sFZzInjlhRw3Xo=;
+	b=ckJH8YWe/gD9QvvplutVNChCWWjUIWZm003vFeJG/CSknCo1uRxnoXHexCyWEjBrRWTP
+	 N3yNT6xGbAdaO5JIjbVJxf6uP9u36dLFwxw6JVenh6ZRvcv2p7bGCs99q3pYKdPO8aUL+
+	 cENW8vu44sq+FJ6iYRVfAIeLsKMSk5/ZhQPFBhC8AQCJi66DZPVYnmY/WGab+vFT98BQr
+	 6HfPxncuulxqw9hJdOrqdy75hsNv/VA5UKmmF18fJD3QGxpNRAWniCl3dlKNWESsTTuZa
+	 3QC9u44RjpSAGgAXggEEqLSfwCqXI27fVjZdW3H8D5W4xh45HX2CD8t8k9earwS8x7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=aEEdAjnI;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="T5E9m/mp";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=X9lZdfRd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0DWhc01H;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428E7606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428E7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1894606A684
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:27:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1894606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=aEEdAjnI;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=T5E9m/mp
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=X9lZdfRd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0DWhc01H
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796902052;
+	s=2020; t=1796902053;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TxSFGvzroXMP1yCKj5gXKh91OPMqff9Hzouu/ZStk84=;
-	b=aEEdAjnIcXysv2I07Svd0M9r0n8F/wXXJovjeNS6Mtqe4FG7NEf2eY9oQT6j3VT9NsN3kw
-	ybccGmgBp8D6ezEk/Xp73rc+CxdLxjhsjz/l99lfE9gORC2j9ZSzXAfOyi7a7jvsN2dVOr
-	DG4Xzb4SOqLd6htFWk4ymFU4DXRPd4TsdJ+OTsDo6h0oEMeYlDdLt962BzuLBfVJvhbw26
-	6izp5sclDh6aMIysXrfRpCtgw6fw3JLux5ejNNdxDTyXauqYewvo2lEPGIsH6SaXuW8949
-	ginGjdI22Yhhunbgm1DPJC1fnwUmb6ghMMsQrre6ICD20op4ikOMXZDzxcqkog==
+	bh=G7i0V517kHkT+BWpRJX7YFUkWeqV+sFZzInjlhRw3Xo=;
+	b=X9lZdfRdMe2UBwNi6zraVZNa2IUGnAaPdmsbF6CSF7LxIXwej5SPtRSbgmXE0kIwpGglQP
+	z17dTonWPrXV4sMwAt8aH8Q3j1Yke5p0ofmkv6c+ZAgyhVJjMPPh4SdtbkbbIVF0+I4NU7
+	HS9bff1ft4AV6aYSHsVe/uiYONPFfYqGV/+W0pnboNEpXwpFY1ksCPDU92xpRq9KjpOAvr
+	TWmfIkHLasT+J7kV5J8TE0m8uhQWu2gUzXzhv/LPXNj5wsv/pvxKSVadFu376mNnUXSwD/
+	WHWz5txiHx5XQPTQVtiO99ZFf9PpkAPNCHw8QAtMB8i8yUJu4S0LNJZiYKAVxQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796902052;
+	s=2020e; t=1796902053;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TxSFGvzroXMP1yCKj5gXKh91OPMqff9Hzouu/ZStk84=;
-	b=T5E9m/mpdkuDRjx+NoW8OS+IQWcFed8QbFctaWosyW8nbxVT4tkorB27y6hLgmoHz63OVs
-	7Fp3ogt6kcdbRACA==
+	bh=G7i0V517kHkT+BWpRJX7YFUkWeqV+sFZzInjlhRw3Xo=;
+	b=0DWhc01H+28WGxcfgKmKGN69kbFzVS/pBARIfMD1MPztjC+5eEx4p8HRAfzer65P+qpfHm
+	NoeQS9ikIDw6EBAQ==
 To: netdev@vger.kernel.org
 Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	"(JC), Jayachandran" <j-rameshbabu@ti.com>,
@@ -76,9 +76,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
 	Daniel Machon <daniel.machon@microchip.com>,
 	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH net-next v15 4/8] hsr: Drop received PTP packets
-Date: Thu, 10 Dec 2026 12:27:20 +0100
-Message-ID: <20261210-hsr_ptp-v15-4-a18a18130a52@linutronix.de>
+Subject: [PATCH net-next v15 6/8] hsr: Assign a socket for cloned skbs
+Date: Thu, 10 Dec 2026 12:27:22 +0100
+Message-ID: <20261210-hsr_ptp-v15-6-a18a18130a52@linutronix.de>
 In-Reply-To: <20261210-hsr_ptp-v15-0-a18a18130a52@linutronix.de>
 References: <20261210-hsr_ptp-v15-0-a18a18130a52@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
@@ -93,104 +93,68 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Receiving PTP packets via the HSR interface does not make sense. The HSR
-stack will forward one copy to the user and ignore the duplicate from
-the other port. The PTP stack is however interested in both copies since
-they will have different content (due to different processing times
-within the HSR ring) and different timestamp information which is not
-forwarded at all.
+The cloned skb does not have the socket recorded of the original skb
+because skb_clone() clears sk_buff::sk. The original skb is never
+submitted but freed in hsr_forward_skb(). skb_tstamp_tx() will only
+submit timestamp information to the sender if the socket is recorded and
+the TS flags are available.
 
-Forwarding a PTP packet by the HSR stack is undesired because the
-forwarding takes time, it is not accounted in the packet and this makes
-the outgoing PTP packet inaccurate and therefore useless.
+As of the recent changes everything is available except the socket and
+the requested timestamp gets lost.
 
-Drop all received PTP packets. For the PRP configuration it is the
-ether type, for HSR configuration it is the encapsulated protocol, that
-is checked. A PTP stack that is doing PTP over a HSR network needs to
-retrieve the PTP packet on the original slave interface where it was
-received. The PTP packet is dropped with RX_HANDLER_CONSUMED meaning it
-won't be visible by packet sockets bounded to protocol ETH_P_1588. It
-works for sockets bound to ETH_P_ALL which is what linuxptp is doing.
+This does not consider PRP part of the stack. The specification says
+that PTP-PRP packets do not have the RCT therefore these packets can be
+sent directly from userland skipping the stack.
 
-L3 packets (PTP over UDP) is not considered because it is not part of
-the HSR specification.
+Assign the socket of the original skb to the clone so the timestamp is
+forwarded to the user. Clear any timestamping request for the cloned skb
+if there is no socker assigned.
 
 Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- net/hsr/hsr_slave.c | 30 +++++++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 7 deletions(-)
+ net/hsr/hsr_forward.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/net/hsr/hsr_slave.c b/net/hsr/hsr_slave.c
-index 5274ba6dd36e6..a5b47f016abd7 100644
---- a/net/hsr/hsr_slave.c
-+++ b/net/hsr/hsr_slave.c
-@@ -23,6 +23,7 @@ bool hsr_invalid_dan_ingress_frame(__be16 protocol)
+diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+index 1d1d75ed8cd06..719d2657df942 100644
+--- a/net/hsr/hsr_forward.c
++++ b/net/hsr/hsr_forward.c
+@@ -12,6 +12,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/etherdevice.h>
+ #include <linux/if_vlan.h>
++#include <net/sock.h>
+ #include "hsr_main.h"
+ #include "hsr_framereg.h"
 =20
- static rx_handler_result_t hsr_handle_frame(struct sk_buff **pskb)
- {
-+	struct hsr_ethhdr *hsr_ethhdr;
- 	struct sk_buff *skb =3D *pskb;
- 	struct hsr_port *port;
- 	struct hsr_priv *hsr;
-@@ -44,8 +45,7 @@ static rx_handler_result_t hsr_handle_frame(struct sk_buf=
-f **pskb)
+@@ -347,6 +348,11 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_fra=
+me_info *frame,
+ 	if (!skb)
+ 		return NULL;
 =20
- 	if (hsr_addr_is_self(port->hsr, eth_hdr(skb)->h_source)) {
- 		/* Directly kill frames sent by ourselves */
--		kfree_skb(skb);
--		goto finish_consume;
-+		goto finish_free_consume;
- 	}
-=20
- 	/* For HSR, only tagged frames are expected (unless the device offloads
-@@ -64,15 +64,28 @@ static rx_handler_result_t hsr_handle_frame(struct sk_b=
-uff **pskb)
- 	skb_reset_mac_header(skb);
- 	if ((!hsr->prot_version && protocol =3D=3D htons(ETH_P_PRP)) ||
- 	    protocol =3D=3D htons(ETH_P_HSR)) {
--		if (!pskb_may_pull(skb, ETH_HLEN + HSR_HLEN)) {
--			kfree_skb(skb);
--			goto finish_consume;
--		}
-+		if (!pskb_may_pull(skb, ETH_HLEN + HSR_HLEN))
-+			goto finish_free_consume;
-=20
- 		skb_set_network_header(skb, ETH_HLEN + HSR_HLEN);
- 	}
- 	skb_reset_mac_len(skb);
-=20
-+	/* PTP packets are not supposed to be forwarded via HSR as-is. The
-+	 * latency introduced by forwarding renders the time information
-+	 * useless. Userland needs to capture the packet on the original
-+	 * interface instead of hsr.
-+	 */
-+	if ((!hsr->prot_version && protocol =3D=3D htons(ETH_P_PRP)) ||
-+	    protocol =3D=3D htons(ETH_P_HSR)) {
-+		hsr_ethhdr =3D (struct hsr_ethhdr *)skb_mac_header(skb);
-+		if (hsr_ethhdr->hsr_tag.encap_proto =3D=3D htons(ETH_P_1588))
-+			goto finish_free_consume;
-+	} else {
-+		if (protocol =3D=3D htons(ETH_P_1588))
-+			goto finish_free_consume;
-+	}
++	if (frame->req_tx_port !=3D HSR_PT_NONE && frame->skb_std->sk)
++		skb_set_owner_w(skb, frame->skb_std->sk);
++	else
++		skb_shinfo(skb)->tx_flags &=3D ~SKBTX_ANY_TSTAMP;
 +
- 	/* Only the frames received over the interlink port will assign a
- 	 * sequence number and require synchronisation vs other sender.
- 	 */
-@@ -84,7 +97,10 @@ static rx_handler_result_t hsr_handle_frame(struct sk_bu=
-ff **pskb)
- 		hsr_forward_skb(skb, port, HSR_PT_NONE, false);
- 	}
+ 	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
+ 		return skb;
 =20
--finish_consume:
-+	return RX_HANDLER_CONSUMED;
-+
-+finish_free_consume:
-+	kfree_skb(skb);
- 	return RX_HANDLER_CONSUMED;
+@@ -582,6 +588,12 @@ static void hsr_forward_do(struct hsr_frame_info *fram=
+e)
+ 		 */
+ 		if (frame->has_hsr_header && frame->skb_std) {
+ 			skb =3D skb_clone(frame->skb_std, GFP_ATOMIC);
++			if (skb) {
++				if (frame->skb_std->sk)
++					skb_set_owner_w(skb, frame->skb_std->sk);
++				else
++					skb_shinfo(skb)->tx_flags &=3D ~SKBTX_ANY_TSTAMP;
++			}
+ 			goto inject_into_stack;
+ 		}
 =20
- finish_pass:
 
 --=20
 2.55.0
