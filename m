@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868800;
-	b=hmiOxu6YVNypIb0H9IGksORUAs4iYvhTGun7TdRZJ4XcX4zgbdE+CSr+fc1NzFf8ds+F
-	 /D5REB8SP3mDAGaYPJaDNJsiVE3SvJaZsH6Sx5+cWiSyyBXf5nOs9srvK1VN2CPprihoD
-	 iSK78ZzmCvj/7G/ROwZnGFWa/x01DsPxU6/nRfFHFB8+ZwHi88E9qJO3KA2dukwvfkyEk
-	 GEidnCuBRRZIjD8m2f1qMxLtPghW2Uc0gEl1h/FFGzCWAZ7RM2Ww4oE1qGLbXuBKwLtQ8
-	 ljoAQmPFDd40hQ31nNNFw6SZHd8GIrfEp7Vkx4kjzp4HMNIwfdiG7vaIQMSdg1w/HkQ==
+	t=1796869519;
+	b=dpyRhoRWx5Ykr17Cb6LdnvF1q3l5HL5XW0RBU9K+sKINOReFR6NrBoDw8VoLn/BsoJLb
+	 1JH08QeW3qPBfj2ufXy8FTaTHxxKJsaehfXblySsQ9R0m+VEKNymwk3pbEt7EqrdbD/1B
+	 k1nvmFU+Ju/mGZy5xvCQsloGHLSNdYDOPKyPpAuGd1ORU4125lfTEiTCWJAcFjJazfCvr
+	 POb4IvwS2KHbP4hjF3dCqax5vlGXddK/noj0kRx5eu20I+XA9hnQx4Ij/m7CDujLWYwa5
+	 CpB1c8/uInsNs5wCNoguXzMCsA0RmdFFrLRQKnewnCnQqMkSEhlgf6RtD2wZnQ5DalA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868800;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=UOn45t0CJUmwfAupknz291jAA/24pl0G9A6GMUrpMDQ=;
-	b=QmUj4N0RUXBGdG0Zn1FhagxL9Twtnwfa2ZfHP8pO3FaPgv9n5B2VT0zFQNfna+A5jgp8
-	 uaJ5UXVBZkgq7SR7k6hJHx2mjq1oCwORlj41KFHIKpFh7zR1QNA2HSncT+iy9sVjSf0kv
-	 9NwV9GZw6OMq1t1AF0FDy3P9iX6xM2hItum0hIMA7o8CPd0OQYW66oJs79904jzNZSUom
-	 nUyf5etpReryVuphFv+4WQ1kFe80vbxE916Mig6KpH0I7qZxR8Pt4zIP0MGpyzLWtDJYR
-	 hgiRKXc0bkHieKxRKx/pYfSA3Sn6s5+QQnk4w1JolcUyr1KCX0yv6zwZrndDKqVlVQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869519;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/D0rPDz9FPyiPWBqJYTjKld/zt9DYdrIIqMR/fwQxBk=;
+	b=v1zunFitDBzeEev4jrj1Yk7PM3i4n1G4ORjtVhRvN6dEyjW2hfgBLndOr8qzRA5+qBf+
+	 dWimtdj2hFT3Eh921x7RVL4olZEBu/Y85O+qVXYN3Ct2Y+5DVz2XqpFORvqZPbBiHHtEe
+	 G0nKcXEt6i3XNqIxyEtT+ghWx/RpinNBV3LyEEhNUmdIYH1oydBViYZHAlO01NJ8ggcR+
+	 sny/T49F1XgBZFSmvwxuYt0e9bgIX3+u3MPmqY0k/enQVT+WLDfOB/AbLv5aajWEhQg4v
+	 rrYK5JN6oX1SrnEY2hGcXIaqmFyFpCqc/WYV6GRZAeNGuGRPNQu1W0Qi2KmV+YxymMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nJ2hRPEO;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtlqnzVe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F26606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97F26606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A8A606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nJ2hRPEO
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=UOn45t0CJUmwfAupknz291jAA/24pl0G9A6GMUrpMDQ=;
-	b=nJ2hRPEOu0V9Yen/S8katEOWjvcWKXZiXCQTPIVkAx8nl4z4EibfMGei3bE8RlVSXyYQGsZDr
-	wk+dbhpR/1cpgGQ3DVybfCIXr7cDKFMOZhGrfF3DwRLBfu0z0sWJd3cad4nQe81hgR+ZvhEUOjT
-	0rY0UpGtzTPrketol2cQZac=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jlGRC5YK4zcbVd;
-	Thu, 10 Dec 2026 10:11:35 +0800 (CST)
-Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5E6A420333;
-	Thu, 10 Dec 2026 10:13:08 +0800 (CST)
-Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
- (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 10:13:07 +0800
-From: Yue Haibing <yuehaibing@huawei.com>
-To: <dsahern@kernel.org>, <idosch@nvidia.com>, <davem@davemloft.net>,
-	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
-	<willemb@google.com>, <horms@kernel.org>
-CC: <netdev@vger.kernel.org>, <yuehaibing@huawei.com>
-Subject: [PATCH net-next] ipv6: mcast: factor out IPv6 source filter list cleanup
-Date: Thu, 10 Dec 2026 10:37:37 +0800
-Message-ID: <20261210023737.120189-1-yuehaibing@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtlqnzVe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AFE1F00936;
+	Thu, 10 Dec 2026 02:25:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796869518;
+	bh=/D0rPDz9FPyiPWBqJYTjKld/zt9DYdrIIqMR/fwQxBk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PtlqnzVeU0eGtKtMhxyBoIe/2Zj+OkfVf/ZhI7Hc848SLYGgkClC9ZRdMMa/kvHUy
+	 imCps2mWYrVog2QKAlJtM14ChVWP6FcLY9nKizUCXBKHM8t4VuKNxb3BNwFP0L31ss
+	 8FoLGBYXrlWVmazYlGiOVBU36tmV+zr8sAF+fWqHdn+hFVfEmwVqJMHIHsbTA9yl3q
+	 rUVJicq15YDn3bbolziRH1HcLKS4fPmyy45R+VyyJTzdJfyO4XXyjYV46b2JaW/QO2
+	 3lSP7cYOxcEUxLOVpwUnoXjz5wUmyeLU/rUutcCtppc4ECpLnHBZ+GXBtNnBQLpQHK
+	 6qh23FJadsxwg==
+Subject:
+ Re: [PATCH net-next v2] netdevsim: add debugfs knobs to fail net-shaper ops
+From: netdev-bot+sashiko@kernel.org
+To: chenguang.zhao@linux.dev
+Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ netdev@vger.kernel.org, zhaochenguang@kylinos.cn
+Date: Thu, 10 Dec 2026 02:25:17 +0000
+Message-ID: <179686951767.3148.9460371893455684572@kernel.org>
+In-Reply-To: <20261207082349.1017115-1-chenguang.zhao@linux.dev>
+References: <20261207082349.1017115-1-chenguang.zhao@linux.dev>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,94 +63,144 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk100014.china.huawei.com (7.202.194.62)
 
-mld_clear_delrec() open-codes the detach-and-free loop used by
-ip6_mc_clear_src(), which also freed entries before unlinking them.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Add ip6_sf_list_clear_all() to detach the list head before freeing the
-entries, and use it in both places.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-No functional change intended.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
----
- net/ipv6/mcast.c | 43 +++++++++++++++++--------------------------
- 1 file changed, 17 insertions(+), 26 deletions(-)
+- [Medium] The new selftest driver_node_delete_failure_keeps_node
+  (tools/testing/selftests/drivers/net/shaper.py) treats a partly…
 
-diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-index 03138d1d850d..e435aaf58b5d 100644
---- a/net/ipv6/mcast.c
-+++ b/net/ipv6/mcast.c
-@@ -846,6 +846,19 @@ static void mld_del_delrec(struct inet6_dev *idev, struct ifmcaddr6 *im)
- 	kfree_rcu(pmc, rcu);
- }
- 
-+static void ip6_sf_list_clear_all(struct ip6_sf_list __rcu **ppsf,
-+				  struct inet6_dev *idev)
-+{
-+	struct ip6_sf_list *psf, *nextpsf;
-+
-+	psf = mc_dereference(*ppsf, idev);
-+	RCU_INIT_POINTER(*ppsf, NULL);
-+	for (; psf; psf = nextpsf) {
-+		nextpsf = mc_dereference(psf->sf_next, idev);
-+		kfree_rcu(psf, rcu);
-+	}
-+}
-+
- static void mld_clear_delrec(struct inet6_dev *idev)
- {
- 	struct ifmcaddr6 *pmc, *nextpmc;
-@@ -863,16 +876,8 @@ static void mld_clear_delrec(struct inet6_dev *idev)
- 	}
- 
- 	/* clear dead sources, too */
--	for_each_mc_mclock(idev, pmc) {
--		struct ip6_sf_list *psf, *psf_next;
--
--		psf = mc_dereference(pmc->mca_tomb, idev);
--		RCU_INIT_POINTER(pmc->mca_tomb, NULL);
--		for (; psf; psf = psf_next) {
--			psf_next = mc_dereference(psf->sf_next, idev);
--			kfree_rcu(psf, rcu);
--		}
--	}
-+	for_each_mc_mclock(idev, pmc)
-+		ip6_sf_list_clear_all(&pmc->mca_tomb, idev);
- }
- 
- static void mld_clear_query(struct inet6_dev *idev)
-@@ -2637,24 +2642,10 @@ static int ip6_mc_add_src(struct inet6_dev *idev, const struct in6_addr *pmca,
- 
- static void ip6_mc_clear_src(struct ifmcaddr6 *pmc)
- {
--	struct ip6_sf_list *psf, *nextpsf;
--
- 	mc_assert_locked(pmc->idev);
- 
--	for (psf = mc_dereference(pmc->mca_tomb, pmc->idev);
--	     psf;
--	     psf = nextpsf) {
--		nextpsf = mc_dereference(psf->sf_next, pmc->idev);
--		kfree_rcu(psf, rcu);
--	}
--	RCU_INIT_POINTER(pmc->mca_tomb, NULL);
--	for (psf = mc_dereference(pmc->mca_sources, pmc->idev);
--	     psf;
--	     psf = nextpsf) {
--		nextpsf = mc_dereference(psf->sf_next, pmc->idev);
--		kfree_rcu(psf, rcu);
--	}
--	RCU_INIT_POINTER(pmc->mca_sources, NULL);
-+	ip6_sf_list_clear_all(&pmc->mca_tomb, pmc->idev);
-+	ip6_sf_list_clear_all(&pmc->mca_sources, pmc->idev);
- 	pmc->mca_sfmode = MCAST_EXCLUDE;
- 	pmc->mca_sfcount[MCAST_INCLUDE] = 0;
- 	/* Paired with the READ_ONCE() from ipv6_chk_mcast_addr() */
+--
+
+netdevsim: add debugfs knobs to fail net-shaper ops
+
+This adds three per-PF debugfs bools to netdevsim: fail_shaper_set,
+fail_shaper_del and fail_shaper_group. Each one makes the matching
+net-shaper driver op return -EINVAL. It also adds four tests to
+drivers/net/shaper.py that drive these failure paths and check the
+resulting hierarchy.
+
+> diff --git a/tools/testing/selftests/drivers/net/shaper.py b/tools/testing/selftests/drivers/net/shaper.py
+> index a53316726f694..ac5ee9e3783df 100755
+> --- a/tools/testing/selftests/drivers/net/shaper.py
+> +++ b/tools/testing/selftests/drivers/net/shaper.py
+
+[ ... ]
+
+> @@ -1338,6 +1399,233 @@ def dup_leaves(cfg, nl_shaper) -> None:
+
+[ ... ]
+
+> +def driver_node_delete_failure_keeps_node(cfg, nl_shaper) -> None:
+> +    r"""A driver node-delete failure keeps the node after its leaves move.
+> +
+> +        netdev                 netdev
+> +          |                    /    \
+> +          N      del N fails  Q      N
+> +          |
+> +          Q
+> +
+> +    net_shaper_nl_delete_doit() runs net_shaper_pre_del_node() before
+> +    ops->delete. That reparent is already committed when the driver
+> +    delete fails, and __net_shaper_delete() does not roll it back.
+> +    """
+
+[ ... ]
+
+> +    _arm_shaper_fail(knob)
+> +    with ksft_raises(NlError) as cm:
+> +        nl_shaper.delete({'ifindex': cfg.ifindex,
+> +                          'handle': {'scope': 'node', 'id': node_id}})
+> +    _check_shaper_inject_error(cm)
+> +
+> +    shaper = nl_shaper.get({'ifindex': cfg.ifindex,
+> +                            'handle': {'scope': 'queue', 'id': 0}})
+> +    ksft_eq(shaper, {'ifindex': cfg.ifindex,
+> +                     'parent': {'scope': 'netdev'},
+> +                     'handle': {'scope': 'queue', 'id': 0},
+> +                     'weight': 1})
+> +    shaper = nl_shaper.get({'ifindex': cfg.ifindex,
+> +                            'handle': {'scope': 'node', 'id': node_id}})
+> +    ksft_eq(shaper, {'ifindex': cfg.ifindex,
+> +                     'handle': {'scope': 'node', 'id': node_id},
+> +                     'parent': {'scope': 'netdev'},
+> +                     'metric': 'bps',
+> +                     'bw-max': 10000})
+
+[Severity: Medium]
+Should the selftest treat this state as the expected result? In the core,
+it looks partly committed and internally inconsistent:
+
+net_shaper_nl_delete_doit()
+  net_shaper_pre_del_node()
+    __net_shaper_group(update_node = false)   <- Q committed under netdev
+  __net_shaper_delete()
+    ops->delete() -> nsim_shaper_del() returns -EINVAL
+
+net/shaper/shaper.c:__net_shaper_delete() {
+    ...
+	ret = ops->delete(binding, &handle, extack);
+	if (ret < 0)
+		return ret;
+
+	xa_erase(&hierarchy->shapers, net_shaper_handle_to_index(&handle));
+    ...
+}
+
+Nothing on the pre-delete path decrements N->leaves, because it assumes N
+is about to be erased. Only net_shaper_nl_group_doit() fixes up old
+parents, through its --tmp->leaves loop.
+
+So after the failed delete, N stays in the hierarchy with no children but
+with leaves == 1. Normally the core never keeps a childless node, because
+__net_shaper_delete() removes the parent on !--shaper->leaves.
+
+The stale counter also carries forward. net_shaper_parse_info() copies the
+stored shaper (*shaper = *old). Grouping a queue back into N by id would
+then give N->leaves == 2, and deleting that queue only drops it to 1. N
+would never be removed automatically. The leaves-based cleanup in
+net_shaper_set_real_num_tx_queues() would miss it too.
+
+The retry at the end of this test re-enters net_shaper_pre_del_node()
+with shaper->leaves == 1, so this early return is skipped:
+
+	if (!shaper->leaves)
+		return 0;
+
+The xa_for_each() loop then finds no children. __net_shaper_group() then
+calls ops->group() with leaves_count == 0. netdevsim accepts that, but
+would a real driver?
+
+The test only compares netlink-visible fields, so it cannot see the stale
+leaves counter. Suppose the core is later changed to make node delete
+atomic, either by deferring the reparent until ops->delete succeeds or by
+rolling it back. This test would then start failing.
+
+The accounting gap in net/shaper/shaper.c looks older than this patch.
+Would it be better to describe this as a core issue rather than the
+expected contract? That applies both here and in the commit message:
+
+  "A node delete has already reparented its leaves by then, so the
+  leaves move and the node stays."
+
+> +
+> +    # Clearing the knob lets a retry remove the node the failed delete left.
+> +    _write_shaper_fail_knob(knob, False)
+> +    nl_shaper.delete({'ifindex': cfg.ifindex,
+> +                      'handle': {'scope': 'node', 'id': node_id}})
+> +    nl_shaper.delete({'ifindex': cfg.ifindex,
+> +                      'handle': {'scope': 'queue', 'id': 0}})
+> +    ksft_eq(_dump_shapers(cfg, nl_shaper), baseline)
+
+[ ... ]
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207082349.1017115-1-chenguang.zhao%40linux.dev
