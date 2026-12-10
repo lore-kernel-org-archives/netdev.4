@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888619;
-	b=A/FxYjSgPdNbK/k5hPP9nNUF4oVI0AFj+6UKf1m27Z/AUQXAlcEn/UwRlEQtZzto4ieg
-	 O7QvW32bokogxOoWYz/yhXPbnZ1QXBt/c9xLi95y6iLLQZvfTmfTTvDcRcajMvI6yFJiF
-	 i0bKdSSeDHeC7X6NLkg4cWyEXmJM9cAAPqMKg1DGw4FAIphZWyf5tq/nrxgrakeJmYqRa
-	 T6yZtp1Yhq14El7oUWjsR4oNBNJOJCaDmUDHN3uBYw3HzMzy7HaDngKYrpL8zJSzG+USR
-	 wA2JUomfdqVZiY2+CsNQoMikck7DEjiLFSRMEG0c8SoZHiFNXGU4EzvNr5sCnHdaZ9w==
+	t=1796888628;
+	b=OBcCIyL1v7Xi1FkVqGQNszaxnwU9c+sGKIjdtkQwEtG+SxR9sLmYJ7kmPQTj0fCnaAry
+	 y6W+zCm4XDCTbJtsAE3JTI7o5iDcqRkE5IGvX446DtFaI+j7oLDwBI6CWcr5c/EmH2nkE
+	 ggTWOBCnwm8nK/qlyQP2WPBLuqtkcUycpAoD+I9ORFRrNGqFHNKSxf+z+Z8RuVc6IUK+K
+	 2mS2ee9Ndh33IKztsJmgQtW12FlpChvSKaOIl7YR1vRQbZXYlQUqJpeMM/sWM88iN/c4Z
+	 1UAd3220dWC1zGmBsz0WpxI7KL7u/jWv5U7q1Jj2do59okE+9kMKYg9GVv8l8qBYgHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888628;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AuUB8gOLPb3dXw9wjHxDQ1sZNcfQzxMy5/Uw6V8dKS0=;
-	b=OVHlzgAG4qugTxc2szTiww2esp+3kcb/VUwxHovgym4afzpgaz+SwVnDDlvPmL4E+uhO
-	 qonGwmpuHhiEFAYV83xUqWin6gYtJCyrBK4qgvzaDAL3kZTdT2IZ32YQscaRJA1OK5Bee
-	 LrKd8aYPMpzk5pbFLrTGWA6RZFsDW99W3N6YFYFStsTISzD/6ickPeSUv8Olys7DIEJOj
-	 Gsg7Akwix8jyHcL8+natA10dTRR7hQk44UvC6raj00+I+lx+vM23sxZwoj97IXJ0i4Jwe
-	 7tdeFmsJJY8M/Oh/BmIgCS54X2zoCasSMqqvQshjFiXMg/k4SkwXnF05mDwAF3dg29w==
+	bh=E3Wkv/uTkffViWaH9SeP4Yk8ViCSBHNg2VHrqZxcsbM=;
+	b=DdDeSNs2O3EBwYmjnplYfybkvE8ByUq6aaEhrvmxxGRmIehrQG6spCNLoH8rjEJo/maq
+	 aJmnntq2ANe199HM2oLqX5Y7FG1SYgb6BA+3DUvjyCtjZDNJ7VO7LoSG6t5ztUQk7OMR2
+	 Awx7cuJn8Rx/Toc2AnDAkxec2XY9TZPW2+7d+ZhBDGuGFZDJOYWDQ6ILH/iWRKkEFfP7+
+	 su95Uu0k5iOqszy+WYBVgk3mLIdZRzYPRJn6AnU9kNcWxrOSfDpD49VwiTxF7hml0Yz5V
+	 76oktH+HeAeMijag7FkIxy/QhKXiK1a8Wb7QPu1+QIl+ih+jYSjKWkoIqFOgOl4PcHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=bO3YbpKV;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82200606A339;
-	Thu, 10 Dec 2026 07:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82200606A339
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=q1hqOs1A;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45418606A32E;
+	Thu, 10 Dec 2026 07:43:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45418606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=bO3YbpKV
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=q1hqOs1A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=bO3YbpKVWwjPLTBSzFgzN2Rg/NQCLChUL/745HUbwqRhmy4CPNP/SO63NLjiUMgzZGm2TcezTJjUO
-	 GFhQaqAuj8kDPDcXPyAhq4/GLBkDSwg+829RALuMrwxbI6GiQ8H0a/SfoVEUSjJ10AbWhW1YI+BsNt
-	 +W11RGJE1aUgNjWs=
+	b=q1hqOs1AK/hrR+4FjW/tu4b+ZTlME/7Lul5poNYmPxrgs8naRcFcFVTqetQaGICQR1rbHcrm9r/Nn
+	 AQldNEV1A8RANh6byE7pmCSo/iAJwmTkHz/KYw8qcEH/buTcaxZUjTjAJwBBT/54xO0R2x5Put1p/9
+	 8/9OK/e0sXh5vaOY=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1a58268f0-79d2b;
-	Thu, 10 Dec 2026 15:43:34 +0800 (CST)
-X-RM-TRANSID:2ee86b1a58268f0-79d2b
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1a582869b-15a38;
+	Thu, 10 Dec 2026 15:43:38 +0800 (CST)
+X-RM-TRANSID:2ee26b1a582869b-15a38
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from  (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1a5805f7f-7a410;
-	Thu, 10 Dec 2026 15:43:34 +0800 (CST)
-X-RM-TRANSID:2ee96b1a5805f7f-7a410
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1a5805f7f-7a41c;
+	Thu, 10 Dec 2026 15:43:38 +0800 (CST)
+X-RM-TRANSID:2ee96b1a5805f7f-7a41c
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -62,9 +62,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alice Mikityanska <alice.kernel@fastmail.im>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 1/2] sit: use gro_cells on receive
-Date: Wed,  9 Dec 2026 23:42:59 -0800
-Message-ID: <20261210074300.10401-2-yanhaishuang@cmss.chinamobile.com>
+Subject: [PATCH net-next 2/2] selftests: net: big_tcp_tunnels: run sit with checksum offload off
+Date: Wed,  9 Dec 2026 23:43:00 -0800
+Message-ID: <20261210074300.10401-3-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
 References: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
@@ -79,59 +79,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ipip6_rcv() calls netif_rx() and sit never initializes
-tunnel->gro_cells, so unlike ipip, gre and ip6_tunnel, sit does not
-aggregate received packets when the underlay did no GRO (e.g. veth).
+sit was skipped with checksum offload off because it did not use
+gro_cells on receive, so no packet larger than the MTU was seen there.
+Now that it does, run it like the other tunnels.
 
-Initialize gro_cells and use gro_cells_receive() in ipip6_rcv().
-sit_tunnel_rcv() already uses them through ip_tunnel_rcv().
-
-Found with big_tcp_tunnels.sh, which saw no packet larger than 1500
-bytes on sit. Tested with iperf3 between two netns over veth (sender
-GSO off, receiver GRO off): IPv6 over sit goes from 17.9 to 26.7 Gbit/s,
-IPv4 over sit from 17.8 to 26.2 Gbit/s.
-
-Link: https://lore.kernel.org/netdev/20261125161807.88675-1-yanhaishuang@cmss.chinamobile.com/
 Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- net/ipv6/sit.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/big_tcp_tunnels.sh | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index 3617f2bb4cd2..2b2148ba9945 100644
---- a/net/ipv6/sit.c
-+++ b/net/ipv6/sit.c
-@@ -787,7 +787,7 @@ static int ipip6_rcv(struct sk_buff *skb)
+diff --git a/tools/testing/selftests/net/big_tcp_tunnels.sh b/tools/testing/selftests/net/big_tcp_tunnels.sh
+index 1e8387fce993..d5347c95de19 100755
+--- a/tools/testing/selftests/net/big_tcp_tunnels.sh
++++ b/tools/testing/selftests/net/big_tcp_tunnels.sh
+@@ -341,11 +341,6 @@ run_ip_tunnel() {
+ 	local csum_offload
  
- 		dev_sw_netstats_rx_add(tunnel->dev, skb->len);
- 
--		netif_rx(skb);
-+		gro_cells_receive(&tunnel->gro_cells, skb);
- 
- 		return 0;
- 	}
-@@ -1549,6 +1549,7 @@ static void ipip6_dev_free(struct net_device *dev)
- 	parms = rcu_dereference_protected(tunnel->sit_parms, 1);
- 	RCU_INIT_POINTER(tunnel->sit_parms, NULL);
- 	kfree(parms);
-+	gro_cells_destroy(&tunnel->gro_cells);
- 	if (tunnel->dst_cache.cache) {
- 		dst_cache_destroy(&tunnel->dst_cache);
- 		tunnel->dst_cache.cache = NULL;
-@@ -1602,6 +1603,13 @@ static int ipip6_tunnel_init(struct net_device *dev)
- 	if (err)
- 		return err;
- 
-+	err = gro_cells_init(&tunnel->gro_cells, dev);
-+	if (err) {
-+		dst_cache_destroy(&tunnel->dst_cache);
-+		tunnel->dst_cache.cache = NULL;
-+		return err;
-+	}
-+
- 	netdev_hold(dev, &tunnel->dev_tracker, GFP_KERNEL);
- 	netdev_lockdep_set_classes(dev);
- 	return 0;
+ 	for csum_offload in on off; do
+-		# sit does not use gro_cells on receive, so with software GSO
+-		# on the sender there is nothing big to receive.
+-		if [ "$1" = sit ] && [ "$csum_offload" = off ]; then
+-			continue
+-		fi
+ 		setup_tunnel "$1" "$2" "$csum_offload" "$3" "$4" || exit "$?"
+ 		do_test "$2" "$3" "$csum_offload" || exit "$?"
+ 		cleanup_tunnel "$2" "$4"
 -- 
 2.43.0
 
