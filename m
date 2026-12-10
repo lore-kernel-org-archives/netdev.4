@@ -1,127 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934254;
-	b=IUORUlIW7VGdPqJFTMNddGdOv6eae7iJtW2BkjIUDW9BPOJO+b99Oort0eXkNbjZNqHu
-	 DEREQC2gaTCQeY6AkBuWwzbp4wIDlIse8XS555/AZfpNjurRaQBGnzGqVwCXJ2lWBxgeh
-	 pfBV/Q+tkBDiIST8gevf1BytLH9QlWpXPhngC31rQnQIfQsVIUbRS10IS2sIhUkq6eGCE
-	 8L4kZd5lNSWU3yr+TUJKWADNfrqDk+LTzV3o1I3IpsRG5p8dAM8AF2GOwuDRz+FbwEeJE
-	 C0cad3A/GLn1Xf+Zp/y1VfHsiItI8fk0FGmAPQbWnt9EKwn7AiA5CEv/EkvyihrhPWQ==
+	t=1796934452;
+	b=21oSPHt3Ts6LnJbyf/SrEFBhgW0n7UTvoxqPpc22ft1AG+7grZBEaYpCWvGBO2KOejqY
+	 YBK/ig1gIVathETGtdG4MfE5Lp6GdgX8aPDgqCj6CVkclEA2XH7uxj1SueRgOC0zzwJiD
+	 4PJNpug5N+WgJ7VjZfpS7K1uxcD7sntFdOQrYspEyQOEx7QkygW9q3xrKBvyLzVDVi30M
+	 wW0urxQKsgD53aPaGOFpOgt299TPCfyAIpToVJ6rgzgjbf3pv4S5A5FzZg1CIgXLa3zDW
+	 H/JWHnxOZFZt0i68aeY8/vZd8fsrvG9RaiPk82PCAEwWzsdOjrMgGDlrG8DmR3MRy8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934254;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934452;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
 	 In-Reply-To;
-	bh=xNau6CZ5OxDn7G/EU0r0FcJa0rMb8JEertZKiVqwzYs=;
-	b=CVvHr8hZns8CMgnovrCPKhn5zAhE+9Gg1qmCRJc1ezaffWGJQboeWQto4lmK6J3Syms2
-	 coNTzKl5iIOcrHyFhazjlHXpI7BUrZnTvnxfS0swGM70IDgt1lDheRfD+hrh5FS3lNDbI
-	 ep1kPtS3rH7561ZK1bSn2UAGMkuSNNoqsgCTlbPlDXtbAI6b3+9DFkEUd+qFg7OOBcTrP
-	 /mWpXhg/qRM1+31YkA7iY5UtmVa4NcD7/a7ueh1seMN6AYCEZ8HynsOZG/TiOPkbEBmaN
-	 7N+cnhBmAiAq/x37W39irdmuVwd3mNV9yr0ULftOJr+KwrLotXMnu1/jFV+a7g/Pt6Q==
+	bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
+	b=PmwNWpsyL5xZBWhFe9V1LTvDudIvifOCYX4WjEGZKjYyZlEUEx4d73ByGQ918r2MyYC7
+	 QMBQmWqxqdQZS08I1+fVr5KwQjRl04gTDTOeObDli/2BKf99j+xSoUEE47rM8Exl+PS0q
+	 RHLzp8uYP5ODTKWe+bOy+lmWhGoIUjnpqNW9JR26jr7m7nXwV3DqPn+O5qZyedZDQi7fL
+	 1iSegVXFCEywBMxnOUZIJmRVbC1ObSbwKzaudkZBIDBgj2Jf6iCcxHPbOu0oFyu0ZLjFa
+	 DVEe9HJ5OV18vaFDm7FaI7CSDPqOMHYT/UxkhtjvgHZ62Su4aId2DoVV+4Mn/MdkZCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=59XYBWkZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="i/xT94Bm";
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Ls/rYvp5";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ndhilkrr;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6060C606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6060C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D985C606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:27:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D985C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=59XYBWkZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=i/xT94Bm
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id BF42B1D002F5
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:24:12 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 15:24:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796934251;
-	 x=1797020651; bh=xNau6CZ5OxDn7G/EU0r0FcJa0rMb8JEertZKiVqwzYs=; b=
-	59XYBWkZ8LjgRPW6NEvO1yUzIM66nMtl35z9cA6WX4AUIMNrOes/nlaKEeITkKK1
-	hdFver7fzTinLdfqPmldtGzsqrMl1EBTC/UfeK7UTqKVbW+HDoVJ7m4w21fwb6rK
-	3fqckmgcqN4CLB0dRACO7v/F1gBvlZZEtD/vdp4qhpd2fwp85gCDgj5250sVWKc8
-	fl8e1ow5oMQqU+PCAi8kiHlMd3luJdt0KQk3W2MXlZsh4XDprbIpterFP3zRlfuz
-	yvpdLvfEY3PzmS9uHM3YQJNnJ/K6SqQ1Vc1VEz7Q6b/CDT5J9OAbATBufvuDeT0h
-	QN3XD0+cm5Czf61MMBAa6w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796934251; x=
-	1797020651; bh=xNau6CZ5OxDn7G/EU0r0FcJa0rMb8JEertZKiVqwzYs=; b=i
-	/xT94BmilklD+kVT3LR+GAQiFxPSep7mRQ7BQNH4FFaY4vwHyAuui3CH2IpXMWAx
-	1Y+4BJZymqlvdd01kJ7LRoTkLo5juZgz+kxspDbw44dda6DNkStN/xH6i5nHUipr
-	s8RjQJIvbFgczPlpG2Nq3yculEWXt9J/C+VmwZtVTjCxzfYy6R2JtiU/gozrPr+k
-	hCszPxBfJN+WISx3eD0S+84OS9I3zFKCUqy5QJ6VAYk031cOL/cMSPe5n9GKjkcM
-	uG5V9qNsGyaY2Z2ndTna7LFvHGp5DfcK61ojoMJ7mlKC+jkKO2NDVDECBnGybyEW
-	LbpKSGKK9Coxw2oVrCmhw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796934251; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:1qKNbftyr0FGXNtBZ5/YEPCKCl5P1m3+2XP1s2mL3nDAsiX
-	n+TdqtZdHsiYECXd579kAxRBT4rnbnOKQV4OkVpG8pKGuke0beoMhYinxjLUayQG
-	OmIlNikedJaMouWTI7XEZMZm+ZJTVoQU7lqT3oOkYZ1TOpwPoABNRSPr2NiYkD9j
-	57dTzNZMaS54MTqTPtZ8aqCNSD+hRF54HJIN5oQ1Eg9UYZkFQfUei8ETI2TU8PaJ
-	xv5+w1FKFcr8RqDIX2jqkNKD6Lc4ainnAYVrPgUYmVtVchsEk6uvryk/OVo1mDvW
-	PIzK/VTsWrcR4X4k7qzcQIr67099xX+vnqSjq6Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:AnSk6ucKFK5Jg/50lx/CEv61ho1hRvSNJwSdyckDuag=:6FbyuWkSqYteDfF4PHr3ODcp523h/iWkr13Sp2Keg0g=;
-X-ME-Sender: <xms:agoba4YyqfLdCqGzhlsTQc9FlDDJEsCU4ty6ojXakpOreSVwTo8aQw>
-    <xme:agoba9z7K6SVeIYpLhgH16wjXHi3UDRBCYErUmiln-4WBexWvE2gZbrNWZjGPqe5h
-    icptax4uYT_Wxnocgp-6NfZxEoKooXkIXiW_wFaziP47mJuXGACRXW6>
-X-ME-Received: <xmr:agoba5GEmA4SLvg9V0lq6RFOHRJNKA2PAyB_qex2gRAD86EHonyvZ6aMeYYjJQut3M-NE3BXd5trfoJbWwj9g5g0A2PaKKM>
-X-ME-Proxy-Cause: dmFkZTGLnMFkUxZCdHyJqQVFqnjwtyIR6CYEDtaKh8m6sSrD6fR7ajJD0Xg/O5cBGBFU0f
-    pRzjLKGWp9tY5hdHNm0fqSq+Ohj9zGYQt6uLH20NVIIYgd6+yXKze5xiIiLeFRm5ycoxk1
-    IvOABiNmrCwSfwMhMejgP2xP0mXgGufX8D643jBZSMO4/OiTKIL22q1fYvnXaQfve0xidt
-    krGD36q7wHovJ131YSYREpM2jQXuy6xGqcrtGELHCHnRnZUGxsQFbTpp3FYve52vA6pYxj
-    rcmaozD1Bfyv/6cRRmvbdt3AmQWHBTuJAbV9WvqPXwY6xwkQAdiH9jZCV84A0PEW3Bwpb6
-    sZsjlhJesteRMolDn2jIzkB3O24K6FO2sa3JXm0CtyzeA5tjaePwV/vJd6qhX9QcesiLY6
-    F1+bzjAGx6wWtNIr/xTCeXp/I6wbPa9RQmZjoNlEaKciypD7leQrzC9Pp9GPhhiowdbPJq
-    g+P0f/QyCpNHv9/ETqwdlAPvAK5WtODIqrUQ8z498pr3fQV+zrPC0+Ig+03/nPDW86K2+T
-    jkUMmC/96NQB4XVZnwr4Hr7EM/qjrmsMko2DLKJY6OdHrDTphYEWkck0qa8mQP6M2rdRS2
-    3GkjRoux1io+qphc+V4F7f+yYvsWZjfFfZPuyuq00zoLK0yek1B5xd05VliQ
-X-ME-Proxy: <xmx:agoba9zbHU34WFHKGfDTZ2hy4XhWyt-1mgoJwsBSq_8q-8rjrBp3Yw>
-    <xmx:agoba8NJObQIEANIPvBu7tzPqsAmFpIG4y_w7He0txgQBLcb83_Yjg>
-    <xmx:agobazYNGIKoYfmIYN0zYJ_hJXuRq5CmkJyLyQX8JgnJZWckEYsedQ>
-    <xmx:agobazCUx2I__ncFZdQRP2AAwySYfQQgie55ByNjViquATKmGIWEAA>
-    <xmx:awoba7a26wMdadzu3Um-ptlA5HmFnR1ckJOPg-zLZnlMgPU8s3x7MWNq>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 15:24:09 -0500 (EST)
-Date: Thu, 10 Dec 2026 21:24:07 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Claudiu Beznea <claudiu.beznea@kernel.org>
-Cc: paul@pbarker.dev, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com,
-	sergei.shtylyov@cogentembedded.com, mitsuhiro.kimura.kc@renesas.com,
-	claudiu.beznea@tuxon.dev, netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before
- freeing the rings
-Message-ID: <20261210202407.GA2981378@ragnatech.se>
-References: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ls/rYvp5;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ndhilkrr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796934450;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
+	b=Ls/rYvp5xTUhrMRrntFKNWq8zvFP368Jnnp8Lb8qGm0mQkR/DoGKvfveT3hrPXo2NC75gR
+	AyiZBnWIY1tZYzp9SEhSWyEoUgGyE79vhhDRUl0ySLugTCyvWdKeLvBUCdjihf6YrnzLb2
+	XXgUIFgTPSUyWKM9Y6yqgacshsdKFx8=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-169-q98FBfrwM96niv8Nl-syfA-1; Thu, 10 Dec 2026 20:27:28 +0000
+X-MC-Unique: q98FBfrwM96niv8Nl-syfA-1
+X-Mimecast-MFC-AGG-ID: q98FBfrwM96niv8Nl-syfA_1796934448
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc1a133e70so9319705e9.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:27:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796934447; x=1797539247; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
+        b=ndhilkrr9YIlCtPh3PFzNCYbTnkHamsy+K+yH/rAb28EDPE6SnU4cnc6Kg6BJn+3to
+         exxODrJ4CzEC0I7D/lFDvWjnErR7KHA9Yj2soHgxHqTnM3V+eqKLEEJNWAHgCTdf+/qn
+         3oO0t+eGwBApaFGk6xTOsrEadDthh0daWY+jSUZ2kG0QdkUO9sRP1yQzmizkEmxpKn8t
+         SzY5bVpNW21LL1fS41R6nrjGIfTEbwPhUpI9/ZFmUBijI1mpTU3CmYBA0fk0KNWDAJfR
+         bCYWM4ijm63XrtEiqY5oevGrHCnydKyOvx6SrlaVlOx7vd2c19Ps4xBawJMngxzxlG2p
+         VqSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796934447; x=1797539247;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jz+lVEwLxczhuOE+5SX8rUPC1te5GB9cwIcpCiHFp1c=;
+        b=j950oiPy6w9leUMU+/f4Dw/QsDhRADKtWk+/LtPUr0Hmulo3SiuIFyZzO/Jod1MRJ8
+         82Vs3xQ+Gj8qktiK0kPpfdjGX7o47ijAZvehqi+Xx8L7aGFmpzWl9Y1IRZkkrdH15e5K
+         i1+uw0w6LvUorS7AF1aiqCSHtWaxTi9m1wISON0UjbD5ZUNTIXmAuKNZ7QjfsKEFQ9qz
+         8YjHazPimfpwBUB9RkWu0Th7cV7nQuwMIPIvriR2zC8rY3tEUlZ2sZS2iIrpEpBgkR61
+         o2twUxUJs+ZDRJIBaPUJOJqV+yq2Jnl8+ISk+pX5s4FKEKexxrFs2+CoZhNSOWoczIoQ
+         g3MQ==
+X-Forwarded-Encrypted: i=1; AL+hErHv+mMj6YdvMby9Lk/Wi0XSbw4/r6dZb6cGRr4lbgzTLDLGUCROuCumPiqNddDjoy9HLN1unI4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9p1GwZ32dsyMXuMFCdtooueosQSnXm+CZ4cptRcHnkhI5AJ8uH
+	sWtszqiv2g28zHgagysjVF5rDH5p5Jrj1FCGnSINM52Df76eI/3Ua0Et9iYgtyx1LdkAzoED7gG
+	hD4Gq4ALYMgw2lwlK833kRin3BOuuFF/+Sprw3/kojukbdrNwKTunXJR+jCJcKABdXg==
+X-Gm-Gg: AZFdTZfSsgkIRm01HCKWSq7GFJPN02Qpoey3/C7+UqvjoFPx4sPfzNNrDSQfuW2WYqF
+	guoaltGp/QaxiHXdZIC7POjI31C9F9LNAQvS+D49g/jqWSfhnkfO8ZExXg5rMEhNmEe61Lnpfok
+	JBG9uVrD5p1lkoCnA1ev8RTpub3/e7ZitJd6DMqNZIftJmUx+0NXcjxn5M7Q07gi45jW31dqvOb
+	HvvU2RrIuBjr5ihP028ULtwUvRqnJOAgq9Fn0zjYR/r7sFgOsOfZNp7GvgKsGkRCQVxfOjCeEVf
+	96mzrdLjDodg1G9AC+sr9WYTDoaON7omH3cemdGCCZCr/n/c6FlLHBjR7Ekavs0pqwYt8haB4FH
+	7vOZ7Q0vV/c9ibyfUvj2sEhX1CPbLnTK8X73Y4TfVhPpC3D9TpQv9XIJMJ48wyBOtYUalpw+LSu
+	QfmKOa3Yutb8nBdBRlHUp28k0aMEFDxJM=
+X-Received: by 2002:a05:600c:c089:b0:4bc:2614:89bb with SMTP id 5b1f17b1804b1-4bc286eaebbmr3378375e9.17.1796934447636;
+        Thu, 10 Dec 2026 12:27:27 -0800 (PST)
+X-Received: by 2002:a05:600c:c089:b0:4bc:2614:89bb with SMTP id 5b1f17b1804b1-4bc286eaebbmr3378065e9.17.1796934447297;
+        Thu, 10 Dec 2026 12:27:27 -0800 (PST)
+Received: from localhost (p200300cc9f174ae238c68dc9ccaa50ae.dip0.t-ipconnect.de. [2003:cc:9f17:4ae2:38c6:8dc9:ccaa:50ae])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28897d8asm3233315e9.10.2026.12.10.12.27.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 12:27:26 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -130,136 +108,144 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 21:27:25 +0100
+Message-Id: <DNHC3JWN8X4D.IM017E0JYIB3@redhat.com>
+Subject: Re: [PATCH net] selftests: hsr: allow expected duplicates in the
+ clean link tests
+From: "Felix Maurer" <fmaurer@redhat.com>
+To: <caoping@cmss.chinamobile.com>, <fmaurer@redhat.com>, <kuba@kernel.org>
+Cc: <pabeni@redhat.com>, <shuah@kernel.org>, <netdev@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261209033838.3628193-1-caoping@cmss.chinamobile.com>
+In-Reply-To: <20261209033838.3628193-1-caoping@cmss.chinamobile.com>
 
-Hi Claudiu,
+Hi Caoping,
 
-Thanks for your work, and nice catch and persistence producing this ;-)
+Thanks for sending this patch. I have seen occasional duplicates in
+these tests recently, especially on architectures other than x86 because
+the whole thing is timing related. I'm not sure that your fix is the
+right thing to do, though; please see my comments inline.
 
-On 2026-12-08 12:53:19 +0200, Claudiu Beznea wrote:
-> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-> 
-> Testing suspend to RAM on RZ/G3S with an SSH connection active led to a
-> crash once (see the stack trace above). The crash was later reproduced
-> by running suspend/resume in a loop with an iperf3 server running and
-> an SSH connection active; it took ~2 hours of testing to reproduce it.
-> 
-> ravb_suspend() calls ravb_close() directly, without going through
-> dev_close(), so the qdisc stays active while the device is closed.
-> 
-> ravb_close() stops the TX queues at the beginning, but ravb_poll()
-> unconditionally wakes up the TX queue it serves through
-> netif_wake_subqueue(). If a NAPI poll runs after the queues were stopped
-> but before napi_disable(), the queue is woken up again. A packet sent
-> afterwards (e.g. a TCP ACK from the delayed ACK timer) then reaches
-> ravb_start_xmit() after ravb_ring_free() has freed the TX rings, leading
-> to a NULL pointer dereference on priv->tx_skb[q]:
-> 
-> Call trace:
->  ravb_start_xmit+0xb4/0x7b4 (P)
->  dev_hard_start_xmit+0x90/0x140
->  sch_direct_xmit+0xe8/0x31c
->  __dev_queue_xmit+0x414/0xe34
->  ip_finish_output2+0x430/0x574
->  __ip_finish_output+0xac/0x184
->  ip_finish_output+0x34/0x120
->  ip_output+0x6c/0x108
->  __ip_queue_xmit+0x168/0x41c
->  ip_queue_xmit+0x14/0x20
->  __tcp_transmit_skb+0x540/0xe34
->  __tcp_send_ack.part.0+0xe0/0x174
->  tcp_send_ack+0x28/0x38
->  tcp_delack_timer_handler+0x9c/0x108
->  tcp_delack_timer+0x14c/0x198
->  call_timer_fn.constprop.0+0x24/0x80
->  expire_timers+0xa0/0xd8
->  run_timer_base+0x124/0x144
->  run_timer_softirq+0x1c/0x44
->  handle_softirqs+0x144/0x2c0
->  __do_softirq+0x14/0x20
->  ____do_softirq+0x10/0x1c
->  call_on_irq_stack+0x30/0x48
->  do_softirq_own_stack+0x1c/0x28
->  __irq_exit_rcu+0xa8/0x118
->  irq_exit_rcu+0x10/0x1c
->  el1_interrupt+0x40/0x60
->  el1h_64_irq_handler+0x18/0x24
->  el1h_64_irq+0x78/0x7c
->  console_flush_one_record+0x2cc/0x390 (P)
->  console_unlock+0x7c/0x150
->  vprintk_emit+0x210/0x2a4
->  dev_printk_emit+0x90/0xbc
->  __dev_printk+0x3c/0x88
->  _dev_info+0x60/0x88
->  dpm_run_callback.constprop.0+0x64/0x134
->  device_suspend+0x148/0x464
->  dpm_suspend+0x160/0x280
->  dpm_suspend_start+0x74/0x7c
->  suspend_devices_and_enter+0x70/0x764
->  pm_suspend+0x1f8/0x2c4
->  state_store+0x8c/0x110
->  kobj_attr_store+0x18/0x2c
->  sysfs_kf_write+0x7c/0x94
->  kernfs_fop_write_iter+0x134/0x1cc
->  vfs_write+0x358/0x414
->  ksys_write+0x68/0xfc
->  __arm64_sys_write+0x18/0x24
->  invoke_syscall+0x54/0x10c
->  el0_svc_common.constprop.0+0xc0/0xe0
->  do_el0_svc+0x1c/0x28
->  el0_svc+0x30/0x198
->  el0t_64_sync_handler+0xa0/0xe4
->  el0t_64_sync+0x198/0x19c
->  Code: f945b2c0 1ac20869 1b028d29 1ad30921 (f821781a)
->  ---[ end trace 0000000000000000 ]---
->  Kernel panic - not syncing: Oops: Fatal exception in interrupt
->  Kernel Offset: disabled
->  CPU features: 0x0,80000000,00800050,02300a02,0800e21b
->  Memory Limit: none
->  ---[ end Kernel panic - not syncing: Oops: Fatal exception in interrupt ]---
-> 
-> The TX timeout work cannot restart the queues in this window, as it
-> requires rtnl_lock(), which is held by all callers of ravb_close().
-> 
-> Call netif_tx_disable() after NAPI is disabled and the TX timeout work is
-> cancelled, so that the TX queues are stopped synchronously with any
-> in-flight transmission and cannot be woken up anymore before the rings are
-> freed.
-> 
-> The fix was tested by running suspend/resume in a loop for ~17 hours,
-> with an iperf3 server running and an SSH connection active.
-> 
-> Fixes: c156633f1353 ("Renesas Ethernet AVB driver proper")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+On Wed Dec 9, 2026 at 4:38 AM CET, caoping wrote:
+> From: caoping <caoping@cmss.chinamobile.com>
+>
+> test_clean() and test_cut_link() run a 400 packet ping at a 10ms
+> interval, so the measurement spans four seconds.
+>
+> The duplicate detection records seen sequence numbers in blocks selected
+> by seq_nr >> HSR_SEQ_BLOCK_SHIFT (hsr_framereg.h). A block is stamped
+> when it is created and is not refreshed while the block stays in use, so
+> a block whose sequence range is not touched for HSR_ENTRY_FORGET_TIME
+> (400ms, hsr_main.h) is dropped on the next lookup and its whole range
+> counts as unseen again.
 
-Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+No, this is not the reason for the observed duplicates. The range in the
+block is touched all the time during the test. The problem is that the
+with the packet pacing in the test (1 packet every 10ms) the timestamp
+of a block (64 sequence numbers) expires while there are still sequence
+numbers for this block arriving. All sequence numbers of a block only
+arrive after 64 * 10ms =3D 640ms.
 
+When we're close to the expiry time of the block and if one duplicate
+arrives / is processed before the block expires and the other one after
+the block expired (leading to a new block), both duplicates are
+accepted.
+
+Apparently such timing occurs more frequently on some architectures than
+on others.
+
+> Increasing sequence numbers keep creating new
+> blocks, so over a four second run a frame that is retransmitted by HSR on
+> the second path can land in a range whose block was already recycled and
+> be delivered twice.
+
+This is also not correct. The test doesn't touch a sufficient number of
+blocks to start recycling them. The issue is the expiration of the
+block.
+
+> The duplicate discard algorithm of IEC 62439-3 is allowed to accept an
+> occasional duplicate, so this is expected behaviour and says nothing
+> about link health.
+
+I think that under perfect conditions we should be careful to accept too
+many duplicates. I agree that some may be okay but always accepting 10%
+duplicates doesn't sound optimal to me.
+
+I have two other ideas: 1) we could just send at a faster pace (e.g.,
+5ms) which would make the block expiry not an issue anymore because all
+sequence numbers of a block arrive in less than the ENTRY_FORGET_TIME;
+or 2) try a pace so that the ENTRY_FORGET_TIME isn't a multiple of the
+pace.
+
+What's your thought on that?
+
+> Both tests pass accepted_dups=3D0, so a single such frame makes them fail=
+.
+> The shorter pings in hsr_ping.sh and prp_ping.sh cover one second, never
+> cross an expiry boundary, and do not fail.
+>
+> On the netdev CI the failure rate was 7 of 192 runs, all of them in these
+> two tests: six on test_clean() (HSRv0 twice, HSRv1, PRP) and one on
+> test_cut_link() with PRP. Running the test locally on a 7.4.0-rc5 based
+> kernel failed 2 of 13 times, with one and two duplicate frames. The
+> packet loss tests use accepted_dups=3D40 and never failed in the same 192
+> runs.
+>
+> Use the same 40 frame margin as the packet loss tests. This was checked
+> to still catch real faults: with both slave links of the source node
+> forced down before the run, test_cut_link() fails with
+> "Unexpected packet loss (100%)".
+
+This is testing a very different property. Just because 100% packet loss
+on both links is found by the test, it's not automatically good for
+testing the behavior in regards to accepted duplicates.
+
+> Signed-off-by: Caoping <caoping@cmss.chinamobile.com>
 > ---
->  drivers/net/ethernet/renesas/ravb_main.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8..89ee2baf145c 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -2386,6 +2386,8 @@ static int ravb_close(struct net_device *ndev)
->  		napi_disable(&priv->napi[RAVB_NC]);
->  	napi_disable(&priv->napi[RAVB_BE]);
->  
-> +	netif_tx_disable(ndev);
-> +
->  	/* Free all the skb's in the RX queue and the DMA buffers. */
->  	ravb_ring_free(ndev, RAVB_BE);
->  	if (info->nc_queues)
-> -- 
-> 2.43.0
-> 
+>  tools/testing/selftests/net/hsr/link_faults.sh | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
+>
+> diff --git a/tools/testing/selftests/net/hsr/link_faults.sh b/tools/testi=
+ng/selftests/net/hsr/link_faults.sh
+> index be526281571c..90af82040314 100755
+> --- a/tools/testing/selftests/net/hsr/link_faults.sh
+> +++ b/tools/testing/selftests/net/hsr/link_faults.sh
+> @@ -214,7 +214,12 @@ test_clean()
+>  		return
+>  	fi
+>
+> -	check_ping "$node1" "100.64.0.2" 0
+> +	# check_ping() sends 400 frames at a 10ms interval. Sequence numbers
+> +	# advance fast enough to recycle detection blocks, and a frame that
+> +	# arrives after its block expired can be delivered twice. That is
+> +	# expected for HSR and PRP, so allow the same margin as the packet
+> +	# loss tests.
+> +	check_ping "$node1" "100.64.0.2" 40
 
--- 
-Kind Regards,
-Niklas Söderlund
+The comment is inaccurate (see above). But in any case: please do not
+add description of implementation details far apart from the
+implementation. This comment is almost guaranteed to go out of sync with
+the test implementation.
+
+Thanks,
+   Felix
+
+
+>  	log_test "${tname}"
+>  }
+> @@ -254,7 +259,7 @@ test_cut_link()
+>  		log_info "Cutting link"
+>  		ip -net "$node1" link set vethB down
+>  	) &
+> -	check_ping "$node1" "100.64.0.2" 0
+> +	check_ping "$node1" "100.64.0.2" 40
+>
+>  	wait
+>  	log_test "${tname}"
+>
+> base-commit: 229a3df3965f65d673a40b89433518812091eee5
+
+
