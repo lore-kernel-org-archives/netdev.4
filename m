@@ -1,65 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893083;
-	b=vTy+QpV25edPWHIdtcgGYF6jDVzs9ywMOMNZ4TsU83FCjQOSD4++g44QmJls1M5MgT0i
-	 sVJ32bvPXQh0mvCfeZAbS6V1FmCvS9dANmOKav0LlVqKoH5Gcu0k8ieGouQJ6tYrsgXRZ
-	 j64udED734SF7wp8yLK0GKx8VuA99Qr29mMdjjjEUgKcYkLMzZu52IL1gMWR5kysZCntg
-	 aOmelU373aajYJEUQX2m0x6VnQVwc1uaye3a4jE9z9yepxPbUgfdQP0t90g/Zpm/QuamX
-	 5McoWsTSja66pAdjKxn/F36FqkkenmTR1GJd+Eb5yp6+vvazjGs+o1+g1ANtj2iyQZg==
+	t=1796893166;
+	b=oRsmoUsC9/LSR6MhDpMlyNPVl+Kb2z/MHXq7OU8Cu0Ig9V9sRaI3eKO+J+aRXT7TMa5V
+	 gjkJpUGywM2CoyUe/DB2R5ZAhVB4ApfdrQlqMjjvI4dUAT4AnKiRCqvP2t66PwTaEkQWZ
+	 JWeptH3FEHphENbxsV+UyDootb9rpZd7El+MYtey01D5PpzQhFwstTwDB54NfETBsY1VK
+	 w0SdZ+C9sIHNk55hgLbGhW3p08d7uPZoyfBvDh9N2820zb3ZDacrVf+Ii2StefEEj2Eg1
+	 IR8PHTmFpTJaTE6xHfWjslHYwdg354lbiVWlTO2kiW4vwQTaDXss5UAfyL9G9i1Mo4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893083;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CCf5rWGKawZ5aGfneK2mxYyUVzFWFq3Z6XPDu6VQAbA=;
-	b=FMdVXUSMrtIzRU5vdvbFCfTpo6lYbP/hS3NcGRjqD6VkhBgGsEuRAauB6HA+Ycub6ycm
-	 bUYz3orsst92EWO34hlkNZotgnEJDPubWNumsvnnJfIxXqMCrY/OcilWQ25u4SFbk+yA4
-	 TE58KocmbRM45nI4jGWa5VDFQBjVLghKC9888A4kXkitFrRKKJ+Dc16Vm5O8vyS0gQW1w
-	 Pou5XTeHsGJZZZhHnIZboQPaxUr0Z4TDvql7hqVXbV7Fboxm1ek/u1S5Ewz3NdQfGINeY
-	 EafQDZlFuoSOHubeXKEoYUnA/MSXBf6STC6bRPJ2L1DWZnzVQu2qvQH2R+m2cjjawug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4PfSfV5Hpw5eLSrJxaPsq3g2TwMKJWdiu60AMuv90nA=;
+	b=ZIt8IhnPAUCquiD7K4ohT671TlODc/gbv0bu741xpqemTaypD5Z+hzIeoznJxHjjyQkA
+	 xa0xnOhXwMugQ+DGyKF3ued+CwK+WXt9f4sevPAN9JrUGv/gDbV0CUjDmT4IiuP7mmh38
+	 G/QoxI/x8+90U+sAgH0WrN5p53/HJ6VZ51XVdQkU2EEJmuut5wZsY6X7KwDMHnhE2wWey
+	 mb/l5C9GK8X5wTnQiIpsANbaf0PSn9pMSGBZZZN95DvRLmWdGTRu26DxV8/4HSrAlKeLT
+	 eC6WdrIYOiF+Y6Dcox0SI9v0VUCQcRHFNUaD7jSeCaZlWMFVhnvnsGyfuUP3EAgqcFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nod.at;
-	spf=fail smtp.mailfrom=nod.at;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=MFAL8YuB;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=aO+7Y5zl;
-	arc=none smtp.remote-ip=188.245.196.96
-Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="Bg/9wN01";
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D50C606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D50C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73510606A323
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73510606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=MFAL8YuB;
-	dkim=pass (2048-bit key, unprotected) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=aO+7Y5zl
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1796893049; bh=CCf5rWGKawZ5aGfneK2mxYy
-	UVzFWFq3Z6XPDu6VQAbA=; b=MFAL8YuB6sVk9ttgGfV0ERgVlaS+GrsF03d+8ojKUObOOG1i6u
-	qsu3gfEZorJrwVad32zcH5yxkFEjcUVb2fDA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1796893049; bh=CCf5rWGKawZ5aGfneK2mxYy
-	UVzFWFq3Z6XPDu6VQAbA=; b=aO+7Y5zlEYWzMhVDpfkalp6KN9YqlX+ghkKcq3SfjkocUzAXpm
-	hyz0e5C4piJnD3CtIysuKROtJl4c+TdXAHCL9Uiof3u5HaSmhPJOXPwBJskpNEaW3YeDncntIUL
-	fnYajpdnAbkRLc9c4sQBYMSJ06cPqFSc9r7KqOMY/8lxa30e9Tu3JIdnWWE0z608MVD8LSCE8bv
-	IelOKkOqPyUUNWv5FSNB0PcoybO7AoV2IqBzgTWPRcWYLaZslFULZ+nCAbVyYB8pU/4WiS3pE/5
-	ZUTaXU7z2O2adPX3a+kTge4oNV+tHM4sv1RQipmBQ2fsSSuCny2totFjL/Iiey4aoPw==;
-From: "Richard Weinberger" <richard@nod.at>
-To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>,
- <linux-mtd@lists.infradead.org>
-Cc: <fuse-devel@lists.linux.dev>, <netdev@vger.kernel.org>,
- <horms@kernel.org>, <pabeni@redhat.com>, <kuba@kernel.org>,
- <edumazet@google.com>, <davem@davemloft.net>, <miklos@szeredi.hu>,
- <vigneshr@ti.com>, <miquel.raynal@bootlin.com>,
- <david.oberhollenzer@sigma-star.at>, <upstream+linux@sigma-star.at>,
- "Amir Goldstein" <amir73il@gmail.com>
-Subject: AW: [PATCH 0/10] MUSE: Userspace backed MTD v4
-Message-ID: <mxhbq6aq.a580e384-4aeb-4f0e-a6ad-0a37bcbe3673@nod.at>
-In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
-References: <20261130082634.2750846-1-rw@kernel.org>
-Date: Thu, 10 Dec 2026 08:57:29 +0000
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Bg/9wN01
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f0390b0faeso1052035e0c.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 00:59:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1796893164; x=1797497964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4PfSfV5Hpw5eLSrJxaPsq3g2TwMKJWdiu60AMuv90nA=;
+        b=Bg/9wN01Lp9ceAc1dldngw7f7OidrHLK0qu/2dwQU/wssWoJeeWwx8jkbMZVBm1cDP
+         pJwpK2MUv7Fsie63EkimOzp4YW/S0f3jDyuGNR00Tz5hzCt0TESb+QfRWVaAjfss7R3e
+         QqkKT04xBZiEvZXZHTTa5ELDQBX6NA0PR/lno=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796893164; x=1797497964;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4PfSfV5Hpw5eLSrJxaPsq3g2TwMKJWdiu60AMuv90nA=;
+        b=QjtzrykK2A5KpyBTQQUhmIQp7jkL0CvdnvdIWMfbs1K3ZeSzpWOwtfUCYqkYb7xg9Q
+         77LRkKi4NOvDf1KYi9WjrP64jIK8+HPDN7rNcgFquYA8MvrIihCW1s0gw4Zqt96Foic1
+         CEDZCZGiSdW4iyW3vcgus8oUYM+VrB2cP0tUqr7xV7kbVKkZ20yqiesi8YK44OaXLZNg
+         3uWD4h3hNxF2snes8rXqOIaRwFGyAoqZT15H2K2Fhu2k74JSJBlJjHG5StbczkqRWvWT
+         2nvjqyceZki1D7xZFdZvOvxdNJxYFbE8p4WjElBG1+VkjwjRiNQAnPaQ2T+OzZ2A6H29
+         4SHA==
+X-Gm-Message-State: AB4q+uG1ByZNUyZ9SP+8B+9vm0zYhlrPvUCh7hdI5yFWaw+nR/0RpI8l
+	gJBgp8chdtFvVxcMh3lF1bdUeILxLCWagLGBNJiBLO/PZg0M0bh3qV8Tv3gUqY0WDsSpxLPp7q5
+	Xu6e1Nw==
+X-Gm-Gg: AZFdTZfvLT2honSjOkseD6xOk1yOyJNal//S3fLDtJcAt3dXaJn0JGuyU2Ppc2rQOWk
+	h4MbRRMsH4bqc6zTOL6AAqXrcAICNJBnOS+7ethRtobIfMF1HgERGU2oyN0pTpgk+R0n0DfMHrS
+	+ZbHnha8PINI/7w5TvzB37MfwP86ZW1BCEsSiRQTGH/88MzgseDdm30VEUp1vstVjuVvJlhTSsb
+	KQIWZo3ko+29j8wo5C2ZUCL5YtZ535GeZonRmhRpzb+WeNaoG9Gv+1JpAwqhvzyldaQdB29E80J
+	+Gu+spTEWyBCg1TjNR83nLUYIzNzWqSH3kmzF79GbCUjtGAVif0O7+bt6ZugOp2GRqPSW/0Iqyu
+	LniR1zPgHVjO/Su9EaMhlzKeeCqLThIMCsaNoOn82tyJ7PQvv44+m+WHMDIt1V47CrcEAq4mE16
+	/eM3esAXTHlvtwYYgDeeQmSjasbAKVKDlqlTET/fLOyczoCi7/I1e7N28RFiD8q9gyss2Sramr3
+	qlcVLzAjmFyklIsQXjxNXufKIbBE0Dg1sFHnufTmd1QlIpVpM9sAhW/MVA2xVeKX3ILjHKOuj8x
+	orEI+AQfTvgCtyyYjCTpkcBYm9LpWFab7Ekw/ZxQKw51f1X+E0kxb9I5YrgMT0msuy0NDUKJLGN
+	ub2r1IjWfC1aGtBZYiQWyzuaozPmnZBT/1Ga2ccVPZ9UBRS8U1qqylDE5GITIPdhaMeNNbjJ6VU
+	gxf+GD/mZ0x2uvDjhUPcul98zHq7RojLNX7TVUTIZHezXThwWuT8PxJ0Iyg0Xz9Yo=
+X-Received: by 2002:a05:6122:3d0d:b0:5f0:18c7:6dff with SMTP id 71dfb90a1353d-5f0532d4696mr3035594e0c.13.1796893164463;
+        Thu, 10 Dec 2026 00:59:24 -0800 (PST)
+Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f052e28b27sm1837441e0c.0.2026.12.10.00.59.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:59:23 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shawnq1@163.com,
+	victor@mojatatu.com,
+	ycheng@google.com,
+	ncardwell@google.com,
+	mohitbhasi1998@gmail.com,
+	tahiliani@nitk.edu.in,
+	lesliemonis@gmail.com,
+	vsaicharan1998@gmail.com,
+	sdp.sachin@gmail.com,
+	gautamramk@gmail.com,
+	david.ward@ll.mit.edu,
+	vinicius.gomes@intel.com,
+	vladimir.oltean@nxp.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next 0/8 repost1] net/sched: do not commit a change that fails
+Date: Thu, 10 Dec 2026 03:58:35 -0500
+Message-ID: <SER-FAOP.v1.r1.20261210035509@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,135 +113,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Miklos, Amir,
+A control-plane request that returns an error must not change live state.
+Each patch closes one verified instance of that rule. They are posted
+together so they can be read against the same invariant, not because they
+share a file.
 
-do you want me to send a v5 with Sashiko's findings folded in
-or shall I want for further review comments?
+ 1/8 net/sched: validate the size table before a qdisc change
+ 2/8 net/sched: unbind class filters only after a successful delete
+ 3/8 net/sched: cls_fw: publish the head only after the filter is added
+ 4/8 net/sched: sch_fq: validate a change before committing it
+ 5/8 net/sched: sch_fq_pie: validate a change before committing it
+ 6/8 net/sched: sch_gred: validate a change before committing it
+ 7/8 net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
+ 8/8 selftests: tc-testing: cover failed changes that must not commit
 
-Thanks,
-//richard
+Every patch carries a reproducer that fails on the unpatched tree and
+passes with the patch applied. The fq, fq-pie, htb and fw change paths
+also have tc-testing cases (8/8) that fail on the unpatched kernel and
+pass with the fixes. The gred, taprio and size-table requests need a raw
+netlink message: iproute2 rejects the gred vq count, a malformed size
+table cannot be built from tc, and older iproute2 does not expose the
+frame-pre-emption max-sdu; their witnesses are the series' reproducers.
 
-Am Mon, Nov 30, 2026, 09:26 schrieb Richard Weinberger (sigma star gmbh) <r=
-w@kernel.org>:
+Two instances are known and not closed here. A change that carries both a
+size table and options still reports success when the estimator update
+fails after the change was committed, and a full-offload taprio change
+programs the device before the last two checks, so a rejection there
+leaves the device running the new schedule. Both are tracked separately.
 
-> From: Richard Weinberger <richard@nod.at>
->=20
-> After a long hiatus I finally found some time to work on MUSE again.
->=20
-> Rationale:
-> ----------
->=20
-> A common task when working with flash devices is emulating them, to run
-> tests or to inspect dumps from real hardware. The MTD subsystem has plent=
-y
-> of emulators for that: mtdram, block2mtd, nandsim.
->=20
-> Each of them implements an ad-hoc MTD and has various drawbacks.
-> Over the last years some developers tried to extend them, but these attem=
-pts
-> were often rejected because they just added more ad-hoc features instead =
-of
-> addressing the overall problems.
->=20
-> MUSE is a novel approach to address the need for advanced MTD emulators.
-> Advanced means in this context: supporting different (vendor specific) im=
-age
-> formats, different ways of fault injection (fuzzing), and recording and
-> replaying IO to emulate power cuts.
->=20
-> The core goal of MUSE is to have the complexity on the userspace side and
-> only a small MTD driver in kernelspace.
-> While playing with different approaches I realized that FUSE offers every=
-thing
-> we need. So MUSE is a little like CUSE, except that it does not implement=
- a
-> bare character device but an MTD.
->=20
-> Users of MUSE:
-> --------------
->=20
-> mtdsim[0] is a MUSE based MTD simulator written in Rust I'm currently wor=
-king
-> on. So far it can simulate NOR, RAM and NAND style flashes. It can operat=
-e in
-> memory and read/write nanddump style images. It also supports injecting
-> bit-flips, and recording and replaying IO for deterministic power-cut tes=
-ting
-> of the users on top of the MTD.
->=20
-> [0]: https://git.infradead.org/users/rw/mtdsim.git
->=20
-> Changelog:
-> ----------
->=20
-> Changes since v3:
-> - Moved MUSE driver to drivers/mtd/
-> - Moved transport related FUSE header defines to include/net/fuse.h,
->   including CUSE specific adoptions.
-> - Many minor bug fixes
-> - Support for in- and out-band within the same MTD operation
-> - Code rebased to 7.4-rc4
->=20
-> Changes since v2 (RFC):
-> - OOB support
-> - MUSE_READ/WRITE opcodes are no longer a min IO MTD unit
-> - MTD partitions support via mtdparts string
-> - More code cleanup
-> - Code rebased to 5.11-rc4
->=20
-> Changes since v1 (RFC):
-> - Rewrote IO path, fuse_direct_io() is no longer used.
->   Instead of cheating fuse_direct_io() use custom ops to implement
->   reading and writing. That way MUSE no longer needs a dummy file object
->   nor a fuse file object.
->   In MTD all IO is synchronous and operations on kernel buffers, this
->   makes IO processing simple for MUSE.
-> - Support for bad blocks.
-> - No more (ab)use of FUSE ops such as FUSE_FSYNC.
-> - Major code cleanup.
->=20
-> This series can also be found at:
-> git://git.kernel.org/pub/scm/linux/kernel/git/rw/misc.git muse_v4
->=20
-> Richard Weinberger (10):
->   fuse: Share cuse_parse_one() as fuse_kv_parse_one()
->   fuse: Add a public header for users outside of fs/fuse/
->   fuse: Add an interface for userspace backed devices
->   fuse: Convert CUSE to the interface for userspace backed devices
->   fuse: Allow three output arguments per request
->   fuse: Add MUSE specific defines to FUSE interface
->   mtd: Add MTD_MUSE flag
->   mtd: Allow passing a custom mtdparts string to the cmdline parser
->   mtd: Implement MUSE - MTD in userspace
->   MAINTAINERS: Add entry for MUSE
->=20
->  Documentation/ABI/testing/sysfs-class-mtd |   8 +
->  MAINTAINERS                               |   8 +
->  drivers/mtd/Kconfig                       |  15 +
->  drivers/mtd/Makefile                      |   1 +
->  drivers/mtd/muse.c                        | 995 ++++++++++++++++++++++
->  drivers/mtd/parsers/cmdlinepart.c         |  99 ++-
->  fs/fuse/Kconfig                           |   4 +
->  fs/fuse/Makefile                          |   1 +
->  fs/fuse/args.h                            |  44 +-
->  fs/fuse/cuse.c                            | 114 +--
->  fs/fuse/dev.h                             |  12 +-
->  fs/fuse/fuse_dev_i.h                      |   3 +-
->  fs/fuse/fuse_i.h                          |   8 +-
->  fs/fuse/helper.c                          | 242 ++++++
->  include/linux/mtd/partitions.h            |   2 +
->  include/net/fuse.h                        |  98 +++
->  include/uapi/linux/fuse.h                 | 249 +++++-
->  include/uapi/mtd/mtd-abi.h                |   1 +
->  18 files changed, 1736 insertions(+), 168 deletions(-)
->  create mode 100644 drivers/mtd/muse.c
->  create mode 100644 fs/fuse/helper.c
->  create mode 100644 include/net/fuse.h
->=20
-> --=20
-> 2.55.0
->=20
->=20
+These are pre-existing error paths that never preserved state, so the
+series targets net-next: the behaviour has been wrong since the code was
+first added, and a backport would change control-plane semantics on stable
+kernels without a reported live failure.
+
+Reported by shaos <shawnq1@163.com> with reproducers, which were verified
+in our test environment.
+
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+
+ net/sched/cls_fw.c                            |  24 +--
+ net/sched/sch_api.c                           |  29 +++-
+ net/sched/sch_fq.c                            | 138 +++++++++---------
+ net/sched/sch_fq_pie.c                        |  18 ++-
+ net/sched/sch_gred.c                          |   5 +-
+ net/sched/sch_taprio.c                        |  49 ++++---
+ .../tc-testing/tc-tests/filters/fw.json       |  23 +++
+ .../tc-testing/tc-tests/qdiscs/fq.json        |  15 ++
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json    |  15 ++
+ .../tc-testing/tc-tests/qdiscs/htb.json       |  18 +++
+ 10 files changed, 216 insertions(+), 118 deletions(-)
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+-- 
+2.43.0
