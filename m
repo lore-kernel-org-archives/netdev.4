@@ -1,121 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937980;
-	b=sLfdSsHixRXpIxuedxnA/1/0Iav0v9JTXxDvosPoAC7LvEZcbcnbaGQrLuAPncuDrTn9
-	 vsXmdKbDLP/VcdACaRQO6qJBJbNDjJ2hfbRYn4jtah0mCz4GPbMvkW/IY+BaO+r/opdGl
-	 k/hR2GGTDMdINEfYfT0G1TJxrzHkVFThD0GpeHJWqY5L3lcS0Fs81sdRMkv8eQ4cqOeGk
-	 N5ntD3CQkBNE7xVPDB1r+CjlyllhZEAqI/qi89Jqj7UUDTcnetvBCAKm/X4WE5Y/Iuq/S
-	 cX6178ZWeeNcEojtJQbFODz066LzQSEKw+y29O4f8kXgyF+Kux42EU85JN3ngD8TCLA==
+	t=1796937978;
+	b=1qyYrVz+eADrjhf6NZchS6vaB4NGF6zzpqXhc6dBhCbuSlTkYmPN7iAdmwhbktfgNqCc
+	 kIlskeF93ZvR6isCpju4tJ0v+xYNZb/YGIFS+anagcYO/Y6YCZXiPU7ZAcYJESVrTWqOg
+	 bVSwp03Q5xdKe7aYkqbWv5MaD1U8/keAXFNIv5oE8vimzWgHNR1w98P8A2AhuUmjQQf76
+	 VETQj3WMn9dDBdhGyNaC6fDq5OqNxRcoqqcWoTLWbYTJ22uur0B/R63RDm9QbuqRVaAbq
+	 V7s+6i2aVU8koI+uoOCySHo+5MO3JYqVNJmMCgm6T2RiGs2Qj08133BjTbjZugRuPKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937978;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ezbeHhLB4w8/rI7FysbLmoIOfGq5LOTC5+ZE1Cqi5jw=;
-	b=0m9D3eqAopaXxT7RwW7MvZBPUkOp0qXESQqVzseJ84XRBtk9U4idOnEvqsjwzZDpTYcw
-	 qADzHuLCCOs+KiH6TCUZ+xENTozwg+Vf6Qe2CUaRWzw1779U64K+6Thh1whmh7H484L5+
-	 6o99nzEXeQr9dArLtdbk0YYIZqZDlA9hrhtZepcclbj+QP37NUMnqb43XgBWbhbPIPnNs
-	 iTa2BhylVrsNKcWSARwUwEj7kMBZtw6ipGNRHFkJ75wcZvp/wWvhc1AhECXh9BVRgYJlJ
-	 RupNp+pZBnzrAs/7wyeT7ckEi88KcKO0HDUIIDWcCA/gpcKygcqQmAV9lqdzPYmY8sA==
+	bh=p5tT9rMW11yT6pewvqPxZM62cocZf5G0Voxj5D/pWxs=;
+	b=4vWDXUwddKE3PTjf/JQQK9Uky+WzYrRgJ7ySZMLEGzlIMWuZvvbYg9rF3PiPg4HvGbRY
+	 OpYADySBMXuTCU/wEjnbkNddsiVVeDeuvR6R1am4FDg+oY6HLG//V5kJh9Mv4J3P2DWv8
+	 P0sSAygKD1Ylt33gzeByopy2Q578DGDPMoLR+tSxQ3RvWuq/AcewTXf2K4oCjvTCodWA8
+	 yTOxHkFjHmhfFCqB1cYkILyXDoRNXmBD3/JEoaOtcfNZ08uOeUwdrRYQjZi5yNVgp9YlJ
+	 yzt4EWCKpBBwsd5n6qnSP2FlKIPeiGUQSlIVs52nObs4iCbYkrU0nny6omY/J0wc0DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=7mKHynCp;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=odBBF1+e;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=2+91Jg5F;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=n6HxHFDI;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6FB606A684;
-	Thu, 10 Dec 2026 21:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6FB606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5735606A330;
+	Thu, 10 Dec 2026 21:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5735606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=7mKHynCp;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=odBBF1+e
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=2+91Jg5F;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=n6HxHFDI
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937974; bh=ezbeHhLB4w8/rI7FysbLmoI
-	OfGq5LOTC5+ZE1Cqi5jw=; b=7mKHynCp18PYA9ToZoTql8VBRQGCmbx14D3syfRp+srBSqgNmI
-	sPVm3hYDgZzSvg2xAvFCQj26+2X0EpMlSJCg==;
+	h=To:Message-Id:Subject:Date:From; t=1796937971; bh=p5tT9rMW11yT6pewvqPxZM6
+	2cocZf5G0Voxj5D/pWxs=; b=2+91Jg5FHwWPbJ1ZSUvYvbQA0ioO7Y8pGgzuSFbnobBrGH0z0a
+	92nueDiUTpNTRDpdH8+EENqvxFVGDfz9KiBw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937974; bh=ezbeHhLB4w8/rI7FysbLmoI
-	OfGq5LOTC5+ZE1Cqi5jw=; b=odBBF1+e53S1NKIAA7JHMWsZY2on9PJHnygLKbOqTlNfm4kHQq
-	aNdT6JFxNTp45cmMGeVL8fMVgdnAVJPmN1PvCmdR/hSfB5Jp/mtYy8oCpgRqyTzU5oYqdaRJZ6T
-	jHGPfBDz8txZB6lqhM/gEuGSBUI9Znm/tnQUqcEZi2f7aLDex//gRI9c1oLNiu/nROf5pXBdN9H
-	HkSJOonI9z2J482yTZje7hIvPkcLSWPzAe+sYqu8iQe/uOWq7cqkh67e+PEjkRZVsNX/qBkBFlb
-	eb5LmXEpAV1GKaYagK0+aZWFPkKO2k0GVJSEe1cgkVJzDgdpx7BUc9sx39twNzhvilA==;
-Message-Instance: m=1; h=sha256:T6TwnG11ApgdEHUzuWYwwr1Tbuq7AKEKNHRKWZSV
-	pYI=:1a1JUavdD+U6v8j7H+L6epWNc6z6wORZhC3xWGnuFkU=;
-DKIM2-Signature: i=1; m=1; t=1796937974; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796937971; bh=p5tT9rMW11yT6pewvqPxZM6
+	2cocZf5G0Voxj5D/pWxs=; b=n6HxHFDItJMQ7CcfJ4J3uvIAeGKygvDGZVzZul0qTIh4m288Zt
+	YiaQ+EsQf6UJbc+C04cNxRkG92dQ9PGNd/bNQTNbrW9OsEdBmRi4olGMi3wYzsWHMY5+WuT6leS
+	c+BXsmRFyeAJ8PXjfXrfnPqERQvgwTSaX14ge+W3rWQ9h/I4P36kJnvShbTHiE6HKd3ZxdqpA9G
+	NbaYCr+VEmxQwUYyugKhA1IN8LkS5EZd8tA83+JXWPOn4Ly9B7+93qSvvx9/P407pRHk/tDodWx
+	+RefkSuLQO/IA5te03LQKH4Wzk/lfAm/1DbwizXcHbJ3U3y9jTxdt32aLNRGpdfY2gA==;
+Message-Instance: m=1; h=sha256:R6O01hFq0C6mnXcjodypJSuAptymikp4ZOd72mre
+	m6U=:PW/gMbQLZoVBUdySKiYfygFWakKkRfbbOTnJiFdBrIM=;
+DKIM2-Signature: i=1; m=1; t=1796937971; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,
-	PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0
-	QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtv
-	bnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVs
-	Lm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRk
-	ZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJu
-	ZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdl
-	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2
-	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:est0NM0IQ2ZFgYxG
-	lJ5ijJSVuvvRPEp3CwiZHv+50jXkujp+Pe5x4O1YFWP5WfeqioqGxupOmgjVCqYtykiKAQ==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAA8dMEM=|v2-rsa-20261206:rsa-sha256:njNaC+VrlcGYvYgU+06GTq04pEst
-	YXiF9udR804AiMkdbhqGZPp6ZkZCLeUame1FXw6kWe1uX6xsiURwWkUHziRB39GgyjJBxEQN
-	cPgMIupK/j7i68zFbDM+WynZOJgmDqumY6oPdafnXeLVYDEXxx1pc/0aBhLo51nZZvFc7b99
-	7X8UT6OzX9JC5ATxxqFgBqvVshGJXmZLIjvbBpDKt9O3J9obpjQHRUTx+p/+fVfGyFq1jYB0
-	mKJhNif8AsmAqQiViVmXFFMWTcq1ZmqhbJtm2oLJwR8kS78tbGu5Wp9Jx+EbzWr4tXLZlVsd
-	tcJEEfzCbh9ofcBabtzrhSkjyw==;
+	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
+	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
+	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
+	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
+	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
+	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQu
+	Y29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtl
+	cm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5l
+	bEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=
+	v2-ed25519-20261206:ed25519-sha256:g70BCJMxR36GYyFrCiyJ/fZrBU4oBSqOxGeBL65I
+	8RDrqXB6QVimhgLMSRZOyjUyRasn3N0lCArteJHdusv1Dg==|v2-mldsa44-20261206:
+	mldsa44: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|
+	v2-rsa-20261206:rsa-sha256:mhQoVVzwl1GJkm/1Fiwuk5E9j6l4ojfwsfa608TtLBkqo4sb
+	XQWAHlRT8Fm29HpMBJIje+GNEWI/2bgoJOeE+S9PtZ7oE31xB+FfEd0+2lXQteMyV2ze+YjC
+	HMTsmYpnoXjQepPrEKMeMu6br48acWGxXtUHF6K+RXhGbjiz84U/mH1mXHD5ezjG51SzI1AG
+	6C+15U5n1Sk7YzpcYHzZaNS+itsoisC0X4EP9ot7bnxk7kEzUxZcxtFcvgEswYZ/Utg5ZYMP
+	3CmnPEU5Hef/u7H1i7QlJtyFWnIWR+PG/t21d7jT48KXZ5Iv7wXnhVB7oyNDuKOZYnroi9bh
+	IYX0WA==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Fri, 11 Dec 2026 00:26:06 +0300
-Subject: [PATCH v2 12/14] dt-bindings: net: qcom,ipa: add support for
- MSM8953 and MSM8996 IPA
+Date: Fri, 11 Dec 2026 00:26:03 +0300
+Subject: [PATCH v2 09/14] net: ipa: add support for IPA v2.x in the
+ driver's QMI interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -127,7 +128,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom-ipa2-support-v2-12-262afa3b27bc@mainlining.org>
+Message-Id: <20261211-qcom-ipa2-support-v2-9-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 In-Reply-To: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -141,227 +142,102 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- Sireesh Kodali <sireeshkodali1@gmail.com>
+ Sireesh Kodali <sireeshkodali1@gmail.com>, 
+ Vladimir Lypak <vladimir.lypak@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=6743;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=3172;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=1a1JUavdD+U6v8j7H+L6epWNc6z6wORZhC3xWGnuFkU=;
- b=BYpPEW1oVlmQGHt0G9nmLdtO8VHgfO1GvcYZnRwC2qCpDrQXnPTfoA+QKkw+PPIybnPP2rlZ5
- ye7kc9Dzbc6BXAVW6m3zOFt+TWccoP/i/utocGYNpzn5rmoVzSjL9Us
+ bh=PW/gMbQLZoVBUdySKiYfygFWakKkRfbbOTnJiFdBrIM=;
+ b=VbrN+nGPipgG66MF2BBqf++bHZyuWBCE2bhk7Pb/lHWaaEbpIPPOYFIX6QBLB+uzldOdawi2W
+ vGEz3yH4DcgDuijfGiE9WUZdRS6Djw4b7K1G2nLp4fq1jo/lKUDq1Xp
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x (qcom,msm8953-ipa is v2.6L, qcom,msm8996-ipa is v2.5) differs
-from the GSI-based revisions: there is no GSI, no SMP2P, and no GSI
-firmware to load.  The AP talks to the BAM DMA controller (a separate
-qcom,bam-dma node) through dmas/dma-names channels, and the IPA node
-has a single "ipa" interrupt (the BAM DMA interrupt belongs to the
-bam-dma node).
+On IPA v2.x, the modem doesn't send a DRIVER_INIT_COMPLETED, so we have
+to rely on the uc's IPA_UC_RESPONSE_INIT_COMPLETED to know when its
+ready. We add a function here that marks uc_ready = true. This function
+is called by ipa_uc.c when IPA_UC_RESPONSE_INIT_COMPLETED is handled
+(the caller is added in the "add support for IPA v2 microcontroller"
+patch).
 
-Update the schema accordingly:
-
-- reg/reg-names: v2.x has no GSI register region (maxItems: 2); the
-  GSI-based revisions keep all three regions (minItems: 3).
-
-- interrupts/interrupt-names: v2.x has a single "ipa" interrupt; the
-  GSI-based revisions require at least "ipa" and "gsi" (the second
-  interrupt may no longer be named "dma").
-
-- dmas/dma-names: define them and require them for v2.x (the driver
-  requests the BAM channels by name); disallow them for the GSI-based
-  revisions, which use GSI instead.
-
-- qcom,smem-states/qcom,smem-state-names: v2.x uses plain IPA
-  interrupts rather than SMP2P; disallow them for v2.x and require
-  them for the GSI-based revisions.
-
-- iommus: no longer required at the top level; IPA v2.x can run
-  without an IOMMU (SMEM is then accessed by physical address), so
-  require it only for the GSI-based revisions.
-
-- Scope the GSI firmware loader rules (qcom,gsi-loader, modem-init,
-  memory-region) to the GSI-based revisions, and disallow
-  qcom,gsi-loader, modem-init, and firmware-name on v2.x, which has
-  no GSI firmware to load.  memory-region remains allowed on v2.x:
-  it is used for IOVA-space reservations (a reserved-memory node
-  with an iommu-addresses property that keeps the DMA allocator away
-  from the IPA system table window), not for GSI firmware.
+The INIT_DRIVER request also has to tell the modem where the compression
+(ZIP) table is.  IPA v2.6L keeps one in memory; report its location from
+the memory map instead of hardcoding "nothing to report", so versions
+without a ZIP region simply don't report it.
 
 Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- .../devicetree/bindings/net/qcom,ipa.yaml          | 120 ++++++++++++++++-----
- 1 file changed, 93 insertions(+), 27 deletions(-)
+ drivers/net/ipa/ipa_qmi.c | 23 ++++++++++++++++++++++-
+ drivers/net/ipa/ipa_qmi.h | 11 +++++++++++
+ 2 files changed, 33 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/net/qcom,ipa.yaml b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-index 38e3830512fe..8aa0f2702390 100644
---- a/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-+++ b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-@@ -45,6 +45,8 @@ properties:
-     oneOf:
-       - enum:
-           - qcom,milos-ipa
-+          - qcom,msm8953-ipa
-+          - qcom,msm8996-ipa
-           - qcom,msm8998-ipa
-           - qcom,sc7180-ipa
-           - qcom,sc7280-ipa
-@@ -64,12 +66,14 @@ properties:
-           - const: qcom,sm8550-ipa
+diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+index cd2320026fec..3a28c0cf691d 100644
+--- a/drivers/net/ipa/ipa_qmi.c
++++ b/drivers/net/ipa/ipa_qmi.c
+@@ -735,7 +735,12 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 			req.hdr_proc_ctx_tbl_info.start + mem->size - 1;
+ 	}
  
-   reg:
-+    minItems: 2
-     items:
-       - description: IPA registers
-       - description: IPA shared memory
--      - description: GSI registers
-+      - description: GSI registers (not present on IPA v2.x)
+-	/* Nothing to report for the compression table (zip_tbl_info) */
++	mem = ipa_mem_find(ipa, IPA_MEM_ZIP);
++	if (mem && mem->size) {
++		req.zip_tbl_info_valid = 1;
++		req.zip_tbl_info.start = ipa->mem_offset + mem->offset;
++		req.zip_tbl_info.end = ipa->mem_offset + mem->size - 1;
++	}
  
-   reg-names:
-+    minItems: 2
-     items:
-       - const: ipa-reg
-       - const: ipa-shared
-@@ -99,6 +103,21 @@ properties:
-       - const: ipa-clock-query
-       - const: ipa-setup-ready
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE_HASHED);
+ 	if (mem && mem->size) {
+@@ -935,6 +940,22 @@ int ipa_qmi_setup(struct ipa *ipa)
+ 	return ret;
+ }
  
-+  dmas:
-+    description: |
-+      BAM DMA channels used by the IPA on IPA v2.x; other IPA
-+      revisions use GSI instead.
-+    maxItems: 4
++/* With IPA v2.x the modem is not required to send a DRIVER_INIT_COMPLETE
++ * request to the AP.  We start operation as soon as the
++ * IPA_UC_RESPONSE_INIT_COMPLETED interrupt is triggered.
++ */
++void ipa_qmi_signal_uc_loaded(struct ipa *ipa)
++{
++	struct ipa_qmi *ipa_qmi = &ipa->qmi;
 +
-+  dma-names:
-+    description: |
-+      Names of the BAM DMA channels used by the IPA on IPA v2.x.
-+    items:
-+      - const: ap_lan_rx
-+      - const: cmd_tx
-+      - const: ap_modem_tx
-+      - const: ap_modem_rx
++	/* This is needed only on IPA v2.x */
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
 +
-   interconnects:
-     oneOf:
-       - items:
-@@ -191,43 +210,90 @@ properties:
- 
- required:
-   - compatible
--  - iommus
-   - reg
-   - clocks
-   - interrupts
-   - interconnects
--  - qcom,smem-states
- 
- allOf:
--  # If qcom,gsi-loader is present, modem-init must not be present
-+  # IPA v2.x has no GSI and no SMP2P interrupts; the AP uses BAM DMA
-+  # channels (a separate qcom,bam-dma node) instead of GSI
-   - if:
--      required:
--        - qcom,gsi-loader
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,msm8953-ipa
-+              - qcom,msm8996-ipa
-     then:
-       properties:
-+        reg:
-+          maxItems: 2
-+        reg-names:
-+          maxItems: 2
-+        interrupts:
-+          minItems: 1
-+          maxItems: 1
-+        interrupt-names:
-+          items:
-+            - const: ipa
-+        qcom,smem-states: false
-+        qcom,smem-state-names: false
-+        qcom,gsi-loader: false
-         modem-init: false
--
--      # If qcom,gsi-loader is "self", the AP loads GSI firmware, and
--      # memory-region must be specified
--      if:
--        properties:
--          qcom,gsi-loader:
--            contains:
--              const: self
--      then:
--        required:
--          - memory-region
-+        # memory-region is deliberately not disallowed: IPA v2.x uses
-+        # it for IOVA-space reservations (a reserved-memory node with
-+        # an iommu-addresses property), not for GSI firmware.
-+        firmware-name: false
-+      required:
-+        - dmas
-+        - dma-names
-     else:
--      # If qcom,gsi-loader is not present, we use deprecated behavior.
--      # If modem-init is not present, the AP loads GSI firmware, and
--      # memory-region must be specified.
--      if:
--        not:
--          required:
--            - modem-init
--      then:
--        required:
--          - memory-region
-+      required:
-+        - iommus
-+        - qcom,smem-states
-+      properties:
-+        reg:
-+          minItems: 3
-+        reg-names:
-+          minItems: 3
-+        interrupts:
-+          minItems: 2
-+        interrupt-names:
-+          minItems: 2
-+        dmas: false
-+        dma-names: false
++	ipa_qmi->uc_ready = true;
++	ipa_qmi_ready(ipa_qmi);
++}
 +
-+      allOf:
-+        # If qcom,gsi-loader is present, modem-init must not be present
-+        - if:
-+            required:
-+              - qcom,gsi-loader
-+          then:
-+            properties:
-+              modem-init: false
+ /* Tear down IPA QMI handles */
+ void ipa_qmi_teardown(struct ipa *ipa)
+ {
+diff --git a/drivers/net/ipa/ipa_qmi.h b/drivers/net/ipa/ipa_qmi.h
+index 8956118317d3..712eb9c85637 100644
+--- a/drivers/net/ipa/ipa_qmi.h
++++ b/drivers/net/ipa/ipa_qmi.h
+@@ -62,6 +62,17 @@ struct ipa_qmi {
+  */
+ int ipa_qmi_setup(struct ipa *ipa);
+ 
++/**
++ * ipa_qmi_signal_uc_loaded() - Signal that the UC has been loaded
++ * @ipa:		IPA pointer
++ *
++ * This is called when the microcontroller indicates that it is ready.
++ * On IPA v2.x the modem does not send a DRIVER_INIT_COMPLETED request,
++ * so the microcontroller's INIT_COMPLETED response is used to determine
++ * when the IPA is ready.
++ */
++void ipa_qmi_signal_uc_loaded(struct ipa *ipa);
 +
-+            # If qcom,gsi-loader is "self", the AP loads GSI firmware, and
-+            # memory-region must be specified
-+            if:
-+              properties:
-+                qcom,gsi-loader:
-+                  contains:
-+                    const: self
-+            then:
-+              required:
-+                - memory-region
-+          else:
-+            # If qcom,gsi-loader is not present, we use deprecated behavior.
-+            # If modem-init is not present, the AP loads GSI firmware, and
-+            # memory-region must be specified.
-+            if:
-+              not:
-+                required:
-+                  - modem-init
-+            then:
-+              required:
-+                - memory-region
- 
- additionalProperties: false
- 
+ /**
+  * ipa_qmi_wan_filters_install() - (Re)install the WAN downlink filters
+  * @ipa:	IPA pointer
 
 -- 
 2.56.1
