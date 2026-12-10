@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864491;
-	b=HVY2YX4rA4tXkx1ix88UzokjawzUiiknzi+acqqLYQ+OjM80RwHFHftjmXNwGVAX2cb4
-	 P3oFgMeZjY7DgsufW1TyG06Z0JITySSHD/PxoND2ZyHxrXhXF+KeJCSasbw56AmYhg2rB
-	 ZFBTc3T48jLbq+ERg8Hoqby61GZdh8Y6kRX0b84Dv6RofiN8oqdNs/VB8H7CmPfeAC8dn
-	 GdHJCmIDxT51DWDqwbl1gd+FijdxBGyBR/elCyKI4LJ1Ih4Xioy6FfyjkmGwv6mmZnZXW
-	 X04WKnfIIwQHNtusEzIsBdqc++l/+vkZ1yoXQ3dHyr50Eh5Ehx1BBzz0+tx2M5q6esQ==
+	t=1796864496;
+	b=RbAMJ3b57G/DEW7PliBZlk5iL7hMRdNMlhLZmiNGEHUYmkBvBXLj+oGVZqeeWZEJAudO
+	 Mi1+HvjHdtsDqswJBt0x1J1twEK7iijW8joBsH2SlO/WS8Yhz88Xy0f1C1yVyh+g4eGEM
+	 Pe7YDV33oqGFoiTE57iEc03cyMTgWZD/+bT6i8Mxr9l+Qy19ba9hWt+j9SoUQQBkUcRqJ
+	 fV/MRcwg/e9IPWyYGwnhDd5d84B3F+bMe6qTAlIoI2ilVBwOuHFAf06j+otJe3tHzjtaF
+	 vYFViIBWHJu4BPYmjAuGFuuzob5jmApnzsJEQ0tPMMCB8uqcrjxzz4e12KRWDwgomeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864496;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ums3pyKYZ571iEGb5svROEIu0PDbxOJ5AW8coqqTK5o=;
-	b=bGpZKv08QIq77XPSHYrzL/aJ8f9NkyoM0q8sbxZZQdNv0tsU7hU3i03zYGrWrAc0c9DY
-	 i/8K5c8HMmB/jsHbGzb8G5WZff83sAfUeoGEtRWwGnWV4tPR184ALVMIKzgF8VHpqwzxI
-	 +bISbptdUw++pOHuficgygMIaEqY3LVRjgo2LKrkThXaO7VINg0uO4OcRyPdh1DQywcw0
-	 Vkh3TNndpbTnIfHouy6blAYvWrNOetH3TJvlCI+psqt2dwC0UpD68YyXYdy2OkHUh3YYX
-	 jgvhSXOMAQ7BJl2z0oYFfqgCS5Cbu64Rm1/JkHeenFAj2I3By8/UsI9dhCh7DbFT4sA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mNWp2Ucg38kuKHwJImZfxnWlKf9ey1mLYYh5LwG8AUA=;
+	b=OL85LzMNkqFXMDBQ/gmTPbeKovg11vw5BhJhyfdJkSO0aayjkwQVM3i4w0vW2lXSXPv4
+	 xCrofnpc9rn2mEBfpgTT0tEG0R09L3CuO/gWTGqXGlzemnvqhTrwNfYJcmocbuYcseX1u
+	 tgcbDuFXtdoMHctMsDcjeoPlT+mqGjVG/cGlryXYVU+P3SR4vdwcDYTFm2XpHUUmq5XRX
+	 BZcBxdzeY9xAO6ywP8fjIh0t4AQZcTFYbp6AYiIfaImhz+vZwpdw9qoMRFEyLNXpt0lr6
+	 U8yMleuJnOZPC7AkBO41yiz5FuBkutqIaIGzt2VPo7Bks4YeNVDzz4ZBbs37lpdfo2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhrBTtcv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H4/b6iyc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA4F606A31A;
-	Thu, 10 Dec 2026 01:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A80606A325;
+	Thu, 10 Dec 2026 01:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhrBTtcv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929071F00936;
-	Thu, 10 Dec 2026 01:01:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4/b6iyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63DF1F0092B;
+	Thu, 10 Dec 2026 01:01:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864491;
-	bh=ums3pyKYZ571iEGb5svROEIu0PDbxOJ5AW8coqqTK5o=;
-	h=From:To:Cc:Subject:Date;
-	b=fhrBTtcvIr0+7vN1KFxYW1xUuK8OXv9M2d66EdVDl4RATlQz6AzbTfYyCLb8mTcIS
-	 53vkKFhXPXBM0vzN20aahP9oHtJaLQPfxUNzmm578+tma6Id6HPpwCj3KLaNyZk7py
-	 sGfq1F0YW2OZG1Q4ylORqOkd+PDqNizzdbbK8COY5iAxujom7a9dPqpJjXlOK48fzf
-	 +OkIrfL1mNcUIYDjkhXi+oeGKzxCj7y7kWMlCqwxxr7y2ixmPair0MN9NghRJejvK1
-	 053LhblcMyVQRolhoCKe/n7oVNeetv3qRmU6vsOmtZjZNvhZZNhVn7wGJ1lAwuyym/
-	 vwPNM/MUlldUg==
+	s=k20260515; t=1796864496;
+	bh=mNWp2Ucg38kuKHwJImZfxnWlKf9ey1mLYYh5LwG8AUA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=H4/b6iycxHQATGF0k4Q79wdqWYViwRCTvDTBVIoBlkHHWXk0CqSfcwcEGR4K7Cpm7
+	 ptdpeEs6wjAz/oLvPzZ6sJNPNoW8IR7yBp7sszzHbVCIV4umS+iaiuqqZOleo4tluy
+	 nT92nm7hQUKt+cuzBG0hP56PadH9PhWmJvacl54SaA/qwlSafS3Jojg6QZzn2mEdE8
+	 B2WMNBk8w2fj9OAGAn2wvKrDF0lkBfr2r84RB+7TQM8Z0o4x4LwB/AchXPU+6IofG4
+	 IQWpePIfFAsWgXVoSK2XpZiwBP9vmqCg10Wyle0ng9BueqN1tjf66aUzqeuZ/hu88r
+	 f+qJL/7kFTMTA==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
@@ -59,10 +59,12 @@ Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	richard.genoud@bootlin.com
-Subject: [PATCH net-next v6 0/2] net: stmmac: add SL2610 ethernet support
-Date: Thu, 10 Dec 2026 08:41:03 +0800
-Message-ID: <20261210004105.7311-1-jszhang@kernel.org>
+Subject: [PATCH net-next v6 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+Date: Thu, 10 Dec 2026 08:41:04 +0800
+Message-ID: <20261210004105.7311-2-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210004105.7311-1-jszhang@kernel.org>
+References: <20261210004105.7311-1-jszhang@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,62 +76,166 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series add Synaptics SL2610 ethernet support.
+Describe the Synaptics SL2610 integration of DWMAC 5.20. The PHY
+interface mode and the routing of the shared MDC/MDIO signals are
+controlled through system-controller registers.
 
-A consolidated MAINTAINERS update will follow once the subsystem series
-have merged, avoiding overlapping changes to the Synaptics entry.
+Add the compatible to the common DWMAC schema and show a PHY connected
+to MAC1's MDIO bus in the example.
 
-since v5:
-  - fix the latest sashiko issues:
-    Disabled legacy MDIO auto-probing without an enabled mdio child.
-
-    Made ownership and routing checks use plat->mdio_bus_data,
-    matching stmmac registration.
-
-    Moved offset validation into probe for both MACs.
-
-    Updated Kconfig and binding descriptions.
-
-  - collect Reviewed-by tags
-
-since v4:
-  - fix sashiko issues
-  - address Rob's review comments
-
-since v3:
-  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
-
-since v2:
-  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
-  - add mdio owner validation per Andrew suggestion
-
-since v1:
-  - switch to one MDIO bus solution instead of MDIO demultiplexer
-  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
-    will be sent separately
-  - add constraints for interrupts, clocks, resets and so on
-  - update dt-bindings example
-  - use .set_phy_intf_sel()
-  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
-
-A consolidated MAINTAINERS update will follow once the subsystem series
-have merged, avoiding overlapping changes to the Synaptics entry.
-
-
-
-Jisheng Zhang (2):
-  dt-bindings: net: Add Synaptics SL2610 DWMAC
-  net: stmmac: Add glue layer for Synaptics SL2610 SoC
-
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
  .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
- .../bindings/net/syna,sl2610-dwmac.yaml       | 128 +++++++++++++
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 169 ++++++++++++++++++
- 5 files changed, 313 insertions(+)
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 128 ++++++++++++++++++
+ 2 files changed, 129 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 
+diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+index 69d88a9b1925..619c389d8838 100644
+--- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+@@ -120,6 +120,7 @@ properties:
+         - sophgo,sg2044-dwmac
+         - starfive,jh7100-dwmac
+         - starfive,jh7110-dwmac
++        - syna,sl2610-dwmac
+         - tesla,fsd-ethqos
+         - thead,th1520-gmac
+         - ultrarisc,dp1000-gmac
+diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+new file mode 100644
+index 000000000000..1d81f4934b7e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+@@ -0,0 +1,128 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/syna,sl2610-dwmac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Synaptics SL2610 DesignWare Ethernet MAC
++
++maintainers:
++  - Jisheng Zhang <jszhang@kernel.org>
++
++description:
++  The system controller configures the Ethernet PHY interface mode and
++  selects which Ethernet controller drives the shared MDC/MDIO signals.
++  The Ethernet controllers share one external MDC/MDIO interface. Only
++  one controller may contain an enabled MDIO child node, describing all
++  devices on the shared bus. Other controllers reference those devices
++  through phy-handle and omit or disable their MDIO child nodes.
++
++select:
++  properties:
++    compatible:
++      contains:
++        const: syna,sl2610-dwmac
++  required:
++    - compatible
++
++allOf:
++  - $ref: snps,dwmac.yaml#
++
++properties:
++  compatible:
++    items:
++      - const: syna,sl2610-dwmac
++      - const: snps,dwmac-5.20
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: MAC clock
++      - description: Peripheral register interface clock
++      - description: PTP reference clock
++
++  clock-names:
++    items:
++      - const: stmmaceth
++      - const: pclk
++      - const: ptp_ref
++
++  interrupts:
++    maxItems: 1
++
++  interrupt-names:
++    const: macirq
++
++  resets:
++    maxItems: 1
++
++  reset-names:
++    const: stmmaceth
++
++  power-domains:
++    maxItems: 1
++
++  phy-mode:
++    enum:
++      - rmii
++      - rgmii
++      - rgmii-id
++      - rgmii-rxid
++      - rgmii-txid
++
++  syna,syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: Phandle to the SL2610 system controller.
++          - description: Offset of the Ethernet interface control register.
++            enum: [0xa18, 0xa3c]
++    description:
++      Phandle and register offset used to configure the Ethernet PHY
++      interface mode. The offset also identifies the Ethernet controller,
++      with 0xa18 corresponding to MAC0 and 0xa3c to MAC1. The shared MDC/MDIO
++      routing is controlled by bit 4 of TW_PORT_CTRL at system-controller
++      offset 0xa04. A value of 0 selects MAC0 and a value of 1 selects MAC1.
++
++required:
++  - compatible
++  - clocks
++  - clock-names
++  - resets
++  - reset-names
++  - phy-mode
++  - syna,syscon
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    ethernet@f7a06000 {
++        compatible = "syna,sl2610-dwmac", "snps,dwmac-5.20";
++        reg = <0xf7a06000 0x2000>;
++        clocks = <&clk 13>, <&clk 45>, <&clk 15>;
++        clock-names = "stmmaceth", "pclk", "ptp_ref";
++        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "macirq";
++        resets = <&rst 6>;
++        reset-names = "stmmaceth";
++        phy-mode = "rgmii-id";
++        phy-handle = <&phy1>;
++        syna,syscon = <&chip 0xa3c>;
++
++        mdio {
++            compatible = "snps,dwmac-mdio";
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            phy1: ethernet-phy@2 {
++                reg = <2>;
++            };
++        };
++    };
++...
 -- 
 2.55.0
 
