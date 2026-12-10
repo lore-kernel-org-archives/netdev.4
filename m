@@ -1,59 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920153;
-	b=P9op/Vw+VQM0rDBkMtWqKF7xZkjybcz0Q19ygeAiBwy55X/nG1IGlBfrIpckduZ2nR+z
-	 GtIvWrp7ZSuYTBqHwCxL3jhf+Li2lybcKhxVrpsYDXiC6xWyoP/BxCedoMveSNYXs4AQ7
-	 fjPnDv8EsmwsPJ03f9gxZhtxfwqwW4mdNfeIZ57b3v+kgp+RRJqycdCdsY6gfYe06mjBN
-	 D82tVQpokyHV0BDvF5CuacxTgOXrLjgMo+0HPtK3DrOo+wc+CBOUlpT42ulTebFGgaVnF
-	 Awsp+5olahRKOLVVzFKeLaNl27SlvxChEZ3f9F6iSlSQ3Ex1PeSrRDxzuEp6S+Pmjcw==
+	t=1796920627;
+	b=uTdwqXV5ActH58yMysQUu4jVHi2ImJbj8xvmqxT/CpenHQLPQUZ8qjNHKK5dQbyQY6Pz
+	 iLhpheEl8FNPEWJf1oezR/+beBNLj8RnkR9h/3iRkXIYbYIUYBWsk2pdNC8iXJFRaOgEO
+	 8L0U+3oyX8RwyrD2lCIMMdyxJzIFueS+++KZw0kK6GkbK5zy2sMhfyvQg663KPrQqm86d
+	 8c6/gr0o51rODpCC+w6TvUe9+ysjBvmhJ9GOQC2FiKKIBDY8EA0bAb8WPWyJJFTC6EwAn
+	 xL4QkvSVDoNFmmLFUljGxkrgPztTs94wbZD+utmopLyMau2kQOxhzULuaZOGnpkbggw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920153;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tFKocVwJ3xoW74S/ma3iwqLYNUCnlQuA76Y7O1BMlN0=;
-	b=hD7dwTJngdR5RCv0uiAqsxwKKniwb5/qA62x1nmAtgyCzNSoiNrQwcR0vg/sZrULsu97
-	 eJYh09icJyXglFaKMsk8AXG3QDhztf4W4iIhlTLgn2tVrtGm/7orBRMI/3E4EqJupgytD
-	 EC7FdRTB0KAg4ANleb58djZSN+a6lqd7hvhVmi/XVdQOOKBF/e+IrdIBfz8OTM0p3dOOg
-	 wRZuJosqaSS99dUmQcVCwnAdXhcmI3yflS+bOFNLJKXxnzW7d4zeQPF4bQ6fXt2b6uNnv
-	 FqYqzI1XWeLD6XSXM5wnqiGv2SGjXdpdPuG9r/b2QaW2ypSbLEi5zCirrOtq4VLJ91g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sBSVb3V1csROzakj7FWkpl4USxoZcqsJ1nvmhD6uHRk=;
+	b=rVuzOqUiOfHlNy5BlAQ3xDhrBXMnzDvNeFQU//YOyUViTDSUeNVk/jrCZGVjwiXXfYaM
+	 xOCfrTHBDHAfxxQVgUaSG43cr4REOFIVvguIzhjq9FtO7V2yetB/UK+AiE8mSZFHwMD6f
+	 k05+VKehxeVT2bV/Ffrj5KkQX9o2+X9jAIbnPf3cOE5ozd/a8dmprXP7RqDMCxEacVBbe
+	 WzQveI7m43KQPV1kRVmo/z4FxoldBp4WsqdBSFku1L0k+KcbWHjXy/z4o4Qw4GrAKHtSU
+	 2dLrz+jmHDnbcRW/tNEkwwQeDqQvciuNUMsFbZ2145Ok1FWm/JVmOQALuWqKIEoKOyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrgAm3ua;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=OPm97uyg;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E512606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD46606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrgAm3ua
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543861F00936;
-	Thu, 10 Dec 2026 16:29:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920152;
-	bh=tFKocVwJ3xoW74S/ma3iwqLYNUCnlQuA76Y7O1BMlN0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=JrgAm3ua0Y3l2/DQktOXdviewc8YfUiIBPoZ/HKBemCo32KmfpH57z7nowF9wNQ1+
-	 8IhnjfNuogc3UMGf+bWyXz1Mtnq2X+IcGvUdVtbBWYcTcVvRIvz+MTzLosDv+6iB7z
-	 aZp2erqxwjJIUUuynXzZfHSeK3u4nZ2XP1/5c29LSn0wTRmj67wAx/mCR9JirfGXX0
-	 BJspaSn4bFo7bhmlqaiDZj6yWiU0gv3Wat2l0Ro7DiQZccqitQKi3j5m62MHbNWLX6
-	 uExG4XmrLvOzAciCR/lFAxPXNnyCfP2giIiC5JLF8Es6PZwj2/VOOcW1ZgkNie09ns
-	 v4Gjq7QhQlx9g==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org,
- magnus.karlsson@intel.com, magnus.karlsson@gmail.com,
- maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kerneljasonxing@gmail.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
-Subject: Re: [PATCH net-next v2 04/11] ice: add USO support for AF_XDP
- zero-copy
-In-Reply-To: <20261208120959.1194255-5-magnus.karlsson@intel.com>
-References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
- <20261208120959.1194255-5-magnus.karlsson@intel.com>
-Date: Thu, 10 Dec 2026 17:29:09 +0100
-Message-ID: <87ld5xumju.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=OPm97uyg
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cd69954c755so40444a12.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:37:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1796920626; x=1797525426; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sBSVb3V1csROzakj7FWkpl4USxoZcqsJ1nvmhD6uHRk=;
+        b=OPm97uygB08C9VicNIKp6tBeTtGzgaNpxzLJHb+drpPDXLxVGtT7K4WB9A2u1nSuVY
+         hiQQSuRFrb4EjWPqM2AnzbMo9fMZ5DkKCkWjtjN2hTaQsy/OfR7jTueuxHN5cSMNyeUN
+         t3zbzCOTSprr5tMCrbNTRDrQfAXw7+5PUclO54g1OqXtht8PME3EDwPjL8/cCVlVbW2b
+         1PAMtlPuTdXkICagEsD9waHtW78FC9axTnrMTE/8yklFqdVwTPv70y/LV0h2ahQ430K9
+         SHOSYYyPdo6ytm7X+SSAB/MU3wosvVaZBCmjHJez1gxx6dM1FurUTKROtSdsQ2ARgPn1
+         k71Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920626; x=1797525426;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sBSVb3V1csROzakj7FWkpl4USxoZcqsJ1nvmhD6uHRk=;
+        b=shZ27BIBMwg1OnhABzPKx0s0+9T1uamf+66R/ePHE+0+Pb57IKlNoz7K0Ax96o4Giu
+         TK/kopX2BrPqxF+e9VzDFzi3/MPrrKeuvBSfHlFqt6UGE1SfhO1RJRIxc686N7Yy+QhQ
+         NjCnziTPp7bNhVuGX6KcozjPys3WlZY4TgBdWazpw/R04KaERZSvySsr1FNuPXNa1Eaz
+         J0TcdtihFl9cb1EdnW2QlajEeKP0Zq7SAzI30nwzgw07awwExzyJQOCm9CJLDwnaIdIP
+         D8+k9X+a4prV5bUFp/6Z6NF7l4lfdo8pqEY/I34w3QpwmjJQTvAkdw0ccz4flRi1rOiL
+         82gg==
+X-Forwarded-Encrypted: i=1; AL+hErHKfTs4MNgCT7mNKptOGR6qaqSIookeKukdTAK1t2p+DIshVvbme1p3R3yKuLVFszvKBm8sVlA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmRAVkAek5h4U3Y2m3R7NRdiFANRFZGT5v7UdTiRHeHVPbE5GC
+	HzWcV6aTU/XId8BmeuNAzVMieKlOgdDri4+vL3IeEIBFbKFohQxkSh1GVf7NjxLpJWmIpWIA8hi
+	dEEx5dpPzAKt3wxOzpGEsGSJtkuxOdvs2WOOB
+X-Gm-Gg: AZFdTZfVAhbRCC87eJxaC61foYO+7zoWWiawDVUlPrOvMJMzIhYJJqMdsBela9VlqlC
+	Plbb099jqJld5JlNY/cBruUgobUDDg0zNqLz26uzx1pFMXXFHHAXKPWzYRYvOcrJBm2OR63xiMR
+	hWVtz+KF/+LORvkJDoIs7Rvy0SDQF0h31bJL3Xe/xeVYgyRGlg1wWUw+1Pu5ItHK3HKovw2qt4B
+	5fQF7rym77wXQ248dDEIGxQA75QZwshITlpxJ6fls4SD6tlK3ktM+kGYgAYwCnoAiUQlbCy0TNB
+	FUBQGdnf9RAxWh9WN8zSmt7zpe9z2tKPcP25nk2rV6VcHokGiugAJJFxTouTR4B5xYNxmGP0v1E
+	yJbvCXU5XVLxAV7BKtuBa8hpL/FMlcAeHW9kUaoo=
+X-Received: by 2002:a17:90b:3c8d:b0:3b5:29e:11a8 with SMTP id 98e67ed59e1d1-3b86f102427mr6716092a91.8.1796920626078;
+        Thu, 10 Dec 2026 08:37:06 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89f9465d8sm911425a91.5.2026.12.10.08.37.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:37:06 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 2D6FE3401AC;
+	Thu, 10 Dec 2026 08:36:35 -0800 (PST)
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: leon@kernel.org
+Cc: jgg@ziepe.ca,
+	idosch@nvidia.com,
+	willemb@google.com,
+	bharat@chelsio.com,
+	dsahern@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	slingappa@everpuredata.com,
+	rpatil@everpuredata.com,
+	linux-rdma@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Spread rdma_cm connections across ECMP paths
+Date: Thu, 10 Dec 2026 16:36:35 +0000
+Message-ID: <20261210163635.106131-1-tmenninger@everpuredata.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203234720.2428689-1-tmenninger@everpuredata.com>
+References: <20261203234720.2428689-1-tmenninger@everpuredata.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,38 +115,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Magnus Karlsson <magnus.karlsson@intel.com> writes:
+v3 is posted with only the RDMA patch, for rdma-next. The IPv6 source
+address fix and its selftest are dropped, since Ido will fix that in
+net-next.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_xsk.c b/drivers/net/ether=
-net/intel/ice/ice_xsk.c
-> index 0c1ce3e86a45..7d4a09c6da7c 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_xsk.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_xsk.c
-> @@ -153,14 +173,130 @@ ice_xsk_pool_enable(struct ice_vsi *vsi, struct xs=
-k_buff_pool *pool, u16 qid)
->  	    qid >=3D vsi->netdev->real_num_tx_queues)
->  		return -EINVAL;
->=20=20
-> -	err =3D xsk_pool_dma_map(pool, ice_pf_to_dev(vsi->back),
-> -			       ICE_RX_DMA_ATTR);
-> -	if (err)
-> -		return err;
-> +	/* No header slots are allocated then, see ice_xsk_cfg_uso_slots(). The
-> +	 * pool flag is left alone, as copy mode is a fallback if this fails.
-> +	 */
-> +	if (pool->tx_uso_supported &&
+https://lore.kernel.org/all/20261210134729.4294-1-tmenninger@everpuredata.com/
 
-Curious here; pool->tx_uso_supported is announced/true if the Tx
-headroom is enough in the setup/bind. A user that don't care about USO,
-but some other offload will still pay for USO in the driver.
-
-Reserving metaspace is not the same as opting in to USO, right?
-
-Or maybe the cost is minimal? What I'm asking is -- does the user pay
-for USO, regardless of use?
-
-
-Bj=C3=B6rn
+Thanks,
+Tim
