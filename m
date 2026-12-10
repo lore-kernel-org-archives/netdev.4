@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894258;
-	b=Skz5+IoVaAOwbThgzMxZ1aEssC6HR5g8BiXVQAL/YkIHADde82Vc6DCiQP8vKVSqGqMZ
-	 5VnU3lrDPyZu6vaPV03A5Q4rkjpHq4BWPsD7+aTG5PPN6dWYFmoBcFGSCf9XdwFA0UWMY
-	 lWtNjfukpPWroHXCmgGl/igQMsiJomBQnLYkJ2bjG65zrHU4KoblbImGPjfJzKecSAxGc
-	 BoWBAS1qz104OWrmF3p6ag1FHCF6/D+hqydqP1jebVDyEKjDQ9cH0VRKOTZC0MRNfOjBC
-	 ErhFa7NDKYRHxymn2B+NdWh4gCH+NFOZOslwDCkuZsAY2kmWKRmJZAK6j2eNsKyUJAQ==
+	t=1796894260;
+	b=4EcIW8gnotn4tZxAu+mTyk4moQeSfF+fp0Z34J2u4OUkkOtXzhDwfonXbgL/OBaYs7XY
+	 cawwRxJ2y+OGs0PmVfgOLyiLFdCmdM0C6MDAXHodC5uITdXNPzAETtIhyAUe165o02ohp
+	 YMSZI30r7rSqp4vJnp1qDg3JzfnopCJSt9mpMUoRIbjjXxg2yWJ4jLwbFFoIMvdku7oep
+	 7kNVz6pt/S4qlsCcpAOziDjE5DLuPl5/erQXi9t8Ln+CDOSuBnkdbHII4p0M0YjRwBNcp
+	 w+pAoVxrBPvp2iCqoEOp/ULo1CVG23WIA+PnXFaSiLu0YgjLHCKSUXM336MmaW+BBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N/ILURvT2rt1obhxxtuDTk4GbhAxNK43QJ1PKpw+DPU=;
-	b=aDp+tVeRTuyVXfMmmpKyalqNICTZZuUYMoQcruI5N632OulSRZN4kJVIO0b851MBYkYN
-	 U+FI2/z03ttrRbg5l2szF8sJc108Yf5hWKcUDggXUpQEjqkujoYJOnzpLV+bpDC2h+1UB
-	 vdG2Ua54DDKasmQuY231nALBpKKFBfnL2oWeA8S6IUYKYMTcX5yWFyHcf9UZbdn3qrbNa
-	 d87wVn0HlYl13xPA7iKAJYd8wMgPS71oIGbGj7k9Bsc1BdGWwyRn7DPXxf4nA2HG791ZS
-	 qlz8a7FPZrE8IEVygq4x9WHvcfQQZ3R5evnH1NLJ85E3KtyWUhXSx4JntXYmqXX5jZg==
+	bh=6xXr7Q497QgPjb2NbCfZbhL71iLRARNdiqNl10t1wu4=;
+	b=1u6JrkUuLdQ9mC2h+MiX1KgGvwgWwVZp8NoqFfZX9fIM0DL6KA+leQMYVqVJsQY1MTCt
+	 iTuBkc6b63GjuArKOlAQMKngs0NQipN8fU9CjJYB3BMICgfoTluvmfrn6/AlmoKGf8lu6
+	 Nu4eCm9PpeFYVyVhVcnGhLu+X9vL5MogVCU75b3+GWP4WY4UsdSi4LhAbFAcwqoPU+Jst
+	 e+8bKDMNxfNWr0znEa8AivBkkWebG8otioUvZQovAL/LTriPMKRqKhXG/OISRbxSbwmww
+	 DFxmKqtiIw+0dT6D3IBfIsl+nu+1NUYmDJ+H4XVZ/gfcpkihuoWfKFqNUyrrL4cBRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=j4hnFwbs;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=RnuaMFu6;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42A2606A33B
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42A2606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2BC606A682
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 09:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2BC606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=j4hnFwbs
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3866a784546so2762068eec.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:17:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=RnuaMFu6
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-15ea896ddc8so535517c88.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 01:17:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796894257; x=1797499057; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1796894259; x=1797499059; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N/ILURvT2rt1obhxxtuDTk4GbhAxNK43QJ1PKpw+DPU=;
-        b=j4hnFwbsOV3zdyD0CMtf6+Od2WtRWjyFVeT05P9jA+i3nnqCvm9XVYltY/p5//WcjN
-         39ZHGTsR4azwwooH4tLvQoAqM2b8yvbUqEhj9+o+ZjbaSlx6FKjWx6x8ZXWtOwGcMpiL
-         v3Zlm06Z2JTiB2PtxiJ6ZjdtoZWa0zmSmDtEOwKHdUtdTujtrdA8d5dnqjjycst56/9c
-         W8Qpx6wFyaYdDIBWdVFA/09qeo9xhZuJTdoAFRVrsJi3aqv4jyin2Wb++4JyeLdH4K0J
-         sOKs0FuywufM/OCdVaiI3umqdxpScvo252FA8sd9yKwB6K0QMoxVqygBZn4bXo7cSZLU
-         SLjA==
+        bh=6xXr7Q497QgPjb2NbCfZbhL71iLRARNdiqNl10t1wu4=;
+        b=RnuaMFu6YzHwxQSkS9AXmFA+KC4XRuYWpkO9BPLKg0Avia137p92S6U4ca0DePiEXp
+         o0ws1NVoyLVciN1cYdiygQkty5zVdkzl7vj9NJbNrDCn+iI60mdMprSu4uAnPrlpZ97o
+         E1RTcbYti32hxWbTeseDIJzPvvt1Rfq4nvtutUPHMJBTQLybhtk7nZZbWXbduM7tfp8A
+         /Mpzavwob6u0xtzGSrZQoyS2IuOgL4dd1huWokUmxNLZIUm7PUzs3PPqmM4kYy2rlS6G
+         AdD26dwlk2M6Xv514f0BSO4LNVGzTsW8ZOVX76aQM02r25aOOpgtEH2WBxM0ZrXnhyLl
+         7iPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894257; x=1797499057;
+        d=1e100.net; s=20260707; t=1796894259; x=1797499059;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N/ILURvT2rt1obhxxtuDTk4GbhAxNK43QJ1PKpw+DPU=;
-        b=uGSYq+9e3Q5+tiI3MKKUAl66LbYBnJICYdXdDQzPY228XLiM4ldavJ+/EVgbt1td/I
-         dIIEQSEihNmJn9/p65pKeRlH4k5YQDNCX37WHS4hNOeMsXuhZq1gaqC3mOQ5oTy1LKFC
-         H27qp64Z2lxbgnhs+r+SinjXabd/heVfqX9horeXbI93eRDSvBUkQAakx+ZmBJF36Iu0
-         RwEh36fmnTzrppCEQvcGkGcIG8+tUAZD8uh/6tiFqhFO8xsp7t27a7UED8wfPKWrwHD5
-         ED2+einomS6qXo4DIDDQ94jokMKJyIadOd5pERcpi2JsKBx8lIA+24GDJHQudIvYUQVE
-         6jzQ==
-X-Gm-Message-State: AB4q+uF5ZKe6BzOw/bwhqN/q8Zg6ZIya9wry6Jcw6XRolqOCLxNAVsiR
-	O2OGEqusRr48i1+2ZoeAO69jiLdMEjLwME3BDlM6AcJxH7+Jg6L+ynEYh3RB4o0w/MQ=
-X-Gm-Gg: AZFdTZcJqO3h/W/XSzugc5nT0+hxZcOyCASPFD/nXRCP0EI0hB3xTQazewSLtPodsnR
-	cUfVvWJZ2B4A+BotAVnGu/KPxgF4leh4ItayJT4nlW1SJFcYehuD5wK4UyBRdKc61FxjKXl6GOL
-	2qCE3oCRykicvsdQlBES57Y2S0IBxub1uYSN4OMXcehirJAZ11R6t0nXDLmryPa63/LsRRIdW54
-	x8b087NGpzHW4zTwrEM2aNOkrkRS5CzZKEfBIOayLzIy2ygK8NJ/4MNJc1Gq8cxBaS1G8+z1vB/
-	5RbHGl8ibM9t7o6iPJHDByfoCAm/y1wJVE3UmFtCqWMqMttoSXxgE0JMEC+2topRmcnMLsLmOqu
-	AK5s6RjI0BXHZMTE+/FVyowUCgX8ME+F+gTEbi8CXibmUfrRbaYQiJ4O40wyndafWt1QYAaK0SY
-	XvRPQ9Yc7uGbyDa6rJjClyouzvUbWGyhLT5PeCpLRK/xrTp9QS/A5FBS+3zusNlyFLpwxlCxR26
-	H3pajpnVFkqbQgsu75z3E/oU8PL9w8tRD7Ypo7rYqhGzrWxVb3T1Rvn9b9TWpufzB5AbS37oDrg
-	+wfqKV8dsaZXKa9l76OVTm03nH180P1+9zlYJBwbF4V5krhOFVHWap8TdhBbSNgeVNHy+YwYavm
-	d7deBO2ja0AAuunA3ITjtio7e65s=
-X-Received: by 2002:a05:7301:da83:b0:387:44ca:2d6 with SMTP id 5a478bee46e88-389bc32ff2fmr4204310eec.8.1796894256867;
-        Thu, 10 Dec 2026 01:17:36 -0800 (PST)
+        bh=6xXr7Q497QgPjb2NbCfZbhL71iLRARNdiqNl10t1wu4=;
+        b=BRW+p0lozV17qeuxpdSjoewrugYY0lpbKp5huVIy5q1Prm1uLaVbahW1NsYrtStoQE
+         vfmws1SG47YyZWmeM7xl1wp4p8PKzuFpCl+DAQT4CW8b3P/+QdwVluzHXl0TvJutvwdM
+         1PgnMhUMfkJuwu5ha5xkPhA0//5byW9uhb4jU7j0tsiHlfliUOdRtDdrT+iJz4QzwkiI
+         u8RydesYEtVIQY1gwXVvo1rHUDhckiwustFMFv320svN0tkQZ5fUkA+VAOYI9Op7L0/B
+         QP/pcsP9x2DUN9bL0QC+x4ZxTxwUEmtISzcKIucj/m1YZh6vlBkKK3MRXbVBEHJ5BO5t
+         JjEg==
+X-Gm-Message-State: AB4q+uFrJKJ2R0zVEQBGacvw+UMAFYgVuHgnF/9IrGE7R1q27AWr1PIo
+	FLTrqfxticAiKKtslzZRV3dACMk/EvdcPPM9ForrGcdUHIsKu9dUZEjnkkK44IlojbE=
+X-Gm-Gg: AZFdTZdyj5L4qcWMJPqnVsccKaTex7CB1ZVI62+Os0FpVnHF0lYJWzk2cVVqtsU0yjB
+	YybA7jc06Nu21FRjFWvRtjc+uFQSYBJcWuETvytl7r2zMbiRJMZMuuiHR0oOEpPUD/Ssc3zuMKF
+	zPclp0Z9GmM9qqz4YmZJ8R/+xIFtYtymDCM9hgYQ6ycU9RNe3nAXITsbvWM7lrdxPEVDwJ+MfNj
+	/6tOa0HYv51VAg3dXaM1Ss3c+SICtnxvo0LOCmbhTADDJffYlEt2M8lSgQhWd2HbAQkhWiPityU
+	m7gASAJmlM/OqG8oFtlhqE+65ElYiu3VSr7KzlXwmB253exUHQJt5/2p0/eGR23G7K6Tyqp+u57
+	L7JMfpvxJFW/dyJ3KPP/yj4xq/bvv9c3pmBjnaJ07dOOKMCmxe+1cm1AnaWmSH+y3betDkwnIwJ
+	0I/jJDzY4zkNDwKqwPG7xaOSI7yK+i+HKY0Y7kb+S9ikQIok4k/TRlEHRC5UwwAji+mSWAc/V2i
+	oFiKSqXDxBeAvWT/r0DyvFAs7aFfJHVaSQhFZsUfycVEchxppKKdoOy4uEK8WZgSdeZb6uAxnIr
+	t11hgjaDuTLQeVOatJhvMxswYKdUwbBBvjpGZkHvABHPgkbG/Q3X4K8SUheHm4VgaDPjeL1bqyE
+	MUbxE2QvE9vDgcQH39pws6BmogjU=
+X-Received: by 2002:a05:693c:20ce:10b0:36e:b05e:9a74 with SMTP id 5a478bee46e88-389bc5c857amr4509036eec.30.1796894258650;
+        Thu, 10 Dec 2026 01:17:38 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm15643309eec.24.2026.12.10.01.17.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm15643309eec.24.2026.12.10.01.17.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:17:36 -0800 (PST)
+        Thu, 10 Dec 2026 01:17:37 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -89,9 +89,9 @@ Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH net-next v6 2/3] amt: bound the source-state work of one Membership Update
-Date: Thu, 10 Dec 2026 09:17:31 +0000
-Message-ID: <20261210091732.4091243-3-omar@blockcast.net>
+Subject: [PATCH net-next v6 3/3] amt: make the per-tunnel group and source limits configurable
+Date: Thu, 10 Dec 2026 09:17:32 +0000
+Message-ID: <20261210091732.4091243-4-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210091732.4091243-1-omar@blockcast.net>
 References: <20261210091732.4091243-1-omar@blockcast.net>
@@ -106,139 +106,208 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The relay applies every group record of a Membership Update under
-tunnel->lock in softirq, and ip_mc_may_pull() is the only bound on how
-many. A record walks its group's buckets and sources several times, so a
-report naming one full group in many short records costs far more than
-one refreshing the whole tunnel: at the defaults an Update of about 180
-empty records against one group, 1.5 KB, walks its 256 buckets some nine
-hundred times.
+A relay caps what one gateway tunnel may hold at AMT_MAX_GROUP (32)
+group records and AMT_MAX_SOURCE (128) source records, counted across its
+groups, both compile-time constants. An SSM receiver uses a source record
+per (S,G), so a gateway needing more than 32 groups or 128 channels
+through one tunnel has the excess joins dropped, and the operator cannot
+raise either limit.
 
-Charge each record for the passes the mode handlers and
-amt_cleanup_srcs() make over its group and for its per-source lookups,
-and stop applying records once the total exceeds twice what refreshing
-every group the tunnel may hold, with every source, costs. A report that
-refreshes the whole tunnel uses half of that; a larger one is truncated,
-as a lost report would be, and the next periodic report restores the
-state. A record for a group the tunnel has no room for walks nothing and
-is charged only for the lookup that found no group, max_groups chain
-entries: a refused record costs max_groups and cannot repeat that lookup
-uncharged.
+Add IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES, read when the link is
+created like IFLA_AMT_MAX_TUNNELS; zero or absent keeps the defaults.
+Gateways drive these allocations, so the policy caps them at 512 groups
+and 4096 sources per tunnel and, through strict_start_type, validates
+them and any later attribute strictly. Report both in amt_fill_info().
 
-Found by review (Sashiko), not seen at runtime; a gateway that completes
-the Request and Query exchange can send such an Update.
+The hashes keep their AMT_HSIZE (256) buckets: sizing them from
+max_sources would push every group and tunnel node into kmalloc-8k once
+max_sources passed 2048. A chain averages 16 entries at 4096 sources,
+which only lengthens a lookup.
+
+Raising the limits also raises the previous patch's bound, twice a full
+refresh. A lookup that misses walks its bucket's whole chain,
+max_sources / hash_buckets entries on average, so each is now charged
+that many visits: one at the defaults, 16 at 4096 sources. The bound is
+then about 3.0 million visits at the ceilings, 25 times the default
+120,320, so cap it at what one legitimate report can cost. A host splits
+its report to the MTU, so one names at most mtu / 8 groups and mtu / 4
+sources. On a 1500-byte stream link that is about 440,000 visits at the
+ceilings, above the roughly 357,000 of the largest legitimate report. A
+gateway sizes its reports to its own MTU, not the relay's, so the cap
+assumes at least an Ethernet link: a lowered relay MTU does not truncate
+a refresh, and the defaults' 120,320 holds at any MTU. A report larger
+than the relay's MTU, from a gateway on a jumbo link, has the records
+past the bound ignored at high limits, as an over-budget report already
+does.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- drivers/net/amt.c | 49 +++++++++++++++++++++++++++++++++++++++++++++++
- include/net/amt.h | 10 ++++++++++
- 2 files changed, 59 insertions(+)
+ drivers/net/amt.c        | 66 ++++++++++++++++++++++++++++++++--------
+ include/net/amt.h        |  9 ++++++
+ include/uapi/linux/amt.h |  8 +++++
+ 3 files changed, 71 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 79d68bcc7..f24964831 100644
+index f24964831..5382c8422 100644
 --- a/drivers/net/amt.c
 +++ b/drivers/net/amt.c
-@@ -2157,11 +2157,45 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
+@@ -2157,6 +2157,15 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
  		amt_del_group(amt, gnode);
  }
  
-+/* The work one group record can cause: AMT_REC_WALKS passes over the
-+ * group's buckets and sources, which add_srcs may grow by nsrcs, plus
-+ * AMT_REC_LOOKUPS lookups per record source.  A record for a group the
-+ * tunnel has no room for is refused by amt_add_group(), walks nothing and
-+ * is charged only for the failed lookup, at most max_groups chain entries.
++/* What one source lookup can cost: a miss walks the whole chain of its
++ * bucket, which holds max_sources / hash_buckets entries on average once
++ * the tunnel may hold more sources than the group has buckets.
 + */
-+static u64 amt_rec_cost(const struct amt_dev *amt,
-+			const struct amt_tunnel_list *tunnel,
-+			const struct amt_group_node *gnode, u16 nsrcs)
++static u32 amt_lookup_cost(const struct amt_dev *amt)
 +{
-+	u32 nr_sources = gnode ? gnode->nr_sources : 0;
-+
-+	if (!gnode && tunnel->nr_groups >= amt->max_groups)
-+		return amt->max_groups;
-+
-+	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
-+	       (u64)AMT_REC_LOOKUPS * nsrcs;
++	return DIV_ROUND_UP(amt->max_sources, amt->hash_buckets);
 +}
 +
-+/* The most work one Membership Update may cause: twice what refreshing
-+ * every group the tunnel may hold, with every source, costs.  The packet
-+ * length used to be the only bound, and a report that names one full
-+ * group many times costs far more than one that refreshes the whole
-+ * tunnel.
-+ */
-+static u64 amt_report_budget(const struct amt_dev *amt)
-+{
-+	return 2 * ((u64)AMT_REC_WALKS *
-+		    ((u64)amt->max_groups * amt->hash_buckets +
-+		     2 * amt->max_sources) +
-+		    (u64)AMT_REC_LOOKUPS * amt->max_sources);
+ /* The work one group record can cause: AMT_REC_WALKS passes over the
+  * group's buckets and sources, which add_srcs may grow by nsrcs, plus
+  * AMT_REC_LOOKUPS lookups per record source.  A record for a group the
+@@ -2173,21 +2182,43 @@ static u64 amt_rec_cost(const struct amt_dev *amt,
+ 		return amt->max_groups;
+ 
+ 	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
+-	       (u64)AMT_REC_LOOKUPS * nsrcs;
++	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * nsrcs;
 +}
 +
++/* The work of a report naming @recs groups and @srcs record sources:
++ * AMT_REC_WALKS passes over each group's buckets and over the sources the
++ * tunnel holds and the report adds, at most max_sources each, plus
++ * AMT_REC_LOOKUPS lookups of amt_lookup_cost() entries per record source.
++ */
++static u64 amt_report_cost(const struct amt_dev *amt, u64 recs, u64 srcs)
++{
++	return (u64)AMT_REC_WALKS *
++	       (recs * amt->hash_buckets + 2 * (u64)amt->max_sources) +
++	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * srcs;
+ }
+ 
+-/* The most work one Membership Update may cause: twice what refreshing
+- * every group the tunnel may hold, with every source, costs.  The packet
+- * length used to be the only bound, and a report that names one full
+- * group many times costs far more than one that refreshes the whole
+- * tunnel.
++/* The most work one Membership Update may cause.  The packet length used
++ * to be the only bound, and a report that names one full group many times
++ * costs far more than one that refreshes the whole tunnel.
++ *
++ * Twice what refreshing every group the tunnel may hold costs, but never
++ * more than a report as large as this device's MTU can legitimately cost:
++ * a host splits its report to the MTU (RFC 3376 s4.2.16, RFC 3810
++ * s5.2.15), so one report names at most mtu / 8 groups, IGMPv3 records
++ * being the smallest, or mtu / 4 sources.  The second bound is what limits
++ * the work at high IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES; at the
++ * defaults the first is the smaller at any MTU.  A gateway sizes its
++ * reports to its own MTU, not to this device's, so the second bound
++ * assumes at least an Ethernet link: it covers at least 187 groups.
+  */
+ static u64 amt_report_budget(const struct amt_dev *amt)
+ {
+-	return 2 * ((u64)AMT_REC_WALKS *
+-		    ((u64)amt->max_groups * amt->hash_buckets +
+-		     2 * amt->max_sources) +
+-		    (u64)AMT_REC_LOOKUPS * amt->max_sources);
++	u64 mtu = max_t(u64, READ_ONCE(amt->dev->mtu), ETH_DATA_LEN);
++	u64 srcs = min_t(u64, amt->max_sources, mtu / sizeof(__be32));
++	u64 recs = mtu / sizeof(struct igmpv3_grec);
++
++	return min(2 * amt_report_cost(amt, amt->max_groups, amt->max_sources),
++		   amt_report_cost(amt, recs, srcs));
+ }
+ 
  static void amt_igmpv3_report_handler(struct amt_dev *amt, struct sk_buff *skb,
- 				      struct amt_tunnel_list *tunnel)
- {
- 	struct igmpv3_report *ihrv3 = igmpv3_report_hdr(skb);
- 	int len = skb_transport_offset(skb) + sizeof(*ihrv3);
-+	u64 budget = amt_report_budget(amt), work = 0;
- 	void *zero_grec = (void *)&igmpv3_zero_grec;
- 	struct amt_group_node *gnode;
- 	union amt_addr group, host;
-@@ -2194,6 +2228,13 @@ static void amt_igmpv3_report_handler(struct amt_dev *amt, struct sk_buff *skb,
- 		memset(&host, 0, sizeof(union amt_addr));
- 		host.ip4 = saddr;
- 		gnode = amt_lookup_group(tunnel, &group, &host, false);
-+		work += amt_rec_cost(amt, tunnel, gnode, nsrcs);
-+		if (work > budget) {
-+			netdev_dbg(amt->dev,
-+				   "Membership Update over work budget, %u of %u records ignored\n",
-+				   ngrec - i, ngrec);
-+			break;
-+		}
- 		if (!gnode) {
- 			gnode = amt_add_group(amt, tunnel, &group, &host,
- 					      false);
-@@ -2330,6 +2371,7 @@ static void amt_mldv2_report_handler(struct amt_dev *amt, struct sk_buff *skb,
- {
- 	struct mld2_report *mld2r = (struct mld2_report *)icmp6_hdr(skb);
- 	int len = skb_transport_offset(skb) + sizeof(*mld2r);
-+	u64 budget = amt_report_budget(amt), work = 0;
- 	void *zero_grec = (void *)&mldv2_zero_grec;
- 	struct amt_group_node *gnode;
- 	union amt_addr group, host;
-@@ -2362,6 +2404,13 @@ static void amt_mldv2_report_handler(struct amt_dev *amt, struct sk_buff *skb,
- 		memset(&host, 0, sizeof(union amt_addr));
- 		host.ip6 = saddr;
- 		gnode = amt_lookup_group(tunnel, &group, &host, true);
-+		work += amt_rec_cost(amt, tunnel, gnode, nsrcs);
-+		if (work > budget) {
-+			netdev_dbg(amt->dev,
-+				   "Membership Update over work budget, %u of %u records ignored\n",
-+				   ngrec - i, ngrec);
-+			break;
-+		}
- 		if (!gnode) {
- 			gnode = amt_add_group(amt, tunnel, &group, &host,
- 					      ETH_P_IPV6);
+@@ -3578,6 +3609,7 @@ static void amt_link_setup(struct net_device *dev)
+ }
+ 
+ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
++	[IFLA_AMT_UNSPEC]	= { .strict_start_type = IFLA_AMT_MAX_GROUPS },
+ 	[IFLA_AMT_MODE]		= { .type = NLA_U32 },
+ 	[IFLA_AMT_RELAY_PORT]	= { .type = NLA_U16 },
+ 	[IFLA_AMT_GATEWAY_PORT]	= { .type = NLA_U16 },
+@@ -3586,6 +3618,8 @@ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
+ 	[IFLA_AMT_REMOTE_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
+ 	[IFLA_AMT_DISCOVERY_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
+ 	[IFLA_AMT_MAX_TUNNELS]	= { .type = NLA_U32 },
++	[IFLA_AMT_MAX_GROUPS]	= NLA_POLICY_MAX(NLA_U32, AMT_MAX_GROUP_LIMIT),
++	[IFLA_AMT_MAX_SOURCES]	= NLA_POLICY_MAX(NLA_U32, AMT_MAX_SOURCE_LIMIT),
+ };
+ 
+ static int amt_validate(struct nlattr *tb[], struct nlattr *data[],
+@@ -3652,8 +3686,10 @@ static int amt_newlink(struct net_device *dev,
+ 
+ 	spin_lock_init(&amt->lock);
+ 	seqcount_spinlock_init(&amt->key_seq, &amt->lock);
+-	amt->max_groups = AMT_MAX_GROUP;
+-	amt->max_sources = AMT_MAX_SOURCE;
++	amt->max_groups = nla_get_u32_default(data[IFLA_AMT_MAX_GROUPS], 0) ?:
++			  AMT_MAX_GROUP;
++	amt->max_sources = nla_get_u32_default(data[IFLA_AMT_MAX_SOURCES], 0) ?:
++			   AMT_MAX_SOURCE;
+ 	amt->hash_buckets = AMT_HSIZE;
+ 	amt->nr_tunnels = 0;
+ 	get_random_bytes(&amt->hash_seed, sizeof(amt->hash_seed));
+@@ -3769,6 +3805,8 @@ static size_t amt_get_size(const struct net_device *dev)
+ 	       nla_total_size(sizeof(__u16)) + /* IFLA_AMT_GATEWAY_PORT */
+ 	       nla_total_size(sizeof(__u32)) + /* IFLA_AMT_LINK */
+ 	       nla_total_size(sizeof(__u32)) + /* IFLA_MAX_TUNNELS */
++	       nla_total_size(sizeof(__u32)) + /* IFLA_AMT_MAX_GROUPS */
++	       nla_total_size(sizeof(__u32)) + /* IFLA_AMT_MAX_SOURCES */
+ 	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_DISCOVERY_IP */
+ 	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_REMOTE_IP */
+ 	       nla_total_size(sizeof(__be32)); /* IFLA_AMT_LOCAL_IP */
+@@ -3799,6 +3837,10 @@ static int amt_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 			goto nla_put_failure;
+ 	if (nla_put_u32(skb, IFLA_AMT_MAX_TUNNELS, amt->max_tunnels))
+ 		goto nla_put_failure;
++	if (nla_put_u32(skb, IFLA_AMT_MAX_GROUPS, amt->max_groups))
++		goto nla_put_failure;
++	if (nla_put_u32(skb, IFLA_AMT_MAX_SOURCES, amt->max_sources))
++		goto nla_put_failure;
+ 
+ 	rcu_read_unlock();
+ 	return 0;
 diff --git a/include/net/amt.h b/include/net/amt.h
-index f36efcdd9..f4ccc871c 100644
+index f4ccc871c..f1a2293bf 100644
 --- a/include/net/amt.h
 +++ b/include/net/amt.h
-@@ -392,6 +392,16 @@ struct amt_dev {
+@@ -392,6 +392,15 @@ struct amt_dev {
  #define AMT_GC_KICK		2048
  #define AMT_MAX_GROUP		32
  #define AMT_MAX_SOURCE		128
-+/* Per group record, an upper bound on the passes the mode handlers plus
-+ * amt_cleanup_srcs() make over a group's buckets and sources, and on the
-+ * hash lookups they make per record source.  The handlers need at most 5
-+ * passes and 6 lookups (EXCLUDE TO_IN and EXCLUDE BLOCK), and amt_add_srcs(),
-+ * which runs before every handler, adds one more lookup; the bound is
-+ * rounded up so a later pass does not silently exceed it.  See
-+ * amt_rec_cost().
++/* Upper bounds for IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES. Gateways
++ * drive these allocations: at the bounds one tunnel holds about 2 MiB of
++ * group nodes (each a kmalloc-4k object with AMT_HSIZE bucket heads) and
++ * under 1 MiB of source nodes, and max_tunnels multiplies that.  The work
++ * one Membership Update may cause is bounded separately, by
++ * amt_report_budget().
 + */
-+#define AMT_REC_WALKS		7
-+#define AMT_REC_LOOKUPS		8
- #define AMT_HSIZE_SHIFT		8
- #define AMT_HSIZE		(1 << AMT_HSIZE_SHIFT)
++#define AMT_MAX_GROUP_LIMIT	512
++#define AMT_MAX_SOURCE_LIMIT	4096
+ /* Per group record, an upper bound on the passes the mode handlers plus
+  * amt_cleanup_srcs() make over a group's buckets and sources, and on the
+  * hash lookups they make per record source.  The handlers need at most 5
+diff --git a/include/uapi/linux/amt.h b/include/uapi/linux/amt.h
+index 2dccff417..a106d7a07 100644
+--- a/include/uapi/linux/amt.h
++++ b/include/uapi/linux/amt.h
+@@ -54,6 +54,14 @@ enum {
+ 	IFLA_AMT_DISCOVERY_IP,
+ 	/* This attribute specify number of maximum tunnel. */
+ 	IFLA_AMT_MAX_TUNNELS,
++	/* Maximum number of group records one tunnel may hold.
++	 * Zero or absent means the default of 32.
++	 */
++	IFLA_AMT_MAX_GROUPS,
++	/* Maximum number of source records one tunnel may hold, counted
++	 * across all of its groups. Zero or absent means the default of 128.
++	 */
++	IFLA_AMT_MAX_SOURCES,
+ 	__IFLA_AMT_MAX,
+ };
  
