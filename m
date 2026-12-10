@@ -1,121 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937991;
-	b=CExDoKcI9vJcinuEKUbRZ/D3D6Fe0WBfRGa7ZMW2muHG+kZA12LtUpInptnaxCKEMcnP
-	 5czNuuSgjAQzjqllXi22BvWFvfB4Fk33m+z5JlrM8UEBb7QsFV2qxa8Xkk8ZlvIUh3Qjt
-	 +Dl2VC48MtI+A5lMRxQvfZAlARp8Rc1dNpmobJqR2Li4ePDF/G0jBTIcn+pEVKv+36KLD
-	 IbMoBUXCEM9hu1l7yMEelmRFLqGfb3cvo1fSd91kAwiT1UX8WciUC2FhAZN5N+qCS7MHI
-	 RZWIB16Yvevyr2HJ5VKkByplDXItWLBLHY5SPEzTI1X9BtV7kwUNCzbDRE0f74LtBdA==
+	t=1796938247;
+	b=v0eBiYj41B7fBFR89BuPUHzWGRHjMv8nI+DKNRdBtjkJb9PglqfmWwLpB1f0wpgqopx9
+	 JAVSvtPVFmxWvIMhqmHUti8qFX0/1830sVzYRMdXPswVfrd6g50oDFT8Wq7eLene2jcGx
+	 CnzSPeGlMYRo0wjsM0FpDqjQc40ICxfV9Yf+wKVXDnNquCN4OTq6hdzB9TDw9wWZHXIbi
+	 EaeZO6av7JDorc06uBAqorOTkXVEFI8/tf+f0XlWA/g2rgJnxKExee7LOfG6VTs4mHrcz
+	 81G+JG7WyVLRfue4xoCV8q4JtLbuhwktj+Nx36lEwvk5JmQG2uyq/BhFLBiMvJUzIsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937991;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rnPiZ3miwxxw8O+osmCLA+vDQi/7Tz+ovjhRdj+s7vk=;
-	b=BE6p2d3XXzbHJdEOuV5+tq9neILvzqgJkyO+6tT4jAseBsuNYv9bMNXA5t0d0cKU13Xq
-	 Xhdn/MdYs0CsDKnIRWsnR7GzlMVPa2HZqf1316k78G9t/mRAkLNsVi0v42FF1hqs9ZPkj
-	 oyFOA3hbofZnvSVRbvjzChF8I/IPorcpQSWr9JbcmAtI6fMT2fz41mNlShaPhjycR13D0
-	 j1xZ8ZXSjDGUXUupJL5+b1qJiiV4o6e1lZSMtafASsTPXdazph3EnXvxOUPusspBnpDOX
-	 Kg1Hyq1bzyZW6A7po8owj36T9vexdMAzATZqsqPtt9QK460AQ6m61emc7x/aHAM2FrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ag0CRMqifGILAm21OjEPRaTXte6CMjYqUwDg1QwwU04=;
+	b=Yv1oQlKJ+lhHx4EfjxzPwWbPaM2BZ/3nfKt7DBC5Of1HFeVmB1HsYMQtslDolsn7pNnR
+	 rzsrlaH+ElRt/Uu6QdS7UHxd6jMn/voIBacKxY6z67825JB/OHBbbUyyhBCaqJVSnc9BK
+	 CiXraMBwH3It0S8B+mIOU4mjJehO8fiLEfPyt+g1ctnNEh+iX8KhywTFhH9UgHadVk/HL
+	 bHTdiZ+ENWv5nNVOB9eJugtiyB8lUdF7xOKyBrlh22+vEeMqQKKP+X7fiFQ3q9dFi5hZB
+	 mwYrDBQOc09qysEdn7zLp9PJDORtBSVgMrodnhOMEEBNoyd7bRA0dOtWt4Td73gf3RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=u0fIQsip;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=EEKQqIwB;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hl0lsLHr;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E026606A685;
-	Thu, 10 Dec 2026 21:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E026606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E23606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 21:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E23606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=u0fIQsip;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=EEKQqIwB
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937976; bh=rnPiZ3miwxxw8O+osmCLA+v
-	DQi/7Tz+ovjhRdj+s7vk=; b=u0fIQsipNRmFrUIxSJWogrCPJ2VG3UKKjH8NPrOKbvKjPTc8bV
-	EiGuBaNoZBIwcW56tIJMoCpi9CnSbH1vufDw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937976; bh=rnPiZ3miwxxw8O+osmCLA+v
-	DQi/7Tz+ovjhRdj+s7vk=; b=EEKQqIwB1g2t9oFTd6v8tTiI4cRWJgSgaZFzCryUdEE3IGk/Ui
-	4wKiELaNYqUBoS5peE5/QOzQeYbPPqmNNLVsKCTARCoqjIR1N/0xx6h10LatfgF8Uh0ZM4LGD0G
-	1UX+lnPHpOxG9a9qNV9ljuyXR8/cF2cXZ9B8XJ15LboaHEWVFSHw9FxkATCtGUxTyCKbvs0GhJc
-	PWV2fKV4fNsvTn3t8z6DlhJL1NBXd0vpZKKBzonARw6mvnCnb6U45ozu7geA2oKPOjOREHbpG7z
-	VTHyEIYcysvv9I+XCbrUJCrlnr6toFa1dI6rVRJ6rewFqMlXtQIHlRVy/68BMC3yc3A==;
-Message-Instance: m=1; h=sha256:3+wm4dPZSezar6wumlEgJBc1tbGtYQ+CaidrgRQ1
-	Snw=:tJij7kztj3AIPTsoVFEZbcxiQ0mqFcUxZAIfOEf+voU=;
-DKIM2-Signature: i=1; m=1; t=1796937976; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,
-	PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0
-	QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtv
-	bnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVs
-	Lm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRk
-	ZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJu
-	ZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdl
-	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2
-	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:C/bH0yq2qMbHfXV2
-	+QbVvFzbGxk2F1oCMkMhgsFLP3zYoI0NJL3Lylfr87XEduiIghvN6MxkMLWSnorE0mAZBA==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAAwaKUA=|v2-rsa-20261206:rsa-sha256:bXHZRuelI+qD9932iUCOyhRWMU/V
-	39xRkcYjMu7j6zrL5eF8oznMqfsUt09RON5hT08EOKH0odKZxBwAIu6TlGVjpI/y8PbnimMp
-	EFmyiWXzD74x4V8MOh12HrkUHkC57QhPgnCKA8eBvZJpp6Tn5X4fhWIa1pDL6pB5msJgPzd3
-	GgXlhqpggrFPblpCawXB2M/Wl7rKTnD5XKYo6KzAMhLWLJbvs3U3yNlm/JmJe+LvX6Uc13h4
-	uHlk5uj1b2e/r3xekxn/n0K0dAKGnLI0FscG/bAv458OjkRKlD9JuZl5/Va9Jev8nSboq0oi
-	gzkS7YaHSPj4ZyV8uodCJBVtvA==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Date: Fri, 11 Dec 2026 00:26:07 +0300
-Subject: [PATCH v2 13/14] net: ipa: add hw config describing IPA v2.x
- hardware
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hl0lsLHr
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so145259a91.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 13:30:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796938246; x=1797543046; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ag0CRMqifGILAm21OjEPRaTXte6CMjYqUwDg1QwwU04=;
+        b=Hl0lsLHrETwuMouWw0KVPfNA4BnLKou8D/dgz8DanIhqGiOXz3JLy6Z7vhCLZQU3eC
+         pu7GGHvImv91bwvUini8mkGLe+x8qu76/3LuqvlbNceZd47k0Ij2BeCP93JFnpTmrjJi
+         SnP7qtVmEXCloZDMTzjbB4oPmEbcHqJOHQsI9o+x1xCnZ2waXTHD5duABurzcVbFb2mL
+         Innid1FA6w3QBymk2mZS1e6ovdL2/6Iu+o6q97mvA5nkVlG2e2KyWyJhy68jXQ0tNgxp
+         E+QuM85fvsyZ2W3sXjcswFh83kg3BzqN9bWtAzblm56KrzuhmSfjLo5bOoSjRO1EkC9p
+         QX7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938246; x=1797543046;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ag0CRMqifGILAm21OjEPRaTXte6CMjYqUwDg1QwwU04=;
+        b=pRyxWl+ajOWgCTR5WATSQISoQzmDKwvV2IppWESCw5hHRBfG3F49TkXtgkzcwz8BWU
+         iDSHIzULwfJdzxIS3H11n566igm8CfYzdQBdhkTUYcIzfUOY/B7J5FoqsdB0tk0J+Xe0
+         /Evaf8zZeeqSls9tIgfW8/txsXQ2myBLUGiz5BhGm7Px52TovmuTDOCEBIQeTeF4H+os
+         2R3arFJgHRaLdqKvHeVuwt+EJsQn1NxYtwiGXc0EQOApM7AYbSYubPyPvRCmq1cHdh/n
+         YEzWVSVtwKjDLWcQS9QWL//uQTotU5iycJZ85nTU8Qt8YqgCAqgmNNPe9VdKf/NianeP
+         +QvQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0wYq4miyYYvm8LrW9v34HJMEXCT74I2uPC1bxAiKnX+T3SJkeerfonI2qG74c1ASH76FKPQQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZHWm/d4SYG9idug4U6ZEtX9mEtCM0jtHxRqcoZVuEql9NZKO0
+	PelXdUdiy1d2IGYXvKeQ319ulQs6p5mt+0Ua7DQy77dWBWM00bUg9pPd
+X-Gm-Gg: AZFdTZc/GpefKiWqpSdjxJI4seGvUy4PcBNjHpdEQBYQB3wqvTpa4j/+53zXXuw6yqw
+	wn7bugnvS9q6ztDQg6Do1wqYroDZZIpQM81y2SWBwUUjxL+Fa6wEIEOOyQMCu7tBBZK2gUGz0TD
+	umIXpboIrk+CeJ2LRXJ2M02YRE7J9FkG8cH8Bfdji5T7eV5aHn7ca4GrrdrekL0Owe58nVc7U2P
+	2zMkkwTujtwiU3CoidueKrU/29XDAvnXSpaXqHcazsA4gTrw4LOpUND8jmQGi18i/LSh05wd6vl
+	sA2/mQHqOu9Xkrb5SFWBQQ/buVpEYfUeBcch3zvppSrfkADngxYnh5XnWHugbd+MOXmlGZOEed8
+	JnvO+u7H+KMTVUI0L0gd1fqb1tdwdtkXSJe7JEO++CL8j04vxYOcDp7flrGAyPwRY5HzoqA7D1l
+	QP5lUdQ2TgUJ1Wd1m8P2eJ8lO3A6J9NRDGfvlo/s951e9Iy1cN5DKjT5wmAt4CYi2vLRXWSAksJ
+	L0yPpB2dvZ8+YPgNqyukytIfdIXbCXh4ucqF2Qo6UxQQPANxDNTUwbuSe2dqh6UQBENs8gf7Lxh
+	FKdaQUd0txLQyfFGUIOPQwb+VQ==
+X-Received: by 2002:a17:90b:58c7:b0:3a4:adea:50ad with SMTP id 98e67ed59e1d1-3b8ba7ff683mr333109a91.27.1796938245760;
+        Thu, 10 Dec 2026 13:30:45 -0800 (PST)
+Received: from localhost ([2a03:2880:ff:73::])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc207f8asm312753a91.11.2026.12.10.13.30.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:30:45 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:30:44 -0800
+From: Bobby Eshleman <bobbyeshleman@gmail.com>
+To: Jia Jia <physicalmtea@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	virtualization@lists.linux.dev,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, kvm@vger.kernel.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v8 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
+Message-ID: <axsaBFVFrgXN/PQr@devvm29614.prn0.facebook.com>
+References: <20261209145249.143330-1-physicalmtea@gmail.com>
+ <20261209145249.143330-4-physicalmtea@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -125,896 +108,323 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom-ipa2-support-v2-13-262afa3b27bc@mainlining.org>
-References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
-In-Reply-To: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
- devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- Sireesh Kodali <sireeshkodali1@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=25621;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=tJij7kztj3AIPTsoVFEZbcxiQ0mqFcUxZAIfOEf+voU=;
- b=bcGulRTfh41XMT9CzNCozUe7C44GHT2pQmpGLUHdVcOc0spYzAyGj7Fq36qcAnfUTLhlA95vu
- IgPJtEY5d+sAYwdehHShQbqCBcrnRb20+7ucyuxn/F5yqGVnQdesHb7
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209145249.143330-4-physicalmtea@gmail.com>
 
-Add the config for IPA v2.5 and v2.6L.  IPA v2.5 is found on
-msm8996. IPA v2.6L hardware is found on following SoCs: msm8920,
-msm8940, msm8952, msm8953, msm8956, msm8976, sdm630, sdm660.  The
-configuration is not SoC-specific; the driver changes needed to
-support it are:
+On Wed, Dec 09, 2026 at 02:52:49PM +0000, Jia Jia wrote:
+> The virtio-vsock RX worker looks up a socket and takes its lock for every
+> packet. Retain the connected lookup reference and socket lock across a
+> bounded run of STREAM/RW packets for one established socket.
+> 
+> Reuse the locked socket while packets match the same flow. Finish the
+> batch on a flow change, non-RW traffic, or a change to
+> the socket state or transport. A connected lookup miss falls back to the
 
-- Match the new "qcom,msm8996-ipa" and "qcom,msm8953-ipa" device
-  tree compatibles to the v2.5 and v2.6L configuration data.
+nit: I think this transport check is gone now?
 
-- Enable the "2x DCMP" clock along with the core clock in COMP_CFG,
-  as the vendor stack does (it writes 0x11 rather than 0x01), so
-  the IPA clocks match what the modem firmware expects.
+> existing receive path, which can still find a bound socket.
+> 
+> Limit an uninterrupted socket-lock ownership interval to 64 packets. The
+> limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
+> than a protocol limit.
+> 
+> Beyond this limit, a larger batch would only further amortize socket
+> lookup and lock/unlock operations, while virtqueue work, validation,
+> tracing, skb ownership, credit update, and queueing remain per-packet. I
+> therefore expect diminishing returns while the uninterrupted socket-lock
+> interval continues to grow, but I have not measured larger limits yet.
+> 
+> Only the guest virtio RX worker is changed. The benchmark exercises the
+> host-sender-to-guest-receiver direction, where this worker is on the
+> receive path. I have not measured the corresponding worker and socket-lock
+> overhead in vhost-vsock or vsock_loopback, and they use different worker
+> and locking models. Leave those paths unchanged pending separate policy
+> and validation. I plan to evaluate vhost-vsock separately as follow-up
+> work.
+> 
+> Performance:
+> 
+> Tested on a single-stream vsock connection (one Guest receiver thread on
+> CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
+> accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
+> 
+> For throughput, vsock_perf runs on the host as the
+> sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
+> using blocking recv(). The table uses a 64K buffer. The virtio-vsock
+> IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
+> payloads into a bounded, deterministic window and avoid long runs being
+> skewed by host background noise or virtualization scheduling jitter,
+> transfer sizes scale proportionally with the request size (64B/64M,
+> 256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
+> recv() size and count explicit; vsock_perf's receiver uses poll()+read().
+> 
+> End-to-end RX throughput
+> (64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+> 
+>   payload  baseline RX  series RX  throughput change (95% CI)
+>            (Gbit/s)     (Gbit/s)
+>   64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+>   256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+>   512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+>   1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+>   4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+>   8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+>   16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+>   64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+> 
+> Fixed-syscall stress test
+> (receiver recv() size = sender write size; Gbit/s):
+> 
+>   payload  baseline RX  series RX  throughput change (95% CI)
+>            (Gbit/s)     (Gbit/s)
+>   64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+>        recv() calls (baseline/series): 1048577/1048577
+>   256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+>        recv() calls (baseline/series): 1048577/1048577
+>   512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+>        recv() calls (baseline/series): 1048577/1048577
+>   1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+>        recv() calls (baseline/series): 1048577/1048577
+>   4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+>        recv() calls (baseline/series): 537756/525298
+>   8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+>        recv() calls (baseline/series): 276505/263947
+>   16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+>        recv() calls (baseline/series): 147233/132504
+>   64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+>        recv() calls (baseline/series): 50990/33103
+> 
+> Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+> ---
+>  include/linux/virtio_vsock.h            |  8 +++
+>  net/vmw_vsock/virtio_transport.c        | 40 ++++++++++-
+>  net/vmw_vsock/virtio_transport_common.c | 89 +++++++++++++++++++++++--
+>  3 files changed, 130 insertions(+), 7 deletions(-)
+> 
+> diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
+> index f91704731057e..fff7580fc543e 100644
+> --- a/include/linux/virtio_vsock.h
+> +++ b/include/linux/virtio_vsock.h
+> @@ -282,6 +282,14 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
+>  
+>  void virtio_transport_recv_pkt(struct virtio_transport *t,
+>  			       struct sk_buff *skb, struct net *net);
+> +
+> +/*
+> + * For length-validated STREAM/RW packets. A non-NULL *batch_sk owns a socket
+> + * lock and a connected lookup reference that the caller must release.
+> + */
+> +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> +				     struct sk_buff *skb, struct net *net,
+> +				     struct sock **batch_sk);
+>  void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
+>  u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
+>  void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
+> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> index 4f9aa9c4c3aa5..1e6215b95ab78 100644
+> --- a/net/vmw_vsock/virtio_transport.c
+> +++ b/net/vmw_vsock/virtio_transport.c
+> @@ -22,6 +22,12 @@
+>  #include <linux/mutex.h>
+>  #include <net/af_vsock.h>
+>  
+> +/*
+> + * Bound the number of packets processed while an RX worker owns a socket
+> + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> + */
+> +#define VIRTIO_VSOCK_RX_BATCH_MAX	64
+> +
+>  static struct workqueue_struct *virtio_vsock_workqueue;
+>  static struct virtio_vsock __rcu *the_virtio_vsock;
+>  static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
+> @@ -633,6 +639,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
+>  {
+>  	struct virtio_vsock *vsock =
+>  		container_of(work, struct virtio_vsock, rx_work);
+> +	struct sock *batch_sk = NULL;
+> +	unsigned int batch_pkts = 0;
+>  	struct virtqueue *vq;
+>  
+>  	mutex_lock(&vsock->rx_lock);
+> @@ -685,11 +693,41 @@ static void virtio_transport_rx_work(struct work_struct *work)
+>  			/* Force virtio-transport into global mode since it
+>  			 * does not yet support local-mode namespacing.
+>  			 */
+> -			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
+> +			if (hdr->op != cpu_to_le16(VIRTIO_VSOCK_OP_RW) ||
+> +			    hdr->type != cpu_to_le16(VIRTIO_VSOCK_TYPE_STREAM)) {
+> +				if (batch_sk) {
+> +					release_sock(batch_sk);
+> +					sock_put(batch_sk);
+> +					batch_sk = NULL;
+> +					batch_pkts = 0;
+> +				}
+> +
+> +				virtio_transport_recv_pkt(&virtio_transport,
+> +							  skb, NULL);
+> +				continue;
+> +			}
+> +
+> +			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
+> +							     skb, NULL,
+> +							     &batch_sk)) {
+> +				batch_pkts = 0;
+> +				continue;
+> +			}
+> +
+> +			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
+> +				release_sock(batch_sk);
+> +				sock_put(batch_sk);
+> +				batch_sk = NULL;
+> +				batch_pkts = 0;
+> +			}
+>  		}
+>  	} while (!virtqueue_enable_cb(vq));
+>  
+>  out:
+> +	if (batch_sk) {
+> +		release_sock(batch_sk);
+> +		sock_put(batch_sk);
+> +	}
+>  	if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
+>  		virtio_vsock_rx_fill(vsock);
+>  out_nofill:
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index bebf63115b263..8764405c07c4b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1787,10 +1787,21 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
+>  	return sk;
+>  }
+>  
+> +static bool
+> +virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
+> +{
+> +	if (skb_set_owner_sk_safe(skb, sk))
+> +		return true;
+> +
+> +	WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> +	return false;
+> +}
+> +
+>  /*
+> - * The caller holds sk's socket lock.
+> + * The caller holds sk's socket lock. Return false if socket/source validation
+> + * rejects the packet.
+>   */
+> -static void
+> +static bool
+>  virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+>  				 struct sk_buff *skb, struct sock *sk,
+>  				 struct net *net)
+> @@ -1813,7 +1824,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+>  	     !vsock_check_source(vsk, &t->transport, &src))) {
+>  		(void)virtio_transport_reset_no_sock(t, skb, net);
+>  		kfree_skb(skb);
+> -		return;
+> +		return false;
+>  	}
+>  
+>  	space_available = virtio_transport_space_update(sk, skb);
+> @@ -1846,6 +1857,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+>  		kfree_skb(skb);
+>  		break;
+>  	}
+> +
+> +	return true;
+>  }
+>  
+>  /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
+> @@ -1892,10 +1905,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+>  		goto free_pkt;
+>  	}
+>  
+> -	if (!skb_set_owner_sk_safe(skb, sk)) {
+> -		WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> +	if (!virtio_transport_recv_pkt_set_owner(skb, sk))
+>  		goto free_pkt;
+> -	}
+>  
+>  	lock_sock(sk);
+>  	virtio_transport_recv_pkt_locked(t, skb, sk, net);
+> @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+>  }
+>  EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
+>  
+> +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> +				     struct sk_buff *skb, struct net *net,
+> +				     struct sock **batch_sk)
+> +{
+> +	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+> +	struct sock *sk = *batch_sk;
+> +	struct sockaddr_vm src, dst;
+> +
+> +	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
+> +			le32_to_cpu(hdr->src_port));
+> +	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
+> +			le32_to_cpu(hdr->dst_port));
+> +
+> +	if (sk && !vsock_connected_match(vsock_sk(sk), &src, &dst, net)) {
+> +		release_sock(sk);
+> +		sock_put(sk);
+> +		*batch_sk = NULL;
+> +		sk = NULL;
+> +	}
+> +
+> +	if (!sk) {
+> +		sk = vsock_find_connected_socket_net(&src, &dst, net);
+> +		if (!sk)
+> +			goto recv_pkt;
+> +
+> +		if (sk->sk_type != SOCK_STREAM) {
+> +			sock_put(sk);
+> +			goto recv_pkt;
+> +		}
+> +
+> +		lock_sock(sk);
+> +		*batch_sk = sk;
+> +	}
+> +
+> +	trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
+> +					dst.svm_cid, dst.svm_port,
+> +					le32_to_cpu(hdr->len),
+> +					le16_to_cpu(hdr->type),
+> +					le16_to_cpu(hdr->op),
+> +					le32_to_cpu(hdr->flags),
+> +					le32_to_cpu(hdr->buf_alloc),
+> +					le32_to_cpu(hdr->fwd_cnt));
+> +
+> +	if (!virtio_transport_recv_pkt_set_owner(skb, sk)) {
+> +		kfree_skb(skb);
+> +		goto release;
+> +	}
+> +
+> +	if (!virtio_transport_recv_pkt_locked(t, skb, sk, net) ||
+> +	    sk->sk_state != TCP_ESTABLISHED || sock_flag(sk, SOCK_DONE))
+> +		goto release;
+> +
+> +	return true;
+> +
+> +release:
+> +	release_sock(sk);
+> +	sock_put(sk);
+> +	*batch_sk = NULL;
+> +	return false;
+> +
+> +recv_pkt:
+> +	virtio_transport_recv_pkt(t, skb, net);
+> +	return false;
+> +}
+> +EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
+> +
+>  /* Remove skbs found in a queue that have a vsk that matches.
+>   *
+>   * Each skb is freed.
+> -- 
+> 2.53.0
 
-- On IPA v2.6L, validate the channel IDs from the configuration data
-  against the V2_ENABLED_PIPES register, which reports the number of
-  IPA pipes implemented in hardware (the vendor stack reads it to
-  obtain its ipa_num_pipes value), instead of trusting them blindly.
+This all LGTM, though I do think Sashiko's item is worth resending.
 
-- Skip the per-endpoint TX_SUSPEND setup for all IPA versions <=3.0
-  (IPA v2.x, like v3.0, has no IRQ_SUSPEND_EN register), while still
-  tracking the endpoints and enabling the top-level TX_SUSPEND
-  interrupt; extend the SUSPEND interrupt status clear workaround to
-  those versions as well.
-
-- Report the v2.x versions in the sysfs "version" attribute
-  (including the "2.6L" suffix), and report "MAP" (plain MAP header,
-  no checksum offload) from the rx_offload/tx_offload attributes for
-  v2.x endpoints configured without checksum offload; reporting
-  MAPv4 there would make the modem stack build an rmnet link that
-  does not match the modem's data format.
-
-Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
----
- .../ABI/testing/sysfs-devices-platform-soc-ipa     |  11 +-
- drivers/net/ipa/Makefile                           |   2 +-
- drivers/net/ipa/data/ipa_data-v2.5.c               | 265 +++++++++++++++++++++
- drivers/net/ipa/data/ipa_data-v2.6L.c              | 264 ++++++++++++++++++++
- drivers/net/ipa/ipa_data.h                         |   2 +
- drivers/net/ipa/ipa_interrupt.c                    |  33 +--
- drivers/net/ipa/ipa_main.c                         |  50 +++-
- drivers/net/ipa/ipa_sysfs.c                        |  28 ++-
- 8 files changed, 632 insertions(+), 23 deletions(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-devices-platform-soc-ipa b/Documentation/ABI/testing/sysfs-devices-platform-soc-ipa
-index 3b3bae2369d4..16aa8f35b721 100644
---- a/Documentation/ABI/testing/sysfs-devices-platform-soc-ipa
-+++ b/Documentation/ABI/testing/sysfs-devices-platform-soc-ipa
-@@ -15,7 +15,8 @@ Contact:	Alex Elder <elder@kernel.org>
- Description:
- 		The .../XXXXXXX.ipa/version file contains the IPA hardware
- 		version, as a period-separated set of two or three integers
--		(e.g., "3.5.1" or "4.2").
-+		(e.g., "3.5.1" or "4.2").  IPA v2.6L hardware reports the
-+		version as "2.6L", with an "L" suffix.
- 
- What:		.../XXXXXXX.ipa/feature/
- Date:		June 2021
-@@ -34,7 +35,9 @@ Description:
- 		The .../XXXXXXX.ipa/feature/rx_offload file contains a
- 		string indicating the type of receive checksum offload
- 		that is supported by the hardware.  The possible values
--		are "MAPv4" or "MAPv5".
-+		are "MAP", "MAPv4", or "MAPv5".  "MAP" indicates that
-+		the hardware uses the plain MAP header with no checksum
-+		offload.
- 
- What:		.../XXXXXXX.ipa/feature/tx_offload
- Date:		June 2021
-@@ -44,7 +47,9 @@ Description:
- 		The .../XXXXXXX.ipa/feature/tx_offload file contains a
- 		string indicating the type of transmit checksum offload
- 		that is supported by the hardware.  The possible values
--		are "MAPv4" or "MAPv5".
-+		are "MAP", "MAPv4", or "MAPv5".  "MAP" indicates that
-+		the hardware uses the plain MAP header with no checksum
-+		offload.
- 
- What:		.../XXXXXXX.ipa/endpoint_id/
- Date:		July 2022
-diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-index f644dbe9242e..acb603e26a75 100644
---- a/drivers/net/ipa/Makefile
-+++ b/drivers/net/ipa/Makefile
-@@ -7,7 +7,7 @@ IPA_REG_VERSIONS	:=	2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
- # Some IPA versions can reuse another set of GSI register definitions.
- GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
- 
--IPA_DATA_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
-+IPA_DATA_VERSIONS	:=	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
- 
- obj-$(CONFIG_QCOM_IPA)	+=	ipa.o
- 
-diff --git a/drivers/net/ipa/data/ipa_data-v2.5.c b/drivers/net/ipa/data/ipa_data-v2.5.c
-new file mode 100644
-index 000000000000..e5adc1f464f4
---- /dev/null
-+++ b/drivers/net/ipa/data/ipa_data-v2.5.c
-@@ -0,0 +1,265 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+/* Copyright (c) 2012-2018, The Linux Foundation. All rights reserved.
-+ * Copyright (C) 2019-2024 Linaro Ltd.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/log2.h>
-+
-+#include "../ipa_data.h"
-+#include "../ipa_endpoint.h"
-+#include "../ipa_mem.h"
-+#include "../ipa_version.h"
-+
-+/* Endpoint configuration for the IPA v2.x hardware. */
-+static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
-+	[IPA_ENDPOINT_AP_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 3,
-+		.endpoint_id	= 3,
-+		.channel_name	= "cmd_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 20,
-+		},
-+		.endpoint = {
-+			.config = {
-+				.dma_mode	= true,
-+				.dma_endpoint	= IPA_ENDPOINT_AP_LAN_RX,
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_LAN_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 2,
-+		.endpoint_id	= 2,
-+		.channel_name	= "ap_lan_rx",
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				.aggregation	= true,
-+				.status_enable	= true,
-+				.rx = {
-+					.buffer_size	= 8192,
-+					.pad_align	= ilog2(sizeof(u32)),
-+					.aggr_time_limit = 500,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 4,
-+		.endpoint_id	= 4,
-+		.channel_name	= "ap_modem_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				/* Plain QMAP uplink: only the 4-byte MAP
-+				 * header, no checksum offload.  QMAPv3
-+				 * uplink is not validated on this hardware.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.status_enable	= true,
-+				.tx = {
-+					/* The v2.x firmware only supports
-+					 * status generation to the AP LAN
-+					 * consumer (endpoint 2); pointing at
-+					 * MODEM_AP_RX as v3.x data does makes
-+					 * the modem assert "Unsupported" in
-+					 * ipa_dl_prdcr_status_gen_proc on the
-+					 * first uplink packet.
-+					 */
-+					.status_endpoint =
-+						IPA_ENDPOINT_AP_LAN_RX,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 5,
-+		.endpoint_id	= 5,
-+		.channel_name	= "ap_modem_rx",
-+		.toward_ipa	= false,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config = {
-+				/* Plain QMAP downlink: no checksum trailer, so
-+				 * checksum offload stays off.  rmnet
-+				 * deaggregates the QMAP frames it receives.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.aggregation	= false,
-+				/* Parse the packet statuses the IPA prepends
-+				 * on this endpoint.  This is also what lets
-+				 * the tag-process status packets (IPA_COOKIE)
-+				 * be recognized instead of being delivered as
-+				 * 4-byte data frames.
-+				 */
-+				.status_enable	= true,
-+				.rx = {
-+					/* Large enough for the modem's maximum
-+					 * aggregate (63 * 512 bytes).
-+					 */
-+					.buffer_size	= 32768,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 6,
-+		.endpoint_id	= 6,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 7,
-+		.endpoint_id	= 7,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 8,
-+		.endpoint_id	= 8,
-+		.toward_ipa	= false,
-+	},
-+	[IPA_ENDPOINT_MODEM_AP_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 9,
-+		.endpoint_id	= 9,
-+		.toward_ipa	= false,
-+	},
-+};
-+
-+/* Interconnect bandwidths are in 1000 byte/second units */
-+static const struct ipa_interconnect_data ipa_interconnect_data[] = {
-+	{
-+		.name			= "memory",
-+		.peak_bandwidth		= 1200000,	/* 1200 MBps */
-+		.average_bandwidth	= 100000,	/* 100 MBps */
-+	},
-+	{
-+		.name			= "imem",
-+		.peak_bandwidth		= 350000,	/* 350 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+	{
-+		.name			= "config",
-+		.peak_bandwidth		= 40000,	/* 40 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+};
-+
-+/* Clock and interconnect configuration data for IPA v2.x */
-+static const struct ipa_power_data ipa_power_data = {
-+	.core_clock_rate	= 200 * 1000 * 1000,	/* Hz */
-+	.interconnect_count	= ARRAY_SIZE(ipa_interconnect_data),
-+	.interconnect_data	= ipa_interconnect_data,
-+};
-+
-+/* IPA-resident memory region data for an SoC having IPA v2.5 */
-+static const struct ipa_mem ipa_mem_local_data_v2_5[] = {
-+	{
-+		.id		= IPA_MEM_UC_SHARED,
-+		.offset		= 0x0000,
-+		.size		= 0x0080,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_UC_INFO,
-+		.offset		= 0x0080,
-+		.size		= 0x0200,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_FILTER,
-+		.offset		= 0x0288,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_FILTER,
-+		.offset		= 0x02e8,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_ROUTE,
-+		.offset		= 0x0348,
-+		.size		= 0x003c,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_ROUTE,
-+		.offset		= 0x0388,
-+		.size		= 0x003c,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM_HEADER,
-+		.offset		= 0x03c8,
-+		.size		= 0x0140,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM_PROC_CTX,
-+		.offset		= 0x0510,
-+		.size		= 0x0200,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_AP_PROC_CTX,
-+		.offset		= 0x0710,
-+		.size		= 0x0200,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM,
-+		.offset		= 0x0914,
-+		.size		= 0x16a8,
-+		.canary_count	= 1,
-+	},
-+};
-+
-+/* Memory configuration data for an SoC having IPA v2.5 */
-+static const struct ipa_mem_data ipa_mem_data_v2_5 = {
-+	.local_count	= ARRAY_SIZE(ipa_mem_local_data_v2_5),
-+	.local		= ipa_mem_local_data_v2_5,
-+	.smem_size	= 0x00002000,
-+};
-+
-+/* Configuration data for an SoC having IPA v2.5 */
-+const struct ipa_data ipa_data_v2_5 = {
-+	.version		= IPA_VERSION_2_5,
-+	/* The vendor v2 stack applies this BCR value for all versions >= v2.5 */
-+	.backward_compat	= 0x1fff7f,
-+	/* The modem owns route entries 0..6, the AP owns 7..14.  This is
-+	 * IPA_MEM_v2_5_V4_MODEM_RT_INDEX_HI / V4_APPS_RT_INDEX_LO.
-+	 */
-+	.modem_route_count	= 7,
-+	.endpoint_count		= ARRAY_SIZE(ipa_gsi_endpoint_data),
-+	.endpoint_data		= ipa_gsi_endpoint_data,
-+	.mem_data		= &ipa_mem_data_v2_5,
-+	.power_data		= &ipa_power_data,
-+};
-+
-diff --git a/drivers/net/ipa/data/ipa_data-v2.6L.c b/drivers/net/ipa/data/ipa_data-v2.6L.c
-new file mode 100644
-index 000000000000..4d12490e5c0f
---- /dev/null
-+++ b/drivers/net/ipa/data/ipa_data-v2.6L.c
-@@ -0,0 +1,264 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+/* Copyright (c) 2012-2018, The Linux Foundation. All rights reserved.
-+ * Copyright (C) 2019-2024 Linaro Ltd.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/log2.h>
-+
-+#include "../ipa_data.h"
-+#include "../ipa_endpoint.h"
-+#include "../ipa_mem.h"
-+#include "../ipa_version.h"
-+
-+/* Endpoint configuration for the IPA v2.x hardware. */
-+static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
-+	[IPA_ENDPOINT_AP_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 3,
-+		.endpoint_id	= 3,
-+		.channel_name	= "cmd_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 20,
-+		},
-+		.endpoint = {
-+			.config = {
-+				.dma_mode	= true,
-+				.dma_endpoint	= IPA_ENDPOINT_AP_LAN_RX,
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_LAN_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 2,
-+		.endpoint_id	= 2,
-+		.channel_name	= "ap_lan_rx",
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				.aggregation	= true,
-+				.status_enable	= true,
-+				.rx = {
-+					.buffer_size	= 8192,
-+					.pad_align	= ilog2(sizeof(u32)),
-+					.aggr_time_limit = 500,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 4,
-+		.endpoint_id	= 4,
-+		.channel_name	= "ap_modem_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				/* Plain QMAP uplink: only the 4-byte MAP
-+				 * header, no checksum offload.  QMAPv3
-+				 * uplink is not validated on this hardware.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.status_enable	= true,
-+				.tx = {
-+					/* The v2.x firmware only supports
-+					 * status generation to the AP LAN
-+					 * consumer (endpoint 2); pointing at
-+					 * MODEM_AP_RX as v3.x data does makes
-+					 * the modem assert "Unsupported" in
-+					 * ipa_dl_prdcr_status_gen_proc on the
-+					 * first uplink packet.
-+					 */
-+					.status_endpoint =
-+						IPA_ENDPOINT_AP_LAN_RX,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 5,
-+		.endpoint_id	= 5,
-+		.channel_name	= "ap_modem_rx",
-+		.toward_ipa	= false,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config = {
-+				/* Plain QMAP downlink: no checksum trailer, so
-+				 * checksum offload stays off.  rmnet
-+				 * deaggregates the QMAP frames it receives.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.aggregation	= false,
-+				/* Parse the packet statuses the IPA prepends
-+				 * on this endpoint.  This is also what lets
-+				 * the tag-process status packets (IPA_COOKIE)
-+				 * be recognized instead of being delivered as
-+				 * 4-byte data frames.
-+				 */
-+				.status_enable	= true,
-+				.rx = {
-+					/* Large enough for the modem's maximum
-+					 * aggregate (63 * 512 bytes).
-+					 */
-+					.buffer_size	= 32768,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 6,
-+		.endpoint_id	= 6,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 7,
-+		.endpoint_id	= 7,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 8,
-+		.endpoint_id	= 8,
-+		.toward_ipa	= false,
-+	},
-+	[IPA_ENDPOINT_MODEM_AP_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 9,
-+		.endpoint_id	= 9,
-+		.toward_ipa	= false,
-+	},
-+};
-+
-+/* Interconnect bandwidths are in 1000 byte/second units */
-+static const struct ipa_interconnect_data ipa_interconnect_data[] = {
-+	{
-+		.name			= "memory",
-+		.peak_bandwidth		= 1200000,	/* 1200 MBps */
-+		.average_bandwidth	= 100000,	/* 100 MBps */
-+	},
-+	{
-+		.name			= "imem",
-+		.peak_bandwidth		= 350000,	/* 350 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+	{
-+		.name			= "config",
-+		.peak_bandwidth		= 40000,	/* 40 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+};
-+
-+/* Clock and interconnect configuration data for IPA v2.x */
-+static const struct ipa_power_data ipa_power_data = {
-+	.core_clock_rate	= 200 * 1000 * 1000,	/* Hz */
-+	.interconnect_count	= ARRAY_SIZE(ipa_interconnect_data),
-+	.interconnect_data	= ipa_interconnect_data,
-+};
-+
-+/* IPA-resident memory region data for an SoC having IPA v2.6L */
-+static const struct ipa_mem ipa_mem_local_data_v2_6L[] = {
-+	{
-+		.id		= IPA_MEM_UC_SHARED,
-+		.offset		= 0x0000,
-+		.size		= 0x0080,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_UC_INFO,
-+		.offset		= 0x0080,
-+		.size		= 0x0200,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_FILTER,
-+		.offset		= 0x0288,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_FILTER,
-+		.offset		= 0x02e8,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_ROUTE,
-+		.offset		= 0x0348,
-+		.size		= 0x003c,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_ROUTE,
-+		.offset		= 0x0388,
-+		.size		= 0x003c,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM_HEADER,
-+		.offset		= 0x03c8,
-+		.size		= 0x0140,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_ZIP,
-+		.offset		= 0x0510,
-+		.size		= 0x0200,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM,
-+		.offset		= 0x0714,
-+		.size		= 0x18e8,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_END_MARKER,
-+		.offset		= 0x2000,
-+		.size		= 0,
-+		.canary_count	= 1,
-+	},
-+};
-+
-+/* Memory configuration data for an SoC having IPA v2.6L */
-+static const struct ipa_mem_data ipa_mem_data_v2_6L = {
-+	.local_count	= ARRAY_SIZE(ipa_mem_local_data_v2_6L),
-+	.local		= ipa_mem_local_data_v2_6L,
-+	.smem_size	= 0x00002000,
-+};
-+
-+/* Configuration data for an SoC having IPA v2.6L */
-+const struct ipa_data ipa_data_v2_6L = {
-+	.version		= IPA_VERSION_2_6L,
-+	/* Unfortunately we don't know what this BCR value corresponds to */
-+	.backward_compat	= 0x1fff7f,
-+	/* The modem owns route entries 0..6, the AP owns 7..14.  This is
-+	 * IPA_MEM_v2_6L_V4_MODEM_RT_INDEX_HI / V4_APPS_RT_INDEX_LO.
-+	 */
-+	.modem_route_count	= 7,
-+	.endpoint_count		= ARRAY_SIZE(ipa_gsi_endpoint_data),
-+	.endpoint_data		= ipa_gsi_endpoint_data,
-+	.mem_data		= &ipa_mem_data_v2_6L,
-+	.power_data		= &ipa_power_data,
-+};
-diff --git a/drivers/net/ipa/ipa_data.h b/drivers/net/ipa/ipa_data.h
-index dc744d46d31a..c84507a84b95 100644
---- a/drivers/net/ipa/ipa_data.h
-+++ b/drivers/net/ipa/ipa_data.h
-@@ -247,6 +247,8 @@ struct ipa_data {
- 	const struct ipa_power_data *power_data;
- };
- 
-+extern const struct ipa_data ipa_data_v2_5;
-+extern const struct ipa_data ipa_data_v2_6L;
- extern const struct ipa_data ipa_data_v3_1;
- extern const struct ipa_data ipa_data_v3_5_1;
- extern const struct ipa_data ipa_data_v4_2;
-diff --git a/drivers/net/ipa/ipa_interrupt.c b/drivers/net/ipa/ipa_interrupt.c
-index 7a2d94367ec6..b67fcd83ecd3 100644
---- a/drivers/net/ipa/ipa_interrupt.c
-+++ b/drivers/net/ipa/ipa_interrupt.c
-@@ -61,8 +61,8 @@ static void ipa_interrupt_suspend_clear_all(struct ipa_interrupt *interrupt)
- 		reg = ipa_reg(ipa, IRQ_SUSPEND_INFO);
- 		val = ioread32(ipa->reg_virt + reg_n_offset(reg, unit));
- 
--		/* SUSPEND interrupt status isn't cleared on IPA version 3.0 */
--		if (!val || ipa->version == IPA_VERSION_3_0)
-+		/* SUSPEND interrupt status isn't cleared on IPA version <=3.0 */
-+		if (!val || ipa->version <= IPA_VERSION_3_0)
- 			continue;
- 
- 		reg = ipa_reg(ipa, IRQ_SUSPEND_CLR);
-@@ -215,25 +215,28 @@ static void ipa_interrupt_suspend_control(struct ipa_interrupt *interrupt,
- 
- 	WARN_ON(!test_bit(endpoint_id, ipa->available));
- 
--	/* IPA version 3.0 does not support TX_SUSPEND interrupt control */
--	if (ipa->version == IPA_VERSION_3_0)
--		return;
--
- 	weight = bitmap_weight(interrupt->suspend_enabled, ipa->endpoint_count);
- 	if (weight == 1 && !enable)
- 		ipa_interrupt_disable(ipa, IPA_IRQ_TX_SUSPEND);
- 
--	reg = ipa_reg(ipa, IRQ_SUSPEND_EN);
--	offset = reg_n_offset(reg, unit);
--	val = ioread32(ipa->reg_virt + offset);
-+	/* IPA v2.x and v3.0 have no per-endpoint IRQ_SUSPEND_EN register;
-+	 * skip the per-endpoint update, but still track the endpoint and
-+	 * manage the top-level TX_SUSPEND interrupt.
-+	 */
-+	if (ipa->version > IPA_VERSION_3_0) {
-+		reg = ipa_reg(ipa, IRQ_SUSPEND_EN);
-+		offset = reg_n_offset(reg, unit);
-+		val = ioread32(ipa->reg_virt + offset);
- 
--	if (enable)
--		val |= mask;
--	else
--		val &= ~mask;
--	__change_bit(endpoint_id, interrupt->suspend_enabled);
-+		if (enable)
-+			val |= mask;
-+		else
-+			val &= ~mask;
- 
--	iowrite32(val, ipa->reg_virt + offset);
-+		iowrite32(val, ipa->reg_virt + offset);
-+	}
-+
-+	__change_bit(endpoint_id, interrupt->suspend_enabled);
- 
- 	if (!weight && enable)
- 		ipa_interrupt_enable(ipa, IPA_IRQ_TX_SUSPEND);
-diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-index 96351e03deb0..3857e298b089 100644
---- a/drivers/net/ipa/ipa_main.c
-+++ b/drivers/net/ipa/ipa_main.c
-@@ -4,6 +4,7 @@
-  * Copyright (C) 2018-2024 Linaro Ltd.
-  */
- 
-+#include <linux/bitmap.h>
- #include <linux/bug.h>
- #include <linux/firmware.h>
- #include <linux/io.h>
-@@ -503,6 +504,7 @@ static void ipa_hardware_dcd_deconfig(struct ipa *ipa)
- static void ipa_hardware_config(struct ipa *ipa, const struct ipa_data *data)
- {
- 	const struct reg *reg;
-+	u32 val;
- 
- 	/* IPA v2.x requires a software reset and the core clock enabled */
- 	if (ipa->version <= IPA_VERSION_2_6L) {
-@@ -510,8 +512,13 @@ static void ipa_hardware_config(struct ipa *ipa, const struct ipa_data *data)
- 		iowrite32(1, ipa->reg_virt + reg_offset(reg));
- 		iowrite32(0, ipa->reg_virt + reg_offset(reg));
- 
-+		/* The vendor stack enables both the core and the 2x DCMP
-+		 * clock here, i.e. it writes 0x11 rather than 0x01.
-+		 */
- 		reg = ipa_reg(ipa, COMP_CFG);
--		iowrite32(1, ipa->reg_virt + reg_offset(reg));
-+		val = reg_encode(reg, COMP_CFG_ENABLE, 1);
-+		val |= reg_encode(reg, IPA_DCMP_FAST_CLK_EN, 1);
-+		iowrite32(val, ipa->reg_virt + reg_offset(reg));
- 
- 		ipa_hardware_config_bcr(ipa, data);
- 
-@@ -547,6 +554,38 @@ static void ipa_hardware_deconfig(struct ipa *ipa)
- 		ipa_hardware_dcd_deconfig(ipa);
- }
- 
-+/* On IPA v2.6L the V2_ENABLED_PIPES register reports the number of IPA
-+ * pipes implemented in hardware; the vendor stack reads it to obtain its
-+ * ipa_num_pipes value.  Validate the channel IDs from configuration data
-+ * against it instead of trusting them blindly.
-+ */
-+static void ipa_v2_pipe_count_check(struct ipa *ipa)
-+{
-+	const struct reg *reg;
-+	u32 endpoint_id;
-+	u32 pipe_count;
-+	u32 channel_id = 0;
-+
-+	if (ipa->version != IPA_VERSION_2_6L)
-+		return;
-+
-+	reg = ipa_reg(ipa, V2_ENABLED_PIPES);
-+	pipe_count = ioread32(ipa->reg_virt + reg_offset(reg));
-+	if (!pipe_count)
-+		return;
-+
-+	for_each_set_bit(endpoint_id, ipa->defined, ipa->endpoint_count) {
-+		u32 id = ipa->endpoint[endpoint_id].channel_id;
-+
-+		if (id > channel_id)
-+			channel_id = id;
-+	}
-+
-+	if (channel_id >= pipe_count)
-+		dev_warn(ipa->dev, "channel %u out of range (hardware has %u pipes)\n",
-+			 channel_id, pipe_count);
-+}
-+
- /**
-  * ipa_config() - Configure IPA hardware
-  * @ipa:	IPA pointer
-@@ -559,6 +598,7 @@ static int ipa_config(struct ipa *ipa, const struct ipa_data *data)
- 	int ret;
- 
- 	ipa_hardware_config(ipa, data);
-+	ipa_v2_pipe_count_check(ipa);
- 
- 	ret = ipa_mem_config(ipa);
- 	if (ret)
-@@ -671,6 +711,14 @@ static int ipa_firmware_load(struct device *dev)
- }
- 
- static const struct of_device_id ipa_match[] = {
-+	{
-+		.compatible	= "qcom,msm8996-ipa",
-+		.data		= &ipa_data_v2_5,
-+	},
-+	{
-+		.compatible	= "qcom,msm8953-ipa",
-+		.data		= &ipa_data_v2_6L,
-+	},
- 	{
- 		.compatible	= "qcom,msm8998-ipa",
- 		.data		= &ipa_data_v3_1,
-diff --git a/drivers/net/ipa/ipa_sysfs.c b/drivers/net/ipa/ipa_sysfs.c
-index 8b805a9d49e6..b78683777f23 100644
---- a/drivers/net/ipa/ipa_sysfs.c
-+++ b/drivers/net/ipa/ipa_sysfs.c
-@@ -13,6 +13,12 @@
- static const char *ipa_version_string(struct ipa *ipa)
- {
- 	switch (ipa->version) {
-+	case IPA_VERSION_2_0:
-+		return "2.0";
-+	case IPA_VERSION_2_5:
-+		return "2.5";
-+	case IPA_VERSION_2_6L:
-+		return "2.6L";
- 	case IPA_VERSION_3_0:
- 		return "3.0";
- 	case IPA_VERSION_3_1:
-@@ -67,8 +73,24 @@ const struct attribute_group ipa_attribute_group = {
- 	.attrs		= ipa_attrs,
- };
- 
--static const char *ipa_offload_string(struct ipa *ipa)
-+static const char *ipa_offload_string(struct ipa *ipa, bool rx)
- {
-+	struct ipa_endpoint *endpoint;
-+	enum ipa_endpoint_name name;
-+
-+	/* Report the offload mode each modem endpoint is actually
-+	 * configured for.  With checksum offload disabled the hardware uses
-+	 * the plain (legacy) MAP header, and reporting MAPv4 would make the
-+	 * modem stack build an rmnet link that does not match the modem's
-+	 * data format.
-+	 */
-+	name = rx ? IPA_ENDPOINT_AP_MODEM_RX : IPA_ENDPOINT_AP_MODEM_TX;
-+	endpoint = ipa->name_map[name];
-+
-+	if (!endpoint ||
-+	    (ipa->version <= IPA_VERSION_2_6L && !endpoint->config.checksum))
-+		return "MAP";
-+
- 	return ipa->version < IPA_VERSION_4_5 ? "MAPv4" : "MAPv5";
- }
- 
-@@ -77,7 +99,7 @@ static ssize_t rx_offload_show(struct device *dev,
- {
- 	struct ipa *ipa = dev_get_drvdata(dev);
- 
--	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa));
-+	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa, true));
- }
- 
- static DEVICE_ATTR_RO(rx_offload);
-@@ -87,7 +109,7 @@ static ssize_t tx_offload_show(struct device *dev,
- {
- 	struct ipa *ipa = dev_get_drvdata(dev);
- 
--	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa));
-+	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa, false));
- }
- 
- static DEVICE_ATTR_RO(tx_offload);
-
--- 
-2.56.1
-
+Best,
+Bobby
