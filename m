@@ -1,106 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899190;
-	b=FHgdoi1hLSks3x3bSRff/1Pme3NlMFBmzU0Gi7a8kvXC/rZsIj6Dvd0vg5SZ1/QIlLj+
-	 iHzFUsEXCM7Vs7PaRaVcd658oNnfAhat+5WCBUrXphaa8fdz7o9FjlTOm8TdQK2exGHZ/
-	 Pxj/68BojTmugIeome8td1S2HbhUewBTVDw7at1aBrKbrga5W/KzNfaoU4PM2qxrnHlmw
-	 elw6Y5z6NjMB2nG2zd31l9Ff/6WV4U9gu/4IlqmwfDDMxUZMhYAgyrWdNcy/H5hnZcc2Q
-	 D8QpDa+P4+RtbCDJqYNkLGHfcTL+NV5mta3MJUwQhUS7AEy7w/YizQUqrJmo8ZTj8Ng==
+	t=1796899263;
+	b=vu3InKC8DvMFJmtcZ+b2jMnfrHmzKWo8BsyS9TN+mSdg4xBZ+/Ksmvqno0ZTWB2d63qd
+	 /LUDz8nTNssjcBopqOGEhlJxbzlmR+aoyCg4USw3Zj55oPraQGUX5pLQfbBVDLp+eWKQ3
+	 +tqAWOLxfin9gM4N1IPdh1lXZYSR2DXSsFQYlTxT+x7JnExS9wX7dQHqFiKXYzBbqF438
+	 3WQn29kBbbU14CImd4/vlm5fJ2AbUU65n87gXbbyyNNduxC7vjk9E7m6Z8OK1wrvPAB/1
+	 iu3vptWJQpIem8DLnncFADv+0APj/4WJLSa6cIxNUYNvHJRTgdoLKTfjWMx/RPF0xVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pT0mD+xmhOrYifRJR9cldnZFLudBhZ7NGcC897wW6Ic=;
-	b=Qf8sAgYkrr5WN5SoJ1stugAdJcgiUii+Bpxz5bZmy8EypScpX8J+gGiTATsc9h+coLUs
-	 VqABeY14pd+8PUDQFkonRa2cIGLm390BUe8FqHF8CNYbLM1hwb2g3Z3jMVJWH5L0TvcFY
-	 zgsKUXv2OEIGpw9vcSwP/NBXVN5+BQr3Stp6Uuv/N4gQzggvDB5V4BGCCtjBue45yH5ps
-	 pxCC60olkshD9GeNyrN2rsQBUgXXJt/mf70KJ0bhVQdpMiMWq7UFqch/M3xuDtbQxEgMV
-	 50S+yB5XXJUwwYzGWHJob6qKQXkbQqdJSj6wnZWUSVZEbUA/NYSys1M4d/PPO4SLTSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mmwEZpFsRarjgvJ4OeFdTgP2/aDdNMG1Rorj2HteOhA=;
+	b=hmiup7qa74vSSqq4ZnBrwUnVPBKn9aDIfDT2cu4OLLbHuVTnxmo5qvCSx55kN/vjjgxd
+	 AcnOQcRCsphYab0khoLakKu4OXxZlSTjCm7Zcw+VqjMl639lIS8ZGTd13xsDQhh2pqP6R
+	 GQYo2Mz5LDdpg/gc0h3uZpRFCgSM3cfCwu4W9HFjAIAs1fqdLWdjSjxCOlzOlxsjl+NgR
+	 zlZnNXgnO1Wf1sJO9RZhqjVibpkVFgJ9zZ1zdrchsQnEo0wBIvZsdEQMHIFC2E4yETrdT
+	 ff/peK5wt7BM0bIsCji1DFJ4rg1mdB3MjaFnUOY5s89Mab7LozE2vAPZ4YOQMUCLXRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQGCOzOD;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gInuiHkx;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468E9606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CF8606A323
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97CF8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQGCOzOD
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso13720295e9.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:39:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gInuiHkx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899189; x=1797503989; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pT0mD+xmhOrYifRJR9cldnZFLudBhZ7NGcC897wW6Ic=;
-        b=iQGCOzODKnLY8oeP7A6Lzi19ZOletydKO0DNqZhrQFRNvsPtY4DIb1LglY6e3md1k3
-         8NobGUuBDlzmAz3iIj1smTCQyPVH/Wl2CiXQ7ezMWQ7VsmBMkHFfQAF071KU1gdfN0sl
-         +otpjSPgk0GykRypQpoYSmgyZYM1gmD7TNlSK5fJlXxhrPHxflP/FcKogHLbx5xqQoqZ
-         X9tTwaYQGGwlgm74TH54Czjr4dNfd0t/6f3y/QIYdpE8QQg7JyVAx8rLmTg9uHSLiLM0
-         UCoXfNO7op7bjp5tywSS77ZTG7VRBM/Qx0B3KnOleS76arHNm+OTRQ/jiR58NhQhhL1S
-         wbzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899189; x=1797503989;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pT0mD+xmhOrYifRJR9cldnZFLudBhZ7NGcC897wW6Ic=;
-        b=cxrj8Tkate6CCdrrFiuTqKpCAYELA8IbmNfp8QpsZ2ljCVEc7YTvQTaWAqpP0BfkSD
-         MTEehsoVMvq0LA8fSzFo8MvP9SLqsdaG7FoVVh1zI0VIHCFrd6L9D8MYygyquy1qDsoK
-         duMZ0aXku+Idcg4F5Axg/vBYAdNegcIcdDXWpaSavnTxs7KklgA04jtMs08hyNlaXTGi
-         /0wLgueGTm47QQngr7rbPBUKRzTzprZrTWLjf+vpLc7KJ5GYdWspDKOAVwcRGz5gATRu
-         CSZU2DF6DBEPAbwBKOaxndFPbHZOL4yl5kpRGtM00e7rXnKC52QHO/Kt9BD1pYrAZGDE
-         yhIg==
-X-Forwarded-Encrypted: i=1; AL+hErGI3XNr59Upcx0FxMtfkqK/1o3kXcRjZO9CpZ3shylgQ/gFPiqDqY9AMfyfr0rDZhf4So00OEU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oul6VCtsXi6mFhRocRNui9zwfYNzv2U9QyiJLpeOD+T/uoDER
-	mZ9183TCIcaMWo4wI6SApbA63/LNgWgvwEH4Qc/cNZtoz14TUMLcjQal
-X-Gm-Gg: AZFdTZcKKnIpuU1S8be9MSMfe3OYkYpt8AFMlLWuLb+jkoUd+RC/6y79NwtswnNLNeI
-	1AC66E3Fui8aRHr58z2XQ2bkv+Y2eY++TtvIGSXFhSWHYOwSYK+j/w/QLFExki4VCjXR/oIOkVi
-	z9OIE9RpmViO66p78n6JWGC2dMMRtOmZK+E5mtEGDIZx0vdQgu77QwygrTAIMiT/9stA0uTDMD1
-	hZa1jBGh4Wf1hK4fcDNsQLkDCdqG7/oFThWfFwa91mtnMcLjvzKsuN41LF5wkbPX6CPYM0VhGgi
-	/8PrdCaQhiN8FFzisPwhX1jLbt6pS04opB5qwN7OsbgCRCRxNE/Q9uxm8GLWZGO178fNDm01dvc
-	iKGgF9pJ9LPv51uXcDgToHct9mEeNgebdHfMBAWMyRyx+MlZyCCfIoLjZfySB1rfbnxg9XRlE/1
-	emqmr9TCCbxi5ro+2B4z7AM4yCJ8r4l55WkouibeCK8+DgqMe+SZC/6JELQnAqBzgDbQWJHBLvz
-	/R5pTP3JIqYImLtN0P6PZdN1fLWFrpauncdAXnVJe6MQtMlUVNFiI6i8BlaoS5qexV4DV43LDjs
-	RuVegUrNh1dkSlVUurffYIVMZyeYcDGn0WvFNBeCyuK2ZIJBmVP3LqtLg22ILc/14g==
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bc0ed5d961mr105524545e9.34.1796899188556;
-        Thu, 10 Dec 2026 02:39:48 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4c3b95sm51899235e9.10.2026.12.10.02.39.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:39:48 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:39:46 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
- brauner@kernel.org, jack@suse.cz, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
- PAGE_SIZE
-Message-ID: <20261210103946.7ba754b2@pumpkin>
-In-Reply-To: <2026121025-yield-irritable-e7ea@gregkh>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-4-usama.arif@linux.dev>
-	<20261210091812.3323044b@pumpkin>
-	<2026121025-yield-irritable-e7ea@gregkh>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796899263; x=1828435263;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=mmwEZpFsRarjgvJ4OeFdTgP2/aDdNMG1Rorj2HteOhA=;
+  b=gInuiHkxq5qpCrHWhjTC3ZKIae6Js3/7anOc0y3+aSnjhfNxAPx3Xk2u
+   1aTMRfdphPORGUYtI7clp1S6lqVHzEE/3ubfwgK8OUeIl3j0ivBuRhnga
+   i1b6FhhwRmnxH7sL9mb9fEaAwpfqXN9JxjDa/0+G9FuegrMpKFymLNV6L
+   aLErBzX5z/2A9MZ2zPAoaEmDAoDeXS+p6hXON8DyHJA/0313hv3en6yej
+   UQ6hFNcMxx5O1QM3xSjxajBhXCR5TvKLx6+cDGpqmzRfcRM0xxpopuAwB
+   Vw59CMdtieQNv+H0/wxFhIZetebPDS7KHQ0TsBPyJjWEKo2sGiuvB82eC
+   w==;
+X-CSE-ConnectionGUID: LbZghuxOQ/Go/KMZ4d2fTA==
+X-CSE-MsgGUID: Vikqjk9/TkWY2AIR2DcRag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5796366"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5796366"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:41:02 -0800
+X-CSE-ConnectionGUID: 9mGVjmFaTWuGfrWvP5LnAw==
+X-CSE-MsgGUID: lmzkTf34RL+i47bBGKYu8A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15448249"
+Received: from irvmail002.ir.intel.com ([10.43.11.120])
+  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 02:40:59 -0800
+Received: from pkitszel-desk1.igk.intel.com (pkitszel-desk1.igk.intel.com [10.217.180.211])
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id AD88E28769;
+	Thu, 10 Dec 2026 10:40:57 +0000 (GMT)
+From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+To: netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: andrew+netdev@lunn.ch,
+	anthony.l.nguyen@intel.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	jacob.e.keller@intel.com,
+	kuba@kernel.org,
+	poros@redhat.com,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Subject: [net-next 0/2] ice: fix devlink rate tree teardown from DCB/mqprio
+Date: Thu, 10 Dec 2026 11:44:06 +0100
+Message-ID: <20261210104933.232032-1-przemyslaw.kitszel@intel.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,65 +90,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 11:11:11 +0100
-Greg KH <gregkh@linuxfoundation.org> wrote:
+Two fixes for ice_tear_down_devlink_rate_tree(), the function that DCB
+and mqprio use to drop the devlink rate tree before enabling TCs.
 
-> On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
-> > On Tue,  8 Dec 2026 14:23:34 -0800
-> > Usama Arif <usama.arif@linux.dev> wrote:
-> >   
-> > > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
-> > > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
-> > > init_on_alloc, all of it gets zeroed.  
-> > 
-> > The sysfs code may well zero it as well.
-> >   
-> > >  Most seq files are far smaller:
-> > > on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
-> > > closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
-> > > status and cgroup files, yet nearly all of them had a 64K buffer.
-> > > 
-> > > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
-> > > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
-> > > A record that doesn't fit grows the buffer by doubling, running ->show()
-> > > again for each step, and a read() of a multi-record file returns about
-> > > 4K at a time.  Both already happen with 4K pages, where nothing changes.  
-> > 
-> > I don't think you can change that copy of PAGE_SIZE unless you also change
-> > all of the other places that PAGE_SIZE is used in association with the
-> > sysfs_code.
-> > ISTR that sysfs_emit() relies on the same allocated buffer.
-> > So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
-> > can be changed.
-> > 
-> > Even after changing all the snprintf() to sysfs_emit() there are a small
-> > number of files in drivers that need extra changes.  
-> 
-> Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
-> implicitly.  Let's not change that unless there is a real problem here
-> that this is causing, which I don't see happening here.
+1. A use-after-free: the teardown leaves stale rate_node pointers in the
+   Tx scheduler nodes, and a later devlink port add writes to freed memory.
+2. A possible ABBA deadlock between RTNL (held by the caller) and the PF
+   devlink / VF table locks (taken the other way around by representor
+   attach/detach and probe). The patch only trylocks them and returns
+   -EAGAIN on contention, and skips locking when there is no tree to
+   tear down.
 
-I've a local branch that changed the argument to sysfs_emit() from
-'char *' to 'struct { char c; } *' to find any places where the pointer
-was misused (etc).
-An awful lot of changes to get a kernel to compile, but I didn't find any
-misuse (apart from some crap an amdgpu).
-Having spent ages doing the edits I decided not to send them!
-OTOH just changing the names to sysfs_buf_t and SYSFS_BUF_SZ would make the
-code clearer, even if the definitions can't actually be changed.
+This is a part of my DCB fixes [1], the part that matters most now, as it
+is needed before XLVF [2] can be merged. Today the deadlock is reachable only
+in switchdev mode, as only the eswitch (representor) paths take the PF
+devlink lock under the VF table lock. With XLVF it would be reachable in
+legacy mode too: ice_init_vf_devlink() takes the VF table lock and then
+the PF devlink lock, and the RSS LUT size setter takes the PF devlink lock
+and then RTNL, while the teardown takes RTNL first. The rest of the DCB
+fixes will follow separately.
 
-Someone would need to do a scripted patch to pick up all the sysctl
-functions that pass their parameter to sysfs_emit() for Linus to
-apply during a merge window - otherwise the 'patch kiddies' will keep
-generating patches.
+Petr Oros is working on the proper solution for the lock inversion:
+provider-owned registration as in i40e and mlx5, which makes it
+impossible by construction. That is a bigger net-next change across ice,
+irdma and iidc_rdma.h (not public yet).
 
-David
+[1] https://lore.kernel.org/netdev/20261102105346.30739-1-przemyslaw.kitszel@intel.com
+[2] https://lore.kernel.org/all/20261121230123.316391-1-przemyslaw.kitszel@intel.com
 
-> 
-> thanks,
-> 
-> greg k-h
+Przemek Kitszel (2):
+  ice: clear stale rate_node pointers in ice_tear_down_devlink_rate_tree()
+  ice: don't block on locks in ice_tear_down_devlink_rate_tree()
+
+ drivers/net/ethernet/intel/ice/devlink/devlink.h |  2 +-
+ drivers/net/ethernet/intel/ice/ice_dcb_lib.h     |  1 +
+ drivers/net/ethernet/intel/ice/devlink/devlink.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++-----
+ drivers/net/ethernet/intel/ice/ice_dcb_lib.c     | 27 ++++++++++++++++++++++-----
+ drivers/net/ethernet/intel/ice/ice_dcb_nl.c      | 18 +++++++++++++++++-
+ drivers/net/ethernet/intel/ice/ice_main.c        |  4 +++-
+ 6 files changed, 91 insertions(+), 13 deletions(-)
+
+-- 
+2.54.0
 
