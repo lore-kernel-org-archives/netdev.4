@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921938;
-	b=RJNd8F0tb8vBZQmRnmJJyWOOJk6Sdo4x28oCFTxXWY7t5hJ3E8/se0EBD5Ag2agldYaz
-	 jlpuq3QwZ2EahhdxzI7FW4eao2afVhb3gpvoZMtutrrZcDxfgzY9n1DKrdUD6uj9xl+5s
-	 Zz7TZ6uWCdtpt2GD9OW3gGu7S2vBhvRxGmEGE/OPvWFYOOdr+xWXr45fRu4aQWmbY75x2
-	 gkljpkttlcJizg6itQ2SL0fH81D3XTj2CCun0v8QEG2uFMdp7ORssyEFkIPD8EoZldMC2
-	 E6dF+LzqK0K9/biUqEOlBl76pwM48ZX4KAy8xLhm1KRN4QxkqJDrHJaMwe/W/v4RyHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921938;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kvVbitHu1wXyFbhyn5jBY6AeeKusnws/ORNBfW91OE0=;
-	b=MtvoG3Xe1eK1hnFnzSaOLL2eMo+cV26WTYH8sx9EvXcMn7a+5XpszqMhwjoUJAVF148p
-	 NHy2vC5qsvHJMR1kamKp4tD560PIKQ97T8jvOZr5iTNr8cE3tLxTmeS6OZzHF/s/n8gfp
-	 ASAFDtIg2wM4orSSndYCVfP2Wl8ffhDIe3AdxAEBfR1TCUqGJiGgG7MXyrQANnb6VzUoQ
-	 WRvq1BqvrsTOCDcqJ+bn69NqgyV+a9K82hB5f8N0HN+zQf0BfjWWYn/8E1xOxZvLhqgn9
-	 ehJ8jS9AxnPQUHlstzNhnY7bShYEga128BWJe2Rb6kLTyJetbvwAUTtN3roHBKFEp+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDFpZUke;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796922057;
+	b=OdKGNYPmWMNuepnZQNqBcSjQp8nrV5uoJvN5eh4OSqdpEXZFE8oc6MTr9iLXj82DsoFg
+	 wZhY0jjLsRovPB3CCOGk732uJVWvanBEIuJxcz67YxteWxWnl35bHTr1uh8k+9bkTgUxv
+	 Kq5ssf0w0h+4ZbkyFvGek8ZP/N51cUL0wIttnQAWs/nEbrwcvVHwhdDPPfaWTCK0YKquk
+	 Qi35cbW01wSLn/toDDJRAWbtGhRMVMY/dqm6euBWBOU8ayqsUvRHkXcQrHiTjYv+INk+K
+	 KNvuJjtQt9Ye834EHu5GEUKnDI4MDQBSUTkMLPRhxD+SLG9mknrh0EL0EujbLPi7iWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922057;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qytBL1Px+7mN+ntU5Hd8E3WURd2qt8YQBJXjAEVPiYk=;
+	b=YS0BHAbH/x8wMaTFWAU9VJ/p2PV7lR65/H+4WdMPBRXgqLoF/VMbBS0fZ+ciWuavCW+G
+	 fqkJdp4uH91gTgmHrN/D4ogxWNCSTtSUFcRXo8ay/whUge74LWKiEcRX4g0Y7J+J3RdJL
+	 w/3M6vIZZb0Hnishq9jsB7Ot9V9IffJnU57Q/08KZdiQQNak7dIpN19rdnKaEULD98Mfs
+	 CpN7sE+BcCY9ovUHY/EMQdTxu9eLoIuMUpO6T4WF6bQGGWJgx1EdqmsUg+U76vtV/KO1N
+	 cU/cW8GKXXPwP7LuO+1Ri54CV59n8MbpwuPT0dyLB53gyBKY632Ej1JXLw4Y/Aq9OXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKZMDAlv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCD5606A335;
-	Thu, 10 Dec 2026 16:58:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45D1606A334;
+	Thu, 10 Dec 2026 17:00:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDFpZUke
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A59201F0092B;
-	Thu, 10 Dec 2026 16:58:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKZMDAlv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796922057;
+	b=BdbM9uJSDaIrGfgfgwsQW579OVO9qCTb90u6oSz0vnctnOPPtqVw1tBra4jIpkzWxZKR
+	 nsbqMryUcxEUWg8eTLxsTaBEBB4Gr7Ip/l7jtgfdwFLrM8cGJ7DsHAWrPPzQClmgrayhv
+	 Dq3Es++vpeInWigNjFJNWgBKUmtvLJrB/XkU7GqUhLDBJthNXRFMuKcdXCMsIO7LNICBK
+	 yMquy1g5hcP7dYGgMWtWYPCHYvU7FFBNhpjxrjTENTPP/Y8JcqtKFWSHng9XXtwsZokml
+	 vcv5zjGnQiCqszAnZn4+oIJGiz7Y6FBACcVgQ/xV5No2b+l+9LezNvatbVbF6d/Yv5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796922057;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qytBL1Px+7mN+ntU5Hd8E3WURd2qt8YQBJXjAEVPiYk=;
+	b=3OyHSLBDfjkcfXn4F05KKDaCs3aD2yEv/yZyEU81RQRO8WsFwR34d74BIK0egKcGVu/f
+	 JFQljojRG2mYspiNDm4cz+5jFIc8JkoubP0RuqIBnch0nr++k9BHWyX3snkuqXQInBK+l
+	 Br929tv+xP15DzeuTE4DCGaejyB+AB7GC7U6fRzAp255q+a634vu5iyGA20ZcQYG3wm5y
+	 FfA4utq+mW3VU2ZVOGiUcmfYv/GX0xeVv2LGPN7s2xRz7Y0f3LVsWbYv/8GPcCAdyi7lQ
+	 pTqAIZzp79e7sZcqvYD4PtsSqNBH4E5m3bGC3XuV6NhA3HNe3rWhXlrimkZZM3IyH/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E9ACD1F00936;
+	Thu, 10 Dec 2026 17:00:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921937;
-	bh=kvVbitHu1wXyFbhyn5jBY6AeeKusnws/ORNBfW91OE0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hDFpZUkeQcknkV4dHgDKRnhOKpPaVWXthcXhf7L8jEFB+kXxctIHI51h8GYAY7Vq2
-	 MlyLjdDrY/oXgAm8vBwDEhq+oauoslp8Ywy6+M7Qln60EF/5PXm28DlVwdNsHqAcz8
-	 cuR9vJACx/gKgCjF+YX/kRVzYbrPS9VEs9+GuMAYtHGtI9Y4R67UXeroBF5zGXmTtT
-	 fpaH1gFj8NzVEgXk7Ziellw+B8l2WYprioNddXxCBTbsLwQVHEZOc+ckdoHlkGIKVm
-	 IQcn8BnOWg49vJjbgo1D3E0ATwBFO7ODhYT1g4uhOaKdRmQWR4VoRNA4PD9aldqoea
-	 GQetz0IhU5CHA==
-Message-ID: <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
-Date: Thu, 10 Dec 2026 17:58:43 +0100
+	s=k20260515; t=1796922057;
+	bh=qytBL1Px+7mN+ntU5Hd8E3WURd2qt8YQBJXjAEVPiYk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gKZMDAlvMlbF13eHpHmi7UDOIYuE/HrzNtPDLb7hjQlLDQJg63WygESMfJ/D1Md5A
+	 HsOIuSJusDL8WZEW/WP0bT/FMB09SZVYZsCiXq+upabmE6Mm9MMMkRYtgid6ndJuyh
+	 9bYJ0JZoJDN5gsEIZ3TdLYqB4pz0gcCN8g0C05jJUSJHdn+sguiTt4l5QiWCsoSYMQ
+	 bSVersHmPpZcGDkpgl6Ei0QlZ4b/hWfuGYD22rB4+vSDKvknUoCSwcHH/m2oXYIQTZ
+	 FFTIH7mgJNuMiMvwbgq8j9WhAsMThvHRn/cZdp1SDxPAd1M3BFWVyV2bBPG7jUeMNM
+	 xh3YD6RTOFNSQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68BCB521E7;
+	Thu, 10 Dec 2026 17:00:56 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,118 +79,187 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
- queue steering
-Content-Language: fr
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Todd Freed <toddfreed@meta.com>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
- <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
- <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
- <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFbRGmsC/yWM0QoCIRBFf2WZ5wZco2XpV6IHHcc0QpfRJFj23
+ 9N6PId7zw6FJXKB67SDcIsl5tThfJqAgkkPxug6g1Z6mfWsMG5tQanBCTbxSKti7d16YSLop03
+ Yx88veIPEFe5/Wd72yVRHasysKYxWTKIwVOHkas4vHB6O4ws3yJ7TlwAAAA==
+X-Change-ID: 20261210-ipv6-rthdr-vrf-c80e2fd85ecc
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Thu, 10 Dec 2026 16:11:20 +0000
+Subject: [PATCH net v3] ipv6: bound VRF-local routing header recursion
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, david.lebrun@uclouvain.be, alex.aring@gmail.com, 
+ andrea.mayer@uniroma2.it, mingo@redhat.com, peterz@infradead.org, 
+ juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
+ vschneid@redhat.com, kprateek.nayak@amd.com, bigeasy@linutronix.de, 
+ clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796919638; l=5666;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=rp6echy1kqbT1dRLCzAYq6Jd5BdD7mm/ZOFI5nx2AFc=;
+ b=mZIyWuOD87qLm7XrMGs2DBe6MvWdSuuDPQGnirRdYC7pot0Ll0E6NZ3K3yM59wqznx+QYCxzl
+ 6cJfyAWlEmNAcn1PQUP/4inqQfeQyGQ78DUko0NYeaHRlmARF/1SKFb
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+From: Dickson Wu <dickson.wu@certik.com>
 
-+cc: Todd
+A route to a local IPv6 address on a VRF slave uses the VRF master as
+its dst device and ip6_input() as its input handler. The SRH and RPL
+receivers call dst_input() for each subsequent local segment, which
+re-enters the receiver through LOCAL_IN. A 127-segment packet can
+overflow the kernel stack and panic the host.
 
-On 10/12/2026 16:54, Alexandre Cassen wrote:
-> Hello Matt,
-> 
-> On 12/10/26 10:03, Matthieu Baerts wrote:
->> ============================== 8< ==============================
->> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower
->> skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
->> + tc filter show dev veth1 ingress pref 1
->> filter protocol ip flower chain 0
->> filter protocol ip flower chain 0 handle 0x65
->>    eth_type ipv4
->>    ip_proto udp
->>    dst_port 2152
->>    skip_hw
->>    not_in_hw
->>          action order 1: gact action drop
->>           random type none pass val 0
->>           index 1 ref 1 bind 1
->> ============================== 8< ==============================
->>
->> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
->> matching "gtpu_teid 256/0xf00"
-> 
-> I think the test skips because the CI kernel does not have Todd's
-> patchset, while the CI tc has it. PSP v4 is in changes-requested, and
-> all the CI branches with my v4 were built without it, up to net-
-> next-2026-12-10--09-00.
+An unprivileged user can trigger this on systems that allow user
+namespaces by creating the VRF and sending an SRH. A peer can also
+deliver SRH or RPL traffic through a VRF slave when the matching
+routing-header sysctl is enabled on both all and the VRF master
+(seg6_enabled for SRH, rpl_seg_enabled for RPL).
 
-Indeed, thank you for having checked! Probably best to have one
-conflicting series at a time.
+Keep the dst_input() path so that LOCAL_IN still sees each processed
+VRF-local segment, and bound its nested re-entry with per-task depth.
+A preempting task cannot inherit another packet's recursion count.
+Allow four levels with KASAN, whose instrumentation increases stack
+use per input pass, and eight levels otherwise. Count and report a
+recursion-limit drop when the bound is reached. The loopback and
+non-VRF paths retain their existing behavior.
 
-I just switched IPRoute2 to your version without Todd's one. Let's
-re-add your patches to the test branches:
+A reproducer is available on request.
 
-pw-bot: new
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v3:
+- Read dst->input with READ_ONCE(), as noted by the AI reviewer.
+- Correct peer reachability to require the matching sysctl on all and
+  the VRF master, as noted by the AI reviewer.
+- v2: https://lore.kernel.org/r/20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com
 
-Cheers,
-Matt
+Changes in v2:
+- Keep dst_input() for VRF-local segments, preserving the per-segment
+  LOCAL_IN DROP and NFQUEUE behavior Andrea Mayer reported.
+- Bound nested VRF-local re-entry with a per-task depth, so preemption
+  cannot charge one task for another task's packet.
+- Use a limit of four under CONFIG_KASAN and eight otherwise, following
+  the transmit recursion limit's KASAN stack-budget precedent.
+- Remove v1's CHECKSUM_COMPLETE change: this patch does not decrement
+  Hop Limit on the VRF-local path.
+- v1: https://lore.kernel.org/r/20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com
+
+Andrea's RPL checksum series is now in net. It moves the RPL
+segments_left update to the decompressed header and updates skb->csum
+in the IFF_LOOPBACK Hop Limit block; its second patch unclones the skb
+before editing it. This patch retains those changes and replaces only
+the non-loopback dst_input(skb) call after that block. No RPL checksum
+hunk is dropped. Net-next commit 47f89dfc930b updates the SRH
+IFF_LOOPBACK Hop Limit checksum; this patch leaves that block untouched.
+
+Tested: W=1 net/ipv6/ objects and bzImage on the patched normal config,
+with zero warnings. The patched KVM guest survived local 127-segment
+SRH, 127-segment RPL, and veth peer 127-segment SRH. The matching base
+guest panicked on local 127-segment SRH and veth peer 127-segment SRH
+with the ingress slave's seg6_enabled=0 and the VRF master's=1. The
+patched guest logs have no KASAN, BUG, or WARNING. The original veth
+probe reported seg6_enabled=1 on all, default, the ingress slave, and
+the VRF master.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ include/linux/sched.h |  1 +
+ net/ipv6/exthdrs.c    | 33 +++++++++++++++++++++++++++++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index e4f6323d78..f59649ef54 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1073,6 +1073,7 @@ struct task_struct {
+ 	unsigned                        in_thrashing:1;
+ #endif
+ 	unsigned			in_nf_duplicate:1;
++	unsigned			ipv6_rthdr_recursion:4;
+ #ifdef CONFIG_PREEMPT_RT
+ 	struct netdev_xmit		net_xmit;
+ #endif
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 843f78d2c6..6756d67835 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -27,6 +27,7 @@
+ #include <linux/icmpv6.h>
+ #include <linux/slab.h>
+ #include <linux/export.h>
++#include <linux/sched.h>
+ 
+ #include <net/dst.h>
+ #include <net/sock.h>
+@@ -368,6 +369,34 @@ static void seg6_update_csum(struct sk_buff *skb)
+ 			   (__be32 *)addr);
+ }
+ 
++#ifdef CONFIG_KASAN
++#define IPV6_RTHDR_RECURSION_LIMIT 4
++#else
++#define IPV6_RTHDR_RECURSION_LIMIT 8
++#endif
++
++static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
++				struct inet6_dev *idev)
++{
++	int err;
++
++	if (READ_ONCE(skb_dst(skb)->input) != ip6_input ||
++	    !netif_is_l3_master(skb_dst_dev(skb)))
++		return dst_input(skb);
++
++	if (unlikely(current->ipv6_rthdr_recursion >= IPV6_RTHDR_RECURSION_LIMIT)) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
++		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
++		return -1;
++	}
++
++	current->ipv6_rthdr_recursion++;
++	err = dst_input(skb);
++	current->ipv6_rthdr_recursion--;
++
++	return err;
++}
++
+ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ {
+ 	struct inet6_skb_parm *opt = IP6CB(skb);
+@@ -473,7 +502,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+@@ -639,7 +668,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+-- 
+2.43.0
+
+
