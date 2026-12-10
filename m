@@ -1,52 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.189.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931540;
-	b=o4mlJEfm2D6qqujhccTea0eSk3kKcJeXESSFJ8zzdraxMtSU0rQEc+HRURM/ZQwfmqIH
-	 d4aXD2Cl39QHLmSmdyijtIGoodHkXWEHzR2paFIzpldsDEYCU8LclwFxPXE+7k1jUOqnS
-	 k7YdtZAqTB8DPBAkR6HhBC1+q2K98gLDSGX0V8Glo99WDmBULbJv0vhs3vjcTbwwLlF6b
-	 HECHLBwkMGmGMSV1jBAD16CPg8DtuCM66TMpAVskqAFAVBZuMxDQ/4X1Pp3SlhVxjESJA
-	 l0Xyd5PpfXSeh206B9fysvcHyqxc4ICj60/IGjlQAupSWBUBUa3/8wj/bJaN3hSAx9w==
+	t=1796931542;
+	b=Ldv3HVGbEMq2OxcWUAr1CdJKLVcv0pOJJeL9vSatyX2DlAEZAXHTZhf9GJ/IIy23kspK
+	 SfE9vP9FDm8qtN34+buKLvPjN1j2p2TGbW/ZDQMA586GOp2cP9HCQJFZt0evmWGFkcd+/
+	 pQ+ReOHkaWVqAy33870iieYRLKBKGEf0g7xiB95bJxhtUSA65KrTcsN62Kw+h0anXS88J
+	 z4d6LHPt1Ls+irfoUDpIpV69fpU0BhYD6z7JpM+rF3YyZ/15kWPDYaq28denyBfxjcEBT
+	 quDoh88UX61CnTDDE6nf2CBwH8Ol3+YvUldz0lEInRxulLTzXoAPZpRrD1o/yJ5B34Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931540;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:From:In-Reply-To:Cc:
-	 Date:Message-Id:References:To:X-Mailer:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-JNJ;
-	bh=b/jMxX18tyH9JR74aGF5q/QtBDassvegRRGPRqIIBJQ=;
-	b=od/Ii9aBcA1Kljmn5CazEegNsPrqQOxX/YQK2ZB9cbsTM7uG1pOwK/lT0Kz4nPszBJpN
-	 xc/691KNS5LFeInuf/NbcbdV/zVTbeYLo0xgD5u7B6BUigq7A83Kx4fZ4Wikiq1UQr/Jl
-	 Cfb1hP2sQt79eXpLFN2oqP+m+p1Cq1I1LKto9922Wh5WpkGMeWh2pnX9C4zmq4hFqdi98
-	 c3KX/uJC3itLJpnjxlcjH+2SdX9YDlF0XwXy8KTGT/oCAlsKeAia8DZrJEXoMcmZAF2yc
-	 BoohPpXiS7VJDDpo/V7/LKVKjL6Sv4CtrPfDa6OvaFX/4430usaXFkjaIjujasgH9Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931542;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
+	bh=W1qLtHFyemO/lIFL6brqdlSnpYov4C0IXsqfHknr4u8=;
+	b=4otqSkNNbid4FYfVDa7Lx2q73+TSZmCQ1KN7DDLrfMYaxkBd/zr4fK1+o1tBA+9Dv8Y6
+	 AU8Vh8+f6anCngRMLUMtkDsyjuosyH5cYhAZ2YldZHIKYulj845rDS/Afu/934nHxs+3V
+	 Y/OX5NNXcMZ5E/d7O7+B/KEhyGnV703eq/RrLxDZCJADvmNpWOGyt2sRY4ce5YntUrBPw
+	 3LhTX0gJ6248ucWNR3aLpabHm6zf+CuhQcC0d3Ovs2ARoJi+rJQvO3BwKWDhg+qzkI5Nx
+	 Unc1r2wIuvSs19zP9vVYXyL5/EVFEV4Kb9GUZob0hW7bHqsRPYksM0UmP+GkdLlKBbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=damex.org;
-	spf=pass smtp.mailfrom=damex.org;
-	dkim=pass header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=MjaVI541;
-	arc=none smtp.remote-ip=57.103.68.204
-Received: from outbound.mr.icloud.com (mr-2002k-snip4-1.eps.apple.com [57.103.68.204])
+	dmarc=pass header.from=tk154.de;
+	spf=pass smtp.mailfrom=tk154.de;
+	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=FSXtmaGr;
+	arc=none smtp.remote-ip=85.220.189.104
+Received: from smtp9.goneo.de (smtp9.goneo.de [85.220.189.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE03A606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE03A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=damex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damex.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9810F606A327;
+	Thu, 10 Dec 2026 19:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9810F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tk154.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tk154.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=MjaVI541
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-6 (Postfix) with ESMTPS id 3425418011CB;
-	Thu, 10 Dec 2026 19:38:58 +0000 (UTC)
-X-ICL-RepId: 01a26177-4cea-774b-9c61-2dbb81ef57cb
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=damex.org; s=sig1; t=1796931539; x=1828467539; bh=b/jMxX18tyH9JR74aGF5q/QtBDassvegRRGPRqIIBJQ=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=MjaVI5418qsx1XD4lZBOAoIWPLQvztiJKY9v0v+wlLupOSPW5N/K3rN+OK+NfynpQaKCXpDNc7YZHkw25YBGT06Gcc51YBozT5H+OGXAvx/lSvZc/JHcTMy6Ok8A32M1KdzUTMdqip/ukxqPXe/XHr62tZ0b7Q7lPXop/s5spnmZF4CovqBVR+dmTQVYJJ6FiZXTPsmdRSU2fQvcdx8hGcVvGbs1uMJERd/Mh7rz/qdL3JsOdxKIntBL46C0YMfruBDTTPqOy8AvQFJ9efMivwPukPcvD+yIMTsb4Sl/mqFeXm0UPy/4eIetJYg/CDNPuwyGEa19aHSW47tZaXksKw==
-mail-alias-created-date: 1762459955661
-Received: from smtpclient.apple (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-6 (Postfix) with ESMTPSA id 9EFCF1801BD6;
-	Thu, 10 Dec 2026 19:38:57 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=FSXtmaGr
+Received: from hub2.goneo.de (hub2.goneo.de [85.220.129.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by smtp9.goneo.de (Postfix) with ESMTPS id 1BEFF240510;
+	Thu, 10 Dec 2026 20:38:53 +0100 (CET)
+Received: from hub2.goneo.de (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by hub2.goneo.de (Postfix) with ESMTPS id 560582400ED;
+	Thu, 10 Dec 2026 20:38:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tk154.de; s=DKIM001;
+	t=1796931531;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=W1qLtHFyemO/lIFL6brqdlSnpYov4C0IXsqfHknr4u8=;
+	b=FSXtmaGrQ7XK9CyXWo0beEdlQHdUa8IgcimmdcH0y6AD1fhv8/JdPqmRYrFRUfeObkMvoI
+	8fiWpQw7o9mVfNIU6IqIFU9L3YIMkeI5nC3eosi38iQd/R4jxWh4QMgmDWgkwltSao5oHH
+	9l2vWuDt1A5BabRLtqJNxoYG2zaWEZDuP4y9zzRmFI15HUwamatBHaXyHTmvhJFDx1ipu6
+	aYwFdou0vNZAVE7Qpj5ymrAwLsI/N9JFgPSIwOYQWr2W9hTUW97sAUmn9EvAYoGqPMczFT
+	ko20nkxPwfBTr85Gub3aSsiig5ydGTP/p+TaXFDEGnqLDqmb5WCtZ/6xS4yyKg==
+Received: from CASE (unknown [195.37.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hub2.goneo.de (Postfix) with ESMTPSA id 7A1A0240115;
+	Thu, 10 Dec 2026 20:38:50 +0100 (CET)
+From: Til Kaiser <mail@tk154.de>
+To: netdev@vger.kernel.org
+Cc: Luo Jie <jie.luo@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Lei Wei <quic_leiwei@quicinc.com>,
+	Suruchi Agarwal <quic_suruchia@quicinc.com>,
+	Pavithra R <quic_pavir@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Til Kaiser <mail@tk154.de>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH net-next v3 1/8] dt-bindings: net: qcom,ipq9574-ppe: Add IPQ5332 support
+Date: Thu, 10 Dec 2026 20:38:16 +0100
+Message-ID: <20261210193823.1419650-2-mail@tk154.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210193823.1419650-1-mail@tk154.de>
+References: <20261210193823.1419650-1-mail@tk154.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,158 +101,218 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert between mW and uA
-From: Roman Kuzmitskii <roman@damex.org>
-In-Reply-To: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
-Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, maxime.chevallier@bootlin.com,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org
-Date: Fri, 11 Dec 2026 02:38:44 +0700
-Message-Id: <89BDB1B7-5D9D-4948-9B09-E6EEC7370A35@damex.org>
-References: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3OCBTYWx0ZWRfXxfp9glCRfy8b
- Ar7iVUm5LFCQCpaosEZwZCo8wMsLRMIjr7Eqkju8vEapnUhKMt4Zrrzbbr5g1VAnXCtUmX2HHaj
- JgOZr43QR7Q1B5Z8ah7/exmkeAigM+4=
-X-Authority-Info-Out: v=2.4 cv=R6KWitRX c=1 sm=1 tr=0 ts=6b1affd2
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22
- a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8 a=8cOWpgTQq1IKlTZRfOkA:9 a=QEXdDO2ut3YA:10
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-ORIG-GUID: kOYJaNqFKYXohAd-z0Gsg5a_5yTh0nkl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3OCBTYWx0ZWRfX++vVJegHgM69
- ZV+PN1QaANmyq7h7/6FbGLI/N+VjChg9g7ecpzn0QWOWvO3HRpiphywAuFlgLyGtv/dtVoL+RvZ
- 4xSPgAqYXchUWOUgjp6s/dQh1tGLIizsLX35BRkvrix4IlXAA+XXh1C+1MI2T39PnxCpChn4rNw
- yYbfB1GAmsB7YdfWEyRX9iPaDLx9Tet+eulfvvWNgekP/o7x/pHUtbzvpDNJykBp8IKFShzDaYy
- eu3dcjyodBXqyNUXwR9puPigjMVAnp/neDahismQriFgcMhASpDp9vs/7ZwH7AaWUbQXHJQ49XD
- T1/9g+SozU68+1Vwdc+IKKRh1lxeF+31WxvogABoWmc06BcCBUpM2+uyP3Ysng=
-X-Proofpoint-GUID: kOYJaNqFKYXohAd-z0Gsg5a_5yTh0nkl
-X-JNJ: AAAAAAABPrpwL6lRX4BURUBf//8YNORP4qmCW1TKymQv+q6mZyvsfoxrhFrXPTQGy+kuBt
- WsPPWucMr3zLetfw6LbraGVvfK7V+W5f/x5+5rTOCRRIgHrCFQLt6Ck5i+i5P9wXeqKdCB
- 7trShomSt7bAkx+JIIF3/0uFaCVsjSSh4Xx7+HG9kPxqzlY/+rFBcSi1qA0q7B7DGGyIr5
- THyO90Q/GDa6x/cB+OuRKyV89NkioZ+0SvU0A0/A0zSIKRR8rZ2D0LWTzrfgAe7hkLpJHJ
- f8OmZQLDthkqeKjAqfyn5iI8IernuPSqYcVHcKIC5SmAtTUeO2dv656KfrHfYWWDhLWHWo
- puH+1MgCTtDo3evmyC8YlTAjVKTOV2ei2gsdwe5E93CdcJJEjYFrQL27Cb/LM1ExvlG1gI
- eCXjOls02zOgdqs3xo9c43qCb7OYvVOErfMG/ny83E5Y6BzCNuD4jQCHCNavVbW+wtnIqA
- hy1nCO8ECETHmjtKoBmu63c4AwBhbZMgHfQN5I4fpvyU/X9qDG431CGFCQZO+XwppV74I8
- zrA0BfIxVK+MM5qLVYLHm/7s+KKt3JldS1+fmZJDKMWeG/GCuyPetboArhAkA27vl9QykD
- rDWLsa1b2zXvqf3htjkbYprM4CADYcoFmf1YSPMzPun8o2zOnMpHwlgJYCSoePRbj+G2Dm
- pAy6tzO7berFiQpSE/R7qjEALLA2fJqOV205fmolwWSjb1BKEN+1/RD3fLCPYyr/pbipf5
- MbuYLck8QwM7Kb8A5wWY23TM8g8INDKZ5GkOqbHN3AomhbeHlXUvk2svuxOcCEvj+6X8bq
- H0j2D+gU3fzIPUnLhzrqotRM/O2SNgu9DuqCMnkwrz5HTF/UXPNUhVKggYb+bHeRFF01E/
- tZhIT/Ge8oGAH3DFne8q5/qjmj4RL3bcEnnkcdVo8o76e4gA6aubNzuLxVMNfTzkrvYWwJ
- 0UsIg59OjsCtsIT4Kved9NmqChcteOATeMbqPTEzhsHBOlOUAXDr69cyzrr1NvGMFhVfAc
- fs/i7kjal4nWnXvB25kE4l4/m1X38ZTtkhPHcDk27dITehQn73VSLxAwqDWqg6Zr8qA5lK
- 9QHB6yjlz77kdE3t0cfIS3rAadNuYHLGGQsjyDHwu6YU4u+29iJlrgYCDjIXc9ird6A32b
- AdWq7aw8t4PaONX5taklmLK6WSaML1skm31bl2JLsRXTOYoAOrVLfihmiPafDun3GOSgyy
- peD26WdkxA9McKOoI61E+uvKkFJ3Bh0SH/2duA79OZ4nlqEh01XJBj9gTRNQxd5c5W0pIj
- jzXnqiBVK/aDCL4fI6qFutz7XriKYYU0GHVnQ+qzQxjmo12huTidbjS/r/vuPEpSvdPKSI
- k/BKm2I652P5cC4KpN3Zmg+LIF8Co0wzw8gba1qPXUbsxvAmwlgVHq2RXeKsaBT3OCUzs+
- XuYQpA+hmnk2KYaZGHTER0/1gDpfjnpt6rgl+wtgce2u5vgxnCvBxqmcoENVjBWwtslrH6
- w0iinBlBigFYtYZ2LDmzrg==
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-UID: 854b5f
+X-Rspamd-UID: d0ba4a
 
-Lets ignore passive poe
+IPQ5332 uses the same PPE architecture as IPQ9574, but has two front
+panel ports instead of six and four interconnect paths instead of seven.
 
-Many devices easily handle +/-20% ir similar spikes. I have devices that han=
-dle between 40v and 57v easily.
+Add the qcom,ipq5332-ppe compatible and constrain the interconnects
+and port nodes per SoC. Apply the port-count limit to both container
+and port naming forms.
 
-Those are rate for 48v on box. 802.3af seem to want 44-57v
+IPQ5332 also needs the GCC IM sleep clock. Keep the shared EDMA sys
+and apb resets, and constrain the PPE clock counts per SoC.
 
-> On Dec 11, 2026, at 00:12, Kory Maincent <kory.maincent@bootlin.com> wrote=
-:
-> =EF=BB=BF
->=20
->> On 12/10/26 18:03, Roman Kuzmitskii wrote:
->> Hi,
->> Many devices can function at 44v or lower
->> There are also 24v devices
->=20
-> Are you talking about passive PoE devices?
-> On these devices there are no standard at all and no negotiation.
-> Theses devices are not supported with the current PSE framework.
-> Or are you talking about active PD devices with hardware design out of the=
- standard?
-> If they are out of the standard how can the PSE controller detect them?
->=20
->>>> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wr=
-ote:
->>> =EF=BB=BF
->>>> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
->>>> Thank you for your contribution! Sashiko AI review found more severe
->>>> issue(s) in other patches of this series. This mail is only an FYI, in c=
-ase
->>>> you want to address the nit picks below when you respin.
->>>> Low priority / nit picks for your consideration:
->>>> - [Low] The commit message names helpers that are not in the patch.
->>>> - [Low] Baseline decision: false positive, resolved later in the series=
-.
->>>> Pre-existing issues:
->>>> - [Medium] Baseline decision: false (pre-existing, speculative, not
->>>>   introduced by this patch).
->>>> --
->>>> net: pse-pd: Add helpers to convert between mW and uA
->>>> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
->>>> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
->>>> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
->>>> pse_ethtool_set_pw_limit() now use these helpers.
->>>>> The conversion between power in mW and current in uA for a given
->>>>> voltage in uV is done several times in the PSE core and drivers.
->>>> [Severity: Low]
->>>> This isn't a bug, but this patch only converts pse_core.c.
->>>> The driver sites in si3474_pi_get_actual_pw() and
->>>> tps23881_pi_get_actual_pw() are converted by later patches in this
->>>> series:
->>>>   net: pse-pd: si3474: Use new mW/uA conversion helpers
->>>>   net: pse-pd: tps23881: Use new mW/uA conversion helpers
->>>> By the end of the series no open-coded conversion is left in
->>>> drivers/net/pse-pd/. Would it help to say in the commit message that th=
-e
->>>> drivers are converted in follow-up patches?
->>>>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
->>>>> conversion code.
->>>> [Severity: Low]
->>>> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
->>>> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message see=
-ms
->>>> to still use the names from before the v2 "Rename helpers" change. Coul=
-d
->>>> it be updated to match?
->>> Yes will fix it.
->>>>> -    tmp_64 =3D pw_limit;
->>>>> -    tmp_64 *=3D 1000000000ull;
->>>>> -    /* uA =3D mW * 1000000000 / uV */
->>>>> -    uA =3D DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
->>>>> +    uA =3D pse_mW_to_uA(pw_limit, ret);
->>>> [Severity: Medium]
->>>> This is a pre-existing issue, and this patch didn't introduce it. Can t=
-he
->>>> result of pse_mW_to_uA() overflow the int uA here?
->>>> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
->>>> rejected above are 0 and negative values. If the voltage is non-zero bu=
-t
->>>> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
->>>> and the truncated value can be negative.
->>>> For example, tps23881_pi_get_voltage() reports voltage in steps of
->>>> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
->>>> range.
->>> The voltage can't be lower than 44V according to the standard. If it's l=
-ower than that it shouldn't be able to function properly.
->>> I will add a check on the voltage read by the pi_get_voltage ops in the c=
-ore to prevent such overflow case. I thinks this a theoretical bug.
->>> Regards,
->>> --
->>> K=C3=B6ry Maincent, Bootlin
->>> Embedded Linux and kernel engineering
->>> https://bootlin.com
->=20
-> --
-> K=C3=B6ry Maincent, Bootlin
-> Embedded Linux and kernel engineering
-> https://bootlin.com
+IPQ5332 EDMA has 24 TX/completion rings, 16 RX descriptor rings and eight
+RX fill rings, so the full EDMA interrupt set comprises 49 interrupts.
+Constrain the interrupt counts and ring names per SoC as well.
+
+Signed-off-by: Til Kaiser <mail@tk154.de>
+---
+Changes since v2:
+- Dropped Krzysztof Kozlowski's Reviewed-by: the reviewed binding used
+  positional EDMA resets. This version uses the named sys and apb resets
+  already in net-next.
+
+  .../bindings/net/qcom,ipq9574-ppe.yaml        | 91 +++++++++++++++++--
+ 1 file changed, 83 insertions(+), 8 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+index 96e9b9420892..f3708a33ce47 100644
+--- a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
++++ b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+@@ -74,6 +74,10 @@ description: |
+     +------->|             QCA8075 PHY             | | PHY4  | | PHY5  |
+      (clock) +-------------------------------------+ +-------+ +-------+
+ 
++  IPQ5332 uses the same PPE architecture with two front panel ports and two
++  UNIPHY (PCS) instances. Its Ethernet datapath has a CPU port (port0) and
++  two GMAC/XGMAC ports (port1 and port2).
++
+   The IPQ5424 PPE reuses the same switch core, but wires up only 3
+   front panel ports (GMAC0-2) and the single EDMA FIFO interface; it
+   has no EIP FIFO and no ports 4-6.
+@@ -81,6 +85,7 @@ description: |
+ properties:
+   compatible:
+     enum:
++      - qcom,ipq5332-ppe
+       - qcom,ipq5424-ppe
+       - qcom,ipq9574-ppe
+ 
+@@ -88,18 +93,22 @@ properties:
+     maxItems: 1
+ 
+   clocks:
++    minItems: 4
+     items:
+       - description: PPE core clock
+       - description: PPE APB (Advanced Peripheral Bus) clock
+       - description: PPE IPE (Ingress Process Engine) clock
+       - description: PPE BM, QM and scheduler clock
++      - description: PPE sleep clock from GCC
+ 
+   clock-names:
++    minItems: 4
+     items:
+       - const: ppe
+       - const: apb
+       - const: ipe
+       - const: btq
++      - const: sleep
+ 
+   resets:
+     maxItems: 1
+@@ -110,15 +119,15 @@ properties:
+     description: PPE switch miscellaneous interrupt
+ 
+   interconnects:
+-    minItems: 5
++    minItems: 4
+     maxItems: 7
+     description:
+-      The number of interconnect paths depends on compatible, 5 paths for
+-      qcom,ipq5424-ppe and 7 paths for qcom,ipq9574-ppe, enumerated in the
+-      allOf conditionals below.
++      The number of interconnect paths depends on compatible, 4 paths for
++      qcom,ipq5332-ppe, 5 paths for qcom,ipq5424-ppe and 7 paths for
++      qcom,ipq9574-ppe, enumerated in the allOf conditionals below.
+ 
+   interconnect-names:
+-    minItems: 5
++    minItems: 4
+     maxItems: 7
+ 
+   ethernet-dma:
+@@ -127,7 +136,9 @@ properties:
+     description:
+       EDMA (Ethernet DMA) is used to transmit packets between PPE and ARM
+       host CPU. There are 32 TX descriptor rings, 32 TX completion rings,
+-      24 RX descriptor rings and 8 RX fill rings supported.
++      24 RX descriptor rings and 8 RX fill rings supported on IPQ9574 and
++      IPQ5424. IPQ5332 supports 24 TX descriptor rings, 24 TX completion
++      rings, 16 RX descriptor rings and 8 RX fill rings.
+ 
+     properties:
+       clocks:
+@@ -151,11 +162,11 @@ properties:
+           - const: apb
+ 
+       interrupts:
+-        minItems: 65
++        minItems: 49
+         maxItems: 65
+ 
+       interrupt-names:
+-        minItems: 65
++        minItems: 49
+         maxItems: 65
+         items:
+           oneOf:
+@@ -168,6 +179,7 @@ properties:
+           Interrupts "rxfill_[0-7]" are the Ethernet DMA RX fill ring interrupts.
+           Interrupts "rxdesc_[0-23]" are the Ethernet DMA RX Descriptor ring interrupts.
+           Interrupt "misc" is the Ethernet DMA miscellaneous error interrupt.
++          On IPQ5332, only "txcmpl_[0-23]" and "rxdesc_[0-15]" are supported.
+ 
+     required:
+       - clocks
+@@ -233,6 +245,49 @@ required:
+ 
+ allOf:
+   - $ref: ethernet-switch.yaml
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,ipq5332-ppe
++    then:
++      properties:
++        clocks:
++          minItems: 5
++        clock-names:
++          minItems: 5
++        interconnects:
++          items:
++            - description: Bus interconnect path leading to PPE switch core function
++            - description: Bus interconnect path leading to PPE register access
++            - description: Bus interconnect path leading to QoS generation
++            - description: Bus interconnect path leading to timeout reference
++        interconnect-names:
++          items:
++            - const: ppe
++            - const: ppe_cfg
++            - const: qos_gen
++            - const: timeout_ref
++        ethernet-dma:
++          properties:
++            interrupts:
++              maxItems: 49
++            interrupt-names:
++              maxItems: 49
++              items:
++                oneOf:
++                  - pattern: '^txcmpl_(1?[0-9]|2[0-3])$'
++                  - pattern: '^rxfill_[0-7]$'
++                  - pattern: '^rxdesc_([0-9]|1[0-5])$'
++                  - const: misc
++      patternProperties:
++        "^(ethernet-)?ports$":
++          patternProperties:
++            "^(ethernet-)?port@[0-9a-f]+$":
++              properties:
++                reg:
++                  minimum: 1
++                  maximum: 2
+   - if:
+       properties:
+         compatible:
+@@ -240,6 +295,16 @@ allOf:
+             const: qcom,ipq9574-ppe
+     then:
+       properties:
++        clocks:
++          maxItems: 4
++        clock-names:
++          maxItems: 4
++        ethernet-dma:
++          properties:
++            interrupts:
++              minItems: 65
++            interrupt-names:
++              minItems: 65
+         interconnects:
+           items:
+             - description: Bus interconnect path leading to PPE switch core function
+@@ -266,6 +331,16 @@ allOf:
+             const: qcom,ipq5424-ppe
+     then:
+       properties:
++        clocks:
++          maxItems: 4
++        clock-names:
++          maxItems: 4
++        ethernet-dma:
++          properties:
++            interrupts:
++              minItems: 65
++            interrupt-names:
++              minItems: 65
+         interconnects:
+           items:
+             - description: Bus interconnect path leading to PPE switch core function
+-- 
+2.56.1
