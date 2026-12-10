@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796927314;
-	b=e4zDrLRnxkMW5HElaw4+JHhIdEOB/GWnUjB0NdZ0FhG1DasFxEqxGLhTs00ayXYn4h4u
-	 7suMOT/1D9VtiOrS60g51HV2Pu23j5gHJ0EeumMf932n8dxV7sAsDmwLnST/rKGlbceVS
-	 e+2Mo2Iq8Rd8tbHQrfFRy/k4DZYBfK/XIl7QLDWolHLBihnZTxU0yySJI58rwhz6VOBW/
-	 bn9oK2MuSPArUWFQgT7tb5LzYHMelcqG/Jvb4+cc772Xyk3i4HiyNio66z9FoiUsFcxdQ
-	 zF9wh6hh5+U75mJefQlp3ROGoG8/S8sJkrWcutJB7oD/x2Hz3UMpWC4eji42uRBsiQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927314;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-	b=0+gyiAyFfPNk7gIJWKzrhOhYE755mBawlkLY117nKWmm7oc2+ALXeo6w2r13B1LOZGVG
-	 aGrwXx3zXBDFS1zt798jKPTnQfQbN2WxErzDhfdN5NvJb/oGRHUn3OLAhHRrVFcvGGw2Y
-	 AdTF5j1v78wadU3u5QSS6VHeLrPCbq7yZajj+tHCWgRzSmQHD0Fnrv2YYELoIhI/0jwpI
-	 xZ25Tn+40Oh4Jtuo4lagxOqzU/M2cztVX+iP29U5/Ml012a2clymeKzIe8a6FIL2LK8ZT
-	 4YyCuVO4Aa60wZhK/hraCRjnK76n7KM1agrOsYhbv+s9K9R1ukIsvjXeV0WPDkcAcOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796927689;
+	b=kSaqDjF347RikC0NyIeokeklH7D6Mlsc9ha8SPWYjjG8rFgvyqYaR3unklm0OSlILh6G
+	 btSDL1TqxY4E21flPBxMEkLpi2lISuBgP7rAy2wYHrIHgHMK3j04OJavWFL39yd9P6Z/Z
+	 5MA/jCEqYD+o3WJYq56+aRP3u0AtA7aBZpIB4unNkvi+GXviXDZoRaFHBsv20V5UA5Onc
+	 XQDZZgz8Yc5+umE/xRC8yGLzxVg8QDhJAJKKn8dvlzKRi2iYexh4af8tE3Y0ny5KihYDy
+	 mceeKWjrRj+VKvW4CSZNHn62cyk3HSA54Y+MrvNnDno5lCJo3/aQXlrX0QN/uzx4zFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927689;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=s1HnVeUrJsw2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=;
+	b=I/7DT72QOmQcCOTNTIoBc8jOQe7GLayhVf4VSDCONeOW6NLgNX/FnWhe9D9y2PhvsYzw
+	 cwC8a1ROQPaHO8bQK6lup5NUD7sJ/grUOMEG+oTSyG7vynCXaD1ilXQa/cgoMb1OIsHak
+	 tOCvMI3tkvwNKH5nioCnJWamh1mThMQ6M6WzzEJQc49QTnCV/CnKQ0vlkioyMDFHsf4z7
+	 g44n/2a5oiUo2BfM39RwLNwRMIRO7HKl7Wya8enEqvFKUSwFvYPQUUYDO5cTv3jDG4gDx
+	 eEFHZiOwW/7WI2PDmEfEHNsNcwybMHrnwz98c3jGOIEOTtWFaJ5A0TaPYdHF96i9n1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67040606A327
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67040606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0A2606A31A;
+	Thu, 10 Dec 2026 18:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b3402105b9so768267b3.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 10:28:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796927313; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R/WQgfNggDQhWI35/MItrlWYxDxSyZQh+zTtuOeOYF+8iERRXmlUsBQ/vftJwYTKvo
-         bkbzYTcf28lDIHzbSimrhcqIkcdUBXvVMhIO3mdp/l9ee7VO9WNCz+g5SFKOQOzftBsk
-         8ex+RaHDMr01yLFM3zh5Puuu0OGycNtaTPWyQrACRZpmbZIWUAPBbm++TX9je7pM0Tz3
-         B5iiZtxr6Wj6A7bqWyGE/hH/sy1tRpMV/pBfrChihXRhiazx4FqH2dW7g87Rw+RWxPAJ
-         /0kw+hIimqex2Fz4ig1fTMHP98s85R+Hra5LbUFY1uBQYWTBcbQzXtuO1LutQqIIJ1/b
-         8iBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-        fh=e4pJAnvICSO/N3Ev9qi2aotrVKebgbUhnw4ezgWZatQ=;
-        b=OZXu2uggVKlbsdiy0okrapZyQYIofmmbwaDfkTDIlLow2Ze7uu4zuw97qo7/LXvH5d
-         Kf9QyxCvFQRqoA0oWxgHfg1GKKxkLQ1qx9rL829kWDiphvcDXywu/R4VEQlcnUIadiS/
-         h2xQEU15DqEi3wAEynkUMKN1UTCmQ1g9187UJgVl5rB2jt/UMOLgAQvPPj/nU0LKR0bI
-         rEW0uxZQA2oGBzEQiiHuBTVamVLi3rmaRaqrwTPVWeFFpgDs1LurFs3ljcbkc4raPFSb
-         PMFPbKf2hYNBAL9FARqYmyesLcvc18ki611mDcW1DrVTOd31hZAUMZEGYKF0ud3kOcf9
-         aFZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796927313; x=1797532113; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-        b=hQTeL4BNWO4G0aHhy8NUOPGzG6Yulva+wYm6G/19QekBYxu0Xnh5TKa1oHYG8BxcXg
-         Y6HV+Lc8sSvAcLmzRaL0OM4lULBs9+ePzwUFE6vkp69z2QJFvg01M9MGgs6OuylcXVe4
-         8VPr0plJrXtheZMde/E00UPzvbO9vA6qrQhjMhs9F0p0pw1f8fF93Lx1mUkhlvSgldRo
-         NyGkLjVotyoDy0N0e2gt8FRQAxyr6xhz2ct1aN+c5aX8vzFmbaVg2Au1cPrul7v19prC
-         sX+qWAwPvYEMouyp/RD3cykKz7BrKQ1bC4XyypqhT7j0vGjnTWhTXKtxedMoPi5XPE3v
-         awxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796927313; x=1797532113;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-        b=NbjciB/5CLpVHRxxW6h7fmSlSIJyM0SeXYJMgrPdJIwDZfa5fXTCQt5uQdDV24hmJ0
-         4s8MHPdi+96NheBP/zhm0kfsn6eg/Q+mN16Xuy6+NZZZji10KOKzfv0psllQ9XKIgvHE
-         XOKz6vWWL1XqpNHoxKrSIkQHx5K7BR743I8aYHqLQzhXWc59SSQlNENc83TndXAX7y2T
-         tdgU2Yu/+r7aAVeoYPmwiG91WF+TC9NELU0WZhIeMXU9Zk6WgjUIQG+PQNRN95W6t0sE
-         GFKVHJqGx4I6eErX+JEFW72/felfmQPWoIeZpUJ8lyu3nT3sD8smVpKjIYfhwucwGMzL
-         S1eA==
-X-Forwarded-Encrypted: i=1; AL+hErHMsQ6Vnsfu2mWiaEy7JNFCeElmKrOG5tkhbOh/2Rur+b1C4893UIKEO10gFHdyIUbaBSbyW7s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qffB0WM+i0xsorx0K/vRQduomPJsNfbJDWbDEQ9TR/6QMalqv
-	aNJm/69ihn77Cv5AAjeB31ZCuYtTG+Rw021+aWjJpFf0bpm1Ly1/S/HIuaQpFzUhKYuR/I2sSTi
-	vN8E3EjS8k7jj6yTM1dm8qDHSc8cdZToe98Iy5qFLdQ==
-X-Gm-Gg: AZFdTZdtAKqZLyIEGfQUUu0m6GW0K5xDKQ5THTjwkYC6npTHS7j5qsCFTG9UIOifFvY
-	/p0MiRzVOmw63aFvLTGuVbu1P/r5ny/7PwWObpa+lw+uuPliTL2U6ZgdoXQcXhL6wm1eHHtk/lq
-	swO4+2VXZmNe5j93lcCtXGY+W9aIOxV3VbyXWCkPwcE59lfMa6kJaGFETG0f2CwqRa+d8MmMzGi
-	y945IeJp+hePblIKxVFLTsdAD1XG8tC/lER4igEfVW+otnTWM8oNMfOihYXaP5Ddwbulwv/WZjZ
-	Ae4UyxAAXKjS4q5++qkjRKImOGUKfiH6EB7jhByw+ZI9kqR8+HH0zv8TgNBzghw2q+THOkuS6BT
-	qtvZjl+ggLN12sVG9iMPGM1JHmgOK4dYtDaJQsmQg3nPcl+LjbdLtkigE/yzmQBFzssbUyEOdS4
-	ehxARq2w44oe9juec19Ch1XLA82R3Q3aYymtajHn48x+Y936XYbrcBGMHBsW/kNgEWlMOGvYjMT
-	+9PQRPjZ6SuwItcN9E3ogQ9kjvOsw==
-X-Received: by 2002:a05:690c:7442:b0:8b5:9561:c874 with SMTP id
- 00721157ae682-8b735af1e1amr28078987b3.59.1796927313236; Thu, 10 Dec 2026
- 10:28:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHo6O3312041;
+	Thu, 10 Dec 2026 10:34:24 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=s1HnVeUrJsw
+	2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=; b=kTDHMZd2BBcp8BdSaVpUT7MVK1b
+	+mQkupu27Ez3IPmYhLKx1qYvvEDViSu/mp2RY0cZJXKLUwzYrUz48mA2wEpwmeKb
+	vgdYKPi9/9WB/rEjx56QE87O6aPBOhqvq9mwArI/wshHWs6JR1s4eQIv8kLilSYv
+	KbSqdn2/+/HNfMU9Zd0mq7RGuCM5FCNtmhArD1SWcCoXzJm2AUvNAYTs1tLgjX/R
+	HR4BkdYcxGKekNOQGqj7Ba+Aue1HaRwBIjs6Ln862LExcW9bOYhde6AAliEFxN5Y
+	OgKZvI/CizvBTOB2kP9P/Mq7yGKDJXgVn12HCduBW5Gnn5zK2TWNDbpoErw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfsq53dmy-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 10 Dec 2026 10:34:24 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
+ 2026 18:34:23 +0000
+Date: Thu, 10 Dec 2026 10:34:17 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <axrwqczsNnEiEUuK@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+ <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,74 +104,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261107184437.2783174-1-omar@blockcast.net> <20261201003458.3731956-1-antonio@mandelbit.com>
-In-Reply-To: <20261201003458.3731956-1-antonio@mandelbit.com>
-From: Omar Ramadan <omar@blockcast.net>
-Date: Thu, 10 Dec 2026 10:28:21 -0800
-X-Gm-Features: Aa3M54pFwtAX26TbWqBnid-aVugqNx5dplBqrMUVqSTi3uytjptWxHKfQIgpxqk
-Message-ID: <CAEx2XGz_Us1PAX61ikuw74UYXh=5rG+mQYUy8yVN5d746zJbnw@mail.gmail.com>
-Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider
- contract (RFC, not for merge, seeking a provider)
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: Taehee Yoo <ap420073@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	michael.chan@broadcom.com, pavan.chebbi@broadcom.com, saeedm@nvidia.com, 
-	leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com, brett.creeley@amd.com, 
-	sgoutham@marvell.com, anthony.l.nguyen@intel.com, 
-	przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org, 
-	Ido Schimmel <idosch@nvidia.com>, Satish Kharat <satishkh@cisco.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfX4/8qOO1iqZGX
+ SK89SWBaNFXv4aJ0JQ7h4KnAyNxZTaZQw1CasHS1GjaWJNQyFYmdKzcZ8XiDVgodI0XNZqPwLhm
+ wdAUpUplbdZkJ0EfYyW5Sl72vinYxMY=
+X-Proofpoint-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfXw0PWwHPYgfnt
+ 3o+c7OI07RwGSI3sbgdNDX58Ip0uyxG9Y9VHlTrtFcC03mZPooJHdQhwC1ZaW1pNcNYYtNDBC53
+ 2aNK5UjVjykKhFqTQVvyqdaG6FbyVFl24/bLEeBSKxXG8CnBF3KfyVszcuwB78JP5R5RqXpexEF
+ JnjR30EycN1Fl2hwT33Fo5gP1fmZRU52bKrq2bSVjmpgynY6gI0C+xcaaQLYAbGTOdQfG5hH2Ea
+ ar0bfTquZwFUazob4om5k2bBEBuz2hQ0qxDHVZi2QWLYD+seo3CO+fuQApWJxsc/Pb7Z7PcVnkv
+ tS6eMc11Qq3kbBwP5rT/hs+uNBbxfyhYGIkeltNiXM4eblzxeo5ZJ/lbcfy5qfM9/VUGv72tuzh
+ Wlial7FRvQuO3kJwP8/atb7dfx+oV7wwHd44gSudF9Hi/ICdG2u2ylOBc+lMGZICWGt72iWtpRl
+ y4/myMpZsb6B3VChnLA==
+X-Authority-Analysis: v=2.4 cv=SZdi5fRu c=1 sm=1 tr=0 ts=6b1af0b0 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=uzMnLfzFRQa8NtwA5-oA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On Tue, 01 Dec 2026 01:34:47 +0100, Antonio Quartulli wrote:
-> I'd shrink it to "member added/removed" notifications plus an
-> offloaded state, and leave retry and capacity decisions to the driver
+On Fri, Dec 04, 2026 at 08:06:36PM +0100, Michal Luczaj wrote:
+> On 12/1/26 02:06, Bobby Eshleman wrote:
+> 
+> >  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+> >  {
+> > -	return vsock_net_mode_global(vsk);
+> > +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+> >  }
+> 
+> > @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+> >  	struct virtio_vsock *vsock;
+> >  	bool seqpacket_allow;
+> >  
+> > -	if (!vsock_net_mode_global(vsk))
+> > +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+> >  		return false;
+> 
+> I was comparing this with other transports and noticed
+> 
+> static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
+> 					u32 port)
+> {
+> 	return true;
+> }
+> 
+> static bool
+> vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+> {
+> 	return vsock_net_mode_global(vsk);
+> }
+> 
+> If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
+> seqpacket is not. Just checking, was this the intention?
+> 
+> thanks,
+> Michal
 
-Agreed, and thank you for building it. I checked your points against
-the branch: all held, in whole or in part.
+Hey Michal,
 
-v2 will be rebased on net-next once the amt series it depends on
-(limits and IPv6 respins, on the list) have applied, so that NIPA and
-Sashiko can review it. It will:
+Totally thought I responded here but appears I did not, sorry for the
+delay.
 
-- put an ops pointer in struct net_device, no registry: bind, unbind,
-  member_add, member_del and xmit (consumed or fallback);
-- drop epochs, generations, op_timeout_ms, the op budget, the ENOSPC
-  hysteresis, replay, ingress and the punt rule;
-- go netlink only: NLA_POLICY_MAX on the mode, read-only state, counters
-  in IFLA_STATS_LINK_XSTATS and OFFLOAD_XSTATS, health in the driver's
-  devlink, no sysfs or module parameters, with the rt-link.yaml entry
-  for amt as a separate first patch;
-- move the selftest to drivers/net/netdevsim with lib.sh and YNL, and
-  KUnit to its own file. The AMT=y, KUNIT=m link failure is only in v1,
-  not in the posted series.
+Yes this is not right... both should return true. This should be a fix
+for the original host/loopback ns series... would you like to submit it
+or would you prefer that I do?
 
-One part is still more than you asked for. So that a joining gateway
-is not left without traffic, amt serves a group in software while a
-member change is queued, which needs a small relay-owned object per
-(family, group) and a bounded per-relay event queue. Is that too much
-for the core?
-
-> Please explain in the cover letter why neither fits.
-
-I will. v1's claim that nothing models one-to-N replication was wrong:
-TC flower with N tunnel_key and mirred does it, and so does the VXLAN
-MDB for VXLAN. What they do not model is membership learned in-band from
-IGMPv3/MLDv2 inside authenticated Membership Updates and expiring on a
-timer. Only that is fundamental, and I will say what building on flower
-would cost.
-
-Two questions, since there is no real driver yet:
-
-- amt has no changelink, so switching a relay to offload recreates it
-  and drops its tunnels. Acceptable for v1?
-- For a stream_dev that is a VLAN, bond or macvlan over the capable
-  port: forward the ops pointer, walk the lower devices, or no offload
-  in v1?
-
-
---
-Omar
+Best,
+Bobby
