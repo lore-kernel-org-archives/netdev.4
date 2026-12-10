@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919195;
-	b=RlZMDfi4J4QKIjK08yVF+5OlzAlU5/beXMKLRBeGirqgUn3Y24KfiDc8I/6PasfJ4iKk
-	 IeuZWcy9qVse1fCKsimSdTE9bOAYbA5COKDklolIwoe+Q5a/xH4TVeynkbYH3zW433qUJ
-	 RfxcJidRS2TFninF0i/lh54ec1RrLgo2XG9Joqimmy47tOPvZPiqXfIVYNJFdkVBwXklu
-	 xlVI6h3u5cla48MC7kioHtHuqKoVQ1V435pPm7/Mpyg32B7noaYKcEuLXVUUeXKp98zOt
-	 3VevoTvA5kNcAF6f841jOHFYYWWH07TxlvrcrkChgke+8RRQmL2NkkeroxB1uwtVofg==
+	t=1796919197;
+	b=1Wfi7iKTj/2T3rej+/JdYK2tXWE/QQGMrTrJ6shtMJyOvXRWdE8mJozUC0uXwcW8qFlT
+	 /2vCLBe1NLGPRoRhtDpS4L490u0mYBKeLwOlsMbrDUl+Zgvtj0OLl8MhK9CxfUF91dUBl
+	 Yf++hDupu8IADE1ytY7vXxn95KiI3xeQWE3owkyS568cKfihH2Kg9Wg3neGPT6ruIqrqJ
+	 DwDl9Fl//rui51hVnCdLKXaNphUs1K848EFzncV6FDV/WQ6Y9F2Y6SGhgpKOsfsmlnW83
+	 tyiphoWFfxYLLhEseMa0btQD850uet3nsjaU8Jl6YB8wNa7GzDeN0o7OizPeoYBQawQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919197;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=z7hJJPRBVUBLFekpEvVIHlcxpjoFS2R96GlWdN3GIhU=;
-	b=Io922RMdjw8VcUOjUBhGLhV+UdEB3+QspiNwzEtAmlAYfDiqY9DWszRJYxsaBSJwKll3
-	 WWJwlDHjbFDrgR8SbtKLqQWTahwO4q1P7lSMdqi+vKefdP9GnRAxdDcL4JoPKm38xRS8L
-	 pF5TY+0n/2dKePznY8sLZ1inKs6+AXpiHYo+YI5hPuSDKDJgs2poEz0A+SiCItGkg0HnK
-	 +9Lu9j7AYIfbGs2Ja5OOB/vhCJTPMYfGlX1zL9nGni9NQL9ODR6AwkX1pn9BzEkS7A/pZ
-	 k7MdzRyfxC1a5rfozD4XVFLC2gmBcdqyaw6SigsuSPbpUpEjYeZWEWteF3lfVLyATRw==
+	bh=9WrOhsHc3aWWpsuIsoXHQpe822RjoT2Rd3NxNk3HzGk=;
+	b=dWbLic/WYlrd36a9KEKpF0ULFL3NlM2micNIlMqx0A29LBPuOXhImSzkL6H6OLT1X9+W
+	 zEfmgS9sBurnBpYobPzNP6V+bYSI6XXbbD5u4FPT+XTX6+lihJIEqsQx//cMQpfpD0LrR
+	 i3lt5Mzgv9j7vVoJs9lHexFhCLzpNz2xcvf0dZM6s2at8vkcteo2vqAvf0+P+2etaKyT5
+	 6YiK5J0rgMId0FZ12O8+pZMiDnDFDBDWCq+miI2Mst0zjnjh/Lkj6GvKFJ63C5RwO7IZx
+	 4Myh3T5eqvmUZskT/LLcAOon2x1LLZq4yYWOEy7Lmn81yhXtgYfRwZHOxy04ri2eVcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv0D7o9M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEppfS2q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36111606A31D;
-	Thu, 10 Dec 2026 16:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D254E606A335;
+	Thu, 10 Dec 2026 16:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv0D7o9M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5381F0092B;
-	Thu, 10 Dec 2026 16:13:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEppfS2q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6781F00A07;
+	Thu, 10 Dec 2026 16:13:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919194;
-	bh=z7hJJPRBVUBLFekpEvVIHlcxpjoFS2R96GlWdN3GIhU=;
+	s=k20260515; t=1796919197;
+	bh=9WrOhsHc3aWWpsuIsoXHQpe822RjoT2Rd3NxNk3HzGk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mv0D7o9MA21d5F/hlS0bboUsYpKKxyHXkNGrbOA/siBIC4D/q93/Fm3krldCROgc3
-	 wONF/4pUjP8bJcJCGLTmYyycMJIRerJKkDOIddfFW/PEPhqwZryVVNLKDs8R8YTJsr
-	 F0u/pGgGM8x51UhllvreKFULpN7mCzhWF1rMFX7K1wwJuOILDp4dE8K98GAjWPN75t
-	 QOKweWdANNi8gYExGHtXCemkavAVWS5D+CXuOnMwnsgcMk9kMoCFkPBMPy1wyoiOW7
-	 sqAVRGIve94h7zpRi8qFHccfcV+h2a1OeRHIGMYnXMu6UdCfcdwpTiLqPcFEJsP6mZ
-	 TCxJH0aprpurg==
-Subject: Re: [PATCH net-next v2 2/4] ipv6: check nexthop-object dsts under RCU
- and require their route
+	b=WEppfS2q5e2MhN+Oh/nGWuPLdk3XO2c0GjoQuPnmxqGJt6R2o5SB+4boHp5BKrC1L
+	 LXciqz5N58a9nankzJQ+04cl4xloocWp2FaIg46wDBioy+Xjj1xppTjmuNspPBSxH8
+	 +kZcvdKLZRKiKqnTCOCL4C77AckjHSV+zRCGEmqB2/URSwAnEYyKwFsGf8A6UE+0tv
+	 GaCcAiC05Av/bCTWWy66C1I9jPu5FFN9Q9RVA30JoHOk+GKvZbbRFqIrLaI4XZr5XL
+	 UVjiOJoDvNRiYU8J1dtwWx+4YgZt9yOGZnzi8cg7/E5ZFt7eOwAovF/4KxAzzUm/eF
+	 tudzjI15yImVA==
+Subject: Re: [PATCH net-next v2 4/4] ipv6: keep a superseded pcpu dst working
+ until its holders notice
 From: netdev-bot+sashiko@kernel.org
 To: ralf@mandelbit.com
 Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
  antonio@mandelbit.com, dahern@nvidia.com, andrea.mayer@uniroma2.it
-Date: Thu, 10 Dec 2026 16:13:13 +0000
-Message-ID: <179691919360.3148.4257237181846587782@kernel.org>
-In-Reply-To: <7130199338cdd4966b7493378147a2bf86f68c6e.1796746099.git.ralf@mandelbit.com>
-References: <7130199338cdd4966b7493378147a2bf86f68c6e.1796746099.git.ralf@mandelbit.com>
-X-sashiko-severity: High
+Date: Thu, 10 Dec 2026 16:13:16 +0000
+Message-ID: <179691919641.3148.3309695598190021286@kernel.org>
+In-Reply-To: <4798d3d7c1c63a045ca2e36514367aa1a03bf31b.1796746099.git.ralf@mandelbit.com>
+References: <4798d3d7c1c63a045ca2e36514367aa1a03bf31b.1796746099.git.ralf@mandelbit.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,139 +76,221 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch makes ip6_dst_check() reject a sernum (nexthop-
-  object) dst once rt->from is NULL (net/ipv6/route.c:2843-2844,…
-- [Low] The patch fixes two real bugs but has no Fixes: tag: 1.
+- [Medium] When a nexthop group is replaced, the pcpu dsts of the old
+  group's members are still blackholed.
+- [Medium] ipv6: unconditional xchg() in rt6_get_pcpu_route() races on
+  PREEMPT_RT
+- [Medium] ipv6: rt6_get_pcpu_route() ignores NULL rt->from after route
+  delete
+- [Low] A superseded RTF_PCPU dst that rt6_get_pcpu_route() moves onto
+  the uncached list keeps its rt->from reference to the fib6_info.
 
 --
 
-ipv6: check nexthop-object dsts under RCU and require their route
+ipv6: keep a superseded pcpu dst working until its holders notice
 
-This commit moves the sernum validation in ip6_dst_check() inside the
-rcu_read_lock() section and reads the netns with dst_dev_net_rcu(). It
-also rejects nexthop-object per-CPU dsts once rt->from has been cleared.
+Sometimes rt6_get_pcpu_route() finds that a pcpu dst of a nexthop object
+route has been invalidated. With this patch it puts that dst on the
+uncached list instead of calling dst_dev_put() on it, so holders keep a
+working dst until they notice it is stale. The slot's reference is now
+dropped after an RCU grace period, which protects RT6_LOOKUP_F_DST_NOREF
+lookups.
+
+Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
 
 > diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 3786c1f2ec6f3..24271463a5aa4 100644
+> index 286b867f4055e..715f3fd631f9d 100644
 > --- a/net/ipv6/route.c
 > +++ b/net/ipv6/route.c
+> @@ -1499,8 +1499,8 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
+>  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
+>  		prev = xchg(p, NULL);
+>  		if (prev) {
+> -			dst_dev_put(&prev->dst);
+> -			dst_release(&prev->dst);
+> +			rt6_uncached_list_add(prev);
+> +			rt6_dst_release_deferred(prev);
+>  		}
 
-[ ... ]
+[Severity: Medium]
+Since this patch reworks how a stale pcpu dst is retired here, should
+it also retire one whose from has been cleared?
 
-> @@ -2831,9 +2831,6 @@ INDIRECT_CALLABLE_SCOPE struct dst_entry *ip6_dst_check(struct dst_entry *dst,
->  
->  	rt = dst_rt6_info(dst);
->  
-> -	if (rt->sernum)
-> -		return rt6_is_valid(rt) ? dst : NULL;
-> -
->  	rcu_read_lock();
->  
+Several routes can use the same nexthop object, and so share one
+fib6_nh and its rt6i_pcpu slots. The pcpu dst in a slot has from set
+to whichever route created it. When that route is deleted,
+fib6_purge_rt()->fib6_drop_pcpu_from()->__fib6_drop_pcpu_from() clears
+pcpu_rt->from but leaves the dst in its slot.
 
-[Severity: Low]
-Should this patch have a Fixes: tag? Both the early return before
-rcu_read_lock() and the sernum-only test in rt6_is_valid() appear to come
-from:
+fib6_del_route() does not bump the sernum, so rt6_is_valid() still
+returns true for that dst. It only compares dst.obsolete and the
+sernum. The check in rt6_get_pcpu_route() therefore keeps handing the
+from-less dst to lookups of the surviving routes on that nexthop.
 
-Fixes: 8f34e53b60b3 ("ipv6: Use global sernum for dst validation with nexthop objects")
+ip6_dst_check() rejects it, because from is NULL:
 
-The commit message describes two real bugs:
+		dst_ret = from && rt6_is_valid(rt) ? dst : NULL;
 
-- the rt->dst.dev read outside RCU, which races with dst_dev_put() and
-  rt6_uncached_list_flush_dev()
-- the dst still validating after its route is deleted
+So a socket, tunnel dst_cache or xfrm bundle drops its cached dst,
+looks the route up again and gets the same dst back. That repeats on
+every packet until something unrelated bumps the sernum.
+__ip6_rt_update_pmtu() also bails out when rt6->from is NULL, so no
+PMTU exception is created for the surviving routes in that window.
 
-Without the tag, stable backports may not pick up either fix.
+Packets still go out, but the dst cache does not work for those routes.
+Could rt6_get_pcpu_route() also treat a NULL pcpu_rt->from as stale,
+so the dst goes to the uncached list and a new one is made for the live
+route? Or should rt6_is_valid() check from itself?
 
-The commit message also doesn't say whether the series targets net or
-net-next. The last patch in the series says its Fixes tag was dropped on
-purpose, but the reason given there doesn't seem to apply to this patch.
+[Severity: Medium]
+Can rt6_get_pcpu_route() put a dst that is still valid on the uncached
+list?
 
-> @@ -2843,8 +2840,10 @@ INDIRECT_CALLABLE_SCOPE struct dst_entry *ip6_dst_check(struct dst_entry *dst,
->  
->  	from = rcu_dereference(rt->from);
->  
-> -	if (from && (rt->rt6i_flags & RTF_PCPU ||
-> -	    unlikely(rt->dst.rt_uncached_list)))
-> +	if (rt->sernum)
-> +		dst_ret = from && rt6_is_valid(rt) ? dst : NULL;
+rt6_get_pcpu_route() reads the slot with this_cpu_read(), decides the
+dst is stale, and only then does xchg(p, NULL). ip6_pol_route() calls
+it under local_bh_disable(). On PREEMPT_RT without
+CONFIG_PREEMPT_RT_NEEDS_BH_LOCK, __local_bh_disable_ip() only does
+migrate_disable() and rcu_read_lock(), so another task on the same CPU
+can run in that window. rt6_make_pcpu_route() already copes with it by
+using cmpxchg().
 
-[Severity: High]
-ip6_dst_check() now rejects a sernum dst whose from is NULL. Does the
-lookup side keep handing that same dst back?
+Consider this sequence on one CPU:
 
-rt6_get_pcpu_route() still evicts a cached entry only when rt6_is_valid()
-fails, and rt6_is_valid() doesn't look at rt->from:
+  - task A reads a stale rt1 from the slot and is preempted before the
+    xchg()
+  - task B retires rt1, allocates rt2 with the current sernum and
+    rt2->from set, installs it with cmpxchg() and hands it to a socket
+    or a dst_cache
+  - task A resumes, its xchg() returns rt2, and rt6_uncached_list_add()
+    puts the valid rt2 on the uncached list
 
-net/ipv6/route.c:rt6_get_pcpu_route() {
-	pcpu_rt = this_cpu_read(*res->nh->rt6i_pcpu);
+The xchg() itself is not new. Before this patch rt2 went through
+dst_dev_put(), which cleared rt2->from, so the holder's next
+ip6_dst_check() failed. Now rt2 keeps both its from reference and its
+current sernum.
 
-	if (pcpu_rt && pcpu_rt->sernum && !rt6_is_valid(pcpu_rt)) {
-	...
+If the route is deleted later, this call chain only walks the per-CPU
+slots and misses rt2:
+
+fib6_purge_rt()->fib6_drop_pcpu_from()->__fib6_drop_pcpu_from()
+
+fib6_del_route() does not bump the sernum either, and ip6_dst_check()
+does not look at from->fib6_destroying:
+
+	if (rt->sernum)
+		dst_ret = from && rt6_is_valid(rt) ? dst : NULL;
+
+So the holders of rt2 keep sending through the deleted route, and keep
+the deleted fib6_info pinned. This lasts until an unrelated sernum
+bump, or until the device goes down and rt6_uncached_list_flush_dev()
+runs.
+
+Would it be safer to retire only the dst that was actually found stale,
+for example with cmpxchg(p, pcpu_rt, NULL), and leave the slot alone if
+it has changed in the meantime?
+
+[Severity: Medium]
+This changes rt6_get_pcpu_route(). Does the nexthop group replace path
+still blackhole the pcpu dsts in the old way?
+
+On a group replace, nh_rt_cache_flush() in net/ipv4/nexthop.c bumps the
+IPv6 genid. It then releases the dsts of every AF_INET6 member of the old
+group:
+
+net/ipv4/nexthop.c:nh_rt_cache_flush() {
+    ...
+	if (have_f6i)
+		rt_genid_bump_ipv6(net);
+    ...
+		if (nhi->family == AF_INET6)
+			fib6_nh_release_dsts(&nhi->fib6_nh);
+    ...
 }
 
-For nexthop objects, nexthop_path_fib6_result() sets res->nh to
-&nhi->fib6_nh. So every fib6_info that uses the same nexthop id shares the
-same per-CPU slots.
+fib6_nh_release_dsts() in net/ipv6/route.c still does this:
 
-Take routes A and B that both use nexthop N:
+		pcpu_rt = xchg(ppcpu_rt, NULL);
+		if (pcpu_rt) {
+			dst_dev_put(&pcpu_rt->dst);
+			rt6_dst_release_deferred(pcpu_rt);
+		}
 
-1. Traffic through A on CPU X creates a pcpu_rt with from = A.
+That covers members that stay in the new group too, for example N1 in
+{N1,N2} -> {N1,N3}.
 
-2. A is deleted, which goes through:
+dst_dev_put() does four things:
 
-   fib6_del()
-     fib6_del_route()
-       fib6_purge_rt()
-         fib6_drop_pcpu_from()
-           __fib6_drop_pcpu_from()
+  - sets output to dst_discard_out
+  - sets input to dst_discard
+  - moves the dst to blackhole_netdev
+  - clears rt->from
 
-   and does:
+Some holders may still have the dst: a socket, a tunnel dst_cache, an xfrm
+bundle, or an skb that has not reached dst_output() yet (queued, NFQUEUE
+reinjected, async crypto). Their packets would be dropped. The genid bump
+already makes the holder's next ip6_dst_check() fail.
 
-	if (pcpu_rt && rcu_access_pointer(pcpu_rt->from) == match) {
+A single nexthop replace returns early in nh_rt_cache_flush() and goes
+through the rt6_get_pcpu_route() path fixed here. After this patch the
+two kinds of replace behave differently.
+
+The previous patch in the series, "ipv6: drop the per-CPU dst references
+of a nexthop after a grace period", names group replace as a path where
+these dsts remain reachable. It kept dst_dev_put() there anyway. The
+commit message only mentions a later dst validation change for other
+routes.
+
+Could fib6_nh_release_dsts() use rt6_uncached_list_add() as well?
+rt6_uncached_list_flush_dev() would still detach the dsts on unregister.
+Or is there a reason this path has to keep blackholing?
+
+[Severity: Low]
+Does the superseded dst now hold its rt->from reference to the fib6_info
+longer than before?
+
+Before this patch, dst_dev_put() called ip6_dst_ifdown(), which released
+the reference right away:
+
+net/ipv6/route.c:ip6_dst_ifdown() {
+    ...
+	from = unrcu_pointer(xchg(&rt->from, NULL));
+	fib6_info_release(from);
+    ...
+}
+
+Now the dst leaves its per-CPU slot with from still set. When the route
+is deleted later, this call chain only walks the per-CPU slots:
+
+fib6_purge_rt()->fib6_drop_pcpu_from()->__fib6_drop_pcpu_from()
+
+net/ipv6/ip6_fib.c:__fib6_drop_pcpu_from() {
+    ...
+	/* release the reference to this fib entry from
+	 * all of its cached pcpu routes
+	 */
+	for_each_possible_cpu(cpu) {
 		...
-		from = unrcu_pointer(xchg(&pcpu_rt->from, NULL));
-		fib6_info_release(from);
-	}
+		ppcpu_rt = per_cpu_ptr(fib6_nh->rt6i_pcpu, cpu);
+    ...
+}
 
-   This leaves the pcpu_rt in N's per-CPU slot. As the commit message
-   notes, the genid is not bumped.
+So it can't reach this dst. The deleted fib6_info stays allocated. Through
+f6i->nh, so does the nexthop object, with its fib6_nh, percpu storage and
+netdev reference. This lasts as long as a holder keeps the stale dst. An
+example is an idle connected socket that never calls sk_dst_check().
 
-3. A lookup through B on CPU X goes ip6_pol_route()->rt6_get_pcpu_route().
-   The sernum still matches, so the from-less dst is returned, and
-   ip6_pol_route() doesn't check from before using it.
+The pin is bounded. ip6_dst_destroy() releases from when the last holder
+lets go. rt6_uncached_list_flush_dev() releases it on any NETDEV_DOWN or
+unregister event, including the flush(NULL) from netdev_run_todo(), via
+this check:
 
-After that, every ip6_dst_check() on that dst fails. For example:
+			release_fib = from && from->fib6_destroying;
 
-- inet6_csk_xmit()->__sk_dst_check() returns NULL.
-- inet6_csk_route_socket() then does a full ip6_dst_lookup_flow() and
-  ip6_dst_store().
-- That lookup returns the same dead dst, and the next transmit fails the
-  check again.
+Uncached KNOWN_NH clones already behaved this way before this patch.
 
-UDP ip6_sk_dst_check() and tunnel dst_cache users would loop the same way.
-This lasts until something unrelated bumps the netns genid, such as a
-route add or an address event.
-
-rt6_make_pcpu_route() can also put a from-less dst into the shared slot
-when res->f6i->fib6_destroying is set:
-
-	if (res->f6i->fib6_destroying) {
-		...
-		from = unrcu_pointer(xchg(&pcpu_rt->from, NULL));
-		fib6_info_release(from);
-	}
-
-So with a shared nexthop, the deleted route's dst is still used. The only
-difference is an extra full lookup on each transmit.
-
-The later patches in the series change how rt6_get_pcpu_route() disposes
-of an evicted entry. They don't change its validity condition.
-
-One option is to also evict a sernum pcpu_rt with a NULL from in
-rt6_get_pcpu_route(). Another is to move the from check into
-rt6_is_valid() so both callers apply the same rule. Would either of these
-work here?
+Is the longer lifetime of the deleted fib6_info and nexthop intended? If
+so, the comments in __fib6_drop_pcpu_from() and fib6_purge_rt() no longer
+match the actual behaviour. Should they be updated?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796746099.git.ralf%40mandelbit.com
