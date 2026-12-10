@@ -1,73 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901271;
-	b=YHobV7YvX1xsJmXiCdse7VZtmmP/F4t4JbvlOeEOJ0pu97cFWMLPemujPCNboHKEe3w5
-	 KnfYADnbYmLkGBcEXDDmjqscLzKd+iZxNa8GW3qYDlt6oxH/XH1oVvgvbZ8+XIQ+tvSP0
-	 fzmHHw6T5Z0W7vY52n7x/oV93xF9AAgdeXsELLSD5ffYplgqd2QaEpG2H7wskvULkQDFA
-	 eDeqmqvDPqHZq6YUu6NPQVW1mXxFOepSRm/Qx6nWgdzwbwwkpETEh1nVjz/ceknYSjpOB
-	 frNBTOe02ICiIkj3X6A0n5LLRcgV1zXwMoLzLL+J7zVT4C1Y5CgJJ3QVuelnSzOEXpA==
+	t=1796901274;
+	b=3s//v3vuCUGNeR+KN9XA1q3D/KJft1zc7W4kfdgQYix9eC1w87BrUl4nCBeVjWeas6zh
+	 hpQIACwFGrYyURW01Sgw1GvK5mpg2CnRoVB8dtS72c1HHjzNJTgWYD1Gm9HBW+OdWRo5z
+	 Ropu61247mD/BiyXzyCre1+AZdbU33tJ96ujdAPCW4+yDqV8uF40nhjZS/oT8Prj8mS4D
+	 FhyYju0lfNHqazUa0Gdv3BpOxXsugl5oW4mRhq4VFo6GGkI9xmyNt5uouD0DFgnYRdUvP
+	 gaAxzZ4OTxOY1fEumD/80LWCs+KL5tlzC4EnJHdiPHnVd2AjZjzGt32GtK+bTWBvaNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901274;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0V6Hi25VoOm4wNW1l7iyEM3h3SPdAu/kHe3gBJQ1WTQ=;
-	b=kJGkCdC16UXitRm+1xKEblrx7ToYGFBE2SmJ7xDmhXAOrHLbOfpL4/AY0FQtXp/jefBu
-	 hVqMiAhB4gatcm8w3L39dDRfmFWegmgcPLKbrXMmcpMMm+oUJkx69ZHy7XhDPqwsfMLYA
-	 pN54zgH+6sG5R7FQz9PwPvRbPbDM3e+Zw/JKbEuw71qTVzQvMo3h2N0H5QDrGflr9SKaW
-	 FwaLMKzkTmZUn4ze5jphA0j/O5YMYJ58Lm/c+pEs68Zh5W0yNzXpjwRSyCQv1zZcSyYob
-	 VtDmvD/YZ5Faf3AAOuToRtFazYbpnfxHl6H2Z2aq17gyCgjppls8DC5Ie+dWFvgKBWQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T1xbtSplXJJAfRh7EZ/mR7jReXrJnyNO+lQrBuE8Szs=;
+	b=kJ5gsiKnvoEMTkEvpYpTqUD1RPw3FelquIBaB734V5KLVs3IOd4XU0QW2JM1IJEluASK
+	 fNRjjNsmI6vq08OpJEMHcr38AuwidEtVuWT/kyaFaaQwNrkii9kwXccIzYvMQaCulvmLq
+	 6/VMZpoRGYotHuT8aO2JBShCUzShzfzTI3TlIYxAZMvbGq9AlZH2lIxJerIbNOiidVYbb
+	 1rv0DPIVFi2p5YxSkQtoJe3hUjIbKK+rcZpiUYm9lYnYj5OiiS4+OCf+0z/3doNVuVG7O
+	 LGSoOJdm0nKugbobV/F138aPYELkJs10m1/YCIUE/nwWtdD4hzW3BGZDTVMcExPy6VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YoVK86TK;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="S/0VG2vZ";
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2929E606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:14:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2929E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF40606A31D
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 11:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FF40606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YoVK86TK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S/0VG2vZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796901272; x=1828437272;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=0V6Hi25VoOm4wNW1l7iyEM3h3SPdAu/kHe3gBJQ1WTQ=;
-  b=YoVK86TKXi5efU4VDEh8kzfybrAwK++8/pt/85kFEynJfMdsdalKdqXM
-   7P5c72bh7fgDaroTaLr7SH/NVlyEDFhyNbLAxljHjZuDjJpAgnXAwV9Zy
-   dUD8pHpvTnr+XGvHc5hofNqu5t+I0CXLB7OcsFj1FbybSm1as65dSO50B
-   BZIZIIUj03+hY/bQwfWIMZGytR7JtyZmKVebiOQhDxQBo+wCzwPFBAaMl
-   y7zVDTmoTtYQuyQXq5n/q+eG1y6MkzlHsbL4imTxLpBNIaYEFpqfC6AqT
-   +gTPtH/cmJ9ytswKm03e0FVqKKkGyD4ADFSQZ9TpBGtZB0rgFiylULDtm
-   Q==;
-X-CSE-ConnectionGUID: 5vocbPYsTKOKRXza8yRIGw==
-X-CSE-MsgGUID: v+qqE5kzQLW3oYWH1i0VqQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5795514"
+  t=1796901275; x=1828437275;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=T1xbtSplXJJAfRh7EZ/mR7jReXrJnyNO+lQrBuE8Szs=;
+  b=S/0VG2vZXWCPgtJGMUdFxjeagZiPy+zHVZmZDgI7ZZMRlJwA30q01cns
+   3WCInhRuHqHxjd+veSbQ+WBwn/nmg4RSLAJ72RIZZzkXh2+olg/KTz+qu
+   9uu9o4dm8linnKx//EKSVXU2hw/p3XYHR12UZM2LBPGSjJCgaeVgAf/dz
+   zu7RoLm1n+iFz5TBHlLUHcCVSSLsc75QhMShoMx6Zz9uu0Qntu1LmSLST
+   uo99ydlItM7Lt9ZeEWfvZX1shUSOF9Iz5lnNrHHAiKk9GJEJi9XLfMVrR
+   ViIOv3RFNhe8ZqPkIQMQaqGO6scjYfq8gLshzy3ZqyrfUFJyvigUxXyNB
+   w==;
+X-CSE-ConnectionGUID: itMvVo1TQn2Q6AAi7A4RmA==
+X-CSE-MsgGUID: qmbtLZ8tR/iGsOGPvn5eQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5795521"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5795514"
+   d="scan'208";a="5795521"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:14:31 -0800
-X-CSE-ConnectionGUID: yQWcVIKiRCS0t4UTJlZ+Ow==
-X-CSE-MsgGUID: 7I0ZJ/f9SAWLaF1UuWWpgw==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:14:34 -0800
+X-CSE-ConnectionGUID: 5nUo0mwATF2mDxIwHPTHxw==
+X-CSE-MsgGUID: sXFuAMNtSiqSKTON8Xq0uQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15360487"
+   d="scan'208";a="15360503"
 Received: from enterprise.igk.intel.com ([10.102.20.175])
-  by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 03:14:29 -0800
+  by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 03:14:33 -0800
 From: Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: netdev@vger.kernel.org,
-	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>
-Subject: [PATCH iwl-net 0/2] ice, i40e: fix info leaks of uninitialized stack memory to VFs
-Date: Thu, 10 Dec 2026 12:14:08 +0100
-Message-ID: <20261210111410.213138-1-martyna.szapar-mudlaw@linux.intel.com>
+	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH iwl-net 1/2] ice: fix info leak of uninitialized stack memory to VFs on reset
+Date: Thu, 10 Dec 2026 12:14:09 +0100
+Message-ID: <20261210111410.213138-2-martyna.szapar-mudlaw@linux.intel.com>
 X-Mailer: git-send-email 2.47.0
+In-Reply-To: <20261210111410.213138-1-martyna.szapar-mudlaw@linux.intel.com>
+References: <20261210111410.213138-1-martyna.szapar-mudlaw@linux.intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,31 +83,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both ice and i40e build struct virtchnl_pf_event on the stack and send the
-whole structure to VFs over the mailbox without fully initializing it,
-disclosing uninitialized PF kernel stack memory to (possibly untrusted)
-VFs:
+ice_notify_vf_reset() and ice_vc_notify_reset() build a struct
+virtchnl_pf_event on the stack and only set the event and severity
+fields before sending the whole structure to the VF(s) over the mailbox.
+The event_data union in between is never written, so 8 bytes of
+uninitialized PF kernel stack memory are disclosed to the (possibly
+untrusted) VFs on every reset notification.
 
-- On reset notification (ice_notify_vf_reset(), ice_vc_notify_reset(),
-  i40e_vc_notify_reset(), i40e_vc_notify_vf_reset()) only the event and
-  severity fields are set, leaking the 8-byte event_data union.
-- On link state notification in i40e (i40e_vc_notify_vf_link_state(),
-  i40e_ndo_set_vf_link_state()) only link_speed and link_status are set,
-  leaking the trailing pad bytes of link_event/link_event_adv.
+Zero-initialize the structure so no stale stack data reaches the VFs.
 
-Fix it by zero-initializing the structure in all affected places.
-The ice link state path already zero-initializes the structure and is
-not affected.
+Fixes: 007676b4ac92 ("ice: Add support for VF reset events")
+Fixes: 7c710869d64e ("ice: Add handlers for VF netdevice operations")
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>
+---
+ drivers/net/ethernet/intel/ice/ice_vf_lib.c    | 2 +-
+ drivers/net/ethernet/intel/ice/virt/virtchnl.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Martyna Szapar-Mudlaw (2):
-  ice: fix info leak of uninitialized stack memory to VFs on reset
-  i40e: fix info leak of uninitialized stack memory to VFs
-
- drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c | 8 ++++----
- drivers/net/ethernet/intel/ice/ice_vf_lib.c        | 2 +-
- drivers/net/ethernet/intel/ice/virt/virtchnl.c     | 2 +-
- 3 files changed, 6 insertions(+), 6 deletions(-)
-
+diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib.c b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
+index b91eec0adf51..67d2910b1950 100644
+--- a/drivers/net/ethernet/intel/ice/ice_vf_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
+@@ -843,7 +843,7 @@ void ice_reset_all_vfs(struct ice_pf *pf)
+ static void ice_notify_vf_reset(struct ice_vf *vf)
+ {
+ 	struct ice_hw *hw = &vf->pf->hw;
+-	struct virtchnl_pf_event pfe;
++	struct virtchnl_pf_event pfe = {};
+ 
+ 	/* Bail out if VF is in disabled state, neither initialized, nor active
+ 	 * state - otherwise proceed with notifications
+diff --git a/drivers/net/ethernet/intel/ice/virt/virtchnl.c b/drivers/net/ethernet/intel/ice/virt/virtchnl.c
+index 76f0b4d85dc9..4715618d5035 100644
+--- a/drivers/net/ethernet/intel/ice/virt/virtchnl.c
++++ b/drivers/net/ethernet/intel/ice/virt/virtchnl.c
+@@ -120,7 +120,7 @@ void ice_vc_notify_link_state(struct ice_pf *pf)
+  */
+ void ice_vc_notify_reset(struct ice_pf *pf)
+ {
+-	struct virtchnl_pf_event pfe;
++	struct virtchnl_pf_event pfe = {};
+ 
+ 	if (!ice_has_vfs(pf))
+ 		return;
 -- 
 2.47.0
 
