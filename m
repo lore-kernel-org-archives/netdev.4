@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796866948;
-	b=ZMVtkjf69qGcg9RO2aH2J75/q/9A9c/ixLobahNlaKSpZhEN7Djibh1f9GMEC1qBSJyO
-	 WV5Xn/bA2UXlkWp1qeWFQCq74+qOViZ1xHY/7Bft2InLE6bKZpDosfwF5kjuQ4j8XsGv6
-	 hkZafErReOrzdctvGwEIoBfiiOKP4jdQLV9uRFj3xapNuuzuD+s8o6Y5FHkX1W7BKF9tD
-	 GOD0EArcA3Mhxqx0NK8yvT4Cee/OjLPLt/tvhHxjeptnzHEYkZXpQz90hGzo5rJoKeuz7
-	 bMZC3IAXFjVjOOL6++P2y3eVhllGhPV+zpY2AVsnwSRqT8+p1E6fxk3bYzvZ5t7vf8A==
+	b=W5mvzQ2TI968kieaM5pOg77bmmsiilB3KuBH6tKCpVz7yH7i7mNtChOPaTYPbNFKwua5
+	 okPWIBjxm5Ar0rNlPg1rbX9KpMeuT0a/Ha/vhIIVle+iiWUcyM4ouTaQzhzdeDaOVvsCZ
+	 lhHTlkhiTO4xBfiXm1OqdqyJKA9fdhSH47fZt/iU1HU+jiPCw16ouRG8KHs1uem7yevfa
+	 HOKc/0Rw660WRguy353kcFl3jr9sFaFI/ZF+g4sFBgWlRa8lKxhb0sDagGkrHfRX535zF
+	 6jgnh99wzGOg1xCAyIZAwHcFAqMNleMNxiwhqAEtnnNxow+t18dNbtc7+i/b++K4rRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796866948;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TB278NqDbEmuh9xjw821FbZMVRJyHv8tqSfGCmd7vik=;
-	b=dcyAIcKQ0D7GcpsjnsTBYz+lld4RnIL8q7Ivg2UV+NH0vUv6bdDpiowDUZB6KbD5/O56
-	 9U4EGZBwEtALYsflMj4kM/2yA9lqJrKy8NxMwX6MPUd8bDWu/lPlAPLouDxmvdxLSM/yt
-	 27N8YzlIu48HRKWn+KVUnYc4USfhlFq1rI3II7b4CUom4mF/DTtjzZOL+LKDg5fn0i3MT
-	 Cy6gLdvMndfh7/leunpJ8B4nLnKfEiGGJpZIKLYo7lP519PdjAyWC//6/9ZDC3MX1y1MD
-	 0mfUC3ETKSDb9G2W2dcTy9g0lFjA7xJsERkuIcjoaYUgl4qZDfrtqxBPOX7tdRWpU4g==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T6oIcFCG8275eWGVtAGsXDvT1N7jaLEBjgeBBHKLntw=;
+	b=ymhrhA+WLIj/66ThEPW1fHDQo9AsZafpouxzGnuXEH1gX2Za2q1wbgBHFRyTmqIpFqst
+	 rJToN+PRxLBBzXw2nGuB8bvUKI8NHQLnyKiRxJZnz/f7Hr+aPPp71ZmbceJ8Ky7g6QTLE
+	 5KDDuY2oX3osKvZKhW1h3Yi8DFoQM+8WO+Ox1YTYLL1aa2XF9x9NSevbU5Bd9Of9cEk9X
+	 wMwKSFgalzhJO8Ys9R8PQDa1LpJs0F56jBSOjscYLiFeVpNmpRs+50d86M9/VCPfaF8xi
+	 hXCyTleno+K5f5m7MHpOkw6NIlsqeaZpXqgYJu1C1A8MA/CPGQ8vYx+Y9ek0PsRVnPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pehLQ086;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13067606A323;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="g/wP8QXr";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E90C7606A31A;
 	Thu, 10 Dec 2026 01:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13067606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90C7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pehLQ086
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=g/wP8QXr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=pehLQ086BTKqmxtTrpQOefGSdWoJGXj+uMjpDcoYZH0zX7+xG7zaQ2Jmu0BRwwpv/yjFejb9dV2Ee
-	 BwPnkHcvCmxx+dwKOiKA9nVmt+Chx0n3cvZPpnVMOwt2wBlk6uEfsAZRYpMSluGY32PHHVkUrX4Zep
-	 sxQkgBY70S9/H958=
+	b=g/wP8QXrQ3GXTNKlaGQLpcyAUBzkicJ8TSTMkKiP1KFOSEPZL9rRWR8E1sO2VaENo8+XActSOJZfo
+	 Mr8jWGfVnWW4NQMLEk/qJhRUUj98DXqq8l4y7iP9X3HaYXFeQYtdqPOeKxkp8Cf8ulyirUckXi6MpQ
+	 CJ8fN7EqD4RNFPNQ=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b1a037f611-d6313;
-	Thu, 10 Dec 2026 09:42:24 +0800 (CST)
-X-RM-TRANSID:2ee76b1a037f611-d6313
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1a037f86b-75ad2;
+	Thu, 10 Dec 2026 09:42:23 +0800 (CST)
+X-RM-TRANSID:2ee46b1a037f86b-75ad2
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1a037d10a-6e5d6;
-	Thu, 10 Dec 2026 09:42:24 +0800 (CST)
-X-RM-TRANSID:2ee86b1a037d10a-6e5d6
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1a037d10a-6e5cf;
+	Thu, 10 Dec 2026 09:42:23 +0800 (CST)
+X-RM-TRANSID:2ee86b1a037d10a-6e5cf
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
 Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 1/4] cxgb4: size the MSI-X interrupt name buffer
-Date: Thu, 10 Dec 2026 09:42:17 +0800
-Message-ID: <20261210014221.546-2-chenaibing@cmss.chinamobile.com>
+Subject: [PATCH net-next v3 0/4] cxgb4/cxgb4vf: fix the W=1 name and fw_version warnings
+Date: Thu, 10 Dec 2026 09:42:16 +0800
+Message-ID: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
-References: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,54 +69,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MSI-X interrupt names are assembled with snprintf() into
-adap->msix_info[].desc[IFNAMSIZ + 10], from adap->port[0]->name (up to
-IFNAMSIZ - 1 characters) plus a suffix and a queue index:
-
-  "%s-Rx%d"        needs IFNAMSIZ - 1 + 3 + 11 + 1 = 30 bytes
-  "%s-mirrorrxq%d" needs IFNAMSIZ - 1 + 10 + 5 + 1 = 31 bytes
-  "%s-%s%d"        needs 2 * (IFNAMSIZ - 1) + 1 + 11 + 1 = 43 bytes
-
-The last one also formats the ULD queue name, which is copied from the
-ULD with memcpy(rxq_info->name, uld_info->name, IFNAMSIZ) into a
-char[IFNAMSIZ] field, so it can be up to IFNAMSIZ - 1 characters as well.
-
-Because -Wformat-truncation is enabled for W=1 builds and COMPILE_TEST
-configurations turn it into an error through CONFIG_WERROR, the driver
-does not build today:
+Building cxgb4 and cxgb4vf with W=1 and the allmodconfig COMPILE_TEST
+configuration fails today, because -Wformat-truncation is enabled there
+and CONFIG_WERROR turns the warnings into errors:
 
   cxgb4_main.c:1074:48: error: '%d' directive output may be truncated
-    writing between 1 and 11 bytes into a region of size between 8 and 23
-    [-Werror=format-truncation=]
   cxgb4_main.c:1356:47: error: '%d' directive output may be truncated
-    writing between 1 and 5 bytes into a region of size between 1 and 16
   cxgb4_uld.c:141:38: error: '%s' directive output may be truncated
-    writing up to 15 bytes into a region of size between 10 and 25
+  cxgb4_ethtool.c:209:52: error: '%u' directive output may be truncated
+  cxgb4vf_main.c:371:38: error: '%d' directive output may be truncated
+  cxgb4vf_main.c:1560:44: error: '%u' directive output may be truncated
 
-This is not only a build problem: with the 26 byte array, a port name of
-15 characters plus a multi-digit queue index truncates the name that
-/proc/interrupts shows.  Size desc[] for the worst case, 2 * IFNAMSIZ +
-11 bytes, so that the size tracks IFNAMSIZ and the names are complete.
+These are not only build problems: the MSI-X interrupt names are cut in
+/proc/interrupts for a full length port name plus a multi-digit queue
+index, and the ethtool firmware version is cut as well.
+
+Patches 1 and 3 size the MSI-X name buffers for the worst case their
+formats can produce, so the names are complete.  Patches 2 and 4 use
+scnprintf() for the ethtool firmware version: the ethtool_drvinfo layout
+is UAPI and cannot grow, so the string can still be truncated there, but
+the call site now says so and the GCC builtin check no longer fails the
+build.
+
+Tested by building all four objects with W=1 in a COMPILE_TEST
+configuration: all of them fail on mainline and pass with this series.
+No cxgb4 hardware was available to exercise the drivers.
+
+v3:
+- fix the "%s-Rx%d" size (30 bytes: the queue index is an int).
+- add 3/4 and 4/4 for cxgb4vf, which has the same two warnings.
+- describe scnprintf() as silencing the GCC builtin check; a long
+  version string is still truncated, as before.
+- realign the FW_HDR_FW_VER_*_G() continuation lines.
+
+v2:
+- size the MSI-X buffer as 2 * IFNAMSIZ + 11 instead of IFNAMSIZ + 27.
+- use Link: instead of Closes:, as the lkp report is about an unrelated
+  thermal link error and only captured these warnings incidentally.
+- add the cxgb4_ethtool.c fw_version fix.
+
+v1:
+- initial version, cxgb4 only.
 
 Reported-by: kernel test robot <lkp@intel.com>
 Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
 Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- drivers/net/ethernet/chelsio/cxgb4/cxgb4.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-index f20f4bc58..fe5f6af9c 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-@@ -1049,7 +1049,7 @@ struct msix_bmap {
- 
- struct msix_info {
- 	unsigned short vec;
--	char desc[IFNAMSIZ + 10];
-+	char desc[2 * IFNAMSIZ + 11];
- 	unsigned int idx;
- 	cpumask_var_t aff_mask;
- };
+Aibing Chen (4):
+  cxgb4: size the MSI-X interrupt name buffer
+  cxgb4: use scnprintf() for fw_version
+  cxgb4vf: size the MSI-X interrupt name buffer
+  cxgb4vf: use scnprintf() for fw_version
+
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  2 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    | 28 +++++++++----------
+ .../net/ethernet/chelsio/cxgb4vf/adapter.h    |  2 +-
+ .../ethernet/chelsio/cxgb4vf/cxgb4vf_main.c   | 20 ++++++-------
+ 4 files changed, 26 insertions(+), 26 deletions(-)
+
 
 
