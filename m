@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796904120;
-	b=Ebt2sHmrmPIXu2HQmgqs6J1lS8jLilDx4bSN6GobK2ZDX8dDozDEBC/HwazreUs986CZ
-	 FP7twgQYf0x9lHEI4VRXTwrjRBuHjRXOSOCQcNnnexpYTj8LO8T7PCcFNMOtmVYIxT2ln
-	 jbBvrbr5VTi7UrCZ65/kFjoCGsqvxU0QUQV4A5ePopnWxa+SMUVKGDeCdrVdgkpMAXF/W
-	 YcKYR4ObCtV/fGai4APr66NyddVbc54gnb0/RxtNf8K1vunhMizew0baothrO7/xeJMlm
-	 ahUQC57lhDkSMqfVXPCcOc1McK7HdwuvHa3NwOyz8fYYtruqsG6jdgIIpovYBkv/8/w==
+	t=1796904148;
+	b=fwNmI3odQnajMFDnRcCA/wf5IQhrtlAqfD5Rd9oUimqcR+6Lwsdqfv//xZUl005IEsqd
+	 R73VuHyoMOmFpK15uvb0jrKLF/UVr/2NEpAIWoVdlR4qiCkkoZGPq9K6uP0GBjxtPpij5
+	 BQWcGuhpd6TiD2cQtedAuMjwfHADHhvFeIO1Bt/DzGEo86bZLUEIw+rv/IgnRwn+hIFoV
+	 8Pf92z/2k/+s5BVKbamEU1vx9IABMO6WPgD6c1zjrIrGa6tpY0qABAhtXLAtaQ+uMhCi+
+	 4UaeZmC3lk2eB6d1Jm35fp093ttaONkGxEXR2/2z1tGIlh5JWbXny7jJ1rKYYnbFZ8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904148;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o1LreXzIrQ49doLx5IQQbYf1CT3/bD4I9OgYIQw9Xv8=;
-	b=UTyTPhEpQDryVIGpusamiCTCKTwHmWa0F8bS6pfrLdfXg64JvpOtPXJXQBbtcpC84L96
-	 NXprKqwxYozvc6koB/sA/EcHpnXI9vWb0zAPrzw+hFOMsEK7GvgwIll7mVyTfOJs5QcD1
-	 kbaHknory0bIoi/FZ8lkmaPvUjxbtsngOu69Rtc+oKDI4mcqHTUAtKP59N3eYHNZ34V0E
-	 Vz5uHxVbWMhC5K7wCZKSxS0Qr1KsYCVlWarxzzDk8qXo9hUceaTWuLM0hf40LE8Yw0DAd
-	 NYCl7iGY0JInbwmVoQ3/Z5/GJdSAMJD1jH0wHHK453TnW55S1Qv9xsvCfMlCE+CBP1A==
+	bh=/g381KqLo7zRf2ka/y5WmN9Spgbe1uQmM9e9g6u2LAE=;
+	b=tmOy8t8C/yl5mC3hHbcf+lYtgHaYxGkMb7S0QpLalCH97PFLhOYGGcZ8rRPyTHb9pY3D
+	 vUi7wRFc3yVdiZspGmVIaQZMJZ+NN6O3PicFD6moNjt18006VM8tCEjvgPStLmMjIye7B
+	 vV//Co1GkVuj8H6XxJhSxUXT1aaAQd0wXDCxAq18uq7lUEFS7FQsDcYj1ZbqU3pnUDKBb
+	 xwfNIFSpctq+oNBpda9u03elguK2tbcohMJ3jH4w14tO9m8o2KAS8q+ddZKbGdn1nHRm5
+	 rdCuZpSRsj6pBno2q0KjaIzbObmCuCfqQLorQZWLk00poBnFq5OaXDqjGfL97PD6PLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GOc/Xw2J";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2YzefSn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AF8606A335;
-	Thu, 10 Dec 2026 12:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F81606A32D;
+	Thu, 10 Dec 2026 12:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOc/Xw2J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2YzefSn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796904120;
-	b=PPsNkkPdHAvx5QG/IFB2Z5m1u4DfjSolwlZmVLRKeAEZemGg75T4sbLMsA/HREJaZQOR
-	 1iCPQ9sGNLROmEAWm+vs7QyZERL5/ZeEb2zplK2fJcrIU/3WJPuLgBaEavbB8ywPyuuXY
-	 lDCMyTSFUUGZQeDEqJlXecuOHfuh6n6emyexvbtn+BvurJHpTc/c8YChjwRinjONzu9TX
-	 32omB+yZ65TvTkeD9zxgM/JZSuo4mttd46pfPbeXhgMO79UJ5p0YG5TFrkkRSNAalrdes
-	 GJXN6bPaqrsB+l2SYq8th2ojOtqE+1/BKG2djPKrtjBqecAIv38q66jkfYcoVHLGgcA==
+	t=1796904148;
+	b=06yom6VyNIcvwyN4T35D17oy15CF/DUr0qbrNm6EW3rmIRUn68OE4TZt1Ph/8rKrRach
+	 hL4ZLeO/AawwvtvfHk9X/5DqWTvRUkND8WrEFkIUFUj+x0V0CaehrjHEgNDANGhvCmhkw
+	 9m0ZZPbxq9jb/ERahZGjQ1aTPBEvERf7fQ9WQFuG1aIj/U6757cm3nil6Uzkjq3mgon+c
+	 /yFC4pnqsTyHDDvcO534+RkSFjR2R341eWjEZS7JFIWdFBfhqj7TdtsE4xKlz5zqvKT06
+	 354rDXrAlYpIiH1QDoopi9cr/Lsr0jN6ug46n/JridnZX5WiI8q2IO2KEAeLSLNFwlA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796904120;
+	c=relaxed/relaxed; t=1796904148;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o1LreXzIrQ49doLx5IQQbYf1CT3/bD4I9OgYIQw9Xv8=;
-	b=O30B3Dpidh5qBptkL4qygdFm2o/Vj4ZpZNODOZLWy8G4PEBbBNkuVeLooPtnEYdaCEEc
-	 Chs+s/e0S7vSpRQ6y5Su3pFf5oEZUH3PmdX4d+/1XOQ5wax7tWX/2ryjWbRSjNviHEDi/
-	 //G/7hLCA/BKQwuSH0P24BAyvW8oMrb0cCwLn2W0ASuxnLeOdilbyLI0W/CaRtbWr6aiU
-	 JVomoWfyY6RdlVE11OvtKDBZd0K/EaVtbrJ67yGMrnWdbj7eDwJNMI287yFiNb1xc4aZF
-	 lq5X6bDAWwJIuOlT3VyRF9HoqPbuXO5YV4BGXVmiPIqzbNTNF4eVZN/S0AJT6UAj+Yw==
+	bh=/g381KqLo7zRf2ka/y5WmN9Spgbe1uQmM9e9g6u2LAE=;
+	b=uLIHZT5hSZs5gYpmAa9o03hh+b4g86wqrgKNcmEeRs5YNpMOohDG22IU0RDvr+NvYlTq
+	 B8zx0OqKNqgDleZih5F9if9Vcfe2DpmcChEsugeFnttGP09UqipPo8Dux5tE1U+tsIdNZ
+	 b6dLe4rgEW9HFTS4JVtnEiNiAiSM97fxWXlPbqcZKVvNMUicqNYPCfdqWDV71WaU88eEp
+	 OyFEfArDeIRLgqlx3G7jLNX3Ds573Xq/cioOXkSIbBPJaPmJvwtIORj+SNuCwNsRkT51P
+	 HoMXyeO2XkqMnOuM1wthEFLxuncSqDjHipFs/72tUIYYpUkgmds9gbkK8jkulfE55Hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0FEB1F00A04;
-	Thu, 10 Dec 2026 12:01:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A0C5C1F0092B;
+	Thu, 10 Dec 2026 12:02:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904120;
-	bh=o1LreXzIrQ49doLx5IQQbYf1CT3/bD4I9OgYIQw9Xv8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GOc/Xw2JqPaPQmy1HJFq/F/HJkMzuocxQ+r8VmRIS8ClImwYP7eHKWoPCwEcYzYCx
-	 xVLryOIC6Nz8WjiP2vEpYSR9+4UL9tmJaeNb+p3IIXxFeQuOg8PN7o7oKXQXuoZFAz
-	 FL7atMpoA9yyehYab6p0v0rXleiyoGIMsE6qwlxdzLpf/7NXvDX68J9L8GnyeKO1vz
-	 yFpPDfbKCUEmfJIN2ENGQ9rLhBaaibcGuVVDAhbb2k6NUDa53vZiNM+i/pG+GBX1+I
-	 BKbpLh1DfY+3Q0T7G0oKXRu3oXVEs3DMl4zSwtn3Bkxs1+bbVQkoSdMyuOJGPxcOW2
-	 ETUGO1uMSdtyA==
+	s=k20260515; t=1796904148;
+	bh=/g381KqLo7zRf2ka/y5WmN9Spgbe1uQmM9e9g6u2LAE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=o2YzefSnuoUcfTGMGqkR0wkp49e83N/lXUHLjskFrCAC0XnwJ48NGNgyJR3Ufgq/t
+	 9zhG2SJdswvgIlB4Gk3fLj8J6bfJfhX0PaOlNH7agEfa3tx3ZetREJkenOhXKbJDMF
+	 iLC7q+P8rempvosoCYgQajANs/LBrZRP6Sk4goQUVpjGrUV/3E9gMOxHfLimKQ/dVc
+	 Y0kh1d3oLQ9eDk9csHZ7ZEnvKivhYLoMD3OepJDXzgCdwjAGFrna2e4i3Cxu+62J6S
+	 6cHC88Xn9PvUanPQqJdAYeNgSOV1dN0xyrtqOoz4egWuGucCR1WTHxmqCQakOqzYaJ
+	 0pb407JRIBWIA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3084D51FE5;
-	Thu, 10 Dec 2026 12:01:59 +0000 (UTC)
-From: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>
-Date: Thu, 10 Dec 2026 14:01:52 +0200
-Subject: [PATCH net-next v4 2/2] selftests: bonding: test that the ARP
- monitor keeps UP slaves when it starts
+	by lkml.kernel.org (Postfix) with ESMTP id 329CA51FB5;
+	Thu, 10 Dec 2026 12:02:27 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 10 Dec 2026 12:02:25 +0000
+Subject: [PATCH net-next v2] vsockmon: require CAP_NET_ADMIN in the initial
+ user namespace
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,210 +84,160 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-bonding-arp-reseed-v4-2-9c4f41d83123@well-founded.dev>
-References: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
-In-Reply-To: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Jiri Bohac <jbohac@suse.cz>, 
- Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
- Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
- Ramses de Norre <ramses@well-founded.dev>, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796904117; l=4667;
- i=ramses@well-founded.dev; s=20260817; h=from:subject:message-id;
- bh=kC2cOKc2bdBAP8UZdSsJ+1qCMuITM61pL2NaCbyrmeE=;
- b=dmgW+kiMgBjC16SixFe/er/ZVjgsrNHs37Ry4Hda3ZKBDihx9OwOEBpUTO44wGpotCE9c0rbi
- f2S6E0f9qdbC5RWFZen6KN71jRWxJfK14XKRmp/meB7WyysQXRG3DoJ
-X-Developer-Key: i=ramses@well-founded.dev; a=ed25519;
- pk=1vBXHBVeJBMaC+2Zuonl0QQhEgGIQHERyF5RZNnrCmw=
-X-Endpoint-Received: by B4 Relay for ramses@well-founded.dev/20260817 with
- auth_id=957
-X-Original-From: Ramses de Norre <ramses@well-founded.dev>
-Reply-To: ramses@well-founded.dev
+Message-Id: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX8Xs2SW04Uc8+R6GQymrFEJLugUhh
+ HcX8O7xy8x8swKTN8Rwv6zgaTJsnN1BXi+gG2XfhKbeGWQsMyHjAid2uuudRWNNQK0GzDWpmgr
+ KirSGfTd4epn5dD7BUkBLc4Dyl/BYtaTDoTy6jeHg/HLeT+Jc/HmaBApMZJoLoopuSfJoVU/M6
+ rOQj7SLxg7Kbdu+yN9CRNYAAAA=
+X-Change-ID: 20261209-vsockmon-init-cap-7ceade9e695d
+To: Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, virtualization@lists.linux.dev, 
+ kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796904146; l=5845;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=Et5PPORTYjlIjDncoiZu4tVqY6r05t4x5WqtUaDqLvc=;
+ b=uu7szWRMdZ0XmoVFtVcsKo59lo6NH6mzEL+OcFEhaKrLsGg1K7IeGtDeDJ+LSzzClFna7YrOR
+ lfL5oQjoK+jCdGk7+DnOn66vn/Dt5aW82lujtmhTqRm562OH9mlKpy4
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
 
-From: Ramses de Norre <ramses@well-founded.dev>
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Test both ways the ARP monitor can start after enslavement: bond up, and
-arp_interval replacing miimon. Both fail without the previous patch.
+vsock taps copy every packet the virtio, vhost and loopback transports
+send or receive to the vsockmon devices of every namespace that can reach
+it, which by default is every namespace. Creating a vsockmon only needs
+CAP_NET_ADMIN in the caller's network namespace, which RTM_NEWLINK checks
+against the namespace's owning user namespace. Any user gets that by
+creating a user namespace, so an unprivileged user can capture vsock
+traffic, payload included: host agents talking to guests over vhost-vsock,
+a guest's channel to its host, and other users' loopback streams.
 
-Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+This predates vsock namespace support. Taps were global before it, and
+creating the device never required more than namespace-local
+CAP_NET_ADMIN, so the check that "CAP_NET_ADMIN is needed to sniff"
+appeared to give has not held since vsockmon was added.
+
+Commit 2388bb763e32 ("vsock: only deliver taps to namespaces that can
+reach the device") filters taps by vsock namespace mode, which protects
+local-mode namespaces. A new namespace is in global mode unless an
+administrator opts in to local mode, and global namespaces reach each
+other, so the default configuration stays open after that commit.
+
+Require CAP_NET_ADMIN in the initial user namespace to create a vsockmon,
+and mark the device netns-immutable so a tap created by a privileged user
+cannot be moved into a less privileged namespace afterwards.
+
+The only behaviour change is for a vsockmon created from a non-initial
+user namespace, which now fails with an extack message. Root in the
+initial user namespace, including privileged containers that share it,
+is unaffected.
+
+This issue was found and the fix written with AI assistance.
+
+Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- .../testing/selftests/drivers/net/bonding/Makefile |   1 +
- .../drivers/net/bonding/bond_arp_monitor_start.sh  | 145 +++++++++++++++++++++
- 2 files changed, 146 insertions(+)
+Notes for reviewers (not for the commit):
+- This is the follow-up to Stefano's question on 2388bb763e32 ("vsock:
+  only deliver taps to namespaces that can reach the device"): a user in a
+  global-mode namespace can create a user namespace, gain namespace-local
+  CAP_NET_ADMIN and capture all global vsock traffic.
+  https://lore.kernel.org/all/20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com/
+- On Bobby's point that the checks should only apply where CAP_NET_ADMIN
+  was required before the netns work: creating a vsockmon has always
+  passed RTM_NEWLINK's netlink_net_capable(), which is checked against the
+  netns's owning user namespace, and the tap list was global. So the
+  initial-user-namespace requirement is new; it is not a restoration of
+  something the netns series removed.
+- On Paolo's compatibility concern: the only users who lose anything are
+  those creating a vsockmon from a non-initial user namespace. Root on the
+  host and privileged containers that share the initial user namespace
+  are unaffected. I don't know of a tool that relies on unprivileged
+  vsockmon creation; if you know of one, I'd like to hear about it.
+- Targeted at net-next, where 2388bb763e32 went, because of Paolo's
+  compatibility concern. netdev rules ask for a Fixes tag on fixes in
+  either tree, so I added one. If you would
+  rather this not reach stable because of the behaviour change, I'm happy
+  to drop it.
+- Tested on x86_64 net-next 984c1923938c (QEMU/KVM), which includes
+  2388bb763e32. Without the patch, an unprivileged user in a new user and
+  network namespace (default global vsock mode) created a vsockmon and
+  captured another user's loopback vsock payload. With the patch, creation
+  fails with the extack message, root in the initial namespace can still
+  create a vsockmon and capture, and moving it to another netns fails
+  because the device is netns-immutable. The same result was seen earlier
+  on arm64 7.4-rc3 (net). W=1 build of vsockmon.o is clean.
+- Found and fixed with AI assistance, per
+  Documentation/process/coding-assistants.rst. The test scripts are
+  available on request.
+---
+Changes in v2:
+- Add the missing Signed-off-by. No code change.
+- Link to v1: https://patch.msgid.link/20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk
+---
+ drivers/net/vsockmon.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
-index 46d9fede59185..12276c942506e 100644
---- a/tools/testing/selftests/drivers/net/bonding/Makefile
-+++ b/tools/testing/selftests/drivers/net/bonding/Makefile
-@@ -6,6 +6,7 @@ TEST_PROGS := \
- 	bond-break-lacpdu-tx.sh \
- 	bond-eth-type-change.sh \
- 	bond-lladdr-target.sh \
-+	bond_arp_monitor_start.sh \
- 	bond_ipsec_offload.sh \
- 	bond_lacp_independent_control.sh \
- 	bond_lacp_prio.sh \
-diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
-new file mode 100755
-index 0000000000000..0676a3ff189f9
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
-@@ -0,0 +1,145 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check that the ARP monitor keeps UP slaves up when it starts after they
-+# were enslaved: on bond up, and when arp_interval replaces miimon.
-+#
-+#  +------------------------+
-+#  |  bond0 192.0.2.1/24    |  h_ns
-+#  |  eth0          eth1    |
-+#  +---+-------------+------+
-+#      |             |
-+#  +---+-------------+------+
-+#  |  sw0           sw1     |  sw_ns
-+#  |  br0 192.0.2.254/24    |
-+#  +------------------------+
+diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
+index 53fb76d574c6..d7d3754ac3e7 100644
+--- a/drivers/net/vsockmon.c
++++ b/drivers/net/vsockmon.c
+@@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
+ 
+ 	dev->mtu = DEFAULT_MTU;
+ 	dev->pcpu_stat_type = NETDEV_PCPU_STAT_LSTATS;
 +
-+# shellcheck disable=SC2034,SC2329
-+ALL_TESTS="
-+	arp_monitor_start_on_open
-+	arp_monitor_start_on_interval_set
-+"
-+lib_dir=$(dirname "$0")
-+# shellcheck disable=SC1091
-+source "$lib_dir"/../../../net/lib.sh
-+
-+require_command jq
-+
-+# Assigned by setup_ns.
-+h_ns=""
-+sw_ns=""
-+
-+ARP_INTERVAL=100
-+# Longer than arp_missed_max intervals, so the enslave seeds are stale.
-+ENSLAVE_WAIT=1
-+MONITOR_WAIT=1
-+
-+setup_prepare()
-+{
-+	setup_ns h_ns sw_ns
-+	defer cleanup_ns "$h_ns" "$sw_ns"
-+
-+	ip -n "$sw_ns" link add br0 type bridge
-+	ip -n "$sw_ns" link set br0 up
-+	ip -n "$sw_ns" addr add 192.0.2.254/24 dev br0
-+
-+	for i in 0 1; do
-+		ip -n "$h_ns" link add "eth$i" type veth \
-+			peer name "sw$i" netns "$sw_ns"
-+		ip -n "$sw_ns" link set "sw$i" master br0
-+		ip -n "$sw_ns" link set "sw$i" up
-+	done
++	/* A tap may only see what its creator was allowed to see; do not
++	 * let it be handed to another namespace after creation.
++	 */
++	dev->netns_immutable = true;
 +}
 +
-+bond_create()
++static int vsockmon_newlink(struct net_device *dev,
++			    struct rtnl_newlink_params *params,
++			    struct netlink_ext_ack *extack)
 +{
-+	ip -n "$h_ns" link add bond0 type bond mode active-backup \
-+		primary eth0 primary_reselect failure \
-+		arp_ip_target 192.0.2.254 "$@"
-+	defer ip -n "$h_ns" link del bond0
-+	ip -n "$h_ns" addr add 192.0.2.1/24 dev bond0
-+}
++	/* vsock taps receive packets from every network namespace that can
++	 * reach the sender, and on kernels or configurations without vsock
++	 * namespace isolation that is all of them. Namespace-local
++	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
++	 * not be enough to watch other namespaces' traffic.
++	 */
++	if (!capable(CAP_NET_ADMIN)) {
++		NL_SET_ERR_MSG(extack,
++			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace");
++		return -EPERM;
++	}
 +
-+bond_enslave()
-+{
-+	ip -n "$h_ns" link set eth0 master bond0
-+	ip -n "$h_ns" link set eth1 master bond0
-+}
-+
-+active_slave_get()
-+{
-+	ip -n "$h_ns" -d -j link show bond0 | \
-+		jq -r '.[].linkinfo.info_data.active_slave'
-+}
-+
-+link_failures_get()
-+{
-+	local dev=$1; shift
-+
-+	ip -n "$h_ns" -d -j link show "$dev" | \
-+		jq '.[].linkinfo.info_slave_data.link_failure_count'
-+}
-+
-+active_slave_is()
-+{
-+	[[ $(active_slave_get) == "$1" ]]
-+}
-+
-+slaves_check()
-+{
-+	local dev
-+
-+	slowwait 5 active_slave_is eth0
-+	check_err $? "eth0 did not become the active slave"
-+
-+	sleep "$MONITOR_WAIT"
-+
-+	active_slave_is eth0
-+	check_err $? "eth0 is no longer the active slave"
-+	for dev in eth0 eth1; do
-+		[[ $(link_failures_get "$dev") == 0 ]]
-+		check_err $? "$dev went down when the ARP monitor started"
-+	done
-+}
-+
-+arp_monitor_start_on_open()
-+{
-+	RET=0
-+
-+	bond_create arp_interval "$ARP_INTERVAL" arp_validate all
-+	bond_enslave
-+	sleep "$ENSLAVE_WAIT"
-+	ip -n "$h_ns" link set bond0 up
-+
-+	slaves_check
-+
-+	log_test "ARP monitor started by bringing the bond up"
-+}
-+
-+arp_monitor_start_on_interval_set()
-+{
-+	RET=0
-+
-+	bond_create miimon 100
-+	ip -n "$h_ns" link set bond0 up
-+	bond_enslave
-+	slowwait 5 active_slave_is eth0
-+	check_err $? "eth0 did not become the active slave with miimon"
-+	sleep "$ENSLAVE_WAIT"
-+	# arp_validate and miimon cannot be set in one request.
-+	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
-+		arp_validate all
-+	check_err $? "Failed to switch to the ARP monitor"
-+
-+	slaves_check
-+
-+	log_test "ARP monitor started by setting arp_interval"
-+}
-+
-+trap defer_scopes_cleanup EXIT
-+
-+setup_prepare
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
++	return register_netdevice(dev);
+ }
+ 
+ static struct rtnl_link_ops vsockmon_link_ops __read_mostly = {
+ 	.kind			= "vsockmon",
+ 	.priv_size		= sizeof(struct vsockmon),
+ 	.setup			= vsockmon_setup,
++	.newlink		= vsockmon_newlink,
+ };
+ 
+ static __init int vsockmon_register(void)
 
--- 
-2.56.1
+---
+base-commit: 984c1923938c745ae5f286c48af047a589ffcaa1
+change-id: 20261209-vsockmon-init-cap-7ceade9e695d
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
 
