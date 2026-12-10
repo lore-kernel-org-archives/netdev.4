@@ -1,76 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868314;
-	b=JSXn2Sqc9x9UefeaG4VtixPd8AP5Gy1J+EJy6UvYfVNBiUqS35CA05DHOSdAQEVTAE5s
-	 G6BJT0p8Uktnpf72oAZ0adm9hQbwQpHPd2Z+8hY+NHI7NiAaIEPMUM1V+N6LkD2/fx196
-	 zxl7+3iV5e/gFlPft2fkDQqGcGUL/dvPBYNxu7D0CqW2gLt7neQwGwmiyYBO5fNy4KH0S
-	 rBBPPXh6nL4jte9fW0UyUczld54SdAn5nqTxAND18VBPxuWYxE7tLuAmCboGr11GfjbuP
-	 vE9V7xrSPai1R0ijdCSRN9F2sxuNcqJBVZzkRfYqf1OwiCNTetlZegtIZbQO7LXHCMA==
+	t=1796868353;
+	b=4lTHJBtD0OBrJ6IulFWn7l4AODHI/Et6xt9VjGn0Uvl/8VZSgHrrQFLJ/V3LOXwP/x6H
+	 w10UGQgO6emR/TagFafX/LWounmpEqRg6JprCM0Kei50YoM3FEp28mRPgBB5QyZ7sZhZb
+	 SsSGKhjldXT+5Y3a2LaCTQGYxcQot5+idtW8winqEfMHtXm+FzIJ5lxzIhfur5EMd+At4
+	 Os1QYfaErPhn8j7jRYui7jLDGzzNisfcTG2uQJz+kcMlqn5K1POHhemwCN1jfH42Orc0h
+	 D9TeaeY0/9Quht47632sHFlnQgf0m40NwL9VCLSMS+cgCKRO1M7D5x+BsCyAyIc+s2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868314;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zyn4wGJ1orciMdOyYXYKXcmChJ6UaH9Z8XHHmTzReBw=;
-	b=k2I1lcQ87pOFlIwnyNshuB7oQp3E0M17wB8CVc12RCIxP75Q7ohNcTvPh4C0zE45IEKE
-	 EEupgDDZSSXLDQJ++H4CLdCMs0fQuxg4Ox/xp/JCfCGl9y48b5UZMf5hfQ6X4Jw3APREK
-	 RD6KhabRlb/WK4ONqKIlqEofbg9RSOvyhewXBzKfWV6pXGTmSpFUg1OeF5DhQvA6Hvyae
-	 pUoT+69iAWa0X2fLh0miRyCMcEzk8lzDiXqeVFTGl0X2JAIjjcKrZwu6yYCuku3pCW04+
-	 iuzicSrOqIS/CmhtLCJ53dfK0EJwuo0AhVwNhlvafMQkRMo3iY7TipcUyfms48IXz7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868353;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Bn/ZaCSKVh7LO+2K5qEdEvR0hEerZLJ/egIKIi3nQdw=;
+	b=T7Bpm9mpR4wYozdWu5WJTtF2KsZn3sNlwHFmM8ZafOs8YToLkX4EQeTfJ0CvqWBEdL5E
+	 xQhXsRavAbYzMM7IOhSxw2qWqZZhKsVfu59Skwx6l3fG2M69BdW/jxtncMkYVGVB050Iz
+	 oL3PZtzITjlmfaPH8+8TOYkOBCCdRhlkeOupcM1otLtmr0zIAgqOpuqS8Dje/Jp9VXfq8
+	 2YOuS5W2WvF3NgZUzUhc82yc9YXZe/siHoHqCtrteuOuSQT+Lf7kvoaPtam9r+PV7elr/
+	 v73LcATCZrbXTxcuSvaAu7LptBTXQ6Eb63ApvQ56GWCQdO6dPjnaYcA4t2YoalFZ5/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="R0/Ev9RS";
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUbc+wy9;
+	arc=none smtp.remote-ip=91.218.175.26
+Received: from mta0.migadu.com (out-26.mta0.migadu.com [91.218.175.26])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4DE606A31A
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4DE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB51606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB51606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R0/Ev9RS
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d2c5f10ddso27746861cf.0
-        for <netdev@vger.kernel.org>; Wed, 09 Dec 2026 18:05:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796868312; x=1797473112; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zyn4wGJ1orciMdOyYXYKXcmChJ6UaH9Z8XHHmTzReBw=;
-        b=R0/Ev9RSG9I9cS1teROeAuLRyKUJNw0Y4qkkiD8MWSLRsRr9P/E8kXx+a4zBQ9sIqZ
-         MDEEo64rgZCMWO3L60twDMpAIpUwtoT3L5ZDtPVkbXwesLEIfrg8/zHYar4VDM1fKjli
-         fjBF4rG5Vr7SOofzOSaxF1IPOWXxE8hU8W5W0wvkCMYi55fAhN465lYV8vZCUjt9tzKP
-         4GId6yeGYIPUttUmD6AhshVhftqBOP1BGtlTOqAjrbA34xmF1CCoG2WA4gnrDK2HUSTb
-         pjc52vE0GcltjKwQotxUkzhpPa+QnUPLbwNrtkPuB4sD5i5ZTi5fGBgUO/UCKAbZt6AD
-         jf8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796868312; x=1797473112;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zyn4wGJ1orciMdOyYXYKXcmChJ6UaH9Z8XHHmTzReBw=;
-        b=bUnwzTAC5pBL48d2UOqNGlYCrhfwg/76+mKLfGiBHFqrgkjxHMpEW376qBER/faGUB
-         ZQ7UdLEIbceNyawaH8LWQBYsTAa6HZFaKRoll+X7KVT22bGV3/MLNMRwcAMvkJS+rFUf
-         mZk9bOFsmNMvi5hh5u3nqBBpFsC5G7LOsZKx2W6E9V3bKenSEDoMTpXuyaMREcHdGJR0
-         bB93p8WL8yOK9dQaVAarbhCdKtNA/ci2hQ/4yyXlzAfb+V3/SPCck+hbmitltnt16BH8
-         knZNlTeSmAyj1UL4RibQivhMk8SeiLD39gzffPg4DHH0GAnDw4kVjFq86U6YLrw1zWpr
-         m0cw==
-X-Forwarded-Encrypted: i=1; AL+hErEeI7UOnuxNdEAVJwYe1uiZ1m7TqmmhjQwAv/ZCiAwf3df6D33Lcau9OAnXYUFBRVd0rg4D3Zg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8k10BLRa3eANfHwD6+/xzqgo9c0jlkFWbcwUdm4Jl4ZDskfO6h
-	zda5f5s2lOgJ61PuemYkt8NMnju9QhJvTw95m9lteWZQnPnfdc/mM5jKMgaSTLopQUA6oWeKFmp
-	chMTC8ooihw==
-X-Received: from qtal14-n2.prod.google.com ([2002:a05:622a:e0ce:20b0:55c:d0de:4eb6])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:308:b0:535:a5f8:a5c4
- with SMTP id d75a77b69052e-55e7da74d85mr68575861cf.68.1796868311945; Wed, 09
- Dec 2026 18:05:11 -0800 (PST)
-Date: Wed, 09 Dec 2026 21:05:10 -0500
-In-Reply-To: <179646817823.15645.550359851772240285@jaeyeong.cc>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uUbc+wy9
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vG9Ftt76RZKpTdGCKEDDuZf6R1u4ZyulfG1l4Gg1NkM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796868349; v=1; x=1797473149;
+ b=uUbc+wy9OSvXo09+TIS4wQhdchlzJwT0QXRZlpqSvphb89lmn4M53f/m9xHT55hrwPy2waht
+ 7XjB5W9bVjhFrktaQYCDRHovouvIyYHokLcSPWrRhQcg6ugedYSEPU+Ne84SVU9CQlMkZWWRHBL
+ m0cAiCIfHMBUfzT8IXofIHDY=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 41257967eda10627;
+	Thu, 10 Dec 2026 02:05:49 +0000
+X-Mizu-Trace-ID: 41257967eda10627
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 10:05:39 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Yuyang Huang <yuyanghuang@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	David Ahern <dsahern@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next 2/2] selftests: net: test address dumps when a
+ device goes away
+Message-ID: <axoI8y8kjEuwTJIT@fedora>
+References: <20261209072757.564319-1-yuyanghuang@google.com>
+ <20261209072757.564319-3-yuyanghuang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,47 +70,142 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <179626774776.1539442.17436520173285566977@jaeyeong.cc>
- <179626795510.3305.10442888705932848341@kernel.org> <179646817823.15645.550359851772240285@jaeyeong.cc>
-Message-ID: <willemb.4f673082fa4f@google.com>
-Subject: Re: [PATCH net-next] sfc: wait for RCU readers before reclaiming
- failed CT entries
-From: Willem de Bruijn <willemb@google.com>
-To: Jaeyeong Lee <lee@jaeyeong.cc>, netdev-bot+sinfo@kernel.org
-Cc: Andy Moreton <andy.moreton@amd.com>, Alex Austin <alex.austin@amd.com>, netdev@vger.kernel.org, 
-	linux-net-drivers@amd.com, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209072757.564319-3-yuyanghuang@google.com>
 
-Jaeyeong Lee wrote:
-> The issue was found by a static analysis tool.
->=20
-> I reproduced it under KASAN with a focused kernel module reproducer that =
-races a failed FLOW_CLS_REPLACE against FLOW_CLS_STATS for entries in the s=
-ame ct_ht bucket. KASAN reported a slab-use-after-free in memcmp() while th=
-e stats lookup was traversing the hash table after the failed replace path =
-had freed the entry.
->=20
-> The reproducer was run on Linux 7.3 under QEMU/KVM. This was not tested o=
-n physical SFC hardware; the firmware-facing operations were bypassed so th=
-e test exercised the software hash-table lifetime ordering.
->=20
+On Wed, Dec 09, 2026 at 04:27:57PM +0900, Yuyang Huang wrote:
+> Put 1000 addresses on dummy1 so an RTM_GETADDR dump takes more than
+> two rounds. Delete dummy1 between two recv() calls on a raw netlink
+> socket, while the dump is still in dummy1. Check that the address of
+> dummy2 is still returned. Test both IPv4 and IPv6.
+> 
+> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
+> ---
+>  tools/testing/selftests/net/rtnetlink.py | 83 ++++++++++++++++++++++++
+>  1 file changed, 83 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/net/rtnetlink.py b/tools/testing/selftests/net/rtnetlink.py
+> index 5534ade056a5..0228057bcbee 100755
+> --- a/tools/testing/selftests/net/rtnetlink.py
+> +++ b/tools/testing/selftests/net/rtnetlink.py
+> @@ -1,8 +1,10 @@
+>  #!/usr/bin/env python3
+>  # SPDX-License-Identifier: GPL-2.0
+>  
+> +import os
+>  import socket
+>  import struct
+> +import tempfile
+>  import time
+>  from lib.py import bkg, ip, ksft_exit, ksft_run, ksft_eq, ksft_ge, ksft_true, KsftSkipEx
+>  from lib.py import ksft_in, ksft_not_in, ksft_not_none
+> @@ -18,6 +20,12 @@ ETH_TEST_MULTICAST = bytes.fromhex(ETH_TEST_MULTICAST_STR.replace(':', ''))
+>  ETH_PEER_MULTICAST_STR = '01:00:5e:02:02:02'
+>  ETH_PEER_MULTICAST = bytes.fromhex(ETH_PEER_MULTICAST_STR.replace(':', ''))
+>  
+> +NLMSG_ERROR = 2
+> +NLMSG_DONE = 3
+> +RTM_GETADDR = 22
+> +NLM_F_REQUEST = 0x1
+> +NLM_F_DUMP = 0x300
+> +
+>  
+>  def _users_for(rtnl: RtnlAddrFamily, family: int, grp: bytes, ifindex: int):
+>      """Return mc-users for grp on ifindex, or 0 if absent."""
+> @@ -173,6 +181,80 @@ def dump_mcaddr_l2_check() -> None:
+>                      "target-netnsid did not dump the peer device")
+>  
+>  
+> +def _dump_addr_ifindexes(family: int, after_round) -> list[int]:
+> +    """
+> +    RTM_GETADDR dump on a raw socket, so that after_round() runs between
+> +    two rounds. Return the ifindex of each address.
+> +    """
+> +
+> +    ifindexes = []
+> +    with socket.socket(socket.AF_NETLINK, socket.SOCK_RAW,
+> +                       socket.NETLINK_ROUTE) as sock:
+> +        sock.send(struct.pack("=LHHLLB3xI", 16 + 8, RTM_GETADDR,
+> +                              NLM_F_REQUEST | NLM_F_DUMP, 1, 0, family, 0))
+> +        while True:
+> +            buf = sock.recv(65536)
+> +            off = 0
+> +            while off < len(buf):
+> +                length, msg_type = struct.unpack_from("=LH", buf, off)
+> +                if msg_type in (NLMSG_DONE, NLMSG_ERROR):
+> +                    err = struct.unpack_from("=i", buf, off + 16)[0]
+> +                    if err < 0:
+> +                        raise OSError(-err, os.strerror(-err))
+> +                    return ifindexes
+> +                # ifa_index of the ifaddrmsg after the 16 byte nlmsghdr
+> +                ifindexes.append(struct.unpack_from("=I", buf, off + 20)[0])
+> +                off += (length + 3) & ~3
+> +            after_round(ifindexes[-1])
+> +
+> +
+> +def _addr_dump_unregister(family: int, addrs: list[str], addr2: str) -> None:
+> +    with NetNS() as ns, NetNSEnter(str(ns)):
+> +        ip("link add name dummy1 type dummy")
+> +        ip("link add name dummy2 type dummy")
+> +        idx1 = socket.if_nametoindex("dummy1")
+> +        idx2 = socket.if_nametoindex("dummy2")
+> +        with tempfile.NamedTemporaryFile("w", encoding="utf-8") as f:
+> +            f.writelines(f"addr add {addr} dev dummy1\n" for addr in addrs)
+> +            f.flush()
+> +            ip(f"-batch {f.name}")
+> +        ip(f"addr add {addr2} dev dummy2")
+> +
+> +        deleted = False
+> +
+> +        def del_dummy1(last_ifindex):
+> +            nonlocal deleted
+> +            # The next round is queued before recv() returns, so dummy1
+> +            # needs more addresses than the first two rounds can hold.
+> +            if last_ifindex == idx1 and not deleted:
+> +                ip("link del dummy1")
+> +                deleted = True
+> +
+> +        ifindexes = _dump_addr_ifindexes(family, del_dummy1)
+> +        ksft_true(deleted, "dump did not stop in dummy1")
+> +        ksft_eq(ifindexes.count(idx2), 1, "dump skipped the dummy2 address")
+> +
+> +
+> +def dump_addr_unregister_check() -> None:
+> +    """
+> +    Delete the device an IPv4 address dump stopped in. The dump must still
+> +    return the address of the next device.
+> +    """
+> +
+> +    addrs = [f"10.1.{i // 256}.{i % 256}/32" for i in range(1000)]
+> +    _addr_dump_unregister(socket.AF_INET, addrs, "10.2.0.1/24")
+> +
+> +
+> +def dump_addr6_unregister_check() -> None:
+> +    """
+> +    Delete the device an IPv6 address dump stopped in. The dump must still
+> +    return the address of the next device.
+> +    """
+> +
+> +    addrs = [f"2001:db8:1::{i:x}/128 nodad" for i in range(1000)]
+> +    _addr_dump_unregister(socket.AF_INET6, addrs, "2001:db8:2::1/64 nodad")
+> +
+> +
+>  def ipv4_devconf_notify() -> None:
+>      """
+>      Configure an interface and set ipv4-devconf values through netlink
+> @@ -493,6 +575,7 @@ def ipv6_verify_inter_scope_addr_order() -> None:
+>  
+>  def main() -> None:
+>      ksft_run([dump_mcaddr_check, dump_mcaddr6_check, dump_mcaddr_l2_check,
+> +              dump_addr_unregister_check, dump_addr6_unregister_check,
+>                ipv4_devconf_notify,
+>                ipv6_route_del_reason_expired,
+>                ipv6_route_del_reason_ra_withdrawn,
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
+> 
 
-The cross-cookie same-bucket rhashtable traversal UAF across the separate
-nf_ft_offload_add/stats/del workqueues is real, but Sashiko's concerns
-are unaddressed:
-
-The commit message describes a same-cookie conn->cnt race (serialized by
-NF_FLOW_PENDING), and adding synchronize_rcu() to the error path stalls
-the shared nf_ft_offload_add workqueue on every 1s
-refresh retry of unsupported flows.
-
-Please respin v2 to check
-rhashtable_lookup_fast() up front and defer ct_ht insertion until after
-efx_mae_insert_ct() succeeds (updating the commit message and CCing the
-full get_maintainer.pl list).
-
-pw-bot: cr
+Tested-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
