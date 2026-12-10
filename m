@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891517;
-	b=UPvxYE6B9pCJFotFulWapOvynGoz9XuFz4bVEeT+gaGEyQOMWCVN1EyB+fPR2yjOJa/r
-	 0TkQU7vFXYZh1H191nXwQ41Ume50BmBg1Uk4G01VEvRJGx98zvplBg/V4T6yuYmlc3R7l
-	 Q0Z5LwHhIO0LLD8G+JRSkcMxlEAfs7rpPQrbSGq+9frqoQwJryI4JkuPYLeNcHypGqGC3
-	 YmhOYrzMYilS3FBiaJhFTz+1EaGUi/5PLbBnOKWNyBz3WiqYCw7JiBuPBY+IOdW3d8IVz
-	 Prfu6CEmMzRnU6poco0UaGPOYRNhNZKgX2D+vi1hAXZriFdWUDu9R3VxWtjrmfREjkQ==
+	t=1796891544;
+	b=xrqc90JtDjBnwLHC57c5/4LjTSMLlLmHst6hYtd8uSojVIHzmo2JSe4mua3yyXP5FGhw
+	 WBVhwMDnzhZQjG8KlziQL3yLTEvAOo9QUm6M2vZluv7s7A6Jv8A9vqXbn6KsB+mlFnj8j
+	 q/6nABaaiOZwW7+IjkZpIZ9OQEywmDN+aWlEDKN9R+wEee0rIs4u3wG0vIHt0fN8YfsMM
+	 0/YYu5VToggKeCBa5t8Rm+8S6Gt1/CxlboFuw6xre35HbEpLF1XIef9mQc9qcjM8soiXF
+	 +WM+EY8HSR/XhXIjv8E60nkV5J3/JOxB4+idHn44f73FI4NoSyhahhwtSWfNMPkrbng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891517;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=tkSqe8FBnvHp2FOyYV1rAWyBQ97git3Pr8ZiyHqnJaY=;
-	b=bv6U9/CYOUKBh+XzZq8p6jQRx8XTZIQdrea24C5YacBM2qJlxQti2G1e0L6sPRv/yEyQ
-	 6wbrBxVxDsjKdESnXUFL0OPhmhl4FlR+IzTvLeae6PX7iV2HRQzBFmXK1/ri2p9VcY4OO
-	 vcotNGj8fruE8XgzyW9v/1ZntFhPa3z6X/kcc97zRxkuD8jYmGAKiK33royJOu3DSGXaN
-	 lIgF9Sus5FOcA2evKdxlVAWmF+arrv9+e3icgswbpO50C19laZhCFCja7cS4qz94yhN0s
-	 gszq1CZ54ga/hx6rdUjJ7slh1bb0sVF5D0LvLde60k1+9QcqQlErjwrOdB5G6ZWMkOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891544;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=HfiRoTAQhk+4Vr1T4aYKjHSUfiqY0YAOGcWl5z8o9oOZfamoSIR+LNkY/SsSu5NgLJ7p
+	 dJHxph3PrZWhVlgj9skO1qkhrtqJypIjhsYD5ZymgxVNF56u2hwZwZhaFXirrg3vOpIrL
+	 XRalEufMJ3Ub+k5NK/flJuJnxIn6giWD4Wl4K4xJjiUCkFDekRB2ZdQy/KXqYpwkNmM9N
+	 pVemOrHJi6Wbzp366TLoADpm1EixZ3Tfba7iH0GlSM4/EsKoCZtM+gE4eiHzc6Akdm9mp
+	 j/DGpm7Vvxy+eC/WOTjKtwy2XoXzbMxMo+nx77Toc4vsERLIMPFmuG2OxpP96bd1jSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="ufGJHD/I";
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kP1o05c7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD3D606A31A;
-	Thu, 10 Dec 2026 08:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD3D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E0AF606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 08:32:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ufGJHD/I
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jlQsz5fCQzKnyh;
-	Thu, 10 Dec 2026 09:31:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796891511;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tkSqe8FBnvHp2FOyYV1rAWyBQ97git3Pr8ZiyHqnJaY=;
-	b=ufGJHD/Ixyw0RhGdAHBDUrhTwZVhn3qmAA7WAoLLpzUQJIq+tsY+RHWN33tdGI95jmvFFj
-	TOxz9c40RRlEdxhuU404rvcyJJ1XhmF9Jkb3JuRallPdod7UpS6WOL0fwt2i0hemEUbcub
-	5Z2nkVzVNY9xOXHFBg4ngBesgLkjlPUMQHro0m9/HXJShJDixNXyvrXAJ0dfwYGlytTFls
-	X/eS3rmtwWSCFTpXSk+0wVMWEexEnxctKWlB4kH0Bi3u1Zoldl4S1sVL48KwLxQ86bszz9
-	LwyYWHwSerRcEXsvEvEKzLABOFVYqKI5Y9nOWi7ttWWbWjqpuzt1vo/NvsYyHg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	antonio@mandelbit.com
-Subject: Re: [PATCH net-next v2 1/2] ipv6: stamp the default route node with a fresh serial on link failure
-Date: Thu, 10 Dec 2026 09:31:43 +0100
-Message-ID: <20261210083143.85872-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179687483346.3148.17680599486416040956@kernel.org>
-References: <6b9d3777898764fe065d87be4aeb42e89dcd4b32.1796737684.git.ralf@mandelbit.com> <179687483346.3148.17680599486416040956@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kP1o05c7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA6741F00A04;
+	Thu, 10 Dec 2026 08:32:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891544;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kP1o05c7Q9Uz49yGvXqMubPoQuST30Ppr/J35STW/G3COgRxs7A2ATlGAUk8BCNa6
+	 LZz+CC9A0Hu8+s6v8atl22HtQ1ocTFdF9iod7reZe4uGIcj+44y1/yN+qHfHdvadI6
+	 ms9R/K5EXuOV3U8zWVQ9ZjVv2WKCvVbPTaYdQHqFoYSyFkoWh0FICi+zTY7PFZWic8
+	 JWSFHvlROwCwtLLRw/t8LtCyKiy9mBQ1EzJehQ/tNjen1fYgyZ4LWAqIpFJ6pVeF68
+	 TAvsVsjTovmi8uQzXtN/Jn+syaudt6cuQsxwl5vV+7ZchmXXyVttynn5tyNseftc2c
+	 sLLtmDL/Y8wIg==
+From: netdev-bot+sinfo@kernel.org
+To: zhuorao yang <alex000young@gmail.com>
+Cc: willemb@google.com, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net v3] net: ipv4: reject invalid fragment ranges
+Date: Thu, 10 Dec 2026 08:32:23 +0000
+Message-ID: <179689154323.3307.7059973228612827375@kernel.org>
+In-Reply-To: <0f3c6a488ce748599cf2724ac1d3d3e7@kernelpatch.local>
+References: <0f3c6a488ce748599cf2724ac1d3d3e7@kernelpatch.local>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,24 +62,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlQsz5fCQzKnyh
 
-On Thu, 10 Dec 2026 03:53:53 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Does taking tb6_lock and allocating a new serial on every call turn
-> these error paths into a contention point?
->
+Hi!
 
-As on v1 [1]: the section under tb6_lock is a single node update, and
-netlink routes do not carry RTF_DEFAULT (in practice only RA default
-routes do), so this takes an RA default route over a tunnel and a peer
-keeping its error count up. Skipping the update for a dst that is
-already older than its node's serial needs the per-dst serials of the
-follow-up series, where I'll add it.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-[1] https://lore.kernel.org/netdev/20261206102204.190695-1-ralf@mandelbit.com/
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Ralf Lici
-Mandelbit Srl
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
