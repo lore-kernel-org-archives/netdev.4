@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796936308;
-	b=dPVMCWv+xxC49IR3YtDlrJ6xOO4cQuwJrK7FFv1outdQKHDjJbC0VxKJtQeVj0leJmKh
-	 iu1CCoOlLHKGiPNHW2V0r23TMaftuAkNQP3oagYWLhe5wDBxasWw3m4Zd8PAa6EZcqc6B
-	 YyBE4j1T/+nTWIFVeVW3GOMmcERcSkabumFf5rP0RLE0IpHw3EYApARyqgGTXPWoIrd62
-	 aaUg+EWlSlqpZ4Dzf9qwLGPMe5l02d6+UzKAkMavUe49SLqUg4FYgymclX5Dirnc0NzaD
-	 WzasiSpPdlaN6Ebrm1ZZJqsbjJf3v713edlcwkGG/lB7K+4X1jix+F6ekoPFnVJ6kbg==
+	b=e2IJPSwuLHZ/RVI2a6NJd0kuYw1n5D3OZxmVLbjBvszTvkp0zmSUGYCB9tO8t00Iha+6
+	 woV4tRMMazoXpl1dhBAs2TsDaJtwI0ludDX0+vNwwQaESlzVb++IPwSXMLQyCVuGNoGXF
+	 VZk0qNV41560hWB5wCE/fV4yaCijB3/aqzEK/o4Jcf5R+IsruCy622SxEobT3VGeQAYS1
+	 SJ2z1/a4weffP62YwB1ugJCNLUvbz7PqVJ3hFIsTdnnNQXIFxGhAahtqlmhVl4iFUTyjI
+	 xnHbv2iV/mJYKHQ3f/e+zQV8id6Tj/twB0owGuxI9IAYgykuC+IY0aABejEcGov9xBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796936308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tjxSJqAOkIVhsbxkJFHAkZhDdrMZzSbXs9SMBi/QNd0=;
-	b=KM2swa1TX2rdS8kRtTm6NC7u4mesr8tkLd2hJeYCP2x2BZC0JPLrMkssGeKK3GB86k8+
-	 36UTEbxYebRniOmQMWQPBYSzGKyIG7wctqnJMnFcbaR7Ip1Np5cvx7u7UsneGZbU/QLAR
-	 k4wjBlmdzlfliApEZ2Wu7pvV9iSRIJ/Q1OoH6EJYlWXL6EMgctrmHAdWDSGOoExPVZTy8
-	 7BPDlnbP3jAzZhfqKh6LRnNWZii8i0Q3zpbi7HCt+TUZPxjQN4XjbsCUgeA9MhAXsc3YV
-	 7wLwGk6xlwkYTJOxfg2lfX6KIGvEEl2eSTe6xqSt30ghZvFFZuuYDugke1giofH8VzA==
+	bh=n3iDNItJ4Lz3V1LwXF4WemQbZXTolPWHI1Zc5aoPSAw=;
+	b=iYXhpKUca6mzMYcDsnmidpZC+rEUhCRaOt/u6XWYLy58hSo8i5xM4eUeTLLrULIFY0KT
+	 Hm5n6JwFvDWmife2tcvTdDdBIiylPsfMJp30pdHD0HGirPtSfmtOCFF9y7svvL1EJQtey
+	 d70C5TU5vggTvsU6Jeb3yrW+Jx1aPXC8eiao6eUVn1rsSqJIHOcaHt8earh/9ypcXCMfG
+	 +TUbnRumUFNi7Uxz7kidqhUYJQHrt0qA7L7VY2JsanqphRUjL6nKES/4hbKBCYrIZnQ0W
+	 3WUe0Xb9M47yTr8Ia2MOefJQuK844ub7jvkDv2DVIqhSzT2u/fpCgXeY6vc+upBpPYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sRFt4pD6;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUBdJkNP;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38D5606A334
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38D5606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1BB606A689
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:58:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1BB606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sRFt4pD6
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55435ba668so51309366b.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:58:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUBdJkNP
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso208420a12.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:58:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796936306; x=1797541106; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796936307; x=1797541107; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tjxSJqAOkIVhsbxkJFHAkZhDdrMZzSbXs9SMBi/QNd0=;
-        b=sRFt4pD6YuR9nPqN6hl2n7ZFb584O6Tdp0Jotnua+f8J2FcNoKPaU8SyduiESUsM8k
-         AZz/EYgIwwEzXIqYngvkw6yf3TH7lsRlz1uoLlbwwDkPuQblpJjkmMrGYvi8b0W4QSDX
-         cKgG6qQqaWd6uWgrdXc6l51t7OECmmQ2WqfA2D9Foabv8bUUUhFO9jbkUrLoWEt+OgUE
-         BRVuBZEdNXXixyQB4UPregG40U7uEEFHmV9+Iu1y0zc8WACeeG+B2RAOsh572NTbeJ4R
-         W0tzsY+992lh+Prm1TFvPaaNen04/lWEcITljYLi08Ez677dgYOaRkv7zyY3SMhcujdB
-         J+GA==
+        bh=n3iDNItJ4Lz3V1LwXF4WemQbZXTolPWHI1Zc5aoPSAw=;
+        b=NUBdJkNPMB5zevwBsmqXBSIqpXFblnIWgx8uXBKYG4KHtBycX4dZ6kgPA/O5nsEEM+
+         q/faOPWs8avJhV5y+CtmMvaVswvtlz3R+QIbcv1dAkCfzlz363y0D/y/4jLEm9mEuM6f
+         Q1ftY1V7hANcGz6PpE+cwF2KUWWlUOyIgj0jb7YO32VCvHDp0PkKVwAITSxrRx2+eCa5
+         77BDfazTPO0puyB3toT6Q4V3aonqAp+PZCnGMpCGyPKVuMtOZeM7OU3oDajRVbascceK
+         tOMjgexWac6LxWDD0SCEC3sggI7qhGNQ3j5RLh68IlICmzRxmWi6WAPFwJDTbwmlDodX
+         B6mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796936306; x=1797541106;
+        d=1e100.net; s=20260707; t=1796936307; x=1797541107;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tjxSJqAOkIVhsbxkJFHAkZhDdrMZzSbXs9SMBi/QNd0=;
-        b=m+JnaaxA4F6tGDIQ34FieH/rwdehAmjidMAiXjWrwfeoOKjOhqRRuvCbWcGoJjXjR9
-         RpJSmUE3DJQL5TaPrp3QTGfhdKQ6mq2IuJyX2JQ//2ZcDOYu3bsrTKeErmc1uapHWHvl
-         ed8iSXfYMSR1JoukVrTWJ/aTyv3JrL9wr7f2gzigkWvYT5o4UKDbGQtCK5MGjvw03Mb/
-         FWE1oBHu0WP2CF8v4zV1s0yjJJXECoeYE0rk3WQwIOb3Qd/7wLkKzHZBJ5ILdqBIenhy
-         tELeZy1BRKYClmrffB+PHjWrULbwVx3EFM71P2XY05nHD8LFUMVXmN3lfnywdNd3yoZm
-         /VcQ==
-X-Gm-Message-State: AB4q+uFHLNkMVg1xVQuhSkKDQLmj0PnJnIkI6scIOg6+MmAPDRccuL4h
-	rjb+YvAu2TZkCHviiGDVestma65uomsph5O53g/f4dM4xmRiC3uLHTxHczWFbD6b
-X-Gm-Gg: AZFdTZflVGOyzeLjg0/h6lx5+5s0oAT5+lrWfzaF2NV9du//P/JOzkOLxRVHH0ympsx
-	Jkij6OnP9Yurwkw4joki4uA6G5sIpLm4COg5wn4wX9YtiFiUGvW95xg/Gu/ZQ3Yn6QqpivMJAyX
-	3/ncc7DycL3Z5+ggdbpCW17Oo4bjBNEBAs/aIC4SH9oHNvHga4aEjxZ48QnSdHfk5C2kTyg7H7S
-	RuMk1jHvLfds01uGZokprw2hkIV/yst5NWIRqWlSi5GLVFhq6l3AdR5VwREEhePKCg0dMrWkvAb
-	QNuThIosd8Af6uD7MRyiooACU+x8D+We1a6oY+TpB4m3jzOGSmLo+J0Xl3FVO90gtUf3ofqZHBf
-	kTMJZoqnrmLESn/tAZ/iNvym+/T7zkCh0wayWxGzCFU1GK9v11uU0EucVLC512YfaviuL6hFnSX
-	JBO+P5nr7RtLEDmUNi49bvFrmyJk8GWQpe+nE6qHsTXcBt9QnC3gMGxTjc04fXQNR0VmkeZPiBg
-	BaQU0n/ahCR2jTUHMb5cpZ7Fm2j3K0FXmtz9nL04zOlxh+qLhlyccGx0GjNzfOnmSY2RSUGkhPC
-	BAvQchUROEHnv91DJUoVgVU6cmBQGiBPMsDE91q2mkoDcHv0scp1fDkC1AsE/w==
-X-Received: by 2002:a17:906:7306:b0:c52:4e38:5a8 with SMTP id a640c23a62f3a-c55d11984dfmr26657766b.26.1796936305925;
-        Thu, 10 Dec 2026 12:58:25 -0800 (PST)
+        bh=n3iDNItJ4Lz3V1LwXF4WemQbZXTolPWHI1Zc5aoPSAw=;
+        b=gCoZ3PyZay43D4IasEcw+BilSFT75BTE+O+sDpqhhwz2B5rs4YZ8rJRJYcoX01H32m
+         dMx/tbQqWqKrq6XfCkxb/axi64FHi4wofplHxf3HPe4PpuxB6b5gFuc6/xbdkg+yYpb9
+         sqlaFIBoK+bZ/GF2958HchFY/NFD1qe6eUrl8sVD0LIYJTGMmYMx5I3xMzb6/K6Jtyw4
+         XJaJqM1TKPJAQ91QOO+JsX3yareDwDMwVCM8QwBsmF+VImkpVmO8QdAPyFy/rfzde8Wt
+         6J+Gc1uhD2vy/ro7X/7mgplWkx4kkeCbLK8P/wk4QTO3Y7YLo5UhXcJn5DjRmFWPs9ox
+         ADRg==
+X-Gm-Message-State: AB4q+uEz2+y+gfPMwUH/jxA7XapzfW8pwKUBPGTT4VxgXizpWrhAL9zc
+	dfpZRuMkzsKxfV3tLv8jIZ4NqRejwkEONNB6QAyqrlhHl4yUgoebDzD2rhGccZJB
+X-Gm-Gg: AZFdTZdAnPul6xAekVQLFehzOORMA1dnQ3+4yydj8odATxwmeW9WpjFePkeWRwhpqsr
+	npuVYZXXyrcBJ3BLaDimkOslSJ3K4JbgSfBquIXzo9GgU91j4wRNLsTZw3PJF4r942tgVDTHdAE
+	T1xAe+uzpJQnnycYHrLVISochGws1+uOoEwoaoQeDLtNp//gWYKGRTTxnSQHnnQa95b9ruaVhzG
+	rcyi6qS9GS3eNykW6P/OdQD/z+qYpczNkT9sWRlAKjgdANMq89qH2MqyeMEqLwSSe/1L9JuufeA
+	wTjIhtgTkpfOHqHQOIL8qzbIcGREq6bxzudi+RA5nVNGlq7EjJarIYcqAVI2L2PsuG4vaQabVr/
+	2KjBHyhAssRmsRLtZeCInaYbyisu4sgHz3PArin0KsFFdqV9SYylD4NCtbqlw2rc65fvpOJH/d9
+	uS/RIz547qilG+6JMQFsuRPx7WBX9Z8ws6XAqX75N8uNEapmONs8uKLLTB1vJMCuOu+d6NMbjLK
+	rI0haDE3AsUdE3ALHhnXe8kXje6+Dasp2ejUhRkcsmXRMs9AeUf3q/4/5StasSt7T22wbQWLpuq
+	KbEuF3Z5fnb4ZO8fCBpb+3I6l13Nea+EJj0ti/+2
+X-Received: by 2002:a17:907:3e0a:b0:c50:4983:5d8c with SMTP id a640c23a62f3a-c55d1183346mr31263266b.34.1796936306644;
+        Thu, 10 Dec 2026 12:58:26 -0800 (PST)
 Received: from kordpc.lan ([2a13:e746:396c:c60c::8f9])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950653sm12933166b.18.2026.12.10.12.58.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:58:25 -0800 (PST)
+        Thu, 10 Dec 2026 12:58:26 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -89,9 +89,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 1/2] net: bcm4908_enet: fail open() when the RX ring cannot be filled
-Date: Thu, 10 Dec 2026 21:58:21 +0100
-Message-ID: <20261210205822.701768-2-kudzo51@gmail.com>
+Subject: [PATCH net-next v2 2/2] net: bcm4908_enet: use netdev_alloc_frag() when open() fills the RX ring
+Date: Thu, 10 Dec 2026 21:58:22 +0100
+Message-ID: <20261210205822.701768-3-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210205822.701768-1-kudzo51@gmail.com>
 References: <20261210205822.701768-1-kudzo51@gmail.com>
@@ -106,44 +106,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bcm4908_enet_open() ignores the return value of bcm4908_enet_dma_init().
-When an RX buffer cannot be allocated or mapped, bcm4908_enet_dma_init()
-unmaps and frees the buffers it has already put in the ring and returns
-before bcm4908_enet_dma_ring_init(), but open() goes on. It enables the
-DMA and the RX channel with the descriptor base that
-bcm4908_enet_dma_reset() has just set to 0. The descriptors armed before
-the failure still hold the bus addresses of the freed buffers, and every
-slot of the ring is left without a buffer, so NAPI would pass NULL to
-build_skb() or skb_free_frag() for any descriptor it finds completed.
+bcm4908_enet_dma_alloc_rx_buf() allocates the RX buffers with
+napi_alloc_frag(), which takes them from a per-CPU cache meant for
+softirq context. NAPI calls it that way, but open() fills the whole ring
+through bcm4908_enet_dma_init() in process context with BH enabled, so
+a softirq that allocates from the same cache on the same CPU can
+interrupt an allocation. With lockdep, the lockdep_assert_in_softirq()
+of local_lock_nested_bh() in __napi_alloc_frag_align() also warns about
+such a call.
 
-Free the IRQs and return the error instead.
+Let the callers say whether they run in NAPI, and use netdev_alloc_frag()
+when open() fills the ring, as bcm63xx_enet does. Called from open(),
+netdev_alloc_frag() disables BH around each allocation.
 
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
+Suggested-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index f42ad45a47ea..21b228c197b1 100644
+index 21b228c197b1..124f15a5adaa 100644
 --- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
 +++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -528,7 +528,13 @@ static int bcm4908_enet_open(struct net_device *netdev)
+@@ -284,7 +284,7 @@ static void bcm4908_enet_dma_rx_desc_arm(struct bcm4908_enet *enet,
+ }
  
- 	bcm4908_enet_gmac_init(enet);
- 	bcm4908_enet_dma_reset(enet);
--	bcm4908_enet_dma_init(enet);
-+	err = bcm4908_enet_dma_init(enet);
-+	if (err) {
-+		if (enet->irq_tx > 0)
-+			free_irq(enet->irq_tx, enet);
-+		free_irq(netdev->irq, enet);
-+		return err;
-+	}
+ static int bcm4908_enet_dma_alloc_rx_buf(struct bcm4908_enet *enet,
+-					 unsigned int idx)
++					 unsigned int idx, bool napi_mode)
+ {
+ 	struct bcm4908_enet_dma_ring_slot *slot = &enet->rx_ring.slots[idx];
+ 	struct device *dev = enet->dev;
+@@ -292,7 +292,10 @@ static int bcm4908_enet_dma_alloc_rx_buf(struct bcm4908_enet *enet,
+ 	void *buf;
+ 	int err;
  
- 	enet_umac_set(enet, UMAC_CMD, CMD_TX_EN | CMD_RX_EN);
+-	buf = napi_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
++	if (napi_mode)
++		buf = napi_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
++	else
++		buf = netdev_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
+ 	if (!buf)
+ 		return -ENOMEM;
  
+@@ -377,7 +380,7 @@ static int bcm4908_enet_dma_init(struct bcm4908_enet *enet)
+ 	int i;
+ 
+ 	for (i = 0; i < rx_ring->length; i++) {
+-		err = bcm4908_enet_dma_alloc_rx_buf(enet, i);
++		err = bcm4908_enet_dma_alloc_rx_buf(enet, i, false);
+ 		if (err) {
+ 			dev_err(dev, "Failed to alloc RX buffer: %d\n", err);
+ 			bcm4908_enet_dma_uninit(enet);
+@@ -707,7 +710,9 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
+ 		slot = enet->rx_ring.slots[enet->rx_ring.read_idx];
+ 
+ 		/* Provide new buffer before unpinning the old one */
+-		err = bcm4908_enet_dma_alloc_rx_buf(enet, enet->rx_ring.read_idx);
++		err = bcm4908_enet_dma_alloc_rx_buf(enet,
++						    enet->rx_ring.read_idx,
++						    true);
+ 		if (err) {
+ 			/* Drop the frame and give its buffer back to the DMA */
+ 			bcm4908_enet_dma_rx_desc_arm(enet,
 -- 
 2.56.1
 
