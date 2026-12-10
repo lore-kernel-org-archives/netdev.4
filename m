@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861463;
-	b=LcbonVpqguj8v9zZnRicpkhH0FAV8n5RfVvPucll0CGrbypFRfAVk5Dvt9kHv3v3Jwts
-	 ta9vLNOMz463AjfXNyKegQ1wdzDeqgv/FaHk4+//fb6VWfDZoy45xYzobH2Wn8iTWKvbb
-	 QuH/FNYpqANoGvIMHLIlXUkacwBK0Yrh71c+t+IK8TjCCJKZX31w+gLRgvCk7Q0AyuJ8W
-	 4iItagXbEzR+OdYYqVhxrtefj8JIwxc+6/76g35TD49yFiv+SHesOuFOq+rIsWpzoZxPU
-	 Yire9TCIw0N7GS0RabEPHXC+41v2Wqo6FwzDmrhyWB2arZeWaRG9BnWVqBa4CbakFhQ==
+	t=1796861465;
+	b=UGgN17aJqgF7czs1971VNXAjy2sRHx4gvnKNVfqKF+bWkP5n2neKEuvPTyBcn+FSKE8s
+	 88wjvI4k8X/97sBGWzzZmDIPxK9II32aTzhH3JBODnU0uYnjTHLGjTMEKHFCb6KHbtQEe
+	 h9NgdvBhkBSd/pgOfI3ps2mU6QBICBsA9GfCLO2Ju0GWfFfxHZCaCckpESFlCAeS9tKTu
+	 V7K4O3dIHzBMq0S5q/REIr7bkGn6NdRufD+pPUzfapoLleuKtdKr6VmikGa+9nLA12Nlj
+	 Bb98QfTVKVuf6fHnvxgOrdsKBBI6nUDxThaAFuuND0RBRRwX45mggvqExBs5jNlTG0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861465;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=G4O7n5MS3VyIXAFPmbHC3E7EcuGcnP5GoiDq4tQoTd8=;
-	b=4FPIFCtP1C7Jfsn/HdPSTIFU4Qbrf9VplsL9fnkGUiJrYj0so38pdDP33PBkRX318Qm2
-	 pfpZY4LnQ/umaeOAulHhk8FWzQ8xvO0xApnk9D4tFBM+1je1lHBzlqnWWu9irtKKfWKfT
-	 EWqYOdFmkBV7Gy/wWLLdCHCS3K8q3zOzFUQ0BnckoiDSWzzc9BW/qxCd3SXgLVbCJkhlL
-	 0am5wHUERIHTa7VtefVFCBTgv8yXeU9ly8V/IsCTOfofNjO2vOIE6N0bmAjcBEWktVZVT
-	 SJh603JjHjdB09satL7XMZTdvCj8ljN+qlMjk7UZx/RFqSHnKyXuThQsdIr0hjrYmTg==
+	bh=c+LmboYUqMlneIlp2wJTxY9vPEwldmSIfrpzt2Gxpdw=;
+	b=mzy1DsLmO4BC8V5OaasQYY/jVhPx9d1D9DZefB9YD5VTZh5pvSt90/EdvckReiWe4uXl
+	 GTPo+aY6QwkypNCJXK+A+dwPtBw/OPq43cXtmRY++exfYzq1Md3qJK0uxNcf/Vxe9iO10
+	 KAAV/ADTI2CZCN7x0m9iPTZpnm9uOw2n0ADl3h1DrdABqEWVYqAQY7MU3uyJeJFGPtfi5
+	 oF9Hxod7d5wOyHOQN1jAJCsRfJVTf8TpPJTrBUL3SZGbUt4x+FTg9I/xEiTF98QKreDTZ
+	 77dLgKmeovft55Mr73jp7TFQZellb+bwt8GoFKBjCxzUHaHSwdxXMRuGOKjA995Ir2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5aZ2UVk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhmL2b+W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF532606A334;
-	Thu, 10 Dec 2026 00:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629FD606A33F;
+	Thu, 10 Dec 2026 00:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5aZ2UVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900401F00936;
-	Thu, 10 Dec 2026 00:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhmL2b+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43D6C1F00936;
+	Thu, 10 Dec 2026 00:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861463;
-	bh=G4O7n5MS3VyIXAFPmbHC3E7EcuGcnP5GoiDq4tQoTd8=;
+	s=k20260515; t=1796861465;
+	bh=c+LmboYUqMlneIlp2wJTxY9vPEwldmSIfrpzt2Gxpdw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z5aZ2UVkdK6sTHTrVA/C+5btIWFUo4p2ggYnSJwtF8DLc4g321YxVp0VmkJtZ+Upf
-	 N6ZUgi8d7j+i8U/gWjRjGM72WaK7jexX3pYFIFw7AiFavdl9IfMI0ETEDAeg9Bmg0E
-	 qbhG9ZtS+4RcTjiemiZU5L28GUfhKhGgPMSgv5o9awGJ2+G88CiYrLrxvr4fAyWyb6
-	 fN6G+nEkrvcSIYbm6a+9C7XE6q4e/C5F1MwniKeRhndKFAql4IEgXLTco7B8zbbXTR
-	 s0ioZ3vac2L9Re3ytUoh5CQkpIm+YHd7Oh9LGyGUkqGBsRPMNFlrU5u/+kKeU9rEER
-	 ZUnVrenmAmPsg==
-Subject: Re: [PATCH net-next v7 10/14] selftests: dpll: add pin frequency test
+	b=NhmL2b+WqGy4BnNzUkUhNh0NRIMeTL0FlFj7HML1FGi/jYS6evZ8O64WoB2qJaet5
+	 PehbsEmmsDCwF59gIOBRI8LllDbB2U2DYSRQY9o1Varj/vKnou2Y5KR3aAX4VPBxe8
+	 RlCJf+rbnBnPZRutqGW+xC+Kcg8X6OKcpWERZ2STZnokS6iem7wJ3lTixv2H0C/dqh
+	 aMjiUW0tizZCjL0uDrfxm8Nb4CxbQLPa6Whnp4o4Kc/FEFUNr/n28n+2BEGbZIwLUA
+	 x5um7w91RDDYFtfMH9smzFZ5Tx23xQLnMY8V/kyIhxmILAar7b+r8dwSStiulmL+Q3
+	 eEBVybNsgTtgQ==
+Subject:
+ Re: [PATCH net-next v7 13/14] selftests: dpll: add concurrency stress tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -49,11 +50,11 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:11:02 +0000
-Message-ID: <179686146207.3148.7786584475096319274@kernel.org>
-In-Reply-To: <20261207120849.1074905-11-poros@redhat.com>
-References: <20261207120849.1074905-11-poros@redhat.com>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 00:11:03 +0000
+Message-ID: <179686146381.3148.4397975251465755465@kernel.org>
+In-Reply-To: <20261207120849.1074905-14-poros@redhat.com>
+References: <20261207120849.1074905-14-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,153 +67,176 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] test_pin_frequency_set_get (dpll_features.sh:597-603) implements
-  the commit message's claim that 'the pins of zl3073x are left alone…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the zl3073x
-  driver reports a frequency set as successful when it programmed…
+- [Medium] In tools/testing/selftests/drivers/dpll/dpll_stress.sh,
+  delete_worker_devices() removes every configfs directory named…
+- [Low] cleanup() in tools/testing/selftests/drivers/dpll/dpll_stress.sh
+  checks a pid with pid_running() and then signals it with a separate…
 
 --
 
-selftests: dpll: add pin frequency test
+selftests: dpll: add concurrency stress tests
 
-This adds test_pin_frequency_set_get() to dpll_features.sh. The test picks
-a supported frequency other than the current one for a spare input pin,
-sets it, reads it back and restores the original value. It skips pins of
-zl3073x and of built-in drivers, and it adds a dpll_pin_set_frequency()
-helper to dpll_lib.sh.
+This adds stress tests that create and delete dpllsim devices from several
+worker subshells at the same time. It also adds a test that keeps several
+devices with many pins live and checks that each one shows up on netlink
+with all its pins. The parent reserves a clock-id range for each worker and
+removes anything a worker left behind by name, both at the end of the test
+and from the cleanup handler.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> index bbfbd6305fdb9..c2d6b5e9428d7 100755
-> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> index 46e6c3dc8f28b..cbbaf5dafea38 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
 
 [ ... ]
 
-> @@ -570,6 +571,177 @@ test_pin_state_transitions()
->  	log_test "DPLL pin state transitions"
->  }
+> @@ -38,18 +51,130 @@ untrack_device()
+
+[ ... ]
+
+>  cleanup()
+>  {
+>  	# A second signal must not abort the teardown half way.
+>  	trap '' INT TERM
 >  
-> +test_pin_frequency_set_get()
+> -	local dev
+> +	local pid dev base
+> +	local pids=() shell_jobs=()
+> +
+> +	# A worker forked right before the signal arrived may not be
+> +	# recorded yet, so the jobs of the shell are taken as well.
+> +	mapfile -t shell_jobs < <(jobs -p)
+> +	mapfile -t pids < <(printf '%s\n' "${BACKGROUND_PIDS[@]}" \
+> +				   "${shell_jobs[@]}" | grep . | sort -u)
+> +	# Only a process that is still a running child of this shell is
+> +	# signalled, see pid_running, a recorded pid may have been reused
+> +	# since its worker finished.
+> +	for pid in "${pids[@]}"; do
+> +		pid_running "$pid" && kill "$pid" 2>/dev/null
+> +	done
+
+[ ... ]
+
+> +	pids_gone "${pids[@]}"
+> +	for pid in "${pids[@]}"; do
+> +		pid_running "$pid" && kill -KILL "$pid" 2>/dev/null
+> +	done
+
+[Severity: Low]
+The comment above pid_running() says the check narrows the window but
+cannot close it. Can the check and the plain-pid kill still race here?
+
+Suppose a worker finishes its exit trap after pid_running() has returned 0.
+bash then reaps it from its SIGCHLD handler. If the kernel hands the pid to
+a new process before kill runs, the SIGTERM or SIGKILL, sent as root, goes
+to an unrelated process.
+
+The chance of this is very low, since reusing a pid that quickly requires
+the pid space to wrap.
+
+The workers are jobs of this shell, and cleanup() already uses jobs -p.
+Would signalling them by jobspec (kill %N) close the window instead of
+narrowing it?
+
+In that path, bash's kill_pid() blocks SIGCHLD around the job lookup and
+the kill. While it is blocked, a worker that has exited stays an unreaped
+zombie, so its pid cannot be reused. A job that is already gone fails with
+"no such job".
+
+[ ... ]
+
+> +test_concurrent_workers()
 > +{
 
 [ ... ]
 
-> +	# zl3073x lists the current frequency of a reference whether or not
-> +	# it can program it back, and reports the restore of one it cannot
-> +	# as done, the pin would be left at the target with no way back.
-> +	# Nothing in the dump tells such a pin beforehand, so the pins of
-> +	# that driver are left alone, and those of a driver that is built
-> +	# in, which reports the module name kernel and cannot be told from
-> +	# it.
-> +	case "$DPLL_MODULE_NAME" in
-> +	zl3073x|kernel)
-> +		log_test_skip "DPLL pin frequency set/get" \
-> +		    "the driver may not restore the frequency"
-> +		return
-> +		;;
-> +	esac
-
-[Severity: Low]
-Does this check look at the right module? DPLL_MODULE_NAME holds the
-module of the DPLL device under test, which comes from
-dpll_device_get_module "$DPLL_DEV_ID". The frequency set is not sent to
-that device's driver, though. It goes to the ops of the pin's owner:
-
-dpll_pin_freq_set()
-    ref = dpll_pin_own_dpll_ref_first(pin);
-
-drivers/dpll/dpll_core.c:dpll_pin_own_dpll_ref_first() {
-	xa_for_each(&pin->dpll_refs, i, ref) {
-		if (ref->dpll->module == pin->module &&
-		    ref->dpll->clock_id == pin->clock_id)
-			return ref;
-	}
-}
-
-PIN_TUNE_ID can be any spare input listed under the tested device, and
-that includes pins owned by another driver. ice already does this. It gets
-the external DPLL's fwnode pins (zl3073x on E825) with
-fwnode_dpll_pin_find() and registers them on its TSPLL and TXC DPLLs.
-
-With such an ice device under test, DPLL_MODULE_NAME is "ice" and the
-exclusion does not fire. The target and restore writes would then reach
-zl3073x_dpll_input_pin_frequency_set(). The "kernel" case has the same
-mismatch.
-
-Right now an unrelated check hides this. ice_dpll_tspll_in_ops and
-ice_dpll_txclk_ops have no prio_get, so pin_ranks_below_refs() returns 1
-and the test skips before it writes anything. A cross-registered zl3073x
-or built-in pin that does report a prio on the foreign device would still
-be retuned.
-
-The pin dump includes the pin's own module-name. Could the check use that
-value, so it matches the commit message's statement that "The pins of
-zl3073x are left alone altogether"?
-
-> +	pin_tune_spare "DPLL pin frequency set/get" || return
-
-[ ... ]
-
-> +	# A refused restore is taken like in the state test, the deferred
-> +	# one tries again. A driver may also report a restore as done
-> +	# without doing it, as zl3073x does for a frequency it cannot
-> +	# factorize back into a base and a multiplier, see above. The pin
-> +	# is left at the target then, which the readback reports and the
-> +	# interface cannot undo.
+> +	for _ in $(seq 1 "$STRESS_CONCURRENT_PROCS"); do
+> +		# Devices an earlier run left behind may hold clock-ids, the
+> +		# range moves past them as dpllsim_alloc_clock_id does for a
+> +		# single one. There are only so many, a free range comes.
+> +		while :; do
+> +			dpllsim_alloc_clock_id_range \
+> +				$((STRESS_WORKER_ITERATIONS + 1))
+> +			base=$DPLLSIM_CLOCK_ID
+> +			worker_names_free "$base" && break
+> +		done
+> +		WORKER_BASES+=("$base")
+> +		concurrent_worker "$base" &
+> +		BACKGROUND_PIDS+=($!)
+> +	done
+> +
+> +	for pid in "${BACKGROUND_PIDS[@]}"; do
+> +		wait "$pid" || failed=1
+> +	done
+> +	BACKGROUND_PIDS=()
+> +
+> +	check_err "$failed" "some concurrent workers failed"
+> +
+> +	# A worker whose devices could not all be removed stays recorded,
+> +	# so that the cleanup handler tries again.
+> +	for base in "${WORKER_BASES[@]}"; do
+> +		if ! delete_worker_devices "$base"; then
+> +			check_err 1 "cannot delete the devices of worker $base"
+> +			remaining+=("$base")
+> +		fi
+> +	done
+> +	WORKER_BASES=("${remaining[@]}")
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but the zl3073x behaviour
-described here looks like a driver regression. Should it be fixed in the
-driver rather than worked around in the test?
-zl3073x_dpll_input_pin_frequency_set() in drivers/dpll/zl3073x/dpll.c
-drops the return value of zl3073x_ref_freq_set():
+Could this sweep remove a dpllsim device that belongs to someone else?
 
-	/* Update frequency */
-	zl3073x_ref_freq_set(&ref, frequency);
+delete_worker_devices() deletes every $STRESS_DEV_PREFIX<base + i>, for i
+in 1..STRESS_WORKER_ITERATIONS, by name alone. The only ownership check is
+worker_names_free(), and the parent runs it once, before the fork.
 
-	/* Commit reference state */
-	return zl3073x_ref_state_set(zldev, ref_id, &ref);
+The sweep runs for every recorded base, even when all workers exited with
+status 0. In that case each worker has already created and removed every
+device in its range, so the sweep can only find a directory someone else
+created.
 
-The kernel-doc of zl3073x_ref_freq_set() says "Return: 0 on success, <0
-when frequency cannot be factorized". On failure it returns before it
-touches freq_base and freq_mult. zl3073x_ref_state_set() then finds no
-change in the state and returns 0. As a result, dpll_pin_freq_set()
-reports success and sends a change notification for a frequency the
-hardware never got.
+Suppose another root process creates st<base + i> after worker_names_free()
+has checked it. If the worker has not reached i yet, dpllsim_create_device()
+refuses the name:
 
-This path is reachable because zl3073x_pin_props_get() lists the
-probe-time current frequency without passing it through
-zl3073x_pin_check_freq():
+tools/testing/selftests/drivers/dpll/dpll_lib.sh:dpllsim_create_device() {
+    ...
+	# A directory of that name was left behind by something else and
+	# must never be recorded as a device of this run.
+	[ -e "$dev_path" ] && return 1
+    ...
+}
 
-	if (curr_freq) {
-		struct dpll_pin_frequency freq = DPLL_PIN_FREQUENCY(curr_freq);
+If the worker is already past i, nothing checks the name at all. In both
+cases delete_worker_devices() then calls dpllsim_delete_device() on that
+name. That undeploys the device, removes its pins and removes the
+directory.
 
-		ranges[j++] = freq;
-	}
+A base whose sweep fails stays in WORKER_BASES. cleanup() then sweeps it by
+name again at script exit, possibly much later.
 
-As a result, dpll_pin_is_freq_supported() accepts a current frequency X
-that cannot be factorized, for example one derived through an M/N ratio.
-If the pin is set to a fwnode frequency Y and then back to X, the call
-returns 0 but the pin stays at Y.
+This seems to go against the ownership rule the library sets up in this
+series. dpllsim_create_device() records a name only after its own mkdir
+succeeds. dpllsim_delete_device() clears DPLLSIM_CREATED_NAME so that a
+later cleanup does not remove a directory someone else has since created
+under that name.
 
-Would propagating the rc from zl3073x_ref_freq_set() avoid the need for
-an unversioned skip that covers zl3073x and every built-in driver?
+The commit message also says such a device is not to be "removed with the
+devices of the worker".
 
-Also, with the early module-name skip above, zl3073x can only reach this
-path through a pin cross-registered on another driver's device. Is the
-zl3073x example in this comment still accurate?
-
-> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
-> +		reason=${DPLL_LAST_ERR%%$'\n'*}
-> +		reason=${reason:+, $reason}
+Would it work to sweep only the workers that failed or were killed? Another
+option is to have each worker report back the names it created and could
+not remove.
 
 [ ... ]
 
