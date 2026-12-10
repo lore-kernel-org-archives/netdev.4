@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868018;
-	b=Kl1MCIb+egjgJFUuefMFHFmc7ZaBqsaMgT8Oxh/GbCaLiChhWi3Il9/jqU1RY7XDjG7q
-	 7jUFAReYqBq+4iw21bmfL2rbkI/lRRN1lYxAJklltY5/takgdLiaxDlu7slKHz+JZ7swd
-	 W9VFyeZWKwNG25znTU4nLxefVbF3zYuyJ3Yxeh8bhLIZEJr3DcblAOyiCh6yDOV55ai1y
-	 OzrTW7VmTO80ZEtcmjzK2W0/zqLygcgwx/rTK7mjm1AjLYeimZjYtt3qwutlUCAeclK6+
-	 3yZQFwPb6Y5istlUd2207N87xtswXrVzHub57Q7KTT1ZOR4pUC8MSuf+XX/wFAJcCxg==
+	t=1796868020;
+	b=IIkMXm/mcY3Ff9PDjxw7SMxmkaiPWiMgKP7gutalkI2hE++bpxJHeor3pugkBBmfMlSD
+	 vn9b+y7vdmgNaZUpRbGgSb/jqyohF7KUNcLZCkhKXrER4myI2iUdF8SpxPMCxgg4N+UKU
+	 JUD+NKXb1qLil9mMtVssXlq5/AgHP5zZY8PB1FPpgSisKLFkEoCQENkDrN2XVnVMQYu5k
+	 seiVmFTbbs20RYIzG5rkBVWiSlFDpMsPfyXpbhjbJ9R7yB+AZ14ksnOi44l0I/4F/I/uA
+	 8/N1nEleumSqqmcizEAgibji645nPP8URgVOYKQEnUK4hwpV8AEyZSPk9s/QciRq5hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868020;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=PDdtjMdOMNqjH3pzsAilQ3FpF9Ebx2Kam6MKC5faMEo=;
-	b=UHlNzigZekt/VMdSQSwRZrioL8iwpmls+5fLzm6aUc04Fv+KIlbZobAsAq3jvABijCxK
-	 e80mrwqtgcKjSmpxn9p//fwlIyQ2R+wBpAnsd4yZSQxkJzk4M9jyF5ty1NZ/B2E3nWp9n
-	 2keGXuT4tPe2LpOw3BAlyqPA1thLLH5hjlTffa9sDvtu0/PPxbByHmQMUkTXZ/72Mw2NO
-	 hFV1egsRERDs5y/V0ntjwDSPHudFYbRsMyxxhJyNi1RIhnRrOAg7zs84zhHCwDOEfEnbN
-	 1D1ezzhwjYtI+e9m2xTRXiWbUE+iGkJ7TONK3pzOkkSS71QIqDu0kPwhQo9H4ObQ7IQ==
+	bh=1vGUZlPQsoe8o2h8kLu5dBVzWzF6aIPy4wXYo0lb+Qs=;
+	b=vYtabEpOU6Kpocvt7/jIEod9d+Vcj2oHKKxFV3HmJhT/OZv7QDarMhSd0At08hC3kwqT
+	 MAYkkgDpJIqhRMbUOWI7IoVSxAkSldLAe7k6oa6INJow6xgLRU0VqdR499YMijZzAYMJx
+	 gaJqDThfk423Rei3fefwnuHg5oxRGZMMjJpoynEyRjSdMLBbvT3t6UZJqqgOLqBrc/Vrd
+	 9XtOTts8evp5qRU+FmBlQFudU6uhDhn6aupEMxHfBk0se4wdmFe9wmU+krvWMujXo4LU9
+	 s+CxLzQ+WmA2mDd+YTh24Ujw9s1cuwaC/aOBMFr97B3r+pVlb0ne5BGPLhNlhcjpM9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvbp+Zlw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQG3hqc5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96C2606A335
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 02:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D75D606A33E;
+	Thu, 10 Dec 2026 02:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvbp+Zlw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 726A21F0092B;
-	Thu, 10 Dec 2026 02:00:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQG3hqc5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E141B1F00A13;
+	Thu, 10 Dec 2026 02:00:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868018;
-	bh=PDdtjMdOMNqjH3pzsAilQ3FpF9Ebx2Kam6MKC5faMEo=;
+	s=k20260515; t=1796868019;
+	bh=1vGUZlPQsoe8o2h8kLu5dBVzWzF6aIPy4wXYo0lb+Qs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Dvbp+ZlwdEtzwJuDqkhQzh3FhU6xLx/jG6K3y0OqKCy8NTAjwi4GdgpYROFOEFVA6
-	 0dbLKFL7xHuVticZ/d448ncg7Vi4QE5ijrsnUg/KgXLT3sZM887iJ0IxjVo56kWsmR
-	 BdMvSKAPabmI1TTlrgnDao+cLiquDe5LxCbpzLCHnW9s0SndlK0pAKAL5Sdl/PFYh9
-	 UhFECfQ7fkuckvJ9blQe8gKdnn9Bu3nDeVjd5naUwBL3Yb1hOM7nG+72lrliTr9rxh
-	 dbJ/nBJUR77mXSbDrtlBgw/xtfhRVOh8x53zAq/HtRpYYzyT6t4YsbFE8YFSwmLwl5
-	 cClg7okoz7hrQ==
+	b=OQG3hqc5z3Ew9Y79yFy3+xjZ01rAy4S09UhIwDMU7MhuYNUwhJoODUxQS+Jg3QXWo
+	 FsQglUV5c+zcLQ+ND180B5fVjNoHzetdWgNVYKpI4IubbalaZCffO/Dfq2q4KZjBm9
+	 vm44SeR7cv/Kw18PPMUnRtVYh2o74W4TV0I0QDbBxApnvflFj1VQ0PLGwPkDKX5xC1
+	 cpfFcDQkixVCruCOn+hzM9H7r6WYwg4iqeM1zw7P+7gsJFzNKp4Ab5kGGXb6dXemsZ
+	 Fvn/3GupxY+0LYjH62cYJuei6OAUe8nHbRlXewQZCL3B2kJEmi1whSgZTh3stu7Mvl
+	 gxsOfiAJS3ZlA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A9E380AA52;
-	Thu, 10 Dec 2026 02:00:18 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BA7380AA52;
+	Thu, 10 Dec 2026 02:00:19 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,46 +54,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 0/2] tipc: reject invalid use cases in
- connection-oriented client/server communication
+Subject: Re: [PATCH net] sctp: use GFP_ATOMIC for ASCONF primitives
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686801689.2759726.12998415688092341377.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:00:16 +0000
-References: <20261207051503.97059-1-tung.quang.nguyen@est.tech>
-In-Reply-To: <20261207051503.97059-1-tung.quang.nguyen@est.tech>
-To: Tung Nguyen <tung.quang.nguyen@est.tech>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
- tipc-discussion@lists.sourceforge.net, willemb@google.com
+ <179686801839.2759726.9716642147563167835.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:00:18 +0000
+References: <179634185399.673697.10672277502364413487@skku.edu>
+In-Reply-To: <179634185399.673697.10672277502364413487@skku.edu>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, micchie@sfc.wide.ad.jp, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon,  7 Dec 2026 12:14:04 +0700 you wrote:
-> Patch 1 rejects implicit connection using service-range sent from a
-> connection-oriented socket to a connection-oriented server.
+On Fri,  4 Dec 2026 14:10:37 +0900 you wrote:
+> The auto-ASCONF address work queue invokes sctp_primitive_ASCONF() from its
+> timer while holding the address work queue and socket spinlocks.  The
+> generated primitive wrapper passes GFP_KERNEL to sctp_do_sm(), so transmit
+> allocation can enter reclaim from softirq context:
 > 
-> Patch 2 rejects SYN sent from a connection-oriented socket to a
-> connectionless server.
-> 
-> v3:
-> - Patch 1: Correct the patch title (SYN -> implicit connection). Correct step 2
->   in reproduction steps in changelog (remove "client that binds to service
->   range").
-> - Patch 2: Correct step 2 in production steps in changelog (remove "client that
->   binds to service address"). Replace msg_connected(hdr) with msg_is_syn(hdr)
->   and use msg_type(hdr) to get message type in while loop.
+>   BUG: sleeping function called from invalid context at
+>     include/linux/sched/mm.h:322
+>   Call Trace:
+>    <IRQ>
+>    __alloc_skb (net/core/skbuff.c:705)
+>    sctp_packet_transmit (net/sctp/output.c:604)
+>    sctp_outq_flush (net/sctp/outqueue.c:1177 net/sctp/outqueue.c:1225)
+>    sctp_do_sm (net/sctp/sm_sideeffect.c:1826 net/sctp/sm_sideeffect.c:1211)
+>    sctp_primitive_ASCONF (net/sctp/primitive.c:198)
+>    sctp_send_asconf_add_ip (net/sctp/socket.c:695)
+>    sctp_addr_wq_timeout_handler (net/sctp/protocol.c:648)
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3,1/2] tipc: reject implicit connection using service-range sent from connection-oriented socket
-    https://git.kernel.org/netdev/net/c/c6a428a9770d
-  - [net,v3,2/2] tipc: reject SYN sent from a connection-oriented socket to a datagram server
-    https://git.kernel.org/netdev/net/c/9cb17d13b7c6
+  - [net] sctp: use GFP_ATOMIC for ASCONF primitives
+    https://git.kernel.org/netdev/net/c/c6200c8035ef
 
 You are awesome, thank you!
 -- 
