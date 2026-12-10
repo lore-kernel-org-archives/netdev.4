@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906086;
-	b=rdL4lAcnK1ZNcKm9puMnZn8rBH07OyYsCLnmj843sjG3rG2yLVKMHAWBbdwNrZ30jFqb
-	 s9ROWg5Cv/wyEX0vK9FRBpiEZmZKBB2IC0fGnBpda/5dhgzHt/HcntKJrcNDfMIUBZZ4c
-	 Tgro5aq7XekGvyq/LXwT46PlhzIqAbIwDu6r0/OfJZw1KoYsB9WLZtgaqThaQHvst/viu
-	 MIr6oC80VotgMkxTNulSNX3gO/frzhmfc1T9dlfWsfjej7qsfWqxctcdehtaJbLZ/Anym
-	 7wOy3ENEiDNsFBxrr8EdmfAHWgBzr16cwRqTCw55FMVLMRZBlKl6FbmhHoDy2MH1YUQ==
+	t=1796906093;
+	b=zA44OCPgZBQMpNVQ4lg3ATqoaMDes4ldZh5vLHcnBuNKl6wG+h1KTHesCxYQQ9QUwuzK
+	 6d6urKSnwhfB6Gt0xpVEmwJyjJAHxyilNVg5gsD+Wh5NP6VQR0htSthZKW0WiDZYfQl9j
+	 KbngqTTZ/tv9V+XOi1+Q44Xr0c6vteJFMXE1sOjM06Bo4QDoOKe5QLhm+zEMlZnNAN2C5
+	 obx/hJx1k4MOYUDEg1SSRsplepFXpZ5gxTWeCG4rCdVd9g8ohdMGlMmjK3N3ddXeuTkpg
+	 5W0ww9gL8n0AfHDmpoVXGkUUP2WzAk42gDj6sfVdoScVATEbh17jWrbLrzw6y6DWnog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YJly5nuHoehIX2ktUz54lir/LGQP6vzB7Ejs3eDKQdY=;
-	b=X2QGLhjQNTmArGd69wqkIptcMrgVZOlhxjRvDvMuXS94s6oUpdQUaIW5Tf9pnlUZ3av+
-	 sbKx5jfsgTheaybv0L06jUk9gWK1mHpOpJu/jHz64tGxqsIqSrI91tIUM9GzRem0H9fnU
-	 HaCJ5xxpXhp4XrV1K8mX+BmpqgwTJogBK30V03sbPJR9QUsghGMy1Ofd0FcX0qFg0R2w3
-	 HMUlW0vdI9lh7ZK8RsfqX1rjvlMzueN5xEFLNO5+Cfm2RUh+4ot/q9Plqtko3bJ7KXTLA
-	 9xtYyhdVXQi21hDl9MGQ93vWgB2vIT1ZJciT2ax2Hifymm4hKdgqbwBekn3Xt4GsIqg==
+	bh=Pfq7TammJwitpE4HnZjxhbja9CPfevjiMD1PpZebSn8=;
+	b=cd/3DNw7p+2RKRR4LVJ7CuHo7+901aLwdfOdCeR7W+wxFtA/wZ8j081mFfC+j9FXtZ08
+	 KD20PTEUK9tSPy0IrCALfW2ycXaISHiRLYV8tFzkHXS5x01uNMA9EfF0W1zO3ny4Af9sz
+	 cISVStS3Q+BTnX8nYjkzv1sgxEcQ4L6nm+NdiAmUaOJJGq5YpuquyG1aH0Qit88dUptVD
+	 bfbi0SmivKi3692AmPqDIJT72/RK+M4mKyRJ5vw3yvB3C+AVTdEWtcjogqY+kY02Que+4
+	 PX5xJoSjBzfH8a/cj48HfVy7PTpRHHeLCEqn6+skcr3a3pGliZELIXSO0oXI/WBDVNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T4Hv/gUc";
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ngdxk5OH;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07DF606A325
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07DF606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB032606A325
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 12:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB032606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T4Hv/gUc
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04bea9a93so5681165ad.3
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 04:34:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ngdxk5OH
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0918f9e6cso9665455ad.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 04:34:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906085; x=1797510885; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796906092; x=1797510892; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YJly5nuHoehIX2ktUz54lir/LGQP6vzB7Ejs3eDKQdY=;
-        b=T4Hv/gUcD6t7kjqA5IJvA3RG00RGyzJY8+mJIvDNRUu2Ug8NAhVhcXLYDzi5sm2oGi
-         BKzmXBEQHmPUP7Ez2KMDc+kAMm/QVpus9zGRtF52Vc0LW7jC/vcX3mYMhGUsr4D64J6x
-         x3uBxHxk+Y/0bXqaEC8Ko4TB3U+59QfhYXTmIhysL7erMRlu6NAVxHbGldxKYWfflWzT
-         vj4WEZ1WBhdu/H9rHMZReRKUfyzVnilP1LhiuZYBTAb4gPPeDfKBHgZf7XCULOpTtuhb
-         HpY1wCCmBMNuhp89AodOp0nSlegWy8T9R4oo1ijdBh64JHYxCW+4WZrHATMWWp20swgy
-         Tk8g==
+        bh=Pfq7TammJwitpE4HnZjxhbja9CPfevjiMD1PpZebSn8=;
+        b=Ngdxk5OHwBwRQT5/E5DzAjlZcDmNtXzi8Xz4Yo7hygkBqPpugDXJ9XIHJMAArVS6yi
+         MMlW9c6jQLkHwl7sbrpneK2dIJ+eauT9MLr0l0gBRkdjABmxmmXFMbJ+pf2peN0edADx
+         jiETpYkbcE085rwFnSlhb5ik1haS3HGPnAhV4cZeBSzE7RRC45+Cg8tcRt31GTUxl2Kj
+         2lJCUNlNTU88Tdoxtg8M5D8TUCKEvmld2ZvggzSErh/K5JwIHjaDES3hgBSTcbuRWeON
+         iNswxcVkVkKywPuNjqsr0UjfT46leG7PrmcvDGAgUb3daVX2UXri0M2hkx6IwkKoprNV
+         1alw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906085; x=1797510885;
+        d=1e100.net; s=20260707; t=1796906092; x=1797510892;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YJly5nuHoehIX2ktUz54lir/LGQP6vzB7Ejs3eDKQdY=;
-        b=iCO7Xii/Lu2zmTiM7gjqScYM9taWqvOrJMojimUxmwTNNGe75GS5G8JiUZ09sN/UOC
-         mAOP4vAOM2sTyaI6wLSA1xdI8ppcE9imEDankZ1qTOl2Cb6Qwai+0R2SvVQkZggYka1r
-         H9aFn7X+kvZjheB4KgsSaafTWSsD6tZq6CLfqaOeXDZm/SLwjbY2+uIpEhNLl0j+A7VG
-         BbKtyY0gGhezkwof7JO6kyHAR4fKh+PAJ+8vjV5z6xrBeg9DTa7XzZFQzXZEg3e/+2CB
-         CGJtEbo4I1NJKIfaHSORXkTCZqqeZ7TC73ogPXsUIrCvYKeO0utcGtlFelOHi7o+Gt1Z
-         5mOA==
-X-Gm-Message-State: AB4q+uEcO2Vmg8Symapbv99V16VVakhDMPAZKu2QxfddEAcn07zUm6MI
-	U5979b4tZtIB/9gh6PHncRDGgYdS7n0ww6QADO5QWMOBak9uRm5LLVp5
-X-Gm-Gg: AZFdTZfwQiHBIkPOKBy46u2MsYF2InRqmny9Cj1iIxk1M+GI9LWOsY03PkfD2QVotSA
-	jiuwRqqUEe8/rfBnQKwej0JAD+LD6qXxmIetw4zUtuaegqjsEUBTMDmWmS6yoNJH2fo4QmGb1Vt
-	CK5BKXDaQEbwPtnCSJnAJ/aoSKgVdNVJNJ64oRc1rSnP/NjnYclEyFkH7PUZ7qHDMVH2N2c2a8u
-	JGnmyVE9faBM7WmUAtPsV4vpx6LEeEd+YIUoLOyq65sTUAQAlOCZxJ9fCQ6SRvV+Kc3dVHKAW9K
-	TqvTtsiK1HHVT7ofhup/Dx5qNY12y8Xg4OWpPE9vPnwIfJjIvp4qpHaHLISxf8iwk2X4kXUBz7e
-	OVgnDDcwHcZrxoULnth6uS+GDDyiNn7WYjJkFNsikXa0VILqCvknw7jDf3i+wmxe7p2xwpJ+/Pw
-	v7OFxdNLg3ycm3VJXt5OJocwwV4Xd0NMsSM72U89+NnfBKrY2rFLEjg1d/qVQVGhbjMxpfB0eZr
-	4tiwiqixpge1csuxQIIeuAzlHHUWgNuFeDRGPvBnXRyQFQQXb/Fism9crWxU+qvtuPBmq6ERE8f
-	USwu4tJOtG+ibOH2EWlKfwx4uhHT
-X-Received: by 2002:a17:903:1ac3:b0:2ea:41ad:e310 with SMTP id d9443c01a7336-2f42c53b6ffmr66467485ad.46.1796906085041;
-        Thu, 10 Dec 2026 04:34:45 -0800 (PST)
+        bh=Pfq7TammJwitpE4HnZjxhbja9CPfevjiMD1PpZebSn8=;
+        b=XzIEfY5zRkI7eqpshxDc0M55g5rjap5G+P0Oss4cKjn17H+0CFXZEYgZ2aTz+OFPRi
+         f4O/v9LcwOPxRPwtTmAzjiEJ1EvQGXqyjggWffpRqFk0mZb5uKvUPD9XQguWepyMp4T0
+         DpzCTgbiyY0cm2jJRLkA2IALhktcduj8BSCJj3eu0AqEQqtC/WTBb05KDPm4XtrMGGED
+         ZMcxt07LCvamyvWCsky8sbtRTgyegz3wKO6hCYNRvN4XjveePwBQy8gL+FdUWTFJs2JY
+         1NnCNoyVdn/Tkiquo4REt7XN39IPKv/g4jbOh8QREs+Ms87TEFOeKBMqylt5WuLccNu5
+         /l6w==
+X-Gm-Message-State: AB4q+uFEzWFZki1brspaLn6/XOTBnw6Vq4rfvDs1zLceFu05jQiu8UXg
+	W16HngYBUDIsfwwEyxJX9w6eAO35fnwE138oSN0JzH/8F13gaJXk8RQB
+X-Gm-Gg: AZFdTZdd5991pJ+x642UaFpy1dXrr4/Q8QVNuenc/hxuxtO4N2wBSc0dUQlsHGgNglx
+	WSUl+X7Y6GxjEoxy054ofnN4BFrkWtL5JQard2BMhhh/smfDP/FI/yfpa35OdYkPAIGMZVFHo2M
+	9649eRDCZODHoS+Xm02JcWpuz7WfiGeiaIFQanLkr2462H7oUbwp930V85HXqeYE1iweWlXfJ55
+	tnf1hfPUR70ZaYJJ4BijrTerEvXtrsGBz7Q71S+DcBhCwgF56DLfK9Lh17fGgq9DJ+T4G15SJir
+	SDlHFIt4eDjT9XOw4BTIdTyVFC9+q8Vfpy2QzWZ0u0lPXJHMcRUv67uxGw+eBcEpYLYcgDtz7Xd
+	YKsP4gy7/5LCRFo33BHeQN9ZW5DRw3MVC0/bh81uJ7yiX8vHEmoQ1ACsmegArDUrfHl4Uvgzi1v
+	w82L/g51F39ljGerdr0Kbso1eOQjIPckUkwLYlL98Lqx9ymRqinKMUAN6ZBFIRPC5qRmmw8jYeF
+	khD/JxaZ3x/y46ZCpd7jJVzNo3bDe2Xq8PKezFhqw5D6p4rMJfG5qM8H+noJcdX6SnQe2JhbyUR
+	kHdI6xQSOzRWDQyrAzsZpYEYaHkz
+X-Received: by 2002:a17:902:e943:b0:2f1:8fcd:80d5 with SMTP id d9443c01a7336-2f42c34ab0bmr56071415ad.2.1796906092176;
+        Thu, 10 Dec 2026 04:34:52 -0800 (PST)
 Received: from server227.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b585bsm39257835ad.22.2026.12.10.04.34.38
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b585bsm39257835ad.22.2026.12.10.04.34.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:34:44 -0800 (PST)
+        Thu, 10 Dec 2026 04:34:51 -0800 (PST)
 From: Zxyan Zhu <zxyan0222@gmail.com>
 To: Richard Cochran <richardcochran@gmail.com>,
 	Thomas Gleixner <tglx@kernel.org>,
@@ -104,9 +104,9 @@ Cc: netdev@vger.kernel.org,
 	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
 	Huacai Chen <chenhuacai@kernel.org>,
 	Zxyan Zhu <zxyan0222@gmail.com>
-Subject: [RFC net-next 2/3] net: stmmac: add a generic cross-timestamp fallback for PHC mmap
-Date: Thu, 10 Dec 2026 20:34:20 +0800
-Message-Id: <20261210123421.2340826-3-zxyan0222@gmail.com>
+Subject: [RFC net-next 3/3] ptp: document PHC mmap and add a selftest
+Date: Thu, 10 Dec 2026 20:34:21 +0800
+Message-Id: <20261210123421.2340826-4-zxyan0222@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210123421.2340826-1-zxyan0222@gmail.com>
 References: <20261210123421.2340826-1-zxyan0222@gmail.com>
@@ -121,141 +121,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the platform glue does not provide a cross-timestamp callback,
-stmmac exposes none and the PHC shared-memory page cannot be refreshed.
-Add a generic software fallback that samples the PHC (STSR/STNSR) and
-the monotonic system counter together via ktime_get_snapshot_id(),
-averaging two counter reads around the PHC read, so it works on any
-architecture.  The shared-memory mmap is then opted into per-platform
-via the STMMAC_FLAG_PTP_MMAP flag; the PTP core validates the system
-counter before publishing the page.
+Document the shared-memory mmap interface in ptp.rst and add a selftest
+that maps /dev/ptp_mmapN, interpolates the PHC time via the system
+counter (cntvct_el0 on arm64, TSC on x86), and checks it is non-zero
+and monotonic.
 
 Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
 ---
- .../net/ethernet/stmicro/stmmac/stmmac_ptp.c  | 74 ++++++++++++++++++-
- include/linux/stmmac.h                        |  1 +
- 2 files changed, 72 insertions(+), 3 deletions(-)
+ Documentation/driver-api/ptp.rst            |  21 +++
+ tools/testing/selftests/ptp/Makefile        |   2 +-
+ tools/testing/selftests/ptp/phc_mmap_test.c | 148 ++++++++++++++++++++
+ 3 files changed, 170 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/ptp/phc_mmap_test.c
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-index 062fd26eded5..147825c30f9c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-@@ -11,6 +11,9 @@
- #include "stmmac_est.h"
- #include "stmmac_ptp.h"
+diff --git a/Documentation/driver-api/ptp.rst b/Documentation/driver-api/ptp.rst
+index 5e033c3b11b3..96ac51f7e1cc 100644
+--- a/Documentation/driver-api/ptp.rst
++++ b/Documentation/driver-api/ptp.rst
+@@ -26,6 +26,27 @@ PTP hardware clock infrastructure for Linux
+     - Low Pass Filter (LPF) access from user space
+     - Synchronization of the Linux system time via the PPS subsystem
  
-+#include <linux/timekeeping.h>
++PTP clock shared-memory mmap
++============================
++
++   When a PTP clock driver sets the ``has_mmap`` flag in its
++   ``ptp_clock_info`` and implements a cross-timestamp callback
++   (``getcrosststamp``), the PTP core additionally exposes a read-only
++   miscdevice (``/dev/ptp_mmapN``) for that clock.  Its single page is
++   laid out as ``struct phc_mmap_abi`` (see
++   ``include/uapi/linux/phc_mmap.h``) and is refreshed periodically
++   by the kernel.
++
++   Userspace maps the page with ``mmap()`` and reads the PHC time
++   without a system call, interpolating the last refreshed
++   ``counter_value``/``time_sec`` pair up to "now" via the system
++   clocksource counter (``cntvct_el0`` on arm64, the TSC on x86_64).
++
++   This is intended for applications that need a low-latency,
++   zero-syscall PHC timestamp; the trade-off is a small interpolation
++   error, bounded by the refresh period and the drift between the CPU
++   counter and the PHC.
++
+ PTP hardware clock kernel API
+ =============================
+ 
+diff --git a/tools/testing/selftests/ptp/Makefile b/tools/testing/selftests/ptp/Makefile
+index 8f57f88ecadd..2c3764aa3fe7 100644
+--- a/tools/testing/selftests/ptp/Makefile
++++ b/tools/testing/selftests/ptp/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ CFLAGS += $(KHDR_INCLUDES)
+-TEST_GEN_PROGS := testptp
++TEST_GEN_PROGS := testptp phc_mmap_test
+ LDLIBS += -lrt
+ TEST_PROGS = phc.sh
+ 
+diff --git a/tools/testing/selftests/ptp/phc_mmap_test.c b/tools/testing/selftests/ptp/phc_mmap_test.c
+new file mode 100644
+index 000000000000..963fae0dc897
+--- /dev/null
++++ b/tools/testing/selftests/ptp/phc_mmap_test.c
+@@ -0,0 +1,148 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * PHC shared-memory mmap test.
++ *
++ * Maps the phc_mmap_abi page exposed by a PTP hardware clock and reads the PHC
++ * time without a system call, interpolating via the CPU counter.  Verifies the
++ * read time is non-zero and monotonic non-decreasing.
++ *
++ * Usage: phc_mmap_test <device> [count]
++ *   <device>  e.g. /dev/ptp_mmap0
++ */
++#include <errno.h>
++#include <endian.h>
++#include <fcntl.h>
++#include <inttypes.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
 +#include <linux/phc_mmap.h>
 +
- #define PTP_SAFE_TIME_OFFSET_NS	500000
- 
- /**
-@@ -247,6 +250,51 @@ static int stmmac_enable(struct ptp_clock_info *ptp,
- 	return ret;
- }
- 
-+/**
-+ * stmmac_crosststamp - read PHC and system counter simultaneously
-+ * @device: current device (PHC) time, filled on return
-+ * @system: system counter value read synchronously
-+ * @ctx: context (struct stmmac_priv *)
-+ *
-+ * Samples the PHC (STSR/STNSR) and the system monotonic clocksource counter
-+ * together, averaging two counter reads around the PHC read so the returned
-+ * counter value is aligned with the PHC sample instant.  Uses the generic
-+ * ktime_get_snapshot_id() so it works on any architecture.
++#define NSEC_PER_SEC 1000000000ULL
++
++/*
++ * Read the system counter used for interpolation.  The counter to read is
++ * determined by the architecture: cntvct_el0 on arm64, the TSC on x86_64.
 + */
-+static int stmmac_crosststamp(ktime_t *device,
-+			      struct system_counterval_t *system,
-+			      void *ctx)
++static inline uint64_t read_counter(void)
 +{
-+	struct stmmac_priv *priv = (struct stmmac_priv *)ctx;
-+	struct system_time_snapshot snap_before, snap_after;
-+	unsigned long flags;
-+	u64 ns = 0;
++#ifdef __aarch64__
++	uint64_t v;
 +
-+	/* The refresh timer stays armed across suspend, but the PTP block
-+	 * is unclocked once the device is detached; bail out instead of
-+	 * reading gated registers.
-+	 */
-+	if (!netif_device_present(priv->dev))
-+		return -ENODEV;
++	asm volatile("mrs %0, cntvct_el0" : "=r"(v));
++	return v;
++#elif defined(__x86_64__)
++	uint32_t lo, hi;
 +
-+	read_lock_irqsave(&priv->ptp_lock, flags);
-+	ktime_get_snapshot_id(CLOCK_MONOTONIC, &snap_before);
-+	stmmac_get_systime(priv, priv->ptpaddr, &ns, NULL);
-+	ktime_get_snapshot_id(CLOCK_MONOTONIC, &snap_after);
-+	read_unlock_irqrestore(&priv->ptp_lock, flags);
-+
-+	if (!snap_before.valid || !snap_after.valid)
-+		return -ENODEV;
-+
-+	*device = ns_to_ktime(ns);
-+	system->cycles = snap_before.cycles +
-+			 (snap_after.cycles - snap_before.cycles) / 2;
-+	system->cs_id = snap_before.cs_id;
-+	system->use_nsecs = false;
-+
++	asm volatile("rdtsc" : "=a"(lo), "=d"(hi));
++	return ((uint64_t)hi << 32) | lo;
++#else
 +	return 0;
++#endif
 +}
 +
- /**
-  * stmmac_get_syncdevicetime
-  * @device: current device time
-@@ -269,9 +317,19 @@ static int stmmac_getcrosststamp(struct ptp_clock_info *ptp,
- {
- 	struct stmmac_priv *priv =
- 		container_of(ptp, struct stmmac_priv, ptp_clock_ops);
-+	struct system_time_snapshot snap;
++/*
++ * Read the PHC time (ns) from the shared phc_mmap_abi page, interpolating the
++ * stale counter/time pair up to "now" using the system counter.
++ */
++static uint64_t read_phc_ns(struct phc_mmap_abi *abi)
++{
++	uint32_t seq0, seq1;
++	uint64_t counter_value, time_sec, time_frac_sec;
++	uint64_t period_frac, sec_hi, frac_lo, nsec;
++	uint8_t period_shift;
++	uint64_t delta, cur_counter;
++	unsigned __int128 pfx;
 +
-+	/* A snapshot taken before the device read serves as the history
-+	 * reference for interpolation.  It must be taken with the clock the
-+	 * caller requested (xtstamp->clock_id), otherwise the framework
-+	 * would interpolate the requested clock against a monotonic value.
-+	 */
-+	ktime_get_snapshot_id(xtstamp->clock_id, &snap);
-+	if (!snap.valid)
-+		return -ENODEV;
- 
- 	return get_device_system_crosststamp(stmmac_get_syncdevicetime,
--					     priv, NULL, xtstamp);
-+					     priv, &snap, xtstamp);
- }
- 
- /* structure describing a PTP hardware clock */
-@@ -346,8 +404,18 @@ void stmmac_ptp_register(struct stmmac_priv *priv)
- 	if (priv->plat->ptp_max_adj)
- 		priv->ptp_clock_ops.max_adj = priv->plat->ptp_max_adj;
- 
--	if (priv->plat->crosststamp)
--		priv->ptp_clock_ops.getcrosststamp = stmmac_getcrosststamp;
-+	/* Fall back to a softirq-safe software cross-timestamp when the glue
-+	 * does not provide one.
-+	 */
-+	if (!priv->plat->crosststamp)
-+		priv->plat->crosststamp = stmmac_crosststamp;
-+	priv->ptp_clock_ops.getcrosststamp = stmmac_getcrosststamp;
++	do {
++		seq0 = __atomic_load_n(&abi->seq_count, __ATOMIC_ACQUIRE) & ~1u;
++		counter_value = le64toh(__atomic_load_n(&abi->counter_value,
++						       __ATOMIC_RELAXED));
++		time_sec = le64toh(__atomic_load_n(&abi->time_sec,
++						   __ATOMIC_RELAXED));
++		time_frac_sec = le64toh(__atomic_load_n(&abi->time_frac_sec,
++							__ATOMIC_RELAXED));
++		period_frac = le64toh(__atomic_load_n(&abi->counter_period_frac_sec,
++						      __ATOMIC_RELAXED));
++		period_shift = __atomic_load_n(&abi->counter_period_shift,
++					       __ATOMIC_RELAXED);
++		seq1 = __atomic_load_n(&abi->seq_count, __ATOMIC_ACQUIRE);
++	} while (seq0 != seq1);
 +
-+	/* The shared-memory mmap is an explicit platform opt-in; the PTP core
-+	 * decides whether the system counter can back it.
++	cur_counter = read_counter();
++	delta = (cur_counter >= counter_value) ?
++		cur_counter - counter_value : 0;
++
++	/*
++	 * Interpolate: seconds since the snapshot = delta * period_frac >> shift,
++	 * held as a 128-bit fixed point (high 64 bits = seconds, low 64 bits =
++	 * fraction of a second in units of 1/2^64).
 +	 */
-+	if (priv->plat->flags & STMMAC_FLAG_PTP_MMAP)
-+		priv->ptp_clock_ops.has_mmap = true;
- 
- 	mutex_init(&priv->aux_ts_lock);
- 
-diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-index a67f1f71eb28..d08332e28eab 100644
---- a/include/linux/stmmac.h
-+++ b/include/linux/stmmac.h
-@@ -211,6 +211,7 @@ enum dwmac_core_type {
- #define STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY	BIT(14)
- #define STMMAC_FLAG_KEEP_PREAMBLE_BEFORE_SFD	BIT(15)
- #define STMMAC_FLAG_SERDES_SUPPORTS_2500M	BIT(16)
-+#define STMMAC_FLAG_PTP_MMAP			BIT(17)
- 
- struct mac_device_info;
- 
++	pfx = (unsigned __int128)delta * period_frac;
++	pfx >>= period_shift;
++	pfx += time_frac_sec;
++	sec_hi = pfx >> 64;
++	frac_lo = (uint64_t)pfx;
++	nsec = (uint64_t)(((unsigned __int128)frac_lo * NSEC_PER_SEC) >> 64);
++
++	return (time_sec + sec_hi) * NSEC_PER_SEC + nsec;
++}
++
++int main(int argc, char **argv)
++{
++	struct phc_mmap_abi *abi;
++	const char *dev;
++	long count = 1000;
++	long i;
++	uint64_t prev, cur;
++	int fd;
++	int violations = 0, zero_reads = 0;
++
++	if (argc < 2) {
++		fprintf(stderr, "Usage: %s <device> [count]\n", argv[0]);
++		return 1;
++	}
++	dev = argv[1];
++	if (argc >= 3)
++		count = strtol(argv[2], NULL, 10);
++	if (count <= 0)
++		count = 1000;
++
++	fd = open(dev, O_RDONLY);
++	if (fd < 0) {
++		perror("open");
++		return 1;
++	}
++
++	abi = mmap(NULL, getpagesize(), PROT_READ, MAP_SHARED, fd, 0);
++	if (abi == MAP_FAILED) {
++		perror("mmap");
++		close(fd);
++		return 1;
++	}
++
++	prev = read_phc_ns(abi);
++	for (i = 0; i < count; i++) {
++		cur = read_phc_ns(abi);
++		if (cur == 0)
++			zero_reads++;
++		if (cur < prev)
++			violations++;
++		prev = cur;
++	}
++
++	printf("device    : %s\n", dev);
++	printf("samples   : %ld\n", count);
++	printf("last      : %" PRIu64 " ns\n", prev);
++	printf("zero reads: %d\n", zero_reads);
++	printf("violations: %d\n", violations);
++
++	munmap(abi, getpagesize());
++	close(fd);
++
++	return (zero_reads || violations) ? 1 : 0;
++}
 -- 
 2.34.1
 
