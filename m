@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878491;
-	b=wU0M6m+XNRPR7ctKSwaY/zFT9Ll3/yw6Rz+jZO8QBUtozgjCNp2jjYTpOGhiqIdYCZ2n
-	 xJeA6i1N5VfQYS7NxphNByxf4OjCys6k6yxxgNNVW9XbBtGMkVOGi4nJbNZXmpvvU+m5Y
-	 ehpPDyZkf+fmVrCokRVJMPOnEWuWHVmYsh3Sm/yxaW7xKta4Xdy9rQK8yZKVOabJUljQB
-	 pYNqPiFenc9Kx0CeAaHd7FKLPCzJMlxQm06H3LVB85P5vItraq2dDcOkbzm11T/RocUiC
-	 OvSYbqL3dur09bnD9z7RMyKuFEU4Mh5kunQz4LDp3CzdSQiBnTpqHsdpAN7oeWhxw9Q==
+	t=1796878855;
+	b=VstarV8tsNJPtTRmcIjPQh47JGETH6jLI0PHmbaVzeBU4oK8kRgSWdUhaOFDe8JUzTc/
+	 mCArC3SNqT53cfHHLCiqes7SH44zrY8sD3n6yy4qzstOi0/Un1X5tFkHYI79rYJ7HiC1h
+	 +PFRf63MmW4JzNeslwYKjwi6oBtBIFCNV+UV0BYinsR+gGiQmelV8OcT5zORwfC9sWNNA
+	 Avn+oBwf9qQFyrKcIMb6PjnyAGKdNJIE2Kfa40njmgZMXxP2q6IsJRgDb2jAXmlapCwto
+	 Y3VJwR3oGc0u8EYWEUGRTjtcBAPfUBXtuEMDYWFPgT69/TKIogAlWdpK/nI0ofN4s2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878491;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=22jMhUiBTZHw40Ev36IB3IoLerfHv6j7ZuyuRNezhxU=;
-	b=zWKNEQ5VwJ9P/xxPXzCzy9J1M5pcjnBFwVTDioFhC0Zya3mVBJWrLKkCh5lcFlyqHRPN
-	 w0wr5EXu24DXkYLmt4FCIYmRjPEgTaHDPaOb2v75xEU0QSI6u4IUOBHSYNhQnU6VO7m50
-	 vomFZcBzb4qCEMUF+Shu+ipABZr2oIJ3/mwQnRPSp1wFZ1BNjBfDXeRM/BYlfvgkMaVC3
-	 M6t6TLsi49kSowUVP5jRPJEJH7q2DVyFXSsBdKSqESDxH07dVuf1ZQ+9vi0lS9UVwvAGY
-	 Z5+AncxDJPbZbYMZmEe4x9OxNBS9JNPdwWv9F8bY1QYwnsa/dWTyDLJ4PMBWCoXYQiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878855;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=HY+C7zoKuoD/GgESRj9Xg3W+eW99Oo4ujsnlwDFA8XM=;
+	b=RbhDxx1ecTv342MqIi17f9jq9oW3W+a1a7o+HhNz7LtvFofv33w974o1kSvLu6sy9m8r
+	 ylWU9DagG8OonBA+QzW0xjWVgsHXSg/tzTAH24LMolGM0tfska2kvW66KoJHmdOKQX1vN
+	 6Z5tJhhi8VIXRoaESSj3B3Yr6yLfyGbYaCvCD9L0Zs3xTCLD7czxZfJAKeEXRLhm1faXh
+	 5VHVncKiduvqyDuMtbNYXZjL0NZOF5eQhcLg4Hb8lABy0B502DvlGUHGSHiLW/vfGhYWc
+	 VWDiQfiLxCJjSqNsEnc17pKygPqeoB3qmaviem5ra1kYX495mKvER8A2AbGsJJzqa6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZzT3x8su;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ASFjdUx8;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D931D606A31D
-	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 04:54:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D931D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BFD606A323;
+	Thu, 10 Dec 2026 05:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BFD606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZzT3x8su
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796878485; bh=22jMhUiBTZHw40Ev36IB3IoLerfHv6j7ZuyuRNezhxU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZzT3x8su/9vNMu9zp7rViDUzZkh1a25WaJI/YwIqECeM93XSA3LVjyHugVe3F4GJZ
-	 oKGCb34I4hgEOedEmKdOV8yFKgzNrXDfstsNQtcRfGDnKkXGh4V2YNsrxH1rMAthuV
-	 H+bxx4r3109W7V4t55W87ZIXpgypNuzEPQ20nfsg=
-Received: from time-VMware-Virtual-Platform.localdomain ([121.231.158.69])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id DAA2E650; Thu, 10 Dec 2026 12:54:42 +0800
-X-QQ-mid: xmsmtpt1796878482temnx9he2
-Message-ID: <tencent_037F74CDBC0B9DF7F91AA0DB4B633E61F807@qq.com>
-X-QQ-XMAILINFO: Npv5yIQT4nxMbdBeOCA5J3+GBm5ECFkxzfloZ+GcCZYxqor8nwuEsgsOWNNkZo
-	 F2ZwSETDNu3yx5nzy2egtSHZMs10s1jZIdTecsBtaLkiFesWey+6ofi/kyUvnQy0I+V5WYoY4arH
-	 4rYqcTVYybDU7tzti7xzJBjNvVtfCr/8EkrxuHQYGDsz1idgnhnX72jhNhDZKcb/ai69XihnpS08
-	 SdiARrVzJxpGP+e8lhUa69U4QDcFAW8YrTqOArdM5C+uTCt6k4+5NUums1NhGLM34VBogYFilbEU
-	 blo0Hts3+zvPpqxOD+l5JDdiuLUgIGLfTcHF66RT0yRIyKOJ9Eu0fQGKUpNRFsuL8o9Tq9tBH2aE
-	 NdFfrP3HcP/0OZC0GkZGLYEogp2LZNDG/4U32VcPaUiQvgbQkF7hVg8MVrE2ru9ndLuD9CtSajUY
-	 fSwuQozbgNk4YyPcYAPbtNBS2kc0m5FixyqDnyHEL5mWw3adzRiuxx7L1sgQEcsiEPWwgS5sHjxE
-	 OBJn8R71/LMOrewg0iWkE88HzARQ53n1mqVksZ8ccq8L6vOplc2CjOpsMx/Lj1NtYHy5MLIBVKEE
-	 g5q4S2H14W9OMRfKM3oSdbX7thdQeaUeG13YSK31/X5Em1js7ec+/ZmW14lD2BO/rzrk2pOEibL0
-	 PAEjCOiocrxGTAuI7P/BogNJTivukJtU03C8jZ9KCgrJbmVAb6dmYUi79XIAagV8/FOptXHIAaM/
-	 1rFvHdprqpU8gulPMz+wOD9heAM3URC7gZOhwAAFXdJ8MYiDX2jwNXuaAE/R1HhiIUmiDK8QhsZj
-	 RWu2WKZLQmT/+5cP3jSYyBOvkDmEfxWKH94qiCtkOO3C1CuEhQyw+d9hPBrInvGElhQX4nt4WGXh
-	 YBs5vN3WUGf1G8NdvUTYIK4l4EPG4o25U+6gM6qKuecYtpqKItc5JMxs5Iy08USQrciIfnt1gJdF
-	 41eOxCfKtB6trpGe+ufpq36iLXVXsl/YbCxHn1d9mUThz7Uudn4035jkpMp5LIiJsixhRjKT0WQ5
-	 n/Z9qUAVjBO63MPZP9ovYSMV4UQaykoUCLwKy4ZLR5Qr5gcIT5
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Dai Wenjie <3596417740@qq.com>
-To: netdev@vger.kernel.org
-Cc: netdev-bot+sinfo@kernel.org,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v2] ipv6: reject datagrams that leave no room past the fragment header
-Date: Thu, 10 Dec 2026 12:54:41 +0800
-X-OQ-MSGID: <20261210045441.3565-1-3596417740@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179687592923.3307.4226780463469637790@kernel.org>
-References: <179687592923.3307.4226780463469637790@kernel.org>
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ASFjdUx8
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 646FF208D4;
+	Thu, 10 Dec 2026 07:00:51 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=HY+C7zoKuoD/GgESRj9Xg3W+eW99Oo4ujsnlwDFA8XM=; b=ASFjdUx82Rl6
+	cCcDNPt+DoNUPK8OHxUZ22ljPMLiKmokJxvEbmYWZJrtar3x+vjIB0JMdmO1TB5k
+	7RU9359+6sejrjKaej9gQQT3Ublkq2AkPQi4v9QJpwMJKJYHqZJOVQAW+MPv5tpe
+	/FTdDklRYq2RXSxg029xm2oYQ6LxagoSdA1uZooL3rVEeOL+TUCKIWdGPzsagbjr
+	e1EsXgv75s3wgCzebQob7RX965PQmi2wCkwa/Pgln3PGajkzwiRK/Y+KzG27RoK9
+	aV/bQjWpf/0gxezMNEhlbqFnKyHp4yngIQsFXWPRd1Hf6AJUa5asMpdplSjrzjWu
+	qgj3STXFXYlQR2JOidnhuAYVo0MyD9C6jUtZVhsbRNqlgLBu4WbcUc0ET96XzteN
+	BJmIYhkL+yGS4vKue2BIetBWj410vPYsBK89l+c4qIoObefPoz6UM57ORdFz925J
+	+LW+Ebk5NIv+n/tfJqJZg8AdEr5rKRiVVMl2ovV0H0/duypsmg9gjzRo9LPSEelh
+	qJjUlZ8nZFDEz0txz1J2OeSRhSS1IOCV+ia3epqh+TK0nUHY0swnyQ9CEufLr7Kx
+	v6rFLHLCidTUnz0g2cbBkKAhGlQUiTFrtPYkc4DOuvE6mWAqx4G6kL5jmtNYTiTj
+	bDX/mIQrpdELP9A0/eK1pWUIqb/Hk/g=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Thu, 10 Dec 2026 07:00:51 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id E273D60372;
+	Thu, 10 Dec 2026 07:00:50 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BA50jYG007865;
+	Thu, 10 Dec 2026 07:00:46 +0200
+Date: Thu, 10 Dec 2026 07:00:45 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: zhuorao yang <alex000young@gmail.com>
+cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        willemb@google.com, netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org
+Subject: Re: [PATCH net v2] ipvs: inherit forwarding fields when binding
+ hashed connections
+In-Reply-To: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
+Message-ID: <c5a7ac56-3cd8-f64f-2693-29408dbe7e8d@ssi.bg>
+References: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,30 +81,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Hi,
 
-this was not hit in production and is not a syzbot report. It came out of
-a manual audit of __ip6_append_data() that started from CVE-2026-53362
-(736b380e), with LLM assistance for the initial code reading; the
-arithmetic, the reproducer and the fix were then derived and verified by
-hand on a real kernel.
+	Hello,
 
-The geometry is mtu - fragheaderlen in [8,15], which makes maxfraglen
-collapse to fragheaderlen and the clamp set datalen to zero. I reproduced
-it on 6.12.96 with IPV6_MTU=1280, a 1232-byte routing header and one
-splice() with SPLICE_F_MORE: the call spins for 152 ms to 1.7 s of CPU and
-allocates about 514 MB of transient kernel memory before returning
--ENOBUFS. With the patch applied it returns -EMSGSIZE in 0.017 ms.
+On Wed, 9 Dec 2026, zhuorao yang wrote:
 
-v2 additionally moves the mtu - fragheaderlen in [1,7] window test outside
-the clamp, since that clamp condition wraps and is skipped; and it fixes
-the claim about the non-paged path, which is reachable when transhdrlen is
-zero.
+> v2 now follows Julian's suggestion and treats hashed connections like synchronized connections when inheriting forwarding fields from the destination.
+> 
+> >From dd441a3be7713fa67a9d450b70b5890cca3aafb8 Mon Sep 17 00:00:00 2001
+> From: zhuorao yang <alex000young@gmail.com>
+> Date: Wed, 9 Dec 2026 18:02:54 +0800
+> Subject: [PATCH v2] ipvs: inherit forwarding fields when binding hashed
+>  connections
+> 
+> ip_vs_try_bind_dest() can late-bind an existing connection that is
+> already hashed but does not carry IP_VS_CONN_F_SYNC. The current
+> non-SYNC path only ORs the destination flags, so an old forwarding
+> method such as BYPASS is not replaced by the destination forwarding
+> method.
+> 
+> Treat hashed and synchronized connections alike when inheriting the
+> forwarding method and NOOUTPUT flag from the destination. Preserve
+> IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in the connection
+> flags and update hashed connections through
+> ip_vs_conn_change_fwd_mask().
+> 
+> Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
+> Signed-off-by: zhuorao yang <alex000young@gmail.com>
 
-The reproducer is a standalone C program; I can post it if that helps.
+	Patch looks good to me for the nf tree, thanks!
 
-Thanks,
-Dai Wenjie
+Acked-by: Julian Anastasov <ja@ssi.bg>
+
+> ---
+> Changes in v2:
+> - Treat HASHED connections like SYNC connections when inheriting the forwarding method from the destination.
+> - Preserve IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in cp->flags.
+> - This addresses Julian's note that a non-SYNC connection can already have a forwarding method such as BYPASS.
+> - Link to v1: https://lore.kernel.org/all/20261201110012.77694-1-alex000young@gmail.com/
+> 
+>  net/netfilter/ipvs/ip_vs_conn.c | 17 ++++++++---------
+>  1 file changed, 8 insertions(+), 9 deletions(-)
+> 
+> diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+> index 83d8a9153a34..bdc5b4d2e755 100644
+> --- a/net/netfilter/ipvs/ip_vs_conn.c
+> +++ b/net/netfilter/ipvs/ip_vs_conn.c
+> @@ -1122,7 +1122,7 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+>  	if (flags & IP_VS_CONN_F_TEMPLATE)
+>  		conn_flags &= ~IP_VS_CONN_F_ONE_PACKET;
+>  	/* Bind with the destination and its corresponding transmitter */
+> -	if (flags & IP_VS_CONN_F_SYNC) {
+> +	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
+>  		/* Synced conns are hashed, so they can not get this flag */
+>  		conn_flags &= ~IP_VS_CONN_F_ONE_PACKET;
+>  
+> @@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+>  		/* connections inherit forwarding method from dest */
+>  		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
+>  		flags |= conn_flags;
+> -		/* Changing forwarding method for hashed conn can
+> -		 * happen only under locks
+> -		 */
+> -		if (cp->flags & IP_VS_CONN_F_HASHED)
+> -			ip_vs_conn_change_fwd_mask(cp, flags);
+> -		else
+> -			cp->flags = flags;
+>  	} else {
+>  		flags |= conn_flags;
+> -		cp->flags = flags;
+>  	}
+> +	/* Changing forwarding method for hashed conn can
+> +	 * happen only under locks.
+> +	 */
+> +	if (cp->flags & IP_VS_CONN_F_HASHED)
+> +		ip_vs_conn_change_fwd_mask(cp, flags);
+> +	else
+> +		cp->flags = flags;
+>  	cp->dest = dest;
+>  
+>  	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
+> -- 
+> 2.56.0
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
 
