@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944783;
-	b=fSswdL4zw5DoFq5IHBYQvdeUTZTKZds9ZMyV6O+dhk962NVoj4Vfk1rIp9vkf8inflIT
-	 TI1UWoMpTu1/302UpqOK89bVeHSO4ow7fIRG2z51Tnl2gm/jKS5KktZMLOz4XN7tre2Hk
-	 +YBdwClrJnVSLuo/7SnGA4oyX4pOxE3/X2RCmJ3n+kDAiRrxMk49d8tA43MJIzDrIzsIX
-	 1KguH89jCXm3VNhgu7LCpbePfDlPKh8L2gF5nd4Kn7gNdkaYykCBMzFl6L27N4MLhaW65
-	 DLtmYVl8NcNu0sNDn+EL8BT+RFYGClXiMvw+2yvWOXHDMbnzyM5TTcsBdCJTnQegN1g==
+	t=1796944889;
+	b=rFV8tdyTF3cTpjbZmIvLifa/lhu63ewX2eiCY34d0IWbhYr3vm7KBqXGRfnR4GhdD8oI
+	 e95O7aOcspgZMq+o/TZXz7XPhTwd0z8MzaQFAL6xcqXv0A0kQA4LrBQYPJy5FeBMvZIcE
+	 JboZQ2En6HzSWODnemkC6mkt4/mXuHkD7ipU4MWA7ITroh62s+2Mlsuq3lzGzMm7Fex5w
+	 lzrps7tdhMrI5pITk7MlQAN+jCxUVNhTbwcFiNAlNFKFjLZqYLdxxchVG7DMk1BDIYEMY
+	 QYi9sP9PLV8bo4NcR3h4IgGPLizwkV28TrpNf0cU6fzFpb2y+e1iXCt5xKOQTkedIRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944783;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=B+JEues0TW+EgogU0bKhlHDWMCGWMRidoq+kgGW7nCU=;
-	b=ifQczvEqyyYFfjWazXQc1mZDkFIXaFFl9SQhMWCx1v6KUW3O9NE4Yd9N9AiJ04IXQTKc
-	 ZcfOLHOGem72tVpISCRje545tgqcihIb1XH/nacTz9NeXcjyKnLSmsmfPuvQE0pr9OTO4
-	 XIQZ/nHTMfdy3QLePIMmzrTAzRi+w4UxZQTIQnBc+7RuBC0c2dt9HpOMc1ZxdsDkTSsZF
-	 j8mPYdwmWW8Loi0LcLUZ5+fkY9DkTe0+e6fs/81N+0JSgRC9Fn3DwL3NYFrqrbqpUMzEM
-	 gZiRSPjDocEo2N5bYGV7M/KW+IUrvXlDiuUb+NhtwSp9+kiboV04fwAf/XGNOGEW3Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4oRI4kdL/HdkC/Myiz7GcfPjDjUMCW7Ut0CBZVWLQVo=;
+	b=jnMnGrXPg8BGMbPs43eZgMiPTVO1/P/iMUizS+zBsT/7nj9wkQYGYmYkeernaxaCSC9P
+	 TWSrqSGmH1cKbLT4Gx6IfZNBqByl+0zZf81uJCp8HyULaTTnQPGcKMhcdMUTD5dZUCQUR
+	 fHdRfogWwkLhUrb0YqZu9CvQpahzTenhTVyGWCPzFsGXyRgZoJCd6r3ZsPGOHTcCOvc5G
+	 0+Ok+qwBKMpzb1MUqC4Pc5sY8NRVXis64QM0TWn5QWYMaw29UBe6ggVQJZoUXtYJU6Nxc
+	 yoKYQvy2kKLFTgmHN2mKdygwXpoBvlEX+nAimOUH0B0gosRSgIHQc9FVxced96kpdAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTpG0alS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGjlID7D;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87590606A681;
-	Thu, 10 Dec 2026 23:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 419A6606A31A
+	for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 23:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 419A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTpG0alS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FDB1F0092B;
-	Thu, 10 Dec 2026 23:19:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944783;
-	bh=B+JEues0TW+EgogU0bKhlHDWMCGWMRidoq+kgGW7nCU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hTpG0alSVd1/G0Sl7lv6qgNiHJxGMOTjkLD4i0woehpaUBj/IqZJGCf3mMQC+7qti
-	 Sdeqc+vbJ8NPPVsQGjdkHRkvgWX+5dTS8VKMtZF/dDYI6BFINAtZI0N7p3M31Lpyqs
-	 pA32+BftS7Czx/ABQVKVxx12Usl2zrWBHuTtQrgbmwKiprg/tc9hR1xKK6KFnfHLUA
-	 hBLQ/QW6O13FxoABb41KnPLkghoSm+t3j74ftYedi9BUNDprJ8ci8bQz01kW2Yo+Ed
-	 Qx+TD3zw7TgXTbab7tarXa6fRAxVbcXHmL1ndw88fHWTxZbNFFlCUHCGjIscm/4dga
-	 8a1EWFZEOA93w==
-Subject:
- Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a timer
-From: netdev-bot+sashiko@kernel.org
-To: Anandu.Padinhare@electrifex.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
- rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de,
- david.wu@rock-chips.com, lorenzo@kernel.org, contact@c127.dev,
- stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:19:41 +0000
-Message-ID: <179694478159.3148.15097576649671764579@kernel.org>
-In-Reply-To: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xGjlID7D
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49d611f6938so19241f8f.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 15:21:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796944888; x=1797549688; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4oRI4kdL/HdkC/Myiz7GcfPjDjUMCW7Ut0CBZVWLQVo=;
+        b=xGjlID7DA3GwMA5j6eO+bF0BzADs1NItchsxC3zB2H6SkAPQR5z0UsfyRsrz5Av36r
+         vrh32YVtboFeDVcH4gbWpcPFtgedq3wQWMLvTt92mn3+6+Igm9WgGCuH6HfGyoNGhZ2m
+         vdn5SCbyZ2pvaWiF2kpH+g0csnBKPMLeMIi9D/046iOi8LAqVKunJbMxgX4U8rZUTv0N
+         FNJsUJgX/cJQgQ3g5wF70K6OhLaMcpIzP28AC4ly7JbOM0gBoY2vfRiDgrg5GHvPZG8A
+         gUh2cJaJTNRIMzbmAUflE282A0DFqH20cIKBLqV29oFDHUWBYDXFFbTIdHdqHzRBARJF
+         so0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796944888; x=1797549688;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4oRI4kdL/HdkC/Myiz7GcfPjDjUMCW7Ut0CBZVWLQVo=;
+        b=pLacJIJdJ1xgeePYLu+h8/TDPskVNiiBQxzJ1QtJpciJsMOV5gdvyFnT6M8rsas9Da
+         1XEux9c5jzBkY37Rq6xA6K0qo688U5dKjR/DFSuxK8wehvz2KJkXbUxf/B4s6Ntvh5Sf
+         h65foMzJG5ngADg76Odnc8yz5wHJerWKa2rFVGEEFtr636Udbh0Q1lcFfE7PVbxkI/IJ
+         B1LUU39MGJP9N3PnYkShoaIyjKHlk3Yy6zfOH+5xbeFY2I5H8LtMcSV2glzIJN/1W/9X
+         bHqJvfVAqRuYgbFSPve26OZBRweN15znEQ9oqk5L5F/5pwvh9XSEgb3njmE+QFBA5ISv
+         DC9w==
+X-Gm-Message-State: AB4q+uH1GXAupKrcsTzSSs/vTK2LV3XDTtBxNbs7mePcqj0PuM6UvbCF
+	2zxZF+rlgAGTlV9VpP8ocW7K9yoUDEh+U5k3fiiwvV+9l11p42G9BUWu
+X-Gm-Gg: AZFdTZfJIHVftUiAo6swByfPlhHF+mL/VmMktvpWZK2PXaWbQlLf4lHkwfm3uHvTfja
+	WuobMLwA8e+0neKHVQThcjoV0UZIWNtac9AueZjkP0RGFHk2HR2MZ8FuwOcotivtyqKHV7ofljm
+	BL5xlOGkghA4nAQxkUlfJPG4I1ifVqzq1Y0w3Xzo+q7crZYR4sSUIx9O0mPmYeg3PEpHmXx9CKc
+	InaxGnCrhdRv+BLnArfKOF7aBCaEkCCVsgMhDLHOsefyndAR5S9mpy4uiaMO5NUNVLzvNOQTseJ
+	D54r0fmDCJus7jFxbFpsGWwhPRf0iMBPvLg/STp6vTSMdZZUGVymID1VenzqHptAzI/XYawfCJL
+	df8COnZgD+6yPxD55+dDjWa5pCbF7p9MznX9O4ysuj13RHft41kxLSFn9sZkx990TsUwSz/u3uH
+	b4wa8mJySY3er15Ki5geDNoPX5ilYCt8fKTVVtaX1O4dPh8+iOWLK8rk7X5G0cARbISj7hmwSvB
+	+w19i6DVZo9R1D5HWRcIe9q6o1DcY2pc2OARaHkXpuHqI3FpqINok8rw6v0Ji7imtxRw3G2UaLi
+	MZTIdW1HFX3JYEdi3MHLLbDjYzFPU2ioTVVn5fIU4XIPziTiOj5Pv5Hc4nMS0cEFPfVkk83swCc
+	AHCif5gPMsFR/HbNsgX9rh3R/bgUdyz7/kbjsk5EmFYwGZr8s9tMIaVz1ik+zcHGvdv/CAzennM
+	dikkQ8ld0T++jiBesNxG0cL8lz1ZE90E8WanC2X5H3vc+HbXs=
+X-Received: by 2002:a05:6000:2dc3:b0:48d:f4e6:7b2 with SMTP id ffacd0b85a97d-4e33da1787bmr1234863f8f.3.1796944887607;
+        Thu, 10 Dec 2026 15:21:27 -0800 (PST)
+Received: from ?IPV6:2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc? (dynamic-2a02-3100-67b0-d2fc-6cff-2223-0f7a-b1bc.310.pool.telefonica.de. [2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm1474336f8f.51.2026.12.10.15.21.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:21:26 -0800 (PST)
+Message-ID: <f3b8a801-6ee2-42a4-8cf2-e06ceda6a3f4@gmail.com>
+Date: Fri, 11 Dec 2026 00:21:25 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,181 +92,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v11 3/3] selftests: net: hsr: verify segmentation and
+ ordered forwarding
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, shuah@kernel.org, kees@kernel.org,
+ petr.wozniak@gmail.com, qingfang.deng@linux.dev, fmaurer@redhat.com,
+ luka.gejak@linux.dev, bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com,
+ skhawaja@google.com, liuhangbin@gmail.com, stable@vger.kernel.org,
+ sdf.kernel@gmail.com, lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+References: <20261207213652.1989-4-xiexinet@gmail.com>
+ <179693874679.3148.16785131524602559735@kernel.org>
+Content-Language: en-GB
+From: Xin Xie <xiexinet@gmail.com>
+Autocrypt: addr=xiexinet@gmail.com; keydata=
+ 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
+ sNySbH3veZ/55EtlXA==
+In-Reply-To: <179693874679.3148.16785131524602559735@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 10/12/2026 22:39, netdev-bot+sashiko@kernel.org wrote:
+> Is the order that verify_udp(..., input_order=True) checks here
+> guaranteed by anything other than timing?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> Is one second enough for the cutoff phase?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
-  unmasked
-- [Low] Stable backport dependency not recorded.
-
---
-
-net: stmmac: retry a failed RX refill from a timer
-
-When a poll leaves at most STMMAC_RX_REFILL_THRESH slots with the DMA,
-this patch arms a per-channel timer that schedules RX NAPI about 10 ms
-later, so a page_pool refill that failed gets retried without an RX
-interrupt. It also moves the dirty_rx check in stmmac_rx() so it runs
-before the descriptor status is read. When the refill then succeeds,
-stmmac_rx() returns the full budget so NAPI polls again.
-
-Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 15c6fb5319650..b9fa2d65dc062 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -284,6 +315,10 @@ static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
->  		if (queue < tx_queues_cnt)
->  			napi_disable(&ch->tx_napi);
->  	}
-> +
-> +	/* With NAPI disabled no poll can re-arm the refill timers */
-> +	for (queue = 0; queue < rx_queues_cnt; queue++)
-> +		timer_delete_sync(&priv->channel[queue].rx_refill_timer);
->  }
-
-[Severity: Low]
-Should the applied commit message record the stable dependency on the
-previous patch in the series?
-
-stmmac_setup_tc_block_cb() calls __stmmac_disable_all_queues(), so a
-cls_u32 or flower offload change now cancels a pending refill timer. After
-that, only the poll loop added by "net: stmmac: poll RX after the tc block
-callback re-enables NAPI" can re-arm it:
-
-stmmac_setup_tc_block_cb() {
-    __stmmac_disable_all_queues(priv);
-    ...
-    stmmac_enable_all_queues(priv);
-    ...
-    local_bh_disable();
-    for (queue = 0; queue < priv->plat->rx_queues_to_use; queue++) {
-        ...
-            napi_schedule(&ch->rx_napi);
-    }
-    local_bh_enable();
-}
-
-Suppose a stable tree takes this patch without that one. A tc change
-during memory pressure would then cancel the retry with nothing to re-arm
-it. RX could stay stalled, which is the failure the commit message says
-this patch fixes.
-
-The applied message has a bare Cc: stable and a Fixes: tag for the initial
-driver commit. The only mention of the other patch is this sentence:
-
-    With this patch and the previous one, receive came back by
-    itself in every run
-
-The explicit dependency is only in the v3 changelog below the --- line,
-and that changelog is dropped when the patch is applied. Could a
-prerequisite note be added to the Cc: stable line, as described in
-Documentation/process/stable-kernel-rules.rst?
-
-There is a similar question for stmmac_rx(). The at_dirty change reworks
-the dirty_rx check added by 0bb05e6adfa9 ("net: stmmac: Prevent NULL deref
-when RX memory exhausted"). It also fixes the missed-frame behaviour that
-commit introduced. Should 0bb05e6adfa9 also be named, either in a Fixes:
-tag or as a stable prerequisite?
-
-[ ... ]
-
-> @@ -263,6 +265,35 @@ static void stmmac_verify_args(void)
->  		pr_warn("stmmac: module parameter 'flow_ctrl' is obsolete - please remove from your module configuration\n");
->  }
->  
-> +/* The RX DMA suspends once it has used all its buffers, and not every core
-> + * raises an interrupt that schedules RX NAPI when that happens, so a refill
-> + * that failed for lack of memory might never be retried. Retry it from a
-> + * timer when few slots are left with the DMA.
-> + */
-> +static bool stmmac_rx_refill_needed(struct stmmac_priv *priv, u32 queue)
-> +{
-> +	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
-> +
-> +	return CIRC_SPACE(rx_q->cur_rx, rx_q->dirty_rx,
-> +			  priv->dma_conf.dma_rx_size) < STMMAC_RX_REFILL_THRESH;
-> +}
-> +
-> +static void stmmac_rx_refill_timer_arm(struct stmmac_channel *ch)
-> +{
-> +	unsigned long expires = jiffies +
-> +				msecs_to_jiffies(STMMAC_RX_REFILL_RETRY_MS);
-> +
-> +	if (!timer_pending(&ch->rx_refill_timer))
-> +		mod_timer(&ch->rx_refill_timer, expires);
-> +}
-> +
-> +static void stmmac_rx_refill_timer(struct timer_list *t)
-> +{
-> +	struct stmmac_channel *ch = timer_container_of(ch, t, rx_refill_timer);
-> +
-> +	napi_schedule(&ch->rx_napi);
-> +}
-> +
->  static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
->  {
->  	u8 rx_queues_cnt = priv->plat->rx_queues_to_use;
-
-[Severity: Medium]
-Does stmmac_rx_refill_timer() need to mask the RX DMA interrupt before
-it schedules NAPI?
-
-stmmac_napi_poll_rx() arms rx_refill_timer, then usually completes NAPI
-and calls stmmac_enable_dma_irq() for the channel, so the RX interrupt
-is unmasked by the time the timer fires. The callback then calls
-napi_schedule() directly and leaves it unmasked. The two existing
-places that schedule NAPI for a channel, stmmac_napi_check() and the
-sibling stmmac_tx_timer(), mask the channel interrupt first:
-
-    if (likely(napi_schedule_prep(napi))) {
-        unsigned long flags;
-
-        spin_lock_irqsave(&ch->lock, flags);
-        stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index, 0, 1);
-        spin_unlock_irqrestore(&ch->lock, flags);
-        __napi_schedule(napi);
-    }
-
-With the interrupt left unmasked, the poll started by the timer runs
-with RX interrupts live. If the refill now succeeds, stmmac_rx_refill()
-restarts the RX DMA, and if the poll stopped at dirty_rx, stmmac_rx()
-returns limit so NAPI stays scheduled. Each RX interrupt that arrives
-meanwhile goes through stmmac_napi_check(), where napi_schedule_prep()
-fails because NAPIF_STATE_SCHED is already set. That sets
-NAPIF_STATE_MISSED and skips stmmac_disable_dma_irq(), so the mask is
-never applied. When a poll finally completes under budget,
-napi_complete_done() sees MISSED and reschedules, so the interrupt
-stays unmasked across polls for as long as frames keep arriving.
-
-On cores without RIWT (use_riwt == 0), stmmac_rx_need_ic() sets IC on
-every descriptor, so this is one hard interrupt per frame while NAPI
-is already polling, which is the load NAPI masking exists to avoid.
-It is not a stall, and it clears once traffic pauses long enough for a
-poll to finish with no interrupt in between. But it lands in exactly
-the recovery path this patch adds, under memory pressure with a burst
-of traffic waiting.
-
-Could the callback follow stmmac_tx_timer() instead, using
-napi_schedule_prep(), then stmmac_disable_dma_irq(priv, priv->ioaddr,
-ch->index, 1, 0) under ch->lock, then __napi_schedule()? That looks
-safe against teardown too. napi_disable() leaves NAPIF_STATE_SCHED set
-before timer_delete_sync() runs, so napi_schedule_prep() would fail
-without touching the DMA registers.
+Both are timing margins in the test, not kernel behaviour. I have not
+seen either fail, and the test passes on the netdev CI in the normal
+and in the debug build. 
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/MA0PR01MB9217FBE758C5792E5F413750FD572%40MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
+Xin
