@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959475;
-	b=ux7sBtE1FwBLTlSK/n8hy8T1yfg2jvi7VwH1r53Oht6VMSU6IZ8pOZMpaeCtyIHLgNGW
-	 E4eCscm0mncuitgE5DFska87MIuckYvtsa7GTAiDUC+WmqNw3x9Na142KmiE5V6cKn/ah
-	 G4vP2Yh57wJn/BmLGDX9JH6W+t65l2qz/VTA0vcVbVrb/C+QmVTgsH/V0rTNZ1fACf1SH
-	 A6fIObu1g3TYBHusSS/oBS0sJWHXDaspWOYqTCtuBN6+gx+8kfFq65mGJ+mSAbLfrfnMV
-	 MLP2+T52boXdfRcxtHADXCX0JReqj9y3tf+yR/7VlC5x5kLmUkrDwncd91sTF6mvTMA==
+	t=1796959683;
+	b=qFQtXqFzDYMkAoUH8BsPL7Hpth0IgeBIMuEk8RICKlx0giOzFCCRdgSvwJtxLNSId7IB
+	 VHFz0sGe9MjZZo0acST4TU7yYIPO1W4HnV7WIguUWGir4H5R5ig4OXDCpbExMbgp426Wm
+	 zy0oBZl4oFIcrA2swFsh22pcOI8I/X++gpSaJfwdfqyEKRBnJn00b3hf9IXTk2C8oqXNP
+	 83baswJSYPICCbpadNJaZlC3pu/f9z7eGr7sTsdNq0HcwqSmOPBsQPiqd967DAjAIq+Xe
+	 zV4JgHryANmXxfXZPnD/xtO8eFaJWe4EYfZnnnOBUTVGdfGeIwabSTQyc+2leQR7IRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959475;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J/v6wmn45LmTsVVjaaajvoIc0i34l3keUW4aqKQLf2A=;
-	b=rvtd1g1V3BNg3zFW2X73i3bmqXkF0YjiZUgSyYtCYVyG+9kCjZAKIW5RMZ7hYp8yZq3t
-	 aglvIjfOFVzlGkNU/3xxZ7WkZn2EjdArjrV/Bf0kyk6k2Ts7kokcEK7RU038rbM4TIAKF
-	 5Y4jDqAIVwjXcP+sb1tAxOStSbo+TWK5YtSShoIBLefAWPaZQSA7Z7NTjKIGv8Ln9lgwJ
-	 ONarmuX+EAGT9nRuoRSAaSvjFoYyao23Lg5o97k5/iIXzSVeCjnCNB5jKHnD2q3PVDJAc
-	 ZC1qL2411xmNB74a4hL+B7TlfJkQIlm3V4XhXM0AIzjQz5iPId744HPY2ktwbJyKjzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959683;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=IZx7sLXu/aiMRLScs1xHcQhZYNpJaFsRIDEbTrrz4mY=;
+	b=1WA1a9pW54mvnmRyaxm3lpd8ysMb4MJrAAxIAWiCbe0KAPW5BnmO7OTR723R7eZvXl7g
+	 lRYnzlVoKx5KDYI2sjHnV7jPGnT5yTqfwCi43cC058+ARRtIEUTpC4f4UeVsX7+soA9SH
+	 cuHMFVpuxSnqhSo15r+7RY2gEpstHB74+3Dm7LRY2X/ic21TODytEdI2wBDUZ9xX4Kcqn
+	 fA9INNoRz4a256h6Hh08EeeXdLThJM+pIPLKpD9BAVYbdXBtUVGz0L7Yida9ZOqQwSYKx
+	 2wB15xAQbymZ656BLC3YMvx5DDuIAIHwjQUoeKGpDiKRefr6UIYdmn1nz0K24TC/HEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW;
-	arc=none smtp.remote-ip=95.215.58.149
-Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iEkkOrRF;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5082F606A329
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5082F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27162606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27162606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DMbxwl9P2rNAIkYtLzXfJzXgStA+SDRxzeSqCmektfM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796959471; v=1; x=1797564271;
- b=kmLRykcWxvCl9R83zujMyuKvTBOvWXfmF/NbD1sgg2GLNzUUQsa+x1ikwMxVI4B9CMCQckgF
- 4AKGodEcBYF2PpjFEK2ExvgL1qfyqawN/Qq/WSe4aCQVdAgRVGVlx4QH+sVZH3aFZWr1X7sjDaZ
- 66boEMKsEytvgcpHXTl7HNwM=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 178e9abf7c551ed7;
-	Fri, 11 Dec 2026 03:24:31 +0000
-X-Mizu-Trace-ID: 178e9abf7c551ed7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
-Date: Fri, 11 Dec 2026 11:24:23 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iEkkOrRF
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d3e7ba879so3654951cf.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:28:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796959682; x=1797564482; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IZx7sLXu/aiMRLScs1xHcQhZYNpJaFsRIDEbTrrz4mY=;
+        b=iEkkOrRFDpvjANuIbaVb6lwQMIUuKSwyIclMn9SS66Ae5clOeodIWpS6dg7yRC/jDz
+         IOkd/F9setedowkqZHSvi8LkTDfb/kR/uLrkhtf9vcFfmBwp0yk6AKe6+SXevHRqPTOc
+         GCmG2zYgx+K6fZ+JxcEaW3Ixsu3UQuB5uVCC03Mi/MuN815ni9h/1hn9EL5MT1+YpxoU
+         HCBUr5xON4TqBD3i3558zOdHZkC7yrPjZy0DmuX6Dm4ahi5rw7kaU5VFbFDIY9RJ1PQJ
+         CBeDhoIhNdXbNBVJplPLxIgW1nyLR+OVwPIXDtUv4Je+vyQS0A+nwF14pq/xfvMUZvG5
+         t5MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796959682; x=1797564482;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IZx7sLXu/aiMRLScs1xHcQhZYNpJaFsRIDEbTrrz4mY=;
+        b=uwMPYeJQj3Ub7/+osjLzU1TsusUxvP/2RE3ve0R/V3DMSYC28Gra5tEkTNwAFvX/VA
+         GAKM4sOo/UU18FPpTS+mB3pFkk+gPtxW0bEqXV+qUsqB6oPRA2kLcdRdxjNVeWg+oXW4
+         8CbhLN3i4rU0Exg9//dHziCcQbjhNN4ckREJDFLlDJn94mOnKESXVK3rxVZGVPZGi2OQ
+         tqY4Msho9vdKceRCweYF5r6fA3T/bTnSv8rMNAcR5gfno+KIPihTvhLvjPf32wwVMvf4
+         O3dwnLJBhcFYWhJMJYmOMlaEeKc8Q88R/put4kndy8TwIfmBNddCQXjhb7VHmWbhg5pb
+         6aFg==
+X-Forwarded-Encrypted: i=1; AL+hErFy+oSUpzA60net5udk1qxujZXTsthn2XUEI14rfAcCabtik4wqYp9Rwnmbq5/UUfLOmszshxo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pvq1071ZuoA8N1IWytJl4rj85qhgkFV5VAQ3NILG4qNrPMvMT
+	aImEHiD4xKteEaa2y+r4QLVL3ahvrcKvXI+59FyC55dXXKciyQguELm9JpKlrpNqVy3RSQGs8Wg
+	4/nO4po7tHw==
+X-Received: from qvbdd10.prod.google.com ([2002:ad4:580a:0:b0:921:dd9c:4308])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1910:b0:55d:3201:3084
+ with SMTP id d75a77b69052e-55e990eebd2mr28853091cf.14.1796959681979; Thu, 10
+ Dec 2026 19:28:01 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:28:01 -0500
+In-Reply-To: <179678389718.9478.18224210546643885860.b4-reply@b4>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,118 +77,30 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in
- tcp_rcv_state_process()
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261204061548.59242-1-mdshahid03@gmail.com> <179645158599.3146.11396515266545524981@kernel.org>
+ <179678389718.9478.18224210546643885860.b4-reply@b4>
+Message-ID: <willemb.111c0051d7f2@google.com>
+Subject: Re: [PATCH] net: cxgb: fix uninitialized variable in mi1_wait_until_ready()
+From: Willem de Bruijn <willemb@google.com>
+To: mdshahid03@gmail.com, netdev-bot+sashiko@kernel.org
+Cc: mdshahid03@gmail.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Content-Type: text/plain; charset="utf-8"
 
+mdshahid03@ wrote:
+> Hello,
+> 
+> Issue reported by Sashiko is indeed a bug.
+> My question is whether mdio write hadling issue should be addressed in 
+> different patch ?
 
+Thanks for confirming the Sashiko finding. Please fix the sibling
+uninitialized val reads in mi1_mdio_read() and mi1_mdio_ext_read()
+together in v2 (along with the _ti_tpi_read typo in the commit message)
+and specify a target tree in the subject: [PATCH net-next v2] (keep the
+Fixes tag, add Cc: stable+noautosel@kernel.org # untested fix to
+unlikely driver error path) and include the discovery/testing details
+requested by sinfo.
 
-On 12/8/26 4:52 PM, Xuanqiang Luo wrote:
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> 
-> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
-> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
-> past it.
-> 
-> tcp_rcv_state_process() currently only ignores segments with
-> !before(seq, tp->rcv_nxt) in these states and falls through to the
-> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
-> 
->   after(end_seq - th->fin, tp->rcv_nxt)
-> 
-> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
-> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
-> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
-> tcp_data_queue() then treats it as a partial overlap, queues it after
-> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
-> 
-> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
-> non-zero after EOF and causing __tcp_close() to see unread data and send
-> an RST (LINUX_MIB_TCPABORTONCLOSE).
-> 
-> Per RFC 9293 section 3.10.7.4, also ignore segments with
-> after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
-> directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
-> retransmissions (such as retransmitted FINs) still trigger D-SACK and an
-> immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
-> (where subtracting th->fin is still needed for the peer's initial FIN).
-> 
-> Note that overlapping segments carrying new payload past tp->rcv_nxt in
-> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
-> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
-> seq >= tp->rcv_nxt segments.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
-> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> ---
-> This issue was flagged by Sashiko as a pre-existing bug when reviewing
-> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
-> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
-> 
-> Reproduced on an unmodified kernel and verified fixed with the packetdrill
-> selftest in patch 2.
-> 
->  net/ipv4/tcp_input.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> index 50c0da17923e..5215d99a5e54 100644
-> --- a/net/ipv4/tcp_input.c
-> +++ b/net/ipv4/tcp_input.c
-> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->  	case TCP_CLOSE_WAIT:
->  	case TCP_CLOSING:
->  	case TCP_LAST_ACK:
-> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
-> +		/* A FIN has already been received; ignore segments at or
-> +		 * extending past tp->rcv_nxt.
-> +		 */
-> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
-> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
->  			/* If a subflow has been reset, the packet should not
->  			 * continue to be processed, drop the packet.
->  			 */
-> @@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->  				goto discard;
->  			break;
->  		}
-> -		fallthrough;
-> +		tcp_data_queue(sk, skb);
-> +		queued = 1;
-> +		break;
-
-I think this hunk is redundant.
-
-With the new condition, a segment that gets here must have
-seq < rcv_nxt && end_seq <= rcv_nxt, so in TCP_FIN_WAIT1/TCP_FIN_WAIT2
-
-	  after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)
-
-is always false, and it ends up in tcp_data_queue() anyway.
-
-So we can keep the fallthrough, right?
-
->  	case TCP_FIN_WAIT1:
->  	case TCP_FIN_WAIT2:
->  		/* RFC 793 says to queue data in these states,
-> 
-> base-commit: 39920e20d7e3adea0ae70955bd7984d7f54c9c16
-
+pw-bot: cr
