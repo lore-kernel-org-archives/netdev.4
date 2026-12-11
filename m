@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994985;
-	b=MQAbMzSgOLt3wHpOtR9y5rOnYxL16eF+zyQETIbuZt6NP4zCSfl5IYnPk95EUL2LW76J
-	 S8O6FLw+C35QJqxkqG9bcBbhLrYvdJ2lN4gOzCcglqApNnZtH3j2dSw33ZqXqYK+zmPkj
-	 e2xptVlz4x4iajHUoFC2FbdvOeY7xbagoY10VPWRaZYXlAON3FoqyYcyXo1EWcJMgTnjN
-	 9sfwGSI47g7VqDU/7jWyEq0p7DhANuuvWETkWUOGhs+0BdBLw/pYba4/Oqah4gne9aq2I
-	 /nrDFloHrc8l2GVdTEs8wN4zgedaFISpyRmWsRoPe1AtUs69xcyf7o8WcsxmIxnMkbw==
+	t=1796995096;
+	b=dU+xtJ/sgYvhb7e/rZFymrYumshg1YgTr8KFDdDqA2++EAsemCOTiFqOELPMyF6+bksR
+	 LGRKgR6RMHgPBTppWRFaYqVtI9BaNRJpoCSOtt0pwr47T3+TPjZhpYrX3S0SYLsAkzyPM
+	 lXlyavJXLdZHKGKRCnG+c29JtsjEVNn3RbfzwWVDAVi9d0XOJ3Zpel0HawR5hCRB1aqzs
+	 WwTRyxKt8fCvH/58DZBxievaPJJmxRKFiwocu8sn+UfFiv3lwbMAjrUFfw7FV7WrXKvke
+	 fOvRv5ebACO91tkV+TayfEwVQwr8uMg04o0niv7KdLAljzCE0WZBVwJ6fgvozoSxDgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
-	b=G6goDGk4fdF4/3LCodwfj+0WZ6t9HHhA1giwLN35+SYCxG7yx6vWrHfZ2q43crCo6qbD
-	 z4l31n8BFKPFZfsGJTWDU7bPhLVc+ylE1kZhIOManNAVFG0/WPA7nGIuzRnCNVezOFpmU
-	 FEELvRjKHQJ8TqJUVVLH2KI5LgWUzrMKhMJE5mxYpd95pzskWD8q7qKthrd7oInoradFY
-	 G3MPNviyxoIBVNQegjePsaUViStISMh34c8gbsoj8v2MWJ5LujUsKkY7smxgKpigJr1tj
-	 INFuKk4Y7AewPLAMK19OxSrGuGHopHOLdgiJF4N3Cf6Z/DKPtIZeM9gUGIPZQMzIJ5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995096;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Citrus-Version:
+	 X-Citrus-ID:X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:
+	 X-Citrus-Spam-Report:X-Citrus-Spam:X-Citrus-Trust;
+	bh=4W++vqudim9+9CDETHBXc5vq68aHuh6SHrBov1kGcvk=;
+	b=fcKC5PzHHYfv7F8yccVvF3h+AdFDquJMSwQ0LkcQUNxwc7BibRg/Q7jTPwkj/VXk7fXD
+	 0OifHzRLrhA5qkqVVUnIFIM3ezMtf2WDJOCDaSERz4SlhJcQMdUm/toj6kcoXQwqQV+gL
+	 wk2AvtAWPbEi1BYwA/FbLKYOc38B/1m5js3EIDgqBNa3eDaFNc0W33yr33zUY8/OhftHs
+	 /5u5TD2C22gk6Tsr9H+Tvf2oImgkCYaSNuovZrP4wv6acf80lbDVzMDA1UTYcvoSYEqtv
+	 +5kCYEw2rcmYUZTtnDThgRDnZZ1vxVAZ4dy6N76GgwTTWlgeNe54pCStUUPfcyMAP4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHYcmtmT;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=citrus-it.co.uk;
+	spf=pass smtp.mailfrom=citrus-it.co.uk;
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=nGT3vB82;
+	arc=none smtp.remote-ip=159.8.160.46
+Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBD6606A33A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBD6606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1FA606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D1FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHYcmtmT
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so9767241fa.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 05:16:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994983; x=1797599783; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
-        b=HHYcmtmTgpEDukEIikdE+sUMpYzybsqMVwtClhrMYbVZ+f5LpPL1b7QHYaJb7prUUY
-         F48gqgyWuB41qIEXnaGpa+ePuhH9i9QfwuVRQ64nTwAEV6hRe2WmBnB1XrqrIpWo212x
-         +YwxAIGkVVT15gZPFVEsd5J0JxdOGcemZ8O+SF849jvtiavRMNJVk9ahk5QkK+UElQER
-         CWTGEaKo68HhKiUA0K4Xj7L9E/xrSTdlzy1fR9OYCPrHRjrwxccRscEeS5VcQwqby0tY
-         UNkNDeHXy8VHLm4cehn1OC6QoZlZ1iWY0rtpSz/Tw97hdSCeaAq/Jjr5Am6Mgr5NxTUO
-         j8LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994983; x=1797599783;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
-        b=LGdRSrJsRibElYL7T4feNWkNe8k9buMCzgEXA883KtC0eL0Dk+YazfEc9Ggvg9wlLS
-         3a3cIc0t4Oky3cNFnzyuzYpREWOb1k9KqZ96dm19GRnlYz6qa3U8h6M1XRikUazSi+gM
-         oFycAhagXmOjKWP1IYe9ZGyUcvKO06V/cRiOSG2sP9Rl+sbGRjPg1fD2UtbhLxWe3j2X
-         unjZ556SFAwT4m8oSJRGGNcv0LgU9+jRCZqgUjDVFjUc9SgmKsCJimW7Ehd2qh9MRYH0
-         0T+0wuoGhwZnE8cYQscV+BQS9ZmpichACpxjEpx9bKuoX/m85iqObkxq/cJ383xGwwTR
-         XWsQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCqEi3penZUEryZjrAwohc5AP0UuV5Hf7MNmtjNmndaYhqwfVToaH+TCCdc9GPD1rJAF2wkZI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmhqws9IJab4f36OXRUrTzkoHJOX735aRF0mziCeuMAz+Rep0/
-	FNvgw/wkoCSz0ydYlX5cv0v5Jn0ZgJm2SOdUYMFRoeB1Ge1V9vtjQKvt
-X-Gm-Gg: AZFdTZeSd8i1q3hbkvnE2oNa1TZwRyuOMhCrWLelugpuYJs2U1ICctVMoxh1Kf0DvOV
-	4bV5UqoLfoX8dj9XOGyEXrPHMIHT4ez4VmPQn/J84JBbQ/XQWZ9QymuB7N7TlRS2PGYlrrcuPY9
-	fW3HY8n9KG93F42hHe3EIuU4Y+kdB81PbyR9YrKBhIYs/LMQcCW47jTLELvQ38KWmt2rLkvMCBR
-	IxhDxzCUVl0PCaoi+6iwm7OyzkRlYEhR4xHrtmnBGrW3HLbrg79Dh/ZCPXe2HrcYgAI1XOf5CXX
-	xB8VvI4ht+TN5Fozvbwd3ISvjpc27TOkBFOM4TCswLm1iDBhehQmTt1uIbmYWbNM+4jIm8bczG9
-	K795KG5/fWtRwNFkqJVIC2m5dTWtfNjpXe1fsPw36rrKIoESWZKP92d6qTAGWUA5fieWe/nVygd
-	l/EsLGbDwfnpjAP7QyI2Di4cbztWsKKH69yQTeP89bXWlJ2dLAzX66RzUGuJq2KBDnLgMXsjRY5
-	wWEbARLF3xPpoNF78D2dLuZiKenoR3ZpPj6BRohDbNL/vb/SUvzBpyJrm+JsXdPiW0TlROsNtYy
-	+JrtlEWl/ko8tpAAYG3rAQ3qGaCfmWIkeMiFaTSZ+WFTWPQWWXgbqdWpe2+BE3xKUtOTKK5o6Wr
-	Y28mBiAYC6LUmanP5Py8EYj5nznOk2TVvay/3SFZKolWPUt0pIm4qICVy61W1PGP4qQTa9YUMWs
-	zAHSZc4RrJgC3+MSWqV89iZuDInrSvOIPMnMGIkmkRdgjPug==
-X-Received: by 2002:a05:6512:b9e:b0:5c3:94a3:883c with SMTP id 2adb3069b0e04-5c5054a1382mr699421e87.4.1796994983100;
-        Fri, 11 Dec 2026 05:16:23 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a20511sm543388e87.41.2026.12.11.05.16.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:16:22 -0800 (PST)
-Message-ID: <27362b48-fb8a-4be9-99e5-0f28cc6f5265@gmail.com>
-Date: Fri, 11 Dec 2026 13:16:20 +0000
+	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=nGT3vB82
+Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
+	s=moruga; t=1796995067;
+	bh=rHZ/20/b0q7iXjuURIjGwfTtL/0UJ8KSYgqka7pE+7U=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	b=nGT3vB82IJYyflR2C7WvWhVlXaeaOrMkTXHf8z9M5xwK2rnII/jYP5YEXMSOoNKLM
+	 PKBDr6FdmNKPJz2YCEvDK4kszo5cxMhqqDhB7Hck4HB17BZasBjZVab6bjGcgtFDBB
+	 9xt/qf3XcpYMfDPtQMozP8q8gxdwKezBRxN94Geo=
+Received: from ibm2-cl8012-fil-03.pve.eticore.cloud (99.b5.089f.ip4.static.sl-reverse.com [159.8.181.153])
+	(authenticated)
+	by mail.citrus-it.net with ESMTPSA id 6BBDHfTq002339
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 13:17:47 GMT
+From: Duncan Austin <da@citrus-it.co.uk>
+To: steffen.klassert@secunet.com, herbert@gondor.apana.org.au
+Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+        ipsec@lists.linux.dev
+Subject: [PATCH ipsec v2] xfrm: iptfs: restart the seq read at 0 in __input_process_payload()
+Date: Fri, 11 Dec 2026 13:17:37 +0000
+Message-ID: <20261211131737.729870-1-da@citrus-it.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,42 +65,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
- ENOMEM
-To: Jens Axboe <axboe@kernel.dk>, Juanlu Herrero <juanlu@fastmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yedidya Feldblum <yfeldblum@meta.com>
-References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
- <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
- <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
-Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Citrus-Version: 6.0.708f41c
+X-Citrus-ID: 106BBDHfTq002339
+X-Citrus-Virus-Scanned: Clean
+X-Citrus-Spam-Score: -3.9
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.571
+X-Citrus-Spam: False
+X-Citrus-Trust: Trusted
 
-On 12/7/26 17:29, Jens Axboe wrote:
-> On 12/7/26 10:25 AM, Juanlu Herrero wrote:
->> Hi Jens, Pavel,
->>
->> A gentle ping on this patch. Is there any additional testing or info I
->> can give to help with the review?
-> 
-> Queued up now! Fixes looked wrong to me, I changed it to:
-> 
-> Fixes: 825f2764919f ("io_uring/zcrx: implement device-less mode for zcrx")
+When __input_process_payload() finds that the seq read has stepped
+past the start of its data (skbseq->stepped_offset), it restarts it
+with skb_prepare_seq_read(save, data, tail, skbseq). skb_seq_read()
+adds that start offset to every offset it is given, but the code that
+follows keeps passing absolute offsets (data). The next reads therefore
+go to about twice the intended offset. Past the end of the packet,
+iptfs_pskb_extract_seq() or iptfs_pskb_add_frags() fails
+(XfrmInError), the next header read fails (XfrmInBufferError), and the
+rest of the outer packet is dropped; still inside it, the wrong bytes
+would be copied into the inner packet.
 
-Let's not change user behaviour without properly assessing it first,
-please. It doesn't fix 825f2764919f, the very same commit explicitly
-says that it's a user's responsibility to kick the queue.
+The restart only happens when the outer packet is non-linear and an
+inner packet starts beyond the fragment the read began in. Seen on
+virtio-net receivers with a 9000-byte outer MTU: 7,754-byte outer
+packets in two page fragments, the first 2,654 to 6,110 bytes long,
+mostly at the start of a flow.
 
-Juanlu, is it an issue you've seen in the wild or is it purely a NODEV
-enhancement? I had plans to improve NODEV, but for now it's a testing
-feature, and it's better to avoid changing it in a way that might
-complicate optimisations for the zero-copy path. I'm not strictly
-against the change, but I wonder what's your use case or issue.
+Restart the read at 0 instead, so that the absolute offsets stay
+correct.
 
+Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
+mainline, with per-site counters added: in four iperf3 runs through
+the tunnel, before the fix 249 restarts, each followed by a failed
+copy (XfrmInError +249), and 159 failed header reads (XfrmInBufferError
++159); with it, 703 restarts and no errors, and throughput went from
+3.7-3.8 to 5.2-5.6 Gbit/s. The mainline version builds without
+warnings (W=1) but has not been run.
+
+The cause was found and this patch written with an AI assistant
+(Claude, by Anthropic), working from our per-site counters, kernel log
+and the source; the testing is ours.
+
+Fixes: 6c82d2433671 ("xfrm: iptfs: add basic receive packet (tunnel egress) handling")
+Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
+---
+v2: no code changes. Resent with git send-email: v1 was line-wrapped by
+my mail client and did not apply. Rebased onto ipsec master.
+v1: https://lore.kernel.org/all/91795a30b0868add99b805c1d6004efe@citrus-it.co.uk/
+
+ net/xfrm/xfrm_iptfs.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index b5957d013eb..1e286403929 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -1063,12 +1063,14 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
+ 
+ 		if (unlikely(skbseq->stepped_offset)) {
+ 			/* We need to reset our seq read, it can't backup at
+-			 * this point.
++			 * this point. Restart it at 0: the reads below pass
++			 * absolute offsets, and skb_seq_read() would add the
++			 * start offset to them.
+ 			 */
+ 			struct sk_buff *save = skbseq->root_skb;
+ 
+ 			skb_abort_seq_read(skbseq);
+-			skb_prepare_seq_read(save, data, tail, skbseq);
++			skb_prepare_seq_read(save, 0, tail, skbseq);
+ 		}
+ 
+ 		if (first_skb) {
+
+base-commit: bc86677763374a47d1722270f7bc5d37d586708a
 -- 
-Pavel Begunkov
+2.43.0
 
