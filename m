@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952599;
-	b=dvBOZUFHqui9SRKYr7pRDi/h6GJULxP+djYKkRROyEMl7u+8wcBYqEL8RRxuxA44wkvf
-	 QkrarQVbkdypyjuMMQzt3u3dZH6ANriNwRjf27/HVLKrUzECjMVCWS58oAmGOE3/1RAK0
-	 vY0uBQbFv/jGkCrPUFNJlIgTB8RO8HMsF7b+HdaYxY50msSL3/fPd+cD3CWIYRHShtCHw
-	 ryGPKK3pWQLQ26cD/Oupe1B+K7B2HrB6wPrMXhlwwPPPQD1M5wsAftKIDEeFoJEAL3kAT
-	 kmtjH8Mos4BviZB25mOoXzYcuGljLCiNjP1O8XjYZ8tL66II26N72dHO7dWeaKt6hUA==
+	t=1796952601;
+	b=CskvudnRmjP4VyJJ2jf0iHL5kf4mM6+L/uibe48QMRZ8Boi76UdK7eIYLDL8GMZLRZxx
+	 NUxMEfNHdf33i0Dejh09/UdqoKNj07xktwyUxxfsTXtxP8gyDlb5o7cmFfDnyPovGZ3Hv
+	 iYZltFE/zXJ+MRSswiiS2aYSkbh5WD8kDxabSZtJXM8RsOtWoYRZMvAYFzkDDUt7Q5Cbk
+	 ZnObfW5S9ZCz4Rv20aPViF5ptSFzqzJZQavDae0U85PBbca7LwEe3slazQN/fbUKRDRsm
+	 3u0Pl1vxtojsK4Rdha+URioY3KTYBd4TKPnMCqc2Rvlq6P8TAJbejdf9X6IYTOG4mkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952601;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6Ll7PCbDGIkcDXbXWm0QKWyugkTM9/ew8hhqXCq4T9Y=;
-	b=myfOUJ25D5Zjlt0ofOZK2SnsNyE1webLWc7Qkeky+EdKrmOfTzXHvOucoMT6wFIUIV7+
-	 0NDwsDN4YbtDcvqC3d4Gnkajux2sLYsjpGs1NIjZWE9yj4BgnEppv1oKf5mGlCt2+Meh+
-	 NwcwspVOdIZtCE+mSA5JMGTFeq/ie1pWmvB2Wi3OhrauT6yXb+Ngr4t5ORJhhHHTTSebg
-	 gp5ss+QhH110F5wl/85MgJqGOoxaT+IAvaJmkbqOME4sSluLQliKJ18cYxjg1yHnho2Hi
-	 49va65GXy2Y+zyVZB7mgpnH1d14fj9KMrvVydAka80wfYV6TCOw4AbBw2kemrUr7QRA==
+	bh=u4nKHKRBuw7n1pRCKjSOeGAzqGyxwDrbXOskY6mqGaE=;
+	b=IN9mXbTz4ROnH4QjJ0E64/lPDBpUIl+yzyiiTW4xlMX8hSwKuEDAEjmRPzbm/Cyc7tiv
+	 rUs++MLocq4NDaH4Zc+Wvi/wtBeNxSke4mewINdYNABjMmx8Nu27YzoStn1FV021b4aAY
+	 7WNr1mcbHFDFRHLMySPd6FQ+gJEAyAGtj5FWsUYUOivwwlsPjIReZjKrkyDleqBAisOWS
+	 6pe2HvMuum/9u7Hepj07+Bkk3lG0estoFdnJIaFiFNl/qF8jFUuvAeTAz3FyqW5P77erd
+	 SlI1a4Okl6d93rOwU/V1+WtUfMFS45I+D+wrIJmqK0HyUFEdottWAloOEcJV3mBu+ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/9bf2e2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+NZ02eS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCC2606A32D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5776F606A329;
+	Fri, 11 Dec 2026 01:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/9bf2e2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1141F0092B;
-	Fri, 11 Dec 2026 01:29:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+NZ02eS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D5A1F0093B;
+	Fri, 11 Dec 2026 01:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952598;
-	bh=6Ll7PCbDGIkcDXbXWm0QKWyugkTM9/ew8hhqXCq4T9Y=;
+	s=k20260515; t=1796952601;
+	bh=u4nKHKRBuw7n1pRCKjSOeGAzqGyxwDrbXOskY6mqGaE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M/9bf2e2mrfuAFNt/ss3VxgEwG9qCWSVvpqcetUbkwD9M5+fdkQI4tCg3aLRGXP5h
-	 d5m9pXLWktSY4VM5VW7b183sMdWfBzy+ofOl/UiCc9aaum3Xu5U1GTQTYLvb2nGDpI
-	 vk/6vzRZyveRuS8tm2OEWUrKiU8jSJeEEkCwcE1p1DYjTJOtWNPJR7+HjmR+RFSb/D
-	 wE4jqTTepOzMV1JNHxkY1B6ThrmlU8mYlyBZjEf39G3CLemR2USa1KwHFtP8qYiXZK
-	 tz8bciiXL1+VvLnfr+YxvWWSNyDa5Lj7dYOka6ZHkWfcFta0kQEJ+YI97qpqZbuduW
-	 eATq7ZPYGdUhQ==
-Subject: Re: [PATCH net 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
- within 13-bit descriptor field
+	b=C+NZ02eSf1C49w9+gE5Yol5Ak+BnRKMXTjFcy4ocM6gibFwVXE9npxKV6omomY8Dm
+	 eUC81Q5grNeFdMeDriXVp5yXP4C/5EF0dbYJSNTHB7Wr8gtFCo08MW72SEUjXdTeex
+	 1zFIj/S8jz7zgThALyLHOdqWNCpwtRk0MBSJWkUmvhTzTEviDvUYUP0c15gNxm8He4
+	 bdVPDSnCCTCg5/bThVNjCkO/AjqbAPcmKflNgrLMOItdvibsAN2vFviB0WRD4bvhTt
+	 XxPQbyvUu2sIoapZQbq9XgDeh7AGsLewUiFz9Ww7edC68rvpBwLeUnQiXSqPc8Jk14
+	 Ekwd8e8ADLflQ==
+Subject: Re: [PATCH net-next 1/2] net: do not skip addresses when the dumped
+ device is gone
 From: netdev-bot+sashiko@kernel.org
-To: wens@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- aiyengar1990@gmail.com, james.hilliard1@gmail.com,
- lorenzo.bianconi@oss.qualcomm.com
-Date: Fri, 11 Dec 2026 01:29:57 +0000
-Message-ID: <179695259757.3148.4726490611016151098@kernel.org>
-In-Reply-To: <20261208145335.2357050-3-wens@kernel.org>
-References: <20261208145335.2357050-3-wens@kernel.org>
-X-sashiko-severity: High
+To: yuyanghuang@google.com
+Cc: davem@davemloft.net, dsahern@kernel.org, edumazet@kernel.org,
+ idosch@nvidia.com, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, willemb@google.com, linux-kselftest@vger.kernel.org,
+ netdev@vger.kernel.org
+Date: Fri, 11 Dec 2026 01:29:59 +0000
+Message-ID: <179695259953.3148.10266089508851948200@kernel.org>
+In-Reply-To: <20261209072757.564319-2-yuyanghuang@google.com>
+References: <20261209072757.564319-2-yuyanghuang@google.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,96 +76,127 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Chain mode with enhanced descriptors: for MTU 8151..8162 this
-  patch now gives a 16KiB RX buffer size that the descriptors cannot…
+- [Medium] The new reset in inet_dump_addr() and inet6_dump_addr()
+  decides whether the device has changed by comparing ifindex values…
+- [Low] The commit fixes a user-visible loss of entries in RTM_GETADDR
+  and RTM_GETMULTICAST dumps (IPv4 and IPv6) and in IPv6 RTM_GETANYCAST…
 
 --
 
-net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor field
+net: do not skip addresses when the dumped device is gone
 
-This commit changes BUF_SIZE_8KiB from 8188 to 8176. The goal is an RX
-buffer size that is a multiple of 16 bytes, as 64-bit and 128-bit
-DesignWare MAC DMA buses require, while still fitting in the 13-bit
-enhanced descriptor RBS1/RBS2 field.
+inet_dump_addr() and inet6_dump_addr() resume dumps from ctx->ifindex and
+ctx->ip_idx. If the device the dump stopped at is unregistered, the
+leftover ip_idx used to be applied to the next device. This patch resets
+ctx->ip_idx when the loop reaches a device whose ifindex differs from the
+one saved at the start of the round.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index aa0f6c1f4bfb8..b534a7da9e02c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -521,7 +521,7 @@ struct dma_features {
+Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+
+> Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
+
+[Severity: Low]
+This patch fixes entries that go missing from RTM_GETADDR,
+RTM_GETMULTICAST and RTM_GETANYCAST dumps, but it has no Fixes: tag.
+
+The per-device reset of the index was removed when these loops were
+converted to for_each_netdev_dump():
+
+  cdb2f80f1c10 ("inet: use xa_array iterator to implement inet_dump_ifaddr()")
+  9cc4cc329d30 ("ipv6: use xa_array iterator to implement inet6_dump_addr()")
+
+Both commits deleted this reset:
+
+	if (h > s_h || idx > s_idx)
+		s_ip_idx = 0;
+
+Could Fixes: tags for these two commits be added? Stable trees that carry
+them (v6.9 and later) would then pick up this fix.
+
+[ ... ]
+
+> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+> index 0c4f0a0ad4517..28870650f928d 100644
+> --- a/net/ipv6/addrconf.c
+> +++ b/net/ipv6/addrconf.c
+
+[ ... ]
+
+> @@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+>  	}
 >  
->  /* RX Buffer size must be multiple of 4/8/16 bytes */
->  #define BUF_SIZE_16KiB 16368
-> -#define BUF_SIZE_8KiB 8188
-> +#define BUF_SIZE_8KiB 8176
+>  	cb->seq = inet6_base_seq(tgt_net);
+> +	s_ifindex = ctx->ifindex;
+>  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
+> +		/* The device the dump stopped at is gone, do not
+> +		 * skip entries of the next one.
+> +		 */
+> +		if (dev->ifindex != s_ifindex)
+> +			ctx->ip_idx = 0;
 
-[Severity: High]
-BUF_SIZE_8KiB is also the 8KiB/16KiB cut-off in stmmac_set_bfsize().
-Does lowering it give a 16KiB dma_buf_sz in chain mode with enhanced
-descriptors, which the descriptors cannot hold?
+[Severity: Medium]
+Does comparing only ifindex values catch every case where the device has
+changed? The commit message says:
 
-stmmac_setup_dma_desc() uses len = mtu + 26. chain_mode_ops has no
-set_16kib_bfsize callback, so stmmac_set_16kib_bfsize() returns -EINVAL
-and the size comes from stmmac_set_bfsize():
+  When the loop reaches a device other than the one the dump stopped at,
+  reset ctx->ip_idx.
 
-stmmac_set_bfsize() {
-	if (len > BUF_SIZE_8KiB)
-		ret = BUF_SIZE_16KiB;
-	...
+Here is a sequence where a different device sits at the same index. A
+round ends partway through device A at ifindex K, with ctx->ip_idx = M.
+Before the next recvmsg(), A is unregistered, and unlist_netdevice()
+frees slot K right away:
+
+net/core/dev.c:unlist_netdevice() {
+    ...
+	xa_erase(&net->dev_by_index, dev->ifindex);
+    ...
 }
 
-With this change, MTUs 8151..8162 (len 8177..8188) now get
-dma_buf_sz = 16368. Before the patch they got 8188.
+A new device B can then take index K. One way is "ip link add ... index
+K", which goes through dev_index_reserve():
 
-enh_desc_init_rx_desc() still caps the hardware buffer at 8176. In chain
-mode it only sets the chained bit, because des3 holds the next-descriptor
-pointer and there is no buffer 2:
+	err = xa_insert(&net->dev_by_index, ifindex, NULL, GFP_KERNEL);
 
-	bfsize1 = min(bfsize, BUF_SIZE_8KiB);
-	p->des1 |= cpu_to_le32(bfsize1 & ERDES1_BUFFER1_SIZE_MASK);
+Another way is moving a device that already has ifindex K into the netns.
 
-	if (descriptor_mode == STMMAC_CHAIN_MODE)
-		ehn_desc_rx_set_on_chain(p);
+In the next round xa_find() returns B at K. Because dev->ifindex ==
+s_ifindex, ctx->ip_idx stays at M. in6_dump_addrs() then skips the first
+M entries of B, which is the same loss this patch fixes. The new check in
+inet_dump_addr() in net/ipv4/devinet.c behaves the same way.
 
-A received frame longer than 8176 bytes then spans two descriptors.
-stmmac_rx_buf1_len() reports dma_buf_sz on the first one:
+The IPv4 dumps and IPv6 RTM_GETADDR still get NLM_F_DUMP_INTR from the
+dev_base_seq change.
 
-	if (status & rx_not_ls)
-		return priv->dma_conf.dma_buf_sz;
+IPv6 RTM_GETMULTICAST and RTM_GETANYCAST are different. The
+MULTICAST_ADDR and ANYCAST_ADDR loops in in6_dump_addrs() never call
+nl_dump_check_consistent():
 
-So stmmac_rx() calls skb_put(skb, 16368), but the hardware only wrote
-8176 bytes.
+	case MULTICAST_ADDR:
+		...
+			if (ip_idx < *s_ip_idx)
+				continue;
+			err = inet6_fill_ifmcaddr(skb, ifmca, fillargs);
+			if (err < 0)
+				break;
+		}
 
-On the last descriptor, len (16368) is greater than plen. The
-subtraction in stmmac_rx_buf1_len() wraps, and it returns 16368 again:
+As a result, cb->prev_seq stays 0 and nothing sets NLM_F_DUMP_INTR. Is the
+silent loss described in the commit message still reachable this way,
+through ifindex reuse?
 
-	return min_t(unsigned int, priv->dma_conf.dma_buf_sz, plen - len);
+dev_mc_dump(), which this patch says it mirrors, uses the same ifindex
+test. However, it calls nl_dump_check_consistent() at the end of every
+round, so the same case is at least flagged there.
 
-stmmac_rx_buf2_len() has a plen > len guard, but this path does not.
-skb_add_rx_frag() then attaches another 16368 bytes.
+Would it make sense to also add nl_dump_check_consistent() calls to the
+IPv6 MULTICAST_ADDR and ANYCAST_ADDR loops, or an end-of-round check like
+the one in dev_mc_dump()? The reused-ifindex case would then set
+NLM_F_DUMP_INTR.
 
-The skb ends up about 32KiB long. Roughly 8KiB of never-written
-page_pool memory sits between the two real halves of the frame.
-
-With RX checksum offload, stmmac_rx() still sets CHECKSUM_UNNECESSARY
-from the hardware status. Could this deliver corrupted payload and stale
-page_pool or kernel memory to sockets and AF_PACKET, or forward it out
-of the host, without detection?
-
-Chain mode with enhanced descriptors and MTU > 8162 (for example 9000)
-already appears to be broken the same way. This patch adds the
-8151..8162 window, where dma_buf_sz and RBS1 used to match at 8188.
-
-The commit message only discusses the buffer size value. It does not
-mention that the 8KiB/16KiB cut-off moves.
-
-Would it make sense to cap bfsize at BUF_SIZE_8KiB in
-stmmac_setup_dma_desc() for chain mode with enhanced descriptors? Another
-option is for stmmac_rx_buf1_len() to use the per-descriptor hardware
-buffer size and to guard plen - len the way stmmac_rx_buf2_len() does.
-
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2032
+>  		idev = __in6_dev_get(dev);
+>  		if (!idev)
+>  			continue;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208145335.2357050-1-wens%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209072757.564319-1-yuyanghuang%40google.com
