@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055057;
-	b=ZPU5ml2qsppzGr5PQMEfpgmcGePKSUL/bqQZNPCmQ6wUM85Or096cQKzv+bwocznzbWf
-	 HqsygA4fwj+zuvoz4vavMgwsqJx5S1EWJczSo/sbLg1sRRx5UNgHxRSpwpmTaHQAR4Js1
-	 2g8zioyjLpbkNkqSNeZzMjIdO7RaXn0BbGD6suYyV++Ti+yGybuNs9M2XyHEcaX0VRy1u
-	 ChUKgr3qGUexLEg09+puFvGR2wldfoID6QuYbRWJerPgcz1RBZAmMIckYIoAMdQNoWh3Z
-	 26Y9tRlHxOXEHfcmJUr6WyUrozX9LHvCVEe2HjW7jGXlCcphdmH13rUnQDW0DiKjs/g==
+	t=1797055094;
+	b=FoRfZ+fTUnY4/WWaFBffrLpdTr5rpUwZRb5yBuHNoY5/hol6htZS7kBBgHJPPypqk1xy
+	 pFZo9Y22RmOMXvhq8VbxMmJkwSR1laXT2xPcDICPBdAcLHe7f+1dnYFG4Y3zsIbN2CUwg
+	 5bckCQiPjmk3yZdyRUt5X08fnwQuBkbYl6DdQIblt56anPSWMw2KCMoDVzn2kT5uNuEDH
+	 TRUVWAy8lWmm/mDVeAYmrbnVJ8cFXgMn+8MFYtK4WF4+bfGW8GRboyVmTXtkDM0QiBuqB
+	 BbBhQs2uLGTlS73HYX7Utw3lLaekCkdAk4blF6WpwAuJtjm0M6o0/S7urU2ZhlYO3QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055094;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=t6Du18jihvsmZt69pvJIKzJ0N9x+NyNb2CAPYUdTPDQ=;
-	b=hVE1QFfMcMTfH2nmTOKKzlU1ywXW8mGr8s+eDo+giLwNGRSo1x7V2+Hxbhj2QgFM3GbM
-	 +YzpLtsQSLElVABTkrDC4AM1AR9Mofv5bKXpe1KXueL3y2KBn9+WrN6jtNFQflSFo12a2
-	 r7OCG46QaI4LWXqrNFESv1/WylVbj9m5XN3+Qc6JDivE8e9EF1rdHPnQKiEqgUY/SaF/R
-	 VA4Y2w76zLia++qLFlVFKs1bMp2nsDIMdGwhbyX8Th+0ByMaG1XF558fmwJ3g7y4DwMb7
-	 x4Of0822UvMhSwijUvrbqPSzaCNhGxgsxxA31eweDDHIj62tkc7EXw8ztbEEmlSW1zA==
+	bh=jmUIupu12CVw1NSZVyPPguFG+1EGBA5XJdcUs+61Swo=;
+	b=Gl2ToGEuBE5WIJzL9DS2qoCV8exPE0Muix0DMsJL3AL85etsXt+dCUJwAvqelJjUD3Jg
+	 oQyAlod6x3ILqsLNuLdBHWyVTW3UmbVfJaL0CJvA8rPXi+ZrxMvhc0KZTCqRae6L7YcID
+	 aTgpsSERnVLrbblTFXu2xrMP/i1dZ/hnBSbGqPkan1dIBP1hYxiZhFDNtwcD6R52zyN+g
+	 fp2g1hQa62EEQuSKTK3y5LuMUDWZdpiQZVzmy25cQ3fmvytFmxK60M4P/ALa/G5k1tTvC
+	 o/2E1+IkZ5GpZR+aH0jd+bMPLhhQp6/f4qkmT6JHNzWlavs85c7PxxfhWhTE0rL/G/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aHxLW8VH;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gfqQlpft;
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67823606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:57:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67823606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4B2606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aHxLW8VH
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so2213454a91.2
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:57:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797055057; x=1797659857; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=t6Du18jihvsmZt69pvJIKzJ0N9x+NyNb2CAPYUdTPDQ=;
-        b=aHxLW8VHVtJQfvc4aTNcxafDgsGMGWoDWWazUlUAhXly0owJ0o7YiDkDHPOUbvsyql
-         ErKRh/n87aXb0VW8ntWCLU9uZQnqDrQxozcqFTJTGMQdcpDEPhUvL9WS582z1/oX4AlU
-         ckDgDtQfuM4EsHgHJEibkvLz67hYZ+vv3XW7X8ssa5SMQuydkdxKxBNErsN/nAfYvBLC
-         dLCU0Mi6cyCM0lBZXTYoqV+gAxjzd1WebdNLdG2QpGWPjWQsL3T1W7jULkCqd+zEefRY
-         4TdhHECaCc4roWSwyfbJ1d6khdrzZZY3vGvRFbknr1EBQj3CYTV716RcKM4nqqjw1ZMA
-         MiIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797055057; x=1797659857;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t6Du18jihvsmZt69pvJIKzJ0N9x+NyNb2CAPYUdTPDQ=;
-        b=tz9FgFBOPTXa6byNjiufaOUHcTemWJ3zrteCSIaFnqtmuvDhAiXKnHrh6JtUajRitC
-         oKJ5KJsdAzO8mybhshUgLJOYtR0EzzG+NP33kIEUMHB5vcQ2e+tY88PHNOCfrfOGkfdn
-         mYz2hlkvTvEHc3/VsGwF6P5pl70p09xThCM2hA9TkHrCm/Iw1rRIB4TXWZRt8XjN65+X
-         3CF7pTB4/3C7BVMz3TDMv9QjapIzdCkEXWjUFsd4r415deO0it6hQ4PNH/ll4qaOqbp4
-         8Qf9W0UG0i+UCvNVvVxsPvZaKCPVzY65wSP4itxoAi3ZXpwusJaC3ZRXx8hRwVKNSX9p
-         BEBw==
-X-Forwarded-Encrypted: i=1; AL+hErFnI68YQmCfG86vuSuLknLpSEiTbbz/aAPidTjRPbNMwColEsRyAJYxUPqQbatG918UmRXypRw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuRKvGarQTpHBAS0s1w4uEpucRlJC3TQYhGo83j1iy/JRIb0pU
-	IggTfcQiuutFyYV8X6/n99UFoUw+eXoiHIsIeddtnQaxFVI5M/bUevd+38BIc8ACBrGwsL5eMeh
-	5TQSZTQ==
-X-Received: from pjvb7.prod.google.com ([2002:a17:90a:d887:b0:3b0:f7d8:3b91])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4e86:b0:3ac:ffb8:183b
- with SMTP id 98e67ed59e1d1-3b8ba808914mr3911637a91.51.1797055056536; Fri, 11
- Dec 2026 21:57:36 -0800 (PST)
-Date: Sat, 12 Dec 2026 14:57:35 +0900
-In-Reply-To: <179693700103.3148.6731362652962504022@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gfqQlpft
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797055090; x=1797314290;
+	bh=jmUIupu12CVw1NSZVyPPguFG+1EGBA5XJdcUs+61Swo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=gfqQlpftKWwYqriWYNUG9sVBH28qqwuix/2lEVQ6s6uSOdbUcxeuJeMuowiOFJt8b
+	 l3rEj0mn7syPjNKfAZ945n6PFwC4K2DLkqwUsQlxNCCylXW+7epM4p0Ugn4y/QEGtN
+	 SJIq620aFjm9de4bU5VqRpVfcIBM/6V3EzL4vEPA/92zmdgwHw/NqkiQuV7BjSuqOn
+	 TZFy2CvpIDaZdTeIvbezjDUcqaiEOMF3sDdCLmldghhEJHP5czzFT5e9YVTTfY1B/A
+	 KHyXM5KofM4V8RPtWWN+DBDz8n4QsAPXXqnGWgshCNEEhO6xcWm0zfVpwg6z8BsbYX
+	 lqIJEB9comRLw==
+Date: Fri, 11 Dec 2026 21:47:45 +0000
+To: Wei Liu <wei.liu@kernel.org>, Paul Durrant <paul@xen.org>, Juergen Gross <jgross@suse.com>
+From: faycalbaklouti <uugzozefng@proton.me>
+Cc: xen-devel@lists.xenproject.org, netdev@vger.kernel.org
+Subject: [RFC PATCH 1/2] xen-netback: bound frontend xdp-headroom and snapshot per-SKB RX headroom
+Message-ID: <179702565712.2219494.5777281738138446436@proton.me>
+Feedback-ID: 238960084:user:proton
+X-Pm-Message-ID: e9c99771905da67d688b14c755fd9758605660b0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,242 +60,166 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209030745.2198852-9-kuniyu@google.com> <179693700103.3148.6731362652962504022@kernel.org>
-Message-ID: <axzgVO6knqtcx-jN@google.com>
-Subject: Re: [PATCH v3 net-next 08/10] tcp: Introduce Generic PLB.
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 21:10:01 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] Generic PLB (on by default, tcp_plb_loss_rehash_prob=3D128)
->   measures delivery-rate regression against tp->plb_max_rate.
-> - [Low] The new tcp_plb_loss_rehash_prob entry in
->   Documentation/networking/ip-sysctl.rst uses "rehash" for both PLB and=
-=E2=80=A6
->=20
-> --
->=20
-> tcp: Introduce Generic PLB.
->=20
-> This commit adds Generic PLB, a PLB mode that works with any congestion
-> control. It rehashes a flow based on loss recoveries and on how far the
-> delivery rate has dropped below the flow's peak rate. It adds the per-net=
-ns
-> sysctl tcp_plb_loss_rehash_prob, enabled by default at 128.
->=20
-> Link: https://gist.github.com/q2ven/c04b56477dea4d1a58f5eadc4b07f9e0
->=20
-> > diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/net=
-working/ip-sysctl.rst
-> > index 17e0d1ea08d8c..acac6ddf2a632 100644
-> > --- a/Documentation/networking/ip-sysctl.rst
-> > +++ b/Documentation/networking/ip-sysctl.rst
->=20
-> [ ... ]
->=20
-> > @@ -1437,6 +1437,33 @@ tcp_plb_cong_thresh - INTEGER
-> > =20
-> >  	Default: 128
-> > =20
-> > +tcp_plb_loss_rehash_prob - INTEGER
-> > +	Base probability for Generic PLB repathing, mapped from [0, 1]
-> > +	to [0, 255].  Setting this to 0 disables Generic PLB.
-> > +
-> > +	Unlike tcp_plb_enabled which relies on ECN signals, Generic PLB
-> > +	is congestion-control-agnostic and evaluates repathing on every
-> > +	5th loss recovery (Fast Recovery or TLP loss recovery), reset
-> > +	upon PLB or RTO rehash.
-> > +
-> > +	The repath probability scales quadratically with delivery rate
-> > +	regression relative to the flow's peak delivery rate (matching
-> > +	the base probability at a 50% rate drop), bounded below by an
-> > +	exploratory floor (1/2 of the base probability for the first
-> > +	two rehashes and 1/8 thereafter).  Larger values make repathing
-> > +	more aggressive.
->=20
-> [Severity: Low]
->=20
-> Which rehashes count toward "the first two rehashes" here?
->=20
-> This entry also says the counter is reset "upon PLB or RTO rehash", so it
-> calls RTO events rehashes too. However, tcp_plb_check_rehash_loss() picks
-> the floor from tp->plb_rehash alone:
->=20
->     if (tp->plb_rehash < 2)
->         floor =3D base_prob >> 1;
->=20
-> tp->plb_rehash is only incremented in tcp_plb_rehash(). RTO rehashes are
-> counted in tp->timeout_rehash by tcp_write_timeout(), so they never lower
-> the floor.
->=20
-> tcp_get_info() also reports both counters as one value, and TCP_NLA_REHAS=
-H
-> does the same:
->=20
->     info->tcpi_rehash =3D tp->plb_rehash + tp->timeout_rehash;
->=20
-> A user watching tcpi_rehash would expect the floor to drop after any two
-> rehashes. Could the text say "the first two PLB rehashes" instead?
+In xen-netback, read_xenbus_vif_flags() accepts an arbitrary frontend
+xdp-headroom value without an upper bound, and xenvif_rx_skb() / rx.c
+re-reads vif->xdp_headroom across slot estimation and RX copy.
 
-I can follow up or update this if v4 is needed for another reason.
+Reject out-of-range frontend xdp-headroom values and snapshot the
+per-SKB headroom in struct xenvif_rx_cb so slot accounting and RX
+copy always use the same value.
 
+---
+Sent as an anonymous RFC without a Signed-off-by line (this account
+contributes anonymously; a maintainer is welcome to adopt and sign off
+on the change under their own name). Prepared with AI assistance.
+Rebased on Linux 7.3.7 + XSA-546 and compile-tested with
+make M=3Ddrivers/net/xen-netback/ KCFLAGS=3D-Werror xen-netback.o.
+ drivers/net/xen-netback/common.h |  1 +
+ drivers/net/xen-netback/rx.c     | 28 ++++++++++++++++++++++++----
+ drivers/net/xen-netback/xenbus.c | 20 ++++++++++++++++----
+ 3 files changed, 41 insertions(+), 8 deletions(-)
 
->=20
-> [ ... ]
->=20
-> > diff --git a/net/ipv4/tcp_plb.c b/net/ipv4/tcp_plb.c
-> > index 59e4fe3bfaf14..27301fa1e07a6 100644
-> > --- a/net/ipv4/tcp_plb.c
-> > +++ b/net/ipv4/tcp_plb.c
->=20
-> [ ... ]
->=20
-> > @@ -96,6 +98,68 @@ void tcp_plb_check_rehash_ecn(struct sock *sk)
-> >  }
-> >  EXPORT_SYMBOL_GPL(tcp_plb_check_rehash_ecn);
-> > =20
-> > +void tcp_plb_check_rehash_loss(struct sock *sk)
-> > +{
->=20
-> [ ... ]
->=20
-> > +	/* self-normalise MSS-per-usec rate, using the highest
-> > +	 * observed rate.  More regression, more rehash.
-> > +	 */
-> > +	rate_prob =3D 0;
-> > +	cur_rate =3D (u64)tp->rate_delivered << 20;
-> > +	max_rate =3D tp->plb_max_rate * tp->rate_interval_us;
-> > +	if (max_rate > cur_rate) {
-> > +		u64 deficit;
-> > +
-> > +		deficit =3D mul_u64_u64_div_u64(max_rate - cur_rate,
-> > +					      1 << 8, max_rate);
-> > +		rate_prob =3D (4 * base_prob * deficit * deficit) >> 16;
-> > +		rate_prob =3D min_t(u32, rate_prob, 255);
-> > +
-> > +		/* Don't decay plb_max_rate if the regression is
-> > +		 * under 15% (38/256).
-> > +		 */
-> > +		if (deficit < 38)
-> > +			tp->plb_stale_hops =3D 0;
-> > +		else
-> > +			degraded =3D true;
-> > +	} else {
-> > +		tp->plb_stale_hops =3D 0;
-> > +	}
-> > +
-> > +	if (tp->plb_rehash < 2)
-> > +		floor =3D base_prob >> 1;
-> > +	else
-> > +		floor =3D base_prob >> 3;
-> > +
-> > +	prob =3D max(rate_prob, floor);
-> > +	if (get_random_u32_below(255) >=3D prob)
-> > +		return;
-> > +
-> > +	if (!tcp_plb_rehash(sk))
-> > +		return;
-> > +
-> > +	if (degraded) {
-> > +		if (tp->plb_stale_hops < 2)
-> > +			tp->plb_stale_hops++;
-> > +		else
-> > +			tp->plb_max_rate -=3D tp->plb_max_rate >> 3;
-> > +	}
-> > +}
->=20
-> [Severity: Medium]
->=20
-> If a flow's rate drops because of competition and not because of a bad
-> path, can it end up rehashing at every evaluation?
->=20
-> tcp_rate_gen() only ever raises plb_max_rate:
->=20
->     tp->plb_max_rate +=3D (new_rate - tp->plb_max_rate) >> 3;
->=20
-> The only decrease is the 7/8 decay above. It needs a successful
-> tcp_plb_rehash(), deficit >=3D 38, and plb_stale_hops already at 2. Nothi=
-ng
-> based on time or rounds ages the peak.
->=20
-> Two ordinary cases can push cur_rate / plb_max_rate below about 0.29:
->=20
->   - more flows join a shared bottleneck, e.g. incast onto one receiver
->     downlink, where every ECMP path shares that bottleneck
->   - an earlier overestimated sample inflated the peak
-
-Overestimation from transient bursts is already damped by the
-1/8 upward EWMA in tcp_rate_gen().
+diff --git a/drivers/net/xen-netback/common.h b/drivers/net/xen-netback/com=
+mon.h
+index e33b938..fc7b52d 100644
+--- a/drivers/net/xen-netback/common.h
++++ b/drivers/net/xen-netback/common.h
+@@ -333,6 +333,7 @@ struct xenvif {
+ struct xenvif_rx_cb {
+ =09unsigned long expires;
+ =09int meta_slots_used;
++=09u16 xdp_headroom;
+ };
+=20
+ #define XENVIF_RX_CB(skb) ((struct xenvif_rx_cb *)(skb)->cb)
+diff --git a/drivers/net/xen-netback/rx.c b/drivers/net/xen-netback/rx.c
+index 0ba754e..6735c3c 100644
+--- a/drivers/net/xen-netback/rx.c
++++ b/drivers/net/xen-netback/rx.c
+@@ -45,9 +45,16 @@ static void xenvif_update_needed_slots(struct xenvif_que=
+ue *queue,
+ =09unsigned int needed =3D 0;
+=20
+ =09if (skb) {
+-=09=09needed =3D DIV_ROUND_UP(skb->len, XEN_PAGE_SIZE);
++=09=09unsigned int headroom =3D XENVIF_RX_CB(skb)->xdp_headroom;
++
++=09=09if (unlikely(headroom >=3D XEN_PAGE_SIZE))
++=09=09=09headroom =3D 0;
++
++=09=09needed =3D DIV_ROUND_UP(skb->len, XEN_PAGE_SIZE - headroom);
+ =09=09if (skb_is_gso(skb))
+ =09=09=09needed++;
++=09=09if (headroom)
++=09=09=09needed++;
+ =09=09if (skb->sw_hash)
+ =09=09=09needed++;
+ =09}
+@@ -95,6 +102,14 @@ bool xenvif_rx_queue_tail(struct xenvif_queue *queue, s=
+truct sk_buff *skb)
+ =09=09netif_tx_stop_queue(netdev_get_tx_queue(dev, queue->id));
+ =09=09ret =3D false;
+ =09} else {
++=09=09u16 headroom =3D READ_ONCE(queue->vif->xdp_headroom);
++
++=09=09BUILD_BUG_ON(sizeof(struct xenvif_rx_cb) >
++=09=09=09     sizeof_field(struct sk_buff, cb));
++=09=09if (unlikely(headroom >=3D XEN_PAGE_SIZE))
++=09=09=09headroom =3D 0;
++=09=09XENVIF_RX_CB(skb)->xdp_headroom =3D headroom;
++
+ =09=09if (skb_queue_empty(&queue->rx_queue))
+ =09=09=09xenvif_update_needed_slots(queue, skb);
+=20
+@@ -247,6 +262,7 @@ struct xenvif_pkt_state {
+ =09struct xen_netif_extra_info extras[XEN_NETIF_EXTRA_TYPE_MAX - 1];
+ =09unsigned int extra_count;
+ =09unsigned int slot;
++=09u16 xdp_headroom;
+ };
+=20
+ static void xenvif_rx_next_skb(struct xenvif_queue *queue,
+@@ -284,13 +300,17 @@ static void xenvif_rx_next_skb(struct xenvif_queue *q=
+ueue,
+ =09=09pkt->extra_count++;
+ =09}
+=20
+-=09if (queue->vif->xdp_headroom) {
++=09pkt->xdp_headroom =3D XENVIF_RX_CB(skb)->xdp_headroom;
++=09if (unlikely(pkt->xdp_headroom >=3D XEN_PAGE_SIZE))
++=09=09pkt->xdp_headroom =3D 0;
++
++=09if (pkt->xdp_headroom) {
+ =09=09struct xen_netif_extra_info *extra;
+=20
+ =09=09extra =3D &pkt->extras[XEN_NETIF_EXTRA_TYPE_XDP - 1];
+=20
+ =09=09memset(extra, 0, sizeof(struct xen_netif_extra_info));
+-=09=09extra->u.xdp.headroom =3D queue->vif->xdp_headroom;
++=09=09extra->u.xdp.headroom =3D pkt->xdp_headroom;
+ =09=09extra->type =3D XEN_NETIF_EXTRA_TYPE_XDP;
+ =09=09extra->flags =3D 0;
+=20
+@@ -395,7 +415,7 @@ static void xenvif_rx_data_slot(struct xenvif_queue *qu=
+eue,
+ =09=09=09=09struct xen_netif_rx_request *req,
+ =09=09=09=09struct xen_netif_rx_response *rsp)
+ {
+-=09unsigned int offset =3D queue->vif->xdp_headroom;
++=09unsigned int offset =3D pkt->xdp_headroom;
+ =09unsigned int flags;
+=20
+ =09do {
+diff --git a/drivers/net/xen-netback/xenbus.c b/drivers/net/xen-netback/xen=
+bus.c
+index 74c2745..40f8a79 100644
+--- a/drivers/net/xen-netback/xenbus.c
++++ b/drivers/net/xen-netback/xenbus.c
+@@ -395,6 +395,8 @@ static void set_backend_state(struct backend_info *be,
+ =09}
+ }
+=20
++#define XEN_NETBK_MAX_XDP_HEADROOM=09(XEN_PAGE_SIZE / 2)
++
+ static void read_xenbus_frontend_xdp(struct backend_info *be,
+ =09=09=09=09      struct xenbus_device *dev)
+ {
+@@ -402,15 +404,25 @@ static void read_xenbus_frontend_xdp(struct backend_i=
+nfo *be,
+ =09u16 headroom;
+ =09int err;
+=20
++=09if (!provides_xdp_headroom) {
++=09=09WRITE_ONCE(vif->xdp_headroom, 0);
++=09=09return;
++=09}
++
+ =09err =3D xenbus_scanf(XBT_NIL, dev->otherend,
+ =09=09=09   "xdp-headroom", "%hu", &headroom);
+ =09if (err !=3D 1) {
+-=09=09vif->xdp_headroom =3D 0;
++=09=09WRITE_ONCE(vif->xdp_headroom, 0);
++=09=09return;
++=09}
++=09if (headroom > XEN_NETBK_MAX_XDP_HEADROOM) {
++=09=09xenbus_dev_error(dev, -EINVAL,
++=09=09=09=09 "invalid xdp-headroom %u (max %lu)",
++=09=09=09=09 headroom, XEN_NETBK_MAX_XDP_HEADROOM);
++=09=09WRITE_ONCE(vif->xdp_headroom, 0);
+ =09=09return;
+ =09}
+-=09if (headroom > XEN_NETIF_MAX_XDP_HEADROOM)
+-=09=09headroom =3D XEN_NETIF_MAX_XDP_HEADROOM;
+-=09vif->xdp_headroom =3D headroom;
++=09WRITE_ONCE(vif->xdp_headroom, headroom);
+ }
+=20
+ /*
+--=20
+2.43.0
 
 
->=20
-> Below that ratio, deficit is about 181 or more, and with the default
-> base_prob of 128:
->=20
->     rate_prob =3D (4 * base_prob * deficit * deficit) >> 16;
->=20
-> saturates at 255. get_random_u32_below(255) only returns values in
-> [0, 254], so every 5th loss recovery rehashes for certain. Each one
-> changes txhash and, on IPv6, calls __sk_dst_reset().
->=20
-> Take a flow at 1/10 of its solo peak. It needs 2 certain rehashes to brin=
-g
-> plb_stale_hops to 2, then about 8 more decays before rate_prob leaves
-> saturation. After that it keeps rehashing at a falling rate. None of this
-> helps, because every path shares the same bottleneck.
->=20
-> The commit message mentions the "all paths share lower bandwidth" case.
-> None of the benchmarks cover a shared bottleneck or a drop to fair share,
-> though. Has the cost of these forced rehashes been measured?
-
-On a shared bottleneck, the sender cannot tell whether all paths
-are congested without trying alternative paths first.
-
-Evaluation only runs once per 5 loss recoveries, so those ~10 rehashes
-are spread across 50 loss recoveries, and a flow already suffering
-that many losses sees negligible overhead from changing txhash and
-doing a route lookup once every 5 recoveries.
-
-Then plb_stale_hops decays plb_max_rate down to the new fair share
-so rehashing settles on its own.
-
-In the unpaced benchmarks in the commit message (scenario c), all
-paths are saturated and continuously dropping packets, and aggregate
-goodput shows no regression compared to PLB off.
-
-
->=20
-> Separately, the field comment in include/linux/tcp.h says:
->=20
->     u64	plb_max_rate;	/* PLB est. recent max rate
->=20
-> The code applies no recency window, and the comment in this function says
-> "highest observed rate". Should the field comment be fixed, or should the
-> peak be aged over time?
-
-Time-based aging is intentionally avoided because it would forget
-the good-path peak during app-limited/idle periods or while a flow
-is on a degraded path in asymmetric ECMP, weakening evacuation.
-
-"recent" in the comment refers to plb_stale_hops decaying the peak
-toward current capacity, though I can clarify the comment if v4
-is needed.
