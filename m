@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020995;
-	b=gcp7IpGqWanzxdo/IBMhhoT6dzfliM1CuXlViKQpRVe+IZtDj139i5XRtQmLCGq/5T0R
-	 7ZyjDccMTFO3SMinR7FTUzdnoyj6CN8FfNziTjigGyXrGhVisBgLed/z/0yYH3fHwc94f
-	 6ydCtTjkQA/c8DpKoehhTHLF1R4lRrjtaPlWqPeNr3e+S+1AKZ1yYaAQ4Ara2c6HOqVoe
-	 /rViK78zWiil32u4jXuzFBHJoU+gcZNIvUugLjxndYXBPUU4y6fpreVvLw7GrWsfur/8h
-	 v+vpunGFgJKmcMNJYZCR/edgwgaJbMQfkON78ZU/1TyAAV/TaRvKCP+TgS5BeE8z1uA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020995;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yCe5K41nxIYmEawgjv7IZPt4ypeM1CmGfN27nPZe3FU=;
-	b=G8aNMfHL6UPN/WD0/VwhGTuRfSLLbqwfhhtAz9jwOQbVmIdQL6uF5zNW8+4Tyv3dfFpC
-	 2tK0mj3a23TqAmmkjfqzK7b25zyaxfx+3nqq/eNRYnmzuBeHPyNUxO3xOBhjfzCWOWJPg
-	 mqHSV2ARCSfBONBRxiaTL3raecngb1WMExjsHdDNrN9yJ7lyXQJ51nkDvypv1acXsjzpK
-	 KRap2NMgdtA/y5ik25r8m249w62lU1UW9v75F4Tuxmo8X7wBdx+V3xe0qwBIYrwGLxO/l
-	 d8K8JumJJvJPzhw+iQQP3sxFh3H047h5q7xBWGZq9Awddo7dQ90tckxCkRDSfU0UjLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kohiblock.com;
-	spf=pass smtp.mailfrom=kohiblock.com;
-	dkim=pass header.d=kohiblock.com header.i=@kohiblock.com header.a=rsa-sha256 header.s=protonmail3 header.b=OhKerR8h;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797021086;
+	b=zPIyRc4N55aXF8xe+CSe1PmPw2+pbmvOqv6BAbeTawhN4Heh/OHUYHfwGTKkb3Cul1TI
+	 ZdGq/2cnXT69HCBMb7hHGoaBSWLoB9rclrzx9Nb3USo5tn+GtFEUC1/GgMTcMREBNqyvB
+	 DL1eX+g/ZmWBK78RG/1JBe9Cb5GYoiqrgqjxcszTGaaLu7kz8B1N+syFDliY212ZK2bJ+
+	 upXkKkfF0CiFAWKzQGZ7MNLicJ+JPkCI+NbrIao1+MQuIH5kCD/Z1RurxxBdMD8hbp8bd
+	 P2/wVLdvHeRc8BaS4u0W8wAbfVt13Y5/W9Ma7s9pzfT53jgXlNoiL8sxope/G22uOpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021086;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lxxzHrjPXFrrMFlprul461fJbUxDmNWPmrL1C1HVDK4=;
+	b=gk9vf3GxCMjdae5kZTsvT5Nuqh26PlmXh52VhNl4ZVdo031qx2qa5zE5thk44+s7zcmI
+	 JU9S2RazvNb05u0sTGsnfYpFR6eqXB1nZwYQPqDHWCLwHSVjg2Bu/vkSlqUCVfaB4r3Kd
+	 BMjFMZbjLjIIv+1KnqyCsSOU4FOpb9X6S2miaHADTp+dT32BK5xJQK1f0ir8HMcmQqKW9
+	 qaTJ0Pg21wjj5FPn8NdRN+Qsad2y2q3/8/aAe3Ph1Z8Sf3l26mAWJ5IoIniDw9rFm4ywF
+	 SWnKgkX/FyEEw4sT6z18kHsF61otrOgtCe/wQTqale0U9usJKn+NZE1xHE4dTDksUYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvB2kYYM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB1E606A32F;
+	Fri, 11 Dec 2026 20:31:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvB2kYYM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797021086;
+	b=YZcgHiMpo1U9UHFCzt/VXKepGm0M/0rK2NlkBHg+LRw4JJ9/UHMBCe1du2vI3d3HI1ZJ
+	 Ma7btUR5Cby5YUbcKpxYf8G/e9XeSfroipA9U48R/qaUD5ffgGTjoaJxTTl/6zZs0LBzu
+	 MTirM8VpHvoMjQIG/IBNeSca0Gu5dgZzNgumOwT72Yf4qwumxAe9ZcMREE1CaLaMz+niy
+	 fS6Goc5gukBwWdvgaYnd/gaJRKdMXkTdbZlBSE1pKq4FoKxlWy/wa0RWjJ66/kBDcxECs
+	 NCEquP7NLR/BIWwbRQ/AYau/32WnCTY3+rGpilK6xYREDsnu6LzV5sNtE90EXOWZuGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797021086;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lxxzHrjPXFrrMFlprul461fJbUxDmNWPmrL1C1HVDK4=;
+	b=qO1osRf/rZsRihPaKLwAr8YOdin1sl2pk+RNOGvYxNr11YGKkQawM750u8x88Sv8kdkX
+	 gNP/mhlMSj3f2Eu7R4XCMuCJpuUrj1NSVHji32dMLb9FN4O6DmO1lddzvX7IpMNwwaKbr
+	 f836F+cnd0ISwD4oq0YhknHrHUBW7l7yUAuMcmHBb7jXIcBOPb+s4ra2S7wYTPObfnYZS
+	 1w0bJ55k75sZk7UZNYUqLtgiq3Hb7SrAkbUCI4g8K8rJDK7nL6o35aHXy1+3K411LkWWU
+	 JbXHbYdz1Xq4REWd1rRgDhIOX0GPSyx1FA2z3WYnpYtRpwcUBmkmvd8uRbQffxVH+gg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAE0606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 20:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAE0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kohiblock.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kohiblock.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kohiblock.com header.i=@kohiblock.com header.a=rsa-sha256 header.s=protonmail3 header.b=OhKerR8h
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kohiblock.com;
-	s=protonmail3; t=1797020990; x=1797280190;
-	bh=yCe5K41nxIYmEawgjv7IZPt4ypeM1CmGfN27nPZe3FU=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=OhKerR8hn9ISt7gi1RW8ejBRGokh6k4G80fsrNI/DxrrHobF+P5+uXe8G12wkqNTY
-	 MH5Z12L1AjtsrgmOLVMXNfmSv2rDmiU2geiBFeF0VjhUSPirR9ypemzQNuP7tazDS0
-	 joa1S6gFdkMo1J5nWiieEst6OM+yQVbjrxTXdglpaS+HVa09K3yNAk6CnN1VJ2p0Rl
-	 x9MYl+854BTAWQO7h7Rffs9ihwJ7v2Pjd40q1Vzp4XEdK/EFgGKNSIc61s5NX7G/nm
-	 Iiqs3dCa9MfgxfhawzqPlUBcRCVo0lzqDre6Ug5gnsef/DNv3VSOwCqo3ApDaNSycM
-	 ZE1UYr7GUlzkA==
-Date: Fri, 11 Dec 2026 20:29:47 +0000
-To: Sukhdeep Singh <sukhdeeps@marvell.com>
-From: =?utf-8?Q?Timoth=C3=A9e_Girard?= <contact@kohiblock.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, Tim Richardson <tim@growthpath.com.au>, netdev@vger.kernel.org
-Subject: atlantic: receive dies after RX buffer allocation failures
-Message-ID: <atlantic-rx-report.1796871468.contact@kohiblock.com>
-Feedback-ID: 100603121:user:proton
-X-Pm-Message-ID: 3dccf953e282d5aba3b40f12b6001b0bebd1d790
+	by smtp.kernel.org (Postfix) with ESMTPS id 70DF61F01567;
+	Fri, 11 Dec 2026 20:31:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797021086;
+	bh=lxxzHrjPXFrrMFlprul461fJbUxDmNWPmrL1C1HVDK4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GvB2kYYMWkaXLfO/XZ9rznZEi0uZNbszgpuVaEIQHSim1xD/dt5e0BfCJOs8ClQK8
+	 x7P6whscqkqmWKdaZpErktI2EGMAh0x7Os1c5XccLsh+KDaTVKCqqPI0iyuzrA8r4U
+	 h79uRLS/wYsBjBtUq73A/fo0fiCXj2LPSg4Xk8RjXT5V+v6HnWK+Fz5tlHjaq6CVBT
+	 1p7SC66bzZ201QZI2Vp+Dmgb5fRl+tFQk4dr8yY8qD4A2l7xJY5p0yAkWx4Luv8e5K
+	 2H0IcH5JfiITy4fCWKWSnlYR8lniDuE3zExxWrzw/FLVkg7oyW6qTcrG1A3RdsTAVL
+	 SgH/Z7JaUdqbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F0D0C52A2F;
+	Fri, 11 Dec 2026 20:31:24 +0000 (UTC)
+From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
+Date: Sat, 12 Dec 2026 00:31:24 +0400
+Subject: [PATCH net 1/9] net: wwan: t7xx: Skip TX release when no DRB is
+ done
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,137 +83,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-t7xx-fm350-s1-v1-1-733ff4626976@proton.me>
+References: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+In-Reply-To: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
+ Liu Haijun <haijun.liu@mediatek.com>, 
+ Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, Maksim Kukuruza <cyeteam@proton.me>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797021083; l=3368;
+ i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
+ bh=A/+ZJZp2ycN18khZcfzFAzd7wojtGDq+MUz6XYu7n9c=;
+ b=fcT0rjb4K8cNuxMe7ABuSnegEZjvFoC39C2zlssngaqUQuV1g36nDrZinnRfFH6XONtAhByGl
+ TBLgEqbnG5CAXIRgsIxqgcI7WXbZIZTp+Ano3DwFBa8CGvVbcrXn4VO
+X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
+ pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
+X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
+ auth_id=1847
+X-Original-From: Maksim Kukuruza <cyeteam@proton.me>
+Reply-To: cyeteam@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hello,
+From: Maksim Kukuruza <cyeteam@proton.me>
 
-On an AQC100, receive died twice in three days while memory was
-exhausted, on Arch Linux's 7.3.6 and 7.3.7 kernels (same atlantic
-srcversion): the IOMMU logged IO_PAGE_FAULTs for the NIC, then the
-interface received nothing more (DHCP got no lease), with TX still
-working (netconsole kept reaching another host), until reboot.
+t7xx_dpmaif_tx_release() counts the DRBs the hardware has read since the
+last release and then calls
 
-  atlantic 0000:0f:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT domain=3D0x001=
-a address=3D0xeb3ca5340a980044 flags=3D0x0030]
+	real_rel_cnt = min_not_zero(budget, rel_cnt);
 
-I am not a kernel developer. I asked an AI coding assistant (Claude
-Code, with Anthropic's Claude models) to find out why receive died on
-this machine and to propose a fix: it analysed the logs and the driver,
-wrote this report and a fix, and ran the tests below on my machine. It
-found two bugs in the RX refill path, both still present in net at
-commit 39938b43216c.
+When the read index hasn't moved, rel_cnt is 0 and min_not_zero()
+returns the budget. t7xx_dpmaif_tx_done() passes drb_size_cnt (6144), so
+t7xx_dpmaif_release_tx_buffer() runs 6144 iterations from the release
+index although the hardware has read nothing new. It unmaps and frees
+the buffers of packets the device hasn't fetched yet. Then it unmaps
+again slots that were released earlier, whose DRBs still look like
+payload descriptors. At the first of those that ends a packet it finds
+no skb and logs "DRB check fail, invalid skb". That error path doesn't
+advance the index, so the remaining iterations stay on that slot and log
+the error again each time.
 
-1. Stale descriptors, since commit 970a2e9864b0 ("net: ethernet:
-   aquantia: Vector operations"). aq_ring_rx_fill() moves sw_tail past
-   every RX buffer it attaches, and returns -ENOMEM as soon as one
-   buffer cannot be allocated or DMA-mapped. aq_vec_poll() then bails
-   out without calling hw_ring_rx_fill(), so the descriptors of the
-   buffers that were attached are never written: they still hold the
-   writeback of the frames they last carried. The next successful refill
-   moves the hardware tail past them, and the NIC uses their stale
-   writeback words as buffer addresses: the faults above. aq_ptp_poll()
-   follows the same pattern, and aq_vec_init() a variant of it. The
-   stale writeback still has the DD bit set, which is all that
-   hw_ring_rx_receive() checks, so the driver can also take those
-   descriptors for received frames and pass their buffers up the stack,
-   although the NIC never wrote to them (the counters of a test below
-   fit this). If the driver takes them before the NIC has used them, the
-   driver gets ahead, and the NIC loses the frames it puts in them until
-   it catches up. From reading the code only, two more things can
-   follow. If a complete refill runs before the NIC has caught up, it
-   puts the tail one short of sw_head, before the descriptor the driver
-   waits for: the NIC stops at that tail, and that ring receives nothing
-   until the interface is brought down and up. With LRO, a stale
-   writeback that is not end-of-packet also makes the driver follow its
-   old next_desc_ptr; the driver can then join unrelated buffers into
-   one frame.
+Return early when there is nothing to release.
 
-2. Stalled ring. aq_vec_poll() refills an RX ring only after frames
-   were received on it. A ring that runs out of buffers while
-   allocations fail receives no more frames, so it stays empty, even
-   after memory becomes available, until the interface is brought down
-   and up. Since commit be6cef69ba57 ("net: aquantia: fix out of
-   memory condition on rx side"), the poll completes NAPI after such a
-   failure, but no later poll refills the ring. In one test, one such
-   ring stopped receive on the whole interface, with no frame counted
-   even at the MAC (flow control was on, the driver default, so the
-   NIC probably paused its link partner; I did not check). In the
-   outages too, the whole interface stopped receiving; no counters
-   were read then, and either bug may have caused it.
+This was observed on a machine in real use. With the stock driver, TX on
+my FM350-GL stopped five times in about seven hours. Each time the
+journal kept 44 to 254 "DRB check fail, invalid skb" errors within 1-3
+s, along with iommu_dma_unmap_phys() warnings from
+t7xx_dpmaif_tx_done(), and journald reported 150,000 to 310,000 missed
+kernel messages. Twice there were AMD-Vi IO_PAGE_FAULT events as well. I
+found the cause by reading the code with an AI assistant, Claude. Such
+empty passes are common. A debug counter in my out-of-tree build hit 886
+of them in three days of normal use, counting every entry with rel_cnt
+== 0 without checking whether unfetched packets were in flight at the
+time.
 
-A stall may also be what the report in [1] ran into (AQC113CS, RX
-stalled after a global OOM, one queue with AllocFails), although there
-the MAC kept counting frames that DMA dropped.
+Claude Opus 5.5, running in Claude Code, wrote this patch and this
+message.
 
-Tests: on that NIC ([1d6a:00b1] rev 02, firmware 3.1.58, AMD IOMMU in
-translation mode), on Arch Linux's 7.3.7 kernel with the driver of
-v7.3.7 rebuilt as a module, using error injection (a test-only change
-that makes aq_get_rxpages() fail):
-- unpatched driver: IO_PAGE_FAULTs of the same form within 60 ms of
-  failing 1 call in 20 on one ring, and 18 of 20 pings to the gateway
-  lost 3 to 5 s after the failures stopped; with every call failing on
-  one ring for 8 s, that ring ran dry, then no frame was counted as
-  received, at the MAC or in any queue, for 22 s: the last 5 s of the
-  failures and the 17 s after them, until the test ended;
-- with only the first of the two patches described below: no fault in
-  94,130 injected failures, and no ping lost after them; with every
-  call failing on all rings, nothing was received in the 15 s after
-  the failures stopped;
-- with both patches: no fault in 227,367 injected failures; with every
-  call failing on all rings, receive came back 21 ms after the
-  failures stopped.
-The faults and the stall of the whole interface were reproduced in
-separate tests, not together as in the outages, and the one-ring cases
-were run with the unpatched driver only. In the one-ring case at 1 call
-in 20, three faults were logged while the 20 pings ran (the IOMMU driver
-rate-limits these messages), 0.1 s apart as the pings were, the last one
-4.8 s after the failures stopped. Counters read just before the failures
-and 3 s after they stopped, before the pings, show that the sum of the
-per-queue InPackets counters rose by 18 more than InPacketsDma did, as
-many as the pings then lost; within each of the other tests, both rose
-by the same amount. This fits the driver taking 18 stale descriptors
-before the NIC used them, and the NIC losing the next 18 frames in them
-before catching up. No test showed the stall described in point 1. The
-atlantic driver of v7.3.7 differs from net in two files (aq_nic.c and
-aq_pci_func.c), outside the RX refill path. All on x86_64. Traces logged
-less than 2 s before the first fault of each outage read "Not tainted";
-in the tests, the rebuilt module tainted the kernel as out-of-tree and
-unsigned.
+Tested on an ASUS VivoBook S14 M433IA (Ryzen 5 4500U) with a Fibocom
+FM350-GL (14c3:4d75, subsystem 1cf8:3502, firmware 29.23.30) that is the
+5G uplink of a home router. The same check has run there out of tree
+since 2026-11-25, on a 7.2 kernel and since 2026-12-02 on Debian's
+6.12.118 and 6.12.121. Outside of fault injection tests the error hasn't
+appeared since. Since 2026-12-02 that build also checks the hardware
+read index before using it. That check isn't part of this series, and
+outside of fault injection tests it has never fired. This exact patch
+was only build-tested on net, and no kernel selftests cover this driver.
 
-The fix is two patches against net, with changelogs and Fixes tags.
-The first writes the descriptors of the buffers that were attached,
-and moves the tail, before acting on the refill error. The second lets
-the poll refill a ring even when nothing was received and, as commit
-b65352a1bac6 ("gve: fix Rx queue stall on alloc failure") did for gve,
-arms a 20 ms timer that schedules NAPI again while a ring is short of
-buffers; it also schedules one NAPI poll per vector at the end of
-aq_nic_start(), for a ring whose initial fill failed. I am not posting
-them: I cannot judge driver code, and generated-content.rst asks not
-to submit changes one cannot defend. They were tested only as above,
-on this NIC (no PTP, no AQC113), and built on net. If a maintainer
-wants them as a starting point, or Tim wants to try them on his
-AQC113CS (hw_atl2, which I cannot test), I will post them in this
-thread rather than send them privately. I will test any fix on this
-NIC. Sukhdeep, could you take this over?
+Fixes: d642b012df70 ("net: wwan: t7xx: Add data path interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
+---
+ drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Separately, from reading the code only: aq_ptp_poll() returns without
-completing NAPI on any error (since commit 04a1839950d9 ("net:
-aquantia: implement data PTP datapath")), as aq_vec_poll() did before
-commit be6cef69ba57: PTP receive then stops, and a later close waits
-forever in napi_disable(). This NIC has no PTP to test it. The two
-patches do not change this: with the first one, aq_ptp_poll() still
-returns without completing NAPI after a failed refill.
+diff --git a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+index 236d632cf591..63a828a78d0a 100644
+--- a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
++++ b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+@@ -142,10 +142,11 @@ static int t7xx_dpmaif_tx_release(struct dpmaif_ctrl *dpmaif_ctrl,
+ 
+ 	rel_cnt = t7xx_ring_buf_rd_wr_count(txq->drb_size_cnt, txq->drb_release_rd_idx,
+ 					    txq->drb_rd_idx, DPMAIF_READ);
++	if (!rel_cnt)
++		return 0;
+ 
+ 	real_rel_cnt = min_not_zero(budget, rel_cnt);
+-	if (real_rel_cnt)
+-		real_rel_cnt = t7xx_dpmaif_release_tx_buffer(dpmaif_ctrl, q_num, real_rel_cnt);
++	real_rel_cnt = t7xx_dpmaif_release_tx_buffer(dpmaif_ctrl, q_num, real_rel_cnt);
+ 
+ 	return real_rel_cnt < rel_cnt ? -EAGAIN : 0;
+ }
 
-The steps to reproduce are not in this message: security-bugs.rst asks
-never to share publicly the reproducer of a bug found with AI
-assistance. The injection change and the steps to reproduce go to the
-driver maintainer in a separate message; other maintainers can ask me
-privately for them and for the full test script.
+-- 
+2.56.1
 
-[1] https://lore.kernel.org/netdev/97d99927-5b54-431d-a670-ce4e8c413439@gro=
-wthpath.com.au/
-
-Thanks,
-Timoth=C3=A9e Girard
 
