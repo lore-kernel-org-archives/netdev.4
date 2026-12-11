@@ -1,112 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983684;
-	b=rRvq5eNmyNPcIxOTTv2PSYqIeG01o6kvH+1CG13HWn7Z9oUr0U2Dstg4rmpTQyWtzG45
-	 WbA8OAzk3L+njt9J9yhgKqL+YQE8WUfLAlsZL3rNI6FSYgRKvL+OJ/o2ZFnHDPD9lrEdY
-	 SPxvV6CQZxwvrC9RG7Y9RPP3/4av4vtuP6kQY0qaUc1Mzw+C3QFKYTI+fKNHOmpJNBMRC
-	 JMNeXxGtDxaou/ZaUHVFt/GwOGoeZ3lkzMVkvvhMXOAsqxgiC/U8CoyP5rUDD32t0az8r
-	 3S7MtO6NJjInuim+Sbp4Yf3QKNdg/lyLIu5cQ0LaFMTsFjle+C2ibtj0ego812FqcRQ==
+	t=1796983695;
+	b=agP4r8C+BUIM3RzdY8CRY9WVZCyjgdRenVYv6ZWJsgRelvyuGxURYMe3gbitkqn7S5iL
+	 PZWB5rD0iyXy4VgTkdr5YPVOBKPm2TtsPLZAVyHTVaGh7YoaLCFiPBaNisfge54wb8k6+
+	 EnnbCjS0ZgNCXonuxlamQgSPSMjEHf9IWJODRY+aSraazfiauWAIEBvk7cABC3l91VFr+
+	 1WR881zo+QTJ7v+qP1PFr1I2a2IH0eUwTZ+OZWMRRq09Dm8JZSk1pmqcEAtK7c6i6oGWb
+	 zkZ1YXGBOPQlbgKRCU07K+2dH2Y1UhbyKFVgyV0pLF96UGpbyvDnBHJEX4OIlBCbpqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983695;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=;
-	b=qhPzuZ2UUXGMP78TTCt3B3LSbn0Wa2KhuczOknXajFTw6AmptD2WjvwnbLZqkL2EZCrE
-	 tN4jXpXo++kX9rHJ6oWKHt53k2SW+PlZVLOv330SO6DyiXyI5/YvuwjXnsZmeDGG/gJ9f
-	 Mq/Lqr2nKpaRJ1vv7sCwM+ogJUhiRwxXK23XVA5qLSpJNYRCa+iLvxFCAHfel2G2pqtrc
-	 TJRboVcs9/g7jf3VMZBSS6dwmnWllCbM3ANpCkBdFG3G+gOeCvKBh4Sp387gX2kIXFPFz
-	 sfOQiMIGdYCVDHgFUsW7yKsEu4RoosWQ3ap/Hks5wB6aqd2qAiTA8r8SBNaLyq1yd4g==
+	bh=aQrYFoHKf4hx9RVgogeWIxgWATSpbQqaJHo5QiyyO+E=;
+	b=NN5M3sDmXjhEoW+xUC1OnL2CmxAxTqjgv5JILSmMhcIcsCAJURslSWuD+4jRzqCcnm+5
+	 UrmFo142atNEg2FTtlE0v/W/UDvR43L7e+c7OrMVi9BWIne9qT8U9zWRbUrPQI1/JnFzF
+	 KrceyC60U8ruhvkLW6iSzHTufnGdJHOj29NKTN+oSAxGBqdyZkwQqr2hLEEr/u2wFpiQ5
+	 3IsiC5TJ52rinMe/8tceYvymZXa6RR6+86Bi6gb5Lh+IEbDEc8auFmfu5XfN+qQwT/AIa
+	 9ktc9xyDlhgqvKBqsw1VTBniXFTTyYmfzb6TNbsridDHCdNwxGqyRGSiVAsnJuVSPCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=muIC+0Z+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ELSsu91h;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JxhYeuxd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YU2+7fpR;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783B6606A325
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783B6606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7AB606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC7AB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=muIC+0Z+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ELSsu91h
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pGaT3882442
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:02 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JxhYeuxd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YU2+7fpR
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pqxI904772
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=; b=muIC+0Z+tA9YmbmX
-	fwzYns8mdS/wPpYcCyXJ9IcfbI2nVorXo+AlUPq/19Mxrsz1615/3cT40+3wnR1v
-	i+YPQ2Wyb8SGsPm194SgDbJbDfj4SIVNdqu9kfwgqT9BOcjHnMS/cpI/0repRidk
-	t5ohlJ/oe7B9DL1i3MpbVoBaDY+qQEQIAdBZHumzuzdTc8ndJGNL3DcoK5t3PICQ
-	20ACTLauEUVbI1eN+VZRiEJgac14pcsy6mnlI+HEtuuOlROc9mkDoCTqAgY9bUut
-	JLC03Xv5jnW2Nmz7K/qKDjbGYEbS2ixn8aptesshHz2Afi7tKf7QlWM4d1Bkgm3P
-	Ww9Ejw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv0uee-1
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=aQrYFoHKf4hx9RVgogeWIxgW
+	ATSpbQqaJHo5QiyyO+E=; b=JxhYeuxdg4+No/d6LeTf35DEDOUmy5WOB/2WLG1P
+	p1WTlJWtW5PhUJ87XDMXpm+MDSH4McMT0FfVaD/FNqKDmwAVLxHlZM+8Ss7fgEeD
+	nLGk94aVO3vICrnNwoZTKsOVJG14145ePz/5f5JgYDEQMhwCq9CfQGgg7iXySxYC
+	L8aGlEvkWfXMkKtjcqBXyPIrgyNlYYXS/PMq4NZruyFJClrkwBHab5PHBkwfiUhU
+	ieekT9Ybmo0ttJS2T4U1yIey98A9okDkfwcn8Op3kkSDN9iYqYVi/LEhr+cwSb2H
+	3+zLenwcN/NWYmtOA5wThtDmDf3XOydBflrAxZIQ/yA+0Q==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9xrb-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:02 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f045e399acso8532105ad.2
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:08:02 -0800 (PST)
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:13 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d7544d113so13989971cf.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:08:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796983682; x=1797588482; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=;
-        b=ELSsu91hICJYXRPSXnS0slHB+v+EUBBFltwS7fIrb4/x42TEunnrhdRZKdKaQK8/F/
-         X41rn0zmXzjHiPpQN7EdmBfsjnTANaqzgce5VS1KNqUkRHiWQIpc0jeJlwzFiJM0PM7+
-         hlvf5Oq+41ZJnsRMG2HoNBTwoP6Mpe148X1HrDaNZgeyY2xQ8330Ze331OiDCFK11lCG
-         SLugPXJRiqrucv1SgObQS0aBPCMgxFQdQaGPBHtNdA74qdJyIFy19jzPtVeJGE/tEY2m
-         PxddPPNv2GkKCMYf2XCFULF60NUfno60PSQd28PXdFEwY5aehBVkXoZ7897M1iOSu/Tp
-         tPFA==
+        d=oss.qualcomm.com; s=google; t=1796983693; x=1797588493; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aQrYFoHKf4hx9RVgogeWIxgWATSpbQqaJHo5QiyyO+E=;
+        b=YU2+7fpRmuAmSoascjaQ28YVoIJmWy4YFDPW4H6IyZZskeChqruHGt8T3+S45fP9+H
+         jG78v/NBrR+xTts4ulInmRSmw8es7p7XYX69PvIbSf1FLGucWc0R+R9QXbVL8hXYSqI2
+         7ilaZvU85Iw7TOu8y9JXY7ZCx2ivmt+1rL3MZOOpS6XL1zLwa5dHu1IpCtk//ZbaI0w9
+         9BYWhhbOyVCle9TrZ7eg8427eXivyNRuZagmc7vDXsnOjMGj4wm5foztDUgCeHGcrzGI
+         FX3/4LcOV2uDXxnYTUBZYEY8QFVsQwhPZGY305z366OvtUWk/Lt6QpJ75h8qu3mjIJIS
+         Tnlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796983682; x=1797588482;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=;
-        b=W4vV1fVgEOIhDzv7+gtXlUUF3n52ZUghOtuFmXZd3lmKnPrFZoAV7Yl2qnm8pa+rJL
-         obeWt8ulvHYAwAgiydDdQc47XXmJbOUikIwSygJf2pA+4c4j44WKOzYYEfmSTUvwikXz
-         erQpWdfubq9SodM7/MHXYjcgID8JewRSB8rR72OMbCYGfW2elMXHF9mQgTpMlivLyEbr
-         /75jyod4IeT1Ym3gBB4Keb/5jPdpTRClc9pmiLtogm+5chkq7Bh44fwEE/E7pg8KzOfQ
-         dFJwk4UaOSb1vyw2F8ED/oxX/8GL8ORy2cvsOyrb4SDuFd8kYVifeF+rTxVvX6XolMW0
-         TXgQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYOfZJOWR++1TBNs3EhikWft18w2aakGTa9wjpoXSDYazVliRrskc41CT3bKByULrLPQfEVbk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7Bgs+BK+0UnFN08CLiXMaecU2g/0477ywtIAlQN6K8tnzVHL6
-	4Uv2K6ESKzphl2DWze3TM5kI6kWVFTeQ3ejRJPG9Dhk15keZQdqcqG5MCLo6bYQVKcbY/jHUUi1
-	zIOaGGFW1slO2O2x0Af5S2RMUKNyDXN0T7WvRH9FPHMLMJdfaucd4x7r7Q48=
-X-Gm-Gg: AZFdTZcFIt99jncHKAUmglr6yTdNQfcFylrHfNq+Zm/mWuK3x455BhXI7wFgGZ5qnEG
-	7b/NA+2E/PQtmrUYWoRTtP8oz0+bWcAIjwpGDEt91pNiOPglocU/y/JB/RuSZOLeY+k4gsEg2jH
-	D27nUzwhGEEUYT/6tuXnWI6Bnv2JpkIkDkC/ACqlRd4OypgdC8wqAxnAbG65qwP93hR7QVucPCm
-	dxLwN5U/CtGgG7q+C2ET479sKiwNcTCUnTRoHK3tTAgbmfq1ciA5l+DxaoIyR3rU0aiSCQLI9dC
-	reNgOHbmWApY8PdruAh0aVFc2dL2o3KKonlO5F/tTovG17TXhorsfdvSFlFnYmKH9djsf9anVcD
-	ufS7qEOKQQZ/74yihxTwL0iDbgl4y9wXHz8rwDuRx82IxF6bcEo6F+T5BCn6cAvsEvfisxfedCh
-	YrV4cpTBwBN6vT/VYk9Khjid+uuVoeiXo7jJB+
-X-Received: by 2002:a17:902:ce8f:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f47bb3b80dmr24420845ad.55.1796983681970;
-        Fri, 11 Dec 2026 02:08:01 -0800 (PST)
-X-Received: by 2002:a17:902:ce8f:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f47bb3b80dmr24420555ad.55.1796983681479;
-        Fri, 11 Dec 2026 02:08:01 -0800 (PST)
-Received: from [10.133.33.51] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b670fsm13746505ad.70.2026.12.11.02.07.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:08:01 -0800 (PST)
-Message-ID: <b9ce6f49-02f4-4f45-978b-bd2a28ec4b4e@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 18:07:55 +0800
+        d=1e100.net; s=20260707; t=1796983693; x=1797588493;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aQrYFoHKf4hx9RVgogeWIxgWATSpbQqaJHo5QiyyO+E=;
+        b=PjY+E0CATzVnecSEJ4B9AEFDIGRZO4lGeldz4gfz8FRQEl3XnTpJ12lkT6LE806biP
+         dDkuabxpTaOKo2IuNFZoh6KM7PFPVYHkB16Kt8xfOVufJ+Ur1LTdccEgXT0DQ1d5OSpt
+         Ht9kG/dlUP/ISoNha18ga3aL6tTQn4kCHpDTxxOWUhJkAX8p+Z5BD10whQLBIhj47xR8
+         HulFpKKDnhFltZ8x4eQlCyRVzuNJc/rgyk5NP+DBJ5a1KmHRyRJ/AqY6rvGJ1UEkUscG
+         XhYamPh5/MW6rgb/elvyB2dNrOhoJenmVhhA4ewjyN+f6b8Zwxa5i9OY+1xH01un6CmQ
+         +Niw==
+X-Forwarded-Encrypted: i=1; AL+hErG0o8pCWaj4VyX1EZuybYYHpsbBV0+r8PSquD/VZQbTz28sKDLeHlHNFY6gvhwBdOqdDheXckU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8r1b+dio2eMNlw4gpS7sELrMyTvNJXdxb77Tcu6skbVEe3ydQ0
+	ss2/+tHsWc4e2Hsiv6YTfb5/nOfJCa3iVhLHCq3pU9ob+12ogIt4B9ySBka2dzpMMgYW3oWjmnG
+	4LtLbJMLUq8pSog0lacV1WvfhXaqERj4gqJQ4qT5DiclVaUfo+AE1TQhFOvA=
+X-Gm-Gg: AZFdTZf2riD8tHChKaKDQpvyFqPjxdtBZOsGRld6OzolAG31+3QorrRnOJ6eDSaXYIU
+	Dmj3V4Q9GEe8SHDxYEN81zQJsIiPPeWsBMWcNsKnC9OCcsme3CPCJVMH5ofuJ/K1acu1ikegFnb
+	6wUrq00rqg2APJ9Qh2/KLMLMgzlO/DGwTlEg6AnWKiyWsy+m9ERaurQiqIWrzHlrfDqWu7xHxh9
+	GeP8KI1r53ZGXCxNBByo2sRmuDsZVB3m4WWqK+Gj6ha/zNiOtj1gj3rjsUikv1k+xrrjkgbbWuK
+	1kE0uQVyp1FOgkU6v9AM9d4CFqIe7OX0RAoU+4B3rpcYk0uCroe08g17gtQUUfilDriUYHrmv22
+	Y00Rz7Qxbw7M2pHHY0eV8ChllJq1Ta3TfrSVQoNJu6aaarNu0ZbfT8no9EJkIWzU=
+X-Received: by 2002:a05:622a:514:b0:55c:fa5a:b232 with SMTP id d75a77b69052e-55e98f90824mr34121861cf.4.1796983692496;
+        Fri, 11 Dec 2026 02:08:12 -0800 (PST)
+X-Received: by 2002:a05:622a:514:b0:55c:fa5a:b232 with SMTP id d75a77b69052e-55e98f90824mr34121471cf.4.1796983691827;
+        Fri, 11 Dec 2026 02:08:11 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm31132705e9.14.2026.12.11.02.08.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:08:10 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:08:10 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, maxime.chevallier@bootlin.com,
+        andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+        alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
+        hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+        Jose.Abreu@synopsys.com, boon.leong.ong@intel.com, horms@kernel.org,
+        andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+        martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+        jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+        matthew.gerlach@altera.com, boon.khai.ng@altera.com,
+        linux@armlinux.org.uk, netdev@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
+        nb@tipi-net.de
+Subject: Re: [PATCH net-next v14 5/5] net: stmmac: rework stmmac_rx to
+ support XDP rx multi-buff
+Message-ID: <axvLiv-43_HshDfR@lore-desk>
+References: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
+ <179646788378.3146.10539328034123068463@kernel.org>
+ <axRasA7KMW4sZXZ2@lore-desk>
+ <willemb.2f46da59961e7@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,135 +133,187 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: qcom,ipq9574-ppe: Add
- IPQ5332 support
-To: Til Kaiser <mail@tk154.de>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>,
-        Lei Wei <quic_leiwei@quicinc.com>,
-        Suruchi Agarwal <quic_suruchia@quicinc.com>,
-        Pavithra R <quic_pavir@quicinc.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261210193823.1419650-1-mail@tk154.de>
- <20261210193823.1419650-2-mail@tk154.de>
-Content-Language: en-US
-From: Jie Luo <jie.luo@oss.qualcomm.com>
-In-Reply-To: <20261210193823.1419650-2-mail@tk154.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: TmTJgEoo49hdrU9xSNT5q2TpPi3VqQTz
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1bcb82 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=nSWylTmFGROYY2x7j-oA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX+OrPaoK7RuHQ
- 1A7iDMCtbbglXEOCzB0nMFtqemzCdfaF0Vc4xT6e0Udm1vQ3oX+NPklU943Rv2bHDmN4KnE75K9
- 2S1mLJ/FDaYE5X9i2uPRlP0XJQWYDw99L2GNR6vihFxS6HsO/Owb8hbXD9xdIi4FFnOF1XwG/Ye
- 7HNPOMBZsScMMKsan2eihAbmhmfniAFPVZka3Iz+IOBL6UcASG/BDPYswACAvhnhl/1sXYI2e69
- gAiUN9EfHaDWtv2zm6aducgXwwmxxcicmGxSfCkx7jeDAYSelMyOyHy0vIYHV31+iEFskb9owJi
- 8/Cyp8lMZAc6y73tiw9WguDF5Px/zy5TuU+VA9DzhodgQplDdHZL0qHh0ucVBBf8Ju5D22NDST8
- kFkAdwcX8t8RxE+Lv9MgL8Oqrmt+YX2FRq9fMltFLyeh5DFEy0dp0940xFfyOKQUL/Ze0TClRcO
- ZZ3SjnT0zwB62Gp88Aw==
-X-Proofpoint-ORIG-GUID: TmTJgEoo49hdrU9xSNT5q2TpPi3VqQTz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX5mv5VrTo/Fnv
- WPiSJpMW9FMGPDCYyLzxIVpe9khXHRF3TfftB5pHPCAqKNGxqfVAHAcyUcR0H7FSaasxP0Uh940
- Co/cypWb61SpWko/ROtbCVyJrknDp/Q=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="iFR8AsUpzzPfx968"
+Content-Disposition: inline
+In-Reply-To: <willemb.2f46da59961e7@google.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX9zYMWk1qDLtZ
+ mkNaa2F9DNYI37LMQd28uUSq2NbJ+5M0NfSajLdS+ohiA9R2I6ZB2r/np/Ubjawden5xGRFbQ6e
+ wNQ8f+iTivS6IXKbQBFqMaOcL/7YLsI=
+X-Proofpoint-GUID: jXpPInlbB1t7rkeeANq-9Wp-5IEhHo36
+X-Proofpoint-ORIG-GUID: jXpPInlbB1t7rkeeANq-9Wp-5IEhHo36
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bcb8d cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=bSV2TVCEIAMJUSO_y3MA:9 a=wPNLvfGTeEIA:10
+ a=7HlFlqkj_jDOleyuSIcA:9 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfXzAg+u3aKKXIB
+ J5dk0IRrNy32jrq6r6azjrWvou8J1BtBbjUrZ1sPW8TJazE00WH6wuSBENGW/hurEe+iiXd3Wgs
+ JAP9fuBByHnqi8QlAEGs+hWhenj7dhYkZmUwzNLNYf17xRwCkqZSwrxHPSIDJqHHJRhawG2oloS
+ Z5WqqIpeBtAzpmWxosPUawuJfZcOmVie7G4LQZAiefft7P1wbP/0gPz6kHNWxmIvjF7U78O86sm
+ JpLsc4kVhiZLVHebrne2goWJ+O1bTKzypq/XGdgw2liYuu5yqxqM5rxzIq+BvHKu2B7IrkmUq+V
+ AM8ZBNBMBz3VKzmoAIWZc/gKsCBC54AKdnm4lJPGkrAP7pcwBmXXPC0GkXLyrhRUG3ikiFy5wL/
+ Mv9PkgpFDSctSAcsvDC6L/8KNDzLwOafyVLSZL42QMbLhoEb6QrdckDDd6LK/SBhBpWGnhcEwfp
+ ycgZRJPTrO0dw82HggQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110040
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110040
+
+--iFR8AsUpzzPfx968
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Dec 10, Willem de Bruijn wrote:
+> Lorenzo Bianconi wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issue(s) to consider.
+> > >=20
+> > > Critical: 0 =B7 High: 0 (1) =B7 Medium: 1 =B7 Low: 1
+> > >=20
+> > > If you believe none of the issues are legitimate, please reply to each
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patc=
+hwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your =
+reply
+> > > (one such reply per series is enough).
+> > >=20
+> > > - [Medium] TX descriptor buffer-length field overflow on XDP_TX of a
+> > >   tail-grown fragment.
+> > > - [Low] net: stmmac: stale xdp_frags_truesize after
+> > >   xdp_buff_shrink_tail()
+> > >=20
+> > > Pre-existing issues:
+> > > - [High] Concurrent lockless page_pool direct recycling from a differ=
+ent
+> > >   NAPI context.
+> > >=20
+> > > --
+> > >=20
+> > > net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+> > >=20
+> > > This commit reworks stmmac_rx() to collect every descriptor of a frame
+> > > in an xdp_buff kept in rx_q->state, so the XDP program sees the whole
+> > > frame, including any fragments. Fragmented frames only go to programs
+> > > loaded with BPF_F_XDP_HAS_FRAGS, and the skb is built with
+> > > xdp_build_skb_from_buff(). The xdp_rxq is now registered with the
+> > > page_pool page size as frag_size, so bpf_xdp_adjust_tail() can grow
+> > > fragments.
+> > >=20
+> > > > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > > > index c429cb9e1ccbe..0edc92d5fb306 100644
+> > > > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > > > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > >=20
+> > > [ ... ]
+> > >=20
+> > > > @@ -2351,6 +2349,10 @@ static int __alloc_dma_rx_desc_resources(str=
+uct stmmac_priv *priv,
+> > > >  		goto err_free_buf_pool;
+> > > >  	}
+> > > > =20
+> > > > +	rx_q->queue_index =3D queue;
+> > > > +	rx_q->priv_data =3D priv;
+> > > > +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
+> > > > +
+> > > >  	if (priv->extend_desc)
+> > > >  		rx_q->dma_erx =3D addr;
+> > > >  	else
+> > > > @@ -2362,7 +2364,8 @@ static int __alloc_dma_rx_desc_resources(stru=
+ct stmmac_priv *priv,
+> > > >  	else
+> > > >  		napi_id =3D ch->rx_napi.napi_id;
+> > > > =20
+> > > > -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_i=
+d);
+> > > > +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi=
+_id,
+> > > > +				 rx_q->napi_skb_frag_size);
+> > >=20
+> > > [Severity: Medium]
+> > > Registering a frag_size here turns on bpf_xdp_frags_increase_tail() f=
+or
+> > > this rxq. Can a frags-capable program now grow a fragment beyond what=
+ a
+> > > single TX descriptor can describe?
+> > >=20
+> > > stmmac_rx() attaches the buf2 payload as a fragment at offset 0:
+> > >=20
+> > >     if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
+> > >                                 buf->sec_page, 0,
+> > >                                 dma_dir, &ctx.xdp)) {
+> > >=20
+> > > This happens on any core with buf2 capability (GMAC4/XGMAC), not only
+> > > with SPH. GMAC4 also sets GMAC_CONFIG_JE, so frames longer than
+> > > dma_buf_sz can use buf2 or several descriptors even at MTU 1500.
+> > >=20
+> > > With frag_size equal to PAGE_SIZE << order, bpf_xdp_adjust_tail() can
+> > > grow the last fragment to the full page_pool page. That is 16384 bytes
+> > > on 16K-page kernels and up to about 64K on 64K-page kernels.
+> > >=20
+> > > If the program then returns XDP_TX, stmmac_xdp_xmit_xdpf() puts each
+> > > fragment into one descriptor and never checks the length:
+> > >=20
+> > >     int len =3D frag ? skb_frag_size(frag) : xdpf->len;
+> > >     ...
+> > >     stmmac_prepare_tx_desc(priv, desc, !i, len, false, ...
+> > >=20
+> > > The descriptor helpers then mask the length to 14 bits:
+> > >=20
+> > > dwmac4_rd_prepare_tx_desc():
+> > >     p->des2 |=3D cpu_to_le32(len & TDES2_BUFFER1_SIZE_MASK);
+> > >=20
+> > > dwxgmac2_prepare_tx_desc():
+> > >     p->des2 |=3D cpu_to_le32(len & XGMAC_TDES2_B1L);
+> > >=20
+> > > Wouldn't a 16384-byte fragment be programmed as a 0-byte buffer, and
+> > > larger ones wrap modulo 16K? The descriptor would then disagree with =
+the
+> > > mapped length and with the total frame length in TDES3. That could put
+> > > truncated or malformed frames on the wire, or cause TX DMA errors.
+> > >=20
+> > > On 64K-page kernels the linear head could already hit this before this
+> > > patch. The fragment case is new.
+> > >=20
+> > > Should frag_size be capped, or should stmmac_xdp_xmit_xdpf() reject
+> > > buffers over the hardware per-buffer limit?
+> >=20
+> > This issue is real, but it has not been introduced by this patch since =
+we can
+> > have the same issue even on the head of the xdp_buff, not just on the f=
+ragment.
+> > I think we should fix it with a dedicated patch.
+>=20
+> This appears to not hold with 16K pages, running GMAC4 or XGMAC (14-bit
+> TDES2_BUFFER1_SIZE_MASK / XGMAC_TDES2_B1L, max 16383 bytes)
+>=20
+> (Not sure how likely such a config is with this device.)
+
+I guess this issue is already fixed in the following patch:
+https://lore.kernel.org/netdev/20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd=
+5d5ebe@oss.qualcomm.com/
+
+Regards,
+Lorenzo
 
 
+--iFR8AsUpzzPfx968
+Content-Type: application/pgp-signature; name=signature.asc
 
-On 12/11/2026 3:38 AM, Til Kaiser wrote:
-> IPQ5332 uses the same PPE architecture as IPQ9574, but has two front
-> panel ports instead of six and four interconnect paths instead of seven.
-> 
-> Add the qcom,ipq5332-ppe compatible and constrain the interconnects
-> and port nodes per SoC. Apply the port-count limit to both container
-> and port naming forms.
-> 
-> IPQ5332 also needs the GCC IM sleep clock. Keep the shared EDMA sys
-> and apb resets, and constrain the PPE clock counts per SoC.
-> 
-> IPQ5332 EDMA has 24 TX/completion rings, 16 RX descriptor rings and eight
-> RX fill rings, so the full EDMA interrupt set comprises 49 interrupts.
-> Constrain the interrupt counts and ring names per SoC as well.
-> 
-> Signed-off-by: Til Kaiser <mail@tk154.de>
-> ---
-> Changes since v2:
-> - Dropped Krzysztof Kozlowski's Reviewed-by: the reviewed binding used
->   positional EDMA resets. This version uses the named sys and apb resets
->   already in net-next.
-> 
->   .../bindings/net/qcom,ipq9574-ppe.yaml        | 91 +++++++++++++++++--
->  1 file changed, 83 insertions(+), 8 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
-> index 96e9b9420892..f3708a33ce47 100644
-> --- a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
-> +++ b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
-> @@ -74,6 +74,10 @@ description: |
->      +------->|             QCA8075 PHY             | | PHY4  | | PHY5  |
->       (clock) +-------------------------------------+ +-------+ +-------+
->  
-> +  IPQ5332 uses the same PPE architecture with two front panel ports and two
-> +  UNIPHY (PCS) instances. Its Ethernet datapath has a CPU port (port0) and
-> +  two GMAC/XGMAC ports (port1 and port2).
-> +
->    The IPQ5424 PPE reuses the same switch core, but wires up only 3
->    front panel ports (GMAC0-2) and the single EDMA FIFO interface; it
->    has no EIP FIFO and no ports 4-6.
-> @@ -81,6 +85,7 @@ description: |
->  properties:
->    compatible:
->      enum:
-> +      - qcom,ipq5332-ppe
->        - qcom,ipq5424-ppe
->        - qcom,ipq9574-ppe
->  
-> @@ -88,18 +93,22 @@ properties:
->      maxItems: 1
->  
->    clocks:
-> +    minItems: 4
->      items:
->        - description: PPE core clock
->        - description: PPE APB (Advanced Peripheral Bus) clock
->        - description: PPE IPE (Ingress Process Engine) clock
->        - description: PPE BM, QM and scheduler clock
-> +      - description: PPE sleep clock from GCC
->  
+-----BEGIN PGP SIGNATURE-----
 
-The GCC IM sleep clock is not for PPE, so it should not be listed in
-the PPE clocks, please remove it.
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxvLigAKCRA6cBh0uS2t
+rLb8AQCsHAgHRxKR4+PUcRabyp3DDWxhNOGKQ1V7y9Hq8/PLHQD/QQwta4G2IHyG
+uwV/EjvzeSavk6YBAKlYvftaAd9fDgs=
+=MmgW
+-----END PGP SIGNATURE-----
 
->    clock-names:
-> +    minItems: 4
->      items:
->        - const: ppe
->        - const: apb
->        - const: ipe
->        - const: btq
-> +      - const: sleep
-
-Same here.
+--iFR8AsUpzzPfx968--
