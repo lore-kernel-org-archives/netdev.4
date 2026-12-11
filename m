@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955609;
-	b=IPKQgOKmL9Vr16tsD/ynhi+0vg6kXI+HkO+oH1002ss0YdCMlLxz8XtzW8m3hU066I+v
-	 zpVN/eM4FT5vDMVvU6u+RDkLSDdxgoqcHpEw7GdgY+mG7URYV+T1pAZ409w7IyurFh/gH
-	 qc3giMRsVwxYONRESS6UZCyH7C08tRJgipvvWTifCyTNs/pPafXv6w8HbjlElUkuk+9At
-	 SZGnQwewXOgGYbNvJVOfKuF+6J1faJexhC+KH5sPq48bN5E/dEFGlVHTQ/FkP1ecwiGVh
-	 p6jwaZyqPn0NBMjtIpjXL0nUZqt+uC49U9EvLlLKHSfbrb/T9b+IYYk0g9G19bWdRUw==
+	t=1796955658;
+	b=Q3BnYBvWkWu1qajJfWcE/w317s60phbMAiW/1MLWN52dssPGTn0zDRKKynvaP6r5KJc0
+	 bfHFhlyXkU6PFs4oFWf3zn56E+kFSF3DQ+NePhPhZxk864XnreoPhVVz/HaHe2/9/pUpC
+	 4OxVwd2iqFedFF/V/XHwC4ckxRty6rbA2xi1kMrsOJLs+pwaRUdtPjiS67Qx7EWWzRHOH
+	 yXnNjQuPzSKvLb4tWtmB+8jD7UflA7byaiDgn0s70cAl8fvGhqSZWd7o/mcWwGgVx5hYT
+	 pNrcZZW9FHKnsrpQgotJXrolJUnW9P6cPcI2OjkfB5Z8pJNi7QJha0/lu/w+f1vLpYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955609;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yTO4VFaGInxICNrGRdpp+PtlQrOULbxxPhL9FpC7SPc=;
-	b=wL78FYctpR6Gz0LRxRiWMC2XnE+HttoCFqPHaBfuP4i7lQK/jTP4bsFdK97Vf67k1rVD
-	 X96KsFcVv2zhwJaxe0HObSAYdJpvxGV7e2q3xSeVYk1FKKKSKh+2v0EehAj66H8xyzb3s
-	 jgCTRaM44O3BadGFAgs7wbZkYOZ0bzJA/Wx5NJooJggeu3dfSnzhCMli597bWe3AMRi9I
-	 McXmbCiGB/b2r/R1JZddYQuY4+PjGe+JcY+KOMaFCwsa33uU4MTrEdF3cXGUWhzb2JWJC
-	 le6dqa2xZ756YZHY3pDOyws/Nx+zZMTAGS9dyn4/LHMKy9yZEMk6XKCelEsifMr/lAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
+	b=pyruMBJsviTHLAbqrAL1oRfuni+xXJFD6/usVD7HNjTIz0er8fbaaDBq9iinCJVpkqvv
+	 zHTN53h353XmUW9eAYr8HnEOge6s13c4bJeGEto2H2fE6pUm1zohRoi9/a4IF48ntLU58
+	 pBg4PbljDbKrHmTIeQeV9cVFzz00b4vb5Pk8OxAUGCzafnsqcoFEF33zGq2/TTHuK2NQB
+	 wn5ImzuIIeWogZ8XRUc49h1QdyWBkncNL2lyO/Rgqeh5pbj9JEc5fX93mcyXxCrD19ADh
+	 H6Un4611eBDYx3/k59ik1gl8HxZql+gscRw8t346ytLSuRpllXuvYOAn/rMtKInqZ8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CYCpIojN;
-	arc=none smtp.remote-ip=91.218.175.27
-Received: from mta0.migadu.com (out-27.mta0.migadu.com [91.218.175.27])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFfomOXx;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE0C606A325
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE0C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DC1606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CYCpIojN
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=V/dZKwyp0e/R84HL10/rHx/7Vz3iWlBvuNWcxHAcC0o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796955606; v=1; x=1797560406;
- b=CYCpIojNmjvGG5ETUNOhmg4abbJiUUFKFiCUrvaT/t95jRw1+vEJVGReylfbyEnzJZ5Vkl+k
- 1gfAcUiWUal+Z858d/3w2FuP9o3t9CEGRmglSkLI+rHBSFVAwjlpcu+hYjb4K0HR4pI3zKEA8ls
- z7L82J5pCz/AXyUnGGts8wfU=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9651d6a0e633c985;
-	Fri, 11 Dec 2026 02:20:05 +0000
-X-Mizu-Trace-ID: 9651d6a0e633c985
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5b7be7a0-2975-40dd-9610-40680778e94c@linux.dev>
-Date: Fri, 11 Dec 2026 11:19:53 +0900
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFfomOXx
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92179251e32so2847566d6.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:20:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796955657; x=1797560457; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
+        b=cFfomOXxOP3/IDzDcuLp0eNn4mBD0Awas/GGMGp/7olOwd3BGCl1qBJTIcpacYgeWZ
+         1EMdO03fKu9bL7meta4NiTSNLmmpqw2ijPHYaEAYLe2+gyCg3VmFo5p5vIWRqpqUmudv
+         rcqB/krE/T2AwTlBowCnKW+of+KDH4/VttiIZxXmE+SzeJ8VEuUoWiC2EzebWKA+1Opg
+         v9KFXF68rdgo7HrfEJXgCLUedEX+t19maVQlFIr0CxdMX/Zf+zi77JiCaj+FahDwOZUj
+         FzRGs5TrUHMSxitQEzs9Y1bbYCOWCD0+y+G/1bvRaCqcLvZJ5vi02d4sJSj3JwQeN6px
+         NStw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955657; x=1797560457;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
+        b=1yNWn59Lsl8qLA6cYoFNKOBW38Tk4gd5oO74UpYipCqDIQCzislVREO++pQB87AM8r
+         vQEW8e2E0OGNg8sw0QkIiyKaUYNKRoUzZgDTBDvoHW+w3guVwzvb7Qa2zN61I4E8SQ0w
+         2ti4isR8T7J6dTjBHEksLLXYi3OtAb8uALegbrBTvjvDcv6fkiI0fuCoI2sGAKhrCBTw
+         1Ali+rmFKf6YLtgI2qPIPa8n/F5Vyc22N77ByH0TteesBtzlDqhOVCP4EvczzKiFfCCi
+         Ggg7h/7kG5YYjLtuWLXE5TJpawZb/uLEd/SZrULrF7AL9UKx2Qd66qMrPCUAzJ4YCAaQ
+         z5GA==
+X-Forwarded-Encrypted: i=1; AL+hErHsugy3uubmnYX2bYuhoCfbyADr4B4e0Ai71wwR2xwoUgHe1SswEl5JDrCi7eUoLxYx7m6QdaA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0Hymtcn2/vOi+pi3t/9jxnQ1DWFMLpuHlF/r6TyMJnXtidVjw
+	juCo4OtzCWmMc96Et9IK/WDu4ziEyg4eNEA0VzZg/EaulRpOl4rJ/788pB60FuZ2UXGd0es3Yyi
+	JAsNfcCyi4w==
+X-Received: from qvbow10.prod.google.com ([2002:a05:6214:3f8a:b0:921:f066:62e1])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:f02:b0:923:e239:911f
+ with SMTP id 6a1803df08f44-923e5703b9amr17563296d6.35.1796955652192; Thu, 10
+ Dec 2026 18:20:52 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:20:51 -0500
+In-Reply-To: <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,140 +77,102 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] udp: avoid creating duplicate reuseport groups
-To: Altan Hacigumus <ahacigu.linux@gmail.com>
-Cc: Simon Horman <horms@kernel.org>, Fred Chen <fred.cc@alibaba-inc.com>,
- Cambda Zhu <cambda@linux.alibaba.com>, Philo Lu <lulie@linux.alibaba.com>,
- Yubing Qiu <yubing.qiuyubing@alibaba-inc.com>, netdev@vger.kernel.org,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-References: <20261207220307.67956-1-ahacigu.linux@gmail.com>
- <2f95fbad-7e3e-4cf8-bd78-ceb875fd6991@linux.dev>
- <CALjTKD==c-GhweNqvHvGvOYt3d_OOMNozLp8er6G8GKTEK5ZJQ@mail.gmail.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <CALjTKD==c-GhweNqvHvGvOYt3d_OOMNozLp8er6G8GKTEK5ZJQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+ <179631999173.3146.3476539071105534145@kernel.org> <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+Message-ID: <willemb.175d27d088f61@google.com>
+Subject: RE: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+From: Willem de Bruijn <willemb@google.com>
+To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
+	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
+	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
+	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
+	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
+	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
+	"edumazet@kernel.org" <edumazet@kernel.org>, 
+	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
+	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
+	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
+Content-Type: text/plain; charset="utf-8"
 
-On 2026/12/11 at 9:49 Altan Hacigumus wrote:
-> On Tue, Dec 8, 2026 at 12:46 AM Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
->>
->> On 2026/12/8 at 7:03 Altan Hacigumus wrote:
->>> When a UDP socket bound to a specific address connects,
->>> udp_lib_hash4() calls reuseport_detach_sock(), removing it from its
->>> reuseport group. The socket remains in the port hash chain, though.
->>>
->>> When another socket binds to the same address and port,
->>> udp_reuseport_add_sock() may find the detached socket first and create
->>> a new group instead of joining the existing one. Depending on the hash
->>> chain order, this can leave the new socket as the only receiver, while
->>> the existing group receives no traffic.
->>>
->>> Prefer a matching socket that already belongs to a reuseport group. If
->>> there is none, fall back to the first matching socket, as before. IPv6
->>> sockets share this code and are fixed as well.
->>>
->>> The lookup during bind() may now continue past connected sockets to
->>> find an existing group. The receive path is unchanged.
->>>
->>> Found in a KVM test bed without error injection. After four SO_REUSEPORT
->>> sockets joined a group, a fifth socket was bound and connected, then a
->>> sixth socket was bound. The sixth one received all 4000 datagrams, while
->>> the original four received none. With the fix, traffic across the
->>> original four sockets and the last (sixth) are balanced.
->>>
->>> Fixes: 78c91ae2c6de ("ipv4/udp: Add 4-tuple hash for connected socket")
->>> Signed-off-by: Altan Hacigumus <ahacigu.linux@gmail.com>
->>> ---
->>>    net/ipv4/udp.c | 17 ++++++++++++++---
->>>    1 file changed, 14 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
->>> index d784faf939c3..e93a71a87799 100644
->>> --- a/net/ipv4/udp.c
->>> +++ b/net/ipv4/udp.c
->>> @@ -216,9 +216,9 @@ static int udp_lib_lport_inuse2(struct net *net, __u16 num,
->>>
->>>    static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot)
->>>    {
->>> +     struct sock *sk2, *match = NULL;
->>>        struct net *net = sock_net(sk);
->>>        kuid_t uid = sk_uid(sk);
->>> -     struct sock *sk2;
->>>
->>>        sk_for_each(sk2, &hslot->head) {
->>>                if (net_eq(sock_net(sk2), net) &&
->>> @@ -229,11 +229,22 @@ static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot)
->>>                    (sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
->>>                    sk2->sk_reuseport && uid_eq(uid, sk_uid(sk2)) &&
->>>                    inet_rcv_saddr_equal(sk, sk2, false)) {
->>> -                     return reuseport_add_sock(sk, sk2,
->>> -                                               inet_rcv_saddr_any(sk));
->>> +                     /* Connected sockets have left their reuseport group.
->>> +                      * Prefer an existing group over creating a second one.
->>> +                      */
->>> +                     if (rcu_access_pointer(sk2->sk_reuseport_cb)) {
->>> +                             match = sk2;
->>> +                             break;
->>> +                     }
->>> +
->>> +                     if (!match)
->>> +                             match = sk2;
->>
->> I wonder what happens if the only matching socket on hslot->head is a
->> connected one that udp_lib_hash4() already detached (udp_hashed4(sk2)
->> is true and sk2->sk_reuseport_cb is NULL).
->>
->> With this fallback, reuseport_add_sock() calls reuseport_alloc(match, ...)
->> and puts that connected socket back into a new reuseport group (with
->> has_conns == 0).
->>
->> Maybe I'm missing something, but shouldn't we skip udp_hashed4(sk2)
->> here instead? Unconnected sockets that enabled SO_REUSEPORT after
->> bind() would still hit the fallback.
->>
+Selvamani Rajagopal wrote:
 > 
-> udp_hashed4() instead of the sk_reuseport_cb check would break the
-> socket that connected and then disconnected. It has no group and is not
-> in the 4-tuple hash, so a new socket starts a second group around it and
-> the existing group starves.
+> > -----Original Message-----
+> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
+> > Sent: Thursday, December 3, 2026 9:47 AM
+> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+> > Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for hardware
+> > timestamp
+> > 
+> > 
+> > 
+> > > + tsc = tc6->ttsc_current_id;
+> > > + if ((tc6->ttsc_pending | tc6->ttsc_held) &
+> > > + BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
+> > > + tc6->tx_hwtstamp_err++;
+> > > + return;
+> > > + }
+> > 
+> > [Severity: Medium]
+> > What frees a capture register if the MAC-PHY never reports the TTSCAx
+> > event for it?
+> > 
+> > Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
+> > is registered and STATUS0 has the matching bit set. On ifdown,
+> > oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
+> > 
+> 
+> 
+> Held bits prevent a late capture event from being attributed to the wrong skb.
+> We confirmed that this happened. That's why held bit mechanism was introduced.
+> 
+> Apart from SPI failures, which would have broader consequences, we have not seen 
+> any driver issue that would cause a missing event. Technically hardware issue could 
+> cause this, but we have no evidence of one. We would prefer to proceed with the current
+> implementation.
 
-Right, I meant keeping the sk_reuseport_cb check and only gating the
-fallback on !udp_hashed4(sk2):
+Is that complete?
 
-     if (rcu_access_pointer(sk2->sk_reuseport_cb)) {
-         match = sk2;
-         break;
-     }
+Missing TTSCAx events do not require an SPI failure or hardware
+defect. This series targets a half-duplex 10BASE-T1S MAC-PHY (S2500
+explicitly tracks FramesAbortedDueToXSColls and
+FramesLostDueToIntMACXmitError): any TSC-tagged frame aborted by the MAC
+after excessive collisions, TX underflow, or carrier/link loss never
+departs onto the wire and never produces a TTSCAx capture. Likewise, in
+netif_close_many(), ndo_stop runs before NETDEV_DOWN: s2500_stop() calls
+phy_stop() and clears S2500_MAC_CTRL_TXEN while a TSC-tagged frame may
+still sit in the MAC-PHY TX FIFO (the author's own observation of late
+captures across close confirms frames remain buffered at stop time). If
+clearing TXEN or stopping the PHY aborts that frame, no event ever arrives.
 
-     if (!match && !udp_hashed4(sk2))
-         match = sk2;
+Second, a single missed capture causes three compounding failures with no
+recovery short of unbinding the device:
+1) While the interface stays up, the skb sits on tc6->ttsc_skb_list
+   indefinitely with no timeout, pinning its socket's sk_wmem_alloc.
+2) oa_tc6_req_tx_hwtstamp() returns without advancing tc6->ttsc_current_id
+   when the current slot is busy, so one stuck register permanently blocks
+   all subsequent TX timestamp requests even while the other two registers
+   are free.
+3) On ifdown, oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) promotes
+   ttsc_pending into ttsc_held, and only oa_tc6_events_handle() receiving
+   the missing STATUS0 bit ever clears ttsc_held. Thus down/up cannot
+   recover a stuck slot, and oa_tc6_hwtstamp_req_process() blocks
+   HWTSTAMP_TX_OFF forever (-ETIMEDOUT from oa_tc6_hwtstamp_post()).
 
-That still prefers an existing group over a disconnected socket, while
-keeping the fallback for unconnected sockets without sk_reuseport_cb.
+Consider a TX tstamp expiry timeout (tracking submission/hold jiffies
+and reclaiming expired ttsc_skb_list entries as tx_hwtstamp_lost and
+expired ttsc_held bits after a bounded window, as standard across netdev
+PTP drivers), and let oa_tc6_req_tx_hwtstamp() search across all three
+capture slots instead of head-of-line blocking on ttsc_current_id.
 
-> A lone connected socket (edge case) still gets a group - same as before
-> this patch, and every unconnected socket gets traffic, also after it
-> disconnects.
-
-Putting a connected socket back into a new reuseport group (with
-has_conns == 0) has a couple of issues:
-
-- With SO_ATTACH_REUSEPORT_{C,E}BPF, run_bpf_filter() does not skip
-   TCP_ESTABLISHED sockets, and udp[46]_lib_lookup2() skips rescoring
-   when !reuseport_has_conns(sk), so datagrams from unrelated peers can
-   be delivered to the connected socket.
-
-- Even without BPF, receiving a packet on that connected socket updates
-   sk_incoming_cpu via sk_incoming_cpu_update() (from -1 to >= 0) without
-   updating reuse->incoming_cpu. When the socket closes,
-   reuseport_put_incoming_cpu() underflows reuse->incoming_cpu to 65535,
-   forcing the group onto the linear scan path permanently.
-
-Also, a disconnected socket is not re-attached to an existing group in
-the multi-socket case anyway. Skipping udp_hashed4(sk2) in the fallback
-keeps connected sockets detached, matching udp_lib_hash4().
+Optionally in a separate follow-up patch. This series is rather
+complete otherwise. But this is important enough to at least review.
