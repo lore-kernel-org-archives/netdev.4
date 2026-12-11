@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009187;
-	b=z8jf1sB3I0EQU9lTwH2Vooujrl8P+j40kjHsCw52HJjydBx/RFwE2WdUjMSGz407uWqt
-	 grRKu+CfmrIQxcqGGOkcaOwJHf2HT0aSnbRMf7Dauax6d8GHHFZCbcjBDFjHXJDTpJyNl
-	 1SAefByioL5Kr5yI85NgnfG2NXtnvimJsfXh5xNcAnXVaxtMj+a1wEshDGDWJg7tKnCu8
-	 pS2lnkvPDwvvSdIpv6JLh/rbqnFyilDwKeTcff2E6WAQa1xtob3Gmr/mVYBVMubI2mdh1
-	 eCIuG8PCvXcDVSVBFXNZ8ZH9NWWCdcbKONxsrZ410qn08jozgbMC4Ig+wQEndj/n4eA==
+	t=1797009199;
+	b=PRAWQ2r/AWh5+bX/ZrNBL1v3N2rpnRmb2myBIDdo2lS0w7nPcNdEaFOdDfYYKdeHMbbU
+	 gpoxX6nKHhRWoSl15bIvTZAwbmiYSQNZZpCHpSKrGTjX1n7eeWAUhBF5e4yqFTVH1lpvw
+	 jFN2VgPxY3OpSftGfohASTaWbVmI8jQ9fXfv5sijfjQpL1R+mzoBW1+qUGiCr/QcpkgIG
+	 eNUpLAA67jf7l2JoHAYrj9jUsMIh8ceCYYRRLHgWCFthDOxoImDsXlhkPoD/bnYoM+HL3
+	 KX22BGYJu36O/WQCQ7Ri60kzD7sgWOpIfWxieCVjQRUnWbCnw7obTaY2UNyVFnIPLKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009199;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=vXcAXCDor51e8OsBmR0dKtwxXtwpO1DjNqSxcjm65/M=;
-	b=w6sl9JqCFcz/fpM40qV9zzJDcz706bB6adFea9VdMZqFR7FF0GW3ymxe+DRMpybpE1pD
-	 6gKS+Do4uMwlFK1rqaf/92BL6BXokg++JwZtZIdbZvr1VoWH/BseQntPa/z43S8li0ozW
-	 XZshIa+eD+EzDDejgmNlQWjC1txP4358efdgPAM73cwSu319bJGptS3Rw+EWGv7I6vicl
-	 Xep6ZqSX2BfibqKKLcGVgwMfHOTB8xTbvO6hQlapkP/fp1zS+jeBm11TjeuDvmMbs3GXi
-	 d/1rTh/qOXC9GQbDKm+A3pvPr6YvVzDdHPHixf5LJOfRzj2RWFIBXCzkDNRZJjEEZrA==
+	bh=j/Y9A2fD6Nt3+U4Lpbch8aZup/WyATzieQ6ueTZ+VwE=;
+	b=eB/qqRC/tmDBKiwq582R10F4LrhnR1zvGBcAc2aSUwnYlTonw3Ok4TSUXeJUh1WUstrG
+	 OhYjtqAnqhy8ztb5bXAcVFNo1zMLmr7xMfAl0C1LQ9cxCiCUsX6gYrZQE4gUDLFam8Hhp
+	 DrPMo59sLKb0Tv+ypHSzsoyTuX2kvk3AV9neAa+FPRLFnVWamKlEssYQdAwkCxZVIE0BJ
+	 ej1b0bwixdQf2fgzmNaRQSAHprB092cSHc3C6aHRqg+kHr38j/ta492nzigDr6IXcew9z
+	 mKzaKWDJ3C2JLoi/lZGWAQWMekWUHDpjaq/pFlgylJ+pbY+hFAUaZpc4Kfk4tg/M6cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YtE172bX;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XTGnMl0s;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B93F606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B93F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BF4606A32E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68BF4606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YtE172bX
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XTGnMl0s
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 27AEAC0A281;
-	Fri, 11 Dec 2026 17:13:21 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id CD9C24E41970;
+	Fri, 11 Dec 2026 17:13:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2299B60223;
-	Fri, 11 Dec 2026 17:13:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7D67711ED0CC1;
-	Fri, 11 Dec 2026 18:12:57 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A275660223;
+	Fri, 11 Dec 2026 17:13:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0423411ED0CED;
+	Fri, 11 Dec 2026 18:13:05 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797009184; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797009191; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=vXcAXCDor51e8OsBmR0dKtwxXtwpO1DjNqSxcjm65/M=;
-	b=YtE172bXMOHFw6ZoLpSN2Pjvu7ah0ytu1+MgAYLpWmDgf9gcL0QaSYb5P6mohi9s1Al5fq
-	WjG00VxaEzNhZfjqxg+RZ4rCfvSI2aJXM+UqeseK59Hk5qAqFG6jHwdD/RWEE5Um7s99gV
-	xrclM8YZBZ8jj2EoARoPPq9SgGemmfXUfzWXC/9LJZFC4ZFoHmqFCRy6+DA7Akzr+rEW+8
-	P6gM3VrdxOcxVnlE0N5KRD4JE59QrAb7Hh0rLdNW2ZoLnd+ymGE5DiNH8X625Uh+Rdf/7b
-	vearqICIEt3zudb0awtQkmPZzv8RXcFVpRkTtiJi5ZrcvU0AB4okFjZkBBEG5w==
+	bh=j/Y9A2fD6Nt3+U4Lpbch8aZup/WyATzieQ6ueTZ+VwE=;
+	b=XTGnMl0sRXtHTI2SnkU+L/8rKVgPLTQF7O9T4Fknx824NnOCGRXfZm5Vs/V+7CxXPrjrEc
+	5P23/tYNP81hTAwPyBiluy81fTSpFWPEX1ZtDuiYlb+akD+wB76gXPk1wXZQF9o4Wtzz1/
+	5NoBDRK0E+Y23VYll980CBw0bmFEA4V4Y22pCg6GkBkISxhgeK2gs6ac0kporCB3oRJ3Kw
+	v+UL3ccq8og3Zp9Un8p3EyVroof/+2mKccpEIS+RV18Te9z1V92SWVA4++6UaqmnsOT6Jy
+	CIXU9cFQC+4jqK+kAEo9Xb62RNIHEqK1H+TjBKjhIU2NG90WZdp0pjWiVDAwvg==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 11 Dec 2026 18:12:27 +0100
-Subject: [PATCH net-next v10 1/7] net: macb: move macb_tx_complete() ahead
+Date: Fri, 11 Dec 2026 18:12:28 +0100
+Subject: [PATCH net-next v10 2/7] net: macb: reclaim Tx frames before
+ shuffles
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-macb-set-channels-v10-1-c64d63c6c722@bootlin.com>
+Message-Id: <20261211-macb-set-channels-v10-2-c64d63c6c722@bootlin.com>
 References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
 In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
 To: Conor Dooley <conor.dooley@microchip.com>, 
@@ -86,294 +87,70 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The macb_tx_complete() function will soon have a new caller,
-which lives earlier in the file.
+Our shuffle operation is done when restarting the transmit engine. When
+doing so, the Tx ring has frames that still haven't been transmitted so
+we move them to the front of the ring.
 
-It will also get modified. To avoid drowning those changes in the
-move, do it as a two-step operation. Here, only move code around.
+But actually, here lies a bug: we left-shift the ring by txq->tail,
+which is the first frame not yet reclaimed rather than the first frame
+not yet sent. That means if hardware has sent a frame before we stopped
+the transmit engine, and it was not reclaimed yet, we move it to slot 0
+of the ring.
 
-This implies moving ptp_one_step_sync() and macb_tx_unmap() which
-are called by macb_tx_complete().
+That in turn causes a stall when transmit restarts because the hardware
+starts with its cursor pointing to a frame already transmitted.
 
+The fix is to reclaim (previously called 'complete') the sent frames
+before shuffling. The code for that already exists in function
+macb_tx_complete(). It however did more work (wake subqueue on
+threshold and LPI schedule); that gets moved out into macb_tx_poll().
+
+With that, macb_tx_complete() is renamed to the more explicit
+macb_tx_reclaim_frames() and is called from two places.
+
+Can this bug trigger in practice on link-up shuffle? I don't know.
+Maybe in system-wide suspend/resume. Bug has not been reproduced.
+
+We fix it here before introducing a new shuffle, done on the ethtool
+set_channels context swap.
+
+Fixes: 881a0263d502 ("net: macb: Shuffle the tx ring before enabling tx")
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- drivers/net/ethernet/cadence/macb_main.c | 264 +++++++++++++++----------------
- 1 file changed, 132 insertions(+), 132 deletions(-)
+ drivers/net/ethernet/cadence/macb_main.c | 35 +++++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index 9f6111661b40..002f4374ead1 100644
+index 002f4374ead1..004271523fac 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -862,6 +862,138 @@ static void macb_mac_link_down(struct phylink_config *config, unsigned int mode,
- 	mutex_unlock(&bp->mac_cfg_lock);
+@@ -911,19 +911,19 @@ static void macb_tx_unmap(const struct macb_info *info,
+ 	}
  }
  
-+static bool ptp_one_step_sync(struct sk_buff *skb)
-+{
-+	struct ptp_header *hdr;
-+	unsigned int ptp_class;
-+	u8 msgtype;
-+
-+	/* No need to parse packet if PTP TS is not involved */
-+	if (likely(!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)))
-+		goto not_oss;
-+
-+	/* Identify and return whether PTP one step sync is being processed */
-+	ptp_class = ptp_classify_raw(skb);
-+	if (ptp_class == PTP_CLASS_NONE)
-+		goto not_oss;
-+
-+	hdr = ptp_parse_header(skb, ptp_class);
-+	if (!hdr)
-+		goto not_oss;
-+
-+	if (hdr->flag_field[0] & PTP_FLAG_TWOSTEP)
-+		goto not_oss;
-+
-+	msgtype = ptp_get_msgtype(hdr, ptp_class);
-+	if (msgtype == PTP_MSGTYPE_SYNC)
-+		return true;
-+
-+not_oss:
-+	return false;
-+}
-+
-+static void macb_tx_unmap(const struct macb_info *info,
-+			  struct macb_tx_skb *tx_skb, int budget)
-+{
-+	if (tx_skb->mapping) {
-+		if (tx_skb->mapped_as_page)
-+			dma_unmap_page(&info->pdev->dev, tx_skb->mapping,
-+				       tx_skb->size, DMA_TO_DEVICE);
-+		else
-+			dma_unmap_single(&info->pdev->dev, tx_skb->mapping,
-+					 tx_skb->size, DMA_TO_DEVICE);
-+		tx_skb->mapping = 0;
-+	}
-+
-+	if (tx_skb->skb) {
-+		dev_consume_skb_any(tx_skb->skb);
-+		tx_skb->skb = NULL;
-+	}
-+}
-+
-+static int macb_tx_complete(struct macb_queue *queue, int budget)
-+{
-+	struct macb *bp = queue->bp;
-+	struct macb_txq *txq = macb_txq(queue);
-+	unsigned int q = queue - bp->queues;
-+	struct macb_context *ctx = bp->ctx;
-+	unsigned long flags;
-+	unsigned int tail;
-+	unsigned int head;
-+	int packets = 0;
-+	u32 bytes = 0;
-+
-+	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
-+	head = txq->head;
-+	for (tail = txq->tail; tail != head && packets < budget; tail++) {
-+		struct macb_tx_skb	*tx_skb;
-+		struct sk_buff		*skb;
-+		struct macb_dma_desc	*desc;
-+		u32			ctrl;
-+
-+		desc = macb_tx_desc(ctx, q, tail);
-+
-+		/* Make hw descriptor updates visible to CPU */
-+		rmb();
-+
-+		ctrl = desc->ctrl;
-+
-+		/* TX_USED bit is only set by hardware on the very first buffer
-+		 * descriptor of the transmitted frame.
-+		 */
-+		if (!(ctrl & MACB_BIT(TX_USED)))
-+			break;
-+
-+		/* Process all buffers of the current transmitted frame */
-+		for (;; tail++) {
-+			tx_skb = macb_tx_skb(queue, tail);
-+			skb = tx_skb->skb;
-+
-+			/* First, update TX stats if needed */
-+			if (skb) {
-+				if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) &&
-+				    !ptp_one_step_sync(skb))
-+					gem_ptp_do_txstamp(bp, skb, desc);
-+
-+				netdev_vdbg(bp->netdev, "skb %u (data %p) TX complete\n",
-+					    macb_tx_ring_wrap(ctx, tail),
-+					    skb->data);
-+				bp->netdev->stats.tx_packets++;
-+				queue->stats.tx_packets++;
-+				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
-+				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
-+				packets++;
-+				bytes += skb->len;
-+			}
-+
-+			/* Now we can safely release resources */
-+			macb_tx_unmap(&bp->info, tx_skb, budget);
-+
-+			/* skb is set only for the last buffer of the frame.
-+			 * WARNING: at this point skb has been freed by
-+			 * macb_tx_unmap().
-+			 */
-+			if (skb)
-+				break;
-+		}
-+	}
-+
-+	netdev_tx_completed_queue(netdev_get_tx_queue(bp->netdev, q),
-+				  packets, bytes);
-+
-+	txq->tail = tail;
-+	if (__netif_subqueue_stopped(bp->netdev, q) &&
-+	    CIRC_CNT(txq->head, txq->tail,
-+		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
-+		netif_wake_subqueue(bp->netdev, q);
-+	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
-+
-+	if (packets)
-+		macb_tx_lpi_schedule(bp);
-+
-+	return packets;
-+}
-+
- /* Use juggling algorithm to left rotate tx ring and tx skb array */
- static void gem_shuffle_tx_one_ring(struct macb_queue *queue)
- {
-@@ -1287,25 +1419,6 @@ static int macb_halt_tx(struct macb *bp)
- 					bp, TSR);
- }
- 
--static void macb_tx_unmap(const struct macb_info *info,
--			  struct macb_tx_skb *tx_skb, int budget)
--{
--	if (tx_skb->mapping) {
--		if (tx_skb->mapped_as_page)
--			dma_unmap_page(&info->pdev->dev, tx_skb->mapping,
--				       tx_skb->size, DMA_TO_DEVICE);
--		else
--			dma_unmap_single(&info->pdev->dev, tx_skb->mapping,
--					 tx_skb->size, DMA_TO_DEVICE);
--		tx_skb->mapping = 0;
--	}
--
--	if (tx_skb->skb) {
--		dev_consume_skb_any(tx_skb->skb);
--		tx_skb->skb = NULL;
--	}
--}
--
- static void macb_set_addr(const struct macb_info *info,
- 			  struct macb_dma_desc *desc, dma_addr_t addr)
- {
-@@ -1476,119 +1589,6 @@ static void macb_tx_error_task(struct work_struct *work)
- 		netdev_err(bp->netdev, "BUG: TX buffers exhausted mid-frame\n");
- }
- 
--static bool ptp_one_step_sync(struct sk_buff *skb)
--{
--	struct ptp_header *hdr;
--	unsigned int ptp_class;
--	u8 msgtype;
--
--	/* No need to parse packet if PTP TS is not involved */
--	if (likely(!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)))
--		goto not_oss;
--
--	/* Identify and return whether PTP one step sync is being processed */
--	ptp_class = ptp_classify_raw(skb);
--	if (ptp_class == PTP_CLASS_NONE)
--		goto not_oss;
--
--	hdr = ptp_parse_header(skb, ptp_class);
--	if (!hdr)
--		goto not_oss;
--
--	if (hdr->flag_field[0] & PTP_FLAG_TWOSTEP)
--		goto not_oss;
--
--	msgtype = ptp_get_msgtype(hdr, ptp_class);
--	if (msgtype == PTP_MSGTYPE_SYNC)
--		return true;
--
--not_oss:
--	return false;
--}
--
 -static int macb_tx_complete(struct macb_queue *queue, int budget)
--{
--	struct macb *bp = queue->bp;
--	struct macb_txq *txq = macb_txq(queue);
--	unsigned int q = queue - bp->queues;
--	struct macb_context *ctx = bp->ctx;
++static int macb_tx_reclaim_frames(struct macb_queue *queue, int budget)
+ {
+ 	struct macb *bp = queue->bp;
+ 	struct macb_txq *txq = macb_txq(queue);
+ 	unsigned int q = queue - bp->queues;
+ 	struct macb_context *ctx = bp->ctx;
 -	unsigned long flags;
--	unsigned int tail;
--	unsigned int head;
--	int packets = 0;
--	u32 bytes = 0;
--
+ 	unsigned int tail;
+ 	unsigned int head;
+ 	int packets = 0;
+ 	u32 bytes = 0;
+ 
 -	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
--	head = txq->head;
--	for (tail = txq->tail; tail != head && packets < budget; tail++) {
--		struct macb_tx_skb	*tx_skb;
--		struct sk_buff		*skb;
--		struct macb_dma_desc	*desc;
--		u32			ctrl;
--
--		desc = macb_tx_desc(ctx, q, tail);
--
--		/* Make hw descriptor updates visible to CPU */
--		rmb();
--
--		ctrl = desc->ctrl;
--
--		/* TX_USED bit is only set by hardware on the very first buffer
--		 * descriptor of the transmitted frame.
--		 */
--		if (!(ctrl & MACB_BIT(TX_USED)))
--			break;
--
--		/* Process all buffers of the current transmitted frame */
--		for (;; tail++) {
--			tx_skb = macb_tx_skb(queue, tail);
--			skb = tx_skb->skb;
--
--			/* First, update TX stats if needed */
--			if (skb) {
--				if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) &&
--				    !ptp_one_step_sync(skb))
--					gem_ptp_do_txstamp(bp, skb, desc);
--
--				netdev_vdbg(bp->netdev, "skb %u (data %p) TX complete\n",
--					    macb_tx_ring_wrap(ctx, tail),
--					    skb->data);
--				bp->netdev->stats.tx_packets++;
--				queue->stats.tx_packets++;
--				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
--				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
--				packets++;
--				bytes += skb->len;
--			}
--
--			/* Now we can safely release resources */
--			macb_tx_unmap(&bp->info, tx_skb, budget);
--
--			/* skb is set only for the last buffer of the frame.
--			 * WARNING: at this point skb has been freed by
--			 * macb_tx_unmap().
--			 */
--			if (skb)
--				break;
--		}
--	}
--
--	netdev_tx_completed_queue(netdev_get_tx_queue(bp->netdev, q),
--				  packets, bytes);
--
--	txq->tail = tail;
++	lockdep_assert_held(&queue->tx_ptr_lock);
++
+ 	head = txq->head;
+ 	for (tail = txq->tail; tail != head && packets < budget; tail++) {
+ 		struct macb_tx_skb	*tx_skb;
+@@ -982,14 +982,6 @@ static int macb_tx_complete(struct macb_queue *queue, int budget)
+ 				  packets, bytes);
+ 
+ 	txq->tail = tail;
 -	if (__netif_subqueue_stopped(bp->netdev, q) &&
 -	    CIRC_CNT(txq->head, txq->tail,
 -		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
@@ -382,13 +159,54 @@ index 9f6111661b40..002f4374ead1 100644
 -
 -	if (packets)
 -		macb_tx_lpi_schedule(bp);
--
--	return packets;
--}
--
- static int gem_rx_refill(struct macb_context *ctx, unsigned int q)
+ 
+ 	return packets;
+ }
+@@ -1013,6 +1005,9 @@ static void gem_shuffle_tx_one_ring(struct macb_queue *queue)
+ 		return;
+ 
+ 	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
++
++	macb_tx_reclaim_frames(queue, INT_MAX);
++
+ 	head = txq->head;
+ 	tail = txq->tail;
+ 	ring_size = ctx->tx_ring_size;
+@@ -1475,8 +1470,8 @@ static void macb_tx_error_task(struct work_struct *work)
+ 	netdev_vdbg(bp->netdev, "%s: q = %u, t = %u, h = %u\n",
+ 		    __func__, q, txq->tail, txq->head);
+ 
+-	/* Prevent the queue NAPI TX poll from running, as it calls
+-	 * macb_tx_complete(), which in turn may call netif_wake_subqueue().
++	/* Prevent the queue NAPI TX poll from running, as it may call
++	 * netif_wake_subqueue().
+ 	 * As explained below, we have to halt the transmission before updating
+ 	 * TBQP registers so we call netif_tx_stop_all_queues() to notify the
+ 	 * network engine about the macb/gem being halted.
+@@ -2101,10 +2096,22 @@ static bool macb_tx_complete_pending(struct macb_queue *queue)
+ static int macb_tx_poll(struct napi_struct *napi, int budget)
  {
- 	struct device *dev = &ctx->info->pdev->dev;
+ 	struct macb_queue *queue = container_of(napi, struct macb_queue, napi_tx);
++	unsigned int q = queue - queue->bp->queues;
++	struct macb_txq *txq = macb_txq(queue);
+ 	struct macb *bp = queue->bp;
++	unsigned long flags;
+ 	int work_done;
+ 
+-	work_done = macb_tx_complete(queue, budget);
++	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
++	work_done = macb_tx_reclaim_frames(queue, budget);
++	if (__netif_subqueue_stopped(bp->netdev, q) &&
++	    CIRC_CNT(txq->head, txq->tail,
++		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
++		netif_wake_subqueue(bp->netdev, q);
++	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
++
++	if (work_done)
++		macb_tx_lpi_schedule(bp);
+ 
+ 	rmb(); // ensure txubr_pending is up to date
+ 	if (queue->txubr_pending) {
 
 -- 
 2.56.1
