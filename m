@@ -1,87 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953996;
-	b=3hkXlRBZ4pKw7r4UgQlaehC6FAbmjS26ZNsQs9rFuqfyxcVLJHYx0yVPC6S/ztke518F
-	 N9itYXZDwuORpd5CivJgn68Q7q56H1QrgzRF5PizZ2yCkK7j3sgoLzvETzqB4PuxtolPT
-	 bEU+mx4DwzhtW0+nS+KwMdVbdvsWti4BSfKbxzkq6whUQARoG/FStoTiTIObXuRUeuxPn
-	 RehN+zoa8x0ka/XetgekcOnbtmI1ffTd25cUQqTjjw0lUCIZ8bYKktSfX8P+BveKpA6ka
-	 2wGFi+Mj7rMWxCsrXVyfY52sLa1a8MNIM3mpItHXbr9RE3/cYUGQx1r/43VDzqkhCwQ==
+	t=1796954038;
+	b=Td4tXumfs9Y565Xkh0dISlX7bww0yFL5B0nB1GVjTXntZ3nUtIYrO+9bc0HxrQEwTmgO
+	 nfx/t6j4gOitQxrDlFk7ynMq7GzaVach0Wzkd+eAOeBoa8RFEmsC3Mliu4U5eif6wHmPo
+	 3T2i2u+LYGsB4cSl8Er8s1T3nS61VGL5B1qU/MbnDwhVRDTCQk6PsBNpVKjwGpQ0Ux6hC
+	 N4JLGx7nhmBh1f3G/zdcsnfh2odBd6GzMYSWh8RplL0g0yaWUy7eLi5j+SFj1krN/sOMP
+	 mcgLJi/ze2dRavOH+Dc82AhB7YtCWwydpgwJhKcDbpHJEXUAqt1h9XzaNilcH8jZzIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953996;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qbNn6x7aC5JG+MakI6yxhU3GjXKEfwERw97cYaVXqf0=;
-	b=plEyenNP3VFxkspqj6Nrn9rqGx9VYbna45k1pmThxT6o+YGRFjVwANcByOIOPQVlVHd1
-	 1aGc8sjnfkxpUCZAoGngJtdCCjqZW7AqxdH8QlgPfDdWmEP4UWX6vxI2iINeRE0Pmx36C
-	 uh7Ip+M2qbZjkTlpMzE7MXpcOeeGTHLw16GJzUrAx2J9agNFqqBPhYt5DHGBR/VfivnHQ
-	 RQV9dlGFrfxlplPdF+1NM6kDK6aCNL1WdzvTilviP2RdsXkyGVBcabvKSmqHTDOYvKzst
-	 UvFUxgFtI2wSPwXnsOjvq9bAh6XauyczsyE1PGKpV0GEsIcqBwGOY7/mtQpzrI3Y7Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954038;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=KItjwUeGLWsU5zEVVXcGNYuwVJQv+z566xnM5n1j5jtXLEkjreU6Elsv69WmQB3X/i0Z
+	 51AciK78DjPJcK0TZRZBYd7Vq6uxeBzT6dBsvUVrCvF7dDCbHCy2qbi9VmEJ7BjSrS9hT
+	 5dqw0AINmnq5T3HcUDcBjwS2aE2Me+igzS20Kp5GFrdTWyvawP/fer2/Ksw8GGG7Ls4Vw
+	 8Qi4iLMIvjuZ+or1Ecctd2Ai8Hov+Hi5Ij9EQYtBy2WOmHn3BV9WHR6qIEG6tQ3+iYEB8
+	 YJ77LyqXxCP83lxoB1FE6lj0p94uKtAeU8NOGATxoDt2FLKNs0e1yL8UvvMFR8hmLPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+1LONtj;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RV3Ed8/v";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC423606A325
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC423606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F58606A325
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+1LONtj
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386ab9ab619so552727eec.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:53:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953995; x=1797558795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qbNn6x7aC5JG+MakI6yxhU3GjXKEfwERw97cYaVXqf0=;
-        b=C+1LONtjO8b1MJsTwjtFfDMeEeRlPwAuny3F3PClMY+T2AUKeSvCGgAnMnkoGsJ6ee
-         3PrV2t3fQqm8qxnzk+CCm4klaHcurCuVBCYM/cJ1NPEuwAvfNnneMcxYZURA0P+fZhEM
-         hQsrDnDWMClAVkphg0K2rEOchrBraDzQc3itspyh9HttIVXEJ9RVlwDGhDjv3Z/Wg0sY
-         5qrFxTq5HQ8br4wWWM+Q3pOa2wnwtESZAJQELGlc2LOM1wiTRZ9/KFUDfll6v8fzMSsG
-         oMqX3slX6miPiJP/qzIc62H7dPB0Bvtyu5ulnjoo7g8Ly27CMeUhnj6502QFkceamrVZ
-         UEjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953995; x=1797558795;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qbNn6x7aC5JG+MakI6yxhU3GjXKEfwERw97cYaVXqf0=;
-        b=kW16coCRuUrqKGEraqIedxKjguFZMIaXJF1ZEf4YL15Ht78UI/rsaNj0kXcOFJJVbR
-         fy7maxKHX7P9iPdagTpyqdmeg/S8Z0dKrYu3ifc0O8y/wm4z7OevgLs+QbD4Ig5PH87j
-         P7UXY3IR7cSM0ADuMxY/rnqxqal9rB7rGBvPnGUD/oSiXGC0H0RQHd0RZuIplgiepZf4
-         CkMpFnduiBDIJu+qUbnTzZTurb9l3fj3/z5dUYNWNjq9f69ieaEDeGVUtvsuKpX4W4GF
-         sME/BAps4O16hNRqgDg4tna9ZE8KRmDXSfkd3Hea8Hl4OMTM9T/xBhvTZ9YPpqcYa5zZ
-         eG8Q==
-X-Gm-Message-State: AB4q+uFQTto+rTtCembID5xsP4aJ3Vl7XkOr5q8+mtdz869wIlvW4p++
-	YdED0tp20duI0rqugdTefOebikyZnd3r+QcUO+szPpwBNu/f7CWYeypC
-X-Gm-Gg: AZFdTZfWSTlhaAOYAfua0wXJuzAqgKr7sHsrzer+jlNOI1IhOK9loiB5XAirulxvQ37
-	NztAUZNfBNaNIxK3m3x+kFgoVYSYoKvdGxmyUIOT1Ff+yMr8SGW1DXTwVDSh+/HGvK/WR+82pAS
-	1bii15UDQY9ScXN44LAUaNkUTwgknzlQhlpVTV/rffRAn0d34wYLPXh7A+Hhi5mwUsmsMotFfZ+
-	CcA0dcVVXyfsAeZLFTLJ5ZGcgfopAAWaPM4enWwmt+00G6J+U6eJFa/QWNdNitnpU5FyUaDv2ei
-	g3WRYDx7m05tQWT3zZK3KGfhEE0qEeNAWa94KyWxyq3MHSXZ+C9Dbu3k75d1SG6qnl7eaS3d1bM
-	2XUz4Y8QF1tWGrXszMW1wDlCbhc6QIY0N5ak6+b1C3CLq9g6OR4vkMOCRPA6jtl8Mqu21sM7Thq
-	bRm5HS6LkeYU9J+WflGzzF1Cs9r5NJrpVEmz4uWVTyrSz4mwBYDIgp+feUIpf9syQAQLHV2T6WS
-	6IhShiS/C6rDoi7f8OglQ90EYiYxhBOBy1uKibzTKoZnC5pvexNXHJCDXyhQyWiL3JmpQjAfARV
-	AkLC/R1jDAluOdQ/evtOTEtV1V9e9Lym+Y4X8KzrqKSa2htfYSfN9nuYFyURF7cGbJZG1HUUUUZ
-	G08kKcEeu
-X-Received: by 2002:a05:7301:5f0a:b0:387:217d:98d with SMTP id 5a478bee46e88-389e3642b72mr1238890eec.32.1796953994933;
-        Thu, 10 Dec 2026 17:53:14 -0800 (PST)
-Received: from ?IPV6:2a03:83e0:1151:15:18db:c1e7:4974:be38? ([2620:10d:c090:500::4:183f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773d18bsm531944eec.5.2026.12.10.17.53.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 17:53:14 -0800 (PST)
-Message-ID: <48a27e5a-829a-4a25-ad9c-9da165bbaaeb@gmail.com>
-Date: Thu, 10 Dec 2026 17:53:13 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RV3Ed8/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96FDC1F00A04;
+	Fri, 11 Dec 2026 01:53:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796954038;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RV3Ed8/vkQW9Y4a5fWjZcvD6MnatTNKOzgHnHAQbDAZWue1+bNTJSO7zI6eDDQMP2
+	 BuK/4KRmrpotZuIoYRrvfPT8mPp1F7tdoNk1XlufD0Lq7DsJXDbNdTWhkb0/tSiasI
+	 9wNbpHbNFdxKDxP2fCXn1kt3u51vb2/5Q3lxGxhilxP8a3UsFOyfrrOJ3ob7vg3DGc
+	 qAqVKw8alwDmpfVLNzKI73qUCSB4Emn1jbJAoA47qgxZhSleRaj82dvOtWGDOdRCSW
+	 u4igs9gYHYotO6DUKl94ricyzji4eAVA0hFh5APB6foESpWPAnP18sBDOWMxp4qeZg
+	 uc19xTt3FCDAg==
+From: netdev-bot+sinfo@kernel.org
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net 0/3] net: airoha: NPU/PPE IRQ, device-link, and stats
+ lifetime fixes
+Date: Fri, 11 Dec 2026 01:53:57 +0000
+Message-ID: <179695403712.3307.4770971938304445127@kernel.org>
+In-Reply-To: <20261211014852.2956651-1-yyh94306@gmail.com>
+References: <20261211014852.2956651-1-yyh94306@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,120 +65,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 5/6] e1000e: add XDP support
-To: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>,
- Matteo Croce <technoboy85@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Nemo D'ACREMONT <nemo.dacremont@dacremont.xyz>
-Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261204204400.87468-1-technoboy85@gmail.com>
- <20261204204400.87468-6-technoboy85@gmail.com>
- <CH3PR11MB566895D02CBE198E439043FF8BE5542@CH3PR11MB566895.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <CH3PR11MB566895D02CBE198E439043FF8BE5542@CH3PR11MB566895.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On 12/10/26 3:34 AM, Loktionov, Aleksandr wrote:
-> 
-> 
->> -----Original Message-----
->> From: Matteo Croce <technoboy85@gmail.com>
->> Sent: Monday, December 7, 2026 10:50 PM
->> To: Nguyen, Anthony L <anthony.l.nguyen@intel.com>; Kitszel, Przemyslaw
->> <przemyslaw.kitszel@intel.com>; Andrew Lunn <andrew+netdev@lunn.ch>;
->> David S. Miller <davem@davemloft.net>; Eric Dumazet
->> <edumazet@google.com>; Jakub Kicinski <kuba@kernel.org>; Paolo Abeni
->> <pabeni@redhat.com>; Alexei Starovoitov <ast@kernel.org>; Daniel
->> Borkmann <daniel@iogearbox.net>; Jesper Dangaard Brouer
->> <hawk@kernel.org>; John Fastabend <john.fastabend@gmail.com>; Mohsin
->> Bashir <mohsin.bashr@gmail.com>; Nemo D'ACREMONT
->> <nemo.dacremont@dacremont.xyz>
->> Cc: netdev@vger.kernel.org; bpf@vger.kernel.org; intel-wired-
->> lan@lists.osuosl.org; linux-kernel@vger.kernel.org
->> Subject: [PATCH net-next v5 5/6] e1000e: add XDP support
->>
->> Add support for XDP programs, with the XDP_PASS, XDP_DROP, XDP_ABORTED,
->> XDP_TX and XDP_REDIRECT actions, including frames spanning multiple
->> buffers.
->>
->> The XDP program runs on the xdp_buff built by the Rx routine. When an
->> XDP program is attached or detached, the interface is reset, so that the
->> Rx buffers are reallocated with the headroom needed by XDP and mapped
->> bidirectionally.
->>
->> As the hardware is always programmed for 2 KB buffers, with jumbo frames
->> enabled a frame can span multiple buffers, so XDP programs without frags
->> support are only allowed with an MTU up to 1500.
->>
->> The device has a single Tx queue, which is shared with the regular
->> transmit path: XDP_TX frames are placed on it with the Tx queue lock
->> held, and the tail is updated once at the end of the NAPI poll. The
->> buffers are already mapped by the page_pool, and are returned to it on
->> Tx completion, which is skipped for XDP frames when polling with a zero
->> budget, as page_pool APIs can't be used from netpoll.
->>
->> Signed-off-by: Matteo Croce <technoboy85@gmail.com>
->> ---
->>   drivers/net/ethernet/intel/e1000e/e1000.h  |   9 +
->>   drivers/net/ethernet/intel/e1000e/netdev.c | 315 ++++++++++++++++++++-
->>   2 files changed, 319 insertions(+), 5 deletions(-)
->>
->> diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h
->> b/drivers/net/ethernet/intel/e1000e/e1000.h
->> index 41c96edf1a9c..b11b0bb38d5e 100644
->> --- a/drivers/net/ethernet/intel/e1000e/e1000.h
->> +++ b/drivers/net/ethernet/intel/e1000e/e1000.h
->> @@ -126,18 +126,26 @@ enum e1000_boards {
->>   	board_pch_ptp
->>   };
->>
-> 
-> ...
-> 
->>   static const struct net_device_ops e1000e_netdev_ops = {
->>   	.ndo_open		= e1000e_open,
->>   	.ndo_stop		= e1000e_close,
->> @@ -6593,6 +6893,7 @@ static const struct net_device_ops
->> e1000e_netdev_ops = {
->>   	.ndo_poll_controller	= e1000_netpoll,
->>   #endif
->>   	.ndo_set_features	= e1000_set_features,
->> +	.ndo_bpf		= e1000_xdp,
->>   	.ndo_fix_features	= e1000_fix_features,
->>   	.ndo_features_check	= passthru_features_check,
->>   	.ndo_hwtstamp_get	= e1000e_hwtstamp_get,
->> @@ -6808,6 +7109,10 @@ static int e1000_probe(struct pci_dev *pdev,
->> const struct pci_device_id *ent)
->>   	netdev->features |= NETIF_F_HIGHDMA;
->>   	netdev->vlan_features |= NETIF_F_HIGHDMA;
->>
->> +	xdp_set_features_flag(netdev, NETDEV_XDP_ACT_BASIC |
->> +			      NETDEV_XDP_ACT_REDIRECT |
->> +			      NETDEV_XDP_ACT_RX_SG);
->> +
-> Is NETDEV_XDP_ACT_TX is missing?
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-I believe NETDEV_XDP_ACT_BASIC already covers XDP_TX.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
->>   	/* MTU range: 68 - max_hw_frame_size */
->>   	netdev->min_mtu = ETH_MIN_MTU;
->>   	netdev->max_mtu = adapter->max_hw_frame_size -
->> --
->> 2.56.1
-> 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
