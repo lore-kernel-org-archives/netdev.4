@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981646;
-	b=t//PM5Cc5hQ8qxM3DyWbto+91C7PTfZDVghs64Tm/h43eTM8yvdawb4wr0vDdss7drDz
-	 0TRys3lY9/Ajksxex/FccQ+k1EKy0ISp4xGfTKYNExMIdheHuV97o9msDLZKFQCEaKfQU
-	 Ixr9niJ/AwMn9h37Jc/ZMnOxQB8LwOKPEnwHS8hZDfo3R9YaZEUrkRqtekWaAlExcSRRr
-	 4gKcbRHmICrw4ne1aAlxDW2kCql91SlszfLQH62DtMr6ZMOjkbJaIlGKsqfpBd8ZCdqQg
-	 gXxT78cx+J4ur5lBz/3zR2zwKK9ba+4ySH0IMlbwMFYoZOGcIZLT5AfUG+LqQSz4MOw==
+	t=1796981676;
+	b=ngt7n1PwSPdlci6G3OwJqQ6eN1pTkjnvy75nLRK6+uO6PIycnAwKWc/yI/9XGtXz6UZv
+	 xJhr9kEUO8IQP8QOtjlpZnwz0H/CaRw20pHd47E/4x3fzg+ZgFOJzWmPF0lLzfMxp/iOL
+	 zg32KsCbVRz7b07RxfxrP4LMYb+TmiM7I4qTvpssWuv/qoCR8dFKYjnikWlNqdEP782aL
+	 NWbaUuJNLaYuCRQL5tHwdDuedjS2g4eOBAW36YqvTTicdlGTLksVqiEOKr6d5onEg24i3
+	 IFh/t5ouqZcbkGerm1eac9twMvTYsHZsLbRJF6XRKPLmA291YcH0ZV8bZnOhKT9fUsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981646;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pcz37/vgjWdBAr4RhIaxg9EF3XJGi/MAJj/3jVIWSMM=;
-	b=AGpzdysore5wzVl0YbXA692pEP9g4XvuCOO3ySdYuWZCf2a1XzDogRpcGeK6yySHckin
-	 TSOLF+Qz88fogekSKCXhW+ySRA0RTQ7DGOwT0HapAJIgq608dFSmZnEJgvBD7WDbZPxq0
-	 KwHt/46E6FFlc/YxttHSyBFOjgwK5+NIKkZAZb4poJzZSuLYIEG0e+sBcN6962v8Dnepe
-	 leSSlvmH7gcADGzW2LIlw1sZ853Qv+vxRAG2oES86CqUzebUTcXnB6689RsixbJ2f33Qj
-	 7OPj3bQsZ37ZPZkMX6nyum2dDYgz3JoJ3iSNHegzHyiypAAgMMKITGZbRLyOD18XzQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981676;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
+	b=WHt+C6h7+EMBINMsk1A+ZBP+Oxh8BP1AnAjllRlltohpVNDUNC6yxEZ6FrILfehGfolm
+	 91bb0zIVonnRKWku8xsXBu+Ghya1Ak0J1Nuj+65CvA06mIkeRfuOEz5QaWh0Nt6VSiRcO
+	 lFiqVOCyGJH85b4GhZN2ahHTscnVDRYy63Tg77C7TbdnE1ppVAIAmwtV2EVfyHKiWrrO9
+	 go7RR7Y9AZKP3F0HgRioTO/FhIgfD/8R468sF66SGsJ8emLW2PrfHBMbXZLAGdH35SebD
+	 3EKPGPSbgeTofjnk53sH039Eq9V6XJPl1dOOt4I8KtYIZu9KZGivu1iF+SvrRDI0Owg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbsTBoEZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9010F606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A363606A31A;
+	Fri, 11 Dec 2026 09:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A363606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbsTBoEZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F981F00A04;
-	Fri, 11 Dec 2026 09:34:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981646;
-	bh=pcz37/vgjWdBAr4RhIaxg9EF3XJGi/MAJj/3jVIWSMM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cbsTBoEZ+dF9lerQpgJ82TsRAyDtHED9daSpkHFiygVz0v3bBU7sbUGqSv9aDpZWP
-	 DwJlsyMnZi8tn17niGhSkfVx4C6b4tpGtLho84vLInEWhX7qtn3F/n9AyJCp5//yeu
-	 x2YRLowoEiAIfU8rYuwzmmVH/3VeLWsE8lI2Vw1ifD5vcT5Qp12Ik/l25Z54ZWxijk
-	 48pM5snwsRo3V4p/rH3Tm+EsqhlZkm9J9gNllrTHRQPq53ptO0z18TWox4Zm3X2bEM
-	 0eenpmAKNVELL40cQTO6RKYroARU+LJVkpo/XFGKnEFBCcuojTgHjPSksygP8hY5j3
-	 pVzVbpsVVr5sg==
-Subject: Re: [PATCH net 3/3] bnxt_en: Propagate MRU update errors in queue
- stop and start
-From: netdev-bot+sashiko@kernel.org
-To: pavan.chebbi@broadcom.com
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com
-Date: Fri, 11 Dec 2026 09:34:05 +0000
-Message-ID: <179698164533.3148.1760599610846519764@kernel.org>
-In-Reply-To: <20261207093307.1598229-4-pavan.chebbi@broadcom.com>
-References: <20261207093307.1598229-4-pavan.chebbi@broadcom.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096fd334;
+	Fri, 11 Dec 2026 17:34:32 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] e100: create the command block pool before register_netdev()
+Date: Fri, 11 Dec 2026 17:34:30 +0800
+Message-ID: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,181 +56,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26474488003a1kunm08ba54fdd1777
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxkeVh1LQk0dSUsYTUwYQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=U7NhzwTE4tm5NjeknweLkM+nMTTtfR8y7aHe5yGXU2SvT5MJaP3vnO9PE5+dfr27OuJ1LAFZLrKYX44L4PGlO/DTy0vqrs51RHPPhaP07lfDbn+LE9md537GXDQ6C3VTojpy8ISHzxdqTZ+4YtJh1cDQUhMB97SlFrPPOyO78Dw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+e100_probe() registers the net device and creates nic->cbs_pool with
+dma_pool_create() afterwards.  register_netdev() publishes the device in
+sysfs and releases RTNL before it returns, so the interface can be brought
+up while probe() is still between those two calls.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+e100_open() then runs e100_up() -> e100_alloc_cbs(), which passes the
+still-NULL nic->cbs_pool to dma_pool_zalloc().  dma_pool_alloc() takes
+pool->lock without checking the pointer, so enabling the interface in that
+window dereferences a NULL pointer.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Found by a static analysis of probe() ordering in network drivers.
 
-- [Medium] In bnxt_set_vnic_mru_p5()
-  (drivers/net/ethernet/broadcom/bnxt/bnxt.c), the new err_mru path runs…
-- [Medium] bnxt_en: bnxt_queue_start() calls netif_close() without RTNL
-  lock
+Create the pool before registering the device.  If registration fails,
+destroy the pool instead of unregistering a device that was never
+registered.
 
---
+The crash seen when the device is brought up during the window:
 
-bnxt_en: Propagate MRU update errors in queue stop and start
+ Oops: general protection fault, probably for non-canonical address
+ 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
+ RIP: 0010:kasan_byte_accessible+0x15/0x30
+ Call Trace:
+  <TASK>
+  dma_pool_alloc+0x66/0x400
+  e100_alloc_cbs+0xe6/0x260
+  e100_up.part.0+0x17/0x1e0
+  e100_open+0x50/0x90
+  __dev_open+0x231/0x460
+  __dev_change_flags+0x2e9/0x390
+  flags_store+0x11e/0x150
+  </TASK>
 
-This patch makes bnxt_set_vnic_mru_p5() return the VNIC_UPDATE error and
-restore the cached MRU when an update fails. It also replaces
-bnxt_set_rss_ctx_vnic_mru() with bnxt_set_queue_vnics_mru(), which covers
-the driver VNIC array as well. bnxt_queue_stop() still releases the queue
-when clamping fails, but now logs the failure and schedules a reset.
+Fixes: 98468efddb10 ("e100: Use pci pool to work around GFP_ATOMIC order 5 memory allocation failure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP enabled) with QEMU's
+i82557b NIC: rebinding the device while the register_netdev() return path is
+delayed with kprobe_widen and then writing IFF_UP through the sysfs flags file
+produced "Oops: general protection fault, probably for non-canonical address
+0xdffffc0000000005" and "KASAN: null-ptr-deref in range
+[0x0000000000000028-0x000000000000002f]" with dma_pool_alloc, e100_alloc_cbs,
+e100_up and e100_open in the call trace, in 3/3 runs.  The report is raised by
+the KASAN check on spin_lock(&pool->lock) at RIP kasan_byte_accessible.
+e100 is built into that kernel, so the patched module could not be loaded to
+rerun the trigger; the changed file builds with W=1 and default flags without
+new warnings and checkpatch --strict is clean.
+ drivers/net/ethernet/intel/e100.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index a4fd9ad54563a..ead8cac195ad4 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -11185,9 +11185,11 @@ static bool bnxt_vnic_has_rx_ring(struct bnxt *bp, struct bnxt_vnic_info *vnic,
->  static int bnxt_set_vnic_mru_p5(struct bnxt *bp, struct bnxt_vnic_info *vnic,
->  				u16 mru, int rxr_id)
->  {
-> +	u16 old_mru = vnic->mru;
->  	int rc;
-
-[ ... ]
-
->  	vnic->mru = mru;
-> -	bnxt_hwrm_vnic_update(bp, vnic,
-> -			      VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
-> +	rc = bnxt_hwrm_vnic_update(bp, vnic, VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
-> +	if (!rc)
-> +		return 0;
->  
-> -	return 0;
-> +	netdev_err(bp->dev, "hwrm vnic %u set mru failure rc: %d\n",
-> +		   vnic->vnic_id, rc);
-> +err_mru:
-> +	vnic->mru = old_mru;
-> +	return rc;
->  }
-
-[Severity: Medium]
-With this change, a HWRM_VNIC_UPDATE failure while restarting the
-saved queue (clone->saved_queue set) now goes to err_close, which
-calls netif_close(dev). Is RTNL guaranteed to be held at this point?
-
-netif_close() goes through netif_close_many() into
-__dev_close_many(), which does ASSERT_RTNL(). It then runs the
-NETDEV_GOING_DOWN and NETDEV_DOWN notifiers and
-dev_deactivate_many(), walks dev->close_list, and sends
-rtmsg_ifinfo(). All of that relies on RTNL for serialization.
-
-The memory provider paths that reach bnxt_queue_start() through
-netdev_rx_queue_reconfig() appear to hold only the instance lock:
-
-  netdev_nl_bind_rx_doit() uses netdev_get_by_index_lock()
-  netdev_nl_sock_priv_destroy() takes netdev_lock(dev) around
-    net_devmem_unbind_dmabuf()
-  io_zcrx_ifq_register() and io_close_queue() take netdev_lock()
-    around netif_mp_open_rxq() and netif_mp_close_rxq()
-
-If firmware fails the MRU restore during a devmem or io_uring zcrx
-bind or unbind, the RTNL assertion fires. The device is also closed
-without RTNL, so this can race with a concurrent close, unregister,
-or notifier registration. That risks close_list corruption or
-worse.
-
-The err_reset path from the previous patch already has the same
-problem for ring allocation failures. This patch adds VNIC_UPDATE
-failures as a new, firmware-driven way into it.
-
-Could the close be deferred to bnxt_sp_task(), which can take
-rtnl_lock(), instead of calling netif_close() directly from
-ndo_queue_start()? Or is there something that guarantees RTNL in
-all of these callers that I am missing?
-
-[Severity: Medium]
-When the request is a clamp to 0, does restoring old_mru here reopen the
-NAPI DIM gate?
-
-bnxt_queue_stop() calls bnxt_set_queue_vnics_mru(bp, 0, idx). If
-HWRM_VNIC_UPDATE fails for bp->vnic_info[0], vnic_info[0].mru goes back
-to its old non-zero value. The NAPI poll paths read that field without a
-lock and treat it as the "VNIC is disabled" signal:
-
-bnxt_vnic_is_active() {
-	struct bnxt_vnic_info *vnic = &bp->vnic_info[0];
-
-	return vnic->fw_vnic_id != INVALID_HW_RING_ID && vnic->mru > 0;
-}
-
-bnxt_poll() and bnxt_poll_p5() call net_dim() only while that check
-returns true:
-
-	if ((bp->flags & BNXT_FLAG_DIM) && bnxt_vnic_is_active(bp)) {
-		...
-		net_dim(&cpr->dim, &dim_sample);
-
-Before this patch, vnic->mru = 0 was set and never restored. The gate
-therefore closed even when firmware rejected the update.
-
-After a failed clamp, bnxt_queue_stop() still carries on with:
-
-	/* Make sure NAPI sees that the VNIC is disabled */
-	synchronize_net();
-	...
-	cancel_work_sync(&cpr->dim.work);
-	bnxt_hwrm_rx_ring_free(bp, rxr, false);
-	...
-	napi_disable_locked(&bnapi->napi);
-
-NAPI stays enabled until napi_disable_locked() and does run in that
-window. HWRM_RING_FREE completions are handled in NAPI, and firmware may
-still be steering packets to the ring because the clamp failed.
-
-Can NAPI call net_dim() and queue a new cpr->dim.work after
-cancel_work_sync() has already returned?
-
-If it can, bnxt_dim_work()->bnxt_hwrm_set_ring_coal() sends
-HWRM_RING_CMPL_RING_CFG_AGGINT_PARAMS with ring_id set to
-bnxt_cp_ring_for_rx(bp, rxr). In tph_mode, bnxt_queue_stop() frees that
-completion ring with bnxt_hwrm_cp_ring_free(), which sets fw_ring_id to
-INVALID_HW_RING_ID. The command would then target a freed or invalid
-ring, or race with the next bnxt_queue_start() reallocating it.
-
-Nothing cancels the stray work until the scheduled reset reaches
-bnxt_close_nic()->bnxt_disable_napi().
-
-Should vnic->mru stay at 0 when a clamp fails, with old_mru restored only
-when mru is non-zero?
-
-[ ... ]
-
-> @@ -16773,16 +16784,20 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
->  	struct bnxt *bp = netdev_priv(dev);
->  	struct bnxt_rx_ring_info *rxr;
->  	struct bnxt_cp_ring_info *cpr;
-> -	struct bnxt_vnic_info *vnic;
->  	struct bnxt_napi *bnapi;
-> -	int i;
-> -
-> -	for (i = 0; i < bp->nr_vnics; i++) {
-> -		vnic = &bp->vnic_info[i];
-> +	int rc;
->  
-> -		bnxt_set_vnic_mru_p5(bp, vnic, 0, idx);
-> +	rc = bnxt_set_queue_vnics_mru(bp, 0, idx);
-> +	if (rc) {
-> +		/* Release the queue even so. A caller that is tearing down a
-> +		 * memory provider unmaps its buffers as soon as this returns,
-> +		 * so the ring must stop posting them. Firmware may still steer
-> +		 * to the released ring, which the reset recovers.
-> +		 */
-> +		netdev_err(bp->dev, "queue %d: MRU clamp failed rc: %d, releasing anyway and scheduling reset\n",
-> +			   idx, rc);
-> +		bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
->  	}
-> -	bnxt_set_rss_ctx_vnic_mru(bp, 0, idx);
->  	/* Make sure NAPI sees that the VNIC is disabled */
->  	synchronize_net();
->  	rxr = &bp->rx_ring[idx];
-
+diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
+index 29960762e64a..27232358e65e 100644
+--- a/drivers/net/ethernet/intel/e100.c
++++ b/drivers/net/ethernet/intel/e100.c
+@@ -2945,10 +2945,6 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	pci_pme_active(pdev, false);
+ 
+ 	strcpy(netdev->name, "eth%d");
+-	if ((err = register_netdev(netdev))) {
+-		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
+-		goto err_out_free;
+-	}
+ 	nic->cbs_pool = dma_pool_create(netdev->name,
+ 			   &nic->pdev->dev,
+ 			   nic->params.cbs.max * sizeof(struct cb),
+@@ -2957,6 +2953,11 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!nic->cbs_pool) {
+ 		netif_err(nic, probe, nic->netdev, "Cannot create DMA pool, aborting\n");
+ 		err = -ENOMEM;
++		goto err_out_free;
++	}
++	err = register_netdev(netdev);
++	if (err) {
++		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
+ 		goto err_out_pool;
+ 	}
+ 	netif_info(nic, probe, nic->netdev,
+@@ -2967,7 +2968,8 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	return 0;
+ 
+ err_out_pool:
+-	unregister_netdev(netdev);
++	dma_pool_destroy(nic->cbs_pool);
++	nic->cbs_pool = NULL;
+ err_out_free:
+ 	e100_free(nic);
+ err_out_iounmap:
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207093307.1598229-1-pavan.chebbi%40broadcom.com
+2.43.0
+
