@@ -1,104 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976272;
-	b=HTrRkajExytQHdTFH8K999X3HBFedwpdP2vN2+ARd/oUvGQHCuwY4FyJrDvxjne/HPsb
-	 WM/tc53hf5MCSODa/hJpNnGBLUhU132cgQ+71fpvFXbd0uySaX/gQ2PgKIVUs7rqOizlw
-	 ZZfbkaJYd/ObvF81o0WzJ5JW1NyZgvZ/BX26lDR8MXiQNesGH2rgcduCNL9h+nuc/NUG8
-	 Q39xOdqi58u1PAIMbZO22nDhyfQp3sYklV0IzLZBZDBUsvdMVY/CGIcWbG71epV4/W2pF
-	 XUybBr/XuqrNl2ROQiUNk+G3E0JLe82v+/TT5lXkvpaE98bw7Dy5QpwXjDFwK2aHZbg==
+	t=1796976760;
+	b=qYHy/towKWf6T0oYZnCGBOdRzFnYIzQxV+PziYf6CUHVHduT2KADaw24rLMsuXqZjhsj
+	 8/9XMgwxhixVQwXK9TU8Ey5n8DMJNtvAcbhy4/xrp5OYdsAU39iszKmC5dDAkT5umcsm+
+	 TQf1PT9o5MJ56PxR3VVvzQt4vhCGokc1brYsmzk9YYlrneBkr3Gzg00RN74IjYDPSSNR2
+	 yXTqfOnb4i4oJDBbbw2WpZxEvO2jnlqnqkkh070Tm48ZXJml1l7G+GjuJIDcGddg4XiVN
+	 OADoCHhTFx/f29nYZ06arPVZ17MclfosNUh26ilDLeQ8uNDeSpdhs8YxEGh7pkAzGYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=O6RMH66yeafT+hi1TUkZaqoruLyzUvKPToQcT2u4v8E=;
-	b=DgSkzGR13EE5bcYpEvJmtYj+pCBJU+0TaGXS7wLab9vVQqGPsFL403/GGj9031vplg4H
-	 Ob2cc2zUxUQWYoPMa6Zwn34ZCdWcjyFcyck9ccRBVhmyVh5ur7K2vEZjTzmNp6P4C/l62
-	 fg1dRZTGYOKw6xx5EIQfz6JwLFRLLXP7oF4DcbVxTLfhEx37wIccjDG0jAVL73RQNoN2e
-	 l7buXBsW1PaLCea2TL72UoO6iXoTyFqAFOgq9jCzYvpZQN6yX3GuWrQ/Jy6T2g/6ITKMe
-	 xcTsHlS6nBrXWsoVzHhBZT37AITaZRUNPGYG1X7NJP/tXl97zYKOiO+K4Lo/kRo+G6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976760;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=KPM1tE9XKhwgIK5Uru3w8B2tbQisy/P4DfJmhpZhJTs=;
+	b=dJZevIsOY+Y/RaavDbmbYKSueKQ7NG/eO+VQPLdbXuEc4jPLNR1Whgw/532w8dbDL/Uc
+	 5X/CZZ/ax2yTeQCXac6c49bM2wJWpV00yehVp0ZZbmreVrjVm6D1l9aGHXtPY33NzagKD
+	 tkgxfZUxFQMikxWUwPiwAfV6haZsVFKHp9AFX6/lDP2LIN4Wk4T9StaC6e6/ndwygkuQ+
+	 lL6E5iigxpdToX0WpyQKbOjuFF6ut9Yys7oFyM/UPy3jnruKlDgH2znvPIkr4y+Og5Uvf
+	 lq44rapQir0rNDqXzNij+DFlHpj11EwXCUCTeg4Lk6kmRMDjEJMpM/Aa8bQDpBZfX/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bf4ukaVL;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=net-swift.com;
+	spf=pass smtp.mailfrom=net-swift.com;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08F7606A325
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08F7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bf4ukaVL
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso314616a91.2
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 00:04:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796976271; x=1797581071; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O6RMH66yeafT+hi1TUkZaqoruLyzUvKPToQcT2u4v8E=;
-        b=bf4ukaVL4PJ7KJ4yBmdQi8FUjBW86M/KvBc/nFApukke807isVxtrgRkCLFJxgKN/B
-         OzUwr8Ptkzb8sUBjNeUppa6ARgXPZhARmQoLiBidTll6rDOitV+UWE9y3vs1JVhf7Pfs
-         1ZvBvAv6MoZy7SJ9YK/jgq2Ow2Qaq8+wGOGC/LI2mZ/XOZXkf5fUIMw4uYUxAKhr8tzq
-         Azu18rfKbh4QwAr6zSyaAu4Ba+LhX1caI7DLcq+JUcSKXtDAuROZcuvG4A2KU8d2fHEO
-         ch0qEApuPsXzceyPiDfoawvn0SrinEyKc7/TSy2tVOtRj2wUxi6LpwSgOQ/IILhyTQCl
-         6nCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796976271; x=1797581071;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O6RMH66yeafT+hi1TUkZaqoruLyzUvKPToQcT2u4v8E=;
-        b=LKCUWQazdVH4hGkhBVWvq+g+UFYz8g2ZKsnKjwF6fdxpFoITDFKZg73Aietwydvk/F
-         qiEkZAKam1BKBiXMwuzxE4451USIsN+jEn8mZx2Q3mnOetRLSYJcjHT5zfoAj9uMA6VC
-         q+3CX38aK6dfXDhjAQmtOF+c1CU24QJbnqTMLzlAcNijgVuFuJUBoUAEnjNRLQE1vewv
-         SNpPbygIdkykj/e/lgIn+N0dmByYqPISbtPuhGNZFIyu2kPj7/fxpycPaotkVOcYR0fH
-         3jt93cQUkAzuBeK9XyRfI8h3vBdnRKIn8CxVHEig3bX4J8REihkjIJwRCyRpKRCYHvjg
-         vmWQ==
-X-Gm-Message-State: AB4q+uEMxTajqVd5VM1F9UMwjvfhENpHvAMSVFtRPghi330l9zds1MJr
-	ImKD4AwkIiXUdx5wRZe8CzkEerGiYh/KTXhv+HtVBXrCcjJ0NFlgnMscDUHGJw==
-X-Gm-Gg: AZFdTZdfF10x7e+NXOzvJyM5uzuj/uHctBHd8Z1mDbu3PkG547wq7i025MwUkY4jDUu
-	LnzAAHJCkMJgRlIp9wzQtZGSy5sx3slY1YQ8tJPDLeqs0ZdvKVVVDSLF6eCohWtnLKIyhTu0hoV
-	HLGiR7LiqZRDFSg+18YijJaNkg7KzC31e3u/UE3vzubgLxlR/HL16AVzwqSZC87q6HjaBVajMpS
-	A4QQwXbTD+OPB06RCZIQCaXiP2aSqeWwkxg9381arJV4SxIqL0pzUe4t3AOSKZe3bMjiNMvWFl9
-	TCBvjhGFMXVf0m471P/LJb1Fxv/N6GabI1t3wKaYqIKomEIZV7ZroLYIyk8x3emqYGiXuJqOc0R
-	p3zwCz4IixlM69JEK5DnVOL0NTLNkiWfn76ugUQ168LLJJsiKORG4rIwzWRF4rYRdPLT4cQu3TQ
-	jj9IYNo8kZ2kvnMLw7BqHMiQ3m7lbOJduSuLRs3V5AFWyZtO1i+pBTnXzin4BS/RIebJxxszUHr
-	ajlR3FiNip+d0YFXzx02WeSNuJ+0U0Yx8BTYGMYFWZsbQ/2V5qRS4yaEmB+8JgkutJKFVjHC9D3
-	GKJrnuGbN9m/B01iaM0o1vujyts7CMQavcoG7R6wYNZH7VEaMNvY/17X
-X-Received: by 2002:a17:90b:270e:b0:3b0:9cc6:62c1 with SMTP id 98e67ed59e1d1-3b8ba8b5408mr1443290a91.63.1796976271120;
-        Fri, 11 Dec 2026 00:04:31 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2456657sm1144547b3a.33.2026.12.11.00.04.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:04:30 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E286C606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E286C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
+X-QQ-mid: zesmtpsz7t1796976716tb79fd836
+X-QQ-Originating-IP: x3HlSFBEPFHNUPlPS7UME9pWcVejWqUKO6MqABUlvBM=
+Received: from localhost.localdomain ( [115.204.248.63])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 16:11:55 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 10225841923271346655
+EX-QQ-RecipientCnt: 11
+From: Mengyuan Lou <mengyuanlou@net-swift.com>
 To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Vikas Gupta <vikas.gupta@broadcom.com>,
+Cc: Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>,
-	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
-	Bhargava Marreddy <bhargava.marreddy@broadcom.com>,
-	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net 2/2] net: hix5hd2_gmac: linearize TX SKB if the fragments exceed the max
-Date: Fri, 11 Dec 2026 16:03:54 +0800
-Message-ID: <20261211080403.1140438-3-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211080403.1140438-1-mmyangfl@gmail.com>
-References: <20261211080403.1140438-1-mmyangfl@gmail.com>
+	Simon Horman <horms@kernel.org>,
+	duanqiangwen@net-swift.com,
+	linglingzhang@net-swift.com
+Subject: [PATCH net-next v3 2/3] net: wangxun: expose queue stats via netdev-genl
+Date: Fri, 11 Dec 2026 16:11:28 +0800
+Message-Id: <20261211081129.31638-3-mengyuanlou@net-swift.com>
+X-Mailer: git-send-email 2.30.1
+In-Reply-To: <20261211081129.31638-1-mengyuanlou@net-swift.com>
+References: <20261211081129.31638-1-mengyuanlou@net-swift.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,76 +68,297 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
+X-QQ-XMAILINFO: N/TacslKx3atyu5VbWnU2d0wCO74CGjo6S2RqWloC+mJ6OHBjYSOTj2x
+	bjN/dpDpcKeW5pFvPb77W+OevX5XesDG+jHCkcgIADsy3sDUweINmu4NQm6Cs1SXtASGdlc
+	SogkTi85vSgoaAlBQsSkXHOawqbwNY6r+7L/lQrRIpcr2u29Do7EEshYzSwqeWmMSMIdt4C
+	gF8shm0c1CJqRhhsFUTyGuNLPNTI5AB1BqNR+rPu+Q7ZGisOpNRMdd3zeBb33Af/53G8rZq
+	lSRQ7V+A4HzN3Vb0WK8Ww2iwoFmw7fPzqQmAY0fXg2T+e3ij/9FrSrtKjAj2Q9jrvWQ4RnP
+	KVpJ0VlxFGa2HDmCoIKIHphe0fQ9JCo/gqK1jx3y8lSFOOMTFzNJ9BAd5z+OaxS/RmRx3lG
+	9Bu3Od7ZQO993+1S8QL9EAvJI6cAJp2RkTPEiSZOP2i6DLUsym7pmtiR0HX9YZam27uBo/T
+	ZPKILHdatvo7+ZJR9vW1xVwmEhtpUMHQTZx7lT4vEF2KhBab/DA22ca6SHvUd5ki18pwkg8
+	b5qLF89rlPVxNm9g21+ML/5ZCLlm6TaEwKnyOUQBR0rDjVg117I5G2DHFuRXmN1EbDCwwAf
+	kqIqTm21UaZLxcCdx7k+xNiHVDblB8It7Wg+1tEmWLjaTyBinbm9fkarQlYZ7NoT3472DS5
+	PjVv1wUhnVgl70CuCiabjBG52FR1oEh5hVH+c2iXU7eCjAcM7l0j3rST2AEDqWBJ7T8tLma
+	Ic5UEzBwG5sY3QDP03X3Oi3AycXga1Elm5Rr31T07U6Y7qJ2KRiBBGHPVs5/3z4P6Aqp34k
+	sUi5F54ERva/O3sldn0Cuq+s3UhPUKGSzJaoseyr5nMVYpoF5G7VVLbxZLMteO1DysLbJVV
+	HgCMdq22LTIJsvEf1gZE/0qzhr/r6/Fom+AXiOE9Qw4m1746qj8l+a4DPm/L3KFdW35T05X
+	PropAoCmuLge5KvAQWVrRWX8KuF9RNTXJnoFi4xDDaRmh466O7kSuVBJd6zQSFZ50mvnNiU
+	ojxjbgIwHKYnjoN6a5s6gUUXZbGvHRR/0Qsk6auFH1gp1ZOsge4CZav/XXScRNEfhTegyRx
+	MZ0jbe3EhIRQWvP2MY1HJnXvrQ5MWH9b0OAO5txKZAZfvj1DLGE7HF7x15B57oGAy5ZT1Ii
+	FVNALptSMoiGhJQ=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-The chip supports at most SG_MAX_SKB_FRAGS (17) in one skb. With
-CONFIG_MAX_SKB_FRAGS introduced, an skb that carries more fragments than
-SG_MAX_SKB_FRAGS + 1 goes straight to the driver unchecked and writes
-past desc->frags[] in hix5hd2_fill_sg_desc().
+Implement the netdev_stat_ops callbacks in libwx and register them for
+the ngbe, ngbevf, txgbe and txgbevf netdevs, so that the queue statistics
+already collected by the driver are available through the standard
+netdev-genl interface instead of growing more driver-private ethtool -S
+strings.
 
-Mirror commit b91e82129400 ("bnxt_en: Linearize TX SKB if the fragments
-exceed the max"): If skb_shinfo(skb)->nr_frags exceeds what the chip can
-support, linearize the SKB.
+The per-queue callbacks read the live rings: packet and byte counters for
+both directions, the RX allocation failure and checksum counters that
+netdev-genl has attributes for, and the transmit queue stop and wake
+counts. The tx_busy counter is not reported, as it counts packets
+deferred because the ring was full rather than queue state changes.
 
-Fixes: 3948b05950fd ("net: introduce a config option to tweak MAX_SKB_FRAGS")
-Signed-off-by: David Yang <mmyangfl@gmail.com>
+get_base_stats() reports the counters retained when a queue vector is
+torn down, and netdev-genl adds the live queue statistics on top of
+them. A device total therefore keeps including the traffic of queues
+that no longer exist and does not drop when the ring count is lowered,
+while a plain sum over the current queues no longer adds up to that
+total.
+
+The statistics the driver collects come from two separate sources. The
+per-queue counters, which this interface reports, are kept in software in
+the ring structures. The hardware registers are port-level counters that
+only the PF reads, and a VF never touches them; patch 3 makes
+wx_update_stats() skip them on a VF, so the VF drivers expose the
+software counters alone.
+
+The PF-only hardware counters stay available through ethtool -S, among
+them rdmdrop, which the driver reports as rx_no_dma_resources. They are
+not reported through get_base_stats(), which belongs to the software
+model: it fills in the counters that a torn-down queue vector left
+behind, so that the per-queue totals keep their history across a
+reconfiguration. Note that rdmdrop does have a counterpart attribute,
+rx-hw-drop-overruns; it is left out here because it is a hardware counter
+state and not part of the queue statistics, not because no attribute
+exists.
+
+The error counters and qmprc, as multicast, are also exported through
+rtnl_link_stats64. csum_err is reported as RX csum_bad, which is the
+counter that ethtool -S calls rx_csum_offload_errors.
+
+alloc_rx_buff_failed used to count only the skb allocations that failed
+in wx_build_skb(), while the attribute it is now exported as,
+rx-alloc-fail, is defined for buffer allocation failures too. Count the
+page_pool refill failure in wx_alloc_mapped_page() as well, so that a
+ring that cannot get buffers back under memory pressure no longer reads
+zero. The ethtool -S aggregate covers the same path. The refill runs
+from ndo_open() as well as from NAPI, so the counter is updated with
+the irqsave variant of the u64_stats helpers.
+
+Signed-off-by: Mengyuan Lou <mengyuanlou@net-swift.com>
 ---
- drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/wangxun/libwx/wx_lib.c   | 97 ++++++++++++++++++-
+ drivers/net/ethernet/wangxun/libwx/wx_lib.h   |  1 +
+ drivers/net/ethernet/wangxun/libwx/wx_type.h  |  7 +-
+ drivers/net/ethernet/wangxun/ngbe/ngbe_main.c |  1 +
+ .../net/ethernet/wangxun/ngbevf/ngbevf_main.c |  1 +
+ .../net/ethernet/wangxun/txgbe/txgbe_main.c   |  1 +
+ .../ethernet/wangxun/txgbevf/txgbevf_main.c   |  1 +
+ 7 files changed, 106 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
-index 12a5657653f8..b8bc4e9cfd78 100644
---- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
-+++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
-@@ -743,6 +743,12 @@ static netdev_tx_t hix5hd2_net_xmit(struct sk_buff *skb, struct net_device *dev)
- 	u32 cmd;
- 	int ret;
+diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+index 3fc69649aab9..121ba189a681 100644
+--- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
++++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+@@ -5,6 +5,7 @@
+ #include <net/ip6_checksum.h>
+ #include <net/page_pool/helpers.h>
+ #include <net/inet_ecn.h>
++#include <net/netdev_queues.h>
+ #include <linux/workqueue.h>
+ #include <linux/iopoll.h>
+ #include <linux/sctp.h>
+@@ -290,6 +291,7 @@ static bool wx_alloc_mapped_page(struct wx_ring *rx_ring,
+ 				 struct wx_rx_buffer *bi)
+ {
+ 	struct page *page = bi->page;
++	unsigned long flags;
+ 	dma_addr_t dma;
  
-+#if (MAX_SKB_FRAGS > SG_MAX_SKB_FRAGS)
-+	if (skb_shinfo(skb)->nr_frags > SG_MAX_SKB_FRAGS)
-+		if (skb_linearize(skb))
-+			goto drop;
-+#endif
-+
- 	/* software write pointer */
- 	pos = dma_cnt(readl_relaxed(priv->base + TX_BQ_WR_ADDR));
- 	if (unlikely(priv->tx_skb[pos])) {
-@@ -759,20 +765,14 @@ static netdev_tx_t hix5hd2_net_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	/* since we are recycling buffers we should seldom need to alloc */
+@@ -297,8 +299,12 @@ static bool wx_alloc_mapped_page(struct wx_ring *rx_ring,
+ 		return true;
  
- 	if (skb_shinfo(skb)->nr_frags) {
- 		ret = hix5hd2_fill_sg_desc(priv, skb, pos);
--		if (unlikely(ret)) {
--			dev_kfree_skb_any(skb);
--			dev->stats.tx_dropped++;
--			return NETDEV_TX_OK;
--		}
-+		if (unlikely(ret))
-+			goto drop;
- 		addr = priv->tx_ring.phys_addr + pos * sizeof(struct sg_desc);
- 	} else {
- 		addr = dma_map_single(priv->dev, skb->data, skb->len,
- 				      DMA_TO_DEVICE);
--		if (unlikely(dma_mapping_error(priv->dev, addr))) {
--			dev_kfree_skb_any(skb);
--			dev->stats.tx_dropped++;
--			return NETDEV_TX_OK;
--		}
-+		if (unlikely(dma_mapping_error(priv->dev, addr)))
-+			goto drop;
- 	}
- 	desc->buff_addr = cpu_to_le32(addr);
+ 	page = page_pool_dev_alloc_pages(rx_ring->page_pool);
+-	if (unlikely(!page))
++	if (unlikely(!page)) {
++		flags = u64_stats_update_begin_irqsave(&rx_ring->napi_syncp);
++		rx_ring->rx_stats.alloc_rx_buff_failed++;
++		u64_stats_update_end_irqrestore(&rx_ring->napi_syncp, flags);
+ 		return false;
++	}
+ 	dma = page_pool_get_dma_addr(page);
  
-@@ -790,6 +790,11 @@ static netdev_tx_t hix5hd2_net_xmit(struct sk_buff *skb, struct net_device *dev)
- 	netdev_sent_queue(dev, skb->len);
- 
- 	return NETDEV_TX_OK;
-+
-+drop:
-+	dev_kfree_skb_any(skb);
-+	dev->stats.tx_dropped++;
-+	return NETDEV_TX_OK;
+ 	bi->dma = dma;
+@@ -3194,6 +3200,95 @@ void wx_get_stats64(struct net_device *netdev,
  }
+ EXPORT_SYMBOL(wx_get_stats64);
  
- static void hix5hd2_free_dma_desc_rings(struct hix5hd2_priv *priv)
++static void wx_get_queue_stats_rx(struct net_device *dev, int idx,
++				  struct netdev_queue_stats_rx *stats)
++{
++	struct wx_rx_ring_stats ring_stats;
++	struct wx *wx = netdev_priv(dev);
++	struct wx_ring *ring;
++
++	/* The ring pointer is published and cleared with RCU primitives, so
++	 * a ring that a teardown has already cleared is simply skipped.
++	 */
++	if (idx < 0 || idx >= READ_ONCE(wx->num_rx_queues))
++		return;
++
++	rcu_read_lock();
++	ring = rcu_dereference(wx->rx_ring[idx]);
++	if (!ring)
++		goto out;
++
++	wx_ring_get_rx_stats(ring, &ring_stats);
++	stats->packets = ring_stats.queue.packets;
++	stats->bytes = ring_stats.queue.bytes;
++	stats->alloc_fail = ring_stats.rx.alloc_rx_buff_failed;
++	stats->csum_unnecessary = ring_stats.rx.csum_unnecessary_cnt;
++	stats->csum_bad = ring_stats.rx.csum_err;
++
++out:
++	rcu_read_unlock();
++}
++
++static void wx_get_queue_stats_tx(struct net_device *dev, int idx,
++				  struct netdev_queue_stats_tx *stats)
++{
++	struct wx_tx_ring_stats ring_stats;
++	struct wx *wx = netdev_priv(dev);
++	struct wx_ring *ring;
++
++	if (idx < 0 || idx >= READ_ONCE(wx->num_tx_queues))
++		return;
++
++	rcu_read_lock();
++	ring = rcu_dereference(wx->tx_ring[idx]);
++	if (!ring)
++		goto out;
++
++	wx_ring_get_tx_stats(ring, &ring_stats);
++	stats->packets = ring_stats.queue.packets;
++	stats->bytes = ring_stats.queue.bytes;
++	stats->stop = ring_stats.tx.stop;
++	stats->wake = ring_stats.tx.wake;
++
++out:
++	rcu_read_unlock();
++}
++
++static void wx_get_base_stats(struct net_device *dev,
++			      struct netdev_queue_stats_rx *rx,
++			      struct netdev_queue_stats_tx *tx)
++{
++	struct wx *wx = netdev_priv(dev);
++
++	/* Read the retained values the same way as wx_get_stats64(), so that
++	 * they cannot be updated while they are being gathered.
++	 */
++	spin_lock(&wx->hw_stats_lock);
++	rx->bytes = wx->qstats_base_rx.bytes;
++	rx->packets = wx->qstats_base_rx.packets;
++	rx->alloc_fail = wx->qstats_base_rx_stats.alloc_rx_buff_failed;
++	rx->csum_unnecessary =
++		wx->qstats_base_rx_stats.csum_unnecessary_cnt;
++	rx->csum_bad = wx->qstats_base_rx_stats.csum_err;
++	tx->bytes = wx->qstats_base_tx.bytes;
++	tx->packets = wx->qstats_base_tx.packets;
++	tx->stop = wx->qstats_base_tx_stats.stop;
++	tx->wake = wx->qstats_base_tx_stats.wake;
++	spin_unlock(&wx->hw_stats_lock);
++}
++
++static const struct netdev_stat_ops wx_stat_ops = {
++	.get_queue_stats_rx  = wx_get_queue_stats_rx,
++	.get_queue_stats_tx  = wx_get_queue_stats_tx,
++	.get_base_stats      = wx_get_base_stats,
++};
++
++void wx_set_stat_ops(struct net_device *netdev)
++{
++	netdev->stat_ops = &wx_stat_ops;
++}
++EXPORT_SYMBOL(wx_set_stat_ops);
++
+ int wx_set_features(struct net_device *netdev, netdev_features_t features)
+ {
+ 	netdev_features_t changed = netdev->features ^ features;
+diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.h b/drivers/net/ethernet/wangxun/libwx/wx_lib.h
+index 9d85d399e17f..f9ce79ba350b 100644
+--- a/drivers/net/ethernet/wangxun/libwx/wx_lib.h
++++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.h
+@@ -30,6 +30,7 @@ void wx_free_resources(struct wx *wx);
+ int wx_setup_resources(struct wx *wx);
+ void wx_get_stats64(struct net_device *netdev,
+ 		    struct rtnl_link_stats64 *stats);
++void wx_set_stat_ops(struct net_device *netdev);
+ int wx_set_features(struct net_device *netdev, netdev_features_t features);
+ netdev_features_t wx_fix_features(struct net_device *netdev,
+ 				  netdev_features_t features);
+diff --git a/drivers/net/ethernet/wangxun/libwx/wx_type.h b/drivers/net/ethernet/wangxun/libwx/wx_type.h
+index 41c73fd083c0..fbb8bf87b15a 100644
+--- a/drivers/net/ethernet/wangxun/libwx/wx_type.h
++++ b/drivers/net/ethernet/wangxun/libwx/wx_type.h
+@@ -1128,8 +1128,11 @@ struct wx_ring {
+ 	};
+ 
+ 	struct wx_queue_stats stats;
+-	/* Guards the counters updated from NAPI: stats and rx_stats on an RX
+-	 * ring, stats and tx_stats.restart_queue_napi on a TX ring.
++	/* Guards the counters of an RX ring and the NAPI-side counters of a
++	 * TX ring: stats and rx_stats on an RX ring, stats and
++	 * tx_stats.restart_queue_napi on a TX ring. The refill path writes
++	 * rx_stats from process context during ndo_open() as well, so it
++	 * takes the lock with the irqsave helpers.
+ 	 */
+ 	struct u64_stats_sync napi_syncp;
+ 	/* Guards the counters updated from the xmit path on a TX ring:
+diff --git a/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c b/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c
+index bef7089d0e47..cdfb6e61f70a 100644
+--- a/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c
++++ b/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c
+@@ -771,6 +771,7 @@ static int ngbe_probe(struct pci_dev *pdev,
+ 	wx->driver_name = ngbe_driver_name;
+ 	ngbe_set_ethtool_ops(netdev);
+ 	netdev->netdev_ops = &ngbe_netdev_ops;
++	wx_set_stat_ops(netdev);
+ 
+ 	netdev->features = NETIF_F_SG | NETIF_F_IP_CSUM |
+ 			   NETIF_F_TSO | NETIF_F_TSO6 |
+diff --git a/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c b/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
+index d3a99fe39a4c..6ef1a51683b6 100644
+--- a/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
++++ b/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
+@@ -191,6 +191,7 @@ static int ngbevf_probe(struct pci_dev *pdev,
+ 	wx->driver_name = KBUILD_MODNAME;
+ 	wx_set_ethtool_ops_vf(netdev);
+ 	netdev->netdev_ops = &ngbevf_netdev_ops;
++	wx_set_stat_ops(netdev);
+ 
+ 	/* setup the private structure */
+ 	err = ngbevf_sw_init(wx);
+diff --git a/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c b/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c
+index 311140986159..f3c37609710d 100644
+--- a/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c
++++ b/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c
+@@ -790,6 +790,7 @@ static int txgbe_probe(struct pci_dev *pdev,
+ 	wx->driver_name = txgbe_driver_name;
+ 	txgbe_set_ethtool_ops(netdev);
+ 	netdev->netdev_ops = &txgbe_netdev_ops;
++	wx_set_stat_ops(netdev);
+ 	netdev->udp_tunnel_nic_info = &txgbe_udp_tunnels;
+ 
+ 	/* setup the private structure */
+diff --git a/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c b/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
+index 3c17d6b1e848..600ada5d07e3 100644
+--- a/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
++++ b/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
+@@ -256,6 +256,7 @@ static int txgbevf_probe(struct pci_dev *pdev,
+ 	wx->driver_name = KBUILD_MODNAME;
+ 	wx_set_ethtool_ops_vf(netdev);
+ 	netdev->netdev_ops = &txgbevf_netdev_ops;
++	wx_set_stat_ops(netdev);
+ 
+ 	/* setup the private structure */
+ 	err = txgbevf_sw_init(wx);
 -- 
-2.53.0
+2.56.1
 
