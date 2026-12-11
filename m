@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962818;
-	b=1K57iTL4eyGDi7cKzN13m6iX1gRSonw/ruQHmwmWXIOW2PDN2AiLRQofU0n8ffTCCKld
-	 6GtIYK8WWglCSTu+myE1svHuf42LUzDbzBl6ymUsod4oG6vbnJvToNuXR3bvv6ragGQG4
-	 IjT8aYS3leIIkradyqdutUxuea/BM6j8IB+W96k1kqkQLs6tE/VAaEmJYasX6EYqMXKND
-	 7KJjAO+Nazo5ZioH2a3tmtJpUywxAF9a4UJAjAyq1qOkHIo/MRGosc4RYTKiI/eX03LLz
-	 lfPGoVmraPUmtxlcYz+AO1H06h5FJvtTUdw/cDPoBey3yjuWvMclUEbo4TUNskcZjhg==
+	t=1796962820;
+	b=iFGKKHywKOkIlR4TCfTWnjMvifue/V11kAby10FttbE+ThLq8BTvrbzJPZFQV8L/Frww
+	 YDuZ5R9nQwBiZjyvrKEysMS2O0mYPuxhYxwLesyjunLJeX/gg0rEX11sFOM7mMGjW8QLB
+	 tyzhT4JvXyNf1w75zUh49nfN0Lgn/WSc2JTQDiKJNpf3/6334c7QabpX8DeDq475eRzrD
+	 miKyuvIUOsm9SVE9E96uEF7W9SWUNvdYgXp1juKfMse1flp6mo9YRb1hieim4+9SiTv5u
+	 HR7aViYzWaFXdp9QxxwZ7FFLvObI4lgWUHsV3Jxv0hSRN3djjL0SnydeJTTiXsr3BRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962820;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=CA91h+RYrhGywzFsanH0umTyX+FqGaxc8+Dewn+1uPM=;
-	b=GX2AmuONVxD7v1EPYFxXm+VBMJT3BUpLUtNcUPxq/To/P+bL0cbwNTVN0X1hc7MWx7sq
-	 ne7oCXHarcafRjlqDWoOfafKEVsBr5vlA0JfXRjFABqYkL4kwnlS6L3nXmncG2W2VWPe2
-	 n0pYP2qm7rn5ei9BlXHp7w86kvNvb8hZTCOcqGfd927Jox4xqYEC3Y9a54Y9IQilOdzGW
-	 2hehLOZ8kXzUCT3TzqWv9yA7iC/U5XlXuVwDYAFAk+2R7HDFjBLgY08QFntO1vxvveYuF
-	 s9r1DJ0jSqy81cGyH5avLP5ZyaZ89E7zg4S/ucDRVzRpu2Tw8AtAyIPpuVYbPnnfdUw==
+	bh=gwxH3AfneTSwa+hNXkzrXnxqoPYRy3OZh8BxO5cnyJM=;
+	b=dd5AUtgnxffmlLUHcT48Hhsf7raNq2etbMpVFUXsVQcR5k9+QC8HTPetGfUgdQy8FBSl
+	 dNLkm1+VZlTmZkAR0kneo03dnvXz7GDe4vWZmUxOeqODo1MSQ8T3Em0rfXcpbMuM9jIE5
+	 W9oNPx3/e6FBnmYmNwOfoI/PGbQbTBnQlICybTprmRz/cuW0lcQrm1t1GLTVBqgEpUdb+
+	 c+k0Go5qk8XeCJZILh/wAViGZnQE/WlVgnR8vNyAsmdj6rIM+Zzb5xMQ4p8K3D/oYLSYF
+	 L+l/kF0hBy3LaJpjpy8tsddeB0rTWaqAyhm9jHkm18RQNXveUSRCNNBbLxYNpyswe/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/3vfq1n";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsvFJNWR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C157606A33E;
-	Fri, 11 Dec 2026 04:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B86606A32F;
+	Fri, 11 Dec 2026 04:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/3vfq1n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2654E1F0092B;
-	Fri, 11 Dec 2026 04:20:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsvFJNWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02D71F00A11;
+	Fri, 11 Dec 2026 04:20:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962818;
-	bh=CA91h+RYrhGywzFsanH0umTyX+FqGaxc8+Dewn+1uPM=;
+	s=k20260515; t=1796962819;
+	bh=gwxH3AfneTSwa+hNXkzrXnxqoPYRy3OZh8BxO5cnyJM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=a/3vfq1nJEB3jA/7AVVozJ7ng73JhHku9wCUlbfyrzfMD57BtDbJGLx9mPsYHqNik
-	 R6q6YGCRQJU2INKBBqjLSz4eYrtDYDn8CvlcPq6HzPzSduNuKrLTIiiopT0HTNAry/
-	 fQJRWu7MtnpkuK2+MAswpBNsQjCIC2GhDtTKcS+vg3zCpGagEORhRGpT74hRI+Nx51
-	 7Kep8rnd7N5fAhZ0DGvdFFyvCKkw9XOizl4Z2hhZKqlIRnZSziIV4F89MXWfadeGpb
-	 hqwEhoZ8ca5BaAlsl0r8gxqt9EicfVUZMz71r9k5ay4FLKLNRS5Mf9czZM8+5hIXBC
-	 LEtoUzUx2yEwg==
+	b=IsvFJNWR13j1CpoxDnNFH4yIrvzLNvByD6HUZ51oAJ5OlFqgV4neyUnkSy5qaRCtY
+	 e6qW6z5zSgOlElbbeKUPq6azGSZzFp9pk8S8fuyF2PDEWNIas29fKCHJl0xCzen7nA
+	 oP9MwJhanQWD+S+MT6aPnsh7tLNtWzjATr9Yhqi7TOgepZNrTHUsL5fGLjUoKDC8eJ
+	 9NbvNp3ETzLBZlir8ncLLA7iv35KHuLXY8VyCbq2MAeD/43Wqr8DmFa2Bxw0QwgBiG
+	 BpoVvlxgmmHxeJRAEi8zQCQSl1hOQfMsXgTYg7EN712pBjVs2DEv7XTx7yT1uMJLAD
+	 klphE6dyfHGdg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9CF3803221;
-	Fri, 11 Dec 2026 04:20:18 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A493803221;
+	Fri, 11 Dec 2026 04:20:19 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
+Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
+ on resume
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179696281665.4064330.3490795674349542054.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 04:20:16 +0000
-References: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
-In-Reply-To: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
-To: =?utf-8?q?Choini=C3=A8re=2C_Vincent_=3Cchoiniere=2Evincent=40hydroquebec=2Ec?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?om=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, horms@kernel.org, mfleming@cloudflare.com,
- aleksandr.loktionov@intel.com, stable@vger.kernel.org
+ <179696281815.4064330.8910500770022750571.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 04:20:18 +0000
+References: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
+To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, bhelgaas@google.com,
+ kwilczynski@kernel.org, phasta@kernel.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 03 Dec 2026 16:54:11 -0500 you wrote:
-> From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+On Tue, 01 Dec 2026 23:14:13 +0400 you wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > 
-> ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
-> regardless of next_to_clean. The Tx cleanup path frees the skb and
-> marks the buffer empty without clearing the skb pointer, so slot 0 can
-> hold a stale pointer. A NULL check alone does not cover this, and
-> devlink_fmsg_dump_skb() can fault on the freed skb.
+> intel_eth_pci_resume() calls pcim_enable_device() although the device
+> is enabled in probe and intel_eth_pci_suspend() does not disable it.
+> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
+> status bit") each call raises the enable count. Since commit
+> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
+> a pcim_disable_device() devres action. Both pile up with every
+> suspend and resume until the device is unbound. The call does not
+> touch the hardware, because the enable count is already above zero
+> there.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v5] ice: fix Tx hang dump using stale tx_buf[0].skb
-    https://git.kernel.org/netdev/net-next/c/bfa7e6ad25ac
+  - [net] net: stmmac: intel: Do not call pcim_enable_device() on resume
+    https://git.kernel.org/netdev/net-next/c/bbf93dd265fb
 
 You are awesome, thank you!
 -- 
