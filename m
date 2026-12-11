@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957292;
-	b=cCI1h2y1BMOMz6t1bm5RVsSQb4W5yEQ+/Xw/aBPAJuRN4JLgh2vdyZdjnN3s5D8Hk/lu
-	 KDiiOVFHH88nL1k3td599DVzY3CHBhrP8eLrGVy5DnDQAkU5GCDfGsKfYox3wjLy/B+Vk
-	 Nygz3HG5B5xKr56YZfzlpHT3k6EBCh7ARj6s6iDhS9TbBA6qEDVPzC4povuLhNEuWgJKA
-	 pxCQbRsPkxrLy1o+0hG1QKxl1OT0THYLL2VHOscIat7oY3lTnGRxSQoIgJilInxEO/tpp
-	 YXex1pdS1xpigUmPP08TNixMxLRn8MFWoEDRKnoClQl72gjB9kcx33RcxgWJS38NZRA==
+	t=1796957296;
+	b=bI+PIuwFYHPYHucWpFHIJesdnDpkrAxHrZCARIuM75RI3j0U/hi3NVoJticny5InrQw0
+	 Wpx/eJ8npkcB5pUdwH5DBfzNhT/fTFq64XTCJVNhiwLwo2i8lLRPTa3ExN0gYy1y2G9Ny
+	 UxEjiOaEeG1ugjpkVjFJiXfLeJnKNkN2nmuKW2NmqcpUFEpImfh04srsfyzH/INyzl5U3
+	 oyCbaZyHYcXHOJHIXTOWh/SVFoNTeYMSqURDyHnl7gNbGDl0k/x1NapEX3/8gos/TbHy5
+	 9UkcwEKeNvzUQFJHL4XaTpa05lECtA8g9TU1ldw9hTb1bg3xK9zqDLX9V2vM1q0Yyig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957296;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=+sWeoM7NR/TomWyvi23ZM+4WtMH5YkvhcmJYJarYoJc=;
-	b=fRVAWxQjHWulZB2GNlXn8/qOVaL/Gm7WkiYmreXaewjD8WOGajkCmTciqUsOhMRSlqRo
-	 AZX4iF+4SwYcmLdUboaGjuVVrwdTuceM5QsKfMikxETA9n/owFjUon5sB4lDEwsTsde4N
-	 Gk5ynlZEhYd6N42hlSnbq0KQLIM6iKYqsY8t/XmoCcBFRuawCi8/9zfe4dhM9LIBe5O60
-	 ysSHdAbJPpr5KjGbs31FL1NRFF9HSOuBVM53Zuo1ahtPilYYNaUbfu+8xXHVewnB4LXcS
-	 iTA9ZDXGSHlTLGaJsLQcMxiWekeDzd+wsWamB+PbAa22Kab4Ar7ga9SiyaxwrMLpr9g==
+	bh=707R2osX6OnpG7UPaC5ay5xnW+vbUT7RtCkxYiAzqKo=;
+	b=S5Zhbp63XnPEXLea9wmf8z52Kv2dxgJOMMuTIGeiTj8v2+TqMuUzy3AC2TENOMXhgW1D
+	 lPaSapSx3ECcMgyHYNAZTfJzPjuAWw38uJIycl3cT1R5YnEh5h9YDB/EM3tWFh4yImzXE
+	 DKQw6JplFCB8skJR9IkgpuREU2Hz+5llx4yEoeYRaevgbfFtyKKn+V97O3/f9cVJwm/2l
+	 Ogk9eEmpOwNj6Kr4NRuPx2KDWfhTHFoe4Ucm5j3ERLTPPCZH/w+URihsGmeLeG73SQhnX
+	 cCxYe5DOqc59Oz+PWr/O59889hCGEzccRTi8efdgL+WZeKapsDgcg5JAZaLLDEldByQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0zfPXiKt;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zXKR8QQo;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3F9606A31A;
-	Fri, 11 Dec 2026 02:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3F9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9811760A2602;
+	Fri, 11 Dec 2026 02:48:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9811760A2602
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0zfPXiKt
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zXKR8QQo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957291; x=1828493291;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=SS+aPS/IeyQy7z7ODMgKTOt0Lb1W5Sy8knuX00T9hcc=;
-  b=0zfPXiKtlL4imxq9sbOHRivvg7ZtPPVdUSGpDZKbTVkP55Uacsw1B6Ly
-   CYhoqHkMWkNAofSuHNqYAGxdo0ZiwKX8MpBjHiA5/qcV+2Dt9Z4mYpH4t
-   +y09+21Hkyk74CgkzVK0LORcwC7fGAZvU3l0SpRVRGytsKINEKwYHwSZu
-   Q+oK2WRjDUp3Olv1QfFirPQlq0NdwTccdV8LUKedkdcfhD1+ehZFkkou7
-   oos+y5AVtwe1LTY3BgzuygbjJn1ZW+HJG4YR8NHS7CHZsbQe88CF+AvaY
-   8Sm9F2ASFb2uNaZabrzl5kHHub2ikXBxlr37VETR9LtUp9rLRFd0Smq9+
-   Q==;
-X-CSE-ConnectionGUID: QW9UwZ79SaaqUE1JC7ClCw==
-X-CSE-MsgGUID: EgYwPfhYSBmrF5ZWRmqroQ==
+  t=1796957305; x=1828493305;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Fw5Dl0LI9UopUylxZd93Gxm2tAzJOw7hngyVm02AXfU=;
+  b=zXKR8QQoDpuV8vmjGNYYfmVim+hKUXYPa7Zu8L8NMUfFhIrlv85wqoM6
+   Gq/8ElvsFEXb0Hr1TdekAM+3JUyLHT/mHOaYQ2WPpBtXh+LM0UBSvGN5o
+   EhkG05BOK+EKXuiY/olzDhcOUBxnRtb5MjkMZ42HQzvbtbuD1+zpP7LYA
+   QTrDFbagb+MYBXC9tK/vxmvTFVBqUGyENo/NocbOmcaqJt4gq+g1ljcSA
+   mAS3XdiRquDcLxRCmSPQ+vxIfh11MfRZLytNrJJlPi5DbxPoVMND0zOIo
+   nibFAboE7HveK9Vr4XsOXin2tE0VK8mDYniFNZGcJpzMDhH0Nx2UuIacI
+   g==;
+X-CSE-ConnectionGUID: hSrn0xMhSRS0tQRAnvnstw==
+X-CSE-MsgGUID: Kt6kRR+ETHO52ubmUtHbAw==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="234779330"
+   d="scan'208";a="67764764"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:48:04 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:20 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 10 Dec 2026 19:48:04 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 19:48:11 -0700
 Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
  (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:48:04 -0700
+ Transport; Thu, 10 Dec 2026 19:48:10 -0700
 From: <Tristram.Ha@microchip.com>
 To: Woojung Huh <woojung.huh@microchip.com>, Dipinder Chhabra
 	<dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
-	<olteanv@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+	<olteanv@gmail.com>
 CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, Tristram Ha <tristram.ha@microchip.com>
-Subject: [PATCH net-next 00/11] net: dsa: microchip: add KSZ9897 IBA transport
-Date: Thu, 10 Dec 2026 18:49:17 -0800
-Message-ID: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, Tristram Ha
+	<tristram.ha@microchip.com>
+Subject: [PATCH net-next 10/11] net: dsa: microchip: update IBA driver to handle turning off conduit
+Date: Thu, 10 Dec 2026 18:49:27 -0800
+Message-ID: <20261211024928.12686-11-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,68 +92,208 @@ Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-These patches were implemented by Dipinder Chhabra and provided to me for
-further testings.  I did some modifications to minimize error messages
-coming from register access due to the USB controller being disconnected.
-I also updated the IBA driver to work in other switches like KSZ9477 and
-KSZ9563 as they can be used to test the driver.
+It is not expected the conduit to the switch will be turned off as the
+IBA driver requires that to be run.  However if this is done manually by
+users then the driver can gracefully handle the situation and restart the
+IBA request process if the device is turned on again.
 
-This series adds a DSA register transport for accessing a KSZ9897 through
-the switch's Ethernet in-band access (IBA) protocol. The standard DSA
-CPU-port ethernet phandle identifies the fixed conduit, so the switch does
-not require a separate SPI, I2C, or MDIO management connection.
+Again when the device is turned on the transmit queue may not be ready
+for the IBA driver to execute requests, so a task will be scheduled to
+check that status as the wait may be very long depending on the MAC
+driver.  Note DSA may send commands to the switch driver during that
+period.  Those are ignored as accessing register will result in error
+message.  Currently those requests do not seem to affect switch
+functions.
 
-The first patches add the binding and provide the small KSZ hooks
-required by an Ethernet register transport. The IBA driver validates the
-selected hardware ingress port and complete response frames, serializes
-transactions, and recovers from warm-boot tail-tag state.
+Note DSA will disable the DSA devices when the conduit is disabled.  When
+it is turned on again the DSA devices and the bridge device if used will
+need to be setup again.
 
-KUnit coverage exercises framing, register encoding, retry policy,
-tail-tag transitions, hardware control validation, and per-instance
-isolation.
+Assisted-by: Codex:gpt-5
+Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
+Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
+---
+ drivers/net/dsa/microchip/ksz_iba.c | 132 +++++++++++++++++++++++++++-
+ 1 file changed, 131 insertions(+), 1 deletion(-)
 
-Testing completed on net-next base 6ebcf5074cff:
-
-- x86_64 bzImage and modules build with CONFIG_OBJTOOL=y
-- x86_64/QEMU KUnit: 7/7 KSZ IBA tests passed
-- scoped dt_binding_check for microchip,ksz-iba.yaml
-- Dell Latitude E6410 boot/probe with KSZ9897 revision 0 on CPU port 6
-- untagged DSA data path: 20 captured IPv4 frames and 10/10 ICMP
-- consumer remove/reprobe and USB supplier unbind/rebind recovery
-- 100/100 ICMP soak, clean fatal-kernel scan, and kernel taint 0
-
-Tristram Ha (11):
-  dt-bindings: net: dsa: add Microchip KSZ IBA transport
-  net: dsa: microchip: support Ethernet register transport
-  net: dsa: microchip: prepare common code to work with IBA transport
-  net: dsa: microchip: add KSZ9897 IBA transport
-  net: dsa: microchip: update IBA driver to handle enabling tail tagging
-  net: dsa: microchip: update IBA driver to handle enabling PTP
-  net: dsa: microchip: update IBA driver to support KSZ9893 switch
-  net: dsa: microchip: update IBA driver to handle the very first
-    request
-  net: dsa: microchip: update IBA driver to handle the initial delay
-  net: dsa: microchip: update IBA driver to handle turning off conduit
-  net: dsa: microchip: add KUnit tests for KSZ IBA
-
- .../bindings/net/dsa/microchip,ksz-iba.yaml   |  100 ++
- MAINTAINERS                                   |    1 +
- drivers/net/dsa/microchip/Kconfig             |   26 +
- drivers/net/dsa/microchip/Makefile            |    2 +
- drivers/net/dsa/microchip/ksz9477.c           |   52 +-
- drivers/net/dsa/microchip/ksz_common.c        |   43 +-
- drivers/net/dsa/microchip/ksz_common.h        |   16 +-
- drivers/net/dsa/microchip/ksz_iba.c           | 1171 +++++++++++++++++
- drivers/net/dsa/microchip/ksz_iba.h           |   35 +
- drivers/net/dsa/microchip/ksz_iba_test.c      |  265 ++++
- include/linux/dsa/ksz_common.h                |    2 +
- net/dsa/tag_ksz.c                             |    7 +
- 12 files changed, 1712 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
- create mode 100644 drivers/net/dsa/microchip/ksz_iba.c
- create mode 100644 drivers/net/dsa/microchip/ksz_iba.h
- create mode 100644 drivers/net/dsa/microchip/ksz_iba_test.c
-
+diff --git a/drivers/net/dsa/microchip/ksz_iba.c b/drivers/net/dsa/microchip/ksz_iba.c
+index 8a7d7a14dd61..7292a0bac070 100644
+--- a/drivers/net/dsa/microchip/ksz_iba.c
++++ b/drivers/net/dsa/microchip/ksz_iba.c
+@@ -113,6 +113,7 @@ struct ksz_iba {
+ 	bool registered;
+ 	bool packet_type_registered;
+ 	bool conduit_opened;
++	struct work_struct check_queue;
+ };
+ 
+ static LIST_HEAD(ksz_iba_instances);
+@@ -872,6 +873,33 @@ bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(ksz_iba_supplier_unbinding);
+ 
++static void check_queue_work(struct work_struct *work)
++{
++	struct ksz_iba *iba = container_of(work, struct ksz_iba, check_queue);
++	struct ksz_device *dev = iba->swdev;
++	struct dsa_switch *ds = dev->ds;
++
++	/* For USB MAC driver like LAN78XX using old PHY model there is no wait
++	 * to get transmit queue ready, but for new driver using phylink model
++	 * the wait can be up to 400 ms.  That is why a task is used to check
++	 * the transmit queue is ready rather than indicating IBA is ready
++	 * directly in ksz_iba_start_transfers().  With a fix to that driver
++	 * the wait can be lower to 40 ms.
++	 */
++	poll_timeout_us(int ready = netif_carrier_ok(iba->conduit) &&
++			!qdisc_tx_is_noop(iba->conduit), ready, 1000, 400000,
++			false);
++	dev->iba_off = false;
++
++	/* Use this indication to avoid waiting again if a real suspend/resume
++	 * was executed when the conduit is down.
++	 */
++	dev->suspending = true;
++	if (ds->ops->resume)
++		ds->ops->resume(ds);
++	dev->suspending = false;
++}
++
+ static void ksz_iba_stop_transfers(struct ksz_iba *iba)
+ {
+ 	struct ksz_device *dev = iba->swdev;
+@@ -894,6 +922,12 @@ static void ksz_iba_stop_transfers(struct ksz_iba *iba)
+ 	mutex_unlock(&iba->transfer_lock);
+ }
+ 
++static void ksz_iba_start_transfers(struct ksz_iba *iba)
++{
++	WRITE_ONCE(iba->stopping, false);
++	schedule_work(&iba->check_queue);
++}
++
+ static int ksz_iba_probe(struct platform_device *pdev)
+ {
+ 	static const u8 default_destination[ETH_ALEN] = {
+@@ -956,6 +990,7 @@ static int ksz_iba_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_register_switch;
+ 
++	INIT_WORK(&iba->check_queue, check_queue_work);
+ 	platform_set_drvdata(pdev, iba->swdev);
+ 
+ 	mutex_lock(&ksz_iba_instances_lock);
+@@ -1024,14 +1059,109 @@ static struct platform_driver ksz_iba_driver = {
+ 	},
+ };
+ 
++static void ksz_iba_reprobe(struct work_struct *work);
++static DECLARE_WORK(ksz_iba_reprobe_work, ksz_iba_reprobe);
++
++struct ksz_iba_conduit_match {
++	struct net_device *netdev;
++	bool found;
++};
++
++static int ksz_iba_match_conduit(struct device *dev, void *data)
++{
++	struct ksz_iba_conduit_match *match = data;
++	struct device_node *conduit_np;
++	struct net_device *conduit;
++	u32 cpu_port;
++	int ret;
++
++	if (!dev->of_node || !of_match_node(ksz_iba_dt_ids, dev->of_node))
++		return 0;
++
++	ret = ksz_iba_find_conduit(dev->of_node, &conduit_np, &cpu_port);
++	if (ret)
++		return 0;
++	conduit = of_find_net_device_by_node(conduit_np);
++	of_node_put(conduit_np);
++	if (!conduit)
++		return 0;
++
++	match->found = conduit == match->netdev;
++	put_device(&conduit->dev);
++	return match->found;
++}
++
++static int ksz_iba_netdevice_event(struct notifier_block *unused,
++				   unsigned long event, void *ptr)
++{
++	struct net_device *netdev = netdev_notifier_info_to_dev(ptr);
++	struct ksz_iba_conduit_match match = { .netdev = netdev };
++	struct ksz_iba *iba;
++
++	if (event == NETDEV_GOING_DOWN || event == NETDEV_UP) {
++		/* The supplier can hold the platform device lock while
++		 * unregistering the conduit.  Track live instances separately
++		 * so GOING_DOWN can always quiesce IBA before DSA teardown
++		 * issues transactions.
++		 */
++		mutex_lock(&ksz_iba_instances_lock);
++		list_for_each_entry(iba, &ksz_iba_instances, list) {
++			if (iba->conduit != netdev)
++				continue;
++			if (event == NETDEV_GOING_DOWN)
++				ksz_iba_stop_transfers(iba);
++			else
++				ksz_iba_start_transfers(iba);
++		}
++		mutex_unlock(&ksz_iba_instances_lock);
++		return NOTIFY_DONE;
++	}
++
++	if (event == NETDEV_REGISTER) {
++		bus_for_each_dev(&platform_bus_type, NULL, &match,
++				 ksz_iba_match_conduit);
++		if (match.found)
++			schedule_work(&ksz_iba_reprobe_work);
++	}
++
++	return NOTIFY_DONE;
++}
++
++static struct notifier_block ksz_iba_netdevice_notifier = {
++	.notifier_call = ksz_iba_netdevice_event,
++};
++
++static void ksz_iba_reprobe(struct work_struct *work)
++{
++	int ret;
++
++	ret = driver_attach(&ksz_iba_driver.driver);
++	if (ret)
++		pr_err_ratelimited("ksz-iba: conduit reprobe failed: %d\n", ret);
++}
++
+ static int __init ksz_iba_init(void)
+ {
+-	return platform_driver_register(&ksz_iba_driver);
++	int ret;
++
++	ret = platform_driver_register(&ksz_iba_driver);
++	if (ret)
++		return ret;
++
++	ret = register_netdevice_notifier(&ksz_iba_netdevice_notifier);
++	if (ret) {
++		platform_driver_unregister(&ksz_iba_driver);
++		return ret;
++	}
++
++	return 0;
+ }
+ module_init(ksz_iba_init);
+ 
+ static void __exit ksz_iba_exit(void)
+ {
++	unregister_netdevice_notifier(&ksz_iba_netdevice_notifier);
++	cancel_work_sync(&ksz_iba_reprobe_work);
+ 	platform_driver_unregister(&ksz_iba_driver);
+ }
+ module_exit(ksz_iba_exit);
 -- 
 2.34.1
 
