@@ -1,112 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986409;
-	b=uGRhjnUY0PYWiCHSl6Il9ePYH/qi8Xx58KioxRYrJNmHCJjJjxEALDE7Q9/rusYn0eze
-	 8RKaOnq91XunBlFz8QFc/hYOOtXvla8CIFBnxhTamW04nr4y4IuuTUu6e2T775GpC3Z/c
-	 sVbdzCCIEaiA9tGb8kFsLnPXhQ/BV9bb376jro7Og9AfQxALZDqHLXB2w+WlNS4OXlKIF
-	 4pAJA2eyJti6YXEXLDTTXdnMAHWZ3xV4dyWnv76rHVGE2hiPx/mHPePS98uC7uAtW9SS2
-	 VioCNEXiV7SqXN2ll4Y9q2KiZAXnxF6G56iLeLCJ5kucUhefhMAnGHhpmwNPBUe241g==
+	t=1796986464;
+	b=rf4jehjMeTKHYgEVKO+ZwPT2NLfbQthfmMhJrUddGthHBEB+7kBwKvUnFkW8kRMoc0E5
+	 LAdJl1k/HJovtnh5ZTQrE72iKRa4MwU96Jb8wBxfFwXSbBaTVR2tfjFZ2+xL3UVzbFULm
+	 9C3oSvabi2QbQqmjZlxWdso23GZxhm1e7d/cB/XXgRWfrBoVcBBJ3bbRyxlXye937SopX
+	 nZHz9hftQj364hlzczy+uhTkc2mtiNyGlicky0ZLrDTJOxxjhn2R8M2k46aSQJoliRUIo
+	 0RJTh9+ju+uYQpMWyeDLSaAlFTnqb93BXP375fUEyCRlhoUw/yfwfNgR1iW0wHmAw3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986409;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=;
-	b=WRinLSasqLEIG45AHK328f4SFH7FK3KZkympyeaAoFkNEXnUk6BbzqkUhNwzfWy84gXB
-	 xQKX+oe2fiFLdvTFl+qZItD08x7lwUXDr7Ww20Nfbrv0LKt2S2bCN1y1u507BFRnviyJq
-	 xYdNb/DljHVpuKEvF1vHmy1/41sparLB2bM5KiFH8RWmYN/EBbl0m2/cDbzLeROfVUqsb
-	 ZE5XA8XvVPdI8VYBTITKhRAn05RCWANrwQJh7tq+EvRIFLmyQiF62W4KEN8MuHSXHt+Rz
-	 NU7KiI9WpKvXaK92x4tOinbAWL96y/q4VWigArOyJE+hqd1fkEtaj0l8OdmDQOxz7Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986464;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+	b=OT3cf9ZjZVvjUo00cN++S63H7j0j1hIlh7xbbpYej+pl5jaokzkbVAdnGEM9AS1hoZd2
+	 CkbqWX3f0gAKM8l1Vz8aYetfNXhKd++PXBEZfz/3BtY9wLzzUFr3hfRV0b7p0rOUWzrL6
+	 1SiAjumjo3s0LPnE2BuF44WHV7BjKTqkPUIrY90l4ze4T5v/fYDg9b5YlTpKuHEFo0h4Q
+	 q40KDLilC0nOmh57xurMIc+nBPzSZw0hPqhy9dWWeR/dQN/JxvhimgO0Ctv3Ri7mawplr
+	 XjM0xAYwhZt7olq+K7FBQmXIx2WPWMoZZO7yMXeH7SQsNmYrctx9miLs2ogIki1BkYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HWCIlJnQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cKN7PGvF;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iqEhFiPh;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MoGgwoE6;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9747D606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9747D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC34D606A330
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC34D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HWCIlJnQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cKN7PGvF
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pB0U074129
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:53:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=; b=HWCIlJnQT2HrCAJe
-	BEJUxT8k/x+hn3S8cN+JmX2BfLwShL/kH3x1RANEDpcVwEzsnoNWszpsRCdfHfrV
-	8o1W0FE2leP9bgKAbxUJZWQYmkzEW6e/G0D1mwAs9ZUsWFiOV6+GuVU9WBwEgFnV
-	dOegZvCn7JWYuuxMYfgl63GGsSQ9mdbhk/JQnM/Ig0g2fDMT5CjlWF3+Vy6pAJpT
-	FjDnOMawo/cIxRLZGFJyREh3JLr8lLfLTlEhMB617f3yVrayHOHWDPvUNJqCPRp0
-	btMi2zR7//8I7KKQcayWhFgd276+HhazeuOts7yq2ArYW7TOOXN7EGst00IL+dmA
-	ji2l3g==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt90yxw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:53:27 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b626b43b1dso675325a91.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:53:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iqEhFiPh;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MoGgwoE6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796986462;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+	b=iqEhFiPhzq85/ZnYHIgvik6y4C/4UewPuvng3ujGKA6r8Uki+p70x4xXzLweVDwfNJtum0
+	ZXOkzDoDrNqzjIUg86cugBYnLUA+dTiZxFVjtq3+zwpJNIZFLqXw+6t10mz5pyWvBtwH2j
+	cl2QjbF9x3BDZ08mKrbPvDIm/i52doE=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-638-rJF7VWUWMJC-8X1Gad9yGA-1; Fri, 11 Dec 2026 10:54:20 +0000
+X-MC-Unique: rJF7VWUWMJC-8X1Gad9yGA-1
+X-Mimecast-MFC-AGG-ID: rJF7VWUWMJC-8X1Gad9yGA_1796986459
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so7755935e9.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:54:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986406; x=1797591206; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=;
-        b=cKN7PGvFEzLPk2sDOTBT715w57rHDaPVODQ6Q+Tew5EbXueA+3RvRes7vA6Woqnvie
-         H3GiBddruZd675NGThtmln7phTXQHvR80H43f42C/4hHsHvgdv1lXvCcPWA1DqyTMzdW
-         3sTo04kMLdJB/IU0k90DnYoPukbwd7dng23Z01/PHgu0+ghrH8g5OxyFS2i5Toz3UMM8
-         zG1TZwTZeZxNmwahUy/jDXirJvVtqIeetrVll0eGNmrfadqBSilY4mQdOweH2J3JXRC3
-         ypyZPXATNDwd23zLD68qeHWBzA/gG+7lHuO53ytLw9FDdxdqXPUdCshcEPWQbtBmR10K
-         P6Gg==
+        d=redhat.com; s=google; t=1796986459; x=1797591259; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+        b=MoGgwoE6vDGFQZCa+jGU2IyvoMSHKnXUYjIUmB8EOHFFcbML9uVIfX1/HD3iptpoBV
+         Ix91XcxwKYALXwZEqig2AY6YFjjnlx9irf03Qk/iYaPm6B8CgYOKR0KPsq9auyvXCt7U
+         mJPwpoFSR9Tj4OS4De8OAVepB//ArDvQJ1zfFW2jBmubx7qp+YJaUK3EyS1FaIJ4HYI0
+         0CViJnGVNZLVrfBnbWstSEcmMFYEUW1twBy7q2dQbuoS8HrECLkZzm4WiFZAcfEKtK9i
+         JLVYkL92nWp0p482Vh0XhxcZ3hcGSk6XwNcXdHLRn4A999yljsa/Hlp/4hjInFo5Jn19
+         2DvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986406; x=1797591206;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s0fktNVD9CFIrW0HI67/NEcHchh6mJ6S1okLWP/FCZU=;
-        b=Dkld9ZRF/GwIeP0mdh0BWnRDrYwC0eiB6pv9wogGLiTDhbipHqs8/sJSxPIqTqWIF4
-         0oilHuu2gfq4w13h6P28LO6rgUdNBiBYaFul71tzCBJvsmdWazfGkPJtmYM3bOfy2OsF
-         HR6D9IJaFT0R8inpsCL87sqskHyoIbWGDAH9BlVPoC2AMqnRMgRzMVn0TtblIY7rBM31
-         UbrOdckUvhbkDukO+j0x8Ip2NYaGP++MjENcXZlurGFOVjZKLXXh6NqLeVu8y7/dZjBO
-         xQEnhkzcM+DI6zi+kMWDauXZzWaW5kkay6m+MZv1EqXDwrJoKfNKDik7VSE1hiqt3DTd
-         meeQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFszieaibRwulRFhnKHAa8mpo1mHO1Xw/OxfrtAZ8hbv6/5xr6OkREjkW0Em2v9ZE3xIeoPTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5zBZRMdKZJjmM0eEt7KU9xXXa0IaW6ijIxDkvOK2WiQlts9Bl
-	lFVxYroPPXbd0SIkoswF9ysJy9O8u84NKGxtmqs9e6x9svqBe2O+bKwB5QjXagoQA5eTSsUrshx
-	8CVsnL4S8yObhuec3JeKvKylkRJfivLStB82j53ssYyXj+AodQtZCOluwoqE=
-X-Gm-Gg: AZFdTZejyhlZz3xZZwuXSxAtOjsQj/qImeYV9nj77afgsj/cT4f9mVVXL67GYR05dK4
-	lsAvvCvawcShTPW4mjWKJXDYK/xHfvqvxPUZhOyiRsZ4ece76sz9tDdlex1ADkObALdwxYdnL2I
-	+yN11KqFaAAEA+ZrAJEvImooX9zBPWc8KpxC3LmtuoZknldivv+Awau231c1COck6XAGFdMQ9Wj
-	XWlIHZkyQ9rhLy80zZ2VtmlV7t8Q9NWUdoTishz7LnZUCCZsds8N0mPLB2D4Tid7jXev+B35U7/
-	GN+hxJwV+2Qhi3NIRki/w6HWh+w5kzrgU9QrxP6krSxJfOVwDBhEexgP5+FyzmTAblWN+telYAE
-	StE0HM5Qz/uZcVnZiwXRbuJyKGFhujUD1HBgB1Fim5itQzVHYvHD8M1EaevpFFPVjJISRYbsKox
-	Kpkt7hkg==
-X-Received: by 2002:a17:90a:ec84:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b8c2fbff6amr733363a91.28.1796986406319;
-        Fri, 11 Dec 2026 02:53:26 -0800 (PST)
-X-Received: by 2002:a17:90a:ec84:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b8c2fbff6amr733353a91.28.1796986405730;
-        Fri, 11 Dec 2026 02:53:25 -0800 (PST)
-Received: from [10.218.31.237] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b910d6c7sm1839831a91.0.2026.12.11.02.53.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:53:25 -0800 (PST)
-Message-ID: <d62ae9ba-c4af-40ff-86b2-0b94fb4a8a22@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:23:19 +0530
+        d=1e100.net; s=20260707; t=1796986459; x=1797591259;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+        b=buI2JcuQOwlekIuqZ1NOz8SfSSbvkFAUeGDct2oQgoFJmFL3vOoZXmyXqE0vx3RS5J
+         rVdAIgBuBw0QQ8y9AXN19I1eWWcRqknJiTPdPuK5oJOocXkPLvVhBS/2tlToat/ObJs2
+         qWFezVT7BZJ9QPkq7SLuP2ZWDlTCxiBYJLIbpngf/qAZzJaLuZI6mmVn8G6Eew4mtn8L
+         KZ3Hau/CLUcIQYGj+MSZNS2m55jAom3CxIK1rKeQVoCG0Xc51sgIiaTuybn6UafVyX6Z
+         mgEs9hEJCUwR18s+MlEuJfP73hRHawNdTuy9K0VUNOPViN8KICSvwwZIi+Eu5Axkh8Pw
+         +F1w==
+X-Forwarded-Encrypted: i=1; AL+hErGVVe+eksKpsuXMyidy1GWfoqYVOfJPsmsq9L/UP83aI1wg0APZhUJLLxYm/ViwS1akAl/9kEs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9s2W8QRqzk1aGQlL7J4wk2F+YXInADol7GuJceEyUkGD2Qmn0C
+	qv5iK88LsmqwxV151dmbQNIQj8jvosp0Oc7PB6GZ+PeWj1GdSNewqCT8wQiycOaTWF6fUAQcZEc
+	JyRxgjjNlihyO57LTuvxUK49INYqFWJ9A2z3ZPYio546NYH4Q9iNompySgA==
+X-Gm-Gg: AZFdTZe3MVDEbnp1MzlPtgPLsQrv5eSO6CRhfSYqup5ePLSLuKexfyVgcnS+E7CmqFJ
+	HHX1LKqNMtIXuPQZ6zp28RN4rIQnVZHg0bl8r/F8NL79oC18sPW7YdG/VzC3TYaDtLNxxwk6XTA
+	bynjP6iytDmOyR3Z9/f6jWOBCq72sfFCpByrU3Cmln7mxmOhVAkBBIvgDpU/7dnk5y55xlSJfpF
+	57egOv6sSvM1NDCgZZksXqpzhYv0iJZwbykJ3UANpWYUD/MD0Gu9MJr/odFU6MBIaz7eOMsmLDI
+	F5Kd2EmtujuKsNZAVqkKS1yfIRn5k2sGXCpn7DmgIgiSL30VRa0+eJ/t4OYS9I1RbQFScXCRk1k
+	IT17B/lCtVZX5DipG6shwVXjASlxspYlyO7SukkGMXPkkC/WM+wnODQ==
+X-Received: by 2002:a05:600c:3b8e:b0:4bc:2aa7:a6ef with SMTP id 5b1f17b1804b1-4bc2aa7a9c9mr33471685e9.27.1796986458771;
+        Fri, 11 Dec 2026 02:54:18 -0800 (PST)
+X-Received: by 2002:a05:600c:3b8e:b0:4bc:2aa7:a6ef with SMTP id 5b1f17b1804b1-4bc2aa7a9c9mr33471195e9.27.1796986458341;
+        Fri, 11 Dec 2026 02:54:18 -0800 (PST)
+Received: from sgarzare-redhat ([80.116.143.202])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774f7dsm40139555e9.3.2026.12.11.02.54.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:54:17 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:54:12 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH v2 2/5] vhost: let an IOTLB message write be done without
+ waiting
+Message-ID: <axvU9rmoRiwV2OHP@sgarzare-redhat>
+References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
+ <20261209-nowait-vhost-v2-2-4fdb58124b3c@kernel.dk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,163 +121,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
- supported by the modem
-To: Stephan Gerhold <stephan.gerhold@linaro.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-        Stephan Gerhold <stephan@gerhold.net>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, linux-arm-msm@vger.kernel.org,
-        dmaengine@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
- <axKZCkHIHOrF99GO@linaro.org>
-Content-Language: en-US
-From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-In-Reply-To: <axKZCkHIHOrF99GO@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX0Ew4IZCWbEnm
- eq3OIrrSXQ16/FJzYSmvIgMfka0KMrOtI9i0aEcxMJXhkqif/AqzPPC/AH9suA0J60BYrJDaaGy
- 7jR4B7J7B1RP/BS1iW/eK6Eu4LmRnEA=
-X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1bd627 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=qC_FGOx9AAAA:8 a=EUspDBNiAAAA:8 a=tihkD7QvZa91P9PE79wA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22 a=fsdK_YakeE02zTmptMdW:22
-X-Proofpoint-GUID: FKNbHMwEQIejoM4sf3g2xzH1fO_og6m5
-X-Proofpoint-ORIG-GUID: FKNbHMwEQIejoM4sf3g2xzH1fO_og6m5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX3WUibQnlkXwF
- y6QdefO3hZL6lc2xJy/XH0jAEe4SgO4JaP846oiyG3gh4HtHNLPlBAt9qHqd8zdZe6/m43DKGdY
- 9ZfthiGOWjCCLSw4S5twHJpGvusG+DqXh+NDRAfOAB8BsRQUgCqyOHZV+ZAe4OsHdCR4wr9i6qC
- Z2gOGOQcximCfqbRXjQuRiE+UGGut+mnWv71p2ohJWeFfKfxb9d/2aPqhSU5HpoycQiwHcKBE6Q
- kLJntPWwfDanrpEkQOsj7eJV4va7h5c1g4F/Lsh56ofwJT4xtuKKu5MT6TD4QKXbT0v4eAw25b2
- J8sGo7STYTP7iml/UoT19TjSCd7wQMBMdoc2xU8CSsAPwxYhAYmlad9pYHsyryQCLHRdS7c6hru
- DYKZhUsaOCUg6FUnEXH9Tn7MqNydgPR4abHCFZr4eEoPYzs5ixnOHfiUyz+csNZUbHsclYqBZWG
- hPnqhjz6v5ERRxqglmQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
- priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209-nowait-vhost-v2-2-4fdb58124b3c@kernel.dk>
 
-
-On 04-12-2026 04:12 pm, Stephan Gerhold wrote:
-> On Thu, Dec 03, 2026 at 09:40:54PM +0530, Vishnu Santhosh wrote:
->> Newer modem firmware can use QMAP to carry several data connections over
->> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of the
->> BAM-DMUX network interfaces.
-> Nitpick: "Newer" is a quite ambiguous term here. Most MSM8916 from 2015
-> (11 years ago) already support QMAP. I think I only had a single device
-> with an old modem firmware from 2014 that did not support that yet.
+On Wed, Dec 09, 2026 at 11:35:50AM -0700, Jens Axboe wrote:
+>Processing an IOTLB message takes dev->mutex and the mutex of every
+>vq, and a vq mutex is held for as long as the worker handles that vq.
+>Add a nowait argument to vhost_chr_write_iter(), which uses trylocks
+>and returns -EAGAIN if any of them is taken. Nothing else in there
+>waits, the IOTLB update itself is done with a GFP_ATOMIC allocation.
 >
-> The reason I never added support for QMAP is that BAM-DMUX itself
-> already supports multiple data connections through its channels, so that
-> alone is not a reason to use the more complex QMAP approach. What you
-> might gain is support for aggregation/flow control that are also
-> implemented in the rmnet driver, although I don't remember if I was able
-> to determine back then if this is actually functional on BAM-DMUX
-> platforms (it's been 6 years since I tried).
+>No functional change, all callers pass false. vhost-vdpa has its own
+>message handler and stays that way.
 >
-> Please add a motivation to the commit message to explain what we really
-> gain in practice from enabling this feature.
-
-On Shikra, the modem firmware only opens a single BAM-DMUX channel
-(wwan0). On the AP side, userspace (ModemManager) separates the modem
-representation from the PDN representation: wwan0 represents the single
-connected modem, while rmnet virtual interfaces (qmapmux0, qmapmux1, ...)
-on top of wwan0 represent the individual PDNs camped on that modem.
-That is why only wwan0 is used and QMAP is needed for multiple PDNs.
-
-Thanks,
-Vishnu
-
->> The modem only enables QMAP on a channel if
->> bit 1 is set in the signal byte of the OPEN command it receives. The
->> driver always sends 0, so QMAP stays disabled.
->>
->> The modem sets the same bit in its own OPEN command if it supports QMAP.
->> Remember the bit for each channel and set it in the OPEN command sent to
->> the modem. The modem always opens a channel before its network interface
->> is created, so the bit is known by the time ndo_open() sends the OPEN
->> command. Firmware that does not set the bit is not affected.
->>
->> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
->> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
->> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
->> ---
->>   drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
->>   1 file changed, 11 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
->> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd7523a8d6a8bb52dd9fe89 100644
->> --- a/drivers/net/wwan/qcom_bam_dmux.c
->> +++ b/drivers/net/wwan/qcom_bam_dmux.c
->> @@ -32,6 +32,9 @@
->>   #define BAM_DMUX_HDR_MAGIC		0x33fc
->>   #define BAM_DMUX_LEN_FROM_DMA		0xffff
->>   
->> +/* Signal bits in OPEN commands */
->> +#define BAM_DMUX_OPEN_QMAP		BIT(1)
->> +
-> The downstream bam_dmux driver calls this bit "DYNAMIC_MTU_MASK" and
-> it's a bit more involved than just a simple "QMAP" signal [1]. It's used
-> for some kind of dynamic MTU negotiation feature where both sides
-> dynamically negotiate the MTU/buffer sizes, once statically during OPEN
-> and technically also dynamically later on new DATA packets.
+>Cc: "Michael S. Tsirkin" <mst@redhat.com>
+>Cc: Jason Wang <jasowangio@gmail.com>
+>Cc: "Eugenio Pérez" <eperezma@redhat.com>
+>Cc: Stefan Hajnoczi <stefanha@redhat.com>
+>Cc: Stefano Garzarella <sgarzare@redhat.com>
+>Cc: kvm@vger.kernel.org
+>Cc: virtualization@lists.linux.dev
+>Cc: netdev@vger.kernel.org
+>Signed-off-by: Jens Axboe <axboe@kernel.dk>
+>---
+> drivers/vhost/net.c   |  2 +-
+> drivers/vhost/vdpa.c  |  2 +-
+> drivers/vhost/vhost.c | 39 +++++++++++++++++++++++++++++++++------
+> drivers/vhost/vhost.h |  2 +-
+> drivers/vhost/vsock.c |  2 +-
+> 5 files changed, 37 insertions(+), 10 deletions(-)
 >
-> I recall that signaling this bit is required for QMAP to work, but is
-> only indirectly related to it. Based on your patch, it's not clear to me
-> if this feature was simplified for Shikra or you have intentionally
-> implemented it only partially with no reference to the dynamic MTU
-> feature.
+>diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+>index 4b325e771645..8612f050185d 100644
+>--- a/drivers/vhost/net.c
+>+++ b/drivers/vhost/net.c
+>@@ -1864,7 +1864,7 @@ static ssize_t vhost_net_chr_write_iter(struct kiocb *iocb,
+> 	struct vhost_net *n = file->private_data;
+> 	struct vhost_dev *dev = &n->dev;
 >
-> Please explain the impact/applicability for older platforms in the
-> commit message.
+>-	return vhost_chr_write_iter(dev, from);
+>+	return vhost_chr_write_iter(dev, from, false);
+> }
 >
-> Thanks,
-> Stephan
+> static __poll_t vhost_net_chr_poll(struct file *file, poll_table *wait)
+>diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+>index c912ac40ca37..6622e30fcb50 100644
+>--- a/drivers/vhost/vdpa.c
+>+++ b/drivers/vhost/vdpa.c
+>@@ -1414,7 +1414,7 @@ static ssize_t vhost_vdpa_chr_write_iter(struct kiocb *iocb,
+> 	struct vhost_vdpa *v = file->private_data;
+> 	struct vhost_dev *dev = &v->vdev;
 >
-> [1]: https://git.codelinaro.org/clo/la/kernel/msm-4.9/-/blob/dd6b65e15999156292e8108ec45062a419bbe98a/drivers/soc/qcom/bam_dmux.c#L1006-L1062
+>-	return vhost_chr_write_iter(dev, from);
+>+	return vhost_chr_write_iter(dev, from, false);
+> }
+>
+> static int vhost_vdpa_alloc_domain(struct vhost_vdpa *v)
+>diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+>index 9f145a9dc7c4..0dc1d42820a1 100644
+>--- a/drivers/vhost/vhost.c
+>+++ b/drivers/vhost/vhost.c
+>@@ -1564,6 +1564,30 @@ static void vhost_dev_unlock_vqs(struct vhost_dev *d)
+> 		mutex_unlock(&d->vqs[i]->mutex);
+> }
+>
+>+/* Lock the device and all vqs, without waiting for any of them if @nowait */
+>+static int vhost_dev_lock_iotlb(struct vhost_dev *d, bool nowait)
+>+{
+>+	int i;
+>+
+>+	if (!nowait) {
+>+		mutex_lock(&d->mutex);
+>+		vhost_dev_lock_vqs(d);
+>+		return 0;
+>+	}
+>+
+>+	if (!mutex_trylock(&d->mutex))
+>+		return -EAGAIN;
+>+	for (i = 0; i < d->nvqs; i++) {
+>+		if (mutex_trylock(&d->vqs[i]->mutex))
+>+			continue;
+>+		while (i--)
+>+			mutex_unlock(&d->vqs[i]->mutex);
+>+		mutex_unlock(&d->mutex);
+>+		return -EAGAIN;
+>+	}
+>+	return 0;
+>+}
+>+
+> static inline int vhost_get_avail_idx(struct vhost_virtqueue *vq)
+> {
+> 	__virtio16 idx;
+>@@ -1669,15 +1693,16 @@ static bool umem_access_ok(u64 uaddr, u64 size, int access)
+> }
+>
+> static int vhost_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
+>-				   struct vhost_iotlb_msg *msg)
+>+				   struct vhost_iotlb_msg *msg, bool nowait)
+> {
+> 	int ret = 0;
+>
+> 	if (asid != 0)
+> 		return -EINVAL;
+>
+>-	mutex_lock(&dev->mutex);
+>-	vhost_dev_lock_vqs(dev);
+>+	ret = vhost_dev_lock_iotlb(dev, nowait);
+>+	if (ret)
+>+		return ret;
+> 	switch (msg->type) {
+> 	case VHOST_IOTLB_UPDATE:
+> 		if (!dev->iotlb) {
+>@@ -1721,7 +1746,7 @@ static int vhost_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
+> 	return ret;
+> }
+> ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
+>-			     struct iov_iter *from)
+>+			     struct iov_iter *from, bool nowait)
+> {
+> 	struct vhost_iotlb_msg msg;
+> 	size_t offset;
+>@@ -1774,9 +1799,11 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
+> 	if (dev->msg_handler)
+> 		ret = dev->msg_handler(dev, asid, &msg);
+> 	else
+>-		ret = vhost_process_iotlb_msg(dev, asid, &msg);
+>+		ret = vhost_process_iotlb_msg(dev, asid, &msg, nowait);
+> 	if (ret) {
+>-		ret = -EFAULT;
+>+		/* nothing was done if the locks couldn't be had */
+>+		if (!nowait || ret != -EAGAIN)
 
-In downstream [1][2], bit 1 (DYNAMIC_MTU_MASK) and the 0xffff payload
-length handling were added together as the dynamic MTU feature. In the
-OPEN signal byte, bit 1 enables the feature, bits [5:4] encode the RX
-ring buffer count (0 = 32, 1 = 64, 2 = 128, 3 = 256), and bits [7:6]
-encode the buffer size (0 = 2 KiB, 1 = 4 KiB, 2 = 8 KiB, 3 = 16 KiB).
+Sashiko reported something interesting about always returning -EAGAIN 
+here and the previus patch always reporting EPOLLOUT:
+https://lore.kernel.org/virtualization/sashiko-outbox-261858@kernel.org/
 
-Even in downstream, the default configuration without a larger DT MTU is
-32 buffers of 2 KiB, for which create_open_signal() sends 0x02 (bit 1
-set, bits [7:4] = 0). Since our immediate requirement on Shikra is QMAP
-and 2 KiB buffers are sufficient for it, this patch intentionally
-implements only the baseline 0x02 OPEN handshake, omitting optional
-> 2 KiB buffer negotiation and runtime RX ring reallocation for now. The
-modem requires bit 1 in OPEN before it allows QMAP and 0xffff-length
-packets. Support for larger negotiated buffer sizes (4K/8K/16K) can be
-added in a follow-up series when the requirement comes in.
+IMHO it's not a big issue, but maybe worth a comment.
 
-On older platforms (such as MSM8916) whose firmware sets bit 1, echoing
-0x02 keeps the existing 32 x 2 KiB buffer configuration, and Raw-IP
-continues to work as before unless userspace enables QMAP via QMI WDA.
+That said LGTM:
 
-I will explain this in the commit message in v2.
-
-[1] https://git.codelinaro.org/clo/la/kernel/msm-3.10/-/commit/c7001b823881
-[2] https://git.codelinaro.org/clo/la/kernel/msm-3.10/-/commit/9f2b59a68fc7
-
-Thanks,
-Vishnu
-
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
