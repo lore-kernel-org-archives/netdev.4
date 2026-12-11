@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004004;
-	b=NGFFPz1r8k93KesolfpglW5Bt/KhPnqCJgSMjzXJGwx/qu2an0jJFTPyO1RuVN5UjJ3y
-	 c38Hi/sRmezGf6QpNXrmQXO5i/AGDy7/qhhwCEXccL8TD/YCGNjWJEhbjiwDPcDtVsQjG
-	 pzr7pW2BXcn2cv4Q4qM8zbNNMp0n5oLvnKo8UPyLlxZ99MD4CYFZQ64NVp1Memh46HVDq
-	 x5cIixsFY50Jr2urBKX+o7/UyNZiUIon6id+d0NhTdsNQb0C/ggclnd9TVZlzHnCcckgR
-	 WVRxraAIvon0SxDuPO++Yn9UwP2MC0Qwx4ztAyjmXrGpx8nrKBl6jpNmuvuGgT5h57w==
+	t=1797004011;
+	b=BC3S1xPjuxDCrEGTpVPlWm4yurjpGPGHQ/nRa8g6y2FEwlJRwFhr4brL9ehMvr7xyc9U
+	 LK/jwq68kmFjwIxBvuNVGZzHrcATYhry2eaFf6di7csm7PB1HrGy369AbcwWUSEBkDGJE
+	 4omtWAqFx8oUnLbGheEktVb7sxpKES18wiZOliZYK+r6L85HW3zVWv71iLJea3Aj4Cqwa
+	 cptZzdLVkeP1NM9M4wUsp6GJPFLCQpuK0nGMHXPJWLy1Yrp75V2KeybG6G041Yr1g8c1j
+	 UMe6m/CDOmgVbXdF9KNmXpUooqOU+UDqWxMtQINSw1NQsYJ/2vBp7ohvT7weHWYYinw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004011;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=drPNs4ZDVDFDpeE12E2YQ91lgYpy/7AyMS+ol7H7najU2q3/3U95Y69ulqrD6YBoRxhN
-	 XaAR5G7mk0xwPjaEicwPBXqetg/1jIXdQQ4M4zZWQm7Ml4YXhfFpWvX++OY3Ic+nEMAg4
-	 vV5zcX+6nCeDfy2R/VAXHDMEdtZJILOmuImajeROHElkS17WNRxJX+T+Onxt7FNJACiYT
-	 dBtf1GjNnLFBlw1ERmUgR3Wbdwl+TAOYkskdMI5d4XXd0tmqiTNGRAHdRi9d0HQUpj3Oc
-	 mLaaA+7n5CAlDPZsKpxRGsyRYyer4pLJiwodo+gup/O60BZNpoAvchQV4qAI9lJ4Lgw==
+	b=OndRXrJSiknqvqMmUDynpeYgwWEfMgNTTOtUxIcaBl8n+WqGPYMSYWZdkauRdWulTeHB
+	 KlU6Lws7bIZumiXjkWz1m4fKIRuNBv0iGt5YPCgegimnGpnQ19fVW/Pj12yNoTg2DSlQk
+	 utXJ0Cg3ED3RrYB5I9t9dOfmfkHaCgg5VmErY3M09U9r0GHgQXcose7pxFrUWoH0DglnF
+	 /VJTtW+hkvhFdfGurAXAsBSC7AEt2IPsTSBZXZcnDOmGNzjro4wo+6G95vj6OZ8wr3dDz
+	 2PqREN0V+tG5l6uEHMuir+nWEiTXeoJNk0+bXVfQAMfhKBKQl6Pof6BijMwWjBjLDWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omTag7u2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR2U4BWN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28923606A689
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 15:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167DE606A33C
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 15:46:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omTag7u2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D881F01568;
-	Fri, 11 Dec 2026 15:46:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR2U4BWN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0658B1F01562;
+	Fri, 11 Dec 2026 15:46:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004003;
+	s=k20260515; t=1797004010;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=omTag7u20bS1FegLFWdDsE3Kr8s4B1yHJm/1/VJlz83cwx96VIeeofw+eTDLnlffg
-	 U2Ds7S14myVPWegNY3v84OE6qpckEU2yzkT9cR2OSBbZec+JtOAQ4cHtcAqLkTl5em
-	 4G3H6tw7yEzBIkV4uZNNCo+5sxGVJRJSbS+b7NUtzr995lKfBN/2zAKCa2cCND+Usf
-	 zmug8mWMnfXopoitibTxAx7f1AcQEJZ4se5pdNDEFB32x3yrlYiCN/nONEgFt2whj4
-	 ZXRkfXjdFPxTidLp4ev+Sp8pnNP3cEiy4yux+k/igAOwVpiZ2g40MoPfCNLJ2QpxSF
-	 UKz2BKe4TS3iQ==
+	b=RR2U4BWNbl0SSvkWIZ+8t3uXcQhyus6B1jvkEPU2aHYUeKRXpbcl2r6qerWwXkric
+	 RC/NFbm/09KZMz490dqnHKM7lxddec0wxVHIjloSRE+0C+Z+p0drIu0EUaYoiZR7j5
+	 TFRdtKjmQt7m1lCfhq1Vsl3bNRTI7z5k/8UCe5dJ4GnY7rCPASkV8+NCFm98stGvvl
+	 QbkAoTet4SUhTLBLIZMFUjAYnJByZVmMPF5xSbEgIeqw25VgfoT+14CqYScRCBcFuc
+	 OJlXfhsN+1qAOW8Oyoaj5KQgeKYtne5vAke++rKmHSSeO4Mcxdz6cDIKKaVcc722my
+	 SrxIbHN2qLndQ==
 From: netdev-bot+sinfo@kernel.org
 To: Christian Marangi <ansuelsmth@gmail.com>
 Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>,
  Heiner Kallweit <hkallweit1@gmail.com>,
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] net: phylink: make PCS phylink instance access RCU
- protected
-Date: Fri, 11 Dec 2026 15:46:42 +0000
-Message-ID: <179700400294.3307.5979546755512702948@kernel.org>
-In-Reply-To: <20261211154346.31572-1-ansuelsmth@gmail.com>
-References: <20261211154346.31572-1-ansuelsmth@gmail.com>
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: phylink: do not request link replay when stopped
+Date: Fri, 11 Dec 2026 15:46:49 +0000
+Message-ID: <179700400955.3307.3407189501863850071@kernel.org>
+In-Reply-To: <20261211154449.32216-1-ansuelsmth@gmail.com>
+References: <20261211154449.32216-1-ansuelsmth@gmail.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
