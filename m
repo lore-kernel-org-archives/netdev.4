@@ -1,85 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961626;
-	b=QlHF6iuRRLp9J1CfbUeErNwwBNk0bjK+3hAuD8KFWwOsu7WaQWsiKein9paLwREpOt9K
-	 kNtaTP9b3yS9TJc6nE7itA7J3dKSWlSjvUdhsioA5XGhjVbTtcVkNPnefz09ICYmgAics
-	 VTL3TpaFFEhhGvMndER9sZ0Lk6344TLsmmRksCruXy7GCQbALKHaRQarVIgR8cwl/bI2f
-	 4xiGJxs/fJKsM7Rjc1/lMQkVtOVlgC7eB5yFeGoCqUIv/BSRSu8sz/UNDsJ3K9tw8YzYH
-	 Cgv2o/dKti19ZLhfP3oZ6OKDcQxJmxJRHQdAizz2md3srRxIJwQkGsWFSG3JGP17Ixg==
+	t=1796961678;
+	b=FtHI9v+Tg2fvBS8iBaSwlyuCKIuRZ2/KdgKDN8C6koxLs853hAWGDryjwi5H2Z34dGfr
+	 LGTwqNKirFtfgfDz7WG/QPBmapaswAAn/F6KA2ybDO3WapXGuG194jFY907ZBtslaDeTn
+	 uN2McKs1oi3FpofNGq/mArZ28891VKhUHg8OU6dH31RM2sLDYcZmnHR6s/4bgnQjxXUMX
+	 VuAFaMG0OE+vZGnjmrWNVpP9iPY/dkqhU29ukzA7xIpXNnJtcppP+i7CENugsLrU4EtJp
+	 Da02SN//KroZfL1cYCSa4UG0Y60xJZcO8iw/arZxM1S+k0Lxa4ScYWII2PNFP55UPFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
-	b=VJa4JJPURFt28ZxsW5gQo61xpbVI9DtDod+Pjb7+svbxtOl5DQS9ai+zhEj9xIimwMUx
-	 Vgyeav+QX7ZdAyb1gvcUnrpyviFtWk7i3wyiTJjhuORlv6sBQSGEW8GvEuhXm9J+ha7Jl
-	 lHT3fYTO2846uEIF9D3EGxOiuKv3CsgH/GBoAnIkWA7lCz3ojHRUpjbffR7Vtyd0ef2gd
-	 O+Ev4ZJWvIe7ZijQxQcdBO3mOsb6Ty5DthKY/7b743et0T6zgGRRQA9IIKWxJmzE2daNT
-	 9Lq04AldHBbK2pezH/Memf79dmPDh4vLKXo/rOq020ckUGAPZ0ANeBwYmKhflN6k84A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+u4UUiRtvxpkFD+9LupXHTP6j8LkcrWNkreywcrLkxU=;
+	b=26bG4gm8uj8WccIU0qTCfp/gfgtc8hMT4a+BesuyhTwkBRHjoeou/ULafi7I9I8jsykY
+	 YfapsGUJKJXNvwfSv3SseZPyJMa49L4sJnHSJBSOaFj9FB4YINEIkT6zccwGrDrPN5Rwr
+	 OAXMKosF19PcXd3TUI9U2Zx7oVLlrGwmIp5GWJDMSo80q6oMb9UVqxfRoOSqXM81TG1cp
+	 rFupybboXW1Mn2abLqW+1khWaL9RvFAIInSym2htEZjf8rN4UE5EqXbLKZorIqsSrXF5N
+	 aepbET0wsMjJ0CtuUUGz/Pt7FTHq9asL+KwiLdOKho6S47QCNpGzbRq2hT/FAti//4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QcJLaFWp;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNrr+2sf;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2750D606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2750D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC98606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC98606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QcJLaFWp
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc29f6040eso1341685e9.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:00:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNrr+2sf
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so299856e87.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:01:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796961624; x=1797566424; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
-        b=QcJLaFWpKk7aMnIUHj2bJm7DLU5Ra4kA80t73G3oCUnukneDkFZ/nLhnsIpaAs8U35
-         r8x8aUY6guxgrJsJ5H9YYCxRSVWQUxEgq8pJ7jgQoK/k08FI30NDRbu6nuOE57zSQzAu
-         JeuUT4tQGpzDm3uislO4KDWU266BX/I1A+J+7OR7+NLllXtAAHMYFpYnRiHDui/2LwBk
-         AISaM1y+2sfolzT+pC5nQxfbMkUZu9mwnvOQjD0DfFhuRLgRjApZ3fDfzdkqoKCpbRlE
-         IOgXwsYFIwtYtQ+vQOp83/IuiMgod10mm3op+sLipPF+LAOVXo+2ZuuxmWhAwCAbuuxH
-         p7/w==
+        d=gmail.com; s=20260707; t=1796961676; x=1797566476; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+u4UUiRtvxpkFD+9LupXHTP6j8LkcrWNkreywcrLkxU=;
+        b=zNrr+2sfbHg3AKJAgzE0nfZRs1JZde5xDSnwwLGaNkhAcAEnJrsTgjlsY148wnSo1h
+         rf/bQ+p4AGbI2rfOU2ccLPjzihhpj+sO6yrN3+TPEnZh+XgDoGSVQT1gsrQuDLJB8v4M
+         u61kNRYAt+UQpR22uxUkgQEZEf0uHovXtYxiYF2/bcz8tgSXbqhRjv9Anhavei32yu1E
+         VlR8E4s+ggO4hwgqCQ60xyEhxDJG1oZ1MmAKKXB0g3lNZ8zm3FoL17CPulONkaXZ+br6
+         BKnYXFaG6I/rzKk8slTAQItodHHpKduWiYaaulOEkCuMO3LGGH32ZkfI819W75C3BbRu
+         Nb8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961624; x=1797566424;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796961676; x=1797566476;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
-        b=jMMwN4ayK61OU3OjrAP9XYOjF4tQ7DSLbEDWasN1jk+Z/ZJoqES1SJG93EtHfFXX8c
-         JqOqH7WlGfpnq6Qz9DXwAJy7dfANaxeXjg8OLMbOxtNprohBCzpEzemd1ELeEX9m7UMf
-         bchD5ngYhOQIQCGBq31GsKJoEnTBw8/sr3keOlM+njs1OsVbIKi70L3REezO5bTrzXIj
-         pfwHciQmtiBwks85OCGY2h02HwSodMcGsTiO2YbxVlkDCAUqLGrXgtpYbD/hfu2E7BLV
-         jO/b5ETFyTigugGxlaa2HAwBDjOxtqCCMAKY9Yk7kPLDsgt8epIC2HSL5DIhbH1NMa4A
-         eGPg==
-X-Gm-Message-State: APuU4Z9S9JoBXv2ROKEl4KOGpjgJ00GgconKoxEb71T4hI7Cfnn9h6w2
-	Xuenpn/USlflT/lIYUXWNjJC3cGaRUuEwBuHLGlXz7kdN1htNtJhDiSt
-X-Gm-Gg: AZFdTZcCZqtvrKtjDZy24kBB1GjE40WnCNvqS/Hs5Bqy+IBi5Z9PBkcm62j4I91tb6I
-	qqNpAjqrQc3jollghZS5Wb9VnfSU5fOLlnvI1wH/bXZoZrgXqDsQswi3OL11eWKfn/E1VDXKMV3
-	UnSgP5Meapbj6w/ydA52qBkMK7+brfdMfg6+qh9bqWh0wgjDJOeAjIAUgi7vEUGxoJ8T5MxhMo6
-	ZLewiZZSd6x5CcYP3x3umoj4TH7DOK4UczNS8xvimrDfFuQ9lCTrIOul/08eLUVO95cHtGyuh8h
-	Jl17eyNwkdZRt0ytfxHRBMC3DVoqQtvOhilJjZiYKnAyR0A9iOYGye+R4FmYhFCs9iDa/Em6fZo
-	ZQO3Kolfmrt4FAbZuowNBdzUzrWps4eu/BtkFjNtJSQBHc8764q72lny1r9+Wb17acqXJ+b0zpT
-	HbHiDWz3U3ulnXhfUhbVRr3tuUsHd5zcSkctXI8dSfuUGOzqyvs/fNAWuJoSj6vKe5UVIr8M+fW
-	LLRQt6pr8oSUw63i7yQiUvkuCVY7um7KUAM1Jrrqhwo9of6DwNYzHZNoQsxqgoatZWvL97W0t6G
-	HzBfDTem2vZ4IJzTlS+W7xgiuPbr7QBZwLg=
-X-Received: by 2002:a05:600d:15:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bc27a2d84cmr20784825e9.24.1796961624126;
-        Thu, 10 Dec 2026 20:00:24 -0800 (PST)
-Received: from smtpclient.apple ([45.128.223.51])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm14958235e9.7.2026.12.10.20.00.19
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 20:00:23 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+        bh=+u4UUiRtvxpkFD+9LupXHTP6j8LkcrWNkreywcrLkxU=;
+        b=WfNKEkihNdhtb9F+DfB+R31UZeq7XPj4SUDrkytuAZBAckztqciSYwvQNGEEXhdpdC
+         Nu+1P0hmrA1WIU1xb9FeDNqhxQTuM5tozoOwsQsjhW+4pcsyp5m5m18A8aGIeBX0QdCK
+         zfO5D8LIwLyxULAihq6tG/38Q4q3vIyldzFg1Rsxa9/qiqdlnErATCTAEoTJAoTcuDBY
+         Cs0VcnFp0ll7SjtJObfUrHBDIW8+uXIoo50k9zl9VoyHEc47vVDAf11mA8hSFNiy/3Cp
+         CA1HVG9w6BbI3ajynMLQy3h2OVv9Me6HDVfr+Z9wyOkNfL/7iyX5eJWiUjSx7LdJjkye
+         fpCw==
+X-Gm-Message-State: AB4q+uHKf9ZlGmIp+ADCfs+ZDgGYnhO3HKeZk92oTVvzlN8WjXVVUHkE
+	vVv91q5dsqkuE0yt6GDOQfkFpUQFpev/VhAWbICerf2z95cH/A6+VniL
+X-Gm-Gg: AZFdTZcQNMEsokI0yaK1dTno2R/2fRwb4+QhBMxLn2c2rZV31mJcZ/Vy0KV9eqJ4psJ
+	Sjw015XbfiFvqXntbFjDLz+mtxcdEF+uYnAN83FTog+iG6k1o4ilDKiIRxqv/d4UQslVebxGg0b
+	mcnFt/L1HzCuTyPFa3aRiX1DOC4Lr4GWCSLPse/uYINA6UmxoxcHtjOQjGifoWyqHL/Z7wpUQqT
+	CSH83GRiju0gKSEfTAaCPWAxWzoCatIVfPJ96dXDUUX8usjHq4pkXgi1Fjlv96rB3hdyCSOvbWH
+	kjaDQU5cYtWIBbUW396bf2ezCBpTFwJYVqWk3XC6oq/7Mw49GX4rh8Kjyrl/Qvd8Mde8Y82uGnu
+	n1q2I2Yg4FSg9U9SL7zHtctUDbvGv4T84VxrA4mjOaSuIhhPKRGec1I9yrqM7R6nDjrVqfChVaY
+	uuhbDB4QSU6qlGm1KkYToxZnBab2k+gpkMtHsr7YULf91zqcNEJ7BgsDd9xZhBUAaVk8JV1VH29
+	jqUv5Fvct/wOHOyPpxMONWv2/rd+hTUoUZzuhv8e2IiTQ5YqQc7xK/wLHFAbXoLWLEd/LJ4E56M
+	r4yMBDXdoEE0R8HgV5ug/y0+lSTMDMKVlmeRVDJDiJp7LZPcHLGwAU0KnNgB6Fdq7GEjpAE1zQ=
+	=
+X-Received: by 2002:a05:6512:3da9:b0:5c3:a4ef:df25 with SMTP id 2adb3069b0e04-5c5055012e0mr271311e87.32.1796961676260;
+        Thu, 10 Dec 2026 20:01:16 -0800 (PST)
+Received: from dau-home-pc.. ([212.35.185.226])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a38400sm265921e87.47.2026.12.10.20.01.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:01:15 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	davem@davemloft.net,
+	horms@kernel.org,
+	dsahern@kernel.org,
+	willemb@google.com,
+	idosch@nvidia.com,
+	fw@strlen.de,
+	u9012063@gmail.com,
+	matthias.may@westermo.com,
+	mazin@getstate.dev,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
+Date: Fri, 11 Dec 2026 07:01:12 +0300
+Message-ID: <20261211040113.667418-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179688482825.3148.4206522565918019949@kernel.org>
+References: <20261208033824.215908-6-littlesmilingcloud@gmail.com> <179688482825.3148.4206522565918019949@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,49 +112,71 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCH net v6 2/2] net/sched: cbs: use atomic64_t for idleslope
- and sendslope
-From: Jack Wang <163wangjack@gmail.com>
-In-Reply-To: <axlx_D-Hr_k-mtzW@ashevche-desk.local>
-Date: Fri, 11 Dec 2026 11:58:21 +0800
-Cc: netdev@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>,
- David Laight <david.laight.linux@gmail.com>,
- Eric Dumazet <edumazet@google.com>,
- Elena Salomatkina <esalomatkina@ispras.ru>,
- Simon Horman <horms@kernel.org>,
- Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>,
- Jakub Kicinski <kuba@kernel.org>,
- linux-kernel@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>,
- Victor Nogueira <victor@mojatatu.com>,
- Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5414C419-E4AA-4623-8F84-86E26EF7B005@gmail.com>
-References: <20261209121301.66308-1-163wangjack@gmail.com>
- <20261209121301.66308-3-163wangjack@gmail.com>
- <axlx_D-Hr_k-mtzW@ashevche-desk.local>
-To: andriy.shevchenko@linux.intel.com
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 9 Dec 2026 17:21:32 +0200, Andy Shevchenko wrote:
-> Not sure we need this detail in the commit message, the lore archive
-> will keep it anyway even if it's in the comment block of the patch
-> email.
-Got it, next time I'll keep it in the cover letter.
+Hi,
 
-> Is it very strict requirement to do this kind of indentation?
-> One line reads better
->=20
-> 		credits =3D q->credits + timediff_to_credits(now - =
-q->last, idleslope);
->=20
-> (yes, I know that it's slightly longer than 80).
-Yep, one line reads better. I just wrapped it to stay within the =
-80-column limit.
+Thanks for the review. I've reworked patch 5/5 for the next revision,
+using Matthias's attached version as the starting point. It keeps
+the existing matrix and table layout, extends them to keyed GRE
+and ERSPAN v1/v2, and adds a separate COS result column.
+
+> Does this change the exit code when the environment lacks a needed
+> driver?
+
+Yes, the early ERR=1 in v9 changed that behavior. The reworked patch
+keeps ERR=4 during setup and preserves the original interrupt
+handling. It also preserves the original exit 0 when all cases
+are skipped. I checked the setup-failure, interrupt-handler and
+empty-run exit codes with fault injection in a VM.
+
+> Could the version-specific test results go below
+> the --- line or into the cover letter?
+
+Moved the revision-specific results below the --- line. The commit
+message now names the COS and inner-protocol fixes exercised by
+the new checks.
+
+> Can a tcpdump read failure here abort the whole script?
+
+The capture and pcap reads now have explicit error handling. A failed
+capture or read produces failed checks for that row and the matrix
+continues. The capture also has a timeout. I checked the error paths
+with fault injection.
+
+> Could the cos variant also check the fixed outer fields, or could the
+> header comment be narrowed?
+
+Every ERSPAN case now checks both the outer TOS/TTL and COS from the
+same captured packet. For fixed outer fields and an IP payload, the
+inner DS field is 0xb8 and the configured outer TOS has its top three
+bits different from 5. The capture filter is independent of these
+expected values. I checked that incorrect COS fails with correct
+outer fields, and incorrect fixed outer TOS fails with correct COS.
+
+The expanded matrix covers both outer families, fixed and inherited
+fields, IPv4, IPv6 and ARP payloads, and tagged and untagged frames.
+ARP expects COS zero. For ip6erspan, encaplimit is disabled so that
+the capture offsets are the same for IP and ARP payloads.
+
+I ran the reworked test in QEMU on net-next d61ae230f2f0 and on the
+same base with the v9 kernel changes. Each run covered 144 cases,
+with 144 outer-field checks and 48 additional ERSPAN COS checks.
+
+                           Base       With v9
+  Original cases           72/72      72/72
+  Outer-field checks      124/144    134/144
+  ERSPAN COS checks        32/48      48/48
+
+The ten remaining outer-field failures also occur on the base.
+Two are keyed IPv4 GRE with VLAN and inheritance, four are IPv4
+ERSPAN with VLAN and inheritance, and four are ip6erspan ARP with
+fixed traffic class. The test retains the configured values as
+its expectations, so both runs return failure for these existing
+bugs. The ARP traffic-class issue is on our follow-up list.
 
 Thanks,
-JW
+Anton
+
+pw-bot: cr
