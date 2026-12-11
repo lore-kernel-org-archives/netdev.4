@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002631;
-	b=XukKSe9gEgbw9NqIRPBKRjzSeOmD6KiPF2tW6h7P1oyOsNfhnXJ0/G6IAmNqW3obOhce
-	 AfS4l7wvCqE+wRgXDHITDa7KsGi9A/p+4AXAitsQKpOXS+kzzlajhDg/pjTUCcFVE3ghh
-	 216S9QcggGOSwud1pVlF2DgF33ryX7mo4Pt8d8K1YBOxlH2rxK/DZshJJZpwrnUh6Mrkt
-	 BrwhmwcICEPKPMnrhxVrzWQfMNVGkk/bJlZVohfqhRsvy+utkeM3xZaeYOCG5+3703Pvl
-	 N1uuPg41egGAAtACc7HvvgS1WH+f3TjsR4+JoAdMY0lBCG6UwA0ldoFg2ZJBSvoYwVQ==
+	t=1797002650;
+	b=i9wbvzt3fBB9N+hRqgUW/5RPhBKQrEYNpWqY30u0lG0errCrHbNtSvnqVYo++ZUXcewb
+	 +qgHU+DwHUYCkq/V2R0Q78Xy1DTpFt80OOP9u9c1RlzDjTG9mOTL5imsiJfP9RYle+DpJ
+	 l1rzYtg5pHbZbwfCNWKcsA362pAKZoe3JGON/Xsb2PsZZCDEOjL9veK/bNvU9ufV2by3W
+	 7CJxuDHUSVniGZPm+7N45RyXlMzboHawNLu/2JqCgXtmrQgD+MRAnNMVW6vEF+0/jobf7
+	 cFjHNEfZQ25A5Uocacz3hGeVQQRr3pORrRpor9ymesOukUv9mBm1R57XQWLUaQef8YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002631;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=gpo7iMyQcOZcH308TBIY/xWJEZr6Yom2ew3IrSa2PBM=;
-	b=U7BT6N4XFIApaBHGgF5A2wQrYYPKxrTFeOqnmzRD/eX52rG0BXNZFLTyx2n7TIr3nUVs
-	 J6EzfkG6t8DBXbJ9hiowooQwZrex+lAMLA3b+4b4jzglZMByNDuEmBf76ttTasZEO3wLa
-	 x7FATAfD27QfONmZIUqY7iywuc7kkklbd7S5V+fa9MuQifo7c4edwT3/MKRQRfZXn5RPs
-	 08aPnoJswZtK4IMU8TyeRGyZYihF5gE0eG97FDfVR5IKuJ8H30pebbku6sWs4eiKJKPHh
-	 vc5//4P9GGZCuNfPr7tGiRtpnYJkA1RSIcWzsQ83yq9cQZZxBZynoC6rPHQTXo2n2ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002650;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=RSRcHhqYWlWlse/pJM0l0PCsajI1rRU1Kt7UgC0Fmnc=;
+	b=xtnOFQdkyQgIA5tVm81IEXQP31+xkcsYSyAe1nuHnRNioFXvfR8G6MfB9iHwI9g739rI
+	 T32PMbbPi3+THLpQ7P4hJNobzMjiEyt6+pZjDPiAK3LQRKK1HC5PgPUPfCzxau4Y89ppn
+	 LgOC9Z+EB1L6YM0Gop/bKgAebI/G+H3aR++3gGe9mIji5B0tjM4EWHs2gYwEeaPqP9oBY
+	 4ABd/LqYrQ8s6qf+ovBU/7rTfvRfUwk+4SfYjanCN06NNGCOMH3F/eGc7cOlnzuELQ0/7
+	 0dSx2D2CVZIWmhrJd9YEw2aBEm9YFNJaqH+3+mB++I7LcE3HcxQ1OiZnjTX/W8ZUcvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bY9yKqoD;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GuVH2hUC;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5D6606A329;
-	Fri, 11 Dec 2026 15:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5D6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD3A606A32F;
+	Fri, 11 Dec 2026 15:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD3A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bY9yKqoD
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f219d6;
-	Fri, 11 Dec 2026 23:23:46 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: MD Danish Anwar <danishanwar@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: ti: icss-iep: fix NULL plat_data dereference in the cap_cmp IRQ
-Date: Fri, 11 Dec 2026 23:23:42 +0800
-Message-ID: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GuVH2hUC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C9ABC4E41970;
+	Fri, 11 Dec 2026 15:24:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8892360223;
+	Fri, 11 Dec 2026 15:24:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E069411ED0B8F;
+	Fri, 11 Dec 2026 16:23:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797002640; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=RSRcHhqYWlWlse/pJM0l0PCsajI1rRU1Kt7UgC0Fmnc=;
+	b=GuVH2hUCuSdJY1UtpF3+EvMhicsQ3gbA7cY3WDa4teLsyXFJTL2X0901NnpTDVJoTpyXI2
+	i3LweO8lJdhYU+XjDln+0jZuhuxRl2Q4cgCUJSIkpFIu1YxXjp6QF70oe8zIjmThymyFcG
+	3kBiOGJAir21ttr5KYhm7N8MxZeUghRwglAzhoEw8uCjnX7E5i338ZgDavJe4Lemszuwe4
+	rXWEplQaXJrHspCdYRY3OXszMhc/GkX0IXxUUijEnYhL0fq3wHQE8puPBZVEs9pJSfzmDJ
+	p0KPtYoPaMuP9WDQj7hudU8lemlG4h+J6vyisyekURVzNDxEI7mvb1OQKoP7lA==
+Message-ID: <0eb8a9c2-7c28-4327-83e1-ae363dcbc675@bootlin.com>
+Date: Fri, 11 Dec 2026 16:23:51 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,85 +62,146 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b406f503a1kunm75a1dfafe3dd2
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTRhJVk8fGkpNSEtLT0lKTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bY9yKqoD6jlBQvuXrZwTOYW3m+RURyWVKf8MwOb8N6aftKE0GTbqv70k57faHOAxxbBFIeHMI6iDk7sc+MgzFaQF3y4ZpzNA0KkZkRCVPcqRKREYoQ8DNmD65kMwPyvWz7w/Yet/Ofjnr9BAog9j8aPRsW8sv5SjDC2FiBGr+yc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=gpo7iMyQcOZcH308TBIY/xWJEZr6Yom2ew3IrSa2PBM=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/4] net: dsa: lan9303: add LED support
+To: Paul Louvel <paul.louvel@bootlin.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Linus Walleij
+ <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Pascal Eberhard <pascal.eberhard@se.com>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
+ <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-icss_iep_probe() requests the "iep_cap_cmp" interrupt before it sets
-iep->plat_data from device_get_match_data().  The interrupt is level
-triggered and request_irq() enables it, so if the IEP block has a pending
-compare or capture event, icss_iep_cap_cmp_irq() runs while iep->plat_data
-is still NULL and dereferences it:
+Hi Paul,
 
-    BUG: KASAN: null-ptr-deref in icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
-    Read of size 4 at addr 000000000000003c by task insmod/79
-    Call Trace:
-     <IRQ>
-     icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
-     __handle_irq_event_percpu+0x115/0x430
-     handle_irq_event+0x59/0xc0
-     handle_fasteoi_irq+0x15f/0x3d0
-     common_interrupt+0x79/0x90
-     </IRQ>
-    BUG: kernel NULL pointer dereference, address: 000000000000003c
-    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+On 12/10/26 17:55, Paul Louvel wrote:
+> The LAN9303 and LAN9354 have six LED pins, three per external port, and
+> two for the CPU port.
+> A single global LED_FUN field selects the function of all of them.
+> 
+> Expose the pins through the LED class, which gives userspace the
+> expected interface and lets the netdev trigger offload link, activity,
+> speed and duplex indications to the switch. When the requested
+> indications do not match a hardware preset, fall back to software
+> control.
+> 
+> The two chips have different LED_FUN masks and mappings, so use the
+> detected chip kind to select the appropriate set.
+> 
+> Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
+> ---
+>  drivers/net/dsa/Kconfig        |   9 +
+>  drivers/net/dsa/Makefile       |   1 +
+>  drivers/net/dsa/lan9303-core.c |  19 +-
+>  drivers/net/dsa/lan9303.h      |   1 +
+>  drivers/net/dsa/lan9303_leds.c | 544 +++++++++++++++++++++++++++++++++++++++++
+>  include/linux/dsa/lan9303.h    |  18 ++
+>  6 files changed, 589 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
+> index d62f0cccf13d..8f041254367c 100644
+> --- a/drivers/net/dsa/Kconfig
+> +++ b/drivers/net/dsa/Kconfig
+> @@ -131,6 +131,15 @@ config NET_DSA_SMSC_LAN9303
+>  	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
+>  	  switch chips.
+>  
+> +config NET_DSA_SMSC_LAN9303_LEDS
+> +	bool "LED support for Microchip LAN9303/LAN9354"
+> +	default y
+> +	depends on NET_DSA_SMSC_LAN9303
+> +	depends on LEDS_CLASS=y
+> +	help
+> +	  This enables support for the LEDs connected to the Microchip
+> +	  LAN9303/LAN9354 switch.
+> +
+>  config NET_DSA_SMSC_LAN9303_I2C
+>  	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
+>  	depends on I2C
+> diff --git a/drivers/net/dsa/Makefile b/drivers/net/dsa/Makefile
+> index 7e637d56b35c..763ae3fa47bd 100644
+> --- a/drivers/net/dsa/Makefile
+> +++ b/drivers/net/dsa/Makefile
+> @@ -9,6 +9,7 @@ obj-$(CONFIG_NET_DSA_MT7628) += mt7628.o
+>  obj-$(CONFIG_NET_DSA_MV88E6060) += mv88e6060.o
+>  obj-$(CONFIG_NET_DSA_RZN1_A5PSW) += rzn1_a5psw.o
+>  obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
+> +obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
 
-Assign iep->plat_data before requesting the interrupt.
+I feel like it would be easier to do like the mv88e6xxx driver does,
+and have the leds code linked into the same module as the core of
+the driver. It would avoid exporting the symbol in this code,
+and properly support the lan9303 being a module.
 
-Found by static analysis of probe() ordering and validated by injecting
-the interrupt on a QEMU guest with the unmodified driver.
+You'd have to stub the setup function when LEDS_CLASS isn't available
+though.
 
-Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on v7.4-rc6 (292ac9b693fa) with KASAN + lockdep on QEMU, with
-icss_iep built as an out-of-tree module from the tree's unmodified
-source: with a pending compare event and the interrupt delivered while
-probe() runs, the unpatched driver crashes with the KASAN report above in
-4 of 4 boots; with this change the same interrupt is delivered to the
-handler and no crash occurs in 2 of 2 runs.  Compile-tested with W=1 and
-default options on v7.3 (c03c1a14507d) and v7.4-rc6; checkpatch clean.
-Reproducer available on request.
+>  obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
+>  obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
+>  obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX) += vitesse-vsc73xx-core.o
 
----
- drivers/net/ethernet/ti/icssg/icss_iep.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+[...]
 
-diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.c b/drivers/net/ethernet/ti/icssg/icss_iep.c
-index 8b05db259933..0c20c5185026 100644
---- a/drivers/net/ethernet/ti/icssg/icss_iep.c
-+++ b/drivers/net/ethernet/ti/icssg/icss_iep.c
-@@ -853,6 +853,10 @@ static int icss_iep_probe(struct platform_device *pdev)
- 	if (IS_ERR(iep->base))
- 		return -ENODEV;
- 
-+	iep->plat_data = device_get_match_data(dev);
-+	if (!iep->plat_data)
-+		return -EINVAL;
-+
- 	irq = platform_get_irq_byname_optional(pdev, "iep_cap_cmp");
- 	if (irq == -EPROBE_DEFER)
- 		return irq;
-@@ -882,10 +886,6 @@ static int icss_iep_probe(struct platform_device *pdev)
- 		return -EINVAL;
- 	}
- 
--	iep->plat_data = device_get_match_data(dev);
--	if (!iep->plat_data)
--		return -EINVAL;
--
- 	iep->map = devm_regmap_init(dev, NULL, iep, iep->plat_data->config);
- 	if (IS_ERR(iep->map)) {
- 		dev_err(dev, "Failed to create regmap for IEP %ld\n",
--- 
-2.43.0
+> +static int __maybe_unused lan9303_led_find_preset(struct lan9303 *chip, struct lan9303_led *target,
+> +						  unsigned long requested_flags)
 
+Networking uses 80 char lines
+
+> +{
+> +	struct lan9303_led *other;
+> +	unsigned long preset_flags;
+> +	unsigned int preset, i;
+
+Reverse xmas tree please :)
+
+> +
+> +	if (!requested_flags)
+> +		return -EOPNOTSUPP;
+> +
+> +	for (preset = 0; preset < chip->led_variant->n_preset_to_flags; preset++) {
+> +		preset_flags = chip->led_variant->preset_to_flags[preset][target->led_num];
+> +
+> +		/*
+> +		 * Preset must be supported and satisfy the target LED's
+> +		 * requested function.
+> +		 */
+> +		if (!preset_flags || preset_flags != requested_flags)
+> +			continue;
+> +
+> +		for (i = 0; i < LAN9303_NBR_LEDS; i++) {
+> +			other = chip->leds[i];
+> +
+> +			/* Skip LEDs not configured, self, and those not offloaded to hardware. */
+> +			if (!other || other == target || !other->en)
+> +				continue;
+> +
+> +			preset_flags = chip->led_variant->preset_to_flags[preset][other->led_num];
+> +
+> +			/* All offloaded LEDs must be satisfied by this preset. */
+> +			if (preset_flags != other->flags)
+> +				break;
+> +		}
+> +
+> +		if (i == LAN9303_NBR_LEDS)
+> +			return preset;
+> +	}
+> +
+> +	return -EOPNOTSUPP;
+> +}
+Maxime
