@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979058;
-	b=A5ZLYMaxYKvEpbx2xaauktoUAMLefwe4bD+LHFXhKu2nF7ssvZjA+zvVr7qUROPpiPJu
-	 ME0718ZSjGEV0PVQz8DP96eJysWHvZpypITH5DKyIvcCmkQ2shNl9fJjTTPH1FGcJkD/9
-	 QaM6JjHrDdKqm30wEyPrpu67vZDsIQAtKXjJeW4GcIhJhUtxYavpivW8EQULwATMxUE6Y
-	 J6A+eTZ0ImShp3cNJjypKftcq347LB581FCLO6o9ticrZZ6CgvS05eCy4By3mwmvC+OT1
-	 zYMrlwyrNefLBhO/yr2rnmRG2NIsUOzxGLUNRRBimiDhJvzWRodR9xA22w6c5YeBYzw==
+	t=1796979248;
+	b=zw6LaVYgsA0VlktD3yprMRlwFfeOJnoAtx+pzqxFDrKcE4otaSiCmB+DEZSW0ypKL8SJ
+	 e3OI+5dZN9WBot+7jt+czHk0V83MLfwLJwtP22kEtCNj8slkzssK/xWdqdSx3OF1ty18J
+	 Fa2obup26pZ55NIG/BooRN71gu5ZVuNguVSzG7QO3Bml/shKl88uf2zvprGN299+JA5SX
+	 QXUscnlmGbIFn9KX+9GDKyDJ2pfZWOnoYs6Gk6JcezPZ9sy2xNYbilAG48NN5plWTjl3w
+	 uwV/uFdz1XdLCL+nY462hDqM8f+04NKBwZKtLS+ppyxt+OULoiG7ovLzwEJGgo8Tpvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979058;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q818H4HvMMUFJybdQEr+hapVbUJCIPUklgPzRJGsy/g=;
-	b=fJI0JwGepaBzR3+GBPwYXKl5Ndiqkt/eSuwfbl/nbJvS7WAL+v/rXqv4g+/dfPFqxqTb
-	 GmnjtMcjv0q4d7PkGlp66VEBbAjFbuyI2Z8Iy32XPqzS/xiYPmcAujSihkEpExLzpruju
-	 0LzNRpMv3zM/o7VyfBSupZXcCkb6jnocQJPtJ5so+7C/3TkJihVOySKjegvH1fxnK4n6m
-	 ryKjcQLf7piVjU1rfk9ThiG1etSIr1ZrH7snXbey+ZTaTayJtSqHpyaTBOPrNALHWJDzm
-	 64Zk9aDLhnCDculH7bcattnFtfisw+5izuppI5pvSJMSElqWgyzsBl1AgcRUm1yCvzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979248;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=0x5vLZ8zGwlXg9pu/9Yfny3TF2bAzzB0wXQljNklASE=;
+	b=S9tcLnwLuryoR5OKNs5XMmTmTtZGq3Sk0Rl6A3AfDSK7R2AFwMLm2W503r+yAXeGbfTq
+	 pSflfpwXU1DgnQOYQP6jg83mgc0WFVWLWYxjieWMRnFBZ7XCdp+do8AtzqTbo0OX1X1ix
+	 7FNXO+lVoxftn5CUcWufaKmfuo9pIt/tu+gUklKpx+NDhqnLq7SEJwi2X3faXHeMpYHvt
+	 dY4FSgCoblUjQQRXUPcPnZy00adSqrWy1/BTy5MsIYFDDhWdRtoZqeTKfMdu1HqPaKC3s
+	 HxJuCDCpCtJ2JEfTEV+fydXDqN95olToOHp+WiawQ5sRCAgM2G5Hr5NORm4a8ir7Rpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QegVZ0PB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wc+Ciu6x;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FA3606A69B
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAB6606A688;
+	Fri, 11 Dec 2026 08:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAB6606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QegVZ0PB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B921F0092B;
-	Fri, 11 Dec 2026 08:50:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979058;
-	bh=q818H4HvMMUFJybdQEr+hapVbUJCIPUklgPzRJGsy/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QegVZ0PBLE64nl+OjBszPDlMN6bkq1+V9cOtaJoOHpB3OSm8lAcxdVaHZtJod0jOG
-	 l+XZIkZJRx/03bmICBDd5ji7Nn+bxR+NkscyfOJEuh7rQHGCKTrz4Q9Jg0hjO61vwR
-	 8YH0efIpul7y8Mhw9fArzubbwYnWVYCGwesPF3o7BuBsqpEA3dqQDBUg4U6Mb7AZ4u
-	 xS/MhmnSsEhHfyAo7Q6/3/kOdP3Qly4+Pe48ohtZFrrl2egbvgqyAp0jvRyr4/hxUC
-	 c1bXbkbUFXNPMraPKRzmnLRghnS0bvsQUZjcIEGBlCnBv1PrhOjIwVmWVuklHRn2Ml
-	 NxymMrjVAmg8Q==
-Date: Fri, 11 Dec 2026 09:50:56 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net 3/3] net: airoha: npu: release PPE statistics mapping
- on deinit
-Message-ID: <axu5cMW6a1Hm2N8n@lore-desk>
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-4-yyh94306@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wc+Ciu6x
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jm3K70wDwzKnXw;
+	Fri, 11 Dec 2026 09:54:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796979243;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0x5vLZ8zGwlXg9pu/9Yfny3TF2bAzzB0wXQljNklASE=;
+	b=wc+Ciu6xcvZCA8H8vw4ymYLtrV8dtCOL+RSyUbf1Ohr5H1mv7Ec/e41+18WbfADqwtoyBD
+	eZ5qYzEhquvpnwQbSSTNY5Gcvzrs3Q52dWVl4gFEvNapz6Djt/ebx8VeWdTYf3YnSs5EN4
+	W5I05I1UfpUpdgZW7Eo0ku1Lvxd1ri4OcVC38cOQn7jvW5B5pavStALAtprOj9gOx3M5e8
+	7VPDTNPgGA91g0tvuj/2i+027mjpgUoyh+hbYyXYCIOH/Yg7Wm4njKHgXQ1XEPYWl1r2Bb
+	Egi9U9vw2425r0jTwSm+ujporXHgWtFElKKo1u+IeANNFT4AKZkuA7xOx+gnxg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com,
+	dahern@nvidia.com,
+	andrea.mayer@uniroma2.it
+Subject: Re: [PATCH net-next v2 1/4] ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
+Date: Fri, 11 Dec 2026 09:53:54 +0100
+Message-ID: <20261211085355.115456-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179691919222.3148.10692538791575960972@kernel.org>
+References: <d3946f136dbadcee6b24ca93e085f26353110fb3.1796746099.git.ralf@mandelbit.com> <179691919222.3148.10692538791575960972@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,71 +84,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9cfu3NCdr2qQRRFF"
-Content-Disposition: inline
-In-Reply-To: <20261211014852.2956651-4-yyh94306@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jm3K70wDwzKnXw
 
---9cfu3NCdr2qQRRFF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Thu, 10 Dec 2026 16:13:12 +0000, netdev-bot+sashiko@kernel.org wrote:
+> With this change the final reference is only dropped from
+> rt6_dst_release_rcu(). Every clone now stays counted for at least a
+> full grace period, whether the caller took its own reference
+> (ip6_route_output_flags()) or not (seg6_lookup_any_nexthop()).
+[...]
+> Would it make sense to allocate the uncached KNOWN_NH clones with
+> DST_NOCOUNT, the way ip6_rt_pcpu_alloc() does for per-CPU routes, while
+> leaving the PMTU/redirect exception clones counted? Or is there a
+> reason they need to be counted against gc_thresh?
 
-> airoha_npu_ppe_stats_setup() maps the NPU PPE flow-statistics region
-> with devm_ioremap() on npu->dev and stores the pointer in npu->stats,
-> but airoha_npu_ppe_deinit() never unmaps it. Because the mapping is
-> tied to npu->dev, tearing down and reprobing Ethernet while the NPU
-> supplier stays bound leaves the old mapping behind.
->=20
-> In airoha_ppe_deinit(), callers already clear eth->npu and wait for RCU
-> readers before invoking airoha_npu_ppe_deinit(). Release npu->stats
-> with devm_iounmap() and clear the pointer at the start of
-> airoha_npu_ppe_deinit() before mailbox allocation can fail.
->=20
-> Fixes: b81e0f2b58be ("net: airoha: Add FLOW_CLS_STATS callback support")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+Agreed, v3 allocates the uncached FLOWI_FLAG_KNOWN_NH clones with
+DST_NOCOUNT, as per-CPU dsts are, and keeps the PMTU and redirect
+exception clones counted.
 
-I guess this is not necessary since the mapping will be released during npu
-device unloading and airoha_npu_ppe_deinit() runs just before it, right?
-
-Regards,
-Lorenzo
-
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 2aea420bc..c3dd252b8 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -357,6 +357,11 @@ static int airoha_npu_ppe_deinit(struct airoha_npu *=
-npu)
->  	struct ppe_mbox_data *ppe_data;
->  	int err;
-> =20
-> +	if (npu->stats) {
-> +		devm_iounmap(npu->dev, npu->stats);
-> +		npu->stats =3D NULL;
-> +	}
-> +
->  	ppe_data =3D kzalloc_obj(*ppe_data);
->  	if (!ppe_data)
->  		return -ENOMEM;
-> --=20
-> 2.43.0
->=20
-
---9cfu3NCdr2qQRRFF
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu5cAAKCRA6cBh0uS2t
-rIhMAP9OMpe0hBbPB1EF7efS7aoOt7YD5nTgIi7R48hDcEzflQD/aPO+nLyt7MnD
-KlfzNQMfvdwW27dfKXP9sR9ulWGF6Ac=
-=5V+H
------END PGP SIGNATURE-----
-
---9cfu3NCdr2qQRRFF--
+-- 
+Ralf Lici
+Mandelbit Srl
