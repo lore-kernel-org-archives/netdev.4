@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952088;
-	b=ZemA06pirLezrRrTQiqrf6e/IH0HowUWgEprVuHFp5/AdlMrz+e/d9aiPonn6AvrNgZZ
-	 pa4aro3BJkpFaJV1Zm1BYpvLCC3LEZ9Wmf0uTDDdF9rL55P+kQMITgNAPCStMa/xhpZGC
-	 mSfnPCrF9gqIA1rvO7SUSZdLhEGkRk53CtH8f1xS+Bm606iZEcxJp9q+IZzJl9xQPw/+C
-	 gR9d7f8llW2MZCSJG2MbZjFA4D+tTBeeDbI5meoL0lTczS1RxcLR5J9RfbjXwAYXYd+eJ
-	 MDgUfysk52cDXawhV6V+VKgyFDGNN1sLMtJePEplTW+Ur/uboFdhAkL18HMPt0GWGdw==
+	t=1796952091;
+	b=FiDUYG4pQGMP5cr+IjsgnXUm/A1WjbNEtz3p03ZCJ/COSxYbEOiwwzii3Z31KWpPX1Q3
+	 3XrcuemLIFILaOQ6KYgcecGVFZZBhNdfjTehffVVpwqw+U2t1KL78XXUpFE+hx5b9477I
+	 RwxginSA4jXbDjD08BImZw3c4Veft7A3md+J4yHA3bzSTXuHLS3V9fhPSR/n1/3J4VvCV
+	 KbgXNF53/YeO6JG0N6JJrchBFb4fbdFAUcMtW4qE8p7huTPpq4vIQNRWbUV1VYlmXZANe
+	 VzTmQ1zweprD1dRWut9LoMWMsp4rB1Ljns4KBmkr9uUbFroumzZQpzYkT2ynBmXbm8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952091;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=3CkYTk91AqNCfnUafvDvUleF1AymCNRoZIeJzHNUbpE=;
-	b=KN4NAquZ2xOBd05jgXrJ4rCXpYLS47fheioXLQIqjsCVNq/WRpLpZiD/4qKCdguZjCpz
-	 s6cTPJuXVK/82zPaZvLDCjqaUL0y3THvc+1NKCig7nKeKSiYB4f6iGIv4/tIZce/VfkZ6
-	 1UYOWveKs+zjGVT+agURBiPFUBnQdHV1lGxNgRHCBUkO1KOHhN9RBbZxTSxkUZWQSLGsN
-	 gOM8mu4/5Ixu1pt8IPi0/brmKWBKxhD59pkIHlrmw7XMEzIFCZ3qEFGcrdMMqLOSjXMfX
-	 sMusEotHcPntBc8351Xz2waZ0QxbYxh7+avFhemb/fJU7OapeUOk5t/arvoXOc6rshg==
+	bh=K3GxM3k4iEj35z/GONPBW659uEgwBgPDdyetx9eJqnQ=;
+	b=BgvZ8RUPbY9NMxSt30PcfdsmvFap+tpWvvZwP/k9wdxg1cADdZNxv6NIGspV25g8/CbU
+	 3JuyLOfIAwb/aAXCLYS4QR8mJABoY3CQKyrGLqSiDCUmMfp7NU39fR4HtSnRXttpFfOR5
+	 FAWdZMfdR2HfEEmc+T4y2/v/jMMrzdR8ChB+oDtubgTZqnRZN9h3gMxD+9BrEOmsbVthT
+	 VtM/JG7stpO2wwsWklwNIANGsOz1LqyfiVlV57gam5Ikbtun7+hTBPE4R/3ih/p3WylM9
+	 lmr38YT+IfblTSeVy9H2UVNOXbNLT+pNwsTvd8hEylFPyu9Z2tjJNmKAMFP1UGW7XSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pxqy2aKK;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FjJSGSx9;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411DF606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:21:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 411DF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B027606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B027606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pxqy2aKK
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so97737b3a.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:21:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FjJSGSx9
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso171544a91.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 17:21:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796952087; x=1797556887; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796952091; x=1797556891; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3CkYTk91AqNCfnUafvDvUleF1AymCNRoZIeJzHNUbpE=;
-        b=Pxqy2aKKW+6iDXeyx37MqkseFP8U/2ZAJbt1WJ6BVPsa1ZNDNUoo3cQTsLWlVQpHJe
-         BhBh+/o757evmeKg/Y9KLCu6MbzV5MvqA0djixdtSEOgVi9Xp3cP+n10VVBsdd7gdRt4
-         W7T3OOH625pe0cdW8Mzrw8vYblANweG7tyfs+hjzhk9hEw8FUZJshUSKRg1WP0FVPd41
-         l5anQC0L+0VqI12No4hX3oETgF+wp7liv3vqhCJEj47EylJuWMkuAHK3h6UImKNyu7si
-         wyXRVwI4NBgD4pJwENQsSB5/QVjK63G83/HyvS3SqAU8ciMqLAqOcBhJwdiyZvL7k5Mh
-         ocAw==
+        bh=K3GxM3k4iEj35z/GONPBW659uEgwBgPDdyetx9eJqnQ=;
+        b=FjJSGSx9pA2wkL6Yqg/6tF69z/R6M9XkS28uztEUD78+lqWJFQA3zaXPuWnpsQDvSo
+         IWQ0uZXs6YitqMEevM9HuhqGeealZ3ni7ieIN0ziG4TW73QxeQWCHoKQdMIKqOHWEohk
+         xiG3kmn0h02mwB4kvak2s3yJPYiHGTrLsUfeqsHh+sDHwScGdCPbFLOMC8VwDFvq05OK
+         dP7gpGgG7e/pzIEKjXyABChVHFDc8dL3IbRVw6IIZXGsmevUoDYXWG7L8FBbgGoyj7Id
+         98VFq4IZvfEVm41RMKAGvSkpmxnTHIuX7t7m2m8B60vyNmlvbJYGdsbAG49t+8+jnGw6
+         rwGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952087; x=1797556887;
+        d=1e100.net; s=20260707; t=1796952091; x=1797556891;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3CkYTk91AqNCfnUafvDvUleF1AymCNRoZIeJzHNUbpE=;
-        b=RK041E1bPXc1GZyfZ/u0wRGTNixpRBhFWzWqdSrlbW2uFB0nGr0vbChKO2mKiFeyW6
-         IlonXTzCopOH2a9ahWOI+tuKc0Auto9LJ8YbOKf8c/Ll8DuT2TubtRCicH9cH43h79cT
-         C8L4ZrrMmMOlUQB1/cl6EzdUJRvIQZZqgegR5TQIXtXpz3TcQChfMCQtpG1IBTGs2svO
-         I9gxJz7J8heqUENAYiE4G6rz1l3J2sIikDimVWXvE30wW2lnK+UbtEJiXpjbMifeVcsv
-         IKLIXLewjkLyOZjEiT8k++XrSkpM1FGZ4JRVt18sX4C0hZVGV+BaJuPOdBmUA6CERL18
-         BuAg==
-X-Gm-Message-State: AB4q+uFSoWMed/2uj2OE4kTT4YykwwXQGQ8Eq2bOMLhjUU7XvYKyLZjT
-	iN2Swe/jeDLmDoVC72uu7wCyH95XlTTp25Dpur+sRDitd/zBPAHmq3Br
-X-Gm-Gg: AZFdTZf61IJku8a+nXxs5mrVFjhxUAZkzSCHsTVzzlyMEktpKkwjwNM5uueMOUldfwP
-	Qi9DJOZV6bl7BbZJLg3covzPmy1ZRyggOwKkB6TRo4XdYhNVvg9fTpXXhTUMd2y4pSJytE0yzQJ
-	DLXlNRLTt/lsdnxIavrSg0/kqUAPJqdoo9cf4Ic9uoymcWqkxyY+OYGYSn0rR2pDFPjY57TmU+5
-	nf7W/IOTTVKy8aijjd7PWhKXhyiYAgkVLUDYX67oAqKNqb6nbHLoV4CdLaai3Z1M0A4as+KpPJ9
-	VZN+jKuI0x90VoEYpR1klna7nhXqHBnna2RJiUyGa8419IfbdbgHiERXi7fBRlCvHXxgvWOrLaR
-	bQFobbyXp1YwKt4N1OxLQJAJxgxooO+ByvaWX+j2Isfwr8IHRboFCpumbCKqjZQjFy2YCWXMM23
-	afUkUnSRJI3H4u+2lsgdnrRIp8ME1+0zUrJWhiOk1hdlBDyiI9DGUy4XJF8XFK8U/9zihSYAjyr
-	BzgWqpY2AD/NmEV7fL0geFOTfPFMpJ6hqTmBFF+GgUHLoVtqMSsF+Eu4AHzk7wSBJu9dN2e9aI5
-	O46DETbwWL3BJXmciylh7qZ6+cyBsLDH/go6M1ll3O0rsPTvvOHFz1fQW7uNwq1SDfd3YtTmWSU
-	=
-X-Received: by 2002:a17:90b:1cc3:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3b8ba8626d8mr658262a91.61.1796952087494;
-        Thu, 10 Dec 2026 17:21:27 -0800 (PST)
+        bh=K3GxM3k4iEj35z/GONPBW659uEgwBgPDdyetx9eJqnQ=;
+        b=o6cwRu0yNMUCz1M1zPPysVRqC7CFjjRkSDQ73kSIzLFaq2noMaZrecjKDqBLkzN2Df
+         LXXkQMn93pgDE+K+6pOP5EzgAfR8fgWX2FgIyVswu4eDx3GcTtszXToGmuVr2XZeS4Eo
+         oMpgdI2WFf5PfHX+NMK3gCnb39A+vezhEF/yeXDnTKGBDt1oIYUlRVb5OPe3NgjCDEBG
+         CyGcCpg/s8/A+Ndvh6smcph6MBlsb4rY3qEod8DrIB7Bg/exlcSe7RTw+t7VYqEdj+DK
+         0bC9mPdYxEArijEK1iX9AoKdQf7TKSNKBsdGAM+K7B0XJejl7wNNQPOGnvjzWpg5m7Jt
+         V0HQ==
+X-Gm-Message-State: AB4q+uEMpUygFEFuWmBAYnZCWg2GOaYlnXcDg3EHEGjzw4mc9JcWA32C
+	BnCWea41+F5nBHgvD4+1QYZIHE8COpf0naJVIPiocX8/FTziOSTb3+sR
+X-Gm-Gg: AZFdTZdcSx/RsCyOsR0MjgbhjaRPEJ8ivjm7e/ePlGi02JXw4yL2zumHeeQ6JY1ukZl
+	7wKVUR/v3V3TjDUaAYjk6nNNQW5BV7TimWAhSZj5igSXfwSuuAovIh30JN6732dCTMMAdibKes+
+	yVZBmYfcGy5Q4NX4RGQTryw2dqnVowL897C+63O5kBoxjsPDWpytsTRaAxGJw3IlIHc/zYeiM7u
+	9IXKRwNd8O8MW8pOSDecLcq7KvqYXBanUwnosIxHsdXd+qMxNW9YuNJCt8lSQfF2wH22FhB5NTc
+	gNMurFXK0DkqdNoVU/aFXI0cxyxY0F4V10/GxgTx+o0+/Y2Q4QVWNoU4kYBZFD8PFocd6+X0fSw
+	zn2gKjOCTIbP4E+sbCQ5cymJxOmSB8kbDQu5Y0Xg6/MOODXP9TwFtuzHbAsaEsx33u5AZ9uJzH4
+	cEmyZDSjU0F9JGTbwnQyAtKUBLP7vLsCxg1MLMHwzgvsquW9f0GfGSHndaX9lU8Foxr4+EXG6CL
+	1h4w5DdOcU77dznhwoRHKSw/1G9oiPz0X7ioaP+wbnHtWl8vUN0B4LpP86UxJevDFiGtT0aAjRE
+	CXZfjWszt/t0dT8r1MPNkapMddT1bBWjdG0mlgP3sHQWpTpbxpiS4uvC4W6ANJDdeoiPN6QTstw
+	s3LBjQFLhTxd/wszEiMDS/BfkK6cXryCjnvpblqZC5A==
+X-Received: by 2002:a17:90b:5685:b0:3b4:409:f173 with SMTP id 98e67ed59e1d1-3b8ba42106dmr766399a91.5.1796952090540;
+        Thu, 10 Dec 2026 17:21:30 -0800 (PST)
 Received: from magnetar.tailcd130b.ts.net ([103.11.48.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm804862a91.0.2026.12.10.17.21.24
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm804862a91.0.2026.12.10.17.21.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:21:27 -0800 (PST)
+        Thu, 10 Dec 2026 17:21:30 -0800 (PST)
 From: =?UTF-8?q?Fran=C3=A7ois-Xavier=20Gsell?= <fxgsell@gmail.com>
 To: intel-wired-lan@lists.osuosl.org,
 	anthony.l.nguyen@intel.com,
@@ -91,9 +91,9 @@ Cc: netdev@vger.kernel.org,
 	pabeni@redhat.com,
 	sasha.neftin@intel.com,
 	=?UTF-8?q?Fran=C3=A7ois-Xavier=20Gsell?= <fxgsell@gmail.com>
-Subject: [PATCH iwl-net v2 1/2] igc: restore hw_addr on resume after a failed register read
-Date: Fri, 11 Dec 2026 09:20:56 +0800
-Message-ID: <20261211012057.3209941-2-fxgsell@gmail.com>
+Subject: [PATCH iwl-net v2 2/2] igb: restore hw_addr on resume after a failed register read
+Date: Fri, 11 Dec 2026 09:20:57 +0800
+Message-ID: <20261211012057.3209941-3-fxgsell@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211012057.3209941-1-fxgsell@gmail.com>
 References: <20261211012057.3209941-1-fxgsell@gmail.com>
@@ -109,52 +109,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When igc_rd32() reads all-ones from a register it assumes the PCIe link
-is gone, sets hw->hw_addr to NULL and detaches the netdev. From then on
-rd32() returns ~0 and wr32() is a no-op. Only igc_io_slot_reset() puts
-hw_addr back, so recovery depends on AER reporting the error.
-
-__igc_resume() restores PCI config space, resets the MAC and calls
-netif_device_attach(), but leaves hw_addr NULL. After a suspend/resume
-cycle the interface is attached again while every register read still
-returns all-ones. The driver then reports a link derived from the bogus
-STATUS and CTRL values and runs into a Tx hang:
-
-  eno1: PCIe link lost, device now detached
-  igc: Failed to read reg 0xc030!
-  ... suspend / resume ...
-  eno1: NIC Link is Up 2500 Mbps Full Duplex, Flow Control: RX/TX
-  eno1: NIC Link is Down
-  eno1: CTRL            ffffffff
-  eno1: STATUS          ffffffff
-  eno1: Reset adapter
-
-The WARN shows pci_device_is_present() was true when the read failed, so
-the device was still on the bus. The only way out is to remove and
-rescan the device.
+igb_rd32() sets hw->hw_addr to NULL when a register read returns
+all-ones, after which every register access is a no-op. __igb_resume()
+restores PCI state and re-attaches the netdev but never restores
+hw_addr, so an adapter that saw a single failed read stays unusable
+across suspend/resume while appearing attached. Only
+igb_io_slot_reset() restores it today.
 
 Restore hw_addr once the device is enabled again, at the same point
-igc_io_slot_reset() does. If the device is really gone, the next
-register read detaches it again.
+igb_io_slot_reset() does. igc has the same problem and gets the same
+fix.
 
-Seen on an I225-V (rev 03) behind an AMD 600 series chipset switch, which
-loses MMIO access roughly once a week without any AER report.
+A similar change was discussed for igb in 2016, when a register read
+during suspend triggered the detach, and was not merged because that
+read was the real bug. Here the failure happens while the device is
+running and powered, so there is no stray access to fix; the device
+needs a path back once it is reachable again.
 
 Written with the help of an AI coding assistant (Claude Opus 5.5),
-which found the bug and drafted the patch and this message; reproduced
-and tested on the hardware by me.
+which drafted the patch and this message. Compile-tested only.
 
-Fixes: 9513d2a5dc7f ("igc: Add legacy power management support")
+Fixes: 22a8b2915998 ("igb: add register rd/wr for surprise removal")
 Signed-off-by: François-Xavier Gsell <fxgsell@gmail.com>
 ---
- drivers/net/ethernet/intel/igc/igc_main.c | 3 +++
+ drivers/net/ethernet/intel/igb/igb_main.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3cbe93c..da96dbc57535 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -7556,6 +7556,9 @@ static int __igc_resume(struct device *dev, bool rpm)
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 131df3e09ba1..426254c6f71a 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -9615,6 +9615,9 @@ static int __igb_resume(struct device *dev, bool rpm)
  	}
  	pci_set_master(pdev);
  
