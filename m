@@ -1,108 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961424;
-	b=mt04vMUCFD9Dxf4DM218+/++SviLvcBv/ic7QOJwYHO5ELeBBni7tpJCLQbG55C3xYkq
-	 2Xb+MCfT4m95YBg97mGdJgyCYnam3RGr7NWpKSQnuxOr8ZhhWdbOyNIjgvt5S2x2yDP5B
-	 JZrnGLmTW6CZ0Q3sMXZ9Wogx+LbE4GHQzPcUlgOTIk1hIaDdKPAVTsh6q+SbXxbvYi8ZJ
-	 DEm+XU0HSo6cjAyvo2reIEdXOzEi/syDToD9hy13VtbvBaHW4UPw1d/rBhnWA3klJO4BZ
-	 eNA7amsvd4wpthNPogGlK1p6KKGQKaK9GkeuXQbGhOPNZlC5yU9rrp/L9/loyZkZHQQ==
+	t=1796961495;
+	b=MUa2n4kWx/Gf8wT/EUsOXRnbubnuN1PFbK9+03TKsUkdkmTfywWgBzd7iRRFR8v0cvGA
+	 7jspAelOzm780APkGcpULxGlXvto1XIayIKHhtAYTCyncdcdbK5oODGFToSteL7hXKRTR
+	 +WMHqLpsWNNDFLJkkb93Tz+co4982xhHMO8Xsz1rRe1DSIocEtGpXg5k9Fkq2WYf4ypnd
+	 DYR0VTCguNBfwsLkVZr1HYh2CqiCyXr/j7nLtmo3BOwMknouBwvMXMaaeAKJ7gA0xf0jB
+	 iU/GDicGM2NaSyHwUBppk6O6G5c3V2fwfrIc8sRceI1Z2i53/VBAh9PUsGAdQKiljjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
-	b=BQIzhDNc5jCr40E9gMloPwy0RhhzEfJDVt2YvIdWcb5vT9F2R5AArTYo2thN9ALk27dn
-	 yXPsTizI2mmyzvt40MAnnCzTWGsmgeAC8utqnf+dYdHJ6vNrLrQ0O9UM6HsYfjbJeE26X
-	 3/s4oCmesuy8emgbN9LV0Xg7T/fXvcwwEH18Yb2jazr3KM3fkFd/8fndAs242/xd6k9s5
-	 iCjRvWLb7c667jPQZESleN06YAJHgGzSDxgMILl1FfpOIKpXtI9UuNlsi1ciHPe+wPIdf
-	 6RRNCwjqdD7sr/Q3KgKovxtZa9abFTB7+g5c/ott60KFI15OS27kMNqrLva8Co8muIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961495;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=SQv2LJSMIYhYLGLYKB7CHFsH4JyVHf4nN/+SnjKin+U=;
+	b=n0uMuWoIUhNYSRQLWtXn1/QRkrAq/KCBW7LJdfQjlDOPswhKKkWtVkHyjIKtx0/zT9lU
+	 zi2snFdcbgSgO/rT/gzoLWs8RE/RAI1MTFA5QquwFpxfRPSKeiUI9KI+JovnlSog1w7+H
+	 lX0GVKQOPM3XHOTbfuEbJ5kLk2j4Ng1ZDNpJbOSsPM9fNcxqJz/ShcHV3wrThXJMC5wTv
+	 iWtspgmgVhbpnZfIPiO/YZLHI7S4ufB+vTjD2TzSGJvoHa57wkOu9sqDWAnhQJqflvE/b
+	 PeNSs38SJFk404lSohdx6embFI3Dx8chEtU1TKXlZV7pdpYqCgF/OLiEJZn7s+d0wCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXaLQhV+;
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MUcgdrvg;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0110606A336
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0110606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB23606A31A;
+	Fri, 11 Dec 2026 03:58:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXaLQhV+
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so5230731fa.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796961422; x=1797566222; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
-        b=yXaLQhV+G2c4sw1TNZEcuAtY58AyR0StXQ5DPdjQIt1hxPTKMzmT9tRQx9oJ8rcpyJ
-         dnIw4FQXAsGibw30OLA1ukpJaZw4c1axr7ZC6aAFoJbE1JVksL4cKex4qSIryfj8OJb2
-         fWbgUBmZmygB6XO8QHNsqDf7BxNuwdqUAAw6LjEWQD4B/uRS8tYX7Kq8EhKBkyP06Eek
-         DN70nvCZhCjDZckSOuCZkoPwhrthtrH7Zg+OfOGFXvzN+mdUF11tCxpEr9pRelPMnBMG
-         fSGBMP6+Orm0OKChUSkk1xwt4EkS74rvE4CdeAG0/2NEm+bS1N/0JxFO2ohMhc3goeJO
-         lpzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961422; x=1797566222;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
-        b=C+SVP0oKGBtHa6CkpdBobT29O+vXMD/SUAULOl5pyy0GGE0yU6YbP2xLFgPntP/eW/
-         bg3EwPY3EdS4vbItA18k4j4ieJjsbowojC+6rHAQ1bgkOAcd7sWmPOEvPkidvbE1RDvj
-         LTlkScZJiCW3TsEN/RKAOz24kZ85SbMEIF9QfqJ8CMZ076gqfxFHVx4PCi8DKk2IiFK9
-         55PKfHb5RASSDqrwVwHr6+BPoSS9/UV6RBuUGQQQhwZlX2oOb19LSkcabe++wbf3sthh
-         ihP9PLeNI7Kd5JNW696ETtgjaWfbZffNEM8dAdZ/V5lFdga2PfsDvYZYNmGYSB7vk0gs
-         fAtw==
-X-Gm-Message-State: AB4q+uFa/hMOE+EPfxZ5C2l4Ul5/FNu78j017HRE5qnMOVLl9UqGonz6
-	vU0ZW3QlU2uQYzBkR306n8BcV9Fio3gl9HS0WpcG3Gh4tDBX1vFcwsyv9z1fuQ0pX1tj7A==
-X-Gm-Gg: AZFdTZcO1ia6+urC1t7odOtSiyKom9nWBAJKt2349fnVMmBC5Ujdj1rEdJXjt6L+GDu
-	iNXNjULS0b9EM63sX0YamNFTVU+TEG6igA+TspnKcdFn2CvBFWgraBUU0mepPDz/eWIIUwXDM+7
-	R7tEB8BlEO2VwNmz3fvpcEMu+Zj4BhVtpQBt8jd64ZPSdHljGpZspUz9bz6lrdJKNZb1s4oC5Cu
-	75CQv2uk1VxSmKt9e0RIuoKiJ7ANTCloYEMX7vtONWQ3R2ecvlj1kBtlVX19RVPhBNKgFT0z/u2
-	2q6AYFQiI0SB9chY9jUyEyqy7XyBMOg15Zq6b+E/1Ee7xuuTJJ4ffAo0CCcMpXEkdfzNqlIlf+j
-	8gj9kkbtAN2qzRf6POgnIsSbVPAtwsrx5PnAo23Us0VRKmdMK0sIm1CZGfYchtHcTNj6FZUN8Wy
-	EyRqFJwOw8jvXoy3VWbtbOmHpvHFFT0JbuksOxN5BtdNvcPM6ZxeyOO0qRwba2vMV7qTc9wEnbY
-	Jwz+InGnwnNULx0TFg+IfnAnmu6XxtQKj9YAD0vpt0qT3OmnVA+5cxM86KQb6ntPvOvj0U33BQm
-	PwcjGofdm/JOOE6UlMX09+a6GioWlwm8vMXKhWsQKYkenUON6XNpmFH/RxXgWIGtevQjZZG2iQ=
-	=
-X-Received: by 2002:a05:6512:6d0:b0:5c3:a142:baac with SMTP id 2adb3069b0e04-5c505569c88mr270163e87.55.1796961421690;
-        Thu, 10 Dec 2026 19:57:01 -0800 (PST)
-Received: from dau-home-pc.. ([212.35.185.226])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a66c9bsm266900e87.79.2026.12.10.19.56.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:56:59 -0800 (PST)
-From: Anton Danilov <littlesmilingcloud@gmail.com>
-To: Matthias May <matthias.may@westermo.com>
-Cc: netdev@vger.kernel.org,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	davem@davemloft.net,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	willemb@google.com,
-	idosch@nvidia.com,
-	fw@strlen.de,
-	u9012063@gmail.com,
-	mazin@getstate.dev,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
-Date: Fri, 11 Dec 2026 06:56:52 +0300
-Message-ID: <20261211035653.666630-1-littlesmilingcloud@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <3d4721de-96a1-4f61-b06c-192059f4009a@westermo.com>
-References: <20261208033824.215908-1-littlesmilingcloud@gmail.com> <20261208033824.215908-6-littlesmilingcloud@gmail.com> <3d4721de-96a1-4f61-b06c-192059f4009a@westermo.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MUcgdrvg
+Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB30Rjf2067997;
+	Thu, 10 Dec 2026 19:58:01 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pfpt0220; bh=SQv2LJSMIYhYLGLYKB7CHFsH4
+	JyVHf4nN/+SnjKin+U=; b=MUcgdrvg424VhO5sYMgDvwoIk+12xCBDdzSQxOEyN
+	ehJXMAPNLPJchKZe99quywtiurI1jSR/iDQp88oTxG6kQwNZaAVS86DMP2NtsoQq
+	oR8UdZPzg1c+x+rmDD77ndYRmNk4Ozs29lL5h9P03S3XAYoQZ6LDc8DXVUr3Qldv
+	SKDAhQ53+XDlmaFtCrMKfzqcxxsWyFy1aq6k42vzyQyO81ZfBmFoVDDZrPypOWz5
+	L+H+e4u74EUB7kt33Ew0QLqB7QfJrCWJtPY4WWPHS90PL4FPSPbrQjm/HY1aUzJ6
+	CKxOfrIf69qD/lEBBco5j7mtx6qiIoH0OqcW0lvfbFQtg==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jfs6c5755-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 19:58:00 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Thu, 10 Dec 2026 19:57:59 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 19:57:59 -0800
+Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
+	by maili.marvell.com (Postfix) with SMTP id 40B0D3F7080;
+	Thu, 10 Dec 2026 19:57:54 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:27:54 +0530
+From: Ratheesh Kannoth <rkannoth@marvell.com>
+To: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+CC: Sunil Goutham <sgoutham@marvell.com>,
+        Geetha sowjanya
+	<gakula@marvell.com>,
+        Subbaraya Sundeep <sbhatta@marvell.com>,
+        Bharat Bhushan
+	<bbhushan2@marvell.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>,
+        "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        <netdev@vger.kernel.org>, Suman Ghosh <sumang@marvell.com>,
+        <stable@vger.kernel.org>
+Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
+ the CN9K refill
+Message-ID: <axt0wpoYojbHFuS1@rkannoth-OptiPlex-7090>
+References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,48 +91,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxNSBTYWx0ZWRfX2yJuUNa21P1v
+ KinUA8LNDGGzUq6WsGW3g8qHdF73fHNcBz5EQ/JA1pHWVpH0ARaZMlGw4oW1fmSCM1BAJpLEHML
+ cQA7phEaoF3wU1gIPf4hJzAR7L0J92k=
+X-Authority-Analysis: v=2.4 cv=WdOZ+EhX c=1 sm=1 tr=0 ts=6b1b74c8 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=pGLkceISAAAA:8
+ a=VwQbUJbxAAAA:8 a=M5GUcnROAAAA:8 a=Vudaku_2C8T0F7af610A:9 a=CjuIK1q_8ugA:10
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-GUID: 1OhkPp-aDGX7CsrVnKwbAyw8ozHdn6z-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxNSBTYWx0ZWRfX9jz6brOsj2uC
+ 4wtd4ZSOOa9b0Yx8I6am36fEAw3dOk2Pg3ALfV3u4bQ2YJVga7AgDgzSzkBxjcj8ZFQvlC/hdQ5
+ 6/95NSzL4jQmsJ9/hWVfWcYntPbKBibLS/R9GEl14CjntdYHt/CyPvJI/gT+Yn9gUDSuQY/6Yxw
+ DAB+AWMAjrfkLNpBKvBYi592H+TZuDKHYndgBZGZUbLPSqEEYxpxEajl2tGwhU8WQYyk28Zd2Br
+ QGl1TIUpOIy3c6AITES8Y8smHODCsADLPGjKG91+TUkI5WPREu+bymyBXwte+DMcO1GQ4k01MLk
+ 3DiPzWwzfYYmGmlmp4WRY5MRyZIDV6wxsHrE9oZvymDu9lN186iCtq3Y4XNVJiMJTAFhAg85PKe
+ no+P32goid1TZkXDBiFrcp4GS17x3+gVQZ0xkQqTzFZ3c6mcUYh3+c+JTqW9jaZ//VEC5utfH5A
+ yxQAUWO1Wsopz+UFb+Q==
+X-Proofpoint-ORIG-GUID: 1OhkPp-aDGX7CsrVnKwbAyw8ozHdn6z-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
 
-Hi Matthias,
-
-Thanks for the revised test and for pointing out the ARP case.
-I'll rework patch 5/5 using your version as the starting point,
-keeping the changes smaller and retaining the ERSPAN COS checks.
-
-> I did not expect a failure when sending "other" frames in IPv6 as outer
-> with fixed values.
-
-I checked ARP through native ip6erspan in a VM on net-next
-d61ae230f2f0 and on the same base with the full v9 series. I configured
-a fixed traffic class of 0xb8 and hop limit of 37, leaving encaplimit
-at its default of 4.
-
-Capturing on the receiving underlay veth gave the following outer
-IPv6 fields. Each pair is traffic class / hop limit.
-
-                              Base          With v9
-  ERSPAN v1, ARP              0x00 / 37     0x00 / 37
-  ERSPAN v1, ARP + VLAN       0x00 / 37     0x00 / 37
-  ERSPAN v2, ARP              0x00 / 37     0x00 / 37
-  ERSPAN v2, ARP + VLAN       0x00 / 37     0x00 / 37
-
-The VLAN cases used a single 802.1Q tag with VID 100. Untagged IPv4
-Echo Requests through the same tunnels provided a control and had
-the configured 0xb8 / 37 on both kernels, for both ERSPAN versions.
-I verified the captured fields with tshark and directly from the
-outer IPv6 header bytes.
-
-So the fixed traffic class is already lost for ARP on the base
-kernel, while the fixed hop limit is honored. The v9 series
-preserves that behavior.
-
-This agrees with the non-IP path in ip6erspan_tunnel_xmit():
-dsfield starts at zero, and the default branch only copies the
-flow template into fl6. ip6_tnl_xmit() then uses dsfield to build
-the outer IPv6 header.
-
-I already have this issue in my list of findings. I'll follow up
-with a separate fix in the future.
-
+On 2026-12-10 at 21:25:01, Pierpaolo Iannelli (pierpaoloiannelli18@gmail.com) wrote:
+> otx2_refill_pool_ptrs() pushes every buffer into the aura as
+> bufptr + OTX2_HEAD_ROOM, but for an xsk pool bufptr is the aligned chunk
+> address returned by otx2_xsk_pool_alloc_buf(), which is also xdp->data.
+> The zero-copy receive path ignores cqe->sg.seg_addr and uses xdp->data as
+> the start of the packet, so on CN9K every packet received after the first
+> refill is read 128 bytes before the address the hardware wrote to: the
+> program sees stale UMEM content at the front of the packet and data_end
+> cuts off the tail.
+>
+> cn10k_refill_pool_ptrs() and otx2_rq_aura_pool_init() already skip the
+> headroom for xsk pools; do the same in otx2_refill_pool_ptrs().
+>
+> Not tested on OcteonTX2 hardware: the offset was reproduced with a
+> userspace harness that runs the real refill functions from the tree
+> against a model of the NPA aura, 8/8 packets read at the wrong address on
+> CN9K before the fix and 0/8 after. The CN10K path is unchanged.
+>
+> Fixes: efabce290151 ("octeontx2-pf: AF_XDP zero copy receive support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+> ---
+>  drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> index 90af9b9..e0eca3e 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> @@ -442,7 +442,9 @@ int otx2_refill_pool_ptrs(void *dev, struct otx2_cq_queue *cq)
+>  	while (cq->pool_ptrs) {
+>  		if (otx2_alloc_buffer(pfvf, cq, &bufptr))
+>  			break;
+> -		otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_ROOM);
+> +		otx2_aura_freeptr(pfvf, cq->cq_idx,
+> +				  cq->rbpool->xsk_pool ? bufptr :
+> +				  bufptr + OTX2_HEAD_ROOM);
 Thanks,
-Anton Danilov
+
+Reviewed-by: Ratheesh Kannoth <rkannoth@marvell.com>
+
+>  		cq->pool_ptrs--;
+>  	}
+>
+> --
+> 2.34.1
+>
