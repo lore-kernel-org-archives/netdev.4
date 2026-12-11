@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009183;
-	b=abIBn0PbJ0TTHwV9YNHMrh46GVRkm992IXgYxpY1X6dWvy9Ywz9Lvz9AUo63MrmhPO1M
-	 5RyvoAk7+2QQprlP5WTL4l2bCS7gtWKWNuRatd5gjm021K6nai+j9Jnl7DK60YcXlnHBS
-	 3Jwt/hkLzaIbtTXmvpG9VlT5rL9HcKbx15163LbZz3IA2OlVx/C3h5jT46r1KBVNKR78E
-	 J8n7guQlDwd85Gqlovf/oth5V8Ulf+4cOwonOef9OnpGXbJuMBvLiZZRLfl8wW9wbCVT3
-	 QE/adG0pJAvhJ5DSS9KYdptQxjjMeG5V+NYarvI2eOxgLJn1YC5+ualFljX49zmktQA==
+	t=1797009187;
+	b=z8jf1sB3I0EQU9lTwH2Vooujrl8P+j40kjHsCw52HJjydBx/RFwE2WdUjMSGz407uWqt
+	 grRKu+CfmrIQxcqGGOkcaOwJHf2HT0aSnbRMf7Dauax6d8GHHFZCbcjBDFjHXJDTpJyNl
+	 1SAefByioL5Kr5yI85NgnfG2NXtnvimJsfXh5xNcAnXVaxtMj+a1wEshDGDWJg7tKnCu8
+	 pS2lnkvPDwvvSdIpv6JLh/rbqnFyilDwKeTcff2E6WAQa1xtob3Gmr/mVYBVMubI2mdh1
+	 eCIuG8PCvXcDVSVBFXNZ8ZH9NWWCdcbKONxsrZ410qn08jozgbMC4Ig+wQEndj/n4eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009183;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=UlvxToMbl5rbxr6ekV84JKAqzNu6q2H3iBL/HJV0YdE=;
-	b=VBFTT4sqqNjnokXjYzeF41RAWplDHP3tdDg2X6NiviLwvIMfoIEIob5MyL6+2KeniPYY
-	 tGSelzmEtmbG8LMoRu06kC+rzTSwQS5FP1+CZm7UmjDtQ7iJmLVyxwss5CcZgyPh4L5zP
-	 Ae2PFURJTQVg6oerdMgVnPgez1A+0jp46/Vmt8Eq1udQTlHW1uxI4j6eHqyRP5aGYi57y
-	 HUuE/0dN8sMnzobmO2WcLN9GHqIaz2O0vi860X8ofWUbQGuWkQa1RKQs8DiiRHQJ7jT+P
-	 93yXmeQnlyBumfu3NI6yEMjhfp5wn47b9gu43z2GJZKrCnIZvQEvVhHgsYPzvI6qHeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009187;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=vXcAXCDor51e8OsBmR0dKtwxXtwpO1DjNqSxcjm65/M=;
+	b=w6sl9JqCFcz/fpM40qV9zzJDcz706bB6adFea9VdMZqFR7FF0GW3ymxe+DRMpybpE1pD
+	 6gKS+Do4uMwlFK1rqaf/92BL6BXokg++JwZtZIdbZvr1VoWH/BseQntPa/z43S8li0ozW
+	 XZshIa+eD+EzDDejgmNlQWjC1txP4358efdgPAM73cwSu319bJGptS3Rw+EWGv7I6vicl
+	 Xep6ZqSX2BfibqKKLcGVgwMfHOTB8xTbvO6hQlapkP/fp1zS+jeBm11TjeuDvmMbs3GXi
+	 d/1rTh/qOXC9GQbDKm+A3pvPr6YvVzDdHPHixf5LJOfRzj2RWFIBXCzkDNRZJjEEZrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r3HpMDgz;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YtE172bX;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449B6606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 449B6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B93F606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B93F606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r3HpMDgz
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YtE172bX
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 711F11A1A53;
-	Fri, 11 Dec 2026 17:12:59 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 27AEAC0A281;
+	Fri, 11 Dec 2026 17:13:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 43FD860223;
-	Fri, 11 Dec 2026 17:12:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5EE7811ED0CE9;
-	Fri, 11 Dec 2026 18:12:42 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2299B60223;
+	Fri, 11 Dec 2026 17:13:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7D67711ED0CC1;
+	Fri, 11 Dec 2026 18:12:57 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797009177; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=UlvxToMbl5rbxr6ekV84JKAqzNu6q2H3iBL/HJV0YdE=;
-	b=r3HpMDgzmSnh0m8UqXFJmzAkMwOe50PyixFRc5x/dMeyh8h0vhJ3mEhpiGVc8uooFkOyAF
-	EVN7HhkNH30apJ9/VfqfK0pag8h7G+2kMGbl7AX5cWbJUUrRgwrBkKdX92pAOBcY8luc75
-	qhzSNvgv38m8m11gAStTFh0M3ncB9cHOq+ZEveg/c8VFdq6b5mrMCsKZmc5amoF/NOmvMM
-	/0uInHfn1vJ6JO5IhKP3RpRlfBRLpv1c1YrT2WvyLkY5tcnxD+ovq7502S7rzqXPl2QjpN
-	CMnOioY2yTEhPvxllsT1H54sYEdhbTZDODnamM04oOI6D1fW6AphHtkLwLvcFQ==
+	t=1797009184; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=vXcAXCDor51e8OsBmR0dKtwxXtwpO1DjNqSxcjm65/M=;
+	b=YtE172bXMOHFw6ZoLpSN2Pjvu7ah0ytu1+MgAYLpWmDgf9gcL0QaSYb5P6mohi9s1Al5fq
+	WjG00VxaEzNhZfjqxg+RZ4rCfvSI2aJXM+UqeseK59Hk5qAqFG6jHwdD/RWEE5Um7s99gV
+	xrclM8YZBZ8jj2EoARoPPq9SgGemmfXUfzWXC/9LJZFC4ZFoHmqFCRy6+DA7Akzr+rEW+8
+	P6gM3VrdxOcxVnlE0N5KRD4JE59QrAb7Hh0rLdNW2ZoLnd+ymGE5DiNH8X625Uh+Rdf/7b
+	vearqICIEt3zudb0awtQkmPZzv8RXcFVpRkTtiJi5ZrcvU0AB4okFjZkBBEG5w==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: [PATCH net-next v10 0/7] net: macb: implement ethtool set channels
- count operation
-Date: Fri, 11 Dec 2026 18:12:26 +0100
-Message-Id: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+Date: Fri, 11 Dec 2026 18:12:27 +0100
+Subject: [PATCH net-next v10 1/7] net: macb: move macb_tx_complete() ahead
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,13 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAPouHGsC/33RS27DIBAG4KtErEs1gHl11XtUXfAYGqTEroxlp
- Yp89xIvWlegLpl/5kMDd1JwzljIy+lOZlxzydNYDwyeTiSc3fiBNMdaIBy4AgGSXl3wtOBCH/G
- Il0KlTwpBJ8E1kDr3OWPKtx19I2PtHPG2kPeanHNZpvlrv21le/6PuzIKlBsUzionYhCvfpqWS
- x6fw3TdvZUfDMZ6Bq+GNVxZ4ViSKbSGOBqiZ4hqBKW81obF6E1rDEdD94yhGszHIQ0phRRca8g
- fgwFTPUM+doGAEMAb1LI11K/B+ruoasiI0kaLOgFvDX00TM/Qj3+JPgAkZZRLrWEOBh96hqmG1
- hCSQQmoYmvYo9F9U1sN8MLFiEEbo/4a27Z9A11ql7bfAgAA
-X-Change-ID: 20260305-macb-set-channels-5bf6e07f3270
+Message-Id: <20261211-macb-set-channels-v10-1-c64d63c6c722@bootlin.com>
+References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
 To: Conor Dooley <conor.dooley@microchip.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -86,235 +82,314 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Vineeth Karumanchi <vineeth.karumanchi@amd.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add support for changing the active number of queues.
-Tested on Mobileye EyeQ5.
+The macb_tx_complete() function will soon have a new caller,
+which lives earlier in the file.
 
-If the interface is running, use context swapping to realloc rings on
-the fly. To avoid introducing bugs with stale ENST config, we first fix
-how ENST config gets applied.
+It will also get modified. To avoid drowning those changes in the
+move, do it as a two-step operation. Here, only move code around.
 
-The series starts with fixes to the Tx ring shuffle done at link-up.
-The set_channels context swap also shuffles the Tx rings if it fails,
-which is how those bugs got noticed.
+This implies moving ptp_one_step_sync() and macb_tx_unmap() which
+are called by macb_tx_complete().
 
-One pretty significant change to our context swapping implementation:
-the set_channels callback needs to be able to fail in the context
-swapping window. If it failed, then we keep using the old context and
-don't reconfigure HW. From its standpoint, it got disabled then
-re-enabled with no change to its rings.
-
-I tried *not fixing* TAPRIO/ENST but that was hard, so instead
-set_channels is prefaced with a commit reworking how ENST works. We now
-handle close/open and refuse set_channels if a queue-to-be-disabled had
-an ENST schedule attached.
-
-Same thing for shuffling: we use it for context swap failure so we start
-by fixing some bugs. They are sent here (in net-next) because they have
-not been reported or reproduced by anyone.
-
-Have a nice day,
-Thanks,
-Théo
-
----
-Changes in v10:
-- New patches 1-4: fix the Tx ring shuffle done at link-up, which the
-  set_channels context swap also does on failure. Thanks Nicolai.
-  - Patch 1: prep work, no functional change.
-  - Patch 2: reclaim sent frames before shuffling; else a frame already
-    transmitted can land in slot 0 and stall Tx.
-  - Patch 3: shuffle empty Tx rings too; slot 0 could be a stale
-    non-first buffer with a freed buffer.
-  - Patch 4: write TSTART at link-up so pending frames get sent.
-- Patch 5 (cached ENST config):
-  - Take Reviewed-by: Nicolai.
-- Patch 6 (set_channels implementation):
-  - Write TSTART after re-enabling TE at context swap end, as a failed
-    swap keeps the old rings and their pending frames.
-- Rebase onto latest net-next/main (9cecd5856d2c); nothing to report.
-- CC Simon Horman + Kevin Hao + Richard Cochran.
-- Link to v9: https://patch.msgid.link/20261127-macb-set-channels-v9-0-0b3addec7886@bootlin.com
-
-Changes in v9:
-- Patch 1 (cached ENST config):
-  - Instead of dropping the cached ENST config on link-up with a
-    different speed, we instead ignore it. Hopefully we'll restore our
-    previous speed and be able to respect our qdisc again. This means
-    bp->enst is now only modified by TC_SETUP_QDISC_TAPRIO operations.
-  - I did *not* take Reviewed-by: Nicolai from v7 (which I had forgotten
-    on v8) because the patch changed substantially.
-- Patch 2 (set_channels implementation):
-  - Improve the [PATCH 2/3] commit message to explain the changes made to
-    the context swap implementation.
-  - Read bp->enst under bp->mac_cfg_lock mutex. This requires moving the
-    mutex responsibility from the swap helper functions to the caller
-    because in set_channels, the lock section is longer than the swap.
-- Patch 3 (SRAM segments distribution):
-  - Prompt Sashiko, below the commit fold line, to avoid the same false
-    positive report again.
-  - Take Reviewed-by: Nicolai from v7 which I had forgotten.
-- Link to v8: https://patch.msgid.link/20261124-macb-set-channels-v8-0-770cf8e50e6d@bootlin.com
-
-Changes in v8:
-- Reset BQL for all queues at swap end and at close. The minimal amount
-  of work would be to reset only the active queues, but let's be safe
-  about it. A bug here is a forever stale that will never resolve, not
-  even on close+open.
-- Shuffle the TX ring on swap failure. The HW resets its cursors
-  automatically, so we must bring TX SKBs to the start of the ring
-  before restarting the TX engine.
-- Fix a stale comment in gem_sram_distribute_segments().
-- Rebased onto latest net-next/main (c2621b518b38); nothing to report.
-- Link to v7: https://patch.msgid.link/20261118-macb-set-channels-v7-0-2dbc00f686af@bootlin.com
-
-Changes in v7:
-- Patch 1 (new ENST patch):
-   - Preface the series by a patch fixing TAPRIO ENST config across
-     interface flap and context swap operations.
-   - It does so by storing a cached ENST config in bp and restoring it
-     on context swap and link-up. Previously we could only write the
-     ENST registers on TAPRIO callbacks.
-- Patch 2 (ethtool set_channels implementation):
-   - Fix context swap rollback: if the window failed (set_channels is the
-     first context swap that can fail), then we need to *not* write HW
-     ring cursors and *not* reset DQL.
-   - macb_interrupt(): avoid NULL ptr deref when reading bp->ctx fields.
-   - macb_poll_controller(): avoid bp->ctx NULL ptr deref by using
-     bp->configured_num_queues rather than bp->ctx->num_queues.
-   - gem_get_rx_ring_count(): use bp->configured_num_queues rather than
-     bp->max_num_queues.
-   - at91ether_open(): assign `bp->ctx->num_queues = 1` to avoid breaking
-     shared code that iterates on queues (suspend PM ops mostly).
-- Patch 3 (Tx SRAM segment distribution):
-   - DCFG6 register has 4 bits to tell us the # of segments, not 3.
-   - The config of the # of segments per queue is 3 bits (not 2): fix
-     distribution algorithm to allow going up to the limit. I don't
-     know of any hardware on which this could have an incidence.
-   - SRAM segment distribution is also done at context swap end, for
-     this new set_channels callback.
-- Rebase onto latest net-next/main (d6816d9a93b6); tiny conflict inside
-  macb_config caps.
-- Link to v6: https://patch.msgid.link/20261113-macb-set-channels-v6-0-5de59d9e7f02@bootlin.com
-
-Changes in v6:
-- Rebase onto latest net-next/main (573af8015529). This means rebasing
-  onto context swapping, which is now used on set_channels requests.
-- Move the QUEUE_DISABLE caps patch out into a separate series.
-  https://lore.kernel.org/netdev/20261113-macb-caps-v1-0-42e0984b2f09@bootlin.com/
-- Drop kunit tests. Thanks Jakub.
-- Fix the TAPRIO gate test if qdisc is destroyed while the interface is
-  down (because bp->taprio_gated_queues was stall in that case).
-  Thanks Nicolai.
-- Link to v5: https://patch.msgid.link/20261016-macb-set-channels-v5-0-90ce0c0b8e75@bootlin.com
-
-Changes in v5:
-- New patch: add missing MACB_CAPS_QUEUE_DISABLE to 3 compatibles based
-  on publicly available datasheets. That means they can benefit from
-  the set_channels implementation.
-- set_channels patch:
-  - Refuse set_channels if it disables a queue with active TAPRIO.
-  - Use TBQP.QUEUE_DISABLE bit to also disable transmit; previously we
-    only disabled the receive engine.
-  - Migrate code to newly introduced macb_queue_isr_clear() helper.
-  - Adapt to newly introduced macb_quiesce_start(), where we want to
-    synchronize_irq() on all queues, even the disabled ones.
-  - IRQ handler now self-disarms on disabled queues.
-  - Drop `old_count` unused stack variable.
-  - Only allow TAPRIO rules on active queues.
-  - Fix comments style and text in macb_set_channels(); in particular
-    mention we'll use context-swapping once it is available.
-- Distribute SRAM segments patch:
-  - Introduce GEM_TXQSEGALLOC_MASK(q) and use field_prep|get() macros.
-  - Introduce capability for this feature, as many publicly available
-    GEM datasheets don't document the registers.
-  - Remove upper register support. Lower register is enough to handle 8
-    queues, which is the max we support.
-  - Add edge case kunit for num_segments=128.
-  - Introduce static_assert(MACB_MAX_QUEUES == 8) in
-    gem_sram_distribute_segments() to signal that code will need
-    updating if/when the constant changes.
-- Update To/Cc list: drop Nicolas and Claudiu, add Conor and Nicolai.
-- Rebase onto latest net-next/main (6b3e73774815).
-- Link to v4: https://patch.msgid.link/20260317-macb-set-channels-v4-0-1bd4f4ffcfca@bootlin.com
-
-Changes in v4:
-- macb_set_channels(): drop `count == old_count` check, it is redundant
-  with both netlink and ioctl codepaths. See early returns in
-  ethnl_set_channels() and ethtool_set_channels(). Discussion @ V2.
-- Rebase to latest net-next (8737d7194d6d); nothing to report.
-- Link to v3: https://patch.msgid.link/20260313-macb-set-channels-v3-0-c66b7781ddb8@bootlin.com
-
-Changes in v3:
-- Makefile: fix compilation of kunit tests. This bug was hidden before
-  because everything was builtin so it ended up linked together anyway.
-  Now macb.o is the amalgation of macb_{main,ptp,utils}.o and
-  macb_test.o is the amalgation of macb_{kunit,utils}.o.
-- Kconfig CONFIG_MACB_KUNIT_TEST entry:
-  - Turn into tristate; no good reason to restrict to bool.
-  - Drop "depends on MACB". We do not need to compile the full MACB
-    driver to test gem_sram_distribute_segments().
-- Add usual MODULE_*() macros to macb_kunit.c.
-- Drop unused init value of `ret` in macb_set_channels().
-- Rebase to latest net-next; nothing to report.
-- Link to v2: https://patch.msgid.link/20260311-macb-set-channels-v2-0-982693a1f5fc@bootlin.com
-
-Changes in v2:
-- Move gem_sram_distribute_segments() from macb_main.c to macb_utils.c
-  and kunit tests from macb_main.c to macb_kunit.c.
-- macb_set_channels():
-  - Add comment about MACB_CAPS_QUEUE_DISABLE.
-  - Refuse operation if netif_running(), with code comment.
-  - Drop useless sanity checks on ch->{combined,rx,tx}_count.
-- Add help text to CONFIG_MACB_KUNIT_TEST.
-- Fix `checkpatch --max-line-length=80` warnings.
-- Rebase onto latest net-next; nothing to report.
-- Link to v1: https://lore.kernel.org/r/20260305-macb-set-channels-v1-0-28e3a96a3dc3@bootlin.com
-
-To: Conor Dooley <conor.dooley@microchip.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>
-To: David S. Miller <davem@davemloft.net>
-To: Eric Dumazet <edumazet@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-To: Russell King <linux@armlinux.org.uk>
-To: Simon Horman <horms@kernel.org>
-To: Kevin Hao <haokexin@gmail.com>
-To: Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Paolo Valerio <pvalerio@redhat.com>
-Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Cc: Gregory CLEMENT <gregory.clement@bootlin.com>
-Cc: Benoît Monin <benoit.monin@bootlin.com>
-Cc: Tawfik Bayouk <tawfik.bayouk@mobileye.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Cc: Vineeth Karumanchi <vineeth.karumanchi@amd.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
-
 ---
-Théo Lebrun (7):
-      net: macb: move macb_tx_complete() ahead
-      net: macb: reclaim Tx frames before shuffles
-      net: macb: shuffle empty Tx rings
-      net: macb: trigger transmit at link-up
-      net: macb: cache ENST config across link down/up
-      net: macb: implement ethtool_ops.get|set_channels()
-      net: macb: distribute evenly Tx SRAM segments
+ drivers/net/ethernet/cadence/macb_main.c | 264 +++++++++++++++----------------
+ 1 file changed, 132 insertions(+), 132 deletions(-)
 
- drivers/net/ethernet/cadence/macb.h      |  66 ++-
- drivers/net/ethernet/cadence/macb_main.c | 833 +++++++++++++++++++------------
- 2 files changed, 569 insertions(+), 330 deletions(-)
----
-base-commit: 9cecd5856d2c3dae5f6b1b0b45fabdbf4ed256e2
-change-id: 20260305-macb-set-channels-5bf6e07f3270
+diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
+index 9f6111661b40..002f4374ead1 100644
+--- a/drivers/net/ethernet/cadence/macb_main.c
++++ b/drivers/net/ethernet/cadence/macb_main.c
+@@ -862,6 +862,138 @@ static void macb_mac_link_down(struct phylink_config *config, unsigned int mode,
+ 	mutex_unlock(&bp->mac_cfg_lock);
+ }
+ 
++static bool ptp_one_step_sync(struct sk_buff *skb)
++{
++	struct ptp_header *hdr;
++	unsigned int ptp_class;
++	u8 msgtype;
++
++	/* No need to parse packet if PTP TS is not involved */
++	if (likely(!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)))
++		goto not_oss;
++
++	/* Identify and return whether PTP one step sync is being processed */
++	ptp_class = ptp_classify_raw(skb);
++	if (ptp_class == PTP_CLASS_NONE)
++		goto not_oss;
++
++	hdr = ptp_parse_header(skb, ptp_class);
++	if (!hdr)
++		goto not_oss;
++
++	if (hdr->flag_field[0] & PTP_FLAG_TWOSTEP)
++		goto not_oss;
++
++	msgtype = ptp_get_msgtype(hdr, ptp_class);
++	if (msgtype == PTP_MSGTYPE_SYNC)
++		return true;
++
++not_oss:
++	return false;
++}
++
++static void macb_tx_unmap(const struct macb_info *info,
++			  struct macb_tx_skb *tx_skb, int budget)
++{
++	if (tx_skb->mapping) {
++		if (tx_skb->mapped_as_page)
++			dma_unmap_page(&info->pdev->dev, tx_skb->mapping,
++				       tx_skb->size, DMA_TO_DEVICE);
++		else
++			dma_unmap_single(&info->pdev->dev, tx_skb->mapping,
++					 tx_skb->size, DMA_TO_DEVICE);
++		tx_skb->mapping = 0;
++	}
++
++	if (tx_skb->skb) {
++		dev_consume_skb_any(tx_skb->skb);
++		tx_skb->skb = NULL;
++	}
++}
++
++static int macb_tx_complete(struct macb_queue *queue, int budget)
++{
++	struct macb *bp = queue->bp;
++	struct macb_txq *txq = macb_txq(queue);
++	unsigned int q = queue - bp->queues;
++	struct macb_context *ctx = bp->ctx;
++	unsigned long flags;
++	unsigned int tail;
++	unsigned int head;
++	int packets = 0;
++	u32 bytes = 0;
++
++	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
++	head = txq->head;
++	for (tail = txq->tail; tail != head && packets < budget; tail++) {
++		struct macb_tx_skb	*tx_skb;
++		struct sk_buff		*skb;
++		struct macb_dma_desc	*desc;
++		u32			ctrl;
++
++		desc = macb_tx_desc(ctx, q, tail);
++
++		/* Make hw descriptor updates visible to CPU */
++		rmb();
++
++		ctrl = desc->ctrl;
++
++		/* TX_USED bit is only set by hardware on the very first buffer
++		 * descriptor of the transmitted frame.
++		 */
++		if (!(ctrl & MACB_BIT(TX_USED)))
++			break;
++
++		/* Process all buffers of the current transmitted frame */
++		for (;; tail++) {
++			tx_skb = macb_tx_skb(queue, tail);
++			skb = tx_skb->skb;
++
++			/* First, update TX stats if needed */
++			if (skb) {
++				if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) &&
++				    !ptp_one_step_sync(skb))
++					gem_ptp_do_txstamp(bp, skb, desc);
++
++				netdev_vdbg(bp->netdev, "skb %u (data %p) TX complete\n",
++					    macb_tx_ring_wrap(ctx, tail),
++					    skb->data);
++				bp->netdev->stats.tx_packets++;
++				queue->stats.tx_packets++;
++				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
++				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
++				packets++;
++				bytes += skb->len;
++			}
++
++			/* Now we can safely release resources */
++			macb_tx_unmap(&bp->info, tx_skb, budget);
++
++			/* skb is set only for the last buffer of the frame.
++			 * WARNING: at this point skb has been freed by
++			 * macb_tx_unmap().
++			 */
++			if (skb)
++				break;
++		}
++	}
++
++	netdev_tx_completed_queue(netdev_get_tx_queue(bp->netdev, q),
++				  packets, bytes);
++
++	txq->tail = tail;
++	if (__netif_subqueue_stopped(bp->netdev, q) &&
++	    CIRC_CNT(txq->head, txq->tail,
++		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
++		netif_wake_subqueue(bp->netdev, q);
++	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
++
++	if (packets)
++		macb_tx_lpi_schedule(bp);
++
++	return packets;
++}
++
+ /* Use juggling algorithm to left rotate tx ring and tx skb array */
+ static void gem_shuffle_tx_one_ring(struct macb_queue *queue)
+ {
+@@ -1287,25 +1419,6 @@ static int macb_halt_tx(struct macb *bp)
+ 					bp, TSR);
+ }
+ 
+-static void macb_tx_unmap(const struct macb_info *info,
+-			  struct macb_tx_skb *tx_skb, int budget)
+-{
+-	if (tx_skb->mapping) {
+-		if (tx_skb->mapped_as_page)
+-			dma_unmap_page(&info->pdev->dev, tx_skb->mapping,
+-				       tx_skb->size, DMA_TO_DEVICE);
+-		else
+-			dma_unmap_single(&info->pdev->dev, tx_skb->mapping,
+-					 tx_skb->size, DMA_TO_DEVICE);
+-		tx_skb->mapping = 0;
+-	}
+-
+-	if (tx_skb->skb) {
+-		dev_consume_skb_any(tx_skb->skb);
+-		tx_skb->skb = NULL;
+-	}
+-}
+-
+ static void macb_set_addr(const struct macb_info *info,
+ 			  struct macb_dma_desc *desc, dma_addr_t addr)
+ {
+@@ -1476,119 +1589,6 @@ static void macb_tx_error_task(struct work_struct *work)
+ 		netdev_err(bp->netdev, "BUG: TX buffers exhausted mid-frame\n");
+ }
+ 
+-static bool ptp_one_step_sync(struct sk_buff *skb)
+-{
+-	struct ptp_header *hdr;
+-	unsigned int ptp_class;
+-	u8 msgtype;
+-
+-	/* No need to parse packet if PTP TS is not involved */
+-	if (likely(!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)))
+-		goto not_oss;
+-
+-	/* Identify and return whether PTP one step sync is being processed */
+-	ptp_class = ptp_classify_raw(skb);
+-	if (ptp_class == PTP_CLASS_NONE)
+-		goto not_oss;
+-
+-	hdr = ptp_parse_header(skb, ptp_class);
+-	if (!hdr)
+-		goto not_oss;
+-
+-	if (hdr->flag_field[0] & PTP_FLAG_TWOSTEP)
+-		goto not_oss;
+-
+-	msgtype = ptp_get_msgtype(hdr, ptp_class);
+-	if (msgtype == PTP_MSGTYPE_SYNC)
+-		return true;
+-
+-not_oss:
+-	return false;
+-}
+-
+-static int macb_tx_complete(struct macb_queue *queue, int budget)
+-{
+-	struct macb *bp = queue->bp;
+-	struct macb_txq *txq = macb_txq(queue);
+-	unsigned int q = queue - bp->queues;
+-	struct macb_context *ctx = bp->ctx;
+-	unsigned long flags;
+-	unsigned int tail;
+-	unsigned int head;
+-	int packets = 0;
+-	u32 bytes = 0;
+-
+-	spin_lock_irqsave(&queue->tx_ptr_lock, flags);
+-	head = txq->head;
+-	for (tail = txq->tail; tail != head && packets < budget; tail++) {
+-		struct macb_tx_skb	*tx_skb;
+-		struct sk_buff		*skb;
+-		struct macb_dma_desc	*desc;
+-		u32			ctrl;
+-
+-		desc = macb_tx_desc(ctx, q, tail);
+-
+-		/* Make hw descriptor updates visible to CPU */
+-		rmb();
+-
+-		ctrl = desc->ctrl;
+-
+-		/* TX_USED bit is only set by hardware on the very first buffer
+-		 * descriptor of the transmitted frame.
+-		 */
+-		if (!(ctrl & MACB_BIT(TX_USED)))
+-			break;
+-
+-		/* Process all buffers of the current transmitted frame */
+-		for (;; tail++) {
+-			tx_skb = macb_tx_skb(queue, tail);
+-			skb = tx_skb->skb;
+-
+-			/* First, update TX stats if needed */
+-			if (skb) {
+-				if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) &&
+-				    !ptp_one_step_sync(skb))
+-					gem_ptp_do_txstamp(bp, skb, desc);
+-
+-				netdev_vdbg(bp->netdev, "skb %u (data %p) TX complete\n",
+-					    macb_tx_ring_wrap(ctx, tail),
+-					    skb->data);
+-				bp->netdev->stats.tx_packets++;
+-				queue->stats.tx_packets++;
+-				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
+-				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
+-				packets++;
+-				bytes += skb->len;
+-			}
+-
+-			/* Now we can safely release resources */
+-			macb_tx_unmap(&bp->info, tx_skb, budget);
+-
+-			/* skb is set only for the last buffer of the frame.
+-			 * WARNING: at this point skb has been freed by
+-			 * macb_tx_unmap().
+-			 */
+-			if (skb)
+-				break;
+-		}
+-	}
+-
+-	netdev_tx_completed_queue(netdev_get_tx_queue(bp->netdev, q),
+-				  packets, bytes);
+-
+-	txq->tail = tail;
+-	if (__netif_subqueue_stopped(bp->netdev, q) &&
+-	    CIRC_CNT(txq->head, txq->tail,
+-		     bp->ctx->tx_ring_size) <= MACB_TX_WAKEUP_THRESH(bp))
+-		netif_wake_subqueue(bp->netdev, q);
+-	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
+-
+-	if (packets)
+-		macb_tx_lpi_schedule(bp);
+-
+-	return packets;
+-}
+-
+ static int gem_rx_refill(struct macb_context *ctx, unsigned int q)
+ {
+ 	struct device *dev = &ctx->info->pdev->dev;
 
-Best regards,
---  
-Théo Lebrun <theo.lebrun@bootlin.com>
+-- 
+2.56.1
 
