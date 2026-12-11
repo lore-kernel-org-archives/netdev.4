@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025885;
-	b=gJgeLLxvOzbGxMXYjkapmUlzPS+zI3sdPjDZEsVWn5IEEgX1v82Z7PfvbQllqtIB5kPV
-	 MpYkVillCvdK9n9z+M+a2YrQJ0f1I77hK3/d32mQPqmu3FFPdKd2m5e4rgvkEUTzLgZvz
-	 G7p5pwa9oxprzu8Ya34mNBsEzki4H0k8eOiMScKgHltzhEPpnasOnfAy/gu+lK0Na3xr8
-	 qeqaBpKwUP+abALFl8nLxBcp5p1yGurFkveVZFx+t84V+XoEZaeqInFHrYi6AzYbWQF9N
-	 iAS7SZPoKAzVUv+LYbg5/YMxZ64pOFp0wMQqm396tuM+VxHTxhLufAWzOWpfjh5RCyg==
+	t=1797025886;
+	b=DTW/Mq4rA7iUodM89WEbiow5fhLnp/QzYt7/GjO6fiP5LegJRT21DVCD3atVVjQciGVk
+	 Aeh2mTNz2zrqwf5zj/VyBxcCaL3k+U3ysJYyF2m0Mf9/NAuaEKjwCOT617epoVKzLYPjB
+	 ksNjZMB44Zx25cuZpSH6f1aeQpQXOlOjrLNHfYBib6EY4+SBkcl1F6cGkgRJkxOcZ/sCR
+	 NaSa32R25vS4LxOLhT0FpVSyXg95dU3SL+qdaodwqgW9u02Gx3qnn5/+euzV4sgXuCAdX
+	 TVmQFa22nrA2L61p8GMZ4Gs4mvmIO1EVSP+VBdqYpzsh/BBDa5NHAMxzow6Z1J85RlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025886;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HWTX0gsaRKInXBBahlctYAnC/WJyPuADELJcFpjY8BU=;
-	b=hB/ViMT3DQCZxfYMpGltHnZ2ycUMZV6hExsiAkgmx+m7pfcVcP7m5SaRSgp3rUDgg1HQ
-	 PQQqGMSFYpyYacMlxWmODruCyf6xsYhmwEIUEZN5Q/puuAjkECt2VYBq1c4nMYPvyXSLs
-	 jHI8vseOmJKu0FoSz82i/lyA32a2bU3jhHeJ+BRv5nZOQoocrZxx1laNCkp7Co1l/WeX+
-	 x8ffWYzoTa+Cx/xn5sJclKM5unC0AtKrdqH/BmXwzLmoAIH3Li4PldNUda4OLabX3veQO
-	 FNvk75TmocOD+iZMsq3FdpyJf3+zJ7ldOTjusavdpJD8z4OgWBxYUIQKB7AxV5KleBA==
+	bh=NjjqZHvCVrlrXWyCvgl6XgxU1y34fFvqBJrMNQ2S3jI=;
+	b=g+kTJQ8M2XB9KVsg9GngPF4uFswB1V45BfT/vhfQJpxFYY/dtOBAUNWMvzdUv+uxWtxF
+	 fSBAbLOkEtKzDgWsWCKgotmCFGrkd0bXPkEbFsP12NQXYeZ3jEM51+B3hiWrbVZ3PhWMa
+	 9W254hC6VJvSBmbPi5i6FcyfaG9bf4pqLTVcOjYsXMMqbvPi3NSk1Hw4gOX68YXMoDfSR
+	 4JxoJLuxF7HuQqNt++/yeATh/HOjIuBAxnHvbQRIYBXMfwctayzMDQkdkTSoonoebMCX0
+	 yR+6hFPPq6m/ufg4+TNi1fTzWVtb30mAneXQv3Bulzz04RVuOROdBV4CoDhBbWxjcdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iULhHKiV;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jbH7GaoD;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11258606A336
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11258606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4EA606A33E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4EA606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iULhHKiV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jbH7GaoD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797025886; x=1828561886;
+  t=1797025887; x=1828561887;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=HWTX0gsaRKInXBBahlctYAnC/WJyPuADELJcFpjY8BU=;
-  b=iULhHKiVI2TLkel0Qqnt2MbIf+oM4aU3PCwEvVU/n8iH+O+SR583lRVk
-   AN7wzounq9ZOVEHpuo7D9MuIhXYOjSm6tQckqSQpnJTRqRNNGNBK3y7+0
-   zFMYUgw91/2PhmG+ihPis4mbKbUzQvOQhCWMA+ojQZzg4tPF+Ykg6lYPa
-   F7DBhvhlpt5kejk0uFlMe0gSotfZQzQaOaj1+pTTNPOO3lfaVOCnIZbbV
-   6hVZ1XLIG3RgogUWVnWPZiNg6Bos20HdY4FSEmfI7F1KzE11Ssi5Dm90Y
-   8/Yflhei4yhTt5feMY1ZjQoUCZ4z9gyGseQl8zPDKut/CytXKAGrc2l2k
-   g==;
-X-CSE-ConnectionGUID: 85r8DxPJT8quVYWj1AOp5g==
-X-CSE-MsgGUID: qywawLt1QfGZPrKJZaPg7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6004840"
+  bh=NjjqZHvCVrlrXWyCvgl6XgxU1y34fFvqBJrMNQ2S3jI=;
+  b=jbH7GaoDe91YrZCT7by7IwYdt8SirG+83N7aRbaNNFxXXk1VOXcabCVR
+   m7g/2RnKGIFt3lRxGe9qJM2HQ1F/3isRCog+1G2qyDUmEcDN/d1o85bSF
+   ssZix9Y663EFCsLMMhDbCGwRrtZMEOtwSNuXroVb6EMVu5Qf1wgeVlnO3
+   6ZYCqwLCcdASLuF9qKRs4/kOWtnCL8swwRvVx9Slxji/U7arPM/eeb4lA
+   WAv0dHIBcMglgXHMXY9RQ24jQ2RGG8q8VdIvE2i4iFPD+zKw1kNMPdXnp
+   6r1/b9+CM7JkwLHoOvvnbUuR+tNBQIY9OsKRAzLs4puMpBgEBH7MTOj+u
+   w==;
+X-CSE-ConnectionGUID: DQqe2t1OS76htT2NzpOYSw==
+X-CSE-MsgGUID: N06V+vYrTdGUx1RG7046tQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6004854"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6004840"
+   d="scan'208";a="6004854"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:51:25 -0800
-X-CSE-ConnectionGUID: HfbQ+f+7S7ClL8pcjYpLww==
-X-CSE-MsgGUID: H67+Ltp5T9meXuKotCgPNg==
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:51:27 -0800
+X-CSE-ConnectionGUID: +OFF69OhSmWbNqSGklfzVg==
+X-CSE-MsgGUID: Kt+b9OtcRpWJhwR0AGVBaQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16168665"
+   d="scan'208";a="16168672"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 13:51:19 -0800
+  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 13:51:21 -0800
 Received: from pkitszel-desk.tendawifi.com (unknown [10.245.244.142])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id A8871332B7;
-	Fri, 11 Dec 2026 21:51:17 +0000 (GMT)
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id 8BAC6332B2;
+	Fri, 11 Dec 2026 21:51:19 +0000 (GMT)
 From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
 	cratiu@nvidia.com,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [PATCH net-next v8 07/15] iavf: extend iavf_configure_queues() to support more queues
-Date: Fri, 11 Dec 2026 22:46:15 +0100
-Message-ID: <20261211215053.87951-8-przemyslaw.kitszel@intel.com>
+Subject: [PATCH net-next v8 08/15] iavf: temporary rename of IAVF_MAX_REQ_QUEUES to IAVF_MAX_REQ_QUEUES_VCV1
+Date: Fri, 11 Dec 2026 22:46:16 +0100
+Message-ID: <20261211215053.87951-9-przemyslaw.kitszel@intel.com>
 X-Mailer: git-send-email 2.51.1
 In-Reply-To: <20261211215053.87951-1-przemyslaw.kitszel@intel.com>
 References: <20261211215053.87951-1-przemyslaw.kitszel@intel.com>
@@ -105,156 +105,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extend iavf_configure_queues() to support more queue pairs than fit
-into a single virtchnl message (62).
-Virtchnl opcode used was already generic, but we have just not needed
-more than one message before.
+Rename IAVF_MAX_REQ_QUEUES to IAVF_MAX_REQ_QUEUES_VCV1, in preparation for
+the next patch that will extend the max to 256, using old value of 16 for
+the "v1" variant of virtchnl opcodes.
 
-Send one message per call, and keep IAVF_FLAG_AQ_CONFIGURE_QUEUES set
-until all queue pairs are sent, similar to what iavf_add_ether_addrs()
-does for MAC filters. The next message goes out on a later watchdog
-run, once the reply to the previous one has cleared current_op, as for
-any other op. Stop sending on a PF NACK.
-
-Add helper, iavf_max_vc_entries(), that determines how many entries we
-could fit into virtchnl message (ending by flex array member). Will be
-also used on another op later in this series.
-
+Suggested-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Suggested-by: Jacob Keller <jacob.e.keller@intel.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
-v8:
- * clear pending queue-enable work when the PF rejects queue setup
-
-v4:
- * send one message per watchdog run, instead of polling for the reply
-   to each one with a 1s timeout, which could resend the whole config
-   after a late ACK or NACK, and could take a stale reply for the
-   awaited one (Sashiko)
- * stop sending the rest on a PF NACK, in iavf_virtchnl_completion()
-
-v2:
- * fix typo (Sashiko)
- * abort iavf_configure_queues() at error (Sashiko)
- * report send and poll failures with dev_err(), they are not
-   recoverable here (me)
- * cast via uintptr_t in iavf_match_vc_op_cb(), for clang W=1
-   -Wpointer-to-enum-cast
- * commit message: the limit is the number of queue pairs that fit
-   into a single virtchnl message (62), not 31
- * commit message: describe the switch to a synchronous op (Sashiko)
- * stop at PF NACK (Sashiko)
- * on timeout keep current_op and IAVF_FLAG_AQ_CONFIGURE_QUEUES set
-   until the late reply arrives, instead of resending right away;
-   clear both on other errors (no retry) (Sashiko)
- * fix dev_err() continuation alignment (Sashiko)
----
- drivers/net/ethernet/intel/iavf/iavf.h        |  2 ++
- drivers/net/ethernet/intel/iavf/iavf_main.c   |  1 +
- .../net/ethernet/intel/iavf/iavf_virtchnl.c   | 26 ++++++++++++++-----
- 3 files changed, 23 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/iavf/iavf.h          |  3 ++-
+ drivers/net/ethernet/intel/iavf/iavf_main.c     |  2 +-
+ drivers/net/ethernet/intel/iavf/iavf_virtchnl.c | 10 +++++-----
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/iavf/iavf.h b/drivers/net/ethernet/intel/iavf/iavf.h
-index d174202bcd79..aac942ffae43 100644
+index aac942ffae43..6af196467c5d 100644
 --- a/drivers/net/ethernet/intel/iavf/iavf.h
 +++ b/drivers/net/ethernet/intel/iavf/iavf.h
-@@ -269,6 +269,8 @@ struct iavf_adapter {
- 	u8 rxdid;
- 	int num_active_queues;
- 	int num_req_queues;
-+	/* queue pairs sent so far, for ops that take more than one message */
-+	int cfg_qps_sent;
+@@ -87,7 +87,8 @@ struct iavf_vsi {
+ #define IAVF_TX_DESC(R, i) (&(((struct iavf_tx_desc *)((R)->desc))[i]))
+ #define IAVF_TX_CTXTDESC(R, i) \
+ 	(&(((struct iavf_tx_context_desc *)((R)->desc))[i]))
+-#define IAVF_MAX_REQ_QUEUES 16
++/* for "old" virtchnl opcodes that accept up to 16 queues */
++#define IAVF_MAX_REQ_QUEUES_VCV1	16
  
- 	/* TX */
- 	struct iavf_ring *tx_rings;
+ #define IAVF_HKEY_ARRAY_SIZE ((IAVF_VFQF_HKEY_MAX_INDEX + 1) * 4)
+ #define IAVF_HLUT_ARRAY_SIZE ((IAVF_VFQF_HLUT_MAX_INDEX + 1) * 4)
 diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-index 945b596b5690..eb0c6922e24a 100644
+index eb0c6922e24a..1722c5052628 100644
 --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
 +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-@@ -1258,6 +1258,7 @@ static void iavf_configure(struct iavf_adapter *adapter)
+@@ -5482,7 +5482,7 @@ static int iavf_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	pci_set_master(pdev);
  
- 	iavf_configure_tx(adapter);
- 	iavf_configure_rx(adapter);
-+	adapter->cfg_qps_sent = 0;
- 	adapter->aq_required |= IAVF_FLAG_AQ_CONFIGURE_QUEUES;
- 
- 	for (i = 0; i < adapter->num_active_queues; i++) {
+ 	netdev = alloc_etherdev_mq(sizeof(struct iavf_adapter),
+-				   IAVF_MAX_REQ_QUEUES);
++				   IAVF_MAX_REQ_QUEUES_VCV1);
+ 	if (!netdev) {
+ 		err = -ENOMEM;
+ 		goto err_alloc_etherdev;
 diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-index 503ec64aa564..78fde97a39c6 100644
+index 78fde97a39c6..5e94ec652b05 100644
 --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
 +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-@@ -8,6 +8,11 @@
- #include "iavf_ptp.h"
- #include "iavf_prototype.h"
- 
-+/* how many Flex Array Member entries do fit into VC message of type *ptr */
-+#define iavf_max_vc_entries(ptr, flex_member) \
-+	((IAVF_MAX_AQ_BUF_SIZE - virtchnl_struct_size(ptr, flex_member, 1)) / \
-+	 sizeof(ptr->flex_member[0]) + 1)
-+
- /**
-  * iavf_send_pf_msg
-  * @adapter: adapter structure
-@@ -375,11 +380,12 @@ int iavf_get_vf_ptp_caps(struct iavf_adapter *adapter)
- void iavf_configure_queues(struct iavf_adapter *adapter)
+@@ -260,19 +260,19 @@ int iavf_send_vf_ptp_caps_msg(struct iavf_adapter *adapter)
+  **/
+ static void iavf_validate_num_queues(struct iavf_adapter *adapter)
  {
- 	struct virtchnl_vsi_queue_config_info *vqci;
--	int pairs = adapter->num_active_queues;
- 	struct virtchnl_queue_pair_info *vqpi;
-+	int first = adapter->cfg_qps_sent;
- 	u32 i, max_frame;
- 	u8 rx_flags = 0;
- 	size_t len;
-+	int pairs;
+-	if (adapter->vf_res->num_queue_pairs > IAVF_MAX_REQ_QUEUES) {
++	if (adapter->vf_res->num_queue_pairs > IAVF_MAX_REQ_QUEUES_VCV1) {
+ 		struct virtchnl_vsi_resource *vsi_res;
+ 		int i;
  
- 	max_frame = LIBIE_MAX_RX_FRM_LEN(adapter->rx_rings->pp->p.offset);
- 	max_frame = min_not_zero(adapter->vf_res->max_mtu, max_frame);
-@@ -391,6 +397,8 @@ void iavf_configure_queues(struct iavf_adapter *adapter)
- 		return;
+ 		dev_info(&adapter->pdev->dev, "Received %d queues, but can only have a max of %d\n",
+ 			 adapter->vf_res->num_queue_pairs,
+-			 IAVF_MAX_REQ_QUEUES);
++			 IAVF_MAX_REQ_QUEUES_VCV1);
+ 		dev_info(&adapter->pdev->dev, "Fixing by reducing queues to %d\n",
+-			 IAVF_MAX_REQ_QUEUES);
+-		adapter->vf_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES;
++			 IAVF_MAX_REQ_QUEUES_VCV1);
++		adapter->vf_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES_VCV1;
+ 		for (i = 0; i < adapter->vf_res->num_vsis; i++) {
+ 			vsi_res = &adapter->vf_res->vsi_res[i];
+-			vsi_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES;
++			vsi_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES_VCV1;
+ 		}
  	}
- 	adapter->current_op = VIRTCHNL_OP_CONFIG_VSI_QUEUES;
-+	pairs = min_t(int, adapter->num_active_queues - first,
-+		      iavf_max_vc_entries(vqci, qpair));
- 	len = virtchnl_struct_size(vqci, qpair, pairs);
- 	vqci = kzalloc(len, GFP_KERNEL);
- 	if (!vqci)
-@@ -402,10 +410,7 @@ void iavf_configure_queues(struct iavf_adapter *adapter)
- 	vqci->vsi_id = adapter->vsi_res->vsi_id;
- 	vqci->num_queue_pairs = pairs;
- 	vqpi = vqci->qpair;
--	/* Size check is not needed here - HW max is 16 queue pairs, and we
--	 * can fit info for 31 of them into the AQ buffer before it overflows.
--	 */
--	for (i = 0; i < pairs; i++) {
-+	for (i = first; i < first + pairs; i++) {
- 		vqpi->txq.vsi_id = vqci->vsi_id;
- 		vqpi->txq.queue_id = i;
- 		vqpi->txq.ring_len = adapter->tx_rings[i].count;
-@@ -425,7 +430,9 @@ void iavf_configure_queues(struct iavf_adapter *adapter)
- 		vqpi++;
- 	}
- 
--	adapter->aq_required &= ~IAVF_FLAG_AQ_CONFIGURE_QUEUES;
-+	adapter->cfg_qps_sent += pairs;
-+	if (adapter->cfg_qps_sent == adapter->num_active_queues)
-+		adapter->aq_required &= ~IAVF_FLAG_AQ_CONFIGURE_QUEUES;
- 	iavf_send_pf_msg(adapter, VIRTCHNL_OP_CONFIG_VSI_QUEUES,
- 			 (u8 *)vqci, len);
- 	kfree(vqci);
-@@ -2553,6 +2560,13 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
- 			dev_warn(&adapter->pdev->dev, "Failed to Config Queue BW, error %s\n",
- 				 iavf_stat_str(&adapter->hw, v_retval));
- 			break;
-+		case VIRTCHNL_OP_CONFIG_VSI_QUEUES:
-+			dev_err(&adapter->pdev->dev, "Failed to configure queues, error %s\n",
-+				iavf_stat_str(&adapter->hw, v_retval));
-+			/* don't send the remaining queue pairs */
-+			adapter->aq_required &= ~(IAVF_FLAG_AQ_CONFIGURE_QUEUES |
-+						   IAVF_FLAG_AQ_ENABLE_QUEUES);
-+			break;
- 		default:
- 			dev_err(&adapter->pdev->dev, "PF returned error %d (%s) to our request %d\n",
- 				v_retval, iavf_stat_str(&adapter->hw, v_retval),
+ }
 -- 
 2.51.1
 
