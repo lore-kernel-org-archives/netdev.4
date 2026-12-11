@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965216;
-	b=1ecbSxdYQ2+pVvyb+YQL9X+472JtLRfYtVqenGcam7hEtu4xwZP0GudN3tV7GpFyIXiv
-	 tyrNQt/+cWYUDMsT/UK44fXfNI31Dg3U6oEz0OSIQQhkxNWLlJJ54NQXUZLL1w/3pvzNG
-	 0sgXLJ0DjqmcdndsREtQOs+lqg13zGXWhfIjSzxVWnIxL4hr7r7qDKn0WGR+6EY4LZXeT
-	 Jk67vBKkWssxGg+rLutNjqqoLhqzExNYo20g7WAV3bGvkLMhRC9vkf4E/yN8eIQp1F94G
-	 uyvqsNABX7AHQ9tzZTDlNBBE/e/Hb7ORmjm3Hy3Dqx+6W7dRt9Ln6P+Xkxb7rwhRNNA==
+	t=1796965223;
+	b=BtjDk+eciauSlqpFYQnscnGe9bo63eR9tTmeY2AQbbzkXo9yMIXvO0M5WtTjnuy4t7b9
+	 lmu6786aYgnqvU6RiuzgEw4zGo/XOTBidih1qlyVpDcJIMwbXzzoZDHwzzOKNbP+iRnNU
+	 67uljVR0eMpGXkpH6fQKGUHACBqinpl2FbdzsyNlMkXkkPStoMHXfznD3Eo0vWyQF0rzR
+	 LA99MK+Rbh/CUnvd9Dal58xEAoKbXJ/zoHzKHLEOgxtAnK28ZEb5hBhC+vVFUe/0Es+rd
+	 30E7Ec1ZlWk65BE2/8qllEytZ/WdoLxxybl4A1OkZTNq6J80Vk/UlhW2Eznv4p56Cdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965223;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=bBLVpAT4SXGBY8UV0dEQfJFBGYTQiup+BJdIrhZjWFA=;
-	b=Me4mhfsuQMoHF8FlBmGJnqd42HiibhBWFnGjelfC+AJ3GSWPic1/P+zJjAqffC56C2KM
-	 Sz0eViqp0s1fxQqxBv6/2yK6ky4yZIbClyvgo70zR2wYBtc2iqLezrZS5Lf+pWfZ6Y2CM
-	 kj2dUrq4NaHenMjrwk3HFKtG6thf7E3bmgoTuNP+j7cLOXbIoySsFyAw2aaKcE3+zoHNO
-	 d4Akw6kuCQq88QMmUo50d0a6bTTL3B164ICEBEeTO6nK3Mul86Su3t0E9NQhJA6PVY7gA
-	 zWT1WjJSt6Eq01YEZQwTnHupSRbTrSuOCaMmSJrQ6qPGLX84Vf0lleC7DFiydiybq0w==
+	bh=kWLNaYsyLeCNkOFzxigfL636GJd8jaw/mUO73+lOOys=;
+	b=sfCES4PXxvj8PnvT+qoeaS9DW1z8ApLFMLAA7gyVZ6PRz3hFAa2WPXE1QLLqnrTTYIIj
+	 X8/rmfryzTnefyiq3ZxQMAKe5iDeDlciKs0jhQixGEUaPcCisCJhdtDRRB9pLeu4dDz+J
+	 QZcFN2YXSPjL9xUDJdOr3ezlASATHm7xUO+0rvtV2SVve0V2tl4FLieUsBq9ZtjNgC3Dd
+	 v8z8k8XdcTnl8goiQSSvMLn38cEV8d8gKhcVMZginXGtlmpQ5v1xb1YpjAW+bdhZXFMKC
+	 Ey6tT+wL0yLh/oiA1Equj9KBmu9/tE6ob9m19HF9TqkQ9nW2+QRfPAuD417rWmM0A7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUMXqm6N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ljgmag8C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C892960A2609;
-	Fri, 11 Dec 2026 05:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0788A60A2626;
+	Fri, 11 Dec 2026 05:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUMXqm6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A04FA1F00A18;
-	Fri, 11 Dec 2026 05:00:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ljgmag8C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9761F00A07;
+	Fri, 11 Dec 2026 05:00:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965216;
-	bh=bBLVpAT4SXGBY8UV0dEQfJFBGYTQiup+BJdIrhZjWFA=;
+	s=k20260515; t=1796965222;
+	bh=kWLNaYsyLeCNkOFzxigfL636GJd8jaw/mUO73+lOOys=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oUMXqm6N86lJBO1t/Npb9hS75gwNgmsXp6j+acZXKAlk1JW8TSMUzA1i32L5IHZzI
-	 XxLpGE9/IQChZBZ5+rqqnLQEm3TyVRiePcfY13BPZSe03oZP8389PWpfIE/+oYjdIl
-	 kyMuDLC1EWoC9v88fDpnlLaIed4aWa6VsK6VAYuQUKoKCTCXwG0um8wUhd1g8bwNnn
-	 p1Pmgpq5VRMuln4DWdKYW3sEso/qjQtxwcu9QmhnoBUfLZS8sBxDVmmHuNck+1MCEr
-	 Zpl5EsJdOn9WC4Mr8kHMj26AGJsabA7Wna8/pb/fHjP60WuXr8sp5CTqYKteyK62a9
-	 uPHysC+7ZTrWQ==
+	b=Ljgmag8CdgMb0wO15+EQBi7uCxT+dxyITQyd0xjPbQeTMvUWhTJKqGkxEPKyk48aO
+	 cIQjxK9rjv7DxT2UleSEUSjY7Y3de6e8v9V6zEBv41U8Qp7YMVAS3PS7a6A1cylF59
+	 aWoILkg4HEcvxcJpmqPRIy3GHWc3SPNcXuILuB4EjJBk51YOHTA8FaCwO1ATEFkfxN
+	 cm6m81fvGGK1M8SLcapY9jYRa4PmUi98P6m7OPOpBwrdm95nZP+Afb2iOmAA0qfiMq
+	 QKUd7tSj2ScsS0kKNKWw0JVwnU3u8NdwrvvVMz3y2dOQ+soL22bFTvuq4d3250lIQ8
+	 iKQ6YTdtJ0T2A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B333800449;
-	Fri, 11 Dec 2026 05:00:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D053800449;
+	Fri, 11 Dec 2026 05:00:22 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net/mlx5: LAG,
- allocate an ldev for single-port SD functions
+Subject: Re: [PATCH net] net: ethernet: ti: am65-cpsw: check the ALE context
+ allocation
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179696521522.4077431.15321413939883165877.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 05:00:15 +0000
-References: <20261206184052.890869-1-tariqt@nvidia.com>
-In-Reply-To: <20261206184052.890869-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
- ohartoov@nvidia.com, saeedm@nvidia.com, shayd@nvidia.com
+ <179696522115.4077431.11844666660411795414.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:21 +0000
+References: <20261204-am65-ale-context-nomem-v1-1-da25799409c5@amperfied.com>
+In-Reply-To: <20261204-am65-ale-context-nomem-v1-1-da25799409c5@amperfied.com>
+To: Manuel Janocha <manuel.janocha@amperfied.com>
+Cc: s-vadapalli@ti.com, rogerq@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ vigneshr@ti.com, linux-omap@vger.kernel.org, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 6 Dec 2026 20:40:52 +0200 you wrote:
-> From: Shay Drory <shayd@nvidia.com>
+On Fri, 04 Dec 2026 13:21:43 +0000 you wrote:
+> From: Manuel Janocha <manuel.janocha@amperfied.com>
 > 
-> A single-port Socket-Direct board (BF4 Lilly) has two ECPFs, one per
-> PCIe link, but only one uplink. The SD group still needs its software
-> shared FDB, so the FW-silent ECPF can reach the wire and its
-> representors can load. That FDB is built in the primary's ldev, but
-> the LAG layer only accepts functions with at least two LAG ports, so
-> the primary never gets one and the group stays without a shared FDB.
+> am65_cpsw_nuss_probe() allocates the buffer for the ALE table that
+> suspend saves and resume restores, but does not check the result. If
+> the allocation fails, probe succeeds and the next system suspend
+> writes the ALE table through a NULL pointer in cpsw_ale_dump(), and
+> resume reads it back through the same pointer in cpsw_ale_restore().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net/mlx5: LAG, allocate an ldev for single-port SD functions
-    https://git.kernel.org/netdev/net-next/c/cc26aa644aff
+  - [net] net: ethernet: ti: am65-cpsw: check the ALE context allocation
+    https://git.kernel.org/netdev/net-next/c/8065d6f14712
 
 You are awesome, thank you!
 -- 
