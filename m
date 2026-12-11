@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.64
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969617;
-	b=SABNT/vc8BpRuhdQkCwe54Z6HdfZiGMfDVw1Ifxtf+guFaSBQ9k9pHj/Z1+v6W1EdU2D
-	 onpi75GO2Y58h69mxVZhvfHsLTPTFD7jjWk0GH4cNzalLWMbG4MRJVTYZ1N+yorGzmK/1
-	 OelVx1iQ2C7Uex+RVMiM1JMQMHYohLE8weFlUGNtlEOcnf648nF0dGgmg1M+9Spq7qRTs
-	 7KILTL6PVpDC4lkEmwF4XidRLq1G5LQ9n1AGWC/nsZri+VMQQnmv5QtR2yy39ZY6KFkXw
-	 CFkBLZud6JbJ98qvCsTsveLQT9a7QGuBj47S0Qo1+KIdJWIaNz1dSl7gMPSRjJIXLLA==
+	t=1796969623;
+	b=EbdM4KJX9Mfx3Z+8ghNBWRVHILOAVe38+D0vXkcEpidRftmh/3+mQrZ989zQGsAxa0cx
+	 e9MwdjU8sLQ01H9QRAODa+7e4jgVXdIm5YIeOUE+WtqnodZMuiT3CCXrxK6SlwFAasku9
+	 YtLcoVC94MhcNLdye12Gpz9tGLSKYjXS60f6sTRpt5tVd8sbUuCXW8uMlZWO/3fHUjy23
+	 69aqkr/44ObzYR6g6IzYNIyJCY7vnf5teni1UJ7uW4Ur0sUhHHjMA1ak7i783YzcuKhuZ
+	 AuSvVh9vG2mkpcws0hWTGlqkFu5bLziKpQ3865IOdnUceaNgnebUnCyaClh85DNRcVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969623;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -25,52 +25,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2stJUxYS95lqB7RvA00Oh/CHOhFOUepaeJPU+50UHPg=;
-	b=no875fS9azA7eMQww5WUDsJSqltuGN/Z/laDIQS7eHdbiEH33h+SSKHKXi4HR+7vQGbQ
-	 bakIKxpMCUphHniwHpzLsWai/AXk07kz8FuT1+QqMVsbkcP4qakP25IwzBmRbTcQW/nma
-	 9dByV612UHMSWixvEptwBC4CBL2WJXeL5q+XeCkIObW/Li+j/JXt8S09A+MY9AUnCXl09
-	 v0wvlwlUFYjpSvv37vNx3UfIqHbX9vuTelCMhT9ndFNkg4Pm/1B9f6DN9k5Ko2agubtpx
-	 pYhi+qjhLP/Ra3v4gWtHTDGrbi3WTMN/zytT7lY4mdjYnBKvBd3qzdv61RnYkvJCPZA==
+	bh=xzxyuM6Xix+7bW3sC975mKJH27FWlaUebBjz37UCVZU=;
+	b=uQhTy4e0ziyEhacrdMaavwhLUALD09Mbo7a4acuC9oagBK1BvCuoo0kfKAYeS8GtFN1g
+	 v2CeR6bez6fGB8cG+ZL5oeb8gVyxJNY1kP3d7I82DhvtG3rCWJUpfykwgw+bix7H/vvp/
+	 YFtxSDAjDH8a26wTdrCZ7/gneemfR0Fz+Ic/lSec69Zs4b8WFivLU+mXH/yLmLy0Hsf/p
+	 1Ujbcr/OtXb6B7ACfs45Ns/neRq6Px2uM3PceCfoHFeKVskamyQMicQRVlx2f3BqIsXP9
+	 9fsJwq2TqBgGfa9F5EgmxIgzuvRllpUxNBF1wfa6QTQc1HHfxSGPVCQI3fH5JgE87KQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Qr1BRRcm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.64
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010064.outbound.protection.outlook.com [52.101.84.64])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CgfAkpSA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.46
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011046.outbound.protection.outlook.com [52.101.70.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40B7606A338
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40B7606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C922606A68F
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C922606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Qr1BRRcm
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CgfAkpSA
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=woo1vgrLpcMpv7QzE+j+q0+HUoLSsttANcBgNi6KVPS3rh2G9nwL40ON39Jo8uQb97OZi+nVj1mUyGGSmDzsAeox2goZ2E5iBRTmwUpraDKoO96mo5j/iSt8djQ5coDawn/9bjaHOwlafoCMYwW7TosMt44RloGvEqqkx4jSbbZCguTw53oslb+fovTQbagJmF4LJi50m7NuoUhlX9LToHRe/S9RTzQPIHic7NRqCKagUdWm8BPZ1/qRbIskDVUOhF0HglStNkjaa35DmqILL07yl3cf1f2SnB9r1x3h6pMslwuIUHn6ELnEj/JHXAVRYtY0kD3jURXc4LP/6W70fA==
+ b=YK3xrzGUnqFHtL4mBWzpHJgLjTP5AMrkXcpeTFYWodSCxoodEDoX8f9BwqCR1cBcZiLTj0W6i1qsDHVq17d+aKB/hXg/SI7uBfvAqrQtm9phqwSAgjTg7cnRJGdeNmUdQ1c3RBh6EFV4PPoNEqLqCKutqNZN5yTK5dMlGvin7i7DD1ADQkIuqLyzRCW04EJS9iOd4VzkK+nwH0hEc5GrCaiXHD9fED0yqWqNWMx+/ZiJehpo3koCYDFaqsdDmu3/aRuaUukzRcJPMm/qqn3jgA9hMF0oW9+NUs6+UyrSAA4OTJe7K0N+XBUVfvD48jjrddiiwfI/Ncu5auklvEZ//A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2stJUxYS95lqB7RvA00Oh/CHOhFOUepaeJPU+50UHPg=;
- b=RAOhK66Ua0yYz309X8QAEEAj4iE+sCcG/IMjrPYGs3wJvZ7emr0ZtlG6KuvzCZCvWr3kWNV+khO5dVCdvfb8b/32Ime66JD2WWa0WiJ3EKbOQgpjmvdCq1fk58fJgBjMviVA6fOtuAdEk1gyFsMfEJqO1Di6OqXdncCv+ZUPXTHhntm5ss+s1SmaEsecOK5rQeGu+dNaL+Z8NP/hbbB5KfYNbblRK2n3hbP30QtiQ/HH803KGdYa3jP+clZ7ExGL65COLxXlfPV0rZOvyB/79JGRc1b/aymnFx9JJOY6vcvRhq0Hfehyf19HZPcK8J90lHbGSwYPyS8nrK0DThNIig==
+ bh=xzxyuM6Xix+7bW3sC975mKJH27FWlaUebBjz37UCVZU=;
+ b=kTgHPV19I6x2rfmPaawAfIYXxfKxJVeuYA3ANBqe3Dz7ApKwxr0MOdPRHpDNAPKOYCgabc9VPwGbYcXW2dn7xsjaVZ75OYMdB3hJfzwIgrc1+//SbyBa7G9jN479XwOS0Ek+2+k7ohO81WDbujVtIpp8bcc2UF3NAcOAIsgjlksru4POuDqzr/cTTJc9ypQIX6OurcDNlRYNMu16FPWp8HNeETv1RBNDUwjix3BUiXXJLYLddMprAp0bsWKKFWYyE0qLz1rzu5qn3u58m1No6B7Oc3zzjrdiR798AlNxcLdUHQOXzx872lrYxk3n/FxKbnBywadVOOR99OEfftwCRA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2stJUxYS95lqB7RvA00Oh/CHOhFOUepaeJPU+50UHPg=;
- b=Qr1BRRcmG4PKifS42Z82uM52cxY0OZdh7z3Vf9BxVJzvaEwbvBX7istF0ZP+xq97heYy+bG+p248Yx51Y8HnGlDwFEE9dX9cY9Jc89aBa1HZt2CLj6PJxkg/YoOFR+qHSP/mDZiKyrEO1hnpL9q5+xwqOu0v06Uy73500gW+IDTZUZSjxtBrhW0o25RhppeGcwcd/SRWkX/Ao4DseaonQ5k7TvZRMXu2hjF9cgjxJwgW2Pca/s+u9wGVdkaNvg7wAZonW1ro5K0l9narNU+9OJ1VhNUpZvtbUs6O3HixPQn5iZRXiZ5VJ+ab/HLObLb/+xel1XsUYMFw/PieTmoLJw==
+ bh=xzxyuM6Xix+7bW3sC975mKJH27FWlaUebBjz37UCVZU=;
+ b=CgfAkpSA6TC+bQDRdSwPGssNhoCMeRi3FDknZT60tnYSWToSY66HHz/0BmTHYcyqbfMIIvQLKgiNiVeGRxc+on2dIcv2Jw0lwgUFVhGQnXwEF3goF209Z1oT1t4XK47EGK182dMR0nopnpWbuNEFkqUfx1jXXJHgdyEWoHNDG8gRbFVbUwaqMc9dcAoP5dbOhV0/66X+ZWLlF7ciP4L69HB5RDsdXMKpaoeO+9Pxt/9s7/46MwUrBNDSqRGx/1C0cJumIJ1YjFe8lvs+sxERDhOhe6GTFzO+aj8nLQPYMm0glsEVnNkY1JMBCU8c9eH0Q7m0H2ZWjAKpFNGc9Gg0ew==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by GVXPR04MB10780.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 06:13:30 +0000
+ by BR2PR04MB363639.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 06:13:36 +0000
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 06:13:30 +0000
+ 06:13:36 +0000
 From: wei.fang@oss.nxp.com
 To: xiaoning.wang@nxp.com,
 	claudiu.manoil@nxp.com,
@@ -89,16 +89,17 @@ Cc: wei.fang@nxp.com,
 	netdev@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 net-next 04/14] net: enetc: decouple FDBT logical config from hardware wire format
-Date: Fri, 11 Dec 2026 14:18:06 +0800
-Message-Id: <20261211061817.597311-5-wei.fang@oss.nxp.com>
+Subject: [PATCH v3 net-next 05/14] net: enetc: decouple VFT logical config from hardware wire format
+Date: Fri, 11 Dec 2026 14:18:07 +0800
+Message-Id: <20261211061817.597311-6-wei.fang@oss.nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211061817.597311-1-wei.fang@oss.nxp.com>
 References: <20261211061817.597311-1-wei.fang@oss.nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SG2P153CA0019.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::6)
- To VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+X-ClientProxiedBy: SG2PR04CA0201.apcprd04.prod.outlook.com
+ (2603:1096:4:187::23) To VE1PR04MB7216.eurprd04.prod.outlook.com
+ (2603:10a6:800:1b0::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,356 +109,407 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|GVXPR04MB10780:EE_
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|BR2PR04MB363639:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f2769ed8-f072-4584-b213-c344f1a9419f
-request-id: 9b210254-feb6-4573-9cb0-08df574de092
-X-MS-Office365-Filtering-Correlation-Id: 9b210254-feb6-4573-9cb0-08df574de092
+client-request-id: 8888d1cc-3fb7-4660-aaf1-ba365279a5e0
+request-id: 412cae56-3805-4898-8376-08df574de3fe
+X-MS-Office365-Filtering-Correlation-Id: 412cae56-3805-4898-8376-08df574de3fe
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|19092799006|23010399003|366016|7416014|11063799006|6133799003|261009223027099003|3023799007|10067099003|921020|22082099003|18002099003|261026130827099003|261022113327099003|261028144727099003|261021121427099003|261021123027099003|56012099006|261102123227099003|261021135927099003|261102130727099003|261026140227099003|261026135527099003|261022115727099003|261022105027099003|261026121527099003|261022075727099003|261021130227099003|261021133027099003;
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|6133799003|22082099003|18002099003|921020|261022105027099003|261026121527099003|10067099003|261022113327099003|261028144727099003|261021121427099003|261021123027099003|261022075727099003|261102123227099003|261009223027099003|261102130727099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	oPp4YUDIARwolc2/SJxSr/SEbGaEbakrz7IE2PwtGxst4tFUhEMoxVwM4REHCwOffja8AGo+QO8/HqmtsCuiDhPUW0Wno0M7TB16EWzvLHJIZxt/3ZUjkghTULhlm7x8Dc8WgqbZMrwnYjen6gF0E0jPpGPjujZV581FI4vSW8Kmo2NukitpgNY0UbY3X88T5vcNxX+NghF5q5mQGrRxB5bJPPuVj/nx1XGI28lGT1YE0IzMB++ZfyNOzSY5z7R7x1LcgKDcWCL6uZAbJxz/F5lVOBCl6wEihwwi4axT9au7JALAyDsAIxA/k9zHp/DnMDAMNkq52jVIXjDyA7+ObhTMlYQaX40NQlmuJG2sSAr0hMcmeamtHwBPy5Hhgt0NsukgG20rRbZLa1AiNDULIXVizUOSA3/uC6mSc5ShS+A+ooYicwksLnaGVcbBi0pTlSFODHt6KnPo46YIH0YSAk6Z3tfkHooafPt/AN/b+xKrrXgbcuF4kgiImWMtB6t93og5py6E4T/NZ+KgU5pbMjZ+EdAfWmaSVgmYNOGd9T4kOqkZofLaHxcCjD6DEwYWFkvNRcSmEfll3rDolRuSBwpcaY3f7a08/B7boUYqSXao2aRHg6lQMM4YxjblX4SVEkJ3fpAbncFSD/Py+fXGOpO9GZ3Gqjx21JHR5nsONeHHkr3aGEiSfuSkJd3YmulLibAjfW8VYs/foYuRfMfzzQ==
+	IreE0CYh8lc6pt2c6x69jUdTz8wNkglBEHkCueczAycbdpBHgZt5xNnjYOigoKGMNymGIVwdFkBFmdyaDBLzdACEQTlW2KD4wX+9knmZXlVIsrAHn2wDgv7Wgn3S2uKqmU3w/j2mt+KFgN2jaAHiWthWaQYQtkhzqCKtAxEhuJHdPUL/qSNTLazprkDZvqIbnaxWL5mwTJp0Cke2AEbtlYGgtXp9BUOktp2rEmhvShJrW1ITCq1WEWkrcfd8M4kEizVmRLi0I6MsD5FtvAT96OLVEq7xEppm0BVPK5QHgmpxjP7i9Qr6bHnK0iYzy2LFNKM6K+bCL9hSOx7tsjHq4R2nnJhx9OyJrIG8KfuM5f1S2o1alHhY+dkQhyQ94zkIpqVioPLkLYel4PIUmp1HLQmr0YZecn/jjhNwEi6a7ow65MRHkjFA9cDqQkO/NXdxam0UXjEUcwRRhVdH3sULh5F8xYRBtV7igoiRFFmQz0SH85GieXurVzJe4D2I0egxfceE0kRoCQs0qAx8Eszh7m9pYMIwjC/64MTfgoDQJncevVx/T/MM8JAxTFcycxvC3GeNhuVa0uEudu3WDd4DQHuEi5zWmev2sz2XzPFiFZTuI7kmg1bFkZ/s9347zg7IZd62HJ2aiVngU1GblGfVrGZJEPP9a9MD2qSzuuYFdRyySSgeXVyVyqTylTzHEXRkUlRSEtMiYkW4rnWQW0kF4A==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(19092799006)(23010399003)(366016)(7416014)(11063799006)(6133799003)(261009223027099003)(3023799007)(10067099003)(921020)(22082099003)(18002099003)(261026130827099003)(261022113327099003)(261028144727099003)(261021121427099003)(261021123027099003)(56012099006)(261102123227099003)(261021135927099003)(261102130727099003)(261026140227099003)(261026135527099003)(261022115727099003)(261022105027099003)(261026121527099003)(261022075727099003)(261021130227099003)(261021133027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(921020)(261022105027099003)(261026121527099003)(10067099003)(261022113327099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022075727099003)(261102123227099003)(261009223027099003)(261102130727099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?umjtc6Q/qdCmeVzaSS2QvQapn2ugF3S0EXMPtAzbc9Z3ah/xZN4i+ubenWQ5?=
- =?us-ascii?Q?m1QgReyI0nqx5QAQSWi3ZuifW7nPtYMYaueHV7a9eIioQlvfub4S0ujzreQE?=
- =?us-ascii?Q?o5VBAbNtTclgwD8Q1gukq3RE/VeayRdbGiOaIRCocPu4CNo5LUxARjfPyyR0?=
- =?us-ascii?Q?vj3921ph9RqDgSkxHoJbYrwwevG8jyKZXL8HMdmekHRCq7zCnC9QzFpdV/kq?=
- =?us-ascii?Q?xfmvJHxDDEn/YG25A2Jaa3+BQ6XYY/QbRxF1eKqvitH15ld0eT9I8tUgJrB9?=
- =?us-ascii?Q?A+5XLwffq3Qj7ncaGtYnwMn271ZIYhpKtGNOPHJdiXv2Vh61NfqIvTVSCQuV?=
- =?us-ascii?Q?sP1sDgZIZZrdp6ProDTEOmIRfmTe4AR03W9NJ0hr1d0rPaXXpIWtBNlYc00d?=
- =?us-ascii?Q?Ys27qQ1jfZx95yxodBPJGbwWS8gj+KyDkSEmFqT/G+BurfGNBak3GTYdYlrM?=
- =?us-ascii?Q?+SK8OKnWrj0iNB3MYuGo44w0WHCQsSjRMPr/8PbEIIvNzsR7kCPk6G2Ju1pE?=
- =?us-ascii?Q?EInbFKOxnkrlmczYd4wF2omZO2rKfVkeG/Xjyjz2CS2yrOJ8xQAfMpLWrS6Q?=
- =?us-ascii?Q?tiM9aPc40MA5mDsQs9YU2wJPuIeGAZTwsyTsTbH/FCkr7Sg+gNsJRvr76BVw?=
- =?us-ascii?Q?IS8g7sBirDgKtdeYifdDXPzwR3VvYRM3Bkt7yWcufSi/uQ9o6K/CI0XnZujD?=
- =?us-ascii?Q?mYGnkLh1LsU/UC4M3m3DKN17rj3IsgxwXau7j0ciFwnt+7EUt499T78cRqp8?=
- =?us-ascii?Q?YkZS9wjXEa7C4wdMHkKwmqFjCKCO6e7rjZ0wy6vDLsj1fvK5bNg1pXlBrNoD?=
- =?us-ascii?Q?Vc76dk4xnBYHlNnwcf4REaraS8qH5chtiAi1sm7K4loaYlg2/fGevylHI2hm?=
- =?us-ascii?Q?07wpF2pV+VB04GvS03LOE6+c0odUWeOUrr4GziHU9epAZOR7fEZJOWcK/AuC?=
- =?us-ascii?Q?vn5BfCvIFVj5l2SPgkArAPXgASiGTkIMkuHREWYIAhCDgFOaJeikpCwwFQaW?=
- =?us-ascii?Q?ASWu2Gqn/yYBxkM7pXsZLi5vbl3Xl8KyNa1n9Bd+h48hcFJwwx3a3qc4sI8y?=
- =?us-ascii?Q?1DrLiWy6bM0hiwaiQFSAFflyur8ByrxFDut3aM+rmbfuk/glYIZqr9gtZb3H?=
- =?us-ascii?Q?S1wNS4e3BJEVK47ABDGN68fpfGC2+IYC0RBjUfX27TFxQoAAAbCTUYTFh6ws?=
- =?us-ascii?Q?MEUF0ay3kwJysanjwEE1PRoW6h3nP9pCwl+6zUONjcyDezXYFZ3H5OnG+5vR?=
- =?us-ascii?Q?nxGiJK5LUP502rWmeax788QHvzthOCFva8E6OBs15dfSfbiZSDNdTpC/g13W?=
- =?us-ascii?Q?vc/fzbx5KBYPMPGbUAYWMZnnK8DS4G99GW+GV39DSN5qUlukpj5AmC0TogdP?=
- =?us-ascii?Q?rpJ3bBR9FuUNNvGQU7XkLlxvlDjKBbvbVXNO2NHAIVuycAEtaOThmxYlc6CF?=
- =?us-ascii?Q?ys8LUcxoAkT2Ljm4fpBn32fp0SbJEKa/8X5PlsGDCKnLRo/1uE4vjKigKVAI?=
- =?us-ascii?Q?Cm8LVOy251QRGggXoj3Z5gvVCqHDE2yaRLfuxZGqDCn89ptwG3KOql+mUpwB?=
- =?us-ascii?Q?0SkdxaHhHZCSgh1SLqubE7hcgI866Wr2n6hnyIPF17w8xKrW+JWuPCvyn0Tt?=
- =?us-ascii?Q?T8ij/koZFLB7779M6qL2r9rmtuProctQ6r5uy5O54IBXfTzRHEjBxCyxHQB5?=
- =?us-ascii?Q?MUrnz+txA+/MjYbSlNmU7MYIFDZmBVRylDfo4or909QhNemqLE2CvZ93eoDC?=
- =?us-ascii?Q?3dhDxZthuQU0I9lygF4HQ3Ld32CIo2p/eS0597F2rsHASXhd8jRF?=
+	=?us-ascii?Q?CPEvsM22NFgOQ4qut4KxctNq1FFyEcWTBZzxuSd65ipg5elL1HPHpv8v8HXf?=
+ =?us-ascii?Q?FxWAb2G9L5oCOE+wwvsg+ykwEwRdfV4yd0Zh5lGDy6KmQMd6qmHTwiHv3e3o?=
+ =?us-ascii?Q?dA6IQeY4Yw5Yco3fZ0Ei1N4Se3ACxSxZHr8pqCA+A7Zceepc0cXe8bKs453F?=
+ =?us-ascii?Q?wze4aFey1kVTtFSMODi47r+/IZsqXc4hD6/ftFDT+k21YPLE4iatM+uk67Fd?=
+ =?us-ascii?Q?9GPEmTcYFxcrSAUWumAszEfGiZ0oH4w1AqMY+71XnRojR143Yo1sKn45lntS?=
+ =?us-ascii?Q?GTyKEo9MwYjRm+Ij9FrKceq0sG5TwPruZbHjyfsBILC50uWIXLCYwiQcYSmX?=
+ =?us-ascii?Q?PWokWJIBkomW6E6cKXWJhKcLUTGLJ046CX8TLAocUYo9Kuh5NMGUSKP+ygjF?=
+ =?us-ascii?Q?idjEz28JPLbfITKFypNFxsHKtR15gnvuqESjxXglPw7LIEF//i/Dimg28dku?=
+ =?us-ascii?Q?cSVJQ728ImLHVy54Gz2Qns4AonUZI6C69eP5TeyJk+Wxeh1DA9qgLwt7wN6K?=
+ =?us-ascii?Q?DACvRWNHu9uRFAn+cE+bvB3cbVdu7qplSougIFmRShrnt4dGnQdmmE5rICmk?=
+ =?us-ascii?Q?T5yZSb+jhmE1V+9asHOXWhV6LwXjY5BiElCXY+NUxzBdZK6w/CnJNwlDRcXv?=
+ =?us-ascii?Q?izffqvhIhQT6hovA/ZD9uetzmPM+Mx08s50Cx+7NnCe172KMQTDL/i4jM3Hy?=
+ =?us-ascii?Q?O8ZL5XktHKu/Z4seIi+Bpk1ibHiETy76vTmt3LcT3OpGB7gNpGAOKd+Buhwn?=
+ =?us-ascii?Q?QvN0agmegSafqEhVCBHzKWTwABhM+Ir3dBiLmXsFXa1EJY5TdC7Ms0OUzuNH?=
+ =?us-ascii?Q?mDu4q1AqNmf1/jNAF1iwIEOetp8mzLx4CvoDsk1hTjgOjgoC8GPU97TvzMBK?=
+ =?us-ascii?Q?y00DPWfTZzJwLFFN5R9jS30LWvKvqAxU36ZBJtmU528EEbyQ3qiGCXVDzHhl?=
+ =?us-ascii?Q?19NDtt1B9ZFt/v1Q9fjsvDySScOEijBqMBdTmuxjBw6cds55mwkYiKWd2Snx?=
+ =?us-ascii?Q?6MbXN+kxop/Ws2YEXUmvhJd6n8KFKVGBvY41H57V21lf17EVB01R7CLp6sWn?=
+ =?us-ascii?Q?XWhP1gO8iKOlOeQhj2USiwZsJilC8jFeH/WZXlMSa+Y4eVwW2y/ePs73SQKG?=
+ =?us-ascii?Q?8/gNFw2hXfa9AwHmgbc2noJCp9I3tFDSdhL49t7mkIg3D/5evgu8MyMi5Ogu?=
+ =?us-ascii?Q?xiXH5NjOw7KTGyWXQKzXtNc45fLV7NOU+25HupGK987xAr8UeoynUzmZgUVc?=
+ =?us-ascii?Q?5SZyOgeEwTwknO+60+dCldSi7r6qp/SOlsgd6Vcz3BgztCuUlLd3pacyVHbp?=
+ =?us-ascii?Q?rjM+gmwF3SYewRHhObTZ20aU4X29o5jA35mL8QeQqNE3vOovqDokf9fUZaLJ?=
+ =?us-ascii?Q?fP+Bfz4BmSdmzvNbg4xWQJ/6PPMO4q1eGQebBk/nlRGXBZK6/0jQjPHwSt3T?=
+ =?us-ascii?Q?7T59kSDpvG9Ya0w7ChG5fA7BRL+LReaff62VoGNaZEQzvHwe/Q4c2Ll3td7e?=
+ =?us-ascii?Q?y+lwPn/J/ZGZFWNmh04nfLLRO2RM1LTelgcoV/SX1xN5YXN7vmgl30Rf0vpv?=
+ =?us-ascii?Q?07Mjw5EKHr+dvAY6D8WwKiJ98x2ijaTS+6g/UuzzYVmagEHeDo4g++xVJedE?=
+ =?us-ascii?Q?jf4vsz470TSx8l2rtyom1yafAYYgeX7WV12NoIHuTc9BevspNySd+7mX7lug?=
+ =?us-ascii?Q?jVhSZckIId0dZUKBWGyL25+AefNOY5/H+fvSFGgLcSFZ1zFlSb5dr/oplK2J?=
+ =?us-ascii?Q?79pqsDGOR9oeAj3Ye6vsphHot1sFsLzaKuRnx/Xiq9aNWFV5JRVw?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9b210254-feb6-4573-9cb0-08df574de092
+X-MS-Exchange-CrossTenant-Network-Message-Id: 412cae56-3805-4898-8376-08df574de3fe
 X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:13:30.2987
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:13:36.0394
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KlskNJav+v+ARW5E/cyM46ac+QebD2AsqNy7NQg7Fk5m1lYKkIB90YD4OlUF64xqoKTsr9HXnW8jbBkqNLfYI8rk4rNVNsYXTA9qTLvYMB5hFpEzESPrtXZnHHiffY4e
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10780
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8rebqg/qW644TXmTtn7BCgHaFqY/TBBCnd3uLCvuA1FvkJFhiNTphEH7zXjQObcVtnIpTxyYynPsZ9KO1MD2KmvyHYbqsy8fgrSGQx3tE/5fi2WzwLROq7bRCQt7SO+6
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2PR04MB363639
 
 From: Wei Fang <wei.fang@nxp.com>
 
-Current SoCs only implement FDBT version 0, but future versions may
+Current SoCs only implement VFT version 0, but future versions may
 extend the table with a different buffer layout and size. Today struct
-fdbt_entry_data embeds the version 0 hardware KEYE/CFGE structures
-directly, so callers must know the wire format and open-code endianness
-conversions. This interface is hard to extend: once a new version
-changes the buffer layout or size, updating the callers becomes
-cumbersome.
+vft_cfge_data is the hardware CFGE structure, so callers must know the
+wire format and open-code endianness conversions. This interface is
+hard to extend: once a new version changes the buffer layout or size,
+updating the callers becomes cumbersome.
 
-Turn struct fdbt_entry_data into a version-agnostic config using native
-CPU types, and move the wire structures into ntmp_private.h to keep them
-internal to the NTMP layer. Add a struct ntmp_tbl_ops instance holding
-the buffer sizes and pack()/unpack() callbacks, and select it via
-ntmp_get_fdbt_ops(), following the MAFT and IPFT tables.
+Add a version-agnostic struct vft_entry_data that uses native CPU types
+and also carries the VLAN ID, and move the wire structure into
+ntmp_private.h to keep it internal to the NTMP layer. Add a struct
+ntmp_tbl_ops instance holding the buffer size, pack() and unpack()
+callbacks, and select it via ntmp_get_vft_ops(), following the MAFT,
+IPFT and FDBT tables.
 
-Reshape the FDBT interface around the logical config. ntmp_fdbt_add_entry()
-and ntmp_fdbt_update_entry() now take a struct fdbt_entry_data pointer
-instead of separate keye/cfge pointers and an entry ID. Add a status
-field to the logical config to carry the RESUME_ENTRY_ID of a search, so
-ntmp_fdbt_search_port_entry() no longer needs a separate resume_entry_id
-argument and its caller resumes from entry->status.
+Reshape the VFT interface around the logical config. ntmp_vft_add_entry()
+and ntmp_vft_update_entry() now take a struct vft_entry_data pointer
+instead of a VLAN ID and a separate cfge pointer. Note that the command
+in ntmp_vft_add_entry() has been changed NTMP_CMD_AQ. This allows the
+NETC switch driver to track the ID of each entry and access thoes entries
+using the entry ID match method for future expansion.
 
-Note that some other FDBT commands still use the v0 layout directly,
-such as ntmp_fdbt_search_port_entry(), ntmp_fdbt_delete_entry(),
-ntmp_fdbt_update_activity_element(), ntmp_fdbt_delete_ageing_entries()
-and ntmp_fdbt_delete_port_dynamic_entries(). So refactor these helpers
-will be necessary if a future version that changes the hardware layouts.
+A future version can then be added within the NTMP layer by providing
+its wire structure, pack helper and ops instance. Callers may still need
+small adjustments, but they no longer deal with the wire format or
+endianness.
 
 Signed-off-by: Wei Fang <wei.fang@nxp.com>
 ---
- drivers/net/dsa/netc/netc_main.c              |  71 ++++----
- drivers/net/dsa/netc/netc_switch.h            |   4 +-
- drivers/net/ethernet/freescale/enetc/ntmp.c   | 155 ++++++++++++------
- .../ethernet/freescale/enetc/ntmp_private.h   |  15 ++
- include/linux/fsl/ntmp.h                      |  35 ++--
- 5 files changed, 167 insertions(+), 113 deletions(-)
+ drivers/net/dsa/netc/netc_main.c              |  83 +++++-------
+ drivers/net/dsa/netc/netc_switch.h            |   3 +-
+ drivers/net/ethernet/freescale/enetc/ntmp.c   | 120 ++++++++++++++----
+ .../ethernet/freescale/enetc/ntmp_private.h   |  17 +++
+ include/linux/fsl/ntmp.h                      |  25 ++--
+ 5 files changed, 161 insertions(+), 87 deletions(-)
 
 diff --git a/drivers/net/dsa/netc/netc_main.c b/drivers/net/dsa/netc/netc_main.c
-index 9529eb66571c2..9573672d65a3f 100644
+index 9573672d65a3f..ce29b586f3c13 100644
 --- a/drivers/net/dsa/netc/netc_main.c
 +++ b/drivers/net/dsa/netc/netc_main.c
-@@ -21,8 +21,8 @@ netc_lookup_fdb_entry(struct netc_switch *priv,
- 	struct netc_fdb_entry *entry;
+@@ -43,7 +43,7 @@ netc_lookup_vlan_entry(struct netc_switch *priv, u16 vid)
+ 	struct netc_vlan_entry *entry;
  
- 	hlist_for_each_entry(entry, &priv->fdb_list, node)
--		if (ether_addr_equal(entry->keye.mac_addr, addr) &&
--		    le16_to_cpu(entry->keye.fid) == vid)
-+		if (ether_addr_equal(entry->data.mac_addr, addr) &&
-+		    entry->data.fid == vid)
+ 	hlist_for_each_entry(entry, &priv->vlan_list, node)
+-		if (entry->vid == vid)
++		if (entry->data.vid == vid)
  			return entry;
  
  	return NULL;
-@@ -739,26 +739,19 @@ static int netc_port_add_fdb_entry(struct netc_port *np,
+@@ -699,18 +699,17 @@ static u32 netc_available_port_bitmap(struct netc_switch *priv)
+ 
+ static int netc_add_standalone_vlan_entry(struct netc_switch *priv)
+ {
+-	u32 bitmap_stg = VFT_STG_ID(0) | netc_available_port_bitmap(priv);
+-	struct vft_cfge_data *cfge;
+-	u16 cfg;
++	struct vft_entry_data *entry;
+ 	int err;
+ 
+-	cfge = kzalloc_obj(*cfge);
+-	if (!cfge)
++	entry = kzalloc_obj(*entry);
++	if (!entry)
+ 		return -ENOMEM;
+ 
+-	cfge->bitmap_stg = cpu_to_le32(bitmap_stg);
+-	cfge->et_eid = cpu_to_le32(NTMP_NULL_ENTRY_ID);
+-	cfge->fid = cpu_to_le16(NETC_STANDALONE_PVID);
++	entry->vid = NETC_STANDALONE_PVID;
++	entry->bitmap_stg = VFT_STG_ID(0) | netc_available_port_bitmap(priv);
++	entry->et_eid = NTMP_NULL_ENTRY_ID;
++	entry->fid = NETC_STANDALONE_PVID;
+ 
+ 	/* For standalone ports, MAC learning needs to be disabled, so frames
+ 	 * from other user ports will not be forwarded to the standalone ports,
+@@ -720,16 +719,15 @@ static int netc_add_standalone_vlan_entry(struct netc_switch *priv)
+ 	 * MFO_NO_MATCH_DISCARD, so the frames will be discarded rather than
+ 	 * flooding to other ports.
+ 	 */
+-	cfg = FIELD_PREP(VFT_MLO, MLO_DISABLE) |
+-	      FIELD_PREP(VFT_MFO, MFO_NO_MATCH_DISCARD);
+-	cfge->cfg = cpu_to_le16(cfg);
++	entry->cfg = FIELD_PREP(VFT_MLO, MLO_DISABLE) |
++		     FIELD_PREP(VFT_MFO, MFO_NO_MATCH_DISCARD);
+ 
+-	err = ntmp_vft_add_entry(&priv->ntmp, NETC_STANDALONE_PVID, cfge);
++	err = ntmp_vft_add_entry(&priv->ntmp, entry);
+ 	if (err)
+ 		dev_err(priv->dev,
+ 			"Failed to add standalone VLAN entry\n");
+ 
+-	kfree(cfge);
++	kfree(entry);
+ 
+ 	return err;
+ }
+@@ -1385,7 +1383,7 @@ static int netc_add_vlan_egress_rule(struct netc_switch *priv,
+ 	if (err)
+ 		goto clear_ett_gid;
+ 
+-	entry->cfge.et_eid = cpu_to_le32(ett_eid);
++	entry->data.et_eid = ett_eid;
+ 	entry->ect_gid = ect_gid;
+ 
+ 	return 0;
+@@ -1407,7 +1405,7 @@ static void netc_delete_vlan_egress_rule(struct netc_switch *priv,
+ 	struct ntmp_user *ntmp = &priv->ntmp;
+ 	u32 ett_eid, ett_gid;
+ 
+-	ett_eid = le32_to_cpu(entry->cfge.et_eid);
++	ett_eid = entry->data.et_eid;
+ 	if (ett_eid == NTMP_NULL_ENTRY_ID)
+ 		return;
+ 
+@@ -1427,8 +1425,8 @@ static int netc_port_update_vlan_egress_rule(struct netc_port *np,
+ {
+ 	bool untagged = !!(entry->untagged_port_bitmap & BIT(np->dp->index));
+ 	u32 num_ports = netc_num_available_ports(np->switch_priv);
+-	u32 ett_eid = le32_to_cpu(entry->cfge.et_eid);
+ 	struct netc_switch *priv = np->switch_priv;
++	u32 ett_eid = entry->data.et_eid;
+ 	u32 ect_eid = NTMP_NULL_ENTRY_ID;
+ 	int err;
+ 
+@@ -1447,7 +1445,7 @@ static int netc_port_update_vlan_egress_rule(struct netc_port *np,
+ 	if (err) {
+ 		dev_err(priv->dev,
+ 			"Failed to update VLAN %u egress rule on port %d\n",
+-			entry->vid, np->dp->index);
++			entry->data.vid, np->dp->index);
+ 		return err;
+ 	}
+ 
+@@ -1462,20 +1460,15 @@ static int netc_port_add_vlan_entry(struct netc_port *np, u16 vid,
  {
  	struct netc_switch *priv = np->switch_priv;
- 	struct netc_fdb_entry *entry;
--	struct fdbt_keye_data *keye;
--	struct fdbt_cfge_data *cfge;
- 	int port = np->dp->index;
--	u32 cfg = 0;
+ 	struct netc_vlan_entry *entry;
+-	struct vft_cfge_data *cfge;
+ 	u32 index = np->dp->index;
+-	u32 bitmap_stg;
  	int err;
+-	u16 cfg;
  
  	entry = kzalloc_obj(*entry);
  	if (!entry)
  		return -ENOMEM;
  
--	keye = &entry->keye;
--	cfge = &entry->cfge;
--	ether_addr_copy(keye->mac_addr, addr);
--	keye->fid = cpu_to_le16(vid);
+-	entry->vid = vid;
+ 	entry->ect_gid = NTMP_NULL_ENTRY_ID;
 -
--	cfge->port_bitmap = cpu_to_le32(BIT(port));
--	cfge->cfg = cpu_to_le32(cfg);
+-	bitmap_stg = BIT(index) | VFT_STG_ID(0);
++	entry->data.bitmap_stg = BIT(index) | VFT_STG_ID(0);
+ 	/* If the VID is a VLAN-unaware PVID, the CPU port needs to be
+ 	 * a member of this VLAN.
+ 	 */
+@@ -1483,18 +1476,15 @@ static int netc_port_add_vlan_entry(struct netc_port *np, u16 vid,
+ 	    vid >= NETC_VLAN_UNAWARE_PVID(priv->ds->max_num_bridges)) {
+ 		struct dsa_port *cpu_dp = np->dp->cpu_dp;
+ 
+-		bitmap_stg |= BIT(cpu_dp->index);
++		entry->data.bitmap_stg |= BIT(cpu_dp->index);
+ 	}
+ 
+-	cfg = FIELD_PREP(VFT_MLO, MLO_HW) |
+-	      FIELD_PREP(VFT_MFO, MFO_NO_MATCH_FLOOD);
+-
+-	cfge = &entry->cfge;
 -	cfge->et_eid = cpu_to_le32(NTMP_NULL_ENTRY_ID);
-+	ether_addr_copy(entry->data.mac_addr, addr);
-+	entry->data.fid = vid;
-+	entry->data.port_bitmap = BIT(port);
+-	cfge->bitmap_stg = cpu_to_le32(bitmap_stg);
+-	cfge->fid = cpu_to_le16(vid);
+-	cfge->cfg = cpu_to_le16(cfg);
+-	cfge->eta_port_bitmap = cpu_to_le32(priv->port_bitmap);
++	entry->data.vid = vid;
 +	entry->data.et_eid = NTMP_NULL_ENTRY_ID;
++	entry->data.fid = vid;
++	entry->data.cfg = FIELD_PREP(VFT_MLO, MLO_HW) |
++			  FIELD_PREP(VFT_MFO, MFO_NO_MATCH_FLOOD);
++	entry->data.eta_port_bitmap = priv->port_bitmap;
  
--	err = ntmp_fdbt_add_entry(&priv->ntmp, &entry->entry_id, keye, cfge);
-+	err = ntmp_fdbt_add_entry(&priv->ntmp, &entry->data);
+ 	if (untagged)
+ 		entry->untagged_port_bitmap = BIT(index);
+@@ -1503,7 +1493,7 @@ static int netc_port_add_vlan_entry(struct netc_port *np, u16 vid,
+ 	if (err)
+ 		goto free_vlan_entry;
+ 
+-	err = ntmp_vft_add_entry(&priv->ntmp, vid, cfge);
++	err = ntmp_vft_add_entry(&priv->ntmp, &entry->data);
  	if (err) {
- 		kfree(entry);
+ 		dev_err(priv->dev,
+ 			"Failed to add VLAN %u entry on port %d\n",
+@@ -1528,9 +1518,10 @@ static bool netc_port_vlan_egress_rule_changed(struct netc_switch *priv,
+ 					       int port, bool untagged)
+ {
+ 	bool old_untagged = !!(entry->untagged_port_bitmap & BIT(port));
++	u16 vid = entry->data.vid;
  
-@@ -775,9 +768,8 @@ static int netc_port_set_fdb_entry(struct netc_port *np,
+ 	/* VLAN-unaware VIDs have no egress rules, so return 'false' */
+-	if (entry->vid >= NETC_VLAN_UNAWARE_PVID(priv->ds->max_num_bridges))
++	if (vid >= NETC_VLAN_UNAWARE_PVID(priv->ds->max_num_bridges))
+ 		return false;
+ 
+ 	return old_untagged != untagged;
+@@ -1541,7 +1532,6 @@ static int netc_port_set_vlan_entry(struct netc_port *np, u16 vid,
  {
  	struct netc_switch *priv = np->switch_priv;
- 	struct netc_fdb_entry *entry;
--	struct fdbt_cfge_data *cfge;
+ 	struct netc_vlan_entry *entry;
+-	struct vft_cfge_data *cfge;
  	int port = np->dp->index;
--	__le32 old_port_bitmap;
-+	u32 old_port_bitmap;
+ 	bool changed;
  	int err = 0;
- 
- 	mutex_lock(&priv->fdbt_lock);
-@@ -793,24 +785,23 @@ static int netc_port_set_fdb_entry(struct netc_port *np,
- 		goto unlock_fdbt;
- 	}
- 
--	cfge = &entry->cfge;
- 	/* If the entry already exists on the port, return 0 directly */
--	if (unlikely(cfge->port_bitmap & cpu_to_le32(BIT(port))))
-+	if (unlikely(entry->data.port_bitmap & BIT(port)))
- 		goto unlock_fdbt;
- 
- 	/* If the entry already exists, but not on this port, we need to
- 	 * update the port bitmap. In general, it should only be valid
- 	 * for multicast or broadcast address.
- 	 */
--	old_port_bitmap = cfge->port_bitmap;
-+	old_port_bitmap = entry->data.port_bitmap;
- 	if (is_multicast_ether_addr(addr))
--		cfge->port_bitmap |= cpu_to_le32(BIT(port));
-+		entry->data.port_bitmap |= BIT(port);
- 	else
--		cfge->port_bitmap = cpu_to_le32(BIT(port));
-+		entry->data.port_bitmap = BIT(port);
- 
--	err = ntmp_fdbt_update_entry(&priv->ntmp, entry->entry_id, cfge);
-+	err = ntmp_fdbt_update_entry(&priv->ntmp, &entry->data);
- 	if (err) {
--		cfge->port_bitmap = old_port_bitmap;
-+		entry->data.port_bitmap = old_port_bitmap;
- 		dev_err(priv->dev, "Failed to set FDB entry on port %d\n",
- 			port);
- 	}
-@@ -827,7 +818,6 @@ static int netc_port_del_fdb_entry(struct netc_port *np,
- 	struct netc_switch *priv = np->switch_priv;
- 	struct ntmp_user *ntmp = &priv->ntmp;
- 	struct netc_fdb_entry *entry;
--	struct fdbt_cfge_data *cfge;
- 	int port = np->dp->index;
- 	int err = 0;
- 
-@@ -848,25 +838,24 @@ static int netc_port_del_fdb_entry(struct netc_port *np,
- 		 */
- 		goto unlock_fdbt;
- 
--	cfge = &entry->cfge;
--	if (unlikely(!(cfge->port_bitmap & cpu_to_le32(BIT(port)))))
-+	if (unlikely(!(entry->data.port_bitmap & BIT(port))))
- 		goto unlock_fdbt;
- 
--	if (cfge->port_bitmap != cpu_to_le32(BIT(port))) {
-+	if (entry->data.port_bitmap != BIT(port)) {
- 		/* If the entry also exists on other ports, we need to
- 		 * update the entry in the FDB table.
- 		 */
--		cfge->port_bitmap &= cpu_to_le32(~BIT(port));
--		err = ntmp_fdbt_update_entry(ntmp, entry->entry_id, cfge);
-+		entry->data.port_bitmap &= ~BIT(port);
-+		err = ntmp_fdbt_update_entry(ntmp, &entry->data);
- 		if (err) {
--			cfge->port_bitmap |= cpu_to_le32(BIT(port));
-+			entry->data.port_bitmap |= BIT(port);
- 			goto unlock_fdbt;
+@@ -1566,12 +1556,11 @@ static int netc_port_set_vlan_entry(struct netc_port *np, u16 vid,
  		}
- 	} else {
- 		/* If the entry only exists on this port, just delete
- 		 * it from the FDB table.
- 		 */
--		err = ntmp_fdbt_delete_entry(ntmp, entry->entry_id);
-+		err = ntmp_fdbt_delete_entry(ntmp, entry->data.entry_id);
- 		if (err)
- 			goto unlock_fdbt;
+ 	}
  
-@@ -1818,10 +1807,8 @@ static int netc_port_fdb_dump(struct dsa_switch *ds, int port,
- 	struct netc_switch *priv = ds->priv;
- 	u32 resume_eid = NTMP_NULL_ENTRY_ID;
- 	struct fdbt_entry_data *entry;
--	struct fdbt_keye_data *keye;
--	struct fdbt_cfge_data *cfge;
--	u32 cfg, cnt = 0;
- 	bool is_static;
-+	u32 cnt = 0;
- 	int err;
- 	u16 vid;
- 
-@@ -1829,24 +1816,22 @@ static int netc_port_fdb_dump(struct dsa_switch *ds, int port,
- 	if (!entry)
- 		return -ENOMEM;
- 
--	keye = &entry->keye;
 -	cfge = &entry->cfge;
- 	mutex_lock(&priv->fdbt_lock);
+-	if (cfge->bitmap_stg & cpu_to_le32(BIT(port)))
++	if (entry->data.bitmap_stg & BIT(port))
+ 		goto unlock_vft;
  
- 	do {
- 		memset(entry, 0, sizeof(*entry));
--		err = ntmp_fdbt_search_port_entry(&priv->ntmp, port,
--						  &resume_eid, entry);
-+		entry->status = resume_eid;
-+
-+		err = ntmp_fdbt_search_port_entry(&priv->ntmp, port, entry);
- 		if (err || entry->entry_id == NTMP_NULL_ENTRY_ID)
- 			break;
+-	cfge->bitmap_stg |= cpu_to_le32(BIT(port));
+-	err = ntmp_vft_update_entry(&priv->ntmp, vid, cfge);
++	entry->data.bitmap_stg |= BIT(port);
++	err = ntmp_vft_update_entry(&priv->ntmp, &entry->data);
+ 	if (err) {
+ 		dev_err(priv->dev,
+ 			"Failed to update VLAN %u entry on port %d\n",
+@@ -1585,7 +1574,7 @@ static int netc_port_set_vlan_entry(struct netc_port *np, u16 vid,
+ 	return 0;
  
--		cfg = le32_to_cpu(cfge->cfg);
--		is_static = (cfg & FDBT_DYNAMIC) ? false : true;
--		vid = le16_to_cpu(keye->fid);
-+		is_static = (entry->cfg & FDBT_DYNAMIC) ? false : true;
-+		vid = entry->fid;
- 		if (vid >= NETC_VLAN_UNAWARE_PVID(ds->max_num_bridges))
- 			vid = 0;
+ restore_bitmap_stg:
+-	cfge->bitmap_stg &= cpu_to_le32(~BIT(port));
++	entry->data.bitmap_stg &= ~BIT(port);
+ 	if (changed) {
+ 		entry->untagged_port_bitmap ^= BIT(port);
+ 		/* Recover the corresponding ETT entry. It doesn't matter
+@@ -1606,7 +1595,6 @@ static int netc_port_del_vlan_entry(struct netc_port *np, u16 vid)
+ {
+ 	struct netc_switch *priv = np->switch_priv;
+ 	struct netc_vlan_entry *entry;
+-	struct vft_cfge_data *cfge;
+ 	int port = np->dp->index;
+ 	u32 vlan_port_bitmap;
+ 	int err = 0;
+@@ -1617,9 +1605,8 @@ static int netc_port_del_vlan_entry(struct netc_port *np, u16 vid)
+ 	if (!entry)
+ 		goto unlock_vft;
  
--		err = cb(keye->mac_addr, vid, is_static, data);
-+		err = cb(entry->mac_addr, vid, is_static, data);
- 		if (err)
- 			break;
+-	cfge = &entry->cfge;
+ 	vlan_port_bitmap = FIELD_GET(VFT_PORT_MEMBERSHIP,
+-				     le32_to_cpu(cfge->bitmap_stg));
++				     entry->data.bitmap_stg);
+ 	/* If the VID is a VLAN-unaware PVID, we need to clear the CPU
+ 	 * port bit of vlan_port_bitmap, so that the VLAN entry can be
+ 	 * deleted if no user ports use this VLAN.
+@@ -1646,10 +1633,10 @@ static int netc_port_del_vlan_entry(struct netc_port *np, u16 vid)
+ 	if (!(vlan_port_bitmap & BIT(port)))
+ 		goto unlock_vft;
  
-@@ -1855,6 +1840,8 @@ static int netc_port_fdb_dump(struct dsa_switch *ds, int port,
- 		 */
- 		if (++cnt >= priv->htmcapr_num_words)
- 			break;
-+
-+		resume_eid = entry->status;
- 	} while (resume_eid != NTMP_NULL_ENTRY_ID);
+-	cfge->bitmap_stg &= cpu_to_le32(~BIT(port));
+-	err = ntmp_vft_update_entry(&priv->ntmp, vid, cfge);
++	entry->data.bitmap_stg &= ~BIT(port);
++	err = ntmp_vft_update_entry(&priv->ntmp, &entry->data);
+ 	if (err) {
+-		cfge->bitmap_stg |= cpu_to_le32(BIT(port));
++		entry->data.bitmap_stg |= BIT(port);
+ 		goto unlock_vft;
+ 	}
  
- 	mutex_unlock(&priv->fdbt_lock);
 diff --git a/drivers/net/dsa/netc/netc_switch.h b/drivers/net/dsa/netc/netc_switch.h
-index ae5e24c91f1cb..3c8dd539ed830 100644
+index 3c8dd539ed830..c61d3e3a366a0 100644
 --- a/drivers/net/dsa/netc/netc_switch.h
 +++ b/drivers/net/dsa/netc/netc_switch.h
-@@ -136,9 +136,7 @@ struct netc_switch_regs {
+@@ -141,10 +141,9 @@ struct netc_fdb_entry {
  };
  
- struct netc_fdb_entry {
--	u32 entry_id;
--	struct fdbt_cfge_data cfge;
--	struct fdbt_keye_data keye;
-+	struct fdbt_entry_data data;
+ struct netc_vlan_entry {
+-	u16 vid;
+ 	u32 ect_gid;
+ 	u32 untagged_port_bitmap;
+-	struct vft_cfge_data cfge;
++	struct vft_entry_data data;
  	struct hlist_node node;
  };
  
 diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 6143e8b5c6b1f..dd5d72dcf10f2 100644
+index dd5d72dcf10f2..69998b744035a 100644
 --- a/drivers/net/ethernet/freescale/enetc/ntmp.c
 +++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -468,6 +468,62 @@ static const struct ntmp_tbl_ops *ntmp_get_ipft_ops(u8 version)
+@@ -524,6 +524,62 @@ static const struct ntmp_tbl_ops *ntmp_get_fdbt_ops(u8 version)
  	}
  }
  
-+static void ntmp_fdbt_pack_v0(const void *entry, void *buf, int access_method)
++static void ntmp_vft_pack_v0(const void *entry, void *buf, int access_method)
 +{
-+	const struct fdbt_entry_data *e = entry;
-+	struct fdbt_req_ua *req = buf;
-+	struct fdbt_cfge_data *cfge;
++	const struct vft_entry_data *e = entry;
++	struct vft_req_ua *req = buf;
++	struct vft_cfge_data *cfge;
 +
-+	if (access_method == NTMP_AM_EXACT_KEY) {
-+		struct fdbt_keye_data *keye = &req->ak.exact.keye;
-+
-+		memcpy(keye->mac_addr, e->mac_addr, ETH_ALEN);
-+		keye->fid = cpu_to_le16(e->fid);
-+	} else { /* NTMP_AM_ENTRY_ID */
-+		req->ak.eid.entry_id = cpu_to_le32(e->entry_id);
-+	}
++	/* Currently, there is no need to support NTMP_AM_ENTRY_ID */
++	if (access_method == NTMP_AM_EXACT_KEY)
++		req->ak.exact.vid = cpu_to_le16(e->vid);
 +
 +	cfge = &req->cfge;
-+	cfge->port_bitmap = cpu_to_le32(e->port_bitmap);
-+	cfge->cfg = cpu_to_le32(e->cfg);
++	cfge->bitmap_stg = cpu_to_le32(e->bitmap_stg);
++	cfge->fid = cpu_to_le16(e->fid);
++	cfge->cfg = cpu_to_le16(e->cfg);
++	cfge->eta_port_bitmap = cpu_to_le32(e->eta_port_bitmap);
 +	cfge->et_eid = cpu_to_le32(e->et_eid);
 +}
 +
-+static void ntmp_fdbt_unpack_v0(const void *buf, void *entry, bool only_eid)
++static void ntmp_vft_unpack_v0(const void *buf, void *entry, bool only_eid)
 +{
-+	const struct fdbt_resp_query *resp = buf;
-+	struct fdbt_entry_data *e = entry;
++	const struct vft_resp_query *resp = buf;
++	const struct vft_cfge_data *cfge;
++	struct vft_entry_data *e = entry;
 +
 +	e->entry_id = le32_to_cpu(resp->entry_id);
 +	if (only_eid)
 +		return;
 +
 +	e->status = le32_to_cpu(resp->status);
-+	memcpy(e->mac_addr, resp->keye.mac_addr, ETH_ALEN);
-+	e->fid = le16_to_cpu(resp->keye.fid);
-+	e->port_bitmap = le32_to_cpu(resp->cfge.port_bitmap);
-+	e->cfg = le32_to_cpu(resp->cfge.cfg);
-+	e->et_eid = le32_to_cpu(resp->cfge.et_eid);
-+	e->acte = resp->acte;
++	e->vid = le16_to_cpu(resp->vid);
++
++	cfge = &resp->cfge;
++	e->bitmap_stg = le32_to_cpu(cfge->bitmap_stg);
++	e->fid = le16_to_cpu(cfge->fid);
++	e->cfg = le16_to_cpu(cfge->cfg);
++	e->eta_port_bitmap = le32_to_cpu(cfge->eta_port_bitmap);
++	e->et_eid = le32_to_cpu(cfge->et_eid);
 +}
 +
-+static const struct ntmp_tbl_ops fdbt_ops_v0 = {
-+	.req_ua_len = sizeof(struct fdbt_req_ua),
-+	.resp_query_len = sizeof(struct fdbt_resp_query),
-+	.pack = ntmp_fdbt_pack_v0,
-+	.unpack = ntmp_fdbt_unpack_v0,
++static const struct ntmp_tbl_ops vft_ops_v0 = {
++	.req_ua_len = sizeof(struct vft_req_ua),
++	.resp_query_len = sizeof(struct vft_resp_query),
++	.pack = ntmp_vft_pack_v0,
++	.unpack = ntmp_vft_unpack_v0,
 +};
 +
-+static const struct ntmp_tbl_ops *ntmp_get_fdbt_ops(u8 version)
++static const struct ntmp_tbl_ops *ntmp_get_vft_ops(u8 version)
 +{
 +	switch (version) {
 +	case NTMP_TBL_V(0):
-+		return &fdbt_ops_v0;
++		return &vft_ops_v0;
 +	default:
 +		return NULL;
 +	}
@@ -466,289 +518,221 @@ index 6143e8b5c6b1f..dd5d72dcf10f2 100644
  static int ntmp_delete_entry_by_id(struct ntmp_user *user, int tbl_id,
  				   u32 entry_id, u32 req_len, u32 resp_len)
  {
-@@ -785,36 +841,38 @@ EXPORT_SYMBOL_GPL(ntmp_ipft_delete_entry);
- /**
-  * ntmp_fdbt_add_entry - add an entry into the FDB table
+@@ -1200,43 +1256,51 @@ EXPORT_SYMBOL_GPL(ntmp_fdbt_delete_port_dynamic_entries);
+  * ntmp_vft_set_entry - add an entry into the VLAN filter table or update
+  * the configuration element data of the specified VLAN filter entry
   * @user: target ntmp_user struct
-- * @entry_id: returned value, the entry ID of the new added entry
-- * @keye: key element data
+- * @vid: VLAN ID
+- * @cmd: command type, NTMP_CMD_ADD or NTMP_CMD_UPDATE
 - * @cfge: configuration element data
-+ * @entry: the entry data, the key element data and configuration element
-+ * data are used as input. Since the entry ID is assigned by the hardware,
-+ * entry->entry_id is a returned value for the driver to use.
++ * @cmd: command type, NTMP_CMD_AQ or NTMP_CMD_UPDATE
++ * @entry: the entry data, entry->vid selects the VLAN filter entry and
++ * the configuration element data provides the values
   *
   * Return: 0 on success, otherwise a negative error code
   */
--int ntmp_fdbt_add_entry(struct ntmp_user *user, u32 *entry_id,
--			const struct fdbt_keye_data *keye,
--			const struct fdbt_cfge_data *cfge)
-+int ntmp_fdbt_add_entry(struct ntmp_user *user,
-+			struct fdbt_entry_data *entry)
+-static int ntmp_vft_set_entry(struct ntmp_user *user, u16 vid, int cmd,
+-			      const struct vft_cfge_data *cfge)
++static int ntmp_vft_set_entry(struct ntmp_user *user, int cmd,
++			      struct vft_entry_data *entry)
  {
--	struct fdbt_resp_query *resp;
--	struct fdbt_req_ua *req;
-+	u8 version = user->tbl_ver[NTMP_FDBT_ID];
++	u8 version = user->tbl_ver[NTMP_VFT_ID];
 +	const struct ntmp_tbl_ops *ops;
  	struct netc_swcbd swcbd;
+-	struct vft_req_ua *req;
  	struct netc_cbdr *cbdr;
  	union netc_cbd cbd;
 +	void *buf;
  	u32 len;
  	int err;
  
--	swcbd.size = sizeof(*req);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
-+	ops = ntmp_get_fdbt_ops(version);
+-	if (cmd != NTMP_CMD_ADD && cmd != NTMP_CMD_UPDATE)
+-		return -EINVAL;
++	ops = ntmp_get_vft_ops(version);
 +	if (!ops)
 +		return -EOPNOTSUPP;
-+
+ 
+-	swcbd.size = sizeof(*req);
+-	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
 +	swcbd.size = max(ops->req_ua_len, ops->resp_query_len);
 +	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
  	if (err)
  		return err;
  
  	/* Request data */
--	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_FDBT_ID], NTMP_QA_ENTRY_ID,
--		      NTMP_GEN_UA_CFGEU);
--	req->ak.exact.keye = *keye;
--	req->cfge = *cfge;
-+	ntmp_fill_crd(buf, version, NTMP_QA_ENTRY_ID, NTMP_GEN_UA_CFGEU);
-+	ops->pack(entry, buf, NTMP_AM_EXACT_KEY);
- 
--	len = NTMP_LEN(swcbd.size, sizeof(*resp));
-+	len = NTMP_LEN(ops->req_ua_len, ops->resp_query_len);
- 	/* The entry ID is allotted by hardware, so we need to perform
- 	 * a query action after the add action to get the entry ID from
- 	 * hardware.
-@@ -830,10 +888,7 @@ int ntmp_fdbt_add_entry(struct ntmp_user *user, u32 *entry_id,
- 		goto unlock_cbdr;
- 	}
- 
--	if (entry_id) {
--		resp = (struct fdbt_resp_query *)req;
--		*entry_id = le32_to_cpu(resp->entry_id);
--	}
-+	ops->unpack(buf, entry, true);
- 
- unlock_cbdr:
- 	ntmp_unlock_cbdr(cbdr);
-@@ -846,33 +901,38 @@ EXPORT_SYMBOL_GPL(ntmp_fdbt_add_entry);
-  * ntmp_fdbt_update_entry - update the configuration element data of the
-  * specified FDB entry
-  * @user: target ntmp_user struct
-- * @entry_id: the specified entry ID of the FDB table
-- * @cfge: configuration element data
-+ * @entry: the entry data, entry->entry_id selects the FDB entry to update
-+ * and the configuration element data provides the new values
-  *
-  * Return: 0 on success, otherwise a negative error code
-  */
--int ntmp_fdbt_update_entry(struct ntmp_user *user, u32 entry_id,
--			   const struct fdbt_cfge_data *cfge)
-+int ntmp_fdbt_update_entry(struct ntmp_user *user,
-+			   const struct fdbt_entry_data *entry)
- {
--	struct fdbt_req_ua *req;
-+	u8 version = user->tbl_ver[NTMP_FDBT_ID];
-+	const struct ntmp_tbl_ops *ops;
- 	struct netc_swcbd swcbd;
- 	struct netc_cbdr *cbdr;
- 	union netc_cbd cbd;
-+	void *buf;
- 	u32 len;
- 	int err;
- 
--	swcbd.size = sizeof(*req);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
-+	ops = ntmp_get_fdbt_ops(version);
-+	if (!ops)
-+		return -EOPNOTSUPP;
-+
-+	swcbd.size = ops->req_ua_len;
-+	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
- 	if (err)
- 		return err;
- 
- 	/* Request data */
--	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_FDBT_ID], 0, NTMP_GEN_UA_CFGEU);
--	req->ak.eid.entry_id = cpu_to_le32(entry_id);
+-	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_VFT_ID],
+-		      0, NTMP_GEN_UA_CFGEU);
+-	req->ak.exact.vid = cpu_to_le16(vid);
 -	req->cfge = *cfge;
 +	ntmp_fill_crd(buf, version, 0, NTMP_GEN_UA_CFGEU);
-+	ops->pack(entry, buf, NTMP_AM_ENTRY_ID);
++	ops->pack(entry, buf, NTMP_AM_EXACT_KEY);
  
  	/* Request header */
 -	len = NTMP_LEN(swcbd.size, NTMP_STATUS_RESP_LEN);
-+	len = NTMP_LEN(ops->req_ua_len, NTMP_STATUS_RESP_LEN);
- 	ntmp_fill_request_hdr(&cbd, swcbd.dma, len, NTMP_FDBT_ID,
- 			      NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
++	len = NTMP_LEN(ops->req_ua_len, ops->resp_query_len);
+ 	ntmp_fill_request_hdr(&cbd, swcbd.dma, len, NTMP_VFT_ID,
+ 			      cmd, NTMP_AM_EXACT_KEY);
  
-@@ -909,19 +969,19 @@ EXPORT_SYMBOL_GPL(ntmp_fdbt_delete_entry);
-  * port based on RESUME_ENTRY_ID
+ 	ntmp_select_and_lock_cbdr(user, &cbdr);
+ 	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
++	if (err)
++		goto unlock_cbdr;
++
++	if (cmd == NTMP_CMD_AQ)
++		ops->unpack(buf, (void *)entry, true);
++
++unlock_cbdr:
+ 	ntmp_unlock_cbdr(cbdr);
+ 
+ 	return err;
+@@ -1245,21 +1309,22 @@ static int ntmp_vft_set_entry(struct ntmp_user *user, u16 vid, int cmd,
+ /**
+  * ntmp_vft_add_entry - add an entry into the VLAN filter table
   * @user: target ntmp_user struct
-  * @port: the specified switch port ID
-- * @resume_entry_id: it is both an input and an output. As an input, it
-- * represents the FDB entry ID to be searched. If it is a NULL entry ID,
-- * it indicates that the first FDB entry for that port is being searched.
-- * As an output, it represents the next FDB entry ID to be searched.
-- * @entry: returned value, the response data of the searched FDB entry
-+ * @entry: both an input and an output. On input, entry->status is the
-+ * FDB entry ID to resume the search from; a NULL entry ID means searching
-+ * from the first FDB entry of that port. On output, entry holds the
-+ * response data of the searched FDB entry, and entry->status is the next
-+ * FDB entry ID to resume from.
+- * @vid: VLAN ID
+- * @cfge: configuration element data
++ * @entry: entry data, the vid and the configuration element data are inputs.
++ * On success, entry_id is set to the hardware-assigned entry ID.
   *
   * Return: 0 on success, otherwise a negative error code
   */
- int ntmp_fdbt_search_port_entry(struct ntmp_user *user, int port,
--				u32 *resume_entry_id,
- 				struct fdbt_entry_data *entry)
+-int ntmp_vft_add_entry(struct ntmp_user *user, u16 vid,
+-		       const struct vft_cfge_data *cfge)
++int ntmp_vft_add_entry(struct ntmp_user *user,
++		       struct vft_entry_data *entry)
  {
--	struct fdbt_resp_query *resp;
-+	u8 version = user->tbl_ver[NTMP_FDBT_ID];
-+	const struct ntmp_tbl_ops *ops;
- 	struct fdbt_req_qd *req;
- 	struct netc_swcbd swcbd;
- 	struct netc_cbdr *cbdr;
-@@ -929,20 +989,24 @@ int ntmp_fdbt_search_port_entry(struct ntmp_user *user, int port,
- 	u32 len;
  	int err;
  
--	swcbd.size = sizeof(*req);
-+	ops = ntmp_get_fdbt_ops(version);
-+	if (!ops)
-+		return -EOPNOTSUPP;
-+
-+	swcbd.size = max_t(u32, sizeof(*req), ops->resp_query_len);
- 	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
+-	err = ntmp_vft_set_entry(user, vid, NTMP_CMD_ADD, cfge);
++	err = ntmp_vft_set_entry(user, NTMP_CMD_AQ, entry);
  	if (err)
- 		return err;
+ 		dev_err(user->dev,
+ 			"Failed to add %s entry, vid: %u, err: %pe\n",
+-			ntmp_table_name(NTMP_VFT_ID), vid, ERR_PTR(err));
++			ntmp_table_name(NTMP_VFT_ID), entry->vid,
++			ERR_PTR(err));
  
- 	/* Request data */
--	ntmp_fill_crd(&req->crd, user->tbl_ver[NTMP_FDBT_ID], 0, 0);
--	req->ak.search.resume_eid = cpu_to_le32(*resume_entry_id);
-+	ntmp_fill_crd(&req->crd, version, 0, 0);
-+	req->ak.search.resume_eid = cpu_to_le32(entry->status);
- 	req->ak.search.cfge.port_bitmap = cpu_to_le32(BIT(port));
- 	/* Match CFGE_DATA[PORT_BITMAP] field */
- 	req->ak.search.cfge_mc = FDBT_CFGE_MC_PORT_BITMAP;
+ 	return err;
+ }
+@@ -1269,21 +1334,22 @@ EXPORT_SYMBOL_GPL(ntmp_vft_add_entry);
+  * ntmp_vft_update_entry - update the configuration element data of the
+  * specified VLAN filter entry
+  * @user: target ntmp_user struct
+- * @vid: VLAN ID
+- * @cfge: configuration element data
++ * @entry: the entry data, entry->vid selects the VLAN filter entry and
++ * the configuration element data provides the new values
+  *
+  * Return: 0 on success, otherwise a negative error code
+  */
+-int ntmp_vft_update_entry(struct ntmp_user *user, u16 vid,
+-			  const struct vft_cfge_data *cfge)
++int ntmp_vft_update_entry(struct ntmp_user *user,
++			  struct vft_entry_data *entry)
+ {
+ 	int err;
  
- 	/* Request header */
--	len = NTMP_LEN(swcbd.size, sizeof(*resp));
-+	len = NTMP_LEN(sizeof(*req), ops->resp_query_len);
- 	ntmp_fill_request_hdr(&cbd, swcbd.dma, len, NTMP_FDBT_ID,
- 			      NTMP_CMD_QUERY, NTMP_AM_SEARCH);
+-	err = ntmp_vft_set_entry(user, vid, NTMP_CMD_UPDATE, cfge);
++	err = ntmp_vft_set_entry(user, NTMP_CMD_UPDATE, entry);
+ 	if (err)
+ 		dev_err(user->dev,
+ 			"Failed to update %s entry, vid: %u, err: %pe\n",
+-			ntmp_table_name(NTMP_VFT_ID), vid, ERR_PTR(err));
++			ntmp_table_name(NTMP_VFT_ID), entry->vid,
++			ERR_PTR(err));
  
-@@ -957,16 +1021,11 @@ int ntmp_fdbt_search_port_entry(struct ntmp_user *user, int port,
- 
- 	if (!cbd.resp_hdr.num_matched) {
- 		entry->entry_id = NTMP_NULL_ENTRY_ID;
--		*resume_entry_id = NTMP_NULL_ENTRY_ID;
-+		entry->status = NTMP_NULL_ENTRY_ID;
- 		goto unlock_cbdr;
- 	}
- 
--	resp = (struct fdbt_resp_query *)req;
--	*resume_entry_id = le32_to_cpu(resp->status);
--	entry->entry_id = le32_to_cpu(resp->entry_id);
--	entry->keye = resp->keye;
--	entry->cfge = resp->cfge;
--	entry->acte = resp->acte;
-+	ops->unpack(req, entry, false);
- 
- unlock_cbdr:
- 	ntmp_unlock_cbdr(cbdr);
+ 	return err;
+ }
 diff --git a/drivers/net/ethernet/freescale/enetc/ntmp_private.h b/drivers/net/ethernet/freescale/enetc/ntmp_private.h
-index 5dcfc98b51066..f75129af40606 100644
+index f75129af40606..d75cde81f81cf 100644
 --- a/drivers/net/ethernet/freescale/enetc/ntmp_private.h
 +++ b/drivers/net/ethernet/freescale/enetc/ntmp_private.h
-@@ -219,6 +219,21 @@ struct ipft_req_qd {
- 	__le32 resv[52];
+@@ -291,6 +291,15 @@ struct fdbt_resp_query {
+ 	u8 resv[3];
  };
  
-+/* FDB Table Key Element Data */
-+struct fdbt_keye_data {
-+	u8 mac_addr[ETH_ALEN]; /* big-endian */
-+	__le16 resv0;
++/* VLAN Filter Table Configuration Element Data */
++struct vft_cfge_data {
++	__le32 bitmap_stg;
 +	__le16 fid;
-+	__le16 resv1;
-+};
-+
-+/* FDB Table Configuration Element Data */
-+struct fdbt_cfge_data {
-+	__le32 port_bitmap;
-+	__le32 cfg;
++	__le16 cfg;
++	__le32 eta_port_bitmap;
 +	__le32 et_eid;
 +};
 +
- /* Access Key Format of FDB Table */
- struct fdbt_ak_eid {
- 	__le32 entry_id;
-diff --git a/include/linux/fsl/ntmp.h b/include/linux/fsl/ntmp.h
-index 226c672c845af..411a3f67c0268 100644
---- a/include/linux/fsl/ntmp.h
-+++ b/include/linux/fsl/ntmp.h
-@@ -169,31 +169,28 @@ struct ipft_entry_data {
- 	u32 flta_tgt;
+ /* Access Key Format of VLAN Filter Table */
+ struct vft_ak_exact {
+ 	__le16 vid; /* bit0~11: VLAN ID, other bits are reserved */
+@@ -316,6 +325,14 @@ struct vft_req_qd {
+ 	union vft_access_key ak;
  };
  
--struct fdbt_keye_data {
-+struct fdbt_entry_data {
-+	u32 entry_id;
-+	u32 status; /* RESUME_ENTRY_ID returned by a search operation */
++struct vft_resp_query {
++	__le32 status;
++	__le32 entry_id;
++	__le16 vid; /* KEYE_DATA */
++	__le16 resv;
++	struct vft_cfge_data cfge;
++};
 +
-+	/* KEYE_DATA */
- 	u8 mac_addr[ETH_ALEN]; /* big-endian */
--	__le16 resv0;
+ /* Egress Treatment Table Request Data Buffer Format of Update and Add
+  * actions
+  */
+diff --git a/include/linux/fsl/ntmp.h b/include/linux/fsl/ntmp.h
+index 411a3f67c0268..202fd49ac8933 100644
+--- a/include/linux/fsl/ntmp.h
++++ b/include/linux/fsl/ntmp.h
+@@ -196,14 +196,19 @@ struct fdbt_entry_data {
+ #define FDBT_ACT_FLAG		BIT(7)
+ };
+ 
+-struct vft_cfge_data {
+-	__le32 bitmap_stg;
++struct vft_entry_data {
++	u16 vid;
++	u32 status; /* resume entry ID */
++	u32 entry_id; /* hardware assigns entry ID */
++
++	/* CFGE_DATA */
++	u32 bitmap_stg;
+ #define VFT_PORT_MEMBERSHIP	GENMASK(23, 0)
+ #define VFT_STG_ID_MASK		GENMASK(27, 24)
+ #define VFT_STG_ID(g)		FIELD_PREP(VFT_STG_ID_MASK, (g))
 -	__le16 fid;
 +	u16 fid;
- #define FDBT_FID		GENMASK(11, 0)
--	__le16 resv1;
--};
- 
--struct fdbt_cfge_data {
--	__le32 port_bitmap;
-+	/* CFGE_DATA */
-+	u32 port_bitmap;
- #define FDBT_PORT_BITMAP	GENMASK(23, 0)
--	__le32 cfg;
-+	u32 cfg;
- #define FDBT_OETEID		GENMASK(1, 0)
- #define FDBT_EPORT		GENMASK(6, 2)
- #define FDBT_IMIRE		BIT(7)
- #define FDBT_CTD		GENMASK(10, 9)
- #define FDBT_DYNAMIC		BIT(11)
- #define FDBT_TIMECAPE		BIT(12)
+ #define VFT_FID			GENMASK(11, 0)
+-	__le16 cfg;
++	u16 cfg;
+ #define VFT_MLO			GENMASK(2, 0)
+ #define VFT_MFO			GENMASK(4, 3)
+ #define VFT_IPMFE		BIT(6)
+@@ -212,9 +217,9 @@ struct vft_cfge_data {
+ #define VFT_SFDA		BIT(10)
+ #define VFT_OSFDA		BIT(11)
+ #define VFT_FDBAFSS		BIT(12)
+-	__le32 eta_port_bitmap;
++	u32 eta_port_bitmap;
+ #define VFT_ETA_PORT_BITMAP	GENMASK(23, 0)
 -	__le32 et_eid;
--};
 +	u32 et_eid;
+ };
  
--struct fdbt_entry_data {
--	u32 entry_id;
--	struct fdbt_keye_data keye;
--	struct fdbt_cfge_data cfge;
-+	/* ACTE_DATA */
- 	u8 acte;
- #define FDBT_ACT_CNT		GENMASK(6, 0)
- #define FDBT_ACT_FLAG		BIT(7)
-@@ -293,14 +290,12 @@ int ntmp_rsst_query_entry(struct ntmp_user *user,
- int ntmp_ipft_add_entry(struct ntmp_user *user,
- 			struct ipft_entry_data *entry);
- int ntmp_ipft_delete_entry(struct ntmp_user *user, u32 entry_id);
--int ntmp_fdbt_add_entry(struct ntmp_user *user, u32 *entry_id,
--			const struct fdbt_keye_data *keye,
--			const struct fdbt_cfge_data *cfge);
--int ntmp_fdbt_update_entry(struct ntmp_user *user, u32 entry_id,
--			   const struct fdbt_cfge_data *cfge);
-+int ntmp_fdbt_add_entry(struct ntmp_user *user,
-+			struct fdbt_entry_data *entry);
-+int ntmp_fdbt_update_entry(struct ntmp_user *user,
-+			   const struct fdbt_entry_data *entry);
- int ntmp_fdbt_delete_entry(struct ntmp_user *user, u32 entry_id);
- int ntmp_fdbt_search_port_entry(struct ntmp_user *user, int port,
--				u32 *resume_entry_id,
- 				struct fdbt_entry_data *entry);
+ struct ett_cfge_data {
+@@ -300,10 +305,10 @@ int ntmp_fdbt_search_port_entry(struct ntmp_user *user, int port,
  int ntmp_fdbt_update_activity_element(struct ntmp_user *user);
  int ntmp_fdbt_delete_ageing_entries(struct ntmp_user *user, u8 act_cnt);
+ int ntmp_fdbt_delete_port_dynamic_entries(struct ntmp_user *user, int port);
+-int ntmp_vft_add_entry(struct ntmp_user *user, u16 vid,
+-		       const struct vft_cfge_data *cfge);
+-int ntmp_vft_update_entry(struct ntmp_user *user, u16 vid,
+-			  const struct vft_cfge_data *cfge);
++int ntmp_vft_add_entry(struct ntmp_user *user,
++		       struct vft_entry_data *entry);
++int ntmp_vft_update_entry(struct ntmp_user *user,
++			  struct vft_entry_data *entry);
+ int ntmp_vft_delete_entry(struct ntmp_user *user, u16 vid);
+ int ntmp_ett_add_entry(struct ntmp_user *user, u32 entry_id,
+ 		       const struct ett_cfge_data *cfge);
 -- 
 2.34.1
 
