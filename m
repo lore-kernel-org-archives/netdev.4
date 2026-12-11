@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990376;
-	b=OqkdMxT5TyH7WnMb2pgyddgYiAWwX6vdZmAfZqJO1PL2BhL6r3NT64BVxpjnrY9vxHrp
-	 U7QGaizXv28VTd1KOC5rV2wyrEFfVoFOXgmCYxyJU6zYzny8atxXKgqFAUYgCfEicjr0r
-	 /PKK6VU32LUCtp46OjY3hhPqrr9pfoS945woicDSsJvgSbmM+WMqTKvrVbjJ0ebkEeiya
-	 uTw9p4vo0aJnXcf3oultYrDapknxyPNdSk+ipRDZNJWT300QNcUM6D2aVg9xMaOnn7cbr
-	 19gRQC0P1XOiUea+L+ablARg3cgPStCwFH6w8o2pSRkoOnghWRVIaJzfgftoHwzJieg==
+	t=1796990488;
+	b=p4X2wpCfJb1prYahvofEykyntYoESG0+dZY0G4vx1xn6T8AxMx3rUbYNoSrbYI8DqeQC
+	 KmV8UQyNfcqtfCDiTlF/vv1y5JOQq+QQSlCrfjzVM0hSkta9O6//x4T+iTRv0o13l2vK+
+	 O2ppPB+Fc4P6iDd0QWm/4qlusBthyMNt38EhB1h2n+htpaIGArULk6Ip3UtLup8Lw9p/B
+	 TMxpzk3W+g5D5obu3J/sGz9Wk4jQvQ6soMKerPYsC4D+TDODcrKKzm+e9m19zDf5Xdpzw
+	 Y2g6XKtWF26JYm5aNz7NGpzRvKD76QwbQzSRLRpOcf0vyQOW0dONXWyvjVzn1kgertQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990376;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/MoQfYaWYncQQUIRb99U0uCX66vcY42e8LSwxwScQxg=;
-	b=TrWL4FFrf5+Rr9poDwN80tgssfnElB7TNl6kHQ0kdSUnWcNRcYVWxAOc5XPCq8rIWYR4
-	 tA8YsZH0B8qVK1szl5WUMMuBV0Kr4AVLhzkFQKfyQwzBuFA3/99FkNMSHO0AuZ/6rEQ+m
-	 c8OC9EqDEGnoy3NE7VLYNQ9P5D5tbOpRnUj6gWMxNaQaUI+aHJnr0uWCF2hEQCMAUPI/a
-	 josAZoGvC7oco81hgRgAPVhdcCo3G/vLSTXoTStwlRqNkMJMkXMIwUYgjZIpqblwFfYxS
-	 6I4pzOSbwonwyRYv8GFK8Z7q9rDBhQE3E+INhvbVrJ+Kg8Fa1r11Z1dEu7LfSh9VT1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BWM1Xd0WKJOW+DujkpmkJzhxz6GV5TS8BnG2GPkx6pI=;
+	b=J9Uuz9BYwxXSGA6JeuhxFOkJTu3RF7UHHTiYJYNe2VFM+71xVBxB26n09i/88i61Dv1V
+	 ycpYDDXfnKCX8oh73Aswl4DYutmPnM9qRshDP2vBP7+109g8h+RcF4+MkaucyRRhdIrcp
+	 OxiNRjcC1sPLTXlNb5EuRR79n43xkDcgui4ALXnUp/QvDsVfHdu5hBTSBh97ynfe9IM40
+	 OOiWZhfeE79ikm3vDMHTFeaTzA6UYrNH5tzGm1K4P2RcC6mJGXr36pHrWkw8pWJZ8xkgI
+	 SwkGcRp4zJrg+q+DGAzzfbS15cIeoq5130neM4YELZv5sMzDfNdrjKBVI5/48ye3GBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsA2g+Ok;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhEwyk+o;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5231606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:59:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BDA606A32D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2BDA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsA2g+Ok
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35F9D1F0092B;
-	Fri, 11 Dec 2026 11:59:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990376;
-	bh=/MoQfYaWYncQQUIRb99U0uCX66vcY42e8LSwxwScQxg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PsA2g+OknJ80H0p5fX3gtUekVBQy2W7s3ldNmT9YJZs4C1e3zpuupRJeDLzKZCEXL
-	 G2KmCTaIZON6MHWuqIfy1z5Iuxu16/122dM59QykDtofRNMpR0vlwqmy6RpbTQgDb3
-	 2LxDA9vUkZYhZM59Hys8v4KVKSqpRbVMRasn4276XqdfYdUQHx/JJnouuqviBkmOqS
-	 dYtLnRDmMMGdSTyTJF1F0n5ohLepYbsLfibqURGS6LEbBooNxT/DjaKkcFd4GiTlPO
-	 O9Pq3U9xABcljOgkm9BsHOC+mlkkzGLhNTdmgvZEZkr8fOUnqgNBUduGfp08AJfHjy
-	 6xSXA7mCc0C+Q==
-Subject: Re: [PATCH net] net: gro: preserve TC CT and MRU metadata
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- jhs@mojatatu.com, jiri@resnulli.us
-Date: Fri, 11 Dec 2026 11:59:35 +0000
-Message-ID: <179699037580.3148.14112945270797621459@kernel.org>
-In-Reply-To: <20261209-gro-tc-meta-v1-1-06e53a77c4ae@certik.com>
-References: <20261209-gro-tc-meta-v1-1-06e53a77c4ae@certik.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhEwyk+o
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so710328a12.2
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:01:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796990486; x=1797595286; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BWM1Xd0WKJOW+DujkpmkJzhxz6GV5TS8BnG2GPkx6pI=;
+        b=bhEwyk+o0Qz+9YR5xxkdnH3dm0dSJpcbaILbbDPoKnvG+uCzbT+v1HfmTSEZ+OhEYo
+         bCnyPwr32URjefVYav3obm92nSY9bvsx77Wm6z+4/REMY1FjCnUhhrt0PK9F6NIRDP+W
+         JoehnSUPbJPpTpJOgukW9FzDHF/exlOSwH64IAqtYjJ5/xrucbIGUUxo51gep1axeYWr
+         gYOEUMisLGB4n/W4VOKXTsc9DdVN8cQnbTmQCHQ8mn+UaM+vM03nwFMMp5QwrQQRWmF/
+         WYy5YeFTXW/nzcGD9vHfoUMrgltJ5ciYyoBwFiB2rB3v0uUYGe4DF3FrhvTmOWudcAT5
+         rENg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796990486; x=1797595286;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BWM1Xd0WKJOW+DujkpmkJzhxz6GV5TS8BnG2GPkx6pI=;
+        b=Qxy1j78IcnU+GWcyxMZ14N7JNaBEXGJhNbKdgVeo4EbAKGfiAk2LVkFlrQcCKQE4jp
+         JjZnySnxupygJFBulRabqhGLuHzyuo4HPpj3c+DKZGS5aiwYOuWs2I1nsSDI8airEJiH
+         Sp00kZNThWNxuVexh7a+xc36yUjpmYL/E/Kh1LGB8qmnErtMp2RZgtxdMANDjPErzYjQ
+         CZoz/HPSOj2ecfY0l+CS/QxyyL67zxTCmGAdvpGV6/AUunft7TfWFbgHUCqcYON6bhg+
+         qKfJ/ocH+sruHEZt95xpZtdDFaZ//9VfyBk6xs6WvIKgh988Gora/BSzyF1u+1cvEYZa
+         JjIQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7y24LX2JOdA4iAvjpF2loXexo7g3WmWjU4m97WhjCwwCYbNpvqXhWS24e5cPiNYYdM1dCDeE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGGjyqO6UBRjVTkAlfZ/T57YrNmfE5OyT6PhX7YqAW+6yE6/n3
+	32axm2hL7/2nEbeuohq0pY4OH9i8/rnkJAU+XN4Mor9zkFYYi/y/J/k5JHuCfXFTIZpjAA==
+X-Gm-Gg: AZFdTZebjp8/b9d6mqbYkO+ZaCT1FHxaPIbOwu9K1QzvaslM1MMXlwTLmDs5mS/KYUh
+	gl54neXvP1D3zCRi0Ey3oyfEBA1/+Ez9GMsN2pKByg4abqUYFC4QXkFW1yx3v9rQ3HyYmKAKv7C
+	mz2GXIMgbmDAg+uiBT3xT+6WiTDHRYOUwU60w4EsbabWARvpnfUjMFLzIYh9i+J1JMKOtjbQnZU
+	COUywjLL2oRah8aVbIx32q8CG+ud0FXxHqwZiTwEmVy+VyGSi7E4MN01YeYRpznxU02UD7FA54D
+	Ta9ehInXpUrcV9Y2xJiERjT1JY6XsAxaIMbyJ5uhh9v3TLHdEGsKKx6A7Jk+zrouEcPh22PNAcQ
+	GickTeadW2RwzCe9Fpzc/stxLP7KS+UymCIHmjhUd2dvOSwrPfMVFpPOiNFTih7JhZH3ZbKPm3A
+	cU6ty6k1BEqbZxKXGoROSHYSPZh1Ry4s2jcdsX9B0+RPmARL4cgxzNqnImzx5tUw9xIpWRw9CAL
+	8hNYptG2gSnkHgeYQ4Cq82kVScqYy0GqE2KwWzBmzxvwii1H1L1p/R899at414nODfB6l6HmHhX
+	ivTxr3zDd2L5kQxMcK6G6HXlsXibOTKg2qoSjf8X3iRNs6Nk6CtdzWZSTD4otNmOfBBkr2DrtQT
+	A3URUo4gwFvCubHSMfRjucBWzO57BZMYIE3MgHxi4fnxdXqosUf5SFoWpZ/xVGNYCR0p93MuNxo
+	Cvb7yGRWeJXNHKcV5yOaEmCxn7NZa+rs8LgreKS60UHl8LOF7lCDf3J4U=
+X-Received: by 2002:a05:6402:2803:b0:6b5:646b:2c39 with SMTP id 4fb4d7f45d1cf-6c16d360cf7mr1265688a12.30.1796990484550;
+        Fri, 11 Dec 2026 04:01:24 -0800 (PST)
+Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160f25a59sm652444a12.35.2026.12.11.04.01.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:01:24 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net/sched: taprio: fix race between taprio_change() and advance_sched()
+Date: Fri, 11 Dec 2026 13:01:17 +0100
+Message-ID: <20261211120117.1091586-1-krystianmkaniewski@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,227 +104,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+advance_sched() picks the next entry under q->current_entry_lock, but
+writes the new expiry with hrtimer_set_expires() only after it has
+dropped the lock. taprio_change() calls taprio_start_sched() under the
+same lock, so on another CPU it can run before the callback takes the
+lock or after the callback drops it, until the expiry is written.
+taprio_start_sched() then reads the expiry that has just fired and
+queues the timer with it, in the past.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+If hrtimer_start() comes first, advance_sched() changes the expiry of a
+queued timer from the old one to the end of the new entry. The timer
+keeps the place that the old expiry gave it, at the head of the queue
+of its clock base, so timers queued behind it with an earlier expiry
+wait until it expires. If the clock base also keeps the old expiry as
+its first one, every hrtimer interrupt on that CPU until then ends in
+the hang path of hrtimer_interrupt(). Otherwise hrtimer_start()
+replaces the new expiry with the old one, the callback runs again at
+once and the entry it has just started gets no time.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Cancel the timer in taprio_change() before the schedule is changed.
+hrtimer_cancel() waits for a running callback, and only taprio_change(),
+which runs under RTNL, and the callback itself arm this timer. So
+taprio_start_sched() reads the expiry of the last callback, and the
+callback never writes the expiry of a queued timer. advance_sched()
+takes only current_entry_lock, which is not held at this point, and
+taprio_reset() already cancels this timer with qdisc_lock() held.
 
-- [High] The NAT-history fix is incomplete.
-- [Medium] The commit message and Fixes tag say the MRU/GRO aliasing
-  began with b2a38f6df9da ("net_sched: make room for (struct…
-- [Medium] The new reset in tcf_qevent_handle() writes post_ct,
-  post_ct_snat and post_ct_dnat to false directly in the skb's cb, with…
-- [Low] The fix now depends on napi_gro_cb never writing cb bytes 28-31
-  and 36-39, which hold qdisc_skb_cb.slave_dev_queue_mapping/post_ct*…
+Fixes: a3d43c0d56f1 ("taprio: Add support adding an admin schedule")
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+---
+ net/sched/sch_taprio.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---
+diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+index 4f69ef3d847a6..79c00be6358be 100644
+--- a/net/sched/sch_taprio.c
++++ b/net/sched/sch_taprio.c
+@@ -1998,6 +1998,14 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
+ 		if (admin)
+ 			call_rcu(&admin->rcu, taprio_free_sched_cb);
+ 	} else {
++		/* advance_sched() sets the next expiry after it drops
++		 * current_entry_lock. Stop the timer and wait for a running
++		 * callback, so that taprio_start_sched() reads the latest
++		 * expiry and no callback rewrites the expiry of a queued
++		 * timer.
++		 */
++		hrtimer_cancel(&q->advance_timer);
++
+ 		setup_first_end_time(q, new_admin, start);
+ 
+ 		/* Protects against advance_sched() */
 
-net: gro: preserve TC CT and MRU metadata
-
-This patch rearranges struct napi_gro_cb so that GRO no longer writes
-skb->cb bytes 28-31 and 36-39. TC uses those bytes for the post_ct bits,
-zone and mru. The patch also clears post_ct_snat/post_ct_dnat in
-tc_run(), in the ct clear path, and at the start of tcf_qevent_handle().
-
-> GRO and traffic control share skb->cb. The change that added
-> qdisc_skb_cb.pkt_segs placed tc_skb_cb.mru at bytes 38-39, where GRO
-> stores inner_network_offset. It also moved the post_ct bits into byte
-> 30, where GRO stores flow and checksum flags. The CT bits already
-> overlapped GRO state before that change; it altered which GRO bits
-> they alias.
-
-[ ... ]
-
-> Fixes: b2a38f6df9da ("net_sched: make room for (struct qdisc_skb_cb)->pkt_segs")
-
-[Severity: Medium]
-Did the MRU aliasing really begin with b2a38f6df9da?
-
-Before that commit qdisc_skb_cb was 28 bytes. That put
-tc_skb_cb.drop_reason at bytes 28-31, zone at 32-33 and mru at 34-35.
-
-Since 386f0cffae46 ("net: gro: fix napi_gro_cb zeroed alignment"),
-napi_gro_cb.csum has occupied bytes 32-35. So mru was the upper 16 bits
-of the GRO checksum, and dev_gro_receive() writes that for every
-CHECKSUM_COMPLETE packet:
-
-	case CHECKSUM_COMPLETE:
-		NAPI_GRO_CB(skb)->csum = skb->csum;
-		NAPI_GRO_CB(skb)->csum_valid = 1;
-
-IPCB/IP6CB only clear bytes 0-23 on input, so this value can reach an
-egress root qdisc. There a mirred action goes through
-tcf_dev_queue_xmit()->sch_frag_xmit_hook() while act_ct is loaded:
-
-	u16 mru = tc_skb_cb(skb)->mru;
-	...
-	if (mru && skb->len > mru + skb->dev->hard_header_len)
-		err = sch_fragment(dev_net(skb->dev), skb, mru, xmit);
-
-If so, kernels from v6.10 up to b2a38f6df9da, including 6.12.y, would
-have the same misfragmentation and drop regression. On those kernels it
-would hit ordinary non-encapsulated CHECKSUM_COMPLETE traffic.
-
-Should the commit message and tags say this? With only the current
-Fixes tag, stable maintainers would consider only 6.19+. The older trees
-would need a separate fix, because this layout change does not apply
-there.
-
-> diff --git a/net/core/gro.c b/net/core/gro.c
-> index 1241b23d66efa..5dcb4f569d702 100644
-> --- a/net/core/gro.c
-> +++ b/net/core/gro.c
-> @@ -283,6 +283,9 @@ static void gro_complete(struct gro_node *gro, struct sk_buff *skb)
->  	int err = -ENOENT;
->  
->  	BUILD_BUG_ON(sizeof(struct napi_gro_cb) > sizeof(skb->cb));
-> +	BUILD_BUG_ON(offsetof(struct napi_gro_cb, network_offsets) != 24);
-> +	BUILD_BUG_ON(offsetof(struct napi_gro_cb, zeroed) != 40);
-> +	BUILD_BUG_ON(offsetof(struct napi_gro_cb, proto) != 44);
-
-[Severity: Low]
-This isn't a bug, but these asserts only compare GRO offsets against
-literals. Could they be tied to the TC side instead, for example to
-offsetof(struct qdisc_skb_cb, slave_dev_queue_mapping),
-offsetof(struct tc_skb_cb, zone) and offsetof(struct tc_skb_cb, mru)?
-
-As written, a later change to qdisc_skb_cb or tc_skb_cb in
-sch_generic.h could move TC metadata back onto GRO-written bytes
-without a build failure. Changing QDISC_CB_PRIV_LEN or moving post_ct
-would do it. That is how b2a38f6df9da created the overlap.
-
-Also, the reserved slots in struct napi_gro_cb look like ordinary
-padding:
-
-	u32	pad0;
-	...
-	u32	pad1;
-
-Nothing says TC owns those bytes. A new GRO field placed there would
-bring the regression back, and all three asserts would still pass.
-Would a comment there help?
-
-[ ... ]
-
-> diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
-> index bd0d635fe3fed..f02b39a38ce31 100644
-> --- a/net/sched/cls_api.c
-> +++ b/net/sched/cls_api.c
-> @@ -4098,6 +4098,10 @@ struct sk_buff *tcf_qevent_handle(struct tcf_qevent *qe, struct Qdisc *sch, stru
->  	if (!qe->info.block_index)
->  		return skb;
->  
-> +	qdisc_skb_cb(skb)->post_ct = false;
-> +	qdisc_skb_cb(skb)->post_ct_snat = false;
-> +	qdisc_skb_cb(skb)->post_ct_dnat = false;
-> +
-
-[Severity: High]
-The commit message says the RED qevent needs this reset because it "can
-run ct outside a miniq pass". Doesn't the same apply to the other
-classful qdisc filter blocks?
-
-htb_classify() and the prio, drr, ets, hfsc, qfq, multiq, sfb, sfq,
-fq_codel, fq_pie, cake and dualpi2 classifiers all call
-tcf_classify_qdisc()->tcf_classify(skb, NULL, ...) with no reset.
-tcf_classify() exports the chain-miss extension whether or not block is
-set:
-
-net/sched/cls_api.c:tcf_classify() {
-    ...
-			ext->mru = cb->mru;
-			ext->post_ct = qdisc_skb_cb(skb)->post_ct;
-			ext->post_ct_snat = qdisc_skb_cb(skb)->post_ct_snat;
-			ext->post_ct_dnat = qdisc_skb_cb(skb)->post_ct_dnat;
-			ext->zone = cb->zone;
-    ...
-}
-
-tcf_ct_act_nat() only ever sets the NAT bits:
-
-	if (action & BIT(NF_NAT_MANIP_SRC))
-		qdisc_skb_cb(skb)->post_ct_snat = 1;
-	if (action & BIT(NF_NAT_MANIP_DST))
-		qdisc_skb_cb(skb)->post_ct_dnat = 1;
-
-So a sequence like this still seems to export a stale DNAT bit:
-
-  device A ingress clsact: ct nat, so post_ct_dnat = 1
-  mirred redirect to egress of device B
-    (B has no clsact, so tc_run() never resets)
-  B root HTB filter: ct without nat, goto chain N, chain miss
-  tcf_classify() exports post_ct = 1 and post_ct_dnat = 1
-
-The same can happen after veth and GRO, now that GRO preserves byte 30.
-
-If B is an OVS internal port, ovs_flow_key_extract() uses that bit:
-
-	post_ct_dnat = post_ct ? tc_ext->post_ct_dnat : false;
-	...
-	if (!post_ct_dnat)
-		key->ct_state &= ~OVS_CS_F_DST_NAT;
-
-and keeps OVS_CS_F_DST_NAT for a pass that did no NAT.
-
-This also seems at odds with "Do not reset them at the GRO handoff:
-they can still be valid for a root qdisc before a new TC pass begins",
-since RED is a root qdisc as well.
-
-Separately, GRO no longer writes bytes 28-31 and 36-39, so they now
-hold whatever the previous cb owner left there. On TCP retransmits,
-__tcp_transmit_skb() only clears the first 24 bytes:
-
-	memset(skb->cb, 0, max(sizeof(struct inet_skb_parm),
-			       sizeof(struct inet6_skb_parm)));
-
-On those clones tcp_skb_cb.tx.delivered (bytes 28-31) overlaps
-slave_dev_queue_mapping and the post_ct bits. Does the statement that
-GRO paths now "leave valid TC status, zone and MRU untouched" still
-hold in that case?
-
-Should the reset be done at every qdisc classification entry point, or
-should TC metadata be initialized somewhere else?
-
-[Severity: Medium]
-These stores go straight into the skb's cb, and nothing saves or
-restores them around the qevent classification. On RED's mark path,
-the skb is then enqueued into the child qdisc:
-
-net/sched/sch_red.c:red_enqueue() {
-    ...
-			skb = tcf_qevent_handle(&q->qe_mark, sch, skb, to_free, &ret);
-			if (!skb)
-				return NET_XMIT_CN | ret;
-    ...
-	ret = qdisc_enqueue(skb, child, to_free);
-    ...
-}
-
-Both RED_PROB_MARK and RED_HARD_MARK take this path. If an earlier valid
-pass set post_ct, only the ECN-marked packets lose it before reaching
-the child. That earlier pass could be an egress clsact act_ct or a
-parent classful qdisc filter running ct.
-
-In the child's flower filters, skb_flow_dissect_ct() reports +trk+inv
-with the zone when nfct is NULL and post_ct is set. After this reset it
-reports no ct key at all. A chain miss in the child would also record
-post_ct = 0 in tc_skb_ext, but only for marked packets.
-
-A typical mark qevent block, such as a mirred mirror to a monitoring
-port, runs no ct, so nothing sets fresh metadata. Would saving and
-restoring these bits around the qevent classification avoid the
-difference between marked and unmarked packets?
-
->  	fl = rcu_dereference_bh(qe->filter_chain);
->  
->  	switch (tcf_classify_qdisc(skb, fl, &cl_res, false)) {
-
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-gro-tc-meta-v1-1-06e53a77c4ae%40certik.com
+2.53.0
+
