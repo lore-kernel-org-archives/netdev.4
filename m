@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000495;
-	b=PjkwYDJ7BWGd7MfrMK1z0SNtF7Nea0QXxVO5S+48txET2HUJTsqFrj0dmf/r88HMHQRQ
-	 b8iMt5n9/AMN4YUpNaVCD7pojV79QBtXuCDXGZkJLhhFRNDBpXfeITZTnH4xf3MTJEaYQ
-	 OqKCFigkLwJXvJ98hnXu/7vdF+vO2Aj7qY0s9ZFPMDd7LfFl5/pJrS/aC0a8UyOkwUSsN
-	 yA1qef8j+06NX3gRuX6aElCcwu/UyZqZr0P33mjk9zX+izkPRwlutaUq6g0x7pDhdI4su
-	 WkihsPYBdUf7ARG52YNvy+Vsl7zo9Q6ftWdWnoqxJqPZVTFhEgEhV3YkXxoGXyyYONw==
+	t=1797000506;
+	b=fV7FLgXxZqiwIiXUx/zsirlv6hP3vCT9XW2v0s9ikvr3RJlHzWmoKA/hTFqHLlXDj9Wb
+	 VqyusL2fT16+VY1QUdGMy4YyfrURdoYxcaY44t+1RoYxhrnYbK4akmE6o2iKEVkg4C4Lj
+	 9DYKRy5XiZ9Jy/88nN51a0nsULgCw/e1w+LFHOlg8PKNGk+7ZvepnMBGhLHIhXHvRhhK8
+	 T86+Exox1PYLai0177jUJNoCkiPLibO55XW0lzoHcXl654ZoOpU/sqJfslVyfHMLBAVEh
+	 2HpEDYwTRFse/PVByOrQPpYjUt4W4tfBQ0vW5BWrCdkfnuiDKPrtuTCmEt8et9qjliw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000495;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ra3DV0G+VN8xDDRkA3PHxl4Qhmlo0zZL4bLoDc/ZdvM=;
-	b=FBz3nQqtJAdg8bZZXwD1rrHu27679h6aojDaEPmiOXxrNAImqY1t/IeAK2Gu3JMoWwCL
-	 N/bI3V70SVijMXclNPtrOzDxX/JNhl6MeJPTKcejO2Fx/7A92M6NqNwBztIPE8xM7qhaK
-	 h+SfdIqcXQL15Sy1bSB0s5jLwhC/FLX3L7bffjDHkFJj/3TIzAbiF9imLgSKGZiDy277I
-	 PJeWChEbv2szKpd7uUyUUyaXrbFX5TkeZg6ER4qwYfnPIrmQnzURC48HuR4dvQO4XMNnC
-	 OzaLbiQcIi4qcTeqEdhMxDIUt5T5M7um3I9dU4fpJtn+iJ8UIOr+Tk09zAMB/Kkn1oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000506;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=KAwLIG5kYcVz2HnCFzdHY23noGKo0UVj9lIrwStYk3U=;
+	b=n/QJZtVO73fFWgDbydZ7nGd/3mD+KUc7uhBFGDmLocezWqx9YWM65wl1RmvvY/DDjdaC
+	 KU9swz0Q+fS+Avti0BPKC4RD7LcsAO9hWcsgih7m5eNSrA4kwJ/nQzEFMxZB5ARmVPt03
+	 bpwY44ShBUZ2VLmBEAbhtSJNk9ZX0XkhU3oi4TDGH8iSO8vjAzIX+BdngHRCot0+7ZGrD
+	 07Lf6QUmGqqgyzd7TYMfFS9hpF5U0SA0u1PuIns8l8vY1C8t+j/JFrQ1gHAxnbqsCw0SC
+	 6q12wvQvm8Ep9o1Y05cxU+Cl1IterZviOlJeRBZf1ZE5xdrl3XlIqJZHqK/MSXjyMDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYPUFPSQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ruxe82m0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B28606A31D;
-	Fri, 11 Dec 2026 14:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60AF606A33F;
+	Fri, 11 Dec 2026 14:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYPUFPSQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0D1F01563;
-	Fri, 11 Dec 2026 14:48:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ruxe82m0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046081F0156B;
+	Fri, 11 Dec 2026 14:48:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000495;
-	bh=ra3DV0G+VN8xDDRkA3PHxl4Qhmlo0zZL4bLoDc/ZdvM=;
-	h=From:Subject:Date:To:Cc;
-	b=GYPUFPSQ6c2l2s6s6SoeZcDoB2faeKHxwikfzVUvEShwla2OvoAcrEH3dij20iwC3
-	 AnaZ90z3mEf5RnrEdWA0X6vQttkz3zj4Qq/nCUzLm5Pc+62SkvPSz7rbaSsPN0UMgD
-	 j+qH56yAVcbymwDKblyKI2OAHVrcB40Xxl/1Vg4c6RE2+73+BGhnvWIeXaCh4rCJO1
-	 GAmmD22DFs/q9J5b6IahqlZmA/MAFKg47WXolU65g+nbI+N6RwvQiGKElC8aC6oVAE
-	 WvxEYivXkoQHRMNde7Xniw6J58tqxIawyZzESwIWnjiWxYCSWfgemFAZqs8vLUUXdl
-	 ib8P8RjA5mmuw==
+	s=k20260515; t=1797000506;
+	bh=KAwLIG5kYcVz2HnCFzdHY23noGKo0UVj9lIrwStYk3U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Ruxe82m0B+ULnZgXGZZ5zjXoOEw/WrIINrUTE5oqaup0bvlbCcs+cZiQwFm6NiD5c
+	 PY0dcIfsi/4prgVCN3dy6oae1TPRH7OSgyB8uNJx30AsNEv2+ygPrgQL64qiyS/+Wd
+	 kf0xph4VohMsqKl5QPMYGs4goXDDTMWw4JzWbhqUQz64jgvFyiZ+LzodfIfHq50b9Y
+	 ENw2n1STcmd0nbtSFE/liyCb2Crpdm4psPUvtl+0UGAR34M+Ex2w9LSP0TJYCpxQ5m
+	 OhFUilUDG7EKmrGjiE6LNOKkEe1TTFCNjdmDORw0cnmjcvAgV6Ck2i5OkqbD73aLCj
+	 +fkR2q/9ZkhOw==
 From: Chuck Lever <cel@kernel.org>
-Subject: [PATCH net-next v4 00/10] Deliver TLS session tags to upper-layer
- consumers (NFSD)
-Date: Fri, 11 Dec 2026 09:48:01 -0500
-Message-Id: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+Date: Fri, 11 Dec 2026 09:48:05 -0500
+Subject: [PATCH net-next v4 04/10] handshake: Add a session-tags argument
+ to the TLS done callback
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,12 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23P307DIBQG8FdZuJYJFNbVq72H8YI/py3ageEgm
- Vn67lIWjcZdHs7Hj48rQUgekDztriRB8ehjqIN82BE76zAB9a7ORDBxYIoLmhekCLjlaNYT0sE
- xJoU6dqOUpF57TzD6SyOfSYBMA1wyeblt8MO8gs2buGWNRqAm6WDn7eg7/XjWPmz72WOO6bO1K
- 7yJrUit8r9I4ZRR2RvH3SCdUuIUk7YL7G08t/eL+BE4v/eVIqqg1bHXijnoR3t6gxRg2cc03YT
- ut9DdEboqDFz0fDhI6wz7I6zr+gV3OaFVcQEAAA==
-X-Change-ID: 20260512-tls-session-tags-9d0042583f44
+Message-Id: <20261211-tls-session-tags-v4-4-849356f6c73c@kernel.org>
+References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 To: Donald Hunter <donald.hunter@gmail.com>, 
  Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
  Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
@@ -75,172 +71,186 @@ To: Donald Hunter <donald.hunter@gmail.com>,
  Eric Dumazet <edumazet@kernel.org>
 Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org, 
  linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
- linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>, 
- Hannes Reinecke <hare@kernel.org>
+ linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7617; i=cel@kernel.org;
- h=from:subject:message-id; bh=v/nEHbBbHHFmhfdu2FECy7TQkB4hpimPMfaySAasRLw=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0lLxsmo1RIhl0mB0QvD8RG7j4qLk/mDHMbC
- Dj+9ISJC06JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNJQAKCRAzarMzb2Z/
- l9brD/9K+BwW4WB6ionzVCQwLPaKGyNMHKy3s5SQ9iWYWusoII9oIDbgM6EhKYi9PDdIAGvfB/h
- j9cGrmR6n+wpd/bMwCqwlEvcwNbLCo+Kb1tcF3OH7y+/v88uZY3eetlXGQA7AVs/6p0QdJaqz58
- zXHjCeOLNdSMHNacL46pUyxupEaJjky2sDO969YPebLcidbHTOYfSbk4wT/iuXOScf0r8aj3ict
- MfG1Q3DOh9zkj6wSs7Ff3y2NyQgOjbDt8t93hRlkPWsqd/RtPFhVKvATqmgME7RIjd3oi3dVGGV
- oRqC2pAQEHATvH1prdQezqSbEauaPW5V4C6pQsdOoMGMtGDIiXb28gK22XWHq8BZ98z5SWwhgqN
- Nauaec7/3T7RqkBCr4+U6JyMIHcQoTW0p8e+pya2TNsnL2kpIXzujfZOl4ftUW61fEUVZgPZdlR
- B7jtH1F/EJTHmyIilSPf6Pb/4ZPfraP3c/VqEjwgEWvcUP0mfWY5p8OARCFuKTGOpFNWvFBlC9y
- wyjoiCIdsqj4ZdrsA2CwF/9Jn22iF3SLWfwFZFQ+4s/gNoegk8dAjEP+b8zXP7444NnBEHL3CHk
- +wKIpEneEg2Ne2VFaQBmOkJ9rMtX12u0CYzIeT9XF8wT7rGxopNB9g/HTb60b7PF6un2uZaXRwW
- 69fVMEIl5WTE1lg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6425; i=cel@kernel.org;
+ h=from:subject:message-id; bh=D7lg0uXEmGJ0Bjws+udfFbNj6fZ94HvrdHd02GTHBXA=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rt8K+sOhvfxAIZhtcSZV+biVEsfA/snwHe
+ V2RlD8Go1iJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ l+9SEACXaPYxbC+BLzUJ5hvcLrHRvOn1AhrrF1ioIwrq+CeTxYnfdOlu0fW6uqjpmGgpRmsqv5q
+ OeXa72slHUtzTFZFW+4wO50boFuQuuJKevnvLUoTKFaFL3gWq1NfDUpA5R3TVOs+1C1xSaPn9XQ
+ EH0h7y7Bp+Axl/rg2h3vIUG2X1b1kzhUOnXQjbm1Xstfqs2NarrkQbOBQNrRQN49RF8LATpuavZ
+ Cipu6APWuBcH5sYT59nD1cEKu4Blar2GIaGC6fsrib/NIh6KAl7bQ2U7rWBREZyMSfOf0gfOb+y
+ G45o4qEwuq4AMC9KEucuYlcnZe3txZAUdvNh2QyFlzsmNgkuxgVmjdgnRVHBPgws9M1US0I7OE2
+ wF707v3p4EfRBy4C76opW/UVgkmBSSc2m7KQped4E4Va8wxMGDqiFTfjVIUNHU7bZfYPGfNdvtJ
+ QoXev+IOgrJv90ClfdjiylH8qsHcyBIREILPe8SdVnah0RxGhAJiueXZMnHC4ae0CzZ9k2Ppj0y
+ EwhHTIGeWSw5lBXqRN8zKEKz81flIdYlPKq+djcJINX9kWCAW+i2Mi++mBNO0g3YvfJx9CBrz1c
+ zbPuAL9PIowPxAun/sVI/1ovMGJoPbgb/gqb5aOHfIEUSO2fszdR78ABfT6GRb16HpVS6ytLEk1
+ qUf9VGGzVpNk/Cg==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-NFSD controls remote access to its exports today by IP address and
-hostname. Neither of these are cryptographically secure. For
-instance, a MitM can replace the response to a server's plaintext
-DNS query. As a result, a malicious NFS client can pretend to be a
-client whose hostname matches one that has access to exports it
-would otherwise be denied access to.
+Session tags arriving in the DONE downcall have to reach handshake
+consumers for authorization decisions. The completion callback is
+the only path to a consumer, so carrying the tags there requires a
+new argument on tls_done_func_t. That signature change ripples
+through every existing TLS handshake consumer in the tree.
 
-So instead, we want access-control decisions to be based on
-cryptographically-vetted objects such as TLS peer-certificates.
-In-kernel x.509 parsing would duplicate work mature userspace
-libraries already do, so tlshd should evaluate peer certificates
-in user space and pass those results to the kernel.
+Add the @tags parameter ahead of the functional change. No consumer
+reads it yet and the handshake core passes NULL, so behavior is
+unchanged. Isolating the mechanical signature churn confines the
+tag-collection patch that follows to the handshake core.
 
-The certificates are evaluated against admin-defined policy, such
-as whether the certificate's Issuer matches a particular string.
-tlshd then marks NFS TLS sessions with those policy matches. Admins
-also provide a set of tag names on each NFSD export (allow_tags).
-A tag thus works like a group membership. Each session carries the
-tags its peer certificate earned, and each export lists the tags it
-admits.
-
-The kernel then only intersects the two tag sets. It treats each tag
-as an opaque string, and does not know what the tag means or why a
-session or export carries it.
-
-When an export has an allow_tags list, NFSD grants access only if
-the session's tags intersect that list. Computing the intersection
-is quick and completely separate from the details of parsing x.509
-certificates.
-
-A yet-to-be-posted patch series introduces tag set support to the
-exportfs command in nfs-utils. tlshd 1.5.0, current as of this
-writing, already implements TLS session tagging.
-
-Still possibly in plan:
-
-- Rename tags as "group memberships" in the tlshd and exportfs
-  documentation, since that is the term PAC, SSH and AWS deployments
-  use.
-
-- Pin the string format in the uAPI by specifying a character set,
-  maximum length and the existing cap, with any other format rejected
-  at the DONE downcall. Optionally, reserve a prefix: namespace so other
-  upper-layer protocols (NVMe) can't collide with NFS tags.
-
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
-Changes in v4:
-- Rename stringset_intersection() to stringset_intersects() (sashiko).
-- Leave an allocated dest untouched in stringset_copy() (sashiko).
-- Fix the stringset_add() kernel-doc on a repeated pointer (sashiko).
-- Check exact results in three stringset KUnit cases (sashiko).
-- Pass session tags through the completion-gate KUnit case (sashiko).
-- Add a doc entry for the max-session-tags attribute (sashiko).
-- Change max-session-tags from u32 to uint (sashiko).
-- Document that memory pressure can drop the whole tag set (sashiko).
-- Explain why a failed tag copy closes the connection (sashiko).
-- Link to v3: https://patch.msgid.link/20261113-tls-session-tags-v3-0-91271964cdb0@kernel.org
+ Documentation/networking/tls-handshake.rst |  3 ++-
+ drivers/nvme/host/tcp.c                    |  3 ++-
+ drivers/nvme/target/tcp.c                  |  3 ++-
+ include/net/handshake.h                    | 16 +++++++++++++++-
+ net/handshake/tlshd.c                      |  5 +++--
+ net/sunrpc/svcsock.c                       |  4 +++-
+ net/sunrpc/xprtsock.c                      |  4 +++-
+ 7 files changed, 30 insertions(+), 8 deletions(-)
 
-Changes in v3:
-- Replace the sloppy cover letter.
-- Avoid a double free in the stringset capacity KUnit case (sashiko).
-- Add list markers to the stringset kernel-doc Return: lists (sashiko).
-- Move the duplicate session-tag KUnit changes into patch 5 (sashiko).
-- Link to v2: https://patch.msgid.link/20261112-tls-session-tags-v2-0-a587a50de7fc@kernel.org
+diff --git a/Documentation/networking/tls-handshake.rst b/Documentation/networking/tls-handshake.rst
+index 4f7bc1087df9..7e9f4bd659b4 100644
+--- a/Documentation/networking/tls-handshake.rst
++++ b/Documentation/networking/tls-handshake.rst
+@@ -169,7 +169,8 @@ The synopsis of this function is:
+ .. code-block:: c
+ 
+   typedef void	(*tls_done_func_t)(void *data, int status,
+-                                   key_serial_t peerid);
++                                   key_serial_t peerid,
++                                   const struct stringset *tags);
+ 
+ The consumer provides a cookie in the @ta_data field of the
+ tls_handshake_args structure that is returned in the @data parameter of
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 8a5040b3cb7a..479639b404f7 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -2022,7 +2022,8 @@ static void nvme_tcp_set_queue_io_cpu(struct nvme_tcp_queue *queue)
+ 		qid, queue->io_cpu);
+ }
+ 
+-static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
++static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid,
++			      const struct stringset *tags)
+ {
+ 	struct nvme_tcp_queue *queue = data;
+ 	struct nvme_tcp_ctrl *ctrl = queue->ctrl;
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index cfc0e462d81f..28f01a7cdd0c 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -1892,7 +1892,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
+ }
+ 
+ static void nvmet_tcp_tls_handshake_done(void *data, int status,
+-					 key_serial_t peerid)
++					 key_serial_t peerid,
++					 const struct stringset *tags)
+ {
+ 	struct nvmet_tcp_queue *queue = data;
+ 
+diff --git a/include/net/handshake.h b/include/net/handshake.h
+index 8ebd4f9ed26e..c227d42bd767 100644
+--- a/include/net/handshake.h
++++ b/include/net/handshake.h
+@@ -10,6 +10,8 @@
+ #ifndef _NET_HANDSHAKE_H
+ #define _NET_HANDSHAKE_H
+ 
++#include <linux/stringset.h>
++
+ enum {
+ 	TLS_NO_KEYRING = 0,
+ 	TLS_NO_PEERID = 0,
+@@ -17,8 +19,20 @@ enum {
+ 	TLS_NO_PRIVKEY = 0,
+ };
+ 
++/**
++ * typedef tls_done_func_t - TLS handshake completion callback
++ * @data: opaque context pointer set via tls_handshake_args.ta_data
++ * @status: zero on success, otherwise a negative errno
++ * @peerid: serial number of peer identity key, or TLS_NO_PEERID
++ * @tags: session tags assigned by the handshake agent
++ *
++ * The @tags pointer is valid only for the duration of this callback.
++ * A consumer requiring persistent access must copy the set with
++ * stringset_copy().
++ */
+ typedef void	(*tls_done_func_t)(void *data, int status,
+-				   key_serial_t peerid);
++				   key_serial_t peerid,
++				   const struct stringset *tags);
+ 
+ struct tls_handshake_args {
+ 	struct socket		*ta_sock;
+diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
+index 7567150c2a4f..997edc3fe31c 100644
+--- a/net/handshake/tlshd.c
++++ b/net/handshake/tlshd.c
+@@ -26,7 +26,8 @@
+ 
+ struct tls_handshake_req {
+ 	void			(*th_consumer_done)(void *data, int status,
+-						    key_serial_t peerid);
++						    key_serial_t peerid,
++						    const struct stringset *tags);
+ 	void			*th_consumer_data;
+ 
+ 	int			th_type;
+@@ -105,7 +106,7 @@ static void tls_handshake_done(struct handshake_req *req,
+ 		set_bit(HANDSHAKE_F_REQ_SESSION, &req->hr_flags);
+ 
+ 	treq->th_consumer_done(treq->th_consumer_data, status,
+-			       treq->th_peerid[0]);
++			       treq->th_peerid[0], NULL);
+ }
+ 
+ #if IS_ENABLED(CONFIG_KEYS)
+diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+index 498c5096eef9..f21522dd51f2 100644
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -414,13 +414,15 @@ static void svc_tcp_kill_temp_xprt(struct svc_xprt *xprt)
+  * @data: address of xprt to wake
+  * @status: status of handshake
+  * @peerid: serial number of key containing the remote peer's identity
++ * @tags: session tags assigned by the handshake agent
+  *
+  * If a security policy is specified as an export option, we don't
+  * have a specific export here to check. So we set a "TLS session
+  * is present" flag on the xprt and let an upper layer enforce local
+  * security policy.
+  */
+-static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid)
++static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid,
++				   const struct stringset *tags)
+ {
+ 	struct svc_xprt *xprt = data;
+ 	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
+diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
+index 173e3b0fd7a3..06a1817eb42b 100644
+--- a/net/sunrpc/xprtsock.c
++++ b/net/sunrpc/xprtsock.c
+@@ -2593,9 +2593,11 @@ static int xs_tcp_tls_finish_connecting(struct rpc_xprt *lower_xprt,
+  * @data: address of xprt to wake
+  * @status: status of handshake
+  * @peerid: serial number of key containing the remote's identity
++ * @tags: session tags assigned by the handshake agent
+  *
+  */
+-static void xs_tls_handshake_done(void *data, int status, key_serial_t peerid)
++static void xs_tls_handshake_done(void *data, int status, key_serial_t peerid,
++				  const struct stringset *tags)
+ {
+ 	struct rpc_xprt *lower_xprt = data;
+ 	struct sock_xprt *lower_transport =
 
-Changes in v2:
-- Drop v1's 1/9, sent ahead of the set per Jeff and now merged.
-- Adopt the pinned hr_file/fput lifetime model.
-- Adapt to the errno-valued handshake status (hp_done takes int).
-- Rename "tagset" to "stringset" throughout (Hannes)
-- Warn and return false when a query precedes stringset_finalize().
-- Add a patch with KUnit tests for stringset.
-- Split the hp_done session-tags argument into its own patch.
-- Collect the session tags before taking the completion gate.
-- Pass ownership of the tag set to handshake_finish_complete().
-- Add handshake_session_tag_len(), shared with the NFSD parser.
-- Add KUnit tests for session-tag collection.
-- Check the file reference count in the completion-gate KUnit case.
-- Rename the ACCEPT cap attribute MAX_TAGS to MAX_SESSION_TAGS.
-- Publish the saved tags with smp_wmb() and test_bit_acquire().
-- Deny a tagged export on the non-mTLS arms of check_xprtsec_policy().
-- Extract nfsd_nl_parse_allow_tags() from the netlink export parser.
-- Build stringset only when a consumer selects CONFIG_STRINGSET.
-- Free the session tags as soon as hp_done() returns.
-- Report a rejected session tag or allow-tag through the extack.
-- Show allow_tags in /proc/fs/nfsd/exports.
-- Record the client address and XID in nfsd_export_tags_denied.
-- Link to v1: https://patch.msgid.link/20260605-tls-session-tags-v1-0-47bd1d94d552@oracle.com
-
----
-Chuck Lever (10):
-      handshake: Add tags to "done" downcall
-      lib: Add a "stringset" data structure
-      lib: Add KUnit tests for the stringset data structure
-      handshake: Add a session-tags argument to the TLS done callback
-      handshake: Pick up session tags passed during the DONE downcall
-      handshake: Add a kunit test for the completion gate
-      handshake: Advertise the session-tag cap to user space
-      SUNRPC: Copy the TLS session tags when they are available
-      NFSD: Implement export tagging
-      NFSD: Add allow_tags to the netlink export interface
-
- Documentation/core-api/index.rst           |   1 +
- Documentation/core-api/stringset.rst       | 243 ++++++++++++++++++++++
- Documentation/netlink/specs/handshake.yaml |  23 +++
- Documentation/netlink/specs/nfsd.yaml      |  10 +
- Documentation/networking/tls-handshake.rst |  62 +++++-
- MAINTAINERS                                |   8 +
- drivers/nvme/host/tcp.c                    |   3 +-
- drivers/nvme/target/tcp.c                  |   3 +-
- fs/nfsd/Kconfig                            |   1 +
- fs/nfsd/export.c                           | 194 +++++++++++++++++-
- fs/nfsd/export.h                           |   9 +
- fs/nfsd/netlink.c                          |   4 +-
- fs/nfsd/netlink.h                          |   3 +-
- fs/nfsd/trace.h                            |  27 +++
- include/linux/stringset.h                  | 191 +++++++++++++++++
- include/linux/sunrpc/svc_xprt.h            |   7 +-
- include/net/handshake.h                    |  50 ++++-
- include/uapi/linux/handshake.h             |   4 +
- include/uapi/linux/nfsd_netlink.h          |   1 +
- lib/Kconfig                                |  12 ++
- lib/Kconfig.debug                          |   6 +
- lib/Makefile                               |   1 +
- lib/stringset.c                            | 191 +++++++++++++++++
- lib/tests/Makefile                         |   1 +
- lib/tests/stringset_kunit.c                | 317 +++++++++++++++++++++++++++++
- net/Kconfig                                |   1 +
- net/handshake/genl.c                       |   5 +-
- net/handshake/handshake-test.c             | 316 ++++++++++++++++++++++++++++
- net/handshake/handshake.h                  |   9 +
- net/handshake/netlink.c                    | 110 +++++++++-
- net/handshake/request.c                    |  61 +++++-
- net/handshake/tlshd.c                      |  10 +-
- net/sunrpc/Kconfig                         |   1 +
- net/sunrpc/svc_xprt.c                      |  11 +-
- net/sunrpc/svcauth_unix.c                  |  14 +-
- net/sunrpc/svcsock.c                       |  63 +++++-
- net/sunrpc/xprtsock.c                      |   4 +-
- tools/net/ynl/Makefile.deps                |   3 +-
- 38 files changed, 1934 insertions(+), 46 deletions(-)
----
-base-commit: 9cecd5856d2c3dae5f6b1b0b45fabdbf4ed256e2
-change-id: 20260512-tls-session-tags-9d0042583f44
-
-Best regards,
---  
-Chuck Lever <cel@kernel.org>
+-- 
+2.56.0
 
