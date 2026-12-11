@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952992;
-	b=RmQd6utTsxRcc6KF1AEoVbrpEB4M6pGU+eyRqY34JKJQZbCWb165QDwgjP7QSoMaPQ4S
-	 wjhOC7/grHhKqAya6owY1cg05xzxsnNlDU9e+UScEcRzcRLoWSZVLZCqxXWAut5G6xczO
-	 iKGzreEEWZf9QFe13FtNCviEaxir8VDwddfLgNF0yHoVlHm3tkbeAAlFtm/YjArp53w/a
-	 uz/qkK4Y5bkGqreiJQgslhohb7QzVMJ5bc33hQ5UGTu4hQQ46VRYQcORY/4t4wrLj3iwU
-	 h6a0Q38Ti5FWwfTFL8ebHVLJNAWfQg38YQJCvZ0LKSpM1/QcuZlzPX9bLrolSsFXPVw==
+	t=1796952995;
+	b=d2bTPVhKIb8vD+ile4Vw+C3gT2ESclOEUJU6l/KwFaDlf3j1kWqRRekBPXCfFPjj7YdU
+	 8s8FQF6BO1uDCLS8K+KTDYZ/Q17/65QwGw0VJrgtR3iAcp320IwzQRZO0Hhy+loMM3/bC
+	 3y7ojbCmjjbNfEnOYF3PXNwdbxzHyDbXupFDkurDv6Gp+nrgkwjN1GPxuU3BNBlf8DRsf
+	 SIhG1I5MiM+4K2ZcKWpQTN6bqEF9hHnQtPBNeE6bgszG8JAo4GN6lEOq4I58SkfKxQzNr
+	 Id6nUWFkNZNdmQMKbmdYkE98hEAwSnqDjrbpEAba5NYamG7KVYz8+9GIB57+USdmczA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952995;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=urGr6Kfiw+Wi1iChNHLvmmnS3As91ydZogW8sL6SQQo=;
-	b=HZqwRwMiKndgpDmpcg15FoF0ajALhRtDzDDjdV0tv9FqpCzDPREGbkc9ZMtQWL44wElz
-	 bSlrjQvexwCMAsLBi0vSYfYN/yOABVaUPsSvz3FZIuHtXUWauqnR6GPdCRCnJm87srTtI
-	 U1TFTLScN8m5TUey/FIQKqG8EuHjGku0vhhgrlxkfs3R+EQOjl0RVkfGV4Gs1VZ873zxX
-	 8TYRL6izpEIUqssODzRIWnf2coaSIimsf9sDZhrK7AIm6a3rvMGcbM6tNkuPWIJO9rthW
-	 xAt4ZEXHf7PhT7t8QLuMwTzHc9fVnvj4bTbHsd2rZ7YKB4qLPNj1Y1shegafKzdHI9Q==
+	bh=Vw6Z0M8UV+lMMCXqGj5tdE1WgJf0H731jN/z5uXHL2Y=;
+	b=D950TkiIBa7sogItmJ+tlq7UzMjHYeDEy/osaBK5w5sVMWj1YeX60lz4zVbZVFnea3hx
+	 fwIZeSs+MTTGAKcIczhiTsLhbe5bKoGFMgkeCuZZnGcw1w9iXBVw07K1dHVxxQNstp2mH
+	 TwMXJuacHiKd2NzKtBKQxV1hrAU+URtUs0I4DjzqxiSPuw/EVSqs2lFmrEL7fFd+A7ucj
+	 SJtTmPevXwKCnVq5rGx7CW5WKp9ydx3bX8ESeOZLMRw1xTbDFa7d4D0yUBGnTtjoUpiht
+	 WcJ3ddzv+WQCuXXUwBv26UdcXdp3gVqCJP4b5S1K3ShThPDZF6IicsRlpIsCDlxBb3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaREHZgy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lK79lKOD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CB8606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CC3606A31A;
+	Fri, 11 Dec 2026 01:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaREHZgy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A07E1F0093B;
-	Fri, 11 Dec 2026 01:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lK79lKOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE781F0093B;
+	Fri, 11 Dec 2026 01:36:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952992;
-	bh=urGr6Kfiw+Wi1iChNHLvmmnS3As91ydZogW8sL6SQQo=;
+	s=k20260515; t=1796952995;
+	bh=Vw6Z0M8UV+lMMCXqGj5tdE1WgJf0H731jN/z5uXHL2Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AaREHZgyukgFU2Ig5PaBhYqbC5aIlEFZbz3LYbDd6aDpavJ/nOgkclR4Ilzt5/I7t
-	 E1CEz2i5WbrP6p6nUrrGzXX/Kc9m1HFmjksu7jtGgKPIRVKYU60wwt6IR1pAXYfxpC
-	 qhmYjZJwAXmYqobMHNSsOQGx4t4jPdfGinfRjpJm6RWEb2d+P3c7v6Ue0sG+IL2I3n
-	 oHiL7HACMn1P5EapNoKFL6AK0HBbXnGZydj5NMfVvl4s0jPG2SoqhPqz3Ig6McTFst
-	 nL9stzShmkA2imFdfLfnsfUMHGK3Kb2NqoYm+/zVnV+avqI4fZ5PepUatxd2KQFwmw
-	 CAX1CPJsN+0YQ==
-Subject: Re: [PATCH net] net: mctp: propagate local route creation errors
+	b=lK79lKODK3BrWBOHOTwuMOlHqlhvOkUlvGEn1eGLbYnKZteFVJWzAdiThdFUOhFcq
+	 YOLFgpA2dbfoZa91aASU9useAzQ3g5eqgpzat9Phjxc7F70JaDkND6KEEzMHemV3ig
+	 jPGyg2myO45vrGC0WQLEuPZd0j52CgIM+CSYN6uh/Z/NOzJuCK3xuRdVcYaDjBdChG
+	 HpQRGK1M94/YTY+79T+yfnU7K1koiPM0/XspibeujxkbRfAaG7ZOsyMS702Cbcjo7G
+	 5t4kV/02FgMiTW3CWGHugz9ijWgEnKYdEtz11bRTAtIGvm/ksb2sCJhusgBmzRjncJ
+	 PbPO0/enYhMzA==
+Subject:
+ Re: [PATCH net v4 1/4] rocker: fail the bridge join when the offload fails
 From: netdev-bot+sashiko@kernel.org
-To: rlaguswns901@gmail.com
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
-Date: Fri, 11 Dec 2026 01:36:31 +0000
-Message-ID: <179695299108.3148.2984185692272088350@kernel.org>
-In-Reply-To: <20261210010713.56011-1-rlaguswns901@gmail.com>
-References: <20261210010713.56011-1-rlaguswns901@gmail.com>
+To: koralilgun@gmail.com
+Cc: jiri@resnulli.us, vladimir.oltean@nxp.com, razor@blackwall.org,
+ idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, daniel.machon@microchip.com,
+ UNGLinuxDriver@microchip.com, alexandre.belloni@bootlin.com,
+ bridge@lists.linux.dev, netdev@vger.kernel.org, koral.ilgun@adtran.com
+Date: Fri, 11 Dec 2026 01:36:33 +0000
+Message-ID: <179695299353.3148.10132850497569049083@kernel.org>
+In-Reply-To: <20261210010815.1596371-2-koralilgun@gmail.com>
+References: <20261210010815.1596371-2-koralilgun@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,152 +78,119 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch makes mctp_rtm_newaddr() (net/mctp/device.c) return
-  errors from mctp_route_add_local(), but it still counts -EEXIST as…
-- [Medium] mctp: local route published before device address in
-  mctp_rtm_newaddr()
+- [Medium] rocker: bridge join rollback drops and reallocates
+  internal_vlan_id
+- [Medium] rocker: failed bridge join mutates ageing_time via deferred
+  switchdev
 
 --
 
-net: mctp: propagate local route creation errors
-
-This commit moves the mctp_route_add_local() call in mctp_rtm_newaddr()
-so it runs before the new address is published. Errors other than
--EEXIST are now returned to the caller. Before this, a route allocation
-failure still left the address in place with a success return.
-
-> diff --git a/net/mctp/device.c b/net/mctp/device.c
-> index 9f76ff092559a..c55ba5a3ee7b5 100644
-> --- a/net/mctp/device.c
-> +++ b/net/mctp/device.c
-> @@ -229,6 +229,12 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
->  	tmp_addrs[mdev->num_addrs] = addr->s_addr;
+> diff --git a/drivers/net/ethernet/rocker/rocker_ofdpa.c b/drivers/net/ethernet/rocker/rocker_ofdpa.c
+> --- a/drivers/net/ethernet/rocker/rocker_ofdpa.c
+> +++ b/drivers/net/ethernet/rocker/rocker_ofdpa.c
+> @@ -2583,10 +2586,25 @@ static int ofdpa_port_bridge_join(struct ofdpa_port *ofdpa_port,
 >  
-> +	rc = mctp_route_add_local(mdev, addr->s_addr);
-> +	if (rc && rc != -EEXIST) {
-> +		kfree(tmp_addrs);
-> +		return rc;
-> +	}
+>  	err = ofdpa_port_vlan_add(ofdpa_port, OFDPA_UNTAGGED_VID, 0);
+>  	if (err)
+> -		return err;
+> +		goto err_vlan_add;
 > +
+> +	err = switchdev_bridge_port_offload(dev, dev, NULL, NULL, NULL,
+> +					    false, extack);
+> +	if (err)
+> +		goto err_bridge_port_offload;
+> +
+> +	return 0;
+>  
+> -	return switchdev_bridge_port_offload(dev, dev, NULL, NULL, NULL,
+> -					     false, extack);
+> +err_bridge_port_offload:
+> +	ofdpa_port_vlan_del(ofdpa_port, OFDPA_UNTAGGED_VID, 0);
+> +err_vlan_add:
+> +	ofdpa_port_internal_vlan_id_put(ofdpa_port, bridge->ifindex);
+> +	ofdpa_port->internal_vlan_id =
+> +		ofdpa_port_internal_vlan_id_get(ofdpa_port,
+> +						ofdpa_port->dev->ifindex);
+> +	ofdpa_port->bridge_dev = NULL;
+> +	ofdpa_port_vlan_add(ofdpa_port, OFDPA_UNTAGGED_VID, 0);
+> +	return err;
+>  }
+>  
+>  static int ofdpa_port_bridge_leave(struct ofdpa_port *ofdpa_port)
 
 [Severity: Medium]
-Moving the route creation ahead of the addrs update seems to open a
-window where the new RTN_LOCAL route is visible but the device has no
-address yet. Is that intended?
+On this error path the port gives back the internal VLAN of the
+bridge and then asks ofdpa_port_internal_vlan_id_get() for one for
+dev->ifindex. The earlier ofdpa_port_internal_vlan_id_put() in this
+function already dropped the entry of the port. So this is a fresh
+allocation, and two things can go wrong.
 
-mctp_route_add_local() calls mctp_route_add(), which runs list_add_rcu()
-on net->mctp.routes straight away. Lockless readers can see the route
-from that point on. mdev->num_addrs and mdev->addrs are only updated
-later, under mdev->addrs_lock.
+First, ofdpa_port_internal_vlan_id_get() returns 0 when kzalloc_obj()
+fails. That is not unlikely here if ofdpa_port_vlan_add() itself just
+failed with -ENOMEM. The result goes into ofdpa_port->internal_vlan_id
+unchecked, and the following ofdpa_port_vlan_add() then programs the
+untagged VLAN on internal VLAN 0, which is not a valid internal VLAN.
+dev->ifindex is also missing from internal_vlan_tbl after that, so the
+next join logs that the ifindex is not found when it puts it.
 
-Before this patch the order was the other way round, so any reader that
-found the local route also found the backing address.
+Second, even when the allocation succeeds, the bitmap scan returns the
+lowest free bit. The port can come back with a different
+internal_vlan_id than it had before the join, for example on a
+multi-port switch where other ports have already moved to a bridge
+VLAN. Standalone IPv4 routes from ofdpa_port_fib_ipv4() and neighbour
+L3_UNICAST groups from ofdpa_port_ipv4_neigh() were programmed with
+the old internal_vlan_id. They keep pointing at the L2 interface group
+of the old VLAN, which the first ofdpa_port_vlan_del() removed. L3
+forwarding on the standalone port then breaks after a join that was
+supposed to have been undone.
 
-When this is the first EID on the device (mdev->num_addrs == 0), a
-concurrent mctp_sendmsg() to that EID can race with it, since it does
-not hold RTNL:
+The changelog says the undo does not check the errors of its own calls
+because it returns the join error anyway. Here, though, the undo
+leaves the port in a state that differs from the one before the join,
+not just unprogrammed.
 
-mctp_sendmsg()
-  mctp_route_lookup()
-    matches the new RTN_LOCAL route
-    mctp_dev_saddr(rt->dev) sees num_addrs == 0, returns MCTP_ADDR_NULL
-    depth == 0, so the NULL saddr is not rejected
-    mctp_dst_from_route() sets dst->saddr = 0
-  mctp_local_output()
-    mctp_alloc_local_tag(..., dst->saddr, ...) -> key->local_addr = 0
-    hdr->src = 0
-    mctp_dst_input()
-
-The looped-back message then carries source EID 0, which causes three
-problems:
-
-- Sockets bound to a specific peer will not match it in
-  mctp_lookup_bind_details().
-- A wildcard listener sees a source of 0 and cannot reply to it.
-- A reply sent to the real EID fails mctp_key_match() against
-  key->local_addr == 0, so the tag key lingers until the expiry timer
-  fires.
-
-The window is narrow and needs CAP_NET_ADMIN plus a concurrent sender.
-Still, this ordering is new with this patch.
-
-Could the route be allocated up front, so -ENOMEM can still be returned
-before anything is published, and only linked into net->mctp.routes
-after the address has been added under mdev->addrs_lock? That would
-likely mean splitting mctp_route_add_local() into separate alloc and
-insert steps. A failure at insert time would then need to unwind the
-address again. How would you prefer to handle that?
-
-[Severity: Medium]
-Is it safe to count -EEXIST as success here? It seems to assume that
--EEXIST means a usable local route for this EID already exists.
-
-mctp_route_add() returns -EEXIST whenever mctp_rt_compare_exact() finds
-a match. That comparison ignores rt->type and rt->dev:
-
-net/mctp/route.c:mctp_rt_compare_exact() {
-	...
-	return mctp_route_netid(rt1) == mctp_route_netid(rt2) &&
-		rt1->min == rt2->min &&
-		rt1->max == rt2->max;
-}
-
-The memchr() check earlier in mctp_rtm_newaddr() already rejects
-addresses that this mdev has. So when -EEXIST shows up here, the
-matching route belongs to something else.
-
-Take an admin who has added an RTN_UNICAST route for exactly EID X with
-RTM_NEWROUTE (dst X, dst_len 0). A later RTM_NEWADDR for X on any device
-in that net would go through this path:
-
-mctp_rtm_newaddr()
-  mctp_route_add_local()
-    mctp_route_add()
-      mctp_rt_compare_exact() matches the unicast route
-      return -EEXIST
-
-X is then added to mdev->addrs and the call returns 0, but no RTN_LOCAL
-route is created. Would packets to the host's own EID then resolve to
-the unicast route and get forwarded out a link instead of delivered
-locally? That looks like the case the commit message describes:
-
-  "RTM_NEWADDR can report success and leave an EID without a local
-  route"
-
-A second case involves two devices, A and B, in the same net. A already
-has X and owns the local route for it. RTM_NEWADDR for X on B passes the
-per-device memchr() check, gets -EEXIST and adds X to B with no local
-route of its own.
-
-A later RTM_DELADDR for X on B calls mctp_route_remove_local(). That
-match does not check rt->dev:
-
-net/mctp/route.c:mctp_route_remove() {
-	...
-		if (mctp_route_netid(rt) == netid &&
-		    rt->min == daddr_start && rt->max == daddr_end &&
-		    rt->type == type) {
-			list_del_rcu(&rt->list);
-			...
-			mctp_route_release(rt);
-	...
-}
-
-Can this free A's local route while A still lists X in its addrs?
-Incoming packets to X on A would then fail the route lookup in
-mctp_pkttype_receive() and be dropped. A later RTM_DELADDR on A would
-get -ENOENT, which mctp_rtm_deladdr() ignores.
-
-Would it make sense to fail RTM_NEWADDR when the colliding route is not
-an RTN_LOCAL route for this mdev, rather than accepting every -EEXIST?
-Route removal may also need to check ownership.
-
->  	/* Lock to write */
->  	spin_lock_irqsave(&mdev->addrs_lock, flags);
->  	mdev->num_addrs++;
+Would it work to save the old internal_vlan_id and keep the reference
+on the dev->ifindex entry until the join has succeeded? The rollback
+could then restore the saved ID without any allocation.
 
 [ ... ]
 
+> @@ -2471,6 +2471,9 @@ static int ofdpa_port_attr_stp_state_set(struct rocker_port *rocker_port,
+>  {
+>  	struct ofdpa_port *ofdpa_port = rocker_port->wpriv;
+>  
+> +	if (!ofdpa_port_is_bridged(ofdpa_port))
+> +		return 0;
+> +
+>  	return ofdpa_port_stp_update(ofdpa_port, 0, state);
+>  }
+>  
+
+[Severity: Medium]
+This check covers the deferred STP states that br_init_port() queues
+before the link. br_init_port() also queues
+SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME with SWITCHDEV_F_DEFER through
+__set_ageing_time(). After a failed join, that attribute still reaches
+ofdpa_port_attr_bridge_ageing_time_set().
+
+That handler does more than set the ageing time of the port, which is
+all the changelog says it does:
+
+- It lowers the switch-wide ofdpa->ageing_time when the port value is
+  smaller, and nothing raises it again.
+- It kicks ofdpa->fdb_cleanup_timer.
+
+ofdpa_fdb_cleanup() then rearms with ofdpa->ageing_time for the whole
+switch. So a rejected join to a bridge with a short ageing_time, or 0,
+changes the FDB cleanup cadence of every port on the switch. This
+happens because of a port that never joined the bridge.
+
+Should ofdpa_port_attr_bridge_ageing_time_set() get the same
+ofdpa_port_is_bridged() check? The deferred switchdev work takes rtnl,
+so on a successful join it should only run after bridge_dev is set.
+Please confirm that, though. Either way, the changelog sentence about
+the deferred ageing time should describe what happens to
+ofdpa->ageing_time.
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210010713.56011-1-rlaguswns901%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210010815.1596371-1-koralilgun%40gmail.com
