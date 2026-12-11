@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983884;
-	b=USRoTbLMyGmvDCAfOAf4Ci6Xf7KH9yDEyQQ/00MMGs0JWJ9G72nk6c3c3glrz7ZMbVxC
-	 hFDBV4G56pualrbMAJfjwfedGWHFQoogFTwh+zhxEHBLULV9kEIO2DTU7uaooYp1qscHF
-	 y0vwXb/C7lX3hi7Mj5z+vpb7sqwxh6EGn48gQ0cXrMFXFN6MPbxC/h2i+z/LwZffG+JxM
-	 AfJVx8pUcgtQF5pVDd69dS5D4cpzMNc7HVS0a0sZkiPHoJv4wKLCeXCJc5m7fhLLnVBom
-	 vmc8ZYGqjh3lwJnbyaGY5rHRyTi5dMLIA7tindEF//TxNC5igkWLsPyw7E68ER+TR0g==
+	t=1796984521;
+	b=nwrbQzajCQ8mKG1t8mARKlPI+g1w8RkPYqFZxLgN3g3YFXTnq2tJDn0T3jshPzPzbLWb
+	 p0wOv4nvjJBt2LPS90etjdw0UCLKfV3bLQSWT/kxsqWszNm8fuGbp1HPT1+Xxhp2sYt1L
+	 c6sg/v6WSPycgk3LfWPzv5/hRSf5llAc5HypJId69GSQLnOw2INiWQ2Sfudm4waovplI0
+	 cHveQcMTE0yEdkPDqfyej7uIkO6caI3OGFMcNmxntFVjRjTs9fZF6sHr5r7OXo+0SZyJG
+	 5+57m+mCnUHTjbQPCUKZZ5PLOYWFfhyGsqBp2XdOsAg3+oE33U6VYf2A9Ox0SBmHuqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983884;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=9+4BiIVCKcZoW9YxSqt/o8X0fw3EHpKKb+Z9j2PWy7s=;
-	b=FkVBdBhU6lIsKwFxUw37Ntl7J4eQKyBMfyQq8jZBnPGa442wCs1pBWI7Dtm1K5VONpll
-	 4J3sFbWQVx2o66iYOe1VvNE/q6RUirTalO0kuidx5yyaliUFRDRsPudzOvDsNTgtuHSKL
-	 Z3SZfp2uodeZYhgR7esMD2HoCkH2NmiFocqanQG1Mnn41RDZMA7re9uC4sr2xkbvE3z3o
-	 bqEtOgBRuecGRwz9Rl/qaqwooB22rODGhhogPcsFIp6rAEA99xVR+X+5cXkUaQCwfOi7q
-	 ml49cdBivtS29zNxqED+7sAR54ofn5n6BPJ6hhlZU4tExdOTuZNqw7FF0dplho+Dvrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984521;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=50gbufri26FuSZc9LI7LsRLiBRc4ns0KJkODVXdUjAc=;
+	b=1m0FALePeswBm6Pp8LQ3oRo7IOS9n2C2Rx+fVf9g3LCeGFw9q/jnR1Sr0HM0bSPAAZGw
+	 oxht8CFccb+4HewINIOzHWXf/8YXJQpsWefEDiPUPKlWgsjgK71plwVSEnTuwv1lNfvqv
+	 qNegDpURb17/MZiZw+PDfHeXdfDghoNQc3McgGpKoZpI5/T3TJW6ZG333d3BQSUBr5fVG
+	 rsyUed/BSyM03OOLlenWlqrdSKLlg3OlQWZkakVWhiyaE82TnURl2GLCliE2pDlrjjLdp
+	 6RniyLF87mHDW4VX3KCXko26Ln6Px9B2PsZ+p53TXjiEePaISJeCiGNf3Nhzb6yNfqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=fzQ19eZh;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKFXinEd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F04D606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F04D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2E6606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=fzQ19eZh
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id E833D207FC;
-	Fri, 11 Dec 2026 11:11:20 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id m3naWlPf5hn4; Fri, 11 Dec 2026 11:11:20 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 15CF42067F;
-	Fri, 11 Dec 2026 11:11:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 15CF42067F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796983880;
-	bh=9+4BiIVCKcZoW9YxSqt/o8X0fw3EHpKKb+Z9j2PWy7s=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=fzQ19eZhaVJGXAgGYYjSZJybAOvi7ScEnjEIpFRqS44Q+iGHY5eC7t3uWhhLzCpG1
-	 sBfnr8VAsvF/EXaZalHAy7xhs8N7QwLnwLTYdmE1Wm9VpudOLyuA0rD0thGwxfeYwu
-	 EMeKe8ZsWU0NIYZd77HUeOUFXlvJumqCPpmG380duVXBi4+OEYbZJizxXltEMFtrHG
-	 qm7syFFvUFCGUIuBqLGV9JucplnPYWzIae2FVbTZ0AXqXqziBS6QiwAoRiNY40m20Q
-	 bdxakUxOpyabEkR3n2PRxJuYOXs4kveTsyXuFupHXH2wAkJ/hIyemGNgCSxo2rqMo3
-	 VvmzUKMVmU0Vw==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 11:11:19 +0100
-Received: (nullmailer pid 1006566 invoked by uid 1000);
-	Fri, 11 Dec 2026 10:11:18 -0000
-Date: Fri, 11 Dec 2026 11:11:18 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Paolo Abeni <pabeni@redhat.com>
-CC: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH 0/22] pull request (net): ipsec 2026-12-01
-Message-ID: <axvMRs0G4aFieCjN@gauss4>
-References: <20261201124252.1163254-1-steffen.klassert@secunet.com>
- <cbb38c8c-db96-4aa2-98f1-4cc57c579b25@redhat.com>
- <axaAnuWPAjcPn60c@gauss4>
- <38ce7c6f-d0ff-4205-9609-ed3843a190c7@redhat.com>
- <axaKVGNXxqj3d2gK@gauss4>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKFXinEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31F91F0092B;
+	Fri, 11 Dec 2026 10:21:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984521;
+	bh=50gbufri26FuSZc9LI7LsRLiBRc4ns0KJkODVXdUjAc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oKFXinEdIQ2xTXxQcYzosulzl8C+6awvmkUS4HLQMdKnVcajZcZ5NdsCoS/XSIX7G
+	 QmLiSJLd5EJpS4wdcp2aZ79ck4F5XPIf4nqFLjRHpoAhmKlj4qyq3jh3N9sJzoe4Tg
+	 l+HnLiYmjK3ehQiS/smn3V0V+lYW69w55UZ2esisDJc3exxsXzIRa+CDvBTaMp1RzH
+	 /j1QI7XnEFLvQkrxnhZCWhlxs+hAutR20Q6qQ9+RJFA4jjqFgDGv5XS2ea7YbBjqK0
+	 7D3veqDM6ZBmft7ixeCsPTxMKM3fc8CFdMPgiExvWYFQJcpIxzzSMWSjvgaAeJfgyH
+	 oscc+855hZIqw==
+Message-ID: <6bccea72-6f2e-4f98-a495-b73ca804775a@kernel.org>
+Date: Fri, 11 Dec 2026 11:21:52 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,49 +51,166 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <axaKVGNXxqj3d2gK@gauss4>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v2 03/10] net: microchip: vcap: index rule ids
+ with an xarray
+Content-Language: fr
+To: =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
+ <jensemil.schulzostergaard@microchip.com>
+Cc: Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>,
+ Horatiu Vultur <horatiu.vultur@microchip.com>,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org
+References: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com>
+ <20261210-sparx5-l3-fib-tracking-v2-3-a267d9b3606a@microchip.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261210-sparx5-l3-fib-tracking-v2-3-a267d9b3606a@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:28:36AM +0100, Steffen Klassert wrote:
-> On Mon, Dec 07, 2026 at 11:02:04AM +0100, Paolo Abeni wrote:
-> > On 12/7/26 10:47, Steffen Klassert wrote:
-> > > On Wed, Dec 02, 2026 at 05:06:15PM +0100, Paolo Abeni wrote:
-> > > ..
-> > > > Sashiko had some feedback with high and mid priority, could you please
-> > > > double check if valid or if could be deferred to later work?
-> > > 
-> > > Btw. The all the feedback was either already replied on the original
-> > > patch submisstion, or new. I.e. not found by netdev sashiko when
-> > > originally posted. Looks like sashiko can find different issues
-> > > whenever you resend the same patch. So I wonder if it really
-> > > makes sense to mirror the patches back to the list after they
-> > > are applied. IMHO all the review should happen before the patches
-> > > are applied. I'd try the next PR without mirroring the paches,
-> > > like some other subsystems do as well, unless something stands
-> > > against that from your side.
-> > 
-> > Are all the xfrm patches posted on netdev before being merged? i.e.
-> > are there any patches landing on `ipsec@lists.linux.dev` only?
+Hi Jens,
+
+On 10/12/2026 15:00, Jens Emil Schulz Østergaard wrote:
+> vcap_alloc_rule() picks a rule id by probing ids from 1 and walking the
+> rule lists of every VCAP instance for each probe, so one allocation is
+> quadratic in the number of installed rules. Every lookup by id walks the
+> same lists.
 > 
-> Yes, all patches must be posted to netdev as well.
+> The id is picked in one vcap lock section and the rule is put on its list
+> in another, in vcap_add_rule(). Only listed rules are checked, so two
+> allocations in between get the same id. All current callers hold RTNL, so
+> this does not happen today. The sparx5 LPM rules that follow are
+> allocated from a workqueue without RTNL.
 > 
-> > In the general case, the Nipa sashiko is slightly more accurate than
-> > the public sashiko instance, relaying only on the latter could yield
-> > worse coverage.
+> Keep the rule ids in an xarray in struct vcap_control. vcap_alloc_rule()
+> reserves the id with xa_alloc(), or xa_insert() for an id given by the
+> caller, and the slot holds the caller's rule as a tagged pointer.
+> vcap_insert_rule() stores the installed copy in the slot, and lookups
+> skip tagged entries, so they only find installed rules. The API copies
+> rules, so the caller's rule, the installed copy and decoded copies share
+> an id. vcap_free_rule() releases the slot with xa_cmpxchg(), only when it
+> frees the rule that the slot holds.
 > 
-> For ipsec, the only case where we have to rely on the public sashiko
-> instance is when the patch does not apply directly to net or net-next.
-> Did not happen with the last PR even though it was quite big, but it
-> can happen of course.
+> xa_alloc() returns the lowest free id, so the assigned ids are unchanged.
+> They are capped at INT_MAX, as vcap_lookup_rule_by_cookie() returns an id
+> as an int. An id given by the caller that is in use now fails with
+> -EEXIST instead of -EINVAL.
+> 
+> Add a kunit test of the id lifecycle.
 
-Looks like netdev sashiko can now also use the ipsec tree
-as a baseline:
+(...)
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/11982
+> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
+> index 675289001a00..4e833577ddee 100644
+> --- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
+> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
+> @@ -234,6 +234,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
+>  	/* Initialize the shared objects */
+>  	INIT_LIST_HEAD(&test_vctrl.list);
+>  	mutex_init(&test_vctrl.lock);
+> +	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
+>  	INIT_LIST_HEAD(&admin->list);
+>  	INIT_LIST_HEAD(&admin->rules);
+>  	INIT_LIST_HEAD(&admin->enabled);
+> @@ -1690,6 +1691,64 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
+>  	vcap_del_rule(&test_vctrl, &test_netdev, 200);
+>  }
+>  
+> +static void vcap_api_rule_id_test(struct kunit *test)
+> +{
+> +	static u32 keydata[32] = {};
+> +	static u32 mskdata[32] = {};
+> +	static u32 actdata[32] = {};
+> +
+> +	struct vcap_admin admin = {
+> +		.vtype = VCAP_TYPE_IS0,
+> +		.first_cid = 10000,
+> +		.last_cid = 19999,
+> +		.lookups = 4,
+> +		.last_valid_addr = 3071,
+> +		.first_valid_addr = 0,
+> +		.last_used_addr = 3072,
+> +		.cache = {
+> +			.keystream = keydata,
+> +			.maskstream = mskdata,
+> +			.actionstream = actdata,
+> +		},
+> +	};
+> +	struct vcap_rule *rule, *copy;
+> +
+> +	vcap_test_api_init(&admin);
+> +
+> +	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
+> +			       10, 100);
+> +	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
+> +	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
+> +	KUNIT_EXPECT_EQ(test, -ENOENT,
+> +			PTR_ERR(vcap_get_rule(&test_vctrl, 100)));
+> +	KUNIT_EXPECT_EQ(test, -EEXIST,
+> +			PTR_ERR(vcap_alloc_rule(&test_vctrl, &test_netdev,
+> +						10000, VCAP_USER_QOS, 10,
+> +						100)));
 
-So all ipsec patches can get review from netdev sashiko
-now. I do the next PR without mirroring the patches,
-it is easy to switch back in case of problems.
+Coccicheck is complaining about the PTR_ERR comparisons:
+
+  drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c:1723:3-10: WARNING: Consider using %pe to print PTR_ERR()
+  drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c:1725:3-10: WARNING: Consider using %pe to print PTR_ERR()
+
+https://netdev-ctrl.bots.linux.dev/build/cocci/results/948949/
+
+Is it possible to avoid that (using a temp variable?), please?
+
+I think it would be cleaner than adding exceptions just for that.
+
+pw-bot: cr
+
+Cheers,
+Matt
