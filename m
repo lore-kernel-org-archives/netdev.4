@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965212;
-	b=vsBL28MaW/vMYIIG4uUYI7YE5cDcxI6FLdji5vFFytXkhwFaLUt145a5Du6OHbSlMbVg
-	 XUnvLhJtBRfXtOwzl1hJlxgWeLD4OtSWt7ntvQBRhEQCv1wG75lLo4MQYniHz2UmeqikY
-	 +zFkxR5X0N9rcZ6PaRGSJyBQdslvkLmeOLUdHjwNgHRQ2OFSlFvNq05U60U+2ZcHYUppo
-	 2j7ngpHhsPZoNMAYVF3h7rcc7n2aP2OKo601cl287Vz+qsWBwA6pU2nlPooCPE9Z4AuR3
-	 R8pCtgwAtkawWZrIv5BelZL4sq5f6fubK8rXII2oUItkVHKR9wzgQl0zMGIvsaDCn/Q==
+	t=1796965218;
+	b=n6WXE1xQyB2Yai5MNIInTgBv98CurlN8Y3jiNCi5KEt1PUArEytPbRfLMy7YU6Hspv6k
+	 yblm9lTnGfBOT5qdXAoF/9YlPDW4H43zBn5meEin3eZLBFxj+/zDgQ837v4ia1vmQoszJ
+	 9mNm/XK80eT0cTgGIEyzSSmECAwFHZJMKN5bDPkpM9dfgwFpeMoUSMgSthcMghJN1yIH4
+	 OhzoDYFs3/7sWVXXtBtIxykrBbPX0gYnKJlCRHSJ/PSU6gm5aHOtz7UhBVWPa4gr1tdo/
+	 N6RBpaZDpF7neDFb7f8KL+qcxztop1xH1hfK0m4Tki746N/thmP0PGeMEja+bu+u75Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965212;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mbdJgIMegGRatJLRX20RyW3aiAett+ODALp9jCT7KIw=;
-	b=tZ67tfQGBR75vqWTtIlcmejJg6jG469GWEqtqOPETPhf7L1sLGObT4bC4vMlEuQ/IhSG
-	 pdpnPXsZxprBGNn+rgSybwX/IgFLPv1Ef7DmNDyIpDKcqJy9PGL29TluPAtSjMikXofmy
-	 3yNZOOpIsHCYGLHaRayeBZJy9+RhGdBpT8fQxvdYB5i+k+kGrI8o5Rqo+kDLPflRuEL2I
-	 JbrqzOJLoY9Jo7u8zXFRp+6jY0FM4yDJvLiCk+9lJUBLiyzNbDrpuf1C7n2nnc2U6wapR
-	 NrugIOoQ69fnmqjgMCy7+/n+m5u+Y8avRfdVuQ1o+FAbY3mNde4wldkqJL3pCVNGnEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965218;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=k2FqySmn7ItJR1/5fThL7yMpMHSuAz3IYtwD496dI2g=;
+	b=NSydNGJh/xw6WS7lhi6o0Z+stWL7zYx95v70ULoI01MAlGrhFnbAnFrgrYa5jXkVlNCU
+	 6Xo/sdYptKvVNst32/qnzoIoeRKNus4G6K4loZXx3HasdhiNcGtCuGPcjv+C1HuPce1oW
+	 BHse7QUdW9hSpf2svYU4T0mEl1+9e6igafmHtBGi8SgLJQVr9Z7Bv+0jjqh7oV8xCD6vV
+	 4o4aIGiD7WPS+7Kpyd2EQE9fHNFDhZ9k+X0wl9cTLJb1qXaZszSV+mNZUedIE4Q/pdWvp
+	 uXmIkzpI7LrM7S7bev2BLM7pL4SqL77mmOKmIeJkF7IYcxSDx2GbjvLhF7+XfXiF9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YTmA4k8m;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D815C606A31D;
-	Fri, 11 Dec 2026 05:00:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D815C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxuc7Nmm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E538606A698
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 05:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YTmA4k8m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=YTmA4k8mZG4In1uHk7h3K4VRZY4rw5dg+NSuyQ0AcMBleuktrqnysdDaMu3IZeIeaUXDUgIV6lz2V
-	 OKnBq+3X2V1FnkDtQxOxdqTYW+hwrMdADmIk6zux2ZwmU72xWNEwhOR8Zvp4lt4BysE+gP1DmDIxIh
-	 bYoneqD8hOCONMhg=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b1b83532a3-e302d;
-	Fri, 11 Dec 2026 13:00:03 +0800 (CST)
-X-RM-TRANSID:2ee76b1b83532a3-e302d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1b8337814-a417e;
-	Fri, 11 Dec 2026 13:00:03 +0800 (CST)
-X-RM-TRANSID:2ee76b1b8337814-a417e
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
-Date: Thu, 10 Dec 2026 20:59:32 -0800
-Message-ID: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxuc7Nmm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25FCA1F00A04;
+	Fri, 11 Dec 2026 05:00:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796965218;
+	bh=k2FqySmn7ItJR1/5fThL7yMpMHSuAz3IYtwD496dI2g=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kxuc7NmmD31+LBuSFt9qJq6IqdlGd1og4UyHzczEVE6MYc6Mfzg28Ujf8zugGsD7G
+	 ewIGZ2qspvqs3UPRbIcrOe1vzx100Jp91OBYDm8I4CldfqJge9SMiCGcKER4J09YrW
+	 37b1RACbtxaCTvq/8XTyqz4srAsyfq5/IB4fcfvqwg9YlKp/jv9QnnqJG7QtflXEET
+	 v/g9vx33FRlma/tpIwVXFO/030W9Zg7DhdoJGjMF32wgWq0raf+RlcDFyC2HnTOAbC
+	 Uv/wMLr7G7OsxIyvApuUw399g+D694G07s1KUPQJEtDuR+GzNYR89+t5JuylHjXngw
+	 RcjaFGwVgZKzw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9DC3800449;
+	Fri, 11 Dec 2026 05:00:18 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,67 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2] net: openvswitch: read timeout identities
+ with
+ rcu_access_pointer()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179696521665.4077431.3530386609996374967.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:16 +0000
+References: <179654229702.483753.11741678047883542912@skku.edu>
+In-Reply-To: <179654229702.483753.11741678047883542912@skku.edu>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, yihung.wei@gmail.com, pshelar@ovn.org,
+ netdev@vger.kernel.org, dev@openvswitch.org
 
-Suspend resets the device, which empties its VLAN filter table.
-virtnet_restore() doesn't add the VLAN IDs again, so once promiscuous
-mode is off the device drops all tagged packets.
+Hello:
 
-Add the VLAN IDs again with vlan_for_each() before the queues are
-enabled.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Found by code review and reproduced in QEMU without kernel changes:
+On Sun,  6 Dec 2026 17:05:10 +0900 you wrote:
+> ovs_ct_copy_action() keeps the timeout policy of the action's conntrack
+> template only so that skb_nfct_cached() can compare it with the policy
+> of a later connection; the pointer is never dereferenced through this
+> copy. It is read with rcu_dereference() outside an RCU read-side
+> critical section, so adding a ct action with a timeout policy makes
+> lockdep complain:
+> 
+> [...]
 
-  ip link set eth0 up
-  ip link add link eth0 name eth0.100 type vlan id 100
-  ip link set eth0.100 up
-  rtcwake -m freeze -s 3
+Here is the summary with links:
+  - [net-next,v2] net: openvswitch: read timeout identities with rcu_access_pointer()
+    https://git.kernel.org/netdev/net-next/c/0effa5335ed9
 
-After resume, ARP requests on VLAN 100 got no reply and query-rx-filter
-showed an empty table. With the fix all are answered and the table is
-the same as before suspend, also when eth0 is down during suspend. Also
-tested with S3 and hibernation. The virtio_net selftest passes.
-
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index da6dd52c58ed..332d2b6a0bbd 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -4020,6 +4020,13 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
- 	return 0;
- }
- 
-+static int virtnet_restore_vid(struct net_device *vdev, int vid, void *arg)
-+{
-+	struct virtnet_info *vi = arg;
-+
-+	return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
-+}
-+
- static void virtnet_clean_affinity(struct virtnet_info *vi)
- {
- 	int i;
-@@ -5825,8 +5832,12 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	rtnl_lock();
- 
--	/* The reset reverted the MAC address to the device's default. */
-+	/* The reset reverted the MAC address to the device's default and
-+	 * emptied the VLAN filter table.
-+	 */
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+	if (vi->dev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
-+		vlan_for_each(vi->dev, virtnet_restore_vid, vi);
- 
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
+You are awesome, thank you!
 -- 
-2.43.0
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
