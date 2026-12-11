@@ -1,57 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947077;
-	b=2FkEnGWR/T0J2xWJ5k8V0FNMQqD8E+HBkDk0WriQ9RVOhikmfbvE8MpenOVtHbQE+lkk
-	 HrN4sRs6QFHNESD9h2KTIeZlqq2wMiXX4HCK/BBZcEaGpKhFFtBxewqUykQh59a90R/vf
-	 1rE4N2k05oeooweIOZGQQDi7kpUKcxB6ZviN2Un5zXDoEnKPcxh7g6vcQmw6WdquHlSK8
-	 fZx4II0zsSO2BenHhresSdPr8m05Xj/jqhzkKKEPVwAXUV4dCwnOebiT+gocrPtdl9qhW
-	 pWRv/6i8rEfatYg7h+agTg+ZcdeBUsInNfkSgw/KT9KOl8fq0Nn/5LaxP80mJbVQMdw==
+	t=1796948434;
+	b=XHn3TTfYJ32IUD3hFaGEW+dt0qM9YhU/2xI+P6mpgro5BzqgO2Z9ld+gB79DNbNUtcZ4
+	 yEMZbw0gKdVuyBPLvG5NLM4kVT1U2Vpxcj0b0sfEpy/Jh6uDdxrCq9J76/uOO/yAdLhbv
+	 Sj8UEkKPjymtOwm2pVaDbNxB9nc5i/vD2DF2yHcN1RYQiQUW1imHdLOLobZ9XCVKsuCDO
+	 K5CYtfkvmODInO5qI1cu7Knk/eljjdrPoK9/8QiMjWdXBmlIPW6FmHrD8KkLPB7fohhkJ
+	 XlWVgzP4sJw9dntDtHdz7+lrylxF/s4VqtQAf9C0FIjI1HUqhHwRGf8ubCxTk5/z3lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947077;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=SJ+Fqs2v+3cNI7FCKD8ED0tr6msg18EsPnaTr3jA6rk=;
-	b=WQ8oGBLVjWpPks8LYws5mmvT33916WB+c1ekVLqBuxMyjkKziGmvZgfTm2GEq/Pw47WQ
-	 a/numApEMNZG+3HoVRk7DS6g9W+6JBLXz7Lj/UnhXD9fBcSVTi4kUnVtdx1zagpMA/ixL
-	 Rq0mY0PtTLbblbL9ijnOeCz2yFVYA4bXv23UJZwypSYaY9bPkrdph1mEKBMmN2adMfcvW
-	 J4uCjCyDQ/ghA0P7qdXzOcIBLshrXmLG0hexHqoUP0MjchTIYg5afqEaq/rRQl0AVsJbv
-	 qWz4HIqKHz591KELNDstQBKg3zSO6uu0GpD6ZC0r+KrKoDIET93G0ibXK1tGDuL1cDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948434;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7kFn8BmdR3l37HbvdvWvbt8fDz4pT5FIcgANP4T7B6Y=;
+	b=hQwEh7CKnizsf8Ty6KpWiGze7I/42rgML7OZHVabz2IbJCK5NigRpIhac+bag2Gf1sRf
+	 kRj8d6jXH/BYwaqokoqJJQmqhbe4yudgnd6yIIMJf2UHpAqU87k7jgO7wJFwaKhkA9KUG
+	 rAXVXGSwc/QDzGpsWSu8AU31va5p1Oa7oaOOGUye0L0q0j2nRvVpKRQjDjZ16F69wIL6g
+	 lEzw4LQ5gjYX1xaPmyEriHYZwcilH7V2kFvUMYuDC39ERCAlQ/IEU3ASrs0VwPBQFB7jc
+	 Y9zsjUayn5+sFJModYGkSVELNDjDNA9boym864ZK/kAzoz+GdO/ZSbODYRItTltjvDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgLsur0H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QaRybLvS;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5356606A31A;
-	Thu, 10 Dec 2026 23:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A4A606A325
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 00:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A4A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgLsur0H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4181F00936;
-	Thu, 10 Dec 2026 23:57:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947077;
-	bh=SJ+Fqs2v+3cNI7FCKD8ED0tr6msg18EsPnaTr3jA6rk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=lgLsur0H6i6X+0ZeEngInWLHd2t1sKJlboPwzmalCoH4rVryT1rm8K93vwCxHRwAo
-	 nCf7JCrX+8hlEEEerCxWcL+vltC2+W9Z0K0KCqsPz2eGdD2Q+SUgN3akdpbZ50iEOx
-	 JjFvQTMRURafHb8y5VzDM3iCUJ9xWcl80JjtDOGb5MgT43P76y0LUPtCC3unteCIB6
-	 ewSjVfqyz83XH55rRV/gp6VHYuN59FzYgWYNJs5Fou24oEnsMfxxuonXr4cZgG7zf0
-	 PsommWyEN0baIPrU45OXWHXpj0RdTIDCFp6hMy1Ma11pjZzORQMo3pu2gyCTTJY3Bo
-	 2b4QB1WoTPTbA==
-From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, 
- Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Jan Kara <jack@suse.cz>, David Howells <dhowells@redhat.com>, 
- Jakub Kicinski <kuba@kernel.org>, Cheng Yongkang <teel4res@gmail.com>, 
- linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org
-In-Reply-To: <179607207060.562302.2730435649142138817@skku.edu>
-References: <179607207060.562302.2730435649142138817@skku.edu>
-Subject: Re: [PATCH] splice: clamp an over-reported sendmsg result in
- splice_to_socket()
-Message-Id: <20261211-aberwitz-strophen-bauwagen-d2a7d93e4a33@brauner>
-Date: Fri, 11 Dec 2026 00:57:53 +0100
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QaRybLvS
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0d6a9e664so509805ad.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 16:20:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796948433; x=1797553233; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7kFn8BmdR3l37HbvdvWvbt8fDz4pT5FIcgANP4T7B6Y=;
+        b=QaRybLvSO4oOIPEg//C8VnxulU/HxUx+yEctjk8DKoeouKxPAvoGlMR9YGwCGgceYI
+         IVj/BJsuC19OFMGMKZWEILoegJJN0wr4m71WnMTOXY1WhmU3TnuqnbeZ28TwGlFzr9nc
+         mKPqwZIwFpbPIPxUnXGiblwKw22XXrZdQ0KCY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796948433; x=1797553233;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7kFn8BmdR3l37HbvdvWvbt8fDz4pT5FIcgANP4T7B6Y=;
+        b=oFvtZ9EvrTcCLAKBR7l9wIBxM7WQfgA77dXsETF+XI9GVSn9LOH+Lp971+usD9sJgE
+         bSV+iqSmtwBg6+oYn5WQFlB8472Kk63sctUC/mEjqfieyVf+s/1W2vCmNCvaQEronV6p
+         9zyE6s0YhDI5jT8JEPjrdE2y5XsxdUPmLupaP2k4WfMiz5BMFM35P5HX3wCk/A+VBEXs
+         XT2caI4ZfynU8+Ny5rlBLAY2w/yzP1txrgNUSPj+/8rr3Eyn5y80HO/54REzgKrjUoOs
+         FTFldrTqXbN+CIxZBjghsS9i3j6wZWRDSGP2EXf1JZ7oiP9i9joadcrfjIlydIBf2i5G
+         gcsQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNBl2mQwvGmvD9sjXsdyGvNJIk3RXx0CKWHJ3/piOb3bosnmFIkX8e54RgkwyEDAnSKxENItE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYxBhLYso2d5Eqnz/OcLyVy/b996lBvRZq6Dn7hEm/PuTKJvmZ
+	ea5cbQFWrJ3yGUSc7UwrxrPg36Y8xP/PhNUN29BEB46DH2Q1XoErnWeXtSoubBnTDA==
+X-Gm-Gg: AZFdTZdqmnYuHGWuWdwYjP+HQ0DDDUGSm8CPIoqkLARRXaf3bq50XrXiEQfMhlCkc9G
+	I4VfRSDklTj5GWRf3Qp8j9wmJP7+HmiFW8QfbpY77jFQzf9ovpBqGEbytnZ2aDPRltMIZZ36Qp/
+	Kaq0okrh/LS3zPquZXaMcedaZlYlD8283HYlHYsiR6EMPiiXdcN53Did6ft7ZklG5yY0nXxiM0q
+	SzrrHo57K2I4ak18lvZag4wDTO6dSo75lAcoY4R8JwtlBwlqz5E2FvJoNKyk4682CGm+28KkUwz
+	dv5p1sRiycQzcMGRiiwuEUi2HxoG+aYR/ZeY7wp4ylOg5KiuPybcAd8X0NdghrbwsGgdPT3rmy7
+	fWfhoGmZf6vAG2IgWDXviBux5fCo3UZpmmDf4kUVQryG8ip4DSaXzB9O/YfiqjFaPf78XEhQgPP
+	gvj2F8wq9hNh55CzMfwtQqVSCxlqSOtLbywnWadXBu1fVm6Sc7/YEcYGfvLkGZcoJZWcepJs/QO
+	Q83mb2xwXkFrrym1WVm2j+UaFy8b4H7lPZdf7f4ZI5MiPF6LQSSoO9C5GfDYW3fPibrgaitoQtK
+	z27Q9JBtUUFdgHxwQRKDAk388JcP6BFmLZRvFwkqPah1XcjERt9Y7Ao2BNhR8dCcWqfhcQ==
+X-Received: by 2002:a17:90a:c2ce:b0:3ab:a188:b898 with SMTP id 98e67ed59e1d1-3b8bd529243mr680206a91.2.1796948432614;
+        Thu, 10 Dec 2026 16:20:32 -0800 (PST)
+Received: from localhost (221.247.125.34.bc.googleusercontent.com. [34.125.247.221])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm356398a91.0.2026.12.10.16.20.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 16:20:31 -0800 (PST)
+From: Jeff Xu <jeffxu@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Jeff Xu <jeffxu@chromium.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Marco Elver <elver@google.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Ian Rickards <ian.rickards@arm.com>,
+	Jann Horn <jannh@google.com>,
+	Jeff Vander Stoep <jeffv@google.com>,
+	Jeff Xu <jeffxu@google.com>,
+	Kees Cook <kees@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Collingbourne <peter@pcc.me.uk>,
+	=?UTF-8?q?Pierre-Cl=C3=A9ment=20Tosi?= <ptosi@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Tomasz Figa <tfiga@chromium.org>,
+	Will Deacon <will@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Allison Henderson <achender@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-mm@kvack.org,
+	kasan-dev@googlegroups.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	kexec@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] mm: kasan: skip KASAN for GFP_HIGHUSER
+Date: Thu, 10 Dec 2026 16:20:25 -0800
+Message-ID: <20261211002027.1385448-1-jeffxu@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,35 +144,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 01:38:13 +0900, Kyuwon Cho wrote:
-> splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
-> bytes from the pipe and then releases pipe buffers for as many bytes as
-> sock_sendmsg() reports. A packet socket with a TX ring sends the frames
-> of its ring instead of the iterator and returns their size, which can
-> be more than it was given. The loop then walks past the buffers it
-> handed over and releases an empty pipe buffer:
-> 
-> [...]
+Hi all,
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+This series moves __GFP_SKIP_KASAN from GFP_HIGHUSER_MOVABLE to
+GFP_HIGHUSER (patch 1) and adds a KUnit test for it (patch 2).
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Under CONFIG_KASAN_HW_TAGS, pages that userspace can map with PROT_MTE
+must not carry an in-kernel KASAN tag. Moving __GFP_SKIP_KASAN to
+GFP_HIGHUSER fixes PROT_MTE tag-mismatch false positives on non-movable
+HugeTLB pages and GFP_HIGHUSER shmem mappings (such as
+drm_gem_shmem_helper / panthor [1, 2]; the general swap-in readahead
+issue for other gfp masks remains separate). It also avoids per-granule
+tagging on large non-movable buffers like DMA-BUF and GPU/DRM memory.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+Changes since v2 [4]:
+- Patch 1 (David Hildenbrand, Andrey Ryabinin):
+  - Added a comment above GFP_HIGHUSER covering the PROT_MTE requirement
+    and the HW_TAGS security impact.
+  - Reframed the commit message around the PROT_MTE false positive fix
+    while keeping the DMA-BUF/OpenGL performance numbers.
+  - Added Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support") and
+    Cc: stable@vger.kernel.org.
+  - Kept Ryan Roberts's Reviewed-by tag (no code change since v2).
+- Patch 2 (David Hildenbrand):
+  - Made order "const unsigned int order = 2;" with a brief comment,
+    changed "1UL << order" to "1 << order", and put KUNIT_EXPECT_EQ() on
+    one line.
+  - Removed the redundant hardware match-all check (already covered by
+    match_all_ptr_tag()) and the now-unused local ptr variable.
+  - Added a comment noting that non-MTE hardware and kasan=off already
+    abort in kasan_suite_init().
+  - Dropped Ryan Roberts's Reviewed-by tag since the test body changed.
+- Rebased onto mm-unstable (bdfd83064546).
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+Changes since v1 [3]:
+- Dropped GFP_HIGHUSER_KASAN, caller conversions, and the extra KUnit
+  test (2 patches instead of 7) (David Hildenbrand, Tomasz Figa).
+- Tightened patch 1's commit message and moved AI tooling disclosure to
+  the cover letter (Lorenzo Stoakes).
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
+Testing (QEMU virt,mte=on; KUnit tests were not run on real hardware):
+- arm64 CONFIG_KASAN_HW_TAGS: page_alloc_skip_kasan passed 9/9 across
+  kasan.mode=sync, async, and asymm; failed 3/3 as expected with patch 1
+  reverted (next test still passed).
+- arm64 CONFIG_KASAN_HW_TAGS with mte=off and kasan=off:
+  kasan_suite_init() aborted before running any test case.
+- W=1 builds passed with 0 warnings across arm64 (HW_TAGS, generic,
+  SW_TAGS, no KASAN) and x86_64 (generic, no KASAN).
 
-[1/1] splice: clamp an over-reported sendmsg result in splice_to_socket()
-      https://git.kernel.org/vfs/vfs/c/ee1c900b48c5
+Tooling: an AI coding assistant was used under the author's direction to
+audit GFP_HIGHUSER callers, draft the KUnit test helper and changelog
+revisions, and run the QEMU/KUnit build and test matrix.
 
+Link: https://lore.kernel.org/r/20260519-panthor-kasan-v2-1-b7384458f076@gmail.com/ [1]
+Link: https://lore.kernel.org/r/20260521105148.5497c281@fedora/ [2]
+Link: https://lore.kernel.org/all/20261116230627.3537051-1-jeffxu@chromium.org/ [3]
+Link: https://lore.kernel.org/all/20261123033111.2349160-1-jeffxu@chromium.org/ [4]
+
+Jeff Xu (2):
+  mm: kasan: skip KASAN for GFP_HIGHUSER
+  mm/kasan/kunit: add page_alloc_skip_kasan test
+
+ include/linux/gfp_types.h | 19 +++++++++++++++++--
+ mm/kasan/kasan_test_c.c   | 39 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+), 2 deletions(-)
+
+base-commit: bdfd830645466a1dce3e4e628132e6d3476bda08
+-- 
+2.56.1.750.gf70dc682cf-goog
