@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987484;
-	b=WSnxsQez7ubO530m9gBbvgGlDsg17VSzP0CkKsSAmOkJgfD4kvjJlsxZp87WhqcK1jYl
-	 MHeQGULEjSN3rLHnzLA1voNOhg1VG+qW5alVoLOAH3l3HsX3x9IfV0D9UA/EqAcyIdFPn
-	 Fkdr4GG6rFRhydo3rPjgYV0c/xbYHJG24CUQbX9bABT21DGUDAmcSMQ49SP55iSNTtqdu
-	 ytUH0uMEmsoAk2kn0TjlZtTJurtOfuMesXSEVMQ+ZiQ6VZs/B3b70spGOkrGZBjXLtfNR
-	 y79Sq3TlCAZT5k4jNf7sJXcuEK40yWUbhnj04GXbzKHjfI2t5dnbz1ehBQSadzoYTGw==
+	t=1796987872;
+	b=CumyUeucsuPB1fLl3LgQYDx4zsEVkHSx+VKIz0BqyqK/UKqJBbdIT3q1BNx06+kUWDP5
+	 qPOaBTdYAwKG5r+sG2rcIZFYC5/pHpvSW7nk24UzrkrKDg8gTQhUFbvBfWXOQKdrZ5hyM
+	 +eO81CRwUG6EaDn5O2w28oFjrA/oWbW3RGrdxfK1eyDtIjTr/AGZtX/o6lbUxk9nqIofN
+	 SSsl3xcwyJfjoLrwNYkDWS/6PBHgs4qBXDFLdH+A5damQCxc0c+2kNYFVkAItoAk83GQf
+	 OG9zgLJGg/DAADda8DGuNPFfEzdTsbBakrk8UXrrpgu/6Dyg0AkhoIk09AteRw3lWdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987872;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XJcFotMNrIM3IrQGgLbeaSbewcf0c8Z3K5R7KuOoXZQ=;
-	b=Gd2fp02iysJ91hxlDb2KGhz7U+2xYav07BgnYpGmoVu44xp2Rm7uKkh2Xk++lkKzZNfv
-	 Od1hsn3jFs0WW0oJa3MqU4mBYE9JaAI+Bnqb+OGcnoe82XBrPHKX4DFI1mmWbklj18box
-	 NQOiiCS6a2pdCujLQ1jZsAUrgrfVSGzYZEUCvevXLrC9kavTUUjQnYkRi3wADcRHC76WL
-	 8Us36UeGy7dnH3RoXfzKHm4P9KkC7ecYVFHGdGEfVUBHr4uOzcPOA2QRM4E+O2c8Q5HKS
-	 Bn2Y4iZVRg4KyF1BLxGag1pIxpi3ZUY+jK/ses33AYk40dWUKcaerLjzwbBk+uvw/pA==
+	bh=bHZ9ixCmmehNAHJH7hdZA74pcrFja3LRxkpmF8fEt3Y=;
+	b=Njl+/aupgjcayJUGQ536+B1qTeWghfTP7hL1uc5ZTTs1Sx1XTv5lM0eHbm9zRocUyGRz
+	 VU9js4hCXBR2T/US0q67Tbi6OUT6hLMir/WcAtxcEoaHrhhI9FivQpy0QZd6my/ic8ppW
+	 0DrYQ6zd6ttcgA8r/x/uKhERRE+0/96wGKuqOyQZiXzOqJgrXXF3OQbPc4p53DDTadE84
+	 5owyFdZv1TsA3CmbrFJU6nmw4T/L3d2zhmVIyqiz8G/dPlJIHYd53gX6YvabXWrNBWjNm
+	 DVRmJlsoBJITRm1SGj+xB60esB0gaXUBIWLpYw8+UUdWNKDGgqWkdMU2Mbr5aA7RZ/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltK6OvCv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU7NMoMy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EB6606A335
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E159606A31A;
+	Fri, 11 Dec 2026 11:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltK6OvCv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5BAA1F0093B;
-	Fri, 11 Dec 2026 11:11:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU7NMoMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AA191F0092B;
+	Fri, 11 Dec 2026 11:17:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987483;
-	bh=XJcFotMNrIM3IrQGgLbeaSbewcf0c8Z3K5R7KuOoXZQ=;
+	s=k20260515; t=1796987872;
+	bh=bHZ9ixCmmehNAHJH7hdZA74pcrFja3LRxkpmF8fEt3Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ltK6OvCvrKvGhfZ4t/LEG4LRxvOGVZP42SDvGDWdRL+qFpHy8axMiEFw4m3v3pIF9
-	 h9JGrgl8+2t1GFjAsrOwjKkYbLdNiCJDZKf7k6LlTrw0hvBlzeBrUU+O6kEseMHxs3
-	 VdMZPJJR42s4s7oi1Rdt1Y9M38ZQLlNOiM6fpne/lrL0NiZlPfbS4p7B2Fpf0iC7jH
-	 vb1YxRrP79io5ZA1bjQoeuaKk+CPwJpHo3z4hBj6SN6FQvjtMxVJAdLI4GOBOyRLkT
-	 LZpnsS/GEySNwLme2Mqv47esi2OvkK6yPahippk94rikA3MYLg8CBmtoPDuSCHvghC
-	 ddKp/YjBltMyQ==
-Subject:
- Re: [PATCH net v4 2/2] ice: clear Flow Director entries before reset cleanup
+	b=RU7NMoMyuRZITblFB3jzoqkytCd1m5EEYsjjfWfQwJnCkBMEiNUoGyiEsHJewOhdN
+	 u2+d/lKJF93s6oyV2lDjbBhYf+Uerx3Un9mK1I1QAJqmAv/Zbsrz4PUyziaJ4Ut5rP
+	 xTzP11+celDH6yXCBmaw3CTVHmcBdBa6iDGquS4NOczAYQN0+9CyvzyH9T4QJmKT34
+	 a9Yr7z6hoh6VvLMQ+WxVzgRhKcJqT+UgRej5gn2T60en+BXMPVSPtEFTJnrms664nD
+	 r/xm2betzVCOFfX/rWHmxbayvXtL7fJhG+vAu/PncCF86tVPO31eJUXFqu4XW+c81+
+	 lGH0ZxaN9Ro4g==
+Subject: Re: [PATCH net-next 1/4] net: bridge: mdb: notify switchdev only when
+ a group is joined or left
 From: netdev-bot+sashiko@kernel.org
-To: aaron.ma@canonical.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- aleksandr.loktionov@intel.com, henry.w.tieman@intel.com, qi.z.zhang@intel.com,
- beilei.xing@intel.com, yahui.cao@intel.com, jia.guo@intel.com,
- simei.su@intel.com, intel-wired-lan@lists.osuosl.org
-Date: Fri, 11 Dec 2026 11:11:22 +0000
-Message-ID: <179698748241.3148.6065835321942723575@kernel.org>
-In-Reply-To: <20261208080908.109246-2-aaron.ma@canonical.com>
-References: <20261208080908.109246-2-aaron.ma@canonical.com>
-X-sashiko-severity: Medium
+To: admin@wizle.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
+ idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+Date: Fri, 11 Dec 2026 11:17:50 +0000
+Message-ID: <179698787079.3148.15080100016215654298@kernel.org>
+In-Reply-To: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
+References: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 2 · Low: 2
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,327 +78,147 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch turns any FDIR profile or entry replay failure into
-  a fatal PF rebuild failure.
-- [Medium] ice: stale FDIR profiles after ice_init_fdir() error abort
-  future resets
-- [Low] ice_set_features() now returns the -EBUSY from
-  ice_vsi_manage_fdir() after it has already applied the RXHASH…
-- [Low] The patch makes ice_vsi_manage_fdir() return int and adds the
-  kernel-doc 'Return: 0 on success, -EBUSY if reset is in progress.' The…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it remains in
-  the lock scheme the patch builds.
-- [High] This problem wasn't introduced by this patch, but the patch's
-  serialisation leaves it open.
+- [High] This patch's stated aim is that switchdev additions and
+  deletions pair up.
+- [Low] The commit message describes a user-visible defect: MDB entries
+  on DSA CPU/DSA ports stay forever, because change events are sent to…
 
 --
 
-ice: clear Flow Director entries before reset cleanup
+net: bridge: mdb: notify switchdev only when a group is joined or left
 
-This patch addresses use-after-free of freed flow entries during reset.
-Before ice_clear_hw_tbls() runs, it invalidates the PF Flow Director entry
-handles and profile IDs and frees the VF Flow Director profiles.
+This patch stops passing MDB changes to switchdev, so switchdev is only
+told when the host or a port joins or leaves a group. Changes to an
+entry, such as a replace, IGMPv3/MLDv2 source or filter mode changes,
+group expiry to INCLUDE and (S, G) block/unblock, are now reported to
+user space only. A replace keeps the offload flags the entry already had.
 
-It also widens hw->fdir_fltr_lock to cover PF Flow Director updates, reset
-cleanup and replay, and moves the lock's init and destroy into
-ice_init_dev() and ice_deinit_dev(). PF rebuild now fails when
-ice_fdir_replay_flows() fails.
+Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> index 8805f0efe9773..a2071b21d0a85 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+> Suggested-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+> Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 
-[ ... ]
+[Severity: Low]
+The commit message describes a defect users can see: "an entry added more
+often than deleted stays there for good". Should it carry a Fixes: tag,
+and possibly a stable Cc?
 
-> @@ -431,16 +455,25 @@ void ice_fdir_replay_flows(struct ice_hw *hw)
->  		for (tun = 0; tun < ICE_FD_HW_SEG_MAX; tun++) {
->  			struct ice_flow_prof *hw_prof;
->  			struct ice_fd_hw_prof *prof;
-> -			int j;
-> +			int err, j;
+Before this patch, every call site changed here sent
+br_switchdev_mdb_notify(RTM_NEWMDB):
+
+  - the IGMPv3/MLDv2 changed path
+  - (S, G) block/unblock
+  - port group expiry
+  - netlink replace
+  - host join replace
+
+Could the tag name the commits that started sending these events to
+switchdev, such as the MDB replace support and the IGMPv3/MLDv2 source
+and filter mode notifications?
+
+> diff --git a/net/bridge/br_mdb.c b/net/bridge/br_mdb.c
+> index be65976c2f32f..783551842abec 100644
+> --- a/net/bridge/br_mdb.c
+> +++ b/net/bridge/br_mdb.c
+> @@ -555,9 +555,13 @@ void br_mdb_notify(struct net_device *dev,
+>  	__br_mdb_notify(dev, mp, pg, type, true);
+>  }
 >  
->  			prof = hw->fdir_prof[flow];
-> -			ice_flow_add_prof(hw, ICE_BLK_FD, ICE_FLOW_RX,
-> -					  prof->fdir_seg[tun], TNL_SEG_CNT(tun),
-> -					  false, &hw_prof);
-> +			if (!prof->fdir_seg[tun])
-> +				continue;
-> +
-> +			err = ice_flow_add_prof(hw, ICE_BLK_FD, ICE_FLOW_RX,
-> +						prof->fdir_seg[tun],
-> +						TNL_SEG_CNT(tun), false,
-> +						&hw_prof);
-> +			if (err) {
-> +				dev_err(ice_hw_to_dev(hw), "Could not replay Flow Director, flow type %d\n",
-> +					flow);
-> +				return err;
-> +			}
+> -void br_mdb_flag_change_notify(struct net_device *dev,
+> -			       struct net_bridge_mdb_entry *mp,
+> -			       struct net_bridge_port_group *pg)
+> +/* Switchdev learns only that the host or a port joins or leaves a group, so
+> + * that its additions and deletions pair up: its MDB object has the MAC address
+> + * and the VID only. Other changes of an entry go to user space alone.
+> + */
+> +void br_mdb_change_notify(struct net_device *dev,
+> +			  struct net_bridge_mdb_entry *mp,
+> +			  struct net_bridge_port_group *pg)
 
-[Severity: Medium]
-Combined with the new error return from ice_fdir_replay_flows(), this
-error path can leave the device in a state where every later reset
-fails.
+[Severity: High]
+Do host MDB additions and deletions really pair up after this change?
 
-ice_set_pf_caps() has already set ICE_FLAG_FD_ENA by the time
-ice_init_fdir() runs. ice_init_features() treats an ice_init_fdir()
-failure as non-fatal and does not clear the flag.
+An (S, G) entry can inherit host_joined from its (*, G) entry. None of
+the paths that set or clear the inherited flag notify switchdev:
 
-Suppose the IPV4_TCP default rule is created and a later rule then
-fails. The IPV4_TCP profile in hw->fdir_prof[] already has fdir_seg[]
-allocated, cnt = 2, vsi_h[0] set to the main VSI and vsi_h[1] set to
-the control VSI.
+net/bridge/br_multicast.c:br_multicast_sg_host_state() {
+    ...
+	sg_mp = br_mdb_ip_get(star_mp->br, &sg->key.addr);
+	if (!sg_mp)
+		return;
+	sg_mp->host_joined = true;
+}
 
-ice_fdir_release_flows() only removes the HW profiles and entries and
-leaves fdir_seg[], vsi_h[] and cnt in place. The error path then
-releases the control VSI and sets pf->ctrl_vsi_idx to ICE_NO_VSI, so
-vsi_h[1] now refers to a VSI that no longer exists.
+net/bridge/br_multicast.c:br_multicast_star_g_host_state() {
+    ...
+			sg_mp->host_joined = star_mp->host_joined;
+    ...
+}
 
-On the next reset or resume, ice_rebuild() still sees ICE_FLAG_FD_ENA,
-finds no control VSI to rebuild, and calls ice_fdir_replay_flows(). The
-ice_flow_add_entry() call for vsi_h[1] fails ice_is_vsi_valid() and
-returns -EINVAL.
+br_multicast_sg_del_exclude_ports() also sets sgmp->host_joined = false
+without notifying.
 
-Before this patch that failure was logged and skipped. Now it is
-returned, and ice_rebuild() jumps to err_vsi_rebuild. The port is then
-left with ICE_RESET_FAILED and ICE_NEEDS_RESTART set until the driver
-is reloaded.
+br_switchdev_mdb_populate() drops the source. So any HOST_MDB event for an
+(S, G) entry carries the same MAC/VID as the (*, G) host entry.
 
-If the VSI slot has since been reused by a VF or channel VSI, the
-replay would instead attach the PF profile to that unrelated VSI.
+Some paths send a deletion that has no matching addition. The "Groups
+with sources cannot be manually host joined" check is only in
+br_mdb_add(). For a request like "bridge mdb del dev br0 port br0 grp G
+src S", __br_mdb_del() acts on the inherited flag:
 
-Since pf->ctrl_vsi_idx is ICE_NO_VSI, ice_deinit_fdir() also returns
-early. ice_vsi_manage_fdir(vsi, false) therefore never runs, and the
-fdir_seg[] buffers left behind are not freed on ice_unload() or
-devlink reload.
+net/bridge/br_mdb.c:__br_mdb_del() {
+    ...
+	if (entry->ifindex == mp->br->dev->ifindex && mp->host_joined) {
+		br_multicast_host_leave(mp, false);
+		err = 0;
+		br_mdb_notify(br->dev, mp, NULL, RTM_DELMDB);
+    ...
+}
 
-Should the ice_init_fdir() error path tear the partial profiles down
-the way ice_fdir_rem_flow() does (free fdir_seg[], clear vsi_h[] and
-cnt) and also clear ICE_FLAG_FD_ENA, instead of only calling
-ice_fdir_release_flows()?
+Won't this drop the CPU port entry that DSA added once for the (*, G)
+host join, while (*, G) is still host joined? A later host join of (*, G)
+sends nothing, because host_joined is already set. So the entry is not
+restored.
 
-[ ... ]
+br_mdb_flush_host() looks affected in the same way.
+br_multicast_new_group() adds entries with hlist_add_head_rcu(), so the
+(S, G) entries created after their (*, G) are walked first. They still
+carry the inherited flag, and each br_multicast_host_leave(mp, true) on
+them sends one more deletion for the shared MAC/VID.
 
-> @@ -452,13 +485,14 @@ void ice_fdir_replay_flows(struct ice_hw *hw)
->  				if (err) {
->  					dev_err(ice_hw_to_dev(hw), "Could not replay Flow Director, flow type %d\n",
->  						flow);
-> -					continue;
-> +					return err;
->  				}
+In the other direction, some additions are never deleted.
+br_switchdev_mdb_replay() queues a HOST_MDB for every entry with
+host_joined set:
 
-[Severity: Medium]
-Before this patch, a failed ice_flow_add_entry() was skipped. Now the first
-failure of ice_flow_add_prof() or ice_flow_add_entry() returns, and
-ice_rebuild() then does:
+net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+    ...
+		if (mp->host_joined) {
+			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+							 SWITCHDEV_OBJ_ID_HOST_MDB,
+							 mp, br_dev);
+    ...
+}
 
-		if (err)
-			goto err_vsi_rebuild;
+With N installed (S, G) entries, a replay adds the same MAC/VID 1+N times.
+At runtime the (*, G) host leave sends one deletion.
+br_multicast_star_g_host_state() then clears the (S, G) flags without
+notifying, so N references stay on the CPU port.
 
-By then ice_rebuild() has already rebuilt and enabled the PF VSI, any ADQ
-channel VSIs and the control VSI. The error path only does:
+This is the same "an entry added more often than deleted stays there for
+good" symptom the commit message sets out to fix. The later patches in
+the series do not touch this (S, G) host_joined handling. The later patch
+"net: dsa: count the MDB entries of user ports" also seems to depend on
+complete pairing.
 
-err_vsi_rebuild:
-err_sched_init_port:
-	ice_sched_cleanup_all(hw);
-err_init_ctrlq:
-	ice_shutdown_all_ctrlq(hw, false);
-	set_bit(ICE_RESET_FAILED, pf->state);
+Should the inherited (S, G) host_joined state be kept out of switchdev
+notifications and the replay?
 
-netif_device_attach() is then skipped, so the netdev detached in
-ice_prepare_for_reset() stays detached, and ICE_NEEDS_RESTART is set.
-
-Does one failed FDIR profile or entry replay now take the whole port down
-until the driver is reloaded? Examples would be -ENOMEM, a transient AQ
-error, or -ENOSPC from ice_flow_add_prof_sync() or ice_flow_assoc_prof().
-The queues and IRQs armed by the rebuild would also be left in place with
-the AdminQ shut down.
-
-Is this escalation needed for the use-after-free fix? Before
-ice_clear_hw_tbls() runs, ice_fdir_clear_flow_handles() already zeroes
-prof->entry_h and sets prof->prof_id to all ones. So a partial replay looks
-safe at unload: ice_fdir_erase_flow_from_hw() skips zero entry_h, and
-ice_flow_rem_prof() with that id fails with -ENOENT.
-
-The commit message says failing the rebuild is intentional, but it doesn't
-say why a degraded FDIR state has to be fatal. ice_fdir_replay_fltrs() in
-the same block still treats per-filter failures as non-fatal and only calls
-dev_dbg(). Would skipping the failed entry, as before, keep the rest of the
-device working?
-
-[ ... ]
-
-> @@ -1636,20 +1670,27 @@ void ice_fdir_del_all_fltrs(struct ice_vsi *vsi)
->   * ice_vsi_manage_fdir - turn on/off flow director
->   * @vsi: the VSI being changed
->   * @ena: boolean value indicating if this is an enable or disable request
-> + *
-> + * Return: 0 on success, -EBUSY if reset is in progress.
->   */
-> -void ice_vsi_manage_fdir(struct ice_vsi *vsi, bool ena)
-> +int ice_vsi_manage_fdir(struct ice_vsi *vsi, bool ena)
 >  {
->  	struct ice_pf *pf = vsi->back;
->  	struct ice_hw *hw = &pf->hw;
->  	enum ice_fltr_ptype flow;
-> +	int ret = 0;
->  
-> +	mutex_lock(&hw->fdir_fltr_lock);
->  	if (ena) {
-> +		if (ice_is_reset_in_progress(pf->state)) {
-> +			ret = -EBUSY;
-> +			goto release_lock;
-> +		}
->  		set_bit(ICE_FLAG_FD_ENA, pf->flags);
->  		ice_fdir_create_dflt_rules(pf);
-> -		return;
-> +		goto release_lock;
->  	}
-
-[Severity: Low]
-The new kernel-doc says this returns 0 on success. However, the return
-value of ice_fdir_create_dflt_rules() is still discarded, so ret stays 0
-when creating the default perfect TCP/UDP rules fails. Ignoring that error
-predates this patch, but the new int return implies that errors are
-reported.
-
-ice_set_features() now acts on this return value and calls ice_init_arfs()
-as if Flow Director were fully enabled. ice_init_fdir() treats the same
-helper's failure as fatal.
-
-Should the error from ice_fdir_create_dflt_rules() be returned here?
-
->  
-> -	mutex_lock(&hw->fdir_fltr_lock);
->  	if (!test_and_clear_bit(ICE_FLAG_FD_ENA, pf->flags))
->  		goto release_lock;
->  
-
-[Severity: High]
-This is a pre-existing issue, but the serialisation added here still leaves
-it open. Unlike the enable branch, the disable branch has no reset check
-under fdir_fltr_lock.
-
-ice_set_features() checks ice_is_reset_in_progress() once at the top, with
-no lock held. ice_prepare_for_reset() holds fdir_fltr_lock only around
-ice_fdir_clear_flow_handles() and ice_clear_hw_tbls(). ice_rebuild() then
-rebuilds the control VSI without the lock:
-
-	if (test_bit(ICE_FLAG_FD_ENA, pf->flags)) {
-		err = ice_vsi_rebuild_by_type(pf, ICE_VSI_CTRL);
-
-Suppose "ethtool -K <dev> ntuple off" passes the unlocked check just before
-a reset starts. It can then take fdir_fltr_lock after
-ice_prepare_for_reset() has dropped it, and run:
-
-ice_vsi_manage_fdir(vsi, false)
-  ice_fdir_del_all_fltrs()
-    ice_fdir_write_all_fltr(pf, f_rule, false)
-      ice_fdir_write_fltr()
-        ice_prgm_fdir_fltr()
-          tx_ring = vsi->tx_rings[0];
-
-This would run at the same time as ice_vsi_rebuild()->ice_vsi_decfg(),
-which calls ice_vsi_clear_rings() and ice_vsi_free_arrays() on the control
-VSI.
-
-Can this dereference the freed control VSI tx_rings array, or write
-descriptors into freed ring memory?
-
-[ ... ]
-
-> @@ -1986,29 +2029,36 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
->  	if (!test_bit(ICE_FLAG_FD_ENA, pf->flags))
->  		return -EOPNOTSUPP;
->  
-> +	mutex_lock(&hw->fdir_fltr_lock);
->  	/* Do not program filters during reset */
->  	if (ice_is_reset_in_progress(pf->state)) {
->  		dev_err(dev, "Device is resetting - adding Flow Director filters not supported during reset\n");
-> -		return -EBUSY;
-> +		ret = -EBUSY;
-> +		goto release_lock;
->  	}
-
-[Severity: High]
-This is a pre-existing issue, but the new locking scheme leaves it in
-place. Here and in ice_del_ntuple_ethtool(), ICE_FLAG_FD_ENA is tested
-before hw->fdir_fltr_lock is taken. Once the lock is held, only the reset
-state is checked.
-
-ice_unload() runs under devl_lock without rtnl. It tears down Flow Director
-before the netdev is unregistered:
-
-ice_unload()
-    ice_deinit_features(pf);
-    ice_tc_indir_block_unregister(vsi);
-    ice_unregister_netdev(vsi);
-
-ice_deinit_fdir() also drops the lock before it releases the control VSI:
-
-	ice_vsi_manage_fdir(vsi, false);
-	ice_vsi_release(vsi);
-
-Take an "ethtool -N" add that has passed the FD_ENA test and is waiting on
-fdir_fltr_lock. It can wake up after ice_vsi_manage_fdir() clears FD_ENA,
-pass the reset check, and go on to:
-
-ice_cfg_fdir_xtrct_seq()->ice_fdir_set_hw_fltr_rule()  (reads ctrl_vsi->idx)
-ice_fdir_write_all_fltr()->ice_fdir_write_fltr()->ice_prgm_fdir_fltr()
-    tx_ring = vsi->tx_rings[0];
-
-Meanwhile ice_vsi_release()->ice_vsi_decfg() may be freeing the control
-VSI's rings and arrays.
-
-Can this use the freed control VSI rings? Profiles or entries added at this
-point would also never be removed.
-
-ice_set_features() with ntuple on looks similar.
-ice_vsi_manage_fdir(vsi, true) can set ICE_FLAG_FD_ENA again after
-ice_deinit_fdir() has run.
-
-Should ICE_FLAG_FD_ENA be checked again once fdir_fltr_lock is held?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 14934e6a2d8bb..b5c5dc629253c 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -6558,7 +6568,9 @@ ice_set_features(struct net_device *netdev, netdev_features_t features)
->  	if (changed & NETIF_F_NTUPLE) {
->  		bool ena = !!(features & NETIF_F_NTUPLE);
->  
-> -		ice_vsi_manage_fdir(vsi, ena);
-> +		ret = ice_vsi_manage_fdir(vsi, ena);
-> +		if (ret)
-> +			return ret;
-
-[Severity: Low]
-Before this point, ice_set_features() may already have applied changes to
-hardware:
-
-  RXHASH via ice_vsi_manage_rss_lut()
-  VLAN via ice_set_vlan_features()
-  RXFCS via ice_vsi_cfg_crc_strip() and ice_down_up()
-
-The new -EBUSY can only come from the reset check under fdir_fltr_lock in
-ice_vsi_manage_fdir(). That means a reset started after the unlocked
-ice_is_reset_in_progress() check at the top of ice_set_features().
-
-On a negative return, __netdev_update_features() leaves dev->features
-unchanged. Could that leave dev->features out of sync with the RSS, VLAN
-and CRC settings already programmed into hardware?
-
->  		ena ? ice_init_arfs(vsi) : ice_clear_arfs(vsi);
->  	}
+>  	__br_mdb_notify(dev, mp, pg, RTM_NEWMDB, false);
+>  }
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208080908.109246-1-aaron.ma%40canonical.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-mdb-pair-v1-0-eb19e70f21de%40wizle.tech
