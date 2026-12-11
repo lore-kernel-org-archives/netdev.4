@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027016;
-	b=vxn01j72pUjYVyK+Jp8NIe8Lzf467GSwiezk201Mk0SjiCsjIuUTmawP5bqHXqOoAmwD
-	 dfycpbk5RKm7qL4MdIIYjgDyVqx/+kf14Cx0j4rgxpX0is/AAtrYDna3rbvn8UqXYJx8B
-	 oQn4mlwD9nyZUkfCtOq55MYDWbCd2XPQRIdxgHXURbBNPFptRR6fNu+VYHYPc3AailFcH
-	 08gi7FPIOLXs1XWC2v2kXwGDaaQfAeoJPu1UTVWu+RU6MCmG3zQxXnmw436Y36V7eSaf2
-	 0QAjOCYcIk2oHk5y0ZxMDt9IKcfCEhrvl0jIciWwn0wVNm4+Mfnt2hJRjDfiAKt8kTQ==
+	t=1797027018;
+	b=bbmMfpEGYBSYpgyjZnO6IMDOpjNqBYJQymNSkG6Pzu0/0AYTTnR2+612gbLcVdOfR/fl
+	 423muTLEDrkUXZRu+eK9G6f/clupjd4MCRzSPyulaSzCjMG43OtdXBe2DHrRbDJ0Tcaye
+	 IAkK1RPSpK01vZMz+ems8i3+BspFNpQl0z7kcMJ+3UIiSHrvzEegE/4CLMLA38TWkf4rr
+	 HOlqnKrDNBkLdLCb6k0zhNqLS3vnN7TLLr9nReCB6wRBlJrAvgKAvuM0mDdZ05PY4MOfD
+	 bnyiqxA36sDeC+ncWEDzEKXm/0z8tFimV+N+nMQI9XLLApQFYjmmM9oio8Z/82tAKQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027018;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=zZ0ZExTO+GqZBPAmd5tDvdhBgZxHdyfGlEgdJ2gP6/c=;
-	b=pAxvX9WSePAQbH5pWV5x3O2Fv9AVvZGW33sOlNHrKr8LCA8ct1QWVXW9HTxgUB1PJv2T
-	 luaTJ4ItZca1MsemIfeCGJxIQhWHannllout5J2OIiCvjL4NXyDYFhoI25YG1FS8t2UtC
-	 IMWsz/hfRvOH62uTKsv5Rl0HYOwKXZXMLX0aD1yYhNBIpEdmUPJ+NT9cu5McG4qxqT9kk
-	 LTfS7fArLVwC6Ar8rBGhgxk6fI/KKN6T7piXdMXS8guFqbWOyjWdwawxw9NECZB5ijefz
-	 oLNEfwVzkZQx9njoiJX2Br+7veV7GRYfD7Tl+uQc3SkP6AuKwzP5laR8T67m3ztIDlA==
+	bh=t//pRx8P2dgdXgZRefDoFFgaZnarELQy4tXJHsA3fa0=;
+	b=rz8R0uYI/83ysmUrFWXWiASzRQEr+mvGflBqn+hGVYth5kLjX9U6rBEnEOrA530VQ85a
+	 W5HokS8bW30kRUNBtt/A3OZ+wgESjqKKUcOleyfeZPXC0lCeRAE/arpDBqyBNwMYlWxex
+	 3B/ds6+lQREbaHqBxC25rG7gMuaW4ywjIVpC+4Fvfbk6zt5H/kes4srDPkaMin51qMLkP
+	 3Z3wfHVTPkCLnbHGZnyKnBHXcUAZvLV9/n7hBdy+HTAiLjPkqHC7a3KKKsBG+QnYbBALi
+	 f8Je8yClIz1aRkZ27LetN5is8tebbRUbja78HyXGzBx+XXIVSGQyecUdmr9D9gNknpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghK6ZyUn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UENlsrv+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A740606A338;
-	Fri, 11 Dec 2026 22:10:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F585606A336
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 22:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghK6ZyUn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643A81F01564;
-	Fri, 11 Dec 2026 22:10:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UENlsrv+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB971F01565;
+	Fri, 11 Dec 2026 22:10:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027016;
-	bh=zZ0ZExTO+GqZBPAmd5tDvdhBgZxHdyfGlEgdJ2gP6/c=;
+	s=k20260515; t=1797027017;
+	bh=t//pRx8P2dgdXgZRefDoFFgaZnarELQy4tXJHsA3fa0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ghK6ZyUne1hTs4NFdr2bLt/io/mCZ15PHDVWyY9aMwmCKD0hltSZ0KNxcdqhIwGHy
-	 qQsFNllEmlX3klETD3lCNK+HHdhDPXkCIaS30iUjMmcr3Vha9TDFYVOC/N8NI5Fln3
-	 rZ4+Wj4KWxv6JG34/d+tWQd9OcJpMw8bVYna+YbnRBjPzbWCaWJGH+J1YIXZmAvDl/
-	 qALiyTrdP3kFwH+rv8J5HYEE4uoHW6ccQ4ZjJsSzy9uGGtSwdO3cZ2aZ8ARlxuiKQ0
-	 GGY7xSPejnkIHvsJ33Ltdm36P0Ofiaq89aFWy4Uz7gSZPyuQrJs8rlp8kUQ87zZJSQ
-	 IFRm9YM2h2bLg==
+	b=UENlsrv+9vG+Idz+GAYkQHb3GHrosXkiKbiTVZqa6IANitwEe0THgMH2vB1tihxrC
+	 3hTev+6uEIpCNp+N0L25+Nfg+xOKflxC4DwZpPye4t+cy8UtJCDDdRs+S4zGKnjWp3
+	 TMO3sEHs1Y1Mv+V6xbx/fobLNfrdSl5CfbVjjkG3Rg3RoGj2SIWM1GjUAbz6H6EXm2
+	 9izWXxOWaFNKqHSjMVUFHmglO0U76x41pmKca5Y7t4RHg2l2zmBtdPI3TmdKwiJC23
+	 IvaiuKcz1bxhscACDKgEYk9MtIXmvbcgCKITf+IIOE3IVQG5sXtdd/6i8N+1IHxcNb
+	 +BtEBDVhCXU4w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B523808236;
-	Fri, 11 Dec 2026 22:10:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CF63808236;
+	Fri, 11 Dec 2026 22:10:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: smsc9420: init spinlocks before
- register_netdev()
+Subject: Re: [PATCH net] netdevsim: Fix race when toggling psample
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702701491.976783.17124686769109721185.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:10:14 +0000
-References: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
-In-Reply-To: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: steve.glendinning@shawell.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179702701640.976783.14677175665347728606.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:16 +0000
+References: <20261206163029.238173-1-idosch@nvidia.com>
+In-Reply-To: <20261206163029.238173-1-idosch@nvidia.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, andrew+netdev@lunn.ch,
+ rahul.priolkar@asu.edu
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 8 Dec 2026 03:01:43 +0800 you wrote:
-> smsc9420_probe() calls register_netdev() before it initializes
-> pd->int_lock and pd->phy_lock.  register_netdev() releases RTNL
-> before it returns, so at that point the interface is visible to user
-> space and smsc9420_open() can run on another CPU while probe() has not
-> reached the two spin_lock_init() calls yet.  smsc9420_open() takes
-> pd->int_lock right away, so it then takes a lock that is still all
-> zeroes.
+On Sun,  6 Dec 2026 18:30:29 +0200 you wrote:
+> Nothing serializes writes to the psample "enable" debugfs file. Two
+> concurrent writers can both pass the is_active check and either take two
+> references on the psample group or drop the reference twice. The latter
+> results in a use-after-free [1] when the group is still in use by
+> others.
+> 
+> Fix by serializing enable / disable operations with a dedicated mutex.
+> The devlink instance lock cannot be used as the debugfs files are
+> removed while it is held.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: smsc9420: init spinlocks before register_netdev()
-    https://git.kernel.org/netdev/net-next/c/2b591642db43
+  - [net] netdevsim: Fix race when toggling psample
+    https://git.kernel.org/netdev/net-next/c/1bdab97e6ec8
 
 You are awesome, thank you!
 -- 
