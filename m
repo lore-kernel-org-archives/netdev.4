@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006010;
-	b=HwHaIZS5yJx4tf+qgZmVhQKBU7Kd0cXx8xppAV1+WdAHVmrbuIVDxZWDYliKlxUYy4DI
-	 J5VrkrhjKkWf33B/ggPu7fIwxmV1qes6agQasA8WesM+Rc/SvIRgthHTvPCeeLGlW+Xux
-	 T64KfwH8M8v7WTL2NMgTEhFJaKCDnVIMz6GH4R4j1fKIa6rR7XlL+j1q6UaNFAQQ9fFOt
-	 hxcMZswWHO8bxi+vpXC9p9CRkoqXRUZzDuNI+a5b+qQuc3jMIcVrOfX+LmTK/gDWp0igj
-	 BXXgw2GJ6hRq6EzrCFV1YsjH0c7T9As9VLqf8OYs3phFMoeU2Rpj3EANJq5qP80ERmQ==
+	t=1797006014;
+	b=nq24AupdGvOw8YBap10SG3c7TZmzVY+aNQX5lfHUmg8KXoshALsEgHdT534NcJRmklLe
+	 gWzdG8bdb1/OJ0cDq5uQM7lQLXAcNenjZA0DQVkHlFptaDJ76h7LJAfSigx8hY+U8wieG
+	 1Vmf3kW6dG9aXUPZJwmyBnvLw5qpBs72mhwuismpC1cThRLG6WRxcxKpsXnNXhI3jYWXQ
+	 g8F9nkPnyicq2DH3SlGaGvj7wEuLdEAMPWjyvZs453grGr8b5TmtB8eX6AYMnp9Nfaw6o
+	 teiPHjUhAurDCJS0IzK3dTRGZ974eBSCRmYs39CpK+NfjbFfF/z0OWfpWCrPoH71Njg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006010;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1eosvQR289mOT+z7Dkz9BBZmLbU8/UW15m2euuVswNs=;
-	b=NxhNWnqA8xk+ZEdEKZsS0BlGugKQ2Q54OY1kd8hqn0nUPmY/5TBLEztTw7WnvxJ5RIew
-	 nzp7jM2ugl2t7xwkC5plnph7SBxYV1T96R2/b01KSAHQ8w+yQbUMUXaM8lecvRqLKpMEe
-	 ZACjqbpWbM0vbsLpUDfPXac1RkMYnJ7NOL3M/LH6qWIxs5q71oHP4R7jJKY7AX74w7fbf
-	 o4KussIbL2A4+R4sZwp8aXB4x5l2ibTRCMWiLJQASP35c7eJvck/QlmZPHd0V2kVEL2g/
-	 izJq0+3vc/4YD/CqmqL3SkDiXp0BLTztBjtoLDxU1h6TqFju3or9fYaFzBYox44RwmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006014;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=iWsULV6cu6gEI3IrsttqeEX9bkPvYMaUQoLWzxT0T8Q=;
+	b=vc/f0n0jEouLB2019/PsCDoW0k5SGJzsoo5kT3E73jl4yHxj/Fqa42xZ7l9b36bfPei2
+	 xNGOkUuLGTbnPGANeMg36AHKIaFXpdmtXdbkbDzHXXDHt920rTB8zdghvKMBArh3dG2g7
+	 1dSeFire/dp6753xzaL7DU5D44mPnaqA08K5iv7D7feA3AjNtUfghTLZxPX62Bws0riux
+	 T02OOCce3gr2QTmAbhV5thGjFZk4p/NMBf0MSx++sDY7ZOagcHPDXg/VkpfmOBKULaGOe
+	 AogqBWhsOSAIS/XbQhMF8vaOU++rChm80cSLngSCOeGFQm0VTo/uTrL1gJNKusTGkKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFXpmGGl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ircv5S6u;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B797606A33C;
-	Fri, 11 Dec 2026 16:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E82C606A31A;
+	Fri, 11 Dec 2026 16:20:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E82C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFXpmGGl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38F21F01565;
-	Fri, 11 Dec 2026 16:20:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006009;
-	bh=1eosvQR289mOT+z7Dkz9BBZmLbU8/UW15m2euuVswNs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hFXpmGGlx3LXIObGe+QRaiO1Ixy4Ccw0oNj+tbW70f6kmEjEc5bucncnbbaYrmgmq
-	 H/tlit+Bi1gJTtGMQ6TnFi6KxdreoPtz0+gVVolGnpewZu78ekzmp8RkQOladPTBil
-	 WTW1p/xmRVtaK+/0jAX011RoOwoSCDHa2hwI8Yewm6ODndi4mLmxjw/CAheq+8qATU
-	 D2pFXHfe3oiJWFJXlfVUG0sXt6M9mZDUIVOQF/xOtMUzgaExgXHFB6zF+pY2inbeTp
-	 v/KzdsCg5aduFBCNi2go+rQMBWEJJ7tSP7xxNQNPInCAkPaq/jF4X/ElbYa0O0TV4L
-	 xHxaQkVZZBWyA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B57391B055;
-	Fri, 11 Dec 2026 16:20:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ircv5S6u
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 329AF2144D;
+	Fri, 11 Dec 2026 18:20:05 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=iWsULV6cu6gEI3IrsttqeEX9bkPvYMaUQoLWzxT0T8Q=; b=ircv5S6umgUP
+	Nbe0tWJJjG8iveqs/9lPs8x2eqgEKHfTox6DFSVSVqdAnDxe5bhJiqG+hBvzl9Dy
+	vD9tRMgZ342zLigRrhlYQnR7XAxYV2mUC6breZQCXUBH/5LbxBwUMroNsrQ3M4lY
+	gc0wheya9EMEOnxy3I6X9ac+IXigAsmnAxRKVeKZ/g1xBmiinEhTgCDZvDHpD3e6
+	yQLIJL3yT5hG1o1FwJkEQktBB+OIgAcq7UoZtuqoKHAidX34Gv6gtC2BfSUTLsJN
+	xGH8XHWtukj92jmlCoZG7O/Zyo2mPiQ8jQS0jryqKImFYn5hXZDQFGsMvdysNPgo
+	WrSOM1Wr8hq5NLYhEwO5TC60nTEHvtf/c54jdtqvPvvTWe7rn6l/OWXO0vZtbDZM
+	OKM5UZcF1t/CQMxwJ5aTrSaAJuDNwVlDulQwL3ozKyPO3tHBy8ErDhvLLMUV/u4b
+	0gFUKpbqlPWc74qVUQ4jPxOB2yfgYsx1QyJQxZv65CRPXXO6CI+LLNJjmDyLorL4
+	pSVGdV1xuRIsuWsZJTrKjPeFEklMY7dA9DY9w/b7UQ5yGWgm11xI1rK2BCwzbxOV
+	dfTFPLHsiIG9KN+dP8aDgnnLMmMzIuyfnoo6k78GbCdPjCleOvhxWgpvj0esihTt
+	TRujSeLF6Ow370rWb9EP/3e2P7AKQus=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Fri, 11 Dec 2026 18:20:05 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id BA1326031F;
+	Fri, 11 Dec 2026 18:20:04 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BBGJrJN068820;
+	Fri, 11 Dec 2026 18:19:54 +0200
+Date: Fri, 11 Dec 2026 18:19:53 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: James Sawyer <james@jamessawyer.co.uk>
+cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+        lvs-devel@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates
+ for local routes
+In-Reply-To: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
+Message-ID: <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg>
+References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,67 +83,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 00/13] net: Report requester's port ID in FDB
- notifications
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179700600840.774357.13197622671503399288.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 16:20:08 +0000
-References: <cover.1796387296.git.petrm@nvidia.com>
-In-Reply-To: <cover.1796387296.git.petrm@nvidia.com>
-To: Petr Machata <petrm@nvidia.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, razor@blackwall.org, bridge@lists.linux.dev,
- idosch@nvidia.com, aroulin@nvidia.com, mlxsw@nvidia.com
+Content-Type: text/plain; charset=US-ASCII
 
-Hello:
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+	Hi James,
 
-On Fri, 4 Dec 2026 13:43:43 +0100 you wrote:
-> Every netlink message carries a port ID in the nlmsg_pid header field. The
-> port ID identifies a netlink socket. In a request it is the port ID of the
-> socket that sent it. When a change that results from a request is
-> announced to the multicast listeners, the kernel puts the port ID of the
-> requester in nlmsg_pid of the notification. For changes that the kernel
-> initiates by itself, such as aging, nlmsg_pid is zero.
+On Thu, 10 Dec 2026, James Sawyer via B4 Relay wrote:
+
+> The socket-less PMTU handlers, ipv4_update_pmtu() and ip6_update_pmtu(),
+> apply the MTU from an ICMP error to the route for the destination of
+> the quoted packet. They do not check whether that route is local. So
+> any host that can reach another can lower the PMTU of the other host's
+> own addresses: 127.0.0.1 and addresses on lo for IPv4, and the host's
+> addresses and addresses on lo for IPv6 (not ::1). One error lasts
+> ip_rt_mtu_expires / ip6_rt_mtu_expires and the next one renews it.
+> With default sysctls this takes the MSS of new loopback TCP connections
+> from 32741 to 548 and makes DF UDP sends to 127.0.0.1 over 600 bytes
+> fail with EMSGSIZE; on IPv6 the local MSS goes from 32732 to 1208.
 > 
-> [...]
+> This is an RFC because commit 097576468448 ("ipv6: allow PMTU
+> exceptions to local routes") allows exceptions on local routes on
+> purpose, for IPVS with a local client and a tunnelled real server. As
+> far as I can tell IPVS creates those through dst->ops->update_pmtu(),
+> passes only outer tunnel headers to ipv4_update_pmtu() and does not
+> call ip6_update_pmtu(), so these patches leave it alone. Julian, is
+> there anything else that relies on the socket-less path for a local
+> route?
 
-Here is the summary with links:
-  - [net-next,v3,01/13] net: Introduce struct ndo_fdb_parms
-    https://git.kernel.org/netdev/net-next/c/150ee89761fa
-  - [net-next,v3,02/13] net: Pass struct ndo_fdb_parms to ndo_dflt_fdb_{add,del}()
-    https://git.kernel.org/netdev/net-next/c/1f356b609ba4
-  - [net-next,v3,03/13] net: Pass portid to ndo_fdb_get through the structure
-    https://git.kernel.org/netdev/net-next/c/77ea3d14e988
-  - [net-next,v3,04/13] net: bridge: Pass struct ndo_fdb_parms a bit further
-    https://git.kernel.org/netdev/net-next/c/9c89590c320a
-  - [net-next,v3,05/13] net: bridge: Pass portid through FDB notifications
-    https://git.kernel.org/netdev/net-next/c/ebec4e3729b8
-  - [net-next,v3,06/13] net: vxlan: Pass portid through FDB notifications
-    https://git.kernel.org/netdev/net-next/c/1b415535bfb4
-  - [net-next,v3,07/13] net: rtnetlink: Report port ID in bridge and VXLAN FDB notifications
-    https://git.kernel.org/netdev/net-next/c/f94c5778b1b9
-  - [net-next,v3,08/13] net: rtnetlink: Report port ID in bulk FDB delete notifications
-    https://git.kernel.org/netdev/net-next/c/f1a88db18f67
-  - [net-next,v3,09/13] net: rtnetlink: Report port ID in fallback FDB notifications
-    https://git.kernel.org/netdev/net-next/c/7a0e6095f684
-  - [net-next,v3,10/13] netlink: specs: rt-neigh: Extend the delneigh request attributes
-    https://git.kernel.org/netdev/net-next/c/20580e402b0f
-  - [net-next,v3,11/13] tools: ynl: Add NLM_F_BULK
-    https://git.kernel.org/netdev/net-next/c/2dd7c0f19520
-  - [net-next,v3,12/13] selftests: net: lib: py: Add RtnlNeighFamily
-    https://git.kernel.org/netdev/net-next/c/ccbaf0ebd982
-  - [net-next,v3,13/13] selftests: net: Add a test for port ID in FDB notifications
-    https://git.kernel.org/netdev/net-next/c/5ccbf4edf375
+	IIRC, that should be all for IPVS because ip_vs_icmp_xmit_v6()
+does not send ICMP for ICMP errors. But see below for ip6_update_pmtu().
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+	For your information, there is a pending patch that reduces the 
+set of dsts that will get the update_pmtu() indication:
 
+https://lore.kernel.org/lvs-devel/20261120174405.93587-1-ja@ssi.bg/
+
+	For the remaining dsts they will get ICMP messages sent
+from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
+called by udpv6_err_update_exception():
+
+https://sashiko.dev/#/patchset/20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22%40jamessawyer.co.uk
+
+	These exceptions reduce the MTU from local client to
+VIP when the packets are forwarded via some tunnel server.
+
+	As you noted, ipv4_update_pmtu() is called with the
+outer header (tunnel endpoints) in ip_vs_in_icmp() while 
+maybe_update_pmtu() uses the original dst and sk as used by
+the local client.
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
 
