@@ -1,111 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977301;
-	b=RUeARBgwYIhwxzVbfkViF8tcKOXQyKK/d1yXPNvDEsT6vAM3miClkd6gBLfAChfo04jZ
-	 cl8cHeoobeJ004omk2K/Ux/H4Cp+2xvxvHteOFfBl8HThe5CF5WVZGOtmT3OMaqD5oanF
-	 76Ds4Z3GveqwPMSQmMPHmuTeSoGJAfvJ9c+7iBap7dPe6coC+grLNew9MZgB8V1tB/z2E
-	 nHq3zms9uenFiXP1jYEKRMZIOsvgquGTPiRapzJzf1SC/SeKhNyMchYSGL9HUlvKMUs3M
-	 GQveL5XTN1G1QrELzcUS9hU5fLqEIQoRogPBdKOIdh3ZZvLyk3W5XB4858eZO+mYYnw==
+	t=1796977307;
+	b=A0QCefhaIJa6br76+ZOl7Ouwj0mBJ+zaR8zsZGVfKIWVizt4Yf68N0rx9KhTioqCLzs8
+	 tOa1dGv2dd78l1cVxVYronZMKWidRnT5waS9145EtntISTeciqhEHWFAfb9kodbeiYmK8
+	 6QU0Ktm0S1WREchpqTe8SbpygLU34E24DODC+jI+PMdcplkOt4jsoj+E0pEoW+04Qty+V
+	 RZ88emL5SUadX9dppv6JXxZJS105uc5Nozo6H0yE3gHFb+xSR7ewxXoXSMrfLcYjGa0Hn
+	 /lCkuqfIsuygXw/ZaUsXxNFGKzO6jjFHqiG7ytomec6uz6S8Jvvdhndo+2WjPqx/jEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977301;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6dZW8WQGwmPYSBW98KwkP4fjnucsvsdRKrWXttQNGqU=;
-	b=VP2lz99khjwV4XeTCGtIAtjWgw3VT5Lp3S1ebZC+azVLpstykRlfmYSYEiZIk6Or8kLG
-	 rcXpPsVZMUnfbi6+PUk1dgNX7DVZL7BIh5zYI35lHe8swZdsfxbBxSBoese3IIuBrevId
-	 MULGXIZEYQCYt6qKjH1wdm2Csc2aZT7qWDIPtTz7LM1ES4OC6f2c8DRlcV6ssGJC3TrOx
-	 NGlABkaJi/a0EigFSzOdOs/0ab/dITUzNFS+aa7ZnrMfeOll+E59o+xttFu964DobJuuM
-	 THJQIxmLoEs4J7Mxh3662Zxz6MUxTPLm1LQPA9gx+nYTeNGF3KtTRYamdHdmnImud9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977307;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cSLDccY4KQCG2uZLACH2a2xxWoDyHWIOC/y0hQc1//4=;
+	b=jKYL8iX/CFg4i4WeutsQaMl3n/U3vnjXqDsNsP1G9K1xcmqPnXrk/QDmczs44664uyoU
+	 kTf6KdoL3Za+Fij5pMScVY0K2bv7LRxobX/Dk3M5Bux3n9btiNooBfw8Z7BOlhYkXTieQ
+	 +Ms2XWB5t278ntDPRC+J/IkDyabomies+Zi9Mw3u6zPT31c98BKRIO+tDGxNpqNWscs2e
+	 1OJB3G+XNfOHW+9e62RB45uuVc8480qGEMVn5plOMmf74XQxezOpePd9TrfJJFubN4XrQ
+	 FK4lqs/kGjpkQYPpPfCH3mP26JxlEhLfJmZX29CHXYKcS1W4ibL2BxLeSQKps92QJGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="h/PU4LZC";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MNzjQZsx;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ARMt5Def;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D75C606A68F
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:21:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D75C606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DDF606A693;
+	Fri, 11 Dec 2026 08:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DDF606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h/PU4LZC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MNzjQZsx
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB6JaNE3981771
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:21:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6dZW8WQGwmPYSBW98KwkP4fjnucsvsdRKrWXttQNGqU=; b=h/PU4LZChyqAWq6l
-	xkPJuDqo0CE8IqlDV8uIZWAqoWRv9TxdHdAUXKAo2F7Nmoki6kFvN/xlzq4W7ZfH
-	O1kMn4Z4oh2L9ISE/rHrsIkhbta24wighDpbHFE3VAFE4SVwvA/qUo7sT5/hbUEY
-	e/ZxitGNO/FlUbVJUriOnritWqPuh7VHNnmb6Y6FEBDCGNC1oWJtWKBFGeU2iLk/
-	Up45TkzFrc25AHF1PCXXzLgYIki+oi99IRoVjRu5ffyNiTyggobH6aXP0Og1V/+D
-	zQXzkA2BT2IFrZ6JPqgkoxlN4sb4R5O728EgcvkyR0m1Oc/OYvS7R4k1wM71KQZo
-	pr1fSw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8gdpb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:21:40 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso400940b3a.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 00:21:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796977300; x=1797582100; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6dZW8WQGwmPYSBW98KwkP4fjnucsvsdRKrWXttQNGqU=;
-        b=MNzjQZsxP2QhRU9k2nXdAkbHCvMKBhx2gNzia0y+NS39w505rRANZho5xwet7+GTZ5
-         5iGxTns7QcJoZS/o4Z58BVoOitCOXJClDbIHjecehIkHKOAC4A1b+GOIkBbBmCPtD1vd
-         Y32T6bNh8rty1+CxDNVkC7nlCtTtg+tH5bbnyV/4gq0SjTra0dNWUHoJIEaU6dEpiWwy
-         f0SI/z0aKDfBJ7gFm8hbSnTezaDbE/qn6fLe1elPcRRUR501UPtvyc01+2605KOlLavY
-         fJhvr0o72Ad0wZfWUq/C3oUoqLGqI46qDORQKw7QR6vAV4ZKnamkWhEdSUSBHdwoPIOD
-         J1DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796977300; x=1797582100;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6dZW8WQGwmPYSBW98KwkP4fjnucsvsdRKrWXttQNGqU=;
-        b=SKJudhyeZEHSPJrXO4Tv97zlXsBmyoxU7/Bqt9CIZnPBVElMDT87SP0OzyTL3KSol5
-         7NXa7CBmlbj00ZPi5L906JVJtkvV5XrWuAg/Qrgl4J1arNVhGT4B6UHKpgFUcGNMJC2v
-         zGpbkaviYLyvrpJH8tAa2SWFgSozaqh0xc/hHb4HedSCNPasvRCKy4qLOGR+6DW3hSNX
-         oj5YWyoADVTeXmT1BdLxEN/FtTxAx/d3e6DZ9sl2Su0UjoeYeMQ39SLwPgVRW2RDzmOf
-         fCG8yGaBN/KGTHUtmcUa7YMcWzwtbsUu40NyuvKctII2NvpLsEwbwctxDzRyQKItRV8S
-         PrHw==
-X-Gm-Message-State: AB4q+uFIZOgBCJN3fP/55O/RskUMkiDiQrJdCzsujSkBHlbXhVV35/o/
-	TiVnP3m9MuHWcwrNkc7jY2Qb28fbvTNunhWn+VH+pVUo/sXIqX7p9ppyQaZlgvup1cWryRfsZLU
-	UBWbE7JxCp6yjZNUbtPs2Ig14pwYGU8ZtSzKDDTz6PbYhjoJQ6hVsow9fUQE=
-X-Gm-Gg: AZFdTZdynQS6nz88yTcw/YorS+uT69uuDQMoEjQas0bHcc9aZlvpxIVlZCMhrEspO7C
-	gCLcTrFAv0gvLRN8MLhIVDZCVtiX/mC0i6cI0UPmvGZCDA4Y6318sGhIvTsk7hiSHfwtiWLVj8D
-	G9GgJ73tq/0oS1pclf6D/ktqvl6YN4RuGx/QSNQeZRwKFWTWm8r6qTdJ/xTGUlny3prhLulE/zB
-	43gi4qV7p29wpmFxtQ+IDIe1x/jGmEZyrIulFzGxVHsyf7oR0l/trDur4wT0YhpLrKPRqIlqlWl
-	USa8uQzukk7OuFK6wrAHG+ND1hwKBTukthiku+CE5w6vK6/HOzCdZ3KlcZ/lJ8c4bF28cOQ36B4
-	pJROB7JIKm5oOq07i7kUidTwaF0/u4MXDx/VCm6mfksq533iKc41d1gH0uKKGlI77DAuZAFoC8E
-	xx5TUC+w==
-X-Received: by 2002:a17:903:22d1:b0:2f1:8dbe:7d6f with SMTP id d9443c01a7336-2f47bb17057mr19554235ad.63.1796977299613;
-        Fri, 11 Dec 2026 00:21:39 -0800 (PST)
-X-Received: by 2002:a17:903:22d1:b0:2f1:8dbe:7d6f with SMTP id d9443c01a7336-2f47bb17057mr19553665ad.63.1796977298803;
-        Fri, 11 Dec 2026 00:21:38 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ae52asm11764615ad.66.2026.12.11.00.21.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:21:37 -0800 (PST)
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:21:13 +0800
-Subject: [PATCH net v3 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ARMt5Def
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=cSLDccY4KQCG2uZLACH2a2xxWoDyHWIOC/y0hQc1//4=;
+	b=ARMt5DefUHXEj68GV2c1P5fU62wBvmmNvbYkNAaehy57IQaHQ+L8aiS5c5JZ2ej+B6tawZD9p
+	JDRY2wyJtmcM973kwbo0gaqnGEk4iQx69ArNDLseaTJaNPvkV2ZAaCpw0WPIXxICECUUg/0TuDX
+	rQIgdRBV8Pxt/kLLsWlgBuA=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jm2Yr2ZZgzLlSy;
+	Fri, 11 Dec 2026 16:20:00 +0800 (CST)
+Received: from dggpemr100009.china.huawei.com (unknown [7.185.36.78])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1BB0940586;
+	Fri, 11 Dec 2026 16:21:36 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr100009.china.huawei.com (7.185.36.78) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 16:21:35 +0800
+Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 16:21:33 +0800
+From: Fan Gong <gongfan1@huawei.com>
+To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
+	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
+	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
+	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
+	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
+ Fedorenko" <vadim.fedorenko@linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
+	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
+Subject: [PATCH net-next v21 0/4] net: hinic3: Support ethtool ops
+Date: Fri, 11 Dec 2026 16:21:25 +0800
+Message-ID: <cover.1796977631.git.gongfan1@huawei.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,514 +81,399 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-safety_fix-v3-2-b083bfdba935@oss.qualcomm.com>
-References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
-In-Reply-To: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Suraj Jaiswal <quic_jsuraj@quicinc.com>,
-        Serge Semin <fancer.lancer@gmail.com>,
-        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-        Clark Williams <clrkwllms@kernel.org>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Russell King <linux@armlinux.org.uk>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>, Andrew Lunn <andrew@lunn.ch>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977279; l=17978;
- i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
- bh=3Z0OoV+dhLK0rvsWUExU4oLZmOwckAMHeFXivn4jXm4=;
- b=xOjwfeXoD3boT83EZacL0nxjArRZsR18kjZxAYB2aPHxVPDt+CP0gH+vPK9GLX5oGnWWgg4Yz
- Np+ffjvKQKAB0So5qR+fAaTR/x5S5cEjA1YMuYQEmj+RY1wPWTaeEJA
-X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
- pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX1jn4AJVPbQFR
- Vc2iN05erJH6/K1TKHtqmbG+DDHFen6iA4c5c3mMuYzmegzq+HfzLuWJmN+4TBvzPpRQ8DfrrjP
- Xp5rbuFD3ZfrEsb2uO3jFTS/uclQIKuCZlYbssF7QhX7Tn7nqV6Sr1dRQaQlQFqkVWolNvwOefL
- r7vjbFNkIBQFukXX7o5kv5s38g5BncbvZXAbmktnRxgagoUvD3SzhjtLtbP+xpb5toGulnUUDci
- +Qq3/37v/a/1KG4673BoVwGqv5aDYOHvmsbPiblBilEku6WhX02ekcKmK9W+DBTRmTqsp+43TIb
- v+JMeo53JIGB93Tw9N1q7T4Cp4ACRJ2bEZU/LZS4OMAEKxvHBBEAihHoDrBct1kFg6bEaMISRnX
- TCmZkiNwvH9JDuZQzNBNqb/ndiokMRK0fYsFocNmf9Egw2SQraa0mtvkYM17AdnVx1tVlc54DWI
- bl01SXdNJZFU+fPWtHA==
-X-Proofpoint-ORIG-GUID: F5RJGEN5golnF4YC5_j7DX8hSnu3U9EA
-X-Proofpoint-GUID: F5RJGEN5golnF4YC5_j7DX8hSnu3U9EA
-X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1bb294 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=-E0mh-E7RjvqkGbjI0QA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfXwiVTBkErPOdV
- hft6Aw8BA5zip6G1x3+4PTPdJ8OVGxoE1JINaDmP25NxpaxE6qBc2eyiNVmADt4AuuC5F94ffGa
- d+cWU6wNQZiyawkqLec7FrpUjQjKVdg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110033
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-MAC fault HW interrupt is enabled by default at power-on. Stale status
-accumulated during boot asserts the HW interrupt line before the handler
-is registered. When the safety IRQ is registered in stmmac_open() on
-ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfig
-is preempted continuously, leading to RCU stalls and a watchdog crash.
+This series adds the ethtool statistics, per-queue netdev-genl stats and
+pause parameter support for the hinic3 driver.  It is a subset of the
+larger hinic3 patch set; the RX stall fix is already in net-next, and
+the link settings, PHY LED, FEC, ringparam and Hi1872/HTN patches will
+be sent separately.
 
-Rework dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config to
-mask all FuSa interrupt enables and drain stale status registers when
-called with a zeroed safety_cfg. Add such a call in stmmac_hw_setup(),
-make sure the HW safety is disabled before request_irq(). Called with
-NULL still means enable all.
+Add ethtool ops:
+  .get_strings
+  .get_sset_count
+  .get_ethtool_stats
+  .get_eth_phy_stats
+  .get_eth_mac_stats
+  .get_eth_ctrl_stats
+  .get_rmon_stats
+  .get_pause_stats
+  .get_pauseparam
+  .set_pauseparam
+Add netdev ops:
+  .get_queue_stats_rx
+  .get_queue_stats_tx
+  .get_base_stats
 
-Rework stmmac_safety_feat_configuration() to accept a boolean enable
-parameter. Call it with false in stmmac_hw_setup() to drain and suppress
-safety interrupts before the safety IRQ handler is registered, and with
-true in stmmac_mac_link_up() to re-enable safety features after link is
-established. Also call it with false in stmmac_mac_link_down() to
-suppress safety interrupts during link-down/up cycles.
+Changes:
 
-Several functional changes:
-- dwxgmac3_handle_mac_err() now checks XGMAC_RCWE in XGMAC_MAC_CSR_SW_CTRL
-  before writing back XGMAC_MAC_DPP_FSM_INT_STATUS
-- struct stmmac_safety_feature_cfg gains mrxfee, dwxgmac2.h adds
-  XGMAC_MTL_ECC_CONTROL_RXFED and XGMAC_RXFCEIE, and dwxgmac3_mtl_errors[]
-  exposes a new RXFCES ethtool -S counter.
-- stmmac_safety_feat_configuration() downgrades netdev_info() logs to
-  netdev_dbg() to avoid spread logs in every link down/up cycles.
-- To avoid race between safety status registers draining with the hardirq
-  safety reading, add a IRQ-safe spinlock to serializing these register
-  accesses.
+PATCH 03 V01: https://lore.kernel.org/netdev/cover.1773387649.git.zhuyikai1@h-partners.com/
+* Add rmon/pause/phy/mac/ctrl stats (Ioana Ciornei)
 
-Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety IRQ")
-Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
----
- drivers/net/ethernet/stmicro/stmmac/dwmac5.c       |  36 ++++++-
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  10 ++
- .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 119 ++++++++++++++++++---
- drivers/net/ethernet/stmicro/stmmac/stmmac.h       |   2 +
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  68 ++++++++----
- include/linux/stmmac.h                             |   1 +
- 6 files changed, 195 insertions(+), 41 deletions(-)
+PATCH 03 V02: https://lore.kernel.org/netdev/cover.1774684571.git.zhuyikai1@h-partners.com/
+* Remove OutOfRangeLengthField, FrameToolong and InRangeLengthErrors (Ioana Ciornei)
+* Remove redundant mtu commit (Maxime Chevallier)
+* Modify "return -EINVAL" intension problem (AI Review)
+* Use le16_to_cpu for rss_indir pair.out->buf (AI Review)
+* Use u32 instead of int in coalesce_limits to avoid overflow (AI Review)
+* Remove redundant u64_stats_update_begin/end when reading stats without
+  concurrent reader (AI Review)
+* Modify nic_dev->stats.syncp logic (AI Review)
+* Complete rxq/txq stats stats fileds in hinic3_rx/txq_get_stats (AI Review)
+* Remove statistics values in rtnl_link_stats64 from ethtool statistics
+  values (AI Review)
+* Add channel_cfg_lock & channel_res_lock to protect resources access (AI Review)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-index 37e70b82c8b5..3804ce4a624d 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-@@ -204,8 +204,42 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
- 	if (!asp)
- 		return -EINVAL;
- 
--	if (!safety_feat_cfg)
-+	if (safety_feat_cfg) {
-+		/* 1. Disable and drain ECC interrupt sources */
-+		writel(0x0, ioaddr + MTL_ECC_INT_ENABLE);
-+		writel(0x0, ioaddr + DMA_ECC_INT_ENABLE);
-+
-+		value = readl(ioaddr + MTL_ECC_CONTROL);
-+		value &= ~(TSOEE | MRXPEE | MESTEE | MRXEE | MTXEE);
-+		writel(value, ioaddr + MTL_ECC_CONTROL);
-+
-+		value = readl(ioaddr + MTL_ECC_INT_STATUS);
-+		writel(value, ioaddr + MTL_ECC_INT_STATUS);
-+
-+		value = readl(ioaddr + DMA_ECC_INT_STATUS);
-+		writel(value, ioaddr + DMA_ECC_INT_STATUS);
-+
-+		/* 2. Disable FSM parity/timeout and DPP */
-+		if (asp > 0x1) {
-+			value = readl(ioaddr + MAC_FSM_CONTROL);
-+			value &= ~(PRTYEN | TMOUTEN);
-+			writel(value, ioaddr + MAC_FSM_CONTROL);
-+
-+			value = readl(ioaddr + MTL_DPP_CONTROL);
-+			value &= ~(EPSI | EDPP);
-+			writel(value, ioaddr + MTL_DPP_CONTROL);
-+		}
-+
-+		/* All-zero cfg: disable-only path, return without re-enabling */
-+		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-+		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-+		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-+		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-+		    !safety_feat_cfg->epsi)
-+			return 0;
-+	} else {
- 		safety_feat_cfg = &all_safety_feats;
-+	}
- 
- 	/* 1. Enable Safety Features */
- 	value = readl(ioaddr + MTL_ECC_CONTROL);
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-index 1fd501728b18..36f16976abe5 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-@@ -277,10 +277,20 @@
- #define XGMAC_ADDR			GENMASK(9, 0)
- #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
- #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-+#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker Disable */
-+#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker Disable */
-+#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Disable */
-+#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Checker Disable */
-+#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker Disable */
-+#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disable */
-+#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Checker Disable */
-+#define XGMAC_MAC_CSR_SW_CTRL		0x00000290
-+#define XGMAC_RCWE			BIT(0)
- #define XGMAC_MTL_SAFETY_INT_STATUS	0x000010c4
- #define XGMAC_MEUIS			BIT(1)
- #define XGMAC_MECIS			BIT(0)
- #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
-+#define XGMAC_RXFCEIE			BIT(16)
- #define XGMAC_RPCEIE			BIT(12)
- #define XGMAC_ECEIE			BIT(8)
- #define XGMAC_RXCEIE			BIT(4)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-index d5bcbd6dfadf..0c363fff4f0a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-@@ -687,10 +687,12 @@ static void dwxgmac3_handle_mac_err(struct net_device *ndev,
- 				    void __iomem *ioaddr, bool correctable,
- 				    struct stmmac_safety_stats *stats)
- {
-+	bool w1c = !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCWE);
- 	u32 value;
- 
- 	value = readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
--	writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-+	if (w1c)
-+		writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
- 
- 	dwxgmac3_log_error(ndev, value, correctable, "MAC",
- 			   dwxgmac3_mac_errors, STAT_OFF(mac_errors), stats);
-@@ -713,7 +715,7 @@ static const struct dwxgmac3_error_desc dwxgmac3_mtl_errors[32]= {
- 	{ true, "RPAMS", "MTL RX Parser Memory Address Mismatch Error" },
- 	{ true, "RPUES", "MTL RX Parser Memory Error" },
- 	{ false, "UNKNOWN", "Unknown Error" }, /* 15 */
--	{ false, "UNKNOWN", "Unknown Error" }, /* 16 */
-+	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 16 */
- 	{ false, "UNKNOWN", "Unknown Error" }, /* 17 */
- 	{ false, "UNKNOWN", "Unknown Error" }, /* 18 */
- 	{ false, "UNKNOWN", "Unknown Error" }, /* 19 */
-@@ -841,26 +843,107 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
- 			    struct stmmac_safety_feature_cfg *safety_cfg,
- 			    unsigned int csr_clk_mhz)
- {
-+	/* all_safety_feats is used when safety_cfg is NULL (enable everything) */
-+	struct stmmac_safety_feature_cfg all_safety_feats = {
-+		.mrxfee = 1,
-+		.tsoee = 1,
-+		.mrxpee = 1,
-+		.mestee = 1,
-+		.mrxee = 1,
-+		.mtxee = 1,
-+		.epsi = 1,
-+		.edpp = 1,
-+		.prtyen = 1,
-+		.tmouten = 1,
-+	};
- 	u32 value;
- 
- 	if (!asp)
- 		return -EINVAL;
- 
--	/* 1. Enable Safety Features */
--	writel(0x0, ioaddr + XGMAC_MTL_ECC_CONTROL);
-+	if (safety_cfg) {
-+		/* 1. Disable and drain ECC interrupt sources */
-+		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-+		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
-+		writel(XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
-+		       XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
-+		       XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_HDMAED |
-+		       XGMAC_MTL_ECC_CONTROL_RXFED, ioaddr + XGMAC_MTL_ECC_CONTROL);
-+
-+		value = readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-+		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-+
-+		value = readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-+		writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-+
-+		/* 2. Disable and drain FSM/DPP interrupt sources */
-+		if (asp != 0x4) {
-+			bool w1c = !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCWE);
-+
-+			value = readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
-+			value &= ~(XGMAC_PRTYEN | XGMAC_TMOUTEN);
-+			writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
-+
-+			value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-+			value |= XGMAC_DPP_DISABLE;
-+			writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
-+
-+			value = readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-+			if (w1c)
-+				writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-+
-+			value = readl(ioaddr + XGMAC_DMA_DPP_INT_STATUS);
-+			writel(value, ioaddr + XGMAC_DMA_DPP_INT_STATUS);
-+		}
-+
-+		/* All-zero cfg: disable-only path, return without re-enabling */
-+		if (!safety_cfg->mrxfee && !safety_cfg->tsoee &&
-+		    !safety_cfg->mrxpee && !safety_cfg->mestee &&
-+		    !safety_cfg->mrxee && !safety_cfg->mtxee &&
-+		    !safety_cfg->prtyen && !safety_cfg->tmouten &&
-+		    !safety_cfg->edpp && !safety_cfg->epsi)
-+			return 0;
-+	} else {
-+		safety_cfg = &all_safety_feats;
-+	}
- 
--	/* 2. Enable MTL Safety Interrupts */
-+	/* 3. Enable ECC control based on safety_cfg */
-+	value = XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
-+		XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
-+		XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_RXFED;
-+	if (safety_cfg->mtxee)
-+		value &= ~XGMAC_MTL_ECC_CONTROL_MTXED;
-+	if (safety_cfg->mrxee)
-+		value &= ~XGMAC_MTL_ECC_CONTROL_MRXED;
-+	if (safety_cfg->mestee)
-+		value &= ~XGMAC_MTL_ECC_CONTROL_MGCLED;
-+	if (safety_cfg->mrxpee)
-+		value &= ~XGMAC_MTL_ECC_CONTROL_MRXPED;
-+	if (safety_cfg->tsoee)
-+		value &= ~XGMAC_MTL_ECC_CONTROL_TSOED;
-+	if (safety_cfg->mrxfee)
-+		value &= ~XGMAC_MTL_ECC_CONTROL_RXFED;
-+	writel(value, ioaddr + XGMAC_MTL_ECC_CONTROL);
-+
-+	/* 4. Enable MTL Safety Interrupts */
- 	value = readl(ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
--	value |= XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
--	value |= XGMAC_ECEIE; /* EST Memory Correctable Error */
--	value |= XGMAC_RXCEIE; /* RX Memory Correctable Error */
--	value |= XGMAC_TXCEIE; /* TX Memory Correctable Error */
-+	if (safety_cfg->mrxfee)
-+		value |= XGMAC_RXFCEIE; /* RXF Memory Correctable Error */
-+	if (safety_cfg->mrxpee)
-+		value |= XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
-+	if (safety_cfg->mestee)
-+		value |= XGMAC_ECEIE;  /* EST Memory Correctable Error */
-+	if (safety_cfg->mrxee)
-+		value |= XGMAC_RXCEIE; /* RX Memory Correctable Error */
-+	if (safety_cfg->mtxee)
-+		value |= XGMAC_TXCEIE; /* TX Memory Correctable Error */
- 	writel(value, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
- 
--	/* 3. Enable DMA Safety Interrupts */
-+	/* 5. Enable DMA Safety Interrupts */
- 	value = readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
- 	value |= XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Error */
--	value |= XGMAC_TCEIE; /* TSO Memory Correctable Error */
-+	if (safety_cfg->tsoee)
-+		value |= XGMAC_TCEIE; /* TSO Memory Correctable Error */
- 	writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
- 
- 	/* 0x4: Only ECC Protection for External Memory feature is
-@@ -869,10 +952,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
- 	if (asp == 0x4)
- 		return 0;
- 
--	/* 4. Enable Parity and Timeout for FSM */
-+	/* 6. Enable Parity and Timeout for FSM */
- 	value = readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
--	value |= XGMAC_PRTYEN; /* FSM Parity Feature */
--	value |= XGMAC_TMOUTEN; /* FSM Timeout Feature */
-+	if (safety_cfg->prtyen)
-+		value |= XGMAC_PRTYEN; /* FSM Parity Feature */
-+	if (safety_cfg->tmouten)
-+		value |= XGMAC_TMOUTEN; /* FSM Timeout Feature */
- 	writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
- 
- 	/* Program the FSM active timer so the timeout checker actually fires.
-@@ -889,10 +974,10 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
- 		writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
- 	}
- 
--	/* 5. Enable Data Path Parity Protection */
-+	/* 7. Enable Data Path Parity Protection */
- 	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
--	/* already enabled by default, explicit enable it again */
--	value &= ~XGMAC_DPP_DISABLE;
-+	if (safety_cfg->edpp)
-+		value &= ~XGMAC_DPP_DISABLE;
- 	writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
- 
- 	return 0;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index fcc395321816..ab593d251a23 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -300,6 +300,8 @@ struct stmmac_priv {
- 
- 	struct stmmac_extra_stats xstats ____cacheline_aligned_in_smp;
- 	struct stmmac_safety_stats sstats;
-+	/* protect safety register reads/writes */
-+	spinlock_t safety_lock;
- 	struct plat_stmmacenet_data *plat;
- 	/* Protect est parameters */
- 	struct mutex est_lock;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 15a3fa41879c..ea09994084ac 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1086,11 +1086,43 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
- 	return 0;
- }
- 
-+static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, bool en)
-+{
-+	unsigned int csr_clk_mhz = 0;
-+	unsigned long flags;
-+
-+	if (priv->dma_cap.asp) {
-+		if (en) {
-+			netdev_dbg(priv->dev, "Enabling Safety Features\n");
-+			if (priv->plat->stmmac_clk)
-+				csr_clk_mhz = clk_get_rate(priv->plat->stmmac_clk) /
-+						  1000000;
-+			spin_lock_irqsave(&priv->safety_lock, flags);
-+			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
-+						  priv->plat->safety_feat_cfg,
-+						  csr_clk_mhz);
-+			spin_unlock_irqrestore(&priv->safety_lock, flags);
-+		} else {
-+			struct stmmac_safety_feature_cfg disable_cfg = {};
-+
-+			netdev_dbg(priv->dev, "Disabling Safety Features\n");
-+			spin_lock_irqsave(&priv->safety_lock, flags);
-+			stmmac_safety_feat_config(priv, priv->ioaddr,
-+						  priv->dma_cap.asp, &disable_cfg, csr_clk_mhz);
-+			spin_unlock_irqrestore(&priv->safety_lock, flags);
-+		}
-+	} else {
-+		netdev_dbg(priv->dev, "No Safety Features support found\n");
-+	}
-+}
-+
- static void stmmac_mac_link_down(struct phylink_config *config,
- 				 unsigned int mode, phy_interface_t interface)
- {
- 	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
- 
-+	stmmac_safety_feat_configuration(priv, false);
-+
- 	stmmac_mac_set(priv, priv->ioaddr, false);
- 	if (priv->dma_cap.eee)
- 		stmmac_set_eee_pls(priv, priv->hw, false);
-@@ -1200,6 +1232,8 @@ static void stmmac_mac_link_up(struct phylink_config *config,
- 
- 	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
- 		stmmac_hwtstamp_correct_latency(priv, priv);
-+
-+	stmmac_safety_feat_configuration(priv, true);
- }
- 
- static void stmmac_mac_disable_tx_lpi(struct phylink_config *config)
-@@ -3152,8 +3186,10 @@ static bool stmmac_safety_feat_interrupt(struct stmmac_priv *priv)
- {
- 	int ret;
- 
-+	spin_lock(&priv->safety_lock);
- 	ret = stmmac_safety_feat_irq_status(priv, priv->dev,
- 			priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
-+	spin_unlock(&priv->safety_lock);
- 	if (ret && (ret != -EINVAL)) {
- 		stmmac_global_err(priv);
- 		return true;
-@@ -3708,23 +3744,6 @@ static void stmmac_mtl_configuration(struct stmmac_priv *priv)
- 		stmmac_mac_config_rss(priv);
- }
- 
--static void stmmac_safety_feat_configuration(struct stmmac_priv *priv)
--{
--	unsigned int csr_clk_mhz = 0;
--
--	if (priv->dma_cap.asp) {
--		netdev_info(priv->dev, "Enabling Safety Features\n");
--		if (priv->plat->stmmac_clk)
--			csr_clk_mhz = clk_get_rate(priv->plat->stmmac_clk) /
--				      1000000;
--		stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
--					  priv->plat->safety_feat_cfg,
--					  csr_clk_mhz);
--	} else {
--		netdev_info(priv->dev, "No Safety Features support found\n");
--	}
--}
--
- /* STM32MP25xx (dwmac v5.3) states "Do not enable time-based scheduling for
-  * channels on which the TSO feature is enabled." If we have a skb for a
-  * channel which has TBS enabled, fall back to software GSO.
-@@ -3796,8 +3815,10 @@ static int stmmac_hw_setup(struct net_device *dev)
- 			return ret;
- 	}
- 
--	/* Initialize Safety Features */
--	stmmac_safety_feat_configuration(priv);
-+	/* Disable and drain FuSa HW before IRQ registration to prevent
-+	 * a default-enabled safety IRQ storm during request_irq().
-+	 */
-+	stmmac_safety_feat_configuration(priv, false);
- 
- 	ret = stmmac_rx_ipc(priv, priv->hw);
- 	if (!ret) {
-@@ -4288,14 +4309,14 @@ static int __stmmac_open(struct net_device *dev,
- 
- 	stmmac_init_coalesce(priv);
- 
--	phylink_start(priv->phylink);
--
--	stmmac_vlan_restore(priv);
--
- 	ret = stmmac_request_irq(dev);
- 	if (ret)
- 		goto irq_error;
- 
-+	phylink_start(priv->phylink);
-+
-+	stmmac_vlan_restore(priv);
-+
- 	stmmac_enable_all_queues(priv);
- 	netif_tx_start_all_queues(priv->dev);
- 	stmmac_enable_all_dma_irq(priv);
-@@ -8144,6 +8165,7 @@ static int __stmmac_dvr_probe(struct device *device,
- 	priv->dev->irq = res->irq;
- 	priv->wol_irq = res->wol_irq;
- 	priv->sfty_irq = res->sfty_irq;
-+	spin_lock_init(&priv->safety_lock);
- 
- 	/* Default xmit qdisc configuration */
- 	for (i = 0; i < ARRAY_SIZE(priv->plat->tx_queues_cfg); i++) {
-diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-index a67f1f71eb28..ca55afdd246a 100644
---- a/include/linux/stmmac.h
-+++ b/include/linux/stmmac.h
-@@ -159,6 +159,7 @@ struct stmmac_txq_cfg {
- };
- 
- struct stmmac_safety_feature_cfg {
-+	u32 mrxfee;
- 	u32 tsoee;
- 	u32 mrxpee;
- 	u32 mestee;
+PATCH 03 V03: https://lore.kernel.org/netdev/cover.1774940117.git.zhuyikai1@h-partners.com/
+* Change unnedd to unneeded (AI Review)
+* Remove packets,bytes,errors and dropped in hinic3_rx/tx_queue_stats (AI Review)
+* Remove duplicated entried in hinic3_port_stats[] (AI Review)
+* change stats_info.head.status to ps->head.status (AI Review)
 
+PATCH 03 V04: https://lore.kernel.org/netdev/cover.1775618797.git.zhuyikai1@h-partners.com/
+* Use old_q_param to store old config and use it in error handling (Mohsin Bashir)
+* Add netdev_info to inform the user that depth is trimmed (Mohsin Bashir)
+* Remove const in hinic3_get_qp_stats_strings parameters (Mohsin Bashir)
+* Change EOPNOTSUPP to ERANGE in is_coalesce_exceed_limit (Mohsin Bashir)
+* Update nic_dev->rss_type after hinic3_set_rss_type (Mohsin Bashir)
+* Modify MGMT_STATUS_CMD_UNSUPPORTED to EOPNOTSUPP for complying with the
+  error code specifications (Mohsin Bashir)
+* Remove restore_drop_sge in hinic3_rx_queue_stats (AI Review)
+* Remove hinic3_nic_stats (AI Review)
+
+PATCH 03 V05: https://lore.kernel.org/netdev/cover.1775711066.git.zhuyikai1@h-partners.com/
+* As tx and rx share interrupts, we only use ETHTOOL_COALESCE_RX_USECS for
+  user setting to avoid user misunderstanding. So we do not add
+  ETHTOOL_COALESCE_TX_USECS. (Mohsin Bashir & AI Review)
+* Clear HINIC3_CHANGE_RES_INVALID bit in error handling (AI Review)
+* Use low >= high to avoid low=high in is_coalesce_legal (AI Review)
+
+PATCH 03 V06: https://lore.kernel.org/netdev/cover.1779867397.git.zhuyikai1@h-partners.com/
+* Remove redundant rx_jumbo_pending and rx_mini_pending judgement (Jakub Kicinski)
+* Remove redundant max tx_pending judgement when .get_ringparam already got the
+   max value (Jakub Kicinski)
+* Use extack instead of netdev_err/netdev_info/netdev_warning (Jakub Kicinski)
+* Remove HINIC3_CHANNEL_RES_VALID and only use HINIC3_CHANGE_RES_INVALID
+  bit (Jakub Kicinski)
+* Deference freed pointers in hinic3_change_channel_settings error
+  handling (Jakub Kicinski)
+* Modify hinic3_open_channel (Jakub Kicinski)
+
+PATCH 03 V07: https://lore.kernel.org/netdev/cover.1779940072.git.zhuyikai1@h-partners.com/
+* Remove the trailing '\n' in NL_SET_ERR_MSG* (Jakub Kicinski)
+
+PATCH 03 V08: https://lore.kernel.org/netdev/cover.1780907605.git.wudi234@huawei.com/
+* Update patch commit to be more accurate for change information (AI Review)
+* Modify <net/devlink.h> to <linux/netlink.h> (AI Review)
+* Use sq/rq_depth instead of rx/txqs[0].q_depth (AI Review)
+* hinic3_change_channel_settings() runs under change_res_mutex
+  to protect dynamic channel updates (AI Review)
+* hinic3_close() serializes close and channel reconfiguration paths (AI Review)
+* Remove useless u64_stats_init in hinic3_get_drv_queue_stats() (AI Review)
+* hinic3_get_drv_queue_stats() fills rxq stats at correct idx
+  when txq is null (AI Review)
+* Remove unnecessary semicolons after the closing bracket of
+  static inline functions (AI Review)
+* Disable preemption in hinic3_rx_fill_buffers() (AI Review)
+* Add spinlock to protect per-queue coalesce parameters from
+  concurrent access (AI Review)
+* Reject static coalesce config when adaptive RX coalesce is
+  enabled (AI Review)
+* Validate interface state and queue ID before modifying coalesce
+  parameters (AI Review)
+* Differentiate get_coalesce output for adaptive/static modes and
+  zero-fill the struct (AI Review)
+* Return -ERANGE for invalid coalesce frame limits and simplify
+  error message (AI Review)
+* Remove unused watchdog timeout definition and assignment (AI Review)
+* Return -EOPNOTSUPP when RSS type query is unsupported by firmware (AI Review)
+* Reject L4 hash bits for pure L3 flow types (AI Review)
+* Split RSS type conversion to correctly handle L3-only flows (AI Review)
+* Reprogram RSS indir table and HW parameters after channel count
+  changes (AI Review)
+* Propagate exact error code from channel parameter validation (AI Review)
+* Update SW RSS indir copy only after HW programming succeeds (AI Review)
+* Program RSS hash type to HW before updating SW state to prevent
+  inconsistency (AI Review)
+
+PATCH 03 V09: https://lore.kernel.org/netdev/cover.1781062575.git.wudi234@huawei.com/
+* Remove useless messages in hinic3_set_ringparam() (Jakub Kicinski)
+* Solve the big-endian and little-endian issue (Jakub Kicinski)
+
+PATCH 03 V10: https://lore.kernel.org/netdev/cover.1782718232.git.wudi234@huawei.com/
+* Unify 3 mutex in struct hinic3_nic_dev: port_state_mutex, change_res_mutex,
+  coal_lock.(Simon Horman)
+* Use rxq->q_mask instead of rxq->q_depth - 1 in hinic3_configure_rxqs()
+  (Dimitri Daskalakis)
+* Implement dedicated get_rx_ring_count ethtool operation (Dimitri Daskalakis)
+* Correct copy-paste error in hinic3_get_ringparam() (AI Review and
+  Harshitha Ramamurthy)
+* Clarify extack error message in hinic3_check_ringparam_valid()
+  (Harshitha Ramamurthy)
+* Use rounddown_pow_of_two() instead of 1U << ilog2() in hinic3_set_ringparam()
+  for readability. (Harshitha Ramamurthy)
+* hinic3_set_interrupt_moder() now compare q_id and num_qps inside mutex lock
+  (AI Review)
+* Error branches in hinic3_link_status_change() goto unlock mutex before return
+  (AI Review)
+* In hinic3_change_channel_settings(), hinic3_config_num_qps() and
+  hinic3_alloc_channel_resources() now run inside mutex lock. (AI Review)
+* Call hinic3_free_qp_ctxts() in error paths of hinic3_open_channel(),
+  thus hinic3_change_channel_settings() don't call it in error path (AI Review)
+* Unset HINIC3_INTF_UP during close and reopen in hinic3_change_channel_settings
+* hinic3_change_channel_settings() restore previous resources before freeing
+  new_qp_params (AI Review)
+* Delete unused macro HINIC3_LRO_PKT_HDR_LEN (AI Review)
+* Drop packets when skb_checksum_help() return error (AI Review)
+* Protect interrupt coalesce parameter reads with state_lock to prevent data
+  races(AI Review)
+* Restore previous coalesce parameters on HW configuration failure (AI Review)
+* Always report all coalesce parameters regardless of adaptive mode (AI Review)
+* Safely stop DIM work when disabling adaptive RX coalescing (AI Review)
+* Change coalesce disabled message from extack error to info log (AI Review)
+* Pass new RSS hash type to HW instead of the old one (AI Review)
+* Initialize default RSS indirection table before HW programming when not
+  user-configured(AI Review)
+* Revert queue count on RSS reprogramming failure (AI Review)
+* Use sizeof for RSS indirection table copy to prevent size mismatch (AI Review)
+
+PATCH 03 V11: https://lore.kernel.org/all/cover.1784538912.git.root@localhost.localdomain/
+* Remove state_lock in hinic3_set_interrupt_moder() and
+  hinic3_link_status_change() (Andrew Lunn and AI Review)
+* In hinic3_change_channel_settings(), cur_trxq_params is read after taking lock,
+  and get symmetrically restored when alloc resources failed. (AI Review)
+* Remove preempt_disable()/preempt_enable() pairs in hinic3_rx_fill_buffers().
+  (AI Review)
+* Add a comment about csum_err, and rewrite its judgement in hinic3_rx_csum().
+  (AI Review)
+* Rollback hash function type to previous state if setting RSS indirection
+  table or key fails (AI Review)
+* Allow users to disable L3 hashing for IPV4/IPV6 flows by properly handling
+  empty hash tuple in ethtool (AI Review)
+* Update software queue coalesce state only after successful hardware
+  configuration to avoid manual rollback (AI Review)
+* Use READ_ONCE and WRITE_ONCE for adaptive_rx_coal to ensure safe
+  concurrent memory access (AI Review)
+* Reset RX queue DIM state to DIM_START_MEASURE when canceling
+  adaptive RX coalescing work (AI Review)
+* Remove unnecessary state_lock mutexes when reading queue coalesce
+  parameters in IRQ and update paths (AI Review)
+* Rename is_coalesce_legal to hinic3_validate_coalesce for better code
+  readability and naming consistency (AI Review)
+
+PATCH 03 V12: https://lore.kernel.org/all/cover.1785120952.git.root@localhost.localdomain/
+* Remove get_val_of_ptr() which is unnecessary (Dimitri Daskalakis)
+* Split the monolithic patch into multiple patches (Mohsin Bashir)
+* Fix MSI-X leak and defer q_params publication and add error-path
+  rollback to prevent regressions (AI Review)
+* Rfactor hinic3_update_hash_func_type() (AI Review)
+* Guard irq_cfg traversal with INTF_UP check to prevent NULL dereference
+  and fully reinitialize DIM state on adaptive re-enable (AI Review)
+* Snapshot per-queue coalesce configs before applying and rollback via
+  backup array on partial failure to ensure atomic set_coalesce (AI Review)
+
+PATCH 03 V13: https://lore.kernel.org/netdev/cover.1786774752.git.tengpeisen@huawei.com/
+* Split previous version into 3 parts. The first 2 patches were sent to
+  net tree, patch #5, #6 and #8 stayes in this series, and others will be sent
+  in the future. (Larysa Zaremba and Jakub Kicinski)
+* Remove dead size field from struct hinic3_stats and add
+  HINIC3_STAT_SIZE_CHECK() with BUILD_BUG_ON_ZERO to enforce
+  per-entry compile-time verification that all stats members are u64. (AI Review)
+* Remove never-incremented frag_len_overflow and frag_size_err from
+  hinic3_txq_stats, hinic3_txq_clean_stats(), hinic3_txq_get_stats()
+  and the hinic3_tx_queue_stats ethtool table. (AI Review)
+* Add missing txq_stats.busy increment in hinic3_send_one_skb() when
+  returning NETDEV_TX_BUSY due to insufficient WQEBBs. (AI Review)
+* Add missing txq_stats.offload_cow_skb_err increment when offload
+  type is invalid in hinic3_send_one_skb(). (AI Review)
+* Remove mac_tx_good_oct_num and mac_rx_good_oct_num from the
+  hinic3_port_stats private table as they are already reported through
+  the get_eth_mac_stats standard interface. (AI Review)
+* Fix OctetsTransmittedOK/ReceivedOK mapping in
+  hinic3_get_eth_mac_stats() to use mac_tx/rx_good_oct_num instead
+  of mac_tx/rx_total_oct_num per RFC 2863 (error-free frames only). (AI Review)
+* Add HINIC3_IS_VF guard to hinic3_get_eth_phy_stats() to prevent
+  VF from reading physical port stats, consistent with the ethtool
+  -S path which already gates hinic3_port_stats on PF-only. (AI Review)
+* Use u64_stats_update_begin_irqsave/end_irqrestore in
+  hinic3_rx_fill_buffers() where the function can be called from
+  preemptible process context via hinic3_configure_rxqs(), avoiding
+  seqcount deadlock on 32-bit systems. (AI Review)
+* Expand state_lock protection scope in hinic3_get_coalesce() and
+  hinic3_set_coalesce() to cover intr_coalesce array accesses. (AI Review)
+* Use standard net_dim_work_cancel() in hinic3_set_coalesce() to cancel
+  DIM work instead of manually clearing struct fields, ensuring safe DIM
+  state reset and simplifying error rollback. (AI Review)
+
+PATCH 03 V14: https://lore.kernel.org/netdev/cover.1791858167.git.gongfan1@huawei.com/
+* Remove if (!nic_dev->txqs) & if (!nic_dev->rxqs). (Vadim Fedorenko)
+* All comments regarding this submission have been documented and will be
+  addressed incrementally in subsequent patch-set.
+
+PATCH 03 V15: https://lore.kernel.org/netdev/cover.1792053295.git.gongfan1@huawei.com/
+* Break get_ethtool_stats into the standard statistic groups.
+  Only retain the counters which are not part of standard groups.
+  (Andrew Lunn and AI Review)
+* Netdev netlink qstats (struct netdev_stat_ops) does not be implemented
+  by hinic3, it will be implemented in future. So the per-queue stats of
+  rxq%d_csum_errors etc. will be retained in ethtool -S.(AI Review)
+* Change netdev_err to netdev_err_once and dev_err to dev_err_once.
+  (AI Review)
+* The stall of hinic3_rx_fill_buffers() and LRO in extreme condition will
+  go in a separate patch.(AI Review)
+* Use the same algorithms for calculating the number of bytes and packets
+  in the TSO and LRO statistics.(AI Review)
+* Replace skb_inner_transport_header() with skb_inner_tcp_all_headers()
+  will go in a separate patch.(AI Review)
+* Drops taken in hinic3_xmit_frame() are counted.(AI Review)
+* u64_stats_update_begin() in hinic3_rxq_clean_stats() and
+  hinic3_txq_clean_stats() will go in a separate patch.(AI Review)
+* get_pauseparam callback will go in a separate patch.(AI Review)
+
+PATCH 03 V16: https://lore.kernel.org/netdev/cover.1792149958.git.gongfan1@huawei.com/
+* Change lro_packets = 1 to lro_packets++.(Mohsin Bashir)
+* Init txq at the correct place.(Mohsin Bashir)
+* Statistics in hinic3_function_stats and rtnl_link_stats64 originate from
+  different sources: the chip records the former, while the driver records
+  the latter. Chip statistics are readable via ethtool -S, and driver
+  statistics are returned via rtnl_link_stats64.(AI Review)
+* Change u64 to __le64 in l2nic_vport_stats and mag_cmd_port_stats.(AI Review)
+* Reset lro_packets and gso_packets.(AI Review)
+
+PATCH 03 V17: https://lore.kernel.org/netdev/cover.1792378301.git.gongfan1@huawei.com/
+* Use ethtool_puts().(Dimitri Daskalakis)
+* Remove the casting of char *p = (char *)data.(Dimitri Daskalakis)
+* It was clarified in the last patch that tx_unicast_pkts_vport and
+  per-queue metrics are not standard statistics.(AI Review)
+* Use le64_to_cpu() to handle variables definded as __le64.(AI Review)
+* Optimize the txq initialization position to prevent out-of-bounds
+  memory access.(Mohsin Bashir & AI Review)
+
+PATCH 03 V18: https://lore.kernel.org/netdev/cover.1792671176.git.gongfan1@huawei.com/
+* Merge the alloc_skb_err and alloc_rx_buf_err counters into a standard
+  alloc_fail counter.(Jakub Kicinski)
+* Rename mac_rx/tx_1519_max_* to mac_rx/tx_jumbo_*.(Jakub Kicinski)
+* Remove gso_packets and lro_packets.(Jakub Kicinski)
+* Implement netdev netlink qstats (struct netdev_stat_ops) in hinic3 for
+  per-queue standard counter.(AI Review)
+* Remove some vport counters form ethtool -S. They will go in a separate
+  patch.(AI Review)
+* Remove mac_tx/rx_pfc_pri_* counter from ethtool -S. They will go in a
+  separate patch for the dcbnl struct ieee_pfc.(AI Review)
+* Move csum_errors to csum_bad in netdev netlink qstats.(AI Review)
+* Solve the coexistence of hinic3_get_stats64() and hinic3_get_pkt_stats()
+  on a 32-bit system and remove hinic3_get_pkt_stats().(AI Review)
+* Detailed statistics of TSO and LRO will go in a separate patch. The problem
+  in dim_update_sample() will be solved.(AI Review)
+* Implement .get_pauseparam and .set_pauseparam for hinic3_get_pause_stats().
+  (AI Review)
+
+PATCH 03 V19: https://lore.kernel.org/netdev/cover.1796348433.git.gongfan1@huawei.com/
+* Save skb->len to a local variable before the doorbell, so the TX
+  completion path cannot free the skb before the stats read.(AI Review)
+* Update the TX packet/byte counters from hinic3_tx_poll() when the
+  device completes the descriptors, so in-flight and flushed skbs are
+  not reported as sent.(AI Review)
+* Count TX wire packets with skb_shinfo(skb)->gso_segs and add the
+  repeated TCP header length to tx_bytes for TCP GSO.  Guard gso_segs
+  against zero.(AI Review)
+* Count tx-stop only when netif_subqueue_try_stop()/maybe_stop() really
+  stops the queue, and count the normal stop path as well.(AI Review)
+* Count RX packets with num_lro for LRO aggregates.(AI Review)
+* Move csum_errors to the standard rx-csum-bad qstats and keep only
+  other_errors in rtnl_link_stats64.rx_errors.(AI Review)
+* Count csum_errors regardless of NETIF_F_RXCSUM so toggling RXCSUM
+  does not change the meaning of the counter.(AI Review)
+* Add hinic3vf_ethtool_ops for VF, hinic3_ethtool_ops only for PF, so
+  VF does not issue physical-port stats/pause commands.(AI Review)
+* Only initialize the supported counters in hinic3_get_base_stats(),
+  add stats_rx->alloc_fail, and use netdev->real_num_{rx,tx}_queues as
+  the lower bound so the base range cannot overlap the per-queue
+  range.(AI Review)
+* Bound-check the queue index in hinic3_get_queue_stats_rx/tx().(AI Review)
+* Merge the 12288-16383 octet bucket into the last RMON histogram range,
+  since ETHTOOL_RMON_HIST_MAX is 11.(AI Review)
+* Use the firmware pause values whenever hinic3_get_pause_info()
+  succeeds and fall back to the cached state only on error.(AI Review)
+* Preserve the firmware auto_neg when setting pause parameters and
+  reject an explicit change, since pause autonegotiation is not user
+  configurable.(AI Review)
+* Change (u8)pause->rx_pause to !!pause->rx_pause to avoid values 2 to
+  255 being passed to firmware.(AI Review)
+* Initialize nic_cfg.cfg_mutex and protect the cached pause state.
+  (AI Review)
+* Skip the pause query for VF during probe, since the firmware may not
+  support L2NIC_CMD_CFG_PAUSE_INFO for VF.(AI Review)
+* The vport multicast/discard/err counters are removed from ethtool -S
+  and will be exposed through rtnl_link_stats64 in a separate patch.
+  PFC per-priority counters will go to the dcbnl ieee_pfc interface
+  separately.
+* TX bytes expand the repeated TCP header for TCP GSO; UDP tunnel GSO
+  and RX LRO wire byte accounting need hardware confirmation and will
+  be addressed separately if required.
+
+PATCH 03 V20: https://lore.kernel.org/netdev/cover.1796460256.git.gongfan1@huawei.com/
+* Use nic_dev->max_qps for the ethtool stat count and per-queue
+  strings/stats, so the count does not change when num_qps is lowered.
+  (AI Review)
+* Pass hinic3_wq_free_wqebbs() directly to netif_subqueue_try_stop()
+  and netif_subqueue_maybe_stop(), preserving the post-barrier recheck.
+  (AI Review)
+* Use skb_tcp_all_headers()/skb_inner_tcp_all_headers() for TCP GSO
+  wire bytes, so VXLAN-encapsulated packets are counted correctly.
+  (AI Review)
+* Add the LRO header length to rx_bytes for LRO aggregates, and convert
+  the CQE offload_type before decoding it.(AI Review)
+* Guard the TX stats update with if (pkts || wake).(AI Review)
+* Reuse netdev_stat_queue_sum() in get_base_stats().(AI Review)
+* Convert the per-queue counters to u64_stats_t and use
+  u64_stats_read()/add()/inc()/set().(AI Review)
+* Propagate hinic3_get_pause_info() errors from set_pauseparam() and
+  refresh the cached pause state on successful get_pauseparam()
+  queries.(AI Review)
+
+PATCH 03 V21:
+* Align txq_stats to a cacheline to avoid false sharing with
+  the read-mostly TX fields.(AI Review)
+* Compute the number of wire segments from the MSS the hardware will
+  actually use, so TSO skbs with gso_size below HINIC3_TX_MSS_MIN are
+  not over-counted.(AI Review)
+* Note that the per-queue counters are safe on 64BIT and that a separate
+  submit/completion syncp is only needed for 32-bit support.(AI Review)
+* Keep the last configured pause state authoritative after an explicit
+  set, compare pause autoneg with the link autoneg state, and report
+  mailbox errors without mapping them to -EFAULT.(AI Review)
+* Note that get_pause_stats() becomes reachable with the pause param
+  patch.(AI Review)
+* Keep the fixed 66/86-byte LRO header estimate; it matches the older
+  hinic driver and the per-segment error is small.(AI Review)
+
+Fan Gong (4):
+  hinic3: Add ethtool statistic ops part(1/2)
+  hinic3: Add ethtool statistic ops part(2/2)
+  hinic3: Add per-queue netdev-genl stats
+  hinic3: Add ethtool pause param ops
+
+ .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 502 +++++++++++++++++-
+ .../ethernet/huawei/hinic3/hinic3_hw_intf.h   |  11 +
+ .../net/ethernet/huawei/hinic3/hinic3_irq.c   |   5 +-
+ .../net/ethernet/huawei/hinic3/hinic3_main.c  |   9 +
+ .../huawei/hinic3/hinic3_mgmt_interface.h     |  37 ++
+ .../huawei/hinic3/hinic3_netdev_ops.c         | 104 +++-
+ .../ethernet/huawei/hinic3/hinic3_nic_cfg.c   |  81 ++-
+ .../ethernet/huawei/hinic3/hinic3_nic_cfg.h   | 118 +++-
+ .../ethernet/huawei/hinic3/hinic3_nic_dev.h   |   3 +
+ .../net/ethernet/huawei/hinic3/hinic3_rx.c    |  97 +++-
+ .../net/ethernet/huawei/hinic3/hinic3_rx.h    |  24 +-
+ .../net/ethernet/huawei/hinic3/hinic3_tx.c    | 195 +++++--
+ .../net/ethernet/huawei/hinic3/hinic3_tx.h    |  29 +-
+ 13 files changed, 1128 insertions(+), 87 deletions(-)
+
+
+base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
 -- 
-2.34.1
+2.43.0
 
