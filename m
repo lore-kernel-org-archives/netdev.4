@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955791;
-	b=R6yUY1FmKCvCk0Xj5YsskN22OR1z3YOfx6FKRQRs5q8ul6bQN4ln4LIFHDhuxAcwi+yR
-	 N4NYa08DTSHmpLfpUSML4U+PfE7s5LIerJq34T1y9jilmnGuLf93g5E0WHTzoo50i0h53
-	 9GYqyWaMbgA0dWGR8W+N0RE9WLEEEcWX0fAQTFJdb2Jpjv4O6WEW1fey8nFPGFI25KxK0
-	 B054StF1JXvzjVfx9UoVak8wDnz1WcSSLUha4e71zr84to6J5t8ai3ak9SesfwLzrdeWR
-	 cFF51aHvms/dNv2bNRB13FA2PJO6JWoxW6Eiu3RN6qCGhu2xtVnUcdL3jeP6KW4wd/w==
+	t=1796955865;
+	b=pvU9QY5pWS2ilAMy1BPVLlNtu+AVzRwTQjeYi1d9MD8Ca6y52NEE+INMLVcXy3l9V3Uo
+	 +nvp2ly/OZBO8wrMyv1EIVwtMcpcuxq1jl2LCKybIf2dcilG9QmS5/u7iFKpeKW18E+fo
+	 5ZhxhXrjGIwPsQkeKq9JYgDSukoHjJ5MiqLjAoV0fKOy/AkKVamXm6JoWIvTfMVXa3ML1
+	 Ebav3k+Tu9yu9gkASHbBQkKNPqVZZ5qkgiZNEjxYvtAgumdtJnuAl/fktrlJ21HUWwLTu
+	 WL5cqfKHRev2q9J3nAUrlr6TRWbNiI+8xlHYkYbiDvhfoQWuGr6s2vdAkwY8bzPr0uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955791;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
-	b=ww3w+jAEsDOcpZJjgkl4e8Qt7T2dTSa7e61xOKHx5Vrv5iTt01rdtH67xPK24m2Bpwl1
-	 /h7iVv6NBTcuc2P3SmyFN6nl8Q7MY8VWX5G+2EXV3xB/mUIWw1c5UW67RI26Nv6gBdbyJ
-	 91QFwr+kVBeNom+DNYxgwkQxwDBi0lPKJ0l2Ml9rK2WUUV4XYWH1PSjsPzi0oMxrQhgSt
-	 6AEz+t2BDXXrfgjqhQom7uuAvADPn8xqw5IrVSBeZPPdLeKns2okRmaYpq8kuMjMVf6fS
-	 FTSAzDQYH1IZTmGAQ/0DtiQUBFnUbBPKZnfOauLL4Wmy8VbXSjenfsxPa6thk0xDfDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955865;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/ep/DAjY1v4l1sshOkN+bBfEuLq7+8ONd3vLBbaI094=;
+	b=c4aBn5Y9MXeYG7nFMcylM9p2tlzCLMZxAgNcu+3BkqS/LgTr/K56VvO53bohZnw3kZTO
+	 Ui8TglmuzKsn4Ex1ZINO4qXdi/WeNiYNgn2Hvlll5ECkKVGL4TYQTJBzAEU6lrNkBXSAl
+	 vsG7OQaS4deAbFTcSJV+SCg7uvXHO4LVAMYfqAMnfMJyHl/FUx+DrTSUiTksvs5XVLM0y
+	 2KXDeM2ZKUMp2DYSGL4IHCb0fmzBSksZ3ZqoTc2x54MdtbnfrdeCLw9pcjCyjETQYaM3Z
+	 V0aN0VwjX2ONjJ3VxJH45Yk9UQAhJ+Fz1MWls4Ur8EFQdAMzEHG0+gFQRHuJsQ+Nt1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0TQQw7b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9BC606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9BC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99AF606A31A;
+	Fri, 11 Dec 2026 02:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949b0d3232fso33796085a.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:23:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796955790; x=1797560590; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
-        b=cu7X0+xlKJ4ILbGR9RdnSNal3f1TvGJ73/xzS8rVjYyGm3y3VHF1VZIrC7b8Z5iZqp
-         dOrn0uwL/9hR6l8eBXVUNgnNEjdDK2xHcKGhigEIpYdMhDS848dXe0+HsxAdMoN/Gxzj
-         qckcZQv3C7iGiFF/HII0UNFiD4c3eTwHISl8Q+noFmOD+iQhsuKIU1dapSiT360uCFN0
-         W0+qkcURmklfyP4tPu+P5sLkNUIwC/vjo8XLD+4x45MHFAfm17GRv7Cpm2PA/L7mTQU1
-         P0Sk49zxYy77vwUpKVoy0qFPw0nTJPwT8aZ/jAj88vZhS5aQAouJfy6LRd/sm2W0rXOH
-         Cx6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955790; x=1797560590;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
-        b=tvy6BXDLMycn00SFzjWP4fY7XRY8EIEixmeMVKlOhUrpFcCGkov6S9xbo0ELPryvXE
-         jy4OHsnivSWPAVJunz+SCcq2lxvnlYcXQWE77zagIoTxx5Wdu68a9lAWo6wrzuWzHXy2
-         bpDlh5W+5/0tuZgj7UwjHt2+PZSxqatqV3uNN4zhwyVSEaXq9YxXnZISvkaioLmmb93U
-         PiMNwTxViAMQOdY7Pbg7+8xDZVgRLNi4BLWc/ls7eGePWp9mz3YgCWSsef1/wFr55ADp
-         2bZQYTsZT7FG5pXVDjGZeb9CUM0zISFytSUsJjoO0I3wT/Sj6Dc3pVv4Uktq7fQZXL9t
-         6T3g==
-X-Forwarded-Encrypted: i=1; AL+hErG3JH/ScN2kcp9NVdcsqbfgcmarVdbGtbpqVzzjP2IHK/3gdp36OtGpkVSHmHJyPJyeT9rj38s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VcOY7qYHpovXJA4jBLPVShvYjUJrY1Fx/aK9G8yW+WvQKNmPv
-	v1qyQFi4h6Lqkvb6oPi3TOrPLd9tfpP/ZqBbjwvJwppxAphk3pu9Dmp0U18ZWYOnCKBRTpogm74
-	vLRnnuh1hbw==
-X-Received: from qknrk3.prod.google.com ([2002:a05:620a:9003:b0:947:82e7:f23b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3949:b0:93f:5ac:14a0
- with SMTP id af79cd13be357-94ae6df54e4mr166529085a.67.1796955789996; Thu, 10
- Dec 2026 18:23:09 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:23:09 -0500
-In-Reply-To: <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0TQQw7b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE71F1F0093B;
+	Fri, 11 Dec 2026 02:24:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796955865;
+	bh=/ep/DAjY1v4l1sshOkN+bBfEuLq7+8ONd3vLBbaI094=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J0TQQw7buOJXI4TIhaYkpeL0CyJZhdNBBwzwQzVBiGZDnAGQITEAOTu18c+1ZG3YG
+	 ya7y4ir4TMySMDhmO2K9XOaIX60+hIqPEWL3Y0TPfAuRJVRRknGn9aqP46V6YmChLo
+	 QgzS7P222AujuZ8fUp7bBZUZ8KowtObV3gd0yvJ9PGVM6+wX00cydRj0IC5rLTIXkn
+	 WdOamF4e69gE2HNFb0mqjQmgVF2hW3YmY1z5yFAUmm+iro0faoNnQ9hLK2D8XgaF65
+	 IcaEmdv6IcEox0a7Y4pfz80ZwXiddETYW8ldyxru9YEmipmPhqv/QNRbVksUPz6GyJ
+	 MVizlPb8eBo8g==
+Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
+From: netdev-bot+sashiko@kernel.org
+To: jensemil.schulzostergaard@microchip.com
+Cc: UNGLinuxDriver@microchip.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Date: Fri, 11 Dec 2026 02:24:24 +0000
+Message-ID: <179695586425.3148.1640331466077112637@kernel.org>
+In-Reply-To: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
+References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,67 +61,160 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
- <179631999583.3146.12032673410320909910@kernel.org> <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.1aa76eaa374e4@google.com>
-Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: Willem de Bruijn <willemb@google.com>
-To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
-	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
-	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
-	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, 
-	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Selvamani Rajagopal wrote:
-> > -----Original Message-----
-> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
-> > Sent: Thursday, December 3, 2026 9:47 AM
-> > Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add driver
-> > support for S2500
-> > 
-> > > +
-> > > + ret = s2500_set_mac_filter(ndev, addr->sa_data);
-> > > + if (ret)
-> > > + return ret;
-> > 
-> > [Severity: Medium]
-> > What happens to unicast receive if one of the writes in
-> > s2500_write_filter() fails here?
-> 
-> 
-> The error is returned to the caller. Recovery requires further SPI transactions, 
-> which may also fail, so we would prefer to keep the current implementation..
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Not sure if too paranoid, but seemingly easy mitigation:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-This holds only if the SPI bus has permanently failed, not for the
-transient -EPROTO echo-mismatch case that oa_tc6_check_ctrl_write_reply()
-is designed to detect. Because IFF_LIVE_ADDR_CHANGE is set and
-s2500_set_mac_filter() disables slot 0 before issuing four separate writes
-in s2500_write_filter(), a transient error on writes 2-5 leaves slot 0
-disabled with ADRF still enabled while ndev->dev_addr stays at the old MAC.
-Neither s2500_set_rx_mode() nor s2500_open() reprograms slot 0, so unicast
-RX stays dead even across ifdown/ifup.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
-driver lan865x_set_hw_macaddr() already does) and/or programming slot 0 in
-s2500_open() is a few lines and cleanly handles transient SPI errors. Note
-also that S2500_REG_MAC_ADDRFILTL(0) and S2500_REG_MAC_ADDRFILTH(0) are
-adjacent registers (16 and 17) and slot 0's mask never changes after
-s2500_init(), so the live update doesn't even need four writes.
+- [Medium] In `__lan9645x_stats_view_idx_hw_read()`
+  (drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c:280), the per-…
+- [Low] The ordered workqueue allocated in `lan9645x_stats_alloc()`
+  (lan9645x_stats.c:781, `alloc_ordered_workqueue("%s-stats", ...)`) is…
+
+--
+
+net: dsa: lan9645x: add port statistics
+
+This adds port counter support to the lan9645x DSA driver. The 32 bit
+hardware counters are polled every 3 seconds by a delayed work into a
+64 bit software copy. They are reported through the standard ethtool
+MAC, PHY, ctrl, pause and RMON stats, through get_stats64, and through
+ethtool -S for the counters that have no standard place.
+
+> diff --git a/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
+> new file mode 100644
+> index 0000000000000..a21afb4d98532
+> --- /dev/null
+> +++ b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
+> @@ -0,0 +1,854 @@
+
+[ ... ]
+
+> +static int __lan9645x_stats_view_idx_hw_read(struct lan9645x *lan9645x,
+> +					     enum lan9645x_view_stat_type vtype,
+> +					     int idx)
+> +{
+> +	struct lan9645x_stat_region region;
+> +	struct lan9645x_view_stats *vstats;
+> +	int err;
+> +
+> +	lockdep_assert_held(&lan9645x->stats->hw_lock);
+> +
+> +	vstats = lan9645x_get_vstats(lan9645x, vtype);
+> +	if (idx < 0 || idx >= vstats->num_indexes)
+> +		return -EINVAL;
+> +
+> +	lan_wr(SYS_STAT_CFG_STAT_VIEW_SET(idx), lan9645x, SYS_STAT_CFG);
+
+[Severity: Medium]
+What happens here if the STAT_VIEW write fails but the bulk reads after
+it succeed?
+
+lan_wr() returns void and only does this:
+
+    WARN_ON_ONCE(regmap_write(lan_tgt2rmap(lan9645x, t, tinst), addr, val));
+
+In that case __lan9645x_stats_view_idx_hw_read() returns 0, but
+vstats->buf holds the counters of the port that was selected before.
+That is usually the last port polled.
+
+__lan9645x_stats_view_idx_update() then copies those values into the
+shadow counters for port idx through lan9645x_stats_update_counter():
+
+    if (hw < (*sw & U32_MAX))
+        *sw += (u64)1 << 32; /* value has wrapped */
+
+    *sw = (*sw & ~(u64)U32_MAX) + hw;
+
+The other port's low half replaces this port's. The next correct read of
+port idx is likely lower than it, so it looks like a wrap and adds 2^32.
+
+The software counters only move forward, so wouldn't this permanently
+inflate rx_bytes, tx_bytes and the frame counters? That affects
+get_stats64 and all of the ethtool paths.
+
+A bulk read error already skips the transfer. Could the view select call
+regmap_write() directly and return its error the same way?
+
+> +
+> +	/* Each region for this index contains counters which are at sequential
+> +	 * addresses, so we can use bulk reads to ease lock pressure a bit.
+> +	 */
+> +	for (int r = 0; r < vstats->num_regions; r++) {
+> +		region = vstats->regions[r];
+> +		err = lan_bulk_rd(&vstats->buf[region.cnts_base_idx],
+> +				  region.cnt, lan9645x,
+> +				  SYS_CNT(region.base_offset));
+> +		if (err) {
+> +			dev_err_ratelimited(lan9645x->dev,
+> +					    "stats bulk read err vtype=%d idx=%d err=%d\n",
+> +					    vtype, idx, err);
+> +			return err;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +int lan9645x_stats_alloc(struct lan9645x *lan9645x)
+> +{
+
+[ ... ]
+
+> +	stats->queue = alloc_ordered_workqueue("%s-stats", 0,
+> +					       dev_name(lan9645x->dev));
+> +	if (!stats->queue)
+> +		return -ENOMEM;
+
+[Severity: Low]
+Can this workqueue leak after shutdown?
+
+The queue is not devm managed. The only destroy_workqueue() call is in
+lan9645x_stats_free(), which runs from the probe error path and from
+lan9645x_remove().
+
+lan9645x_shutdown() only cancels the work and then clears drvdata:
+
+    lan9645x_stats_deinit(lan9645x);
+
+    dsa_switch_shutdown(lan9645x->ds);
+
+    dev_set_drvdata(&pdev->dev, NULL);
+
+DSA allows .remove to be called after .shutdown, for example when a
+parent bus driver unregisters its children at shutdown. In that case
+lan9645x_remove() sees NULL drvdata and returns early, so
+destroy_workqueue() never runs.
+
+Would devm_alloc_ordered_workqueue(), or destroying the queue on the
+shutdown path, avoid this?
+
+> +
+> +	mutex_init(&stats->hw_lock);
+> +	spin_lock_init(&stats->sw_lock);
+> +	INIT_DELAYED_WORK(&stats->work, lan9645x_check_stats_work);
+> +
+> +	return 0;
+> +}
+> +
+> +void lan9645x_stats_free(struct lan9645x *lan9645x)
+> +{
+> +	cancel_delayed_work_sync(&lan9645x->stats->work);
+> +	destroy_workqueue(lan9645x->stats->queue);
+> +	mutex_destroy(&lan9645x->stats->hw_lock);
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-lan9645x-add-port-stats-v1-1-5986379a9777%40microchip.com
