@@ -1,109 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961521;
-	b=LDa0fpD71zfWdhQhYzcZhJpJL9whlTJkHTdBgHxA3cGuhXy5j0G1u4HJ5PvQsrW3dqtJ
-	 VDbk9vVtcGDc5xoN21GXxEppKUm+uLbi3+PwvpORK7z8e62PjmcoRoFhRn2nUTpejbvte
-	 O3kN4bFIjN+J7t9u1gH6O8Se5ibRkRwIes/6bLItk1NqRVl/8MWDvThmhunTTiMD+n84O
-	 aqitPe4s/a4GPauW6dlVI9ElnV30N2WzfhW06GQ5Bi44UKGSF0nj64mPty+U2YPFf2zBU
-	 Sn/PIQ2TRLCOpgIa/tGC/okFZtnhwwERzYrMgVElibLkBrVbleG39J/n+/iQzbOc/Dw==
+	t=1796961626;
+	b=QlHF6iuRRLp9J1CfbUeErNwwBNk0bjK+3hAuD8KFWwOsu7WaQWsiKein9paLwREpOt9K
+	 kNtaTP9b3yS9TJc6nE7itA7J3dKSWlSjvUdhsioA5XGhjVbTtcVkNPnefz09ICYmgAics
+	 VTL3TpaFFEhhGvMndER9sZ0Lk6344TLsmmRksCruXy7GCQbALKHaRQarVIgR8cwl/bI2f
+	 4xiGJxs/fJKsM7Rjc1/lMQkVtOVlgC7eB5yFeGoCqUIv/BSRSu8sz/UNDsJ3K9tw8YzYH
+	 Cgv2o/dKti19ZLhfP3oZ6OKDcQxJmxJRHQdAizz2md3srRxIJwQkGsWFSG3JGP17Ixg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961626;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8GtG0myY/Lxwy4cJRe8uJdGigtgYa6Hi4gLQlZfmZ5k=;
-	b=ycpFXJLYFyB3vBgSomZBDFJjLhKBmlJYQM5qa6NdGkpCBN2cZ3ZtBJk0P2bDXvPH03sH
-	 O+tJLeJTXCKUaKAYu5Zkj6DV+KLQcdFOoLmPD5JFiz9Wn8Kkt0g0X0tMhxKnHvAYfl4kB
-	 FxXNJ78mCmBGbidu5MTG+0V7A7HzFHsnSu5GW3NV5WFHuuY3vgBABe2rL9TSJfsaWytvV
-	 OUDEIKb1bjEdGesUE12Y8mAoXATQcXDiwjH/gBXrbv8/x/bHlj2GA6VClGKmPqQT+Y7W1
-	 /Eur3XsBBtR8joAC8yfRnXUMIIkk8QhGSrIgEXym78JpNQj8rCcU/4sqeiNjkwLT/7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
+	b=VJa4JJPURFt28ZxsW5gQo61xpbVI9DtDod+Pjb7+svbxtOl5DQS9ai+zhEj9xIimwMUx
+	 Vgyeav+QX7ZdAyb1gvcUnrpyviFtWk7i3wyiTJjhuORlv6sBQSGEW8GvEuhXm9J+ha7Jl
+	 lHT3fYTO2846uEIF9D3EGxOiuKv3CsgH/GBoAnIkWA7lCz3ojHRUpjbffR7Vtyd0ef2gd
+	 O+Ev4ZJWvIe7ZijQxQcdBO3mOsb6Ty5DthKY/7b743et0T6zgGRRQA9IIKWxJmzE2daNT
+	 9Lq04AldHBbK2pezH/Memf79dmPDh4vLKXo/rOq020ckUGAPZ0ANeBwYmKhflN6k84A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQr0npFo;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QcJLaFWp;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914C2606A336
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914C2606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2750D606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2750D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQr0npFo
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso322523e87.2
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:58:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QcJLaFWp
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc29f6040eso1341685e9.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:00:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796961520; x=1797566320; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8GtG0myY/Lxwy4cJRe8uJdGigtgYa6Hi4gLQlZfmZ5k=;
-        b=DQr0npFoe6qRZqAj3TxCRo35W/WvVCzdlYxzc/oAkFE4qKqXs0iVdfhKfV0H40dwDH
-         /rSAxhQXQADrC36VRhoXWZqqTXn1cNYns10zocFkmTNVHavLpgS0EuVVAot1aLa2wjTE
-         /3HroKo+8gu+Tn1DnlGiFMy6wbCMhEfj/dpXw22c5o6m40dVqC91NlmcS4JD9EleRjIw
-         zVDreWaAHoLCZ8Ycvmou75F+xbQ8s79vTw3VFhlvJIyprXk+JveQUMIV+agZRKbvhUvD
-         amtWDdT/kRZRc4QOwItI0brCl0MAzCBJdWKnX8NVCBzT93vJ3TXiuHCqZjlP7ar0AJoo
-         NsQw==
+        d=gmail.com; s=20260707; t=1796961624; x=1797566424; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
+        b=QcJLaFWpKk7aMnIUHj2bJm7DLU5Ra4kA80t73G3oCUnukneDkFZ/nLhnsIpaAs8U35
+         r8x8aUY6guxgrJsJ5H9YYCxRSVWQUxEgq8pJ7jgQoK/k08FI30NDRbu6nuOE57zSQzAu
+         JeuUT4tQGpzDm3uislO4KDWU266BX/I1A+J+7OR7+NLllXtAAHMYFpYnRiHDui/2LwBk
+         AISaM1y+2sfolzT+pC5nQxfbMkUZu9mwnvOQjD0DfFhuRLgRjApZ3fDfzdkqoKCpbRlE
+         IOgXwsYFIwtYtQ+vQOp83/IuiMgod10mm3op+sLipPF+LAOVXo+2ZuuxmWhAwCAbuuxH
+         p7/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961520; x=1797566320;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796961624; x=1797566424;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8GtG0myY/Lxwy4cJRe8uJdGigtgYa6Hi4gLQlZfmZ5k=;
-        b=O8CQRRkItbBc1rU0q3/kaJfmYPh/XxmpD5/z39ldh5tUeJgXvwRAar2AWX7MlWy18s
-         yNelobAlytCmWhH/CnAz/Kpkig475JkViGsFOL7PzzgKyM7oKehbrskvkr5TeCRGr6v7
-         HtWL4mxwNoO0ioP4Z2xcB9wub1Mv6wV205GTPDa7mKmqDUCmLL2UrYusw8cWo6noE3Za
-         goe5NyuRyFLAvyHvfsgsXtRXMBvO849HcTUwt7JPq6me1pzxVtkIVPf0GwyPEiV5JHO3
-         ttZH3tEoo+83DmsSVCckZQ1Yl5qTgFEixTjudkFD9/zya89yZKttGQBfstS+7RymHDYp
-         uk6A==
-X-Gm-Message-State: AB4q+uGoGVovjxG32vMMPo0+1UFI7zhTLKVZKnt+24RVtBGECkbdjFal
-	Z15Nybwn+tkIzGAWD28UZnYObXwUyvCBzfzUYFdiOscCQVkIatC2wWml
-X-Gm-Gg: AZFdTZfjXFtoObL3EmEEgLU67o2wPnmQCFB9qiBGbt8Xpw33Zq24vOsFJi+FQokU91L
-	qKRKvO2gGSQZ9qSvQOgMd/ljNn5dIW8G3COvI8QVKvGQXPpaa0NDF4VGrFWOySaLKGIv45NnKpu
-	WJN21yznEE9YD5PYC0OiJ1689eRsJd9A1MV3jd2URplUyG2h0gT1Zff9RMp6lBR5391rpzWJvEE
-	hu02PhZD9sDdtmN9bfPT3l2AiPp2EbvZU41KsToRMq1duTiBPqQu3d2mlbkLnVKHVpGKmBofPdE
-	9my7KeDjaUzp8uinV4BC7AgxxUpNeHUMWmmcxet5vZkT0vFs/ht7+nO57S4lmRYFtV8B/esOmoc
-	TsH6FkAQGrkX7TSduPCKZo3N8FYyE/4iE1ByYLAQD0y6zdprrXaG3DlhC7NyHQnf9zAu2MQ5Ry2
-	UdtghFVaIBH6vSbcYosHkzsgEloOKZZcjtUP5O9NElSl00Msv03uasjsK6dk3XN2AQAKOaWAp50
-	g8xhxmd2jWPapQ2NiPpYuHaPa9n+xpQL6P7rFmllyS7E+VS/zhxHcv3S4ESLdTACPcLGQt4CYud
-	Ggry9tQLRH1nSU2rgwn1o5Uy0jSiefJQOpRSNZGMtm+VzQCyP8/i69rurguWYxVSINDBH4IDFw=
-	=
-X-Received: by 2002:a05:6512:a8a:b0:5c1:ac5a:52e6 with SMTP id 2adb3069b0e04-5c505531fbdmr216511e87.24.1796961519571;
-        Thu, 10 Dec 2026 19:58:39 -0800 (PST)
-Received: from dau-home-pc.. ([212.35.185.226])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a67e8esm259652e87.84.2026.12.10.19.58.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:58:39 -0800 (PST)
-From: Anton Danilov <littlesmilingcloud@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	davem@davemloft.net,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	willemb@google.com,
-	idosch@nvidia.com,
-	fw@strlen.de,
-	u9012063@gmail.com,
-	matthias.may@westermo.com,
-	mazin@getstate.dev,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v9 4/5] ip6_gre: use the inner protocol for ip6erspan xmit and the MTU floor
-Date: Fri, 11 Dec 2026 06:58:36 +0300
-Message-ID: <20261211035837.666965-1-littlesmilingcloud@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179688482676.3148.4895249083648492773@kernel.org>
-References: <20261208033824.215908-5-littlesmilingcloud@gmail.com> <179688482676.3148.4895249083648492773@kernel.org>
-Content-Type: text/plain; charset="utf-8"
+        bh=8sjnb34UBO5gW4Hs290sP7D1fMCfbMCc9KJ1zZ6HNOo=;
+        b=jMMwN4ayK61OU3OjrAP9XYOjF4tQ7DSLbEDWasN1jk+Z/ZJoqES1SJG93EtHfFXX8c
+         JqOqH7WlGfpnq6Qz9DXwAJy7dfANaxeXjg8OLMbOxtNprohBCzpEzemd1ELeEX9m7UMf
+         bchD5ngYhOQIQCGBq31GsKJoEnTBw8/sr3keOlM+njs1OsVbIKi70L3REezO5bTrzXIj
+         pfwHciQmtiBwks85OCGY2h02HwSodMcGsTiO2YbxVlkDCAUqLGrXgtpYbD/hfu2E7BLV
+         jO/b5ETFyTigugGxlaa2HAwBDjOxtqCCMAKY9Yk7kPLDsgt8epIC2HSL5DIhbH1NMa4A
+         eGPg==
+X-Gm-Message-State: APuU4Z9S9JoBXv2ROKEl4KOGpjgJ00GgconKoxEb71T4hI7Cfnn9h6w2
+	Xuenpn/USlflT/lIYUXWNjJC3cGaRUuEwBuHLGlXz7kdN1htNtJhDiSt
+X-Gm-Gg: AZFdTZcCZqtvrKtjDZy24kBB1GjE40WnCNvqS/Hs5Bqy+IBi5Z9PBkcm62j4I91tb6I
+	qqNpAjqrQc3jollghZS5Wb9VnfSU5fOLlnvI1wH/bXZoZrgXqDsQswi3OL11eWKfn/E1VDXKMV3
+	UnSgP5Meapbj6w/ydA52qBkMK7+brfdMfg6+qh9bqWh0wgjDJOeAjIAUgi7vEUGxoJ8T5MxhMo6
+	ZLewiZZSd6x5CcYP3x3umoj4TH7DOK4UczNS8xvimrDfFuQ9lCTrIOul/08eLUVO95cHtGyuh8h
+	Jl17eyNwkdZRt0ytfxHRBMC3DVoqQtvOhilJjZiYKnAyR0A9iOYGye+R4FmYhFCs9iDa/Em6fZo
+	ZQO3Kolfmrt4FAbZuowNBdzUzrWps4eu/BtkFjNtJSQBHc8764q72lny1r9+Wb17acqXJ+b0zpT
+	HbHiDWz3U3ulnXhfUhbVRr3tuUsHd5zcSkctXI8dSfuUGOzqyvs/fNAWuJoSj6vKe5UVIr8M+fW
+	LLRQt6pr8oSUw63i7yQiUvkuCVY7um7KUAM1Jrrqhwo9of6DwNYzHZNoQsxqgoatZWvL97W0t6G
+	HzBfDTem2vZ4IJzTlS+W7xgiuPbr7QBZwLg=
+X-Received: by 2002:a05:600d:15:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bc27a2d84cmr20784825e9.24.1796961624126;
+        Thu, 10 Dec 2026 20:00:24 -0800 (PST)
+Received: from smtpclient.apple ([45.128.223.51])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm14958235e9.7.2026.12.10.20.00.19
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 10 Dec 2026 20:00:23 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,46 +88,49 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH net v6 2/2] net/sched: cbs: use atomic64_t for idleslope
+ and sendslope
+From: Jack Wang <163wangjack@gmail.com>
+In-Reply-To: <axlx_D-Hr_k-mtzW@ashevche-desk.local>
+Date: Fri, 11 Dec 2026 11:58:21 +0800
+Cc: netdev@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>,
+ David Laight <david.laight.linux@gmail.com>,
+ Eric Dumazet <edumazet@google.com>,
+ Elena Salomatkina <esalomatkina@ispras.ru>,
+ Simon Horman <horms@kernel.org>,
+ Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>,
+ Jakub Kicinski <kuba@kernel.org>,
+ linux-kernel@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>,
+ Victor Nogueira <victor@mojatatu.com>,
+ Vinicius Costa Gomes <vinicius.gomes@intel.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5414C419-E4AA-4623-8F84-86E26EF7B005@gmail.com>
+References: <20261209121301.66308-1-163wangjack@gmail.com>
+ <20261209121301.66308-3-163wangjack@gmail.com>
+ <axlx_D-Hr_k-mtzW@ashevche-desk.local>
+To: andriy.shevchenko@linux.intel.com
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
-Hi,
+On Wed, 9 Dec 2026 17:21:32 +0200, Andy Shevchenko wrote:
+> Not sure we need this detail in the commit message, the lore archive
+> will keep it anyway even if it's in the comment block of the patch
+> email.
+Got it, next time I'll keep it in the cover letter.
 
-> Can the mtu reported back to ip6erspan_tunnel_xmit() be larger than
-> what the length check right after this actually accepts?
-
-Yes. I confirmed the mismatch in a VM on net-next d61ae230f2f0 and
-on the same base with the full v9 series. With native ip6erspan v1,
-underlay MTU 1400 and encaplimit none, both kernels had the following
-delivery boundaries for inner IPv4 with DF set and inner IPv6.
-The sizes below include the full inner IP header.
-
-                         Largest delivered     First dropped
-                         Base       v9         Base       v9
-  Untagged               1330       1330        1331       1331
-  One 802.1Q tag         1326       1326        1327       1327
-
-The base already advertised 1338 for untagged IPv4 and for IPv6
-with and without a tag. Retrying at 1338 produced another ICMP
-error advertising the same value. Those cases behaved the same
-with v9.
-
-For tagged IPv4, the base sent no ICMPv4 Frag Needed. With v9, the
-sender received Frag Needed advertising 1338, and retrying at that
-size produced another Frag Needed with the same MTU. So the series
-does expose the existing accounting error through the newly selected
-IPv4 ICMP path. The measured delivery boundaries stayed the same.
-
-The series establishes consistent inner-header validation and
-protocol classification, then uses that classification for the
-transmit decisions. The PMTU accounting needs its own correction
-for the ERSPAN header and VLAN bytes.
-
-I'll address that calculation in a separate follow-up patch. It
-will make the PMTU update, the size check and the value returned
-to the sender agree on the available inner IP size. Validation
-will include retrying at exactly the advertised MTU and checking
-that the packet is delivered.
+> Is it very strict requirement to do this kind of indentation?
+> One line reads better
+>=20
+> 		credits =3D q->credits + timediff_to_credits(now - =
+q->last, idleslope);
+>=20
+> (yes, I know that it's slightly longer than 80).
+Yep, one line reads better. I just wrapped it to stay within the =
+80-column limit.
 
 Thanks,
-Anton
+JW
