@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955658;
-	b=Q3BnYBvWkWu1qajJfWcE/w317s60phbMAiW/1MLWN52dssPGTn0zDRKKynvaP6r5KJc0
-	 bfHFhlyXkU6PFs4oFWf3zn56E+kFSF3DQ+NePhPhZxk864XnreoPhVVz/HaHe2/9/pUpC
-	 4OxVwd2iqFedFF/V/XHwC4ckxRty6rbA2xi1kMrsOJLs+pwaRUdtPjiS67Qx7EWWzRHOH
-	 yXnNjQuPzSKvLb4tWtmB+8jD7UflA7byaiDgn0s70cAl8fvGhqSZWd7o/mcWwGgVx5hYT
-	 pNrcZZW9FHKnsrpQgotJXrolJUnW9P6cPcI2OjkfB5Z8pJNi7QJha0/lu/w+f1vLpYA==
+	t=1796955778;
+	b=Ddzr4wNUfYOU+bxGTkBRWffz9cvtyVpdxFAJFvr49sPYX5+ucIWwDyfrg+umcqeasHqz
+	 fVUWCGMdd6JW5WV0Owle+7GhAsXQVKL4m1mKO0LpPuBaqyPTvrqnpE+3LMHSwTM/6GhCU
+	 ZryZ9ej2Kl9EAHXC6pugd9nXslpuvB+e77JYpkkr9c5jKgb/HXGn3vIcV3IIzJh1uxWgd
+	 E5RbJI2vA+wYo2hEIA9QfV43faFQ1rp8UziBUBRhH/P/gMFxVRxE9Sq4D2mrJdq6Ms5K/
+	 BfcwayFilVjt6Yt+dvppmGpaIuD6ABAFy+iwr1+VqmgvTNe0I8ZXMoi/EbEKJbMw65A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-	b=pyruMBJsviTHLAbqrAL1oRfuni+xXJFD6/usVD7HNjTIz0er8fbaaDBq9iinCJVpkqvv
-	 zHTN53h353XmUW9eAYr8HnEOge6s13c4bJeGEto2H2fE6pUm1zohRoi9/a4IF48ntLU58
-	 pBg4PbljDbKrHmTIeQeV9cVFzz00b4vb5Pk8OxAUGCzafnsqcoFEF33zGq2/TTHuK2NQB
-	 wn5ImzuIIeWogZ8XRUc49h1QdyWBkncNL2lyO/Rgqeh5pbj9JEc5fX93mcyXxCrD19ADh
-	 H6Un4611eBDYx3/k59ik1gl8HxZql+gscRw8t346ytLSuRpllXuvYOAn/rMtKInqZ8w==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6kPkDBRcqJiOtGXw8KLfv2FOYVZ84kq34uynDRTYmB0=;
+	b=i0OTuZN4PdVm30nvYS0uXMqcM8bx0E1SRT3jVhQ4wa4q7Fo55hzFIDNrLGJZ469Uw/Zf
+	 Zp3OAAENXT8ZTIY1/F7TLNbyLSQ6luzHc6o27rz7BdE6O1i53mQi1oBToQwUd0QpD9Pts
+	 sQSmDx8cMSlXY9jQrPc60mv2lvqm38/hp4fDcv1id8o63kD/7wFFHz7jRjTsB3JeBc7cF
+	 zxl9s49e/yF2wtUqdsAaQcEQUGk0GrD3OlVQQ/Fp1NeU53+Rw5WjzXagFBfE4qEP/qHVN
+	 TJeuWzVvwFivx1bl39fMOvsVQg/sy7hosY2+th7morn6zvtlIwIgIzJp4oyBDDCZ5Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFfomOXx;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ou2Kl4LI;
+	arc=none smtp.remote-ip=209.85.221.200
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DC1606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:20:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DC1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315DC606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:22:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315DC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cFfomOXx
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92179251e32so2847566d6.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:20:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ou2Kl4LI
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f02190ee9cso144236e0c.1
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:22:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796955657; x=1797560457; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796955777; x=1797560577; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-        b=cFfomOXxOP3/IDzDcuLp0eNn4mBD0Awas/GGMGp/7olOwd3BGCl1qBJTIcpacYgeWZ
-         1EMdO03fKu9bL7meta4NiTSNLmmpqw2ijPHYaEAYLe2+gyCg3VmFo5p5vIWRqpqUmudv
-         rcqB/krE/T2AwTlBowCnKW+of+KDH4/VttiIZxXmE+SzeJ8VEuUoWiC2EzebWKA+1Opg
-         v9KFXF68rdgo7HrfEJXgCLUedEX+t19maVQlFIr0CxdMX/Zf+zi77JiCaj+FahDwOZUj
-         FzRGs5TrUHMSxitQEzs9Y1bbYCOWCD0+y+G/1bvRaCqcLvZJ5vi02d4sJSj3JwQeN6px
-         NStw==
+        bh=6kPkDBRcqJiOtGXw8KLfv2FOYVZ84kq34uynDRTYmB0=;
+        b=Ou2Kl4LIHwleHAaYIuodjJMhEgEMbOFhqeAsj5DaxuEtybOREAj48iUNkh6t0WATQ7
+         CxxiKXlVvTThPKmnxviK4sryFVEwP9kubG1+kpo0DvCTwnR0GvLlspN6gLRQuzVQX1/5
+         tIlT5NEgEktiHOYUbWY4Jy2mzY73MhOQI5Y4hg1ur2rhf5gV87ZtI9n+nmx81sX36I8N
+         DT6MYQybYXB40+6Vk3H8Oymy67O71jefXBU9ZPZx6FIRHp1asQWgUNj4RuhIqFPj00Hp
+         sw1Lgvnb+ybsqfFBQhinZN93lPNdyHAnqoHq2HlqPfIP/3K8xb3JxOO5Eabr69s8pq4o
+         X/qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955657; x=1797560457;
+        d=1e100.net; s=20260707; t=1796955777; x=1797560577;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-        b=1yNWn59Lsl8qLA6cYoFNKOBW38Tk4gd5oO74UpYipCqDIQCzislVREO++pQB87AM8r
-         vQEW8e2E0OGNg8sw0QkIiyKaUYNKRoUzZgDTBDvoHW+w3guVwzvb7Qa2zN61I4E8SQ0w
-         2ti4isR8T7J6dTjBHEksLLXYi3OtAb8uALegbrBTvjvDcv6fkiI0fuCoI2sGAKhrCBTw
-         1Ali+rmFKf6YLtgI2qPIPa8n/F5Vyc22N77ByH0TteesBtzlDqhOVCP4EvczzKiFfCCi
-         Ggg7h/7kG5YYjLtuWLXE5TJpawZb/uLEd/SZrULrF7AL9UKx2Qd66qMrPCUAzJ4YCAaQ
-         z5GA==
-X-Forwarded-Encrypted: i=1; AL+hErHsugy3uubmnYX2bYuhoCfbyADr4B4e0Ai71wwR2xwoUgHe1SswEl5JDrCi7eUoLxYx7m6QdaA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0Hymtcn2/vOi+pi3t/9jxnQ1DWFMLpuHlF/r6TyMJnXtidVjw
-	juCo4OtzCWmMc96Et9IK/WDu4ziEyg4eNEA0VzZg/EaulRpOl4rJ/788pB60FuZ2UXGd0es3Yyi
-	JAsNfcCyi4w==
-X-Received: from qvbow10.prod.google.com ([2002:a05:6214:3f8a:b0:921:f066:62e1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:f02:b0:923:e239:911f
- with SMTP id 6a1803df08f44-923e5703b9amr17563296d6.35.1796955652192; Thu, 10
- Dec 2026 18:20:52 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:20:51 -0500
-In-Reply-To: <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+        bh=6kPkDBRcqJiOtGXw8KLfv2FOYVZ84kq34uynDRTYmB0=;
+        b=uHWU9RGR8eMqkB3Rwxp3Lxy6sAsRJQUdu0Y43hVGbTLGtPQsYZniL3R5fm46Mb5bzJ
+         obYkvaf+PzBA9I8d9wwQkgoIUWshXmzTXZaR7ja+onLDA0aN1MFh9d4YQIvu3SoV3nQa
+         xmR+ftdpC2vu2Mzv2dQPLFJ0EkfaDy6sboZkDrF/n62rfAPbVfnOemexsCdMqZhA9RHG
+         6ZsidhHZCU6zZxfYtOQxw9ZuzB3FLNzEyuZRJ8weL/uLbgSkLB8iX/IWtCBkiXUdjaKQ
+         Wi+EAuDLfztE23LnkoRMwW32/Z5uzV5d6ZudkxvBffYw5ad/D+El1lNcO2vxLAOaNVP8
+         pZ1Q==
+X-Gm-Message-State: AB4q+uGEMQlEkuXBdSFULL29GgCHwBirojWitNpXQ9JlbuElwfvOXjpd
+	Xj2e7jLd8jTpodpIUG8rydzS0MPIsUrIYkloK7fuBnrMLW44dwS0w4yB+ILeMqI+dbHgFnpjBme
+	+o06mkWvn1698ixKCkAksXRsDmeCUxql8ZnxKH80fK3aexOq9i4g99HcTPorshQRJYH8cZbI3Vr
+	uPF6pz1tdZ9mtNGX5VSP/EIFrCZxt65YZQwYR/t2Rc7xV4Tr2GGpcL
+X-Received: from ilcjd16-n2.prod.google.com ([2002:a05:6e02:84d0:20b0:51b:fd41:6806])
+ (user=starchang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:14c7:b0:57a:b753:fb4b with SMTP id 5614622812f47-57fc62b716dmr1481313b6e.54.1796955391959;
+ Thu, 10 Dec 2026 18:16:31 -0800 (PST)
+Date: Fri, 11 Dec 2026 02:16:17 +0000
+In-Reply-To: <20261211021618.3608436-1-starchang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,101 +78,200 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
- <179631999173.3146.3476539071105534145@kernel.org> <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.175d27d088f61@google.com>
-Subject: RE: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
- hardware timestamp
-From: Willem de Bruijn <willemb@google.com>
-To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
-	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
-	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
-	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, 
-	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
-Content-Type: text/plain; charset="utf-8"
+References: <20261211021618.3608436-1-starchang@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211021618.3608436-3-starchang@google.com>
+Subject: [PATCH net-next v8 2/2] selftests: net: Add arp_no_learn_l2_multicast test
+From: Star Chang <starchang@google.com>
+To: netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Julian Anastasov <ja@ssi.bg>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Star Chang <starchang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Selvamani Rajagopal wrote:
-> 
-> > -----Original Message-----
-> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
-> > Sent: Thursday, December 3, 2026 9:47 AM
-> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-> > Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for hardware
-> > timestamp
-> > 
-> > 
-> > 
-> > > + tsc = tc6->ttsc_current_id;
-> > > + if ((tc6->ttsc_pending | tc6->ttsc_held) &
-> > > + BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-> > > + tc6->tx_hwtstamp_err++;
-> > > + return;
-> > > + }
-> > 
-> > [Severity: Medium]
-> > What frees a capture register if the MAC-PHY never reports the TTSCAx
-> > event for it?
-> > 
-> > Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
-> > is registered and STATUS0 has the matching bit set. On ifdown,
-> > oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
-> > 
-> 
-> 
-> Held bits prevent a late capture event from being attributed to the wrong skb.
-> We confirmed that this happened. That's why held bit mechanism was introduced.
-> 
-> Apart from SPI failures, which would have broader consequences, we have not seen 
-> any driver issue that would cause a missing event. Technically hardware issue could 
-> cause this, but we have no evidence of one. We would prefer to proceed with the current
-> implementation.
+Check that with net.ipv4.conf.<dev>.arp_no_learn_l2_multicast set:
+ - a broadcast gratuitous ARP does not change an existing entry,
+ - a broadcast request for a local address is still answered and does
+   not change the entry of the sender,
+ - a unicast reply to our own request is still learned,
+and that with the knob cleared the broadcast ARP updates the entry as
+before.
 
-Is that complete?
+Signed-off-by: Star Chang <starchang@google.com>
+---
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/arp_no_learn_l2_multicast.sh          | 145 ++++++++++++++++++
+ 2 files changed, 146 insertions(+)
+ create mode 100755 tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
 
-Missing TTSCAx events do not require an SPI failure or hardware
-defect. This series targets a half-duplex 10BASE-T1S MAC-PHY (S2500
-explicitly tracks FramesAbortedDueToXSColls and
-FramesLostDueToIntMACXmitError): any TSC-tagged frame aborted by the MAC
-after excessive collisions, TX underflow, or carrier/link loss never
-departs onto the wire and never produces a TTSCAx capture. Likewise, in
-netif_close_many(), ndo_stop runs before NETDEV_DOWN: s2500_stop() calls
-phy_stop() and clears S2500_MAC_CTRL_TXEN while a TSC-tagged frame may
-still sit in the MAC-PHY TX FIFO (the author's own observation of late
-captures across close confirms frames remain buffered at stop time). If
-clearing TXEN or stopping the PHY aborts that frame, no event ever arrives.
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 4409ecaf0..fd4cf7308 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -11,6 +11,7 @@ TEST_PROGS := \
+ 	amt.sh \
+ 	arp_ndisc_evict_nocarrier.sh \
+ 	arp_ndisc_untracked_subnets.sh \
++	arp_no_learn_l2_multicast.sh \
+ 	bareudp.sh \
+ 	big_tcp.sh \
+ 	big_tcp_tunnels.sh \
+diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+new file mode 100755
+index 000000000..9ec0fd9b3
+--- /dev/null
++++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+@@ -0,0 +1,145 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check that with arp_no_learn_l2_multicast set, ARP packets received in
++# link-layer broadcast frames do not change neighbour entries, while
++# requests for local addresses are still answered and unicast replies
++# are still learned.
++#
++#   victim (veth0, 192.0.2.2) <-> attacker (veth1, uses gateway 192.0.2.1)
++
++source lib.sh
++
++VICTIM_ADDR=192.0.2.2
++GW_ADDR=192.0.2.1
++GW_MAC=02:00:00:00:00:01
++ATTACKER_MAC=02:00:00:00:00:66
++
++ret=0
++
++cleanup()
++{
++	cleanup_ns "${VICTIM_NS}" "${ATTACKER_NS}"
++}
++
++setup()
++{
++	setup_ns VICTIM_NS ATTACKER_NS || exit "$ksft_skip"
++
++	ip link add veth0 netns "${VICTIM_NS}" type veth \
++		peer name veth1 netns "${ATTACKER_NS}"
++	ip -n "${VICTIM_NS}" addr add "${VICTIM_ADDR}/24" dev veth0
++	ip -n "${VICTIM_NS}" link set veth0 up
++	ip -n "${ATTACKER_NS}" link set veth1 address "${ATTACKER_MAC}"
++	ip -n "${ATTACKER_NS}" addr add "${GW_ADDR}/24" dev veth1
++	ip -n "${ATTACKER_NS}" link set veth1 up
++}
++
++set_knob()
++{
++	ip netns exec "${VICTIM_NS}" \
++		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
++}
++
++seed_gw()
++{
++	ip -n "${VICTIM_NS}" neigh replace "${GW_ADDR}" lladdr "${GW_MAC}" \
++		dev veth0 nud stale
++	# Let the entry age past locktime so that updates are not ignored
++	sleep 1.5
++}
++
++gw_lladdr()
++{
++	ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0 | \
++		awk '{for (i = 1; i < NF; i++) if ($i == "lladdr") print $(i + 1)}'
++}
++
++check_lladdr()
++{
++	local desc=$1
++	local expected=$2
++	local got
++
++	got=$(gw_lladdr)
++	if [ "${got}" = "${expected}" ]; then
++		echo "TEST: ${desc} [ OK ]"
++	else
++		echo "TEST: ${desc} [FAIL] (got '${got}', expected '${expected}')"
++		ret=1
++	fi
++}
++
++send_garp()
++{
++	ip netns exec "${ATTACKER_NS}" \
++		arping -A -U -c1 -I veth1 "${GW_ADDR}" >/dev/null 2>&1
++	sleep 0.5
++}
++
++test_bcast_garp_ignored()
++{
++	set_knob 1
++	seed_gw
++	send_garp
++	check_lladdr "broadcast ARP does not update entry" "${GW_MAC}"
++}
++
++test_bcast_request_answered()
++{
++	local desc="broadcast request for local address is answered"
++
++	set_knob 1
++	seed_gw
++	if ip netns exec "${ATTACKER_NS}" \
++		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
++		echo "TEST: ${desc} [ OK ]"
++	else
++		echo "TEST: ${desc} [FAIL]"
++		ret=1
++	fi
++	check_lladdr "broadcast request does not update entry" "${GW_MAC}"
++}
++
++test_unicast_reply_learned()
++{
++	set_knob 1
++	ip -n "${VICTIM_NS}" neigh flush dev veth0
++	ip netns exec "${VICTIM_NS}" ping -c1 -W2 "${GW_ADDR}" >/dev/null 2>&1
++	check_lladdr "unicast reply is learned" "${ATTACKER_MAC}"
++}
++
++test_disabled()
++{
++	set_knob 0
++	seed_gw
++	send_garp
++	check_lladdr "knob disabled: broadcast ARP updates entry" \
++		"${ATTACKER_MAC}"
++}
++
++if [ "$(id -u)" -ne 0 ]; then
++	echo "SKIP: Need root privileges"
++	exit "$ksft_skip"
++fi
++
++if [ ! -x "$(command -v arping)" ]; then
++	echo "SKIP: Could not run test without arping tool"
++	exit "$ksft_skip"
++fi
++
++trap cleanup EXIT
++setup
++
++if ! ip netns exec "${VICTIM_NS}" \
++	sysctl -q net.ipv4.conf.veth0.arp_no_learn_l2_multicast >/dev/null 2>&1; then
++	echo "SKIP: arp_no_learn_l2_multicast is not supported"
++	exit "$ksft_skip"
++fi
++
++test_bcast_garp_ignored
++test_bcast_request_answered
++test_unicast_reply_learned
++test_disabled
++
++exit "${ret}"
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-Second, a single missed capture causes three compounding failures with no
-recovery short of unbinding the device:
-1) While the interface stays up, the skb sits on tc6->ttsc_skb_list
-   indefinitely with no timeout, pinning its socket's sk_wmem_alloc.
-2) oa_tc6_req_tx_hwtstamp() returns without advancing tc6->ttsc_current_id
-   when the current slot is busy, so one stuck register permanently blocks
-   all subsequent TX timestamp requests even while the other two registers
-   are free.
-3) On ifdown, oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) promotes
-   ttsc_pending into ttsc_held, and only oa_tc6_events_handle() receiving
-   the missing STATUS0 bit ever clears ttsc_held. Thus down/up cannot
-   recover a stuck slot, and oa_tc6_hwtstamp_req_process() blocks
-   HWTSTAMP_TX_OFF forever (-ETIMEDOUT from oa_tc6_hwtstamp_post()).
-
-Consider a TX tstamp expiry timeout (tracking submission/hold jiffies
-and reclaiming expired ttsc_skb_list entries as tx_hwtstamp_lost and
-expired ttsc_held bits after a bounded window, as standard across netdev
-PTP drivers), and let oa_tc6_req_tx_hwtstamp() search across all three
-capture slots instead of head-of-line blocking on ttsc_current_id.
-
-Optionally in a separate follow-up patch. This series is rather
-complete otherwise. But this is important enough to at least review.
