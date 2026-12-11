@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000517;
-	b=tlrIMs5LSf8pP7Ey2O6nz+0h5kUllT1s0v0Mx2qpbbnE3A4yT50y156oSF4lUIpE9GLi
-	 PMa8dTiTpnyFEgR6ty0g1BHaEKCU8HJm+hgcbW5D8lbjE5y3ICZYxL1e+eBnltAfegXjL
-	 z+iWcTSbrIsVfnKzu6snrrm7ENZ2HA6TI0P2JaMcxS0R0Z6YexXgBEeDGK51YFB2Yirs2
-	 5hOmdK6TH5uTDNSEr1XKaQXeLqt5bk6sIDFlmhDbvJIOhWXaT4B2yA8SQA3n0tHT23euz
-	 r9LJv4fxAAo9xHqPTuwySlWsAc7XfmktchzfSOuDfiAFxR/4hmfFIBJfvT11OMVBceA==
+	t=1797000523;
+	b=4f3ZB65c+X3dQYEWZN9R41fvLfVoVhAzfgpBFDToUAgTm3ln1RVHuvYlrnznaaQjgIGW
+	 5PfNL/cVmfUl5iaaQ3lWUk8QX5I+UPvGmoe6w26pbJgPxmSAleaaUvDF9Qnwbgeg/V8+R
+	 n55lSc2Zzu8hA3CN9k3CP0dp2hoyJIMu9DugMjLQAwI/lgyNKWd2QBz72wug11vVn7acd
+	 GA5M91YGa29XYKYwzhNqjTEeRzgQwRiym1p4rhfQ+VfSQOCRUVnyckldnjhofzXf+TG8b
+	 OPAOUEH1nHyAd9gnZoarLuwwcUe6QuGRQz03rUaxjldmAtOGK/z741dIuxhUsRCz8jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000523;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7VZBYY7wh7D+IEG5pmhZY1SEL2yaIvbFK36MuX5Z3OQ=;
-	b=arKOs93gxsY96sLbl7SRPNdwNZYXCfUDK5B0g/4yqI2vXMh4UtNzeATI+izztxnr5a5E
-	 dUfi7c34xoS9dcEtOjBubUhys9Jeh8KJ+N1DIvviR5LcSg8Wt60VlcMjv64AwOeF88pb2
-	 Q2V+utUmP6t/GOaDo/+cUSMc7zYBYVOKhm7WD9YcPb3ZfpFdlH7R+ftlf9ke0rJDCHZ6n
-	 hAC1zV72bAOXV7JbHU6KLaa+knl/tHWCBylWknJLx1Xn5fMKo30/KNDBpzwXqzD4fZ+6X
-	 GMH+XW21hTfM6ar8RJlCXzRy8MrQYmeTyTx295XHJWuFgTPhPH4oNHCbm1qRDnc5ceQ==
+	bh=qHZwaI6CZGKrp+mQYhp8ZC3zfv5hcwHB8ttZPz8y7ok=;
+	b=yrxNgmCW2Dtl0923tgy0FuaJNLeLgsNgbe5py3DM1GbLtzvedClE/mHbMGMp4Rg7Vc+0
+	 fXLxHsgMwUeqmdxBzRrVZ6bZOpdegY2zNjucDXlr19QJvFCQgxAP2MGPSoXfXbyN0bib8
+	 3RNIfLwUJIOnAp9cIlGAfa+dz/8sCCaZcw/Un0SzP05mkkCXFuS0yH4H5UuUUV/hxwlN4
+	 YYNRDEK/yQ7T2ctL3zHGQ8FZf4PPM+Rm6zmFDERa3YG1FlZcGROxbXiaN0ifdAZBtTiOk
+	 u/WOIinU1aEOwlIczfDX00IfwurSZjc02gGDjapEm3dzs4sEw68dFTNN9Y3JHKD92sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpMm1Omf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FapjlmfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBECD606A685;
-	Fri, 11 Dec 2026 14:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1D3606A31A;
+	Fri, 11 Dec 2026 14:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpMm1Omf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B571F01564;
-	Fri, 11 Dec 2026 14:48:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FapjlmfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2121F01801;
+	Fri, 11 Dec 2026 14:48:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000517;
-	bh=7VZBYY7wh7D+IEG5pmhZY1SEL2yaIvbFK36MuX5Z3OQ=;
+	s=k20260515; t=1797000522;
+	bh=qHZwaI6CZGKrp+mQYhp8ZC3zfv5hcwHB8ttZPz8y7ok=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jpMm1OmfUz1z2Q6Ib4RgTyrbvEmNpeITMF1JEQT342ZS237jgUSq9bUXb5vGHqmbg
-	 Xm9p2dCu/Q1AhSm1SjJe19PXwdvQM71z5hJsw9LIctqj8VRnILX6xlh4ihgm3Y89TN
-	 hm8tX9FMcLvRLgyCzOhI6RBOO7u26ZZe5Pg83uD/2MgWoJSX4DDw+Q0PkQwGuMGuXv
-	 wxUyP007hwhaeRtk4bniJdrlrJ+GtX3MiGls8Qz9m+a2FEu/C+7H/XywiGMGmMDiaG
-	 8E6qlSBTptaRv9KrX4QP4OGktpJMEdAjiuPPB7fwvsTkpldkXH5iywFOxmpnX35Szf
-	 Vd5ZUOnhYtiMw==
+	b=FapjlmfCCKPUHfvRh77Iev0fOP9kaockgymZ1qaBB+UOj/pPj2tUA7OMdD2URAH3X
+	 yU9uJB1XC7eBq7r3tVUy0aMlUW19CX9e6awvbkf1/6rfULKoSf8Nvcx4dOOPnnt+oV
+	 HiMePIxn08l+9ONYZ8yHJK4HFJvWTdkgAiWkhkmdWCW12ci8qKJkiKNGFS4wzDa5nf
+	 eo853OHZ75T8uf+akfn84w8vcjjQJ83Mz2WO7aluPtqhJkrtnJGzVr6cYWTZ796JrO
+	 MFdxmVILHBZsG2iy3wzB290WZ35W+587gqSpiy417yU2YVQowM12BPmt1ii74n0Zb/
+	 8ztbbyN8Qf7Aw==
 From: Chuck Lever <cel@kernel.org>
-Date: Fri, 11 Dec 2026 09:48:09 -0500
-Subject: [PATCH net-next v4 08/10] SUNRPC: Copy the TLS session tags when
- they are available
+Date: Fri, 11 Dec 2026 09:48:11 -0500
+Subject: [PATCH net-next v4 10/10] NFSD: Add allow_tags to the netlink
+ export interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-tls-session-tags-v4-8-849356f6c73c@kernel.org>
+Message-Id: <20261211-tls-session-tags-v4-10-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 To: Donald Hunter <donald.hunter@gmail.com>, 
@@ -73,255 +73,290 @@ Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
  linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
  linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9021; i=cel@kernel.org;
- h=from:subject:message-id; bh=nuCFUDRZtcNQeR/MPkCWW8lPGBetHRAyXriFAKCA/j4=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rCJtkfEosCjhKd/zrEh6lB7pIt6t9YsLhX
- m7VXKa0ZQqJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
- l9KFD/sEk8Hi3s9rPFfWZIoIj7PjBHXv8b0iV7JNZ6zGDrjrueT2v//OlF4Ie5Zs5liL6k+oal+
- aqKSexHDAojudK3eOqW1qhEyguF+qRQfyTeJY9fBmAdFXSc4WN+xSGd2qhaoQgAPU9ntRnIFHEN
- +G3HG7XQCr0Dw1Iz2vUSSj5LzJeQ9YqEuU6KAvoLqXTT6hIEhTqIAMXZzRphFkRkwhUdflEqtxa
- FCLzt6wiNR4JPMk+9u5GJjwyzFRm0M6qMOf9EL/gsMUJangpSupjtxJC88epsUR2LLxlAhFE4zv
- sQz42VOE1ivWBo5gabNWdpiHwALM6tpc6tY9p7mDKAhFGA2taDUoWnZWIdUlNuUdEDP3cV/LqFp
- bfacrY0m6KUbMXtzs7jte629ymD+vXYhQ8hc1671EEgLZFlJ4M3nmXvyTijp3hH57wz/XjQcrjp
- +qLaVnNrgp3BYQbucSgKy5bn38QeiwfRPZoHpDuxfDSUPbVKm1ic+KwAZ70pLMNcm79MqQTkhHz
- V7/MVKl9WGFnPV9UgTNjsetCyYPVQVkyx5SAsDQ/5qBy4rOA3eljpqN4sFy04A+zsiWfmVj6MXn
- 70FDtkKPdO+hE+osQhtNHLjKYr6KdKaZB3WGNT3f/4A3RGamkzHQ7Fu/T3kEQGdPLGbSGgw93jr
- /bUENt1afX1g5ug==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10334; i=cel@kernel.org;
+ h=from:subject:message-id; bh=smyYb1ZaRIWwnVY9J2Zl3IEoS873+OC/mae7am2HTbI=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rzfH2Fu9SBXaVeyZTvnJlLW6ZmpJPHuR5w
+ aEGUqbg2GuJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ lzOiD/wJMwMby0wxUuLNcOnwlPwckGk6SNJGxU20UwJTmm3GMTeYFpzhBr1/xoLiNkkg//Vj6ci
+ 39cUuivgJgCacYQfFbezuMZqr/MKpipm50dsch9okSEOBgQB3A73sXceJAbufdWJ3d4YAReLKxQ
+ RHLIAWWusZ+JvpX0Ty5vBUUnuUZyZH2/uoYWtBdE08IcIjDqpUhZwCRsmgRvKSBxWwrpVw2fqio
+ KdCERY9eHPSVC76NZAlHZBKPso8hVJookZFsR0LjJgNQyDcbK53hA4nFgr2Fm8Zg1sHH4LNboNG
+ i+pkipAQRbRoCENE6hcFJEJAs+rgj2fC17M7OoMH9NgEdblq/jtGLtKdLtzVKJwy1el286L4BCY
+ EAwhDhuSNfU3CqaPI89m8bb2qH3G1ghkLxsgnqpEWNn0F7/N2qbMsz0/fUTn8+84/7p2I7C/djp
+ GaFiD+4pb2OCYzoP1BkzpPAc/TnbbPwtCPnIhOIF+UoBoqDt2lfx2BVEbFlQbIKMT0hopFBE1XH
+ QNgTUEL1D9Ozb9j1xciVku2u1JAV/vuM7DUAc3igMUHTcAYk9/bn2rQh1ZWKCHB9DyNxslM7oN3
+ qVg/Lwv9NgQLEKVIcJajoqXJdWPEZ3izmPCdb19pT0vxHPCkOlZFKMzp+OPzHWLo3VHs2RwMtE9
+ JphQWt3eWGu5txw==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-When a server handshake completes successfully, tlshd might provide
-a set of TLS session tags. SUNRPC can save these within the svc_xprt.
-NFSD can later use them to authorize or reject operations that target
-NFS exports whose allow_tags list intersects those tags.
+The legacy exportfs cache path accepts an allow_tags clause that
+restricts an export to mTLS sessions carrying at least one matching
+session tag. The netlink-based svc_export interface had no such
+attribute, so administrators configuring exports via netlink could
+not request tag enforcement. nfsd_nl_parse_one_export() left
+ex_allow_tags empty, and check_xprtsec_policy() then granted access
+to any authenticated peer.
 
-A second handshake on the same transport would destroy the saved tags
-while other workers read them. svcauth_tls_accept() refuses AUTH_TLS
-on a transport that already carries a TLS session, and
-svc_tcp_handshake() rechecks the session flag under XPT_BUSY to close
-the race with a handshake that completes concurrently.
+Extend the svc-export attribute set with allow-tags and parse it in
+nfsd_nl_parse_one_export(). Apply the same xprtsec=mtls consistency
+check as svc_export_parse() so the netlink path rejects a
+contradictory security policy with an explicit error at
+configuration time rather than caching an export that can never
+grant access.
 
-When the tag copy fails, svc_tcp_handshake_done() leaves
-XPT_TLS_SESSION clear, and svc_tcp_handshake() closes the connection
-as it does after a failed handshake. Keeping the session with an
-empty tag set would deny the client access to tagged exports for the
-life of the connection. A reconnect retries both the handshake and
-the copy.
+A bare -EINVAL does not tell an administrator which tag in a
+request was malformed, or that the export's xprtsec setting
+conflicts with allow-tags. Pass the request's extended ACK into
+nfsd_nl_parse_one_export(). The parser reports a malformed tag as the
+bad attribute, and too many tags or an xprtsec setting other than mtls
+alone as an error message.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- include/linux/sunrpc/svc_xprt.h |  7 ++++-
- net/sunrpc/Kconfig              |  1 +
- net/sunrpc/svc_xprt.c           | 11 +++++---
- net/sunrpc/svcauth_unix.c       | 14 +++++++++-
- net/sunrpc/svcsock.c            | 59 ++++++++++++++++++++++++++++++++++-------
- 5 files changed, 78 insertions(+), 14 deletions(-)
+ Documentation/netlink/specs/nfsd.yaml | 10 +++++
+ fs/nfsd/export.c                      | 80 +++++++++++++++++++++++++++++++++--
+ fs/nfsd/netlink.c                     |  4 +-
+ fs/nfsd/netlink.h                     |  3 +-
+ include/uapi/linux/nfsd_netlink.h     |  1 +
+ tools/net/ynl/Makefile.deps           |  3 +-
+ 6 files changed, 94 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/sunrpc/svc_xprt.h b/include/linux/sunrpc/svc_xprt.h
-index 2af222f3ea2c..e52d5d4e7941 100644
---- a/include/linux/sunrpc/svc_xprt.h
-+++ b/include/linux/sunrpc/svc_xprt.h
-@@ -9,6 +9,7 @@
- #define SUNRPC_SVC_XPRT_H
+diff --git a/Documentation/netlink/specs/nfsd.yaml b/Documentation/netlink/specs/nfsd.yaml
+index 9ae37bf3ea71..e58856b34b02 100644
+--- a/Documentation/netlink/specs/nfsd.yaml
++++ b/Documentation/netlink/specs/nfsd.yaml
+@@ -7,6 +7,10 @@ uapi-header: linux/nfsd_netlink.h
+ doc: NFSD configuration over generic netlink.
  
- #include <linux/sunrpc/svc.h>
-+#include <linux/stringset.h>
+ definitions:
++  -
++    name: handshake-session-tag-max-len
++    type: const
++    header: linux/handshake.h
+   -
+     type: flags
+     name: cache-type
+@@ -297,6 +301,12 @@ attribute-sets:
+       -
+         name: fsid
+         type: s32
++      -
++        name: allow-tags
++        type: string
++        checks:
++          max-len: handshake-session-tag-max-len
++        multi-attr: true
+   -
+     name: svc-export-reqs
+     attributes:
+diff --git a/fs/nfsd/export.c b/fs/nfsd/export.c
+index a11207d25305..eac4cc49d327 100644
+--- a/fs/nfsd/export.c
++++ b/fs/nfsd/export.c
+@@ -832,11 +832,66 @@ static struct svc_export *svc_export_update(struct svc_export *new,
+ static struct svc_export *svc_export_lookup(struct svc_export *);
+ static int check_export(const struct path *path, int *flags,
+ 			unsigned char *uuid);
++static int check_allow_tags(const struct svc_export *exp);
++
++/**
++ * nfsd_nl_parse_allow_tags - parse allow-tags from netlink
++ * @exp: svc_export to fill in
++ * @attr: nested svc-export attribute holding the allow-tags entries
++ * @extack: extended ACK that reports the rejected attribute, or NULL
++ *
++ * On success @exp->ex_allow_tags is populated and finalized; on
++ * failure it can hold a partial set. The caller releases it with
++ * stringset_destroy() either way.
++ *
++ * Return: 0 on success or a negative errno.
++ */
++static int nfsd_nl_parse_allow_tags(struct svc_export *exp,
++				    struct nlattr *attr,
++				    struct netlink_ext_ack *extack)
++{
++	struct nlattr *tag_attr;
++	unsigned int count = 0;
++	int rem;
++
++	nla_for_each_nested_type(tag_attr, NFSD_A_SVC_EXPORT_ALLOW_TAGS,
++				 attr, rem) {
++		if (handshake_session_tag_len(nla_data(tag_attr),
++					      nla_len(tag_attr)) < 0) {
++			NL_SET_BAD_ATTR(extack, tag_attr);
++			return -EINVAL;
++		}
++		count++;
++	}
++	if (count > NFSD_MAX_ALLOW_TAGS) {
++		NL_SET_ERR_MSG(extack, "too many allow-tags");
++		return -EINVAL;
++	}
++	if (!stringset_alloc(&exp->ex_allow_tags, count, GFP_KERNEL))
++		return -ENOMEM;
++
++	nla_for_each_nested_type(tag_attr, NFSD_A_SVC_EXPORT_ALLOW_TAGS,
++				 attr, rem) {
++		char *tag;
++
++		tag = nla_strdup(tag_attr, GFP_KERNEL);
++		if (!tag)
++			return -ENOMEM;
++		if (!stringset_add(&exp->ex_allow_tags, tag)) {
++			kfree(tag);
++			return -ENOMEM;
++		}
++	}
++	stringset_finalize(&exp->ex_allow_tags);
++
++	return 0;
++}
  
- struct module;
+ /**
+  * nfsd_nl_parse_one_export - parse one svc_export entry from a netlink message
+  * @cd: cache_detail for the svc_export cache
+  * @attr: nested attribute containing svc-export fields
++ * @extack: extended ACK for error reporting, or NULL
+  *
+  * Parses one svc-export entry from a netlink message and updates the
+  * cache. Mirrors the logic in svc_export_parse().
+@@ -844,16 +899,17 @@ static int check_export(const struct path *path, int *flags,
+  * Returns 0 on success or a negative errno.
+  */
+ static int nfsd_nl_parse_one_export(struct cache_detail *cd,
+-				    struct nlattr *attr)
++				    struct nlattr *attr,
++				    struct netlink_ext_ack *extack)
+ {
+-	struct nlattr *tb[NFSD_A_SVC_EXPORT_FSID + 1];
++	struct nlattr *tb[NFSD_A_SVC_EXPORT_ALLOW_TAGS + 1];
+ 	struct auth_domain *dom = NULL;
+ 	struct svc_export exp = {}, *expp;
+ 	struct nlattr *secinfo_attr;
+ 	struct timespec64 boot;
+ 	int err, rem;
  
-@@ -82,6 +83,7 @@ struct svc_xprt {
- 	const struct cred	*xpt_cred;
- 	struct rpc_xprt		*xpt_bc_xprt;	/* NFSv4.1 backchannel */
- 	struct rpc_xprt_switch	*xpt_bc_xps;	/* NFSv4.1 backchannel */
-+	struct stringset	xpt_handshake_tags;	/* TLS session tags */
+-	err = nla_parse_nested(tb, NFSD_A_SVC_EXPORT_FSID, attr,
++	err = nla_parse_nested(tb, NFSD_A_SVC_EXPORT_ALLOW_TAGS, attr,
+ 			       nfsd_svc_export_nl_policy, NULL);
+ 	if (err)
+ 		return err;
+@@ -994,6 +1050,20 @@ static int nfsd_nl_parse_one_export(struct cache_detail *cd,
+ 			}
+ 		}
+ 
++		/* allow-tags (multi-attr string) */
++		if (tb[NFSD_A_SVC_EXPORT_ALLOW_TAGS]) {
++			err = nfsd_nl_parse_allow_tags(&exp, attr, extack);
++			if (err)
++				goto out_uuid;
++		}
++
++		err = check_allow_tags(&exp);
++		if (err) {
++			NL_SET_ERR_MSG(extack,
++				       "allow-tags needs xprtsec=mtls only");
++			goto out_uuid;
++		}
++
+ 		err = check_export(&exp.ex_path, &exp.ex_flags,
+ 				   exp.ex_uuid);
+ 		if (err)
+@@ -1028,6 +1098,7 @@ static int nfsd_nl_parse_one_export(struct cache_detail *cd,
+ 	}
+ 
+ out_uuid:
++	stringset_destroy(&exp.ex_allow_tags);
+ 	kfree(exp.ex_uuid);
+ out_fslocs:
+ 	nfsd4_fslocs_free(&exp.ex_fslocs);
+@@ -1068,7 +1139,8 @@ int nfsd_nl_svc_export_set_reqs_doit(struct sk_buff *skb,
+ 
+ 	nlmsg_for_each_attr_type(attr, NFSD_A_SVC_EXPORT_REQS_REQUESTS,
+ 				 info->nlhdr, GENL_HDRLEN, rem) {
+-		ret = nfsd_nl_parse_one_export(cd, (struct nlattr *)attr);
++		ret = nfsd_nl_parse_one_export(cd, (struct nlattr *)attr,
++					       info->extack);
+ 		if (ret)
+ 			break;
+ 	}
+diff --git a/fs/nfsd/netlink.c b/fs/nfsd/netlink.c
+index 88a4a4ffcb7f..146c65575741 100644
+--- a/fs/nfsd/netlink.c
++++ b/fs/nfsd/netlink.c
+@@ -10,6 +10,7 @@
+ #include "netlink.h"
+ 
+ #include <uapi/linux/nfsd_netlink.h>
++#include <linux/handshake.h>
+ 
+ /* Common nested types */
+ const struct nla_policy nfsd_auth_flavor_nl_policy[NFSD_A_AUTH_FLAVOR_FLAGS + 1] = {
+@@ -41,7 +42,7 @@ const struct nla_policy nfsd_sock_nl_policy[NFSD_A_SOCK_TRANSPORT_NAME + 1] = {
+ 	[NFSD_A_SOCK_TRANSPORT_NAME] = { .type = NLA_NUL_STRING, },
  };
  
- /* flag bits for xpt_flags */
-@@ -101,7 +103,10 @@ enum {
- 	XPT_KILL_TEMP,		/* call xpo_kill_temp_xprt before closing */
- 	XPT_CONG_CTRL,		/* has congestion control */
- 	XPT_HANDSHAKE,		/* xprt requests a handshake */
--	XPT_TLS_SESSION,	/* transport-layer security established */
-+	XPT_TLS_SESSION,	/* transport-layer security established;
-+				 * also gates xpt_handshake_tags
-+				 * visibility and destruction
-+				 */
- 	XPT_PEER_AUTH,		/* peer has been authenticated */
- 	XPT_PEER_VALID,		/* peer has presented a filehandle that
- 				 * it has access to.  It is NOT counted
-diff --git a/net/sunrpc/Kconfig b/net/sunrpc/Kconfig
-index e7808e5714dc..5a7250b42a24 100644
---- a/net/sunrpc/Kconfig
-+++ b/net/sunrpc/Kconfig
-@@ -2,6 +2,7 @@
- config SUNRPC
- 	tristate
- 	depends on MULTIUSER
-+	select STRINGSET
+-const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_FSID + 1] = {
++const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_ALLOW_TAGS + 1] = {
+ 	[NFSD_A_SVC_EXPORT_SEQNO] = { .type = NLA_U64, },
+ 	[NFSD_A_SVC_EXPORT_CLIENT] = { .type = NLA_NUL_STRING, },
+ 	[NFSD_A_SVC_EXPORT_PATH] = { .type = NLA_NUL_STRING, },
+@@ -55,6 +56,7 @@ const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_FSID + 1] =
+ 	[NFSD_A_SVC_EXPORT_XPRTSEC] = NLA_POLICY_MASK(NLA_U32, 0x7),
+ 	[NFSD_A_SVC_EXPORT_FLAGS] = NLA_POLICY_MASK(NLA_U32, 0x3ffff),
+ 	[NFSD_A_SVC_EXPORT_FSID] = { .type = NLA_S32, },
++	[NFSD_A_SVC_EXPORT_ALLOW_TAGS] = { .type = NLA_STRING, .len = HANDSHAKE_SESSION_TAG_MAX_LEN, },
+ };
  
- config SUNRPC_GSS
- 	tristate
-diff --git a/net/sunrpc/svc_xprt.c b/net/sunrpc/svc_xprt.c
-index 08cfe8a31189..7a8cfc7c3d75 100644
---- a/net/sunrpc/svc_xprt.c
-+++ b/net/sunrpc/svc_xprt.c
-@@ -170,6 +170,8 @@ static void svc_xprt_free(struct kref *kref)
- 	struct svc_xprt *xprt =
- 		container_of(kref, struct svc_xprt, xpt_ref);
- 	struct module *owner = xprt->xpt_class->xcl_owner;
-+
-+	stringset_destroy(&xprt->xpt_handshake_tags);
- 	if (test_bit(XPT_CACHE_AUTH, &xprt->xpt_flags))
- 		svcauth_unix_info_release(xprt);
- 	put_cred(xprt->xpt_cred);
-@@ -190,9 +192,12 @@ void svc_xprt_put(struct svc_xprt *xprt)
- }
- EXPORT_SYMBOL_GPL(svc_xprt_put);
+ const struct nla_policy nfsd_version_nl_policy[NFSD_A_VERSION_ENABLED + 1] = {
+diff --git a/fs/nfsd/netlink.h b/fs/nfsd/netlink.h
+index 027e2953db26..098514e7d1bf 100644
+--- a/fs/nfsd/netlink.h
++++ b/fs/nfsd/netlink.h
+@@ -11,6 +11,7 @@
+ #include <net/genetlink.h>
  
--/*
-- * Called by transport drivers to initialize the transport independent
-- * portion of the transport instance.
-+/**
-+ * svc_xprt_init - initialize transport-independent fields of an xprt
-+ * @net: Network namespace
-+ * @xcl: Transport class
-+ * @xprt: Transport to be initialized
-+ * @serv: RPC service
-  */
- void svc_xprt_init(struct net *net, struct svc_xprt_class *xcl,
- 		   struct svc_xprt *xprt, struct svc_serv *serv)
-diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-index 1380d0946401..f5ed20e267b9 100644
---- a/net/sunrpc/svcauth_unix.c
-+++ b/net/sunrpc/svcauth_unix.c
-@@ -1100,7 +1100,8 @@ struct auth_ops svcauth_null = {
-  *
-  * Return values:
-  *   %SVC_OK: Both credential and verifier are valid
-- *   %SVC_DENIED: Credential or verifier is not valid
-+ *   %SVC_DENIED: Credential or verifier is not valid, or a TLS
-+ *                session already exists on this transport
-  *   %SVC_GARBAGE: Failed to decode credential or verifier
-  *   %SVC_CLOSE: Temporary failure
-  *
-@@ -1138,6 +1139,17 @@ svcauth_tls_accept(struct svc_rqst *rqstp)
- 		return SVC_DENIED;
- 	}
+ #include <uapi/linux/nfsd_netlink.h>
++#include <linux/handshake.h>
  
-+	/*
-+	 * AUTH_TLS initiates a handshake, and a second handshake
-+	 * would destroy xpt_handshake_tags while other workers read
-+	 * them. This test can pass before a concurrent handshake
-+	 * completes; svc_tcp_handshake() rechecks under XPT_BUSY.
-+	 */
-+	if (test_bit(XPT_TLS_SESSION, &xprt->xpt_flags)) {
-+		rqstp->rq_auth_stat = rpc_autherr_badcred;
-+		return SVC_DENIED;
-+	}
-+
- 	/* Signal that mapping to nobody uid/gid is required */
- 	cred->cr_uid = INVALID_UID;
- 	cred->cr_gid = INVALID_GID;
-diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-index f21522dd51f2..96a84b51328b 100644
---- a/net/sunrpc/svcsock.c
-+++ b/net/sunrpc/svcsock.c
-@@ -416,10 +416,10 @@ static void svc_tcp_kill_temp_xprt(struct svc_xprt *xprt)
-  * @peerid: serial number of key containing the remote peer's identity
-  * @tags: session tags assigned by the handshake agent
-  *
-- * If a security policy is specified as an export option, we don't
-- * have a specific export here to check. So we set a "TLS session
-- * is present" flag on the xprt and let an upper layer enforce local
-- * security policy.
-+ * No export is available here to check against a security policy
-+ * specified as an export option. The callback copies the session
-+ * tags, sets a "TLS session is present" flag on the xprt, and
-+ * leaves enforcement of local security policy to an upper layer.
-  */
- static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid,
- 				   const struct stringset *tags)
-@@ -428,9 +428,35 @@ static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid,
- 	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
+ /* Common nested types */
+ extern const struct nla_policy nfsd_auth_flavor_nl_policy[NFSD_A_AUTH_FLAVOR_FLAGS + 1];
+@@ -18,7 +19,7 @@ extern const struct nla_policy nfsd_expkey_nl_policy[NFSD_A_EXPKEY_PATH + 1];
+ extern const struct nla_policy nfsd_fslocation_nl_policy[NFSD_A_FSLOCATION_PATH + 1];
+ extern const struct nla_policy nfsd_fslocations_nl_policy[NFSD_A_FSLOCATIONS_LOCATION + 1];
+ extern const struct nla_policy nfsd_sock_nl_policy[NFSD_A_SOCK_TRANSPORT_NAME + 1];
+-extern const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_FSID + 1];
++extern const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_ALLOW_TAGS + 1];
+ extern const struct nla_policy nfsd_version_nl_policy[NFSD_A_VERSION_ENABLED + 1];
  
- 	if (!status) {
--		if (peerid != TLS_NO_PEERID)
--			set_bit(XPT_PEER_AUTH, &xprt->xpt_flags);
--		set_bit(XPT_TLS_SESSION, &xprt->xpt_flags);
-+		/*
-+		 * The tag copy can sleep. The xprt is pinned, and
-+		 * svc_tcp_handshake() waits for sk_handshake_done
-+		 * when it cannot cancel the handshake.
-+		 *
-+		 * XPT_TLS_SESSION left clear on copy failure makes
-+		 * svc_tcp_handshake() close the connection; a
-+		 * reconnect retries both the handshake and the copy.
-+		 */
-+		if (stringset_copy(&xprt->xpt_handshake_tags, tags, GFP_KERNEL)) {
-+			/*
-+			 * XPT_PEER_AUTH is set first so no reader
-+			 * observes XPT_TLS_SESSION without it:
-+			 * check_xprtsec_policy() would read that
-+			 * combination as anonymous TLS. The reverse
-+			 * is harmless; it reads as plaintext.
-+			 */
-+			if (peerid != TLS_NO_PEERID)
-+				set_bit(XPT_PEER_AUTH, &xprt->xpt_flags);
-+			/*
-+			 * Order the tag stores and XPT_PEER_AUTH
-+			 * before XPT_TLS_SESSION. Pairs with the
-+			 * reader's test_bit_acquire(XPT_TLS_SESSION).
-+			 */
-+			smp_wmb();
-+			set_bit(XPT_TLS_SESSION, &xprt->xpt_flags);
-+		} else {
-+			pr_warn_ratelimited("svc: failed to copy TLS session tags\n");
-+		}
- 	}
- 	clear_bit(XPT_HANDSHAKE, &xprt->xpt_flags);
- 	complete_all(&svsk->sk_handshake_done);
-@@ -441,6 +467,8 @@ static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid,
-  * svc_tcp_handshake - Perform a transport-layer security handshake
-  * @xprt: connected transport endpoint
-  *
-+ * The handshake request is declined if the transport already
-+ * carries a TLS session.
-  */
- static void svc_tcp_handshake(struct svc_xprt *xprt)
- {
-@@ -453,9 +481,21 @@ static void svc_tcp_handshake(struct svc_xprt *xprt)
- 	};
- 	int ret;
+ int nfsd_nl_rpc_status_get_dumpit(struct sk_buff *skb,
+diff --git a/include/uapi/linux/nfsd_netlink.h b/include/uapi/linux/nfsd_netlink.h
+index c125af0cc6a5..e4bd1fe69fff 100644
+--- a/include/uapi/linux/nfsd_netlink.h
++++ b/include/uapi/linux/nfsd_netlink.h
+@@ -185,6 +185,7 @@ enum {
+ 	NFSD_A_SVC_EXPORT_XPRTSEC,
+ 	NFSD_A_SVC_EXPORT_FLAGS,
+ 	NFSD_A_SVC_EXPORT_FSID,
++	NFSD_A_SVC_EXPORT_ALLOW_TAGS,
  
-+	/*
-+	 * svcauth_tls_accept()'s XPT_TLS_SESSION test can race a
-+	 * handshake that completes just after it; recheck under
-+	 * XPT_BUSY before destroying the saved tags.
-+	 */
-+	if (test_bit(XPT_TLS_SESSION, &xprt->xpt_flags)) {
-+		clear_bit(XPT_HANDSHAKE, &xprt->xpt_flags);
-+		set_bit(XPT_DATA, &xprt->xpt_flags);
-+		svc_xprt_enqueue(xprt);
-+		return;
-+	}
-+
- 	trace_svc_tls_upcall(xprt);
- 
--	clear_bit(XPT_TLS_SESSION, &xprt->xpt_flags);
-+	stringset_destroy(&xprt->xpt_handshake_tags);
- 	init_completion(&svsk->sk_handshake_done);
- 
- 	/* Pin the transport across the asynchronous handshake callback. */
-@@ -477,7 +517,8 @@ static void svc_tcp_handshake(struct svc_xprt *xprt)
- 			goto out_close;
- 		}
- 		/* Cancellation lost to handshake_complete(): the
--		 * callback is in flight and should finish quickly.
-+		 * callback is in flight. Its tag copy can sleep in
-+		 * the allocator before the completion fires.
- 		 */
- 		wait_for_completion(&svsk->sk_handshake_done);
- 	}
+ 	__NFSD_A_SVC_EXPORT_MAX,
+ 	NFSD_A_SVC_EXPORT_MAX = (__NFSD_A_SVC_EXPORT_MAX - 1)
+diff --git a/tools/net/ynl/Makefile.deps b/tools/net/ynl/Makefile.deps
+index f8850444d240..3a3fc10a77d6 100644
+--- a/tools/net/ynl/Makefile.deps
++++ b/tools/net/ynl/Makefile.deps
+@@ -33,7 +33,8 @@ CFLAGS_netdev:=$(call get_hdr_inc,_LINUX_NETDEV_H,netdev.h)
+ CFLAGS_nl80211:=$(call get_hdr_inc,__LINUX_NL802121_H,nl80211.h)
+ CFLAGS_nlctrl:=$(call get_hdr_inc,__LINUX_GENERIC_NETLINK_H,genetlink.h) \
+ 	$(call get_hdr_inc,__LINUX_NETLINK_H,netlink.h)
+-CFLAGS_nfsd:=$(call get_hdr_inc,_LINUX_NFSD_NETLINK_H,nfsd_netlink.h)
++CFLAGS_nfsd:=$(call get_hdr_inc,_LINUX_NFSD_NETLINK_H,nfsd_netlink.h) \
++	$(call get_hdr_inc,_LINUX_HANDSHAKE_H,handshake.h)
+ CFLAGS_ovpn:=$(call get_hdr_inc,_LINUX_OVPN_H,ovpn.h)
+ CFLAGS_ovs_datapath:=$(call get_hdr_inc,__LINUX_OPENVSWITCH_H,openvswitch.h)
+ CFLAGS_ovs_flow:=$(call get_hdr_inc,__LINUX_OPENVSWITCH_H,openvswitch.h)
 
 -- 
 2.56.0
