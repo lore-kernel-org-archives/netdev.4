@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007806;
-	b=sQsAh+SqIGblaHZjqCu07a2GR+N+p3UEJMfF+ieIW8frAxi4asB5329LuyZjTlhWTNUb
-	 bn87hDst9Ea7xineAm6/DxY/LWN2aXzM9zrI9QP/qQWrrAdTnsyjWvl7q7l/2qFFoe5xV
-	 6AWNclqA2DQlVWp/SPF2V+tE2hVWGUt9N0ksq90xKwkhlCns4vlNRXqvnPep9pewXNZ4l
-	 mYqtzDd4Ws+zLms/KSJA/ouEuWDB3/FG0Rz/V/aicI6olIuZD5NwmQZlP8Fjea9r9O0j6
-	 LacR7klNZ4ez/2xeXsYsHSeC4N1aGgTR7gFGe+PA2c9Yf/Mqu7/9JTji6WD2bJGlWyg==
+	t=1797008407;
+	b=E1li2bHPZL0HaWdU9AE6TBiboAgI+3pqxl5DE/kbwnIERriVqtxmMZhte7mdpReWKQvS
+	 YHqk42gUEpo0OoDORGfKMNB64h0pJHuREbFQQiWZe/YH5V7ReGddNaxy2D4KLUTQR7u4k
+	 IQk/enuQ3Bb7bALvErkuFisRIaCcn4WclNcv3xaILRseV09aDPyW2IJcHZ9STmT+VFOc7
+	 tgCD4j7obrP3o3V23r2vokRup7X9TgHT+5LQq8IboUHjvihGSuTdr/FUomKhtMl4RzzPH
+	 9lJXhONiezHrr4VrRS3/PXCw6KXfBWS5CBThYtueL8vIVlNOHp1AhpDyZsvycT/j8Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008407;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=cn6jnCaItA1GhYi3KwPKlqx4MMIHmfSfT6Z7bxXNbGw=;
-	b=gDO+LJYShMvUfn/Dtn2SeoAPUFILzn8b8dZUFSS5/Tf84y1Fi4ejNX6AIeiKaZSIrK08
-	 MXhbLs4ALQvs2BRTbIqXfV8vG2qEUZemsmGb5T5fQIKuJGNCtYrcl3Yjhosn70EEzirVT
-	 7CUUeqgZwiaW95CvohlTZpbCSurW31CfCL7Cuc+SB7ODc5wuZUYaQMDkYM5uYrfzKw7Ec
-	 riGp1ZNtVnnR5lIZ4EaAIMrSTHrxOw7K3noMiAd0kPopPiJKxGdXyzYNnMz2llmQ3Fl+j
-	 AUAOKYbqkWAohvH6S+52+AN75GwNKaG6d5yIt35x2IOkCAQwwXni3+xZUn84CNwE0FQ==
+	bh=pz3DMKdJAPGNIMt20+RLl/DLZRA54fWHhMsuVU8BdgU=;
+	b=D+T2eRhlmgxKrL1U0/Y+ftgxspq3I+JomLRhhO96qDWCN8cAcg3S/OHDVGqvIh3z004M
+	 iKggTCsJTQHf01pj13kS+LFhFPK8zS1SA/7cx4BYe0o7c+89rYpFaABgD4KYoptBZEfr1
+	 Ro1u/v0LrYWt6l51lmaOsmgU3Lcn/qd/cLeNmiWrosKXZ5cWWWj1/VDRikJpj10TEzE38
+	 rC7QVryu/11p3yZgHtUsZny1zyNmoeDyUaMwiiqDp9OBNcA8+jsX10eD8H0A+Mmy0REZg
+	 1Cfc2+0ut7HsUY6U8BoZhx0uz13cZ9I6XYTFZw2G7daS5bnPgtg/Q7rjUDpCxJ6OoGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dx+FRIgm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZX+ww4e4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FAB606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 16:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEFC606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dx+FRIgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E55121F01562;
-	Fri, 11 Dec 2026 16:50:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZX+ww4e4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4EB1F01562;
+	Fri, 11 Dec 2026 17:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007806;
-	bh=cn6jnCaItA1GhYi3KwPKlqx4MMIHmfSfT6Z7bxXNbGw=;
+	s=k20260515; t=1797008406;
+	bh=pz3DMKdJAPGNIMt20+RLl/DLZRA54fWHhMsuVU8BdgU=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Dx+FRIgm4KYM2kr3CMW+p8R7WYSzFww6F8v8dkC+1VdjLxMVRhdS9uDddIh+KNHZf
-	 FXzqxnpJPZ9QBWuAH+TpkrLlnHDl0CHXZCDF1dsyzXvL555XvPyrMVhtBywJTxhAOO
-	 o8JlfEkAKUfAtlYZkR27slrR3tzm+jHUPiIPp5F8+EmYCbJx0CJeS7r3xGE4DHeA7C
-	 toh9MiyoWHJ4cn9HcJcNaac/v4jsRYVRrlnqLgW0VGiXNKpBH0HWQ1jpguRxKI6zvr
-	 e1I3xO0XSFIOfRjjRztIgKOy/zGJyRnER7j4Jaf/omCgx+qlxYGV0exy9JwQ4JEhZ8
-	 kwzY9H1/XKImw==
+	b=ZX+ww4e4Xfk0P/AbpakleWjYp9TyHTo3bQ5NuK24IXTq4rDbKuvgNLHsQDKjoaxpH
+	 3FXb3Biyo6O9JQxq/WnzrwgVZoeIZ/rR2SdAjoe9HWD+B0zsDO5P5Wo861mRVfNs2q
+	 +gOhdz/7eBBdjbi0QfVzphMxl2X3B3nZGUEHQalZAzzAJXUG7wVe8M/Z8dDyZgowLV
+	 PKPsyQo1i4gxUBrNDv/A1WskzkrjxFmCCz7tzMrp+IDmjuzs5gN1bVMz92M2Vde+ti
+	 9UWy2hHqd9+DcJ6p8+JbCu45F8VDpdQZLDeDHLkYpE0ddBtNO6+/UngsbM3h6g88iW
+	 lJeg4uXBq6o6w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C98391B056;
-	Fri, 11 Dec 2026 16:50:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AE4391B06D;
+	Fri, 11 Dec 2026 17:00:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] tools: ynl-gen: share the policy of ops that
- take
- the same attributes
+Subject: Re: [PATCH net v2 0/2] macvlan,
+ macsec: fix double free of conntrack extensions by clones
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179700780441.806382.9526611772707777334.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 16:50:04 +0000
-References: <20261206230505.628389-1-julius@bairaktaris.de>
-In-Reply-To: <20261206230505.628389-1-julius@bairaktaris.de>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- donald.hunter@gmail.com, jiri@resnulli.us, daniel.zahka@gmail.com,
- riana.tauro@intel.com, rodrigo.vivi@intel.com,
- aravind.iddamsetty@linux.intel.com, raag.jadav@intel.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, willemb@google.com,
- dri-devel@lists.freedesktop.org
+ <179700840539.813869.3787247674649564501.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 17:00:05 +0000
+References: <20261204152345.9806-1-juanagusnicco@gmail.com>
+In-Reply-To: <20261204152345.9806-1-juanagusnicco@gmail.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Cc: sd@queasysnail.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, kyuwon.cho@skku.edu, cratiu@nvidia.com,
+ haseebulhaq55@gmail.com, michael-dev@fami-braun.de,
+ hannes@stressinduktion.org, mstarovo@pm.me, irusskikh@marvell.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Paolo Abeni <pabeni@redhat.com>:
 
-On Mon,  7 Dec 2026 00:05:05 +0100 you wrote:
-> With split policies every op gets a policy array of its own, sized up to
-> the highest attribute the op takes. Every devlink op accepts
-> DEVLINK_ATTR_INDEX, the third to last attribute of the set, so each of
-> the 71 devlink op policies is an array of at least 185 entries, and
-> net/devlink/netlink_gen.o carries 220 kB of read-only data, most of it
-> zeros.
+On Fri,  4 Dec 2026 10:23:43 -0500 you wrote:
+> macvlan in source mode and macsec both have a double free of a
+> conntrack extension area. Each hands its own device a clone of a
+> received frame that keeps the original's conntrack entry, which is
+> still unconfirmed if tc act_ct attached it at the lower device's
+> ingress, or if the lower device is a bridge and conntrack ran on the
+> bridge for a frame to the host. When the clone and the original reach
+> nftables on different CPUs, both reallocate that entry's extension area
+> and the old area is freed twice.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] tools: ynl-gen: share the policy of ops that take the same attributes
-    https://git.kernel.org/netdev/net/c/936040a7930a
+  - [net,v2,1/2] macvlan: drop the conntrack entry of source-mode clones to fix a double free
+    https://git.kernel.org/netdev/net/c/3b06e1686f15
+  - [net,v2,2/2] macsec: drop the conntrack entry of delivered clones to fix a double free
+    https://git.kernel.org/netdev/net/c/81da8512a8c6
 
 You are awesome, thank you!
 -- 
