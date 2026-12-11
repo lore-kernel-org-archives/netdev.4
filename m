@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015411;
-	b=bEj6JY0/Sd7vH8XALR484uPv4vpA234cM1K92ovNcBU9Ad0q7+Pok5Hmr70tSWSuVM0N
-	 5tWfCQ9oyqoXHZ64yq6NH1O8aE4FxDPe4TMI6TOLLcjnADTjwab5Gf0aGaOUeeiwz1OJK
-	 5H3uAPdbMwVc9eYda5Nir6lOPkEJJwwD4LbkSaoGjnbjeCDxJD+3YtB6QfbMBgHxrp/DE
-	 ylnItt889F3S8QcD1GFrWi3T6vRZDGi4wYjgz0AMBBvyEP9BdejpjDbxUOTg9GC+hOtOD
-	 f4JRoK9Kdc9/fjqmyhny51ZE3Iw6bM8Pe4Vf/aNK9CKioIUBWU/yP0jK9mZk5+rJmBw==
+	t=1797015419;
+	b=IVp6ajikIJyhGPUtCNGA70VJxBGIfOKJTSLDpe6S+RmHUyMj8MhA/x40UFFXQ5itplZo
+	 +EAb6cNZHrZlp8yLuJ0OYSt5CcCsZOW5d9gk3anQkKxgmGWZi0GrZ71OfymRA24tixNVh
+	 fCHgObDgEeyooM0m1O6k6l2lAYPmh8IMVu9Yq8Ryn28u4Z7YdgjGuvc1pEw6S4X4wMvFM
+	 zS7cmVtcBiNHl/5bHgy17Luf1YFbtvPb//tGZLCLQZTwha6H7pV8n8+6/zzZElI4Sz2ND
+	 QRoLe49qHvjo6KGCSGdB0YSps6Eytnx+4mhJGUq0a9cVrYEDpQ/qofjVSxpkPs4Vcbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FxmREItYZi0PMB1Zn6TqQSw04eQTgIOKBRZiQ3G9kl0=;
-	b=5fIlu5ytixN3sz76jURPNRh/S3LFUnfjUJG7hWwKRySPiLUVlWY2GDoIe3j4ctASSyQt
-	 1AxzK7UcJpAY9cPDdOb12VfOUmRqgvpftD/J0nLuffGmswcfyuUrnOBoA7rcY52zO9Hbm
-	 ghqR8Tm9WAu/Jg+o8Fe0YC8YsNDKMTnJSfnRStyflyy1ckGVfjR0SBX67KA17ukFeoUm7
-	 feWYDNp1ytE7r53TNLsxBRqUGRmhMVHBD3HAoFYZPf6ccaMvNzraaktvHTOwrlVR9xTOX
-	 j8zkoA5ZgkfUtiAuuEvKhibakNBs5Igz419L650mV6oYf3Tr6CYsm14Uj9zFIMzVR7Q==
+	bh=+VnDswkREPklBXrtYEmb6Ek2Z4ucJ/ApdoqWvwdTJQw=;
+	b=s4Mq450moGwlOWwPwRLdbk3phZ1RqQm+D4eOkw4phciJnOC9vaCTgkojznhaQUO28IC3
+	 sYb12WkdPcEQMi8eTWxRlfgTJqVIpD3E6zjKZx+lTXAznhDQIZAZde3KpeEeaoV653oDK
+	 mzUIlmelxHFtVEZ9yVNymTFWo0MZTUDNY1IKniDI9o2G4fav43If137zzvckdYTfgZWww
+	 hRTX+gRm1XbItyEWX6kk9NZiYVlWxJHuZCmawikMTVX2K3ZbDC9qh0/obvvKMowaLoXkO
+	 xH8LUWaUGo08lifMTGzNYHJswisx01hE8VAiR2YGCNY/Lkc/HIhQLBkI/HsTQkI39lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgdASOSN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0vE95Ec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953E1606A33C;
-	Fri, 11 Dec 2026 18:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8700B606A31A;
+	Fri, 11 Dec 2026 18:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgdASOSN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F121F0156F;
-	Fri, 11 Dec 2026 18:56:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0vE95Ec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3428C1F01563;
+	Fri, 11 Dec 2026 18:56:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015411;
-	bh=FxmREItYZi0PMB1Zn6TqQSw04eQTgIOKBRZiQ3G9kl0=;
+	s=k20260515; t=1797015419;
+	bh=+VnDswkREPklBXrtYEmb6Ek2Z4ucJ/ApdoqWvwdTJQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UgdASOSN3Ng4tivGtHo6+hYG05bXh6h2Iy708jUj/mgo+uMSQS1CVcAE1+XaTQoxj
-	 3qnXUIB9esnQlCB4qlEKFminVzqxpVHMmmtSs3PJfErG1OvbTBqtSTnmfk18aywHIG
-	 8UIcToDb07PkwgbCqj/ntiVnqPJuxW5ZM7FY2P8Gg2ALXfOrSVYsTwqUwrhChIcCx8
-	 couWWGtGCEDYG9HcggKwsHQx1xWh1Qrps5e/dALTmsj/7Tr/z35Pi7F38jC2r7yfO3
-	 GRCgjz3svKn8gEfJAV+mcOU19UvFD05NPpC5Ylr/gItdUdm1g3G7Nmy1TJv+RiB04D
-	 06bpx2lVyefSw==
+	b=a0vE95EcnrNk6rVRDLLtT0fmusE++5GID3FKOKp6QNSRnb0CTyx+CPT+1ur4q9c8c
+	 H3fIJAv3fIgGjHVsdf0rqxBEO8PgrcporhY6QUQP3lsX8NyhhMpPEPamrQGsfDcWEm
+	 NKhIJVXOObwxn9XNUk5jJRLus5PDTGjwH5LofVkF5Tad4v2SML520F3k6Jla3Z5slD
+	 BYR1BjsRAJCJVnDV/MsEKviw3Bpee/de/LKc7QCHop1uGkFXtRFjkY9RG4pIEQkVei
+	 FWD8Mo/GeQ5SLAXF0gyHmJ2p2RZA0pefowNY6CYv4d1siNu9YsZ29OU3BjrByudOF6
+	 W3w2cl2fvbicg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	FAN YE <fy15309206903@gmail.com>,
-	David Sterba <dsterba@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	linux-btrfs@vger.kernel.org,
-	David Laight <david.laight.linux@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jon Maloy <jmaloy@redhat.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Allison Henderson <achender@kernel.org>,
 	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net,
+	rds-devel@oss.oracle.com,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
-Date: Fri, 11 Dec 2026 13:56:22 -0500
-Message-ID: <2026-12-11-1-daily-reply-0008@kernel.org>
+Subject: Re: [PATCH 6.6.y] net: skbuff: do not leave stale header offsets after pskb_carve()
+Date: Fri, 11 Dec 2026 13:56:29 -0500
+Message-ID: <2026-12-11-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
-References: <20261211-btrfs-tipc-61b-v1-0-e04d65f24c25@certik.com>
+In-Reply-To: <20261211-skb-carve-66-v1-1-9e5ee44e84b6@certik.com>
+References: <20261211-skb-carve-66-v1-1-9e5ee44e84b6@certik.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,13 +66,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> 1. btrfs: zstd: fix lost wakeup when waiting for a workspace
->    (CVE-2026-98079), adapted to the global zstd workspace manager
->    used by 6.1.y.
-> 2. tipc: Dont send random pad bytes in RESET/ACTIVATE messages
->    (CVE-2026-98097), adapted to the three-argument strscpy().
+> [PATCH 6.6.y] net: skbuff: do not leave stale header offsets after pskb_carve()
+>
+> commit a5117e1eccac6ee3bd4aed7cacf8ebcb6b3eb309 upstream.
 
-Queued the series for 6.1, thanks.
+Queued for 6.6, thanks.
 
 -- 
 Thanks,
