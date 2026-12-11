@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796968826;
-	b=pBNy8GL2FwsR9tTOmHi7lkqjOHRO40Ha7faQUHL0Fn7Xpjv+Xurlfpc5c5TlvcDTaMBs
-	 rihpXz5kYnjz4lg/f4lIbScqYGjeLa1tFnKkytg0GUx+XV1wm37kuOm5xpdOhzH/hEob5
-	 QIbFbjVXDdhPlVVkwHVdPFjMHyBCGiW/+V4DSC+JZ6gi+KnGgyIg2rQ56M9o0jkSHkRcb
-	 IM6UPWXJT/pITk8chKzOfMFgK96tEVrA1KY01NE1WWlv/08Sqcs6+4j9C80/1AGmALndu
-	 QOMh2LZj9tDALddYoee+9d6mS3BAOPLrG03QIhZhS1ZDQxThpGbJba5KKPawox3pODw==
+	t=1796969256;
+	b=H/wZWQfzqur9LbposQnroPPvoPJAL0l/7PTbwjTAffXmKFZsIpiqMy2HUThbbybf/Rpz
+	 0PD/KR9d1U2X1W3LmZcRFg62p5K7PxOxHO4hRucLPEyTvxc43s1A/b0Fx5iV+I6IHuH5t
+	 NtRu0JZ421ZZEwh0oIKB/AUetuGl921bdzmQrhYfrCpuV6m6po7G4MR9cZIczt9T/BEro
+	 wh3Taf8IiZB7CWs9diwINpddxVNHMwCXLu9JwWMsIzt8ylwvo5Cze+WFpoXWrC0eoI9Yz
+	 GkAhx+YDnfZ7L2E8TEHq2oQ0Q97nnKY+HsAvZWoLebxQRME/A4GM/LxUkKVV9UIC/9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=UAmQnbOF25Rq4gFJsLn5RCmIp/yrHnfoPxUY8VYSDfI=;
-	b=ZV5hknj0SHOz3AZ8MEA8MPRSgmOhOJ4Cc4JZL1PcdMZw0GcQs34mx3PdLcRE8f7q8d4I
-	 9SAFPD2tpNOVgtvtgeQxdyAK7JECFoAYOzX9G2X3ZhX0Oqke5zkDLpBxc9hlDcDQa2Whp
-	 ocpnysaElbCx7XKinhPJL4P4l3Yv8pR14zb6PRMZKxO0UdKBP0axvv9QKWWqqehIkU6hC
-	 W5xQmI1i58MKTva1H4NML79B+8S0z4aokP4ExoqKTR2jI9g3icAlVz3WI+cl5GZJ9ILH7
-	 ePoKlSIsyHD6hP+kZn3C4QDnncdYYp735JhrB2RMvWmJEyAKn78FHLFUG1ib2Co38HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969256;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=aMR6BwtfWlM3EHR6S/EO2GMXnhNFaCkNDod4YxB9DVU=;
+	b=PRq4y06cQXKwHYMvlgnGwHpnVOoTuu0uaLfqUuMDMOz2tc27UxcOS6kQ0F6YHVhsxdCB
+	 yDDTyPxxd6bLfNMiMPM2Z9c9cMyRo1cRP++yyhGY2tK02B1kuKVKuzcaKIV2XhJyRbvRI
+	 YC+iZ4n6ypIU4Piy0sMaOikyfKY1hfXtSqH5/+8J1Sg0kaVF5o+87xWPaJL8eYCprrVGk
+	 c9yaFxiMMUhrqgkBCdHMJ2rvd4iIIZ5Rm1AN1SMhXS8weEOoID9YqN7LzPeQzZcotrMoE
+	 kt+pWtWnJ9a0W7TzIbKvjXfLPWKK0HlVT+ODgUNTamb0PgBsesJUplA+lbWCjDqUa7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MsieX5vn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QJ/0r1Fg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039C9606A330;
+	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ/0r1Fg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796969255;
+	b=qdLM8n8+SUnBiqC7bcpXGu2x2TeZYTqrqmBzhJRokA9OaryLtDhF8eNciReH9u9/8j7K
+	 RhnKW0S6FdVV3y7jFD5LBsxGuO3QG2m7eHUurSRsNzH3N2RjINRxi2s8a+1YogSjRY5MR
+	 3JcKAYVHnWZ5VdQMDS1gvhfjaXh5Us33ekI9fop6wunlqvG5aStqJS62zpG7gVpt7F20j
+	 eNqQJfTgjjtMIQvqtkDycxleVlqbHZd9ukz/qnW+Nw3SJHdp3znlLcD860iPb7+bJQZvQ
+	 GDmlpKCEEoINIg7JpWoZtpjjea0fgndSFNR3ACGdoefmk/mfx9Cb8+Qw5qBJr8mOqjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796969255;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=aMR6BwtfWlM3EHR6S/EO2GMXnhNFaCkNDod4YxB9DVU=;
+	b=GTl5eKto/Y8kz40mmA1FFObeTqtDsuwIKi2wilsKmdP91zDLjRtPMMnlzkcqtLNF7NYS
+	 nbdAHuM8O7I6PvEQO8Y0Vf9LPlQILVhnfIvIWQoOpW44WPNniITITl/YnvDkLS7R6/0/p
+	 qh8lh2OyoNdDDTbpKWwKxlE+FHj2rAtKKpenZft4dtp3UddRyAOqRu7vipUmKxb7IglxB
+	 RRfkxiX/ulMnQqvBydUDP3IbRX2mUFmpNCMmoVu1rPLdvzf8Y9GYgkf9ze5bpvOK9rb5a
+	 iuGSBJ45EUufpduG7XeCxy67JIl8Vnos4Ijm8xKwJ/35qlQ7U+TkomA7tGDj4Ssy3wA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7618606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7618606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MsieX5vn
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so4809a12.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 22:00:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796968824; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XbQU38vyACkjfROWPrZpLBOA6GoPAf3Z4W30Bo13RJFXFBM42iaLWdjSmMDDuLLfGq
-         WluEyi5eWskwtZUCUtfVUa1pKFjsway/to+ycovsSG+E2K+HTZd+I0SCTVkugSk3t7tq
-         IdXZgukCTePGJ/xQt8OCu+sTD9aWsKmXWQE0OeUE/hdjWIREpXlbfhkMqWeOsVLDbbit
-         CZ2y79wYBva3iHHGIUl5ztGPSiARBA0GQ2klSu8c2g2/kbiJTWcNmPrpudpe/v/dQbl1
-         wERUPV4aTiuIlACxAHcQ7+2ug3JCGSeW5Q9R9mtqnzW8NoAyUNVX9nswjc0KWGY7m7mj
-         FhCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=UAmQnbOF25Rq4gFJsLn5RCmIp/yrHnfoPxUY8VYSDfI=;
-        fh=CqiGJN84/QEBveFE3/zouDJDf9L9T0IRcAwsdE4L/xQ=;
-        b=JzYuj0E35e+xnUhWNIkvXQOZul/bIgEHjdf0kI+6+cQyPaTjyEuD9QaLLrFEzgRm/r
-         fKrDNTCyYNr+7v/ox9SaZak+8ur5WEq7/8MPkZqNp0aj3OIahb3Aruov6SDJX0ApNaWY
-         fmG5JO3m135u/lsGhuqXIJcufxgWG7LQcVDlC1sHhUlL0SBXSeHHySECJJE/5MQrwbKm
-         mFqAoI1whtFUKBkqcWdRA1UNoF/3UFFy+/6kQgDfyj1HbWTRqBKv6Yav37TZFFkKYVbh
-         /U1Yd2YMwO8HKtkJHTcIzFveGF86bRpSdI/ccFm8djgil2AL4T1rmwYH6MqY5ETn+4Dh
-         DASA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796968824; x=1797573624; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UAmQnbOF25Rq4gFJsLn5RCmIp/yrHnfoPxUY8VYSDfI=;
-        b=MsieX5vnlR9rUBTMRH4pRpCpIZXfADeF2//bWEjAlBNopWTD2oI8uZy47cHfgtLQzg
-         8d4XuOLtY5HR+ifowKcqSiWPStJQDNGnfiEhuIa8QXkQGDi1kAPcRsqX0KXIfEoijt6d
-         WmJeo3U/zVNsv39ll8S5OCs7gyr6WRrLJtKAp3hE8EoVK6I8DdB3qx75l2m91hPJ+txZ
-         CDfEck3W10NWnQ4fX78nqPCt0Ku3nJr8OIUgBCHuHsQ0Waa9737zEB512fB3+VRxDQSA
-         a9qjtttJo88S6akYXT+74YP9axowupWFd4M7Ct0w2hnyuid/10A5zsEzBDnOa83W8+hT
-         Bz7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796968824; x=1797573624;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UAmQnbOF25Rq4gFJsLn5RCmIp/yrHnfoPxUY8VYSDfI=;
-        b=mcGpJhkh3OYEa0+Ly+9urB6evVTyu0z0gsunOFww8VLFy6RAlFvNLlA7+3xXNYQmLU
-         ZLokip2H8uFNRkJ8DufvSMQdUxKZtQJmsq7O+KFtHEuIXUD0ie58L3AUskbUSMg/Ivov
-         xEKh2gAd8VrVabRxEjg2wljGP5isBg7mk3672SaLCNKQMbE1eQtOnGNcXpQ54oN48AUH
-         3nngylZRbT/Hf0o5MD/uShrT6wFocFLk1124xs+cRRW+jakcHYjDzvyf8SgR2D/B34C/
-         wB9Rsy7D9h6UfMWV+dD1pSm1/sI/3Q84GwS0Wnym2D8PeLt6pUOJHgciCwk8/45OGxDe
-         BpOA==
-X-Gm-Message-State: AB4q+uEnNkDLG4w4sK9HKlLT/iCubqxMsb3WI3jooa6uMaBJ9G0mEpvi
-	VRXR9yIz3u0snMOaEXNaDkbHHNrppm8F4MWCQ5gCfoAjZszjkunh2yXoL6EA3nJbyUTqa0kN8SZ
-	9KsnTkeA34MnmFSkBhpa2MzdNBgphdT7nmufSWOrG
-X-Gm-Gg: AZFdTZeoX0BWsainXM0tMXVMXK4pA2jty2SBK+68W+LF6PRJzYRrA+gcd5EHz346VvV
-	lpaWb9yDW3QE/+gYXNQWM8P1R9rkPj8hk+T7RS0Vqt1qRjlMbgBd8xY6GCsiBykXre9VTewj5iD
-	8jMryZ3thxu/kLtfZX+8vkR89lPruFVe6La04io2GBBOZa7RIuexGuT+xapO+vlB5u9clQqpJDT
-	tNWwtyrpSgUMrCNy8M6O0Qxdm9Vvki/Vb/Z1o5dGubQie1/X+P5Gfeh4y3Q7tEWPtdcgnQvRJqH
-	t3YVWYwgFBPV91Wc8VYDmgt5l5rT+M1u+uLmi0eCtaoB+F90O3R6Eyznk+uLXxCe1bESCguSmnt
-	JVfMcHn79jLgwYefX08r7y2vN+r6KXHt6aZeNBoUmsbPHdOl7F7zWXfbCNWRrernk+Ng80Z2N5c
-	5sMchcEW85GiI5VbP1Ig==
-X-Received: by 2002:a05:6402:cc02:b0:6c1:ea17:60f1 with SMTP id
- 4fb4d7f45d1cf-6c22f24a571mr2646a12.17.1796968823585; Thu, 10 Dec 2026
- 22:00:23 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4E6881F00A10;
+	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796969255;
+	bh=aMR6BwtfWlM3EHR6S/EO2GMXnhNFaCkNDod4YxB9DVU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QJ/0r1Fgy2whWD6Ly9pxqqUOfh/iWS+Ohq3FQSs2ElBaHNU+mSwWENHUhFsalVqcj
+	 8rMm7T64FSvq1eiPljEHi6uRjmRdLKcKqHKgLVdz/gtS2x0P+FUPf6Qo3vF7KQc7yA
+	 hA6sf2oQTcrF7djqZr/6DCv9ScjQoPZW7S+g0oNjQJe+ysWMeHcqjcMIdoD8lZLB1E
+	 tRdA+q2+Y89OSA/LU3MshuJRnwr2dZIBRObh2LtF/CMRpJk/oRsy3UiD6XJRIXVXiz
+	 cZgc7XiV6WbOxHE2vANpphhsYzd2irVRyeTPpvBWbnq030/FbBGcWiAy8faih+sJzk
+	 N4lMc77nXUJHw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CA7B752533;
+	Fri, 11 Dec 2026 06:07:34 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 11 Dec 2026 05:46:04 +0000
+Subject: [PATCH 6.12.y 1/5] net: ipv4: Fix UDP length overflow with PMTU
+ discover and big MTU
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,47 +83,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796769075.git.tavip@google.com> <f38ba057d5684bed667334d5880835d9f1335ad3.1796769075.git.tavip@google.com>
- <CAHS8izNJY6_Z1XNc1+FYZZ2goNj7Vo1XA-EZREGS8tD1phbc0A@mail.gmail.com>
-In-Reply-To: <CAHS8izNJY6_Z1XNc1+FYZZ2goNj7Vo1XA-EZREGS8tD1phbc0A@mail.gmail.com>
-From: Octavian Purdila <tavip@google.com>
-Date: Thu, 10 Dec 2026 22:00:10 -0800
-X-Gm-Features: Aa3M54qGys5NgD4nU1JNNRCAIR38lpNjBbLVh2RCNFKNWPMnAR8yjoWbp0NsnLQ
-Message-ID: <CAGWr4cQiKyZDzQaOR7epjyWUzSbxEZ3sNUXWAc+C50P7-6cnJg@mail.gmail.com>
-Subject: Re: [PATCH net v3 5/8] net: skbuff, skmsg, strparser: reject
- unreadable frags
-To: Mina Almasry <almasrymina@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Narcisa Vasile <narcisav.kernel@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
-	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
-	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-net-612-v1-1-e8e468317c58@certik.com>
+References: <20261211-net-612-v1-0-e8e468317c58@certik.com>
+In-Reply-To: <20261211-net-612-v1-0-e8e468317c58@certik.com>
+To: stable@vger.kernel.org
+Cc: Alice Mikityanska <alice@isovalent.com>, 
+ Andrea Mayer <andrea.mayer@uniroma2.it>, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Roopa Prabhu <roopa@nvidia.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>, 
+ Jozsef Kadlecsik <kadlec@netfilter.org>, Eric Dumazet <edumazet@google.com>, 
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, 
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, 
+ coreteam@netfilter.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=2730;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=cy+eegFt4fcekqoXmdhAMfTnuqYm6gy14wgfjyQMxIM=;
+ b=rPwQ330WpqFXd2KjH/ij8SqLMs3nbfHWI3bn8xm+2/KPIAnn/Ka1d0ESurvKkCwWzOpgoU/he
+ h9O3GkuETbGBcm21otjazCaxpIVwNC2sTZPPhQxqPVY+QajHKZr3RUl
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-On Thu, Dec 10, 2026 at 12:52 PM Mina Almasry <almasrymina@google.com> wrote:
->
-> AFAICT we need to design something here. AFAIU, if readability varies
-> between skb and skb->frag_list member, that means that flow steering
-> was reconfigured mid-skb? If so, we could call that an invalid use
-> case, and drop ip frags such that skb->unreadable represents all the
-> skbs in skb->frag_list. That's one design. We could think of others,
-> but I don't think we can walk all of skb->frag_list like this
-> everytime we need to check readability.
+From: Alice Mikityanska <alice@isovalent.com>
 
-I agree, a single skb->unreadable invariant for the whole skb->frag_list
-seems like a clean design.
+commit b83641e0ab8b20eefcc4cdc5a059f897375291a2 upstream.
 
-Dropping mismatched IP fragments in inet_frag_queue_insert() (4/8) and
-rejecting mismatched appends in strp_recv() keeps skb->unreadable
-uniform across frag_list, so skb_send_sock_readable() goes away
-completely and __skb_send_sock() simplifies to:
+This commit bounds cork->base.fragsize to IP_MAX_MTU to avoid a
+possible overflow of UDP length that triggers a WARN in
+udp_set_len_short when setsockopt IP_MTU_DISCOVER is set to
+IP_PMTUDISC_PROBE, and a large packet is sent over a netdev with an
+unusually large MTU.
 
-    if (unlikely(!skb_frags_readable(skb)) && offset + len > skb_headlen(skb))
-        return -EFAULT;
+Steps to reproduce:
 
-I'll update v4 with this.
+1. Set device MTU bigger than IP_MAX_MTU + 20. cork->base.fragsize will
+   be set to that MTU in ip_setup_cork.
+2. Set IP_MTU_DISCOVER to IP_PMTUDISC_PROBE. It lets maxnonfragsize be
+   set to device MTU (cork->fragsize) in __ip_append_data, rather than
+   to IP_MAX_MTU.
+3. Send 65528 bytes of payload (+8 bytes of UDP header, +20 bytes of
+   IPv4 header). Device MTU allows it (it's only one byte bigger than
+   IP_MAX_MTU + IPv4 header, and the device MTU is bigger than that).
+4. The UDP length in the built packet is 65536, which overflows the
+   16-bit length field and triggers the WARN in udp_set_len_short.
+
+Note: IP_PMTUDISC_DO with IPv4 is safe, because ip_dst_mtu_maybe_forward
+always clamps at IP_MAX_MTU, unlike ip6_dst_mtu_maybe_forward.
+
+The Fixes tag points at the first commit where I could reproduce the
+overflow with IPv4 and IP_PMTUDISC_PROBE.
+
+Fixes: daba287b299e ("ipv4: fix DO and PROBE pmtu mode regarding local fragmentation with UFO/CORK")
+Reported-by: syzbot+ce13c07d96d04716eaa2@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/netdev/6a6a966c.86abc875.e5c3d.0054.GAE@google.com/
+Signed-off-by: Alice Mikityanska <alice@isovalent.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20260901195714.673548-2-alice.kernel@fastmail.im
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Clean cherry-pick.
+
+Tested on v6.12.121: x86_64 W=1 build of the touched object, base vs
+patched, no new warnings; under QEMU/KVM the udpgso selftest passes
+on both kernels. The large-MTU overflow itself was not reproduced.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+
+ net/ipv4/ip_output.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index bae2133f38aa..ae3d176a3f8a 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -1310,6 +1310,7 @@ static int ip_setup_cork(struct sock *sk, struct inet_cork *cork,
+ 
+ 	cork->fragsize = ip_sk_use_pmtu(sk) ?
+ 			 dst4_mtu(&rt->dst) : READ_ONCE(rt->dst.dev->mtu);
++	cork->fragsize = min(cork->fragsize, IP_MAX_MTU);
+ 
+ 	if (!inetdev_valid_mtu(cork->fragsize))
+ 		return -ENETUNREACH;
+
+-- 
+2.43.0
+
+
