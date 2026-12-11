@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983402;
-	b=RzWb/1ddrWA0rPBhdmwcwq9f9gMPtLCQBRez1kztIGwzX3UDw7oi1CYKw+S9gY9gZrvu
-	 Wp2dRqSiaxgy9xTGO7ZX80KShDViHdNjAZcyOlOrStFvSyOA1D1A2IdyXhqxZU+r4Zfyh
-	 zWWzWwi8JaXPuIdM7bSMQVzjFXu4DOjWvFAT8r/4mqvlTVy/lIRUzJmJ9HQhCLQRqf6Yx
-	 83CDLsTMCIr37qPbjD/OO74nTsvH84plDwLXgMekxYge/j/TcYNj3SBOqnGO8i9fTbtvb
-	 fYRitKiL92Ef47fQ/HYljAwbbYchxr5ZGFgKUgXsyeHZEIGZADiPak3F1DU1i8tAuBA==
+	t=1796983455;
+	b=HrdH/ZUZehFUrqrE/4xiIlsY3bq3tJacWRYKUVpw60Hez4PWCcP/fSuzpJttZRO5u4u3
+	 vJxQZDgGwSgN7Vt9kWiCOgUGWgh1LYCqkffJmhyM/q0+ILFuMtG6FqUZoAokAvYPujURv
+	 NBDoUKtwFHIUaPEBhEUWPexvtxHKcIPAv4lUzZsnwJ0ZuHhds5l6rU1JIfl1DKFnro96B
+	 pItYYTs52iBqkvq8oPpGh9oEtxOJVeL7KS/04S0P5wrIfRoDpUhQ0M/DSCJg4auPiRtxk
+	 mpppyVUp4MdUqquupTaQQoZf7dO6DGH3SR74I/e6357Slp6R6sKo1XqYjoYQO2OvRlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983402;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BpTPmJZrsol12x11rjizbihEvH0B3bavmTIWZfa/2oo=;
-	b=cSMEa2OI/1wufJbg0gRZ7kxOvuC2dmhQ8JAMHhuyLtMkqUnIg003B+VWpIo/S2/ReQ93
-	 bg6RO5Wbd66BNSi79y3CALwWgB1OJ6cYwHKhcE5F0dQhSo1yYBG5AUAajDX6uq8GOY+/0
-	 1t1BoiibnJIvHuZkP+yDLbjYmEqS8jhi+3F/lC6twqJ7AlGoyagO2ag0Ns623gJuGaIL6
-	 BQkckpKt2U9y1Exe8GDOhhXL4Og2lUBqA2znIPKockx3Ra3IO623guV8hYwZICM8ixpKJ
-	 tJjwBUssImIBAO9PQjv7iVXG3CUxaO5JMwEekayvQ2Ffb2sD9iEphX1qU8Hwrive7nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983455;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aoW2hk9SIT2ZLj0Pys4Q2tJn3xwvZZzsj7IOiH/oWZg=;
+	b=hCy6wPO3bQcXeUtwi83RvK+fWbGyOh/IRgo+rqD39FZMVoUj1POUBHbn+haW/7G96y8S
+	 qPzhPeuR08TOGXYAU1m0EI/2LueRG9LXtSLSwsHRd1zN2MQtbu8wYsh5sKhXV0X2SyChp
+	 cs+rA0TmFGL08mVLU2sbLkwJBQN3iIehi+rdjgyb63tf+asxL5N//MTosnYuJl/1q+tA2
+	 qZnZWmB5rFzvX9PnAWsqUx4alwc2/86BPQpvbU6xgv91VFaMMki5FIvEBQZ/6WqFMIdiM
+	 ImM4Ej/W2Ils5wL+1NPoJ/3A9dgSLbWOsOTnuUKLaXIudhc8KCQWmJ9lH0BSsBDv/JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQxfkhxW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JQntV660;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC005606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A204F606A687;
+	Fri, 11 Dec 2026 10:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQxfkhxW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA94F1F00A10;
-	Fri, 11 Dec 2026 10:03:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983402;
-	bh=BpTPmJZrsol12x11rjizbihEvH0B3bavmTIWZfa/2oo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TQxfkhxWqkBUQ2ASF3GiXpBXb4MVkpTxe+Tg0QEl0djCTFYuLGAHa/bDpsYFtMAkI
-	 hRBMSxYrUSJWv+ZOY2AtP76YOCkwxSuzhdp2oFfZ8g4R2N5MhuSa8vQC5OddkYj3SC
-	 lCjdc0jHjUHxFVwO9QNlqqUGxowh6A51mqsHaIa8zulSdnNBO/ngKn8d9FK7QyCbYb
-	 7f/upifdHVOJ3AfKnerBMbTxCsyvI6I+iBaWYKYYAVx8QeBjp/IQlhSCBbpnN1kPsr
-	 GoxZ+krHz0yWNP8clOp3c9g1i6POFhGeEiAoEuV3otA4wJLn6vYFv7vFxfpJwl14ZF
-	 00zcyRsjtmNDA==
-Subject:
- Re: [PATCH net] wireguard: device: wait for receive processing in wg_stop()
-From: netdev-bot+sashiko@kernel.org
-To: theodorlarionov@gmail.com
-Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Fri, 11 Dec 2026 10:03:21 +0000
-Message-ID: <179698340138.3148.12509436963172525687@kernel.org>
-In-Reply-To: <20261209100126.123746-1-theodorlarionov@gmail.com>
-References: <20261209100126.123746-1-theodorlarionov@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JQntV660
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2A7D1F00A04;
+	Fri, 11 Dec 2026 10:04:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796983455;
+	bh=aoW2hk9SIT2ZLj0Pys4Q2tJn3xwvZZzsj7IOiH/oWZg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JQntV6600hwR0Dduf74VVdKIWL5lZmEQtTLjHk2CDBNk5QVLPEHONFtQBjbQlWbnI
+	 X8BgDx8mNXLgGq4flyJlTvBMcEhPDnkOeX2sOaMCI1Qj8AK91+aSE7a7ZunUV79slB
+	 eszKCtpsveFdoGnp9EoRiKfshASLB0t1iZeAXI4k=
+Date: Fri, 11 Dec 2026 11:04:11 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Baoli Zhang <baoli.zhang@linux.intel.com>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	jamie.iles@oss.qualcomm.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net v2] bonding: fix use-after-free in
+ slave_kobj_release()
+Message-ID: <2026121146-daredevil-snowboard-ce22@gregkh>
+References: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,174 +57,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] wireguard: napi_synchronize() in wg_stop() is a no-op on
-  !CONFIG_SMP
-- [Medium] wg_stop() runs as ndo_stop, so it is called with rtnl_lock
-  held.
-
---
-
-wireguard: device: wait for receive processing in wg_stop()
-
-This patch makes wg_stop() wait for receive processing that is still in
-flight after the sockets are closed. The goal is to stop update_rx_stats()
-from running after netdev_run_todo() has freed dev->tstats. It adds
-synchronize_net(), flushes the handshake receive and crypt workqueues, and
-calls napi_synchronize() for each peer.
-
-> diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
-> index 67b07ee2d6600..0e5b0d4a47ffc 100644
-> --- a/drivers/net/wireguard/device.c
-> +++ b/drivers/net/wireguard/device.c
-> @@ -131,6 +131,13 @@ static int wg_stop(struct net_device *dev)
->  		kfree_skb(skb);
->  	atomic_set(&wg->handshake_queue_len, 0);
->  	wg_socket_reinit(wg, NULL, NULL);
-> +	synchronize_net();
-> +	flush_workqueue(wg->handshake_receive_wq);
-
-[Severity: Medium]
-Can this flush hang system suspend?
-
-wg_stop() is the ndo_stop callback, so __dev_close_many() calls it with
-rtnl_lock held. handshake_receive_wq is a freezable workqueue:
-
-drivers/net/wireguard/device.c:wg_newlink() {
-    ...
-	wg->handshake_receive_wq = alloc_workqueue("wg-kex-%s",
-			WQ_CPU_INTENSIVE | WQ_FREEZABLE | WQ_PERCPU, 0,
-    ...
-}
-
-After freeze_workqueues_begin() has run, wq_adjust_max_active() sets
-max_active to 0 for freezable workqueues:
-
-kernel/workqueue.c:wq_adjust_max_active() {
-    ...
-	if ((wq->flags & WQ_FREEZABLE) && workqueue_freezing) {
-		new_max = 0;
-    ...
-}
-
-Work queued after that point goes onto pwq->inactive_works in
-__queue_work(), but it is still counted in nr_in_flight. So
-flush_workqueue() keeps waiting for it until thaw_workqueues() runs.
-
-Suspend leaves the sockets open, because wg_pm_notification() only clears
-keys. An incoming handshake during the freeze window can therefore still
-queue work from softirq:
-
-drivers/net/wireguard/receive.c:wg_packet_receive() {
-    ...
-		queue_work_on(cpu, wg->handshake_receive_wq,
-			      &per_cpu_ptr(wg->handshake_queue.worker, cpu)->work);
-    ...
-}
-
-wg_stop() might then be reached from a context that is not frozen. One
-example is netns teardown, which runs on the non-freezable netns_wq:
-
-cleanup_net()
-  default_device_exit_batch()
-    unregister_netdevice_many()
-      dev_close_many()
-        wg_stop()
-          flush_workqueue(wg->handshake_receive_wq)
-
-In that case wg_stop() would sleep with RTNL held until thaw. Device
-suspend callbacks that take rtnl_lock would then block behind it, for
-example wiphy_suspend() in net/wireless/sysfs.c. Thaw only happens after
-device suspend finishes, so it would never come.
-
-Before this patch, the only drain of this workqueue was destroy_workqueue()
-in wg_destruct(). That runs from netdev_run_todo() after RTNL has been
-dropped.
-
-Is there a way to drain handshake_receive_wq without holding rtnl_lock,
-or without waiting on a freezable workqueue from ndo_stop?
-
-> +	flush_workqueue(wg->packet_crypt_wq);
-
-[ ... ]
-
-> @@ -131,6 +131,13 @@ static int wg_stop(struct net_device *dev)
->  		kfree_skb(skb);
->  	atomic_set(&wg->handshake_queue_len, 0);
->  	wg_socket_reinit(wg, NULL, NULL);
-> +	synchronize_net();
-> +	flush_workqueue(wg->handshake_receive_wq);
-> +	flush_workqueue(wg->packet_crypt_wq);
-> +	mutex_lock(&wg->device_update_lock);
-> +	list_for_each_entry(peer, &wg->peer_list, peer_list)
-> +		napi_synchronize(&peer->napi);
-> +	mutex_unlock(&wg->device_update_lock);
->  	return 0;
->  }
+On Fri, Dec 11, 2026 at 08:33:02AM +0800, Baoli Zhang wrote:
+> slave_kobj_release() dereferences slave->bond to check for 802.3ad mode
+> before freeing ad_info. The slave kobject's parent is the slave device,
+> not the bond, so the bond may already be gone when the release runs.
+> 
+> Normally the last reference is put while the bond is still alive, but
+> with CONFIG_DEBUG_KOBJECT_RELEASE the release is deferred and the bond
+> can be freed first:
+> 
+>   BUG: KASAN: slab-use-after-free in slave_kobj_release+0xe8/0x100 [bonding]
+>   Read of size 4 at addr ffff888112c99118 by task kworker/9:1/60681
+>   Workqueue: events kobject_delayed_cleanup
+>   ...
+>   Freed by task 60681:
+>    kvfree+0x31/0x40
+>    netdev_release+0x8b/0xc0
+>    device_release+0xdf/0x2a0
+>    kobject_delayed_cleanup+0x148/0x520
+> 
+> ad_info is only allocated in 802.3ad mode and is NULL otherwise, since
+> the slave is allocated with kzalloc(), and the mode cannot be changed
+> while the bond has slaves. Drop the mode check and free ad_info
+> unconditionally.
+> 
+> Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
+> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> Reviewed-by: Simon Horman <horms@kernel.org>
+> ---
+> v2:
+>   - Collect Reviewed-by tags from Jiayuan Chen and Simon Horman
+>   - Cc Greg Kroah-Hartman, who reviewed the commit named in Fixes
+>   - No code change
+> v1: https://lore.kernel.org/netdev/20261120130814.2131659-1-baoli.zhang@linux.intel.com/
+> 
+>  drivers/net/bonding/bond_main.c | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c75548fa..ef4b024fa8611 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -1732,11 +1732,10 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+>  static void slave_kobj_release(struct kobject *kobj)
+>  {
+>  	struct slave *slave = to_slave(kobj);
+> -	struct bonding *bond = bond_get_bond_by_slave(slave);
 >  
+>  	cancel_delayed_work_sync(&slave->notify_work);
+> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> -		kfree(SLAVE_AD_INFO(slave));
+> +	/* ad_info is only allocated in 802.3ad mode, NULL otherwise */
 
-[Severity: High]
-Does this actually wait for anything on a !CONFIG_SMP kernel?
+I don't understand this comment, why is it needed, and what does it
+mean?  Who is that going to help in the future?
 
-napi_synchronize() only polls NAPI_STATE_SCHED when CONFIG_SMP is
-enabled. Otherwise it is just a compiler barrier:
+thanks,
 
-include/linux/netdevice.h:napi_synchronize() {
-	if (IS_ENABLED(CONFIG_SMP))
-		while (test_bit(NAPI_STATE_SCHED, &n->state))
-			msleep(1);
-	else
-		barrier();
-}
-
-That shortcut assumes nothing can still be pending on a uniprocessor
-kernel. Wireguard, however, enables threaded NAPI unconditionally in
-wg_newlink() with netif_threaded_enable(dev). napi_schedule() from
-wg_queue_enqueue_per_peer_rx() goes through ____napi_schedule(), which
-sets NAPI_STATE_SCHED_THREADED and only wakes the per-peer kthread
-with wake_up_process().
-
-So the packet_crypt_wq flush just above can leave peer->napi
-scheduled but not yet polled. Even once the thread is running,
-napi_threaded_poll_loop() calls cond_resched() between 64 packet
-budgets with NAPI_STATE_SCHED still set, and peer->rx_queue can hold
-up to MAX_QUEUED_PACKETS. With threaded NAPI turned off via sysfs,
-NET_RX_SOFTIRQ can likewise be deferred to ksoftirqd.
-
-On UP, wg_stop() therefore returns with the poll still outstanding.
-netdev_run_todo() then frees dev->tstats in
-netdev_do_free_pcpu_stats() before priv_destructor calls
-wg_destruct(). wg_destruct() sleeps on rtnl_lock(),
-device_update_lock and synchronize_net() before wg_peer_remove_all()
-gets as far as napi_disable().
-
-If the NAPI thread runs in that window, wg_packet_rx_poll() reaches
-update_rx_stats(), and dev_sw_netstats_rx_add() writes into the freed
-per-cpu stats. That is the same use-after-free this patch is meant to
-close.
-
-CONFIG_WIREGUARD has no dependency on SMP. With user namespaces, an
-unprivileged user can create the device, add a peer, feed it data
-over loopback and delete it, all from inside their own netns.
-
-Would it work to napi_disable() the peers in wg_stop() and
-napi_enable() them again in wg_open()? napi_disable() waits for
-NAPI_STATE_SCHED regardless of CONFIG_SMP. That change would have to
-stay consistent with the napi_enable() in wg_peer_create() and the
-napi_disable() on peer removal, for peers that are added or removed
-while the device is down. Or is there another way you would prefer
-to drain the peer NAPI instances?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209100126.123746-1-theodorlarionov%40gmail.com
+greg k-h
