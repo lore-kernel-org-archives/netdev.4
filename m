@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986851;
-	b=kz+Hxji9cyxNcyZS48z3OiBrp1pJ896WXR6caFFnWULwODEkjXgoshuJ69qFcWDKcw7/
-	 Gi61ODr6ukVGCro0tv5Dc9EJzXBjT5ctutsAqW3hJkxAyQljlqljvxVeY3uqvmkkasD/L
-	 puzVjnTWBkAHoCEegSMAcNuQ4px3H0gO9fKY+QZTzfp57mWHe005bP7eGb3SKg22Ol99P
-	 fQFB7b3mtamGQW2pMdZt2PKSyynDu0UBLo0rawV5jjKcI5xxI6c0SJMO/swwqNpw7OvVM
-	 ndaeqlctzhbntc8y9COMACpqxJ9tCu3T/850qc8j1MRMRW85knfnnDwpL2ymkPJdYbg==
+	t=1796986882;
+	b=wev45r4UA5vEHeKB2jPWQUFReYSnN73Bf+nNNAhs2Rfo/rYo0D5sMIX2s4QmzNwyl+rO
+	 dpa6fC5nGaqQi59r3Sp4/m2RrXQ8d/tFPpBO4Xq4l+vNmUATYcZE4xrCv4gLyRKrXOa7y
+	 FE/+xKXQuqU+z+HIws817YQHzU25uXYceAymmsr+UGFw8XdXlIivDa1Z0NY+6+qojFsfE
+	 mdhoYbJ2G+Oia3an7jhC1IOeB7xNfUtLbn9NaDvgeMlkhroixl2IWDbnYuTymbZfqWjs3
+	 Ias/IFcxCV5sHvxzh4wij68Frhmar7FbyGAfQvBJd8t28QwlMVmzrk4sNYvInYyAdxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986851;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=X0kBz3lDJVxzVyi/YpQNsBMpTV+1cZ0UqM+kHLrOPBg=;
-	b=aylw2V5y8CC4LRjuh8n5wk6uIKFoLYzX85DDfoq6O28qJcZDsPFSg98gQXu2hCFLY6bA
-	 lETgZsl/cB8UuDDo/TZnpfY6yG/X179zONMAexe6yfdsNtuX01G3bg4ZpCgHpp2L96zHn
-	 Opd97zAoVeh4zyjGOVjlz8fim336dNdDCrOV6irx+cTnxNL7mnACWerZV0riAvKbd4dq+
-	 eUMPX76+cNvgxNyMXxpKlD28f6uvZUwjr1uaijIrioABgQSju2/qRH4syQsxcPIjWPX9W
-	 0dqrK2PGAyaxXpQ5P6u2TnDTbSWDS/soYz/Z3oekw22hiUmAdXZM4GcVdJBZPJ8qivA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986882;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=KIPGg0BVtl+tcj50BZg8ClP87xtItDizUbsaTcjw+es=;
+	b=Byp6YKKw3eVucdr2YzrwYWS/mehM5OApkKRQqiC5tg0fOhn0r87L3UcybTx0a8Sv7GGd
+	 9Vb67BV8Ib8ahF5nFAOCoz1E8ubmKxrwJSWIWDQhULt5bM4W7NZeHZ7TENzuR8pjyM1aH
+	 OyPEqR1rKjGueL9ebqeT9jvy7pOZLgjyWb3jDdkoLP6UGdRICJMnZZU29eoZuhkaSgLhk
+	 kzcyQF/473PvI9FQ2WUhfOyiqxUdljvn06tZbJ3tm50Lh1JQf80PcRivbmaHzDSrxdOa6
+	 CvNrlYAPa0dI5mQv8ZBbC+4XcaTJU25SIlWMwyrY/5rPcdHK3nqA/5exTSInPUQTjIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQGgsNoB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=g+9BDZgo;
+	arc=none smtp.remote-ip=209.85.210.227
+Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06618606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35689606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35689606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQGgsNoB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA501F0092B;
-	Fri, 11 Dec 2026 11:00:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986850;
-	bh=X0kBz3lDJVxzVyi/YpQNsBMpTV+1cZ0UqM+kHLrOPBg=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FQGgsNoBdSHvXGXgUTf4o0VuoRbnw9vjq3bnGOLAoueyf0l6YbqC/TYyMWYj9kxEt
-	 Kv6Wtrr3G7vg4zmb0aI+JFGvPK04xQpH1a4JEA09Asg0gVFzOhRCdykKxXC8sD0q33
-	 Z+6HkkkxuBJl0v9i3rk6N1ENmc7H7GlWhXWyz0GGmzY5sgpjqk5f+nmxmPuX+aCEJc
-	 GMQDGVEq170YDNPz3Os7CkdvN5U0KZu1D9Il1vFTlSgzYQCzFhZuuh2Tv6eSsYeP4h
-	 YwkceeR8OorT+XYC6TNZ+UPcpzoWTeqt0erUWdhXjkoWoZ7MXJMBVlj9LFp57T8W3r
-	 yvf+pjCUNWNyw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@gmail.com>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org,
- maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org,
- anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- jacob.e.keller@intel.com
-Subject: Re: [PATCH net-next v2 02/11] xsk: add USO support for zero-copy
- drivers
-In-Reply-To: <CAJ8uoz2PqPUSH5AACY9rjV8ALwhaLYe9qNbdPwcsF=OeRoBxEQ@mail.gmail.com>
-References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
- <20261208120959.1194255-3-magnus.karlsson@intel.com>
- <87qzfpumxm.fsf@all.your.base.are.belong.to.us>
- <CAJ8uoz2PqPUSH5AACY9rjV8ALwhaLYe9qNbdPwcsF=OeRoBxEQ@mail.gmail.com>
-Date: Fri, 11 Dec 2026 12:00:47 +0100
-Message-ID: <878q1wt734.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=g+9BDZgo
+Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so496018b3a.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:01:22 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796986881; x=1797591681;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KIPGg0BVtl+tcj50BZg8ClP87xtItDizUbsaTcjw+es=;
+        b=YgIOjESK7Mgvdm0AQjPyfUB3uLp0bkDLv2QOB1zt1Rs68ba7SbuUDTvPfmVtMnoYTB
+         x2Z9RLjGdLp7oi26jsKXe310wpBjSv/Iw2rIfAGxhtBzfGWAi+hr1YgNr4E6vDFHKgav
+         TuJ1RTiVeRk37zpErzgTIwVQ9pAPYvroYA3ND9CKEnTO9B27OzFMIeWS+0iiK4FzbpDx
+         CFibPyATZzmTDw8p0kGrIVN4KyUZXRlZCWG/gcHXlFxT5vmPzsSSb9ZaIFFACIMg4eyv
+         CECu6Y4DL0uIpu0LKezaTOB/Gv6uZ7UZlqAARO4jMY/xIXTQO0lLQc5/9zKmxfE/R4JX
+         mBtw==
+X-Gm-Message-State: AB4q+uH2IpMdATkUY6T85YdmwxV/Fl7v5/YQ0IPKw7VKrIxZH5/qAqfs
+	sX8R3ucvEd26rl5PobhNTlb4yGAxogqm0Mx4JhA7Mb0hUMrKfdWQ0TfLNsooxNoEDpzfUrosCBY
+	1sRxZJzN4m3TaqlCyR40gQuLh8EELRhS39wAwDS73xdpaFCD4t6YSsK0BAR6+s7uEy5iMvc2NcO
+	K2tJC7PYUqSt6xbPYOyifR3OdI9FdVUNCmJmiLFoBhr3E1oK/jchs6NOzkH4oXjmwRzYzA659hl
+	GkMJS6b0IX9Ues5MK8=
+X-Gm-Gg: AZFdTZcrAuWe7wprd37gJkzvC9bLXBgrUi/I4gNim7O5u9JRJ19ygY2LMU9zpLuoMQj
+	mDMWHqelBf0cFhCwYaJ/0VLP8I5uemSkjUhZDdFNynFHBCXyCV1rY6UZTDNp6NC5HPVQiv/pyrI
+	UX+N+ITMhhkbAkzX5LcwUCxzicd1P90Kwy91g7zUtGjSfIiaGJQ5u2xL/wD9f5p+y5DIXt/mNx6
+	90+RGC9SJmNMYlJMDgQkz/HLZVwPaziWSw+lCq+ssHxn4RCaOpSHUXTKkC7NEfUkiqpfK5nT0xb
+	b3vaP1o96Ndf/DrfmUFbXg5CUEr72naxseBmF0VYSkyf0w0w3Adc8K4492pX7sj72mt322V0Ti3
+	wstK+PRweFeW5sfThuOqLaAx7PyR3pLFFFiUfUXUuz4QRblHQHYWgYoQG2foeq4CI4Gtz7mO0X6
+	/T9IqtSQ643e774qPmm0R4OvsF/VXU+MmBXN7uqLopOmc=
+X-Received: by 2002:a17:90a:fc48:b0:3b3:b8f1:f152 with SMTP id 98e67ed59e1d1-3b8ba1c72f2mr1762291a91.2.1796986881244;
+        Fri, 11 Dec 2026 03:01:21 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc42916fsm493439a91.3.2026.12.11.03.01.20
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:01:21 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso806493eec.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:01:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796986879; x=1797591679; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KIPGg0BVtl+tcj50BZg8ClP87xtItDizUbsaTcjw+es=;
+        b=g+9BDZgoaTLz2R/DDemI7gXGj9j+cvnYpdler2fgYee0VYOlN4QbwMIzU5HkUhWLf/
+         r/Y2TK7J8A0CWF/d4q2V0BRGDiNX/k30z3XiMdHmwzIUy9Ohvia6T22d4QeSa70okY0h
+         5wo6OIJf6d8DHnxrABGpCvJ1LfbdGI5UXtNYM=
+X-Received: by 2002:a05:7300:214b:b0:386:a16d:1bce with SMTP id 5a478bee46e88-389e36d21c7mr2476440eec.36.1796986879435;
+        Fri, 11 Dec 2026 03:01:19 -0800 (PST)
+X-Received: by 2002:a05:7300:214b:b0:386:a16d:1bce with SMTP id 5a478bee46e88-389e36d21c7mr2476371eec.36.1796986878632;
+        Fri, 11 Dec 2026 03:01:18 -0800 (PST)
+Received: from H10-S2 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e6ff316fsm4846774eec.0.2026.12.11.03.01.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:01:18 -0800 (PST)
+From: Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>
+To: mkubecek@suse.cz,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	vsrama-krishna.nemani@broadcom.com,
+	vikas.gupta@broadcom.com,
+	bhargava.marreddy@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>
+Subject: [PATCH ethtool-next 0/3] bnge: add ethtool register dump support
+Date: Fri, 11 Dec 2026 05:01:04 -0600
+Message-ID: <20261211110107.188901-1-ramakrishna.koduri@broadcom.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,224 +115,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Magnus Karlsson <magnus.karlsson@gmail.com> writes:
+This series adds a "ethtool -d" decoder for the bng_en driver (Broadcom
+ThorUltra devices). It decodes the buffer returned by the driver's
+get_regs() callback, which is added by the companion kernel series:
 
-> On Thu, 10 Dec 2026 at 17:20, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wr=
-ote:
->>
->> Magnus Karlsson <magnus.karlsson@intel.com> writes:
->>
->> > Let zero-copy drivers offer the UDP Segmentation Offload (USO) that the
->> > previous patch added for copy mode. Drivers advertise support with
->> > tmo_supports_uso in their xsk_tx_metadata_ops, which is reported to
->> > user space as the new tx-uso-zc netdev XSK feature. A pool bound in
->> > zero-copy mode keeps tx_uso_supported only on such drivers. Drivers
->> > without tmo_supports_uso keep handling a USO request as invalid
->> > metadata, so xsk_tx_metadata_request() ignores the packet's metadata, =
-as
->> > before.
->> >
->> > The core exports xsk_tx_uso_validate() from the previous patch and thr=
-ee
->> > new helpers for drivers. xsk_tx_uso_parse() snapshots the Tx metadata =
-of
->> > a packet, copies its header into kernel-owned memory supplied by the
->> > driver and validates it with the validator from the previous patch, so
->> > that user space cannot change the header after it has been validated. =
-As
->> > in copy mode, requests that produce more than one datagram also need
->> > NETIF_F_GSO_UDP_L4 on the device and must be within its GSO limits,
->> > gso_max_segs and gso_max_size or gso_ipv4_max_size, or the request is
->> > dropped. Launch time is not supported
->> > in zero-copy mode. xsk_tx_uso_prepare_headers() prepares the copied
->> > header for hardware segmentation, by clearing the IP length and checks=
-um
->> > fields and removing the aggregate length from the UDP checksum seed.
->> > xsk_tx_invalid_descs() lets a driver count dropped requests in
->> > tx_invalid_descs. With a shared UMEM the owning socket is unknown, so
->> > they are then only counted when a single socket transmits on the pool.
->>
->> Sorry for the slow turnaround, Magnus! This patch had me thinking about
->> userland discoverability/feature support, and default behavior. More
->> later...
->
-> No worries and thanks for the review.
->
->> [...]
->>
->> > diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documentat=
-ion/networking/xsk-tx-metadata.rst
->> > index 5a002ddbb1af..984618fe8b42 100644
->> > --- a/Documentation/networking/xsk-tx-metadata.rst
->> > +++ b/Documentation/networking/xsk-tx-metadata.rst
->>
->> > @@ -237,6 +259,13 @@ Query the ``xsk-features`` attribute in
->> >  - ``tx-timestamp``: device supports ``XDP_TXMD_FLAGS_TIMESTAMP``
->> >  - ``tx-checksum``: device supports ``XDP_TXMD_FLAGS_CHECKSUM``
->> >  - ``tx-launch-time-fifo``: device supports ``XDP_TXMD_FLAGS_LAUNCH_TI=
-ME``
->> > +- ``tx-uso-zc``: driver supports ``XDP_TXMD_FLAGS_USO`` in zero-copy =
-mode
->> > +
->> > +``tx-uso-zc`` reports driver capability. In both modes, segmentation =
-is
->> > +also switched by the device's ``tx-udp-segmentation`` feature, subjec=
-t to
->> > +the limits described in the UDP Segmentation section. A driver may al=
-so be
->> > +unable to offer USO in some configurations and then ignores USO reque=
-sts,
->> > +as drivers without ``tx-uso-zc`` do.
->>
->> With timestamps we can lose the timestamp but still send a valid packet.
->> With launch time, it can go out at the wrong time. And with checksums,
->> we can send a packet with a bad checksum if the driver doesn't do the
->> offload. So our TX metadata already has some loose semantics.
->>
->> For the sake of discussion: I wonder if we really want another footgun?
->> With USO, ignoring the request changes the packet layout itself. I mean,
->> we can end up with unsegmented packet w/o checksum?
->
-> Yes, and you are right we do not want this. We want the same semantics
-> as in copy-mode: a request is either segmented by the device or
-> dropped and counted. So strict semantics it is.
->
->> Could the feature bit reflect the actual configuration instead? Or would
->> that need a per-queue configuration, which maybe hints for a need of a
->> query/validate interface on the socket layer?
->
-> I do not think a feature bit would be reliable as conditions can
-> change after binding. A per-queue bit could be stale by the time an
-> application reads it due to device changes.
+  [PATCH net-next v2 0/3] bnge: add ethtool register dump support
+  v2: https://lore.kernel.org/all/20261211043201.170957-1-ramakrishna.koduri@broadcom.com/
 
-Right... maybe just keep it for discovery, and let bind check whether
-the queue can actually do what the app needs.
+The register buffer is laid out as follows:
 
->> Also, could we drop and count requests that can't be fulfilled? For me,
->> if a user requests an offload, and gets something else. That's...
->> run-time debugging no one wants. I'd rather have a fail, and the app can
->> do the splitting itself if bind fails.
->
-> Agreed. How about something like this for a v3:
->
-> * USO becomes opt-in with a new bind flag, e.g., XDP_USE_USO or just
-> XDP_USO. Reserving Tx metadata space no longer implies USO, which
-> should answer your question for patch 4.
->
-> * A zero copy bind fails if the driver cannot offer USO on that queue.
-> The application then finds this out by bind time and can segment the
-> packet itself.
->
-> * After bind, a USO request that cannot be segmented is dropped and
-> counted, never sent as is.
->
-> With this, I think your table below should have no "silently ignored"
-> rows left and zero-copy behaves like copy mode.
+  Offset            Length   Content
+  0x0000 - 0x310f   0x3110   PXP registers
+  0x3110 - 0x3347   0x238    PCIe statistics
+  0x3800 - 0x3877   0x78     Adaptive QoS RX MBUF configuration
+  0x3878 - 0x38db   0x64     reserved, not decoded
+  0x38dc - 0x392b   0x50     Adaptive QoS TX MBUF configuration
 
-Instead of XDP_USE_USO, maybe have one pre-bind socket option with a
-mask of required TX offloads? USO can be the only bit we support for
-now. Then, reserving metadata space wouldn't opt in. The mask says what
-the bind must support; the TX metadata still says what to do for each
-packet.
+ethtool_regs.version tells the decoder which data is present, and each
+version includes the data of the previous one: 0 is PXP registers only,
+1 to 3 add the PCIe statistics (96 bytes, 512 bytes and the full 568
+bytes), and 4 adds the MBUF blocks.
 
-If the queue can't provide USO, fail the bind so the app can split the
-packets itself. If support goes away after bind, drop the request and
-return its buffers. Don't send it unsplit...
+Patch 1 adds the parser with the PXP registers and the base PCIe
+statistics, patch 2 decodes the extended PCIe statistics and patch 3
+decodes the adaptive QoS MBUF configuration.
 
-Makes sense?
+Ramakrishna Koduri (3):
+  bnge: Add register dump support for Broadcom ThorUltra devices
+  bnge: Register dump support for extended PCIe statistics
+  bnge: Register dump support for adaptive QoS TX/RX MBUF counters
 
->> Now we have something like:
->>
->> Failure reason                                               Behavior
->> ------------------------------------------------------------------------=
------------------
->> Too few XDP TX rings                                         USO request=
- silently ignored
->> TX ring configured too small for USO                         USO request=
- silently ignored
->> USO header storage unavailable                               USO request=
- silently ignored
->>
->> USO disabled through ethtool, and segmentation               Packet drop=
-ped
->>   is required
->> Invalid USO headers or metadata                              Packet drop=
-ped
->> Hardware segmentation limits exceeded                        Packet drop=
-ped
->>
->> Maybe we should think about error in completion, or a more elaborate
->> error stat?
->>
->> As a start I think we should be strict when a user expect offloads,
->> rather than best effort.
->>
->> [...]
->>
->> > diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
->> > index 31658ab9d024..0dd32b3ca22e 100644
->> > --- a/net/xdp/xsk.c
->> > +++ b/net/xdp/xsk.c
->> > @@ -560,6 +560,37 @@ void xsk_tx_release(struct xsk_buff_pool *pool)
->> >  }
->> >  EXPORT_SYMBOL(xsk_tx_release);
->> >
->> > +/**
->> > + * xsk_tx_invalid_descs - account Tx descriptors rejected by the driv=
-er
->> > + * @pool: buffer pool the descriptors were consumed from
->> > + * @nb_descs: number of rejected descriptors
->> > + *
->> > + * Report descriptors that were consumed from the Tx ring but rejecte=
-d by the
->> > + * driver in the tx_invalid_descs statistic. The driver must still co=
-mplete
->> > + * them. With a shared umem the owning socket is unknown, so the desc=
-riptors
->> > + * are only accounted when a single socket transmits on @pool. The so=
-cket is
->> > + * looked up when the drop is reported, so if a socket is closed or b=
-ound on
->> > + * @pool after the descriptors were peeked, they can be accounted to =
-another
->> > + * socket or not at all.
->>
->> Hmm, so the core knows which TX ring each descriptor came from, but the
->> batch passed to the driver doesn't keep that information. If A and B
->> share a pool and the driver rejects A's request, the helper counts
->> nothing while both are bound. If A has been removed by then, it can
->> charge B instead.
->>
->> ...now maybe this is more of an extension but, would it help counting
->> driver rejections against the pool rather than guessing the socket? A
->> descriptor can be valid even if the driver can't perform the requested
->> offload. Keep that count separate from tx_invalid_descs? It tells the
->> app that the pool had a drop, not which request failed. The completion
->> still just returns the buffer.
->
-> How about introducing a new error counter on the socket, for example
-> tx_offload_dropped (so it could be used by other tx offloads in the
-> future, if needed)? Or should we go with something more specific like
-> tx_uso_dropped? The drawback with the latter is that we might end up
-> with a heap of error counters as the number of tx offloads grow,
-> though it is more specific.
+ Makefile.am |   2 +-
+ bnge.c      | 546 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ethtool.c   |   1 +
+ internal.h  |   3 +
+ 4 files changed, 551 insertions(+), 1 deletion(-)
+ create mode 100644 bnge.c
 
-tx_offload_dropped sounds better than a counter per offload. I'd make it
-a pool counter, though, unless we keep track of which socket submitted
-the request. Reading it via the socket is fine; sockets sharing a pool
-should see the same count.
+-- 
+2.52.0
 
->> I think my TL;DR is -- I would like a stricter mode. If I want to use
->> USO, I need to to behave correctly always. I also need reliable knobs to
->> know what didn't go out, and why.
->
-> Agreed. Will spin a v3 next week.
-
-Nice! Looking forward to!
-
-
-Have a nice w/e!
-Bj=C3=B6rn
