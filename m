@@ -1,100 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024272;
-	b=2CputTQy290uuRDR7p5GptiB2HxMSGKrJrpF1ulx3v+8lVEqPj4FXk7104OsZ4AirV96
-	 jiHuZ5v2XBIGC8BzNJg4KB4egcm7sVJ5q1XEXZK3KjTg9to7rCg43RcFw4vV68W9HR0ft
-	 fmenjHUcon1CYkoe+Dhoatga5Bqo6Dltzl+d1lEvnglMDWjk0WhAl5Za1mI8VQEacw+Z3
-	 Yw9kPVV6y8sLV8puk2cpVj/2m65v2iX3c/tF7hUSRh8r5K6bIDO5SnXh4d2TylQLyKOIx
-	 dki5rz6b8BLX0YSBDXFi9UnfLZtw1FMoCkwy+mH32sS6Z0KPMwDTWzRbwrpwaiYCdSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=wYUkmxAjkrAk6deY3Kjdwq1di+tv0f/BVwtmb2Ka05s=;
-	b=5d9L1+6rzfxJG9IV/t3Kn6KZlzjEWDK+sOnODA7pFhizjj7ZrGq2iYDiznKwNIdlBBk4
-	 J4MUCwDeuyXgqTrhIQMbQ0kc9BZ/eBu02oXP1VpqUuDWKp0qATMwSsWpkXPQTxtq6P3Nc
-	 gd6QfOg160bSRBg4kGfySjdj9FBEEJJ49mbZ3TA2HcQtsOLmP5XAosNR2rZrdSC9ajB6l
-	 J0/D4uKUayVp6+wLycblR0S+qr6ORlosFU8paIHYMr66U0OSQR+hulr2CyHa0kv1Klfjk
-	 s3+7WwBIg4WbhyggV+/h8cCS2tP+SMuQUpMZP6nzICOiIpQGhOWaR5Z36JNNEhDtblg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m06hrePN;
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.81
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797024340;
+	b=3+SbaRDgYqURqlTwMX8naWNrNV7EN2aj9lFY3lXlIhaiCUgOvSKsl0+Vs0ezAXWrmbnW
+	 LZYPIdfprpgVcK2AnAbdASPPOsHqlBEL/v/Mtoqc1qAudjbGcrpeNh4Kb+pTv0KN0THgB
+	 JZtfZFKsqq59oYHsYQ3bgQ4dUx4p2kvvdodFzoiByY0kvwgJaQ9Ob/6MFoMDwNNjVL4Uh
+	 SUnSggGR0ycVL/UNnQ59j/UgjeqjUsimkKMVQZWKiY6UqkzmHXpgonjhyV9eyGo5cY56i
+	 4qgy+t0njW++4kRcmSHKYLkpS6dQ5OS3deEYV/IL35t6ZHcEMls4czl//0EkvGwTBVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024340;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OB74tT8nt4VKPz4FpPlgLWB6WfdNlZzIw5+nfxR7IRU=;
+	b=eKpmxeSab/4cKm26qAwOzq8FBuLQQbRWF4u8RaiL9+m2t0crliYJEmvuirsiWoVlfehA
+	 ltMhopvY0BrSKZcDygrkymazqr1ImnENG6SwSZbl2JBnch7AKtrKAvZpJ+LcIUl1dwj39
+	 OD2QQrinPoGyGNjRnW5wcFcf/eFL9JqcltfKqPQihCYCB6MYMvROOHn+0Q7udXblazR6D
+	 1kXEE/N3MRM+/+zjE0SxLIVkD0PHjhtJlzCVRccaWZ2nll+9BM4D4oXNhS/Lln9vXTzi2
+	 /ByY92/l6yNxcrcfGcbheU6zlC23E4kDM57NwAWh5NkMfs2XbDhE19aI//az9mqcLfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microsoft.com;
+	spf=pass smtp.mailfrom=microsoft.com;
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=gyDb5Jyg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.81
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11020081.outbound.protection.outlook.com [52.101.85.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709AA606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 709AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A71F606A31A;
+	Fri, 11 Dec 2026 21:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A71F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m06hrePN
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f01145a64bso598931e0c.2
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:24:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797024270; x=1797629070; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wYUkmxAjkrAk6deY3Kjdwq1di+tv0f/BVwtmb2Ka05s=;
-        b=m06hrePNKs3nXHnUhJSFfhFp/nOdRpHPnzUeSJhaBkmiFRVMr6gOth2JoEntdmJz94
-         7zeErH1UIEF0fIU/06GkIfC3nCbl62YtMO52MJYWh7o5+2eJS/edgUNlAFA/CeZ7t8BR
-         9BVpN98f+uOE6V5ZZZ0b/RDJMCKxgzyJHRktFwB7BgzmMGfWw1vDRdK7uBACBUL5VlYz
-         jgfVJjJlqmum1jdLx5ZBPPmKXF0aq3qF0MmEb5v74pJexplKfmdHfzR04qrDQq7vP6bR
-         jg6pZ0yL5r+FqyIUirfaqo6sSD6orpUmVmZ//X/gj6iuPeTeoqC448lBFe4fmWKLvKKX
-         H4VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797024270; x=1797629070;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wYUkmxAjkrAk6deY3Kjdwq1di+tv0f/BVwtmb2Ka05s=;
-        b=jzVNXDqg71n7FjmXUQGd1uEuWfb1vDJ+OWqwFfihFJmLFJNCwk792pW/SHyNVtNs6s
-         K3NJYuf+wBsNUInqRROfwCbrzdb4G0qNSbzMxCLJtYvsoJ/FYK3Aw8cASIFxbxmY+6XC
-         o94d//Dn3DPoyEPp22iNGfszujYds8B8IjhFOWGQW2x2YepsDsNhkLrDdQV5RAK8jVnh
-         KrP77bt8XH8FX2KwLzrMOsG97rSOYcvarY72mUbxz+Yv/5ZrsNTLPOKlOlNwqbIa0pI3
-         Jc8QS3qzWcnszPujpVD0c18ppjXpGrKZdxQVRWcTd58WQNsP0pzlj/oDgIPes0lnlQGi
-         ubJA==
-X-Forwarded-Encrypted: i=1; AL+hErH035KPMNZBgbB11sIja29XMEOIJ2Hni0kn399SvTk8ZH3GYJ3CzvJLRtBRvbIbf8qBnXUy+uk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqqqhX0kaxDV2tWmouMvkXNpUIw7ABpTaIelP6xreSUcJaMtvj
-	cP1eIp3HeaK8EoSIkjA2vMnv+2pVzxabowHInzC1jk4MHf5UTKkEpp95
-X-Gm-Gg: AZFdTZf1XsVegD1GZmUtMoRK+7QVjO6Cd2EMzIO2AafXmwkZnciCEltKK70Ml3BWk1J
-	LKnV+jCuORODx3E72bgduR9jZjhKm+zkgoCsDDpBW2Af6UiE3KfDXAEhFobuHi5ECAnNSkZzu5x
-	dOQ/clxQtL3YJJCNcuyyJdS780eIM270XgmbvS4DajidpZCSzPZfWCWuDKh1BKIDHrjf6TDosXL
-	Vz+SB5EOYl5bXfMIm2B01BA+phh9E8uoGbnlTvYQAgmUVD1usRAouY0qu3By1woEL/R12edu/Kt
-	xQultcT2iFTVSO4kpy4in9Y36VbwfjXKVMxfYixgBr/jdN63M/NurWwRmtzYkkhmVfSQBtwhP3z
-	BYm0etvUCtKggXr6KzbCx7dU8yv+NKu9r9Y/IBJzON+QX5w+iVXdzHISCYit7vhLKkP5cvH3j0G
-	LUhJsqJurmthdUwszhk4/iF0IXa1t/+HFCinQoHQHl9g2JNh/48XV0IycyjnqoYxeMV5BC27jA7
-	MPDSTjzCdc+GFuHNud86UWuu+zBE9hNvW/BoW0mG3WVJ2pXGaimJ267LUjq4kygmqjNfuPe4u2m
-	gwOzqDQhXVXnSDE4/wMle9wbNtTxddkRmdKrP5cpp3CHeSvEnVp9AYxMkPJYzu7So1mIovTJXQk
-	3GLax/OoZlNqivujpfy4djersEQD8mluS1g==
-X-Received: by 2002:a05:6122:1794:b0:5f0:42e1:d0b3 with SMTP id 71dfb90a1353d-5f0675ec2e2mr3340003e0c.11.1797024270072;
-        Fri, 11 Dec 2026 13:24:30 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17c2e739esm259433e0c.0.2026.12.11.13.24.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:24:29 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 13:24:27 -0800
-Message-Id: <DNI7XRXJC8DD.1YDP0NO26JNQQ@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nikolay Aleksandrov" <razor@blackwall.org>, <bpf@vger.kernel.org>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Mykola Lysenko" <mykolal@meta.com>, "Willem de Bruijn"
- <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 00/15] bpf, xdp: multi-program XDP attachment
-In-Reply-To: <20261211123044.4037985-1-razor@blackwall.org>
-References: <20261211123044.4037985-1-razor@blackwall.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=gyDb5Jyg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GmCkXot/rOmJXfL5IrbkhAJQY9we3mJHs81or7XXaVgaeJClzTGMww9kI3BBuN15/JferKh2JfV/oMMIf4Ing7E0+A67aYMDye9gM3uq+Dtpbz0O8MSaAwNDbQm0GvuEAkSaQTWh6b/qw3/zgHswDoex0pI8VDI6Nhh8fwdsr8wJzemhn637z9xO9v+3UuCgJNLfpmrofDn0OC37O7Pwd1/SQpGhAKSsJGLfdrI7QD+Medf127+zZhgQFgcWtdQZTquJXOz68IfD+VEz9c3pVTbWx52gqMqKCdiBMuHDYK5DzlDEWcVlQjKW076rL8QaCt9UaHtoqHCQQ8FxZpVAFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OB74tT8nt4VKPz4FpPlgLWB6WfdNlZzIw5+nfxR7IRU=;
+ b=QYjWrOukNl0Q8WO1nGm0D+qGMOFUQYn9dOpLRxHVA+FOqRE57PAW3c3zV7wPr1RZtUv1PSHj51Osg51fAssqLmx4DiNlZqxXt+XLgBDpkZBvh0MOIKRIa6rq3uWu3jjX+HL5mSY5Y0cbvimVFIQvxn4/APfBcw0eh7KPudlkbke5HlCdx/vZ4ptyAOyR7jkrpkm1U4nl4JZQT0dCsXjSq3ZbHND1s2zd74Mu457/OlRuW4Wcf+1OM8BKX7sZFJFIn2GYObDXh+9Li2+e/bhkZIQA8FajYmbRuoNNmJmJdAzUViTf+ZDLEkNbOacNVf9e//jiyuOwVCP5vYC2me7fqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microsoft.com; dmarc=pass action=none
+ header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OB74tT8nt4VKPz4FpPlgLWB6WfdNlZzIw5+nfxR7IRU=;
+ b=gyDb5JyglgSpe2j77M4+NTngoine5p5lXtFKCT2L2B2MJ2fTracMX6e5KDIv5g46J2983p14WeSMkyduYGbZjj6aXz9YfHcaD4gwjsD9N91F7Tf5uoRCB/DBT8spCxkXa+lydKs50Ugrn0KeLNN8Cg18/Dn5g9U6SyzTm5ooFpo=
+Received: from DS4PR21MB6867.namprd21.prod.outlook.com (2603:10b6:8:2e5::19)
+ by DS4PR21MB5464.namprd21.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 21:25:36 +0000
+Received: from DS4PR21MB6867.namprd21.prod.outlook.com
+ ([fe80::ca4d:7155:e45a:3250]) by DS4PR21MB6867.namprd21.prod.outlook.com
+ ([fe80::ca4d:7155:e45a:3250%6]) with mapi id 15.21.0731.000; Fri, 11 Dec 2026
+ 21:25:36 +0000
+From: Haiyang Zhang <haiyangz@microsoft.com>
+To: Sahil Chandna <sahilchandna@linux.microsoft.com>, "wei.liu@kernel.org"
+	<wei.liu@kernel.org>, Dexuan Cui <DECUI@microsoft.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	Konstantin Taranov <kotaranov@microsoft.com>, "horms@kernel.org"
+	<horms@kernel.org>, "ernis@linux.microsoft.com" <ernis@linux.microsoft.com>,
+	"gargaditya@linux.microsoft.com" <gargaditya@linux.microsoft.com>,
+	"mawasthi@linux.microsoft.com" <mawasthi@linux.microsoft.com>,
+	"leitao@debian.org" <leitao@debian.org>, "linux-hyperv@vger.kernel.org"
+	<linux-hyperv@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-rdma@vger.kernel.org"
+	<linux-rdma@vger.kernel.org>
+Subject: RE: [PATCH net-next v3] net: mana: Add CQE polling as first level TX
+ timeout recovery
+Thread-Topic: [PATCH net-next v3] net: mana: Add CQE polling as first level TX
+ timeout recovery
+Thread-Index: AQHdh6yNy76jDXRWtk6bW4b2i8GVm7dYXLcg
+Date: Fri, 11 Dec 2026 21:25:36 +0000
+Message-ID:
+ <DS4PR21MB686704B689DCC066F0CABE36CA532@DS4PR21MB6867.namprd21.prod.outlook.com>
+References: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+In-Reply-To: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ActionId=5258cf76-64d6-4e5c-a62f-ff0860655179;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=true;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=Internal;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-12-11T21:24:40Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Tag=10,
+ 3, 0, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microsoft.com;
+x-ms-traffictypediagnostic: DS4PR21MB6867:EE_|DS4PR21MB5464:EE_
+x-ms-publictraffictype: Email
+client-request-id: b1d6fe5b-7376-4f8a-84fe-d00bcb65f85a
+request-id: 92d268c9-1bc4-4861-fd9d-08df57cd4bea
+x-ms-office365-filtering-correlation-id: 92d268c9-1bc4-4861-fd9d-08df57cd4bea
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|11063799006|56012099006|6133799003|921020|18002099003|7053199004|22082099003|261021121427099003|10067099003|7146999003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261102123227099003|38070700021;
+x-microsoft-antispam-message-info:
+ 6AZI9WwYbGhgw2O9KpjjqgV6EC7+5i4u1ztjn4U9lZlkne0vrOp8Za9t/2CMaIvaufpllEKjN8iu+7Exo85ReHG1TBBTDIRTVUMk01sfedKx2cd87q9lrP7M5YB+uQGmGV2QmXHhLUozKz1xXmBUybVJUnxffbjfK938JY99gWBJWTtxUyP9/6x9NJcrGhWBSvU0dfCZ3Q5R0EbXmfznjX+TD9BZqz8wGmJvrxSqi4NywoU7UHKxWBAogoFzMgyb35OC4RnysZDeNEu8vYAWBMXxaVse4GCo8axYkaN4Ru24i3Jj4eRIvNsR3cgEYOREJxodYXOJ3mQzKeoXc3MIZ2EJ4E+dR6ABTowsVLVMIXpcXMSf+tYlUILuFmRiXsEK23eAxHGuoh937N8McNtNpPNO/8tOrJxD/BOzH12o4q9ATnw23Yzef/V2xo3Iv9Xy5zhBcUPQJRV54ui+pdYzyzIGzce+DnAEgwQIKPjmVmDIzk4AWIplCtpic4vabLD6YGkJDc6FKTHF5A3yWxwmSBg7XscncVjUuEISq1FtlMfCH5HzFr1+qj3N5A8ArSf5t35mrGETW9H1ikj4LBfqahuTXEokq48DEECnFR9FpUjsro4TypqiK38gxKpcLLLk1/Lllo/IxykVkOd8basJqCJ/4QFIiDbwdDbLRsmjyuEwhVm40oUEGVyY9GZK0l36HS3Q6/eHKADkLp7X2EYybH0bONUMvwimDOlUVUUJ74v9LYquGkepr6D70zF43YHg
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(56012099006)(6133799003)(921020)(18002099003)(7053199004)(22082099003)(261021121427099003)(10067099003)(7146999003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?htYBnv6bOMZrjUGmA6PFMbZdEf3fwvnG2BxnCtB61ZZTvohM6ekphvwfmHWG?=
+ =?us-ascii?Q?7dbfLWMR2PpG+eeyeyzPirZNRV1QDBKFibBisz5uVpgUB0DTfw3mswpakf+j?=
+ =?us-ascii?Q?VBk6We+JR0kcpdgPRcplQQwL5EDz1OuiKUhB71pMk8Fw9A/8DF7EYNgGBjiB?=
+ =?us-ascii?Q?CYgPODVuq3v3ihonYjf7BdLeErqLRTIgioNuQ8jKJyUoYqeOSKtBhlly9nvb?=
+ =?us-ascii?Q?mZSvxzpfQgh6XPHozNmrErhdUbz/Hd1L3w4Si9+D4HgKq1yyUeeYsRv+bfw9?=
+ =?us-ascii?Q?tPFQ9j7d+234KEXiKDvm2Oiw31vb2b5ZvbLK8uNaIXiA2lnk6yJ6z+Ebusy6?=
+ =?us-ascii?Q?3vyziDvtqFs81yuwakwbMClLTg4PnEyNhIsCpTCeOkLA2Nw3xgRZjCLH7l14?=
+ =?us-ascii?Q?fBisnjGUY5xCAHkigYYw87ej4aguGNg8C59kB4BC/x3runsQ51wx6+aItDJD?=
+ =?us-ascii?Q?ku7aX7QsxgGcwRa9NpSJF9j7doWTngkeYzUFzh7sA2ixxo0sNbqEbhEhptQC?=
+ =?us-ascii?Q?yRRriYMajlO2CO5GuNW3o+hFk4q+m1HTiX1IcmwoVBibdHY0AK5S8qmTJOxV?=
+ =?us-ascii?Q?Tv7r0OIb28N0HLj1snojRPo4gRG1bbY9spDADpw1/e3Dnb6+roRQ+RtW3fmS?=
+ =?us-ascii?Q?8POr1EL1B44ZTJWSzOpR5JRUML9rMiMSL51gSrle5xHbof9/mBdBupuFmd3/?=
+ =?us-ascii?Q?L/LdrAznzPZpCa/6kGq/Hc0qcQdmsySn0oK4yQxtJbGHjtvCLYdePtMpIvZ3?=
+ =?us-ascii?Q?C9pCc5eRbxXAk4aTA4TaTEdYdMlpknAsoU0NISLDAtQOYwlrketHF7f2TzSh?=
+ =?us-ascii?Q?cS0dpPA9swrpfuVsdyOlt5gddDnvazX73I2QLFtT8jR+DlDmHoexIvXblZu3?=
+ =?us-ascii?Q?UvbVor1rcraXv2KSojLPMrplRekuNSVtuDSjqdFd5U78/E1YuHIhAUiKQrrv?=
+ =?us-ascii?Q?wC0f98aaz54OxtMOJT25TFyfxyffb4nNk0M6fhjqlugcmwQdMuVJbINxqC5e?=
+ =?us-ascii?Q?4jmHHc741xRxHnoX79f6HriEw7zMaP88hXhuv1lnpA71M81ijgSEnwhY4fsd?=
+ =?us-ascii?Q?4um8BnH36KC/2/gPRY5z2Z2SH2U2Epg0GTF7qpj9vri7sBBrLk+kIrYXd8za?=
+ =?us-ascii?Q?L8uovf2bTdOT7uFaXb7PrR2vR0XQVB0kjOUTgUFbIsMHax0MIDGvZ7E8ZPAn?=
+ =?us-ascii?Q?vjd2gXMpTQlik2lCu2gWnIIvOGJWtfkHjNCoAudeFLA3gsD4OYZDSfJqkuh1?=
+ =?us-ascii?Q?3pUfb+kUw9M5jdi5/+12uZg6GE7P/Y001WkwH6qSfnT1eJiNCAFc6DXonXJ8?=
+ =?us-ascii?Q?hJaoBqLPw/v2HbdKepgBIE559DHMBYozQyRPtsgfg5WV0ABo1E68ehFleSJq?=
+ =?us-ascii?Q?g7PuvBlzMWOhhCvRnZbWvJkW2nEz6PfqMMgTwQmHhRTS0CxoUhUUTxVULoNz?=
+ =?us-ascii?Q?/wigxdXgc51TdN2aD7QkvqEVdkVF/YxSKk22lDEssSU2tO7FHJYFPRLksDua?=
+ =?us-ascii?Q?7RlWFhpM4g5V5MUl1WrW+p7byjypoqviRlphjnfb1L9MpCI8OXwRpYqXWwC9?=
+ =?us-ascii?Q?HEr/lqC3aLZLcwy9cdTWmf/cFdzL3wRDZWsLKjYR5RW97y8h/hP0lpY8csKu?=
+ =?us-ascii?Q?oDZ7VWI711IqyvF1u/p6d8Ga5I2KU4LJiz2rVSoTiNEB0k+S0Bx8xcZ38ySi?=
+ =?us-ascii?Q?QujL3lFgRAyxWdy1ceQorbSgaXbHvP1N7bBnHJmkHnhgJ7FQ4uwgGhg9aKUj?=
+ =?us-ascii?Q?eETJS1M2Gg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,573 +160,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: microsoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR21MB6867.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 92d268c9-1bc4-4861-fd9d-08df57cd4bea
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 21:25:36.3142
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: arS0kJ1eea6EFFZS/ynrOU+57aZFErAOWPnlSihFy1KkT6YrFcVUoIF8COMrAtuqlsS9CaJYB/JKvMi6OwdPzw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR21MB5464
 
-On Fri, Dec 11, 2026 at 04:30 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
-> 7. A JIT-generated direct-call image, built in kernel/bpf/mprog.c.
->    Calling every member indirectly costs a retpoline or an IBT/FineIBT
->    check per program. The image calls the members directly and stops
 
->   programs   C loop   direct-call image
->          1   17.7 ns             9.6 ns
->          2   30.0 ns            13.4 ns
->          4   65.2 ns            21.3 ns
->          6   95.1 ns            30.3 ns
->
-> A single legacy program without the wrapper costs 3.3 ns, unchanged by
 
-multi-prog xdp prog is a neat way to implement mprog,
-but do we really need an image? can you benchmark diff below?
-It's a loop over progs, but it's simpler and maybe perf is similar?
+> -----Original Message-----
+> From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+> Sent: Wednesday, December 9, 2026 2:11 AM
+> To: Haiyang Zhang <haiyangz@microsoft.com>; wei.liu@kernel.org; Dexuan
+> Cui <DECUI@microsoft.com>; andrew+netdev@lunn.ch; davem@davemloft.net;
+> edumazet@kernel.org; kuba@kernel.org; pabeni@redhat.com; Konstantin
+> Taranov <kotaranov@microsoft.com>; horms@kernel.org;
+> ernis@linux.microsoft.com; gargaditya@linux.microsoft.com;
+> mawasthi@linux.microsoft.com; leitao@debian.org; linux-
+> hyperv@vger.kernel.org; netdev@vger.kernel.org; linux-
+> kernel@vger.kernel.org; linux-rdma@vger.kernel.org
+> Subject: [PATCH net-next v3] net: mana: Add CQE polling as first level TX
+> timeout recovery
+>=20
+> The current mana_tx_timeout() handler unconditionally schedules a full
+> port queue reset (detach/attach) whenever the TX watchdog fires. This is
+> unnecessary for transient stall scenarios which can occur when the TX
+> completions are already in the TX CQ and only the notification for that
+> CQ did not reach the driver, for example because the CQ was not
+> re-armed.
+>=20
+> Implement a graduated recovery approach: on a queue's first TX timeout
+> (or when its previous timeout was more than 2 * watchdog_timeo ago, 30
+> seconds for MANA), schedule NAPI on the stalled queue's TX CQ. This
+> triggers mana_poll_tx_cq() through the normal NAPI path, processing any
+> pending completions and recovering the queue without a queue reset.
+> However, the polling drains TX CQ once but does not recover lost MSI-X
+> on parent EQ.
+>=20
+> If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
+> of the previous one, or in case multiple queues are stalled, or without
+> any
+> new TX CQ interrupt since the last timeout, escalate to existing port-
+> level
+> detach/attach reset, as the CQE poll did not recover the queue.
+>=20
+> Add a tx_timeout_cqe_poll ethtool counter for the number of CQ polls.
+>=20
+> Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+> Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+> Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
 
-XDP has the dispatcher for direct calls. The C loop uses it already:
+Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
 
-  act = __bpf_prog_run(snapshot->progs[i], ctx, BPF_DISPATCHER_FUNC(xdp));
-
-But nothing calls bpf_prog_change_xdp(NULL, member).
-So every member misses in the dispatcher and takes the retpoline.
-The cost of one prog, from your numbers:
-
-  call                          ns per prog
-  ----------------------------  ------------------------
-  dispatcher miss (C loop)      (95.1 - 17.7) / 5 = 15.5
-  image                         (30.3 -  9.6) / 5 =  4.1
-  dispatcher hit (legacy prog)                       3.3
-
-Also every device takes two dispatcher slots: the wrapper and the image.
-BPF_DISPATCHER_MAX is 48, so one prog on 24 veths fills the dispatcher.
-Today that takes one slot. With the diff below it takes two.
-
-Lets add the members to the dispatcher.
-Then the wrapper can walk bpf_mprog_entry like tcx_run() does.
-No need for patches 4 and 5 and the snapshots.
-
-These can go too:
-
-  what                          why
-  ----------------------------  -------------------------------------
-  BPF_XDP_LEGACY_PROG, patch 9  rtnetlink reports the legacy prog,
-                                and the revision doesn't cover it
-  mode in query_flags           native and generic exclude each other
-  CAP_NET_ADMIN at attach       BPF_XDP and tcx links don't check it
-
-The diff is instead of patches 1, 2 and 4-10.
-It lacks your rtnetlink, tracepoint and tools/ hunks.
-Patches 3 and 11 apply on top. 13 and 14 need the simpler query.
-It builds, but I didn't boot it.
-
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 76fa36f..b470027 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -1028,6 +1028,7 @@ enum bpf_xdp_mode {
- struct bpf_xdp_entity {
- 	struct bpf_prog *prog;
- 	struct bpf_xdp_link *link;
-+	struct xdp_mprog *mprog;
- };
- 
- struct netdev_bpf {
-@@ -4444,6 +4445,7 @@ struct sk_buff *dev_hard_start_xmit(struct sk_buff *skb, struct net_device *dev,
- 
- int bpf_xdp_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 			struct netlink_ext_ack *extack);
-+int bpf_xdp_prog_query(const union bpf_attr *attr, union bpf_attr __user *uattr);
- u8 dev_xdp_prog_count(struct net_device *dev);
- int netif_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf);
- int dev_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf);
-diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
-index 4cc342c..428dc4d 100644
---- a/include/uapi/linux/bpf.h
-+++ b/include/uapi/linux/bpf.h
-@@ -1212,6 +1212,7 @@ enum bpf_attach_type {
- 	BPF_TRACE_FENTRY_MULTI,
- 	BPF_TRACE_FEXIT_MULTI,
- 	BPF_TRACE_FSESSION_MULTI,
-+	BPF_XDP_INGRESS,
- 	__MAX_BPF_ATTACH_TYPE
- };
- 
-@@ -1973,6 +1974,14 @@ union bpf_attr {
- 				};
- 				__u64		expected_revision;
- 			} netkit;
-+			struct {
-+				union {
-+					__u32	relative_fd;
-+					__u32	relative_id;
-+				};
-+				__u32		mode;
-+				__u64		expected_revision;
-+			} xdp;
- 			struct {
- 				union {
- 					__u32	relative_fd;
-@@ -6771,6 +6780,7 @@ enum xdp_action {
- 	XDP_PASS,
- 	XDP_TX,
- 	XDP_REDIRECT,
-+	XDP_NEXT,
- };
- 
- /* user accessible metadata for XDP packet hook
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 596d85c..5838b40 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -4764,6 +4764,7 @@ attach_type_to_prog_type(enum bpf_attach_type attach_type)
- 	case BPF_SK_LOOKUP:
- 		return BPF_PROG_TYPE_SK_LOOKUP;
- 	case BPF_XDP:
-+	case BPF_XDP_INGRESS:
- 		return BPF_PROG_TYPE_XDP;
- 	case BPF_LSM_CGROUP:
- 		return BPF_PROG_TYPE_LSM;
-@@ -5079,6 +5080,10 @@ static int bpf_prog_query(const union bpf_attr *attr,
- 	case BPF_NETKIT_PRIMARY:
- 	case BPF_NETKIT_PEER:
- 		return netkit_prog_query(attr, uattr);
-+#ifdef CONFIG_NET
-+	case BPF_XDP_INGRESS:
-+		return bpf_xdp_prog_query(attr, uattr);
-+#endif
- 	default:
- 		return -EINVAL;
- 	}
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 161f7c1..7ebdaeb 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10523,13 +10523,30 @@ static struct bpf_prog *dev_xdp_prog(struct net_device *dev,
- 	return dev->xdp_state[mode].prog;
- }
- 
-+/* BPF_XDP_INGRESS links */
-+struct xdp_mprog {
-+	struct bpf_mprog_entry __rcu *entry;
-+	struct bpf_prog __rcu *legacy;
-+	struct bpf_prog *wrapper;
-+	struct bpf_mprog_bundle bundle;
-+	struct rcu_head rcu;
-+};
-+
-+static struct bpf_prog *dev_xdp_installed(struct net_device *dev,
-+					  enum bpf_xdp_mode mode)
-+{
-+	struct xdp_mprog *mp = dev->xdp_state[mode].mprog;
-+
-+	return mp ? mp->wrapper : dev_xdp_prog(dev, mode);
-+}
-+
- u8 dev_xdp_prog_count(struct net_device *dev)
- {
- 	u8 count = 0;
- 	int i;
- 
- 	for (i = 0; i < __MAX_XDP_MODE; i++)
--		if (dev->xdp_state[i].prog || dev->xdp_state[i].link)
-+		if (dev_xdp_installed(dev, i))
- 			count++;
- 	return count;
- }
-@@ -10542,7 +10559,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev)
- 	int i;
- 
- 	for (i = 0; i < __MAX_XDP_MODE; i++) {
--		prog = dev_xdp_prog(dev, i);
-+		prog = dev_xdp_installed(dev, i);
- 		if (prog && !prog->aux->xdp_has_frags)
- 			count++;
- 	}
-@@ -10592,13 +10609,9 @@ static void dev_xdp_set_prog(struct net_device *dev, enum bpf_xdp_mode mode,
- 	dev->xdp_state[mode].prog = prog;
- }
- 
--static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
--			   bpf_op_t bpf_op, struct netlink_ext_ack *extack,
--			   u32 flags, struct bpf_prog *prog)
-+static int dev_xdp_validate(struct net_device *dev, enum bpf_xdp_mode mode,
-+			    struct netlink_ext_ack *extack, struct bpf_prog *prog)
- {
--	struct netdev_bpf xdp;
--	int err;
--
- 	netdev_assert_locked_ops_compat(dev);
- 
- 	if (prog) {
-@@ -10606,7 +10619,7 @@ static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 					       ? XDP_MODE_DRV : XDP_MODE_SKB;
- 		bool offload = mode == XDP_MODE_HW;
- 
--		if (!offload && dev_xdp_prog(dev, other_mode)) {
-+		if (!offload && dev_xdp_installed(dev, other_mode)) {
- 			NL_SET_ERR_MSG(extack, "Native and generic XDP can't be active at the same time");
- 			return -EEXIST;
- 		}
-@@ -10643,6 +10656,16 @@ static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 		return -EBUSY;
- 	}
- 
-+	return 0;
-+}
-+
-+static int dev_xdp_setup(struct net_device *dev, enum bpf_xdp_mode mode,
-+			 bpf_op_t bpf_op, struct netlink_ext_ack *extack,
-+			 u32 flags, struct bpf_prog *prog)
-+{
-+	struct netdev_bpf xdp;
-+	int err;
-+
- 	memset(&xdp, 0, sizeof(xdp));
- 	xdp.command = mode == XDP_MODE_HW ? XDP_SETUP_PROG_HW : XDP_SETUP_PROG;
- 	xdp.extack = extack;
-@@ -10658,18 +10681,256 @@ static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 	if (prog)
- 		bpf_prog_inc(prog);
- 	err = bpf_op(dev, &xdp);
--	if (err) {
--		if (prog)
--			bpf_prog_put(prog);
--		return err;
-+	if (err && prog)
-+		bpf_prog_put(prog);
-+	return err;
-+}
-+
-+/* A wrapper has a pointer to struct xdp_mprog in place of insns. */
-+static struct xdp_mprog __rcu **xdp_wrapper_mprog(const struct bpf_insn *insns)
-+{
-+	return PTR_ALIGN((void *)insns, sizeof(void *));
-+}
-+
-+static unsigned int xdp_mprog_run(const void *ctx, const struct bpf_insn *insns)
-+{
-+	const struct bpf_mprog_entry *entry;
-+	const struct bpf_mprog_fp *fp;
-+	const struct bpf_prog *prog;
-+	const struct xdp_mprog *mp;
-+	u32 act;
-+
-+	mp = rcu_dereference_check(*xdp_wrapper_mprog(insns), rcu_read_lock_bh_held());
-+	if (unlikely(!mp))
-+		return XDP_PASS;
-+	entry = rcu_dereference_check(mp->entry, rcu_read_lock_bh_held());
-+	bpf_mprog_foreach_prog(entry, fp, prog) {
-+		act = __bpf_prog_run(prog, ctx, BPF_DISPATCHER_FUNC(xdp));
-+		if (act != XDP_NEXT)
-+			return act;
- 	}
-+	prog = rcu_dereference_check(mp->legacy, rcu_read_lock_bh_held());
-+	return prog ? __bpf_prog_run(prog, ctx, BPF_DISPATCHER_FUNC(xdp)) : XDP_PASS;
-+}
-+
-+/* One slot in the dispatcher for all wrappers. */
-+static struct bpf_prog_aux xdp_wrapper_aux = { .refcnt = ATOMIC64_INIT(1) };
-+static struct bpf_prog xdp_wrapper_slot = { .bpf_func = xdp_mprog_run, .aux = &xdp_wrapper_aux };
-+
-+static void xdp_wrapper_put(struct bpf_prog *wrapper)
-+{
-+	synchronize_net();
-+	/* a driver can still hold the wrapper */
-+	RCU_INIT_POINTER(*xdp_wrapper_mprog(wrapper->insnsi), NULL);
-+	bpf_prog_change_xdp(&xdp_wrapper_slot, NULL);
-+	bpf_prog_put(wrapper);
-+}
- 
--	if (mode != XDP_MODE_HW)
-+/* Install a wrapper that can run prog. It has frags only if all progs do. */
-+static int xdp_mprog_wrap(struct net_device *dev, enum bpf_xdp_mode mode,
-+			  struct netlink_ext_ack *extack, struct xdp_mprog *mp,
-+			  struct bpf_prog *prog)
-+{
-+	struct bpf_prog *wrapper, *cur = dev_xdp_installed(dev, mode);
-+	bool frags = prog->aux->xdp_has_frags && (!cur || cur->aux->xdp_has_frags);
-+	int err;
-+
-+	if (mp->wrapper && mp->wrapper->aux->xdp_has_frags == frags)
-+		return 0;
-+
-+	wrapper = bpf_prog_alloc_no_stats(bpf_prog_size(2), 0);
-+	if (!wrapper)
-+		return -ENOMEM;
-+	atomic64_set(&wrapper->aux->refcnt, 1);
-+	wrapper->type = BPF_PROG_TYPE_XDP;
-+	wrapper->bpf_func = xdp_mprog_run;
-+	wrapper->aux->xdp_has_frags = frags;
-+	rcu_assign_pointer(*xdp_wrapper_mprog(wrapper->insnsi), mp);
-+	bpf_prog_change_xdp(NULL, &xdp_wrapper_slot);
-+
-+	err = dev_xdp_setup(dev, mode, dev_xdp_bpf_op(dev, mode), extack, 0, wrapper);
-+	if (!err)
-+		swap(mp->wrapper, wrapper);
-+	if (wrapper)
-+		xdp_wrapper_put(wrapper);
-+	return err;
-+}
-+
-+static int dev_xdp_prepare(struct net_device *dev, enum bpf_xdp_mode mode,
-+			   struct netlink_ext_ack *extack, struct bpf_prog *prog)
-+{
-+	struct xdp_mprog *mp = dev->xdp_state[mode].mprog;
-+	int err = dev_xdp_validate(dev, mode, extack, prog);
-+
-+	if (!err && mp && prog)
-+		err = xdp_mprog_wrap(dev, mode, extack, mp, prog);
-+	return err;
-+}
-+
-+static struct bpf_xdp_link *xdp_mprog_first(struct xdp_mprog *mp)
-+{
-+	if (!IS_ENABLED(CONFIG_BPF_SYSCALL) || !mp || !mp->bundle.count)
-+		return NULL;
-+	return container_of(mp->bundle.cp_items[0].link, struct bpf_xdp_link, link);
-+}
-+
-+static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
-+			   bpf_op_t bpf_op, struct netlink_ext_ack *extack,
-+			   u32 flags, struct bpf_prog *prog)
-+{
-+	struct xdp_mprog *mp = dev->xdp_state[mode].mprog;
-+	int err;
-+
-+	err = dev_xdp_prepare(dev, mode, extack, prog);
-+	if (err)
-+		return err;
-+
-+	if (xdp_mprog_first(mp)) {
-+		rcu_assign_pointer(mp->legacy, prog);
-+	} else {
-+		err = dev_xdp_setup(dev, mode, bpf_op, extack, flags, prog);
-+		/* After an error keep the wrapper only to run the legacy prog. */
-+		if (mp && (!err || !prog)) {
-+			dev->xdp_state[mode].mprog = NULL;
-+			xdp_wrapper_put(mp->wrapper);
-+			kfree_rcu(mp, rcu);
-+		}
-+	}
-+	if (!err && mode != XDP_MODE_HW)
- 		bpf_prog_change_xdp(dev_xdp_prog(dev, mode), prog);
- 
-+	return err;
-+}
-+
-+static struct xdp_mprog *xdp_mprog_alloc(struct bpf_prog *legacy)
-+{
-+	struct xdp_mprog *mp = kzalloc_obj(*mp);
-+
-+	if (!mp)
-+		return NULL;
-+	bpf_mprog_bundle_init(&mp->bundle);
-+	RCU_INIT_POINTER(mp->entry, &mp->bundle.a);
-+	RCU_INIT_POINTER(mp->legacy, legacy);
-+	return mp;
-+}
-+
-+static void xdp_mprog_commit(struct xdp_mprog *mp, struct bpf_mprog_entry *entry,
-+			     struct bpf_prog *old_prog, struct bpf_prog *new_prog)
-+{
-+	rcu_assign_pointer(mp->entry, entry);
-+	bpf_mprog_defer_sync(entry);
-+	bpf_mprog_commit(entry);
-+	bpf_prog_change_xdp(old_prog, new_prog);
-+}
-+
-+static int dev_xdp_check_upper(struct net_device *dev, struct netlink_ext_ack *extack)
-+{
-+	struct net_device *upper;
-+	struct list_head *iter;
-+
-+	/* don't allow if an upper device already has a program */
-+	netdev_for_each_upper_dev_rcu(dev, upper, iter) {
-+		if (dev_xdp_prog_count(upper) > 0) {
-+			NL_SET_ERR_MSG(extack, "Cannot attach when an upper device already has a program");
-+			return -EEXIST;
-+		}
-+	}
- 	return 0;
- }
- 
-+static int xdp_mprog_attach(struct net_device *dev, struct netlink_ext_ack *extack,
-+			    struct bpf_xdp_link *link, const union bpf_attr *attr)
-+{
-+	struct bpf_prog *prog = link->link.prog;
-+	u32 flags = attr->link_create.flags;
-+	struct bpf_mprog_entry *entry;
-+	enum bpf_xdp_mode mode;
-+	struct xdp_mprog *mp;
-+	int err;
-+
-+	link->flags = attr->link_create.xdp.mode;
-+	if ((link->flags != XDP_FLAGS_SKB_MODE && link->flags != XDP_FLAGS_DRV_MODE) ||
-+	    flags & ~(BPF_F_BEFORE | BPF_F_AFTER | BPF_F_ID | BPF_F_LINK))
-+		return -EINVAL;
-+	mode = dev_xdp_mode(dev, link->flags);
-+	if (!dev_xdp_bpf_op(dev, mode))
-+		return -EOPNOTSUPP;
-+	err = dev_xdp_check_upper(dev, extack) ?: dev_xdp_prepare(dev, mode, extack, prog);
-+	if (err)
-+		return err;
-+
-+	mp = dev->xdp_state[mode].mprog ?: xdp_mprog_alloc(dev_xdp_prog(dev, mode));
-+	if (!mp)
-+		return -ENOMEM;
-+	err = bpf_mprog_attach(rtnl_dereference(mp->entry), &entry, prog, &link->link,
-+			       NULL, flags, attr->link_create.xdp.relative_fd,
-+			       attr->link_create.xdp.expected_revision);
-+	if (!mp->wrapper) {
-+		err = err ?: xdp_mprog_wrap(dev, mode, extack, mp, prog);
-+		if (err) {
-+			kfree_rcu(mp, rcu);
-+			return err;
-+		}
-+		dev->xdp_state[mode].mprog = mp;
-+	}
-+	if (!err)
-+		xdp_mprog_commit(mp, entry, NULL, prog);
-+	return err;
-+}
-+
-+static int xdp_mprog_replace(struct net_device *dev, enum bpf_xdp_mode mode,
-+			     struct bpf_link *link, struct bpf_prog *prog)
-+{
-+	struct xdp_mprog *mp = dev->xdp_state[mode].mprog;
-+	struct bpf_mprog_entry *entry;
-+	int err;
-+
-+	err = dev_xdp_prepare(dev, mode, NULL, prog) ?:
-+	      bpf_mprog_attach(rtnl_dereference(mp->entry), &entry, prog, link,
-+			       link->prog, BPF_F_REPLACE, 0, 0);
-+	if (!err)
-+		xdp_mprog_commit(mp, entry, link->prog, prog);
-+	return err;
-+}
-+
-+static int xdp_mprog_detach(struct net_device *dev, enum bpf_xdp_mode mode,
-+			    struct bpf_link *link)
-+{
-+	struct xdp_mprog *mp = dev->xdp_state[mode].mprog;
-+	struct bpf_mprog_entry *entry;
-+	int err;
-+
-+	err = bpf_mprog_detach(rtnl_dereference(mp->entry), &entry, link->prog, link, 0, 0, 0);
-+	if (err)
-+		return err;
-+	xdp_mprog_commit(mp, entry, link->prog, NULL);
-+	if (bpf_mprog_total(entry))
-+		return 0;
-+
-+	/* That was the last link. Give the legacy prog back to the driver. */
-+	return dev_xdp_install(dev, mode, dev_xdp_bpf_op(dev, mode), NULL, 0,
-+			       dev_xdp_prog(dev, mode));
-+}
-+
-+#ifdef CONFIG_BPF_SYSCALL
-+int bpf_xdp_prog_query(const union bpf_attr *attr, union bpf_attr __user *uattr)
-+{
-+	struct net_device *dev;
-+	struct xdp_mprog *mp;
-+	int err = -ENODEV;
-+
-+	rtnl_lock();
-+	dev = __dev_get_by_index(current->nsproxy->net_ns, attr->query.target_ifindex);
-+	if (dev) {
-+		/* native and generic XDP can't be active at the same time */
-+		mp = dev->xdp_state[XDP_MODE_DRV].mprog ?: dev->xdp_state[XDP_MODE_SKB].mprog;
-+		err = bpf_mprog_query(attr, uattr, mp ? rtnl_dereference(mp->entry) : NULL);
-+	}
-+	rtnl_unlock();
-+	return err;
-+}
-+#endif
-+
- static void dev_xdp_uninstall(struct net_device *dev)
- {
- 	struct bpf_xdp_link *link;
-@@ -10699,6 +10960,13 @@ static void dev_xdp_uninstall(struct net_device *dev)
- 
- 		dev_xdp_set_link(dev, mode, NULL);
- 	}
-+
-+	for (mode = XDP_MODE_SKB; mode < __MAX_XDP_MODE; mode++) {
-+		while ((link = xdp_mprog_first(dev->xdp_state[mode].mprog))) {
-+			WARN_ON(xdp_mprog_detach(dev, mode, &link->link));
-+			link->dev = NULL;
-+		}
-+	}
- }
- 
- static int dev_xdp_attach(struct net_device *dev, struct netlink_ext_ack *extack,
-@@ -10707,8 +10975,6 @@ static int dev_xdp_attach(struct net_device *dev, struct netlink_ext_ack *extack
- {
- 	unsigned int num_modes = hweight32(flags & XDP_FLAGS_MODES);
- 	struct bpf_prog *cur_prog;
--	struct net_device *upper;
--	struct list_head *iter;
- 	enum bpf_xdp_mode mode;
- 	bpf_op_t bpf_op;
- 	int err;
-@@ -10747,13 +11013,9 @@ static int dev_xdp_attach(struct net_device *dev, struct netlink_ext_ack *extack
- 		return -EBUSY;
- 	}
- 
--	/* don't allow if an upper device already has a program */
--	netdev_for_each_upper_dev_rcu(dev, upper, iter) {
--		if (dev_xdp_prog_count(upper) > 0) {
--			NL_SET_ERR_MSG(extack, "Cannot attach when an upper device already has a program");
--			return -EEXIST;
--		}
--	}
-+	err = dev_xdp_check_upper(dev, extack);
-+	if (err)
-+		return err;
- 
- 	cur_prog = dev_xdp_prog(dev, mode);
- 	/* can't replace attached prog with link */
-@@ -10817,6 +11079,8 @@ static int dev_xdp_detach_link(struct net_device *dev,
- 	ASSERT_RTNL();
- 
- 	mode = dev_xdp_mode(dev, link->flags);
-+	if (link->link.attach_type == BPF_XDP_INGRESS)
-+		return xdp_mprog_detach(dev, mode, &link->link);
- 	if (dev_xdp_link(dev, mode) != link)
- 		return -EINVAL;
- 
-@@ -10923,8 +11187,11 @@ static int bpf_xdp_link_update(struct bpf_link *link, struct bpf_prog *new_prog,
- 	netdev_lock_ops(xdp_link->dev);
- 	mode = dev_xdp_mode(xdp_link->dev, xdp_link->flags);
- 	bpf_op = dev_xdp_bpf_op(xdp_link->dev, mode);
--	err = dev_xdp_install(xdp_link->dev, mode, bpf_op, NULL,
--			      xdp_link->flags, new_prog);
-+	if (link->attach_type == BPF_XDP_INGRESS)
-+		err = xdp_mprog_replace(xdp_link->dev, mode, link, new_prog);
-+	else
-+		err = dev_xdp_install(xdp_link->dev, mode, bpf_op, NULL,
-+				      xdp_link->flags, new_prog);
- 	if (!err)
- 		old_prog = xchg(&link->prog, new_prog);
- 	netdev_unlock_ops(xdp_link->dev);
-@@ -10982,17 +11249,21 @@ int bpf_xdp_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 	}
- 
- 	netdev_lock_ops(dev);
--	err = dev_xdp_attach_link(dev, extack, link);
-+	if (link->link.attach_type == BPF_XDP_INGRESS)
-+		err = xdp_mprog_attach(dev, extack, link, attr);
-+	else
-+		err = dev_xdp_attach_link(dev, extack, link);
- 	netdev_unlock_ops(dev);
--	rtnl_unlock();
- 
- 	if (err) {
-+		rtnl_unlock();
- 		link->dev = NULL;
- 		bpf_link_cleanup(&link_primer);
- 		goto out_put_dev;
- 	}
- 
- 	fd = bpf_link_settle(&link_primer);
-+	rtnl_unlock();
- 	/* link itself doesn't hold dev's refcnt to not complicate shutdown */
- 	dev_put(dev);
- 	return fd;
-
-pw-bot: cr
