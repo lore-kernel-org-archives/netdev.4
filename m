@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237983;
-	b=s0w2bfJ/nDEoPjeoJr1BrYNOX+rIjMm9NDvil+1h/LWboIDTGmSKP84EreeIb5BXJA1I
-	 QfXonMi89RTxMOXqfzk+nNTYBOE5FvMc809HGVLpkRxeNZ51ZJEB83i83oQj7JbhsVnmL
-	 MwjniXPlKcaU5dvgiyi3LZNajXeodTJjzW8s5mSV7IFI24bGnkaKUoNd3JFen78IO8SbS
-	 xNCriVd2bQ8nX9ELkkj8ukkYSyiAZ50RXVfw9h401vauG1kkGhOm8/CXBpFwSc5FvsTBb
-	 5omhls9CEQRKT1hy1ZH4KhUWsw+NNfqJY7hisNOOKCwl7Q6+FOtLhu9GWlmZ0Z8s04w==
+	t=1797238106;
+	b=Pm8zdQIxuMZ40BK1xEmzqUv5eYdpS6z3BlMUOJKUUvM9NWhyAbeeU1uOwp3Cry80WUE4
+	 sIXE4eGLY9E3i7fTIF5k0CJ/qB0BAeP1eXdh/j8Q3azPNGXDPm4cSZM/ungovJbavZZ9A
+	 oyYjhn4oYo9id+tPzwDdWWYz7bELXlLNDoXNZh7lWVin3XFUKeFuU5rwuFUw4jWUpweHn
+	 KaQoXPCVBbtJRCDj0w9Vw3xNrswaNHu/xwlBwarksHb6T+pwvugFiPHiGuyZrxv0b+M87
+	 DqHTOV5Ezxallk3Sk7ZtLlSnHqxCXnkYWPDGBEEUjw4xRKgwLWXJ/3QkHDGRw7gzkPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237983;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=p2pZPZLOkxsMEAKqQ4lhWm5tM6TMPWAZ1NkwZGoi9g4=;
-	b=kl8wsOz2bZOPDkSysU6s6/KSVucZQ6zqEUcpxkfLDSvM6lAMbG8KfFQwwfkO1U/TAz+S
-	 WXKriPBWnFmtJI8DdIktKm4EaRBMX1Jb7k3l2S7Hpqml9bjwZO1srK8eMbp4WuXqmGv0l
-	 xOVYf0gfW9+MsrXPlCkJ2W0kdwFnWBFe8WF2hBszr7uv90D5MxwNyqzmt4kixb9v/Hqme
-	 3M+j96kMLntMOmZkfdEqK/HpJAiDnz9BAlEZWAS61/ldxWw4w1kpdS64WbqHTD2B7zMus
-	 z+Ev7VNbrqMA0ePk/KofKrD25EglsyyCeSRIHM0tpKVq1vTiRMpQr0s68E5S+6xHYeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238106;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=C28xn7XE+qo716lrUd8/DCQGHdAYN9FKma+ZyAxJiLY=;
+	b=r/uv2t6Jf3VpmOuiujqncbYZF4ogZtXez5T1zcTY2ocp7ASfABsa5m/Wrn9INKt07WKQ
+	 yyxxIymdoxbnPm8IdhF6xZoEoaTQEjA1BCHh9O2qysReVrNybCnb4WeqZ+Y0Jj/rgprCW
+	 HwR+SXxEsPDnVcRZOTkwVXYvIqdd8LCHZ47UqFG8fvdgDHtqlMwKi5dmAVTc/KptCFio+
+	 sx2ZFbPfWEtRbknptggr5JtJG9c+VuBKcyqbSo80+5TwXghDOPxCPVr+MEm6FojtSkpHc
+	 38aeecPodpxEHloCkDGyyzUNT5jknmbJnDM7IBRTTqzJj0A2MhpryJVqB1urTfx0n/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="Lq/D6aW3";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=ens-lyon.fr;
+	spf=pass smtp.mailfrom=ens-lyon.fr;
+	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=AcdYp1Xq;
+	arc=none smtp.remote-ip=140.77.167.80
+Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F0E606A31D;
-	Mon, 14 Dec 2026 08:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F0E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F09606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 08:48:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Lq/D6aW3
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE8jkYM32941971, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797237946; bh=p2pZPZLOkxsMEAKqQ4lhWm5tM6TMPWAZ1NkwZGoi9g4=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=Lq/D6aW3yVqSmaYu7Wk2iQIy/oa+99dYwdvxihHfj8lIZZ2JKgtGCQKHi4M1qHRZO
-	 Hd9o07mjyvMsAlWSHvLEaWG0M716Bch8MJ1FHXWLJUlK00mnWT2+UAvA0KgwjS61jJ
-	 UzMzU0kQxCMGre+mQ8spDGVqMB+76bUXNQhdCEHEeNxc2xxI5rNLyRqmm53ofDa8SW
-	 J5v+rfTNt1xgnmqkDo6AoJJ59kHjZW1UVUFQC+zVgocsafJ8v6VSVcYavar6o36Kse
-	 BjBIAEtKaqs57ikC7oPydB8sWhUB73TfiJ+cwctEP6Tfz0D1Yaq4v+mFxsq8UK+DJD
-	 WLwmJuHMhZV0w==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE8jkYM32941971
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 14 Dec 2026 16:45:46 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 16:45:45 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 14 Dec 2026 16:45:45 +0800
-From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
-	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
-	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
-	<mail@birger-koblitz.de>
-Subject: RE: [PATCH net-next v11 04/12] r8152: fix flow control for
- RTL8156/RTL8156B/RTL8157/RTL8159
-Thread-Topic: [PATCH net-next v11 04/12] r8152: fix flow control for
- RTL8156/RTL8156B/RTL8157/RTL8159
-Thread-Index: AQHdhuUSytCADjeF1EeyDnDABKyjubdYmJaAgAOnttA=
-Date: Mon, 14 Dec 2026 08:45:45 +0000
-Message-ID: <97c1570d1edc41c2a7493528a9e19da6@realtek.com>
-References: <20261208072343.2411-5-nic_swsd@realtek.com>
- <179706560378.3148.14227234412715073355@kernel.org>
-In-Reply-To: <179706560378.3148.14227234412715073355@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=AcdYp1Xq
+Received: from localhost (localhost [127.0.0.1])
+	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 6043122063B;
+	Mon, 14 Dec 2026 09:48:17 +0100 (CET)
+X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
+Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
+ by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
+ with ESMTP id 56sTSS_QNji1; Mon, 14 Dec 2026 09:48:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
+	t=1797238097; bh=C28xn7XE+qo716lrUd8/DCQGHdAYN9FKma+ZyAxJiLY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=AcdYp1Xqo4eGffGMvtESiCBufGPSZGdarLsVDw3YXfnp7hQPoD7ldASaW6eMKKcrz
+	 EwHRywta70bi8rK3AMxwH8XkxsyScPha3wcrEPolVLGS901+L2Js4eZhoWdWqcIuCJ
+	 O+zRGPP05e1+qscsdUnYa8SMWfFpmTXcEbjMrbuVFrSr/M+sfBa51trzzZ1FUKw3CR
+	 wiZJTp+YIAQparJb9rdvjC84ALve5Su30CtKZpwsMDTJZY+Uqlgj3PSkklSdc/8ldt
+	 YV+oLOmTxlhvzoF4JWYwSlstmYaK0CNIGJ/7AhgFUcDuIjjXfRMwNYz5KionvinYmL
+	 scLF2tPC2CjYg==
+Received: from fq-codel-lab.lip.ens-lyon.fr (dhcp-13-199.lip.ens-lyon.fr [140.77.13.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTPSA id 6E2772202A6;
+	Mon, 14 Dec 2026 09:48:16 +0100 (CET)
+From: carina.deaconu@ens-lyon.fr
+To: netdev@vger.kernel.org
+Cc: thomas.begin@ens-lyon.fr,
+	jhs@mojatatu.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow to drop from, if multiple are equal
+Date: Fri, 11 Dec 2026 19:10:54 +0100
+Message-ID: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,102 +79,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
-ZCAxIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
-IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAxIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
-bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
-c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
-QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
-biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
-dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
-bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
-IE9uIFJUTDgxNTcvUlRMODE1OSwgYHJ0bF9mY19wYXVzZV9wa3RfZW4oKWANCj4gICAoZHJpdmVy
-cy9uZXQvdXNiL3I4MTUyLmMsIGNhc2UgUlRMX1ZFUl8xNi9SVExfVkVSXzE3KSBjbGVhcnMgU0xP
-VF9FTuKApg0KPiANCj4gLS0NCj4gDQo+IHI4MTUyOiBmaXggZmxvdyBjb250cm9sIGZvciBSVEw4
-MTU2L1JUTDgxNTZCL1JUTDgxNTcvUlRMODE1OQ0KPiANCj4gVGhpcyBjb21taXQgbW92ZXMgdGhl
-IHBlci1jaGlwIGZsb3cgY29udHJvbCBzZXR1cCBpbnRvIGEgbmV3IGhlbHBlciwNCj4gcnRsX2Zj
-X3BhdXNlX3BrdF9lbigpLiBWRVJfMTAvMTEgbm93IGdldCB0aGUgRkMgdGltZXIgYW5kDQo+IEZM
-T1dfQ1RSTF9QQVRDSF9PUFQgc2V0dXAuIFZFUl8xNi8xNyBnZXQgYSBwZXItc3BlZWQgcGF1c2Ug
-cGFja2V0IGxpbWl0DQo+IHRocm91Z2ggdGhlIG5ldyBQTEFfUEFVU0VfTElNSVQgcmVnaXN0ZXIs
-IHByb2dyYW1tZWQgZnJvbQ0KPiBydGw4MTU2X2VuYWJsZSgpLCBhbmQgU0xPVF9FTiBpbiBQTEFf
-UkNSIGlzIG5vdyBjbGVhcmVkIGZvciB0aGVtIGFzIHdlbGwuDQo+IA0KPiA+IGRpZmYgLS1naXQg
-YS9kcml2ZXJzL25ldC91c2IvcjgxNTIuYyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jIGluZGV4
-DQo+ID4gMTUxNzc1M2Y4NDNlZi4uZTU4YjAxMGM3MzRhZCAxMDA2NDQNCj4gPiAtLS0gYS9kcml2
-ZXJzL25ldC91c2IvcjgxNTIuYw0KPiA+ICsrKyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jDQo+
-IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC01OTYxLDYgKzU5NjYsMTA1IEBAIHN0YXRpYyB2b2lk
-IHI4MTUyYl9lbnRlcl9vb2Ioc3RydWN0IHI4MTUyICp0cCkNCj4gPiAgICAgICAgICAgICAgICAg
-ICAgICAgICAgUkNSX0FQTSB8IFJDUl9BTSB8IFJDUl9BQik7ICB9DQo+ID4NCj4gPiArc3RhdGlj
-IHZvaWQgcnRsX2ZjX3BhdXNlX3BrdF9lbihzdHJ1Y3QgcjgxNTIgKnRwLCB1MTYgc3BlZWQpIHsN
-Cj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gKyAgICAgY2FzZSBSVExfVkVSXzE2Og0KPiA+ICsgICAg
-IGNhc2UgUlRMX1ZFUl8xNzoNCj4gPiArICAgICAgICAgICAgIG9jcF93b3JkX2Nscl9iaXRzKHRw
-LCBNQ1VfVFlQRV9QTEEsIFBMQV9SQ1IsIFNMT1RfRU4pOw0KPiA+ICsNCj4gPiArICAgICAgICAg
-ICAgIG51bV9wYXVzZV9wa3RzID0gMHhhOw0KPiA+ICsgICAgICAgICAgICAgcmF0aW8gPSAxMDAw
-MDsNCj4gPiArDQo+ID4gKyAgICAgICAgICAgICBpZiAoc3BlZWQgJiBfMTBicHMpIHsNCj4gPiAr
-ICAgICAgICAgICAgICAgICAgICAgcmF0aW8gLz0gMTA7DQo+ID4gKyAgICAgICAgICAgICB9IGVs
-c2UgaWYgKHNwZWVkICYgXzEwMGJwcykgew0KPiA+ICsgICAgICAgICAgICAgICAgICAgICByYXRp
-byAvPSAxMDA7DQo+ID4gKyAgICAgICAgICAgICB9IGVsc2UgaWYgKHNwZWVkICYgXzEwMDBicHMp
-IHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgcmF0aW8gLz0gMTAwMDsNCj4gPiArICAgICAg
-ICAgICAgIH0gZWxzZSBpZiAoc3BlZWQgJiBfMjUwMGJwcykgew0KPiA+ICsgICAgICAgICAgICAg
-ICAgICAgICByYXRpbyAvPSAyNTAwOw0KPiA+ICsgICAgICAgICAgICAgfSBlbHNlIGlmIChzcGVl
-ZCAmIF81MDAwYnBzKSB7DQo+ID4gKyAgICAgICAgICAgICAgICAgICAgIHJhdGlvIC89IDUwMDA7
-DQo+ID4gKyAgICAgICAgICAgICB9IGVsc2UgaWYgKHNwZWVkICYgXzEwMDAwYnBzKSB7DQo+ID4g
-KyAgICAgICAgICAgICAgICAgICAgIHJhdGlvIC89IDEwMDAwOw0KPiA+ICsgICAgICAgICAgICAg
-fSBlbHNlIHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgLyogTGluayBkb3duLCBvciBhIHJh
-dGUgdGhlIGRyaXZlciBkb2VzIG5vdA0KPiBhZHZlcnRpc2UNCj4gPiArICAgICAgICAgICAgICAg
-ICAgICAgICogKDUwMCBvciAxMjUwIE1iaXQvcykuIERpc2FibGUgdGhlIGxpbWl0OyB0aGUgbmV4
-dA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgKiBsaW5rIHVwIHByb2dyYW1zIGl0IGFnYWlu
-Lg0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgKi8NCj4gPiArICAgICAgICAgICAgICAgICAg
-ICAgZGV2X2RiZygmdHAtPmludGYtPmRldiwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAiTm8ga25vd24gbGluayBzcGVlZCAoMHglMDR4KSwgcGF1c2UNCj4gbGltaXQgZGlzYWJs
-ZWRcbiIsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3BlZWQpOw0KPiA+ICsg
-ICAgICAgICAgICAgICAgICAgICBvY3Bfd29yZF9jbHJfYml0cyh0cCwgTUNVX1RZUEVfUExBLA0K
-PiBQTEFfUEFVU0VfTElNSVQsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIFBBVVNFX0xJTUlUX0VOKTsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgYnJlYWs7
-DQo+ID4gKyAgICAgICAgICAgICB9DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gRG9lcyB0
-aGlzIGZhbGxiYWNrIGJyYW5jaCBsZWF2ZSB0aGUgZGV2aWNlIHdpdGggU0xPVF9FTiBjbGVhcmVk
-IGFuZCBubyBwYXVzZQ0KPiBsaW1pdD8NCj4gDQo+IFRoZSBSVExfVkVSXzE2L1JUTF9WRVJfMTcg
-Y2FzZSBjbGVhcnMgU0xPVF9FTiBpbiBQTEFfUkNSIGJlZm9yZSB0aGUNCj4gc3BlZWQgZGVjb2Rl
-LCB3aGF0ZXZlciB0aGUgc3BlZWQuIElmIG5vbmUgb2YgdGhlIF8xMGJwcyB0byBfMTAwMDBicHMg
-Yml0cyBpcw0KPiBzZXQsIHRoaXMgYnJhbmNoIGNsZWFycyBQQVVTRV9MSU1JVF9FTiBhbmQgYnJl
-YWtzLiBTTE9UX0VOIHN0YXlzIGNsZWFyZWQuDQo+IA0KPiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5
-cyB0aGF0IHdpdGggU0xPVF9FTiBjbGVhciAiYSBwYXVzZSBmcmFtZSBpcyBzZW50IGVhY2gNCj4g
-dGltZSB0aGUgcGF1c2UgdGltZXIgZXhwaXJlcyIuIElmIFBBVVNFX0xJTUlUX0VOIGlzIG9mZiB0
-b28sIGRvZXMgYW55dGhpbmcgc3RpbGwNCj4gY2FwIHRoZSBudW1iZXIgb2YgcGF1c2UgZnJhbWVz
-PyBUaGlzIGxvb2tzIGxpa2UgdGhlICJrZWVwIHNlbmRpbmcgcGF1c2UNCj4gZnJhbWVzIGluZGVm
-aW5pdGVseSIgY29uZGl0aW9uIHRoZSBwYXRjaCBpcyBtZWFudCB0byBmaXguDQo+IEJlZm9yZSB0
-aGlzIHBhdGNoLCBWRVJfMTYvMTcgbmV2ZXIgY2xlYXJlZCBTTE9UX0VOLiBUaGUgb25seSB3cml0
-ZXIgd2FzIHRoZQ0KPiBWRVJfMTIuLlZFUl8xNSBibG9jayBpbiByODE1Nl9pbml0KCkuDQo+IA0K
-PiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGlzIGNhc2UgZGlzYWJsZXMgdGhlIGxpbWl0ICJy
-YXRoZXIgdGhhbiBwcm9ncmFtbWVkDQo+IGZyb20gYSBndWVzc2VkIHNwZWVkIi4gSXQgZG9lc24n
-dCBtZW50aW9uIHRoYXQgU0xPVF9FTiBzdGF5cyBjbGVhcmVkLg0KPiANCj4gVGhpcyBpcyB0aGUg
-b25seSBwbGFjZSB0aGUgVkVSXzE2LzE3IGxpbWl0IGlzIHNldC4gcnRsODE1Nl9lbmFibGUoKSBw
-YXNzZXMgdGhlDQo+IHJhdyBQTEFfUEhZU1RBVFVTIHZhbHVlIGFuZCBkb2VzIG5vdCBjaGVjayBM
-SU5LX1NUQVRVUyBvciB3aGV0aGVyIGFueQ0KPiByYXRlIGJpdCBpcyBzZXQ6DQo+IA0KPiAgICAg
-c3BlZWQgPSBydGw4MTUyX2dldF9zcGVlZCh0cCk7DQo+IA0KPiAgICAgaWYgKHRwLT52ZXJzaW9u
-ID49IFJUTF9WRVJfMTYpDQo+ICAgICAgICAgcnRsX2ZjX3BhdXNlX3BrdF9lbih0cCwgc3BlZWQp
-Ow0KPiANCj4gVGhlIGNhbGxlcnMgb2YgZW5hYmxlIGdldCBsaW5rIHN0YXRlIGZyb20gb3RoZXIg
-c291cmNlcy4gc2V0X2NhcnJpZXIoKSByZWFkcw0KPiBNSUlfQk1TUiBhbmQgY2FsbHMgZW5hYmxl
-IG9ubHkgb24gYSBjYXJyaWVyLW9uIHRyYW5zaXRpb246DQo+IA0KPiAgICAgaWYgKHI4MTUyX21k
-aW9fcmVhZCh0cCwgTUlJX0JNU1IpICYgQk1TUl9MU1RBVFVTKSB7DQo+ICAgICAgICAgaWYgKCFu
-ZXRpZl9jYXJyaWVyX29rKG5ldGRldikpIHsNCj4gICAgICAgICAgICAgdHAtPnJ0bF9vcHMuZW5h
-YmxlKHRwKTsNCj4gDQo+IHJ0bDgxNTJfcG9zdF9yZXNldCgpIGFuZCB0aGUgY29hbGVzY2UgYW5k
-IE1UVSBkaXNhYmxlL2VuYWJsZSBwYXRocyBvbmx5IGNoZWNrDQo+IHRoZSBjYWNoZWQgY2Fycmll
-ciBzdGF0ZToNCj4gDQo+ICAgICBpZiAobmV0aWZfY2Fycmllcl9vayhuZXRkZXYpKSB7DQo+ICAg
-ICAgICAgbXV0ZXhfbG9jaygmdHAtPmNvbnRyb2wpOw0KPiAgICAgICAgIHRwLT5ydGxfb3BzLmVu
-YWJsZSh0cCk7DQo+IA0KPiBTdXBwb3NlIGVuYWJsZSBydW5zIHdoaWxlIFBMQV9QSFlTVEFUVVMg
-c2hvd3Mgbm8ga25vd24gcmF0ZSBiaXQgYnV0IHRoZQ0KPiBsaW5rIGlzIHVwLCBvciB0aGUgbGlu
-ayBpcyBhdCA1MDAgb3IgMTI1MCBNYml0L3MuIFRoZSBkZXZpY2Ugd291bGQgdGhlbiBrZWVwDQo+
-IFNMT1RfRU4gY2xlYXJlZCB3aXRoIFBBVVNFX0xJTUlUX0VOIG9mZiB1bnRpbCB0aGUgbmV4dCBj
-YXJyaWVyIG9mZi9vbg0KPiB0cmFuc2l0aW9uLiBUaGUgc2FtZSBsb2dpYyBpcyBzdGlsbCBpbiBw
-bGFjZSBhdCB0aGUgZW5kIG9mIHRoZSBzZXJpZXMsIHdoZXJlDQo+IHJ0bF9mY19wYXVzZV9wa3Rf
-ZW4oKSBpcyBjYWxsZWQgZnJvbSBydGw4MTU3X2VuYWJsZSgpLg0KPiANCj4gV291bGQgaXQgYmUg
-YmV0dGVyIHRvIGNsZWFyIFNMT1RfRU4gb25seSBvbiB0aGUgcGF0aCB0aGF0IHByb2dyYW1zDQo+
-IFBMQV9QQVVTRV9MSU1JVCwgb3IgdG8gcmVzdG9yZSBTTE9UX0VOIGluIHRoaXMgYnJhbmNoPw0K
-DQpJJ2xsIG1vdmUgdGhlIFNMT1RfRU4gY2xlYXIgdG8gcmlnaHQgYmVmb3JlIFBMQV9QQVVTRV9M
-SU1JVCBpcyBwcm9ncmFtbWVkLg0KDQo+IA0KPiA+ICsNCj4gPiArICAgICAgICAgICAgIGxvZzJf
-cmF0aW8gPSBpbG9nMihyYXRpbyk7DQo+ID4gKyAgICAgICAgICAgICBudW1fcGF1c2VfcGt0cyAt
-PSBsb2cyX3JhdGlvOw0KPiANCj4gWyAuLi4gXQ0KPiANCj4gLS0NCj4gU2FzaGlrbyBBSSByZXZp
-ZXcgwrcNCj4gaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNo
-c2V0LzIwMjYxMjA4MDcyMzQzLjI0MTEtMS0NCj4gbmljX3N3c2QlNDByZWFsdGVrLmNvbQ0KDQpC
-ZXN0IFJlZ2FyZHMsDQpDaGloLUthaQ0K
+From: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+
+Original bias: When the FQ Codel queue capacity is reached and we proceed
+in fq_codel_drop() to drop packets from the "fat flow" (the flow with
+the biggest size), if there are two or more equal "fat flows", we always
+drop from the first flow found (the flow with the lowest index).
+
+Fix: When searching for the "fat flow", keep a candidate count and, if
+there is more than one candidate, choose a random one to drop from.
+
+Reported-by: Thomas Begin <thomas.begin@ens-lyon.fr>
+Reported-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+Signed-off-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+---
+Changes in v2:
+- Remember first_idx in the first pass and use it directly if ties<=1
+- Start the second pass from first_idx (only if ties>1)
+- Use get_random_u32_below(ties) instead of modulo
+- Improve variable names
+- v1: https://lore.kernel.org/netdev/7336ca91af4536c2a1a96ca60700a815@ens-lyon.fr/
+
+ net/sched/sch_fq_codel.c | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
+index e0fcda26f..4e05ca5ee 100644
+--- a/net/sched/sch_fq_codel.c
++++ b/net/sched/sch_fq_codel.c
+@@ -13,6 +13,7 @@
+ #include <linux/in.h>
+ #include <linux/errno.h>
+ #include <linux/init.h>
++#include <linux/random.h>
+ #include <linux/skbuff.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -139,9 +140,9 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
+ {
+ 	struct fq_codel_sched_data *q = qdisc_priv(sch);
+ 	struct sk_buff *skb;
+-	unsigned int maxbacklog = 0, idx = 0, i, len;
+ 	struct fq_codel_flow *flow;
+-	unsigned int threshold;
++	unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos = 0;
++	unsigned int pick, drop_idx, i, threshold, len;
+ 	unsigned int mem = 0;
+ 
+ 	/* Queue is full! Find the fat flow and drop packet(s) from it.
+@@ -154,14 +155,32 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
+ 	for (i = 0; i < q->flows_cnt; i++) {
+ 		if (q->backlogs[i] > maxbacklog) {
+ 			maxbacklog = q->backlogs[i];
+-			idx = i;
++			first_idx = i;
++			ties = 1;
++		} else if (maxbacklog > 0 && q->backlogs[i] == maxbacklog) {
++			ties++;
++		}
++	}
++
++	if (ties <= 1) {
++		drop_idx = first_idx;
++	} else {
++		pick = get_random_u32_below(ties);
++		for (i = first_idx; i < q->flows_cnt; i++) {
++			if (q->backlogs[i] == maxbacklog) {
++				if (pos == pick) {
++					drop_idx = i;
++					break;
++				}
++				pos++;
++			}
+ 		}
+ 	}
+ 
+ 	/* Our goal is to drop half of this fat flow backlog */
+ 	threshold = maxbacklog >> 1;
+ 
+-	flow = &q->flows[idx];
++	flow = &q->flows[drop_idx];
+ 	len = 0;
+ 	i = 0;
+ 	do {
+@@ -174,12 +193,12 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
+ 
+ 	/* Tell codel to increase its signal strength also */
+ 	WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
+-	WRITE_ONCE(q->backlogs[idx], q->backlogs[idx] - len);
++	WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - len);
+ 	q->memory_usage -= mem;
+ 	__qdisc_qstats_drop(sch, i);
+ 	qstats_backlog_sub(sch, len);
+ 	WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
+-	return idx;
++	return drop_idx;
+ }
+ 
+ static int fq_codel_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+-- 
+2.53.0
+
