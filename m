@@ -1,58 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955865;
-	b=pvU9QY5pWS2ilAMy1BPVLlNtu+AVzRwTQjeYi1d9MD8Ca6y52NEE+INMLVcXy3l9V3Uo
-	 +nvp2ly/OZBO8wrMyv1EIVwtMcpcuxq1jl2LCKybIf2dcilG9QmS5/u7iFKpeKW18E+fo
-	 5ZhxhXrjGIwPsQkeKq9JYgDSukoHjJ5MiqLjAoV0fKOy/AkKVamXm6JoWIvTfMVXa3ML1
-	 Ebav3k+Tu9yu9gkASHbBQkKNPqVZZ5qkgiZNEjxYvtAgumdtJnuAl/fktrlJ21HUWwLTu
-	 WL5cqfKHRev2q9J3nAUrlr6TRWbNiI+8xlHYkYbiDvhfoQWuGr6s2vdAkwY8bzPr0uA==
+	t=1796955889;
+	b=od4d6EbFDIkU0Envv/yGspmWvWtxLqW2M6HMB1spEN/vaHfQEkbhrZwDWjFXkbZjQZzy
+	 qYdBYIijnsx6zCQJ0KQ037xPtQ+CtbZ+Cbltup+ShDDOQyCBtz+Rg+rQGIDQiSI7j9TJc
+	 jNpkZAUEshbG5FInTCfTTUmvqBIkNcIJwfsC729XUyCa9zjvGbNny+rWrmYiipFVlEbaM
+	 hVR9cLLdam/PpSS7w9JImAYDQj2tahI33gPNZZpdEHmfoCiVVQch+i7LU8H7LnRmR/w9b
+	 Fh9kv9OycNwUePPK6zYA0vD4Uuzp/Q8PKbU/EytrxnLdY1IElzxciX9+0W0O9g2zQpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955865;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/ep/DAjY1v4l1sshOkN+bBfEuLq7+8ONd3vLBbaI094=;
-	b=c4aBn5Y9MXeYG7nFMcylM9p2tlzCLMZxAgNcu+3BkqS/LgTr/K56VvO53bohZnw3kZTO
-	 Ui8TglmuzKsn4Ex1ZINO4qXdi/WeNiYNgn2Hvlll5ECkKVGL4TYQTJBzAEU6lrNkBXSAl
-	 vsG7OQaS4deAbFTcSJV+SCg7uvXHO4LVAMYfqAMnfMJyHl/FUx+DrTSUiTksvs5XVLM0y
-	 2KXDeM2ZKUMp2DYSGL4IHCb0fmzBSksZ3ZqoTc2x54MdtbnfrdeCLw9pcjCyjETQYaM3Z
-	 V0aN0VwjX2ONjJ3VxJH45Yk9UQAhJ+Fz1MWls4Ur8EFQdAMzEHG0+gFQRHuJsQ+Nt1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955889;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=owghEgMwGGOacQVpONSoDhq6nX4pnmuEs7VG3yFyjWc=;
+	b=Wrr3RiwfAKEunt7nI9hOkzGQGWzcKv/jK7tJ+kcg6C+RXiMLdpn7ucNAdP31ECe/2fQE
+	 x3EVEPtK4AZYhTKxOmz3mkpS2HZwx5nrTQoUlcm2wWA44cLyIu7mi14sGrXJ6PouY54wY
+	 wgV1SKeZCQ3YlXxU0/6JaGrfElME0rySwrJvdpOT/pNNaUhdNr7xiaV63biC74XUAnngi
+	 ZPhbb+bsjgPSE3u78BFuI29PtnyN94IP4zguYIQm3nyaOC9isl1DSgipN4cUYqIb01/DG
+	 T0z8edNSOxgvY0yfUImTyt9jUtC7Z8rFhHot7B+JBaq829E/U3zwQV3ckU9RJt6PTpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0TQQw7b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YibKq1h5;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99AF606A31A;
-	Fri, 11 Dec 2026 02:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88039606A31A;
+	Fri, 11 Dec 2026 02:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88039606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0TQQw7b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE71F1F0093B;
-	Fri, 11 Dec 2026 02:24:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796955865;
-	bh=/ep/DAjY1v4l1sshOkN+bBfEuLq7+8ONd3vLBbaI094=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J0TQQw7buOJXI4TIhaYkpeL0CyJZhdNBBwzwQzVBiGZDnAGQITEAOTu18c+1ZG3YG
-	 ya7y4ir4TMySMDhmO2K9XOaIX60+hIqPEWL3Y0TPfAuRJVRRknGn9aqP46V6YmChLo
-	 QgzS7P222AujuZ8fUp7bBZUZ8KowtObV3gd0yvJ9PGVM6+wX00cydRj0IC5rLTIXkn
-	 WdOamF4e69gE2HNFb0mqjQmgVF2hW3YmY1z5yFAUmm+iro0faoNnQ9hLK2D8XgaF65
-	 IcaEmdv6IcEox0a7Y4pfz80ZwXiddETYW8ldyxru9YEmipmPhqv/QNRbVksUPz6GyJ
-	 MVizlPb8eBo8g==
-Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
-From: netdev-bot+sashiko@kernel.org
-To: jensemil.schulzostergaard@microchip.com
-Cc: UNGLinuxDriver@microchip.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Fri, 11 Dec 2026 02:24:24 +0000
-Message-ID: <179695586425.3148.1640331466077112637@kernel.org>
-In-Reply-To: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YibKq1h5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796955889; x=1828491889;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=owghEgMwGGOacQVpONSoDhq6nX4pnmuEs7VG3yFyjWc=;
+  b=YibKq1h5Xt2n51kBh/JDiGv+tEYxK8qaG6Z5GaM0i+XydT6Gr5MoYHPG
+   hg8ql4vr+QvS3QFr51BZgMbxTkU1J2f+EqONcO8HiH75eVGzQgyHY3My9
+   mIsXJMcIVhlKLqdPhEk6JOcxKPl73PDdrcw9JMlVvi5Q3V7958R3dCEn8
+   xDGR7d9CGgQ9vlvNKTp+SjkMWxSaVU4BiE5susLs3rli8TRoUxT2Fhwd1
+   12quxFXD1FuIubZ6YHtpedi0LYEaieGBjdrLiY5AO4Jgf1jTogiB2tZGt
+   RYH1oAfwciFqkikpVKJZrifXgd4TsEkt4J4afOL07LWMhIWUV4E255tfz
+   g==;
+X-CSE-ConnectionGUID: Yh+9faORQ3C6dN0avwCy+Q==
+X-CSE-MsgGUID: 4tSFActvSW+oK99VFpA8XA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6019739"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6019739"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:24:48 -0800
+X-CSE-ConnectionGUID: DjxJc63wT+uJ3SG3CsjIFQ==
+X-CSE-MsgGUID: NZsDqUOqQLWPRM+vU/mB4A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15925191"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by fmviesa001.fm.intel.com with ESMTP; 10 Dec 2026 18:24:38 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: florian.bezdeka@siemens.com
+Cc: baolu.lu@linux.intel.com,
+	bhelgaas@google.com,
+	bigeasy@linutronix.de,
+	bp@alien8.de,
+	clrkwllms@kernel.org,
+	corbet@lwn.net,
+	dave.hansen@linux.intel.com,
+	davem@davemloft.net,
+	decui@microsoft.com,
+	dwmw2@infradead.org,
+	edumazet@kernel.org,
+	frederic@kernel.org,
+	haiyangz@microsoft.com,
+	hpa@zytor.com,
+	iommu@lists.linux.dev,
+	jan.kiszka@siemens.com,
+	john.ogness@linutronix.de,
+	joro@8bytes.org,
+	juri.lelli@redhat.com,
+	kris.pan@intel.com,
+	kuba@kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	longman@redhat.com,
+	lpieralisi@kernel.org,
+	maz@kernel.org,
+	mingo@redhat.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	robin.murphy@arm.com,
+	steve.wahl@hpe.com,
+	suravee.suthikulpanit@amd.com,
+	tglx@kernel.org,
+	tj@kernel.org,
+	vasant.hegde@amd.com,
+	vincent.guittot@linaro.org,
+	wei.liu@kernel.org,
+	will@kernel.org,
+	x86@kernel.org
+Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from runtime-isolated CPUs
+Date: Fri, 11 Dec 2026 10:21:49 +0800
+Message-ID: <20261211022149.3041103-1-kris.pan@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
+References: <20261130033709.2704805-1-kris.pan@intel.com> <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,159 +122,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Florian,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Thanks for the LPC / RTL summary and the stmmac pointer!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Just a quick heads-up: this [00/10] thread was an accidental WIP
+posting that I retracted.  The cleaner Phase-1 RFC was posted earlier
+this week [1] (sorry for missing you, John, and Sebastian on Cc), and
+Thomas just outlined a 9-step plan to rework the genirq / vector
+foundation from scratch [2], which should address initial placement and
+driver affinity hints centrally in the core.
 
-- [Medium] In `__lan9645x_stats_view_idx_hw_read()`
-  (drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c:280), the per-…
-- [Low] The ordered workqueue allocated in `lan9645x_stats_alloc()`
-  (lan9645x_stats.c:781, `alloc_ordered_workqueue("%s-stats", ...)`) is…
+I am reworking the series along [2] now and will make sure the three of
+you are Cc'd on the next posting -- and please feel free to Cc me on
+your /proc/irq timing RFC as well.
 
---
+[1] https://lore.kernel.org/r/20261208064413.1613273-1-kris.pan@intel.com
+[2] https://lore.kernel.org/r/87mrqei5u8.ffs@fw13
 
-net: dsa: lan9645x: add port statistics
-
-This adds port counter support to the lan9645x DSA driver. The 32 bit
-hardware counters are polled every 3 seconds by a delayed work into a
-64 bit software copy. They are reported through the standard ethtool
-MAC, PHY, ctrl, pause and RMON stats, through get_stats64, and through
-ethtool -S for the counters that have no standard place.
-
-> diff --git a/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
-> new file mode 100644
-> index 0000000000000..a21afb4d98532
-> --- /dev/null
-> +++ b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
-> @@ -0,0 +1,854 @@
-
-[ ... ]
-
-> +static int __lan9645x_stats_view_idx_hw_read(struct lan9645x *lan9645x,
-> +					     enum lan9645x_view_stat_type vtype,
-> +					     int idx)
-> +{
-> +	struct lan9645x_stat_region region;
-> +	struct lan9645x_view_stats *vstats;
-> +	int err;
-> +
-> +	lockdep_assert_held(&lan9645x->stats->hw_lock);
-> +
-> +	vstats = lan9645x_get_vstats(lan9645x, vtype);
-> +	if (idx < 0 || idx >= vstats->num_indexes)
-> +		return -EINVAL;
-> +
-> +	lan_wr(SYS_STAT_CFG_STAT_VIEW_SET(idx), lan9645x, SYS_STAT_CFG);
-
-[Severity: Medium]
-What happens here if the STAT_VIEW write fails but the bulk reads after
-it succeed?
-
-lan_wr() returns void and only does this:
-
-    WARN_ON_ONCE(regmap_write(lan_tgt2rmap(lan9645x, t, tinst), addr, val));
-
-In that case __lan9645x_stats_view_idx_hw_read() returns 0, but
-vstats->buf holds the counters of the port that was selected before.
-That is usually the last port polled.
-
-__lan9645x_stats_view_idx_update() then copies those values into the
-shadow counters for port idx through lan9645x_stats_update_counter():
-
-    if (hw < (*sw & U32_MAX))
-        *sw += (u64)1 << 32; /* value has wrapped */
-
-    *sw = (*sw & ~(u64)U32_MAX) + hw;
-
-The other port's low half replaces this port's. The next correct read of
-port idx is likely lower than it, so it looks like a wrap and adds 2^32.
-
-The software counters only move forward, so wouldn't this permanently
-inflate rx_bytes, tx_bytes and the frame counters? That affects
-get_stats64 and all of the ethtool paths.
-
-A bulk read error already skips the transfer. Could the view select call
-regmap_write() directly and return its error the same way?
-
-> +
-> +	/* Each region for this index contains counters which are at sequential
-> +	 * addresses, so we can use bulk reads to ease lock pressure a bit.
-> +	 */
-> +	for (int r = 0; r < vstats->num_regions; r++) {
-> +		region = vstats->regions[r];
-> +		err = lan_bulk_rd(&vstats->buf[region.cnts_base_idx],
-> +				  region.cnt, lan9645x,
-> +				  SYS_CNT(region.base_offset));
-> +		if (err) {
-> +			dev_err_ratelimited(lan9645x->dev,
-> +					    "stats bulk read err vtype=%d idx=%d err=%d\n",
-> +					    vtype, idx, err);
-> +			return err;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-
-[ ... ]
-
-> +int lan9645x_stats_alloc(struct lan9645x *lan9645x)
-> +{
-
-[ ... ]
-
-> +	stats->queue = alloc_ordered_workqueue("%s-stats", 0,
-> +					       dev_name(lan9645x->dev));
-> +	if (!stats->queue)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Can this workqueue leak after shutdown?
-
-The queue is not devm managed. The only destroy_workqueue() call is in
-lan9645x_stats_free(), which runs from the probe error path and from
-lan9645x_remove().
-
-lan9645x_shutdown() only cancels the work and then clears drvdata:
-
-    lan9645x_stats_deinit(lan9645x);
-
-    dsa_switch_shutdown(lan9645x->ds);
-
-    dev_set_drvdata(&pdev->dev, NULL);
-
-DSA allows .remove to be called after .shutdown, for example when a
-parent bus driver unregisters its children at shutdown. In that case
-lan9645x_remove() sees NULL drvdata and returns early, so
-destroy_workqueue() never runs.
-
-Would devm_alloc_ordered_workqueue(), or destroying the queue on the
-shutdown path, avoid this?
-
-> +
-> +	mutex_init(&stats->hw_lock);
-> +	spin_lock_init(&stats->sw_lock);
-> +	INIT_DELAYED_WORK(&stats->work, lan9645x_check_stats_work);
-> +
-> +	return 0;
-> +}
-> +
-> +void lan9645x_stats_free(struct lan9645x *lan9645x)
-> +{
-> +	cancel_delayed_work_sync(&lan9645x->stats->work);
-> +	destroy_workqueue(lan9645x->stats->queue);
-> +	mutex_destroy(&lan9645x->stats->hw_lock);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-lan9645x-add-port-stats-v1-1-5986379a9777%40microchip.com
+Thanks,
+Kris
