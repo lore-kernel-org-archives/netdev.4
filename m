@@ -1,130 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983723;
-	b=xoBXK81634fdWaY0IoZpz6qHfFlfjTHlbg20GAvlTjvmkEGoHzmqaQ/x+G/j6PntdrR7
-	 zti0QpvbQXXobSeSRCaouQxKRkAUwsXNj9EB4IklW5UrJzXxyeX8+C/FWmOc4/gfelHsu
-	 VfWsoJIcO2hVZMjue8apYbU+kKDJm1kMrKACS8qNtGwuHhzNmfsj0pJ3kx95Is25iBz06
-	 cHyGpjWzxumK3PeVRgODbIDVhkd+cP5g4AjNDdpyHnvRFA6RexfsXCsEyb96FgNYvKWkw
-	 pef2Z0UreQMxn3Eve2Kk3KsUp42bz7XMwuv2+v647kbr5LfOsWTpg6FWPbwiwxCBarw==
+	t=1796983788;
+	b=VOhbLYyvNvTQwKEC3PVxosO/kRN1qUW8qxDi+AQ5fMYrNDx7PXhr5blL03tcE66B92ZL
+	 Rr9Sc10uB8xlvxELxKNiO04mflSZGwLeA0XyoQvFaOH7KOkthstIqba32glW7nKyW28Hg
+	 bG/o7Lp0bCgMLY4rh+1F0E2tgMgQmfUzkr1KSNVAa3+wzAe0magaNmifXYb/cp46nJWDA
+	 9b074pC3eu86wSzHUO3YWBzqC+11VL9USkbPnFNnsxtzMYlwFn1yCD/k5X7WaEhmUNDkt
+	 Gzw/h+OpnPbjfa6mjJ9G/YGa22pfckOP5la4knxmcXmWmvjzMcXqGdAuU7O7f9Tv6+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983723;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pe6sRjDI/epISChA70HzII3CYihPqBwK8KmNOoSg4rU=;
-	b=z4BvgkeVtPxU7382sEOuCLs342n4qQE8IbywDXqc5vcBy2qLJgp0HEqo42MF+NvxNSXo
-	 GZj98SlcZtR3H6U8CFQdmQmsyWI4IW5LSL36gu9hGzr2YJ9/NmCV2LNXl8FipaKydAP01
-	 vmzkrX7H1wsYC+ACab3UB8PEL8am1KvT7gWBenP15+rbPF8DRmQYlNBGfsi9gHjazbhVk
-	 qIPSdZlMkyOkHjeKLgiwxTYSUVI/TjF/VLdBAQvKwnWcNUvWqAtzLO9dvEV1VNsb26JUI
-	 JbqJXfmlvtdHaBAVwp5PGDa1fN3FZeb4pmuKkXBu1WfHTSEG8BUFqPJLrXMVxq8f4wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983788;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UFmsa5PSksxpDe1wDsyoUx9ShoHn7EDvjAMAS9Ja2r8=;
+	b=s8g4J5qbXO4NWUYWxSYgOoFaRu/c8vUMhlFIS0X7beizmaSj/Z73qi5C1K82E3JczyBP
+	 WQerO0mzAgfTa0Ut4odybppMLJ9SXjVpuqx6F+sXzzC1CbSz49trJpG96NLorrKqZsGMp
+	 A0X+zfO2T/lBKTSTFEc3+iTLtrrAUp2E/Qckr0R+AbHqeyVrm3QEHdBsLQyGcmvyAnqjm
+	 +oVK7Nl23EnyQUJmf8VqU+ZOcEhGOUM6OGPsyXxDwrtjHkXHA7gtpNRCtkjKp2ag4/Rqo
+	 FPEHLa1ecmWwBgiqcXOm1q/VwnpNb9qZvkt9s4zVTk9tPD/OfgZWzT4LyS3MJeNoxUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HyTvZEc7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gyFAJrII;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUyLz3Te;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFA5606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFA5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84843606A32E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HyTvZEc7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gyFAJrII
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pnJB904600
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=pe6sRjDI/epISChA70HzII3C
-	YihPqBwK8KmNOoSg4rU=; b=HyTvZEc79fSlPMrkFkq1UUgEVppWbKzY2EhtuXH3
-	fmtgob6eWvfWrQHWctJHn+izIQZdEiT0fnPvS/U6IkXmrvrEkbYEtYKa5m3enXqG
-	haoCW9+Qf7473tCOGLP8czljnkEJe5ZsS28LGDcbP09vc2lSLrPHtfaPXYzRV5zD
-	H/OVi6ziinKTk3H0N0sLFcuHrTNG8kcoBwzpvucwtihnRIaVc1xka+gRSShFlYYH
-	lg80Z02oRIQkMBZ4SzuXsiZTzmRTK36W9kl78NEVFQbDBIMPA7WdoL/J8Zl3u7Ll
-	1YKvpX3FiUOBRlfezxoDSegSADaop/8WGcPGGKSw94AJbQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9xss-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:08:42 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55daa76673aso19134511cf.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:08:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796983721; x=1797588521; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pe6sRjDI/epISChA70HzII3CYihPqBwK8KmNOoSg4rU=;
-        b=gyFAJrIIjkQBql4cjzYTRxz5VJP/opwwL/2BkhWmXQ3j98OkWhW+0q1WEUQAbkzlgx
-         iY12vGGkzeimH+1F4G79mReXsCyyXK5wiJjcNHtOhDbhO9IK0UBcSknCQw+pzhVYisMj
-         sw7ArTsup58Yo37KxqSWEjbszXl4Wph06YcK7us1Lj03so55ilVHo9wzhKzZvuK3EvKF
-         5/TuBCxykWKdNK0ahxskHhLm7bqX/ZtnpEbrzPoI93zNjr/HFAmoBkwUMWV6S0RecF/q
-         udwSoeWyh+0lRVPgp7CATsbwXMPiqavTGTHseoxsNG9yN8aLjRidTilCHpji6djK7KbB
-         5EFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796983721; x=1797588521;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pe6sRjDI/epISChA70HzII3CYihPqBwK8KmNOoSg4rU=;
-        b=KuNlnJcJ7ah0M5AmsSlPuyrof1vBhRhe/j2wMDD/VYqOwJZ67qScbO9d9gmx1Cf++c
-         sU/QpezUuB7EUj8W11xM8GcL7KO+sHRL3pyy8ilBT0v8AlyiOXEOL2/d9qXMXVa8B1/v
-         AAw2h+228DtbjXZz+wNIYi9PjZv+lZZhwVtULesM33NnY3H0QdB59VRQlLCds0JpGuLl
-         jPIt5gBBEUAhv7mHKgX4S4QASlEUo9wiOZxYp5oxBw6co/gAtxUV3tdZpwB/kaBTCwKj
-         HafVHp4Ma92I0BR0XnoNkuGx6UBte4YtneJaxcwA+hEpBcErjsNbviL7ZslnY/h23mvJ
-         BxNA==
-X-Forwarded-Encrypted: i=1; AL+hErHfLgOM7pKdjBcIyN/oEZRgLzcx/68bHZPwT8vkj+S6zNEno+V/ktp5ZgERvo4ki0DFgPei5a0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z90gwsM5km3kr44vPZZ4l6z39WpIqHm5YqllN/D7caOUgLGs8Dj
-	i+eVKMrZiF0BcgenaOXlMX0H0EDFjj0qHOGEDLq+/kSnc2N7bR40VluRfRv7TvGeraxWcHlkrwt
-	e3GLkCdJnaJyEYwJj1tVN6XmV98RVQt+NmJhzAyxuFaciuNk8nLCJ4RRVs8o=
-X-Gm-Gg: AZFdTZfBjgEiE0VE6T2XhSVtiDANh9TduMNPG4bt6iUaUL6JN/I2j2WMOmvTlwh0wUo
-	CqC2rTBPBS2BTos1XgvYJZXU1NkjChiaGkNn3tC+u+HlsNxq/ItQjfJeybMkbpJPMEwWwMeNmc3
-	s87UHzj5GKQIc1Xm4jAAttihsvX0p7AYBd9wbFH5Hx0B7E4hOEYDyZYzJfhNDgDr8YOgSP/cpsR
-	2JSaakg5gw+IQil+pcidLHAclicu5niUXZwmOYs7Sztyngw9TsxrUPyuS+aEjWAwsYNdWe5fbpX
-	q/8B/g/dBkkvurmV03+aTYN6j67NSJm9xZOUhSf8YxVsVzcSDjDEhugjAocgUzVvl2shM3/OchO
-	CrzUZkZ0i6J6whsdFYoydEMbH1tTVr5LwlHylT/zbUrkwWT8ReRRsz0fIKSSyQyg=
-X-Received: by 2002:a05:622a:14ca:b0:533:2717:6221 with SMTP id d75a77b69052e-55e990caafemr40227491cf.31.1796983721441;
-        Fri, 11 Dec 2026 02:08:41 -0800 (PST)
-X-Received: by 2002:a05:622a:14ca:b0:533:2717:6221 with SMTP id d75a77b69052e-55e990caafemr40226831cf.31.1796983720691;
-        Fri, 11 Dec 2026 02:08:40 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430ba3eesm4279135f8f.59.2026.12.11.02.08.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:08:39 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:08:39 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, maxime.chevallier@bootlin.com,
-        andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
-        alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
-        hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
-        Jose.Abreu@synopsys.com, boon.leong.ong@intel.com, horms@kernel.org,
-        andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
-        martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
-        jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
-        matthew.gerlach@altera.com, boon.khai.ng@altera.com,
-        linux@armlinux.org.uk, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
-        nb@tipi-net.de
-Subject: Re: [PATCH net-next v14 2/5] net: stmmac: remove software VLAN tag
- stripping
-Message-ID: <axvLp_R1ei3NOT54@lore-desk>
-References: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
- <179646788129.3146.10432733850677593398@kernel.org>
- <axP6DyBA-92gZtO9@lore-desk>
- <axRK7-_y0UmjBOHL@lore-desk>
- <willemb.2a2b2b6b252@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUyLz3Te
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD27E1F0093B;
+	Fri, 11 Dec 2026 10:09:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983788;
+	bh=UFmsa5PSksxpDe1wDsyoUx9ShoHn7EDvjAMAS9Ja2r8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PUyLz3TedXsFsm2mlVrOn91eDSyaCcK8iKQkMY7WrxBbVuslovdOwGcTLicNe119k
+	 eowkNf8NYWOtCEnnp0Cns2TjaPigSmUSbEd1Xa9MJ6fs6ctptEJadtglYmRZHgTJRp
+	 WTMsOxqTymPXPBiEnLt4HMBO/Mo3GwFoLMEvnqjUhR8Zv6hW8nXtgm6m43erXCCtWP
+	 9eNpFPJ5SqSAmyW++0lgS3dL6Pm7ZG58qaPPNuKG+XbxHxahKAlKgjZaR8mt0qNyyC
+	 /jYfy0JCs0MKvC/uQsZe0Cq/JvErY7z+oj4n8KWKw3HBX1sg4jk1gUo11qiR28rPdA
+	 BWKNgscvhL6gA==
+Subject: Re: [PATCH net-next v7] net: dsa: motorcomm: Add limited ACL flow
+ statistics support
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Fri, 11 Dec 2026 10:09:47 +0000
+Message-ID: <179698378739.3148.2666748507576380945@kernel.org>
+In-Reply-To: <20261208190947.629582-1-mmyangfl@gmail.com>
+References: <20261208190947.629582-1-mmyangfl@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -134,237 +62,291 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="UooJ++c47gKPGY+I"
-Content-Disposition: inline
-In-Reply-To: <willemb.2a2b2b6b252@google.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfXwwvOntlGkqYj
- mrYd8tiV2081zotKfhcpNn4Dd8q0fOl9195nU9EvuoYfg9GT0I4BzU7zAk72Pqis4aHKzMk7IN5
- KScOWBItNqliluFXnMgdI8uTvfi5YEQ=
-X-Proofpoint-GUID: MLT4jTWRFgzXMHquKP62Fn85m0R0W98j
-X-Proofpoint-ORIG-GUID: MLT4jTWRFgzXMHquKP62Fn85m0R0W98j
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bcbaa cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=jxcYfy2Nw86jvy2mg54A:9 a=wPNLvfGTeEIA:10
- a=5IwsC2xBuVf3wg2685cA:9 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX5jEUxOU+KUUM
- Hs3Nvrmwda6U1YahktZBp8K+yuUX3mjv9ynwop3bKwxY9eLels+v9EyP5VMAvfXcK7mUWtq+yME
- FLRP9SRSftYNQw8GgP4kmyOH0SXmwWo57v6UPJENgOoTuOLIwi5C3VJL7sltSALhdF6uoB38m9d
- /syNr+n0Ux2pw7DsjeH0xuMnrBMs+lDcmnmosJ1MTwb8AakpLwhZQOdNI+wOK/em913xtmDhzNL
- j07+SwM1DfeVHdw0giaNVFboR5RYSQexO+UHj1HA6s8i0SKIl0hQ57EMdYBCJiBJojP3HwRpdYp
- kMBSIbajgX1XfldvMHxCDG0piR66buE+6uqBvZQXe4rI25l8psUNK46tFdbx/21wa0UlbId2Mj5
- o5OZNGskbVuMND0RmeJBzHzdbFnJ1GfGKVCznB1m2HaQhvEkjvL3eLqykzBw7+lY83GpqOoZnhT
- iwv4PrNIwexX6v/zBbQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110040
 
---UooJ++c47gKPGY+I
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-On Dec 10, Willem de Bruijn wrote:
-> Lorenzo Bianconi wrote:
-> > On Dec 05, Lorenzo Bianconi wrote:
-> > > On Dec 05, netdev-bot+sashiko@kernel.org wrote:
-> > > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > > issue(s) to consider.
-> > > >=20
-> > > > Critical: 0 =B7 High: 0 =B7 Medium: 1 =B7 Low: 0
-> > > >=20
-> > > > If you believe none of the issues are legitimate, please reply to e=
-ach
-> > > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > > If any of them are legitimate and you plan to respin, please let pa=
-tchwork
-> > > > know by including "pw-bot: cr" as a separate line at the end of you=
-r reply
-> > > > (one such reply per series is enough).
-> > > >=20
-> > > > - [Medium] With this patch, the PHY is allowed to stop RXC in LPI on
-> > > >   dwmac100/dwmac1000 and on DWXLGMAC builds that have no vlhash/vli=
-ns.
-> > > >=20
-> > > > --
-> > > >=20
-> > > > net: stmmac: remove software VLAN tag stripping
-> > > >=20
-> > > > This removes the software VLAN stripping fallback in stmmac_rx_vlan=
-().
-> > > > stmmac_has_ip_ethertype() is reworked so it still recognises IPv4/I=
-Pv6
-> > > > behind a single in-payload C-tag on RX. NETIF_F_HW_VLAN_CTAG_RX and
-> > > > NETIF_F_HW_VLAN_STAG_RX are now advertised only on cores that actua=
-lly
-> > > > provide hardware RX VLAN offload.
-> > > >=20
-> > > > > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/=
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > > > index b3524d46863da..c429cb9e1ccbe 100644
-> > > > > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > > > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > >=20
-> > > > [ ... ]
-> > > >=20
-> > > > > @@ -8282,15 +8255,15 @@ static int __stmmac_dvr_probe(struct devi=
-ce *device,
-> > > > >  	ndev->features |=3D ndev->hw_features | NETIF_F_HIGHDMA;
-> > > > >  	ndev->watchdog_timeo =3D msecs_to_jiffies(watchdog);
-> > > > >  #ifdef STMMAC_VLAN_TAG_USED
-> > > > > -	/* Both mac100 and gmac support receive VLAN tag detection */
-> > > > > -	ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > > > > -	if (priv->plat->core_type =3D=3D DWMAC_CORE_XGMAC)
-> > > > > -		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > > > > -
-> > > > > -	if (dwmac_is_xmac(priv->plat->core_type)) {
-> > > > > +	if (stmmac_rx_8021q_offload(priv)) {
-> > > > > +		ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > > > >  		ndev->hw_features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > > > >  		priv->hw->hw_vlan_en =3D true;
-> > > > >  	}
-> > > > > +
-> > > > > +	if (stmmac_rx_8021ad_offload(priv))
-> > > > > +		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > > > > +
-> > > >=20
-> > > > [Severity: Medium]
-> > > > Can this change let the PHY stop RXC in LPI on cores where it never=
- could
-> > > > before, with CONFIG_VLAN_8021Q=3Dy?
-> > > >=20
-> > > > Before this patch, NETIF_F_HW_VLAN_CTAG_RX was set on every core. N=
-ow
-> > > > dwmac100/dwmac1000 have no .vlan ops, and dwxlgmac2_vlan_ops has no
-> > > > .rx_hw_vlan. On those cores without vlhash/vlins, NETIF_F_VLAN_FEAT=
-URES
-> > > > is therefore empty by the time stmmac_phylink_setup() runs:
-> > > >=20
-> > > > stmmac_phylink_setup() {
-> > > >     ...
-> > > > 	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
-> > > > 	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-> > > > 		config->eee_rx_clk_stop_enable =3D true;
-> > > >     ...
-> > > > }
-> > > >=20
-> > > > Because of that, RX clock stop is now on by default for dwmac1000 w=
-ith EEE
-> > > > and for DWXLGMAC without vlhash/vlins.
-> > > >=20
-> > > > stmmac_set_rx_mode() still writes the MAC address, hash and frame f=
-ilter
-> > > > registers through stmmac_set_filter() with BH disabled. It does not=
- call
-> > > > phylink_rx_clk_stop_block():
-> > > >=20
-> > > >  *  FIXME: This may need RXC to be running, but it may be called wi=
-th BH
-> > > >  *  disabled, which means we can't call phylink_rx_clk_stop*().
-> > > >  */
-> > > > static void stmmac_set_rx_mode(struct net_device *dev)
-> > > >=20
-> > > > If a multicast join, unicast address change or promisc toggle arriv=
-es
-> > > > while the link is idle in LPI and RXC is stopped, can the hardware =
-filter
-> > > > end up out of sync with the software lists? One example is a missed=
- IPv6
-> > > > solicited-node multicast address, which would break ND until the ne=
-xt
-> > > > set_rx_mode call.
-> > > >=20
-> > > > The commit message acknowledges this window and says a dedicated
-> > > > follow-up will fix it. That follow-up does not seem to be part of t=
-his
-> > > > series. At the last commit of the series ("net: stmmac: rework stmm=
-ac_rx
-> > > > to support XDP rx multi-buff"), stmmac_phylink_setup() still uses t=
-he
-> > > > same NETIF_F_VLAN_FEATURES gate.
-> > > >=20
-> > > > The patch also carries "Fixes: 534df0c1724b", so stable could pick =
-it up
-> > > > without the decoupling change. Could eee_rx_clk_stop_enable be deco=
-upled
-> > > > from NETIF_F_VLAN_FEATURES before this patch, or in the same series?
-> > >=20
-> > > As previously pointed out this issue is not introduced by this patch
-> > > (CONFIG_VLAN_8021Q=3Dn) so I think it should be fixed with a dedicate=
-d patch.
-> >=20
-> > I posted a dedicated fix for this issue here:
-> > https://lore.kernel.org/netdev/20261205-stmmac-keep-rxc-running-v1-1-35=
-f8cb71cb98@oss.qualcomm.com/T/#u
->=20
-> On standard kernels where CONFIG_VLAN_8021Q=3Dy or =3Dm (STMMAC_VLAN_TAG_=
-USED
-> defined in common.h:20-21), __stmmac_dvr_probe() previously set
-> NETIF_F_HW_VLAN_CTAG_RX unconditionally on every core. Because
-> NETIF_F_VLAN_FEATURES includes NETIF_F_HW_VLAN_CTAG_RX, stmmac_phylink_se=
-tup()
-> (stmmac_main.c:1424-1426) kept config->eee_rx_clk_stop_enable =3D=3D fals=
-e on all
-> cores.
->=20
-> With this patch, DWMAC_CORE_GMAC (dwmac1000: hwif.c has .vlan =3D NULL,
-> dwmac1000_dma.c supports dma_cap->eee at line 237, and neither vlhash nor
-> vlins is ever set on dwmac1000) and DWXLGMAC without vlhash/vlins
-> (dwxlgmac2_vlan_ops has no .rx_hw_vlan) now have an empty
-> NETIF_F_VLAN_FEATURES mask even under CONFIG_VLAN_8021Q=3Dy/m. This patch
-> therefore actively flips eee_rx_clk_stop_enable from false to true by def=
-ault
-> on those platforms.
->=20
-> Patch 1/5 in this very series exists because Patch 2/5 newly exposes RXC
-> clock-stop failures on default configs, yet stmmac_set_rx_mode() (running=
- in
-> BH-disabled context without phylink_rx_clk_stop_block()) is left broken u=
-ntil
-> a separate, unmerged follow-up. The linked 2026-12-05 patch was supersede=
-d by
-> PW #1234181 ("net: stmmac: preliminary RXC gating fixes", still new/unmer=
-ged
-> on net-next), which converts to ndo_set_rx_mode_async() and wraps VLAN op=
-s but
-> still leaves EST/PTP unaddressed and does not decouple eee_rx_clk_stop_en=
-able
-> from NETIF_F_VLAN_FEATURES.
->=20
-> Additionally, carrying "Fixes: 534df0c1724b" invites stable backports of =
-this
-> commit without PW #1234181, which would regress default CONFIG_VLAN_8021Q=
-=3Dy/m
-> kernels on stable branches as well. Either land/order the RXC gating fix
-> (PW #1234181 or decoupling eee_rx_clk_stop_enable) before this patch and =
-keep
-> the Fixes: backport safe, or avoid enabling eee_rx_clk_stop_enable until =
-the
-> atomic register accesses are fixed.
->=20
-> (^ bot analysis, obv.)
+Critical: 0 · High: 0 · Medium: 3 · Low: 3
 
-ack, I will fix it in v15.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Regards,
-Lorenzo
+- [Medium] skip_sw flower rules with an empty action list (e.g. `tc
+  filter add dev swpN ingress flower skip_sw dst_ip X` with no action)…
+- [Medium] The baseline for a recycled flow counter assumes
+  FLOWSTATn_STAT can be cleared by writing to it.
+- [Medium] net: dsa: motorcomm: partial counter allocation on shared TC
+  blocks
+- [Low] The patch has one stated reason for never giving a flow counter
+  to a non-skip_sw rule: "software already counts its frames, so a…
+- [Low] The patch also switches the existing meters_map handling from
+  atomic set_bit()/clear_bit() to non-atomic __set_bit()/__clear_bit(),…
+- [Low] net: dsa: motorcomm: delayed hw_stats omits warning on non-
+  skip_sw
 
---UooJ++c47gKPGY+I
-Content-Type: application/pgp-signature; name=signature.asc
+--
 
------BEGIN PGP SIGNATURE-----
+net: dsa: motorcomm: Add limited ACL flow statistics support
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxvLpwAKCRA6cBh0uS2t
-rJGJAQCWfV6/oyS+M6D+ROghxGpc7oOlidSQIHnV4xx1oxDi4QD+Lvw+4ZM8bO7R
-AlRVK6Xv4LRKJPfmznB8ZFgYTEAiOwo=
-=lSB9
------END PGP SIGNATURE-----
+This commit uses the yt921x hardware flow counters to implement
+.cls_flower_stats(). A counter in packet mode is assigned to skip_sw rules
+that cannot drop frames. skip_sw rules whose stats request cannot be met
+are rejected, and non-skip_sw rules never get a counter.
 
---UooJ++c47gKPGY+I--
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index e3f057ed580f5..468ee42b30587 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
+
+[ ... ]
+
+> @@ -1040,6 +1045,49 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+>  	unsigned int i;
+>  	int res;
+>  
+> +	ruleext->stat_applicable = false;
+> +	ruleext->stat_required = false;
+> +	if (cls->common.skip_sw) {
+> +		u8 last_hw_stats = 0;
+> +
+> +		flow_action_for_each(i, act, flow_action) {
+> +			if (i && act->hw_stats != last_hw_stats) {
+> +				NL_SET_ERR_MSG_MOD(extack,
+> +						   "Mixing HW stats types for actions is not supported");
+> +				return -EOPNOTSUPP;
+> +			}
+> +			last_hw_stats = act->hw_stats;
+> +		}
+> +
+> +		if (last_hw_stats & FLOW_ACTION_HW_STATS_DISABLED) {
+> +		} else if (last_hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) {
+> +			ruleext->stat_applicable = true;
+> +			ruleext->stat_required = last_hw_stats !=
+> +						 FLOW_ACTION_HW_STATS_ANY;
+> +		} else {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Unsupported action HW stats type");
+> +			return -EOPNOTSUPP;
+> +		}
+
+[Severity: Medium]
+What happens here when a skip_sw flower rule has no actions? If
+num_entries is 0, the loop never runs and last_hw_stats stays 0. Neither
+the DISABLED nor the IMMEDIATE test matches, so the rule ends up in the
+error arm.
+
+This driver accepted rules like that before this patch, for example:
+
+  tc filter add dev swpN ingress flower skip_sw dst_ip X
+
+With this patch they fail with -EOPNOTSUPP and the message "Unsupported
+action HW stats type". That message does not describe the real cause.
+
+The core helper __flow_action_hw_stats_check() in
+include/net/flow_offload.h lets an empty action list pass:
+
+	if (!flow_action_has_entries(action))
+		return true;
+
+Should the open-coded check here handle the empty case the same way?
+
+> +	} else {
+> +		/* Do not reject non-skip_sw rules for their hw_stats: we cannot
+> +		 * stop software from installing a rule, even by returning an
+> +		 * error code, and such traffic would never have a chance of
+> +		 * reaching the CPU unless it were captured in hardware.
+> +		 *
+> +		 * Do not assign a counter for a non-skip_sw rule either:
+> +		 * software already counts its frames, so a hardware counter
+> +		 * would double-count them.
+> +		 */
+
+[Severity: Low]
+Is the double-counting reason accurate for non-skip_sw rules that the
+hardware completes by itself? The commit message says the same thing:
+
+  "Nor will it get a counter: software already counts its frames, so a
+  hardware counter would double-count them."
+
+Take a non-skip_sw rule whose only action is mirred egress redirect to
+another port on the same switch. It is programmed as
+YT921X_ACL_ACTc_FWD_REDIR plus a destination port. Those frames never
+reach the user port's tc ingress hook, so software does not count them,
+and a hardware counter could not double-count them.
+
+stat_applicable stays false for every non-skip_sw rule, so
+yt921x_acl_stat() returns -EOPNOTSUPP for this rule. tc -s filter show
+then reports 0 packets while the hardware is matching traffic.
+
+The default hw_stats is ANY, which never sets stat_required. So the "HW
+stats not available for non-skip_sw rules" warning in yt921x_acl_add()
+does not fire in this case either.
+
+Could the comment and commit message be reworded? Alternatively, should
+non-skip_sw rules that the hardware terminates be allowed a counter?
+
+> +		flow_action_for_each(i, act, flow_action)
+> +			if (!(act->hw_stats & FLOW_ACTION_HW_STATS_DISABLED) &&
+> +			    (act->hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) &&
+> +			    act->hw_stats != FLOW_ACTION_HW_STATS_ANY) {
+> +				ruleext->stat_required = true;
+> +				break;
+> +			}
+> +	}
+> +
+
+[Severity: Low]
+What happens to a non-skip_sw rule that explicitly asks for delayed
+stats, for example with hw_stats delayed on its action?
+
+tc_act_hw_stats() turns that request into
+FLOW_ACTION_HW_STATS_DELAYED, which does not have the
+FLOW_ACTION_HW_STATS_IMMEDIATE bit set. This loop then leaves
+stat_required false, so yt921x_acl_add() never emits the
+"HW stats not available for non-skip_sw rules" warning.
+
+The request still cannot be met. Non-skip_sw rules never get a
+counter, and the driver does not support delayed stats at all. The
+skip_sw branch above rejects the same hw_stats value with
+"Unsupported action HW stats type". The two branches therefore
+disagree about whether an explicit delayed request counts as asking
+for HW stats.
+
+Nothing breaks, but a user who explicitly asked for delayed hardware
+stats gets no hint that none will be reported. Was leaving out DELAYED
+intentional? If not, dropping the FLOW_ACTION_HW_STATS_IMMEDIATE test
+would set stat_required for both explicit immediate and explicit
+delayed requests. ANY, DISABLED and DONT_CARE would still stay quiet.
+
+[ ... ]
+
+> @@ -1413,9 +1516,13 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
+>  	}
+>  
+>  	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
+> -		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
+> -				    aclrule->action[0]),
+> -			  priv->meters_map);
+> +		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
+> +				      aclrule->action[0]),
+> +			    priv->meters_map);
+
+[Severity: Low]
+This isn't a bug, but this patch also changes the existing meters_map
+handling from clear_bit()/set_bit() to the non-atomic
+__clear_bit()/__set_bit(). That happens here in yt921x_acl_del() and in
+the bookkeeping section of yt921x_acl_add().
+
+Every meters_map access is done under priv->reg_lock, so the change looks
+safe. The commit message does not mention it, though. Could it be noted
+in the commit message or moved to a separate patch?
+
+> +	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN)
+> +		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
+> +				      aclrule->action[0]),
+> +			    priv->flowstats_map);
+
+[ ... ]
+
+> @@ -1467,6 +1575,36 @@ yt921x_acl_add(struct yt921x_priv *priv,
+>  		}
+>  	}
+>  
+> +	if (!ruleext->stat_applicable) {
+> +		statid = YT921X_FLOWSTAT_NUM;
+> +	} else {
+> +		statid = find_first_zero_bit(priv->flowstats_map,
+> +					     YT921X_FLOWSTAT_NUM);
+> +		if (statid < YT921X_FLOWSTAT_NUM) {
+> +			u32 zeros[2] = {};
+> +
+> +			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
+> +			       YT921X_FLOWSTAT_CTRL_EN;
+> +			if (ruleext->r.stat_pkt_mode)
+> +				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
+> +			res = yt921x_reg_write(priv,
+> +					       YT921X_FLOWSTATn_CTRL(statid),
+> +					       ctrl);
+> +			if (res)
+> +				return res;
+> +
+> +			res = yt921x_reg64_write(priv,
+> +						 YT921X_FLOWSTATn_STAT(statid),
+> +						 zeros);
+
+[Severity: Medium]
+How does this behave when the filter is installed on a shared ingress
+block that spans several ports of this switch?
+
+dsa_user_setup_tc_block() registers one block callback per user port.
+A single flower filter on a shared block therefore calls
+yt921x_dsa_cls_flower_add() once per bound port, with the same
+cls->cookie each time. Each call creates its own ACL rule for
+BIT(port) and does its own find_first_zero_bit() on flowstats_map.
+
+With the default hw_stats any, stat_required is false. Suppose only
+one counter is left and two ports are bound. The first port's rule
+gets YT921X_ACL_ACTa_FLOWSTAT_EN. The second one is installed without
+a counter, with no error and no extack message.
+
+The same split happens in another case. The filter is added while all
+YT921X_FLOWSTAT_NUM counters are busy, and a counter is freed later.
+Another port then binds to the block and its copy gets a counter.
+
+On a stats query, fl_hw_update_stats() calls tc_setup_cb_call() with
+err_stop set to false. yt921x_acl_stat() returns -EOPNOTSUPP for the
+port without a counter, and that error is ignored. The port with a
+counter calls flow_stats_update() with FLOW_ACTION_HW_STATS_IMMEDIATE.
+
+As a result, tc -s filter show reports immediate HW stats that cover
+only some of the ports. Traffic matched on the other ports is missing,
+with no indication that the numbers are incomplete.
+
+Should all port copies of one cookie either all get a counter or all
+go without one? For example, yt921x_acl_add() could look up existing
+rules with the same tag and type and follow their choice. That still
+leaves the case where the first copy got a counter and a later copy
+cannot get one. Is there a better way to handle that than rejecting
+the later copy?
+
+[Severity: Medium]
+Is the FLOWSTATn_STAT register known to be writable? Nothing reads the
+value back after this write. No other code in the driver writes a
+statistics register either: METERn_STAT and the MIB counters are only
+ever read.
+
+The software baseline also assumes the write worked.
+yt921x_acl_rule_ext_parse_flow() sets it without reading the hardware:
+
+	ruleext->r.laststat = 0;
+
+yt921x_acl_del() does not touch the counter. yt921x_acl_stat() then
+computes:
+
+	diff = stat - aclrule->laststat;
+
+Suppose the hardware ignores this write, for example because the register
+is read-only, clear-on-read, or cleared by a separate command. Then this
+sequence would report stale counts:
+
+  add skip_sw rule A -> gets counter N, traffic is counted
+  delete rule A      -> only the flowstats_map bit is cleared
+  add skip_sw rule B -> find_first_zero_bit() returns N again
+  first stats query  -> diff = stat - 0, which includes A's old count
+
+Would it be more robust to read the counter after programming it and
+store that value in laststat? Then the delta logic would not depend on
+the register being writable.
+
+> +			if (res)
+> +				return res;
+
+[ ... ]
+
+<sub>AI-generated review, may contain errors.</sub>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208190947.629582-1-mmyangfl%40gmail.com
