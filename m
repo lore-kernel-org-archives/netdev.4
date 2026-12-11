@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965220;
-	b=GqPnK5VXSKpa+TH3f+K+7mtxtYi2dJEZJNbmLipYbOKCt73+qfYyYB/1qJdUa7/TnNe1
-	 tCCkQJNCFSltxCMk0Tr5NF1ztzoxZ6FdhGEizNak6PstzkOf0Ddm95u3qCy+IK/fIk6Ex
-	 7y/HehPzFtOHKouBLGewnXUc9pHGKRF4EOB9R7QQFuuvVFgTh6HUP2BCmf82CxkiJg1pk
-	 wkFxt4H1G7EHgkWNq7cbyUw3wpcauKFaxgy8cdio0vD6ovIoZrJF1+WvEQBwzfclOzxzD
-	 81tHHu9V+f9//W+7zDq2DaNf8gpJBeZ4RRsSm6JHXOVjStOaWY3ydbHmKXOBA+WPP1A==
+	t=1796965215;
+	b=kthcCaf6xui70FqWqjvxW1xLT4UeRxgc5var3gqhVcMqbr/sA4fS4ZFtzTkbQ7imGhM8
+	 hQRfA7Zfql8uOizofBwKbSMSWZLgPOgBA9JbUru8jRSAodwc/F95mxEu8ZHRrtE+NVrE6
+	 lKgGiuo2vJ5ggySKq5LOQooZHEGJAco3lIgayn9aEyj5QsfUVI7G04t9ZDjKnAfw/JbA3
+	 fIE9Ne1jFVCg7iG2YPmWk7oyp70wDAWNPV3aIzm1A8g7VipsVXps36h+aGzj32UjLINQK
+	 r6+7wmWrl0agOBKB12QUyH06pTub/kSklY455Hfzh0yOHpMdUxyAfsd8BknfqDpHz5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965215;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=irWzP9OcjjuaDqAddpxQJlR2JrLdXrevFbljEtRdt4Q=;
-	b=1TK5/kds+Pz1GDhchkZt6eflSlXZvff6RMc8CwS7ebtsAF9J0QneH6+9PS/r4Ue3GmfD
-	 SqzU/AwXUrtUZajhQQg2S7kL2lkx0S7guVomg/Iycy9O62FO5RNgY1wA4uylmepr5NO/B
-	 6pSEkxb5vVAzvBHgCuDoLsazRz1HpVV0555fNc2xE7Z+A1g4/14UTq68eT1ByPL6fkXK9
-	 sOap80pdCJ4UPoBrSCBABu9AIRysT6hYLZ9rEOM6WYpqE6BruzTqHsiOSAgGaSRgFbXhw
-	 b88Bvcba+GFJb+YKkEg2hIL9ZfFdYSW1LQECXQ7bwVCMM5UVc1SKSlZdpX5Qz/CvNdg==
+	bh=LcavG6nBDpGhpf4KIAR/nn9jSw2NJHBM4/LOoM5Szos=;
+	b=xxREYVqWCnJXtbgX8rJR4HteSJswAstxQHZ81p87fo/CucFtvsQL3+nvb5t8B8miTgtj
+	 hngDQ3vM5hhrDpbbZV2rmEI77Ihi7sqxFsvQBu9l9IbNM3VbIytGI4U0FxK+Hq8pPqGz3
+	 txbt8cP/+oTTnBNjXWbIXkfdgVVaYvpY1f2x4VT22Gqs2u+7re+UAjL03NU+1yhGyIw1f
+	 VAj5pY3tzNoElxazp6nfNQq4K+CM6Euh3Z9AVGP9NQ4JbQFndJKlVxloRIpMzbhiJGOL2
+	 W0N1CMACWFc76w0Yadxsq78ZnHcukumQSl8Pyo42F+eeCpUHqiUIhH8eCGTlGGS5J3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkpjRRxu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsmLvuKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27E9606A68F
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 05:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB29606A6B4;
+	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkpjRRxu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6B21F00A04;
-	Fri, 11 Dec 2026 05:00:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsmLvuKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C221F00A06;
+	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965219;
-	bh=irWzP9OcjjuaDqAddpxQJlR2JrLdXrevFbljEtRdt4Q=;
+	s=k20260515; t=1796965215;
+	bh=LcavG6nBDpGhpf4KIAR/nn9jSw2NJHBM4/LOoM5Szos=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QkpjRRxucEjZHPllgFJUVUnuOa6tKce5JBoolaBsSx7wNS+3TT4o0Rwtz4mv6GV2u
-	 bqgTk8ovW6C1fvi5QvI8kk5CPmjGgWQ/bq2aqpZXiIMcCtO7SO9k14Bflma+1t2G3Z
-	 k1umgxNnDjXdSXeCIqaV/FovbGMmJFsLYlf+t/rEsa/hgqZg0+0UgeW2CUNYzwXggi
-	 98UO6scbGx1ypiYAIdd3EQ3YEzt9reI8ll9DJa2xMUCUFo9XT+eUBtvhE13KtENDoc
-	 uJaKkkoQrNywr4nvgytYFa+etvvf1CxtPxf1xvDnNUCL3qcFqEkFeLwZ9TOR8jlc2c
-	 tYK8m6fhtMQcg==
+	b=BsmLvuKmzuhzdEnWvEsxPqW+K+MAXXa1toVF15e11fLvbdtd2qs+k9mV5xyTiBicc
+	 MEQ9EzonYyx99gQEqnP3E4R6+B+7+zo9UWjrd12XSgVC5qor0txrhH3d59fbstobtn
+	 Hy8KD9zHzcvJnlerMNixx/KzgZEIOpBmRJZ5p/L+jKkRhyK1M7rTruCU7mZSTQ9uGC
+	 0LJUFCZSgYlk/iSkGBRI+4ns1XeloOFptujMqDQ652uS5QAp9lOiLQIhRlGrSPxvbo
+	 CPeGDQo6ZzpTeeIvMy/KwTmm80Wa9jqmdB6zB73BRUfE3D1dzY305ipA7YsfwcyrPF
+	 w6615xUDiBAkA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B083800449;
-	Fri, 11 Dec 2026 05:00:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 2DAE53800449;
+	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: phy: convert mdio_bus_phy_pm_ops to
- DEFINE_SIMPLE_DEV_PM_OPS()
+Subject: Re: [PATCH net] netdevsim: allow reload_down when current netns is
+ exiting
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179696521815.4077431.15892152284034694826.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 05:00:18 +0000
-References: <20261205094555.3247270-1-a.shimko.dev@gmail.com>
-In-Reply-To: <20261205094555.3247270-1-a.shimko.dev@gmail.com>
-To: Artem Shimko <a.shimko.dev@gmail.com>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
+ <179696521389.4077431.15467875798879738008.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:13 +0000
+References: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
+In-Reply-To: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
+To: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
+Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, pabeni@redhat.com, jiri@nvidia.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ syzbot+a104228f8a378b00e6ad@syzkaller.appspotmail.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat,  5 Dec 2026 12:45:54 +0300 you wrote:
-> Use DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr() instead of the
-> deprecated SIMPLE_DEV_PM_OPS() and pm_ptr() macros for
-> mdio_bus_phy_pm_ops.
-> 
-> This allows the compiler to drop mdio_bus_phy_suspend(),
-> mdio_bus_phy_resume() and mdio_bus_phy_pm_ops when CONFIG_PM_SLEEP is
-> disabled, without needing __maybe_unused annotations.
+On Fri,  4 Dec 2026 09:16:19 -0500 you wrote:
+> When a network namespace containing a netdevsim instance is destroyed,
+> devlink_pernet_pre_exit() reloads the devlink instance back into
+> init_net. If debugfs dont_allow_reload is set, nsim_dev_reload_down()
+> returns -EOPNOTSUPP without tearing down netdevsim's per-netns
+> notifiers (hwstats netdevice_nb, fib_nb, nexthop_nb), yet
+> devlink_pernet_pre_exit() still moves devlink_net(devlink) to
+> init_net.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] net: phy: convert mdio_bus_phy_pm_ops to DEFINE_SIMPLE_DEV_PM_OPS()
-    https://git.kernel.org/netdev/net-next/c/f1c42c4dd54f
+  - [net] netdevsim: allow reload_down when current netns is exiting
+    https://git.kernel.org/netdev/net-next/c/bca66007272c
 
 You are awesome, thank you!
 -- 
