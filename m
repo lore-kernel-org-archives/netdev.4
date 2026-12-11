@@ -1,84 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013994;
-	b=RlaFK5e2Ip7Dg7slqqVUrWtNTkYR015s4upPjd9cmjDR9jIHTRL0sAM6f12pupqsTUXg
-	 JWU/+UvgV0DLTn6cmqi4jgxi5BdaTw2W8nNZhhbywSwceGUIr8+K6ixcF6p6BZDX6Kxe0
-	 EcsuPsm/8qMoHQKeFjEGJdDNRL101v/iORdz9tWooWD5Nj1mZIhzya2MrF/9+i16X+Ppz
-	 h/9M27wQcIMtcwlAy9SR4gkFfWaaMI2vQlMvrsrZq2zSquZOrNhPeCnTwe0WI5AZ9lIOw
-	 QxBZmWewLNQen70zc4MalAfKwLJN8CvI9gB+b07F5oRz2itdPypuFv/caXlABVDScCw==
+	t=1797014337;
+	b=dGewEqol1r/WEl9ae0ZVjjR4zgM3rnHlIvrYndRdejkOkFTJ0EMuzIgAixacT9BwMeo1
+	 cIgvKdC2zVpdu5aFjt0GTqumm8WIr00Z2omuygfgsmjjii3TRqSrIFSPwM2iDHv3i7nMq
+	 P4wafcYZJJFMf5NFgjS7q/OESumBU0GLiZQVYMXHB/lVLO31MQRoj818HGN+uEovcz8q7
+	 rHHLk/MQCH6auJXK+TvU5ET4E2Ub1M5kS6Y62VbCoG3xuPi1YAtkfsUEmDbZh4bEzr54X
+	 5ilPFP3ZXtfSzH9u43Djl00CxKWlByoO3O6dKhFW/pXqWIrQJRO22mab3jPkE9kzvzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013994;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=P/2oWfjm+Lj7Yr967yIkIIVtTwhIdorkA80DIytz81s=;
-	b=crEkmVIQTf17bpjSExATqGk5a5kkvSdj6Xyku9NdN5lynu5Ob42SWwEYQIj4av+h9FHi
-	 9yOebAlIMqEBLcBoWG32I1PEdO6MEhZsWAQINPGWIkPQ8KyHw+zTMzBL77tcmhuqU5/Yy
-	 06Ss8u8mgF7K9szexLCJw0+RxkESV9p+oNkC93ioD/v15LBmIjb9p3JFoE9XBgOakexdF
-	 KxxvjOVr/+ke8PTAckBn479Vc4ueuurJfNpI7yRNeDvE1e0q3RsgpXN4e5u9K43ucoLAb
-	 +s8WIkL90yTWu6PFIOlZ1cYhOfFVGoTZZnMAzJ55BQyQqehZNcW947xTZ2B1g/F8leA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014337;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=TEaLakuhhC3fjHS/24Txi7S6sMZc/cZC90vsXEAtgzLbgYSXna9SBnRrP9qEd8ATPBbV
+	 GmgVu0EmMCENcDNb/tqj2YEUSDLov4WHGD3f6HuTXMvYh0Dd0vXQwwGTsnzz5W06t5ZrY
+	 su0IWm4tq7knYB47cliU1TwW5wv+UZDeNWukOX+Z5dOnOhN/z66q82C0hIE+Yx+rzXAYo
+	 Elm8wzuXfCucDL3jr/AjPiWdbPqEdA1PPDyfodO2BKjQKCF8oSt6n0qMO2bJcbPBlq4Kr
+	 rgwwl3DoFJ1C+N4NTASHczysr2TDkPIJOy7zQhMxIbg6Mz9ORHdjBuXrUPSKULRlYFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PSWP0q9R;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMDdEDhw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682B6606A31D;
-	Fri, 11 Dec 2026 18:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8F9606A31A;
+	Fri, 11 Dec 2026 18:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PSWP0q9R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797013994; x=1828549994;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=P/2oWfjm+Lj7Yr967yIkIIVtTwhIdorkA80DIytz81s=;
-  b=PSWP0q9Re30h7nQuk5wSfVSfR8ANxGByh8J7O41SE9+4PGO1xqmJr3h+
-   y5LL1yJdVVI5ZVtamQ1UCUq3jhAUcoxfnEpiaUbPdfMZJdmmPgQSpgtvb
-   nYR4QhsYAmRT21nHqIPoDS2iRPe1dPZ+Dnb+QeoEPHYWWsPswgcg2yoar
-   DjERzZkGOhxTHtS7Wqzxh4byylyx4Laz+HOa/F4NH6qqvBSHWaioI7pfh
-   gNfUCyoPizErgQvii5pGpvKLqImGKmANRo80V1XhZ6neHH3+4uveEb4Py
-   RH0t1tXPoSmHRoWAByD2Xrv7KmdYDZEbNttNCrvge1FfNlk6xJRi7qn8W
-   w==;
-X-CSE-ConnectionGUID: KblEFCeYTF68hdnPTVFF1Q==
-X-CSE-MsgGUID: ZwX1Q8h+TCCUbwMsuVhviw==
-X-IronPort-AV: E=Sophos;i="6.29,94,1794873600"; 
-   d="scan'208";a="36526279"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 18:33:14 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:6795]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
- id a3d88712-4e72-4b1a-a2c6-9246ff97b97e; Fri, 11 Dec 2026 18:33:13 +0000 (UTC)
-X-Farcaster-Flow-ID: a3d88712-4e72-4b1a-a2c6-9246ff97b97e
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.217) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 11 Dec 2026 18:33:13 +0000
-Received: from dev-dsk-hagan-1f-c6b5e25f.us-east-1.amazon.com (172.19.159.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 11 Dec 2026 18:33:10 +0000
-From: "Craig I. Hagan" <hagan@amazon.com>
-To: <dima.ruinskiy@intel.com>
-CC: <anthony.l.nguyen@intel.com>, <przemyslaw.kitszel@intel.com>,
-	<intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
-	<tactii@gmail.com>, <aleksandr.loktionov@intel.com>,
-	<moriyax.kadosh@intel.com>, <vitaly.lifshits@intel.com>, <hagan@amazon.com>
-Subject: Re: [PATCH iwl-net] e1000e: fix link stuck at 10 Mb/s after DMoff exit
-Date: Fri, 11 Dec 2026 18:33:02 +0000
-Message-ID: <20261211183302.25054-1-hagan@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <1d570574-0cb6-4812-b6d4-aaafec489ad3@intel.com>
-References: <20261119221548.10466-1-hagan@amazon.com> <1d570574-0cb6-4812-b6d4-aaafec489ad3@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMDdEDhw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CBA1F01562;
+	Fri, 11 Dec 2026 18:38:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797014336;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EMDdEDhwn9BSULpbHgMgwjbfy6XUDS3VBsGw2GgkEa8ig5wBwCY7ORrWI3t9d8yJ4
+	 h0Q8bY1zCmwOjT3LBExJnB9ZxEza9ltoKrFpWKxAVwyS2fYzpzsOBvA99DdRKJXyBG
+	 o3AxKW+B7utRI5W1Y93GwY6YM6H7QQxmo05IZISaCQlHuvJWbVJYiyWlTIMtfd6TFd
+	 wBktV6/9NOiuF0L/Ug5beKSwAhSTRYFQmLziGhAv39nQgNgtq6Q/sI4/VZa1pJScDG
+	 FFwyzhlSHszhRKo7Fwm0udf/eyAlabv22efdrknoVWbPgtu5b/7u2DUI9fskt2DSZc
+	 V+yIDvDUHTJLw==
+From: netdev-bot+sinfo@kernel.org
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
+ kernel@pengutronix.de, Hungyu Lin <dennylin0707@gmail.com>,
+ stable@vger.kernel.org
+Subject: 
+ Re: [PATCH net 1/2] can: gw: reject frame format changes in UID updates
+Date: Fri, 11 Dec 2026 18:38:55 +0000
+Message-ID: <179701433584.3307.14218302409608327298@kernel.org>
+In-Reply-To: <20261211183209.55813-2-mkl@pengutronix.de>
+References: <20261211183209.55813-1-mkl@pengutronix.de>
+ <20261211183209.55813-2-mkl@pengutronix.de>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,34 +65,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, 10 Dec 2026 10:29:13 +0200, Ruinskiy, Dima wrote:
-> One thought - if dmoff_at_lsc was set, the watchdog acts on it, but does
-> not clear it. It relies on it being rechecked at the next LSC. This is
-> OK, as long as that part of the watchdog can be reached only after LSC.
->
-> Currently, this looks to be the case, but would it be more prudent to
-> clear dmoff_at_lsc inside the watchdog after acting on it? Or is there
-> some corner case I am missing here?
+Hi!
 
-Hi Dima,
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Thanks for the review. You are right that nothing explicitly clears
-dmoff_at_lsc. I believe the resets implicitly clear it, but to be safe,
-I am going to post an update to explicitly do this.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-	if (mac->dmoff_at_lsc) {
-		mac->dmoff_at_lsc = false;
-		pcim_state |= E1000_STATUS_PCIM_STATE;
-	}
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-I reran the 7.4.0-rc2 HZ=250 tests with this change behind a Cisco
-C9200: 8 switch power cycles and 26 port-shut trials. All ended at
-1000 Mb/s Full with jumbo pings passing, and the new path was taken 4
-times. I will post v2 as a new thread.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Craig
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
