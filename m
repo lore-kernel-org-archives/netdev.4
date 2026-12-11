@@ -1,75 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797008806;
-	b=lBliIYXHuJUHFkAJtjp/HoYU6R+bBXuas0mGM0doZaksaxnuzOp9Gedv/N9IUkqtTRs/
-	 Mc0PgHS8fu/T7IQE3Zze9I2OUtWH6a8LrBm+3fA0SPZ54NGpjrl/2ZJZ7cXjJ0tAUVd2P
-	 JloPgofRAmuFIfA5s3/APESeprUzMPm7+cj/1WeDlNfBwNef1vjHWvhw7eqaKZEq10aej
-	 N/yUHshHmdLdRHQJp9XlfoKx6pl7EWD88KX+nlQ1V/0MOergSlM7aQjYTTtY/13WOOfYG
-	 a51oa+OOlZDbwsEe+VpZT9HgdM+E0wmwq4kglMA+tGMwltUivFOS1DskZD0tksVJtIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008806;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d5av3iapS4gb4A9op/x/ZhUjkWshRiEgbD5j05zcQNo=;
-	b=WPKB1FyeNTbiCszgkE6os4C+/NlnDJdGKYid216Zph3iRgqDaqCsvN/Z+q0GziuxgRNi
-	 3zXiKX7GVuQ3CZW7FbP3I6ghGF3xdJh+2Os5ZNYuBkE2pvyn2zJj/YhMJyX2psbPpnsOU
-	 ztXQWG0CR3Z64t43CKV7DJQ41572FHcZNZdx0Dj3uCrN4eEn65ruFiteO24yuPdFsic4j
-	 xRLya18vz2GbzU1wvVuqBL0SyEK7sjQOJ7z6ZVFquf5K3qnkjFVS7e7R1Nw6ArSQlTfHw
-	 +3ea61mZjgGUh6AXRQ2jDKevG0V1IzxP/lReeCiLSrukTqf6+OPb+hjWR3h3FDcQVHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvCL9LrW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCA0606AEAC;
-	Fri, 11 Dec 2026 17:06:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvCL9LrW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797008806;
-	b=lh3D65/1ZvWMg2a0yw3oAIttsK9pySDuLlQ85cZ+qtnyyFdSRe2WKGaYYgLTYNe7QosY
-	 NGfIEglVqGyj7W0tRDaljdg7AxDhg9M18rlurc5mcPH4KcoTW7/CjGBUyo6wnPn7tVb3n
-	 eYtslLnjpNb9NL5dxCRVWYHmrmYTX66ai+qCw2Mi+SHN3/edawsIO19JlWPd/sZCkCqAy
-	 yjF8ufMG8ZWedNaKBcWc1PRWPV9OKk5/HJrcnXRGMX8JfsbKJXk2SxtyR6Mw0dDMbQ5He
-	 ak/J/0R2Xrr24Q+w7Xgade8/tqZKWCIQRWcqrX8hbjYItx3Mv2FR8ZbKPC+KjkkVHNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797008806;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d5av3iapS4gb4A9op/x/ZhUjkWshRiEgbD5j05zcQNo=;
-	b=gsTYJcAsd8Iqjw2/Nh26ZaGdEj6QXrDsQlkfU99PSDW28/DriymHi5+4d0Yy4LXLqJRi
-	 3AxcYytGvHOOnXwnMi3O+oY20OlyRKh4SfRT9J46ryIZ4SD9008G1+DxbOCCe7mSV9Lzn
-	 IZeS/DIZs27SLA9otOgO+PjaBr5N3RPnfPyJvGpyCqej2nnALi6D8jRFMp4aEIMbzhlJF
-	 7L7q8ExPrUclTgs9kMZQjKXzOodoQ7hrwcJ/Av45+Og8+7ablDH273b4vbswKHy1a8LqZ
-	 SsvbEoWHvyVjoaWvWLkgt5PjsbgpSGLc/p1/hKvMl7Xb9D86jR2scNARcDQKTfbVSEg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797008832;
+	b=FNfa7pgWyzg0CetWSFFXNHRLNym+JBxUiIMMfMFaqNlxJ2+sy+93DsfsRhGWt+jkXeo2
+	 UPObhhrWftpOTnWbQEGveHlJSU4lV9h7ENjMr3hGoJgSxAg9SbWO8ONyhT7eWYM5WKdh+
+	 RjkqB1gU21FmT9/KwfL9CYDBoFSI9nx9Svr2mVBHpoFImkgeEd7TQ1yuWxOQI90v1ATqp
+	 qTn3O1dWVV3bAkvWqusZsajnXmkc9zoFKcJ1QMCyhYXpJkriN+gpYKNV/DN9NGQMnLpUW
+	 ophZFCtQA3OF0unEAnXv1uGJk6AKWeY7RQ/Y9xAuoJPUKQrBt0sQAwUoG60srkIh3KQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008832;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+	b=ynva2cy6Wkx28gHjP9SQlNChLHkPv7GfVsDIteftZW7AqumgCzBAIaryDS4gNs6BOlCt
+	 3ZLkizYCqFGfIdjM21ZhPOxhHrG/y/VmoqQrKumth/SSINicmrIhYvYOjdSoB+sErnVtB
+	 StkgaOzZQSr3FimZWXLekMiDUhTR5uU8D2UwpO3GvGIzu7gtSD/FtGE6NCIdWdTj06nws
+	 UbUEfnUY8eCyQct9hr+tjbujO5SWkB1fJuRUKGlkW5Ay4D4SjAJwJ8t+P3dBDhEH26oSb
+	 tP2sHUoSPa8bmqvXDNmRe5+yU6Oym1XGocWsyEHl5A27a7/k1rbY+rso8hqUfkOQ+jA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O34gxw+J;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JW7ZfiDN;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D601F1F01562;
-	Fri, 11 Dec 2026 17:06:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008806;
-	bh=d5av3iapS4gb4A9op/x/ZhUjkWshRiEgbD5j05zcQNo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RvCL9LrWR2W+/S6EQqDta1W9LpHxqZooYgEgrpTwSV+xLitaofj7puBpYL8yHYRR1
-	 8yKFwdx91bDji1LlypuCCligBJjhd9w6Xl2IMl1OLVwqeWC6J7EOqgv8tdWFCFsLPj
-	 E/JTGxmTEWvSSrOoT2ChzJkmgmr+ArRRdQT0ebOjrJIqtRPO1eqSnlv/+2Mvr32kvF
-	 IddnfM5tonfgykK4+QgjvBlxtkEEbDU6tntRnbYddlZ4hYi7JXHt1243SiO9gr8bB1
-	 eFgv0y6eX58t3CKrc54UlQwKIlYU5bC0aiJ1PW1cOWrtY73tkMRiOTBt+CH6gg7D0U
-	 NFPMMN4PmRu4w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 66F2D52919;
-	Fri, 11 Dec 2026 17:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A80606A6BE
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A80606A6BE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O34gxw+J;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JW7ZfiDN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797008830;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+	b=O34gxw+JI45wOUhae4LHGYRcHHfHQNTg4+2ZXcRpAN4CaMk/DUXjN6OFEJ5F4fgqFlHQnn
+	iV1VWa2M6fE+cJh9oSsK2KNERjdAJRKaLUYKh/DAGjSXM5VXGnanF9MrZ8WkeKwwR4idjb
+	+5gYjxI9Y9s1564iMzFbdZ0jsUQ589c=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-326--sL19QDhPr2m3SCRNo1qpA-1; Fri, 11 Dec 2026 17:07:07 +0000
+X-MC-Unique: -sL19QDhPr2m3SCRNo1qpA-1
+X-Mimecast-MFC-AGG-ID: -sL19QDhPr2m3SCRNo1qpA_1797008826
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so818784f8f.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:07:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797008826; x=1797613626; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+        b=JW7ZfiDN/I73J+qRKaSiYFqsJUSiBlJxT14HLF9u4WZPNkUtertqyFkJpPtHrUEV9r
+         zDOy0uTKZ+F7gaofaT5BpeoTANsE8Rd6zs50Fa0qWzIW3Kcp5rGUIpXmXpxa/om3OHcU
+         dee6HCTL0OjYPI3GQxYyZ5QhwAMPOvWOHW5M+DFo+KswVuOxNMo4Ri10AhxKUrGhywte
+         vKIpVeUCe3vfWjGXzBR5hc4T3RkN7yMHZBY9o6mpj0O9YAwB8ulW9456GdOZTsccIRgp
+         XgwEFLhhyCGxZ81rohFWNOtzrXIarQoWC4aDki6ANqA4UvjAhMBvDLwB46nDWtbgzxFe
+         WWnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008826; x=1797613626;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+        b=rZ3MqLv7WcYdjHwEb4rcK8ASnp7H3Ed+t2fBQdJ13pE9UMHT2UgVLwyw96jUtXsTDk
+         L2aDuTWYqSRfZiXBYijHhrm0lRlYJe5fryLdI4nm5Wim6FVRF+qoZk/oB1HcJlFLSpz/
+         bqCZii7hrpdMPRkomXoNH5bo7ctZtNWDSiKNeztYJCeUS7/Sc9Rd9+Bm+dcwVEcrP+yI
+         xll1/fqjP5U6fFkDZRlLHHTqGweZnBeGto9v7+zUyDT9TVFei6mnQSP5T6xdyfZe7J/Y
+         rojZ+aHKXjzVPt5bvF10y2ugurT2nlzRZuSfZnq0/uDVyWOnrDyf/HWrac5ar3EZZop6
+         AoaA==
+X-Forwarded-Encrypted: i=1; AL+hErHf4wTDEK5MGeUnvLl9j5t7vi2gO34rjNEArDQ1I91qIpt/8bJ7EnDZ6jrpFwhxR3JAd/od1kI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy0IVxKGNvy7x7Hn870eLdNIT+AgY7miMEPrDdju2e3PrIthNA
+	Kep9qcH46A3rQFLq/KTWsxbSXZikv0yi/EBfWMorQVn9EujpEtOZQowpumys4ErosvyeXDhgOdp
+	uN27DC3GcONER/U04hI8HenqbBNsN3ydhmLi7dCtqfFbNQr1oDzSsdMaJ+A==
+X-Gm-Gg: AZFdTZcJvuHNuL+7UG4usRqk7TyBTTmiZ6TcaFkbiE8wVWNnmxOdGoDotYipw6+2Gwf
+	24cmf9oCg62jncAS7NurLUxFG4E0o6QnXAl1ROiLOtRz14EO4a5+PHwKuj28QZi462OmmrhfBwT
+	rEkozX+v86T+mURVu18wUnl7NQk/vS5vnVmXUPvxbgP37Ah9gKIXpEJExYD4dK08jzz6gDPjWuM
+	RFAPn9T/rXjW4KSqepq3PvAGX+dlmqTiRv8fNaX5Rl29n3qvJr12iD+vtGAv8wP2pf1dtxjFhCA
+	2XXiA3vBrjAbbZZOPkErSQN0U/NIFsv0vZL2zdkE4SfSilWM9eAtWPeq+lbpnU5Nq9udIwhFGy5
+	z/03cXKQd1pTe3t/L8xt2XBgkCMBpz6wjTjFNewgMLLIrw/eqSRMRrD+wO63wQgZ9jH4PQFx8Re
+	tPtt3Bii5L4y+K7/WFqOwlpqDT/fpNVw4y99sUggjM5pdq
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id ffacd0b85a97d-4e33f316b4emr4580150f8f.46.1797008825970;
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id ffacd0b85a97d-4e33f316b4emr4580094f8f.46.1797008825488;
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b730asm6521464f8f.57.2026.12.11.09.07.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+Message-ID: <1f852390-76aa-4d09-a0a7-d76659198dde@redhat.com>
+Date: Fri, 11 Dec 2026 18:07:03 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,157 +111,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
-X-B4-Tracking: v=1; b=H4sIAFUsHGsC/yWMywrCMBBFf6XM2oE01GD9FXGRx2giMimZtAil/
- 26iy3O49+wgVBIJXIcdCm1JUuYG02kAHy0/CVNoDFppM+pxxLRsBkuNoaDLKwekizpro808Twr
- abSn0SJ9f8gZMFe5/Kat7ka891mfOCqErln3sSohDzfmN3cNxfAGphOXdmQAAAA==
-X-Change-ID: 20261211-ipv6-rthdr-bound-e80526269940
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 17:00:05 +0000
-Subject: [PATCH net v4] ipv6: bound routing header recursion
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
- horms@kernel.org, david.lebrun@uclouvain.be, alex.aring@gmail.com, 
- andrea.mayer@uniroma2.it, rostedt@goodmis.org, bigeasy@linutronix.de, 
- clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797008470; l=5173;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=XhWKApLeuofyIJLRm4aiHRbUCYDgB6ZP/2+zXSSsc4I=;
- b=MSKpLrkIdpDpjTHxZSL2Rafo7eHPrgCi2b3hgaI/eY3GYjj+WwCW3/qmYGabY3qelGsTtStf3
- 1spYHqeGh84Ak7o7sFhOP31sOgq4eqZqS+yX26jZb/TpkOHYiI8On/O
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+To: Antonio Quartulli <antonio@mandelbit.com>, Joe Damato <joe@dama.to>,
+ netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-rdma@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, bjorn@kernel.org
+References: <20261104195241.1883539-1-antonio@mandelbit.com>
+ <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+ <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
+ <336ade9d-f559-427b-84fa-c41dc019239e@redhat.com>
+ <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+On 12/11/26 10:42, Antonio Quartulli wrote:
+> On 11/12/2026 09:14, Paolo Abeni wrote:
+>>> BTW: I just noticed this patch was originally submit over a month ago. I have
+>>> no idea, but my guess is that it aged out of patchwork (?) and you may need to
+>>> resend, but I really dunno.
+>>>
+>>> Before resending, you may wanna collect all the tags from this thread (esp
+>>> Dragos') update the commit msg to add all the tags and cite the various
+>>> performance numbers reported by people as evidence for getting this
+>>> applied.
+>>>
+>>> IDK though maybe the netdev maintainers are just waiting on ack from some one
+>>> or something? Not sure, but if it were me I'd probably resend.
+>>
+>> We are simply more far behind the PW backlog than ever due to various reasons.
+>>
+>> After a couple of weeks patches are archived by PW and fall-off our radar. If
+>> this is still relevant, it need to be re-submitted.
+> 
+> The patch [1] is in Awaiting Upstream state since almost the beginning.
+> 
+> I am assuming Jakub set it as such, because he expects any of the sub-maintainers (Saed, Leon, Tariq or Mark?) to pick it up and send it through a PR?
+> 
+> If not, I can just respin.
+IDK who changed that patch status initially. In any case it feel out
+our radar due to the mentioned time limit.
 
-The SRH and RPL receivers call dst_input() after looking up each next
-segment. RTM_NEWROUTE RTN_ANYCAST and SIOCADDRT RTN_LOCAL or RTN_ANYCAST
-routes can select ip6_input() without setting RTF_LOCAL or RTF_ANYCAST,
-leaving a non-loopback, non-VRF dst device. Proxy NDP can also re-enter
-ip6_input() from ip6_forward() before decrementing Hop Limit. A
-127-segment routing header can overflow the kernel stack on these paths,
-including when CONFIG_NET_VRF is disabled.
+I see it's acked by nvidia and still reachable in PW, so I applied it.
 
-Seg6local End routes enter lwtunnel_input(), which already uses
-dev_xmit_recursion() to bound nesting. Alternating End and VRF-local
-segments followed by VRF-local segments can stack a separate routing
-header counter on top of that limit.
+/P
 
-Bound every non-loopback dst_input() handoff from the SRH and RPL
-receivers with the existing dev_xmit_recursion() budget. It is per-CPU
-in normal softirq processing and per-task on PREEMPT_RT. Keep
-dst_input() so LOCAL_IN still sees each processed segment. Account for
-limit drops as input discards and report RECURSION_LIMIT.
-
-A reproducer is available on request.
-
-Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
-Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v4:
-- Cover non-loopback SRH/RPL route and proxy re-entry, as found by the
-  Sashiko automated review of v2 and confirmed against v3.
-- Share dev_xmit_recursion() with seg6local input and remove the task_struct
-  field, as the Sashiko automated review suggested.
-- v3: https://lore.kernel.org/r/20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com
-
-Changes in v3:
-- Read dst->input with READ_ONCE(), as noted by the AI reviewer.
-- Correct peer reachability to require the matching sysctl on all and
-  the VRF master, as noted by the AI reviewer.
-- v2: https://lore.kernel.org/r/20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com
-
-Changes in v2:
-- Keep dst_input() for VRF-local segments, preserving the per-segment
-  LOCAL_IN DROP and NFQUEUE behavior Andrea Mayer reported.
-- Bound nested VRF-local re-entry with a per-task depth, so preemption
-  cannot charge one task for another task's packet.
-- Use a limit of four under CONFIG_KASAN and eight otherwise, following
-  the transmit recursion limit's KASAN stack-budget precedent.
-- Remove v1's CHECKSUM_COMPLETE change: this patch does not decrement
-  Hop Limit on the VRF-local path.
-- v1: https://lore.kernel.org/r/20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com
-
-Andrea's RPL checksum series is now in net. It moves the RPL
-segments_left update to the decompressed header and updates skb->csum
-in the IFF_LOOPBACK Hop Limit block; its second patch unclones the skb
-before editing it. This patch retains those changes and replaces only
-the non-loopback dst_input(skb) call after that block. No RPL checksum
-hunk is dropped. Net-next commit 47f89dfc930b updates the SRH
-IFF_LOOPBACK Hop Limit checksum; this patch leaves that block untouched.
-
-Tested: W=1 normal and PREEMPT_RT bzImage builds completed without
-warnings. KVM base and v3 guests panicked on all eight 127-segment
-non-VRF route/proxy SRH/RPL cases; v4 normal and PREEMPT_RT guests
-survived them with RECURSION_LIMIT drops. Base panicked on the mixed
-seg6local/VRF-local chain, while v3 and v4 survived with drops.
-With CONFIG_NET_VRF=n, base and v3 panicked on 127-segment netlink
-anycast SRH and RPL; v4 survived both with RECURSION_LIMIT drops.
-Plain SRH and seg6local End forwarding delivered packets on both v4
-configs. Earlier local/veth SRH, RPL, LOCAL_IN DROP and NFQUEUE
-probes passed on v4. Final v4 guest logs have no KASAN, BUG or WARNING.
-
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
-
- net/ipv6/exthdrs.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index 843f78d2c6..2c3516f9a1 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
- 			   (__be32 *)addr);
- }
- 
-+static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-+				 struct inet6_dev *idev)
-+{
-+	if (dev_xmit_recursion()) {
-+		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-+		return;
-+	}
-+
-+	dev_xmit_recursion_inc();
-+	dst_input(skb);
-+	dev_xmit_recursion_dec();
-+}
-+
- static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- {
- 	struct inet6_skb_parm *opt = IP6CB(skb);
-@@ -473,7 +487,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 		goto looped_back;
- 	}
- 
--	dst_input(skb);
-+	ipv6_rthdr_dst_input(skb, net, idev);
- 
- 	return -1;
- }
-@@ -639,7 +653,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 		goto looped_back;
- 	}
- 
--	dst_input(skb);
-+	ipv6_rthdr_dst_input(skb, net, idev);
- 
- 	return -1;
- }
--- 
-2.43.0
-
-
+/P
