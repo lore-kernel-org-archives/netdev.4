@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982069;
-	b=fNbtkYVxu6wKmYo6IVprFecYg4Tc5bM8T4DldQcChYY6BnLe45H29P1IrBxEXq9gnRuq
-	 /DndNWXunoLkb02psuLJrfrmMK/Zv579iRMPREzdxnmeELNcMSfrQ0zNmKQMwTs8uvQV2
-	 mwxmKiERJa+MqT6OFah4W9oZR2gT4GiIrWzACXqsWRQ3dD0p7yBle2Zc09OcPeBM1EO2x
-	 djQ7Bn6IKesascGXgtI0LeG5EADXp6gUttNRt9bf7Vhw+aE/erx3BHtT4LYAf5WPHG1eb
-	 1vYl6Qe2Xin3vV/+eNmj6x1yCv8JXqRUzsfTAEAgAYoutPBRCAVk6tn5QPvv08ABlkA==
+	t=1796982142;
+	b=RkuUpfiMnpWZ63Z61VR3p2gsUczrbJIiYS5OZF67hApvH601WpwmzRq3sPXFjz6Tu/5F
+	 78qtRuiResuhR/gCdXN6MFHfUGMMxCB0iyIpHPOO8x3juqglSs1EJXLAue3oMsZSJW7Hd
+	 Z3qXvqtRcW+XrRW/ejaTnokUq1zvz/VgKM6pJUWbYjlNPCgltlduKWV9yTzDbu7/UNGbL
+	 +dCKVCGNw7BbtC6v763C0bcl+FVuQtISXMHXgf+oB+FAU1qj4BELeeeo3z+MTRtQZXZ2M
+	 H9LNFgvmsq0wDi6gnKkZ3m+pV4QryEYNjx0hS+aGuGhSiKhughTv8f0fJ5UhY6iFZcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982069;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
-	b=YxpudmC8AQRW14nyWLJQJmGgLxYB6/h/LUJrf/eA6eDIv+YarD0R1gsWMZivQHleCx4a
-	 P7BYR3BXMZ6wS2GuXcM27Ew5JME0DfA6ohamMFgTp+XJWhQs/+Ldp0naST03wq4mPYCNO
-	 GiTiUGT5ehYLGHv9cclopS49Qx80rb2P4JWMoNGy2CvMYIXndVxgifuMuUyo2r8OD6IB5
-	 CNiBe9lNktEleJZU2s1T1neZlWlYfVdYqBAafS+r+t+F8qOwbjAORXWoq5fzpWFlm8RXq
-	 wcmLzZLMDtAcCZyOETHNEtL8MmsKhmURcHHNQgb/O71DpvdWW49CfWG2iUWA9FqOu5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982142;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
+	 From:To:X-Mailer:References:In-Reply-To;
+	bh=aEJfNFKW9Rk/UvWoT+AreyAKAuHzkoDQl7NI3C5GUQY=;
+	b=fP0a4oPwjKLnW3Pl0KVOegF+kGBaxqUtBTcD+SSZWmNUIHlgW4lylwFjqeBZW0QvlHqZ
+	 tMPxPtOl7hPNlkuKwdweAkL3mP0lzrKZeJcRAC+dTcu5qN6SbJoUBYB4C2zlZ584OBnTU
+	 lkimRqya6rsgmO8dngJyMNA2gdk/bgDkFc55vdx88Up8UGafmKlKRbUWLfShvuQlg3zWp
+	 Ch/gZJlQX9QsQHP0tSJrTNaWSfzwBmVJMnxUSBjXWtWUQydZrevA3nNat9u0n9NPbBYqU
+	 Bs4P04vn4zugObzjwp9Ndz5E7rDjN3IYB8MriWe2MEwvPdAyMkCZ91jFN+SZjZvrWSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QoTAEUwu;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9693606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9693606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2CC606A6AC;
+	Fri, 11 Dec 2026 09:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2CC606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 157971A1A4F;
-	Fri, 11 Dec 2026 09:41:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DC08460223;
-	Fri, 11 Dec 2026 09:41:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D8B4811ED003E;
-	Fri, 11 Dec 2026 10:40:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796982065; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
-	b=KO5Dyv+KFDfOVfXCv2LZIujNhY8gbEvyXlzdcFqa2KI9lDHHndD412a2c56bv9zQDx0bIk
-	TwUjP+Kl+qon6/KHwNwAuDFNH37A1gAJKEtp/d+1pptzzDb/nYxqJSXkWWGIyfKkUdpqYq
-	W39cMYPaxzpR6ZGugOXZwgqx1LkzhTNKWthT/cQVtYNhK6X2RZMGgu2OIhZcVUFHZvjQD5
-	DWpbdIldhW2zB8Xg9Y2A0gK4gE/do8GAJ+1HTk+HFl54cO01/EWOxQ4MlMzqjEbYvuiZdB
-	CCk7jDXgpHbHKz0+whKcAJeNFm0JfbocKpFQsYQYUhXY3RU2yuhneaJq6CsCOw==
-Message-ID: <84048069-8688-419a-9383-78b14d35db0a@bootlin.com>
-Date: Fri, 11 Dec 2026 10:40:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QoTAEUwu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796982139; x=1828518139;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   subject:cc:from:to:references:in-reply-to;
+  bh=T2V1Y6S5FES2aQx9HpQrw6F4Uo7DmPKF72/pIhD9k8c=;
+  b=QoTAEUwuh0EqvPaJSnq1r3wdolENPCdZl21KGxOyjMW7elzSWN/tkGQR
+   WBlEbkrtIfjstoODyoIpd2yh+xvmLpfvXhUpprko4XKkhXAvCY5Pqk1eU
+   2tdRmSscKrUp/PEMprfrNHBvOuIqauVroe2r3HANsvza7KPrLoyKii3Wa
+   FY6nrcCqAdZXDij2NTN+Pk/jJIOlyA9i75b4JETQeWxwsVzVuum8UsOCP
+   zvHeKT+Lv+FoPXmXP3+dKxGtTVUgozQNShxf4aMn41mYlfjzdLM7yk8Ef
+   j7HogHPLV0MJ/x/yllWkCIiouPz5QeBSDuPjzzGHj6KiPfqlG0tjr09M+
+   Q==;
+X-CSE-ConnectionGUID: ne0N4gh0SSCIu4dlv16sjw==
+X-CSE-MsgGUID: zdUGya80RpCfTiadEHfshw==
+X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
+   d="scan'208";a="66769807"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 11 Dec 2026 02:42:18 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 11 Dec 2026 02:42:18 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex02.mchp-main.com
+ (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 02:42:17 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,127 +71,119 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
- descriptor length limits
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Ong Boon Leong <boon.leong.ong@intel.com>, Chen-Yu Tsai <wens@kernel.org>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- bpf@vger.kernel.org
-References: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 11 Dec 2026 10:42:07 +0100
+Message-ID: <DNHT00RGJTME.FHTKVSWNLOAZ@microchip.com>
+Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
+CC: <UNGLinuxDriver@microchip.com>, <andrew@lunn.ch>, <olteanv@gmail.com>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
+X-Mailer: aerc 0.21.0
+References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com> <179695586425.3148.1640331466077112637@kernel.org>
+In-Reply-To: <179695586425.3148.1640331466077112637@kernel.org>
 
-Hi Lorenzo,
+On Fri Dec 11, 2026 at 3:24 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] In `__lan9645x_stats_view_idx_hw_read()`
+>   (drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c:280), the per-=E2=
+=80=A6
+> - [Low] The ordered workqueue allocated in `lan9645x_stats_alloc()`
+>   (lan9645x_stats.c:781, `alloc_ordered_workqueue("%s-stats", ...)`) is=
+=E2=80=A6
+>
+> --
+>
+> net: dsa: lan9645x: add port statistics
+>
+> This adds port counter support to the lan9645x DSA driver. The 32 bit
+> hardware counters are polled every 3 seconds by a delayed work into a
+> 64 bit software copy. They are reported through the standard ethtool
+> MAC, PHY, ctrl, pause and RMON stats, through get_stats64, and through
+> ethtool -S for the counters that have no standard place.
+>
+>> diff --git a/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c b/drive=
+rs/net/dsa/microchip/lan9645x/lan9645x_stats.c
+>> new file mode 100644
+>> index 0000000000000..a21afb4d98532
+>> --- /dev/null
+>> +++ b/drivers/net/dsa/microchip/lan9645x/lan9645x_stats.c
+>> @@ -0,0 +1,854 @@
+>
+> [ ... ]
+>
+>> +static int __lan9645x_stats_view_idx_hw_read(struct lan9645x *lan9645x,
+>> +					     enum lan9645x_view_stat_type vtype,
+>> +					     int idx)
+>> +{
+>> +	struct lan9645x_stat_region region;
+>> +	struct lan9645x_view_stats *vstats;
+>> +	int err;
+>> +
+>> +	lockdep_assert_held(&lan9645x->stats->hw_lock);
+>> +
+>> +	vstats =3D lan9645x_get_vstats(lan9645x, vtype);
+>> +	if (idx < 0 || idx >=3D vstats->num_indexes)
+>> +		return -EINVAL;
+>> +
+>> +	lan_wr(SYS_STAT_CFG_STAT_VIEW_SET(idx), lan9645x, SYS_STAT_CFG);
+>
+> [Severity: Medium]
+> What happens here if the STAT_VIEW write fails but the bulk reads after
+> it succeed?
+>
+> lan_wr() returns void and only does this:
+>
+>     WARN_ON_ONCE(regmap_write(lan_tgt2rmap(lan9645x, t, tinst), addr, val=
+));
+>
+> In that case __lan9645x_stats_view_idx_hw_read() returns 0, but
+> vstats->buf holds the counters of the port that was selected before.
+> That is usually the last port polled.
+>
+> __lan9645x_stats_view_idx_update() then copies those values into the
+> shadow counters for port idx through lan9645x_stats_update_counter():
+>
+>     if (hw < (*sw & U32_MAX))
+>         *sw +=3D (u64)1 << 32; /* value has wrapped */
+>
+>     *sw =3D (*sw & ~(u64)U32_MAX) + hw;
+>
+> The other port's low half replaces this port's. The next correct read of
+> port idx is likely lower than it, so it looks like a wrap and adds 2^32.
+>
+> The software counters only move forward, so wouldn't this permanently
+> inflate rx_bytes, tx_bytes and the frame counters? That affects
+> get_stats64 and all of the ethtool paths.
+>
+> A bulk read error already skips the transfer. Could the view select call
+> regmap_write() directly and return its error the same way?
 
-On 12/10/26 17:48, Lorenzo Bianconi wrote:
-> The XDP TX paths program each buffer into a single TX descriptor and
-> store its length in the buffer1 length field. The width of that field,
-> and whether a second buffer is usable, depends on the descriptor type and
-> DMA mode:
-> 
->  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
->  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
->    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is split
->    into buffer1/buffer2, but the XDP paths never program des3 (the buffer2
->    DMA address), so the DMA would read buffer2 from a stale or zero
->    address.
->  - Legacy normal descriptors only have 11 bits (BUF_SIZE_2KiB - 1), and
->    ring mode has the same buffer2 problem.
-> 
-> Neither TX path enforces these limits. Lengths that are too large are
-> silently truncated (chain mode, GMAC4/XGMAC) or misprogrammed (ring mode):
-> 
->  - stmmac_xdp_xmit_xdpf(): an XDP_TX program can grow a frame with
->    bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
->    normal-descriptor limit with 4K pages and every limit with 64K pages.
->    A devmap egress program can grow the head of a redirected frame the
->    same way, up to the source device's frame size, after the MTU check
->    in xdp_ok_fwd_dev() has already run.
->  - stmmac_xdp_xmit_zc(): the length comes from the userspace XSK
->    descriptor, which the XSK core only bounds by the UMEM chunk size
->    (up to PAGE_SIZE).
-> 
-> In stmmac_xdp_xmit_xdpf(), check the head and every fragment against the
-> maximum buffer length for the current descriptor setup. If one does not
-> fit, drop the frame and roll back the descriptors already programmed. On
-> GMAC4/XGMAC, also reject frames whose total length does not fit in the
-> 15-bit TDES3 packet-size field, as a defensive check.
-> 
-> For AF_XDP zero-copy, dropping single descriptors in the TX loop would
-> desynchronize the in-order XSK completion accounting. Instead, refuse in
-> stmmac_xdp_enable_pool() any pool whose chunk size is larger than the
-> maximum buffer length. Binding then fails with -EOPNOTSUPP, for example
-> with 4K chunks on normal descriptors.
-> 
-> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-> Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
-> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Add missing TX max buffer length check in AF_XDP path.
-> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
-> ---
->  drivers/net/ethernet/stmicro/stmmac/common.h      |  3 +++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 33 ++++++++++++++++++++---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 10 +++++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h  |  1 +
->  4 files changed, 44 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index a972bee66504..d7eea0629806 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -525,6 +525,9 @@ struct dma_features {
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2048
->  
-> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XGMAC) */
-> +#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
-> +
->  /* Power Down and WOL */
->  #define PMT_NOT_SUPPORTED 0
->  #define PMT_SUPPORTED 1
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab..e446a289480c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
->  	return plen > len ? plen - len : 0;
->  }
->  
-> +int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
-> +{
-> +	if (dwmac_is_xmac(priv->plat->core_type))
-> +		return BUF_SIZE_16KiB;
-> +
-> +	if (!priv->plat->enh_desc)
-> +		return BUF_SIZE_2KiB - 1;
-> +
-> +	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
-> +							 : BUF_SIZE_8KiB;
-> +}
+I think the scenario with a write failing and subsequent reads
+succeeding is speculative and improbable. On the SPI attached chip a
+register access only fails when the SPI controller fails, for example on
+a transfer timeout, and such a failure does not go away between the view
+select and the counter reads that follow it.
 
-This conflicts with Chen-Yu's work, we shouldn't need to do the "- 1" thing
-anymore :
+The register helpers in this driver report a failed access with
+WARN_ON_ONCE and do not propagate it. ocelot_write() ignores the
+regmap_write() return value, and ocelot_port_update_stats() selects the
+view the same way. The MAC table select and command sequences in this
+driver have the same shape.
 
-https://lore.kernel.org/netdev/20261208145335.2357050-1-wens@kernel.org/
-
-Can you look at his work see if this works well with this current patch, and
-maybe rebase onto that ?
-
-Maxime
+[...]
