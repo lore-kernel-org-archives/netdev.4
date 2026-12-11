@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972027;
-	b=OJimz7VnS/SHJd8lpFfiXYeLqOxKmwG34jrjxRLyL9jaNoS9Q6jDw5AjOspU4tWj5Snx
-	 QI+UALqOIyt/crz/vc5ntXFHkJOrlTsAl+6F1+cA0VgTjTrwL4zepwXjy+eq6uF35TbLr
-	 6wbfYt/w528/0qtbS5JuTyNwFl7dYIKgaRZBJbzx1Q2qtqx5mG7dqg1JIkiPulWd0dmZb
-	 CM8rqspBtWSco0sxnTMj4CyW/B3LeULiCociTo6pHtFsYs1gZ7fbtTKoXq/w4gO/FUdeb
-	 qJf9836MlW08NNjW6FRtLIyQ3S6sUrycHElJ+SwobsOuTj3nCldfjqGeMjubk1uKOng==
+	t=1796972109;
+	b=IW5dXRJ520o/2549LUNfdCjRA3gn/MjOyfTSzx7hOfASEzY/YUmMVA+/p9+KO/Knwt77
+	 q4DrbbNyeobFvAKS2S+cyZK+fOtp6YjupO9MXtrVkFbwe9PJzZ2uaGqNIHVazRpVGQsyF
+	 3GLFNFsNV/q4oJ7IUF1rB4qzh7fszxxXps7TrMA8TaP7wBOcppfzL53IBaUmv0CC34VYZ
+	 rKkuiKHHNdWlFHoiFYEP6dpOes8rKkKKauXX5kHaEqguPtVd1f5MK80kuxN3Z11VyQPgy
+	 5sNhq4vIjZ0GkZfj+Gl7seo33bBeiWatzA+V9wF0GG3r7uIbarm7EpkmnsxJnHbQKyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972027;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=84csH+XulPXsAIpFDvl4lI81gOEhwBAIqxvwwOcL4f4=;
-	b=kYN4PE2oYcU8DPVCXrUKpKF6GlM5YOhaE6XlzQdLHSolCp1cwji/au+7Rk1Bh8l1WOpS
-	 TObXyvZMe95SEV7zw70RACYx+r6997uYf3LgUPswmQLFBzNgxQm25fCDZcwzZzZphH5zg
-	 mmGkEEbNPSE3HJaEttmaapyCxdYyvYUseAV8YkRb3ssk/MQML938oJmyEF5qHBlvYSS21
-	 pp/LmKzmLr5Zwi1b7jHbzlA7SM5eKDOzDGJTa9QgUzEkNgS7tyEj/lzFS4dbuKLySxsyb
-	 W3lYxedcux3HlDKo0IjI9b4np9YvbPZeB7pAktSbjuI4PZeqI5RwbfhS7eXDS5ImFog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972109;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nMO7UqcAaTuc8u9+kSk0DACi9RAbFpvUP17vycS0TXA=;
+	b=WHx501FBD+6n8S27DjA1pp6/PKWLHDwXVPH4BHQ2mZvqO168S9rrTGCD/GopIRuO6sAa
+	 z2nwlB1w5UWFb/TbUdHVsq+QTA/bvRuuQ9EV4b1SnsXn+SZbd+gbCJvyo0Ap5Vxo+FID4
+	 6OdpnkKEQf8WZOBpisFQc6xBbh35nP/k99jqvLJvr5JffPLs6FlXrmidQP1LS4B7qKA+f
+	 zBu3rm17cOoj66vwPZswqbHMfkjRR6qlYxHS5DyExLs8n+NnP38VpPtjbkuC/7+Pz49Ym
+	 hJ+l/dqhbtNUSJBw9NPKhy1X4Gc2SlAiLNwqar5WDOmHpUPJE1LOMR6s9CmZThNqb7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="Om6ZIt/o";
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFzMnoI8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCD6606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCD6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65979606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=Om6ZIt/o
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 71BA920743;
-	Fri, 11 Dec 2026 07:53:45 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id rrgCM6afCFoN; Fri, 11 Dec 2026 07:53:44 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id E8D5B20764;
-	Fri, 11 Dec 2026 07:53:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com E8D5B20764
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796972023;
-	bh=84csH+XulPXsAIpFDvl4lI81gOEhwBAIqxvwwOcL4f4=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=Om6ZIt/o+Wrj3XRmWBxP/RpNcraxeYMoKuiEzHW/QHDX1FoyN3G+sSnxOltvTZc9m
-	 DQuSNhIlpK0kNd4u7GTUBCRFV4E1jsUo0v/f9pIQCZL0BUnAZXzXnke3M/ZOv+3uDf
-	 Awgf063glzTY0Ty2TUZP0AkqKGc17eSIQCJH/7QNW9+iekRv5LCr55nA2TTszNkSwJ
-	 0n/XhgzvAO7EMOYm6yzjJfnZzqS3HsGNjoQj0x1TwoO5yvhx5rzEb+zvpyx00i3G23
-	 ZeqWWMj9Qi++d1Of/PiwghBEcOizm75l3LKGt/iHdUTOuu3L3xITl5YP3d/bMQeprR
-	 N0HFyahX/zMFg==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 07:53:43 +0100
-Received: (nullmailer pid 523675 invoked by uid 1000);
-	Fri, 11 Dec 2026 06:53:42 -0000
-Date: Fri, 11 Dec 2026 07:53:42 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: <da@citrus-it.co.uk>
-CC: <herbert@gondor.apana.org.au>, <davem@davemloft.net>, <chopps@labn.net>,
-	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
-	<willemb@google.com>, <horms@kernel.org>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>
-Subject: Re: [PATCH ipsec] xfrm: iptfs: don't take the sequence number's
- upper half from skb->cb
-Message-ID: <axud9gH5Uzd2GgfR@gauss4>
-References: <58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFzMnoI8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5998F1F0092B;
+	Fri, 11 Dec 2026 06:55:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972109;
+	bh=nMO7UqcAaTuc8u9+kSk0DACi9RAbFpvUP17vycS0TXA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PFzMnoI8Q352gQ8AwJgSLxjn2xbdLt9Ov/uqli/nknnAPxZpbnl+r1b3yksIFJnK1
+	 kV3Mt5AOJVq4Qu8G5VHIvOAlQWPWKSZuAtRZsqw4HwAIzbwZ6bq6zIn+wR0kHpWRvr
+	 o1BmQcGDjpZdcznedlKQLD0KDzg6pLm8OhECPKwYYWMNZ3kduf8o4Q4UUOZQ8E4E3S
+	 nud/g10xRbkfqUJVOteWG1myhp7C9natpFaS2PaoSHG9LSZ6dn5cHZwMP+b8NwxukA
+	 fIaHYEQBp2zXZ5B7wq76hx9D2dfAcMTcEc2EoYMsUNmb+DrBFEzthcWVlak9vgWjy/
+	 qFpUWyvJJJSzQ==
+Subject: Re: [PATCH net 2/2] net: dsa: unsync attributes on join error path
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, julius@bairaktaris.de, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Date: Fri, 11 Dec 2026 06:55:07 +0000
+Message-ID: <179697210786.3148.9281034675219767313@kernel.org>
+In-Reply-To: <20261208185553.621547-3-mmyangfl@gmail.com>
+References: <20261208185553.621547-3-mmyangfl@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,46 +62,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
 
-On Tue, Dec 08, 2026 at 02:06:47PM +0000, da@citrus-it.co.uk wrote:
-> __esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
-> reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
-> ->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
-> longer holds what xfrm_input() stored there: in skb->cb it overlaps
-> XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
-> ->protocol to the ESP next header just before calling the mode input.
-> 
-> Without ESN, every sequence number therefore has 0x90 (IPPROTO_AGGFRAG)
-> in its upper half. That is harmless while it stays constant, but a
-> packet that decrypts to a different next header moves the window: a
-> lower value makes that packet look old, a higher one makes every
-> following packet look old, and the SA silently drops everything until
-> it is replaced. With ESN, the low byte of the upper half is replaced
-> in the same way.
-> 
-> Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
-> does before it stores it (it returns 0 without ESN).
-> 
-> Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
-> mainline, with an equivalent change and a counter of packets whose
-> cb value was not the expected one: over 190 million packets, the only
-> ones were packets with a corrupted ESP trailer (from a separate sender
-> bug), each of which cost that packet only. Before the change, one such
-> packet with next header 146 made an SA drop all traffic until it was
-> replaced. Only non-ESN SAs were tested. The mainline version builds
-> without warnings (W=1) but has not been run.
-> 
-> The cause was found and this patch written with an AI assistant
-> (Claude, by Anthropic), working from our bpftrace probes and the
-> source; the testing is ours.
-> 
-> Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner
-> packets")
-> Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This patch is does not apply to the ipsec tree.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] net: dsa: dsa_port_bridge_join() error path sets down port to
+  FORWARDING
+
+--
+
+> diff --git a/net/dsa/port.c b/net/dsa/port.c
+> --- a/net/dsa/port.c
+> +++ b/net/dsa/port.c
+> @@ -535,6 +535,8 @@ int dsa_port_bridge_join(struct dsa_port *dp, struct net_device *br,
+>  	 */
+>  	dsa_port_bridge_destroy(dp, br);
+>  	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
+> +
+> +	dsa_port_switchdev_unsync_attrs(dp, info.bridge);
+>  	return err;
+>  }
+>  
+
+[Severity: Medium]
+Does this change the end state of a port that is administratively down
+when the join fails?
+
+dsa_port_switchdev_unsync_attrs() unconditionally calls
+dsa_port_set_state_now(dp, BR_STATE_FORWARDING, true). For standalone
+user ports, dsa_port_enable_rt() and dsa_port_disable_rt() keep the
+invariant that an up port is FORWARDING and a down port is DISABLED.
+
+If dp->user is down when it gets enslaved, new_nbp() starts the bridge
+port in BR_STATE_DISABLED. Before this patch, a failure in
+switchdev_bridge_port_offload() or dsa_port_switchdev_sync_attrs()
+left it there. With this patch, both rollback labels now program
+BR_STATE_FORWARDING into dp->stp_state and the hardware. That includes
+the switchdev_bridge_port_offload() failure case, where sync_attrs
+never ran.
+
+Several drivers have no .port_disable and rely on the STP state alone
+to keep a down port quiet:
+
+- ksz_port_stp_state_set() sets PORT_TX_ENABLE | PORT_RX_ENABLE for
+  FORWARDING, and ksz_phylink_mac_link_down() does nothing to stop
+  traffic.
+- sja1105_bridge_stp_state_set() enables MAC ingress and egress.
+- xrs700x_mac_link_down() is empty.
+- rtl8365mb_setup() explicitly forces DISABLED so that down ports
+  don't forward frames to the CPU.
+
+On those drivers, a failed join of a down port leaves the switch
+forwarding on an interface Linux considers down. That lasts until
+someone cycles the interface up and down again.
+
+dsa_port_bridge_leave() already has the same unconditional FORWARDING.
+Would it make sense to pick the restored state in
+dsa_port_switchdev_unsync_attrs() based on whether dp->user is up
+(FORWARDING if up, DISABLED otherwise), which would cover both paths?
+Or do you prefer to handle the leave path separately and keep this
+fix limited to not making things worse on the join error path?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208185553.621547-1-mmyangfl%40gmail.com
