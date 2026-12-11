@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028813;
-	b=MXvKpP8Qt3hhkRlkQRuyVLW1EDhVg2ZGboJ/8mlZWrtT74oQeqfaYCwWr+ZJwW/9hhJy
-	 d+kl8BOf+kwDqHpUAo05DJOwpTd5tyLyO3EuRCyfymmKeLgjqy7t+GWf4hiIemaWt5zJD
-	 BdGVlJtrC7hx+u2T7sLEWjX/Cu2dCSuW6DSRT58Q/zKlVoroF735+Hy4BZSgrQackml/C
-	 Xs2ROAteilc58OQ+yyx0pJCCYvjLq6BO9b/RObYXqliHL8w1IN73geyJG+99E9t6THs0C
-	 g8PU2rliSTC9GZI3sj8dMnHnjto4Oj3gAPgGUX/UPU3akCOdJMSVoASzxBbz1fHkxuA==
+	t=1797028809;
+	b=0uLRrZBDOCQUmVAlvmJnlKGGTaeVr/fG052aOVQlaxfINC4A5C8KP01tBoTPysDb2nhx
+	 N2H2FKLh4QZ7K5k3A2IKIvAIF5iwyRCjTl6P0iFEv9r+pIr3uwIYXeTBCJqNZ0NDwCiSM
+	 lAqcTlSDO6TMxFSXVqq71LrMdLopzOGyysHeAP0PS18wcl2mDXTp+NiTjmLozmjAFEY13
+	 YRc2MOIrJMLdonA4kjvabkygTg+26mMYEVi/qti4586eqKICHcX3QBF6SpsIfk+Cj5W9X
+	 1/vhT5D+VV+QTNFNFUzo/LnYNNsF0bKvxOjfBvRyLHpkjRpuvnVKFGY+ay179tEbnmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028809;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=tMKkw+fmxpMxW/CEgvYiFgIlbhcA2/GLaZJuamhwiE8=;
-	b=Sl1ri9Rg2mQc/nnRiqOjK2xpXY1ZTCrBJ/3YdLGEFwcIU3YbJ5H1rsdfgtcE2Xty6+GJ
-	 ST+3yS4jIwNxElXXG76JetqCBTh9bqkw1xYCilDlEz6t+a5IwvJi9sFqTRY6WLCenDcMX
-	 XneVW3VXl5yhKiMd23cto0bGFq3HRC22QqTE1kCkBHV1QsCEu0ON0em0FrZs/EG3eC9Jr
-	 zOtzT3cpZdyYm0Rw+qPJDV6ambenHOGq/cvj0y9wOm3i6KBV0vRh8ok3T08/2dAUS83jE
-	 p7+H2ICAq//70ooguUto3qkn76zBGIp/IDfBUyGTz4A49vJOxdQnWzYKqbAkrMA3hgQ==
+	bh=7WEsyOfj1RkSGwVNFa+ffMtZlsYxkxRz+qLxUZSbmPg=;
+	b=ngF6IhQwcMF1Bqbebz97hR1bqv0S+mNJ08oI1R/NQBoa/sUvKmG3DfKmq0gYx89xOAMT
+	 w2DzO/x7sxA5bwRK5CSdErkQJ9OmPFmh2R6laEbQwfyu7hRLLLPmpYIREnEK5CfegyQgQ
+	 gcufiTzMRkjfSiq1LSGBuZV/oi44S/tAPaLzba9EK+e1zZNRmbqK72QHVjy34L+hXI8pJ
+	 QP5GnvVRfAYMr4X3KgziyVUZPELiZaYs/DKK7oc1oBxAMhcTKv9IZjR9EfovW+uo9QuRF
+	 MPOGksy/DThNwKAUZ6kJtlnPd/sgbxLvSr1tDaJ+n7vmGep12g9lwkhk8xCWwRqidNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kY43UiZh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YguuHbiZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F769606A336
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 22:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE63606A31A;
+	Fri, 11 Dec 2026 22:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kY43UiZh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28A3D1F01563;
-	Fri, 11 Dec 2026 22:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YguuHbiZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57C61F01563;
+	Fri, 11 Dec 2026 22:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028813;
-	bh=tMKkw+fmxpMxW/CEgvYiFgIlbhcA2/GLaZJuamhwiE8=;
+	s=k20260515; t=1797028808;
+	bh=7WEsyOfj1RkSGwVNFa+ffMtZlsYxkxRz+qLxUZSbmPg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kY43UiZhHLIvjZQs4Vfto3Fc5DjY5KUzzSb9RqdvykWmFuJPX9myK3D0G0GYv9mGg
-	 Y4ZLuHq8JrhkFmzyyFgRxBEZj0EGeHwgxHhG8oHX+IDee/YcMkFwCi+jBZFR7HUKf7
-	 hMAZhewl6DlMt8iXhkiYakX1adrX2U2Xss3TpbYRgsVLWveqQzw/I9Hfp1jtF2xIRl
-	 aOnERw6uKU/BUg9dlzEKBM/i/dJL5plgxwT5da4U9mXxV6VHFU/xawkBpQEqF6Psbe
-	 KH7rtqJuX/a62x1VTlmQbl1I45qnudJzg5/gcbMrO42SXdRjXKHBNwlMtcFVlbK7ih
-	 fsmLw20Agn1tQ==
+	b=YguuHbiZn1uh/SMm4GIChrhoxq0vFC1oWXkzv36CUirc5HbMcBgqm5vwyWXS1nKVO
+	 uXS6NkEahQKP+m49dxHc3rldFLTklwuIaE+BNToDrh8hnzDuIQe+wcbik1mU/D3HKB
+	 AqZ5kcSSGVW7fRqQkFzONYS27lvHvwpteYfHsc1FXQXAAcwf5iPkXyp4SVySGV1FRf
+	 n868j5rnrJmS4cE9FnhYjPrwWNri4ZdQQCA8j8vAMSzMXtXGwSkhyN54aHCeNHnsMV
+	 3+l0IU6vnsbHhrs1dL73jBFf5Kluj2XlkMI79Vjorq4Y2MvY+mXbIqocm++dRUDhje
+	 GE8RMRjx0rm/Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CABB3808236;
-	Fri, 11 Dec 2026 22:40:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C4C3808236;
+	Fri, 11 Dec 2026 22:40:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,48 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: stmmac: update dev->mtu before reopening
- interface
- on MTU change
+Subject: Re: [PATCH net v4 0/3] net: lapb: fix lock cycles between LAPB and
+ lapbeth
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702881164.989612.13038147935477312391.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:40:11 +0000
-References: <20261208145747.2358314-1-wens@kernel.org>
-In-Reply-To: <20261208145747.2358314-1-wens@kernel.org>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- ansuelsmth@gmail.com, aiyengar1990@gmail.com, james.hilliard1@gmail.com
+ <179702880740.989612.16372861546179314847.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:40:07 +0000
+References: <20261206-lapb-unlock-v4-v4-0-f439202955d6@qq.com>
+In-Reply-To: <20261206-lapb-unlock-v4-v4-0-f439202955d6@qq.com>
+To: Yu Gao <SuperSkidder@qq.com>
+Cc: netdev@vger.kernel.org, ms@dev.tdt.de, edumazet@kernel.org,
+ hdanton@sina.com, horms@kernel.org, xie.he.0141@gmail.com,
+ linux-doc@vger.kernel.org,
+ syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com, kuba@kernel.org,
+ linux-x25@vger.kernel.org, davem@davemloft.net,
+ syzbot+8328573e4d0514392471@syzkaller.appspotmail.com,
+ skhan@linuxfoundation.org, corbet@lwn.net, andrew+netdev@lunn.ch,
+ rdunlap@infradead.org, willemb@google.com, pabeni@redhat.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 22:57:47 +0800 you wrote:
-> When changing the MTU on a running interface, stmmac_change_mtu() tears
-> down and reopens the device via __stmmac_open() before updating dev->mtu.
-> __stmmac_open() calls stmmac_core_init() (e.g. dwmac1000_core_init()),
-> which inspects dev->mtu to program MAC jumbo frame control bits such as
-> GMAC_CONTROL_2K and GMAC_CONTROL_JE. Because dev->mtu still holds the old
-> value at that point, jumbo frame bits are not updated until the interface
-> is bounced down and up again.
+On Sun, 06 Dec 2026 17:48:50 -0800 you wrote:
+> syzbot reports two lock cycles between LAPB and lapbeth. LAPB calls
+> the driver's transmit callback with lapb->lock held, and a lapbeth
+> device on a tunnel that routes back into a lapbeth device re-enters
+> LAPB from there.
+> 
+> Patch 1 stops lapb_unregister() from holding lapb_list_lock while it
+> waits, patch 2 bounds lapbeth's receive queue, and patch 3 passes
+> lapbeth's frames to the driver from a work item, without lapb->lock.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: stmmac: update dev->mtu before reopening interface on MTU change
-    https://git.kernel.org/netdev/net-next/c/82560a7ce5dd
+  - [net,v4,1/3] net: lapb: drop lapb_list_lock before waiting for users
+    https://git.kernel.org/netdev/net-next/c/98b33adc2d4a
+  - [net,v4,2/3] net: lapbether: bound the receive queue
+    https://git.kernel.org/netdev/net-next/c/ef48b3a43cb6
+  - [net,v4,3/3] net: lapb: don't transmit lapbeth frames under lapb->lock
+    https://git.kernel.org/netdev/net-next/c/eb1715772e7b
 
 You are awesome, thank you!
 -- 
