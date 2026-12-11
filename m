@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980759;
-	b=KZzhqgY6lk+kAUBhHzH+3m8ZHkqHu7FWMo+mhL6QvGH4bZkfQHWGNmaNhh9joDS0M38l
-	 ITQkn24G5Z88T+CVxWzKgpwFiXVD/SjSx4a/BZ+BvGMhEaLpHcmBaDvSrK9Q+soC5emxj
-	 Y2xBVt2XDQWnTYhdGxu7pZyiORR+QV2YGz8vn5IJYqKpdUSu+oxuyCq0ruwDKDskQqZ7T
-	 o6PnWMGnpAGLvM/acWQ36/sORs4ONmqHxsKhNaWLpa9Wnn2aFa/VDEAMet8wJwi/mUU4Q
-	 WuxH8eDKoX8KCuhz/vOYpIxQ9A/HEhevLJbFbRoI1KD3jRFxmm/mWDYQtAkI7DsNzBg==
+	t=1796980806;
+	b=FW6uui0OXxWpgPo1PHiScqk7Px3nPI7HfRPR2ZYoaPU6PSuAPpLrQKPsDPL+i/vhUtbq
+	 OBdpsWx9vJJYY3xTe0JvLti+iiXaTZpsvOUKjrsXL8w8rtnEE+wsdtIp/NJRsYli4xUYM
+	 EkNIwh+xe2gmXmwNaH7iA2M9YshwAiNMa3H4pU8rNuNTffiGBLf6JOEO5qnpxz/YCzXIL
+	 UKEl9iHibvAorXNdZ8WCjUkQPifmcMmi6nRt9Gm/wEo7BmCn+mZTKPTHh/3FshK9f+Zdw
+	 5rrW41Kf8+C+kuWBuBM3kv0GiBwTezYULtpWYSGmOvAyEFgHWyeoPRt56p0vBMDqLTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=152vXEMgE3NjfvCTnYkNUX8WNJbjDzqe+hBYyDlL098=;
-	b=qrueeRNtDUFZiHz6vIK4VM0tu1sZzI+hMGqshEtk0G2GFng27ownfz8xIA0pgFijORrK
-	 8OE5mw5t/TK6uoXcqMl/nVwcbVn6OSZ0QTLPMZDEp0ueFUC1l/5M+mA/RTWKoKpn1j7A5
-	 x3dGWutMSHA5uCUrWViATCjuO0ihTeZIrVBfo0VrE6RhEuzIYOgmlFVYSIidAvEKFInVz
-	 oW8pjD2mKqeJ4H+68s8p18L/N7BA8K/6nu/+zHtkObYDzrlhU2aRnZJRIfsXq4nM5XLXj
-	 WBDYEozLqmW1d3bucPsAE3/t45s8LToZ9SEvfeTU4i2ynHMpRcNTHyrLC3u/3yv/KoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980806;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=TUXY8Llmm/EOT4qxPR9DOs/ED/2YX+IaXh6rxgMiG2o=;
+	b=5MQh9ms4QLBhSYnPX8BF0Cym09PR5dlrVFI17ZUkBMCEJCygd3PyyoalByIggv3LpXH7
+	 nObsV13LQDLEo0PU95d+QlVMf5PKaDs3IxDGN1sfylDgCM7fzfi2tdpHyPc0zfHHlmTBU
+	 nlP4clPMSWIBgXT2DBu4KnluhljdSiBwJA3PaTRHvJhsnBMUWJzFkycae4c/fnqm+x249
+	 oPlMldPo8takG8V1YpVTQUzc6wwFhE91KdPfgG7mKDp3iV8cBLJDZhVZtcaBXsNyzuScj
+	 jTHjGEtyix2ulYrf0tpmLbMZoiCF6Rk4dubIoX9XzD0a8/oT4VJrkwYLVIwVOxnsP8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7Bi19Fy;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YKLUPCce;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DF7606A335
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93DF7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18675606A31A;
+	Fri, 11 Dec 2026 09:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18675606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7Bi19Fy
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so878173a12.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:19:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980757; x=1797585557; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=152vXEMgE3NjfvCTnYkNUX8WNJbjDzqe+hBYyDlL098=;
-        b=s7Bi19FyIO3ZTgHXGU6qiwOyV540ZsWL78tjKald1HRnJQmW3y74ja0ke6F/rSNhSo
-         WN95k8HLZcwlDn4UJKwSPbuzhivzIUQdiagM34vZSV3t7BW8JctW8KuBbhjq/O9jIwZ7
-         FJahwr0Y+TKE2kTHRdZktXUs/B8NxfmcKjt0nm9YBMcH0iM0IyTEek+B0VN7O4KOO2fr
-         PNKbP4yVeGSYPzX4BwMCbKGQc1FbKPZUqU5Z3vk8mCy9E/E65VZUAkvwq5UziuEMCFIY
-         blXRWd0q8P9r6b7dTor/Fsf1KqJzb0YbeU36hYIoayCEeaT1TMU5Dhbr7piXlgTB4M91
-         QGOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980757; x=1797585557;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=152vXEMgE3NjfvCTnYkNUX8WNJbjDzqe+hBYyDlL098=;
-        b=xAsFvcYOP5aeIpmfa+9+GNJDW4R7LUyqbosf1TMlKiymFfj2JJmv1MILT2zkpB4PaW
-         TmKOumIidX8akZWuoJJF3x4RxeQh1RfpZYvat7bkhjb9BOzYpjqjnP+kdCuEMTpmlvHZ
-         O/sH3idyg5IkvtIKmhRK8NqTj1JQI1esH96vlgf5uODEL0V03JSc9xMr4ErfSRv2qd0H
-         fMX+/k+3ckb9blNRpv/d3h4L/ituImKRrrgLkXZcIUlsLg52zx1hz9n3kv5+VB+2MPKH
-         OOogMa+5uWyurw95/WCKLzz3FhnhDlHBq6/xTDc3C18PVwY3l+alw6tkOQwv2YRfHx7K
-         przA==
-X-Forwarded-Encrypted: i=1; AL+hErGbMFPEcaMDcctV5eymBk3veHoIo2OfWX/6nhsKGJm+z+3aFZY4kVky8291NxjYfhcwOSRXj3Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UCGcwnjwbvAWUCDbq5+/OPGkeJTeJGrp2WteiLi6vcArp19dD
-	FfpDvV5rfbAlrxUcCKV7cO4EfYtyV5U1B5yFkLJ8xXF9ZM/rkw3H1cyH
-X-Gm-Gg: AZFdTZejC346EcKHRjDiYj+47kyEj2adzp7OWoOu/ixbgBWAhw75sB5HzigxJ7s24w+
-	mat0O1Xyqz5ZWO9moQ9w5oqlkx1Iz/7NIjlfIXfU9eTQpYIS2RM6BQJ/nMUqFESA+RiTNsUV05V
-	apFemXzTWNUUIEI11suEugsmN7xTJU9BJZ+9VWvNksk+D+jo3W+MAg1NIRyTV7ikS3NOrxBoaly
-	x4TFdxXrYd51BK+HZYka3jc+oAFUpbs/RVphPc3xpo9xRtAGjQPfDKr2eUeSzWbFvcHRokP+Z+x
-	fU37V0G0TE1lgqH+o/6+3C5pPswJ2o8Tuy6QwrHiflEo0E02V5tVHUWJVFh2/2lT4AOnkhvgVAA
-	nHxyYtzzvvUHgTXXSNnNS8cXgmwEyEHkrBKhLRsQTWQCP4Cv00vMqfm5ljIHKqUuI3H3dzRh9PS
-	5w9+B2DCSak7DdzcBG98sId7Cdg3rgjgIVv7mp91Hu74PuhUEWzNP1PR7RTsmDYlpCmRIyK3r/h
-	idLsGuxRtdJgKSNmwhDFHoIQapULdr4bEreSM218econrLEUJ+9wd3oz7GThzLpRinLYzg4pHqf
-	yZgNNUV8Lj77lHZ7M7qkj2s+GozWxOYpC4cMxfZA7LEnfF5O
-X-Received: by 2002:a17:906:9c89:b0:c55:4ffb:cd96 with SMTP id a640c23a62f3a-c55d10fabcbmr147064266b.10.1796980756637;
-        Fri, 11 Dec 2026 01:19:16 -0800 (PST)
-Received: from Air-pasichndev ([188.163.8.107])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc812dsm60074866b.77.2026.12.11.01.19.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 01:19:16 -0800 (PST)
-From: Andrii Pasichnyk <apasichnik9@gmail.com>
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>
-Cc: wireguard@lists.zx2c4.com,
-	netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YKLUPCce
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709659bd4;
+	Fri, 11 Dec 2026 17:20:02 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4 1/3] wireguard: peer: free packets left on the receive queue on removal
-Date: Fri, 11 Dec 2026 11:19:12 +0200
-Message-ID: <20261211091914.20358-2-apasichnik9@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211091914.20358-1-apasichnik9@gmail.com>
-References: <20261211091914.20358-1-apasichnik9@gmail.com>
+	netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] dm9000: request the wakeup IRQ after mapping the registers
+Date: Fri, 11 Dec 2026 17:19:59 +0800
+Message-ID: <20261211092000.559664-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,91 +59,127 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2646702c903a1kunmab44460acf940
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0NIVksdSxlJGk5OS0oeHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=YKLUPCceroiYqm//BvfeseuHvTNjmFbE6SoPvvw4Aw3tgLN9Mt6cpqeQoEpZVRtLKTRG6oqBY6Dopg/TC4E19Ro6fOGDmWwzCj+LrWv+eqpevjL/oArsWtxyqZir9/ZWogtDTz44K8inehvI4K/ch84sHY7n6/zsSn75whfOCGs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=TUXY8Llmm/EOT4qxPR9DOs/ED/2YX+IaXh6rxgMiG2o=;
+	h=date:mime-version:subject:message-id:from;
 
-peer_remove_after_dead() flushes the crypt workqueue and then disables
-the peer's NAPI. Once a disable is pending, __napi_poll() completes the
-instance after the poll returns even if it used its whole budget, so a
-peer removed while more than one budget of decrypted packets waits on
-rx_queue keeps the rest there. Each entry holds a keypair and a peer
-reference, so neither is ever released; the WARN_ON in rcu_release()
-that checks for leftovers is never reached either.
+dm9000_probe() requests the shared wakeup interrupt before db->io_addr and
+db->io_data are mapped.  The interrupt is enabled as soon as request_irq()
+returns, so a shared interrupt reaching dm9000_wol_interrupt() in that
+window writes through a NULL io_addr.
 
-This is more than lost memory. rcu_release() is what zeroes the peer,
-and with it the preshared key and the precomputed static-static secret,
-and keypair_free_rcu() is what frees the session keys, so that key
-material stays in memory. kref_release() is also what takes the peer's
-handshake entry out of index_hashtable, so the removed peer stays
-reachable through it.
+Move the wakeup IRQ lookup and request below the ioremap() calls and
+dm9000_set_io().
 
-Free what is left on rx_queue once the NAPI is gone and nothing reads
-the queue any more.
+Found by a static analysis of probe() ordering in network drivers.
 
-Found by an LLM review of the peer removal path (Claude). I checked it
-by hand against __napi_poll() and on a single-CPU MIPS router (Realtek
-RTL8196E), and reproduced it with the WireGuard selftest VM (x86 KVM):
-remove a peer while a UDP flood keeps its receive queue busy, re-add it,
-bring the session back up, repeat, then run the selftest's
-created/destroyed object check. With 1 vCPU the unpatched kernel leaks a
-peer and its keypair in 25-40% of such removals ("wg0: Peer 11: merely
-created"); with this patch, 0 in 210. Patch 3 adds the loop to
-netns.sh.
+The crash seen when the shared interrupt arrives during the window:
 
-Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
-Signed-off-by: Andrii Pasichnyk <apasichnik9@gmail.com>
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ #PF: supervisor write access in kernel mode
+ RIP: 0010:dm9000_wol_interrupt+0x4d/0x1b0 [dm9000]
+ Call Trace:
+  <IRQ>
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  irq_sim_handle_irq+0x165/0x170
+  irq_work_single+0xfb/0x110
+  irq_work_run+0x18/0x30
+  </IRQ>
+
+Fixes: c029f4440fd3 ("DM9000: Wake on LAN support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/net/wireguard/peer.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP) with a platform
+device stub and an injected shared interrupt: before the reorder, 3/3 runs
+crashed with "BUG: kernel NULL pointer dereference at 0" and
+RIP dm9000_wol_interrupt; with the same reorder applied to that kernel's
+driver, the same init.sh injects the interrupt inside the widened window and
+probe completes without any report.  The posted patch is that move rebased
+onto master, where this block additionally carries the wakeup IRQ error
+propagation from 75a73afd0b32.  W=1 and default builds show no new warnings;
+checkpatch --strict is clean.
+ drivers/net/ethernet/davicom/dm9000.c | 51 +++++++++++++--------------
+ 1 file changed, 25 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
-index 1cb502a93..a1eb33b07 100644
---- a/drivers/net/wireguard/peer.c
-+++ b/drivers/net/wireguard/peer.c
-@@ -91,6 +91,19 @@ static void peer_make_dead(struct wg_peer *peer)
- 	/* The caller must now synchronize_net() for this to take effect. */
- }
+diff --git a/drivers/net/ethernet/davicom/dm9000.c b/drivers/net/ethernet/davicom/dm9000.c
+index 082bb560334d..113c86a29ef7 100644
+--- a/drivers/net/ethernet/davicom/dm9000.c
++++ b/drivers/net/ethernet/davicom/dm9000.c
+@@ -1510,32 +1510,6 @@ dm9000_probe(struct platform_device *pdev)
+ 		goto out;
+ 	}
  
-+/* Each receive queue entry holds a keypair and a peer reference. */
-+static void peer_purge_rx_queue(struct wg_peer *peer)
-+{
-+	struct sk_buff *skb;
-+
-+	while ((skb = wg_prev_queue_peek(&peer->rx_queue)) != NULL) {
-+		wg_prev_queue_drop_peeked(&peer->rx_queue);
-+		wg_noise_keypair_put(PACKET_CB(skb)->keypair, false);
-+		wg_peer_put(peer);
-+		dev_kfree_skb(skb);
+-	db->irq_wake = platform_get_irq_optional(pdev, 1);
+-	if (db->irq_wake < 0 && db->irq_wake != -ENXIO) {
+-		ret = db->irq_wake;
+-		goto out;
+-	}
+-	if (db->irq_wake > 0) {
+-		dev_dbg(db->dev, "wakeup irq %d\n", db->irq_wake);
+-
+-		ret = request_irq(db->irq_wake, dm9000_wol_interrupt,
+-				  IRQF_SHARED, dev_name(db->dev), ndev);
+-		if (ret) {
+-			dev_err(db->dev, "cannot get wakeup irq (%d)\n", ret);
+-		} else {
+-
+-			/* test to see if irq is really wakeup capable */
+-			ret = irq_set_irq_wake(db->irq_wake, 1);
+-			if (ret) {
+-				dev_err(db->dev, "irq %d cannot set wakeup (%d)\n",
+-					db->irq_wake, ret);
+-			} else {
+-				irq_set_irq_wake(db->irq_wake, 0);
+-				db->wake_supported = 1;
+-			}
+-		}
+-	}
+-
+ 	iosize = resource_size(db->addr_res);
+ 	db->addr_req = request_mem_region(db->addr_res->start, iosize,
+ 					  pdev->name);
+@@ -1611,6 +1585,31 @@ dm9000_probe(struct platform_device *pdev)
+ 	db->flags |= DM9000_PLATF_SIMPLE_PHY;
+ #endif
+ 
++	db->irq_wake = platform_get_irq_optional(pdev, 1);
++	if (db->irq_wake < 0 && db->irq_wake != -ENXIO) {
++		ret = db->irq_wake;
++		goto out;
 +	}
-+}
++	if (db->irq_wake > 0) {
++		dev_dbg(db->dev, "wakeup irq %d\n", db->irq_wake);
 +
- static void peer_remove_after_dead(struct wg_peer *peer)
- {
- 	WARN_ON(!peer->is_dead);
-@@ -108,8 +121,9 @@ static void peer_remove_after_dead(struct wg_peer *peer)
- 	/* The transition between packet encryption/decryption queues isn't
- 	 * guarded by is_dead, but each reference's life is strictly bounded by
- 	 * two generations: once for parallel crypto and once for serial
--	 * ingestion, so we can simply flush twice, and be sure that we no
--	 * longer have references inside these queues.
-+	 * ingestion, so we can simply flush twice, and be sure that no crypto
-+	 * worker still holds a packet of this peer. rx_queue may still hold
-+	 * packets after that; see below.
- 	 */
++		ret = request_irq(db->irq_wake, dm9000_wol_interrupt,
++				  IRQF_SHARED, dev_name(db->dev), ndev);
++		if (ret) {
++			dev_err(db->dev, "cannot get wakeup irq (%d)\n", ret);
++		} else {
++			/* test to see if irq is really wakeup capable */
++			ret = irq_set_irq_wake(db->irq_wake, 1);
++			if (ret) {
++				dev_err(db->dev, "irq %d cannot set wakeup (%d)\n",
++					db->irq_wake, ret);
++			} else {
++				irq_set_irq_wake(db->irq_wake, 0);
++				db->wake_supported = 1;
++			}
++		}
++	}
++
+ 	dm9000_reset(db);
  
- 	/* a) For encrypt/decrypt. */
-@@ -122,6 +136,11 @@ static void peer_remove_after_dead(struct wg_peer *peer)
- 	 * here from process context.
- 	 */
- 	netif_napi_del(&peer->napi);
-+	/* A NAPI that is being disabled completes after the poll in progress,
-+	 * even if that poll used its whole budget, so rx_queue may still hold
-+	 * packets, and nothing reads it any more.
-+	 */
-+	peer_purge_rx_queue(peer);
- 
- 	/* Ensure any workstructs we own (like transmit_handshake_work or
- 	 * clear_peer_work) no longer are in use.
-
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+ 	/* try multiple times, DM9000 sometimes gets the read wrong */
 -- 
 2.43.0
 
