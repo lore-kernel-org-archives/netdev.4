@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009072;
-	b=khLgjDgotf63t5SAuqm5UGDR1mAWRRmhXmM+D9ptOByuHtRm6fFFJLP6/QVHK5bOn3FE
-	 MnxEpYDUpWSvP3k4k90eX694mhRaNPb3c2Dq9YzdKBix2uzxWh6S4ZkW31Q5LB6+TBoqV
-	 v6MeM+IL0Xgwk+uuEThZAxQ99CvLTvyDw++Gnuw5yqB+FUIkctUNfSTsWE5pHKf1FwOWb
-	 jSVPsDchPPgGIFURAMfx2ANG0+FqT6RDC/O/T2o5AHQvYLncDIARwZjUcTLYGcsJ0I6Cn
-	 5QxlN6ANeaIklQm0exjlYyr102w1xPgO70TGr2z9n78eJMeM0JrAsee85ZmahSJksCw==
+	t=1797009183;
+	b=abIBn0PbJ0TTHwV9YNHMrh46GVRkm992IXgYxpY1X6dWvy9Ywz9Lvz9AUo63MrmhPO1M
+	 5RyvoAk7+2QQprlP5WTL4l2bCS7gtWKWNuRatd5gjm021K6nai+j9Jnl7DK60YcXlnHBS
+	 3Jwt/hkLzaIbtTXmvpG9VlT5rL9HcKbx15163LbZz3IA2OlVx/C3h5jT46r1KBVNKR78E
+	 J8n7guQlDwd85Gqlovf/oth5V8Ulf+4cOwonOef9OnpGXbJuMBvLiZZRLfl8wW9wbCVT3
+	 QE/adG0pJAvhJ5DSS9KYdptQxjjMeG5V+NYarvI2eOxgLJn1YC5+ualFljX49zmktQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Jh/oEZrL6BHCDspDCDJ2lDM3r6PitonxxVPGOrdUN+c=;
-	b=TUuEq+JmrYAE2M1crxik1MCixWbwgbnme+P7tfocyS3Ae5+KBCO5++60dVeHPtCzw3XM
-	 3fKAG0EJIBddWpe61C95deF4lE4OFPoSzFGc52YHnuY8MDwoYC/nE2SAdy5iRQbA3REbn
-	 mCv2PNplLe2GgrMZXBCevdX9Y1YwE+lgIlbx/lb2fmFpXfgs+joq0PkJq7BdG7ToAK9tC
-	 EGSPbDH0rxgyIW3qtNUhhaYdDTT7mVj7HApaALQGCvROGG6a1YHGxs7NrGe65yqK8nYp6
-	 i3aWHvUpWnPzci3RpqjV7O6DWon7w9azlmhWeAtXP1yE1XDcRDRIv5CHQ7SApx0e2/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009183;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=UlvxToMbl5rbxr6ekV84JKAqzNu6q2H3iBL/HJV0YdE=;
+	b=VBFTT4sqqNjnokXjYzeF41RAWplDHP3tdDg2X6NiviLwvIMfoIEIob5MyL6+2KeniPYY
+	 tGSelzmEtmbG8LMoRu06kC+rzTSwQS5FP1+CZm7UmjDtQ7iJmLVyxwss5CcZgyPh4L5zP
+	 Ae2PFURJTQVg6oerdMgVnPgez1A+0jp46/Vmt8Eq1udQTlHW1uxI4j6eHqyRP5aGYi57y
+	 HUuE/0dN8sMnzobmO2WcLN9GHqIaz2O0vi860X8ofWUbQGuWkQa1RKQs8DiiRHQJ7jT+P
+	 93yXmeQnlyBumfu3NI6yEMjhfp5wn47b9gu43z2GJZKrCnIZvQEvVhHgsYPzvI6qHeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dtq25CPi;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r3HpMDgz;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEDD606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EEDD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449B6606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 449B6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dtq25CPi
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so2117760eec.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:11:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797009070; x=1797613870; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jh/oEZrL6BHCDspDCDJ2lDM3r6PitonxxVPGOrdUN+c=;
-        b=dtq25CPidcJoAJ7itayxPaJDMC7pVyCO+MLwTsDeiFw777P4jWPuXa3rDmz3v/7v3Y
-         VKEk4qXrDTK+FiHPqQnhqqqUMBgy3gsU0lbVF7tXPVDqpVZ9Q/5+wdRfKg3w10vRiN+O
-         FB5VE+C5EApVdWGuqXlOTbl6+WDCAVZ/lBwNhUm8bXOKuvb1AfS5xgXQJCRHP4QShFfY
-         J4jP41izule3+QRV/+FsrmuWgJ9vCpJddj+VIr/VVG2emmR10BaP79pCoYPe4VL20jf8
-         0Q1ke5BEI0WnQcYVmFJ0SmPzykpKnnfyE77nZEhS6eWx5sLQjvs2XknCFyQB1wD/gPiE
-         kj5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009070; x=1797613870;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jh/oEZrL6BHCDspDCDJ2lDM3r6PitonxxVPGOrdUN+c=;
-        b=yo1Df/p4NUD2hSqmlq7FJvBhhLGGbXL3PylxEXWCdOKGtoWGcAi45vk5G8jxreIprQ
-         tMAYUtspO8oncFBPCJGUMQkyvuSea90W3M+ZCDNjKSF1L0wgz4Mmf6RqsWPewL6s7Xvt
-         3dfCvlBqzK0UhaTyh0f86DkVLN/DWZvRe0Wm9699KF8f77s24ZfAOetWuMNVRkEVIKby
-         YHXBOMOAiCczJ4wp18VKwjPeajAQ2lQPAMIf1E534BkovkF+DI2b+VMn2qHyw4EbJ2xL
-         rwE9SYmuenh1vp1J+lFAHXAVSDgjcgYsz3D5h7V4X9Tc6OzGLSRhPRJ2Xchayb5NQMFN
-         yjIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWGtR9shBTEsmcbIEUb2ghPTJg57UI9eNdRFUmxwgL9F+pOzzusEGxLKIJBfI2jRzPRrjAd/0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHualpbgHwWR4mVyImklmowJJzjQ3LJ18dExgWIZBByXvs1dKL3
-	cAROGIowmdcj0ANd1K3LfqUpvzwerk45hI13+av16t0QmgOyRZsUnsZiv6nT2Tm7520rTHoYmGk
-	wZm1dG0VEMA==
-X-Received: from dybow9.prod.google.com ([2002:a05:7300:ec09:b0:386:d33:70e9])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:5346:b0:36e:aa5c:7851
- with SMTP id 5a478bee46e88-389e36669b7mr3382675eec.27.1797009069638; Fri, 11
- Dec 2026 09:11:09 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:11:06 -0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r3HpMDgz
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 711F11A1A53;
+	Fri, 11 Dec 2026 17:12:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 43FD860223;
+	Fri, 11 Dec 2026 17:12:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5EE7811ED0CE9;
+	Fri, 11 Dec 2026 18:12:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797009177; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=UlvxToMbl5rbxr6ekV84JKAqzNu6q2H3iBL/HJV0YdE=;
+	b=r3HpMDgzmSnh0m8UqXFJmzAkMwOe50PyixFRc5x/dMeyh8h0vhJ3mEhpiGVc8uooFkOyAF
+	EVN7HhkNH30apJ9/VfqfK0pag8h7G+2kMGbl7AX5cWbJUUrRgwrBkKdX92pAOBcY8luc75
+	qhzSNvgv38m8m11gAStTFh0M3ncB9cHOq+ZEveg/c8VFdq6b5mrMCsKZmc5amoF/NOmvMM
+	/0uInHfn1vJ6JO5IhKP3RpRlfBRLpv1c1YrT2WvyLkY5tcnxD+ovq7502S7rzqXPl2QjpN
+	CMnOioY2yTEhPvxllsT1H54sYEdhbTZDODnamM04oOI6D1fW6AphHtkLwLvcFQ==
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH net-next v10 0/7] net: macb: implement ethtool set channels
+ count operation
+Date: Fri, 11 Dec 2026 18:12:26 +0100
+Message-Id: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,373 +62,259 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211171106.2775243-1-irogers@google.com>
-Subject: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl handlers
-From: Ian Rogers <irogers@google.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAPouHGsC/33RS27DIBAG4KtErEs1gHl11XtUXfAYGqTEroxlp
+ Yp89xIvWlegLpl/5kMDd1JwzljIy+lOZlxzydNYDwyeTiSc3fiBNMdaIBy4AgGSXl3wtOBCH/G
+ Il0KlTwpBJ8E1kDr3OWPKtx19I2PtHPG2kPeanHNZpvlrv21le/6PuzIKlBsUzionYhCvfpqWS
+ x6fw3TdvZUfDMZ6Bq+GNVxZ4ViSKbSGOBqiZ4hqBKW81obF6E1rDEdD94yhGszHIQ0phRRca8g
+ fgwFTPUM+doGAEMAb1LI11K/B+ruoasiI0kaLOgFvDX00TM/Qj3+JPgAkZZRLrWEOBh96hqmG1
+ hCSQQmoYmvYo9F9U1sN8MLFiEEbo/4a27Z9A11ql7bfAgAA
+X-Change-ID: 20260305-macb-set-channels-5bf6e07f3270
+To: Conor Dooley <conor.dooley@microchip.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Russell King <linux@armlinux.org.uk>, Simon Horman <horms@kernel.org>, 
+ Kevin Hao <haokexin@gmail.com>, Richard Cochran <richardcochran@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Nicolai Buchwitz <nb@tipi-net.de>, Paolo Valerio <pvalerio@redhat.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Vineeth Karumanchi <vineeth.karumanchi@amd.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ stable+noautosel@kernel.org
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-tbl.data at an uninitialized stack variable new_value before calling
-proc_dointvec() on writes.
+Add support for changing the active number of queues.
+Tested on Mobileye EyeQ5.
 
-proc_dointvec() can return 0 without writing to tbl.data, for example on
-a zero-length write (*lenp == 0) or a write at a non-zero file offset
-ignored by proc_first_pos_non_zero_ignore(). What happens next depends
-on stack auto-initialization:
+If the interface is running, use context swapping to realloc rings on
+the fly. To avoid introducing bugs with stale ENST config, we first fix
+how ENST config gets applied.
 
-- With the default CONFIG_INIT_STACK_ALL_ZERO=y, new_value is 0, so a
-  zero-length or non-zero-offset write silently resets settings to 0:
-  proc_sctp_do_auth() sets auth_enable to 0 (disabling SCTP-AUTH),
-  proc_sctp_do_udp_port() passes its SYSCTL_ZERO lower bound, sets
-  udp_port to 0, and calls sctp_udp_sock_stop() (tearing down active
-  SCTP-over-UDP tunnel sockets), and proc_sctp_do_probe_interval() sets
-  probe_interval to 0 (disabling PLPMTUD probing). rto_min and rto_max
-  return -EINVAL because 0 is below their lower bound.
-- With CONFIG_INIT_STACK_NONE=y, proc_sctp_do_auth() stores
-  uninitialized stack bytes into net->sctp.auth_enable and
-  sctp_sk(sk)->ep->auth_enable (leaking them on the next read), while
-  the other four handlers return -EINVAL or apply stack garbage if it
-  happens to fall in range.
+The series starts with fixes to the Tx ring shuffle done at link-up.
+The set_channels context swap also shuffles the Tx rings if it fails,
+which is how those bugs got noticed.
 
-Address all five handlers without introducing data races or stale
-writebacks on ignored writes:
-- Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-  proc_dointvec_minmax(), which validates against extra1/extra2 and
-  leaves the target unchanged on ignored writes.
-- In proc_sctp_do_auth() and proc_sctp_do_udp_port(), return early on
-  reads (!write) and hold sctp_sysctl_mutex across new_value
-  initialization, proc_dointvec(), and the conditional WRITE_ONCE() and
-  control-socket update so concurrent writers cannot desynchronize
-  net->sctp.{auth_enable,udp_port} from net->sctp.ctl_sock.
-- In proc_sctp_do_probe_interval(), return early on reads (!write),
-  initialize old_value and new_value via READ_ONCE(), and only update
-  the sysctl with WRITE_ONCE() when new_value != old_value.
+One pretty significant change to our context swapping implementation:
+the set_channels callback needs to be able to fail in the context
+swapping window. If it failed, then we keep using the old context and
+don't reconfigure HW. From its standpoint, it got disabled then
+re-enabled with no change to its rings.
 
-Converting other readers of these net->sctp fields outside sysctl.c to
-READ_ONCE() is left for a separate change.
+I tried *not fixing* TAPRIO/ENST but that was hard, so instead
+set_channels is prefaced with a commit reworking how ENST works. We now
+handle close/open and refuse set_channels if a queue-to-be-disabled had
+an ENST schedule attached.
 
-Discovered via Clang's -Wconditional-uninitialized on an x86_64
-allyesconfig build; Gemini assisted with triaging the warning, drafting
-the fix and commit message, and writing the QEMU test scripts. Without
-this patch on an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection), a
-zero-length write:
+Same thing for shuffling: we use it for context swap failure so we start
+by fixing some bugs. They are sent here (in net-next) because they have
+not been reported or reproduced by anyone.
 
-  fd = os.open("/proc/sys/net/sctp/auth_enable", os.O_WRONLY)
-  os.write(fd, b"")
+Have a nice day,
+Thanks,
+Théo
 
-corrupted auth_enable from 0 to -29894, and the same zero-length write
-or os.pwrite(fd, b"1\n", 1) returned -EINVAL on rto_min, rto_max,
-udp_port, and plpmtud_probe_interval.
-
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all five sysctls
-preserve their values across zero-length and non-zero-offset writes,
-reject out-of-range and negative inputs, and pass concurrent
-read/write/ignored-write stress (including multi-writer contention on
-sctp_sysctl_mutex across auth_enable and udp_port) with no KCSAN or
-lockdep reports in SCTP. Also ran tools/testing/selftests/net/sctp_vrf.sh
-(all 24 IPv4 and IPv6 tests passed).
-
-Fixes: 4f3fdf3bc59c ("sctp: add check rto_min and rto_max in sysctl")
-Fixes: b14878ccb7fa ("net: sctp: cache auth_enable per endpoint")
-Fixes: 046c052b475e ("sctp: enable udp tunneling socks")
-Fixes: d1e462a7a5f3 ("sctp: add probe_interval in sysctl and sock/asoc/transport")
-Signed-off-by: Ian Rogers <irogers@google.com>
 ---
+Changes in v10:
+- New patches 1-4: fix the Tx ring shuffle done at link-up, which the
+  set_channels context swap also does on failure. Thanks Nicolai.
+  - Patch 1: prep work, no functional change.
+  - Patch 2: reclaim sent frames before shuffling; else a frame already
+    transmitted can land in slot 0 and stall Tx.
+  - Patch 3: shuffle empty Tx rings too; slot 0 could be a stale
+    non-first buffer with a freed buffer.
+  - Patch 4: write TSTART at link-up so pending frames get sent.
+- Patch 5 (cached ENST config):
+  - Take Reviewed-by: Nicolai.
+- Patch 6 (set_channels implementation):
+  - Write TSTART after re-enabling TE at context swap end, as a failed
+    swap keeps the old rings and their pending frames.
+- Rebase onto latest net-next/main (9cecd5856d2c); nothing to report.
+- CC Simon Horman + Kevin Hao + Richard Cochran.
+- Link to v9: https://patch.msgid.link/20261127-macb-set-channels-v9-0-0b3addec7886@bootlin.com
 
-Notes:
-    v4:
-      - Serialize proc_sctp_do_auth() writes with sctp_sysctl_mutex
-        (matching proc_sctp_do_udp_port()) so concurrent writers cannot
-        desynchronize net->sctp.auth_enable and sctp_sk(sk)->ep->auth_enable
-        (netdev-ai Sashiko review).
-      - Drop Acked-by: Xin Long since proc_sctp_do_auth() changed; fresh
-        ack welcome.
-      - Re-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y (adding multi-writer
-        sctp_sysctl_mutex contention stress across auth_enable and udp_port)
-        and tools/testing/selftests/net/sctp_vrf.sh (24/24 passed).
-    
-    v3: https://lore.kernel.org/r/20261207180053.227964-1-irogers@google.com
-      - Describe the default CONFIG_INIT_STACK_ALL_ZERO=y impact (silent
-        zeroing of auth_enable and probe_interval, and UDP tunnel teardown
-        via sctp_udp_sock_stop() on udp_port) per netdev-ai Sashiko review.
-      - Carry Acked-by: Xin Long and add Daniel Borkmann to CC (blamed
-        Fixes: co-author flagged by NIPA cc_maintainers).
-      - No code changes from v2.
-    
-    v2: https://lore.kernel.org/r/20261201174440.1437470-1-irogers@google.com
-      - Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-        proc_dointvec_minmax() (Xin Long).
-      - Return early on reads (!write), use READ_ONCE()/WRITE_ONCE() with
-        new_value != old_value gating in proc_sctp_do_auth() and
-        proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
-        new_value initialization and proc_dointvec() in
-        proc_sctp_do_udp_port() (Willem de Bruijn, Xin Long).
-      - Reproduced the unpatched stack leak/-EINVAL in QEMU with
-        CONFIG_INIT_STACK_NONE=y and verified the fix under
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
-        tools/testing/selftests/net/sctp_vrf.sh.
-    
-    v1: https://lore.kernel.org/r/20261119170342.1508789-1-irogers@google.com
+Changes in v9:
+- Patch 1 (cached ENST config):
+  - Instead of dropping the cached ENST config on link-up with a
+    different speed, we instead ignore it. Hopefully we'll restore our
+    previous speed and be able to respect our qdisc again. This means
+    bp->enst is now only modified by TC_SETUP_QDISC_TAPRIO operations.
+  - I did *not* take Reviewed-by: Nicolai from v7 (which I had forgotten
+    on v8) because the patch changed substantially.
+- Patch 2 (set_channels implementation):
+  - Improve the [PATCH 2/3] commit message to explain the changes made to
+    the context swap implementation.
+  - Read bp->enst under bp->mac_cfg_lock mutex. This requires moving the
+    mutex responsibility from the swap helper functions to the caller
+    because in set_channels, the lock section is longer than the swap.
+- Patch 3 (SRAM segments distribution):
+  - Prompt Sashiko, below the commit fold line, to avoid the same false
+    positive report again.
+  - Take Reviewed-by: Nicolai from v7 which I had forgotten.
+- Link to v8: https://patch.msgid.link/20261124-macb-set-channels-v8-0-770cf8e50e6d@bootlin.com
 
- net/sctp/sysctl.c | 152 +++++++++++++++-------------------------------
- 1 file changed, 49 insertions(+), 103 deletions(-)
+Changes in v8:
+- Reset BQL for all queues at swap end and at close. The minimal amount
+  of work would be to reset only the active queues, but let's be safe
+  about it. A bug here is a forever stale that will never resolve, not
+  even on close+open.
+- Shuffle the TX ring on swap failure. The HW resets its cursors
+  automatically, so we must bring TX SKBs to the start of the ring
+  before restarting the TX engine.
+- Fix a stale comment in gem_sram_distribute_segments().
+- Rebased onto latest net-next/main (c2621b518b38); nothing to report.
+- Link to v7: https://patch.msgid.link/20261118-macb-set-channels-v7-0-2dbc00f686af@bootlin.com
 
-diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-index 2b94c211427d..1d89cb786be9 100644
---- a/net/sctp/sysctl.c
-+++ b/net/sctp/sysctl.c
-@@ -45,10 +45,6 @@ static unsigned long max_autoclose_max =
- 
- static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write, void *buffer,
--				size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write, void *buffer,
- 				 size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
-@@ -98,7 +94,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_min,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_min,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = SYSCTL_ONE,
- 		.extra2         = &init_net.sctp.rto_max
- 	},
-@@ -107,7 +103,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_max,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_max,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = &init_net.sctp.rto_min,
- 		.extra2         = &timer_max
- 	},
-@@ -419,62 +415,6 @@ static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 	return proc_dostring(&tbl, 0, buffer, lenp, ppos);
- }
- 
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_min);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_min;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_min = new_value;
--	}
--
--	return ret;
--}
--
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_max);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_max;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_max = new_value;
--	}
--
--	return ret;
--}
--
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 				   void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -485,6 +425,8 @@ static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 	return proc_dointvec_minmax(ctl, write, buffer, lenp, ppos);
- }
- 
-+static DEFINE_MUTEX(sctp_sysctl_mutex);
-+
- static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 			     void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int new_value, ret;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.auth_enable;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.auth_enable;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0 && new_value != net->sctp.auth_enable) {
- 		struct sock *sk = net->sctp.ctl_sock;
- 
--		net->sctp.auth_enable = new_value;
-+		WRITE_ONCE(net->sctp.auth_enable, new_value);
- 		/* Update the value in the control socket */
- 		lock_sock(sk);
- 		sctp_sk(sk)->ep->auth_enable = new_value;
- 		release_sock(sk);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
- 
--static DEFINE_MUTEX(sctp_sysctl_mutex);
--
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -525,36 +467,37 @@ static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int ret, new_value;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.udp_port;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.udp_port;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		struct sock *sk = net->sctp.ctl_sock;
--
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		mutex_lock(&sctp_sysctl_mutex);
--		net->sctp.udp_port = new_value;
--		sctp_udp_sock_stop(net);
--		if (new_value) {
--			ret = sctp_udp_sock_start(net);
--			if (ret)
--				net->sctp.udp_port = 0;
-+	if (ret == 0) {
-+		if (new_value > max || new_value < min) {
-+			ret = -EINVAL;
-+		} else if (new_value != net->sctp.udp_port) {
-+			struct sock *sk = net->sctp.ctl_sock;
-+
-+			WRITE_ONCE(net->sctp.udp_port, new_value);
-+			sctp_udp_sock_stop(net);
-+			if (new_value) {
-+				ret = sctp_udp_sock_start(net);
-+				if (ret)
-+					WRITE_ONCE(net->sctp.udp_port, 0);
-+			}
-+
-+			/* Update the value in the control socket */
-+			lock_sock(sk);
-+			sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
-+			release_sock(sk);
- 		}
--
--		/* Update the value in the control socket */
--		lock_sock(sk);
--		sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
--		release_sock(sk);
--		mutex_unlock(&sctp_sysctl_mutex);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -564,23 +507,26 @@ static int proc_sctp_do_probe_interval(const struct ctl_table *ctl, int write,
- {
- 	struct net *net = container_of(ctl->data, struct net,
- 				       sctp.probe_interval);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int ret, new_value;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.probe_interval);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.probe_interval;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0) {
- 		if (new_value && new_value < SCTP_PROBE_TIMER_MIN)
- 			return -EINVAL;
- 
--		net->sctp.probe_interval = new_value;
-+		if (new_value != old_value)
-+			WRITE_ONCE(net->sctp.probe_interval, new_value);
- 	}
- 
- 	return ret;
--- 
-2.56.1.987.g2ec0ab4260-goog
+Changes in v7:
+- Patch 1 (new ENST patch):
+   - Preface the series by a patch fixing TAPRIO ENST config across
+     interface flap and context swap operations.
+   - It does so by storing a cached ENST config in bp and restoring it
+     on context swap and link-up. Previously we could only write the
+     ENST registers on TAPRIO callbacks.
+- Patch 2 (ethtool set_channels implementation):
+   - Fix context swap rollback: if the window failed (set_channels is the
+     first context swap that can fail), then we need to *not* write HW
+     ring cursors and *not* reset DQL.
+   - macb_interrupt(): avoid NULL ptr deref when reading bp->ctx fields.
+   - macb_poll_controller(): avoid bp->ctx NULL ptr deref by using
+     bp->configured_num_queues rather than bp->ctx->num_queues.
+   - gem_get_rx_ring_count(): use bp->configured_num_queues rather than
+     bp->max_num_queues.
+   - at91ether_open(): assign `bp->ctx->num_queues = 1` to avoid breaking
+     shared code that iterates on queues (suspend PM ops mostly).
+- Patch 3 (Tx SRAM segment distribution):
+   - DCFG6 register has 4 bits to tell us the # of segments, not 3.
+   - The config of the # of segments per queue is 3 bits (not 2): fix
+     distribution algorithm to allow going up to the limit. I don't
+     know of any hardware on which this could have an incidence.
+   - SRAM segment distribution is also done at context swap end, for
+     this new set_channels callback.
+- Rebase onto latest net-next/main (d6816d9a93b6); tiny conflict inside
+  macb_config caps.
+- Link to v6: https://patch.msgid.link/20261113-macb-set-channels-v6-0-5de59d9e7f02@bootlin.com
+
+Changes in v6:
+- Rebase onto latest net-next/main (573af8015529). This means rebasing
+  onto context swapping, which is now used on set_channels requests.
+- Move the QUEUE_DISABLE caps patch out into a separate series.
+  https://lore.kernel.org/netdev/20261113-macb-caps-v1-0-42e0984b2f09@bootlin.com/
+- Drop kunit tests. Thanks Jakub.
+- Fix the TAPRIO gate test if qdisc is destroyed while the interface is
+  down (because bp->taprio_gated_queues was stall in that case).
+  Thanks Nicolai.
+- Link to v5: https://patch.msgid.link/20261016-macb-set-channels-v5-0-90ce0c0b8e75@bootlin.com
+
+Changes in v5:
+- New patch: add missing MACB_CAPS_QUEUE_DISABLE to 3 compatibles based
+  on publicly available datasheets. That means they can benefit from
+  the set_channels implementation.
+- set_channels patch:
+  - Refuse set_channels if it disables a queue with active TAPRIO.
+  - Use TBQP.QUEUE_DISABLE bit to also disable transmit; previously we
+    only disabled the receive engine.
+  - Migrate code to newly introduced macb_queue_isr_clear() helper.
+  - Adapt to newly introduced macb_quiesce_start(), where we want to
+    synchronize_irq() on all queues, even the disabled ones.
+  - IRQ handler now self-disarms on disabled queues.
+  - Drop `old_count` unused stack variable.
+  - Only allow TAPRIO rules on active queues.
+  - Fix comments style and text in macb_set_channels(); in particular
+    mention we'll use context-swapping once it is available.
+- Distribute SRAM segments patch:
+  - Introduce GEM_TXQSEGALLOC_MASK(q) and use field_prep|get() macros.
+  - Introduce capability for this feature, as many publicly available
+    GEM datasheets don't document the registers.
+  - Remove upper register support. Lower register is enough to handle 8
+    queues, which is the max we support.
+  - Add edge case kunit for num_segments=128.
+  - Introduce static_assert(MACB_MAX_QUEUES == 8) in
+    gem_sram_distribute_segments() to signal that code will need
+    updating if/when the constant changes.
+- Update To/Cc list: drop Nicolas and Claudiu, add Conor and Nicolai.
+- Rebase onto latest net-next/main (6b3e73774815).
+- Link to v4: https://patch.msgid.link/20260317-macb-set-channels-v4-0-1bd4f4ffcfca@bootlin.com
+
+Changes in v4:
+- macb_set_channels(): drop `count == old_count` check, it is redundant
+  with both netlink and ioctl codepaths. See early returns in
+  ethnl_set_channels() and ethtool_set_channels(). Discussion @ V2.
+- Rebase to latest net-next (8737d7194d6d); nothing to report.
+- Link to v3: https://patch.msgid.link/20260313-macb-set-channels-v3-0-c66b7781ddb8@bootlin.com
+
+Changes in v3:
+- Makefile: fix compilation of kunit tests. This bug was hidden before
+  because everything was builtin so it ended up linked together anyway.
+  Now macb.o is the amalgation of macb_{main,ptp,utils}.o and
+  macb_test.o is the amalgation of macb_{kunit,utils}.o.
+- Kconfig CONFIG_MACB_KUNIT_TEST entry:
+  - Turn into tristate; no good reason to restrict to bool.
+  - Drop "depends on MACB". We do not need to compile the full MACB
+    driver to test gem_sram_distribute_segments().
+- Add usual MODULE_*() macros to macb_kunit.c.
+- Drop unused init value of `ret` in macb_set_channels().
+- Rebase to latest net-next; nothing to report.
+- Link to v2: https://patch.msgid.link/20260311-macb-set-channels-v2-0-982693a1f5fc@bootlin.com
+
+Changes in v2:
+- Move gem_sram_distribute_segments() from macb_main.c to macb_utils.c
+  and kunit tests from macb_main.c to macb_kunit.c.
+- macb_set_channels():
+  - Add comment about MACB_CAPS_QUEUE_DISABLE.
+  - Refuse operation if netif_running(), with code comment.
+  - Drop useless sanity checks on ch->{combined,rx,tx}_count.
+- Add help text to CONFIG_MACB_KUNIT_TEST.
+- Fix `checkpatch --max-line-length=80` warnings.
+- Rebase onto latest net-next; nothing to report.
+- Link to v1: https://lore.kernel.org/r/20260305-macb-set-channels-v1-0-28e3a96a3dc3@bootlin.com
+
+To: Conor Dooley <conor.dooley@microchip.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: David S. Miller <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Russell King <linux@armlinux.org.uk>
+To: Simon Horman <horms@kernel.org>
+To: Kevin Hao <haokexin@gmail.com>
+To: Richard Cochran <richardcochran@gmail.com>
+Cc: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Paolo Valerio <pvalerio@redhat.com>
+Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Cc: Gregory CLEMENT <gregory.clement@bootlin.com>
+Cc: Benoît Monin <benoit.monin@bootlin.com>
+Cc: Tawfik Bayouk <tawfik.bayouk@mobileye.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Vineeth Karumanchi <vineeth.karumanchi@amd.com>
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+
+---
+Théo Lebrun (7):
+      net: macb: move macb_tx_complete() ahead
+      net: macb: reclaim Tx frames before shuffles
+      net: macb: shuffle empty Tx rings
+      net: macb: trigger transmit at link-up
+      net: macb: cache ENST config across link down/up
+      net: macb: implement ethtool_ops.get|set_channels()
+      net: macb: distribute evenly Tx SRAM segments
+
+ drivers/net/ethernet/cadence/macb.h      |  66 ++-
+ drivers/net/ethernet/cadence/macb_main.c | 833 +++++++++++++++++++------------
+ 2 files changed, 569 insertions(+), 330 deletions(-)
+---
+base-commit: 9cecd5856d2c3dae5f6b1b0b45fabdbf4ed256e2
+change-id: 20260305-macb-set-channels-5bf6e07f3270
+
+Best regards,
+--  
+Théo Lebrun <theo.lebrun@bootlin.com>
 
