@@ -1,98 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981867;
-	b=j8np1hxr0jl+L/X6kwaNsn/o4+Rp+YQhudHHgzUvF5lp/wud/eLlYmKu7VErv1IOIj9h
-	 k1cBwSXCWwc195HXk8g98UiJBhByEdY1wa4mOLqqw0a/0UZs2Bj3RmX4JgC9/aCzIdnZE
-	 6sdSiYMQE6KnuDJsxhwxCIec/Q/D5x6phzoSaMJVCFwTM//qSzpCHDtw+nUDAGuP+xbnp
-	 QN/dwVtcf63GHRtLpJ1R8qeqCUrzOSW8cB2WIVcvIj9k3ucdo7VqlLB+yx6vu8XzKckxn
-	 ygGTHqz5pAyFTKgI6IypAYnEeT/PydSgG653clMnOCf3MOg7F0G7x+0ZWJy932iG+LA==
+	t=1796981880;
+	b=O/5nLxf5wQ6yg6SiiAiKOVc2WOBKRDrlxgt7bJiLErZfwIGn4GyVk4HPDU9wVSQFvA5q
+	 QJd6Fjfy1xcKpB+tnovUWAbmSxQkYs2cLmqKAKDfam3hJ8Yf2t/YaL2tEWEZ5Xvxn81SJ
+	 tI/qXYeZzhdOpxKcW1+heLEhdD1B7I1N4CK7zF4BaiKaKHb0gpxVRvbL+w/Zj+vohOUis
+	 uXUj0jvLukafV1LSeQbBchBhXj/+zA4Hs4UzgHaD7FVcA+qDUM29fGJtDeGyojRax+K1v
+	 h3ScTwjENCs6xr2Tx4yiqn88BHA4tWnGeuEBaBPesg+5QwK6Jgckem7Vh3YBD+cfhJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981867;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
-	b=uZ22V/Y27+vMueBBKbg1M3DHqKr3hArofKcPgkVcRptaogoiHhtGv8Bwv29CnXldhffS
-	 S2GZ7qGgJDby600qT618cQP2LPnCBv883zfcbj/6ZfwjdlAqtzmQBA7M7N3xi3YCux855
-	 hxCI4Lz2VQ0Z4RgvNbdGAylFFWO1K4/gF0SmoQ4jeHoyEit7dp3YfYW3zgkQHeEGGFuhr
-	 JLp+ZMJDDURnKs8flHjd/rbp2dQ0XXgS6soCQjTvodluFFfz69ANJ+/DrWop34zS68V72
-	 zBp0E1kH0G9RkWkaca9Pkc91RSOXvQ8ylzVN0UMOLgddvDkWdclnpJCqaWj82ymuHgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981880;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=cUQJ/MqAe+MXrY62rsPljHKgm64640MQ0zqZbyTyL+Q=;
+	b=jHz8vNJon0d5iSJU3Xvzwj67eRWb0PVqePzDkSXOkXsNZ452KHyXVoJjt1jvzp1FkcZ5
+	 JspTkymnwPt6w25YVt9Z8RPJAeKvtiF5AWlXsb0u9HTc18IX2pHRgfhDUOfwAu02z2HPF
+	 t2bQFXZiH8xN7mdvvFuO/j8qLYiGswaJJ+r0FkMgR4YvrdukwfZb/m9Y8wA4Zav0OZbu4
+	 4vbJNukgfkfLowJeSdSeb/c0mDGlUM5FXq5B8Ow8Igwr1XTdfYjrZYx/bTnT5W93tfDMv
+	 v+/MypCtZLiiLcxSs9DDfIYTmqpi0ktJZka9W4CL3GTnCNJK5hUgv0whEVUY+0/HFPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbP5IFH2;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=NqZoLFxL;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FC3606A325
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:37:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FC3606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26707606A330;
+	Fri, 11 Dec 2026 09:37:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26707606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbP5IFH2
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf1681so981023c88.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:37:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796981867; x=1797586667; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
-        b=fbP5IFH2z4T7YV0S/bBiJPXD4XUk1Z31dym8kgursEpQQHxdxwi3zsmsEArSwrJQJv
-         GuafDnycWuMzTFBlzi16grnDl0zBspmxc+7Tiv92bzO/gQwWnxk72PU31JPIrh+5g8uB
-         MDYy5l7PpMwH2cDvg/JL1IlqDk/j62XVFHuJciVMFFR6CMuRN5Qtfav8Tc2UC6Jx6P81
-         Yui1ka6bG5uK9kffd+AcolJRKNC67uqffeW83opeT3QPmTfhTTxX0U40Cz3Y1cX/LCWT
-         MDxOgDSeuGkwA/t7OrH/9313ZayzvuLeKj9nEg+fIrSTMKtk0jnAt2EJlpdpPXkX7iGG
-         aqnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981867; x=1797586667;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
-        b=DC7MaOjlvEQP+ChRgAmq8thFKnVDWl73ViLzmEH63+xJAngcRR3pU1i8KqtXoVU2k/
-         YdAkvEJGaXXLI8M0eFVxB60BXEDtYDXbTamkdylDvhrJSnYKhon8PCATSJqiRj/TufSa
-         Io/bWtnDeEJMZUcX+KOvndiN1/pDcb1LiTcj/pLWCa5W2ejtiP4/KxaLLvOxE7VwfKYN
-         dB+g0euYTzl0CtewkDj3WvT96x5q/hEVmLgYI50YFSjxMkVXcZ0JK6sJEprukq79N9Am
-         mRmK/RSkLQv0YbyB0duCRPfwfaV6tdVPbf8lMj58nSJwqoLfiwh1LM8/+W8DPgbGmEj4
-         vi8w==
-X-Forwarded-Encrypted: i=1; AL+hErGpie7uKc+Dem7Dq3etlI243dPqVY2nVwHH7M8hPbOcZR1RJ7mzuDRW+Z9qOdQbBTAzR0rPjx8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Atqy+h3Dj/O2P+pVmUHMzc1wHgmMS/pKynpShT+8YsnPnP89t
-	WSrMdg6PPHma46axuEOCXDN63cIHvXAw41Kq3hQc4QGKrc/EjPdPyTqbRyVG9w==
-X-Gm-Gg: AZFdTZf3ObiFj7KbC1XXTZCpnxadlPZqrYfjPNGUlSg7dgdYdZncLbDEmBRdiL6uu7t
-	V5+ALOa2IXgjgUzF2duM7IVNNnFvQN01YUhBX2kzg0jIMBS5Z38o09138wjQp6HJFuKUUrw427K
-	AyTC7l6cydBgM6Z6zOi44v5uaqJ1+nalwVGpV7f6ZNLwaAZiZG16V6FsbjbZZ+JcRR+ZP5d3g3r
-	ks0CmjGlQRFY5zK6OXlXZC8XUlZu90iiCeZN+55qRnRWrw66AB0pkbwQAs0oM+BOe6gPaZApR2h
-	d1QwBRRBNs7fL+2KdDLSZO/kOdObJsgDTZRitngswDKdZxL8DNiS3TF9u5iW0ggzsQzRTLz5pyU
-	Ao0y5mp6Q60QFEO5iHFmaPeQe+M79DdOCSlRtT5HWuV/IstNo4oTIQnWav/0s8irmhpatYzK8RC
-	V5gC5mP6t1Fy22lU6rXpRcK9VUo+Ee0cgKBAC+7A3PAWJNUZYCBRYXHnD1gfgojUbWgi6M14DIt
-	aqPps8B/O4efIlnr0qE/R1pHuoCQoW0+sEFtofSeaawKMsdZJXOr9ifxxQfmciJVOTICftlo2r2
-	BXAZMWpbykV4As7CzteppeFPXdj7V7w=
-X-Received: by 2002:a05:7022:29c:20b0:184:992:c9ec with SMTP id a92af1059eb24-1b614dfad84mr1837001c88.38.1796981866525;
-        Fri, 11 Dec 2026 01:37:46 -0800 (PST)
-Received: from fedora ([2409:40f0:505e:57cb:4726:e53a:8463:cf7a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm4266319c88.1.2026.12.11.01.37.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:37:46 -0800 (PST)
-From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowang@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=NqZoLFxL
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jm4Hm4QZBzLlpk;
+	Fri, 11 Dec 2026 10:37:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796981876;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=cUQJ/MqAe+MXrY62rsPljHKgm64640MQ0zqZbyTyL+Q=;
+	b=NqZoLFxLOwqe3pGBNOSgkfyPBX2yM7I/YW3RIVXVUudXTahLzqyNhXUutjSc4qvMTAv+V7
+	NpQLOxDVqPIVfCGkzjSz4uWQBpKE53knhZDWDbLf86e7sEoIdspi4guc0en++YuB6N0D92
+	l9bCIPWNCqb52j9bE83kwznL56twJXcHzFFCiLRz0S82Mrph3s9o1rlQ3Ke5EYubaNkNAc
+	mOZAXgIfod+lMFsc7p7lete67qvoWW87iqedE03lxErASkudKgyyJFTQy/1uP/ac+djYiy
+	pT0rakGz3wC+mRxCOpgzYzJFYi/3QItQG1cl0sw5TaCzcWY6BDdChdEHuOK4kQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev@vger.kernel.org
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
-	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Subject: [PATCH v4] vhost_task: don't wait for frozen worker in vhost_task_stop()
-Date: Fri, 11 Dec 2026 15:06:39 +0530
-Message-ID: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+	Antonio Quartulli <antonio@mandelbit.com>,
+	David Ahern <dahern@nvidia.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: [PATCH net-next v3 0/4] ipv6: move superseded pcpu dsts to the uncached list
+Date: Fri, 11 Dec 2026 10:37:40 +0100
+Message-ID: <cover.1796977900.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -104,223 +81,104 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jm4Hm4QZBzLlpk
 
-vhost_task_stop() currently waits for the worker thread to exit by calling
-wait_for_completion(&vtsk->exited). However, vhost_task workers run as
-PF_USER_WORKER threads and call get_signal() when a signal or freeze
-request is pending.
+Hi,
 
-This causes an indefinite hang in the following scenario:
-1. A process holding a vhost_task worker (for example, KVM's
-   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
-   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
-2. Another unfrozen process closes the last reference to the VM/device and
-   calls vhost_task_stop().
-3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
-   get_signal() immediately loops back into the freeze/stop trap without
-   returning to vhost_task_fn().
-4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
-   forever in D state.
+When rt6_get_pcpu_route finds that the per-CPU dst of a route using a
+nexthop object is stale, it calls dst_dev_put on it, so the packets of
+holders that have not checked it again yet are dropped. IPv4 fixed the
+same problem by putting such routes on the uncached list in commits
+5018c59607a5 ("ipv4: fix race condition between route lookup and
+invalidation") and ae89f2724db1 ("ipv4: route: don't blackhole in-use
+routes when retiring fnhe routes").
 
-Fix this strictly in the signal_pending() slow path by adding
-VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
-reference-counting struct vhost_task with refcount_t (similar to commit
-360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
+In IPv6, membership in the uncached list also tells the callers of
+RT6_LOOKUP_F_DST_NOREF lookups whether they own a reference, so patch 1
+bases the ownership on the flag alone, as Ido suggested [1]. Patch 2
+validates nexthop-object dsts under RCU and rejects them once their
+route is gone, which also covers a stale dst flushed from the uncached
+list, and lets the lookup replace such a dst in its slot. Patch 3 makes
+dst_destroy release the route at the end of an xfrm bundle after a
+grace period, so that a lookup without a reference cannot lose a route
+that a table released right away. Patch 4, from David's series [2], then
+puts the stale dst on the uncached list.
 
-- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
-  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
-  and freeing vtsk via vhost_task_put() only when the last reference is
-  dropped.
-- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
-  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
-  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
-- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
-  vhost_task_fn() re-acquires exit_mutex, clears
-  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
-  fatal signal was received and STOP is not set, it marks
-  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
-  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
-  reference via vhost_task_put(), and calls do_exit(0) without touching
-  vtsk->data again.
-- In vhost_task_stop(), while holding exit_mutex, check
-  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
-  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
-  via vhost_task_put() after unlocking exit_mutex.
+These are needed by the respin of "ipv6: tie dst validation to the
+lookup that returned the dst" [3], which replaces the per-CPU dsts of
+all routes this way.
 
-Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
-and complete()/wait_for_completion() prevents a use-after-free if the
-worker wakes from get_signal(), contends on exit_mutex, and exits while
-vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
-!signal_pending() hot path remains completely untouched.
+These issues were found by code inspection while working on that
+series, with LLM-assisted review, and Ido pointed out the ownership
+race. The drops that patch 4 removes were reproduced in a VM on the
+equivalent eviction path of an earlier revision of [3], where a corked
+UDP datagram was lost, and IPv4 hit the same problem in production. The
+flushed dst that validates again was reproduced by Andrea [4] and is
+fixed by patch 2. The other races were not triggered at runtime.
 
-Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
-Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
-Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+These are long-standing bugs rather than regressions. Fixes tags on
+net-next patches are for problems that only exist in net-next [5], and
+the review bot's requests for them on net-next patches should be
+ignored [6], so the series carries none.
+
+fib6_nh_release_dsts keeps detaching the per-CPU dsts of the members of
+a replaced nexthop group with dst_dev_put. Moving them to the uncached
+list there is left for a follow-up, as its teardown caller has to keep
+detaching them.
+
+[1] https://lore.kernel.org/netdev/20261202161942.GA2800642@shredder/
+[2] https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
+[3] https://lore.kernel.org/netdev/cover.1795537128.git.ralf@mandelbit.com/
+[4] https://lore.kernel.org/netdev/20261208192722.f316f07c1d74f17f9424d7d8@uniroma2.it/
+[5] https://lore.kernel.org/netdev/20261202160249.GA2795090@shredder/
+[6] https://lore.kernel.org/netdev/32654b3f-76ba-4830-b351-1bfcf93cf740@redhat.com/
+
+Thanks,
+
+Ralf Lici
+Mandelbit Srl
+
 ---
-Changes in v4:
-- Rebase onto latest master (resolving context conflict with
-  resume_user_mode_work()).
-- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
-  than a call (Bradley Morgan).
-- Update comment in if (fatal && !stopped) to explain that !stopped
-  prevents touching freed vtsk->data after an early vhost_task_stop()
-  return (Bradley Morgan).
-- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
+Changes since v2 https://lore.kernel.org/netdev/cover.1796746099.git.ralf@mandelbit.com/
+- Allocate the uncached FLOWI_FLAG_KNOWN_NH clones with DST_NOCOUNT,
+  so that they are not counted against gc_thresh. (Sashiko)
+- Check rt->from in rt6_is_valid, so that a per-CPU dst whose route is
+  gone is replaced rather than handed out again. (Sashiko)
+- Replace the deferred release in fib6_nh_release_dsts with a change to
+  dst_destroy, which releases the route at the end of a bundle after a
+  grace period. This also covers exceptions. (Sashiko)
+- In patch 4, only retire the dst found stale, release its rt->from, and
+  drop the slot's reference with dst_release as before. (Sashiko)
 
-Changes in v3:
-- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
-  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
-  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
-  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
-- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
-  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
-  reproducer.
+Changes since v1 https://lore.kernel.org/netdev/cover.1796382820.git.ralf@mandelbit.com/
+- Use call_rcu_hurry for the deferred release and mention the extra
+  callback per clone in patch 1. (Sashiko)
+- Add patch 2, which validates nexthop-object dsts under RCU and
+  requires their route. (Sashiko)
+- Add patch 3, which defers the release in fib6_nh_release_dsts.
+  (Sashiko)
+- Move David's patch last, after the patches it relies on.
 
-Changes in v2:
-- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
-  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
- kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
- 1 file changed, 50 insertions(+), 18 deletions(-)
+Changes to patch 4 since David's v3 [2]:
+- Only retire the dst found stale and release its rt->from.
+- Drop the comment and the Fixes tag. (Ido)
 
-diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
-index f63ac0052..83748a429 100644
---- a/kernel/vhost_task.c
-+++ b/kernel/vhost_task.c
-@@ -4,6 +4,7 @@
-  */
- #include <linux/slab.h>
- #include <linux/completion.h>
-+#include <linux/refcount.h>
- #include <linux/sched/task.h>
- #include <linux/sched/vhost_task.h>
- #include <linux/resume_user_mode.h>
-@@ -12,6 +13,7 @@
- enum vhost_task_flags {
- 	VHOST_TASK_FLAGS_STOP,
- 	VHOST_TASK_FLAGS_KILLED,
-+	VHOST_TASK_FLAGS_IN_SIGNAL,
- };
- 
- struct vhost_task {
-@@ -21,10 +23,19 @@ struct vhost_task {
- 	struct completion exited;
- 	unsigned long flags;
- 	struct task_struct *task;
--	/* serialize SIGKILL and vhost_task_stop calls */
-+	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
- 	struct mutex exit_mutex;
-+	refcount_t refcnt;
- };
- 
-+static void vhost_task_put(struct vhost_task *vtsk)
-+{
-+	if (refcount_dec_and_test(&vtsk->refcnt)) {
-+		put_task_struct(vtsk->task);
-+		kfree(vtsk);
-+	}
-+}
-+
- static int vhost_task_fn(void *data)
- {
- 	struct vhost_task *vtsk = data;
-@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
- 
- 		if (signal_pending(current)) {
- 			struct ksignal ksig;
-+			bool stopped, fatal;
-+
-+			mutex_lock(&vtsk->exit_mutex);
-+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-+			if (!stopped)
-+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
-+			mutex_unlock(&vtsk->exit_mutex);
-+			if (stopped)
-+				break;
- 
--			if (get_signal(&ksig))
-+			fatal = get_signal(&ksig);
-+
-+			mutex_lock(&vtsk->exit_mutex);
-+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
-+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-+			if (fatal && !stopped) {
-+				/*
-+				 * STOP wins over SIGKILL here, and it has to.
-+				 * vhost_task_stop() may already have returned
-+				 * and the caller may have freed vtsk->data, so
-+				 * it must not be touched after this point.
-+				 */
-+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
-+				vtsk->handle_sigkill(vtsk->data);
-+			}
-+			mutex_unlock(&vtsk->exit_mutex);
-+			if (fatal || stopped)
- 				break;
- 		}
- 
-@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
- 			schedule();
- 	}
- 
--	mutex_lock(&vtsk->exit_mutex);
--	/*
--	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
--	 * When the vhost layer has called vhost_task_stop it's already stopped
--	 * new work and flushed.
--	 */
--	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
--		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
--		vtsk->handle_sigkill(vtsk->data);
--	}
--	mutex_unlock(&vtsk->exit_mutex);
- 	complete(&vtsk->exited);
-+	vhost_task_put(vtsk);
- 
- 	do_exit(0);
- }
-@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
-  */
- void vhost_task_stop(struct vhost_task *vtsk)
- {
-+	bool in_signal;
-+
- 	mutex_lock(&vtsk->exit_mutex);
-+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
- 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
- 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
--		vhost_task_wake(vtsk);
-+		if (!in_signal)
-+			vhost_task_wake(vtsk);
- 	}
- 	mutex_unlock(&vtsk->exit_mutex);
- 
- 	/*
- 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
--	 * freeing it below.
-+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
-+	 * stopped), in which case it will drop its ref and exit upon resuming.
- 	 */
--	wait_for_completion(&vtsk->exited);
--	put_task_struct(vtsk->task);
--	kfree(vtsk);
-+	if (!in_signal)
-+		wait_for_completion(&vtsk->exited);
-+	vhost_task_put(vtsk);
- }
- EXPORT_SYMBOL_GPL(vhost_task_stop);
- 
-@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
- 		return ERR_PTR(-ENOMEM);
- 	init_completion(&vtsk->exited);
- 	mutex_init(&vtsk->exit_mutex);
-+	refcount_set(&vtsk->refcnt, 2);
- 	vtsk->data = arg;
- 	vtsk->fn = fn;
- 	vtsk->handle_sigkill = handle_sigkill;
+David Ahern (1):
+  ipv6: keep a superseded pcpu dst working until its holders notice
 
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+Ralf Lici (3):
+  ipv6: base dst ownership on RT6_LOOKUP_F_DST_NOREF only
+  ipv6: check nexthop-object dsts under RCU and require their route
+  net: dst: release a bundle's route child after a grace period
+
+ include/net/ip6_route.h |  7 ++--
+ net/core/dst.c          | 12 +++++--
+ net/ipv6/route.c        | 71 ++++++++++++++++++++++++++---------------
+ net/ipv6/seg6_local.c   |  2 +-
+ 4 files changed, 57 insertions(+), 35 deletions(-)
+
+
+base-commit: f1c42c4dd54f1c80f9f0398af73185b2c08fb691
 -- 
 2.56.1
 
