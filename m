@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970168;
-	b=uxdhEkADDnoReP85BXCQtFxAdBy1uubtx9YgpTz6Uokow43Xy8FEAkc/VNsWrO75+mb9
-	 3E+wzw556KLRxggpXPNOVj70BHxL66HzkVbSOkdQv3YysuF8JUlBi66wih4fV5W7kcD3n
-	 BRf56h/jjxcHgJNgJAuazqMcr/FX5VhBflZWHYs2ga/V72AkOXn/KaYnMnbYUWXQcTyXj
-	 YPlt570+hLrheZxNv/lPl2H43Y/TMwpH7jVEOEg4WbiXwqlwh3Eh/LqITY/Vt1tT+70hC
-	 +Mw3GO9pn7TxJfLwZoO+alm/yoYYckJDi65QreHw7G63JCWa7SVhwCupJgVOVHo7yVg==
+	t=1796970341;
+	b=koYkQJ/FcU4S30vOw/CuznGMc71V8J/AZAXNNogfp3EtJ/6E9agsbscbSBc23C0TS2So
+	 sWEIc81zMbrhtOU0ptA1N1J/VhHoEWRgmogwSnIYBA+g+TU4pVxvTMVNyqk5TjPCM1mdY
+	 a1GHb3g3lfi5MCT5cUG5D8ItKLLWcPYhNiu6/aRK4RATzsD/JrklPyRLYLzh8UihBo/Il
+	 p/g+dXzLbAf+9qTr3VqGI6/lJf/8oSK+XOrFz03g60z4NB1hWDomwh5ArpgYY+g/vOcNd
+	 Ri0GXgodFZyAYqqbZ+/JnhF8aXcm81h2+F6CA/kqLV9jxhXqQeQXrytJjhvslAVPoVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970168;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eJYAdq7yhfqf/GbnKHl+Gl6oazhKa4SOTnplV7Q3NYc=;
-	b=KYbegcM5HyyoyhIt98x0QdWRVBV4g7MnbGiCUMWJMZ0cPLpB11cgYVhrlD+aZZoBOtnj
-	 TrP8VAMhV/yTV/waufbGAsd/TyQW7D2u0BMclaOazGuptZUVrK8+DsYzi8rwDyWVzgDzr
-	 z0WM8iHN7WeC2kS2FGEJD9PVv/3CxVlWlAaO9k8e6ve7rI2rwpn7FAp3OdmVTwWNKjqeL
-	 IbGHDHMzvvpVWOktcRI0kWXa0eC3KAjJEYBRjLFA28LPWerK1c2gza9rhy7yYeAzEHsNS
-	 IeNIhtkEEar4FDXpKJZO9bUKdmYCWdnaqc1yEEhQGd0GFW2zmHWeqPilot68Zmj5F9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970341;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=VwENydov+IyFxbxFDheAw7jFx7N6c43IQ216FnOrz7k=;
+	b=AcgcewfapZv2HMyQV+kPfFOE6+qJ0bLev7BDsL8CQIx85DOYlsNe2fbti/4epfB5aeco
+	 FuhvZuKhYZ5CWBq12N+zWmVVNGjI5Zf7YqigwoHqmeDOLn5ythXayt1/v1oK6ni/ghJPQ
+	 61vf1JOYMjdQGoh4FmmNlJJae9Xx2isqIZzmw5ZBTOaOxHYohnXM2cQRxT4yW3KE1pk/w
+	 YGN6rjMo3AyCxPvc5IqQIFLhTVuwYPz+BjFGQvhaOGwHsCGzw9tuiN6T4jthmRfhTPjS5
+	 ds2dOmbKau52poLQU+Gz6pqxECT005DjPWy578rshkiVDp61sSqjL9uyy/2eIKD7nwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kEtbIAKH;
-	arc=none smtp.remote-ip=95.215.58.225
-Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=T6CDZOFu;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDE7606A6BF
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDE7606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02316606A33E;
+	Fri, 11 Dec 2026 06:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02316606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kEtbIAKH
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6ZhLGU5fgrIxZY9MxlWv8GhwBo+fHufLJ+2j6ZMjBcg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796970165; v=1; x=1797574965;
- b=kEtbIAKH5Vhuwu4aePnpLytRSuQ+rXnb1gwenToRJ2JnlsJxNlvj79Pud31RgA23GHDUWlUB
- J7W1JU5qiuw1+EDtK+lO2Qj4kRPhhFrbLyhuxI21SLsPDn0Gw5Ox/M/cdXmMeG/P6Nq+UoGZ+4c
- dD3ZYn1Uae+3k74wI0HBCwtQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9c65ccfa0b63b726;
-	Fri, 11 Dec 2026 06:22:44 +0000
-X-Mizu-Trace-ID: 9c65ccfa0b63b726
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2d554dd0-46fe-41df-9fa2-44fdbbab4562@linux.dev>
-Date: Fri, 11 Dec 2026 15:22:31 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=T6CDZOFu
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id DB8C420748;
+	Fri, 11 Dec 2026 07:25:26 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id 4yf6ZF2TIkqT; Fri, 11 Dec 2026 07:25:26 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 0E3BB2067A;
+	Fri, 11 Dec 2026 07:25:26 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 0E3BB2067A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796970326;
+	bh=VwENydov+IyFxbxFDheAw7jFx7N6c43IQ216FnOrz7k=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=T6CDZOFuYjxWRkmw9OfKsxR6hYeZsvi9yeljjxM1W/kCfUDIUpj+q25kDwLRoNZbi
+	 bv4annp2d6ycSM4oyQ5pYiyXbog6PAS7ZQiA72hOvgEYNH3bmh5Afe2ugKda598VYl
+	 OPeTu6NoIv3M/UVXThK/LWpD9DGR5G2AgTcscFmEBty4kmldWu0lvZ3hAEcZYgLVTF
+	 4QVUNdirzv21rV6nwSr/Q0xN94Op831J49/xSwpgrsDMHcZTfjGx9dsLV/CFfFN6Cv
+	 XAETmoGo39HkzFWUeKJlsFZCIvX2+4OlJER21z0Zvf5yt1tjdzf9mHli9wH0ery2fm
+	 gJdk9edSIxtDA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
+ 2026 07:25:24 +0100
+Received: (nullmailer pid 460271 invoked by uid 1000);
+	Fri, 11 Dec 2026 06:25:24 -0000
+Date: Fri, 11 Dec 2026 07:25:24 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Rustam Mustafin <rmustafin@cloudlinux.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
+	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, Sashiko <sashiko-bot@kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
+ frame's own socket
+Message-ID: <axuXVBfBravjI6-m@gauss4>
+References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,117 +85,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in
- tcp_rcv_state_process()
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
- netdev@vger.kernel.org
-References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
- <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On 2026/12/11 at 12:24 Jiayuan Chen wrote:
+On Fri, Nov 27, 2026 at 09:25:50PM +0700, Rustam Mustafin wrote:
+> iptfs_is_too_big() calls xfrm_local_error() when its sk argument is set,
+> but xfrm_local_error() reports to skb->sk and dereferences it. vxlan
+> passes its tunnel socket as sk for a forwarded frame that has no
+> skb->sk, so an oversized forwarded frame on an IP-TFS SA with dont-frag
+> oopses:
 > 
+>   KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+>   RIP: 0010:xfrm_local_error+0x92/0x190
+>   Call Trace:
+>    iptfs_output_collect+0x2c2/0x1170
+>    udp_tunnel6_xmit_skb+0x713/0xd90
+>    vxlan_xmit_one+0x1ebc/0x3490
+>    ip6_forward+0x1573/0x35c0
 > 
-> On 12/8/26 4:52 PM, Xuanqiang Luo wrote:
->> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->>
->> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
->> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
->> past it.
->>
->> tcp_rcv_state_process() currently only ignores segments with
->> !before(seq, tp->rcv_nxt) in these states and falls through to the
->> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
->>
->>    after(end_seq - th->fin, tp->rcv_nxt)
->>
->> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
->> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
->> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
->> tcp_data_queue() then treats it as a partial overlap, queues it after
->> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
->>
->> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
->> non-zero after EOF and causing __tcp_close() to see unread data and send
->> an RST (LINUX_MIB_TCPABORTONCLOSE).
->>
->> Per RFC 9293 section 3.10.7.4, also ignore segments with
->> after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
->> directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
->> retransmissions (such as retransmitted FINs) still trigger D-SACK and an
->> immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
->> (where subtracting th->fin is still needed for the peer's initial FIN).
->>
->> Note that overlapping segments carrying new payload past tp->rcv_nxt in
->> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
->> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
->> seq >= tp->rcv_nxt segments.
->>
->> Reported-by: Sashiko <sashiko-bot@kernel.org>
->> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
->> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
->> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->> ---
->> This issue was flagged by Sashiko as a pre-existing bug when reviewing
->> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
->> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
->>
->> Reproduced on an unmodified kernel and verified fixed with the packetdrill
->> selftest in patch 2.
->>
->>   net/ipv4/tcp_input.c | 10 ++++++++--
->>   1 file changed, 8 insertions(+), 2 deletions(-)
->>
->> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
->> index 50c0da17923e..5215d99a5e54 100644
->> --- a/net/ipv4/tcp_input.c
->> +++ b/net/ipv4/tcp_input.c
->> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->>   	case TCP_CLOSE_WAIT:
->>   	case TCP_CLOSING:
->>   	case TCP_LAST_ACK:
->> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
->> +		/* A FIN has already been received; ignore segments at or
->> +		 * extending past tp->rcv_nxt.
->> +		 */
->> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
->> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
->>   			/* If a subflow has been reset, the packet should not
->>   			 * continue to be processed, drop the packet.
->>   			 */
->> @@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->>   				goto discard;
->>   			break;
->>   		}
->> -		fallthrough;
->> +		tcp_data_queue(sk, skb);
->> +		queued = 1;
->> +		break;
+> Check the frame's own full socket instead, as xfrm4_tunnel_check_size()
+> does, so a forwarded frame gets the ICMP error. Drop the now unused sk
+> argument.
 > 
-> I think this hunk is redundant.
+> Reproduced on a KASAN kernel with vxlan forwarding over an IP-TFS SA;
+> with the fix the oops is gone and an ICMPv6 Packet Too Big is sent. The
+> xfrm_state.sh, xfrm_policy.sh, xfrm_policy_add_speed.sh,
+> vrf-xfrm-tests.sh, pmtu.sh and ipsec selftests pass with and without the
+> fix.
 > 
-> With the new condition, a segment that gets here must have
-> seq < rcv_nxt && end_seq <= rcv_nxt, so in TCP_FIN_WAIT1/TCP_FIN_WAIT2
-> 
-> 	  after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)
-> 
-> is always false, and it ends up in tcp_data_queue() anyway.
-> 
-> So we can keep the fallthrough, right?
+> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/179551712630.3135.52212996809224784@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
 
-Good point. Keeping the fallthrough avoids duplicating tcp_data_queue().
-
-I will update this in v2, thanks!
+Applied, thanks a lot!
