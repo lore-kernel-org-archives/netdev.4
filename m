@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971912;
-	b=IxYsJS6/P2jTw3KfN2Smn5texXOmR8Acoe5fwTgoyhYRt6Kqfxak+IwvKADJD6FYEotJ
-	 8ww0yyKCUOog2bBc1ib2Mk9iJwJ9HOre3J1Pm+DMs1vHjEJ2fz1QFaZrRilEPI6iqncZH
-	 0lFr3h0qGuRggsO8IxdisXyFT3l+7eJTodb71onOF2FYTQOO5J78AyFjCS8RvdkwOaMI4
-	 Eyi9NWykxLFJsVd51SlDtfI9gKM5U0adtFvuVXw4iRPLnNBnyzVDTgxsNW4kRj57r8Wr0
-	 3EAvVg3xk7WxLuCQLsu805VyOwMetsu4D3qzshlhVREqKxLpKpd3m24yrZT8xLp15MQ==
+	t=1796971925;
+	b=RgIKbUir63jcsMJnCG96Uhd7urH/g1NPC9pKB9KqRb5ne2zg6O8X5zUicDdR0Xm2CV6V
+	 QrTeY+K0VwDmSGRG3UGqkf6z/xFlL/tEPfFlu61WnPcWOSNRpBJP8jo8g5KJ4vAGWI3kn
+	 O3dK574nhvw35OCZJ+XP8wPkun8KrqwEq1N5JShHNU9bVk5e5fiYt2ZAgmgdlnxTQlBsd
+	 hV1kjk1zGV//Pw/xbxfkSA7DiDNFnPHHHAvM9rOjEkkp53n14q1eujsXH7dn2w9EU1b9o
+	 U92BvX2N/ZJsMbxd96XR/zVLtTAb46peWPqSM+3gViLOdQ5c05jQTONw267R6k2Kz0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971912;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BMnIv/c7R6exepX2fB/zaoOs1QTn9W0Kq7A6yUO1z70=;
-	b=cuc7BZNwbn6Q6sBdpjQ2pYUvqb787f64mUocUViz82kiYBf2psBVAJ0Ei4PtnWUncawG
-	 o79nFOJYN1l3F+zug1GNgrLW21Ab8XTT7MP8QpCQqNR3Mu+CVkGuk+gUNwNqDOg4YA1Fj
-	 SufV7Grfs7stWb2/5lPm16irrPNXkGH2dDCsTkw5cmPhTidSTFL30pNVFO3uLcBQeMlo7
-	 v67cSrhJd7BmKgTJrih3yie/wleu66UFhH8ZOwpqzE4uOEsIj7lcm8q4RWp7q++4sc+s9
-	 GdtjZclFJGXchWPY1KMG1e4RKLCOrxlL0oEVckpTIWjDPwX+lUqRTeq35UrzF+yDJdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971925;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=YOBMXD6vfAZgWCeOznWC8WmR6U7AbCvnkZTlyN269gM=;
+	b=dxO0YNIQOiDirz8nUQbEyD1eBNoIHHSUgqM7FyCbC/qX9eBJydrRT3sZ9AP1CzCMRi72
+	 Qv1KGImT+r+e8MTnNvgiNTSoysX7NiHKxh3uO0qjzg5/0TpLSp6YTHMiSghyU+9FJCS6U
+	 UPy4g3n4FH2PU2QlIDsdWTJcXI3UuVUMbyYOJ8NSraDYWDJAXmbyMnkyDy9/IfKEhKdo7
+	 pO8CvV9isc2vqw4o3q/1qRJnwiiJjvd4HFz3Faomds7vZAHeLMH29DmYCQQoKCTKO832m
+	 2hSOsa2AFjSce/EG+H+MA+xx+q+Pp9ikNMrFTDCTxuDtWRQyBBLO5+ZyEp/YhLhGmvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jx2Sp1mw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="q/OULtny";
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8B3606A31D;
-	Fri, 11 Dec 2026 06:51:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26E0606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D26E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jx2Sp1mw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3EDA1F0092B;
-	Fri, 11 Dec 2026 06:51:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971912;
-	bh=BMnIv/c7R6exepX2fB/zaoOs1QTn9W0Kq7A6yUO1z70=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jx2Sp1mwFy29FfkmsmofpZ+0UMPsOKdB9VZmTsAyUs7bw3YklvdLlOVtu4h1ZQcuM
-	 RKNC5kIGu9FOGQJRC/L8x7FQaz3OP0SwAjZKmf/U1Wedn6IpPfJb8KNUHdTjGigruo
-	 EGF2fWkfKzQe5T1cJ1rkhN9zbCY9S79/Fr0fpcre32mJB755PtU3zlj70B91p551Bm
-	 orA07JjVsgpmf14MaZVjka2iA/nT5BnjZwHTNguGwBWtRhNs6aY5RcBJxn1gQ8DSI0
-	 UAzyYMjHhR2CeSHyG6pmmQ+4H5vKmn6Y83yKPei2hId6eVK5QPzyskC2Jhitxob+kA
-	 iPWF1UDPQLkJw==
-Subject: Re: [PATCH net v2 1/2] fsl/fman: Clean up the MAC when
- dpaa_eth_add_device() fails
-From: netdev-bot+sashiko@kernel.org
-To: yigejiang86@gmail.com
-Cc: madalin.bucur@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- sean.anderson@linux.dev, amishin@t-argos.ru, linux@armlinux.org.uk,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 06:51:51 +0000
-Message-ID: <179697191129.3148.15688302731988076903@kernel.org>
-In-Reply-To: <20261208-fman-mac-free-v2-1-64835ff26542@gmail.com>
-References: <20261208-fman-mac-free-v2-1-64835ff26542@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=q/OULtny
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id DFE142067F;
+	Fri, 11 Dec 2026 07:52:01 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id pLxxXUvMZ4bP; Fri, 11 Dec 2026 07:52:01 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 4DA58200AC;
+	Fri, 11 Dec 2026 07:52:01 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 4DA58200AC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796971921;
+	bh=YOBMXD6vfAZgWCeOznWC8WmR6U7AbCvnkZTlyN269gM=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=q/OULtnyoKlqg3bs8QQUcTz8p3xp9OVsNEi57XIfxHbOVrUGQYts/aKnk3IjFcPwd
+	 LlzLRaLUbnsrHLKo0iCRdDPFWl30RbfUanUGzqFuELJtLYBIvb6doBwBWCgIA8vhRH
+	 +CTSJc78EWDsW8HBDXu32vI6ZVOUcmoKL05GG5CQfDu5FAQhxYx3fvbEEbnuWh+BXM
+	 zwnSk1SzaEeo+DHpCpC0ZthkYf1jcOH2OjLzG1suQRBX+OQy5eZmSIDV7Noe6YNfPX
+	 w9j0QaRJezmdfpOOw1oJ+DkpWwPwGd4m7TR6jKcJUHDE5QJEzwDxY6f+mA0OPV9YrZ
+	 Lebi1Nbp+3kVg==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
+ 2026 07:52:00 +0100
+Received: (nullmailer pid 519474 invoked by uid 1000);
+	Fri, 11 Dec 2026 06:52:00 -0000
+Date: Fri, 11 Dec 2026 07:52:00 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: <da@citrus-it.co.uk>
+CC: <herbert@gondor.apana.org.au>, <chopps@labn.net>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <horms@kernel.org>, <netdev@vger.kernel.org>,
+	<ipsec@lists.linux.dev>
+Subject: Re: [PATCH ipsec] xfrm: iptfs: restart the seq read at 0 in
+ __input_process_payload()
+Message-ID: <axudkHmUp6xgxs0p@gauss4>
+References: <91795a30b0868add99b805c1d6004efe@citrus-it.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,171 +82,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <91795a30b0868add99b805c1d6004efe@citrus-it.co.uk>
+X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Mon, Dec 07, 2026 at 01:58:46PM +0000, da@citrus-it.co.uk wrote:
+> When __input_process_payload() finds that the seq read has stepped
+> past the start of its data (skbseq->stepped_offset), it restarts it
+> with skb_prepare_seq_read(save, data, tail, skbseq). skb_seq_read()
+> adds that start offset to every offset it is given, but the code that
+> follows keeps passing absolute offsets (data). The next reads therefore
+> go to about twice the intended offset. Past the end of the packet,
+> iptfs_pskb_extract_seq() or iptfs_pskb_add_frags() fails
+> (XfrmInError), the next header read fails (XfrmInBufferError), and the
+> rest of the outer packet is dropped; still inside it, the wrong bytes
+> would be copied into the inner packet.
+> 
+> The restart only happens when the outer packet is non-linear and an
+> inner packet starts beyond the fragment the read began in. Seen on
+> virtio-net receivers with a 9000-byte outer MTU: 7,754-byte outer
+> packets in two page fragments, the first 2,654 to 6,110 bytes long,
+> mostly at the start of a flow.
+> 
+> Restart the read at 0 instead, so that the absolute offsets stay
+> correct.
+> 
+> Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
+> mainline, with per-site counters added: in four iperf3 runs through
+> the tunnel, before the fix 249 restarts, each followed by a failed
+> copy (XfrmInError +249), and 159 failed header reads (XfrmInBufferError
+> +159); with it, 703 restarts and no errors, and throughput went from
+> 3.7-3.8 to 5.2-5.6 Gbit/s. The mainline version builds without
+> warnings (W=1) but has not been run.
+> 
+> The cause was found and this patch written with an AI assistant
+> (Claude, by Anthropic), working from our per-site counters, kernel log
+> and the source; the testing is ours.
+> 
+> Fixes: 6c82d2433671 ("xfrm: iptfs: add basic receive packet (tunnel
+> egress) handling")
+> 
+> Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+This patch is malformed and does not apply.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new probe error path in mac_probe() (label
-  _return_mac_free, drivers/net/ethernet/freescale/fman/mac.c:315-316)…
-- [Medium] The new _return_mac_free path in mac_probe()
-  (drivers/net/ethernet/freescale/fman/mac.c:315-316) calls…
-
---
-
-fsl/fman: Clean up the MAC when dpaa_eth_add_device() fails
-
-This patch adds a free op to struct mac_device and points it at
-memac_free(), dtsec_free() or tgec_free(). mac_probe() calls it from a
-new _return_mac_free label when dpaa_eth_add_device() fails. That path
-then falls through to drop the FMan and port device references.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
-> index 29c2fa2be8378..6421e1bb554fd 100644
-> --- a/drivers/net/ethernet/freescale/fman/mac.c
-> +++ b/drivers/net/ethernet/freescale/fman/mac.c
-> @@ -307,10 +307,13 @@ static int mac_probe(struct platform_device *_of_dev)
->  		dev_err(dev, "failed to add Ethernet platform device for MAC %d\n",
->  			priv->cell_index);
->  		priv->eth_dev = NULL;
-> +		goto _return_mac_free;
->  	}
->  
->  	return err;
->  
-> +_return_mac_free:
-> +	mac_dev->free(mac_dev->fman_mac);
-
-[Severity: Medium]
-
-Does this fully undo what init() set up? The commit message says "init()
-unmasks the MAC exceptions and registers the MAC interrupt handlers".
-However, memac_free(), dtsec_free() and tgec_free() only call
-free_init_resources(), and that only unregisters the handlers:
-
-drivers/net/ethernet/freescale/fman/fman_memac.c:free_init_resources() {
-	fman_unregister_intr(memac->fm, FMAN_MOD_MAC, memac->mac_id,
-			     FMAN_INTR_TYPE_ERR);
-
-	fman_unregister_intr(memac->fm, FMAN_MOD_MAC, memac->mac_id,
-			     FMAN_INTR_TYPE_NORMAL);
-    ...
-}
-
-The exception mask written by init() stays set. The dTSEC init() does
-this:
-
-	iowrite32be(exception_mask, &regs->imask);
-
-The TGEC init() does this:
-
-	iowrite32be(ioread32be(&regs->imask) | exception_mask, &regs->imask);
-
-The mEMAC init() does the same through set_exception(regs, exceptions,
-true).
-
-IEVENT is only acknowledged by the MAC ISRs: dtsec_isr(),
-memac_exception(), memac_err_exception() and tgec_err_exception(). Once
-isr_cb is NULL, call_mac_isr() returns IRQ_NONE without touching the MAC:
-
-static inline irqreturn_t call_mac_isr(struct fman *fman, u8 id)
-{
-	if (fman->intr_mng[id].isr_cb) {
-		fman->intr_mng[id].isr_cb(fman->intr_mng[id].src_handle);
-
-		return IRQ_HANDLED;
-	}
-
-	return IRQ_NONE;
-}
-
-fman_irq() and fman_err_irq() read fm_npi/fm_epi but never clear them.
-
-Suppose this MAC raises an exception after the failed probe. Would the
-event stay pending, so the shared FMan IRQ keeps firing and returning
-IRQ_NONE? This assumes the FPM pending bits reflect IEVENT & IMASK at
-level.
-
-If so, the spurious IRQ detector could disable the FMan interrupt line.
-Exception reporting would then stop for the other MACs, ports and
-QMI/DMA modules on that FMan.
-
-Should this path also clear IMASK (and tmr_pemask for dTSEC) and
-acknowledge IEVENT before the handlers are unregistered?
-
-[Severity: Medium]
-
-Can a handler already running on another CPU still be using the
-fman_mac when this frees it?
-
-mac_dev->free() ends up in fman_unregister_intr(), which does two plain
-stores with no lock and no synchronize_irq():
-
-	fman->intr_mng[event].isr_cb = NULL;
-	fman->intr_mng[event].src_handle = NULL;
-
-memac_free() then frees the object right away (dtsec_free() and
-tgec_free() do the same):
-
-	kfree(memac->memac_drv_param);
-	kfree(memac);
-
-After mac_probe() returns, devres also unmaps the registers and frees
-mac_dev.
-
-call_mac_isr() can run from fman_irq()/fman_err_irq() on any CPU. It
-reads isr_cb twice and src_handle once, all with plain loads. The
-exceptions are still unmasked, so could this interleaving happen?
-
-CPU0                               CPU1
-                                   fman_irq()
-                                     call_mac_isr()
-                                       memac_exception(memac)
-mac_probe()
-  mac_dev->free()
-    fman_unregister_intr()
-    kfree(memac)
-                                         uses memac->regs,
-                                         memac->exception_cb,
-                                         memac->dev_id
-
-Depending on timing, CPU1 could:
-
-- use the freed fman_mac, and then the unmapped registers and the freed
-  mac_dev passed to mac_exception()
-- see isr_cb as non-NULL in the check and NULL on the reload, then call
-  through a NULL pointer
-- call the handler with src_handle set to NULL
-
-For this to happen, an exception from this MAC (for example an ECC
-error) has to be serviced on another CPU during the error path.
-
-The commit message says this patch fixes the stale handler use-after-free
-on this path. Would it make sense to do the following before freeing?
-
-- mask the exceptions
-- make the unregister visible to call_mac_isr(), using READ_ONCE()/
-  WRITE_ONCE() or a lock shared with call_mac_isr()
-- call synchronize_irq() on the FMan IRQs
-
-The follow-up patch "fsl/fman: Free the MAC in mac_remove()" frees the
-MAC the same way in mac_remove(), without synchronization, so the series
-doesn't seem to address this either.
-
->  _return_dev_arr_put:
->  	/* mac_dev is kzalloc'ed */
->  	for (i = 0; i < PORT_NUM; i++)
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-fman-mac-free-v2-0-a547990b9607%40gmail.com
