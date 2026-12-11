@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995705;
-	b=mNHyOSZYulUJ+ZUYUuP5GL+nvPDd4IkheuqekCUb0Z+xu5AFKCopeu2RKgCQ9/5Mmu1s
-	 iJQNEgEIpaELtnztIuZW8+P5o0tewlYmlYK8ahUgUV0m39sUrHfdEWHwmdf6mYUFJW5Df
-	 dRubvJwVfsYC4fzFfxx8lknCYyqxRpI+L45T22Mk2S2D4jioJf5/kSIcZbsDwylEnfQSI
-	 Cwz8tZ98S7JPm3QoVL4wmETIxxHJU+H9VZUa9Fd0615D7ZjRVRuf3HN2u4X7oc/dt3BwG
-	 Eso+aUQ2rU4Iq/BKvDVizEyZBBx6rMCyOuEERjsVqOUHOV1ndSQKWft9NQQtN9ldhow==
+	t=1796995793;
+	b=pjc5eSslEbhgY/lKwCMrQSpCRzgCplUYUGwbWg9/i89ZgI2x5QEtyrPlvhGpKmi/Rl+a
+	 TNRpeRzbo73Z8VqVYGeHUlvSYl8wJtRRSWTZmfmYutkE6VsjGe/b2GL3dnlB+6f7LHpuz
+	 QpvVRmhHxCkdCJaQ835IPBR4CxLAfaTJpLq1cACt90CKNOQgwY4lt7qNI+qHV2Sdu14Gi
+	 TisDpmfph/SZIRwHoDLQpLCdTfsd2CYeBjVvfU8e4MMw+ZZEkLYkmenlgrmuquz1ryKaZ
+	 yEYzJSTqCCt4AmfpJAhHtrCKuHYnZub9co1J8iAgPbZMwruzK1BoKBt0Zkszi5LxO6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995705;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Received:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:X-Sender:User-Agent:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sfXs0C25UF9cym94SM78iq33F/sHGw5dkQVWFKkzzH8=;
-	b=wSBgYzPlKCE2mjKjS9DYynp+x2F85bCfZrsMkssThAN44wuKk8aPtVfLVjPpgKFUoN50
-	 23Ibp/sRj4Y0jfV8n9DDEVTgYF3PxWdrD2gMgcX3BTAccz1TBoB+kVsHTnxn6rkCuCf0p
-	 OMyodGazrfgUXXQYSZqrPcEk5Y7QTJ/xAm3mkxJ3rRFAR3myyqgpZI93P4uqiUe3WZw3j
-	 KsT5Az2RNmxLWr5rU/RChPAT6kBongrRY0V/QdmcmEGcVIBOqgKk1+pfnAjOPF/1DeoDy
-	 DlaHxQx/bqVH/cg330/iGNrZyp7CICz4vjHutWGs/ifKxnact9cePuuklMoye+bhxPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995793;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
+	b=oN83ByARdplCV54KE3MV+U4CxnmOX/T7QnOb50hDomQGoEnQk80zeHsuCBGGo5pPbkE5
+	 g7o0WH+ND+//rmJAKmn8WMAUTqpyebV02xKOJV39PzjWeIyR+qg+cPLPsAgg/jdtEELnT
+	 nLJa2YcWTX3KcDVL/6qi6L1yETN5D3nM7oufFI6wVwlImdCREP7pyCvWywhRI7unbsje6
+	 JIhVEBGZQ9395KmQkcSwQYXlCrqsxznopUjMR4Xj5ISuhVVUnXPQXeiycLWENH8bJedrp
+	 PLhQwJgS6VT5zrE5QeoFF7gjpUgOwZJP/dLD+5F+8zh2ZOWMRyN7utn8Ki9QW2WykzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ens-lyon.fr;
-	spf=pass smtp.mailfrom=ens-lyon.fr;
-	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=wWJwJxbI;
-	arc=none smtp.remote-ip=140.77.167.80
-Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2412E606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:28:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2412E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB1F606A339
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=wWJwJxbI
-Received: from localhost (localhost [127.0.0.1])
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 4ED8B221965;
-	Fri, 11 Dec 2026 14:28:16 +0100 (CET)
-X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
-Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
- by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
- with ESMTP id uuFDg2qb0UzB; Fri, 11 Dec 2026 14:28:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
-	t=1796995696; bh=sfXs0C25UF9cym94SM78iq33F/sHGw5dkQVWFKkzzH8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=wWJwJxbI+TIkyrZG52XsG5z793JwYtQfPyHvjoN0nWCRvHF0fTA+Hh1x0lh23Ahdc
-	 Of/EEEFObDFVflHUrmXXT6FEPQMEXc765AO43784SagqkG6tNugBcHc2MD/Qj6+V8U
-	 C63B55onjQ8p15DzPw/mLHo/UiYRoZ9EbQ83tzW+LF0Djfob45Xal8qqcOU+erybGj
-	 UwOdz52IahvMlhLJIEpJWcm6nNXzdtpankByuU/is6120qZBBjugrw8STRT27HbrE7
-	 AI/dkRAYDAasCsfOdF0wYgA+Ey9Lxk0ZRRxRxL8uXb/68wW3yM/q0wHXRbnkirfam/
-	 2Eoz+o55YDV2g==
-Received: from webmail.ens-lyon.fr (lxc-m2-webmail2.ens-lyon.fr [140.77.167.53])
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 1CBE122159F;
-	Fri, 11 Dec 2026 14:28:16 +0100 (CET)
-Received: from butineur (par  []) by  [140.77.167.50]
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkvjcMqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6143F1F00A18
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:29:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995793;
+	bh=bMX6X5x+EK0ovyDdy330INH3uw/YjXbfxQ2jj5v45bM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MkvjcMqH/Q87kLYRxVQW2T4VZd4pX5PuSSwBPXb/eowHKSAQEnRNHUcYDEOOJsilQ
+	 5S/0PmEJf6SNDHrJGEVvC6MsrJ7TstehNzuy9TcZzSkkhnUp78GGgVO/cXZTFMKB5M
+	 IW8A6kt6uuMiA6VoLgGlDBfNKQ8UlMgVljWuOxfib34JuLjzVSYf+XFU2EASHsc5Sb
+	 SujkKOafsHlYUfRIgz3EM+hnkafdwClM3zBObaV6nXkaF2Fk/AHIffrPzdHa4QhaRR
+	 Zi/tPh2n62+3amYc2YS4qvPa4tCv8EXS16/s31ZMt+lDxe1zxPmO09n1WXc1f3hUlU
+	 3zYXJADl5QGeA==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b03e9a2e78so7837291fa.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 05:29:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEoc5Y6QlzJuBkr3h82dHU/61wace8PYvhOhqDMnJ+aPkkB/XM+M0GTJ1oK1uK6GqYB7IZb9ik=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQngyz/qwVH+ZJrmhBy67BTECovvyJr8JKMo9EkOzYWwpfF+Z1
+	f7nsTA24bsChnF2QJUO6tXlkSDUVieQIwHsXnPnJEhW2MsQBVcqYcn5zHOEwKHfxHXP2EYYhRsp
+	9fG0rYxG+jWfChWERqYQneVuVklBdy48=
+X-Received: by 2002:a05:6512:6d5:b0:5c3:9f96:93b5 with SMTP id
+ 2adb3069b0e04-5c505525756mr662185e87.49.1796995792124; Fri, 11 Dec 2026
+ 05:29:52 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,111 +59,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:28:16 +0100
-From: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, Thomas Begin <thomas.begin@ens-lyon.fr>
-Subject: Re: [PATCH] net/sched: fq_codel: choose random fat flow to drop from,
- if multiple are equal
-In-Reply-To: <willemb.254a3f5cb1849@google.com>
-References: <b080aa835ab7e3a9b715fb3ee06c447b@ens-lyon.fr>
- <willemb.254a3f5cb1849@google.com>
-Message-ID: <2e7432e28f1ea31a918c89f1a6fa9369@ens-lyon.fr>
-X-Sender: carina.deaconu@ens-lyon.fr
-User-Agent: Roundcube Webmail/1.3.17
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com> <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+In-Reply-To: <20261210-lan9303-leds-feature-v1-3-9919377d2b93@bootlin.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 14:29:39 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o1fIdRk3Wx4vsE7g1ZHbaPTMWtl1DsSoIZ6tqEkqkcsgJ9xmSf5_csPCE
+Message-ID: <CAD++jLn7SW3LkAnn1_QdQz-hO+zU+OtGKKKUnzLLdAL8=fh_kQ@mail.gmail.com>
+Subject: Re: [PATCH net-next 3/4] net: dsa: lan9303: add LED support
+To: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Maxime Chevalier <maxime.chevallier@bootlin.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Pascal Eberhard <pascal.eberhard@se.com>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Noted, will send a v2.
+Hi Paul,
 
+thanks for your patch!
 
-On 2026-12-11 04:14, Willem de Bruijn wrote:
+On Thu, Dec 10, 2026 at 5:55=E2=80=AFPM Paul Louvel <paul.louvel@bootlin.co=
+m> wrote:
 
-> Andreea-Carina Deaconu wrote:
-> 
->> Original bias: When the FQ Codel queue capacity is reached and we
->> proceed
->> in fq_codel_drop() to drop packets from the "fat flow" (the flow with
->> the biggest size), if there are two or more equal "fat flows", we 
->> always
->> drop from the first flow found (the flow with the lowest index).
->> 
->> Fix: When searching for the "fat flow", keep a candidate count and, if
->> there is more than one candidate, choose a random one to drop from.
->> 
->> Reported-by: Thomas Begin <thomas.begin@ens-lyon.fr>
->> Reported-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
->> Signed-off-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
->> ---
->> net/sched/sch_fq_codel.c | 25 +++++++++++++++++++++++--
->> 1 file changed, 23 insertions(+), 2 deletions(-)
->> 
->> diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
->> index e0fcda26f..b63d3a3de 100644
->> --- a/net/sched/sch_fq_codel.c
->> +++ b/net/sched/sch_fq_codel.c
->> @@ -13,6 +13,7 @@
->> #include <linux/in.h>
->> #include <linux/errno.h>
->> #include <linux/init.h>
->> +#include <linux/random.h>
->> #include <linux/skbuff.h>
->> #include <linux/slab.h>
->> #include <linux/vmalloc.h>
->> @@ -139,8 +140,9 @@ static unsigned int fq_codel_drop(struct Qdisc 
->> *sch,
->> unsigned int max_packets,
->> {
->> struct fq_codel_sched_data *q = qdisc_priv(sch);
->> struct sk_buff *skb;
->> -       unsigned int maxbacklog = 0, idx = 0, i, len;
->> struct fq_codel_flow *flow;
->> +       unsigned int maxbacklog = 0, idx = 0, ties = 0;
->> +       unsigned int target = 0, match_idx = 0, i, len;
->> unsigned int threshold;
->> unsigned int mem = 0;
->> 
->> @@ -154,7 +156,26 @@ static unsigned int fq_codel_drop(struct Qdisc
->> *sch, unsigned int max_packets,
->> for (i = 0; i < q->flows_cnt; i++) {
->> if (q->backlogs[i] > maxbacklog) {
->> maxbacklog = q->backlogs[i];
->> -                       idx = i;
->> +                       ties = 1;
->> +               } else if (maxbacklog > 0 && q->backlogs[i] ==
->> maxbacklog) {
->> +                       ties++;
->> +               }
->> +       }
->> +
->> +       if (maxbacklog > 0 && ties > 0) {
->> +               if (ties == 1)
->> +                       target = 0;
->> +               else
->> +                       target = get_random_u32() % ties;
->> +
->> +               for (i = 0; i < q->flows_cnt; i++) {
->> +                       if (q->backlogs[i] == maxbacklog) {
->> +                               if (match_idx == target) {
->> +                                       idx = i;
->> +                                       break;
->> +                               }
->> +                               match_idx++;
->> +                       }
->> }
->> }
->> 
->> --
->> 2.53.0
-> 
-> The goal of breaking fat-flow ties uniformly in fq_codel_drop() looks
-> reasonable for net-next, but this patch cannot be applied because
-> Roundcube Webmail wrapped lines and converted tabs to spaces. Please
-> resend as [PATCH net-next v2] via git send-email or b4 send (CCing the 
-> TC
-> and netdev maintainers), keep idx = i in pass 1 so the RNG and second
-> scan (starting at idx + 1) only run when ties > 1, and use
-> get_random_u32_below(ties) instead of modulo.
-> 
-> pw-bot: cr
+>  struct lan9303;
+> +struct lan9303_led;
+> +struct lan9303_led_variant;
+> +
+> +enum lan9303_chip_kind {
+> +       LAN9303_KIND_UNKNOWN,
+> +       LAN9303_KIND_9303,
+> +       LAN9303_KIND_9354,
+> +};
+
+This naming is really a big confusion for my head, can you use
+the infix _TYPE_ or _VARIANT_ instead of _KIND_? I think
+"kind" in anglo-saxon denotes something non-technical.
+
+The word "kind" in german also means "child" and while I'm not even
+german this still confuses me, like "was it someones germlish
+version of child chip?"
+
+Yours,
+Linus Walleij
