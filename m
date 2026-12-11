@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981443;
-	b=gIR9P73dDhZ73KMyhya/ztFA0SpEJTc3E9V9waBpZmytUsXQ1mRNXPcCMMYH9VRGR+1x
-	 pa7SNaGseLANd+er6fDtb4G8Jcq/f7sV7DdqaanphkeIjtnIPPrsS0V2A3RiHT6R9nmxj
-	 aQ4ifTI1c63hFXf9N4srbSOzP9ScMohPh/DGTtE0aijXPRZO9RBxvmv/GnyaqkMC3elnd
-	 pGqcXPPopFkVtyeyBU2af+XCskoeQErlXgOfeWOb0INcxFItiGVzW0Qc6U+kVzWiLIY6w
-	 1QSvki+QUs8kbp34bzfeaFhYMI2cYKShvPbJhiJKDAL6Q2CigPHtQ4xcmUsC1X7xrsg==
+	t=1796981448;
+	b=skmXE46+R5GqF6DmQLKDOa4YmMBLZN28DVizPJJbMHGKVfhS0e4LYvhVaSSt11BiCj4X
+	 ruHXkhAa5Srq4vghdQa7o+gMQhNsBw7g0BBjkn/TwoBLwCTrrKedN/GD+WNdglMUpo5K8
+	 GWhjpgC+InSe6EDXaHECCPcyj8opc9Vcht44D3UJIi/YXnwaBdc8wWeKD9MfIzq8ZsMlY
+	 714Rysu0BohKLBQyhvFvNwMIeXS0QqviDlliw47uYDOb7D7PX3yt5Gao2Wu5RmFGJ3RqJ
+	 YJ+a+WesEdwryeyoA4qzSHiv6XZESFklnhnf9iPAv5VnlK6zFTAgME6XzLhYopuZ5Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981443;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=zMzzz3ja2dg5PJeAKI3GE+J1PIhTzxgNJPC9nbWu7dM=;
-	b=lcoOW1NYIh9kGGjwCfolFuuQRvMtVwF6BxTi5yL7E7L7N/tXbReZon2UyOSa1I8dlIo0
-	 Cry6M8JUGwS4W5ObvDvDwumGMS9SjoVglfJ5DkMO2CWNkIVFr3iiPOZHqvzF/6SvIPSU9
-	 yEp10qKOWm4eTrj3syWbK8rKDX7GkXBBWM0SZ3zhuzZbsNgkLVQ38KrxHb4+yVlO8X1oo
-	 vAPnARSFN2o8cPOVquk5GKXCgDy2X1MfoeJng9IeG/9W/o7JY4PlJ0JfPBqg4Ts+A6JU3
-	 CT+Ck9X9aTiQpcmzNA97pchfB7/Gsjd5gXXmZD6WbmgVr7ZBmiWbKDknUKsZcOGb/UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981448;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rIwQdMWEszjTUbdFfdG9NTYEbNRZTKrOvmLMk4BWe7E=;
+	b=k+VTdOBJN6V8YfEtHP9eZhl4c2X5aYOOL1CKTFdbnRQaP9x9G8WNmWKfSXx5hg/sp6n9
+	 fUWBdHKoyiLgMwcgaWpyHMfhC0xleyikzoUjY65TGsqTAoATdl/PtRd07lbdp0zc7GEtS
+	 ffFC2nl+3MEwwsm8oJkmqdfW+keZefWGeUDQpXwidhhGnYi6oBFjmELxHPcbGCWrv5Ole
+	 3Gu7Atm/LWdwqbS9zPz89ijMo3cEq0p/q4/DB6Q7POJ77rJfJxrmlgC4YtGglxVNxR/r+
+	 BsyVnxEeUi6Y+H5PXPeQvJtkDlG/RHnpPopLg31iSN1TFEDptMNwozlfhTXRdRCnIow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/DdGKsG";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CF8606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:30:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59CF8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57f0cbbac11so609755b6e.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:30:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981441; x=1797586241;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zMzzz3ja2dg5PJeAKI3GE+J1PIhTzxgNJPC9nbWu7dM=;
-        b=kPJie0AbS7EDPqznS+j7fYGBfBi5KWJ0OBzd9sNpefeXvC+SRIpQCgep/hbNSkohuL
-         vKLjcq3eUIoDby2W7mF4D1g3odkaeldNwHOrkPIjEFG1TilJmvQ8PePzKRrbGs3rwtBX
-         GJPQyWQjA87ZVZFWlqWABdFhaxqJqI9wFW9n6UHUvIGvic3PO4rFrOCEM2Egs2SLkk8r
-         4ceZyEOLcLIOADl81b6It3xYI8m6FlHCiwg0A1ys5vWJZq8lY2CWrFK9wf2w/WGpihrb
-         Uu0BanBTkluY127MX8Rv94GlNdOCH118Lcz/O/qnBCEjfl+v+oTEly7+JOmcwpDVFu0/
-         95qw==
-X-Forwarded-Encrypted: i=1; AL+hErGxZhRQaWKFH974lztIsz5kwxcTojG/oKAFIjui8W1nxpdi0PZhCsosbu1Fm9nSCi6NvWRtsCg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9q30HRgGIh+tZ1zsNFScWZW+onfv6fIitZe/q8ySaRRcuQ1iIy
-	qwgxKbqSQefMqI4WRGrJh/TKyM1VwMBMwLWkDLoZAbZSzxl/7tPO7mpqF+CrDgV2UVV7Vs4mu5+
-	gAdmhleH+I1jbaSbxHscwuS/UYMnhIDsuqh+bkqaWrwurkFjUlBQRJ6ShSzc=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1C1606A325;
+	Fri, 11 Dec 2026 09:30:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/DdGKsG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B701F00A04;
+	Fri, 11 Dec 2026 09:30:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981448;
+	bh=rIwQdMWEszjTUbdFfdG9NTYEbNRZTKrOvmLMk4BWe7E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=A/DdGKsGolXR25DpP0+L5MpJ6ULtBd4NlLfnNPqSoYg3C5cK7AIdbGXc00Eu97nlf
+	 RxdSeRcebZC6DqBJvvYWFW88JlsqngsaLGcPcAt1d03bOcHSHD9LyqiHTpVdRGsgxh
+	 //VeJP8LDN+XPhMspC+MDJXqkI5kxycXZ1g27a6P0k2Ypj2bn1AQ3M27D2KjcUOV/E
+	 tOhdbvoT6zRd2efgVM9qtOislF5ObMKlNqpFx2hVdC7QNcziqRXeRmROavjbnkZnk0
+	 0HWTxuKY6pSB2YQU7k+qr1ctkyOFPlFIWy/fFHi6Vw2QkWEc4i6yXPTgBWh/Dq+CaC
+	 kmFhmjbjwr58A==
+Subject:
+ Re: [PATCH net-next v6 2/2] selftests: net: pmtu: Add IPv6 multipath tests
+From: netdev-bot+sashiko@kernel.org
+To: deliran@verdict.gg
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Fri, 11 Dec 2026 09:30:47 +0000
+Message-ID: <179698144757.3148.14514848013828107684@kernel.org>
+In-Reply-To: <20261208182940.78609-3-deliran@verdict.gg>
+References: <20261208182940.78609-3-deliran@verdict.gg>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,1139 +64,275 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4f12:b0:4f1:5068:b93b with SMTP id
- 5614622812f47-57fcf3ff5c0mr747007b6e.14.1796981441375; Fri, 11 Dec 2026
- 01:30:41 -0800 (PST)
-Date: Fri, 11 Dec 2026 01:30:41 -0800
-In-Reply-To: <6b19b727.632e6a64.1258a2.0002.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1bc2c1.52e61036.2cb50a.0004.GAE@google.com>
-Subject: Re: [syzbot] [net?] possible deadlock in posix_clock_register
-From: syzbot <syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com>
-To: 25031212117@stu.xidian.edu.cn, 26031212468@stu.xidian.edu.cn, 
-	andrew+netdev@lunn.ch, andrew@lunn.ch, byu@xidian.edu.cn, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, pabeni@redhat.com, richardcochran@gmail.com, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-HEAD commit:    0caf783ff13f Add linux-next specific files for 20261210
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=137f94e3580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=46b36ae21ce3d29e
-dashboard link: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=12822bd9580000
+Low priority / nit picks for your consideration:
 
-The issue was bisected by AI to:
+- [Low] The IPv6 multipath PMTU tests (pmtu_ipv6_mp_exceptions and
+  pmtu_ipv6_mp_asym_exceptions) only detect a missing kernel fix if the…
+- [Low] selftests: net: pmtu: duplicated family setup across
+  setup_multipath*()
 
-commit 8db547d3ecd3a1ca528839c43a37371330835eea
-Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Date:   Mon Nov 16 03:28:53 2026 +0000
+--
 
-    posix-clock: Initialize cdev state before publishing
+selftests: net: pmtu: Add IPv6 multipath tests
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=cb160e8d-aae4-4d61-9f1b-afb723b0c797
+This commit extends the IPv4 multipath PMTU selftests to IPv6. For the
+asymmetric case it uses IPv6 flow labels to steer one ping through each
+router. It also relies on ICMP datagram sockets, so that rawv6_err()
+does not process a Packet Too Big a second time.
 
-AI-generated root cause summary:
-In drivers/ptp/ptp_vclock.c, ptp_vclock_register() calls
-ptp_vclock_set_subclass() to assign the PTP_LOCK_VIRTUAL lockdep subclass to the
-virtual clock's posix_clock.rwsem only after ptp_clock_register() returns.
-Inside ptp_clock_register(), posix_clock_register() initializes clk->rwsem with
-the default subclass (PTP_LOCK_PHYSICAL) and, if cdev_device_add() fails,
-immediately acquires down_write(&clk->rwsem) to mark clk->zombie = true while
-the caller n_vclocks_store() still holds the parent physical clock's
-ptp->n_vclocks_mux. Because the virtual clock's rwsem still shares the physical
-clock's lockdep class at that point, lockdep flags a circular dependency against
-the physical clock's clock_settime() path (&clk->rwsem -> &ptp->n_vclocks_mux).
+> diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
+> index a5d602a453c9b..8fcf426a93ffd 100755
+> --- a/tools/testing/selftests/net/pmtu.sh
+> +++ b/tools/testing/selftests/net/pmtu.sh
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8814eb62f4237492f201
+[ ... ]
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
+> @@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
+[ ... ]
 
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000000b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-(null) unable to add device 244:1
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor488/6072 is trying to acquire lock:
-ffff88807e860128 (&clk->rwsem){++++}-{4:4}, at: posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
+>  	# Set up routers with routes to dummies
+> -	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
+> -	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
+> +	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
+> +	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
+> +	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
+> +	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
+> +
+> +	# Allow ping sockets for both families so IPv6 handles each PTB once.
+> +	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
 
-but task is already holding lock:
-ffff88802d7428b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x103/0x940 drivers/ptp/ptp_sysfs.c:219
+[Severity: Low]
+Can pmtu_ipv6_mp_exceptions and pmtu_ipv6_mp_asym_exceptions pass on a
+kernel without the preceding fix, if ping ends up using a raw socket?
 
-which lock already depends on the new lock.
+This sysctl allows ping sockets, but nothing makes ping use them. It also
+runs outside run_cmd, and its result is never checked.
 
+The IPv6 tests use ${ping6}, which is chosen near the top of pmtu.sh:
 
-the existing dependency chain (in reverse order) is:
+  which ping6 > /dev/null 2>&1 && ping6=$(which ping6) || ping6=$(which ping)
 
--> #1 (&ptp->n_vclocks_mux){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       ptp_vclock_in_use drivers/ptp/ptp_private.h:123 [inline]
-       ptp_clock_freerun drivers/ptp/ptp_private.h:140 [inline]
-       ptp_clock_settime+0x17c/0x290 drivers/ptp/ptp_clock.c:100
-       pc_clock_settime+0x243/0x2b0 kernel/time/posix-clock.c:308
-       __do_sys_clock_settime kernel/time/posix-timers.c:1152 [inline]
-       __se_sys_clock_settime kernel/time/posix-timers.c:1136 [inline]
-       __x64_sys_clock_settime+0x253/0x2a0 kernel/time/posix-timers.c:1136
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+A separate ping6 binary is preferred whenever one exists. A legacy
+raw-only ping6 would still open a SOCK_RAW ICMPv6 socket.
 
--> #0 (&clk->rwsem){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
-       posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
-       ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
-       ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
-       n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+With a raw socket, each Packet Too Big gets a second update besides the
+interface-bound one in icmpv6_err():
 
-other info that might help us debug this:
+  raw6_icmp_error()
+    rawv6_err()
+      ip6_sk_update_pmtu()
+        ip6_update_pmtu(skb, sock_net(sk), mtu, oif, ...)
 
- Possible unsafe locking scenario:
+Here oif is sk->sk_bound_dev_if. That is 0, because -I binds an address
+and not a device.
 
-       CPU0                    CPU1
-       ----                    ----
-  lock(&ptp->n_vclocks_mux);
-                               lock(&clk->rwsem);
-                               lock(&ptp->n_vclocks_mux);
-  lock(&clk->rwsem);
+The flowi6 is built from the inner header and flowi6_proto is not set.
+The multipath hash can therefore pick the other sibling and create the
+exception there. As the commit message itself says, that can make the
+test pass without the fix.
 
- *** DEADLOCK ***
+Would it make sense to verify that a datagram socket is actually in use?
+That could be done through /proc/net/icmp6, ss -w, or a small probe. The
+test could then skip or warn when one is not used, rather than relying on
+how the installed ping chooses its socket type.
 
-locks held by syz-executor488/6072: 4, on CPU#1:
- #0: ffff888032708478 (sb_writers#7){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2785 [inline]
- #0: ffff888032708478 (sb_writers#7){.+.+}-{0:0}, at: vfs_write+0x22b/0xba0 fs/read_write.c:668
- #1: ffff88807ac1cc80 (&of->mutex){+.+.}-{4:4}, at: kernfs_fop_write_iter+0x1e0/0x610 fs/kernfs/file.c:342
- #2: ffff88802d724008 (kn->active#59){.+.+}-{0:0}, at: kernfs_get_active_of fs/kernfs/file.c:73 [inline]
- #2: ffff88802d724008 (kn->active#59){.+.+}-{0:0}, at: kernfs_fop_write_iter+0x22f/0x610 fs/kernfs/file.c:343
- #3: ffff88802d7428b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x103/0x940 drivers/ptp/ptp_sysfs.c:219
+Modern iputils tries SOCK_DGRAM first, so the default setup seems to
+behave as intended. With the fix applied, I don't see a false-failure
+path.
 
-stack backtrace:
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- down_write+0x91/0x200 kernel/locking/rwsem.c:1641
- posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000000b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- __do_kmalloc_node mm/slub.c:5593 [inline]
- __kmalloc_noprof+0xf9/0x720 mm/slub.c:5619
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- kobj_map+0x76/0x5b0 drivers/base/map.c:44
- cdev_add fs/char_dev.c:490 [inline]
- cdev_device_add+0x130/0x380 fs/char_dev.c:550
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000000c R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- __do_kmalloc_node mm/slub.c:5593 [inline]
- __kmalloc_node_track_caller_noprof+0xf6/0x720 mm/slub.c:5725
- kvasprintf+0xeb/0x1a0 lib/kasprintf.c:25
- kobject_set_name_vargs+0x61/0x110 lib/kobject.c:274
- dev_set_name+0xe2/0x140 drivers/base/core.c:3570
- ptp_clock_register+0x117c/0x1650 drivers/ptp/ptp_clock.c:449
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000000d R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-(null) unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- __do_kmalloc_node mm/slub.c:5593 [inline]
- __kmalloc_node_track_caller_noprof+0xf6/0x720 mm/slub.c:5725
- __kmemdup_nul mm/util.c:64 [inline]
- kstrdup+0x42/0x100 mm/util.c:84
- __kernfs_new_node+0xa9/0x980 fs/kernfs/dir.c:663
- kernfs_new_node fs/kernfs/dir.c:759 [inline]
- kernfs_create_dir_ns+0xfe/0x230 fs/kernfs/dir.c:1123
- sysfs_create_dir_ns+0x12f/0x2a0 fs/sysfs/dir.c:59
- create_dir lib/kobject.c:73 [inline]
- kobject_add_internal+0x622/0xcd0 lib/kobject.c:240
- kobject_add_varg lib/kobject.c:374 [inline]
- kobject_add+0x163/0x240 lib/kobject.c:426
- device_add+0x3fa/0xb80 drivers/base/core.c:3705
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000000e R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-kobject: kobject_add_internal failed for ptp1 (error: -12 parent: ptp0)
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node fs/kernfs/dir.c:759 [inline]
- kernfs_create_dir_ns+0xfe/0x230 fs/kernfs/dir.c:1123
- sysfs_create_dir_ns+0x12f/0x2a0 fs/sysfs/dir.c:59
- create_dir lib/kobject.c:73 [inline]
- kobject_add_internal+0x622/0xcd0 lib/kobject.c:240
- kobject_add_varg lib/kobject.c:374 [inline]
- kobject_add+0x163/0x240 lib/kobject.c:426
- device_add+0x3fa/0xb80 drivers/base/core.c:3705
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000000f R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-kobject: kobject_add_internal failed for ptp1 (error: -12 parent: ptp0)
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- sysfs_create_file_ns+0x12b/0x1b0 fs/sysfs/file.c:400
- device_add+0x432/0xb80 drivers/base/core.c:3714
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000010 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node fs/kernfs/dir.c:759 [inline]
- kernfs_create_dir_ns+0xfe/0x230 fs/kernfs/dir.c:1123
- sysfs_create_dir_ns+0x12f/0x2a0 fs/sysfs/dir.c:59
- create_dir lib/kobject.c:73 [inline]
- kobject_add_internal+0x622/0xcd0 lib/kobject.c:240
- kobject_add_varg lib/kobject.c:374 [inline]
- kobject_add+0x163/0x240 lib/kobject.c:426
- device_add+0x3fa/0xb80 drivers/base/core.c:3705
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000011 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-kobject: kobject_add_internal failed for ptp1 (error: -12 parent: ptp0)
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- kernfs_create_link+0xe3/0x240 fs/kernfs/symlink.c:50
- sysfs_do_create_link_sd+0x83/0x110 fs/sysfs/symlink.c:44
- device_add_class_symlinks+0x133/0x240 drivers/base/core.c:3519
- device_add+0x467/0xb80 drivers/base/core.c:3718
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000012 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- __do_kmalloc_node mm/slub.c:5593 [inline]
- __kmalloc_node_track_caller_noprof+0xf6/0x720 mm/slub.c:5725
- __kmemdup_nul mm/util.c:64 [inline]
- kstrdup+0x42/0x100 mm/util.c:84
- __kernfs_new_node+0xa9/0x980 fs/kernfs/dir.c:663
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- kernfs_create_link+0xe3/0x240 fs/kernfs/symlink.c:50
- sysfs_do_create_link_sd+0x83/0x110 fs/sysfs/symlink.c:44
- device_add_class_symlinks+0x1cf/0x240 drivers/base/core.c:3526
- device_add+0x467/0xb80 drivers/base/core.c:3718
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000013 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- kernfs_create_link+0xe3/0x240 fs/kernfs/symlink.c:50
- sysfs_do_create_link_sd+0x83/0x110 fs/sysfs/symlink.c:44
- device_add_class_symlinks+0x1cf/0x240 drivers/base/core.c:3526
- device_add+0x467/0xb80 drivers/base/core.c:3718
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000014 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- __do_kmalloc_node mm/slub.c:5593 [inline]
- __kmalloc_node_track_caller_noprof+0xf6/0x720 mm/slub.c:5725
- __kmemdup_nul mm/util.c:64 [inline]
- kstrdup+0x42/0x100 mm/util.c:84
- __kernfs_new_node+0xa9/0x980 fs/kernfs/dir.c:663
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- kernfs_create_link+0xe3/0x240 fs/kernfs/symlink.c:50
- sysfs_do_create_link_sd+0x83/0x110 fs/sysfs/symlink.c:44
- device_add_class_symlinks+0x1cf/0x240 drivers/base/core.c:3526
- device_add+0x467/0xb80 drivers/base/core.c:3718
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000015 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000016 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000017 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000018 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 0000000000000019 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000001a R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000001b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000001c R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- create_files fs/sysfs/group.c:82 [inline]
- internal_create_group+0x679/0x1180 fs/sysfs/group.c:189
- internal_create_groups fs/sysfs/group.c:229 [inline]
- sysfs_create_groups+0x59/0x120 fs/sysfs/group.c:255
- device_add_groups drivers/base/core.c:2916 [inline]
- device_add_attrs+0xde/0x600 drivers/base/core.c:2980
- device_add+0x488/0xb80 drivers/base/core.c:3721
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000001d R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- sysfs_merge_group+0x183/0x320 fs/sysfs/group.c:382
- dpm_sysfs_add+0xd2/0x270 drivers/base/power/sysfs.c:704
- device_add+0x4ca/0xb80 drivers/base/core.c:3727
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffcfc4fdd40 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 000055557a25c400 RCX: 00007f7481af5677
-RDX: 0000000000000002 RSI: 00007f7481b310b8 RDI: 0000000000000005
-RBP: 000000000000001e R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: ffffffffffffffff R14: 00007f7481b31165 R15: 00007f7481b310b8
- </TASK>
-ptp1 unable to add device 244:1
-failed to create posix clock
-ptp ptp0: only physical clock in use now
-ptp ptp0: only physical clock in use now
-FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-CPU: 1 UID: 0 PID: 6072 Comm: syz-executor488 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- sysfs_merge_group+0x183/0x320 fs/sysfs/group.c:382
- dpm_sysfs_add+0xd2/0x270 drivers/base/power/sysfs.c:704
- device_add+0x4ca/0xb80 drivers/base/core.c:3727
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- posix_clock_register+0xb6/0x1c0 kernel/time/posix-clock.c:170
- ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
- ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
- n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f7481af5677
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- cdev_device_add+0x1c6/0x380 fs/char_dev.c:555
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
- kernfs_new_node+0xea/0x140 fs/kernfs/dir.c:759
- __kernfs_create_file+0x4b/0x2e0 fs/kernfs/file.c:1132
- sysfs_add_file_mode_ns+0x29c/0x360 fs/sysfs/file.c:339
- sysfs_merge_group+0x183/0x320 fs/sysfs/group.c:382
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- fail_dump lib/fault-inject.c:87 [inline]
- should_fail_ex+0x3eb/0x540 lib/fault-inject.c:188
- should_failslab+0xa8/0x100 mm/failslab.c:46
- slab_pre_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5064 [inline]
- kmem_cache_alloc_noprof+0x9c/0x600 mm/slub.c:5100
- __kernfs_new_node+0xe6/0x980 fs/kernfs/dir.c:667
+>  }
+>  
+> +setup_multipath4() {
+> +	setup_multipath 4
+> +}
+> +
+> +setup_multipath6() {
+> +	setup_multipath 6
+>  }
+
+[ ... ]
+
+> @@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
+>  }
+>  
+>  setup_multipath_new() {
+> -	# Set up host A with multipath routes to host B host4_b_addr
+> -	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
+> -	run_cmd ${ns_a} ip nexthop add id 401 via ${prefix4}.${a_r1}.2 dev veth_A-R1
+> -	run_cmd ${ns_a} ip nexthop add id 402 via ${prefix4}.${a_r2}.2 dev veth_A-R2
+> -	run_cmd ${ns_a} ip nexthop add id 403 group 401/402
+> -	run_cmd ${ns_a} ip route add ${host4_b_addr} src ${host4_a_addr} nhid 403
+> +	family=${1}
+>  
+> -	# Set up host B with multipath routes to host A host4_a_addr
+> -	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
+> -	run_cmd ${ns_b} ip nexthop add id 401 via ${prefix4}.${b_r1}.2 dev veth_B-R1
+> -	run_cmd ${ns_b} ip nexthop add id 402 via ${prefix4}.${b_r2}.2 dev veth_B-R2
+> -	run_cmd ${ns_b} ip nexthop add id 403 group 401/402
+> -	run_cmd ${ns_b} ip route add ${host4_a_addr} src ${host4_b_addr} nhid 403
+> +	if [ ${family} -eq 4 ]; then
+> +		host_a_addr=${host4_a_addr}
+> +		host_b_addr=${host4_b_addr}
+> +		nodad=""
+> +		nh_a_r1=${prefix4}.${a_r1}.2
+> +		nh_a_r2=${prefix4}.${a_r2}.2
+> +		nh_b_r1=${prefix4}.${b_r1}.2
+> +		nh_b_r2=${prefix4}.${b_r2}.2
+> +	else
+> +		host_a_addr=${host6_a_addr}
+> +		host_b_addr=${host6_b_addr}
+> +		nodad="nodad"
+> +		nh_a_r1=${prefix6}:${a_r1}::2
+> +		nh_a_r2=${prefix6}:${a_r2}::2
+> +		nh_b_r1=${prefix6}:${b_r1}::2
+> +		nh_b_r2=${prefix6}:${b_r2}::2
+> +	fi
+> +
+> +	# Set up host A with multipath routes to host B host_b_addr
+> +	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
+> +	run_cmd ${ns_a} ip nexthop add id ${family}01 via ${nh_a_r1} dev veth_A-R1
+> +	run_cmd ${ns_a} ip nexthop add id ${family}02 via ${nh_a_r2} dev veth_A-R2
+> +	run_cmd ${ns_a} ip nexthop add id ${family}03 group ${family}01/${family}02
+> +	run_cmd ${ns_a} ip route add ${host_b_addr} src ${host_a_addr} nhid ${family}03
+> +
+> +	# Set up host B with multipath routes to host A host_a_addr
+> +	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
+> +	run_cmd ${ns_b} ip nexthop add id ${family}01 via ${nh_b_r1} dev veth_B-R1
+> +	run_cmd ${ns_b} ip nexthop add id ${family}02 via ${nh_b_r2} dev veth_B-R2
+> +	run_cmd ${ns_b} ip nexthop add id ${family}03 group ${family}01/${family}02
+> +	run_cmd ${ns_b} ip route add ${host_a_addr} src ${host_b_addr} nhid ${family}03
+>  }
+>  
+>  setup_multipath_old() {
+> -	# Set up host A with multipath routes to host B host4_b_addr
+> -	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
+> -	run_cmd ${ns_a} ip route add ${host4_b_addr} \
+> -			src ${host4_a_addr} \
+> -			nexthop via ${prefix4}.${a_r1}.2 weight 1 \
+> -			nexthop via ${prefix4}.${a_r2}.2 weight 1
+> +	family=${1}
+> +
+> +	if [ ${family} -eq 4 ]; then
+> +		host_a_addr=${host4_a_addr}
+> +		host_b_addr=${host4_b_addr}
+> +		nodad=""
+> +		nh_a_r1=${prefix4}.${a_r1}.2
+> +		nh_a_r2=${prefix4}.${a_r2}.2
+> +		nh_b_r1=${prefix4}.${b_r1}.2
+> +		nh_b_r2=${prefix4}.${b_r2}.2
+> +	else
+> +		host_a_addr=${host6_a_addr}
+> +		host_b_addr=${host6_b_addr}
+> +		nodad="nodad"
+> +		nh_a_r1=${prefix6}:${a_r1}::2
+> +		nh_a_r2=${prefix6}:${a_r2}::2
+> +		nh_b_r1=${prefix6}:${b_r1}::2
+> +		nh_b_r2=${prefix6}:${b_r2}::2
+> +	fi
+> +
+> +	# Set up host A with multipath routes to host B host_b_addr
+> +	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
+> +	run_cmd ${ns_a} ip route add ${host_b_addr} \
+> +			src ${host_a_addr} \
+> +			nexthop via ${nh_a_r1} weight 1 \
+> +			nexthop via ${nh_a_r2} weight 1
+>  
+> -	# Set up host B with multipath routes to host A host4_a_addr
+> -	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
+> -	run_cmd ${ns_b} ip route add ${host4_a_addr} \
+> -			src ${host4_b_addr} \
+> -			nexthop via ${prefix4}.${b_r1}.2 weight 1 \
+> -			nexthop via ${prefix4}.${b_r2}.2 weight 1
+> +	# Set up host B with multipath routes to host A host_a_addr
+> +	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
+> +	run_cmd ${ns_b} ip route add ${host_a_addr} \
+> +			src ${host_b_addr} \
+> +			nexthop via ${nh_b_r1} weight 1 \
+> +			nexthop via ${nh_b_r2} weight 1
+>  }
+>  
+> +
+>  setup_multipath() {
+> +	family="$1"
+> +
+> +	if [ ${family} -eq 4 ]; then
+> +		host_a_addr=${host4_a_addr}
+> +		host_b_addr=${host4_b_addr}
+> +		nh_r1_a=${prefix4}.${a_r1}.1
+> +		nh_r1_b=${prefix4}.${b_r1}.1
+> +		nh_r2_a=${prefix4}.${a_r2}.1
+> +		nh_r2_b=${prefix4}.${b_r2}.1
+> +	else
+> +		host_a_addr=${host6_a_addr}
+> +		host_b_addr=${host6_b_addr}
+> +		nh_r1_a=${prefix6}:${a_r1}::1
+> +		nh_r1_b=${prefix6}:${b_r1}::1
+> +		nh_r2_a=${prefix6}:${a_r2}::1
+> +		nh_r2_b=${prefix6}:${b_r2}::1
+> +	fi
+> +
+>  	if [ "$USE_NH" = "yes" ]; then
+> -		setup_multipath_new
+> +		setup_multipath_new ${family}
+>  	else
+> -		setup_multipath_old
+> +		setup_multipath_old ${family}
+>  	fi
+>  
+>  	# Set up routers with routes to dummies
+> -	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
+> -	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
+> +	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
+> +	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
+> +	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
+> +	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
+> +
+> +	# Allow ping sockets for both families so IPv6 handles each PTB once.
+> +	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
+> +}
+> +
+> +setup_multipath4() {
+> +	setup_multipath 4
+> +}
+> +
+> +setup_multipath6() {
+> +	setup_multipath 6
+>  }
+>  
+>  setup() {
+
+[Severity: Low]
+This is not a functional problem, but the same family conditional now
+appears three times in this patch.
+
+setup_multipath_new() and setup_multipath_old() each carry an identical
+block that sets host_a_addr, host_b_addr, nodad, nh_a_r1, nh_a_r2,
+nh_b_r1 and nh_b_r2. Both then add host_a_addr and host_b_addr to lo
+in ns_a and ns_b in exactly the same way.
+
+setup_multipath() is the only caller of either helper. It already
+branches on family here to set host_a_addr and host_b_addr a third
+time, along with the nh_r1_a, nh_r1_b, nh_r2_a and nh_r2_b router
+nexthops.
+
+Could all of the per-family variables be computed once in this block?
+The two loopback ip addr add commands could move here as well, before
+the USE_NH dispatch. setup_multipath_new() and setup_multipath_old()
+would then only install the multipath routes. They would still use
+family for the nexthop ids in the new variant.
+
+As it stands, any later change to the multipath addressing has to be
+made in two or three places and kept in sync by hand.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208182940.78609-1-deliran%40verdict.gg
