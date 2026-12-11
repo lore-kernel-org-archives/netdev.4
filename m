@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992333;
-	b=dG210wFw6xBL2LQhFZ8Iwrtk90ClYIgLHllb3551jR96r6Zm5xrKGIcVDUnEt7jpcLM0
-	 26MZO6p+mrK6f1voSX92gbMs1Ix/gBlTWCFyjwGf001jqMu/uxGqvSC3F1MWsKL82EwxT
-	 71ssFD80svJLT650mvFc+uGcFWqiMsY1AJosDSVsDFF9pu34twAtdEqDx5TwolBWfYZGr
-	 xNlXfwTkqCT2Zv4o3dUw2fGgVqiyUB6sYEmRSZ20mwfJve+P68OQuXoaofqn2lUxpfIha
-	 fz1WpFcnbA2iSnB2E508JPEMIGJWLY94e+G5Ll0iAm96UKCumsa5eBEnZUsK5Ku9Zaw==
+	t=1796992501;
+	b=yj0wwGx9C1wA8uF0Rl4DNeNVC+sJyT8sl7AuEpMAqurDy4LwceaEhLHdgPtUGK+IqfsE
+	 L6NB4/0iGggRWjFZSyACQbV6HDW3+rv2XSldCeT/z86pym4Ahn3+PYiLNjz3eO8bCS6yW
+	 f3T/f6I9yEeVpm9mObo9BoLLVhHNusaaCvQSnJXf54pJtTLOIcQk+DkJlzZa57RjoCHM5
+	 G9Tf/RJnUSCiph8BBmnD9R3GRk4P88W8pJyoqTosBg6VSTmbWZi8AibxOTyWKuo+b7RXV
+	 jWMsyBu/OO3UqLkb48hVAvZ0RM7TrpSjSslP1g7YBie4rL36XFWYijhxLk1on23KzEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992333;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=nCj5Vyi1BRHpAc1rQ4YpulaAVXnU3LglCOljaERkQQ0=;
-	b=DsK0MQzWShwepGzStyB0fdskeztzdvzJNZAIgGweznw0FLXi8NjvPXZIiijbt6puYu4h
-	 ZS6mBl2q/+5Ry6JuBP+r+vhgoFnQ0Myqtyrwz24ZuvIJe4MjglU/pvuP3+w8sYO9RvvKO
-	 XAAIwQuOAFX9+v6W36mQK0omMA3ZTQ2f5UKKKYCLpTz8UO/FwN4XUzpXDCKzRCoJOtYvh
-	 GsKd9kn2HCL2qm6Eb0AGZCjTWUPeMhcqtPxxX94wb/llL39fMgDDScnHSSyawnH/lXisc
-	 0KyKg4oCumyY/eO4VXoOoWQCiSxMGYt06V/uNJEHj1bBo37ua9/Jzs+Mh77rCueX27w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992501;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=En0ED2xKMcTizVSFjGckHeCzCOTweaLiMUs1MZJfxSo=;
+	b=y7Z63FK3lUFzrpAbtJWcRQg/txZajBP7W72si/YtWAr5/2ptqp9QesKKlHMdwFa8Nxw8
+	 N23sYfwo9wz4nBE0ZIHC9T/lJshaMLRc5rmYlvxTN8lvPJZd1j+RDYvccKnoYGa8k6vI4
+	 BS0iJwaHY1qL+9JO9BTpD6hWm7M5PlqTpoygY1AUHRXb4cG5OkfKNl8wOVIeSKnsX/cTr
+	 p0rzo/OAPSHcY4FNxPsHjb8W0qIsOjDsUJCTBoCLvY9BURvw/X0eqSzLtW36FJPdZiHpP
+	 oGYvr63MGz+5UD+Elw0zgDaaQfYWSlVNGeAOTyV/8aygOliQOfupcAk+S02P2TqkfKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HDGIhaUa;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Pksi7vkj;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C22F606A31A;
-	Fri, 11 Dec 2026 12:32:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C22F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C31B606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C31B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HDGIhaUa
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90dgK926164;
-	Fri, 11 Dec 2026 12:32:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=nCj5Vyi1BRHpAc1rQ4YpulaAVXnU3LglCOljaERkQ
-	Q0=; b=HDGIhaUa6pdjGEz1pxfKd4d1NaXW1yf6fEEsGzv8up4VzZP3/YLhTEiGQ
-	dQnxpzWv1BN6zdyT7qLJqExw5lB9CNegom2HP4IYy/XuoL5sJieynUtFsWWvkqau
-	vbiBwdF+/AeKoxFgfM1Fv0JNigawCeY8sn3ig/cqxVrP7p8RYTyMYbtHpPYvQS/M
-	DrIpEGEvZRelBYa8tLTZt8lBQqhn1gT2pGsQ7+qF4eZ/XuSOt4C5eyGvVW+85v+W
-	Uol8fxU7L6nVrnQhfu/6d3uvhAlyV5tsPXWS2NS6AEPP1sky92U1jGU8ZvmVQNyB
-	fjnO6Yc9DitnCNBMnrIsud4XeXwhg==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78utvxc-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 12:32:07 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nYwx147300;
-	Fri, 11 Dec 2026 12:32:06 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxn9tr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 12:32:06 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBCW4uJ17891936
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 12:32:05 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D121A5805A;
-	Fri, 11 Dec 2026 12:32:04 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F182358052;
-	Fri, 11 Dec 2026 12:31:58 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.43.108.203])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 12:31:58 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-        hidayath@linux.ibm.com, pasic@linux.ibm.com,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>, stable@vger.kernel.org
-Subject: [PATCH net] net/smc: kill the SMC-D receive tasklet when terminating a link group
-Date: Fri, 11 Dec 2026 18:01:57 +0530
-Message-ID: <20261211123156.43047-2-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Pksi7vkj
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so6586445e9.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:35:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1796992499; x=1797597299; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=En0ED2xKMcTizVSFjGckHeCzCOTweaLiMUs1MZJfxSo=;
+        b=Pksi7vkjLMXJnH9YY47NVzwLgdKaIeN0E1mph6zqwWLyKh9HcqzeeNzDRW7XrlJyvh
+         6LPHZLTGHqSx6R3Qbd2BMxAeXuRW8do3vXY1Zk6xZ5Rb+Dcxhp+yXWPP+8R6vDL3RkA1
+         5h7AQtb8hZSTtudMRI7XVOYeT1yGfg/dFRc0RF9CcjkzEasBUboRnMqD9SXF9JhPKd5c
+         13kp6agAZ2V/str/39lwaSojt8jZ9F7L9pypx8FlsnyZDoedNz5eeFEC/jI/iQFegOYa
+         6ZbpQKlzzBzT2Wl47PDUlIBbY+yHYoPRMSfUuA/xrEUEuCWmj45xbkwaaVmY/JjmWHOu
+         W66g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796992499; x=1797597299;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=En0ED2xKMcTizVSFjGckHeCzCOTweaLiMUs1MZJfxSo=;
+        b=tSNrZCAXTmzj56ehzYp4PbWdXaiYPQ8fch/Ko70uU4haM6MJFM1bLXQgTkgrkQZuuP
+         NX4Uplm+5NY9KvnqOFnbQb1PEOFn0Pz1ZIxzNCDlnDWq1BSgfOQk5ES3CxYH+sMTvhzL
+         TqWJef57y8AfZAj5dysN/elGT3TPDG4X45Z+9yB/EZoNZAo6kD2pBBABKFhdnRHunKxd
+         v1we0d7XC4MJgTn7CHO5tTXUQ5Ydu/h3rnK0Kz0r3AHUMxSPWNt4NWuN5kzs2WsmXQJi
+         Vq6AHpbb0+cG3NYi+e2Ijg1wCVE9eTUI4ee+zxuVyjfHEwjkE1738ZYKO4L501hU5vwv
+         G8ww==
+X-Forwarded-Encrypted: i=1; AL+hErHu7fmeVB29ehcrT59Yo95d5kXHojknQh+59LDeDDJPy/amEkAcnZD5NrqQ/JAdbHTCdQ1Mgas=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92tt9ESNjbubAPTkzlJjfOv6ShBmonSz44/o2JMjetpgVuxAMh
+	BP6pVDloV2M82k1OBcpWhWwx+tVtQ+iAbiJHQAnV/El/sDPXJdE2KEzhbzBg56Njb3o=
+X-Gm-Gg: AZFdTZdQfrxb3dn3BuFUjJwNA3VSqVWtBHAJF0ehZJ/ugsN1eX9sbJ4wluzT3UIjgd7
+	9MkL+O/Z67sVT5AnZa2uDH1q6gN2yjzLijmS2w15ZIPWlfYsRM0y3PRivq5iAoPFCuwhOeNaTU2
+	+K88AgriJiu1e8TRvYPnlP/l6dv9ec7SO41haxDJnGaZBpYWhNtAzzQFQTfRX4QXRFM1eV43c6c
+	1IFnjMtsh/ZZUnwqCfZnyOq/KQbBORoss0BQSWapU1a6GfBeAEnKAjtABzPtWAxAeF25O9s1LiE
+	7HxsfKegIzhqfKfpqiGCFXm9vyYT2mUDVQpMEiCPrjoLBdO02MbfUs76ltIJR70kIbbBUTsAncS
+	2IqMdOr2npOxcgUDToVPMluL8HHW+mhl7WdOs6qrCqkbcgCWJFPWI7vHbfagpEYstWkTjeM29+l
+	4/bXaWw00ghq3QOazDgJRJAyAr8upsJYqHzhsj2YYQNuILKun6tLHaV8qdaowaevt1YPnmobAe+
+	dTox5X+rGiYUykO7iA+r6B9SjMumuZ04wHL3B6QXkMaMhRRn8pWBQI/3QJYtrx+Gwq4nCBUkeTg
+	KqYhVP9+VnkGDsXJCE92j1T1dVp7A639s9iSzC7d5DpD1KM5c0jMJCWGIg7MnXC8VQAwEBrB
+X-Received: by 2002:a05:600c:e557:20b0:4bb:fb24:c508 with SMTP id 5b1f17b1804b1-4bc279f8be6mr29845195e9.11.1796992498564;
+        Fri, 11 Dec 2026 04:34:58 -0800 (PST)
+Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc2a3f92aasm48998725e9.2.2026.12.11.04.34.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:34:58 -0800 (PST)
+From: Nikolay Aleksandrov <razor@blackwall.org>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Mykola Lysenko <mykolal@meta.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	Nikolay Aleksandrov <razor@blackwall.org>
+Subject: [PATCH bpf-next 00/15] bpf, xdp: multi-program XDP attachment
+Date: Fri, 11 Dec 2026 14:30:29 +0200
+Message-ID: <20261211123044.4037985-1-razor@blackwall.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,161 +104,234 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0OSBTYWx0ZWRfX/h1ymnY6oUER
- xEZuXoikl4eEQJZj8SK3ldEgC374mevfq4tgQ1zBHC5hQJYGodYyRuGe5rVNym8+r5CYDcWJDVS
- aaO4m3Q8kffKcwIW3itDSOOxJN5HZ8BwipBhPrLWOTTK8bGKYKuLskukAUigbX8vCwY13J04yam
- ntWOayP0PJxtUNfLuXbMCZhq2OqhsqJYG1fXNvxzDWlj8dKl6lSCAsrS0WxDsegd4ZROjVFCWG1
- 5DPExHMXSbfNaiPTjNB1mFB6if7Bxto+F35Z6BQouelqfjcOeQ3etybiF0SQHYpkgzXVy/Yb34u
- 1Fmen7ln5cP1WWdHkY9pHWewmGrVC+tdtRPRizz2VisFRTmMpxCk712sMqmu97SIYRgePQcrrFe
- +BP1PjXdxnXxUwbDgk43gnJVE5gEwZKI4+L86DFvYbKHdgeooEK2UlDO12VbSNceUtVFr4HIbof
- 2Qq9Zl3D1/n4q0rzhEQ==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1bed47 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=4EU2zI419xdqVbnCCxwA:9
-X-Proofpoint-GUID: _Xo_dTMWIAVqOc2LifmflUWiCIP50in-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0OSBTYWx0ZWRfX8YMZZHy0i1DH
- hamMdlEpMSkfKgvcRUf05mfjY5GBvUXZFFT6WePsxJ77Gmg/IVtao7lJ1kALjUUO20s1XIMP41a
- Zho+gq/UIhpG/kXyW59QNWTp/IxV9tM=
-X-Proofpoint-ORIG-GUID: qeu7LNsZH8eVJ4BtogotVRjgS3ujOY2G
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110049
 
-smc_conn_kill() waits for the SMC-D receive tasklet with
-tasklet_unlock_wait() when a link group is terminated immediately, for
-example when an ISM device is removed. That only waits for a running
-tasklet and leaves a scheduled one pending. The connection is then
-unregistered, which clears alert_token_local, so the later
-smc_conn_free() on socket release skips tasklet_kill(). If the pending
-tasklet runs after the socket has been released, it reads conn->killed
-from freed memory.
+Hi,
+This series lets several BPF programs share the XDP hook of a network
+device. Each program is attached with its own bpf_link through the new
+BPF_XDP_INGRESS attach type, programs are ordered and queried with the
+bpf_mprog API that tcx and netkit already use, and a program returns
+the new XDP_NEXT verdict to hand the packet to the next one. The
+existing netlink and BPF_XDP link interfaces keep working unchanged,
+and their program runs after the links.
 
-Use tasklet_kill() for the immediate termination as well. It runs in
-process context under the socket lock, and a tasklet that has not
-started yet returns immediately because conn->killed is already set. The
-soft flag selected only between the two tasklet calls, so drop it.
+Why
+===
 
-Found by manual code inspection, not from a reported crash. The race was
-not reproduced at runtime and no selftest covers it.
+A device accepts a single XDP program per mode, yet XDP is used by many
+independent applications: load balancers, DDoS mitigation, firewalls,
+CNIs and observability agents. On the same host they have no safe way
+to share a device. With netlink the last writer silently replaces the
+others; with a BPF_XDP link the first owner locks everybody else out.
+The only workaround today is the libxdp dispatcher, which chains
+programs with freplace. It works only if every application uses libxdp
+and its pinned state, needs freplace support, and nothing in the kernel
+stops a non-libxdp user from replacing the dispatcher.
 
-Fixes: 61f434b0280e ("net/smc: Resolve the race between link group access and termination")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
----
- net/smc/smc_core.c | 28 +++++++++++-----------------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+tc could already run several programs but had the same ownership problem,
+and solved it with links on top of bpf_mprog in tcx. XDP is the remaining
+networking hook without kernel-arbitrated multi user support and this
+series closes that gap with the same model so applications get ownership,
+ordering and introspection from the kernel instead of from a userspace
+convention.
 
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c..9d880c53c 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -51,7 +51,7 @@ static DECLARE_WAIT_QUEUE_HEAD(lgrs_deleted);
- 
- static void smc_buf_free(struct smc_link_group *lgr, bool is_rmb,
- 			 struct smc_buf_desc *buf_desc);
--static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft);
-+static void __smc_lgr_terminate(struct smc_link_group *lgr);
- 
- static void smc_link_down_work(struct work_struct *work);
- 
-@@ -712,7 +712,7 @@ void smc_lgr_cleanup_early(struct smc_link_group *lgr)
- {
- 	if (!smc_lgr_claim(lgr))
- 		return;	/* another context owns the termination */
--	__smc_lgr_terminate(lgr, true);
-+	__smc_lgr_terminate(lgr);
- }
- 
- static void smcr_lgr_link_deactivate_all(struct smc_link_group *lgr)
-@@ -772,7 +772,7 @@ static void smc_lgr_terminate_work(struct work_struct *work)
- 	struct smc_link_group *lgr = container_of(work, struct smc_link_group,
- 						  terminate_work);
- 
--	__smc_lgr_terminate(lgr, true);
-+	__smc_lgr_terminate(lgr);
- }
- 
- /* return next unique link id for the lgr */
-@@ -1537,7 +1537,7 @@ static void smc_sk_wake_ups(struct smc_sock *smc)
- }
- 
- /* kill a connection */
--static void smc_conn_kill(struct smc_connection *conn, bool soft)
-+static void smc_conn_kill(struct smc_connection *conn)
- {
- 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 
-@@ -1559,10 +1559,7 @@ static void smc_conn_kill(struct smc_connection *conn, bool soft)
- 	smc_sk_wake_ups(smc);
- 	if (conn->lgr->is_smcd) {
- 		smc_ism_unset_conn(conn);
--		if (soft)
--			tasklet_kill(&conn->rx_tsklet);
--		else
--			tasklet_unlock_wait(&conn->rx_tsklet);
-+		tasklet_kill(&conn->rx_tsklet);
- 		if (smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
- 			smc->sk.sk_prot->unhash(&smc->sk);
- 			smcd_buf_detach(conn);
-@@ -1588,11 +1585,8 @@ static void smc_lgr_cleanup(struct smc_link_group *lgr)
- 	}
- }
- 
--/* terminate link group
-- * @soft: true if link group shutdown can take its time
-- *	  false if immediate link group shutdown is required
-- */
--static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
-+/* terminate link group */
-+static void __smc_lgr_terminate(struct smc_link_group *lgr)
- {
- 	struct smc_connection *conn;
- 	struct smc_sock *smc;
-@@ -1625,7 +1619,7 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
- 		 * link group by a retried handshake in the meantime.
- 		 */
- 		if (conn->lgr == lgr)
--			smc_conn_kill(conn, soft);
-+			smc_conn_kill(conn);
- 		release_sock(&smc->sk);
- 		sock_put(&smc->sk); /* sock_hold above */
- 		read_lock_bh(&lgr->conns_lock);
-@@ -1688,7 +1682,7 @@ void smc_smcd_terminate_all(struct smcd_dev *smcd)
- 
- 	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
- 		list_del_init(&lgr->list);
--		__smc_lgr_terminate(lgr, false);
-+		__smc_lgr_terminate(lgr);
- 	}
- 
- 	if (atomic_read(&smcd->lgr_cnt))
-@@ -1723,7 +1717,7 @@ void smc_smcr_terminate_all(struct smc_ib_device *smcibdev)
- 	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
- 		list_del_init(&lgr->list);
- 		smc_llc_set_termination_rsn(lgr, SMC_LLC_DEL_OP_INIT_TERM);
--		__smc_lgr_terminate(lgr, false);
-+		__smc_lgr_terminate(lgr);
- 	}
- 
- 	if (smcibdev) {
-@@ -1788,7 +1782,7 @@ static void smc_conn_abort_work(struct work_struct *work)
- 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 
- 	lock_sock(&smc->sk);
--	smc_conn_kill(conn, true);
-+	smc_conn_kill(conn);
- 	release_sock(&smc->sk);
- 	sock_put(&smc->sk); /* sock_hold done by schedulers of abort_work */
- }
+Design
+======
+
+1. Links only, one attach type, the mode in link_create.
+   Links give each application ownership of its attachment and detach
+   automatically when the owner goes away, as with tcx and netkit. A
+   single BPF_XDP_INGRESS attach type is used because attach types are
+   scarce (BPF tokens track them in a 64-bit mask), and XDP already
+   names its modes with XDP_FLAGS_SKB_MODE and XDP_FLAGS_DRV_MODE.
+
+2. bpf_mprog for ordering, revisions and queries.
+   BPF_F_BEFORE/BPF_F_AFTER placement, expected_revision and
+   BPF_PROG_QUERY behave exactly as for tcx and netkit, and libbpf and
+   bpftool reuse their mprog support. Reusing bpf_mprog keeps the XDP
+   specific part small: the wrapper, the legacy slot and XDP_NEXT
+   (items 3-5).
+
+3. A wrapper program installed through XDP_SETUP_PROG.
+   Drivers see one ordinary XDP program, so no driver changes are
+   needed, stacked devices such as bonds propagate it unchanged, and
+   driver reference counting stays the same. The chain state is
+   allocated together with the wrapper because a driver may hold the
+   wrapper after the device is unregistered.
+
+4. The legacy program keeps a dedicated slot and runs last.
+   Netlink and BPF_XDP link users need no opt-in and keep their verdict
+   semantics. A device with only a legacy program does not use the
+   wrapper, so its fast path is untouched.
+
+5. A new XDP_NEXT verdict.
+   Every existing verdict, XDP_PASS included, is terminal, so passing a
+   packet on needs its own verdict, mirroring TCX_NEXT. XDP_NEXT from
+   the last link means XDP_PASS, and a redirect left pending by a
+   program that returned XDP_NEXT is discarded.
+
+6. An RCU-published, double-buffered snapshot of the members.
+   The fast path reads one pointer and walks a flat array with no
+   locking or allocation. Updates run under RTNL and the device instance
+   lock, like the existing XDP control path.
+
+7. A JIT-generated direct-call image, built in kernel/bpf/mprog.c.
+   Calling every member indirectly costs a retpoline or an IBT/FineIBT
+   check per program. The image calls the members directly and stops
+   at the first verdict other than "next". Members are called with a
+   resolved BPF_CALL, as for helpers, which the JIT turns into a direct
+   call. It is gated per architecture by bpf_jit_supports_prog_calls(),
+   shows up in kallsyms as bpf_mprog, and is generic so tcx and netkit
+   can use it later. The wrapper falls back to a C loop while BPF
+   statistics are enabled, since those are accounted per program, or when
+   no image can be built.
+
+   Only x86-64 is enabled. The resolved call encodes the member as an
+   s32 offset from __bpf_call_base, which always fits on x86-64, where
+   kernel text and BPF JIT images share the top 2 GB. arm64 allocates
+   BPF JIT images anywhere in vmalloc, so the offset usually does not
+   fit and the wrapper would run the C loop. arm64 needs a
+   kernel-internal call form that names the member instead of encoding
+   its address, and since it has no retpolines the gain has to be
+   measured on arm64 hardware first.
+
+8. Fragment support is fixed per native chain.
+   Drivers size their buffers from the installed program, so the first
+   native link fixes fragment support until the last attachment is
+   removed. Generic mode chains always see linear packets.
+
+9. One query view of the execution order.
+   BPF_PROG_QUERY returns the links in order followed by the legacy
+   program, flagged with BPF_XDP_LEGACY_PROG.
+
+10. Kernel-internal programs stay invisible.
+    The wrapper and the images never get a program ID and emit no
+    unload audit records or perf events.
+
+11. Introspection and tracing.
+    bpftool net show lists each chain in execution order and bpftool
+    link show reports the attach type and mode of every XDP link.
+    rtnetlink reports a mode with multi links as attached, but only
+    reports a program ID for the legacy program. XDP tracepoints and
+    invalid-action warnings raised by drivers name the program the
+    driver ran, the wrapper, so they carry no program ID. fexit on a
+    member program sees its verdict whether the member is called from
+    the C loop or the image, and BPF_PROG_QUERY gives tools the member
+    list. A tracepoint that reports the member which ended the chain,
+    behind a static key so the fast path is unchanged while it is off,
+    could be added as follow-up work.
+
+Performance
+===========
+
+Dispatch cost per packet, measured in a VM on an AMD Ryzen 9 3950X
+(Zen 2, retpolines) by running the installed generic XDP program in a
+loop on a prepared xdp_buff; members do a bounds check and an ethertype
+compare and return XDP_NEXT. Median of three runs:
+
+  programs   C loop   direct-call image
+         1   17.7 ns             9.6 ns
+         2   30.0 ns            13.4 ns
+         4   65.2 ns            21.3 ns
+         6   95.1 ns            30.3 ns
+
+A single legacy program without the wrapper costs 3.3 ns, unchanged by
+this series. A quick prototype that uses the same image for tcx and
+netkit, with the skb data pointer refresh between programs emitted
+inline, cuts their dispatch cost by roughly 40-50% with four to six
+programs. CPUs with eIBRS and no retpolines will see smaller, but
+still per program, savings.
+
+Series layout
+=============
+
+Patches 1-2 split XDP program validation from installation and track
+whether a mode is active through the installed program, so the core can
+install a wrapper while the legacy program stays in its slot.
+
+Patches 3-5 add the generic pieces: no unload events for programs
+without an ID, the JIT capability hook and the direct-call image
+generator.
+
+Patch 6 declares the existing XDP attach helpers in net/core/dev.h.
+Patch 7 adds XDP multi links, mutually exclusive with a legacy program,
+and patch 8 runs the legacy program after them. Patch 9 factors out
+the per-member mprog query writes for patch 10, the query, and patch 11
+adds the link info. Patches 12-13 add libbpf and bpftool support,
+patch 14 the selftests and patch 15 the documentation.
+
+Testing
+=======
+
+The new xdp_multi selftest covers ordering, verdicts, the legacy slot,
+redirects, fragments and device unregister in generic and native mode.
+The existing xdp, tc_links, tc_opts and tc_netkit selftests pass on a
+kernel with lockdep, KASAN and kmemleak, and netdevsim was used to
+exercise drivers that reject program removal and the ethtool
+header-data-split interaction. Builds were checked with and without
+CONFIG_BPF_JIT.
+
+Using the direct-call image for tcx and netkit, and enabling it on
+arm64, is left to a follow-up series. Offload mode is not supported.
+
+Thanks,
+ Nik
+
+Nikolay Aleksandrov (15):
+  net: separate XDP program validation from installation
+  net: track XDP activity through the installed program
+  bpf: skip unload events for programs that were never published
+  bpf: let JITs report support for direct program calls
+  bpf: generate direct-call images for mprog chains
+  net: declare the XDP attach helpers in dev.h
+  net: support XDP multi links
+  net: run the legacy XDP program after multi links
+  bpf: factor out per-member mprog query writes
+  bpf: query XDP multi attachments
+  bpf: report XDP link attach type and mode
+  libbpf: support XDP multi links
+  bpftool: show XDP multi attachments
+  selftests/bpf: test XDP multi attachments
+  Documentation: bpf: describe XDP multi attachment
+
+ Documentation/bpf/index.rst                   |   1 +
+ Documentation/bpf/xdp-multi.rst               | 103 ++++
+ MAINTAINERS                                   |   1 +
+ arch/x86/net/bpf_jit_comp.c                   |   5 +
+ include/linux/bpf_mprog.h                     |  26 +
+ include/linux/filter.h                        |   2 +
+ include/linux/netdevice.h                     |   5 +
+ include/trace/events/xdp.h                    |   3 +-
+ include/uapi/linux/bpf.h                      |  24 +-
+ kernel/bpf/core.c                             |   5 +
+ kernel/bpf/mprog.c                            | 141 ++++-
+ kernel/bpf/syscall.c                          |  14 +-
+ net/core/Makefile                             |   2 +-
+ net/core/dev.c                                | 214 +++++---
+ net/core/dev.h                                |  12 +
+ net/core/filter.c                             |  12 +
+ net/core/rtnetlink.c                          |  35 +-
+ net/core/xdp_mprog.c                          | 482 ++++++++++++++++++
+ net/core/xdp_mprog.h                          |  86 ++++
+ .../bpftool/Documentation/bpftool-link.rst    |   5 +
+ .../bpf/bpftool/Documentation/bpftool-net.rst |  18 +-
+ tools/bpf/bpftool/link.c                      |  34 +-
+ tools/bpf/bpftool/net.c                       |  30 +-
+ tools/bpf/bpftool/netlink_dumper.c            |   3 +-
+ tools/include/uapi/linux/bpf.h                |  24 +-
+ tools/lib/bpf/bpf.c                           |  17 +
+ tools/lib/bpf/bpf.h                           |   6 +
+ tools/lib/bpf/libbpf.c                        |  57 ++-
+ tools/lib/bpf/libbpf.h                        |  15 +
+ tools/lib/bpf/libbpf.map                      |   1 +
+ .../selftests/bpf/prog_tests/xdp_multi.c      | 473 +++++++++++++++++
+ .../selftests/bpf/progs/test_xdp_multi.c      | 113 ++++
+ 32 files changed, 1834 insertions(+), 135 deletions(-)
+ create mode 100644 Documentation/bpf/xdp-multi.rst
+ create mode 100644 net/core/xdp_mprog.c
+ create mode 100644 net/core/xdp_mprog.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/xdp_multi.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_multi.c
+
 -- 
-2.50.1 (Apple Git-155)
+2.47.3
 
