@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955338;
-	b=0KbByANeJ6myICnyxabdrlGIF20CxhuFxxJO60o6QvURpYf/GD4xcnioVyPwMD3dn0Hc
-	 2NwkTz6do+Zzb2YdswxUAZcVXN0bjRxFoO3gbQVvNavv7ek1u6xcx4mbqZhSmft5HTEmv
-	 WPloF1xsslC2rp8cKU2GoFzH0WVnsi37GCE+BGxCUPKlcq52mPbkGWuWgKiYBg7tArpB3
-	 a9WJx2WKOgpBflWnelNpMxTE6tkGRxS5XuozuRVWbANX2PvDvOSgy0n+X/4KqSB1mFWUQ
-	 WwQj2lN5us+mBa6nRN0RXjlkxJbxgJNCcoq9d0OiLPX91vLE9wBdiGDjd+oOH5A2oOQ==
+	t=1796955384;
+	b=DKHoBSDvJg1898qMZJDbiLfb6KeNNjAEFODpNdJxG3RRUI4OAqq0LHLdjuODGGvs5h4D
+	 QFUcxPwUMsh0V+zf5JPczkTBj1Ow2jUFJlH7Dez3ZMRPV8jsMArK5Y4Brit+PI6ht3H01
+	 jYOAXmq6HEWYo4Bhgwx1VcjqAkgK7n5GH3o4uD3wARKiQfFj9LRmSd47KQyKVwD8JJuc+
+	 S+fCzaibriJyzDDMjS5v95cBT8juEhsJhQR16b8evLcb6lS4ByprRpGoJqBEXTv5RnbEv
+	 TAySkkD8+g2SzoUGeBKHkWe9gz4EmUY685eyG7nk8IwIdU4yvzseC7GsEHNKyo8jtJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955338;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=zE0peQLKUcg4nmoAJ1DQ9TtmnY7MuLNMedXHncca0mE=;
-	b=ntw7b7ezBJIq1kU0hm/Uw8Jj0rfQ0cK2Yw6QA/RpzM67+KhsqD5bUHJvlQIZXxN1XoYT
-	 wkR+Q2v+P3QGCCjV6OGH5Y8dz/2wWcVjCI80xfzBgOqpdYAPEHGlaETrApdC7lhLB2j4O
-	 xN6UkVQGhGAMvbktJzIn5/cJpU4u3E9bVN9wgs+U/pGYzd4smjEAHSA3I8HEwQxXQZzN6
-	 matIE06OhmQz5H4zZptNcNz4WBShI7eJeUF1HyvKxnDX2wVLEK55m+p0upewwjc8jfmIk
-	 z5yCV4OtWVP88pAFNALzB8L+D1h4FfiUphVIMu5lIJO1mIP2gbzq42AZvCjuh99lP5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955384;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=7wHP8xbG+rubpnUEjDvwmAEh93iplBiyS3sJ6L8RBrk=;
+	b=Kf0HzwsTJdmofpGYpxklPMrJLnfP7m4iAfuRJLsus65714KxM52W57sqNOqvsnaMatYv
+	 ekjpbWzJgerctUV9kUzVlXvwgRS719/9Pygg3bMfGikbJwZPo2JlDy0eC1dmXvz2YArpi
+	 Nm9WvgmILEFte8JRKWSUOvg/9ErZ0oXhiYxk+NFhGxKefgtvKknpi/CyP5Cfu8Xbbj9vd
+	 51EQvcZ8GAnmX+gA6LdU2HHCKTl5aTeDBggpQCdwB6BnLAsajkByiRkRiP4NMsoNBrAZz
+	 TpM4tkpjaSK6SjnBhuiIZnRnB0ZGEyafiMLxqyjCcdq6hEFFFFUHXSYig7bJLniDhGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=C3lwrGwk;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HhtHunHg;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60108606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:15:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60108606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DD0606A325
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DD0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=C3lwrGwk
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jltTL65WGzKpH8;
-	Fri, 11 Dec 2026 03:15:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796955334;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zE0peQLKUcg4nmoAJ1DQ9TtmnY7MuLNMedXHncca0mE=;
-	b=C3lwrGwklFfhhhqbHNf55C0jJl/bd64JWVVobnBoTnZHERKmfEjKIA8718fmPNX5+frAT8
-	iuR0YECX3siEim68HsiMl7k69Wy6vhXPfHak7YJKj3qNVqIpsWXptXtQpeszZevorbEB93
-	D2JT7QK8neVcfUyiUy8LPAuckTsyzzWulgnBj9FXwBT4hxLV6LctjT7V5k9cJYmQZV7ze0
-	1ubYNHo5HDzp2FTdBgsWv0GxgjFTORX7df+rY9JxdlQkpsbB1YCg5TI2t7Q29HFPhDd1wv
-	FV1GxdWxvHKCZKCeSsSQHDUv+WkFjBJS3j/cPoFaZuW/3bic0xxEQoyyUNUxSA==
-Date: Fri, 11 Dec 2026 10:15:33 +0800 (CST)
-From: Ming Qing <a0yami@mailbox.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, alex.aring@gmail.com,
-	netdev@vger.kernel.org
-Message-ID: <712534027.533789.1796955333727@app.mailbox.org>
-In-Reply-To: <179691320095.3307.15440964778056918889@kernel.org>
-References: <20261210142959.254926-1-a0yami@mailbox.org>
- <179691320095.3307.15440964778056918889@kernel.org>
-Subject: Re: [PATCH net] ipv6: rpl: fix stale IP6CB offsets after in-place
- SRH rebase
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HhtHunHg
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-469debb526fso336522fac.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796955383; x=1797560183; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7wHP8xbG+rubpnUEjDvwmAEh93iplBiyS3sJ6L8RBrk=;
+        b=HhtHunHglFxCio0/dHbol1/7VlArh1R2HINEGFwGvYiOZb98pIgYTf4zVJvwjh4358
+         uEbvQKcno7Fvtq4FBVR2phJq+cf5NApo/3SG4/uEWI72/Cgjd/oPVXrcw4FXj6jHWt5+
+         0tYvfY7IMdfxmPg9MJ1NhDhATOxov48uBJzbc1KjMOvS8kYlWmIK/CrAlTc22u4hYzGY
+         np7aiYgTb5b4KS33DMzssRZq3mgnIxkNpIs5BSgNR1TnUTS4zymm9ht2+kbP6Ia9866o
+         BbAwv4rNinpHYJCp1agbkrEmFtKu4LTUgpHZdZwoBTg7LYd/lnBYWAr9Zx9xtZJYMJ6/
+         vVeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955383; x=1797560183;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7wHP8xbG+rubpnUEjDvwmAEh93iplBiyS3sJ6L8RBrk=;
+        b=mtlGZkpIOFLTECFhK5iTkM+XTvawrt6Hbxr3wkzsyS81qIi7ftVXmVNqvUY7JgaxRl
+         HGDjeVHm1aMT9wgXCac2EE35S0v7Eb2Bu79RQUlUbP0HTut4BaA4vRHrGLfBLMQ9XK0R
+         4yt5JYFDyx9cPKLMw7JfWdyefebPTYOxUw2thea8OaMOzA4hebi1ytsyoYPVFUY8cM47
+         767Ss4+aTss2O7nVe8DSkCaJy/a697egaguFWHa5adScaYsBvGOHCdwVyWktKE2rV0Q6
+         eZ+E/KDg9i/pfezvvpazsO9PiIXChKUGN+NnMVSWzBp6C43K8j39BxxcN6ZO8PXrTAqt
+         g0IQ==
+X-Gm-Message-State: AB4q+uFGNcEl0Cp8y4VYKNikgY99ocPwNEVQf6AQDK5nYL7ObgUfhvS7
+	wUADgswYaHimzqBjGffeB6y+Il0XHydqtKz0+jIkl9gsvebsHFTRkoLWxdw7/exNsmUZGFhs9DC
+	WQoHdt3QnpGZk6okxXadY0z8XG9ooZ9gTDsOwES+8dYVDl1m+dazABbbTdS09VDqt+iFNv86Vyo
+	568AlzpyNrdRCDxUdwz1oaRmMjG5O805iktXxp93JIfaySSYo0jsOq
+X-Received: from oadxh26-n1.prod.google.com ([2002:a05:6871:ed1a:10b0:4b0:a9:7101])
+ (user=starchang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6870:889a:b0:4a7:4b64:3818 with SMTP id 586e51a60fabf-4fac541f9a1mr879168fac.39.1796955382972;
+ Thu, 10 Dec 2026 18:16:22 -0800 (PST)
+Date: Fri, 11 Dec 2026 02:16:15 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,21 +75,64 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-ID: 3857b23d39799a2b145
-X-MBO-RS-META: q6dweq8zrmtiuejz65jibwojjo5r6y3q
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211021618.3608436-1-starchang@google.com>
+Subject: [PATCH net-next v8 0/2] arp: Do not learn neighbours from ARP in L2
+ multicast/broadcast frames
+From: Star Chang <starchang@google.com>
+To: netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Julian Anastasov <ja@ssi.bg>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Star Chang <starchang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+drop_unicast_in_l2_multicast does not cover ARP, so on Wi-Fi any station
+that knows the group key can poison the ARP cache of other stations with
+group-addressed ARP ("Hole-196"). v7 extended drop_unicast_in_l2_multicast
+to ARP; Willem and Paolo pointed out that this changes the semantics of
+an existing knob.
 
-> On 12/10/2026 10:33 PM CST netdev-bot+sinfo@kernel.org wrote:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+This version adds a separate, default-off per-device sysctl,
+arp_no_learn_l2_multicast, so the behaviour of existing systems does not
+change, and targets net-next. Patch 1 adds the knob, patch 2 adds a
+selftest.
 
-This was found by AI-assisted source code inspection (Claude), during
-a targeted audit of the IPv6 RPL SRH receive path.
+v8:
+ - Target net-next and add a new sysctl, arp_no_learn_l2_multicast,
+   instead of extending drop_unicast_in_l2_multicast (Willem, Paolo)
+ - Use SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST, but only for packets
+   that would have changed an existing entry (Paolo)
+ - Document that gratuitous ARP no longer updates entries when set
+ - Add a selftest
+ - Drop the Fixes tag. Not carrying Reviewed-by tags since the patch
+   changed significantly
+v7: https://lore.kernel.org/netdev/20261123144535.155300-1-starchang@google.com/
+v6: https://lore.kernel.org/netdev/20261123063608.3665186-1-starchang@google.com/
+v5: https://lore.kernel.org/netdev/20261030031136.607720-1-starchang@google.com/
+v4: https://lore.kernel.org/netdev/20261027015619.1745984-1-starchang@google.com/
+v3: https://lore.kernel.org/netdev/20261026150539.1357037-1-starchang@google.com/
+
+Star Chang (2):
+  arp: Add arp_no_learn_l2_multicast sysctl
+  selftests: net: Add arp_no_learn_l2_multicast test
+
+ Documentation/networking/ip-sysctl.rst        |  21 +++
+ include/linux/inetdevice.h                    |   2 +
+ include/net/dropreason-core.h                 |   3 +-
+ include/uapi/linux/ip.h                       |   1 +
+ net/ipv4/arp.c                                |  59 +++++--
+ net/ipv4/devinet.c                            |   4 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/arp_no_learn_l2_multicast.sh          | 145 ++++++++++++++++++
+ 8 files changed, 225 insertions(+), 11 deletions(-)
+ create mode 100755 tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
