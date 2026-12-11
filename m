@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982248;
-	b=IYUDRnE/p4iZnalOLgp2R4sy70Y709Jn+FL58SbPHmsHzpzn2xINzkFe0M07LkAJDPZr
-	 9xdHdNKvshPOk12D2rstj/SKIhwZS8rACvp19ucOg1DAnK6QKH1bWMn0ESS2U3jR/oRko
-	 vXV6fM9v8npPmGHwjV89TyLRGCV1bj99okxt/zighsoEzMdn7PEKYqZjkt+/2NyU1xsyh
-	 BP8/wt1f1+orIjbJFUTVXPwgKj4XKMUH7dr7P44DK6pkf4wlj4dFzr1wv/bgTJUhuO1xx
-	 vlvJK3uSuVc244x8WfXKN9qqEenhSJ4uxVyiC0NxJRovuxhvtA+Mzdkraw9zY9LFaKA==
+	t=1796982354;
+	b=x8rBJJR/+nSO5QQ/ATGnbP0DGZCzkmausoXHtm1mozWOjSZhMolA2+7cmtWghxxw1yRA
+	 EcTBLyZnY38VYPXK8SYUyCkRQAs99hte4Ox/9FjRbyrih176BiixT9saj7TcWCjSDv7VU
+	 UxK7UK5gGG1ggqVhiVMmTIa41eXGf4giTxsHY0ZB1R6GG7gwxwVPTHKGJBM7DE4sgc5ab
+	 HDL6i1xNP3q+lrZiK8S4CPelPnt+tgHS04AKODu4piCJjl5s7gDkCn6Xh5Y4K9a9s9WTa
+	 f1GDAu6NxrD7bQn/51UAMRJ1tfamMdU5PQTOc0nCJoOanq4MwI0Y7awC73XYMrSaUVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982354;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IePrKJxYDwnPoB3IQa1j+DVHb6eY4Dn71qpXc1ULT4c=;
-	b=mgkbDAP/QIWBGglgpxxqSUe3HF5R1+ntE0necphMhon7h2am58Uvzp3rbNAcHsByXN+s
-	 258X5MEwZ3Xkex8bhmbkUmJxysr/BSY25LX4GO4cZ7o/MBtPKZ5XUBjkbrH4JhOImkFvT
-	 nUmR0eiw16IfE6HZftaRBPm9yXOpCSmPl1zlxQC7RaEQ+HzzBY1d9op4dfUUxA41deqHO
-	 VlRvrFBsoBvW3Tyks4rpbkcmvyHjoQAvUy0NueIHbMnvSEmrqBuxCuwAYBmOZ7IePc7B4
-	 n3qT+yAOsDpuZCKc20paPCm3jSaOEM/3Ae2kcmbMyjEIk1zlllAhDMSGPdzQEJO5jYQ==
+	bh=ZX1s221r2WPqnaAyky+43XMBhhhaWPbkDddnpCseZaA=;
+	b=jrG46noFwBRdXs32U207RcgS06cuMfE+8SdF8+hklrf89iSbDT1n2/NqqGuwVViKfsrP
+	 OzCoFQBKT1sR2QqW+v8JnHchQcgOIVo1mC8junE7vqsUnqbw/un3ccQE0BYAFBEFwIa+E
+	 W/2hxPn2jzNdgCFC9LNl0RbTOp+5ptJm95El6B6KCrdgJJHVEZyjuydN9ClFAuRrXXC7p
+	 gRN2TCff4dymH3GeezXML60joM3NZMkCdoVe6RHZmL0RJ7x2+UgY1emOJA+o+5D64blRT
+	 NlhoBticcBTlJLRTWu27bKSEbfoO2/3RO9Q5Zi9o4tZHG1AuARZvVcVd3ix5e9JrxJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tZHmblxB;
-	arc=none smtp.remote-ip=91.218.175.89
-Received: from mta0.migadu.com (out-89.mta0.migadu.com [91.218.175.89])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQGON1nA;
+	arc=none smtp.remote-ip=95.215.58.108
+Received: from mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01FB606A686
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01FB606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911FA606A6AE
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 911FA606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tZHmblxB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQGON1nA
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6bZ6EwwJqKnMzVrtVpnN5xsUBsn0zngcSxzTyjbbfgg=;
+DKIM-Signature: a=rsa-sha256; bh=oYEbpbj4ka599qJzhMBFzbD3e6g9vd6z0gHCY7/dewU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796982242; v=1; x=1797587042;
- b=tZHmblxBdc1Ed7M23ovkCtKcfL8pq8KtaavIrpVkfDGEuq7Ru8PNluRGdlxKYlWhrs5FpB5d
- VwnkuCohIkXdMiiuTSl733a0jZDsP4oEe4kBbvwgQrdLTV/AZR5JBVvXz6/QE8/lBDgF+VbekSZ
- MFSnW07gPemtgil7BGttMIxI=
+ t=1796982351; v=1; x=1797587151;
+ b=JQGON1nAkZ89FfenR2rWG2hv7U8pT9JmPS4of1W4NVTQdysyIHNh9nSoIz5QhMagMIhViTUs
+ zNBgzLTNh+cnqgdHHVeMhgx3kYwQkbotToNnd1zqgrqHaowLIh4NirSWkKT/WjwPXyWWcNdQjjH
+ tYennCVnRyTBo6HzwfsKIeBM=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 935a3a2a7a6b13ba;
-	Fri, 11 Dec 2026 09:44:02 +0000
-X-Mizu-Trace-ID: 935a3a2a7a6b13ba
+Received: by mta12.migadu.com with ESMTPS id 495f993c88b53a84;
+	Fri, 11 Dec 2026 09:45:47 +0000
+X-Mizu-Trace-ID: 495f993c88b53a84
 X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 17:43:49 +0800
+Date: Fri, 11 Dec 2026 17:45:38 +0800
 From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Mariano Baragiola <mbaragiola@linux.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	shuah@kernel.org
-Subject: Re: [PATCH net-next v3] selftests: net: hsr: reject duplicate ping
- replies
-Message-ID: <axvF1SBktkS_joxj@fedora>
-References: <20261210101706.2637760-1-mbaragiola@linux.com>
+To: Baoli Zhang <baoli.zhang@linux.intel.com>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	gregkh@linuxfoundation.org, jamie.iles@oss.qualcomm.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net v2] bonding: fix use-after-free in
+ slave_kobj_release()
+Message-ID: <axvGQixjyP_sOWtu@fedora>
+References: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,80 +70,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210101706.2637760-1-mbaragiola@linux.com>
+In-Reply-To: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
 
-On Thu, Dec 10, 2026 at 07:17:06AM -0300, Mariano Baragiola wrote:
-> The output normalizer in do_ping_long() discards ping's duplicate
-> counter. A summary with ten replies, one or more duplicates, and no
-> loss can therefore pass even though the test says that it rejects
-> duplicates.
+On Fri, Dec 11, 2026 at 08:33:02AM +0800, Baoli Zhang wrote:
+> slave_kobj_release() dereferences slave->bond to check for 802.3ad mode
+> before freeing ad_info. The slave kobject's parent is the slave device,
+> not the bond, so the bond may already be gone when the release runs.
 > 
-> Gemini 4 Neon in Antigravity CLI found the issue during code review. It
-> was not observed during a normal HSR test run. Reproduce it by using
-> netem to duplicate replies on a live veth pair, without changing the
-> kernel:
+> Normally the last reference is put while the bond is still alive, but
+> with CONFIG_DEBUG_KOBJECT_RELEASE the release is deferred and the bond
+> can be freed first:
 > 
->   ip netns add a; ip netns add b
->   trap 'ip netns del a; ip netns del b' EXIT
->   ip link add va netns a type veth peer name vb netns b
->   ip -n a addr add 192.0.2.1/24 dev va
->   ip -n b addr add 192.0.2.2/24 dev vb
->   ip -n a link set va up; ip -n b link set vb up
->   ip netns exec b tc qdisc add dev vb root netem duplicate 100%
->   cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
->   do_ping_long a 192.0.2.2
+>   BUG: KASAN: slab-use-after-free in slave_kobj_release+0xe8/0x100 [bonding]
+>   Read of size 4 at addr ffff888112c99118 by task kworker/9:1/60681
+>   Workqueue: events kobject_delayed_cleanup
+>   ...
+>   Freed by task 60681:
+>    kvfree+0x31/0x40
+>    netdev_release+0x8b/0xc0
+>    device_release+0xdf/0x2a0
+>    kobject_delayed_cleanup+0x148/0x520
 > 
-> iputils reported 10 received replies and 9 duplicates. The unpatched
-> helper returned success. Reject a positive duplicate counter separately
-> for both iputils and BusyBox formats. Keep the existing normalizer for
-> other ping summary differences, and include one more field so an
-> explicit zero duplicate count remains valid.
+> ad_info is only allocated in 802.3ad mode and is NULL otherwise, since
+> the slave is allocated with kzalloc(), and the mode cannot be changed
+> while the bond has slaves. Drop the mode check and free ad_info
+> unconditionally.
 > 
-> The same live reproducer failed as expected after the change. A clean
-> veth run passed. Live BusyBox duplicate and clean cases behaved as
-> expected. Eighteen format fixtures passed. hsr_ping.sh, prp_ping.sh, and
-> hsr_redbox.sh passed against the host kernel; hsr_prp_redbox.sh skipped
-> because that kernel lacks PRP RedBox interlink support.
-> 
-> Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
+> Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
+> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> Reviewed-by: Simon Horman <horms@kernel.org>
 > ---
-> Changes in v3:
-> - Target net-next and drop the Fixes tag because the issue was found in
->   review and was not observed during a normal HSR test run.
-> - State that the live reproducer deliberately injects duplicate packets.
-> - Move the duplicate pattern to a local variable to keep lines short.
-> - Start a new thread as requested.
+> v2:
+>   - Collect Reviewed-by tags from Jiayuan Chen and Simon Horman
+>   - Cc Greg Kroah-Hartman, who reviewed the commit named in Fixes
+>   - No code change
+> v1: https://lore.kernel.org/netdev/20261120130814.2131659-1-baoli.zhang@linux.intel.com/
 > 
->  tools/testing/selftests/net/hsr/hsr_common.sh | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+>  drivers/net/bonding/bond_main.c | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
 > 
-> diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
-> index 1dc882ac1c7..dcffc40b43d 100644
-> --- a/tools/testing/selftests/net/hsr/hsr_common.sh
-> +++ b/tools/testing/selftests/net/hsr/hsr_common.sh
-> @@ -37,6 +37,7 @@ do_ping_long()
->  	local netns="$1"
->  	local connect_addr="$2"
->  	local ping_args="-q -c 10 -i 0.1"
-> +	local dup_re='[[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?,'
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c75548fa..ef4b024fa8611 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -1732,11 +1732,10 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+>  static void slave_kobj_release(struct kobject *kobj)
+>  {
+>  	struct slave *slave = to_slave(kobj);
+> -	struct bonding *bond = bond_get_bond_by_slave(slave);
 >  
->  	if is_v6 "${connect_addr}"; then
->  		$ipv6 || return 0
-> @@ -50,9 +51,10 @@ do_ping_long()
->  		return 1
->  	fi
+>  	cancel_delayed_work_sync(&slave->notify_work);
+> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> -		kfree(SLAVE_AD_INFO(slave));
+> +	/* ad_info is only allocated in 802.3ad mode, NULL otherwise */
+> +	kfree(SLAVE_AD_INFO(slave));
 >  
-> -	VAL="$(echo $OUT | cut -d' ' -f1-8)"
-> +	VAL="$(echo $OUT | cut -d' ' -f1-9)"
->  	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
-> -	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
-> +	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
-> +	   [[ "${OUT}" =~ ${dup_re} ]]
->  	then
->  		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
->  		echo "Expect to send and receive 10 packets and no duplicates."
+>  	kfree(slave);
+>  }
+> 
+> base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
 > -- 
-> 2.52.1
+> 2.43.0
 > 
 
 Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
