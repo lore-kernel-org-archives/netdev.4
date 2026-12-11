@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.91
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983088;
-	b=sIHwbpyfvQEA+W5s38mD8DbwctoXDWOKTnkTuKr6Ur8sAWG9Pw/bvjuyC2JhvP2URVqy
-	 Ggao+zK2pAu2ht+L7sMy5ZL3eg84FE7XBGCVtxVvAso5VnJz6vMCm9T/nFCTxZLjCZZJc
-	 ilc+gD7PaHDFDI3f4ac/HbbIHOGF+0lB31BphUwpICiYo+iLwNiDlo8nLnJuZKc1bzCbn
-	 Q8hxwSKEgi2rgMrhBX8W5cnJR9oFe6fLqe8lP5V2UB9J6h/CnBRTeiD6aI++GO8MKu4RA
-	 kmNUhhbTpoeLeyx9Mppxa4lm0vDOTDrPOw3WZ+EwfUdR3iBtjRd5qZHzoxGJ+pLSviA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983088;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BI4Tzec+aFY9fB9TbeohkfdijfEmm8/6LCyePkJ1kcc=;
-	b=m/bV6oB4D3GgfikE+2SaC3dX8iySJE8Gr5LBLH/fRnegHNg2cKKUtVjMcNjmTp+JSLr6
-	 8hLMzvJ7XPkOMIl1noMsJQx42r5IZ4ceSbnv52C2gMs7tappxztHrbUdoPqIMOhiTQEwe
-	 dCl875U6cp5E+sYdQC48LEnLsXj4x+nKZV/7gXWoAupB9gtfXGvvB+0GEiunUL9dZSIXn
-	 q5wYBrt1YcxpO3TNrw599FFlFiX8KNbvbDUp3c3uNsQ0owSEhEPOQ2iowqQU/zSeaj3zz
-	 rgjCrCTvPkfEn5uAhFKJf6AQ2XbwkNXbzKgiujf93mVMFicZeiRBL0k4reohUqFxLsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I+NxOzrT;
-	arc=none smtp.remote-ip=95.215.58.91
-Received: from mta1.migadu.com (out-91.mta1.migadu.com [95.215.58.91])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796983109;
+	b=SX7WdbomtqOZn4++aP6Fh8C1yvz1izHpvL21bIhdjViQNVPQpEWHp+4nVyW+13FF6iA1
+	 H/BbLUtIC1E243onaKk9L0QhwMWxeK6p+hiuied32mKP7CsX6rPz2wDiOrpmf7ogkUQq5
+	 U7AiDM9jNiQN0RwDxTMj3xycYsVNTEO6FbrONUFkT+83bKd2ckW2bkfZhi5omShJAEZtn
+	 AZPh4V7KFM8DJZJAsDh3qKEwKfWpFMiwpCWpaG6mOaURhTCva+IFwdSXh4UB9iUh920JP
+	 7LdG1vbhC5+g51sli1re15UmGq46SXlJilhjI5pF4expH5UE7LKZ4/vu4A2rrYiBPUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983109;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jtn4Il2u8D5pz+eKXZRQ4n81PIUNKCjjc0JtaA77rN0=;
+	b=iPjFBkOLjtRFFIQoWXleXBtO5dVGjIeIuqEYegZAi10gTqeFLvjv9x/vpL8djVmE5k5p
+	 NqKEp6L6Y/IgiuGNff5CCCrG8GyqyBF4Y46O9z8UNeFn6ZozGzNwk3EdmKdNvxzRDjgoh
+	 +jMtFCR7dK7HPwNhxc7spYDbeb5V5lQTIO0T54/JUiQN6N/ZkyQWBZ+9uNYMEX8INNBoe
+	 hh9TylX4fgNNTBHzQSRpu5zerL5uF7R/hOK/AVwPbi9QeGQN6x/1FUkAmPBaA8HAbYgBZ
+	 ppMIQXTtgVAr+30T/D6B9i91ZkN7VZlKjOvbPI2ycbyyA+ai1+qWvBK2db5TPx5Q3bA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfvQQALz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15957606A32F;
+	Fri, 11 Dec 2026 09:58:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfvQQALz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796983108;
+	b=0pddazpFhIBD30CphLWym32HY3AeJnnR+gj6iWgT8mOk7muLk2AnvE5Htc6Ki3/KAoyR
+	 l76uyPX8wc9jPjjxNh4n9nJt2wniQwCneOrCZulSiPnk16mLRYnq8sipBUXszfL9W+AkD
+	 6TGTsli5/9Kw7yTYfFb5PJb7jKT+rhgmaM+d8beywNJhg4t6EM7I/yxB87vrD7h42uLG3
+	 TbamoIFLlHYatVIhu1UCK0TwiaL5YanuNwPmYK1lTv0zsB6hIggXdGkbkpSCz0zY7vUkC
+	 llurv04F6bfA/cqXLLpT9tgOvVKA/V1zlNjP0OSsWpye9yMdGv17NnQVOPop5QxC/uA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796983108;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jtn4Il2u8D5pz+eKXZRQ4n81PIUNKCjjc0JtaA77rN0=;
+	b=xRU/2pOaTYlFV9MgDEMd9zOHtr9bCtkhtEA2JGj4+QMNdrQ8jxzNAtchDnlT/OGToVgp
+	 UkoYoCEa8mwHCTWVzrKErsNnM0lAdelKTyhvRBGTNi0Tk/cQUIbwDysefelE+iP8rlwaA
+	 myuK+UWdW6MA75UwmmrX73Z335RmkIWRi9U67xQI9VfDxpIZ9NKFmw8YuWSCNX/pag5Rs
+	 zS+VSTlgMbmz9tIgGKRr98eAvUN83a5kZns2mGh5QUl1xyZcKCq7YSRPQGjdp2JDoJpLL
+	 PnKysOWEpdixumnEdgVMNyI1pZlaxc0DY+G7HJafYxrbWR6MUk5RhgJWk+pTAI2MSLA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23871606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23871606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I+NxOzrT
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tAHe2Ef93SFYZsan3SUK8V349sfPoH7Vg9T+3lXN+So=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796983082; v=1; x=1797587882;
- b=I+NxOzrT0sneU7A8LG4Uz668gU2YOJc8LYmeifMpo0W6tehKW7GGie7LYe3MOHy2ue8q2Zd0
- cN9DgsVKTJjKYhWTmVhxNb+Rp+9C4oSMoO5JA3ItZoQlvzdnYJIvGv49uHkb5YSEIHB4p4FrxHd
- 52zD3HaHBjF18WvOzip6Q1Ag=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 80f4d76dcbc15323;
-	Fri, 11 Dec 2026 09:58:02 +0000
-X-Mizu-Trace-ID: 80f4d76dcbc15323
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <53d8126c-5609-4e77-9162-ed13ca81f9df@linux.dev>
-Date: Fri, 11 Dec 2026 09:58:01 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 496401F0092B;
+	Fri, 11 Dec 2026 09:58:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983108;
+	bh=jtn4Il2u8D5pz+eKXZRQ4n81PIUNKCjjc0JtaA77rN0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YfvQQALzBUF/6C5ZgiZA/gBueRUbU6JMBGfXakjT5wHNRqXk/YKxoDY0+9IPp3jww
+	 PtJYJAAR03RyQ+Y8Prrwwum8J01B/7NXADEniEFa+bouhISKU9vEwrg/UdSgkOqsxN
+	 Gh85pr9BJW7C0bzoLYh2d4d+6LF+JVsQuNu4GFkEIQLfbMGXVNJNl+Ylilxc9eF8A/
+	 gZLPHrZi+fTk642ztKcn/8Fk7qsU5pfPchp8Kx7vV3GXVIxiGgLTojscljF4WKMD0+
+	 fwVnW13dPzEsCDUPk9yiSV1zBq4ZDmhXHsYOFTfaO4Zw+tmSzQpezPE4/0XJ97cc4x
+	 a//EzgjdT1Q6w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9CA115276F;
+	Fri, 11 Dec 2026 09:58:27 +0000 (UTC)
+From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 16:58:24 +0700
+Subject: =?utf-8?q?=5BPATCH_net=5D_vsock/virtio=3A_account_TX_skbs_to_the?=
+ =?utf-8?q?_sender=E2=80=99s_memcg?=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,161 +83,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] igb: initialize PTP before publishing the clock
- device
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Richard Cochran <richardcochran@gmail.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgtNlA5eRRwkRg1KK62IUHp3i
+ +ODz8+QJKokGJoMUR5NGnwFtg3wPvtNjC7VQJYcEqJ5UuDDnGTYOlqxR+ZOoOZXlFXffzWClxu
+ mUj5MMoZ9XwAAAA==
+X-Change-ID: 20261211-vsock-l2-c062f141cc3e
+To: Stefan Hajnoczi <stefanha@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+ netdev@vger.kernel.org, stable@vger.kernel.org, 
+ Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796983106; l=2931;
+ i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
+ bh=5/vffhcO9PWjpYMlmfNqtPoZuRAVocpcFHWAGOFil6o=;
+ b=bcdMCboiv0YVPAf8P/q1chyh8cfWYCc27jQBMddiIJI0512c5r4DjpKm2FDuVD8KQwstNutnd
+ irMyHwiijNjC+AD0Vb9taDQ/iKByxKhwKfATCFENBj1TP1GtlhyzrBC
+X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
+ pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
+X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
+ with auth_id=1383
+X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Reply-To: thamrinjonathan@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 11/12/2026 09:20, Yuanfu Xie wrote:
-> igb_probe() registers the netdev before igb_ptp_init() runs, and
-> igb_ptp_init() registers the PTP clock before initializing tmreg_lock,
-> ptp_tx_work and the timecounter.  The PTP character device is created
-> inside ptp_clock_register() (posix_clock_register() ->
-> cdev_device_add()), so /dev/ptpN is openable before the function
-> returns.
-> 
-> Userspace can reach the callbacks while the state behind them is still
-> zero: a PTP_SYS_OFFSET ioctl on /dev/ptpN goes to
-> igb_ptp_gettimex_82576(), which takes tmreg_lock and calls
-> timecounter_cyc2time(), and a transmitting socket with hardware
-> timestamping goes to igb_xmit_frame_ring() and calls schedule_work()
-> on ptp_tx_work.  On a lockdep build the first is reported as
-> "trying to register non-static key" for tmreg_lock, followed by a
-> KASAN null-ptr-deref in igb_ptp_gettimex_82576 when the uninitialized
-> timecounter is used (tc->cc is NULL).
-> 
-> Move igb_ptp_init() before register_netdev(), and perform all of the
-> PTP setup - lock, work items, timestamping config and
-> igb_ptp_reset() - before ptp_clock_register().  igb_ptp_reset() then
-> runs before the clock is registered, so cancel the overflow work if
-> registration fails, preserving the intent of commit b888c510f7b3
-> ("igb: Avoid starting unnecessary workqueues").  Stop the PTP
-> clock when register_netdev() fails.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> The crash seen when a PTP clock read is issued during the window:
-> 
->   BUG: KASAN: null-ptr-deref in igb_ptp_gettimex_82576+0xe0/0x200 [igb]
->   Read of size 8 at addr 0000000000000008 by task trigger_ptp/618
->   Call Trace:
->    <TASK>
->    igb_ptp_gettimex_82576+0xe0/0x200 [igb]
->    ptp_ioctl+0x18d/0xef0
->    posix_clock_ioctl+0x82/0xd0
->    __x64_sys_ioctl+0xc6/0x110
->    do_syscall_64+0x116/0x5f0
->    </TASK>
-> 
-> Fixes: b888c510f7b3 ("igb: Avoid starting unnecessary workqueues")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->   drivers/net/ethernet/intel/igb/igb_main.c |  7 +++---
->   drivers/net/ethernet/intel/igb/igb_ptp.c  | 26 ++++++++++++-----------
->   2 files changed, 18 insertions(+), 15 deletions(-)
-> 
-> Tested on v7.3 (c03c1a14507d) with KASAN and lockdep, using QEMU's
-> e1000_82576 device model and the unmodified driver built from that tree.
-> A kprobe widened the ptp_clock_register() return by one second while a
-> PTP_SYS_OFFSET ioctl was issued on the appearing /dev/ptpN from the other
-> CPU.  Before the patch, 3/3 runs hit "trying to register non-static key"
-> followed by a KASAN null-ptr-deref in igb_ptp_gettimex_82576; with the
-> patch, the same ioctl returned 0 and no splat was reported (1/1).
-> The patch applies to v7.4-rc6 (292ac9b693fa) and checkpatch --strict is
-> clean; W=1 and default builds add no new warnings.
-> 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 131df3e09ba1..4302aeb38380 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -3535,6 +3535,9 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->   	 */
->   	igb_get_hw_control(adapter);
->   
-> +	/* do hw tstamp init after resetting */
-> +	igb_ptp_init(adapter);
-> +
->   	strcpy(netdev->name, "eth%d");
->   	err = register_netdev(netdev);
->   	if (err)
-> @@ -3582,9 +3585,6 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->   	if (hw->dev_spec._82575.mas_capable)
->   		igb_init_mas(adapter);
->   
-> -	/* do hw tstamp init after resetting */
-> -	igb_ptp_init(adapter);
-> -
->   	dev_info(&pdev->dev, "Intel(R) Gigabit Ethernet Network Connection\n");
->   	/* print bus type/speed/width info, not applicable to i354 */
->   	if (hw->mac.type != e1000_i354) {
-> @@ -3656,6 +3656,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->   	return 0;
->   
->   err_register:
-> +	igb_ptp_stop(adapter);
->   	igb_release_hw_control(adapter);
->   	memset(&adapter->i2c_adap, 0, sizeof(adapter->i2c_adap));
->   err_eeprom:
-> diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
-> index 638d8242b66b..85b0df5b71d6 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_ptp.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
-> @@ -1378,27 +1378,29 @@ void igb_ptp_init(struct igb_adapter *adapter)
->   		return;
->   	}
->   
-> +	spin_lock_init(&adapter->tmreg_lock);
-> +	INIT_WORK(&adapter->ptp_tx_work, igb_ptp_tx_work);
-> +
-> +	if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
-> +		INIT_DELAYED_WORK(&adapter->ptp_overflow_work,
-> +				  igb_ptp_overflow_check);
-> +
-> +	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
-> +	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
-> +
-> +	igb_ptp_reset(adapter);
-> +
->   	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
->   						&adapter->pdev->dev);
->   	if (IS_ERR(adapter->ptp_clock)) {
->   		adapter->ptp_clock = NULL;
->   		dev_err(&adapter->pdev->dev, "ptp_clock_register failed\n");
-> +		if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
-> +			cancel_delayed_work_sync(&adapter->ptp_overflow_work);
->   	} else if (adapter->ptp_clock) {
->   		dev_info(&adapter->pdev->dev, "added PHC on %s\n",
->   			 adapter->netdev->name);
->   		adapter->ptp_flags |= IGB_PTP_ENABLED;
-> -
-> -		spin_lock_init(&adapter->tmreg_lock);
-> -		INIT_WORK(&adapter->ptp_tx_work, igb_ptp_tx_work);
-> -
-> -		if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
-> -			INIT_DELAYED_WORK(&adapter->ptp_overflow_work,
-> -					  igb_ptp_overflow_check);
-> -
-> -		adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
-> -		adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
-> -
-> -		igb_ptp_reset(adapter);
->   	}
->   }
->   
+From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
+the memory is not accounted to any memory cgroup. A socket's receive
+buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
+SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
+keep sending until the buffer is full. If the receiver never reads, the
+queued skbs stay in kernel memory which the sender's cgroup never sees,
+so an unprivileged task can hold far more memory than its memory.max
+allows.
+
+Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
+the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
+already do. This fix doesn't add a cap so a task without a memcg limit
+could still queue up to the buffer size per direction.
+
+This issue was found with the help of Claude Code and confirmed with a
+reproducer.
+
+Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+---
+This was found with the help of Claude Code while reviewing the vsock
+buffer size and credit handling, and confirmed with a reproducer on
+v6.12.121 (KASAN build). The code is unchanged in current net.
+
+Testing on net (7da4f133091d) and v6.12.121 with this patch:
+- the reproducer is now stopped by the memcg OOM killer at memory.max,
+  and memory.current follows the queued data
+- tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
+  only prints a G2H transport notice) and 26/26 on v6.12.121, where all
+  26 also pass without the patch
+- checkpatch.pl --strict and a W=1 build are clean
+
+A reproducer is available. I am sending it to the vsock maintainers
+privately.
+
+Not covered: skbs allocated by the vhost worker for guest to host
+traffic, which take a different path.
+
+An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+could break users who raise vsock buffers for throughput, so I went
+with accounting, but I can switch if you prefer the cap.
+---
+ net/vmw_vsock/virtio_transport_common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 1e762a480df49..ab90046a038c7 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
+ 	if (!zcopy)
+ 		skb_len += payload_len;
+ 
+-	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
++	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
+ 	if (!skb)
+ 		return NULL;
+ 
+
+---
+base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+change-id: 20261211-vsock-l2-c062f141cc3e
+
+Best regards,
+-- 
+Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+
+
