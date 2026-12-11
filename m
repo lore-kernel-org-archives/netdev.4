@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971859;
-	b=clEDF9vGmY0mz7zo6DBmRrLI+VRghK4n+HcgNiRreKnavzp9f7ICf6lqm6/vEcc40AUq
-	 6aOt0oSSY59LNTO228Kv0I8IF5JafdFETxxJE5c7siZewqSb9CW2YZSYvzfZW8oNOd0tL
-	 gUb0KJ9NiySGe8V68G0eqb/mD4DAVA4smjosuyri7ypszrZXalcrkTRMnQ/4tcU1A56Bj
-	 F9JoFh9AW3tMIbmzwYwRsyWyFXcMwq/futUKJNUF8YMLQdBx3sZUDeptsbjc2quOsj8m7
-	 G4PqMxkqAadIbYzc7anRdG18UDJRfed/BsydgSX9dN1w/p/aieko3Oy6ggDldOUQTbw==
+	t=1796971914;
+	b=tXnyFIcsZQdr51FKjmXXXqU3KUCZ/zBq/4nn8Zf5PzKA0bv+K6nUhBldpdpD66MdH8Je
+	 H0lYXoXSg0WnGdNHcmQxKkcq+FglfuHAxgcBctcNYCBNyzPMSiTzYl/SyUfymf4ro5UjH
+	 KGdSIvMBfLg6VVJIRJL6UNX9VQUl+jxu8HDo6xspZ/JQLwGLstbx1G1yvyBe137wmlGFx
+	 Wm7nKLL70va4KQT7fkdcl1DVz7cITAFjEvYx50J/X/++9ru+W9SpqcI/GkcaHAEPhXpqX
+	 ZC2+Yc3btSNnydljMchXqhnndvaH7g/W4wEQkw7hkpbhUHFPdTCP2ysOUYpEONwcMmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971859;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status;
-	bh=pn6Ft+HLjmz7nUqucmPCArehI0MpI0CYw6EflORKEdI=;
-	b=QQVJL4ODAVT+P9PtCRKGmFQY2ExgmY7ZuBvpow/Y7qHzUl1T5HOAkyLL8POe9tuXUx+f
-	 uh0ug20GORx86v/DiihhqCHUArn7TvzyPW2wehN5Z1fs7e3xAWo4Whu1tKePWE4u6uySO
-	 LEldcZSbjC+yfBEg35Ui5SisZO0+3IJ7v7T5oA5S3h8XF0XLGRqtZ6Baf8sTdcgUcAEig
-	 8q+cCNdlVJpuSXVGsKJGPprJ3KY/43t3S46Ck4gEK61fD7j6xVlBH7F4v8EoTrV1ViPSP
-	 dCawatvO4ISNZzq+HBnzj6+K9peiuRfSyvLGAvd5nHH8ofaC82z9dCmRr6AVHcaXSIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971914;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uMorPuESXrW65Hf2Z/WwUgQAlmbQWWid8Ualk7l/g7E=;
+	b=FBP4O5x00zH6WN0ELgQDRlT6rSdyU3i6Hz+5c+z4XFauaIBRNuEqkhTzTZ6U+cgJYCuP
+	 xp+Zi2xPVZF9nuXcBMfZyOoqY/lV3gkEhlMeTE5Octa1aCjGwmXQmOrPob8AUtmxFcZif
+	 ljpem7Z2r+lov+86DvI7nqwcRzeSAPS+Ivk/StiUsF5ok09CaPf3xfuLbfazO1u8S0kPt
+	 vH/SQJl6GvvX7b+XSg3zWadby64w2EObtRUKTfucUYOokCv7bJobZ3ijw7ImNr6ILmLAn
+	 1cVUWfN7QLStxgH+/47bLqBR7ySd5iSZtnjq9uYd0aIRdoYk0YoMOUvzDZaGqP5SUMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jmu.edu.cn;
-	spf=pass smtp.mailfrom=jmu.edu.cn;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iD5N/Rw1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2E4606A6B1;
-	Fri, 11 Dec 2026 06:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2E4606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
-Received: from Vostro-3710.lan (unknown [IPV6:240e:3bc:2e87:7d50:d6f3:9330:c5d5:9c1])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 708fb4c56;
-	Fri, 11 Dec 2026 14:50:53 +0800 (GMT+08:00)
-From: Chukun Pan <amadeus@jmu.edu.cn>
-To: andrew@lunn.ch
-Cc: SkyLake.Huang@mediatek.com,
-	amadeus@jmu.edu.cn,
-	daniel@makrotopia.org,
-	davem@davemloft.net,
-	dqfext@gmail.com,
-	edumazet@kernel.org,
-	hkallweit1@gmail.com,
-	kuba@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com
-Subject: Re: [PATCH net] net: phy: mtk-2p5ge: silent LED error in no pinctrl
-Date: Fri, 11 Dec 2026 14:50:50 +0800
-Message-Id: <20261211065050.742459-1-amadeus@jmu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <2e6d45c3-7d5b-4f89-a69d-a1238e9ab733@lunn.ch>
-References: <2e6d45c3-7d5b-4f89-a69d-a1238e9ab733@lunn.ch>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAA7606A336;
+	Fri, 11 Dec 2026 06:51:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD5N/Rw1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1C91F0092B;
+	Fri, 11 Dec 2026 06:51:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796971913;
+	bh=uMorPuESXrW65Hf2Z/WwUgQAlmbQWWid8Ualk7l/g7E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iD5N/Rw15hW51BJwyVbyb3y22fxZ4C6odlJ669AgBGTTcz/9ZVkQQmvukSh3d2ApA
+	 kMyyHbzruN4XwdGy0uxr8nwkO4NUsvh6W1Rq4rnk9Gwu9993a9Imb/GGYkyQ/atIFr
+	 1hRUQxdtVh7CuAiwA5I3JiiMLsGp4/8mGaOwJg6iKnAssy6Gr3RESDHDdT+FkOwjrM
+	 r+KlZJosPVNoDali04NuKbp3N68MtTsPtt9nANRDBYyYDeQ60r6mS05hWd0op0EkwC
+	 3WhAFylgZ4mudIqp0LhSO3NqpUZiy343qmRDDfmNPA6Qtx8a2wiHdNF2CPDHjT8MRm
+	 hdOn265dkT/Gg==
+Subject: Re: [PATCH net v2 2/2] fsl/fman: Free the MAC in mac_remove()
+From: netdev-bot+sashiko@kernel.org
+To: yigejiang86@gmail.com
+Cc: madalin.bucur@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ sean.anderson@linux.dev, amishin@t-argos.ru, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 06:51:52 +0000
+Message-ID: <179697191264.3148.17160563367931760460@kernel.org>
+In-Reply-To: <20261208-fman-mac-free-v2-2-a547990b9607@gmail.com>
+References: <20261208-fman-mac-free-v2-2-a547990b9607@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,25 +63,153 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa263de751103a2kunm9058c0beae981
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSk0eVk0aQ04aGR1DTktDH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUgZGEFJHkNMQUwfTktBH00dSEFCSEhLQRhOH05BQh
-	hKWVdZFhoPEhUdFFlBWU9LSFVCQklOS1VKS0tVSkJLQlkG
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> Doesn't this mean the DT blob is broken, declaring an LED without
-> matching pinctl. So we do want the error, so that the broken DT blob
-> gets fixed.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Conversely, if the LED pinctrl is not declared in the DT's phy node,
-this error will occur [1]. So this error should be ignored when there
-is no LED.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[1] https://github.com/openwrt/openwrt/pull/27275
+- [High] This patch has mac_remove() call mac_dev->free(): memac_free(),
+  dtsec_free() or tgec_free().
+- [Medium] The commit message says the new mac_dev->free() call in
+  mac_remove() makes removal 'undo mac_probe() in reverse order'.
 
-Thanks,
-Chukun
+--
+
+fsl/fman: Free the MAC in mac_remove()
+
+This commit makes mac_remove() call mac_dev->free() after it unregisters
+the Ethernet platform device. It also moves the put_device() calls on the
+FMan and FMan port devices to the end. The goal is to stop stale MAC
+interrupt handlers from using unmapped registers and the freed mac_dev
+after the MAC device is unbound.
+
+> diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
+> index 6421e1bb554fd..1d3d30ab28587 100644
+> --- a/drivers/net/ethernet/freescale/fman/mac.c
+> +++ b/drivers/net/ethernet/freescale/fman/mac.c
+> @@ -330,11 +330,12 @@ static void mac_remove(struct platform_device *pdev)
+>  	struct mac_device *mac_dev = platform_get_drvdata(pdev);
+>  	int		   i;
+>  
+> +	platform_device_unregister(mac_dev->priv->eth_dev);
+> +	mac_dev->free(mac_dev->fman_mac);
+
+[Severity: High]
+Can a MAC interrupt handler that is already running on another CPU still
+use the fman_mac after it is freed here?
+
+memac_free(), dtsec_free() and tgec_free() all call
+free_init_resources(), which calls fman_unregister_intr(). They then
+kfree() the fman_mac. fman_unregister_intr() does only plain stores:
+
+drivers/net/ethernet/freescale/fman/fman.c:fman_unregister_intr() {
+    ...
+	fman->intr_mng[event].isr_cb = NULL;
+	fman->intr_mng[event].src_handle = NULL;
+}
+
+It takes no lock, uses no RCU and calls no synchronize_irq().
+
+On the reader side, fman_irq() and fman_err_irq() run in hardirq context
+and get here without taking any lock:
+
+drivers/net/ethernet/freescale/fman/fman.c:call_mac_isr() {
+	if (fman->intr_mng[id].isr_cb) {
+		fman->intr_mng[id].isr_cb(fman->intr_mng[id].src_handle);
+    ...
+}
+
+Consider this sequence:
+
+CPU0                                  CPU1
+fman_irq()
+  call_mac_isr()
+    memac_exception(memac)            sysfs unbind
+                                        mac_remove()
+                                          mac_dev->free()
+                                            fman_unregister_intr()
+                                            kfree(memac)
+      uses memac->regs
+                                        devres iounmaps vaddr and
+                                        frees mac_dev
+      ioread32be()/iowrite32be()
+      on regs
+      memac->exception_cb(
+          memac->dev_id, ...)
+
+Wouldn't CPU0 then touch the freed memac, the unmapped registers and the
+freed mac_dev?
+
+call_mac_isr() also loads isr_cb and src_handle separately. With other
+timing, could it call through a NULL isr_cb, or pass a NULL src_handle?
+
+The commit message says the patch fixes a stale handler using the
+unmapped registers and the freed mac_dev after unbind. That still seems
+possible whenever a handler is running at the time of the unbind.
+
+The probe error path added by the previous patch in the series,
+"fsl/fman: Clean up the MAC when dpaa_eth_add_device() fails", appears
+to have the same gap.
+
+Could the code wait for running handlers after the unregister? Two
+options would be synchronize_irq() on the FMan irq and err_irq inside
+fman_unregister_intr(), or a lock or RCU around the intr_mng dispatch.
+The MAC's imask would need to be masked first, while the registers are
+still mapped.
+
+[Severity: Medium]
+Once the handlers are gone, are the MAC interrupt sources still unmasked
+in hardware?
+
+The commit message says removal now "undoes mac_probe() in reverse
+order". However, init() also sets the MAC's own interrupt mask, and the
+free ops do not undo that. For mEMAC:
+
+drivers/net/ethernet/freescale/fman/fman_memac.c:init() {
+    ...
+	/* clear all pending events and set-up interrupts */
+	iowrite32be(0xffffffff, &regs->ievent);
+	set_exception(regs, exceptions, true);
+    ...
+}
+
+dTSEC and TGEC set imask the same way. The TGEC defaults in
+tgec_config() include TGEC_IMASK_REM_FAULT and TGEC_IMASK_LOC_FAULT.
+
+In all three MAC drivers, free_init_resources() only calls
+fman_unregister_intr() and frees the hash tables. Nothing writes
+regs->imask or regs->ievent. After mac_remove() returns, devres unmaps
+the registers, so nothing can mask the source later either.
+
+The MAC ISR is the only code that acknowledges MAC events, and it has
+just been unregistered.
+
+Suppose an enabled event latches after unbind, for example a TGEC local
+fault after the cable is pulled on the unbound port. call_mac_isr() then
+sees a NULL isr_cb and returns IRQ_NONE, and the source is never
+cleared.
+
+If the FMan interrupt stays asserted until the MAC source is cleared,
+could genirq end up disabling the shared FMan IRQ as "nobody cared"?
+The other MACs and QMI on that FMan would then lose their exception and
+error interrupts.
+
+Would it be better to mask imask and clear ievent while the registers
+are still mapped, before unregistering the callbacks and freeing
+fman_mac?
+
+>  
+>  	for (i = 0; i < PORT_NUM; i++)
+>  		put_device(mac_dev->fman_port_devs[i]);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-fman-mac-free-v2-0-a547990b9607%40gmail.com
