@@ -1,52 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980967;
-	b=JxHHDLxh6f72pKi7Jh3matF+5izZl1zmdmNtk6PWhoQ5tsvnTx/QibKwTATJu7Z/dAXr
-	 ZENx7tjRgBlIBFWDRp0OOCIPAZew2ryA5mw2Q0+RGPool/HEATIrq3iBG9AstzWe8nr8f
-	 GDstBZnbdl4is56nj7mY/1icYJoJCmVwkbx5uxTPSILhKl+s/mDYKOVxf6uma5HeVrq/d
-	 5nSv1mop/RS1E03vJ4Cxlz0zk0gF1plhvu6Q8rJIVpcmRgNPaJjKq0QOflYesUFNjPSyf
-	 iXVawfY2sK0lX33Ggcap6rqvQP3VeONrxNp2mqu6qFtxEnTWR9vFiij+ku2DNaxhZvA==
+	t=1796980974;
+	b=dIoJRRVLlUWH9HwljLn4uYIDhwZhZ4zEQaWvchGB8/KiKNKtauTmEWV4kYjL+0JQ2bCw
+	 7PiMeC9skZK2i8754m25AIqoHneTZjyfzsQ+TIFojsuGiuSEz8TgkSl/7kpSOEtwbkYGN
+	 YnZz8kfMkoyr0e+bnb33Ot17RdxoS9MCne9gDTJkJIXT1k1wocwhBIjVg98i1epxsbm/B
+	 AGd+4CttusCco6RkPUrxPuvdSmYJ6Rqvj+3lMxYxL4NGTJ2hWtsSro41C3YZWZBI4qQ3U
+	 foWlX05VnjsbphpAtkcCP/f/826efgDnd1rM5aerXkPZqxYB3lg92joJxIt4xK/oMEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980967;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Yo1nLbKB0SEaznVP+Jlws9Uwcph/DxglHBLoJdRRViE=;
-	b=yNkCvCrrSrmUtG3E1uU8EgcArXl+vvAnt3YOMuFgrfzLIx2ve8xAAVVJawqrtX/GtuKP
-	 3EglSVSiRRSnvcmwyBxm2hkPSlA1TcX+6EMiE39jKER48MLhRXrfQbaftXJXGMSmeiqf/
-	 4uBEbM0N2JfH4oezMDMq6bM78R91BcHXP6J7X1ERP9ldScCAOWWttyxLz5B/J7XuWuI1/
-	 JGoXlpaZcHUutvhqBVtD1x2yZbcFguIc49zYCmQ11U36R35Hg0cdeIaE0s+HcQH/YGeC4
-	 o3AVEV3u3D5vn4gePAFRrIyShqVWB1epNLWqAXRmUxET9mtX0x2H5RY2hZXrF+UWOEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980974;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=lfpRmAu9J7O4yM2qp9tvLFKZ1IEmshev9nWW8ByHFsQ=;
+	b=cqZn3SoUdcFLyfAiV/RGWPW/6jlhNcEHfHsNOHPGOk9dmoiyn3581PVFuVQifZAQR6Uv
+	 6tK2WUzLSlTgkFBRkWak6hMdAY9B3ceaXCQT3m+w3X4Kub5l4rxjSyUEviUD7MPnGe5ho
+	 F4vcarr5d9INqAtLJag1OEib6t+/rQfMxmq/Ytsqoer+0rNsz55RDKqWhofSUCpRwxHTt
+	 xJHeCA6dEFsCYIZHvx8oYVQXhpItny4P30G4VTMAxTbgSWJD7y87M+dxyi8nab7r/ESg4
+	 F88hxqpiJu5tdW9gVA9qxpi8CIimp5snM+m06/Jg/UsBHHIVTgRWXkxCMlfm6kkKG/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=KdLa+nVh;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Chx5jfMS;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62775606A31A;
-	Fri, 11 Dec 2026 09:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62775606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC65B606A336;
+	Fri, 11 Dec 2026 09:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC65B606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=KdLa+nVh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796980916;
-	bh=Yo1nLbKB0SEaznVP+Jlws9Uwcph/DxglHBLoJdRRViE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KdLa+nVh/5XgkkYSsgqB4IuxqBY5vWYe75K7+JOUf2ejZcS4J3b1MKxNexe2H0TjJ
-	 6R868fBzWHz4SS4jNGAfBSxoWK1tH3H1aUcwOgoffdZidWAD6jES8VBQ6VuHkwv58e
-	 4GRtx8xRkcT6FNlviUprc9zVFYmzwJTZVkIyvTM4=
-Received: from [129.217.186.248] ([129.217.186.248])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BB9LrBx006460
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 10:21:53 +0100 (CET)
-Message-ID: <7466e19f-8b66-428c-ac01-44607b3af40e@tu-dortmund.de>
-Date: Fri, 11 Dec 2026 10:21:53 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Chx5jfMS
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jm3yL6hXfzNlbQ;
+	Fri, 11 Dec 2026 10:22:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796980970;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lfpRmAu9J7O4yM2qp9tvLFKZ1IEmshev9nWW8ByHFsQ=;
+	b=Chx5jfMSdKSRnFO9MKkplA+itchzwISI8A0IYRCC2MmDln1SHzslfD27NDy4NVTUTA1TPV
+	CbEE7m4EI3FAj0nIl+HW7lT2i1jWn1sDup1W+hsXYhPwiw0jWPvImeXxpY7iFDj4YUOdcK
+	ajnhHyB2zWvcFOVrnDYtjkHs6wcxLbUUZQvQU6w1S5mccSUTSO/ZP2SxV6QQ2XfbA6iNbM
+	HN1cxZAntUwGAF6BYutoTbqcA/X8Vf00da3ANvIwewNRg0ceX5OKgIvnV6+ZKy9KYgBLp0
+	HjSkF7x6Mzao+RFbMHMPk3ZdeFDkBUUh7q5kVFNDlCiDQ3isxVNEuGL2LGANwA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com,
+	dahern@nvidia.com,
+	andrea.mayer@uniroma2.it
+Subject: Re: [PATCH net-next v2 3/4] ipv6: drop the per-CPU dst references of a nexthop after a grace period
+Date: Fri, 11 Dec 2026 10:22:37 +0100
+Message-ID: <20261211092239.155099-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179691919501.3148.12429746874602844270@kernel.org>
+References: <148608961b8496c7aff84b873a3f6018b95d6d16.1796746099.git.ralf@mandelbit.com> <179691919501.3148.12429746874602844270@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,51 +84,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v8 0/4] veth: add Byte Queue Limits (BQL) support
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        bpf@vger.kernel.org, Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com,
-        David Laight <david.laight.linux@gmail.com>
-References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-Content-Language: en-US
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jm3yL6hXfzNlbQ
 
-On 12/8/26 20:05, Simon Schippers wrote:
-> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-> latency by dynamically limiting in-flight packets in the ptr_ring and
-> moving buffering into the qdisc where AQM algorithms can act on it.
+On Thu, 10 Dec 2026 16:13:15 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Does this fully close the window the commit message describes for the
+> nexthop group replace case?
+[...]
+> Should rt6_remove_exception() also defer its dst_release() with
+> rt6_dst_release_deferred()?
 
-Hi,
+v3 fixes this by replacing the deferred release in fib6_nh_release_dsts
+with a change to dst_destroy, which releases the route at the end of a
+bundle after a grace period. This also covers exceptions.
 
-I will handle the Gemini review [1] in v9, and I will wait for the
-Claude review before sending it:
+> [Severity: Medium]
+> The deferral now happens every time, including when
+> fib6_nh_release_dsts() is itself called from an RCU callback:
+>
+>   fib6_info_destroy_rcu()->fib6_nh_release()->fib6_nh_release_dsts()
+>   nexthop_free_rcu()->nexthop_free_single()->fib6_nh_release()
+>     ->fib6_nh_release_dsts()
+>
+> On those paths the fib6_nh has already been unreachable for a grace
+> period, so the extra deferral protects no reader. It does add one more
+> level of chained callbacks before dst_destroy_rcu.
+>
+> Could this let a per-CPU dst outlive its struct net during netns
+> teardown?
+>
+> dst->ops is &net->ipv6.ip6_dst_ops. struct net is freed after a fixed
+> number of rcu_barrier() calls:
+>
+>   the one in dev_change_net_namespace() for each migrated device
+>   the one in netdev_run_todo()
+>   the one in cleanup_net()
+>   the next cleanup_net() round's barrier before net_complete_free()
+>
+> Here is one chain that used to fit inside those barriers. It needs a
+> nexthop-object route on a migratable physical device with a PMTU
+> exception, torn down by nexthop_net_exit_rtnl()->flush_all_nexthops():
+>
+>   rt6_remove_exception()
+>     dst_release(exception)                [L0 dst_destroy_rcu]
+>       ip6_dst_destroy()
+>         fib6_info_release(from)           [L1 fib6_info_destroy_rcu]
+>           nexthop_put()                   [L2 nexthop_free_rcu]
+>             fib6_nh_release()
+>               fib6_nh_release_dsts()
+>                 rt6_dst_release_deferred() [L3 rt6_dst_release_rcu, new]
+>                   dst_release()           [L4 dst_destroy_rcu]
 
-- 4 of the 6 Mediums are the same race (a flush undoing the sysfs reset
-  of coal_step_shift), handled by one smp_mb() in the slow path of the
-  flush, __dql_completed_batched().
-- byte_queue_limits/limit: bql_set_limit() now rejects writes on devices
-  with coalescing, as the 0444 mode can be changed with chmod.
-- veth keeps one unit per packet, as discussed in this thread, now
-  documented in the ABI. qdisc_avail_bulklimit() should not matter:
-  try_bulk_dequeue_skb() subtracts skb->len from the BQL units left, so
-  it dequeues fewer packets than the limit allows, never more. Before
-  BQL it was 0 on veth, so there was no bulk dequeue at all.
+rt6_remove_exception calls dst_dev_put before dropping the table
+reference. That invokes ip6_dst_ifdown, which clears and releases
+rt->from immediately. By the time the exception's ip6_dst_destroy runs,
+its from is already NULL. The FIB release therefore happens earlier than
+this chain assumes.
 
-[1] https://sashiko.dev/#/patchset/20261208190531.72492-1-simon.schippers@tu-dortmund.de
+> Before this patch the chain ended with dst_destroy_rcu at L3, which the
+> next cleanup_net() round's barrier waits for. With the extra level, L4
+> can be queued after that barrier's callback.
+>
+> In that case net_complete_free() would free struct net first. dst_destroy()
+> would then read dst->ops->destroy and dst->ops->kmem_cachep from freed
+> memory.
+>
+> This assumes no other pernet exit handler adds an rcu_barrier() between
+> these points. It also assumes callback invocation lags, for example with
+> rcu_nocbs offloading. So the window is narrow.
+>
+> Would it be better to defer only from the process-context
+> nh_rt_cache_flush() caller? fib6_nh_release() could then keep the direct
+> dst_release() when it runs from an RCU callback.
 
-Thanks,
-Simon
+This issue is gone in v3 since it no longer defers in
+fib6_nh_release_dsts.
 
+-- 
+Ralf Lici
+Mandelbit Srl
