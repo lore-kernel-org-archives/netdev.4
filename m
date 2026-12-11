@@ -1,110 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984871;
-	b=gBl/W+pDUnAp7D/NWO0n5b5JpPSJVWlgwZyrkOLgQPZBUuEUBJJn/V9CFUvhkKVKvo2k
-	 IcDQ+8IY1WZ5vk6Ifm2Yrttct+NknwIjPjARQmpG8ivlNfhyRag7v893FrWozCy7vXIML
-	 8meUdGaibGKEQSVFdTSqLtQrT7APYhJTsUF86bsHyrCYSiXMBSZwlZQI5rsf2yZ41E29d
-	 cjqQiMZw01G213AyiWnHXnZVXmIbBGWOxd2HiwXzSyCAA6vqERQ9/tPtkrcb/5cKH/8lM
-	 /rGNR92uqYVnEecrOhuTnYLDeVg2z3BVv4qqopE4nT88DAVKXg2DiTcc3iZOffUyASA==
+	t=1796984901;
+	b=LttCoZy8G8tdQaJ74JWQBfsJ37QyU8t6/nMbc5+XQXmG7w14qmYOkgmDixV3W96k1nLT
+	 P+pN/uoN+5jGAvlFE0fGY71OQVtuvbinvVsjlPoxB/Vb2hsIB8ff7WDh6fNEdlKbUSGfC
+	 58VxJ4LM5d8lpY4GpKYXyJitkl/JqzBMcqmwUDqShDRCVjqiCbN4dUHxECtObbXqJuPah
+	 me6bEAqiG/eiDeVjFPF1pjF15jhR3WDTfPOtDO2vyePfxKUNM5tNii+BHF+9QVX7vcUFr
+	 DZo7sATs0t2k4g2KM55Wku7ftxsRMvWtNyZEe7rUpwyrLAWK4Ff8UZ914O2+CskiWIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984871;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=;
-	b=EfCMTJJYTE8LAZleZ2xczHG5vBn0DwyE/7NEbAmyzibBQuF/opdLwxeygX2p+asUPrqm
-	 BdCwM9HnB0qfh+YoLrL2xD+ZZXM9Nq1sRRDLXNMxhw/WzTism4qmTmFnugt/XGsHRI1CR
-	 64Xya/GlS8B4k8h9BlWDkw7KF03DgITYe0Fcno+nLvUAf2OSNnqSxHlNzF1d3uO/MKH42
-	 nDtZdT0AeG9BZB7I2sWBJxofIOFdLgc48++A/kpQGXUDXC7/vEUkiJUiYcF/qpJWA1oGf
-	 mTLUwKorCJ/IsSw8mxiN2is9vjbK3ZvFioDBmETSNi+0TYgDI7xN9V0e6mn1HhM7K3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984901;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=nAEyHqhQznrc6cNNxLob2fyECFuQQ97fjwIdy4LY9aw=;
+	b=ArrZ9U3mcCPKJslPDqFsWBk4HgyMQk5xbVEkT0qubjr2VGAAcG3fRELmXI5g1NuV6Y0V
+	 lD1htXpnqYqyE34vkBDRMf9NMQjYHkQQXGOJ0SPH21TegDXfwkfpC+sev/0b0WwM4x93E
+	 ji2SSH9RrRJ8gPTRtYdM36mwtEEOragMjqtADGH4iKUTDdIMCTxhoHxcz6Wmmn2hWKRXe
+	 sYQLOqhbXFaoHsrZgNhPAYkcwKLI7l4LDxRy4eedjU4cY1jIiC0aaxrNDMcY3k6vaj1Om
+	 Xd5jUpTErKGSGS3hzYjOMswXVwzDWXh2LWzldbl0L5V9UR9zLXNxc9pRhANNL0qDGdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=krHWvJg2;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H+tlkRrf;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=eL4VWJs5;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21383606A32F
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21383606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB04606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB04606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=krHWvJg2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H+tlkRrf
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pp9v904673
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=; b=krHWvJg2Z86VVLjL
-	ftfa0cl84MOcfTXDihYtVzJYLFZxq2Q8vXXcY8R0+v77EbvcVX/1rBTzCxZ1bsOJ
-	idTtwCt+VdNVGdUUMEaLB4RlnCPMA1mAAR//+wL99oARXtlERuYWu5/1UC13qzZm
-	OiqVqbn1DY7nkC/mwzpwjji5nw6qQ9ncRIvqI3TLjBOBQCNa5YAAwsAq4Fqo92Vk
-	EPDYjr0KejnxBUSmdkffY4PlBDAJZnpxk+Semrry/VE4rEQAAi45rgujDi/xwgHC
-	5OtsACW2wHdTgc91yBHKe9n6V23RniCwwcUJL+5nrOMr0vpLxtNR5MzATvYce16c
-	qj8LiQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bpa0ut-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:49 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e498d47efso11952061cf.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:27:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796984869; x=1797589669; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=;
-        b=H+tlkRrfHHxjgMzMEGLV0h3WEcAT9GFE0fOcVcskl/bKpF2ye+Dv7N4AI5cEpHH/Hc
-         mluctekoUZwMuvJQBJJUm8j2eNjgEFuapG7f1eu2ThW4xaKPdf8qbFe2LtTGKguJ7rPP
-         bURZV9qV3pSZ0w947fSq3QLH+huuP8A44oq9laq6JIcpc8E8jTkbpHiefpZm2M/vOZy6
-         gl61Mf4W1dCsicISGSwmyyZ4Nn0l8te0zRvTH6VKwJ0DsRYQ8xFvM9vSAz//ccJMVT/t
-         H4xCTJsiTnuNR7UEO9JxWygmPnmE40ZJ2aBbwFffQq3MNXGem1uZqiXPUH1HpwC40+1c
-         to4A==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=eL4VWJs5
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so704965a91.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:28:20 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796984869; x=1797589669;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=1e100.net; s=20260707; t=1796984900; x=1797589700;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nAEyHqhQznrc6cNNxLob2fyECFuQQ97fjwIdy4LY9aw=;
+        b=gwHF4lKnxy0K7ObsoWAm+exBFOz9+IpxM8i/vBtH6koVJdNhsrZSO2J91ILYuMBINe
+         IfsCtlYCtaNxQbGN8nCssCSYJD2cKVupD+iZVwi1T73lm1Ve5u/jh1yl9QWIpcAFYktW
+         H+ysWqFLA7oEa4H2Qy0KxF+Ggi7mZPvQS3b2TSCb1A9IZqEZgLFKhH7+jUV5xmujABK9
+         ZjJZE9zRbnTiw+P8O/eC09flZmNXhPawcF999XuyNEiv14/TQv8IESFvv1+4rPd4jeRq
+         oYaOcqP7gBdNg9NePlU1L+hAeKTh9ocxe8Rz6MaXl/XVyi8FprS6e6ATAiZtdmH7oxlx
+         lsCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHp7vbDLtoLtGiRoCzjVDVfavNmyrLIB8e9CbVNy61HrJTEiF0rjdn7ZH2kS68dts62fjfXf6w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLp9A5yYo9IGDCQ7L23tTWrPNJlzog9PCPOuQDB5Q/86D+BcM3
+	nV6K1Wu81wq3EVpi5Q3vIDUlbaUY1QCDhoRmtQ7qJR3JHEXvtnoBuqeC7DKZaPsrRJm+iVCFFAH
+	mrP+ukDVALfXkJ3ucrHba5sW33WpZt5qE3IDCcbSHNkQvGyYmS8yZPEgQPyRbmrZWrKuC9rcMD/
+	caXDkmV0s5Jyh8DG9w/8HRwCNXCc/CIu6v0thXgK9mE/1fMqCf2pAVD8a8nS3b2ivdrm3I8PK0D
+	vV7jMNw3VA=
+X-Gm-Gg: AZFdTZecTS+tFPZ/SizRKRuifIO/P3duMCbT2pYIAmmINntol1RfUfA3iC/YHs532Rc
+	nixiUJhEVN5eJj89ehCwqF+t4V+Vq7xtkESRn2bjEncI/Sg9jFnBlYw2YvKY3zjtGYiv5BSScDQ
+	gKUWU2XeoduB6CLZ6jrydmtSIrzdthgANczGpDtnPaHp+gtoaiWEz0t02AfeysCteJ3m2u3JNHs
+	ipNt1wugwIuvLdL8ijExnbr9/aZ5IKiIvymAs0UHeOcMLgBnSO2I2hmNvY/4t/JgUqnR44DbsXa
+	ZgAJdylSCfFDu0i+enqFB+6VsM4UC5Yy9wHQ/Zqzb9AnVycSfNS+vc5zaxvTBJH+xPqhLUHtda6
+	+TdcDusBhX8Eg2aBNujEWLi7HKPplNnJmqss39vXTqiHCBPj6Ii8L0P0ZoA760z4l/eFaG4pBgx
+	Y6YyMzwQwcD6VBVRCOEqzIj13FIztSZ2zPkwMZng==
+X-Received: by 2002:a17:90b:2248:b0:3a0:d82b:237b with SMTP id 98e67ed59e1d1-3b8c2fbfe2dmr705645a91.25.1796984900309;
+        Fri, 11 Dec 2026 02:28:20 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8beffc6a0sm891470a91.4.2026.12.11.02.28.19
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 11 Dec 2026 02:28:20 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd97f89731so399073a12.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:28:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796984898; x=1797589698; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=;
-        b=E0hbWiqpjtGayAL+7AI6z/aSo44OoOl3PirFivh7ALFoimKcmw7pBiHnTdoIR3QnLG
-         horB6WjneC1/h9gt2ZA7v+Pf4KN/LLGfP9Wt5Z8Ey5xhHzhCzMOxagLmoTD7eA2iVrXs
-         +8qy+rPqDy0UXxg5YCSk9Mto6KjGYlEAmfuFsSLtk7m5JC2p2qaOBI0zlegF2rIi64DR
-         MFrnAjx5Kjyxn9lay+KoH6IDPTPMSOkHCoTv+LU+xIm8dz3Pj34XcXByEhT020dBTbOF
-         8/wUUzND7/D4ubZlpx5n4IxptlFmKNz3M99XjEZ3ajkaq2jaK4a0hPK3ePVm2JjDr0jo
-         YtYA==
-X-Gm-Message-State: APuU4Z+I0BPbuqu5rEHliK7MxbTFYkHbvI2dmfDYZTXQbT39wbKqSHZ3
-	ZYmhhLo8ZCH2MxghdVEQ+hsXDPTVjjO4tb/Pv4jojfxqYO6rDppVZMeMV4mPoVePXw6/t0t0EF9
-	nxNN5pupGcZL4cIaooLWiAR0H64khRMo4O/rtp1m4gawot3XtsmCQhwqURqo=
-X-Gm-Gg: AZFdTZdGo/RMx451X4Tg6Wq3Jyev7QowEqz/EX0cAsnPpJ9WmLEOHKbbLTM9CMX6rRs
-	EQleRSDkxSrkojkLaiU55hbUJIG0kzKiNk2WrMkE+zam7oKvfF1TIAClHsPdN/BhVr3HN4B35zg
-	mMkI2wXPb/P8p1LNXvdt6feoUm3I7La0Yq0RmCk/MRx8LP2OCIn2kw2XpkcMXSrGyBDLzqxUhYE
-	SWxk3CuDMPjnz2z3YnequGuUS+TP6vtmbeNSbLND5Di9jlAiDTtbIH8aHoAbZH7MWBU+/ChCxom
-	Nlehh3TDVfh3w2b1IJmTBo36/B3E6z6R3KTWWtrq35Ma54FNQzYp+0lq4YPWHf8yPJnDIpT/bJG
-	+wrZbELjEh2tQt73LocUWBRiCT1nSwDCdSOu2Bk2nNwNzOvIrBxCHQfFZhyMSPVo=
-X-Received: by 2002:a05:622a:3c8:b0:54b:e2e4:247b with SMTP id d75a77b69052e-55e990ee26cmr38030551cf.59.1796984868970;
-        Fri, 11 Dec 2026 02:27:48 -0800 (PST)
-X-Received: by 2002:a05:622a:3c8:b0:54b:e2e4:247b with SMTP id d75a77b69052e-55e990ee26cmr38030321cf.59.1796984868418;
-        Fri, 11 Dec 2026 02:27:48 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774f7dsm38422185e9.3.2026.12.11.02.27.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:27:47 -0800 (PST)
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:27:29 +0100
-Subject: [PATCH net-next v15 5/5] net: stmmac: rework stmmac_rx to support
- XDP rx multi-buff
+        bh=nAEyHqhQznrc6cNNxLob2fyECFuQQ97fjwIdy4LY9aw=;
+        b=eL4VWJs5OoPQ4GG2CO7j9tFKa63P9JVo2nxi4OjqZYx0dudJJr3rKmJ441sI2C26RD
+         saSf24tOfh7hGtJA9Wz6YTzoBtk0KFwbZUmxVS+T4ueuto2iPjxMam35GOyKWVfiSMBk
+         wUe/W8TyyxVmg1eH7WMf0BKh6mr5gotTNLbRU=
+X-Forwarded-Encrypted: i=1; AL+hErEoiSh3+x98BBn5vXsnLlKIhY7Qrn8f70Fv6dzLBf1KNG4HiPsdukBTY74RYC0MdV+wdS1xopk=@vger.kernel.org
+X-Received: by 2002:a17:90b:3892:b0:3b8:529b:b730 with SMTP id 98e67ed59e1d1-3b8c27fd96cmr945542a91.10.1796984898499;
+        Fri, 11 Dec 2026 02:28:18 -0800 (PST)
+X-Received: by 2002:a17:90b:3892:b0:3b8:529b:b730 with SMTP id
+ 98e67ed59e1d1-3b8c27fd96cmr945529a91.10.1796984898116; Fri, 11 Dec 2026
+ 02:28:18 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,553 +98,155 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-stmmac-rx-mb-v15-5-ab1c157583c7@oss.qualcomm.com>
-References: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com>
-In-Reply-To: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        Jesper Dangaard Brouer <hawk@kernel.org>,
-        John Fastabend <john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Jose Abreu <Jose.Abreu@synopsys.com>,
-        Ong Boon Leong <boon.leong.ong@intel.com>,
-        Simon Horman <horms@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
-        Eduard Zingerman <eddyz87@gmail.com>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-        Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Emil Tsalapatis <emil@etsalapatis.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        Matthew Gerlach <matthew.gerlach@altera.com>,
-        Boon Khai Ng <boon.khai.ng@altera.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        bpf@vger.kernel.org, Nicolai Buchwitz <nb@tipi-net.de>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfXyaBex1DhvXtj
- JXWP+M50muy7vRDtGk0rhgYzyGsLkpq3ASiBjOECfhVZqQTEBQat/1xEriT/f8+R8F8OC46DHNX
- OT7G+ebn6KbEv3VcIdkjbpFgZvlIr3Q=
-X-Proofpoint-GUID: SLJpEFxSN846XkqTFVFf35oudHW7WBj6
-X-Proofpoint-ORIG-GUID: SLJpEFxSN846XkqTFVFf35oudHW7WBj6
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bd025 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=9IGiY34rRMO-I1hHmVYA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX+LHluPvgTZcP
- AQHNx3CkaRKUbbFOU5pHcOuOebVJzPUC51hDei5Z897/D/HAGPYNTF72hFTHc5UX/8KBNkWdS5J
- 6rGnMTJA59cQuQSO51ZKlghGTnTnNVRbqrlgN0M/XSe5UM6lV3d/OhN4AZaf66QSsJ1v7JJXG1F
- tGU3bVlb7YRjJL+z4MSZHt2/lqmIrNmqKhCoQ0Uy9eYOdovrf8+i/8UoJhFQYSlWELyuwckpE9+
- RHmUVbQooU87GohrnxysRRlmZFC8KE8saW23dv1NHXuIF9XwnyQfjytuboc3QtaUAjH1Cwy7ZzI
- z7MvhhlvCPdS1auloHHEwaWh06n1dltiW3cCy8FvMDl7JlYC4JydGAIRbCPT15miBQB044eccsV
- 1rRSJopPAz8sLKSUEpVBlm6L3WUgH+WInTEkVg2lF6Wo4lKAYZLKurffOsygd59M7q6CkzhjlfV
- Y+INZbUL6iCCxeY5Ceg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110041
+References: <20261207093307.1598229-2-pavan.chebbi@broadcom.com> <179698164298.3148.4588643844461554029@kernel.org>
+In-Reply-To: <179698164298.3148.4588643844461554029@kernel.org>
+From: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Date: Fri, 11 Dec 2026 15:58:05 +0530
+X-Gm-Features: Aa3M54rvo8X3fUcaNldCfoMFJP6IwSBre-9V68P64JN4kKbEoDbffyGijscMVUQ
+Message-ID: <CALs4sv05hZc5A=qG=RWB-tgSX+ppZDMZ9QjE9i0aDvJk1oE8KA@mail.gmail.com>
+Subject: Re: [PATCH net 1/3] bnxt_en: Take RTNL in bnxt_tph_update() before
+ restarting queues
+To: netdev-bot+sashiko@kernel.org
+Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch, 
+	andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org, 
+	netdev@vger.kernel.org, pabeni@redhat.com
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="0000000000008ffa76066259267d"
 
-An earlier commit dropped frames split across multiple descriptors, or
-using a second buffer, while XDP was enabled. This prevented the
-per-descriptor XDP path from re-parsing frame tails and from applying FCS
-handling to truncated buffers.
+--0000000000008ffa76066259267d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Rework stmmac_rx() to accumulate all the descriptors that make up a frame
-in an xdp_buff, so the XDP program runs on the full (possibly fragmented)
-packet instead of just the first buffer. Frames split across descriptors
-or buffers are now passed to programs loaded with BPF_F_XDP_HAS_FRAGS;
-programs without that capability continue to drop fragmented frames. When
-the frame is not consumed by the program, assemble the skb from the head
-buffer and the collected fragments with xdp_build_skb_from_buff().
+On Fri, Dec 11, 2026 at 3:04=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 (2) =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] Incomplete fix: the defect named by the Fixes: tags is still
+>   reachable.
+>
 
-Note that XDP still rejects an MTU larger than ETH_DATA_LEN
-(stmmac_xdp_set_prog(), stmmac_change_mtu()) and disables SPH, so an
-ordinary frame fits in a single buffer. This path is therefore exercised
-by frames that do span several descriptors (for example jumbo frames the
-MAC admits through its jumbo-enable bit) and is groundwork for extending
-XDP to jumbo/SPH; it does not enable XDP jumbo support by itself.
+Right, I applied the fix only to bnxt_tph_update() and not the other
+paths, since taking RTNL there would invert the RTNL/netdev lock
+order. My earlier thought was to reply that this was intentional.
+On a second thought, scheduling a deferred reset in lieu of the
+synchronous netif_close() may be the better fix.. and it also
+addresses the netif_close() comments on patches 2 and 3.
+With that, this patch is no longer needed. I will send a v2.
+pw-bot: cr
 
-For the same reason, NETDEV_XDP_ACT_RX_SG is not advertised yet, so
-userspace does not attempt multi-buffer XDP setups that the MTU and
-program checks above would reject.
+--0000000000008ffa76066259267d
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-To do so, store the in-progress xdp_buff in rx_q->state instead of the
-partially built skb, so the accumulated head and fragments survive a NAPI
-poll boundary (mid-frame dma_own or dirty_rx break). The state is saved
-only while a frame is in progress and cleared once it completes, leaving
-it untouched when the poll does not process anything (e.g. netpoll invoked
-with a zero budget).
-
-In addition:
-- register the xdp_rxq with the fragment allocation size, so
-  bpf_xdp_adjust_tail() can grow the tail of fragmented frames;
-- build the skb with xdp_build_skb_from_buff(), which passes
-  xdp->frame_sz to napi_build_skb(), so skb_shinfo() lands on the same
-  shared_info the fragments were accumulated into. xdp->frame_sz is the
-  page_pool order-N allocation size (PAGE_SIZE << order, with
-  order_base_2() rounding num_pages up), so the head truesize grows from
-  num_pages * PAGE_SIZE: on 4K pages 12K -> 16K for an 8K buffer and
-  20K -> 32K for a 16K buffer. This is more accurate but also affects
-  non-XDP traffic and reduces the effective socket receive buffer for
-  jumbo MTU users;
-- carry the XDP metadata written with bpf_xdp_adjust_meta() into the skb
-  from the accumulated xdp_buff via skb_metadata_set(), preserving the
-  existing linear PASS path behavior and extending it to fragmented frames,
-  so TC/BPF programs can read it through data_meta;
-- attach fragments with xdp_buff_add_frag(), which initializes all the
-  shared_info fields and takes care of the pfmemalloc bit;
-- charge fragments the whole page_pool page size (xdp->frame_sz) as
-  truesize instead of the old dma_buf_sz; with SPH/buf2 most frames carry
-  a fragment, so skb->truesize grows by roughly 1.5x on 4K pages and 2x on
-  64K pages, which reduces the effective socket receive buffer. The new
-  value is more accurate now that a fragment is a full page_pool page, but
-  it is a behavior change;
-- release the buffers collected in the xdp_buff with __xdp_return_buff()
-  when a frame is dropped on RX errors, instead of relying on
-  dev_kfree_skb() recycling the skb frags; the latter no longer applies
-  now that the head and fragments live in an xdp_buff rather than a
-  partially built skb;
-- drop the whole frame when it would exceed MAX_SKB_FRAGS, where the
-  previous skb_add_rx_frag() calls were unbounded;
-- strip the Ethernet FCS from the accumulated xdp_buff with the common
-  xdp_buff_shrink_tail() helper for both linear and fragmented frames,
-  instead of trimming the skb or the first descriptor length.
-
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
----
- drivers/net/ethernet/stmicro/stmmac/stmmac.h      |   3 +-
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 230 ++++++++++------------
- 2 files changed, 108 insertions(+), 125 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index fa9ef4212982..d77e442249ab 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -133,7 +133,8 @@ struct stmmac_rx_queue {
- 	dma_addr_t dma_rx_phy;
- 	unsigned int state_saved;
- 	struct {
--		struct sk_buff *skb;
-+		struct xdp_buff xdp;
-+		unsigned int n_descs;
- 		unsigned int len;
- 		unsigned int error;
- 	} state;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 69eb78a7fcc7..d6c9bfa25338 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2197,8 +2197,10 @@ static void __free_dma_rx_desc_resources(struct stmmac_priv *priv,
- 	else
- 		dma_free_rx_skbufs(priv, dma_conf, queue);
- 
--	dev_kfree_skb_any(rx_q->state.skb);
--	rx_q->state.skb = NULL;
-+	if (rx_q->state.n_descs && !rx_q->xsk_pool) {
-+		__xdp_return_buff(&rx_q->state.xdp, false);
-+		rx_q->state.n_descs = 0;
-+	}
- 	rx_q->state_saved = false;
- 	rx_q->buf_alloc_num = 0;
- 	rx_q->xsk_pool = NULL;
-@@ -2318,10 +2320,6 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
- 			 SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
- 	num_pages = DIV_ROUND_UP(dma_buf_sz_pad, PAGE_SIZE);
- 
--	rx_q->queue_index = queue;
--	rx_q->priv_data = priv;
--	rx_q->napi_skb_frag_size = num_pages * PAGE_SIZE;
--
- 	pp_params.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV;
- 	pp_params.pool_size = dma_conf->dma_rx_size;
- 	pp_params.order = order_base_2(num_pages);
-@@ -2353,6 +2351,10 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
- 		goto err_free_buf_pool;
- 	}
- 
-+	rx_q->queue_index = queue;
-+	rx_q->priv_data = priv;
-+	rx_q->napi_skb_frag_size = PAGE_SIZE << pp_params.order;
-+
- 	if (priv->extend_desc)
- 		rx_q->dma_erx = addr;
- 	else
-@@ -2364,7 +2366,8 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
- 	else
- 		napi_id = ch->rx_napi.napi_id;
- 
--	ret = xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
-+	ret = __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
-+				 rx_q->napi_skb_frag_size);
- 	if (ret) {
- 		netdev_err(priv->dev, "Failed to register xdp rxq info\n");
- 		goto err_free_dma;
-@@ -5546,8 +5549,8 @@ static int __stmmac_xdp_run_prog(struct stmmac_priv *priv,
- static struct sk_buff *stmmac_xdp_run_prog(struct stmmac_priv *priv,
- 					   struct xdp_buff *xdp)
- {
-+	int res = STMMAC_XDP_CONSUMED;
- 	struct bpf_prog *prog;
--	int res;
- 
- 	prog = READ_ONCE(priv->xdp_prog);
- 	if (!prog) {
-@@ -5555,7 +5558,8 @@ static struct sk_buff *stmmac_xdp_run_prog(struct stmmac_priv *priv,
- 		goto out;
- 	}
- 
--	res = __stmmac_xdp_run_prog(priv, prog, xdp);
-+	if (likely(!xdp_buff_has_frags(xdp) || prog->aux->xdp_has_frags))
-+		res = __stmmac_xdp_run_prog(priv, prog, xdp);
- out:
- 	return ERR_PTR(-res);
- }
-@@ -5885,6 +5889,25 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 	return failure ? limit : (int)count;
- }
- 
-+static bool stmmac_build_xdp_frags(struct stmmac_priv *priv,
-+				   struct stmmac_rx_queue *rx_q,
-+				   unsigned int len, struct page *page,
-+				   unsigned int offset,
-+				   enum dma_data_direction dma_dir,
-+				   struct xdp_buff *xdp)
-+{
-+	dma_addr_t dma_addr = page_pool_get_dma_addr(page) + offset;
-+
-+	dma_sync_single_for_cpu(priv->device, dma_addr, len, dma_dir);
-+	if (!xdp_buff_add_frag(xdp, page_to_netmem(page), offset, len,
-+			       xdp->frame_sz)) {
-+		page_pool_put_full_page(rx_q->page_pool, page, true);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- /**
-  * stmmac_rx - manage the receive process
-  * @priv: driver private structure
-@@ -5898,21 +5921,20 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 	u32 rx_errors = 0, rx_dropped = 0, rx_bytes = 0, rx_packets = 0;
- 	struct stmmac_rxq_stats *rxq_stats = &priv->xstats.rxq_stats[queue];
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
-+	unsigned int n_descs = 0, next_entry = rx_q->cur_rx;
- 	struct stmmac_channel *ch = &priv->channel[queue];
- 	unsigned int count = 0, error = 0, len = 0;
--	unsigned int next_entry = rx_q->cur_rx;
- 	bool in_progress = rx_q->state_saved;
- 	enum dma_data_direction dma_dir;
- 	int coe = priv->hw->rx_csum;
--	unsigned int desc_size;
--	struct sk_buff *skb = NULL;
- 	struct stmmac_xdp_buff ctx;
--	bool fcs_stripped = false;
-+	unsigned int desc_size;
- 	int xdp_status = 0;
- 	int bufsz;
- 
- 	dma_dir = page_pool_get_dma_dir(rx_q->page_pool);
--	bufsz = DIV_ROUND_UP(priv->dma_conf.dma_buf_sz, PAGE_SIZE) * PAGE_SIZE;
-+	bufsz = rx_q->napi_skb_frag_size;
-+	ctx.priv = priv;
- 
- 	if (netif_msg_rx_status(priv)) {
- 		void *rx_head = stmmac_get_rx_desc(priv, rx_q, 0);
-@@ -5925,11 +5947,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 	}
- 
- 	if (rx_q->state_saved) {
--		skb = rx_q->state.skb;
-+		ctx.xdp = rx_q->state.xdp;
- 		error = rx_q->state.error;
-+		n_descs = rx_q->state.n_descs;
- 		len = rx_q->state.len;
--		rx_q->state.skb = NULL;
- 		rx_q->state_saved = false;
-+		rx_q->state.n_descs = 0;
- 	}
- 
- 	while (count < limit) {
-@@ -5937,11 +5960,11 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		enum pkt_hash_types hash_type;
- 		struct stmmac_rx_buffer *buf;
- 		struct dma_desc *np, *p;
-+		struct sk_buff *skb;
- 		int entry, status;
- 		u32 hash;
- 
- 		if (!in_progress) {
--			skb = NULL;
- 			error = 0;
- 			len = 0;
- 		}
-@@ -5989,19 +6012,11 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 				rx_errors++;
- 		}
- 
--		/* We do not support SG in XDP mode */
--		if (unlikely(!error && (status & rx_not_ls) &&
--			     stmmac_xdp_is_enabled(priv))) {
--			rx_dropped++;
--			error = 1;
--		}
--
- 		if (unlikely(error)) {
- 			if (status & rx_not_ls)
- 				goto read_again;
- 
--			dev_kfree_skb(skb);
--			goto next;
-+			goto error_free_frag;
- 		}
- 
- 		/* Buffer is good. Go on. */
-@@ -6011,120 +6026,79 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
- 		len += buf2_len;
- 
--		/* Drop the packet if it is split over buf1 and buf2 on a
--		 * single descriptor if the interface is running in XDP mode.
--		 */
--		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
--			rx_dropped++;
--			goto next;
--		}
--
--		/* ACS is disabled; strip manually. */
--		if (likely(!(status & rx_not_ls)))
--			len -= ETH_FCS_LEN;
--
--		if (!skb) {
--			/* Each frame starts here: reset the FCS handling */
--			fcs_stripped = false;
--
-+		if (!n_descs) {
- 			dma_sync_single_for_cpu(priv->device, buf->addr,
- 						buf1_len, dma_dir);
- 			net_prefetch(page_address(buf->page) +
- 				     buf->page_offset);
- 
--			if (stmmac_xdp_is_enabled(priv) && !buf2_len) {
--				buf1_len -= ETH_FCS_LEN;
--				fcs_stripped = true;
--			}
--
- 			xdp_init_buff(&ctx.xdp, bufsz, &rx_q->xdp_rxq);
- 			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
- 					 buf->page_offset, buf1_len, true);
--
--			ctx.priv = priv;
--			ctx.desc = p;
--			ctx.ndesc = np;
--
--			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
--			/* For Not XDP_PASS verdict */
--			if (IS_ERR(skb)) {
--				unsigned int xdp_res = -PTR_ERR(skb);
--
--				if (xdp_res & STMMAC_XDP_CONSUMED) {
--					page_pool_recycle_direct(rx_q->page_pool,
--								 virt_to_head_page(ctx.xdp.data));
--					buf->page = NULL;
-+			buf->page = NULL;
-+		} else if (buf1_len) {
-+			if (!stmmac_build_xdp_frags(priv, rx_q, buf1_len,
-+						    buf->page,
-+						    buf->page_offset,
-+						    dma_dir, &ctx.xdp)) {
-+				if (!error)
- 					rx_dropped++;
--					goto next;
--				} else if (xdp_res & (STMMAC_XDP_TX |
--						      STMMAC_XDP_REDIRECT)) {
--					xdp_status |= xdp_res;
--					buf->page = NULL;
--					goto next;
--				}
--			}
--		}
--
--		if (!skb) {
--			unsigned int metasize;
--
--			/* XDP program may expand or reduce tail */
--			buf1_len = ctx.xdp.data_end - ctx.xdp.data;
--
--			skb = napi_build_skb(page_address(buf->page),
--					     rx_q->napi_skb_frag_size);
--			if (!skb) {
--				page_pool_recycle_direct(rx_q->page_pool,
--							 buf->page);
--				buf->page = NULL;
--				rx_dropped++;
- 				error = 1;
--				goto drain_data;
- 			}
--
--			/* XDP program may adjust header */
--			skb_reserve(skb,
--				    ctx.xdp.data - ctx.xdp.data_hard_start);
--			skb_put(skb, buf1_len);
--			skb_mark_for_recycle(skb);
--
--			metasize = ctx.xdp.data - ctx.xdp.data_meta;
--			if (metasize)
--				skb_metadata_set(skb, metasize);
--			buf->page = NULL;
--		} else if (buf1_len) {
--			dma_sync_single_for_cpu(priv->device, buf->addr,
--						buf1_len, dma_dir);
--			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
--					buf->page, buf->page_offset, buf1_len,
--					priv->dma_conf.dma_buf_sz);
- 			buf->page = NULL;
- 		}
- 
- 		if (buf2_len) {
--			dma_sync_single_for_cpu(priv->device, buf->sec_addr,
--						buf2_len, dma_dir);
--			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
--					buf->sec_page, 0, buf2_len,
--					priv->dma_conf.dma_buf_sz);
-+			if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
-+						    buf->sec_page, 0,
-+						    dma_dir, &ctx.xdp)) {
-+				if (!error)
-+					rx_dropped++;
-+				error = 1;
-+			}
- 			buf->sec_page = NULL;
- 		}
-+		n_descs++;
- 
--drain_data:
- 		if (likely(status & rx_not_ls))
- 			goto read_again;
--		if (!skb)
--			goto next;
- 
--		/* Got entire packet into SKB. Finish it. */
-+		/* ACS is disabled; strip manually. */
-+		len -= ETH_FCS_LEN;
-+		if (xdp_buff_shrink_tail(&ctx.xdp, ETH_FCS_LEN)) {
-+			if (!error)
-+				rx_dropped++;
-+			error = 1;
-+		}
- 
--		/* Remove FCS if needed */
--		if (!fcs_stripped && pskb_trim(skb, len)) {
--			dev_kfree_skb_any(skb);
--			rx_dropped++;
-+		if (unlikely(error))
-+			goto error_free_frag;
-+
-+		ctx.desc = p;
-+		ctx.ndesc = np;
-+
-+		skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
-+		/* For Not XDP_PASS verdict */
-+		if (IS_ERR(skb)) {
-+			unsigned int xdp_res = -PTR_ERR(skb);
-+
-+			if (xdp_res & STMMAC_XDP_CONSUMED) {
-+				__xdp_return_buff(&ctx.xdp, true);
-+				rx_dropped++;
-+			} else if (xdp_res & (STMMAC_XDP_TX |
-+					      STMMAC_XDP_REDIRECT)) {
-+				xdp_status |= xdp_res;
-+			}
- 			goto next;
- 		}
- 
-+		skb = xdp_build_skb_from_buff(&ctx.xdp);
-+		if (!skb) {
-+			rx_dropped++;
-+			goto error_free_frag;
-+		}
-+
-+		/* Got entire packet into SKB. Finish it. */
- 		stmmac_get_rx_hwtstamp(priv, p, np, skb);
- 
- 		if (priv->hw->hw_vlan_en) {
-@@ -6132,8 +6106,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
- 		}
- 
--		skb->protocol = eth_type_trans(skb, priv->dev);
--
- 		if (unlikely(!coe) ||
- 		    !stmmac_has_ip_ethertype(priv, skb, false) ||
- 		    (status & csum_none))
-@@ -6144,21 +6116,28 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		if (!stmmac_get_rx_hash(priv, p, &hash, &hash_type))
- 			skb_set_hash(skb, hash, hash_type);
- 
--		skb_record_rx_queue(skb, queue);
- 		napi_gro_receive(&ch->rx_napi, skb);
- 		rx_packets++;
- 		rx_bytes += len;
- next:
- 		in_progress = false;
--		skb = NULL;
-+		n_descs = 0;
-+		count++;
-+		continue;
-+error_free_frag:
-+		if (n_descs)
-+			__xdp_return_buff(&ctx.xdp, true);
-+		in_progress = false;
-+		n_descs = 0;
- 		count++;
- 	}
- 
--	if (in_progress || skb) {
--		rx_q->state_saved = true;
--		rx_q->state.skb = skb;
-+	if (in_progress || n_descs) {
-+		rx_q->state.xdp = ctx.xdp;
-+		rx_q->state.n_descs = n_descs;
- 		rx_q->state.error = error;
- 		rx_q->state.len = len;
-+		rx_q->state_saved = true;
- 	}
- 
- 	stmmac_finalize_xdp_rx(priv, xdp_status);
-@@ -8539,9 +8518,12 @@ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
- {
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
- 
--	dev_kfree_skb_any(rx_q->state.skb);
--	rx_q->state.skb = NULL;
-+	if (rx_q->state.n_descs && !rx_q->xsk_pool) {
-+		__xdp_return_buff(&rx_q->state.xdp, false);
-+		rx_q->state.n_descs = 0;
-+	}
- 	rx_q->state_saved = false;
-+
- 	rx_q->cur_rx = 0;
- 	rx_q->dirty_rx = 0;
- }
-
--- 
-2.56.1
-
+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
+/HTPxpDrr4vzZL0yoc9XefyCbdiwfyFl99oBekp+1ZxXc5bZsVhRPVyEWFtCys66nqu5cU2GPT3a
+ySQEHOtIKyGGgzMVvitOzO2suQkoMvu/swsftfgCY/PObdlBZhv0BD97+WwR6CQJh/YEuDDEHYCy
+NDeiVtF3/jwT04bHB7lR9n+AiCSLr9wlgBHGdBFIOmT/XMX3K8fuMMGLq9PpGQEMvYa9QTkE9+zc
+MddiNNh1xtCTG0+kC7KIttdXTnffisXKsX44B8ECAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
+oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
+Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
+BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
+IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
+FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
+hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
+BB0wG4EZcGF2YW4uY2hlYmJpQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
+HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUxJ6fps/yOGneJRYDWUKPuLPk
+miYwDQYJKoZIhvcNAQELBQADggIBAI2j2qBMKYV8SLK1ysjOOS54Lpm3geezjBYrWor/BAKGP7kT
+QN61VWg3QlZqiX21KLNeBWzJH7r+zWiS8ykHApTnBlTjfNGF8ihZz7GkpBTa3xDW5rT/oLfyVQ5k
+Wr2OZ268FfZPyAgHYnrfhmojupPS4c7bT9fQyep3P0sAm6TQxmhLDh/HcsloIn7w1QywGRyesbRw
+CFkRbTnhhTS9Tz3pYs5kHbphHY5oF3HNdKgFPrfpF9ei6dL4LlwvQgNlRB6PhdUBL80CJ0UlY2Oz
+jIAKPusiSluFH+NvwqsI8VuId34ug+B5VOM2dWXR/jY0as0Va5Fpjpn1G+jG2pzr1FQu2OHR5GAh
+6Uw50Yh3H77mYK67fCzQVcHrl0qdOLSZVsz/T3qjRGjAZlIDyFRjewxLNunJl/TGtu1jk1ij7Uzh
+PtF4nfZaVnWJowp/gE+Hr21BXA1nj+wBINHA0eufDHd/Y0/MLK+++i3gPTermGBIfadXUj8NGCGe
+eIj4fd2b29HwMCvfX78QR4JQM9dkDoD1ZFClV17bxRPtxhwEU8DzzcGlLfKJhj8IxkLoww9hqNul
+Md+LwA5kUTLPBBl9irP7Rn3jfftdK1MgrNyomyZUZSI1pisbv0Zn/ru3KD3QZLE17esvHAqCfXAZ
+a2vE+o+ZbomB5XkihtQpb/DYrfjAMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
+ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
+MjAyMwIMClwVCDIzIfrgd31IMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCAnsZK2
+urfBOsEmT/B373kj33DMO/jVIJDURuFeuRRiyDAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjEyMTExMDI4MThaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
+MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
+SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQC3gM7Hc3cB7b+smmW3PRQj2PVEM8YW4sSTiApP52TO
+hmfPxke796QCaE0C62nuS1dFoSxUL437H926/knyMTmAPCEBexdHu/v5Echbyjj7F05iT6ZudeGO
+WNpuvoB/uz12z/DnFK4zPoCeNnH6jZEYw/5IYva3oAyMQL4AdliIhdF0LG9m6cLnBwrgi7h2VmUL
+hEJTfNp9zK1bOpHOXUBYEQ8SRwP3wgpcre23CLoy2PKedLMvoHxR9jUHfyZQeu7RYU0vhFhcbkG/
+k1q3+wmGg7+jJK6kk6d3Khxn7LpBLCo8bnoS1Wl2AzYt+zUrP8+rZLOSxQ7g3sLdCEXNjLFQ
+--0000000000008ffa76066259267d--
