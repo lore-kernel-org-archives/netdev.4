@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965197;
-	b=IK3r2JvcjUp5c5xGkCQUw2FS0qPsTftOahCSdU+EcEFFcrvbqg/ASbKuKbOAiAj/X7rY
-	 sHtViDF9Tv49SGVg8DqFgxuRrDUKbY9Bm8fTsKjSRs/NV3kunkiVvX6+IfI4muq7zI60k
-	 q/rp/LBWPQ3CDtWey5CZMej7c1Vg98Z6i8/AuVkyG0SdYJtVH38oAmKKob27BPvJ7Bkkw
-	 BRHtkTteo5Yp8li/zyBa6IfvPdoYv2T+SIcjQNqcpR29Z0YM1z7nGDfoQwlM9owFvL3AB
-	 gV6mVBesnqeU+tKaIwKfDREQcraADZyPJXPWr6u1lYd1XDM6MPcVqaiG9V0P0bIiN3Q==
+	t=1796965201;
+	b=zowvMj8jp0NnMsHph3jONqtTlKiMCHPxmQ2Y2wq8HYA6m5HqJGkV4pstVkU3p8j1xr9K
+	 bpZ7YdYEQDzkSM5ACHbYMAfX1QI2UY7Zf9EgEhVrxbz3dOa9IPen7tsrSCdISFZO5ZHqU
+	 J/wLiMRJv3qq8k7mU7WmgB/9ylT8b1dNcohi0EX+hxK9G4sbYOFTy2MrROVc4m5vyKSK0
+	 mkgmaCffXsYfsOGmGpnoSxHmEE6W28JvAA6VHwjLiFjg+BtVB0SN56vZcTVowOCNDseer
+	 QXi9sEd9qjGDeX+m5i7eV49fvv/hRUCQYCFJHdUmzdPezTLSkwW2vv9W8DdywR9nh8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965197;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=S28VRXGJZA9D654hNMZsAdJ6O9q8Y63Qi5YgD1Rjjpk=;
-	b=z0RzOW4lf2jj8XheLQX52gnyI/+aYv6YjL04qsB8GMe+T3MxF/l7IndyMwTKc03fsfby
-	 O33fhu4QA0lMO87RMJaj3ytLARJ9zMyuRcQqHK9bcTbTx+F/A3zolYkTXwf941wWpVLbc
-	 C+uoKykjGxsCv1LlXnqnP/uqgw4J1Z3xsEYW3VUM4KZ2PIm6hAdrhH9Q41Pdb1SVwsUun
-	 5xqDQ8g/iaBeDXq22EloTmJ3C+ORUdwRjhrSEomIfF0qS/kfyCkH4jXfBViXcP7Q7f9G2
-	 QZllp12D/NQEOYidKR/tfBDZdxASAbGd26M+RXiiuQBjmp3+bAg/FMlrx4dFd60NYWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965201;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eQuR7/9SpNfU0lRF8R7DNlUGzdTHYmGN2ztRLO0FgME=;
+	b=kwanXbr20wChBNaHfS1aBxrZBIIEBCp+fCQfiSq+twJBUqg1n5WyPUD/riOwczGn6g1F
+	 ibWeWaLEmAtBMd/5GNIDCCNlANnMCJZTQESWWheNWa9sRuy5jNX6t8pJNWjYxIQGFPcaQ
+	 huqwS+PRTOEMybxwIc9JQfxxrNuIWysduCDfrK8QeUab0V8ZZS8cGg0X42/mu+gQ/VJ0B
+	 AlauPJKH7G2kaPPtNOJR81Lyi/Vb58sRdwmUaP/Op1s52lSs1DsrC5lt80sUFtrSU+kGC
+	 SpiQXxDtOt8PDmCmlDfFH2picvSsA94Q4mLwIS09ym3MfoAGX6kRYvCSNseaVXeIj2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfvdTbkc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E211606A325;
-	Fri, 11 Dec 2026 04:59:57 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="PHQh/XCa";
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D372606A331;
+	Fri, 11 Dec 2026 05:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D372606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfvdTbkc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72241F0093B;
-	Fri, 11 Dec 2026 04:59:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965197;
-	bh=S28VRXGJZA9D654hNMZsAdJ6O9q8Y63Qi5YgD1Rjjpk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UfvdTbkcrnDW5xBFI0x47op3UH5WbbWd7bLHWGfH6YVhX2sMlDMnmljSjV7Fq2KCP
-	 HHOnCGqIEdFj7c9Yg5ntnomjQqgFqTIw+7b8w2m+0je2fUdP3TWwmEcub80gHojfm3
-	 Z3EwqPuEokvj2PndfcnMPBoHWotgdgNteg6GCs0dzZw6KQh3eX3zQfJWXFR6Pd5RlL
-	 dCaJLHr38TQwZh3onOkisgrcsUSDXcEF2abmPiITD+9PqY5ysQbMzRujVdbD0RAG3g
-	 EEF5HF6IdjdAv5tJO5zOIFlqhHxSyYK38N6kklPCSwRCFAp5KOl/ynzlo+6bBAfZIH
-	 6/Q4Zv5GBj5WQ==
-Subject: Re: [PATCH net] net: flush exit_rtnl cross-netns unregistrations
- before teardown
-From: netdev-bot+sashiko@kernel.org
-To: jiangjiehua1@huawei.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, kuniyu@google.com,
- zhangchangzhong@huawei.com, yuehaibing@huawei.com,
- linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 04:59:56 +0000
-Message-ID: <179696519635.3148.7373688897985817885@kernel.org>
-In-Reply-To: <20261207135745.8352-1-jiangjiehua1@huawei.com>
-References: <20261207135745.8352-1-jiangjiehua1@huawei.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=PHQh/XCa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=PHQh/XCaFR3UarDqDSHCUb9mVCZtVhOeZRQDX15VsSEnbZ87ib7j01iCSay7p7Ognn+ixkrDAeH/j
+	 0sUwJfXfLFlBAqaRmLqEdXEA8K9J8HASnResCsDix341kWPJVSNQkgtwSkzBqAQ9qYusv3d4DnhQzE
+	 1zMv5vK8ElZOMDkg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b1b834b1a6-beb96;
+	Fri, 11 Dec 2026 12:59:58 +0800 (CST)
+X-RM-TRANSID:2ee16b1b834b1a6-beb96
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1b8337814-a4176;
+	Fri, 11 Dec 2026 12:59:58 +0800 (CST)
+X-RM-TRANSID:2ee76b1b8337814-a4176
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/2] virtio_net: restore the MAC address on resume
+Date: Thu, 10 Dec 2026 20:59:31 -0800
+Message-ID: <20261211045934.3948-2-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,115 +79,144 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Suspend resets the device, which puts its MAC address back to the
+default. virtnet_restore() doesn't send the address set by the user
+again, so the device filters on the wrong one and drops unicast packets
+for the interface.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Since commit 123470748205 ("virtio_net: atomically disable rx mode
+work") this shows up right after resume. Before, a device that comes out
+of reset in promiscuous mode, like QEMU's, hid it until the next rx mode
+update.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Send the address again before the queues are enabled. Move the code that
+does this out of virtnet_set_mac_address() so that both can use it.
 
-- [High] The fix treats flush_workqueue(rtnl_net_wq) in
-  ops_exit_rtnl_list() as a guarantee that every cross-netns unregister…
+Found by code review and reproduced in QEMU without kernel changes:
 
---
+  ip link set eth0 address 02:11:22:33:44:55
+  ip link set eth0 up
+  rtcwake -m freeze -s 3
 
-net: flush exit_rtnl cross-netns unregistrations before teardown
+After resume, unicast ARP requests to the new address got no reply and
+query-rx-filter showed the default MAC. With the fix all are answered.
+Also tested with S3 and hibernation, and with legacy devices with and
+without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
 
-With CONFIG_DEBUG_NET_SMALL_RTNL, geneve and bareudp queue cross-netns
-unregisters from ->exit_rtnl() onto rtnl_net_wq. That work can run after
-the underlay netns has already been torn down. This patch adds
-rtnl_net_flush_workqueue() at the end of ops_exit_rtnl_list(), so the
-work is flushed before ops_exit_list() runs.
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 65 ++++++++++++++++++++++++----------------
+ 1 file changed, 39 insertions(+), 26 deletions(-)
 
-> diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-> index 217021eeab131..a61b4800c0fee 100644
-> --- a/net/core/net_namespace.c
-> +++ b/net/core/net_namespace.c
-> @@ -188,6 +188,7 @@ static void ops_exit_rtnl_list(const struct list_head *ops_list,
->  	unregister_netdevice_many(&dev_kill_list);
->  
->  	rtnl_unlock();
-> +	rtnl_net_flush_workqueue();
-
-[Severity: High]
-Does this flush guarantee that the cross-netns unregisters queued by
-->exit_rtnl() have finished before ops_exit_list() tears down Y?
-
-flush_workqueue() only waits for rtnl_net_work_func(), and that work item
-does not own the devices on X->dev_unreg_head. Any caller of
-rtnl_net_unlock(X) drains the list itself:
-
-net/core/rtnetlink.c:__rtnl_net_unlock() {
-	ASSERT_RTNL();
-
-	unregister_netdevice_many_net(net);
-	mutex_unlock(&net->rtnl_mutex);
-}
-
-One such caller is an unprivileged SIOCGIFCONF in netns X, via
-dev_ifconf() -> rtnl_net_lock(net) / rtnl_net_unlock(net).
-
-Suppose that thread takes RTNL after the rtnl_unlock() above but before
-the work runs. It splices X->dev_unreg_head in
-unregister_netdevice_many_net() and unregisters the bareudp device. It
-then blocks in netdev_run_todo() -> netdev_wait_allrefs_any() with RTNL
-dropped.
-
-The work item then finds nothing to do:
-
-net/core/rtnetlink.c:rtnl_net_work_func() {
-	...
-	if (list_empty(&net->dev_unreg_head))
-		return;
-	...
-}
-
-Even if the work wins the race to the list check, it only does a no-op
-lock/unlock with an empty todo list. Either way, flush_workqueue()
-returns while the device in X is still referenced. An OVS vport is one
-example: it stays in the datapath until dp_notify_work runs under
-ovs_lock().
-
-cleanup_net() then goes on to default_device_exit_batch(), which frees
-Y's loopback, and loopback_dev_free() sets Y->loopback_dev = NULL. The
-wait there only counts devices of the dying netns:
-
-	wait_event(netdev_unregistering_wq, !netns_dev_unreg_pending(net_list));
-
-net_set_todo() counted the bareudp device in X->dev_unreg_pending, so
-nothing waits for it here.
-
-Next, an OVS_PACKET_CMD_EXECUTE with OVS_USERSPACE_ATTR_EGRESS_TUN_PORT
-reaches output_userspace() -> dev_fill_metadata_dst(vport->dev) ->
-bareudp_fill_metadata_dst(). The IPv4 branch there does not check
-bareudp->sk, which bareudp_stop() has already cleared:
-
-	if (!ipv6_mod_enabled() || ip_tunnel_info_af(info) == AF_INET) {
-		struct rtable *rt;
-		__be32 saddr;
-
-		rt = udp_tunnel_dst_lookup(skb, dev, bareudp->net, 0, &saddr,
-
-Can this still reach ip_route_output_key_hash_rcu() with
-Y->loopback_dev == NULL? That is the bareudp case the commit message
-says is fixed.
-
-geneve does not seem to be exposed on this path, because
-geneve_fill_metadata_dst() returns -EIO once dev_close has cleared sock4.
-
-Would it work better to wait for the unregistration itself to finish,
-rather than the work item? One option is a per-netns count of pending
-cross-netns unregisters, waited on via netdev_unregistering_wq like
-netns_dev_unreg_pending().
-
->  }
->  
->  static void ops_exit_list(const struct pernet_operations *ops,
-
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..da6dd52c58ed 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -3667,45 +3667,55 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
+ 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
+ }
+ 
+-static int virtnet_set_mac_address(struct net_device *dev, void *p)
++/* addr must be suitable for DMA */
++static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
+ {
+-	struct virtnet_info *vi = netdev_priv(dev);
+ 	struct virtio_device *vdev = vi->vdev;
+-	int ret;
+-	struct sockaddr *addr;
+ 	struct scatterlist sg;
+ 
+-	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
+-		return -EOPNOTSUPP;
+-
+-	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
+-	if (!addr)
+-		return -ENOMEM;
+-
+-	ret = eth_prepare_mac_addr_change(dev, addr);
+-	if (ret)
+-		goto out;
+-
+ 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
+-		sg_init_one(&sg, addr->sa_data, dev->addr_len);
++		sg_init_one(&sg, addr, ETH_ALEN);
+ 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+ 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+ 			dev_warn(&vdev->dev,
+ 				 "Failed to set mac address by vq command.\n");
+-			ret = -EINVAL;
+-			goto out;
++			return -EINVAL;
+ 		}
+ 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
+ 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
+ 		unsigned int i;
+ 
+ 		/* Naturally, this has an atomicity problem. */
+-		for (i = 0; i < dev->addr_len; i++)
++		for (i = 0; i < ETH_ALEN; i++)
+ 			virtio_cwrite8(vdev,
+ 				       offsetof(struct virtio_net_config, mac) +
+-				       i, addr->sa_data[i]);
++				       i, addr[i]);
+ 	}
+ 
++	return 0;
++}
++
++static int virtnet_set_mac_address(struct net_device *dev, void *p)
++{
++	struct virtnet_info *vi = netdev_priv(dev);
++	int ret;
++	struct sockaddr *addr;
++
++	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
++		return -EOPNOTSUPP;
++
++	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
++	if (!addr)
++		return -ENOMEM;
++
++	ret = eth_prepare_mac_addr_change(dev, addr);
++	if (ret)
++		goto out;
++
++	ret = virtnet_send_mac_address(vi, addr->sa_data);
++	if (ret)
++		goto out;
++
+ 	eth_commit_mac_addr_change(dev, p);
+ 	ret = 0;
+ 
+@@ -5813,13 +5823,16 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtio_device_ready(vdev);
+ 
+-	if (netif_running(vi->dev)) {
+-		rtnl_lock();
++	rtnl_lock();
++
++	/* The reset reverted the MAC address to the device's default. */
++	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++
++	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+-		rtnl_unlock();
+-		if (err)
+-			goto err_destroy_pools;
+-	}
++	rtnl_unlock();
++	if (err)
++		goto err_destroy_pools;
+ 
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207135745.8352-1-jiangjiehua1%40huawei.com
+2.43.0
+
+
+
