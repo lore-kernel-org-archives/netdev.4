@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023256;
-	b=XmCI9t8n/FM9VD2Jv05I9JKOACf6iSMd8xYyLxkr6NdtsNJHw/ykH9WBuw7e9WZrPuR+
-	 xz+hSP6hUJgM5YxPa2UeDS1FkAZSVa7L9jdyG1QiVUd/T5bpzBXo1MFjHNG096ju6tPo2
-	 gDd1ptPd6B8AuUI2QNvauRCBIoVvQAQplhWfBtbohMakCY8qedUIiAL1VR6uUabyq1Cjq
-	 50DlC0OGVDcz7nfGKzxRPLBK3LAMeEa8TaW2Zsy+hVIhxsndegq++DDiF+DTcSfm9Aaxo
-	 mXMQz7hxy1Ls8PH/4LrNZcLmzrZfr2+/GU9B8ReoxLGuu+XMD3qFxESUruPmr2CubGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023256;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DKiPz5fn3U1Uf/WlYRTpfEfa/a+f8i4w19w8s93I3aM=;
-	b=GAoNMEOlMuNsh5iKVixF4TjKbJ2zH5knCU5swIo1o7PoRpIwWa6sm7n5HcKoD8pW9O+I
-	 R6WHSi85WOToJmfZLjUHBPDBh47w2Tv0cbZYmGkBSGHoICiOek1GNCSFlpj1C6EIJlCI1
-	 U3eOlh8RgbemSCSGtg8yQjkLZ2XmrrME91FUmpGH9Jc6ik3KOxwIu5G2GlaEPQYz4xEWa
-	 2BBb3mlUoCXU87vuLJjT/BU7+KxKka7xyPuMtbmeKxJh0DXqmoHuTrROEHsWoNmQehwyt
-	 o2dy7FRj/GdsxKV6bJd66jRUcvGGYo5PHLRhrM17LSTOb6m1zzDly70t+ooSPYVPqVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kp3yIJDT;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797023663;
+	b=tQ0IYnBuMmNmGdSRTDOkgTAPEGk+rnbGh3kjUjTSyZ/VN5Kr7irUbOc4op2DMc+rY/nv
+	 70MLG5aXrXp8fru2Wjpmf/M/QNq7OXZgdRkz5nEKUYwFhDkP/el1HV6Kd7OQh9QG1z59F
+	 PslEzauW7TScr9juGEBNSoBxZ7es4L9WgVCqwOVlyHKVP6AiBDOfQbAtWb2opVRML8etY
+	 6S4S2Jwhwk/o/CFLGaesvzVA021CiXDgSPYol/Bmlua3c+e92wsniGiYYEqFpElKdEF2p
+	 L6LU/PUgvUlWLQc3OXcGUaL+rvX9nD+oNG29umPlA/c7+RC4DxH8Di3csGUfLbWzPIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023663;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LDmAKz+FigqBHSEmY9nyAeciJuHlRty1NaduBk4WW0Y=;
+	b=yCK1EFQbyO/T/3Wfj7E+TspIysINeb/UkPxDIP90c8CiJDuRKeMowlR4iLUH/TWWLIUe
+	 eWxpK510L9OMwTsTU4cTNr/G3bSa9SAxl/ZLaJ9KjBsEKp/3acjZOdFaHkI9IGrcgPDDH
+	 UXBp/PJd6mY0IE7uKTOlBkHah9kDfUXaeDuIwmOXkSDY9lrppKjnYe8ut6JqJgDzBWr2b
+	 go2pvlt/Q1VM++6JVjNm/6hLv3Dg/huaCa31l1sXbNRkmiBEGDdN2IboHxCxmu8B5a+lb
+	 BYfqQna9HX29v1Fkr+oHQ3GrQBLY89eU8UJK/9RN+k+440eIssdtIGiujNQwZlH96LQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcmW6JyA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8208B606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:14:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcmW6JyA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797023663;
+	b=HKvAS3BqaONWzhO90FNlE/mqYDQb8C0AHCZ3/1NariOCZzx1N5ikdvsF6MqDH9eK6lp/
+	 3lJ9B5HhiasoXDJjtlfqMaVf4AbXvm0YzOUn11qSSh6nibSjUty9QDHu/H42nOsUPyIAR
+	 cBipcYizHvqvblpIcHTx1H1Y2xbjGe1xPk9ABSudFwODMgxMC3vgutIGeIDWMR8qTrKY0
+	 IzctE4BeSDAOEnzqCSBblzIV+yOkto6YhxGjhQepb124OBicHI+w0PRToW4VUVlaO4Cqu
+	 +PcVQCVQutgaB+NEEv9S/6ATXqUrOtujodZ24ZhfrHcWVUuvsRTeQNz5SOT+w4UQ5Qw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797023663;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LDmAKz+FigqBHSEmY9nyAeciJuHlRty1NaduBk4WW0Y=;
+	b=vl3c+A8dLQTrh58QqxE1xYYp3ZnnrCn+EZu/YrHnL6LMgc8ASZwd7heKK+y7IiN9KID0
+	 8YwNVcyrHyNmHdaFoxdfAy1ZNT75vkKBgDsrjwzuR8deRFeeXh9A74njDGxhl1SiHc5Oy
+	 yOai3ykYb1uf+L2gfdinUalYkXr9BWU5+D1KN2rIceiBmzcTradsdb0T0/xGiAnakir24
+	 aJTdkfWxvDWZGiTsDjClaV4h+vW92Wn7EyDyRJjAQyogbBR9MEzic8T4Oc/68ibSM8Hqy
+	 niBloAexXKF2w7XNdn39hIOW1jGj5lC+lesqDkX+C2q1ykgLH30Tn+Tjdl0IG+wrJ4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBC6606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBC6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kp3yIJDT
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so984454b3a.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:07:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797023256; x=1797628056; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DKiPz5fn3U1Uf/WlYRTpfEfa/a+f8i4w19w8s93I3aM=;
-        b=kp3yIJDTnftsTOt2lp9YWNwo0f+6UFq6m9llGUyUIMm1WXgnpEr7TmwCo6HxTF3+cx
-         zAWDtpW1AUXypPlIVMVacVGzNVpa+j1XWfC4z6dsvjMqITPUJwjkVKFJsdnhi6LGvqFd
-         /PY58GZvXzEqMYDAMqu82TCgpo0mYCRMQQpAt8vISeoUyoD4dmcL6/XNkSVFILjn5l9N
-         c5/u6xuR3qGXJTI2WVsjbnmPeZru+Vl6PVgKeYBl0fgGULuzFdTORoWOO8pSksvFgP+k
-         IjTacq0fJrnAoRzsUpwgvzQHuSjv5uVMPXvftp40QpbpNvR4Lj1dkGWLIlB/jyiUB5Vg
-         Vbyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797023256; x=1797628056;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DKiPz5fn3U1Uf/WlYRTpfEfa/a+f8i4w19w8s93I3aM=;
-        b=Tn2rUoZl8LRSCjS2H7IshEclDGPwCLO5EFzrUfC2+7vpSB3JaQ0cm1AMlFRTOZujFJ
-         7ykOzV2Doa7SMMCnXkGlgLQeq449BB+SgQEfCL2g0rHwXdRZYPqE+ZegVemNynywTmZP
-         drpNAUNXz0oDO8aRREvhsYNA51JRFkBgtoaAauCUKf9WsQWrd5gKXPUJg8fOT3wxLQhx
-         uOxywlPvXM6LTHITI16TqzjSavjXAAmKoyWb3CT2eHv68LKGTQTq0MOVgYC8CPFH40YE
-         WKf0qOO4M3M4HEDbsauDpqQ7SPqWqpCZqHSxsHRz8zL/YObWCi07fI44Xr5WSIbCnozQ
-         wJZg==
-X-Gm-Message-State: AB4q+uFZ7PHyJFwbAoyU2PLH4pv164FPJQ0YIdRU1S10L7ypex9jpAeW
-	O18L9TwIaUT9k+A/bfcgrt7m2s1xxoeFTpbpHa7ixtNdPQ080BppBFQhix9aSA==
-X-Gm-Gg: AZFdTZcJtrfhZWFV2t6hfG7IBGFNivTWAlr+4alTS8FILhu8ULE+jmrOvXX8BjOCpCf
-	eJHTQfzIljaYnSXy0XNIAmtqOSHt8EFsyi49Qq8hCcAyyigxsHtwsGfBCWAoaOJmweLorvWVU39
-	n/gocwwaafXSSWf9DYytbYkXlfnxUPwrh7HHbD33IJHi0QjVeNfx58hiPHOvpYbyKIMqwk3Qsed
-	lG42GlG5g81c12Nn0Xx+RY5xisbc8rJXmgR8EGmKSOjbYQukKlxcISOSxqakfHUP1IIriSEkiXw
-	XTxs4scNiJweMQoC6kKWnbrlNjQK/2ddpXnG6APHK4yaebH3iby+IGjDyjBIe0KSJ6WqMkPyPRn
-	tT3n9EKvET+vSi0Iz8QQ8/SxTPqdd9RAVEjwzZJ87pKppVctnI/ETUDp5jHiOXfdaXmFM1DFyju
-	KoRT0IglcMcKP3CW1IurYX8eL8jw+DiWD6MitQ+Q3LRqqa6iqBWKQaj5b5JRkQZBrxEwXyr1VMt
-	ybYz6rz85VlOsaIiVSPAxovPY8Cal3tC8y/GeWFNVQYsJU4jJmfr021/un3RZCL0H0/pZOHoPFZ
-	gpanVaxtnXLt6C/eqEYGga5WE3nIpJM/E1qxoxNQKa7Wflp1qok6QM7V
-X-Received: by 2002:a17:90b:564f:b0:3ab:f2a9:cacd with SMTP id 98e67ed59e1d1-3b8ba810a26mr3446781a91.49.1797023255627;
-        Fri, 11 Dec 2026 13:07:35 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90bc98bsm3611964a91.0.2026.12.11.13.07.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:07:35 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Zhangfei Gao <zhangfei.gao@linaro.org>,
-	Dongpo Li <lidongpo@hisilicon.com>
-Subject: [PATCH net 2/2] net: hix5hd2_gmac: release TX SG buffers when using SG
-Date: Sat, 12 Dec 2026 05:07:14 +0800
-Message-ID: <20261211210717.1412649-3-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211210717.1412649-1-mmyangfl@gmail.com>
-References: <20261211210717.1412649-1-mmyangfl@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 20F5D1F01562;
+	Fri, 11 Dec 2026 21:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797023663;
+	bh=LDmAKz+FigqBHSEmY9nyAeciJuHlRty1NaduBk4WW0Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NcmW6JyA8kuxV3W7rkQY2oBqhudX8kjCclnxjAfTgikpRTjimWTMbKu7Kh2bCHF8C
+	 memfSzWSkPX8zxH+N+es7SZ/g4OSGlgOksrQdEcM2sfnm/rqNZWGowIOWH/V/MhvS8
+	 s0GOYJBokKYs6Q8YqN2tmozgFHLI0xsKsEguftAUSlPIoLgXjTjoDsLFlZ4VxbxUTx
+	 clpXRuqBkRuBPF7uWgm2SJaVqY9YGT4/5Elblr45f1JibEyXZTm1sgywmjOZisNkl7
+	 LdFfMoKe41TIpkYnfSO5P4RskFESvYFzuMipDPSNGJuJ+yTLD18uIbleh+kOvEMHS/
+	 2Lsw65KlYGPJA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A0B1752AA4;
+	Fri, 11 Dec 2026 21:14:21 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,42 +79,375 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-gro-tc-meta-v2-1-f658c62d6606@certik.com>
+X-B4-Tracking: v=1; b=H4sIAMhkHGsC/yWMQQrCMBBFr1Jm7UASikavIi6SdGxHNJGZKELp3
+ U10+R7/vxWUhEnhNKwg9Gblkhu43QBpCXkm5KkxOOP21lmLsxSsCR9UA3rj/cGPwYz+CO3xFLr
+ y51c7Q6YKl7/UV7xRqr3TZzEoYZSQ09KVUp5qKXfsHrbtC29sWtmUAAAA
+X-Change-ID: 20261211-gro-tc-meta-8088784a0489
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 11 Dec 2026 20:46:00 +0000
+Subject: [PATCH net v2] net: gro: preserve TC CT and MRU metadata
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, jhs@mojatatu.com, 
+ jiri@resnulli.us
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797022920; l=13039;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=oa1hTNo79W/U6WgWP6ps+XGuJI+TUqJ2hK4BnBnPpXQ=;
+ b=UQzeloWyLW8xyk2CQevWectZWY/fWjdKFKCLFErrxJM/42KInj89IO3dR+lauZRdXn+QSoKxP
+ kfo0VGKipm7CgYPERQhFg5V8AAv4xtRIyIcHSj4+KhUNOBmDrzakjYP
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-TX scatter-gather feature was added before, but left the release path in
-hix5hd2_free_dma_desc_rings() untouched, causing SG buffers being
-released in a wrong way.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Fix it by mirroring hix5hd2_xmit_reclaim().
+GRO and traffic control share skb->cb. The change that added
+qdisc_skb_cb.pkt_segs placed tc_skb_cb.mru at bytes 38-39, where GRO
+stores inner_network_offset. It also moved the post_ct bits into byte
+30, where GRO stores flow and checksum flags. The CT bits already
+overlapped GRO state before that change; MRU also overlapped GRO's
+checksum at bytes 34-35 on the older layout.
 
-Fixes: e5222b1c3f21 ("net: hix5hd2_gmac: add tx scatter-gather feature")
-Signed-off-by: David Yang <mmyangfl@gmail.com>
+An encapsulated packet can leave GRO with a nonzero inner offset. If
+it reaches a root qdisc without a TC miniq reset, a mirred redirect
+can treat that offset as a fragment MRU while act_ct is registered.
+This drops encapsulated traffic. A burst can emit skb_warn_bad_offload
+and panic with panic_on_warn=1. A chain miss after an earlier CT NAT
+pass can export inherited NAT bits even when its classifier runs no CT
+action. TCP's tx.delivered byte can also appear as post_ct at a root
+flower qdisc before a CT action.
+
+Move GRO's network offsets into the old proto/pad space, its flags to
+bytes 40-43, and proto to bytes 44-45. Reserve bytes 28-31 and 36-39
+for TC metadata. Keep the leading GRO union 16 bytes on 32-bit builds
+and assert the offsets and TC non-overlap at build time. GRO normal,
+held and elided paths then leave valid TC status, zone and MRU
+untouched, without adding stores at the stack handoff.
+
+Preserving byte 30 also preserves NAT result bits across a redirect
+through another device's GRO. A later non-NAT ct action must not
+inherit NAT history from a previous classifier invocation. Clear the
+SNAT and DNAT results at the start of each miniq pass, alongside
+post_ct and MRU, and when ct clear discards conntrack state. Keep NAT
+results set earlier in the same classifier invocation, including
+across goto chains.
+
+A RED mark qevent can return its skb to a child qdisc. Mark the start
+of each classifier invocation without clearing incoming CT metadata,
+so a qevent with no CT action preserves that status for its child.
+The first CT action in the invocation clears inherited post_ct and
+NAT results; later CT actions retain results from the same invocation.
+Export CT fields on a chain miss only when that invocation executed CT,
+while preserving the existing MRU export.
+
+TCP-owned data may occupy post_ct's control-block byte even after GRO.
+Record whether CT produced the control-block status in a separate skb
+header bit. Flower and chain-miss exports require that bit before using
+post_ct, NAT results or zone. New packets start with it clear, skb copies
+retain it, and a new miniq pass or CT clear resets it.
+
+Kernels with the pre-b2a38f6df9da layout, including 6.12.y, need a
+separate fix for the MRU/checksum overlap introduced by 386f0cffae46.
+This GRO relocation applies to the post-b2a38f6df9da layout only.
+
+An unprivileged user with a user namespace can construct the veth and
+qdisc chain that triggers the packet loss when act_ct is registered.
+A reproducer is available on request.
+
+Fixes: b2a38f6df9da ("net_sched: make room for (struct qdisc_skb_cb)->pkt_segs")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Changes in v2:
+- Record that the older MRU/checksum alias needs a layout-specific fix.
+- Preserve CT status through RED mark qevents with no CT action, while
+  clearing inherited status at the first CT action in each classifier call.
+- Suppress inherited CT and NAT fields on a no-CT goto-chain miss without
+  changing the MRU export or the skb status seen by a RED child.
+- Validate CT status outside skb->cb so TCP's tx.delivered byte cannot
+  create a false root flower match.
+- Check every written GRO range directly against CT flags, zone and MRU.
+- The changes above follow the Sashiko AI review of v1.
 
-diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
-index 46386a0954a2..0d4701d1e173 100644
---- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
-+++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
-@@ -816,9 +816,14 @@ static void hix5hd2_free_dma_desc_rings(struct hix5hd2_priv *priv)
- 		if (skb == NULL)
- 			continue;
+Tested on net 035e85510185 base and v2 x86_64 KVM images. The RED
+no-CT goto miss exported DNAT on base and zero CT/NAT fields on v2.
+The TCP root flower case counted 45 false tracked/invalid packets on
+base and zero on v2. The MRU panic control warned on base and completed
+without a warning on v2. MRU, CT, NAT, RED qevent and RED child
+reproducers passed on both images; v2 preserved same-pass SNAT. Both
+images passed 110 flower and nine RED TDC cases and rejected private
+root CT binding. W=1 touched-object builds passed on x86_64 and v2
+i386; compiled probes measured both historical GRO/TC layouts.
+
+v1: https://lore.kernel.org/r/20261209-gro-tc-meta-v1-1-06e53a77c4ae@certik.com
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ include/linux/skbuff.h    |  1 +
+ include/net/gro.h         | 32 +++++++++++++++++++-------------
+ include/net/sch_generic.h |  9 ++++++---
+ net/core/dev.c            |  3 +++
+ net/core/gro.c            | 35 +++++++++++++++++++++++++++++++++++
+ net/sched/act_ct.c        | 12 ++++++++++++
+ net/sched/cls_api.c       | 13 +++++++++----
+ net/sched/cls_flower.c    |  4 ++--
+ 8 files changed, 87 insertions(+), 22 deletions(-)
+
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index cf6a8e64b..6083d4f96 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -1039,6 +1039,7 @@ struct sk_buff {
+ #endif
+ 	__u8			unreadable:1;
+ 	__u8			tc_depth:2;
++	__u8			tc_ct_valid:1;
+ #if defined(CONFIG_NET_SCHED) || defined(CONFIG_NET_XGRESS)
+ 	__u16			tc_index;	/* traffic control index */
+ #endif
+diff --git a/include/net/gro.h b/include/net/gro.h
+index 7a19d4486..89e971d41 100644
+--- a/include/net/gro.h
++++ b/include/net/gro.h
+@@ -31,6 +31,8 @@ struct napi_gro_cb {
+ 			/* jiffies when first packet was created/queued */
+ 			unsigned long age;
+ 		};
++
++		u8 prefix[16];
+ 	};
  
--		desc = priv->tx_bq.desc + i;
--		addr = le32_to_cpu(desc->buff_addr);
--		dma_unmap_single(priv->dev, addr, skb->len, DMA_TO_DEVICE);
-+		if (skb_shinfo(skb)->nr_frags) {
-+			hix5hd2_clean_sg_desc(priv, skb, i);
-+		} else {
-+			desc = priv->tx_bq.desc + i;
-+			addr = le32_to_cpu(desc->buff_addr);
-+			dma_unmap_single(priv->dev, addr, skb->len,
-+					 DMA_TO_DEVICE);
-+		}
- 		dev_kfree_skb_any(skb);
- 		priv->tx_skb[i] = NULL;
+ 	/* This indicates where we are processing relative to skb->data. */
+@@ -42,10 +44,21 @@ struct napi_gro_cb {
+ 	/* Number of segments aggregated. */
+ 	u16	count;
+ 
+-	/* Used in ipv6_gro_receive() and foo-over-udp and esp-in-udp */
+-	u16	proto;
++	/* L3 offsets */
++	union {
++		struct {
++			u16 network_offset;
++			u16 inner_network_offset;
++		};
++		u16 network_offsets[2];
++	};
+ 
+-	u16	pad;
++	u32	pad0;
++
++	/* used to support CHECKSUM_COMPLETE for tunneling protocols */
++	__wsum	csum;
++
++	u32	pad1;
+ 
+ /* Used in napi_gro_cb::free */
+ #define NAPI_GRO_FREE             1
+@@ -84,17 +97,10 @@ struct napi_gro_cb {
+ 		u8	is_flist:1;
+ 	);
+ 
+-	/* used to support CHECKSUM_COMPLETE for tunneling protocols */
+-	__wsum	csum;
++	/* Used in ipv6_gro_receive() and foo-over-udp and esp-in-udp */
++	u16	proto;
+ 
+-	/* L3 offsets */
+-	union {
+-		struct {
+-			u16 network_offset;
+-			u16 inner_network_offset;
+-		};
+-		u16 network_offsets[2];
+-	};
++	u16	pad;
+ };
+ 
+ #define NAPI_GRO_CB(skb) ((struct napi_gro_cb *)(skb)->cb)
+diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
+index 1acaadb3e..f5ff9684a 100644
+--- a/include/net/sch_generic.h
++++ b/include/net/sch_generic.h
+@@ -460,9 +460,12 @@ struct qdisc_skb_cb {
+ 	unsigned char		data[QDISC_CB_PRIV_LEN];
+ 
+ 	u16			slave_dev_queue_mapping;
+-	u8			post_ct:1;
+-	u8			post_ct_snat:1;
+-	u8			post_ct_dnat:1;
++	struct_group(ct_flags,
++		u8	post_ct:1;
++		u8	post_ct_snat:1;
++		u8	post_ct_dnat:1;
++		u8	post_ct_seen:1;
++	);
+ };
+ 
+ typedef void tcf_chain_head_change_t(struct tcf_proto *tp_head, void *priv);
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 4697b8197..262d09417 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4630,6 +4630,9 @@ static int tc_run(struct tcx_entry *entry, struct sk_buff *skb,
+ 
+ 	tc_skb_cb(skb)->mru = 0;
+ 	qdisc_skb_cb(skb)->post_ct = false;
++	qdisc_skb_cb(skb)->post_ct_snat = false;
++	qdisc_skb_cb(skb)->post_ct_dnat = false;
++	skb->tc_ct_valid = false;
+ 	tcf_set_drop_reason(skb, *drop_reason);
+ 
+ 	mini_qdisc_bstats_cpu_update(miniq, skb);
+diff --git a/net/core/gro.c b/net/core/gro.c
+index 1241b23d6..1f9c5cb2b 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -1,12 +1,20 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ #include <net/psp.h>
+ #include <net/gro.h>
++#include <net/sch_generic.h>
+ #include <net/dst_metadata.h>
+ #include <net/busy_poll.h>
+ #include <trace/events/net.h>
+ #include <linux/skbuff_ref.h>
+ 
+ #define MAX_GRO_SKBS 8
++#define GRO_TC_OVERLAP(gro_field, tc_field) \
++	BUILD_BUG_ON(offsetof(struct napi_gro_cb, gro_field) < \
++		     offsetof(struct tc_skb_cb, tc_field) + \
++		     sizeof_field(struct tc_skb_cb, tc_field) && \
++		     offsetof(struct tc_skb_cb, tc_field) < \
++		     offsetof(struct napi_gro_cb, gro_field) + \
++		     sizeof_field(struct napi_gro_cb, gro_field))
+ 
+ static DEFINE_SPINLOCK(offload_lock);
+ 
+@@ -283,6 +291,33 @@ static void gro_complete(struct gro_node *gro, struct sk_buff *skb)
+ 	int err = -ENOENT;
+ 
+ 	BUILD_BUG_ON(sizeof(struct napi_gro_cb) > sizeof(skb->cb));
++	BUILD_BUG_ON(offsetof(struct napi_gro_cb, network_offsets) != 24);
++	BUILD_BUG_ON(offsetof(struct napi_gro_cb, zeroed) != 40);
++	BUILD_BUG_ON(offsetof(struct napi_gro_cb, proto) != 44);
++	GRO_TC_OVERLAP(prefix, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(data_offset, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(flush, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(count, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(network_offsets, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(csum, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(zeroed, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(proto, qdisc_cb.ct_flags);
++	GRO_TC_OVERLAP(prefix, zone);
++	GRO_TC_OVERLAP(data_offset, zone);
++	GRO_TC_OVERLAP(flush, zone);
++	GRO_TC_OVERLAP(count, zone);
++	GRO_TC_OVERLAP(network_offsets, zone);
++	GRO_TC_OVERLAP(csum, zone);
++	GRO_TC_OVERLAP(zeroed, zone);
++	GRO_TC_OVERLAP(proto, zone);
++	GRO_TC_OVERLAP(prefix, mru);
++	GRO_TC_OVERLAP(data_offset, mru);
++	GRO_TC_OVERLAP(flush, mru);
++	GRO_TC_OVERLAP(count, mru);
++	GRO_TC_OVERLAP(network_offsets, mru);
++	GRO_TC_OVERLAP(csum, mru);
++	GRO_TC_OVERLAP(zeroed, mru);
++	GRO_TC_OVERLAP(proto, mru);
+ 
+ 	if (NAPI_GRO_CB(skb)->count == 1) {
+ 		skb_shinfo(skb)->gso_size = 0;
+diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+index 7602733d7..e8cdad541 100644
+--- a/net/sched/act_ct.c
++++ b/net/sched/act_ct.c
+@@ -1003,8 +1003,19 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+ 	tcf_lastuse_update(&c->tcf_tm);
+ 	tcf_action_update_bstats(&c->common, skb);
+ 
++	if (!qdisc_skb_cb(skb)->post_ct_seen) {
++		qdisc_skb_cb(skb)->post_ct = false;
++		qdisc_skb_cb(skb)->post_ct_snat = false;
++		qdisc_skb_cb(skb)->post_ct_dnat = false;
++		qdisc_skb_cb(skb)->post_ct_seen = true;
++		skb->tc_ct_valid = false;
++	}
++
+ 	if (clear) {
+ 		qdisc_skb_cb(skb)->post_ct = false;
++		qdisc_skb_cb(skb)->post_ct_snat = false;
++		qdisc_skb_cb(skb)->post_ct_dnat = false;
++		skb->tc_ct_valid = false;
+ 		ct = nf_ct_get(skb, &ctinfo);
+ 		if (ct) {
+ 			nf_reset_ct(skb);
+@@ -1144,6 +1155,7 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+ 	skb_push_rcsum(skb, nh_ofs);
+ 
+ 	qdisc_skb_cb(skb)->post_ct = true;
++	skb->tc_ct_valid = true;
+ 	tc_skb_cb(skb)->zone = p->zone;
+ out_clear:
+ 	if (defrag)
+diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
+index bd0d635fe..50cfe746c 100644
+--- a/net/sched/cls_api.c
++++ b/net/sched/cls_api.c
+@@ -1825,6 +1825,7 @@ int tcf_classify(struct sk_buff *skb,
+ #if !IS_ENABLED(CONFIG_NET_TC_SKB_EXT)
+ 	u32 last_executed_chain = 0;
+ 
++	qdisc_skb_cb(skb)->post_ct_seen = false;
+ 	return __tcf_classify(skb, tp, tp, res, compat_mode, NULL, 0,
+ 			      &last_executed_chain);
+ #else
+@@ -1835,6 +1836,7 @@ int tcf_classify(struct sk_buff *skb,
+ 	int act_index = 0;
+ 	int ret;
+ 
++	qdisc_skb_cb(skb)->post_ct_seen = false;
+ 	if (block) {
+ 		ext = skb_ext_find(skb, TC_SKB_EXT);
+ 
+@@ -1887,10 +1889,13 @@ int tcf_classify(struct sk_buff *skb,
+ 			}
+ 			ext->chain = last_executed_chain;
+ 			ext->mru = cb->mru;
+-			ext->post_ct = qdisc_skb_cb(skb)->post_ct;
+-			ext->post_ct_snat = qdisc_skb_cb(skb)->post_ct_snat;
+-			ext->post_ct_dnat = qdisc_skb_cb(skb)->post_ct_dnat;
+-			ext->zone = cb->zone;
++			ext->post_ct = qdisc_skb_cb(skb)->post_ct_seen &&
++				skb->tc_ct_valid && qdisc_skb_cb(skb)->post_ct;
++			ext->post_ct_snat = ext->post_ct &&
++				qdisc_skb_cb(skb)->post_ct_snat;
++			ext->post_ct_dnat = ext->post_ct &&
++				qdisc_skb_cb(skb)->post_ct_dnat;
++			ext->zone = ext->post_ct ? cb->zone : 0;
+ 		}
  	}
--- 
-2.53.0
+ 
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 23eba4a00..f7a2eff75 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -322,8 +322,8 @@ TC_INDIRECT_SCOPE int fl_classify(struct sk_buff *skb,
+ 				  struct tcf_result *res)
+ {
+ 	struct cls_fl_head *head = rcu_dereference_bh(tp->root);
+-	bool post_ct = qdisc_skb_cb(skb)->post_ct;
+-	u16 zone = tc_skb_cb(skb)->zone;
++	bool post_ct = skb->tc_ct_valid && qdisc_skb_cb(skb)->post_ct;
++	u16 zone = post_ct ? tc_skb_cb(skb)->zone : 0;
+ 	struct fl_flow_key skb_key;
+ 	struct fl_flow_mask *mask;
+ 	struct cls_fl_filter *f;
 
