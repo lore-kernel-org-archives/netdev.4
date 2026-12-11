@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952601;
-	b=CskvudnRmjP4VyJJ2jf0iHL5kf4mM6+L/uibe48QMRZ8Boi76UdK7eIYLDL8GMZLRZxx
-	 NUxMEfNHdf33i0Dejh09/UdqoKNj07xktwyUxxfsTXtxP8gyDlb5o7cmFfDnyPovGZ3Hv
-	 iYZltFE/zXJ+MRSswiiS2aYSkbh5WD8kDxabSZtJXM8RsOtWoYRZMvAYFzkDDUt7Q5Cbk
-	 ZnObfW5S9ZCz4Rv20aPViF5ptSFzqzJZQavDae0U85PBbca7LwEe3slazQN/fbUKRDRsm
-	 3u0Pl1vxtojsK4Rdha+URioY3KTYBd4TKPnMCqc2Rvlq6P8TAJbejdf9X6IYTOG4mkw==
+	t=1796952992;
+	b=RmQd6utTsxRcc6KF1AEoVbrpEB4M6pGU+eyRqY34JKJQZbCWb165QDwgjP7QSoMaPQ4S
+	 wjhOC7/grHhKqAya6owY1cg05xzxsnNlDU9e+UScEcRzcRLoWSZVLZCqxXWAut5G6xczO
+	 iKGzreEEWZf9QFe13FtNCviEaxir8VDwddfLgNF0yHoVlHm3tkbeAAlFtm/YjArp53w/a
+	 uz/qkK4Y5bkGqreiJQgslhohb7QzVMJ5bc33hQ5UGTu4hQQ46VRYQcORY/4t4wrLj3iwU
+	 h6a0Q38Ti5FWwfTFL8ebHVLJNAWfQg38YQJCvZ0LKSpM1/QcuZlzPX9bLrolSsFXPVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952992;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=u4nKHKRBuw7n1pRCKjSOeGAzqGyxwDrbXOskY6mqGaE=;
-	b=IN9mXbTz4ROnH4QjJ0E64/lPDBpUIl+yzyiiTW4xlMX8hSwKuEDAEjmRPzbm/Cyc7tiv
-	 rUs++MLocq4NDaH4Zc+Wvi/wtBeNxSke4mewINdYNABjMmx8Nu27YzoStn1FV021b4aAY
-	 7WNr1mcbHFDFRHLMySPd6FQ+gJEAyAGtj5FWsUYUOivwwlsPjIReZjKrkyDleqBAisOWS
-	 6pe2HvMuum/9u7Hepj07+Bkk3lG0estoFdnJIaFiFNl/qF8jFUuvAeTAz3FyqW5P77erd
-	 SlI1a4Okl6d93rOwU/V1+WtUfMFS45I+D+wrIJmqK0HyUFEdottWAloOEcJV3mBu+ig==
+	bh=urGr6Kfiw+Wi1iChNHLvmmnS3As91ydZogW8sL6SQQo=;
+	b=HZqwRwMiKndgpDmpcg15FoF0ajALhRtDzDDjdV0tv9FqpCzDPREGbkc9ZMtQWL44wElz
+	 bSlrjQvexwCMAsLBi0vSYfYN/yOABVaUPsSvz3FZIuHtXUWauqnR6GPdCRCnJm87srTtI
+	 U1TFTLScN8m5TUey/FIQKqG8EuHjGku0vhhgrlxkfs3R+EQOjl0RVkfGV4Gs1VZ873zxX
+	 8TYRL6izpEIUqssODzRIWnf2coaSIimsf9sDZhrK7AIm6a3rvMGcbM6tNkuPWIJO9rthW
+	 xAt4ZEXHf7PhT7t8QLuMwTzHc9fVnvj4bTbHsd2rZ7YKB4qLPNj1Y1shegafKzdHI9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+NZ02eS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaREHZgy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5776F606A329;
-	Fri, 11 Dec 2026 01:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CB8606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+NZ02eS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D5A1F0093B;
-	Fri, 11 Dec 2026 01:29:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaREHZgy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A07E1F0093B;
+	Fri, 11 Dec 2026 01:36:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952601;
-	bh=u4nKHKRBuw7n1pRCKjSOeGAzqGyxwDrbXOskY6mqGaE=;
+	s=k20260515; t=1796952992;
+	bh=urGr6Kfiw+Wi1iChNHLvmmnS3As91ydZogW8sL6SQQo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C+NZ02eSf1C49w9+gE5Yol5Ak+BnRKMXTjFcy4ocM6gibFwVXE9npxKV6omomY8Dm
-	 eUC81Q5grNeFdMeDriXVp5yXP4C/5EF0dbYJSNTHB7Wr8gtFCo08MW72SEUjXdTeex
-	 1zFIj/S8jz7zgThALyLHOdqWNCpwtRk0MBSJWkUmvhTzTEviDvUYUP0c15gNxm8He4
-	 bdVPDSnCCTCg5/bThVNjCkO/AjqbAPcmKflNgrLMOItdvibsAN2vFviB0WRD4bvhTt
-	 XxPQbyvUu2sIoapZQbq9XgDeh7AGsLewUiFz9Ww7edC68rvpBwLeUnQiXSqPc8Jk14
-	 Ekwd8e8ADLflQ==
-Subject: Re: [PATCH net-next 1/2] net: do not skip addresses when the dumped
- device is gone
+	b=AaREHZgyukgFU2Ig5PaBhYqbC5aIlEFZbz3LYbDd6aDpavJ/nOgkclR4Ilzt5/I7t
+	 E1CEz2i5WbrP6p6nUrrGzXX/Kc9m1HFmjksu7jtGgKPIRVKYU60wwt6IR1pAXYfxpC
+	 qhmYjZJwAXmYqobMHNSsOQGx4t4jPdfGinfRjpJm6RWEb2d+P3c7v6Ue0sG+IL2I3n
+	 oHiL7HACMn1P5EapNoKFL6AK0HBbXnGZydj5NMfVvl4s0jPG2SoqhPqz3Ig6McTFst
+	 nL9stzShmkA2imFdfLfnsfUMHGK3Kb2NqoYm+/zVnV+avqI4fZ5PepUatxd2KQFwmw
+	 CAX1CPJsN+0YQ==
+Subject: Re: [PATCH net] net: mctp: propagate local route creation errors
 From: netdev-bot+sashiko@kernel.org
-To: yuyanghuang@google.com
-Cc: davem@davemloft.net, dsahern@kernel.org, edumazet@kernel.org,
- idosch@nvidia.com, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, willemb@google.com, linux-kselftest@vger.kernel.org,
- netdev@vger.kernel.org
-Date: Fri, 11 Dec 2026 01:29:59 +0000
-Message-ID: <179695259953.3148.10266089508851948200@kernel.org>
-In-Reply-To: <20261209072757.564319-2-yuyanghuang@google.com>
-References: <20261209072757.564319-2-yuyanghuang@google.com>
+To: rlaguswns901@gmail.com
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org
+Date: Fri, 11 Dec 2026 01:36:31 +0000
+Message-ID: <179695299108.3148.2984185692272088350@kernel.org>
+In-Reply-To: <20261210010713.56011-1-rlaguswns901@gmail.com>
+References: <20261210010713.56011-1-rlaguswns901@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,7 +66,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,127 +74,152 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new reset in inet_dump_addr() and inet6_dump_addr()
-  decides whether the device has changed by comparing ifindex values…
-- [Low] The commit fixes a user-visible loss of entries in RTM_GETADDR
-  and RTM_GETMULTICAST dumps (IPv4 and IPv6) and in IPv6 RTM_GETANYCAST…
+- [Medium] The patch makes mctp_rtm_newaddr() (net/mctp/device.c) return
+  errors from mctp_route_add_local(), but it still counts -EEXIST as…
+- [Medium] mctp: local route published before device address in
+  mctp_rtm_newaddr()
 
 --
 
-net: do not skip addresses when the dumped device is gone
+net: mctp: propagate local route creation errors
 
-inet_dump_addr() and inet6_dump_addr() resume dumps from ctx->ifindex and
-ctx->ip_idx. If the device the dump stopped at is unregistered, the
-leftover ip_idx used to be applied to the next device. This patch resets
-ctx->ip_idx when the loop reaches a device whose ifindex differs from the
-one saved at the start of the round.
+This commit moves the mctp_route_add_local() call in mctp_rtm_newaddr()
+so it runs before the new address is published. Errors other than
+-EEXIST are now returned to the caller. Before this, a route allocation
+failure still left the address in place with a success return.
 
-Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
-
-> Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
-> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
-
-[Severity: Low]
-This patch fixes entries that go missing from RTM_GETADDR,
-RTM_GETMULTICAST and RTM_GETANYCAST dumps, but it has no Fixes: tag.
-
-The per-device reset of the index was removed when these loops were
-converted to for_each_netdev_dump():
-
-  cdb2f80f1c10 ("inet: use xa_array iterator to implement inet_dump_ifaddr()")
-  9cc4cc329d30 ("ipv6: use xa_array iterator to implement inet6_dump_addr()")
-
-Both commits deleted this reset:
-
-	if (h > s_h || idx > s_idx)
-		s_ip_idx = 0;
-
-Could Fixes: tags for these two commits be added? Stable trees that carry
-them (v6.9 and later) would then pick up this fix.
-
-[ ... ]
-
-> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-> index 0c4f0a0ad4517..28870650f928d 100644
-> --- a/net/ipv6/addrconf.c
-> +++ b/net/ipv6/addrconf.c
-
-[ ... ]
-
-> @@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
->  	}
+> diff --git a/net/mctp/device.c b/net/mctp/device.c
+> index 9f76ff092559a..c55ba5a3ee7b5 100644
+> --- a/net/mctp/device.c
+> +++ b/net/mctp/device.c
+> @@ -229,6 +229,12 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
+>  	tmp_addrs[mdev->num_addrs] = addr->s_addr;
 >  
->  	cb->seq = inet6_base_seq(tgt_net);
-> +	s_ifindex = ctx->ifindex;
->  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
-> +		/* The device the dump stopped at is gone, do not
-> +		 * skip entries of the next one.
-> +		 */
-> +		if (dev->ifindex != s_ifindex)
-> +			ctx->ip_idx = 0;
+> +	rc = mctp_route_add_local(mdev, addr->s_addr);
+> +	if (rc && rc != -EEXIST) {
+> +		kfree(tmp_addrs);
+> +		return rc;
+> +	}
+> +
 
 [Severity: Medium]
-Does comparing only ifindex values catch every case where the device has
-changed? The commit message says:
+Moving the route creation ahead of the addrs update seems to open a
+window where the new RTN_LOCAL route is visible but the device has no
+address yet. Is that intended?
 
-  When the loop reaches a device other than the one the dump stopped at,
-  reset ctx->ip_idx.
+mctp_route_add_local() calls mctp_route_add(), which runs list_add_rcu()
+on net->mctp.routes straight away. Lockless readers can see the route
+from that point on. mdev->num_addrs and mdev->addrs are only updated
+later, under mdev->addrs_lock.
 
-Here is a sequence where a different device sits at the same index. A
-round ends partway through device A at ifindex K, with ctx->ip_idx = M.
-Before the next recvmsg(), A is unregistered, and unlist_netdevice()
-frees slot K right away:
+Before this patch the order was the other way round, so any reader that
+found the local route also found the backing address.
 
-net/core/dev.c:unlist_netdevice() {
-    ...
-	xa_erase(&net->dev_by_index, dev->ifindex);
-    ...
+When this is the first EID on the device (mdev->num_addrs == 0), a
+concurrent mctp_sendmsg() to that EID can race with it, since it does
+not hold RTNL:
+
+mctp_sendmsg()
+  mctp_route_lookup()
+    matches the new RTN_LOCAL route
+    mctp_dev_saddr(rt->dev) sees num_addrs == 0, returns MCTP_ADDR_NULL
+    depth == 0, so the NULL saddr is not rejected
+    mctp_dst_from_route() sets dst->saddr = 0
+  mctp_local_output()
+    mctp_alloc_local_tag(..., dst->saddr, ...) -> key->local_addr = 0
+    hdr->src = 0
+    mctp_dst_input()
+
+The looped-back message then carries source EID 0, which causes three
+problems:
+
+- Sockets bound to a specific peer will not match it in
+  mctp_lookup_bind_details().
+- A wildcard listener sees a source of 0 and cannot reply to it.
+- A reply sent to the real EID fails mctp_key_match() against
+  key->local_addr == 0, so the tag key lingers until the expiry timer
+  fires.
+
+The window is narrow and needs CAP_NET_ADMIN plus a concurrent sender.
+Still, this ordering is new with this patch.
+
+Could the route be allocated up front, so -ENOMEM can still be returned
+before anything is published, and only linked into net->mctp.routes
+after the address has been added under mdev->addrs_lock? That would
+likely mean splitting mctp_route_add_local() into separate alloc and
+insert steps. A failure at insert time would then need to unwind the
+address again. How would you prefer to handle that?
+
+[Severity: Medium]
+Is it safe to count -EEXIST as success here? It seems to assume that
+-EEXIST means a usable local route for this EID already exists.
+
+mctp_route_add() returns -EEXIST whenever mctp_rt_compare_exact() finds
+a match. That comparison ignores rt->type and rt->dev:
+
+net/mctp/route.c:mctp_rt_compare_exact() {
+	...
+	return mctp_route_netid(rt1) == mctp_route_netid(rt2) &&
+		rt1->min == rt2->min &&
+		rt1->max == rt2->max;
 }
 
-A new device B can then take index K. One way is "ip link add ... index
-K", which goes through dev_index_reserve():
+The memchr() check earlier in mctp_rtm_newaddr() already rejects
+addresses that this mdev has. So when -EEXIST shows up here, the
+matching route belongs to something else.
 
-	err = xa_insert(&net->dev_by_index, ifindex, NULL, GFP_KERNEL);
+Take an admin who has added an RTN_UNICAST route for exactly EID X with
+RTM_NEWROUTE (dst X, dst_len 0). A later RTM_NEWADDR for X on any device
+in that net would go through this path:
 
-Another way is moving a device that already has ifindex K into the netns.
+mctp_rtm_newaddr()
+  mctp_route_add_local()
+    mctp_route_add()
+      mctp_rt_compare_exact() matches the unicast route
+      return -EEXIST
 
-In the next round xa_find() returns B at K. Because dev->ifindex ==
-s_ifindex, ctx->ip_idx stays at M. in6_dump_addrs() then skips the first
-M entries of B, which is the same loss this patch fixes. The new check in
-inet_dump_addr() in net/ipv4/devinet.c behaves the same way.
+X is then added to mdev->addrs and the call returns 0, but no RTN_LOCAL
+route is created. Would packets to the host's own EID then resolve to
+the unicast route and get forwarded out a link instead of delivered
+locally? That looks like the case the commit message describes:
 
-The IPv4 dumps and IPv6 RTM_GETADDR still get NLM_F_DUMP_INTR from the
-dev_base_seq change.
+  "RTM_NEWADDR can report success and leave an EID without a local
+  route"
 
-IPv6 RTM_GETMULTICAST and RTM_GETANYCAST are different. The
-MULTICAST_ADDR and ANYCAST_ADDR loops in in6_dump_addrs() never call
-nl_dump_check_consistent():
+A second case involves two devices, A and B, in the same net. A already
+has X and owns the local route for it. RTM_NEWADDR for X on B passes the
+per-device memchr() check, gets -EEXIST and adds X to B with no local
+route of its own.
 
-	case MULTICAST_ADDR:
-		...
-			if (ip_idx < *s_ip_idx)
-				continue;
-			err = inet6_fill_ifmcaddr(skb, ifmca, fillargs);
-			if (err < 0)
-				break;
-		}
+A later RTM_DELADDR for X on B calls mctp_route_remove_local(). That
+match does not check rt->dev:
 
-As a result, cb->prev_seq stays 0 and nothing sets NLM_F_DUMP_INTR. Is the
-silent loss described in the commit message still reachable this way,
-through ifindex reuse?
+net/mctp/route.c:mctp_route_remove() {
+	...
+		if (mctp_route_netid(rt) == netid &&
+		    rt->min == daddr_start && rt->max == daddr_end &&
+		    rt->type == type) {
+			list_del_rcu(&rt->list);
+			...
+			mctp_route_release(rt);
+	...
+}
 
-dev_mc_dump(), which this patch says it mirrors, uses the same ifindex
-test. However, it calls nl_dump_check_consistent() at the end of every
-round, so the same case is at least flagged there.
+Can this free A's local route while A still lists X in its addrs?
+Incoming packets to X on A would then fail the route lookup in
+mctp_pkttype_receive() and be dropped. A later RTM_DELADDR on A would
+get -ENOENT, which mctp_rtm_deladdr() ignores.
 
-Would it make sense to also add nl_dump_check_consistent() calls to the
-IPv6 MULTICAST_ADDR and ANYCAST_ADDR loops, or an end-of-round check like
-the one in dev_mc_dump()? The reused-ifindex case would then set
-NLM_F_DUMP_INTR.
+Would it make sense to fail RTM_NEWADDR when the colliding route is not
+an RTN_LOCAL route for this mdev, rather than accepting every -EEXIST?
+Route removal may also need to check ownership.
 
->  		idev = __in6_dev_get(dev);
->  		if (!idev)
->  			continue;
+>  	/* Lock to write */
+>  	spin_lock_irqsave(&mdev->addrs_lock, flags);
+>  	mdev->num_addrs++;
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209072757.564319-1-yuyanghuang%40google.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210010713.56011-1-rlaguswns901%40gmail.com
