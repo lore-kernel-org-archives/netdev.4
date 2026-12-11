@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.78
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008538;
-	b=JNZYk1oMKDdj9oPERWi29cjol3xnr6qZnI0nioo5U9mWohqRdTNT8DxDVYdlFukzf0Rb
-	 juAmh+uThNieyShGRAk4E1/eWgQY+Rv8OX+z2NejPd3dNZmAVm6wuZcgiX4DsMScaWUgs
-	 9eGKISaQKpKUdrARe0p+ubgUY8PhhdkjF/LzZBvSPsJ0nS19UpV4hw6RqVqDfFVrGN+Iu
-	 ebB11Fs8TmSzMeDWY3TN9jfdVmf7lP7G3A1cCUSwzP3nnyQOjSc2UqnOnBvcfN8GhxGGY
-	 qDMSKoa+AfJaPyJR43bx68YymaatNrfyjOaLNicSwjWrd5dUnWhOiMhpjU/QWe3IN9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008538;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=zResOt6j5uz2Igymc9wDIxEfeIwDIXQSGDQ5na/IdPw=;
-	b=JnzUspbWUs4KWvy/gk7L+vTjTPVvVdCoombwTQSiisIdgL7omTELvHkRj4YCMdA7mkR8
-	 IWEYeUj7FRvvLQcG4HjCe78aX/dCNGi+yxfqRd4QfcGuWayrki68evXwWLkqLN46k4A+p
-	 SrdAeqiCDTj5aRpSSeemyhLtR5xyAyXfFWJIx3IZXVDgVdS9p0zgbUP+9CiopSjBf2Uh+
-	 Rn0rPP1LEEmmJKqFBkZiZkObqSg9nAoaq5mFw8F25BLJtB415+NqXiTe5Lrg7WzFZXeX+
-	 AG/WA+25DGGYoLas9gn573M/1q4M2QZON16RhFlC31YEOpYMNvBEKkXr09OWzZm3FjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=KC4uN993;
-	arc=none smtp.remote-ip=217.72.192.78
-Received: from mout.web.de (mout.web.de [217.72.192.78])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797008806;
+	b=lBliIYXHuJUHFkAJtjp/HoYU6R+bBXuas0mGM0doZaksaxnuzOp9Gedv/N9IUkqtTRs/
+	 Mc0PgHS8fu/T7IQE3Zze9I2OUtWH6a8LrBm+3fA0SPZ54NGpjrl/2ZJZ7cXjJ0tAUVd2P
+	 JloPgofRAmuFIfA5s3/APESeprUzMPm7+cj/1WeDlNfBwNef1vjHWvhw7eqaKZEq10aej
+	 N/yUHshHmdLdRHQJp9XlfoKx6pl7EWD88KX+nlQ1V/0MOergSlM7aQjYTTtY/13WOOfYG
+	 a51oa+OOlZDbwsEe+VpZT9HgdM+E0wmwq4kglMA+tGMwltUivFOS1DskZD0tksVJtIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008806;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d5av3iapS4gb4A9op/x/ZhUjkWshRiEgbD5j05zcQNo=;
+	b=WPKB1FyeNTbiCszgkE6os4C+/NlnDJdGKYid216Zph3iRgqDaqCsvN/Z+q0GziuxgRNi
+	 3zXiKX7GVuQ3CZW7FbP3I6ghGF3xdJh+2Os5ZNYuBkE2pvyn2zJj/YhMJyX2psbPpnsOU
+	 ztXQWG0CR3Z64t43CKV7DJQ41572FHcZNZdx0Dj3uCrN4eEn65ruFiteO24yuPdFsic4j
+	 xRLya18vz2GbzU1wvVuqBL0SyEK7sjQOJ7z6ZVFquf5K3qnkjFVS7e7R1Nw6ArSQlTfHw
+	 +3ea61mZjgGUh6AXRQ2jDKevG0V1IzxP/lReeCiLSrukTqf6+OPb+hjWR3h3FDcQVHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvCL9LrW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97691606A68E
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:02:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97691606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCA0606AEAC;
+	Fri, 11 Dec 2026 17:06:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=KC4uN993
-DKIM2-Signature:  i=1; m=1; t=1797008535;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:ZBThUWPB35cpXYGf7SYl9dX/60o6
-   XXA9ojJfEH4VfbdZ+whW8W50LjcvTj9EmOJkUlfbKQZdW5H6nu7ADUawumq4sQeH8Cp1aebvuxx
-   Fvr2MNc7JRL7iZ2M4il8SrtMsQgBM47N0Ncg1ijDECCNvqO9ifNFsdMaD+81FOslSkEfZarEZva
-   z2XDc2fUQ17L2HA/P/+kkUhcC5FR08VwHsygT/FT4FxxR+ArZZKq06kjucKa0DKnvYSmgbZKxHG
-   fRxFPAWNkFR2F/9HADdu9l7HHocEzoJ+pvP1wG0w2s3k7tm37dheiUstqWdUedcGMHVg+tb0RJp
-   STfrlqIji6KNDg==;
-Message-Instance:  m=1;
- h=sha256:
-   XDI6/1LTygtPu1yciC8dm8S8pNzGBKEvyrR0DncaXts=:
-   zResOt6j5uz2Igymc9wDIxEfeIwDIXQSGDQ5na/IdPw=,
-  sha512:
-   ekF4wzuokIVpoHTM+Xy247yV92stJkBnpowuQArBGS/L/VV7QNLvZ/NSAkccWHM3q33zndef+f7ycV61r1Vg3Q==:
-   vrzs1WE7u0iuZfntzxryDtf4NlxJeYpGRuZ5CtAcUIaHqhotEyDoOEzZ8JVa+onSy1HF/rSr3GM3eaT7eTmK8g==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797008485; x=1797613285; i=markus.elfring@web.de;
-	bh=zResOt6j5uz2Igymc9wDIxEfeIwDIXQSGDQ5na/IdPw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=KC4uN993apfovk7mpmANk6uYLtG7FI0Y+QM5awLPTiAJqU7VD+IbKACFrNRumg3v
-	 FkUbxoOYG19VIJfzXhWOfWPz4NWpIiBfQ0j8a2xRNBg/f7O7qbdnB7zhNZuD8f9mE
-	 ozstEr93YbhOmSdizrTIBPRDST9KaIhC5PklDMuzjvjQr20r9oziVx9vkWjyAuRLf
-	 lZmnTkepUoOnw8tr9TGquXf8OsohzwmiLPKesT3sXRS2+IT8Kf8bZtl+UUVVpNUfi
-	 jgk+I/DVdqOvfr2Y7YcNthOsCT2vAsYZ1x3ieeZsNMUpRXXtar5+RIgJuGKUKDc0X
-	 o30H1h3hNSC6UKbZgA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1Mfc4g-1y4oBB0Nc8-00fwwR; Fri, 11
- Dec 2026 18:01:25 +0100
-Message-ID: <b7cb6261-3aee-4449-8756-79775ed712cb@web.de>
-Date: Fri, 11 Dec 2026 18:00:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvCL9LrW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797008806;
+	b=lh3D65/1ZvWMg2a0yw3oAIttsK9pySDuLlQ85cZ+qtnyyFdSRe2WKGaYYgLTYNe7QosY
+	 NGfIEglVqGyj7W0tRDaljdg7AxDhg9M18rlurc5mcPH4KcoTW7/CjGBUyo6wnPn7tVb3n
+	 eYtslLnjpNb9NL5dxCRVWYHmrmYTX66ai+qCw2Mi+SHN3/edawsIO19JlWPd/sZCkCqAy
+	 yjF8ufMG8ZWedNaKBcWc1PRWPV9OKk5/HJrcnXRGMX8JfsbKJXk2SxtyR6Mw0dDMbQ5He
+	 ak/J/0R2Xrr24Q+w7Xgade8/tqZKWCIQRWcqrX8hbjYItx3Mv2FR8ZbKPC+KjkkVHNw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797008806;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d5av3iapS4gb4A9op/x/ZhUjkWshRiEgbD5j05zcQNo=;
+	b=gsTYJcAsd8Iqjw2/Nh26ZaGdEj6QXrDsQlkfU99PSDW28/DriymHi5+4d0Yy4LXLqJRi
+	 3AxcYytGvHOOnXwnMi3O+oY20OlyRKh4SfRT9J46ryIZ4SD9008G1+DxbOCCe7mSV9Lzn
+	 IZeS/DIZs27SLA9otOgO+PjaBr5N3RPnfPyJvGpyCqej2nnALi6D8jRFMp4aEIMbzhlJF
+	 7L7q8ExPrUclTgs9kMZQjKXzOodoQ7hrwcJ/Av45+Og8+7ablDH273b4vbswKHy1a8LqZ
+	 SsvbEoWHvyVjoaWvWLkgt5PjsbgpSGLc/p1/hKvMl7Xb9D86jR2scNARcDQKTfbVSEg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D601F1F01562;
+	Fri, 11 Dec 2026 17:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008806;
+	bh=d5av3iapS4gb4A9op/x/ZhUjkWshRiEgbD5j05zcQNo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RvCL9LrWR2W+/S6EQqDta1W9LpHxqZooYgEgrpTwSV+xLitaofj7puBpYL8yHYRR1
+	 8yKFwdx91bDji1LlypuCCligBJjhd9w6Xl2IMl1OLVwqeWC6J7EOqgv8tdWFCFsLPj
+	 E/JTGxmTEWvSSrOoT2ChzJkmgmr+ArRRdQT0ebOjrJIqtRPO1eqSnlv/+2Mvr32kvF
+	 IddnfM5tonfgykK4+QgjvBlxtkEEbDU6tntRnbYddlZ4hYi7JXHt1243SiO9gr8bB1
+	 eFgv0y6eX58t3CKrc54UlQwKIlYU5bC0aiJ1PW1cOWrtY73tkMRiOTBt+CH6gg7D0U
+	 NFPMMN4PmRu4w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 66F2D52919;
+	Fri, 11 Dec 2026 17:06:45 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,144 +79,157 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Fil Dunsky <filipp.dunsky@gmail.com>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>,
- Conor Dooley <conor+dt@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Russell King <linux@armlinux.org.uk>
-Cc: LKML <linux-kernel@vger.kernel.org>, Willem de Bruijn <willemb@google.com>
-References: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
-Subject: Re: [PATCH net-next v9 2/3] net: mdio: Add Cortina CS7542 bus
- controller
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ud9qYKzBuhBGYkFKfgj6lqNZCnbuRU2SMSimZL0eWr0W8fHA03e
- TbyMDrpT+z2T5EHdxvEqXElvOvIWifJPkbV9XOR+4dcAuwL6Tr5d/8kygNeQe2NP/50nV2V
- LxGIDPMVuxBuzHyeDcmuPSPj+HZCMfy40ghHiYk3u/aX9qfW32/OAsS9miZ/mrecOUxmuy3
- Wv3chNrawy1zueO/Jy0RA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:/HNyocHjwZM=;2LFjKPlPLwd6Iibh4pomh4466HV
- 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
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFUsHGsC/yWMywrCMBBFf6XM2oE01GD9FXGRx2giMimZtAil/
+ 26iy3O49+wgVBIJXIcdCm1JUuYG02kAHy0/CVNoDFppM+pxxLRsBkuNoaDLKwekizpro808Twr
+ abSn0SJ9f8gZMFe5/Kat7ka891mfOCqErln3sSohDzfmN3cNxfAGphOXdmQAAAA==
+X-Change-ID: 20261211-ipv6-rthdr-bound-e80526269940
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 11 Dec 2026 17:00:05 +0000
+Subject: [PATCH net v4] ipv6: bound routing header recursion
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, david.lebrun@uclouvain.be, alex.aring@gmail.com, 
+ andrea.mayer@uniroma2.it, rostedt@goodmis.org, bigeasy@linutronix.de, 
+ clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797008470; l=5173;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=XhWKApLeuofyIJLRm4aiHRbUCYDgB6ZP/2+zXSSsc4I=;
+ b=MSKpLrkIdpDpjTHxZSL2Rafo7eHPrgCi2b3hgaI/eY3GYjj+WwCW3/qmYGabY3qelGsTtStf3
+ 1spYHqeGh84Ak7o7sFhOP31sOgq4eqZqS+yX26jZb/TpkOHYiI8On/O
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-=E2=80=A6
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
-> @@ -0,0 +1,221 @@
-=E2=80=A6
-> +module_platform_driver(cs75xx_mdio_driver);
-> +
-> +MODULE_DESCRIPTION("Cortina CS75xx MDIO bus driver");
-> +MODULE_LICENSE("GPL");
+From: Dickson Wu <dickson.wu@certik.com>
 
-How do you think about to add any calls of the macro =E2=80=9CMODULE_AUTHO=
-R=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/module.h#L2=
-33-L236
+The SRH and RPL receivers call dst_input() after looking up each next
+segment. RTM_NEWROUTE RTN_ANYCAST and SIOCADDRT RTN_LOCAL or RTN_ANYCAST
+routes can select ip6_input() without setting RTF_LOCAL or RTF_ANYCAST,
+leaving a non-loopback, non-VRF dst device. Proxy NDP can also re-enter
+ip6_input() from ip6_forward() before decrementing Hop Limit. A
+127-segment routing header can overflow the kernel stack on these paths,
+including when CONFIG_NET_VRF is disabled.
 
-Regards,
-Markus
+Seg6local End routes enter lwtunnel_input(), which already uses
+dev_xmit_recursion() to bound nesting. Alternating End and VRF-local
+segments followed by VRF-local segments can stack a separate routing
+header counter on top of that limit.
+
+Bound every non-loopback dst_input() handoff from the SRH and RPL
+receivers with the existing dev_xmit_recursion() budget. It is per-CPU
+in normal softirq processing and per-task on PREEMPT_RT. Keep
+dst_input() so LOCAL_IN still sees each processed segment. Account for
+limit drops as input discards and report RECURSION_LIMIT.
+
+A reproducer is available on request.
+
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v4:
+- Cover non-loopback SRH/RPL route and proxy re-entry, as found by the
+  Sashiko automated review of v2 and confirmed against v3.
+- Share dev_xmit_recursion() with seg6local input and remove the task_struct
+  field, as the Sashiko automated review suggested.
+- v3: https://lore.kernel.org/r/20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com
+
+Changes in v3:
+- Read dst->input with READ_ONCE(), as noted by the AI reviewer.
+- Correct peer reachability to require the matching sysctl on all and
+  the VRF master, as noted by the AI reviewer.
+- v2: https://lore.kernel.org/r/20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com
+
+Changes in v2:
+- Keep dst_input() for VRF-local segments, preserving the per-segment
+  LOCAL_IN DROP and NFQUEUE behavior Andrea Mayer reported.
+- Bound nested VRF-local re-entry with a per-task depth, so preemption
+  cannot charge one task for another task's packet.
+- Use a limit of four under CONFIG_KASAN and eight otherwise, following
+  the transmit recursion limit's KASAN stack-budget precedent.
+- Remove v1's CHECKSUM_COMPLETE change: this patch does not decrement
+  Hop Limit on the VRF-local path.
+- v1: https://lore.kernel.org/r/20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com
+
+Andrea's RPL checksum series is now in net. It moves the RPL
+segments_left update to the decompressed header and updates skb->csum
+in the IFF_LOOPBACK Hop Limit block; its second patch unclones the skb
+before editing it. This patch retains those changes and replaces only
+the non-loopback dst_input(skb) call after that block. No RPL checksum
+hunk is dropped. Net-next commit 47f89dfc930b updates the SRH
+IFF_LOOPBACK Hop Limit checksum; this patch leaves that block untouched.
+
+Tested: W=1 normal and PREEMPT_RT bzImage builds completed without
+warnings. KVM base and v3 guests panicked on all eight 127-segment
+non-VRF route/proxy SRH/RPL cases; v4 normal and PREEMPT_RT guests
+survived them with RECURSION_LIMIT drops. Base panicked on the mixed
+seg6local/VRF-local chain, while v3 and v4 survived with drops.
+With CONFIG_NET_VRF=n, base and v3 panicked on 127-segment netlink
+anycast SRH and RPL; v4 survived both with RECURSION_LIMIT drops.
+Plain SRH and seg6local End forwarding delivered packets on both v4
+configs. Earlier local/veth SRH, RPL, LOCAL_IN DROP and NFQUEUE
+probes passed on v4. Final v4 guest logs have no KASAN, BUG or WARNING.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ net/ipv6/exthdrs.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 843f78d2c6..2c3516f9a1 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+ 			   (__be32 *)addr);
+ }
+ 
++static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
++				 struct inet6_dev *idev)
++{
++	if (dev_xmit_recursion()) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
++		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
++		return;
++	}
++
++	dev_xmit_recursion_inc();
++	dst_input(skb);
++	dev_xmit_recursion_dec();
++}
++
+ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ {
+ 	struct inet6_skb_parm *opt = IP6CB(skb);
+@@ -473,7 +487,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+@@ -639,7 +653,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+-- 
+2.43.0
+
+
