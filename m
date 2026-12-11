@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797012066;
-	b=05WUKPwa9yaZ8NjH7QIDh1JCZLNbmrcUDC8QPBMtWR9q7f8OeU8+E4u6tj+/Rc8KGAkl
-	 6izhn96/f3LD5bsZlsjsEYGka+aReZ+uET4zL/8YqvHnYZyPOv/wUoFA2VUgConnjEdOv
-	 25dJRipAGLyky37W9VGJL8Lzfts9FyJrFRUcY4/ofrEMucgbHGcfvRTlf3aHtKItsfOhs
-	 SnzfreetyESmlzmdosFlPzyXzeG77uFCukbvtv+6qMwCGdGgPr8jX6NWVkrceMLb9kmuO
-	 QaW43gEpTn5rKea7Nr9hJnrPV89k2iTxrbwoo+ohZZ0pY8zaEozz9Yg3STJLrd0Q+Dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012066;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=8r/+Jrn8E9sCdI+cMCTiasR7yO1Vs8aK4Y37u/CjkSo=;
-	b=vq+4lm5aNMafbUwhWqY3wzy6JQ82Y0DBn6GOdUR8fQGdwyJhdxbfPEowBTS8xE9ZJLRk
-	 BykvKIvTwDk9s66T8/y0DQ2jZE9nXmzzN893+9Vwh5rPqpb9eAZXR0hc3b14DRdBTZ0mJ
-	 v4uWmHi6ol7OzYVpXWLlLL6fykVGnAka1k5xKB48yDfaIAeUw0A3wEShEULSDwAmX439V
-	 fTBam5gggPgd92CfRzsbfxsw/8Pq4DLL+LxvT00jfnAmTdh7nSWpEeW2tmQgsFRaYIXsH
-	 BCgYhvrNcaMEgAlx3gDK2yq5OcyU2AdHAyOn/VWnYWe4Y9fQlBTlmvQIXD+0jzxRzAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRbF2MMj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA027606A31A;
-	Fri, 11 Dec 2026 18:01:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRbF2MMj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797012066;
-	b=kJoge92P5usRZmDXy6iC0ovpmZjwGqgp/1mFhnVlkOCtNzFJ+2B/IYH8RgihnRV7eSnD
-	 nz51eygQpDZp6bNij1GiDgvTbJ5k2/Dl4zPEDzoFx/MuhVxaYdayMkMJ1YSGiN1fPCITK
-	 f+jopS24FfxYpuJ42CWAcNFY2dBPKeo1ZF0nqdKYepzjhHnoQf95XelDheU2yLpkSUGKc
-	 ccKJJsY7UBYfrNvdudPbI3CviyuOj4zS4VEdgJR3gn2X12e0MQ9HcHZATxUr9Pa9wE+LS
-	 ON0nTqEfxb0uNoiXE46cAZdpmnWp46H4N9HBJ8GGThl2TMlDinMCA9zrfhhphqSPYzA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797012066;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=8r/+Jrn8E9sCdI+cMCTiasR7yO1Vs8aK4Y37u/CjkSo=;
-	b=qmq6sfvBwHWcCtQZsmHEwmkIX5LuTPp7loU0LMoszafUE5/TnSqgj6hcx3JGS6SWDAri
-	 aieaASf7/M52H9+jWtVLA6gSQkzAUwsR4AFvN+m/xy5bu3ybxo76YNyevk3p37lhOwfoe
-	 2PQHT76KNpYvumiM1VCY3ATq6diyQib+dbO3dd+9NVdnWr77J/hMJiu8TxhNMKWB/+Xo3
-	 izxjB/2XbjhjKcN/T1/YoYItBQ0Ed7abbocvGCgTR4+1yIjdnVU95MDnruGyz5saEyjKv
-	 4Ae92V6wbaD7T5cAYK0UgcJkOyGwN7xnhxP3zZ/iCpcfENRuUps6epGGc7lIPM9+WBw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797012856;
+	b=eXFTqMQiEkkmLJtDGWS57dbIs8rPaHdXlO3QxNACy6yXprFi0rxvhnOTppN/57mPwJXd
+	 aybMQLU6Eh4dJHZUB4B+Pl7Qb0l/38CGxH0ZZzlHtJaugmgjzXju6TF74I+hSURuotVh7
+	 SCz6os4rC8hhRIvI7b4AFqgd1OkHvagoLPRc2XUggUWA3SseuFccYcEwaxMSJw8LG/08K
+	 qT4bllhN7wWgiY13GKTuS5TufairG92WAOOtN2FrN+4aFykUVtFvA/A8pAgS0e9PqF/BO
+	 RbtblpA8VdPEZTnqR63lBh/cNE9axgB9i5rwGyQSCQkyLRaRKYSdC45n1IDmj+34zJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012856;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=2svht0P9iAvspRtYcc3x2PRpUg39LsdZuPCxkgiBsn8=;
+	b=T4lCKa1QgC+cBkyZLBQ4lTbNHQV7Mc6eC5dlU45itBCE9WHE5cKpzZr3LfozNo8O2B8Q
+	 kqGHOTOpAqJm6xkH+QQ85hoVGBdlCtoLxN7uXQk5WNGa4GMalw7O0OVHW/JL7wtq7CT6d
+	 j3H4N8FsUz1N4Jd9NmiUg2r4rTyVki7dBgORlLVyoQF1FjNCrMl5repYzfDl0quB1TrMH
+	 0KcoUrn5O72UsPLhKlBzv1MZKvRqzuKLjP7eOzqIjO4DGO4URBY6k731N4OlmcYnuOOZu
+	 1Zk19l6cDYIfqIXhQ+uln78wVLtQTGix49aYKHdDlKJyq/2JSCb0kI3ceNCMOYTc9bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=AQ2W2LsY;
+	arc=none smtp.remote-ip=220.197.31.9
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDA5D1F01563;
-	Fri, 11 Dec 2026 18:01:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012066;
-	bh=8r/+Jrn8E9sCdI+cMCTiasR7yO1Vs8aK4Y37u/CjkSo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TRbF2MMjIGB/i3fhl1J6UgfuVxOphbfAqj8KG+O3FiawUNWcBOeP6RYgFKIYyv/w2
-	 HJFAAxGNysB5EFkW9mf/iJh0n2OlyTLGs7x07CCA+BRMWkmKz05QtVr3GIKUThBXjr
-	 xKIbRKGQ+4m0mBDDweEMyUtXuKhN1ttuIByIs4qplsiiyIPZiFJgYgP4dcAeTz9Vx8
-	 5542GbVnUPUAYrga6NPw3CwVdgTwo7Gj8ugme3UiG1YlTYpqB5Y/jDTQn/OrFSrnH/
-	 GFVS3d8wFTP9Vmsp2k8W5huHZWz7L5bSGtTUBqCnfJS8qk8yYZ6HQ59hXIzAr44YZZ
-	 +LJ3tu3eYJzVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CE4552965;
-	Fri, 11 Dec 2026 18:01:05 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 17:55:57 +0000
-Subject: [PATCH 6.6.y] net: restrict SO_RESERVE_MEM to TCP sockets and cap
- max value
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACD760A2604
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 18:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BACD760A2604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=AQ2W2LsY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=2s
+	vht0P9iAvspRtYcc3x2PRpUg39LsdZuPCxkgiBsn8=; b=AQ2W2LsY3BjUhEOfJP
+	4AJ/CvNXVKSy7sneQLU6RBz4pD9BedkedWQkfmbIwcR/e+Ul4V85jKSO+f87DW5V
+	cyIMe2LoGEd+jrVgSPgpklvn2toDfU6/BIRrRLBEY1haKzHsh8Wl79eaKsPGnTw5
+	W2GvjFSNS8/TmWVltZ5oJNHJw=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXv8NHPRxrzZBREw--.50129S2;
+	Sat, 12 Dec 2026 02:13:27 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Kirill Tkhai <tkhai@ya.ru>,
+	netdev@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH net] ipv6: ip6mr: hold lock_sock() when setting SOCK_RCU_FREE in ip6mr_sk_init()
+Date: Sat, 12 Dec 2026 02:13:24 +0800
+Message-Id: <20261211181324.246742-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,119 +67,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-sockmem-66-v1-1-44a48d4470fc@certik.com>
-X-B4-Tracking: v=1; b=H4sIACw5HGsC/0WNQQ7CMAwEv1L5jAsJwkh8BXFIHEMDNKnigkBV/
- 04DB4472p2dQKVEUTg0ExR5Ro05LcGsGuDOpYtgDEsGu7FkrDGomW+99EiEZJnDjp3f2y0sg6H
- IOb6+siNQS+0bTj+sD38VHquoFr1TQV9c4q4ilRTGnO9Y+fp/APP8AZ0AgOugAAAA
-X-Change-ID: 20261211-sockmem-66-62ccd5cab723
-To: stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, 
- netdev@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011757; l=3705;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=DH4UokGOpcMRA5LECtmRjyjc7PDcMke03lx4PiY05no=;
- b=6rXc3I/qaF7NfXjr8B8IEYr3+zb0uLNWp1cKp1uBC6bXY5RbOBEyk1aWfYum2K1vlspvB0bxM
- RAcOaPUU8E3D/9l3r1yIsa5KC9ec98DlvJNx2SfiBVuldGBawBrwiil
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXv8NHPRxrzZBREw--.50129S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw4xGw1rXFW5try8tr4ruFg_yoW5JryDpr
+	ZIkFWqga18A34UWwn3WFW8ur1DGw1FkrW3Cr48urs7Cw15KrWSqF1IkrZrtFn0kFW3Zw17
+	Zry8Ka18uaykuaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEK9aDUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqgdCyWscPUczXQAA3F
 
-From: Eric Dumazet <edumazet@google.com>
+Updates to sk->sk_flags via sock_set_flag() / sock_reset_flag() use
+non-atomic __set_bit() / __clear_bit() operations and must be serialized
+under lock_sock(sk).
 
-commit 37e02c42a00be692c06343e11779aadc45f45971 upstream.
+Currently, ipv6_setsockopt() dispatches ip6_mroute_setsockopt(MRT6_INIT)
+before acquiring lock_sock(sk), and ip6mr_sk_init() calls
+sock_set_flag(sk, SOCK_RCU_FREE) under rtnl_lock() and mrt_lock without
+holding lock_sock(sk). Although raw_hash_sk() already sets SOCK_RCU_FREE
+at socket creation since commit 0daf07e527095 ("raw: convert raw sockets
+to RCU"), the unlocked __set_bit() in ip6mr_sk_init() still performs a
+non-atomic read-modify-write on sk->sk_flags. Concurrent setsockopt()
+calls that hold lock_sock(sk) (such as SO_TIMESTAMPNS, which sets
+SOCK_RCVTSTAMPNS and SOCK_TIMESTAMP after calling net_enable_timestamp())
+can therefore have their newly set sk_flags bits overwritten, losing
+socket timestamp flags and leaving netstamp_needed_key imbalanced when
+__sk_destruct() later skips net_disable_timestamp().
 
-Commit 2bb2f5fb21b0 ("net: add new socket option SO_RESERVE_MEM") and
-commit d00c8ee31729 ("net: fix possible NULL deref in sock_reserve_memory")
-only checked sk_has_account(sk), which is true for both TCP and UDP
-sockets.
+Set SOCK_RCU_FREE under lock_sock(sk) before acquiring rtnl_lock().
 
-However, SO_RESERVE_MEM and sk_unused_reserved_mem() are currently only
-supported by TCP:
-- On UDP sockets, sk->sk_forward_alloc is protected by
-  sk->sk_receive_queue.lock, whereas sock_reserve_memory() and
-  sock_release_reserved_memory() only acquire lock_sock(sk). Concurrent
-  UDP packet reception/release and setsockopt(SO_RESERVE_MEM) corrupt
-  sk_forward_alloc and memcg accounting.
-- udp_rmem_release() reclaims excess sk_forward_alloc without
-  accounting for sk_unused_reserved_mem(sk).
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified before and after the fix
+in QEMU on mainline v7.4-rc6 (concurrent MRT6_INIT and SO_TIMESTAMPNS
+reproduced lost SOCK_RCVTSTAMPNS and SOCK_TIMESTAMP bits within 8
+iterations before the fix vs 0 losses in 16,384 iterations after).
 
-Restrict sock_reserve_memory() to TCP sockets (sk_is_tcp(sk)) for now.
-Supporting SO_RESERVE_MEM for UDP (acquiring sk_receive_queue.lock and
-honoring sk_unused_reserved_mem() in udp_rmem_release()) can be done in
-a future net-next series if needed.
-
-In addition, reject val > SZ_1G with -EINVAL in
-sk_setsockopt(SO_RESERVE_MEM). Without an upper bound, values near
-INT_MAX cause sk_mem_pages(delta) and (pages << PAGE_SHIFT) to overflow
-32-bit signed int, corrupting sk->sk_forward_alloc and
-sk->sk_reserved_mem. Using a page-aligned cap (SZ_1G) ensures that the
-page-rounded sk->sk_reserved_mem reported by getsockopt(SO_RESERVE_MEM)
-can always be passed back to setsockopt(SO_RESERVE_MEM).
-
-Fixes: 2bb2f5fb21b0 ("net: add new socket option SO_RESERVE_MEM")
-Reported-by: Cai Xinchen <caixinchen1@huawei.com>
-Closes: https://lore.kernel.org/netdev/5a88421d-10ef-4fca-9acb-85a27a3c1173@huawei.com/
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Wei Wang <weiwan@google.com>
-Link: https://patch.msgid.link/20260925135244.3715196-2-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.6.y: retain the branch socket memcg checks ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: a366e300ae9f ("ip6mr: remove synchronize_rcu() in favor of SOCK_RCU_FREE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
 ---
-6.6.y has no mem_cgroup_sk_enabled() yet, so the existing
-mem_cgroup_sockets_enabled and sk->sk_memcg checks stay in place and
-only sk_has_account() becomes sk_is_tcp(). The range check is
-upstream's.
+ net/ipv6/ip6mr.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Tested on v6.6.164: x86_64 allmodconfig W=1 build of net/core/sock.o,
-base vs patched, no new warnings. Under QEMU/KVM the upstream
-so_reserve_mem cases ran on both kernels: the patched kernel rejects
-SO_RESERVE_MEM on UDP, UNIX stream and raw ICMP sockets and caps the
-reservation, and the TCP cases (cgroup limit, accepted child,
-reservation kept after traffic) pass on base and patched alike.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- net/core/sock.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 0aab349934fd..c6fc3484fa70 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -1022,7 +1022,7 @@ static int sock_reserve_memory(struct sock *sk, int bytes)
- 	bool charged;
- 	int pages;
+diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
+index b7ae220d6b21..8a03f321c97b 100644
+--- a/net/ipv6/ip6mr.c
++++ b/net/ipv6/ip6mr.c
+@@ -1628,6 +1628,10 @@ static int ip6mr_sk_init(struct sock *sk)
+ 	struct mr_table *mrt;
+ 	int err = 0;
  
--	if (!mem_cgroup_sockets_enabled || !sk->sk_memcg || !sk_has_account(sk))
-+	if (!mem_cgroup_sockets_enabled || !sk->sk_memcg || !sk_is_tcp(sk))
- 		return -EOPNOTSUPP;
- 
- 	if (!bytes)
-@@ -1529,7 +1529,7 @@ int sk_setsockopt(struct sock *sk, int level, int optname,
- 	{
- 		int delta;
- 
--		if (val < 0) {
-+		if (val < 0 || val > SZ_1G) {
- 			ret = -EINVAL;
- 			break;
- 		}
-
----
-base-commit: 5988c32aec6c8c13172e7cbec889a6f68e1baf6c
-change-id: 20261211-sockmem-66-62ccd5cab723
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
++	lock_sock(sk);
++	sock_set_flag(sk, SOCK_RCU_FREE);
++	release_sock(sk);
++
+ 	rtnl_lock();
+ 	mrt = __ip6mr_get_table(net,
+ 				raw6_sk(sk)->ip6mr_table ? : RT6_TABLE_DFLT);
+@@ -1641,7 +1645,6 @@ static int ip6mr_sk_init(struct sock *sk)
+ 		err = -EADDRINUSE;
+ 	} else {
+ 		rcu_assign_pointer(mrt->mroute_sk, sk);
+-		sock_set_flag(sk, SOCK_RCU_FREE);
+ 		atomic_inc(&net->ipv6.devconf_all->mc_forwarding);
+ 	}
+ 	spin_unlock(&mrt_lock);
+-- 
+2.43.0
 
