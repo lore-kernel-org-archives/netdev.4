@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977957;
-	b=AjS8KFpJ4fiMZNe8UZozXkxiMeqMGgvFqpGpk7pcn4BE64uf3/WUSwSHlOmRp9bDHLwB
-	 AxkVoqYG08GyyxxUac/mG0s3YsPuKhvavyUg7J55ScZHKTrvmIeaU5XzNs2c+CWQ1vK5Q
-	 +QSZm+Wqgjj/xJRjK4tQnuPoxVTU+6JOIo+hJnI7JkUYBIUF/0hqIvWStxxWbSV+twidr
-	 AzWn8YBg5v08ovNcRmVdNOwgZ5ZHKKD2J5f5B6S5N0+7uXv3mblAwbw3nBBJzjMHxPs/g
-	 5CF8M/9oliKI1rPrZKz9AMSeVhxe//Dhl5kFpGGmDpb/rEqYImd0+Dj3F8/FeYlsaOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977957;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LrZswDUeldpER0m2cITn9nKQhObCFjqKjFSFA6S0snU=;
-	b=TDG9JNxDuUEyL50Wqkq1h+z/KjWkHT0kNui/SNz6XpYAO2Ji2DQkOUjXU08gVHp+GrhK
-	 vu8Upv1FI5cJxAwfBIIBBcTXB+Shyfkd4QRlr7hblSa3miea+OfikkoFALSwmglmpcuVL
-	 2PKZT0lbkcH37DYeLZ7DCoYQt7PcawLzIhv6rVmfaZ+1FgX6FN9csCqwE6eG+iLPyYwI0
-	 puf06wRKsbM5wauZSgoI4a6U7eIJRO1K62I6qL1wVy0eIzlqZ0ChIBNZI/GXTDxMGp1Z4
-	 3IkXFLljRZmmeldwM7bgmT7Bp3iy1ISyLscxbAiaomM9kOY9tNzCJRAjw0/76LI5jlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Adhk049n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796978326;
+	b=v94Vwz6ZEXocTtmi/rJH8lC6QR5tQ+bpOTNpm4XC+eWpRuGDxcOb78EQtzR9Gq+Uy12+
+	 r31+4L2KnMizFCl2ZNvtnOlN2w0/C4cBOJiEAaaRtey5H17J8D5KKc9xhuTAvGOpSADBC
+	 hliZHzYYpv14n/H1JsQ0vFNBRZmpWUblP6lsgay7BOn9oXMdsmYW9BP2axttePQRAJmGS
+	 gIbYAGZuKU6LiJYukT+QyBv96wVxYy2lN2aWkRndQ4US2D/+5LEs7O4OdjoFUkXcciIQP
+	 B+/LrUgFboi0WMBBT7bNgNPO5RQG3AfKOgvYsl7J+t2PxILm9BLlvMeAd4bpejbyeog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Z0BoLBU2D3vOpNTXyl+jXqdPnQ1CaXwfZ8jA2mrlujs=;
+	b=VGWmz9eMbcy+qexknIVdUivzjMkykMBwae195DmBJZCr9g9qi5/aUAsFIaP0k9RHF7K4
+	 FPd8rTB26cM4FI+3aWKd5NLmp4Tyt7N2bjkK+Vhm0dPCUd+iMRzlFz8H7RIGBV2HICrRb
+	 cadAoL4Ud/3A3fEb/Y174ZImOaL1lexdSTVDgXIUBQ618zDgGQt1YqdYOMRTtfAKWiogY
+	 bRr0MYV5G5YHOIKYUzG8FFqs4klsw6wv0LumGwWjttEWqh5i2MRUylRG4yBw8he3ZIfZv
+	 MXIep0ZZYeoi8g0xlni/H4HsE2lolD+Ksx8p25C1b/5vIQVs34zRyTmytKBTRQruv/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5yTlRCz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56FD606A331
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689A8606A32E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689A8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Adhk049n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D55F1F00A10;
-	Fri, 11 Dec 2026 08:32:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796977957;
-	bh=LrZswDUeldpER0m2cITn9nKQhObCFjqKjFSFA6S0snU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Adhk049nFqhsZBBHrE+PpboBl4VpAJ3MSjT3oJrAm7pJbKvofr6YcBCMqWHXRg67D
-	 824E8OzXWJaogciiHztuRJ9Kl+8JHqb6e3yIuvDSn5oNHL/XQgrJBB7wVeLzb3O41F
-	 LZf1WhXFeD350lf2gw6VIUXwLtf7ZipSFxB17oudUujhFCfGIpjet3mjapxfzkBcXT
-	 vvoX5Iw+AIfwf8i9RM9H7TeRkwcBKKui3zie7xZG1fy4598qjFSbbfPnuh22e5ZNh/
-	 PBiHR8IkwDy0slx3G8r1yEWvuVhIteR8V84gAmGTt7uIl8lGxMOP8IdyysOhBHhWn1
-	 zkMNnvxAP3SDQ==
-Subject: Re: [PATCH net-next v2 3/3] net: stmmac: motorcomm: mask the MSI
- vector during NAPI
-From: netdev-bot+sashiko@kernel.org
-To: contact@c127.dev
-Cc: kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
- davem@davemloft.net, andrew+netdev@lunn.ch, maxime.chevallier@bootlin.com,
- me@ziyao.cc, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, zhangfeionline@gmail.com
-Date: Fri, 11 Dec 2026 08:32:36 +0000
-Message-ID: <179697795601.3148.18029619962628994357@kernel.org>
-In-Reply-To: <20261208173011.28240-4-contact@c127.dev>
-References: <20261208173011.28240-4-contact@c127.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5yTlRCz
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8633b750a19so426981a34.2
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 00:38:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796978324; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BWpdmm5iArTFO/SPv2bVuOk/u+ZsogJ7AY4217drxp1bCr/Q03nYfBiUOKNMYzD4Ur
+         aZBAxsJkJWJMXTAdwQJj2clNubSOIogHI129wJJY2itewESq7jZPAWZ35uZzCZ06+Yeu
+         1lfx9xxxZfzxccu1zn4NXeDiHoEMqD8ZoCjN0JOpkHDrgDqFAuEhW0K8/ROg4iwib5bB
+         jeD/owm63cPXsndvVC0jW+VG6Yn00S5+t9L0Kqviod9cS8zZoudisjfbsvcNx3DiVANc
+         JedYyk9WTBNUF/r5zEAgUM2Ez2ZB5MnHIu18BI6WfVQRIAU/ZA1ZH5bL2TKRpQp/reii
+         3OVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Z0BoLBU2D3vOpNTXyl+jXqdPnQ1CaXwfZ8jA2mrlujs=;
+        fh=NTUDHDaHp4G/3vxf3VPxPqfqFxdvrviTcJuYN8ZQdTc=;
+        b=I9F3cCu4i4dCKZfkfm/V1S9QfQU96lS/Si8OxNxBHSkwAG6wzue+8qzZ1NY5S5e8vm
+         n0ZQyfecicJsYXpklyU/LOxkM85yPG1xLCM+iUh+XV4bON9loOwOwpdHT+8MIYJCoYJt
+         ulC+wqFTo/ZpEC66mM1r+hSfKSyg92WGNR165Y1DGLbL+IFh/iop8sDvM0AEUofipwGE
+         HBf/iF6rb7n+AiAtVq1MBW9vxq8KaZcWWZkbEsBp+lad/ZiJsKJQpfy+suYF8TXJmdu0
+         bQ9QSW9p/k+a5nDAOSVT7ZJsK8WmTff6LLxSKNuT2LRcnU+GLLxg2WBr6NKpnAkCcpS6
+         5Zjg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796978324; x=1797583124; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z0BoLBU2D3vOpNTXyl+jXqdPnQ1CaXwfZ8jA2mrlujs=;
+        b=V5yTlRCzlVR8qic5i2RwOnTn1LSVdk2e7WCPe7dmzJVCPDd1/UUHBUBI20WQdfUVgr
+         mYlGJqChh6mqHtKSgMXiryhYV2z+tPu8rIs8mhl/83m46FWCm1EYxYIAjCEBNb7aA7L6
+         Q2z0mXabBrwYlUz/Kl1dNFBO8xHHiG1tegzqcZYz2/wZZSvnuYpGzx61eyo/MRHAha6e
+         P1FAZIXCD+ofw27Wlk6mA1D8H2wNwy/f1aGfKVyjPzhy4SNrNtSwie0oTS81ss+wghJM
+         nYmykDjuPYoNjmEQz/b6k5knH7l3KJEqUc2F46Ra1qFuIur1TeX/8LFI+IPfmSpahr/h
+         G8gA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796978324; x=1797583124;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z0BoLBU2D3vOpNTXyl+jXqdPnQ1CaXwfZ8jA2mrlujs=;
+        b=D2ugejopOhXsGJftwrPMLt7RA8qus4xf9hlxrbKugITgPcQ3wjl61zKr8GLCk/GuNE
+         1giod6CtXswUl5mSyeObRmb2/Vix7VwCWTPtiV8wKDQUb5skGM4mc0o8dRObgfi73nB7
+         KJTwt6JcX84OzH9Sar4Rg1u15FoCO8DaNUvFuc62EssFEb7FPorjVNC2LhATGIgdjvqf
+         4h8omosXFi9cvpnw2AR+dtwYy8P8odoU7X2OkjetpAJKa/ML4fISV3FL3VDruMk7Y4I4
+         mh0xRZQps8yBsQ0dWJghmAlMDFpwi7v96VKTBH978Lezhrf45j8y0Jd6Mig98YA41noG
+         q6jw==
+X-Gm-Message-State: APuU4Z8YHi/2b3v7Iyj9Vx0fGN9fwXzXjOYVpR808GXMyLBmMHhPyPJt
+	DjHHmCFeOXF34ECCOp19vs69Mqtc3HyzrUtwSGL4jcGLk03VqGl+bp1AXoEmSqoQ85OCd7rqGfC
+	j1GL3JIDjg4lc3u854kzoe9MGM+a8PemiWi1G
+X-Gm-Gg: AZFdTZfgIsg1FHj1EXBaG4tf7bnAy93njKRUUge2InAPMjHC/PqjudVYbAUfiOuZY4b
+	VjYbcjUiSvhqk/PsfuPp5ZikPEqwaoO6vg8qw9kICNVt0TId8cOcid9rmJXTS/7Q/GFSBcu+yFo
+	LpQkrBKIUjL8kHLywPeK7jCqlgBJpAYX4Rp+lVWM1deeHbwgN2TGfbZrHaKMnaG1aorVE4BWSRd
+	5kFcsTPDZCkNOa+3OZ8R9JQuIgasX6yR4NwDXQqfDBjBy5A9xV8Li08RSJlL3Cx2TFgIDGu6qbe
+	1XK5s+WxqI5Hq4TazHDv8tj6l9x8Rq3r6BrqLNtyyAytZ8WsnOtUZCadrlnY208kOHcoiW2GwBr
+	i0TY7X+hjBFncbAWd6FKS6K/+pSkf2P0ABB4oHaSoQ/zjiMF0m3GQ4az2s5wUbvbtIvWrcWqaMf
+	PXeHU/h47Z7FgjNY0u1e/gZK1B9EFPOQ74
+X-Received: by 2002:a05:6808:c115:b0:575:7930:e650 with SMTP id
+ 5614622812f47-57fc633fefcmr2060544b6e.54.1796978324242; Fri, 11 Dec 2026
+ 00:38:44 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,81 +104,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261208185553.621547-1-mmyangfl@gmail.com> <20261208185553.621547-2-mmyangfl@gmail.com>
+In-Reply-To: <20261208185553.621547-2-mmyangfl@gmail.com>
+From: David Yang <mmyangfl@gmail.com>
+Date: Fri, 11 Dec 2026 16:38:08 +0800
+X-Gm-Features: Aa3M54oxq_Kaykno3FllL1c_3MTpOe6D_ILq_sU-BaRjcLCy5zvh50G_sP0bDsM
+Message-ID: <CAAXyoMPmC1Ze5-WNN-geYCbc9JSbAiogtMGt9tk7ZDYsetXUyA@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] net: dsa: destroy bridge port before the leave on
+ join error path
+To: netdev@vger.kernel.org
+Cc: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 9, 2026 at 2:56=E2=80=AFAM David Yang <mmyangfl@gmail.com> wrot=
+e:
+>
+> The join error path broadcasts DSA_NOTIFIER_BRIDGE_LEAVE before the
+> bridge port is destroyed, so drivers' .port_bridge_leave() handlers
+> see the port still bridged. The join and the leave paths, on the
+> other hand, promise that the effective configuration is already
+> applied when that method is called; mxl862xx_port_bridge_leave() and
+> mv88e6xxx_port_bridge_leave() both rely on it.
+>
+> Mirror dsa_port_bridge_leave() and destroy the bridge port before
+> broadcasting the leave.
+>
+> Fixes: 5961d6a12c13 ("net: dsa: inherit the actual bridge port flags at j=
+oin time")
+> Signed-off-by: David Yang <mmyangfl@gmail.com>
+> Reviewed-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
+>  net/dsa/port.c | 12 ++++++++----
+>  1 file changed, 8 insertions(+), 4 deletions(-)
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] net: stmmac: mixed TIE and vector masking can leave TX IRQ
-  disabled
-
---
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-> @@ -277,6 +279,16 @@ static int motorcomm_setup_irq(struct pci_dev *pdev,
->  		res->irq	= pci_irq_vector(pdev, 5);
->  
->  		plat->flags |= STMMAC_FLAG_MULTI_MSI_EN;
-> +
-> +		/*
-> +		 * The vector mask needs the irq core to resend an MSI raised
-> +		 * while the vector is disabled. Without it, keep the glue
-> +		 * moderation: turning it off alone lowers TX throughput.
-> +		 */
-> +		if (IS_ENABLED(CONFIG_HARDIRQS_SW_RESEND))
-> +			plat->flags |= STMMAC_FLAG_NAPI_MASK_MSI_VEC;
-> +		else
-> +			priv->int_moderation = 200;
->  	} else {
->  		dev_info(&pdev->dev, "failed to allocate MSI-X vector: %d\n",
->  			 ret);
-
-[Severity: Medium]
-This is the first user of STMMAC_FLAG_NAPI_MASK_MSI_VEC, so it makes
-the vector masking paths from earlier in the series reachable. I think
-those paths can leave TIE cleared in hardware.
-
-stmmac_tx_timer() still masks TX by clearing DMA_CHAN_INTR_ENA_TIE
-whenever ch->tx_vec_masked is false. stmmac_msi_intr_tx() instead masks
-the MSI-X vector and sets ch->tx_vec_masked. Consider:
-
-1. A TX completion sets TI, and a TX MSI-X is in flight.
-2. stmmac_tx_timer() wins napi_schedule_prep(), sees !tx_vec_masked,
-   clears TIE and schedules tx_napi.
-3. With napi_defer_hard_irqs and gro_flush_timeout set,
-   napi_complete_done() clears NAPIF_STATE_SCHED, arms the NAPI timer
-   and returns false. stmmac_napi_poll_tx() does not unmask, so TIE
-   stays 0.
-4. The in-flight MSI-X arrives. dwmac4_dma_interrupt() reports
-   handle_tx because it tests TI without masking by intr_en. So
-   napi_schedule_prep() succeeds, and stmmac_napi_mask_irq() sets
-   tx_vec_masked and calls disable_irq_nosync(). Both masks are now
-   active.
-5. When the poll finally completes, stmmac_napi_unmask_vec() re-enables
-   the vector and clears tx. stmmac_napi_unmask_irq() then skips
-   stmmac_enable_dma_irq(), and TIE is never set again.
-
-After that, TX completions are only reaped by stmmac_tx_timer(). That
-is 5 ms by default and up to 100 ms with tx-usecs raised. Completions
-stall and the queue can stop until a later timer cycle gets through
-without racing another MSI.
-
-The timer path also clears and later restores TIE. That is exactly the
-missed-MSI-on-unmask behaviour this patch is trying to avoid on YT6801.
-
-Should stmmac_tx_timer() also use the vector mask when the flag is set?
-Or should the unmask path track the DMA mask separately so TIE is
-always restored? Either way the fix probably belongs in the core patch
-that adds the flag, but this is the patch that turns it on.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208173011.28240-1-contact%40c127.dev
+Seems https://lore.kernel.org/r/20261206092438.95580-2-julius@bairaktaris.d=
+e
+covers the same problem for another reason. If that one is preferred,
+please ignore this series.
