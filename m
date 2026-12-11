@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977315;
-	b=0lUZK1nBOnxg8TW+FvWKYUjJ98zq4lWw4NL1Qh8NVAY3ucfBEpugBfy0N+eV7VamBvJm
-	 BPj19LtsG7uYtZbcT9VqVW4d2vV56UGPlvnmuGK5hZT0hi2Ord5ZJLMSp0x7ML6fXVJ+P
-	 lbBZIePpqhEVRdqi2ZiR71187/yzA+CjLcaQZMNiO1Sl6OugxOa03zqX76IEgsgm+SP/x
-	 fe7fKG87kDsb8n7tI3z+fh9Zv5d/kI0Ypie0wWwdvyiM+XnLKkPZm8/gq+Gvq8QDZwhvl
-	 +6UBHTziI8TolsJUNcC5fgp71nXcGp2zSaq1PwFraZ4w2byaIPNpBvZSs10872WLFnQ==
+	t=1796977312;
+	b=kW7qoo2+41rrj6nk1HHN0Kosueg8fnabOxR6kFtwcFDtXuv7DoK9WaSDFgC9FPR/Ma8D
+	 NwD8EM2XMW2hgdYyxQSNvktlZCVlxKESAhp1cbsnsYi9G8BHoO6mlF7vEG4+8eHOQQB+m
+	 JKgu01Lg8mUKmEpnFM3N2RA1YPheDyvX4ZYCYCNhr7jE5OxUAz+jLNfTvW7yyiHhLcOTp
+	 QEWcwClSEyXBFfHxa0cpAPPC7WLdaarnEWKCVH0FotkT7zKTGFGEMMiLiqukDRaIcfdsW
+	 CPeh1yml3u3HNpPxD7WF178VK+8B2XnXQI5gQw1Dg4kJ3NROJucSv7zLp4ny9f308Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977312;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
 	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=XEkLZeHBBQgmMU1fvHEfxMe860DCQzh8wpF3PkfWzyo=;
-	b=Z5jA2fLzVoB3NqP50j43q3Jt9ujlhXso4PR3k78FKTjhe56xIefHemQbMDJOOmgfNB0E
-	 d8c8lCYiZcAlA6cfjZMlG1Q9yGMSeLFG3+IO9a4+BawYPK90qEl2fiPx/IjajukSSxJd7
-	 EuYSIDgf7/M/IojszxLi7Z33GJHMmzU5yRlvtnm8ESEFbJ+Mh7cyfgsGr2sa2FYk01zhy
-	 qtb40cDhZLfimRlBeB4bbzKokAS+cFaCx6GRhFPlWxRwxJrilJLmCwFyMgaFjw6byJaDf
-	 vlz+ER+HNLzW8iUe1Nqf76EVzcGpsNJPCQCc9mgeaXmB0N+I7iurQoh92h+HKp9AqyA==
+	bh=CGEK4fzwdM4vprT54ZdPXB2UcV6/922NgoFm0rpl77s=;
+	b=03wkJq17VXF/H2RHiKoSYLhOBO0lNoxelycKn9DMhMvjeuTPe5rVj7qWKw4yoVAPLKr6
+	 IILZUkNVGSzL/2tT+/LMKBhBELGQO+rj1Y2kzhvb+WnpQZ7qpqX0pqttfLCW3rciOTIPl
+	 nd+sN6q/gFu6NHdzRNNOXNLoWES3NpGoNqTK4joupVU9Ws6pkjZ9iLeYa5nJsSx+x1+UO
+	 OQPafkMG4a0RKO5w800Pfh6ZfBW7zehnEY3sIYSIVa8xHiZc4BnEYsAknfu2KbMJkPk8O
+	 8F1h/5+Wd7T+AibyKG8SMnDrk25Tr1AeF1oWlTui0cegqrFnFg15V8lyFDsDZ6/gZtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FgMTi3BF;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=seZGW63+;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B459B60A383C;
-	Fri, 11 Dec 2026 08:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B459B60A383C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7422606A6AE;
+	Fri, 11 Dec 2026 08:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7422606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FgMTi3BF
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=seZGW63+
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=XEkLZeHBBQgmMU1fvHEfxMe860DCQzh8wpF3PkfWzyo=;
-	b=FgMTi3BFllFknfvGbr1rbzRkVkLtMdHT85qfqR8VXKSelffnI8aLuXFVnjKQkoTYMrsmdlzvz
-	hbeUZBpVfxf9vVSOdqNKVBfUoR9A9T777k2ZrfP70wwp3IdHm/DBz2cJMeAXLWGRDgpfsx2mTyE
-	50xtI103JqGLJtm9dVz5hPE=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jm2Z371RxzcZyV;
-	Fri, 11 Dec 2026 16:20:11 +0800 (CST)
-Received: from dggpemr100005.china.huawei.com (unknown [7.185.36.162])
-	by mail.maildlp.com (Postfix) with ESMTPS id DBDB640575;
-	Fri, 11 Dec 2026 16:21:46 +0800 (CST)
+	bh=CGEK4fzwdM4vprT54ZdPXB2UcV6/922NgoFm0rpl77s=;
+	b=seZGW63+6KI1+eB5tU7lbxggevNiuOp8aYQZ3s6ASFjkNdOvXLq1Ja5UWrmOTDzBoVQvTBx+x
+	tJVAwgPCUiAiXRQnpphhL0zA0Jtqp96+wmoF3qLVBdW1bzAEBV+1bt/DFSH/wpifOGewp0Lao+v
+	o9TvAde7R3pFSIklDSydRWA=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jm2Z65M9Mz1prQL;
+	Fri, 11 Dec 2026 16:20:14 +0800 (CST)
+Received: from dggpemr100007.china.huawei.com (unknown [7.185.36.44])
+	by mail.maildlp.com (Postfix) with ESMTPS id 254BA4057F;
+	Fri, 11 Dec 2026 16:21:44 +0800 (CST)
 Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100005.china.huawei.com (7.185.36.162) with Microsoft SMTP Server
+ dggpemr100007.china.huawei.com (7.185.36.44) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 16:21:46 +0800
+ 15.2.2562.56; Fri, 11 Dec 2026 16:21:43 +0800
 Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
  whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 16:21:44 +0800
+ 15.2.2562.56; Fri, 11 Dec 2026 16:21:41 +0800
 From: Fan Gong <gongfan1@huawei.com>
 To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
 	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
@@ -68,9 +68,9 @@ To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
  Fedorenko" <vadim.fedorenko@linux.dev>
 CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
 	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v21 4/4] hinic3: Add ethtool pause param ops
-Date: Fri, 11 Dec 2026 16:21:29 +0800
-Message-ID: <374e19dec39adf7cb9674a5bd213bef3c03998c7.1796977631.git.gongfan1@huawei.com>
+Subject: [PATCH net-next v21 3/4] hinic3: Add per-queue netdev-genl stats
+Date: Fri, 11 Dec 2026 16:21:28 +0800
+Message-ID: <1c90741bbe9276aa0a6b9b6f2499a64804c6ee7a.1796977631.git.gongfan1@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <cover.1796977631.git.gongfan1@huawei.com>
 References: <cover.1796977631.git.gongfan1@huawei.com>
@@ -88,25 +88,30 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  whupemq100015.china.huawei.com (7.152.185.230)
 
-Add .get_pauseparam and .set_pauseparam callbacks to support reading and
-configuring port pause parameters.
+This commit adds netdev_stat_ops to the hinic3 driver. It implements
+get_queue_stats_rx, get_queue_stats_tx and get_base_stats, so per-queue
+and device-level counters are exported through the netdev-genl qstats
+interface. Map busy to tx-stop, csum_errors to rx-csum-bad, alloc_fail
+to rx-alloc-fail.
 
-Cache the last configured pause state in struct hinic3_nic_cfg and
-protect it with cfg_mutex.  The getter reports the firmware values
-until an explicit set has happened or pause autoneg is off, and then
-uses the cached configured state so a partial "ethtool -A" does not
-write a firmware value for the unchanged direction.  The setter
-compares the requested autoneg with the link autoneg state, writes that
-state to firmware, and rejects an explicit mismatch with -EOPNOTSUPP.
+get_base_stats() sums the queues between netdev->real_num_{rx,tx}_queues
+and nic_dev->max_qps, matching the range the core does not sum itself.
 
-The initial PF pause query runs during hinic3_sw_init(); an error there
-is logged and the cache stays zeroed.  VFs skip the query.
-
-Mailbox errors are propagated and a non-zero firmware status is
-reported as -EIO instead of -EFAULT.
-
-The patch also keeps struct hinic3_nic_cfg with only the cached pause
-state and pause_set, and drops the unused pfc fields.
+./cli.py --spec netlink/specs/netdev.yaml\
+ --dump qstats-get --json '{"ifindex": 30}'
+[{'ifindex': 30,
+  'rx-alloc-fail': 0,
+  'rx-bytes': 13194720024,
+  'rx-csum-bad': 0,
+  'rx-packets': 10874477,
+  'tx-bytes': 150086739354,
+  'tx-hw-gso-bytes': 143674451028,
+  'tx-hw-gso-packets': 2261382,
+  'tx-hw-gso-wire-bytes': 150067172880,
+  'tx-hw-gso-wire-packets': 99120804,
+  'tx-packets': 99315841,
+  'tx-stop': 0,
+  'tx-wake': 0}]
 
 Co-developed-by: Wu Di <wudi234@huawei.com>
 Signed-off-by: Wu Di <wudi234@huawei.com>
@@ -116,215 +121,117 @@ Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
 Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
 Signed-off-by: Fan Gong <gongfan1@huawei.com>
 ---
- .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 71 +++++++++++++++++++
- .../net/ethernet/huawei/hinic3/hinic3_main.c  |  9 +++
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.c   | 17 ++++-
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.h   | 10 ++-
- .../ethernet/huawei/hinic3/hinic3_nic_dev.h   |  3 +
- 5 files changed, 102 insertions(+), 8 deletions(-)
+ .../huawei/hinic3/hinic3_netdev_ops.c         | 89 +++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-index 7d877eedb556..6cfab7096b81 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-@@ -812,6 +812,75 @@ static void hinic3_get_pause_stats(struct net_device *netdev,
- 	pause_stats->rx_pause_frames = le64_to_cpu(ps->mac_rx_pause_pkts);
- }
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+index bc7b733e308b..9925c1337119 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+@@ -5,6 +5,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/netdevice.h>
+ #include <net/vxlan.h>
++#include <net/netdev_queues.h>
  
-+static void hinic3_get_pauseparam(struct net_device *netdev,
-+				  struct ethtool_pauseparam *pause)
+ #include "hinic3_hwif.h"
+ #include "hinic3_nic_cfg.h"
+@@ -857,7 +858,95 @@ static const struct net_device_ops hinic3_netdev_ops = {
+ 	.ndo_start_xmit       = hinic3_xmit_frame,
+ };
+ 
++static void hinic3_get_queue_stats_rx(struct net_device *netdev, int i,
++				      struct netdev_queue_stats_rx *stats_rx)
 +{
 +	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_nic_pause_config nic_pause = {};
-+	int err;
++	struct hinic3_rxq_stats *rxq_stats;
++	struct hinic3_rxq *rxq;
++	unsigned int start;
 +
-+	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-+	err = hinic3_get_pause_info(nic_dev, &nic_pause);
-+	if (!err) {
-+		if (nic_dev->nic_cfg.pause_set || !nic_pause.auto_neg) {
-+			pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
-+			pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
-+			pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
-+		} else {
-+			nic_dev->nic_cfg.nic_pause = nic_pause;
-+			pause->autoneg  = !!nic_pause.auto_neg;
-+			pause->rx_pause = nic_pause.rx_pause;
-+			pause->tx_pause = nic_pause.tx_pause;
-+		}
-+	} else {
-+		pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
-+		pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
-+		pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
-+	}
-+	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
++	if (unlikely(i < 0 || i >= nic_dev->max_qps))
++		return;
++
++	rxq = &nic_dev->rxqs[i];
++	rxq_stats = &rxq->rxq_stats;
++	do {
++		start = u64_stats_fetch_begin(&rxq_stats->syncp);
++		stats_rx->bytes = u64_stats_read(&rxq_stats->bytes);
++		stats_rx->packets = u64_stats_read(&rxq_stats->packets);
++		stats_rx->csum_bad = u64_stats_read(&rxq_stats->csum_errors);
++		stats_rx->alloc_fail = u64_stats_read(&rxq_stats->alloc_fail);
++	} while (u64_stats_fetch_retry(&rxq_stats->syncp, start));
 +}
 +
-+static int hinic3_set_pauseparam(struct net_device *netdev,
-+				 struct ethtool_pauseparam *pause)
++static void hinic3_get_queue_stats_tx(struct net_device *netdev, int i,
++				      struct netdev_queue_stats_tx *stats_tx)
 +{
 +	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_nic_pause_config nic_pause = {};
-+	struct hinic3_nic_port_info port_info = {};
-+	bool link_autoneg;
-+	int err;
++	struct hinic3_txq_stats *txq_stats;
++	struct hinic3_txq *txq;
++	unsigned int start;
 +
-+	nic_pause.rx_pause = !!pause->rx_pause;
-+	nic_pause.tx_pause = !!pause->tx_pause;
++	if (unlikely(i < 0 || i >= nic_dev->max_qps))
++		return;
 +
-+	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
++	txq = &nic_dev->txqs[i];
++	txq_stats = &txq->txq_stats;
++	do {
++		start = u64_stats_fetch_begin(&txq_stats->syncp);
++		stats_tx->bytes = u64_stats_read(&txq_stats->bytes);
++		stats_tx->packets = u64_stats_read(&txq_stats->packets);
++		stats_tx->stop = u64_stats_read(&txq_stats->busy);
++		stats_tx->hw_gso_wire_packets =
++			u64_stats_read(&txq_stats->gso_wire_packets);
++		stats_tx->hw_gso_wire_bytes =
++			u64_stats_read(&txq_stats->gso_wire_bytes);
++		stats_tx->hw_gso_packets =
++			u64_stats_read(&txq_stats->gso_packets);
++		stats_tx->hw_gso_bytes =
++			u64_stats_read(&txq_stats->gso_bytes);
++		stats_tx->wake = u64_stats_read(&txq_stats->wake);
++	} while (u64_stats_fetch_retry(&txq_stats->syncp, start));
++}
 +
-+	err = hinic3_get_port_info(nic_dev->hwdev, &port_info);
-+	if (err)
-+		goto out_unlock;
++static void hinic3_get_base_stats(struct net_device *netdev,
++				  struct netdev_queue_stats_rx *stats_rx,
++				  struct netdev_queue_stats_tx *stats_tx)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
 +
-+	link_autoneg = port_info.autoneg_state == PORT_CFG_AN_ON;
-+	/* Pause autoneg follows the link autoneg state.  Reject an
-+	 * explicit mismatch instead of silently ignoring it.
++	stats_rx->bytes = 0;
++	stats_rx->packets = 0;
++	stats_rx->csum_bad = 0;
++	stats_rx->alloc_fail = 0;
++	stats_tx->bytes = 0;
++	stats_tx->packets = 0;
++	stats_tx->stop = 0;
++	stats_tx->hw_gso_wire_packets = 0;
++	stats_tx->hw_gso_wire_bytes = 0;
++	stats_tx->hw_gso_packets = 0;
++	stats_tx->hw_gso_bytes = 0;
++	stats_tx->wake = 0;
++
++	/* Match the core: the base range starts at the active queue
++	 * count, not at q_params.num_qps, which can lag behind.
 +	 */
-+	if (!!pause->autoneg != link_autoneg) {
-+		err = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
-+
-+	nic_pause.auto_neg = link_autoneg;
-+	err = hinic3_set_pause_info(nic_dev, &nic_pause);
-+	if (err) {
-+		netdev_err_once(netdev, "Failed to set pauseparam\n");
-+	} else {
-+		nic_dev->nic_cfg.nic_pause = nic_pause;
-+		nic_dev->nic_cfg.pause_set = true;
-+	}
-+
-+out_unlock:
-+	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-+	return err;
++	netdev_stat_queue_sum(netdev,
++			      netdev->real_num_rx_queues, nic_dev->max_qps,
++			      stats_rx,
++			      netdev->real_num_tx_queues, nic_dev->max_qps,
++			      stats_tx);
 +}
 +
- static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
- 					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
-@@ -828,6 +897,8 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
- 	.get_rmon_stats                 = hinic3_get_rmon_stats,
- 	.get_pause_stats                = hinic3_get_pause_stats,
-+	.get_pauseparam                 = hinic3_get_pauseparam,
-+	.set_pauseparam                 = hinic3_set_pauseparam,
- };
- 
- static const struct ethtool_ops hinic3vf_ethtool_ops = {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-index a288957a9412..e0d7e59d246f 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-@@ -240,10 +240,19 @@ static int hinic3_sw_init(struct net_device *netdev)
- 	int err;
- 
- 	mutex_init(&nic_dev->port_state_mutex);
-+	mutex_init(&nic_dev->nic_cfg.cfg_mutex);
- 
- 	nic_dev->q_params.sq_depth = HINIC3_SQ_DEPTH;
- 	nic_dev->q_params.rq_depth = HINIC3_RQ_DEPTH;
- 
-+	if (!HINIC3_IS_VF(hwdev)) {
-+		err = hinic3_get_pause_info(nic_dev,
-+					    &nic_dev->nic_cfg.nic_pause);
-+		if (err)
-+			dev_warn(hwdev->dev,
-+				 "Failed to get pause info, using defaults\n");
-+	}
++static const struct netdev_stat_ops hinic3_stat_ops = {
++	.get_queue_stats_rx  = hinic3_get_queue_stats_rx,
++	.get_queue_stats_tx  = hinic3_get_queue_stats_tx,
++	.get_base_stats      = hinic3_get_base_stats,
++};
 +
- 	hinic3_try_to_enable_rss(netdev);
- 
- 	if (HINIC3_IS_VF(hwdev)) {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-index e4a3fa6fb8db..27ee7eee2561 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-@@ -716,11 +716,17 @@ static int hinic3_cfg_hw_pause(struct hinic3_hwdev *hwdev, u8 opcode,
- 	err = hinic3_send_mbox_to_mgmt(hwdev, MGMT_MOD_L2NIC,
- 				       L2NIC_CMD_CFG_PAUSE_INFO, &msg_params);
- 
--	if (err || pause_info.msg_head.status) {
-+	if (err) {
- 		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
- 			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
- 			err, pause_info.msg_head.status);
--		return -EFAULT;
-+		return err;
-+	}
-+	if (pause_info.msg_head.status) {
-+		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
-+			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
-+			err, pause_info.msg_head.status);
-+		return -EIO;
- 	}
- 
- 	if (opcode == MGMT_MSG_CMD_OP_GET) {
-@@ -739,6 +745,13 @@ int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
- 				   nic_pause);
- }
- 
-+int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
-+			  struct hinic3_nic_pause_config *nic_pause)
-+{
-+	return hinic3_cfg_hw_pause(nic_dev->hwdev, MGMT_MSG_CMD_OP_SET,
-+				   nic_pause);
-+}
-+
- int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
- 			   struct l2nic_vport_stats *stats)
+ void hinic3_set_netdev_ops(struct net_device *netdev)
  {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-index bcfdc8c7367d..e1cbdd8c54f4 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-@@ -268,14 +268,10 @@ struct hinic3_nic_pause_config {
- };
- 
- struct hinic3_nic_cfg {
--	/* Valid when pfc is disabled */
-+	/* protects the cached pause state and serializes pause updates */
-+	struct mutex                   cfg_mutex;
- 	bool                           pause_set;
- 	struct hinic3_nic_pause_config nic_pause;
--
--	u8                             pfc_en;
--	u8                             pfc_bitmap;
--
--	struct hinic3_nic_port_info    port_info;
- };
- 
- int hinic3_get_nic_feature_from_hw(struct hinic3_nic_dev *nic_dev);
-@@ -318,6 +314,8 @@ int hinic3_del_vlan(struct hinic3_hwdev *hwdev, u16 vlan_id, u16 func_id);
- 
- int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
- 			  struct hinic3_nic_pause_config *nic_pause);
-+int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
-+			  struct hinic3_nic_pause_config *nic_pause);
- 
- int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
- 			   struct l2nic_vport_stats *stats);
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-index 5d6710f13b2c..55bad30cc34f 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-@@ -10,6 +10,7 @@
- #include "hinic3_hw_cfg.h"
- #include "hinic3_hwdev.h"
- #include "hinic3_mgmt_interface.h"
-+#include "hinic3_nic_cfg.h"
- 
- #define HINIC3_VLAN_BITMAP_BYTE_SIZE(nic_dev)  (sizeof(*(nic_dev)->vlan_bitmap))
- #define HINIC3_VLAN_BITMAP_SIZE(nic_dev)  \
-@@ -141,6 +142,8 @@ struct hinic3_nic_dev {
- 	/* flag bits defined by hinic3_event_work_flags */
- 	unsigned long                   event_flag;
- 	bool                            link_status_up;
-+
-+	struct hinic3_nic_cfg           nic_cfg;
- };
- 
- void hinic3_set_netdev_ops(struct net_device *netdev);
+ 	netdev->netdev_ops = &hinic3_netdev_ops;
++	netdev->stat_ops = &hinic3_stat_ops;
+ }
 -- 
 2.43.0
 
