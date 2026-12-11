@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005959;
-	b=RUvM+ADGIOftVvVgT6/Bilfxa9Zns3Ai2CUX2iNPm6f1Ic444c26Xavk1/zZnj7jcSsG
-	 hAEwcye4fyHcg94eUSKSxxTkAr60S7I/ugn9GCc4p24OHwP18GSW5rYEiYPx4wTzrlrLJ
-	 mkQk0lyvCwqrCzFAFpiMDXcJgyVLZgUk4NTxqHCFe7GHOXsxvkmjPl/rMqq/hzYMWIIWX
-	 LZ+BcJmekkwXMbjy/KyL81NgCL5P8lKgppFMq/ilGN6Fj4GqVid2znTy7wUlWLraGX/3G
-	 9lCBlDJDHqQDsm5/ZN6CduRGp1Jym0rp+lVRu+At0C+gUbxyt+ZsSnjAClogS10s6zg==
+	t=1797006010;
+	b=HwHaIZS5yJx4tf+qgZmVhQKBU7Kd0cXx8xppAV1+WdAHVmrbuIVDxZWDYliKlxUYy4DI
+	 J5VrkrhjKkWf33B/ggPu7fIwxmV1qes6agQasA8WesM+Rc/SvIRgthHTvPCeeLGlW+Xux
+	 T64KfwH8M8v7WTL2NMgTEhFJaKCDnVIMz6GH4R4j1fKIa6rR7XlL+j1q6UaNFAQQ9fFOt
+	 hxcMZswWHO8bxi+vpXC9p9CRkoqXRUZzDuNI+a5b+qQuc3jMIcVrOfX+LmTK/gDWp0igj
+	 BXXgw2GJ6hRq6EzrCFV1YsjH0c7T9As9VLqf8OYs3phFMoeU2Rpj3EANJq5qP80ERmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005959;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oJ4yRFWRaRTtv1jmhyRDidmtsMRLSHfnu2dR9v33dc4=;
-	b=WALYis9KV8ot5iUKnw2WdyGphdWmaS/ujr36H4agxk1nHvlrCJXnffzTy6tzILjAKt62
-	 hniS6MNUKiEcOkpNuaEoQhEunHHlzn7Fl13ZqIb4ffCtTT/xDMc6M4xE0NjzGdbCXwp2t
-	 EjW4P+WLhvKnFrzBwsbz72+PCAFk3kia5+9s7S2Br0cgGlrj+hhioJmL/o3i7e8/Thc8/
-	 1wNYozQmPqOgYYxOvey6ANEOGAfJtjPX71of90xvvSjUHJvpgULxRiL7D2z/QBsfAXE9L
-	 vXjK5W2pVfWNhG/MjZSpmkkYby878EkdmQ1HpImPw7XAHk8Tqfl2dOLdkSUVXWaU1EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006010;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=1eosvQR289mOT+z7Dkz9BBZmLbU8/UW15m2euuVswNs=;
+	b=NxhNWnqA8xk+ZEdEKZsS0BlGugKQ2Q54OY1kd8hqn0nUPmY/5TBLEztTw7WnvxJ5RIew
+	 nzp7jM2ugl2t7xwkC5plnph7SBxYV1T96R2/b01KSAHQ8w+yQbUMUXaM8lecvRqLKpMEe
+	 ZACjqbpWbM0vbsLpUDfPXac1RkMYnJ7NOL3M/LH6qWIxs5q71oHP4R7jJKY7AX74w7fbf
+	 o4KussIbL2A4+R4sZwp8aXB4x5l2ibTRCMWiLJQASP35c7eJvck/QlmZPHd0V2kVEL2g/
+	 izJq0+3vc/4YD/CqmqL3SkDiXp0BLTztBjtoLDxU1h6TqFju3or9fYaFzBYox44RwmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddzcwnTu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFXpmGGl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4781C606A31A;
-	Fri, 11 Dec 2026 16:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B797606A33C;
+	Fri, 11 Dec 2026 16:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddzcwnTu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A192F1F01562;
-	Fri, 11 Dec 2026 16:19:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFXpmGGl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38F21F01565;
+	Fri, 11 Dec 2026 16:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005958;
-	bh=oJ4yRFWRaRTtv1jmhyRDidmtsMRLSHfnu2dR9v33dc4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ddzcwnTuELxdU0mg9/LtRpj5axSaEPPBZIoGgfRfRoT2hnIIvAxZ5UuLtL/ZhjfHm
-	 psonEi6Mlb1gl8UaIU227qeh1BtMfEcEgRb/FwfD1BiHuvFyGFIghsT+Y5RUScohyz
-	 Zbrv7V7nr6T8FRsPS7LuvUAUF3R8e2XesKpc6y1+x3GK89um/vhlKmVgtzz/h0ROx1
-	 jTI1xqlaJuJz0PMboDZ77MPGafNrTLwl4YI6pxvL//znI0ks+wUZf0udUtiX/FAfLf
-	 PwunAgfM8zl4GdaQHAmN9v8uEice/DJw2lvKiKVxSZwfQJlBMqp7QQwexG4UGaCZ1X
-	 MEcyJ5wCyLE5A==
-Message-ID: <c7d610d4-2b94-4c03-84f3-99c8d17604af@kernel.org>
-Date: Fri, 11 Dec 2026 09:19:17 -0700
+	s=k20260515; t=1797006009;
+	bh=1eosvQR289mOT+z7Dkz9BBZmLbU8/UW15m2euuVswNs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hFXpmGGlx3LXIObGe+QRaiO1Ixy4Ccw0oNj+tbW70f6kmEjEc5bucncnbbaYrmgmq
+	 H/tlit+Bi1gJTtGMQ6TnFi6KxdreoPtz0+gVVolGnpewZu78ekzmp8RkQOladPTBil
+	 WTW1p/xmRVtaK+/0jAX011RoOwoSCDHa2hwI8Yewm6ODndi4mLmxjw/CAheq+8qATU
+	 D2pFXHfe3oiJWFJXlfVUG0sXt6M9mZDUIVOQF/xOtMUzgaExgXHFB6zF+pY2inbeTp
+	 v/KzdsCg5aduFBCNi2go+rQMBWEJJ7tSP7xxNQNPInCAkPaq/jF4X/ElbYa0O0TV4L
+	 xHxaQkVZZBWyA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B57391B055;
+	Fri, 11 Dec 2026 16:20:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,141 +53,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iproute2-next v2] ip: xfrm: add IP-TFS mode and iptfs-opts
-Content-Language: en-US
-To: Andrii Tereshchenko <opensource@andrii.net>
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, Christian Hopps <chopps@labn.net>,
- Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-References: <b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net>
-From: David Ahern <dsahern@kernel.org>
-In-Reply-To: <b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 00/13] net: Report requester's port ID in FDB
+ notifications
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179700600840.774357.13197622671503399288.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 16:20:08 +0000
+References: <cover.1796387296.git.petrm@nvidia.com>
+In-Reply-To: <cover.1796387296.git.petrm@nvidia.com>
+To: Petr Machata <petrm@nvidia.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, razor@blackwall.org, bridge@lists.linux.dev,
+ idosch@nvidia.com, aroulin@nvidia.com, mlxsw@nvidia.com
 
-Review comments from codex inline
+Hello:
 
-On 12/4/26 9:44 AM, Andrii Tereshchenko wrote:
-> diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
-> index db80a0e0..e249c323 100644
-> --- a/ip/xfrm_state.c
-> +++ b/ip/xfrm_state.c
-> +	if (mark->m)
-> +		addattr_l(&req.n, sizeof(req.buf), XFRMA_MARK, mark,
-> +			  sizeof(*mark));
-> +
-> +	if (rtnl_talk_suppress_rtnl_errmsg(rtnl, &req.n, &answer) < 0) {
-> +		fprintf(stderr, "the SA could not be read back; IP-TFS support was not checked.\n");
-> +		return IPTFS_SA_OK;
-> +	}
-> +
-> +	info = NLMSG_DATA(answer);
-> +	len = answer->nlmsg_len - NLMSG_SPACE(sizeof(*info));
-> +	if (answer->nlmsg_type == XFRM_MSG_NEWSA && len >= 0) {
-> +		if (info->mode != XFRM_MODE_IPTFS) {
-> +			ret = IPTFS_SA_OTHER_MODE;
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-[Severity: Medium]
-Can this diagnose a different SA from the one selected by update?
-On kernels with exact GETSA matching, UPDSA uses masked mark matching
-while GETSA compares both mark fields exactly.
+On Fri, 4 Dec 2026 13:43:43 +0100 you wrote:
+> Every netlink message carries a port ID in the nlmsg_pid header field. The
+> port ID identifies a netlink socket. In a request it is the port ID of the
+> socket that sent it. When a change that results from a request is
+> announced to the multicast listeners, the kernel puts the port ID of the
+> requester in nlmsg_pid of the notification. For changes that the kernel
+> initiates by itself, such as aging, nlmsg_pid is zero.
+> 
+> [...]
 
-For the same destination, SPI, protocol, family and direction, install a
-tunnel SA with mark 0x12/0xff, then an IP-TFS SA with mark 0x10/0xf0.
-Updating with mark 0x12/0xff selects the newer IP-TFS SA through its
-mask, but this GETSA returns the tunnel SA.
+Here is the summary with links:
+  - [net-next,v3,01/13] net: Introduce struct ndo_fdb_parms
+    https://git.kernel.org/netdev/net-next/c/150ee89761fa
+  - [net-next,v3,02/13] net: Pass struct ndo_fdb_parms to ndo_dflt_fdb_{add,del}()
+    https://git.kernel.org/netdev/net-next/c/1f356b609ba4
+  - [net-next,v3,03/13] net: Pass portid to ndo_fdb_get through the structure
+    https://git.kernel.org/netdev/net-next/c/77ea3d14e988
+  - [net-next,v3,04/13] net: bridge: Pass struct ndo_fdb_parms a bit further
+    https://git.kernel.org/netdev/net-next/c/9c89590c320a
+  - [net-next,v3,05/13] net: bridge: Pass portid through FDB notifications
+    https://git.kernel.org/netdev/net-next/c/ebec4e3729b8
+  - [net-next,v3,06/13] net: vxlan: Pass portid through FDB notifications
+    https://git.kernel.org/netdev/net-next/c/1b415535bfb4
+  - [net-next,v3,07/13] net: rtnetlink: Report port ID in bridge and VXLAN FDB notifications
+    https://git.kernel.org/netdev/net-next/c/f94c5778b1b9
+  - [net-next,v3,08/13] net: rtnetlink: Report port ID in bulk FDB delete notifications
+    https://git.kernel.org/netdev/net-next/c/f1a88db18f67
+  - [net-next,v3,09/13] net: rtnetlink: Report port ID in fallback FDB notifications
+    https://git.kernel.org/netdev/net-next/c/7a0e6095f684
+  - [net-next,v3,10/13] netlink: specs: rt-neigh: Extend the delneigh request attributes
+    https://git.kernel.org/netdev/net-next/c/20580e402b0f
+  - [net-next,v3,11/13] tools: ynl: Add NLM_F_BULK
+    https://git.kernel.org/netdev/net-next/c/2dd7c0f19520
+  - [net-next,v3,12/13] selftests: net: lib: py: Add RtnlNeighFamily
+    https://git.kernel.org/netdev/net-next/c/ccbaf0ebd982
+  - [net-next,v3,13/13] selftests: net: Add a test for port ID in FDB notifications
+    https://git.kernel.org/netdev/net-next/c/5ccbf4edf375
 
-The resulting regression makes a successful IP-TFS update exit 2 with a
-wrong-mode error.  The returned SA needs to be tied to the updated
-object before its mode is used as a definitive result.
-
-
-> +		} else {
-> +			parse_rtattr(tb, XFRMA_MAX, XFRMS_RTA(info), len);
-> +			ret = IPTFS_SA_NO_SUPPORT;
-> +			for (i = XFRMA_IPTFS_DROP_TIME;
-> +			     i <= XFRMA_IPTFS_PKT_SIZE; i++) {
-> +				if (tb[i])
-> +					ret = IPTFS_SA_OK;
-> +			}
-> +		}
-> +	}
-> +	free(answer);
-> +
-> +	return ret;
-> +}
-> +
->  static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
->  {
->  	struct rtnl_handle xrth;
-> @@ -310,6 +388,7 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
->  	__u32 pcpu_num = -1;
->  	__u32 if_id = 0;
->  	__u32 tfcpad = 0;
-> +	struct xfrm_iptfs_opts iptfs = {};
->  
->  	while (argc > 0) {
->  		if (strcmp(*argv, "mode") == 0) {
-> @@ -463,6 +542,9 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
->  			NEXT_ARG();
->  			if (get_u32(&pcpu_num, *argv, 0))
->  				invarg("value after \"pcpu-num\" is invalid", *argv);
-> +		} else if (strcmp(*argv, "iptfs-opts") == 0) {
-> +			NEXT_ARG();
-> +			xfrm_iptfs_opts_parse(&iptfs, &argc, &argv);
->  		} else {
->  			/* try to assume ALGO */
->  			int type = xfrm_algotype_getbyname(*argv);
-> @@ -653,12 +735,25 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
->  	if (tfcpad)
->  		addattr32(&req.n, sizeof(req.buf), XFRMA_TFCPAD, tfcpad);
->  
-> +	if (iptfs.set) {
-> +		if (req.xsinfo.mode != XFRM_MODE_IPTFS) {
-> +			fprintf(stderr, "\"iptfs-opts\" requires \"mode iptfs\"\n");
-> +			exit(1);
-> +		}
-> +		if (xfrm_iptfs_opts_addattr(&req.n, sizeof(req.buf),
-> +					    &iptfs) < 0) {
-> +			fprintf(stderr, "XFRMA_IPTFS_* failed\n");
-> +			exit(1);
-> +		}
-> +	}
-> +
->  	if (xfrm_xfrmproto_is_ipsec(req.xsinfo.id.proto)) {
->  		switch (req.xsinfo.mode) {
->  		case XFRM_MODE_TRANSPORT:
->  		case XFRM_MODE_TUNNEL:
->  			break;
->  		case XFRM_MODE_BEET:
-> +		case XFRM_MODE_IPTFS:
->  			if (req.xsinfo.id.proto == IPPROTO_ESP)
->  				break;
->  			/* fallthrough */
-> @@ -781,6 +876,19 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
->  	if (rtnl_talk(&xrth, &req.n, NULL) < 0)
->  		exit(2);
->  
-> +	if (req.xsinfo.mode == XFRM_MODE_IPTFS) {
-> +		switch (xfrm_state_iptfs_check(&xrth, &req.xsinfo, &mark)) {
-> +		case IPTFS_SA_OTHER_MODE:
-> +			fprintf(stderr,
-> +				"Error: the SA is not in iptfs mode; \"update\" does not change the mode of an existing SA.\n");
-> +			exit(2);
-
-[Severity: Low]
-Can the read-back attribute a replacement SA to the completed add?
-Another administrator in the same network namespace can replace the SA
-between these separate transactions:
-
-Process A                         Process B
-add IP-TFS SA succeeds
-                                  delete that SA
-                                  add tunnel SA with the same identity
-GETSA returns the tunnel SA
-exit(2)  <-- false failure
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
