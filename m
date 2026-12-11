@@ -1,86 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980916;
-	b=Mg4Ou7+lG/rv2j+mSkD9YtnHJQTYgxCnqKpvGLHbk+6od/j3SeP6IpDG0kgwtUrV7/lS
-	 hZF70md1byfzwgUfTZWTICdAbsXFddgUEWu3elwJq4AtZLX+BMSlqCwKeCQMwTAfNN2kc
-	 1Z1zrMIewRtMTRuDzEBjRmdtD0Sx1iueICPsxluQvoOjvi7CkEjO/XNhmiWcG+Na9rr4e
-	 SPnBtdwjp1pcc6TQt3kM7+TlH5/H8MSqDZvaxfbbkYaUu7ZhjaMK0P4TfBgZ3JZyUUCzu
-	 u864fG1bNL2/VarYR4PEJlByVSP9kLUxh4QeoEW9VCpIkfY/M02P5UEOsUFXYHFzufg==
+	t=1796980967;
+	b=JxHHDLxh6f72pKi7Jh3matF+5izZl1zmdmNtk6PWhoQ5tsvnTx/QibKwTATJu7Z/dAXr
+	 ZENx7tjRgBlIBFWDRp0OOCIPAZew2ryA5mw2Q0+RGPool/HEATIrq3iBG9AstzWe8nr8f
+	 GDstBZnbdl4is56nj7mY/1icYJoJCmVwkbx5uxTPSILhKl+s/mDYKOVxf6uma5HeVrq/d
+	 5nSv1mop/RS1E03vJ4Cxlz0zk0gF1plhvu6Q8rJIVpcmRgNPaJjKq0QOflYesUFNjPSyf
+	 iXVawfY2sK0lX33Ggcap6rqvQP3VeONrxNp2mqu6qFtxEnTWR9vFiij+ku2DNaxhZvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=;
-	b=M03+r+85+wMG9Q9FG2WTRTbg3hi+y/3XbrcyHuDqoFoVX9kdeXNTUFcGCLYjFX4rQ3kP
-	 con4koM4eqD9/awWH8U8bs0NDXfdqu7GEDhrf94NnWaf+A5IfoEhgPYVjudW1B1xt6CuJ
-	 E+hGTze1h5/OU/mLp5FRMElrajHwVGHZ0lMASH5SPzlaUnQO9lBX4T8R2GLWiyx/hf6rD
-	 7fyRHDq8I4bnTplX7Ukn7DFInqI9s64uiJOySdnSnCGWMDQu1HjmTQkdoeO6Aj2FGzX4j
-	 pxEjmiNxyRcUKTJWNSmhf4fXSPWUDDDNNpjqEbSOzrKgsmCKQCZh07V2ootnpxyikpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980967;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Yo1nLbKB0SEaznVP+Jlws9Uwcph/DxglHBLoJdRRViE=;
+	b=yNkCvCrrSrmUtG3E1uU8EgcArXl+vvAnt3YOMuFgrfzLIx2ve8xAAVVJawqrtX/GtuKP
+	 3EglSVSiRRSnvcmwyBxm2hkPSlA1TcX+6EMiE39jKER48MLhRXrfQbaftXJXGMSmeiqf/
+	 4uBEbM0N2JfH4oezMDMq6bM78R91BcHXP6J7X1ERP9ldScCAOWWttyxLz5B/J7XuWuI1/
+	 JGoXlpaZcHUutvhqBVtD1x2yZbcFguIc49zYCmQ11U36R35Hg0cdeIaE0s+HcQH/YGeC4
+	 o3AVEV3u3D5vn4gePAFRrIyShqVWB1epNLWqAXRmUxET9mtX0x2H5RY2hZXrF+UWOEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PZb39m/W";
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=KdLa+nVh;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19256606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19256606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62775606A31A;
+	Fri, 11 Dec 2026 09:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62775606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PZb39m/W
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e62bd929acso283287b3a.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:21:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980915; x=1797585715; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=;
-        b=PZb39m/WACB8+/NcgdzYmiYbDeJA4nEe97buNNVZ7qz64ut0JmhCaHAkSDnL0ODcbf
-         nlYI0NeqKkB/HEFCeTuWLh3vl7HNyo6T9C1BPHidDPozMyquSJ2ZBgAsEiCaBoLdJqZx
-         3Z/8DSpmvAs41Q2HjKDaca9o31Hrw2ahQ/n2M6IL8KwOVPsk8/bxPRhRWp/dvDmcLLRd
-         6ONEeDEazU2tDPUVdPGXfTCsojlOhoYaCWoMBw7bI1jsy9SjdUryMUMg4hEYbJQMD9R7
-         DWHPhsvNvXxrTCs6wp3J/20RL1TtsDZKPAHy8ZxJ/OJq/wwFMzEtwvi4h31/n4R3CLCq
-         C8Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980915; x=1797585715;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=;
-        b=z9swwjQiwgMKArkx7BlmrE5WPXoWY2+QmpSugDxrzzjcZHYlvTryLZ/COLaEPg4f3I
-         0sUqDEMRwmh+UJkzr8uMGzs8fh6Jo20WGEaDkFxGpI4Xb4LXKIO6w+2YRCuqwQPNPOYb
-         DBI1/cMYRLZrVs3ebnTrXFNpBcg73Sm1T3J/uEEXFtm5/rz/HvXn7dqIVLmwbaezeYqu
-         +esGcD/Y9BaeoM2buPqer7Bw++R48s3R9e27HSuBDeUvRHw0J8ocgHESzuTayhHdNogy
-         BNzzWtBy7Qy2AoGxOPu2NLODHk5ltUTliCRAQhq+03uarbYXdaCW/p6uWL+ytLdrEAG3
-         o6rA==
-X-Forwarded-Encrypted: i=1; AL+hErE4AshDV4RRuuup5oI9OSy40V6RIiznMocnLi0pX/Q+LKHw1jUZuKImhN1a3PwExx9WaVVhBdg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+KVVeqQFhp+s6iOSOOj0c/JBQO2yvk4eQNPmADE0B16+YUGDn
-	Zh9nWI8dmpZ+duGCXzc09O3NS8/gqjB6iWjy0TsJqT8nxHmDrlLYonX5
-X-Gm-Gg: AZFdTZekv2L+z1SzUvY99qyUZO1Qn6w6AhOTISKwxvvTOxi2jpbQ6BKBX+S6NhcJ+OK
-	XO9G6jddIKnz0R+MiZv9Gmo7S0fZ6vtVEcug3q0sU02K7bMR3CeN2d1buNFkXvRB5weFK7bnLP4
-	44kPqCk0bhZtNLSjo7IiBXrKzQTfKmrWOvd81PZGNf2wNyFCB+PhEz5rM1gym4vfpHr4D3sc14K
-	MZjMo+pJdAsNkiYrJ+cPdJPxiL3lw8xYBfjXBIpQBKH+QwyKw04fEbVIjAuDnWUb6jrmOTiFN46
-	X4GcvxZ9QzyrrRactixwPTe+O339ba5CcEqZjqN8xwwOiBzpZdG89+E1n0ehVq80EIAgZJFwAyd
-	814M1NGoyqMh59MmE2NZlYaSB4YCQaTBiQ0UZ9OdsVpteQe7qAlF0248gphBFstecMz37xqXSVu
-	Hdqdqvf08JgKsMJ6+GovbYEOaosSwddqIemyV9ADvzt/XQYkvh026B2ITgLYiMa3zDw+jBIZvCQ
-	nAgbB/HLVsSSoytN5818262VS6UBONMF5YE3yx5kFR54atYipK9reaEYs8395CS+T3BIC66howF
-	K1lIA0hxxsrOxnJlGUP585XYfvDa/M2CClK6
-X-Received: by 2002:a05:6a00:4b4a:b0:8e0:6d07:f113 with SMTP id d2e1a72fcca58-8e7c8862644mr2505607b3a.56.1796980915094;
-        Fri, 11 Dec 2026 01:21:55 -0800 (PST)
-Received: from [192.168.33.222] ([2001:19f0:ac01:8bd:5400:4ff:fe0f:a5ed])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e8be0859casm124240b3a.27.2026.12.11.01.21.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:21:54 -0800 (PST)
-Message-ID: <9faf4fea-acce-4fb0-b8d7-03f11c6901c3@gmail.com>
-Date: Fri, 11 Dec 2026 17:21:50 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=KdLa+nVh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796980916;
+	bh=Yo1nLbKB0SEaznVP+Jlws9Uwcph/DxglHBLoJdRRViE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KdLa+nVh/5XgkkYSsgqB4IuxqBY5vWYe75K7+JOUf2ejZcS4J3b1MKxNexe2H0TjJ
+	 6R868fBzWHz4SS4jNGAfBSxoWK1tH3H1aUcwOgoffdZidWAD6jES8VBQ6VuHkwv58e
+	 4GRtx8xRkcT6FNlviUprc9zVFYmzwJTZVkIyvTM4=
+Received: from [129.217.186.248] ([129.217.186.248])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BB9LrBx006460
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 10:21:53 +0100 (CET)
+Message-ID: <7466e19f-8b66-428c-ac01-44607b3af40e@tu-dortmund.de>
+Date: Fri, 11 Dec 2026 10:21:53 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,90 +57,50 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/3] net: airoha: npu: release PPE statistics mapping
- on deinit
-To: Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-4-yyh94306@gmail.com> <axu5cMW6a1Hm2N8n@lore-desk>
-From: yyh94306@gmail.com
-In-Reply-To: <axu5cMW6a1Hm2N8n@lore-desk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v8 0/4] veth: add Byte Queue Limits (BQL) support
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+        bpf@vger.kernel.org, Chris Arges <carges@cloudflare.com>,
+        Mike Freemon <mfreemon@cloudflare.com>,
+        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com,
+        David Laight <david.laight.linux@gmail.com>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Lorenzo,
+On 12/8/26 20:05, Simon Schippers wrote:
+> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
+> latency by dynamically limiting in-flight packets in the ptr_ring and
+> moving buffering into the qdisc where AQM algorithms can act on it.
 
-That ordering holds when unbinding the NPU supplier itself (since the
-device link unbinds airoha-eth first, and then npu->dev releases its
-devres).
+Hi,
 
-However, airoha-eth and airoha-npu are separate platform drivers/modules
-and airoha-eth implements .remove = airoha_remove(). If only airoha-eth
-is unbound/rebound (or rmmod/modprobe'd) while airoha-npu remains bound
-(for example, when NPU is built-in or still loaded/shared with WLAN):
+I will handle the Gemini review [1] in v9, and I will wait for the
+Claude review before sending it:
 
-1. airoha_remove() -> airoha_ppe_deinit() -> airoha_npu_ppe_deinit()
-    runs and drops the NPU reference via airoha_npu_put(), but npu->dev
-    stays bound, so devres_release_all(npu->dev) does not run.
-2. On the next airoha-eth bind + TC flowtable offload setup (on EN7581
-    with CONFIG_NET_AIROHA_FLOW_STATS), airoha_npu_ppe_stats_setup()
-    calls devm_ioremap(npu->dev, ...) again and overwrites npu->stats,
-    leaking the previous mapping and devres entry on npu->dev until the
-    NPU device eventually detaches.
+- 4 of the 6 Mediums are the same race (a flush undoing the sysfs reset
+  of coal_step_shift), handled by one smp_mb() in the slow path of the
+  flush, __dql_completed_batched().
+- byte_queue_limits/limit: bql_set_limit() now rejects writes on devices
+  with coalescing, as the 0444 mode can be changed with chmod.
+- veth keeps one unit per packet, as discussed in this thread, now
+  documented in the ABI. qdisc_avail_bulklimit() should not matter:
+  try_bulk_dequeue_skb() subtracts skb->len from the BQL units left, so
+  it dequeues fewer packets than the limit allows, never more. Before
+  BQL it was 0 on veth, so there was no bulk dequeue at all.
 
-Calling devm_iounmap(npu->dev, npu->stats) and clearing npu->stats in
-airoha_npu_ppe_deinit() balances the mapping lifetime for consumer-only
-unbind/rebind as well, while remaining safe on supplier unbind because
-devm_iounmap() removes the devres entry before devres_release_all() runs
-on npu->dev.
+[1] https://sashiko.dev/#/patchset/20261208190531.72492-1-simon.schippers@tu-dortmund.de
 
-Best regards,
-Yanghan Ye
+Thanks,
+Simon
 
-在 2026/12/11 16:50, Lorenzo Bianconi 写道:
->> airoha_npu_ppe_stats_setup() maps the NPU PPE flow-statistics region
->> with devm_ioremap() on npu->dev and stores the pointer in npu->stats,
->> but airoha_npu_ppe_deinit() never unmaps it. Because the mapping is
->> tied to npu->dev, tearing down and reprobing Ethernet while the NPU
->> supplier stays bound leaves the old mapping behind.
->>
->> In airoha_ppe_deinit(), callers already clear eth->npu and wait for RCU
->> readers before invoking airoha_npu_ppe_deinit(). Release npu->stats
->> with devm_iounmap() and clear the pointer at the start of
->> airoha_npu_ppe_deinit() before mailbox allocation can fail.
->>
->> Fixes: b81e0f2b58be ("net: airoha: Add FLOW_CLS_STATS callback support")
->> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
-> I guess this is not necessary since the mapping will be released during npu
-> device unloading and airoha_npu_ppe_deinit() runs just before it, right?
->
-> Regards,
-> Lorenzo
->
->> ---
->>   drivers/net/ethernet/airoha/airoha_npu.c | 5 +++++
->>   1 file changed, 5 insertions(+)
->>
->> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
->> index 2aea420bc..c3dd252b8 100644
->> --- a/drivers/net/ethernet/airoha/airoha_npu.c
->> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
->> @@ -357,6 +357,11 @@ static int airoha_npu_ppe_deinit(struct airoha_npu *npu)
->>   	struct ppe_mbox_data *ppe_data;
->>   	int err;
->>   
->> +	if (npu->stats) {
->> +		devm_iounmap(npu->dev, npu->stats);
->> +		npu->stats = NULL;
->> +	}
->> +
->>   	ppe_data = kzalloc_obj(*ppe_data);
->>   	if (!ppe_data)
->>   		return -ENOMEM;
->> -- 
->> 2.43.0
->>
