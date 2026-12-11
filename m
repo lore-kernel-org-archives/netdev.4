@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986887;
-	b=j1zvtKt+LZ5vj2P2kvvoZnSgaJL8SY6gy2vMFlmuuIMPcSZUhEh7ckjZzAQThqu8a2H3
-	 tvqViCr9yDOF6B7mosDC2iKLzRR925Y2V0sPH9X4aK75Lg+L+bYlzoemi3X0FbwAFeaP2
-	 jd4tC6pypg6uUcihnKLMQwcHM+LHE3iBmkTB/mHr+V1s0fWraYvtiYORSLAAxlN3e05fk
-	 JRe0PKpl6DPW0d4bpRL8vd8xF3ApXs2aNhyAby1ztfo/BLC3ZbF93zo9hP2kyw8j9tBRc
-	 10wDPzFrRPVIFJHANtpNEtm+g6Xp3AT44V1Byz9s+sIPGp84EWGhis5gx/XLGBYVUNw==
+	t=1796986894;
+	b=DgvsBekU89H71M62ymvXwUzFNfRqKFUy1s+Kr5wGQbJBwXVmQ+V+lGysgS7G0aIOWWol
+	 PODFfGvhHboS+1Ze7jV09w90xJeneKn6qx8vJTE7LgACRM+I89GBQZxjrjDMAsCvb0rsN
+	 oMN41yDYqVlqvbBUPGEyDapUAtOKZnYuq63ZeSwWUTHQW/RTgYgQkfF13HoWDpH50mV6I
+	 nUb9ItpUV2Vt8ZGF1NZyuCVxNX7PDTMQ0ihzI5ij00+tOESM5Zy3lK4oLZdlDq81HRiUZ
+	 vRD+2mVZx361c/xBPPJaSbugRvcPgyzdcnP2BZwdMVPM/HFYWwGzbS1AYbFk4e8avdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986894;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=haBVGvOYrnhQO2uCkQaH91FBHlS8vLmABeYj8442jQo=;
-	b=hi+saKDaerOY3T5B0/8Hcl75iJ/mJa+xqkgywl2f1Onh/mXI9jOPxeTvGxbJrWkSyJBp
-	 a/Xmst41B9AEWXUWLHD82rloijKeJ/VNxx0RVqDknckie0kEvFbZx5MP++MjwG+KK9Iui
-	 Uo37adkf/f0dkbLlOtXtSeacE4D2ZuNp+ON02ymo5TvKqP1lk+hMjHokrTir+Y00+tVxh
-	 TBLFOveLqfroCl8ZqcXnVLM8nKrd2tgF1NjNKzP84PGdMSRdWrQkp/qg9i+7QpGm0ESL3
-	 +lWCAx6zmRGoEVYutYGcQgrJ+j39e/daEmgPCQzTldtj+Q/d5XPFwv0rifkcnUaZDLw==
+	bh=ZWPYbdsGLrfXzObIj3paOMmA/dGwRU9AfAEUBrZs5eA=;
+	b=SSqondQDTDs4WRDHjFfqduTBxUbjs3XdA/x7Jxk+qxQGFZarI8nMB5PukykiwWV/l8E/
+	 pFO6rf+pAj3ti4SSVQyOSjCrk5ntvO8PRVfnqykPRSL9sQ1RQrXyUAx/7dDHr1IqUzI9n
+	 dgjH/1RU2ixNA+Q3O3oD9PPVkDOaeRw+Wk16tJxCM2yidyejGf0R8EAuOXWeevGGnKVtK
+	 PfEebFC/V12c9n1OV1dUrwEeUpfDd/8ZaLovhCcCrZw9TkQdUVYBQcNxwhzEL8TNf47Zi
+	 Oupwcnqab/MEPowPvXFVvtqaR6nVjY+Z1HNrO6IdiDMTjJ9av1ZvPUnVtd64h/fh9DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Yo+t85Ps;
-	arc=none smtp.remote-ip=209.85.221.227
-Received: from mail-vk1-f227.google.com (mail-vk1-f227.google.com [209.85.221.227])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZoNoICA8;
+	arc=none smtp.remote-ip=209.85.128.228
+Received: from mail-yw1-f228.google.com (mail-yw1-f228.google.com [209.85.128.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72088606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72088606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5979606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5979606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Yo+t85Ps
-Received: by mail-vk1-f227.google.com with SMTP id 71dfb90a1353d-5eaaa9b1591so576082e0c.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:01:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZoNoICA8
+Received: by mail-yw1-f228.google.com with SMTP id 00721157ae682-8b10d24345dso7113897b3.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:01:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986886; x=1797591686;
+        d=1e100.net; s=20260707; t=1796986892; x=1797591692;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=haBVGvOYrnhQO2uCkQaH91FBHlS8vLmABeYj8442jQo=;
-        b=ypWZItIbvaL+IQi8+/UYnYgvxvrJQ/DNM5A4DfqRvCuIkLNU4xnlfOnEv6G0w3t00A
-         g2rNH6biTsnzsuA3YotOXBdg7jj3IULmJp+G8u5CaDypWsQ9o/DMc6MOXhuJ1wT3tIcu
-         4xcRbHl5AkqNY1DMAgFIU0pc6ki1YHzaOnU3lydF2njp8W50x7MTyiVwKboNzoYuVNZY
-         DpR1LA24YxxfGT/bivqLZ/RYHrdCICYD/Ax1wF5JaY1qamGPhrA+EMDOS0dfKimzot5F
-         RSWNXOYQFLrUE46RTMQ23XYvfxgytVLi6L8pmOdI1oQBIKAjblkG6NkM0vExZMqLu5vC
-         5qtA==
-X-Gm-Message-State: AB4q+uEdbh5UWjQupIl681hjf4txp1skB2gdsvXCnka2R7uOlgJIesY4
-	ZWxYsMbAN04GRE5aaSMdWxhWF/dAZwx6VhbMFtBr8Fr9hhLCV58rn/wXFhU5XBin1ZLvayF/MIs
-	mR3kDyZI2LnkfmZr4c+CnFA816e7vw2kDQuqNOV6T6ww5YaOS4qbRRLov7FA9FvkdGgfOkSqsMm
-	AIaQQ2FUZPTfX5jUtY4nNnQEPFJxK7oit8Gv21cn85iPU8b9bcZSiWBN8Wu0vErABH7y6ac/+Ht
-	euK/Mst2w+j2cYSO4E0yw==
-X-Gm-Gg: AZFdTZdkUGtyxCaUq40vXTCJBQWZHlK3vbLalvrNaXXJVzzn2qCQl0/swbCxK4ZdnJl
-	lQEnSKPqcq2kmslHq3zWODRkvE6/gYfGkjfRHYM5QTlvuY646vW9iJlvcjkZ3d+K6qI3d0RvnjD
-	1MQUbMhYP3Lav1WHDvdvx51Ynh8oIhbWcsAlLNQptXhd+B8Q5x+yJqDj1OAJ5dmKthtIlGxRwsN
-	X1FO5CwdWlQPwRZGpPRVieZgUl07l89Uf3VQr8LcQNLztCU7GV1DynlkA3n7vaLzKRv/0Pr5vLs
-	eKQ5jlxoh+tYpdfGgF+kMh1dKv6EcdvMbUEqBzj0XGDJDX/8WHoI4YrB1M7/CzsBahWXao4iwzy
-	fbKkD32aLn7b9QRVl6eNcIBeEkPQZSdnySygOd4Hiu1iKY+j6/ZGexfgPtwBz7LSE3RNWmskD8Y
-	GzAYN5R3m7DM22+k4Lu7xpdQzw2ZFCYcJmFxM0Aaz1K/c=
-X-Received: by 2002:a05:6122:f06:b0:5f0:12f8:d4c3 with SMTP id 71dfb90a1353d-5f0675d7de1mr2069084e0c.5.1796986886202;
-        Fri, 11 Dec 2026 03:01:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a12d2b7a4csm84344241.7.2026.12.11.03.01.25
+        bh=ZWPYbdsGLrfXzObIj3paOMmA/dGwRU9AfAEUBrZs5eA=;
+        b=V4G//9G7Oje24sUBkePfcKYjJRIl6aoOQcVY7bbQ0Q/+GGc6dQD2bDAG4sqxLxQYz6
+         nDfjvlKkxRi+ADyusetLW8Q2FiINEpNPeFKu+7YxwmsqjJCvXfoBEx7+7iLGqPIxDdZJ
+         dgOk1VL+5o+WlpkdsfyW3MyxmxsY2AILape3kTtm2/D9VK6+2ZS+Bb2uza1+z+IfjMVR
+         1zf2j+utkitt44Hjo9TXKVlm4x11eXxqa4Oxfx9Ickp2PVzfWWKn99tE3XwGv0sdtPgT
+         i0rETCzdICFTWS0NgZo3I4cYECicjKb5n0VFWlvAUeuC7Xya7/IYUiIa83NapIR51Ivu
+         yuig==
+X-Gm-Message-State: APuU4Z+wn79lJc4/rks8PWQPDXzqrugVsFMcbYtY0O/YZpQu+c7BrbHV
+	0io6lAHmA3TgPeX1G+M7bPh3LxFJyLd/MnclkmgwzxQym+XKW4AZBPFFE3b4MObI/iAC/S+Xs0P
+	/S7GF4Wg2iweSVTR6oZ/K7/dj+7dnodi99VpTtSEacodaZclzmOHz74n0Fyw8eF/LuTWE4fFpQx
+	4trE14cRhb6I17J+kfjbGBc5xF5xPX29gpL8IA/b4KO0xfHE2iX8WYsz7m6VVayioJMB2f0WkLc
+	+uyaJVrRQTdVXOB6S/3lA==
+X-Gm-Gg: AZFdTZdhJTqLvCxeMIOLgcPc94DrHIbwjcAjAqrXd+Sx93D0e9P2g8qAnoOJ7vwp4Rt
+	Z7JdlJXloIowjUa99jekBmOFazG9YXwtgIQf9RFLQ0a6xUkU5S17/OiMZ3zoBqX7UWCstnXKvV/
+	TDk9gXwW4zR7vxtsZBuuy5x8sHjSDSK9Eb9Zte/wfqZslSTHQ1n2mYUMWJRdXi2psHrqfM0XnMR
+	AHCORfFkmfqmxjZ2669TpCaZHs9FSlRWEgTfs/BG8gRr3OdQSUwy1UPWrbUU8C/zwAS23X+fEgL
+	XzuLJKC+Mwrotw7D2/KO2PSEwYgobuKlE/OqvoO0nUyeRIalYuf4ZNG63awq9vkuNVuOQ1MOkJz
+	rg8TdYU95FapveG+b6Jq8C8PvAlkYLiUNvRzbxzL30U3TA7yoV/0ntAkM55OeytgEB7zBCeXQpQ
+	6GC6hyB10NmbScC2CQ/mgSRojIMj9ca6z/5u3hf1X3/YEViw==
+X-Received: by 2002:a05:690c:61c1:b0:8b2:e0c3:1f4d with SMTP id 00721157ae682-8b75eb080c3mr15285547b3.37.1796986892271;
+        Fri, 11 Dec 2026 03:01:32 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
+        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b75eb7989bsm208547b3.28.2026.12.11.03.01.31
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 11 Dec 2026 03:01:26 -0800 (PST)
+        Fri, 11 Dec 2026 03:01:32 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-384c78aa0dbso933174eec.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:01:25 -0800 (PST)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869865a304so1976596eec.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796986885; x=1797591685; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796986891; x=1797591691; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=haBVGvOYrnhQO2uCkQaH91FBHlS8vLmABeYj8442jQo=;
-        b=Yo+t85Ps8pgzF1WQhjflDUNgoyJJhE0my0fpYhIDMh8i3XV2mOcT6YTxTMaJpsab/V
-         OgRy6X5L97AI35Ee3HUxPsjKZUdv2RYKuGI7vhfjqf/9WzgmEEaAk8VOVFC4fGhIdou8
-         YpRaAobqT5M9eltQYrhTPGstWC8SPl7NuPiS8=
-X-Received: by 2002:a05:7300:7fa2:b0:389:c2f3:b1c1 with SMTP id 5a478bee46e88-389e35d8650mr2196814eec.7.1796986884651;
-        Fri, 11 Dec 2026 03:01:24 -0800 (PST)
-X-Received: by 2002:a05:7300:7fa2:b0:389:c2f3:b1c1 with SMTP id 5a478bee46e88-389e35d8650mr2196770eec.7.1796986883871;
-        Fri, 11 Dec 2026 03:01:23 -0800 (PST)
+        bh=ZWPYbdsGLrfXzObIj3paOMmA/dGwRU9AfAEUBrZs5eA=;
+        b=ZoNoICA8JSPT3ojNQmJkqc9kH8F/4bS+0WvEfFtyJrjmXnV7NL3tY44LSgeqD4ZtLY
+         MTn7JLq7NHaBT4TYpfyr8eCgKJIr56rlDxSqJiAWvWyrMAyZNbop/bfBPhtI6U6Q42Tt
+         aBliG5NvzRYyY7y2oAGb3h6fil/5grTOBJ538=
+X-Received: by 2002:a05:7300:ed0a:b0:381:1eb7:938e with SMTP id 5a478bee46e88-389e344f48cmr2530483eec.4.1796986890354;
+        Fri, 11 Dec 2026 03:01:30 -0800 (PST)
+X-Received: by 2002:a05:7300:ed0a:b0:381:1eb7:938e with SMTP id 5a478bee46e88-389e344f48cmr2530450eec.4.1796986889486;
+        Fri, 11 Dec 2026 03:01:29 -0800 (PST)
 Received: from H10-S2 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e6ff316fsm4846774eec.0.2026.12.11.03.01.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e6ff316fsm4846774eec.0.2026.12.11.03.01.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:01:23 -0800 (PST)
+        Fri, 11 Dec 2026 03:01:28 -0800 (PST)
 From: Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>
 To: mkubecek@suse.cz,
 	andrew+netdev@lunn.ch,
@@ -104,10 +104,11 @@ Cc: netdev@vger.kernel.org,
 	bhargava.marreddy@broadcom.com,
 	ajit.khaparde@broadcom.com,
 	Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>,
-	Kumar Mudide <kumar.mudide@broadcom.com>
-Subject: [PATCH ethtool-next 1/3] bnge: Add register dump support for Broadcom ThorUltra devices
-Date: Fri, 11 Dec 2026 05:01:05 -0600
-Message-ID: <20261211110107.188901-2-ramakrishna.koduri@broadcom.com>
+	Dharmender Garg <dharmender.garg@broadcom.com>,
+	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>
+Subject: [PATCH ethtool-next 2/3] bnge: Register dump support for extended PCIe statistics
+Date: Fri, 11 Dec 2026 05:01:06 -0600
+Message-ID: <20261211110107.188901-3-ramakrishna.koduri@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261211110107.188901-1-ramakrishna.koduri@broadcom.com>
 References: <20261211110107.188901-1-ramakrishna.koduri@broadcom.com>
@@ -123,257 +124,323 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The bnge driver supports the Broadcom ThorUltra family of Ethernet
-devices. Add a register dump parser for it so that "ethtool -d <ifname>"
-decodes the data returned by the driver's get_regs() callback instead of
-printing an opaque hex dump. The parser is registered in the driver
-table in ethtool.c and the new bnge.c is added to the build.
+Newer ThorUltra firmware reports more PCIe statistics than the basic set
+decoded so far. The bnge driver advertises how much of this data is
+valid through ethtool_regs.version, and each version appends a block
+right after the previous one, so decode the additional blocks according
+to the reported version:
 
-The register buffer is laid out as follows:
+  Version  PCIe statistics block      Size      Total size
+  1        base layout (existing)     96 bytes  96 bytes
+  2        + extended layout          416 bytes 512 bytes
+  3        + complete layout          56 bytes  568 bytes
 
-  Offset            Length   Content
-  0x0000 - 0x310f   0x3110   PXP registers
-  0x3110 onwards             PCIe statistics, present when the driver
-                             reports a non-zero regs->version
+ - version >= 2 (416 bytes):
+   - TL credit histograms for NPH, PH and PD
+   - Completion latest times, and the longest and shortest read times
+   - Latest, longest and shortest read headers (4 entries each)
+   - Write latency histogram with its min/max, event counter,
+     accumulator and all-normal count
+   - Posted, non-posted, other, blocked and completion packet counts
+ - version >= 3 (56 bytes):
+   - Read latency histogram with its min/max, event counter,
+     accumulator and all-normal count
 
-Only the non-zero PXP registers are printed, as an offset/value pair.
+The PCIe statistics follow the PXP registers, starting at offset
+0x3110. A driver or firmware that only reports an older version no
+longer gets blocks of zeroes printed for data it does not provide. As
+before, every block is checked against the length of the register buffer
+before it is read.
 
-ethtool_regs.version tells the parser which data is present, and each
-version includes the data of the previous one:
+Table entries that have no size are printed as headings, so the related
+counters are grouped in the output under "TL Credit NPH Histogram",
+"Wr latency histogram" and so on.
 
-  0  PXP registers only
-  1  + PCIe statistics, base layout (96 bytes)
-
-The PCIe statistics decoded by this patch (regs->version >= 1) are:
-
- - PL, DL and TLP signal integrity errors and the link integrity
- - TX/RX TLP and DLLP traffic rates
- - Equalization phase 0-3 times (ms). The device reports them as one
-   64-bit value that packs four 16-bit phase times
- - PHY LTSSM histograms 0-3 and recovery histograms 0-1
-
-They are decoded through a table that describes the name, offset, width
-and print format of every counter, so that supporting further counters
-only needs new table entries. A register buffer that is shorter than the
-data it should hold is reported with an error instead of being read
-past its end.
-
-Reviewed-by: Vikas Gupta <vikas.gupta@broadcom.com>
-Reviewed-by: Kumar Mudide <kumar.mudide@broadcom.com>
-Reviewed-by: V.S.Rama Krishna Nemani <vsrama-krishna.nemani@broadcom.com>
+Reviewed-by: Bhargava Marreddy <bhargava.marreddy@broadcom.com>
+Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
+Reviewed-by: Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>
 Signed-off-by: Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>
 ---
- Makefile.am |   2 +-
- bnge.c      | 159 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- ethtool.c   |   1 +
- internal.h  |   3 +
- 4 files changed, 164 insertions(+), 1 deletion(-)
- create mode 100644 bnge.c
+ bnge.c | 233 +++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 227 insertions(+), 6 deletions(-)
 
-diff --git a/Makefile.am b/Makefile.am
-index db22be4..f915cac 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -28,7 +28,7 @@ ethtool_SOURCES += \
- 		  sff-common.c sff-common.h module-common.c module-common.h \
- 		  sfpid.c sfpdiag.c ixgbevf.c tse.c vmxnet3.c qsfp.c qsfp.h \
- 		  fjes.c lan78xx.c igc.c cmis.c cmis.h bnxt.c cpsw.c lan743x.c \
--		  hns3.c fbnic.c hibmcge.c am65-cpsw-nuss.c
-+		  hns3.c fbnic.c hibmcge.c am65-cpsw-nuss.c bnge.c
- endif
- 
- if ENABLE_BASH_COMPLETION
 diff --git a/bnge.c b/bnge.c
-new file mode 100644
-index 0000000..df680f1
---- /dev/null
+index df680f1..7ee86d9 100644
+--- a/bnge.c
 +++ b/bnge.c
-@@ -0,0 +1,159 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Code to dump registers for Broadcom ThorUltra Ethernet devices.
-+ *
-+ * Copyright (c) 2025-2026 Broadcom Inc.
-+ */
-+#include <stdio.h>
-+#include "internal.h"
+@@ -10,15 +10,30 @@
+  *
+  *   0x0000 - BNGE_PXP_REG_LEN  PXP registers
+  *   BNGE_PXP_REG_LEN -         PCIe statistics, present only when
+- *                              regs->version is non-zero
++ *                              regs->version is non-zero.  Each
++ *                              version adds a block after the
++ *                              previous one:
++ *                                version >= 1: V1 stats
++ *                                version >= 2: V2 stats
++ *                                version >= 3: V3 stats
+  */
+ #define BNGE_PXP_REG_LEN	0x3110
+ #define BNGE_PCIE_STATS_OFFSET	BNGE_PXP_REG_LEN
+ #define BNGE_PCIE_STATS_V1_LEN	(12 * sizeof(u64))
++#define BNGE_PCIE_STATS_V2_LEN	(52 * sizeof(u64))
++#define BNGE_PCIE_STATS_V3_LEN	(7 * sizeof(u64))
 +
-+/* Layout of the data returned by the bng_en driver for "ethtool -d":
-+ *
-+ *   0x0000 - BNGE_PXP_REG_LEN  PXP registers
-+ *   BNGE_PXP_REG_LEN -         PCIe statistics, present only when
-+ *                              regs->version is non-zero
-+ */
-+#define BNGE_PXP_REG_LEN	0x3110
-+#define BNGE_PCIE_STATS_OFFSET	BNGE_PXP_REG_LEN
-+#define BNGE_PCIE_STATS_V1_LEN	(12 * sizeof(u64))
-+
-+/* Description of one PCIe statistic.  @offset is counted in 16-bit words from
-+ * the start of the PCIe statistics and @size is the width of the field in
-+ * 16-bit words (1: u16, 2: u32, 4: u64).
-+ *
-+ * Some u64 counters hold several smaller values packed together.  The driver
-+ * stores such a counter as one host-endian u64, so an entry with @bits set
-+ * is read as the whole u64 and the value is taken from @bits bits starting at
-+ * bit @shift.  This gives the same result on little- and big-endian hosts.
-+ */
-+struct bnge_pcie_stat {
-+	const char *name;
-+	u16 offset;
-+	u8 size;
-+	u8 shift;
-+	u8 bits;
-+	const char *format;
++#define BNGE_PCIE_STATS_V1_END \
++	(BNGE_PCIE_STATS_OFFSET + BNGE_PCIE_STATS_V1_LEN)
++#define BNGE_PCIE_STATS_V2_END \
++	(BNGE_PCIE_STATS_V1_END + BNGE_PCIE_STATS_V2_LEN)
++#define BNGE_PCIE_STATS_V3_END \
++	(BNGE_PCIE_STATS_V2_END + BNGE_PCIE_STATS_V3_LEN)
+ 
+ /* Description of one PCIe statistic.  @offset is counted in 16-bit words from
+  * the start of the PCIe statistics and @size is the width of the field in
+- * 16-bit words (1: u16, 2: u32, 4: u64).
++ * 16-bit words (1: u16, 2: u32, 4: u64).  An entry without a @size is a
++ * heading for the entries that follow it.
+  *
+  * Some u64 counters hold several smaller values packed together.  The driver
+  * stores such a counter as one host-endian u64, so an entry with @bits set
+@@ -72,6 +87,195 @@ static const struct bnge_pcie_stat bnge_pcie_stats_v1[] = {
+ 	  .shift = 32, .bits = 32, .format = "0x%llx" },
+ };
+ 
++static const struct bnge_pcie_stat bnge_pcie_stats_v2[] = {
++	{ .name = "TL Credit NPH Histogram" },
++	{ .name = "NPH Credit = 0", .offset = 48, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 1", .offset = 50, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 2 to 3", .offset = 52, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 4 to 7", .offset = 54, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 8 to 15", .offset = 56, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 16 to 31", .offset = 58, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 32 to 63", .offset = 60, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "NPH Credit = 64 and higher", .offset = 62, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "TL Credit PH Histogram" },
++	{ .name = "PH Credit = 0", .offset = 64, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 1", .offset = 66, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 2 to 3", .offset = 68, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 4 to 7", .offset = 70, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 8 to 15", .offset = 72, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 16 to 31", .offset = 74, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 32 to 63", .offset = 76, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PH Credit = 64 and higher", .offset = 78, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "TL Credit PD Histogram" },
++	{ .name = "PD Credit = 0", .offset = 80, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 1 to 3", .offset = 82, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 4 to 7", .offset = 84, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 8 to 15", .offset = 86, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 16 to 31", .offset = 88, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 32 to 63", .offset = 90, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 64 to 127", .offset = 92, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "PD Credit = 128 and higher", .offset = 94, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Cmpl latest times 0(us)", .offset = 96, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Cmpl latest times 1(us)", .offset = 98, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Cmpl latest times 2(us)", .offset = 100, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Cmpl latest times 3(us)", .offset = 102, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read time(us)", .offset = 104, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read time(us)", .offset = 106, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 0 word 0", .offset = 112, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 0 word 1", .offset = 114, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 0 word 2", .offset = 116, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 1 word 0", .offset = 120, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 1 word 1", .offset = 122, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 1 word 2", .offset = 124, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 2 word 0", .offset = 128, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 2 word 1", .offset = 130, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 2 word 2", .offset = 132, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 3 word 0", .offset = 136, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 3 word 1", .offset = 138, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Latest Read Header 3 word 2", .offset = 140, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 0 word 0", .offset = 144, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 0 word 1", .offset = 146, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 0 word 2", .offset = 148, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 1 word 0", .offset = 152, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 1 word 1", .offset = 154, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 1 word 2", .offset = 156, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 2 word 0", .offset = 160, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 2 word 1", .offset = 162, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 2 word 2", .offset = 164, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 3 word 0", .offset = 168, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 3 word 1", .offset = 170, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Longest Read Header 3 word 2", .offset = 172, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 0 word 0", .offset = 176, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 0 word 1", .offset = 178, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 0 word 2", .offset = 180, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 1 word 0", .offset = 184, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 1 word 1", .offset = 186, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 1 word 2", .offset = 188, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 2 word 0", .offset = 192, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 2 word 1", .offset = 194, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 2 word 2", .offset = 196, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 3 word 0", .offset = 200, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 3 word 1", .offset = 202, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Shortest Read Header 3 word 2", .offset = 204, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Wr latency histogram(clock cycles)" },
++	{ .name = "0 to 31", .offset = 208, .size = 2, .format = "0x%llx" },
++	{ .name = "32 to 63", .offset = 210, .size = 2, .format = "0x%llx" },
++	{ .name = "64 to 95", .offset = 212, .size = 2, .format = "0x%llx" },
++	{ .name = "96 to 127", .offset = 214, .size = 2, .format = "0x%llx" },
++	{ .name = "128 to 159", .offset = 216, .size = 2, .format = "0x%llx" },
++	{ .name = "160 to 191", .offset = 218, .size = 2, .format = "0x%llx" },
++	{ .name = "192 to 223", .offset = 220, .size = 2, .format = "0x%llx" },
++	{ .name = "224 and higher", .offset = 222, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "MIN data value", .offset = 224, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "MAX data value", .offset = 226, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "event counter", .offset = 228, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "accumulator", .offset = 230, .size = 2, .format = "0x%llx" },
++	{ .name = "Wr latency all normal count", .offset = 232, .size = 2,
++	  .format = "0x%llx" },
++	{ .name = "Posted packet count", .offset = 236, .size = 4,
++	  .format = "%llu" },
++	{ .name = "Non Posted packet count", .offset = 240, .size = 4,
++	  .format = "%llu" },
++	{ .name = "Other packet count", .offset = 244, .size = 4,
++	  .format = "%llu" },
++	{ .name = "Blocked packet count", .offset = 248, .size = 4,
++	  .format = "%llu" },
++	{ .name = "Cmpl packet count", .offset = 252, .size = 4,
++	  .format = "%llu" },
 +};
 +
-+static const struct bnge_pcie_stat bnge_pcie_stats_v1[] = {
-+	{ .name = "PL Signal integrity errors", .offset = 0, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "DL Signal integrity errors", .offset = 4, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "TLP Signal integrity errors", .offset = 8, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "Link integrity", .offset = 12, .size = 4, .format = "%llu" },
-+	{ .name = "TX TLP traffic rate", .offset = 16, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "RX TLP traffic rate", .offset = 20, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "TX DLLP traffic rate", .offset = 24, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "RX DLLP traffic rate", .offset = 28, .size = 4,
-+	  .format = "%llu" },
-+	{ .name = "Equalization Phase 0 time(ms)", .offset = 32, .size = 4,
-+	  .shift = 16, .bits = 16, .format = "0x%llx" },
-+	{ .name = "Equalization Phase 1 time(ms)", .offset = 32, .size = 4,
-+	  .shift = 0, .bits = 16, .format = "0x%llx" },
-+	{ .name = "Equalization Phase 2 time(ms)", .offset = 32, .size = 4,
-+	  .shift = 48, .bits = 16, .format = "0x%llx" },
-+	{ .name = "Equalization Phase 3 time(ms)", .offset = 32, .size = 4,
-+	  .shift = 32, .bits = 16, .format = "0x%llx" },
-+	{ .name = "PHY LTSSM Histogram 0", .offset = 36, .size = 2,
++static const struct bnge_pcie_stat bnge_pcie_stats_v3[] = {
++	{ .name = "Read latency histogram(clock cycles)" },
++	{ .name = "0 to 31", .offset = 256, .size = 2, .format = "0x%llx" },
++	{ .name = "32 to 63", .offset = 258, .size = 2, .format = "0x%llx" },
++	{ .name = "64 to 95", .offset = 260, .size = 2, .format = "0x%llx" },
++	{ .name = "96 to 127", .offset = 262, .size = 2, .format = "0x%llx" },
++	{ .name = "128 to 159", .offset = 264, .size = 2, .format = "0x%llx" },
++	{ .name = "160 to 191", .offset = 266, .size = 2, .format = "0x%llx" },
++	{ .name = "192 to 223", .offset = 268, .size = 2, .format = "0x%llx" },
++	{ .name = "224 and higher", .offset = 270, .size = 2,
 +	  .format = "0x%llx" },
-+	{ .name = "PHY LTSSM Histogram 1", .offset = 38, .size = 2,
++	{ .name = "MIN data value", .offset = 272, .size = 2,
 +	  .format = "0x%llx" },
-+	{ .name = "PHY LTSSM Histogram 2", .offset = 40, .size = 2,
++	{ .name = "MAX data value", .offset = 274, .size = 2,
 +	  .format = "0x%llx" },
-+	{ .name = "PHY LTSSM Histogram 3", .offset = 42, .size = 2,
++	{ .name = "event counter", .offset = 276, .size = 2,
 +	  .format = "0x%llx" },
-+	{ .name = "Recovery Histogram 0", .offset = 44, .size = 4,
-+	  .shift = 0, .bits = 32, .format = "0x%llx" },
-+	{ .name = "Recovery Histogram 1", .offset = 44, .size = 4,
-+	  .shift = 32, .bits = 32, .format = "0x%llx" },
++	{ .name = "accumulator", .offset = 278, .size = 2, .format = "0x%llx" },
++	{ .name = "Read latency all normal count", .offset = 280, .size = 2,
++	  .format = "0x%llx" },
 +};
 +
-+static u64 bnge_pcie_stat_val(const u8 *base, const struct bnge_pcie_stat *stat)
-+{
-+	const u8 *p = base + stat->offset * sizeof(u16);
-+	u16 val16;
-+	u32 val32;
-+	u64 val64;
-+
-+	switch (stat->size) {
-+	case 1:
-+		memcpy(&val16, p, sizeof(val16));
-+		return val16;
-+	case 2:
-+		memcpy(&val32, p, sizeof(val32));
-+		return val32;
-+	case 4:
-+		memcpy(&val64, p, sizeof(val64));
-+		if (stat->bits)
-+			val64 = (val64 >> stat->shift) &
-+				((1ULL << stat->bits) - 1);
-+		return val64;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int bnge_dump_pcie_stats(const struct ethtool_regs *regs,
-+				const struct bnge_pcie_stat *stats,
-+				size_t count, size_t end)
-+{
-+	const u8 *base = regs->data + BNGE_PCIE_STATS_OFFSET;
-+	unsigned long long val;
-+	size_t i;
-+
-+	if (regs->len < end) {
-+		fprintf(stdout, "Length is too short, expected 0x%zx\n", end);
-+		return -1;
-+	}
-+
-+	for (i = 0; i < count; i++) {
-+		fprintf(stdout, "%-30s : ", stats[i].name);
-+		val = bnge_pcie_stat_val(base, &stats[i]);
-+		fprintf(stdout, stats[i].format, val);
-+		fprintf(stdout, "\n");
-+	}
-+
-+	return 0;
-+}
-+
-+static void bnge_dump_pxp_regs(const struct ethtool_regs *regs)
-+{
-+	u32 reg, i;
-+
-+	fprintf(stdout, "PXP Registers\n");
-+	fprintf(stdout, "Offset\tValue\n");
-+	fprintf(stdout, "------\t-------\n");
-+	for (i = 0; i < BNGE_PXP_REG_LEN; i += sizeof(reg)) {
-+		memcpy(&reg, &regs->data[i], sizeof(reg));
-+		if (reg)
-+			fprintf(stdout, "0x%04x\t0x%08x\n", i, reg);
-+	}
-+	fprintf(stdout, "\n");
-+}
-+
-+int bnge_dump_regs(struct ethtool_drvinfo *info __maybe_unused,
-+		   struct ethtool_regs *regs)
-+{
-+	if (regs->len < BNGE_PXP_REG_LEN) {
-+		fprintf(stdout, "Length too short, expected at least 0x%x\n",
-+			BNGE_PXP_REG_LEN);
-+		return -1;
-+	}
-+
-+	bnge_dump_pxp_regs(regs);
-+
-+	if (!regs->version)
-+		return 0;
-+
-+	fprintf(stdout, "PCIe statistics:\n");
-+	fprintf(stdout, "----------------\n");
-+
-+	return bnge_dump_pcie_stats(regs, bnge_pcie_stats_v1,
-+				    ARRAY_SIZE(bnge_pcie_stats_v1),
-+				    BNGE_PCIE_STATS_OFFSET +
-+				    BNGE_PCIE_STATS_V1_LEN);
-+}
-diff --git a/ethtool.c b/ethtool.c
-index 30a1d97..abbb6d9 100644
---- a/ethtool.c
-+++ b/ethtool.c
-@@ -1271,6 +1271,7 @@ static const struct {
- 	{ "fec", fec_dump_regs },
- 	{ "igc", igc_dump_regs },
- 	{ "bnxt_en", bnxt_dump_regs },
-+	{ "bng_en", bnge_dump_regs },
- 	{ "cpsw-switch", cpsw_dump_regs },
- 	{ "lan743x", lan743x_dump_regs },
- 	{ "fsl_enetc", fsl_enetc_dump_regs },
-diff --git a/internal.h b/internal.h
-index 50d43cc..de540de 100644
---- a/internal.h
-+++ b/internal.h
-@@ -416,6 +416,9 @@ int igc_dump_regs(struct ethtool_drvinfo *info, struct ethtool_regs *regs);
- /* Broadcom Ethernet Controller */
- int bnxt_dump_regs(struct ethtool_drvinfo *info, struct ethtool_regs *regs);
+ static u64 bnge_pcie_stat_val(const u8 *base, const struct bnge_pcie_stat *stat)
+ {
+ 	const u8 *p = base + stat->offset * sizeof(u16);
+@@ -111,6 +315,10 @@ static int bnge_dump_pcie_stats(const struct ethtool_regs *regs,
+ 	}
  
-+/* Broadcom ThorUltra Ethernet Controller */
-+int bnge_dump_regs(struct ethtool_drvinfo *info, struct ethtool_regs *regs);
+ 	for (i = 0; i < count; i++) {
++		if (!stats[i].size) {
++			fprintf(stdout, "%s\n", stats[i].name);
++			continue;
++		}
+ 		fprintf(stdout, "%-30s : ", stats[i].name);
+ 		val = bnge_pcie_stat_val(base, &stats[i]);
+ 		fprintf(stdout, stats[i].format, val);
+@@ -138,6 +346,8 @@ static void bnge_dump_pxp_regs(const struct ethtool_regs *regs)
+ int bnge_dump_regs(struct ethtool_drvinfo *info __maybe_unused,
+ 		   struct ethtool_regs *regs)
+ {
++	int rc;
 +
- /* TI CPSW Ethernet Switch */
- int cpsw_dump_regs(struct ethtool_drvinfo *info, struct ethtool_regs *regs);
+ 	if (regs->len < BNGE_PXP_REG_LEN) {
+ 		fprintf(stdout, "Length too short, expected at least 0x%x\n",
+ 			BNGE_PXP_REG_LEN);
+@@ -152,8 +362,19 @@ int bnge_dump_regs(struct ethtool_drvinfo *info __maybe_unused,
+ 	fprintf(stdout, "PCIe statistics:\n");
+ 	fprintf(stdout, "----------------\n");
  
+-	return bnge_dump_pcie_stats(regs, bnge_pcie_stats_v1,
+-				    ARRAY_SIZE(bnge_pcie_stats_v1),
+-				    BNGE_PCIE_STATS_OFFSET +
+-				    BNGE_PCIE_STATS_V1_LEN);
++	rc = bnge_dump_pcie_stats(regs, bnge_pcie_stats_v1,
++				  ARRAY_SIZE(bnge_pcie_stats_v1),
++				  BNGE_PCIE_STATS_V1_END);
++	if (rc || regs->version < 2)
++		return rc;
++
++	rc = bnge_dump_pcie_stats(regs, bnge_pcie_stats_v2,
++				  ARRAY_SIZE(bnge_pcie_stats_v2),
++				  BNGE_PCIE_STATS_V2_END);
++	if (rc || regs->version < 3)
++		return rc;
++
++	return bnge_dump_pcie_stats(regs, bnge_pcie_stats_v3,
++				    ARRAY_SIZE(bnge_pcie_stats_v3),
++				    BNGE_PCIE_STATS_V3_END);
+ }
 -- 
 2.52.0
 
