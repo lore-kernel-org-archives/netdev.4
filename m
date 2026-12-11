@@ -1,82 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994531;
-	b=2IAnPsEP6jhZG00uGdotnkpiZwkQzgLV7NdLuNVnOELDxNwOUMm27VlYS97qTfzL1E5u
-	 qseJYODqWMf5HvNQRzlfhfccCl7TIKgpu1C+an89ZqLrW48tvK1gpNxrp8DQBlx/QsIwl
-	 y4YiqKg4ToIz90a0QZKfXOLlRrvQ8HkE8AtNlXpQjsffPYTs4lj6usr6CMsRbkmsWM9WO
-	 d3q6Hr9xDqhipReSUwnmJLHoKdOA3UcUfN9Xwu1G1UhV8l0KCkW9P52w1xSlzbBVFjiAM
-	 +MsnWL5DoKXRaoJTqkZKQpDjslwIWdoLCSCDIL95rbYypWejkDwd9Ro/U10hVnv8B5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994531;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AkdCbZV9WhsxLrc6j9yFZmaeUK725VsmFxeoijk88Ls=;
-	b=wEnRTEnEGN4hh8Qjh6VwI4pOtD/D9kXcedxLpDZXF+B7LugiHqczQZbE2uStALQNlOEG
-	 NlBGC28RQAdHqoOPsgZYo9TKibYK4iw91/e5WbIGst2gIzW8dKn+Ro+ulLCVY0BOUj72d
-	 uaoBg9LyZYy8oIae+s5JQq4ME1a2PdDCHPsj4CbEZ3hdL2ese4s+Ml9PB/U1OMg7DCefY
-	 DGB0rCrVVId9M0PXmMd6k4l8qBB0Imylmyc+AgNuYFL2zpm5v/A4X5bj3OVfB164Mjgk4
-	 Q5gRyau4KFst49mysSD/yrdbRgnWym10QtGXcW3oP/vdRUFrXSczV7bwu1+70upnYsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=j2cBbxYo;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796994761;
+	b=LSYZqVnxSTbm7g5DMDpqdjscY84sOeJkfBytmy+FAwBpjxUar/q8YaI0UoRyPUS1JxJ7
+	 MLdnkG87q40H4D3qEiDb63Dm6CdCPeefFWh+DwiJ2ydpQeazH3onO4GauX59l2xuPqZvk
+	 iANZ/bzabOLMUP+YbVkflTgl8x8eUK3LpBa2bIu3JOmMkWzeDXtxSKUAj83xB5o0PoNqH
+	 rQNgLx6nE2ohgN7tBb+ywwuAxoskZPCkTWNu04ZBlWZgXLGdcA2kCbe1ozAvWUX5LS3v6
+	 ETJXnraRpYEivfyBevpknigq4DtEuH87YqkpEkQR/N6krTofQrIzX/sWQ9SREycLDGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994761;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ZfiINfnkVnlzwlFSWdedgtTITn5ppvr9A1TmASrELTs=;
+	b=wGdgsgVUg0Si7DaDEmOPZrtFVetXMOR3AS0AIy2sLP+j2xwxL4gGPz9D35tantGY1kja
+	 RCOyW1xOivxsip6/OhHNUX1M/Bu+n998g+Jcc+GrJc5tSVQq/qJdOBJs+Iq6d7Ha8a48A
+	 dBA59tDVL/r8s8Q63Xu4MEe1w9naKxLvsBvJDwBbMvrFRSpvpyfoT9JnTmME0thdH/TAk
+	 OJY0Jwd4EgHnQpOYry2sYGecdnHrF0hsoDcFB4/2r9hz18uLCfAO2yPH+8ZcMgjH4h18k
+	 9IzVMNWSoudeVA8SIzlPTX41b2gpqi6nz/vYVLKEJ6yZTXTb9NwbCPbpzJFd1HqZIHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gG09UEUk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D5B606A32D;
+	Fri, 11 Dec 2026 13:12:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gG09UEUk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796994761;
+	b=IzDvTUxiqVTb4y3DvAJdVANZkgPAf9F/1X55te5qjOzL4WtVjxKpd8on/kDk3IKqhYwH
+	 OyQMXldcv6GXNcGX4mOPUFU1p5cqZpFaV2A51jg062lg6W8UYqgl2YJl8jK3JTAelTqpp
+	 BmTlDV5fsiA5oQ3wcsXEZ6UjSLSwIt9bmIEDqP5GOFIMGkvtJ+SIdeje0OHmmKUEjPyrE
+	 +NIvYXziJiE9M2H4CjdrC3izyU8C//uNJuEXfMUicqObMzF1jPJQIZ+EjZ5KuxXVe16Wu
+	 7L7TTIxAzhAh2A7qNOKGt45VRPff9XqH+4Oi6iojt1pHi4kWRuQgAbtNa+ES/XVlRMQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796994761;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ZfiINfnkVnlzwlFSWdedgtTITn5ppvr9A1TmASrELTs=;
+	b=ljuQdBG1lXxraaWY9wrd5/2kCXSiXayBK7PeM19nxf3iOcp90flm+eZqt9sD+awKVxfF
+	 AVIYVLRk5ekFk/neQTApeKepSvVjWpjtYyqdMSwViPiCjeE5DgFTMGBLyc1Nnr/bc6y0v
+	 KnlzLRj78ywYvGupaivpt7RqXS6Q0ozjS2vGzzhNfPjJs2njJd/sbWQej8IrsiZPKIbug
+	 j6We2LmhHQqn4uDjOmkgCnSkXqLyZT8OPwevAdYBF5cP1CNbJMEybjMCXOQO9yY1Xtu0C
+	 YIcGe/VG/OQhfZlgsDzbaQtiQKTX85Dqka0yQxOCkyNBLCs82JwyjZVVmJKYJru39ww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3479D606A31A;
-	Fri, 11 Dec 2026 13:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3479D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=j2cBbxYo
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90dk7926164;
-	Fri, 11 Dec 2026 13:08:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=AkdCbZ
-	V9WhsxLrc6j9yFZmaeUK725VsmFxeoijk88Ls=; b=j2cBbxYorp0t5nshwhnhBr
-	LJoHnXulcI0e1E8MDfwmJieQ/LDVmCMa2azoga80NE1aoY2n/qFa/hBL09hgUUcT
-	YCacUaXISdip3AubVEFaKyJqokLL5D39l+bwGDxTF8bJCrPUrnQ7LkSdcdE96Gwu
-	Jm3kjy/AFpeVwPEGSvKCYFXhoi3gJOqeGZMfdUqBBiu4Qj25zWzRl11WBbQ08Xea
-	w4E13FfOD9dYw0nVljWra+KkO4dffvbzwIOqdTAS1Q04VLCwxF1awoDSCue/ZyRZ
-	CILPJ93suJeqoOAYLU9puhLWSpxIiMzhv3FMty5rAsu+7tnChvXTdYE2eqC2lIRA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uu15e-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:08:31 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nHhV268254;
-	Fri, 11 Dec 2026 13:08:30 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhecsnu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:08:30 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBD8S1s6947476
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 13:08:28 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6D9AE5805D;
-	Fri, 11 Dec 2026 13:08:28 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3D94A58055;
-	Fri, 11 Dec 2026 13:08:23 +0000 (GMT)
-Received: from [9.43.68.40] (unknown [9.43.68.40])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 13:08:22 +0000 (GMT)
-Message-ID: <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com>
-Date: Fri, 11 Dec 2026 18:38:21 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id B007A1F0092B;
+	Fri, 11 Dec 2026 13:12:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796994761;
+	bh=ZfiINfnkVnlzwlFSWdedgtTITn5ppvr9A1TmASrELTs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=gG09UEUkubYo2EICaFc47BxEmXinVyRvSEnXzSmV3OTH1AVTS4/esKsG8tA+7dss8
+	 HnyJmVWOq9CZfDoaLbOauXxHU4HocMbih6JTLjLXRk0Bb4kv1bM1FDYeEYP4eZzT2B
+	 Xp6VguUYQxgu0S5SuZMx3Bvzrcz0zW4PPWXpeW/Djx/Zr4EFr94oKQ3UT8O19ZDS0h
+	 QwuckEJLKyt0ELRoqaeG/9d2aho0ExQUNWFGpI0a6Rgnc1v1s1H+DGpg/gF46cOLV2
+	 h4zIc0adUhb+9KKDUYFM6cFLN2dwfnqX98UrGK7Fyq1PyB4mYh6OLhkZ3CCAsw6u5V
+	 sUBmoLm80/s0Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 411A85280D;
+	Fri, 11 Dec 2026 13:12:40 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH net-next v14 0/3] Add Cortina Systems CS7542 network engine
+ support
+Date: Fri, 11 Dec 2026 16:12:37 +0300
+Message-Id: <20261211-b4-cs7542-ethernet-v14-0-2952383cd640@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,93 +84,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>,
-        Alexandra Winter <wintera@linux.ibm.com>,
-        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
-        Simon Horman <horms@kernel.org>,
-        Thorsten Winkler <twinkler@linux.ibm.com>
-References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
-Content-Language: en-GB
-From: Hidayath Khan <hidayath@linux.ibm.com>
-In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX8r+R6eR1pA9I
- 0ghO2YIyJnYoGHT+9nHgFLYYSLL/mFtaNXxozlVnnFFG1wgdwj5xISd5204xtkj4sspjusH4Pk9
- lzKIjBcPbxklYkls/qgvFxxGOPRNTtTyCk/nPSVTdYAYveVOijJ54eDvIo2R68LKHiBl+mQY2FM
- hQqXppSw6rMmxMqLOyFo3JtCg1YoycP0RJYbkqCXsQ+LogyvYnmnzhpZX4LY5K+zXOdTnR7HHKU
- QWTNYLEe4bVHCKIyUIXDUfF1A2dhXo5U5dOcAuTUGW1BWUfxuqjVgBi8lk6JJNJeu2VxZXWSRem
- EJPo0O7YaklvGOlPWYpmqD3ADBhfapSo6NIwk4uEGapbD86NhsKJkyabAjQMdRvhGztCslZL9bh
- QNV+XVHcPEqXNrF59jppDl5x2xubOqzthWx6vGGzukQZVt49hxODTt5jucPIZuBFYm8bRCFZOYE
- 46jXenJwpOqurM1nKWg==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1bf5cf cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=s1yoCb5qoMc9MF0NZOAA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: hy7-ySbS030FFQqPCZIaqx464z2SeJ2Q
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX53Zyd+zgs+PP
- RiMdOD7L1NjQAl+TPMPf0KRBMeTqFDC+nYxjw/8mOS6JsxHda35SQtjspoNPN0hyUnGIGPJ1bJ4
- LCIa0/nv9yk0Z1pmxPDXe20hzwWN+JQ=
-X-Proofpoint-ORIG-GUID: UGQ_axgC1e9Bgh4FyQDEqQ7igsImCNGB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33S227cIBAG4FdZ+bquOMOsqqjvUfUChiHrKuttj
+ GMlivbdi91UpTaqZFmygY+B+d+7TNNAuTuf3ruJliEPt7F8cPXp1OHFj4/UD7H86AQThnMh+6B
+ 6zFYr0dN8oWmkudeAXMeAlix1ZeHPidLwuqnfunXCSK9z9/33SH4JPwjn1fyYO9HzS9l4/lgQf
+ KYeb9frMJ9PAoRHCAZk8gwxaMV9KG80zDvNbHmQpFErdaWc/Vbw+fRlq1cw96fY/JbxNvaL7Vk
+ PKqAM2hkw7uvj1Q9Pn8t+D1uFlyHPt+ltu5CFbwX97+gLL16KQZNDETWrvI1bRE3oJiEKERl5i
+ YaCtHpPyJowTUIWonRAR2kF8RD3hKoJ2yRUIcir6DAaSvxwEP2XEIw3CV0IhsxCAnSBhz1hakI
+ 0CVMI75AD05Q8pD1ha6LdEbvdBXiTkg0IZk+4mlBNwhVCBSM0EiRyYk9ATbSbCoVwKSRLUnLlD
+ 03lrDbaXeVsTYZ1HlBBCQccEF4j7b7yNaHoKTmKXoGXB0TUCLSRNaPSlYwLUIIzfkCqkJbxNrK
+ mlAkdUgKjuf0Hud/vvwDX23vEjQQAAA==
+X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796994758; l=3339;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=430TRuaDpZKIolTreEjW14iuQe0hvU9k83O07Me3FgQ=;
+ b=MOc1SnR+S9gJvBT02icQNEQ9FZzA735kz39v4nIhJIZorylx2G5kmaj8dfMiYiYEvwNC5b0re
+ VRc+SuSBx9yAedBxYp50rDue8DgIL94EBY3+VOisEYmHgaYhn1HQvTB
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-Hi Bryam,
+This series adds the three-GMAC network engine used by Cortina CS7542.
+It requires the reset IDs and provider from CS7542 global-controls v7.
 
-Here is my review of v5, patch by patch.
+On Almond+ with the v7 reset provider, unbinding the Ethernet device
+asserted all seven engine reset lines. Rebinding released all seven,
+as verified by reading the global reset register. Bidirectional TCP on
+LAN1 passed payload verification before and after the rebind. NAND
+remained read-only during the RAM test.
 
-I also went through the Sashiko findings: of the six on v1, the
-missing Fixes: tags, the parked reader's -ENOTCONN, the stray frames
-charged to the control budget, and the SO_MSGLIMIT-in-IUCV_BOUND
-budget mismatch are all closed in v5 - the last one by 1/10, which
-takes one of the 2 options Sashiko proposed. The repeated-SHT one is
-covered by 2/2 of the net pair. The refused-SYN child leak is
-pre-existing and out of scope for this series; it is covered by a
-fix we are holding until stage 1 lands. The v4 AI review items are
-in your v5 changelogs as fixed. Nothing unaddressed remains that I
-can find.
+Changes in v14:
+- Drop the RESET_CONTROLLER Kconfig dependency following Philipp
+  Zabel's review. Probe continues to require the seven exclusive reset
+  controls. The ARM module also builds with reset support disabled.
+- Follow DT property order in the binding and example, and separate
+  the fixed-link node from the preceding property.
+- Expedite an already pending RX refill when the batch budget is
+  exhausted. Keep the existing retry when the hardware FIFO is full.
+- Preserve the DDR tail settle delay and limit it to once per NAPI
+  poll. Repoll before waiting on a second tail.
+- Link to v13: https://patch.msgid.link/20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com
 
-Per patch review:
+Changes in v13:
+- Refer to global-controls v7 in the binding and describe hardware.
+- Gate the driver on CS7542 or COMPILE_TEST.
+- Verify RX buffer ownership before claiming an RX descriptor and
+  require rebinding if ownership cannot be established.
+- Let phylink handle carrier and fixed-link GPIO. Apply RX-only PAUSE
+  to full-duplex asymmetric fixed links in the MAC.
+- Preserve the unused QM MTU field and document the XRAM and VOQ setup.
+- Recheck the XRAM tail before completing NAPI, batch QM FIFO refills
+  and keep RX interrupt coalescing disabled.
 
-1/10 - no comments from me. Alexandra has reviewed it, and my runs
-     cover it: on the z/VM guest the option was refused with the SYN
-     still unanswered in 128 of 130 cycles.
-2/10 - no comments.
-3/10 - no comments. Verified on hardware, z/VM guest: prompt -EPIPE
-     in 595 of 595 cycles.
-4/10 - one note. This also changes the classic z/VM transport -
-     recvmsg() and the sendmsg() memory wait are shared code. My runs
-     were HiperSockets only. I will run a classic IUCV test between
-     two guests before this drops the RFC tag.
-5/10 - looks fine.
-6/10 - no race left that I can see. (For later, not for this
-     series: deferring all frames while the socket is owned would
-     make 7/10 unnecessary.)
-7/10 - no comments. Verified on hardware, LPARs: 59779 cycles,
-     0 misses.
-8/10 - in iucv_sock_recv_skb(), when the state is IUCV_DISCONN but
-     sk_receive_queue is not empty, please read what is queued before
-     returning -ENOTCONN. Your mdelay test shows a call that returns
-     -ENOTCONN while a byte is queued, and the next calls then return
-     the byte and EOF - the reader should get the byte first.
-9/10 - no comments.
-10/10 - no comments.
+Series dependencies: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
+Review: https://lore.kernel.org/netdev/c6ff9d655a384d2d8d0a1932fbf45306656f4f8f.camel@pengutronix.de/
 
-Thanks,
-Hidayath
+---
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 network engine
+      net: cortina: Add CS7542 CPU network datapath
+      MAINTAINERS: Add CS7542 network engine support
+
+ .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
+ MAINTAINERS                                        |    7 +
+ drivers/net/ethernet/cortina/Kconfig               |   14 +
+ drivers/net/ethernet/cortina/Makefile              |    3 +
+ drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
+ drivers/net/ethernet/cortina/cs752x_ne.c           | 2109 ++++++++++++++++++++
+ drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
+ drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  690 +++++++
+ 8 files changed, 3473 insertions(+)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+prerequisite-message-id: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+prerequisite-patch-id: 3a72bfb97a8b8d54a532e67116fac24ef8e4cddf
+prerequisite-patch-id: ba09f70c0f7c0acf2fe012c5ef8e06a05710657a
+prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+prerequisite-patch-id: dc663ae1878ed0321a83eb8062ecf4fc379f122b
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
+
