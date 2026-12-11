@@ -1,125 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796982862;
-	b=jVhft1HGqzk9mfaE5rFWywXfFzf/rfld6B8+NfMb9JwP93MFI7sQOzE9sQ1IY/Hb1n3l
-	 hitEYPwLfgYmflMv/MBcxl4e2DR5Xq/uk/WILezTM8mdcFC1dt/64OtJds4Bgw1RPcPiy
-	 kiu/JC5vQKiC3yO7GQtQH8wBElqWHzA4tmwx6aF8aqlocmgROMYYs7/k7kNRh1DZYsn7D
-	 8o8QN56pjqQqItXN9ejlsW71PvySoVVu87v2CFpv7qJASKGH/awAjs47347NUx2VoGalF
-	 DkxRWbf4rCtRvt+LAgrZ4wgMs/3T7sSPblb/QZp1rwQL0aHCGyBiS3EBUuVB86ALdBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982862;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
-	b=Ppk63vMqLmo7sHNk4QbMs0YJPjJPAhK1xj9F7QXZuqrh29/pUOjq6Jgm8FYDgLE3PL6E
-	 oiM8jBiKtetUOHqOQli4KGS6k4F+K9aCdRn2bVWaKXH/n9FT8dOCkAXTXUpg/rrABNu7G
-	 TLcNg/FcfEo4iwEbvvP8aHvxb2n9glWoMJspRJ828q2RilWSuATtzXnnYmnIwywpv2VOk
-	 KDeVeb/YiQSYBWhnoTHOWWVVJbSGQyGki+yPVAQew6WQgv9CRzl49ujSvXdxu0OgSkzn0
-	 Gu0UAuG2KlGD6kM44Lw/+1lOQRW691HhmY7W4zxO5DcLbJn9CFLX7wLbbypUZVxLdrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m25F3sCT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gjSScJ5q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796982911;
+	b=duNcQyXraSKpO5Gg7hOCUHYtRwtfvsutNtUxfR8IQdZgOKZnz8B52q6PDSseqGXV2Qq/
+	 iNy+RMhcDqJ3p9Tohw+Lu1i+EmWhb9EI3EAjOkDl2h9gyTf+xj8AP0VvREjqXk8rbFRI3
+	 Yqxbt/eC5rNxyh/lvtGQVwpxyJUeOLN4yX84vlddt0F3PSbvsPExZn6mDDkIw11Oj6qw5
+	 uWj4TUAYpnpTBBSxwisnkgGx5MdZB+EH3CbER/qC03WtMqrePg///WFOntvWMM+9gwJwW
+	 pvEVrk1SP7lRXzHstXHAcZmMqod0ocHMUzP0WK1RJC+UaiGd9Lgi5M4gxaG81Yne3Nw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982911;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0O+6SIH3IJWAFv5s5uqhEBcO1lC9HEOOrUgsevr9SXI=;
+	b=LalEofILvtJiDbdFi7dA6r8M4Bf4JHK4UfU/ggxp8tTOYRvp8ei4BhnZHxz57egNYkfo
+	 /XAKJrb3TBxswuw74XhBIXN+2GXhlafFbm6P7l0zdeLArgfZm0r9eH42Nu6sYqRc6VOVJ
+	 WI4c41Rvbx/avMuD9fAFTnLnZz86PtjGXIFiJJb45dMfpv9AxU6IlIEHBYD8hSNE9xdJ+
+	 Fn8BvtRBBBZjjzwIcy+R3Wkht2Szeld3ufNq520de3w7IIjQsTAotckJbEMNVr2EHLHAe
+	 WPP+JybrUQAlLQDx29/OIsbNaduztihxCce+blA2zcOnxmzMOUCUJRgj8YUytmytyTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Alu8QekF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D067F606A693
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:54:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D067F606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEB3606A680;
+	Fri, 11 Dec 2026 09:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m25F3sCT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gjSScJ5q
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8qG553115512
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:54:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=; b=m25F3sCTkeYkdAMg
-	TREpClQ3EjPCswwY0sr1K4/Rskc3h98iUf5jY7NYTOOjWsNolrefpEDLTsfGhpDg
-	vVnQ8ViGQwnDKn6P9NCChG0svWXvL1TCfUoGXimRStwes1Chow6lr6ptJV5cjvAY
-	0wOxOp4vvjENfxOvgPJNJ/fLcMw8hVaa/X5Kvh8bqzQBa4n5Yduh0HjkJXHIkgIE
-	5aye46jgmolhtUD7tIF+fJ1rogNi8aW52i5a/0xVu6eiP6HZfmx1mCi+NvZwxrWR
-	NWo4CS1l4T2ZjNJ0el3SlAEVYOxoiiCmBy35RLtf+bNZ6X+WI6jRQs1T/OauT/Ke
-	fA9ZJA==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htjg37-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:54:18 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921246186bfso14887216d6.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:54:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796982858; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VwGqME6Fpz2uJTk9iMYj/IQQvmHOhgOtrcWRiWObRWPq23TY4nwxQvJiexnppWYogj
-         TRtZMzAJpbdkY0qzv5zfpWp2NNwh+iIWcHZfiyOltH5rlniHmlBRlg7pIZS3YY7tNKwy
-         3/GwmNSE8+qiA/hFH/HOvEr4EyloOcTPw+5xYoyGwB0rmqqTllE+swhSNmyst5GL042A
-         zVKwlLnJVOLqLJ9XoKe403f2ul8jzn7F+coLgNrKb9rjrz2vIzQi3LKZQPZWQU6irGDU
-         7WfJCu2Q1B4F2+Hjr4A4ZPKhgfkdqGQP1yBhaOhjaD22uzteAVhE/ZmnfsF78HzZN1Ui
-         Vq7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
-        fh=xhBKJvQugTQetNfpdFBIgR8JiFZdbInzsH4YtEadiHQ=;
-        b=hSzXpqeTdqZ8AKqJT1TPx5ms8fCNtXzX/kfOOndsSuj9Fy8w41ELTALhZUT94e7ITm
-         CIm9/3OOT74hBYsmPB3cc1CMAu0BXklzCXHDJ7K5O7/xVtQZUhC6ADSXBpxKFHTKz4ee
-         mv3Oxr6nd28gcg0OdCyZeloKyTGOEywkAv4GAXIDGePZe2elbsIYS7mgWN40Zp9WyKbP
-         TASt31cF5AhpKBeUWImYXcCxVQN6T5q7TQVY+x1iWQvA/XnOzeIVcGQXaK9FvGXOi7aJ
-         CR/RVwRCPPYcE6Mh5LNo9zeaiDsOSHo11xqqfEZaglMN39ktsNeurDpGzKjziPAzIJ2W
-         /iow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796982858; x=1797587658; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
-        b=gjSScJ5qDkqrN+61PpssHmRIDgaHV79S+on9ofORTg+TcqYuDaIL1PHb54vv6AhDWv
-         FjJMXaWB9u0wkhdTM056TrqkMoIQHFKnuPDl0iEQN0RfOsrimIbopzNfaq48lfNXO9Cg
-         G4BzAtScLSsk8W+nxiybh40GAXRlMgPHwsyEVuSBRgpMAuCygqJBmfCgzonOW8ToNh6I
-         8QSk8VOWMuseQLulb0STdYYELHrR1q/e+m//zDyTA6hDTB8BR8nqSc9LbnDXhgrup29G
-         1BI9/32Ewux8J3xkek4f+ieWtI+SROE7taDPNSmI1xldwM6Rq6wLtlY84BuOR5osJAHi
-         PpIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796982858; x=1797587658;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
-        b=jWaySdkVHhM3mQ1zqf9nrlApUOF1duhomAktRG4IAXQ57ed5N/4ARYMpC6v2wI+L22
-         biURhhW4G6o1cPs3YDpssbKE8NFmDQvp6irGMNDoGGsqMUCVuK8btwopCyPqbvnAwVO1
-         LTil9zYCQCYMN8uQnchwf+lozT3WC1adyHNWEgFq2khyg/UQ+xpIZZVrsqTINHXswSUx
-         1mo98uVq2/A/PzstSAj+NsYEMt2ykuVAivLH7+CuiuFbWxO5X6GiqdfkxqPAaECZBBlD
-         m21RgIYDguPNqgnGrhi7lvX2l337J3LeKWNR3y/QGxBfxIicAIHop041ymauOWQCGNQb
-         4rQg==
-X-Forwarded-Encrypted: i=1; AL+hErGvVCL0sG2pgEP0CE3DoY1JLuSgosY7Ki49yQshVSeqRfq6jGsPRjwrk8ePKdctX87A4USmkIk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rLo/1OJqqSDBPDfopbv5uWLv4fp/LuRJUqQgBlT/Lxr8OtV0n
-	NqpBh6X9ANsni+Srlretk+6foyS1LvyfxzBZT7Wkq8y/VfFQunwWyK1G/2FVPtiTyx7y0AeAnAx
-	4paLWoo7KXOjnX7NyUKbMTe2PsQOMuBcl6Tr5JGYXSlROQ/TLxehDgsuENIfodAR0ue8a4GtEa2
-	EAbmuWHzGdyzAx8jeHG6VZblxEWtmwr+41Wg==
-X-Gm-Gg: AZFdTZcpRJlYKcF9HcEg6dNxAjvQH3tVCNjIwDbRiAnApO5UDo8tipUOeL5qfly10uS
-	nhHyxQPXOYsrb77ZvP9EQxcBLAXVoNPQeQUzcuEDeYoU0Hklp1Vm6PynZ02sTxVK2MKysr7p/0o
-	HqOAtiztOi0GuqeuzzVB+i9gNyEQbGuzr0TjhDs9VzG2Xg/J7F3eCKZmVqQPGsjop51CF1vveQR
-	TxCiBdxjYP/y1Q1wyLjGKZhAYDLNoH19l5DjQng9BXBsMxMsHTdFaGp1m4Jr/c2WY2TRfDmlPKh
-	ky5iWHebKQ==
-X-Received: by 2002:a05:620a:44d4:b0:93f:2bca:2cd8 with SMTP id af79cd13be357-94ae6dc1ce6mr261812985a.57.1796982857748;
-        Fri, 11 Dec 2026 01:54:17 -0800 (PST)
-X-Received: by 2002:a05:620a:44d4:b0:93f:2bca:2cd8 with SMTP id
- af79cd13be357-94ae6dc1ce6mr261810285a.57.1796982857238; Fri, 11 Dec 2026
- 01:54:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Alu8QekF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D311F0092B;
+	Fri, 11 Dec 2026 09:55:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796982911;
+	bh=0O+6SIH3IJWAFv5s5uqhEBcO1lC9HEOOrUgsevr9SXI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Alu8QekF7EF5/kBaR5yESdo1UbErNk9r6IUomEw0cSOR4xhMR2SK1tuWm4rWthClq
+	 BVxq8YYLlnjLBwgDFoqml+u3NnW0K9e0XOnA1gUnQ+FDKQwGYwke1SbSSxjUtuCufV
+	 3FX79PKW7AJCnOEfSxPP8seacC8IK2xfJGv23iDaSv3+oQRzDVcpog8WUnTaJ/Iv81
+	 oU3WqBp01i7e5YkKm+ICLdcwhN351eg+uXuI4UKS+1UQA+BSumH9ZMS8SVT9wjjEjJ
+	 Mxyvev0nNcpfXEMUUzdgdZSW8m4zicnFa/+YB3VQm5KhZROOlwXNTXZmqf+OnFEm2j
+	 qX7bi2/+3nJzg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Mina Almasry <almasrymina@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 01/15] xdp: Let memory providers expose
+ net_iovs to XDP
+In-Reply-To: <CAHS8izMHSyiaxtvqz++x4QixJOuxz-nzmK34nq90=wXKQi59rA@mail.gmail.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-2-bjorn@kernel.org>
+ <CAHS8izMHSyiaxtvqz++x4QixJOuxz-nzmK34nq90=wXKQi59rA@mail.gmail.com>
+Date: Fri, 11 Dec 2026 10:55:07 +0100
+Message-ID: <87ld5wp2f8.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -129,277 +83,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com> <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com>
-In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 10:54:06 +0100
-X-Gm-Features: Aa3M54qIQw_TNUGgBvxW0vdW0-PquazdhFx-LXmXPLRNWkBJWgr63dXMS79dyls
-Message-ID: <CAFEp6-3=FSjHb8fVWC=d6_AuvMN=c65ov6dnP5AVrtX5TjXB9Q@mail.gmail.com>
-Subject: Re: [PATCH RFC 2/7] bus: mhi: host: pci_generic: add a DT-selected
- flashless SDX55M profile
-To: me@dawidwrobel.com, Manivannan Sadhasivam <mani@kernel.org>
-Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Abel Vesa <abelvesa@kernel.org>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Kishore Batta <kishore.batta@oss.qualcomm.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Johan Hovold <johan@kernel.org>,
-        Chris Lew <christopher.lew@oss.qualcomm.com>,
-        Daniel J Blueman <daniel@quora.org>,
-        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-        netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzOSBTYWx0ZWRfX5ioI7OLvTM5I
- gYfYYp6RWOMuJ3Q0C4k81h4D0aDZFbEWQ7mvYJy4VTm4yzET+mQcFECSvJxP3ZJU8NXszrhveL7
- 77NwPuxoh9Vu2aGW8iqM69qKZdQ/aen+XZ1u9HfOusLW+y7T4xw1UdCBN8i5u+aVjHLC6x4+yZJ
- RTykQsmLBFQcc7myJVIf59Gv1k87DKCbtG63OmCL2SNCs+XqmoaCPOsIeifoDVuboC5z9dJOFSN
- 9e9CUJigH6zlJS6Idpw5XNkI1fI2p4K9HbBooD11dLja9sh/omk8LAgOc4ghXb0puN8rlgMaQex
- Clv6Z3V/T/Y64BsYC2LW7rOaUHtmpl9/GzDWRtxzla2f+nygmAWMyjuzvI89MdDd/XFOV85aSf+
- qmYO2SDza4/+F5iKlWzUU8wJtRkibQcTXlSvMbDubfrorRojgoqj/hwou5tPP6/KuY1cG4zzlwa
- J8GWJ+4G/lqTABgQ8lQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzOSBTYWx0ZWRfXyZmoT1Qq2m6o
- cGagVEOHGxkANdjm6jMtIyATRBp+eRzb8U6hY+81bWUdWMOKFm7JDM6AL/bbQboVu59j+KGZysm
- 8FiwMcMtPtAR9EdUp4fUQDT/aYP9dg8=
-X-Proofpoint-ORIG-GUID: CYSs_bUEOAzPIpd8WwPG8XGQsoexq85y
-X-Proofpoint-GUID: CYSs_bUEOAzPIpd8WwPG8XGQsoexq85y
-X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1bc84a cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=br21HGidAAAA:8
- a=bmK9QPJivaian7kMEF8A:9 a=QEXdDO2ut3YA:10 a=pJ04lnu7RYOZP9TFuWaZ:22
- a=rq5_1Q1BYlbxkLLkNd_B:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110039
 
-On Fri, Dec 11, 2026 at 2:51=E2=80=AFAM Dawid Wr=C3=B3bel via B4 Relay
-<devnull+me.dawidwrobel.com@kernel.org> wrote:
->
-> From: Dawid Wr=C3=B3bel <me@dawidwrobel.com>
->
-> Embedded SDX55M modems without flash of their own boot from the host:
-> MHI pushes sbl1 over BHI, and SBL then requests the rest of the boot
-> chain from the host over Sahara on channels 2/3. These modems report
-> the same PCI IDs, including the subsystem pair 17cb:0306/17cb:010c, as
-> the on-board SDX55 of the SC8280XP CRD, which boots from its own flash,
-> so the PCI ID table alone cannot tell them apart.
->
-> - Add a flashless SDX55M profile with the SAHARA channel pair and the
->   image table the downstream mdm_helper uses.
-> - Route its channels to event rings as downstream does, because the
->   modem does not complete QMI control transfers on the shared control
->   ring 0.
-> - Select the profile when the endpoint's DT node has "qcom,flashless",
->   while other devices keep their PCI ID match.
->
-> Signed-off-by: Dawid Wr=C3=B3bel <me@dawidwrobel.com>
-> ---
->  drivers/bus/mhi/host/pci_generic.c | 119 +++++++++++++++++++++++++++++++=
-+++++-
->  1 file changed, 118 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
-i_generic.c
-> index dcd49cd15074..55af4ea0a252 100644
-> --- a/drivers/bus/mhi/host/pci_generic.c
-> +++ b/drivers/bus/mhi/host/pci_generic.c
-> @@ -11,6 +11,7 @@
->  #include <linux/delay.h>
->  #include <linux/device.h>
->  #include <linux/mhi.h>
-> +#include <linux/of.h>
->  #include <linux/module.h>
->  #include <linux/pci.h>
->  #include <linux/pm_runtime.h>
-> @@ -340,6 +341,40 @@ static const struct mhi_pci_dev_info mhi_qcom_qdu100=
-_info =3D {
->         .reset_on_remove =3D true,
->  };
->
-> +/*
-> + * Flashless SDX55M modems pull their whole boot chain from the host ove=
-r
-> + * Sahara after MHI has pushed sbl1 via BHI. The image IDs match those t=
-he
-> + * downstream mdm_helper passes to its Sahara server; images 16, 17, 20 =
-and 34
-> + * live in dedicated partitions on such devices (the modem EFS and the D=
-DR
-> + * training data), so userspace has to stage those as firmware files.
-> + */
-> +static const char * const sdx55m_image_table[] =3D {
-> +       [6]  =3D "qcom/sdx55m/apps.mbn",
-> +       [8]  =3D "qcom/sdx55m/qdsp6sw.mbn",
-> +       [16] =3D "qcom/sdx55m/efs1.bin",
-> +       [17] =3D "qcom/sdx55m/efs2.bin",
-> +       [20] =3D "qcom/sdx55m/efs3.bin",
-> +       [21] =3D "qcom/sdx55m/sbl1.mbn",
-> +       [23] =3D "qcom/sdx55m/aop.mbn",
-> +       [25] =3D "qcom/sdx55m/tz.mbn",
-> +       [29] =3D "qcom/sdx55m/acdb.mbn",
-> +       [33] =3D "qcom/sdx55m/hyp.mbn",
-> +       [34] =3D "qcom/sdx55m/mdmddr.mbn",
-> +       [36] =3D "qcom/sdx55m/multi_image_qti.mbn",
-> +       [37] =3D "qcom/sdx55m/multi_image.mbn",
-> +       [38] =3D "qcom/sdx55m/xbl_config.elf",
-> +       [40] =3D "qcom/sdx55m/apdp.mbn",
-> +       [41] =3D "qcom/sdx55m/devcfg.mbn",
-> +       [42] =3D "qcom/sdx55m/sec.elf",
-> +};
-> +
-> +static const struct mhi_sahara_fw_table sdx55m_sahara_fw =3D {
-> +       .image_table =3D sdx55m_image_table,
-> +       .table_size =3D ARRAY_SIZE(sdx55m_image_table),
-> +       .fw_folder =3D "sdx55m",
-> +       .non_streaming =3D false,
-> +};
-> +
->  static const struct mhi_channel_config mhi_qcom_sa8775p_channels[] =3D {
->         MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 2048, 1),
->         MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 2048, 2),
-> @@ -413,6 +448,58 @@ static const struct mhi_controller_config modem_qcom=
-_v1_mhiv_config =3D {
->         .event_cfg =3D modem_qcom_v1_mhi_events,
->  };
->
-> +/*
-> + * The channels of modem_qcom_v1 without DUN, plus the SBL-mode SAHARA
-> + * channels a flashless SDX55M requests its firmware images on, with the
-> + * ring sizes and event ring routing of the downstream SDX55M
-> + * configuration.
-> + */
-> +static const struct mhi_channel_config mhi_qcom_sdx55m_channels[] =3D {
-> +       MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 128, 1),
-> +       MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 128, 1),
-> +       MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-> +       MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 3),
-> +       MHI_CHANNEL_CONFIG_UL(12, "MBIM", 4, 0),
-> +       MHI_CHANNEL_CONFIG_DL(13, "MBIM", 4, 0),
-> +       MHI_CHANNEL_CONFIG_UL(14, "QMI", 64, 1),
-> +       MHI_CHANNEL_CONFIG_DL(15, "QMI", 64, 2),
-> +       MHI_CHANNEL_CONFIG_UL(20, "IPCR", 64, 2),
-> +       MHI_CHANNEL_CONFIG_DL(21, "IPCR", 64, 2),
-> +       MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-> +       MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-> +       MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 64, 2),
-> +       MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 64, 3),
-> +       MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 512, 4),
-> +       MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 512, 5),
-> +};
-> +
-> +static struct mhi_event_config mhi_qcom_sdx55m_events[] =3D {
-> +       /* first ring is control+data ring */
-> +       MHI_EVENT_CONFIG_CTRL(0, 64),
-> +       /*
-> +        * As downstream routes them: SAHARA and the DIAG and QMI UL chan=
-nels
-> +        * use ring 1, QMI DL and IPCR ring 2, and DIAG DL ring 3. The mo=
-dem
-> +        * does not complete QMI control transfers on the shared control
-> +        * ring 0, and ring 1 must hold the Sahara driver's 64K firmware
-> +        * buffers.
-> +        */
-> +       MHI_EVENT_CONFIG_SW_DATA(1, 256),
-> +       MHI_EVENT_CONFIG_SW_DATA(2, 256),
-> +       MHI_EVENT_CONFIG_SW_DATA(3, 256),
-> +       /* Hardware channels request dedicated hardware event rings */
-> +       MHI_EVENT_CONFIG_HW_DATA(4, 1024, 100),
-> +       MHI_EVENT_CONFIG_HW_DATA(5, 2048, 101),
-> +};
-> +
-> +static const struct mhi_controller_config mhi_qcom_sdx55m_config =3D {
-> +       .max_channels =3D 128,
-> +       .timeout_ms =3D 120000,
-> +       .num_channels =3D ARRAY_SIZE(mhi_qcom_sdx55m_channels),
-> +       .ch_cfg =3D mhi_qcom_sdx55m_channels,
-> +       .num_events =3D ARRAY_SIZE(mhi_qcom_sdx55m_events),
-> +       .event_cfg =3D mhi_qcom_sdx55m_events,
-> +};
-> +
->  static const struct mhi_pci_dev_info mhi_qcom_sa8775p_info =3D {
->         .name =3D "qcom-sa8775p",
->         .edl_trigger =3D false,
-> @@ -457,6 +544,20 @@ static const struct mhi_pci_dev_info mhi_qcom_sdx55_=
-info =3D {
->         .sideband_wake =3D false,
->  };
->
-> +/* Flashless SDX55M, selected from DT by mhi_pci_get_dev_info() */
-> +static const struct mhi_pci_dev_info mhi_qcom_sdx55m_info =3D {
-> +       .name =3D "qcom-sdx55m",
-> +       .fw =3D "qcom/sdx55m/sbl1.mbn",
-> +       .edl =3D "qcom/sdx55m/edl.mbn",
-> +       .edl_trigger =3D true,
-> +       .config =3D &mhi_qcom_sdx55m_config,
-> +       .sahara_fw =3D &sdx55m_sahara_fw,
-> +       .bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
-> +       .dma_data_width =3D 32,
-> +       .mru_default =3D 32768,
-> +       .sideband_wake =3D false,
-> +};
-> +
->  static const struct mhi_pci_dev_info mhi_qcom_sdx35_info =3D {
->         .name =3D "qcom-sdx35m",
->         .config =3D &modem_qcom_v2_mhiv_config,
-> @@ -1420,9 +1521,25 @@ static int mhi_pci_generic_edl_trigger(struct mhi_=
-controller *mhi_cntrl)
->         return ret;
->  }
->
-> +/*
-> + * Modules and embedded modems built around the same Qualcomm chip can
-> + * share the exact same PCI IDs (including the subsystem IDs) while
+Mina Almasry <almasrymina@google.com> writes:
 
-I'm surprised by this. Mani, do you know if there's any way to
-distinguish between them, perhaps through the PCI configuration space?
+> On Fri, Dec 4, 2026 at 8:27=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kerne=
+l.org> wrote:
+>>
+>> Currently, the address helpers give NULL for net_iovs, so XDP cannot
+>> read them. The AF_XDP provider later in this series backs net_iovs
+>> with UMEM chunks that XDP must read. As for io_uring zcrx, these are
+>> user pages pinned with GUP, whose struct page fields mm owns, so they
+>> cannot be page_pool pages.
+>>
+>> Let a net_iov area offer an XDP view, an address per net_iov that XDP
+>> may read and write. Add xdp_netmem_address() and xdp_frag_address()
+>> for drivers and the BPF helpers. They give NULL for a net_iov without
+>> a view.
+>>
+>> The stack still treats every net_iov as unreadable, so other readers
+>> get NULL and fail closed. Such buffers must never become skb frags or
+>> xdp_frames.
+>>
+>> Providers still block native XDP and need header split until the next
+>> patch adds MP_XDP_ONLY.
+>>
+>> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+>> ---
+>>
+>> Notes (v2changes):
+>>     Changes in v2:
+>>     - Rename from "xdp: Let memory providers offer XDP a view of their
+>>       net_iovs".
+>>     - Name the provider by what it does, AF_XDP with explicit chunk
+>>       return, and say that MP_XDP_ONLY comes with the next patch.
+>>     - Bring the comment on unreadable XDP frags up to date, as XDP reads
+>>       such frags through the view of their provider (Sashiko).
+>>
+>>  include/net/netmem.h |  8 ++++++++
+>>  include/net/xdp.h    | 47 +++++++++++++++++++++++++++++++++++++++++---
+>>  net/core/filter.c    |  8 ++++----
+>>  3 files changed, 56 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/include/net/netmem.h b/include/net/netmem.h
+>> index fb693bc1702a..4cf4ee1cd55d 100644
+>> --- a/include/net/netmem.h
+>> +++ b/include/net/netmem.h
+>> @@ -104,6 +104,14 @@ struct net_iov_area {
+>>         /* Array of net_iovs for this area. */
+>>         struct net_iov *niovs;
+>>         size_t num_niovs;
+>> +       /* XDP view, see xdp_netmem_address(): XDP may read and write ne=
+t_iov i
+>> +        * at xdp_vaddr + (i << xdp_shift), xdp_vsize bytes in all. NULL=
+ if the
+>> +        * provider offers none. The core and the stack take every net_i=
+ov as
+>> +        * unreadable either way.
+>> +        */
+>> +       void *xdp_vaddr;
+>> +       size_t xdp_vsize;
+>> +       unsigned int xdp_shift;
+>>  };
+>>
+>
+> I have to say I don't entirely like this, and I don't understand how
+> this came to be in v2. In v1 jakub commented that readable net_iovs
+> shouldn't exist. I responded that maybe they should, and he didn't
+> respond. I'm not sure I convinced him.
+>
+> But then this patchset comes with the really weird concept of a
+> net_iov that is only readable from xdp point of view. The rest of the
+> stack thinks its unreadable. The cover letter alludes to the design
+> being discussed offline. Was this discussed with Jakub and he's fine
+> with __this__? If so, why?=20
 
-> + * needing different firmware. On DT platforms the endpoint node tells
-> + * whether an SDX55M has no flash of its own.
-> + */
-> +static const struct mhi_pci_dev_info *mhi_pci_get_dev_info(struct pci_de=
-v *pdev,
-> +                                       const struct pci_device_id *id)
-> +{
-> +       if (pdev->vendor =3D=3D PCI_VENDOR_ID_QCOM && pdev->device =3D=3D=
- 0x0306 &&
-> +           of_property_read_bool(pdev->dev.of_node, "qcom,flashless"))
-> +               return &mhi_qcom_sdx55m_info;
-> +
-> +       return (const struct mhi_pci_dev_info *)id->driver_data;
-> +}
-> +
->  static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_i=
-d *id)
->  {
-> -       const struct mhi_pci_dev_info *info =3D (struct mhi_pci_dev_info =
-*) id->driver_data;
-> +       const struct mhi_pci_dev_info *info =3D mhi_pci_get_dev_info(pdev=
-, id);
->         const struct mhi_controller_config *mhi_cntrl_config;
->         struct mhi_pci_device *mhi_pdev;
->         struct mhi_controller *mhi_cntrl;
+Thanks for taking a look, Mina. At the AF_XDP office hours [1], Jakub
+suggested letting the driver keep its RX buffer layout. That's what the
+cover letter was referring to, not agreement on the net_iov or page_pool
+implementation. Let's work that out here.
+
+> net_iov_address() returns NULL but
+> xdp_net_iov_address() returns a readable address on the exact same
+> net-iov? Seems like a mess to me.
+
+xdp_net_iov_address() gives XDP access to the UMEM bytes.
+netmem_address() still returns NULL; this series doesn't change what
+ordinary stack callers can read. I'll address where the original buffer
+can go in my reply to patch 2.
+
+> Either it's not readable and
+> everywhere is not reading it, or it's readable and all the call sites
+> read it except for the ones that chose not to read it.
+
+Classic AF_XDP zero copy already makes a similar distinction -- XDP
+reads packets in UMEM even though userspace can write it. On XDP_PASS,
+the stack gets a copy, not the original UMEM buffers.
+
+The new part is where the RX buffers come from. page_pool supplies UMEM,
+so the driver can keep its normal RX path and buffer layout.
+
+> And net_iov_area s meant to be exactly a common struct between all mp
+> agnostic net-iov data. Putting xdp specific data there is not great.
+
+I'll try keeping the mapping in XSK and leaving net_iov_area unchanged.
+We already have the owner pointer, so that may not need another load.
+I'll measure it against the posted version. If the change has a material
+RX cost, I'll bring back numbers so we can decide where the mapping
+belongs.
+
+> If this was discussed off-list, it would be nice to do so on-list and
+> include me. I'm curious why this direction. net-iovs maintainence is
+> complicated enough, and I don't like the idea of these
+> sometimes-readable netiovs.
+
+io_uring ZC Rx is a useful comparison. Its user-backed buffers are
+pinned pages that userspace can write. Like devmem payload, they can be
+attached to an skb, but the stack treats them as unreadable.
+
+Running XDP on those queues doesn't have to change that. With devmem,
+XDP could inspect the host-memory head while the payload stays
+unreadable. With user-backed io_uring, we could look at letting XDP read
+the payload as it already reads UMEM. Neither is part of this series.
+AF_XDP is the first user here. io_uring could reuse the XDP access part
+later without adopting the AF_XDP queue policy.
+
+We don't need to make net_iovs generally readable for this series. XDP
+needs access to the UMEM bytes, and the ordinary stack accessors can
+stay unchanged.
+
+> Also my naive understanding of XDP is that on XDP_PASS the frags will
+> be passed to the stack. Are you doing a copy or net-iov to mem
+> conversion?
 >
-> --
-> 2.56.1
->
->
+> Or these become unreadable net-iovs on the stack and things like csum
+> and loopbacking will not work on them?
+
+Neither in this version. XDP_PASS drops these packets. No original UMEM
+buffer becomes an skb head or frag. I'd leave PASS for a follow-up to
+keep this series small. Like classic AF_XDP zero copy, that follow-up
+would give the stack a copy, so checksum and loopback would operate on
+the copy, not on UMEM.
+
+
+Bj=C3=B6rn
+
+
+[1] https://lore.kernel.org/netdev/aqPxxX9MeGmAqGy6@boxer/
