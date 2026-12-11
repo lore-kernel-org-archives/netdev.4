@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965215;
-	b=kthcCaf6xui70FqWqjvxW1xLT4UeRxgc5var3gqhVcMqbr/sA4fS4ZFtzTkbQ7imGhM8
-	 hQRfA7Zfql8uOizofBwKbSMSWZLgPOgBA9JbUru8jRSAodwc/F95mxEu8ZHRrtE+NVrE6
-	 lKgGiuo2vJ5ggySKq5LOQooZHEGJAco3lIgayn9aEyj5QsfUVI7G04t9ZDjKnAfw/JbA3
-	 fIE9Ne1jFVCg7iG2YPmWk7oyp70wDAWNPV3aIzm1A8g7VipsVXps36h+aGzj32UjLINQK
-	 r6+7wmWrl0agOBKB12QUyH06pTub/kSklY455Hfzh0yOHpMdUxyAfsd8BknfqDpHz5A==
+	t=1796965216;
+	b=1ecbSxdYQ2+pVvyb+YQL9X+472JtLRfYtVqenGcam7hEtu4xwZP0GudN3tV7GpFyIXiv
+	 tyrNQt/+cWYUDMsT/UK44fXfNI31Dg3U6oEz0OSIQQhkxNWLlJJ54NQXUZLL1w/3pvzNG
+	 0sgXLJ0DjqmcdndsREtQOs+lqg13zGXWhfIjSzxVWnIxL4hr7r7qDKn0WGR+6EY4LZXeT
+	 Jk67vBKkWssxGg+rLutNjqqoLhqzExNYo20g7WAV3bGvkLMhRC9vkf4E/yN8eIQp1F94G
+	 uyvqsNABX7AHQ9tzZTDlNBBE/e/Hb7ORmjm3Hy3Dqx+6W7dRt9Ln6P+Xkxb7rwhRNNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965216;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=LcavG6nBDpGhpf4KIAR/nn9jSw2NJHBM4/LOoM5Szos=;
-	b=xxREYVqWCnJXtbgX8rJR4HteSJswAstxQHZ81p87fo/CucFtvsQL3+nvb5t8B8miTgtj
-	 hngDQ3vM5hhrDpbbZV2rmEI77Ihi7sqxFsvQBu9l9IbNM3VbIytGI4U0FxK+Hq8pPqGz3
-	 txbt8cP/+oTTnBNjXWbIXkfdgVVaYvpY1f2x4VT22Gqs2u+7re+UAjL03NU+1yhGyIw1f
-	 VAj5pY3tzNoElxazp6nfNQq4K+CM6Euh3Z9AVGP9NQ4JbQFndJKlVxloRIpMzbhiJGOL2
-	 W0N1CMACWFc76w0Yadxsq78ZnHcukumQSl8Pyo42F+eeCpUHqiUIhH8eCGTlGGS5J3g==
+	bh=bBLVpAT4SXGBY8UV0dEQfJFBGYTQiup+BJdIrhZjWFA=;
+	b=Me4mhfsuQMoHF8FlBmGJnqd42HiibhBWFnGjelfC+AJ3GSWPic1/P+zJjAqffC56C2KM
+	 Sz0eViqp0s1fxQqxBv6/2yK6ky4yZIbClyvgo70zR2wYBtc2iqLezrZS5Lf+pWfZ6Y2CM
+	 kj2dUrq4NaHenMjrwk3HFKtG6thf7E3bmgoTuNP+j7cLOXbIoySsFyAw2aaKcE3+zoHNO
+	 d4Akw6kuCQq88QMmUo50d0a6bTTL3B164ICEBEeTO6nK3Mul86Su3t0E9NQhJA6PVY7gA
+	 zWT1WjJSt6Eq01YEZQwTnHupSRbTrSuOCaMmSJrQ6qPGLX84Vf0lleC7DFiydiybq0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsmLvuKm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUMXqm6N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB29606A6B4;
-	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C892960A2609;
+	Fri, 11 Dec 2026 05:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsmLvuKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C221F00A06;
-	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUMXqm6N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A04FA1F00A18;
+	Fri, 11 Dec 2026 05:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965215;
-	bh=LcavG6nBDpGhpf4KIAR/nn9jSw2NJHBM4/LOoM5Szos=;
+	s=k20260515; t=1796965216;
+	bh=bBLVpAT4SXGBY8UV0dEQfJFBGYTQiup+BJdIrhZjWFA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=BsmLvuKmzuhzdEnWvEsxPqW+K+MAXXa1toVF15e11fLvbdtd2qs+k9mV5xyTiBicc
-	 MEQ9EzonYyx99gQEqnP3E4R6+B+7+zo9UWjrd12XSgVC5qor0txrhH3d59fbstobtn
-	 Hy8KD9zHzcvJnlerMNixx/KzgZEIOpBmRJZ5p/L+jKkRhyK1M7rTruCU7mZSTQ9uGC
-	 0LJUFCZSgYlk/iSkGBRI+4ns1XeloOFptujMqDQ652uS5QAp9lOiLQIhRlGrSPxvbo
-	 CPeGDQo6ZzpTeeIvMy/KwTmm80Wa9jqmdB6zB73BRUfE3D1dzY305ipA7YsfwcyrPF
-	 w6615xUDiBAkA==
+	b=oUMXqm6N86lJBO1t/Npb9hS75gwNgmsXp6j+acZXKAlk1JW8TSMUzA1i32L5IHZzI
+	 XxLpGE9/IQChZBZ5+rqqnLQEm3TyVRiePcfY13BPZSe03oZP8389PWpfIE/+oYjdIl
+	 kyMuDLC1EWoC9v88fDpnlLaIed4aWa6VsK6VAYuQUKoKCTCXwG0um8wUhd1g8bwNnn
+	 p1Pmgpq5VRMuln4DWdKYW3sEso/qjQtxwcu9QmhnoBUfLZS8sBxDVmmHuNck+1MCEr
+	 Zpl5EsJdOn9WC4Mr8kHMj26AGJsabA7Wna8/pb/fHjP60WuXr8sp5CTqYKteyK62a9
+	 uPHysC+7ZTrWQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 2DAE53800449;
-	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B333800449;
+	Fri, 11 Dec 2026 05:00:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] netdevsim: allow reload_down when current netns is
- exiting
+Subject: Re: [PATCH net-next] net/mlx5: LAG,
+ allocate an ldev for single-port SD functions
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179696521389.4077431.15467875798879738008.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 05:00:13 +0000
-References: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
-In-Reply-To: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
-To: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
-Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, pabeni@redhat.com, jiri@nvidia.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzbot+a104228f8a378b00e6ad@syzkaller.appspotmail.com
+ <179696521522.4077431.15321413939883165877.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:15 +0000
+References: <20261206184052.890869-1-tariqt@nvidia.com>
+In-Reply-To: <20261206184052.890869-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
+ ohartoov@nvidia.com, saeedm@nvidia.com, shayd@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 09:16:19 -0500 you wrote:
-> When a network namespace containing a netdevsim instance is destroyed,
-> devlink_pernet_pre_exit() reloads the devlink instance back into
-> init_net. If debugfs dont_allow_reload is set, nsim_dev_reload_down()
-> returns -EOPNOTSUPP without tearing down netdevsim's per-netns
-> notifiers (hwstats netdevice_nb, fib_nb, nexthop_nb), yet
-> devlink_pernet_pre_exit() still moves devlink_net(devlink) to
-> init_net.
+On Sun, 6 Dec 2026 20:40:52 +0200 you wrote:
+> From: Shay Drory <shayd@nvidia.com>
+> 
+> A single-port Socket-Direct board (BF4 Lilly) has two ECPFs, one per
+> PCIe link, but only one uplink. The SD group still needs its software
+> shared FDB, so the FW-silent ECPF can reach the wire and its
+> representors can load. That FDB is built in the primary's ldev, but
+> the LAG layer only accepts functions with at least two LAG ports, so
+> the primary never gets one and the group stays without a shared FDB.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] netdevsim: allow reload_down when current netns is exiting
-    https://git.kernel.org/netdev/net-next/c/bca66007272c
+  - [net-next] net/mlx5: LAG, allocate an ldev for single-port SD functions
+    https://git.kernel.org/netdev/net-next/c/cc26aa644aff
 
 You are awesome, thank you!
 -- 
