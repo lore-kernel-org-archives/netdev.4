@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025872;
-	b=V5FPi3PTCAlRyz40HkgxNXgupIFmmvdV2b22zTzJQGwR49JM3pDWRc4Gp5RvLdhimp2d
-	 Noh6sqKAKcR+8lQ8lcuJ2rNT9AsR6I5Qouf5DHUQnOPn1/QGw/f9G9rLhnvQ2Hwr0qSu8
-	 C+NHPzE7PzcYG/LhlRGtxFH01ehu1v4tkiQVmQeuswDMdALi1htJavHMrs8yP2Nh0K2cx
-	 b6eWX1jeW1Pi/tNEJlXeiQuGzafh3o9NKIN8PkLkH4vXtyzi65TXGXU8jkvxHMwwInS9I
-	 t0WI0P1IFLiUwgh3dZUWjh+eURrM2k0H4bg4RtOba/WJoiTRRTjlZu5ziHdPG29ih+w==
+	t=1797025873;
+	b=d93LHWl2bw232clX+qZ1hzYutJVBUpc7a2WfNyScRnROLJJB7JtiZi4Q2TA+8iWIIjbH
+	 UhsEXYvEWoWPwVQtWTxs6oF2r/1yKgxckGn02VL+BjVHXpzrXkSKVTTV+G6L+0d9f+XBn
+	 Oko7G9sU2gK+AnZXxoPqyyp0gA7eKpX55Clf/iYdVsBvbpl02w/vuJLGvdIlgoHmEdvDz
+	 PGKNd8edY4IgRM2oEFu7F7OUNQ7PwWgRb2gxtpdkiA8ek6S5lIlbMNlSX6vH70RLVv8Zs
+	 rc+vjOhEafD9wUso3LVRp8p92zWcJCtTPH+dh56z508CFXW/zTXKpm2csuy3ryhZ6Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025873;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DjRTz8Ghw4NHoMnmvAtdGBrPVUd6tILoztpgmipJcLE=;
-	b=NURghqmKeGxuJS0N/INc7ZalX7i5i+AvmpxLfGue03fjjiQzgyZ4a5T5A+SnelCe6KlR
-	 7dUkjJeFovIIvqt+7coEXZ78KdShlPUutF/6K16a2GBxHgXD6L3d/PyO8HsCxif43Npnm
-	 TVKFBJ82uL1ovf7h9Msnvr2dSevfaTutYVnV81s6WX8aooDs5TUUnZnHITN0lK+N5Z9/1
-	 PvIp3IsYPZLhkcutMsITr0DnrS4u0ePSn4qz4+1DN8scSqYhvr3B8Lc1XBSxCshVWs3ca
-	 m/ClrjiG0o9fFP4celbrjKrxB3JM/UZuK6FLNlNLQ2x65LWtCF6/v8Wm4nu/Lh8c1cA==
+	bh=ZqFl4KWzjnPMhknFNTGm3tR2NRxxgWSV9WGLrXvnKRY=;
+	b=cfkQfhBkA1eqCDUdlUrRRDZ/ov/E+V/+DHLwbiL8m5JW8KLWuIBfykd+yiADVDhx43tr
+	 jsQE/eO3VVVOxid9CAhOGj5x+Qh2p6XDXJQ9nWHqwZivrdCuCWqe2HiZvBieJOlEuyTQC
+	 hokNox8wgYv5ATgACiQ6Go76ospLwis7g8ry0rXuLDO6i5gENlgpkzpdJGQ3pH6QNsxrt
+	 TBuQvpVo4nys9EcrWJHuVZlt0zSu7L2ivA5eobbfMcmWRK7hIau/cwVWvSsmhzQMUxIuO
+	 05bYrdo11QfXnbDgiYFQaNI0Q+L1JEWKXCmh3A1uU2VU5tbQjXw8XAN1klwAHqRRi4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XwXINPPS;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AyKFZTWk;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4085606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4085606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060AC606A32E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060AC606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XwXINPPS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AyKFZTWk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797025872; x=1828561872;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=DjRTz8Ghw4NHoMnmvAtdGBrPVUd6tILoztpgmipJcLE=;
-  b=XwXINPPSw8jxjKW93h0xgux6fEdD1vSw3XrKnRQeVyswgopnZoKDmlEg
-   5e8kn+9Y7EJx6tmQYhnEdDhGgBEFK3LNEdwGsHdnM0GBrVxT7ZSr2ntrn
-   C/U74VQ0hI1GNoXLjVqFxGxaOUcsQ5Y9zcQzgXUDUmb8XWo8ZYKGggkXf
-   Jy/4BaVFj2MyxG43d31cqbm0rqPKUZcbBIGWbMBDFC55iZZMvzCb3xWXT
-   qkcnQ2/q7SoA2zDGsO/7T2cZMUOxHWG6bz+0MZ2Y4bXVyAgms305hrT/z
-   k95sY/3WJg/gbRnZ5/Rwer4gPTmsdGgvU8+DaQkqVPnadYTIQUtGwBMBX
-   Q==;
-X-CSE-ConnectionGUID: eMY726LcQK+PZ0jl7tT8wQ==
-X-CSE-MsgGUID: a3Ih56EtTX22QgGbJVmhow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6004749"
+  t=1797025874; x=1828561874;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ZqFl4KWzjnPMhknFNTGm3tR2NRxxgWSV9WGLrXvnKRY=;
+  b=AyKFZTWk51ReUeyTqHbljuV4iQwLIZsaQzrAzPSocJ44ZBInyiUzFqnb
+   WZKRrhOebU6DEp/enhGvqN0Kk+XAJvkVMaphzib++/sIUYLsbg5X9Sj82
+   GE9Nf1xvOJDY8R6cJuZFSTfkTpw4mO1yHAO4RBCPGaZxP+y5jAg/wi+jp
+   QhZnveq0nHxP9mzu2eUUSIvnZqHJ4ReTsvhCis39Q6NlVFmo8zR3sZjPY
+   j5O6KWSo1R23Pc8V1yi84k1AHPKWKJArL8UgjN5T981DPcclbsyG5wZa6
+   fK8XbIAW3ct7uOiqCTTmYF28aynKVa+oJa3hXszwpCg6ChP/rEYTeXweZ
+   w==;
+X-CSE-ConnectionGUID: SpoDNUlRRLSAdMv3d42tlw==
+X-CSE-MsgGUID: cJ+2Pnz7RFe5LfAP4g76kQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6004761"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6004749"
+   d="scan'208";a="6004761"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:51:11 -0800
-X-CSE-ConnectionGUID: 2TtU0YKRQcOEiP/iSw8otQ==
-X-CSE-MsgGUID: 9/8uSjdzTw+vy0gSV1lhwA==
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:51:13 -0800
+X-CSE-ConnectionGUID: DoZas0FpR6Gw5Bgsqi/CjA==
+X-CSE-MsgGUID: fYaChweHRL+YTVmYxszxAg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16168642"
+   d="scan'208";a="16168646"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 13:51:06 -0800
+  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 13:51:08 -0800
 Received: from pkitszel-desk.tendawifi.com (unknown [10.245.244.142])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id EDDAC332B2;
-	Fri, 11 Dec 2026 21:51:03 +0000 (GMT)
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id E481A332B5;
+	Fri, 11 Dec 2026 21:51:05 +0000 (GMT)
 From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -88,10 +88,12 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
 	cratiu@nvidia.com,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [PATCH net-next v8 00/15] devlink, mlx5, iavf, ice: XLVF for iavf
-Date: Fri, 11 Dec 2026 22:46:08 +0100
-Message-ID: <20261211215053.87951-1-przemyslaw.kitszel@intel.com>
+Subject: [PATCH net-next v8 01/15] iavf: keep RSS config across resets
+Date: Fri, 11 Dec 2026 22:46:09 +0100
+Message-ID: <20261211215053.87951-2-przemyslaw.kitszel@intel.com>
 X-Mailer: git-send-email 2.51.1
+In-Reply-To: <20261211215053.87951-1-przemyslaw.kitszel@intel.com>
+References: <20261211215053.87951-1-przemyslaw.kitszel@intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,241 +105,368 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Also available here:
-https://github.com/pkitszel/linux/tree/xlvf-v8
-(no mlx changes, just kept series name)
+The RSS key and the LUT set by the user are overwritten with the
+defaults on every reset. Keep both. The LUT is replaced only when it
+uses queues the VF no longer has, or when it can't be resized to a new
+LUT size. ethtool_rxfh_indir_lost() needs rtnl, so it is called from
+iavf_finish_config().
 
-The purpose of this series is to allow iavf to use more than 16 queue
-pairs, in two modes: up to 64 and up to 256 queue pairs.
+PF may report a different RSS key or LUT size after a reset (ice will,
+once its VF RSS LUT can be changed via devlink). Reallocate both then,
+keep the key unless its size changed, and fold or unfold the LUT set by
+the user with ethtool_rxfh_indir_resize(). When PF gives the VF fewer
+queue pairs than it has in use (PF has lowered its limit on reset),
+reinit queues and MSI-X with that count.
 
-In order to support more queues for VF, we must give it a bigger RSS
-table (GLOBAL LUT or PF LUT). There are 16 GLOBAL LUTs on E810, and one
-PF LUT for every PF on given card. Both kinds could be (re)assigned to
-a VF, while a PF must hold at least one of them at any given moment.
-GLOBAL LUT allows VF to use up to 64 queues, PF LUT lets it use up to
-256 queues.
+Keep the RSS buffers on reinit after iavf_disable_vf(), they leaked.
 
-RSS LUTs are exposed to the user for assignment via devlink resources
-API, which I have extended to make it possible.
+Zero adapter->vf_res on a failed VF resources message, as
+iavf_disable_vf() does, instead of freeing it, ethtool ops use it while
+init retries with the netdev registered. Skip the rest of the
+VIRTCHNL_OP_GET_VF_RESOURCES reply handling when
+iavf_parse_vf_resource_msg() fails. It schedules a reset that redoes it,
+except when the reply has no LAN VSI.
 
-As Jakub asked, the series starts with two prep patches split out of
-the bigger ones: "iavf: keep RSS config across resets" fixes old iavf
-bugs that apply to every PF, and keeps the RSS config set by the user
-across resets; "ice: prepare RSS LUT config for runtime LUT changes"
-adds the locking and the queue caps needed to change an RSS LUT at
-runtime.
+Reset aq_wait_count on PF replies during init, and when init starts
+over after the PF stopped responding. It was never reset, so once it
+reached IAVF_AQ_MAX_ERR, the first wait for a PF reply sent init back to
+__IAVF_COMM_FAILED.
 
-Devlink changes:
-1. Add a configuration mode (cmode) to resources, reusing the values
-   of enum devlink_param_cmode. Every device resource reports its
-   cmode, like each param value does; port resources can't be set and
-   don't report it. Existing resources are "driverinit": a size
-   set by the user is staged as size_new until the next reload.
-   The driver applies the size of a "runtime" resource right away, via
-   .size_set(), or fails it with nothing changed, and reports the size
-   via .size_get(); occ is the current use, as before. ice RSS LUTs are
-   exposed that way. The first take on it was an RFC in Feb 2025, link
-   in the patch. The proposed iproute2 change for the resource cmode is
-   here:
-   https://github.com/pkitszel/iproute2/commit/4980d439872d09e7319dbe27ca9ef7ba89345337
-   I will send it properly as soon as this series is merged.
-2. (minor) Add devlink_alloc_drv(), to allocate a devlink instance for
-   a device on behalf of another driver. ice uses it for the VF devlink
-   instance, which has to be owned by ice regardless of the driver bound
-   to the VF device.
+Most of these issues are old and affect every PF, but are rarely hit.
+The rest of this series makes them common: the VF is reset on each
+change of its RSS LUT via devlink, and on init, after iavf asks the PF
+for more queues and waits for them in __IAVF_INIT_FAILED. Hence fix
+them first.
 
-There are also patches for Admin Queue extension, GLOBAL RSS LUT
-alloc/free, and two rather big "new opcodes" patches, by Ahmed (iavf)
-and Brett (ice).
-
-Finally there is a patch that adds devlink instance for VF and
-registers devlink resources on it, combined with all the glue code to
-make actual use of the whole series and accept the larger number of
-queues for VF. This (the last) patch contains usage examples.
-
-Each PF and each VF has one "rss_lut" resource, the size of the RSS LUT
-it uses, in entries: 64 (VSI LUT, VF only), 512 (GLOBAL LUT), or 2048
-(PF LUT). The "whole device" instance reports how many LUTs of each
-kind the device has (size), and how many of them are in use (occ),
-read-only. On a card with 8 PFs:
-$ devlink resource show devlink_index/11
-devlink_index/11:
-  name rss_lut_512 size 16 occ 0 unit entry dpipe_tables none
-  name rss_lut_2048 size 8 occ 8 unit entry dpipe_tables none
-$ sudo devlink resource set pci/0000:18:00.0 path rss_lut size 512
-$ devlink resource show pci/0000:18:00.0
-pci/0000:18:00.0:
-  name rss_lut size 512 unit entry size_min 512 size_max 2048 size_gran 512 dpipe_tables none
-
-The RSS indirection table set by the user is kept on a LUT change, and
-on reset: ethtool_rxfh_indir_resize() repeats it to fill a bigger LUT,
-and folds it into a smaller one. ice rejects a PF LUT change when the
-table can't be folded into the new LUT, or uses queues that the new LUT
-can't spread traffic to. iavf drops the table only when it can't be
-folded, or uses queues the VF no longer has.
-
-Fixes of pre-existing issues that this series would make worse, sent
-separately:
- * "ice: fix devlink rate tree teardown from DCB/mqprio", a UAF and a
-   lock inversion in ice_tear_down_devlink_rate_tree():
-   https://lore.kernel.org/netdev/20261210104933.232032-1-przemyslaw.kitszel@intel.com
-   Today the deadlock is reachable only in switchdev mode, with this
-   series in legacy mode too, as the VF devlink instances take the PF
-   devlink lock under the VF table lock. The branch above has these
-   two patches below the series, but both series apply on net-next on
-   their own, in any order, and can be merged independently.
- * "ice, devlink: fixes found while working on XLVF", the error paths
-   of ice VSI queue allocation, easier to hit with up to 256 queues per
-   VF, and a devlink doc update: the shared instance lock may be taken
-   under RTNL, as this series does. Also independent of this series.
-
-The fixes for the UAF and the EMSGSIZE that Petr reported on v7, and
-for the LAG queue moves, are in net-next already.
-
-Things AI reports but I don't want to change:
- * hardening against a malicious or buggy FW: we have to trust the FW
- * hardening of the VF against a malicious or buggy PF: likewise, VF has
-   to trust its PF
- * iavf: ethtool -L max is the PF RSS region in LARGE mode, so iavf
-   asks only for queues that RSS can spread traffic to; ice never
-   grants a VF request for more queues than its RSS region, only the
-   admin can give a VF more, via sriov_vf_msix_count
- * iavf: fixes of older bugs that apply to every PF are in the first
-   patch, for net-next, not net: they are rarely hit without the rest
-   of this series, which makes them common
- * non-atomic updates of iavf adapter->flags: pre-existing pattern in
-   the whole driver, out of scope of this series
-
-
+Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+---
 v8:
- * rebase on net-next with "ice: lock VF config while changing its
-   MSI-X vector count": release vf->cfg_lock on the -ENOSPC path of
-   sriov_vf_msix_count
- * devlink: DEVLINK_CMD_RESOURCE_SET doesn't take the cmode anymore,
-   a resource has only one; port resources don't report the cmode
- * ice: fail the scattered queue allocation only for a VF that doesn't
-   fit in it, the PF cuts its queue count to 16 again; PF ethtool -L
-   with no free contiguous range oopsed in v7 (Petr)
- * ice: survive a failed VF VSI rebuild, which a VF with too many
-   queues for one free range now gets; a VF whose granted queue count
-   doesn't fit at the reset keeps its previous count
- * ice: LAG: move the last of 256 VF Tx queues first, with its own
-   command, and move it back when the command for the other 255 fails,
-   instead of commands of up to U8_MAX queues
- * ice: sriov_vf_msix_count: reject counts above the VF queue limit,
-   fail with -EBUSY while a reset is in progress or the VF is not
-   ready, and cap the queue count at what the VF RSS LUT can address;
-   drop the check against all free PF queues, which didn't count the
-   VF's own queues as free, the one free range check covers it
- * ice: skip the vectors of a VF whose MSI-X allocation failed, instead
-   of writing the registers of PF vectors
- * ice: handle a bitmap allocation failure in ice_vf_max_contig_qs();
-   warn when the VF devlink instance can't be created
- * ice: mark VFs disabled before a PF reset under their cfg_lock, and
-   take it also when ice_rebuild_rss_luts() switches a VF back to its
-   VSI LUT
- * ice: reject RSS LUT changes after a failed devlink reload; take a
-   GLOBAL LUT handed out by FW also when the table still has an owner
-   for it, CORER frees the LUTs of all PFs
- * iavf: send the Tx chunk first in ENABLE/DISABLE_QUEUES_V2; clamp the
-   queue count of each VSI resource on its own
- * iavf: at init, check the length of the PF reply to a queue request,
-   and after a denial ask only for fewer queues than before
- * iavf: ethtool -l reports max_combined at least as large as the VF
-   allocation; return the error from sending GET_MAX_RSS_QREGION
- * iavf: clear the pending queue enable when the PF rejects the queue
-   config
- * iavf: count only consecutive failures in the init retries; defer
-   the RSS LUT lost notification until the LUT is initialized; queue
-   the RSS reconfiguration while another virtchnl operation runs;
-   reject ethtool RSS changes before the PF gives the VF its resources
- * commit messages of patches 1, 2, 4 (subject too), 9, 10 and 13
-   clarified (partly Sashiko), others updated to match the code
+ * defer RSS LUT lost notifications until the LUT is initialized
+ * queue RSS_AQ reconfiguration while another virtchnl operation runs
+ * reject ethtool RSS updates before PF resources are available
+ * reset aq_wait_count on replies during init, so retries count
+   consecutive failures
+ * commit message: don't claim support for a PF that stops offering
+   VIRTCHNL_VF_OFFLOAD_RSS_PF (me)
 
-Previous versions (the v7 cover letter has the v7 changelog, the v6 one
-has the v2..v6 changelogs):
-v7: https://lore.kernel.org/netdev/20261121230123.316391-1-przemyslaw.kitszel@intel.com
-v6: https://lore.kernel.org/netdev/20261117094913.100756-1-przemyslaw.kitszel@intel.com
-v5: https://lore.kernel.org/netdev/20261110141534.95614-1-przemyslaw.kitszel@intel.com
-v4: https://lore.kernel.org/netdev/20261103141646.303620-1-przemyslaw.kitszel@intel.com
-v3: https://lore.kernel.org/netdev/20261015185454.6332-1-przemyslaw.kitszel@intel.com
-v2: https://lore.kernel.org/netdev/20261009121433.30347-1-przemyslaw.kitszel@intel.com
-v1: https://lore.kernel.org/netdev/20260508124208.11622-1-przemyslaw.kitszel@intel.com
+v7:
+ * new patch, split out of "iavf: use new opcodes to request more than
+   16 queues", as it applies to every PF (Jakub)
+ * keep the RSS key and the LUT set by the user across resets, and fold
+   or unfold the LUT with ethtool_rxfh_indir_resize() when the LUT size
+   changes, instead of filling both with the defaults; when the LUT
+   can't be kept, call ethtool_rxfh_indir_lost() from
+   iavf_finish_config(), under rtnl (Jakub)
+ * keep the RSS buffers on reinit after iavf_disable_vf(), they leaked
+   (me)
+---
+ drivers/net/ethernet/intel/iavf/iavf.h        |   1 +
+ .../net/ethernet/intel/iavf/iavf_ethtool.c    |  11 +-
+ drivers/net/ethernet/intel/iavf/iavf_main.c   | 145 ++++++++++++++++--
+ .../net/ethernet/intel/iavf/iavf_virtchnl.c   |   5 +-
+ 4 files changed, 142 insertions(+), 20 deletions(-)
 
-
-Ahmed Zaki (1):
-  iavf: use new opcodes to request more than 16 queues
-
-Brett Creeley (2):
-  ice: add VF queue ena/dis helper functions
-  ice: introduce handling of virtchnl LARGE VF opcodes
-
-Przemek Kitszel (12):
-  iavf: keep RSS config across resets
-  ice: prepare RSS LUT config for runtime LUT changes
-  ice: add Global RSS LUT alloc and free, set LUT type in VSI ctx
-  ice: rename ICE_MAX_RSS_QS_PER_VF to ICE_MAX_QS_PER_VF_VCV1
-  ice: bump to 256qs for VF
-  iavf: extend iavf_configure_queues() to support more queues
-  iavf: temporary rename of IAVF_MAX_REQ_QUEUES to
-    IAVF_MAX_REQ_QUEUES_VCV1
-  iavf: increase max number of queues to 256
-  devlink: add cmode to resources
-  ice: represent RSS LUTs as devlink resources
-  devlink: add devlink_alloc_drv()
-  ice: support up to 256 VF queues
-
- Documentation/netlink/specs/devlink.yaml      |  10 +
- .../networking/devlink/devlink-info.rst       |   2 +
- .../networking/devlink/devlink-resource.rst   |  18 +
- Documentation/networking/devlink/ice.rst      |  83 ++
- drivers/net/ethernet/intel/ice/Makefile       |   1 +
- drivers/net/ethernet/intel/iavf/iavf.h        |  36 +-
- .../net/ethernet/intel/iavf/iavf_register.h   |   2 +
- .../net/ethernet/intel/ice/devlink/resource.h |  28 +
- drivers/net/ethernet/intel/ice/ice.h          |  11 +-
- drivers/net/ethernet/intel/ice/ice_adapter.h  |  29 +
- .../net/ethernet/intel/ice/ice_adminq_cmd.h   |   1 +
- drivers/net/ethernet/intel/ice/ice_common.h   |   1 +
- drivers/net/ethernet/intel/ice/ice_irq.h      |   2 +-
- drivers/net/ethernet/intel/ice/ice_lag.h      |   2 +-
- drivers/net/ethernet/intel/ice/ice_lib.h      |   5 +
- drivers/net/ethernet/intel/ice/ice_switch.h   |   5 +-
- drivers/net/ethernet/intel/ice/ice_vf_lib.h   |  36 +-
- .../ethernet/intel/ice/ice_vf_lib_private.h   |   1 +
- drivers/net/ethernet/intel/ice/virt/queues.h  |   3 +
- drivers/net/ethernet/intel/ice/virt/rss.h     |   1 +
- .../net/ethernet/intel/ice/virt/virtchnl.h    |   4 +
- include/linux/net/intel/virtchnl.h            | 129 ++-
- include/net/devlink.h                         |  12 +
- include/uapi/linux/devlink.h                  |   2 +
- .../net/ethernet/intel/iavf/iavf_ethtool.c    |  72 +-
- drivers/net/ethernet/intel/iavf/iavf_main.c   | 365 ++++++++-
- .../net/ethernet/intel/iavf/iavf_virtchnl.c   | 311 +++++++-
- .../net/ethernet/intel/ice/devlink/devlink.c  |   2 +
- .../net/ethernet/intel/ice/devlink/resource.c | 736 ++++++++++++++++++
- drivers/net/ethernet/intel/ice/ice_adapter.c  |  19 +-
- drivers/net/ethernet/intel/ice/ice_base.c     |  19 +-
- drivers/net/ethernet/intel/ice/ice_common.c   |   5 +-
- drivers/net/ethernet/intel/ice/ice_ethtool.c  |  90 ++-
- drivers/net/ethernet/intel/ice/ice_idc.c      |  24 +-
- drivers/net/ethernet/intel/ice/ice_irq.c      |   6 +-
- drivers/net/ethernet/intel/ice/ice_lag.c      |  59 +-
- drivers/net/ethernet/intel/ice/ice_lib.c      | 209 ++++-
- drivers/net/ethernet/intel/ice/ice_main.c     |  58 +-
- drivers/net/ethernet/intel/ice/ice_sriov.c    |  67 +-
- drivers/net/ethernet/intel/ice/ice_switch.c   |  52 +-
- drivers/net/ethernet/intel/ice/ice_vf_lib.c   | 157 +++-
- .../net/ethernet/intel/ice/virt/allowlist.c   |   8 +
- drivers/net/ethernet/intel/ice/virt/queues.c  | 549 +++++++++++--
- drivers/net/ethernet/intel/ice/virt/rss.c     |  54 +-
- .../net/ethernet/intel/ice/virt/virtchnl.c    |  36 +
- net/devlink/core.c                            |  24 +
- net/devlink/resource.c                        |  91 ++-
- 47 files changed, 3145 insertions(+), 292 deletions(-)
- create mode 100644 drivers/net/ethernet/intel/ice/devlink/resource.h
- create mode 100644 drivers/net/ethernet/intel/ice/devlink/resource.c
-
+diff --git a/drivers/net/ethernet/intel/iavf/iavf.h b/drivers/net/ethernet/intel/iavf/iavf.h
+index 8c45536fd502..d174202bcd79 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf.h
++++ b/drivers/net/ethernet/intel/iavf/iavf.h
+@@ -294,6 +294,7 @@ struct iavf_adapter {
+ #define IAVF_FLAG_SETUP_NETDEV_FEATURES		BIT(18)
+ #define IAVF_FLAG_REINIT_MSIX_NEEDED		BIT(20)
+ #define IAVF_FLAG_FDIR_ENABLED			BIT(21)
++#define IAVF_FLAG_RSS_LUT_LOST			BIT(22)
+ /* duplicates for common code */
+ #define IAVF_FLAG_DCB_ENABLED			0
+ 	/* flags for admin queue service task */
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
+index d81b2d6a68ac..888ea006c850 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
+@@ -1809,16 +1809,22 @@ static int iavf_get_rxfh(struct net_device *netdev,
+  * @rxfh: pointer to param struct (indir, key, hfunc)
+  * @extack: extended ACK from the Netlink message
+  *
+- * Return: 0 on success, -EOPNOTSUPP if the hash function is not supported,
+- * -EINVAL if the table specifies an invalid queue id.
++ * Return: 0 on success, -EBUSY while the VF has no resources from PF,
++ * -EOPNOTSUPP if the hash function is not supported, -EINVAL if the table
++ * specifies an invalid queue id.
+  */
+ static int iavf_set_rxfh(struct net_device *netdev,
+ 			 struct ethtool_rxfh_param *rxfh,
+ 			 struct netlink_ext_ack *extack)
+ {
+ 	struct iavf_adapter *adapter = netdev_priv(netdev);
+ 	u16 i;
+ 
++	/* zeroed vf_res would make iavf_config_rss() write VF registers */
++	if (adapter->state < __IAVF_DOWN ||
++	    adapter->flags & IAVF_FLAG_PF_COMMS_FAILED)
++		return -EBUSY;
++
+ 	/* Only support toeplitz hash function */
+ 	if (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
+ 	    rxfh->hfunc != ETH_RSS_HASH_TOP)
+@@ -1847,6 +1853,7 @@ static int iavf_set_rxfh(struct net_device *netdev,
+ 		/* Each 32 bits pointed by 'indir' is stored with a lut entry */
+ 		for (i = 0; i < adapter->rss_lut_size; i++)
+ 			adapter->rss_lut[i] = (u8)(rxfh->indir[i]);
++		adapter->flags &= ~IAVF_FLAG_RSS_LUT_LOST;
+ 	}
+ 
+ 	return iavf_config_rss(adapter);
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+index 4de3ea8525b3..945b596b5690 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_main.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
+@@ -1769,16 +1769,67 @@ int iavf_config_rss(struct iavf_adapter *adapter)
+ 	}
+ }
+ 
++static bool iavf_rss_lut_is_user(struct iavf_adapter *adapter)
++{
++	return netif_is_rxfh_configured(adapter->netdev) &&
++	       !(adapter->flags & IAVF_FLAG_RSS_LUT_LOST);
++}
++
++static void iavf_rss_lut_lost(struct iavf_adapter *adapter)
++{
++	adapter->flags |= IAVF_FLAG_RSS_LUT_LOST;
++	iavf_schedule_finish_config(adapter);
++}
++
++static int iavf_rss_lut_resize(struct iavf_adapter *adapter, u8 *lut, u16 size)
++{
++	struct net_device *netdev = adapter->netdev;
++	int old_size = adapter->rss_lut_size;
++	u32 *indir;
++
++	if (!iavf_rss_lut_is_user(adapter))
++		return 0;
++
++	indir = kmalloc_objs(*indir, max(old_size, size));
++	if (!indir)
++		return -ENOMEM;
++
++	for (int i = 0; i < old_size; i++)
++		indir[i] = adapter->rss_lut[i];
++	if (ethtool_rxfh_indir_can_resize(netdev, indir, old_size, size)) {
++		ethtool_rxfh_indir_resize(netdev, indir, old_size, size);
++		for (int i = 0; i < size; i++)
++			lut[i] = indir[i];
++	} else {
++		iavf_rss_lut_lost(adapter);
++	}
++
++	kfree(indir);
++	return 0;
++}
++
+ /**
+  * iavf_fill_rss_lut - Fill the lut with default values
+  * @adapter: board private structure
++ *
++ * Keep the lut set by the user, unless it uses a queue out of range.
+  **/
+ static void iavf_fill_rss_lut(struct iavf_adapter *adapter)
+ {
+-	u16 i;
++	int max = adapter->num_active_queues;
+ 
+-	for (i = 0; i < adapter->rss_lut_size; i++)
+-		adapter->rss_lut[i] = i % adapter->num_active_queues;
++	if (iavf_rss_lut_is_user(adapter)) {
++		int max_q = 0;
++
++		for (int i = 0; i < adapter->rss_lut_size; i++)
++			max_q = max(max_q, adapter->rss_lut[i]);
++		if (max_q < max)
++			return;
++		iavf_rss_lut_lost(adapter);
++	}
++
++	for (int i = 0; i < adapter->rss_lut_size; i++)
++		adapter->rss_lut[i] = i % max;
+ }
+ 
+ /**
+@@ -1805,7 +1856,6 @@ static int iavf_init_rss(struct iavf_adapter *adapter)
+ 	}
+ 
+ 	iavf_fill_rss_lut(adapter);
+-	netdev_rss_key_fill((void *)adapter->rss_key, adapter->rss_key_size);
+ 
+ 	return iavf_config_rss(adapter);
+ }
+@@ -2014,6 +2064,14 @@ static void iavf_finish_config(struct work_struct *work)
+ 	rtnl_lock();
+ 	netdev_lock(adapter->netdev);
+ 
++	/* On init, report it after iavf_init_config_adapter() sets the LUT. */
++	if ((adapter->flags & IAVF_FLAG_RSS_LUT_LOST) &&
++	    adapter->state >= __IAVF_DOWN) {
++		adapter->flags &= ~IAVF_FLAG_RSS_LUT_LOST;
++		if (netif_is_rxfh_configured(adapter->netdev))
++			ethtool_rxfh_indir_lost(adapter->netdev);
++	}
++
+ 	if ((adapter->flags & IAVF_FLAG_SETUP_NETDEV_FEATURES) &&
+ 	    adapter->netdev->reg_state == NETREG_REGISTERED &&
+ 	    !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
+@@ -2459,16 +2517,19 @@ static void iavf_init_version_check(struct iavf_adapter *adapter)
+ int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
+ {
+ 	int i, num_req_queues = adapter->num_req_queues;
++	struct virtchnl_vsi_resource *vsi_res = NULL;
+ 	struct iavf_vsi *vsi = &adapter->vsi;
++	u32 key_size, lut_size;
+ 
+ 	for (i = 0; i < adapter->vf_res->num_vsis; i++) {
+ 		if (adapter->vf_res->vsi_res[i].vsi_type == VIRTCHNL_VSI_SRIOV)
+-			adapter->vsi_res = &adapter->vf_res->vsi_res[i];
++			vsi_res = &adapter->vf_res->vsi_res[i];
+ 	}
+-	if (!adapter->vsi_res) {
++	if (!vsi_res) {
+ 		dev_err(&adapter->pdev->dev, "No LAN VSI found\n");
+ 		return -ENODEV;
+ 	}
++	adapter->vsi_res = vsi_res;
+ 
+ 	if (num_req_queues &&
+ 	    num_req_queues > adapter->vsi_res->num_queue_pairs) {
+@@ -2486,19 +2547,64 @@ int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
+ 
+ 		return -EAGAIN;
+ 	}
++	/* PF could cut our queues on reset, e.g. when RSS LUT got smaller */
++	if (adapter->state != __IAVF_INIT_GET_RESOURCES &&
++	    adapter->num_active_queues > adapter->vsi_res->num_queue_pairs) {
++		adapter->flags |= IAVF_FLAG_REINIT_MSIX_NEEDED;
++		adapter->num_req_queues = adapter->vsi_res->num_queue_pairs;
++		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_NEEDED);
++
++		return -EAGAIN;
++	}
+ 	adapter->num_req_queues = 0;
+ 	adapter->vsi.id = adapter->vsi_res->vsi_id;
+ 
+ 	adapter->vsi.back = adapter;
+ 	adapter->vsi.base_vector = 1;
+ 	vsi->netdev = adapter->netdev;
+ 	vsi->qs_handle = adapter->vsi_res->qset_handle;
+ 	if (adapter->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_RSS_PF) {
+-		adapter->rss_key_size = adapter->vf_res->rss_key_size;
+-		adapter->rss_lut_size = adapter->vf_res->rss_lut_size;
++		key_size = adapter->vf_res->rss_key_size;
++		lut_size = adapter->vf_res->rss_lut_size;
++	} else {
++		key_size = IAVF_HKEY_ARRAY_SIZE;
++		lut_size = IAVF_HLUT_ARRAY_SIZE;
++	}
++
++	if ((adapter->rss_key && adapter->rss_key_size != key_size) ||
++	    (adapter->rss_lut && adapter->rss_lut_size != lut_size)) {
++		u8 *rss_key, *rss_lut;
++
++		rss_key = kzalloc(key_size, GFP_KERNEL);
++		rss_lut = kzalloc(lut_size, GFP_KERNEL);
++		if (!rss_lut || !rss_key ||
++		    iavf_rss_lut_resize(adapter, rss_lut, lut_size)) {
++			kfree(rss_key);
++			kfree(rss_lut);
++			/* old buffers and sizes are kept, retry via reset */
++			iavf_schedule_reset(adapter, IAVF_FLAG_RESET_NEEDED);
++			return -ENOMEM;
++		}
++
++		if (adapter->rss_key_size == key_size)
++			memcpy(rss_key, adapter->rss_key, key_size);
++		else
++			netdev_rss_key_fill(rss_key, key_size);
++
++		kfree(adapter->rss_key);
++		kfree(adapter->rss_lut);
++		adapter->rss_key = rss_key;
++		adapter->rss_lut = rss_lut;
++		adapter->rss_key_size = key_size;
++		adapter->rss_lut_size = lut_size;
++		/* no queues yet on init, iavf_init_config_adapter() sets RSS */
++		if (RSS_AQ(adapter))
++			adapter->aq_required |= IAVF_FLAG_AQ_CONFIGURE_RSS;
++		else if (adapter->state != __IAVF_INIT_GET_RESOURCES)
++			iavf_init_rss(adapter);
+ 	} else {
+-		adapter->rss_key_size = IAVF_HKEY_ARRAY_SIZE;
+-		adapter->rss_lut_size = IAVF_HLUT_ARRAY_SIZE;
++		adapter->rss_key_size = key_size;
++		adapter->rss_lut_size = lut_size;
+ 	}
+ 
+ 	return 0;
+@@ -2563,8 +2669,8 @@ static void iavf_init_get_resources(struct iavf_adapter *adapter)
+ 	return;
+ 
+ err_alloc:
+-	kfree(adapter->vf_res);
+-	adapter->vf_res = NULL;
++	/* keep it allocated, ethtool ops may run on reinit */
++	memset(adapter->vf_res, 0, IAVF_VIRTCHNL_VF_RESOURCE_SIZE);
+ err:
+ 	iavf_change_state(adapter, __IAVF_INIT_FAILED);
+ }
+@@ -2862,11 +2968,15 @@ static void iavf_init_config_adapter(struct iavf_adapter *adapter)
+ 	iavf_misc_irq_enable(adapter);
+ 	wake_up(&adapter->down_waitqueue);
+ 
+-	adapter->rss_key = kzalloc(adapter->rss_key_size, GFP_KERNEL);
+-	adapter->rss_lut = kzalloc(adapter->rss_lut_size, GFP_KERNEL);
+-	if (!adapter->rss_key || !adapter->rss_lut) {
+-		err = -ENOMEM;
+-		goto err_mem;
++	/* kept on reinit after iavf_disable_vf() */
++	if (!adapter->rss_lut) {
++		adapter->rss_key = kzalloc(adapter->rss_key_size, GFP_KERNEL);
++		adapter->rss_lut = kzalloc(adapter->rss_lut_size, GFP_KERNEL);
++		if (!adapter->rss_key || !adapter->rss_lut) {
++			err = -ENOMEM;
++			goto err_mem;
++		}
++		netdev_rss_key_fill(adapter->rss_key, adapter->rss_key_size);
+ 	}
+ 	if (RSS_AQ(adapter))
+ 		adapter->aq_required |= IAVF_FLAG_AQ_CONFIGURE_RSS;
+@@ -2967,6 +3077,7 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
+ 			 */
+ 			iavf_change_state(adapter, __IAVF_STARTUP);
+ 			adapter->flags &= ~IAVF_FLAG_PF_COMMS_FAILED;
++			adapter->aq_wait_count = 0;
+ 		}
+ 		adapter->aq_required = 0;
+ 		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+index e6b7e8f82c7c..503ec64aa564 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+@@ -2364,6 +2364,8 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
+ 		}
+ 		return;
+ 	}
++	if (adapter->state <= __IAVF_INIT_FAILED)
++		adapter->aq_wait_count = 0;
+ 	if (v_retval) {
+ 		switch (v_opcode) {
+ 		case VIRTCHNL_OP_ADD_VLAN:
+@@ -2622,7 +2624,8 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
+ 
+ 		iavf_activate_fdir_filters(adapter);
+ 
+-		iavf_parse_vf_resource_msg(adapter);
++		if (iavf_parse_vf_resource_msg(adapter))
++			break;
+ 
+ 		/* negotiated VIRTCHNL_VF_OFFLOAD_VLAN_V2, so wait for the
+ 		 * response to VIRTCHNL_OP_GET_OFFLOAD_VLAN_V2_CAPS to finish
 -- 
 2.51.1
 
