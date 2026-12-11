@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797025377;
-	b=oi0OUosqFARoiID03ZzdvJHSCEZG6u/CG8MRNVP/mpGqQS4D9A1vdSuZLJUPf2FFBadc
-	 nFpNsqexZ4TLVNlBUZ3teLrAHpVokZ+ZVrTjxdMJbC3b5GvJQKU/uEMzKIFLFpXjni0UW
-	 WEaw1eHD/GGaUGne89AIHlyKxbB0kbJxn3jhXXKWhWK+p3JZE/KTS5KdV7ZUewKXq5EGB
-	 yIaVWp7CSJyl1zgvY7OLcNje1GED6d6KpXREEp6cInqlTRrFaSYaMwTwQ8k6asd3U2fVa
-	 qodJs8+xi64DdHChpC3QFwSdJhgBb9Lw48QIIawZz4ELuF9faz35SGgcGICEc17lHiw==
+	t=1797025418;
+	b=lGaPFRCpfJ+g/m6vbmhs6x3FVFCiiZBC9ip7hjC/I9hia8tID507B/y1AnJ/qPQ6NLN0
+	 OyqmVlg5ezXI7MXGb+nlsCD+lu5bpzy7oXJkBR9nYXe5r/Vq+JDsL6Nigo4du9WOo3GTk
+	 sw+ylR36DsDhzwUGC8qp04kdRBOlwUFjjH3SA5TCYx7aexpX1/JmvW0AEFRg1A2hFc9c6
+	 T2H8rFNwkeZ/aeqY6YaPbfdwmCOAGe4IYghnqz5msmX27Qm+ek9HGf7H0FiNAIASi4B/O
+	 Q6H0YveBSNk4ciHJ6TN+Ovltk5NYysYmyyGhdJWcyaegdg7BPWlrODMzTZMO0ASdNTw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025418;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
@@ -28,73 +28,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=b9gpC23w4V/2GV+OYzQLTmSk91ssZiO+GAbGPejhZzk=;
-	b=DpXMqDGroHL+EjeWYfLbfVLo193h85yzhhuTH5mpd5ISgEIbGlmr/KQY9YLKhhLgS+iX
-	 G/8hUvB4xYJjnxM8I4hFy8NyUsI4rpuvrHVy+Nd1IzafPgv0DObc9N2fjaqgT4MP0rw2U
-	 9eZX74XOsQDjoVIRxBC1gL/OIIL7OU21eYtTaShkCYOtz+jGRitR7tXQ+mhaDh4rdTk7W
-	 sQqBd9Nj+hTcTRVFMqJh8h6DJHGYO1FUboFN+vZjr5XGFbdjk9ld9sFhbT4OpioIcV7Y4
-	 LJYPWu9H3mAyxBul2IT8ld/CiRCvOXpdzsNm1aDumlAr73RLXsExIoPOc77wVO0X0yg==
+	bh=3f2vJTo2q3gwJJKylmfeqvIucw7UB3u2OKMW4B5xtds=;
+	b=x14hx1vYn50p7LMF0xWiI6ub+KBIpWt0iqtcVzBmToJMn1P0a4318FS5w7J+h0pLhmT1
+	 XYWEB5DRPmN/qX7wTMQBG+XID5s4rL1GLDWJwNwzAjvgxUrZScHD5wKpG9FWe6ZejkX2P
+	 7oA2Wmh8Mx3XtGq0XTIrBpO6L7VKCmQhZHjPHXBRLT0kw+ybYtLGw3Nt9D8qfR9qCp41d
+	 lmGDmCPA15e9yLg/HraKxh2FxBDcMeId3ljOS7+vKzdFbBJMVbtRs9XC9zq5iIOWTXx4c
+	 xoKOF8tYHk+YxB+Ja3VZV5YgXsQ6I7IYsEYE+aiZ0oHq/gAgpH7y29eA1wSmwgbcVWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mhAQMjVj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jOVdvGTA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BF9606A31D;
-	Fri, 11 Dec 2026 21:42:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BF9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C77606A31A;
+	Fri, 11 Dec 2026 21:43:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C77606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mhAQMjVj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jOVdvGTA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797025377; x=1828561377;
+  t=1797025418; x=1828561418;
   h=message-id:date:subject:to:cc:references:from:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=b9gpC23w4V/2GV+OYzQLTmSk91ssZiO+GAbGPejhZzk=;
-  b=mhAQMjVjx+r998NAarJZ96EsxIDV4f5OEaymc70ohNNaRlKtolqQT1zB
-   FYvoJcXajBmx7Drq1rnIYRU3lBU2B4M9AtGBqO4VPPCY8D6lH1hbZa0LN
-   S8X39FuKFcqeJl/swys6BZCKdvCRumY7fmIF7kLiqiyia14faAU8VjYMa
-   KF7cMjokvE/8W/LxfuhzqQ2ndL1VFFpWLq+T09I6w2iAksvd1ZRXPjIL2
-   C5EVF8R4Iv8R1xb8hdctl2dUd0K4SgOfyxMKPA5+eH7ZqhUBRpCf30mSb
-   NAtULIeLeV1H3MjBBoLkIFVCVxCIAGP+nxrl8rVfL7r5nueXEpCSYme4c
-   Q==;
-X-CSE-ConnectionGUID: d2Lfl9CwRgivvqEAGxuHCQ==
-X-CSE-MsgGUID: j+oaA9jVT9SwrGdFPvSGWg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6072949"
+  bh=3f2vJTo2q3gwJJKylmfeqvIucw7UB3u2OKMW4B5xtds=;
+  b=jOVdvGTA6NcMqcJKwhrEfxNSah+mHuy5L72kx+Bfxb/sTGtsH+J1iy+3
+   hDrMhHCm8A/IDYohqZFxa+D20zfY3S1Eg+pZF0/8L4DSbOLWUydJ9hjfp
+   Qt+zS40ctcZxX9BMIEpAC/DBuM0QF4woip8rDJET1zKGKkmG0ARTV4NYl
+   dUKeguiJacltRfQj0XBym4STniAZWbW9y9qYto+hNpTUT9ERjNKqOBLV/
+   qDsfoY+WNPY6qtbSLvidqCPV2TYPPrkSG9cPI5xdd76t4C2f39JN79EWr
+   Q9gKlK/NkHgElNJZoM9AcWeGFJYqHGn4jBMMgJR395KuWUcm+2qBV9Txo
+   A==;
+X-CSE-ConnectionGUID: vzJl8QSDS4alNEtq2+rlsQ==
+X-CSE-MsgGUID: VXj/VrFYS7qk7Vw7UM4pVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5979264"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6072949"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:42:56 -0800
-X-CSE-ConnectionGUID: lv7b2njcSzCNvjlCOPWjNA==
-X-CSE-MsgGUID: 68x84RvlSgyd1jGQcTe/cg==
+   d="scan'208";a="5979264"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:43:37 -0800
+X-CSE-ConnectionGUID: KluqfAFqSliigj3kE57eGQ==
+X-CSE-MsgGUID: 1OsqrLowQ+alVVvX4lndSg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="7482995"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:42:56 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+   d="scan'208";a="15981348"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:43:37 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:42:55 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.57; Fri, 11 Dec 2026 13:43:36 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 13:42:55 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.40) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 13:43:36 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.50) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:42:55 -0800
+ 15.2.2562.57; Fri, 11 Dec 2026 13:43:36 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NTB2iUHIbdcY5o3rOOGcyJ5KrcwpUox46aixpNf97ukvxLHFUD/41Yv57kVk/1yS78z+qxmodcMiRDdNh25Hs+zDLsaULQxsjzDRzcxFWeJHWKq0t2acq7uha+zgrI6WqIPzzpsjDQz/QAFrssqD3aXZOdL8UbBYknyXJ/YxIbOU/PKUfJ6G1sGQAv+Dwbt+Saz10FvEZLDvD2S/f0rKcbXAxduyOUnEoDqNrcAN/tP9q/XxlsWBOdkFz31YinDXH16TaBZoOqxqyR31NjdmZPD+T+gNUoNDS/PoBjcjmcGppKspt16u3V9+UMHQ+CeDXBXtYj7NyUFNDs0w5lZnGw==
+ b=wZBk3d4REK0hXmuPBZ48uM2wH+2ZH2SukjIYxMypojIqcO5fsw1xSd1GW11xk+kiH9+bOWpGqNJxjKm9iAJAue7JkH3IJ3ugAEggTcixeGwBB5vFdbuTivZfeEpybpo3DvThvU7TJC2Hk4UViGBee7nQGoVWgg/DTpavu15k2/gea0oa9uG0CJ+sx4K9CDtS8yEXSX6wvFXXAE1PAgEkoEaiLUIv8fWPFBSKOniVT3kosdvDs6x0+yWuUTckKenkTLuw/5rZLjMawBYyrgVIiW8D9QCGpgbghFPxWmWvdMzo3X2fABH+ypC3YAgvzoxhKezebaGomXp7jRI/LnhCHA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=b9gpC23w4V/2GV+OYzQLTmSk91ssZiO+GAbGPejhZzk=;
- b=MT5paOTRAiI55/+hbQMS1lK72UVCCWdf23moT9zYnwHXumCJjQWfQDtIm4AZpJ3rKYCLVXAjfbBIvhkhkv8BoT9RY+fV7Y5ozgSTAcu80+3R7AESQMvn1gJr6s4V051ZCMDGatf3jRA80ugzFOr34jJzoLOggo0vZQ/eE7MUkbSexjeMouQMWF3N75YFWuMzMVRS9rjtZIGgFTSgQHnD3vOKvRxXY5rBxez8fcyPxIEV0OvWswlwWAsV3/T6eGmgJCI6xWOkCuGXwmnHBQQE3mj4FPusR56gOsixahCJ90zidkQh//W8/YTc3D77HII51jYdhs6DbCdsev0JcSjcZA==
+ bh=3f2vJTo2q3gwJJKylmfeqvIucw7UB3u2OKMW4B5xtds=;
+ b=b1KlAeV20hv5hPVMV/SD5OISrsWhmcu4CIPcHai7zPR3W3ytbBz7NLWj73x24rRShcXpmxvzwVrWEmJeXcRp8WnEi1alzMyC4+9Xs7OIuJZnwUyr0aH5ajM+hQdm+WWR7Pivyi4EOAnAx0lxYx9y0DptRVutECRzAlV/8PqotD1xO7rZNafrQccoN/GirM9Si7lN3LJHX6mchClpPBIk/0zZ+LLK2dLV2olEyVo0o+a09XumggiAFkhZtJUdKQGz5xv8DacZw1FwK+84hDUjE2Q09HGQqlnY3/RsynBslr8Wd3vEUiFq/tCeE4kkToV/Sr50DtP8PlA1tsz7+ibLGA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -104,43 +104,40 @@ Received: from LV8PR11MB8462.namprd11.prod.outlook.com (2603:10b6:408:1e8::12)
  by CY5PR11MB6536.namprd11.prod.outlook.com (2603:10b6:930:40::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 21:42:48 +0000
+ 2026 21:43:32 +0000
 Received: from LV8PR11MB8462.namprd11.prod.outlook.com
  ([fe80::d4d0:afe2:8e94:d1ad]) by LV8PR11MB8462.namprd11.prod.outlook.com
  ([fe80::d4d0:afe2:8e94:d1ad%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 21:42:45 +0000
-Message-ID: <79e9c2c3-5f2f-4623-8ac8-e70a1f89769c@intel.com>
-Date: Fri, 11 Dec 2026 13:42:41 -0800
+ 21:43:32 +0000
+Message-ID: <60634b31-e12c-491f-8707-eba30c27e075@intel.com>
+Date: Fri, 11 Dec 2026 13:43:28 -0800
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH net v7 3/4] ice: resync uplink filters after a switchdev
  session
-To: Petr Oros <poros@redhat.com>, <netdev-bot+sashiko@kernel.org>
-CC: <netdev@vger.kernel.org>, <intel-wired-lan@lists.osuosl.org>,
-	<linux-kernel@vger.kernel.org>, Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>, Michal Swiatkowski
-	<michal.swiatkowski@linux.intel.com>, Grzegorz Nitka
+To: Petr Oros <poros@redhat.com>, <netdev@vger.kernel.org>
+CC: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Aleksandr
+ Loktionov" <aleksandr.loktionov@intel.com>, Simon Horman <horms@kernel.org>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, Grzegorz Nitka
 	<grzegorz.nitka@intel.com>, Paul Menzel <pmenzel@molgen.mpg.de>, "Wojciech
  Drewek" <wojciech.drewek@intel.com>, Marcin Szycik
 	<marcin.szycik@linux.intel.com>, Martyna Szapar-Mudlaw
 	<martyna.szapar-mudlaw@linux.intel.com>, Ivan Vecera <ivecera@redhat.com>,
 	Alice Michael <alice.michael@intel.com>, Jesse Brandeburg
 	<jbrandeb@kernel.org>, Patryk Holda <patryk.holda@intel.com>, Rinitha S
-	<sx.rinitha@intel.com>, Aaron Ma <aaron.ma@canonical.com>
+	<sx.rinitha@intel.com>, Aaron Ma <aaron.ma@canonical.com>,
+	<intel-wired-lan@lists.osuosl.org>, <linux-kernel@vger.kernel.org>
 References: <20261202071642.2527605-1-poros@redhat.com>
  <20261202071642.2527605-4-poros@redhat.com>
- <179628491749.3146.14362879400914207891@kernel.org>
- <20261203095109.3289229-1-poros@redhat.com>
 From: Jacob Keller <jacob.e.keller@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261203095109.3289229-1-poros@redhat.com>
+In-Reply-To: <20261202071642.2527605-4-poros@redhat.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0372.namprd03.prod.outlook.com
- (2603:10b6:a03:3a1::17) To LV8PR11MB8462.namprd11.prod.outlook.com
+X-ClientProxiedBy: BY1P220CA0037.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:4ba::10) To LV8PR11MB8462.namprd11.prod.outlook.com
  (2603:10b6:408:1e8::12)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -153,112 +150,342 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LV8PR11MB8462:EE_|CY5PR11MB6536:EE_
-X-MS-Office365-Filtering-Correlation-Id: 454fc27b-720f-4e33-c951-08df57cfb0ed
+X-MS-Office365-Filtering-Correlation-Id: e24bdf2d-7dcb-4e9d-991c-08df57cfcd19
 X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|5023799004|4143699003|56012099006|18002099003|11063799006|6133799003|22082099003|261022105027099003|261028144727099003|261022075727099003|261026121527099003|261021121427099003|10067099003|261102123227099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: VF6e8BOB2Bawyin7uflMVJgqxVFMgdrAN/Skl64xc6bTwFefJerlkWdbb/A3toaW70xVrpGQoD1XIBTZGGEjPwbu6hpSTm/fl6LwTf18FAlU3FMhVBJ282gvueC/zDvqtIWjuutPD9z7p2ezwx0gYvWb0I+abNS5D0FEG/GILV5EWNRk82tipGY3omAw0agut4Xg4tZcV8eghymlaexowVXn5Ni5/gAlJr6jDwsw6/+/yVqDkWgbqYgLk3og7Cat7cuCm1w/rA79SQOMDCLVQR+hzZXVEi2Qf+8ROBsBQWmbwShmEPOjUtuEc4/4DzGwlObmW9xIcUiTl2BAZBbUN6FR4ekCSrVlWQ1YhNzb19EaFFzSuRRsGegVVOA+EeIynFQTFeyQwsddkOgTJOiwQBiWnNUyx6F1RDaaPxAvSmW6XQBUFB+maTdNEUd6wa7gqDr8pIzG430ymih240toTsMsh7aTMNRGyqkJ2csQKzTAJIAy+fghf4k0fZHZfbqAsZkQxDPPpnIanlVfuBZXWa4XULiUErhlRwS7Mdd9IcV91Ydry8zwf+vyVL1aLXTe6m8FDhQ/eT2JC96+M4VPrQTMeiv7AgSql5NSCPlZ5XwaXCsOHlcSj4eTD0FhmvSOtbH/f2pPrBKs/dChes1+8a5fqdCnKqclSAEVXUOYxvQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR11MB8462.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(5023799004)(4143699003)(56012099006)(18002099003)(11063799006)(6133799003)(22082099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026121527099003)(261021121427099003)(10067099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|5023799004|4143699003|56012099006|18002099003|11063799006|6133799003|22082099003|260925021311599003|261022105027099003|261021135927099003|260925022911599003|260925021911599003|261028144727099003|261022075727099003|261026121527099003|261021121427099003|10067099003|261009223027099003|261021123027099003|261102123227099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: SIb90EJst/4K10NHiY3E8l7x+dzIgEtBlKawdKQGSe+wrdE4rydOEmw5p/ehDMSVMb8yQaQ90sVK719yQx2LkNWVdiGgRkSzUrrEHA9HgdLvW2dXGatkWWRZ/ULivzhJVmTNWNrDxFMPY08OFEd0qRqL3XOoNj/eYiI4rcHeGDtucN8xcdVP4oT3r6Jwlebn8n0+c/1hpxq/P/p5zad4exc5hNUDs76ppVEM8UJ3w436Lge2TGddBsRhBMu3x0T280ZY20egeGJZvbOT0PhbVmZVgGjeutESY6TmYXhsj8boyT55MFx5872RzIatxDk8sodLwENgb6hctz3SYFdB1URDDrKtN+f2bmy8BPYonpyurxqkThhgw3ERlxVCcCE0DfDzYq6f3w+N2RLtfDKNNAq0fQTLR6v5jJ5RJgspcNpodlTPvJmshg5VLfmmZ7EHseKjhklSO4DkRWyhFRtLybMPE5d4GBH5wMIBBgsYM5C/rpYgx+nKs8cFFdExJ/w3ocjjv36yCN9kYBQhnEyPh1Ht4Vzgqi4f4ZWhPp+3YU7Fuw4k4Ppmkr3nd0Ageqh/DUjl/5OQFP2Z8P1qmZunIuspMdGvSl/KJM1uLl35KryIeYl8ExwPZH5efl8c8W6+
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR11MB8462.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(5023799004)(4143699003)(56012099006)(18002099003)(11063799006)(6133799003)(22082099003)(260925021311599003)(261022105027099003)(261021135927099003)(260925022911599003)(260925021911599003)(261028144727099003)(261022075727099003)(261026121527099003)(261021121427099003)(10067099003)(261009223027099003)(261021123027099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V1lsdHJYaGtzc2JYa1UrQkJrcnFzVkJYMngzdGhEa3k2aWZ4Wlo2NFJYZVM2?=
- =?utf-8?B?UURHTHMxZzE4eU1pa1dGa094ZnBBcWdtM0xZWCs1WE42bjhucVVNamZFNTJV?=
- =?utf-8?B?WVJUV1JSNmdaSGRGVUl6ZDB5UEFscTArZVBaWEpSZ3lWMjlsN3kwdEFMVkdw?=
- =?utf-8?B?dktIVzFJYmF1dEJlT2NjOVdYZEp1aEl1bnZZQWtCY0FzRDh2cVlPdGU1SzJD?=
- =?utf-8?B?eWZYenQ5ZmhabTRMbElPVTVWNjI3d3pNSjJoTStTNUU2enlTejFRemJIZmsr?=
- =?utf-8?B?Y3ZnUmtZYlBQT2VyYVBqN0ZSWk01TnQ0S1Y5bVBXNzUyVzZqbCtwcTUzNVNx?=
- =?utf-8?B?V1A3cFM4dlBHek9QSEs4emVFVDBOd3lLc2pPazZzUGFzdE52Z2ZlUGxtSStT?=
- =?utf-8?B?Y1ZEZzVaVXM1emxpWEdQWmQ1RnF4L1h3MnhxRlh6VEo2UXhiMm5ZUEF0b1JD?=
- =?utf-8?B?OVZGMmVEZVE2VWkrL3VnMlBWa2o1eHliNFJNYi9sUFAzV3AzeWpPa2tmSWlE?=
- =?utf-8?B?UTBLVWNDbFFObVErUHFETDNwdWN3ZkN5S3FNV3BnVDdPb0VCM1NjMkxUTTJT?=
- =?utf-8?B?K1k2YkhyVTBXQTFwTE5PeENYTVlXTXNiQW1MSGhVQjVzaktsQlVkM29ZY3dl?=
- =?utf-8?B?cExjWEkxUllvYVl0Qm8vK2pXQXZyQzMybnJCTTNFWThWUm1rVXVXenVTdzEx?=
- =?utf-8?B?bWdEMU9Xd2tMOFdXQTJPSi9wMVFIcWlwcE0xeEgrc3gvMmVJaTJnT0VqU1h4?=
- =?utf-8?B?SmlBTTEzZDRqYjJzc0dQQlE0Ly9VcEZRcUNqaGlmTi9sdmNzTHpmczVNWmVK?=
- =?utf-8?B?ekc0MHdTOHhuYlRscTRTOEE3SUxtbm5weFBZNm8xUlMvQnNBWFNpU2pBekRu?=
- =?utf-8?B?NXZ1L2pZK2hodHFqeWtzbXNWKzV1N3Bza2tTVG9ZRGwzVUZ4UVhlcTkzZlJN?=
- =?utf-8?B?a0lvMFlvMG1Gd2RXdHE2UHJ0M2F2QVVldnM3d05ObWNINjZQY2srWGNIMFMr?=
- =?utf-8?B?NytoZ1NuRUN5d3lkcGRqUVFYbk1kZWIzWjFiRUpEdUo0WUZOYnQxOXpsanBn?=
- =?utf-8?B?azAyTDVoeU5KSk9XNkRSeDJuSVd2K2c3cWlwYzBuRmZMM2Y3MXNaQk9JSXo4?=
- =?utf-8?B?dTZBUmNsOFpKcStnOTNKNzZPOS9xMVZXRitsUGVOZ1kyeEZ5WWR5djZKWGUz?=
- =?utf-8?B?bEFXY2tSbS9seGw1VnY2YVMrWk5UdC9OU2QvLzNiblRUbytkNUF0eW9qYVlF?=
- =?utf-8?B?ZmtCcFQ4SlRuc1ZFdEo2dW1RdlIreXRzSFhIWFQ0TUZzSkpTVEpsNHRGOEpz?=
- =?utf-8?B?Y0hGazVzUmdnV2wxLytJUGt4OGNxQVJmQTkxb0RyWTUzOUcrdjVDRGxpWCtu?=
- =?utf-8?B?dTNoTlNsYlJEM1lMdGNwRGFQdjRQbTNwb1hsRkovdmdWY1dmUkltL0VmQThE?=
- =?utf-8?B?VytVUTVWcFhGVTQyQkpHTDVVeFFFR1lPUUh2VUVVdjNNam5tbkxyd1gyRTJ4?=
- =?utf-8?B?czYrejhmN1RXbWhHV3dWWWRiRjVObUszUjV4TlBWc2M1S3JDL0JjclpJVWFt?=
- =?utf-8?B?c1JkdXluc2xrS0t2SDNNWWdvaWNkRldoRGRQa1VjSkczZS9FVEk2OG9zaGxT?=
- =?utf-8?B?L0l5MFVJdTZqUFF4RFNaRFhWZGhaVXlsYW4zYUEwZWV3cWluR25zaGtSZHpr?=
- =?utf-8?B?QWZtUFVsL3pPSUk1Zit0Q3ZESTBsaXdLZVA4WDBqQ0d3aWdpem92YVdEaGFi?=
- =?utf-8?B?V0pQMGNwZWFLVHNXMkVWMDc3aG1lemtCMzJSNFJ6WlB5S1JLWDIvU2I2eEM0?=
- =?utf-8?B?S0pPVWhaTEhPVmwzWE0vQXhZVWluaDlqWWRwWnM5cUkwWDFQeHFlUU1hVC9J?=
- =?utf-8?B?TXhSUmJER3pIM1pzSjZQb3JTM0NNbHBvSlcvMWZqWWZPeDB6OUxlb1BpNjF4?=
- =?utf-8?B?Yk9PUDIrQ0s5UyswNDZVK2hLY2hvVHRIVUg3eWVpTDEyU0RScjE4MUFTbGk3?=
- =?utf-8?B?Wk5nTjZCYWpGSzc2MEtJQTQrclVzWEtYOU1tNnBEVlBPTDhKRzJwVDVVVGhC?=
- =?utf-8?B?dEhMb0ZHV1pUZEpOdWJZYnJUb0JUMjFrNVE3WVkzYU1VQm9VRm9KMVlUZEZ1?=
- =?utf-8?B?YXg0ZCtmc055NW9qUkx5ZFdQcy9aaG5FaEdZYk01ZEQwSWhiMUd6QXhCRVY4?=
- =?utf-8?B?WUVqcGRPVmN2NnlVdEZhV3lkR0tsbUVuQU1zelVsYllDZmhsSHdrWWM0VHFM?=
- =?utf-8?B?K2lSUCtVRHgvbnpFZ1NxWDY5ODE0Y1pZS2JaNWlGWmZmNzhia0FtVUtFSlNM?=
- =?utf-8?B?ZS9ZY2hCNWxBbTE4WmYrRFo2MDN3RkM1K0tHWFcvUDhEWWFBTEIwQ1lISThq?=
- =?utf-8?Q?hhjnfYyjRzH8uOug=3D?=
-X-Exchange-RoutingPolicyChecked: VWgm0ppWmFdRnOMF8OZxuFIunRQ9WqlnkDovMgA1ok1UqHIsiKEiQdXYixLR7JiIb7FBfXtEqE1BLnTr107hokXmcxyGqIahdPmqZp1jNF/im+RXYwC3LZYevjfVd/ZAgCAhJiiOf0O03A2HPTItE+UPG3zZBKEf0Z4h5CpvMOk4BIKpcRn8QyuG8Cg+OLA7/Smfv/anhbMNAhwO6IE4gi319lgRtMflmIL1nnb8MWOGWS/8idm2thmQJ3i5C755d3ufVENYUGKwrvj8es8CJ51U7S40fCy7P8fhhY/aOvDgoWv1BUOPXQ3xOjGxrkPluwEXbik/z96m/oOYEGh2Eg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 454fc27b-720f-4e33-c951-08df57cfb0ed
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QmcwMXUxUHRFT0pERnJzbDBvMnAvV0dKVVhmbGpJSkNHSnA5dkNPRVNMSjFZ?=
+ =?utf-8?B?NXZPeStwY2s4STVJK0RRbUk0U3VzZ1NqUnpPcFB0STR5anhxdkxaTDBiVWg4?=
+ =?utf-8?B?Z1ZtNm9GQ1FjWVc0RnU1Uy9QS250K0paMC8vOVZYMDBBbXlkYVpCb0RRd25w?=
+ =?utf-8?B?eUpoMm1hUVFOSHRtN0tBdEdJeDB6eWh4bWlIRU10aVRyVWlmdVkvbnROL3pP?=
+ =?utf-8?B?WUt2ZGQxajk2VlQ4NFhNWk1SYWRiaTR6aHlkcUl6enhhbG4yUVJCUkpiRWZz?=
+ =?utf-8?B?aUNtUmtUcFNSaHBENVRLM2pnSG9xVFlnNmFkUzYvVUZXU2swS2hleUFiRWMx?=
+ =?utf-8?B?VU9IUjNpUjNJc1M3UW9PUlpnWjQ0ZzlXci95WWhmaktPV0dVTzR6WE9VV2Mx?=
+ =?utf-8?B?RmE0TDZaY01UZWIrMWV3RXE4bVJIcjRiVU03WXpjL25naFBlQzhJaDB0WDFS?=
+ =?utf-8?B?K1RPTzF0WjE2YjNkQnZnS2Myc1A0L1BINnN0MGZlT1Z5bFFIci83amhCUUo1?=
+ =?utf-8?B?ZU03R056bDRpOVBKTFNtNGl2YWl4NE01b0JmeDBDTURyWW9xSktaanY1UUJj?=
+ =?utf-8?B?TUJQaU1mTTR6c1FLdVRlbnUrTGZQNUpnS0JuZWtVN1hjWlVCQnVacUxjanRO?=
+ =?utf-8?B?VkZQOHFRTno3OEY4bDdUQTkxTEhicGIwZHloYXh5WlV0UkNjc0g3ZmtQa0pi?=
+ =?utf-8?B?NWpoRjhJK3NmYU40bXNTcjNTcVk0M3RteGtZRFhkY1NGTzBYWnZldWtTSmlP?=
+ =?utf-8?B?VlZWN2labWU1WHdhem9wbmdXaGNPYTZ2dVhBSmt2TGFPTkc5MnFmcGgxVVpG?=
+ =?utf-8?B?VEZFL2RzOHRMQjVmQ3lueS9GS3grOENzTDUwd1Q1Yis2SVErWC9NYWRMZWRy?=
+ =?utf-8?B?L2VsV1lHY1daM1FXbTN3cVZtV05tWVNOemEyT2JBVW4vZWNqeVBaRFd0aHd6?=
+ =?utf-8?B?bkI4Z3JZVUp4UTJQVnhMQlVVL2J0N0FmUTIvYTlZNmZHaUtkRitXL055bkdJ?=
+ =?utf-8?B?TlZEdmJjRWl1K0Rtc0gzL1R2bUpndlZBRTc0a0o0Si9yQWl5Zm5UemI2aVd1?=
+ =?utf-8?B?RWxEdUFRNGNvSTU5bWdLdXlubnRYNjZtdnQ2NHV1K1E2T0kyMU4vVGQxL016?=
+ =?utf-8?B?YWY1bENhSG5qam43RmFLbkpUTE9MMUx2TzVKdkpZSDVGYkdBN0VvbkY0aTBP?=
+ =?utf-8?B?SVpkMnhmZjJVdXhrK0ZMMGpoKzNGbVlYQzgwRkF6ckp3TzFoSWZuV21HNlZv?=
+ =?utf-8?B?KzlpcUx3WENsaklFUisyMjFFbHM4emc1MVFnYmJiRW9xcStCYnNKU2htYjJo?=
+ =?utf-8?B?NElVUk8rSWl3YmpGZko1N1RDUVU4UURMSXp1SW4vYjN0S053K1Bmd0JmcXgv?=
+ =?utf-8?B?VzgxMWh4TDR3bEs4Rm9PVXpFM0RzL2pQRkZ2VGpWQitySzBUUFgwZDRPRGJE?=
+ =?utf-8?B?dlZqQVh5SkRSSEg5Y2x6cEJlZGdCZm1ySnJHMmdTTDVUV1RvNUZQSkN4RE5j?=
+ =?utf-8?B?d0VmU096cFUxUkltM3lEWXRGSE1lY0VvNVZSeElVcy80RHl4SFJxT3puV210?=
+ =?utf-8?B?YlByOEMxM1R5Z0FYb2JzK0VVZEdOY0xZNjUzM3NWNmRIOC8ycEM4Q3ZydTMw?=
+ =?utf-8?B?K1BmVGEwQ1B1TURuRW9BcG9RcklrdisxSmwxMVlVQmkxV0lJRVI3VnUzR3RR?=
+ =?utf-8?B?V1prVjV6aDFhdDNRQzVMSTZtZzl5NjlhRVltVFVYalJxY3JsbklwOHc0NnlN?=
+ =?utf-8?B?ZXRtakY2bzJBVndxcU9zaENXKzZoSTR2M1dZOXhzV1Y3T2dOK2pIWUhNUVZh?=
+ =?utf-8?B?U1hxcys0bWx1YVowbS9pMGIvUXh3eENERWRyL09kYnNoRzlYY1VXblAwZjBz?=
+ =?utf-8?B?VHY1bS9CTkRSWms1R29zKytKN0VFOWpYQlJ1ZEc3Z1R5NEJhV05zQ05yRll3?=
+ =?utf-8?B?NUlhNXpodGVFcDFjSUt2eEpOZW5odUFRYnE3WGxDNjlXWnUxYUQ2WUw3b2J5?=
+ =?utf-8?B?LzR1SS90L0VTSE9LbmcxdVlMZ1BjZEgxT0phRUVZeFRQSkFqcmQzVVl6K2Fj?=
+ =?utf-8?B?QW9NaEs2NkFGTERSbGNEYm91N1MrSEF3ekRXZlFsMTVRNUtSQnJWUW1mWURO?=
+ =?utf-8?B?Q1lOZFVRZm94KzE3SUdkTXlBWmZLeDdId1ZJd1JDWXYxOU0ra3dISll0M0hY?=
+ =?utf-8?B?OGZoYW1qTGh0bHI1MS9xVTA5clRMZXYxZTk3Y2Jac2tzS2Y4RmZwLy9hTzNN?=
+ =?utf-8?B?SVF0U0pEcXFLM1hWenNIeFV6OXJkZ3NMNm5lamxMMjBiTUVzMCtXeGFlcmFo?=
+ =?utf-8?B?ZlYyR1lMemwxZ3BQTUR0OFpEWW5QaHlNZE12eFdSTldvVmk0c09SZ2x5Q0c2?=
+ =?utf-8?Q?llxG43ujjVz6ZNfg=3D?=
+X-Exchange-RoutingPolicyChecked: PDdTjNzI263IdTHVwO8RZu63gLjMYCyufVBodpg4Bxxn8Gx0Ev17QDqsH9uYznS2IR9fl8NoLD87wxGAN42S0bfIxG7FCLs11sHrT18i/xH6qhlASYXVUlUzDwt66ZFtf7j9GjjcRReOeuZ37NhxaKDlhJ8IxPBDAGQf7a4yDrUqcoLR2sqI1bsbdHUhauQp7an61mtl7XzrD+OOPxrBUmQnnER/9RFEcZs5b/kpqRIWM4EHK8j/eJW756uIEMgQb5ppEuwwIUIBZ4RGoV2eZuT2a3HfVMdQ+Abu2weXmidyfQDZ09Hdr+9jZEDvqKNvClXu9PBKZhPtq7HQdnzEwQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: e24bdf2d-7dcb-4e9d-991c-08df57cfcd19
 X-MS-Exchange-CrossTenant-AuthSource: LV8PR11MB8462.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:42:44.9641
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:43:32.2879
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uFOzIJ3FqK6+/bfpjFvXWEQqalX+G4r954T4Hf5qKRofZvDuoI+sNK+LgCZ8ACaAH/RijBAEYkygmQhY3LzX6MT+KQ1a33pq+CNFUKU0CJk=
+X-MS-Exchange-CrossTenant-UserPrincipalName: xOqtmD4qlt7jWl3CCGHDZpEgJe/hZOSMiZMoXn+RhAc3CKzzZ/FwqMgBbq6YhtlzcMm/9B6L4GFKYH/YZKQc1dX8U1Qt/hxEFwJ5bMqRhus=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR11MB6536
 X-OriginatorOrg: intel.com
 
-On 12/3/2026 1:51 AM, Petr Oros wrote:
-> On Wed, Dec 03, 2026 at 08:01:57AM +0000, Sashiko wrote:
->> Would a per-VSI mutex around the filter and promisc state give the same
->> exclusion, with proper acquire/release semantics?
+On 12/1/2026 11:16 PM, Petr Oros wrote:
+> A switchdev session leaves the uplink filters out of sync with its
+> netdev. ice_eswitch_setup_env() removes the multicast promisc rules, and
+> ice_eswitch_release_env() removes the default VSI (DFLT) Rx rule that a
+> promiscuous uplink needs. ice_set_rx_mode() ignores the uplink during
+> the session and nothing syncs it when the session ends, so these rules
+> are not installed again, and flag changes made meanwhile are lost.
 > 
-> No, it would give none. The state the two new sections touch is the state
-> ice_vsi_sync_fltr(), ice_vlan_rx_add_vid() and ice_vlan_rx_kill_vid()
-> already touch under ICE_CFG_BUSY in vsi->state. A fresh mutex taken only
-> by the eswitch paths would not exclude any of them and the handoff would
-> stop working, so all of them would have to be converted at once.
+> Let the eswitch own the uplink promisc configuration during a session.
+> While the new ICE_VSI_ESWITCH_UPLINK bit is set, ice_vsi_sync_fltr()
+> leaves the promisc configuration of the uplink alone. Its address list
+> filters are still installed again during a session that starts with
+> the uplink up, an older behavior this patch does not change. When the
+> session ends, after is_running is cleared, ice_eswitch_resync_uplink()
+> clears the bit and queues a full filter sync, which programs the uplink
+> from the netdev flags. As before this patch, nothing retries a failed
+> promisc step on its own. A full barrier in ice_set_rx_mode() orders the
+> flag change of its caller before the is_running test, so a change made
+> while the session ends is not lost. The is_running accesses use
+> READ_ONCE() and WRITE_ONCE(), they are read locklessly in the Tx path.
+> ice_vsi_sync_fltr() releases ICE_CFG_BUSY with clear_bit_unlock() now,
+> like the new sections, so the stores it makes in its section are
+> ordered before the next one takes the bit.
+> ice_eswitch_setup_env() drops a filter sync that is still pending, so a
+> session that a reset creates again does not run the sync queued when
+> the old one ended. Also subscribe a promiscuous VSI to multicast when it
+> already holds the DFLT rule, and enable VLAN pruning on every promisc
+> off, because it can be off without our DFLT rule after a session or
+> with LAG.
 > 
-> ICE_CFG_BUSY also cannot just become a mutex. ice_reset_subtask(),
-> ice_watchdog_subtask() and ice_update_vsi_stats() only test_bit() it to
-> decide whether to skip a pass, so it would first have to be split into a
-> lock and a separate "reconfiguration in flight" flag, across vsi->state
-> and pf->state both.
+> When the driver is removed during a session, the session ends in
+> ice_remove(), and the sync queued there needs "ice: stop the service
+> task before the PF is unloaded".
 > 
-> That is a driver wide cleanup, and this is a fix for net with four Fixes
-> tags reaching back to 1a1c40df2e80 ("ice: set and release switchdev
-> environment") from 2021, headed for stable. The review found no concrete
-> deadlock among the current holders, so there is nothing incorrect here to
-> fix, and using the serialization the driver already has is what keeps the
-> backport small.
+> This does not restore the uplink VLAN filters that
+> ice_eswitch_setup_env() removes, a separate problem that now also shows
+> when promisc is cleared after a promiscuous session. It does not change
+> the unicast filter that ice_eswitch_release_env() adds back either,
+> which is for the permanent MAC address even if the PF uses another one.
 > 
+> Found by AI code review, starting with the Sashiko review of v4, and
+> reproduced on an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without
+> kernel changes:
+> 
+>   ip link set $PF promisc on
+>   devlink dev eswitch set pci/$BDF mode switchdev
+>   echo 1 > /sys/class/net/$PF/device/sriov_numvfs
+>   echo 0 > /sys/class/net/$PF/device/sriov_numvfs
+> 
+> after which unknown unicast no longer reaches the PF, and with this
+> patch it does again. Also tested on that E810-C with promisc changed
+> before, during and after sessions, allmulti across a session, and PF
+> resets and driver removal during sessions. LAG and switchdev setup
+> errors were not tested. No kernel selftests cover this.
+> 
+> Fixes: 1a1c40df2e80 ("ice: set and release switchdev environment")
+> Fixes: 2571a3fa6251 ("ice: Prohibit rx mode change in switchdev mode")
+> Fixes: 5c07be96d8b3 ("ice: Avoid setting default Rx VSI twice in switchdev setup")
+> Fixes: 776fe19953b0 ("ice: block default rule setting on LAG interface")
+> Signed-off-by: Petr Oros <poros@redhat.com>
+> ---
+> v7:
+> - The is_running accesses use READ_ONCE() and WRITE_ONCE(), and
+>   ice_vsi_sync_fltr() releases ICE_CFG_BUSY with clear_bit_unlock(),
+>   like the new sections.
+> 
+> v6:
+> - ice_eswitch_setup_env() drops a pending filter sync, so a session that
+>   a reset creates again does not run the sync queued at the end of the
+>   old one.
+> - Full barrier in ice_set_rx_mode() before the is_running test.
+> - The message no longer counts the address filters among what a session
+>   leaves uninstalled, it says that the address list filters of a session
+>   that starts with the uplink up are still installed again and that
+>   nothing retries a failed promisc step on its own, and it names the
+>   dependency on patch 1 and the permanent MAC address filter.
+> - Dropped Ivan's Reviewed-by because of the code changes.
+> All after the Sashiko reviews of v5.
+> 
+> v6: https://lore.kernel.org/all/20261130132107.1177185-4-poros@redhat.com/
+> v5: https://lore.kernel.org/all/20261127085714.1207361-4-poros@redhat.com/
+> v4: https://lore.kernel.org/all/20260708125755.706263-3-poros@redhat.com/
+> v3: https://lore.kernel.org/all/20260701133601.2118382-3-poros@redhat.com/
+> v2: https://lore.kernel.org/all/20260622113428.2565255-3-poros@redhat.com/
+> v1: https://lore.kernel.org/all/deef5756e534ef06c12d910c5305d3fd205d30a0.1781786935.git.poros@redhat.com/
+> ---
 
-I agree with this assessment. The change to the locking is something
-that we have been requested for a long time but its hard to get right. A
-smaller backport that addresses the issues is better than the large
-refactor when it is at least as correct as what was there before.
+Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
 
->> This version had to switch ice_vsi_sync_fltr() to clear_bit_unlock(),
->> but other holders of the same bit still release it with a plain
->> clear_bit():
+>  drivers/net/ethernet/intel/ice/ice.h         |  3 +-
+>  drivers/net/ethernet/intel/ice/ice_eswitch.c | 49 +++++++++++++++++++-
+>  drivers/net/ethernet/intel/ice/ice_main.c    | 28 +++++++++--
+>  3 files changed, 72 insertions(+), 8 deletions(-)
 > 
-> Fair, and pre-existing. Both VLAN ndos write current_netdev_flags and
-> reprogram promisc rules in their section and release with plain
-> clear_bit(), which is already weak against ice_vsi_sync_fltr() without
-> this series. v7 tightened the one release the handoff depends on and left
-> the rest alone on purpose. I will send the ndos, and the full conversion
-> if people want it, for net-next.
-> 
-
-Yes, that work shouldn't hold up this series. We'd of course welcome
-further fixes and improvements if time permits.
-
-> Thanks,
-> Petr
+> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+> index 432da05c48c08a..39e261f216b561 100644
+> --- a/drivers/net/ethernet/intel/ice/ice.h
+> +++ b/drivers/net/ethernet/intel/ice/ice.h
+> @@ -321,6 +321,7 @@ enum ice_vsi_state {
+>  	ICE_VSI_MMAC_FLTR_CHANGED,
+>  	ICE_VSI_PROMISC_CHANGED,
+>  	ICE_VSI_REBUILD_PENDING,
+> +	ICE_VSI_ESWITCH_UPLINK,		/* eswitch owns the promisc config */
+>  	ICE_VSI_STATE_NBITS		/* must be last */
+>  };
+>  
+> @@ -931,7 +932,7 @@ static inline struct ice_vsi *ice_find_vsi(struct ice_pf *pf, u16 vsi_num)
+>   */
+>  static inline bool ice_is_switchdev_running(struct ice_pf *pf)
+>  {
+> -	return pf->eswitch.is_running;
+> +	return READ_ONCE(pf->eswitch.is_running);
+>  }
+>  
+>  #define ICE_FD_STAT_CTR_BLOCK_COUNT	256
+> diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> index 44ef1fcfc6e4a5..e91f126bc8a67d 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> @@ -10,6 +10,34 @@
+>  #include "devlink/devlink.h"
+>  #include "ice_tc_lib.h"
+>  
+> +/**
+> + * ice_eswitch_resync_uplink - hand the uplink filters back after switchdev
+> + * @uplink_vsi: the uplink VSI
+> + */
+> +static void ice_eswitch_resync_uplink(struct ice_vsi *uplink_vsi)
+> +{
+> +	struct ice_pf *pf = uplink_vsi->back;
+> +
+> +	while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))
+> +		usleep_range(1000, 2000);
+> +
+> +	/* VLAN changes during the session may have added these */
+> +	ice_fltr_clear_vlan_vsi_promisc(&pf->hw, uplink_vsi,
+> +					ICE_MCAST_VLAN_PROMISC_BITS);
+> +	ice_fltr_clear_vsi_promisc(&pf->hw, uplink_vsi->idx,
+> +				   ICE_MCAST_PROMISC_BITS, 0);
+> +	uplink_vsi->current_netdev_flags &= ~IFF_ALLMULTI;
+> +
+> +	clear_bit(ICE_VSI_ESWITCH_UPLINK, uplink_vsi->state);
+> +	set_bit(ICE_VSI_PROMISC_CHANGED, uplink_vsi->state);
+> +	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, uplink_vsi->state);
+> +	set_bit(ICE_VSI_MMAC_FLTR_CHANGED, uplink_vsi->state);
+> +	clear_bit_unlock(ICE_CFG_BUSY, uplink_vsi->state);
+> +
+> +	set_bit(ICE_FLAG_FLTR_SYNC, pf->flags);
+> +	ice_service_task_schedule(pf);
+> +}
+> +
+>  /**
+>   * ice_eswitch_setup_env - configure eswitch HW filters
+>   * @pf: pointer to PF struct
+> @@ -28,6 +56,15 @@ static int ice_eswitch_setup_env(struct ice_pf *pf)
+>  		if (ice_down(uplink_vsi))
+>  			return -ENODEV;
+>  
+> +	/* the eswitch owns the uplink promisc config until the resync */
+> +	while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))
+> +		usleep_range(1000, 2000);
+> +	set_bit(ICE_VSI_ESWITCH_UPLINK, uplink_vsi->state);
+> +	/* drop a pending sync, the address lists are unsynced below */
+> +	clear_bit(ICE_VSI_UMAC_FLTR_CHANGED, uplink_vsi->state);
+> +	clear_bit(ICE_VSI_MMAC_FLTR_CHANGED, uplink_vsi->state);
+> +	clear_bit_unlock(ICE_CFG_BUSY, uplink_vsi->state);
+> +
+>  	ice_remove_vsi_fltr(&pf->hw, uplink_vsi->idx);
+>  	ice_vsi_cfg_sw_lldp(uplink_vsi, true, false);
+>  
+> @@ -77,6 +114,8 @@ static int ice_eswitch_setup_env(struct ice_pf *pf)
+>  	if (if_running)
+>  		ice_up(uplink_vsi);
+>  
+> +	ice_eswitch_resync_uplink(uplink_vsi);
+> +
+>  	return -ENODEV;
+>  }
+>  
+> @@ -312,12 +351,13 @@ static int ice_eswitch_enable_switchdev(struct ice_pf *pf)
+>  
+>  	netif_keep_dst(uplink_vsi->netdev);
+>  
+> -	pf->eswitch.is_running = true;
+> +	WRITE_ONCE(pf->eswitch.is_running, true);
+>  
+>  	return 0;
+>  
+>  err_br_offloads:
+>  	ice_eswitch_release_env(pf);
+> +	ice_eswitch_resync_uplink(uplink_vsi);
+>  	return -ENODEV;
+>  }
+>  
+> @@ -330,7 +370,12 @@ static void ice_eswitch_disable_switchdev(struct ice_pf *pf)
+>  	ice_eswitch_br_offloads_deinit(pf);
+>  	ice_eswitch_release_env(pf);
+>  
+> -	pf->eswitch.is_running = false;
+> +	WRITE_ONCE(pf->eswitch.is_running, false);
+> +
+> +	/* after is_running is cleared, so no rx mode change is lost, its
+> +	 * test_and_set_bit() pairs with smp_mb() in ice_set_rx_mode()
+> +	 */
+> +	ice_eswitch_resync_uplink(pf->eswitch.uplink_vsi);
+>  }
+>  
+>  /**
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+> index b05eda1bf50ae7..3230ee88fafcba 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -394,6 +394,10 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+>  		}
+>  	}
+>  	err = 0;
+> +	/* the eswitch owns the uplink promisc config during a session */
+> +	if (test_bit(ICE_VSI_ESWITCH_UPLINK, vsi->state))
+> +		goto exit;
+> +
+>  	/* check for changes in promiscuous modes */
+>  	if (changed_flags & IFF_ALLMULTI) {
+>  		if (vsi->current_netdev_flags & IFF_ALLMULTI) {
+> @@ -438,6 +442,12 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+>  						      ICE_MCAST_PROMISC_BITS);
+>  				if (err)
+>  					goto out_promisc;
+> +			} else if (ice_is_vsi_dflt_vsi(vsi)) {
+> +				/* still the default VSI, so subscribe it */
+> +				err = ice_set_promisc(vsi,
+> +						      ICE_MCAST_PROMISC_BITS);
+> +				if (err)
+> +					goto out_promisc;
+>  			}
+>  		} else {
+>  			/* Clear Rx filter to remove traffic from wire */
+> @@ -450,11 +460,12 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+>  						IFF_PROMISC;
+>  					goto out_promisc;
+>  				}
+> -				if (vsi->netdev->features &
+> -				    NETIF_F_HW_VLAN_CTAG_FILTER)
+> -					vlan_ops->ena_rx_filtering(vsi);
+>  			}
+>  
+> +			/* pruning can be off even without our DFLT rule */
+> +			if (vsi->netdev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
+> +				vlan_ops->ena_rx_filtering(vsi);
+> +
+>  			/* disable allmulti here, but only if allmulti is not
+>  			 * still enabled for the netdev
+>  			 */
+> @@ -478,7 +489,7 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+>  	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, vsi->state);
+>  	set_bit(ICE_VSI_MMAC_FLTR_CHANGED, vsi->state);
+>  exit:
+> -	clear_bit(ICE_CFG_BUSY, vsi->state);
+> +	clear_bit_unlock(ICE_CFG_BUSY, vsi->state);
+>  	return err;
+>  }
+>  
+> @@ -6054,7 +6065,14 @@ static void ice_set_rx_mode(struct net_device *netdev)
+>  	struct ice_netdev_priv *np = netdev_priv(netdev);
+>  	struct ice_vsi *vsi = np->vsi;
+>  
+> -	if (!vsi || ice_is_switchdev_running(vsi->back))
+> +	if (!vsi)
+> +		return;
+> +
+> +	/* order the flag change of the caller before the is_running test,
+> +	 * pairs with test_and_set_bit() in ice_eswitch_resync_uplink()
+> +	 */
+> +	smp_mb();
+> +	if (ice_is_switchdev_running(vsi->back))
+>  		return;
+>  
+>  	/* Set the flags to synchronize filters
 
