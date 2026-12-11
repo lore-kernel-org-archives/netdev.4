@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962823;
-	b=WxK5GHUJVTxHPRwTEXAEDpyjcIuKvqSc8XpsFH5qnRkCXwNPP9wDFjQIHBVXHqRuSPtD
-	 4WhueqdYM2BtcXg/Geyth1H9LOmb02dDKAo0UObNYmqUxDe/uwH7vqaKNaGt+NrRtXOUF
-	 IKDcKtGw/PMaXwtcAu9FOqOv7lgdw4LNcH1hBpP88fYIirmN+AvXz3GaoWK+aMRqfMx/S
-	 yHyQ+4enm8F16EtTsL/iufDG59HUkj4b7RHEm2IZu1m54yf97V0OJ3I7Tfl3ZLmZT096h
-	 dnMbDrs1pMomSREX8TnY8LMFuY/m5xBEQjaHTiVT21pq1k4QYNaeV0zED0E3ksXBL8g==
+	t=1796962824;
+	b=K+7CiNwoYeAQTyYUsQvBvCgM3RDFoUfbdJR8ZGSiqAIe39b/6WB8o7BP7apjZRNpJhht
+	 EnHRLEW4CRu7YBy36kA2/rB+iN5CxaJENzz0j/cR6dCc4BhEu7fr6KMeI9iJBkjF1ga1O
+	 6hXehLrRQkBIRoA3eK/rUjtIMIVxTgc5H2x/0xVEWikyIF0OmqtbRvcJEvNrgR8JggqiA
+	 3quYKpSpIcLb0nq/jl1gR2qYv7bLJR3g4oTCDGbdPxxynh5PgtfMwKcK9EdDHDh8mg6zH
+	 sxcVxJQCT5O89mNfZY5dfZVIcCqceAaKCNae2o2XYnax+GnqME8zTPTToAapVVVWisA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962824;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=b5oLzmgBSNzEO4ieDIo7afTJoc2uZPpz8ltS/bRWVDI=;
-	b=ibwsYBW8FG/qndIXG/DJLelLQ9bU1psXEk9XWprhJfaiq+Y+PRl1T0+rcUjMf1Bac3lS
-	 CW40TbRjag6YBDZcOE6sRDDAf6itp5zuOuClc0k6CnbyMJeeEPgKPSqwozzRMezFMYaIA
-	 3O2olBO7TxS38qiSB8AIdXt5j6JLSCPZUjZphuVg53eOcXcvarRXjuk3JRu6YrRR39zTr
-	 cc+xRujytS771pDAURsqKYGRggfxR61FOYyu0Tra7fJ8SEKbuGjsaIZzbju++LhN0hVAl
-	 +DAQ0tYDUJAqacb7bL4XdnXGSNyNT86SAYAD3EAkqtqTQgxEJKihPRmgmm4ZZgNiwyA==
+	bh=qhsVBgRZFjV5kD1sMSxPiMc7GYKAmazib5OW4JxI3cI=;
+	b=3xepXW7KqrORMd4u/Pg1dXLf6A/OhV23VDmaCGJnmPpdnDcoVAx8oP53PH6i/TZJbWF6
+	 fqkn2cXmRhbttJQCDM8QQnote5RVj4qglZFe5RsW6lRueFriNx7RLhYjjGlWap88aP0rh
+	 kG5WzGuQm2C8qAY8ITu6+8qp+wJdszI6IX4aWCBMk/UYBTT93deBtcX2373/XccxRRlO5
+	 1lciIwL9seOqG1fsRvLE9sMdTgATyMkgszHXPSUjlFJ88XnYhILmqHAXSd7PwT+FjI3fk
+	 M6zrpk44Sf4HVTbPyydxKr2egzpy34z45tFZvqPIuzpQ1dGsO2NisSbCEdSkW8nlJlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjGFvYpj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUDxyjrb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10118606A69E
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3AB606A68A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjGFvYpj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A400C1F00A10;
-	Fri, 11 Dec 2026 04:20:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUDxyjrb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D10E1F0092B;
+	Fri, 11 Dec 2026 04:20:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962822;
-	bh=b5oLzmgBSNzEO4ieDIo7afTJoc2uZPpz8ltS/bRWVDI=;
+	s=k20260515; t=1796962824;
+	bh=qhsVBgRZFjV5kD1sMSxPiMc7GYKAmazib5OW4JxI3cI=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KjGFvYpjxMOyvO9OwdqbVP/obYlMd3d1FFWZ9c1rDIYLOe20+ewDOWPMhKw1Apgn1
-	 G8Lqme8l5FuJjQ59HPen6x5BB3IcLZRBMnfbv0iRv54Uzq0bBNPo7agpRlWkN/9dxX
-	 uARUW5YRZzTBoOWnNzUWq+xODFfFw7hIX99/TX0KMQyAG3xiIijYvGd5Kn1aRPysum
-	 Fli7Th/3a8QxgVMtCATz26+X47tH3cg3CLD3oispIYHRjmXtxaSCqmfS+lX71jAfJ0
-	 X1XpNxUJGlwvHpyN6c4BIGhcDxVIIVuGl8ZuXFTWfv17Dem8VB3sjoC8M0N6jvBNbA
-	 ahIBt5QD3/LLA==
+	b=SUDxyjrbcitvPcPUZWRuSJkznOhDhCY2buLOgWGamCFkLQj+qRcsdABTqnD4ROXXR
+	 Q/I2G9N3uTOneee3J8eQ4Z3X5iZ3F7QCtPoSQLjdDZkjt1iKWHdW9FThWtjwn7bjLY
+	 jJWM3cczux3bdInG0XAKqi2x3lU8n01FzkAQ9lHGzS+4TVcJMzFEdGaElTBOVuSPmQ
+	 PgW10IbsuYjjtleVln9/642VPB3yQiBKF9rGKd6SOdzCxt0lI6g9bFXje93Mq6DRrD
+	 QN8nqOzehgG9GnVlMWBMwB2srlFrmfYYP8bHeYg6wYH1rsUFYzemGuya5sYXZLSOVj
+	 MboxUac2dBITQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96CE63803221;
-	Fri, 11 Dec 2026 04:20:22 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C96A3803221;
+	Fri, 11 Dec 2026 04:20:24 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,48 +54,37 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4 0/5] net/sched: u32_change() fixes
+Subject: Re: [PATCH net] mlxbf_gige: propagate IRQ lookup errors
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179696282114.4064330.14201657608370868594.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 04:20:21 +0000
-References: <20261203124056.547555-1-jedrzej.jagielski@intel.com>
-In-Reply-To: <20261203124056.547555-1-jedrzej.jagielski@intel.com>
-To: Jagielski@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	Jedrzej <jedrzej.jagielski@intel.com>
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org,
- jhs@mojatatu.com, jiri@resnulli.us, edumazet@google.com
+ <179696282265.4064330.6866430699298682144.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 04:20:22 +0000
+References: <179646975038.118578.13289418743188183076@gmail.com>
+In-Reply-To: <179646975038.118578.13289418743188183076@gmail.com>
+To: yusuhao <ryusoohow@gmail.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, davthompson@nvidia.com,
+ limings@nvidia.com, asmaa@nvidia.com, netdev@vger.kernel.org,
+ 2025461029@korea.edu
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 13:40:51 +0100 you wrote:
-> Hi,
+On Sat, 05 Dec 2026 11:22:30 +0000 you wrote:
+> From: yusuhao <2025461029@korea.edu>
 > 
-> This series fixes four bugs in cls_u32's u32_change() function:
-> 
-> Since commit 695176bfe5de ("net_sched: refactor TC action init API")
-> u32_change() passes TCA_ACT_FLAGS_* instead of the u32 classifier flags
-> to u32_replace_hw_knode(), so skip_sw is ignored when offloading u32
-> knodes: tc_setup_cb_add() runs with err_stop == false, driver errors
-> are swallowed and a skip_sw filter that cannot be offloaded is reported
-> as successfully installed, while it matches neither in SW nor in HW.
+> platform_get_irq() can return an error when an interrupt provider is not
+> ready. The probe stores all three interrupt lookup results and later
+> passes them to request_irq(), which hides a negative lookup error as an
+> invalid IRQ number.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v4,1/5] net/sched: cls_u32: fix linked hash table refcount leak
-    https://git.kernel.org/netdev/net-next/c/7e9e98434501
-  - [net,v4,2/5] net/sched: cls_u32: remove erroneous refcount_inc()
-    https://git.kernel.org/netdev/net-next/c/90191b31390e
-  - [net,v4,3/5] net/sched: cls_u32: don't remove old HW rule on failed knode replace
-    https://git.kernel.org/netdev/net-next/c/f919ba38d95a
-  - [net,v4,4/5] net/sched: cls_u32: feed u32_replace_hw_knode() with correct set of flags
-    https://git.kernel.org/netdev/net-next/c/81b93bf7a432
-  - [net,v4,5/5] selftests: tc-testing: add u32 skip_sw test
-    https://git.kernel.org/netdev/net-next/c/f4f0e264b3b1
+  - [net] mlxbf_gige: propagate IRQ lookup errors
+    https://git.kernel.org/netdev/net-next/c/1014ba4e94b0
 
 You are awesome, thank you!
 -- 
