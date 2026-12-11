@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796983109;
-	b=SX7WdbomtqOZn4++aP6Fh8C1yvz1izHpvL21bIhdjViQNVPQpEWHp+4nVyW+13FF6iA1
-	 H/BbLUtIC1E243onaKk9L0QhwMWxeK6p+hiuied32mKP7CsX6rPz2wDiOrpmf7ogkUQq5
-	 U7AiDM9jNiQN0RwDxTMj3xycYsVNTEO6FbrONUFkT+83bKd2ckW2bkfZhi5omShJAEZtn
-	 AZPh4V7KFM8DJZJAsDh3qKEwKfWpFMiwpCWpaG6mOaURhTCva+IFwdSXh4UB9iUh920JP
-	 7LdG1vbhC5+g51sli1re15UmGq46SXlJilhjI5pF4expH5UE7LKZ4/vu4A2rrYiBPUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983109;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jtn4Il2u8D5pz+eKXZRQ4n81PIUNKCjjc0JtaA77rN0=;
-	b=iPjFBkOLjtRFFIQoWXleXBtO5dVGjIeIuqEYegZAi10gTqeFLvjv9x/vpL8djVmE5k5p
-	 NqKEp6L6Y/IgiuGNff5CCCrG8GyqyBF4Y46O9z8UNeFn6ZozGzNwk3EdmKdNvxzRDjgoh
-	 +jMtFCR7dK7HPwNhxc7spYDbeb5V5lQTIO0T54/JUiQN6N/ZkyQWBZ+9uNYMEX8INNBoe
-	 hh9TylX4fgNNTBHzQSRpu5zerL5uF7R/hOK/AVwPbi9QeGQN6x/1FUkAmPBaA8HAbYgBZ
-	 ppMIQXTtgVAr+30T/D6B9i91ZkN7VZlKjOvbPI2ycbyyA+ai1+qWvBK2db5TPx5Q3bA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfvQQALz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796983402;
+	b=RzWb/1ddrWA0rPBhdmwcwq9f9gMPtLCQBRez1kztIGwzX3UDw7oi1CYKw+S9gY9gZrvu
+	 Wp2dRqSiaxgy9xTGO7ZX80KShDViHdNjAZcyOlOrStFvSyOA1D1A2IdyXhqxZU+r4Zfyh
+	 zWWzWwi8JaXPuIdM7bSMQVzjFXu4DOjWvFAT8r/4mqvlTVy/lIRUzJmJ9HQhCLQRqf6Yx
+	 83CDLsTMCIr37qPbjD/OO74nTsvH84plDwLXgMekxYge/j/TcYNj3SBOqnGO8i9fTbtvb
+	 fYRitKiL92Ef47fQ/HYljAwbbYchxr5ZGFgKUgXsyeHZEIGZADiPak3F1DU1i8tAuBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983402;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BpTPmJZrsol12x11rjizbihEvH0B3bavmTIWZfa/2oo=;
+	b=cSMEa2OI/1wufJbg0gRZ7kxOvuC2dmhQ8JAMHhuyLtMkqUnIg003B+VWpIo/S2/ReQ93
+	 bg6RO5Wbd66BNSi79y3CALwWgB1OJ6cYwHKhcE5F0dQhSo1yYBG5AUAajDX6uq8GOY+/0
+	 1t1BoiibnJIvHuZkP+yDLbjYmEqS8jhi+3F/lC6twqJ7AlGoyagO2ag0Ns623gJuGaIL6
+	 BQkckpKt2U9y1Exe8GDOhhXL4Og2lUBqA2znIPKockx3Ra3IO623guV8hYwZICM8ixpKJ
+	 tJjwBUssImIBAO9PQjv7iVXG3CUxaO5JMwEekayvQ2Ffb2sD9iEphX1qU8Hwrive7nw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQxfkhxW;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15957606A32F;
-	Fri, 11 Dec 2026 09:58:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC005606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfvQQALz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796983108;
-	b=0pddazpFhIBD30CphLWym32HY3AeJnnR+gj6iWgT8mOk7muLk2AnvE5Htc6Ki3/KAoyR
-	 l76uyPX8wc9jPjjxNh4n9nJt2wniQwCneOrCZulSiPnk16mLRYnq8sipBUXszfL9W+AkD
-	 6TGTsli5/9Kw7yTYfFb5PJb7jKT+rhgmaM+d8beywNJhg4t6EM7I/yxB87vrD7h42uLG3
-	 TbamoIFLlHYatVIhu1UCK0TwiaL5YanuNwPmYK1lTv0zsB6hIggXdGkbkpSCz0zY7vUkC
-	 llurv04F6bfA/cqXLLpT9tgOvVKA/V1zlNjP0OSsWpye9yMdGv17NnQVOPop5QxC/uA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796983108;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jtn4Il2u8D5pz+eKXZRQ4n81PIUNKCjjc0JtaA77rN0=;
-	b=xRU/2pOaTYlFV9MgDEMd9zOHtr9bCtkhtEA2JGj4+QMNdrQ8jxzNAtchDnlT/OGToVgp
-	 UkoYoCEa8mwHCTWVzrKErsNnM0lAdelKTyhvRBGTNi0Tk/cQUIbwDysefelE+iP8rlwaA
-	 myuK+UWdW6MA75UwmmrX73Z335RmkIWRi9U67xQI9VfDxpIZ9NKFmw8YuWSCNX/pag5Rs
-	 zS+VSTlgMbmz9tIgGKRr98eAvUN83a5kZns2mGh5QUl1xyZcKCq7YSRPQGjdp2JDoJpLL
-	 PnKysOWEpdixumnEdgVMNyI1pZlaxc0DY+G7HJafYxrbWR6MUk5RhgJWk+pTAI2MSLA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 496401F0092B;
-	Fri, 11 Dec 2026 09:58:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQxfkhxW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA94F1F00A10;
+	Fri, 11 Dec 2026 10:03:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983108;
-	bh=jtn4Il2u8D5pz+eKXZRQ4n81PIUNKCjjc0JtaA77rN0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YfvQQALzBUF/6C5ZgiZA/gBueRUbU6JMBGfXakjT5wHNRqXk/YKxoDY0+9IPp3jww
-	 PtJYJAAR03RyQ+Y8Prrwwum8J01B/7NXADEniEFa+bouhISKU9vEwrg/UdSgkOqsxN
-	 Gh85pr9BJW7C0bzoLYh2d4d+6LF+JVsQuNu4GFkEIQLfbMGXVNJNl+Ylilxc9eF8A/
-	 gZLPHrZi+fTk642ztKcn/8Fk7qsU5pfPchp8Kx7vV3GXVIxiGgLTojscljF4WKMD0+
-	 fwVnW13dPzEsCDUPk9yiSV1zBq4ZDmhXHsYOFTfaO4Zw+tmSzQpezPE4/0XJ97cc4x
-	 a//EzgjdT1Q6w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9CA115276F;
-	Fri, 11 Dec 2026 09:58:27 +0000 (UTC)
-From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 16:58:24 +0700
-Subject: =?utf-8?q?=5BPATCH_net=5D_vsock/virtio=3A_account_TX_skbs_to_the?=
- =?utf-8?q?_sender=E2=80=99s_memcg?=
+	s=k20260515; t=1796983402;
+	bh=BpTPmJZrsol12x11rjizbihEvH0B3bavmTIWZfa/2oo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TQxfkhxWqkBUQ2ASF3GiXpBXb4MVkpTxe+Tg0QEl0djCTFYuLGAHa/bDpsYFtMAkI
+	 hRBMSxYrUSJWv+ZOY2AtP76YOCkwxSuzhdp2oFfZ8g4R2N5MhuSa8vQC5OddkYj3SC
+	 lCjdc0jHjUHxFVwO9QNlqqUGxowh6A51mqsHaIa8zulSdnNBO/ngKn8d9FK7QyCbYb
+	 7f/upifdHVOJ3AfKnerBMbTxCsyvI6I+iBaWYKYYAVx8QeBjp/IQlhSCBbpnN1kPsr
+	 GoxZ+krHz0yWNP8clOp3c9g1i6POFhGeEiAoEuV3otA4wJLn6vYFv7vFxfpJwl14ZF
+	 00zcyRsjtmNDA==
+Subject:
+ Re: [PATCH net] wireguard: device: wait for receive processing in wg_stop()
+From: netdev-bot+sashiko@kernel.org
+To: theodorlarionov@gmail.com
+Cc: Jason@zx2c4.com, wireguard@lists.zx2c4.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Fri, 11 Dec 2026 10:03:21 +0000
+Message-ID: <179698340138.3148.12509436963172525687@kernel.org>
+In-Reply-To: <20261209100126.123746-1-theodorlarionov@gmail.com>
+References: <20261209100126.123746-1-theodorlarionov@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,107 +63,174 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgtNlA5eRRwkRg1KK62IUHp3i
- +ODz8+QJKokGJoMUR5NGnwFtg3wPvtNjC7VQJYcEqJ5UuDDnGTYOlqxR+ZOoOZXlFXffzWClxu
- mUj5MMoZ9XwAAAA==
-X-Change-ID: 20261211-vsock-l2-c062f141cc3e
-To: Stefan Hajnoczi <stefanha@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, 
- netdev@vger.kernel.org, stable@vger.kernel.org, 
- Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796983106; l=2931;
- i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=5/vffhcO9PWjpYMlmfNqtPoZuRAVocpcFHWAGOFil6o=;
- b=bcdMCboiv0YVPAf8P/q1chyh8cfWYCc27jQBMddiIJI0512c5r4DjpKm2FDuVD8KQwstNutnd
- irMyHwiijNjC+AD0Vb9taDQ/iKByxKhwKfATCFENBj1TP1GtlhyzrBC
-X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
- pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
-X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
- with auth_id=1383
-X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-Reply-To: thamrinjonathan@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
-the memory is not accounted to any memory cgroup. A socket's receive
-buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
-SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
-keep sending until the buffer is full. If the receiver never reads, the
-queued skbs stay in kernel memory which the sender's cgroup never sees,
-so an unprivileged task can hold far more memory than its memory.max
-allows.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
-the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
-already do. This fix doesn't add a cap so a task without a memcg limit
-could still queue up to the buffer size per direction.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This issue was found with the help of Claude Code and confirmed with a
-reproducer.
+- [High] wireguard: napi_synchronize() in wg_stop() is a no-op on
+  !CONFIG_SMP
+- [Medium] wg_stop() runs as ndo_stop, so it is called with rtnl_lock
+  held.
 
-Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
----
-This was found with the help of Claude Code while reviewing the vsock
-buffer size and credit handling, and confirmed with a reproducer on
-v6.12.121 (KASAN build). The code is unchanged in current net.
+--
 
-Testing on net (7da4f133091d) and v6.12.121 with this patch:
-- the reproducer is now stopped by the memcg OOM killer at memory.max,
-  and memory.current follows the queued data
-- tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
-  only prints a G2H transport notice) and 26/26 on v6.12.121, where all
-  26 also pass without the patch
-- checkpatch.pl --strict and a W=1 build are clean
+wireguard: device: wait for receive processing in wg_stop()
 
-A reproducer is available. I am sending it to the vsock maintainers
-privately.
+This patch makes wg_stop() wait for receive processing that is still in
+flight after the sockets are closed. The goal is to stop update_rx_stats()
+from running after netdev_run_todo() has freed dev->tstats. It adds
+synchronize_net(), flushes the handshake receive and crypt workqueues, and
+calls napi_synchronize() for each peer.
 
-Not covered: skbs allocated by the vhost worker for guest to host
-traffic, which take a different path.
+> diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
+> index 67b07ee2d6600..0e5b0d4a47ffc 100644
+> --- a/drivers/net/wireguard/device.c
+> +++ b/drivers/net/wireguard/device.c
+> @@ -131,6 +131,13 @@ static int wg_stop(struct net_device *dev)
+>  		kfree_skb(skb);
+>  	atomic_set(&wg->handshake_queue_len, 0);
+>  	wg_socket_reinit(wg, NULL, NULL);
+> +	synchronize_net();
+> +	flush_workqueue(wg->handshake_receive_wq);
 
-An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
-SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
-could break users who raise vsock buffers for throughput, so I went
-with accounting, but I can switch if you prefer the cap.
----
- net/vmw_vsock/virtio_transport_common.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: Medium]
+Can this flush hang system suspend?
 
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a480df49..ab90046a038c7 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
- 	if (!zcopy)
- 		skb_len += payload_len;
- 
--	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-+	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
- 	if (!skb)
- 		return NULL;
- 
+wg_stop() is the ndo_stop callback, so __dev_close_many() calls it with
+rtnl_lock held. handshake_receive_wq is a freezable workqueue:
 
----
-base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
-change-id: 20261211-vsock-l2-c062f141cc3e
+drivers/net/wireguard/device.c:wg_newlink() {
+    ...
+	wg->handshake_receive_wq = alloc_workqueue("wg-kex-%s",
+			WQ_CPU_INTENSIVE | WQ_FREEZABLE | WQ_PERCPU, 0,
+    ...
+}
 
-Best regards,
+After freeze_workqueues_begin() has run, wq_adjust_max_active() sets
+max_active to 0 for freezable workqueues:
+
+kernel/workqueue.c:wq_adjust_max_active() {
+    ...
+	if ((wq->flags & WQ_FREEZABLE) && workqueue_freezing) {
+		new_max = 0;
+    ...
+}
+
+Work queued after that point goes onto pwq->inactive_works in
+__queue_work(), but it is still counted in nr_in_flight. So
+flush_workqueue() keeps waiting for it until thaw_workqueues() runs.
+
+Suspend leaves the sockets open, because wg_pm_notification() only clears
+keys. An incoming handshake during the freeze window can therefore still
+queue work from softirq:
+
+drivers/net/wireguard/receive.c:wg_packet_receive() {
+    ...
+		queue_work_on(cpu, wg->handshake_receive_wq,
+			      &per_cpu_ptr(wg->handshake_queue.worker, cpu)->work);
+    ...
+}
+
+wg_stop() might then be reached from a context that is not frozen. One
+example is netns teardown, which runs on the non-freezable netns_wq:
+
+cleanup_net()
+  default_device_exit_batch()
+    unregister_netdevice_many()
+      dev_close_many()
+        wg_stop()
+          flush_workqueue(wg->handshake_receive_wq)
+
+In that case wg_stop() would sleep with RTNL held until thaw. Device
+suspend callbacks that take rtnl_lock would then block behind it, for
+example wiphy_suspend() in net/wireless/sysfs.c. Thaw only happens after
+device suspend finishes, so it would never come.
+
+Before this patch, the only drain of this workqueue was destroy_workqueue()
+in wg_destruct(). That runs from netdev_run_todo() after RTNL has been
+dropped.
+
+Is there a way to drain handshake_receive_wq without holding rtnl_lock,
+or without waiting on a freezable workqueue from ndo_stop?
+
+> +	flush_workqueue(wg->packet_crypt_wq);
+
+[ ... ]
+
+> @@ -131,6 +131,13 @@ static int wg_stop(struct net_device *dev)
+>  		kfree_skb(skb);
+>  	atomic_set(&wg->handshake_queue_len, 0);
+>  	wg_socket_reinit(wg, NULL, NULL);
+> +	synchronize_net();
+> +	flush_workqueue(wg->handshake_receive_wq);
+> +	flush_workqueue(wg->packet_crypt_wq);
+> +	mutex_lock(&wg->device_update_lock);
+> +	list_for_each_entry(peer, &wg->peer_list, peer_list)
+> +		napi_synchronize(&peer->napi);
+> +	mutex_unlock(&wg->device_update_lock);
+>  	return 0;
+>  }
+>  
+
+[Severity: High]
+Does this actually wait for anything on a !CONFIG_SMP kernel?
+
+napi_synchronize() only polls NAPI_STATE_SCHED when CONFIG_SMP is
+enabled. Otherwise it is just a compiler barrier:
+
+include/linux/netdevice.h:napi_synchronize() {
+	if (IS_ENABLED(CONFIG_SMP))
+		while (test_bit(NAPI_STATE_SCHED, &n->state))
+			msleep(1);
+	else
+		barrier();
+}
+
+That shortcut assumes nothing can still be pending on a uniprocessor
+kernel. Wireguard, however, enables threaded NAPI unconditionally in
+wg_newlink() with netif_threaded_enable(dev). napi_schedule() from
+wg_queue_enqueue_per_peer_rx() goes through ____napi_schedule(), which
+sets NAPI_STATE_SCHED_THREADED and only wakes the per-peer kthread
+with wake_up_process().
+
+So the packet_crypt_wq flush just above can leave peer->napi
+scheduled but not yet polled. Even once the thread is running,
+napi_threaded_poll_loop() calls cond_resched() between 64 packet
+budgets with NAPI_STATE_SCHED still set, and peer->rx_queue can hold
+up to MAX_QUEUED_PACKETS. With threaded NAPI turned off via sysfs,
+NET_RX_SOFTIRQ can likewise be deferred to ksoftirqd.
+
+On UP, wg_stop() therefore returns with the poll still outstanding.
+netdev_run_todo() then frees dev->tstats in
+netdev_do_free_pcpu_stats() before priv_destructor calls
+wg_destruct(). wg_destruct() sleeps on rtnl_lock(),
+device_update_lock and synchronize_net() before wg_peer_remove_all()
+gets as far as napi_disable().
+
+If the NAPI thread runs in that window, wg_packet_rx_poll() reaches
+update_rx_stats(), and dev_sw_netstats_rx_add() writes into the freed
+per-cpu stats. That is the same use-after-free this patch is meant to
+close.
+
+CONFIG_WIREGUARD has no dependency on SMP. With user namespaces, an
+unprivileged user can create the device, add a peer, feed it data
+over loopback and delete it, all from inside their own netns.
+
+Would it work to napi_disable() the peers in wg_stop() and
+napi_enable() them again in wg_open()? napi_disable() waits for
+NAPI_STATE_SCHED regardless of CONFIG_SMP. That change would have to
+stay consistent with the napi_enable() in wg_peer_create() and the
+napi_disable() on peer removal, for peers that are added or removed
+while the device is down. Or is there another way you would prefer
+to drain the peer NAPI instances?
+
 -- 
-Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209100126.123746-1-theodorlarionov%40gmail.com
