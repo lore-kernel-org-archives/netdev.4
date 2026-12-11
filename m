@@ -1,64 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951033;
-	b=SfLRHgYUW+DJwLmjB9BFTqww5AVtiRcslTBxtQHciyOOxb0uDucdDMAJtj0iCM0EBEEX
-	 OPfFT+RMH/ZwjIidksLHwNQV/h0snB+XY8EHOp5KFRM/kuZ3nRezqwB1sTj1debXC8VZy
-	 2Cs3B9N37EdRPCJQgnX72vPdco1Ifa6LHsM0tzptKtEpSxT4eNYGRVU8EsLBAX92ll7Z0
-	 uw6CHWAlTn9Jv8/poLWcBFOLzKolVOScWmI94xJdz9SCnP2M995yq/xKyaUQYgckbNkFQ
-	 5TSXccy0BleXs5W8BAFMPK/FvP7fPtDXX1+s0KKL9dZQATe2vbNMIHNJyw2HAuosPJw==
+	t=1796951061;
+	b=HBbjd0hR20zhRq0bhRYMWLJ29WUXI0JGuwmFpeo/tetm8ICyGWSXV13PIiSZsGzYgeJC
+	 ZhqkwzZnx+4+gNGDGtgWpniHrgq8CnWsyKbtx3mobJcB8ray5p6cZhUfEFCseLCPz0MNw
+	 PQPCSoxj1r+xV1Lcdj8QR8oia4FEp45QF22xjNJDLSbe/agCaP8ByOmgWFdKewD8XzB6g
+	 2K3JDpabeQYttjJ69Ga6B8mGhbC44ey0jbjL3Fy+I8dHw0kEhp3vWd7K60H517fHcIVmE
+	 euxf6B1G5Ash4mqIdSmZ7PiSIIzqoW/OCFRWpY5N3Gq/V3ZmJmHNYVSLEN1cMMRoD5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951033;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=F7sBaONW2Ldv/hCyeLhkOo3zrUcEpIzkLIdUxwCzYdY=;
-	b=UUe01ZDa3WIjK+UELT+PdAYZGcU/Bbot+om9rLwQ7KRMtSJBOqP+D9aN32QNkJxNSOnv
-	 wvPY8hET8FJIAnTGp1wacj8eGqGX7X50N7NhySZeE5/9ACtzaLXtJ9UAGyPQiGEG9gyhR
-	 x/Y5ShRcUOiVYNTxqkK4oRt1OCggq1cMLRk0ev3dzzPkPjywqzRroLKpKGHa7CdhfTg+h
-	 4zFAhjOUMTJO9OWTRpc23wegR6x6RG00w4/AfixHJPDCR9pCOERRBpJqaoU3zITtngPVU
-	 vb0v8UsWpM3Apq4oDl9rVpY8FDAVLUwD6gmRQByE5MoTqnrl5Ejq8JazKVWcSxLvw/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951061;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=HsN/Cl+c5c1Of/y+hnSCqirFpqJNqXeiHbtcWdN6IIc=;
+	b=fBku73GM/rKmOW+HBh6MDqXh1uqhSqW4YiCPwR8VgU6F7Ost61E1OHcbDtRveZNJHKZA
+	 CLv7j2nk3F9katrcaBzOXG2LnudtJCDiTXuNjuX29Ua3Ow+ITmG0mqjvqlYzyjobUb1fD
+	 6D7becUjdlIRb5mdAV/BkFqCaNv+aO49sGN+stpt7NgTwGIA1e60/kIdw7JFumadiUPsD
+	 JuH3dtbTbCuiVgrEOnw1NYIhUXAX6HE1XuzWjTzZCQ8uCd3ZsEd3Uh6OQ692+7hAiC+FT
+	 8ILHczI/YsmUXvdd4ZsA6G9cn2ejycqgi4QLC7xjbk8iHY+glMqypkfzzy4yHcb/bLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6h9zOBk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rPUhe3a6;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B37606A31D;
-	Fri, 11 Dec 2026 01:03:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7D5606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7D5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6h9zOBk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B6D1F0092B;
-	Fri, 11 Dec 2026 01:03:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796951033;
-	bh=F7sBaONW2Ldv/hCyeLhkOo3zrUcEpIzkLIdUxwCzYdY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=T6h9zOBk5VHfG2zfmYsbdgBamJOBulDJuxITfxUxiBTlHujx+0PeOLhdB4Hxw0hav
-	 XShGY/JMSLMvdyugMUAPs9qvOmdwKHpZRAQYYFh5AS/1vvS4K+LA8T3qmeG66RN0wC
-	 wxBfRG4Vouh0+LoHqVyKUhCq3R8tn63VdOH/EMho1WZl5mNBotVsJD2jeFOGKC0kIJ
-	 iOp3o5ZKEAmG9e5MjPekEWT59wo7mU5U79jXRQvkVXH9/X+zHP2DI5c8YgEfEFvehy
-	 ZUBOpf/mP/jfauFCCoaT0fNNVJelZvVtzKleAm7qUQhnCFBh95psn2rgmTLn8Oj9Qd
-	 8/jVOSrW2YKoA==
-Subject:
- Re: [PATCH net-next v6 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
-Date: Fri, 11 Dec 2026 01:03:51 +0000
-Message-ID: <179695103180.3148.891121779832331365@kernel.org>
-In-Reply-To: <20261210004105.7311-2-jszhang@kernel.org>
-References: <20261210004105.7311-2-jszhang@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rPUhe3a6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796951060; x=1828487060;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=HsN/Cl+c5c1Of/y+hnSCqirFpqJNqXeiHbtcWdN6IIc=;
+  b=rPUhe3a6ZGAceCGN2FbZ0o+dNRkaxJiAzQXHT5iUBmoGvoLyy++kPOJd
+   erT82x9B0TNimOO9Xwk1qSRWnXEvPOJyaX4wYO+8IDCgyXuzVZ5rAiOUH
+   9vnlTLaZ2Ka9CAJq6C4I9gKxu8RUKqGubT9UGZwLc6E7AWica0nk6o2MQ
+   4aS0IMIQCbiFihi7WQK1Lh/8ckgl5zw5kcfVtc5FoccQhB1cv9o51Gi2F
+   6zQ5AE5z3NMKGqSRV6M7cVNEgl9ZHtM5NS2n6rcaLlOFbZaI3FIT09toc
+   ktvgazJbYtcfX+KILxAwu8455lyeGR/cmtSjaokf0E6XDT2YeFeGJa280
+   Q==;
+X-CSE-ConnectionGUID: DQN4CefbRjGKurbsOdypEA==
+X-CSE-MsgGUID: KRY0DLQTSve92WiWO9aPrw==
+X-IronPort-AV: E=Sophos;i="6.29,91,1794873600"; 
+   d="scan'208";a="36612471"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:04:18 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:11028]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
+ id c972f8b7-6ea4-455f-aaa5-8dbd44df4d56; Fri, 11 Dec 2026 01:04:18 +0000 (UTC)
+X-Farcaster-Flow-ID: c972f8b7-6ea4-455f-aaa5-8dbd44df4d56
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 11 Dec 2026 01:04:18 +0000
+Received: from dev-dsk-akiyano-1c-2138b29d.eu-west-1.amazon.com (172.19.83.6)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 11 Dec 2026 01:04:14 +0000
+From: Arthur Kiyanovski <akiyano@amazon.com>
+To: Jakub Kicinski <kuba@kernel.org>, <netdev@vger.kernel.org>
+CC: Arthur Kiyanovski <akiyano@amazon.com>, Eric Dumazet
+	<edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>, David Woodhouse
+	<dwmw@amazon.com>, Zorik Machulsky <zorik@amazon.com>, Alexander Matushevsky
+	<matua@amazon.com>, Saeed Bshara <saeedb@amazon.com>, Matt Wilson
+	<msw@amazon.com>, Anthony Liguori <aliguori@amazon.com>, Nafea Bshara
+	<nafea@amazon.com>, Evgeny Schmeilin <evgenys@amazon.com>, Netanel Belgazal
+	<netanel@amazon.com>, Ali Saidi <alisaidi@amazon.com>, Benjamin Herrenschmidt
+	<benh@amazon.com>, David Arinzon <darinzon@amazon.com>, Evgeny Ostrovsky
+	<evostrov@amazon.com>, Ofir Tabachnik <ofirt@amazon.com>, Gilad Ben Yakov
+	<giladben@amazon.com>, Yuval Sarna <ysarna@amazon.com>, Shai Brandes
+	<shaibran@amazon.com>, <ena-linux-upstream-maintainers@amazon.com>
+Subject: [PATCH v1 net-next] MAINTAINERS: Add ENA maintainers mailing list and drop David Arinzon
+Date: Fri, 11 Dec 2026 01:03:58 +0000
+Message-ID: <20261211010400.9335-1-akiyano@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,103 +91,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Add an ENA driver maintainers mailing list alias so patches reach the
+current Amazon ENA Linux developers, not only the named maintainers.
 
-Low priority / nit picks for your consideration:
+Drop David Arinzon, who no longer maintains the driver.
 
-- [Low] The SL2610 binding accepts phy-mode values rmii, rgmii, rgmii-id,
-  rgmii-rxid and rgmii-txid (syna,sl2610-dwmac.yaml lines 67-73).
+Signed-off-by: Arthur Kiyanovski <akiyano@amazon.com>
+---
+ MAINTAINERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---
-
-dt-bindings: net: Add Synaptics SL2610 DWMAC
-
-This adds a binding for the Synaptics SL2610 integration of DWMAC 5.20.
-It also adds the compatible to the common snps,dwmac.yaml schema. The PHY
-interface mode and the shared MDC/MDIO routing are set through
-system-controller registers referenced by syna,syscon.
-
-> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-> new file mode 100644
-> index 0000000000000..1d81f4934b7ea
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-> @@ -0,0 +1,128 @@
-
-[ ... ]
-
-> +  clocks:
-> +    items:
-> +      - description: MAC clock
-> +      - description: Peripheral register interface clock
-> +      - description: PTP reference clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: stmmaceth
-> +      - const: pclk
-> +      - const: ptp_ref
-
-[ ... ]
-
-> +  phy-mode:
-> +    enum:
-> +      - rmii
-> +      - rgmii
-> +      - rgmii-id
-> +      - rgmii-rxid
-> +      - rgmii-txid
-> +
-> +  syna,syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: Phandle to the SL2610 system controller.
-> +          - description: Offset of the Ethernet interface control register.
-> +            enum: [0xa18, 0xa3c]
-> +    description:
-> +      Phandle and register offset used to configure the Ethernet PHY
-> +      interface mode. The offset also identifies the Ethernet controller,
-> +      with 0xa18 corresponding to MAC0 and 0xa3c to MAC1. The shared MDC/MDIO
-> +      routing is controlled by bit 4 of TW_PORT_CTRL at system-controller
-> +      offset 0xa04. A value of 0 selects MAC0 and a value of 1 selects MAC1.
-
-[Severity: Low]
-
-The phy-mode enum allows rmii and all of the rgmii variants. The clocks
-list, though, is fixed at exactly stmmaceth, pclk and ptp_ref.
-
-How does this SoC produce the speed-dependent RGMII TX clock (125/25/2.5
-MHz for 1000/100/10 Mb/s)? Where does the 50 MHz RMII reference clock
-come from, and which way is it driven?
-
-The syna,syscon description gives the interface control register only one
-role, setting the PHY interface mode. The only other register it mentions
-is the MDIO routing bit in TW_PORT_CTRL.
-
-The glue driver later in the series has the same gap. syna_dwmac_probe()
-in drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c only sets:
-
-	plat->init = syna_dwmac_init;
-	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-
-It never fills in plat->clk_tx_i or plat->set_clk_tx_rate. As a result,
-stmmac_mac_link_up() leaves the TX clock alone when the link speed
-changes. syna_dwmac_set_phy_intf_sel() only programs CTL_PHY_INTF_SEL and
-has no speed field.
-
-If the SoC does not adjust the RGMII TX clock in hardware, would RGMII
-links at 10 or 100 Mb/s fail to pass traffic? The tree has no SL2610 DTS,
-clock header or SoC documentation, so this could not be checked against
-the hardware.
-
-If a TX clock or an RMII REF_CLK does need to be described, an optional
-fourth clock (with minItems: 3) could be added without breaking
-compatibility. Could the binding at least say how these clocks are
-provided on SL2610?
-
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70be821a1bb3..b477ac33aea0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1038,7 +1038,7 @@ F:	drivers/thermal/thermal_mmio.c
+ 
+ AMAZON ETHERNET DRIVERS
+ M:	Arthur Kiyanovski <akiyano@amazon.com>
+-M:	David Arinzon <darinzon@amazon.com>
++M:	ena-linux-upstream-maintainers@amazon.com
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/networking/device_drivers/ethernet/amazon/ena.rst
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210004105.7311-1-jszhang%40kernel.org
+2.47.3
+
