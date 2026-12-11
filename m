@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951431;
-	b=hxoRSlndRqkjvG0HmsbAqzcOLTVJZQnzvS2z64jaqFYVbc34v2/PBadggvWU+Ub8k4wL
-	 XANbl24ayxcKZZP0lHb6sH+LeE61tD3Y6OaY9IrKa9KAzVAOCoZLOdY7axDsZsM6un/Bt
-	 Us9sz21LHnDAlm8e8Vq9cQOHtMyzbxxk2WFGjSrSjlCAGPScGtT6Ej5HYG2D8uVqoTd+J
-	 g5e8LQckeiYbf4SEy0VYRJb3/1GLcn1GgYN6T+I2kJGmr6Qw2VgLRMZPxAuK31WqksA44
-	 YxBBW5VcW5AR1jClm26JiQ75JAo86m55TSFsXlwMuHlWWy2oLTcQ4ss1kRK5xrLhUhw==
+	t=1796951432;
+	b=bSOPP+nyw7r/czVuQFwXmsleU9wC+f4dzEcuJNJZB6Vs35J0vQOLHpZFfxY9hgTc5Mb0
+	 O9M4sKWmfDXGoVvHL4VdruUCOoqLeD866s14aTDg5gsIpt52zHsapNBYfZI861euyNQcR
+	 B+HZocO6cFkwiK0pfe7Cqe2orqAYpTQfJYjREK6BUOGFSWe+mm4kw89XsKdfMcawuozen
+	 na/S/wt6KEl3zldXqjcgzYi/XNEh0UTjeXAJJrwE0MuZHAv20NQDaR4CNfAyIIVnXzppx
+	 ZIhMkp556bxz4omyf1yqFaZjpUlYZt8RQ93xQoNC6E/8Tu1jcDkXwS795ESMhpDx26g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951432;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wsGa6xCVDbfkyJg8Qe9F6K6iCFt4cxUWgvECDQnBoiY=;
-	b=qFS9QqdAP+XasHvok5WFjyRAHwQ+unWUNRy4mgzaKe5mggkCDjdteurc99GUE3Vlgu7z
-	 Do65mrW0izwIKAsIaCJCQE3LPBc/aQ9aukQhfrVkhykD7l++o0migKt1R7E+rqynA5awG
-	 lGAhLjNZCiLRPlxDbtecOdu7SvjLyZidxxayT8ykACjWkFUSlKFh62Qx8OirwoIr6dM+T
-	 U3iWNmiEXmvuHEYTH/nTyOuHESMOy19wRT1Q/gLfMAyNXoezguQALQcOYE7TNn+Qr6/aH
-	 X2/ppSxc+TN1EkjdoJ51yu3YKyu5PqcGJxKq/QHw5MemZmf66faRi2tzathbPUlNgvQ==
+	bh=PPy6l2B/iMTkMYIADOj5R5oFZvk9dxSqNAVkzvK6NHA=;
+	b=NBRW42lfQ5p5LQ6JEHW/duqzcmctWpV6clMFJ+XJF1S+Eh5Z8PCzqIjh0YFKDUK74hXf
+	 +QmcDvPwTxs6gtttL7Aep1+qfz1Ss2Fy9CZ2QneuyyJnVvTR93aLO+RGuGL25FwZOzq4+
+	 OGtPeD8hT/WpFF4gY7TNgsZH4sTDrDzxEY/ibXuyv/khy5RIXMQoSkc9cPChoWWez43Aq
+	 X7KSM/MhQcb1VPaiIP9rXXK8jCn2Nx/0HpA4fDWGc1bgN0SldAoFWNwhvS81jHtDzyAP3
+	 B+L46t8+zNWM+U/5S/NedgOQSMr+KoU7lhBQENtC5eTLXz4poUmDvY4kVocZrBhJ9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrGxTK2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4le7AiT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22175606A32D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:10:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7EF6606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:10:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrGxTK2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7631F0092B;
-	Fri, 11 Dec 2026 01:10:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4le7AiT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FD51F00A06;
+	Fri, 11 Dec 2026 01:10:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796951431;
-	bh=wsGa6xCVDbfkyJg8Qe9F6K6iCFt4cxUWgvECDQnBoiY=;
+	s=k20260515; t=1796951432;
+	bh=PPy6l2B/iMTkMYIADOj5R5oFZvk9dxSqNAVkzvK6NHA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SKrGxTK2VI/ipZPeD2eNpFcBXrU8uVSRogE/bTFrUgUEvX5gAyhZN4xXFYFAsOYAJ
-	 azAhuRHivkF/duGZ6Spg7BHAvbKPbDQcxgct+S2phXOoi6E0qY6K8KnUDQKD9N2eRs
-	 DEH34aPLzCQTR0aXwps2caMGOTLevCU/fuKAwmDMn3cL+pHtpKpuUt5IDZxOUzj8uZ
-	 tTaRjBvtfAMdCHNDbWh+f2f0xcsjOcX8rZTSgtYPUr9aBzQT7CtFhIDi3UlyZBvfY0
-	 gXsFCnXmYxiJQXke+2X7l36KrqkXGv6sLiv9s4L/rbPohlOG0THOEmMKVdYzAr/Zgt
-	 i5tngollzPD9w==
-Subject: Re: [PATCH net-next v6 06/10] bnxt_en: Reinit IRQ when configuring
- LRO/GRO/HDS
+	b=J4le7AiTkBGdSkTTqrb05sr3Wc3ZLRE1rj1Np9Z2BM9mTOE6oI9ZqmEAtcfxbIDnn
+	 TUYrC5AoP2m/aBJBweRkbcmhiNG6Qyj6oqNiu0Olw6MJ5ku0Q1YwG1lsOW5KzqvzbO
+	 empM+lVKPhrXfFannIgYskyUx1QuuJngQ6wckB+EmLJmBUghZQ+2NxEfpfkix4q2KK
+	 jRxo1+jBqTPP0VZeJ77OyTd6rYhKnnzmStOHRwXp3T37fwWNXNIGeicetHRs7wSMKO
+	 itg33oHy1Fl6k1wrEsF9Tht2UOaGDfo/vGuljF3MK+UUb5WYeNeBHv44q2ztsG4XrB
+	 8AvM7J8dvSojw==
+Subject: Re: [PATCH net-next v6 09/10] bnxt_en: Fix ring accounting/validation
+ when rings are constrained by FW
 From: netdev-bot+sashiko@kernel.org
 To: michael.chan@broadcom.com
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
  pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
-Date: Fri, 11 Dec 2026 01:10:30 +0000
-Message-ID: <179695143005.3148.13505034322095718619@kernel.org>
-In-Reply-To: <20261210003552.3501459-7-michael.chan@broadcom.com>
-References: <20261210003552.3501459-7-michael.chan@broadcom.com>
+Date: Fri, 11 Dec 2026 01:10:31 +0000
+Message-ID: <179695143117.3148.10354525482046178138@kernel.org>
+In-Reply-To: <20261210003552.3501459-10-michael.chan@broadcom.com>
+References: <20261210003552.3501459-10-michael.chan@broadcom.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,187 +75,202 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] bnxt_en: disabling AGG rings leaves irq_re_init false,
-  corrupting IRQ maps
+- [High] bnxt_en: __bnxt_reserve_rings() desynchronizes ULP MSI-X from
+  bp->irq_tbl
+- [Medium] bnxt_en: stale default RSS table when RX rings grow back to
+  reserved rings
 
 Pre-existing issues:
-- [High] In `__bnxt_open_nic()`
-  (drivers/net/ethernet/broadcom/bnxt/bnxt.c), if an open with…
+- [High] This problem wasn't introduced by this patch, but it is still
+  reachable after it and at the end of the series.
 
 --
 
-bnxt_en: Reinit IRQ when configuring LRO/GRO/HDS
+bnxt_en: Fix ring accounting/validation when rings are constrained by FW
 
-When new RX aggregation rings may be needed, this patch sets irq_re_init
-to true in bnxt_set_features() and bnxt_set_ringparam(). The FW may grant
-fewer agg rings, which can reduce the number of channels and change the
-IRQ/NAPI count. Without this change, unused NAPIs and IRQs may not be
-unregistered before the bnapi memory block is freed.
+This patch reworks bnxt_adj_tx_rings() into bnxt_adj_rings(), makes
+bnxt_rings_ok() check the minimum ring set needed for the TC and XDP
+configuration, and fixes the bnxt_num_tx_to_cp()/bnxt_num_cp_to_tx()
+helpers. __bnxt_reserve_rings() now sends all failures through a common
+exit label. When RX rings shrink, it resets the default RSS indirection
+table.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-> index ef4bea4a0f8cc..0739cd80a9660 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 423884d7a58e4..41a1ee253b161 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 
 [ ... ]
 
-> @@ -876,8 +877,13 @@ static int bnxt_set_ringparam(struct net_device *dev,
->  		return -EINVAL;
->  	}
->  
-> +	if (hds_config_mod &&
-> +	    tcp_data_split == ETHTOOL_TCP_DATA_SPLIT_ENABLED &&
-> +	    !(bp->flags & BNXT_FLAG_AGG_RINGS))
-> +		irq_re_init = true;
+> @@ -8184,49 +8211,67 @@ static int __bnxt_reserve_rings(struct bnxt *bp)
+>  		hwr.stat -= bnxt_get_ulp_stat_ctxs(bp);
+>  	hwr.cp = min_t(int, hwr.cp, hwr.stat);
+>  	rc = bnxt_trim_rings(bp, &rx_rings, &hwr.tx, hwr.cp, sh);
+> +	if (rc)
+> +		goto reserve_rings_exit;
 > +
->  	if (netif_running(dev))
-> -		bnxt_close_nic(bp, false, false);
-> +		bnxt_close_nic(bp, irq_re_init, false);
->  
->  	if (hds_config_mod) {
->  		if (tcp_data_split == ETHTOOL_TCP_DATA_SPLIT_ENABLED)
-
-[Severity: High]
-This only covers BNXT_FLAG_AGG_RINGS going from clear to set. What
-happens in the other direction?
-
-Turning off LRO/GRO with JUMBO and HDS already off leaves irq_re_init
-false. So does setting tcp-data-split back to unknown in
-bnxt_set_ringparam() when no other agg ring flag is set. In both
-cases bnxt_close_nic(bp, false, false) keeps the IRQs requested with
-dev_id = bp->bnapi[i] and keeps the NAPIs registered.
-
-On the way back up, bnxt_open_nic(bp, false, false) calls
-bnxt_reserve_rings(bp, false). hwr.rx is halved once agg rings go
-away, so bnxt_need_reserve_rings() returns true. __bnxt_reserve_rings()
-then runs, but the irq_tbl resize is skipped.
-
-On BNXT_NEW_RM devices with no RoCE ULP registered,
-__bnxt_reserve_rings() recomputes ulp_msix from bnxt_get_avail_msix()
-and writes it back:
-
-	resv_msix = hw_resc->resv_irqs - bp->cp_nr_rings;
-	ulp_msix = min_t(int, resv_msix, ulp_msix);
-	bnxt_set_ulp_msix_num(bp, ulp_msix);
-
-Suppose enabling LRO/GRO/HDS earlier shrank bp->cp_nr_rings, which
-is the case this patch is fixing. Then the ULP vector count can grow
-here on the disable path. It can also move whenever the FW returns a
-different resv_irqs.
-
-Next, bnxt_alloc_mem(bp, false) calls bnxt_alloc_cp_rings(). That
-rewrites ring->map_idx = ulp_msix + i with the new offset, but the
-IRQs requested at the old offset stay in place.
-
-Doesn't bnxt_hwrm_ring_alloc() then bind completion rings to vectors
-that were never requested, or to vectors whose handler has a
-different bnapi as dev_id? Without dynamic MSI-X, could the new
-offset plus bp->cp_nr_rings also index past the end of bp->irq_tbl?
-
-On the next close, bnxt_free_irq() walks the shifted indices from
-bnxt_cp_num_to_irq_num(). For slots that overlap, free_irq() gets the
-wrong dev_id, and the original lower slots are skipped. Then
-bnxt_free_mem(bp, true) frees bp->bnapi while those handlers are
-still registered.
-
-There is a separate issue at this commit. If the FW grants fewer
-rings, __bnxt_reserve_rings() can still shrink the tx/rx/cp rings on
-the disable path with irq_re_init false. That is the same leak this
-patch closes for the enable path.
-
-The later "bnxt_en: Fix ring accounting/validation when rings are
-constrained by FW" patch turns that case into -ENOSPC when bp->bnapi
-is set. That still takes the interface down, though, and it does not
-stop the ULP MSI-X offset from moving.
-
-Should irq_re_init be set whenever the agg ring state changes in
-either direction, in both bnxt_set_features() and
-bnxt_set_ringparam()? Or should __bnxt_reserve_rings() leave the ULP
-MSI-X count alone when it is called with irq_re_init false?
+> +	if (bp->bnapi && (rx_rings < req_rx_rings ||
+> +			  hwr.tx < req_tx_rings)) {
+> +		netdev_err(bp->dev, "Unexpected ring shrinkage %d/%d RX/TX to %d/%d\n",
+> +			   req_rx_rings, req_tx_rings, rx_rings, hwr.tx);
+> +		rc = -ENOSPC;
+> +		goto reserve_rings_exit;
+> +	}
 
 [ ... ]
 
-> @@ -891,7 +897,7 @@ static int bnxt_set_ringparam(struct net_device *dev,
->  	bnxt_set_ring_params(bp);
+>  	bp->tx_nr_rings = hwr.tx;
+> +	bp->rx_nr_rings = rx_rings;
+> +	bp->cp_nr_rings = hwr.cp;
 >  
->  	if (netif_running(dev)) {
-> -		rc = bnxt_open_nic(bp, false, false);
-> +		rc = bnxt_open_nic(bp, irq_re_init, false);
+> +	if (!bp->bnapi)
+> +		bnxt_adj_rings(bp);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but there seems to be another
-way to leave NAPIs and IRQs registered against freed bnapi memory when
-irq_re_init is false.
+bnxt_adj_rings() can now shrink bp->cp_nr_rings below the number of
+IRQs FW reserved, and the leftover rings intentionally stay in
+bp->hw_resc. Can that let the ULP MSI-X count change on a later
+reservation that does not rebuild bp->irq_tbl?
 
-One example is a ring size change here that does not newly enable HDS. In
-that case __bnxt_close_nic() skips bnxt_free_irq() and bnxt_del_napi(),
-and bnxt_free_mem(bp, false) keeps bp->bnapi. The NAPIs stay on
-dev->napi_list and the IRQs stay requested with dev_id = bp->bnapi[i].
+Take a RoCE-capable BNXT_NEW_RM device with the RDMA ULP not
+registered, num_tc = 2, combined channels, and 4 RX and 8 TX rings
+requested. On an irq_re_init open, ulp_msix is computed at the top
+of __bnxt_reserve_rings() from the untrimmed bp->cp_nr_rings. If FW
+grants only 5 TX rings, bnxt_adj_rings() trims to 2 RX, 4 TX and
+bp->cp_nr_rings = 2. reserve_rings_exit then stores a ulp_msix based
+on the old cp count (6 with 10 function IRQs). bnxt_reserve_rings()
+sizes bp->total_irqs and bp->irq_tbl as 2 + 6, with the NIC IRQs
+requested on irq_tbl[6..7].
 
-If bnxt_alloc_mem(bp, false) then fails in __bnxt_open_nic() (for example
-with ENOMEM from a ring or page_pool allocation), its error label frees
-bnapi no matter what irq_re_init is:
+A later non-irq_re_init reopen, from bnxt_change_mac_addr(),
+bnxt_set_rxfh(), bnxt_set_rxnfc(), bnxt_queue_remap() and others,
+calls bnxt_reserve_rings(bp, false). Because the leftover rings are
+still reserved, bnxt_need_reserve_rings() returns true and we come
+back here. This time bnxt_get_avail_msix() runs against the reduced
+bp->cp_nr_rings, so ulp_msix becomes 8, and reserve_rings_exit writes
+that to edev->ulp_num_msix_vec. bp->irq_tbl is not resized and no
+IRQs are re-requested on this path.
 
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_alloc_mem() {
-    ...
-alloc_mem_err:
-	bnxt_free_mem(bp, true);
-	return rc;
-}
+bnxt_alloc_mem(bp, false) then calls bnxt_alloc_cp_rings(), which sets
+ring->map_idx = ulp_msix + i, so 8 and 9. Without dynamic MSI-X,
+bp->irq_tbl only has 8 entries, so bnxt_disable_int_sync(),
+bnxt_tph_update() and bnxt_free_irq() access past the end of it.
 
-That call does kfree(bp->bnapi) and sets bp->bnapi = NULL.
-__bnxt_open_nic() then jumps to open_err_free_mem, which skips
-bnxt_del_napi():
+Even with dynamic MSI-X, a later irq_re_init close has
+bnxt_free_irq() check irq_tbl[8..9]. It finds requested == 0 and
+never calls free_irq() for the handlers on irq_tbl[6..7]. Those
+handlers still use bp->bnapi[i] as dev_id, and bnxt_free_mem(bp,
+true) frees bp->bnapi. Wouldn't the next interrupt then touch freed
+memory in bnxt_msix()? bnxt_fill_msix_vecs() would also hand vectors
+6 and 7, which the NIC still owns, to the RDMA driver.
 
-open_err_irq:
-	bnxt_del_napi(bp);
+There is a second case through the new error paths. With
+pci_msix_can_alloc_dyn() and irq_re_init, bnxt_hwrm_reserve_rings()
+may already have raised hw_resc->resv_irqs when a later check such as
+bnxt_rings_ok() fails. reserve_rings_exit then derives ulp_msix from
+the new resv_irqs, but bnxt_reserve_rings() skips bnxt_change_msix()
+because rc != 0. bnxt_fill_msix_vecs() can then read vectors beyond
+bp->total_irqs.
 
-open_err_free_mem:
-	bnxt_free_skbs(bp);
-	bnxt_free_irq(bp);
-	bnxt_free_mem(bp, true);
-	return rc;
+The next patch does not seem to address either case. Should ulp_msix
+only be updated here when the IRQ table is actually being rebuilt?
+How do you want to keep edev->ulp_num_msix_vec consistent with
+bp->irq_tbl and the map_idx values already in use?
 
-bnxt_free_irq() also returns early here:
+[ ... ]
 
-	if (!bp->irq_tbl || !bp->bnapi)
-		return;
+> -	if (old_rx_rings != bp->hw_resc.resv_rx_rings &&
+> +	if ((old_rx_rings != bp->hw_resc.resv_rx_rings ||
+> +	     req_rx_rings != bp->rx_nr_rings) &&
+>  	    !netif_is_rxfh_configured(bp->dev))
+>  		bnxt_set_dflt_rss_indir_tbl(bp, NULL);
 
-The cleanup that follows can't fix this either:
+[Severity: Medium]
+In combined mode, bnxt_adj_rings() can now clamp bp->rx_nr_rings
+below the number of RX rings FW actually reserved, while the extra
+rings stay in bp->hw_resc.resv_rx_rings. This check rebuilds the
+default table for the clamped count. What rebuilds it when
+bp->rx_nr_rings later grows back to the reserved count?
 
-bnxt_open_nic()->netif_close()->bnxt_close()->bnxt_close_nic(bp, true, true)
+For example, with 4 combined channels and XDP or 2 TCs, if FW grants
+4 RX rings but only 4 or 5 TX rings, bnxt_adj_rings() reduces
+bp->rx_nr_rings to 2 and bp->rss_indir_tbl[] is filled for rings 0
+and 1 only. hw_resc.resv_rx_rings stays at 4 (8 with agg rings).
 
-There, bnxt_del_napi() and bnxt_free_irq() bail out too, because
-bp->bnapi is NULL.
+Suppose the admin later drops the TCs or XDP program, or changes
+channels with ethtool -L so that 4 RX rings fit again.
+bnxt_set_channels() sets bp->rx_nr_rings to 4 and relies on
+__bnxt_reserve_rings() to refresh the default table. If the leftover
+resv_* values already match, bnxt_need_reserve_rings() returns false
+and we return 0 before reaching this check. If the reservation does
+run, old_rx_rings equals hw_resc.resv_rx_rings and req_rx_rings
+equals bp->rx_nr_rings. Either way, bnxt_set_dflt_rss_indir_tbl() is
+skipped.
 
-Does this leave dev->napi_list pointing at napi_structs in freed memory,
-with the MSI-X vectors still requested using a dangling dev_id and
-irq->requested still set?
+Without BNXT_NEW_RM, bnxt_check_rss_tbl_no_rmgr() records
+resv_rx_rings = 4 before bnxt_adj_rings() trims bp->rx_nr_rings, so
+growing back to 4 skips the rebuild there as well.
 
-If so, a later bnxt_open()->bnxt_init_napi()->netif_napi_add_config_locked()
-would add entries to a list whose tail is freed memory.
-free_netdev() would also call netif_napi_del() on freed memory, and
-bnxt_request_irq() would hit vectors that are still requested.
+bnxt_fill_hw_rss_tbl() and bnxt_fill_hw_rss_tbl_p5() would then
+program the stale 2-ring table while 4 RX rings are active, and the
+re-enabled rings would get no RSS traffic. Would it be better to
+track the RX ring count the default table was built for, instead of
+inferring it from resv_rx_rings?
 
-Several callers still pass irq_re_init == false after this patch:
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. It is
+still reachable after this patch and at the end of the series.
 
-- the re_init path in bnxt_set_features() when no agg rings are newly
-  added, such as a TPA toggle on P5+ or a VLAN strip change
-- the bnxt_open_nic(bp, false, false) call in the MAC address change path
-- the RSS/RXFH paths in bnxt_ethtool.c
-- the calls in bnxt_dcb.c and bnxt_vfr.c
+During an irq_re_init open, bp->bnapi is NULL, so the new -ENOSPC shrink
+check does not apply. In that case bp->rx_nr_rings can drop to whatever FW
+granted. Only the default context's bp->rss_indir_tbl[] is rebuilt here.
+What happens to the indirection tables of user-created RSS contexts, and to
+the rxq of user n-tuple filters, which may still point past the new
+rx_nr_rings?
 
-A separate trigger, where bp->cp_nr_rings is updated before the
-bnxt_rings_ok() -ENOMEM check in __bnxt_reserve_rings(), seems to be
-fixed by the later patch "bnxt_en: Fix ring accounting/validation when
-rings are constrained by FW". The bnxt_alloc_mem() and open_err_free_mem
-error path is still unchanged at the end of the series.
+bnxt_alloc_mem() then sizes bp->rx_ring[] for the smaller count. Later,
+__bnxt_open_nic() reprograms every RSS context:
 
-Would it make sense for open_err_free_mem to call bnxt_free_irq() and
-bnxt_del_napi() before bnapi is freed?
+__bnxt_open_nic()
+  bnxt_hwrm_realloc_rss_ctx_vnic()
+    __bnxt_setup_vnic_p5()
+      bnxt_hwrm_vnic_set_rss_p5()
+        bnxt_fill_hw_rss_tbl_p5()
 
-Another option would be for bnxt_alloc_mem() to pass irq_re_init to
-bnxt_free_mem() on its error path.
+bnxt_fill_hw_rss_tbl_p5() uses the stale table entry with no bounds check:
+
+	else if (vnic->flags & BNXT_VNIC_RSSCTX_FLAG)
+		j = ethtool_rxfh_context_indir(vnic->rss_ctx)[i];
+	...
+	rxr = &bp->rx_ring[j];
+
+	ring_id = rxr->rx_ring_struct.fw_ring_id;
+	*ring_tbl++ = cpu_to_le16(ring_id);
+	ring_id = bnxt_cp_ring_for_rx(bp, rxr);
+
+Can this read past the end of bp->rx_ring[]? bnxt_cp_ring_for_rx() would
+then dereference rxr->rx_cpr loaded from out-of-bounds memory, and the
+resulting ring IDs would be sent to FW in HWRM_VNIC_RSS_CFG.
+
+On older chips with RFS, a similar path goes through bnxt_cfg_usr_fltrs()
+into bnxt_hwrm_cfa_ntuple_filter_alloc():
+
+	vnic = &bp->vnic_info[fltr->base.rxq + 1];
+	req->dst_id = cpu_to_le16(vnic->fw_vnic_id);
+
+vnic_info[] has rx_rings + 1 entries. Could this also index past the end
+when a filter's rxq is >= the new rx_nr_rings?
+
+The commit message mentions these issues for non-default RSS contexts and
+n-tuple filters and defers them to a separate patchset. The next patch,
+"bnxt_en: Fix ring accounting/validation when IRQs are constrained", defers
+them as well.
+
+>  
+> +reserve_rings_exit:
+>  	if (!bnxt_ulp_registered(edev) && BNXT_NEW_RM(bp)) {
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210003552.3501459-1-michael.chan%40broadcom.com
