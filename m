@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796976263;
-	b=L/uFJ1THAYK1Yga6Hvp+PiuxBn+vw+hu6XfmRPQiWDt4CgEzzpde1UhKJuVnmKQWfq9w
-	 usi7Z98Uu69XuvfTqkTzIIq7gxrv3woV090nlQVcwF1/LgSsk8rE1AVelCsyWfaGyE0iC
-	 vqVAK2F3K/dUwSEqciohe9nlWanqNS3jzMqmDQbSM9Ns3dKYdmz7nGJuOE4y09gY8Fb5w
-	 rXB5wZfqAtIuo77bcNpc0UbpsqINX2nwgITQvDzC+0vu8KEn99yHjvtdMzfoBrWA7MqD0
-	 lXbhFOGwQ18GP9fykcuWcdeJLu8qiPFNGf3too2qExukpCo3po4/wuyFVTnw2qMwHog==
+	b=QPubvkV/aZqu15gHWh+ZDFZPrRLaC3OG8FyUlS5jf/NTGgu+f5Kymt64vXU1y52r3c+q
+	 aWbRdH2RpG5JAOofgt7rsWFF0m1u9BXqszPODLYLhpNCm8lhz2G+2laJti9P/2Z6Xx/MS
+	 wu5u63+hKgm+kdCAiFxwLoYztGZn9vGKE1AZPqfaEgaCMesQUkN+gX3x2hhtgXKFV/EIx
+	 PbdGVxSbCninQDifHh+Bd8gMBZvs079M9WcyKm0ZP8wb4ccHx9hcz/okS+Xp71WnyGMCR
+	 lHWyOmNsnesvKROkEwAIUBaLbHVputi35OgwgB/S6k23MK8rKUxECGs7AjSI/VqGMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796976263;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=6gBSEZQxlnNLOS6oZVQjOY4LZkt5UUIaolgU6Qe/b2g=;
-	b=shAPk0rwoIOShKZHdnKZuDGF0rz+RlolBYksXDJlgsYG+mlz/MYH/1yETKLiKATTEmLd
-	 qNX8Rs0jgDKHI2zNtPWdZKbB/agDeLdt6ud4ovjnDg0//oC0sX3sxS5+hhlXcf8yd5tt3
-	 E+LWiMqYTRO5zD5AFZJBenSCB9Ss3in5pl8nC7oFYNnzzmd2mQGevKzzWZyUOLpYf0Q3p
-	 u5YiktqUkrsPSWbgks83Zee7oZS2EDCQXZMzu1vTEsRHU8t32aT6HydSWgeHpW+iqQSnE
-	 tnrU8oguH1q0D5Jxj6tNPH8oZ88AOnVa7Yi9q3ocGwzvQGcAjO739dOFg91bBKKY8Mw==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Iwh3An1nTEH707wT/8j3ry1ZtdPWpWJytjUlGzPZB4E=;
+	b=FpZPBKSp3dNMxb++OtlbiLqHu2vab7WMcrKdBSVVQ8vXEAktR2LSPngeZAePxEPSOGFD
+	 cpG4W0m0WVL2uKwCNqSst1nsgmcJjhm3kdjQmaHyCZWCOR3HR87DBA0KdbKSUm5KfTdd4
+	 p1ZThl27VvQhTUrHvY9H4ZpAP6Rnc+zqyvAD44jneQ0+te87D4W3EI8Z7muqVo2cOINBl
+	 Y97PfuM5nmwObR0i4/ZTPg5Qpxwdd3zsjIx2TtA6fzIQBk5ZpTEL3UZ7y/IWuTHJ8tDGm
+	 ntwcrgF5AVjBShYlze9Oo1KS0nkti5uQ/ecq/WmYbnFwW/a6Dg7DGilPhQltowP4l4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=vCrxloRi;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B01Hx/6p";
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64452606A31A;
-	Fri, 11 Dec 2026 08:04:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64452606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CDF606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43CDF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=vCrxloRi
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0BD54A1631;
-	Fri, 11 Dec 2026 09:04:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796976259; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=6gBSEZQxlnNLOS6oZVQjOY4LZkt5UUIaolgU6Qe/b2g=;
-	b=vCrxloRixmrxkIYbtR9nEg2OYuSW1I68+iSgSqjeeG9D7nW6Wp2M10uz+tAibeFlRnhCe/
-	6cd9WwoEu+ZP5Ltn/RiltUxOTTbqDc345RHhV1jFuPvWm5iGEu/DGS1AOmIT0rDJfafV6M
-	chQys1cCm1/fso4FTStpiO+CL8wyLAT68hA83YLPT/TGZpi3bvJzTrwZAEllBUw++7c6+m
-	LrvwlDud5NlyMZs9jXaiMG+Z5bbfYBZN5F9P5VyQ0LnfpLvgb1sAN4L9doGYg9lXtL/Roy
-	OnViTRFwVTQtHyqnZwX/8Otu0k1/WW7xKGtvrYmWs42xFD1ZW0Xbz3ruhQMICg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B01Hx/6p
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so193930b3a.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 00:04:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796976262; x=1797581062; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iwh3An1nTEH707wT/8j3ry1ZtdPWpWJytjUlGzPZB4E=;
+        b=B01Hx/6p2nts8lkqOgBjSZlbH+0+CX2kNhM908wvCJFRTUnboqYgfyCMPWLV83CgZ4
+         3JOWTrJg2ojb7HjJwBHOlXf73qX/rTVEYQbjJTOz0h3h3qLQ4keZgHI60EShZ9fDNGfU
+         w+qhyEzhrOsztMHDVdENYQeULW0PKnGA+gFBiRvzKzNma9EBfJB/g1nbLibfpAXGdFAj
+         dfnJ/c2tjcSCTutZ6fTgsFZrluDL2CQMDJo+kQ7Je1pA4OUFfwBsWuZAtIz+3bW/xQ0V
+         NNSy4Lp8qhttdkib0g66HG6sIzMK//3lBoY2E8V6pteoR2l4CXjrplg3luD4frrlau/L
+         wdVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796976262; x=1797581062;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iwh3An1nTEH707wT/8j3ry1ZtdPWpWJytjUlGzPZB4E=;
+        b=g4xKWX+oEXMW11kseSzTuI8dtDvoSD2mXHvqMSYalAOh76FhN48uMuTcByiTzBuDYK
+         6PajRIVJMQPU7f/GW+0nxGTauTDKkw8UaPuGalmbOyoU7g88thK7XqwNy9vSAUxXaPe0
+         xZWRR5Ao1axGcPje8Uqts/IzNQPi8cV4S3apA+aaaGJ7udC994hoyPxQp+oTZ5mTskHV
+         U3/rb8dda7Z/QfDzKzHY4Wi2mot6YbE33ouoiwSwmfHG0cBuWMC4lBp0Svw0Wdpp0jUg
+         SUn+TRfJmJIGGVKbFqj9YVDqUQOSamSN/W5YKYZp4VabsJf5BviB+CrPhyG9mhkqVMR5
+         YW+A==
+X-Gm-Message-State: AB4q+uHbu1Vkx3XP9djJPIuJHY79Vu2AJV+N2bhmIJcvZyEOIP+pA9Xc
+	H5VkkQa0nYXUBK4kFRyJcsaRJWhrxov87bQ53IE375fbL8ukOZvo44v62VRGQg==
+X-Gm-Gg: AZFdTZc86r5cIyLv9JIAy/OW+/m3ZB7bQyQg6GR5Nzr/1z+lX5s6xLwDo9yvsdD1cFH
+	19cXkPWoPwUtAW970U2xO+7uXCunDMTO6aZDOamZ27F1xBXzlCKg0NmhIDnKqCTe/Zbf+AA4tWT
+	m/3drE8eI1NQd/L2dC4/6vnmuZfDhN8tmgEv3gUvQEfpgrMRL00Kw8bRqB6V6vajC1b22+Po/dy
+	3K7Y/IZ/vArH0VVX835pF05G2tg58vtRGlrqVmcN9K3XJjeS73gSwEX+aPxO7ozH99GbWJFBzNE
+	dLzh1rl0LsBsskVz8SWnTc7qS3q6QafXmZZk+cUF0G1b2F/nUNyjZskR/jZV0fCTzwJReh/sffN
+	VW4smmMPF/D8rEmllDmA7oWKnv3PvaW79m7Xx08DQFVkvCk+6TzYvXa4765dc4djvoN9kCpPRNE
+	1uMFiiMpFb6nOyMGBqBvLmJ+vaeMluyTTxltv/TLeBleImtU9j+kj9wlZLp+dzt8bkN1eHPZ0gD
+	ES4r3iccGXFoV+33aFHeXRCK6zoTCtkaYlmDS6T0Wuz/K7uSPAMAxopNrARFpbegYKqOgjRlLwk
+	RBpuwg00f2705dSzSJn9S211exaFLGNLZ8IkB5iB8hKdYq6UANJbCY6l
+X-Received: by 2002:a05:6a00:10d5:b0:8e2:1452:25f5 with SMTP id d2e1a72fcca58-8e7c6af835cmr1977816b3a.11.1796976262303;
+        Fri, 11 Dec 2026 00:04:22 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2456657sm1144547b3a.33.2026.12.11.00.04.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 00:04:21 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Vikas Gupta <vikas.gupta@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jian Shen <shenjian15@huawei.com>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
+	Bhargava Marreddy <bhargava.marreddy@broadcom.com>,
+	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net 0/2] net: linearize TX SKB if the fragments exceed the drivers' max
+Date: Fri, 11 Dec 2026 16:03:52 +0800
+Message-ID: <20261211080403.1140438-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,77 +104,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:04:16 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Tristram.Ha@microchip.com
-Cc: Thangaraj Samynathan <Thangaraj.S@microchip.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Oleksij Rempel <o.rempel@pengutronix.de>,
- UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: usb: lan78xx: Skip VLAN table programming when
- fixed link is used
-In-Reply-To: <20261211025146.12851-1-Tristram.Ha@microchip.com>
-References: <20261211025146.12851-1-Tristram.Ha@microchip.com>
-Message-ID: <e9432012950127c8e2faaf0a3d6168ba@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi Tristram
+Two bugs caused by unchecked TX SKB fragments were found by an LLM.
+They only appear when CONFIG_MAX_SKB_FRAGS is manually raised above
+each driver's limit, so they are easy to miss.
 
-On 11.12.2026 03:51, Tristram.Ha@microchip.com wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
-> 
-> The driver needs to program the VLAN and multicast hash tables 
-> everytime
-> the link is up after a link change.  However doing that takes a long 
-> time
-> like up to 400 ms and will impact other driver operation when the 
-> device
-> is connected to a switch and just acts as a conduit.  As that setup 
-> does
-> not involve a PHY these programmings can be skipped.
+Not tested as I do not own these devices.
 
-What operation is impacted? With a fixed link this only runs on open and
-resume?
+David Yang (2):
+  bng_en: Linearize TX SKB if the fragments exceed the max
+  net: hix5hd2_gmac: linearize TX SKB if the fragments exceed the max
 
-> [...]
+ .../net/ethernet/broadcom/bnge/bnge_txrx.c    | 13 +++++++---
+ drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 25 +++++++++++--------
+ 2 files changed, 24 insertions(+), 14 deletions(-)
 
-> @@ -2547,6 +2548,16 @@ static void lan78xx_mac_link_up(struct 
-> phylink_config *config,
->  	if (ret < 0)
->  		goto link_up_fail;
-> 
-> +	/* Programming the VLAN table and hash table will take up to 400 ms.
-> +	 * This can affect other driver operation when this device is
-> +	 * connected to a switch and just acts as a conduit.  As a PHY is not
-> +	 * used the hardware problem fixed by below code likely does not
-> +	 * happen.  Even if it exists it is not likely those functions are
-> +	 * used as the device will be put in promiscuous mode.
-> +	 */
-> +	if (dev->fixed_link)
-> +		goto done;
-> +
->  	/* The RFE clears the VLAN/DA hash filter (VHF) on a link down/up
->  	 * cycle, so reprogram both tables from their shadow copies.
->  	 */
-> @@ -2558,6 +2569,7 @@ static void lan78xx_mac_link_up(struct 
-> phylink_config *config,
->  	if (ret < 0)
->  		goto link_up_fail;
-> 
-> +done:
->  	netif_start_queue(net);
+-- 
+2.53.0
 
-Fixed link isn't always a DSA conduit though. Without promisc you'd lose
-the VLANs after reset_resume. Maybe just check the filter bits in 
-rfe_ctl?
-
-> [...]
-
-Regards
-Nicolai
