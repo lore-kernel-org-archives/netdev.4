@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984869;
-	b=z7PTtGD9d2ZuuGwVWwCJSmHTZ8iG3DgUD734B8Mp48atR/DO9krLp3jIQiqAwShRAqoE
-	 HKIBDqVvRY2RiCiQU97qeqr64ehz716+WnryN09JJ4KvTt0E/7NgyIZS31zJiWdRQkp4K
-	 1RWEIZ9fFpl6Py3zOWkVqJooYdcrTGTxbAavbQWsuuqqmMON+mTdj5oXID06MzVNA8qMF
-	 o8uXeTS4nSVPgtP4WhhsX9xdOqbT6yXz72LU7tW7nkDY2aoodM73u3zJPvT8cd6XOyjS0
-	 RvIYMHpTRP6wogZd/r8av8et9vWfrgQFpQ60WP8LEIZlA67JR6IxXLhaI/NN1EVZnzQ==
+	t=1796984871;
+	b=gBl/W+pDUnAp7D/NWO0n5b5JpPSJVWlgwZyrkOLgQPZBUuEUBJJn/V9CFUvhkKVKvo2k
+	 IcDQ+8IY1WZ5vk6Ifm2Yrttct+NknwIjPjARQmpG8ivlNfhyRag7v893FrWozCy7vXIML
+	 8meUdGaibGKEQSVFdTSqLtQrT7APYhJTsUF86bsHyrCYSiXMBSZwlZQI5rsf2yZ41E29d
+	 cjqQiMZw01G213AyiWnHXnZVXmIbBGWOxd2HiwXzSyCAA6vqERQ9/tPtkrcb/5cKH/8lM
+	 /rGNR92uqYVnEecrOhuTnYLDeVg2z3BVv4qqopE4nT88DAVKXg2DiTcc3iZOffUyASA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984871;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=5bA2dLmzqgo3bDop9DwrX5y7CzbVAF3y/Ym4vkMUybI=;
-	b=u1KnhpyU3xhgJoWSJkm4uhybaQrcedubTmkIT9SBbhWESqoOYjV5pI2XvSCiBuKQ2F2K
-	 4E8qax4FHUfDOyqxNICuFW+WrP+eSlw8ZIDf1naYIl6s7VdJ8wyFZZciZ1g62UJepZ0Uq
-	 b9GgZg4J4Ki9NR26Ab6/cTkwXTjhn4A6+riB4jVI13O6w+P4AW0WajItxN8Zdi4v6Ee7K
-	 NoFg0lxS0v3aQr99MPeNPDKuUzh3v0geZEZhzr40cwnRnhhaSw/SQALycAM79jIqNWEpn
-	 uZNtP09ZH/bkzGwGd8yCnJwH1llrfveoougQXXiewSu+0mN+6RpL9acE8cYLJ4ozxfg==
+	bh=E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=;
+	b=EfCMTJJYTE8LAZleZ2xczHG5vBn0DwyE/7NEbAmyzibBQuF/opdLwxeygX2p+asUPrqm
+	 BdCwM9HnB0qfh+YoLrL2xD+ZZXM9Nq1sRRDLXNMxhw/WzTism4qmTmFnugt/XGsHRI1CR
+	 64Xya/GlS8B4k8h9BlWDkw7KF03DgITYe0Fcno+nLvUAf2OSNnqSxHlNzF1d3uO/MKH42
+	 nDtZdT0AeG9BZB7I2sWBJxofIOFdLgc48++A/kpQGXUDXC7/vEUkiJUiYcF/qpJWA1oGf
+	 mTLUwKorCJ/IsSw8mxiN2is9vjbK3ZvFioDBmETSNi+0TYgDI7xN9V0e6mn1HhM7K3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mZJGlPQe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N17fwYmj;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=krHWvJg2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H+tlkRrf;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440FC606A334
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440FC606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21383606A32F
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21383606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mZJGlPQe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N17fwYmj
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pFPu074272
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=krHWvJg2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H+tlkRrf
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pp9v904673
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5bA2dLmzqgo3bDop9DwrX5y7CzbVAF3y/Ym4vkMUybI=; b=mZJGlPQe8g/S1GKp
-	QxUtiglmRqxc6kloVrmKxwzEOg6/SWHQiVRE6Ui1BcRHDJQ+WTNgbmaR8QUKe8dS
-	AXONDodO/f8OWd0D2Gk7xCLKjHfB0sTP31ZmJ1mRqmmeSlSLnAsf+Hx0wKccbqYr
-	uSnz8bl3aPK3NU6sNxDFGy99mXBCdegOO1GuuW9JARKTY6XMBBsjUb5/0luZyzsB
-	nO/EarL/FTmg8lt/IXQZva8OumVMq62V5jENH7HX+zvLUfuwtxMnLwyxuSi/96Bz
-	gu3jnt5HPkAHRF64bQIizoGHHGl9DmzpToRAieAe+bIc1PExWqPdMFu5iNdQWrpR
-	CNcaeQ==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt90w6d-1
+	E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=; b=krHWvJg2Z86VVLjL
+	ftfa0cl84MOcfTXDihYtVzJYLFZxq2Q8vXXcY8R0+v77EbvcVX/1rBTzCxZ1bsOJ
+	idTtwCt+VdNVGdUUMEaLB4RlnCPMA1mAAR//+wL99oARXtlERuYWu5/1UC13qzZm
+	OiqVqbn1DY7nkC/mwzpwjji5nw6qQ9ncRIvqI3TLjBOBQCNa5YAAwsAq4Fqo92Vk
+	EPDYjr0KejnxBUSmdkffY4PlBDAJZnpxk+Semrry/VE4rEQAAi45rgujDi/xwgHC
+	5OtsACW2wHdTgc91yBHKe9n6V23RniCwwcUJL+5nrOMr0vpLxtNR5MzATvYce16c
+	qj8LiQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bpa0ut-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:48 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921dd972129so8415816d6.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:27:48 -0800 (PST)
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 10:27:49 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e498d47efso11952061cf.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:27:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796984867; x=1797589667; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796984869; x=1797589669; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5bA2dLmzqgo3bDop9DwrX5y7CzbVAF3y/Ym4vkMUybI=;
-        b=N17fwYmjIZmttyCYBFLvGKaztWOgxlkYWuJeeoqVw+270ejInP7koe5tIXBT435++J
-         bwj5PseoCS/ihV/6FhopPHdEbBgmo0d92UNlej/ugPr1NbMJuhyBkVNhIfDIfYERTFS4
-         KQhUSQIQCm1EixxMzbEYef/Re6pGKPrMWj9bkzmuLLFKccGY6oOADJIZferjNuz3xrC6
-         kMml1phnBwmWCpK1ncUnWzLdGVVY6vhK3OVg1QAfdvE/gB2xP0CzWnXgCPIV7B0EK/U6
-         BaS4SSl0Oe8EzdSE1YZBbSAIFV8g2dtyTPdt3ICBALLQaXKbYMufMmSL7dMjijYz/vuQ
-         o8oA==
+        bh=E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=;
+        b=H+tlkRrfHHxjgMzMEGLV0h3WEcAT9GFE0fOcVcskl/bKpF2ye+Dv7N4AI5cEpHH/Hc
+         mluctekoUZwMuvJQBJJUm8j2eNjgEFuapG7f1eu2ThW4xaKPdf8qbFe2LtTGKguJ7rPP
+         bURZV9qV3pSZ0w947fSq3QLH+huuP8A44oq9laq6JIcpc8E8jTkbpHiefpZm2M/vOZy6
+         gl61Mf4W1dCsicISGSwmyyZ4Nn0l8te0zRvTH6VKwJ0DsRYQ8xFvM9vSAz//ccJMVT/t
+         H4xCTJsiTnuNR7UEO9JxWygmPnmE40ZJ2aBbwFffQq3MNXGem1uZqiXPUH1HpwC40+1c
+         to4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796984867; x=1797589667;
+        d=1e100.net; s=20260707; t=1796984869; x=1797589669;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5bA2dLmzqgo3bDop9DwrX5y7CzbVAF3y/Ym4vkMUybI=;
-        b=JCl5UubGjJxHfM/0KGVhQx9BYSZOfN2P+mn9CH/n+mWpl2SUU3QIOWT0Kuy5DMPaJa
-         LITkKIdKcebdbbsouhbAwRCY4LapsFskg8g/NOUL0oi3ShynP2ITyUMC0JcPCCGtnjPU
-         xBJGEwngAnS9nAvAuOXwWEP1drMJnrUw/WTpqfBWRGmYBjplWg7DH/e4MNXNKGHq+DDm
-         pDeMKivPBAsBI60faVynRnSOyhGM5IfQp2amztocyt85LMcH4nFHszDhs0763QAQtFnR
-         AI2KF8d3rMAWNfECxZjeLFjmj2KrJ5IYcmQqvTT70LpwGONwczjRd9Zg5jxDc5mC774M
-         cwEQ==
-X-Gm-Message-State: APuU4Z+hBchwHGh0KfdxaYY9UQe7d8wbEdjqpEE88KM0NM04PmjspkT+
-	m0POU/+dUzreQvLNrsLB22FlZlGgH0rPY3kmfrKA4TS3M1rXGaHRPLczbJTGTdQjlt46Z4z+wlD
-	H7WGlEGBFo4ycPdGpI9qRuK/G3HYcLR7B6MWAsljgJGvpAJuwpfeZIvwaKVo=
-X-Gm-Gg: AZFdTZdlKq4AyPylnhxj+2PS1sXlwuYFTc+k34ucoPU7zCYA4e6VPBFmvewAyRpr/nE
-	qyKWb9se/Yc5lmVtPCPDKGU3enq/xKFaP1fGn2JQphWqdT8JJTsqO3F6sT5bBkqqMYzM2ZbKBJD
-	ZDcLPB3/b/6/wcK0kou+FsrwiP3Al5y5gx7c82i5mj5nalxV0XlgjqCqTZs00Ui3RccjkaR4TEb
-	DIZYdyjMFD/S+RirvCdtHowo7uUJtmfm97RRShsLAGsmTRTMXmbY1j5ZL0zwpIi0O1II6R+GRVB
-	42untcWz96K4QJXRWEuxdoM+5wrELIBLEY7Zcqm7UTNVC3oHKCbsVdb/Pmhp4wD+KPFXRz4J2ca
-	FGq91GC04HIymJmHDLHbG7IVKajHC68WUqPxr483a1+RANkVMSPIM6pJXKncJTbQ=
-X-Received: by 2002:ac8:5a54:0:b0:55a:5056:d3c1 with SMTP id d75a77b69052e-55e990ee94dmr42050421cf.13.1796984867431;
-        Fri, 11 Dec 2026 02:27:47 -0800 (PST)
-X-Received: by 2002:ac8:5a54:0:b0:55a:5056:d3c1 with SMTP id d75a77b69052e-55e990ee94dmr42049901cf.13.1796984866820;
-        Fri, 11 Dec 2026 02:27:46 -0800 (PST)
+        bh=E6J5GaCfnfNL3DiEFl5E80256BULD27BWFWWhcSlsIA=;
+        b=E0hbWiqpjtGayAL+7AI6z/aSo44OoOl3PirFivh7ALFoimKcmw7pBiHnTdoIR3QnLG
+         horB6WjneC1/h9gt2ZA7v+Pf4KN/LLGfP9Wt5Z8Ey5xhHzhCzMOxagLmoTD7eA2iVrXs
+         +8qy+rPqDy0UXxg5YCSk9Mto6KjGYlEAmfuFsSLtk7m5JC2p2qaOBI0zlegF2rIi64DR
+         MFrnAjx5Kjyxn9lay+KoH6IDPTPMSOkHCoTv+LU+xIm8dz3Pj34XcXByEhT020dBTbOF
+         8/wUUzND7/D4ubZlpx5n4IxptlFmKNz3M99XjEZ3ajkaq2jaK4a0hPK3ePVm2JjDr0jo
+         YtYA==
+X-Gm-Message-State: APuU4Z+I0BPbuqu5rEHliK7MxbTFYkHbvI2dmfDYZTXQbT39wbKqSHZ3
+	ZYmhhLo8ZCH2MxghdVEQ+hsXDPTVjjO4tb/Pv4jojfxqYO6rDppVZMeMV4mPoVePXw6/t0t0EF9
+	nxNN5pupGcZL4cIaooLWiAR0H64khRMo4O/rtp1m4gawot3XtsmCQhwqURqo=
+X-Gm-Gg: AZFdTZdGo/RMx451X4Tg6Wq3Jyev7QowEqz/EX0cAsnPpJ9WmLEOHKbbLTM9CMX6rRs
+	EQleRSDkxSrkojkLaiU55hbUJIG0kzKiNk2WrMkE+zam7oKvfF1TIAClHsPdN/BhVr3HN4B35zg
+	mMkI2wXPb/P8p1LNXvdt6feoUm3I7La0Yq0RmCk/MRx8LP2OCIn2kw2XpkcMXSrGyBDLzqxUhYE
+	SWxk3CuDMPjnz2z3YnequGuUS+TP6vtmbeNSbLND5Di9jlAiDTtbIH8aHoAbZH7MWBU+/ChCxom
+	Nlehh3TDVfh3w2b1IJmTBo36/B3E6z6R3KTWWtrq35Ma54FNQzYp+0lq4YPWHf8yPJnDIpT/bJG
+	+wrZbELjEh2tQt73LocUWBRiCT1nSwDCdSOu2Bk2nNwNzOvIrBxCHQfFZhyMSPVo=
+X-Received: by 2002:a05:622a:3c8:b0:54b:e2e4:247b with SMTP id d75a77b69052e-55e990ee26cmr38030551cf.59.1796984868970;
+        Fri, 11 Dec 2026 02:27:48 -0800 (PST)
+X-Received: by 2002:a05:622a:3c8:b0:54b:e2e4:247b with SMTP id d75a77b69052e-55e990ee26cmr38030321cf.59.1796984868418;
+        Fri, 11 Dec 2026 02:27:48 -0800 (PST)
 Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm4852293f8f.28.2026.12.11.02.27.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774f7dsm38422185e9.3.2026.12.11.02.27.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:27:45 -0800 (PST)
+        Fri, 11 Dec 2026 02:27:47 -0800 (PST)
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:27:28 +0100
-Subject: [PATCH net-next v15 4/5] net: xdp: add __xdp_return_buff() helper
+Date: Fri, 11 Dec 2026 11:27:29 +0100
+Subject: [PATCH net-next v15 5/5] net: stmmac: rework stmmac_rx to support
+ XDP rx multi-buff
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,7 +116,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-stmmac-rx-mb-v15-4-ab1c157583c7@oss.qualcomm.com>
+Message-Id: <20261211-stmmac-rx-mb-v15-5-ab1c157583c7@oss.qualcomm.com>
 References: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com>
 In-Reply-To: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
@@ -144,105 +145,521 @@ To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
         Russell King <linux@armlinux.org.uk>,
         Willem de Bruijn <willemb@google.com>
 Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        bpf@vger.kernel.org,
+        bpf@vger.kernel.org, Nicolai Buchwitz <nb@tipi-net.de>,
         Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfXxyVjeNwb14dv
- kmbP16K0nmtvgIi965Zo3FnqIjHW19sXXGAXazdgzP4Py3YHRj87gPF5gZWkBigWzt1qcoNKE45
- HIsfOqvavVna95kA+InkoLhVCE8ddiQ=
-X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1bd024 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfXyaBex1DhvXtj
+ JXWP+M50muy7vRDtGk0rhgYzyGsLkpq3ASiBjOECfhVZqQTEBQat/1xEriT/f8+R8F8OC46DHNX
+ OT7G+ebn6KbEv3VcIdkjbpFgZvlIr3Q=
+X-Proofpoint-GUID: SLJpEFxSN846XkqTFVFf35oudHW7WBj6
+X-Proofpoint-ORIG-GUID: SLJpEFxSN846XkqTFVFf35oudHW7WBj6
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bd025 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=EPvaxb3vtNQ3FCvCQEgA:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22
-X-Proofpoint-GUID: DxHD583o-1fg2hsH3hIjF8mCEWU7Of0K
-X-Proofpoint-ORIG-GUID: DxHD583o-1fg2hsH3hIjF8mCEWU7Of0K
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX1zt6z3mPP3ke
- TdYFI3hp5mF7rHjZ8lRV6chmDnqcYqzgS+KAVhFPlYluMVDGnHXAZYO5+IaU5LrPjw40ZOmz6ml
- SUWbjSxlGQeX1qXOToD/DisvAfvmEA02K+ceynx8ckVZjRbWwa+0SBv4qrUjUwDTiHZbhMu0dzb
- +U+O6XPxl94rwwkudNpjeMTbR6bazP4Fk9ijN9CzAGI0Pnpbjz2Lyv1pOzjp4FeLuo28b6iEsGE
- bpe3GodIgPnERH5osw8ab1y81UjWdXcZQfqAkwyf1iNSy6XDunoFmRAd3aHUpqKLABXTNJ7q5Cj
- Ar2ahrUox87lVkYw6OTpvXbPbcPWc8XJskboyGxAjWqWtdrC00xKzDZ+p2cnmRUNRcD98UP+XTV
- V1beIvF2HZBOyAkscJkZRQcQnTC9rhGPNYDWCSXs27ISg/XfRqq7t+U79jMMFrIdlu72jajXEQA
- ZrcNAwrSmUgtG//ap8g==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=9IGiY34rRMO-I1hHmVYA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MSBTYWx0ZWRfX+LHluPvgTZcP
+ AQHNx3CkaRKUbbFOU5pHcOuOebVJzPUC51hDei5Z897/D/HAGPYNTF72hFTHc5UX/8KBNkWdS5J
+ 6rGnMTJA59cQuQSO51ZKlghGTnTnNVRbqrlgN0M/XSe5UM6lV3d/OhN4AZaf66QSsJ1v7JJXG1F
+ tGU3bVlb7YRjJL+z4MSZHt2/lqmIrNmqKhCoQ0Uy9eYOdovrf8+i/8UoJhFQYSlWELyuwckpE9+
+ RHmUVbQooU87GohrnxysRRlmZFC8KE8saW23dv1NHXuIF9XwnyQfjytuboc3QtaUAjH1Cwy7ZzI
+ z7MvhhlvCPdS1auloHHEwaWh06n1dltiW3cCy8FvMDl7JlYC4JydGAIRbCPT15miBQB044eccsV
+ 1rRSJopPAz8sLKSUEpVBlm6L3WUgH+WInTEkVg2lF6Wo4lKAYZLKurffOsygd59M7q6CkzhjlfV
+ Y+INZbUL6iCCxeY5Ceg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
- priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110041
 
-xdp_return_buff() always releases the fragments and the head with
-napi_direct = true, which is only valid when the caller runs in the NAPI
-context that owns the page pool. Drivers also need to release an
-xdp_buff while tearing down or resetting a queue, where NAPI is not
-running and direct recycling must be disabled.
+An earlier commit dropped frames split across multiple descriptors, or
+using a second buffer, while XDP was enabled. This prevented the
+per-descriptor XDP path from re-parsing frame tails and from applying FCS
+handling to truncated buffers.
 
-Split the implementation into __xdp_return_buff(), which takes the
-napi_direct argument and is exported for drivers, and keep
-xdp_return_buff() as an inline wrapper that passes true, preserving the
-behavior of the existing callers.
+Rework stmmac_rx() to accumulate all the descriptors that make up a frame
+in an xdp_buff, so the XDP program runs on the full (possibly fragmented)
+packet instead of just the first buffer. Frames split across descriptors
+or buffers are now passed to programs loaded with BPF_F_XDP_HAS_FRAGS;
+programs without that capability continue to drop fragmented frames. When
+the frame is not consumed by the program, assemble the skb from the head
+buffer and the collected fragments with xdp_build_skb_from_buff().
 
-This lets stmmac use the common helper with napi_direct = false on the
-teardown paths.
+Note that XDP still rejects an MTU larger than ETH_DATA_LEN
+(stmmac_xdp_set_prog(), stmmac_change_mtu()) and disables SPH, so an
+ordinary frame fits in a single buffer. This path is therefore exercised
+by frames that do span several descriptors (for example jumbo frames the
+MAC admits through its jumbo-enable bit) and is groundwork for extending
+XDP to jumbo/SPH; it does not enable XDP jumbo support by itself.
 
+For the same reason, NETDEV_XDP_ACT_RX_SG is not advertised yet, so
+userspace does not attempt multi-buffer XDP setups that the MTU and
+program checks above would reject.
+
+To do so, store the in-progress xdp_buff in rx_q->state instead of the
+partially built skb, so the accumulated head and fragments survive a NAPI
+poll boundary (mid-frame dma_own or dirty_rx break). The state is saved
+only while a frame is in progress and cleared once it completes, leaving
+it untouched when the poll does not process anything (e.g. netpoll invoked
+with a zero budget).
+
+In addition:
+- register the xdp_rxq with the fragment allocation size, so
+  bpf_xdp_adjust_tail() can grow the tail of fragmented frames;
+- build the skb with xdp_build_skb_from_buff(), which passes
+  xdp->frame_sz to napi_build_skb(), so skb_shinfo() lands on the same
+  shared_info the fragments were accumulated into. xdp->frame_sz is the
+  page_pool order-N allocation size (PAGE_SIZE << order, with
+  order_base_2() rounding num_pages up), so the head truesize grows from
+  num_pages * PAGE_SIZE: on 4K pages 12K -> 16K for an 8K buffer and
+  20K -> 32K for a 16K buffer. This is more accurate but also affects
+  non-XDP traffic and reduces the effective socket receive buffer for
+  jumbo MTU users;
+- carry the XDP metadata written with bpf_xdp_adjust_meta() into the skb
+  from the accumulated xdp_buff via skb_metadata_set(), preserving the
+  existing linear PASS path behavior and extending it to fragmented frames,
+  so TC/BPF programs can read it through data_meta;
+- attach fragments with xdp_buff_add_frag(), which initializes all the
+  shared_info fields and takes care of the pfmemalloc bit;
+- charge fragments the whole page_pool page size (xdp->frame_sz) as
+  truesize instead of the old dma_buf_sz; with SPH/buf2 most frames carry
+  a fragment, so skb->truesize grows by roughly 1.5x on 4K pages and 2x on
+  64K pages, which reduces the effective socket receive buffer. The new
+  value is more accurate now that a fragment is a full page_pool page, but
+  it is a behavior change;
+- release the buffers collected in the xdp_buff with __xdp_return_buff()
+  when a frame is dropped on RX errors, instead of relying on
+  dev_kfree_skb() recycling the skb frags; the latter no longer applies
+  now that the head and fragments live in an xdp_buff rather than a
+  partially built skb;
+- drop the whole frame when it would exceed MAX_SKB_FRAGS, where the
+  previous skb_add_rx_frag() calls were unbounded;
+- strip the Ethernet FCS from the accumulated xdp_buff with the common
+  xdp_buff_shrink_tail() helper for both linear and fragmented frames,
+  instead of trimming the skb or the first descriptor length.
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 ---
- include/net/xdp.h | 7 ++++++-
- net/core/xdp.c    | 9 +++++----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h      |   3 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 230 ++++++++++------------
+ 2 files changed, 108 insertions(+), 125 deletions(-)
 
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index 02289028044c..f0946500c487 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -457,7 +457,12 @@ void __xdp_return(netmem_ref netmem, enum xdp_mem_type mem_type,
- 		  bool napi_direct, struct xdp_buff *xdp);
- void xdp_return_frame(struct xdp_frame *xdpf);
- void xdp_return_frame_rx_napi(struct xdp_frame *xdpf);
--void xdp_return_buff(struct xdp_buff *xdp);
-+void __xdp_return_buff(struct xdp_buff *xdp, bool napi_direct);
-+static inline void xdp_return_buff(struct xdp_buff *xdp)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+index fa9ef4212982..d77e442249ab 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -133,7 +133,8 @@ struct stmmac_rx_queue {
+ 	dma_addr_t dma_rx_phy;
+ 	unsigned int state_saved;
+ 	struct {
+-		struct sk_buff *skb;
++		struct xdp_buff xdp;
++		unsigned int n_descs;
+ 		unsigned int len;
+ 		unsigned int error;
+ 	} state;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 69eb78a7fcc7..d6c9bfa25338 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -2197,8 +2197,10 @@ static void __free_dma_rx_desc_resources(struct stmmac_priv *priv,
+ 	else
+ 		dma_free_rx_skbufs(priv, dma_conf, queue);
+ 
+-	dev_kfree_skb_any(rx_q->state.skb);
+-	rx_q->state.skb = NULL;
++	if (rx_q->state.n_descs && !rx_q->xsk_pool) {
++		__xdp_return_buff(&rx_q->state.xdp, false);
++		rx_q->state.n_descs = 0;
++	}
+ 	rx_q->state_saved = false;
+ 	rx_q->buf_alloc_num = 0;
+ 	rx_q->xsk_pool = NULL;
+@@ -2318,10 +2320,6 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
+ 			 SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+ 	num_pages = DIV_ROUND_UP(dma_buf_sz_pad, PAGE_SIZE);
+ 
+-	rx_q->queue_index = queue;
+-	rx_q->priv_data = priv;
+-	rx_q->napi_skb_frag_size = num_pages * PAGE_SIZE;
+-
+ 	pp_params.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV;
+ 	pp_params.pool_size = dma_conf->dma_rx_size;
+ 	pp_params.order = order_base_2(num_pages);
+@@ -2353,6 +2351,10 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
+ 		goto err_free_buf_pool;
+ 	}
+ 
++	rx_q->queue_index = queue;
++	rx_q->priv_data = priv;
++	rx_q->napi_skb_frag_size = PAGE_SIZE << pp_params.order;
++
+ 	if (priv->extend_desc)
+ 		rx_q->dma_erx = addr;
+ 	else
+@@ -2364,7 +2366,8 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
+ 	else
+ 		napi_id = ch->rx_napi.napi_id;
+ 
+-	ret = xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
++	ret = __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
++				 rx_q->napi_skb_frag_size);
+ 	if (ret) {
+ 		netdev_err(priv->dev, "Failed to register xdp rxq info\n");
+ 		goto err_free_dma;
+@@ -5546,8 +5549,8 @@ static int __stmmac_xdp_run_prog(struct stmmac_priv *priv,
+ static struct sk_buff *stmmac_xdp_run_prog(struct stmmac_priv *priv,
+ 					   struct xdp_buff *xdp)
+ {
++	int res = STMMAC_XDP_CONSUMED;
+ 	struct bpf_prog *prog;
+-	int res;
+ 
+ 	prog = READ_ONCE(priv->xdp_prog);
+ 	if (!prog) {
+@@ -5555,7 +5558,8 @@ static struct sk_buff *stmmac_xdp_run_prog(struct stmmac_priv *priv,
+ 		goto out;
+ 	}
+ 
+-	res = __stmmac_xdp_run_prog(priv, prog, xdp);
++	if (likely(!xdp_buff_has_frags(xdp) || prog->aux->xdp_has_frags))
++		res = __stmmac_xdp_run_prog(priv, prog, xdp);
+ out:
+ 	return ERR_PTR(-res);
+ }
+@@ -5885,6 +5889,25 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 	return failure ? limit : (int)count;
+ }
+ 
++static bool stmmac_build_xdp_frags(struct stmmac_priv *priv,
++				   struct stmmac_rx_queue *rx_q,
++				   unsigned int len, struct page *page,
++				   unsigned int offset,
++				   enum dma_data_direction dma_dir,
++				   struct xdp_buff *xdp)
 +{
-+	__xdp_return_buff(xdp, true);
++	dma_addr_t dma_addr = page_pool_get_dma_addr(page) + offset;
++
++	dma_sync_single_for_cpu(priv->device, dma_addr, len, dma_dir);
++	if (!xdp_buff_add_frag(xdp, page_to_netmem(page), offset, len,
++			       xdp->frame_sz)) {
++		page_pool_put_full_page(rx_q->page_pool, page, true);
++		return false;
++	}
++
++	return true;
 +}
 +
- void xdp_return_frame_bulk(struct xdp_frame *xdpf,
- 			   struct xdp_frame_bulk *bq);
+ /**
+  * stmmac_rx - manage the receive process
+  * @priv: driver private structure
+@@ -5898,21 +5921,20 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 	u32 rx_errors = 0, rx_dropped = 0, rx_bytes = 0, rx_packets = 0;
+ 	struct stmmac_rxq_stats *rxq_stats = &priv->xstats.rxq_stats[queue];
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
++	unsigned int n_descs = 0, next_entry = rx_q->cur_rx;
+ 	struct stmmac_channel *ch = &priv->channel[queue];
+ 	unsigned int count = 0, error = 0, len = 0;
+-	unsigned int next_entry = rx_q->cur_rx;
+ 	bool in_progress = rx_q->state_saved;
+ 	enum dma_data_direction dma_dir;
+ 	int coe = priv->hw->rx_csum;
+-	unsigned int desc_size;
+-	struct sk_buff *skb = NULL;
+ 	struct stmmac_xdp_buff ctx;
+-	bool fcs_stripped = false;
++	unsigned int desc_size;
+ 	int xdp_status = 0;
+ 	int bufsz;
  
-diff --git a/net/core/xdp.c b/net/core/xdp.c
-index 055931263413..f35ae7e118f5 100644
---- a/net/core/xdp.c
-+++ b/net/core/xdp.c
-@@ -546,7 +546,7 @@ void xdp_return_frag(netmem_ref netmem, const struct xdp_buff *xdp)
- }
- EXPORT_SYMBOL_GPL(xdp_return_frag);
+ 	dma_dir = page_pool_get_dma_dir(rx_q->page_pool);
+-	bufsz = DIV_ROUND_UP(priv->dma_conf.dma_buf_sz, PAGE_SIZE) * PAGE_SIZE;
++	bufsz = rx_q->napi_skb_frag_size;
++	ctx.priv = priv;
  
--void xdp_return_buff(struct xdp_buff *xdp)
-+void __xdp_return_buff(struct xdp_buff *xdp, bool napi_direct)
+ 	if (netif_msg_rx_status(priv)) {
+ 		void *rx_head = stmmac_get_rx_desc(priv, rx_q, 0);
+@@ -5925,11 +5947,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 	}
+ 
+ 	if (rx_q->state_saved) {
+-		skb = rx_q->state.skb;
++		ctx.xdp = rx_q->state.xdp;
+ 		error = rx_q->state.error;
++		n_descs = rx_q->state.n_descs;
+ 		len = rx_q->state.len;
+-		rx_q->state.skb = NULL;
+ 		rx_q->state_saved = false;
++		rx_q->state.n_descs = 0;
+ 	}
+ 
+ 	while (count < limit) {
+@@ -5937,11 +5960,11 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		enum pkt_hash_types hash_type;
+ 		struct stmmac_rx_buffer *buf;
+ 		struct dma_desc *np, *p;
++		struct sk_buff *skb;
+ 		int entry, status;
+ 		u32 hash;
+ 
+ 		if (!in_progress) {
+-			skb = NULL;
+ 			error = 0;
+ 			len = 0;
+ 		}
+@@ -5989,19 +6012,11 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 				rx_errors++;
+ 		}
+ 
+-		/* We do not support SG in XDP mode */
+-		if (unlikely(!error && (status & rx_not_ls) &&
+-			     stmmac_xdp_is_enabled(priv))) {
+-			rx_dropped++;
+-			error = 1;
+-		}
+-
+ 		if (unlikely(error)) {
+ 			if (status & rx_not_ls)
+ 				goto read_again;
+ 
+-			dev_kfree_skb(skb);
+-			goto next;
++			goto error_free_frag;
+ 		}
+ 
+ 		/* Buffer is good. Go on. */
+@@ -6011,120 +6026,79 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
+ 		len += buf2_len;
+ 
+-		/* Drop the packet if it is split over buf1 and buf2 on a
+-		 * single descriptor if the interface is running in XDP mode.
+-		 */
+-		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
+-			rx_dropped++;
+-			goto next;
+-		}
+-
+-		/* ACS is disabled; strip manually. */
+-		if (likely(!(status & rx_not_ls)))
+-			len -= ETH_FCS_LEN;
+-
+-		if (!skb) {
+-			/* Each frame starts here: reset the FCS handling */
+-			fcs_stripped = false;
+-
++		if (!n_descs) {
+ 			dma_sync_single_for_cpu(priv->device, buf->addr,
+ 						buf1_len, dma_dir);
+ 			net_prefetch(page_address(buf->page) +
+ 				     buf->page_offset);
+ 
+-			if (stmmac_xdp_is_enabled(priv) && !buf2_len) {
+-				buf1_len -= ETH_FCS_LEN;
+-				fcs_stripped = true;
+-			}
+-
+ 			xdp_init_buff(&ctx.xdp, bufsz, &rx_q->xdp_rxq);
+ 			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
+ 					 buf->page_offset, buf1_len, true);
+-
+-			ctx.priv = priv;
+-			ctx.desc = p;
+-			ctx.ndesc = np;
+-
+-			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
+-			/* For Not XDP_PASS verdict */
+-			if (IS_ERR(skb)) {
+-				unsigned int xdp_res = -PTR_ERR(skb);
+-
+-				if (xdp_res & STMMAC_XDP_CONSUMED) {
+-					page_pool_recycle_direct(rx_q->page_pool,
+-								 virt_to_head_page(ctx.xdp.data));
+-					buf->page = NULL;
++			buf->page = NULL;
++		} else if (buf1_len) {
++			if (!stmmac_build_xdp_frags(priv, rx_q, buf1_len,
++						    buf->page,
++						    buf->page_offset,
++						    dma_dir, &ctx.xdp)) {
++				if (!error)
+ 					rx_dropped++;
+-					goto next;
+-				} else if (xdp_res & (STMMAC_XDP_TX |
+-						      STMMAC_XDP_REDIRECT)) {
+-					xdp_status |= xdp_res;
+-					buf->page = NULL;
+-					goto next;
+-				}
+-			}
+-		}
+-
+-		if (!skb) {
+-			unsigned int metasize;
+-
+-			/* XDP program may expand or reduce tail */
+-			buf1_len = ctx.xdp.data_end - ctx.xdp.data;
+-
+-			skb = napi_build_skb(page_address(buf->page),
+-					     rx_q->napi_skb_frag_size);
+-			if (!skb) {
+-				page_pool_recycle_direct(rx_q->page_pool,
+-							 buf->page);
+-				buf->page = NULL;
+-				rx_dropped++;
+ 				error = 1;
+-				goto drain_data;
+ 			}
+-
+-			/* XDP program may adjust header */
+-			skb_reserve(skb,
+-				    ctx.xdp.data - ctx.xdp.data_hard_start);
+-			skb_put(skb, buf1_len);
+-			skb_mark_for_recycle(skb);
+-
+-			metasize = ctx.xdp.data - ctx.xdp.data_meta;
+-			if (metasize)
+-				skb_metadata_set(skb, metasize);
+-			buf->page = NULL;
+-		} else if (buf1_len) {
+-			dma_sync_single_for_cpu(priv->device, buf->addr,
+-						buf1_len, dma_dir);
+-			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+-					buf->page, buf->page_offset, buf1_len,
+-					priv->dma_conf.dma_buf_sz);
+ 			buf->page = NULL;
+ 		}
+ 
+ 		if (buf2_len) {
+-			dma_sync_single_for_cpu(priv->device, buf->sec_addr,
+-						buf2_len, dma_dir);
+-			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+-					buf->sec_page, 0, buf2_len,
+-					priv->dma_conf.dma_buf_sz);
++			if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
++						    buf->sec_page, 0,
++						    dma_dir, &ctx.xdp)) {
++				if (!error)
++					rx_dropped++;
++				error = 1;
++			}
+ 			buf->sec_page = NULL;
+ 		}
++		n_descs++;
+ 
+-drain_data:
+ 		if (likely(status & rx_not_ls))
+ 			goto read_again;
+-		if (!skb)
+-			goto next;
+ 
+-		/* Got entire packet into SKB. Finish it. */
++		/* ACS is disabled; strip manually. */
++		len -= ETH_FCS_LEN;
++		if (xdp_buff_shrink_tail(&ctx.xdp, ETH_FCS_LEN)) {
++			if (!error)
++				rx_dropped++;
++			error = 1;
++		}
+ 
+-		/* Remove FCS if needed */
+-		if (!fcs_stripped && pskb_trim(skb, len)) {
+-			dev_kfree_skb_any(skb);
+-			rx_dropped++;
++		if (unlikely(error))
++			goto error_free_frag;
++
++		ctx.desc = p;
++		ctx.ndesc = np;
++
++		skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
++		/* For Not XDP_PASS verdict */
++		if (IS_ERR(skb)) {
++			unsigned int xdp_res = -PTR_ERR(skb);
++
++			if (xdp_res & STMMAC_XDP_CONSUMED) {
++				__xdp_return_buff(&ctx.xdp, true);
++				rx_dropped++;
++			} else if (xdp_res & (STMMAC_XDP_TX |
++					      STMMAC_XDP_REDIRECT)) {
++				xdp_status |= xdp_res;
++			}
+ 			goto next;
+ 		}
+ 
++		skb = xdp_build_skb_from_buff(&ctx.xdp);
++		if (!skb) {
++			rx_dropped++;
++			goto error_free_frag;
++		}
++
++		/* Got entire packet into SKB. Finish it. */
+ 		stmmac_get_rx_hwtstamp(priv, p, np, skb);
+ 
+ 		if (priv->hw->hw_vlan_en) {
+@@ -6132,8 +6106,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 			stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+ 		}
+ 
+-		skb->protocol = eth_type_trans(skb, priv->dev);
+-
+ 		if (unlikely(!coe) ||
+ 		    !stmmac_has_ip_ethertype(priv, skb, false) ||
+ 		    (status & csum_none))
+@@ -6144,21 +6116,28 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		if (!stmmac_get_rx_hash(priv, p, &hash, &hash_type))
+ 			skb_set_hash(skb, hash, hash_type);
+ 
+-		skb_record_rx_queue(skb, queue);
+ 		napi_gro_receive(&ch->rx_napi, skb);
+ 		rx_packets++;
+ 		rx_bytes += len;
+ next:
+ 		in_progress = false;
+-		skb = NULL;
++		n_descs = 0;
++		count++;
++		continue;
++error_free_frag:
++		if (n_descs)
++			__xdp_return_buff(&ctx.xdp, true);
++		in_progress = false;
++		n_descs = 0;
+ 		count++;
+ 	}
+ 
+-	if (in_progress || skb) {
+-		rx_q->state_saved = true;
+-		rx_q->state.skb = skb;
++	if (in_progress || n_descs) {
++		rx_q->state.xdp = ctx.xdp;
++		rx_q->state.n_descs = n_descs;
+ 		rx_q->state.error = error;
+ 		rx_q->state.len = len;
++		rx_q->state_saved = true;
+ 	}
+ 
+ 	stmmac_finalize_xdp_rx(priv, xdp_status);
+@@ -8539,9 +8518,12 @@ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
  {
- 	struct skb_shared_info *sinfo;
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
  
-@@ -556,12 +556,13 @@ void xdp_return_buff(struct xdp_buff *xdp)
- 	sinfo = xdp_get_shared_info_from_buff(xdp);
- 	for (u32 i = 0; i < sinfo->nr_frags; i++)
- 		__xdp_return(skb_frag_netmem(&sinfo->frags[i]),
--			     xdp->rxq->mem.type, true, xdp);
-+			     xdp->rxq->mem.type, napi_direct, xdp);
- 
- out:
--	__xdp_return(virt_to_netmem(xdp->data), xdp->rxq->mem.type, true, xdp);
-+	__xdp_return(virt_to_netmem(xdp->data), xdp->rxq->mem.type,
-+		     napi_direct, xdp);
+-	dev_kfree_skb_any(rx_q->state.skb);
+-	rx_q->state.skb = NULL;
++	if (rx_q->state.n_descs && !rx_q->xsk_pool) {
++		__xdp_return_buff(&rx_q->state.xdp, false);
++		rx_q->state.n_descs = 0;
++	}
+ 	rx_q->state_saved = false;
++
+ 	rx_q->cur_rx = 0;
+ 	rx_q->dirty_rx = 0;
  }
--EXPORT_SYMBOL_GPL(xdp_return_buff);
-+EXPORT_SYMBOL_GPL(__xdp_return_buff);
- 
- void xdp_attachment_setup(struct xdp_attachment_info *info,
- 			  struct netdev_bpf *bpf)
 
 -- 
 2.56.1
