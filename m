@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999568;
-	b=vxvD2EwjxAz2ikC+DQO5yIyxG9AcCMlMPVlBUJFawv52yOX7PJu/U+dRdx1EvnhneAgK
-	 loj73cK87kbjeUPqVPsSkyK8um9Jhktmx2ZvZpOmeT5VBynL0AQPtFsOsJX9SjKlFL44f
-	 mYag8h3pUGHcwO1+0StT5lX9YCTUAV7jIXOlZ5UtGQmtNwBWyXF8+Zmz0G2imq1wKxVfF
-	 TW1xNZkUYu4nGLSeizK+S4HgsaVdN/vj8YE7vmOBj9TUCzrhjg7b0T4pQuMFX5zaeoaTQ
-	 TADxihE79B2BtmA4nin4qAbyAWL3fOujgrCu8GG57a9e0n6ag0sC5K6Elj5kYibWkbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999568;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZjNFZ02SoG2GZspfsklnd+wkRvLkWtClbrNgk/4vfIg=;
-	b=dqZF2/vtyzfeBHwFPnbuaKb4LGxZciVf1f2UcVEeUXQpYoMgv8m38irzZjA8Iw0sMmfm
-	 4lwq1EF+fGJgD9n80VpTFvsi4r6ekfCK30ee7nQX+jeQNu05rMakQ8rw3hQaQlXSVcsgx
-	 wMCXegBMv4UJmo5kig7ipM4otHDDKKDXv8OMuV9HYWiUvE1Bjuv1yFSQe883FUJwV4C1g
-	 roWItc2y+E1FPLhQuLtM7hpI9SK621FgTIN7qLlwcIZ+fjKP0j/A7te8u5Abwat1w6mKt
-	 YAqjQwW10q7rZz3YkEJ4BS6YTTMNuTSgGasMlNeWtTshSuULYX44fWLFc7Aqa8BOF9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="zlb/rkYC";
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67535606A689;
-	Fri, 11 Dec 2026 14:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67535606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796999713;
+	b=2JcF4rLmjMLQVNYzWeBtDw2ilcqXQIB8RItfqfpcYtxFtfhfOOcdX0CUoTpHNS5JfNLb
+	 73Zx+Du43h/p5ERicyq5QydavfWqXB/mHDhnz9VpIUpJJSjjODTBH1jBkqXvtr655gHgH
+	 zfpzLdSyIgfnzxgMU3Kd7VE8A6GtNis/z3DPhBiGp8h3bhClv7xuSYeWZ3wqlDu2Ccif6
+	 q9sFYrdT+U7XH3czCGiM4kgDyY7dFDE9UKfQYfvpL4JHHNePglE922hLGlzw1gWoYLpas
+	 3dUCvr1UV/gb4b4W5fuApyCy1wMLryMjzRzxOu33KehcoA8nx2ztKDIK5IP9xfp7DMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999713;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZpSXHDVnuvm9LwSTU+txS6MzoVN0ZLoDrvTmFLgen+k=;
+	b=aWldYgtxC5vdVAKhvZ3uCYUC0Tonvc8DuASW91U3toOtBug1I0KczBlkvV6kjcLmdjWX
+	 riw+mYd4GgpyYav+c7QiiIFc32Q1dGKWLFKMpGsTh0vcuvLcQF8oREV+Mep17i8lMik4o
+	 k44zTK7D/tHMDHkdnafalgY8vlLVvqhHJqJ9kqoIVNYJmEnwPBRUJ1jvGCv2oZfUaGosU
+	 c8OxMt4BhPr93Q+2QtANloBgJno1LqvyuSezpTWlVMYHuEBV8RzzjdQHCY0CWWFgeMSSL
+	 qzFnQ+NXKvH1YhWtFYU9NUlT/AqQPDdt3GqQLCS6q4TW+nFp55HKx4dosNTR4/6oDwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqLPXOQK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C73F606A334;
+	Fri, 11 Dec 2026 14:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=zlb/rkYC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=zlb/rkYCZw/4i4gtHQ3aVHyuLQDFKOynrgWi9zzpskCV5KJZNn3M6RXSwaQ5kXZtGjdpDOYpXaStS
-	 AG/51ndn9G1CiumVDN52TMpdJM9csqYsVhyiLXuDiSu0e2MjiZkDOSt3fMUhpg1PfFdtr38JXIN9cH
-	 ARJLPINpx+czr/5o=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1c098624e-246a8;
-	Fri, 11 Dec 2026 22:32:38 +0800 (CST)
-X-RM-TRANSID:2ee26b1c098624e-246a8
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b1c097621d-07263;
-	Fri, 11 Dec 2026 22:32:37 +0800 (CST)
-X-RM-TRANSID:2ee26b1c097621d-07263
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: Eugenio Perez Martin <eperezma@redhat.com>
-Cc: netdev@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] virtio_net: restore the receive filters on resume
-Date: Fri, 11 Dec 2026 06:32:12 -0800
-Message-ID: <20261211143216.5352-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAJaqyWfr1V21vrDMvur3sLeum=Jp7V87fikLAreGsJN-rveXcw@mail.gmail.com>
-References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com> <CAJaqyWfr1V21vrDMvur3sLeum=Jp7V87fikLAreGsJN-rveXcw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqLPXOQK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796999712;
+	b=yI/Vd9AmCqwrBs9JJO4E06gIqafwup7ev8yhWjLk+tI6/LWv79DB1vrbGfFceQAcVPho
+	 eAZseqF5TiwwSsQDo3It2HrZnSdlDIoYtTbfQUvdVTAD6cdxwUsi4/s6VPYUvcVSbYCJK
+	 PEtQEtUn2IWRABvqmeoCGiuiNT+nxDBltxQ78zlVurHh2KZ+Y64XSWWPZ8PbMTuXwB4iB
+	 JyOd9Az3i1mHNztFnjhaJkwEe/mAn7ABHyUnpSXqUOuCB2r3zlAPhuyQG+DZg0MnpV+oj
+	 PKlXJYxdcZ2I9sa0gv25He8CUzEqi2EY4JvxBLZDmALh7nKq5Lv+va/cGY2fkJui3dw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796999712;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZpSXHDVnuvm9LwSTU+txS6MzoVN0ZLoDrvTmFLgen+k=;
+	b=dFPx21on39ZExm6uK+EzuQCWiaXUUPt2RLpN+PV8QlHqJFhkDIksno/1QIlyA5HSSNyK
+	 MrcE97A5VGp4+UZ8UpLab+/ORBR2m3Kcqow1+YIQLZA2cxvA8nYUJy19bXULTo8uenzIJ
+	 zqasm/3w6ol3Bxo8pAQ/fuVKqgbEwBpSRV1DdxZFFgJfCL6IqHb+nrt3Zy/VWYMgr2TW9
+	 /Dl9vhf8Kzcy/bAi29x5dGejyELcRD0TyNssR5ewVTJiKdHXyHGfn9XPmb/U+Kh1xIyma
+	 SIsrGpuCA6YLqJASaRLJ/d54wlWekP6l/cMpKJ89+sKAXJelMQgiFKvZxeyCkncwkbg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 46AC11F01567;
+	Fri, 11 Dec 2026 14:35:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999712;
+	bh=ZpSXHDVnuvm9LwSTU+txS6MzoVN0ZLoDrvTmFLgen+k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aqLPXOQKqArk4GnXk+Ma2DM3Yxb3tW7za0Q+nOhLI/sGbzjlmUua/bqHt+BUzG9dK
+	 LfM0jYs7Nx0bAmuucHxnLLpekleMH/Q9BjF8YrP6hFIAyeu0Dc4iekPU6qCgFTI96K
+	 Fcs8cZ0UewFOelJmVpmA25bJdwwkn8HAR2lneKW+id1Vj6TpW/fDYBiFNKuNwisCRE
+	 38u6oAKb+7S+V76yLU7R2QaPX3/xwqFtH9JpjU8MM+kwOb+dBWZ/2R7WdK0gn8TJTG
+	 SS7QHVSUYK/hXdRDgiQ2XUmuhgwyrt359r0xl5y1zctusQdTrRJpL4Mpnn51Si3v5T
+	 Ik8YJzXhQWWMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CA1CE52884;
+	Fri, 11 Dec 2026 14:35:11 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 17:35:10 +0300
+Subject: [PATCH net-next v9 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
+ controller
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,18 +83,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
+References: <20261211-b4-cs7542-mdio-v9-0-a51569316896@gmail.com>
+In-Reply-To: <20261211-b4-cs7542-mdio-v9-0-a51569316896@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796999710; l=2311;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=zHetpve/L3aXcU+S1WzdX9EsZ0rPdbi4XPI54WZOpnU=;
+ b=0c50KSILhewqF2bdczQRYcpiNjouzqY6LS7Pp4msl31AQNPAemTDsDhh5LlpEI2BnSj8h52of
+ ollc1IsuYGMCfKoMLHxjYe4LCAdACAvz43QkqOe5GJAx3W/l9Eaom7x
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 08:59:55AM +0100, Eugenio Perez Martin wrote:
-> virtio-net needs to restore a lot of other features then: rx mode,
-> guest offloads, coalescing... Do you want to also send a patch for
-> them?
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Yes, I will look at guest offloads and coalescing next, and at the RSS
-configuration, and send them as a separate series once I have reproduced
-each one. The rx mode is already sent again on resume since commit
-123470748205 ("virtio_net: atomically disable rx mode work").
+Describe the CS7542 MDIO controller and the APB input to its
+16-bit MDC divider. Document how the optional common clock-frequency
+property interacts with the divider left by firmware. The controller
+has no preamble suppression setting.
 
-Thanks!
+Link: https://lore.kernel.org/all/96af4cef-4028-4681-b7d1-f7874af9c272@lunn.ch/
+
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/net/cortina,cs7542-mdio.yaml          | 60 ++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+new file mode 100644
+index 000000000000..bdf894170256
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-mdio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 MDIO controller
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  Clause 22 MDIO controller with a programmable 16-bit MDC prescaler.
++  The MDIO register interface does not provide a preamble suppression setting.
++
++allOf:
++  - $ref: mdio.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-mdio
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: APB input clock
++
++  clock-frequency:
++    description:
++      Desired nonzero MDIO bus clock frequency in Hz. The lowest achievable
++      frequency depends on the APB clock and the 16-bit MDC divider. If
++      omitted, a nonzero divider configured by firmware is retained. If the
++      divider is zero, the default is the fastest rate at or below 2.5 MHz.
++
++  suppress-preamble: false
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#address-cells"
++  - "#size-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio@f00700a0 {
++        compatible = "cortina,cs7542-mdio";
++        reg = <0xf00700a0 0x14>;
++        clocks = <&apb_clk>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy@0 {
++            reg = <0>;
++        };
++    };
+
+-- 
+2.53.0
 
 
