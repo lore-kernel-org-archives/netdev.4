@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981606;
-	b=M9DJ5BX1cyS/COPTJBvCwslrN0gYX5Mc2d2VAfPo2Agk3RQGpLH0XzG94480Pb++prLE
-	 A8PH5k99x/dy7IRclfhI8BTvEFxBIrGWz+NGpwdQbJAR1kKPguY/doUEgMa8riZJ8H9pm
-	 MoT4mLXWTRfU6fLxSp8Kr1ktERzL3Q23w4H+ZHp4bm1tFyF838brjbAHlcan9AjO4h/dk
-	 O8Fyyq74giYua3VW5B4UK06zmec9Qbi5ISPUNce8Ua9vATZFQgeB0Iq8SiFmwcUGWBzUH
-	 kndQLa0Fn/c5YQKKXhyYc+SJ9sIep/Kd4NWbP8rcYrFsikg2Z7pzH7bI1izFiCSrsTw==
+	t=1796981644;
+	b=JiN/lizQugRWp6J4PI4xgYyocBzwnE6eLv7Abnvq5DFaWrqZXKwGLGmNu2EdYhHhuE3t
+	 d+RazaA3MWnR4xRJYog44qMr/Eu4P+QlsmIiWmifx88cirfP1jkYZ5CYf1wXn+8fFZUQP
+	 9BAgnMrH1k8NWzt3FPBG0MUPzQlRsvggwUyywVfHRsl48+WO6YuIe0XNUZdlIiZXqI+xd
+	 owGVJ8aEtrmypnJq+Ms8GS6c0Q3W47na/c3DP28miACzUiRzCIwUhTbuujonjXYk3UJXh
+	 K5xkj+MhNjeGKTB33gdZZEKnU9+Vzu2fbF9RpwpA89hCFss7xxGfZa45HUgzreY83+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981606;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=CZsuIr8sbIHG7wgHyw24iKrqHa7JYz46O9JDS2ITGik=;
-	b=e35nMdLlhhPMIYkryYXWd+YMUq/xVyU4o7cr7xvrBilKt7MGcvHCKE+Rz5IMpOvy7FJP
-	 SohB4290OsxcW0IL6cdWl5tKZUs7tp6GnqpNaI9z0MDJw+tie4Uz6vSOJLJWbRpIY39Lm
-	 BeLBeTrA2bXMZAtQ+YS1/WccugSsxy/Jx2w+aYVibTQITKI6DjGr054c1u96nHgG89NVw
-	 8fG/xXumCIR7x89SxqFEUPHAlNL90ihGpBsHQviHdwAJSLkUcr0FKjj22n0DZI+ZxRVUV
-	 6P+R9LD7lbVoED9kiWMzOU3xRfwcoX2EZMaSF/1A+UeOeW+WEI7qBW0f4yp2FpwJ16A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981644;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lTFKK24eQTgLivCBlO3+0SfC1AqoZCnprGVx/Y3H9oo=;
+	b=48coXzApHkoB9l4YaB7fjvTcQ7qrUeCI36kfUzkfDMErAds6lVwsU6TkTF6n8jXLoSks
+	 XDRXrDHyCObHZF9ZMnzuHl430c7SzuKBapcRAsO67MlTMZIaUcQojsv31CV3gd6exU4oi
+	 4y8lBUoY4P9euR0qQ7Fex1PNaJSiVIyzDY9+xkRiXLHAwXU4LpsHV9r2gMQ0XXhni18W1
+	 XX0/qZsbMaOl/hS5mYinJE6wMxutbJJpzVvODkpPLl8Qrdvt8tcYnLrn/h1LKna1SsoXb
+	 V+GPpap6qhedfj73oFFy5fv9kYaHg1PyQBrdXMg9ydsJiSDbH46kpTBRcHJzzjVnasA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=wWOn0do4;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuZX9Olj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9C0606A325;
-	Fri, 11 Dec 2026 09:33:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9C0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C048606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=wWOn0do4
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 3D0252082E;
-	Fri, 11 Dec 2026 10:33:23 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id y8WQ_JE5dUfy; Fri, 11 Dec 2026 10:33:22 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 6480C20799;
-	Fri, 11 Dec 2026 10:33:22 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 6480C20799
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796981602;
-	bh=CZsuIr8sbIHG7wgHyw24iKrqHa7JYz46O9JDS2ITGik=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=wWOn0do4/2RqW4e+6/A8kErg+3MjUJZycPLT6FTkAe/ZTETeGFvAgGlSUj+i+S6VR
-	 TlzHL5BQBINE96rZnUz/uJdqxLHCTrg33dRWemj8hX4bJXbK05hClB0mq8pPwGVnii
-	 qUY7lJM82tbN3i6otEwWoUw1CKwDFUnWiCYE6eXfvJu7bGe7Lp80GRbGIcjrtdvLKv
-	 oV4BG5WT5qVogyZpnT8FoL9b6xisczpU3q/8cJDAK5URvBlvG4ai0LmObLhDT+yMM5
-	 jzekS0iasrE8wPe/xmgY7y1veDhnQaaG89BTs6bS+jkNou7KMAcgPylCqffiwduw+x
-	 1DcnUSXJ3on7w==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 10:33:21 +0100
-Received: (nullmailer pid 919869 invoked by uid 1000);
-	Fri, 11 Dec 2026 09:33:20 -0000
-Date: Fri, 11 Dec 2026 10:33:20 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: <patchwork-bot+ipsec@kernel.org>
-CC: Andrii Tereshchenko <opensource@andrii.net>,
-	<herbert@gondor.apana.org.au>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <willemdebruijn.kernel@gmail.com>,
-	<horms@kernel.org>, <chopps@labn.net>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec 0/2] xfrm: iptfs: charge shared fragments to the
- inner packet's truesize
-Message-ID: <axvDYHqjEyaYyswD@gauss4>
-References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
- <179698140358.24203.9107844784801225244.git-patchwork-notify@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuZX9Olj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728071F00A06;
+	Fri, 11 Dec 2026 09:34:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981644;
+	bh=lTFKK24eQTgLivCBlO3+0SfC1AqoZCnprGVx/Y3H9oo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VuZX9OljCM1Pv4ElG/BcQBOubc4OJ1YGlkJFbHYcn4G6wjsGCPB9UfCQRH2pdp4YM
+	 7VoBchk3uLyhEH83iQptgXEHEBuFsuYXxdGIubTGU89LPvemKuyrB0/3rHGHu4H9F+
+	 AOaqslaNURXHEj7sEpHUf71mYBc4MqjR81y5sJpt6RL/7KyPd2ZJ13tWPqimoXsW/w
+	 6vuN81p2n/6GUwsZfDuDkdmq0HRDwconEndXjKAmTGuaQF2RDZn/rNKayVVCW4Cfw3
+	 lgKcEgDR262k5ENBOjVh/89fbzWDDn8c+vM0xspogv6+mlTReie+DJucEYu2t07oK5
+	 NN70cIT3Tt5LA==
+Subject: Re: [PATCH net 1/3] bnxt_en: Take RTNL in bnxt_tph_update() before
+ restarting queues
+From: netdev-bot+sashiko@kernel.org
+To: pavan.chebbi@broadcom.com
+Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
+ netdev@vger.kernel.org, pabeni@redhat.com
+Date: Fri, 11 Dec 2026 09:34:02 +0000
+Message-ID: <179698164298.3148.4588643844461554029@kernel.org>
+In-Reply-To: <20261207093307.1598229-2-pavan.chebbi@broadcom.com>
+References: <20261207093307.1598229-2-pavan.chebbi@broadcom.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,35 +63,165 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <179698140358.24203.9107844784801225244.git-patchwork-notify@kernel.org>
-X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
- (10.32.0.171)
 
-On Fri, Dec 11, 2026 at 09:30:03AM +0000, patchwork-bot+ipsec@kernel.org wrote:
-> Hello:
-> 
-> This series was applied to klassert/ipsec.git (master)
-> by Steffen Klassert <steffen.klassert@secunet.com>:
-> 
-> On Sat, 28 Nov 2026 19:00:42 -0700 you wrote:
-> > 1/2 makes the inner packets that share the outer packet's page fragments
-> > pay for them in truesize. Without it, any sender whose large packets
-> > cross the tunnel can trip a WARN in skb_try_coalesce() on the receiver,
-> > and receive queues hold more than they are charged for. 2/2 adds a
-> > selftest.
-> > 
-> > Andrii Tereshchenko (2):
-> >   xfrm: iptfs: charge shared fragments to the inner packet's truesize
-> >   selftests: net: test the truesize of IP-TFS inner packets
-> > 
-> > [...]
-> 
-> Here is the summary with links:
->   - [1/2] xfrm: iptfs: charge shared fragments to the inner packet's truesize
->     https://git.kernel.org/klassert/ipsec/c/bc8667776337
->   - [2/2] selftests: net: test the truesize of IP-TFS inner packets
->     (no matching commit)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The bot was not quite right here, I just applied 1/2.
+Critical: 0 · High: 1 (2) · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] Incomplete fix: the defect named by the Fixes: tags is still
+  reachable.
+
+Pre-existing issues:
+- [High] At the target commit, the core's recovery after a failed
+  ndo_queue_start(new_mem) dereferences NULL.
+- [High] At the target commit, bnxt_tph_update() handles a failed
+  netdev_rx_queue_restart() with only netdev_err() and `continue`…
+
+--
+
+bnxt_en: Take RTNL in bnxt_tph_update() before restarting queues
+
+This patch makes bnxt_tph_update() take its locks with bnxt_rtnl_lock_sp()
+instead of bnxt_lock_sp(), so RTNL is held when netdev_rx_queue_restart()
+fails and bnxt_queue_start() calls netif_close(). The other callers of the
+queue restart path are left as they are.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 9f8ceca047f7b..42a476540eeba 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -14662,7 +14662,7 @@ static void bnxt_tph_update(struct bnxt *bp)
+>  	struct net_device *dev = bp->dev;
+>  	int i;
+>  
+> -	bnxt_lock_sp(bp);
+> +	bnxt_rtnl_lock_sp(bp);
+
+[Severity: High]
+Does this fully fix the problem the Fixes: tags point at? Callers that
+hold only the instance lock can still reach the netif_close() in the
+err_reset path of bnxt_queue_start():
+
+drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_start() {
+    ...
+err_reset:
+    ...
+    netif_close(dev);
+    return rc;
+}
+
+Before it calls ndo_queue_stop/ndo_queue_start,
+netdev_rx_queue_reconfig() only checks netdev_assert_locked(dev). Several
+paths get there without RTNL:
+
+netdev_nl_bind_rx_doit()            /* netdev_get_by_index_lock() only */
+  -> net_devmem_bind_dmabuf_to_queue()
+    -> netif_mp_open_rxq()
+      -> __netif_mp_open_rxq()
+        -> netdev_rx_queue_reconfig()
+          -> bnxt_queue_start()
+            -> netif_close()
+
+zcrx_register_netdev() in io_uring/zcrx.c also takes only
+netdev_get_by_index_lock() before it calls netif_mp_open_rxq().
+
+On the unbind and close side, net_devmem_unbind_dmabuf() and
+io_close_queue() go through netif_mp_close_rxq() ->
+__netif_mp_close_rxq() -> netdev_rx_queue_reconfig().
+
+On these paths, a failed HWRM ring alloc in bnxt_queue_start() would run
+netif_close() -> __dev_close_many() without RTNL. That function has
+ASSERT_RTNL(), and the NETDEV_GOING_DOWN/NETDEV_DOWN notifiers and
+rtmsg_ifinfo() would also run without RTNL.
+
+These core callers already hold the instance lock, and the lock order is
+RTNL before the instance lock, so they can't take RTNL themselves.
+
+Could this be fixed inside bnxt_queue_start() instead? For example, it
+could hand recovery to bnxt_sp_task() with bnxt_queue_sp_work(bp,
+BNXT_RESET_TASK_SP_EVENT), as the MRU patch later in this series does in
+bnxt_queue_stop(). That would replace the per-caller approach taken here.
+
+The commit message says:
+
+    Other callers of the queue restart path hold only the instance lock and
+    are not changed here.
+
+Could it also say that those callers can still reach netif_close()
+without RTNL?
+
+>  	if (!test_bit(BNXT_STATE_OPEN, &bp->state))
+>  		goto unlock;
+>  
+
+[Severity: High]
+This is a pre-existing issue, but even with RTNL held, the failure case
+described in the commit message seems to end in an oops.
+
+When bnxt_queue_start() takes the err_reset path, netif_close() goes
+through bnxt_close() -> bnxt_close_nic(bp, true, true) ->
+__bnxt_close_nic() -> bnxt_free_mem(bp, true), which does:
+
+    kfree(bp->rx_ring);
+    bp->rx_ring = NULL;
+
+netdev_rx_queue_reconfig() then retries with the old memory and does not
+check netif_running() again:
+
+net/core/netdev_rx_queue.c:netdev_rx_queue_reconfig() {
+    ...
+err_start_queue:
+    ...
+    if (qops->ndo_queue_start(dev, qcfg_old, old_mem, rxq_idx)) {
+    ...
+}
+
+bnxt_queue_start() begins with:
+
+    rxr = &bp->rx_ring[idx];
+    clone = qmem;
+
+    rxr->rx_prod = clone->rx_prod;
+
+Can this write through a NULL bp->rx_ring? Closing the device inside
+ndo_queue_start also means the retry runs on a closed interface.
+
+The later patch in this series, "bnxt_en: Unwind queue start when a VNIC
+update fails", seems to fix this. It makes bnxt_queue_start() return
+-ENETDOWN when !netif_running(dev), and it clears qmem before
+netif_close(). After that change the core still hits its WARN in the
+retry path, but there is no NULL dereference.
+
+[Severity: High]
+This is also a pre-existing issue. When netdev_rx_queue_restart() fails,
+the loop in bnxt_tph_update() only logs the error and continues:
+
+    err = netdev_rx_queue_restart(dev, irq->ring_nr);
+    if (err) {
+        netdev_err(dev, "RX queue restart failed: err=%d\n",
+                   err);
+        continue;
+    }
+
+If bnxt_queue_start() closed the device, bnxt_free_mem(bp, true) has set
+bp->bnapi to NULL, but bp->rx_nr_rings is unchanged. Would the next
+iteration then dereference NULL in bnxt_cp_num_to_irq_num()?
+
+    struct bnxt_napi *bnapi = bp->bnapi[n];
+
+At this commit, the oops in the core retry described above would probably
+happen first and hide this one. The later patch "bnxt_en: Unwind queue
+start when a VNIC update fails" adds a break on !netif_running(dev) in
+this error branch.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207093307.1598229-1-pavan.chebbi%40broadcom.com
