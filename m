@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979411;
-	b=TAVj4j/mlEtXDRqwiFpVpGGD/cqFO1yuMNae/rImm11inzNCzzu/Tu5M3OYO4G846ETq
-	 GZnjG0Eyrixsf68nyxbKSrVAfIIF2fkbQkGqBEPktcnI0LHqIrCwpzI4ojjqJ/bADrRk4
-	 YDcpY9NoL6m1yJKxDeTXtTdcfTlV7JKOzEsMFW3yZIjDmDAfkYyxNQxImBarVAoBK40x8
-	 Y3RAkPSXkdslZwjFHIyG0KLlQeSh86V5B9jlTwtnLz8wzFB7vUetZzm8+f6GQJsZPnUQa
-	 4ytliqOmVY+2EP67RjaCdzMImhPT4urKnZ3y5X6P0SLeI3UGzmLrddyKNbjfx/qsljg==
+	t=1796979554;
+	b=0BIrs5RLQXmNNDArMNxmRp9nGXyAzoXqgmGGX2zMG7lmvmPdPi52sGpfBoBLFHdzAEBx
+	 iV0WOBZRWzOOknHvhrGejFPcZxsr6b1uGGpxjTo7hPnMra1w6t7LGitlp6mLnPU38GsDa
+	 /KnaM7gBEI/VlOgLta4sQHLZMRpd6ZwXyTZCKaFDkyvVQEReEcGC3xl6iOslTwPwr1BKL
+	 HpAZm0oPIswp0XZO8cI7KcA6PEbPk7d23ZISbm1QjkorCdfY/+cTjTaUM5JDUdLDiai7b
+	 rHpn00z9H959/M699lvqyNTRaE3RwEc64wttvgPaBoBy+g2ka1s8PFpgxuWRMrJLbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979411;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=;
-	b=v/MNJmESlsCv0Gt0LaF25sHeI9w7+7Z2VupEndOdbru3vrX2qddonAf/VZ58MrDYicTX
-	 KzSkofSTI7CvRQ3B5B3k3N07zCvOhmSM0XPA/8D3/LnIunJsWs8luno2nV8X6oeOTk3ix
-	 Ze93iHzf+Z5fqlLsvCk13pvCMl5W1LrvaPmNWbB2YFIhSyHnwxoaOHe2PZgMIC0rJxC58
-	 cRp+P7APbnnbHoYoXHqsh14YufgSbgKgDqH7X944m735wDQkUjEzgkumALf0x8d5Cm6ly
-	 JbAF/UxKaHvrRBHqYe6oStU0NrGfC5dmNny8QojXnLaHpjlT/3RYZh3G8wu3OfRfzqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979554;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=DHnhOLWc2Hq2JV0ACH/XWr/Th68Gcz6EdcLEIkFX1lg=;
+	b=T2NAJgBWiDL6RgC72kAR3WzqPWiIkw+qFMa5IpM2Y4aT4c5kqLkycKxHiYqWBRogK+rT
+	 +ucFydHf4Ogs07vNmCemwFXjezjzPQqspPQZ3mJ36BjlcVsVfKSKkkRyE6WViFvSZ1Dg2
+	 FnCEQY30xUH+n4imBGf5CVUgfQk3D7XQyB1V2MMlSahmEbUD/41HwaXR72hxik01FRQi4
+	 H94ndyLpKKoouLHrZfx6R5OmYnGCijcTxURJy2YJ8TkFliBkUiJVOQr/QnOolmyxgrz3r
+	 v1tiH6bceq0LiS2B1BrBNWB7pdXyHhdZwQfyE+fa24crKko5eNCxXrk9L3em1XOJkmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz0F7S37;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=33SA+jz7;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9B5606A33B
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEF5606A338
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:59:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDEF5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz0F7S37
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0081F0093B;
-	Fri, 11 Dec 2026 08:56:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979411;
-	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sz0F7S377qhzcx+ijyszloBorFLjnBPV/ntV9rDVo2zhHghQMzCNcR/cuH3sQq7KH
-	 +oAYJBXyYhRZUmcfe/1SnwSx5gZEbTralaabSad6Y8sZ5ndA8MICjU2f0onloYmaeZ
-	 44+9k+zzTiLIDVWD0FEylt6WY5IM6QkbMrinCWeWUz5OE5CEHZesKXk+M2RLws1ReN
-	 9RBuof1I2EFAKIaucWFoWEMMXSZgAKqZN/e8wvBnBmTkMo7edOjQ8qHmLTM/kjNRgv
-	 BwdniGXmeQZ9srr+utsE2B7dCTYTmmlPYmnZxuaNlk2VzAuP54tqoaXt+or3FgB5nx
-	 9jqS3G4IOGXpQ==
-Date: Fri, 11 Dec 2026 09:56:48 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net 2/3] net: airoha: autoremove offload provider device
- links on consumer unbind
-Message-ID: <axu60PCsM6vIXill@lore-desk>
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-3-yyh94306@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=33SA+jz7
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=DHnhOLWc2Hq2JV0ACH/XWr/Th68Gcz6EdcLEIkFX1lg=;
+	b=33SA+jz78iLhh7yZLfOXHY7chozsRZfCujeZoTSakkInO1RDaIoj5oenSR5W9PCV8bFRAhqT8
+	rDUUV0XS2+wU8pzNGzaozWu/kGodTuYb7rkF2q/vSBtxiUDGNdfdlmZ7+nAP47Npibob+V38mRW
+	Q0olfTu5nKAVmWKZQvWGiWY=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jm3PT55c4z1T4HG;
+	Fri, 11 Dec 2026 16:57:49 +0800 (CST)
+Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
+	by mail.maildlp.com (Postfix) with ESMTPS id 5C6F440579;
+	Fri, 11 Dec 2026 16:59:02 +0800 (CST)
+Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
+ (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
+ 2026 16:59:01 +0800
+From: Yue Haibing <yuehaibing@huawei.com>
+To: <dsahern@kernel.org>, <idosch@nvidia.com>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <horms@kernel.org>, <tom@herbertland.com>
+CC: <netdev@vger.kernel.org>, <yuehaibing@huawei.com>
+Subject: [PATCH net-next] ip6_tunnel: validate encap before updating tunnel state
+Date: Fri, 11 Dec 2026 17:23:54 +0800
+Message-ID: <20261211092354.657467-1-yuehaibing@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,79 +69,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A0vm/TVIYDB8K86r"
-Content-Disposition: inline
-In-Reply-To: <20261211014852.2956651-3-yyh94306@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk100014.china.huawei.com (7.202.194.62)
 
---A0vm/TVIYDB8K86r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+ip6_tnl_encap_setup() clears the tunnel's struct ip_tunnel_encap before
+calling ip6_encap_hlen(). The latter fails for an unsupported or not yet
+registered encapsulation type, so changelink() reports an error to user
+space, but the live tunnel is left with its encapsulation cleared while
+encap_hlen and hlen still describe the old encapsulation.
 
-> airoha_npu_get() and airoha_ppe_get_dev() create managed device links
-> between an Ethernet or Wi-Fi offload consumer and the NPU/PPE provider
-> (for example during mt76 PCI probe or lazily from Ethernet
-> airoha_ppe_setup_tc_block_cb()). Using DL_FLAG_AUTOREMOVE_SUPPLIER
-> keeps the managed consumer dependency alive after consumer probe
-> failure or unbind until the supplier itself unbinds.
->=20
-> Use DL_FLAG_AUTOREMOVE_CONSUMER so the driver core tears down each link
-> automatically whenever the consumer unbinds or fails to probe.
->=20
-> Fixes: 23290c7bc190 ("net: airoha: Introduce Airoha NPU support")
-> Fixes: f45fc18b6de0 ("net: airoha: Add airoha_ppe_dev struct definition")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+A failed changelink therefore silently disables encapsulation and leaves
+the MTU/headroom computed from a stale encap_hlen, so traffic is sent
+unencapsulated.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Validate the requested encapsulation first and only update the tunnel
+state once it is known to be valid, matching ip_tunnel_encap_setup().
+Mark the stores with WRITE_ONCE() as IPv4 does.
 
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 2 +-
->  drivers/net/ethernet/airoha/airoha_ppe.c | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 41e3d0d19..2aea420bc 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -630,7 +630,7 @@ struct airoha_npu *airoha_npu_get(struct device *dev)
->  		goto error_module_put;
->  	}
-> =20
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
-net/airoha/airoha_ppe.c
-> index f5369c457..43542ce73 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -1565,7 +1565,7 @@ struct airoha_ppe_dev *airoha_ppe_get_dev(struct de=
-vice *dev)
->  	if (!eth)
->  		goto error_module_put;
-> =20
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> --=20
-> 2.43.0
->=20
+Fixes: 058214a4d1df ("ip6_tun: Add infrastructure for doing encapsulation")
+Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
+---
+ net/ipv6/ip6_tunnel.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
---A0vm/TVIYDB8K86r
-Content-Type: application/pgp-signature; name=signature.asc
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+index d743904425f8..bbb21ab0e9fb 100644
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -1839,19 +1839,17 @@ int ip6_tnl_encap_setup(struct ip6_tnl *t,
+ {
+ 	int hlen;
+ 
+-	memset(&t->encap, 0, sizeof(t->encap));
+-
+ 	hlen = ip6_encap_hlen(ipencap);
+ 	if (hlen < 0)
+ 		return hlen;
+ 
+-	t->encap.type = ipencap->type;
+-	t->encap.sport = ipencap->sport;
+-	t->encap.dport = ipencap->dport;
+-	t->encap.flags = ipencap->flags;
+-
+-	t->encap_hlen = hlen;
+-	t->hlen = t->encap_hlen + t->tun_hlen;
++	memset(&t->encap, 0, sizeof(t->encap));
++	WRITE_ONCE(t->encap.type, ipencap->type);
++	WRITE_ONCE(t->encap.sport, ipencap->sport);
++	WRITE_ONCE(t->encap.dport, ipencap->dport);
++	WRITE_ONCE(t->encap.flags, ipencap->flags);
++	WRITE_ONCE(t->encap_hlen, hlen);
++	WRITE_ONCE(t->hlen, hlen + t->tun_hlen);
+ 
+ 	return 0;
+ }
+-- 
+2.34.1
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu60AAKCRA6cBh0uS2t
-rBbPAP4+U3S700jlQ8rqdT5vqf668D+37p+P56OriUreozzd2QEAyY+d0hxM2pOy
-cMe9QVR+SQI7Q2ZGFJiOO7zvHzNPCgI=
-=O2ik
------END PGP SIGNATURE-----
-
---A0vm/TVIYDB8K86r--
