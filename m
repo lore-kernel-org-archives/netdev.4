@@ -1,108 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004140;
-	b=XMGhu6fu2W0cxlJm12c3thMyZtEFTOpkKxP4CZtlziSaivDE/+40J69rR6M6XkTpyw6L
-	 zfIdMTbs4mpyj+FtDXHkf6BXM3eZFG1sbMCTDlu7YBT7RwgnvLvetGfWlDTaNb/vX/U8p
-	 QBlWxnhGJgczvdbuifgDbBo2tli9zN+umLspvHaajELrxQjTMUiO2khZ0YSZRoM+Tri1k
-	 0p4y5W8tVTsEkOzA0GJk3D61UAoWXeFLtv8jKmMAHrXPspPXV+S8DaDqxxsGpTuxoDSdu
-	 7VTC2HnVnuZN4vGZKZIZInUmrkWdrJXQUkHBJ28nQsekTgB8zOOBQx6pwhR5SWni/lw==
+	t=1797004218;
+	b=xaP0zg0NtgPM8YKlY9DZ+7guj9fAsSKVWDjhghcbUMDFLhY3L7YH06PYzJS/p8fAvww3
+	 ygcX894nsSIFI1boy9IP0i5vc4fz0Prn3R6IypqXgzY8Rs1cOdwTPESsQFCaKFpPQHy0r
+	 Mb77FpTV3chzABo77rjuIWRlw9acVRUdbTLnfnfwQS6NcTLb0skfb38KsgsWKvHoBJ73d
+	 /SkQYW/uStfc1kfb3tQIqBrHi6N3IJBmQfmDsq7BDlrDTB6BFEZKIMzBk1TWqmkeK1paC
+	 W2H2K7U8s9x46UQ1JYcWccoWpF73JGpsuhhehhDN68h/t9Rf8TBqbMaWnkrmOwZdjtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004140;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004218;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+ZmxmE0vv80xRqm3FZqEft7+Pm57cAg3nqh/euA/ios=;
-	b=tdOBJu0OfzI3CU3LI4DFk2dQnzdeljzF1R+LAED6KnHiKgf351etLvG6rr9Mty402kgl
-	 yPVOOrQxFngiO0WIBTtxQOHD4VT9311aw0aEK5ktSrrQMblzy827Tm/9cgZYFVm7oGj7B
-	 7nyVHmJtLjH9yXRqM4wlt+FkDZr/SF88w+I99J3WntrdhqpjKDucEsENh6lBakPR3V2t3
-	 4Z++xVgYLr0YMS3GoE0UsUekfcjSaji5T3fDlXqEDT/QfMoAZxu2iWNIZBwdYYrw0SB7j
-	 Lw8jURc+RK5TCsash4Dt8EkvVeSHeGLJ1Kn3mCW1mYVG0ZBIyLi4i2JUd4U79F00S/g==
+	bh=n0yajvXgRn4IP0MHIyMvTr+0NJ2ScwJZxGhXf0wHS+0=;
+	b=Axm/ENyOqDbdjtHuE+dFLDc/xXGfZKHqx3ED2JTj5de0qdC6UhmywVt5bzXgibI6i70q
+	 cPw9JJebiB3YTZYzFaktgRIYyFJ27CvoyIK3OhTxH43aGkyhEHihDMtfkc46EudPpb77S
+	 U3N8M6u5Ms20tBnAGkzm/mas9fu5anynWorohSWeEyVz5ZtbQzoGgnP7Fv7F3suSX12Za
+	 VMH1gOe3GY/ePMxQAHHssa4aS36kfRVSpB+S9M+7vmwWf9SPaRS35ojzUULiapJxWibDe
+	 DL5vb5g7F6G8K0iSIPk1G5oQZswbkr04o4P7FK/as2VrFk8RgX8P9e93tH+zVXXqp+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Oe9r7yDn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=eIvtwPSD;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek;
+	arc=none smtp.remote-ip=95.215.58.7
+Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD57E606A329
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 15:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD57E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DF6606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 15:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8DF6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Oe9r7yDn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=eIvtwPSD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797004138;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+ZmxmE0vv80xRqm3FZqEft7+Pm57cAg3nqh/euA/ios=;
-	b=Oe9r7yDnRx803s8NvrmCWG7ypzNe6mwcB6qgoUxtx+qe2vkGs9yzmDFO7GIQjo/1r60T8+
-	aGRDPS9KdJQ1AXVgFIDYQA5bWXU4+v9zvy1JxHwTi67Mc4hmHEfcuFaVlEzENbzDLv/CM6
-	Ix5QFRoR4jgTE5+57Fbn/8NWyLPbYj8=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-696-lf3YhZiQP2Os_W8LOiYnmQ-1; Fri, 11 Dec 2026 15:48:56 +0000
-X-MC-Unique: lf3YhZiQP2Os_W8LOiYnmQ-1
-X-Mimecast-MFC-AGG-ID: lf3YhZiQP2Os_W8LOiYnmQ_1797004135
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc23a9d3ddso9142735e9.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 07:48:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797004135; x=1797608935; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ZmxmE0vv80xRqm3FZqEft7+Pm57cAg3nqh/euA/ios=;
-        b=eIvtwPSDE6CaqlZUz3tqV5GKaOYFPVi2XEYw597p7yCgU8M63w3eq11cH7opgDlLf0
-         XoshmlFVWk4D+mnxzcqXl9PtlS81HEDpuMh2YUeiYvu2FeWxUdMedyYae4RI5/njqZEe
-         dr1tScnaqT/s4zBkcjm/oZzktkDTyIRQ2kgJ3WdKNpDyllkYh1vwj8jJTHztkUd1zQXg
-         Qf9v9i1YUhn4ZgetBoLBCP04m3uvAVxHLamttZdndZBFXGAwFpyMAn5nsOIfKqTTCQ6U
-         jguqiGGu5s0TjuU4XwRg+fiWAene0xxTHLArS8f7vgzzCx/hPdvu3xrnu1S0LXWrrRT1
-         HOnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004135; x=1797608935;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+ZmxmE0vv80xRqm3FZqEft7+Pm57cAg3nqh/euA/ios=;
-        b=Yy03HOttJdPMsF6pkVfX6RTK8UB1KfybTJvMTcfu8a2S8Fz/mEjtTsxM3BLQc/iXRJ
-         eoxwhEGBx3gkz8jEjKNT/2Jxrnf9xHhxRn3sdtNO/7GUqD8srctFxWjLZixyUpHoyEl1
-         kt+avDFXfEHOngDvQ0kRFohbYEn1qxP42QnSyj44PXWKvpq/6O6MPwWRRWvbLUc5amNf
-         cr9dplyOYgZzgTiqIo6dOcQ5hY4lCtz/t5zL6foWMzdzqzfJ+NZj4x1buMvzw8BfHLJY
-         ynF7WntJHqIdenKI1qEgY9DPLtT/1lABtGNQbpZ46gCz0Wll567sj5kpFZvmqw2dg2B4
-         0jBA==
-X-Forwarded-Encrypted: i=1; AL+hErHsqcntVJxVMnGbfll8cxcqoa4Dsq5E4iUPjknzZ8CMcFg5/u5p05t1YebBdemBs9x4hh0qbq0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vdGD/2VqoTm5sAVJwNh7oRXpSf/p8bqtKRPHjauCQwVA1n36z
-	bk1Ck66dCWkSSE+IFVu31tWyyhIjUZ8Uk6h/M+XMSEnr6WzdW90QrCNqyH/C64ZYDNMfhhnBCx8
-	kOZV0bptSbMgtug4vAtF8d6Yy6Vfw+kVRPU7VsYCb4aLHYsr7qXr0g88u5A==
-X-Gm-Gg: AZFdTZfSWeC3RtsQQLC6sRKzFBSjQ7v3vB9j5eSH6BB8NRt9Cvvb8nNnPPUJ8UXt8iK
-	vZlgk3airtMWh5aaWXrYEnQmrl7qwN4yWZtGj97v+N0EX+mMdR8vU84y971vmGqpWcEz4qJ7aqr
-	cPpNwmxLQ68hvTyul9bm+B6OzWoPDWTxd9in/r0a4yFYY8KA3SYKz32g5gCH+weae9hYXtJUCzB
-	3GJ5ZKHBeMif0Di50Kvk2rvOxXcke+/UdGLRS36wWsofSZaM1gh9NpQwUwovGEPUazZ1GEA4z2F
-	NVIGP3tuMD0Z+NFpDECCMT4X3y237zZXUcnj8rmiuX9mkTOwCjze7fVzT24+BOqHmZf0P7DyWsx
-	zefIHOjkqBLOS60UcxuIni5qqaKlTHNcxGqVl2rt8woWwECo/6QqUOphZKvEkNxJ6qivuYqzTil
-	BUQp4Pw88kbOTcynvm0XX1nVGMVFiWMI8KkkuD0sn80jXV
-X-Received: by 2002:a05:600d:1b:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc279f8277mr54720305e9.5.1797004134831;
-        Fri, 11 Dec 2026 07:48:54 -0800 (PST)
-X-Received: by 2002:a05:600d:1b:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc279f8277mr54719905e9.5.1797004134493;
-        Fri, 11 Dec 2026 07:48:54 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm47785685e9.14.2026.12.11.07.48.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 07:48:54 -0800 (PST)
-Message-ID: <22162415-b6c9-4181-b940-65b96f8c4e49@redhat.com>
-Date: Fri, 11 Dec 2026 16:48:53 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XlbBiZAMSqzKDmTjfeYHlQHQTu4mNlCK974j+OyiqMs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797004215; v=1; x=1797609015;
+ b=kv0dKnekWCqSiiS3HyBBDj/GfLRsNw7y6ZUrNNQbLkq0EnkLZ5Hlb0Zdi4baYH19jOK4NQCr
+ JjMcnwUbHeLxupW6GUUkb8SwnwkoYKaA5YCcq5lBwGaVkbPRCZn1OMOGZDUQrOZ6Cngk188eztZ
+ TzhQ2mKIr3G+EE1LHJnMGMGw=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 99af0f483c3f7c93;
+	Fri, 11 Dec 2026 15:50:14 +0000
+X-Mizu-Trace-ID: 99af0f483c3f7c93
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 15:50:14 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@gmail.com>,
+ =?ISO-8859-1?Q?Eugenio_P=E9rez?= <eperezma@redhat.com>
+CC: Jiaming Fan <fan.jiaming@hotmail.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+ syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_vhost=5Ftask=3A_don=27t_wait_?=
+ =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
+In-Reply-To: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+References: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+Message-ID: <450319E0-E927-4883-A01F-125079C407DF@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,81 +70,232 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] bluetooth-next 2026-12-09
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: davem@davemloft.net, kuba@kernel.org, linux-bluetooth@vger.kernel.org,
- netdev@vger.kernel.org
-References: <20261209172216.3169356-1-luiz.dentz@gmail.com>
- <8f2f00da-fe00-472c-8320-3a794e96be92@redhat.com>
- <CABBYNZLDZiNu0mmYgwhKVPDTo7zz4ULO=5uRUQLh8tsCyGaq5Q@mail.gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <CABBYNZLDZiNu0mmYgwhKVPDTo7zz4ULO=5uRUQLh8tsCyGaq5Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 12/11/26 16:14, Luiz Augusto von Dentz wrote:
-> Hi Paolo,
+On 11 December 2026 09:36:39 GMT, Prabhakar Reddy K
+<k.prabhakarr84@gmail.com> wrote:
+>vhost_task_stop() currently waits for the worker thread to exit by calling
+>wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+>PF_USER_WORKER threads and call get_signal() when a signal or freeze
+>request is pending.
+>
+>This causes an indefinite hang in the following scenario:
+>1. A process holding a vhost_task worker (for example, KVM's
+>   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+>   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+>2. Another unfrozen process closes the last reference to the VM/device and
+>   calls vhost_task_stop().
+>3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+>   get_signal() immediately loops back into the freeze/stop trap without
+>   returning to vhost_task_fn().
+>4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+>   forever in D state.
+>
+>Fix this strictly in the signal_pending() slow path by adding
+>VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+>reference-counting struct vhost_task with refcount_t (similar to commit
+>360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
+>
+>- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+>  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+>  and freeing vtsk via vhost_task_put() only when the last reference is
+>  dropped.
+>- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+>  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+>  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+>- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+>  vhost_task_fn() re-acquires exit_mutex, clears
+>  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+>  fatal signal was received and STOP is not set, it marks
+>  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+>  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+>  reference via vhost_task_put(), and calls do_exit(0) without touching
+>  vtsk->data again.
+>- In vhost_task_stop(), while holding exit_mutex, check
+>  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+>  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+>  via vhost_task_put() after unlocking exit_mutex.
+>
+>Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+>and complete()/wait_for_completion() prevents a use-after-free if the
+>worker wakes from get_signal(), contends on exit_mutex, and exits while
+>vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+>!signal_pending() hot path remains completely untouched.
+>
+>Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+>Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+>Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+>Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+
+
+>Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+>---
+>Changes in v4:
+>- Rebase onto latest master (resolving context conflict with
+>  resume_user_mode_work()).
+>- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
+>  than a call (Bradley Morgan).
+>- Update comment in if (fatal && !stopped) to explain that !stopped
+>  prevents touching freed vtsk->data after an early vhost_task_stop()
+>  return (Bradley Morgan).
+>- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
+>
+>Changes in v3:
+>- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+>  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+>  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+>  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+>- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+>  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+>  reproducer.
+>
+>Changes in v2:
+>- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+>  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+> 1 file changed, 50 insertions(+), 18 deletions(-)
+>
+>diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+>index f63ac0052..83748a429 100644
+>--- a/kernel/vhost_task.c
+>+++ b/kernel/vhost_task.c
+>@@ -4,6 +4,7 @@
+>  */
+> #include <linux/slab.h>
+> #include <linux/completion.h>
+>+#include <linux/refcount.h>
+> #include <linux/sched/task.h>
+> #include <linux/sched/vhost_task.h>
+> #include <linux/resume_user_mode.h>
+>@@ -12,6 +13,7 @@
+> enum vhost_task_flags {
+> 	VHOST_TASK_FLAGS_STOP,
+> 	VHOST_TASK_FLAGS_KILLED,
+>+	VHOST_TASK_FLAGS_IN_SIGNAL,
+> };
 > 
-> On Fri, Dec 11, 2026 at 6:23 AM Paolo Abeni <pabeni@redhat.com> wrote:
->>
->> On 12/9/26 18:22, Luiz Augusto von Dentz wrote:
->>> The following changes since commit 77bc0f253ff9fe1656f6e0fe9e9f5d3da91faf60:
->>>
->>>     Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference (2026-11-24 11:54:40 -0500)
->>>
->>> are available in the Git repository at:
->>>
->>>     git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git tags/for-net-next-2026-12-09
->>>
->>> for you to fetch changes up to 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845:
->>>
->>>     Bluetooth: L2CAP: Keep credits from completing security upgrades (2026-12-09 12:11:10 -0500)
->>>
->>> ----------------------------------------------------------------
->> This conflicts WRT the current net-next; my resolution would be as follow
->> Could you please double check it?
->>
->> Thanks!
->>
->> Paolo
->> ---
->> diff --cc drivers/bluetooth/hci_qca.c
->> index 158f294c1890,f695fe3c70e7..492db07b967b
->> --- a/drivers/bluetooth/hci_qca.c
->> +++ b/drivers/bluetooth/hci_qca.c
->> @@@ -2436,9 -2500,9 +2500,9 @@@ static int qca_serdev_probe(struct serd
->>          struct hci_dev *hdev;
->>          const struct qca_device_data *data;
->>          int err;
->> -       bool power_ctrl_enabled = true;
->> +       bool bt_en_available = true;
->>
->>    -     qcadev = devm_kzalloc(&serdev->dev, sizeof(*qcadev), GFP_KERNEL);
->>    +     qcadev = devm_kzalloc_obj(&serdev->dev, *qcadev);
->>          if (!qcadev)
->>                  return -ENOMEM;
+> struct vhost_task {
+>@@ -21,10 +23,19 @@ struct vhost_task {
+> 	struct completion exited;
+> 	unsigned long flags;
+> 	struct task_struct *task;
+>-	/* serialize SIGKILL and vhost_task_stop calls */
+>+	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
+> 	struct mutex exit_mutex;
+>+	refcount_t refcnt;
+> };
 > 
-> Hmm, I don't have this change in either the bluetooth-next or
-> bluetooth branches. Did something land on net-next directly? 
+>+static void vhost_task_put(struct vhost_task *vtsk)
+>+{
+>+	if (refcount_dec_and_test(&vtsk->refcnt)) {
+>+		put_task_struct(vtsk->task);
+>+		kfree(vtsk);
+>+	}
+>+}
+>+
+> static int vhost_task_fn(void *data)
+> {
+> 	struct vhost_task *vtsk = data;
+>@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
+> 
+> 		if (signal_pending(current)) {
+> 			struct ksignal ksig;
+>+			bool stopped, fatal;
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (!stopped)
+>+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (stopped)
+>+				break;
+> 
+>-			if (get_signal(&ksig))
+>+			fatal = get_signal(&ksig);
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (fatal && !stopped) {
+>+				/*
+>+				 * STOP wins over SIGKILL here, and it has to.
+>+				 * vhost_task_stop() may already have returned
+>+				 * and the caller may have freed vtsk->data, so
+>+				 * it must not be touched after this point.
+>+				 */
+>+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>+				vtsk->handle_sigkill(vtsk->data);
+>+			}
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (fatal || stopped)
+> 				break;
+> 		}
+> 
+>@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
+> 			schedule();
+> 	}
+> 
+>-	mutex_lock(&vtsk->exit_mutex);
+>-	/*
+>-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+>-	 * When the vhost layer has called vhost_task_stop it's already stopped
+>-	 * new work and flushed.
+>-	 */
+>-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+>-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>-		vtsk->handle_sigkill(vtsk->data);
+>-	}
+>-	mutex_unlock(&vtsk->exit_mutex);
+> 	complete(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> 
+> 	do_exit(0);
+> }
+>@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+>  */
+> void vhost_task_stop(struct vhost_task *vtsk)
+> {
+>+	bool in_signal;
+>+
+> 	mutex_lock(&vtsk->exit_mutex);
+>+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>-		vhost_task_wake(vtsk);
+>+		if (!in_signal)
+>+			vhost_task_wake(vtsk);
+> 	}
+> 	mutex_unlock(&vtsk->exit_mutex);
+> 
+> 	/*
+> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+>-	 * freeing it below.
+>+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
+>+	 * stopped), in which case it will drop its ref and exit upon resuming.
+> 	 */
+>-	wait_for_completion(&vtsk->exited);
+>-	put_task_struct(vtsk->task);
+>-	kfree(vtsk);
+>+	if (!in_signal)
+>+		wait_for_completion(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> }
+> EXPORT_SYMBOL_GPL(vhost_task_stop);
+> 
+>@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+> 		return ERR_PTR(-ENOMEM);
+> 	init_completion(&vtsk->exited);
+> 	mutex_init(&vtsk->exit_mutex);
+>+	refcount_set(&vtsk->refcnt, 2);
+> 	vtsk->data = arg;
+> 	vtsk->fn = fn;
+> 	vtsk->handle_sigkill = handle_sigkill;
+>
+>base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+>
 
-Recently, only the PR from you.
-
-> Anyway the changes above looks correct, we do have bt_en_available and
-> power_ctrl_enabled has been removed, it is the devm_kzalloc_obj that
-> seems to be new.
-That change comes from:
-
-commit 4dd10fbbeb9c33709edc89916e19c03c780a0751
-Author: Kees Cook <kees+treewide@kernel.org>
-Date:   Wed Oct 28 23:16:33 2026 -0700
-
-     treewide: Convert devm_kmalloc() family to the devm_kmalloc_obj() family
-
-Possibly your bluetooth-next base is a bit old?
-
-In any case thanks for double checking, I'll use the above conflict
-resolution.
-
-/P
+--- Thanks!
