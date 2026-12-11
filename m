@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=2.58.53.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009007;
-	b=mwY7zHNsPLlNkVqUcfmgkIHxAzBqOH8+QTzJxW5im7TJhgKFtIh6TBwUQz+1FEcqtkAI
-	 C2W7RTCA4qESmq+1czm5szCbo61xr+JA+PWHitM4h7KEqxdeM7ANzqbyLgvxasGLaXuKm
-	 1tETSqFrETxdA5vEbGixseHhEVkE+nkdXN2k6ZyvZkQTTIYNg5SfVKKU77M1xhL5E3s94
-	 50HksWqdSvuNLrU/m+tnLwqAsiScItziu0EKHk33e0oyuVUeoh+71KkGg0szgjDZi9z6K
-	 BFLQEqItyH5qi6Sfi6JCx4n6Ds3KnzdXDLExOVIn/Ex+cp3Y6ZEi4NueyNlJO38i1yQ==
+	t=1797009006;
+	b=yJ5d7TiQVtfL0nvgQNRHUlrFzTLlaq3p9jV+yNw/Q2+sCnGmkOmARE+yiIkqnsZZj1yA
+	 spmfBX+6ZO8wvo5WztitVCQt9BLhPZoMdtMqh7JM23HWLhmjkyWqa1WGkFs/m5dBGbmGa
+	 oiUcTRavTlTUNeTpecsj0UALqLYQg0bs/XUcvqXYNXYnDh31x2cRhhrL/+5xWnd2jOn1b
+	 6UD0FvzUi9GIGMYHIquQ4QCcssKSD+lebz4H2G7Q4B7eUKK22s2s8oGvWJ7+BsFtncpeA
+	 Vl9xkBZkBYIm8RvGHUeU3HEzEReqdX0Mp0H4uObDto7dZRoIQ4M8y6chFd52yrqlpEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009007;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wWUxfNVKuT130grlN3TvUc7hmKCrKHlIeEVEl7+sm9o=;
-	b=Ato+jhmGgfSiGWHXLJ/08DGsq1lj/WvYTvD7dx3T+TD1i7FgbzeEV7//oXz95tHfTzJs
-	 1jS/MxQZGbB8HsdwPKBEMyv6a5kDvFFxKJ1NO8UEjShoaqkLoPf4QeRvuYWAIEOk68uGA
-	 xJrBOfZFjyNWAlJ6/LijthqBdx/Tk57TmbqCi34xDR0XTn4VOSys46D4XmEzYrHm11W5A
-	 qFd7XaFZjdxZQVMy6YXQauCNTUNVq02YpItrJd4mKfzRWHc/TP4FTAb63a98VP7AvLqDR
-	 GqgHDG8miIjPPjDC5AN363EzqNeUNuwJdws65ONHtud7oRR/uH5xOXS7vmXmyorqxrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=R0CfT8LywCJYpLtPebqEs4RJoZhLdCZAYyBGljtEohs=;
+	b=v82UHK6P171zMIHu+OtyxnXMMTaHU92IGL+Wxh9Qf0duzJkJ4HhNN97OmXGE9eN19ej4
+	 aSYBiDk/AqbANthKZjgbVa0d11NSeq9GTCCn4IMkn3wjA0XY9dea40fNGHZBlzL/8ys7j
+	 bDHXldWEsGxfM1jMCThxwmFBswRwjTanop/ebSFuxsCqRXBQoDhGg1sC5ukaFtkyZcG+2
+	 vIPahJ/6v/qcRcsQrBq5DmwSr0mFG8YPifABim2Xuubw+efDXkLx/cysVm1JOJMJQXXJn
+	 D5XNWAawl/INh2Kdnn1jxKZcdzwEqzx8aNntYsq5Rlm/AxRVUBYCjfbDNU3ktD7CeDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tioan.org;
-	spf=pass smtp.mailfrom=tioan.org;
-	dkim=pass header.d=tioan.org header.i=@tioan.org header.a=rsa-sha256 header.s=s202612 header.b=X8LylC93;
-	arc=none smtp.remote-ip=2.58.53.33
-Received: from sunni.dunwyn.xyz (sunni.dunwyn.xyz [2.58.53.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7nM6dEr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD07606A32F
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCD07606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tioan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tioan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB4F606A327;
+	Fri, 11 Dec 2026 17:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=tioan.org header.i=@tioan.org header.a=rsa-sha256 header.s=s202612 header.b=X8LylC93
-DKIM-Signature: v=1; a=rsa-sha256; s=s202612; d=tioan.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1797008989; bh=wWUxfNVKuT130grlN3TvUc7
-	hmKCrKHlIeEVEl7+sm9o=; b=X8LylC934adEsD2sDD+pX7r0T53HgvjWKkHCnOdJFgEojx7GFt
-	VnMKrVZTSwRlsh87f4eRsvX9oDEnV8KKvrryFZ5coM7olKG/ca9fMY5JMAslr6Vn9fox9azhs20
-	ujLyEPKk7yjCEb+80L9ogo/5t7owf/a5UI7bHq17Iw/sxZuu14WI4ZlQXKQ/Vw3xXn8ny4m81xm
-	zI6fCLxpyd8m+uHY+rzIQDWgQrshNtVPGlIQm479KHEFrrKTBKzwIpsjmNEamThSmyiohg5xnh/
-	toXjEPLyVFtOCe5ICck1d6swwc468YrKGE87p73StWiXOO0Y8En5unIzZ2Xm8+XMgvavOjUVGg4
-	9INtj9kxXR78f3F2gzTUVVCa7634Jp9s/y80+3z/IxOsVxfMc7Fb4S0U8Wc98rrWi+5YKKgeehy
-	fMNGVG9a8vt9vlNFP1Y5XGAknnkXmuikIeCSuyWfVehanVDO74bNos49Hgk5jEXn2QLFH2ksOxO
-	5j5e0BhL/ItD;
-From: Mattheus Happe <mail@tioan.org>
-To: Kyle Switch <kyle.switch@motor-comm.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- David Yang <mmyangfl@gmail.com>, ming.xu@motor-comm.com,
- wei.zhang@gl-inet.com, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v18 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-Date: Fri, 11 Dec 2026 18:08:01 +0100
-Message-ID: <0b8be4512cf3413bbeb6f9df270dc89b@tioan.org>
-In-Reply-To: <20261202084022.3716891-7-kyle.switch@motor-comm.com>
-References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
- <20261202084022.3716891-7-kyle.switch@motor-comm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7nM6dEr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D3D31F01579;
+	Fri, 11 Dec 2026 17:10:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009006;
+	bh=R0CfT8LywCJYpLtPebqEs4RJoZhLdCZAYyBGljtEohs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=S7nM6dErFwfZBww8VDmqaZ2Ozo0WochovzGtHY2nyE8F7O7ZszTnWxruzqfMfHFZs
+	 FdvGIpWMxRufVOhT9cwnu5AE5jSal6gM5t37nFMuC6J6+qFImRDNqeKFCVvVMoPFE2
+	 BbnG8Tg46JmGFH0qAXwFiEt9FBymiTpki+b7g1spvWuiJiOhVGOG5XbRE9U6lOaQjz
+	 y0wJIsmpdi/TmQ+BSq1Vvxw1TAMPLP9lQTyEAUbi613KWdH+k1rowH1Qgbg+ckNUHU
+	 +3fFr3EqZfjD8557XKNY2GT+iWC9FPlIXKoSRrBSu8vgzScR8Rl5d5w3inIN1DvtZI
+	 NI0XM7exg0A5Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB8F391B06D;
+	Fri, 11 Dec 2026 17:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,34 +53,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179700900466.821363.5041826887526800463.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 17:10:04 +0000
+References: <20261211103028.119482-1-antonio@mandelbit.com>
+In-Reply-To: <20261211103028.119482-1-antonio@mandelbit.com>
+To: Antonio Quartulli <antonio@mandelbit.com>
+Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ joe@dama.to, acassen@corp.free.fr, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-rdma@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Hi Kyle,
+Hello:
 
-the YT922x switch ops in v18 still have no .port_max_mtu, so DSA keeps
-the user ports at ETH_DATA_LEN. On a GL.iNet GL-BE14000 (YT9224) this
-caps lan2-lan5 and sfp at 1500, so for example PPPoE with MTU 1500
-(RFC 4638, needs 1508 on the port) cannot be set up.
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Going by the register layout in your yt92xx SDK posting (yt_port.c,
-yt_reg_922x.h), the limit is not per port: the GMACs share
-GMAC_GLOBAL1[31:18] (0x80580), each XGMAC has XGMAC_WATCHDOG_CTRL(n)
-(0xd0008 + 0x800 * n), and JUMBO_CTRL (0x210228) holds a global value.
-On my board all three are 9216 after reset.
+On Fri, 11 Dec 2026 11:30:28 +0100 you wrote:
+> Without cache injection (DDIO/SDCI), the first accesses to a received
+> packet's headers and skb_shared_info are DRAM misses, and the
+> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
+> them. This caps the packet rate of a queue.
+> 
+> In the linear striding RQ path a packet takes one stride and the device
+> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
+> strides ahead is known without its CQE: prefetch its headers and page,
+> and the line its skb_shared_info will use if it has the length of the
+> current packet, as in bulk flows. That line matters when every packet
+> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
+> 4% without.
+> 
+> [...]
 
-I tested a small change on top of OpenWrt's copy of the driver: read the
-three values at setup and report the smallest one minus ETH_HLEN,
-ETH_FCS_LEN and the tag length as .port_max_mtu, with a no-op
-.port_change_mtu since the limit is shared. lan2 then takes 1508 and DSA
-raises the conduit on its own. The patch is here:
+Here is the summary with links:
+  - [net-next,v3] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
+    https://git.kernel.org/netdev/net-next/c/c8324f589658
 
-https://github.com/openwrt/openwrt/pull/27110
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Could the next version of the series include .port_max_mtu (and
-.port_change_mtu) for the YT922x? If you prefer to set the frame size
-explicitly at setup instead of reading the reset values, that would work
-for me as well.
 
-Thanks,
-Mattheus Happe
