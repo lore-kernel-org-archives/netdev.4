@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982067;
-	b=dqpfbCg6d67DVYC3uhJ/bXz6D1xxZdnmwjxkW1dXkULfTfrzUhZaWLU1iZ9Y4cBTUmbp
-	 7GsE2qw4JmD6ipxV0EK++/F6924zRH/bpos4LWjwlHlUOI9R9QaFQvH4ZVT+r3VhN2fsv
-	 cQ6G4/IN5LUFGazBhTSUECHdkGAueMUv5M4RnHtWlsa2qBGTXJqOItRUkPyj4MJd7YAXr
-	 bp7YnYu0QKHurh7cF0Z+yH3Q+DyT+zHz1VtMoEkuaYs+yVNUOG1kbbRPUuv6ygMVY2wiE
-	 paCE0LVHQ4QCARb0M/WFhl0y526n68kChhiOtjUemTBVigmGRNip/yVtuy01fWCJbAQ==
+	t=1796982069;
+	b=fNbtkYVxu6wKmYo6IVprFecYg4Tc5bM8T4DldQcChYY6BnLe45H29P1IrBxEXq9gnRuq
+	 /DndNWXunoLkb02psuLJrfrmMK/Zv579iRMPREzdxnmeELNcMSfrQ0zNmKQMwTs8uvQV2
+	 mwxmKiERJa+MqT6OFah4W9oZR2gT4GiIrWzACXqsWRQ3dD0p7yBle2Zc09OcPeBM1EO2x
+	 djQ7Bn6IKesascGXgtI0LeG5EADXp6gUttNRt9bf7Vhw+aE/erx3BHtT4LYAf5WPHG1eb
+	 1vYl6Qe2Xin3vV/+eNmj6x1yCv8JXqRUzsfTAEAgAYoutPBRCAVk6tn5QPvv08ABlkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982067;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 X-DetectorID-Processed:Content-Type;
-	bh=8bdugJZiwmc5GAONBlhjbokKPIrKWTqTnO1rya7SNII=;
-	b=RlOnCTv6pDzyBvxdoC0Zw7olsFNuStlBUiY/mlf371y9nqNdlaEhoYhLskhl+5jpkoGJ
-	 MrQOaVAVoGdKlCX7eRMtcpt1K5Hi6eB0xBmZh+j2oENaDty4TOVfythcvlD8eOXcLW6st
-	 ZY+K91vuJv2Xdu6ZlQ040KfcQ6twDshXhSOruNATVxzU3MFbTUyD+sif91BELjDsaXXrx
-	 U4erxtTr7CGWZ4ENlIS5wybG2IbTwW7oI1LCJMcrVxdn1uQwxivPwrdOqRYKxmpB+EZKl
-	 91hK0X7pHW4xA7k1a6smdWIHnhy4WgecRE10G6Ct59CIOTaOXoFpZxjobAE17Bq7fTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982069;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
+	b=YxpudmC8AQRW14nyWLJQJmGgLxYB6/h/LUJrf/eA6eDIv+YarD0R1gsWMZivQHleCx4a
+	 P7BYR3BXMZ6wS2GuXcM27Ew5JME0DfA6ohamMFgTp+XJWhQs/+Ldp0naST03wq4mPYCNO
+	 GiTiUGT5ehYLGHv9cclopS49Qx80rb2P4JWMoNGy2CvMYIXndVxgifuMuUyo2r8OD6IB5
+	 CNiBe9lNktEleJZU2s1T1neZlWlYfVdYqBAafS+r+t+F8qOwbjAORXWoq5fzpWFlm8RXq
+	 wcmLzZLMDtAcCZyOETHNEtL8MmsKhmURcHHNQgb/O71DpvdWW49CfWG2iUWA9FqOu5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="apmY/fKe";
-	arc=none smtp.remote-ip=74.125.82.226
-Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DC8606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DC8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9693606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9693606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=apmY/fKe
-Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3874cf7625cso699240eec.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:41:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796982065; x=1797586865;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8bdugJZiwmc5GAONBlhjbokKPIrKWTqTnO1rya7SNII=;
-        b=ltZtkxCMkXUwGemks0mMV2VKbvohQMjYYycY7eXwwQLY0ncUjmm85xFaDtaJoNP7ye
-         DpJN8UbDCmgEiTqmk2HIRA3nLms7DTQVeROaZ7/dyjRFOcoFmPXqKDTi30xDxVpFSPXy
-         H0B0L56ZNzl8ey2pNJRVWqjyxzu/UuQJlsiNj91dAyprpj47a7+OAW2pGAAkGy3chC87
-         7h4trujxvYo3Jc9N1upUgh7AfDKOU9TUhNx8nJM6MkMrvsqCU4TqsrpysN2zaGARGScB
-         Gs8LkBuXa/yTmT1m394Q0CuqHgExPk5ZmMu4fJo2hMSpYLDqNRiuGIP2gV5mF2oDz8bi
-         tovg==
-X-Gm-Message-State: AB4q+uGIoxhzbHxnxBzeee9vqA+ejSrSZ3GL8/m1L+ZFAHfBRIeuJDdS
-	mA//fHngl2jnD30sDFrhzuNIF+WrWO7mdn8nTf89uzZF1v4fKmBu2QqFutlKNeW9x5KO8Ye2I5p
-	2IBgARXJwVs9gfNmeGd7IDyEoOqoAfUPIzHFT4oYl/JLdHpqoUWED84TtLmSl7DoImwuPRSQH1Q
-	ccajtZ6psXVRULodwDiiRxVaGAYfXvkHc7CmFd+m9Svf854LrmzZTK8//CNokj5dQ+647LhQ/bw
-	WfKEODQTh6hOXPHig==
-X-Gm-Gg: AZFdTZfAjo2KEfOhG2FE3V/2OXY2SC221fMfs/h3k57uyqRILwRW8YMzo/qiZKe4uWU
-	zSdBgNgjcfmMQdfBu7yg9LDgVUI9beWt+GlSIpp0x+0SAPY7aLDYO2PvzIR++y/HVxxl/b0Sr+u
-	VKfWCvVpA9RnWxLsyGfzgTipU+PMYYPvtEvtkNbcSnD9aroJRPAC7vsLBaAwpXl7i9q9ptXjq+7
-	jySHEEbSucA275N223BfCSPuZY0rxzBiw4lEw4mdZ8gDjK+2EKvB85eSzBAKhTHZgEAbIswRJnp
-	Wzn7H6SgaGVbu8KQGwNIW26xOA9/UKLscRwC1Hi1Kx+SwK9hovL9lPwCCd484I9KW1tRIcFxiBB
-	nYuKZmJs99zmpcKCvqtWo2T+3e4XsRh74tI/+YQDPcnmcYVawyu3CBZ+KbsDFG6LFVw==
-X-Received: by 2002:a05:7301:1282:b0:389:9f1e:2354 with SMTP id 5a478bee46e88-389e368a0f0mr2298384eec.34.1796982065129;
-        Fri, 11 Dec 2026 01:41:05 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389e7796fbasm134541eec.15.2026.12.11.01.41.04
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:41:05 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-384c78aa0dbso859376eec.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:41:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796982063; x=1797586863; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8bdugJZiwmc5GAONBlhjbokKPIrKWTqTnO1rya7SNII=;
-        b=apmY/fKeu/I42c2lKCvnDFKkxvgFxiU9ulCNa95MXJeONeAOH7C+2jXoDBuGZEheCY
-         ihy/roo7zmMVQ5GOjOoTHueSuWFq2SxmOt8iRIiWPU6IsrnhoRTJr8bh2bxqw8/qLq1o
-         zoZ5P7EwMlo9G/8goeA0i5RWKaL7VVyjFj2zM=
-X-Received: by 2002:a05:7300:6917:b0:386:b006:c8 with SMTP id 5a478bee46e88-389e368d6cbmr2072921eec.35.1796982063461;
-        Fri, 11 Dec 2026 01:41:03 -0800 (PST)
-X-Received: by 2002:a05:7300:6917:b0:386:b006:c8 with SMTP id
- 5a478bee46e88-389e368d6cbmr2072896eec.35.1796982062773; Fri, 11 Dec 2026
- 01:41:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 157971A1A4F;
+	Fri, 11 Dec 2026 09:41:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DC08460223;
+	Fri, 11 Dec 2026 09:41:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D8B4811ED003E;
+	Fri, 11 Dec 2026 10:40:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796982065; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
+	b=KO5Dyv+KFDfOVfXCv2LZIujNhY8gbEvyXlzdcFqa2KI9lDHHndD412a2c56bv9zQDx0bIk
+	TwUjP+Kl+qon6/KHwNwAuDFNH37A1gAJKEtp/d+1pptzzDb/nYxqJSXkWWGIyfKkUdpqYq
+	W39cMYPaxzpR6ZGugOXZwgqx1LkzhTNKWthT/cQVtYNhK6X2RZMGgu2OIhZcVUFHZvjQD5
+	DWpbdIldhW2zB8Xg9Y2A0gK4gE/do8GAJ+1HTk+HFl54cO01/EWOxQ4MlMzqjEbYvuiZdB
+	CCk7jDXgpHbHKz0+whKcAJeNFm0JfbocKpFQsYQYUhXY3RU2yuhneaJq6CsCOw==
+Message-ID: <84048069-8688-419a-9383-78b14d35db0a@bootlin.com>
+Date: Fri, 11 Dec 2026 10:40:58 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,144 +62,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211080403.1140438-1-mmyangfl@gmail.com> <20261211080403.1140438-2-mmyangfl@gmail.com>
-In-Reply-To: <20261211080403.1140438-2-mmyangfl@gmail.com>
-From: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>
-Date: Fri, 11 Dec 2026 15:10:49 +0530
-X-Gm-Features: Aa3M54pYqSGYOobwq_ov9DcwBdfn9A9pmhsA889Ea27i9qrEeHenurpTmtDJUMI
-Message-ID: <CANXQDtY8GLeEjY-okuxj0paR6mYh02SfsW-mbEJvUEyZrwdMsw@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] bng_en: Linearize TX SKB if the fragments exceed
- the max
-To: David Yang <mmyangfl@gmail.com>
-Cc: netdev@vger.kernel.org, Vikas Gupta <vikas.gupta@broadcom.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jian Shen <shenjian15@huawei.com>, Jijie Shao <shaojijie@huawei.com>, 
-	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>, 
-	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
-	Jason Xing <kerneljasonxing@gmail.com>
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000009675390662587d81"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
+ descriptor length limits
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Ong Boon Leong <boon.leong.ong@intel.com>, Chen-Yu Tsai <wens@kernel.org>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ bpf@vger.kernel.org
+References: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
---0000000000009675390662587d81
-Content-Type: text/plain; charset="UTF-8"
+Hi Lorenzo,
 
-Hi David,
+On 12/10/26 17:48, Lorenzo Bianconi wrote:
+> The XDP TX paths program each buffer into a single TX descriptor and
+> store its length in the buffer1 length field. The width of that field,
+> and whether a second buffer is usable, depends on the descriptor type and
+> DMA mode:
+> 
+>  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
+>  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
+>    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is split
+>    into buffer1/buffer2, but the XDP paths never program des3 (the buffer2
+>    DMA address), so the DMA would read buffer2 from a stale or zero
+>    address.
+>  - Legacy normal descriptors only have 11 bits (BUF_SIZE_2KiB - 1), and
+>    ring mode has the same buffer2 problem.
+> 
+> Neither TX path enforces these limits. Lengths that are too large are
+> silently truncated (chain mode, GMAC4/XGMAC) or misprogrammed (ring mode):
+> 
+>  - stmmac_xdp_xmit_xdpf(): an XDP_TX program can grow a frame with
+>    bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
+>    normal-descriptor limit with 4K pages and every limit with 64K pages.
+>    A devmap egress program can grow the head of a redirected frame the
+>    same way, up to the source device's frame size, after the MTU check
+>    in xdp_ok_fwd_dev() has already run.
+>  - stmmac_xdp_xmit_zc(): the length comes from the userspace XSK
+>    descriptor, which the XSK core only bounds by the UMEM chunk size
+>    (up to PAGE_SIZE).
+> 
+> In stmmac_xdp_xmit_xdpf(), check the head and every fragment against the
+> maximum buffer length for the current descriptor setup. If one does not
+> fit, drop the frame and roll back the descriptors already programmed. On
+> GMAC4/XGMAC, also reject frames whose total length does not fit in the
+> 15-bit TDES3 packet-size field, as a defensive check.
+> 
+> For AF_XDP zero-copy, dropping single descriptors in the TX loop would
+> desynchronize the in-order XSK completion accounting. Instead, refuse in
+> stmmac_xdp_enable_pool() any pool whose chunk size is larger than the
+> maximum buffer length. Binding then fails with -EOPNOTSUPP, for example
+> with 4K chunks on normal descriptors.
+> 
+> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+> Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
+> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side")
+> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> ---
+> Changes in v2:
+> - Add missing TX max buffer length check in AF_XDP path.
+> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/common.h      |  3 +++
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 33 ++++++++++++++++++++---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 10 +++++++
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h  |  1 +
+>  4 files changed, 44 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index a972bee66504..d7eea0629806 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -525,6 +525,9 @@ struct dma_features {
+>  #define BUF_SIZE_4KiB 4096
+>  #define BUF_SIZE_2KiB 2048
+>  
+> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XGMAC) */
+> +#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
+> +
+>  /* Power Down and WOL */
+>  #define PMT_NOT_SUPPORTED 0
+>  #define PMT_SUPPORTED 1
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 39a65e9753ab..e446a289480c 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
+>  	return plen > len ? plen - len : 0;
+>  }
+>  
+> +int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
+> +{
+> +	if (dwmac_is_xmac(priv->plat->core_type))
+> +		return BUF_SIZE_16KiB;
+> +
+> +	if (!priv->plat->enh_desc)
+> +		return BUF_SIZE_2KiB - 1;
+> +
+> +	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
+> +							 : BUF_SIZE_8KiB;
+> +}
 
-Thanks for the patch.
+This conflicts with Chen-Yu's work, we shouldn't need to do the "- 1" thing
+anymore :
 
-> Fixes: 4d6a60057c34 ("bng_en: Add RX support")
+https://lore.kernel.org/netdev/20261208145335.2357050-1-wens@kernel.org/
 
-Could you please update the Fixes tag to the commit that introduced
-TX_MAX_FRAGS and bnge_start_xmit()?
+Can you look at his work see if this works well with this current patch, and
+maybe rebase onto that ?
 
-Fixes: bd5ad9c052c8 ("bng_en: Add TX support")
-
-Thanks,
-Bhargava Marreddy
-
---0000000000009675390662587d81
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGqjCCBJKg
-AwIBAgIMFJTEEB7G+bRSFHogMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNTI1NVoXDTI3MDYyMTEzNTI1NVowge0xCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzERMA8GA1UEBBMITWFycmVkZHkxGDAWBgNVBCoTD0JoYXJnYXZhIENoZW5uYTEWMBQGA1UE
-ChMNQlJPQURDT00gSU5DLjEnMCUGA1UEAwweYmhhcmdhdmEubWFycmVkZHlAYnJvYWRjb20uY29t
-MS0wKwYJKoZIhvcNAQkBFh5iaGFyZ2F2YS5tYXJyZWRkeUBicm9hZGNvbS5jb20wggEiMA0GCSqG
-SIb3DQEBAQUAA4IBDwAwggEKAoIBAQCq1sbXItt9Z31lzjb1WqEEegmLi72l7kDsxOJCWBCSkART
-C/LTHOEoELrltkLJnRJiEujzwxS1/cV0LQse38GKog0UmiG5Jsq4YbNxmC7s3BhuuZYSoyCQ7Jg+
-BzqQDU+k9ESjiD/R/11eODWJOxHipYabn/b+qYM+7CTSlVAy7vlJ+z1E/LnygVYHkWFN+IJSuY26
-OWgSyvM8/+TPOrECYbo+kLcjqZfLS9/8EDThXQgg9oCeQOD8pwExycHc9w6ohJLoK7mVWrDol6cl
-vW0XPONZARkdcZ69nJIHt/aMhihlyTUEqD0R8yRHfBp9nQwoSs8z+8xZ+cczX/XvtCVJAgMBAAGj
-ggHiMIIB3jAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBkwYIKwYBBQUHAQEEgYYwgYMw
-RgYIKwYBBQUHMAKGOmh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjZz
-bWltZWNhMjAyMy5jcnQwOQYIKwYBBQUHMAGGLWh0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dz
-Z2NjcjZzbWltZWNhMjAyMzBlBgNVHSAEXjBcMAkGB2eBDAEFAwMwCwYJKwYBBAGgMgEoMEIGCisG
-AQQBoDIKAwIwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3Np
-dG9yeS8wQQYDVR0fBDowODA2oDSgMoYwaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc2djY3I2
-c21pbWVjYTIwMjMuY3JsMCkGA1UdEQQiMCCBHmJoYXJnYXZhLm1hcnJlZGR5QGJyb2FkY29tLmNv
-bTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNVHSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAd
-BgNVHQ4EFgQUkiPQZ5IKnCUHj3xJyO85n4OdVl4wDQYJKoZIhvcNAQELBQADggIBALtu8uco00Hh
-dGp+c7lMOYHnFquYd6CXMYL1sBTi51PmiOKDO2xgfVvR7XI/kkqK5Iut0PYzv7kvUJUpG7zmL+XW
-ABC2V9jvp5rUPlGSfP9Ugwx7yoGYEO+x42LeSKypUNV0UbBO8p32C1C/OkqikHlrQGuy8oUMNvOl
-rrSoYMXdlZEravXgTAGO1PLgwVHEpXKy+D523j8B7GfDKHG7M7FjuqqyuxiDvFSoo3iEjYVzKZO9
-NkcawmbO73W8o/5QE6GiIIvXyc+YUfVSNmX5/XpZFqbJ/uFhmiMmBhsT7xJA+L0NHTR7m09xCfZd
-+XauyU42jyqUrgRWA36o20SMf1IURZYWgH4V7gWF2f95BiJs0uV1ddjo5ND4pejlKGkCGBfXSAWP
-Ye5wAfgaC3LLKUnpYc3o6q5rUrhp9JlPey7HcnY9yJzQsw++DgKprh9TM/9jwlek8Kw1SIIiaFry
-iriecfkPEiR9HVip63lbWsOrBFyroVEsNmmWQYKaDM4DLIDItDZNDw0FgM1b6R/E2M0ME1Dibn8P
-alTJmpepLqlS2uwywOFZMLeiiVfTYSHwV/Gikq70KjVLNF59BWZMtRvyD5EoPHQavcOQTr7I/5Gc
-GboBOYvJvkYzugiHmztSchEvGtPA10eDOxR1voXJlPH95MB73ZQwqQNpRPq04ElwMYICVzCCAlMC
-AQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMf
-R2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMFJTEEB7G+bRSFHogMA0GCWCGSAFlAwQC
-AQUAoIHHMC8GCSqGSIb3DQEJBDEiBCDkxQWLXvS0JUNP71ZjQwg+hXAGFWhDIZaDK84Rl7xNgTAY
-BgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMTEwOTQxMDNaMFwG
-CSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYI
-KoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBXhZkM
-ncGtWcyA+RgehSCu/8H/ENqmiHaq9rflu3bjTUqwAIGLtglmQD6azt4uI647a0CotuOf0CuySoCw
-IbJPaj4TppFhQb7jkUp3wvuWyV1CkhcB2sSbPOSkhAzIZ4yjKQvZXE+1mIB8Tb//pXKhP0d0+p7+
-NYSAyeVVwL6O7rAMpwLg+arNa/be+svACGNP2Z2Aoo+QJovYBJRVyyl6etiFMKTCUJLVvcERJMp/
-SDjOkDt+5l0hv8Fe+7MLA4xUt79WQBaxNGwvuuN9IuGh8ufKiSaUYzu2v/RKOLqevhqqNtwiX0CZ
-7xpYoYf6XXs+6cNtQU0tUA14cKjO7WRt
---0000000000009675390662587d81--
+Maxime
