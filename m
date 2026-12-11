@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999122;
-	b=HNjqTjjltX20tGra4KQYSVgYhGT5jvSu+kWYOOk+kf9Bj/ewe/sN549l/L544o36/KFB
-	 AFbuIC+02Km++kBaWekTNAoRFSUm4WgUpLx00aOfUp5jVobJF2M+UUgKksYdBetP6Og2/
-	 r7LYKxlR6IsWsc47o0AWx0ni7/wmqp5M7AjHdLY1IQtufpo1TUYlSutuGhBHdRJFu9DG4
-	 lBtUY0xw+OpiqfPVxWumIp9YRR1e/qPanPHbq2ATH+xSbHpU1KA1axXTMCSbdFdlrFQ14
-	 URmyRbR4lL0BwInjW7vp6mG2j8U8lBMk3Hsa18bxNpl0ysUkLM6khyHBp0rhAh6l6qQ==
+	t=1796999375;
+	b=EA8bLJohUUB6E26yVlDQratAQk5lh97SgzerUVZDeF0ELKQ1+nKMgspCUR5Az0tcSLNf
+	 bLH/t2FrBJJRucmgsRL3mbEEvqZjphtTrmMaZfP3+udkTl4RUebGI4PRvSo6eVs86wRG0
+	 P0ZKLpJ5rTGE7SqGHbTuOS/I+otppGe+YihZ4Qj3SaNP6iOIJE+/bhKHEQx2f7zdUljI+
+	 utR8ME7XBzrTETqQRXmIxJaqL1Q76+nJ8zKJ86EPaHXkJHVN+zsAym/ppb+pkwNYLOuRU
+	 HKXFSgVG+if3xDj/vdAVSAXmLw7jhy6nkukLELq9v6zDODbtQ/WWFnDF1Sz7pHVn4aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
-	b=FfGmMnys3msQ2TtOlKN50Rvyuznjv7AZzFx6sfR82xWIuJrPtrUHYuB51SnClCmf8Ljy
-	 U7lu8VAN+YSJCx80hzg1IkM+oWDEnqjq5n34rl3osdTKp611WNJtS5ly2cDeX/KQtfuPl
-	 i6gT5abVCwX0RqjDbGrNW8O33/DpHBM52ukIdeGIOj4TgdDRuS+ITRCFyGtfjdc4HnoGD
-	 KaJgH8gptlnSCYbNiSLxuuXguJfrOw9ayIm0AQMINaQW9onS49AHQp1GkvV/IV9XGTRLP
-	 i4pcoHzSUR/PIxEDcSSvrjCDXEOKRseQgldBykwsSFOM+BLRLxk7lsB2tYI7efihQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999375;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=M4XoNVImDacMK/7l+ox5nBjcG4VxAGvR70pa8htU1bs=;
+	b=0iIBC6HLMXnuxDMHmFGi0Lt0CaDLi0mZT1hL+Unw0TPAcvyb3P5dziexfvQvCyi+sqjf
+	 QjYKmQqV05ApXtqIlkshHwnMkCuUdqjx2a+uoKDWNXDFdRbtrjGm3hjVBeFmUyLmSh84k
+	 0TkooqfWmGyJl0iDuYqvK/DxO3aQNCh4pcQ7WOROxjMxWFpWahHj4tEhn76Dz9PzeP46A
+	 5A9S/5pNuoH1/pf+6A7ch9FvgRB+FugJo/nWLbx0slWTcZbDITa/D/ic/E0cTGtfoyadY
+	 VEC/ZETl1xEuTDp/wclq//dEgvMBFm9XW4K0zqB89nVWeAo8/k+KRnGV3TudaKJoAoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0qtp6j;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpB3PAyj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0AD606A339
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 14:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA0AD606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A67606A327;
+	Fri, 11 Dec 2026 14:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0qtp6j
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5365d26ccbdso9502981cf.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 06:25:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796999121; x=1797603921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
-        b=tO0qtp6j5MfNlOfR9Id/qtrJBt4ZaFG2UuC2PQs1+unTY9A55jlw7KDYDc8v7rvw4Y
-         CN9ZimkbOCQbGmWItDOyaejH05lGdQregTomRs6yNvtPTXYBDhq7FBq6Mgz9Lg22zQS7
-         nslQXOKmVArcdkzEnlAzh3bAz9B+0QPrRZ+UZoCB7t2npr5iwetKFrf2LmNGcR2GFQrb
-         cFmlIi7rswckPUF13WEoRB+bfskvSOGgnFlyUUbzq1+TLXNOKsmWAum/D2e3MYtByjsR
-         Ub4z9LkL/heN5P3wC5bLil0PSYzkEzGn1Je6dXWQrbRApjdAlpXxUX+cFolNXDNOqE9+
-         P56Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999121; x=1797603921;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
-        b=HTSFFznxt/kR4oJR06ZvSa2+dKzc6x8gnYtLVi7S8v21oetb79wN/LRU8qY2jiKGmh
-         OoDRGL8eh4bt8+5myAC8UKxYaK/ihK1rsXhSpT1vFrL6jyTHstxWlS+fxzviZgwQSVbn
-         bw9C9FljqTbqlIIp6ktQJDPgVyodiuRd4hYUE5pYyO+0yUu47r0gGqVFTqf1MmQHrYMV
-         KeolyzKNYUMnfxKQiEmnQuXegiDu6Mxrn1n/J2Qa0qFGNfhOlUsvDqPzPBq3S6DisNZl
-         hqOHyM9ptH33TdiqbeOfxgh+V22ULxWVs8EviaOIHykqzL3y6G/7P5enlmxytD7KhBpd
-         g1Ew==
-X-Forwarded-Encrypted: i=1; AL+hErG5nzYXxKQzmYWzlsdiYKqLeai1TcG0vWsGu7Z48MehumBjSXNVhMNtpnYnc0peG/lSf2TR3Ss=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9L+D8oVe56wg9qDSAPGkuq5/OXwAZRzJuDqtM2CXptsJEIzyf0
-	ZWJz/XhO6Ljs8tutWcoT9bx2xhDKaHzEs8DjmHedKBo0+KOa7WfnbDknL/N2sRI+5NQ=
-X-Gm-Gg: AZFdTZfwdKncfxJe+Zp6rfgg3Pju2bQuHTW0Q6oeHkl9MsRZMe4qpmGFXJ+hAk/E4Oc
-	UopTnRbFnoyn9U79weaziJztxl0aE/TxSWA3SlJ67pALF/zvQlOeYFLHAXleu9XO7qSsygfQUj5
-	beTzTaaHfmA8fXpW7ZAQzhNCFtRf9KfL/tpqGFCPHun7WDlshfIPWEJIIOlUmwUR1PoYaZFoZrA
-	n0eMLmP1FOQOaioMptX4OkipE2xl2nl1GMNwv9z8UEJsLZj+HvE4UScALjcJIRMfg6YNz/lC6so
-	vic9+7s1E+QV+5AtH8eZOjL69tBLi/HJfjPVL33EabrLlYx5GGJ2IM4+P3HWvCqXVf+awjBVFyc
-	cD1h3xTRHHcicf6hP2Nc9Z7zU7K/ZuVSMWZehhPNaheay4Wbry3Gmen/JQsLNYtzUXpM7UL7CHV
-	XPOPRxwWTppqcLXlSNQC2RljfEf+Sk/smwH0KLaXniA1Ncdv6LTacBlzpWO+yhvo2+0SSIZ/M8c
-	tNF0oaLiv9Fljekl3QnLYw5pynO7qR475Sez+Q1ddn2PUQYT5G/q3/j4wb0OzfRc/4T4WCPZ+wH
-	0aNfFDQHDIIQDyPwl13SLh9OCojgQL4+l24yK9O6abawglPR0XPKycpnnyxgbnloSuM0b+Uk
-X-Received: by 2002:a05:622a:164f:b0:537:b9f5:cd69 with SMTP id d75a77b69052e-55e9913a0d4mr53422481cf.75.1796999120607;
-        Fri, 11 Dec 2026 06:25:20 -0800 (PST)
-Received: from localhost.localdomain ([2600:4041:5c28:200:c579:420e:c171:2146])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3efcd95sm22146616d6.36.2026.12.11.06.25.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 06:25:20 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] vhost: log all IOTLB segments of used-ring writes
-Date: Fri, 11 Dec 2026 09:25:19 -0500
-Message-ID: <20261211142519.94248-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpB3PAyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF791F01562;
+	Fri, 11 Dec 2026 14:29:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999374;
+	bh=M4XoNVImDacMK/7l+ox5nBjcG4VxAGvR70pa8htU1bs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XpB3PAyjLW8T6Oi9G3yzsR8DCh9aMbAsh8u6FMH9azpYTPbCcFBJxOVSyNsIE6oWt
+	 3eYAfdtqMb3wh4839ygc3J1Y+1t+PYRPjGWGVbwvgaDhtivUQZ7TuHaJFjnvuRbm9p
+	 rNKiX2w1CCzSeADXRDxGGJTWnZ+mMGveDq4ka/kCxo/6oH+47ONU1NMDQrmRjKOJv/
+	 cW1egEgPBUSIFqH8RQBqItHAXWwg98H8aH0giaTcG5yhRMXE72XOLeEfLqchOahWXN
+	 cYEy+8uuxHdg3xoYgsUNGgMP4ysPP3G13PepuitrgYKihevrZkh3hsxzLrxCOda6XI
+	 61UpY7ObjfKWw==
+Subject: Re: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
+ pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
+ andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org,
+ antonio@openvpn.net
+Date: Fri, 11 Dec 2026 14:29:33 +0000
+Message-ID: <179699937362.3148.8536187930212102650@kernel.org>
+In-Reply-To: <20261210141027.1691668-5-antonio@mandelbit.com>
+References: <20261210141027.1691668-5-antonio@mandelbit.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,65 +63,164 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-With a device IOTLB, log_used() stores the segment count from
-translate_desc() in ret and then reuses ret for each log_write_hva()
-result. The first successful call sets ret to 0 and ends the loop, so
-when dirty logging is on and a used-ring write spans more than one
-device-IOTLB mapping, only the first segment is marked in the dirty log.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Keep the segment count in a separate variable.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The issue was found by Claude Opus 5.5, Claude Sonnet 5.5 and Claude
-Haiku 5.5 running Quality Playbook, an LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me.
+- [Medium] The commit message names the root cause itself: "ovpn looks up
+  the peer by its peer ID without checking that the packet was received…
+- [Low] The commit message presents the whole change as a fix for the
+  inet6_sk() NULL dereference, which is why it carries Fixes: and Cc:…
 
-Fixes: cc5e71075947 ("vhost: log dirty page correctly")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested on mainline b3b75d4f18c4 (after 7.4-rc6) in arm64 QEMU with
-KASAN: with dirty logging on and a used-ring write split across two
-IOTLB mappings, the second page was written but its dirty bit stayed
-clear before the change and was set after it.
+--
 
-A reproducer is available on request.
+ovpn: recheck UDP socket family before transmit
 
- drivers/vhost/vhost.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+This commit makes ovpn_udp_output() recheck the UDP socket family before
+it picks the IPv4 or IPv6 transmit path. On a mismatch the packet is
+dropped with -EAFNOSUPPORT and the peer is deleted with TRANSPORT_ERROR.
+The deletion goes through a new common transport_error_work item, which
+also replaces the TCP-only defer_del_work.
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 241a2e2a6e24..2fa4e8a46a41 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
- static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
- {
- 	struct iovec *iov = vq->log_iov;
--	int i, ret;
-+	int i, n, ret;
- 
- 	if (!vq->iotlb)
- 		return log_write(vq->log_base, vq->log_addr + used_offset, len);
- 
--	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
--			     len, iov, 64, VHOST_ACCESS_WO);
--	if (ret < 0)
--		return ret;
-+	n = translate_desc(vq, (uintptr_t)vq->used + used_offset,
-+			   len, iov, 64, VHOST_ACCESS_WO);
-+	if (n < 0)
-+		return n;
- 
--	for (i = 0; i < ret; i++) {
-+	for (i = 0; i < n; i++) {
- 		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
- 				    iov[i].iov_len);
- 		if (ret)
+> diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
+> index 055cdb1bee13b..b61df89453913 100644
+> --- a/drivers/net/ovpn/udp.c
+> +++ b/drivers/net/ovpn/udp.c
+
+[ ... ]
+
+> @@ -431,18 +432,39 @@ static int ovpn_udp_output(struct ovpn_peer *peer, struct dst_cache *cache,
+>  		goto out;
+>  	}
+>  
+> +	sock_family = READ_ONCE(sk->sk_family);
+> +	ret = -EAFNOSUPPORT;
+>  	switch (bind->remote.in4.sin_family) {
+>  	case AF_INET:
+> +		/* IPv4 remote on an IPv6-only socket: either IPV6_V6ONLY was
+> +		 * set after attach or the peer floated here via another socket
+> +		 */
+> +		if (unlikely(sock_family == AF_INET6 && ipv6_only_sock(sk))) {
+> +			net_warn_ratelimited("%s: peer %u: IPv4 remote, IPv6-only socket\n",
+> +					     netdev_name(peer->ovpn->dev),
+> +					     peer->id);
+> +			ovpn_peer_del_transport_error(peer);
+> +			break;
+> +		}
+
+[Severity: Low]
+
+The commit message says:
+
+  IPV6_V6ONLY can still be set after the socket was attached, as long as
+  it is not bound yet, which leaves a dual-stack AF_INET6 socket unable
+  to send to an IPv4 remote.
+
+Is that accurate for ovpn's own transmit path? ovpn_udp4_output() doesn't
+go through sendmsg. It does:
+
+ovpn_udp4_output()
+    ip_route_output_flow(sock_net(sk), &fl, sk)
+    udp_tunnel_xmit_skb(rt, sk, skb, ...)
+        iptunnel_xmit()
+
+None of these look at sk_family or ipv6_only_sock(). Before this patch, a
+peer on a V6ONLY AF_INET6 socket with an IPv4 remote kept transmitting
+without crashing.
+
+That makes this branch look like a policy check rather than part of the
+inet6_sk() NULL dereference fix. It matches what ovpn_nl_peer_modify()
+already rejects when the remote is configured:
+
+    (ss.ss_family == AF_INET &&
+     sock->sk->sk_family == AF_INET6 &&
+     ipv6_only_sock(sock->sk))
+
+Take an MP instance with separate AF_INET and V6ONLY AF_INET6 sockets. A
+peer on the V6ONLY socket that floats to IPv4 via the AF_INET socket used
+to keep working. With this patch it is deleted on its first TX.
+
+This is going to stable under the Fixes: tag. Could the commit message
+describe this branch as a behaviour change rather than a send failure?
+
+> +
+>  		ret = ovpn_udp4_output(peer, bind, cache, sk, skb, key);
+>  		break;
+>  #if IS_ENABLED(CONFIG_IPV6)
+>  	case AF_INET6:
+> +		/* IPv6 remote on an AF_INET socket: the peer floated here via
+> +		 * another socket
+> +		 */
+> +		if (unlikely(sock_family != AF_INET6)) {
+> +			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
+> +					     netdev_name(peer->ovpn->dev),
+> +					     peer->id);
+> +			ovpn_peer_del_transport_error(peer);
+> +			break;
+> +		}
+
+[Severity: Medium]
+
+The commit message names the root cause:
+
+  ovpn looks up the peer by its peer ID without checking that the packet
+  was received on the peer's own socket
+
+The patch leaves that lookup unchanged and only reacts later, on TX.
+
+In ovpn_udp_encap_recv() the receiving sk is never compared with
+peer->sock->sk:
+
+	if (peer_id == OVPN_PEER_ID_UNDEF)
+		peer = ovpn_peer_get_by_transp_addr(ovpn, skb);
+	else
+		peer = ovpn_peer_get_by_id(ovpn, peer_id);
+
+ovpn_decrypt_post() then updates the endpoint based on the peer's own
+socket, not the one the packet arrived on:
+
+	sock = rcu_dereference(peer->sock);
+	if (sock && sock->sk->sk_protocol == IPPROTO_UDP)
+		ovpn_peer_endpoints_update(peer, skb);
+
+ovpn_peer_endpoints_update() takes the new remote family from
+skb->protocol. ovpn_socket_new() only checks that the socket belongs to
+the same ovpn instance, so the packet can come from any UDP socket
+attached to it.
+
+Suppose an MP instance has UDP sockets of both families attached. Can a
+single authenticated, not-yet-seen DATA_V2 packet delivered on the other
+family's socket now permanently delete the peer here? Such a packet can
+come from a legitimately roaming client. It can also come from an on-path
+party that re-injects a captured packet before the original arrives.
+
+For peers on an AF_INET socket this replaces a crash. For peers on a
+V6ONLY socket the previous behaviour was a working redirect, so this is a
+new teardown path.
+
+Floats across sockets of the same family also go undetected. The remote
+and local address are learned from socket B, while TX keeps using socket
+A's port and binding.
+
+Would it help to drop packets in ovpn_udp_encap_recv() whose sk doesn't
+match peer->sock->sk, before ovpn_recv() and ovpn_peer_endpoints_update()
+run? That would remove the trigger for both families. The TX recheck
+would then only need to cover socket state that changes after attach.
+
+> +
+>  		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
+>  		break;
+>  #endif
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210141027.1691668-2-antonio%40mandelbit.com
