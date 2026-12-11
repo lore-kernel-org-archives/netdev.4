@@ -1,80 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013681;
-	b=KRDUE4ystSCIJ8ltUJ1l0LsHkAdMg9+FwOoKiY76JOPFYl6MpQzR+xvYNscDAZ2Cr7ZM
-	 7QLAuV3sa+a4Fkkp1O9I3d+1t46NmR/RyI6qvFD9SaeBsKNyG5tayVGiptquToVi0qEtK
-	 HYYSMDVHHMDKra4BouIRI912R6mXYvXsqV53gEacwLa6DBdkIF+jjW1JtOLwO4vvfqi9s
-	 dhiuY/A29pME/vYIohUr2kwxhuzTfkhZ6y6dfG3wgmfEB5wDa5qwIh9EgG2rS/EhAkb6p
-	 KOoT3H2btVaDovumeKuCa09C482Ao0clXOeh+zDtyRW6uObJCOlok1pBKHN84vbb54w==
+	t=1797013942;
+	b=M1V8XnqhNd/O9VCoLpygTlCkEhifxPWweVswmFJkDa4loMTVYdOOVY0s4uo1OAVVzI1A
+	 L1IW3k4BuC/jMgKQ25B/qb4jHrF19zWUOIJjCngScsY5NMLEx52AWZrXS0atem8GJm+vF
+	 ZzGWT7q9T3Z7CyC+BX8BszeeunxHvomCZJdHF11vBo/MwccU1TFJyiFM2EpaM21lepTXY
+	 7QWF1qm5KybKMf40fe6tLdxpcca6kaaAukVOhIgJ5cVOLI6KT09+svERe8yyfUOixo6hD
+	 5BzVShbt9DYIMC9uVCtaMw/r2Y1GbFJ3LsJ4mjjDpSDEH0kRFTS7x2rfSekCMnVfkIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013681;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=LX+43X3n0ikTUpoyX7FsYAEAAYlrwrgpx0cA8qzqcmM=;
-	b=cUBG4e+dF2ygCs7t1bByB4O1GSy4Dkfm0SJtYilTmyS5gqfZwpeOirBvOGFHGDwZ6cgn
-	 9j8VcbzaQeMcNEze2/NOsTp6LYTbpDl7Cs0n9xbYPDM+f6dTv2eW/UYogmsRAf8286HCI
-	 JjgveMiZNmsWVAJ/9XgwfN2+NCPYjXcDQLM25ay5M0FHR4Na+MKKfS5V4MdbDv4v2eDss
-	 iGDQGXh7FV+uqvUf8eSKsOWThxleErP26HfdpMPWmC3WMqxjRGHUNav8HkzGysnsX7Uqc
-	 v/mxAoMJbzTTw/v5w0wF4wbLnFNVIS8upOYKsRGRowCcJJUib+62XjzX2WtihxCv5/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013942;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s4SOPaYpV4cCCpHI1G/j8J9Dwgw7uD9zc4+Hmtr+7z8=;
+	b=hJ8N6bOlN6oYRA904jBoaaGwUOcZlUltBKmHBeAOjMIo2HCYgq+2y/mrmu/8GlBRDrbE
+	 AdXVEuolSD3x5IhdL4VoCMDtKYkXiVBv0xoyZpENJPkfr06YPR6Ge/WRSNKk06KLWCXAl
+	 NzfiRGfMup7T3nCsbq3na+ZPM6SpQGwdGktSxsSO0W/3hOnvy0SQKrPokrM9wd00I01JE
+	 IiX2QVCOAjfUsyRRbWEuH/4NOBV5C5Lz1uzjS8bunAm1CB573+iwksyJiytkxEVpZ3z9c
+	 5wvKsoTfs87YxiApPFTksPDBZcv9MMji8cI4WgofU6CMSlez6zLOVGNUSrkJ+ispI5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WdTvwDL/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DNTIeLpZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB332606A31D;
-	Fri, 11 Dec 2026 18:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF20606A31D;
+	Fri, 11 Dec 2026 18:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF20606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdTvwDL/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797013680;
-	b=XVNGnZaKG8ecz8SH4D8xQfwBYuz8tHIN0dqS2QVUzetw/JsRBrNbihaMoSx1pap9S3Xm
-	 dmL+5s7hiPIAUbqOp9mKlQfiXTz0aEzoouC+arL/Iw8UMaucynZDucOGPzcbOAFHLXOss
-	 B+Nt+BFP6p4kIeq4L+LuPdZwhh+qvG6k30SvK5iergzejgk6G/B4RF72eu2Md49xn3NZ6
-	 9ptIah4ZPzbbgLkukR4ST94Iggs1QN1zH5YmVXp+cTgZh7RjZtpN97ZnS1N5hd7OcdAl1
-	 +5hDEWcNuGR8U06L/QnUnnnFGiv/AX6UO6YVqz7iufT7hYQFz2PrghKx4YYqcdYo+rA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797013680;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=LX+43X3n0ikTUpoyX7FsYAEAAYlrwrgpx0cA8qzqcmM=;
-	b=B/gj+3wrc5/qljc9CHo8PXambGLsKWlzNuUvNNd1emijWeWLbEpAoAhr8QOqFVKu+opY
-	 wY9WcG6SMpQy9QkHkTMXf5kUu5MeHlLLRCMWRrNt5csukdsGBAGBww847Nx/pJN7q05Fb
-	 WYGJUdzcCUOkS+fs4IsNa0cE1jWn6dUMQFNqhjn3gjMnKOzwj4L9N1m8nR3SJ9j9MOzDp
-	 9IrvQhxwzHEdS6muCkCE7ScE3RGTCuw3WBNfTWBCHOLdetCQYwWTIrg6PP6ffmnyfVc1y
-	 KzowW2agg1Ia6seVAgQzsaU/LLl9moRy6R1TMDjLZmxEasAIO6aWnmse1tQiHf7nvcw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E0D621F01562;
-	Fri, 11 Dec 2026 18:27:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013680;
-	bh=LX+43X3n0ikTUpoyX7FsYAEAAYlrwrgpx0cA8qzqcmM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=WdTvwDL/nwpGj5yU0EiEAJwaDKGxW/OMn1CMQSLjD+qJvgzRFVBlifeabK6v5Msdz
-	 FrAUw5RLEpqk+t4u2FaKi/IVnL0S0A2744yyn4/3r19CrlMWqmiCX8nGWno1CLIwI6
-	 r6xK9bMfcWS1M7nRTBh7UZ+CUmSUOWpO0LHRhJ6Tfz0JlFezFcg+ZB9ExtGfzf0wP5
-	 xXgOIqQJTWn8zrOetdYWUwPyD9pOZW8oRzscB/smt6CE1nGHHoRUwoI+gEIQ/9nluk
-	 TBBW9mmq4JTl3RvxlSamkhA9QQ6QrLIT8Kcg9eLhZv14XP0P+0QEILzdFNNtZfYCIA
-	 LwfD9tNxRBNQA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6854B529A3;
-	Fri, 11 Dec 2026 18:27:59 +0000 (UTC)
-From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Subject: [PATCH net-next 0/2] net: ethernet: mtk_eth_soc: fix the PPE's
- flow accounting setup
-Date: Fri, 11 Dec 2026 13:27:59 -0500
-Message-Id: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DNTIeLpZ
+Received: from pengutronix.de (p20030102af17cb000705791b5e148598.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:705:791b:5e14:8598])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B28C22007E0;
+	Fri, 11 Dec 2026 19:32:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797013935;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s4SOPaYpV4cCCpHI1G/j8J9Dwgw7uD9zc4+Hmtr+7z8=;
+	b=DNTIeLpZCnHElKgPS661FsAtPgZB2Z3odYhn3AxU9GbfDtB6spYvpS9ww+FQgwn4v8vxvb
+	sfiTV97kdyKLWbkIue//rkbrV2JlM2TG2pu4z6DXWkOxYDv9sTeN2KGk9Uimbl0S/QVdPw
+	5B+XiyLbNbQrcdWDevZkL61bXJwkTjqpsEcfU/8dnxtmkcuWuejva3E+qNFUZJxd94jYKY
+	qBCfv65n04s9v92dhUG8e3jFsGxnjgRDJqOIxhbss0g9zWGFls5pAvLcq2o7PvEfR3ttbz
+	xx/+Hp+1sua9dldeTZMPqGIQq/mmx8S3rXGSIa7gi3BxF9XxdYYrdKTVfL2QgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797013935;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s4SOPaYpV4cCCpHI1G/j8J9Dwgw7uD9zc4+Hmtr+7z8=;
+	b=AyampX5pBRNBl54wBAtmjLCBoTZ3P/i6NRfCGBsdmOZT5KDLzOADjzKP8RAK7RKUX5vPm/
+	MJqibc/Tj9x7y+mZLYisSASo6s07l1hyQVfMUMLPlU+akVYgUOdAnjnL9e4LsOjc7VPmZY
+	1ecRfXr2aSeLo6VVvOvkxzTp8lsF+46H4Hdb7gQ7+GxywzUaDu+tF9vHyfnSUCrst33GAe
+	zEBLz2s0wKDOXf32RA5j0Pv/zEex2DPMEWOXatM1bzlrApTOZbnmb4Wc3Ien+f/r2mXz6m
+	CvF9uUfpMaxoYqkWJjDjXK7YBBDh8zIk2C25MFg1n1ZkkMipy4MOai3aj9aoDA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797013935; a=rsa-sha256;
+	cv=none;
+	b=UpK2rAQbgLF23VHzYy7av6HUpPGaYmb0WnnBXpa3WDMQ1JssmgkVn3C3HWmuh6wZgVKeE+
+	HqmIWD6rcm0/VM2vj4gPrw9uHNih1ek54cjILeQBeFwdcpO9urdgexT0GJaWbi9xruWQSf
+	ap9YRAVDYwCLfHJQ3atBY/t9FFp9AJic7TcLAtx2NthEDenS2WtichiwzxfqlGK7AGzbUQ
+	TGyJ1LepOqfeSKB4biK+hsuUyUuDDlwDs4KJPSwxG8OqpR8eHiABgQffSgXxX7sIM0fsDE
+	fBFhrS5xA9uQhHjtckJrdAY1OF9wZe80w+s1ltX7ejTZRbiCd4meYcaD5e3v6Q==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	mailhol@kernel.org,
+	socketcan@hartkopp.net,
+	kernel@pengutronix.de,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	stable@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net 1/2] can: gw: reject frame format changes in UID updates
+Date: Fri, 11 Dec 2026 19:28:34 +0100
+Message-ID: <20261211183209.55813-2-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211183209.55813-1-mkl@pengutronix.de>
+References: <20261211183209.55813-1-mkl@pengutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,70 +97,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MywqDMBBG4VeRWXfApHihr1K6sMmvHcQxJFEE8
- d0NXX6Lc05KiIJEr+qkiF2SrFpgHhW536ATWHwx2dq2xhrDS545BPAiX3brpll04sb1/dOjGzv
- fUklDxCjHf/smRWbFkelzXTelaH13cAAAAA==
-X-Change-ID: 20261211-mtk-ppe-mib-counting-5c883de7f7d6
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Brien Oberstein <coderbri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797013679; l=1567;
- i=coderbri@gmail.com; h=from:subject:message-id;
- bh=QAEvk4gmPOmcf2HHdabgbVn6VF0aBtw+2aPGzo8Mkeg=;
- b=MF7DE/FPv3KbDye2hTHnJch/oeFG5l2m4oJW5gzdI/IpmC4uGLnB+XzTuLuGuI2KLSV+OfcJB
- ApLsfBmkmmPAC+q0j9hK9qy/PR2yZ8/SSDvpcGvF1qYzMBH85JYaz0j
-X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
- pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
-X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
- auth_id=1844
-X-Original-From: Brien Oberstein <coderbri@gmail.com>
-Reply-To: coderbri@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Two fixes to how mtk_eth_soc sets up the PPE's per-flow counters (MIB),
-both dating from the commit that added them, 3fbe4d8c0e53 ("net:
-ethernet: mtk_eth_soc: ppe: add support for flow accounting").
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-Patch 1 turns on the MIB counter cache, which mtk_ppe_start() means to
-enable but leaves off. On MT7986 that takes about 150 ns off each packet
-the PPE forwards. MT7629 is untested: this driver counts flows there and
-MediaTek's own driver does not, so nothing yet shows how its cache
-behaves.
+UID updates replace only the modification rules of an existing gateway
+job. The job keeps its original flags and hop limit, while cgw_parse_attr()
+selects modification functions using the flags supplied with the update.
+A request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
+operations on a Classical CAN job.
 
-Patch 2 sets an entry's MIB counting bit before the write that binds the
-entry rather than after it, so no packet forwarded by a newly bound
-entry goes uncounted. That race has not been seen.
+As in cgw_remove_job(), require both the flags and the hop limit to match
+when updating a job by UID. Changes to either setting are ineffective
+because the job keeps its original settings.
 
-Neither has a user-visible effect beyond patch 1's latency, hence
-net-next. Both were found by an AI coding assistant (Claude) comparing
-this driver with MediaTek's SDK driver, and the patches and their
-messages were written with it. Each patch says how it was tested.
-
-Daniel, I've included you as the author of 3fbe4d8c0e53. If you have an
-MT7629 board, a test of patch 1 there would settle the open question.
-
+Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261205094741.38176-1-dennylin0707@gmail.com
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
-Brien Oberstein (2):
-      net: ethernet: mtk_eth_soc: enable the PPE MIB cache
-      net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
+ net/can/gw.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- drivers/net/ethernet/mediatek/mtk_ppe.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
----
-base-commit: c8324f589658aa5e06cb8aae62324e6616d5de1d
-change-id: 20261211-mtk-ppe-mib-counting-5c883de7f7d6
+diff --git a/net/can/gw.c b/net/can/gw.c
+index 8a5327d8a00e..a46f781aa67f 100644
+--- a/net/can/gw.c
++++ b/net/can/gw.c
+@@ -1123,7 +1123,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
+ 				continue;
+ 
+ 			/* interfaces & filters must be identical */
+-			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
++			if (gwj->flags != r->flags ||
++			    gwj->limit_hops != limhops ||
++			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+ 				err = -EINVAL;
+ 				goto out_free_cf;
+ 			}
 
-Best regards,
+base-commit: e5868cdc60f78420eca34ee2e3529de776d26250
 -- 
-Brien Oberstein <coderbri@gmail.com>
-
+2.53.0
 
