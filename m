@@ -1,97 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025083;
-	b=dqDperfgauEl5GMuzFuxOifUbi0kqkaJe7WuUK6H3xLoKMNkqknFEWg1rLSN6+XWLGD0
-	 bSfMfqf6JdYlQZDF/TULWA+ef/EIb/05+SLP1TEIqlHL1g3t0UGeF7+mHVpREa+WfAl2h
-	 obrl4cKQYOdU3sv6yA17APOXEtGExbodKYNkIwBjJH9vKrcow6w1LWrl9cXw1xJ0eJ2SK
-	 4naNzOB2jKtqzy4/i+iN4hBn4VoOmurJD28KKbpGLFNhS1LPTiVH+UVTMnUQd+kftJEdE
-	 T/4ja3s4aP3Frn+tCX7PPr7VxSRxD9fgxxVE9H+o4/iLWJHzJmJ4ONml8lhnKNomd2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025083;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tsWXysHAMa0fP5u01HaaFTVtCwmh7BFsJkE94WxHpuc=;
-	b=Q/bMiPo2kuHO6Tt/TKbFkaKtCnnhria1hvWjRyNNFVI74MfIQyRfL3MWDihXSLBQqiBd
-	 Wq1sJtC7q/8dcbBGxmup922xspHJ9NZ3hOEBrwhHL8RoU/klTFkgSge0kHB8Cl49+3edE
-	 v2a6gUoGzVd3m1iNRlGveGkbkS5U1T074z6TmvgjJCnKrc4FaLTolMvlZIchHogVzOlJc
-	 jbuWdHlVDL1edTjG6tCpxP9NWchEbsCpiYrcWOn1XeG53fCn3/smGjEZY5oG0wDREneLn
-	 AUcp0W5yuQF4ezY/n2wXkv1IG/fy6QOLeInI6kM/8CONaOaLTg2RGQJgFkFq7NYafkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWVpDK6H;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797025127;
+	b=ThuuWtZRbPJ0apCnKlDVIVWP0/SaptybqRlKPuZCTWhGZT4ebmJXKlDoCD/yUcrXjzGt
+	 ddvdGKukjm1pooVGekyOpTjHnFqwws9kmoUU1mUIiyDp62Pg83DaN+o0iUwt0bIs4iit1
+	 qI5ShoaBHk1wfU0NUpl2Zu5QtLXZWm8eyoKQO4MBGOENDlGEv2gpB8mpHCtG/FvARMsgH
+	 vX2j7MdmhnrMJrVkeSgivI0Par4z6i8Eo8kjVsnm9yzzi6y69fZViU3RYl3G78QaL7ydx
+	 6oYe9qP4CL+q5c9obbe5wMrIgniJ4cbAW9EpH3L4w/ghwW9bHQgwEkOtpnDX4X0BDxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025127;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=fpm2sKQbyBFb/AvwQx0Bj63lqVM7GrYxo+WesJe9xf0=;
+	b=N9nVp4kY7JKTf9p0IEXlVYR+S4gcaLg4p6qTPDmgTN/ndHGmP8QEtqXo3DKH8NfDYLR1
+	 /fS8ftQiDQXBE/Km8kMMsDNbXZ7V4ubFEVUdSkYa0maA4c1G2HP4S65hMea7Vd6/1hVbq
+	 vv6RjX5dc6JcqUmeqe9VvQNxFGJflpvmnCffUpcz70UxlOp3Z2w0CVAHD/Dw4fwiDO7Bg
+	 MguBCKyY2uDhLznTgYH9mBOXEUjSXyoDDGMnd1Na5QXzfaZZcqeejPM1djtQnxRaLYqQU
+	 jT6VK80AxjeF/g9esvjtifcsBy7NFAXx4uneyKq90vRvZD89HzCvETcsrZ2skXndz0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcDf+kZa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD1A606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD1A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACCF606A31A;
+	Fri, 11 Dec 2026 21:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACCF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWVpDK6H
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso422912a12.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:38:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcDf+kZa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797025082; x=1797629882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tsWXysHAMa0fP5u01HaaFTVtCwmh7BFsJkE94WxHpuc=;
-        b=dWVpDK6HYoLvTsOnyP/occxXxBL5llMxXrv+DREbuVdMbO5pZ1Z88kt20hbdRbxDh1
-         r7Pccn2AG1tX8Lgj/sM/FQVkgKNqVlGlVvMB41pPRcZewpHY09Ba7R14Zv3BUKLGhUN1
-         gpjw7KB7GZEvPnw9dcKFQpyAR9f2E2EDF2oUpK4JLYtb3W42o0p8grcTA7OuAbdD7Tib
-         Q5QXEYLt0JfnaKpO1k4tfJH0xzFWgbSZMuRArD6QECjrNh6csM2NwDZz+GWGNbTuS8h0
-         8GksVCI4hvpU5/naVmlKWqcgi42BhVxi8kdtQtMboHjXlWmZClbOvzncew2wTb55RCoU
-         8Sbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797025082; x=1797629882;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tsWXysHAMa0fP5u01HaaFTVtCwmh7BFsJkE94WxHpuc=;
-        b=lpnnvXFYFyv2K8ourDf5TG3ECKbH8Rnu4Xjtgv5P3gdJcRC/pyKbNPSykbs82+anmj
-         LXh7vJOHtJq+9NPM4UmSCxuCMhyfGi/fgvIQUlHHFMHS8MbUscYFHdUQHz8/oMa/y2us
-         1fr5x9Y8fWOXCexOotfzPu2ep9GFaf15uXY7fNVWFdPYyQ3o6rjEBSPdCq6aXCBje39F
-         JUBINIR81kS4ZXBk3V0ta6uYXvxxdFtJjKMN2k4gvFVJFHOmruABz1Wpgr5nuDJI3/Ri
-         blAr5MuOuN26nfVCOgNIHvxqt5atuh1gLVOMQN9ZjvcS8kgsv5yUSCVEFrlig/06qe9B
-         7SXg==
-X-Gm-Message-State: AB4q+uFP44Q5OB0pG8t02g7feVb6T4OhYrXe9433dENS0EFbTAmOQdXG
-	FaSPTpW8vC7RySzifE83ZTcAfw33Vj/umFbT0AM5SeWSNXXdPJRXfIibUzOGlA==
-X-Gm-Gg: AZFdTZf2XIfKJK7K5k/Xth/xeRinZr4VTyHjhnQeQQA3/aeazPW2SDn9WjMtZsnUlg9
-	AMCIleRjCMNR2is2JjPQ93GcKMNsgOrTF4LHcUpGal/omoxbhhPP9/Qgz1D2uTcUplnLm4P4zx5
-	rEp7wpojNvco/7StQNSPIJDcagmagbuIcC646IXV6IpSnbCHf0OQ7CTS+jqWQG2CTqAzZmOVfpq
-	2o58glZ30lAS2xVxP0QUu/sxon2TKrQSzUyGYGOiaHdNLB/c2CX0rGofAeWksB66FapviiUa2/l
-	eVF7Q99r3yXoT1CLmyXqSaLz8aUH/DR4I0wjHMcAU6jLHYQc71iXea71q63Wi4OAmCbuz3hKMPj
-	hDRsHlzLmBGl61jWGSszf8oY2qk96pzYijW2M732AaMCsO50vlS0EnCHCCcTPKfQeZSJDgqKnuc
-	T4Buxf1ic35HaaiYvDf7M0VDXo9pbfUPBGUaX+MDKCBZNJyaY83qIv9EemrJRcM7n7FMnW6xgda
-	3q4BoYG/Zl+St+50308R2hd5uTHwvOLeraJLyN0h0Zc03YZWL9Jy+10IDcJKQxgTYF7FX+beMTF
-	4iGD6JiMjB6rklHt0QvZd4+T3w2cSItZcnAQdWFfIISepL+YyCg8cAIGaA==
-X-Received: by 2002:a17:90b:4c0b:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b8ba6e2759mr3013655a91.12.1797025081952;
-        Fri, 11 Dec 2026 13:38:01 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0c5c0bsm5346969a91.16.2026.12.11.13.37.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:38:01 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v7 6/6] net: dsa: motorcomm: Reject bridge changes that break redirect rules
-Date: Sat, 12 Dec 2026 05:37:24 +0800
-Message-ID: <20261211213729.1433287-7-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211213729.1433287-1-mmyangfl@gmail.com>
-References: <20261211213729.1433287-1-mmyangfl@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797025127; x=1828561127;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=fpm2sKQbyBFb/AvwQx0Bj63lqVM7GrYxo+WesJe9xf0=;
+  b=YcDf+kZa7Fd+TllliM3iYiXSy6kkigNVdxCD2KA83H0iYBS1OZ8LZYGk
+   6n233tymaCzK8pSNa9MAkFFE6APQjUS3P62xtprQjP6982XtJIhDH/3b1
+   9E5rhvHNyll3vBGryatXkv41acOFAbiyc7jamkY8DpCFYg2m8B+Z89l68
+   9u5rbE1D+upNV8l1jFobKD3+nCxp5F5c74Kqdr8p6q+JQEGjCE2e8MbNP
+   V8FoCzCET9NF54kD3e94iJUCMptQ0dI509Aldi/rAd1I4RukPlNd24xyA
+   jT2vwqiS2gky7xPPQdHmRIuebVjzAg1b04oAOTi72sw7iZELEd+iNzeOS
+   g==;
+X-CSE-ConnectionGUID: fmzF2Zw/QrCrl1hMiC8Z3A==
+X-CSE-MsgGUID: vuRcsGCiSuO5Kr19P/2uGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5969955"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="5969955"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:38:45 -0800
+X-CSE-ConnectionGUID: FBjeWv2iQay/vFlTmcgn9Q==
+X-CSE-MsgGUID: gOs9uGQnRh6BCSY6pra94g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16097184"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:38:45 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 13:38:44 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 13:38:44 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.35) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 13:38:42 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b5/6XkySZhCSl1GJ8bntglbNdIiJWNTsrJsHw4WsexbF/ivghp1x+ZFv1FFZHbsOBLOnYis3xq12fS4Zd/g5LOvSOknEI3L5tbtM1D+RWD6Y/5X3V/7WRWC5dK/e2ZWJAzknnIHYGDuL11OkjhVX4lsHPEqG6GwTp55v+uBy9DmCiY4kb4vxcNyNYEYyXKVmLov5S/1tBKQRl0vlg7ckY6wJtOT45tm77Exd/EGMoAEqZtcJ/QhawJ0WN94qDR9n/1qZwlAn33KX/PAOOkFavkmA+EyKfAqNFSyMqTXXaXR9M+E/VwOFh9Ryq8eSO9ApGnJkyGwM8HSYvuNzy8z2UQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fpm2sKQbyBFb/AvwQx0Bj63lqVM7GrYxo+WesJe9xf0=;
+ b=k4qRKOazWfYKp7iITeDebJr7KvfsN0DbSksM3g/LkOK3zpLecLLWCrriRDuyT+xiu5008BgbOvUjicOswIvhFxuycsJ90OYBGsx5s5dbdmI/7UkJvj0YiMmXuqJdPb2nMeWq0teJ7euvg1vdtpWWLEFMdz5qkVQ4p7BXzqu9DwDWTjwC9NDj/MzoprDZMSR0GPnQ92K4DvvpQw8wUBCuvCWyp+CZTyE5GaRcca0V2kvpK7va4d363EgFSWfwCQS0HgU8pxd91UVzWS4YWoJl7gdmw0TItp+pbXlneQPVNf3fTWV3yxg2092HQxzOHYVy5SPCMyEltKGzbaFL1G1PgQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV8PR11MB8462.namprd11.prod.outlook.com (2603:10b6:408:1e8::12)
+ by DS4PPF240F42FB7.namprd11.prod.outlook.com (2603:10b6:f:fc02::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
+ 2026 21:38:36 +0000
+Received: from LV8PR11MB8462.namprd11.prod.outlook.com
+ ([fe80::d4d0:afe2:8e94:d1ad]) by LV8PR11MB8462.namprd11.prod.outlook.com
+ ([fe80::d4d0:afe2:8e94:d1ad%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 21:38:36 +0000
+Message-ID: <a38d08d0-ae55-425a-bf24-c3c4dbac7bb6@intel.com>
+Date: Fri, 11 Dec 2026 13:38:32 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v7 2/4] ice: do not leave switchdev mode while
+ subfunction ports exist
+To: <netdev-bot+sashiko@kernel.org>, <poros@redhat.com>
+CC: <netdev@vger.kernel.org>, <anthony.l.nguyen@intel.com>,
+	<przemyslaw.kitszel@intel.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <aleksandr.loktionov@intel.com>, <horms@kernel.org>,
+	<michal.swiatkowski@linux.intel.com>, <grzegorz.nitka@intel.com>,
+	<pmenzel@molgen.mpg.de>, <wojciech.drewek@intel.com>,
+	<marcin.szycik@linux.intel.com>, <martyna.szapar-mudlaw@linux.intel.com>,
+	<ivecera@redhat.com>, <alice.michael@intel.com>, <jbrandeb@kernel.org>,
+	<patryk.holda@intel.com>, <sx.rinitha@intel.com>, <aaron.ma@canonical.com>,
+	<intel-wired-lan@lists.osuosl.org>, <linux-kernel@vger.kernel.org>
+References: <20261202071642.2527605-3-poros@redhat.com>
+ <179628491563.3146.9047666199900210939@kernel.org>
+From: Jacob Keller <jacob.e.keller@intel.com>
+Content-Language: en-US
+In-Reply-To: <179628491563.3146.9047666199900210939@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SJ0PR03CA0284.namprd03.prod.outlook.com
+ (2603:10b6:a03:39e::19) To LV8PR11MB8462.namprd11.prod.outlook.com
+ (2603:10b6:408:1e8::12)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,212 +144,150 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR11MB8462:EE_|DS4PPF240F42FB7:EE_
+X-MS-Office365-Filtering-Correlation-Id: 79027f42-cb20-4bcd-b8a0-08df57cf1c72
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|1800799024|366016|376014|23010399003|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|261021121427099003|10067099003|261028144727099003|56012099006|261026121527099003|261102130727099003|261022105027099003|261102123227099003|261026140227099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: 1kq1+nCOuhrkaykt7kBn3UomeAN1cXI/CFpKggcHjmxxV9cjbWa9EFKkyey9DyMLDywbYsi7CGpUFM5uEv7SRxGUnziYvOG9lrC+4g6M9LvO01DHdRpU0JAK6wNpYE+YVW+2fQ8wFsqAO2uhZOLdQcDVbo6GYxLlkmt3TXk7MbtzdoxY/+2NjruAWyRYd/x5N0F5v4lEQwrWLkhrMdSKE47tPHBRAgmE1Rq+dVhfZgWz3QBbzEnX2foCSojDY4UVog/My8CTw+W0FpHm8AAE2fQ/YFubVwfjheuAWWKyF/2CKERR23R56OGRZvzL8NU70RXz0RwczgL1vNU7Leh0yXEqafXvmgP7j7Cucrng2myZy7/TdYbkl+HQD5qeD6CiDFCCS3OaetmU/ILoBxQLoLGK4YDMyM6owF1rm4qU8B/O8Wpkr75o+v6ENWLRF9Q8aJphLf26KFf/PokwoEVWoSbupM76U6UAeGMk/g1t4SfwNHLodBlKvB4eYlhG3zFnW/wANNG/pAUIwoTiz2U9dWEB+u/lXa2W9bbmXmYMb+BZ0zK5qY1mM6kGpOixuVZJR6uIGIfY6A0kqBw7YlqIVK/91useZFvZisBnCBiIWh65e12NGhuhxkxf4EbijH1toRcdxa+sz5l+Nrsg4RKj1y1mbN7n/tm19bAyiTX6YbY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR11MB8462.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(366016)(376014)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(261021121427099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102130727099003)(261022105027099003)(261102123227099003)(261026140227099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bjJIQjVvTDhkQWd1OHE4TnFicjRKZ1k4RlpCTUhPbGloOGZublg4Tm1UMmpL?=
+ =?utf-8?B?WmVWU0VFaWtiaUFBd2RpLzJNSVpaMm1ub3RDMUllamRLOTJybnpIQ3gxSXJQ?=
+ =?utf-8?B?aEU3RTBrc0NvbytsYTNsTXpqYVhHYlFmUVpDcUtIYTZGTWVoK2ZBUGpPejd5?=
+ =?utf-8?B?cGJOSjNKSkd0bWlCd3QvVmplNmVVOG1vY1lkQjdmNlB5MWN4VFpqMWh5OS9Q?=
+ =?utf-8?B?ZjBUSmlPMituYld2eVBlNnJxNnRaemU4VE0yWm81UjJYblBRWHprTVpIaHdw?=
+ =?utf-8?B?ZWx6cURFbmtpeTdoc1lJNTdja1gvOTdFVy90OURzV3ZnSWdjUFlndWU2LzhJ?=
+ =?utf-8?B?VUU2MzhwYzJDdG1icStuZjRyQlg1a2toMnhxQ2s5dGY3RWNDVzVhVklwcDgy?=
+ =?utf-8?B?d3NnOUc1Tk1NZEhHZmhIOEg1SUxCZUNPWld0ckRJNXlzdWZKQjl5U0FSa2M2?=
+ =?utf-8?B?REVXUFg5eG9RYjdhMlNXZ05qandVYXlGc1oybVBiemUxZTYzRndKWFBhUzJy?=
+ =?utf-8?B?VTRnUjAwY2x1TTZENEY0elFNWG81K252anR0a1BGdENSck1zRzdVQXBZNGtr?=
+ =?utf-8?B?Zlo1MGR0WjBaRTFGVVFZMVBENm8wZk5ZNkRtNXNmQitmRGU5N1BacUJpckkv?=
+ =?utf-8?B?bmsyY1RtVDI2UUdiT2ZXbGdRcm1QWjNhc2ZxdnVKN0gyeXorQ1N6VjJRdGtk?=
+ =?utf-8?B?bkRXTjFzMGMrUkticFljUUhqems2V25NQjlJZXpkenliOHJiOVpZUFNmYXhI?=
+ =?utf-8?B?VzYwTE12SktNMkNocG5uZWt5MWs0Tk1Rb3VSS09vT2JJQUQxRm9sSVFINndT?=
+ =?utf-8?B?MWJ3aTNWT0tldFE4T0R1RTRwcnJNcytiMm1wSlhwVnJQZ0NST1dtTGc5Ukxn?=
+ =?utf-8?B?WnYySGRBYmkvdlo0TlBvd2VuUEowbGRCRTB3MldUWU9HS1UvbHhRZU4wdHJ1?=
+ =?utf-8?B?SWpNQnhNRkNDNW1TaXk0eWx4bDBJZnI0Z1I0bFI4SEtmdXpSY0VGMjBsNjlI?=
+ =?utf-8?B?RVNqQlRwVDVZL0JxRlBlK1cyVHlNU1gwMFY4RTJKMklZUTVYZUxPWDhtRzdC?=
+ =?utf-8?B?NlREakJicnVPMURlaFZGM1RjM214dEVNM3RTK1p1Mm5CM2pxLzVxTUZrSkdp?=
+ =?utf-8?B?Vng2b2cvV0lLamk3VHU4VHBJaEsyU1dBb2xXbXFlc1lMQ1R0SDNHSkhJWGNw?=
+ =?utf-8?B?NmhSQnBTd1JDNXRpNkU3dW9HUkdnd0dCcDM2NW1sbzc0cnNoMVNPMDIzV1Az?=
+ =?utf-8?B?aXJMTEkzOWtCMlk1VWpzNllUQ2M1RGdLUTNDK1gwRm5zdmcvb2owTzluL2tU?=
+ =?utf-8?B?NEc5MVRhTE8xNHpCWDVnQy9CcmxRZEVRbnlZbUllV25qUFdxSUR2NlhUcFBV?=
+ =?utf-8?B?ak0rVWdLNThNbWNuUjVYRFRsb3BpOXppZzZvZFBvWVRlM3hpaE9uQ242cXkx?=
+ =?utf-8?B?N2tzRW85dkVoeFdTUmF1YTFqdm1iS2FoRjFkMHZPR3RjUUpIVk9GTmFxMGhZ?=
+ =?utf-8?B?anRPaktIOG90RHBFalRwNGlnd1JaTERFZGRnSXIwblZCenNmNDMvY3YydGp3?=
+ =?utf-8?B?V2sxcytGVWRMOGRJdGhoV0xtQzk5TlBNNHBJT1dCZUpETzYxWFZYL3NldDFy?=
+ =?utf-8?B?OHhBb3lDWnhVUVVPSlVqME42MUNrU2tJZ0FZdWE0Z3k4d0RaWDkxV2FQalZH?=
+ =?utf-8?B?OE8vNUNBaFlYbC8yc0p6YTRZdm5jdUx4QmhSakF2ZEgzSW5Bd09HQm9ZOWdv?=
+ =?utf-8?B?b1k5UjlyeWpVaWh0YkdFUm5VNUNZM2Y2eXYwOFpMalQ4VHB3U1A2ZUNqQU53?=
+ =?utf-8?B?NTJySFJ2YnpnbkZqMDJlNjdRM0JOOUVjdms4YXNoV1lVTWFRZmtLRjUzTkpa?=
+ =?utf-8?B?ZERmVWR4ZHZMcEd6bnZjNEt3MHJxZzN0MGd1QWFSVXEydDk3aTBMUm15dStt?=
+ =?utf-8?B?UzVzaXMvU3VmMmdEb20xZWNMTWFld2lCd0JmdXJ3OEM5TTQxc2x0Q1NaTjMy?=
+ =?utf-8?B?K3RydnZrcUhKN0g3VlVPeVJsVUkrdVowRHJQaGZiWWNlUHlmZFplYzBZTDJK?=
+ =?utf-8?B?dmxuWDkxVCt6K0tLajBJWXowYmpQRVNKRW9zbGFMQkJTK29rRTlSQmFvT3Ri?=
+ =?utf-8?B?Q2wzZFdkemdUa1pHR0JOSldsUWt2b3JvKzlKTWIzTS9pR2llSk1JWHZvTnBh?=
+ =?utf-8?B?WG5oN1dPVGRUREdGVkxFNUdLZ0srVExxY3UzSTdybTlvbi93bllaQjVQY1Vo?=
+ =?utf-8?B?M2c3T3BRR2tSQnlFZVhYc3BWb0RLSXdIazViZ1M2ZW1vSzVxRWZqRys3cDRm?=
+ =?utf-8?B?cmxHZGp0blgrVHI1aUozMExUR3dCV0xTeFd0ZmllWHB3R0hhUFJobmxGTVVE?=
+ =?utf-8?Q?9PgFvNMtbKH0ibms=3D?=
+X-Exchange-RoutingPolicyChecked: cMaDTLEOoYpJNeJCjDGS4tj6kiCKlG6WtrhdMZfq+D/Af7uyFQvAxzp9J4AoUVQ3D+BuNxmgHb9QQ1d5taSGqXIHFfqIkDVaq9DMZ/+MbwhJ2U8mYlDn2o4pY4tS58eK4U3xUWgAxKCuq91/I2a3eQ+RgND79i783A2K5/Tgf0z7XIzcWqZUdvSyflwgdwwD9JNEocwKr8dPUXOnyqIjrxRx9HXIDnBj3urlCw+BAIAZQP40JROt8sG0BzB0lBPo79OX+xv7ke4P3/FbbKLNrwdS9TMM7+jcEl11/KTDbWr2Ynaxb5Qh7uhFqM8m7qiB3Dxy4SAR1QetmAVugJQBqA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 79027f42-cb20-4bcd-b8a0-08df57cf1c72
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR11MB8462.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:38:35.9325
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LQbG/IByEgsanSRdvNiY8wul99kz7LVCa5bKc2n8x5Wbr9ehjcprTM98rWGj6Il5WB0lxMSCdcFu5lgYDFKu2thBPJfGKNyO3snU29cj3v8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF240F42FB7
+X-OriginatorOrg: intel.com
 
-Bridge join or flag changes rewrite the isolation masks, so a reachable
-redirect rule may be blocked by port isolation.
+On 12/3/2026 12:01 AM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+> 
+> Low priority / nit picks for your consideration:
+> 
+> - [Low] When SF ports still exist, the new refusal in
+>   ice_eswitch_mode_set() (drivers/net/ethernet/intel/ice/ice_eswitch.c)…
+> 
+> --
+> 
+> ice: do not leave switchdev mode while subfunction ports exist
+> 
+> This patch makes ice_eswitch_mode_set() refuse a switch to legacy mode
+> while subfunction ports exist, by checking pf->dyn_ports. Without the
+> check, devlink core can let the change through when DCB is active and no
+> rate nodes are exported. The representor xarray is then destroyed under
+> a running switchdev session, which later leads to a use after free in
+> devlink_nl_port_fill().
+> 
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+>> index 6e7bba4738989..44ef1fcfc6e4a 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+>> @@ -356,6 +356,13 @@ ice_eswitch_mode_set(struct devlink *devlink, u16 mode,
+>>
+>>  	switch (mode) {
+>>  	case DEVLINK_ESWITCH_MODE_LEGACY:
+>> +		/* subfunction ports have representors too */
+>> +		if (!xa_empty(&pf->dyn_ports)) {
+>> +			NL_SET_ERR_MSG_MOD(extack,
+>> +					   "Remove all subfunction ports before changing eswitch mode");
+>> +			return -EOPNOTSUPP;
+>                                ^^^^^^^^^^^
+> 
+> [Severity: Low]
+> Should this be -EBUSY rather than -EOPNOTSUPP? The condition is temporary
+> and goes away once the SF ports are deleted.
+> 
+> The same user sequence (eswitch switchdev, port add pcisf, eswitch legacy)
+> can also be refused one level up, in devlink_nl_eswitch_set_doit() in
+> net/devlink/dev.c. That check runs before the driver callback:
+> 
+> 	err = devlink_rates_check(devlink, devlink_rate_is_node,
+> 				  info->extack);
+> 	if (err)
+> 		return err;
+> 	mode = nla_get_u16(info->attrs[DEVLINK_ATTR_ESWITCH_MODE]);
+> 	err = ops->eswitch_mode_set(devlink, mode, info->extack);
+> 
+> When rate nodes exist, devlink_rates_check() returns -EBUSY with "Rate
+> node(s) exists.".
+> 
+> ice only exports rate nodes when DCB and ADQ are off, because
+> ice_repr_set_tx_topology() returns early if ice_is_dcb_active(pf). As a
+> result, user space gets -EBUSY from devlink core with DCB off, and
+> -EOPNOTSUPP from the driver with DCB on, for the same operation.
+> 
+> -EOPNOTSUPP usually means the operation is not supported, not that it is
+> blocked until other objects are removed. Could tools that branch on the
+> errno treat a retryable condition as a missing feature?
+> 
+> The existing ice_has_vfs() check just above in the same function also
+> returns -EOPNOTSUPP for a similar temporary condition. So the patch
+> follows local driver style, and that mismatch with devlink core already
+> existed.
 
-Reject such changes based on bookkeeping counters:
-.port_pre_bridge_flags() is atomic.
 
-Fixes: 8eb9e7520b17 ("net: dsa: yt921x: Add ACL support")
-Signed-off-by: David Yang <mmyangfl@gmail.com>
----
- drivers/net/dsa/motorcomm/chip.c | 74 ++++++++++++++++++++++++++++++++
- drivers/net/dsa/motorcomm/chip.h |  1 +
- drivers/net/dsa/motorcomm/tc.c   | 36 ++++++++++++----
- 3 files changed, 103 insertions(+), 8 deletions(-)
+Strictly, I agree -EBUSY is a better error, but I also do not care
+enough and don't think we should force a respin for a crash fix like
+that just to make the error slightly more "interpreble". In either case
+we get an extended ACK message that spells out what is not supported.
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index c92051c2717f..4e5ce7a947bd 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -1541,9 +1541,55 @@ yt921x_dsa_port_pre_bridge_flags(struct dsa_switch *ds, int port,
- 				 struct switchdev_brport_flags flags,
- 				 struct netlink_ext_ack *extack)
- {
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	struct yt921x_port *pp = &priv->ports[port];
-+	struct net_device *brport;
-+	struct net_device *bdev;
-+	struct dsa_port *dp;
-+	u32 ports_mask;
-+
- 	if (flags.mask & ~(BR_HAIRPIN_MODE | BR_LEARNING | BR_FLOOD |
- 			   BR_MCAST_FLOOD | BR_ISOLATED))
- 		return -EINVAL;
-+
-+	if ((flags.mask & BR_HAIRPIN_MODE) && !(flags.val & BR_HAIRPIN_MODE) &&
-+	    pp->acl_dst_cnts[port]) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Cannot disable hairpin mode while there are hairpin redirect rules");
-+		return -EINVAL;
-+	}
-+
-+	dp = dsa_to_port(ds, port);
-+	bdev = dsa_port_bridge_dev_get(dp);
-+	if (!bdev)
-+		return 0;
-+	brport = dsa_port_to_bridge_port(dp);
-+	ports_mask = dsa_bridge_ports(ds, bdev);
-+
-+	if ((flags.mask & BR_ISOLATED) && (flags.val & BR_ISOLATED)) {
-+		struct dsa_port *other_dp;
-+
-+		dsa_switch_for_each_user_port(other_dp, ds) {
-+			struct net_device *other_brport;
-+			int i = other_dp->index;
-+
-+			if (i == port || !(ports_mask & BIT(i)))
-+				continue;
-+			if (!pp->acl_dst_cnts[i] &&
-+			    !priv->ports[i].acl_dst_cnts[port])
-+				continue;
-+
-+			other_brport = dsa_port_to_bridge_port(other_dp);
-+			if (other_brport != brport &&
-+			    !br_port_flag_is_set(other_brport, BR_ISOLATED))
-+				continue;
-+
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Cannot isolate port while there are redirect rules");
-+			return -EINVAL;
-+		}
-+	}
-+
- 	return 0;
- }
- 
-@@ -1591,13 +1637,41 @@ yt921x_dsa_port_bridge_join(struct dsa_switch *ds, int port,
- 			    struct netlink_ext_ack *extack)
- {
- 	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	struct dsa_port *dp = dsa_to_port(ds, port);
-+	struct dsa_port *other_dp;
-+	unsigned long lag_mask;
-+	u16 isolation_mask;
-+	unsigned int o;
- 	int res;
- 
- 	if (dsa_is_cpu_port(ds, port))
- 		return 0;
- 
-+	lag_mask = BIT(port);
-+	if (dp->lag)
-+		dsa_lag_foreach_port(other_dp, ds->dst, dp->lag)
-+			if (other_dp->ds == ds)
-+				lag_mask |= BIT(other_dp->index);
-+
- 	mutex_lock(&priv->reg_lock);
-+
-+	isolation_mask = yt921x_isolation_calc_port(priv, port);
-+	for_each_set_bit(o, &lag_mask, YT921X_PORT_NUM) {
-+		for (unsigned int i = 0; i < YT921X_PORT_NUM; i++) {
-+			if (!priv->ports[o].acl_dst_cnts[i] ||
-+			    !(isolation_mask & BIT(i)))
-+				continue;
-+
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Cannot join the bridge while there are redirect rules");
-+			res = -EINVAL;
-+			goto end;
-+		}
-+	}
-+
- 	res = yt921x_bridge_join(priv, port);
-+
-+end:
- 	mutex_unlock(&priv->reg_lock);
- 
- 	return res;
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index 749fe12fa852..4085a3c52f20 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -459,6 +459,7 @@ struct yt921x_port {
- 	bool inband:1;
- 
- 	unsigned short acl_cnt;
-+	unsigned short acl_dst_cnts[YT921X_PORT_NUM];
- 
- #if IS_ENABLED(CONFIG_NET_DSA_YT921X_LEDS)
- 	unsigned char led_duty;
-diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-index 597a986026d5..b4c531ea9664 100644
---- a/drivers/net/dsa/motorcomm/tc.c
-+++ b/drivers/net/dsa/motorcomm/tc.c
-@@ -1404,7 +1404,8 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
- 	unsigned int binid;
- 	unsigned int blkid;
- 	unsigned int entid;
--	unsigned long m;
-+	unsigned long srcs;
-+	unsigned long dsts;
- 	unsigned int o;
- 	u32 ctrl;
- 	int res;
-@@ -1423,9 +1424,17 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
- 	ret = yt921x_acl_commit(priv, entid, aclrule->mask);
- 	/* the kernel never rolls back on failure */
- 
--	m = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, aclrule->entries[0].key[1]);
--	for_each_set_bit(o, &m, YT921X_PORT_NUM) {
-+	srcs = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, aclrule->entries[0].key[1]);
-+	dsts = FIELD_GET(YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M,
-+			 aclrule->action[2]);
-+	for_each_set_bit(o, &srcs, YT921X_PORT_NUM) {
- 		struct yt921x_port *pp = &priv->ports[o];
-+		unsigned int i;
-+
-+		if (!aclrule->sw_assisted)
-+			for_each_set_bit(i, &dsts, YT921X_PORT_NUM)
-+				if (!WARN_ON(!pp->acl_dst_cnts[i]))
-+					pp->acl_dst_cnts[i]--;
- 
- 		if (!WARN_ON(!pp->acl_cnt)) {
- 			pp->acl_cnt--;
-@@ -1467,6 +1476,8 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	unsigned int binid;
- 	unsigned int blkid;
- 	unsigned int entid;
-+	unsigned long srcs;
-+	unsigned long dsts;
- 	unsigned long m;
- 	unsigned int o;
- 	u32 ctrl;
-@@ -1540,8 +1551,8 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 
- 	/* Activate ACL if needed */
- 	ctrl = 0;
--	m = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, ruleext->r.entries[0].key[1]);
--	for_each_set_bit(o, &m, YT921X_PORT_NUM)
-+	srcs = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, aclrule->entries[0].key[1]);
-+	for_each_set_bit(o, &srcs, YT921X_PORT_NUM)
- 		if (!priv->ports[o].acl_cnt)
- 			ctrl |= YT921X_ACL_PORT_PORTn(o);
- 	if (ctrl) {
-@@ -1560,9 +1571,18 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	}
- 
- 	/* Bookkeeping */
--	m = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, ruleext->r.entries[0].key[1]);
--	for_each_set_bit(o, &m, YT921X_PORT_NUM)
--		priv->ports[o].acl_cnt++;
-+	dsts = FIELD_GET(YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M,
-+			 aclrule->action[2]);
-+	for_each_set_bit(o, &srcs, YT921X_PORT_NUM) {
-+		struct yt921x_port *pp = &priv->ports[o];
-+		unsigned int i;
-+
-+		pp->acl_cnt++;
-+
-+		if (!aclrule->sw_assisted)
-+			for_each_set_bit(i, &dsts, YT921X_PORT_NUM)
-+				pp->acl_dst_cnts[i]++;
-+	}
- 
- 	if (meterid < YT921X_METER_NUM)
- 		set_bit(meterid, priv->meters_map);
--- 
-2.53.0
+I'm fine leaving this as-is.
+
+> 
+>> +		}
+>> +
+>>  		dev_info(ice_pf_to_dev(pf), "PF %d changed eswitch mode to legacy",
+>>  			 pf->hw.pf_id);
+>>  		xa_destroy(&pf->eswitch.reprs);
+> 
 
