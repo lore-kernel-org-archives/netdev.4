@@ -1,86 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958826;
-	b=c+WvR6cCYfxeYLna6A/erOdzO4wiTz+YiOO6d357rnwGec1232eW5DdCXXufUlDgt1nk
-	 KqDaKE1iG6eozl3UL2jiAaOKfTAM+Uhu31UXf0f+AZOnr8X3FteIS8ICWtyIHaQHZLiv0
-	 r4fqPlHrKx5S9SgQFDQ6HqyT7SqmNAk8zdyDiSFHRzA9Gh9721jPhji+VQzSvbON1UAIh
-	 PexGOA5ywBL47wDZfB1tWTqzz/pAnLblFguQGlvkiK+gpzwJ7LkYPZoFWqvg1hPnVTvGu
-	 1P8pyANfjM5YFPsByS36wYi2xIQEVEOpKRZfOgaTnoU9nweaM7uyxoEnBe42lWtegnQ==
+	t=1796958875;
+	b=zhn4NGPQYJcmdKQckRCfKi3BA6c3fRLArg7oVZAO/fdZO6jiQA26k5tRljhvTQwk3vH4
+	 AzPTSkabhWKWg+Y8G6xcAhYZBtdMgSD1Zz9hnc0HY9cR8VVQPtB/NjOOp0joFT+M2Ka1/
+	 cjEocrm8VBm+fc5PQH5Nfqmx8nwqAor64NdvicAcWsVvCBFKwr0eDc5TMJuaA3I1MuND/
+	 hYp+fAgY8jHmTJnITRFSkCgXn3k4c4pA/dRFEiHimdiQy+0PS4a5HHzI7II+q0kmoxOZl
+	 aN617WFW3b4VJOlr/TPfLqgZtm9oUuXK/WkxkG+L/jSAY22d8BK4yuBX+AfauZDCZbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958826;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=ABehKMUOHKt7e5YYBHKv3eVcvlqvQiijH7PVLjYlOi8=;
-	b=gPXSrSe4AE+X6jMPLXWr+rn1TUcwMVXpjNrGQb5pxjfQacigJblSr/9IDiD8SFFEQp3U
-	 LS1PNyHFBjwDl9gjMiZuqAeb6n73jpMv7ctRbQukYT4dMRuFUSH8/NGjxodCdtdsKh4zx
-	 BujRwnORZa8fBvzCyl6/pcwKS66mSDWvY9CAU3rvwehN/dGX4FoAyLlnT2vdK/q7ZsYpL
-	 pH70sc9cdNtx5y58+JBdClKlxoRMu4GHVRb0Xfvpcq8o3E3K3JWxAVNLhQIprjZj+bMgc
-	 iJW58slgHTNISakhd1nV0fWWKEpDdclsC6Kzy2SoQNcY+/SVArmBgUm73YrvcuzW5TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958875;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Vf/0P5fqzF1yarBDj96JFo0rLlsxWZ8aEsh3tXVklZw=;
+	b=DcuQm3QwCPJEhK42fdMd5+K0EoZ8QgS3LyLTDQtDDX640Sd6qfiF3y6oYuMRiGU80FTQ
+	 Rj0wEEhBdLgZSiRTwiJtYeS16Sb79RMDHoLtCu7OxlPX2ihVKQQhh9t74HQTSuwM3KWjQ
+	 +Wdhakge1BKktzzR2CATx1ASz+7U77dTtEXRQA5chcA0h6dKjqGEovGYjGWF6iBmMidNl
+	 W8DPQ0w1u2FrL/HVUfBtYHXsvS50uHHsdndvddATWKuPDCOKyW3smfkv24WNZKwGQJouN
+	 J5xBIxsvbZFzLIB8/q7pJiDSV4r1nUTeouNjdynDxOKam3Ta44Xp0LtvOqMERp5OQBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=YfvjRYHm;
-	arc=none smtp.remote-ip=67.231.156.173
-Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZgDnUJ5u;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901D4606A31A;
-	Fri, 11 Dec 2026 03:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 901D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3919606A325
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3919606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=YfvjRYHm
-Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB30OSf2067857;
-	Thu, 10 Dec 2026 19:13:25 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pfpt0220; bh=ABehKMUOHKt7e5YYBHKv3eVcv
-	lqvQiijH7PVLjYlOi8=; b=YfvjRYHmWiQmqQ4wi5oGgytvfTz3rrqjLo91jbGgB
-	h5RqREeeTnZYJWy2d5m9tvmgMOZsWtsiBr8A9tsWf19Us3kU6qAHaFA6m/9LbK//
-	/bi2z6f+F1kHJBvE4odZfJx+/en4LUoMNiMbWQJHOAiDvqLcQlo5jUVTzII/EcDk
-	e5hESf2nEauGCLaK8fRj7g7wix44AZhByTshSaa11fb5H8Wd8P8Uezp5wh2hQR05
-	XhoUiXJ3ELXdr8c8JLJMO8UwvHHY1fDMFugxBWRxu6Ysa2zYIwfEa9Nkh6EQFAih
-	VtSeuyZJ1vmXnbZJ1bPvxyZzG0ueeDcfWLyAs1PahtYvQ==
-Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jfs6c52bw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 19:13:25 -0800 (PST)
-Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
- DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Thu, 10 Dec 2026 19:13:24 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
- (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Thu, 10 Dec 2026 19:13:24 -0800
-Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
-	by maili.marvell.com (Postfix) with SMTP id 1C4F73F7097;
-	Thu, 10 Dec 2026 19:13:19 -0800 (PST)
-Date: Fri, 11 Dec 2026 08:43:18 +0530
-From: Ratheesh Kannoth <rkannoth@marvell.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-CC: Sunil Goutham <sgoutham@marvell.com>,
-        Geetha sowjanya
-	<gakula@marvell.com>,
-        Subbaraya Sundeep <sbhatta@marvell.com>,
-        Bharat Bhushan
-	<bbhushan2@marvell.com>, <netdev@vger.kernel.org>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] octeontx2-pf: create the workqueue before
- register_netdev()
-Message-ID: <axtqTtu9LwbKh0tx@rkannoth-OptiPlex-7090>
-References: <5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZgDnUJ5u
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f5844cb60so46801385a.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:14:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796958874; x=1797563674; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vf/0P5fqzF1yarBDj96JFo0rLlsxWZ8aEsh3tXVklZw=;
+        b=ZgDnUJ5u1+05CXX0dwqYmBvbwv4OXPJzVCwS7uIo9Rd88tlo/65wJ7wdTRLmAX2kI3
+         K7gqyZnWVWOq5jlT7tsxhSSNo7EWz2X5NBfOQoZ3Z1tib7gIk5FppS1q8KgvNKIDoEf8
+         YDnSQ5wCnHJUIKdU+IeGzR8lATLzzXiKAJIPfPsmuEFRH7qYES78snPaS7e3Y+reKxUv
+         0//TqxcYNQCLBuiK/DhnE8K0am9phHG1baCZyq6btdL2+0PM33H2Rmu6G8lLSU+gyWgY
+         zKoVVrdOUzsr3nTsXtkP+Lulrx6A1nzfEkLxVQ2xbXWJN3kHAWjkXr2g92Co5l8l3Mq8
+         GgPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796958874; x=1797563674;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vf/0P5fqzF1yarBDj96JFo0rLlsxWZ8aEsh3tXVklZw=;
+        b=zco4+H/FfYIHYFtznq9brLwhtPwuTMedgaSa3bSrnBRzUMYpNvjLB9ls0ZKOTytpN0
+         c+OpmVC7IlA0vcFKDH2jnqFOep5wCFs0vWFLA0vm2ctHKlJOsoIEvzioRvScLqPyVSKQ
+         AXpqSjgPN/kk/E51+GeOUrBdAt60MNXlSSxYn1fp/vMdTrwUGCAJ8djuWlqLVWwz401d
+         qDFmofC299MN5ivTt6OT8dJK4wuSHsi16e1Ru/cr0F70+KbGawdn4VCFl35p7Hn5pfsm
+         LJC7AfTSfqpw36IzWAs0U+uEzdDjD7zFrLtk8WLZ0K1wlvdP8Z6PoggRgwcLEuv3DoV+
+         Fxaw==
+X-Forwarded-Encrypted: i=1; AL+hErFN4ZLoeAgQvDhj5xF+Xmgpt7v/UwEVz1YolyxPiz0bYvwYJLsusD8a46gfyjjwpKc+QhJO4KQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8L3Pjxmi1VlA5LOYGd6FHWScvjYUgh0hXnO6QaeF14BNnl16ga
+	+dV2leldw0L4aO1jM85Ornb/LTKoLq4GIXrEuOFFwsV1RTYUzACU1dxrihJtoUkx5MTdDqgnSKR
+	3F0/GsXRF6Q==
+X-Received: from qkcbb2-n1.prod.google.com ([2002:a05:620a:6e82:10b0:93f:ab4:2b76])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4407:b0:93e:6e6a:b686
+ with SMTP id af79cd13be357-94aecc2bc59mr9671585a.29.1796958873529; Thu, 10
+ Dec 2026 19:14:33 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:14:32 -0500
+In-Reply-To: <b080aa835ab7e3a9b715fb3ee06c447b@ens-lyon.fr>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,47 +77,96 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF@stu.pku.edu.cn>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxMiBTYWx0ZWRfXxGyCD2RYZqLM
- tPLWRVJ0BgRNTdL572Vi/iYItBxOyu55gyX5Ax7MyII47JeOz9ZkQufn0Da/fH+rz0OcIBg7kan
- 1Fl3ZkxQhQxAzJmr6mx8O6X17wiJH0M=
-X-Authority-Analysis: v=2.4 cv=WdOZ+EhX c=1 sm=1 tr=0 ts=6b1b6a55 cx=c_pps
- a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=M5GUcnROAAAA:8
- a=WSP-FB1v-WEUn_44S3IA:9 a=CjuIK1q_8ugA:10 a=OBjm3rFKGHvpk9ecZwUJ:22
- a=lE-o1P7dZXGStIVtouZE:22
-X-Proofpoint-GUID: yFRP7YrEazbGn82KagyQwJoWzCxy34y5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxMiBTYWx0ZWRfXwDymGtTz9NEZ
- CJ70zp5dceuOhuwJKuQSr/0YL1Mq7XBKTaQnN5AdV+f3t3MjmFq4zUaZmsEzxLW5b1aboOJ15Ah
- vMvMjs8U7LHWfaf0yoxfa4Z/N+aDfKS1vM30o6c7IEcuD2AuDvGVGCw6sREUgBLJ3t9AcdzMh5u
- +jSdSihOm2mriLjB8SD31HsRr7LN9zcOBhhNNdnrlHW3ppeGEVxD7Zr7B+2jQsCl1jdYHLJeBc3
- 7fZNs3ui+bLUC4CU9rl8cdgzkiaBDYLbTd1dA6jt2Tje8gaE84+1j7R+WRDpSliC8+eeKfFtdBl
- 3Ic6/4Pao+t+Bo4nhXact/E4OoQrbTI3u5Vgrfwtj+A/zFDU0qUdwmayQcIt43Oeq2QfQLjAfom
- uK4rNtlyN1VPgaoZzv5Y15sCZ4nlNaZKvafWvGVm0z2svNBHU1mNDbIdgh8JUwHpt/n4euxdDo2
- XmcdUToO/HqVc3PhZ3w==
-X-Proofpoint-ORIG-GUID: yFRP7YrEazbGn82KagyQwJoWzCxy34y5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
+Mime-Version: 1.0
+References: <b080aa835ab7e3a9b715fb3ee06c447b@ens-lyon.fr>
+Message-ID: <willemb.254a3f5cb1849@google.com>
+Subject: Re: [PATCH] net/sched: fq_codel: choose random fat flow to drop from,
+ if multiple are equal
+From: Willem de Bruijn <willemb@google.com>
+To: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>, netdev@vger.kernel.org
+Cc: Thomas Begin <thomas.begin@ens-lyon.fr>
+Content-Type: text/plain; charset="utf-8"
 
-On 2026-12-08 at 20:17:00, Yuanfu Xie (yuanfuxie@stu.pku.edu.cn) wrote:
-> otx2_probe() registers the netdevice before it creates the workqueue
-> that the rx-mode callback needs: register_netdev(netdev) is at
-> drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:3368 and the
-> otx2_wq_init() call follows at :3374 (master 292ac9b693fa).
-> otx2_wq_init() (:3051) is the only place that allocates pf->otx2_wq,
-> with create_singlethread_workqueue() (:3053), and that initializes
-> pf->rx_mode_work with INIT_WORK() (:3057); the netdev comes from a
-> zeroed alloc_etherdev_mqs() allocation, so in between pf->otx2_wq is
-> NULL.
->
-> Once register_netdev() has returned, the interface can be brought up
-> while the probe is still running.  __dev_open() (net/core/dev.c:1727)
-This race is applicable for other initialization/allocation done after register_netdevice()
-in probe() right ? eg: otx2_sriov_vfcfg_init() ?
+Andreea-Carina Deaconu wrote:
+> Original bias: When the FQ Codel queue capacity is reached and we 
+> proceed
+> in fq_codel_drop() to drop packets from the "fat flow" (the flow with
+> the biggest size), if there are two or more equal "fat flows", we always
+> drop from the first flow found (the flow with the lowest index).
+> 
+> Fix: When searching for the "fat flow", keep a candidate count and, if
+> there is more than one candidate, choose a random one to drop from.
+> 
+> Reported-by: Thomas Begin <thomas.begin@ens-lyon.fr>
+> Reported-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+> Signed-off-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+> ---
+>   net/sched/sch_fq_codel.c | 25 +++++++++++++++++++++++--
+>   1 file changed, 23 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
+> index e0fcda26f..b63d3a3de 100644
+> --- a/net/sched/sch_fq_codel.c
+> +++ b/net/sched/sch_fq_codel.c
+> @@ -13,6 +13,7 @@
+>   #include <linux/in.h>
+>   #include <linux/errno.h>
+>   #include <linux/init.h>
+> +#include <linux/random.h>
+>   #include <linux/skbuff.h>
+>   #include <linux/slab.h>
+>   #include <linux/vmalloc.h>
+> @@ -139,8 +140,9 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, 
+> unsigned int max_packets,
+>   {
+>          struct fq_codel_sched_data *q = qdisc_priv(sch);
+>          struct sk_buff *skb;
+> -       unsigned int maxbacklog = 0, idx = 0, i, len;
+>          struct fq_codel_flow *flow;
+> +       unsigned int maxbacklog = 0, idx = 0, ties = 0;
+> +       unsigned int target = 0, match_idx = 0, i, len;
+>          unsigned int threshold;
+>          unsigned int mem = 0;
+> 
+> @@ -154,7 +156,26 @@ static unsigned int fq_codel_drop(struct Qdisc 
+> *sch, unsigned int max_packets,
+>          for (i = 0; i < q->flows_cnt; i++) {
+>                  if (q->backlogs[i] > maxbacklog) {
+>                          maxbacklog = q->backlogs[i];
+> -                       idx = i;
+> +                       ties = 1;
+> +               } else if (maxbacklog > 0 && q->backlogs[i] == 
+> maxbacklog) {
+> +                       ties++;
+> +               }
+> +       }
+> +
+> +       if (maxbacklog > 0 && ties > 0) {
+> +               if (ties == 1)
+> +                       target = 0;
+> +               else
+> +                       target = get_random_u32() % ties;
+> +
+> +               for (i = 0; i < q->flows_cnt; i++) {
+> +                       if (q->backlogs[i] == maxbacklog) {
+> +                               if (match_idx == target) {
+> +                                       idx = i;
+> +                                       break;
+> +                               }
+> +                               match_idx++;
+> +                       }
+>                  }
+>          }
+> 
+> -- 
+> 2.53.0
 
-Reviewed-by: Ratheesh Kannoth <rkannoth@marvell.com>
+The goal of breaking fat-flow ties uniformly in fq_codel_drop() looks
+reasonable for net-next, but this patch cannot be applied because
+Roundcube Webmail wrapped lines and converted tabs to spaces. Please
+resend as [PATCH net-next v2] via git send-email or b4 send (CCing the TC
+and netdev maintainers), keep idx = i in pass 1 so the RNG and second
+scan (starting at idx + 1) only run when ties > 1, and use
+get_random_u32_below(ties) instead of modulo.
+
+pw-bot: cr
