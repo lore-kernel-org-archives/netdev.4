@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018310;
-	b=RvJJMhJKH65ITA4Z6HVhYjb9NXtjTC7Y1z/AT1DjtySd4Ba88NEKF9UbWCjUaQqC/j6k
-	 roe6w1RUzblENbwWwaCCmJCcmousTuweORYNw5rwBOz1fyOFrmJ3+rvw3dGzrL4W1u41l
-	 kqYXWq6A9GUaGSe+obgz98mXiLsMvGLhTbmDkCkyxOD6lUbGYr8H1Xuxk1Fi1URziguZA
-	 Gg1MehEwB/PuMRELWrZwa43bg4yEx1+1aMVltVVgHpjOZQlM//gV80J4+gxyBfAS2NqN8
-	 g0mihd2qnYysfFwN2pO0CZcl7+ktAjkYnDA+m0hrAOHnd3YQWq1VG+xnp7n05kEi41g==
+	t=1797018411;
+	b=x3k2FVgN3lfokOqdb9xs0wZN9ZSgCUkQlE6ReuaA4bW8yXiDaSML4yQvvuQY5gKvpoVp
+	 y+mb+wVDuqSF+eDcRM/EEprrXoSKtnMLt+xETYEv4JgjKR9PfqmVgOKhCh/vt7gk09KBf
+	 nMkGCBsVuECfPWOqF82j1FhL+OpBzqfKAleRAFiSKHgAVG91dKrm50lmFhHCR4jvBLCo4
+	 XWfN57XS6Qhfdsd1ZLH6+BhVAowyggsQmnjP0zB3G5Ghat/WkxP8mcDnstT/6j7CeKGB1
+	 6u2UXhki25goeLg+PkWAMP3q3RfpD7q5SKbsmbbcTT+c6DjznodFTnp/cGSlRgBxAPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018310;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=1PJjSCWwKTdNMTUrrzpHO0q559/xN4iGpJCsJi5UJ0R/uGALyxr0QYDCSYlzQ6jHnoG7
-	 SubphSXbDma7rhmHg5DaQWWRZVM7ms01a+6s4t6cQUIacizGNRuWTlV1Gqva63I+XuyFn
-	 aB1LoeooVO2S1U3xQnisqHpEnyfMvJdKLmpDKhmxXdDBPj1h5Jn7On0YWQPjXWQxEBkYd
-	 sD/rYZ4R23VxYI35xxWHdSdeBILEIAyNZ4J3auRlDoqxyjKzLxeeQhHeCbB3eedck0tYP
-	 4zhkh5m87d5HPjjzbj3EcEORFtl9lHol/Ok6C/XbZ8VYi5PWv9L5FgmhweMs4gFv1/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018411;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=j75Gkzq8PoB1/GL9gv5lyQ4W/0mBLdnvZ+s/4LZcG8s=;
+	b=V8GhARgyRcD0Ou95XWcuMqpAfHzDOiPrBZjaL6Zvh5B9CINL9BdklG3wVSnEX3dpAWVR
+	 NY+dF4dqCU+HSAcRgCxyGTMzJdfjVs0aYe94MTMlexRUD3mMXrCdlSut2A60belMX0qhh
+	 ktp5rldenQ/hiIAMmektb8icFElNuC7xH6eC1eMRjadSRT2X4/4M5kz+zdET/Od3SfDat
+	 /ncsxNbWjCgjVUktkPZbBmxXjy0j7EAGSHQnQyOGa9DPmxMYgMCpbFFA8SCE1dXos82iu
+	 7EUUgxxzBkyZyfi4QheYpnY6t6ZqzgOb+TREKAGGfnVnlOX9qyxpr1QIscUnmD5t0Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqQ9VsUE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ae2YBLva;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9952606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0830D606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0830D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqQ9VsUE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22BA01F01563;
-	Fri, 11 Dec 2026 19:45:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797018310;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cqQ9VsUE2lrYusyWo1ZX93w0msXlLhUoHmEz+zaay81Ytf6eMQDd5WBG7/boTegvX
-	 2mifnUwn7/EFzP7BTjgmq5qOEx2SR5AkCADpHLDP1hmIBY6Vg6B4BodFsk0z4ewlt5
-	 LeveyUjHKnm8MIDo7F+Ygc/Lui4RtwmjAfgAW+0WioWz8jou3K6wq2P8Cuah5KrOkB
-	 e5KEwQIEQ5ioCjBZ/SPStU1xvV5poh6+K/XtF+hHT751prq+8ZJGITWaqXGFR52Kxh
-	 x8ixWtGBlWAARkm9iZD4LTLUmg+Tg4csY46MDqG1GryxG8VOrH4HB5Rc3I3ZmTYcQF
-	 3HhxgTa84C2zg==
-From: netdev-bot+sinfo@kernel.org
-To: Alexander Duyck <alexander.duyck@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, horms@kernel.org, kernel-team@meta.com, kuba@kernel.org,
- pabeni@redhat.com
-Subject: Re: [net-next PATCH 0/5] fbnic: FW mailbox response fixes
-Date: Fri, 11 Dec 2026 19:45:09 +0000
-Message-ID: <179701830966.3307.5073660804087344505@kernel.org>
-In-Reply-To: =?utf-8?q?=3C179701687884=2E268913=2E17750237306935361223=2Estg?=
- =?utf-8?q?it=40ahduyck-xeon-server=2Ehome=2Earpa=3E?=
-References: =?utf-8?q?=3C179701687884=2E268913=2E17750237306935361223=2Estgi?=
- =?utf-8?q?t=40ahduyck-xeon-server=2Ehome=2Earpa=3E?=
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ae2YBLva
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-923c1fae708so15394276d6.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:46:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797018410; x=1797623210; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j75Gkzq8PoB1/GL9gv5lyQ4W/0mBLdnvZ+s/4LZcG8s=;
+        b=ae2YBLva1gb9xCNhtyqgSPUmEtEo2YkK8iIsOY6S0G0Y/R+KIMT6mpIldVK16vrQOu
+         jFcCrutVRqfyrMAc0bFqCbxCCjVXAvSiWFDmo+QIatbf+dwoCYrUn/SKFJ/BMRnpK4yM
+         wpBhbCDt+oUdF+FWrLegbNlecnmGqXUjeM5Pp3r6xXjLoVaPcvq5c3qF9hcIki0yEjsn
+         Wx9jLKxIQfFekb5sBIvAc2oRTGvQub+6gnblKM5pZ4Uj7acT9r/SLYrQGEAoFyfPqzFt
+         S4rEP/TqFQt5ttVTzHnAfwryULlckLjccqgmcXbM4MSVOmAo4ggPhk4KyVcxL4Rp290a
+         JeGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018410; x=1797623210;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j75Gkzq8PoB1/GL9gv5lyQ4W/0mBLdnvZ+s/4LZcG8s=;
+        b=zEWYSiNaSJVOJSsUnqcdQOLNjnIRAR1vA0aMcAKpoHWMx7SGgjrMCdB4m78hgMctSx
+         hmW9/PmJwu0zfuuMVMa/JaSrAJrHv9c2T018w5ttrEUe3dI8HGgsc+ekULuIZ79fumhR
+         hpL2EZIUNs7/hR4CrOlXhhx54i/KR4EFymBPzckuybqK4un4zwtixtkg6ewJdSA39duN
+         ybeZpS2axQCTyvvUuzlZsz5HQSSkDCenkoI5YAxH0MVIsIGmEysUNPphh06KGXz68RBF
+         86iIp13/0Ue8n0YKT8aeKfoPUembuYZrB1givmDI37uKNqvWAnCUsBZkUz7Ysg3y+TlM
+         DXBA==
+X-Forwarded-Encrypted: i=1; AL+hErH3K+AeG6v2uTjaWRoocaRyA5SFpwRZXXFB8BZDjha4hkI2zGaAafbfiEdEM4MmdoKJB3dpCg8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFo3mna/W3B7WcjjOhd/OPlASIEGEO/o0u+3XVXV1+12nOuCZH8
+	HGBk6FTVroB1qUMy+IKFtlzMkQRtNbms9e0c+duO0MXCKGa9FpoVyJBamtTwWgBXacc62rPZdV7
+	WgJcGK3Qpsw==
+X-Received: from qvww11-n1.prod.google.com ([2002:a05:6214:80cb:10b0:921:db77:e2a8])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:262f:b0:91e:85d8:f3ee
+ with SMTP id 6a1803df08f44-923f3f37b3dmr6291486d6.3.1797018409802; Fri, 11
+ Dec 2026 11:46:49 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:46:49 -0500
+In-Reply-To: <456e2daa-cd0b-414c-8a86-e35afaabfba2@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,23 +77,44 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <179607207060.562302.2730435649142138817@skku.edu>
+ <20261211-aberwitz-strophen-bauwagen-d2a7d93e4a33@brauner> <456e2daa-cd0b-414c-8a86-e35afaabfba2@redhat.com>
+Message-ID: <willemb.ef87710a3fc0@google.com>
+Subject: Re: [PATCH] splice: clamp an over-reported sendmsg result in splice_to_socket()
+From: Willem de Bruijn <willemb@google.com>
+To: Paolo Abeni <pabeni@redhat.com>, Christian Brauner <brauner@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Jan Kara <jack@suse.cz>, David Howells <dhowells@redhat.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Cheng Yongkang <teel4res@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org, 
+	Kyuwon Cho <kyuwon.cho@skku.edu>
+Content-Type: text/plain; charset="utf-8"
 
-Hi!
+Paolo Abeni wrote:
+> Adding Willem.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Thanks
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> On 12/11/26 00:57, Christian Brauner wrote:
+> > On Fri, 04 Dec 2026 01:38:13 +0900, Kyuwon Cho wrote:
+> >> splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
+> >> bytes from the pipe and then releases pipe buffers for as many bytes as
+> >> sock_sendmsg() reports. A packet socket with a TX ring sends the frames
+> >> of its ring instead of the iterator and returns their size, which can
+> >> be more than it was given. The loop then walks past the buffers it
+> >> handed over and releases an empty pipe buffer:
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Clamping prevents the crash as defense-in-depth, and is a good fix to take
+in vfs. But leaves the cause in tpacket_snd(). Would be good to address
+that too.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+tpacket_snd() should reject MSG_SPLICE_PAGES with -EOPNOTSUPP.
+MSG_SPLICE_PAGES is in MSG_INTERNAL_SENDMSG_FLAGS and already stripped from
+userspace send*()/io_uring calls.
+
+tpacket_snd() is the only ->sendmsg() in the kernel that legitimately
+returns more than msg_data_left(msg). Once it cannot hit splice_to_socket(),
+that can add a WARN_ONCE() like iter_file_splice_write(), rather than
+a clamp.
+
