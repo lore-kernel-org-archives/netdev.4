@@ -1,76 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025506;
-	b=on5uqDVxc9wNBsaR/Mc3hUMgCW6lYlnMuClsJmIM6h1zGNs2Tme2TtcQvhP1lZeEV6J8
-	 0N4/0QyXEVN14Yu8MEVFsK2puF6KukGYyYmHI1EL3MuKEDeuD6hSC9PQDQh98rtwJzGLH
-	 KrciR6C4gv+QB57WIKqbjQPxQ/Rhu0zDIEbmlDvnoBVcs1iiaSmfpcwZYIBYCz4FJugzq
-	 72Nw/3Kz00XgFzjxz/WcWolIDnlIJ/Y5N1Q5fSRhkYOVjc9ppWRNsA5IEYFpdtdDo/mgB
-	 z+9PPOJo5zKSeTRAZc0/ogzylE7bmPoYZSHXs5eSDEhIhZJD/BClkMOvOniIvYpdpMQ==
+	t=1797025560;
+	b=qGNf30DZd18N6s9u0gvmSSbGhh49pxztDYbNPF7N2oT6Bzhe8AlEycnsne6Nt4sMj+3x
+	 dVgHnIuk7LKNZ+yDhPUWogaE6BNPXHlAAX+wF7cF7huEB50qIqQbq6U4PJmMXk3QbDvdG
+	 IOk8NybYuKd/0gEzUAsTx/EZ/N3bQD0ooZZ8D/hEifx/gQsbupL9gld3vgY7rJ5g4oqM7
+	 MxYRhXnDRZAODp5TMaganZi0znVl6js8pL4n5AjlLBTmY2MPNSGMSvRR7JEtISldXKIqA
+	 pZti0mHRQb+w8Jew8i71hAhbZuOoQszkWWXXVu5Pa4X3sUM9W+bYNxjjIQjwvPCddRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025506;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JhcFHn6mdk7xmLPxnppLr/fr5ZAXRalbIbmczuU+LGc=;
-	b=A78cOt2nVo3usSFIcig9nc5oJZGnHW+wjI/FJT0QxdxcUJ/xTXn6iN6TvIRUbPI7TX/m
-	 vFSSSY4HY9CqFZ2eLcJJGzlF0wbIF6Wcukqv/TsU/WP1Alynk2bo+IAyjXCOGEdkfTxKa
-	 HS+x0ZgiZLh8fj5hNiHffQ6+zYJzdanilT5kgByMWUOGTrplOk7PHUACLsPjsfmpznF/0
-	 j+4NwUSB0EOnBSnaoJP477v2h+NjRWpgC7K3O2NqfcoCKTFW2t2yFknJOX9TXJwl0Toul
-	 //DFLIInT1sEUr0ouVumQJiGm5QMRYeRZMDyTzu4ruudIAusBIk4Ly6JOuztw472wfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025560;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=zVLCeFimIC2mYXIf9tqEZPMFv4tzVt37hu18dpZSD+w=;
+	b=sWGFcT8+zyW1QuMeFlJHqHQXRp4wTIfOvfDRH0nmjuh3JhhVQpy3i3GJSNsfVMoQnTe0
+	 q9qwmGGyCyuWR4thhdoOXwOxu9tr/ESYv6Nq1Bl2So/6g0wIotztq+6x+fqHM1oFc7TBp
+	 z8tf29hkpAi6YGb8aygngdW1eMXZZvyc+ETwX9nCifowrNs3GLQvGjRXV54BKqZQD5y+b
+	 mEm1OJXdRTMUQb46s2RMUlDnhRDbYW0mZchSYel7gnpSgoNrpLroL4XkBFMsvJ1kJoFol
+	 8A8+MSSnZ13B2aAUfVrdzJaMNUzRWn5L3p0UQN70+ArR2XPQWoEqmoyGcsutEFPownw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="B8c/imdH";
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=Z06cm838;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E7C606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E7C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547C1606A31A;
+	Fri, 11 Dec 2026 21:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 547C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B8c/imdH
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921246186bfso30000026d6.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:45:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797025505; x=1797630305; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JhcFHn6mdk7xmLPxnppLr/fr5ZAXRalbIbmczuU+LGc=;
-        b=B8c/imdHTIB7lRSdxQPo+/kB6qosMIlLJ0zAGg9li+cd2x5SE7OuefYLVTY059QkOL
-         gr5j5nRVzyI8cwcWFt7MrVRqZwLmaCGa9jMbfKZHWS7EnPXIh4xejipQUh/u5sAzeBVL
-         G2JyEeDZF/PmtF5z1C6nPtSV+SkyWTXQ3hcgd0VvCkLZiAQAudx6nSOKTKld2dQgHAej
-         uBaV8NT49/yIYhm9bmqvxxyLCc2VebA9Cu9rEbFhLD4AXEm86OCbGLo3l9L1tQEWPog1
-         tryVcdVT8bIKA13ysVpXnEms1TgCmq/Wy/f/Hm90efvV5wHE43hDchVK3rxQWvHc8LD7
-         2zjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797025505; x=1797630305;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JhcFHn6mdk7xmLPxnppLr/fr5ZAXRalbIbmczuU+LGc=;
-        b=dnjIYK3+ZVKEz3q6KrjJX5MFDgOShwnf3LWXO4fRqpGUvOZ1sVfb7uhlpWxdQDuGow
-         g8IvKiE4gLuK3MY35KdmqlSb19TVS7T8b1lzV9FHbJH61GcPV7dbsgdJ+tmsuorPfXWY
-         T7o15sjo+KjuVkpAURDq6cs39R6RR122VVOqvYCeALTbYEefQ+tt1nFkDreS4+zSfVku
-         DrppE7oT9UK2saOrYwtnAFs9+KGQj3YyqONUAXWmZbY9l7EamxG05+rJ70eP8BHzhKvQ
-         ltWsOe3SsuokLq+R5FcXEPo1XHsfqUfBs0G0yVJpqEycWvKnatq8Q6VeWnGz2iEOn94y
-         A3JQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3oRhGLmAnA8e/6HbmlLvrP4hxq0BwvcRibdMqqJR3wDQx/0UBai1AxxP5VJeEoqz3NUBPA60=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9T1aIOH+FXEaKJXrhe6tfXyepjvTtGJhLcmUkPtlNAS++AwD1Z
-	n2Lgfyvp+Cfbg63hzLlbcme63NgZz0YreAU/YwYJ60PDIzdUhM3TKwDFdzOet4DKoOKOZ/fjHGc
-	5ycnWG4Of4w==
-X-Received: from qtbko15.prod.google.com ([2002:a05:622a:788f:b0:533:86e9:44e4])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:a881:b0:55d:8486:afe
- with SMTP id d75a77b69052e-55e99113a8dmr63193711cf.74.1797025504789; Fri, 11
- Dec 2026 13:45:04 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:45:04 -0500
-In-Reply-To: <20261207051002.12653-1-juanagusnicco@gmail.com>
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=Z06cm838
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 239762144D;
+	Fri, 11 Dec 2026 23:45:56 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=zVLCeFimIC2mYXIf9tqEZPMFv4tzVt37hu18dpZSD+w=; b=Z06cm838kVqh
+	zaZWD/yzNa3CRLtJICa4w3UWVNNv9w/OUoP1uUWD6g9RMfBnRiZaDOalV4XG8R2n
+	bvXbkEsxVpV2bZ9R/e+x1FmEcYPk8bGLQwMoP+Xiji0PLl7UAHHZ78GuAyWOfqCW
+	X4Kv6ucTZh0NiU+74qdLfn+T3e2GoNXMqbl7trNDHUNT/ZPfp0fmjlSXeibzTyp5
+	DtXoKGioTKtKU3NIqEehwtEB0R5ec8FRiYRTwqdjcDz93dQRx2iqFCD9oWG2/MMb
+	SOod1E0BP0IR0TShUS1dfNIWwIe1E+Pscuee19JOVUykmxieU+LZm4vucwMwk8Ez
+	aeikxNJobnH4hA1/1vkZFtf0JYEL0WC0jepacITw8JACSSM8NGzQ71y9y9Reiehs
+	eSMd638C/8cDEoubkC0u74KP16of1u7mh1DsAbS6muCeJTJzdbGH2Jml22VvT5cM
+	BjDhJBzfv349CYH7GUL1gL/Y5LlDNXJ9wopdCaAs1dYjKEnMWuWVEUlov01zENx5
+	uJDPXPCpr3/yCFphZYI3i9f8kBkCDtoMcFGwMt6wIoloD2RqFhVjz9m2oZ3feUT2
+	8v+yQ/nxpHL/ETEUCnkHyQxhdo6XTU17xV5b6++rzjlqY4wJgmxqoT8+1FLnS5LY
+	k86iSXkGJPLPXrFkW3dSVP066JeZw5M=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Fri, 11 Dec 2026 23:45:55 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id B58F8601C8;
+	Fri, 11 Dec 2026 23:45:55 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BBLjmZH105767;
+	Fri, 11 Dec 2026 23:45:49 +0200
+Date: Fri, 11 Dec 2026 23:45:48 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: James Sawyer <jamessawyer@protonmail.com>
+cc: James Sawyer <james@jamessawyer.co.uk>, Simon Horman <horms@verge.net.au>,
+        Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
+        coreteam@netfilter.org
+Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded
+ packets
+In-Reply-To: <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com>
+Message-ID: <4431e955-630e-3463-f9b4-09838f3f8c4d@ssi.bg>
+References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk> <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg> <8g_Jtu0ubvhDWkTcIl9BgNqNHqE5X7RQv7uxPwbzoX4LXbyK_ir2Z7YA0_cQAz8IdbGqGAKn9g4xv9a2oTMt8TxD7TFZwBzSnF-9gymKOcc=@protonmail.com>
+ <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg> <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,115 +86,99 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207051002.12653-1-juanagusnicco@gmail.com>
-Message-ID: <willemb.64a5026814fe@google.com>
-Subject: Re: [PATCH net] net: fix use-after-free of a stale cached route in __sk_dst_check()
-From: Willem de Bruijn <willemb@google.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, netdev@vger.kernel.org
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com, 
-	willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org, 
-	brauner@kernel.org, lucien.xin@gmail.com, jchapman@katalix.com, 
-	bcrl@kvack.org, Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-Juan Agustin Niccolini wrote:
-> __sk_dst_check() relies on the socket lock: if the cached route is
-> stale, it clears sk_dst_cache with a plain store and releases the route
-> it read. L2TP calls it on UDP tunnel sockets, through ip_queue_xmit()
-> and inet6_csk_xmit(), holding only sk_lock.slock, while udp_sendmsg()
-> and udpv6_sendmsg() check and replace the cached route without any
-> lock, with sk_dst_check() and sk_dst_set(). When both drop the same
-> stale route, it is released twice and freed while the per-CPU route
-> cache and queued packets still point to it:
->=20
->   BUG: KASAN: slab-use-after-free in ip_rcv_finish_core+0x16ca/0x1e70
->   Read of size 2 at addr ff11000004e62038 by task l2tprace/210
->=20
-> dst_input() then calls the freed route's ->input.
->=20
-> An unprivileged user can trigger this in a user and network namespace:
-> a PPPoL2TP socket creates the tunnel on the user's own UDP socket,
-> send() on that socket races with writes to the session, and route
-> changes make the cached route stale. A netem qdisc, also added in the
-> namespace, keeps packets holding the route until after it is freed.
->=20
-> Fix this by clearing sk_dst_cache with cmpxchg() and releasing the
-> route only if it was still cached; otherwise whoever replaced it has
-> released it. With the socket lock held the cmpxchg() always succeeds,
-> and it only runs once the route is stale.
->=20
-> Fixes: d2cf3361677e ("net/l2tp: add support for L2TP over IPv6 UDP")
-> Fixes: 27d53323664c ("l2tp: remove skb_dst_set() from l2tp_xmit_skb()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> ---
-> Tested on mainline 292ac9b693fa with KASAN, with a reproducer that
-> runs as an unprivileged user over IPv4 and IPv6 tunnels. Without the
-> patch both reach the use-after-free within ten seconds and the kernel
-> panics; with it, there were no reports in ten minutes each. The
-> reproducer is available to the maintainers on request.
->=20
-> L2TP transmit throughput without KASAN is the same with and without
-> the patch, also with constant route changes (differences under 1%, in
-> both directions).
->=20
-> I found this bug during LLM-based static analysis.
->=20
->  net/core/sock.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->=20
-> diff --git a/net/core/sock.c b/net/core/sock.c
-> index 5ed63d2d8976f..8acf868c5f4fd 100644
-> --- a/net/core/sock.c
-> +++ b/net/core/sock.c
-> @@ -608,8 +608,12 @@ struct dst_entry *__sk_dst_check(struct sock *sk, u3=
-2 cookie)
->  			       dst, cookie) =3D=3D NULL) {
->  		sk_tx_queue_clear(sk);
->  		WRITE_ONCE(sk->sk_dst_pending_confirm, 0);
-> -		RCU_INIT_POINTER(sk->sk_dst_cache, NULL);
-> -		dst_release(dst);
-> +		/* L2TP calls this on UDP sockets, whose cached route
-> +		 * udp_sendmsg() replaces without the socket lock.
-> +		 */
-> +		if (unrcu_pointer(cmpxchg(&sk->sk_dst_cache,
-> +					  RCU_INITIALIZER(dst), NULL)) =3D=3D dst)
-> +			dst_release(dst);
 
-This should be fixed in L2TP instead.
+	Hi James,
 
-L2TP is the only caller violating the contract: ip_queue_xmit() and inet6_c=
-sk_xmit() are connection-oriented helpers whose contract requires all sk->s=
-k_dst_cache accesses to be serialized by the socket lock. Across the whole =
-tree, every other caller obeys this.
+On Thu, 10 Dec 2026, James Sawyer wrote:
 
-For instance,
+> Hi Julian,
+> 
+> Thanks. Taking your points in order:
+> 
+> ip_vs_in_icmp(): agreed on the AF_INET check. One concern about relaying
+> ip_dst_mtu_maybe_forward() there. This ICMP comes from a router on the
+> tunnel path and has already matched a connection, so its MTU is the real
+> one. Once the director stops enforcing the learned PMTU, this relay is the
+> only way the client learns it. Relaying the route or device MTU would leave
+> the client sending packets that the router keeps dropping. I would relay the
+> reported value, bounded by the forwarding MTU:
+> 
+> 	if (dest) {
+> 		if (dest->af != AF_INET)
+> 			goto ignore_tunnel;
+> 		dest_dst = rcu_dereference(dest->dest_dst);
+> 		if (dest_dst)
+> 			mtu = min(mtu, ip_dst_mtu_maybe_forward(dest_dst->dst_cache,
+> 								true));
+> 	}
+> 
+> with the reported value clamped to min_pmtu, as ipv4_update_pmtu() does.
+> That ignores an exception created by an unrelated forged ICMP but keeps the
+> value this router reported. Does that work for you?
 
-In IPv4, do the route check/lookup in l2tp_xmit_queue() using sk_dst_check(=
-sk, 0) (which takes a real refcount and uses atomic sk_dst_reset() if stale=
-) and, on miss, ip_route_output_flow() + sk_dst_set(sk, dst_clone(&rt->dst)=
-) =E2=80=94 the exact pattern udp_sendmsg() uses.
+	Agreed, ip_dst_mtu_maybe_forward() is a max value while
+ipv4_update_pmtu() keep it not below ip_rt_min_pmtu.
 
-In IPv6, build a stack struct flowi6 fl6, check the cache with sk_dst_check=
-(sk, READ_ONCE(np->dst_cookie)). On miss, look up via ip6_dst_lookup_flow()=
- and cache via ip6_dst_store(sk, dst_clone(dst), ...) as udpv6_sendmsg() do=
-es.
+> 
+> xfrm: agreed. __ip_vs_get_out_rt() only uses ip_route_output_key(), so the
+> forwarding MTU is fine there. __ip_vs_get_out_rt_v6() can return an xfrm
+> dst, so in tunnel mode it would use dst_mtu() when dst->xfrm is set.
+> 
+> The forwarded flag: this works for IPv4, because ip_skb_dst_mtu() checks
+> IPSKB_FORWARDED. For IPv6 I don't think it does. ip6_skb_dst_mtu() returns
+> dst_mtu() for an skb without a socket and does not look at IP6SKB_FORWARDED.
+> With ignore_df set, ip6_fragment() then fragments above the learned PMTU
+> instead of failing with "too big". So on IPv6 the director would still
+> fragment.
 
-Or, more complex, but perhaps more elegant and maintainable long-term:
+	Yep, this is bad...
 
-Routing L2TP_ENCAPTYPE_UDP through udp_tunnel{,6}_xmit_skb() + a per-tunnel=
- struct dst_cache stops L2TP from touching the user UDP socket's sk_dst_cac=
-he altogether.
+> 
+> I checked how plain ip6_forward() behaves, in network namespaces on
+> net-next: client -> router -> server, all links MTU 1500. 1400-byte
+> packets went through (3/3). Then one ICMPv6 Packet Too Big (mtu 1280) was
+> sent from the client side to the router, quoting a UDP packet from the
+> router to the server. The router created an exception for the server
+> ("expires 598sec mtu 1280"). The next 1400-byte packet was not forwarded:
+> the router answered "Packet too big: mtu=1280" (Ip6FragFails 1,
+> Icmp6OutPktTooBigs 1), and the client then kept its later packets to
+> 1280 itself. So the ip6_forward() check passes, but ip6_fragment() fails
+> the packet against dst_mtu() on output.
+> 
+> So for IPv6 a forged PTB already changes what a plain router forwards. To
+> match ip6_forward(), IPVS NAT/DR would have to send PTB rather than
+> fragment. Doing better than that needs a change in the IPv6 output path
+> for forwarded packets, which would be a separate netdev patch. For v2 I
+> would make IPv6 behave like ip6_forward(): no ignore_df for forwarded
+> IPv6 in NAT/DR, so the client gets the same PTB a router would send. Is
+> that acceptable, or would you rather keep IPv6 as it is in this series?
 
->  		return NULL;
->  	}
-> =20
->=20
-> base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
-> --=20
-> 2.43.0
->=20
+	No, we should keep the ignore_df. We already have MTU checks
+for the original packet and send ICMP error. With your patch we will
+have correct MTU check for forwarding. Later, NAT or other hooks
+can modify the payload and exceed the PMTU, even the wrong (for 
+forwarding) dst_mtu() value in __ip6_finish_output()->ip6_skb_dst_mtu()
+and ip6_fragment()->ip6_skb_dst_mtu(). As we mangle and can create
+expectations, we do not want to drop. May be we should set IP6SKB_FORWARDED
+in ip6_forward()/IPVS and check it in ip6_skb_dst_mtu() instead?
+This will match IPv4.
 
+> rp_filter: understood. It only helps DR/NAT with real servers on internal
+> subnets, and it could tell an attacker which subnets are internal. I'll
+> leave it out of this series.
+> 
+> Plan for v2: forwarding MTU plus the forwarded flag for NAT/DR; the
+> forwarding MTU for IPv4 tunnels and for IPv6 tunnels without xfrm; and the
+> ip_vs_in_icmp() change above. IPv6 egress depends on the test.
+> 
+> Regards,
+> James
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
 
