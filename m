@@ -1,71 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977703;
-	b=SVJyV9X83buotgb8kBb1b6aBT0POxDiqfha28ZqMzeCUZndXENRDcaj/WG7J3HblqK30
-	 AQ74vZl5S2LzJ7OkNkTxmLJ3Ff0XgomY/p//USQOj214z36vXOsRwQOM3h2coSu0oxYHt
-	 yiwedDzcXTmDtyDBo7L4eDPq8fJhB68Ofzcnnx30DtQypzjBy+Ee5wSsLJgWLN3Qx9Gis
-	 XqJJkQgPNUPUtmvofBvgs7w+cokM4QtF0rdlFrHHFNq4UOmkFmpK8E3hnvb40Ddj5+YpK
-	 HxTdRap9CqfLoSm36Tau6jS0y1+09nhnZ+X9bX4LUtPXuG1wekuN1/1JkUvQTPJYv+A==
+	t=1796977911;
+	b=coW2jFy+oGMUO4Q1X8cGOAije85TKm+92cVItFMtXzwQkZDVCVSZGhs2GuvPddx//iaH
+	 px4DVml33eRjxVBr8s9tT5ljroRY7xtFDI2Chw8b5rhvwhjv1RnJgSNcGUL5p+ov+xhwZ
+	 MPKtnGdpbigbjvrdpyNdFYlDO9neCGYnYAUxlSQIubMaWDf5c4AnXmla30LWQxyHRA4Ka
+	 E+WmCzieu2CF5a6YBkp/PNftOMTYKiB/NVU8+zRFnWX3ZE9WMvTVd8l2EMnMm9i/2bbgO
+	 L1dsNk9gOm6RaVr0t14haVRKm1cmi6IJDuNtGAVjmPyfezUrHWnQzRM3yhJOpVIolpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977703;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=pJr063fuZfxYVRTdFmI2+iBSp5urnUfKjk2OtBp+ln0cYG/i8b8uSmwIbobntZrN/i7y
-	 ZF/Z8rrCPmiuMkkozsHQIr71WhF6DYp0vafqZhpIHbREib5I5XqHtxWC+BVMuBixxsjL0
-	 C+tgcAQWr/Dm/aRbWZOuMTPXg8tjQcNJ8lRL+SCgyS50Hl09ccotUP3t3zutLV7FKsVHR
-	 Du4/KuOeE8IlMD0TH2R3NIJ8g6cT4uTxrq1h5x/KFX7zxMBMi95nK7WtBDVa6OjDk8eFZ
-	 ephq7gF9YrcQ+UfMEDrP3gNLiZ5Ep+bnEshHkPshqqVrB567hmcKdxN7q93R8hxyaeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977911;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=3FAh9X7LhfJJV9ClxxEBrk2fuLxdC80WSP6l3iTm5M4=;
+	b=dDtoEA4MO5t64Yw7tdZvQy80/qYJeUJ/j5XcDdi1OUU3soepJKqek37XkgzCk1NNZk5/
+	 jjiALmTCq2BAfxYcYq0b/nYUQKS4Klpee3bXCQgp+hTAYYDoRg9HLNi9QuCvRWRJefUT2
+	 /H2WqH2G+XHaCvH+XEv1N89DPe2MRo1vvzFD9HxRYOD8fl+102oReeOphBEkicX2A77a0
+	 beTzvbHAl5AkaBUiBSUyALQLxthn8eOfsfynkfSB15jtfoTdGwhcQmQOuR/7mCH+f5bww
+	 veoZUfnaVMGwxrR3AvMSFR+Smvjw/AZE0Nn6zWR5Si5h2sjnDUTAVZTtIGJItLAWNpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YaC/I39Y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NRHAjJ3L;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72210606A325;
-	Fri, 11 Dec 2026 08:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2E0606A325
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D2E0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaC/I39Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69DC1F0092B;
-	Fri, 11 Dec 2026 08:28:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796977703;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YaC/I39Y1025s/i+xapws3KnO+nFgwMaRWJNU9jLzQFGXB5L/8g1D1N6NmcMpUmIm
-	 oM+4cGcg7g+TqymM5vLexKsAETSXlFS+UR7lDdu9ugoZ+FWy/zggaHo8t6DAH0/M3o
-	 BfnrBCtAyEZHealhpH6hUGnMSx2dSSQ/St2QYtjYHaLUcuE6upQv0m8AB2qc87Yd48
-	 NB5ovYi3xqN5R6FTkdr8Rklcho5rB1oingiLPkFPDxSyMLbhlebeZ1i028e0be5++W
-	 FazJx340nYheQuUT0a9MbiE/a3hRmGznP8TUCpvZ65lt4S3zbwdxVTLjY7SYnn3ra3
-	 NN/Et3nr8zhlQ==
-From: netdev-bot+sinfo@kernel.org
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Suraj Jaiswal <quic_jsuraj@quicinc.com>,
- Serge Semin <fancer.lancer@gmail.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Russell King <linux@armlinux.org.uk>, Bartosz Golaszewski <brgl@kernel.org>,
- netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
- Andrew Lunn <andrew@lunn.ch>, Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-Subject: Re: [PATCH net v3 0/2] net: stmmac: Fix regressions from dedicated
- safety IRQ support
-Date: Fri, 11 Dec 2026 08:28:21 +0000
-Message-ID: <179697770123.3307.10182967903138075081@kernel.org>
-In-Reply-To: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
-References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NRHAjJ3L
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 943371A1A4B;
+	Fri, 11 Dec 2026 08:31:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 673A360223;
+	Fri, 11 Dec 2026 08:31:48 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A64C411ED13A8;
+	Fri, 11 Dec 2026 09:31:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796977907; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=3FAh9X7LhfJJV9ClxxEBrk2fuLxdC80WSP6l3iTm5M4=;
+	b=NRHAjJ3Ln3+C9i87u15KpMvU+wRFr/9YdpveRnGBpbJ3GUTBPlUehwUb8pvVRE4xsEcsNM
+	q/B5YxLwKkKNCb+Vx0YfaPdPHkJpRsfvM4AocZzy4lTS1pLQgtOHCr6ck612sBl7lbUR4a
+	kzfdnLsZznMezE3nDpTNaUpyp1Vmj8YazYuB6zOa80y195OeJTp7Cq+VB3k0QyEnvnjX+K
+	+kff1lT0A+RwMkY0IxE4KLNFGzL9LEm9L8lcbvAXt+vUTAsD7DpflgAoaHafINM7o6DdjG
+	JsvSBNrl4x5qbYwwGCu4sD7ZsQg+iR3HqYdkwrdZ5qTq1bz+WkpFfZU7qr34Nw==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	matttbe@kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	thomas.petazzoni@bootlin.com
+Subject: [PATCH iwl-next v2 0/5] ixgbe: Align the Pause behaviour
+Date: Fri, 11 Dec 2026 09:31:36 +0100
+Message-ID: <20261211083142.186032-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,22 +76,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This is V2 of a series to make ixgbe behave consistently with ethtool's
+expectations w.r.t. the Pause configuration and behaviour. Similarly to
+what's done for IGB, IXGBE doesn't report all the modes as supported,
+reports the Pause HW setting instead of the user intent, and doesn't
+implement pause negotiation correctly.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+This V2 adds the x550 support too, but was only compile tested.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Thanks,
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Maxime
+
+V2:
+ - Add the x550 corrections
+ - Update patch 5's commit log
+ - Remove a stale comment in patch 2
+ - In patch 5, make sure we don't report a stale mode, reported by
+   sashiko
+
+V1: https://lore.kernel.org/netdev/20261208154019.39592-1-maxime.chevallier@bootlin.com/
+
+
+Maxime Chevallier (5):
+  ixgbe: Take the user intent into account when pause autoneg is on
+  ixgbe: advertise symmetric pause only for full flow control
+  ixgbe: x550em: advertise symmetric pause only for full flow control
+  ixgbe: report asymmetric pause as supported
+  ixgbe: report the requested pause settings
+
+ .../net/ethernet/intel/ixgbe/ixgbe_common.c   | 17 +++++++++++++----
+ .../net/ethernet/intel/ixgbe/ixgbe_ethtool.c  |  9 +++++----
+ drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c | 19 +++++++++++--------
+ 3 files changed, 29 insertions(+), 16 deletions(-)
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1
+
