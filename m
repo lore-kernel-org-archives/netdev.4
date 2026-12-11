@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025143;
-	b=rKZktwIf0ysc3v38YU4G1Putiqr7ya6gRNnt1S/EmxfOTA0Qw46oAhIt7HOI/AEQdaub
-	 H2VYWbhkIMIJep/wPocfPiFEFoQduA79o78bXwfKlrJUMG/jOJHwRq6wa4oAr17hhTKiZ
-	 qLj//3/pzKD3CzLH7V8o7Bpd34WrkH2kdOZGbMXBlkPLs4gGH1Tr+vDZQwo+NGRCRgUew
-	 QWVhrUJTjNlzjunv74zaZizidDTZAPXvR7EtaM1q2GBPEIMuu5tpeAXOUk2hO5IyC1HSv
-	 GbnCZsp1cWKigcqP83zEnAXeIoNJghvPPtqMUDnwIh0FAJVimNAV5VRQtYBUOmpPuTQ==
+	t=1797025144;
+	b=BIENCDawZ9Shh1e4qMSqslL6eHS8Zbq3CL+syr8SfIyJFZMYBGaXkaUXXB1uR0Q7NRrB
+	 uZITF5Gm0rEeoBaN/spHCx0BnJd5dsoVocN9yhdHj2Q9orS5egT0NBYbqKLO9rX0sC915
+	 CY1aqcjy31QKtewS71pTW/WgklHtsjpu8Wb/sFZIcL5VX9sn7Vqs3pqFDvZdE5N8woUew
+	 9FT+jSzFNod44upQ33ZAeYUBnr08sWdo/hZm+d95t0VljKUnLfmvhSIuXUphcvDGWCYMc
+	 v1hHArHys9OoSz/ZmACHoTWBxbkr0dOy13vuoXeCUJ55v8TGdoGhS0MQiu6jI/UyO3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025144;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RsG839mqS+JRuFSaYFC5R5SiHqCUV0uOaHZnJhGgRNQ=;
-	b=QpBtebbOXNqWwCYZjXs0cu93MR5io14y7FbRY8H/fgRRtBlBEH2PqGb5dWHOEFM3WTI1
-	 4ZzNam/orSmoajK0aEOM8cxE7R8EX3ZRxRjfmsN+ilsvqiSISmkcejcIIyAosztc663fz
-	 /sCJ6wkSCfTw+BGUQIt00Zz4jXoje1YeN8HKPQaXkr7lKA+/O3HGNZ2v12eLril8HQk7H
-	 Qui81kJfExFUppTjrmoQz6zd0tDc+f/FrYAW7F0Cki0Wz8BHiZ+VjQwOJhCUXPArDzFjW
-	 1QvHhP6VtT/3Am8SCmAK/FXuvoxqVaq980Z/FIosI900JHEuTQOplZmX146zX4OZBBg==
+	bh=we7V0sUvj+LvQfBg78+D1s8kl1DRA2XzjNUwaf+OqQQ=;
+	b=0rIROBZS7U5AaamrUfxpZnbO4hH9oglkK9aF8XA3VVqhW701IU4IOOM3lY3nF+wmfEyl
+	 M//ihKctTSITdphqV4CHXiAL3kyRyuKkBojG5VqDYJsOpv4uA++hCP3/Usfu67uUUaFQ1
+	 E1oOcE3xippNSEFlmJvCeWpR2bxX1drtU2kRNvs9hVzT/f74mqHIlCe4mqJ+Py6lBBq9P
+	 EjBayEERUKwepa27/v2YzLaxeP3Vuso/FLa5e3e8UEmknYmlm6A7ZkbgEvrvl4BLb5W2d
+	 CVynFkNQSSRStEfOn6X7dsgJHxUfe7ZCYoOqSvtQ10zHUmhLQFPHa1uMWMvgpc4jHKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq69AtFR;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiGX0U6s;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E6A606A32F
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E6A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7BA606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7BA606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq69AtFR
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71c03f0e077so619492eaf.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:39:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiGX0U6s
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71ac9e15640so1668120eaf.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:39:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797025142; x=1797629942; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797025143; x=1797629943; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RsG839mqS+JRuFSaYFC5R5SiHqCUV0uOaHZnJhGgRNQ=;
-        b=eq69AtFR+832aqCXioByGvh/gJqzL7sWtidvImw6PH+92YWOlkEe+F98BULcSWxUQE
-         FzTRUKlrKwoBVDO1HygAG3lc+AjGR5qJRUShDUZ0SAKngpMeIo1yzY01zxRSGvE5rfwv
-         2szgglo+/9kB8TESXAkLjJYuVxRrjKZTz3EH/ivkHNayzJx4oa4dQ5yPDq/Ak1MQSxw+
-         6AOFyaCyFMesAZP8e7QUQPq6wbltTKc70vnrQGmbMQ+mGaZzdyGQsGgGmKiLvh270TXJ
-         tsh1J1+xvso+exAOXZfSCvliCQg+KjFGtxbAVjV9BmnUTYQl8ijT7On0hMXze3fCaykX
-         WPrw==
+        bh=we7V0sUvj+LvQfBg78+D1s8kl1DRA2XzjNUwaf+OqQQ=;
+        b=OiGX0U6sHX0EWtmCA320SisvUtqazc/FUbv2emzHStlXNEGq/xOYG3deYrzhGrRASY
+         Tx9GZAALW/REWmCCpIrBdp9Pr6ZAtVMFH59KKcO1K+KTFf0gE0IWQFNHoKO6H42rCtuS
+         ej8FiSUEyf3dzeC9fQhYyw5wwPmal8Ueg68QpA5JbLAc3RrYFwiQk/0k6cxDA5yvumPU
+         pSGXwbrj6HlR3710NUUrfKO6DYsoIL6FBqzxLxJuIDqKUarBRm5jFVabfKnmE5Nbdrpf
+         zjq541pa6mz6nl+8aeJ0JdS0vCZqdnKlcHZVZyExLg6cePTyXlB9JnUyZ3o1+LYsiiJe
+         ik0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797025142; x=1797629942;
+        d=1e100.net; s=20260707; t=1797025143; x=1797629943;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RsG839mqS+JRuFSaYFC5R5SiHqCUV0uOaHZnJhGgRNQ=;
-        b=zgirmdxl2eeO8xaoTvUbCN+JHEAyLEudIWyZaxEsiq+Gf73vEutGoD5eAKOcNi/uw3
-         W1w9/xYWP+ZFotJwD+lKznmB9VJ8SImr2fbKgoRfhAeAW242e6op0XQKIxW1MmbjU7wU
-         dexvJ76335O0O6B/UTDmal6+SectsIT37fKs1Doit3MoZJMfBrOfUiHQJb80tV4O8uDI
-         a6gjsmd1ASOyoceCCcDtCZsZh4bOeKW9iPM/J3mtwv9IBW2kfmkslRUSq5yymzMXncYm
-         OHMqvBchRfypLZaH+Ve4EvnnJElfcz8jwxgUtsAjMqOiI4lQGrhEIr23Wrp4UtAd3Jwe
-         RzqQ==
-X-Forwarded-Encrypted: i=1; AL+hErGD+zFveZz8mw/dMQideM6+vi24cUOIf8sIXGSH0I6fVepSDEr6JNdBjBvqMDy2AJr+MtbNXoQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/d9jigDh+8T8bDaPBcA2uLMait3p59LM4OzeoaNenAMkeMLJsX
-	1J3tA/KDd7isPtdMZtzBFWiRmeVlGNik2+ooMQxJBUTrzmUb5H/2uEQ9
-X-Gm-Gg: AZFdTZeZpE6PR4sIpHHyusAENZJECokII0wYrvVubYAI1DQ2slhQk8z6r8TR00BqhXE
-	qrK9GFGiLNROpR3TjzTsGfdh4xv1Dq49QlTqnLzHr5Gt4j0F/hDfry8yeT3o2nY/9J0ubns9D4j
-	hpEZ844MwoX8qEpdgNhspK3LxugcHNrmUZRiRhBH56YFn3GXdQHXajp/rP/nBzLKV60SFOb45Pb
-	4NOyRh9jvgbPxY7CSCB182X24YcTDJWhAVq9K1TnlxUSKMHRRGYmGtc7iep0m+7pfQrttoqtIeT
-	c75pXjjRA7F0iLsYHsIWBs2Cn9OiSIYwFejroh/GLgmrGzaNGZG2jwwJg35+xb5hxknuwnMz2UQ
-	mcj6VME6hhkTjUieiuOUWtwz8UG1gJI93V8WGOfB6zTJuW7KLEiJBm6dhFk6R/Tg07ooirVQ3Ox
-	/3a5Xz02O8WZ+FeIHb50cek8iD8WoVILIGbyphFmZAHLquTUDVvAFFfjlkh+wVqXjw4w3/89kk1
-	otkSC4rBN1R9eNCTB0Z79aVjuUh6Tfrl28Zwc4P8Wl3zbZpQKp835QHNb+/Oiuz6BGzjAgD/Zw7
-	GCElevzrs8vinRSp9GUfW3a4k9z6HZyaN2poGtmj16IUn6HRRYysJR8aRog9sKfm4RExWKrvp/s
-	4lXdf2+GG7f07Trvvf6qaFJlI+WCmi3IM3eLYDapSVKcQOKs2qW/NB++o99m0dWDdJio=
-X-Received: by 2002:a05:6820:80c6:b0:6e4:1587:d2b9 with SMTP id 006d021491bc7-71c4cf2594emr3205722eaf.35.1797025142061;
-        Fri, 11 Dec 2026 13:39:02 -0800 (PST)
+        bh=we7V0sUvj+LvQfBg78+D1s8kl1DRA2XzjNUwaf+OqQQ=;
+        b=EM9H2CAJRaW1a7cdTOTA2BeSUxsZlaTcPYJB5lTJyep+7t2uvfxaSooWxpU1gce4q+
+         Mbs4R0UrDjBag9UA05DET/rIGtpkRSpWp68nMlMD8zehVOa5vnWJpTYP4jQBUvBNwoeG
+         sn1zgybDYnxmRDNXDUaBw9QM/5A+WPsyam0Z6zc9xxz2wiWztEoZcZVF39AXewNi8D+P
+         DM3Iz1eywP+q1i6OSaLThKbHaIMW869mcH2KO65pnPFozZ5ieVMlAsA8PUGwpnecIGqq
+         plRH2Sojk67+Zjze/wS9qcZCQeReummnzWuvO4o88Pyyo3hgWct1FFWRt+Qos6p1fsay
+         xfdg==
+X-Forwarded-Encrypted: i=1; AL+hErHgdkW31B10GrQmJIDNiiMFLQxIgCqkh9DW2HLCgAE8UE/W5D8pWt0D6xmMJ+y86YBZbqbD6Mc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IDAMDjvwbVvFdSVs4F9Qsbvwst0RKDVmmLXdMLOgKcc+AdYoR
+	9BBRHTcWMz6SVixB4Uykar8Tvdu8Jpg6JGI0p+8eftkpaE6GtTBQf9VU
+X-Gm-Gg: AZFdTZfplxMnBO4g4fIGpuL/R7BAYGO7F5X+wQG3EBBoEFMuVCQKlv3YM6skFMJ/UNK
+	1mT/7QC32z63/dK4NYiD/iEAu+AvCRrx5yUs2DU74XKzGuZpvHfK55gXyNqUXVnmqpsO4fUTjbM
+	Epi0pa0lon4tjHf2gbFsAgPglcnL4ZIMKBm6HL9/46cryLN1miEOLTAVSC/QWKY5Jx7xNKl6+C9
+	7mJejD1E27kf14Pf0gjkp0NkZiMs8QPNICj6uRXdOsKm6L9A47p1S38VS2o87IIHA0xRD7mPoXG
+	YclBil4pQ9W1lkJhpCum+yhNNEWkoZBskz06QmCE++if4zSvkxSjzgRRUnRNY1GKr17pHly2Ye9
+	7m60N0mtAcxFM4vm9D2+H9kXGgxDEWikSbEPBZ4wF7J78yIAa1SCluis6/ZpR8aQSq82QKsqOUX
+	jcjj7uwi4eJoq6KPbmZSmEPihwuTNUY4na03IGVHJBDzC/l7llbo64vX9IVA2ubKcbG3KhsP5B0
+	1y8PqUXDYmv3su5u/1qyf6kHVcfW1IkkD4ivaEnXwRLidubOVs0HK1SwuhTllfAyqPiCcpfXhir
+	y0sld+bdL3+qgvQg1qLWSvrQcelwSG2IQc+yMOPXFXbq0zrhe0fE7uGLQKSHA9aI6x8UAPVmKsu
+	vX78hR8CmI4DS5NmNF7GvgPj/AVSQIi06eKJLXkbJgW2FZTTjeUBgENnuUaxd0vFT1CYP
+X-Received: by 2002:a05:6820:221c:b0:71b:b200:2532 with SMTP id 006d021491bc7-71c4cfbf051mr3361342eaf.81.1797025143541;
+        Fri, 11 Dec 2026 13:39:03 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5aae08d3sm517988eaf.4.2026.12.11.13.39.01
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5aae08d3sm517988eaf.4.2026.12.11.13.39.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:39:01 -0800 (PST)
+        Fri, 11 Dec 2026 13:39:03 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Juergen Gross <jgross@suse.com>,
 	Stefano Stabellini <sstabellini@kernel.org>,
@@ -93,9 +93,9 @@ Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH net 1/2] xen-netfront: don't free a TX skb whose grant is still in use
-Date: Fri, 11 Dec 2026 21:38:31 +0000
-Message-ID: <20261211213852.642577-5-oss.patchbox@gmail.com>
+Subject: [PATCH net 2/2] xen-netfront: keep the TX slot until its grant has been ended
+Date: Fri, 11 Dec 2026 21:38:32 +0000
+Message-ID: <20261211213852.642577-6-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211213852.642577-4-oss.patchbox@gmail.com>
 References: <20261211213852.642577-4-oss.patchbox@gmail.com>
@@ -110,48 +110,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xennet_release_tx_bufs() takes a page reference and hands the page to
-gnttab_end_foreign_access(), so that the page outlives a grant the
-backend still uses. But the first slot of a packet grants the skb head,
-which is usually slab memory: get_page() cannot pin it (and warns since
-v6.14), and pinning the page would not keep the object from being
-reused. So if the backend still maps the grant on disconnect, the head is
-freed and reused under it. End the grant first and free the skb only when
-that worked; otherwise leak it, as xennet_tx_buf_gc() already does.
+xennet_tx_buf_gc() clears the slot's skb and link before it ends the
+grant. If the backend still uses the grant, the device is disabled, but
+the slot no longer points at its skb: xennet_release_tx_bufs() skips it
+on disconnect, and the skb, its pages and the grant are leaked even if
+the backend has let go of the grant by then. Clear the slot only once
+the grant has been ended, so that xennet_release_tx_bufs() can end it
+later and free the skb, or leak it if the grant is still in use.
 
-Fixes: cefe0078eea5 ("xen-netfront: fix resource leak in netfront")
+Fixes: a884daa61a7d ("xen/netfront: don't trust the backend response data blindly")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/net/xen-netfront.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/net/xen-netfront.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/xen-netfront.c b/drivers/net/xen-netfront.c
-index b82b3bdb2fb3..18e71ffc4193 100644
+index 18e71ffc4193..14fd228b442f 100644
 --- a/drivers/net/xen-netfront.c
 +++ b/drivers/net/xen-netfront.c
-@@ -1442,13 +1442,18 @@ static void xennet_release_tx_bufs(struct netfront_queue *queue)
+@@ -429,15 +429,15 @@ static bool xennet_tx_buf_gc(struct netfront_queue *queue)
+ 				goto err;
+ 			}
  
- 		skb = queue->tx_skbs[i];
- 		queue->tx_skbs[i] = NULL;
--		get_page(queue->grant_tx_page[i]);
--		gnttab_end_foreign_access(queue->grant_tx_ref[i],
--					  queue->grant_tx_page[i]);
-+		/*
-+		 * The skb head is usually slab memory, which get_page() cannot
-+		 * pin, so leak the skb if the backend still uses the grant.
-+		 */
-+		if (gnttab_try_end_foreign_access(queue->grant_tx_ref[i]))
-+			dev_kfree_skb_irq(skb);
-+		else
-+			dev_alert_once(&queue->info->netdev->dev,
-+				       "Grant still in use by backend domain, leaking skb\n");
- 		queue->grant_tx_page[i] = NULL;
- 		queue->grant_tx_ref[i] = INVALID_GRANT_REF;
- 		add_id_to_list(&queue->tx_skb_freelist, queue->tx_link, i);
--		dev_kfree_skb_irq(skb);
- 	}
- }
- 
+-			queue->tx_link[id] = TX_LINK_NONE;
+-			skb = queue->tx_skbs[id];
+-			queue->tx_skbs[id] = NULL;
+ 			if (unlikely(!gnttab_end_foreign_access_ref(
+ 				queue->grant_tx_ref[id]))) {
+ 				dev_alert(dev,
+ 					  "Grant still in use by backend domain\n");
+ 				goto err;
+ 			}
++			queue->tx_link[id] = TX_LINK_NONE;
++			skb = queue->tx_skbs[id];
++			queue->tx_skbs[id] = NULL;
+ 			gnttab_release_grant_reference(
+ 				&queue->gref_tx_head, queue->grant_tx_ref[id]);
+ 			queue->grant_tx_ref[id] = INVALID_GRANT_REF;
 -- 
 2.56.1
 
