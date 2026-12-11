@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962306;
-	b=uAyKggZl0rdk/vJ9FREuGQRZJkjCoeqBL0SseSLv/iko54uWbims44YUoBqAgiwtQZi4
-	 XJxv7P/4MLCHeaPz00cEKaa6y+mP6w76ZsWWK4KcJQLc9Us4nkWrr9FxgriMx+60JUXix
-	 7qjTw++/q71axUO32Cdkr3dj6aXdOiE4dieQMY+bZT4TbcXexul26ejAmy3LusC5g7IrY
-	 glVPS4QaQGs+1R9XNYaH7mZc7Nqv2oO5S0fJWOYvK7+599pzICZeiXo2RpiUzqr3IG35i
-	 m7mJ3NdOkdjmCLxKb+Jujx5Wf7B7QHMuq4jEaZFZOnumTa/Ck3xsilddj3zhYp9bgaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962306;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uf7snmMTe477x24Vvdi02sDJevlLf9pseMSKtfD3jTw=;
-	b=mpJnVWboTRoTsWae8Asflmn6HxtIMNGdd3HtQqc9Gq6gXhtv9OhkISzpJVlXYk2HA+cr
-	 dSO7eh9hFFOzjK+X749M1RAuGYsgxgEqvYoP5f/PrEk2XvSGcaubmrRJ4YV4Mgu4dcIY2
-	 lcJcH3a4/+P9V0KTJ7b9f91Us4np+ALPvSs7rpBhKi+/t2wkoHvNKKoSyD0236qUb/cd8
-	 9kEXJ0hTMtfyoI2TPJIcXgA2ZdHcGSE4wDa78Wl9afTsjOVE8l1UJtOlxF7YU7Ecpz9Vf
-	 rNzs48pfEqPy/m3r2Qz6BuJdD4VLlD7jt/RZsnaYEx/F1stMU2XLvALOt2PBCez89bg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m4S5bFid;
-	arc=none smtp.remote-ip=91.218.175.5
-Received: from mta0.migadu.com (out-5.mta0.migadu.com [91.218.175.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796962414;
+	b=kJrWJiVVihvkrxqqmLYzHqvRrXeXaH5rAnuoSX+Qx9vuYwUc288uM+LMRiAXpWPmEPj5
+	 l/ga6l8SqlcAwuucUN1oMzrI5kXBssK2bOw6Ywgk1sb5pbb0cPMldbTa3wV6BAlgyamiD
+	 Xtl/CeQcIXDjqQ6vr3UkxYa7Np4bovxcfzKzonUZmUHUbrNcGXJE4EPMrkjfVeH1kifEh
+	 5l8+Ulfbg4rkKhwMv+gM7wnDBKr4b5v2BBOk2g97Q0sjVcgXA1wqltxpmSav5gEe164U4
+	 vPt9pYjJHu/o24l32m0i/BvkAodM9B/+aZDyetpu+uljst4llL3MS3e1xVvM5/PNEug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jlLTthJc7JTJybCofe8KS1ZMRPszm/0zMPDJ5dmVzJ8=;
+	b=bfPdU5lJzOI7lZFiNXZWjh+ABaN1EDE1SO+KeViQqY8RzCynYVuCcQPLe/eXVjN+tLIx
+	 OdHmTdaD2sO+DNXKDrtLZ7Ulqyq9R2V3HjKSoGp15KqTSZ8SAIquNA7t9oyvJlbc1HREO
+	 tyu18nUNapEcjp8EQ3/0QpP1gctxWGJ+MjuAG3k/iNnO+4iP+HlrdJ6I2s1cWBlnjZ5jO
+	 4tAaRQLeHFiDWz65TprRmZFeelRBsjhPlASF3RNGm7L4Ewgxg6KS9FQ/Ms/9mOhrWgRxE
+	 ggXeAgQXepe9Jaoqgg+IJtJucLEkB2lVqClOYJBIj1UhLI3Ari+INVCWOBHOlxu1edw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n9RVlFHi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9CB606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9CB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3AF606A325
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A3AF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m4S5bFid
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bpIM53lhJK60bkD77wo6i8wKYERb1VFk5joKqC2gGdY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796962304; v=1; x=1797567104;
- b=m4S5bFidlQ1C8veT6a4QdNTdcOfMdTckkhFbPlHYORkxJCOHNHCdk9VpL4LQPRYLIxL4zVG4
- h3TYrFe8bQh3Y2VGr+lfePHHlsAetilWv+/tw7ROivvnxB9PFqfqI+YK1nJzXpr3P58so/Y7w+T
- 7qtA8D0DKuNqf3Egx4vOWg54=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0d2503dd2ffc7dd;
-	Fri, 11 Dec 2026 04:11:43 +0000
-X-Mizu-Trace-ID: d0d2503dd2ffc7dd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <dd5c1c7c-354b-42ce-9e71-25c76c044a75@linux.dev>
-Date: Fri, 11 Dec 2026 12:11:32 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n9RVlFHi
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5364042eecfso6169081cf.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 20:13:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796962413; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HnhohgphqfR7aTQLEwNX29qiGQzQBkRevLgy9exFrd8Knr/a30nSjwDxtdTpGfBveb
+         mzjqIYPrmBmoL5l5GnVp/CXLkNr4E+N/MusWpsJmsMUJk6DHBrom74Nwc2H6cU30z8sB
+         L/cAbrvHEv7PPyMUNzogsaVVF/gy5N9aS1d1tqKJqReEfguAxg/Ki/4tEOP/TFe/DQAa
+         U9TTfA2izBOjsy4Rm3IKIt1753A9qJm+KQJoPUc5ySChHp9iVBuI7OBQ8GrAWUIdmg45
+         ac39uX4iQcZjZ199IIfTf9zPNelITh3t0t5uCGfQlN9nKYEQRruO54sb/sKinpHTSJaN
+         GCSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jlLTthJc7JTJybCofe8KS1ZMRPszm/0zMPDJ5dmVzJ8=;
+        fh=Icr8PgLRXbd3D4nrrbXRTh7AD0ArGtyNAUFT5ki+aSw=;
+        b=O7ybtYBimo+Svi9EEPW7kYZSWrDVFiX7HLsjAfTysW+rlIHTKN0lnyXYQFUJc9veZZ
+         Hi9QaeFqAe9mePhy4+m9jAxHmZFs6xEOxzA5e6YSbnYsmtp9RLob5BLbD/dMmD7SLPvo
+         9nZpHJZVKhw5ixqxUuDkwIpO7G4Ax4JGcTvlW2CyV+Cxqd1ImvHdaibhTqY4ov2u9CFv
+         EHspUKBY5zmAvOvSPSGBDDeTJjXIlqQBR3XMi1bTLQMupDONfbsBg8w6udDq4R7XSF0v
+         mugSZ8GP3rBDDpbt809Zme1s+G2Br37PXl4SRjz++euHOYLRvinT5cAhtHdiv1/hdZW/
+         y5ow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796962413; x=1797567213; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jlLTthJc7JTJybCofe8KS1ZMRPszm/0zMPDJ5dmVzJ8=;
+        b=n9RVlFHiyMOscrq4Tv5KLujblI15lIaUIJvRzuJ4mgbYXIFcgWwlqmH8NjdGbXFDG8
+         PBMH9iRHD/6tGqFMy6qv7H4H37ykTArKRfdqxW7eguf9WJ/ireCR96UzUmXGwSGX8KbM
+         ps/Gh+XApjIWjcnbpO6zCw7loOV9QIA7fCIRwc6QVZUKrAWnT4R5AfAF51fM9UfRzXD4
+         yvd8zq2igJZmQNQiVxtYLlfHQdVyRywRGkQ+/81pucKRqX5z/vyKHDl+e6KnjIic29T+
+         94a+/tsOYFSx5xFDB3wpvxUf5Vaknzj2jllzxhj8pBQb2mu1+ZOFQTl+IfL7Qstz+Cxu
+         QW1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796962413; x=1797567213;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jlLTthJc7JTJybCofe8KS1ZMRPszm/0zMPDJ5dmVzJ8=;
+        b=zvORrxClg5m5kPvZS2w9cBAMhs96G9sqAfJ92yRkm4wuWUdUorG40gm3aNE2qECTiw
+         KauNxy/Tg2kvZ+spEbnGO0rkuadm7nNztbLaHpHwPELuAsilTwzOZOGxke7E8vOrVW/i
+         u2w8/vqun6aAByBnWaSX1wisdGDX7ExG8F0wzBNZpgM2mP+6Ri9Fm4d4c91maMyULwaK
+         8whx/uxYGMcqVw2dgFT5rVnGnjXWqT9ULAddOKsUePiDCcoNk4JHhB+rCi1kwUnx3jRK
+         tQrSg0v9J09PsR0EmNgld6aKRX4CHrFEojvKn0sqMot8uqsVoRgogM3USKIvcme1FUpc
+         wJKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYkcaYC9ghgr6OCa1y2Dw0RGwPoG0iuTZ1LbiY/vWcGkSYI24ptyPaoHOle1GFHTfNBHjvJc8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8mmx8NwH7wuSRE1SWhHul4fX8bxFoSSHML9nS2PoOC2Aly58n
+	prUsS3K+Vl/e2QySPq/4zrUX04oXxugb6PE5DJg5RsAEITgEa+Al4CJO6IAmRd77A0MurdPRq7/
+	jb0fYPrNQYoeSRtkQCoWm4u585ZYHd0I=
+X-Gm-Gg: AZFdTZdJcOkAqoX1stM2ealzf5aYVDLg4VbEwAxfXl0ZQ3wrMXsankpUUnlOhZtKO1I
+	ib4YwsyFeYfdMf0qTw9eGZgMwGkDze4jmQAmR86gsezLqLO7GxExN7bRHB+GiG0lg8PIEDCL3ti
+	AiQMWLZXdUXKqejY3NZFWRoam0sQoaSb0t5EkVZ1rUf9DbKeWdleNaYO49wZ04GJY6kpJz32If3
+	/NAATzm7ovA60R22/gzKt2V54AdeWTvBVcnqo7DWjNNdeeVf97hd2eK6UyWEMXU7qEI1EguYCxz
+	M/1Z2t6AjXAUAXl002fw1pTysGxjtbFZOJMGvX10IF9DOA4rF7/8fA66ZTrOCm4tHwkAJo6emo8
+	r4W9VtklWMWixM4HcSw8IhCsmFJHq8ppy9nY3nlh6bfZC2PC2UaDLuqqkGiet2jOSn7Vx
+X-Received: by 2002:a05:622a:1393:b0:536:7220:1d37 with SMTP id
+ d75a77b69052e-55e99106befmr29245191cf.55.1796962412887; Thu, 10 Dec 2026
+ 20:13:32 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,227 +104,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
- Michal Luczaj <mhal@rbox.co>, Mattia Meleleo <mattia.meleleo@coralogix.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
- <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <179682523132.1752600.56310336593378823@gmail.com> <179682561290.3307.18334123472131415324@kernel.org>
+In-Reply-To: <179682561290.3307.18334123472131415324@kernel.org>
+From: Alex Guo <alexguo1023@gmail.com>
+Date: Fri, 11 Dec 2026 12:13:20 +0800
+X-Gm-Features: Aa3M54qefiH_SRM35DlUO4pBa1AK9T6FdxM_0I3LqlOmbZ3JNdW-itPqiGZqD4g
+Message-ID: <CAAi4Z-eFyCzNO7KGGB0_YiKFvnOax5a=RoUMYQ0RXOSUhYv=Tg@mail.gmail.com>
+Subject: Re: [PATCH iwl-net] ixgbe: report active DA cables as direct attach
+ in ethtool
+To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com
+Cc: donald.c.skidmore@intel.com, intel-wired-lan@lists.osuosl.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+Some missing information for reviewers:
+
+- How it was found: by an LLM-based static analysis tool that starts
+from existing bug fixes and looks for other code with a similar bug
+pattern. The report was then confirmed by manually checking the code:
+ixgbe_identify_sfp_module_generic() and
+ixgbe_identify_qsfp_module_generic() set ixgbe_sfp_type_da_act_lmt_core0/1
+for active limiting DA cables, but the sfp_type switch in
+ixgbe_get_link_ksettings() does not list them, so they fall to the
+default branch and are reported as PORT_OTHER.
+
+- Whether it was triggered: no, it has not been reproduced at runtime.
+The report is based on code inspection only. The effect is limited to
+the port type shown by ethtool; the link itself works.
+
+- Testing: compile-tested only. It was not tested on real hardware.
+
+Thanks,
+Alex
 
 
-
-On 12/11/26 4:37 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 09, 2026 at 01:44 AM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
->> The stream parser of sockmap keeps producing bugs, and the fixes for
->> them keep uncovering new ones [1]. A verdict prog works without a parser.
-> 
-> strparser is only one part of it.
-> Let's disable both sockmap and strparser.
-> 
-> The numbers are the patches of your series in [1]:
-> 
->   bug                                       this patch  diff below
->   ----------------------------------------  ----------  ----------
->   1: copied_seq passes rcv_nxt              gone        gone
->   1: recvmsg() moves copied_seq back        stays       gone
->   3: empty sk_msg blocks recvmsg()          stays       gone
->   4: UAF of psock->cork with two senders    stays       gone
->   5: old data after reconnect               stays       gone
->   6: redirect locks child before accept()   stays       gone
->   6: map free locks child before accept()   stays       stays
->   7: apply_bytes after a partial redirect   stays       gone
->   EPIPE on a bare FIN                       stays       gone
-> 
-> I think the maps have to stay. sk_lookup progs have no other way to pick
-> a socket for bpf_sk_assign().
-> 
->> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
-> 
-> So users will drop the parser and hit the last bug in the table.
-> The verdict prog in map_sockmap.rst does:
-> 
->   return bpf_sk_redirect_map(skb, &sock_map_rx, idx, 0);
-> 
-> With a parser it never sees a bare FIN. Without a parser:
-> 
->   tcp_read_skb()               bare FIN, skb->len == 0
->     sk_psock_verdict_recv()    the prog redirects the skb
->   sk_psock_backlog()           on the target
->     ret = skb_send_sock()      0
->     if (ret <= 0)              EPIPE, clears SK_PSOCK_TX_ENABLED
-> 
-> After that the target drops every redirected skb. Eli reported it:
-> https://lore.kernel.org/bpf/20261025-sockmap-bare-fin-v1-0-bb8feae7c4a7@eliskeggs.com/
-> 
-> create_sample_sockmap() in the same doc fails at its first attach now.
-> Pls say in the doc that these progs are disabled.
-> 
->> In selftests, remove sockmap_strp, which only tests the parser, and the
->> parser cases of sockmap_basic, sockmap_listen and test_sockmap. The
-> 
-> DENYLIST is enough for the bpf tree.
-> Delete the tests together with the code in bpf-next.
-> Same for "bench sockmap". Its --rx-strp fails with this patch already.
-> 
->> -CONFIG_BPF_STREAM_PARSER=y
-> 
-> Three more files set it. Pls drop it there too:
-> 
->   tools/testing/selftests/hid/config
->   arch/loongarch/configs/loongson32_defconfig
->   arch/loongarch/configs/loongson64_defconfig
-> 
-> Pls respin as [PATCH bpf v3] with all four attach types disabled.
-> 
-> The diff replaces your patch. The configs and the doc are missing.
-> It compiles, netns_cookie.c with a stub skeleton. I didn't run it:
-> 
-> diff --git a/net/Kconfig b/net/Kconfig
-> index 76ab44a..242b2d5 100644
-> --- a/net/Kconfig
-> +++ b/net/Kconfig
-> @@ -357,10 +357,15 @@ config BQL
->  	select DQL
->  	default y
->  
-> -config BPF_STREAM_PARSER
-> -	bool "enable BPF STREAM_PARSER"
-> +config BPF_SOCKMAP_PROGS
-> +	bool "enable sk_skb and sk_msg programs on sockmap"
->  	depends on INET
->  	depends on BPF_SYSCALL
-> +	depends on BROKEN
-> +
-> +config BPF_STREAM_PARSER
-> +	bool "enable BPF STREAM_PARSER"
-> +	depends on BPF_SOCKMAP_PROGS
->  	depends on CGROUP_BPF
->  	select STREAM_PARSER
->  	select NET_SOCK_MSG
-> diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-> index ac62174..f3cb280 100644
-> --- a/net/core/sock_map.c
-> +++ b/net/core/sock_map.c
-> @@ -1496,7 +1496,7 @@ static int sock_map_prog_link_lookup(struct bpf_map *map, struct bpf_prog ***ppr
->  	struct bpf_prog **cur_pprog;
->  	struct bpf_link **cur_plink;
->  
-> -	if (!progs)
-> +	if (!IS_ENABLED(CONFIG_BPF_SOCKMAP_PROGS) || !progs)
->  		return -EOPNOTSUPP;
->  
->  	switch (which) {
-> diff --git a/tools/testing/selftests/bpf/DENYLIST b/tools/testing/selftests/bpf/DENYLIST
-> index f748f2c..3898c95 100644
-> --- a/tools/testing/selftests/bpf/DENYLIST
-> +++ b/tools/testing/selftests/bpf/DENYLIST
-> @@ -1,6 +1,18 @@
->  # TEMPORARY
->  # Alphabetical order
->  get_stack_raw_tp    # spams with kernel warnings until next bpf -> bpf-next merge
-> +mptcp/sockmap
-> +ns_current_pid_tgid_sk_msg
-> +sockmap_basic/*channels
-> +sockmap_basic/*msg*
-> +sockmap_basic/*query
-> +sockmap_basic/*recover*
-> +sockmap_basic/*skb_verdict*
-> +sockmap_basic/*zc
-> +sockmap_listen/*orphan_child
-> +sockmap_listen/*redir*
-> +sockmap_redir
-> +sockmap_strp
->  stacktrace_build_id
->  stacktrace_build_id_nmi
->  task_fd_query_rawtp
-> diff --git a/tools/testing/selftests/bpf/prog_tests/netns_cookie.c b/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-> index e00cd34..dcccfa0 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-> @@ -17,7 +17,7 @@ void test_netns_cookie(void)
->  	LIBBPF_OPTS(bpf_prog_attach_opts, opta);
->  	LIBBPF_OPTS(bpf_prog_detach_opts, optd);
->  	int server_fd = -1, client_fd = -1, cgroup_fd = -1;
-> -	int err, val, ret, map, verdict, tc_fd;
-> +	int err, val, ret, tc_fd;
->  	struct netns_cookie_prog *skel;
->  	uint64_t cookie_expected_value;
->  	socklen_t vallen = sizeof(cookie_expected_value);
-> @@ -36,12 +36,6 @@ void test_netns_cookie(void)
->  	if (!ASSERT_OK_PTR(skel->links.get_netns_cookie_sockops, "prog_attach_sockops"))
->  		goto done;
->  
-> -	verdict = bpf_program__fd(skel->progs.get_netns_cookie_sk_msg);
-> -	map = bpf_map__fd(skel->maps.sock_map);
-> -	err = bpf_prog_attach(verdict, map, BPF_SK_MSG_VERDICT, 0);
-> -	if (!ASSERT_OK(err, "prog_attach_sk_msg"))
-> -		goto done;
-> -
->  	tc_fd = bpf_program__fd(skel->progs.get_netns_cookie_tcx);
->  	err = bpf_prog_attach_opts(tc_fd, loopback, BPF_TCX_INGRESS, &opta);
->  	if (!ASSERT_OK(err, "prog_attach_tcx"))
-> @@ -75,13 +69,6 @@ void test_netns_cookie(void)
->  		goto cleanup_tc;
->  
->  	ASSERT_EQ(val, cookie_expected_value, "cookie_value_sockops");
-> -
-> -	err = bpf_map_lookup_elem(bpf_map__fd(skel->maps.sk_msg_netns_cookies),
-> -				  &client_fd, &val);
-> -	if (!ASSERT_OK(err, "map_lookup(sk_msg_netns_cookies)"))
-> -		goto cleanup_tc;
-> -
-> -	ASSERT_EQ(val, cookie_expected_value, "cookie_value_sk_msg");
->  	ASSERT_EQ(skel->bss->tcx_init_netns_cookie, cookie_expected_value, "cookie_value_init_tcx");
->  	ASSERT_EQ(skel->bss->tcx_netns_cookie, cookie_expected_value, "cookie_value_tcx");
->  	ASSERT_EQ(skel->bss->cgroup_skb_init_netns_cookie, cookie_expected_value, "cookie_value_init_cgroup_skb");
-> diff --git a/tools/testing/selftests/bpf/test_maps.c b/tools/testing/selftests/bpf/test_maps.c
-> index 6a2641e..6605372 100644
-> --- a/tools/testing/selftests/bpf/test_maps.c
-> +++ b/tools/testing/selftests/bpf/test_maps.c
-> @@ -907,6 +907,10 @@ static void test_sockmap(unsigned int tasks, void *data)
->  
->  	err = bpf_prog_attach(parse_prog, map_fd_rx,
->  		      BPF_SK_SKB_STREAM_PARSER, 0);
-> +	if (err == -EOPNOTSUPP) {
-> +		skips++;
-> +		goto out_close;
-> +	}
->  	if (err) {
->  		printf("Failed stream parser bpf prog attach\n");
->  		goto out_sockmap;
-> @@ -1124,6 +1128,7 @@ static void test_sockmap(unsigned int tasks, void *data)
->  		goto out_sockmap;
->  	}
->  
-> +out_close:
->  	/* Test map close sockets and empty maps */
->  	for (i = 0; i < 6; i++) {
->  		bpf_map_delete_elem(map_fd_tx, &i);
-> 
-> pw-bot: cr
-
-
-sk_skb verdict and sk_msg have real users, so I'd rather not disable
-them. How about disabling only strparser here, and fixing the bare FIN
-case with Eli's patch? The rest of the table is not strparser related,
-I can resend those fixes without the strparser parts.
-
-
-
+<netdev-bot+sinfo@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=889=E6=97=A5=
+=E5=91=A8=E4=B8=89 22:13=E5=86=99=E9=81=93=EF=BC=9A
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
