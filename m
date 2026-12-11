@@ -1,89 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990704;
-	b=oG6vZZSgWPO/nsouEYP5/CZOy5+Ply+ayAq8zsFYUDFXZHnA36bcJpdtbOdyS/0pZjEc
-	 3yejRGkpyfxuwggH1O2jbGsayIarcZYQ4glCfKoTv5Nk5vCdcPG3vdnpSqsDPHUllopfK
-	 007bNOPx+sRgZKZLSiuJhyHciitJyQQlPT68vHXhwyNPonZrvXR3LtKZp9eWo1yvBZlxD
-	 6t6+aakzEmHVs92Fdi0t2TgLi7xAPg4yY1QoxnmJJFK7/0p+MAXSbva1L99LGfoBFwXgZ
-	 yTomSvOqY95LHiXMsQx2uOnkFeYQUXar896OVsfNSSGSjLaj4fFvBEnsu5f/wqKPFew==
+	t=1796990902;
+	b=oSWqQGF2J+g/0Vew9SxPLLCQTA7zPVUe+qB6sO2PwJ6VvuOORPk1kR9IUPrDFKe/o3QE
+	 8wnr3FB/XHoo+O9qZUEy4917l7pxF4De27l+ZmLj77phjvak9W7vPz0OmE09bObGEoNDc
+	 jFVOyezt93NPqy0xfBThqsu8c4RtVb8prsj5AfK/vgGQykCGBtSLO0krej3z5tt+m9GET
+	 m0BXnVYAWcSeDSYcFY42ShtEm92EbjHIkS/hQyIbXV71gwc9fE1GCJBvCIPrEjSw1lueI
+	 b/JgSMYno7rzDn2wN0iNLKlEFnMw7DK2eiWJjDYSXezvfeSBGD4O98UNz6pTBin/NVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=BIEmsa/R2GZwWPzkFlkNnOy2N1XGxOcheevf1Lojp0o=;
-	b=e4a+TtXgZ8BU7AlmcR+ccEVQIZp8R9q9TpDIDG2dPngrmW5pm/jiDNLiuUDeIJqnxQtX
-	 0mFuEVb5HlODqhV5ppHFOuiB4pYAiYFclwEEd+oeZMzj6uHq0zmRrLC/Nq/N0Iix4r92l
-	 hydATnq97tVi/I7x4JpovDxFV91uISOnsgYBHpdhn82e7GjHA3lODflJtsGZLIUcBR8Ub
-	 H24vfnZ3DEaWDvYfMrrWjTHGv5DNLDrVg14w8SvPnxHpSs83JEZ66NY2NjBlSxZEsaXiX
-	 S66M0pshF/xdMceIafi9H/OSyVxtCVvIIPVehvaCJxhrPANoRvpdCJp48jroeu9fwLg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uvObaFqY66r/rRcaQwBsMev2hLs0bboSEH/PCD4WN6w=;
+	b=4tJP31ITs3DztweK22zJQh1G/7sl4RtMa8c0z0QqEYw8EHMkLU59m+4wqtxWeYwUIYZk
+	 J5EufTorc6SgSyX/X01x6QK1b4TSCN0QSuL1urTYk2QqzG/8bkPVm1dhV/b7rLyWTJs1W
+	 Fgke1viuKMnFEDg0X5TqeLZ7G4vzCUrY1hRKSqg/OfK7m836EN17txpqC4Falzyh1YEFA
+	 Vrs57Z6U5JQFWb83VrBtHnFA83todHT3+5JO3Dl0JLEyU7nT2rkd+j1BoMhh1qaYzDJlB
+	 50BtQhLWL0Z3oR4k/GguaXC+5aLPPHQv/Qv2XOhcj16OUySwWwfCnR9IXHSK64aLPRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDO8j84z;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=h52aAW5y;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74713606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74713606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1C6606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC1C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDO8j84z
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce150734d53so441063a12.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:05:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=h52aAW5y
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so509384a91.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:08:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990704; x=1797595504; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796990901; x=1797595701; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BIEmsa/R2GZwWPzkFlkNnOy2N1XGxOcheevf1Lojp0o=;
-        b=WDO8j84z+awxiVTJqW5cIwJFaKksoF8oDwDrpSAWS4tNrmWoabc9Nb1Xpra4DMnRS7
-         kEKN7cyC3EUYRhRs6rxnrFfUnN94ylqjIcKEFs2DrhKJDQcNWvDXKnuoKmZAqqfK7Y3m
-         odh/acRj8wUG691O2FMP3llgXw9V+6KUHXaa1a8X68i5bTUzx0UWrct30rCk5p8Cl0jl
-         k/AeGt+DvyoWP2+y4p8xdEatrVCKSO7KhnwTwbnjB06Brpo2h4HAj/5Q4ue6gz7VpOGH
-         Gf28jueqr08KNPa7LaTwBRlRkvOsYUhNH8Lejiyow4uSH3u1pWQlGfxo+ehjKOY80Hdq
-         69VQ==
+        bh=uvObaFqY66r/rRcaQwBsMev2hLs0bboSEH/PCD4WN6w=;
+        b=h52aAW5yTBcg33T1FsnEtjiGRU3fqLskW8d48fx0VSzcsoCkB/20ziAI102ZgMMmrc
+         E1tzf0MHvH7FCNANj/742jNJKA39JFanrm6RAT1yB6a+BG/GzDFJvLfkCrqhABYU+AJK
+         H3THGIjGEqQIL0/dDUGrN33yygcDYl3P2myvvzSthvGdpUAmf2xQb7y6+PcdvtwHmQmA
+         sjqcGlH9kaGDjD8wwmH+s1Ef6kEvNcjSEgb+DklqSpyRTD8CKKqDg2d3yj0fv1onC8Yu
+         dCYw3fBBSAHCLu0OCzri7jKE3+iiZigXIazLhZnP62g+gjJS5g/CZpjSI/oY/VgQajIS
+         qicQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990704; x=1797595504;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BIEmsa/R2GZwWPzkFlkNnOy2N1XGxOcheevf1Lojp0o=;
-        b=egQebGlCONvV9H7/2UrC34AUcg1w/LX5Vf0khDfdZ2D6ekvxIUoG6aC2Vrceb2OCk1
-         jTJIEwaq71SyQ/w9NfkP9GF8piyO+CBoqZuMRM9c9dxpiYNQBAdB4xLsOInJLKEYbWlt
-         /N6it07fxf4Eq+NbP8juFcLhY89BJeghWiTtMMBHtBNsxy5s37k7OQfIGcjYEACGQgmy
-         O1NZPWD0hicFRamTlofgPhvPwXAftz+YM0AZfss+pLoRtn3J9jC8xyZEGohwmw24eaYW
-         YL39KLlVQ9v61bxBwql2SbawUia6wUtbDKXlQG/OavxvGwpJ8Nhv7UJ1fQgucYuU8lhz
-         3kww==
-X-Forwarded-Encrypted: i=1; AL+hErG87wZWtSRbyaiGnmAWrRsLiBa+kHm0hvlcYN8aNtkjNRBACjWJKGU7KnW5p/O15L6M4UNSZW0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dncsH28IGaJjbisfH3rjag1IDioJ91SSPr83DPbO2an+TpDgU
-	IaosPhCd+bMBPwmZpwG+ya452+q8Kak9AxW6DeBd2fQt5UHvaROAjQ11
-X-Gm-Gg: AZFdTZe3BeNqwP8cAsF/A/qpZ4Suy9iWkCUULIFyFUir73Bxani0sAgwHVlPXvnsfDB
-	pnU6hBl9+8l1CKBxAkjCYHd/qE1nIPuTYoewkPHEEtXOm+0VVCslResYP7oT9+vCjrIO3a2fXz9
-	J83+QoToQBaud+Pn2D/hKeGTB/iQ+CDyDeI5SIBNmBjO3hBfO1IwcGZYF7eF4zfLZNVeOMtG324
-	V4xjP6w2JEJreN5zyM1PtcRrVrKOoDcsgsQcjP+btoBNWqE8sM/Kk3bVVXc2b7N0iLCvPcuaYip
-	k6GhIuzDDOhhgh+ddkOJ/wKkPJGHLe6JnOqgSVRV8zjmarwQeCR1zwsu3CXyCh6BGVak3NdV+yg
-	5ogbRcZs0A662JokvrVG2wvGGgbJEPl0YopYGnxBEYXDwbaI6vDwVLFWv7fl4Mwb6O4pMM0zo0e
-	IStRCyUOZmFhrYiqctlAKdNdC0i5NJQFiGC+0pWWARogHuOl8Aj8rxZ4YAifxXAQFl6kyferXaC
-	WhzA9QU76v6ZgoANjPpHatMXWhKw4K0iJYawpDM+O6Xdax2WQJzF1RZoQl3LlNejAthn2osfJUy
-	2MCtFQm9+/Xv/LjQd0o7fIq5rl5KijBelirFnjdqdcePYuJob63cTv9j7um+OA8vnKnMLW3aLNs
-	2TukePQ/rCBdIIzzid5n6VD/1jXFyGHhtd0A8AUjmd9+w7aOTqii9K/gQLJcGqMYWPSSUrUd/1y
-	PC
-X-Received: by 2002:a05:6a20:3d0f:b0:3dd:a197:edfb with SMTP id adf61e73a8af0-41f339cdcf5mr2411384637.74.1796990703685;
-        Fri, 11 Dec 2026 04:05:03 -0800 (PST)
-Received: from [169.254.3.1] ([143.248.188.96])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce19621ca2dsm1363929a12.14.2026.12.11.04.05.01
+        d=1e100.net; s=20260707; t=1796990901; x=1797595701;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uvObaFqY66r/rRcaQwBsMev2hLs0bboSEH/PCD4WN6w=;
+        b=asz3+igtLrbZ/bZA/2uHxDWtW3+iEn8kG/EEW5pb1IWqkJgMx8lq9UfnRCvBF08u4Y
+         TK4XN42IwkIuLfM6kjKJp5KmfRb3/KKeHvRYfFrDZYolNLGu8aEWxHAVxReWzXXrtgvX
+         RFpH/LqR+wH3mrZrj4+P5jpgmjKWTQGRJGzDH4N7V+0zVm0M3SyTs9nylg9nL7hfmRsY
+         x8/85I0kOLKn3JX79BLk+/+K6AC3BII2GklFM4ZGfI5ydpwUzQXolKelbfCx4edWy01o
+         SurjwwjPqBIKRTF5uiw+HiozxBpVYt/+StsqfIkWGgj5WS8dw0gB/340VhTn6oRxIx0l
+         zHPA==
+X-Forwarded-Encrypted: i=1; AL+hErGuNnG4BXPx7yV0+Aw9t8jRB22d1iKkON+w9Uof03GczKVLNFryrI5k+O3SFQ/C2/xQWlu6sbE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5o12KnXecyftgPM0Lnoic3CCm0t1QWuoKEPjtG1MV44k40Izu
+	vdiBC76uhob9T4EjgHM1f+hH2UCJphXbdQfirGd9sSVN7UlMSgY42Voa1GxYywRcWw==
+X-Gm-Gg: AZFdTZftLJBJo3Iyf+ncm0Ikdvs2RsZa16+HL0JahzLS/F8nugBSGq3g2eJi2z+EfGc
+	EQ4ybdwLpde1+OOzepen4Yk5gbaHWt9+4GM9dnl/KGL2By/a/ObTYP6BaWs+35PT02BNkN44SE7
+	iJkvjVI9kUJZV6CtWgAOg46KvZpJ2+jzz1RIGTw5t0F5bz1/wP4sfrMhvyHNhsyphLWZAw3Kjq4
+	Kcckeznp2yAP0PKevjby+hwNqKroAlZq/t1VHLcfJ6uxJMxxHyB8zJGajv0iB6frDGeCdpvsIY4
+	JkI/k/7zzS6NPDWtJax6tM/QvDeonNZNdQ30Th3qXarJmwoq+dwtrLAi2rH5ohZ+AJPvmjHnrXc
+	mr+FojpMtcjeiR6hEAqC3NYgrFHchmHYEPligNZU+bVSvqVJ6Y4wgSEfgLjT1mCAs2kHCHW0vkq
+	kLiARa4WnFfsx4Te4+qZjzrHt4fyOwMHx6Sr6lb3HDwe2PdZyb1/r8iKarB0RbOiroN8bSNXHmh
+	aCSH9k6GhAFJ4C2uVT6GYW+daczYBy8hMgSr3CcclkdPVNtM1cCC+dWqilw+QnuZ6rAlGl4vh4A
+	4ALN+rWrYB8oah4hBycN08i4q0TP1QuEv5hRtB2H8ZpjfXP4ZzvF6hGyfyNw2IzL15t3G8GxLsP
+	dDfejWK3gJr/yuXNFgMPU
+X-Received: by 2002:a17:90b:2f47:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b8ba7fced5mr2116391a91.24.1796990900891;
+        Fri, 11 Dec 2026 04:08:20 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc41bbcbsm2211258a91.4.2026.12.11.04.08.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:05:03 -0800 (PST)
-From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Fri, 11 Dec 2026 21:04:53 +0900
-Subject: [PATCH iwl-net v3 2/2] e100: remove ndo_poll_controller
+        Fri, 11 Dec 2026 04:08:20 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	0x1207@gmail.com,
+	fancer.lancer@gmail.com,
+	jacob.e.keller@intel.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
+Date: Fri, 11 Dec 2026 19:08:14 +0700
+Message-ID: <20261211120814.933627-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <63c0c041-305d-4063-87d7-07afb423f842@bootlin.com>
+References: <20261210111619.874604-1-jjc@jclark.com> <63c0c041-305d-4063-87d7-07afb423f842@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,96 +110,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-e100-cbs-uaf-v3-2-4e9f8b1380f8@gmail.com>
-References: <20261211-e100-cbs-uaf-v3-0-4e9f8b1380f8@gmail.com>
-In-Reply-To: <20261211-e100-cbs-uaf-v3-0-4e9f8b1380f8@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- SeungJong Ha <engineer.jjhama@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-netpoll calls e100_netpoll() whenever the device is running, also while
-the tx timeout, ringparam and self-test paths run e100_down()/e100_up()
-with the device still up. It then walks a CB list that may be gone and
-unmasks the NIC interrupt after free_irq(). With netconsole on e100, the
-first "ethtool -G" crashes:
+On 12/11/26 18:00, Maxime Chevallier wrote:
+> Let's not re-read the version info here, it's stored in the priv info.
+>
+> I'd rather have the stmamc_ops updated to pass the missing params to
+> the flex_pps_config :/
 
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:e100_tx_clean+0x8b/0x5d0
-  Call Trace:
-   e100_netpoll+0xa8/0x120
-   netpoll_poll_dev+0x1ea/0x500
-   netpoll_send_skb+0x4c2/0x770
-   netconsole_write+0x2e2/0x650
+OK. But should XLGMAC keep sharing dwxgmac2_flex_pps_config(), and so
+change behaviour with this fix? Or should it keep its current behaviour,
+which needs its own small function in dwxlgmac2_ops?
 
-e100_poll() already reaps Tx completions, and netpoll does not call it
-while NAPI is disabled, which covers these windows. Remove the poll
-controller, as commit 0542997edece ("igb: remove ndo_poll_controller")
-did.
+Before commit db456d90a4c1 ("net: stmmac: xgmac: Enable support for
+multiple Flexible PPS outputs"), PPSEN0 was set whenever any output was
+started, on XLGMAC too. That commit stopped setting it for outputs 1-3,
+on XLGMAC as well as XGMAC. But its message and review discuss only
+XGMAC, so it does not look as if changing XLGMAC was intended. I don't
+know what the right behaviour is for XLGMAC.
 
-e100_poll() also cleans Rx when netpoll calls it with a zero budget,
-which can restart the receiver and call napi_complete_done(). Skip Rx
-when the budget is 0, as Documentation/networking/napi.rst asks.
-
-Found with Sashiko AI review. The reproducer and the fix were written
-with Claude Code (Claude Opus 5.5).
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
----
- drivers/net/ethernet/intel/e100.c | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
-index 29f203261025..b312b8cc5003 100644
---- a/drivers/net/ethernet/intel/e100.c
-+++ b/drivers/net/ethernet/intel/e100.c
-@@ -2234,7 +2234,8 @@ static int e100_poll(struct napi_struct *napi, int budget)
- 	struct nic *nic = container_of(napi, struct nic, napi);
- 	unsigned int work_done = 0;
- 
--	e100_rx_clean(nic, &work_done, budget);
-+	if (budget)
-+		e100_rx_clean(nic, &work_done, budget);
- 	e100_tx_clean(nic);
- 
- 	/* If budget fully consumed, continue polling */
-@@ -2248,18 +2249,6 @@ static int e100_poll(struct napi_struct *napi, int budget)
- 	return work_done;
- }
- 
--#ifdef CONFIG_NET_POLL_CONTROLLER
--static void e100_netpoll(struct net_device *netdev)
--{
--	struct nic *nic = netdev_priv(netdev);
--
--	e100_disable_irq(nic);
--	e100_intr(nic->pdev->irq, netdev);
--	e100_tx_clean(nic);
--	e100_enable_irq(nic);
--}
--#endif
--
- static int e100_set_mac_address(struct net_device *netdev, void *p)
- {
- 	struct nic *nic = netdev_priv(netdev);
-@@ -2832,9 +2821,6 @@ static const struct net_device_ops e100_netdev_ops = {
- 	.ndo_set_mac_address	= e100_set_mac_address,
- 	.ndo_eth_ioctl		= e100_do_ioctl,
- 	.ndo_tx_timeout		= e100_tx_timeout,
--#ifdef CONFIG_NET_POLL_CONTROLLER
--	.ndo_poll_controller	= e100_netpoll,
--#endif
- 	.ndo_set_features	= e100_set_features,
- };
- 
-
--- 
-2.54.0
-
+James
