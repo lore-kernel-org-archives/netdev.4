@@ -1,147 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.122
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796965993;
-	b=PqdEHwsvVCDpiT4Rrc6U7MqULKOERHswoTiJ3V4/VGwFoh6FvciT4On74OXZU7DdYlXX
-	 4NFkDRLHAQbr8G0aZQUa7NpeUhhZAa+4M5wBfmts9WhfVQwbMqHEzZZUx0ceOOtSpQSRv
-	 afaQWRvJ2BRboNC0FHgzGvVV4TOBMK+RyF9Ba+n4Eb30NAbnmal3fn0VmU7Jsgh9ranFK
-	 XJ/csPObsOxCVr1YnkxTgnE0c7aDU5+HWSFZtBPTVwJjllpnEu2GoVqogtKzc9krGzpnm
-	 PcEWNPUfqz+er+SusuvTCWOSs2slFR4hs3FUxHXj/1bFDJ0pGQJgNWNvzo0DZkA+ziw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965993;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NaMzrbmo6bDlEm8NgWS3L5g6rbbU4+K5LqwsHNTzdcA=;
-	b=1mnlShnkf3CI9A6zLmjEhtJtcRfi0FoJSCZIbAW/Zqk3WWza8y1xb02a73b2i/FH/xq4
-	 PzXBEkoUn4nBFCzJWHYKRmSCyC3IncEOMZr7fergNw/DEP3paMjTw4YHjX9KqxOe+8ZM8
-	 kJjKInjeGPfIPW1uO+xLMS1h4tbgexYF+rJ1sZfdKSq3xEJ29XvcUuq0/LCLylIN7nPBv
-	 4TS4tOL1UtC1PK3JaJHxnc2uXAegNmF53jjFlWqHLT82j8s9j3/DQu1Dipgi2ZKtCRT97
-	 9M+RV9m7MlDHwTxBaiWIGnKXLlozD7YnDTA+pVcr3xoKFGMaRecaP55cr8n9CzpLb7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microsoft.com;
-	spf=pass smtp.mailfrom=microsoft.com;
-	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=XuwJ7JCu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.122
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020122.outbound.protection.outlook.com [52.101.46.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796966656;
+	b=Wwjnke4bnTz+sFriekekTOiIW55XiUI3YOgDAM6ZKXWKgfzv2kmYMixxZNXr70zzxWL0
+	 daqvdhkbHOamFLjp0oA99wa/KH11BEfc/IZ1IgZVp60ZAe39PQvnLVKzSXeQsXNKxTZYG
+	 7BTq1kZm2idNCRfS+b9Yp1nvlXO9Eal2PEh7IbEMZW/eCoUSxIrysFgp+lCe71NsB43Tk
+	 ND0liOaxsSwyo+U0az/tYFSuAB+v+BdoMHFL0mJzEEXkfTjXfWc3h8ynyrhlI1INHGNhl
+	 tzg8VPDyToHaP2l5A/ROIfgFMf4AL1B64PL9wdP5eWyxu0dM7qOdTf9uOu2je5CJBkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966656;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TiVe6ftZ3Yks+AZm9uamW3L380WTD2OccsySGCziRyE=;
+	b=cSpO+Qq2zRttOYQbokL6Rgz9vgfA8zoOAJWOU0AtfmKr5m4WKpZwlhjaKm01rzPN90YS
+	 hA2IH1gKR3S0BePsVVC28AsSPIfWo0Th5EuSCFMuet+/bAGn431wR6fFZ4G9BBLpDkX68
+	 Q/PkEYnHYL470Bu3PenKdZNp6gpGwF6but5amBoKaX1YOkymyBTt4d9vwl/xVLJuEOTRd
+	 zYvVYN/BNJavTtOGwJbp0omHh/mQl82ojPFR3CuDRY8x+NqErfaYBBozlITJ7rJ9Tdr/m
+	 RotEMI0JeAA+9iktv09CJCoUdLC9/pzG8FJodKO4v65HL1rTtgYSa7VzUbsu6jRBQDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFmYc0lm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BA1606A31A;
-	Fri, 11 Dec 2026 05:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BA1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A772606A680
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 05:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=XuwJ7JCu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dqSIJ9Gnc1p4G7ayh9mNtSBJVyx80evuiXV37bNa9hsNpSm+KblCfuxpCZSBupmShSa+a8Ab6u7kUhEaK6s5o6Rhid+gpTMWgIPN3SPfRVeIAASxgBwUdMKOmAL24uG8SjTIYBzuO0kFq1ZNMrMnnUMwWg0fNbUeEGlAe/8WmTRGydJ7PzvFydhRo6B/mmxsqlksGoxfuctN4I19inQACq39yZPIrD6y8WvcNHmIHhVvdhaFukNLVGWkbgBtptCHtT7G87UI32oLHYQaTvAfOds44WgrdgW42fU13C7/1Iau+DZkTqzts6PjEVeM4C4zY/XOgDrwXehJ8k3e4gPrqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NaMzrbmo6bDlEm8NgWS3L5g6rbbU4+K5LqwsHNTzdcA=;
- b=Tkq9w3oSTe+hupFh2f9dUOKFVo5uAskbTQddMKah2/rrYQZnxsOe8KQf0mGZ94sN4P1ht3APGEb8By0iFPNuv9XlShJY18g3oR42yfWtv0NdDkwEUXIsgGjspWyNbBQ8UA7JCyNP+Yv+7+PJDMGEJSmsdP8AHFiLAHIbHATb/SH5/jecWysCxtjMeIQfoLAjFDBRXygKH1IKc2Zude0rylOwdld+tmEK8Nj0OhbzQAAIXSiyep3EdTS0ueZc0AUm27deHzy+8bGRJVukLKzU2t01hXEzjvlAJcAVT2a5s/oyzkcc1RDSaZvER7SP2oKUWu0nJg1C+bJ8hihdkPJiWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NaMzrbmo6bDlEm8NgWS3L5g6rbbU4+K5LqwsHNTzdcA=;
- b=XuwJ7JCu8nJQA9Lf7EdyYgQ8TGkc/RrPGkhBsWAhdtY7ySSDD+RYqVXrG+Awsv+G01wq+FIaNDMaL22ngOBZz8+jStPpGJC0JAzRD0T02cu3Wa4OcyPAY1/cg2aQt53BZHoYXefipNNTfhphXYOZsIIAkNukw8+TwBmNb0f7YJo=
-Received: from DS4PR21MB5909.namprd21.prod.outlook.com (2603:10b6:8:2ee::12)
- by DS4PR21MB6503.namprd21.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 05:13:10 +0000
-Received: from DS4PR21MB5909.namprd21.prod.outlook.com
- ([fe80::ef4d:24cc:4225:c0ad]) by DS4PR21MB5909.namprd21.prod.outlook.com
- ([fe80::ef4d:24cc:4225:c0ad%6]) with mapi id 15.21.0731.000; Fri, 11 Dec 2026
- 05:13:10 +0000
-From: Zhiyue Qiu <zhiyueqiu@microsoft.com>
-To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
-CC: Konstantin Taranov <kotaranov@microsoft.com>, Wei Hu <weh@microsoft.com>,
-	Snehal Sanghvi <snsanghvi@microsoft.com>, Haiyang Zhang
-	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
-	<DECUI@microsoft.com>, Manish Awasthi <mawasthi@linux.microsoft.com>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
-	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the CDX bus
-Thread-Topic: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the
- CDX bus
-Thread-Index: AQHdiDnkPX/CX5zG90+CPNqWf7FgAA==
-Date: Fri, 11 Dec 2026 05:13:09 +0000
-Message-ID:
- <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: DS4PR21MB5909:EE_|DS4PR21MB6503:EE_
-x-ms-publictraffictype: Email
-client-request-id: dd8c4615-ca17-458c-ac6d-54e46e9db5d7
-request-id: 7d146f25-0bc0-4295-40f5-08df574572c5
-x-ms-office365-filtering-correlation-id: 7d146f25-0bc0-4295-40f5-08df574572c5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|38070700021|11063799006|6133799003|18002099003|3023799007|261022105027099003|10067099003|7146999003|56012099006|261026121527099003|261102123227099003|261021123027099003|261028144727099003|261021121427099003|261009223027099003|261026140227099003;
-x-microsoft-antispam-message-info:
- yyHX0bLR8uIcOE5MyOFDqKtpT+hM9YglSpT8Am5265rJqtV8OAejZcV38xdB+j+Aqx1DWebXIiVwCFoCLB9zDukiss/qDb0K5lImhtbiY0TIO+QEkDmJsfzZ5Rx0mkRIfkyUmI9Q8ufJBj1dxccGaBdZCR43UjYGRDK2eqt44t0wh46uljf6OBOyjQgasuA9tyTRRgwZHHgKZgdnvNrfXC/86ol8hlSyX0+LH+Rp/1855tUYgeV5YPtso3ZODJ573i9NCtG3//o4+BqdrmwAgeOf6G6c5eBhuWAAt8DvCxa5/mCSLNYAoy3j4qNL10PrwVIxRtJI4MHME1xMFgOvZV/wvIqjBg4Lem473vGFwp10OeJzdCyTgGdL71c+84f0fgCLWZqGTBWdl2dxKbn1Q++t+EIqwUGLLKcTLpxNSD/u3Y/Z/W26SAzmK8gxenisLIO9kdXNPZi+hseH1XEqSqLDbWWCEUeIRc0nvwV1S63GApPTrUPmmVRVtTTE0SBwZB11WnhhKRSxCGKWMeA9Yww1oGs9MUPqqh/gqyoZvbPJgWgUSVFVOTXM2cDzX3kDAhn14lljnKZLL5/IolMLcsyLKoWXq2z4IQNlCF7Ks/rscpweCJg8m/IOYaiB647yiujtVRMiBrr2BmvhbCz60Sz61YzYgsXyE84mGIwNVYo=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(38070700021)(11063799006)(6133799003)(18002099003)(3023799007)(261022105027099003)(10067099003)(7146999003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?DYjHhKb+JvP3C9T9D0BqOW16a87rowhDxAOhep+AVB+Kg2DgAxXc0IVugNyV?=
- =?us-ascii?Q?ErUTC3uX1lRrKX4lf/Zv61eeAbIYEvc6UEipVXJMKdwJunPGpQxkVikLcA3E?=
- =?us-ascii?Q?lt8etu8jLARS2QYbMvTTjkZ28IdFMYijyQqtB4hZyEOJQPFrEkGbuL40Meas?=
- =?us-ascii?Q?t0j5Dtn8hFKrBtlSHJ7KM3Kce4dnksjgkzcoc514X0qfHd00OaLRrCCfVS8K?=
- =?us-ascii?Q?M8+mR2OKbErd2hPMq0eyL4KtnXejo7nDAqKTDIV6TtLIG7F7l2hw2UWNfLQA?=
- =?us-ascii?Q?5voXnAXEfBOj6zcTBw8u0PnNoQuxcapxTrzWGw27GuImBNvTWX+gc8Myp4jK?=
- =?us-ascii?Q?3O8hs4Ub6Ltg155AXSaBbdSaoKaPXTAZZdfiTX6re3hTGsHKlL4lcXf5YDyG?=
- =?us-ascii?Q?ABQ2zZoSJLeMm5sSi9tMt7e2uClmUGayoPpG8xcEesHgKZdt9Zg0/shHmTBD?=
- =?us-ascii?Q?TBAj0qnmEUzB1NjVRGXb3vTQoeiTqYRAwf3pjDcc1vuGona2KYL3KRT7pbpP?=
- =?us-ascii?Q?hUbB+fz73+63nGsl138+9ESlyMf283Pry3QlMlYk1vFIT+yo91yVwxae6VcD?=
- =?us-ascii?Q?8K1wCDd8D+mFN3Qu314Y69i1UCIhPyq6K96T0KNyf8ecO5QKfREEDjYA1RIk?=
- =?us-ascii?Q?TNdaAHuIGg6/f17zKB3cg/paqzisNv3piN02IKX94hwl4u6WwAlPKUgdYOtD?=
- =?us-ascii?Q?fCmEtz9rUD+ZerNlEQFXmm7ofO/0DNEKsp1TfQ7IQOBXtXhoMoHdFPt0CB/f?=
- =?us-ascii?Q?TV+5pS/9mMgS07W6yiNJoyDpBDaGbFgsUlRvlv40nVAWK/Q22axRu61el1Mq?=
- =?us-ascii?Q?bHDyd/KGORDpvdfEQCU2wcWGRO6ooOt/Nv5RRlKn27hL7BzELWNZRkZS5eeA?=
- =?us-ascii?Q?+Abd5i+9ftykoJN1orR9KmA4hRYoSEZ2FJQQF/o8SBpcvBgdf1pCod/7CD2V?=
- =?us-ascii?Q?QK849KYoy0x4fCa2ovg6kjSh3oGbrWby7Uj2G4Qb+EhMC4jaJKiE3WU3ytzK?=
- =?us-ascii?Q?OuoR5aM208uoRgkFB8fUSYRuuIoM/OzGiE4AUYVOX6qYV8v0GNY5vbJvO9oy?=
- =?us-ascii?Q?xEuZtHzl6yup8rCBNUhBS/w/tEhy+1sAwvxigk7Dgu2zMDaUHgwIl3ZiMHfO?=
- =?us-ascii?Q?7dt0XXUlEKQiakemQxeQ/RjLf3wwATktPjOlio08VjhatMjAKZ/wruO/uRe0?=
- =?us-ascii?Q?/SuhGP6FpvqIj/GkJTbZk7NNBUy3v/WHLIFCq84DzRlFEEnTYqfxOAKtipjS?=
- =?us-ascii?Q?+wbhJ07CDdWrp0mGcSpoShyAkQQW6SaTRUVnud9fmCYiuNyTwksCSCZsr+7F?=
- =?us-ascii?Q?4pk6q5B9UaFMkIfUkJWKu+cck5wihuTnk5MoBVtu2IIQ2Lq0f/pJnfGAatU7?=
- =?us-ascii?Q?x+YCFyqxJZaf+eQ4PaV6DcRgiaZiLgD7i+KDdBAFRLuUiVud1XV+oug3C00g?=
- =?us-ascii?Q?/E4QQMEE0if09p1pgrV8/MmpeRNSR1d73cW1e3ExkWCEO2dRr6kWeuyn0utK?=
- =?us-ascii?Q?WMllzo+m0kJ/NP+y8s4PwdafAl3AnXEx9DfEaVJkFL2W9iKByV5HwZHCYIUh?=
- =?us-ascii?Q?8xRE2Pmy5wddQdCWM+270B9lPAH86mnmSlYWJxPoqpHH2JSp7lVQf0AvPXlu?=
- =?us-ascii?Q?tMs6J785pehERUkVL00YQAfsRATUZyjpOxalUlVH+gbpfZpZhnWQc0YVbYW1?=
- =?us-ascii?Q?d3v02Q=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFmYc0lm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1CF1F0093B;
+	Fri, 11 Dec 2026 05:24:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796966655;
+	bh=TiVe6ftZ3Yks+AZm9uamW3L380WTD2OccsySGCziRyE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VFmYc0lmZrKlhhtgsosnne5LbNNgdLKnd6lLXDttnKr8rfnVGqOfbTOuxOOQaqaXr
+	 CCxXlaTesz0ORWOg6Oih5Br2/kvWupPysfRWtbBDoiejhDTVoKhPqFgqHCGMGQ+TlB
+	 wiZQpVIcKLzluGacx3UA/7Gb6ZMrol4tY4GLLFERUsVcCAOCye+EXOHAXHgrC+yrsd
+	 mjZYVlOElHp0NQIkW7UD9m6GNrnlZQH+rl1wBzlTptgIp0pCgoU5hidtlLMubKSEVE
+	 zZ5zc5xbsIPELaDwLvQs63YROkjJQdToqMvC7HUbH0R34ccY9wm9weJAPiPnkN15hT
+	 ctFbHy+JVi+aQ==
+Subject: Re: [PATCH net v3] iavf: restore queues after failed VF reset
+From: netdev-bot+sashiko@kernel.org
+To: cldlss@gmail.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, marcin.szycik@linux.intel.com,
+ mateusz.palczewski@intel.com
+Date: Fri, 11 Dec 2026 05:24:14 +0000
+Message-ID: <179696665454.3148.7507484044997613001@kernel.org>
+In-Reply-To: <179673965847.30703.2970703696432316538.iavf-v3@gmail.com>
+References: <179673965847.30703.2970703696432316538.iavf-v3@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -151,212 +64,204 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR21MB5909.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7d146f25-0bc0-4295-40f5-08df574572c5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 05:13:09.9092
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: h5Np21tPwt6S9Zqofop+YbSbez7V9SJOhZr6dU5uQpNQQ6CaLZLwCyC7BeyDmz2j75KEF2StImbO2djuHoTHdw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR21MB6503
 
-Enable MANA RDMA on CDX by depending on the shared GDMA core and matching
-the CDX auxiliary devices.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
-but pgprot_writecombine() maps them as Normal-NC in userspace. Using
-pgprot_device() to match the kernel mapping fixes the observed CDX
-lockup. PCI write-combining is unchanged.
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
-GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
-only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
-directly so userspace gets the same ID on either bus without a PCI cast.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Set the 32-bit DMA mask and the DMA segment limits in CDX probe, as the
-PCI driver does, instead of in HWC IRQ setup. With DMA parameters now
-provided by the CDX core, this also keeps user memory registration from
-falling back to 64 KiB DMA segments.
+- [Medium] The commit says the IRQ request helper now owns partial-
+  request unwind, and it removes the second free from the…
+- [Medium] When a non-split ADD batch fails to send,
+  iavf_add_ether_addrs() sets f->add = true again on the filters…
+- [Medium] iavf_add_ether_addrs() now treats any non-zero result from
+  iavf_send_pf_msg() as "unsent".
 
-Co-developed-by: Konstantin Taranov <kotaranov@microsoft.com>
-Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
-Signed-off-by: Zhiyue Qiu <zhiyueqiu@microsoft.com>
----
-This depends on "cdx: Provide DMA parameters for CDX devices":
-https://lore.kernel.org/r/DS4PR21MB59094C0E7A9382C7A00C3BC9BE542@DS4PR21MB5=
-909.namprd21.prod.outlook.com
-Without it, dma_set_max_seg_size() and dma_set_seg_boundary() WARN on
-CDX devices.
+--
 
-Changes in v5:
-- Drop the DMA parameter allocation from the driver; the CDX core now
-  provides them (Jason).
-- Rebase onto the current rdma-next for-next branch.
-- Link to v4: https://lore.kernel.org/r/DS4PR21MB5909177EA9D30209A0043DA3BE=
-562@DS4PR21MB5909.namprd21.prod.outlook.com
+iavf: restore queues after failed VF reset
 
-Changes in v4:
-- Allocate the DMA parameters with kzalloc on every bind and free them
-  on unbind, instead of using devm and clearing the pointer.
-- Rebase onto the current rdma-next for-next branch.
-- Link to v3: https://lore.kernel.org/r/PH0PR21MB5918CB654FDD560F4CDD96EFBE=
-4B2@PH0PR21MB5918.namprd21.prod.outlook.com
+This patch moves the queue-start sequence out of iavf_open() into
+iavf_start_queues(). It runs that sequence from iavf_finish_config() when
+a registered VF with IFF_UP is left in __IAVF_DOWN after a failed reset.
+It also reconciles MAC filters before the restart, re-marks unsent ADD
+batches in iavf_add_ether_addrs(), and makes iavf_request_traffic_irqs()
+own the unwind of a partial IRQ request.
 
-Changes in v3:
-- Explain the CDX doorbell memory type and the source of the RDMA vendor ID=
-.
-- Leave the Kconfig help text unchanged.
-- Move CDX DMA mask and segment setup from HWC IRQ setup to probe.
-- Link to v2: https://lore.kernel.org/r/20261117182043.149267-1-kotaranov@l=
-inux.microsoft.com
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> index 4de3ea8525b3f..7ecb1c6d0ba9d 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
 
-Changes in v2:
-- Allocate missing CDX DMA parameters before GDMA setup.
-- Link to v1: https://lore.kernel.org/r/20261103115032.736554-1-kotaranov@l=
-inux.microsoft.com
+[ ... ]
 
- drivers/infiniband/hw/mana/Kconfig            |  2 +-
- drivers/infiniband/hw/mana/device.c           |  2 +
- drivers/infiniband/hw/mana/main.c             |  9 ++--
- .../net/ethernet/microsoft/mana/gdma_cdx.c    | 47 +++++++++----------
- 4 files changed, 31 insertions(+), 29 deletions(-)
+> @@ -558,6 +560,10 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
+>  free_queue_irqs:
+>  	while (vector) {
+>  		vector--;
+> +		if (!adapter->q_vectors[vector].tx.ring &&
+> +		    !adapter->q_vectors[vector].rx.ring)
+> +			continue;
+> +		netif_napi_set_irq_locked(&adapter->q_vectors[vector].napi, -1);
+>  		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
+>  		free_irq(irq_num, &adapter->q_vectors[vector]);
+>  	}
 
-diff --git a/drivers/infiniband/hw/mana/Kconfig b/drivers/infiniband/hw/man=
-a/Kconfig
-index 546640657bac..51f920e7a0f9 100644
---- a/drivers/infiniband/hw/mana/Kconfig
-+++ b/drivers/infiniband/hw/mana/Kconfig
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- config MANA_INFINIBAND
- 	tristate "Microsoft Azure Network Adapter support"
--	depends on NETDEVICES && ETHERNET && PCI && MICROSOFT_MANA
-+	depends on NETDEVICES && ETHERNET && MICROSOFT_GDMA_CORE
- 	help
- 	  This driver provides low-level RDMA support for Microsoft Azure
- 	  Network Adapter (MANA). MANA supports RDMA features that can be used
-diff --git a/drivers/infiniband/hw/mana/device.c b/drivers/infiniband/hw/ma=
-na/device.c
-index cdaada7f6e8a..02ef219339bc 100644
---- a/drivers/infiniband/hw/mana/device.c
-+++ b/drivers/infiniband/hw/mana/device.c
-@@ -259,6 +259,8 @@ static void mana_ib_remove(struct auxiliary_device *ade=
-v)
- static const struct auxiliary_device_id mana_id_table[] =3D {
- 	{ .name =3D "mana.rdma", },
- 	{ .name =3D "mana.eth", },
-+	{ .name =3D "mana_cdx.rdma", },
-+	{ .name =3D "mana_cdx.eth", },
- 	{},
- };
-=20
-diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/mana=
-/main.c
-index 75403e6bdfcb..faa5341a116a 100644
---- a/drivers/infiniband/hw/mana/main.c
-+++ b/drivers/infiniband/hw/mana/main.c
-@@ -574,7 +574,11 @@ int mana_ib_mmap(struct ib_ucontext *ibcontext, struct=
- vm_area_struct *vma)
- 	pfn =3D (gc->phys_db_page_base +
- 	       gc->db_page_size * mana_ucontext->doorbell) >>
- 	      PAGE_SHIFT;
--	prot =3D pgprot_writecombine(vma->vm_page_prot);
-+	/* Match the Device attributes used by the CDX transport. */
-+	if (dev_is_pci(gc->dev))
-+		prot =3D pgprot_writecombine(vma->vm_page_prot);
-+	else
-+		prot =3D pgprot_device(vma->vm_page_prot);
-=20
- 	ret =3D rdma_user_mmap_io(ibcontext, vma, pfn, PAGE_SIZE, prot,
- 				NULL);
-@@ -625,14 +629,13 @@ int mana_ib_query_device(struct ib_device *ibdev, str=
-uct ib_device_attr *props,
- 			 struct ib_udata *uhw)
- {
- 	struct mana_ib_dev *dev =3D container_of(ibdev, struct mana_ib_dev, ib_de=
-v);
--	struct pci_dev *pdev =3D to_pci_dev(mdev_to_gc(dev)->dev);
- 	int err;
-=20
- 	err =3D ib_no_udata_io(uhw);
- 	if (err)
- 		return err;
-=20
--	props->vendor_id =3D pdev->vendor;
-+	props->vendor_id =3D PCI_VENDOR_ID_MICROSOFT;
- 	props->vendor_part_id =3D dev->gdma_dev->dev_id.type;
- 	props->max_mr_size =3D MANA_IB_MAX_MR_SIZE;
- 	props->page_size_cap =3D dev->adapter_caps.page_size_cap;
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c b/drivers/net/e=
-thernet/microsoft/mana/gdma_cdx.c
-index 0d01e3d2f0d9..73fe97d06b7b 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-@@ -42,31 +42,6 @@ static int mana_cdx_setup_hwc_irqs(struct gdma_context *=
-gc)
- 		return -ENOSPC;
- 	}
-=20
--	/* Constrain the device to 32-bit DMA addresses, for both the MSI
--	 * doorbells and the data path buffers, and never widen it afterwards.
--	 *
--	 * The MSI doorbell address has to land within the low 4GB. The data
--	 * path carries a second constraint: the device does not perform
--	 * writes to the final page of the 48-bit IOVA window, and
--	 * iommu_dma_alloc_iova() allocates downwards from the top of that
--	 * window, so the first queue created lands on the unusable page and
--	 * its event queue stalls permanently. PCI devices are shielded from
--	 * this by the low-4GB first attempt in iommu_dma_alloc_iova(), but
--	 * that attempt is gated on dev_is_pci() and CDX devices do not
--	 * qualify.
--	 */
--	err =3D dma_set_mask_and_coherent(gc->dev, DMA_BIT_MASK(32));
--	if (err) {
--		dev_err(&cdx_dev->dev, "Failed to set 32-bit DMA mask\n");
--		return err;
--	}
--
--	/* The PCI path also calls dma_set_max_seg_size(), but that is
--	 * deliberately omitted here: the CDX core does not attach a
--	 * dma_parms to the device, so the helper would only WARN, and MANA
--	 * never builds scatter-gather lists, so the limit is never read.
--	 */
--
- 	err =3D cdx_enable_msi(cdx_dev);
- 	if (err) {
- 		dev_err(&cdx_dev->dev, "Failed to enable MSI\n");
-@@ -242,6 +217,28 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_de=
-v)
- 	gc->dev =3D &cdx_dev->dev;
- 	gc->bus_ops =3D &mana_cdx_bus_ops;
-=20
-+	/* Constrain the device to 32-bit DMA addresses, for both the MSI
-+	 * doorbells and the data path buffers, and never widen it afterwards.
-+	 *
-+	 * The MSI doorbell address has to land within the low 4GB. The data
-+	 * path carries a second constraint: the device does not perform
-+	 * writes to the final page of the 48-bit IOVA window, and
-+	 * iommu_dma_alloc_iova() allocates downwards from the top of that
-+	 * window, so the first queue created lands on the unusable page and
-+	 * its event queue stalls permanently. PCI devices are shielded from
-+	 * this by the low-4GB first attempt in iommu_dma_alloc_iova(), but
-+	 * that attempt is gated on dev_is_pci() and CDX devices do not
-+	 * qualify.
-+	 */
-+	err =3D dma_set_mask_and_coherent(gc->dev, DMA_BIT_MASK(32));
-+	if (err) {
-+		dev_err(gc->dev, "Failed to set 32-bit DMA mask\n");
-+		goto unmap_bar;
-+	}
-+
-+	dma_set_max_seg_size(gc->dev, UINT_MAX);
-+	dma_set_seg_boundary(gc->dev, DMA_BIT_MASK(32));
-+
- 	/* gc->is_pf is intentionally left clear: this device uses the VF
- 	 * register layout, and the vPort and MAC filter registration that
- 	 * is_pf selects is not required on this bus.
+[Severity: Medium]
+The commit message says "Let the IRQ request helper own partial-request
+unwind ... avoid freeing the same IRQs again in the shared queue-start
+caller". iavf_start_queues() was updated for this. Does the other caller
+of this helper, iavf_reset_step(), still free the same IRQs a second time?
 
-base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
+Here is the path when IAVF_FLAG_REINIT_MSIX_NEEDED or
+IAVF_FLAG_REINIT_ITR_NEEDED is set and running is true:
+
+iavf_reset_step()
+    iavf_reinit_interrupt_scheme(adapter, running)
+        if (running)
+            iavf_free_traffic_irqs(adapter);
+    ...
+    err = iavf_request_traffic_irqs(adapter, netdev->name);
+    if (err)
+        goto reset_err;
+    ...
+reset_err:
+    if (running) {
+        set_bit(__IAVF_VSI_DOWN, adapter->vsi.state);
+        iavf_free_traffic_irqs(adapter);
+    }
+
+Suppose request_irq() fails at vector k. The unwind loop above frees
+vectors 0..k-1. reset_err then calls free_irq() on every queue vector
+again, including vector k and the vectors after it that were never
+requested.
+
+The same second free can happen in two other cases:
+
+- iavf_setup_all_tx_resources() or iavf_setup_all_rx_resources() fails
+  after iavf_reinit_interrupt_scheme() has already freed the IRQs.
+- iavf_reinit_interrupt_scheme() itself fails in iavf_request_misc_irq().
+  msix_entries is still non-NULL at that point.
+
+Would each of these free_irq() calls hit the "Trying to free already-free
+IRQ" warning in __free_irq()?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> index e6b7e8f82c7c1..d55c00b38fe9d 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+
+[ ... ]
+
+> @@ -621,12 +621,28 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
+>  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+>  
+>  	ret = iavf_send_pf_msg(adapter, VIRTCHNL_OP_ADD_ETH_ADDR, (u8 *)veal, len);
+> -	kfree(veal);
+>  	if (ret) {
+> -		dev_err(&adapter->pdev->dev,
+> -			"Unable to send ADD_ETH_ADDR message to PF, error %d\n", ret);
+> +		/* Preserve the unsent batch for recovery retries. */
+
+[Severity: Medium]
+Does this treat a write-back timeout as "unsent"? Any non-zero return from
+iavf_send_pf_msg() re-marks the whole batch, and that includes
+IAVF_ERR_ADMIN_QUEUE_TIMEOUT.
+
+iavf_asq_send_command() hands the descriptor to firmware before it waits
+for completion:
+
+	if (!details->postpone)
+		wr32(hw, IAVF_VF_ATQT1, hw->aq.asq.next_to_use);
+	...
+		iavf_debug(hw, IAVF_DEBUG_AQ_MESSAGE,
+			   "AQTX: Writeback timeout.\n");
+		status = IAVF_ERR_ADMIN_QUEUE_TIMEOUT;
+
+So the PF may already have received and applied the ADD. If its success
+reply arrives later, iavf_mac_add_ok() skips the entries that were
+re-marked:
+
+	f->is_new_mac = false;
+	if (!f->add && !f->add_handled)
+		f->add_handled = true;
+
+Those entries stay pending, so the next ADD batch sends them again. For
+split batches that is after the 2000 ms retry_add delay. Otherwise it is
+on the next address change.
+
+The commit message says this "avoids resending acknowledged filters
+against the ICE PF's pre-deduplication quota check". Could this duplicate
+push take an untrusted VF over its MAC quota? The PF would then reject the
+whole message, and iavf_mac_add_reject() would delete every is_new_mac
+filter.
+
+Before this patch, a send failure never caused a resend.
+
+> +		spin_lock_bh(&adapter->mac_vlan_list_lock);
+> +		list_for_each_entry(f, &adapter->mac_filter_list, list) {
+> +			/* Failed primary changes are rolled back by ndo_set_mac. */
+> +			if (f->is_primary &&
+> +			    !ether_addr_equal(f->macaddr, adapter->netdev->dev_addr))
+> +				continue;
+> +			for (i = 0; i < count; i++) {
+> +				if (ether_addr_equal(f->macaddr, veal->list[i].addr)) {
+> +					f->add = true;
+> +					break;
+> +				}
+> +			}
+> +		}
+> +		spin_unlock_bh(&adapter->mac_vlan_list_lock);
+
+[Severity: Medium]
+When a non-split batch fails to send, the filters get f->add = true again.
+Is IAVF_FLAG_AQ_ADD_MAC_FILTER ever set again? iavf_add_ether_addrs()
+clears it before the send:
+
+	if (!more)
+		adapter->aq_required &= ~IAVF_FLAG_AQ_ADD_MAC_FILTER;
+
+iavf_process_aq_command() and the new retry_add check in
+iavf_watchdog_step() both depend on that flag. In __IAVF_RUNNING, nothing
+appears to send the re-marked filters again.
+
+The new recovery path seems to run into this directly:
+
+iavf_finish_config()
+  iavf_start_queues(adapter, true)
+    iavf_reinit_mac_filters()   <- sets IAVF_FLAG_AQ_ADD_MAC_FILTER
+    ...
+    iavf_up_complete()          <- state becomes __IAVF_RUNNING
+
+So the watchdog sends the replayed ADD for the first time in RUNNING. If
+that send fails, for example with IAVF_ERR_ADMIN_QUEUE_FULL or
+IAVF_ERR_ADMIN_QUEUE_ERROR, the DOWN-state retry added to
+iavf_watchdog_step() no longer applies.
+
+A manual down/up does not help either. iavf_add_filter() on an existing
+filter only clears f->remove and does not set the flag.
+
+Could the VF then stay RUNNING with carrier while its UC/MC or primary
+filters are not programmed on the PF? Split batches keep the flag set and
+are retried. Should this path also set IAVF_FLAG_AQ_ADD_MAC_FILTER again?
+
+> +		dev_err_ratelimited(&adapter->pdev->dev,
+> +				    "Unable to send ADD_ETH_ADDR message to PF, error %d\n",
+> +				    ret);
+>  		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
+>  	}
+> +	kfree(veal);
+>  
+>  	return ret;
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179673965847.30703.2970703696432316538.iavf-v3%40gmail.com
