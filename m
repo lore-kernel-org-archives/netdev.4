@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016546;
-	b=1gVcTafB2rF3oW1tH9PTNn7eM/feDokMQg0BKJ0RY8Dq5nq4eCjtOg0RmlNhWqtDtxwh
-	 0qxoY8UFTfBdH3ptVBipQWsr2+p3BEXXlzJwyyPTTVe6R6/1LAHQZ0Xgece2sn16QmTxi
-	 zkBhBimkxB5Nr3xHI8z+O+W5JI/Il62Iw9Bgzd5Sv2tpge9BcMxjhZOrE5VUVnFiVReAZ
-	 3UWUM2/40sFWlvlbASH1FtfYLsrb0A+eAnmiLNsacQFJ+AV9agyWQgE6jd5O57zIXoi2Q
-	 iWp2Ih4niWL6Qnx2VpRw/o10B1Fm4JQ7nKPHOLF4fmyyY3BVVp6s3bSA0KxgQ9uXk1Q==
+	t=1797016852;
+	b=PCM3tJpYvZ9qAQDm2GtUIfVCKwTdTeeYttBhsaMfYsRkW2CEKr8gOPjxxfokOpKnRtLT
+	 QvjFDELtpsFw+VMx+fkAcFYshpuhtHHFeQCuqX6iE6ekUlzm4JwuYEXKCsoeQfChVo5Wa
+	 xKIT2eJARJuLVeCzLw7G9GQrrEQHjfzKtULnltueaJGw1XP3OckGu5na2uXrcHs6syLgI
+	 G27495LI//FbzUBJjH6MrY79iIRdxGzKjamvFYBsw1TmLthORFAVxm5bdX3VYV/xUcaNr
+	 mNErdr1vS7z1AHGzFX172PY+WsJdq93dGROARKIfW/klnOc2neyihH7b4B5kDny/YhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016546;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BEqocj3MI+Ie8puGZxrfrUTYnCmXwNp64MhRoscw2i0=;
-	b=0n49+jtPEq71ksr7lHQGPWm012ULyL23T7Z3FJf+rMZ57ZZb3mPyr0eXWnD7ZxgO4CVz
-	 dTIgnqe9U+ptwtvUfEG+5EsNSFd8r2X9+1jrERoSwoEQv7QEPf/lfRScLOxMYcDq/m9FC
-	 sIE1FhAeIHGhRvtK3ff5OFaYvp1WYYGBwFXiPKfVL8Xs/7rmD6PwuJyY3JhZitZMXZTjE
-	 mZwqIkGVjVIOnqfwZdQLXVVknPjbqcmKv3IpOK+kOrdrcJaV3wfYxQS14NDfslU1JlwU9
-	 b3+9aF9GFu6NbuG2J8j+/bwDDCWcnlDRcLEY7sVLU8aSuB+0YLHSM6CwP/PN+9Yovng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016852;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=YxumKE3MGAQmD3OIcuxWTPn3OvmRkIZmidhRVQRLyDc=;
+	b=iKRVgEcY57GMVNixqdeE20Evql7+dCXLcFQ3vAz5wYrH4FpV2qbIbYPuxhmUoZa2OXt+
+	 sSU8pJukpDhe5xcUI79B5jeKMAHJ10veOTfJI6Q0UMeGGqKRAlHCEXM/Z3NttdOBz8WxA
+	 CH4D0dfEpIGETSyId0MoRcYHZwr7rDLqIaA7vpks+fJSMHOxEfD8FzJxDJnItMkVYaVq2
+	 a+20pYGwxPzOINmRZW7oldz2VU4NIGsiC407zohc3CBrt57XsgBf/MtSCZRrUyB5TWldG
+	 HKR9pGjn2mb6DWFBvbP+0mQ8NAZEMC2sOMlfRdp4StsQ6nkD9sJ0lOCvzTR+Paw2m3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ma9qNcQq;
-	arc=none smtp.remote-ip=209.85.160.197
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Am9UWKPS;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A1C606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:15:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A1C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D21606A31A;
+	Fri, 11 Dec 2026 19:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D21606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ma9qNcQq
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d62b80650so35931821cf.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:15:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797016545; x=1797621345; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BEqocj3MI+Ie8puGZxrfrUTYnCmXwNp64MhRoscw2i0=;
-        b=Ma9qNcQqEoUU0nRktjqYttx+cwzSVjqNSvLKAttcPeDHyGm4F3tox+F0j3I2XBPTtk
-         RKpS341yzCapZ5GHRhB8GR6RpPn3aEli7gyRGzljQDWVsSplwmsBJ4Yv+O4ORwYOSkJ4
-         /LWikn7GiZ8up8IfD7yRDoWyu64ZUIv4NIE3EWWeJsKdrDOzf/cnkmIarc5Bxvp88oWc
-         kupjHxOq1p0Zc53t71fr+tuFeX1xWMBlxGdMTlI1hacgzgSst5H3DTk0dumjGMj9xDMb
-         IpMZrE/RmISbliMVqVI6Sq9ZwvGXYVJzkh7gkGwdIyZS1uX5jvlrk7epV19o/iWyTrHf
-         +epw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016545; x=1797621345;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BEqocj3MI+Ie8puGZxrfrUTYnCmXwNp64MhRoscw2i0=;
-        b=YepLYkVJC9f8gnjdQgiuXPpEK6dLiRKutWF+uR2SDfxms8O8Z3ozeH/WPxKErqRVDZ
-         ToDVVH4+uTbqSdOSRm2LyhYESOpCObClNESJDEDAOzfsOdA23g+BhVqVCbyuVVFOFY8v
-         9/QkqQRAJs/0fdGFBvVoFt2DO7BvkVB1CJvk11ixcVK75WY4/TbS97XXYqqhlKR7R8xo
-         hUlg6lACgnXK7Dem1g0T5xZiPx69wrYUrhoMP3nENIyCA+/ouGKZGVLhAfZ0UhiHA1Rk
-         win86IijdQI5aCXFBSQcsnh7dlaERKm8UeqbzgZNW7s6BirMOugpvQRu/SQ85eGRVteJ
-         YoHA==
-X-Forwarded-Encrypted: i=1; AL+hErEZ3vc8JamdhaNUhzmH6c+8szsO+SBj+fd1UHSLxtw13bPiiYIIDOxDgIAL7y/2c6/cWHJd7cI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88tmJ9wpCarOVU6g44uMKgHOTEWjWqjNodQUDOFEHGkuaj6KVU
-	QjeB4YTU8NGxryKnswpEV3YGKUlCQHrtKDM1c9h31Bb1NNfDtKc3Wp8HbLA1eD7ofcbdmw4LThK
-	U8ENyfVcQkA==
-X-Received: from qtxj8.prod.google.com ([2002:a05:622a:388:b0:556:82e7:da5b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:4d1:b0:55b:afbf:aebb
- with SMTP id d75a77b69052e-55e990e13f9mr68019601cf.24.1797016544531; Fri, 11
- Dec 2026 11:15:44 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:15:43 -0500
-In-Reply-To: <20261210210610.c7NCcmIn@linutronix.de>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Am9UWKPS
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c246d;
+	Sat, 12 Dec 2026 03:20:46 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Cc: Paul Barker <paul@pbarker.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	Sergey Shtylyov <s.shtylyov@omp.ru>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: ravb: request the IRQ after driver state is ready
+Date: Sat, 12 Dec 2026 03:20:44 +0800
+Message-ID: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,56 +62,142 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203-hsr_ptp-v14-2-1511ffd4c362@linutronix.de>
- <179640694996.3146.70057174470778615@kernel.org> <20261207111744.6dw8MZfO@linutronix.de>
- <willemb.34904d089207c@google.com> <20261210093209.jxCw-8NH@linutronix.de>
- <willemb.1346d36c8ced@google.com> <20261210210610.c7NCcmIn@linutronix.de>
-Message-ID: <willemb.370c8a4554b54@google.com>
-Subject: Re: [PATCH net-next v14 2/8] hsr: Use skb_clone() while adding the
- HSR header
-From: Willem de Bruijn <willemb@google.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, j-rameshbabu@ti.com, 
-	andrew+netdev@lunn.ch, danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net, 
-	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com, pabeni@redhat.com, 
-	praneeth@ti.com, pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, 
-	vigneshr@ti.com, willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com, 
-	edumazet@kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2668d01f703a1kunm8109072bec76b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHkJLVhhOH0sYSU9NSh4aT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Am9UWKPSHmp6RB9OEWTbQqLt7mmKxFGRJdBLwI1sD9Wl9+YnOxhD/HGXc/BHfeNM0rg0j7rEJlP38mlTAaLm47d+KYCGyoPSrLJ7ilHlqeq5cj57Wg4cWjdrBESmqYvA0EVd12SNzc2R+kIkjl0Cmucl0IcuGiq+5q8CYvMz08Q=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=YxumKE3MGAQmD3OIcuxWTPn3OvmRkIZmidhRVQRLyDc=;
+	h=date:mime-version:subject:message-id:from;
 
-Sebastian Andrzej Siewior wrote:
-> On 2026-12-10 13:46:50 [-0500], Willem de Bruijn wrote:
-> > Sebastian Andrzej Siewior wrote:
-> > > On 2026-12-09 19:30:34 [-0500], Willem de Bruijn wrote:
-> > > > Any ordinary, unprivileged UDP/TCP/raw socket sending
-> > > > non-PTP traffic over hsr0 can enable SO_TIMESTAMPING with
-> > > > SOF_TIMESTAMPING_TX_HARDWARE
-> > > > 
-> > > > Since this path already owns a private skb_shared_info after
-> > > > skb_cow_head(), clear the timestamp bits whenever the clone has no owner:
-> > > > 
-> > > >         if (!skb->sk)
-> > > >                 skb_shinfo(skb)->tx_flags &= ~SKBTX_ANY_TSTAMP;
-> > > 
-> > > I see. I kept this as-is. Later in the series the cloned skb gets a
-> > > socket assigned. At that point I added a removal of the timestamp bits
-> > > if the socket is missing.
-> > 
-> > If this is only an issue in the middle of this series, not at the end,
-> > then it is a less serious concern.
-> > 
-> > Still, when respinning, preferable to not have this broken at any
-> > bisection point.
-> 
-> I don't understand why this is an issue rather than lost optimisation. I
-> may miss something. The packet is time-stamped as requested and the
-> time stamp is later dropped because the socket is missing.
-> 
-> Then I didn't include it here right away because I would have to fold
-> and resolve the conflicts in the middle of the series. To avoid this, I
-> decided to address this while the socket is added.
-> If you consider this needs-to-be done here (because it is broken and not
-> lost optimisation) then I can of course do so.
+ravb_probe() calls ravb_setup_irqs() at
+drivers/net/ethernet/renesas/ravb_main.c:3060.  That registers
+ravb_interrupt() with IRQF_SHARED (:2940, :2948).  priv->addr is
+assigned at :3091, priv->lock is initialized at :3100 and
+priv->ts_skb_list at :3143, so an interrupt on the shared line can run
+the handler before any of them is ready.  The natural window is only
+the short interval between the IRQ request and those initializations;
+the test widened that interval deliberately to make it deterministic.
 
-Ok, fine to keep as is.
+The handler's early-out is !pm_runtime_active() (:1270).  A device
+starts with disable_depth == 1 (drivers/base/power/runtime.c:1864) and
+pm_runtime_active() is true while disable_depth is non-zero
+(include/linux/pm_runtime.h:170-171), so the guard lets the handler
+through.  The handler then takes the zeroed priv->lock (:1273) and reads
+ISS through ravb_read() -> ioread32(priv->addr + ISS) with priv->addr
+still NULL (ravb.h:1175).  In the test kernel below, which uses the
+generic iomap path, that read warns and returns 0xffffffff; the
+all-ones status then reaches ravb_timestamp_interrupt() (:1247) and
+ravb_get_tx_tstamp() (:721), which walks the never initialized
+priv->ts_skb_list (:741) and dereferences NULL:
+
+  BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+  Read of size 8 at addr 0000000000000000 by task repro/82
+  Call Trace:
+   <IRQ>
+   ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+   ravb_interrupt+0x13b/0x1e0 [ravb]
+   __handle_irq_event_percpu+0x115/0x430
+   handle_irq_event+0x59/0xc0
+   handle_simple_irq+0xdf/0x100
+   </IRQ>
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+  CR2: 0000000000000000
+
+On R-Car hardware ioread32() is a direct read of priv->addr + ISS, so
+the same path faults at that read.
+
+Found by a static analysis of probe() ordering in this driver.  The
+test used loadable modules and did not modify the driver or the rest of
+the kernel.
+
+Move ravb_setup_irqs() after netif_napi_add() and before
+register_netdev(), so priv->addr, priv->lock, priv->ts_skb_list and both
+NAPI instances are ready before the handler can run.  A failure now
+goes to out_napi_del, which undoes the NAPI registrations, the MDIO bus
+and the coherent descriptor memory exactly like the existing
+register_netdev() failure path.  INIT_LIST_HEAD(&priv->ts_skb_list)
+moves next to spin_lock_init() so the list is initialized with the
+lock.
+
+Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN, lockdep and
+DEBUG_SPINLOCK, using an unmodified out-of-tree build of ravb and the
+fixed build.  The test used loadable modules and did not modify the
+driver or the rest of the kernel:
+
+- Unpatched: the report above appeared in 5 of 5 boots (19, 20 and the
+  earlier runs 07-09).
+- Patched: no report in 1 of 1 boot (18), and probe completed and
+  printed the base address.
+- Module build with W=1 and with default options: no new warnings.
+  checkpatch.pl --strict is clean apart from the expected Missing
+  Signed-off-by on this unsigned draft.  The patch applies to master
+  b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
+- Normal traffic was not exercised: the test used a simulated device.
+  With CONFIG_DEBUG_SHIRQ the probe error path replays the handler after
+  free_netdev(); that is a separate pre-existing devres ordering problem,
+  and the negative control above covers only the success path.
+
+A reproducer is available privately on request.
+---
+ drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+index 5a07cc0180d8..ddbf6004bdc7 100644
+--- a/drivers/net/ethernet/renesas/ravb_main.c
++++ b/drivers/net/ethernet/renesas/ravb_main.c
+@@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+ 		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+ 	}
+ 
+-	error = ravb_setup_irqs(priv);
+-	if (error)
+-		goto out_reset_assert;
+-
+ 	priv->clk = devm_clk_get(&pdev->dev, NULL);
+ 	if (IS_ERR(priv->clk)) {
+ 		error = PTR_ERR(priv->clk);
+@@ -3099,6 +3095,7 @@ static int ravb_probe(struct platform_device *pdev)
+ 
+ 	spin_lock_init(&priv->lock);
+ 	INIT_WORK(&priv->work, ravb_tx_timeout_work);
++	INIT_LIST_HEAD(&priv->ts_skb_list);
+ 
+ 	error = of_get_phy_mode(np, &priv->phy_interface);
+ 	if (error && error != -ENODEV)
+@@ -3139,9 +3136,6 @@ static int ravb_probe(struct platform_device *pdev)
+ 	for (q = RAVB_BE; q < info->dbat_entry_num; q++)
+ 		priv->desc_bat[q].die_dt = DT_EOS;
+ 
+-	/* Initialise HW timestamp list */
+-	INIT_LIST_HEAD(&priv->ts_skb_list);
+-
+ 	/* Debug message level */
+ 	priv->msg_enable = RAVB_DEF_MSG_ENABLE;
+ 
+@@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+ 			netif_threaded_enable(ndev);
+ 	}
+ 
++	error = ravb_setup_irqs(priv);
++	if (error)
++		goto out_napi_del;
++
+ 	/* Network device register */
+ 	error = register_netdev(ndev);
+ 	if (error)
+-- 
+2.43.0
+
