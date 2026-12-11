@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986827;
-	b=mBxtnaOzaJLtUb1YHxXZrk79l7oyeC7gdg6KKgH23hUKIIBBqJGdVRa4KOkDoXASCQGu
-	 5Ca12nVpIC9FsbAGTKTD+8Tq5RTEv3/MI5fKW6kflMCYau60o7X48F8YyOYOSWj0Nl+ic
-	 +4z0FMVc4umNR8CXfvpUbf/xDIu8Sk6AkFwFPsiSJsr2LATBd961RJfs/98jkpsrlf3xV
-	 XL4rw7g53GWXXThUNmltjs8hWomL4f+h+y2lkQ0J3IdPj4ylD097bb8s8Q2oSBU5J1L0r
-	 B7FGkaPEvjoSwvpD9esiDlctqc9UG1/kUVNShYR8sodi6hn3t8sT4kAhKlavyKpqlgw==
+	t=1796986851;
+	b=kz+Hxji9cyxNcyZS48z3OiBrp1pJ896WXR6caFFnWULwODEkjXgoshuJ69qFcWDKcw7/
+	 Gi61ODr6ukVGCro0tv5Dc9EJzXBjT5ctutsAqW3hJkxAyQljlqljvxVeY3uqvmkkasD/L
+	 puzVjnTWBkAHoCEegSMAcNuQ4px3H0gO9fKY+QZTzfp57mWHe005bP7eGb3SKg22Ol99P
+	 fQFB7b3mtamGQW2pMdZt2PKSyynDu0UBLo0rawV5jjKcI5xxI6c0SJMO/swwqNpw7OvVM
+	 ndaeqlctzhbntc8y9COMACpqxJ9tCu3T/850qc8j1MRMRW85knfnnDwpL2ymkPJdYbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986827;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=cITLfYRp1EapPRO7ZME5u8L8VeHVHwA7hS4L/I1dRrE=;
-	b=WAfBRnZ0IratKJU/JP+w9GcQO2ouC4T1TqE5T6LDYBwscUpwu30xp1iBYcWTk7XB9Zr1
-	 0L6RqPSfmgIbmoMfDSS+eZDW0Jm62J22TRUs+x5KIKTBHR56kLHW/5R8ShFADxszsXfAI
-	 2jtZDeTc3ximRavc9ZaZuKrd01bal6YEvfVf8DuIRYGxZwUecFsEtgOLflMqp6gdtKvHP
-	 q8GrPOu8qmPd2t6bbc2Xdvm2C0fukQeygBoesSwzZq/jqD8Z4DTTlYQ3YAj8SyWx+kY6A
-	 RlViHmSHoMfxOILntZ2ZoTwogL8bBV7kwFJtyX/E2Y38TdDeePCGUwuN4vgCERw87og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986851;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=X0kBz3lDJVxzVyi/YpQNsBMpTV+1cZ0UqM+kHLrOPBg=;
+	b=aylw2V5y8CC4LRjuh8n5wk6uIKFoLYzX85DDfoq6O28qJcZDsPFSg98gQXu2hCFLY6bA
+	 lETgZsl/cB8UuDDo/TZnpfY6yG/X179zONMAexe6yfdsNtuX01G3bg4ZpCgHpp2L96zHn
+	 Opd97zAoVeh4zyjGOVjlz8fim336dNdDCrOV6irx+cTnxNL7mnACWerZV0riAvKbd4dq+
+	 eUMPX76+cNvgxNyMXxpKlD28f6uvZUwjr1uaijIrioABgQSju2/qRH4syQsxcPIjWPX9W
+	 0dqrK2PGAyaxXpQ5P6u2TnDTbSWDS/soYz/Z3oekw22hiUmAdXZM4GcVdJBZPJ8qivA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0yJih0mr;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQGgsNoB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C549C606A338
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C549C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06618606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0yJih0mr
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3DC2AC2AC79;
-	Fri, 11 Dec 2026 11:00:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3383760223;
-	Fri, 11 Dec 2026 11:00:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 972D811ED0028;
-	Fri, 11 Dec 2026 12:00:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796986822; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=cITLfYRp1EapPRO7ZME5u8L8VeHVHwA7hS4L/I1dRrE=;
-	b=0yJih0mrgyKmIzuoSvcmjp5EFmvdBuSAZFWAZaw7peCz11Oqf+Odj0bItpvmo4yvgWUhRG
-	kthDHVuJBF2HHQv/hhBqOF+YJpTUqFJNjuHSrhiYI7yy41lCFDTBC/+e9TSA4yNpoqA4VS
-	dU1b+UITBkdBl/AZCDHEs0gLP5ptX9GWHOCKLGguxrOiJZegmGQ9oqTv3DOoPEFnCo6UfD
-	dat9fk1dQStY0vFkiUvMf/qmEHDi/qse/c8f3TssUQJ4foCc0GPT3FuGe2eEy7o955mZWe
-	kJmicDSuCyMmsy7dwKuVRVFRKiehVisoBSECgSR7Wzkp1KAbZS28zyxaDtUKMQ==
-Message-ID: <63c0c041-305d-4063-87d7-07afb423f842@bootlin.com>
-Date: Fri, 11 Dec 2026 12:00:15 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQGgsNoB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA501F0092B;
+	Fri, 11 Dec 2026 11:00:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986850;
+	bh=X0kBz3lDJVxzVyi/YpQNsBMpTV+1cZ0UqM+kHLrOPBg=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FQGgsNoBdSHvXGXgUTf4o0VuoRbnw9vjq3bnGOLAoueyf0l6YbqC/TYyMWYj9kxEt
+	 Kv6Wtrr3G7vg4zmb0aI+JFGvPK04xQpH1a4JEA09Asg0gVFzOhRCdykKxXC8sD0q33
+	 Z+6HkkkxuBJl0v9i3rk6N1ENmc7H7GlWhXWyz0GGmzY5sgpjqk5f+nmxmPuX+aCEJc
+	 GMQDGVEq170YDNPz3Os7CkdvN5U0KZu1D9Il1vFTlSgzYQCzFhZuuh2Tv6eSsYeP4h
+	 YwkceeR8OorT+XYC6TNZ+UPcpzoWTeqt0erUWdhXjkoWoZ7MXJMBVlj9LFp57T8W3r
+	 yvf+pjCUNWNyw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com
+Subject: Re: [PATCH net-next v2 02/11] xsk: add USO support for zero-copy
+ drivers
+In-Reply-To: <CAJ8uoz2PqPUSH5AACY9rjV8ALwhaLYe9qNbdPwcsF=OeRoBxEQ@mail.gmail.com>
+References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
+ <20261208120959.1194255-3-magnus.karlsson@intel.com>
+ <87qzfpumxm.fsf@all.your.base.are.belong.to.us>
+ <CAJ8uoz2PqPUSH5AACY9rjV8ALwhaLYe9qNbdPwcsF=OeRoBxEQ@mail.gmail.com>
+Date: Fri, 11 Dec 2026 12:00:47 +0100
+Message-ID: <878q1wt734.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,119 +65,224 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3
- before core 3.20
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Furong Xu
- <0x1207@gmail.com>, Serge Semin <fancer.lancer@gmail.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <20261210111619.874604-1-jjc@jclark.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261210111619.874604-1-jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
+
+> On Thu, 10 Dec 2026 at 17:20, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wr=
+ote:
+>>
+>> Magnus Karlsson <magnus.karlsson@intel.com> writes:
+>>
+>> > Let zero-copy drivers offer the UDP Segmentation Offload (USO) that the
+>> > previous patch added for copy mode. Drivers advertise support with
+>> > tmo_supports_uso in their xsk_tx_metadata_ops, which is reported to
+>> > user space as the new tx-uso-zc netdev XSK feature. A pool bound in
+>> > zero-copy mode keeps tx_uso_supported only on such drivers. Drivers
+>> > without tmo_supports_uso keep handling a USO request as invalid
+>> > metadata, so xsk_tx_metadata_request() ignores the packet's metadata, =
+as
+>> > before.
+>> >
+>> > The core exports xsk_tx_uso_validate() from the previous patch and thr=
+ee
+>> > new helpers for drivers. xsk_tx_uso_parse() snapshots the Tx metadata =
+of
+>> > a packet, copies its header into kernel-owned memory supplied by the
+>> > driver and validates it with the validator from the previous patch, so
+>> > that user space cannot change the header after it has been validated. =
+As
+>> > in copy mode, requests that produce more than one datagram also need
+>> > NETIF_F_GSO_UDP_L4 on the device and must be within its GSO limits,
+>> > gso_max_segs and gso_max_size or gso_ipv4_max_size, or the request is
+>> > dropped. Launch time is not supported
+>> > in zero-copy mode. xsk_tx_uso_prepare_headers() prepares the copied
+>> > header for hardware segmentation, by clearing the IP length and checks=
+um
+>> > fields and removing the aggregate length from the UDP checksum seed.
+>> > xsk_tx_invalid_descs() lets a driver count dropped requests in
+>> > tx_invalid_descs. With a shared UMEM the owning socket is unknown, so
+>> > they are then only counted when a single socket transmits on the pool.
+>>
+>> Sorry for the slow turnaround, Magnus! This patch had me thinking about
+>> userland discoverability/feature support, and default behavior. More
+>> later...
+>
+> No worries and thanks for the review.
+>
+>> [...]
+>>
+>> > diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documentat=
+ion/networking/xsk-tx-metadata.rst
+>> > index 5a002ddbb1af..984618fe8b42 100644
+>> > --- a/Documentation/networking/xsk-tx-metadata.rst
+>> > +++ b/Documentation/networking/xsk-tx-metadata.rst
+>>
+>> > @@ -237,6 +259,13 @@ Query the ``xsk-features`` attribute in
+>> >  - ``tx-timestamp``: device supports ``XDP_TXMD_FLAGS_TIMESTAMP``
+>> >  - ``tx-checksum``: device supports ``XDP_TXMD_FLAGS_CHECKSUM``
+>> >  - ``tx-launch-time-fifo``: device supports ``XDP_TXMD_FLAGS_LAUNCH_TI=
+ME``
+>> > +- ``tx-uso-zc``: driver supports ``XDP_TXMD_FLAGS_USO`` in zero-copy =
+mode
+>> > +
+>> > +``tx-uso-zc`` reports driver capability. In both modes, segmentation =
+is
+>> > +also switched by the device's ``tx-udp-segmentation`` feature, subjec=
+t to
+>> > +the limits described in the UDP Segmentation section. A driver may al=
+so be
+>> > +unable to offer USO in some configurations and then ignores USO reque=
+sts,
+>> > +as drivers without ``tx-uso-zc`` do.
+>>
+>> With timestamps we can lose the timestamp but still send a valid packet.
+>> With launch time, it can go out at the wrong time. And with checksums,
+>> we can send a packet with a bad checksum if the driver doesn't do the
+>> offload. So our TX metadata already has some loose semantics.
+>>
+>> For the sake of discussion: I wonder if we really want another footgun?
+>> With USO, ignoring the request changes the packet layout itself. I mean,
+>> we can end up with unsegmented packet w/o checksum?
+>
+> Yes, and you are right we do not want this. We want the same semantics
+> as in copy-mode: a request is either segmented by the device or
+> dropped and counted. So strict semantics it is.
+>
+>> Could the feature bit reflect the actual configuration instead? Or would
+>> that need a per-queue configuration, which maybe hints for a need of a
+>> query/validate interface on the socket layer?
+>
+> I do not think a feature bit would be reliable as conditions can
+> change after binding. A per-queue bit could be stale by the time an
+> application reads it due to device changes.
+
+Right... maybe just keep it for discovery, and let bind check whether
+the queue can actually do what the app needs.
+
+>> Also, could we drop and count requests that can't be fulfilled? For me,
+>> if a user requests an offload, and gets something else. That's...
+>> run-time debugging no one wants. I'd rather have a fail, and the app can
+>> do the splitting itself if bind fails.
+>
+> Agreed. How about something like this for a v3:
+>
+> * USO becomes opt-in with a new bind flag, e.g., XDP_USE_USO or just
+> XDP_USO. Reserving Tx metadata space no longer implies USO, which
+> should answer your question for patch 4.
+>
+> * A zero copy bind fails if the driver cannot offer USO on that queue.
+> The application then finds this out by bind time and can segment the
+> packet itself.
+>
+> * After bind, a USO request that cannot be segmented is dropped and
+> counted, never sent as is.
+>
+> With this, I think your table below should have no "silently ignored"
+> rows left and zero-copy behaves like copy mode.
+
+Instead of XDP_USE_USO, maybe have one pre-bind socket option with a
+mask of required TX offloads? USO can be the only bit we support for
+now. Then, reserving metadata space wouldn't opt in. The mask says what
+the bind must support; the TX metadata still says what to do for each
+packet.
+
+If the queue can't provide USO, fail the bind so the app can split the
+packets itself. If support goes away after bind, drop the request and
+return its buffers. Don't send it unsplit...
+
+Makes sense?
+
+>> Now we have something like:
+>>
+>> Failure reason                                               Behavior
+>> ------------------------------------------------------------------------=
+-----------------
+>> Too few XDP TX rings                                         USO request=
+ silently ignored
+>> TX ring configured too small for USO                         USO request=
+ silently ignored
+>> USO header storage unavailable                               USO request=
+ silently ignored
+>>
+>> USO disabled through ethtool, and segmentation               Packet drop=
+ped
+>>   is required
+>> Invalid USO headers or metadata                              Packet drop=
+ped
+>> Hardware segmentation limits exceeded                        Packet drop=
+ped
+>>
+>> Maybe we should think about error in completion, or a more elaborate
+>> error stat?
+>>
+>> As a start I think we should be strict when a user expect offloads,
+>> rather than best effort.
+>>
+>> [...]
+>>
+>> > diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+>> > index 31658ab9d024..0dd32b3ca22e 100644
+>> > --- a/net/xdp/xsk.c
+>> > +++ b/net/xdp/xsk.c
+>> > @@ -560,6 +560,37 @@ void xsk_tx_release(struct xsk_buff_pool *pool)
+>> >  }
+>> >  EXPORT_SYMBOL(xsk_tx_release);
+>> >
+>> > +/**
+>> > + * xsk_tx_invalid_descs - account Tx descriptors rejected by the driv=
+er
+>> > + * @pool: buffer pool the descriptors were consumed from
+>> > + * @nb_descs: number of rejected descriptors
+>> > + *
+>> > + * Report descriptors that were consumed from the Tx ring but rejecte=
+d by the
+>> > + * driver in the tx_invalid_descs statistic. The driver must still co=
+mplete
+>> > + * them. With a shared umem the owning socket is unknown, so the desc=
+riptors
+>> > + * are only accounted when a single socket transmits on @pool. The so=
+cket is
+>> > + * looked up when the drop is reported, so if a socket is closed or b=
+ound on
+>> > + * @pool after the descriptors were peeked, they can be accounted to =
+another
+>> > + * socket or not at all.
+>>
+>> Hmm, so the core knows which TX ring each descriptor came from, but the
+>> batch passed to the driver doesn't keep that information. If A and B
+>> share a pool and the driver rejects A's request, the helper counts
+>> nothing while both are bound. If A has been removed by then, it can
+>> charge B instead.
+>>
+>> ...now maybe this is more of an extension but, would it help counting
+>> driver rejections against the pool rather than guessing the socket? A
+>> descriptor can be valid even if the driver can't perform the requested
+>> offload. Keep that count separate from tx_invalid_descs? It tells the
+>> app that the pool had a drop, not which request failed. The completion
+>> still just returns the buffer.
+>
+> How about introducing a new error counter on the socket, for example
+> tx_offload_dropped (so it could be used by other tx offloads in the
+> future, if needed)? Or should we go with something more specific like
+> tx_uso_dropped? The drawback with the latter is that we might end up
+> with a heap of error counters as the number of tx offloads grow,
+> though it is more specific.
+
+tx_offload_dropped sounds better than a counter per offload. I'd make it
+a pool counter, though, unless we keep track of which socket submitted
+the request. Reading it via the socket is fine; sockets sharing a pool
+should see the same count.
+
+>> I think my TL;DR is -- I would like a stricter mode. If I want to use
+>> USO, I need to to behave correctly always. I also need reliable knobs to
+>> know what didn't go out, and why.
+>
+> Agreed. Will spin a v3 next week.
+
+Nice! Looking forward to!
 
 
-
-On 12/10/26 12:16, James Clark wrote:
-> On a Terasic DE25-Nano (Agilex 5, XGMAC core 3.10), enabling PPS
-> output 1 with PTP_PEROUT_REQUEST leaves it outputting 1 PPS instead of
-> the requested pulse train. This was observed by looping PPS output 1
-> back to an external timestamp input.
-> 
-> In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
-> outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
-> While PPSEN0 is clear, every output carries the fixed mode signal set
-> by PPSCTRL0 (1 PPS after reset). Since commit db456d90a4c1 ("net:
-> stmmac: xgmac: Enable support for multiple Flexible PPS outputs"),
-> dwxgmac2_flex_pps_config() sets only the requested output's PPSEN bit,
-> so outputs 1-3 stay in fixed mode.
-> 
-> On XGMAC cores before 3.20, if PPSEN0 is clear when enabling outputs
-> 1-3, clear output 0's field in MAC_PPS_CONTROL, so PPSCTRL0 is not
-> taken as a command, and set PPSEN0.
-> 
-> Tested on the DE25-Nano: a 0.5 s request on output 1 gives pulses
-> 0.5 s apart instead of 1 PPS.
-> 
-> Fixes: db456d90a4c1 ("net: stmmac: xgmac: Enable support for multiple Flexible PPS outputs")
-> Signed-off-by: James Clark <jjc@jclark.com>
-> ---
-> I used an LLM coding assistant to help prepare this patch.
-> 
-> This can be tested on the DE25-Nano with the FPGA design at
-> https://github.com/jclark/de25-nano-debian, which connects PPS output 1
-> (periodic output channel 1) to pin 6 of JP1. My notes on commit
-> 5b9348168b13 ("net: stmmac: xgmac: fix disabling flexible PPS output")
-> mistakenly said channel 0 was connected to pin 6: disabling output 0
-> left about 15 pulses a second on pin 6 because clearing PPSEN0 puts all
-> outputs in fixed mode.
-> 
->  drivers/net/ethernet/stmicro/stmmac/common.h  |  1 +
->  .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 ++++++++++++++-----
->  2 files changed, 17 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index a972bee66504..53f70dc76490 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -40,6 +40,7 @@
->  #define DWMAC_CORE_5_20		0x52
->  #define DWXGMAC_CORE_2_10	0x21
->  #define DWXGMAC_CORE_2_20	0x22
-> +#define DWXGMAC_CORE_3_20	0x32
->  #define DWXLGMAC_CORE_2_00	0x20
->  
->  /* Device ID */
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09..aff2db4139ba 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -1181,16 +1181,27 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
->  
->  	/* XGMAC Core has 4 PPS outputs at most.
->  	 *
-> -	 * Prior XGMAC Core 3.20, Fixed mode or Flexible mode are selectable for
-> -	 * PPS0 only via PPSEN0. PPS{1,2,3} are in Flexible mode by default,
-> -	 * and can not be switched to Fixed mode, since PPSEN{1,2,3} are
-> -	 * read-only reserved to 0.
-> -	 * But we always set PPSEN{1,2,3} do not make things worse ;-)
-> +	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
-> +	 * read-only reserved to 0. PPSEN0 selects Fixed mode or Flexible mode
-> +	 * for every output: while it is clear, PPS{1,2,3} carry the Fixed mode
-> +	 * signal of PPS0 rather than their own pulse train. So set PPSEN0 for
-> +	 * any output, clearing the rest of the PPS0 field first so that
-> +	 * PPSCTRL0 is not taken as a command: PPS0 is then stopped.
-> +	 * Setting PPSEN{1,2,3} does not make things worse ;-)
->  	 *
->  	 * From XGMAC Core 3.20 and later, PPSEN{0,1,2,3} are writable and must
->  	 * be set, or the PPS outputs stay in Fixed PPS mode by default.
->  	 */
->  	val |= XGMAC_PPSENx(index);
-> +	if (index && !(val & XGMAC_PPSENx(0))) {
-> +		u32 version = readl(ioaddr + GMAC4_VERSION);
-> +
-> +		if (FIELD_GET(DWMAC_USERVER, version) == DWXGMAC_ID &&
-> +		    FIELD_GET(DWMAC_SNPSVER, version) < DWXGMAC_CORE_3_20) {
-
-Let's not re-read the version info here, it's stored in the priv info.
-
-I'd rather have the stmamc_ops updated to pass the missing params to
-the flex_pps_config :/
-
-> +			val &= ~XGMAC_PPSx_MASK(0);
-> +			val |= XGMAC_PPSENx(0);
-> +		}
-> +	}
-
-Maxime
-
+Have a nice w/e!
+Bj=C3=B6rn
