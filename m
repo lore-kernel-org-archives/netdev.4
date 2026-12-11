@@ -1,79 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006014;
-	b=nq24AupdGvOw8YBap10SG3c7TZmzVY+aNQX5lfHUmg8KXoshALsEgHdT534NcJRmklLe
-	 gWzdG8bdb1/OJ0cDq5uQM7lQLXAcNenjZA0DQVkHlFptaDJ76h7LJAfSigx8hY+U8wieG
-	 1Vmf3kW6dG9aXUPZJwmyBnvLw5qpBs72mhwuismpC1cThRLG6WRxcxKpsXnNXhI3jYWXQ
-	 g8F9nkPnyicq2DH3SlGaGvj7wEuLdEAMPWjyvZs453grGr8b5TmtB8eX6AYMnp9Nfaw6o
-	 teiPHjUhAurDCJS0IzK3dTRGZ974eBSCRmYs39CpK+NfjbFfF/z0OWfpWCrPoH71Njg==
+	t=1797006172;
+	b=jgfQMSRDvM6W8SyzObD2bPNRyWCs/UT78d/LRN6krGxwxIOBO5tAwM9Z5blb7gmYusMf
+	 Klmc0ukNPYsBOexu1heATgvXsqhYb4jnkJeClQexhY7+yYyj6m17nXc2mjXftzxPT7Ixc
+	 Gqk3fH6ETAjjKSi4dl56SjYLiKzhr/dJm9yvyTYVPr512lW2fZoaAHkBV9VKFmnIPr60E
+	 T3OVu95SLlFO+ghU/0/5foCsxYOyD1VPGbAMCIju2qYzXXKJuTzeldUqyCQELN0PkUVck
+	 lv8pqw7Xf+cxhjjz+sk6UOMXY0nEIaQPce1S0PWJdacNwIsS4yai5v5ihM6b3P7J2lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006014;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=iWsULV6cu6gEI3IrsttqeEX9bkPvYMaUQoLWzxT0T8Q=;
-	b=vc/f0n0jEouLB2019/PsCDoW0k5SGJzsoo5kT3E73jl4yHxj/Fqa42xZ7l9b36bfPei2
-	 xNGOkUuLGTbnPGANeMg36AHKIaFXpdmtXdbkbDzHXXDHt920rTB8zdghvKMBArh3dG2g7
-	 1dSeFire/dp6753xzaL7DU5D44mPnaqA08K5iv7D7feA3AjNtUfghTLZxPX62Bws0riux
-	 T02OOCce3gr2QTmAbhV5thGjFZk4p/NMBf0MSx++sDY7ZOagcHPDXg/VkpfmOBKULaGOe
-	 AogqBWhsOSAIS/XbQhMF8vaOU++rChm80cSLngSCOeGFQm0VTo/uTrL1gJNKusTGkKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=28AcI1JmX2TdX2obbvZJN+2hN/bRKumaMKifoMYBYVM=;
+	b=HvyDJuzfY8gACEVEcGU2zfHQJuIMbOqCWr3JpTe8++l9VdJ5yftes20FMd+/SiTnwjjD
+	 YQCj6bgftXbDqvzOn34otvzRZMyu6Tm5KHIx8UrDzyzPqM7nBWG/bcC/kRFJsEx5/t8dR
+	 NFATvpv93hFLgPM+sEK+MfIb14rUtP/0BkGDzB17uNwMboDZjaZCO9NJbqOTJEwGZ08Bp
+	 gFvxQpoYRX1vfgVW2wXMXwJn8nvak8Y1gqjMbdMlbIUDyCErdVQO+IQMyNklF3py+kdvZ
+	 2sC49R4QDZx6E+tQfs3Caxsju5PaGClZesGqt+xlHAYHZQo8cb35uQmIXeyic7C7xyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ircv5S6u;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=KNeNScbO;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E82C606A31A;
-	Fri, 11 Dec 2026 16:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E82C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA321606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 16:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA321606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ircv5S6u
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 329AF2144D;
-	Fri, 11 Dec 2026 18:20:05 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=iWsULV6cu6gEI3IrsttqeEX9bkPvYMaUQoLWzxT0T8Q=; b=ircv5S6umgUP
-	Nbe0tWJJjG8iveqs/9lPs8x2eqgEKHfTox6DFSVSVqdAnDxe5bhJiqG+hBvzl9Dy
-	vD9tRMgZ342zLigRrhlYQnR7XAxYV2mUC6breZQCXUBH/5LbxBwUMroNsrQ3M4lY
-	gc0wheya9EMEOnxy3I6X9ac+IXigAsmnAxRKVeKZ/g1xBmiinEhTgCDZvDHpD3e6
-	yQLIJL3yT5hG1o1FwJkEQktBB+OIgAcq7UoZtuqoKHAidX34Gv6gtC2BfSUTLsJN
-	xGH8XHWtukj92jmlCoZG7O/Zyo2mPiQ8jQS0jryqKImFYn5hXZDQFGsMvdysNPgo
-	WrSOM1Wr8hq5NLYhEwO5TC60nTEHvtf/c54jdtqvPvvTWe7rn6l/OWXO0vZtbDZM
-	OKM5UZcF1t/CQMxwJ5aTrSaAJuDNwVlDulQwL3ozKyPO3tHBy8ErDhvLLMUV/u4b
-	0gFUKpbqlPWc74qVUQ4jPxOB2yfgYsx1QyJQxZv65CRPXXO6CI+LLNJjmDyLorL4
-	pSVGdV1xuRIsuWsZJTrKjPeFEklMY7dA9DY9w/b7UQ5yGWgm11xI1rK2BCwzbxOV
-	dfTFPLHsiIG9KN+dP8aDgnnLMmMzIuyfnoo6k78GbCdPjCleOvhxWgpvj0esihTt
-	TRujSeLF6Ow370rWb9EP/3e2P7AKQus=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Fri, 11 Dec 2026 18:20:05 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id BA1326031F;
-	Fri, 11 Dec 2026 18:20:04 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BBGJrJN068820;
-	Fri, 11 Dec 2026 18:19:54 +0200
-Date: Fri, 11 Dec 2026 18:19:53 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: James Sawyer <james@jamessawyer.co.uk>
-cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-        lvs-devel@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates
- for local routes
-In-Reply-To: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
-Message-ID: <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg>
-References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=KNeNScbO
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso1236281a12.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 08:22:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1797006170; x=1797610970; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:user-agent:references
+         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=28AcI1JmX2TdX2obbvZJN+2hN/bRKumaMKifoMYBYVM=;
+        b=KNeNScbOXf7s51glcelGujHRFC+46TjX4WYePgREPRvsEz4LNAm0Kwq5pgi0ApkLra
+         /bWgd/N/S4EgakvMT3IKfByEaaVDLcIheD9fr6/S0RlYYtcKRyMaUpxTVDsVoCy1zqZ/
+         CHIiGjgF2G8UvMkP4bJqOqNRDucsvjBL/NrKKp/rLnArewNdwcvspgtfzVP7uBsEwZCp
+         f9yrEsEXI38Shpz1oieOskOh4jw5kEmXOJW5krLx7ZNR3mHM2jev98yAbTPZkkBk0EyW
+         Kf8gjenntCZlXeumLb7xl8DWlYEl3OsPHQUNz5E0GNTOFJxyaB/mxrcMS6DeoHnvrT2h
+         3rCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006170; x=1797610970;
+        h=content-type:mime-version:message-id:date:user-agent:references
+         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=28AcI1JmX2TdX2obbvZJN+2hN/bRKumaMKifoMYBYVM=;
+        b=UHGjtOEJaPgED+9wQQz+JNxvHAJEbeD9X7UmGM+1zgfnVXpN4osl1HrZpXaB3QDbgr
+         kfCOM3/rZoxjt7mlIBilk0ypRjaQUwBj3ZzCuKq6BQZlkDcdBVKc1lvsnEX2HygKz2Uq
+         mRR9EtWTikQORtUwHWdkRrRBqqBRkCUiipV5oM0/j7q+rEDMuvkGc2qTL8UcZ0NMANt4
+         bpWD5B+b2aDk+58rCScjV75Z6NgvDkHlqvji4L0RshOvc3+czIvtEXYmBjovlde9kFPe
+         gyRL6F9c6VsQjpRb9IPlGlfHlnT/r1VV2Fo4c3BV8nuBIrAdn19Xg9YX4alt5DW9NmT/
+         5ROA==
+X-Forwarded-Encrypted: i=1; AL+hErG5wgMo/w7DK+ptMm1AwerDAXGWi4TP1gTFRNHMsLn35vsyl56P/qXG63wwLiyQ6T8XL2OoJ2o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH30bwrDR0DkgiwJd9li9P3TOcmIyUoT3K7NEpq6k+TNKUshjui
+	HwV3bZzxwOnf/2+eqS5gq9n8eA6UQa0QX9K/L9JqJYtvQA5C+iWKDE1vJRjWUrHX9DU=
+X-Gm-Gg: AZFdTZcr65eG/l5AmdDQVU4V97dTo/NFyNDHybvQ9+cWjIbu+AylQWYxgjOoMrtJTbj
+	R10BdpFHtGxdQgymgxf0noRExqBmBu2I84IsoDyd7ud4tw9iNSaCONutDYH/VelzAXt5j+xUI9x
+	kJ4OzDotqTltJ8vp6uUAkzutOeat/p3Tirza0RmlcS/VGfnDM3PdPyOhaRsw0vhWkgomlriK4/k
+	0Pzz/nt9dR4urEYGfCfqGJl7xE4HDFwOpB3L6BnLIn2qYZknjNxSzsPmGDV3cQMYROMTzVUaRFW
+	RzmO3Y2/AVq2TILEZrURKKWBB+5PKN5yazF5wSPkvtul0tG5H95i9RPviYp37zOQDW7vphBiVsD
+	eickRPVqrwupn9B0sKf4Gs7eeymdUYDMGdBr5S5x8Evma4nVxikJOeekQIhoXfET4/AMWfUvJw7
+	opU2oxc0Hp7DPzLTvOybAp/cYuz5vz/GHcN9xGtZSEXNI9EUI8lfLLUqalOTamUbxBDEFLDEobT
+	EXUs2Ud4f6hj3vhlfyoU5HqpU4lDEI2dJcRIE2AzKairvvsGdC71kDvi1j06mjudWFe6+V3QMuA
+	6jBghp0DrQi4EtoEa3Vn
+X-Received: by 2002:a05:6402:a50e:b0:6bb:d5d7:8c50 with SMTP id 4fb4d7f45d1cf-6c16b16dd36mr1542981a12.7.1797006170233;
+        Fri, 11 Dec 2026 08:22:50 -0800 (PST)
+Received: from cloudflare.com ([2a09:bac6:5067:2432::39b:6d])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16094371bsm856712a12.23.2026.12.11.08.22.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:22:48 -0800 (PST)
+From: Jakub Sitnicki <jakub@cloudflare.com>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+Cc: "Jiayuan Chen" <jiayuan.chen@linux.dev>,  <bpf@vger.kernel.org>,  "David
+ S. Miller" <davem@davemloft.net>,  "Eric Dumazet" <edumazet@kernel.org>,
+  "Jakub Kicinski" <kuba@kernel.org>,  "Paolo Abeni" <pabeni@redhat.com>,
+  "Willem de Bruijn" <willemb@google.com>,  "Simon Horman"
+ <horms@kernel.org>,  "Daniel Borkmann" <daniel@iogearbox.net>,  "Andrii
+ Nakryiko" <andrii@kernel.org>,  "Eduard Zingerman" <eddyz87@gmail.com>,
+  "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,  "Martin KaFai Lau"
+ <martin.lau@linux.dev>,  "Song Liu" <song@kernel.org>,  "Yonghong Song"
+ <yonghong.song@linux.dev>,  "Jiri Olsa" <jolsa@kernel.org>,  "Emil
+ Tsalapatis" <emil@etsalapatis.com>,  "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>,  "Shuah Khan" <shuah@kernel.org>,  "Sechang
+ Lim" <rhkrqnwk98@gmail.com>,  "Michal Luczaj" <mhal@rbox.co>,  "Mattia
+ Meleleo" <mattia.meleleo@coralogix.com>,  "Kuniyuki Iwashima"
+ <kuniyu@google.com>,  <linux-kernel@vger.kernel.org>,
+  <netdev@vger.kernel.org>,  <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+In-Reply-To: <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com> (Alexei Starovoitov's
+	message of "Thu, 10 Dec 2026 12:37:11 -0800")
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+	<DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
+User-Agent: mu4e 1.14.1; emacs 30.2
+Date: Fri, 11 Dec 2026 17:22:47 +0100
+Message-ID: <87fqw3vlbc.fsf@cloudflare.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,57 +112,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain
 
+On Thu, Dec 10, 2026 at 12:37 PM -08, Alexei Starovoitov wrote:
+> I think the maps have to stay. sk_lookup progs have no other way to pick
+> a socket for bpf_sk_assign().
 
-	Hi James,
+sk_lookup users also have the option of reuseport_sockarray, but there
+are a couple feature gaps:
 
-On Thu, 10 Dec 2026, James Sawyer via B4 Relay wrote:
-
-> The socket-less PMTU handlers, ipv4_update_pmtu() and ip6_update_pmtu(),
-> apply the MTU from an ICMP error to the route for the destination of
-> the quoted packet. They do not check whether that route is local. So
-> any host that can reach another can lower the PMTU of the other host's
-> own addresses: 127.0.0.1 and addresses on lo for IPv4, and the host's
-> addresses and addresses on lo for IPv6 (not ::1). One error lasts
-> ip_rt_mtu_expires / ip6_rt_mtu_expires and the next one renews it.
-> With default sysctls this takes the MSS of new loopback TCP connections
-> from 32741 to 548 and makes DF UDP sends to 127.0.0.1 over 600 bytes
-> fail with EMSGSIZE; on IPv6 the local MSS goes from 32732 to 1208.
-> 
-> This is an RFC because commit 097576468448 ("ipv6: allow PMTU
-> exceptions to local routes") allows exceptions on local routes on
-> purpose, for IPVS with a local client and a tunnelled real server. As
-> far as I can tell IPVS creates those through dst->ops->update_pmtu(),
-> passes only outer tunnel headers to ipv4_update_pmtu() and does not
-> call ip6_update_pmtu(), so these patches leave it alone. Julian, is
-> there anything else that relies on the socket-less path for a local
-> route?
-
-	IIRC, that should be all for IPVS because ip_vs_icmp_xmit_v6()
-does not send ICMP for ICMP errors. But see below for ip6_update_pmtu().
-
-	For your information, there is a pending patch that reduces the 
-set of dsts that will get the update_pmtu() indication:
-
-https://lore.kernel.org/lvs-devel/20261120174405.93587-1-ja@ssi.bg/
-
-	For the remaining dsts they will get ICMP messages sent
-from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
-called by udpv6_err_update_exception():
-
-https://sashiko.dev/#/patchset/20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22%40jamessawyer.co.uk
-
-	These exceptions reduce the MTU from local client to
-VIP when the packets are forwarded via some tunnel server.
-
-	As you noted, ipv4_update_pmtu() is called with the
-outer header (tunnel endpoints) in ip_vs_in_icmp() while 
-maybe_update_pmtu() uses the original dst and sk as used by
-the local client.
-
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
-
+1. reuseport_sockarray doesn't allow single socket to be linked to more
+than one sockarray at a time,
+2. there's not hashmap variant.
