@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007181;
-	b=a7+8ETl5TWidCNl/4j++PVI/rSUHNAsiREkzjTDHts04aComLGG5FFVBGgvvHJic9dlK
-	 vBbHtxJcglue1SsXyKYMkHVF1fHuVnutucVbocmV6lh0YYM7RmYzuImBviEwlbv2xJEqF
-	 BFFTvnuKJWYOylH0b1mQR6GH5quqIwRsrHGsibksKH/HqZ88YG1LUxGLK5GnEvnHRGg99
-	 /u+3E9cyeSHpDAL5prP25h9HZVp1cH2r1QLEGKJD2wa35G0DRKepGP90dvNjRMy879bLj
-	 y3m47blHeBkn2eKyopEKDZi6VrPd3Pj8ACELHAzpz52ZITfLzgcQMDzfdHKLtqd/afQ==
+	t=1797007207;
+	b=rXZkxGSJSdMY9uliqlsLO0OVIEJB32fJSgObDrWbPA6aJAyy7TD8x4mk0OicuAd5AS0e
+	 hLb7wnUPwe7xYY/7o5FVWl+JzlH/PYzcl/f15mv5v8oK7GuLU/VTOr4tccdHy+TGg1dPu
+	 tdDQbCqJmyQSVzNVxilBk2gMHl7MrRquOMoAjSZ1YOBg716wwJ1JDLfl8APczhoAJ/jwa
+	 sMSkQcN87iN01tymDF1JfA6WIyIlvzpBmSNN7PT69MEvklXNi5ahRZ1dGyiFtqa4jqgPq
+	 2RQZ8i5aJUNzzE57ibdMbJld0YDkWoKLj7sZbRzaDT8fXjZHp9AzUYtUcENaI0OCUug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007181;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/CCfA2YA4hsBNmaDllikXSVPVSKcBGudXLcnmZO9WqY=;
-	b=Lf6au8PE93IamauUauUi4tZm7vsVCPubsHho1e67wGQWWn7RnzXJjxZicx+b+l4d/XP4
-	 6qS0gpRDzO843B7+tEzML+qkZPIsMxLnvTrWL+UzQvspJUwPFQtZpI3cbzADLDRzqbvQf
-	 WNd+O/QPtMM6pHS2bVdupPHW0mp+YizZPbalkazRGqPUXZxiNPs80coe/CTt6/nesKd2n
-	 sFLafpTvk0YvmO+Sv4rlzDK8fN60Ss5CaXaJugMct5Xi0dR/JnvPIcKjo4cslbc96wQhD
-	 XAZLtF/70nW1biHOXkdMUv/FCMK6giPb2Zi73z6msi6FylmiagibHzhghluG4BonSuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007207;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=IzWjxpR0XDsHUsa9GIOJqo7EatmeTmrFpaGogZAjiMk=;
+	b=2eFkFxMdMKlKPZWd3HFy5KjOt3WMslTKN0dGfqukjldHtrWwtTXH2nIePV7uVEsy6pm+
+	 FWqAOh6g7+VYq6dE4TWzHqWwFfBiAxbrkhdvUaLgYVLy1ppK7kg2DHVMvqVoXW3eb0wzR
+	 VBw1ypg4qWUScQElfI3Q+G5xl/UMEMuKKf00QhUM9woVWOX8ws0M9yCSiSUhK8QXwrZbX
+	 qSoRdgh+F8zFterJtenDYUWJSZiKij6O9OHys38MWgFDZyfxdXu0O6bQfQ7Jy9jOJfVQ4
+	 NQ8kQrD6Cm0z8/jLEbYxprYhpkZjsYCVNizdY4BQ7BtEL4GGMxm95mcOpdNkpSfWz8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4iRRUgl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m240Oo4z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FAC606A329;
-	Fri, 11 Dec 2026 16:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A55606A68A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 16:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4iRRUgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A77F1F01563;
-	Fri, 11 Dec 2026 16:39:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m240Oo4z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4DF1F0156C;
+	Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007181;
-	bh=/CCfA2YA4hsBNmaDllikXSVPVSKcBGudXLcnmZO9WqY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=J4iRRUglC6fgTlcdQVLRNAQwlmCKPQfxguvO0ZFf8jiPgkmCyJxFUJXwoJE3eX/mU
-	 zg7Coihh3VwrYe7W4N1PMZxE8L67/FvsdiCiCbof0hzTc9UME4kOvVR34K3y0k9VOs
-	 L+JSY/7CMll3emhSZ4APomqRt569VVC5EvCpULI/zK9MDAqYgdp0ynh1gYe/GdJ/i5
-	 xA5JNxzHiHupqw4dHgAEv79BVEXm34htZ8OePQ9rIruDBODhpJOBOlXajTR4ax9gvz
-	 fKSQEAeJyovRHvvZ71cjQ02GH1XwhrnC+djTqLKvGbB7ZLmXaVMWs1gdOVvqkZtHMQ
-	 SzEJt6h8/2RrQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net 1/2] net/mlx5e: RX, Count frags freed by XDP on
- every path for striding RQ
-In-Reply-To: <3fd8dea2-ff48-4c46-b49a-6a0b99364fda@nvidia.com>
-References: <20261210192746.3190572-1-bjorn@kernel.org>
- <20261210192746.3190572-2-bjorn@kernel.org>
- <3fd8dea2-ff48-4c46-b49a-6a0b99364fda@nvidia.com>
-Date: Fri, 11 Dec 2026 17:39:37 +0100
-Message-ID: <8733s3u5yu.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1797007206;
+	bh=IzWjxpR0XDsHUsa9GIOJqo7EatmeTmrFpaGogZAjiMk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=m240Oo4zJKTIrsfmFVlFQ7QPUmQ5RLbd4ts/2svP23GPwJp4s+obDvV7IFv8aeuDF
+	 ElhyVGjJvNCx7ZUuaxpNPAeJbkx2pjznd0BCXW9/LdC1EDda9xDLKI16NGOgfEFuA8
+	 nWAQebuYnCEedQdo2YSzQOPsyOm/jCN/fnM6g03ZRaaZrETHkls7Lwdz6nc0rj9abd
+	 gR3lbE9275baLjjnHs3M4aoTQUsqSP8svbugq36GTZCW3muzeRrwLTSHYsaYy6zy/l
+	 cx2MdiD4kcpPJBJekbyQ4ubpDHPzu7lGM0awn9DbG4J0a8/UHuyNLExG0zXiv3ssoo
+	 Wbsqq+2BQ3m6A==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C29391B055;
+	Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,52 +53,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH iproute2 0/3] ip xfrm: check reply lengths before reading
+ past
+ them
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179700720565.797133.11675854590393941133.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 16:40:05 +0000
+References: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
+In-Reply-To: <20261209033739.2472028-1-dave.seddon.ca@gmail.com>
+To: Dave Seddon <dave.seddon.ca@gmail.com>
+Cc: netdev@vger.kernel.org, stephen@networkplumber.org, dsahern@kernel.org
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+Hello:
 
-> On 10.12.26 20:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> An XDP program frees frags of a multi-buffer packet with
->> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and each freed frag puts
->> one reference of its page. The striding RQ counts the frags of a
->> packet only when XDP transmits, redirects or passes it with frags
->> left, and drains the rest of each page's bias at WQE release. If the
->> program then drops the packet, if its transmit or redirect fails, or
->> if it frees every frag and passes the packet, the release drains one
->> reference too many, and the page never returns to its pool:
->>=20
->>   WARNING: include/net/page_pool/helpers.h:305 at mlx5e_free_rx_mpwqe+0x=
-1a4/0x1b0
->>    mlx5e_dealloc_rx_mpwqe+0x32/0x60
->>    mlx5e_free_rx_descs+0xeb/0x1a0
->>    mlx5e_close_queues+0xcb/0x300
->>=20
->> Count every frag of such a packet, and when the packet goes nowhere,
->> put the frags it still holds, as XDP_TX would. Do the same when
->> building its skb fails. Drops that free no frag stay as they are.
->>=20
->> Found by an AI code review agent, in its review of another series. On
->> ConnectX-7 at MTU 5000, programs that pulled 100-byte packets into the
->> linear part and passed or dropped them, or cut 4500-byte packets to 64
->> bytes and dropped them, warned 7 to 100 times per 100 packets at the
->> next channel close. With this patch, none, also at 5000 packets/s, and
->> plain XDP_PASS, XDP_DROP and XDP_TX work as before.
->>=20
->> Fixes: f52ac7028bec ("net/mlx5e: RX, Add XDP multi-buffer support in Str=
-iding RQ")
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> Thanks for the fix! I had it as well queued for submission. You beat us
-> to it :).
+This series was applied to iproute2/iproute2-next.git (main)
+by David Ahern <dsahern@kernel.org>:
 
-Ha! We're running the same LLM... ;-)
+On Tue,  8 Dec 2026 19:37:36 -0800 you wrote:
+> The xfrm printers trust lengths that live inside an attribute: a reply
+> that lies about one is read past, and for alg_key_len the key buffer is
+> alloca()'d before anything is checked, so a large value crashes ip. A
+> stock kernel sends lengths that match its payloads, so none of this
+> shows on a dump; all of it is reachable through `ip xfrm monitor file`,
+> which walks a file of netlink messages through the same printers.
+> 
+> [...]
 
-> Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
->
-> If sashiko mentions a truesize counting issue, we have a fix for that
-> as well.
+Here is the summary with links:
+  - [iproute2,1/3] ip xfrm: check the AEAD and auth-trunc payload before the key copy
+    https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git/commit/?id=6dbff5fdf6c1
+  - [iproute2,2/3] ip xfrm: bound the anti-replay ESN bitmap by the attribute's length
+    https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git/commit/?id=872591e6a53c
+  - [iproute2,3/3] ip xfrm: bound the security context by the attribute's length
+    https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git/commit/?id=6819f8761136
 
-Noted! TY!
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-Bj=C3=B6rn
