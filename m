@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011246;
-	b=TP5xHcT/Z294C7ig7DEGzPOTcQFBJxGUhbRMhvrX4MSfS50suKNitTJR8xFmbMzmVi72
-	 46/c2RIDQYHtt5qRpzWlQ01vZLvcFieWF+igdmyxk/3qGsybCVGr5wuV6wSRLuEou+d/d
-	 Ho2R4guW/km3ul9dNHI72kVYxQ5pTil1ROz7RDngMjuLP61T2OtbuTRwpoVFNHK2IdfCB
-	 6c75XFs4GnWUOp6GH9pPZtsyfYxL4LGrttgb3t5TFPG4Q2VpjsJzMNGtrSrJU+bK4PPWM
-	 ZA7h9DAa2eoRNp98murXmJPU5/r6xjZ6FBLLVpwFlmBwHMN7FV8fKzr+w8alU9KX0qQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011246;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797011405;
+	b=2uZ3qPaqPO5Qu5YE378mvRG4GHUlh2W7/S++27GIogxdm2BmpZRvToJ8HjAkFoTqYG+h
+	 97jJoaO0IsEGpIzC+aPgDQJFXTYA7JGvpD/FZQHJZhpZBd6AUmTk5PiC2JDngg7BcnQwo
+	 nkw64VNEz3y+3uEa6W2mAC6IKF1/ZI+6qjDZQ9Mi1q0S8mx93pm1UMR1rgPW2ivbEkikZ
+	 bMIcWR9EtyA2LJnUEhiodyJMj6d24vk5SrarK1Q1bGR3xcvxHuoRF9NjWd1dYmPP94K3P
+	 OvzlrETcInsxloK3Tf/LDjAJJYkqgWJV4YwmiFsh3zGWyapoO0w6V3oj/b43Xhth2Fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HGXmlTQv23sKAc+LTHTVORQPDSfQHYZBSMHvk8aHzc0=;
-	b=oDRq9cirGuMJySML+acyEsrUtu5fOsxbxNXIVqtvnyBUGlwG1BxcheKON2Gk9kgreZ+N
-	 gZgJbhS8vmqK74CdBVXWt2wZklh+j5rEJBJRp8hc8kpsmllobl66j2ABFDFUr8lVcmnRd
-	 PSKNJvG7poTNkigx3EPEXhFNffagsbpAkiEqAu6iX181rnIyhMhZOCf80q8t9/r5W5Uwe
-	 EPsd1ixwvrBgCqhWcVR7Zpo/YtaFBCWXsNRjF357CTjE9v7JVdAaZJHt/QLBRZoo04JMn
-	 hN8b1t+i+1Hn9iAI9nhok66lDMtyVJYyfiYg48t9f48SmLGZj+JfUFzVqKfBN2BtctA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PllQwwssw4MQ+6NeQbWeGT4O+gwM7ktDvtG4DPV2VMg=;
+	b=k+HhCjArcHOwoOQoE5Lciuip1FigI6iD/fJIqME+nNUA1Nhf6DpLdwBVWKuX7THrpZFG
+	 1TWwsIG3sZ1IkzfXdl/Sjt2Oaf7zGCzWfQ7JokoNByns4vU2Puk5rTFv3Fqm3bTU4R1H+
+	 Ez/IakG0XXUvClccWllRszrx1lOgq0lJvpoWpR4BeOVWYDvMAniGnY6CtLXmrBu2VmnMo
+	 U+JsGFNKCEkUMAU1hPvqBsnqG7hAMJMjCWvpVmMkWDwbArzSeGQrAdHKcJc13US/ghjC0
+	 GRLsEbLQmkQ+rVpLsxErs9R8bUYVl0rFP2YqOBwdgYSuENPRyeqAlAsDSg+y1myw4Tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KMJPctYo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDapJu7j;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C6A606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60C6A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CA5606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:50:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65CA5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KMJPctYo
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55410acdb0so183968366b.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:47:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797011245; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B+UhsZJyznz46o4UUtFUQb8bmO4FKMJm0TEgDlUrsMDUicZ7VFWDxveLgG66FT7iWE
-         Bgyg+NuuwypUjNdK68ORr3Hc1F/7hoc4kFHZJy6/MeSe7mio3No9I4BVRopCgtx79W3d
-         YQTzL3t0xGpfnHXnBtB40GqdVA+xDVkysazEsdccCilcHUFvYVYQpIz+TYcUOze1avy6
-         8G/42YLOIDW5+yJ3+PbtEtduObhzJcvGAWkeK0PbyPprsYXWmrGux/z0gra9Tl0Q5f9f
-         aw3R6ZBfe/EiUKB25xPzvMfw8KLCRjNHopZ59NlkasLHVkqrVOME7iEP5pm3OucAFcNY
-         0YDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HGXmlTQv23sKAc+LTHTVORQPDSfQHYZBSMHvk8aHzc0=;
-        fh=TZQ3arl2k+1Oy4VFZOazNVb/U4+ZeaDAmqEOncsJeHo=;
-        b=TTDUNM+EgaV43szeTVXj3nw1S5+IYV3qTn/RzpFIfNDPHslh14vOf0mML/PKjFZLvO
-         6czT1o2OX13kYMXAixl7StWWZGOa3bC/KUrSk12cAIojUoGg1fSRIAvhMlLX5ZXxDc5D
-         N4X0yidE9bhGv5qs0R0fZ/+4mL5bGTRADhHCVFz0zf/tCWesMupuEkJPGGeMsYOshhwe
-         FxpzMZCote2RQuoKFW8CccbujEW9KI3EQatcBAuKrMxjsUAcfvwxWp0ppL9a6O/fUx+i
-         OkbNhkoXS2kLSI+bwV7fg81sRwkToLXIOE4w5XaH5+Z9vszlhiSEaUdCPZuAxWHKrhou
-         nNig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDapJu7j
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so858076f8f.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:50:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797011245; x=1797616045; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HGXmlTQv23sKAc+LTHTVORQPDSfQHYZBSMHvk8aHzc0=;
-        b=KMJPctYoVkXRJmkBJainAfPX+SoklRUxgELo8L3IGffzNDSMIgxx6ZhhSzdR6H0Kmx
-         0EiS1htDE5stqYTmozcChiNJXYijOBU39VGTYN0yHtS5i7+ubWh/ZU2SuL4d5eQEk59E
-         5p8mRgCenSRqK/eprqYvpNfocELEWZnd4wuChB9vD8ou0DcAkrfYpMAjRxiEzd3clK7g
-         5ZFIJHLDAedQJ3JPeVYV3o8dbtiCph4aFiysh/lLX7ciKPSVTdpBurt9TvV5Jel8aOR1
-         t5EIxOHqL77NCUj6HtUbJ/Ruu1s9pFm1K6GXqP/48lPzE3vSpJKgpw5oJJHrb9LZ0X49
-         dCcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011245; x=1797616045;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797011404; x=1797616204; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HGXmlTQv23sKAc+LTHTVORQPDSfQHYZBSMHvk8aHzc0=;
-        b=xeA+gWX6d2UDSmjbAraoCJUbWJFdB+XavZsXwi7tLZ0uaWrGaTSb/et317EMBl3oM0
-         /+DMMho6DAE5cTXTOTwDP4NNtAnW1PXCI/k97nk7OwUBB/MbdrVJL5XmH1rw21DVIaA2
-         xCPhtgtxS0SmElyZ19wJZ6Jr85UGZKjXHabutzy0JEtqTBPoEItpdh8PO+rqLp/pRKRZ
-         UH7Im/Ddo7AFqGiquHpfdzjYXdyXeZ/H2WymNszO1/X7BBtCdKo7YMmHAPtWAY3BMM4o
-         UYfJoJHPWcHhUcUyIdLrF9VMidrRHH09CloRZyT5MT/0brpfrMrBSYpJAPUqZjppx/XA
-         CYfg==
-X-Forwarded-Encrypted: i=1; AL+hErE5e8AZsCRZZzQCJ5haGB2otKTqHnlXk2OZmWDTAlwQRvjD30ZAOAufYX+OTnSdNWHEfLwvcSA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYoVQL+ZSltADzja/7EseNS1mtoHMaLoDH10YsL5PB2Hr1H5CZ
-	PmcCjE4FxFX2T/yXasiQHdDkTFRitH09zJCO7N5T8HuzY7rfQ7J8KY8/HG1hbKZHuZv9n8C0f1I
-	AkcFR+ZGsYzDp4h3Ae0DQ1NW/U+fzDG0=
-X-Gm-Gg: AZFdTZco1IkPdyI5hD16oTgDAbGDKYWluO+P7sjukAaaDw5sjW9kRh8exQFfe+Yoqgs
-	+GxFQ0gvM0EuYU1kRakD3jlF8hBzj5UOQ63OZlvB0d1wPDQLsdzx5FkUizITSrLxehAAyPNQuw1
-	I84flk7jyWpDLCm6KB2+jnTv4E8e/veDEx3jh9Nio8jHz3Hi6x78gY2Q1rkoTPkZPCu77/dBLPx
-	gDIh05E1si+SX5dhKrXveR4v8xGhXqesFnNXAUGTldAx78DjjrKG/tkEyplJQfXzaS4fBCyRybG
-	vOZml0vSWwBId33/jDWJYTA3JKO+KrGaMpB7ZcR2q8/Y3s/f5MRx+VsCpab/MXysX6K24WMg7vK
-	UDieBUzB0czgAqiAb87nbeDnlkq0BHk9tDuXksVHOW2Ba1+0/Un8av7veB2UKH9aJLovkhYkytF
-	YBxRVKQFZ8y5Cp8frYoQqpSnF17KlstyOfxm+wZx6JACf6
-X-Received: by 2002:a17:906:4785:b0:c55:cb9a:e7bd with SMTP id
- a640c23a62f3a-c55d114762amr240737366b.21.1797011244507; Fri, 11 Dec 2026
- 09:47:24 -0800 (PST)
+        bh=PllQwwssw4MQ+6NeQbWeGT4O+gwM7ktDvtG4DPV2VMg=;
+        b=ZDapJu7jS/5L2vWIscbFVb8fUuHlK16337d3yeiuonm6LgX9Mumsw7AhePZVZkn4Y9
+         Vncu7Tm/qhWcI3jM760KSThBhZzODTl5aY4OwD28kHQgA0ydGIoReM3myT0ekJCw08VX
+         OkRMiUAWRcg6rYlOdhpK1rbl4YprHZzQdv7g2dFyigwtzkG0aHexx31TZuqF+AIXKrVd
+         5Igj4uBpLWfI80k98MnOX+L+55ULunhbceeT7ggC/6Pq6iEBGASM2We1KeF0TXuv9D35
+         UT9hmQ5hTwMFZmMYIf8GGZbkt7WOf17klrv1NAZkujRLrHDe2cEs7t64wMURd2o11Y4G
+         IbBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011404; x=1797616204;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PllQwwssw4MQ+6NeQbWeGT4O+gwM7ktDvtG4DPV2VMg=;
+        b=iHp2an5COE+XAVqQdUX1MA28u6Al9vjSAeAiyJ2UnrkrO69ZeKLTzdAYHPbpGvCTrt
+         0inmykEB0mnYB37PmV2yyjO16fT3SRqZ5RHmitcmCFdc/sZvMdrXPaJcdWEfItSpjYJj
+         WW1KNk/aymAMlTVM78Xaa1Bkemf0Gn0F83+CLwo8z3sYb7IsS9xkAoCTMsPec9XDPenj
+         aGINABCbCvqj5MVJu4YY8xrjwaSGp34kI7z1ihKU9cH3znWN7/Po2+z7U/V+o1Neda95
+         a/eBVSOySxBdgE3Zmuh7Cd73rfGTzxymNWlW23ngdo6kf1k3CdJhItwVWfMs0S3IDNW4
+         spnA==
+X-Forwarded-Encrypted: i=1; AL+hErELmeVAMTj3ws6TKE29LFNOYdlEUEKJEWrL0BATPpww4liNevEcyH15FTzggoaGdHSdSOAE6G8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHY0qiTn0NVlZx/JokQdtRFAj40rx4DhXIoItPGBc3M6o9Fku00
+	52o4YIzABUO0kPXNgP2ItHZJPt7zZh7AaxhDN1p2xw/Cj62mzNk+U3rg
+X-Gm-Gg: AZFdTZfjYXv9FMBKxFhoiGlV01geu5I/lp5Y+LY87GSxU+ZnE8s6/MMLWPvuZWrvKdj
+	3aGG5cR9P8T3WukJOlhxk5iGqW04STty4dNW4w0eYI3q0OkUrVag1SBVderRrKYp6hnqyGuOW+W
+	dyZFuH+OccbsBfdvxAMzIFLGWaLx3mrIXQkuxetgJL5IRGr0zuXvswVFo56RMFrqdt9guTAS6ZF
+	+/VWuDQF9VP/JSddVyn3OAhCFp07IQh4QaaLWIyE3KMEGK61caqzeEoszojm/N1hjGGM+AUM3yQ
+	HpgMOmEJxNoF6gp0HnooHsfgKidyA5BKSrGSMPrkHttdNB42b4hKDu9gkcm6t42qBetUB/Gu61p
+	3TT1dFnCE3FQqlAS6iN2tpzZitej0ugXFhBsZdjB6N8sMKzA6kZ1jUfks3vhFpFkDA1J17XqvWp
+	9Lk7+NhA09ns8+bFGdxAxRqTzouqShGbU8QPdYZ5EGXu5yov8yWW/Rk3DWaVsrKsRP79dYBaANE
+	cHvl5LXIIJn6dKlMSnXfGTgXy2ZcSapMPB7oDWYy4pQ1w+uGHi/n4+UJk+H8MGnfWH5DU+4ficn
+	zeRnjsRq1c62swnH+JcDRL7vaz5FCJjbWGxK6cpwhndjW1+xm0XCNZ54AxSfkVPs/FDZ/qWxKcv
+	JVcQQc9s1Hkn7FVCQs3Aw/h/4UAJb
+X-Received: by 2002:a05:6000:4508:b0:4a6:67e2:5c6d with SMTP id ffacd0b85a97d-4e33d82bc82mr4403538f8f.13.1797011403586;
+        Fri, 11 Dec 2026 09:50:03 -0800 (PST)
+Received: from ?IPV6:2a02:a03f:a75e:9a00:da47:fc67:f4a2:99de? ([2a02:a03f:a75e:9a00:da47:fc67:f4a2:99de])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bd2esm7540461f8f.47.2026.12.11.09.50.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:50:03 -0800 (PST)
+Message-ID: <597be878-f1b8-413c-b237-920c0a56495e@gmail.com>
+Date: Fri, 11 Dec 2026 18:50:02 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,152 +93,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206140711.2753350-1-pawlik.dan@gmail.com>
- <9f39471b-8225-4baa-9916-102b9980eaa2@3e8.eu> <CALC2ApjD1HWftdySb0aR24VGH0QTRgrGd4R4j9Wk1G6_=MkbSw@mail.gmail.com>
-In-Reply-To: <CALC2ApjD1HWftdySb0aR24VGH0QTRgrGd4R4j9Wk1G6_=MkbSw@mail.gmail.com>
-From: Daniel Pawlik <pawlik.dan@gmail.com>
-Date: Fri, 11 Dec 2026 18:47:12 +0100
-X-Gm-Features: Aa3M54p7DepcbZz4KZaF8hlHdyCr_QdqXQs5sfRmUB77lcai1of4jqxUqANuYH8
-Message-ID: <CALC2Aph1LyPQDQ+fW3bsZM_cqh4k--rpwxpsL_OfFyEDp9f=6w@mail.gmail.com>
-Subject: Re: [PATCH net-next v7] net: sfp: probe RollBall bridge with one MDIO
- read before the PHY probe
-To: Jan Hoffmann <jan@3e8.eu>
-Cc: kabel@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com, 
-	linux@armlinux.org.uk, netdev@vger.kernel.org, willemb@google.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, petr.wozniak@gmail.com, 
-	maxime.chevallier@bootlin.com, olek2@wp.pl, szymon.datko@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ipv6: ioam6: skip inline insertion when the payload
+ would not fit
+To: Sasha Levin <sashal@kernel.org>, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Alice Mikityanska <alice.kernel@fastmail.im>
+References: <20261209020744.3733546-1-sashal@kernel.org>
+Content-Language: en-US
+From: Justin Iurman <justin.iurman@gmail.com>
+In-Reply-To: <20261209020744.3733546-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Jan,
+On 12/9/26 03:07, Sasha Levin wrote:
+> Since commit 741d069aa488 ("net/ipv6: Drop HBH for BIG TCP on TX side")
+> and commit 81be30c1f5f2 ("net/ipv6: Drop HBH for BIG TCP on RX side"),
+> BIG TCP packets no longer start with a Hop-by-Hop header. ioam6_output()
+> used to skip them in inline mode because of that header. Now it inserts
+> the IOAM option into them, and ioam6_do_inline() stores
+> skb->len - sizeof(struct ipv6hdr) in the 16-bit payload_len, which wraps
+> for anything over 64K.
+> 
+> Software GSO rewrites payload_len per segment, but when the aggregate is
+> handed over unsegmented, as on veth, the receiver trusts the wrapped
+> value and trims the packet to it. With gso_max_size 185000 on a veth
+> pair between two namespaces and an inline IOAM route on the sender, a
+> 64 MiB TCP transfer doesn't finish in 30 seconds and the sender keeps
+> retransmitting. With either setting alone it finishes right away.
+> 
+> Skip inline insertion when the resulting payload would not fit in
+> payload_len, the same way we skip packets that already have a Hop-by-Hop
+> header. This also covers packets just under 64K that the IOAM option
+> would push over.
+> 
+> Fixes: 741d069aa488 ("net/ipv6: Drop HBH for BIG TCP on TX side")
+> Fixes: 81be30c1f5f2 ("net/ipv6: Drop HBH for BIG TCP on RX side")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-A correction and an addition to my earlier answer, after looking at
-this again:
+LGTM, as it restores the old behavior (i.e., BIG TCP aggregates were 
+always skipped due to the jumbo HBH). Supporting IOAM on BIG TCP via 
+ipv6_set_payload_len(), as suggested by Sashiko, would be new behavior. 
+I'll send it to net-next later (encap mode included), because I still 
+have to add GSO support for the encap mode. Right now, SKB_GSO_IPXIP6 is 
+never set, so ip6ip6_gso_segment() fails. Anyway, thanks for the patch, 
+Sasha!
 
-- With -ENODEV, _phy_state_machine() returns early, before it
-  re-queues the poll, so a polled PHY behind a RollBall bridge would
-  stop being polled after a single timeout. With -EIO it would WARN
-  and go to PHY_ERROR instead. My earlier reply only covered -EIO.
-
-- 0xffff is also what the default mdio-i2c read returns when the I2C
-  transfer fails, so RollBall reads follow the same convention as the
-  rest of the driver.
-
-So I would keep the check in sfp.c. Does that answer your question?
-
-Andrew, I kept your Reviewed-by from v6 as noted in the changelog; the
-only change is which read errors are retried. Please say if you would
-rather look at it again.
-
-Thanks,
-Daniel
-
-pon., 7 gru 2026 o 07:38 Daniel Pawlik <pawlik.dan@gmail.com> napisa=C5=82(=
-a):
->
-> Hi Jan,
->
-> On Mon, Dec 7, 2026, Jan wrote:
-> > With get_phy_c45_devs_in_pkg passing through -ENODEV, shouldn't it be
-> > possible to fix this issue by simply changing i2c_mii_read_rollball to
-> > return -EIO or -ENODEV on timeout instead of 0xffff?
->
-> For the probe, yes: since f333eb1ccd33 get_phy_c45_ids() gives up after
-> the first MMD returns -ENODEV and the MMD 0 read, so the probe would
-> fail after two timed-out reads and be retried.
->
-> I kept the change in sfp.c for two reasons:
->
-> - i2c_mii_read_rollball() is also the read_c45 of the attached PHY.
->   Today a bridge timeout there returns 0xffff; as an error, phylib
->   would treat it as fatal (phy_error_precise() WARN, PHY in error
->   state until the link is restarted). The RollBall fixup comment also
->   documents the 0xffff behaviour while the module boots.
->
-> - It depends on f333eb1ccd33. Without it the first DEVS2 read maps the
->   error to -EIO, and a genuine bridge that is still booting would end
->   up in SFP_S_FAIL, which is the regression that got 8fe125892f40
->   reverted.
->
-> If Andrew, Russell or Marek prefer changing mdio-i2c instead, I can do
-> that in v8 and test.
->
-> Dan
->
-> niedz., 6 gru 2026 o 20:25 Jan Hoffmann <jan@3e8.eu> napisa=C5=82(a):
-> >
-> > Hi Daniel,
-> > > - Treat -EIO and -ENODEV from the read like 0xffff and retry, as
-> > >    get_phy_c45_devs_in_pkg() does since commit f333eb1ccd33 ("net: ph=
-y:
-> > >    Map C45 probe read errors to -ENODEV during bus scan"); fail only =
-on
-> > >    other errors. Returning -EIO for every error, as v6 did, would mov=
-e
-> > >    the module to SFP_S_FAIL on a transient error (Sashiko AI review).
-> >
-> > With get_phy_c45_devs_in_pkg passing through -ENODEV, shouldn't it be
-> > possible to fix this issue by simply changing i2c_mii_read_rollball to
-> > return -EIO or -ENODEV on timeout instead of 0xffff?
-> >
-> > > ---
-> > >   drivers/net/phy/sfp.c | 18 ++++++++++++++++++
-> > >   1 file changed, 18 insertions(+)
-> > >
-> > > diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-> > > index 915156743701..0018e92d0663 100644
-> > > --- a/drivers/net/phy/sfp.c
-> > > +++ b/drivers/net/phy/sfp.c
-> > > @@ -2249,6 +2249,7 @@ static int sfp_sm_add_mdio_bus(struct sfp *sfp)
-> > >   static int sfp_sm_probe_for_phy(struct sfp *sfp)
-> > >   {
-> > >       int err =3D 0;
-> > > +     int ret;
-> > >
-> > >       switch (sfp->mdio_protocol) {
-> > >       case MDIO_I2C_NONE:
-> > > @@ -2263,6 +2264,23 @@ static int sfp_sm_probe_for_phy(struct sfp *sf=
-p)
-> > >               break;
-> > >
-> > >       case MDIO_I2C_ROLLBALL:
-> > > +             /* mdio-i2c reports a RollBall command timeout as 0xfff=
-f, both
-> > > +              * for a bridge that is still booting and for a module =
-without
-> > > +              * a bridge. Retry after one cheap read instead of a fu=
-ll PHY
-> > > +              * probe, which times out on every register under rtnl_=
-lock.
-> > > +              * Like get_phy_c45_devs_in_pkg(), treat -EIO and -ENOD=
-EV as
-> > > +              * nothing answering.
-> > > +              */
-> > > +             ret =3D mdiobus_c45_read(sfp->i2c_mii, SFP_PHY_ADDR_ROL=
-LBALL,
-> > > +                                    MDIO_MMD_PMAPMD, MII_PHYSID1);
-> > > +             if (ret =3D=3D 0xffff || ret =3D=3D -EIO || ret =3D=3D =
--ENODEV)
-> > > +                     return -ENODEV;
-> > > +             if (ret < 0) {
-> > > +                     dev_err(sfp->dev, "mdiobus read returned %pe\n"=
-,
-> > > +                             ERR_PTR(ret));
-> > > +                     return -EIO;
-> > > +             }
-> > > +
-> > >               err =3D sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, tr=
-ue);
-> > >               break;
-> >
-> > As far as I can see, that would make this call to sfp_sm_probe_phy
-> > return -ENODEV immediately on Rollball timeout, without having to add
-> > the extra check above.
-> >
-> > >       }
-> > > -- 2.56.1
-> > >
-> >
-> > Thanks,
-> > Jan
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
