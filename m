@@ -1,106 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957877;
-	b=0fpau9lOBf9RldSVA68sfBzVabyBkbF+HD+OubawYX0RmXE/oYbYTMc1xwED+2MpXCZM
-	 tHqVF9TdrEnyNfw/WU3ZL02o1t6r4KbXIAB8ppUC8xTK4kgc7F2EdQ10zK3KX+Xfjf1EI
-	 9dBDGVjaidZT1TXAhXq/EPnBgr9VVWmngt/LlNWSWbj/9nysz0UeUG+7rtjBNp5tW7bYo
-	 tGSbMvC6l4dE3czGhk6ST2FBZufF1w/+nJN86ZgAfjdcqpwVgIDxeXxHseTRQWpM8MR/h
-	 ZuYfvAj0m/aggw0aZk4+SJvm5+FBI4+UNDYM/wmrzLEvWO23dkQtiZK+GItf6cSZxNw==
+	t=1796958020;
+	b=Xr+VtGqTNpv5N4Jx+GITV2yJ1ccvh9i0qhrEL2Ju81UzqSV9lxR8ROXNdBxjh0yAvEdB
+	 d+Jk8s5HrmbOnuR/Orjeoxqj2z0Re+vEle6fjjNln5CTQ+Jn/jLOxB5sNhaJBhebE0K0G
+	 8c1gz87BPR6XVZnG5zSilzTZcvvaCrjuyZ21Pr11cvapeLInX7p4sCFol3xP3PSsFFQFi
+	 fx6HVFnLpY698LtgYzNHZebWgLGXiv02Lc0UhqhTKrdM+ruXNhpW+vDZ+qRamCk3IUBnf
+	 am2OLumJtoks9inPjn7WNNdCDYZh4ysE8I0eyjn9U04qtRoew8uiSjbnqIXEgniVv2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9ZKPVucJXveXsnRaeWvUOxSjLo5V+992wR6rKrUARpg=;
-	b=tKbUT3tQ98s+ATh6bsysjWp40oOv/z0g1954TbD1ar8VKgJ1GE2P24NMuFTgh1f26+jW
-	 1xdhWpn+vxXMmi4ZuojCekQtpnt8OnFtZj4z7M9uXx0Y0hqmOYIRhEet9EaiuaXFo0+Ds
-	 grPLRJ/5D2E1lo25a6KTwz0fQvusyMqhr9q4+1nRbNOLDieFlXYabPCeteC+rsqwOzOxC
-	 omqmpDG9GaWmU/Hz9KjqtDhr0WaSQfLfRRUmSIBKPHHKDvKfGT6v8uZiUiEtUM6lbddcQ
-	 5T7QORQK6YRRdSCz7xsQ3uPa1kDvBndhu31Wz/BOyJ04fM+QcYoLDSsnPBktLXmYYvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958020;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=/HBAkJIIWYyVilsUY8uv/w/NcoI+9xWTfnyfDCzK3rA=;
+	b=HOpruIQojLKGkANcwXBmMieaoywACNQ7AOb3fSXonwf+P8o2g1l8Q+RRATfBrgUFkqJJ
+	 NcLGDOIISSQDFbCvWkgH1t5Kg9bxnBSiWZTdjjwT9wo0oANWoez6vrtOLlKVRoz5uD233
+	 T3U5PMFz6zn0nqC8EPG9Ikk5yc9Sk78FPY/iFCFad28So8BU4PsSB11fdpKVhHllojQ3r
+	 2dAqIIshHmjgO+6HaMPXX96Gkbsdwz5bn1D+j/hA1HxOdAeFcrOyNR+WblohaaB38m81H
+	 mRJsANQWgeZNCDjaUpouvJ9EGg1VFI3BpnIbY6td9IsznuUmzJGu+TTKlslltxyBXyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nxfq34D5;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50363606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50363606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1F8606C289
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1F8606C289
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nxfq34D5
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf7625cso438401eec.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:57:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957876; x=1797562676; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9ZKPVucJXveXsnRaeWvUOxSjLo5V+992wR6rKrUARpg=;
-        b=Nxfq34D5P8KnG08/V2lD2x62eVsVIGb4kh8goNjJ7x+j86vu536dfnxp21E8wrQB9G
-         vtzpiPNUA8jdvtJfE7b2hdG9xTmLyRE4Gjz74eR3F6zH5uRk2eQ+nqLpjVyMxnC0Ghqr
-         M5eYuyO4wY/Srb9or6OoiwvW127hD8tEBzYZmoUm3FlT93S5yPFVbKZgPcLyWQ7uJXYf
-         hCt43S0PMZ4Ass5bAg6Di2Nvhw59uQc0yBjsq/GENUcIPdVTZ/yq5EovezFPgmDnByPP
-         4unmxLYvAzDtvLpBFMs9wTZ2rm0TrY72CJKe7n3WnVcmYN0wCqAy6BXznMr5WwC2q1MF
-         7sTA==
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b6fc6923f7so2392347b3.3
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:00:20 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957876; x=1797562676;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ZKPVucJXveXsnRaeWvUOxSjLo5V+992wR6rKrUARpg=;
-        b=Fs/5cadLbka8d05wKBKR9qpvHrhxiBNjTQknBir7iKC5Vw2vaMWMmQi50U3zsSUCyl
-         NRvnW7/42yAZhMsY1NzYXcTWWvRyvPw6nA6ShduDOTvCqOB9C0li+d/0KnJgiLKx9BIX
-         UMd2tTRHuNq0T893Hu6vBOY6sDDdkwRQV7EACyeueNxQARTI9s6LNkeTKwOUNHzO8Xyv
-         FoYZrPliGn55E7nYv8PVUo6VzmGATEVwyhrGU9H8SrXjTH/RXdFH/gzAvQgQOUpmICgJ
-         AfgkF1wVr5VIFyDVmm4qrVFcyL8Mgokoa/lW+E/h+88k+132nDnOntYUs/b0jlmqiTe2
-         hFag==
-X-Forwarded-Encrypted: i=1; AL+hErGS7KcqeLztEo89+cTfuWWd87GEqvlEsQNZwbazroxSJ9sYQrLSiHOvKFX+rKeQ2jVrufKTZYo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIdWHN/fnFWwbO2c9nk901JfbKCwYsvEG9fJ1eXQwdanrzyvsE
-	bXOyGYak7KDpUVYsGF/UxjZaTqUZZJGEKdXfMbf+ottnyRK4vAIA/F+Z
-X-Gm-Gg: AZFdTZfWtjlWGsmj/vED51nKECmuFqyHW9M3PBkt6EilyyGQtAVlV4fbhCyc/+mCGOS
-	RgfVNkxvSx+E83jwfb1VN2OPSPJE88t0StQ6nf7gNs5xAtLA8in+FjNvzEBgDOlQM/fhpqya6yC
-	HUtiLEyV9U7JuKkDlr30q2jN+bZCfQbNB/MDYsVL0zNllvO6BGTAhZMbqK5k5C4/e4hncjDxkCJ
-	UtMBrC5ESwKmX5MmKxPocsoWYTfj55I4QGs8gcdsOpix3UoCA/6X9JPM3aOwr+tLEmr4fBCnPSE
-	/R0NEu5CyzgzIT+oucRscF0UGxqiBqKSRLeMKAh4o7T/2iGQ+ycsG15e8co3vprH2piCRTHh1Yt
-	v12oo/FMUU4/KrTpcxIhCT612cprr6Fd9JeNqFTwHCxDngghuPpj91Lpgz+9Jl96G+9U3szk0Ff
-	pjdJpEjTfF39S6LaW6yd6X8/ynnL6BHgMBfL49DYc7hSWSTuW4QAzxV3kjOp9eTZizYk92R1Htk
-	Jxoa+cMQ3EASEyu3hvyia2w5sH5A/Lx1uinw3UxwGV+VH9zq5xXKO4PJhIgp2JZoBWAJb2UfjlL
-	BqiEuvFar0lSSjYfqOYOa+qQFyyt
-X-Received: by 2002:a05:7301:3b8f:b0:386:a3fe:44de with SMTP id 5a478bee46e88-389e365a1b7mr1198516eec.28.1796957875918;
-        Thu, 10 Dec 2026 18:57:55 -0800 (PST)
-Received: from dbg-srv ([111.194.74.218])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e776d434sm975543eec.13.2026.12.10.18.57.51
+        d=1e100.net; s=20260707; t=1796958019; x=1797562819;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/HBAkJIIWYyVilsUY8uv/w/NcoI+9xWTfnyfDCzK3rA=;
+        b=a8Li4MOfYgpnaR2kpw/DOIAVj1dxPb0HRW+mlZpPOnYg44J8tO9BH87gWtiqOpJ4Qh
+         UfZhL/Ia5WM9JT02JRuj0uI7SbWQcvXmYBXdGEAWT/JqAGf+p5yt03sqMYoPe5cj5Tp0
+         Rbx43rBv7wKryzqfq9f1T8M9Wjl0HOF9utRqu37/8w2WERfHSGnGGiKwJDIzypxXFM75
+         tID1A5fKHXjCuypDBsDcmGjhxs4vuKcFDHcUYOyUFtLexpocgYAOgKVlbZHPjY5Up1Aw
+         gaCw2/bA3rHQZ5Mc9ad7/VjApJ/ci2g0U17rBFcTB/9lAHBl8EkjHhYhXaJwzW9EmyCu
+         PHQA==
+X-Forwarded-Encrypted: i=1; AL+hErFsBPlKsibIeHhmZ17wNxtcIgNqzTP/N4JjKqO/Z/xC75JX+iTeyOAgthQehp+Unvy4AJYT4Qo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81pHRLTNe/UEkqeaWOjjgKTW9O/uYlC6zk4caP5X7pMfd9eT0F
+	afJ4h24o3vW828NaOFQJwGcfmpokFGPH45I6g4EykYa3nKwqKsIGKfDGIvFPheyd
+X-Gm-Gg: AZFdTZdCr7ZsPfI+RFy7a1jk0/Tit2bUlypue0z5VsR9XnVpQqY6fD4u5AxlYyVCRz3
+	9e0G4ZuuZjsBdejdns5FJIULnFauPy2/JhMRsZjkkoY9KfMEG3+jcswz15rxRESbyVAr4ERw2YV
+	WOHozE2sxZhc0naHiUbggmFS65A8F1ViFFtNowQlm9Oztzz3eF++wygdzZRua+NkUyoah+R9d6n
+	pVK/BnJ7IRgtZYFkoQDU4prEMfmZ1CJCSYC8MFh9UHjIp2dUnliTc4IxwJ4wIjlRi8D+5E7tM50
+	/EndfgKmFhfdrL+C16U1a+59JoACBP8PlP+dQPXB6oD7xig+jnR7XEPp56J8MNZ5hFWDZW8a24k
+	xPPFR5UXpsUwEhaxqT9E4mJA2HTx8ej7AkuYYstD2ZavEfm0B/NSG02StKTfaMkT8U+Fa7RB2Z9
+	5nHbAiysKb6OnQ1WlMmzZUUlhKuD5z0cnFTE0eJcd8jnasesS5AKUn2/isJ0kt7eH47Oy8Gw0H4
+	bhKnkOZg2AcAh6Kg43b1GJi75ZGSjtVAL5E1KlsOTOBd51Eb+gvlPr7CZRJgxJS4WXXcXqmgLzt
+	vZV7OToOmP0f8mZf4Y4Gn2fluHqPLFmbkHY1KdX1LApdO+xad7pu1ti+1jJcCQQE+N9e79Fo+6u
+	Y5GFrD2dAVQ+rPgnjzJIA42jR4WRGk5YaqShRYdpuC9mB1VXy9JYzzR8e5QZ5QGj1M4xaEqIzHA
+	3XUtntaflLyp1nIJ+7oI+xMx412IOy4woqdEvicNi8NoSD
+X-Received: by 2002:a05:690c:660d:b0:8b3:416:b198 with SMTP id 00721157ae682-8b75ea805f2mr7511057b3.21.1796958018932;
+        Thu, 10 Dec 2026 19:00:18 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb82eb7sm4946397b3.17.2026.12.10.19.00.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:57:55 -0800 (PST)
-From: Jia Jia <physicalmtea@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	Bobby Eshleman <bobbyeshleman@gmail.com>
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v9 3/3] vsock/virtio: amortize RX socket locking for stream packets
-Date: Fri, 11 Dec 2026 02:56:55 +0000
-Message-ID: <20261211025655.17892-4-physicalmtea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211025655.17892-1-physicalmtea@gmail.com>
-References: <20261211025655.17892-1-physicalmtea@gmail.com>
+        Thu, 10 Dec 2026 19:00:18 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Thu, 10 Dec 2026 22:00:14 -0500
+Subject: [PATCH net-next v4] net: dsa: b53: mirror CPU-bound frames to port
+ 5 when port 8 is unused
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,318 +78,244 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XNyw7CIBAF0F8xrMUA0xbryv8wLngMio+2ASSap
+ v8u1o2my5uZe+5IIgaPkexWIwmYffR9V0K1XhFzVt0JqbclE8FEwzlrqa6B6sE+6N2H0AdqwTW
+ NkUo6K0hpDQGdf87igXSYaIfPRI7fS3zoC5r0AT+/Zx9TH17zeOZz47vD+WInc8qpax0IbK2or
+ d4nvCl13VjMM5/FL9AsAVEAA63SsqolMLcA4AcAtgSgAGC3wjBkteT/wDRNbyfFLzxNAQAA
+X-Change-ID: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
+To: Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-The virtio-vsock RX worker looks up a socket and takes its lock for every
-packet. Retain the connected lookup reference and socket lock across a
-bounded run of STREAM/RW packets for one established socket.
+With port 5 as the CPU port and Broadcom tags, b53_brcm_hdr_setup() puts
+the switch in dual-IMP mode, in which frames for the CPU from the user
+ports still go to port 8: BPDUs, the IGMP/MLD copies
+b53_enable_mcast_snooping() enables, and most traffic of standalone
+ports. On an external switch whose port 8 is not connected these are
+lost, so STP never sees its peers and a loop between two user ports
+takes the host off the network.
 
-Reuse the locked socket while packets match the same flow. Finish the
-batch on a flow change, non-RW traffic, or a change to the socket state.
-A connected lookup miss falls back to the existing receive path, which
-can still find a bound socket.
+Mirror them to port 5: everything that leaves port 8, and frames to the
+bridge group address as they enter a user port, which the port 8 mirror
+does not deliver from a bridged port. Port 8 transmits with its link
+forced up at 1000 Mbps, in the disabled STP state and without flood
+receive, so that only frames for the CPU leave it, and its receiver
+stays disabled. The switch has one mirror, so tc mirror offload is
+refused. Frames to 01:80:c2:00:00:02, 03 and 0d still do not reach the
+CPU from a bridged port.
 
-Limit an uninterrupted socket-lock ownership interval to 64 packets. The
-limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
-than a protocol limit.
+This relies on port 8 transmitting with nothing attached. In MII mode
+its transmit clock comes from the other side, so an unconnected port 8
+can't send; in RGMII, and in GMII at 1000 Mbps, the switch drives it.
+The mirror is set up only on the 531x5 switches: in a switch inside a
+SoC, port 8 is wired to a SoC MAC, and the 539x, which has the same
+mode, is untested. Per their data sheets, the BCM53115 and BCM53125
+straps default to GMII, port 8 of the BCM53134 is RGMII only, and the
+BCM53128 has no second IMP port. Port 8 of the BCM53101 defaults to MII,
+so it is left out. A BCM53115 or BCM53125 board that straps port 8 to
+MII or RvMII and leaves it out of the device tree is not handled, as no
+documented register reports the straps.
 
-Beyond this limit, a larger batch would only further amortize socket
-lookup and lock/unlock operations, while virtqueue work, validation,
-tracing, skb ownership, credit update, and queueing remain per-packet. I
-therefore expect diminishing returns while the uninterrupted socket-lock
-interval continues to grow, but I have not measured larger limits yet.
+Observed on a BCM53125 board in real use, with both user ports cabled
+into the same LAN. Tested there with a host sending test frames into a
+user port: bridged, BPDUs, broadcast and flooded multicast reached the
+CPU once each and forwarding kept working; standalone, all but EAPOL to
+01:80:c2:00:00:03 did, once each. The IGMP/MLD copies were not tested,
+as the test kernel lacks b53_enable_mcast_snooping(). No selftests were
+run.
 
-Only the guest virtio RX worker is changed. The benchmark exercises the
-host-sender-to-guest-receiver direction, where this worker is on the
-receive path. I have not measured the corresponding worker and socket-lock
-overhead in vhost-vsock or vsock_loopback, and they use different worker
-and locking models. Leave those paths unchanged pending separate policy
-and validation. I plan to evaluate vhost-vsock separately as follow-up
-work.
-
-Performance:
-
-Tested on a single-stream vsock connection (one Guest receiver thread on
-CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
-accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
-
-For throughput, vsock_perf runs on the host as the
-sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
-using blocking recv(). The table uses a 64K buffer. The virtio-vsock
-IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
-payloads into a bounded, deterministic window and avoid long runs being
-skewed by host background noise or virtualization scheduling jitter,
-transfer sizes scale proportionally with the request size (64B/64M,
-256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
-recv() size and count explicit; vsock_perf's receiver uses poll()+read().
-
-End-to-end RX throughput
-(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
-
-  payload  baseline RX  series RX  throughput change (95% CI)
-           (Gbit/s)     (Gbit/s)
-  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
-  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
-  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
-  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
-  4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
-  8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
-  16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
-  64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
-
-Fixed-syscall stress test
-(receiver recv() size = sender write size; Gbit/s):
-
-  payload  baseline RX  series RX  throughput change (95% CI)
-           (Gbit/s)     (Gbit/s)
-  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
-       recv() calls (baseline/series): 1048577/1048577
-  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
-       recv() calls (baseline/series): 1048577/1048577
-  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
-       recv() calls (baseline/series): 1048577/1048577
-  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
-       recv() calls (baseline/series): 1048577/1048577
-  4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
-       recv() calls (baseline/series): 537756/525298
-  8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
-       recv() calls (baseline/series): 276505/263947
-  16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
-       recv() calls (baseline/series): 147233/132504
-  64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
-       recv() calls (baseline/series): 50990/33103
-
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
+Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- include/linux/virtio_vsock.h            |  8 +++
- net/vmw_vsock/virtio_transport.c        | 45 ++++++++++++-
- net/vmw_vsock/virtio_transport_common.c | 89 +++++++++++++++++++++++--
- 3 files changed, 135 insertions(+), 7 deletions(-)
+Tested on a BCM53125 with this patch and Florian's mirror fixes on a
+7.3-based kernel, which only lacks b53_enable_mcast_snooping(). Still
+net-next despite Fixes:, as it enables port 8 and takes the switch's
+only mirror, so tc mirror offload stops working on these boards; I can
+resend to net if preferred.
 
-diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-index f91704731057e..fff7580fc543e 100644
---- a/include/linux/virtio_vsock.h
-+++ b/include/linux/virtio_vsock.h
-@@ -282,6 +282,14 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
+Florian, Jonas: the BCM53101 data sheet documents a Strap Pin Status
+register at page 01h, 0x70, and b53 used to read that offset on the
+BCM53115, though the BCM53115 and BCM53125 data sheets list it as
+reserved. If they report IMP_MODE there, a follow-up can skip the
+mirror when port 8 is strapped to MII.
+---
+Changes in v4:
+- Exclude the BCM53101, whose port 8 defaults to MII; the message says
+  from the data sheets why port 8 transmits unattached on the other
+  531x5 switches unless strapped to MII or RvMII (Sashiko)
+- Keep port 8's receiver disabled, so a MAC wired to it but left out
+  of the DT can't send into the switch (Sashiko)
+- Retested on the BCM53125 board: bridged, frames to the bridge group
+  address, broadcast and flooded multicast reach the CPU once each and
+  02 and 03 don't; standalone, all test frames but EAPOL do; tc mirror
+  offload is refused. Frames to 0d did not get past the sender's LAN
+  this time
+- Link to v3: https://patch.msgid.link/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev
+
+Changes in v3:
+- Only on 531x5: on 5301x and 58xx, port 8 is wired to a SoC MAC even
+  when disabled in DT (Sashiko); 539x, untested, is left out
+- Add Fixes: 4227ea91e265, where the standalone traffic loss comes from
+  (Sashiko)
+- Rebased onto net-next with Florian's mirror fixes: the setup checks
+  every register write and fails b53_setup() on error, and selects the
+  destination before enabling the sources, as b53_mirror_add() does
+- Retested on the BCM53125 board on top of those fixes: frames to the
+  bridge group address reach the CPU once each, bridged and standalone,
+  and standalone all test frames but EAPOL do; tc mirroring is refused
+- Link to v2: https://patch.msgid.link/20261116-b53-bpdu-mirror-v2-1-c39ab745730f@telaak.dev
+
+Changes in v2:
+- Also mirror what the switch sends to port 8 to port 5 (Jonas's egress
+  mirror), with port 8 enabled, its link forced and in the disabled STP
+  state, on all dual-IMP chips
+- tc mirroring refused with -EOPNOTSUPP (not run on hardware: no clsact
+  in the test image)
+- Check that port 8 exists and is unused; add Fixes:
+- A CFP redirect to port 8, where the chip has a CFP, is left for a
+  follow-up
+- Link to v1: https://patch.msgid.link/20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db@telaak.dev
+---
+ drivers/net/dsa/b53/b53_common.c | 76 ++++++++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_priv.h   |  1 +
+ 2 files changed, 77 insertions(+)
+
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index ee2d27732c0c..c341f86da97a 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
+ 	struct b53_device *dev = ds->priv;
+ 	u8 reg;
  
- void virtio_transport_recv_pkt(struct virtio_transport *t,
- 			       struct sk_buff *skb, struct net *net);
++	/* Port 8 carries frames for the CPU to the mirror */
++	if (port == B53_CPU_PORT && dev->cpu_mirror)
++		return;
 +
-+/*
-+ * For length-validated STREAM/RW packets. A non-NULL *batch_sk owns a socket
-+ * lock and a connected lookup reference that the caller must release.
-+ */
-+bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-+				     struct sk_buff *skb, struct net *net,
-+				     struct sock **batch_sk);
- void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
- u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
- void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-index 4f9aa9c4c3aa5..a21579c4d2650 100644
---- a/net/vmw_vsock/virtio_transport.c
-+++ b/net/vmw_vsock/virtio_transport.c
-@@ -22,6 +22,12 @@
- #include <linux/mutex.h>
- #include <net/af_vsock.h>
+ 	/* Disable Tx/Rx for the port */
+ 	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
+ 	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
+@@ -1326,6 +1330,68 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+ }
+ EXPORT_SYMBOL(b53_setup_devlink_resources);
  
-+/*
-+ * Bound the number of packets processed while an RX worker owns a socket
-+ * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
++/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
++ * mode and still traps frames for the CPU from the user ports to port 8.
++ * Mirror them to port 5: frames to the bridge group address as they enter a
++ * user port, everything else as it leaves port 8, which needs Tx enabled and
++ * its link forced up for that, so b53_disable_port() leaves it alone.
++ * This takes the switch's only mirror.
 + */
-+#define VIRTIO_VSOCK_RX_BATCH_MAX	64
++static int b53_setup_cpu_mirror(struct dsa_switch *ds)
++{
++	struct b53_device *dev = ds->priv;
++	int ret;
 +
- static struct workqueue_struct *virtio_vsock_workqueue;
- static struct virtio_vsock __rcu *the_virtio_vsock;
- static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
-@@ -633,6 +639,9 @@ static void virtio_transport_rx_work(struct work_struct *work)
++	dev->cpu_mirror = false;
++	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
++	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
++	 */
++	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
++	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
++	    ds->num_ports <= B53_CPU_PORT ||
++	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
++	    !dsa_is_unused_port(ds, B53_CPU_PORT))
++		return 0;
++
++	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
++	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
++			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
++	if (ret)
++		return ret;
++
++	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
++			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
++			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
++	if (ret)
++		return ret;
++
++	/* Select the destination before enabling the sources */
++	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL,
++			  MIRROR_EN | B53_CPU_PORT_25);
++	if (ret)
++		return ret;
++
++	ret = b53_write48(dev, B53_MGMT_PAGE, B53_IG_MIR_MAC,
++			  ether_addr_to_u64(eth_stp_addr));
++	if (ret)
++		return ret;
++
++	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL,
++			  (MIRROR_DA << MIRROR_FILTER_SHIFT) |
++			  (dsa_user_ports(ds) & MIRROR_MASK));
++	if (ret)
++		return ret;
++
++	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
++			  BIT(B53_CPU_PORT));
++	if (ret)
++		return ret;
++
++	dev->cpu_mirror = true;
++
++	return 0;
++}
++
+ static int b53_setup(struct dsa_switch *ds)
  {
- 	struct virtio_vsock *vsock =
- 		container_of(work, struct virtio_vsock, rx_work);
-+	struct sock *batch_sk = NULL;
-+	unsigned int batch_pkts = 0;
-+	struct sock *prev_batch_sk;
- 	struct virtqueue *vq;
- 
- 	mutex_lock(&vsock->rx_lock);
-@@ -685,11 +694,45 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 			/* Force virtio-transport into global mode since it
- 			 * does not yet support local-mode namespacing.
- 			 */
--			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-+			if (hdr->op != cpu_to_le16(VIRTIO_VSOCK_OP_RW) ||
-+			    hdr->type != cpu_to_le16(VIRTIO_VSOCK_TYPE_STREAM)) {
-+				if (batch_sk) {
-+					release_sock(batch_sk);
-+					sock_put(batch_sk);
-+					batch_sk = NULL;
-+					batch_pkts = 0;
-+				}
-+
-+				virtio_transport_recv_pkt(&virtio_transport,
-+							  skb, NULL);
-+				continue;
-+			}
-+
-+			prev_batch_sk = batch_sk;
-+			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
-+							     skb, NULL,
-+							     &batch_sk)) {
-+				batch_pkts = 0;
-+				continue;
-+			}
-+
-+			if (batch_sk != prev_batch_sk)
-+				batch_pkts = 0;
-+
-+			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
-+				release_sock(batch_sk);
-+				sock_put(batch_sk);
-+				batch_sk = NULL;
-+				batch_pkts = 0;
-+			}
- 		}
- 	} while (!virtqueue_enable_cb(vq));
- 
- out:
-+	if (batch_sk) {
-+		release_sock(batch_sk);
-+		sock_put(batch_sk);
-+	}
- 	if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
- 		virtio_vsock_rx_fill(vsock);
- out_nofill:
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index bebf63115b263..8764405c07c4b 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1787,10 +1787,21 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
- 	return sk;
- }
- 
-+static bool
-+virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
-+{
-+	if (skb_set_owner_sk_safe(skb, sk))
-+		return true;
-+
-+	WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-+	return false;
-+}
-+
- /*
-- * The caller holds sk's socket lock.
-+ * The caller holds sk's socket lock. Return false if socket/source validation
-+ * rejects the packet.
-  */
--static void
-+static bool
- virtio_transport_recv_pkt_locked(struct virtio_transport *t,
- 				 struct sk_buff *skb, struct sock *sk,
- 				 struct net *net)
-@@ -1813,7 +1824,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
- 	     !vsock_check_source(vsk, &t->transport, &src))) {
- 		(void)virtio_transport_reset_no_sock(t, skb, net);
- 		kfree_skb(skb);
--		return;
-+		return false;
+ 	struct b53_device *dev = ds->priv;
+@@ -1391,6 +1457,10 @@ static int b53_setup(struct dsa_switch *ds)
+ 			b53_disable_port(ds, port);
  	}
  
- 	space_available = virtio_transport_space_update(sk, skb);
-@@ -1846,6 +1857,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
- 		kfree_skb(skb);
- 		break;
- 	}
++	ret = b53_setup_cpu_mirror(ds);
++	if (ret)
++		return ret;
 +
-+	return true;
- }
+ 	ret = b53_enable_mcast_snooping(dev);
+ 	if (ret)
+ 		return ret;
+@@ -2688,6 +2758,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
+ 	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
+ 	int ret;
  
- /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
-@@ -1892,10 +1905,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- 		goto free_pkt;
- 	}
- 
--	if (!skb_set_owner_sk_safe(skb, sk)) {
--		WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-+	if (!virtio_transport_recv_pkt_set_owner(skb, sk))
- 		goto free_pkt;
--	}
- 
- 	lock_sock(sk);
- 	virtio_transport_recv_pkt_locked(t, skb, sk, net);
-@@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- }
- EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
- 
-+bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-+				     struct sk_buff *skb, struct net *net,
-+				     struct sock **batch_sk)
-+{
-+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-+	struct sock *sk = *batch_sk;
-+	struct sockaddr_vm src, dst;
-+
-+	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-+			le32_to_cpu(hdr->src_port));
-+	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-+			le32_to_cpu(hdr->dst_port));
-+
-+	if (sk && !vsock_connected_match(vsock_sk(sk), &src, &dst, net)) {
-+		release_sock(sk);
-+		sock_put(sk);
-+		*batch_sk = NULL;
-+		sk = NULL;
++	if (dev->cpu_mirror) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "The mirror carries CPU traffic to port 5");
++		return -EOPNOTSUPP;
 +	}
 +
-+	if (!sk) {
-+		sk = vsock_find_connected_socket_net(&src, &dst, net);
-+		if (!sk)
-+			goto recv_pkt;
-+
-+		if (sk->sk_type != SOCK_STREAM) {
-+			sock_put(sk);
-+			goto recv_pkt;
-+		}
-+
-+		lock_sock(sk);
-+		*batch_sk = sk;
-+	}
-+
-+	trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
-+					dst.svm_cid, dst.svm_port,
-+					le32_to_cpu(hdr->len),
-+					le16_to_cpu(hdr->type),
-+					le16_to_cpu(hdr->op),
-+					le32_to_cpu(hdr->flags),
-+					le32_to_cpu(hdr->buf_alloc),
-+					le32_to_cpu(hdr->fwd_cnt));
-+
-+	if (!virtio_transport_recv_pkt_set_owner(skb, sk)) {
-+		kfree_skb(skb);
-+		goto release;
-+	}
-+
-+	if (!virtio_transport_recv_pkt_locked(t, skb, sk, net) ||
-+	    sk->sk_state != TCP_ESTABLISHED || sock_flag(sk, SOCK_DONE))
-+		goto release;
-+
-+	return true;
-+
-+release:
-+	release_sock(sk);
-+	sock_put(sk);
-+	*batch_sk = NULL;
-+	return false;
-+
-+recv_pkt:
-+	virtio_transport_recv_pkt(t, skb, net);
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
-+
- /* Remove skbs found in a queue that have a vsk that matches.
-  *
-  * Each skb is freed.
--- 
-2.53.0
+ 	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
+ 	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
+ 
+diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+index df00a5ae46c9..82128f52b063 100644
+--- a/drivers/net/dsa/b53/b53_priv.h
++++ b/drivers/net/dsa/b53/b53_priv.h
+@@ -173,6 +173,7 @@ struct b53_device {
+ 	/* run time configuration */
+ 	bool enable_jumbo;
+ 	unsigned int mirror_port;
++	bool cpu_mirror;
+ 
+ 	unsigned int num_vlans;
+ 	struct b53_vlan *vlans;
+
+---
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+change-id: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
