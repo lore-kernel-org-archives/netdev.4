@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982963;
-	b=1oyYr1I4LCyT69FHhLtPUdllPHKEYDLC0vVN4xP/2UlmfiV/6oAhAzQRMRLKafWQ4ecz
-	 HN6derw3Jx3nJoC8a4GsZRkOKVzTz4EVusDHYYcCTygBHm753ZblSxEvk2AvjmtWtBcQ7
-	 5N4IjDFxeS2wTT9sRChOW7qi2ql690qI6NOtI1h4W5I5E+BOKK4/Wp2I0Mm7L9DAMFL9p
-	 bjIeHQIBs20EKfGNBYOYWKz160VtcO1nLV/x9eogfo3OJ0qqpT7GXDXeO5Vl/5PJS5Jzo
-	 QVfUkG9HFkpxdMoyvs1wXnh8r6qOB3FYnBg3+gfYAiC0X3OAtC8KPWmwNeuHgOcQmsg==
+	t=1796983024;
+	b=qbL9vpjiu1XJ77C+2eYX6IDF3GLtWNaUrytxaMWo95WZZBW+iJ8L5eTJNs5XW+usoxJI
+	 DgIKFYQrEODLn/1P2brxl0nnDkKTnUCIWtvL/ozprtK+DrnYo3cTsKGJqVVgRxyrR5bCx
+	 Nwoa+xhRcoR7T1kgXJES5CdYA0mvpkUzknZwwcOVpixuBeqUcE5g5OPRVoi6BTm2SzuAn
+	 jNDGElVD4UrUzK3iPc/WC02N+1sdYym94HiNITUB27IEqYlBN+/BqqpGGEuUUPPMp4U2W
+	 IkTAFymVg0+PxCvTxpJp1kppMnWkKZDD6ZORUZofd5A6PL1/cgNAy3iMTsQ9jy1SVhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982963;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b5HOzxlCLleU29mROe/bpbPPdJAS+ihBnya565Nuo8c=;
-	b=zZJPDajzuCZix1nrc44oIwGfSB85vzC+lPGY97LANc7aB+VBar9Vn2uD0fQyX6pIqwdA
-	 yAXRsS8hAj9exWZGbM8J1IvGrnjmgSP5bG7gIdtCzsDffaHlDdONgntT+jRYSHW5g/VaK
-	 lxieKbumzt39El9uoUZKmrkH1q086E7No8zAkOK4mITyJArFipYCL4xgmxmBya4mpesv3
-	 nLEXPQr7SOuq4/b9UadGasYq5PjDukLKZGE4sVAFr1BuQ3/kw6YSVjgyxGB8R9oM63dS/
-	 s/AD9FNZFktd8euUpVK3Jo6VSByeHsue3PzdU+01jNqPBWTkn7rrBPFjI9oWn4e9ArQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983024;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3eAet7oOS0pGr6dsH5Ydd4ZA2Fsz7eIdUm7u2fcyTEM=;
+	b=ZoQaxctL0q40ywsDgCIVBxCe4HCYz7XjO6S2BG4geNq2uL8hRGxOAAZPU5Uhp7GrfYJP
+	 U+7+m4MFY87LoP2DPtdGU/eIvJzvVSaIxoT0tJWGbiPFagDmY6xw9bqYInjvawnr+4ZUP
+	 iNlc4x9UMlNvbCrnnENyvfW2pxUPuS6q+Nhxz+rh8qClVV8AmUH10sPwWVKQU0lPX+1Y/
+	 1EznETboue6anzMKpXB1a8/CiEmRmNQy2f3lJuOaxAQMp6odM3yFkNUDNHD5KSNyBNeMt
+	 sA9DUJUeqRTkb9MDIR7sj+uzPH6F0Sz/g7eKZo8pKWhsg7qH9LKVbVRyx78MrwanM7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZOtqXxNG;
-	arc=none smtp.remote-ip=91.218.175.102
-Received: from mta0.migadu.com (out-102.mta0.migadu.com [91.218.175.102])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwk6F72s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389E6606A680
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 389E6606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B8D606A687;
+	Fri, 11 Dec 2026 09:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZOtqXxNG
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=l1ol25RVg/cra8/YYJdLBvAf0HIMztZYLMxw2T1CZcg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796982960; v=1; x=1797587760;
- b=ZOtqXxNG3J4aIZfsUyOt7lCkr2mjVuYRNT4LW083kFf3pvX+a4C9CrazBc3XZg/Y/OqlmvCo
- LMCnReFY4y2qNHpRi3J2RgM0IooWm9U8GMNR7M7JCRANvqzeyFkLE6TmPDPDt4xeI7qvKdd4oAo
- LUo6gknQsnzG5MyPE73IMmpw=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 9c7a11d681982eab;
-	Fri, 11 Dec 2026 09:55:59 +0000
-X-Mizu-Trace-ID: 9c7a11d681982eab
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 17:55:52 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Ren Wei <weir@nebusec.ai>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	vega@nebusec.ai, x24n8t@gmail.com
-Subject: Re: [PATCH net 1/1] ipv6: validate prefix lengths in
- rtm_to_fib6_config()
-Message-ID: <axvIqEEEm_8ypE2b@fedora>
-References: <cover.1796818005.git.x24n8t@gmail.com>
- <8468be3cf8e303e39beda19b0f35e43aa40c8747.1796818005.git.x24n8t@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwk6F72s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F93D1F0092B;
+	Fri, 11 Dec 2026 09:57:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983024;
+	bh=3eAet7oOS0pGr6dsH5Ydd4ZA2Fsz7eIdUm7u2fcyTEM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Bwk6F72sAxcmmui/eCmXRMY62BVwA5yWsAWTo5vT4cL1ag/bUc0zUud3d3LSAfqXI
+	 aCI1OjIOlF7MvuGqcLEnDwRcOIaMneP3vwlK26dd0p5VKkkV6kqcXkKGYZoL+jr72+
+	 bpCww4nF5CGjPfFonMK6mkYNKCnoNoOqFy/dol82lVFW5CFz0EeqzRBpX4izNqd9f4
+	 AjOgPPb73eDvnmijYUus/Hm/dt2Jt94FLAIvEsnIOF9uHtSVteVzOogJJEnnLuUwYi
+	 1hcTSFg4tJtGHEXmQ6CKx+86NCbCZuniaRgxxM+HnOswPOg38ZyvAR/1Fa+MWsgF9A
+	 O6tFsfLou8R3w==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
+ <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
+ "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only
+ memory providers
+In-Reply-To: <dac74101-03f4-4469-a84e-0c2320e624c4@nvidia.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-12-bjorn@kernel.org>
+ <dac74101-03f4-4469-a84e-0c2320e624c4@nvidia.com>
+Date: Fri, 11 Dec 2026 10:57:01 +0100
+Message-ID: <87bj6sp2c2.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,61 +83,166 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8468be3cf8e303e39beda19b0f35e43aa40c8747.1796818005.git.x24n8t@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 11:46:10AM +0800, Ren Wei wrote:
-> From: Zixuan Wang <x24n8t@gmail.com>
-> 
-> rtm_to_fib6_config() computes plen as (rtm->rtm_dst_len + 7) >> 3 and
-> (rtm->rtm_src_len + 7) >> 3 before validating prefix lengths. Because
-> rtm_ipv6_policy does not cap RTA_DST or RTA_SRC, an attacker-controlled
-> prefix length > 128 causes nla_memcpy() into the 16-byte struct
-> in6_addr fields (fc_dst and fc_src) to copy up to 32 bytes, triggering
-> a stack out-of-bounds write into adjacent fields of struct fib6_config.
-> In particular, rtm_src_len > 128 overwrites from fc_src into fc_prefsrc
-> regardless of whether CONFIG_IPV6_SUBTREES is enabled.
-> 
-> In addition, inet6_rtm_delroute() does not invoke
-> fib6_config_validate() at all. Reject rtm_dst_len > 128 and
-> rtm_src_len > 128 in rtm_to_fib6_config() before copying RTA_DST and
-> RTA_SRC. With this check in place, RTM_DELROUTE with a prefix length
-> over 128 returns -EINVAL early instead of -ESRCH, matching IPv4
-> rtm_to_fib_config().
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Reported-by: Vega <vega@nebusec.ai>
-> Signed-off-by: Zixuan Wang <x24n8t@gmail.com>
-> Signed-off-by: Ren Wei <weir@nebusec.ai>
-> ---
->  net/ipv6/route.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 824f73ef4525..33c02519e77f 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -5233,6 +5233,16 @@ static int rtm_to_fib6_config(struct sk_buff *skb, struct nlmsghdr *nlh,
->  		goto errout;
->  	}
->  
-> +	if (rtm->rtm_dst_len > 128) {
-> +		NL_SET_ERR_MSG(extack, "Invalid prefix length");
-> +		goto errout;
-> +	}
-> +
-> +	if (rtm->rtm_src_len > 128) {
-> +		NL_SET_ERR_MSG(extack, "Invalid source address length");
-> +		goto errout;
-> +	}
-> +
->  	*cfg = (struct fib6_config){
->  		.fc_table = rtm->rtm_table,
->  		.fc_dst_len = rtm->rtm_dst_len,
-> -- 
-> 2.56.1
-> 
+Dragos!
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Dragos Tatulea <dtatulea@nvidia.com> writes:
+
+> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
+>> mlx5 still refuses queue restarts with an XDP program, and its page
+>> pools take no provider next to XDP.
+>>=20
+>> Let striding RQs with a program take XDP-only providers, and accept
+>> queue restarts with one, as other providers refuse XDP. Binds on the
+>> cyclic RQ fail, as it would spin on a short FILL ring.
+>>=20
+>> While a queue has such a provider, refuse with -EBUSY:
+>> - a switch to the cyclic RQ;
+>> - PTP RX, TX port timestamps and HTB offload, as queue restarts clone
+>>   no channel under them, so unbind would fail and binds fail with
+>>   -EOPNOTSUPP;
+>> - growing the RQs of a device that is down, which would fail the next
+>>   open.
+>>=20
+>> A devlink eswitch mode change bypasses these checks, leaving the queue
+>> on system pages that the socket drops.
+>>=20
+>> At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
+>> nonlinear RQ puts every byte in fragments, so its head reaches the
+>> socket only with metadata. A bind or unbind pauses all channels
+>> briefly.
+>>=20
+>> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+>> ---
+>>=20
+>> Notes (v2changes):
+>>     Changes in v2:
+>>     - Move the skip of the wait for posted WQEs to patch 10, and use the
+>>       net/mlx5e prefix.
+>>     - Let only striding RQs take XDP-only providers. The cyclic RQ posts
+>>       whole bulks only, and would spin on a short FILL ring (Sashiko).
+>>     - Refuse a switch from the striding RQ to the cyclic one, PTP RX, TX
+>>       port timestamps and HTB offload while a queue has such a provider,
+>>       and growing the RQs while the device is down (Sashiko).
+>>     - The message covers the nonlinear RQ and its empty heads (Sashiko),
+>>       and says what users see.
+>>=20
+>>  .../net/ethernet/mellanox/mlx5/core/en_main.c | 62 ++++++++++++++++++-
+>>  .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 10 +--
+>>  2 files changed, 64 insertions(+), 8 deletions(-)
+>>=20
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers=
+/net/ethernet/mellanox/mlx5/core/en_main.c
+>> index a76ba297c9a9..74a2ae37a587 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+>> @@ -1012,6 +1012,13 @@ static int mlx5e_alloc_rq(struct mlx5e_params *pa=
+rams,
+>>=20=20
+>>  		pp_params.order     =3D pool_order;
+>>  		pp_params.flags     =3D PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV;
+>> +		/* Trap and PTP RQs use queue 0 too, without a program. A
+>> +		 * cyclic RQ posts whole bulks only, and would spin in NAPI
+>> +		 * on a short FILL ring.
+>> +		 */
+>> +		if (params->xdp_prog &&
+>> +		    rq->wq_type =3D=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ)
+>> +			pp_params.flags |=3D PP_FLAG_ALLOW_XDP_ONLY_NETMEM;
+>>  		pp_params.pool_size =3D pool_size;
+>>  		pp_params.nid       =3D node;
+>>  		pp_params.dev       =3D rq->pdev;
+>> @@ -3609,6 +3616,46 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *p=
+riv,
+>>  	bool old_first;
+>>  	int err;
+>>=20=20
+>> +	/* An XDP-only memory provider takes a striding RQ, and the socket
+>> +	 * that installed it would lose its queue without a word, also when
+>> +	 * the device opens later
+>> +	 */
+>> +	if (priv->channels.params.rq_wq_type =3D=3D
+>> +	    MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
+>> +	    params->rq_wq_type !=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
+>> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
+>> +		netdev_warn(priv->netdev,
+>> +			    "Cannot leave the striding RQ while a queue has an XDP-only memo=
+ry provider\n");
+>> +		return -EBUSY;
+>> +	}
+>> +
+> This belongs in set_pflag_rx_striding_rq(). It will also be simpler
+> there.
+>
+>> +	/* mlx5e_queue_mem_alloc() clones no channel while PTP is on, so the
+>> +	 * provider of any queue could not go: its unbind restarts the queue
+>> +	 */
+>> +	if (((params->ptp_rx && !priv->channels.params.ptp_rx) ||
+>> +	     (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_TX_PORT_TS) &&
+>> +	      !MLX5E_GET_PFLAG(&priv->channels.params,
+>> +			       MLX5E_PFLAG_TX_PORT_TS))) &&
+>> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
+>> +		netdev_warn(priv->netdev,
+>> +			    "Cannot turn on PTP while a queue has an XDP-only memory provide=
+r\n");
+>> +		return -EBUSY;
+>> +	}
+>> +
+> Do check in callers. Note that turning CQE compression on can also turn
+> on ptp_rx.
+>
+>
+>> +	/* Closed channels open no RQ that would let the provider check a
+>> +	 * larger page pool, so the device would fail to open later
+>> +	 */
+>> +	if (!test_bit(MLX5E_STATE_OPENED, &priv->state) &&
+>> +	    params->rq_wq_type =3D=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
+>> +	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, params, NULL) >
+>> +	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, &priv->channels.params,
+>> +					NULL) &&
+>> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
+>> +		netdev_warn(priv->netdev,
+>> +			    "Cannot grow the RQs while the device is down and a queue has an=
+ XDP-only memory provider\n");
+>> +		return -EBUSY;
+>> +	}
+>> +
+> I'd just block ringparam changes mlx5e_ethtool_set_ringparam(). Could it
+> even be pushed to core?
+>
+>>  	reset &=3D test_bit(MLX5E_STATE_OPENED, &priv->state);
+>>  	if (!reset)
+>>  		return mlx5e_switch_priv_params(priv, params, preactivate, context);
+>> @@ -4166,11 +4213,21 @@ static int mlx5e_setup_tc(struct net_device *dev=
+, enum tc_setup_type type,
+>>  		err =3D mlx5e_setup_tc_mqprio(priv, type_data);
+>>  		mutex_unlock(&priv->state_lock);
+>>  		return err;
+>> -	case TC_SETUP_QDISC_HTB:
+>> +	case TC_SETUP_QDISC_HTB: {
+>> +		struct tc_htb_qopt_offload *htb_qopt =3D type_data;
+>> +
+>> +		/* As for PTP, see mlx5e_safe_switch_params() */
+>> +		if (htb_qopt->command =3D=3D TC_HTB_CREATE &&
+>> +		    mlx5e_has_xdp_only_mp(priv, dev->real_num_rx_queues)) {
+>> +			NL_SET_ERR_MSG_MOD(htb_qopt->extack,
+>> +					   "Cannot offload HTB while a queue has an XDP-only memory provid=
+er");
+>> +			return -EBUSY;
+>> +		}
+> Should be in mlx5e_htb_setup_tc() in the case TC_HTB_CREATE. This way it
+> is also locked properly.
+>
+> It would also be nice to have the `if (mlx5e_has_xdp_only_mp())
+> netdev_warn/NL_SET_ERR` wrapped in a function.
+>
+> My LLM suggests to use dev_get_min_mp_channel_count() (not yet exported)
+> instead of mlx5e_has_xdp_only_mp() because this applies to all queues
+> with memory providers.
+
+Thank you for all the input! I will try to address all of them in the
+next version!
+
+
+Bj=C3=B6rn
