@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016885;
-	b=O6kcl1iTT8CzvgobJa949bhLGn2cK2T0wQ/EVSuWkERZ54eWjlDG4ijogCR8bBH+Gcxz
-	 53aB0R9VOmmp3qH6Lpu+M/dKUD+0O/Z6VCUxF1BJZnvnpwbhxFdXnkxxoWXmzMEB4/SGM
-	 yYkntqYq9+b+CiUilDr53r8PQmMNSIPHqYUZ3IOgOci5PZgACM993nKXka56lHAs7duJK
-	 10YImM3YaMq14R1Pi43TGCT4SA4v4E8q7f7usEL5fkLuMCCPzZHRiHUrH7oXdexJBPv6J
-	 LUmUKBSCCaNRnV8ntvXNx/D7d+ty13fDx6Gl9Gsv9R80N/QbijZqGbN+QItvzVH1XPA==
+	t=1797016886;
+	b=a2lG4hevaRGREQuQy9UbZ3Gl5c32hnTC/kzei/jISkiwPIyfV2UXe4M7EcgRgPotc4S4
+	 CbTdwSZt/C/F674TcGVUL5TW5T6ghzolSmZXt7yaJgd/F2QRZx6HzU46+8NBvSoz/6/17
+	 TgM3SC7aq7ITHSPSwsKPrlDuj34A+kc6ORBHEcQbZCaGMpfJpiBOdL5oGmscNuLLfyCAy
+	 dAOWnpFn5PAI6NsU/zsfXch7BydkaYCeaGelWrinfdzasR5CpE0jdpyS1WpM/xwFYs9jG
+	 2QTkRmvhyneBq56XtRexu1TlGq2hTyyzCEgMLiw92F1sJ342mMeO9qFD/Gv9hiGyf9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016886;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=LCi80ksLAqGRE5W5H8HOk1WIPY47uHUWaRUraMSqFFQ=;
-	b=Az53KxSbpytL/uLLTSXAU1jXBpqdKK3P3UcxcTiwvr41gGThKgGlsGODI/wSCvFE5/+9
-	 DlUOJsUT5eUNvFWuVFvsLy5IvjxHL8DJ7VbgD/godPWsL5lMQQVIUJHYz1Mcq9h6TXf8Z
-	 Iri4ESv0zCxVqL+6jpI6KDWeIP+hzx8BTOoqDL+zdY9QF1Ftlykl64raeXVGyxb4sGS2o
-	 dkvz34lBkSwIOy0TMb5xUPAmTNm/fVU/RgpCASv/QeIrDGEtisEQHBodLwy75G2qYbvTG
-	 JKbLXu/Alt5NdYrjsyiKkfH1y5472OcCEmus4N68WmNt7GMRPraz0z3qN2kgyl4KFqQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2KsRbNGxv78WfDhaiL+JvrsCY1C5EvBe9A0gGnHXy/w=;
+	b=j/9KGGC72zIewlg5syzCTBVwDhtpNuJG0jh6Od6BBGX50wOk219wrnJLn7XjI0l/vQEf
+	 6ijgnBILZJnH5Z9wyhBxstwjwowNzQawXBlv0YPb5X417LK6Zgk51DvW1vHLtSDuajDoo
+	 eanbxI591jXyKTPPINvu7E6vN3NRhnCagutZvC+ZhvgvePKEOkgEBDq4z+evgaUD3dZSZ
+	 Ns8xz/4WdZv7iMd0gVUTV2Tl1kJ3UM/JIrhSzCPAMCninM+ENZQw8PDNRkiNessvN7+tq
+	 fd15qbV/URbGAiBBCvcRMsvkDz93hsRyArA7S5hK90SFYDvqw+bdxl6CsL+qMa2IU3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=janestreet.com;
 	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=R0JcVhwK;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=aQf+8HMi;
 	arc=none smtp.remote-ip=64.215.233.18
 Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB21606A31D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB21606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F24C606A685
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F24C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=R0JcVhwK
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=aQf+8HMi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1797016877;
-  bh=LCi80ksLAqGRE5W5H8HOk1WIPY47uHUWaRUraMSqFFQ=;
-  h=From:To:Cc:Subject:Date;
-  b=R0JcVhwKfB9gE/KfchuBEcLpVarKYcABdq1WgOijPgUYCXWeFuZfvctSLa7dC84Y5
-  pG+qncHQ28lsIYX6KJWAe51yTQgLfnw4i6Jii7QJfEdQZeoL7VkBzjWaNyBkYDRzx5
-  ap1XHmm+IWT+LFkCy4ZB1SFKwJlXBd7wDFAY7rjdeuSdqMAAP95Nd/kdNFBQdqitJy
-  9sM+NUqEsrUU5+eARIkSzsVdxHB/gBAIzv3zyHgt43l87JgsM1wMSKOrbH4JR/ipMJ
-  bOwonZ/Tzc8/TXZcM+L5eqz4OD2l/QnCxAAFlrh6zUaJl//oHnsz4v/ZjBhnJ17rzw
-  dOUInVtgQqqfw==
+  s=waixah; t=1797016884;
+  bh=2KsRbNGxv78WfDhaiL+JvrsCY1C5EvBe9A0gGnHXy/w=;
+  h=From:To:Cc:Subject:Date:In-Reply-To:References;
+  b=aQf+8HMiRe48oFHlRQNFg/9XRVJ/97aBUrDH3hUUdj2IMzkbTSsfpShCdazvSoRvD
+  Km+oCsk9b5NyZAQGj98blwu7ucTDWJUv7NXWMx3N46jN8r3tVBpflT42yY85FGKLFh
+  53Xh2YjxsuhwwnsOqwHB9a9DsuLQzrSuwtGsWZtTEcP2VtpSxF50CzpPNwD4muBaJU
+  kGWoMXc3qoK/wpOsNrYjo712jJrDrjXPm/an1Bv7LWwVqtBwmSuK1yMxQWqOf0bx9r
+  F8TdZUeD9hRnxe9BzxAlNFjhc03jAsDUEEWPXYW2WU5Mh2XQnwuYwFo06uMpqVpROA
+  wi/I1e+yXGeLg==
 From: Eric Hagberg <ehagberg@janestreet.com>
 To: "David S. Miller" <davem@davemloft.net>,
  	Eric Dumazet <edumazet@kernel.org>,
@@ -56,10 +57,12 @@ Cc: Simon Horman <horms@kernel.org>,
  	stable@vger.kernel.org,
  	James Hageman <jhageman@janestreet.com>,
  	Eric Hagberg <ehagberg@janestreet.com>
-Subject: [PATCH net 0/2] igmp, mld: do not send empty MODE_IS_INCLUDE records
-Date: Fri, 11 Dec 2026 14:21:01 -0500
-Message-ID: <20261211192103.207547-1-ehagberg@janestreet.com>
+Subject: [PATCH net 2/2] ipv6: mcast: do not send empty MODE_IS_INCLUDE records
+Date: Fri, 11 Dec 2026 14:21:03 -0500
+Message-ID: <20261211192103.207547-3-ehagberg@janestreet.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261211192103.207547-1-ehagberg@janestreet.com>
+References: <20261211192103.207547-1-ehagberg@janestreet.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,54 +74,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Linux can answer a Group-and-Source-Specific Query with a
-MODE_IS_INCLUDE record that has no sources. RFC 3376 section 5.2 and
-RFC 3810 section 6.3 say that no response is sent in that case.
+MLDv2 has the same problem that the previous patch fixes for IGMPv3.
 
-It happens when a socket drops the queried source while the response
-is pending. The other sources of the group are not marked for the
-response, so add_grec() finds nothing to report, but it still emits the
-record header.
+RFC 3810 section 6.3 says, about the reply to a Multicast Address and
+Source Specific Query:
 
-A querier that follows the RFCs ignores such a record. Some snooping
-switches do not. We found the IGMP case on a network where several
-hosts drop the same source of an SSM group within about a second of
-each other. After the empty record the switch (Arista EOS 4.35.4M)
-stopped forwarding the other sources of the group to the host until
-the next General Query. The MLD code has the same logic. I found that
-by reading it, and it has not been seen on a real network.
+   If the resulting Current State Record has an empty set of source
+   addresses, then no response is sent.
 
-Patch 1 fixes IGMPv3 and patch 2 fixes MLDv2.
+and section 5.2.12 says:
 
-Testing:
+   A MODE_IS_INCLUDE Record is never sent with an empty source list.
 
- - Patch 1 on 6.12.117, on hosts behind that switch: 0 of 76 staggered
-   leaves lost traffic on two patched hosts, against 8 of 38 on an
-   unpatched host that ran next to them.
+add_grec() emits a bare record header when no source qualifies
+(stotal == 0), for both query response types. Commit 5ab4a6c81eb3
+("[IPV6] mcast: Fix multiple issues in MLDv2 reports.") added this for
+a source list that is not empty but has no source to report. That is
+right for the other record types, but not for MODE_IS_INCLUDE: the
+host sends it with zero sources when the queried source is dropped
+while the response is pending:
 
- - Both patches on 7.3.7 (UML), with a veth pair and a Python script
-   that plays the querier with raw sockets. It sends Q(G, {S2}), drops
-   (S2, G) on the host while the response is pending, and then sends a
-   General Query. Without the patches the host answers the first query
-   with IS_IN(G, {}), for IGMPv3 and for MLDv2. With them it sends
-   nothing, and it answers the General Query with IS_IN(G, {S1}).
+  1. A socket has joined (S1, G) and (S2, G).
+  2. The querier sends Q(G, {S2}).
+  3. mld_marksources() marks S2 (sf_gsresp) and sets MAF_GSQUERY, and
+     the delayed work of the group is scheduled.
+  4. Before the work runs the socket leaves (S2, G). S2 is removed
+     from pmc->mca_sources but MAF_GSQUERY stays set.
+  5. mld_mca_work() runs. is_in() rejects S1 because it is not marked,
+     so stotal is 0 and IS_IN(G, {}) is sent.
 
-The script needs only python3 and iproute2. I can send it as a selftest
-for net-next if that is useful.
+A querier that follows RFC 3810 section 7.4.1 adds nothing for an
+IS_IN record with no sources, but an MLD snooping switch that reads it
+as "no sources wanted" can stop forwarding the other sources of the
+group to the host.
 
-Disclosure: the patches, the changelogs and the test script were
-written with an AI coding assistant, which also made the 7.3.7 UML
-runs. James Hageman ran the 6.12.117 test on real hardware. I have
-reviewed the code and the changelogs.
+Skip the record header whenever the type is MODE_IS_INCLUDE and there
+is no source to report. MAF_GSQUERY is still cleared, so later queries
+are answered in full. Empty MODE_IS_EXCLUDE, CHANGE_TO_INCLUDE and
+CHANGE_TO_EXCLUDE records are valid and are still sent.
 
-Eric Hagberg (2):
-  ipv4: igmp: do not send empty MODE_IS_INCLUDE records
-  ipv6: mcast: do not send empty MODE_IS_INCLUDE records
+This was found by reading the MLD code after the IGMP bug was seen on
+a real network. It has not been seen on a real network itself. It was
+triggered and the fix was tested on 7.3.7 (UML) with a veth pair and a
+script that injects the queries. Without the patch the host answers
+the raced query with IS_IN(G, {}). With the patch it sends nothing,
+and it still answers the next General Query with IS_IN(G, {S1}).
 
- net/ipv4/igmp.c  | 3 ++-
+Fixes: 5ab4a6c81eb3 ("[IPV6] mcast: Fix multiple issues in MLDv2 reports.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
+---
  net/ipv6/mcast.c | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
+diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
+index bce7287ae709..4e86bfb51202 100644
+--- a/net/ipv6/mcast.c
++++ b/net/ipv6/mcast.c
+@@ -2057,7 +2057,8 @@ static struct sk_buff *add_grec(struct sk_buff *skb, struct ifmcaddr6 *pmc,
+ 		if (type == MLD2_ALLOW_NEW_SOURCES ||
+ 		    type == MLD2_BLOCK_OLD_SOURCES)
+ 			return skb;
+-		if (pmc->mca_crcount || isquery || crsend) {
++		if (type != MLD2_MODE_IS_INCLUDE &&
++		    (pmc->mca_crcount || isquery || crsend)) {
+ 			/* make sure we have room for group header */
+ 			if (skb && AVAILABLE(skb) < sizeof(struct mld2_grec)) {
+ 				mld_sendpack(skb);
 -- 
 2.43.7
 
