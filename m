@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020655;
-	b=12nmBu3T3oSpJvv8EMWW98pCe1mFeguwh/YGEXoQ8Ggj1AarrzBztzsBnTYSvsbNqNE+
-	 2AtyLZZ7DBE32OYAvbR+ZpZhGI5G6pPQLekYmduNE5/baZJ5T3qXLNq/p1Ujt9qjbNmnI
-	 nHa6DMViZBZinkwJS+lPZIcAW2Y8Ay5/zpdb/qq2wEKmXw6FmfWBxS35VZsIKuJkIYYjN
-	 1XxC2mkdA6HYfkAMrQXXtfm6SGkpdh2P+YkF5PkaJixUM+rYVNiPE8RLtdxXTazY9MSGh
-	 FEDGHTrUtudebBIrCqDb3ADl/z28AiUiCTvBLIGuzBiaSgcy1vwib7Ar8uGCeE8sVUw==
+	t=1797020995;
+	b=gcp7IpGqWanzxdo/IBMhhoT6dzfliM1CuXlViKQpRVe+IZtDj139i5XRtQmLCGq/5T0R
+	 7ZyjDccMTFO3SMinR7FTUzdnoyj6CN8FfNziTjigGyXrGhVisBgLed/z/0yYH3fHwc94f
+	 6ydCtTjkQA/c8DpKoehhTHLF1R4lRrjtaPlWqPeNr3e+S+1AKZ1yYaAQ4Ara2c6HOqVoe
+	 /rViK78zWiil32u4jXuzFBHJoU+gcZNIvUugLjxndYXBPUU4y6fpreVvLw7GrWsfur/8h
+	 v+vpunGFgJKmcMNJYZCR/edgwgaJbMQfkON78ZU/1TyAAV/TaRvKCP+TgS5BeE8z1uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020655;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020995;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Zx4Yukzo+mrzG+WWsgD5xdj7/i0/onwpCfS8wrORI8Q=;
-	b=1qgqJMo0WWB8j1OYg/vEjBnwlSDKrCUG9RYaHlSqAnP4cvm9t7Q3SvzQjcFJMmNRhLlr
-	 YZEizAmrSRhmcHKUSU3miZ/1nXwP5jgQmrcgZ0RspWwV6/yFv6XM0DSgWJj87jr5xvZ13
-	 jdEs1OYbo+LMc2u3JxOZzp30brxzQd0uqBpWPRap1C6fbrvyKZB44YqF7Si0ps/kKHZSM
-	 zqJz1kgTm9ZKD6ueqgoIJv/gpDC26qdwj2HKxzBxuDjJk4K6tVz7oiRlre07DOAvZ1Ste
-	 OLx5KoCFjKLD3RtIUTQYLbI7XYsfKifOt4npQvpOMlT900vCmMnKQ4mgvz2kcIURMZQ==
+	bh=yCe5K41nxIYmEawgjv7IZPt4ypeM1CmGfN27nPZe3FU=;
+	b=G8aNMfHL6UPN/WD0/VwhGTuRfSLLbqwfhhtAz9jwOQbVmIdQL6uF5zNW8+4Tyv3dfFpC
+	 2tK0mj3a23TqAmmkjfqzK7b25zyaxfx+3nqq/eNRYnmzuBeHPyNUxO3xOBhjfzCWOWJPg
+	 mqHSV2ARCSfBONBRxiaTL3raecngb1WMExjsHdDNrN9yJ7lyXQJ51nkDvypv1acXsjzpK
+	 KRap2NMgdtA/y5ik25r8m249w62lU1UW9v75F4Tuxmo8X7wBdx+V3xe0qwBIYrwGLxO/l
+	 d8K8JumJJvJPzhw+iQQP3sxFh3H047h5q7xBWGZq9Awddo7dQ90tckxCkRDSfU0UjLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sz36OYD3;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kohiblock.com;
+	spf=pass smtp.mailfrom=kohiblock.com;
+	dkim=pass header.d=kohiblock.com header.i=@kohiblock.com header.a=rsa-sha256 header.s=protonmail3 header.b=OhKerR8h;
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD3F606A692
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 20:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD3F606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAE0606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 20:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAE0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kohiblock.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kohiblock.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sz36OYD3
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so568044a91.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:24:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797020654; x=1797625454; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zx4Yukzo+mrzG+WWsgD5xdj7/i0/onwpCfS8wrORI8Q=;
-        b=sz36OYD3jJid0pMcfWhdvtnP+EXPU2ME4m71aA3QK/TLq49/4GxvfPOF9DviTbrJsx
-         YSptDyF6qkkUCxc1O1WGfpoL6AGarkpxJvB8LBwui0s6LNnJzSab5sJKYyg1hsCgY7Dz
-         R2+h7ymVOf7aY+okIJvQQRKbsZpVqF6aZmSaDXoR8zU1NdUnLAABPNHVLikSUYSFF3j9
-         nmlZ2x0r2J0z+oiu7aujZTW/Zl8N3QD34wN5mK4QpIOftmJubJnT8LY4BmArtMKh5+yp
-         gldaMw+dkY8fTgS55DQlt4wirfzAetOLVeVdUkM+7RbiduLY6bf/IDVLMpelQW8fw7oG
-         ftQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020654; x=1797625454;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zx4Yukzo+mrzG+WWsgD5xdj7/i0/onwpCfS8wrORI8Q=;
-        b=BaGd+G8JFZKO+k36P1OAoDNuMYW1ce7BUYMJdc2xu61IizgL/D6NmPdd+xz5Da4q62
-         fPIYEnUui+8eIqxlFgs/avLgWR6laK0OpO3MRs+7zHWztej2701S359bgGp96b1FRTFL
-         tCook7hlRUP4sF/cNgVQTcAksUEVkUSpDFdG+Xxey3FEPa27rbH26vYwCHCPWcUEdTph
-         YFyrAOLF3CM43F0yHtGXh1dx9ush4f9CCQw6uiZJ6krZEL0OhHt6ZfezJltnd8JCnLlf
-         JU4tYYK702C9xS+SBpLwHGvHUQFt8duOa9x7b4JkiQwbBBHqWkKpo+uIiphOxcUNodgX
-         uehg==
-X-Gm-Message-State: AB4q+uFR4T3B5lWF8UFQUdz3Zx2uJJBzQcWxIYgzazz63Yu+xqYS+Q58
-	py8GE7z4TVqPzwjJJn6Nv/BnO6D3n54RQOCnwfy9DXA3eEzpelweVQmEz69m0A==
-X-Gm-Gg: AZFdTZcRHmrHixjWJyR6XkVw8W4t6DArG7qNdHswbRqUyzAnn+14ivyMlnCK+fLU177
-	raLLzNdL2bAQEA7O6JgsUbsIlbjdSnsuOK8k+rOGUWJ0KvTN0+VEfwW6iHDLnd+YjbbFGKZgXzh
-	7G+FrSXWe7eRXpyQnZpmD4s3+AVAYx5Pu9N/HJTZuxYyQM8tWkvJgobkgkzAfEXsnK0W6oCKdqJ
-	LFI4r1sJ5/IP3c60f8vTLPbBkjohQgOj4KzQfEknVOg1wug1R1VSVPESn9X1YKe+6fB/WcpXbV7
-	ceO1x6j14dJigLhduCW9JYe/jYcGYNM8YepVugNOA6gpzwWXC983HosIkJFCHPetKZKit8nhKP0
-	02C50F+XhraatvLh/3YICL1ONipIe4nigSa7tlVdF7zGl56Fii92dSLwplCjj2hfne4FW+c2YE2
-	9bRYl9Y5DeR4sA+uTI1K7t5MlXhGBiX0xfd6gqr40ejMxC5IzUXCrvFne0VdzmwKfxZtlsijQoV
-	q7DMO3BgD0P8KXHPBAOmsNSauu2sUXhT5KxayYspPONnb2yr95IlP0CXdKU0gj4gkj3myVqIjQa
-	CLMdeIiXO/J0eu3MRCMF+47ewUQcaEFoxH2MUpNNlctOvj0Ll1c/ClCP
-X-Received: by 2002:a17:90b:35cc:b0:3ac:8446:c1a5 with SMTP id 98e67ed59e1d1-3b8ba85a7a1mr2707954a91.48.1797020654098;
-        Fri, 11 Dec 2026 12:24:14 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm5059287a91.12.2026.12.11.12.24.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 12:24:13 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v8 2/2] net: dsa: motorcomm: Add limited ACL flow statistics support
-Date: Sat, 12 Dec 2026 04:24:00 +0800
-Message-ID: <20261211202402.1381466-3-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211202402.1381466-1-mmyangfl@gmail.com>
-References: <20261211202402.1381466-1-mmyangfl@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kohiblock.com header.i=@kohiblock.com header.a=rsa-sha256 header.s=protonmail3 header.b=OhKerR8h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kohiblock.com;
+	s=protonmail3; t=1797020990; x=1797280190;
+	bh=yCe5K41nxIYmEawgjv7IZPt4ypeM1CmGfN27nPZe3FU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=OhKerR8hn9ISt7gi1RW8ejBRGokh6k4G80fsrNI/DxrrHobF+P5+uXe8G12wkqNTY
+	 MH5Z12L1AjtsrgmOLVMXNfmSv2rDmiU2geiBFeF0VjhUSPirR9ypemzQNuP7tazDS0
+	 joa1S6gFdkMo1J5nWiieEst6OM+yQVbjrxTXdglpaS+HVa09K3yNAk6CnN1VJ2p0Rl
+	 x9MYl+854BTAWQO7h7Rffs9ihwJ7v2Pjd40q1Vzp4XEdK/EFgGKNSIc61s5NX7G/nm
+	 Iiqs3dCa9MfgxfhawzqPlUBcRCVo0lzqDre6Ug5gnsef/DNv3VSOwCqo3ApDaNSycM
+	 ZE1UYr7GUlzkA==
+Date: Fri, 11 Dec 2026 20:29:47 +0000
+To: Sukhdeep Singh <sukhdeeps@marvell.com>
+From: =?utf-8?Q?Timoth=C3=A9e_Girard?= <contact@kohiblock.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, Tim Richardson <tim@growthpath.com.au>, netdev@vger.kernel.org
+Subject: atlantic: receive dies after RX buffer allocation failures
+Message-ID: <atlantic-rx-report.1796871468.contact@kohiblock.com>
+Feedback-ID: 100603121:user:proton
+X-Pm-Message-ID: 3dccf953e282d5aba3b40f12b6001b0bebd1d790
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,377 +61,137 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The hardware supports flow statistics, which can be used to implement
-.cls_flower_stats(). However, the number of flow counters is limited,
-and a hardware counter only counts the frames forwarded by the rule.
-Assign a counter when feasible, and reject skip_sw rules whose stats
-configuration cannot be satisfied.
+Hello,
 
-A non-skip_sw rule is never refused because of its hw_stats: software
-cannot be stopped from installing such rule, even by returning an error
-code, and traffic would never have a chance of reaching CPU unless
-captured in hardware. Nor will it get a counter: software counts frames
-for this rule, a hardware counter would double-count them. Even all
-frames are redirected within hardware, they may become trapped on rule
-refreshing (introduced later).
+On an AQC100, receive died twice in three days while memory was
+exhausted, on Arch Linux's 7.3.6 and 7.3.7 kernels (same atlantic
+srcversion): the IOMMU logged IO_PAGE_FAULTs for the NIC, then the
+interface received nothing more (DHCP got no lease), with TX still
+working (netconsole kept reaching another host), until reboot.
 
-The counter supports byte and packet modes, but the two are mutually
-exclusive. Packet mode is selected here, while the byte-mode code is
-kept in case a new API makes it useful later.
+  atlantic 0000:0f:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT domain=3D0x001=
+a address=3D0xeb3ca5340a980044 flags=3D0x0030]
 
-Signed-off-by: David Yang <mmyangfl@gmail.com>
----
- drivers/net/dsa/motorcomm/chip.c |   1 +
- drivers/net/dsa/motorcomm/chip.h |   4 +
- drivers/net/dsa/motorcomm/tc.c   | 171 +++++++++++++++++++++++++++++++
- drivers/net/dsa/motorcomm/tc.h   |  17 ++-
- 4 files changed, 192 insertions(+), 1 deletion(-)
+I am not a kernel developer. I asked an AI coding assistant (Claude
+Code, with Anthropic's Claude models) to find out why receive died on
+this machine and to propose a fix: it analysed the logs and the driver,
+wrote this report and a fix, and ran the tests below on my machine. It
+found two bugs in the RX refill path, both still present in net at
+commit 39938b43216c.
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index 82f364986aeb..9d5a50e95f7b 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -2643,6 +2643,7 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
- 	.port_policer_add	= yt921x_dsa_port_policer_add,
- 	.port_setup_tc		= yt921x_dsa_port_setup_tc,
- 	/* acl */
-+	.cls_flower_stats	= yt921x_dsa_cls_flower_stats,
- 	.cls_flower_del		= yt921x_dsa_cls_flower_del,
- 	.cls_flower_add		= yt921x_dsa_cls_flower_add,
- 	/* hsr */
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index fc315f1d8f87..6a8a7db7a234 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -424,6 +424,8 @@ enum yt921x_fdb_entry_status {
- /* Custom meters only, not including dedicated port meters (11) */
- #define YT921X_METER_NUM	64
- 
-+#define YT921X_FLOWSTAT_NUM	64
-+
- #define YT921X_LAG_NUM		2
- #define YT921X_LAG_PORT_NUM	4
- 
-@@ -527,6 +529,8 @@ struct yt921x_priv {
- 	u16 eee_ports_mask;
- 
- 	DECLARE_BITMAP(meters_map, YT921X_METER_NUM);
-+	DECLARE_BITMAP(flowstats_map, YT921X_FLOWSTAT_NUM);
-+	u64 flowstats_last[YT921X_FLOWSTAT_NUM];
- 
- 	u8 acl_masks[YT921X_ACL_BLK_NUM];
- 	struct yt921x_acl_blk *acl_blks[YT921X_ACL_BLK_NUM];
-diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-index d3c24679d86a..1fecb2291da2 100644
---- a/drivers/net/dsa/motorcomm/tc.c
-+++ b/drivers/net/dsa/motorcomm/tc.c
-@@ -565,6 +565,11 @@ struct yt921x_acl_rule_ext {
- 	struct yt921x_acl_rule r;
- 
- 	struct yt921x_marker marker;
-+
-+	/* acquire a counter if possible */
-+	bool stat_applicable:1;
-+	/* HW stats were requested */
-+	bool stat_required:1;
- };
- 
- static int
-@@ -1040,6 +1045,50 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 	unsigned int i;
- 	int res;
- 
-+	ruleext->stat_applicable = false;
-+	ruleext->stat_required = false;
-+	if (!flow_action_has_entries(flow_action)) {
-+	} else if (cls->common.skip_sw) {
-+		u8 last_hw_stats = 0;
-+
-+		flow_action_for_each(i, act, flow_action) {
-+			if (i && act->hw_stats != last_hw_stats) {
-+				NL_SET_ERR_MSG_MOD(extack,
-+						   "Mixing HW stats types for actions is not supported");
-+				return -EOPNOTSUPP;
-+			}
-+			last_hw_stats = act->hw_stats;
-+		}
-+
-+		if (last_hw_stats & FLOW_ACTION_HW_STATS_DISABLED) {
-+		} else if (last_hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) {
-+			ruleext->stat_applicable = true;
-+			ruleext->stat_required = last_hw_stats !=
-+						 FLOW_ACTION_HW_STATS_ANY;
-+		} else {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Unsupported action HW stats type");
-+			return -EOPNOTSUPP;
-+		}
-+	} else {
-+		/* Do not reject a non-skip_sw rule for hw_stats: we cannot stop
-+		 * software from installing, even by returning an error code;
-+		 * such traffic would never have a chance of reaching CPU if not
-+		 * captured in hardware.
-+		 *
-+		 * Do not assign a counter for it either: software counts frames
-+		 * for such rule; a hardware counter would double-count them.
-+		 * Even all frames are redirected within hardware, they may
-+		 * become trapped on rule refreshing.
-+		 */
-+		flow_action_for_each(i, act, flow_action)
-+			if (!(act->hw_stats & FLOW_ACTION_HW_STATS_DISABLED) &&
-+			    act->hw_stats != FLOW_ACTION_HW_STATS_ANY) {
-+				ruleext->stat_required = true;
-+				break;
-+			}
-+	}
-+
- 	memset(action, 0, 3 * sizeof(*action));
- 	flow_action_for_each(i, act, flow_action) {
- 		/* The flow action entry carries no mirred control, so there
-@@ -1059,6 +1108,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			terminal = true;
- 			break;
- 		case FLOW_ACTION_DROP:
-+			/* FLOWSTAT counts only forwarded frames */
-+			ruleext->stat_applicable = false;
-+
- 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
- 				     YT921X_ACL_ACTc_FWD_REDIR;
- 			terminal = true;
-@@ -1117,6 +1169,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			if (res)
- 				return res;
- 
-+			/* The meter may drop frames that exceed the limit */
-+			ruleext->stat_applicable = false;
-+
- 			action[0] |= YT921X_ACL_ACTa_METER_EN;
- 			break;
- 		}
-@@ -1143,6 +1198,13 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			break;
- 	}
- 
-+	if (!ruleext->stat_applicable && ruleext->stat_required &&
-+	    cls->common.skip_sw) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "HW stats not available for rules that may drop frames");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	ruleext->r.sw_assisted = !cls->common.skip_sw;
- 	return 0;
- }
-@@ -1208,6 +1270,8 @@ yt921x_acl_rule_ext_parse_flow(struct yt921x_acl_rule_ext *ruleext, int port,
- 	yt921x_acl_rule_set_ports(&ruleext->r, ord, BIT(port));
- 	ruleext->r.tag = cls->cookie;
- 	ruleext->r.type = TC_SETUP_CLSFLOWER;
-+	/* Use packet mode, like sja1105 does */
-+	ruleext->r.stat_pkt_mode = true;
- 	return 0;
- }
- 
-@@ -1291,6 +1355,36 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
- 	return UINT_MAX;
- }
- 
-+static int
-+yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
-+		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
-+{
-+	struct yt921x_acl_rule *aclrule;
-+	unsigned int statid;
-+	u64 diff;
-+	u64 stat;
-+	int res;
-+
-+	aclrule = yt921x_acl_find(priv, type, tag, ports_mask, NULL);
-+	if (!aclrule)
-+		return -ENOENT;
-+
-+	if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
-+		return -EOPNOTSUPP;
-+
-+	statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M, aclrule->action[0]);
-+	res = yt921x_counter_read(priv, YT921X_FLOWSTATn_STAT(statid), &stat);
-+	if (res)
-+		return res;
-+
-+	diff = stat - priv->flowstats_last[statid];
-+	priv->flowstats_last[statid] = stat;
-+	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
-+			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
-+			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
-+	return 0;
-+}
-+
- static int
- yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
- {
-@@ -1431,6 +1525,12 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
- 		kvfree(aclblk);
- 		priv->acl_blks[blkid] = NULL;
- 	}
-+	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN &&
-+	    !yt921x_acl_find(priv, type, tag, 0, NULL)) {
-+		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-+				      aclrule->action[0]),
-+			    priv->flowstats_map);
-+	}
- 	return ret;
- }
- 
-@@ -1444,6 +1544,7 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	struct yt921x_acl_blk *aclblk;
- 	bool use_trap = false;
- 	unsigned int meterid;
-+	unsigned int statid;
- 	unsigned int binid;
- 	unsigned int blkid;
- 	unsigned int entid;
-@@ -1476,6 +1577,48 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		}
- 	}
- 
-+	aclrule = yt921x_acl_find(priv, ruleext->r.type, ruleext->r.tag, 0,
-+				  NULL);
-+	if (aclrule) {
-+		/* Reuse the counter for a shared ingress block that spans
-+		 * several ports
-+		 */
-+		if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
-+			statid = YT921X_FLOWSTAT_NUM;
-+		else
-+			statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-+					   aclrule->action[0]);
-+	} else if (!ruleext->stat_applicable) {
-+		statid = YT921X_FLOWSTAT_NUM;
-+	} else {
-+		statid = find_first_zero_bit(priv->flowstats_map,
-+					     YT921X_FLOWSTAT_NUM);
-+		if (statid < YT921X_FLOWSTAT_NUM) {
-+			u32 zeros[2] = {};
-+
-+			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
-+			       YT921X_FLOWSTAT_CTRL_EN;
-+			if (ruleext->r.stat_pkt_mode)
-+				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
-+			res = yt921x_reg_write(priv,
-+					       YT921X_FLOWSTATn_CTRL(statid),
-+					       ctrl);
-+			if (res)
-+				return res;
-+
-+			res = yt921x_reg64_write(priv,
-+						 YT921X_FLOWSTATn_STAT(statid),
-+						 zeros);
-+			if (res)
-+				return res;
-+			priv->flowstats_last[statid] = 0;
-+		} else if (ruleext->stat_required && !ruleext->r.sw_assisted) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "No free flow counter for the requested HW stats");
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+
- 	/* Prepare acl block ctrlblk */
- 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
- 	binid = entid % YT921X_ACL_ENT_PER_BLK;
-@@ -1516,6 +1659,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		aclrule->action[0] |= YT921X_ACL_ACTa_METER_ID(meterid);
- 	else
- 		aclrule->action[0] &= ~YT921X_ACL_ACTa_METER_EN;
-+	if (statid < YT921X_FLOWSTAT_NUM)
-+		aclrule->action[0] |= YT921X_ACL_ACTa_FLOWSTAT_EN |
-+				      YT921X_ACL_ACTa_FLOWSTAT_ID(statid);
- 
- 	/* Activate ACL if needed */
- 	ctrl = 0;
-@@ -1545,7 +1691,17 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 
- 	if (meterid < YT921X_METER_NUM)
- 		set_bit(meterid, priv->meters_map);
-+	if (statid < YT921X_FLOWSTAT_NUM)
-+		__set_bit(statid, priv->flowstats_map);
- 	priv->acl_masks[blkid] |= aclrule->mask;
-+
-+	/* Warn only after the last fallible step, so a rule rejected earlier
-+	 * does not come with an unrelated warning message.
-+	 */
-+	if (aclrule->sw_assisted && ruleext->stat_required)
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "HW stats not available for non-skip_sw rules");
-+
- 	return 0;
- 
- err:
-@@ -1557,6 +1713,21 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	return res;
- }
- 
-+int
-+yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
-+			    struct flow_cls_offload *cls, bool ingress)
-+{
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	int res;
-+
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_acl_stat(priv, TC_SETUP_CLSFLOWER, cls->cookie,
-+			      BIT(port), &cls->stats);
-+	mutex_unlock(&priv->reg_lock);
-+
-+	return res;
-+}
-+
- int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress)
-diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
-index cc53f148d690..2d8024f8693b 100644
---- a/drivers/net/dsa/motorcomm/tc.h
-+++ b/drivers/net/dsa/motorcomm/tc.h
-@@ -299,6 +299,16 @@ enum yt921x_udf_type {
- #define  YT921X_METER_CTRLa_EIR_M		GENMASK(17, 0)
- #define   YT921X_METER_CTRLa_EIR(x)			FIELD_PREP(YT921X_METER_CTRLa_EIR_M, (x))
- #define YT921X_METERn_STAT(x)		(0x221000 + 8 * (x))
-+#define YT921X_FLOWSTATn_STAT(x)	(0x221400 + 8 * (x))
-+#define YT921X_FLOWSTATn_CTRL(x)	(0x221c00 + 4 * (x))
-+#define  YT921X_FLOWSTAT_CTRL_EN		BIT(3)
-+#define  YT921X_FLOWSTAT_CTRL_PKT_MODE		BIT(2)	/* 0: byte mode */
-+#define  YT921X_FLOWSTAT_CTRL_TYPE_M		GENMASK(1, 0)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE(x)			FIELD_PREP(YT921X_FLOWSTAT_CTRL_TYPE_M, (x))
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_FLOW		YT921X_FLOWSTAT_CTRL_TYPE(0)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_CPU_CODE		YT921X_FLOWSTAT_CTRL_TYPE(1)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_DROP_CODE		YT921X_FLOWSTAT_CTRL_TYPE(2)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_PORT		YT921X_FLOWSTAT_CTRL_TYPE(3)
- 
- #define YT921X_MIRROR			0x300300
- #define  YT921X_MIRROR_IGR_PORTS_M		GENMASK(26, 16)
-@@ -349,7 +359,9 @@ struct yt921x_acl_rule {
- 	enum tc_setup_type type;
- 
- 	u32 action[3];
--	bool sw_assisted;
-+
-+	bool sw_assisted:1;
-+	bool stat_pkt_mode:1;
- 
- 	u8 mask;
- 	struct yt921x_acl_entry entries[YT921X_ACL_ENT_PER_BLK];
-@@ -368,6 +380,9 @@ int
- yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
- 			 enum tc_setup_type type, void *type_data);
- int
-+yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
-+			    struct flow_cls_offload *cls, bool ingress);
-+int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress);
- int
--- 
-2.53.0
+1. Stale descriptors, since commit 970a2e9864b0 ("net: ethernet:
+   aquantia: Vector operations"). aq_ring_rx_fill() moves sw_tail past
+   every RX buffer it attaches, and returns -ENOMEM as soon as one
+   buffer cannot be allocated or DMA-mapped. aq_vec_poll() then bails
+   out without calling hw_ring_rx_fill(), so the descriptors of the
+   buffers that were attached are never written: they still hold the
+   writeback of the frames they last carried. The next successful refill
+   moves the hardware tail past them, and the NIC uses their stale
+   writeback words as buffer addresses: the faults above. aq_ptp_poll()
+   follows the same pattern, and aq_vec_init() a variant of it. The
+   stale writeback still has the DD bit set, which is all that
+   hw_ring_rx_receive() checks, so the driver can also take those
+   descriptors for received frames and pass their buffers up the stack,
+   although the NIC never wrote to them (the counters of a test below
+   fit this). If the driver takes them before the NIC has used them, the
+   driver gets ahead, and the NIC loses the frames it puts in them until
+   it catches up. From reading the code only, two more things can
+   follow. If a complete refill runs before the NIC has caught up, it
+   puts the tail one short of sw_head, before the descriptor the driver
+   waits for: the NIC stops at that tail, and that ring receives nothing
+   until the interface is brought down and up. With LRO, a stale
+   writeback that is not end-of-packet also makes the driver follow its
+   old next_desc_ptr; the driver can then join unrelated buffers into
+   one frame.
+
+2. Stalled ring. aq_vec_poll() refills an RX ring only after frames
+   were received on it. A ring that runs out of buffers while
+   allocations fail receives no more frames, so it stays empty, even
+   after memory becomes available, until the interface is brought down
+   and up. Since commit be6cef69ba57 ("net: aquantia: fix out of
+   memory condition on rx side"), the poll completes NAPI after such a
+   failure, but no later poll refills the ring. In one test, one such
+   ring stopped receive on the whole interface, with no frame counted
+   even at the MAC (flow control was on, the driver default, so the
+   NIC probably paused its link partner; I did not check). In the
+   outages too, the whole interface stopped receiving; no counters
+   were read then, and either bug may have caused it.
+
+A stall may also be what the report in [1] ran into (AQC113CS, RX
+stalled after a global OOM, one queue with AllocFails), although there
+the MAC kept counting frames that DMA dropped.
+
+Tests: on that NIC ([1d6a:00b1] rev 02, firmware 3.1.58, AMD IOMMU in
+translation mode), on Arch Linux's 7.3.7 kernel with the driver of
+v7.3.7 rebuilt as a module, using error injection (a test-only change
+that makes aq_get_rxpages() fail):
+- unpatched driver: IO_PAGE_FAULTs of the same form within 60 ms of
+  failing 1 call in 20 on one ring, and 18 of 20 pings to the gateway
+  lost 3 to 5 s after the failures stopped; with every call failing on
+  one ring for 8 s, that ring ran dry, then no frame was counted as
+  received, at the MAC or in any queue, for 22 s: the last 5 s of the
+  failures and the 17 s after them, until the test ended;
+- with only the first of the two patches described below: no fault in
+  94,130 injected failures, and no ping lost after them; with every
+  call failing on all rings, nothing was received in the 15 s after
+  the failures stopped;
+- with both patches: no fault in 227,367 injected failures; with every
+  call failing on all rings, receive came back 21 ms after the
+  failures stopped.
+The faults and the stall of the whole interface were reproduced in
+separate tests, not together as in the outages, and the one-ring cases
+were run with the unpatched driver only. In the one-ring case at 1 call
+in 20, three faults were logged while the 20 pings ran (the IOMMU driver
+rate-limits these messages), 0.1 s apart as the pings were, the last one
+4.8 s after the failures stopped. Counters read just before the failures
+and 3 s after they stopped, before the pings, show that the sum of the
+per-queue InPackets counters rose by 18 more than InPacketsDma did, as
+many as the pings then lost; within each of the other tests, both rose
+by the same amount. This fits the driver taking 18 stale descriptors
+before the NIC used them, and the NIC losing the next 18 frames in them
+before catching up. No test showed the stall described in point 1. The
+atlantic driver of v7.3.7 differs from net in two files (aq_nic.c and
+aq_pci_func.c), outside the RX refill path. All on x86_64. Traces logged
+less than 2 s before the first fault of each outage read "Not tainted";
+in the tests, the rebuilt module tainted the kernel as out-of-tree and
+unsigned.
+
+The fix is two patches against net, with changelogs and Fixes tags.
+The first writes the descriptors of the buffers that were attached,
+and moves the tail, before acting on the refill error. The second lets
+the poll refill a ring even when nothing was received and, as commit
+b65352a1bac6 ("gve: fix Rx queue stall on alloc failure") did for gve,
+arms a 20 ms timer that schedules NAPI again while a ring is short of
+buffers; it also schedules one NAPI poll per vector at the end of
+aq_nic_start(), for a ring whose initial fill failed. I am not posting
+them: I cannot judge driver code, and generated-content.rst asks not
+to submit changes one cannot defend. They were tested only as above,
+on this NIC (no PTP, no AQC113), and built on net. If a maintainer
+wants them as a starting point, or Tim wants to try them on his
+AQC113CS (hw_atl2, which I cannot test), I will post them in this
+thread rather than send them privately. I will test any fix on this
+NIC. Sukhdeep, could you take this over?
+
+Separately, from reading the code only: aq_ptp_poll() returns without
+completing NAPI on any error (since commit 04a1839950d9 ("net:
+aquantia: implement data PTP datapath")), as aq_vec_poll() did before
+commit be6cef69ba57: PTP receive then stops, and a later close waits
+forever in napi_disable(). This NIC has no PTP to test it. The two
+patches do not change this: with the first one, aq_ptp_poll() still
+returns without completing NAPI after a failed refill.
+
+The steps to reproduce are not in this message: security-bugs.rst asks
+never to share publicly the reproducer of a bug found with AI
+assistance. The injection change and the steps to reproduce go to the
+driver maintainer in a separate message; other maintainers can ask me
+privately for them and for the full test script.
+
+[1] https://lore.kernel.org/netdev/97d99927-5b54-431d-a670-ce4e8c413439@gro=
+wthpath.com.au/
+
+Thanks,
+Timoth=C3=A9e Girard
 
