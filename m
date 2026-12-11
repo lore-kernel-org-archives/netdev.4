@@ -1,74 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958020;
-	b=Xr+VtGqTNpv5N4Jx+GITV2yJ1ccvh9i0qhrEL2Ju81UzqSV9lxR8ROXNdBxjh0yAvEdB
-	 d+Jk8s5HrmbOnuR/Orjeoxqj2z0Re+vEle6fjjNln5CTQ+Jn/jLOxB5sNhaJBhebE0K0G
-	 8c1gz87BPR6XVZnG5zSilzTZcvvaCrjuyZ21Pr11cvapeLInX7p4sCFol3xP3PSsFFQFi
-	 fx6HVFnLpY698LtgYzNHZebWgLGXiv02Lc0UhqhTKrdM+ruXNhpW+vDZ+qRamCk3IUBnf
-	 am2OLumJtoks9inPjn7WNNdCDYZh4ysE8I0eyjn9U04qtRoew8uiSjbnqIXEgniVv2w==
+	t=1796958021;
+	b=Jd/F4o4KQwsSAIvgBrLAAqVKP5iKQP4y8Pr7M+tlSIX5nt5Nk1H1tB2e7gtLQJDuqVzb
+	 fx2cdkAogh48njQ8WrzN2FzEoSAevg2k/bVvXEfrNX0nkoSfwGk5qILu8xdM/nu2BBqzq
+	 tt8Q2EqE+GZtGYdcxwesDQCT0s2kXAcqIaqOfIu3aZJwRFXKgsHRdTU1KlTbjfZhdpEiK
+	 RqHGk6Mf7Z7KrWL8lK4dPT4vugJG3eZ2QGavVt1GTpu5XCZOC88DMazTKdT9GCB9G9dRc
+	 IdLjGw0pnV4NzewFLBqeWTj/t39MYh7axgO7kHAPBVG//jBMywwxAk53NvU6k+rHZ2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958020;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=/HBAkJIIWYyVilsUY8uv/w/NcoI+9xWTfnyfDCzK3rA=;
-	b=HOpruIQojLKGkANcwXBmMieaoywACNQ7AOb3fSXonwf+P8o2g1l8Q+RRATfBrgUFkqJJ
-	 NcLGDOIISSQDFbCvWkgH1t5Kg9bxnBSiWZTdjjwT9wo0oANWoez6vrtOLlKVRoz5uD233
-	 T3U5PMFz6zn0nqC8EPG9Ikk5yc9Sk78FPY/iFCFad28So8BU4PsSB11fdpKVhHllojQ3r
-	 2dAqIIshHmjgO+6HaMPXX96Gkbsdwz5bn1D+j/hA1HxOdAeFcrOyNR+WblohaaB38m81H
-	 mRJsANQWgeZNCDjaUpouvJ9EGg1VFI3BpnIbY6td9IsznuUmzJGu+TTKlslltxyBXyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=e4qH6F56fiJuCXLTU+b/qeM9q7VtVf4CLLy9RlnDfZE=;
+	b=yUAIF4MF3XmQaTOCSitENmaHogr2smNHUNpFpDeObVpNUBcZOkS4eSkn3gBWbAkd5yZ4
+	 +KiOoi8eburPQQ7JNTklAIoOCIBz90Lr/4496Wj1d0g7zhIJe6Ax5YZlyvKv9kjndfnHk
+	 CLUS0SIZaS4o874jJT0Iow986x4PgjDGuIPQKQq5z2CxBP0BWoD40rM2pBx5JDTuKzIdP
+	 o+mF2iXRHVPreKTO9jFQSLix2AgFKpx0Y7XY/U0tP7RMAHomxInJeRKEleQHFSkdVoD2Z
+	 U6cgceX7UXF2W2MwMyl5LBOIVnbrt04vdzr8kQgw6s5le+d164/WJTBHvTgP+t4dGEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbJ1Kdl0;
+	arc=none smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1F8606C289
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CDB606C2AE
 	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1F8606C289
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04CDB606C2AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b6fc6923f7so2392347b3.3
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbJ1Kdl0
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7db39aa0479so116458137.1
         for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:00:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796958020; x=1797562820; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e4qH6F56fiJuCXLTU+b/qeM9q7VtVf4CLLy9RlnDfZE=;
+        b=hbJ1Kdl0qTLEpNSbMb/DgIuvqxnB2CD9SzBup6ThsqBNeDBKYZ6RGK6P0sqmGPBV4J
+         Bu756KVqO/iQuZZgvGE0zhiG3NVSDB49IV48LB3JxvrT2jfXVx8F4OGuzBSAmubJhc3C
+         dcR/h/tEVoQ2IXX2B6bdl/V/VOSG21AX5I5n5fvOgNLTAGaA1u62yW6qpAY9gOIp91Dq
+         B129FZ09d+SzEEnBpGwU1EVtMNMbjsh2JbE7aXRD0DsiRGoBbmAuK6RUR6QW1G7RfIe/
+         qDzhov/5HPr49+k1EJ7I371M+RxAV2nOt93UDqvqQrJ016DhnA1E0vebsXGvAoKFGKaG
+         D7TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958019; x=1797562819;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/HBAkJIIWYyVilsUY8uv/w/NcoI+9xWTfnyfDCzK3rA=;
-        b=a8Li4MOfYgpnaR2kpw/DOIAVj1dxPb0HRW+mlZpPOnYg44J8tO9BH87gWtiqOpJ4Qh
-         UfZhL/Ia5WM9JT02JRuj0uI7SbWQcvXmYBXdGEAWT/JqAGf+p5yt03sqMYoPe5cj5Tp0
-         Rbx43rBv7wKryzqfq9f1T8M9Wjl0HOF9utRqu37/8w2WERfHSGnGGiKwJDIzypxXFM75
-         tID1A5fKHXjCuypDBsDcmGjhxs4vuKcFDHcUYOyUFtLexpocgYAOgKVlbZHPjY5Up1Aw
-         gaCw2/bA3rHQZ5Mc9ad7/VjApJ/ci2g0U17rBFcTB/9lAHBl8EkjHhYhXaJwzW9EmyCu
-         PHQA==
-X-Forwarded-Encrypted: i=1; AL+hErFsBPlKsibIeHhmZ17wNxtcIgNqzTP/N4JjKqO/Z/xC75JX+iTeyOAgthQehp+Unvy4AJYT4Qo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81pHRLTNe/UEkqeaWOjjgKTW9O/uYlC6zk4caP5X7pMfd9eT0F
-	afJ4h24o3vW828NaOFQJwGcfmpokFGPH45I6g4EykYa3nKwqKsIGKfDGIvFPheyd
-X-Gm-Gg: AZFdTZdCr7ZsPfI+RFy7a1jk0/Tit2bUlypue0z5VsR9XnVpQqY6fD4u5AxlYyVCRz3
-	9e0G4ZuuZjsBdejdns5FJIULnFauPy2/JhMRsZjkkoY9KfMEG3+jcswz15rxRESbyVAr4ERw2YV
-	WOHozE2sxZhc0naHiUbggmFS65A8F1ViFFtNowQlm9Oztzz3eF++wygdzZRua+NkUyoah+R9d6n
-	pVK/BnJ7IRgtZYFkoQDU4prEMfmZ1CJCSYC8MFh9UHjIp2dUnliTc4IxwJ4wIjlRi8D+5E7tM50
-	/EndfgKmFhfdrL+C16U1a+59JoACBP8PlP+dQPXB6oD7xig+jnR7XEPp56J8MNZ5hFWDZW8a24k
-	xPPFR5UXpsUwEhaxqT9E4mJA2HTx8ej7AkuYYstD2ZavEfm0B/NSG02StKTfaMkT8U+Fa7RB2Z9
-	5nHbAiysKb6OnQ1WlMmzZUUlhKuD5z0cnFTE0eJcd8jnasesS5AKUn2/isJ0kt7eH47Oy8Gw0H4
-	bhKnkOZg2AcAh6Kg43b1GJi75ZGSjtVAL5E1KlsOTOBd51Eb+gvlPr7CZRJgxJS4WXXcXqmgLzt
-	vZV7OToOmP0f8mZf4Y4Gn2fluHqPLFmbkHY1KdX1LApdO+xad7pu1ti+1jJcCQQE+N9e79Fo+6u
-	Y5GFrD2dAVQ+rPgnjzJIA42jR4WRGk5YaqShRYdpuC9mB1VXy9JYzzR8e5QZ5QGj1M4xaEqIzHA
-	3XUtntaflLyp1nIJ+7oI+xMx412IOy4woqdEvicNi8NoSD
-X-Received: by 2002:a05:690c:660d:b0:8b3:416:b198 with SMTP id 00721157ae682-8b75ea805f2mr7511057b3.21.1796958018932;
-        Thu, 10 Dec 2026 19:00:18 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb82eb7sm4946397b3.17.2026.12.10.19.00.17
+        d=1e100.net; s=20260707; t=1796958020; x=1797562820;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e4qH6F56fiJuCXLTU+b/qeM9q7VtVf4CLLy9RlnDfZE=;
+        b=ABfZXM+IOuz3L4hzxoEQsV2Hu6P5eAtwqy3Chee7bF4VjmxsLN2cAsLKojOFVsuoF7
+         12HHQdPjdMiCvBZbBDAnWjGpEFhzHpEjkSjzgVIdhQw+/xgt2W/7br2JvebMgzasM6L3
+         mXuXMNGfO+Mw94fF+hfItKNCCMny2n+AyeXov4DJHc3vyikF6cZpfvuNyqdoIkNzNfVt
+         PFZ8AfIsgUHQXWqJiW12nN2TgePW5jOmn13IBlE3d/YcuZu2ujdV2uJIbVeTsy7O31nZ
+         2sPU65GwzpPe6p4kZwWAn7KjHiTjsb7jL2CNCKn+BQwsXcGKIsGcF21rGjbPezA7ZJGF
+         Mf/A==
+X-Gm-Message-State: AB4q+uFuc7ptvAOgq60/GvIJKrAvtQIqiBoBRvsyPbHYSb8HQ2EdC5R7
+	5Gp5oEQfMqhUHoWuMyRnPJ4YGNP1U4gS+M1wYlKk06ZPLvEmJWlA4/H3AcSNig==
+X-Gm-Gg: AZFdTZdxftyY98r+Sc+hXFsu20RiJCVyYRLpyWeEi40sXhyx874JhZuirVd5g7nOtwb
+	QFKiGgjWQqGOcX7rLGFMpTiC26EHLnxkIf8NWGu46H4ogD8d/H47Vtc3/8sROQPXpR6rodPiRXZ
+	9dIwXpRXIWtwUANrCQtKPYv601xzz1ixtpvVBREnnGfVyNKskjjF57k8E+V/xTy0ypFDx2BxCb9
+	VuTQrgXC/gG+/rSarToI0URt5yaynlaStyQXTcqcBOjw6rD5WtffTvdVnhHzZMHy3nL0K0RODC5
+	1kYVSrQDwREMKh7OvLEaiUytgYd7IOwWkOQl315Apf97xk6YmmiiiCw25DD9bQv5TQVmDFz9Md3
+	atqtH6MsQ3PnrqZ9k8g4LNfn71QAwJtynEKIZDkLW7mi76JMxk7ieBN6oF+DuUCgmTfqNvLXYrF
+	1tv35Mjr4no7sbeiCjKyuK7FyiLAdd7ylOctHnOoC4r2fJ4LkQlntUeGqscVw/HZmhL2vA70TPr
+	kvmJFr+7VdDf7AHuWsXwEVjHi0jb+fAfdgNQa4WglSjZZiZrWgRzvXYezw6StnVg+AhoEy93T3F
+	A2cUbrgGZWvMW9Z3W+V66LyyrxPD1Z9NZO2oN1WVXv7muhr4+YZXbOKGw2jg0e8Oi31Cgchzh9k
+	AZan8S7JCh/ob4l3HEnsS8fhf760Z7QXREw==
+X-Received: by 2002:a05:6102:3911:b0:7db:383a:a9ae with SMTP id ada2fe7eead31-7db77caf211mr228415137.15.1796958019853;
+        Thu, 10 Dec 2026 19:00:19 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2a5ea3sm514643241.4.2026.12.10.19.00.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 10 Dec 2026 19:00:18 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 10 Dec 2026 22:00:14 -0500
-Subject: [PATCH net-next v4] net: dsa: b53: mirror CPU-bound frames to port
- 5 when port 8 is unused
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 19:00:06 -0800
+Message-Id: <DNHKG7Q32UAV.2AVQY7VF8PENC@gmail.com>
+Cc: <netdev@vger.kernel.org>, <bpf@vger.kernel.org>
+Subject: Re: [PATCH v2 2/3] bpf, sockmap: Fix recvmsg() stall on an empty
+ UDP datagram
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Feng Yang" <yangfeng59949@163.com>, <john.fastabend@gmail.com>,
+ <jakub@cloudflare.com>, <jiayuan.chen@linux.dev>, <davem@davemloft.net>,
+ <edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+ <willemb@google.com>, <horms@kernel.org>, <cong.wang@bytedance.com>
+In-Reply-To: <20261210080717.714793-3-yangfeng59949@163.com>
+References: <20261210080717.714793-1-yangfeng59949@163.com> <20261210080717.714793-3-yangfeng59949@163.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,244 +102,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XNyw7CIBAF0F8xrMUA0xbryv8wLngMio+2ASSap
- v8u1o2my5uZe+5IIgaPkexWIwmYffR9V0K1XhFzVt0JqbclE8FEwzlrqa6B6sE+6N2H0AdqwTW
- NkUo6K0hpDQGdf87igXSYaIfPRI7fS3zoC5r0AT+/Zx9TH17zeOZz47vD+WInc8qpax0IbK2or
- d4nvCl13VjMM5/FL9AsAVEAA63SsqolMLcA4AcAtgSgAGC3wjBkteT/wDRNbyfFLzxNAQAA
-X-Change-ID: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
-To: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
 
-With port 5 as the CPU port and Broadcom tags, b53_brcm_hdr_setup() puts
-the switch in dual-IMP mode, in which frames for the CPU from the user
-ports still go to port 8: BPDUs, the IGMP/MLD copies
-b53_enable_mcast_snooping() enables, and most traffic of standalone
-ports. On an external switch whose port 8 is not connected these are
-lost, so STP never sees its peers and a loop between two user ports
-takes the host off the network.
+On Thu, Dec 10, 2026 at 04:07 PM Feng Yang <yangfeng59949@163.com> wrote:
+> Consume the empty message in udp_bpf_recvmsg() and report it as a zero
+> length read, the way udp_recvmsg() does. MSG_PEEK leaves it queued.
 
-Mirror them to port 5: everything that leaves port 8, and frames to the
-bridge group address as they enter a user port, which the port 8 mirror
-does not deliver from a bridged port. Port 8 transmits with its link
-forced up at 1000 Mbps, in the disabled STP state and without flood
-receive, so that only frames for the CPU leave it, and its receiver
-stays disabled. The switch has one mirror, so tc mirror offload is
-refused. Frames to 01:80:c2:00:00:02, 03 and 0d still do not reach the
-CPU from a bridged port.
+No. This covers UDP only.
+recv() on AF_UNIX and TCP sockets still stalls on an empty sk_msg.
 
-This relies on port 8 transmitting with nothing attached. In MII mode
-its transmit clock comes from the other side, so an unconnected port 8
-can't send; in RGMII, and in GMII at 1000 Mbps, the switch drives it.
-The mirror is set up only on the 531x5 switches: in a switch inside a
-SoC, port 8 is wired to a SoC MAC, and the 539x, which has the same
-mode, is untested. Per their data sheets, the BCM53115 and BCM53125
-straps default to GMII, port 8 of the BCM53134 is RGMII only, and the
-BCM53128 has no second IMP port. Port 8 of the BCM53101 defaults to MII,
-so it is left out. A BCM53115 or BCM53125 board that straps port 8 to
-MII or RvMII and leaves it out of the device tree is not handled, as no
-documented register reports the straps.
+sockmap is unfixable. I asked for a patch to disable it:
+https://lore.kernel.org/bpf/DNATQZRSALHZ.3VEYGIOVIMDFN@gmail.com/
 
-Observed on a BCM53125 board in real use, with both user ports cabled
-into the same LAN. Tested there with a host sending test frames into a
-user port: bridged, BPDUs, broadcast and flooded multicast reached the
-CPU once each and forwarding kept working; standalone, all but EAPOL to
-01:80:c2:00:00:03 did, once each. The IGMP/MLD copies were not tested,
-as the test kernel lacks b53_enable_mcast_snooping(). No selftests were
-run.
+For UDP the verdict prog can avoid both stalls today:
 
-Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
-Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
-Tested on a BCM53125 with this patch and Florian's mirror fixes on a
-7.3-based kernel, which only lacks b53_enable_mcast_snooping(). Still
-net-next despite Fixes:, as it enables port 8 and takes the switch's
-only mirror, so tc mirror offload stops working on these boards; I can
-resend to net if preferred.
+  if (!skb->len)
+          return SK_DROP;
 
-Florian, Jonas: the BCM53101 data sheet documents a Strap Pin Status
-register at page 01h, 0x70, and b53 used to read that offset on the
-BCM53115, though the BCM53115 and BCM53125 data sheets list it as
-reserved. If they report IMP_MODE there, a follow-up can skip the
-mirror when port 8 is strapped to MII.
----
-Changes in v4:
-- Exclude the BCM53101, whose port 8 defaults to MII; the message says
-  from the data sheets why port 8 transmits unattached on the other
-  531x5 switches unless strapped to MII or RvMII (Sashiko)
-- Keep port 8's receiver disabled, so a MAC wired to it but left out
-  of the DT can't send into the switch (Sashiko)
-- Retested on the BCM53125 board: bridged, frames to the bridge group
-  address, broadcast and flooded multicast reach the CPU once each and
-  02 and 03 don't; standalone, all test frames but EAPOL do; tc mirror
-  offload is refused. Frames to 0d did not get past the sender's LAN
-  this time
-- Link to v3: https://patch.msgid.link/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev
-
-Changes in v3:
-- Only on 531x5: on 5301x and 58xx, port 8 is wired to a SoC MAC even
-  when disabled in DT (Sashiko); 539x, untested, is left out
-- Add Fixes: 4227ea91e265, where the standalone traffic loss comes from
-  (Sashiko)
-- Rebased onto net-next with Florian's mirror fixes: the setup checks
-  every register write and fails b53_setup() on error, and selects the
-  destination before enabling the sources, as b53_mirror_add() does
-- Retested on the BCM53125 board on top of those fixes: frames to the
-  bridge group address reach the CPU once each, bridged and standalone,
-  and standalone all test frames but EAPOL do; tc mirroring is refused
-- Link to v2: https://patch.msgid.link/20261116-b53-bpdu-mirror-v2-1-c39ab745730f@telaak.dev
-
-Changes in v2:
-- Also mirror what the switch sends to port 8 to port 5 (Jonas's egress
-  mirror), with port 8 enabled, its link forced and in the disabled STP
-  state, on all dual-IMP chips
-- tc mirroring refused with -EOPNOTSUPP (not run on hardware: no clsact
-  in the test image)
-- Check that port 8 exists and is unused; add Fixes:
-- A CFP redirect to port 8, where the chip has a CFP, is left for a
-  follow-up
-- Link to v1: https://patch.msgid.link/20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db@telaak.dev
----
- drivers/net/dsa/b53/b53_common.c | 76 ++++++++++++++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_priv.h   |  1 +
- 2 files changed, 77 insertions(+)
-
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c..c341f86da97a 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
- 	struct b53_device *dev = ds->priv;
- 	u8 reg;
- 
-+	/* Port 8 carries frames for the CPU to the mirror */
-+	if (port == B53_CPU_PORT && dev->cpu_mirror)
-+		return;
-+
- 	/* Disable Tx/Rx for the port */
- 	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
- 	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
-@@ -1326,6 +1330,68 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
- }
- EXPORT_SYMBOL(b53_setup_devlink_resources);
- 
-+/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
-+ * mode and still traps frames for the CPU from the user ports to port 8.
-+ * Mirror them to port 5: frames to the bridge group address as they enter a
-+ * user port, everything else as it leaves port 8, which needs Tx enabled and
-+ * its link forced up for that, so b53_disable_port() leaves it alone.
-+ * This takes the switch's only mirror.
-+ */
-+static int b53_setup_cpu_mirror(struct dsa_switch *ds)
-+{
-+	struct b53_device *dev = ds->priv;
-+	int ret;
-+
-+	dev->cpu_mirror = false;
-+	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
-+	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
-+	 */
-+	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
-+	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
-+	    ds->num_ports <= B53_CPU_PORT ||
-+	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
-+	    !dsa_is_unused_port(ds, B53_CPU_PORT))
-+		return 0;
-+
-+	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
-+	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
-+			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
-+			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
-+			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
-+	if (ret)
-+		return ret;
-+
-+	/* Select the destination before enabling the sources */
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL,
-+			  MIRROR_EN | B53_CPU_PORT_25);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write48(dev, B53_MGMT_PAGE, B53_IG_MIR_MAC,
-+			  ether_addr_to_u64(eth_stp_addr));
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL,
-+			  (MIRROR_DA << MIRROR_FILTER_SHIFT) |
-+			  (dsa_user_ports(ds) & MIRROR_MASK));
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
-+			  BIT(B53_CPU_PORT));
-+	if (ret)
-+		return ret;
-+
-+	dev->cpu_mirror = true;
-+
-+	return 0;
-+}
-+
- static int b53_setup(struct dsa_switch *ds)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -1391,6 +1457,10 @@ static int b53_setup(struct dsa_switch *ds)
- 			b53_disable_port(ds, port);
- 	}
- 
-+	ret = b53_setup_cpu_mirror(ds);
-+	if (ret)
-+		return ret;
-+
- 	ret = b53_enable_mcast_snooping(dev);
- 	if (ret)
- 		return ret;
-@@ -2688,6 +2758,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
- 	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
- 	int ret;
- 
-+	if (dev->cpu_mirror) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "The mirror carries CPU traffic to port 5");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
- 	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
- 
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index df00a5ae46c9..82128f52b063 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -173,6 +173,7 @@ struct b53_device {
- 	/* run time configuration */
- 	bool enable_jumbo;
- 	unsigned int mirror_port;
-+	bool cpu_mirror;
- 
- 	unsigned int num_vlans;
- 	struct b53_vlan *vlans;
-
----
-base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
-change-id: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
-
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
-
+pw-bot: cr
