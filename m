@@ -1,74 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961402;
-	b=LTbA074YblK/yksGQaQnorF3tcFyBvxKT1jVrNzhMNk9+SbHsVXsHRWGd4y8Dyd7L9Ry
-	 JogRLG3k+DKIGpDQMFKLCpHH/R8R6pPFefPgXX7E4rx8cb67WqXjizKh4GiZJQfKwA8XM
-	 5JNzT1vYQjDU6C/ILRz58MiYgm5Ure24sqwDEL5fkloI3sC1cLrU5xxH5gbw7Jgyn3fL5
-	 6lu8t1Wv4jcZ1t0TrgtCoiP3Taryz60x/AoXmmixPRBiSiy6H7hVYCih+K8s3q2u1wtiJ
-	 XbI3/9vnmt/OLyVNBi4bnywVzpWheP90WDVTO38dNq/Da0xjomBGQr2y2K9kd/kzLiQ==
+	t=1796961424;
+	b=mt04vMUCFD9Dxf4DM218+/++SviLvcBv/ic7QOJwYHO5ELeBBni7tpJCLQbG55C3xYkq
+	 2Xb+MCfT4m95YBg97mGdJgyCYnam3RGr7NWpKSQnuxOr8ZhhWdbOyNIjgvt5S2x2yDP5B
+	 JZrnGLmTW6CZ0Q3sMXZ9Wogx+LbE4GHQzPcUlgOTIk1hIaDdKPAVTsh6q+SbXxbvYi8ZJ
+	 DEm+XU0HSo6cjAyvo2reIEdXOzEi/syDToD9hy13VtbvBaHW4UPw1d/rBhnWA3klJO4BZ
+	 eNA7amsvd4wpthNPogGlK1p6KKGQKaK9GkeuXQbGhOPNZlC5yU9rrp/L9/loyZkZHQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961424;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OS7zHRfntPvgfPO5DFMXM6HN8VJ7YXHI15qyWYrBUMw=;
-	b=4B78SnwX3EbdsqTROEeao5QhteY5ckpdZRfq6ahRwLH8tG9jHQXBYTbUjq5Xn8Miw5a4
-	 yLbBOXo/oNGkDzp6ooSW1OI4/n0x4qID2WApbHAPnZHvPO/bqJECgRQoWVfaQGJPo37Nt
-	 hKevgcjR9f46N86ZcXYN/P8P8SF+ke5ZwSoEwGTwc1hC9Z+PcP9TxUbywf83R91E4Tp4J
-	 nUczXv+qbfSgoi0yI0XsgltPqqYIWq2fde2/KvowN7AW4fKAMlJYRWxr8/KgZ/5PrmXVs
-	 eMd7Z7uvJDsXeItyiOuqya9OeGXHPju5vr7Q5xFUqFh3WOL8FyWoGs+UaB2h0dvthcg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
+	b=BQIzhDNc5jCr40E9gMloPwy0RhhzEfJDVt2YvIdWcb5vT9F2R5AArTYo2thN9ALk27dn
+	 yXPsTizI2mmyzvt40MAnnCzTWGsmgeAC8utqnf+dYdHJ6vNrLrQ0O9UM6HsYfjbJeE26X
+	 3/s4oCmesuy8emgbN9LV0Xg7T/fXvcwwEH18Yb2jazr3KM3fkFd/8fndAs242/xd6k9s5
+	 iCjRvWLb7c667jPQZESleN06YAJHgGzSDxgMILl1FfpOIKpXtI9UuNlsi1ciHPe+wPIdf
+	 6RRNCwjqdD7sr/Q3KgKovxtZa9abFTB7+g5c/ott60KFI15OS27kMNqrLva8Co8muIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DUW3Bwd2;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXaLQhV+;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48904606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48904606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0110606A336
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0110606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DUW3Bwd2
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921de759a01so12114586d6.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:56:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXaLQhV+
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so5230731fa.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:57:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796961401; x=1797566201; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OS7zHRfntPvgfPO5DFMXM6HN8VJ7YXHI15qyWYrBUMw=;
-        b=DUW3Bwd2JvFiXSk0PFP2Lcw6O6KM6Uk9ng4e5jNe7I4qf9iAGwoIhlLmorkGS3aAtH
-         SRcrl0vzm8St/RfWc5GKOzFy0EZ6fbDLFOIQeCVULOc+4icSxrKOpK0pLvXpRSkbFPlc
-         Z/sFZPxfTrUXwMo6xog2YgIAeXPKSQd+DPr2jZGd1d3DUjQEkShju7VJyO/dYISqwZ42
-         fRJCFjJnT14ukimhqtTlVJUxvEQgv9jAQSwFKdYv8w7ka6pmYmc3I46LXvjrwL4JXugE
-         uzHtDhlqjXMNOd9fX2DrJnhsAngDiXet4NOKEwzbZ/Lfh0+oYzxHGFdHGXixbd91mde1
-         Adlg==
+        d=gmail.com; s=20260707; t=1796961422; x=1797566222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
+        b=yXaLQhV+G2c4sw1TNZEcuAtY58AyR0StXQ5DPdjQIt1hxPTKMzmT9tRQx9oJ8rcpyJ
+         dnIw4FQXAsGibw30OLA1ukpJaZw4c1axr7ZC6aAFoJbE1JVksL4cKex4qSIryfj8OJb2
+         fWbgUBmZmygB6XO8QHNsqDf7BxNuwdqUAAw6LjEWQD4B/uRS8tYX7Kq8EhKBkyP06Eek
+         DN70nvCZhCjDZckSOuCZkoPwhrthtrH7Zg+OfOGFXvzN+mdUF11tCxpEr9pRelPMnBMG
+         fSGBMP6+Orm0OKChUSkk1xwt4EkS74rvE4CdeAG0/2NEm+bS1N/0JxFO2ohMhc3goeJO
+         lpzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961401; x=1797566201;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OS7zHRfntPvgfPO5DFMXM6HN8VJ7YXHI15qyWYrBUMw=;
-        b=PnFDw5JCOaFVjw7KMR5WUTPfI3S7zfIGxa1GcsfOTvCkLpycp7rSBvWhcUid4teJGY
-         TYrXqsdIpD7VAwQO1vDJzMXfPoh/0P1HQpyig6uC+PIdPA4Q/fzgQ3nLD8As87zKhM2R
-         6J9b2M08ExryuWoQWnXYHNRLz0q3r1As2EmJ4UG7IHj+R0aeOxEtGWb0BZatmHFksmWX
-         RsMqisx51xNp3n/9XmSOsP7xRNXfrMDm2NXBXAJxSi/Jd/egG7jiI4aHNf1NDsnboy0u
-         iI2/LtFkAtT8PnWnOEl2IjdL7N/UDYRfUp59xXCt0V/kz+o8gUpjqGO01UesABEi6Zad
-         lDsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHizbz5ar9EPzJkm+h4fI9DMgDavttR4QLmlEevNSYA0xlO8ZXeXArxu4ZhpvV+AhfhPJWgH1g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFR8xKVSaty4XXPCSkLEdpuLDDiKpevNJnff34z5JmgqryQWpYZ
-	Z8z0WY2xB147hdL1+RXw26OUcyefUUcArXa6Bb25/DBTDIcsfwwc7MCk6/v2Isi8XbAYI3EQlxS
-	f++sBvcCVxw==
-X-Received: from qvbme12.prod.google.com ([2002:a05:6214:5d0c:b0:921:3bc:3a87])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5e8e:0:b0:921:152a:4e48
- with SMTP id 6a1803df08f44-923e53ebaf1mr18746226d6.32.1796961400865; Thu, 10
- Dec 2026 19:56:40 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:56:40 -0500
-In-Reply-To: <20261203091913.265684-1-gaoxingwang1@huawei.com>
+        d=1e100.net; s=20260707; t=1796961422; x=1797566222;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
+        b=C+SVP0oKGBtHa6CkpdBobT29O+vXMD/SUAULOl5pyy0GGE0yU6YbP2xLFgPntP/eW/
+         bg3EwPY3EdS4vbItA18k4j4ieJjsbowojC+6rHAQ1bgkOAcd7sWmPOEvPkidvbE1RDvj
+         LTlkScZJiCW3TsEN/RKAOz24kZ85SbMEIF9QfqJ8CMZ076gqfxFHVx4PCi8DKk2IiFK9
+         55PKfHb5RASSDqrwVwHr6+BPoSS9/UV6RBuUGQQQhwZlX2oOb19LSkcabe++wbf3sthh
+         ihP9PLeNI7Kd5JNW696ETtgjaWfbZffNEM8dAdZ/V5lFdga2PfsDvYZYNmGYSB7vk0gs
+         fAtw==
+X-Gm-Message-State: AB4q+uFa/hMOE+EPfxZ5C2l4Ul5/FNu78j017HRE5qnMOVLl9UqGonz6
+	vU0ZW3QlU2uQYzBkR306n8BcV9Fio3gl9HS0WpcG3Gh4tDBX1vFcwsyv9z1fuQ0pX1tj7A==
+X-Gm-Gg: AZFdTZcO1ia6+urC1t7odOtSiyKom9nWBAJKt2349fnVMmBC5Ujdj1rEdJXjt6L+GDu
+	iNXNjULS0b9EM63sX0YamNFTVU+TEG6igA+TspnKcdFn2CvBFWgraBUU0mepPDz/eWIIUwXDM+7
+	R7tEB8BlEO2VwNmz3fvpcEMu+Zj4BhVtpQBt8jd64ZPSdHljGpZspUz9bz6lrdJKNZb1s4oC5Cu
+	75CQv2uk1VxSmKt9e0RIuoKiJ7ANTCloYEMX7vtONWQ3R2ecvlj1kBtlVX19RVPhBNKgFT0z/u2
+	2q6AYFQiI0SB9chY9jUyEyqy7XyBMOg15Zq6b+E/1Ee7xuuTJJ4ffAo0CCcMpXEkdfzNqlIlf+j
+	8gj9kkbtAN2qzRf6POgnIsSbVPAtwsrx5PnAo23Us0VRKmdMK0sIm1CZGfYchtHcTNj6FZUN8Wy
+	EyRqFJwOw8jvXoy3VWbtbOmHpvHFFT0JbuksOxN5BtdNvcPM6ZxeyOO0qRwba2vMV7qTc9wEnbY
+	Jwz+InGnwnNULx0TFg+IfnAnmu6XxtQKj9YAD0vpt0qT3OmnVA+5cxM86KQb6ntPvOvj0U33BQm
+	PwcjGofdm/JOOE6UlMX09+a6GioWlwm8vMXKhWsQKYkenUON6XNpmFH/RxXgWIGtevQjZZG2iQ=
+	=
+X-Received: by 2002:a05:6512:6d0:b0:5c3:a142:baac with SMTP id 2adb3069b0e04-5c505569c88mr270163e87.55.1796961421690;
+        Thu, 10 Dec 2026 19:57:01 -0800 (PST)
+Received: from dau-home-pc.. ([212.35.185.226])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a66c9bsm266900e87.79.2026.12.10.19.56.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 19:56:59 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: Matthias May <matthias.may@westermo.com>
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	davem@davemloft.net,
+	horms@kernel.org,
+	dsahern@kernel.org,
+	willemb@google.com,
+	idosch@nvidia.com,
+	fw@strlen.de,
+	u9012063@gmail.com,
+	mazin@getstate.dev,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
+Date: Fri, 11 Dec 2026 06:56:52 +0300
+Message-ID: <20261211035653.666630-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <3d4721de-96a1-4f61-b06c-192059f4009a@westermo.com>
+References: <20261208033824.215908-1-littlesmilingcloud@gmail.com> <20261208033824.215908-6-littlesmilingcloud@gmail.com> <3d4721de-96a1-4f61-b06c-192059f4009a@westermo.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,143 +111,49 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203091913.265684-1-gaoxingwang1@huawei.com>
-Message-ID: <willemb.3846957333b3@google.com>
-Subject: Re: [PATCH net] net: ipvlan: fix vid leak when lowerdev loses filter feature
-From: Willem de Bruijn <willemb@google.com>
-To: gaoxingwang <gaoxingwang1@huawei.com>, netdev@vger.kernel.org, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: kuniyu@google.com, liuhangbin@kylinos.cn, dskr99@gmail.com, 
-	maciej.fijalkowski@intel.com, maheshb@google.com, zhusicong@h-partners.com, 
-	huyizhen2@huawei.com
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-gaoxingwang wrote:
-> I have found a memleak in ipvlan, here is the detail.
-> 
-> ipvlan forwards ndo_vlan_rx_add_vid/ndo_vlan_rx_kill_vid to its lower
-> device via vlan_vid_add()/vlan_vid_del(), which takes a reference of
-> the vid on the lower device.
-> 
-> The kill path is guarded by vlan_hw_filter_capable() in
-> vlan_kill_rx_filter_info(): when the device no longer advertises
-> NETIF_F_HW_VLAN_CTAG_FILTER, ndo_vlan_rx_kill_vid is skipped. The
-> filter feature is inherited from the lower device, so turning off the
-> rx-vlan-filter of the lower device (e.g. via ethtool) also clears it
-> on the ipvlan device and breaks the add/kill pairing: when the ipvlan
-> device is later unregistered, the references it took on the lower
-> device are never released, and the vlan_info/vlan_vid_info objects
-> leak once the lower device is unregistered as well.
-> 
-> Reproducer (kmemleak, e.g. on bond0 which exposes rx-vlan-filter in
-> its hw_features):
-> 
->     ip link add bond0 type bond && ip link set bond0 up
->     ip link add ipv0 link bond0 type ipvlan mode l2
->     ip link set ipv0 up
->     ethtool -K bond0 rx-vlan-filter off
->     ip link del ipv0
->     ip link del bond0
->     echo scan > /sys/kernel/debug/kmemleak
->     
-> BUG: memory leak
-> unreferenced object 0xffff0000d148e000 (size 256):
->   comm "syz.2.759", pid 4740, jiffies 4295212514 (age 1787.924s)
->   hex dump (first 32 bytes):
->     00 00 fc b7 00 00 ff ff 00 00 00 00 00 00 00 00  ................
->     00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
->   backtrace:
->     create_object usr/src/kernels/mm/kmemleak.c:766 [inline]
->     kmemleak_alloc+0xb4/0xd0 usr/src/kernels/mm/kmemleak.c:1038
->     kmemleak_alloc_recursive usr/src/kernels/include/linux/kmemleak.h:42 [inline]
->     slab_post_alloc_hook usr/src/kernels/mm/slab.h:774 [inline]
->     slab_alloc_node usr/src/kernels/mm/slub.c:3543 [inline]
->     __kmem_cache_alloc_node+0x340/0x470 usr/src/kernels/mm/slub.c:3582
->     kmalloc_trace+0x44/0x100 usr/src/kernels/mm/slab_common.c:1050
->     kmalloc usr/src/kernels/include/linux/slab.h:609 [inline]
->     kzalloc usr/src/kernels/include/linux/slab.h:730 [inline]
->     vlan_info_alloc usr/src/kernels/net/8021q/vlan_core.c:153 [inline]
->     vlan_vid_add+0x1a0/0x438 usr/src/kernels/net/8021q/vlan_core.c:329
->     ipvlan_vlan_rx_add_vid+0x44/0x60 usr/src/kernels/drivers/net/ipvlan/ipvlan_main.c:422
->     vlan_add_rx_filter_info.part.0+0x78/0xa8 usr/src/kernels/net/8021q/vlan_core.c:211
->     vlan_add_rx_filter_info usr/src/kernels/net/8021q/vlan_core.c:171 [inline]
->     __vlan_vid_add usr/src/kernels/net/8021q/vlan_core.c:306 [inline]
->     vlan_vid_add+0x344/0x438 usr/src/kernels/net/8021q/vlan_core.c:336
->     vlan_vid0_add usr/src/kernels/net/8021q/vlan.c:372 [inline]
->     vlan_device_event+0x544/0x1110 usr/src/kernels/net/8021q/vlan.c:413
->     notifier_call_chain+0xd0/0x1e0 usr/src/kernels/kernel/notifier.c:93
->     raw_notifier_call_chain+0x44/0x60 usr/src/kernels/kernel/notifier.c:461
->     call_netdevice_notifiers_info+0xa0/0x160 usr/src/kernels/net/core/dev.c:2040
->     call_netdevice_notifiers_extack usr/src/kernels/net/core/dev.c:2078 [inline]
->     call_netdevice_notifiers usr/src/kernels/net/core/dev.c:2092 [inline]
->     __dev_notify_flags+0x10c/0x210 usr/src/kernels/net/core/dev.c:8872
->     rtnl_configure_link+0x130/0x180 usr/src/kernels/net/core/rtnetlink.c:3379
->     rtnl_newlink_create+0x268/0x660 usr/src/kernels/net/core/rtnetlink.c:3566
->     __rtnl_newlink+0x99c/0x9f0 usr/src/kernels/net/core/rtnetlink.c:3778
->     rtnl_newlink+0x6c/0xa8 usr/src/kernels/net/core/rtnetlink.c:3791
-> 
-> BUG: memory leak
-> unreferenced object 0xffff0000d40e3280 (size 32):
->   comm "syz.2.759", pid 4740, jiffies 4295212514 (age 1787.924s)
->   hex dump (first 32 bytes):
->     a0 e0 48 d1 00 00 ff ff a0 e0 48 d1 00 00 ff ff  ..H.......H.....
->     81 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00  ................
->   backtrace:
->     create_object usr/src/kernels/mm/kmemleak.c:766 [inline]
->     kmemleak_alloc+0xb4/0xd0 usr/src/kernels/mm/kmemleak.c:1038
->     kmemleak_alloc_recursive usr/src/kernels/include/linux/kmemleak.h:42 [inline]
->     slab_post_alloc_hook usr/src/kernels/mm/slab.h:774 [inline]
->     slab_alloc_node usr/src/kernels/mm/slub.c:3543 [inline]
->     __kmem_cache_alloc_node+0x340/0x470 usr/src/kernels/mm/slub.c:3582
->     kmalloc_trace+0x44/0x100 usr/src/kernels/mm/slab_common.c:1050
->     kmalloc usr/src/kernels/include/linux/slab.h:609 [inline]
->     kzalloc usr/src/kernels/include/linux/slab.h:730 [inline]
->     vlan_vid_info_alloc usr/src/kernels/net/8021q/vlan_core.c:196 [inline]
->     __vlan_vid_add usr/src/kernels/net/8021q/vlan_core.c:302 [inline]
->     vlan_vid_add+0x20c/0x438 usr/src/kernels/net/8021q/vlan_core.c:336
->     ipvlan_vlan_rx_add_vid+0x44/0x60 usr/src/kernels/drivers/net/ipvlan/ipvlan_main.c:422
->     vlan_add_rx_filter_info.part.0+0x78/0xa8 usr/src/kernels/net/8021q/vlan_core.c:211
->     vlan_add_rx_filter_info usr/src/kernels/net/8021q/vlan_core.c:171 [inline]
->     __vlan_vid_add usr/src/kernels/net/8021q/vlan_core.c:306 [inline]
->     vlan_vid_add+0x344/0x438 usr/src/kernels/net/8021q/vlan_core.c:336
->     vlan_vid0_add usr/src/kernels/net/8021q/vlan.c:372 [inline]
->     vlan_device_event+0x544/0x1110 usr/src/kernels/net/8021q/vlan.c:413
->     notifier_call_chain+0xd0/0x1e0 usr/src/kernels/kernel/notifier.c:93
->     raw_notifier_call_chain+0x44/0x60 usr/src/kernels/kernel/notifier.c:461
->     call_netdevice_notifiers_info+0xa0/0x160 usr/src/kernels/net/core/dev.c:2040
->     call_netdevice_notifiers_extack usr/src/kernels/net/core/dev.c:2078 [inline]
->     call_netdevice_notifiers usr/src/kernels/net/core/dev.c:2092 [inline]
->     __dev_notify_flags+0x10c/0x210 usr/src/kernels/net/core/dev.c:8872
->     rtnl_configure_link+0x130/0x180 usr/src/kernels/net/core/rtnetlink.c:3379
->     rtnl_newlink_create+0x268/0x660 usr/src/kernels/net/core/rtnetlink.c:3566
->     __rtnl_newlink+0x99c/0x9f0 usr/src/kernels/net/core/rtnetlink.c:3778
->     rtnl_newlink+0x6c/0xa8 usr/src/kernels/net/core/rtnetlink.c:3791
-> 
-> Fix this in the NETDEV_FEAT_CHANGE handler: when a filter feature bit
-> is about to be cleared, drop the vid references the ipvlan device
-> holds on the lower device for that protocol while the bit is still
-> set (otherwise vlan_kill_rx_filter_info() skips them too), and push
-> them back if the filtering capability returns.  This is the same
-> per-protocol handling that vlan_drop_rx_ctag/stag_filter_info() and
-> vlan_get_rx_ctag/stag_filter_info() give a device whose own features
-> change, so reuse those helpers.
->  
-> macvlan is not affected: it propagates the feature changes with
-> netdev_update_features(), so the vid references on the lower device
-> are dropped and re-added automatically by
-> vlan_drop_rx_{ctag,stag}_filter_info()/vlan_get_rx_{ctag,stag}_filter_info()
-> in __netdev_update_features(). ipvlan assigns dev->features directly
-> and bypasses that cleanup.
->  
-> Fixes: 2ad7bf363841 ("ipvlan: Initial check-in of the IPVLAN driver.")
-> Closes: https://lore.kernel.org/netdev/6a4cb6ca.57639fcc.86d58.000b.GAE@google.com/
-> Signed-off-by: zhusicong <zhusicong@h-partners.com>
+Hi Matthias,
 
-This patch fails to apply cleanly to the current net tree, so CI checks
-were skipped. Please rebase onto current net and fix the author/DCO
-trailers (add an in-body From line for zhusicong and your own
-Signed-off-by if you are forwarding the patch). Also please trim the
-commit message, esp. that stack output, to the relevant parts.
+Thanks for the revised test and for pointing out the ARP case.
+I'll rework patch 5/5 using your version as the starting point,
+keeping the changes smaller and retaining the ERSPAN COS checks.
 
-pw-bot: cr
+> I did not expect a failure when sending "other" frames in IPv6 as outer
+> with fixed values.
+
+I checked ARP through native ip6erspan in a VM on net-next
+d61ae230f2f0 and on the same base with the full v9 series. I configured
+a fixed traffic class of 0xb8 and hop limit of 37, leaving encaplimit
+at its default of 4.
+
+Capturing on the receiving underlay veth gave the following outer
+IPv6 fields. Each pair is traffic class / hop limit.
+
+                              Base          With v9
+  ERSPAN v1, ARP              0x00 / 37     0x00 / 37
+  ERSPAN v1, ARP + VLAN       0x00 / 37     0x00 / 37
+  ERSPAN v2, ARP              0x00 / 37     0x00 / 37
+  ERSPAN v2, ARP + VLAN       0x00 / 37     0x00 / 37
+
+The VLAN cases used a single 802.1Q tag with VID 100. Untagged IPv4
+Echo Requests through the same tunnels provided a control and had
+the configured 0xb8 / 37 on both kernels, for both ERSPAN versions.
+I verified the captured fields with tshark and directly from the
+outer IPv6 header bytes.
+
+So the fixed traffic class is already lost for ARP on the base
+kernel, while the fixed hop limit is honored. The v9 series
+preserves that behavior.
+
+This agrees with the non-IP path in ip6erspan_tunnel_xmit():
+dsfield starts at zero, and the default branch only copies the
+flow template into fl6. ip6_tnl_xmit() then uses dsfield to build
+the outer IPv6 header.
+
+I already have this issue in my list of findings. I'll follow up
+with a separate fix in the future.
+
+Thanks,
+Anton Danilov
