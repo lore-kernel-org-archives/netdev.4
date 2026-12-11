@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027027;
-	b=Op5xKxhaYaBQZE0VsIFq81VILC2M0Ea6DmIMsDSIj05/Zc9tpf4tBXmiF8Ff5MQVgIsd
-	 i9y4ZzwlNaO07mBsnTxo7AQjBXr8jtAzq1wkQzZK4bwhjw2e3RuIsiLytZ7CFd3Vlqx31
-	 HbbpPFoPYjzvxJK9w+v7C3uBfRUy8rH2Tywg/6aC1JiPlMPZupfgSp5D7lh3embTk5CY8
-	 Aa3pK1vjS5PwiE204is1ByTI2Hj7+TlqrV9h93BokuqWI05gIdhidXcwky04UALZPOpbE
-	 yC33h4rMVNi5i1i339LDOOrstiSRvx3GlIwmWpq/bUgGxQxKpGhVyU9kVkxrmT2mL/Q==
+	t=1797027025;
+	b=z8/BvN/jiaVukmR8OzbRsnR6DjYcuuU8YK5klRNnJ0HCzWZv7PhELnMOP836ydbm+unv
+	 U2kczp1dibCGr1xz0ljYXkxrk7OC4vBwetDs/u2jDSAdOx2RuU8AVRZvGwjctNxqE8nge
+	 DYKEdV7TT8TPJ6Y6vgJTF1OK1PLZLYUQYl/vzo+RLXx2XSQJ4ZXpqc7YFpCfIf5Hi09Q/
+	 Hncta8yGFtOpXkGeNCgtZGh7uxDy3WdxNnDUHFyD3hdutJqegOYeAyNesd5Mo0E4uoM8R
+	 dVS74ovAqhkECzxZz1mEAYMXQZhQNg7j5b+mal9BF6TFaE/Cp9bViiNvEP+bIQJ2Aow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027025;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=wOQXWnXHeP0juREPZauEEwKJM2wh9VEY8l0dsu5qhk8=;
-	b=Yx9lNpiISVETxKv1kQF7xW91CQTfJD9x+8/Hz5jFY2rr/OLjFKfYqKKoBqVUfjRR+Gx4
-	 nWkhHDKLsmmSSSog3rrrQB4de1MnG3bL3+iYNGy4XZTP7KJ6bqQgkcnWTqQ53PcfQdgij
-	 ePmWjZmMmQNzDJgCEIzcU8qNnKaSIwMNrRY+6BJuWKVACaHYgHN8uJBNfsshjoy+nt7ok
-	 yXArtLE6+p3bVDLBpOYhwXmiwIVbZlgh9A2E9NpL0msfi0m6JbEyRuMrC0uHp21TonUOv
-	 i+4Reyydx6JCAIK4ohZMeY5legThydJq5zR27Tn7E3uHhK/f7LdQo3JESkrZVzrf5sA==
+	bh=AtLxwEsQ/OFDRkUrVgHbbtdHMaEroFqNZv6v52UGrSw=;
+	b=CaQ5rTj2+t1PRaS8x2IPLuLYAAy8humNOxLf4IxHOT/2C5pCuptiOj9Fq0WLSB7Bd2UI
+	 Dx1ahepeGBwv9iytTZ4AWOn7WPf9lfbt7CYAJKo1TaPZOMmPB0mJv4CHAk9BMDqwbBNnM
+	 rHk3Y9nQMg5dbRfoK0xwCPo1lQcgylJ1bT+syZD8KJMdEqTfDK/MwEEDRfa+vNAr0sih2
+	 4XEGX0QEwxjaIuP67YZpvmhk4d5RGkd3IYrWeydCYlL6+FsFmO0lU/FZfSnFv8bTe5k94
+	 dAK44HekYXDztIIiDMTo/p6JPb2GYJRpXw6l9+eAOQj4GpXsZ1A53JDgNHJx2uwfvCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJzVqNXD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajJtGzuf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360B3606A325;
-	Fri, 11 Dec 2026 22:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AF7606A335;
+	Fri, 11 Dec 2026 22:10:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJzVqNXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0B4E1F01566;
-	Fri, 11 Dec 2026 22:10:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajJtGzuf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641091F0156A;
+	Fri, 11 Dec 2026 22:10:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027026;
-	bh=wOQXWnXHeP0juREPZauEEwKJM2wh9VEY8l0dsu5qhk8=;
+	s=k20260515; t=1797027025;
+	bh=AtLxwEsQ/OFDRkUrVgHbbtdHMaEroFqNZv6v52UGrSw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bJzVqNXDxEyqJF7VuMNykm2d4s724vyimQmI5vr75zzpA95HMCgKTGfpJ9RwmwC7a
-	 1f66IXkVM4TWb8K4FzbTXyg311vtf0PJjSKaEiFUyGdJh16q99IwtHufg/44Orc+Ai
-	 UsoV+5Fu9+R2RQO1K/mJU/GtVNNXy3Rgvt23JY3ee1QaL4PL/dOeUpiCGGV3nXCWhZ
-	 I5Vaywo/+KmqcZQJPOOzgfys7N/lTKQk6eawm3Cf1L6QuwFeniqHTE8HezBBi2kaci
-	 NunCjziWCSwFp5gvuBfITsO3opijqawrWiyOxj/5gaDEb78aAhXXaKPoUV+zcLwPBo
-	 00x3g/ZQbi/WQ==
+	b=ajJtGzufszVsxBZPiB1XuWSbWlEvBaxQwqboNSlEPEUUiaX4TGiLCx2u2Ky63SY4D
+	 q8t44f4BX0E1iuXwXXvbW3s0z0hcAU0QH8w41pv/XcKa7VZGxAOuyqLizyGsq9Mp78
+	 U9OAHtLeCuZIHH/VmsW5eauPKIw/xBHNlDE99TfZYLq2evIsh0USDZiy3ggYSusbWN
+	 H1dKy6Ouby0Sf0DLwuWUbkP2tuQ7YDDHSZLynDqQLDBjdeXZNXjEvofliXmDCE8hO7
+	 EEUeLP3T6D05XU+A4aSIcGkkNMd0FO8MadzMLZmHfgH/iqlalkJ81br6wT2uM8+Qzp
+	 ah8dOgl04v0wQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C053808236;
-	Fri, 11 Dec 2026 22:10:26 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B7B3808236;
+	Fri, 11 Dec 2026 22:10:25 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,37 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] dt-bindings: net: dsa: lan9303: add Microchip
- LAN9354 compatible
+Subject: Re: [PATCH net-next v2] net: dsa: mv88e6xxx: Fix potential IRQ domain
+ leak in polling setup
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702702541.976783.157827219916566646.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:10:25 +0000
-References: <20261208-lan9303-compatible-v1-1-9ab313ccdd2a@bootlin.com>
-In-Reply-To: <20261208-lan9303-compatible-v1-1-9ab313ccdd2a@bootlin.com>
-To: Paul Louvel <paul.louvel@bootlin.com>
+ <179702702390.976783.3257307012836352872.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:23 +0000
+References: <20261207072536.2457908-1-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <20261207072536.2457908-1-liguangshuo@mail.sdu.edu.cn>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 08 Dec 2026 17:25:34 +0100 you wrote:
-> The driver has matched "microchip,lan9354-mdio" since commit 13248b975038
-> ("net: dsa: LAN9303: Add basic support for LAN9354"), but the binding only
-> documents the two SMSC compatibles. A board using the LAN9354 therefore
-> fails dtbs_check even though the driver binds.
+On Mon,  7 Dec 2026 15:25:36 +0800 you wrote:
+> Polling setup creates the common IRQ resources before starting its
+> worker. If worker creation fails, probe skips the IRQ cleanup path.
 > 
-> Add the compatible to the enum and mention the LAN9354 in the title and
-> description.
+> Release the common IRQ resources before returning the worker error.
+> 
+> This issue was found by our static analysis tool under development.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] dt-bindings: net: dsa: lan9303: add Microchip LAN9354 compatible
-    https://git.kernel.org/netdev/net-next/c/3c1aa2ee6bd8
+  - [net-next,v2] net: dsa: mv88e6xxx: Fix potential IRQ domain leak in polling setup
+    https://git.kernel.org/netdev/net-next/c/8e83fbacef4c
 
 You are awesome, thank you!
 -- 
