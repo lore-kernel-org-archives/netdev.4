@@ -1,91 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797007276;
-	b=f36ciDUFEpb+7AdmDmoih6j6D/rAmyyXFm7GbWc9r/X1GDZG+beowdMl5xVhc87z87N7
-	 AgEQJLVqUbNKZGRqgwnyOrFVAvydmJ46xDLnX9NLxrO5eY9cj5lI1T1trKNVzHT7VgIm3
-	 /2/FAHW57kuVK+iAhcG8dO/SRZYXKqNNsOm83qpZABeCpfBoL708SwczBkX2UVx3pnPD6
-	 xmoOt3QjDeXUZR1Sm8iWjTU6ewzRFxM+kdlXpRGwljuFAxgQ9EHFb95WGXf4zi+et2yrp
-	 npPM3ZC1gKLMOssVoZe7rDvCsE2SJhdfQzh7/VXVSs1+2yLdJQPtXIwnGJlQTJqDdxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007276;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dRkhpUWOv/9899o1jm0rKQFrceVIj6vhGBnsOG1Yzfg=;
-	b=3/pcrTNB1nC6eqlUYWiL7rMJqgssN7F6Y/tooOo5/9oSbsMMKdjH3Oa8ZHGoq4vu3MmB
-	 dTCM8M6KACbfksrrwNtPTnvRTxDfkdKSgCZGmlLktUcnk5jr93p2rtAdmh91ljiGfbv+4
-	 q7RnnIwmRqqd4b9hzO3EsBSvZicx1Rpl4FlZ9FuSEh5VyfbK6poZ+u9PXwjcMEsiRVsA9
-	 t+nUbvuGnmbeFZ4wWvcT6kWVjC/4HrKj2UwEEXNrmXaiSpU8AfBwH7YNLrNPbuHySoBky
-	 SZP4wZfE6Pw6QYERtsC8pqtX378tPQ0M5MXXYEJw9q2yrx2TavcfczpXDvyPg+XJ1rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fzQSPFyP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797007373;
+	b=lT3dOi2luVVhuxkY37JfECI9k95v/Hv1XazqPXYawgH0P6H5K88DQ8456mR9elrJExBR
+	 HalfdvEkkgzG+LSMmhhCiIwYs1Ufv2SWh8r8eq7XzwpE5DeuefgFSpon42YeOV7mwT1cg
+	 68PHj7RfTr3FHvDDyHBYEG6xqgLoDesII1yJbKPZAyIul9550xgNUBWXHRaYh+4syfWOF
+	 /dvp4SiolMfuc+hEvQeWeMxzeIFJTh0z6/4hDtV7OnqG1AX5faggbd1EgsOyt9yfSoaJj
+	 cV3g5NDJRusfdQIJnAMk1vkGaD21+aUMkID02DZomRlPHMbAFWbYIRAz/wO326d0yMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007373;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=IbFvG82ZeBswPH6ud2T908vchV8RLoE7FZsQV8hobI220ILJWDsK77SYSS9wcrLoeajM
+	 W9wIcKCUcAy98T9PZOnvRTvGVsYmL6mxaK8HGiHjJN5e/pso6yR2Rs43ZMbBvMC9ubZXD
+	 gETvXnhiw6vrIH6woJJxYeiz3rZL8giVeR33Wumqt3Ce2w4Yj3svwWSNoTHSH9co2mGNv
+	 NqOCVWWp6og4fZo49d9DFVh1f4LWd2LJAWq5zUQsSoF5p0UK7zRoQU0Js/H5CAwmFYcmY
+	 lx9vHAH9mZTUqI1KZRhnRH3Y6ZPUmGDCcp9qTqN2+Q6RNQ4A0/AwVjWnx/BesyRU58A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIT4Kexk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6387606A327;
-	Fri, 11 Dec 2026 16:41:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6387606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4439606A31A;
+	Fri, 11 Dec 2026 16:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fzQSPFyP
-Received: from pengutronix.de (p20030102af17cb000705791b5e148598.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:705:791b:5e14:8598])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id F2B50202967;
-	Fri, 11 Dec 2026 17:41:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797007270;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dRkhpUWOv/9899o1jm0rKQFrceVIj6vhGBnsOG1Yzfg=;
-	b=fzQSPFyPRDVSi73M6aGmBdYxSAk9ua0vV1rybrH7NdXBhwAIgcPedAP66fj5gHLvjbaJKD
-	vIt8PgbmX56ycW2JcBUmegKYWD/jVehl84g0Ecz68plnsn23do7FmuafRYQKQt6Mb/PEG8
-	dtW8yEom5Dgxb+Ud3/u5JVHYDVZ+NewS8N1i7OODAJVo21R1JO2ujPOPdgy5SUTarum56I
-	bI2mqlOj5g490qZUzFySP9ewvHVExZrpIAzASAI4zIoTsrs5pSDUaBFLhj8lHDmAoA4gyf
-	9d9AYvO89wgsbFGZqeEFQo9mSNadzwDXOA9d5NpMnJQXIgrDXgFquDZKtaVJlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797007270;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dRkhpUWOv/9899o1jm0rKQFrceVIj6vhGBnsOG1Yzfg=;
-	b=Q6ufoNTNrM/h5Wco865DJeOlza/qkkiXJKOyeqqYtAoftHt/pQd7VGAlBMT1xC33SLVHTj
-	AoMcP7QRIgZWqIzVyE4prZZyLo0G//tX7S6+7wZmm0rdpWJm2xzabA9klZU7q8pFZBqagl
-	YvLyz8O92ww8jj9YklOrzKnRDLUyhRP+g6161eVJM7EV3ho9mGehmIyi/btiz1OQ7D/97d
-	Ufk3KX1U/AfUzTkuzuOPMlI1VkZ/9mQXf71DfPPycQMYP6LAKqQ24lkVBwqsy2Jqh6GfvR
-	g4yOhYa3xLj+DdMsstQT9xHAUNRkOZO3SotzuPciCrnsw26/aFOpbCN6Zh75ZA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797007270; a=rsa-sha256;
-	cv=none;
-	b=LL8rVF8KUhg1aFH7kRp/CbSXp4SOMZFS4i+sdZ8sPnuqKk5D4Z8OJ7yEIbF4+OfAOEmWju
-	t1nUxKyiefaWVWhV5XRfgNLizrZEZFgVZmeCq7OJcXp1hOT0o+tBMd6fxpO4vMK632L6/u
-	mZeQvx+5LKVE/MDQTFZs59KXCDCHDFSSxAcvGP/7ccKo5sCLi5T3t0pI9kTUTkqZFhIZAg
-	YJUuBcFenc0vaIYndh+sOmkI3pEZoZTPCjrFm7M2KhR8LozMNkACK2l5u8rCn6WOsUlbmz
-	rfyPE9bURE2TnbUo8yTISu0v2h4HMIbc/2OYVyaD03i+zvgxFHPJKgFfQFziQw==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	socketcan@hartkopp.net,
-	kernel@pengutronix.de,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 15/15] can: gs_usb: gs_usb_receive_bulk_callback(): no need to assign CAN_ERR_DLC
-Date: Fri, 11 Dec 2026 17:36:45 +0100
-Message-ID: <20261211164003.4117333-16-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211164003.4117333-1-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIT4Kexk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BFA1F01562;
+	Fri, 11 Dec 2026 16:42:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797007373;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IIT4KexkuFJF68UjAbsMD0PMVhhQcN0Nu8vJ742nLj86RZ3064hmdJuXsbQKbeOG6
+	 JJs0IHYjDREcEmw3Zs5U/WK7RjR7Wk9DrpV+tvCC6lTHyvWgF6fWhghKXUTOr5NaNH
+	 Bc+adOEYlDMJszDIUuugw2qmMoBAmCqHJLf570Rm+LdmazWQc0HKIM/ws8p6GQDH2y
+	 S113g43WwUmVHn8YJCiiqcKu9nZVHQ0aSOHbJeP8+YDmCjfqE4dY48LX9nHL1sFUtr
+	 2b2fKm2Cq+oCKuFVhKSqkjFtBfIGf2OgnfLwOpYe2z0oM7lagKR9zQAT7ph8ucZe13
+	 P5+3bgt4M1+Rw==
+From: netdev-bot+sinfo@kernel.org
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
+ kernel@pengutronix.de, kernel test robot <lkp@intel.com>,
+ Dan Carpenter <error27@gmail.com>
+Subject: Re: [PATCH net-next 01/15] can: gs_usb: gs_usb_probe(): fix return
+ value check of gs_make_candev()
+Date: Fri, 11 Dec 2026 16:42:52 +0000
+Message-ID: <179700737270.3307.302438633896491852@kernel.org>
+In-Reply-To: <20261211164003.4117333-2-mkl@pengutronix.de>
 References: <20261211164003.4117333-1-mkl@pengutronix.de>
+ <20261211164003.4117333-2-mkl@pengutronix.de>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,31 +65,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-There's no need to assign CAN_ERR_DLC to the length of CAN error frames
-allocated with alloc_can_err_skb(), this function already sets the length.
+Hi!
 
-Remove unneeded assignment of the CAN error frame's len.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Link: https://patch.msgid.link/20261208-gs_usb-cleanups-and-fixes-v2-7-6425fe68619b@pengutronix.de
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
- drivers/net/can/usb/gs_usb.c | 1 -
- 1 file changed, 1 deletion(-)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 72b2fbfb659f..18d154d97816 100644
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -867,7 +867,6 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 			goto can_rx_offload_irq_finish;
- 
- 		cf->can_id |= CAN_ERR_CRTL;
--		cf->len = CAN_ERR_DLC;
- 		cf->data[1] = CAN_ERR_CRTL_RX_OVERFLOW;
- 
- 		gs_usb_rx_offload(dev, skb, hf);
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.53.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
