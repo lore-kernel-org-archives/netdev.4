@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002511;
-	b=g8aGL+c1KOiVcdaz9uitZ9Z42DLo/C3WCjdJdMdsvdKbmahlm6SVygHR5wgRDiiAQ7jP
-	 SGGGHzMwcgNqxIB3ESxpDBnljDc1YIBsbqHA9kYvHh0nE00yfD3b1UdjTFwpGYKirw/QF
-	 lxTCev6884B0RVwScj6diPxbLo68WBwsh8junkKmu6mug7+7DrPjnJeuUPtQWTbz9zN7Z
-	 IFXPmyo4HpDGBuM9wSSjMI2gJ9PojLcOVabUEjX8Cp/2PxVgfahG/sqJU7TwfmyqilFtj
-	 uGrIRfEmaSC/VVgaSd3ta/6hSkiAH9j2BByUjocHf+Atif+CwbZmZv9/g22HVM+CRDw==
+	t=1797002631;
+	b=XukKSe9gEgbw9NqIRPBKRjzSeOmD6KiPF2tW6h7P1oyOsNfhnXJ0/G6IAmNqW3obOhce
+	 AfS4l7wvCqE+wRgXDHITDa7KsGi9A/p+4AXAitsQKpOXS+kzzlajhDg/pjTUCcFVE3ghh
+	 216S9QcggGOSwud1pVlF2DgF33ryX7mo4Pt8d8K1YBOxlH2rxK/DZshJJZpwrnUh6Mrkt
+	 BrwhmwcICEPKPMnrhxVrzWQfMNVGkk/bJlZVohfqhRsvy+utkeM3xZaeYOCG5+3703Pvl
+	 N1uuPg41egGAAtACc7HvvgS1WH+f3TjsR4+JoAdMY0lBCG6UwA0ldoFg2ZJBSvoYwVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002511;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=CCu+PyrKhBpgq1NZe1asSCbz8U2L4Xrwv+G1dO+IN3g=;
-	b=BsbWCUlb+fD+FCd9xtWUSk5A6dRfj2fe2sNPZh3ohtj7GYMzMc01RSRGGGSIQNfNpJHg
-	 91SOi/rqwubzqYhEt9wDoW6psGpGeftLfje8RkkM74nZdOtH9JXOG7XJcboJCK/wy7DyD
-	 hFWHWXkNlhqr9ODIKbycIp4u0duc0kswvU5ofjKHVZXMZmRhXou+Ef49p2hJkBVrxUHIm
-	 YlD1kfi39E9IvB/t1y6xuKvsNeZSM5zBK5oVThhxjw9D2z4ZXsd46jlnUgGp5vMjN0yYs
-	 xUyapbbAGDniFyz+H130O4k1teH3OuGw6VVnzREZjiPnwlofEiGGnoJSwPpw0X/Y0Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002631;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=gpo7iMyQcOZcH308TBIY/xWJEZr6Yom2ew3IrSa2PBM=;
+	b=U7BT6N4XFIApaBHGgF5A2wQrYYPKxrTFeOqnmzRD/eX52rG0BXNZFLTyx2n7TIr3nUVs
+	 J6EzfkG6t8DBXbJ9hiowooQwZrex+lAMLA3b+4b4jzglZMByNDuEmBf76ttTasZEO3wLa
+	 x7FATAfD27QfONmZIUqY7iywuc7kkklbd7S5V+fa9MuQifo7c4edwT3/MKRQRfZXn5RPs
+	 08aPnoJswZtK4IMU8TyeRGyZYihF5gE0eG97FDfVR5IKuJ8H30pebbku6sWs4eiKJKPHh
+	 vc5//4P9GGZCuNfPr7tGiRtpnYJkA1RSIcWzsQ83yq9cQZZxBZynoC6rPHQTXo2n2ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="A+2YI/X8";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bY9yKqoD;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A08606A31A;
-	Fri, 11 Dec 2026 15:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5A08606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5D6606A329;
+	Fri, 11 Dec 2026 15:23:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5D6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=A+2YI/X8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=CCu+PyrKhBpgq1NZe1asSCbz8U2L4Xrwv+G1dO+IN3g=; b=A+2YI/X8b0I6Eje2ajcdN00+sc
-	rIgVw/9wycfNyMGdLdMPZM3ShMBdNTKPa79PxY3+o/urVTKI2tB5CSDt8iRflR2sJUaArL3EqnuFm
-	rnV4qwjuFnCoNJHa5cGW27FsXD7xA+y/z8RZ56EQzwjEfkLem9VXslueZvJnaltTlr2M=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xc2Qy-004cq9-Fj; Fri, 11 Dec 2026 16:21:20 +0100
-Date: Fri, 11 Dec 2026 16:21:20 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Chukun Pan <amadeus@jmu.edu.cn>
-Cc: SkyLake.Huang@mediatek.com, daniel@makrotopia.org, davem@davemloft.net,
-	dqfext@gmail.com, edumazet@kernel.org, hkallweit1@gmail.com,
-	kuba@kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	netdev@vger.kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH net] net: phy: mtk-2p5ge: silent LED error in no pinctrl
-Message-ID: <b12b4174-34b5-4e6a-a4a5-2f29e2ff53f5@lunn.ch>
-References: <2e6d45c3-7d5b-4f89-a69d-a1238e9ab733@lunn.ch>
- <20261211065050.742459-1-amadeus@jmu.edu.cn>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bY9yKqoD
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f219d6;
+	Fri, 11 Dec 2026 23:23:46 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: MD Danish Anwar <danishanwar@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: ti: icss-iep: fix NULL plat_data dereference in the cap_cmp IRQ
+Date: Fri, 11 Dec 2026 23:23:42 +0800
+Message-ID: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,32 +61,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211065050.742459-1-amadeus@jmu.edu.cn>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265b406f503a1kunm75a1dfafe3dd2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTRhJVk8fGkpNSEtLT0lKTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bY9yKqoD6jlBQvuXrZwTOYW3m+RURyWVKf8MwOb8N6aftKE0GTbqv70k57faHOAxxbBFIeHMI6iDk7sc+MgzFaQF3y4ZpzNA0KkZkRCVPcqRKREYoQ8DNmD65kMwPyvWz7w/Yet/Ofjnr9BAog9j8aPRsW8sv5SjDC2FiBGr+yc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gpo7iMyQcOZcH308TBIY/xWJEZr6Yom2ew3IrSa2PBM=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 11, 2026 at 02:50:50PM +0800, Chukun Pan wrote:
-> Hi,
-> 
-> > Doesn't this mean the DT blob is broken, declaring an LED without
-> > matching pinctl. So we do want the error, so that the broken DT blob
-> > gets fixed.
-> 
-> Conversely, if the LED pinctrl is not declared in the DT's phy node,
-> this error will occur [1]. So this error should be ignored when there
-> is no LED.
+icss_iep_probe() requests the "iep_cap_cmp" interrupt before it sets
+iep->plat_data from device_get_match_data().  The interrupt is level
+triggered and request_irq() enables it, so if the IEP block has a pending
+compare or capture event, icss_iep_cap_cmp_irq() runs while iep->plat_data
+is still NULL and dereferences it:
 
-If there is no LED, there should not be an entry for it in DT. If
-there is no entry for it, why is the pinctrl being selected?
+    BUG: KASAN: null-ptr-deref in icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
+    Read of size 4 at addr 000000000000003c by task insmod/79
+    Call Trace:
+     <IRQ>
+     icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
+     __handle_irq_event_percpu+0x115/0x430
+     handle_irq_event+0x59/0xc0
+     handle_fasteoi_irq+0x15f/0x3d0
+     common_interrupt+0x79/0x90
+     </IRQ>
+    BUG: kernel NULL pointer dereference, address: 000000000000003c
+    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-As i said, something is wrong:
+Assign iep->plat_data before requesting the interrupt.
 
-1) The LED is listed in DT, even though it does not exist. DT broken
+Found by static analysis of probe() ordering and validated by injecting
+the interrupt on a QEMU guest with the unmodified driver.
 
-2) The driver is ignoring DT, trying to select pinctrl for an LED
-   which does not exist. The driver is broken.
+Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on v7.4-rc6 (292ac9b693fa) with KASAN + lockdep on QEMU, with
+icss_iep built as an out-of-tree module from the tree's unmodified
+source: with a pending compare event and the interrupt delivered while
+probe() runs, the unpatched driver crashes with the KASAN report above in
+4 of 4 boots; with this change the same interrupt is delivered to the
+handler and no crash occurs in 2 of 2 runs.  Compile-tested with W=1 and
+default options on v7.3 (c03c1a14507d) and v7.4-rc6; checkpatch clean.
+Reproducer available on request.
 
-The warning you are seeing appears to be a symptom, not a
-cause. Please fix the cause.
+---
+ drivers/net/ethernet/ti/icssg/icss_iep.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-       Andrew
+diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.c b/drivers/net/ethernet/ti/icssg/icss_iep.c
+index 8b05db259933..0c20c5185026 100644
+--- a/drivers/net/ethernet/ti/icssg/icss_iep.c
++++ b/drivers/net/ethernet/ti/icssg/icss_iep.c
+@@ -853,6 +853,10 @@ static int icss_iep_probe(struct platform_device *pdev)
+ 	if (IS_ERR(iep->base))
+ 		return -ENODEV;
+ 
++	iep->plat_data = device_get_match_data(dev);
++	if (!iep->plat_data)
++		return -EINVAL;
++
+ 	irq = platform_get_irq_byname_optional(pdev, "iep_cap_cmp");
+ 	if (irq == -EPROBE_DEFER)
+ 		return irq;
+@@ -882,10 +886,6 @@ static int icss_iep_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	iep->plat_data = device_get_match_data(dev);
+-	if (!iep->plat_data)
+-		return -EINVAL;
+-
+ 	iep->map = devm_regmap_init(dev, NULL, iep, iep->plat_data->config);
+ 	if (IS_ERR(iep->map)) {
+ 		dev_err(dev, "Failed to create regmap for IEP %ld\n",
+-- 
+2.43.0
+
