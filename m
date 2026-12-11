@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957672;
-	b=NIUpMS/OE0+BvKlu9VosTWCsNP80kO//HDNrvZ+6t+VpLx0fKVAW0XcGR4m0yjdqOL12
-	 6e/QCOZ+gfltcobJK3Jw8hvnjZxRsl13H1vsaQ3AO1wv+aYAD0JMkCNrWYYjCfE2CAVcF
-	 1cMhGShd7MZDnFJVuvuDmScWMpIHwumV4YzeO8ahqCjZfwS6WZTmpkySLjsM+TTQkFbDR
-	 HZrWHMWFnGr6xGx4IA6n2GUj3VsyauXQ0cFUOEoZT+VMjt0piOoyQdu3IA3xt4a3e0B0C
-	 MBF/jDmNjq9WYMvFt8Fo/dw2yFveGPPk+uQdoursSDEbiENvjNVKN5ysCN7jx1Lmopg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957672;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796957714;
+	b=OA/Rw6ti9euZyPoKnKqgK0Hd06tefdbFa9zOAkg+ZPgpVuJVaUoP18EHpE4IflLYuK8D
+	 WbJuaF+Wkfe/D6przGdkdbGHJtc+qx9sbwk2dFjnWD6/rMWMY86jPdfRxHSCHUMYZ6YTF
+	 hYXAxPVlwzyt1BtiI686XCbt3+LOUnqR8fBr6IgsBAD2MNm3anEXvtHdY2Ik8DGVZ7PNa
+	 jYfItKpRLSe3/BHJanshWRC1IUZlIGWkueXXLlvMYuCMB4v+Spn6+m7yA3pdm2qwXPQc7
+	 oXhx8khDvbB4LLCaM5uoofcpVId/pOqXdaKKeu/mXzJGI0n/gjWVE01JtQHBqao+l4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=B1dNwUvfYcqOJVvN3ZkEqU7YQcOnpW5DVldU2pQIN50=;
-	b=hHO6wZxGsPWS4vnVakUJFloD407BHu/8uCqEMyEjP6caiRfOPjPCFGqwqKY2H75bh2pF
-	 qxX/NYZB8/v8ta6rYUP8+0NFRF4oESv7BItYc00K3ZqMWegDjsd5nMtBLI90kYaNDS7eB
-	 O032IIWKSyVofRwXlylG1PQ9tx8EoO/KWMmA0dGNLYqase8JoCLVF0BNL3LNXb/Z5rKOh
-	 XZjNlxhV27Ub4A3PP+onN01/GKU/qjkIthqbfBeUcYDb84nBZWQq4Gv2LAAwH/3IZw4sl
-	 ILR2kXFH/Qxf7CQ7odb7oWxuRFs7W0R3uzCg7Pz6goNyaSluSR1XshToli4GYgNh4wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eefoT8I7;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I9yhns4Lo4OXCEH/I5is0Cir+dd2jNye/QrPen9Ziic=;
+	b=P/tYrU7wZcaXWI6nwGBbV6coRL2JcYe6NPklXxR/5k3DqLeUQYQMqf3H22ACICyqzOZq
+	 PqipaUkpZxuaztqK04WVvRlwkKAokh6pOvEGwL72dyzPvwKiCAjxAU/O/GrPgn/P6fqYO
+	 owbb6v9Q5VLkeYT/YIsZpquqc8GDB3AaVmYqGvSjGCeyOCClf5s8K3+YQartRmJduJsBU
+	 Ny0Kgl898DS7W833pYjz9+glYBq7ZSytO6InRLKVtiPeCAxbW3qODsPyfB7+aPk2x+b2/
+	 fBDZmanfzKlJoluVCbvwz72sVU1j/dDyTQtxPfn1/dEZMlEh/oMcqeEtYfTVhBLaa3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fdZEpKZB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCABA606A32D
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:54:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCABA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1844606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1844606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eefoT8I7
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f33438950so88959285a.1
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:54:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fdZEpKZB
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4aa5833c263so248077f8f.2
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 18:55:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796957712; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PfzY4otufrUQ3FDLb8QQzyUaYZukBces2bMn2BzmArioU2oS/QIklRLdcIMH5+QR96
+         book4yTZqPNDfUh1KK9yzKQYMVMMP7ejGky6le3t2+ETZAZFbEzLXve9RIvLPIxyjfAi
+         gGNml9htnVbvRGdkPOSPKstMMNAcVLGDjhgeVb6gmj3ZVix6fRq0FcofNpnUrqsEcGpR
+         s2D1Aopw7CQmZyN8T2I2CYot7hBIET+l8YWnsj+MbaD2HMbn4cmYoAlRgRT/9hTVFsW5
+         iLPM5/3Mu44/KRt9/LbU3id1uy9D3DyhT5HVdkOgsil5rlfRUcjbHfhWi4q/p/7eNQhS
+         UNww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=I9yhns4Lo4OXCEH/I5is0Cir+dd2jNye/QrPen9Ziic=;
+        fh=OfZ7+lC4dAd0RWyUeXfCymfDSl56C6gqonadVmvfcH8=;
+        b=XvnwelSIW91zF8eB1H/ewYUC5TKRMqS2UquCHUWOrvJKD39bmn4WiRVPf7QCUdsItI
+         VCYK6zg+6YQbLXyavIoJCrdFyVcnhyb7MK6Cl+YBqsttN6MdHUPUuKwaRDLzqhz2yw2q
+         jdc4EQAjn5P+eEXbDUTWP7lvGzM5pfRrHyBSEieDcA3tEHlXuIMJj63raRUg+acQD0RE
+         ok+nFAjFqMnZJJNR3uX+ZdujNXKzkb4T52Ivp3l2OuK7e4jeEop8pMOE3yKJMgbnGasf
+         aRS14KKSI2xeBHJOpEb9/8EjQJ113Nf0rW24ZLPlo2DGAb6zzQJ7f2s0N6W2gnym7PJM
+         w36A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796957671; x=1797562471; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B1dNwUvfYcqOJVvN3ZkEqU7YQcOnpW5DVldU2pQIN50=;
-        b=eefoT8I7S3djPzO9oxzdPMGm9ONXTwpsD5znISK8X0JH1Aps4oZOTg3EhBURyq6f6M
-         hvezg4vkRptAG0q5bB1DPd6CeenXeUSIRdzUw6VpdlsoxLu+k2lY9jS4INDiQwikpYa3
-         yltOJ0hZKCcj7l3IiwAiLLtv0qFvbTY0dBkFm3G20+614hkq4i857rGvWn7hGnztKQi4
-         juHUQ6K7OtgMTEFQE98wJ8PXY7348rrhD62sk7ay3XXW3O90NSPRqDWRkd+h2moQIZ3H
-         s++CcpvXhtG/NVVxgD9+/hwOUIcgHTUiPKNGDbYhGlC+C6VkbjQqwCiSU1zWiBJUSP9Y
-         TVZg==
+        d=gmail.com; s=20260707; t=1796957712; x=1797562512; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I9yhns4Lo4OXCEH/I5is0Cir+dd2jNye/QrPen9Ziic=;
+        b=fdZEpKZBr6PaKS+cn16MqVHg2fVryZmDNarKcrKOoi0W6yNoD2ncF7JWjDU5qpLwm3
+         +uYqj4atM2fZt8MvsE6jM+BREa6482v+NlKd3kP6Z0OENujTxhHPrmmFQNxK3Dbeqcu5
+         JAruPNYXnHZf0DTwzizFOvcP2D0ub3TZ9+y9lYx3ul2fwCIUiNhBeNVRJqyKADORw3pO
+         oO0unEnhJwXq5vLOSgLjFlkFsyDXqLJeiVA3XcAW/3CNi/qS4bJzRBfLGGkk6wdYKcc7
+         eTly33avbYjp9yWyeSRNKNJcsCkcG6NXxQ2KbbVmYBcRLsB09JCnNgLy6blNQOHeycjt
+         +0Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957671; x=1797562471;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1796957712; x=1797562512;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B1dNwUvfYcqOJVvN3ZkEqU7YQcOnpW5DVldU2pQIN50=;
-        b=Sdj9WK00hp0bUass74hwrVpkFxdCA73b3HujF2eJ+W6eQ8x6+hqwZniXjusXyxaTtg
-         IH1p8v0+6PvOgf7LnE+7Ro3YX3sdPMl70Z3K1NRl0xa3bNE2bPUxAiSjv7XkZs/0wUWd
-         EYjqZMsp7C16VeeXQzo7J18fOVDKw5fAtArrtl1ZByVTTUsg7Z5zBzyN/UfrucZ85/h2
-         QZgYfg9oscGMmZzkcnKy4BcIEU+TqMIHRIaYO8fOSCIcHQng5ZvDyO5R1xt/h51yuZFQ
-         fmIcnpS4dN/2NzhQhrtcvhGst5NZgnE8GxN8Bd3Tcw7Bo8v+vetxnAMf8GbWC8K9X0pk
-         NhXw==
-X-Forwarded-Encrypted: i=1; AL+hErGHwAV9UmTr/b4P9XZviJ8JmzKGeAgH1X6YUKNsdFZN0AyJEvju3vMbXoA528FiG7PdSAeIIYw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8U6ntdfVjdY9IFNn5VJwoY5D3dV6e0EoxRRTtbUquE8VoDKgB9
-	zfOi8xZrbdw2qSsESrEM2HYkjfQjLWiRRtZ/tub4TTcS8nusUG0NaPQha3pjHefUfggGIiRt1Bk
-	t/RP8xkmISw==
-X-Received: from qvwl2.prod.google.com ([2002:ad4:4bc2:0:b0:923:b353:e8f5])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2987:b0:949:75f1:e5fe
- with SMTP id af79cd13be357-94ae6f0c192mr168198785a.73.1796957670547; Thu, 10
- Dec 2026 18:54:30 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:54:29 -0500
-In-Reply-To: <axRasA7KMW4sZXZ2@lore-desk>
+        bh=I9yhns4Lo4OXCEH/I5is0Cir+dd2jNye/QrPen9Ziic=;
+        b=iKoJurIXKBxoYxfT2afh2s11Wv6A/sQFaaBdFwHhQGEWnHWVEBkMvg7XN1CPS0kVVM
+         KcfnCEKegLm4F4zUeJvl/wO7aT2C3XzTlou4O6DXHEneifyZGJvfMAgmadrtzmUsNvrL
+         rohKpRQLaDBLZB/W7u0/dicHrgvVSEbZZmFNZ13Iez+yTby8pX4m5DBbKl/w2M0G6PD/
+         e6Pu/b8ynJ4ur7tpDeUAPmjLOdGHBLr6u5WGqK+x50D0CUrpvBrQnNlLV9nCvP5knDym
+         Kdytg1+A9hOqS9p03pFWXd6fUZVuw005Sm6V406O/J+JmzEuwqKrxP/VWKPZujT/y0BX
+         oBvg==
+X-Forwarded-Encrypted: i=1; AL+hErGf+grYMQPlNVRbiF2XkAVosTNRQaeMT6QIpyvcC5szoiPh8zN0MCZ1JkDwa5cEMMnyqrw7viw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNieoQJtDLEqFDQDoFRyxOJ5euMbr96WVjx6UxkIT0DnhXG1RJ
+	8T929Y5FXQkzWqoE3ki3SSzTWa1dFyUkxbd8o5MGOppeFGzG9Kpo9jdWm4REoCTKo3shy7OAJLE
+	hn2ZJWzDk/sBekkPgawYtNhszkkEvscI0ofumXus=
+X-Gm-Gg: AZFdTZfpaDAdUxxHvNIkrHMSLGnsU9/05T9G1jKHC5xaO3djfF/mAinphZSRcUTD5E+
+	LCmZ/QnI8YlFDFofyDR9vVesg9ems6Gp1SdXP92yavUexu98jLJEi3OYG0yDxV9fCIkivUX7YWZ
+	ntjHoatvpFEjpme0L/iFYfnaF7yaQINFvB1zx44dLgrXIvcy87KSYgmDEVDqG7TIqrG9J3WlHwe
+	WLYw2TFzscRvLSwOG7/FFEzQIn36VYERIDLyn7FE0GS8jbrfp4rs0CDa0zgb6Qlgz1EVUrQiTm6
+	QvdJpfZzZSkLH+nFR7Qg+cySJUk/AJyE/zpNWeZ3K78VMiquzzZktpKlyQumpR2AmesmTzBS7vb
+	OfOFO5R6i6PqvPHn2GThJ0i1g1IxM/sFuQFWHkd0H08F/CY+GaBJz9+NEVyZ1AJ56hzWs
+X-Received: by 2002:a5d:5f45:0:b0:4b7:66fb:b098 with SMTP id
+ ffacd0b85a97d-4e33e2bf257mr1734109f8f.20.1796957712043; Thu, 10 Dec 2026
+ 18:55:12 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,148 +103,176 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
- <179646788378.3146.10539328034123068463@kernel.org> <axRasA7KMW4sZXZ2@lore-desk>
-Message-ID: <willemb.2f46da59961e7@google.com>
-Subject: Re: [PATCH net-next v14 5/5] net: stmmac: rework stmmac_rx to support
- XDP rx multi-buff
-From: Willem de Bruijn <willemb@google.com>
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, ast@kernel.org, 
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com, 
-	sdf@fomichev.me, Jose.Abreu@synopsys.com, boon.leong.ong@intel.com, 
-	horms@kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
-	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
-	matthew.gerlach@altera.com, boon.khai.ng@altera.com, linux@armlinux.org.uk, 
-	willemb@google.com, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, nb@tipi-net.de
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <20261207220307.67956-1-ahacigu.linux@gmail.com>
+ <2f95fbad-7e3e-4cf8-bd78-ceb875fd6991@linux.dev> <CALjTKD==c-GhweNqvHvGvOYt3d_OOMNozLp8er6G8GKTEK5ZJQ@mail.gmail.com>
+ <5b7be7a0-2975-40dd-9610-40680778e94c@linux.dev>
+In-Reply-To: <5b7be7a0-2975-40dd-9610-40680778e94c@linux.dev>
+From: Altan Hacigumus <ahacigu.linux@gmail.com>
+Date: Thu, 10 Dec 2026 20:54:59 -0600
+X-Gm-Features: Aa3M54pKV7ZE8d0SAQA87jm2DG8cYAzwG8TV4qNatAiFzk7f2LXjD9Ju8SKj0W0
+Message-ID: <CALjTKD=9bRQqk12mFERBzf=LY44AZPu_R9BtNKtzwDd4eENcDg@mail.gmail.com>
+Subject: Re: [PATCH net] udp: avoid creating duplicate reuseport groups
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: Simon Horman <horms@kernel.org>, Fred Chen <fred.cc@alibaba-inc.com>, 
+	Cambda Zhu <cambda@linux.alibaba.com>, Philo Lu <lulie@linux.alibaba.com>, 
+	Yubing Qiu <yubing.qiuyubing@alibaba-inc.com>, netdev@vger.kernel.org, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Lorenzo Bianconi wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issue(s) to consider.
-> >=20
-> > Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 1
-> >=20
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >=20
-> > - [Medium] TX descriptor buffer-length field overflow on XDP_TX of a
-> >   tail-grown fragment.
-> > - [Low] net: stmmac: stale xdp_frags_truesize after
-> >   xdp_buff_shrink_tail()
-> >=20
-> > Pre-existing issues:
-> > - [High] Concurrent lockless page_pool direct recycling from a differen=
-t
-> >   NAPI context.
-> >=20
-> > --
-> >=20
-> > net: stmmac: rework stmmac_rx to support XDP rx multi-buff
-> >=20
-> > This commit reworks stmmac_rx() to collect every descriptor of a frame
-> > in an xdp_buff kept in rx_q->state, so the XDP program sees the whole
-> > frame, including any fragments. Fragmented frames only go to programs
-> > loaded with BPF_F_XDP_HAS_FRAGS, and the skb is built with
-> > xdp_build_skb_from_buff(). The xdp_rxq is now registered with the
-> > page_pool page size as frag_size, so bpf_xdp_adjust_tail() can grow
-> > fragments.
-> >=20
-> > > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driv=
-ers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > index c429cb9e1ccbe..0edc92d5fb306 100644
-> > > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> >=20
-> > [ ... ]
-> >=20
-> > > @@ -2351,6 +2349,10 @@ static int __alloc_dma_rx_desc_resources(struc=
-t stmmac_priv *priv,
-> > >  		goto err_free_buf_pool;
-> > >  	}
-> > > =20
-> > > +	rx_q->queue_index =3D queue;
-> > > +	rx_q->priv_data =3D priv;
-> > > +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
-> > > +
-> > >  	if (priv->extend_desc)
-> > >  		rx_q->dma_erx =3D addr;
-> > >  	else
-> > > @@ -2362,7 +2364,8 @@ static int __alloc_dma_rx_desc_resources(struct=
- stmmac_priv *priv,
-> > >  	else
-> > >  		napi_id =3D ch->rx_napi.napi_id;
-> > > =20
-> > > -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id)=
-;
-> > > +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_i=
-d,
-> > > +				 rx_q->napi_skb_frag_size);
-> >=20
-> > [Severity: Medium]
-> > Registering a frag_size here turns on bpf_xdp_frags_increase_tail() for
-> > this rxq. Can a frags-capable program now grow a fragment beyond what a
-> > single TX descriptor can describe?
-> >=20
-> > stmmac_rx() attaches the buf2 payload as a fragment at offset 0:
-> >=20
-> >     if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
-> >                                 buf->sec_page, 0,
-> >                                 dma_dir, &ctx.xdp)) {
-> >=20
-> > This happens on any core with buf2 capability (GMAC4/XGMAC), not only
-> > with SPH. GMAC4 also sets GMAC_CONFIG_JE, so frames longer than
-> > dma_buf_sz can use buf2 or several descriptors even at MTU 1500.
-> >=20
-> > With frag_size equal to PAGE_SIZE << order, bpf_xdp_adjust_tail() can
-> > grow the last fragment to the full page_pool page. That is 16384 bytes
-> > on 16K-page kernels and up to about 64K on 64K-page kernels.
-> >=20
-> > If the program then returns XDP_TX, stmmac_xdp_xmit_xdpf() puts each
-> > fragment into one descriptor and never checks the length:
-> >=20
-> >     int len =3D frag ? skb_frag_size(frag) : xdpf->len;
-> >     ...
-> >     stmmac_prepare_tx_desc(priv, desc, !i, len, false, ...
-> >=20
-> > The descriptor helpers then mask the length to 14 bits:
-> >=20
-> > dwmac4_rd_prepare_tx_desc():
-> >     p->des2 |=3D cpu_to_le32(len & TDES2_BUFFER1_SIZE_MASK);
-> >=20
-> > dwxgmac2_prepare_tx_desc():
-> >     p->des2 |=3D cpu_to_le32(len & XGMAC_TDES2_B1L);
-> >=20
-> > Wouldn't a 16384-byte fragment be programmed as a 0-byte buffer, and
-> > larger ones wrap modulo 16K? The descriptor would then disagree with th=
+On Thu, Dec 10, 2026 at 8:20=E2=80=AFPM Xuanqiang Luo <xuanqiang.luo@linux.=
+dev> wrote:
+>
+> On 2026/12/11 at 9:49 Altan Hacigumus wrote:
+> > On Tue, Dec 8, 2026 at 12:46=E2=80=AFAM Xuanqiang Luo <xuanqiang.luo@li=
+nux.dev> wrote:
+> >>
+> >> On 2026/12/8 at 7:03 Altan Hacigumus wrote:
+> >>> When a UDP socket bound to a specific address connects,
+> >>> udp_lib_hash4() calls reuseport_detach_sock(), removing it from its
+> >>> reuseport group. The socket remains in the port hash chain, though.
+> >>>
+> >>> When another socket binds to the same address and port,
+> >>> udp_reuseport_add_sock() may find the detached socket first and creat=
 e
-> > mapped length and with the total frame length in TDES3. That could put
-> > truncated or malformed frames on the wire, or cause TX DMA errors.
-> >=20
-> > On 64K-page kernels the linear head could already hit this before this
-> > patch. The fragment case is new.
-> >=20
-> > Should frag_size be capped, or should stmmac_xdp_xmit_xdpf() reject
-> > buffers over the hardware per-buffer limit?
->=20
-> This issue is real, but it has not been introduced by this patch since we=
- can
-> have the same issue even on the head of the xdp_buff, not just on the fra=
-gment.
-> I think we should fix it with a dedicated patch.
+> >>> a new group instead of joining the existing one. Depending on the has=
+h
+> >>> chain order, this can leave the new socket as the only receiver, whil=
+e
+> >>> the existing group receives no traffic.
+> >>>
+> >>> Prefer a matching socket that already belongs to a reuseport group. I=
+f
+> >>> there is none, fall back to the first matching socket, as before. IPv=
+6
+> >>> sockets share this code and are fixed as well.
+> >>>
+> >>> The lookup during bind() may now continue past connected sockets to
+> >>> find an existing group. The receive path is unchanged.
+> >>>
+> >>> Found in a KVM test bed without error injection. After four SO_REUSEP=
+ORT
+> >>> sockets joined a group, a fifth socket was bound and connected, then =
+a
+> >>> sixth socket was bound. The sixth one received all 4000 datagrams, wh=
+ile
+> >>> the original four received none. With the fix, traffic across the
+> >>> original four sockets and the last (sixth) are balanced.
+> >>>
+> >>> Fixes: 78c91ae2c6de ("ipv4/udp: Add 4-tuple hash for connected socket=
+")
+> >>> Signed-off-by: Altan Hacigumus <ahacigu.linux@gmail.com>
+> >>> ---
+> >>>    net/ipv4/udp.c | 17 ++++++++++++++---
+> >>>    1 file changed, 14 insertions(+), 3 deletions(-)
+> >>>
+> >>> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> >>> index d784faf939c3..e93a71a87799 100644
+> >>> --- a/net/ipv4/udp.c
+> >>> +++ b/net/ipv4/udp.c
+> >>> @@ -216,9 +216,9 @@ static int udp_lib_lport_inuse2(struct net *net, =
+__u16 num,
+> >>>
+> >>>    static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslo=
+t *hslot)
+> >>>    {
+> >>> +     struct sock *sk2, *match =3D NULL;
+> >>>        struct net *net =3D sock_net(sk);
+> >>>        kuid_t uid =3D sk_uid(sk);
+> >>> -     struct sock *sk2;
+> >>>
+> >>>        sk_for_each(sk2, &hslot->head) {
+> >>>                if (net_eq(sock_net(sk2), net) &&
+> >>> @@ -229,11 +229,22 @@ static int udp_reuseport_add_sock(struct sock *=
+sk, struct udp_hslot *hslot)
+> >>>                    (sk2->sk_bound_dev_if =3D=3D sk->sk_bound_dev_if) =
+&&
+> >>>                    sk2->sk_reuseport && uid_eq(uid, sk_uid(sk2)) &&
+> >>>                    inet_rcv_saddr_equal(sk, sk2, false)) {
+> >>> -                     return reuseport_add_sock(sk, sk2,
+> >>> -                                               inet_rcv_saddr_any(sk=
+));
+> >>> +                     /* Connected sockets have left their reuseport =
+group.
+> >>> +                      * Prefer an existing group over creating a sec=
+ond one.
+> >>> +                      */
+> >>> +                     if (rcu_access_pointer(sk2->sk_reuseport_cb)) {
+> >>> +                             match =3D sk2;
+> >>> +                             break;
+> >>> +                     }
+> >>> +
+> >>> +                     if (!match)
+> >>> +                             match =3D sk2;
+> >>
+> >> I wonder what happens if the only matching socket on hslot->head is a
+> >> connected one that udp_lib_hash4() already detached (udp_hashed4(sk2)
+> >> is true and sk2->sk_reuseport_cb is NULL).
+> >>
+> >> With this fallback, reuseport_add_sock() calls reuseport_alloc(match, =
+...)
+> >> and puts that connected socket back into a new reuseport group (with
+> >> has_conns =3D=3D 0).
+> >>
+> >> Maybe I'm missing something, but shouldn't we skip udp_hashed4(sk2)
+> >> here instead? Unconnected sockets that enabled SO_REUSEPORT after
+> >> bind() would still hit the fallback.
+> >>
+> >
+> > udp_hashed4() instead of the sk_reuseport_cb check would break the
+> > socket that connected and then disconnected. It has no group and is not
+> > in the 4-tuple hash, so a new socket starts a second group around it an=
+d
+> > the existing group starves.
+>
+> Right, I meant keeping the sk_reuseport_cb check and only gating the
+> fallback on !udp_hashed4(sk2):
+>
+>      if (rcu_access_pointer(sk2->sk_reuseport_cb)) {
+>          match =3D sk2;
+>          break;
+>      }
+>
+>      if (!match && !udp_hashed4(sk2))
+>          match =3D sk2;
+>
+> That still prefers an existing group over a disconnected socket, while
+> keeping the fallback for unconnected sockets without sk_reuseport_cb.
+>
+> > A lone connected socket (edge case) still gets a group - same as before
+> > this patch, and every unconnected socket gets traffic, also after it
+> > disconnects.
+>
+> Putting a connected socket back into a new reuseport group (with
+> has_conns =3D=3D 0) has a couple of issues:
+>
+> - With SO_ATTACH_REUSEPORT_{C,E}BPF, run_bpf_filter() does not skip
+>    TCP_ESTABLISHED sockets, and udp[46]_lib_lookup2() skips rescoring
+>    when !reuseport_has_conns(sk), so datagrams from unrelated peers can
+>    be delivered to the connected socket.
+>
+> - Even without BPF, receiving a packet on that connected socket updates
+>    sk_incoming_cpu via sk_incoming_cpu_update() (from -1 to >=3D 0) witho=
+ut
+>    updating reuse->incoming_cpu. When the socket closes,
+>    reuseport_put_incoming_cpu() underflows reuse->incoming_cpu to 65535,
+>    forcing the group onto the linear scan path permanently.
+>
+> Also, a disconnected socket is not re-attached to an existing group in
+> the multi-socket case anyway. Skipping udp_hashed4(sk2) in the fallback
+> keeps connected sockets detached, matching udp_lib_hash4().
 
-This appears to not hold with 16K pages, running GMAC4 or XGMAC (14-bit
-TDES2_BUFFER1_SIZE_MASK / XGMAC_TDES2_B1L, max 16383 bytes)
+That was tested. Skipping udp_hashed4() sockets in the fallback does
+not work either.  A lone connected socket is then left out of the group
+the next sockets start, and once it disconnects it is a socket without
+a group next to a group again.  On IPv6, it then takes all the traffic
+and the group gets none, on IPv4 it gets none itself.
 
-(Not sure how likely such a config is with this device.)
+The sequence works today, the check would break it. The multi-socket
+case has this after a disconnect already, right - but that is the
+disconnect path and not this lookup.
+
+Neither of the two issues comes from this patch. Without it a lone
+connected socket is put into a new group the same way.
