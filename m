@@ -1,62 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987877;
-	b=PI/douYtrfzcEcBJ9mWQBLt3szmvdSnjAe10QKcT+WFjqWKr3/bu/Be29Eoj82QDwGER
-	 JLIe1VOlUvTTc9JAvVGVu3949tPGHNsFHQoq461jlNSsywugFVSnMV7WPrZJIOOavhPvS
-	 Bwx4Qx1hWcTYfWLYCwNjZv695eEOjWSMWrzo9PBmnW1AGZj2W43J1+aRJ2INeibsM8vDL
-	 9JTFvyMMvLdHTijG3Ye2eXImwxC4LlHi+sQSQKJ5UPyATvGEb+vY8aw5WONcbYDm7l5AI
-	 Adpgaaxs9ZPZTCNfC0ZZccsjI6CBvl89SERsOCoD4Hd5WnH3RuZibzSfT8SJIFGjLAQ==
+	t=1796988002;
+	b=BouR2RuafTWxFCLL0h54Ds/dPiUhuE9n01Z5vztbLtFHg82pvtp01EFgtCyl8hph8KbJ
+	 vx63gjiYfp1NAo/SoBgMB8Bdj+TalkQNGeHGS9ImuBPEIw4il+SYEQc6tekUofCH5aQ5E
+	 3PlWa8eZpiEYi4Q2yAeSte0Gaqys8YsmrJ57MnBECWe75R4Cobam/BMIlV4NAeCg99y+G
+	 Q+Jy5FOjUbSFKXCUXR3FuMRifJcZ6rKkr4k3l0x6eD4y6B2vh3h3Bt0T5o9Ri9PguxB1A
+	 UQq0vvQCuo6n6ciPBBoixS/w89NVjf+DaM7EHQeqrW4MOQSkjjApr4DGh9gb9BioTjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987877;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ywPb0N0zjCamTjZVFonrJqNPnfmkcbmX3+5VPwX4Ukc=;
-	b=o4K164fto33WlCuFeCD9WjS06Jh3qCGB3g5e8o33Cq4s3iB+dXzS5sofIYCgHvQFoH1f
-	 KmR/tjXjlZPSUj+S7XgP0MJ5XRu4ZsIFT0a635qfQvVGdlemt0fO1U7yzR6SYxGIgvTm8
-	 fb7NgEqj1/s7X5jombWER9m9gMZqVT/l7DvzG0scNzX/yiQhN+WhRd1pRkSzXp4Fd8bLm
-	 iCc/AJAIl9wNLSqk1opuJBBdrxpySlzkqZfVnfEI2Xgld36RHzMmNOAim67TU5o5Xi7yx
-	 aKTmwsBL2U/eVu+xJ+r+v3sD/m6/Xd152pxZ4RCOiNhIWzybzWJxl8GZXud1vLJ3Mnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988002;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9NBAxkMcOLoRcOq+s7IPUIl6JDpIBhPFrjjLAXN08pw=;
+	b=kT2k0pk3dFyPfSTkXrFLpeua5O2olk69PEHGxKbi1lobQ/wRTTv1P+P7YX25etIJTxR9
+	 JJglBLyak3Hi/WgVKiN9raUnRvC7ku58aJ4ve70oExLarhwXX3dLPC1bKIs83niITGYw5
+	 lZkTYzMUBVj0Zmb4Xrd/gGg/eZ+HZtUrWnlyvy5DKHMbzsSBrfpXwcfpjncvYjvWyx4qt
+	 qCSXpCxA6DvegufWJQCAcl4PAwDQP5AZe06xENarlHlqyF7DJyWOR/U+xCJA70wmjlYLo
+	 Tb9DSNMo/c97SbvDdG4h1iUx7nijhAtK3TuNOhLk0tefR9En3/ZgCrn4n/AYMTYirXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAsvOXPF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X7O3EqrK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPGtgV7L;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65A9606A31A;
-	Fri, 11 Dec 2026 11:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3498B606A32E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3498B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAsvOXPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DFD71F00A06;
-	Fri, 11 Dec 2026 11:17:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987877;
-	bh=ywPb0N0zjCamTjZVFonrJqNPnfmkcbmX3+5VPwX4Ukc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QAsvOXPF6cq5qRrz1kZeKdxlPxBzRlMMxI4ErvtS8pDSS1m/2gJDOuWtHJmcuZBw3
-	 0JqyD13Pay0uQ7z3/+JDu9tiGB7oX4kRldBNUh1SeOMzGMbCRFo3OVK5htDIx/Q+v5
-	 fimHheviDqE27fiC3j33LDSeiun69KBNZL6CeIgGdpHFFN9pDM/9NqpnrVYEBB+hYJ
-	 oaHCf2yodp9FQBIwY4f0N3sntuyD7HM6o1QyczUIB+wlVug09zz7AqSZd8mplqVxPS
-	 Sh+KOlaGRUCQfHTLQFFjnvqoUzgFy3o/HboJr72Z4aM8gVnTdZaazxywTE1KiYJYk1
-	 yADclyYNEldEw==
-Subject:
- Re: [PATCH net-next 4/4] net: dsa: count the MDB entries of user ports
-From: netdev-bot+sashiko@kernel.org
-To: admin@wizle.tech
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
- idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
- linux-doc@vger.kernel.org
-Date: Fri, 11 Dec 2026 11:17:55 +0000
-Message-ID: <179698787586.3148.9067066801382735339@kernel.org>
-In-Reply-To: <20261208-mdb-pair-v1-4-eb19e70f21de@wizle.tech>
-References: <20261208-mdb-pair-v1-4-eb19e70f21de@wizle.tech>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X7O3EqrK;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPGtgV7L
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p5oF1483843
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:20:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=9NBAxkMcOLoRcOq+s7IPUIl6
+	JDpIBhPFrjjLAXN08pw=; b=X7O3EqrKoWiqVyicBWNV0dWHUKCoKB5KNWFtkc8s
+	nV/rfsydvCXAQ+6adNV8mRNzZExmzGwS1SefyRP3JHlrycUoQDxyG/6k1PYkPVBn
+	XImNHmgkSoib2++sfTWy/8o+T38NKjwRzNwgvyW9uVar/qNzTV/rpt9dFBk3mAcq
+	cgx0B0XV+8v56RVnMvT2+z7buSQ0nvnuCnDGKIn0PTQRtSV/7Z9hSI6WQQyccjKf
+	0slIrsA3uRj87XfjDJ9lcwGxsEs4ac8owUl493o/T4pYX/3v0wxhxn0SUasHRt1x
+	eyalCDQLznIXtZ3wI03iT4+Ujj2aAwk5ttuAxHi7fSjxGw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukh219-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 11:20:00 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5383d650f2dso20839821cf.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:20:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796988000; x=1797592800; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9NBAxkMcOLoRcOq+s7IPUIl6JDpIBhPFrjjLAXN08pw=;
+        b=FPGtgV7LyQc0A6v9fo7JA6qcpyLCKjDTMrumDawWAiT6gOfbroI531qRUEIwEe0yxT
+         6iuZWfwS6d4CI4uChoohqMtruvt57YS4uKquTz3D77XDDGxcirbuMe7xO0tC27Ib4E/X
+         0TJWDubhSjgdDlxdHTvi+Q6S5ar3A+sjnkotGx7k3iB1NlEYO54tJk1nvKYugYD3ZPzB
+         B2my3NJe90qPGzj7l6RALwWuH3FEPtPvz0CcEW6FMmX8J7Zwjc4i2D+E0qSxqfiTVZCe
+         veASda3sI+tJy2J71AAvTgPccXQBFwg46UNAgRUcpf5osFDytHpI8akZQAdFPpgvkQAS
+         lBXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796988000; x=1797592800;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9NBAxkMcOLoRcOq+s7IPUIl6JDpIBhPFrjjLAXN08pw=;
+        b=YBg/g22/QLq/BWJvz+zk9CslzwdHONeKz9HQGKh/naWmoIQMlABrzsk7Fay77RN7n7
+         3XdoXtCFXsjkYUCnYvhecj1chC5EoZWDIUWO8NjErXZfTH8C4cK22QmMJOxXJclnPmtH
+         eCwZYBP6wxpmbFR/VwHSJ8RLO57G3k/+OaZxlo+S0s9LPkXas8QeFHGv0AcQGVSoZT17
+         y9pHNeW8Kfqm0wBl5qqu+DG71x3aEyQFGgc63Zxbi4HexlUbADmrCCqyBuccCDQufInw
+         n4RIt9SzxDtvYvwW5I9jFV1Hm/fE99+cpc8xl+1SHkSB6yyWZ+zzhozB/xkwY9ljtNl1
+         gDRg==
+X-Forwarded-Encrypted: i=1; AL+hErFqnFilu/F2jkikveJDxe30atN1orc9z+oXNj08ggdc7V6wBIVqqoMc63b2+Ns9fWbdEuLKGwE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yqrCd5D0UMHRVe9ntlz9oC5vSq0GI5QDs8IilT+Ye7/Ziq6y3
+	7PgEmMAJAoXFS9y1oDDcOkVqUNzGGJiCf5mbk/D01qKhn5LBbZlxoqZHCcdoV6CTKvoWREDPjcd
+	M/cGRlr5Q4Qpt4jKyWgbleO1tA1/3cINB4mBKWb89eNEfwAf4kQM0Jnx6E48=
+X-Gm-Gg: AZFdTZccazw3rWuIrxz4tMHmEyxsu7JQG0PWWGXs69HmS25N0avTfdUN5FRVLmQKbvZ
+	Ouj97TVaoPpCIxI/NtBE2c/znGUAF3qowlRJsqgYu8EuzhBkhRun6/+dhsLnZQEtvSL6t5XVG4e
+	yqWzT+YRvSvYK0GDO3I4tkoiCL8oX6Q7uhI3YzyQ2711lVPVNeRjCUcZZZRdsZuTM9euyN+HiNv
+	IxgTuUQX39b4KVcIW2zce87OgW2YApTkpWkQeGXubA0SbptK1dXV55KpC6fxlzhInBNIkEJ77xn
+	G3jtvKeQhYvD2iH0Mj6kOG/ep0Kv7gojQs4iYSekjpg25jVx1Fx3dU59v30GN+un2wUtkcRsUTO
+	M6RVNZTEa+AnPUaoO+CbsncNa9OxqhGWaM/Urr+2huAdA0DqRAR9TW4YtdvIzX54=
+X-Received: by 2002:a05:622a:1923:b0:55b:9d8d:f299 with SMTP id d75a77b69052e-55e991c10c6mr41473181cf.21.1796988000081;
+        Fri, 11 Dec 2026 03:20:00 -0800 (PST)
+X-Received: by 2002:a05:622a:1923:b0:55b:9d8d:f299 with SMTP id d75a77b69052e-55e991c10c6mr41472881cf.21.1796987999430;
+        Fri, 11 Dec 2026 03:19:59 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430ba3eesm4701203f8f.59.2026.12.11.03.19.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:19:58 -0800 (PST)
+Date: Fri, 11 Dec 2026 12:19:57 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Ong Boon Leong <boon.leong.ong@intel.com>,
+        Chen-Yu Tsai <wens@kernel.org>, netdev@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
+ descriptor length limits
+Message-ID: <axvcXbljcgA4zy4u@lore-desk>
+References: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
+ <84048069-8688-419a-9383-78b14d35db0a@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,328 +132,177 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 3 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] On user ports, DSA does not count an MDB addition the driver
-  refused, but the bridge still sends that group's deletion.
-- [Medium] The patch adds per-user-port DSA state (dp->mdbs entries keyed
-  by {DSA_DB_BRIDGE, bridge.num}).
-- [Medium] The bridge's MDB replay skips an addition if one with the same
-  MAC and VID is already in the switchdev deferred queue.
-- [Medium] net: bridge: softirq MDB del races with
-  nbp_switchdev_unsync_objs()
-- [Low] The comment on struct dsa_port in include/net/dsa.h still says
-  the addr_lists_lock/fdbs/mdbs lists are 'only valid on CPU ports and…
-- [Low] The tracepoint comments in net/dsa/trace.h no longer match the
-  MDB events for user ports: - dsa_mdb_add_hw/dsa_mdb_del_hw are…
-- [Low] The commit fixes a user-visible bug: the switch stops forwarding
-  a multicast group to a user port while that group is still joined.
-
---
-
-net: dsa: count the MDB entries of user ports
-
-This commit removes the user port bypass in dsa_port_do_mdb_add() and
-dsa_port_do_mdb_del(), so MDB entries are now reference counted on user
-ports as well as on CPU and DSA ports. A deletion of an uncounted entry
-returns -EOPNOTSUPP on user ports. A driver failure on deletion from a
-user port drops the entry anyway.
-
-> diff --git a/Documentation/networking/dsa/dsa.rst b/Documentation/networking/dsa/dsa.rst
-> index 7edfdd555f058..ab3462496da83 100644
-> --- a/Documentation/networking/dsa/dsa.rst
-> +++ b/Documentation/networking/dsa/dsa.rst
-> @@ -1013,7 +1013,9 @@ Bridge VLAN filtering
-
-[ ... ]
-
->    a multicast database entry. The switch hardware should be programmed with the
->    specified address in the specified VLAN ID in the forwarding database
-> -  associated with this VLAN ID.
-> +  associated with this VLAN ID. DSA counts the entries of every port, so that
-> +  IP groups which map to the same address install it once and remove it with
-> +  the last of them.
-
-[Severity: Low]
-This isn't a bug, but a couple of other places still describe the old
-behaviour. The comment on struct dsa_port in include/net/dsa.h says:
-
-	/* List of MAC addresses that must be forwarded on this port.
-	 * These are only valid on CPU ports and DSA links.
-	 */
-	struct mutex		addr_lists_lock;
-	struct list_head	fdbs;
-	struct list_head	mdbs;
-
-The "Address databases" section of this same file also still says the
-bridge and LAG IDs exist "for the purposes of refcounting addresses on
-shared ports". That now contradicts the text added above.
-
-Should both be updated, now that addr_lists_lock and dp->mdbs are used on
-user ports too? dp->fdbs is still unused there.
-
-[ ... ]
-
-> diff --git a/net/dsa/switch.c b/net/dsa/switch.c
-> index e9bef66fea317..5e06150c69bc9 100644
-> --- a/net/dsa/switch.c
-> +++ b/net/dsa/switch.c
-> @@ -173,14 +173,9 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
->  	int port = dp->index;
->  	int err = 0;
->
-> -	/* No need to bother with refcounting for user ports */
-> -	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
-> -		err = ds->ops->port_mdb_add(ds, port, mdb, db);
-> -		trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
-> -
-> -		return err;
-> -	}
-> -
-> +	/* Counted on user ports too: IP groups that share a MAC address each
-> +	 * add it.
-> +	 */
-
-[Severity: Medium]
-Can a deletion also get lost when a port leaves the bridge while the
-multicast timers are running?
-
-Earlier in this series, nbp_switchdev_unsync_objs() was changed to
-call switchdev_deferred_process() before br_switchdev_fdb_replay() and
-br_switchdev_mdb_replay(), and it no longer flushes the deferred queue
-after them.
-
-nbp_switchdev_unsync_objs() runs under rtnl_lock() with BHs enabled,
-from NETDEV_PRECHANGEUPPER. One path is a DSA user port leaving a
-bridged LAG (dsa_port_pre_lag_leave() -> dsa_port_pre_bridge_leave() ->
-switchdev_bridge_port_unoffload()). The other is
-netdev_upper_dev_unlink() in del_nbp(), before br_multicast_del_port()
-runs.
-
-Between that flush and br_switchdev_mdb_replay() taking
-br->multicast_lock, another CPU can run
-br_multicast_port_group_expired(), br_multicast_group_expired() or an
-IGMP/MLD leave in softirq. These take only br->multicast_lock. They
-unlink the port group from mp->ports, or clear mp->host_joined. Then
-they call br_mdb_notify() with RTM_DELMDB, which queues a deferred
-SWITCHDEV_PORT_OBJ_DEL.
-
-The deletion replay then no longer sees the group and sends nothing
-for it. The queued deletion only runs once rtnl_lock() is released.
-By then the port has been unlinked and dsa_port_bridge_leave() has
-cleared dp->bridge. The port is no longer a lower of the LAG, and for
-the host MDB dsa_port_offloads_bridge_dev() fails. So
-dsa_port_do_mdb_del() is never called.
-
-With this patch, user ports keep a struct dsa_mac_addr on dp->mdbs
-for each MDB entry, and only a matching deletion removes it. A lost
-deletion now leaves that entry, and the hardware entry, in place until
-dsa_switch_release_ports().
-
-The port may later join a bridge with the same dsa_db, or any bridge
-when ds->fdb_isolation is not set. A new addition of that MAC/VID then
-only bumps the refcount and never reaches port_mdb_add(). The last
-deletion never reaches port_mdb_del() either. For the host MDB, the
-CPU port entry and the dev_mc_add() filter on the conduit are also
-left behind.
-
-Putting the flush back after the replays would deliver a deletion
-twice when the group goes away after the replay scan. The refcount
-cannot absorb that either. How do you intend to close this window?
-
-[Severity: Low]
-This fixes a forwarding problem that users can see, but the commit has no
-Fixes: tag. The user port bypass removed here was introduced by:
-
-161ca59d39e9 ("net: dsa: reference count the MDB entries at the cross-chip notifier level")
-
-and took its current form in 9538ebce88ff ("net: dsa: add trace points
-for FDB/MDB operations").
-
-Should a Fixes: tag be added? This patch seems to rely on the earlier
-patch in the series ("net: bridge: mdb: notify switchdev only when a
-group is joined or left") for additions and deletions to pair up. Could
-that dependency be noted as well, for stable backports?
-
->  	mutex_lock(&dp->addr_lists_lock);
->
->  	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
-
-[Severity: Medium]
-On user ports, entries on dp->mdbs are now removed only by a matching
-deletion. Nothing flushes them when the port leaves the bridge. The
-commit message relies on this pairing:
-
-  The bridge notifies switchdev of each group joined and left, and
-  replays them all when a port joins or leaves, so the additions and
-  deletions pair up.
-
-Does the pairing hold on the bridge error paths? Some of them seem to
-deliver additions with no matching deletions.
-
-First, br_switchdev_mdb_queue_one() allocates each replayed object with
-GFP_ATOMIC:
-
-	pmdb = kmemdup(&mdb, sizeof(mdb), GFP_ATOMIC);
-	if (!pmdb)
-		return -ENOMEM;
-
-If this fails during the deletion replay, br_switchdev_mdb_replay()
-returns before it delivers any deletion. nbp_switchdev_unsync_objs()
-ignores the error.
-
-Second, the addition replay in nbp_switchdev_sync_objs() can stop at an
-error other than -EOPNOTSUPP, such as -ENOSPC from the driver. A later
-FDB replay can also fail. In both cases br_switchdev_port_offload() only
-calls nbp_switchdev_del(), and the additions already delivered are not
-undone.
-
-Third, when switchdev_bridge_port_offload() fails in
-dsa_port_bridge_join(), the code jumps to out_rollback_unbridge and skips
-switchdev_bridge_port_unoffload().
-
-The leftover entries stay until dsa_switch_release_ports(). Without
-fdb_isolation, dsa_port_mdb_add() forces the database number to 0:
-
-	if (!dp->ds->fdb_isolation)
-		info.db.bridge.num = 0;
-
-So the entries match additions from any later bridge. With fdb_isolation
-they match when a bridge number is reused.
-
-A later addition of the same MAC/VID would then only do refcount_inc()
-here and never reach port_mdb_add(). The final deletion would never reach
-port_mdb_del() either.
-
-Before this patch, a missed deletion on a user port left at most a stale
-hardware entry, and later add/del pairs still reached the driver. Could
-this now leave multicast entries stuck in hardware, or hide a new
-addition from the driver?
-
-[Severity: Medium]
-There's also the replay elision in br_switchdev_mdb_queue_one():
-
-	if (action == SWITCHDEV_PORT_OBJ_ADD &&
-	    switchdev_port_obj_act_is_deferred(dev, action, &mdb.obj)) {
-		...
-		return 0;
-	}
-
-switchdev_port_obj_act_is_deferred() relies on switchdev_obj_eq(). For
-MDB objects that compares only the VID and the MAC, not the IP group:
-
-	return ma->vid == mb->vid &&
-		ether_addr_equal(ma->addr, mb->addr);
-
-Now that user ports count one reference per IP group, can this
-undercount? Take groups G1 and G2 that share a MAC on a bond that is a
-bridge port:
-
-  - G2's addition has already been delivered to the existing lower ports.
-  - G1's addition, queued by IGMP snooping in softirq, is still in the
-    switchdev deferred queue.
-  - A new DSA port joins the bond. This triggers a replay with
-    dev = bond and ctx = dp.
-
-The pending G1 addition compares equal to both G1 and G2, so the replay
-skips both. The deferred G1 addition later runs with a NULL ctx and
-reaches every lower port. The new port ends up at refcount 1, while the
-older ports are at 2.
-
-When G1 is left, the new port's count drops to 0 and port_mdb_del() runs,
-although G2 is still joined on the bond. Would that LAG member then stop
-forwarding G2?
-
-[ ... ]
-
-> @@ -225,20 +220,13 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
-
-[ ... ]
-
->  	mutex_lock(&dp->addr_lists_lock);
->
->  	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
->  	if (!a) {
->  		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
-> -		err = -ENOENT;
-> +		/* The driver may have refused to offload it to a user port */
-> +		err = dsa_port_is_user(dp) ? -EOPNOTSUPP : -ENOENT;
-
-[Severity: High]
-What happens when the refused group shares its MAC with another group
-that was added successfully?
-
-dsa_mac_addr_find() matches only the MAC, VID and db. So this
--EOPNOTSUPP branch is taken only if no other group has created an entry
-in the meantime. Take groups A and B that map to the same MAC on a user
-port:
-
-1. A's addition fails in dsa_port_do_mdb_add(). Either port_mdb_add()
-   returns an error such as -ENOSPC from a full table, or kzalloc_obj()
-   fails. Nothing goes on dp->mdbs.
-
-2. B's addition succeeds later and creates an entry with refcount 1.
-
-3. A is left. The bridge still sends its deletion:
-
-   br_multicast_del_pg()
-     br_mdb_notify(RTM_DELMDB)
-       br_switchdev_mdb_notify()
-         switchdev_port_obj_del()
-
-   br_switchdev_mdb_notify() does not check MDB_PG_FLAGS_OFFLOAD_FAILED
-   first.
-
-4. dsa_port_do_mdb_del() finds B's entry here and refcount_dec_and_test()
-   drops it to 0. port_mdb_del() removes the hardware entry, and the list
-   entry is freed.
-
-B is still joined, but the switch stops forwarding it to the port. That
-is the failure this patch sets out to fix.
-
-The commit message says:
-
-  An entry whose addition the driver refused is not counted, and its
-  deletion on a user port returns -EOPNOTSUPP, as it is not offloaded
-  there.
-
-Is that still true once another group with the same MAC has been added?
-
->  		goto out;
->  	}
-
-[Severity: Low]
-This isn't a bug, but the tracepoint comments in net/dsa/trace.h still
-describe the old split. The comment above dsa_mdb_add_hw and
-dsa_mdb_del_hw reads:
-
-/* Add unicast/multicast address to hardware, either on user ports
- * (where no refcounting is kept), or on shared ports when the entry
- * is first seen and its refcount is 1.
- */
-
-dsa_mdb_add_bump and dsa_mdb_del_drop are described as shared port
-events. dsa_mdb_del_not_found is described as a delete "on shared ports
-for which the delete operation was called more times than the addition".
-
-With this patch these events fire on user ports too. On a user port,
-dsa_mdb_del_not_found can now be the expected "driver refused the
-addition" case from the comment above. The FDB variants still match the
-comments, because dsa_port_do_fdb_add() and dsa_port_do_fdb_del() keep
-their user port bypass.
-
-Could these comments be updated to say how the MDB events now differ
-from the FDB ones?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-mdb-pair-v1-0-eb19e70f21de%40wizle.tech
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xkPv41D+ShzLYTe5"
+Content-Disposition: inline
+In-Reply-To: <84048069-8688-419a-9383-78b14d35db0a@bootlin.com>
+X-Proofpoint-GUID: LJVVNY0o9HK9YxgrqFwAMd4A1Py29mvO
+X-Proofpoint-ORIG-GUID: LJVVNY0o9HK9YxgrqFwAMd4A1Py29mvO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX1bAkdkJVkgjy
+ 0TbWU1F/m5+C44gt2CyoXgen0Th6XoFSQN3CnJcc6ToZbFdHmKu5rskvETmtj18CRCjiqcoJgCp
+ gMWw3cbs7Te025OAt93wYLGcgu/e3ZD5lVGHZ8QSDxRU19BQR4v32kilpbAiIOw0bcvAfl69e86
+ aJwwtZh62N/E9Iu9ATLw+VRnWrlD4+zBhMlXVxhkBtKHVtLb+QGohoCvsmPD8+xelT+NLrPsCly
+ Hx+gQONKODw5JV38W1w+1N5ao4GYWwJU/qXZ/6ormSv37zQpua4bea2JfTNyTHVupK5ZLa0U5HK
+ xxAZIz+ziIoB9aberDAZTEow9uJzUDc+yYIsYSGDCCs3VM1wZqhPrnBdoCw1DYigAMbkHKYcBFe
+ TFnKEaRpHwiy1Mg0M+LCmzZmHgwNz12InPIG2OlDIv/UPekCXoDnVx6mQHzqHwGu0NPi3KCH9MH
+ rxf1Hb+ipNV47QoNZQw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX1v3flhiWtwvL
+ WwfDUPw7rHgFdKYG5/caxP6kAEyChTCkS6X4z3HhhdYbhoYeSLjMz1RXT3qfmHRww2XgkcVMz5K
+ tSzdavxHpg5ctfZdPR7fnBqRS4wy0sA=
+X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1bdc60 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=fDYQC1jktOvuSN2pcpMA:9 a=CjuIK1q_8ugA:10
+ a=rX6V7aOQd_lc2Vc3n4AA:9 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110044
+
+--xkPv41D+ShzLYTe5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Dec 11, Maxime Chevallier wrote:
+> Hi Lorenzo,
+>=20
+> On 12/10/26 17:48, Lorenzo Bianconi wrote:
+> > The XDP TX paths program each buffer into a single TX descriptor and
+> > store its length in the buffer1 length field. The width of that field,
+> > and whether a second buffer is usable, depends on the descriptor type a=
+nd
+> > DMA mode:
+> >=20
+> >  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
+> >  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
+> >    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is sp=
+lit
+> >    into buffer1/buffer2, but the XDP paths never program des3 (the buff=
+er2
+> >    DMA address), so the DMA would read buffer2 from a stale or zero
+> >    address.
+> >  - Legacy normal descriptors only have 11 bits (BUF_SIZE_2KiB - 1), and
+> >    ring mode has the same buffer2 problem.
+> >=20
+> > Neither TX path enforces these limits. Lengths that are too large are
+> > silently truncated (chain mode, GMAC4/XGMAC) or misprogrammed (ring mod=
+e):
+> >=20
+> >  - stmmac_xdp_xmit_xdpf(): an XDP_TX program can grow a frame with
+> >    bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
+> >    normal-descriptor limit with 4K pages and every limit with 64K pages.
+> >    A devmap egress program can grow the head of a redirected frame the
+> >    same way, up to the source device's frame size, after the MTU check
+> >    in xdp_ok_fwd_dev() has already run.
+> >  - stmmac_xdp_xmit_zc(): the length comes from the userspace XSK
+> >    descriptor, which the XSK core only bounds by the UMEM chunk size
+> >    (up to PAGE_SIZE).
+> >=20
+> > In stmmac_xdp_xmit_xdpf(), check the head and every fragment against the
+> > maximum buffer length for the current descriptor setup. If one does not
+> > fit, drop the frame and roll back the descriptors already programmed. On
+> > GMAC4/XGMAC, also reject frames whose total length does not fit in the
+> > 15-bit TDES3 packet-size field, as a defensive check.
+> >=20
+> > For AF_XDP zero-copy, dropping single descriptors in the TX loop would
+> > desynchronize the in-order XSK completion accounting. Instead, refuse in
+> > stmmac_xdp_enable_pool() any pool whose chunk size is larger than the
+> > maximum buffer length. Binding then fails with -EOPNOTSUPP, for example
+> > with 4K chunks on normal descriptors.
+> >=20
+> > Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+> > Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
+> > Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX si=
+de")
+> > Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> > ---
+> > Changes in v2:
+> > - Add missing TX max buffer length check in AF_XDP path.
+> > - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fi=
+x-v1-1-061724dd4624@oss.qualcomm.com
+> > ---
+> >  drivers/net/ethernet/stmicro/stmmac/common.h      |  3 +++
+> >  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 33 +++++++++++++++=
++++++---
+> >  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 10 +++++++
+> >  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h  |  1 +
+> >  4 files changed, 44 insertions(+), 3 deletions(-)
+> >=20
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net=
+/ethernet/stmicro/stmmac/common.h
+> > index a972bee66504..d7eea0629806 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> > @@ -525,6 +525,9 @@ struct dma_features {
+> >  #define BUF_SIZE_4KiB 4096
+> >  #define BUF_SIZE_2KiB 2048
+> > =20
+> > +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/=
+XGMAC) */
+> > +#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
+> > +
+> >  /* Power Down and WOL */
+> >  #define PMT_NOT_SUPPORTED 0
+> >  #define PMT_SUPPORTED 1
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index 39a65e9753ab..e446a289480c 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct s=
+tmmac_priv *priv,
+> >  	return plen > len ? plen - len : 0;
+> >  }
+> > =20
+> > +int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
+> > +{
+> > +	if (dwmac_is_xmac(priv->plat->core_type))
+> > +		return BUF_SIZE_16KiB;
+> > +
+> > +	if (!priv->plat->enh_desc)
+> > +		return BUF_SIZE_2KiB - 1;
+> > +
+> > +	return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4KiB
+> > +							 : BUF_SIZE_8KiB;
+> > +}
+>=20
+> This conflicts with Chen-Yu's work, we shouldn't need to do the "- 1" thi=
+ng
+> anymore :
+>=20
+> https://lore.kernel.org/netdev/20261208145335.2357050-1-wens@kernel.org/
+
+ack, right.
+
+>=20
+> Can you look at his work see if this works well with this current patch, =
+and
+> maybe rebase onto that ?
+
+I think the two patches are not in contrast. I will repost a new version as
+soon as Chen-Yu's patch is merged.
+
+Regards,
+Lorenzo
+
+>=20
+> Maxime
+
+--xkPv41D+ShzLYTe5
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxvcXQAKCRA6cBh0uS2t
+rPfnAP9zN1qG5Qf+7dcwlQjVsgTnp/1JBDM2DRo9darWWu67egD/Saz5QtnsjiyV
+9msO7CQVhc/0Hac022YZtxU5NMLtuAM=
+=M+4u
+-----END PGP SIGNATURE-----
+
+--xkPv41D+ShzLYTe5--
