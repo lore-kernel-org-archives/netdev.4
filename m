@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027021;
-	b=sodts21KKxK2R5vQ/0JveynW/HSnYFn96D1dqDCx8VK/2x1ss4kw+41d7x4ChZOhbhlz
-	 3iHrCTCK63L+fZ3XTnUyEBW9m71cEVWxXw5BjPeP1RZZ0tPGUmfPG1DQiSBS5p/II7sKj
-	 7NLPSmPoae69iX1VorNv8B+29CuyeWNhLAb69Z64yVpJWFJJRpQ2kQvM1gjsrXFJdbSOd
-	 WWZEXth6mqkACSOi+UeCNXjWwbiAKEftTHySVJd0SYt+ar4rxx6HU47+7qwDyBtSZda9A
-	 YBfYiKoIvkF4iO+LQa437g1R6E5Ru3xCtttmNyXyjXSdzQikmknlMG26+VksdUxdfJA==
+	t=1797027027;
+	b=Op5xKxhaYaBQZE0VsIFq81VILC2M0Ea6DmIMsDSIj05/Zc9tpf4tBXmiF8Ff5MQVgIsd
+	 i9y4ZzwlNaO07mBsnTxo7AQjBXr8jtAzq1wkQzZK4bwhjw2e3RuIsiLytZ7CFd3Vlqx31
+	 HbbpPFoPYjzvxJK9w+v7C3uBfRUy8rH2Tywg/6aC1JiPlMPZupfgSp5D7lh3embTk5CY8
+	 Aa3pK1vjS5PwiE204is1ByTI2Hj7+TlqrV9h93BokuqWI05gIdhidXcwky04UALZPOpbE
+	 yC33h4rMVNi5i1i339LDOOrstiSRvx3GlIwmWpq/bUgGxQxKpGhVyU9kVkxrmT2mL/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027027;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=jx5MveBDa/iyGrj7wZOl1XE+bIDPQmWZeZCOu/MnDMs=;
-	b=yZwtIl7KrWaSS9QB+ZiNs//JrtdMgv0+DZlZyo0APey8Q1ev6m8uJe3ES2GY0djgJbGZ
-	 wd/gMFJdonG6+r+GAR88dVuymx+BVF5bD7sj/MyVzpdfVBGYYk3gd7wFqgGbFZdxydSYX
-	 aweJvmwiiU0sLdJo7nw2pVhgDqA+ofrbw2HZvUGW5PfmpP8QsYBRd14qJyjnq4KrX8EyX
-	 /8FtqFfBNVtuOUg3Zab6sVHd53GsWOoIlkBC4QRzDNZ8Ab3plW1S6fg/Vz638mIgFIpTj
-	 J7kX2hxjZBFWUmPixN4pPmyIc7qHqRJQwD57iBt5uIr/QPr8/z0dpXRFrtGOKXbzLiQ==
+	bh=wOQXWnXHeP0juREPZauEEwKJM2wh9VEY8l0dsu5qhk8=;
+	b=Yx9lNpiISVETxKv1kQF7xW91CQTfJD9x+8/Hz5jFY2rr/OLjFKfYqKKoBqVUfjRR+Gx4
+	 nWkhHDKLsmmSSSog3rrrQB4de1MnG3bL3+iYNGy4XZTP7KJ6bqQgkcnWTqQ53PcfQdgij
+	 ePmWjZmMmQNzDJgCEIzcU8qNnKaSIwMNrRY+6BJuWKVACaHYgHN8uJBNfsshjoy+nt7ok
+	 yXArtLE6+p3bVDLBpOYhwXmiwIVbZlgh9A2E9NpL0msfi0m6JbEyRuMrC0uHp21TonUOv
+	 i+4Reyydx6JCAIK4ohZMeY5legThydJq5zR27Tn7E3uHhK/f7LdQo3JESkrZVzrf5sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9oGRWCG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJzVqNXD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE16606A331;
-	Fri, 11 Dec 2026 22:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360B3606A325;
+	Fri, 11 Dec 2026 22:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9oGRWCG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5C11F01568;
-	Fri, 11 Dec 2026 22:10:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJzVqNXD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0B4E1F01566;
+	Fri, 11 Dec 2026 22:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027020;
-	bh=jx5MveBDa/iyGrj7wZOl1XE+bIDPQmWZeZCOu/MnDMs=;
+	s=k20260515; t=1797027026;
+	bh=wOQXWnXHeP0juREPZauEEwKJM2wh9VEY8l0dsu5qhk8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=J9oGRWCGGHnXvqHnxh8N79B32qJ+QI3MON9QUth9nNMoeSTpymeXDaWYEC9zxoljU
-	 HCk/ieLcqJX643Ap7G95ENQNTaxEDoyhmlg3sypq3UBmgKPqzkuyXv6hP+vlpaZT35
-	 p838nnT/4RSRa5RKgXQo6JZcFgrPJmQQ0ylV5ikumVhNQqbzwENn1BYzMRaydmErhK
-	 ETuwl3iPOq9Mp16guGNHISOXPtW9FLMEIeRSjfyuGDwtV/avFiGg4mgpiPJoWMdPJ8
-	 6O3xUdvxsm7RYu8hcbbtabVgubrEnxe2UCmfyVWBPyZVa47yPQXH9J3A/0g5cWHX2b
-	 wcm2Rep6jSjlQ==
+	b=bJzVqNXDxEyqJF7VuMNykm2d4s724vyimQmI5vr75zzpA95HMCgKTGfpJ9RwmwC7a
+	 1f66IXkVM4TWb8K4FzbTXyg311vtf0PJjSKaEiFUyGdJh16q99IwtHufg/44Orc+Ai
+	 UsoV+5Fu9+R2RQO1K/mJU/GtVNNXy3Rgvt23JY3ee1QaL4PL/dOeUpiCGGV3nXCWhZ
+	 I5Vaywo/+KmqcZQJPOOzgfys7N/lTKQk6eawm3Cf1L6QuwFeniqHTE8HezBBi2kaci
+	 NunCjziWCSwFp5gvuBfITsO3opijqawrWiyOxj/5gaDEb78aAhXXaKPoUV+zcLwPBo
+	 00x3g/ZQbi/WQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CB53808236;
-	Fri, 11 Dec 2026 22:10:20 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C053808236;
+	Fri, 11 Dec 2026 22:10:26 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: mvpp2: clear rxq->descs after
- dma_free_coherent() on
- init failure
+Subject: Re: [PATCH net-next] dt-bindings: net: dsa: lan9303: add Microchip
+ LAN9354 compatible
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702701939.976783.10036615869282074891.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:10:19 +0000
-References: <20261206030518.2273300-1-0xbeac@gmail.com>
-In-Reply-To: <20261206030518.2273300-1-0xbeac@gmail.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: marcin.s.wojtas@gmail.com, linux@armlinux.org.uk, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
+ <179702702541.976783.157827219916566646.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:25 +0000
+References: <20261208-lan9303-compatible-v1-1-9ab313ccdd2a@bootlin.com>
+In-Reply-To: <20261208-lan9303-compatible-v1-1-9ab313ccdd2a@bootlin.com>
+To: Paul Louvel <paul.louvel@bootlin.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun,  6 Dec 2026 11:05:18 +0800 you wrote:
-> In mvpp2_rxq_init(), if xdp_rxq_info_reg() or
-> xdp_rxq_info_reg_mem_model() fails after dma_alloc_coherent() has
-> succeeded, the err_free_dma unwind path calls dma_free_coherent() for
-> rxq->descs without resetting rxq->descs to NULL or rxq->descs_dma to 0.
+On Tue, 08 Dec 2026 17:25:34 +0100 you wrote:
+> The driver has matched "microchip,lan9354-mdio" since commit 13248b975038
+> ("net: dsa: LAN9303: Add basic support for LAN9354"), but the binding only
+> documents the two SMSC compatibles. A board using the LAN9354 therefore
+> fails dtbs_check even though the driver binds.
 > 
-> On error return from mvpp2_rxq_init(), mvpp2_setup_rxqs() jumps to
-> err_cleanup and calls mvpp2_cleanup_rxqs() -> mvpp2_rxq_deinit(). Because
-> rxq->descs is still non-NULL on the failing queue, mvpp2_rxq_deinit()
-> invokes dma_free_coherent() a second time on the already-freed DMA
-> allocation:
+> Add the compatible to the enum and mention the LAN9354 in the title and
+> description.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: mvpp2: clear rxq->descs after dma_free_coherent() on init failure
-    https://git.kernel.org/netdev/net-next/c/a7aa07f13fea
+  - [net-next] dt-bindings: net: dsa: lan9303: add Microchip LAN9354 compatible
+    https://git.kernel.org/netdev/net-next/c/3c1aa2ee6bd8
 
 You are awesome, thank you!
 -- 
