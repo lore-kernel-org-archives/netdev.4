@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024615;
-	b=G+BlEGe25fPM0Yx6IXU1+llvmrff5ZXDGNnri1Los96MX0SncZA61QPWLEhVzN0yTUkJ
-	 hmQxG3U7NrHxAy0Apz+zg+exl6P5YoneRmjHHsMFHoVyKwirA99RGDFaZJBtyrwyEEkzZ
-	 Ils00tq8mh4vAVaWR6v3hVMhQ2+38Q20P1SEzFsDFdSwxsisFliR9y7DgLrA/hjTQUVzf
-	 F6SHxQeqm8cljwcXBhW0QLY7NjkDJD9b30zzA9f5qUTjHECNHgHqz1GVpOAfjja0OqpkK
-	 zQGi8hreX/QGGzkFBPHWar5uv2IVhKABDm7u+jkULm1tvXwbZZmYeTLr3CuTMOBDxjA==
+	t=1797024812;
+	b=AX7Q+jcnXfHfa6Z5Q1i1xDphWJ5s2q9Ec7uqC9X2e/G7s9o3AnhXhGyu5cW3aMQiBCPr
+	 muzYrDFBurp83p5QLwlyr4zNBtvq+vjaLIJrl6TbRlsiERVlidg+PpNodaAI/aJbR7Quj
+	 4z/V1Ue9PwbeJnykllhtP4s8VvYxLCQ/fZ04DVvqh6eWqPIL1BXne2xR43sZo048ESTqm
+	 588EpFlssRExCHCaecyd03yUXIkNv73xlUzHZh9VtwXNu08IciupthSZNUOGja0uOX5k1
+	 D2rtYZ4OOG2HCW31Lz1h4v4y0LOrwjZ3D/VBDRp/N5zIhEtsoZ57/7lYfIuAVJkPyVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024812;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=DVY1f3Bl0Tp2HogskkJ9jaCed7mI54Q5P5S4B4hPB+4=;
-	b=P7TyetSo/exo9DE/myKFfW7T4mgZ+h263UXAM2L01AzBYc0vYfr+9EyxtdqTCICgFMtm
-	 NgXvRR1KQsujdiDvx451ehanxBAHxErHYttsDgm9Yy6+DCddfdD36VjRpzlxgQAxorNcA
-	 m/tq99egtwhOrhn7gn2RWbNg3/xBjx0Pz/E2LcUDguB6u4Yme9SCecj7KA79YU0lcb3vD
-	 P8emUXPokc9SAzdfZ82kNc1PxDl5Jfqi3j2h4hMFt4oa+KNB90fvOPYBMdcv5YEFH63n3
-	 U92vBF/cik251jywm2PfnvYk9v7NiLbLtQXGwNUVn2CSxH18psGE6taarVZp+PtJtFA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=c/W2EufhlgUfqMCJG+n2bio3RLzsr+WzL+HvxwwCZBg=;
+	b=HkzHl+4zxUKCLPH/Rzr424rPxPHkzFPSb5SbWhodAMSEjNffuIiwL3lZ4WI63aJHwVdn
+	 Qo0V9NpA96lFy2xcarJ5Rl5bP6MqV2cMLv4hYE81QVmUUDtIy5iUFTlU1Rt9W/ORjh584
+	 3Ep4wIhCUFfPEOkXTWzKQCuNNCh021HCexpNuiQ66187P2sS4L5FAS5YRgD2Km7oFCjH4
+	 OUppbxd/UXAA4SARas36TygiolL5AMyVdqRA4QZjYDy0c2jpzHpewcPeHN9AZhYjcps9d
+	 hy04HiJ9EbsM7q+kb5UhBr8gYTmz3tjEla7vhuzNDHV8LH1zAD/zy5HPE9mGVE59vUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vo9m84dN;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=huDEHbY5;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDE9606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDE9606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2293C606A32E
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2293C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vo9m84dN
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92179251e32so19879136d6.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:30:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=huDEHbY5
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a37bdbae0so207430385a.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 13:33:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797024614; x=1797629414; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797024811; x=1797629611; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DVY1f3Bl0Tp2HogskkJ9jaCed7mI54Q5P5S4B4hPB+4=;
-        b=Vo9m84dN0mSKUNFX5XD6ylL+PG9XK6Jy6Ft29VTzFxrgkwMRoySCcZ2tlRR2T6hMn9
-         LWTwCIih91PzcmamKLuIBCIgczNoMtqDaLpBFsxGSjF9fcD5ziiyyvziMAUGfQ16GxH1
-         7o8NJ3zTpn2Vnvskl/JpPkTQUHlOxEOgxyrvcYGgJiZ0JEhMXQ2Uyj877TOUwhfTwo+v
-         4i4rB4OFO71ff4Y1p0AykBfIDDWT/tXf0prVeZu+tFzamXP+boyJ/Kmm/BsUcsaQHbAn
-         h3x4RE+kr1EPjpaY1tvSAE1+Fmrr5B3+930KsPt65rJJRh1JMVrOgH7cy2Bc7VNOcITk
-         FMzQ==
+        bh=c/W2EufhlgUfqMCJG+n2bio3RLzsr+WzL+HvxwwCZBg=;
+        b=huDEHbY5fJI0dhHFIxKjFRm4kmnEZ1SsxGqeNPx51bkEpYJNhmtNhfLFGzbRk/f5OO
+         LO3Ah2UDYqryu0DLBwm0dvcJh1uhLz0AMoTazpf+mCua3YxLCVBUsq3o7A2okFk/pbsC
+         UQXFUrOqqPQPzdO2rxJP4I3dFhPpeB2WdVNviA00sei9KkM4qwsZi2/y/vd3sTg0Viis
+         knJ2EM/yCcp6nERuq7cfsqIhmcYPCKlSR3lpKVw9F4RYlZotAdk1nzMDsyqF3BijqZTj
+         cABNvQOEgW+FQ/3vXqp7XV8ORT1vCqgWxabwFBTys+Xclip9bNDJKDLQ3iGlGq+L03em
+         bMuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797024614; x=1797629414;
+        d=1e100.net; s=20260707; t=1797024811; x=1797629611;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DVY1f3Bl0Tp2HogskkJ9jaCed7mI54Q5P5S4B4hPB+4=;
-        b=VBBjLsNtwMLhVvWExSjBtZ9xXjt2wdJYzDoPVjoMxWgEWz57fSfSmHAsFDX02hGg0o
-         P1+el78ySWX5bIevKyn+2m32UIIdZXh4zYzS1FVH3MlT9hWY4UVWqn05opMQKKwfCYI8
-         PtecAok+N3ZnQlont+AwrgCzjQuWCeg1zQuuChCMtBPWqGpqE4b6KUH+wpWDE9DjmOdM
-         +jOu/aomRpNK1NCTHO9Rg5eXuxLiYR0z/Wdj0BYm1hi4JABPrVwXUtaRRcJy/CzDoqvS
-         2AaZwXcJYLg4rUr2i4yySeBHwXzWVo0pmLgTyE49d33HtS/DjZjydf2OYEutauKD43Mz
-         ao2g==
-X-Gm-Message-State: AB4q+uEwqcAGWMyTG/bjPOvYZTMuBMboAzhjo2u+zuuVvQuS/91gq/mm
-	aExy3SuUJ27DvU7hfb7kQYndvoSMs/ZQAyRHQRE2Uymq34mp71DNNnXuWL2D2czFYXowpR4I448
-	Cdx4WwHO8rw==
-X-Received: from qvbks24.prod.google.com ([2002:a05:6214:3118:b0:921:dad1:8136])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:576d:0:b0:921:a6be:8f56
- with SMTP id 6a1803df08f44-923e5789eccmr52909866d6.57.1797024613384; Fri, 11
- Dec 2026 13:30:13 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:30:12 -0500
-In-Reply-To: <cover.1796460469.git.jjc@jclark.com>
+        bh=c/W2EufhlgUfqMCJG+n2bio3RLzsr+WzL+HvxwwCZBg=;
+        b=UHZcnk5Iak3tJ2tbxxRQJ5zScGXd208Efooc2kyoW+PaEFLs9RPD4AD14Mdmpd5ZKA
+         yU030+EPUYziKF5dABQ9nYk9dxzUrRQjnNDz2w7gEKN0kJN64eMRFKlOnJVl5yYp0uHr
+         S/zqydHToFYZjf8J47NZcSTYjn1EEstRvNv4jFKobOHfblQGEJuigc/lNYJd5I9bs/lU
+         VtxKA11+gzeoTclA8nrgJr2X/8QzcAGvg42J24kJIdwoCAZcR6fgdwFQJTwzEnPeNUjP
+         w75EXsdhe9IR/Db+pYVkYbP0gTBrkRiqrdReoC9qoLDAuzzl4Ghv2i1oPg2Ii1VpGD+d
+         HHJg==
+X-Forwarded-Encrypted: i=1; AL+hErEDa8VchXQgf727HRCdSuk0HB3Cz0ikBvv/OjgZjFoE5vr+C+EkZzwMcoLXMwZj+0VTBd+ukp4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fTwLDV2eQUqTR9I/yfI1Ng8ryaSzalK0fjN7IrNmcdEniro3W
+	aiMyHIEUjfmV3m5qplT1I49ezCUGcqrZHyNycGVV/5+CvnaPiVPdGmfQPuKuV5I5a75I43ufObd
+	oLpJzIRKCSQ==
+X-Received: from qvbob3.prod.google.com ([2002:a05:6214:2f83:b0:921:4456:6f33])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:370f:b0:949:b8b0:1b11
+ with SMTP id af79cd13be357-94ae6d75df8mr669679085a.44.1797024810624; Fri, 11
+ Dec 2026 13:33:30 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:33:29 -0500
+In-Reply-To: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,64 +78,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <cover.1796460469.git.jjc@jclark.com>
-Message-ID: <willemb.11d09d14f2bbf@google.com>
-Subject: Re: [PATCH net-next v2 0/2] net: stmmac: dwmac-socfpga: route the
- auxiliary snapshot trigger from the FPGA
+References: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
+Message-ID: <willemb.230e033ee01c6@google.com>
+Subject: Re: [PATCH net] sfc: falcon: Fix potential stale NAPI thread
+ references on channel copy
 From: Willem de Bruijn <willemb@google.com>
-To: James Clark <jjc@jclark.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, alex.austin@amd.com, andy.moreton@amd.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, alexanderduyck@fb.com, weiwan@google.com, 
+	hannes@stressinduktion.org, netdev@vger.kernel.org, linux-net-drivers@amd.com, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-James Clark wrote:
-> On Agilex 5, an external timestamp trigger driven by the FPGA design
-> never reaches the EMAC. The EMAC's trigger input takes its signal from
-> an HPS pin unless a bit in the System Manager selects the FPGA fabric.
-> Nothing in the kernel sets that bit.
+Guangshuo Li wrote:
+> Channel cloning copies the NAPI thread pointer without acquiring a
+> reference. If threaded NAPI is disabled by an earlier thread creation
+> failure, a later cloned channel can retain that old pointer. Removing
+> the old channels then leaves it pointing to a stopped thread.
 > 
-> Patch 1 adds a boolean device tree property for an EMAC whose trigger
-> is driven by the FPGA design. Patch 2 makes dwmac-socfpga set the bit
-> from it.
+> Clear the thread pointer before initializing the copied NAPI context.
 > 
-> Tested on a Terasic DE25-Nano, where the trigger can only come from the
-> FPGA. External timestamp events on XGMAC cores also need a separate
-> series, which will follow.
+> This issue was found by our static analysis tool under development.
 > 
-> I used an LLM coding assistant to help prepare these patches.
+> Fixes: 29863d41bb6e ("net: implement threaded-able napi poll loop support")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/net/ethernet/sfc/falcon/efx.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> Changes in v2:
-> - Patch 2: set the bit in a set_phy_mode() for Agilex 5 (Maxime Chevallier)
-> - Patch 2: note in the message that fpgaintf_en_3 was disabled during
->   the test
-> - Link to v1: https://lore.kernel.org/netdev/cover.1796106489.git.jjc@jclark.com/
+> diff --git a/drivers/net/ethernet/sfc/falcon/efx.c b/drivers/net/ethernet/sfc/falcon/efx.c
+> index 0c197b448645..d4431b706475 100644
+> --- a/drivers/net/ethernet/sfc/falcon/efx.c
+> +++ b/drivers/net/ethernet/sfc/falcon/efx.c
+> @@ -466,6 +466,7 @@ ef4_copy_channel(const struct ef4_channel *old_channel)
+>  	INIT_HLIST_NODE(&channel->napi_str.napi_hash_node);
+>  	channel->napi_str.napi_id = 0;
+>  	channel->napi_str.state = 0;
+> +	channel->napi_str.thread = NULL;
+>  	memset(&channel->eventq, 0, sizeof(channel->eventq));
+>  
+>  	for (j = 0; j < EF4_TXQ_TYPES; j++) {
 > 
-> James Clark (2):
->   dt-bindings: net: altr,socfpga-stmmac: add altr,f2h-ptp-aux-trig
->   net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from
->     the FPGA
-> 
->  .../bindings/net/altr,socfpga-stmmac.yaml     | 10 +++++++++
->  .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 21 ++++++++++++++++++-
->  2 files changed, 30 insertions(+), 1 deletion(-)
-> 
-> 
-> base-commit: 62ae6527877e8012d85942763a8f3e9a66839e3e
-> -- 
-> 2.56.1
-> 
+> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
 
-Commits 9974fd11f05a and 92c4366a7bc8 (Agilex5 TSN GMAC support) have now
-merged into net-next and conflict with Patch 2/2 in struct socfpga_dwmac.
-
-Please rebase v3 onto current net-next (checking whether
-socfpga_agilex5_tsn_gmac_ops should also wire up
-socfpga_agilex5_set_phy_mode) and obtain a DT bindings ACK on Patch 1/2.
+Please address Sashiko's High finding: the same stale napi_str.thread
+copy bug exists in efx_copy_channel() in sfc/efx_channels.c and
+sfc/siena/efx_channels.c (sharing the same Fixes commit), and the commit
+message understates the netlink napi-set + ethtool -G UAF trigger. In v2,
+please cover all three helpers, note the lack of hardware testing in the
+commit message, and target [PATCH net-next] (currently open).
 
 pw-bot: cr
