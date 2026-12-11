@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990701;
-	b=L19IKKPzqtXfFBC9eoOgyS7a9gu2LzyNnMQMEOF+kQOcIgiHjSi3fuESdD1XyvUDM01P
-	 fv0gC8xad4jB7CiHP0QupNUnqmg04XG3hGHUq2MzK62W2VMw2GcogldSwgoyZSm6utkQD
-	 HddC2RvuBtE66pZmcuLvvL2ZeKmZJbayh3Kmp90FAPQGuRddps+kLzsnletH1N/iWgOld
-	 nXOajajuC4N1SW10T/hEk70rlJeT9x0DQlzmJSxVN2VlCKppM2YXcSQ04FefYr7RudYAn
-	 Jc3hvTozl7WCEKUFt6dpG0d/z9KpKz5AVsF4h452o2UmtmY5lpHd6W6bFKNJm0LB3Aw==
+	t=1796990704;
+	b=oG6vZZSgWPO/nsouEYP5/CZOy5+Ply+ayAq8zsFYUDFXZHnA36bcJpdtbOdyS/0pZjEc
+	 3yejRGkpyfxuwggH1O2jbGsayIarcZYQ4glCfKoTv5Nk5vCdcPG3vdnpSqsDPHUllopfK
+	 007bNOPx+sRgZKZLSiuJhyHciitJyQQlPT68vHXhwyNPonZrvXR3LtKZp9eWo1yvBZlxD
+	 6t6+aakzEmHVs92Fdi0t2TgLi7xAPg4yY1QoxnmJJFK7/0p+MAXSbva1L99LGfoBFwXgZ
+	 yTomSvOqY95LHiXMsQx2uOnkFeYQUXar896OVsfNSSGSjLaj4fFvBEnsu5f/wqKPFew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4ccLXsGuBc1poN70M+OJJVS/SCzWcmH+Hnbh5BHHov8=;
-	b=5ZNsspvY4y9V94IxVjlwsFErag99tzxaC/ahtgWQEe6EYW3qcuQp8MEGEqh7AE/3IDN5
-	 ioGDhxqBnwwn3E9n0jmkRFexC2DY/xrmErW33Cj4lUhH5FNZYCtTe/IPbd3lzMHtmFQvk
-	 1hPGaQ85ieahhdcyUqQFFJfGfP+nzVcf5yajECFo/h+cRBuBglWVpwhvmSoWQXRcyuEhG
-	 xh/IBZe5ztW+D3XBT6T22/w4y3k9usBOmqKyuCjLwSwLPzubBhLZYVtQdDTsn1FXMSIKg
-	 gvJVO+QP1uyTzIvCy5WnNUx/x4uLk2OO3Bx3xzSw224SjE8Rrn6/iF9Ex6sC58a2XSA==
+	bh=BIEmsa/R2GZwWPzkFlkNnOy2N1XGxOcheevf1Lojp0o=;
+	b=e4a+TtXgZ8BU7AlmcR+ccEVQIZp8R9q9TpDIDG2dPngrmW5pm/jiDNLiuUDeIJqnxQtX
+	 0mFuEVb5HlODqhV5ppHFOuiB4pYAiYFclwEEd+oeZMzj6uHq0zmRrLC/Nq/N0Iix4r92l
+	 hydATnq97tVi/I7x4JpovDxFV91uISOnsgYBHpdhn82e7GjHA3lODflJtsGZLIUcBR8Ub
+	 H24vfnZ3DEaWDvYfMrrWjTHGv5DNLDrVg14w8SvPnxHpSs83JEZ66NY2NjBlSxZEsaXiX
+	 S66M0pshF/xdMceIafi9H/OSyVxtCVvIIPVehvaCJxhrPANoRvpdCJp48jroeu9fwLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNoJL4aO;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDO8j84z;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E348606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E348606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74713606A31D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74713606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNoJL4aO
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso465358a91.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:05:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDO8j84z
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce150734d53so441063a12.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:05:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990701; x=1797595501; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796990704; x=1797595504; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4ccLXsGuBc1poN70M+OJJVS/SCzWcmH+Hnbh5BHHov8=;
-        b=iNoJL4aOgcV3QiNZTRebA442iPl45HcPg7D5k16VbjDE49EZ7nptQp6kQwt0NgvVxb
-         ojTFJ53YD/OTer4cRgLBXi/xF3azsa/b4lHqzSlfPjU4LhZBn/bZU3tfoInGzYeGhk95
-         gTp+PJzVxVvotc2GJg4tJME5BoES3XEh2y1DLhRs9C5dXj0sWa9aRezidm5/PRGLzRdj
-         mg0p3jRKLDoxvqG+SKB6sFF5j/ctozPy8cxdK9CFbBQVgXd8H3VjnUWZ771oHBHifSAL
-         eajJebefsUrKWTV7bX08QbVParQyCYu+HARbZcTpAeAIFy53lIawEo4Lm1FfBXxeHXzP
-         ZkcQ==
+        bh=BIEmsa/R2GZwWPzkFlkNnOy2N1XGxOcheevf1Lojp0o=;
+        b=WDO8j84z+awxiVTJqW5cIwJFaKksoF8oDwDrpSAWS4tNrmWoabc9Nb1Xpra4DMnRS7
+         kEKN7cyC3EUYRhRs6rxnrFfUnN94ylqjIcKEFs2DrhKJDQcNWvDXKnuoKmZAqqfK7Y3m
+         odh/acRj8wUG691O2FMP3llgXw9V+6KUHXaa1a8X68i5bTUzx0UWrct30rCk5p8Cl0jl
+         k/AeGt+DvyoWP2+y4p8xdEatrVCKSO7KhnwTwbnjB06Brpo2h4HAj/5Q4ue6gz7VpOGH
+         Gf28jueqr08KNPa7LaTwBRlRkvOsYUhNH8Lejiyow4uSH3u1pWQlGfxo+ehjKOY80Hdq
+         69VQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990701; x=1797595501;
+        d=1e100.net; s=20260707; t=1796990704; x=1797595504;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4ccLXsGuBc1poN70M+OJJVS/SCzWcmH+Hnbh5BHHov8=;
-        b=0iXVv+DHyu1F9tuitF+fFFkZMB/2Of6inOJDgP0j+rKOBEHWv7wSxFqbLfzaZvFLpI
-         Kr7J6euF1BTCE2lZ9bifYHTiJonhFm9dpNXtVPzX/GDvfcQabzAuuSFkkTd5iVB7k/qr
-         1xIYGUX9N2rygo5+lc6XcBEl9nvkxasNy9biaajeoY+PQGv6boCKsNubtlHAsOi2C5WU
-         BWOdfQz9tnXNqGeoQVkeVTGNvBZPbsO9s1S9+Yq8Y4rRFcyUIROA/ybPTNl0Lr66bUgs
-         qiVztcKzXiiEPlqpLqjqzYj8/o0vu8l5+ZFRRLCXAiSA7GJMnrusbQu9Qm5yCAGZwoPT
-         t9ag==
-X-Forwarded-Encrypted: i=1; AL+hErFhcbesr15oavA333mPHHUE5Q2P3GoCYLGesrJsOObuIKt4SfI87fb/MTDj66j05qlHwMT1SmI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGv3AqMMLjRFj4NpqEPnOSJkYYhBj7tgQbwBLgVkdN/IUAc4m1j
-	H3ISv/w4VDcxjuRu2U5d/cb7GsqPuOhewynIfVdJ5zk6xdE3vrJLH5/5
-X-Gm-Gg: AZFdTZeJPUMPek7Xa3SzCq+SVdBP2lqDH7uP3VSkMygpTZj2lu2z0CBBvBWsZa12HYC
-	WO/lTSx1EkqlvLKsfn9mTS69oIVyK6qtHRGCNpvmCVYWyEYwdOQvwiNiJHBwS6QZM+198P92O/3
-	1lW+AqUk9HcrVBCR03oE9OvliaY1YAjZOeBEpsxl95+tfKT4Y9NtYFLW3Zolnvh6ODpg55FfRtw
-	S7qnJS2DvzMENTZzWmMLNCw+lbD7g5frhAqLG3bhS+YaGo9Lnr2tUuWznwKDuoH2MGu2Wu4CHX9
-	9mmXS3eGq5f6F2RS34VSdOvhxiLFqVFXWDtOOwbK5pdV9iREpyRfZy0blY/z+BWQTyxR0gWePKY
-	fhsCaGW61yoLvtzP5dEmvwyJftcCLbpalwXl1R6nOq2tkt++53JRm1xxDFZjME0Tae9AK0QnciB
-	/A7gfONtDS+DyG8pvJU4oT0BHA5OtfQxLNbufCQX67wbjEVMdjK4OAQw9/QPejp1kb2x0s/wKSA
-	+DWB9HqDZYBkEu8HuXG8ApAp8Su6096U8oeXGpbPPwt7GqMY8XTDQhazkoDrME5UYsT0RdW4MOZ
-	7uajlviFa6uWZZjTLfHBYI/b+H1O8vQmOijiYFGUHfbLbjBDewYLoDHZ48Iw44R5kyFVDg6qa9g
-	dFgSwDq7mleXN/2RoJC+trN1V5doD6XEx96I+zwn1rCTO51v0jVuOnmgWoIuon7rUijLeT14WoO
-	3a
-X-Received: by 2002:a17:90b:1a87:b0:3b4:52b:4dd with SMTP id 98e67ed59e1d1-3b8ba810b2emr2160828a91.65.1796990700748;
-        Fri, 11 Dec 2026 04:05:00 -0800 (PST)
+        bh=BIEmsa/R2GZwWPzkFlkNnOy2N1XGxOcheevf1Lojp0o=;
+        b=egQebGlCONvV9H7/2UrC34AUcg1w/LX5Vf0khDfdZ2D6ekvxIUoG6aC2Vrceb2OCk1
+         jTJIEwaq71SyQ/w9NfkP9GF8piyO+CBoqZuMRM9c9dxpiYNQBAdB4xLsOInJLKEYbWlt
+         /N6it07fxf4Eq+NbP8juFcLhY89BJeghWiTtMMBHtBNsxy5s37k7OQfIGcjYEACGQgmy
+         O1NZPWD0hicFRamTlofgPhvPwXAftz+YM0AZfss+pLoRtn3J9jC8xyZEGohwmw24eaYW
+         YL39KLlVQ9v61bxBwql2SbawUia6wUtbDKXlQG/OavxvGwpJ8Nhv7UJ1fQgucYuU8lhz
+         3kww==
+X-Forwarded-Encrypted: i=1; AL+hErG87wZWtSRbyaiGnmAWrRsLiBa+kHm0hvlcYN8aNtkjNRBACjWJKGU7KnW5p/O15L6M4UNSZW0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dncsH28IGaJjbisfH3rjag1IDioJ91SSPr83DPbO2an+TpDgU
+	IaosPhCd+bMBPwmZpwG+ya452+q8Kak9AxW6DeBd2fQt5UHvaROAjQ11
+X-Gm-Gg: AZFdTZe3BeNqwP8cAsF/A/qpZ4Suy9iWkCUULIFyFUir73Bxani0sAgwHVlPXvnsfDB
+	pnU6hBl9+8l1CKBxAkjCYHd/qE1nIPuTYoewkPHEEtXOm+0VVCslResYP7oT9+vCjrIO3a2fXz9
+	J83+QoToQBaud+Pn2D/hKeGTB/iQ+CDyDeI5SIBNmBjO3hBfO1IwcGZYF7eF4zfLZNVeOMtG324
+	V4xjP6w2JEJreN5zyM1PtcRrVrKOoDcsgsQcjP+btoBNWqE8sM/Kk3bVVXc2b7N0iLCvPcuaYip
+	k6GhIuzDDOhhgh+ddkOJ/wKkPJGHLe6JnOqgSVRV8zjmarwQeCR1zwsu3CXyCh6BGVak3NdV+yg
+	5ogbRcZs0A662JokvrVG2wvGGgbJEPl0YopYGnxBEYXDwbaI6vDwVLFWv7fl4Mwb6O4pMM0zo0e
+	IStRCyUOZmFhrYiqctlAKdNdC0i5NJQFiGC+0pWWARogHuOl8Aj8rxZ4YAifxXAQFl6kyferXaC
+	WhzA9QU76v6ZgoANjPpHatMXWhKw4K0iJYawpDM+O6Xdax2WQJzF1RZoQl3LlNejAthn2osfJUy
+	2MCtFQm9+/Xv/LjQd0o7fIq5rl5KijBelirFnjdqdcePYuJob63cTv9j7um+OA8vnKnMLW3aLNs
+	2TukePQ/rCBdIIzzid5n6VD/1jXFyGHhtd0A8AUjmd9+w7aOTqii9K/gQLJcGqMYWPSSUrUd/1y
+	PC
+X-Received: by 2002:a05:6a20:3d0f:b0:3dd:a197:edfb with SMTP id adf61e73a8af0-41f339cdcf5mr2411384637.74.1796990703685;
+        Fri, 11 Dec 2026 04:05:03 -0800 (PST)
 Received: from [169.254.3.1] ([143.248.188.96])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce19621ca2dsm1363929a12.14.2026.12.11.04.04.58
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce19621ca2dsm1363929a12.14.2026.12.11.04.05.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:05:00 -0800 (PST)
+        Fri, 11 Dec 2026 04:05:03 -0800 (PST)
 From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Fri, 11 Dec 2026 21:04:52 +0900
-Subject: [PATCH iwl-net v3 1/2] e100: fix use-after-free of the CB list in
- e100_clean_cbs()
+Date: Fri, 11 Dec 2026 21:04:53 +0900
+Subject: [PATCH iwl-net v3 2/2] e100: remove ndo_poll_controller
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-e100-cbs-uaf-v3-1-4e9f8b1380f8@gmail.com>
+Message-Id: <20261211-e100-cbs-uaf-v3-2-4e9f8b1380f8@gmail.com>
 References: <20261211-e100-cbs-uaf-v3-0-4e9f8b1380f8@gmail.com>
 In-Reply-To: <20261211-e100-cbs-uaf-v3-0-4e9f8b1380f8@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -108,130 +107,81 @@ Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  SeungJong Ha <engineer.jjhama@gmail.com>
 X-Mailer: b4 0.15.2
 
-ndo_set_rx_mode() can run without RTNL. An unprivileged IPv6 multicast
-join reaches it that way since commit 1767bb2d47b7 ("ipv6: mcast: Don't
-hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP."):
+netpoll calls e100_netpoll() whenever the device is running, also while
+the tx timeout, ringparam and self-test paths run e100_down()/e100_up()
+with the device still up. It then walks a CB list that may be gone and
+unmasks the NIC interrupt after free_irq(). With netconsole on e100, the
+first "ethtool -G" crashes:
 
-  setsockopt(IPV6_JOIN_GROUP)
-    __ipv6_sock_mc_join()
-      dev_mc_add()
-        e100_set_multicast_list()
-          e100_exec_cb()
-
-e100_exec_cb() queues a CB under cb_lock if cbs_avail is non-zero.
-e100_clean_cbs() frees the CB list without cb_lock and zeroes cbs_avail
-only afterwards, so a concurrent e100_exec_cb() writes to freed CBs.
-This hits every e100_down(), not only ndo_stop.
-
-Looping IPV6_JOIN_GROUP/IPV6_LEAVE_GROUP as an unprivileged user while
-toggling the link down and up crashes within seconds (QEMU -device
-i82557b, SLUB_DEBUG_ON):
-
-  Oops: general protection fault, ... address 0xf4f4f0f4f4f4f53a
-  KASAN: maybe wild-memory-access in range [0xa7a7a7a7a7a7a9d0-...]
-  RIP: 0010:e100_exec_cb+0x219/0x410
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:e100_tx_clean+0x8b/0x5d0
   Call Trace:
-   e100_set_multicast_list+0xf1/0x2b0
-   dev_mc_add+0xb3/0x100
-   igmp6_group_added+0x145/0x5e0
-   __ipv6_dev_mc_inc+0x60e/0x8a0
-   __ipv6_sock_mc_join+0x3da/0x620
-   do_ipv6_setsockopt+0x16cf/0x1f80
+   e100_netpoll+0xa8/0x120
+   netpoll_poll_dev+0x1ea/0x500
+   netpoll_send_skb+0x4c2/0x770
+   netconsole_write+0x2e2/0x650
 
-Free the list under cb_lock, as e100_tx_clean() does when reaping them,
-and use dev_consume_skb_any() since interrupts are off there. Publish a
-new list in e100_alloc_cbs() under cb_lock as well, so cbs_avail is
-never seen before the list pointers, and set cuc_cmd under cb_lock
-there and in e100_load_ucode_wait().
+e100_poll() already reaps Tx completions, and netpoll does not call it
+while NAPI is disabled, which covers these windows. Remove the poll
+controller, as commit 0542997edece ("igb: remove ndo_poll_controller")
+did.
 
-Found with a prototype static analysis tool I am developing. The
-analysis, the reproducer and the fix were written with Claude Code
-(Claude Opus 5.5).
+e100_poll() also cleans Rx when netpoll calls it with a zero budget,
+which can restart the receiver and call napi_complete_done(). Skip Rx
+when the budget is 0, as Documentation/networking/napi.rst asks.
+
+Found with Sashiko AI review. The reproducer and the fix were written
+with Claude Code (Claude Opus 5.5).
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
 ---
- drivers/net/ethernet/intel/e100.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/e100.c | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
-index 29960762e64a..29f203261025 100644
+index 29f203261025..b312b8cc5003 100644
 --- a/drivers/net/ethernet/intel/e100.c
 +++ b/drivers/net/ethernet/intel/e100.c
-@@ -1340,7 +1340,12 @@ static inline int e100_load_ucode_wait(struct nic *nic)
- {
- 	const struct firmware *fw;
- 	int err = 0, counter = 50;
--	struct cb *cb = nic->cb_to_clean;
-+	unsigned long flags;
-+	struct cb *cb;
-+
-+	spin_lock_irqsave(&nic->cb_lock, flags);
-+	cb = nic->cb_to_clean;
-+	spin_unlock_irqrestore(&nic->cb_lock, flags);
+@@ -2234,7 +2234,8 @@ static int e100_poll(struct napi_struct *napi, int budget)
+ 	struct nic *nic = container_of(napi, struct nic, napi);
+ 	unsigned int work_done = 0;
  
- 	fw = e100_request_firmware(nic);
- 	/* If it's NULL, then no ucode is required */
-@@ -1352,7 +1357,9 @@ static inline int e100_load_ucode_wait(struct nic *nic)
- 			  "ucode cmd failed with error %d\n", err);
+-	e100_rx_clean(nic, &work_done, budget);
++	if (budget)
++		e100_rx_clean(nic, &work_done, budget);
+ 	e100_tx_clean(nic);
  
- 	/* must restart cuc */
-+	spin_lock_irqsave(&nic->cb_lock, flags);
- 	nic->cuc_cmd = cuc_start;
-+	spin_unlock_irqrestore(&nic->cb_lock, flags);
- 
- 	/* wait for completion */
- 	e100_write_flush(nic);
-@@ -1849,6 +1856,9 @@ static int e100_tx_clean(struct nic *nic)
- 
- static void e100_clean_cbs(struct nic *nic)
- {
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&nic->cb_lock, flags);
- 	if (nic->cbs) {
- 		while (nic->cbs_avail != nic->params.cbs.count) {
- 			struct cb *cb = nic->cb_to_clean;
-@@ -1857,7 +1867,7 @@ static void e100_clean_cbs(struct nic *nic)
- 						 le32_to_cpu(cb->u.tcb.tbd.buf_addr),
- 						 le16_to_cpu(cb->u.tcb.tbd.size),
- 						 DMA_TO_DEVICE);
--				dev_kfree_skb(cb->skb);
-+				dev_consume_skb_any(cb->skb);
- 			}
- 			nic->cb_to_clean = nic->cb_to_clean->next;
- 			nic->cbs_avail++;
-@@ -1869,16 +1879,14 @@ static void e100_clean_cbs(struct nic *nic)
- 	nic->cuc_cmd = cuc_start;
- 	nic->cb_to_use = nic->cb_to_send = nic->cb_to_clean =
- 		nic->cbs;
-+	spin_unlock_irqrestore(&nic->cb_lock, flags);
+ 	/* If budget fully consumed, continue polling */
+@@ -2248,18 +2249,6 @@ static int e100_poll(struct napi_struct *napi, int budget)
+ 	return work_done;
  }
  
- static int e100_alloc_cbs(struct nic *nic)
- {
- 	struct cb *cb;
- 	unsigned int i, count = nic->params.cbs.count;
+-#ifdef CONFIG_NET_POLL_CONTROLLER
+-static void e100_netpoll(struct net_device *netdev)
+-{
+-	struct nic *nic = netdev_priv(netdev);
 -
--	nic->cuc_cmd = cuc_start;
--	nic->cb_to_use = nic->cb_to_send = nic->cb_to_clean = NULL;
--	nic->cbs_avail = 0;
-+	unsigned long flags;
+-	e100_disable_irq(nic);
+-	e100_intr(nic->pdev->irq, netdev);
+-	e100_tx_clean(nic);
+-	e100_enable_irq(nic);
+-}
+-#endif
+-
+ static int e100_set_mac_address(struct net_device *netdev, void *p)
+ {
+ 	struct nic *nic = netdev_priv(netdev);
+@@ -2832,9 +2821,6 @@ static const struct net_device_ops e100_netdev_ops = {
+ 	.ndo_set_mac_address	= e100_set_mac_address,
+ 	.ndo_eth_ioctl		= e100_do_ioctl,
+ 	.ndo_tx_timeout		= e100_tx_timeout,
+-#ifdef CONFIG_NET_POLL_CONTROLLER
+-	.ndo_poll_controller	= e100_netpoll,
+-#endif
+ 	.ndo_set_features	= e100_set_features,
+ };
  
- 	nic->cbs = dma_pool_zalloc(nic->cbs_pool, GFP_KERNEL,
- 				   &nic->cbs_dma_addr);
-@@ -1894,8 +1902,11 @@ static int e100_alloc_cbs(struct nic *nic)
- 			((i+1) % count) * sizeof(struct cb));
- 	}
- 
-+	spin_lock_irqsave(&nic->cb_lock, flags);
-+	nic->cuc_cmd = cuc_start;
- 	nic->cb_to_use = nic->cb_to_send = nic->cb_to_clean = nic->cbs;
- 	nic->cbs_avail = count;
-+	spin_unlock_irqrestore(&nic->cb_lock, flags);
- 
- 	return 0;
- }
 
 -- 
 2.54.0
