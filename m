@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796953883;
-	b=uy0Oz5TlvUCiolOwnFwffx3louAguLvu0Wup29UnFe5AMCVw7wZNAUI4Ezy8VGpDuuud
-	 T1B83i4ktAvh6Edrw3GY2pjggyJ+XMnqnqe6wDJBunu71jCV5E54ya97/0yJKjnHn/mvJ
-	 /KWQi6wKyjdnPXwwfWe86BDKv8NNa/bFNAi5fILjpMMwKGyhzH5e68vgx2fXH0aYbUDbA
-	 B2Y8NbicY2ENt9DhnOyXSk0wMo8jWx/Ksi3ntbwH6EQaH1Kfe3rwEn9q4/QRSLTHXkAAv
-	 B+JRg0p9ToVUi7PXgFRN8J54uLEA4BbDEZ83RonvxqhdsSqm5xSTSFmAXNIfkmXdr/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953883;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=69E5NA+mJuLybhH5ISy3Wutti0MJ+cOfws+LtQotuAE=;
-	b=vPtJyub84hvGQI7xmaLGL4bXJFw8y5Qj164u3N4ZBtHpsi5jaBmUJWpbDFur3dTeSibC
-	 uhU1NYSchlYSW3xbH54jwNJ6E5F12tLObsxQEYkEW8pc3FKaJ/ZWVEv1T22Z4oWrnA4O6
-	 vBF7w5gFUKbUZXyVlq+Sq0/Mkx9GySfR0Pg9JVJLzxUIExAI7vXwSd7QBa/OjK4VwiOSc
-	 jBVBAupTmSgC/EkHSkUeG03P2C74NoQUTwBjUDhjA5Br0CdYthMlmqc6gTcqPrH2QeLah
-	 d7/aXmbKTbskVO/qNyifh30Dlp9oNFqeJDQJ+VFXyLLDHzTGUpEsc9MwF/ZcLQ6A5gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUmSBIUX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796953907;
+	b=ZbGUh2Jy6BROE3teDY1wkjOQrSdlVl3VNJxW5McwohiM2NfOciwcOex7xf9QoLAFye1+
+	 Xio+WbMzrLPpysvMw/7mXnDQQSgA6HbVHlNFff2lQNFlcVuL+nakLMh1lMCjpAjvPwYhI
+	 I2ZvFPdiXfYBItByhbjWVqUlJ/derR4irfxKRAhWPY+a03VbF/yy+Y6r7KxfZmVz1g/W1
+	 7zSYdioEuM+BIOk89L1/XN37X2bB2WYt/QG39hyMt0lEORqMVqVR52PShp0qX4AApaPJJ
+	 AI+J6ScuZdTptZtRwPU/Opstii4VCVxmBU26Tu84Iwh5Yp7IPrbelbsUueD8ZY0daxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953907;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Av2tD+uIUxLFUnqEy6cQt+Tm/oCHSqgtaVeRFzKW+X4=;
+	b=4SYjdtZNi8ODsF3Rym4aUJuA9sXw+OdIQtP31F7niA2RsP843J89bEyD6D89bGnzPqIW
+	 UQv20+UbC7iqEqQtepPfc+o4bhj4Lq6mmZrNKokTqd8t6M65mkZjwW/kLxAWJu29bNKFl
+	 sITpEfuwox7HqIKqkixKT6ZfAeXWyB49PX3aEtJF2BL60HDiiBC9iW7Bes301nL6eIEzB
+	 TPv/Y+1yrJRyoHXfOnKGxLE61h+lGTHRiU4269L5bDGE97kc1bQiFsQ+Qaqv1whoY8nWn
+	 AhIn6qeHyCbsSxKn3bnF3BFEywGGLE/SYURrNQ0WoiejL/Rw6oB/CoFanHUf1Us3YmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZLyhJ03;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A562606A6B1;
-	Fri, 11 Dec 2026 01:51:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D06E606A31D;
+	Fri, 11 Dec 2026 01:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUmSBIUX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796953883;
-	b=DDk66nmad4laAFCab3aA1DIKO8Jq02a4TuhrvKGpipNnZALW+nwSAlLvUzXVtIUQfl7P
-	 1mkSiepoOGCF4dur/FVM9LuYMEFNce4oL3EH4ioVzqhiZRk9CfzKmP6q8Aj5K7cO+/eiN
-	 Ga5K63CVepszjroRhB13r8iNF2CjbuALT224hI2dZyevlfUKop1m4UOQ+gmYm0oahbRlS
-	 GkPDgQ/DGUP5eHBMQKEt/6+23vUynX5K0OCwCgM+d+VdYBFye9J46GFyObEA8P9kLFtvQ
-	 Cv0UqeVUVpCoKIebZ+peZV8l7dKUfE4CpIK+zFbuZBuY9DWwoVY+nqrDSbDFcxDA+pw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796953883;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=69E5NA+mJuLybhH5ISy3Wutti0MJ+cOfws+LtQotuAE=;
-	b=U+oVsD7XvPui0Vi5IHt1ncDFM1OxcJ1ZTL8+y359iresTF0+m2h7YlMUf7FDF2ZuZhzS
-	 PlMCwvXdHXmUTJAXSWcp46SOXzZCXCA2bFGnciiZyiJ5oUBLb00nun/DcB9sV8OpcKpzO
-	 WKKEFP7V2A9ZOzROO6jXPDdgAqm5xKGaUQCFyxmmWII6wAyy/vXBDuwR3qZbjJBWP8dwe
-	 sYi/8PGYJoi6UOX2Q5Z8jGzOO+SetXcnaMlo/l+Jv+wDZnAbLFgjm5dbraCfgiIa5HAn8
-	 k5H8qps3Nq7P7tXoRkyKsJQUczbRNWh3X8iqgwvJ1zO/omUke2O1QYZL6PqjGIAvtWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B6E11F00A10;
-	Fri, 11 Dec 2026 01:51:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZLyhJ03
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EFFD1F00A04;
+	Fri, 11 Dec 2026 01:51:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796953883;
-	bh=69E5NA+mJuLybhH5ISy3Wutti0MJ+cOfws+LtQotuAE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EUmSBIUX/nT6JjeZaYMLVdjy/jME19MrNG63IufIAG9opNtswZf7L8fWX9pEzgQ0P
-	 3bKhK1RnTtpRPgNn49pYjoJ/Qm9ejJPck6AEwkGaB3aIZFi+rw1yUWvKivWwsyQHYK
-	 VgFW5UligjYi3l5Y52TgVvFemPiQEmQdPAA8cTRpFdMQMPTb5lbzRQP6AtL4m+/c5c
-	 qLH6WtfNJIqzmFkT7lU59VprbwOvXgP/3PX/Lv0ZvwL0JPbRsdN2Fsw89UvIpQBS7b
-	 4jWemslM8X4Yv/la1Ikhe28ok42mTOoMHpGrUmQ3seoLb17LRgqOTNwmz6uw9PM4nw
-	 mWokxa77KoCAg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 892FD52429;
-	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
-From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Date: Fri, 11 Dec 2026 02:51:15 +0100
-Subject: [PATCH RFC 4/7] bus: mhi: sahara: answer the SDX55M EFS sync
- without persisting it
+	s=k20260515; t=1796953907;
+	bh=Av2tD+uIUxLFUnqEy6cQt+Tm/oCHSqgtaVeRFzKW+X4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CZLyhJ03QGbmbm5fkYzlFu97IHHiZ8nP0zn/GEkTHwuQntHNUzhMqoLy98tno+S+1
+	 5vX0uiu2Sqr/FOAeHMzoybDvKp79GYYLwVuZoJVfMPhaKylxHTL97/e7vPROpoh3sP
+	 Acb/rxN/8tk3PPk3oWBz3Iknq2+F2kvFGZ/4nD8L6FzqanQcG9QnkHQj0f1IxpM2Rn
+	 MrzK8A6amW4Ox4sxGb5eRDRNlVCSG1HXIMDd5UmGww27aEX/uuWgHWimC7qvhkqK6k
+	 TRHdsAFAQTqhqCJpjR5eYrR3YeRGWnC5Ui7sS7mxpvkWycusKh1MwmVGdtKZ9XAQTB
+	 EY+jS6Dx6zutA==
+Subject: Re: [PATCH net-next v6 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
+From: netdev-bot+sashiko@kernel.org
+To: mail@birger-koblitz.de
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+Date: Fri, 11 Dec 2026 01:51:46 +0000
+Message-ID: <179695390612.3148.6652174132471141004@kernel.org>
+In-Reply-To: <20261208-fcs-v6-2-373023f21361@birger-koblitz.de>
+References: <20261208-fcs-v6-2-373023f21361@birger-koblitz.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,235 +63,430 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-work-sdx55m-rfc-b4-v1-4-760486466777@dawidwrobel.com>
-References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
-In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Abel Vesa <abelvesa@kernel.org>, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Kishore Batta <kishore.batta@oss.qualcomm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Chris Lew <christopher.lew@oss.qualcomm.com>, 
- Daniel J Blueman <daniel@quora.org>, 
- Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
- Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7865; i=me@dawidwrobel.com;
- h=from:subject:message-id;
- bh=O3qFcuskwjNYBQvZ0RrkwGxU899qDvjGMCHtSIShel0=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4tZPbRUYLgyNX3a8vuBNx/o+a5g2Xf7vy/DissGH
- Do1Pv/9O0pZGMS4GGTFFFn00oL2WAW//P7uxe9wmDmsTCBDGLg4BWAiwncZGb4+yb3rKNN18Z3W
- U7e9Lodu2C+1zDhyuvPjst1rpt4vFlnP8Fdwjfs6adYVQYzVZlkNyq/dVn+U/v9WZMqr9ZFb/Fw
- Fc3kA
-X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
- fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
-X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
- auth_id=901
-X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Reply-To: me@dawidwrobel.com
-Content-Transfer-Encoding: 8bit
 
-From: Dawid Wróbel <me@dawidwrobel.com>
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
 
-After boot, the flashless SDX55M periodically hands its NV/EFS regions
-to the host with the Sahara memory-debug flow on MHI channels 10/11.
-If nobody answers, the modem raises ERRFATAL and stops. Downstream
-answers with Qualcomm's ks tool, which writes the regions back to the
-m9kefs partitions.
+Critical: 0 · High: 1 · Medium: 3 · Low: 5
 
-Serve this by:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- adding the EFS channel pair to the flashless SDX55M profile on event
-  ring 1, with the DL channel wake-capable, as downstream routes it,
-  and binding the Sahara driver to it;
-- answering HELLO on this channel with memory-debug mode, as ks -m
-  does, instead of echoing the device mode;
-- reporting a wakeup event for each packet received on a wake-capable
-  channel, and ending it when the device acknowledges the final RESET,
-  so autosleep does not suspend the system in the middle of a sync.
-  Each event also expires after 1 s, which bounds an exchange that
-  stops without a RESET; a whole sync takes about 100 ms, so 1 s leaves
-  a safe margin.
+- [High] On AX88179/178A devices, the
+  cancel_work_sync(&priv->set_multicast) that the patch adds at the top…
+- [Medium] The patch moves the AX_MULFLTARY and AX_RX_CTL register writes
+  out of ndo_set_rx_mode and into a driver-private work item…
+- [Medium] rx_ctl_lock is documented as 'protect AX_RX_CTL' but only
+  protects the shadow ax179_data->rxctl.
+- [Medium] net: usb: ax88179: ax88179a_rx_checksum() trusts L2-errored
+  RXALL frames
+- [Low] The subject and body describe the change as AX88179A-only.
+- [Low] The new RX error accounting in ax88179a_rx_fixup() does not match
+  the commit message's claim that it 'count[s] dropped packets and those…
+- [Low] The new comment in ax88179a_set_features() says that setting
+  AX_RX_CTL_DROPCRCERR (0x0100) means 'Do not remove FCS from frame'…
+- [Low] ax88179a_set_features() stores the new DROPCRCERR state in
+  ax179_data->rxctl (WRITE_ONCE at line 795) before it writes AX_RX_CTL…
+- [Low] ax88179a_rx_fixup() decides per packet whether a 4-byte FCS is
+  present by reading the live dev->net->features (lines 1073, 1078-1079,…
 
-The existing memory-debug implementation then reads every offered
-region, hands it to devcoredump and sends RESET. We only need this to
-keep the modem alive: it does not persist the data, so NV changes are
-lost across reboots.
+--
 
-Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
----
- drivers/bus/mhi/host/clients/sahara/sahara.c | 37 ++++++++++++++++++++++++++--
- drivers/bus/mhi/host/pci_generic.c           | 29 ++++++++++++++++++----
- 2 files changed, 59 insertions(+), 7 deletions(-)
+net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
 
-diff --git a/drivers/bus/mhi/host/clients/sahara/sahara.c b/drivers/bus/mhi/host/clients/sahara/sahara.c
-index 5f0ed9647aa6..3fde35e9659d 100644
---- a/drivers/bus/mhi/host/clients/sahara/sahara.c
-+++ b/drivers/bus/mhi/host/clients/sahara/sahara.c
-@@ -14,6 +14,7 @@
- #include <linux/minmax.h>
- #include <linux/mutex.h>
- #include <linux/overflow.h>
-+#include <linux/pm_wakeup.h>
- #include <linux/types.h>
- #include <linux/vmalloc.h>
- #include <linux/workqueue.h>
-@@ -55,6 +56,15 @@
- #define SAHARA_MODE_MEMORY_DEBUG	0x2
- #define SAHARA_MODE_COMMAND		0x3
- 
-+/* mhi_device_id.driver_data flags */
-+#define SAHARA_CHAN_FORCE_MEMORY_DEBUG	BIT(0)
-+
-+/*
-+ * How long a packet received on a wake-capable channel keeps the system awake
-+ * if the exchange stops before the device acknowledges the final RESET
-+ */
-+#define SAHARA_WAKEUP_MS		1000
-+
- #define SAHARA_HELLO_LENGTH		0x30
- #define SAHARA_READ_DATA_LENGTH		0x14
- #define SAHARA_END_OF_IMAGE_LENGTH	0x10
-@@ -224,6 +234,8 @@ struct sahara_context {
- 	bool				is_mem_dump_mode;
- 	/* Width selected by the memory debug command the device sent */
- 	bool				mem_dump_32bit;
-+	/* EFS-sync channel: steer every session into memory-debug mode */
-+	bool				force_memory_debug;
- 	bool				non_streaming;
- 	const char			*fw_folder;
- 	bool				is_cmd_mode;
-@@ -499,7 +511,11 @@ static void sahara_hello(struct sahara_context *context)
- 	context->tx[0]->hello_resp.version = cpu_to_le32(SAHARA_VERSION);
- 	context->tx[0]->hello_resp.version_compat = cpu_to_le32(SAHARA_VERSION);
- 	context->tx[0]->hello_resp.status = cpu_to_le32(SAHARA_SUCCESS);
--	context->tx[0]->hello_resp.mode = context->rx->hello_resp.mode;
-+	/* Like the downstream `ks -m`, force memory-debug mode on the EFS sync */
-+	if (context->force_memory_debug)
-+		context->tx[0]->hello_resp.mode = cpu_to_le32(SAHARA_MODE_MEMORY_DEBUG);
-+	else
-+		context->tx[0]->hello_resp.mode = context->rx->hello_resp.mode;
- 
- 	ret = mhi_queue_buf(context->mhi_dev, DMA_TO_DEVICE, context->tx[0],
- 			    SAHARA_HELLO_LENGTH, MHI_EOT);
-@@ -948,7 +964,8 @@ static void sahara_processing(struct work_struct *work)
- 		/* Intentional do nothing as we don't need to exit an app */
- 		break;
- 	case SAHARA_RESET_RESP_CMD:
--		/* Intentional do nothing as we don't need to exit an app */
-+		/* The exchange is over: end the wakeup event of its last packet */
-+		pm_relax(&context->mhi_dev->dev);
- 		break;
- 	case SAHARA_MEM_DEBUG_CMD:
- 		sahara_memory_debug(context);
-@@ -1233,6 +1250,8 @@ static int sahara_mhi_probe(struct mhi_device *mhi_dev, const struct mhi_device_
- 	if (!context->rx)
- 		return -ENOMEM;
- 
-+	context->force_memory_debug = id->driver_data & SAHARA_CHAN_FORCE_MEMORY_DEBUG;
-+
- 	sahara_fw = mhi_dev->mhi_cntrl->sahara_fw;
- 	if (!sahara_fw || !sahara_fw->image_table || !sahara_fw->table_size)
- 		return -ENODEV;
-@@ -1349,6 +1368,14 @@ static void sahara_mhi_dl_xfer_cb(struct mhi_device *mhi_dev, struct mhi_result
- 	if (mhi_result->transaction_status)
- 		return;
- 
-+	/*
-+	 * The EFS sync channel is wake-capable: keep the system awake until the
-+	 * device acknowledges the final RESET, or until the exchange has gone
-+	 * quiet if it stops early, so autosleep does not suspend in the middle
-+	 * of it. This is a no-op on the other, non-wakeup channels.
-+	 */
-+	pm_wakeup_event(&mhi_dev->dev, SAHARA_WAKEUP_MS);
-+
- 	/*
- 	 * Raw training payload completions arrive for cmd_buff[] buffers.
- 	 * Do not schedule cmd_work for those.
-@@ -1410,6 +1437,12 @@ static void sahara_mhi_dl_xfer_cb(struct mhi_device *mhi_dev, struct mhi_result
- static const struct mhi_device_id sahara_mhi_match_table[] = {
- 	{ .chan = "QAIC_SAHARA", },
- 	{ .chan = "SAHARA", },
-+	/*
-+	 * Mission-mode EFS sync: the modem hands its NV/EFS regions to the host
-+	 * with the memory-debug commands, and shuts itself down if nobody reads
-+	 * them. A controller opts in by naming the channel "SAHARA_EFS".
-+	 */
-+	{ .chan = "SAHARA_EFS", .driver_data = SAHARA_CHAN_FORCE_MEMORY_DEBUG },
- 	{},
- };
- MODULE_DEVICE_TABLE(mhi, sahara_mhi_match_table);
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index 55af4ea0a252..3ca79bc1f399 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -97,6 +97,22 @@ struct mhi_pci_dev_info {
- 		.doorbell_mode_switch = false,		\
- 	}
- 
-+#define MHI_CHANNEL_CONFIG_DL_WAKE(ch_num, ch_name, el_count, ev_ring) \
-+	{						\
-+		.num = ch_num,				\
-+		.name = ch_name,			\
-+		.num_elements = el_count,		\
-+		.event_ring = ev_ring,			\
-+		.dir = DMA_FROM_DEVICE,			\
-+		.ee_mask = BIT(MHI_EE_AMSS),		\
-+		.pollcfg = 0,				\
-+		.doorbell = MHI_DB_BRST_DISABLE,	\
-+		.lpm_notify = false,			\
-+		.offload_channel = false,		\
-+		.doorbell_mode_switch = false,		\
-+		.wake_capable = true,			\
-+	}
-+
- #define MHI_EVENT_CONFIG_CTRL(ev_ring, el_count) \
- 	{					\
- 		.num_elements = el_count,	\
-@@ -459,6 +475,9 @@ static const struct mhi_channel_config mhi_qcom_sdx55m_channels[] = {
- 	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 128, 1),
- 	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
- 	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 3),
-+	/* EFS sync, served by the Sahara driver; the name selects that flow */
-+	MHI_CHANNEL_CONFIG_UL(10, "SAHARA_EFS", 64, 1),
-+	MHI_CHANNEL_CONFIG_DL_WAKE(11, "SAHARA_EFS", 64, 1),
- 	MHI_CHANNEL_CONFIG_UL(12, "MBIM", 4, 0),
- 	MHI_CHANNEL_CONFIG_DL(13, "MBIM", 4, 0),
- 	MHI_CHANNEL_CONFIG_UL(14, "QMI", 64, 1),
-@@ -477,11 +496,11 @@ static struct mhi_event_config mhi_qcom_sdx55m_events[] = {
- 	/* first ring is control+data ring */
- 	MHI_EVENT_CONFIG_CTRL(0, 64),
- 	/*
--	 * As downstream routes them: SAHARA and the DIAG and QMI UL channels
--	 * use ring 1, QMI DL and IPCR ring 2, and DIAG DL ring 3. The modem
--	 * does not complete QMI control transfers on the shared control
--	 * ring 0, and ring 1 must hold the Sahara driver's 64K firmware
--	 * buffers.
-+	 * As downstream routes them: SAHARA, EFS and the DIAG and QMI UL
-+	 * channels use ring 1, QMI DL and IPCR ring 2, and DIAG DL ring 3.
-+	 * The modem does not complete QMI control transfers on the shared
-+	 * control ring 0, and ring 1 must hold the Sahara driver's 64K
-+	 * firmware buffers.
- 	 */
- 	MHI_EVENT_CONFIG_SW_DATA(1, 256),
- 	MHI_EVENT_CONFIG_SW_DATA(2, 256),
+This patch adds NETIF_F_RXFCS and NETIF_F_RXALL support for the AX88179A,
+and accounts for a trailing FCS in the rx_fixup() length checks and
+trimming. It adds rx_ctl_lock for the rxctl shadow and moves the multicast
+filter and AX_RX_CTL writes from ax88179_write_cmd_async() into a deferred
+work item. It also counts dropped packets and packets with CRC errors.
+
+> diff --git a/drivers/net/usb/ax88179_178a.c b/drivers/net/usb/ax88179_178a.c
+> index 88dce368eacfe..bb101a96596d6 100644
+> --- a/drivers/net/usb/ax88179_178a.c
+> +++ b/drivers/net/usb/ax88179_178a.c
+> @@ -84,6 +84,7 @@ static int ax88179_suspend(struct usb_interface *intf, pm_message_t message)
+>  	u16 tmp16;
+>  	u8 tmp8;
+>  
+> +	cancel_work_sync(&priv->set_multicast);
+>  	ax88179_set_pm_mode(dev, true);
+
+[Severity: High]
+Can this cancel_work_sync() deadlock against the new work item when
+runtime autosuspend is enabled? The ax88179_178a usb_driver sets
+.supports_autosuspend = 1.
+
+On the suspend side:
+
+rpm_suspend(udev)                /* udev is now RPM_SUSPENDING */
+  usb_runtime_suspend()
+    usb_suspend_both()
+      ax88179_suspend_wrapper()
+        ax88179_suspend()
+          cancel_work_sync(&priv->set_multicast)  /* waits for worker */
+
+On the worker side, in_pm is still false, because
+ax88179_set_pm_mode(dev, true) only runs after the cancel:
+
+ax88179_deferred_multicast_write()
+  ax88179_write_u16()
+    __ax88179_write_cmd()
+      usbnet_write_cmd()
+        usb_autopm_get_interface()
+          rpm_resume(intf)
+            rpm_resume(parent, 0)  /* waits for udev to leave SUSPENDING */
+
+The interface has no runtime PM callbacks and is already suspended, so
+rpm_resume() can't take the shortcut. It sleeps until the parent's
+suspend finishes, while the parent's suspend is waiting for the worker.
+
+Is this window reachable? ax88179_stop() does not cancel the work, and
+usbnet_stop() drops the open-time autopm reference. An rx-mode change that
+races ifdown (for example a multicast join, since __dev_set_rx_mode() only
+checks IFF_UP) can leave the worker running when autosuspend starts. The
+worker's second write can then block after the put from its first transfer
+has let the interface suspend.
+
+usbnet_write_cmd() documents that it must not be used from suspend/resume
+context. Waiting from the suspend callback for a thread that is inside
+usbnet_write_cmd() looks like the cross-thread form of the same deadlock.
+The old usbnet_write_cmd_async() path took no autopm reference.
+
+>  
+>  	usbnet_suspend(intf, message);
+
+[ ... ]
+
+> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+> index 8b9fafb7139a4..61d393018e04c 100644
+> --- a/drivers/net/usb/ax88179_lib.c
+> +++ b/drivers/net/usb/ax88179_lib.c
+
+[ ... ]
+
+> @@ -347,6 +329,21 @@ int ax88179_set_eeprom(struct net_device *net, struct ethtool_eeprom *eeprom, u8
+>  	return ret;
+>  }
+>  
+> +void ax88179_deferred_multicast_write(struct work_struct *param)
+> +{
+> +	struct ax88179_data *data = container_of(param, struct ax88179_data, set_multicast);
+> +	struct usbnet *dev = data->dev;
+> +	u8 m_filter[AX_MCAST_FLTSIZE];
+> +
+> +	spin_lock(&data->rx_ctl_lock);
+> +	memcpy(m_filter, dev->data, AX_MCAST_FLTSIZE);
+> +	spin_unlock(&data->rx_ctl_lock);
+> +	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_MULFLTARY,
+> +			  AX_MCAST_FLTSIZE, AX_MCAST_FLTSIZE, m_filter);
+> +
+> +	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(data->rxctl));
+
+[Severity: Medium]
+In ax88179_lib.h, rx_ctl_lock is documented as "protect AX_RX_CTL", but it
+only covers the rxctl shadow. Can the AX_RX_CTL hardware writes from
+different contexts land out of order?
+
+This worker reads data->rxctl after a sleeping AX_MULFLTARY transfer and
+writes it to the register outside the lock. There are three other writers:
+
+- ax88179a_set_features() writes the register after spin_unlock().
+- ax88179a_mac_link_up() writes READ_ONCE(ax179_data->rxctl) while
+  holding only medium_status_mutex.
+- ax88179a_reset() also writes after unlocking.
+
+For example:
+
+worker                              ax88179a_set_features() (RTNL)
+reads rxctl = A (no DROPCRCERR)
+                                    shadow = A | DROPCRCERR
+                                    AX_RX_CTL = A | DROPCRCERR
+AX_RX_CTL = A
+
+After this, the hardware strips the FCS while net->features says RXFCS or
+RXALL is on. ax88179a_rx_fixup() uses fcs_trailer = 4. With RXALL alone,
+every frame loses 4 bytes of real payload. With RXFCS, the last 4 data
+bytes are reported as the FCS. Nothing rewrites the register until the
+next rx-mode, features or link change.
+
+Can ax88179a_set_features() also write AX_RX_CTL_START in the middle of
+the AX_RX_CTL_STOP reconfiguration window in ax88179a_mac_link_up()?
+
+> +}
+> +
+>  void ax88179_set_multicast(struct net_device *net)
+>  {
+>  	struct usbnet *dev = netdev_priv(net);
+
+[ ... ]
+
+> @@ -389,16 +386,15 @@ void ax88179_set_multicast(struct net_device *net)
+>  			*(m_filter + (crc_bits >> 3)) |= (1 << (crc_bits & 7));
+>  		}
+>  
+> -		ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_MULFLTARY,
+> -					AX_MCAST_FLTSIZE, AX_MCAST_FLTSIZE,
+> -					m_filter);
+> -
+>  		rxctl |= AX_RX_CTL_AM;
+>  	}
+>  
+>  	WRITE_ONCE(data->rxctl, rxctl);
+> -	ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL,
+> -				2, 2, &data->rxctl);
+> +
+> +	spin_unlock_bh(&data->rx_ctl_lock);
+> +
+> +	/* defer register writes to a sleepable context */
+> +	schedule_work(&data->set_multicast);
+
+[Severity: Medium]
+Is this work item stopped on every path that needs it?
+
+ax88179_suspend() gained a cancel_work_sync(). ax88179a_suspend(), the
+suspend callback for the AX88179A, AX88772D and AX88279, did not:
+
+ax88179a_suspend() {
+	...
+	priv = dev->driver_priv;
+	ax88179_set_pm_mode(dev, true);
+	...
+}
+
+In the same way, ax88179a_stop() cancels the work but the legacy
+ax88179_stop() does not.
+
+Where a cancel does exist, can the work be requeued right after it? This
+schedule_work() is unconditional. __dev_set_rx_mode() only checks IFF_UP
+and netif_device_present(). IFF_UP is cleared only after ndo_stop
+returns, and usbnet_suspend() calls netif_device_attach() again.
+
+The work runs on system_percpu_wq, which is not freezable, and in_pm is
+read without synchronization. So it looks like
+ax88179_deferred_multicast_write() can:
+
+- call usbnet_write_cmd() after ax88179a_suspend() has returned and
+  can_submit is 0. This logs "Failed to write reg index" and loses the
+  update.
+- during resume with in_pm set, write the cached rxctl with
+  AX_RX_CTL_START between the AX_RX_CTL = 0 write in ax88179a_reset() and
+  its final AX_RX_CTL write. That enables RX while the bulk-in and DMA
+  registers are still being set up.
+- after ax88179a_stop() has written AX_RX_CTL = 0, set START again if the
+  work was requeued after the cancel.
+
+The unbind paths cancel before kfree(), so teardown itself looks fine.
+
+>  }
+>  
+>  int ax88179_set_features(struct net_device *net, netdev_features_t features)
+
+[ ... ]
+
+> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
+> index 7192674690749..1541a841999c3 100644
+> --- a/drivers/net/usb/ax88179a_devices.c
+> +++ b/drivers/net/usb/ax88179a_devices.c
+
+[ ... ]
+
+> @@ -780,6 +782,27 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
+>  		if (ret < 0)
+>  			return ret;
+>  	}
+> +
+> +	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
+> +		u16 rxctl;
+> +
+> +		spin_lock(&ax179_data->rx_ctl_lock);
+> +		rxctl = READ_ONCE(ax179_data->rxctl);
+> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+> +			rxctl |= AX_RX_CTL_DROPCRCERR; /* Do not remove FCS from frame */
+
+[Severity: Low]
+Is this comment right about AX_RX_CTL_DROPCRCERR? The macro name says
+"drop CRC error". The legacy ax88179_reset() sets this bit, and
+ax88179_rx_fixup() never strips an FCS.
+
+If the comment is right: AX88279 always has DROPCRCERR set, in both
+ax88179a_reset() and ax88179_set_multicast(). Bind only advertises
+RXFCS/RXALL for AX88179A, so fcs_trailer stays 0 on AX88279 and its frames
+would carry an unstripped 4-byte FCS.
+
+If the macro name is right: enabling NETIF_F_RXALL tells the MAC to drop
+frames with CRC errors. Stripping fcs_trailer in ax88179a_rx_fixup() would
+then cut 4 bytes of real payload.
+
+Could the comment or the macro name be made consistent?
+
+> +		else
+> +			rxctl &= ~AX_RX_CTL_DROPCRCERR;
+> +		WRITE_ONCE(ax179_data->rxctl, rxctl);
+> +		spin_unlock(&ax179_data->rx_ctl_lock);
+> +
+> +		if (!netif_running(net))
+> +			rxctl &= ~AX_RX_CTL_START;
+> +		ret = ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+> +
+> +		if (ret < 0)
+> +			return ret;
+
+[Severity: Low]
+If ax88179_write_u16() fails here, the error goes back to
+__netdev_update_features(), which keeps the old dev->features. The rxctl
+shadow was already updated by WRITE_ONCE() above and is not rolled back.
+
+Will later writers then apply the rejected mode to the hardware?
+ax88179_deferred_multicast_write() writes the shadow on the next rx-mode
+change, and ax88179a_mac_link_up() writes it on every link-up. Meanwhile
+ax88179a_rx_fixup() follows the old dev->features.
+
+A failed enable leaves 4 extra bytes on every frame. A failed disable
+with RXALL only cuts 4 bytes of payload from every frame.
+
+> +	}
+> +
+>  	return 0;
+>  }
+
+[ ... ]
+
+> @@ -894,6 +920,9 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
+>  	dev->net->vlan_features = NETIF_F_SG | NETIF_F_IP_CSUM |
+>  				  NETIF_F_IPV6_CSUM | NETIF_F_RXCSUM | NETIF_F_TSO;
+>  
+> +	if (ax179_data->chip_version == AX_VERSION_AX88179A)
+> +		dev->net->hw_features |= NETIF_F_RXFCS | NETIF_F_RXALL;
+
+[Severity: Low]
+Earlier in ax88179a_bind(), is_ax88772d is only set inside the
+chip_version == AX_VERSION_AX88179A branch. Doesn't this also expose
+RXFCS and RXALL on AX88772D devices? The subject and commit message only
+mention AX88179A. Was AX88772D intended and tested?
+
+There is also a related change the commit message does not mention.
+ax88179_set_multicast() is shared with the legacy AX88179/178A driver, and
+the deferred work now writes AX_MULFLTARY on every rx-mode change, not
+only in the AX_RX_CTL_AM case. Could the commit message mention this?
+
+> +
+>  	netif_set_tso_max_size(dev->net, 16384);
+
+[ ... ]
+
+> @@ -1039,9 +1070,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>  	pkt_end = 0;
+>  	while (pkt_cnt--) {
+>  		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
+> +		netdev_features_t features = dev->net->features;
+>  		u32 pkt_len_plus_padd;
+> +		u32 fcs_trailer = 0;
+>  		u32 pkt_len;
+>  
+> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+> +			fcs_trailer = ETH_FCS_LEN;
+> +
+
+[ ... ]
+
+> @@ -1050,10 +1086,20 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>  		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
+>  			goto err;
+>  
+> -		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
+> -		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
+> +		if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
+> +			dev->net->stats.rx_crc_errors++;
+> +			dev->net->stats.rx_errors++;
+> +		}
+> +
+> +		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
+> +		     !(features & NETIF_F_RXALL)) ||
+> +		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
+> +		    pkt_len < 2 + ETH_HLEN + fcs_trailer) {
+>  			skb_pull(skb, pkt_len_plus_padd);
+>  
+> +			if (pkt_desc & AX179A_RX_PD_DROP)
+> +				dev->net->stats.rx_dropped++;
+> +
+
+[Severity: Medium]
+With NETIF_F_RXALL set, frames whose descriptor has AX179A_RX_PD_DROP
+set or AX179A_RX_PD_RX_OK clear now get past this check. Further down,
+ax88179a_rx_fixup() still calls ax88179a_rx_checksum() for them
+whenever rx_checksum is set, and ax88179a_bind() enables NETIF_F_RXCSUM
+by default.
+
+ax88179a_rx_checksum() has no positive "checksum verified" bit to look
+at. It sets CHECKSUM_UNNECESSARY when the L4 type is TCP or UDP and
+neither AX179A_RX_PD_L3_ERR nor AX179A_RX_PD_L4_ERR is set. Does the
+AX88179A still compute and report the L3/L4 error bits for frames that
+failed at L2? If the MAC skips or aborts checksum validation on a bad
+frame, the error bits stay clear and the frame is marked
+CHECKSUM_UNNECESSARY.
+
+Packet sockets are not the only consumers of these frames.
+usbnet_skb_return() hands them to the regular receive path, so a
+corrupted TCP or UDP segment would skip software checksum verification
+and be accepted by a socket. Before this patch, the descriptor check
+discarded these frames unconditionally, so ax88179a_rx_checksum() only
+ever saw good L2 frames.
+
+Other RXALL drivers withhold CHECKSUM_UNNECESSARY for errored frames.
+For example, sfc does not set EFX_RX_PKT_CSUMMED on CRC errors or when
+pkt_ok is clear. Would it make sense to call ax88179a_rx_checksum()
+only when RX_OK is set and DROP is clear? The other frames would then
+stay CHECKSUM_NONE, and the stack would verify them in software.
+
+[Severity: Low]
+The commit message says this counts packets "with incorrect FCS". The
+AX88179A descriptor only has AX179A_RX_PD_RX_OK and AX179A_RX_PD_DROP. It
+has no CRC-specific bit like the legacy AX_RXHDR_CRC_ERR. Doesn't this
+report every frame with RX_OK clear as a CRC error, whatever the cause?
+
+A descriptor with DROP set and RX_OK clear is counted in rx_crc_errors,
+rx_errors and rx_dropped. Frames rejected only by the length checks are
+not counted anywhere.
+
+With NETIF_F_RXALL set, frames with DROP set are passed up as complete
+frames. Is that safe if DROP marks entries the MAC did not fully store?
+
+>  			/* Next RX Packet Descriptor */
+>  			pkt_desc_ptr++;
+>  			continue;
+> @@ -1063,6 +1109,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>  		if (!ax_skb)
+>  			goto err;
+>  
+> +		if (!(features & NETIF_F_RXFCS))
+> +			pkt_len -= fcs_trailer;
+> +
+
+[Severity: Low]
+ax88179a_rx_fixup() decides for each packet whether an FCS is present by
+reading the live dev->net->features. The descriptor has no bit that says
+so.
+
+ax88179a_set_features() rewrites AX_RX_CTL while bulk-in URBs (up to
+rx_urb_size, 48 KiB each) are still queued. Also, dev->features is only
+updated after ndo_set_features returns. How are frames that are in flight
+during the switch handled?
+
+- enabling RXALL only: earlier frames that have no FCS lose 4 payload
+  bytes
+- disabling RXALL: frames the hardware has already stripped lose 4 more
+  bytes until dev->features is cleared
+- enabling RXFCS: earlier frames report their last 4 data bytes as the
+  FCS
+
+>  		skb_put(ax_skb, pkt_len);
+>  		memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
+>  		       pkt_len);
+
+[ ... ]
 
 -- 
-2.56.1
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-fcs-v6-0-373023f21361%40birger-koblitz.de
