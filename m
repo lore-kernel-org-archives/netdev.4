@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960781;
-	b=3sBWtn8mhxKflh2prUIk12O/KhuktmsaDEjJxo7VG1cTT+043VHzGVUjD2DbXPr35o1i
-	 9YuOMhf01ASLwUJuS//iIRwUN8MTIPKcYTl46vCbi+iMN87LpTJE9C/xr0y7CaDD+Sc9c
-	 rcWu4LaIYhRuFe1jkCAe5zzS9BH+5nM6zYs7/efumtEqTwjlWdd63t48T2sRkR9WJ5+Kd
-	 hJ5UEncVHtHtEOdrceOS2hFL87eTGK1j9U4eLW6YbH9+kJIb2hJCjDUCCymMO2eDmCI2e
-	 6OIVV5KtjomXLoSRhjVgAhRca7M41fHm6slE8U/BbxYrUj1hmdfgmgVx1vqq+6ydT1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960781;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796960807;
+	b=fPcliGQ0oVXannb9f9p6kANlsfjJt8sil6l9/+Gdf4oFXmSi5Sndgc/ufwRw4aO+/VwY
+	 HTu0myjcoU93gmCGS2q5S5qXGbKYCgi2p5UUOsdp01JdY1oUjmaz2mEFIw2JahVfbf/Xy
+	 zYgBTjn5xXaYXhysSB+Vqu5l8ViV8a4dCuvVZdU0trFdQeMIme8fQg+Qy2Trm8gYE1Wnz
+	 MWTNUTo0INzaM3DG5EB/MtX4xfrVDdIXx4DaXMQZaaIEVXwr0ohyzKiMp1dkrjp4BF4/O
+	 NaBpyrC+2e7YpEh5ZjU7menBiD4pofMlHhXT0YxLOF/QgPDDipDv39mBqFCbjMrEpPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960807;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Dj+7K+eupDiTx3QfTlzdAUdDLLKLhB4WU7GwCiaRNTs=;
-	b=fjpvKCEJwcgJIBZe55v7MQs4Fxe7t2o/oNnM9O5avPRkkrHdDfNJK/wS7MiKfT02qsSQ
-	 ilrpuNwjwJKs0bUaHgCxDfOUwiupjAs/zSjE1OFgd+tTB7uCmjZmv8zi/JiyATaHg0Odu
-	 VDC97aVyG0AgH/Lg9mH6v+QP3gscHkKDDLCNtxKGhMARAGnjHt5Y6YqtQUj82DugLuAwL
-	 dC1jf4L6jiI6Xd11SMl/ATJty11orIclPHvUB4mck8kn4ThUKnbiuCgBScirUdAzB6Jca
-	 0ucou5c5+cwkljH3QHHzCffcXHnw+bNSF/rR4rO2pTYdxBs/fOEYgmf5RuIDAYnIPXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nebusec.ai;
-	spf=pass smtp.mailfrom=nebusec.ai;
-	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=caA44q3+;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=TScobrxUUndGVFzHPexu6VrsMgFuOmRPKEUrFoGJbfw=;
+	b=W5v1kbXw40ComoVXG0K1KogPV/AzlFC9dSKN7zp3uYQNFCjbjCwodwDgqJjc2Hua+f8U
+	 jIw9HHyKe/ntw6WrqBJ8Q3E4eAtY6QlBCh1wgd9uaGbF/C856zJNdPf/TMxGCZb6GCieH
+	 R8ubD+uX8fOXw0Aw24ixbqGEPCozf6z6EP4CvBgkCM7vf0GijQpjOV4El3Mb3K7+OdAo0
+	 Xemq0BcUzZNdSS60E5az8UJ4hoWlkbWsZmG3AdM7C6C1SZirEZHB5SvIRlA1Fo+ZYOr/K
+	 4/H2MGPHH54p2+kbMqzGT9T21d+WXTrZKX5FjPdkqz0mzk6sQ+OQ3qv3XYb9JSshu/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k+zZMoOT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB18E606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB18E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5F2606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 03:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED5F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=caA44q3+
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso999918eec.0
-        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:46:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k+zZMoOT
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b869ea8224so6483a12.0
+        for <netdev@vger.kernel.org>; Thu, 10 Dec 2026 19:46:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796960805; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RQPaPo3FGeUcebXwNdVWYAdBotlzO3jR6cs2/iLagn7+5lKcrAXNRQmaMkF+WGUUld
+         lEKf2aEmmrNCYQZvA2MZXORPNdgvG4HluBDP3O3a2l5X9cmR4Fz9wzCNiBf6vUGRLWK6
+         IXCpJYvoKD10BgyWuURbEut0+P1HW+N/k8qUNUI0oXQPXT5vNFZ4stu/dG5YwHYx/CnY
+         OigzldhoV/4C9sPUU/aRTh7TtBvwuvB3nA/RlxuI8juXWUbLAiVWwfH+u30vCvCBT+Wo
+         013Ffi+rGqSLO708s8RzJwTP2T9rXyS1eQZHTdbJ5EHvsJoHDUSxFCSgBsOcoOhXKUqr
+         z/2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=TScobrxUUndGVFzHPexu6VrsMgFuOmRPKEUrFoGJbfw=;
+        fh=CqiGJN84/QEBveFE3/zouDJDf9L9T0IRcAwsdE4L/xQ=;
+        b=SkiHPbW7wV9jk96p048psKQe4YeZI7Xw9MEL+NDpv5OvjXIaqlJNNoZ/5n5/BTx4Is
+         LpoLEeNCiT+Z2USsliZuSwGc00hD33t49zv084OEVpUcNxy/FVgnQwio0E/hQ7qOy/7r
+         +2RAKsTHxjGABGyyrpIzmlAJxsPhjgTxYfYoxVumJoc1VUPB/VsLl9669zkuwZvpCeMm
+         jvATMEwW6OP4Tzri5BshqX9/YbqIJmKfMhxh2ukbMq9R7XJ/qkIYXZjbkUN0BRmoOaHU
+         237zJpVK/PQkaJYqrOpLG9Tmh73ApavMcoIP7LKPz5yhDaWarybXmWmJGFeAcnWXOV3o
+         1Daw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nebusec.ai; s=google; t=1796960780; x=1797565580; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dj+7K+eupDiTx3QfTlzdAUdDLLKLhB4WU7GwCiaRNTs=;
-        b=caA44q3+WSjI1mMYXtEmoLw2ECgDjWh4tDgBvmvPmaWrNNqF+tCYI7KcVEo8ztMUQa
-         bSgNaguRmEYyTNed1f7cydARRpw6pNO2zLkroornYHl6W1n4krly4KYlKFo4K9gtj9E+
-         HNGm2xmhotqVdrwD6x4MiKKaxQoe668EXVTF8kJwHUuLHdbM3n0ZR5jF474ADwqpCw49
-         RFsKdQwlWKtG6+A0jwEbJ61MxBojSdLvhh1XIdKGO7bthcdrsUDly/KsgnzKb+8WdHa6
-         Z/z7mVLfoKpsK6rjqtpbrMwLG4qE8R6ZQqwUov2CUOC9HdP9w92K6CaoiAeHy1CU1td5
-         T0ww==
+        d=google.com; s=20260707; t=1796960805; x=1797565605; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TScobrxUUndGVFzHPexu6VrsMgFuOmRPKEUrFoGJbfw=;
+        b=k+zZMoOTIE4F5dhD5UYppm5J2TYp0Kh2qNvXOf0cefS8BiOWtpufq+bgQGbt8jby/F
+         gxihTQyjWiobGCCqqnX88ezyYI9VmCAvPKC9JnkgKnZsNdQIFDD6VVjuTaWCS/DQ2jOC
+         rLkT/ApWhyxMEs8E52YPuqmgtBZRMSOuvAfAKXucJZLzWtmH9k5F9mBDweWN7TRpNgrM
+         mkXgKd8wietSGiZgn4NDKWxtdefIIythmNLUd9i0qn5A7tqWPv91OZovHl5VUB3VC7OY
+         F6jeFUBO8AlOhr/MFm/mlY4zIsqoqgfPlFYjbGvQmtujqyQKyQavMmIfDaczIk9d8RW1
+         TnRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960780; x=1797565580;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dj+7K+eupDiTx3QfTlzdAUdDLLKLhB4WU7GwCiaRNTs=;
-        b=SF22cozF+YAkuajym3rXr5rzajnmCkqEl0tJOqOj9sjnfhmsB4pZ40kPDQGKi+fhED
-         Hl59SGLcjwu0y2wrUbtwfcmdMriOdzjzPzKqB/AKU4tCngLSyl4x8hohvwBJngHlbU/R
-         HCvLmo2GgKob9y+mJnezVVRQv6ssilcaTHgIPC5dzwTswd4/j3lenw6HgDp+jWwPerj+
-         8eTu+s31JCBpHWyc8sum2xl9a2BjTLC+wYQe/KLbvSWSTlbFsyr/D6MfXLB4MZJ6AYGe
-         aJAQLxAdRIXy0G5EUYc3oibVhSsF/vFxgFfyxUlfqMkRV3HWgfo0hb2JRNu/s/MakqJW
-         OOlA==
-X-Gm-Message-State: AB4q+uEeiDuSOkCMIXgwxr8vR8VqT+z/cX6Bc0fdaIgHyU0ONTzenz5/
-	oyPFtWtsa6iCz0G7R0qB6B2zqXVbOijenbL/OSnKE1vIcyxnH/mevFhFBQ8iV7UhpCib2vTYjLp
-	IFJZF9A==
-X-Gm-Gg: AZFdTZfpE9rUKf0AGnV62/f/GL5ikligL1zAGYhQbgvHUK0qNNZFmUkKopC3cw+kjnW
-	eipWbVTf0qb33rq7U1LuwDu3odU9TrENM1VrEDMX091lAKBcuXJgWNB+2WdL+SsFiofqc3BakG3
-	Xv3+pylTyDeHk68wxcsbzNrkF6NUTDyOj0hwGniK7ZCmgLifHvNuQiPdnARq9KK2dcC0ugkGmrw
-	5Pr6GkSWqebQiIfO8/Q54kFO4GGh9QTg427Ztxh59olrgCJAmi+9Pn6F1yL7r/O2Wei2XpQUi93
-	ObNP7RYbMQDYGWiFfa7g5oswYYxJ3d2iQlDwIvBgJTwSUg6kET61AfLM5qIpGYGL1WXvN4L5VZu
-	T5crVeR6+l35pou0XwuJGdILveODs90uZ/W+YZtw2mJMMC0S5KaByl1zbqMPCWx1VTStq7FeJvJ
-	fyU6jUWQ/5mXeLf4GCY5wwpQRVI2GRaAlmkjeS2LEvRjj9fauRMMfWSNRJD4x5X7xJAh36nfCoz
-	wmLqBZmlQzmFmdOOrJhMWf2TZ9CnGqRfYeJEp5ZU/EyiVHSGX3g+rfG9L/Xab3H7eWAkp510yYI
-	pQisUVx01iNECvCXMled7QPUqUdV0OxAB15KdXYcXLwXojXaLxNDhTWc8ETR
-X-Received: by 2002:a05:7301:d1a:b0:387:533f:71d7 with SMTP id 5a478bee46e88-389e3636da6mr1490269eec.29.1796960779476;
-        Thu, 10 Dec 2026 19:46:19 -0800 (PST)
-Received: from enjou-Legion-Y7000P-2019 ([174.136.206.51])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm1302009c88.1.2026.12.10.19.46.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:46:19 -0800 (PST)
-From: Ren Wei <weir@nebusec.ai>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	vega@nebusec.ai,
-	x24n8t@gmail.com,
-	weir@nebusec.ai
-Subject: [PATCH net 1/1] ipv6: validate prefix lengths in rtm_to_fib6_config()
-Date: Fri, 11 Dec 2026 11:46:10 +0800
-Message-ID: <8468be3cf8e303e39beda19b0f35e43aa40c8747.1796818005.git.x24n8t@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796818005.git.x24n8t@gmail.com>
-References: <cover.1796818005.git.x24n8t@gmail.com>
+        d=1e100.net; s=20260707; t=1796960805; x=1797565605;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TScobrxUUndGVFzHPexu6VrsMgFuOmRPKEUrFoGJbfw=;
+        b=vmjhfF+pMnVX8qHc5idyRKjjbcBvrSqPnlxc6MpUZ27XoE3F0gW0piManlRaS0EMQz
+         7y3HJhlOQ63A3As0SZnppUAmv/C5uKDi5Yp+kTezRd2liVUuQSp+lXX8jGlDyyMH7bXo
+         0vE1xm8Xtyr0d7Mjim9gWzINfpLvyGzDM+BhZ+zoLwi0PHTxolCR+VDu6REemmduScup
+         P+UfJy/jmL/vS0CtKafDr18l3HUQwB3832pBkbKxgDxEB96ommp2s2L6/raHLz9tNHOS
+         98Zv6ulXwEQYxzfjLy/ZFD2rv2LTPW3WWf2S9IqedYQNZzcei+UW8j/6RBIHcT+DkVJA
+         3xfQ==
+X-Gm-Message-State: AB4q+uGscQe/CVGHRWROc3ovQ6tHXQy9OUK38VhPUoLK5mNlA3RelMhD
+	yKFq7MgUzcmCsG4WrZ1G8ygk8FrHm6XkJ/dcq6LnhfFoNnLdEOXkMD0afgczvnqcwanf93TeQy5
+	nui8wX44fS1mfakB6KlvGAUucLhWlelgMvNGML67/
+X-Gm-Gg: AZFdTZekWGLhAYduOPnTk2nL9AVSfiZbCwtAt4By2nhZwPZ1vk2VKqdKF94mceOgcm8
+	9Lm7ZEy0uG3YxW8Edamqs3DuTQQH34DncvwS5CpmDOW+wdHpQQm7hhWo7SE1GMzuI0VcXJDc0X9
+	ezrpoIggIZ+GmZLsL8ao5Yx1QOfEp1xK3rNIv7/Y388laTMZ2oXTOC6iEQI24kB4Rd/05uGq0o7
+	ay/D83iAlRU6J2aMgP+gox1FO4e7xKfDcKPH9J9DOltfxRz9vY/f9PwyZ54glBAzYWGTumVs8cZ
+	LsBE2H0Nfgilr+mq3zz8Kh1pMQDZ6Y0gTmtMJ8UV2zSbBcBJ5ppr20klGoeHC4tBX/kimIkLi2A
+	eQk+aCzuIQRmF1wrEs2SXaDb2sh3BpCBJmGJ2c5T4VLMJG5BN0dnBU+Px+GARRrspVcb2BNp99m
+	VRh2DzbGx6+0EVRrOcNCpnsCiSXIcCPadyAHhd+g==
+X-Received: by 2002:a05:6402:c503:20b0:6aa:128c:36ad with SMTP id
+ 4fb4d7f45d1cf-6c17ad109e6mr26837a12.10.1796960804851; Thu, 10 Dec 2026
+ 19:46:44 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,56 +103,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796769075.git.tavip@google.com> <31baf4e38865f9829479f9c3c55c83fc607e0547.1796769075.git.tavip@google.com>
+ <CAHS8izM+vivbczGo1GPArBHJ39soM7R=c-QEzsDceazdFT-MnQ@mail.gmail.com>
+In-Reply-To: <CAHS8izM+vivbczGo1GPArBHJ39soM7R=c-QEzsDceazdFT-MnQ@mail.gmail.com>
+From: Octavian Purdila <tavip@google.com>
+Date: Thu, 10 Dec 2026 19:46:32 -0800
+X-Gm-Features: Aa3M54oJda0uaiy2zJKipI9hcgscA13ib7xEiGEP8Cm7AWQ2N16MrmGF9Idyqp0
+Message-ID: <CAGWr4cR6WfQvw8g3D6zOpX9p3=By9b=nHzNfvKML6SMijeDN3g@mail.gmail.com>
+Subject: Re: [PATCH net v3 6/8] tls: handle skb_copy_bits() errors in tls_strp
+To: Mina Almasry <almasrymina@google.com>
+Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Narcisa Vasile <narcisav.kernel@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
+	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Zixuan Wang <x24n8t@gmail.com>
+On Thu, Dec 10, 2026 at 12:53 PM Mina Almasry <almasrymina@google.com> wrote:
+>
+> Reviewed-by: Mina Almasry <almasrymina@google.com>
+>
+> One small gap in `tls_strp_read_copy()` right above this hunk (around
+> line 437):
+>
+>     shinfo->frag_list = NULL;
+>
+> It replaces `strp->anchor`'s `frag_list` with freshly allocated readable
+> pages, but doesn't clear `strp->anchor->unreadable = 0;` (unlike
+> `tls_strp_skb_copy()` at line 69).
 
-rtm_to_fib6_config() computes plen as (rtm->rtm_dst_len + 7) >> 3 and
-(rtm->rtm_src_len + 7) >> 3 before validating prefix lengths. Because
-rtm_ipv6_policy does not cap RTA_DST or RTA_SRC, an attacker-controlled
-prefix length > 128 causes nla_memcpy() into the 16-byte struct
-in6_addr fields (fc_dst and fc_src) to copy up to 32 bytes, triggering
-a stack out-of-bounds write into adjacent fields of struct fib6_config.
-In particular, rtm_src_len > 128 overwrites from fc_src into fc_prefsrc
-regardless of whether CONFIG_IPV6_SUBTREES is enabled.
-
-In addition, inet6_rtm_delroute() does not invoke
-fib6_config_validate() at all. Reject rtm_dst_len > 128 and
-rtm_src_len > 128 in rtm_to_fib6_config() before copying RTA_DST and
-RTA_SRC. With this check in place, RTM_DELROUTE with a prefix length
-over 128 returns -EINVAL early instead of -ESRCH, matching IPv4
-rtm_to_fib_config().
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Zixuan Wang <x24n8t@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
----
- net/ipv6/route.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 824f73ef4525..33c02519e77f 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -5233,6 +5233,16 @@ static int rtm_to_fib6_config(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		goto errout;
- 	}
- 
-+	if (rtm->rtm_dst_len > 128) {
-+		NL_SET_ERR_MSG(extack, "Invalid prefix length");
-+		goto errout;
-+	}
-+
-+	if (rtm->rtm_src_len > 128) {
-+		NL_SET_ERR_MSG(extack, "Invalid source address length");
-+		goto errout;
-+	}
-+
- 	*cfg = (struct fib6_config){
- 		.fc_table = rtm->rtm_table,
- 		.fc_dst_len = rtm->rtm_dst_len,
--- 
-2.56.1
-
+Good catch, I'll add `strp->anchor->unreadable = 0;` right next to
+`shinfo->frag_list = NULL;` in v4. Thanks for the review!
