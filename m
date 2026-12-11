@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965211;
-	b=r3RuexAs2FPfJXaMx6L13JMKodINvPT5WXNzOvj6XS64ZcBwi6ApcyHDew4gadV+bavL
-	 i9d1LuQ2AIinSqc/so+O7n183r0CEyIlzAMNVaMNgeG7Tl+5dTemkXBR4Xoeu3A1PEtJo
-	 5u3tz41IHV0de0+ZVLG0TYLN3EEvhjkDXle2bglUwKOUyf6G3R1GRpSO/3DhUiYqtguVI
-	 e9qiqypZ6o41yTyxlxuxJhgBFXKNZw1qhVTRQqHoTf6MBsTh0Lr7kif7Oqgu38sekJ6pR
-	 BuQm7Yalhhvfjo2+A29/nI/vxPQRDayZ1bKaw/SaBkMCy1ubwR/Ta9dvs0aHf6aq2ag==
+	t=1796965212;
+	b=vsBL28MaW/vMYIIG4uUYI7YE5cDcxI6FLdji5vFFytXkhwFaLUt145a5Du6OHbSlMbVg
+	 XUnvLhJtBRfXtOwzl1hJlxgWeLD4OtSWt7ntvQBRhEQCv1wG75lLo4MQYniHz2UmeqikY
+	 +zFkxR5X0N9rcZ6PaRGSJyBQdslvkLmeOLUdHjwNgHRQ2OFSlFvNq05U60U+2ZcHYUppo
+	 2j7ngpHhsPZoNMAYVF3h7rcc7n2aP2OKo601cl287Vz+qsWBwA6pU2nlPooCPE9Z4AuR3
+	 R8pCtgwAtkawWZrIv5BelZL4sq5f6fubK8rXII2oUItkVHKR9wzgQl0zMGIvsaDCn/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965211;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=DOeeKABKwo0QsAMPHyOSJoO26/EuBWjgsIdXTsWBgHM=;
-	b=tGo6eyWoVA6iRIc1Ywop8Lcb9JcUMMPWlqgIk8VQ1Sl4HVjO6Fvio2qLP/9KKpuMxnqH
-	 n6t//lU+9oABJopXT5xvloEuiJnocVPhA1LdrQ4xlhVy6B0fFzuu7c+Ov2l/D34/ZIiFs
-	 jTrkCjWMZWsMTem9oHBkGwS06pn83EaQFfAOkDytVGt0vVk8qKkobrWy2Ka4f9+p0ziyM
-	 t9v+r2vT1olXG5NOKSxtFAH/bFh4wERE909hojevP6FUCnYYmcFlYV5PwSY1qzYroqKL2
-	 oaIv3zc7xVH9XqoTiikoTAzXK9ZXv8bMLnaYnCr9mkptQ3K9mtUwhzbhJ9MARLa5HLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965212;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mbdJgIMegGRatJLRX20RyW3aiAett+ODALp9jCT7KIw=;
+	b=tZ67tfQGBR75vqWTtIlcmejJg6jG469GWEqtqOPETPhf7L1sLGObT4bC4vMlEuQ/IhSG
+	 pdpnPXsZxprBGNn+rgSybwX/IgFLPv1Ef7DmNDyIpDKcqJy9PGL29TluPAtSjMikXofmy
+	 3yNZOOpIsHCYGLHaRayeBZJy9+RhGdBpT8fQxvdYB5i+k+kGrI8o5Rqo+kDLPflRuEL2I
+	 JbrqzOJLoY9Jo7u8zXFRp+6jY0FM4yDJvLiCk+9lJUBLiyzNbDrpuf1C7n2nnc2U6wapR
+	 NrugIOoQ69fnmqjgMCy7+/n+m5u+Y8avRfdVuQ1o+FAbY3mNde4wldkqJL3pCVNGnEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6Ie+1Wo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F62B606A32F;
-	Fri, 11 Dec 2026 05:00:11 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YTmA4k8m;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D815C606A31D;
+	Fri, 11 Dec 2026 05:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D815C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6Ie+1Wo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF001F0093B;
-	Fri, 11 Dec 2026 05:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965210;
-	bh=DOeeKABKwo0QsAMPHyOSJoO26/EuBWjgsIdXTsWBgHM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=I6Ie+1WoP7coT64VyzbcC8vThF+xQBw6ZCP6XSUwy83E5Ok9bc+AFLVxhWhvaxefI
-	 tw8ySlaYuVrsfjzhczq4U5Mf4jMA5MqQk3dXag/uPeqlaFvZN7WC9cuDKaUp9i2ASz
-	 cjQjMqyWCtOWF5RMdYCGk87VAc1U90g1kAMhfTLlRw5vLjzAur9Cv1PYEQIA83RLvO
-	 7Tm+WRdC40+Ts96avK9k0k6Ie8dhdW7tvVu/Cwc8nW+POd2yixeMMDcLjhl2zuMro0
-	 AUuTFwDrgH86pgvT6ycr3Yph6SiZUE9cW/IMq3p3OvG10ct67Rup2kv7U38T2fMMzE
-	 wrosN/pZDPirQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C6B3800449;
-	Fri, 11 Dec 2026 05:00:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YTmA4k8m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=YTmA4k8mZG4In1uHk7h3K4VRZY4rw5dg+NSuyQ0AcMBleuktrqnysdDaMu3IZeIeaUXDUgIV6lz2V
+	 OKnBq+3X2V1FnkDtQxOxdqTYW+hwrMdADmIk6zux2ZwmU72xWNEwhOR8Zvp4lt4BysE+gP1DmDIxIh
+	 bYoneqD8hOCONMhg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b1b83532a3-e302d;
+	Fri, 11 Dec 2026 13:00:03 +0800 (CST)
+X-RM-TRANSID:2ee76b1b83532a3-e302d
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1b8337814-a417e;
+	Fri, 11 Dec 2026 13:00:03 +0800 (CST)
+X-RM-TRANSID:2ee76b1b8337814-a417e
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
+Date: Thu, 10 Dec 2026 20:59:32 -0800
+Message-ID: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,52 +80,67 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/2] net: phy: realtek: add the mass
- production
- RTL8251B
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179696520939.4077431.9535835484366868356.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 05:00:09 +0000
-References: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
-In-Reply-To: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
-To: John-Michael Mulesa <jmulesa@gmail.com>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- daniel@makrotopia.org, markus.stockhausen@gmx.de, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+Suspend resets the device, which empties its VLAN filter table.
+virtnet_restore() doesn't add the VLAN IDs again, so once promiscuous
+mode is off the device drops all tagged packets.
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Add the VLAN IDs again with vlan_for_each() before the queues are
+enabled.
 
-On Sun, 06 Dec 2026 15:14:51 -0500 you wrote:
-> The driver matches the PHY ID 0x001cc862 as the RTL8251B. Realtek's SDK
-> driver names that ID RTL8251BE, an engineering sample, and gives the
-> mass production RTL8251B the ID 0x001cc86a. Patch 1 renames the
-> existing driver to RTL8251BE, patch 2 adds the production RTL8251B as a
-> Clause 45 PHY.
-> 
-> Tested on a Sirivision SR-S5G3008 (RTL9303 switch with eight RTL8251B)
-> running OpenWrt's 6.18 kernel with both patches backported. All eight
-> PHYs report 0x001cc86a in MMD 1 and bind to the new driver. On the
-> connected port the link came up at 5 Gbit/s, and at 2.5 and 1 Gbit/s
-> with the advertisement limited through ethtool, and passed ping traffic
-> at each speed. I have no hardware reporting 0x001cc862, so the rename
-> itself is only build-tested (W=1).
-> 
-> [...]
+Found by code review and reproduced in QEMU without kernel changes:
 
-Here is the summary with links:
-  - [net-next,v2,1/2] net: phy: realtek: rename the 0x001cc862 PHY to RTL8251BE
-    https://git.kernel.org/netdev/net-next/c/b2902351d87e
-  - [net-next,v2,2/2] net: phy: realtek: add support for the RTL8251B 5Gbps PHY
-    https://git.kernel.org/netdev/net-next/c/8e5415da2354
+  ip link set eth0 up
+  ip link add link eth0 name eth0.100 type vlan id 100
+  ip link set eth0.100 up
+  rtcwake -m freeze -s 3
 
-You are awesome, thank you!
+After resume, ARP requests on VLAN 100 got no reply and query-rx-filter
+showed an empty table. With the fix all are answered and the table is
+the same as before suspend, also when eth0 is down during suspend. Also
+tested with S3 and hibernation. The virtio_net selftest passes.
+
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index da6dd52c58ed..332d2b6a0bbd 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -4020,6 +4020,13 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+ 	return 0;
+ }
+ 
++static int virtnet_restore_vid(struct net_device *vdev, int vid, void *arg)
++{
++	struct virtnet_info *vi = arg;
++
++	return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
++}
++
+ static void virtnet_clean_affinity(struct virtnet_info *vi)
+ {
+ 	int i;
+@@ -5825,8 +5832,12 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	rtnl_lock();
+ 
+-	/* The reset reverted the MAC address to the device's default. */
++	/* The reset reverted the MAC address to the device's default and
++	 * emptied the VLAN filter table.
++	 */
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++	if (vi->dev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
++		vlan_for_each(vi->dev, virtnet_restore_vid, vi);
+ 
+ 	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+2.43.0
+
 
 
