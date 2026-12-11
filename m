@@ -1,106 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001881;
-	b=Tn/s6rB1JQ32L4+Gr/4uyPceQCxlN8UOQ6ztv4WUnm3JC5qe46/aaNbNPAvMfLLDpIub
-	 RKyV9WCcm9MUaTiOaLiakQUkV5YiQx/uouY6ca+xsswyJScv387eVk/qPUp4rws99gGlY
-	 PMxZ+QyYlc3IxhuZCbncb8it0R6+s60QWdoY6lKQRKFwUApRw5rkc8YqJ2HFnsV0rNcls
-	 anY7Qlya51u7Ul9rQ87UkqtAaIjeldQt2+T56THp/O8GonX7gpiJrtrMKO3zFz6rQqER9
-	 FSmQpQxOhXvenmEPOXuCkEni76jcokdpL6B0Q8Kv+Awrl5TUDXPtv2dinZ4R3Njelsw==
+	t=1797001984;
+	b=3v/DqavBmjvHSn80y5fqvDUlW29/vjxu1HAlmM7OqRKBL7jRH4XpUis9sdBY8hJ8STt5
+	 gLbtHAB7zMKoS5D/GeCiyZ82T6mUF2ms0ic3R6G5HPXv9vU2E8XQpCtvCnOjOnviKdbWK
+	 rhtSQAEprjYwSP0iBru4OyIbtUuj2eWd8j24vpLctyQ4XO1a7+9mfmmREZp6PuEQ4Dt/H
+	 hs2LRVc5GNFJABsg6g9aEhtGyyQu1BfoKyDGx1UdG6RZpSKh4bSh+PtHJt8DnyeVhfvsK
+	 aFavJvSzVJo4kv82DtZ7UYujTpVUn3iN89bBqVKr5G3r8zy05JDzzAnGVQ5nUd+huCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MFJ7e8rG1Dam9L3Mjnp/Gud73dgGPn0lvPNHqs8fUqY=;
-	b=EbY+sX9OdvC7CXl75VpANDq6oIuXmxi9JHeppSoMPdPcJ6zOvWY0Z8T5q5U/HHT+p26S
-	 537UW2jWEv9w45F/EAhVnXCTALbnvJmmp2tLHDu1mxMks16vhB2tMKu1yFmVZjpjkZxjs
-	 c5w5cOF3nGZzazp+y6v3/fad/bl/D7gbewkfQ0IxoQX/Nr5D2RluCXSlKMeDaPWbZb1rY
-	 iowwIiW74ny0M5Fz+G4tH+OVfplHo2lgZfebIOeSBKh8oDPKlRKMW/xLUhY8f4y5S1arS
-	 zYiRi9SIqzQEZV8BTS1JH0PtP6tpUXG/AbXbLZb6QJQKB8slLGC0Qw4iNYTMQi9luXw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+ZCeU3K1KII3xNJ4YUgUvHTY7hfeBvkdWUEZuynSz3U=;
+	b=h5ATSoq+Phj9BFV5j4Twa9VE1YXav9Eij3+HkM4gsazEsKeBCBl8FJUE0Tnt4hNzUAc1
+	 or8XhfSVu7KMAREbtL1hH539lvahlolvvCi5JoyUSXyMFGSiEy6XQ9RviMvyR7HKea/jM
+	 TiL0N5DqpuXGVbIUtJWAPbkSbfdozNmVzKu1nPnxbn3nAhYFB6PR5syYUpjl5sySieZ8X
+	 juPsa2LWXv9vgfCaRBZuXM9rX3qjBntTS92HubKgTgG+vjI26+B5o7+PDHV3YGLkuQfLj
+	 gXE0PDrHVHII04Pp/pB6qDq4wpwNoBNt6HpVapYB+PeHAMq5ilhInEIOHRgDUN0NVyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LOqfZyvc;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uhLiVK/f";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49D7606A31A
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 15:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E49D7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ED8606A327
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 15:13:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ED8606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LOqfZyvc
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc2e1bbb7dso4971575e9.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 07:11:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhLiVK/f
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so9757895e9.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 07:13:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001879; x=1797606679; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797001982; x=1797606782; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=MFJ7e8rG1Dam9L3Mjnp/Gud73dgGPn0lvPNHqs8fUqY=;
-        b=LOqfZyvckJ7Bw+qLdVjAG0YvlJ2vyjmoKE9nc3CM/hFq8Ex0d6i1U/BcVcJXKsnyJe
-         rya4i73Ps31nAymwRWAa2DOru2XiC4q9oZt5bCXDJ3sKRTh+FIHG9jdYBHnHXe/D/f+l
-         Z42Q5SZGwwq8idlM7BAYTnfukqQyf/+H3L/9jnHEeL3EwSxhqWvKrg0mULg9akRxNy3g
-         VqmHgzN2M1yFv6GS5TGo+Ds8gDqoEMqHL2SYj4vzbuhoSdKlM0KKuYRH0PetqVJ4qGeK
-         SETlk+UhOozbcP/FMNOF9KN/e6d7ZTGPAd3mujfkcLs4LlDyCL8QvqzvDGcu3zn5Bzkx
-         eynQ==
+        bh=+ZCeU3K1KII3xNJ4YUgUvHTY7hfeBvkdWUEZuynSz3U=;
+        b=uhLiVK/fnvQh/2U8epK6DNf4uIW2j6lYszUHPA+ZE3EMmy+hlhCtsdWjFNf5zLEjgz
+         N2D+or8niZpcBKHIiCF6AkJkYmV0LHEumds19RkDCKVMAYpWnFKv1iQ2vGANrikr6vyM
+         r5PiLCUZ37t1V0ynC+7vDvKZ+/Ikvdda/oNvQByeiRtOtHz55KzGrdWGC3v+NFLrCCKA
+         mOAw2QQriYS8k5cdNhlxoYthJrjxzK9P/QCNSsrQz7GZ1jSKf2zC5KfwgEnGS/Fsi8gR
+         Yt9FR6kOlVCNa9/+nDohDzSYYGpv3xiNmWWzBrRzPsTd9NzTep42SFJEyiAezRCSI6SZ
+         N2Nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001879; x=1797606679;
+        d=1e100.net; s=20260707; t=1797001982; x=1797606782;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MFJ7e8rG1Dam9L3Mjnp/Gud73dgGPn0lvPNHqs8fUqY=;
-        b=LfM17DBMEbRmIJSQIvi67LRNn1V20UL4sB432YgmhaZImJyPCc3I3qAjWo6f0aGRaq
-         MANXyzSIpbD0dErEEK2+SnXl3BjW6dcKcuG4dIKe/LI9ghQpErqd/jGk3MHAcnFf1nBH
-         QiONk4dR1O7D8+LFFBtLdXhmrLMypL8yxuAulvH4deHVFjmlGwF+tTnLiFEbb4Zs2D0u
-         TCGcFivFpb5C8fetkhRNfG7gSDy8CP62IjfIQX4Ew8+vku4gfid/YceTp2c6/vAUTnXx
-         il7/HTZ8dnqSkzVLP649gjzDc6HMQpCO0Jj4yKa/Vz/6qR6fFPAh937e22xz55qz+Cmw
-         9gvA==
-X-Forwarded-Encrypted: i=1; AL+hErGgrWMYl7Q2BdCYayE6qHmmPrn46JBcNtHmoF0HVqQopFb6wfzNjeSQrSfCGwTxOWnRsBzsZUM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fW9qD1xWav0IXgXrwy2nkfVwDVdw5BkGxNJvTkNC7CIo6wTIu
-	1HGzsIqLE6/0wWHtgluuFbwCQnZxrajmj/FaOGJC6noePx/eAKpRqpTk
-X-Gm-Gg: AZFdTZeWl9E9DwfhZpYL/hDMyNuV+ELYGs5mr8bGZvFaDWDeSMduCtmf8SKq0SsY9ya
-	Pwml5gFigwaNSrZeDWgdlat4ef39gYRkenfagB48YrEpuT5QcnfsJaj3lbRKQDKvxvSOxWt5ntn
-	cpkJVZot6UqrrsPCSppffQcJpifnI9i+ij4B492GFYPGQCLS3cmVx6E6r/iS96xF+cW4vTYR3fI
-	/LYPrf/6BVmlogJXP0ZCol068iwkHUuwZY1zKyTIBlzGplIrKDdGJa458Ar0m4JawczN+/p812j
-	BT8Os7pgiGfBR12+aWpUUF2VQjNxOvgdHVfkJi20u8jsI885DQ22m7OPxZzAeWFB4TYJKyWMg+j
-	UbwRFwNmzfb2kfbHox3LANixab4R93KPxHy4+3GmtxyKcP7OIw/hhNoQnOHPV+dmPLvGGGxlueB
-	auy5Mk9YpJVKjSSrNoyKCeAPV5qXEHSoTd0h7VGuWVYywu0ePP7S1lc5vAXob4NQytn4cZEn9sk
-	hlkLLmiNZdnfTc4Az7bnQrpnk9EMv4A62d/xBiH2XUQppQ6HV4eQHCno8DiEFiNFzRQhjK9KO6/
-	35xC6auJmLhrvs5mG/+eEn7KHoevE6AHot63cU7sit25uYaWC5PCBGcIQo1eslsing==
-X-Received: by 2002:a05:600c:3144:b0:4bc:1ec2:10a5 with SMTP id 5b1f17b1804b1-4bc27a30d95mr58495185e9.27.1797001878917;
-        Fri, 11 Dec 2026 07:11:18 -0800 (PST)
+        bh=+ZCeU3K1KII3xNJ4YUgUvHTY7hfeBvkdWUEZuynSz3U=;
+        b=dD9WDyzU6r2dk+zvOmP7YOptuDJtPip8upCJl5exPdhTiz1/Mi06xLAB+DK1mekQPu
+         71gB1G72v38GMtx0Pz4b/t7CKVp3TshTiv1dca1tKVzYV13qikSAsOvcn+gnKFTXfGyd
+         XZcpFr58qUZymSBC3PFedQkzb5iwYr66MCrQNXL3DgmNvG1Yxsi0+BEZFBhlizq2bxGn
+         XmJk31lDHhfwOEl/XN6O/FDU0ksdWlgOuBhXkTbKbWOGQW4rYPuRRYzFxGEuFad2RX/N
+         mWc5/JPuoa3s9FYn3krP1YSxiJbyKChB//zGTjNgFtBwSgjG5MOKBbYTKfHfdfHNoEUR
+         jj5g==
+X-Gm-Message-State: APuU4Z/aVDLkzdye//QG+EWWrMirVppNc8GzEWKVBs/owMvfnMdzDqfF
+	1XsMND6ged2IE3nRJY+mwkK8/sFN+KasK0fdMkESkN986BH8BkiZZd+rOkhfnVTC
+X-Gm-Gg: AZFdTZdpKOGzQKMdx6x08C5iyn7+ygSRCrrsCxBcDd66b62KlFgyY66tfKlrwOzNRS3
+	rmomPCrRMo61FCKtkJE3hs2OKi7XinBrVQSEIDBza95CMmAp66bBfCEkkIMQqxH8Z0l0zlgKift
+	2Bz3TgBsAz3Jy9ce9gkC3pv/XSqigDxHFydXDoiPFSVv45LAEbHpUB5H0CZQlG/epn6bSh2ywCD
+	qcSKJbKCRdBKTLVBcQXnsmI3St1UA6kdzBiGLfm18mkuEct6iA9FZ5j9ZO/Hspxs+UEHlbc3oMd
+	aGJ7FH98qfvZC95SmuDWrwhtMtOJ+g3UNMg95k8EIePtnW0gsOPlT5gZmDODoiTrkdAUdaV9qGA
+	V+lz+h5L4LCfv9O5dC2AaW9wQYBbLLcC02PLnZZHIT00h4ZyBbjWBIJHvgqn7vwHjbc7pyVNXXA
+	LYgl8eqrjNGe4I9DByaGYgyK4oB8GuvUx6/+KcCGAUi9tiuFX3MCnnbHIwmK+guD9F9VISw41cL
+	gf/RLWYkH96Pu7ucImoSI4Ignzd2QjF2WSKEC4C/Sm/HKcCFRWR/FeT0N7bPtG6rwcdfH3CUGDT
+	AJzoFAAvFjAlZH9u2wkdUuy7cZZ6m9AZrG9Jf4AQZRTQlNRiHqv/Q9mJDGo1H5pToW/uYs3w8lS
+	5+Amh5mVQN14=
+X-Received: by 2002:a05:600d:82e1:b0:4bc:2ebe:a29c with SMTP id 5b1f17b1804b1-4bc2ebea73bmr35729235e9.2.1797001981870;
+        Fri, 11 Dec 2026 07:13:01 -0800 (PST)
 Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm55451255e9.0.2026.12.11.07.11.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774a88sm63600875e9.5.2026.12.11.07.13.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:11:18 -0800 (PST)
-Date: Fri, 11 Dec 2026 15:11:11 +0000
+        Fri, 11 Dec 2026 07:13:00 -0800 (PST)
+Date: Fri, 11 Dec 2026 15:12:59 +0000
 From: David Laight <david.laight.linux@gmail.com>
-To: Martin Belanger via B4 Relay
- <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Cc: martin.nvme.dev@gmail.com, Sabrina Dubroca <sd@queasysnail.net>, John
- Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, Donald
- Hunter <donald.hunter@gmail.com>, =?UTF-8?B?QXNiasO4cm4=?= Sloth
- =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>, Hannes Reinecke
- <hare@kernel.org>, Christoph =?UTF-8?B?QsO2aG13YWxkZXI=?=
- <christoph.boehmwalder@linbit.com>, Eric Biggers <ebiggers@kernel.org>,
- "Jason A. Donenfeld" <Jason@zx2c4.com>, Ard Biesheuvel <ardb@kernel.org>,
- Herbert Xu <herbert@gondor.apana.org.au>, Alistair Francis
- <alistair.francis@wdc.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+To: netdev@vger.kernel.org
+Cc: martin.nvme.dev@gmail.com
 Subject: Re: [PATCH RFC net-next 1/4] tls: move the key install out of
  do_tls_setsockopt_conf()
-Message-ID: <20261211151111.4f0c9007@pumpkin>
+Message-ID: <20261211151259.0f86d8da@pumpkin>
 In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
 References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
 	<20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
@@ -120,194 +105,11 @@ Content-Transfer-Encoding: 7bit
 On Thu, 10 Dec 2026 14:11:28 -0500
 Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org> wrote:
 
-> From: Martin Belanger <martin.belanger@dell.com>
-> 
-> The next patch lets the kernel install TLS 1.3 keys for KeyUpdate.
-> Use one function for both, so that such a key takes the same path as
-> a key set with the TLS_TX or TLS_RX socket option, including device
-> offload.
-> 
-> No functional change.
-> 
-> Signed-off-by: Martin Belanger <martin.belanger@dell.com>
-> ---
->  net/tls/tls.h      |   3 ++
->  net/tls/tls_main.c | 117 +++++++++++++++++++++++++++++++----------------------
->  2 files changed, 71 insertions(+), 49 deletions(-)
-> 
-> diff --git a/net/tls/tls.h b/net/tls/tls.h
-> index 60a37bdaaa25..1e7b2d1568ad 100644
-> --- a/net/tls/tls.h
-> +++ b/net/tls/tls.h
-> @@ -147,6 +147,9 @@ void tls_strp_abort_strp(struct tls_strparser *strp, int err);
->  int init_prot_info(struct tls_prot_info *prot,
->  		   const struct tls_crypto_info *crypto_info,
->  		   const struct tls_cipher_desc *cipher_desc);
-> +int tls_install_crypto_info(struct sock *sk,
-> +			    struct tls_crypto_info *crypto_info, int tx,
-> +			    bool update);
+Can you loop at this? (a bit higher up the same function)
+It seems to be an unbounded copy into kernel memory.
 
-You've got two 0/1 arguments, one 'int' and the other 'bool'.
-Being consistent would be nice.
-OTOH lots of true/falue arguments get pretty hard to follow when reading the
-code (of callers), named flags read better.
-
->  int tls_set_sw_offload(struct sock *sk, int tx,
->  		       struct tls_crypto_info *new_crypto_info);
->  void tls_update_rx_zc_capable(struct tls_context *tls_ctx);
-> diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-> index d24e86e7f42d..71977a8f4860 100644
-> --- a/net/tls/tls_main.c
-> +++ b/net/tls/tls_main.c
-> @@ -618,6 +618,71 @@ static int validate_crypto_info(const struct tls_crypto_info *crypto_info,
->  	return 0;
->  }
->  
-> +/* Install the key in @crypto_info for one direction: offload it to the
-> + * device if possible, in software otherwise. With @update, replace the
-> + * current TLS 1.3 key, else @crypto_info is ctx->crypto_send or
-> + * ctx->crypto_recv. Called with the socket locked.
-> + */
-> +int tls_install_crypto_info(struct sock *sk,
-> +			    struct tls_crypto_info *crypto_info, int tx,
-> +			    bool update)
-> +{
-> +	struct tls_context *ctx = tls_get_ctx(sk);
-> +	int conf, rc;
-> +
-> +	if (tx) {
-> +		rc = tls_set_device_offload(sk);
-> +		conf = TLS_HW;
-> +		if (!rc) {
-> +			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
-> +			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
-> +		} else {
-> +			rc = tls_set_sw_offload(sk, 1,
-> +						update ? crypto_info : NULL);
-
-This line isn't long enough to need splitting.
-I also think you could kill the 'update' flag by making the caller pass
-crypto_info == NULL (or have I misread the code?).
-
-> +			if (rc)
-> +				return rc;
-> +
-> +			if (update) {
-> +				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
-> +			} else {
-> +				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
-> +				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
-> +			}
-> +			conf = TLS_SW;
-> +		}
-> +	} else {
-> +		rc = tls_set_device_offload_rx(sk, ctx);
-> +		conf = TLS_HW;
-> +		if (!rc) {
-> +			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
-> +			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
-> +		} else {
-> +			rc = tls_set_sw_offload(sk, 0,
-> +						update ? crypto_info : NULL);
-> +			if (rc)
-> +				return rc;
-> +
-> +			if (update) {
-> +				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
-> +			} else {
-> +				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
-> +				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
-> +			}
-> +			conf = TLS_SW;
-> +		}
-> +		if (!update)
-> +			tls_sw_strparser_arm(sk, ctx);
-> +	}
-> +
-> +	if (tx)
-> +		ctx->tx_conf = conf;
-> +	else
-> +		ctx->rx_conf = conf;
-
-That code could go inside the other 'if'.
-(The old code has an if (rc) goto ... between them.
+	rc = copy_from_sockptr_offset((u8 *)crypto_ctx + sizeof(*crypto_info),
+				      optval, sizeof(*crypto_info),
+				      optlen - sizeof(*crypto_info));
 
 David
-
-> +	update_sk_prot(sk, ctx);
-> +
-> +	return 0;
-> +}
-> +
->  static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
->  				  unsigned int optlen, int tx)
->  {
-> @@ -629,7 +694,6 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
->  	union tls_crypto_context tmp = {};
->  	bool update = false;
->  	int rc = 0;
-> -	int conf;
->  
->  	/* TLS and sockmap are mutually exclusive. A socket already in a
->  	 * sockmap (i.e. with a psock attached) cannot be upgraded to TLS.
-> @@ -707,55 +771,10 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
->  		goto err_crypto_info;
->  	}
->  
-> -	if (tx) {
-> -		rc = tls_set_device_offload(sk);
-> -		conf = TLS_HW;
-> -		if (!rc) {
-> -			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
-> -			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
-> -		} else {
-> -			rc = tls_set_sw_offload(sk, 1,
-> -						update ? crypto_info : NULL);
-> -			if (rc)
-> -				goto err_crypto_info;
-> -
-> -			if (update) {
-> -				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
-> -			} else {
-> -				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
-> -				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
-> -			}
-> -			conf = TLS_SW;
-> -		}
-> -	} else {
-> -		rc = tls_set_device_offload_rx(sk, ctx);
-> -		conf = TLS_HW;
-> -		if (!rc) {
-> -			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
-> -			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
-> -		} else {
-> -			rc = tls_set_sw_offload(sk, 0,
-> -						update ? crypto_info : NULL);
-> -			if (rc)
-> -				goto err_crypto_info;
-> -
-> -			if (update) {
-> -				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
-> -			} else {
-> -				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
-> -				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
-> -			}
-> -			conf = TLS_SW;
-> -		}
-> -		if (!update)
-> -			tls_sw_strparser_arm(sk, ctx);
-> -	}
-> +	rc = tls_install_crypto_info(sk, crypto_info, tx, update);
-> +	if (rc)
-> +		goto err_crypto_info;
->  
-> -	if (tx)
-> -		ctx->tx_conf = conf;
-> -	else
-> -		ctx->rx_conf = conf;
-> -	update_sk_prot(sk, ctx);
->  
->  	if (update)
->  		return 0;
-> 
-
