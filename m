@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009247;
-	b=yDKg74EXc9s91qCTulQbZ3ZzcWdVHLFDZV1oWXiwdDXWe9vKwGNBD92fp+uHR/Tn5HWD
-	 9dEj/W8rNigU89FcVa+IH+DPU/k8/MONUM4i+eXr352F0pdDrUcMPNnzKSumVs2gM+2hP
-	 zpsYY18WUJZqo8bk1s5mtqtJtCA0PKw2GSIb+piQTJR4/XD4Z2MwMTthvXrlgUccDJFme
-	 sGl8WwXxQ9Q9/qiDHiWwRscLaujpXMLK2NUhMfiS7C4A8Tl0ujwXoKD/mBYa+kOSVWuZy
-	 gWrbGRGy6oAm2fBkklB20sA4tqffDQZTJd2VDnKW7Wq+pYn0kttapzShCEr5el28VeA==
+	t=1797009388;
+	b=R1QhBOhrMx5gXvmbcx+wH2Egu/Qw7mTdgkHDtizpfLrlaTi9eRuoOhi8HaiXr77QgvO1
+	 vWzY1t3jaqncLrTxpXDwrTwF4VyECWzovl5BnWYHh6nZsxdTO4TAYP/PFNyQL+dzk+JyR
+	 Am/eZU4fs4bipYeAl/rYIn1p/jGSvoAi2tSpA/ANZMfY3g/jZWemTcEiyYFpTXTTBR8OQ
+	 ufKtVN6aiuvu7S6Qa29Rx5s6MClLsiIBPZkF69A8w4T8l//IyH5p3S7BYaocC0pVz4A35
+	 mbKIkXj9mnP18RtYE0IuEX2LI9XRGznOaQYqFnhztc8+5aBNLBEuj2moYRBwdKmzxmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009247;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=9cCq2w6UANHAGyP0tivsR5dzubXScCLZRakakhbhpKY=;
-	b=qa6BcP6TxR9w+m+Np70DIa2Hz3ykPgnshdaf4LO5ki5Vf54Yiyxw6jGgYtrfBZYyVjK0
-	 uBludWG5j5aUdWaEHehzQqLPFlZzZOtMRmhjwn2Oly0ZLSxtlbOZnz+Ey3Un4xvecZt9B
-	 tpF6a/szJ68r332ArjInFiFDNiq49A/aXnX1534LKI7xbuioG8zo95NYz1EbMGoYrGWa7
-	 Lbwtpz1GIjvGrSKpnU25hToMFumklVedGss1AkAiC/dfLIh+W0m3+0OCNQ7daSl/2AHTI
-	 MxJg0z5b24HNY9IGaW1XGQ5nMSauie6FYMmadLJL+ft0ZgeL4Xo6/2hfX/ndoEywf4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009388;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
+	b=Lzv1JmuYgRw9LMDo/Sgx1kM7emootPzykhZ/lx6kPNKPSKv3sgpO1RKNSRYSCs6omSQy
+	 1wyG8N16AfgMsB9f/mt4NjtTXmfc0Ct58VrJCpLEt+0FU8yUxe6dHSJivi28f37YJpC9D
+	 MHRANhS0RQowdJIr38UGFw/HztFp1pee3Viuj+v3dVRJS5taJbzXS/Nt0lktb5BL+XHif
+	 Nu7B+HdCLwe6r0WwTFZEwVhjlIr3gdZi91fwzSV5U7PRkmNzHMlkSo4GRXLFklnJAqViD
+	 1jIcWRKk/HltRTQQbpFi41AOGgd9yi/W4F+8R7aWc29XeLN3XPel75M5hpjrDsrliCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AVGhkybB;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e8QNGGwW;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PXnHY6Mb;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9DE606A329
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9DE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7E7606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AVGhkybB
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BB0831A1A53;
-	Fri, 11 Dec 2026 17:14:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8827C60223;
-	Fri, 11 Dec 2026 17:14:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D6C1811ED0CE3;
-	Fri, 11 Dec 2026 18:13:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797009243; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9cCq2w6UANHAGyP0tivsR5dzubXScCLZRakakhbhpKY=;
-	b=AVGhkybBQriGtSHOyvU0f/l9MEQoxYfWum7wlK2HsIxbqncCkjTXCehJaTkYyvwalbPsTJ
-	co+CnYy4jvHmqTBnAUG2Q68xEzO6a5RSfniCGWJbq7dRYDejgD9dsnL7X86qrxJgDv4aLH
-	iuHfEjlSNScgG4r1X3SJPssVs8r6yQnifPCp6SBGxkuyS4IzM3GoLj7VT1i9CqJnEESIyd
-	FNvHUH/s1220WfnciG4DJZgY+kbt3wZVlOUj7pv1dwZha4gEjktjlfVdI17F8uNXL4LVJr
-	K5Or4tgpCv6bz9GsLX2slBdFumZaeHqFSTCSS1MpJtI4itnN7eMuqOWCzToO3g==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 11 Dec 2026 18:12:33 +0100
-Subject: [PATCH net-next v10 7/7] net: macb: distribute evenly Tx SRAM
- segments
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e8QNGGwW;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PXnHY6Mb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797009386;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
+	b=e8QNGGwWgW8SHdl2cjrMHncKGGBpQGTdXmjAwuIKbhaDKfUHvVvgDKTI3UotCP2W/vEwKc
+	GsOsqNSYq9HzsWZ4iuZf6z3ORCT8WqAge8oCtkqhyc0A1d7KO30bqyd3x7tW40GPrF8vTH
+	IVvzijS4mWjVTDYuP+54lFfNPl2n8e8=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-688-F3VDmqiGPwKVlqNkKXZKog-1; Fri, 11 Dec 2026 17:16:25 +0000
+X-MC-Unique: F3VDmqiGPwKVlqNkKXZKog-1
+X-Mimecast-MFC-AGG-ID: F3VDmqiGPwKVlqNkKXZKog_1797009384
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so825398f8f.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 09:16:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797009384; x=1797614184; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
+        b=PXnHY6MbiESmJxM3DIqTCNMsWulexnGcwzJEZu2H/L6JpsnQn7BeFtqiE+tkdOOHtT
+         bMaI232p4caGfWG6vXSdliOIUpxDG2QDNmTxUVeAwiC53DJvrlPDBdJKwFAa/AdmESGz
+         jahQyQttNYbDymbmKZOx340QxSWPDzqMUo8UbhKCCc4qIbFYMRAsQEDJ5kfvgYnTCBRU
+         TFSPVporrp960p9sKP/pDv8EgYQLWKjf1Q8cPAr5cKMlRrS1g1H+SZwqFHU1008T5IPB
+         UmBIaqrx2Ze+ZtcKs7N081+zcL38QYAJCKKhX5b78pQjzuHAQGL0jbOwhtS6kDVLe8es
+         KWYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797009384; x=1797614184;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DZHtRBGwqO/O7vIQP3f3r9JxDlA4IiKUbyz6bKktUW0=;
+        b=gu/Z2buxZj3XQJlJIYY5iRkQhZts+WRbR+12RiFplzDiHL0XmQG5yVMBR2yzGSiCFG
+         ZpFbqMd0/lsi0B+FafLF8MPUhUNb0jCh0XBEoVQ2woPo6OBI1pnZ9arLaee9yXvC6ozv
+         6ZyR4u0jWXE0GHQcDqPE3ZgGuEA+fM/N05hxyEDOPpNwT0vm1dWrvWrFEUUiY0JKfxd6
+         WOmnUNIQAKTjhen6p/efMTp6vwpW6PaFI5BXwxtIoiqufVpxSdsDez4MdkCirk1ulOhM
+         pUYgPYiq6yHt4wXs6OrrPwO6v9nJq8rRqq4LiSEy0fzaTnNr3iER+o+XLuVw/xLUQLaR
+         OB9A==
+X-Gm-Message-State: AB4q+uH8+LpQzLJVY6yl3W3vDCOyURaVtLvkIS0XsCCVsMbfennqCT5K
+	S7iqERVpqhY+J/blk4kby8KpmddkCYmyXob8kghKWt59s8oOukUlwk/pxQN3QdYhtzC0LlP1Y4A
+	9nmjBjcVZg2ewqSBLlX5Gv2aldK1kDBIkFTrV9xmBPxC0TNU9N4wjR2dYBw==
+X-Gm-Gg: AZFdTZdRkBJ9ybRB6nT5fltBgqPwABnzkveOGGF8KCMz2QwiEljBkeu5OvMMhedoykM
+	93u1eLbQhptYS4CAeuJqY+BbJGeZro2sQwuaeVjJzhEV1M6fie+PefkW6FWURQrsXcqqUclvaJI
+	QDGW/UXTbdQYHM3yQhiky/v0AbR8OhgIzvkShzI/7YoSckya2y0HwCfuVKUVE50bz8Nm2q6pFYd
+	qLZHtA8ZoUPS1wijUYj4HP651NIl5LvambYEJ6QQMdjGLwVEX18+a7Z4UzqRQqwahVsI+uP2xRt
+	9LvOnc4gyjUuAkl3TGlXdnPoZJHWEtA/8qyH4DEIVEyc5SnrRDZOIeOCTk4idWoa4+KZ74csODs
+	kQ4qgxkWRGilU+hVYKx2Fq8J9TWsuUZYVsEKDMiWz8xolPwS2A0BQOCGFFeorF8jwPvJ0COAaLG
+	8kW8ElgoCouYgB7XPQZu4smSpH448O1uz0K03GW8YaAzSr
+X-Received: by 2002:adf:e010:0:10b0:4a7:5873:c65b with SMTP id ffacd0b85a97d-4e33f40c946mr4593162f8f.47.1797009384033;
+        Fri, 11 Dec 2026 09:16:24 -0800 (PST)
+X-Received: by 2002:adf:e010:0:10b0:4a7:5873:c65b with SMTP id ffacd0b85a97d-4e33f40c946mr4593090f8f.47.1797009383592;
+        Fri, 11 Dec 2026 09:16:23 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34253313bsm6033726f8f.40.2026.12.11.09.16.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:16:23 -0800 (PST)
+Message-ID: <f841ff10-27cf-4e61-bd3d-24e66f40e8f4@redhat.com>
+Date: Fri, 11 Dec 2026 18:16:21 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,233 +111,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-macb-set-channels-v10-7-c64d63c6c722@bootlin.com>
-References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
-In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
-To: Conor Dooley <conor.dooley@microchip.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Russell King <linux@armlinux.org.uk>, Simon Horman <horms@kernel.org>, 
- Kevin Hao <haokexin@gmail.com>, Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Nicolai Buchwitz <nb@tipi-net.de>, Paolo Valerio <pvalerio@redhat.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Vineeth Karumanchi <vineeth.karumanchi@amd.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+To: patchwork-bot+netdevbpf@kernel.org,
+ Antonio Quartulli <antonio@mandelbit.com>
+Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ joe@dama.to, acassen@corp.free.fr, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261211103028.119482-1-antonio@mandelbit.com>
+ <179700900466.821363.5041826887526800463.git-patchwork-notify@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179700900466.821363.5041826887526800463.git-patchwork-notify@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-GEM has registers to configure the Tx SRAM segments distribution across
-active queues. The reset value is appropriate (even spread) but we need
-to care if/when number of active queues is modified (or if we inherited
-unevenly initialised hardware from bootloader).
+On 12/11/26 18:10, patchwork-bot+netdevbpf@kernel.org wrote:
+> This patch was applied to netdev/net-next.git (main)
+> by Paolo Abeni <pabeni@redhat.com>:
+> 
+> On Fri, 11 Dec 2026 11:30:28 +0100 you wrote:
+>> Without cache injection (DDIO/SDCI), the first accesses to a received
+>> packet's headers and skb_shared_info are DRAM misses, and the
+>> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
+>> them. This caps the packet rate of a queue.
+>>
+>> In the linear striding RQ path a packet takes one stride and the device
+>> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
+>> strides ahead is known without its CQE: prefetch its headers and page,
+>> and the line its skb_shared_info will use if it has the length of the
+>> current packet, as in bulk flows. That line matters when every packet
+>> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
+>> 4% without.
+>>
+>> [...]
+> 
+> Here is the summary with links:
+>    - [net-next,v3] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
+>      https://git.kernel.org/netdev/net-next/c/c8324f589658
+> 
+> You are awesome, thank you!
 
-To distribute segments, we take as input the number of queues (current
-context num_queues) and the number of segments (found inside DCFG6).
-Its output is a number of segments for each queue, formatted as
-powers-of-two. For example, 2 for queue 0 means it has 2^2=4 segments.
+FTR, what really happened here is that I applied the v2, posted long ago
+before noticing (the identical) v3 on the ML.
 
-We define register offset GEM_TXQSEGALLOC_UPPER which is never used.
-It shall be used when an IP supports >8 number of queues.
+The bot got confused and assumed v3 has been applied (way too early).
 
-Note that the manual mentions explicitly that only active queues are
-taken into account. So when we write 0x1 in TXQSEGALLOC and a single
-queue is active, this means we assign (1<<1) == 2 segments to the
-first (active) queue and none on the others.
+Hopefully not a big issue in the end.
 
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
----
-
-Special note to Sashiko:
-
-In gem_sram_distribute_segments(), if num_queues > num_segments,
-we write 0 to TXQSEGALLOC_LOWER.
-
-This translates to allocating 1<<0 == 1 segment per (active) queue.
-Yes, in theory, this is problematic.
-
-In practice, the hardware designers have thought about the # of queues
-and # of segments long enough (a few seconds) to never create less
-segments than queues, which would make zero sense.
----
- drivers/net/ethernet/cadence/macb.h      | 14 ++++++
- drivers/net/ethernet/cadence/macb_main.c | 73 +++++++++++++++++++++++++++++++-
- 2 files changed, 85 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/cadence/macb.h b/drivers/net/ethernet/cadence/macb.h
-index d60b06e41b83..f8335b9fd129 100644
---- a/drivers/net/ethernet/cadence/macb.h
-+++ b/drivers/net/ethernet/cadence/macb.h
-@@ -194,6 +194,10 @@
- /* Screener Type 2 match registers */
- #define GEM_SCRT2		0x540
- 
-+/* Tx queue segment allocation */
-+#define GEM_TXQSEGALLOC_LOWER	0x05A0
-+#define GEM_TXQSEGALLOC_UPPER	0x05A4
-+
- /* EtherType registers */
- #define GEM_ETHT		0x06E0
- 
-@@ -545,6 +549,8 @@
- #define GEM_PBUF_CUTTHRU_SIZE			1
- #define GEM_DAW64_OFFSET			23
- #define GEM_DAW64_SIZE				1
-+#define GEM_SEGMENTS_BIT_SIZE_OFFSET		16
-+#define GEM_SEGMENTS_BIT_SIZE_SIZE		4
- 
- /* Bitfields in DCFG8. */
- #define GEM_T1SCR_OFFSET			24
-@@ -657,6 +663,13 @@
- #define GEM_CMPCEN_OFFSET			30 /* Compare C Enable */
- #define GEM_CMPCEN_SIZE				1
- 
-+/* Bitfields in TXQSEGALLOC (Q0 at 2:0, Q1 at 6:4, etc.) */
-+#define GEM_TXQSEGALLOC_MASK(q_) \
-+	({ \
-+		typeof(q_) q__ = (q_); \
-+		GENMASK(4 * (q__) + 2, 4 * (q__)); \
-+	})
-+
- /* Bitfields in ETHT */
- #define GEM_ETHTCMP_OFFSET			0 /* EtherType compare value */
- #define GEM_ETHTCMP_SIZE			16
-@@ -785,6 +798,7 @@
- #define MACB_CAPS_USRIO_HAS_MII			BIT(26)
- #define MACB_CAPS_USRIO_HAS_REFCLK_SOURCE	BIT(27)
- #define MACB_CAPS_USRIO_HAS_TSUCLK_SOURCE	BIT(28)
-+#define MACB_CAPS_TXQSEGALLOC			BIT(29)
- 
- /* LSO settings */
- #define MACB_LSO_UFO_ENABLE			0x01
-diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index c0bead889514..f650f428f09a 100644
---- a/drivers/net/ethernet/cadence/macb_main.c
-+++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -3330,6 +3330,69 @@ static u32 macb_dbw(struct macb *bp)
- 	}
- }
- 
-+/*
-+ * Distribute evenly available segments across active queues. The computation
-+ * is complex because (1) segments are counted in powers of two and (2) a queue
-+ * can only use up to 128 segments. There are four types of cases:
-+ *  - Sharing all segments equally is doable. Take num_queues=4 and
-+ *    num_segments=16. Each queue will get 2^2=4 segments.
-+ *  - Sharing all segments is doable. Take num_queues=5 and num_segments=16.
-+ *    Three queues will get 2^2=4 segments and two will get 2^1=2 segments.
-+ *  - Sharing all segments is not doable because not enough queues are
-+ *    available. Take num_queues=1 and num_segments=256; queue 0 can only
-+ *    have 128 segments.
-+ *  - Sharing all segments is not doable because not enough segments are
-+ *    available. Take num_queues=4 and num_segments=2.
-+ *
-+ * We start by computing the power each queue will have. For num_queues=5 and
-+ * num_segments=16, each queue will have at least 2^1 segments. That leaves us
-+ * with remaining_segments=6. If we increase the power for a queue, we get a
-+ * delta of 2 (2^2-2^1). The first three queues will therefore be advantaged
-+ * and each have 2^2 segments. The remaining 2 queues will only have 2^1
-+ * segments.
-+ */
-+static void gem_sram_distribute_segments(struct macb *bp)
-+{
-+	unsigned int num_segments, pow, remaining_segments, i;
-+	unsigned int num_queues = bp->ctx->num_queues;
-+	unsigned int num_advantaged_queues = 0;
-+	u32 val = 0;
-+
-+	if (!(bp->caps & MACB_CAPS_TXQSEGALLOC))
-+		return;
-+
-+	num_segments = 1U << GEM_BFEXT(SEGMENTS_BIT_SIZE, gem_readl(bp, DCFG6));
-+
-+	/* When growing the max # of queues, make sure to write into
-+	 * TXQSEGALLOC_UPPER too.
-+	 */
-+	static_assert(MACB_MAX_QUEUES == 8);
-+
-+	/* pow=0 for all queues. ilog2(0) is dangerous. */
-+	if (num_queues >= num_segments)
-+		goto writel;
-+
-+	pow = min_t(unsigned int, ilog2(num_segments / num_queues), 7);
-+	remaining_segments = num_segments - num_queues * (1U << pow);
-+
-+	/* We can only distribute remaining segments if (1) there are remaining
-+	 * segments and (2) we did not reach the max segments per queue (2^7).
-+	 */
-+	if (remaining_segments != 0 && pow != 7) {
-+		unsigned int delta = (1U << (pow + 1)) - (1U << pow);
-+
-+		num_advantaged_queues = remaining_segments / delta;
-+	}
-+
-+	for (i = 0; i < num_advantaged_queues; i++)
-+		val |= field_prep(GEM_TXQSEGALLOC_MASK(i), pow + 1);
-+	for (i = num_advantaged_queues; i < num_queues; i++)
-+		val |= field_prep(GEM_TXQSEGALLOC_MASK(i), pow);
-+
-+writel:
-+	gem_writel(bp, TXQSEGALLOC_LOWER, val);
-+}
-+
- /* Configure the receive DMA engine
-  * - use the correct receive buffer size
-  * - set best burst length for DMA operations
-@@ -3463,6 +3526,8 @@ static void macb_context_swap_end(struct macb *bp,
- 	/* Re-arm normal interrupt processing before enabling IRQs. */
- 	bp->irq_quiesced = false;
- 
-+	gem_sram_distribute_segments(bp);
-+
- 	macb_configure_dma(bp);
- 
- 	if (bp->link_up) {
-@@ -3531,6 +3596,8 @@ static void macb_init_hw(struct macb *bp)
- 	if (bp->caps & MACB_CAPS_JUMBO)
- 		bp->rx_frm_len_mask = MACB_RX_JFRMLEN_MASK;
- 
-+	gem_sram_distribute_segments(bp);
-+
- 	macb_configure_dma(bp);
- 
- 	/* Enable RX partial store and forward and set watermark */
-@@ -6249,6 +6316,7 @@ static const struct macb_config zynqmp_config = {
- 	.caps = MACB_CAPS_GIGABIT_MODE_AVAILABLE |
- 		MACB_CAPS_JUMBO |
- 		MACB_CAPS_GEM_HAS_PTP | MACB_CAPS_BD_RD_PREFETCH |
-+		MACB_CAPS_TXQSEGALLOC |
- 		MACB_CAPS_USRIO_HAS_MII,
- 	.dma_burst_length = 16,
- 	.init = init_reset_optional,
-@@ -6316,7 +6384,7 @@ static const struct macb_config versal_config = {
- 	.caps = MACB_CAPS_GIGABIT_MODE_AVAILABLE | MACB_CAPS_JUMBO |
- 		MACB_CAPS_GEM_HAS_PTP | MACB_CAPS_BD_RD_PREFETCH |
- 		MACB_CAPS_NEED_TSUCLK | MACB_CAPS_QUEUE_DISABLE |
--		MACB_CAPS_QBV |
-+		MACB_CAPS_QBV | MACB_CAPS_TXQSEGALLOC |
- 		MACB_CAPS_USRIO_HAS_MII,
- 	.dma_burst_length = 16,
- 	.init = init_reset_optional,
-@@ -6327,7 +6395,8 @@ static const struct macb_config versal_config = {
- static const struct macb_config eyeq5_config = {
- 	.caps = MACB_CAPS_GIGABIT_MODE_AVAILABLE | MACB_CAPS_JUMBO |
- 		MACB_CAPS_GEM_HAS_PTP | MACB_CAPS_QUEUE_DISABLE |
--		MACB_CAPS_NO_LSO | MACB_CAPS_EEE | MACB_CAPS_QBV,
-+		MACB_CAPS_NO_LSO | MACB_CAPS_EEE | MACB_CAPS_QBV |
-+		MACB_CAPS_TXQSEGALLOC,
- 	.dma_burst_length = 16,
- 	.init = eyeq5_init,
- 	.jumbo_max_len = 10240,
-
--- 
-2.56.1
-
+/P
