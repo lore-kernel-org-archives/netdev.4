@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951430;
-	b=gCvxiPQtyT39QZPLnY+Td7Hz/PZ2qokw/vOD1AptZoLSXh2tvVngodaurnJR875gPv/l
-	 Wb18x+8/5RuKxKqsf0huIxvp4j80buge7GPYqhdOgPniMCsQUMGCaLXfDUpjbQ579grwA
-	 4tO9mPkkskqm1nsSbDtLR3j0PyQSvN422fUgotyidtyUeqGI1SMLoA6J2P0ChhacGjPwL
-	 bw/HrJpZ4A98UByXXm1KL+oBuXfjgDjw6CaDTbrKEQSdKPih4wJPrSe2rXH9ZG1ST1IS1
-	 H+NCs5Z+2zV0h+h7rZMIQoVjeZAfr0F9tL5kHXr308DqZ79y1k1qEc9kCxnjTC13UgA==
+	t=1796951431;
+	b=hxoRSlndRqkjvG0HmsbAqzcOLTVJZQnzvS2z64jaqFYVbc34v2/PBadggvWU+Ub8k4wL
+	 XANbl24ayxcKZZP0lHb6sH+LeE61tD3Y6OaY9IrKa9KAzVAOCoZLOdY7axDsZsM6un/Bt
+	 Us9sz21LHnDAlm8e8Vq9cQOHtMyzbxxk2WFGjSrSjlCAGPScGtT6Ej5HYG2D8uVqoTd+J
+	 g5e8LQckeiYbf4SEy0VYRJb3/1GLcn1GgYN6T+I2kJGmr6Qw2VgLRMZPxAuK31WqksA44
+	 YxBBW5VcW5AR1jClm26JiQ75JAo86m55TSFsXlwMuHlWWy2oLTcQ4ss1kRK5xrLhUhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951431;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZH3SFG3jqUHk2XFx5YWO9kQxL3wpcYw6X5CeDULp3mg=;
-	b=3EPWP1FqsFrC2yT3b+UBLJOZVxizYHheaM4hTRKgdILKBVAAdK/1m9pxbyLPIkSoRXsh
-	 GuKb0AIvUjmaailpyYvs3fkqEd7cXTNySfhAIFx9VkT0AlpY6aNqN+HKaK5dvxVxtHDp1
-	 5p9XuppjmzyOfB7KnfNDPOwEtOdBWWapcWyecS0KQ1jF53+B8vGBO/hnFsNaz0UiUUFjB
-	 TgDm1YJN0/+RUPTS3FH+XHc1DYTZE59lcMtjQee78gqPAbNcUV7YZaUPx3GB82dMrqr/L
-	 GyeRQBGZJ/HXTOfukppbK3HaQTijxdsBzszGBR8tnK4pMEHy5qQ8Op3iyUhX7Z7vBTg==
+	bh=wsGa6xCVDbfkyJg8Qe9F6K6iCFt4cxUWgvECDQnBoiY=;
+	b=qFS9QqdAP+XasHvok5WFjyRAHwQ+unWUNRy4mgzaKe5mggkCDjdteurc99GUE3Vlgu7z
+	 Do65mrW0izwIKAsIaCJCQE3LPBc/aQ9aukQhfrVkhykD7l++o0migKt1R7E+rqynA5awG
+	 lGAhLjNZCiLRPlxDbtecOdu7SvjLyZidxxayT8ykACjWkFUSlKFh62Qx8OirwoIr6dM+T
+	 U3iWNmiEXmvuHEYTH/nTyOuHESMOy19wRT1Q/gLfMAyNXoezguQALQcOYE7TNn+Qr6/aH
+	 X2/ppSxc+TN1EkjdoJ51yu3YKyu5PqcGJxKq/QHw5MemZmf66faRi2tzathbPUlNgvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7ZbhKPL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrGxTK2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E928606A330
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22175606A32D
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 01:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7ZbhKPL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51AB11F0092B;
-	Fri, 11 Dec 2026 01:10:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrGxTK2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7631F0092B;
+	Fri, 11 Dec 2026 01:10:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796951429;
-	bh=ZH3SFG3jqUHk2XFx5YWO9kQxL3wpcYw6X5CeDULp3mg=;
+	s=k20260515; t=1796951431;
+	bh=wsGa6xCVDbfkyJg8Qe9F6K6iCFt4cxUWgvECDQnBoiY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I7ZbhKPLFroSlxt9Iz8Y4knTg4bsXZMil6ZmNdTfUZ6L27YdRTXcuTC29kuGFt/J2
-	 AiTT8ctmwaZlRYgVULL9bVAFosA2/bxe6MhtDRM0UtODhyFMrfUYuEKL7KM1yeD5uS
-	 hYCrMoAdaZJT0XbQtRmfMqCUJ0n3x7UJCCtTij5DwCw150o4Elix06zKXRQ83gCzKe
-	 +3v85oV3vn40ijpiNzrkQiBvfhh2aa1YiCv1Z8peYdDm46ucuxnP9DevB0I7Pe+6I2
-	 zCOW8Ke1Nbw2ijCTpEzeGQE9GsQQy3NueEBcIfzBAta22H0N4mz7hDFPJnSk3TqbCq
-	 ph4Cb3b1YkpaQ==
-Subject: Re: [PATCH net-next v6 02/10] bnxt_en: Clear bp->total_irqs when
- disabling IRQs
+	b=SKrGxTK2VI/ipZPeD2eNpFcBXrU8uVSRogE/bTFrUgUEvX5gAyhZN4xXFYFAsOYAJ
+	 azAhuRHivkF/duGZ6Spg7BHAvbKPbDQcxgct+S2phXOoi6E0qY6K8KnUDQKD9N2eRs
+	 DEH34aPLzCQTR0aXwps2caMGOTLevCU/fuKAwmDMn3cL+pHtpKpuUt5IDZxOUzj8uZ
+	 tTaRjBvtfAMdCHNDbWh+f2f0xcsjOcX8rZTSgtYPUr9aBzQT7CtFhIDi3UlyZBvfY0
+	 gXsFCnXmYxiJQXke+2X7l36KrqkXGv6sLiv9s4L/rbPohlOG0THOEmMKVdYzAr/Zgt
+	 i5tngollzPD9w==
+Subject: Re: [PATCH net-next v6 06/10] bnxt_en: Reinit IRQ when configuring
+ LRO/GRO/HDS
 From: netdev-bot+sashiko@kernel.org
 To: michael.chan@broadcom.com
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
  pavan.chebbi@broadcom.com, andrew.gospodarek@broadcom.com
-Date: Fri, 11 Dec 2026 01:10:28 +0000
-Message-ID: <179695142884.3148.14426064547099019454@kernel.org>
-In-Reply-To: <20261210003552.3501459-3-michael.chan@broadcom.com>
-References: <20261210003552.3501459-3-michael.chan@broadcom.com>
-X-sashiko-severity: Low
+Date: Fri, 11 Dec 2026 01:10:30 +0000
+Message-ID: <179695143005.3148.13505034322095718619@kernel.org>
+In-Reply-To: <20261210003552.3501459-7-michael.chan@broadcom.com>
+References: <20261210003552.3501459-7-michael.chan@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,98 +64,198 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-- [Low] This patch rewrote the comment on irq_tbl_lock to list the fields
-  it protects: "irq_tbl, the vector number entries, and irq_tbl_size".
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] bnxt_en: disabling AGG rings leaves irq_re_init false,
+  corrupting IRQ maps
+
+Pre-existing issues:
+- [High] In `__bnxt_open_nic()`
+  (drivers/net/ethernet/broadcom/bnxt/bnxt.c), if an open with…
 
 --
 
-bnxt_en: Clear bp->total_irqs when disabling IRQs
+bnxt_en: Reinit IRQ when configuring LRO/GRO/HDS
 
-This patch clears bp->total_irqs when bp->irq_tbl is freed, so that a
-later bnxt_reserve_rings() does not call bnxt_change_msix() on a NULL
-bp->irq_tbl. It adds bp->irq_tbl_size to prevent out-of-bounds
-bp->irq_tbl[] accesses, and sizes the table from bp->max_irqs for
-dynamic MSI-X. It also skips a second bnxt_init_int_mode() call in
-bnxt_io_resume() when the table is already valid.
+When new RX aggregation rings may be needed, this patch sets irq_re_init
+to true in bnxt_set_features() and bnxt_set_ringparam(). The FW may grant
+fewer agg rings, which can reduce the number of channels and change the
+IRQ/NAPI count. Without this change, unused NAPIs and IRQs may not be
+unregistered before the bnapi memory block is freed.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> index 3ded1a9e98194..1c84c77bb0836 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> @@ -2486,8 +2486,9 @@ struct bnxt {
->  	 pci_channel_offline((bp)->pdev))
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
+> index ef4bea4a0f8cc..0739cd80a9660 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
+
+[ ... ]
+
+> @@ -876,8 +877,13 @@ static int bnxt_set_ringparam(struct net_device *dev,
+>  		return -EINVAL;
+>  	}
 >  
->  	struct bnxt_irq	*irq_tbl;
-> -	/* Protects irq_tbl and the vector number entries.  Writers hold
-> -	 * netdev_lock and irq_tbl_lock during run-time.  Readers hold either.
-> +	/* Protects irq_tbl, the vector number entries, and irq_tbl_size.
-> +	 * Writers hold netdev_lock and irq_tbl_lock during run-time.  Readers
-> +	 * hold either.
->  	 */
->  	struct mutex	irq_tbl_lock;
-
-[Severity: Low]
-
-Should bp->total_irqs be listed in this comment as well?
-
-This patch treats total_irqs as protected by irq_tbl_lock in other
-places. The new error path in bnxt_init_int_mode() takes the lock only
-to clear it:
-
-msix_setup_exit:
-	...
-	mutex_lock(&bp->irq_tbl_lock);
-	bp->total_irqs = 0;
-	bp->irq_tbl_size = 0;
-	mutex_unlock(&bp->irq_tbl_lock);
-
-bnxt_clear_int_mode() now also clears total_irqs inside the locked
-section.
-
-bnxt_change_msix() uses total_irqs as the loop bound and the irq_tbl[]
-index while holding irq_tbl_lock. The new "total > bp->irq_tbl_size"
-check only works if total_irqs and irq_tbl_size stay consistent.
-
-The success path of bnxt_init_int_mode() still writes total_irqs
-without irq_tbl_lock. That write happens before irq_tbl and
-irq_tbl_size are published under the lock:
-
-	bp->total_irqs = total_vecs;
-	rc = bnxt_adj_rings_to_irqs(bp);
-	if (rc)
-		goto msix_setup_exit;
-
-	mutex_lock(&bp->irq_tbl_lock);
-	bp->irq_tbl = irq_tbl;
-	bp->irq_tbl_size = tbl_size;
-	mutex_unlock(&bp->irq_tbl_lock);
-
-bnxt_reserve_rings() and bnxt_check_rings() also read total_irqs
-without irq_tbl_lock. They do run under netdev_lock.
-
-This doesn't look like a functional problem today. bnxt_change_msix()
-bails out while bp->irq_tbl is NULL, so the unlocked write in the
-success path cannot race with it.
-
-Could the comment include total_irqs, or could the writes be made
-consistent? Either change would make it clear which accesses need
-irq_tbl_lock.
-
+> +	if (hds_config_mod &&
+> +	    tcp_data_split == ETHTOOL_TCP_DATA_SPLIT_ENABLED &&
+> +	    !(bp->flags & BNXT_FLAG_AGG_RINGS))
+> +		irq_re_init = true;
+> +
+>  	if (netif_running(dev))
+> -		bnxt_close_nic(bp, false, false);
+> +		bnxt_close_nic(bp, irq_re_init, false);
 >  
-> @@ -2500,6 +2501,7 @@ struct bnxt {
->  	 */
->  	unsigned long		*ring_affinity_set;
->  	int			max_irqs;
-> +	int			irq_tbl_size;
->  	int			total_irqs;
->  	int			ulp_num_msix_want;
->  	u8			mac_addr[ETH_ALEN];
+>  	if (hds_config_mod) {
+>  		if (tcp_data_split == ETHTOOL_TCP_DATA_SPLIT_ENABLED)
+
+[Severity: High]
+This only covers BNXT_FLAG_AGG_RINGS going from clear to set. What
+happens in the other direction?
+
+Turning off LRO/GRO with JUMBO and HDS already off leaves irq_re_init
+false. So does setting tcp-data-split back to unknown in
+bnxt_set_ringparam() when no other agg ring flag is set. In both
+cases bnxt_close_nic(bp, false, false) keeps the IRQs requested with
+dev_id = bp->bnapi[i] and keeps the NAPIs registered.
+
+On the way back up, bnxt_open_nic(bp, false, false) calls
+bnxt_reserve_rings(bp, false). hwr.rx is halved once agg rings go
+away, so bnxt_need_reserve_rings() returns true. __bnxt_reserve_rings()
+then runs, but the irq_tbl resize is skipped.
+
+On BNXT_NEW_RM devices with no RoCE ULP registered,
+__bnxt_reserve_rings() recomputes ulp_msix from bnxt_get_avail_msix()
+and writes it back:
+
+	resv_msix = hw_resc->resv_irqs - bp->cp_nr_rings;
+	ulp_msix = min_t(int, resv_msix, ulp_msix);
+	bnxt_set_ulp_msix_num(bp, ulp_msix);
+
+Suppose enabling LRO/GRO/HDS earlier shrank bp->cp_nr_rings, which
+is the case this patch is fixing. Then the ULP vector count can grow
+here on the disable path. It can also move whenever the FW returns a
+different resv_irqs.
+
+Next, bnxt_alloc_mem(bp, false) calls bnxt_alloc_cp_rings(). That
+rewrites ring->map_idx = ulp_msix + i with the new offset, but the
+IRQs requested at the old offset stay in place.
+
+Doesn't bnxt_hwrm_ring_alloc() then bind completion rings to vectors
+that were never requested, or to vectors whose handler has a
+different bnapi as dev_id? Without dynamic MSI-X, could the new
+offset plus bp->cp_nr_rings also index past the end of bp->irq_tbl?
+
+On the next close, bnxt_free_irq() walks the shifted indices from
+bnxt_cp_num_to_irq_num(). For slots that overlap, free_irq() gets the
+wrong dev_id, and the original lower slots are skipped. Then
+bnxt_free_mem(bp, true) frees bp->bnapi while those handlers are
+still registered.
+
+There is a separate issue at this commit. If the FW grants fewer
+rings, __bnxt_reserve_rings() can still shrink the tx/rx/cp rings on
+the disable path with irq_re_init false. That is the same leak this
+patch closes for the enable path.
+
+The later "bnxt_en: Fix ring accounting/validation when rings are
+constrained by FW" patch turns that case into -ENOSPC when bp->bnapi
+is set. That still takes the interface down, though, and it does not
+stop the ULP MSI-X offset from moving.
+
+Should irq_re_init be set whenever the agg ring state changes in
+either direction, in both bnxt_set_features() and
+bnxt_set_ringparam()? Or should __bnxt_reserve_rings() leave the ULP
+MSI-X count alone when it is called with irq_re_init false?
+
+[ ... ]
+
+> @@ -891,7 +897,7 @@ static int bnxt_set_ringparam(struct net_device *dev,
+>  	bnxt_set_ring_params(bp);
+>  
+>  	if (netif_running(dev)) {
+> -		rc = bnxt_open_nic(bp, false, false);
+> +		rc = bnxt_open_nic(bp, irq_re_init, false);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but there seems to be another
+way to leave NAPIs and IRQs registered against freed bnapi memory when
+irq_re_init is false.
+
+One example is a ring size change here that does not newly enable HDS. In
+that case __bnxt_close_nic() skips bnxt_free_irq() and bnxt_del_napi(),
+and bnxt_free_mem(bp, false) keeps bp->bnapi. The NAPIs stay on
+dev->napi_list and the IRQs stay requested with dev_id = bp->bnapi[i].
+
+If bnxt_alloc_mem(bp, false) then fails in __bnxt_open_nic() (for example
+with ENOMEM from a ring or page_pool allocation), its error label frees
+bnapi no matter what irq_re_init is:
+
+drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_alloc_mem() {
+    ...
+alloc_mem_err:
+	bnxt_free_mem(bp, true);
+	return rc;
+}
+
+That call does kfree(bp->bnapi) and sets bp->bnapi = NULL.
+__bnxt_open_nic() then jumps to open_err_free_mem, which skips
+bnxt_del_napi():
+
+open_err_irq:
+	bnxt_del_napi(bp);
+
+open_err_free_mem:
+	bnxt_free_skbs(bp);
+	bnxt_free_irq(bp);
+	bnxt_free_mem(bp, true);
+	return rc;
+
+bnxt_free_irq() also returns early here:
+
+	if (!bp->irq_tbl || !bp->bnapi)
+		return;
+
+The cleanup that follows can't fix this either:
+
+bnxt_open_nic()->netif_close()->bnxt_close()->bnxt_close_nic(bp, true, true)
+
+There, bnxt_del_napi() and bnxt_free_irq() bail out too, because
+bp->bnapi is NULL.
+
+Does this leave dev->napi_list pointing at napi_structs in freed memory,
+with the MSI-X vectors still requested using a dangling dev_id and
+irq->requested still set?
+
+If so, a later bnxt_open()->bnxt_init_napi()->netif_napi_add_config_locked()
+would add entries to a list whose tail is freed memory.
+free_netdev() would also call netif_napi_del() on freed memory, and
+bnxt_request_irq() would hit vectors that are still requested.
+
+Several callers still pass irq_re_init == false after this patch:
+
+- the re_init path in bnxt_set_features() when no agg rings are newly
+  added, such as a TPA toggle on P5+ or a VLAN strip change
+- the bnxt_open_nic(bp, false, false) call in the MAC address change path
+- the RSS/RXFH paths in bnxt_ethtool.c
+- the calls in bnxt_dcb.c and bnxt_vfr.c
+
+A separate trigger, where bp->cp_nr_rings is updated before the
+bnxt_rings_ok() -ENOMEM check in __bnxt_reserve_rings(), seems to be
+fixed by the later patch "bnxt_en: Fix ring accounting/validation when
+rings are constrained by FW". The bnxt_alloc_mem() and open_err_free_mem
+error path is still unchanged at the end of the series.
+
+Would it make sense for open_err_free_mem to call bnxt_free_irq() and
+bnxt_del_napi() before bnapi is freed?
+
+Another option would be for bnxt_alloc_mem() to pass irq_re_init to
+bnxt_free_mem() on its error path.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210003552.3501459-1-michael.chan%40broadcom.com
