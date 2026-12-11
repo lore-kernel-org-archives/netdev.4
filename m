@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796991207;
-	b=MaLqMAGyslLG/prVZP6+lmYAQkMlqwupBJ62zel3buzEN2NxjwVx6uhKRRKB0d3vnaJZ
-	 axGvVugOkUq2D9fGngB5gv5Vlj+bw7YDa5Lzvct9WPFGQGlDgu5UnKtycBFvZZbjGA4ar
-	 KgBsOTmBaLpRL9tR0Cd4PDHSmBUgE2MOf7skabIJ1RD5VA8xlJF+/omek0e8Ect0dNONp
-	 UQRKbVZh73DNBSJwADmUqFFTA3O6XWt+PXkRIloAPk/tgsQYqpS1lRSztALx6MGtRuNQi
-	 O/pcOaMkCVeTkadAmAwLwcDyQkxqVLXw0iKoe09ovsVmeMpshXHNEuqso21OLo3xu1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991207;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=CE9o2GxsUNDvPGDoyuvdPWI6lSkJ2KCjgicQFiTNfBw=;
-	b=fuFquTtED+iLGv/fGi2cnDTbrdw5wJMJVo3C6MPdbxvgg0DmuSotpCOqt5c+H7ShYe2d
-	 FJvos3q8MlF2qiCQNjmaoLI2mItZ8dv92pAcS7GMr1ylPrC28ps5wbe+3B4rFI397N2Tz
-	 6c+itoHAJvBbi4tiBodbk61X9RVmcLhh4CW46OdVldTH9PT3fpN/YMhboLU4Q5g6TBO/6
-	 NqhPPECZwc/JYIb5XBM1QARXQz5fDRLXTCxbAj/ADkW0jP+Q7zAlgKmYB15xm1d7AHxMF
-	 TJHTMTnBRc+ps+2MhxGKGnj4BvFZ8lKAV3Dk4sFxRkVszgbhukYAx3tf5zKcG5pzJJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RKK3aWex;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796991220;
+	b=yQetPyiRoUwwpdIePR4fSW+G87oWdlxsmXk8vBg6YH3okPYIFFrDeeuYlYX23iQGDfyk
+	 txwYsNadqMT5/AUah5G7O+BpYUB8ThPGoo3hCzfZO+LwoW3O5Pd0sfsAT1m5X9xsOBoPQ
+	 xE/XFAz+4Lvq2FmZyjNIho0kkyTP7nmVOli2DwN+7NnxIj6u81Ajd51XYj7RewX4vDMMh
+	 CBx5X8k+5D26ARvX4gVRL3pmeirTB4r55zAKgzJGCm0Z0C7txZRwgMO8NDkLphrF32zzi
+	 y3nrHeH0LM2egmuDllSrJ9xEffnFx1pN9F7YtTEYKqNt+QyWJt2jO69Bo3bdFydsM1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rcwl65Pk47dXhVdusUEAY72ZVmUQLpB7VFDDToku0Ho=;
+	b=ZBhE1MdmougdIqAVM7Dkc0/16F9lGWYjfaZq7K/oBrz8Edlk3cbxCKeEvzVT2QrbETXE
+	 YDiH/TRv4in6JPMr2F/QlqoTfZ9n7IvOO/+T4IYEClbLhE+Q3hHTe61UK/N7+Gkyrgdyh
+	 7vX6+Ge5x9S5+pm0tGIn11L56BCXS/jVtMDt5T/lyV+rz93QgkMrCWpzcI9JYFma8GuBB
+	 3iueZfDmxYOa0uD+EY9M3Z+eItHOHx8dDCXX8x5lZK9r2IqAMdQtF79SOCjibDvPUNf9T
+	 WKGm4r3COZBMBnabIBaKr0kx8crHJPvdcHlIdA8u6eDaZOn9RQdUPEt2Wcrx+E0evWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYa7R2ym;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF50606A330;
-	Fri, 11 Dec 2026 12:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF50606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB3D606A33A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 12:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB3D606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RKK3aWex
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 09E79200060;
-	Fri, 11 Dec 2026 13:13:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796991204;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CE9o2GxsUNDvPGDoyuvdPWI6lSkJ2KCjgicQFiTNfBw=;
-	b=RKK3aWexMVHzxie9nr3Q9qArhxx+eWGc7MXSslE6z+VYEjju3fRs1OGhEcKg8PaRE2cSj7
-	gsRDJbomCv/kTxcEUI6XabJ2AYGVx7CsIfzCtLcwnCYm9v/zs4+Om9HqLWzo3UklVFgyk1
-	XqmI8ABxdgiS/NpTj/ifcDsKps7a/iJXjvnxc9KN8dBXCY/PteJny6+uMI17++b3lrWaiF
-	KgZFfvNedVPBXd1ZNLQYUP9GTG9KaeId6gZk1JJMQ3FJkHyicviA2va71D6ZM44eiT5ARe
-	piXFnIeELcf/9J2y8Wj/pnYjscX/jpQen1idTHOznYipXv7daDt86YAGhOJD5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796991204;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CE9o2GxsUNDvPGDoyuvdPWI6lSkJ2KCjgicQFiTNfBw=;
-	b=V7CiagDvS+RIZMiICFv537qEsMkL262XPMAPxxteOrWmWOH0YFRV8PduMQ/wXwNu28D0WO
-	8jeioI7ZqLvZJd7aRbG9odZ97TzzPGz5n81VWpGrj19lIXFyoKObE2x8d4fWlLyf90aEz+
-	hL7dEXCgfVJUlLUrXAHsNyaLPgBnUE3QqL4GH0DTegLSs2gkrXt/PnUS9mOKElXtKDQAFq
-	BKSRra3G4gjqbumeBqXbzc9pHDWCmrPNNMYYkIYP3tqAcjCOCH0zqEE4OIP+w88bJ8wN0q
-	Wh5z+yrtc6YNpeJrwEs+KIUiarWB7jntLRWE+t+aXyHOzPK7rv78RnZ5iJxwow==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796991204; a=rsa-sha256;
-	cv=none;
-	b=EaHlzVA3SJkyybbkfFHuW1st15WlS8sqbcmuBGqtXRkRrTbtKquYq4Fi6bLjSyAoXx2aAb
-	qN87C4ZhaueQiRUNkadpgDnvOnlBgMkXSSljs4LQ8lx1dZKSx/2wUzVe3WLlppyG0VYNND
-	uxPC9GR1SVmDBR9OGuMtSj/dGa9XZoNJ6g2MHoNR9lHFnPV/ILC3Sf1T4w6TXrv0Uxb2BD
-	CmHNyqh8bO+5k2KSUyjpv6I3/ycN1a0qPFka614g8PkxIS903LFyJl9l/u6VDZX2c/YaDE
-	djen8WDqJ1/h08EzIicI65FpA0o833XJ0PSE++1eO6tnRKVhLBLub5d0BlqHBA==
-Date: Fri, 11 Dec 2026 13:13:23 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
-	kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
- the CAN tests
-Message-ID: <20261211-wealthy-axiomatic-chimpanzee-0dad97-mkl@pengutronix.de>
-References: <20261210093211.3771009-1-mkl@pengutronix.de>
- <20261210093211.3771009-2-mkl@pengutronix.de>
- <179689551278.3307.15844000800617188314@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GYa7R2ym
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a357b1c649so317264f8f.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 04:13:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796991214; x=1797596014; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rcwl65Pk47dXhVdusUEAY72ZVmUQLpB7VFDDToku0Ho=;
+        b=GYa7R2ymC5oA9nC/1hwFboHpvgFgeO0Au/Z8c737eSIPCn08QtEfnaUkTm27ZIo3K7
+         LdItiZmIyEgJDrCmoVeGz6uZAHmJ/XA/3121haFgr+G5Ep0+BaW1QMoqlX4g2muuv4PO
+         OVrJZyL1hHSFr7Ln+0EJbitln58XHl+E6c5Rh9AAQKATBJYj0gwxbJ3v1GYlEcGp+9Kn
+         fb9LvYPWRnpIBnC00LVpFQVEWF8oOvTEs4uHzVZtoqFH8QSQQUcNMRg8lgXAmq0L0qJb
+         ZLM1UhT8DtwomKWQb+iWhPQccawSFPhyA0vXB89lluc7/Z9pZVj/H+KtSpe05l33iRbe
+         5x8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796991214; x=1797596014;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rcwl65Pk47dXhVdusUEAY72ZVmUQLpB7VFDDToku0Ho=;
+        b=JPDO6WHr8MKxlePx8z7NXFuHjhIAPHepTBdQiT9ck1INFa/6O6YMnU/GHIXOcZ7vSB
+         exDcdsj94D0q7Iy8uYUXG28S10KZF6S7Wi3BIN+cuphm0mWuaptdrJ8F2qqPBtLLgBrl
+         fHk47iGnHpLo3c5yiS6YYibAFtaXjcYQ44qF4ERzbtKPuCCN2DlADYMSErNRGyMdBFJT
+         F43EYThiT9kMooALMIweertWMGkn/qrWLqKTWnoPC5r2ft2kJeeS0MGd11jlH4KQs1Eh
+         1wqDO2tqdV1oSDkIJvXQc3OC0bcUlNt4DlCEHT73/i23ItMaMsZWLQ/R6Q+QNYPTQ4z/
+         5gaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVG3rZDZtcA7dgbbUkgiULozK938inL6OUqU8lL9IxXnOTRTvZnjZG0Q7ov3+ylh4b649EY7A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTLxr3lY1gTIYVbrvntvJrB9xxdGyy/7qx5LiZY1lDM2IFaY/3
+	CWGro00fmj4MgCeA9VrQn0mHyi8H+W0YGIYoss/IIJzymsdAigVjb7VJ
+X-Gm-Gg: AZFdTZcGb4HrVg3/1Wh/oI3IIIp0cwxPl6onYzPlAJJkUpmja6oOqWfu+pjwFqBjj7s
+	imnAHbWPs9+ah9GACq4t/8HSKxP1N/qXF/ZsxKpTDZ8/rJwZgCM+bR4BT6F0tmSmNbffmn4pq3J
+	bu4jYjuQpI10v1um0vM6Aglt+iVzs5uc/IKR3hQ1Gv7Thz+mobtjytsm2MeD7U7OLLlpciWf0ji
+	CjsxpxVC4OHAIlEvtF9/5O5CGSGWxA61klLYJsQu9ezhGj4p8bGdicA6CF0F6ph9/rhJ4wIWDwU
+	IaTEIEPbx1vyo7eLQIVWIw/60LMLLsroDZrsFXQZxmTGQqQZaEI8lZ1Rwhxo+/OJnjNFA4ty0SR
+	HtVe4Cjvlw4VcHEm2Ty9bRjgsRwVZS073sPd0rPW9vdEdkxhxkStwXqBaXEX1t3zvdlwfgsII5h
+	WHL2ky6PC25Xh4p7CEZla5i8soUAkvfzKdxlqAbgJ75Qdt9TfL/oiUSq/waKEL0/t8CKa2unMRx
+	DHlYxaoII/ycoD/M6i9PPxXJqI6kAL4BTApVDGk3cu8mrUDW+e9956JNs1yGZ36BmYObCgS9ir8
+	vXC8xX5Abu6EpoujDhsyBFpoaMQ1WNo7dPugCB67BzIsnbgj6e53ztqPPr/jma48+NBt2kpMpUF
+	uu+1ynNDjIOuWrBUt
+X-Received: by 2002:a05:6000:40c8:b0:48f:bba5:732e with SMTP id ffacd0b85a97d-4e33e59fec6mr4056178f8f.57.1796991213696;
+        Fri, 11 Dec 2026 04:13:33 -0800 (PST)
+Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342534683sm5085606f8f.41.2026.12.11.04.13.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:13:33 -0800 (PST)
+Message-ID: <6b1be8ed.23c15edd.233329.75c6@mx.google.com>
+X-Google-Original-Message-ID: <axvo6exfKS-ynXb_@Ansuel-XPS.>
+Date: Fri, 11 Dec 2026 13:13:29 +0100
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: phylink: make PCS phylink instance access RCU
+ protected
+References: <20261210125914.1112762-1-ansuelsmth@gmail.com>
+ <84357f84-b76d-413e-99ab-da8a01ea472f@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,65 +105,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fdoz25nqsyzhsf3x"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179689551278.3307.15844000800617188314@kernel.org>
+In-Reply-To: <84357f84-b76d-413e-99ab-da8a01ea472f@bootlin.com>
 
+On Fri, Dec 11, 2026 at 11:35:34AM +0100, Maxime Chevallier wrote:
+> Hi Christian,
+> 
+> On 12/10/26 13:59, Christian Marangi wrote:
+> > In the context of phylink_pcs_change(), phylink instance is dereferenced
+> > from the pcs pointer present in the phylink_pcs struct.
+> > 
+> > There is currently a fragility where this pcs pointer is never set NULL in
+> > phylink_destroy() and would reference invalid memory after phylink instance
+> > is freed.
+> > 
+> > In this scenario, if a PCS driver calls phylink_pcs_change(), invalid
+> > memory can be dereferenced and phylink_link_changed() is called on freed
+> > memory.
+> > 
+> > To address this, make the phylink pointer saved in phylink_pcs struct RCU
+> > protected and access it under an RCU read lock. Use rcu_assign_pointer()
+> > to update the pointer in phylink_major_config().
+> > 
+> > Also correctly reset the phylink instance pointer on phylink_destroy() and
+> > synchronize RCU to wait for any in-flight phylink_pcs_change() calls,
+> > even if phylink_major_config() already cleared the association.
+> > 
+> > Conditional RCU synchronize logic is used to handle case where a PCS is
+> > not used by tracking the RCU state for the phylink instance.
+> > 
+> > Fixes: 24699cc1ff3e ("net: phylink: add support for PCS link change notifications")
+> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> 
+> Can we ever hit this without your ongoing PCS work though ?
+> 
+> This should be net-next I feel.
+> 
 
---fdoz25nqsyzhsf3x
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
- the CAN tests
-MIME-Version: 1.0
+Hi Maxime,
 
-On 10.12.2026 09:38:32, netdev-bot+sinfo@kernel.org wrote:
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
+actually it's totally possible with very bad PCS implementation.
 
-Patches 1...9 add CAN J1939 self tests, that are no fixes.
+If the PCS change is called with an interrupt and the interrupt is not
+synced or disabled before calling phylink_destroy then you will face this
+problem.
 
-Patch 13 is a fix, problem has not been reported by a user, but found by
-LLM.
+There is a timeframe where a kernel panic (NULL dereference) can happen.
 
-Patches 10...12, 14...33 improve the CAN protocols, refer to their patch
-description for details.
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---fdoz25nqsyzhsf3x
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxvo4QAKCRDMOmT6rpmt
-0o4WAQCRvS+QsW7GVlb8rcUihPm6Rw1iW6/KfoGdyoiv0NvrIAD+N0pdgzQBb2oc
-4N0JWLe+PTdiz6lNgHCI4dp/TK41yQo=
-=oQ/C
------END PGP SIGNATURE-----
-
---fdoz25nqsyzhsf3x--
+-- 
+	Ansuel
