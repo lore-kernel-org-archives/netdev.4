@@ -1,59 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954894;
-	b=FDEy8aXG+G3wfDx78ZNapKYPLhwz+ndl5bWCnLoteZAYcxkbaf1gaLu7RNIXn484iZrC
-	 3OoHaPwx9opHFB8e3UXxNlkrZlp/FdAnyJDCY1iAguQWd6ndvatMHNqcb5U1eZ1fpnkhD
-	 eiTzZRE0J9lssZOlvTOY8pa6vD2e8E9GRX8W0q8P5DJtYrgD2cbMs1xIa9UShHLlfWrHs
-	 X1Y6xelrOvS80sLM4c/q3NVlB/PuJ9mllOZn+MINEz3iQgMtpeVpPwIZ+n1hz0fpZGw9C
-	 JQzEfCS5saCO4s3OB8NNeFfBk1doUofxNb8n27YmmJ2nTReiTKG5qJnqW17UgeYBcyg==
+	t=1796955338;
+	b=0KbByANeJ6myICnyxabdrlGIF20CxhuFxxJO60o6QvURpYf/GD4xcnioVyPwMD3dn0Hc
+	 2NwkTz6do+Zzb2YdswxUAZcVXN0bjRxFoO3gbQVvNavv7ek1u6xcx4mbqZhSmft5HTEmv
+	 WPloF1xsslC2rp8cKU2GoFzH0WVnsi37GCE+BGxCUPKlcq52mPbkGWuWgKiYBg7tArpB3
+	 a9WJx2WKOgpBflWnelNpMxTE6tkGRxS5XuozuRVWbANX2PvDvOSgy0n+X/4KqSB1mFWUQ
+	 WwQj2lN5us+mBa6nRN0RXjlkxJbxgJNCcoq9d0OiLPX91vLE9wBdiGDjd+oOH5A2oOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954894;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HA/sgn1qeyyiPhHAPXjYbkch/xnGFyyEAririsWWdBQ=;
-	b=Mw7iw2N0UKBjwo76iA3bt55hmxX6fvPvGoYtWRbmFFontgJSo3UJTGCSejHpmyYzxfgI
-	 KSlsBiUjk8Urs+rtmmkKBynax90FQaiYpFqlTBECCWBkf35oobviMpTE2ei/cFozexNEk
-	 JIg/7ySyoNdSHTAW32riCkWtkdHeTrwg+GrbzaRk0+xbTXawxzc3yXkrvLYLmotMyGDPi
-	 qkI/zPxno0ut23kZsnSlMYsfBBkYf85GwR0mgdpd+zTAFj+qeV9G57GbH0di0p33klDtA
-	 psfdEbb0iXqpKXbs3wv/ILiK7V7+XA1GiNkaw9GIePqB33H/OIb0y0Pbc6X9tn4Nfiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955338;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=zE0peQLKUcg4nmoAJ1DQ9TtmnY7MuLNMedXHncca0mE=;
+	b=ntw7b7ezBJIq1kU0hm/Uw8Jj0rfQ0cK2Yw6QA/RpzM67+KhsqD5bUHJvlQIZXxN1XoYT
+	 wkR+Q2v+P3QGCCjV6OGH5Y8dz/2wWcVjCI80xfzBgOqpdYAPEHGlaETrApdC7lhLB2j4O
+	 xN6UkVQGhGAMvbktJzIn5/cJpU4u3E9bVN9wgs+U/pGYzd4smjEAHSA3I8HEwQxXQZzN6
+	 matIE06OhmQz5H4zZptNcNz4WBShI7eJeUF1HyvKxnDX2wVLEK55m+p0upewwjc8jfmIk
+	 z5yCV4OtWVP88pAFNALzB8L+D1h4FfiUphVIMu5lIJO1mIP2gbzq42AZvCjuh99lP5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6WIuNWt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=C3lwrGwk;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7A7606A327
-	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60108606A31A
+	for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 02:15:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60108606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6WIuNWt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E0C1F0092B;
-	Fri, 11 Dec 2026 02:08:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796954894;
-	bh=HA/sgn1qeyyiPhHAPXjYbkch/xnGFyyEAririsWWdBQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e6WIuNWtAm+YBenCFaGaLhsPS2ezk0kP3f8P0m9Kg2qT6JNNWpp2zemclVDcTkahv
-	 vgrA0k33XNWFsrpAuRT7YiZhufDZKBFaWydUNPSM3Qnm1KCpLTZUavB6+Feyah6J5B
-	 +oHwM0LD9Io4B9tbuTpHIqdhcWlU0gOEb+4N2yjmgVe2yPc31qLNbQFjxPMNS+5dpz
-	 VA0KMIag8HYLpOwYL1oWIu7kqPI4NJWSZ4wJbj8QiN9qVg5thV5WyjDMMjOxl0kr3T
-	 NSCa3YJfld2DBSRhBTcO0Iv9P+VtuRsFddSx2YKQY9C2Kc6QJ0nwbtMzKvm/xJMkOw
-	 PUbCSlqIMlO/w==
-Subject: Re: [PATCH net] ipv6: ioam6: skip inline insertion when the payload
- would not fit
-From: netdev-bot+sashiko@kernel.org
-To: sashal@kernel.org
-Cc: justin.iurman@gmail.com, netdev@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, alice.kernel@fastmail.im
-Date: Fri, 11 Dec 2026 02:08:12 +0000
-Message-ID: <179695489287.3148.1830049818507480628@kernel.org>
-In-Reply-To: <20261209020744.3733546-1-sashal@kernel.org>
-References: <20261209020744.3733546-1-sashal@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=C3lwrGwk
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jltTL65WGzKpH8;
+	Fri, 11 Dec 2026 03:15:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796955334;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zE0peQLKUcg4nmoAJ1DQ9TtmnY7MuLNMedXHncca0mE=;
+	b=C3lwrGwklFfhhhqbHNf55C0jJl/bd64JWVVobnBoTnZHERKmfEjKIA8718fmPNX5+frAT8
+	iuR0YECX3siEim68HsiMl7k69Wy6vhXPfHak7YJKj3qNVqIpsWXptXtQpeszZevorbEB93
+	D2JT7QK8neVcfUyiUy8LPAuckTsyzzWulgnBj9FXwBT4hxLV6LctjT7V5k9cJYmQZV7ze0
+	1ubYNHo5HDzp2FTdBgsWv0GxgjFTORX7df+rY9JxdlQkpsbB1YCg5TI2t7Q29HFPhDd1wv
+	FV1GxdWxvHKCZKCeSsSQHDUv+WkFjBJS3j/cPoFaZuW/3bic0xxEQoyyUNUxSA==
+Date: Fri, 11 Dec 2026 10:15:33 +0800 (CST)
+From: Ming Qing <a0yami@mailbox.org>
+To: netdev-bot+sinfo@kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org, alex.aring@gmail.com,
+	netdev@vger.kernel.org
+Message-ID: <712534027.533789.1796955333727@app.mailbox.org>
+In-Reply-To: <179691320095.3307.15440964778056918889@kernel.org>
+References: <20261210142959.254926-1-a0yami@mailbox.org>
+ <179691320095.3307.15440964778056918889@kernel.org>
+Subject: Re: [PATCH net] ipv6: rpl: fix stale IP6CB offsets after in-place
+ SRH rebase
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,113 +74,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-ID: 3857b23d39799a2b145
+X-MBO-RS-META: q6dweq8zrmtiuejz65jibwojjo5r6y3q
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> On 12/10/2026 10:33 PM CST netdev-bot+sinfo@kernel.org wrote:
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] To avoid the 16-bit payload_len wrap, the new check in
-  ioam6_output() (net/ipv6/ioam6_iptunnel.c, do_inline label) stops IOAM…
-
---
-
-ipv6: ioam6: skip inline insertion when the payload would not fit
-
-This patch makes ioam6_output() skip inline IOAM insertion when the
-resulting IPv6 payload length would be larger than IPV6_MAXPLEN. The goal
-is to stop the 16-bit payload_len store in ioam6_do_inline() from wrapping
-on BIG TCP packets, which no longer start with a Hop-by-Hop jumbo header.
-
-> diff --git a/net/ipv6/ioam6_iptunnel.c b/net/ipv6/ioam6_iptunnel.c
-> index e8be0d922f746..9363c3e86cb01 100644
-> --- a/net/ipv6/ioam6_iptunnel.c
-> +++ b/net/ipv6/ioam6_iptunnel.c
-> @@ -375,8 +375,12 @@ static int ioam6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
->  	switch (ilwt->mode) {
->  	case IOAM6_IPTUNNEL_MODE_INLINE:
->  do_inline:
-> -		/* Direct insertion - if there is no Hop-by-Hop yet */
-> -		if (ipv6_hdr(skb)->nexthdr == NEXTHDR_HOP)
-> +		/* Direct insertion - if there is no Hop-by-Hop yet and the
-> +		 * payload length still fits in the IPv6 header
-> +		 */
-> +		if (ipv6_hdr(skb)->nexthdr == NEXTHDR_HOP ||
-> +		    skb->len - sizeof(struct ipv6hdr) +
-> +		    ipv6_optlen(&ilwt->tuninfo.eh) > IPV6_MAXPLEN)
->  			goto out;
-
-[Severity: Medium]
-
-Does this turn off IOAM inline instrumentation for every BIG TCP aggregate
-over 64K? On a host with BIG TCP enabled, most bulk TCP data would now
-leave without IOAM. This applies to inline mode, and to auto mode for
-locally generated packets.
-
-Right now IOAM does get inserted into these packets. That works whenever
-software GSO segments them, because ipv6_gso_segment() rewrites
-payload_len for each segment.
-
-The tree already has a helper for lengths above IPV6_MAXPLEN:
-
-include/linux/ipv6.h:ipv6_set_payload_len() {
-	ip6->payload_len = len <= IPV6_MAXPLEN ? htons(len) : 0;
-}
-
-The receive side already handles payload_len == 0 for GSO TCP skbs:
-
-include/linux/ipv6.h:ipv6_payload_len() {
-	...
-	return (len || !skb_is_gso(skb) || !skb_is_gso_tcp(skb)) ?
-		len :
-		skb->len - skb_network_offset(skb) - sizeof(struct ipv6hdr);
-}
-
-ip6_rcv_core() gets pkt_len from ipv6_payload_len(). A receiver across
-veth would therefore trim such a packet to the correct length.
-
-calipso_skbuff_setattr() had the same problem: it inserts a Hop-by-Hop
-header into a packet that may be BIG TCP. Commit 8070ed578b6b ("calipso:
-keep BIG TCP payload_len in calipso_skbuff_setattr()") fixed that with the
-helper instead of skipping the packet:
-
-net/ipv6/calipso.c:calipso_skbuff_setattr() {
-	...
-		/* 0 above IPV6_MAXPLEN (BIG TCP), the real length otherwise */
-		ipv6_set_payload_len(ip6_hdr, skb->len - sizeof(*ip6_hdr));
-	...
-}
-
-Could ioam6_do_inline() use ipv6_set_payload_len() for GSO TCP skbs in
-place of the raw store below?
-
-net/ipv6/ioam6_iptunnel.c:ioam6_do_inline() {
-	...
-	hdr->payload_len = cpu_to_be16(skb->len - sizeof(*hdr));
-	...
-}
-
-The skip would then only be needed when a payload_len of 0 can't be read
-back, i.e. non-GSO skbs or non-TCP GSO skbs pushed past 64K.
-
-Also, pkt_cnt is incremented before this check. Would the skipped packets
-also skew the configured k/n insertion rate?
-
-The commit message describes the change as:
-
-  "Skip inline insertion when the resulting payload would not fit in
-  payload_len, the same way we skip packets that already have a
-  Hop-by-Hop header."
-
-It doesn't say that packets which carry IOAM today will stop carrying it,
-or why ipv6_set_payload_len() wasn't used. Since this is tagged for
-stable, could the message mention the lost coverage?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209020744.3733546-1-sashal%40kernel.org
+This was found by AI-assisted source code inspection (Claude), during
+a targeted audit of the IPv6 RPL SRH receive path.
