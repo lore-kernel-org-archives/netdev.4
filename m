@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093047;
-	b=NlDH/PEgewB5PFBEfKtu3tq/nG/NRpkpNjGdynK1HWwSKOQLXN4u6e8jz3Y0jGQM3YbJ
-	 AmhQ+YxTEvsNFCqm79uDVFgtf/fB/mLZ5HZtmifZO1yxqiTU2VMIyktF80oPl5dGQaGM8
-	 fl8wQm9lClkYvfnVP398yn5hMHGEAM6irmvN4uMlZLfpwunjBHSO7MwbTD/V3Rd9TJEmS
-	 tVq+Ag95OKhD54e6CuCeRlg9smg1wxqxUU8N3cEv6KnPmGMesOlCfQiiXpOxUiEDeVM9I
-	 fWgAcx4LjFDQH12BhFRemq/5tqemnrrAKF6NljXIzpNsW4JiCWRGMhsJYnpVa/Q3X6w==
+	t=1797093409;
+	b=qgewFlZM0TQMJPRcVtdti0jhHbnA3rPw1vp5MyMca0vDulCFQh9nAlF0nDoxHp1BYeEf
+	 dooW2gwB9cvlZC1Irjnadq1+YpvLuZEEEaRBeGBJPUvgom8Ec59/Qw/sd2yYZzONidqAA
+	 04OfK3ZNZRBtm8BEchR5CJ0hWohYF0EfyMbVu+vpBPKNYE8TXBpiW+p/ekRu8D4u9M6Vs
+	 QAr8XOKIuHVpGW7OXMEQr73AffYxLmxLjcPuppK6vMbXs8B8W2G589mtgolRMavrrxpWT
+	 JxQ8tZal1CkPpVfvnj5EeSpLPozLabclDJWauvm6MpJV7bVnT6mvgZTw3aLEQxoEuzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XIOZLaLCDQfLXAOoI1+4/ZVCoi0B0zW+BHEyeqrodfg=;
-	b=1LYiEeF4//6ZTnDhaMUKrlgWYSD3RLnIm+wdtK1aHzxETCbTDIYAcGZVbsCgiYv4Dy7h
-	 xWQdRGm0r7ZiYyxPS6/yjBygiamH3ooDQJHHClZ3Rxq7ykhZl5mpEsM2mPa6KU5donOny
-	 +c2DMO1vPGpQL1cnPYi7IxsbLsxVHOJi3vuvGS4wOnTDh7Mp07KaeuuCjW/cIn5am+405
-	 5HQb/zqDcr+9igzl31bO+/cn3F7CDv8TYEKhSwnQxW7pJFhyyz89hVe3Ef8PdCVAwt5fc
-	 LHoE8HZJW3u1+qd4lHm5BjZ7kM93liN4+bF4kiaQoXBG2WpPshC7jdf5p/fvw93Ey1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093409;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=AoqjRln6+UX9YNpRyLI1DDlZ2hhDamZlGs+JXEq2w1M=;
+	b=HRendsesf3RsGRwOEAcGy3Mx0W9Ms4lf/ZcUQjNk4gEkBrOT0ehbT/CMEfEZMWKSz2We
+	 4uId48cyMhfCTQL50UoN4pWPCikn5m0LuafoMpjxgNHwLE89aop+5Xr0EQ3sPxJ9CzRnq
+	 w2EljxSCPN54EAI/TVjlcqmmWT1NnZG440YZZI2BirRY5AiupMId5YkAKThV/q8iMSNM1
+	 /iB8G3SbPxoMZ6ScdpIb7v0/eG91ln47LwPcmcsDjtIE5IoA9rdecbz41A/ZyEt6Gkx57
+	 lzB0SQwLZFQdJSmH9qtPdxXWYoyQJ65UndFpAPsJUR+Df4jLutCD1racQaB3jmaD86g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ciVUCh7C;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=o94oH4e6;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1A6606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 16:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7B7606A325;
+	Sat, 12 Dec 2026 16:36:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7B7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ciVUCh7C
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55e785b41fso170538666b.2
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 08:30:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797093045; x=1797697845; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XIOZLaLCDQfLXAOoI1+4/ZVCoi0B0zW+BHEyeqrodfg=;
-        b=ciVUCh7CknfDUz1TjPdZCREtB1TMJ5fsmlihieRUaLzxKzKZgpa4ZEjxWW9LpodX2H
-         11HOO98yMhcza/311GfNmb1mqNLESqOL9l4UFeDkhMUMBvYm5c6JBQKQKICGPrV85Vqf
-         U0uK0VU7/Z2JenUQi1ZXJSpb5nIWNKRzyS3qw67GOjtyqTxNKtInzixDSyqxvkeByZJF
-         9LEBIuhpJ1et7kD5NoHYrAhT/k0MdRm7sb80Elb05WdFVD3FTH/wv6dWcLSZPBlxoM+Q
-         bdghNCIr+LnKMdmkQJriyyBZOOWj4UjdDrFfhn+caeR7JHbZPhDHJauYc1b1s061SNR+
-         STxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093045; x=1797697845;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XIOZLaLCDQfLXAOoI1+4/ZVCoi0B0zW+BHEyeqrodfg=;
-        b=iXIrWNiYlqkvskg9YikHz/mUiJLqeeD9YlpOvytFF7G5AKDSe9wY15uISRwZuMJ93f
-         XcWpWlWerDJEMwJBwPNoqnoZsKVBxcFqZf/0UPM7kB1NggW9dWWMgDi80tjthAijNIRk
-         VKGjVl8VAuXLWmDer9SUR7QNxU+ic5DX77C5PRLsTX8CRWS85R9nxUsR2yNUPWUhOg6T
-         uRBoetfxCZ/9sNIu0ywyxrmmozdTs1XqptifubOCU7BzhhxzwelCJmFQa0rlLJnmmhZ/
-         0zXwGx+TQzEfIle1l3gAf+PF0FCbk9836TYvB3hNjENkBbJsofacLVWkz9O248iAXLBU
-         Vlmw==
-X-Forwarded-Encrypted: i=1; AL+hErFFauniTbG2HYeDWFkyLbtDmCDudJ9QNPwh/K3mv/63v384Dd5dwH4fmGZr+bF5qNHnfhx1C9U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7hAjv4eKTY/Rdlj0O6FIn6kXtMBZcKKJy66GlruQOJwoO88CU
-	vKRQtzM4srbc25wg+06ODj0AMO1XDEPK5aMeLPjL3QgwK67n1dQ3Q5YEu9ONzXp2ng==
-X-Gm-Gg: AZFdTZfnngikX0h0MTid0uzVxx2GaioRxOgmJAPmTeXt3hMYK5FtTdZSnfkl1fxT474
-	LOPeFYVcfJK7T/fMdIUhDt9vp+A79mwfufQ4toBfzsw2HgG9yOMFw07h4yyPaFevTrWObH4tc1e
-	M+dqULcijDeoPZ/wunppPJn/Jq7pg66ZktBBZ4ZIPjLBoQzwtVY5jxsRui6+QSje0wzSWZGNYTB
-	Rlebg0sSe329qF/3v3DJdrG9Kp2ugn3MV0hPAHIayp3d2sq907FNYxhA5jAnksN3PJ+CcW5EdfR
-	LC/FynvAC/Maqn4E0S3JycFy6tsMf9xGOOosUUrHQKBs5zbS+AQbwNWZf82KHAbZ4nM+Ejwo1Qg
-	A0H1T6K4l2He4blPCL2l8CxiBETZVzftm5gjjPXnqZRwJNlKgrgNDUiHbA8t1tTxb4Scx6PVHs4
-	aXmlnsR8nVQlVS+igVD895fXCzKqpttfVKQVsuHK5EO30pRzgkY2Ei/1v+fjFSzRvcBLjC7ZxLH
-	ulCQEuIKOfBAbJgXmTjtZpt0+2v+ybSAPdqp9gU/mi2eM/8IfOoajtU24cRDC0/CkvgAoARXf4G
-	4tK0QA6oxloLzEKOq0Yemp7un3AmkaDyzr8zQz9ulHUNKYcKXZLcNpIKr2EMa1N0O3B1ARi5M7U
-	x/zGWnqRRblk+5NmB6Y36qlPGJ8f4wDliL3SirYiEloO68rqfPf8gx37+DW0CRI/zm6HWfZgFwF
-	2VEj4WH/KzodGaRqxbIFQYW0DeX6PkWSXc4EAH4zV8neW5orqKtDoUCSckkvt7oV7yO+2fR8Ob6
-	F90QcCfvbOrriKOsgAD15DzWD2CJ0qisOgfis+9kONJ08fYhbbodT/juUWDq3jjY9Ixbtx4aoqT
-	YlGDQEKRvIM=
-X-Received: by 2002:a17:906:7308:b0:c55:9141:f083 with SMTP id a640c23a62f3a-c55edb2adf2mr128566566b.29.1797093045239;
-        Sat, 12 Dec 2026 08:30:45 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d09509d0sm203696966b.22.2026.12.12.08.30.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:30:44 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	cratiu@nvidia.com,
-	ilant@mellanox.com,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev
-Subject: Re: [PATCH ipsec] xfrm: set the inner transport header in BEET mode
-Date: Sat, 12 Dec 2026 17:30:43 +0100
-Message-ID: <20261212163043.3651261-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179678566882.3148.4137738007858492267@kernel.org>
-References: <20261206230503.627379-1-julius@bairaktaris.de> <179678566882.3148.4137738007858492267@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=o94oH4e6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=AoqjRln6+UX9YNpRyLI1DDlZ2hhDamZlGs+JXEq2w1M=; b=o94oH4e6VC6FDVh6fJGEDyVAP8
+	Kk9Ba3ssyAS+PbAV+/vcuDceQ/6o6Rt2n+TFkda0rEyocxfi9aTvKxi8Wo1bfwT/jtO46QeGRmTQC
+	6j0HXUrJJveTKl9bViLDFEOPCGwdqJZgYqR3G5Q3zQI5F4ep6Y4lrgLeBoQZd8TCk/NQ=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcQ5O-004nyO-AW; Sat, 12 Dec 2026 17:36:38 +0100
+Date: Sat, 12 Dec 2026 17:36:38 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
+	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
+	tariqt@nvidia.com, mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+Message-ID: <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+ <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,31 +66,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
 
-On Wed, 09 Dec 2026 03:07:48 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Does skb_transport_offset() always point at the TCP header here?
+>   the log mentions                               commits
+>   ---------------------------------------------  -------
+>   use after free, out of bounds, double free        ~185
+>   NULL pointer or another oops                      ~190
+>   lockup or deadlock                                 ~45
+>   all fixes                                         2136
 
-No, a forwarded IPv6 packet with a Destination Options header has it
-at that header. That is not specific to BEET: the non-encapsulated
-branch of qdisc_pkt_len_segs_init() reads skb_transport_offset() too.
-A QEMU guest forwarding TCP with an 8-byte Destination Options header
-between two veth pairs, with no xfrm state at all, drops 237 GSO
-packets as SKB_DROP_REASON_SKB_BAD_GSO on the router's egress.
+That is a good start, but please dig deeper. Are these in the packet
+path, which is what you currently support.
 
-> Would an offset that always points at L4 work better here? For example,
-> skb_checksum_start_offset() for CHECKSUM_PARTIAL GSO skbs, or the offset
-> past the extension headers.
+> > How do you plan to control the medium? Are you going to add a BPF
+> > binding to phylink?
+> 
+> Not in this series. igb and mlx5_core don't use phylink.
+> mlx5: the firmware owns the port. service() reads PTYS and calls
+> bpf_nic_set_link(nic, up, speed).
+> 
+> bpf_nic struct-ops can be extended for a card with an external PHY.
+> It just wasn't necessary so far.
+> I suspect phylink, phylib and sfp will stay in C.
+> bpf_nic will interface to them.
 
-In BEET alone it would leave tunnel mode and plain forwarding with the
-same misread. This patch gives BEET the offset that transport and
-tunnel mode already save; the extension header case belongs where the
-forwarded IPv6 transport header is set or read.
+Without statistics about the bugs, you cannot say you are addressing
+the problem areas. I also don't have statistics, but i do review a
+number of bug fixes, and my gut tells me, they are not in the packet
+path, but everything else.
 
-v2, now for ipsec-next, names 7fb4c1967011 in the message:
-https://lore.kernel.org/all/cover.1797092914.git.julius@bairaktaris.de/
+I do expect phylink to stay in C, but can you provide a good interface
+to it which reduces the number of bugs in the glue code?
 
-pw-bot: cr
+What about the NIC statistics via ethtool? Are there bugs in that
+code? Can your solution avoid them? And the other ethtool calls.
 
-Julius
+> > Driver writers always get flow control wrong. The bugs don't cause
+> > crashes, the hardware just does not work as expected, the wrong
+> > packets get dropped on overflow conditions. How will BPF help with
+> > that?
+> 
+> If you're talking about fw bugs, then bpf_nic doesn't help, of course,
+
+No, ksetting_set, set_pauseparam. The MAC driver needs to implement
+these cases. And in general, those MAC which use firmware are more
+likely to get it wrong than those which have Linux driving the
+hardware.
+
+Also, most MACs don't actually use firmware to drive the hardware,
+Linux does. You happened to pick two which do, but that is not a
+representative set. Maybe get a LAN78xxx based USB-Ethernet dongle,
+and something using stmmac. That will give you a wider range of
+hardware, and allow you to explore areas of a MAC driver your current
+hardware does not have. You can then decide if bpf_nic is really
+addressing the areas of a MAC driver which cause bugs, or the problems
+are elsewhere.
+
+	Andrew
