@@ -1,87 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033906;
-	b=BRefoW5nV3lJ6cf/Zb1+Z5en9eEJzw58FvK14/EloRlwgOgvu3CJsN0VschbOjffdews
-	 5NPEHh+NX2aL0KdJGkTfSbvVpfH1Q3K5d0q4RwJdadTTSnFfrHxJfD6MJVmPL25yqSmUj
-	 B0fTuNcK6Vlc/vyFf75GwpAtA8QpMp3YvR5oARAzK7M0Jv+5oMRUDwSK9fP8O5VcTNrXd
-	 wME3tVI7zsmO/hqADHtr2q6onboeycpIyD6MSqWsd1QLy0fkDnuiuZihCkzx46jNV/qFb
-	 1y0eNbVxPi+6tYuAHeHAc2S0+yF/EHU/glUTgVvQ5DsTM+AtFICI2O9MtSMwTmqxiew==
+	t=1797034109;
+	b=cg0QIQ1r3hLVHagbHP6hiV1JC3OuqbyrzeCcDqCBVdUZ1amkNzC4Q4bA12U1hnKE02gt
+	 05NPDVh6jKciNcqlVE/DrJlPQyBOB/8P4evPb/1PgEnj0dlodcsU6vBM4S7UfxLVYP96i
+	 R7CplogiPWYrsEcKgyg5Vz5hqs1+OXFtLs8e3UstUlb3BbmrREPruV3QAdAPhMSNXAlpJ
+	 Qsrw7EnOGbU1uGiz8JbWSDvD4cLYiXoIweWsizsMn5pVQiTdSjhNiAF7j0DfNp3BFNtsO
+	 kWZDVHwSKIAB/Sn5GIatGc8MerfXdOCkb8urY2lKb+3TW4jHeP2CHyp4m+fLcGBFO+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033906;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=gl1zGRNXt6H6wGwCTAs89m2lAU/YmEqXiEITVFClWBA=;
-	b=kHJvvL+6Clq9AuvDA+T0A0i0qJwMgraw+hpfda8kmE6X0anm0rEXDDLLkCE9ehyFF3ha
-	 1Di7Vp/viIFjD85WqrrfbwgZuj38EO4ci93ZSHLkbRP+pSsPrX9n5KzEPo+0jN9Ha4730
-	 j2Tzg8uyrie2prWlLh4SSI6ptvBigIVjPyjfmm82erRWtj8QZlkd/H9VBR3+LXyVtL9yM
-	 U2vjAgMhoOglFlztveopiXCu6HjtVjtgJUxFZvnO/WaFUXWMO5UJW2fBWspu7TfHT74wu
-	 zO1J6XJ/qItB4mkQU2Ll1QgIAT6YbI3drlniEq4qJnoYhtztBu4CFWXbCEOrWNUZVKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034109;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=4vlar+lhtAWJZdVm6MvRgA8XHL8Wi3s7fMbTBlvYkTU=;
+	b=NFHTqbWsxeOEsfb9mLVu9oHxLMz240AxVTIAMvYnpnaaMhTztMh3QVwFxH0kZ76Mr/Jg
+	 rPPGXaG9/TsiNbi9I/CU0iitX9C7y8YwO+MyoCSQxTr7V+l02yOKpgbsPIffjHx6Myfse
+	 81OG6vXKyAs9IQ53MSbNPQ5ZE/X5PEEFj+4fNjta0c+lJCyYaH2puLXVYVIzGausjgE13
+	 0rN5iBIoB+4ebxrZW3u8DFzw9hqlePAdVwe8Hc6lOHOBleD6yjgHjUxDEAxzX0TMLndy7
+	 iNWksZiXjol7DmSqv2TeP8/cvGrkUuPnlI2Bde88dGNZy410/mfJpKL0pDx6h43xnuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=eqFdzZp2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sjyCxIrQ;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CE7606A31A;
-	Sat, 12 Dec 2026 00:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CE7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDDF606A31A;
+	Sat, 12 Dec 2026 00:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=eqFdzZp2
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BC04HBY3005194;
-	Fri, 11 Dec 2026 16:04:53 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=gl1zGRNXt6H
-	6wGwCTAs89m2lAU/YmEqXiEITVFClWBA=; b=eqFdzZp2Mj9KPMl0oW9vyNwEqlx
-	9h6O+C0shSrz4cVR+nADcYOi5vxfu+a/hpvm5GhJ/OqWHEkcQIC6YtqtftqMTR5r
-	DnCaDwjrVAZBXaQ5hJsrI//JNNCyjRIeSh4MVHF86I2uSR4flhZ/M5SDrIzuYwbJ
-	a4ePM0qBlEBNUWgrlVv6VxZ+8bkYS1RvV8eXnw+kaVwGAtArrmrODvvJ5qZgHirK
-	AWbSrbv5lYhlS9JCjiEmkL6NpEX8C4g4dkhAOBRok74yYHoW6wpoE3QesndLtskG
-	oYkA7ycEmyApebqFE6jSRJpLNXBzPPCFKXNW+a/M07POJZnAvfOfL2fsLNQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jgn9v2j7f-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Fri, 11 Dec 2026 16:04:53 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Sat, 12 Dec
- 2026 00:04:51 +0000
-Date: Fri, 11 Dec 2026 16:04:46 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <thamrinjonathan@gmail.com>
-CC: Stefan Hajnoczi <stefanha@redhat.com>,
-        Stefano Garzarella
-	<sgarzare@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?=
-	<eperezma@redhat.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        "David S.
- Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>, <virtualization@lists.linux.dev>,
-        <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <stable@vger.kernel.org>
-Subject: Re: [PATCH net] vsock/virtio: =?utf-8?Q?ac?=
- =?utf-8?Q?count_TX_skbs_to_the_sender=E2=80=99s?= memcg
-Message-ID: <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
-References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sjyCxIrQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=4vlar+lhtAWJZdVm6MvRgA8XHL8Wi3s7fMbTBlvYkTU=; b=sjyCxIrQPwPvMm+FScKBXowHEm
+	ldRXmi/qVA8WIXOq5kU0ymR4eLEKCubH/pFumOO6LTq5VdAS3HWrJua7gfOaYzfny9bCH51OXOYne
+	WT2rM6OV6Q3n/NDq1L/5cZoEzjek+3Ej9YODWHzlGh5Z50UunZAvm3yMMveQUfCJjCXI=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcAf3-004hPq-EK; Sat, 12 Dec 2026 01:08:25 +0100
+Date: Sat, 12 Dec 2026 01:08:25 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Alice Mikityanska <alice.kernel@fastmail.im>, bpf@vger.kernel.org,
+	Tariq Toukan <tariqt@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+	dtatulea@nvidia.com, noren@nvidia.com, netdev@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	torvalds@linux-foundation.org, gregkh@linuxfoundation.org,
+	Jakub Kicinski <kuba@kernel.org>, bhelgaas@google.com,
+	robin.murphy@arm.com, Saeed Mahameed <saeedm@nvidia.com>,
+	leonro@nvidia.com, Mark Bloch <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+Message-ID: <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-12-alexei.starovoitov@gmail.com>
+ <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
+ <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,111 +70,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfXx4bE4Ei4Q6qF
- JpwWpamoALciQ5NL5jyGZsx4E0d73inX3Zdhol+0nEH0Q0AR0pL/7n6JatkH3VPxbrPr9MkBqpf
- yFT8PfpeVe6kLcz1OfqZRdTDn8bL1C8TVG105senvHVTKNXFRQMYglTmF3aGTeOfM24LZkwLRE8
- PcnN2WU/wqg1jmpPXNZGFStRoXIwIlmvurgMzdu1bBEgUcVWj36Zng01b7xTXeqduZjAKn8OE7i
- lTmizut9JgG7kCuWakoU4TAC0EsiBZmLTJmcB8C9aXiTXx3eQ0hV7YTN3JIXJlfS4iYpPlymgOA
- Q56vvhjxG0eZnPNVKYAKtbEwsarp6gxUAQalWblu2mvi9EMlPIsqyhys58OinrmmLiJhqc6oFU7
- aIUI3jyt5OmgKwRndEkM4Zm8jLbfr76vy1dKP1nbbBRzUyLS/6yaG1KrE0sRRPO79KUnVsUJaLc
- s2YA6bEVRtLXX6xKlaw==
-X-Proofpoint-GUID: 25Mnw-HIz03019GxsA4b6TbZrKDDk-vL
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX3cE5B315r2+y
- 9vzEaX6H4GPTepI1Rz+N2JxLqW3m2n6jw+lkIxRU2S5RmxFAMeBwpX0XEpK/MuGG5fynr/VbIuR
- 5vVicEYbN2lqyiG5XN7hxnIyFdg8GGc=
-X-Proofpoint-ORIG-GUID: 25Mnw-HIz03019GxsA4b6TbZrKDDk-vL
-X-Authority-Analysis: v=2.4 cv=Ud7E26SN c=1 sm=1 tr=0 ts=6b1c8fa5 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=5KLPUuaC_9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22
- a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=fKzua9d0XSh6WW0Oo0EA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-11_01,2025-10-01_01
+In-Reply-To: <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
 
-On Fri, Dec 11, 2026 at 04:58:24PM +0700, Jonathan Bastari Thamrin via B4 Relay wrote:
-> From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+On Wed, Dec 09, 2026 at 03:00:39AM +0000, Alexei Starovoitov wrote:
+> On Tue, Dec 08, 2026 at 03:10 AM Alice Mikityanska <alice.kernel@fastmail.im> wrote:
+> > I see that the error handling in this implementation is different from
+> > the mainline driver: instead of tearing down partially open resources
+> > and reverting the "open channels transaction" to the previous set of
+> > channels, this driver just bails out (and then the BPF-NIC
+> > infrastructure resets the NIC?). That's an interesting idea, so...
 > 
-> virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
-> the memory is not accounted to any memory cgroup. A socket's receive
-> buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
-> SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
-> keep sending until the buffer is full. If the receiver never reads, the
-> queued skbs stay in kernel memory which the sender's cgroup never sees,
-> so an unprivileged task can hold far more memory than its memory.max
-> allows.
+> I made it minimal, so the patch series are readable.
+> It can be anything.
 > 
-> Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
-> the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
-> already do. This fix doesn't add a cap so a task without a memcg limit
-> could still queue up to the buffer size per direction.
+> > Ccing more Mellanox folks to open a discussion of pros and cons of each
+> > approach (maybe the simpler one is worth adopting in the classic driver
+> > to reduce the bug surface? maybe the simpler one becomes not viable when
+> > there are more features in the BPF driver?).
 > 
-> This issue was found with the help of Claude Code and confirmed with a
-> reproducer.
-> 
-> Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-> ---
-> This was found with the help of Claude Code while reviewing the vsock
-> buffer size and credit handling, and confirmed with a reproducer on
-> v6.12.121 (KASAN build). The code is unchanged in current net.
-> 
-> Testing on net (7da4f133091d) and v6.12.121 with this patch:
-> - the reproducer is now stopped by the memcg OOM killer at memory.max,
->   and memory.current follows the queued data
-> - tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
->   only prints a G2H transport notice) and 26/26 on v6.12.121, where all
->   26 also pass without the patch
-> - checkpatch.pl --strict and a W=1 build are clean
-> 
-> A reproducer is available. I am sending it to the vsock maintainers
-> privately.
-> 
-> Not covered: skbs allocated by the vhost worker for guest to host
-> traffic, which take a different path.
-> 
-> An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
-> SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
-> could break users who raise vsock buffers for throughput, so I went
-> with accounting, but I can switch if you prefer the cap.
-> ---
->  net/vmw_vsock/virtio_transport_common.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index 1e762a480df49..ab90046a038c7 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
->  	if (!zcopy)
->  		skb_len += payload_len;
->  
-> -	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-> +	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
->  	if (!skb)
->  		return NULL;
->  
-> 
-> ---
-> base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
-> change-id: 20261211-vsock-l2-c062f141cc3e
-> 
-> Best regards,
-> -- 
-> Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+> networking folks for long time has this philosophy that
+> change that fails to apply should cleanly restore the state and keep
+> things working. I recall few debates from the past where some
+> people argued strongly that it's impossible or very hard to do
 
-Makes sense to me... but I wonder if it is totally complete.
+If it is hard to do, why do most new drivers actually do it correctly?
 
-If I understand correctly, this changes at least any skbs outgoing from
-the socket to be charged to the socket user's memcg. It looks like
-received skbs are not though (e.g., vhost_vsock_alloc_skb())?
+What we ask for, is that if you need to allocate new data structures
+in order to change the size of the rings, number of rings etc, is that
+you allocate the new ones first, and only if you success, do you free
+the old ones. That allows you to abort on allocation failure to a
+working system.
 
-If that opens a can of worms, maybe it can be future work. This patch
-looks like a reasonable stop gap to the loopback issue.
+I don't see why a BPF NIC should be any different.
 
-Best,
-Bobby
+	Andrew
