@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091310;
-	b=fOQmd5wowmxwAVH6VfMqLMR++Epm+1x17Ck3xwv5Ht+13/y2KMkA0y97TkFXqLDSjiei
-	 6rWU9ltv34QSepCggzFwjSeZANEQQG08+bx1qQcsJo4vovB0ZyPVdjba67CF2ZkjAx7Re
-	 ClKfC7c4aPU13CWB2SIqT+zbiBMWzueBS6xJriUPH4XsH0Ooe1qSKXT6SEsrcAeaI4Jay
-	 Exr5VF3pkpkyag4Ybp3pZ8J5Un0mWmFnuSjk7e+4Nd9O7RYWxD4DCsDg2o/Vp3VIEavcP
-	 Qa8oPoaYrDidAfl2GfR/4RLt5rjXy5YboBmx8Df+niXmdDd0mavB3g9YsPqiO0ZqgIQ==
+	t=1797091677;
+	b=letlDm15DnF0OLPwdUggM33IXKR4/G3jkceFcOKsMTiGjkfV3UgNuA/TIoaOl4vVR3Ef
+	 ewOjm8ILyiMUTfTC42sWDY08JEB9UJUyUkPM1/7JsC7Up5/RQBhC5gUEqzcs/kCmu6hu9
+	 2zC46RItwyCcwhGDKng9bgGHf4RCbuv/2/sBzAbbVLOaRq8kVLam0hwgtpgsrL356naFq
+	 szB4PwheFqFMfxCAPcJ3eAwkMuVS9zhquzsPMB/v7Kk3eGqnRjvuLo9No0xBJurOkepk3
+	 pMnOmw0z6NewQkLufwOlO8/1NOJLPSrQUgo9JWPuDebP+MoU/KSFyr2z28luYxQML7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091677;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DYnYaXSxnoq1Br/EZA4Bf+Uwfl3eBARLVLYeLP5u2NM=;
-	b=KNIrvBVTzJOkRsWWj+H61g4Homm055g+gET0TITI8GUVbqYHkdzjigi+Hfr3AufV8go+
-	 zlFQ1sqeYqnArbgqcY28qlgYhQ/sCI5CL5JgHh61LLGsNwZOqV9zm6l1g6yzK8YwkT6Yt
-	 r34Mb4dkGWmzw+F5JM7/TbzxPhaAhXup1kwZAcYBXEbhu5oHzcKwIoTt64siceOi0nl0i
-	 0SPz9TutCKUevTNocFWao40ZYw5HpfvINm7GE4pVhv2hB5DNc4+wIm9FRE73agpXlo1Iq
-	 8kcOoFh/C7L4OIUmPEhpxM8litZtLKaKOX2qR6hxrBPWvPWDJsEei7kPbDYUJzzc8cg==
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
+	b=BOBCyEC3Vf1tEZjAgERyhsJkd0vb3L0O66NnDlQkLfvz80Yo/ax2sgtYVnyeOKXiYRkI
+	 goHXYT+UOj2mvmeeMwKBWzinnz/2mlkhg3x4FbkRrdQ8+MOi9t7uxPtZkgYHnvtWO1ytZ
+	 9VDLpLFp+22naylf99SlojXhUa3E/1HVfnqdWm5YFyJcMKX/9j01UVbEvpVB9pxUpofnQ
+	 luhpa1Q9JqneRdoFYfcy8yHTQlt0+mFQQgOLNmpFAvCDOq8BxHfV4vy8QwI52zG256dJG
+	 HC8KKzU7Jb8vLytcpOZSC6GDtTnq0c71BEi/kKJHBoJvDrYusWzWt87Gg31+sHWZQ/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRmAVkWS;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1AB606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 16:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA648606A325;
+	Sat, 12 Dec 2026 16:07:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA648606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRmAVkWS
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1295947f8f.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 08:01:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797091309; x=1797696109; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DYnYaXSxnoq1Br/EZA4Bf+Uwfl3eBARLVLYeLP5u2NM=;
-        b=mRmAVkWSZk4eM5KPK5Zfyvkgzzl1C7xPtixuZyvLY0vtFPfrbd7vldRVndZYaVzgXR
-         Bm8WWGLKgYGcQ6DJFxEJUO6m1tGiA96/8yw4GWrNELSfpIjq/m5Q2L8utc1sAPp419zV
-         G1AY1cWnyMD54QG8Tw1eIljS6aJXG67Zpqu5DZHtQZ16EZyLHXKVCA54swwqVsugSloP
-         6Bz9LR7ogJ9sWkDuyDMpGLyezItuNx/jweriZFKKwI4NzFH7o1ynZ0S4rNbOheodasrn
-         mtGY2hNf0TCxUjtOtgQx57mxCGJY8DKbUri31x2d+YVgn5dptyJ/E09ezO1WrJoHiCev
-         2tmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797091309; x=1797696109;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DYnYaXSxnoq1Br/EZA4Bf+Uwfl3eBARLVLYeLP5u2NM=;
-        b=IqPmD66o8U7bv3sJt9a4DE7YJ0QE3pvBLsQ+MFRrjsG8EDCi2+5cPbR413Te0L1ufT
-         xUcMvyq+jsB3SD/utpovAO6Z4/fqF1woae9tNMgg5wUHo2mqFZXii5VA08dmFGWJTC5g
-         pGn5wgS210HS+orFwmEaa5it4tGM+nPFgbIQbs+OF4HYQTJa/UrBtrAloblEwIzqWQrB
-         3SmA8tiarv9FVSW3J5/YeVZC2TX3MyWzIj3u7rbGtwBdSA8DaWNXaxhQuHPJGbN9NU9G
-         d9MPgL8x2tmFgQGLM0pRn4SIQU3rhIVQkjz9o5IiSrC5dkCotjZWdZ/Z4vyDTi7ESkKy
-         Htaw==
-X-Forwarded-Encrypted: i=1; AL+hErFxVXDOJJRAwbntbXMbDghQrwUPxbYcJahzQrfdh7OMcqmoENNbHPn0K/d71AT6tJ9v0dR/zK0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFBF/i4iyJDSXs514cgV6HTxC6+XmPcEBJID2315pjkd2j8j42
-	64E9Avx1gwcC1A+E1nE7ew7kCA73l5CwFOGMEUOFBlgST1oo+VYA9Jd/
-X-Gm-Gg: AZFdTZeiT9uw8wCi0jKwpvkdUhkPTNzai8k5h2CaKFdMBdtzgeg8DD6S6tXwwD5WFnK
-	AzKR91+r9RY0wuRbQ7mP+mAievz3XWsqie/rjGCDjdeNZzsmCqaQARqJNr2BvTTuwzMugCYmRLe
-	Hxsm/9EC2LFIIaivHxiwnGHBRaZYHTaurTJi3vVCsPfpYrthLeSX6CcZcxl9kWf1uUoh2SUXdoF
-	w7dtRRjTPqi46AbO7wUe5XP7rOdVu7oUORVCmYb01KaK5Bo11YxiZoViDdRcjnNesXud4FFtQ2s
-	YaAov/lwA+9UkZD4UaSASu0iUHL+IufaxLqN1PO1SLHfdkQ2MRWDXPmjMjO5lm5bACnCPQWe8Zh
-	iOgS4tXWFFhKEC+H3yoUkFV2CBw8Itja2rg0QqVht6lpf9+lYFq+jAUGFqBvhR5MjsbKMyAyYeQ
-	1ZsYweUAZvidSU3VyKz6iY4IqO72WwpEBL/n+r1RUNzMOjV+zGYiyKtNbDcfR6Jrf0/EKfLjVY2
-	it0ZnkHf/FAi0diM+cgQjA3x3l7xDyvlj8Zo74EtVwkO1dg2HtWJ5xmpdz350WGNBOYJM+A6vOP
-	5KHR4su0j/wnwnrNGOQZ/FNPT+lvM9JplSHFCyotyT0ZBdpgJtpNEvcVK4mLtrRCnabPPeUzBUg
-	H1/dSHpbNdr4CxbfDcInQqh0bH0SIiaJD5Q==
-X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr2367235f8f.12.1797091308412;
-        Sat, 12 Dec 2026 08:01:48 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e342817050sm13427181f8f.44.2026.12.12.08.01.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:01:47 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
-	netdev@vger.kernel.org
-Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH net v3] net: phylink: make PCS phylink instance access RCU protected
-Date: Sat, 12 Dec 2026 17:01:38 +0100
-Message-ID: <20261212160139.1338441-1-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797091674; x=1797350874;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=J428J+IrdVFeJNeoQy6dpAxY1kdVTCOGf4hRiHtbSKhVJmAPRhyh7xk2M88CmeqK3
+	 R9PzBhkkBS9v8b8Xhygfz6i/X7GfmXacm1dY61F0GY+arn7RDld2a1AC2ctGwuMOBV
+	 PW7AMjF0ftd/NlyIdbPz1eVo1HXkCdeqw4QgulwgNcPrw9e8MxeOt0pBLtdoCQTlZX
+	 wNgvNjyxF4at8YY7UZCpyB6P05NGedv5j0feNZwc+JOdSLTK1R+Hng9CvKbgs+pJFb
+	 dIkBCTvwSkGfDl6bfp8hVk97CE/lAjWcF6Rz0fB/9f+ubc87/EktVI62I9mkLN7bs9
+	 wgBf0Xz4FgcZg==
+Date: Sat, 12 Dec 2026 16:07:42 +0000
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+From: John <therealgraysky@proton.me>
+Cc: Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, SkyLake Huang <SkyLake.Huang@mediatek.com>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: [PATCH net-next] net: phy: mediatek: add LED polarity support for MT7988
+Message-ID: <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
+Feedback-ID: 47473199:user:proton
+X-Pm-Message-ID: caaa4ff79fc4b1d8039db49cd92f237f4026fb6b
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,183 +61,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-In the context of phylink_pcs_change(), phylink instance is dereferenced
-from the pcs pointer present in the phylink_pcs struct.
+From: John Audia <therealgraysky@proton.me>
+The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
+time: LED0 from the bootstrap value of its pin and LED1 from a fixed
+mask. Boards whose LED wiring doesn't match end up with LEDs lit while
+the link is down, e.g. when a strap level is set by a resistor rather
+than by the LED on that pin. The generic DT "active-low" and
+"active-high" properties can't correct this, because the driver has
+no .led_polarity_set and of_phy_led() then fails the PHY probe.
 
-There is currently a fragility where this pcs pointer is never set NULL in
-phylink_destroy() and would reference invalid memory after phylink instance
-is freed.
+Add .led_polarity_set for MT7988. phylib calls it from of_phy_leds()
+after the driver probe, so a DT polarity overrides the probe-time
+value. LEDs without a polarity property are unchanged.
 
-In this scenario, if a PCS driver calls phylink_pcs_change(), invalid
-memory can be dereferenced and phylink_link_changed() is called on freed
-memory.
+On MT7988, MTK_PHY_LED_ON_POLARITY set means active-high. The
+bootstrap code sets it when the strap reads 0, i.e. when the LED pulls
+the pin to GND and must be driven high to light, and the Airoha
+EN8811H uses the same sense. AN7581 uses the opposite sense, so the
+two callbacks are kept separate.
 
-To address this, make the phylink pointer saved in phylink_pcs struct RCU
-protected and access it under an RCU read lock. Use rcu_assign_pointer()
-to update the pointer in phylink_major_config().
-
-Disable resolve work in phylink_destroy() to prevent the PCS association
-from being restored during destruction. Clear the association and
-synchronize RCU to wait for any in-flight phylink_pcs_change() calls.
-
-To avoid introducing an RCU grace period wait for each port during
-multi-port device teardown, also clear the association in phylink_stop()
-and restore it in phylink_start(). This allows grace periods occurring
-during netdev unregistration to satisfy the synchronization required by
-phylink_destroy().
-
-As a result, PCS link change notifications received while phylink is
-stopped are ignored. This is safe as the link has already been brought
-down and link resolution is triggered again in phylink_start().
-
-Fixes: 24699cc1ff3e ("net: phylink: add support for PCS link change notifications")
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Signed-off-by: John Audia <therealgraysky@proton.me>
 ---
-Changes v3:
-- Fix logic error (forgot to include in the final patch after testing)
+ drivers/net/phy/mediatek/mtk-ge-soc.c | 31 +++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-Changes v2:
-- Better handle RCU clear for PCS backed port
-
- drivers/net/phy/phylink.c | 47 ++++++++++++++++++++++++++++++++++-----
- include/linux/phylink.h   |  2 +-
- 2 files changed, 43 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 6b6c521f7b35..003d152d659f 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -17,6 +17,7 @@
- #include <linux/phy_link_topology.h>
- #include <linux/phy_port.h>
- #include <linux/phylink.h>
-+#include <linux/rcupdate.h>
- #include <linux/rtnetlink.h>
- #include <linux/spinlock.h>
- #include <linux/timer.h>
-@@ -45,7 +46,10 @@ struct phylink {
- 	struct net_device *netdev;
- 	const struct phylink_mac_ops *mac_ops;
- 	struct phylink_config *config;
-+
- 	struct phylink_pcs *pcs;
-+	unsigned long pcs_rcu_state;
-+
- 	struct device *dev;
- 	unsigned int old_link_state:1;
- 
-@@ -1240,6 +1244,20 @@ static void phylink_pcs_neg_mode(struct phylink *pl, struct phylink_pcs *pcs,
- 	pl->act_link_an_mode = mode;
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediat=
+ek/mtk-ge-soc.c
+index 9ba2a812c52e..026ac20d5fe7 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.c
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
+@@ -1329,6 +1329,36 @@ static int mt7988_phy_fix_leds_polarities(struct phy=
+_device *phydev)
+ =09return 0;
  }
- 
-+static void phylink_pcs_clear_phylink(struct phylink *pl,
-+				      struct phylink_pcs *pcs)
+=20
++/* On MT7988, MTK_PHY_LED_ON_POLARITY set means the LED is active-high,
++ * matching the bootstrap logic above. This is the opposite of the sense
++ * used by an7581_phy_led_polarity_set().
++ */
++static int mt7988_phy_led_polarity_set(struct phy_device *phydev, int inde=
+x,
++=09=09=09=09       unsigned long modes)
 +{
-+	if (!pcs)
-+		return;
++=09u16 val =3D 0;
++=09u32 mode;
 +
-+	/* Ignore just detached PCS */
-+	if (!rcu_access_pointer(pcs->phylink))
-+		return;
++=09if (index >=3D MTK_PHY_MAX_LEDS)
++=09=09return -EINVAL;
 +
-+	rcu_assign_pointer(pcs->phylink, NULL);
-+	pl->pcs_rcu_state = start_poll_synchronize_rcu();
++=09for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
++=09=09switch (mode) {
++=09=09case PHY_LED_ACTIVE_HIGH:
++=09=09=09val =3D MTK_PHY_LED_ON_POLARITY;
++=09=09=09break;
++=09=09case PHY_LED_ACTIVE_LOW:
++=09=09=09break;
++=09=09default:
++=09=09=09return -EINVAL;
++=09=09}
++=09}
++
++=09return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
++=09=09=09      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
++=09=09=09      MTK_PHY_LED_ON_POLARITY, val);
 +}
 +
- static void phylink_major_config(struct phylink *pl, bool restart,
- 				  const struct phylink_link_state *state)
+ static int mt7988_phy_probe_shared(struct phy_device *phydev)
  {
-@@ -1294,11 +1312,10 @@ static void phylink_major_config(struct phylink *pl, bool restart,
- 	if (pcs_changed) {
- 		phylink_pcs_disable(pl->pcs);
- 
--		if (pl->pcs)
--			pl->pcs->phylink = NULL;
-+		phylink_pcs_clear_phylink(pl, pl->pcs);
- 
- 		if (pcs)
--			pcs->phylink = pl;
-+			rcu_assign_pointer(pcs->phylink, pl);
- 
- 		pl->pcs = pcs;
- 	}
-@@ -2070,6 +2087,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 	if (!pl)
- 		return ERR_PTR(-ENOMEM);
- 
-+	pl->pcs_rcu_state = get_completed_synchronize_rcu();
- 	mutex_init(&pl->phydev_mutex);
- 	mutex_init(&pl->state_mutex);
- 	INIT_WORK(&pl->resolve, phylink_resolve);
-@@ -2157,7 +2175,16 @@ void phylink_destroy(struct phylink *pl)
- 	if (pl->link_gpio)
- 		gpiod_put(pl->link_gpio);
- 
--	cancel_work_sync(&pl->resolve);
-+	disable_work_sync(&pl->resolve);
-+
-+	phylink_pcs_clear_phylink(pl, pl->pcs);
-+
-+	/*
-+	 * Wait for readers that may have obtained this phylink through
-+	 * a PCS while phylink_major_config() was clearing the association.
-+	 */
-+	cond_synchronize_rcu(pl->pcs_rcu_state);
-+
- 	kfree(pl);
- }
- EXPORT_SYMBOL_GPL(phylink_destroy);
-@@ -2621,10 +2648,15 @@ EXPORT_SYMBOL_GPL(phylink_mac_change);
-  */
- void phylink_pcs_change(struct phylink_pcs *pcs, bool up)
- {
--	struct phylink *pl = pcs->phylink;
-+	struct phylink *pl;
- 
-+	rcu_read_lock();
-+
-+	pl = rcu_dereference(pcs->phylink);
- 	if (pl)
- 		phylink_link_changed(pl, up, "pcs");
-+
-+	rcu_read_unlock();
- }
- EXPORT_SYMBOL_GPL(phylink_pcs_change);
- 
-@@ -2661,6 +2693,9 @@ void phylink_start(struct phylink *pl)
- 
- 	pl->pcs_state = PCS_STATE_STARTING;
- 
-+	if (pl->pcs)
-+		rcu_assign_pointer(pl->pcs->phylink, pl);
-+
- 	/* Apply the link configuration to the MAC when starting. This allows
- 	 * a fixed-link to start with the correct parameters, and also
- 	 * ensures that we set the appropriate advertisement for Serdes links.
-@@ -2740,6 +2775,8 @@ void phylink_stop(struct phylink *pl)
- 	pl->pcs_state = PCS_STATE_DOWN;
- 
- 	phylink_pcs_disable(pl->pcs);
-+
-+	phylink_pcs_clear_phylink(pl, pl->pcs);
- }
- EXPORT_SYMBOL_GPL(phylink_stop);
- 
-diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-index a7b6294cc4a0..27515d0bc57e 100644
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -494,7 +494,7 @@ struct phylink_pcs_ops;
- struct phylink_pcs {
- 	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
- 	const struct phylink_pcs_ops *ops;
--	struct phylink *phylink;
-+	struct phylink __rcu *phylink;
- 	bool poll;
- 	bool rxc_always_on;
- };
--- 
-2.55.0
+ =09struct device_node *np =3D dev_of_node(&phydev->mdio.bus->dev);
+@@ -1525,6 +1555,7 @@ static struct phy_driver mtk_socphy_driver[] =3D {
+ =09=09.led_hw_is_supported =3D mt798x_phy_led_hw_is_supported,
+ =09=09.led_hw_control_set =3D mt798x_phy_led_hw_control_set,
+ =09=09.led_hw_control_get =3D mt798x_phy_led_hw_control_get,
++=09=09.led_polarity_set =3D mt7988_phy_led_polarity_set,
+ =09},
+ =09{
+ =09=09PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
+--=20
+2.56.1
+
 
