@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049106;
-	b=z1DVabEQEwjFlA3A+plU8BuvTmQ450qRDyNcOpQVfPAOuSRfiVP7xdBWo6MlhvyZzAzK
-	 8fCc3Yf3NjtVMdiy0URKz/hVygQyVuC8MQZMaIvCP7Md7V2fhi4ZMG1VjtOl6FSS6NWrR
-	 1exa5aqGBtsEHmxXq4Mxc3uR6rBBPCxzVYTab9P14dGl3sAbPid2KBETQypBM9WFlywpF
-	 cB1Jzl6L9wH/L3/DJFlp9yOfzkH3m0qqULpnYOAAnWE1K961lH+n+XKHNjgl9DnSrORfI
-	 IPA+rzZtATWW4ZXniYwq0N32E2WJLSYZ4ZJV3lxbAn1w+EwE2FoaHmh1CHtb634x1nQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049106;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=EY45hIrCio0nuX4GA/Sbm5+Ul+4vgaYf0Px7sfkuACk=;
-	b=dDXGM31vq2eXOMg2GWRm5Ffp3KCofJFwAkThNK/jol9GaUUDipK+ZMk17C3X0483WW1R
-	 Ej8onzCpFv+DkrHksoW3fJekbBaT1qWgzvGlZ13lRE99kUXScq3aeITJvAMX9QzvRPfl7
-	 Ht/Cpo3MBlQKBsrPJkt3HUjkTqN5n+xQHCihSw7d5tvFUQPmr/GBIkbgtRXVrPjLQT+Bu
-	 0wxiOqQPGolATD13INQO5l27Dh9mJIMrOnNYwHIbBa9QPaxJ3oqAcMJMcO3oDffcKh7sh
-	 zl9Wx08KAN2tXcDp9udHHSHCoJxfYtUF5Z2T4OViHT70w9S4tBoN707hCVlE0XRkqBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797049140;
+	b=iMY1sDkB6KzU8lsTqNKUltQl9HniGY+VfJe6OnBsnjDF4Z4grH66dQ1i41TBy/7TP2L/
+	 MiUh0uDTaKUNGMqqH1bUEB1b0liaMOtwQYzeYUi/qGA+kT4I4onxmHAcmBJikEh4TaoR+
+	 QrKeK0/XjPgsLaaBrylUFE8FxB2qEHjE6Nh66MGRJgDUYrTPnRxkOWq3JXdaETuuCF4i+
+	 I+/8aBtUj82Ef3YtPbw+CpY6Ya430N3KmQCO9v/ztDopASmwTA3yoLOT7RGQXNOq2+XRV
+	 YmDzWJAomk7VVw4dtpXzFne/WYAI3+ifo2jD+jEWie5SfiO5gvGhzX4Dg7kn1mBgTxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049140;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0BSxeWR6kvl/qiI0eQgc9uSSgu01MtUKE1HXV4DnWSo=;
+	b=vGzSRIxuYxnWS4Fc1OkAHi1e5Mpwo7mBwxLZ63VlWWTBglL0cTx12su+9dKVCzOnulab
+	 qryL+mVlU5cqMmiOqx4emDtlG+ROnuljv6SSf7THEZfrK0L/nm2z+E1l040x8f15QeQFp
+	 uhzfrFm1Xo9Dbz1E9/JK+rpGmFrt4rkQfcCkoiDwXzMa64ZGNszd2Epm51JAS76PS2eyQ
+	 V8+F2Zi/CrFO5zt3SpCUvKARoX+LjhSILQH9PkRdy53jvDclnAPivqs8nDudcebi0guGt
+	 kE7HgvQXg0dQu2QIwuA8XgzfDCuh5LkkczIpSiG1yJJVeP3n0pLL5SkqYFS5bPCMGAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5ztLDoB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65456606A682
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 04:19:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5ztLDoB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797049139;
+	b=EskAW/1Rfy3xQIpfxUTh5q+QlsbZXxJ1hbMkh5o3n1zbEifXwcsUK0qSdv/V21C0QnZg
+	 S1+Cha5MD0c4avd5baEScHvTlGE15rUASsYcB02HHpHqFyIyecFGRbB0NH8hSbvU8M6PW
+	 LkV+FF/aZHexz8XDCceKXlmvQyCoviRxP+O+HEhR4CM6triYR0ufm5yASZv9GlBqYKj31
+	 CJpViI2DlAkBs8sRoGLLAUgwKqF8g74Nc/yrhydDL64cOxpkAkUm7strA0+QG4+arMSVk
+	 CjnHZnDz7E8GZ3W0hW27jYv+tgfensNXPZpFzDSfJaH+ghw08sYbvTZEZp5Kvjl8dPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797049139;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0BSxeWR6kvl/qiI0eQgc9uSSgu01MtUKE1HXV4DnWSo=;
+	b=iZ4uukLGXEY0sGEblbcy3F3s6b2LW/AqAicJ+6tGbEMEKbpXMPxVpaqt4nfU3ySIkFwO
+	 ZsPV5gxSn6ur3bjtGPYBRDK+/dQ5+HeqxrKuNGZjJFZScZ3ZWjeB4lQ1lj2plYqmvHQwB
+	 RITjDO3jJFQMZeNgPIsssPUQKluMuDcsyqgjOZtGc6wxFB3yo/WPU6v/m1Y97vUlEeRlW
+	 CeVrjgmjllw4H0a5LiERoJLaWdwJnOvWgX3XKQhgA6TRAoqrKpv7zLEHTveJy5RUkv5ND
+	 GEkC5OlHZWB9Dt83ea96Q3m6f0o5wxiFZyDJV+Il/F0nIz9i4ifZVjuS1/VCR4kLJxA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C6C606A31A;
-	Sat, 12 Dec 2026 04:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C6C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9db2e6;
-	Sat, 12 Dec 2026 12:18:21 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: stable@vger.kernel.org,
-	kees@kernel.org,
-	rosenp@gmail.com,
-	maxime.chevallier@bootlin.com,
-	horms@kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: ucc_geth: init priv fields before register_netdev
-Date: Sat, 12 Dec 2026 12:18:17 +0800
-Message-ID: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 371121F01565;
+	Sat, 12 Dec 2026 04:18:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797049139;
+	bh=0BSxeWR6kvl/qiI0eQgc9uSSgu01MtUKE1HXV4DnWSo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f5ztLDoBeNvAi2IneAPuPvLLT9uymbew8KtdGhk6eW1PWIN/xAbv5rKHXbDxcxQSf
+	 EJAtAAbRMgmUTnFlTQ9mzeoeJgmyfQv6orhoTM8Z5whVgCoBMnZAeTzRqnMidvucmC
+	 C0n4gjtoPm4s/5sRs1ZncUv8N2vqbMCgvlOCU5lowpueOyUx7JWfzJg28a7FaEfa8U
+	 tFV1WiP/oXIuZXCLKhUrOIjEzIRfznz0cXsi9TZ5del65YEzv1w5e/mflBT2MwouRa
+	 xyur+upOkZ0WuziOWfT9jO2N5UAjQSJSAfaLkjZL6+swkBdJEwFulVX/rjKPndjnPY
+	 KG5fvkmZcEKjg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9041B52C65;
+	Sat, 12 Dec 2026 04:18:58 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 11:18:58 +0700
+Subject: [PATCH net] net: pktgen: fix overflow of pps and IMIX bps in
+ show_results()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,113 +83,122 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa268792d4303a1kunm75a896691022af
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxhIVkxJQhoZSh4dHUkdTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=LrH+DSFNK1EgiisvhATlJKm33wxBF/xoIrFGLZglgr7krkhpizGk5eczjDduiIel0ZhYl6jCNmZEmKmAEU2rbXQGXGhQIh5UdUZBhdhrwSdWOkNOdyD2B2oIo5lcIrUgKeKhMz4oO9yyXvytFBAtc5i1CdvHqK3A2ND5SKkWtHo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=EY45hIrCio0nuX4GA/Sbm5+Ul+4vgaYf0Px7sfkuACk=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADHLHGsC/yWMwQqDMBAFf0Xe2UB3iRb7K+Kh6sZulVQSLYL47
+ 8b2OAMzO6IElYhHtiPIV6N+fALKM3Svpx/EaJ8YfOOSmNiM7TqYiSpL5m5dYXtyXHGJFMxBnG6
+ /WQ0vC5q/jGv7lm65NjiOE6L+SdBzAAAA
+X-Change-ID: 20261212-kbug-l1941-74f54d1f2926
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Stephen Hemminger <stephen@networkplumber.org>, 
+ Nick Richardson <richardsonnick@google.com>, netdev@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797049137; l=3350;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=YveqjRBlNa3FswEh80VjRnskflhIEsTOJxWIAc8J114=;
+ b=/Ud1+2C6Hp/wFOHLI8T99nXKCi5xAuidedgU2EX1XHg02Ope+WJrSCNVlHHxF7zahI2TUDE2T
+ SEuciFvXr+xBLdEYSzw5CKusjWI9A9CN71Xb4REsgoS4SjOnMzGw5jO
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
-which releases RTNL before returning, and only afterwards assigns
-ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
-from devm_alloc_etherdev(), whose private area is zero-initialized, so
-between the registration and the assignments ugeth->ug_info is NULL
-while the device is globally visible and usable by name.
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
-SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
-CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
-ug_info->bdRingLenRx[0] with ug_info == NULL:
+show_results() multiplies by NSEC_PER_SEC in 64 bits before dividing by
+the elapsed time. The IMIX bps product wraps after about 2.3 GB, so
+nearly every IMIX run prints a wrong Mb/sec and bps. The pps product
+wraps after about 1.8e10 packets.
 
-  BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
-  Read of size 2 at addr 00000000000001a8 by task trigger/77
-  CPU: 1 UID: 0 PID: 77 Comm: trigger
-  Call Trace:
-   <TASK>
-   kasan_report+0x96/0xd0
-   uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
-   dev_ethtool_locked+0x735/0x3a30
-   dev_ethtool+0x5c6/0x710
-   dev_ioctl+0x1a5/0x7a0
-   sock_do_ioctl+0x147/0x190
-   sock_ioctl+0x2f6/0x410
-   __x64_sys_ioctl+0xc6/0x110
-   do_syscall_64+0x116/0x5f0
-  </TASK>
+Use mul_u64_u64_div_u64() for both. Also clear the IMIX packet counts
+with the other counters at start. They were never cleared, so the IMIX
+bps included bytes from earlier runs. On x86-64, mul_u64_u64_div_u64()
+raises a divide error when the quotient does not fit in 64 bits. Counts
+left from earlier runs divided by a short elapsed time could hit that.
+With the counts cleared, the quotient is bounded by the real rate of
+the run.
 
-The crash happens while the trigger holds RTNL, so networking
-configuration also hangs afterwards.  The ndo_open path cannot reach
-the uninitialized fields before the MAC is written, because
-eth_validate_addr() rejects the all-zero address; after
-of_get_ethdev_address() writes the MAC only a few instructions remain
-before the assignments.
+Confirmed and tested in an x86_64 KVM guest with pktgen on a dummy
+device, by comparing the printed rates with the packet count,
+imix_size_counts and elapsed time that pktgen prints. Before the
+patch, an IMIX run of 20000000 packets, 6986297640 bytes in 12.97 s,
+printed 42Mb/sec instead of about 4309. A count 0 run stopped after
+20018514599 packets in 2040.6 s printed 770261pps instead of
+about 9810275. With the patch, the same runs print matching rates and
+imix_size_counts resets to zero at each start.
 
-Fix this by moving the four assignments before devm_register_netdev().
-All right-hand sides (ug_info, device, dev, np) are already available
-at that point, and no failure or remove path depends on the fields
-staying NULL until after registration.
+Found by a static analysis tool.
 
-Found by a static analysis of probe() ordering in network drivers.
-
-Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: fd29cf726210 ("pktgen: convert to use ktime_t")
+Fixes: 769afb3fda06 ("pktgen: Add output for imix results")
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
-Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
-window is only a few instructions wide, so a kprobe module (included with the
-private reproducer) delays the return of register_netdev() by 1500 ms to
-widen it, and the device is a synthetic platform_device whose OF node matches
-the driver, built out-of-tree with a compat shim for the PPC big-endian
-accessors; the driver sources were byte-identical copies of v7.3
-(ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
-ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
-the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
-uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
-produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
-window.  A further unpatched run in which the trigger dropped to uid/gid
-65534 immediately before the ioctl hit the same report, with UID: 65534
-in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
-Also builds clean on PPC32 (v7.3, four builds, no new warnings).
-On current master the patch was verified with git am and checkpatch only.
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
 
-A reproducer for this issue can be provided privately on request.
- drivers/net/ethernet/freescale/ucc_geth.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): net/core/pktgen.o; no
+  new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ net/core/pktgen.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
-index 7af4b5e3f38e..0e4427b30c95 100644
---- a/drivers/net/ethernet/freescale/ucc_geth.c
-+++ b/drivers/net/ethernet/freescale/ucc_geth.c
-@@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
+diff --git a/net/core/pktgen.c b/net/core/pktgen.c
+index d63eeadddfcc..58ed2b149045 100644
+--- a/net/core/pktgen.c
++++ b/net/core/pktgen.c
+@@ -3194,11 +3194,15 @@ static struct sk_buff *fill_packet(struct net_device *odev,
  
- 	ugeth->phylink = phylink;
- 
-+	ugeth->ug_info = ug_info;
-+	ugeth->dev = device;
-+	ugeth->ndev = dev;
-+	ugeth->node = np;
+ static void pktgen_clear_counters(struct pktgen_dev *pkt_dev)
+ {
++	int i;
 +
- 	err = devm_register_netdev(&ofdev->dev, dev);
- 	if (err) {
- 		if (netif_msg_probe(ugeth))
-@@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
- 	if (err == -EPROBE_DEFER)
- 		goto err_destroy_phylink;
+ 	pkt_dev->seq_num = 1;
+ 	pkt_dev->idle_acc = 0;
+ 	pkt_dev->sofar = 0;
+ 	pkt_dev->tx_bytes = 0;
+ 	pkt_dev->errors = 0;
++	for (i = 0; i < MAX_IMIX_ENTRIES; i++)
++		pkt_dev->imix_entries[i].count_so_far = 0;
+ }
  
--	ugeth->ug_info = ug_info;
--	ugeth->dev = device;
--	ugeth->ndev = dev;
--	ugeth->node = np;
--
- 	return 0;
+ /* Set up structure for sending pkts, clear counters */
+@@ -3354,8 +3358,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
+ 		     (unsigned long long)pkt_dev->sofar,
+ 		     pkt_dev->cur_pkt_size, nr_frags);
  
- err_destroy_phylink:
--- 
-2.43.0
+-	pps = div64_u64(pkt_dev->sofar * NSEC_PER_SEC,
+-			ktime_to_ns(elapsed));
++	pps = mul_u64_u64_div_u64(pkt_dev->sofar, NSEC_PER_SEC,
++				  ktime_to_ns(elapsed));
+ 
+ 	if (pkt_dev->n_imix_entries > 0) {
+ 		int i;
+@@ -3366,7 +3370,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
+ 			entry = &pkt_dev->imix_entries[i];
+ 			bps += entry->size * entry->count_so_far;
+ 		}
+-		bps = div64_u64(bps * 8 * NSEC_PER_SEC, ktime_to_ns(elapsed));
++		bps = mul_u64_u64_div_u64(bps * 8, NSEC_PER_SEC,
++					  ktime_to_ns(elapsed));
+ 	} else {
+ 		bps = pps * 8 * pkt_dev->cur_pkt_size;
+ 	}
+
+---
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+change-id: 20261212-kbug-l1941-74f54d1f2926
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
