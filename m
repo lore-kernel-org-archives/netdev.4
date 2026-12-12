@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046919;
-	b=f5lJl9u2UPprvm71A2PGPFs0A22qqW90OP5fo/5z5mHGEm/3Oqz7QV/8AbaV6nRFpCoG
-	 DJnS5k0VvspDkMm2KCCLyMJqpFAJGVfYyr7NMUFjh3xuWk50HzlCgelUkutphplicUEip
-	 OYxDRhblInp89UiJ5LrShbXXqPNfiLuV5X0icbUPbkfK0fjTidq2laa4Hu/ol0qOVmtGd
-	 CucYZkjr09eWMoh59d3P2rBxDVIqgDQR4ojvKHINk4GVbg97JsbHzlQjgrB4Wd6ah6xhk
-	 YZ6GkGVRzwSxF9/OjTEE6trHSFxVFGu8uLxK62JheAbQxUe9OIERiZyEbEyQw512lLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046919;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=a9pcPFLuhNtzOQmo9C01J3Oifq2tu6D7CnHass4mrKw=;
-	b=HsblBDWBXC2OAQaTg+n4KGJ0smqzP+PNx0oOK3lKOoJz0Jpd2+3C1mvrZgYGVM8wZw15
-	 +6jpk481xE/M1aDNuHNeM61IeG6h7x/xgztk4hAjwrdJ0gCqrPN52lQxof7YHlsPJDInS
-	 B24glW/Unj03o4V7h74KMh1ULnXeGWI3zpAA7DHtX0VxX6laJyihKCjfFyutFuUZdG5et
-	 p0Zc5MjiMz9XF71dPbgMZ0QHKXhAWtxrhAK0PIZ+NGWorQOocHS4WBGbkV4MWCOif88GV
-	 p6+LVLmgGbcNF+oILBTIZpj1jeSMxCnfhxbMxbk3L2nyW4muaNlG4FKBzcU2CHxzr2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XH9zOuG3;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797047431;
+	b=ALOzYh4mYo2I3/A419oSbJfTw0GCbLJqWH2Xys8px7i5GEbkpjKTnKzIjYCUvv7YifBx
+	 JL54O0v82T1uJke55DIBmSf6ek0UAjFBIgtv+dDSI/uJj8mFnoMEIoETzWyn+ujWXGsFO
+	 pqCuBx7r8eQVbTxLII2oB6QxxZtMJCX3CABc0SsGfIK/mAkAY/1zCTFi8hE3Hqt1XKma4
+	 rHuUxMjAcUWTtHFyZjEWvedsvr7m1GBkOQMeJ4HKhyu1xTyfIZWULBhSEhNYx/yD54VK1
+	 hUraLDtIOlGI3pspZObrK/u0eIy9u27SlsoDCt7IpY+y1SHfC4dwLNoBrvCgQYRCl0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=HWThkMJdqecBfz79agMRDfC6SDCKKWx+PH9FMLzmHTc=;
+	b=OwxFmwV6opaQuKrlWPiRC+Blw5p8Mkeb9uPF1T60/xZr7wt/P7GpDYZnHCeRypx4DntM
+	 gkNksFO3N5f2/Ob/vrIp57xvejTxJ9TRAuRTsfzde6/Y3I+QQd1K8XO9R8+EuVnzFYe+f
+	 QnwDvWwXsvFyMGBi2GftGdDkEQyny1HizTn4P1Tx76OBOuwRLskMUqB2/y63Dpf6apABt
+	 ZTPBY34A9RL1S9gupJ21YqYRDoRB7ugaTRzHwr1amAmgsD8yLBjV40Xd/GRU8OeULLkHA
+	 LjvkcGHJoyRV+JwkQbpm7zEgyurfS0wY/YGICYLcqBrhEJwhayBxSzUUOYZVxtnvDng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XR991b0f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B2E606A31A;
-	Sat, 12 Dec 2026 03:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B2E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D5F606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 03:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D5F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XH9zOuG3
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9612e0;
-	Sat, 12 Dec 2026 11:41:52 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-parisc@vger.kernel.org,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: tulip: fix NULL deref on early open during probe
-Date: Sat, 12 Dec 2026 11:41:41 +0800
-Message-ID: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XR991b0f
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso1719992a12.2
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:50:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797047430; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rkgbkJNex8j7FZ/Etm31Wyt3iQF3/ZIylP05Dd0aMn8gqfKcXnBlIL1nzuJkHWsMMj
+         FgHuY2dLP36XzPhzWRxkmRMwbKr9cNslqjJZkAKYjmAsaNr0uf2OPFiCZuMY3dYd53eM
+         Qp3qoikvo16uQe7QTwmTWtYh0DSof6bPQ+zEVrurgOEPiuxQIlpiWAUyjJjtYSuQaFa9
+         RyopJW8DD+hME7pFwsTto+WvSmGWyJlF0UwUL6wax+cNPo4KefhGXTIvQayKS/i9KmvW
+         hFNe6MpALvDYyE23/N5Fz4I2TNzGWM6fKw92dvLKRAL0/hOh2o90qdH+0Xqs0ui+Tltn
+         6fQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=HWThkMJdqecBfz79agMRDfC6SDCKKWx+PH9FMLzmHTc=;
+        fh=nh8NVSNmq1t4jL4/8QVrQQC8ZmPV/aMvU/FEGs3PlHc=;
+        b=i5PwNSAsks3aTlVTE5TAkb8zJJ5b5XAwH8/Q3FVIFLST3p/xVtA7tkOOalW5t6SUor
+         +o22vGJF/Rsqlco4aJBzylhNV1Ikr9Rwva9ji6xeaPvBqrA+Zq6GkFNBj4ugFN2lLHZ0
+         M+D7wdu5E7Vh6YT10YdAgEbnv9z9kI7UQsuYv3WoX3tf1Jp9h6P5YoXpF2q+HJL8a5HY
+         5tYq5AYJErMauGp9Z6szVbM8vrYpAwvEfhC5qZZ9eRmAsERqHccPjVdtftnUzLwfchTp
+         Pfl72HgJnLZQy7JqGIirICoQi2IrjFP29VZxa+dZPHoI9qzN5QYcJ8kryIv/ZSFt+jMl
+         cSCw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797047430; x=1797652230; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HWThkMJdqecBfz79agMRDfC6SDCKKWx+PH9FMLzmHTc=;
+        b=XR991b0fPoDTBZU1gk/IdG7k6+BTNAit/zHm/EKqECX8AxD3yENQmD+Ieazar2UyD+
+         7uc2CiagoqS1pgnBE/e9VjC8nhmiOqYvIYlQXRbfPvQKRP6eoERNCaljEfvjL6xmLBbl
+         jr7KZUL58xAtOAcGpkfAL3SuEJaMhzmu8eLnuRXjZuk2xWVH7emwAcfCViDdVuXBSxXU
+         izYItDgGmii9ss5osmr84ftoa6/rK3RNswp+t7/lTfJa//AIjMCxlXdAqfMwsuDqg9AT
+         IH/YdzrKTd/p9/ftIXCWj8ZdyIejzlMQc7V/LRTdEUC6p2vgWl6aEyeBQ4EEsUjBRXfM
+         6WNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797047430; x=1797652230;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=HWThkMJdqecBfz79agMRDfC6SDCKKWx+PH9FMLzmHTc=;
+        b=T9BNqlLrT4oePcwpwgjTaoBIEa3cx8yUrgSaT4rK5up2C1Sb/rY2TymuJ+P35zuzxj
+         dnOndKUZafcem/Ndc/24TPnrbQLLouV7gsPqE/hPVhLr6UJzYZ2RkSgFypzk8aGwm1Ca
+         sRuQ45KbP+IrO75o9udNnO8EmkE0f3QOs8AfSwoph9aG/uJAMp4mU7EjQ9F6DNwgGx+j
+         dVPh2v/POA1kPueSVPJ6T5CLo4B8OP3D9sgoGoAPJr+8lLpJBJuDsGQm4Yv5/PjQ6tOF
+         UQx2+fw27Uh0FiFpoLmDy0bxobml3gkiJZ8uHqADSCIN3V/bxEf+JDOEmVZa23Zz4Uxz
+         1aYw==
+X-Gm-Message-State: AB4q+uECiPsMn0bityaSXQob0LcS2WtEqCk9i2g/EAL99iwfJ8KB3UZi
+	YcYld3MEPOuT28hPDuGi7A3KuOMc9WRJU+i1P0l0wxhPqXph/s1IN37LirAoQvH1Iqp23zwBW4A
+	t2KeYAJ57IRocsZx9FH8IaQcjPmPjOUolG66nS8uIKQ==
+X-Gm-Gg: AZFdTZf0+B5s/yrtnnenpkzkZ4UW+7DCdefN7fSxVc2pOJLW272Dn5TGSnYTJL7Rjhb
+	aKzdzQXOSNHKp5MJx4QJBl97NISRJV8uNzq5+gKETAsElYYTcHRB3iknDdkoIehgcucXva9Ci1L
+	LQz0CbT2LAK3wSbRjbJa3EcLgNZjcvWZ6afwo2C3ZLjtE3T1J7dJk81DHWZQZ0CuVpX49gKQCgF
+	LDox12MSmDuIMOzSmmrfly2K8ko8p4jvI3hS6yycDLsmKNPAI/4gZSQEdZjJYNmmJeYaMQQ1vwY
+	eTGaohEXpqcFNZIGSkYcfYPwEkBvTmK4gM0RV5YntDtKb1BFi3tMOxqpAyMFgcEBfAVjSdVgyu4
+	SnMJpzgiZuPBxvr9CfvSSsU0kLv7OzEJmaf5IhC78I+XSxYxkWkIDRAw3VVDi5GEYVyXHrBkGbw
+	avmKS2FWyOvUAebjeP5NtOPcgt5uXBYWIWOuPw1eLFCWunNJFu
+X-Received: by 2002:aa7:d313:0:b0:6b2:2339:370d with SMTP id
+ 4fb4d7f45d1cf-6c16cf80560mr2064089a12.39.1797047429562; Fri, 11 Dec 2026
+ 19:50:29 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,143 +100,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26857c6ab03a1kunm9cae97731003cc
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGk4eVkxJSUkZTB0YTEwfQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=XH9zOuG3YF0C8StWmDasNIWNuxiF1+YckQDW52qTEiS/j46yRGEYMZb71OIav1EEvujOZg8rpiTvvBtq9mbGfum7g3A2e2VG8qG2wyXo9dsCSjLOT5KPkUKBgE+og+RSd4TacHESFIXmJIpRapWDwPEbOuA+QmL+MAR1XYttcWs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=a9pcPFLuhNtzOQmo9C01J3Oifq2tu6D7CnHass4mrKw=;
-	h=date:mime-version:subject:message-id:from;
+From: Carson White <carsonwhite060@gmail.com>
+Date: Sat, 12 Dec 2026 12:50:15 +0900
+X-Gm-Features: Aa3M54qvcYQrBDzAqdJlRBWmU_GRmLwO7QS22xlWJPWPiN3teQJHy5Kp_evwk2k
+Message-ID: <CAMrKeeFe7BYfWAecjC+adkWZtB=S=N0Mvc1b_n7gerVH2Uk6zw@mail.gmail.com>
+Subject: [PATCH net] docs: networking: ethtool: Fix the C33 PSE substate list
+To: netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
+	Kory Maincent <kory.maincent@bootlin.com>, Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-tulip_init_one() registers the net device before it has stored itself in
-the PCI device, and before it has selected the link-change handler:
+From: carson white <carsonwhite060@gmail.com>
 
-	i = register_netdev(dev);		/* :1693 */
-	if (i)
-		return i;
+The kernel-doc directive for ETHTOOL_A_C33_PSE_EXT_SUBSTATE lists
+class_num_events and pd_dll_power_type, which have no corresponding
+substate enums in the UAPI header. It also omits mr_mps_valid, so
+the generated documentation lacks the detected underload and open
+connection values.
 
-	pci_set_drvdata(pdev, dev);		/* :1697 */
-	...
-		tp->link_change = ...;		/* :1710-1715 */
+List the eight substate enums in header order and remove the repeated
+introduction. This leaves the PD_DLL_POWER_TYPE state unchanged.
 
-register_netdev() takes RTNL, calls register_netdevice(), which adds the
-device to dev_base_head (net/core/dev.c:11789), and drops RTNL again
-before returning (dev.c:11883).  The probe path itself holds no RTNL, so
-from the moment register_netdev() returns the device is visible to user
-space while the two lines above have not run yet.  Bringing it up needs
-CAP_NET_ADMIN; the probe itself runs when the module is loaded or the
-device is bound.
+Coevon indexed the enums in include/uapi/linux/ethtool.h for comparison
+with the directive. Running kernel-doc -Werror on the updated list
+produced all eight enums, up from seven. Codex assisted with the
+comparison, the edit and the commit message.
 
-Opening it goes through SIOCSIFFLAGS -> devinet_ioctl()
-(net/ipv4/devinet.c:1199 in the v7.3 test kernel) -> dev_change_flags()
--> netif_change_flags() -> __dev_change_flags() -> __dev_open() ->
-ndo_open, which is tulip_open().  tulip_open() calls tulip_up()
-(tulip_core.c:514) without any state check, and tulip_up() calls
-
-	tulip_set_wolopts(tp->pdev, 0);		/* :300 */
-
-unconditionally.  tulip_set_wolopts() starts with
-dev = pci_get_drvdata(pdev) (:1776), which returns NULL in this window,
-so netdev_priv(dev) evaluates to NULL + offsetof(struct net_device, priv)
-and the following read of tp->flags (:1780) dereferences the resulting
-address.  The thread that opened the interface faults and is killed by
-the Oops:
-
- BUG: KASAN: user-memory-access in tulip_set_wolopts+0x2d/0xb0 [tulip]
- Read of size 4 at addr 00000000000018b8 by task busybox/209
- Call Trace:
-  <TASK>
-  tulip_set_wolopts+0x2d/0xb0 [tulip]
-  tulip_up+0x106/0x1040 [tulip]
-  tulip_open+0x489/0x4f0 [tulip]
-  __dev_open+0x231/0x460
-  __dev_change_flags+0x2e9/0x390
-  netif_change_flags+0x5e/0xc0
-  dev_change_flags+0x64/0x110
-  devinet_ioctl+0x959/0xbe0
-  __x64_sys_ioctl+0xc6/0x110
-  </TASK>
- BUG: unable to handle page fault for address: 00000000000018ba
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-0x18b8 is offsetof(struct net_device, priv) (0xdc0 in this build) plus
-offsetof(struct tulip_private, flags) (0xaf8); 0x18ba is the third byte
-of that int, which is what the generated testb reads.
-
-Store the driver data and pick the link-change handler before
-register_netdev() instead, so everything the open path touches is in
-place before the device becomes visible.  Both depend only on pdev, dev,
-tp->chip_id and tp->flags, all of which are set earlier in the probe.
-The failure path keeps its behaviour: pci_set_drvdata() cannot fail, the
-link-change selection is a plain assignment, and a failing
-register_netdev() still returns before the device is usable.
-
-Found by a static analysis of probe() ordering in network drivers.
-
-Fixes: db6f30078dcb ("tulip: implement wake-on-lan support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: e46296002113 ("net: ethtool: pse-pd: Expand C33 PSE status with
+class, power and extended state")
+Signed-off-by: carson white <carsonwhite060@gmail.com>
 ---
- drivers/net/ethernet/dec/tulip/tulip_core.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ Documentation/networking/ethtool-netlink.rst | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, on the
-guest's tulip PCI device (QEMU -device tulip, 1011:0019), with the
-tulip module built out of tree from unmodified v7.3 sources.  The window
-is a few instructions wide there; a kretprobe held register_netdev() for
-3 s so that a second CPU could open eth0 inside it, which gave the
-report above in four complete runs out of five (the remaining run was
-cut short after the Oops).  With this patch applied the same setup gave
-no report in 2/2 runs and the interface came up.  The diff is clean
-under checkpatch --strict, and tulip_init_one() is unchanged on master
-b3b75d4f18c4, where this patch applies.
+diff --git a/Documentation/networking/ethtool-netlink.rst
+b/Documentation/networking/ethtool-netlink.rst
+index eba226c..81e746a 100644
+--- a/Documentation/networking/ethtool-netlink.rst
++++ b/Documentation/networking/ethtool-netlink.rst
+@@ -1875,17 +1875,16 @@ the extended error state of the C33 PSE.
+Possible values are:
+     :identifiers: ethtool_c33_pse_ext_state
 
-A reproducer is available privately on request.
+ When set, the optional ``ETHTOOL_A_C33_PSE_EXT_SUBSTATE`` attribute identifies
+-the extended error state of the C33 PSE. Possible values are:
++the extended error substate of the C33 PSE.
+ Possible values are:
 
-diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
-index a7200eb66594..8d2dc22850a5 100644
---- a/drivers/net/ethernet/dec/tulip/tulip_core.c
-+++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
-@@ -1690,12 +1690,19 @@ static int tulip_init_one(
- #endif
- 	dev->ethtool_ops = &ops;
- 
-+	pci_set_drvdata(pdev, dev);
-+
-+	if (tp->chip_id == PNIC2)
-+		tp->link_change = pnic2_lnk_change;
-+	else if (tp->flags & HAS_NWAY)
-+		tp->link_change = t21142_lnk_change;
-+	else if (tp->flags & HAS_PNICNWAY)
-+		tp->link_change = pnic_lnk_change;
-+
- 	i = register_netdev(dev);
- 	if (i)
- 		return i;
- 
--	pci_set_drvdata(pdev, dev);
--
- 	dev_info(&dev->dev,
- #ifdef CONFIG_TULIP_MMIO
- 		 "%s rev %d at MMIO %#llx,%s %pM, IRQ %d\n",
-@@ -1707,13 +1714,6 @@ static int tulip_init_one(
- 		 eeprom_missing ? " EEPROM not present," : "",
- 		 dev->dev_addr, irq);
- 
--        if (tp->chip_id == PNIC2)
--		tp->link_change = pnic2_lnk_change;
--	else if (tp->flags & HAS_NWAY)
--		tp->link_change = t21142_lnk_change;
--	else if (tp->flags & HAS_PNICNWAY)
--		tp->link_change = pnic_lnk_change;
--
- 	/* Reset the xcvr interface and turn on heartbeat. */
- 	switch (chip_idx) {
- 	case DC21140:
--- 
-2.43.0
-
+ .. kernel-doc:: include/uapi/linux/ethtool.h
+-    :identifiers: ethtool_c33_pse_ext_substate_class_num_events
++    :identifiers: ethtool_c33_pse_ext_substate_mr_mps_valid
+                  ethtool_c33_pse_ext_substate_error_condition
+                  ethtool_c33_pse_ext_substate_mr_pse_enable
+                  ethtool_c33_pse_ext_substate_option_detect_ted
+                  ethtool_c33_pse_ext_substate_option_vport_lim
+                  ethtool_c33_pse_ext_substate_ovld_detected
+-                 ethtool_c33_pse_ext_substate_pd_dll_power_type
+                  ethtool_c33_pse_ext_substate_power_not_available
+                  ethtool_c33_pse_ext_substate_short_detected
