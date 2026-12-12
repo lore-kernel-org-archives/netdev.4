@@ -1,63 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065328;
-	b=FqdCPe144qF/po+a+5ZzIWIf/sfeS8QIp3mZCJXbg3+e4qQaki1ZJA7zrEe1zbADUZze
-	 GET8bs+rjGkEbF22Dkk3y7TOAsjQR7sHO0F44b4fkcWPxSD+vDjZEonbH4DnVSiaYAQYl
-	 dETKw4pIJZz0Fa32SToO6j+pdEYu7Zza/rCanlmnEEoTfYAg8i6suslWI98xC73oEB/Wf
-	 qO7NdQFwchpYQUc96Lg+5L6IimsTIdZcr2/IsfQ1+10Kx47nRAjCT4wjdgdrweHNOpVEA
-	 YqhCKj4j2XTCJt+nTcSTpNHeHzRwrLuoxXFfXfKQoz8NRPp5hCSn0CMD7NXRI7SEC7A==
+	t=1797065505;
+	b=ZqzasRrS2gR35TmF2qL3n+EctXN0RDzcKemhJErJV2rzw9UKHiEyRGqMolLVrIFv82Re
+	 XJTOtLUqJQSeSEmRb7z7Fi3t+VxGo5vWD4G/WXEqpUWeKsmZW3o7mptEzXViJSARUeJ/B
+	 skX3MzZ8ThiQOYWAWxtiDmmP+/KM83i2iaB1ycKka6Pvr0e/HhVzoF7qRgMsW3lisxhw4
+	 7l3oR3ncnyPS8jBTN/xCFNxVN93gXvYPfYWnIvq5FgV709kv16EoRQ/1YfrzoyoJe+nzY
+	 wxr6/8n0ziGllwx2FN8ir25v3r1YY3t5I/76g/o0PfM1NkMRbG0S559fmF1mJTlLigQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065328;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=xAGPX3xNHvoCqi7dlcEYIdI3cybT0awHheoFjGJhA58=;
-	b=xNN1KZxarZcpSFonEbqomP9UY8w+i+2FBc2WqelS+zV2jMglSHOGuRxbhJdk+W2129QH
-	 w/6FTpXxyo/DCDaCyvmdE+4XLugZz5BpPP+kugLVSsBKejuWH9X2cHF5tcqlshCftIOlU
-	 CIoHhbreHrMZ1QNiSjZDw1NZdJeON2UbSqrxDqPEBN4yXOvpkFImSXJL31x7OYIUAcKat
-	 lu9S4GBRDbiRXb34I+j02hGxLoILjzshaUtbUzBWZKy7A5SHc1R6EO0IsC22FuLInHQ5P
-	 YRXxsygv7CfqnzzmqjFSKE6Eq8tPusQqirL1if91Agzuz6pUEAt+7tXBv3ozS7J81oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065505;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CTLcl6GqrWOfqcy4PKUC22BUfWQauklcZYFtil5CjW4=;
+	b=ekIEDSQd3OTQ+02mMNKaCGpoTzpKb5dNIFD6mobnV/vUvu6wPVD5P5gpshu1UN9iH3MX
+	 NWiPG2NAF5grs6M1synLuNmQ9MtMa0ugJ4D35Lo2wiF5QcSe+jRJZLS84vio9sSpw2Qo8
+	 IkK+Vzu/dSI/07q2h3MKCNAAPHrampf065DaOs0lAnjtu9it8GgCil3Se3O/CKD+DFGbA
+	 Z4FR+89zMNnB7xM9qPZ1hExxGD9BkpZ8+HjPtemUruuncgncncDk9N09zT0RiEOPg/uB6
+	 vFrTgcTgDB/xkSIhte+jtbcWO6kMQh/FaSKnWYa+zMPi3BTe+eoxv2ykpuj8GHDDYng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QfU9QZNa;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="mm/QxpUK";
+	arc=none smtp.remote-ip=91.218.175.174
+Received: from mta0.migadu.com (out-174.mta0.migadu.com [91.218.175.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AC8606A31D;
-	Sat, 12 Dec 2026 08:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AC8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2E2606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 08:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QfU9QZNa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xA
-	GPX3xNHvoCqi7dlcEYIdI3cybT0awHheoFjGJhA58=; b=QfU9QZNaMccV7p9dje
-	8dxJktVEb552fGDrI7JOm6C+TMzeCqz17RVHcY1ENJp4DVcn0dN5le06zsUJwbQx
-	6Dn7AtjN3jLbH36KqJHbe8jIpaTpWl7RBwpMsF6vZdcn+EYiWm/xix0qr2HtRriH
-	35RPfT1ptutHaWoEDxmyjRklU=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fydRCh1rtSLsOA--.55376S2;
-	Sat, 12 Dec 2026 16:48:18 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mm/QxpUK
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WGpn3iNQIVdIWG9499nN1p1lmrQHEnuTff5y3WDGINM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797065501; v=1; x=1797670301;
+ b=mm/QxpUKWQI8sUrYi8QBjnFgTLtroOaxMgWyUQQmBxkoUU3VwieeIMeZwXxcUShUW67clzaa
+ fXGI5zxNl4uUg4WxjSFvnq1A7j/HgqO4PtG0BzHOy1M51yC1TZ92p/qd/XLSnM8MBJlqM2fg6qD
+ aGBm+VjQgND6vSOKRIQojxPY=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 12402102cbf486ae;
+	Sat, 12 Dec 2026 08:51:41 +0000
+X-Mizu-Trace-ID: 12402102cbf486ae
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org,
+	willemb@google.com
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: slip: require CAP_NET_ADMIN for SIOCSKEEPALIVE and SIOCSOUTFILL
-Date: Sat, 12 Dec 2026 16:48:17 +0800
-Message-ID: <20261212084817.58897-1-zihengw03@163.com>
+	bpf@vger.kernel.org
+Subject: [PATCH net-next] netkit: Add software tx timestamping
+Date: Sat, 12 Dec 2026 16:51:32 +0800
+Message-ID: <20261212085133.146378-1-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179704364203.3307.15513333354931904950@kernel.org>
-References: <179704364203.3307.15513333354931904950@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,32 +72,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fydRCh1rtSLsOA--.55376S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKr15Zr1UXryxGw1fuFyUZFb_yoWfXFc_Ar
-	s8Wa43JrW8JF47Aa9rGF42vrZrJFy7Zr1rA34kXFsIk3s3A3s5uan5XFyj93WkAFWIvFWD
-	tFs0qwnIgw1I9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8Dl1PUUUUU==
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RK4CWsdClJT7gAA3d
 
-On Sat, Dec 12, 2026 at 02:47:22AM +0000, netdev-bot+sinfo@kernel.org wrote:
-> This series looks like a fix, but its commit messages seem to be
-> missing some information:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
+a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
+SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
+no other driver xmit is on that path. Same for the SND callback of BPF
+tx timestamping. Traffic redirected to a NIC still gets one from the
+NIC driver, since skb->sk survives the redirect.
 
-Hi,
+Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
+the BPF program runs, and report the capability via ethtool. Traffic
+redirected to a NIC now gets two reports, one per device, same as veth
+with a tc redirect.
 
-This issue was discovered by LLM-assisted static analysis checking for
-missing permission/capability checks on netdev private ioctls, followed
-by manual code inspection.
+Doing it only for NETKIT_PASS was considered too, to get one report per
+packet, but a redirect with BPF_F_INGRESS would still get none then.
 
-As noted in the commit message, it was verified in QEMU (x86_64) using
-an unprivileged user (uid 65534) issuing SIOCSKEEPALIVE and SIOCSOUTFILL
-against a slip interface: unpatched kernels allowed uid 65534 to modify
-sl->keepalive and sl->outfill, while the patched kernel returns -EPERM
-and continues to allow CAP_NET_ADMIN callers.
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ drivers/net/netkit.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Ziheng
+diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+index 82e608e733d9..f076ab63c82c 100644
+--- a/drivers/net/netkit.c
++++ b/drivers/net/netkit.c
+@@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		     !pskb_may_pull(skb, ETH_HLEN) ||
+ 		     skb_orphan_frags(skb, GFP_ATOMIC)))
+ 		goto drop;
++	skb_tx_timestamp(skb);
+ 	netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
+ 			    nk->scrub);
+ 	eth_skb_pkt_type(skb, peer);
+@@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
+ 
+ static const struct ethtool_ops netkit_ethtool_ops = {
+ 	.get_drvinfo		= netkit_get_drvinfo,
++	.get_ts_info		= ethtool_op_get_ts_info,
+ };
+ 
+ static int netkit_queue_create(struct net_device *dev,
+-- 
+2.43.0
 
