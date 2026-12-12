@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089863;
-	b=ZLl8wo7VHtICVWBZ7HRHg+85xnXyxl2V5QI8SMfJ3ksgh2IQhrNGe8n4tMK/Di2hda6r
-	 PdPmFGYLAX4J0k7UR4SQ4IL7fixJFNPRl8YHJHs+deMb53iBLyWzh1jmybQvdorB5jJp/
-	 REOqaSciSBz3xyJ2mtKSBD9iOJj9MRX5Tch5TOXK7Y+ubySfy8da4+GapiA/BUmkewOlp
-	 PTayiUuv+qgEJI7YIV8Ua4rVVvxEzVp/P/Tk2NYVWVlEdnYY1PxEsB1Jg6YBXMIiIq12b
-	 SDdK+VujXbfkU8JFdUnvYLnfII1gb/Ef+K+4RpunQ1tz1Ul9/4u1V88rPqVzpiAH18g==
+	t=1797089868;
+	b=2zwFZTwo6dVMSP5+1D1eOo9Xx7bdE4bIc9hgGyiUUgXbYzqVrCvTu/e6ISO5dtvx5389
+	 zRq8aB5H7BUgT6OWM/md//70rxdwJtrTv8u8esJL4lekNRhtYlL3T0TPHUBZZByKYo+y4
+	 HhwfZebdRFCYcQrKkQsA9aGz4g5PSXridY0LFuH9/McZ0Lm4I6WX3wtkruYHtbbzw1DSJ
+	 NwQat4cZ3jGP9OqIoFpTYdh6s8aHWXyJVyhrp0Vuu6g+t5Olti87QXL+X8Rr3wVWQXKMI
+	 fKSw8jO2dhsg7Zjn8Zh+Zj8FxXF6ORMZ3S37OBsW6GdESiHCZlj8KZtd68JzHnNjT5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2PNU5D6OqMdbujcRjl1cIRpt19mXVC6x5bQQ1GvBqkQ=;
-	b=FwY8br0AmzRaLCLPkuokHikhm9FCk6qEwZlm6AGlaPE1zb8hnlfQMbt3EpjPH1+iugTy
-	 8elRv+GsAlGDFDbyEth9pN1pRffijecIggoGQpBmj9kVmhv2YYZ0EglmUzodgRCPOBm3q
-	 yORTTgMIJ1SkVYcGPu8sHmV+QuKFbYP7xHp58EJO8F18dvvqOqSjZuWerdztXSyY0dQmk
-	 M9ouqch/6McmgJU2FXwwtUIdxbZaojmrA34vqm0QqVFUZFtJR1QgtiniA/+Ky4bCOgBGj
-	 lTKXF2WeoCl86UlAVjOUa2kajcO0gtMGmaFE9sQUM2hT52mhraVJPQqYDI4CXbEX4rA==
+	bh=B8rZ/hPQY65rwt87XRmHQq2SeYWYgwE2w+7cxp5S9tM=;
+	b=3DCv7hWfZWpiJOyOPZ7wCd/ALMOKUP5Ea83mlr0NrcSaQWeowVkD4tu4mAiwR35rwaFR
+	 bAE61AXdSv/Ak9Z7IU2skZ8YDoHIxpv7G1C181gimx3avwa46VuXBJBGLU+ffsW2d8a/o
+	 x+6Y8mcH1d1Xb0ZF/n9yNHKhu1+3/DEIh9FqfEb1R4f4/IJTT+/R9aiS+eNQ3Scd1j4Pu
+	 vEgRll2jMAuEq1AUarSKwuFtsiQ+Bv6M/qO8MgyXAAFw0l4DjUctovaNIjvDGSsO7T0LB
+	 rmD6sKPSv5RAGgje8IHPn8VY72k+lySA7+yr5XCEsDDSk9Lvi8zoaV5LI+TccNTYTlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVD1DZyF;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zoXKuhf5;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B719D606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B719D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B1F606A325
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B1F606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVD1DZyF
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387609bc451so1540581eec.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:37:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zoXKuhf5
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d60183f9so3071986c88.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:37:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797089862; x=1797694662; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797089867; x=1797694667; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2PNU5D6OqMdbujcRjl1cIRpt19mXVC6x5bQQ1GvBqkQ=;
-        b=XVD1DZyFkc/BFyRzDOmKJY5W57einrLVabs9urFHcp8BfGmG1sXLKzr+BuwJbB7rkY
-         Pja9rprKQW7fC2wZ9ZxY6oCdwcI9BuxqYvWGLnTLohrGRUaRyBEja8pwc7+kamGQxjI6
-         vpKmeJLmyKOZ2C+0O4rL/Aj/jTW1qYRe+vnKABnqS5rsKwx+s/hgKN2x0Fl9IzBW6v5V
-         o2VpQ/JqGYG1+1WKtocAqUKu6NN996VNJ1+ApN3/lKw1ZNeuMP0nkivojb44fIxCnNlK
-         iPXt9E/dnafHn8LQ4Q+kKRoFrJ+IlJv3r5gIzGFdLnJEHPQtyCzq8rb4EEni3PilBSju
-         Nmcg==
+        bh=B8rZ/hPQY65rwt87XRmHQq2SeYWYgwE2w+7cxp5S9tM=;
+        b=zoXKuhf57p6njYJClL/w7W0uPzlhobY5FMXxp9b8wBwHxWSCiAVZDN7yZH6qu1WCYb
+         woBT6bl1IgoFF/NbFPBilALJPSTAxmi6sqcx/L9DeVXQd8bf7b2ghacm7XH8Za6eVQkG
+         BqHJjm+CPt1YB6ehRxhsJdL4ccHhUORjr5b3KzzvX1ESWKM6eJflFP8LtWWR9MBi5Ae9
+         yi4YZQlm8qQObt0wx817FyKaOggxYjkquauPPTJ4/AafoPL3y4lLgtveRJZTsKMPMeu8
+         +lB6aji0UEbTbb6RayMSXLBiiS7QQMYpGBb9u2RzW5fYMCWYc9Fs4uXF0Mk2TDPSs/mh
+         ldTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089862; x=1797694662;
+        d=1e100.net; s=20260707; t=1797089867; x=1797694667;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2PNU5D6OqMdbujcRjl1cIRpt19mXVC6x5bQQ1GvBqkQ=;
-        b=klWf8EayI8dLbvM2WpNHHonZXUh5Yd7IvqP03rsCSALbwUAY2OX6KAwUt40WbThLZv
-         NZOJ3bzyrxK3cPdldCDYUe7BgDd/qcdgD0+K/p4QhwxsZzUPM3K3BqUY4cnFMdVCLdam
-         2jPDKLURKhK00GYU0D7w+bHGph2+exi1ZWAtymTiv2/Fl80IVfS2vwS8OueTHDxRwRul
-         o+CMxtD2R2MyFQzB+5ozfWTKC5j6aUpXcTLzkhEECqhxQdIUMpZrCzvUg9V+9A2G4C7d
-         6IkGuwfERgujutaVeefqBMPZtjuGBzLFUPxpIHhejjAxsHU2r8372Ens+QaF3vEgaakl
-         88Kw==
-X-Forwarded-Encrypted: i=1; AL+hErEfZpbMl0PhDXLTANiSLkqFxG1mRbMnwRebU26s9NDz79pey9kYvfGU3ntiMqJJISh3kO5A2tY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEU1/KwL4EjWQGBQHw97r6kHbeKUw8P9E52xv/jwlRQhwE0Z4Yz
-	I1xFw6O5hNl8niMIpB2nQJ86m3rH3BJsycqo0wCqucNnShyUsBIoohuN
-X-Gm-Gg: AZFdTZfs3Ev0PXOLAounsjFvQ92Nd5dRjJpHCjqWh0VVenneNznst7zhBvGF3d0E/f0
-	/Tv2zvv0ZJq2wsTKG47ZBHzuBx84GnPXNKTSmzfDaDhezgGl9gHYt5X+nA0qkhKCTSPUH/jPRZe
-	N2tnksoYsy12yCoFbtKKMZxLBx2y70Qwk+nJlIO0wpHNbo9kF2rs42D+x1rAVmCs01Iu+15smnP
-	aU9eAnSPRCq7Z/oYqmt9peefcQV5dA4+m1QwP6OK6af4Pog0WL6/HB+7mfcVEG22vSELOK7O1Nd
-	2sJZfet46UNjN9Q0+T3IRTkzW+uGEWAUz4zAiRm1R9zxrx55C8wpvW+0AnCNwzIhuapi4QyP9z1
-	Usgkb4yhsbjRxAjIVywo1+dHFsRlucDTiMhMWFvjMlg+lXQP0am34+MksoZgewc+uv7Of0ciR21
-	oPiZ7Nce5qi7vQAXGD6L8gFQxjY1zyZ9jVqHpe/AKsdbf9SNVkE6kfxoeZvjaSa8ODE2Wo+h4B7
-	K0iXQS/r4VWu7hckoOoifOejGukg323oW7lhGeJIMW3iR1mC1BIO8OYParDl2oZzZ8NQ0Sqg3HQ
-	K3oAsHscro0ybqfXpCpA2TqKt/nsP4kWjKmpL/IWyj/GR/9Bbh5Eh5vkA9xrjnjTnIA=
-X-Received: by 2002:a05:7301:4e8a:b0:386:1901:d994 with SMTP id 5a478bee46e88-389f4beefa5mr2875641eec.5.1797089861885;
-        Sat, 12 Dec 2026 07:37:41 -0800 (PST)
+        bh=B8rZ/hPQY65rwt87XRmHQq2SeYWYgwE2w+7cxp5S9tM=;
+        b=XiPw/X//SzxihSxHhWVBUjWY8VUZjrb3zOFTeTPI42SOwvdllH4qktbjsqVJ+rnTqJ
+         WzsyCtarMUoyNYqVp7jHp6SHE2S6zQYnKZAkTe5v6qeALjMvQbHMA66rgxaSjQYuJjVC
+         hwjvzzYB17hVOxkPy2nAIYhsAeE1wJf5mzNJCExx7p187MYEnwQofL6ObadTGIVow219
+         uaVtWhVRaegExql6Jp6r2JduyfKuuFAUdO5rVCioLBdOOt943G4+7rcCWERvLYJ0NDz9
+         bkok2vzYMw2ZNZRVgO4TfTlefEdgHf8UmMNpyNgcpccgy5y7OY52/6olJ3JOqW9WvXNL
+         KmoA==
+X-Forwarded-Encrypted: i=1; AL+hErFDafHhp4P7Y/U+T12NSk44dv40NmaYxSxnNQN8mkaGar/4EkQcW95x/JKWlEzznWm3YQTqtTk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHWtNa5vNSUUQGRgz68xh20+xXp/rHKp0cIy7Zg8/3zuFlMPmT
+	ZLGc4TpJYpVVaHOd/OllqL7NZgggPnuTHUjSZ6k3Va3so2Mu9tkZnv1J
+X-Gm-Gg: AZFdTZfsN0V3VsVQcZl05lICpvFtFO1KYHgAhvBXKWG3yBOxTyNJlNG892pbeRESw0I
+	seRN1/7CoJeiFMNPDKLGUIYmJd+vthLXbf4CsFA0jsjlyoht1n0zhRE234U+Zsw2hYOjKqwL+Rn
+	oUhn7x6Fabf8Y38WhOywyfTl+zYvzdSJRlG03CJyY3FgB9jKZfwkDilkjxopwP0CepXuBl1WXY0
+	0QDH0Pgf21aBdn/ITkqeHitrDAvjyXnq4bH0VhxBzYoeGshkBEZV8nY05fhvJq+dcT/j0gaB1Y3
+	oFrs0U8qhuCtwAMHErxIE3uf4AH6TEkmfT8HICmOAvDWoEMw1ylq9ju14SEMAPlkd7rW/ooQt6q
+	jjynITo71gXrhPxcnv9NTMOeKRKxPX8hrxsuoIc9d0zRjPiaFH/8a3wIYTW58sU1nFvV66b5wUt
+	0XZLfMlinOOym8+XLqeXDxIHV5fFLtwhj9TwsdhA8Gtip7ctWoPbiFjE5jLzUTA0El4xY5rXmDb
+	AfI5RCmqh2rjhH0TUEsGwlgUPa55NJHwLoA3UvxKT4LYHRibMJEcdFA3LcXP7t5u2emT8QqbFfo
+	zNjtXQlHiNp6J9NkjZAHJgkMAgAeRq8KJ6t9O9ODWumAch/sdCvMDIZHL0PrQzrUcvtNVBfsFVd
+	MOtZ4GWwWC/7z
+X-Received: by 2002:a05:7301:6506:b0:386:b827:de97 with SMTP id 5a478bee46e88-389f63d76e3mr2392712eec.34.1797089867349;
+        Sat, 12 Dec 2026 07:37:47 -0800 (PST)
 Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm9497461eec.3.2026.12.12.07.37.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm9497461eec.3.2026.12.12.07.37.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:37:41 -0800 (PST)
+        Sat, 12 Dec 2026 07:37:47 -0800 (PST)
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -112,9 +113,9 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Mathieu Xhonneux <m.xhonneux@gmail.com>,
 	netdev@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH net v2 4/5] ipv6: clear encapsulation metadata after SRH decapsulation
-Date: Sun, 13 Dec 2026 00:37:11 +0900
-Message-ID: <a0d0f1222e2893746fcd592a9934783e4a9fe268.1797024885.git.kyuwoncho18@gmail.com>
+Subject: [PATCH net v2 5/5] bpf: clear encapsulation metadata after decapsulation
+Date: Sun, 13 Dec 2026 00:37:12 +0900
+Message-ID: <e345da1051735dd38570d067b0b5e1f7aba7a0a4.1797024885.git.kyuwoncho18@gmail.com>
 In-Reply-To: <cover.1797024885.git.kyuwoncho18@gmail.com>
 References: <cover.1797024885.git.kyuwoncho18@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -128,47 +129,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The SRv6 and RPL receive paths clear skb->encapsulation after removing an
-encapsulating routing header, but leave the inner protocol record behind.
-Nested encapsulation can therefore leave inner_network_header before
-skb->data after the second decapsulation.
+BPF skb room decapsulation clears skb->encapsulation after removing the
+requested tunnel layers.  Its helper returns early when that bit is
+already clear, even though inner_protocol can still hold a record from a
+non-GSO encapsulation.  The End.DT6 action likewise clears only the bit
+after pulling the outer IPv6 and SRH headers.
 
-The stale record can later be reused by an MPLS push and reach
-ovs_fragment() as a negative network offset.  Use skb_clear_encap() so
-both routing-header receive paths invalidate all encapsulation metadata
-when they expose the inner packet.
+Keep promotion of the inner transport header conditional on
+skb->encapsulation, because only then is that offset declared valid, but
+always call skb_clear_encap() for an adjust-room decapsulation.  Use the
+same helper for End.DT6 so neither path leaves protocol or checksum
+metadata for the removed encapsulation active.
 
-Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
-Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Fixes: ec20dee2f2c4 ("bpf: Clear decap state on skb_adjust_room shrink path")
+Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 ---
- net/ipv6/exthdrs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/core/filter.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index 843f78d2c6c0..ed4d45c6db1c 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -406,7 +406,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4e1e1b71049c..84f26e256206 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3783,13 +3783,12 @@ static void bpf_skb_clear_encap(struct sk_buff *skb, u32 off)
+ {
+ 	int thoff;
  
- 			skb_reset_network_header(skb);
- 			skb_reset_transport_header(skb);
--			skb->encapsulation = 0;
-+			skb_clear_encap(skb);
- 			if (hdr->nexthdr == NEXTHDR_IPV4)
- 				skb->protocol = htons(ETH_P_IP);
- 			__skb_tunnel_rx(skb, skb->dev, net);
-@@ -514,7 +514,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+-	if (!skb->encapsulation)
+-		return;
+-
+-	thoff = max(skb->inner_transport_header, skb->transport_header) -
+-		skb_headroom(skb);
+-	skb_set_transport_header(skb, max_t(int, thoff, off));
+-	skb->encapsulation = 0;
++	if (skb->encapsulation) {
++		thoff = max(skb->inner_transport_header,
++			    skb->transport_header) - skb_headroom(skb);
++		skb_set_transport_header(skb, max_t(int, thoff, off));
++	}
++	skb_clear_encap(skb);
+ }
  
- 			skb_reset_network_header(skb);
- 			skb_reset_transport_header(skb);
--			skb->encapsulation = 0;
-+			skb_clear_encap(skb);
+ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+@@ -7177,7 +7176,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
+ 		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
+ 		skb_reset_network_header(skb);
+ 		skb_reset_transport_header(skb);
+-		skb->encapsulation = 0;
++		skb_clear_encap(skb);
  
- 			__skb_tunnel_rx(skb, skb->dev, net);
- 
+ 		bpf_compute_data_pointers(skb);
+ 		bpf_update_srh_state(skb);
 -- 
 2.43.0
 
