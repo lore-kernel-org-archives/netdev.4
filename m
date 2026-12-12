@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037917;
-	b=MXVfqWhvrqbjfqhW526AzgzKrkXQBOqJOS5uMV5ey9+NOGD96eIvl7Q+iMP+++A82L5u
-	 M9d0OJ5Qce6PzKMIbjsPdhZsehg3PqXlgJFZRqY9YDx9Zg97ROqGfsWuOuKNhGY+g373A
-	 nvH+53IXIwia6bZTmopITjiioSeRLlYPy0IDKbD6WzraeVOwkheqpXCsRDRMTqOuS1rbU
-	 KgeQUaPng/rx3r6uE9E4xHC0LMTkZVGRUxcVbBOh/TkPaJJ50IQpr77dsz8+lKqq9CoUE
-	 Qi9PtEXiLizMvvq24V7IAiD0+BF/kFdHaIoHPUlejHOEgzQ87hztMsn+ekPg8a8H56w==
+	t=1797038023;
+	b=FhpnYc/tWl0aWgWbLocWJo8gbAOmQ7ND024njLpsglKCEBUnYjsAcFhfH7PMwkLm4y7r
+	 yoeg7ItSzL0JpM5h/UVYrC+Pej/L4hYFQ0tOe3e63usmMePFOaRcEmA+R3mG3Sd6PS9zG
+	 upV8riADXQeRNU/c9bsOTIvZI2KCNRAObnWWIk5zB7lltzfG+Y2ViRP7vrYauUBpEIXJt
+	 HOQuB/r6HY4mdpuRt5H4cd95HZJL6xgdEDHOnJsk5UqwNflcDmP865+ZdFQK0wF9WDuEZ
+	 t39BKfAA3KKte9PthbEA+WhirrUX6kK9jiEHpTlGy+0+fIRlQnjmCMQWCodHKtAqKnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037917;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nbbF3d4BQRNq2wSTNodauCLQKAPlHdMVKiybsA6DLe8=;
-	b=2ZQWaLkC7qHMsAFjhi9JeQaPe3YftRGJzI41Zg/HM+GfXaJ8IJCkEB9xq5coUu4kZYnZ
-	 QHwN8nWLe/Z0yXyy+Ex8lHL0DgALHE8w+FfrrBu+enYk36Vs7JiA83YCWQ+0GIn6KsxFC
-	 XDjJzWjRqaguWiQkM6OJhj9WEfeHTTa+jLUEI0FGsJY9CHfeiX0xrQlOdpWN42tgUJ/4H
-	 HWRvd0Uqz42Ypvv2+s9Cp4mg501LbGP/+keKMTt1bk6wh6wokzPBwTBsIsOmTGkfgGoYx
-	 nH2QTPOiqdoHz5q9EHjhSaYa3VqO48vFGGqghOTrU2srZU/Bdr7nzVRmWKS44Zn4Nmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038023;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=dp+h/mMSAHmPd8u6kBD2kVy5Cei5o7vq2iMmqBwME9o=;
+	b=gL7rRB4FchKb9tjw/DgJ1rTQlGD0y+vl5UcGXeUnOedZJ8DbzbUghHI46Waa09gcVVW6
+	 /Q2kIh+T18NEY5aOSYFG1k7QXWvk/wZaSCFshCT/mkRj7nysRyqQT5GvkvSGYHYuJ6A0L
+	 GBuGso4GTUQV+cOukHrRCmpJilLojRtSj/kdDwChemgAgWhTEFzRlTPfi6NXmn5Oc/wxv
+	 9Y9HcBNbLPUL5VHQJHlnGrlb1/Tue+FohHxJ+Nx0K08qUUKL0QXDfIgVa4gIpgaRvPcaV
+	 c1czQKy/SPx0BniAVWLSCGbp1gp0DASX+w2o2uyx5XN9fiwEt2kMCtIpUR+R7vJJEag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tuqNYbQB;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=akwd3cey;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4230C606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4230C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCFE606A31A;
+	Sat, 12 Dec 2026 01:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tuqNYbQB
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso805971a91.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797037916; x=1797642716; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nbbF3d4BQRNq2wSTNodauCLQKAPlHdMVKiybsA6DLe8=;
-        b=tuqNYbQBRpsaT/5W7kt4hy/1127LzV4ESo/YTx8t3A7h4ba3Oym8IUWTGyElMJB/DM
-         9B458uiK+iefMa0gfhg5xEk/LWMuy8Ky0g25Kc2cK28CBiMyObRRSNEa13wZlU3MWZ9s
-         mxc0GccfoqYKCtAVZLdpFzSkfquO73SyFT8lTvh2qC4KFG5XMnPO7/euY+NZZ8mWjqR1
-         1M69PArCTQr2AvLGXWfMqSOc/fDpzfYIgqRnysRLpmiqOPP/g/shTCqnum87OYOC8SyG
-         F0iI4JHzdvPMTNNB1i2A+JmS5dWLK6YX9c+qUA5sePXtnxO9VgyXKQ5gup7P2cJUohSx
-         kWqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037916; x=1797642716;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nbbF3d4BQRNq2wSTNodauCLQKAPlHdMVKiybsA6DLe8=;
-        b=HLK3pi4/gGuVMQ4SMcExE5Ny+54XwFTrembkTS2Nfvhsv5pE1T3r7CecLv7WTg85S5
-         P79QnfIssWJ6uG2nMsE/XON/bQ0CGw3LpM3xx5chIelgmum5iN/1gaSIG4rcbNZT31JZ
-         79NV1wDrUMCEh11ukj4qBeQJfhXvXX3XJ1v2Kq9KqT5v310IlW0Kgj45ppmi/Xxh9TTW
-         JJiCepExrNBCCgAi8MPTeg/bxMZlfZkZY6tIsjbfBquD0nKU123VyiFZvGQKSPaS9E3t
-         hXtPs7oY5T8rtJuLN3kq5dKuMlgiD+QGwGk0WIJIklB8oXuFnUHIlgn8ILZyAq9SyF14
-         DMng==
-X-Gm-Message-State: AB4q+uEuWJitYyIkRRU8yLkOtmAFtVvAizgj8H7c4TJ2tjiSxF2pJ4Fd
-	TczFksRclG7kjNpZbrNtyoGihRBLp0KAsrqods5Qqr8fb07jVPUO9dPI+odfeIXbwlTQHB2FivY
-	D//0ZJsA=
-X-Gm-Gg: AZFdTZdSTUE6t/fcqS2Pc1Rn4e3SAY/l/xPmbnpdwDQIo0HWmF35G1tj+n+6lLDu8Z8
-	F126tcTy3x6mT4GnrMyVZG1TPsoGS4K48yHcZwyUxUy7Ce2xzbKsrSGlhTdrGajuFdCRW/ndGK0
-	w5llO268vRL6hVHwnTVwr7hkJasi16Ybt4fH1t3OgcWWc2t61q1iIw1547RMhG8ZTRXvtQ3Hc6O
-	FkPVm3ZZwG1GTDGXMpapDBgMe49lY8zP5c5SZncuFBlL4LpCbebRSmRPWLagkQcV6WF4eDj470O
-	58M8jFsNvY+wUEL3l87Ys/gvPOAw7NNC0c/WMbI0CBQV/B0rwH3CxRbTZ4oVQbf6mISIRdF2OH/
-	3OoOuCeOd3D5MyYn25XBpk3XTHV8OXHl+F2mS7VgRu5HNoaQpYa6MEHg1rw3JEsUxRmLIrZ+iiK
-	VddFCWn6lfu07AYrbmW6xla1DaKghPJf4xTzdYS/GJ5sDvycitUg5+Q9ZtXq9x97HEROTBatZd4
-	5bgAcTXRqndetRrIftYZHh6oMQJxejPsXfr+9VFk8wy7rowr1/0HUAc0izPhGXgpHbnPgW6NyIU
-	xh+jjN9AyZzm1mqIXhLB+ek4uGeiOOuSdky1/EoMehgNk1NyI7yj+ujLzuQJtVTCSR4V/Zk=
-X-Received: by 2002:a17:90b:380b:b0:3b0:9fbf:894c with SMTP id 98e67ed59e1d1-3b8ba810f2dmr3440170a91.17.1797037916565;
-        Fri, 11 Dec 2026 17:11:56 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05aa35sm5774844a91.8.2026.12.11.17.11.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:11:56 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:11:54 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org, Dave Seddon <dave.seddon.ca@gmail.com>
-Subject: Re: [PATCH iproute2 1/2] tc: fix double free in class show -g in
- batch mode
-Message-ID: <20261211171154.560575fe@phoenix.local>
-In-Reply-To: <20261212005740.3486712-1-stephen@networkplumber.org>
-References: <20261212005740.3486712-1-stephen@networkplumber.org>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=akwd3cey
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=dp+h/mMSAHmPd8u6kBD2kVy5Cei5o7vq2iMmqBwME9o=; b=akwd3cey8I+S3qKVJeMhCOUrpm
+	shviBts1VFKQAHQHtKniuz9C/tkUPjUz1hD7cgG8trKf7l1/NHQknlBvFm9hnqEU+Vnj2EXEQH5mW
+	zqb2yVLqU4w9u9OgQzbfFQwN7+eqdScFLznsBf4leNJ29fvDekQLa2Zikg8z2FfCBi8I=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcBg1-004iEq-Br; Sat, 12 Dec 2026 02:13:29 +0100
+Date: Sat, 12 Dec 2026 02:13:29 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Tristram.Ha@microchip.com,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
+ can activate rx flow control
+Message-ID: <6f142d29-270b-45cf-8011-33021c34af78@lunn.ch>
+References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,26 +69,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211025047.12777-1-Tristram.Ha@microchip.com>
 
-On Fri, 11 Dec 2026 16:57:39 -0800
-Stephen Hemminger <stephen@networkplumber.org> wrote:
+On Thu, Dec 10, 2026 at 06:50:47PM -0800, Tristram.Ha@microchip.com wrote:
+> From: Tristram Ha <tristram.ha@microchip.com>
+> 
+> MAC cannot send PAUSE frames but can handle receiving PAUSE frames when
+> PAE function bit is enabled.
 
-> From: Dave Seddon <dave.seddon.ca@gmail.com>
-> 
-> graph_cls_show() frees each node but leaves it on its list, so the next
-> class show in the batch frees it again. Unlink the node first.
-> 
->   ip link add d1 type dummy
->   tc qdisc add dev d1 root handle 1: htb
->   tc class add dev d1 parent 1: classid 1:1 htb rate 1mbit
->   printf 'class show dev d1\nclass show dev d1\n' > b.txt
->   tc -g -batch b.txt
->   free(): double free detected in tcache 2
-> 
-> Fixes: d954b34a1f8d ("tc class: Show classes as ASCII graph")
-> Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+Maxime has dug into pause recently, so i will let Maxime correct me if
+i'm wrong.
 
-NVM
-Bad git send-email from wrong place in tree
+asymmetric pause allows the Rx and the Tx path to the configured
+independently. Symmetric pause has the Rx and the Tx path configured
+the same.
+
+> I think the capabilities work like PHY advertisement.  Just asymmetric
+> pause means the MAC only sends PAUSE.  Having both symmetric pause and
+> asymmetric pause means the MAC only receives PAUSE.  It can send PAUSE
+> but it won't.
+
+I would say you are wrong here. What you need is independent
+configuration of Rx and Tx. That means asymmetric pause.
+
+Plus you need to return -EOPNOTSUPP when the user tries to enable
+pause on Tx, since your hardware does not support that. As far as i
+understand phylink, you cannot express this using capabilities. You
+need the macb set_pauseparam function to enforce this.
+
+     Andrew
