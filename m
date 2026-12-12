@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037903;
-	b=nlVsV61OSBmzgt6Rov7oGOOp/ayVVsu4IXbdpNs51rrPU44jIqGaNCG1LW/fGE4y5veP
-	 dHq2aOZoVC8j6H4HjHJUIxYDMG35aCU1kERvxCeAKyYutnK0YFJI/lG2oD5Wqn4IYekFt
-	 ASCPVful2pwF+5Hcudvj1prAsao0uB3fLPkjNAVczmcAluZ9e3wiAOrf63icqwqZ9vCG1
-	 qDljJRez6rVIZtpCn7uaOWE5RfNQdl330mon/RtJzZU+THTEBSF8yrXvCqM5OJmO0dQXT
-	 R507gyZHKY9HFHzF1blW9UcbEG2GC2QPdvNa3cnSh9m12ztuUu4iYShpicdj/CIXvMA==
+	t=1797037904;
+	b=cT8NEdzUAX94cs9WKM2M4CYYqCf3jofpoV3I68nrAnw3DqXyE5WUkIGpI+4S166u5v18
+	 HttUk78PVLDp6fnK10RuEhm5Krw0ctiwk10PfKsnZ77cPcemttr7cH1WFV1WUicN/VeqU
+	 N3tsV6YF4KvDlpI1M/+UXX+f4tSwRNHW5UYMXueOkWVass6u6yJwHBuDmiN5ZJiXyePjR
+	 2HrNr3D1HaMsGHsRI+Kg1QnYiOC/ZMQN/OHn6z7F9s/NdvJky75LJLYI1Vdb+dwo4AluG
+	 9tviHNaU+NQqnPJ3g2t0/ePEn6tdh7p8qNjmPUoiyX1MRkHAB6etVHfYC9Ml4eE7bRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=POzWaiaCUYPN0sl+2rHcZXIk75TzmYmFwFOramdD9/A=;
-	b=fCqDhhgSP7+0xJ1PSeVgN2ZZRVAumSL3nESVeK0fD+u/Po/iq8Hf0Nfr1fhH7b+hiwWD
-	 TxAtpmz5YFCL+G0GyZbqeyI69H5nHb7cdQnfMhLasSZ5UZ295ft8qLiJOv7cbwn9s4lD/
-	 URjp58z0kGnhOiOqrSKucx20OC417WdOe0PRwQdT6wNfeAQMn9FR1c8fQ2mfEId3IWcQ8
-	 HkvCS5AM0LeHhC1T9FrIPnBR22jAf4lAA/Pe5jbaN5+Jyl9tX1KT4s75qx/BvemmSehkq
-	 ffvkSiFxJ0Qf8xE0s9Fhr9TVUa9M1Bm4v8BOMzU+ErOcnvDIdNajNj3bR1E4swiYubw==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=fGgPLiiyY4P9k4ziQux1u3gg78ItHqMo3/7Wat+PsU4=;
+	b=EPA40IRJ2U3xN/RwHqfHV1EHTuK04Lv0Aa83DkJ1T1XINCI3BKR+es7ZoSgq3Vkm0KLo
+	 rT2SDGVLUCL22HZaIpSM+5mUb9JTODOZl8V5/OPAIcktxdrRW2jAjLAOx5gHLpo0GCUiu
+	 umjMV9JVKf4DUAsYtLeRVTLxc8/7SZLhYNCKt2vnlQunnmfn5SzEzSGiriOqrD/GCvwvc
+	 LD16LXW8v8zXCqlp/cY2wrTGWKW9OoLnY5pJk3tYtjvOUlI70Iii2XdsREOsd9yQWkeXH
+	 nnr63awvFYRYYOr7Gd5TK3suGH2SGW+sSOJOdaaJwzJhqNWsEDxwpgZnxl/pXMW2PYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iCHoXjGD;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RV4hiFed;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA53D606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA53D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD93606A329
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD93606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iCHoXjGD
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923d6121736so32444746d6.3
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RV4hiFed
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921161ab1a2so20119616d6.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797037902; x=1797642702; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=POzWaiaCUYPN0sl+2rHcZXIk75TzmYmFwFOramdD9/A=;
-        b=iCHoXjGDPaS+BpPh1ACD1cv2lla9DIBtyBhmzeM9LGAlrs96zF+QV2xcDZfsZN/Izw
-         qaR9AfOpaItuIZCAiw8XUYCh5PHr//7InpNsTo81axbMyVnTlxHvFwKYgBdIKXFdxwIb
-         ToC4b1dX1PbEwo1itL0FSsyNe5NqqMAlZdLkXV+sSZbNwCRsx+kD994SJ2+e5rf9MC3/
-         QyKksoYNAL9HmztxXkiJ220SkyF22whqMICHQ8iUttmGlyavqAr04nc1nriZZrti2ukW
-         yFbBTxZscyXpwDIaljjV5E4r86FOKP4W+HLlMyeEm/UXq+hHYJF+lVZy3/sOF2kuOncU
-         3Gbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037902; x=1797642702;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797037903; x=1797642703; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=POzWaiaCUYPN0sl+2rHcZXIk75TzmYmFwFOramdD9/A=;
-        b=dDBLCD8qfRerWLce0xjQ0RSRLyvWHooTLqvA9LaH6E86V+IoUIdTuvVnxGkN6yFVw1
-         h/kwfpogwHqz+xdUuvjdp+Uue8U8tWJyhcB96LzlNAkln3QKhHdy86znN1pOzuBALVTy
-         fI0mu2Ss0WDiLzypooTS/3pcTv27+Kf0ajqBGoEyQrW7RWKc2DhKZumiAbcESap1uIbU
-         Q1pgJHrtEjBbz4ud//Z2/O/E3m6ql0C36fTPePUT7e8Asl0AXVFXUmsSwLcs6BSVXyjJ
-         4ay6o1yKK3p0YHW3JOumtvq2Abyt1FZW/xU3LP86jz+bznSTBL4q/4SWRPOwQVGz5O+x
-         ak3g==
-X-Gm-Message-State: AB4q+uG3Hu3aqtpPAydfsFq8UNfxpnJWgkqYkxhIs7g4Zsgp3KpzXPLE
-	xMvCBJqct25mXp5eeHw/Ar7bbgXwPuKyqVwfl1zbSoRgC0S8dlkapE6kcB9jeBhQkN25AFaIwmV
-	JLIwbYBxFPOM6PCNeYupceURemmRW0GypkLEAoYyEDQ9ssdP4rrJ3Z8fRpbF1r7qcAGZRQMPmeD
-	L9FJPdOhR8DGDEUDs5NP8PRQcIW5VEMw7Ca3CIOWMOMdnIXbnlZA3Uqm0HRVgd8as=
-X-Received: from qvwt4.prod.google.com ([2002:a05:6214:1544:b0:91c:7696:d255])
+        bh=fGgPLiiyY4P9k4ziQux1u3gg78ItHqMo3/7Wat+PsU4=;
+        b=RV4hiFedH9HWKyMU1zzPudrHRAkkndbv2bX97Qr271V/c5Qzq+TOOZudYXDjopI6EV
+         tFVgiG3bWm+PJO28+/PtH1MhQA9I+xtWIjb9dc+ApT/wQr1FVcJyho26d+GVVHrtMctX
+         k3EQnPpK+VIEEj9zKUIQ21m82kR1gWU9AQN/1u5aIPhovOkC8OqJFNst1eq8P7lTarU6
+         C4JJOtB5jNn3Tjew1dVfQF2s4v16Pa4Fo1ViOyuLBp0OBbrypuSaGaUen6FIZT9Uhp4M
+         m7PC5a1kv5NnB1NQMLdCGbsQYL7+RSl7mz+QiRyD5a8gsF+Ey01SnMfVmJPgpSwiIHOU
+         4i6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037903; x=1797642703;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fGgPLiiyY4P9k4ziQux1u3gg78ItHqMo3/7Wat+PsU4=;
+        b=zUwweYUCUcDJnH8egNgxe9hiTY9h8SX7smn7rKbCsdXTJJREJ1GwprNnnbjmUqysGs
+         9mpd4uJ6+lqJhC7DWg3oyu1LWHXWnlYBTX60Xn//3hHCYc5omhDqSq2oKTn0Xt+dbB1b
+         oCCklf+kkqxduvwUamGCTC00E3Bdr+UcmR3m7WQHlY58OEE/qECaixI22weZd726Ph4n
+         K0AYLNi3zAtNEkiuia5rTWkPMekgzRVX6+SrEyA6XrHK8njlXAWj23TfBW9BS32sY70V
+         HToURe7BKGCzKb4zVnUHJDA+EB+uS0CpvWbafhS+VZn0sjS0a5NH5hnnJDDSLmh1xjHf
+         gneA==
+X-Gm-Message-State: AB4q+uFmxQnwt9Wlg2EMpCezjaF8XS6/yveYyzA9xQ4RaWYhZ/ev7cKb
+	AmNTLYVMaHoTlox1NAz8JsgQJ4/36pi2nq/PBCDfxyD4QXqfuhhxaaRE2kbv6gDfnBgOFfUwt2a
+	IJ+TJWOu7rim/dkku2bGFvymk5/QdPekHRMXu/EAo2isIiOPWkmR10/+qIiAQnGFnP1YC0ZR+1D
+	mfdxuettntee2mRIQyqodM16LMEED75+nwtNlFFbPJfryR1q5lNSjChwlNNLNNc94=
+X-Received: from qvop8.prod.google.com ([2002:a0c:fac8:0:b0:921:b58f:f76e])
  (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:202b:b0:923:d02e:4ba9 with SMTP id 6a1803df08f44-923f5ec0e2emr7256036d6.56.1797037901468;
- Fri, 11 Dec 2026 17:11:41 -0800 (PST)
-Date: Sat, 12 Dec 2026 01:08:02 +0000
+ 2002:a05:6214:c2b:b0:921:d0e:3980 with SMTP id 6a1803df08f44-923f3dd09e7mr17392376d6.13.1797037902445;
+ Fri, 11 Dec 2026 17:11:42 -0800 (PST)
+Date: Sat, 12 Dec 2026 01:08:03 +0000
+In-Reply-To: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,9 +78,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212010810.3436586-1-namangulati@google.com>
-Subject: [RFC net-next 0/8] net: page_pool: premapped 2 MiB chunks for RX
+Message-ID: <20261212010810.3436586-2-namangulati@google.com>
+Subject: [RFC net-next 1/8] net: page_pool: support readable memory providers
 From: Naman Gulati <namangulati@google.com>
 To: netdev@vger.kernel.org
 Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
@@ -93,118 +96,66 @@ Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>,
 	Luigi Rizzo <lrizzo@google.com>, Naman Gulati <namangulati@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series adds a new memory provider (netdev_dma) that page-pool uses
-to obtain RX buffers backed by 2MiB chunks of memory managed &
-dma-mapped by the netdev_dma provider. This builds on the feedback in
-the DMA_PISA RFC [1] and Jakub's 2023 huge-page page_pool RFC [2].
+Memory providers so far hand out net_iovs that the kernel cannot read,
+and page_pool treats any provider as unreadable: page_pool_is_unreadable()
+returns true as soon as the pool has one. A provider could also serve
+ordinary pages that it maps for the device in its own way, for example
+from larger mappings, and drivers should treat those pages like any other.
 
-Motivation: Enabling IOMMU isolation of devices severely degrades
-networking performance as inline dma_map/unmap calls and IOTLB thrashing
-from churning individual IOTLB entries for large amounts of 4K pages in
-a burst of traffic add significant latency to the TX/RX path.
-Additionally, dynamically dma-mapping and unmapping memory in VMs with
-virtio-iommu dramatically amplifies the cost as each map/unmap becomes a
-vmexit.
+Add a readable bitfield to struct page_pool that a memory provider sets
+when it hands out ordinary readable pages.
 
-We plan on eliminating this IOMMU overhead over multiple patch series.
-This first one aims to lay the foundation with the netdev_dma memory
-provider that uses 2MiB dma-mapped chunks to reduce IOTLB thrashing from
-the RX datapath. Subsequent series will build on top of this to extend
-this provider and page-pool to the TX path. A rough sketch of the full
-implementation can be found at [3].
+netif_rxq_has_unreadable_mp() is left as it is: it looks at the provider
+installed on rxq->mp_params, where only unreadable user-space providers
+are installed.
 
-In this series the netdev_dma provider attaches to page_pools and owns a
-per-pool list of 2MiB huge-pages to allocate page-pool pages from. The
-provider splits the huge-pages into pages of the pool's order and tracks
-their lifecycle as they are vended out to pools and the protocol stack.
+Nothing changes for the existing providers, which are all installed on
+rxq->mp_params and leave pool->readable unset.
 
-Series layout:
-- Patches 1-3: page_pool hooks (readable providers, scrub callback on
-  destroy, slow-path fallback)
-- Patch 4: add split_page_compound() in mm/ for higher-order pools
-- Patches 5-7: netdev_dma provider and sysctl, orphan page reclaim,
-  and NUMA node tracking
-- Patch 8: documentation
+Signed-off-by: Naman Gulati <namangulati@google.com>
+---
+ include/net/page_pool/helpers.h | 10 +++++-----
+ include/net/page_pool/types.h   |  1 +
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Benchmarking:
-
-Neper tcp-stream with 32 threads, 200 flows on a large ARM64 system with
-SMMUv3 and 2x200G IDPF NICs with iommu in either identity or DMA-FQ
-mode.
-
-Throughput (Gbps) / busy cores:
-
-                    identity      4K            2M
-  RX, 1 NIC         190 / 5.4     190 / 5.6     190 / 5.4
-  RX, 2 NICs        389 / 13.0    370 / 16.0    388 / 12.4
-  bidir, 2 NICs     752 / 25.9    467 / 19.2    584 / 21.7
-
-IOTLB lookups / misses per second in the same runs:
-
-                    4K                2M
-  RX, 1 NIC         10.0M / 6.0M      7.8M / 0.45M
-  RX, 2 NICs        24.6M / 14.0M     24.1M / 0.95M
-  bidir, 2 NICs     23.8M / 16.3M     32.6M / 7.8M
-
-Enabling the netdev_dma provider shows clear gains on the RX path,
-drastically reducing IOTLB misses and bridging performance between iommu
-in identity and DMA-FQ mode. Bidirectional throughput suffers because of
-unmitigated costs in the TX path. Using the iommu in strict mode does
-not show significant improvements with this RX series alone, as each TCP
-ack triggers a synchronous IOTLB flush from dma_unmap.
-
-Out of scope from this series:
-1. TX path: As mentioned above the TX path suffers significantly when
-   the IOMMU is enabled. A future series will plug page-pool and the
-   netdev_dma memory provider into the TX page-frag allocation to make
-   TX draw from a pool of dma-mapped buffers similar to RX. See
-   prototype at [3].
-2. Metrics: The memory allocated by the provider should be reported
-   somewhere either via its own stats family or page-pool's existing
-   stats -- will address in a future series.
-3. Smarter buffer management: The current implementation uses a very
-   simple scheme to allocate and free chunks in the netdev_dma provider.
-   However we may want to make this a bit more intelligent by responding
-   to memory pressure on the host or trying to avoid internal
-   fragmentation within the chunks. This requires some more discussion
-   and is left out of scope to keep this series simple.
-
-[1] https://lore.kernel.org/linux-iommu/20261003212241.3432303-1-lrizzo@google.com/
-[2] https://lore.kernel.org/netdev/20230707183935.997267-1-kuba@kernel.org/
-[3] https://github.com/NamanGulati/linux/tree/netdev_dma_pool
-
-Luigi Rizzo (1):
-  mm: add split_page_compound()
-
-Naman Gulati (7):
-  net: page_pool: support readable memory providers
-  net: page_pool: add scrub callback for memory providers
-  net: page_pool: allow memory providers to fall back to regular pages
-  net: netdev_dma: Add the netdev_dma page-pool hugepage memory provider
-  net: netdev_dma: reclaim orphaned pages
-  net: netdev_dma: follow the page pool to another NUMA node
-  docs: net: document the netdev_dma page_pool memory provider
-
- Documentation/admin-guide/sysctl/net.rst |  27 +
- Documentation/networking/page_pool.rst   |  30 ++
- include/linux/mm.h                       |   2 +
- include/net/page_pool/helpers.h          |  10 +-
- include/net/page_pool/memory_provider.h  |  11 +
- include/net/page_pool/types.h            |   1 +
- net/core/dev.h                           |   1 +
- net/core/netdev_dma.h                    |   9 +
- net/core/page_pool_priv.h                |   2 +
- mm/page_alloc.c                          |  71 +++
- net/core/netdev_dma.c                    | 610 +++++++++++++++++++++++
- net/core/page_pool.c                     |  33 +-
- net/core/sysctl_net_core.c               |  11 +
- net/core/Makefile                        |   2 +-
- 14 files changed, 806 insertions(+), 14 deletions(-)
- create mode 100644 net/core/netdev_dma.h
- create mode 100644 net/core/netdev_dma.c
-
-
-base-commit: 57f165ff2f30491bc3511d24a52ca516751a268b
+diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/helpers.h
+index 28635ce9454e8..ffaf1decc144c 100644
+--- a/include/net/page_pool/helpers.h
++++ b/include/net/page_pool/helpers.h
+@@ -510,16 +510,16 @@ static inline void page_pool_nid_changed(struct page_pool *pool, int new_nid)
+  * @pool: queried page pool
+  *
+  * Check if page pool will return buffers which are unreadable to the CPU /
+- * kernel. This will only be the case if user space bound a memory provider (mp)
+- * which returns unreadable memory to the queue served by the page pool.
+- * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
+- * this helper will return false. See also netif_rxq_has_unreadable_mp().
++ * kernel. This is only the case when the pool uses a memory provider (mp)
++ * whose memory is not readable by the kernel. A readable memory provider, or
++ * %PP_FLAG_ALLOW_UNREADABLE_NETMEM with no mp bound, will return false.
++ * See also netif_rxq_has_unreadable_mp().
+  *
+  * Return: true if memory allocated by the page pool may be unreadable
+  */
+ static inline bool page_pool_is_unreadable(struct page_pool *pool)
+ {
+-	return !!pool->mp_ops;
++	return pool->mp_ops && !pool->readable;
+ }
+ 
+ #endif /* _NET_PAGE_POOL_HELPERS_H */
+diff --git a/include/net/page_pool/types.h b/include/net/page_pool/types.h
+index 6d543076a0c0b..00a6be5dec9c0 100644
+--- a/include/net/page_pool/types.h
++++ b/include/net/page_pool/types.h
+@@ -183,6 +183,7 @@ struct page_pool {
+ 	bool dma_map:1;			/* Perform DMA mapping */
+ 	bool dma_sync:1;		/* Perform DMA sync for device */
+ 	bool dma_sync_for_cpu:1;	/* Perform DMA sync for cpu */
++	bool readable:1;		/* Provider returns readable netmems */
+ #ifdef CONFIG_PAGE_POOL_STATS
+ 	bool system:1;			/* This is a global percpu pool */
+ #endif
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
