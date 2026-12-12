@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076355;
-	b=VdsRxo9/zyPQ4sOippG9uVvyMlX/IYEzvmi78gCdzOgEA/zJoWKWbfV3cauUyVxCPFZr
-	 d5s+mtNc13OtmSlPBsL+EVnHz0al7gRu00IIBjj8O8HvmqH8857LLAK+mEXfXEi6+rOhr
-	 pz56uo7JtOvuBl9UiheuoSx2DRCJcSd3SvUXXpK/5Pat/ikvlSx1tD8lTXzcYHfPYViGU
-	 Oj80BA8JY5rhdikf86p7gdaG2xAOFBYVWH1l12nTip/r+PphO21FcGKFyT+PtqEJiv/ja
-	 zDlh5jrBO7dnkBG1ZMgzwnZmjlSIjg1WHNVcx1IU+Uo6AbYDNuzjA2pYI3ek51e4xJA==
+	t=1797076449;
+	b=JP1kqoGXRjv9bwPeAMPFSHkws+tnPEp0lOiN75gHXjN5SdJTl5heEMgZ9oB+SW1LI0Jm
+	 Gcy09aoRmTr97zmOUqGqxHckFRRwBsiubcRg2Z/TFAxY2aiw8dxoXoCEjgT91V9XgUIrd
+	 2mdVlbenqnH+K7bj9bLvc0FA1kDRUTHKOfKXNB2nVlTVH9EKGYhhdzJvslbHQfSk1uDVX
+	 8MPJfCFZH8uHIkkjlvKaUJWSeEQM5hjGbninel9vGCZUDoXcQVjwnEY9uou0oszg8t+Ph
+	 m7WvgMq94xZbwxJ1KczmBORCNX9Da1aOBHbWlUAW+2oH63PnTfzj15iecMLFv/GCQ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076355;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=pKbSITY15I2wEy5QTucs2IcSm7L6Utl9Hza7mlbT+I8=;
-	b=GAAqjQPIDYe5pfX5vKk0ze9AKEvbfNXOPColK35QcBFVlFiHNOuvJZoVXeesXR3XZLMK
-	 sJLYw+HAiXViG9shGhsNr0O+j4f35LgGYspejJMcJms69mSPu5vufMO/XU38OV8QlA9zQ
-	 ufOlwqhjM82w12z6B6KlnQHs2KLPws9dfiPoBZRt1njraEHssqYBLt4d0rj4hQBnWbc0H
-	 7AmdZXX4VjYiyUn/5Ef7m87BmnDHMD7ZimaDji6Avzp2Dh80no5TtBLtZAS45d05+gN7l
-	 oWmf+VVVj6h6k84D70k2ZTUJvAzZ4sKpKmPea1xlkVmx/XRgmgDGyvnsipYTAfdNVBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076449;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZfDiqOmV8hukDPDU1R4zxYMJE724ed0sgRsLqUJWS3Q=;
+	b=ERO/4PlZ+T1MrqULaMGbg15mUiqIoehuspaHl1Q26nkchddaNstyTXqp4Qjkzm2VRK9/
+	 7BvY3+G9kMJipvJ3ZGXMMjLUG38+sYy+0w/Ch1dXVKhfwkxlAUUt4HdIhEbwn+ED4q8/H
+	 jLtKpkiqkZFBZP0Iq0ZdLkBcS9jBStmRe77ESjgkM3Qzym9EST2marcPUQMbqGtq0IuyC
+	 uIos5/OAeH6EZVFUqKLjWAz7PF1j6kwjvxszDU8QuTkXhpXoVlKjj5d/6b0hQT4rfLva6
+	 tLnzJeiIr6lwTA1rgRkMVLIPVuQnH2ktZk0YX7S2c9fYL5/+2ACaHnyraUjufaCQStg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.128
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=gpezwopO;
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EB2606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 11:52:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EB2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b1c6cb11fso404352eaf.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 03:52:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797076354; x=1797681154;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pKbSITY15I2wEy5QTucs2IcSm7L6Utl9Hza7mlbT+I8=;
-        b=b+aIjvcx4bN6+h6xMQzAVZ5XKWpmrpkSMvrNE4DHVVMDtn84YNrhD6zGhNeLgNF54P
-         lIpJam7i2GhnpdPzER0fp+bhDzvRkf3dIffQIfo1hDf50nyvl8DfToLScGTKd1pYwfKa
-         LHamu1ea63iBieO16AzrrZ31nIzKGzFVQaODH7OxyKptQ5STP3vn1/gCwcbQO6y8hvMM
-         HvKUJf9dF0nPJewnOicqrT4DyUrsOQR7ow01K/pcpcl8ja9f1HD34b/ga13TKjMHiqM2
-         xrjpCaoW/e4dKiGihE+UaVUk3SANX8DNzQXmfm7Z5fPKSlzv4wnHRkybPULyaXKVl1GK
-         NjEw==
-X-Forwarded-Encrypted: i=1; AL+hErFKA6lb/L+1GyS5TYR9m4Xf7q4VTPQMSk6ZxrczRG8PV30QWUhaa2Eca0JK8UgnGbJI14mMK6Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/EujKT4xbW3G2MdmCtOAWqh5zx8p91BtXlg4Y3gicRHq9G2IJe
-	Ts/jlRoZIAuaZf2XB74/n6q45juVL4t0a0Lm9zYCYK/PbKddiJRe90FysIVKSR17jIm2KUsKEIb
-	8njqYCDtyym2Qu+PkMp17XPZT3ud7aezXqitD22MZw+R2wrRb2UW+CYudP08=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CF9606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 11:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=gpezwopO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797076443;
+	bh=ZfDiqOmV8hukDPDU1R4zxYMJE724ed0sgRsLqUJWS3Q=;
+	h=From:To:Cc:Subject:Date;
+	b=gpezwopOaQJOz3pxc10cqhrjsMCLH5wDUuw3vAqQjDAWTacb+6EJsVuMHLS7JeP/B
+	 i6C07IyFCYcwo6LSYfpMSZbQARQHf9s0HWtsRMo0lbWnBVpPYaivKbL0PODboQ7gEf
+	 1e2+lr1oCSC61EaSMNav9JyqHDznimmbszAZ8FDU=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id D8087C31; Sat, 12 Dec 2026 19:54:00 +0800
+X-QQ-mid: xmsmtpt1797076440tgobrpl2q
+Message-ID: <tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com>
+X-QQ-XMAILINFO: NtJ3KPVhtqcif0IVpTeMQyDx6I0VRC4fOXMGEZ3Z0jeCJ8jneavATvbPhabQ1Q
+	 LmHbo9MCd2EPUYRmTy+ey+5SYgRQOeMXLxe/00tq9sr93TGztBmWZG0V/VsBB1GOYSkweyy78iaw
+	 l5MtgQGRnDGqdT+yj70RZSgkC/0Vjfg3pnUB8hUQ0DDeAcgNtCusx7HR9hf5hqZWMofvWRz8cFuh
+	 CgAOEJTjnhQ9e1VcUHO83xwYDY0WgH1J2LJPbcaIgYF9GjwEcuJoF/XOe9Saax7haN7sxJ008vlk
+	 XJTgmPYB40mqhtGDhbm0lR6BM6EITFJ+xtkG2I9Ymkz/M1iZBUb1qlCbaldwH7Aa5UzYewYN6JjF
+	 SPwebPUnWgfLiMWddtabbWvOBcPYQJSXQVe+KIZ7omgXGMFn+cixwWCsVvJRjTDdJrRIYF/IxZF8
+	 LpsRwv4ebiEVqOtNmkfWjZF1Gur3cuWNGgvPykAavSorQtGYsyVekmIJmpoKodZEqFjkTz78LlO9
+	 uTXlDVZq7e4G3fvMOcX65J3FWaXFP0oS6HUIWehsFHLtZJ6RY0uTJEME+C3XYq4USdycIH0/qTjZ
+	 G1Qu+PldmE+b99yUo8A2FwGKGogxmJWjr/CP0xvXL1si3lHxo2J84k12R/c5SAxRHoOw2Ow/+iJe
+	 j2OLlgMicsqIYQObJLjAFvsbljhJqFu4JPcCBQ8MXH81MyPUwOKRrg8te+kGcweRe7AExSdflsC7
+	 UmKM7N5dQci5Vl30ODxZt+TM6BMOf4gFY8dR3lGs1q17Tc6esiObcpCvo7S8ZYTtZ6Oo+Xu3gtHH
+	 Rt1h/AY5bZwBCSZkNbJe3cTu5Vmo+IAuToz/3RViSVT3Fj00+wQIBc/LA6as9ffpYt7ETUYK4wxy
+	 TROORG+0uVB7qRO9jd+gRbMT6GwtzAwj8SuXkOkMGlT0RhpNHfFsnKySXlBpF1DAiySeg2WU/9PP
+	 uri2mdkr4GJeopNOotrTe/9leG9JAG1nZ5fmS2ekUD5zysokDU8artxnIiEkGzMsRMRrpAyR44+v
+	 4vtPHUv2nBy+63NmyLvmZaQNqgYbz9N3G3b29HT1J+lgGtR95V7J9/m6duuNF+vrYhHUFiV5FuFC
+	 AvT5OgDA1VpzS7IvJvdmyjvzBocuE1+CooVXcy
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH net] net: ns83820: drain RX tasklet and refill work on remove
+Date: Sat, 12 Dec 2026 11:53:57 +0000
+X-OQ-MSGID: <20261212115357.2092842-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,211 +83,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:4d0b:b0:71c:5dc6:e36d with SMTP id
- 006d021491bc7-71c6250176fmr641940eaf.86.1797076354553; Sat, 12 Dec 2026
- 03:52:34 -0800 (PST)
-Date: Sat, 12 Dec 2026 03:52:34 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
-Subject: [syzbot] [x25?] inconsistent lock state in __serial8250_console_fifo_write
-From: syzbot <syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com>
-To: davem@davemloft.net, duoming@zju.edu.cn, edumazet@kernel.org, 
-	horms@kernel.org, kuba@kernel.org, linma@zju.edu.cn, 
-	linux-kernel@vger.kernel.org, linux-x25@vger.kernel.org, ms@dev.tdt.de, 
-	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+ns83820_remove_one() unmaps MMIO and frees the netdev without draining
+rx_tasklet and tq_refill. A pending tasklet can access the unmapped device,
+and refill work can access freed private state.
 
-syzbot found the following issue on:
+Kill the RX tasklet before cancelling refill work so the tasklet cannot
+enqueue new work after cancellation.
 
-HEAD commit:    d61ae230f2f0 netdevsim: fix the inverted queue count check..
-git tree:       net-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=162546cd580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e9d235254b80f741
-dashboard link: https://syzkaller.appspot.com/bug?extid=6f96d78f2147721f0005
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Found by static analysis and validated with KASAN on Linux 7.4-rc6
+under QEMU using an emulated e1000 as a substitute device. A helper
+altered PCI/RX state and manually queued refill work with a delayed
+callback. The UAF occurred in three unpatched runs and was absent
+in the patched run with the same helper.
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/eb06c9814b3c/disk-d61ae230.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/40a1c126170e/vmlinux-d61ae230.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/b3da3dfa3724/bzImage-d61ae230.xz
-
-The issue was bisected by AI to:
-
-commit 7781607938c8371d4c2b243527430241c62e39c2
-Author: Duoming Zhou <duoming@zju.edu.cn>
-Date:   Sat Mar 26 10:43:46 2022 +0000
-
-    net/x25: Fix null-ptr-deref caused by x25_disconnect
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=c671e51e-8c23-4fcf-8db6-e2aeee82befd
-
-AI-generated root cause summary:
-x25_kill_by_neigh() in net/x25/af_x25.c acquires the sleeping socket lock via
-lock_sock(s) and release_sock(s), even though it is invoked from softirq
-(bottom-half) context during network packet reception. Specifically,
-lapbeth_napi_poll() -> netif_receive_skb_core() -> x25_lapb_receive_frame()
-calls x25_link_terminated() or x25_receive_data() -> x25_link_control() in
-net/x25/x25_link.c, both of which call x25_kill_by_neigh(). Because lock_sock()
-has mutex semantics (acquiring sk->sk_lock.dep_map with softirqs enabled in
-process context such as x25_bind(), and calling __lock_sock() -> schedule() if
-sk->sk_lock.owned is set), calling it in softirq context violates locking rules
-and triggers lockdep's inconsistent lock state warning ({SOFTIRQ-ON-W} ->
-{IN-SOFTIRQ-W}).
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6f96d78f2147721f0005
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 7781607938c8 ("net/x25: Fix null-ptr-deref caused by x25_disconnect")
-
-================================
-WARNING: inconsistent lock state
-syzkaller #0 Not tainted
---------------------------------
-inconsistent {SOFTIRQ-ON-W} -> {IN-SOFTIRQ-W} usage.
-ksoftirqd/0/16 [HC0[0]:SC1[1]:HE1:SE0] takes:
-ffff88807b90a260 (sk_lock-AF_X25){+.?.}-{0:0}, at: lock_sock include/net/sock.h:1743 [inline]
-ffff88807b90a260 (sk_lock-AF_X25){+.?.}-{0:0}, at: x25_kill_by_neigh+0x10d/0x250 net/x25/af_x25.c:1776
-{SOFTIRQ-ON-W} state was registered at:
-  lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-  lock_sock_nested+0x41/0x100 net/core/sock.c:3925
-  lock_sock include/net/sock.h:1743 [inline]
-  x25_bind+0x209/0x450 net/x25/af_x25.c:692
-  __sys_bind_socket net/socket.c:1947 [inline]
-  __sys_bind+0x2e3/0x410 net/socket.c:1978
-  __do_sys_bind net/socket.c:1983 [inline]
-  __se_sys_bind net/socket.c:1981 [inline]
-  __x64_sys_bind+0x7a/0x90 net/socket.c:1981
-  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-  do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-irq event stamp: 8907644
-hardirqs last  enabled at (8907644): [<ffffffff818980d6>] __local_bh_enable_ip+0xd6/0x140 kernel/softirq.c:478
-hardirqs last disabled at (8907643): [<ffffffff81898072>] __local_bh_enable_ip+0x72/0x140 kernel/softirq.c:455
-softirqs last  enabled at (8907578): [<ffffffff8189ae16>] run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
-softirqs last disabled at (8907583): [<ffffffff8189ae16>] run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
-
-other info that might help us debug this:
- Possible unsafe locking scenario:
-
-       CPU0
-       ----
-  lock(sk_lock-AF_X25);
-  <Interrupt>
-    lock(sk_lock-AF_X25);
-NMI backtrace for cpu 0
-CPU: 0 UID: 0 PID: 16 Comm: ksoftirqd/0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:io_serial_out+0x7c/0xc0 drivers/tty/serial/8250/8250_port.c:432
-Code: 4e 41 fc 44 89 f9 d3 e5 49 83 c6 40 4c 89 f0 48 c1 e8 03 42 80 3c 20 00 74 08 4c 89 f7 e8 fc 9a b9 fc 41 03 2e 89 d8 89 ea ee <5b> 41 5c 41 5e 41 5f 5d c3 cc cc cc cc cc 44 89 f9 80 e1 07 38 c1
-RSP: 0018:ffffc90000156ee0 EFLAGS: 00000002
-RAX: 0000000000000049 RBX: 0000000000000049 RCX: 0000000000000000
-RDX: 00000000000003f8 RSI: 0000000000000100 RDI: 0000000000000020
-RBP: 00000000000003f8 R08: 0000000000000100 R09: 0000000000000004
-R10: dffffc0000000000 R11: ffffffff858801a0 R12: dffffc0000000000
-R13: 0000000000000049 R14: ffffffff9c22bf40 R15: 0000000000000000
-FS:  0000000000000000(0000) GS:ffff8881233e3000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fe2159656c8 CR3: 0000000044722000 CR4: 00000000003526f0
+BUG: KASAN: slab-use-after-free in queue_refill+0x23/0x1c0 [ns83820]
+Read of size 8 at addr ffff8880111a90d0 by task kworker/1:1/40
 Call Trace:
- <TASK>
- serial_port_out include/linux/serial_core.h:817 [inline]
- serial8250_console_putchar drivers/tty/serial/8250/8250_port.c:3311 [inline]
- __serial8250_console_fifo_write+0x1e6/0x3e0 drivers/tty/serial/8250/8250_port.c:3383
- serial8250_console_fifo_write drivers/tty/serial/8250/8250_port.c:3402 [inline]
- __serial8250_console_write drivers/tty/serial/8250/8250_port.c:3456 [inline]
- serial8250_console_write+0xa7e/0x1200 drivers/tty/serial/8250/8250_port.c:3520
- nbcon_emit_next_record+0xef5/0x1a90 kernel/printk/nbcon.c:-1
- __nbcon_atomic_flush_pending_con+0x1d2/0x370 kernel/printk/nbcon.c:1592
- nbcon_atomic_flush_pending_con kernel/printk/nbcon.c:1626 [inline]
- __nbcon_atomic_flush_pending+0x37f/0x440 kernel/printk/nbcon.c:1675
- vprintk_emit+0x1a6/0x5f0 kernel/printk/printk.c:2458
- _printk+0xdd/0x130 kernel/printk/printk.c:2504
- print_usage_bug_scenario kernel/locking/lockdep.c:4046 [inline]
- print_usage_bug+0x267/0x2e0 kernel/locking/lockdep.c:4081
- valid_state+0xbe/0xf0 kernel/locking/lockdep.c:4100
- mark_lock_irq+0x36/0x380 kernel/locking/lockdep.c:4311
- mark_lock+0x117/0x190 kernel/locking/lockdep.c:4797
- mark_usage kernel/locking/lockdep.c:-1 [inline]
- __lock_acquire+0x71e/0x2de0 kernel/locking/lockdep.c:5242
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- lock_sock_nested+0x41/0x100 net/core/sock.c:3925
- lock_sock include/net/sock.h:1743 [inline]
- x25_kill_by_neigh+0x10d/0x250 net/x25/af_x25.c:1776
- x25_lapb_receive_frame+0x1a1/0xf80 net/x25/x25_dev.c:138
- __netif_receive_skb_one_core net/core/dev.c:6501 [inline]
- netif_receive_skb_core+0x2a6/0x2b0 net/core/dev.c:6526
- lapbeth_napi_poll+0x42/0x90 drivers/net/wan/lapbether.c:100
- __napi_poll+0xaa/0x330 net/core/dev.c:8066
- napi_poll net/core/dev.c:8129 [inline]
- net_rx_action+0x61d/0xf50 net/core/dev.c:8286
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
- smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	4e                   	rex.WRX
-   1:	41 fc                	rex.B cld
-   3:	44 89 f9             	mov    %r15d,%ecx
-   6:	d3 e5                	shl    %cl,%ebp
-   8:	49 83 c6 40          	add    $0x40,%r14
-   c:	4c 89 f0             	mov    %r14,%rax
-   f:	48 c1 e8 03          	shr    $0x3,%rax
-  13:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1)
-  18:	74 08                	je     0x22
-  1a:	4c 89 f7             	mov    %r14,%rdi
-  1d:	e8 fc 9a b9 fc       	call   0xfcb99b1e
-  22:	41 03 2e             	add    (%r14),%ebp
-  25:	89 d8                	mov    %ebx,%eax
-  27:	89 ea                	mov    %ebp,%edx
-  29:	ee                   	out    %al,(%dx)
-* 2a:	5b                   	pop    %rbx <-- trapping instruction
-  2b:	41 5c                	pop    %r12
-  2d:	41 5e                	pop    %r14
-  2f:	41 5f                	pop    %r15
-  31:	5d                   	pop    %rbp
-  32:	c3                   	ret
-  33:	cc                   	int3
-  34:	cc                   	int3
-  35:	cc                   	int3
-  36:	cc                   	int3
-  37:	cc                   	int3
-  38:	44 89 f9             	mov    %r15d,%ecx
-  3b:	80 e1 07             	and    $0x7,%cl
-  3e:	38 c1                	cmp    %al,%cl
+ __asan_load8+0x94/0x100
+ queue_refill+0x23/0x1c0 [ns83820]
+ delayed_refill+0x70/0xc0 [ns83820_trigger]
+ process_one_work+0xbd6/0x1040
+ worker_thread+0x3da/0x800
+ kthread+0x297/0x300
+Allocated by task 83 on cpu 0:
+ alloc_netdev_mqs+0x11a/0xec0
+ ns83820_init_one+0xf1/0xdc0 [ns83820]
+Freed by task 12 on cpu 0:
+ kfree+0x165/0x700
+ netdev_release+0x67/0x80
+ device_release+0x8b/0x180
 
-
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/net/ethernet/natsemi/ns83820.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Test baseline: 292ac9b693fa (Linux 7.4-rc6).
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Validation covered synthetic refill-work teardown only. The RX tasklet
+path, natural timing and physical DP83820 hardware were not tested.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+A reproducer is available privately.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+diff --git a/drivers/net/ethernet/natsemi/ns83820.c b/drivers/net/ethernet/natsemi/ns83820.c
+--- a/drivers/net/ethernet/natsemi/ns83820.c
++++ b/drivers/net/ethernet/natsemi/ns83820.c
+@@ -2209,6 +2209,8 @@
+ 
+ 	unregister_netdev(ndev);
+ 	free_irq(dev->pci_dev->irq, ndev);
++	tasklet_kill(&dev->rx_tasklet);
++	cancel_work_sync(&dev->tq_refill);
+ 	iounmap(dev->base);
+ 	dma_free_coherent(&dev->pci_dev->dev, 4 * DESC_SIZE * NR_TX_DESC,
+ 			  dev->tx_descs, dev->tx_phy_descs);
+-- 
+2.43.0
 
-If you want to undo deduplication, reply with:
-#syz undup
