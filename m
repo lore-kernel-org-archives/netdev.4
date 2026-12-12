@@ -1,61 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075536;
-	b=KoWBhoVbj7bbY4/f7b9Mie+sP7wP4yfjtK92UKxTAd2lUYprRuR7HV4DONtP1F0lcWlD
-	 FUvhgUFPvXYoTPHthOtanjC3uPRYv7gfVmt4nOXgzQI/E80Mbv3cVQ7Aj1GB2lFpzr4pU
-	 9O8rcel6bz8mdK6zlwljZkipMDVmrAxhf96ixsq7XkeNO38SsoD6gj/dpUmkqPhHRidWk
-	 zd7xxwH8ATB1aSl2IfKEPq2dZBdg4hutfQBO0HjavwTYcxiyiMfpPEhcg+vmWqGXeXWtq
-	 +oRbQ58dk0Yk9riXx4MCerhfs8RnN8T+JJ4IKCMplJEXIO5E4YKN2SFMazzgi9Ay9sA==
+	t=1797075825;
+	b=3ayB9+VPJMfZ9ZyjWGboNENcGrsUlN1aL84GIhql2XwkGpeK2/VGTkuVYczGuT8YVVdX
+	 pkfVvQh4mngrfqTdTpp+IpwYXljOwgWY+92nEr8uANbDnZQwSZ5g5mmS7cuIAytuoFKeK
+	 zk1ls1RmAKFFGI7mSI3KMYzRWKFw8h/Lw4U6Ne617Sxjyg2OBpRWC06zbIQCM/UFTUCUs
+	 OrChYnlbD/QMtriuAv4TjkSNYhY1QuB2MeaPP0Wyrcps0rNPWeyUKkQ8ltJht/7zSQAdl
+	 /MX9+xbscoAfZdIEMNo1fTqQ1jLk/5sDeFjggU+4PmjbcA4heFDS4P9U1/gicrMjz/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075536;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HCiw9EuPCz1LDEhEUgA0WcN2YdE6E9gtzmiKxqcjqJk=;
-	b=VUtIl4GuEzoc5JXSEHb8VfysncnP+YSF7iBryekAknZFtkLXheAUF49GRXXenTBqf1mp
-	 Wnietg3auu+ly3bQUJ+B5/OCDDrMkv90kkwW/boGA8FJfTmYA5XEIYCWviux9/jpskO9u
-	 4OUaX7wsWBBhdTxuMncsyxoH8ey4MgKBbPX/Zs+mc1BhS8E6tMkxfD4UdcPRBQMY5Cj0F
-	 gwq87YYR4Q5sE22YUHiikmFLaYdpKm2jxt6UhOKmcT4bDOR1ZiFrdOOkAYl/zZviLLjV8
-	 xcHagpysEn0NDO1NZ9pyyJ60vtmFgPiaSHRc2qWM37pBOYzfk0LLzATvyIl3Tk5DF/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075825;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jIXiIJph45OMo6VIiJJdqoIY+WFbrN/RyTf4zFJlC18=;
+	b=DzF1FFeeb362DKrpwr1vVVLBitYPZ6JG8SZ/4MVAuOtRRJWV4g4T2ySciuQ6s56LH3bf
+	 9fyR25c41Ifs64p4eahLUTTq3TNgW3BxUWuMHAIz2llgrGdclo88EYXtb8SYyrdVfwyur
+	 gCuQzDdGafDAkv34z858WK1Fj01IfvY5DTuWltRhWh3kyXdMuoqEnEejUJrSBzrIUeItV
+	 Xayegk7jtXG5ALDQC7BUU6gugyqNDXwonGhbEg7docVCRLxvaBsDaOPS+3FD5z4CljML1
+	 mafok+mu6dHI3u2/G81ed7MDDquAxgYF75kRU9Hwb1XIFQ9Ue/fgr/Vn+odLtp9uzjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSik7X6o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=zCxBQ5ly;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95764606A31A;
-	Sat, 12 Dec 2026 11:38:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8EB606A31A;
+	Sat, 12 Dec 2026 11:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8EB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSik7X6o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D341F01562;
-	Sat, 12 Dec 2026 11:38:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797075536;
-	bh=HCiw9EuPCz1LDEhEUgA0WcN2YdE6E9gtzmiKxqcjqJk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WSik7X6oYMsHGd0z2Kc+/OUrlZC0qINEUS7mxW9J6CE2guVwFauKAUNaSPXVAUUGz
-	 5v1gs8uRR5OWTFFH7uQwPWZ85dP9Yv44gClP2IrzNY4yrhFM1zfculh3zuUnvq+l0w
-	 Us4o57I2XvXx306KvTlWccip0Hie5pTtVX6RUDPhEu4uKg72zEVS5E/vRDTi1zi+IR
-	 JRmj7RK0eVUknUTi8thZ0Nh1vypQZ6GitYXCbIZCRhgFX9uLVpNHwlPAuQEK9aleyC
-	 VmmpRBd/adpNtwSLkgVJEV3/xDsNULDmuDJrb/GofEw9xkKRgwdbg4xLfweOHNeSkR
-	 i59nmAXLxZJqg==
-Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-From: netdev-bot+sashiko@kernel.org
-To: gargaditya@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-Date: Sat, 12 Dec 2026 11:38:54 +0000
-Message-ID: <179707553484.3148.12194289387799578494@kernel.org>
-In-Reply-To: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
-References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=zCxBQ5ly
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797075820;
+	bh=jIXiIJph45OMo6VIiJJdqoIY+WFbrN/RyTf4zFJlC18=;
+	h=From:To:Cc:Subject:Date;
+	b=zCxBQ5lyK0awgayXuMuP43pUejX7n04y7HxcqHo66yz16rAtSRog0kDLTfKdEmDTG
+	 09LwhBLer8zj/KwlVahyC3pcNe5f4AW7Zk0xBAcLZ0KwGHA/9NXbZRZtoGRw+QuafH
+	 rKinsHWA7E543ABQAk4F8QyduppKH7A5VfrFymio=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id AE53E45E; Sat, 12 Dec 2026 19:43:37 +0800
+X-QQ-mid: xmsmtpt1797075817t3p07ydxj
+Message-ID: <tencent_82399D4D5123EC011E84B8D81F6A482B3007@qq.com>
+X-QQ-XMAILINFO: NeshAIv1+ONR//DvrdtBDC8CpeEiERDqsDkezWTRC9RBetAyB1QZqrCwp+GjeC
+	 LvDjyl5uEg91N++JJ2LNCEFqLfpNGdMYZbdLSwL0EKzEHLnSGtLG4ZFAnFbDaVU6fErzASR0s/UM
+	 ep8HR5IBWlVVxuFCvhCNMxzVPaSxLepSAr8C0SO3OY4JyFbwrCZZ4WDhtjwXMAXQmeLtjcPovF4I
+	 94YVHs72sSU2jqnHnHx44X4uHAlcsiZZboQG/aMccvMkU8QZEsI+aZKjxWpZwIy4c8GgoX1eQaZv
+	 dQXAW4NBM1shAEItNBKQxWtveZfWUccGO8YxvcTLmzKZI7dkGGb6GrryonxHVsDL+hrzBNbKKjQC
+	 vzO28401KmqQnvkuPgBQ0tt+SdWLQY0MOm7wCX61clxZy9GXvNd0nwPSsk3eYDK1s6dE4qLhOmCp
+	 41Na8SZ6TVLPWGu9DCkc4ECceSXBTJyZnT5FnkSzXGEM17JZ7RymwxNDqr7IN1G6EdnOT9uiY5F4
+	 ceJyB0n7+ibjOpjNk6GUkzEHuY/FJEYMPb3/d6D0CC3h5JBgS4mjKN7fpF9+GuAhZZji3NA+lexN
+	 DIrCXIB4xcB9RzLsPyqg6daHnEQKPVnLBGkktY0Tdt7gO1XRkKbWkrORzy5Ngm55+1BgvXrjp84j
+	 /2QXxNtfC1ze1dEwjrOl5SZ3huHK3ew9xSctiyK0cyMxhEUAK/LMBFfpKzfoGl7zSxEXPcCZUdPO
+	 7r9OfjBLwyyN7ok5SY/QC6HoxtnxGvYmB+MqsuJhgYVMZvJ+xN4ER3oPe9hDd3A/uX0bl+tWk2TN
+	 f4xAD8x1c618Utso02qI3FtgUFouW2pua693T3S7igxvuAnXTxysaJYja0evwHsxaZKMfdrsxhp/
+	 h4vPw7Zd/kbsexRJu4kASRp5G+lN2wMCHJPKB1gAs98RmgefoZk2oG0ttN0KdG8y3G8osyauJzcb
+	 LBkEEHgNdr46X9htoKqb7+FLkIaiHLQ/TTJf4cT8OW40Tb2GJoIjWrpQhkQeuzpLOOpkkrzYkOPo
+	 J3AVk7A6AoAGcPDX5MsFGXfpTJOqtmYAqsTfvkdHYH7vevIIzS5p2zgLSkIDb0WBIjP7w0jY9Xsn
+	 VTYSX3ZJNPrU34U9raQj35UqEciA==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Ajit Khaparde <ajit.khaparde@broadcom.com>,
+	Sriharsha Basavapatna <sriharsha.basavapatna@broadcom.com>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: be2net: unregister hwmon before freeing the netdev
+Date: Sat, 12 Dec 2026 11:43:23 +0000
+X-OQ-MSGID: <20261212114323.2074262-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,177 +86,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+be_probe() registers the hwmon device with
+devm_hwmon_device_register_with_groups(). Its cleanup runs after
+be_remove() returns, but be_remove() frees the netdev and its private
+adapter first. A concurrent temp1_input read can therefore make
+be_hwmon_show_temp() access freed adapter memory.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+KASAN reported the following error in the QEMU reproducer.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  BUG: KASAN: use-after-free in be_hwmon_show_temp+0x3a/0xc0 [be2net]
+  Read of size 1 at addr ffff88801474b770 by task cat/357
+  Call Trace:
+   __asan_load1+0x70/0x80
+   be_hwmon_show_temp+0x3a/0xc0 [be2net]
+   fixture_show_temp+0x35/0x80 [l240_stub]
+   dev_attr_show+0x4d/0xc0
+   sysfs_kf_seq_show+0x159/0x280
+   kernfs_seq_show+0xc7/0x100
+   seq_read_iter+0x34e/0xa00
+   kernfs_fop_read_iter+0xb6/0x100
 
-- [Medium] The patch marks 'not restored' by writing zeros into the live
-  RSS caches: ndev_ctx->rx_table and rndis_device->rss_key.
+Register the hwmon device without devres and unregister it before
+free_netdev(). This removes the sysfs attributes and waits for active
+callbacks before their private data is freed. Skip unregistration when
+hwmon registration failed, preserving the non-fatal failure handling.
 
-Pre-existing issues:
-- [Medium] In rndis_set_subchannel() (drivers/net/hyperv/rndis_filter.c),
-  the new rebuild of the table for the granted channel count happens…
+Found by static analysis and confirmed with KASAN in QEMU. Helper modules
+prebuild the adapter and netdev state, register an unmanaged hwmon device,
+bypass be_probe() using a kprobe, and widen the window after
+netdev_release(). The driver callbacks be_remove() and
+be_hwmon_show_temp() are unmodified in the reproducing runs. The same
+reproducer reports a use-after-free before this change and no KASAN
+report with the fix.
 
---
+Fixes: 29e9122b3ab2 ("be2net: Export board temperature using hwmon-sysfs interface.")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+ drivers/net/ethernet/emulex/benet/be_main.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-net: hv_netvsc: Preserve RSS indirection table across device recreation
+Validated on Linux 7.4-rc6 (292ac9b693fa) with KASAN in QEMU. The unmodified
+driver produced the target use-after-free in three runs. One run with
+this patch removed temp1_input before the widened release window and
+produced no KASAN report.
 
-This patch saves the user-configured RSS indirection table before the
-RNDIS device is torn down. After subchannel negotiation it restores the
-table if the table is still valid, and uses defaults otherwise. It also
-carries the cached RSS key across recreation and clears the table and key
-caches when RSS restoration fails.
+Injecting ERR_PTR(-ENOMEM) into the fixture's hwmon device pointer left
+the netdev registered and allowed removal to complete without calling
+hwmon_device_unregister(). A separate driver module build with
+CONFIG_BE2NET_HWMON forced off compiled and linked with no undefined
+hwmon symbols.
 
-Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+No physical adapter or VF runtime testing was performed. 
 
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index 1d43c73fd73f1..d2a1a38bd7441 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
+A reproducer is available privately.
 
-[ ... ]
+diff --git a/drivers/net/ethernet/emulex/benet/be_main.c b/drivers/net/ethernet/emulex/benet/be_main.c
+--- a/drivers/net/ethernet/emulex/benet/be_main.c
++++ b/drivers/net/ethernet/emulex/benet/be_main.c
+@@ -5695,6 +5695,16 @@
+ 	return status;
+ }
+ 
++#ifdef CONFIG_BE2NET_HWMON
++static void be_hwmon_unregister(struct be_adapter *adapter)
++{
++	if (!IS_ERR_OR_NULL(adapter->hwmon_info.hwmon_dev)) {
++		hwmon_device_unregister(adapter->hwmon_info.hwmon_dev);
++		adapter->hwmon_info.hwmon_dev = NULL;
++	}
++}
++#endif
++
+ static void be_remove(struct pci_dev *pdev)
+ {
+ 	struct be_adapter *adapter = pci_get_drvdata(pdev);
+@@ -5723,6 +5733,10 @@
+ 	pci_release_regions(pdev);
+ 	pci_disable_device(pdev);
+ 
++#ifdef CONFIG_BE2NET_HWMON
++	be_hwmon_unregister(adapter);
++#endif
++
+ 	free_netdev(adapter->netdev);
+ }
+ 
+@@ -5862,10 +5876,8 @@
+ 	/* On Die temperature not supported for VF. */
+ 	if (be_physfn(adapter) && IS_ENABLED(CONFIG_BE2NET_HWMON)) {
+ 		adapter->hwmon_info.hwmon_dev =
+-			devm_hwmon_device_register_with_groups(&pdev->dev,
+-							       DRV_NAME,
+-							       adapter,
+-							       be_hwmon_groups);
++			hwmon_device_register_with_groups(&pdev->dev, DRV_NAME,
++							  adapter, be_hwmon_groups);
+ 		adapter->hwmon_info.be_on_die_temp = BE_INVALID_DIE_TEMP;
+ 	}
+ 
 
-> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn = 1;
->  			nvdev->num_chn = 1;
-> +		} else {
-> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> +		}
-> +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0,
-> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-> +			rss_failed = true;
->  		}
->  	}
-
-[Severity: Medium]
-Can these zeroed caches later be programmed into the host?
-
-Suppose rndis_set_subchannel() succeeds and the next
-rndis_filter_set_rss_param() fails. That could be -ENOMEM from
-get_rndis_request(), a send failure, or a non-success host status. In
-that case num_chn stays above 1, and the real tx/rx queue counts were
-already set inside rndis_set_subchannel(). The device stays multi-queue,
-but ndev_ctx->rx_table and rndis_device->rss_key are now all zeros.
-
-The driver reads both caches later as the live configuration. For a
-partial ethtool -X, netvsc_set_rxfh() fills in the missing part from
-them:
-
-	if (!key) {
-		if (!rxfh->indir)
-			return 0;
-
-		key = rndis_dev->rss_key;
-	}
-
-	return rndis_filter_set_rss_param(rndis_dev, key);
-
-A key-only set does not touch ndc->rx_table. rndis_set_rss_param_msg()
-copies that table straight into itab[], so every bucket maps to queue 0.
-
-An indirection-only set, including ethtool -X equal N, uses the zero
-key. A zero key hashes every packet to 0, which selects itab[0].
-
-The zero key also carries over to the next recreation (MTU, ring or
-channel change, or suspend/resume):
-
-netvsc_devinfo_get()
-    memcpy(dev_info->rss_key, nvdev->extension->rss_key, ...)
-rndis_filter_device_add()
-    memcpy(rndis_device->rss_key, device_info->rss_key, ...)
-netvsc_attach()
-    rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
-
-That last call succeeds, so rss_failed stays false and no notification
-is sent. ethtool_rxfh_indir_lost() has already cleared
-rss_indir_user_size, and it never fires for devices without a custom
-table.
-
-Doesn't this bring back the symptom the patch is meant to fix, with all
-RX traffic on queue 0? netvsc_get_rxfh() would also report the zero key
-and the zero table as active.
-
-The out: fallback in rndis_filter_device_add() zeroes the key in the
-same way, and netvsc_devinfo_get() carries it into later recreations:
-
-	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
-
-Before this patch, a device without a user-configured table kept the
-defaults computed in rndis_filter_device_add(), so a key-only set still
-spread traffic. The zero key carrying over after a failed set is partly
-older than this patch, because a newly allocated rndis_device never got
-a key. The patch now writes the zero value on purpose and carries it
-forward.
-
-On failure, could the caches be reset to netvsc_hash_key and to
-ethtool_rxfh_indir_default(i, nvdev->num_chn) instead? Nonzero netlink
-retries would still go through, and an all-zero key or table would never
-be programmed.
-
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-> index 9622513275069..ea1e02f942fb0 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-
-[ ... ]
-
-> @@ -1332,11 +1333,23 @@ int rndis_set_subchannel(struct net_device *ndev,
->  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
->  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
->  
-> -	/* ignore failures from setting rss parameters, still have channels */
-> -	if (dev_info)
-> -		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
-> -	else
-> +	if (dev_info) {
-
-[ ... ]
-
-> +	} else {
-> +		/* Set initial RSS parameters; ignore failures to keep the channels. */
->  		rndis_filter_set_rss_param(rdev, netvsc_hash_key);
-> +	}
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Should
-the probe path also rebuild the table for the granted channel count?
-
-netvsc_subchan_work() calls rndis_set_subchannel(rdev->ndev, nvdev,
-NULL), so it takes this else branch. That branch programs the
-ndc->rx_table that rndis_filter_device_add() filled in for the requested
-channel count:
-
-	for (i = 0; i < ndc->rx_table_sz; i++)
-		ndc->rx_table[i] = ethtool_rxfh_indir_default(i, net_device->num_chn);
-
-The host can grant fewer subchannels than were requested. The code sets
-nvdev->num_chn = 1 + subchn_comp.num_subchannels and rejects only larger
-grants. Can the programmed table then point at channels that were never
-opened?
-
-There is a second case. When rndis_set_subchannel() fails,
-netvsc_subchan_work() forces num_chn to 1, but rx_table keeps its
-multi-queue defaults. ethtool -x then reports entries beyond the number
-of live queues.
-
-Both branches programmed this stale table before the patch too, so the
-behaviour has not changed.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208111811.795852-1-gargaditya%40linux.microsoft.com
