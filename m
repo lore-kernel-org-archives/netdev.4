@@ -1,59 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099124;
-	b=j1SL0KffZW4cEJHSvrElj6QgMMPtQYY7BekqP0NIHKu1ALO7mkH0kPWae/oClU78+ZkX
-	 RCo+nRbVnpxDAcxKIrbP5u+CzfkU1R/3BV9tFqMcLdckBP/dFi/V7fMbj5xNrZctbxdkG
-	 PnsSkULQdfCBNG7S4wKETSV1dDR73kYgkOFNhsiTxwqoB42uDbfFdPvm+FXyu1KPdKdY0
-	 /itvnFjSxXLp1VVcP39DoNRTA+qZymuwfZ9aL7C64MLc7vHxgXrTkJN7SHefHGansXN2/
-	 xndWD0hMQLGzXQp1Hdvh4mGaTpneM2ZFcp5q6rcuSqVecF/AvNZ9McsuekShayMbDBA==
+	t=1797099180;
+	b=vt/lYqfPPAxiRX+GNCH7opMrsHZ5s1R2dBxBLDQDhoxK7WWaqitLqTaemgS7AHhohsfh
+	 3ZpnsHi50WMzKggir0+FHKMz3VUhh16JyX/mfOEmREaLAEQtrDNHl0smnf6zrQx6GL04P
+	 2ZDx0eYbLH4ALRUqhNf0jkbvT7Ug6hNL9A8ham031bqnsMi21ulkby+cBriJl81NGl0Mz
+	 Xp0nQRjfy0EB8tJ5+Nt4nlx7gOXYd5SLZMVisXAk1qd9mu/PjfgDPulk+WoYvmeWyaBXx
+	 kMZE1GpAwlFb07KIfN6QRCrE2zUC6yP5Gwlm3jn3Ajk7nt0OVe/VGFxNEf1Vw/PP5cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099124;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cHuvSLMx7vgsEK/7+ZBVBLnlCvP856IDh0eMtQEt3lk=;
-	b=N9Jzkf4mR8nkBm6lqlhnttR6LuY1KBPJh73VHqOPs0waYdFTDXjF3cpo76Z03MwR8gTy
-	 6rPX27AEKorX1rVz0qgjbGHi/TscfErYrllHNCm1VBZw+yIupzltk22ouwiJCgvFQAphT
-	 HIFA7A58TZY+ouii1MsvfdF5ry5NIbIXaxiLo3X8LwRgCdB1IYBuTZRa0mFVly+aiXFZZ
-	 keXuIDnosUgUMR9SL5YJfzHA7O9F7iYFj2VYPbGlJZ/j5+gqcaErCCHEy9P0dPBIGJRkC
-	 PHyB/gvRXkF9C9unYR9GxPLj5RwREfSvFqu7rvzP+xmI5c32GgSde6AhZElkjn1N8qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099180;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ecbLp7oIRuh7UylDs7xwRAwp2pxi18ETUMc6LH0WSnU=;
+	b=VbSfJKr7BrJW/GLLrhd27Ftb/GntR14iMkY7nNglc3lqoTfylp4O9+bE6UABWcU73kti
+	 fVRyc15xjCJc+lrm50d1mYDzP/feBMR3dvTXG2uxrvgAvMG78IkU6dRzMPmy+bbK2g714
+	 gaeEtnWCwiYe77+IEbGOYbrKof9TQ/Zzlsoa0vgdkkkHbP76yIELAtT3neVJvV7y6tBtV
+	 R1tu0E9NDwhj/mkSnt5uYHh36T17Flz9mEewWIfROT/BBJit7t27pASRB3eorGjOidEKM
+	 dgh1/vstDfCMFqBkiqM4Qaru8Ye9uw2ixmGWMwRZqIxNYmmEfaAyqCbhaXy+h0ZMyww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Wy2vli;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ebNFXQm;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E16606A32D;
-	Sat, 12 Dec 2026 18:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03669606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03669606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Wy2vli
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AF811F00936;
-	Sat, 12 Dec 2026 18:12:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099123;
-	bh=cHuvSLMx7vgsEK/7+ZBVBLnlCvP856IDh0eMtQEt3lk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B9Wy2vliNYIz6irzvO/9dGn+qEk1lGFwYSESNUc0HYFLoK8L3yeq2gCwrzoURtkAh
-	 CO8m3BBKwJTZC8ZuwmAKGRalPfJgOpaaXy+KvY4Cpcgjt03xBYTHQ8jXNCitg36niR
-	 t5AWJqU8L18/6KUkzyv97CkWefEM6lB42msuM+MeRDQG/SbPWYRaVUyCjF8IzNxC74
-	 sDbbS/OV2YGXXegpDz/86m9HksYgxC6I4O9gbfTcFLO6tMmy6FkfpiSPomlTkrLkS1
-	 YuwepZxpcHOpoy8/Q3XSQ3gqbiVmIxtxnO0i30cum+6C4Xdu51RvJJQl3yGvvq4z8f
-	 kq9UDmPv8M+zg==
-Subject: Re: [PATCH net] virtio_net: fix teardown and queue access after a
- failed restore
-From: netdev-bot+sashiko@kernel.org
-To: fan.jiaming@hotmail.com
-Cc: mst@redhat.com, jasowangio@gmail.com, xuanzhuo@linux.alibaba.com,
- eperezma@redhat.com, yanhaishuang@cmss.chinamobile.com,
- netdev@vger.kernel.org, virtualization@lists.linux.dev, kuba@kernel.org
-Date: Sat, 12 Dec 2026 18:12:02 +0000
-Message-ID: <179709912283.3148.2725419786526743833@kernel.org>
-In-Reply-To: <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ebNFXQm
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e3b22e971so851315f8f.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:12:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797099178; x=1797703978; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ecbLp7oIRuh7UylDs7xwRAwp2pxi18ETUMc6LH0WSnU=;
+        b=0ebNFXQmp9sXIBNe4SqFO2d4rhxeD135DDJcTiEzJwBEoF39wSt0HsDPSDP3FEhydD
+         oO4zn71SSEaJOg8oWAxD0FTjppb2SKjvx7REJtgbONgvhVpmbv1RVLrWjd5k7nDfg01S
+         X4l5TD/4Ut67ThjdcyP0pNTXSfOUb+HqdvGoO6ICuoj6ejDn3lx/HwT2t/so0zF/GsV0
+         xBuG7J2jkRTSxYsEfcQN4Bid+EYDdAPG9mFuHMugShJ3AMgoI/6TGwIS13/jQTv4C6Ii
+         coXeHkVpbFiGWdqicLXnJcpc0MqlWaP8BX+aIMvub964/5yy23mOIO2AJeO2R97miBJH
+         DepA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797099178; x=1797703978;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ecbLp7oIRuh7UylDs7xwRAwp2pxi18ETUMc6LH0WSnU=;
+        b=LWQPwywW8jRjfWAsXr543XJ4YuZbF9cgiXfXQfcdKsYODv5SxzSY3nNmp9ZjdIbxUl
+         z/I4cQFvOiJ9JDqDS8Z7PsXYSLKQ2ol1PyMCKiMcsLKQ7MH93GTM4JAymBG0jHOdhOu6
+         +tkZgxx9/06F3B/TEWJ+k0cr07q3KH4j7qG2w8mApzlZHZVde4j5TpVtp//bDZFBB5t0
+         DD2JFUhbm774sTkmb9+Q8jJmlDiJ0v5+do8nRaMwEfIfLbtVu7y6B5GqX864oIov5uZc
+         CsR0LIlVjpYD7N2nGjBWJ633Av3lgL37VA0DEFzygSngWYOyeWY4HBoC5A2gxYEjoWlM
+         e76w==
+X-Forwarded-Encrypted: i=1; AL+hErGuQ2r60cLgRzOJuUuJ4Lhfc+MmVWHuztsfIBHeeq19dcvwePf00Zn0J6kt4pT1XRvBi24oIkM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE65rxjWMAChOp8UQHBTLTJtXnxWEBC+qW5IaUUFAnOTtQuYOuI
+	HOdAp9fLGMGdWtw73zYdPS6T23BFbU90cyb4Q1O4QdHmTLbcbm4JJAbyheF6ae5G
+X-Gm-Gg: AZFdTZeqVI0DXDUybt5grTZedDbIkZQTyEaXCPVM3fZ0k6xY1mv3f3DcI4U5QKRSaKa
+	KURQOfRS3eMslmkffdjVJr2yKhG491aCGXOOmqnX2uyrqYtdGXQapfiZn9I0shQD48NnyQXX2q/
+	0Az+RkU5uSwpbu78Xsh4vzYDu+6JPg8/IsFTHKyKArvfCNjj3DTBzYZfx/leKVEAnByjMTjTsWi
+	Eu+qB8GRq3JPhfNT1Hbv/Le/7fU0Yia8+255wrXN1BIK+TC5jlQu8zAECzj9+yLg4gTpLaTHhkq
+	yyOpEg5YABh09r+VLhiooxqQAfaLDtfIGYAI/3lk7sgAIqWFeUBlyX8wQXb97UX8QRZ+4FW/eEq
+	mF816KjV3mm50ElZ8IqBs0ocZ2JU1wl1qr3P19Zqn3iSmOmfOFy3N28y4ANlA7SCYbFLFC+qMX/
+	+I20fz7g9aVTVeZegjlZA5tOg2rE8A/OW+asGgmVL7VWLlujeCYdCRnXYJh41h37IbuhbASJYxU
+	YQs0Zif2VUDV9yghPo0bjsErdQKHIpaemfrQ7DNTTbyDNYB18Ib4TLVGYO8eW9zXaHpMNjH0GrU
+	jPtOf5loGaOInN8AXr+gzg0Eq0JpHRQEJKNzMOEpHvrWzcdJ/PrUsqVQ0E07xykJpTEIOZkemAJ
+	Hkd5jVrGjcXqZVQ9MF54y07r4m0vnrhf5/hISuGknzjBpxPfOKWY5IjQC
+X-Received: by 2002:a05:6000:240a:b0:495:5c83:51b9 with SMTP id ffacd0b85a97d-4e4e884af18mr4246455f8f.50.1797099178164;
+        Sat, 12 Dec 2026 10:12:58 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm13921394f8f.22.2026.12.12.10.12.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 10:12:57 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org
+Cc: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH net 0/2] net: phylink: minor fixup to PCS handling
+Date: Sat, 12 Dec 2026 19:12:37 +0100
+Message-ID: <20261212181250.1371335-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,105 +103,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+This micro series try to fix some very corner case with PCS handling
+on stop and replay scenario.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+They were reported by sashiko while working on the PCS series
+and confirmed by code analysis. Very hard that these happens
+but they are cleanup worth to fix.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This merge net: phylink: prevent PCS polling from restarting during stop
+and the old net: phylink: do not request link replay when stopped
+now renamed to a single series as the link fixup that prevent a UAF on
+SFP context is also related.
 
-- [Medium] virtio_net: virtnet_close() skips cleanup before
-  netif_device_attach()
-- [Medium] virtio_net: TX queues stay stopped after failed restore, down,
-  restore, up
+Both changes can be backported separately but it's really to make
+sashiko aware that the UAF fix is already handled by a different patch.
 
---
+---
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -3855,6 +3861,9 @@ static int virtnet_close(struct net_device *dev)
->  	struct virtnet_info *vi = netdev_priv(dev);
->  	int i;
->  
-> +	if (!netif_device_present(dev))
-> +		return 0;
-> +
->  	/* Prevent the config change callback from changing carrier
->  	 * after close
->  	 */
+Changes from the first patch:
+Changes v2:
+- Add second flush to address race condition with concurrent
+  phylink_pcs_disable() or a subsequent phylink_start()
 
-[Severity: Medium]
-With this early return, can the second hibernation cycle leave the
-TX queues stopped for good?
+Second patch was net: phylink: do not request link replay when stopped
 
-Consider this sequence:
+Christian Marangi (2):
+  net: phylink: prevent PCS polling from restarting during stop
+  net: phylink: honor the disable state during link replay
 
-1. Freeze with the link up. virtnet_freeze_down() calls
-   netif_device_detach() while netif_running() is true, which sets
-   __QUEUE_STATE_DRV_XOFF on every TX queue.
-2. Restore fails.
-3. The admin runs ip link set down. virtnet_close() returns early
-   and __dev_close_many() clears __LINK_STATE_START, but DRV_XOFF
-   stays set.
-4. On the next cycle, virtnet_freeze() returns 0 here and restore
-   succeeds. virtnet_restore_up() skips virtnet_open() because
-   netif_running() is false.
-5. netif_device_attach() sets __LINK_STATE_PRESENT, but it does not
-   wake the queues since the device is not running.
-
-On ip link set up, nothing clears DRV_XOFF:
-
-- virtnet_open() never starts the TX queues.
-- With TX NAPI off (napi_tx=0, tx-frames 0, or no affinity hint),
-  virtnet_napi_tx_enable() and virtnet_poll_cleantx() return early.
-- virtnet_config_changed_work() does not help either, as vi->status
-  already has VIRTIO_NET_S_LINK_UP.
-
-Transmit stalls and the watchdog keeps firing.
-
-That is the recovery sequence this patch sets out to support. Should
-virtnet_restore_up() wake the TX queues explicitly, or should the
-failed restore path avoid leaving DRV_XOFF behind?
-
-[Severity: Medium]
-Can this early return leave the queues enabled when virtnet_close()
-runs inside the restore window?
-
-virtnet_restore_up() calls virtnet_open() under rtnl_lock(), drops
-rtnl, and only then calls netif_device_attach(). If the device is
-closed in between, __dev_close_many() clears __LINK_STATE_START and
-IFF_UP and calls virtnet_close(). With this patch, virtnet_close()
-returns 0 because __LINK_STATE_PRESENT is not set yet.
-
-That skips virtio_config_driver_disable(),
-cancel_work_sync(&vi->config_work), virtnet_disable_queue_pair(),
-virtnet_cancel_dim() and netif_carrier_off(). The NAPIs stay enabled
-and xdp_rxq_info stays registered, while the core considers the
-device down.
-
-The next ip link up then hits the missing unregister WARN in
-__xdp_rxq_info_reg() and the BUG_ON() in napi_enable_locked(). If
-the device is instead removed or frozen again, virtnet_close() is
-skipped because IFF_UP is clear, and vi->rq/vi->sq get freed under
-live NAPIs.
-
-The window is narrow, but it does not need userspace. netns_wq is
-not freezable, so cleanup_net() can move the device back to init_net
-via __dev_change_net_namespace() -> netif_close() during
-dpm_resume().
-
-Before this patch, virtnet_close() would have torn down what
-virtnet_open() had just set up. netif_device_present() does not
-really say whether the queues are gone. Would it be better to key
-this off vi->rq, or off a flag set in freeze and cleared once
-restore has reallocated the queues? Then close would only be a no-op
-when there is really nothing to tear down.
+ drivers/net/phy/phylink.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/OS3PR01MB102512C2F298436B17F7BBEEDE7532%40OS3PR01MB10251.jpnprd01.prod.outlook.com
+2.55.0
+
