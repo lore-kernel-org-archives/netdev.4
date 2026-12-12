@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111571;
-	b=ut2u+RL1af8jyc2q8GqFs+lo0mwGVrLcT74OWyJP3Z4aYB/jRrhCvhvz6Ga/2Bm7Xc5D
-	 sDTMd72gRywriWiuKOgqifxe+PSTwScvOqxn4BynISN0fWk6jTCLqzHL6ruS918Rk0OBI
-	 GVCVBtJpixoQm/4Gl7krV0yEgyZLDViFVQri9V2PMy3wuGC3CZ/tquwnZK4u5R+q/UvSu
-	 Gj4XKYSPYyAwFoRN3k+cdeoPNqyNMq8WqFgXN2ao2cSQUfmL8KWIbX9D2mC8RTVhhpfXT
-	 4G1VH59JHnqSQNFBE0iS9TkY/XcyhVp8PzANsjm8PXsk7ob9geLfDxQdfHGwgKJi0dQ==
+	t=1797112084;
+	b=Pc2uPT/v2s+goOPYNasmjSp2gpnaThUHKJvvFxFptlr1OKHlRGO41V77jTmuWQdcnJfa
+	 NO+rAN7ZX2whgJgbjqI40PievQ8ae8U6OAriD8kRGStUf/O+bVfhT/o26ZrQWBovmX1II
+	 epaWJBh997epOgYq2K59pEVzpU5BssbH9qpfA4oraM3H0RI1nPSrWQR1bWMlp5mX45H7m
+	 jzefr/145/gAkFvoQBstJEt6mnkZrj8W5Wi3oPxUEX0LgUR0J9tL0WKJdUQCQRh59lnMv
+	 +frhcocT6EqA6ILVk6guO0bC0O3IZVqdM0HwySd2ZCN0d4jvIUrTXFcKZoFxnUTTLUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
-	b=OjPv7QNm8eopfqkXHVYJ/gBt/FFEz1DZJHLl+io7JCsYNQFQ24XGhF+h2OMAfuRpHGVO
-	 UsmIC4E9pTodVFNH1B7UoNuKUVdLFejzRXGYz96WEoaMppXMu4/FPCgY9+EeNwp6eTMg1
-	 AIvoiQG9KlLHkpu0JR3ti/tf/PzyijgK2fBbjc6fuLPGOgePB8PMI9HIYKaevx3EAwC/i
-	 q88DLDwiKNlBVtUu7P7vpf4FDAV2wFEzwIYbS2qNKCvZNkAxo3iYx/+1sX9Kaw7v2p6GA
-	 5UBq/n1/F7EaMvYIH7P5Lwq69sEIe901xkNeq1HnHSd1K1w/SnfdpRXk43gW92WBROw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112084;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=r/MxRA9nG71K1YwKp17LsTwpi9Uxktt5v6sOvNBwoa0=;
+	b=o7aOBR0AzrrhBA6/KuhqqjtaviZ/rVDA8fcpspgL8M835Dd8JJrS+Pole664iV+I7VU9
+	 t4Fxq6WlG5g6HM+Th9L/8Wp3XMirgo8S8nySVZ8nziCVGJxM1NlxobGlYn9W2Uo1QJcot
+	 zHzqyh3VbEHQ92N0qonHUysWQQP8nh7OYuIqO6U+NByk09FPqqEQJ3nx7BagXbbSkPVU0
+	 SZjNLQjZhSVUANTxs0IR30pDoSzorBe3pGFI5aUiBaMSYBWq/ev1WCOit8c98fVbJ0lhf
+	 Jey3bupRnC6vtIQ0Nzx3XfTu9yOItN61B2i9Y1CqCkXEY4hhdXsuNm0IssjZA6hu7uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=lyLtyAsC;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="And/n+mP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F22606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F22606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F54C606A325
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=lyLtyAsC
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1312907f8f.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 13:39:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797111569; x=1797716369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
-        b=lyLtyAsCUb2Z4+ys0mRObmDh813stl6NnmWf7e3dN8FzMaBghzsLHLHGDTDC7AA+FY
-         UnZTSqG/d5GhtJZwWNfpGH/T6oZwtOq2daZvIVJjtIkiSwRc2jDv+WIWXvTw/2rJ/lVc
-         gnzzk/+0hJJ4aEFituVYSypGsgbKj4QzbM/Zcy9+kVFJfEO2eOZf1V99Ft+gquLYvS4V
-         LwM2UnKKQPF7opnzAdptF3lQJTVBCjGrPPjo3ljxPe1bLHKN5wbk6wixB15EjA3PgTQf
-         xDkKvuXYliG3QnmLnUBSRnZk9D9f0ZjaGd2UqyCy1MLI9hH/mct6JtpPDkg4WB7zWh2+
-         ByIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797111569; x=1797716369;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
-        b=updBbqbrK8c+M8Di/7L6Zw7J0N6HK9wWEy3BsqHUPjS6hRXDjaM87qAsSYlIfqYDLr
-         3oEYVNfTFcVyVklpgJ1To7Q9js4Sr6lyZtNwwXIZ3p7MpM1/mB8kPYv9qmlDV4Rzm+ts
-         2WALIxKZO0fymGYPlLhX+/rCkwj0H+WLRBzjkcVY0PG5nWyHHgtKQ2CHTLUssGjo/hr7
-         fhCqoonIYL7wzPWuL4DgJlO5R5dE4C3Satcvtv6pBJC0GcME/l3DrM8GLn7Ej1TqegW9
-         uS8eR23zxb85Y4YR47KCvI4YPgLjp34+sd4QJQt/i24pyWffKMnz4faXzFW+fxXvtn90
-         wwwA==
-X-Forwarded-Encrypted: i=1; AL+hErGsxV5ZNiZvgnarQAMWH8n1/YgPKS5HrA7XwK+BsyOj0tq3nlL4x6BWW8/bH+5gnlsh1z4YwQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUH1Oyrp8BWk8wK6TN2nVRobIn6J52vUIEJnySkIVJMrusggAW
-	Z7h908Yn9KlaE1/1Jbp/7ljtGROJwWrcQjGI/ho7K6nNVF40554Sm93vYGuiYEXbVEo=
-X-Gm-Gg: AZFdTZc2HnS6sB5hNwP3vyb5Xq6zbzNHHKRIAUW84aepupr6jnZoei7eq7kZPfveWGo
-	7G2VSA5sVBdX6LZ8P3+cHMmSKkGKbeA2EeHfcW3l0WU+J468CCuRhZQZYqYTV7ti7wbPT+nxeKA
-	9f05RCrQVnLU94lTr/JcLYWUDfzWzTBpVOWOeDh6baZALSCnscU65CF+E5Eov0CuVD7iSY7ECx1
-	mjrclKPV8p26z4RybxHilh+d1U5CQLi/t1bc685e34CDeqo9RGLfjhtELLORJZopxjv+FSVn1O/
-	fdgKSEfKWFv8oHoocJaWH8mR0AqgkNfhuw6MdZjbe8Ic8pcBkw1ws6Ju+plQs1aYNgcR3waklSj
-	NiSGHilHQ7F2hzh545JhIxmkiIewPyFLnaOPnXYOfpmlPHvqlHaTCAadfY1eE1ycc6d2R1Cun1Z
-	KD+R5alUj2ZopNtQ1PM9J0KMfeEVxZ+3tQFtI2XTWc8jJze5obTgoFndJDtOy50u0CcD7xT644b
-	zmLky964SmM8frN2/B9cxX8Ggm6I1RnV58MKOksFIzPsAoPn0VyjkQnuxK6TUqdZFLhiqZFiB1U
-	JkOMjoAx1GllBhf2haV2KTSX89fYQMXNXgYIV+Ky5utuDyf7MsVE2+KnWns=
-X-Received: by 2002:a05:6000:1a8f:b0:4d4:1345:611c with SMTP id ffacd0b85a97d-4e555142dffmr3376892f8f.2.1797111569191;
-        Sat, 12 Dec 2026 13:39:29 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61b3ff5f4sm819396f8f.13.2026.12.12.13.39.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 13:39:28 -0800 (PST)
-Message-ID: <f6bf778d-0dc4-47c9-95c9-0d0ef48fcf33@blackwall.org>
-Date: Sat, 12 Dec 2026 23:39:27 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=And/n+mP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3491F00936;
+	Sat, 12 Dec 2026 21:48:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797112083;
+	bh=r/MxRA9nG71K1YwKp17LsTwpi9Uxktt5v6sOvNBwoa0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=And/n+mP8FqHDD/phD6Ef73/eYYy+HpaSBm8rQjqpE8YUk3rrRPMWLacs0hzOK6qI
+	 lh7NWmlPa/L+N2TCrLzSU0FHMbPmfmMl1kmOHwxCiglxMS2cklx3cVufU/X9hyp+c4
+	 /QNdbKGbkUa/1wU9+8k/yui6TUDX508+JHSev6n1jTnKHcydNipeaaYHqKs5EJjfzV
+	 UBfx3EtmsX87wwdo5cC7ui0dR7CW4VJz1WZYrQyhbVc0FZS1CEfa9xc5z6dKZqIQ7t
+	 uDd/5SNynZ4pZZmQIrBVpC2PUdkilDItljytH+d6Odg3JENc7auOC+eoLEAC7Gk5E7
+	 gsmiIc7JLwVzw==
+Subject: Re: [PATCH net-next v7 2/6] net: dsa: motorcomm: Do not block
+ hairpins on standalone ports
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Sat, 12 Dec 2026 21:48:02 +0000
+Message-ID: <179711208295.3136.5516329023028058195@kernel.org>
+In-Reply-To: <20261211213729.1433287-3-mmyangfl@gmail.com>
+References: <20261211213729.1433287-3-mmyangfl@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,43 +62,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 02/15] net: track XDP activity through the
- installed program
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <20261211123044.4037985-3-razor@blackwall.org>
- <DNI7Q9JEWZ0N.2N99E4SQKRC0C@gmail.com>
- <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
- <ae4fe65c-5c7f-4165-934a-93243ed16d7b@blackwall.org>
- <DNIXKCSQJXEM.289WHLVGSEZWD@gmail.com>
- <37fb0dbb-a3f3-48d5-94fe-3359ab88acbf@blackwall.org>
- <DNJ2JIZMMP5E.1HS37R8WKPWRD@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DNJ2JIZMMP5E.1HS37R8WKPWRD@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/12/2026 23:23, Alexei Starovoitov wrote:
-> Well, can you just move them to a different spot, so they don't overlap?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-duh sorry, I was definitely wrong earlier and on second look the conflict is actually avoidable.
-I had only looked at moving the new code around and missed that keeping  dev_xdp_install
-itself untouched is enough. In v2 it stays where it is - static and with its signature
-unchanged and only gains an early return after the device checks when it is called without a driver
-callback. The set now merges with net-next without conflicts and v2 will have it.
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 0
 
-I'll rebase, re-test and send it out tomorrow.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Sorry for the noise, somehow I missed that it could be resolved earlier.
+- [High] yt921x_userport_standalone()
+  (drivers/net/dsa/motorcomm/chip.c:1264) now writes…
 
-Thanks,
-  Nik
+Pre-existing issues:
+- [Medium] At this commit, the FLOW_ACTION_REDIRECT handling in
+  yt921x_acl_rule_ext_parse_flow_action()…
 
+--
+
+net: dsa: motorcomm: Do not block hairpins on standalone ports
+
+This commit clears the port's own bit in the YT921X_PORTn_ISOLATION mask
+on standalone user ports. The goal is to let an ACL rule that redirects a
+frame back to its ingress port work on a standalone port, because port
+isolation is applied after the REDIR decision.
+
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+> index c96512faeca25..6e57c9262c681 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
+> @@ -1261,7 +1261,7 @@ static int yt921x_userport_standalone(struct yt921x_priv *priv, int port)
+>  	u32 ctrl;
+>  	int res;
+>  
+> -	ctrl = ~dsa_cpu_ports(ds);
+> +	ctrl = ~(dsa_cpu_ports(ds) | BIT(port));
+>  	res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
+>  	if (res)
+>  		return res;
+
+[Severity: High]
+Does this turn on hairpin forwarding for all traffic on every standalone
+port, and not only for frames that match a redirect-to-self ACL rule?
+
+In this driver, hairpin mode is implemented by the self bit in the
+isolation mask. yt921x_bridge() does:
+
+		/* to itself when non-hairpin */
+		if (!pp->hairpin)
+			ctrl |= BIT(port);
+		else
+			ctrl &= ~BIT(port);
+
+Standalone ports also don't appear to trap broadcast.
+yt921x_chip_setup_dsa() programs TRAP only into YT921X_ACT_UNK_UCAST and
+YT921X_ACT_UNK_MCAST. YT921X_FILTER_BCAST is never written, and
+yt921x_bridge_flags() notes:
+
+	/* BR_BCAST_FLOOD: we can filter bcast, but cannot trap them */
+
+So the comment later in yt921x_userport_standalone() that says "all
+packets are trapped" doesn't seem to hold for broadcast. The hardware
+floods broadcast according to the isolation mask, and that mask now
+includes the ingress port.
+
+yt921x_port_setup() and the bridge leave path both call
+yt921x_userport_standalone(). By default, then, would every standalone
+port send a received broadcast, such as an ARP request, back out the port
+it came in on?
+
+An upstream switch would then learn the sender's MAC on its link toward
+the yt921x port, and unicast replies to that host would go to the wrong
+port. Two such standalone ports cabled together could also bounce a
+broadcast between them indefinitely.
+
+The problem still seems to be there at the end of the series. In
+"net: dsa: motorcomm: Derive port isolation masks on the fly",
+yt921x_isolation_calc() keeps this for ports that have no bridge:
+
+	isolation_masks[port] = ~(BIT(port) | cpu_ports_mask);
+
+Would it be better to clear the self bit only while a redirect-to-self
+rule is installed on the port, or to contain broadcast some other way?
+
+[Severity: Medium]
+This is a pre-existing issue, not one introduced by this patch. The
+commit message covers only the standalone redirect-to-self case. What
+about the other redirect targets that isolation still blocks?
+
+yt921x_acl_rule_ext_parse_flow_action() in
+drivers/net/dsa/motorcomm/tc.c offloads FLOW_ACTION_REDIRECT to any
+local port. This is the only check:
+
+	to_dp = dsa_port_from_netdev(act->dev);
+	if (IS_ERR(to_dp) || to_dp->ds != &priv->ds) {
+		reason = "Redirect to non-local port";
+		goto fallback;
+	}
+
+The source port's isolation mask is never consulted. Since isolation is
+applied after REDIR, these offloaded redirects would still be dropped
+silently after this change:
+
+  - redirect-to-self on a bridged port with hairpin off
+  - redirect from a standalone port to another user port
+  - redirect from a bridged port to a non-bridge or isolated peer
+
+Software mirred would deliver these frames.
+
+Later patches in the series address most of this. "net: dsa: motorcomm:
+Reject isolated redirect targets" adds an isolation check in tc.c.
+"net: dsa: motorcomm: Reject bridge changes that break redirect rules"
+vetoes bridge joins and hairpin or isolated flag changes.
+
+One gap seems to remain after those patches:
+yt921x_dsa_port_bridge_leave() can't be vetoed and doesn't re-check
+installed rules. Suppose an A->B redirect was offloaded while A and B
+were in the same bridge. Is that redirect blocked once A leaves the
+bridge?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211213729.1433287-1-mmyangfl%40gmail.com
