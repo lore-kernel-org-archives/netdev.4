@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797088038;
-	b=wBsXnsrhLUZrgCEUDTyanU5ZXSFKlQrN03NzYg8dMj8X5b4j+M9clCF16v33yKCN3W6r
-	 SO4VPo86sVSZHHKl6XDFA5KskLSXgVgyKdgrfyGNQ1M56xqE+8qoxvyNXrCUpfAWoZvdL
-	 kE/HkRVKQ8jbjXoPFdqMiuj+pcAlV9uk/HHi9O++VuKH8fiLBzfX2mqPeHKVlrlcUMgbQ
-	 UCxPnhMhxjhru1bsmX598Cdla2m92lE2/VvHs+EuANJGCObi5rdXWFLIVKtMvTq/XWIZK
-	 mNJRSgrG1CWz0bPJYFf/B08TUJPWx28obnKCi+Mhe/TQgKR1654zBSB77kuGxCF1xow==
+	t=1797088292;
+	b=pLW67XhqtvHZUAQ5o1GQgJxEutCkeGWXXyoEKdMww/Pc65EYzlwkU/or+wwuxseMDY/Z
+	 wNbjbBiH9e7qcNK1a4qi59vEnKa99pLDq8VA36iDr6bdqjF47HOL69RXU62SWPE7uSF1K
+	 BEYiuBY5TkHJ/bZQTHO+P4wIp+Ec2gxYTMfY3EZ1sHiQiph7EOPsyWvWDyOmIkTofzC1r
+	 /5CLrrQjXYVlT0xepV6wip1uVk9k9h2WRfcm098dcnznufWYo0pepdCCP7E/rkiXo8DuG
+	 qrBoFTRineiKr6LxRx2oWOTY9sYH8j/1M7eyxAlIna1XaGg3ycwjT2k1Dan/yCqX3ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797088038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K6CpYSahmHMKA0m4HdUzXoT5MLhcbMoYdQbnVD3UX4Q=;
-	b=NH7EDKmdAHFgh1Sk7N6gPq7h4W0kIPOX+VeUdel4K9z7M4Vtp5+39yBN9TS0Zljs5qgk
-	 ZyfSQnC8tMVbh2lZ+IJAD7Qm9mIvYRPz94yiz2QTnJexYdU/a2uqLm5gTUARGCZ2YGe1Q
-	 POZXv+6czFuC3PlHCesIcNsPnQi7NxlUuJfd/wYfLUEumproJLZyeHeBj6MnVakNDdmgc
-	 n3kggMVXIhR04ZpIdMRWnHDowtZFrYvLEXxqvXlZo1AgqxDXEAL5Woh85387oMTki1ePn
-	 A8mpYX0kR0NNtK3ZdKAQtZeclB3/RrjcHXTzYkNLwSv2Gf35WsJ5bKH7sNVAK7GZX+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088292;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BSw6K+tafwDf6Ri2qonXwkiQ7r79LC0EpX3yM2M8dbY=;
+	b=V21mxn28U8xA2Xtb/8n0ssJTzALfiWPuEli+YJiP1T0VKLFoJGpnpDiSyo0kL3gaREt8
+	 AlcEKvn7+pNE0X/jS7A+ppXxM7ClSBNFw/IYluYPnD2gHgecRa0vNJGQL+yUhsdjOWu62
+	 qR4gE4vAXbJudKXORd+NQIF62mAvH9/Hyu6zEQXgf60pCOECZQPz6RTatvBOdZxjfQLgF
+	 mCz2uBP3oD/fIBn4Vzgr8VDjSRU28jgEeyjS7gaU5Uvg0CBwAEi7HWk39j2b/GgERMnU6
+	 QY3obWmDsHMEAQyxiCO4I3wlUY9ES8jJrroApGV8xK35Kvx8Hu376zrPiKEBp2rAdAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=DrA+I13F;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kd7H24Rn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C70606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C70606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04771606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=DrA+I13F
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492690dd5daso1367821f8f.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:07:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797088036; x=1797692836; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K6CpYSahmHMKA0m4HdUzXoT5MLhcbMoYdQbnVD3UX4Q=;
-        b=DrA+I13F2gEmJmsHA2rXlaoNpruOhm1T3EbwCpJAojJAgVJOKMPG1FxO2P7dO9SDMx
-         F6PtamhgsjIH8LeP7Hp+v7gPwHHIh9QxZ5QyrHGCXIUDQeYaxjZ8pb+eWqBfppGwcrHb
-         ECDN8CTJqWJCn0eVbf/rCE27hwo7hxe/3lWovxdppGTOzEo36A0ApEtx+/nAOAcgO8y9
-         XI3hHmazoSkWxuDRFF9I5pYsTPpDks2li31uaKFW7LTVYBd5dlo3FlJcGipoZqhqMV5W
-         CXOiaffULdYi3f+QeTTMQ7DuTYrKHRkpBTR0btorcIy8PlZsK41XeSDw0Px1GjZtAEZM
-         Py6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797088036; x=1797692836;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K6CpYSahmHMKA0m4HdUzXoT5MLhcbMoYdQbnVD3UX4Q=;
-        b=zpGNBRCGi4+OFbsm8HGIT9ECmg/BbzBAmMiQW1/Tgg1PXl9axwMAsZ0E67E5Ld615U
-         hzZyOfyxsXcqPIe7XNPOUDM4OUdm5hgqSux446VuvxP3B4T0LVKGiCBi3IkTHb7SCUcR
-         1yVM4KCF1TagePeCXdNskIsuBg2wsv+2dNMVyOq+M6fDCyPk3DEmc389ZXFgHtjdhhOp
-         iPigUE4GOShRnIFF3HQ4QHaJAn26M1MRSuvGaHjP21ZH089MoF+P7iiI9CzsOotJjrZa
-         2N+MxoJZwOi9y8c8sCPe0R8ruTrpnp5R/DP70aFZyqUthBowLA5vejSEvCMvTCBgU28+
-         u7Xw==
-X-Forwarded-Encrypted: i=1; AL+hErF3VGWYU81etsD3pnNRjTRt6JiMGHjJ50xVFkVGbf+XT630/yxxzWYd1jm9hxjpO8Hx+Yw8zek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF25Hfn6qkYR5LZ+GyveaMlUwDuYXYoJ6P4lztzRTYjRlucFVDD
-	4rqsJ3XoT3953xiscneVvnwkwbjcZnyCK5dIMYHVJpXd1kfRdWQXbmcWZQazIH0j91jV9qcVRec
-	CQsKqGLc=
-X-Gm-Gg: AZFdTZfH+zQvGfAnILNlmBgbiQjlrdP6uHb2ItxMaGtQgeXODk1axJo6u+3MulQYi9i
-	x8WllLeHo72NcuKAuLDjtK9VBK0DV3bT6TLwo2wAUSN3akqhXvWuf9TnbDsYi+uFr+oT5gsT5OZ
-	m/I8aXM8CZvI0ElHNZyw04U1ZPtwWsI2ieDI+jktK4ZYtYULOKEJWb7lGEdjdvmOUYAZtH6Vytv
-	y+yFbhG6ei++V3yhKezD5ymS6suQRUl7HQkm6gKxldU/zy1Wlu9TWqUzdZyW2weBw/Fvkb3fakV
-	C7p7oavz1ksIeHknQPTv7DbCLVyEfWi37i9868MEepN+MCRoP4XSrsxKwfZBe1OYUQ8U/Lpr64d
-	FmXY0TvdNDnweJh6+Uu9/5A/MxAm44Cuf1a1kdfDDHlqbmS553AlPTO4r3L0zQkJ8lbS3Xq+vl4
-	wzS15K7h11CI1dg2pRPgMbHxSv/AzesDQ3Kub572JDO7quTt936paxVXmttcz04mBBgFibQb6V4
-	yBMlkdcQNgdf0NpEoDOfay+EE7KHQRNzQTyhNc2Tfu2huQ6bU/owBYvvwpVQKJ8ktg5zj5hRRwg
-	Wj2k88C03Dqg7Dhi+ptijRZ8XORCGAmbBOse9Rny7Quu+VEikmmT2vPEqqk=
-X-Received: by 2002:a05:6000:144d:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4e5597856femr2164849f8f.57.1797088035581;
-        Sat, 12 Dec 2026 07:07:15 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b75afsm12108886f8f.53.2026.12.12.07.07.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 07:07:15 -0800 (PST)
-Message-ID: <68d79068-2e32-45e9-9ebe-a6ff3d628c03@blackwall.org>
-Date: Sat, 12 Dec 2026 17:07:14 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kd7H24Rn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65691F00936;
+	Sat, 12 Dec 2026 15:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797088291;
+	bh=BSw6K+tafwDf6Ri2qonXwkiQ7r79LC0EpX3yM2M8dbY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Kd7H24RnuxePX+13pL3XVSg2p3FlH15bxULGBgs2V6JMTWDGEOWofyZmgye9VIrc7
+	 4azaRH2nd4+UZ5y76kg7mvv5od5A7HQ5I9hOLQZM0DxATiEUvfJq3DnmnmhcNosRxM
+	 /APeETnS4TgovoEIqIQ/HHuYcabjY+xLAyCKeXiOnL9nkYhD17vbWIrZ96AJtLcoOf
+	 A5bVkG/jq5oO4QiqWtKnv1QO+YHhOOr6am1N5h9Dc/hRUPyyyRntdFv0J4elcCQgSe
+	 hCnipLXDvAxDTMtukWQPiY2V7hqx9uwIgDKziT4KkUmvI3kjxj6jUD6frDYUXOhBb2
+	 42rUtMAdW0b9A==
+Subject: Re: [PATCH net-next v2 01/11] xsk: add USO support for skb path
+From: netdev-bot+sashiko@kernel.org
+To: magnus.karlsson@intel.com
+Cc: netdev@vger.kernel.org, magnus.karlsson@gmail.com,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ bjorn@kernel.org, kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com
+Date: Sat, 12 Dec 2026 15:11:30 +0000
+Message-ID: <179708829034.3148.10293275460123731686@kernel.org>
+In-Reply-To: <20261208120959.1194255-2-magnus.karlsson@intel.com>
+References: <20261208120959.1194255-2-magnus.karlsson@intel.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,122 +65,322 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
-Content-Language: en-US, bg
-To: Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
- willemb@google.com
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- bpf@vger.kernel.org
-References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
- <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
- <9e868153-3313-4117-914a-02cf0a7cb102@linux.dev>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <9e868153-3313-4117-914a-02cf0a7cb102@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 12/12/2026 16:09, Jiayuan Chen wrote:
-> 
-> 
-> On 12/12/26 6:15 PM, Nikolay Aleksandrov wrote:
->> On 12/12/2026 10:51, Jiayuan Chen wrote:
->>> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
->>> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
->>> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
->>> no other driver xmit is on that path. Same for the SND callback of BPF
->>> tx timestamping. Traffic redirected to a NIC still gets one from the
->>> NIC driver, since skb->sk survives the redirect.
->>>
->>> Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
->>> the BPF program runs, and report the capability via ethtool. Traffic
->>> redirected to a NIC now gets two reports, one per device, same as veth
->>> with a tc redirect.
->>>
->>> Doing it only for NETKIT_PASS was considered too, to get one report per
->>> packet, but a redirect with BPF_F_INGRESS would still get none then.
->>>
->>> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
->>> ---
->>>    drivers/net/netkit.c | 2 ++
->>>    1 file changed, 2 insertions(+)
->>>
->>> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
->>> index 82e608e733d9..f076ab63c82c 100644
->>> --- a/drivers/net/netkit.c
->>> +++ b/drivers/net/netkit.c
->>> @@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
->>>                 !pskb_may_pull(skb, ETH_HLEN) ||
->>>                 skb_orphan_frags(skb, GFP_ATOMIC)))
->>>            goto drop;
->>> +    skb_tx_timestamp(skb);
->>>        netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
->>>                    nk->scrub);
->>>        eth_skb_pkt_type(skb, peer);
->>> @@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
->>>      static const struct ethtool_ops netkit_ethtool_ops = {
->>>        .get_drvinfo        = netkit_get_drvinfo,
->>> +    .get_ts_info        = ethtool_op_get_ts_info,
->>>    };
->>>      static int netkit_queue_create(struct net_device *dev,
->>
-> 
-> Hi Nikolay,
-> 
-> Thanks you for your comment.
-> 
-> 
->> Do you have a concrete workload in mind with this or actual need for it?
-> 
-> The need is BPF tx timestamping (SK_BPF_CB_TX_TIMESTAMPING), not apps
-> calling setsockopt() themselves. It is turned on from the host to debug
-> tx latency of a pod's socket, no change to the app. Its SND callback is
-> called from skb_tx_timestamp(), so for pod to pod traffic over netkit we
-> get SCHED and ACK but never SND. With veth we get all three.
-> 
-> 
->> Note that skb_tx_timestamp() is not free, especially if CONFIG_NETWORK_PHY_TIMESTAMPING=y.
->> But let's first establish for what purpose do you need it and also why measuring via ebpf
->> wouldn't work for it.
-> 
-> A fentry/kprobe on netkit_xmit() only sees the skb. The timestamping callbacks
-> come with the socket and the tskey, so SCHED/SND/ACK of the same
-> sendmsg() can be matched by (cookie, tskey). Doing that from the skb
-> means going back from the TCP seq and dealing with GSO and retransmits.
-> A fentry also runs for every packet of every netkit device, while the
-> timestamp is only taken for skbs that were flagged. And the same sockops
-> prog already works on veth and NICs, netkit is the only one that would
-> need its own hook.
-> 
-> Regarding the cost:
-> With timestamping off there should be no difference: netkit has no
-> hwprov and no phydev, so skb_clone_tx_timestamp() returns right away,
-> then one test of tx_flags. netkit_xmit() grows by 10 instructions.
-> 
-> I measured it anyway, CONFIG_NETWORK_PHY_TIMESTAMPING=y, pod to pod over
-> netkit with a BPF redirect, TCP_RR 1 byte, 16 runs of 5s each,
-> mean +- stddev in trans/s:
-> 
-> unpatched            17383 +- 601
-> patched, tstamp off  17272 +- 566
-> patched, tstamp on   15252 +- 609
-> 
-> Off is within noise. On is SO_TIMESTAMPING tx software with the two
-> reports per packet read from the error queue.
-> 
-> 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Fair enough. Thanks for measuring it!
-In that case the patch looks good to me:
-Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
+Critical: 0 · High: 0 (1) · Medium: 3 · Low: 0
 
-In general it probably would be nice to have a software only helper (only the
-second part of skb_tx_timestamp), so to avoid a call and the phy lookup on every
-transmit.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cheers,
-  Nik
+- [Medium] The new USO section of Documentation/networking/xsk-tx-
+  metadata.rst says: "Stacked devices such as VLAN, bonding, or macvlan…
+- [Medium] xsk: unaligned 16-bit header loads in xsk_tx_uso_validate()
+- [Medium] xsk: copy-mode USO drops packets on gso_partial_features
+  devices
 
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  reaches it and adds the helper that would fix it.
+
+--
+
+xsk: add USO support for skb path
+
+This adds UDP segmentation offload to the AF_XDP Tx metadata interface
+for copy mode. A new XDP_TXMD_FLAGS_USO flag uses new segment_size and
+network_offset fields. The request is turned into an SKB_GSO_UDP_L4 skb
+that is validated and passed unsegmented to the bound device's driver.
+
+> diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documentation/networking/xsk-tx-metadata.rst
+> index ac15e5fddc6bf..5a002ddbb1af0 100644
+> --- a/Documentation/networking/xsk-tx-metadata.rst
+> +++ b/Documentation/networking/xsk-tx-metadata.rst
+
+[ ... ]
+
+> +AF_XDP never segments the packet itself. In copy mode, a request that
+> +produces more than one datagram is rejected unless the bound device
+> +advertises UDP segmentation offload, and the packet is passed to its driver
+> +unsegmented. A request that fits in one datagram does not need the offload,
+> +so its success does not show that the device supports USO. As with
+> +``UDP_SEGMENT`` sockets, how the segmentation is carried out is up to the
+> +driver, which may build the per-datagram headers in software. Stacked
+> +devices such as VLAN, bonding, or macvlan advertise UDP segmentation
+> +regardless of the lower device and forward the packet through the lower
+> +device's qdisc, where it is segmented in software if the lower device lacks
+> +the offload.
+
+[Severity: Medium]
+Multi-datagram requests are only accepted if NETIF_F_GSO_UDP_L4 is
+still set in netif_skb_features(). gso_features_check() in
+net/core/dev.c does:
+
+	if (!(skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL))
+		features &= ~dev->gso_partial_features;
+
+xsk_skb_metadata() sets gso_type to SKB_GSO_UDP_L4 alone. On devices
+that put NETIF_F_GSO_UDP_L4 in gso_partial_features, the bit is
+therefore always cleared here. mlx5e_build_nic_netdev() and
+aq_nic_ndev_init() do this for mlx5 and atlantic.
+
+netif_needs_gso() then returns true. Every multi-datagram request on
+those devices is dropped and counted in tx_invalid_descs.
+
+Those devices still report tx-udp-segmentation as on, which is what
+the new documentation tells users to check. ethtool does not show
+which features are only offloaded as GSO partial, so an application
+has no way to find out why its packets are counted as invalid.
+
+As far as I can tell, UDP_SEGMENT sockets work on these devices
+because __skb_gso_segment() falls back to GSO partial when the device
+supports it. __dev_direct_xmit() goes through the same
+validate_xmit_skb_list() path.
+
+Is rejecting these devices intended? If so, could the documentation
+and the commit message say that tx-udp-segmentation is not sufficient
+when the device implements USO only as GSO partial?
+
+[Severity: Medium]
+Is this accurate for bonding?
+
+bond_fix_features() starts from netdev_base_features(), which clears
+NETIF_F_ONE_FOR_ALL. That mask includes NETIF_F_GSO_SOFTWARE, so
+NETIF_F_GSO_UDP_L4 is cleared as well:
+
+drivers/net/bonding/bond_main.c:bond_fix_features() {
+    ...
+	features = netdev_base_features(features);
+
+	bond_for_each_slave(bond, slave, iter) {
+		features = netdev_increment_features(features,
+						     slave->dev->features,
+						     mask);
+	}
+	features = netdev_add_tso_features(features, mask);
+    ...
+}
+
+The bit only comes back if a slave has it in dev->features.
+netdev_add_tso_features() only restores NETIF_F_ALL_TSO.
+
+A bond over slaves without hardware USO would then not advertise
+GSO_UDP_L4. In that case this check in xsk_skb_uso() rejects every
+multi-datagram request:
+
+	if (netif_needs_gso(skb, netif_skb_features(skb)))
+		return -EOPNOTSUPP;
+
+The request is then dropped and only counted in tx_invalid_descs, rather
+than being segmented in software by the lower device as described here.
+
+The VLAN case looks fine, since vlan_dev_fix_features() keeps
+NETIF_F_GSO_SOFTWARE. Could bonding be dropped from this sentence, or the
+text say that a bond only advertises USO when one of its slaves does?
+
+[ ... ]
+
+> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> index 48a835e535188..31658ab9d0240 100644
+> --- a/net/xdp/xsk.c
+> +++ b/net/xdp/xsk.c
+
+[ ... ]
+
+> @@ -1265,6 +1348,28 @@ static int __xsk_generic_xmit(struct sock *sk)
+>  			continue;
+>  		}
+>  
+> +		if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
+> +			err = xsk_skb_uso(skb);
+> +			/* Descriptors already released to user space may be
+> +			 * reused, so the packet can only be put back if none
+> +			 * of them has been released. Otherwise it is dropped.
+> +			 */
+> +			if (err == -ENOMEM &&
+> +			    xskq_cons_nb_unreleased(xs->tx) >=
+> +			    xsk_get_num_desc(skb)) {
+> +				/* Tell user-space to retry the send */
+> +				xskq_cons_cancel_n(xs->tx, xsk_get_num_desc(skb));
+> +				xsk_consume_skb(skb);
+> +				err = -EAGAIN;
+> +				goto out;
+> +			}
+> +			if (err) {
+> +				xsk_drop_skb(skb);
+> +				err = 0;
+> +				continue;
+> +			}
+> +		}
+> +
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. This
+patch adds the xskq_cons_nb_unreleased() guard for the new -ENOMEM rewind.
+Shouldn't the same guard also cover the NETDEV_TX_BUSY rewind a few lines
+further down in __xsk_generic_xmit()?
+
+		err = __dev_direct_xmit(skb, xs->queue_id);
+		if  (err == NETDEV_TX_BUSY) {
+			/* Tell user-space to retry the send */
+			xskq_cons_cancel_n(xs->tx, xsk_get_num_desc(skb));
+			xsk_consume_skb(skb);
+			err = -EAGAIN;
+			goto out;
+		}
+
+For a multi-buffer packet D1..Dn, ring->consumer can already have moved
+past D1..Dk before the packet is complete. One way is that
+xskq_cons_peek_desc() refreshes the ring:
+
+	if (q->cached_prod == q->cached_cons)
+		xskq_cons_get_entries(q);
+
+and xskq_cons_get_entries()->__xskq_cons_release() publishes cached_cons
+to ring->consumer.
+
+The other way is that an earlier sendmsg() leaves with xs->skb pending.
+That happens when max_tx_budget runs out or the completion queue is full
+mid-packet, and the out: label then calls __xsk_tx_release().
+
+If the driver queue is stopped at that point, can the TX_BUSY branch move
+cached_cons below ring->consumer? At out:, cached_cons no longer matches
+the value saved on entry, so __xsk_tx_release() would store the smaller
+value into ring->consumer, and the consumer index would go backwards.
+
+The kernel would then re-read Tx slots that user space has already
+refilled. Could it send frames built from a mix of old and new
+descriptors, and never complete the original D1..Dk buffers?
+
+The new SKB_GSO_UDP_L4 skbs reach this branch right after xsk_skb_uso()
+succeeds. They are likely to be large multi-buffer requests. The branch
+is unchanged at the end of the series.
+
+[ ... ]
+
+> diff --git a/net/xdp/xsk_tx_uso.c b/net/xdp/xsk_tx_uso.c
+> --- /dev/null
+> +++ b/net/xdp/xsk_tx_uso.c
+> @@ -0,0 +1,79 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +#include <net/ip.h>
+> +#include <net/ipv6.h>
+> +#include <net/udp.h>
+> +#include <net/xsk_tx_uso.h>
+> +
+> +/**
+> + * xsk_tx_uso_validate - validate a kernel-owned plain UDP header
+> + * @header: kernel-owned buffer containing at least uso->header_len bytes
+> + * @uso: packet length and metadata offsets; receives protocol and segment count
+> + * @mtu: maximum output IP packet length
+> + *
+> + * The link-layer header is not parsed. The IP header starts at network_offset
+> + * and its version selects IPv4 or IPv6. The caller must provide a nonzero
+> + * segment_size other than GSO_BY_FRAGS and header_len equal to transport_offset
+> + * plus the UDP header size.
+> + *
+> + * Return: zero on success or a negative error code.
+> + */
+> +int xsk_tx_uso_validate(const void *header, struct xsk_tx_uso_info *uso,
+> +			u32 mtu)
+> +{
+> +	const struct xsk_tx_metadata *meta = &uso->metadata;
+> +	u32 nhoff = meta->request.network_offset;
+> +	u32 thoff = meta->request.csum_start;
+> +	u32 udp_len, payload_len, network_len;
+> +	const struct udphdr *uh;
+> +	__be16 protocol;
+> +
+> +	if (nhoff < ETH_HLEN || thoff <= nhoff || uso->header_len < thoff ||
+> +	    uso->len < uso->header_len)
+> +		return -EINVAL;
+> +
+> +	/* The UDP lengths only depend on the offsets, so check them first. */
+> +	udp_len = uso->len - thoff;
+> +	uh = header + thoff;
+> +	if (udp_len > U16_MAX || ntohs(uh->len) != udp_len)
+> +		return -EINVAL;
+> +
+> +	network_len = uso->len - nhoff;
+> +	switch (((const struct iphdr *)(header + nhoff))->version) {
+> +	case 4: {
+> +		const struct iphdr *iph = header + nhoff;
+> +
+> +		if (thoff - nhoff < sizeof(*iph) ||
+> +		    iph->ihl < 5 || iph->ihl * 4 != thoff - nhoff ||
+> +		    ip_is_fragment(iph) ||
+> +		    ntohs(iph->tot_len) != network_len)
+> +			return -EINVAL;
+> +		protocol = htons(ETH_P_IP);
+> +		uso->l4_protocol = iph->protocol;
+> +		break;
+> +	}
+> +	case 6: {
+> +		const struct ipv6hdr *ip6h = header + nhoff;
+> +
+> +		if (thoff - nhoff != sizeof(*ip6h) ||
+> +		    ntohs(ip6h->payload_len) != network_len - sizeof(*ip6h))
+> +			return -EINVAL;
+> +		protocol = htons(ETH_P_IPV6);
+> +		uso->l4_protocol = ip6h->nexthdr;
+> +		break;
+> +	}
+> +	default:
+> +		return -EPROTONOSUPPORT;
+> +	}
+> +	uso->protocol = protocol;
+> +	if (uso->l4_protocol != IPPROTO_UDP)
+> +		return -EINVAL;
+> +	payload_len = udp_len - sizeof(*uh);
+> +	if (payload_len > meta->request.segment_size * UDP_MAX_SEGMENTS ||
+> +	    uso->header_len - nhoff +
+> +	    min_t(u32, payload_len, meta->request.segment_size) > mtu)
+> +		return -EINVAL;
+> +
+> +	uso->gso_segs = max_t(u32, 1, DIV_ROUND_UP(payload_len,
+> +						   meta->request.segment_size));
+> +	return 0;
+> +}
+
+[Severity: Medium]
+xsk_skb_metadata() takes network_offset and csum_start straight from
+the Tx metadata. It only checks their order and that the UDP header
+fits in desc->len. Nothing requires either offset to be even.
+
+The header passed in here is skb->data, which is aligned. With
+network_offset = 15 and csum_start = 35, for example, ntohs(uh->len)
+is a 16-bit load from an odd address. The same goes for iph->frag_off
+in ip_is_fragment(), iph->tot_len and ip6h->payload_len further down.
+
+Architectures without hardware unaligned access behave in one of two
+ways:
+
+- Some trap and emulate the load with a warning.
+- Some do not fix up unaligned kernel loads at all: OpenRISC, Hexagon,
+  ARC without CONFIG_ARC_USE_UNALIGNED_MEM_ACCESS, and Nios II without
+  CONFIG_NIOS2_ALIGNMENT_TRAP. There the load oopses or loops in the
+  fault handler.
+
+CONFIG_UBSAN_ALIGNMENT warns as well. CAP_NET_RAW in a user namespace
+is enough to create a veth, bind a copy-mode socket with 16 bytes of
+Tx metadata and send such a descriptor.
+
+xsk_skb_uso() calls xsk_tx_uso_validate() before __vlan_get_protocol()
+compares depth with network_offset. The Ethernet and VLAN headers
+always end at an even offset, so an odd network_offset would fail that
+check anyway. But that only happens after the loads here have been
+done.
+
+Could xsk_skb_metadata() reject odd network_offset and csum_start
+values? Or should xsk_tx_uso_validate() use get_unaligned_be16() for
+these fields? The zero-copy patch later in the series reuses this
+function without the VLAN check. xsk_tx_uso_parse() and
+xsk_tx_uso_prepare_headers() access the same headers, so the answer
+probably needs to cover those too.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208120959.1194255-1-magnus.karlsson%40intel.com
